@@ -1,0 +1,7 @@
+/* The picture of who speaks (CHAT IDENTITY 119): one round picture per place, each theme its own. */
+.idpic { display: inline-flex; flex: none; border-radius: 50%; overflow: hidden; }
+.idpic svg { inline-size: 100%; block-size: 100%; display: block; }
+.idpic > .on-light, .idpic > .on-dark { inline-size: 100%; block-size: 100%; }
+.idpic > .on-dark, .dark .idpic > .on-light { display: none; }
+.dark .idpic > .on-dark { display: block; }
+.idpic[data-size="28"] { inline-size: 28px; block-size: 28px; } .idpic[data-size="44"] { inline-size: 44px; block-size: 44px; }

@@ -6,7 +6,7 @@
  *  the video partner are doors handed in, never brought in as running code. Days are ISO dates, moments are whole milliseconds.
  *  Every refusal is a word the screen explains; nothing here decides about a person by itself. */
 import { ACADEMY_RULES, ACADEMY_PLANS } from "./academy.generated.js";
-import { acMark, acMinutes, acOpens, acPaper, acPickProblem, acPrint, acTidy, acUntil } from "./academy.js";
+import { acMark, acSitMinutes, acOpens, acPaper, acPickProblem, acPrint, acTidy, acUntil } from "./academy.js";
 import type { AcAnswer, AcMark, AcPick, AcQuestion, AcRelease, AcTurn } from "./academy.js";
 import type { AcCodeTest } from "./academycode.js";
 import { dayNumber, fromDayNumber } from "./books.js";
@@ -205,7 +205,7 @@ export class LiveAcademy {
       const last = counted[counted.length - 1]; if (last?.sent && at - last.sent < AL.marks.wait_hours * 3600000) return acNo("wait");
       if (l.supervised) { if (!this.limits.supervised_exams) return acNo("plan"); if (!this.places.some((p) => p.id === o.place)) return acNo("place"); const w = this.people.get(o.watcher ?? ""); if (!w || w.left || w.role === "learner" || w.id === person) return acNo("watcher"); if (c.teachers.includes(w.id) || c.by === w.id) return acNo("watcher_teaches"); }
     }
-    const t: AcTry = { id: this.id("try"), lesson, paper: acPaper(c.bank, l.picks ?? [], `${e.id}|${lesson}|${was.length + 1}`, was.flatMap((x) => x.paper.ids)), bank: [], answers: {}, by: {}, start: at, ends: l.limit ? at + acMinutes(l.limit, this.people.get(person)!.extra) * 60000 : null, sent: null, mark: null, day, flags: [], place: o.place ?? null, watcher: o.watcher ?? null, late: [], void: false, marker: null, second: null };
+    const t: AcTry = { id: this.id("try"), lesson, paper: acPaper(c.bank, l.picks ?? [], `${e.id}|${lesson}|${was.length + 1}`, was.flatMap((x) => x.paper.ids)), bank: [], answers: {}, by: {}, start: at, ends: l.limit ? at + acSitMinutes(l.limit, this.people.get(person)!.extra) * 60000 : null, sent: null, mark: null, day, flags: [], place: o.place ?? null, watcher: o.watcher ?? null, late: [], void: false, marker: null, second: null };
     t.bank = t.paper.ids.map((q) => acClone(c.bank.find((b) => b.id === q)!)); e.tries.push(t); this.tries.set(t.id, { e, t }); this.touch(person, day); return acYes(t.id);
   }
   private tryOf(id: string): { e: AcEnrol; t: AcTry } | null { return this.tries.get(id) ?? null; }

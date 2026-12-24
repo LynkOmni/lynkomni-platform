@@ -75,6 +75,10 @@ export function clearMySettings(): number {
   } catch { /* blocked store: nothing kept there */ }
   return n;
 }
+/** The free space this device still offers the page, in whole megabytes, when the browser says (light mode, ts/src/lite.ts). */
+export async function freeSpace(): Promise<number | undefined> {
+  try { const e = await navigator.storage.estimate(); return e.quota === undefined ? undefined : Math.floor((e.quota - (e.usage ?? 0)) / 1048576); } catch { return undefined; }
+}
 /** Removes every value of one register item from this device (the person deletes their recent searches, ts/src/mydata.ts). Returns how many. */
 export function clearKept(id: string): number {
   const s = stLocal(), mine = (k: string): boolean => storageItemFor("local_storage", k)?.id === id; let n = 0;

@@ -57,5 +57,20 @@ class AddressSystem(unittest.TestCase):
                 self.assertEqual(p["app"], "app.lynkomni.com" + nows[p["family"]])
 
 
+class LanguageFolders(unittest.TestCase):
+    def test_a_language_folder_is_never_a_page(self):
+        """One address, one page: /hr is LynkHR, so Croatian lives in /hr-hr. A new language or product that clashes fails here."""
+        import json, os, re
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(root, "catalog", "addresses.v1.json"), encoding="utf-8") as f: a = json.load(f)
+        with open(os.path.join(root, "design", "fonts", "scripts.v1.json"), encoding="utf-8") as f: langs = set(json.load(f)["languages"])
+        with open(os.path.join(root, "design", "fonts", "language_waves.v1.json"), encoding="utf-8") as f: waves = f.read()
+        langs |= {c for c in re.findall(r'"([a-z]{2,3}(?:-[A-Z][A-Za-z]+)?)"', waves)}      # the languages of the waves still to come too
+        words = {p.split("/")[1] for p in list(a["website_paths"]) + list(a["redirects"]) if p != "/"}
+        folders = a["system"]["languages"]["folders"]
+        self.assertEqual(sorted(x for x in langs if folders.get(x, x.lower()) in words), [], "a language folder that is also a page: add it to system.languages.folders")
+        with open(os.path.join(root, "ts", "src", "site.ts"), encoding="utf-8") as f: src = f.read()
+        for k, v in folders.items(): self.assertIn(f'{k}: "{v}"', src)
+
 if __name__ == "__main__":
     unittest.main()

@@ -17,7 +17,7 @@ test("Please check never acts by itself, and a check inside another service's pl
   assert.equal(checkActsAlone("passed"), true);
   assert.equal(checkResult("survey.answer", "please_check"), "please_check");
   assert.equal(checkOutcome("attend.was_this_you", "not_me").person_decides, true);
-  for (const c of V.cases) assert.equal(checkBilled(c.kind), checkKind(c.kind).service === "lynkcheck", c.kind);      // only LynkCheck's own kinds count against its plan
+  for (const c of V.cases) assert.equal(checkBilled(c.kind), checkKind(c.kind).service === "lynkcheck" && checkKind(c.kind).billed !== "always_free", c.kind);      // only LynkCheck's own kinds count against its plan
 });
 
 test("a service never checks outside the register", () => {

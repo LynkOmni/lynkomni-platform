@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
+ "source_sha256": "e69f2482e14d0c3b0dd80dd88ae22bdbe79d3c1ee3c1d89c2355a7633f4da4a7",
  "texts": {
   "account": "Hesap",
   "active": "Etkin",
@@ -49,6 +49,7 @@
   "auto_low_float_warning": "Düşük bakiye uyarısı",
   "auto_low_stock_reorder": "Stok azalınca sipariş taslağı hazırla",
   "auto_negative_stock_flag": "Sıfırın altındaki stoku işaretle",
+  "auto_paper_low_reorder": "Yazıcıda kâğıt azalınca sipariş hazırla",
   "auto_product_from_photo": "Fotoğraftan ürün",
   "auto_receipt_delivery": "Müşterinin seçtiği fişi gönder",
   "auto_reorder_one_tap": "Tek dokunuşla yeniden sipariş",
@@ -245,7 +246,6 @@
   "it_cards": "Kartlar",
   "it_cash_book": "Kasa defteri",
   "it_cash_expected": "Olması gereken nakit",
-  "it_checks": "Kontroller",
   "it_collect_code": "Paket kodu veya Collect Pass",
   "it_commissions": "Komisyonlar",
   "it_confirmed": "Onaylandı",
@@ -258,6 +258,7 @@
   "it_data_privacy": "Veriler ve gizlilik",
   "it_data_saver": "Veri tasarrufu",
   "it_data_sharing": "Veri paylaşımı",
+  "it_developers": "Uygulamalar ve geliştiriciler",
   "it_devices": "Cihazlar",
   "it_directory": "Müşteri listesi",
   "it_documents": "Belgeler ve imza",
@@ -792,11 +793,13 @@
   "why_day_close_prepare": "Günü kapattınız; bu yüzden özet kontrolünüz için hazırlandı.",
   "why_low_stock_reorder": "Bazı ürünler yeniden sipariş seviyesine ulaştı; bu yüzden bir sipariş taslağı hazırlandı. Siz onaylamadan hiçbir şey gönderilmez.",
   "why_negative_stock_flag": "Bir satış bir ürünü sıfırın altına düşürdü. Satış gerçekleşti; düzeltmek için ürünü sayın.",
+  "why_paper_low_reorder": "Bir yazıcıda kâğıt azaldı, bu yüzden sipariş hazırlandı. Siz onaylamadan hiçbir şey gönderilmez.",
   "wipe_help": "İptal edilen cihaz hemen çalışmayı bırakır ve verileri bir sonraki bağlantısında silinir.",
   "works_anywhere": "İşinizi, paranızı ve günlük hayatınızı yönetmek için tek uygulama, internetle de internetsiz de.",
   "write_message": "Mesaj yazın",
   "wrong_code": "Yanlış kod. Tekrar deneyin.",
   "your_data_yours": "Verileriniz sizindir. İstediğiniz zaman dışa aktarın.",
-  "your_phone": "Telefon numaranız"
+  "your_phone": "Telefon numaranız",
+  "it_checks": "Kontroller"
  }
 }

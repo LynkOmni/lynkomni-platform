@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "Masseutsendinger",
   "agr_bulk": "Send til mange",
@@ -1470,6 +1470,26 @@
   "wk_worker_seasonal": "Sesongansatt",
   "wk_worker_volunteer": "Frivillig",
   "wk_workload": "Arbeidsmengde denne uken",
-  "wk_works_everywhere": "Virker i alle innloggede nettlesere og i bedriftsappen, på nett og uten nett."
+  "wk_works_everywhere": "Virker i alle innloggede nettlesere og i bedriftsappen, på nett og uten nett.",
+  "pay_why_changed": "Noe er endret siden denne lønnskjøringen ble beregnet. Beregn den på nytt.",
+  "pay_why_order": "Fullfør lønnskjøringen for den tidligere måneden først.",
+  "pay_why_on_leave": "Personen har fri den dagen.",
+  "pay_why_future": "Den dagen har ikke kommet ennå.",
+  "pay_why_books_currency": "Dette regnskapet føres i en annen valuta.",
+  "wf_why_circle": "Den nye lederen rapporterer til denne personen.",
+  "py_owed_back": "For mye utbetalt",
+  "py_owed_back_rule": "Disse personene har sluttet. Be dem betale dette tilbake.",
+  "po_why_future": "Den dagen har ikke kommet ennå.",
+  "po_why_ended": "Dette prosjektet er avsluttet eller avbrutt.",
+  "po_why_still_waiting": "Noe venter fortsatt på godkjenning. Godkjenn eller avslå det først.",
+  "po_why_wbs_in_use": "Den delen har allerede oppgaver, kostnader eller et budsjett.",
+  "po_change_task": "Endre en oppgave",
+  "po_f_units_done": "Ferdige enheter",
+  "po_f_units_planned": "Planlagte enheter",
+  "po_f_commitment": "Forpliktelsen denne regningen betaler",
+  "agr_why_field_name": "Skriv feltnavn med små bokstaver uten mellomrom, for eksempel start_day. Endre: {list}",
+  "wk_assist_in_office": "Disse forslagene ligger i LynkAssist. Åpne LynkAssist for å se dem.",
+  "wk_page_hr_assist": "Forslag fra LynkAssist",
+  "wk_page_pj_assist": "Forslag fra LynkAssist"
  }
 }

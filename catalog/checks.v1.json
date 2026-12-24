@@ -421,6 +421,114 @@
    "billed": "helper_proofs",
    "status": "built",
    "code": "services/check_watch.py CheckWatch.helper_may"
+  },
+  {
+   "id": "support.caller",
+   "service": "support",
+   "group": "people",
+   "what": "Before support changes anything about an account, the person confirms on their own signed-in device that they asked: they choose the number the helper tells them",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "never",
+   "native": {
+    "match": "passed",
+    "wrong_number": "not_passed",
+    "not_me": "please_check",
+    "asked": "waiting",
+    "ended": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/checkhelp.ts LiveCheckHelp"
+  },
+  {
+   "id": "attachment.scan",
+   "service": "chat",
+   "group": "people",
+   "what": "Every file sent in a chat, a case or a comment is looked at before it is delivered: its bytes against its name, programs, hidden macros and size. A held file waits for a person and is never lost",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "device_first",
+   "native": {
+    "safe": "passed",
+    "warned": "passed",
+    "held": "please_check",
+    "refused": "not_passed",
+    "waiting": "waiting"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "core/attachments.py judge"
+  },
+  {
+   "id": "account.sent_me",
+   "service": "account",
+   "group": "people",
+   "what": "A person compares a doubtful email or text with the list of what LynkOmni really sent them; a known address alone never proves a message",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "sent": "passed",
+    "not_ours": "not_passed",
+    "not_listed": "please_check",
+    "person": "please_check",
+    "choose": "waiting",
+    "offline": "waiting"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/sentme.ts smeOutcome"
+  },
+  {
+   "id": "device.fit",
+   "service": "lynkcheck",
+   "group": "devices",
+   "what": "Will It Work?: whether a device a person has can show a service's screens, all of them, with something missing, or not at all",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "works": "passed",
+    "needs_more": "please_check",
+    "too_small": "not_passed"
+   },
+   "billed": "always_free",
+   "status": "built",
+   "code": "ts/src/site.ts deviceCheckHtml"
+  },
+  {
+   "id": "message.origin",
+   "service": "lynkcheck",
+   "group": "things",
+   "what": "Is it real? on lynkomni.com/verify: a pasted link, email address, message or LynkOmni code",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "link_ours": "passed",
+    "link_outside": "please_check",
+    "link_look_alike": "not_passed",
+    "link_unsafe": "not_passed",
+    "email_ours": "please_check",
+    "email_outside": "not_passed",
+    "email_look_alike": "not_passed",
+    "code_written_right": "waiting",
+    "code_mistyped": "not_passed"
+   },
+   "billed": "always_free",
+   "status": "built",
+   "code": "core/verify.py find"
   }
  ],
  "planned": [
@@ -435,18 +543,6 @@
    "group": "people",
    "what": "Address, right to work, qualification, reference and background checks through licensed partners, a record check only where the law allows",
    "build_section": "8B"
-  },
-  {
-   "id": "device.fit",
-   "group": "devices",
-   "what": "Will It Work?, device fit, the LynkDriver connection test and device health",
-   "build_section": "5"
-  },
-  {
-   "id": "message.origin",
-   "group": "things",
-   "what": "Is this really from them? for messages, links, QR codes and agents",
-   "build_section": "5"
   },
   {
    "id": "helper.proof",
@@ -526,6 +622,32 @@
     "customer_facing": true
    }
   ]
+ },
+ "help": {
+  "rule": "LynkCheck's help in LynkSupport (build section 6, build table 117.16). A caller is confirmed only on their own signed-in device, never by a code read aloud; a wrong number or 'I did not ask' changes nothing, and 'I did not ask' opens a security request. A person may say a result about them is wrong: someone who did not decide it looks again, two different people for the sensitive kinds, and only the partner's own new answer changes a partner's result. When someone uses a person's identity, no new check starts in their name until they allow it again after a fresh check of who they are. The times are working values until the owner approves them.",
+  "caller": {
+   "numbers": 3,
+   "minutes_to_answer": 10,
+   "minutes_valid": 30,
+   "asks_per_case": 2
+  },
+  "dispute": {
+   "days": 90,
+   "hours": 72,
+   "two_people": [
+    "account.identity",
+    "account.phone_owner",
+    "account.age_id"
+   ],
+   "outcomes": [
+    "changed",
+    "stays"
+   ]
+  },
+  "stolen": {
+   "topic": "fraud",
+   "unfreeze_needs": "fresh_check"
+  }
  },
  "codes": {
   "rule": "A code is signed when it is issued, so any device can check it with no internet. It says who issued it, when and the figures on the paper; a cancelled or replaced one is caught as soon as the device has heard of it, and a check made offline says how old its news is. A person's name is never in a code or on the page: whoever holds the paper types the name on it and is told whether it matches. Opening a check page is always free. A code signed with a key the device has not heard of yet is never called false: it needs the internet.",

@@ -1940,6 +1940,45 @@
    "offline": "device"
   },
   {
+   "id": "map_ask",
+   "area": "movement",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person",
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": "7B",
+   "status": "built",
+   "note": "LynkMap: answers about places, routes and areas in plain words with the map and the reason (Which vans can reach Remera before four?), says what a street was called before and what changed near a branch; it never moves, stops or follows anyone, never shows a person's position and never changes a name",
+   "offline": "device"
+  },
+  {
+   "id": "map_area_draft",
+   "area": "movement",
+   "class": "B",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": "7B",
+   "status": "built",
+   "note": "LynkMap: drafts a delivery area, a day plan or a changed address after a street was renamed; the person looks at it and saves it",
+   "offline": "device"
+  },
+  {
    "id": "market_find",
    "area": "market",
    "class": "A",

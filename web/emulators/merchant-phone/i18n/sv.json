@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
+ "source_sha256": "e69f2482e14d0c3b0dd80dd88ae22bdbe79d3c1ee3c1d89c2355a7633f4da4a7",
  "texts": {
   "account": "Konto",
   "active": "Aktiv",
@@ -49,6 +49,7 @@
   "auto_low_float_warning": "Varning om låg växelkassa",
   "auto_low_stock_reorder": "Gör ett utkast till nybeställning när lagret är lågt",
   "auto_negative_stock_flag": "Flagga lager under noll",
+  "auto_paper_low_reorder": "Förbered en pappersbeställning när en skrivare har lite kvar",
   "auto_product_from_photo": "Produkt från ett foto",
   "auto_receipt_delivery": "Skicka kvittot kunden valde",
   "auto_reorder_one_tap": "Beställ om med ett tryck",
@@ -245,7 +246,6 @@
   "it_cards": "Kort",
   "it_cash_book": "Kassabok",
   "it_cash_expected": "Kontanter du borde ha",
-  "it_checks": "Kontroller",
   "it_collect_code": "Paketkod eller hämtkod",
   "it_commissions": "Provisioner",
   "it_confirmed": "Bekräftad",
@@ -258,6 +258,7 @@
   "it_data_privacy": "Data och integritet",
   "it_data_saver": "Datasparläge",
   "it_data_sharing": "Datadelning",
+  "it_developers": "Appar och utvecklare",
   "it_devices": "Enheter",
   "it_directory": "Kundlista",
   "it_documents": "Dokument och underskrifter",
@@ -792,11 +793,13 @@
   "why_day_close_prepare": "Du stängde dagen, så sammanfattningen förbereddes för dig att kontrollera.",
   "why_low_stock_reorder": "Några produkter nådde sin beställningsnivå, så ett utkast till order gjordes. Inget skickas förrän du bekräftar.",
   "why_negative_stock_flag": "En försäljning tog en produkt under noll. Försäljningen gick igenom; räkna produkten för att rätta den.",
+  "why_paper_low_reorder": "En skrivare har lite papper, så en beställning förbereddes. Inget skickas förrän du bekräftar.",
   "wipe_help": "En återkallad enhet slutar fungera direkt och dess data raderas nästa gång den ansluter.",
   "works_anywhere": "En app för att sköta ditt företag, dina pengar och ditt vardagsliv, med eller utan internet.",
   "write_message": "Skriv ett meddelande",
   "wrong_code": "Fel kod. Försök igen.",
   "your_data_yours": "Dina data är dina. Exportera dem när som helst.",
-  "your_phone": "Ditt telefonnummer"
+  "your_phone": "Ditt telefonnummer",
+  "it_checks": "Kontroller"
  }
 }

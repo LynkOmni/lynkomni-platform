@@ -42,7 +42,7 @@ import { PageWait, clearDraft } from "../../../ts/src/placeholder.js";
 import { ckPageHtml, ktIssuersHtml, ktReportHtml } from "../../../ts/src/checkpage.js";
 import type { KtLook } from "../../../ts/src/checkpage.js";
 import { CkScan } from "../../../ts/src/scanview.js";
-import type { KtIssuer, KtPage } from "../../../ts/src/trustlive.js";
+import type { KtIssuer, KtPage } from "../../../ts/src/checktrustlive.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 

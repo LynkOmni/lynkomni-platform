@@ -290,8 +290,9 @@ button, input, select { font: inherit; color: inherit; }
 .verify { display: inline-flex; gap: 4px; align-items: center; color: var(--text-primary); font-weight: 600; }
 .second { margin: 0; text-align: end; }
 .sect { margin: 6px 2px 0; font: 700 13px var(--font-heading); }
-.tactions { flex: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 10px; border-top: 1px solid var(--border-subtle); background: var(--bg-surface); }
-.tactions button { flex: 1 1 auto; min-height: 44px; padding: 0 10px; border-radius: var(--radius-pill); border: 1px solid var(--border-subtle); background: var(--bg-base); font-size: 12px; font-weight: 600; cursor: pointer; }
+/* one row that scrolls sideways (CHAT IDENTITY 119, v0.286.0): three wrapped rows left a phone no room for the conversation itself */
+.tactions { flex: none; display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding: 6px 10px; border-top: 1px solid var(--border-subtle); background: var(--bg-surface); scrollbar-width: thin; }
+.tactions button { flex: 0 0 auto; white-space: nowrap; min-height: 44px; padding: 0 12px; border-radius: var(--radius-pill); border: 1px solid var(--border-subtle); background: var(--bg-base); font-size: 12px; font-weight: 600; cursor: pointer; }
 .mcard { display: flex; gap: 6px; align-items: center; padding: 6px 8px; border-radius: var(--radius-control); background: var(--bg-base); border: 1px solid var(--border-subtle); font-weight: 600; font-size: 12px; }
 .label { align-self: center; width: 200px; padding: 10px; border-radius: var(--radius-small); border: 1px solid var(--border-strong); background: var(--bg-surface); display: flex; flex-direction: column; gap: 2px; font-size: 12px; text-align: center; }
 .label .bars { font: 18px/1 var(--font-mono); letter-spacing: 1px; height: auto; display: block; overflow: hidden; }

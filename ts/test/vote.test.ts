@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { createHash, createHmac } from "node:crypto";
 import { readFileSync } from "node:fs";
 import * as V from "../src/votecrypto.js";
-import * as C from "../src/votecount.js";
 import { sha256 } from "../src/sha256.js";
+import * as C from "../src/votecount.js";
 
 const root = new URL("../../..", import.meta.url).pathname;
 const D = JSON.parse(readFileSync(`${root}/contract/vectors/vote.v1.json`, "utf8"));

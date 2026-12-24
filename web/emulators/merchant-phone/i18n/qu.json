@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
+ "source_sha256": "e69f2482e14d0c3b0dd80dd88ae22bdbe79d3c1ee3c1d89c2355a7633f4da4a7",
  "texts": {
   "account": "Cuenta",
   "active": "Kawsachkan",
@@ -49,6 +49,7 @@
   "auto_low_float_warning": "Pisi sencillo qullqimanta willakuy",
   "auto_low_stock_reorder": "Ruruykuna pisiyaptin wakmanta mañakuy qallariyta ruway",
   "auto_negative_stock_flag": "Ch'usaqmanta uraypi ruruykunata unanchay",
+  "auto_paper_low_reorder": "Impresorapi papel pisiyaptin mañakuyta wakichiy",
   "auto_product_from_photo": "Fotomanta ruruy",
   "auto_receipt_delivery": "Rantiq akllasqan chaskiyta kachay",
   "auto_reorder_one_tap": "Huk ñit'iywan wakmanta mañakuy",
@@ -245,7 +246,6 @@
   "it_cards": "Tarjetakuna",
   "it_cash_book": "Qullqi qillqa",
   "it_cash_expected": "Kananpaq qullqiyki",
-  "it_checks": "Qawariykuna",
   "it_collect_code": "Q'ipipa unanchan utaq hap'inapaq unancha",
   "it_commissions": "Comisionkuna",
   "it_confirmed": "Chiqaqchasqa",
@@ -258,6 +258,7 @@
   "it_data_privacy": "Willakuykuna, pakasqa kaypas",
   "it_data_saver": "Willakuy waqaychay",
   "it_data_sharing": "Willakuykunata rakinakuy",
+  "it_developers": "Aplicacionkuna, ruwaqkunapas",
   "it_devices": "Aparatokuna",
   "it_directory": "Rantiqkunapa sutinkuna",
   "it_documents": "Qillqakuna firmaykunapas",
@@ -792,11 +793,13 @@
   "why_day_close_prepare": "P'unchawta wichq'arqanki, chaymi pisillapi niyqa qhawanaykipaq wakichisqa karqan.",
   "why_low_stock_reorder": "Wakin rantinakunaqa wakmanta mañakuna patankumanmi chayarqanku, chaymi huk mañakuypa qallariy qillqan ruwasqa karqan. Manan imapas kachakunchu sut'ichanaykikama.",
   "why_negative_stock_flag": "Huk rantikuyqa huk rantinata ch'usaqmanta urayman apaykurqan. Rantikuyqa pasarqanmi; allichanaykipaq rantinata yupay.",
+  "why_paper_low_reorder": "Huk impresorapi papel tukukuchkan, chayrayku mañakuy wakichisqa. Manan imapas apachikunchu qam mana arí niptiykiqa.",
   "wipe_help": "Qichusqa antachaqa chaylla llamk'ayta saqin, willakuyninkunataq hamuq tinkiypi pichakunku.",
   "works_anywhere": "Huk aplicacionlla negocioykita, qullqiykita, sapa p'unchaw kawsayniykitapas kamachinapaq, internetwan mana internetwanpas.",
   "write_message": "Huk willakuyta qillqay",
   "wrong_code": "Pantasqa unancha. Wakmanta ruway.",
   "your_data_yours": "Willakuyniykikunaqa qampam. Ima pachapas hawaman apay.",
-  "your_phone": "Telefono yupayniyki"
+  "your_phone": "Telefono yupayniyki",
+  "it_checks": "Qawariykuna"
  }
 }

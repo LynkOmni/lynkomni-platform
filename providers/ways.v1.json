@@ -1,0 +1,769 @@
+{
+ "version": 1,
+ "description": "Every way a provider can be connected, whatever kind of provider it is (owner, 2026-12-24: \"Every means of connecting depending on what kind of provider should be available\", through the whole ecosystem). Each way covers some of the 'how' values of providers/directory.v1.json and lists the boxes staff fill in on the Partner Hub; an API's boxes follow the provider's 'auth'. Every value goes to the secret store; samples are examples, never real. 'test' says what pressing Test proves: call (a harmless request with the keys), reach (the address answers), form (the details are complete, nothing is called). A new 'how' or 'auth' value fails python3 providers/check.py until it has its way here. Labels are protocol names, never translated; files, person and open have words on the screen.",
+ "tests": [
+  "call",
+  "reach",
+  "form"
+ ],
+ "ways": [
+  {
+   "id": "api",
+   "label": "API",
+   "covers": [
+    "rest_api",
+    "graphql_api",
+    "soap",
+    "xml_api",
+    "http2_api",
+    "camara",
+    "msp_api"
+   ],
+   "auth": true,
+   "test": "call",
+   "fields": [
+    {
+     "id": "base_url",
+     "kind": "https",
+     "sample": "https://api.example.com"
+    },
+    {
+     "id": "test_path",
+     "kind": "path",
+     "sample": "/v1/ping"
+    }
+   ]
+  },
+  {
+   "id": "webhooks",
+   "label": "Webhooks",
+   "covers": [
+    "webhooks",
+    "callbacks",
+    "ipn"
+   ],
+   "test": "form",
+   "fields": [
+    {
+     "id": "signing_secret",
+     "kind": "secret"
+    }
+   ]
+  },
+  {
+   "id": "sdk",
+   "label": "SDK",
+   "covers": [
+    "sdk",
+    "on_device",
+    "webrtc"
+   ],
+   "test": "form",
+   "fields": [
+    {
+     "id": "app_id",
+     "kind": "name",
+     "sample": "com.example.app"
+    },
+    {
+     "id": "sdk_key",
+     "kind": "secret"
+    }
+   ]
+  },
+  {
+   "id": "websocket",
+   "label": "WebSocket",
+   "covers": [
+    "websocket"
+   ],
+   "auth": true,
+   "test": "reach",
+   "fields": [
+    {
+     "id": "socket_url",
+     "kind": "wss",
+     "sample": "wss://stream.example.com"
+    }
+   ]
+  },
+  {
+   "id": "sftp",
+   "label": "SFTP",
+   "covers": [
+    "sftp_files"
+   ],
+   "test": "reach",
+   "fields": [
+    {
+     "id": "host",
+     "kind": "host",
+     "sample": "sftp.example.com"
+    },
+    {
+     "id": "port",
+     "kind": "port",
+     "sample": "22"
+    },
+    {
+     "id": "user",
+     "kind": "secret"
+    },
+    {
+     "id": "private_key",
+     "kind": "secret"
+    },
+    {
+     "id": "folder",
+     "kind": "path",
+     "sample": "/reports"
+    }
+   ]
+  },
+  {
+   "id": "files",
+   "label": null,
+   "covers": [
+    "bulk_files",
+    "database_file",
+    "https_mirror"
+   ],
+   "test": "call",
+   "fields": [
+    {
+     "id": "file_url",
+     "kind": "https",
+     "sample": "https://files.example.com/list.csv"
+    },
+    {
+     "id": "access_key",
+     "kind": "secret",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "feed",
+   "label": "XML / JSON",
+   "covers": [
+    "job_feed",
+    "listing_feed",
+    "structured_data",
+    "xml_feed"
+   ],
+   "test": "call",
+   "fields": [
+    {
+     "id": "feed_url",
+     "kind": "https",
+     "sample": "https://example.com/feed.xml"
+    },
+    {
+     "id": "access_key",
+     "kind": "secret",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "smpp",
+   "label": "SMPP",
+   "covers": [
+    "smpp"
+   ],
+   "test": "reach",
+   "fields": [
+    {
+     "id": "host",
+     "kind": "host",
+     "sample": "smpp.example.com"
+    },
+    {
+     "id": "port",
+     "kind": "port",
+     "sample": "2775"
+    },
+    {
+     "id": "system_id",
+     "kind": "secret"
+    },
+    {
+     "id": "password",
+     "kind": "secret"
+    }
+   ]
+  },
+  {
+   "id": "smtp",
+   "label": "SMTP",
+   "covers": [
+    "smtp"
+   ],
+   "test": "reach",
+   "fields": [
+    {
+     "id": "host",
+     "kind": "host",
+     "sample": "smtp.example.com"
+    },
+    {
+     "id": "port",
+     "kind": "port",
+     "sample": "587"
+    },
+    {
+     "id": "user",
+     "kind": "secret"
+    },
+    {
+     "id": "password",
+     "kind": "secret"
+    }
+   ]
+  },
+  {
+   "id": "oidc",
+   "label": "OpenID Connect",
+   "covers": [
+    "oidc"
+   ],
+   "test": "call",
+   "fields": [
+    {
+     "id": "issuer_url",
+     "kind": "https",
+     "sample": "https://login.example.com"
+    },
+    {
+     "id": "client_id",
+     "kind": "secret"
+    },
+    {
+     "id": "client_secret",
+     "kind": "secret"
+    }
+   ]
+  },
+  {
+   "id": "scim",
+   "label": "SCIM",
+   "covers": [
+    "scim"
+   ],
+   "test": "call",
+   "fields": [
+    {
+     "id": "scim_url",
+     "kind": "https",
+     "sample": "https://example.com/scim/v2"
+    },
+    {
+     "id": "token",
+     "kind": "secret"
+    }
+   ]
+  },
+  {
+   "id": "peppol",
+   "label": "Peppol",
+   "covers": [
+    "peppol"
+   ],
+   "test": "call",
+   "fields": [
+    {
+     "id": "access_point_url",
+     "kind": "https",
+     "sample": "https://ap.example.com"
+    },
+    {
+     "id": "participant_id",
+     "kind": "name",
+     "sample": "0088:0000000000000"
+    },
+    {
+     "id": "client_certificate",
+     "kind": "secret"
+    },
+    {
+     "id": "client_private_key",
+     "kind": "secret"
+    }
+   ]
+  },
+  {
+   "id": "card_network",
+   "label": "ISO 8583 / nexo",
+   "covers": [
+    "iso8583",
+    "nexo"
+   ],
+   "test": "reach",
+   "fields": [
+    {
+     "id": "host",
+     "kind": "host",
+     "sample": "host.example.com"
+    },
+    {
+     "id": "port",
+     "kind": "port",
+     "sample": "5000"
+    },
+    {
+     "id": "terminal_id",
+     "kind": "secret"
+    },
+    {
+     "id": "terminal_key",
+     "kind": "secret"
+    }
+   ]
+  },
+  {
+   "id": "mqtt",
+   "label": "MQTT",
+   "covers": [
+    "mqtt"
+   ],
+   "test": "reach",
+   "fields": [
+    {
+     "id": "host",
+     "kind": "host",
+     "sample": "mqtt.example.com"
+    },
+    {
+     "id": "port",
+     "kind": "port",
+     "sample": "8883"
+    },
+    {
+     "id": "user",
+     "kind": "secret"
+    },
+    {
+     "id": "password",
+     "kind": "secret"
+    }
+   ]
+  },
+  {
+   "id": "app_listing",
+   "label": "App ID",
+   "covers": [
+    "app_listing"
+   ],
+   "test": "form",
+   "fields": [
+    {
+     "id": "app_id",
+     "kind": "name",
+     "sample": "com.example.app"
+    }
+   ]
+  },
+  {
+   "id": "open",
+   "label": null,
+   "covers": [
+    "self_hosted",
+    "open_source",
+    "open_standard"
+   ],
+   "test": "call",
+   "fields": [
+    {
+     "id": "source_url",
+     "kind": "https",
+     "sample": "https://example.org/standard"
+    },
+    {
+     "id": "version",
+     "kind": "name",
+     "sample": "1.0"
+    }
+   ]
+  },
+  {
+   "id": "person",
+   "label": null,
+   "covers": [
+    "in_person"
+   ],
+   "test": "form",
+   "fields": [
+    {
+     "id": "agreement",
+     "kind": "doc",
+     "sample": "LODOC-4820-5137-3967"
+    }
+   ]
+  }
+ ],
+ "auth": {
+  "api_key_body": [
+   {
+    "id": "field_name",
+    "kind": "name",
+    "sample": "api_key"
+   },
+   {
+    "id": "api_key",
+    "kind": "secret"
+   }
+  ],
+  "api_key_header": [
+   {
+    "id": "header_name",
+    "kind": "name",
+    "sample": "X-Api-Key"
+   },
+   {
+    "id": "api_key",
+    "kind": "secret"
+   }
+  ],
+  "api_key_path": [
+   {
+    "id": "api_key",
+    "kind": "secret"
+   }
+  ],
+  "api_key_query": [
+   {
+    "id": "query_name",
+    "kind": "name",
+    "sample": "key"
+   },
+   {
+    "id": "api_key",
+    "kind": "secret"
+   }
+  ],
+  "app_id_key": [
+   {
+    "id": "app_id",
+    "kind": "secret"
+   },
+   {
+    "id": "app_key",
+    "kind": "secret"
+   }
+  ],
+  "app_id_query": [
+   {
+    "id": "app_id",
+    "kind": "secret"
+   }
+  ],
+  "app_id_secret": [
+   {
+    "id": "app_id",
+    "kind": "secret"
+   },
+   {
+    "id": "app_secret",
+    "kind": "secret"
+   }
+  ],
+  "aws_sigv4": [
+   {
+    "id": "access_key_id",
+    "kind": "secret"
+   },
+   {
+    "id": "secret_access_key",
+    "kind": "secret"
+   },
+   {
+    "id": "region",
+    "kind": "name",
+    "sample": "eu-west-1"
+   }
+  ],
+  "basic": [
+   {
+    "id": "user",
+    "kind": "secret"
+   },
+   {
+    "id": "password",
+    "kind": "secret"
+   }
+  ],
+  "bearer_from_login": [
+   {
+    "id": "user",
+    "kind": "secret"
+   },
+   {
+    "id": "password",
+    "kind": "secret"
+   }
+  ],
+  "bearer_secret": [
+   {
+    "id": "secret_key",
+    "kind": "secret"
+   }
+  ],
+  "client_id_secret_body": [
+   {
+    "id": "client_id",
+    "kind": "secret"
+   },
+   {
+    "id": "client_secret",
+    "kind": "secret"
+   }
+  ],
+  "company_token": [
+   {
+    "id": "company_id",
+    "kind": "secret"
+   },
+   {
+    "id": "token",
+    "kind": "secret"
+   }
+  ],
+  "encrypted_api_key": [
+   {
+    "id": "api_key",
+    "kind": "secret"
+   },
+   {
+    "id": "public_key",
+    "kind": "secret"
+   }
+  ],
+  "hmac_request_signing": [
+   {
+    "id": "access_key",
+    "kind": "secret"
+   },
+   {
+    "id": "signing_secret",
+    "kind": "secret"
+   }
+  ],
+  "login_token": [
+   {
+    "id": "user",
+    "kind": "secret"
+   },
+   {
+    "id": "password",
+    "kind": "secret"
+   }
+  ],
+  "mtls": [
+   {
+    "id": "client_certificate",
+    "kind": "secret"
+   },
+   {
+    "id": "client_private_key",
+    "kind": "secret"
+   }
+  ],
+  "none": [],
+  "oauth1_signing": [
+   {
+    "id": "consumer_key",
+    "kind": "secret"
+   },
+   {
+    "id": "consumer_secret",
+    "kind": "secret"
+   },
+   {
+    "id": "token",
+    "kind": "secret"
+   },
+   {
+    "id": "token_secret",
+    "kind": "secret"
+   }
+  ],
+  "oauth2_client_credentials": [
+   {
+    "id": "token_url",
+    "kind": "https",
+    "sample": "https://api.example.com/token"
+   },
+   {
+    "id": "client_id",
+    "kind": "secret"
+   },
+   {
+    "id": "client_secret",
+    "kind": "secret"
+   }
+  ],
+  "oauth2_lwa": [
+   {
+    "id": "client_id",
+    "kind": "secret"
+   },
+   {
+    "id": "client_secret",
+    "kind": "secret"
+   },
+   {
+    "id": "refresh_token",
+    "kind": "secret"
+   }
+  ],
+  "oauth2_user": [
+   {
+    "id": "client_id",
+    "kind": "secret"
+   },
+   {
+    "id": "client_secret",
+    "kind": "secret"
+   }
+  ],
+  "service_account_jwt": [
+   {
+    "id": "service_account",
+    "kind": "secret"
+   },
+   {
+    "id": "private_key",
+    "kind": "secret"
+   }
+  ],
+  "sftp_key": [
+   {
+    "id": "user",
+    "kind": "secret"
+   },
+   {
+    "id": "private_key",
+    "kind": "secret"
+   }
+  ],
+  "signed_hmac": [
+   {
+    "id": "key_id",
+    "kind": "secret"
+   },
+   {
+    "id": "signing_secret",
+    "kind": "secret"
+   }
+  ],
+  "signed_jwt": [
+   {
+    "id": "key_id",
+    "kind": "secret"
+   },
+   {
+    "id": "private_key",
+    "kind": "secret"
+   }
+  ],
+  "signed_requests": [
+   {
+    "id": "key_id",
+    "kind": "secret"
+   },
+   {
+    "id": "private_key",
+    "kind": "secret"
+   }
+  ],
+  "signed_rsa": [
+   {
+    "id": "key_id",
+    "kind": "secret"
+   },
+   {
+    "id": "private_key",
+    "kind": "secret"
+   }
+  ],
+  "signed_sha256": [
+   {
+    "id": "merchant_id",
+    "kind": "secret"
+   },
+   {
+    "id": "signing_secret",
+    "kind": "secret"
+   }
+  ],
+  "signed_sha512": [
+   {
+    "id": "merchant_id",
+    "kind": "secret"
+   },
+   {
+    "id": "signing_secret",
+    "kind": "secret"
+   }
+  ],
+  "subscription_key_basic": [
+   {
+    "id": "user",
+    "kind": "secret"
+   },
+   {
+    "id": "password",
+    "kind": "secret"
+   },
+   {
+    "id": "subscription_key",
+    "kind": "secret"
+   }
+  ],
+  "token_grant": [
+   {
+    "id": "app_key",
+    "kind": "secret"
+   },
+   {
+    "id": "app_secret",
+    "kind": "secret"
+   },
+   {
+    "id": "user",
+    "kind": "secret"
+   },
+   {
+    "id": "password",
+    "kind": "secret"
+   }
+  ],
+  "token_header": [
+   {
+    "id": "header_name",
+    "kind": "name",
+    "sample": "X-Api-Key"
+   },
+   {
+    "id": "token",
+    "kind": "secret"
+   }
+  ],
+  "token_in_path": [
+   {
+    "id": "token",
+    "kind": "secret"
+   }
+  ],
+  "via_msp": [
+   {
+    "id": "partner_code",
+    "kind": "secret"
+   },
+   {
+    "id": "api_key",
+    "kind": "secret"
+   }
+  ]
+ }
+}

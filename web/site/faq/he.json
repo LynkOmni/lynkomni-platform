@@ -1,0 +1,255 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "he",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "מה זה LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni עוזר לכם לנהל את העסק, את הכסף ואת החיים, הכול מאפליקציה אחת, במצב מקוון או לא מקוון."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "אפשר להמשיך למכור בלי אינטרנט?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "כן. המכירות נשמרות בבטחה במכשיר ונשלחות ברגע שהחיבור חוזר."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "מה פירוש בתור, נשלח, התקבל, אושר ונכשל?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "אלה חמשת המצבים של כל דבר שאתם שולחים."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "האם LynkOmni מחזיק את הכסף שלי?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "לא. שותפים מורשים מחזיקים ומעבירים כסף, לעולם לא LynkOmni."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "מה LynkOmni שומר במכשיר שלי?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "רק מה שמשאיר אתכם מחוברים, הבחירות שלכם ועבודה שעדיין לא שלחתם."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "למה LynkOmni מבקש את השם החוקי שלי?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "החוק ושותפים מורשים צריכים לדעת של מי החשבון. כל השאר רואים רק את שם התצוגה ואת שם המשתמש שלכם."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "אפשר להמשיך עם Google, Microsoft או Apple?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "כן. אתם עדיין מאשרים את מספר הטלפון בקוד משלו ובוחרים שם משתמש משלכם."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "אני לא מצליח להיכנס. מה אפשר לעשות?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "בחרו לא מצליחים להיכנס? במסך הכניסה. הוא מציג את דרכי החזרה שהגדרתם, החזקה ביותר ראשונה."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "מה זה LynkOmni Lite?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "אותה אפליקציה, בגרסה קלה יותר לטלפונים עם מעט מקום או חיבור חלש."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "מה פירוש השמות של Lynk?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "כל שם Lynk מוצג עם מילה פשוטה שאומרת מה הוא עושה."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "איך מדווחים על בעיה או על משהו לא בטוח?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "השתמשו בדיווח במודעה, בחנות, בהודעה או בפרופיל. הדיווח שלכם מקבל מספר אסמכתה משלו ואפשר לעקוב אחרי מצבו."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "איך אדע אם יש בעיה בשירות?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "פתחו את status.lynkomni.com. הוא מציג כל שירות עבור המדינה שלכם ומה עדיין פועל."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "איך מגיעים לאדם?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "פתחו כאן שאלה ובחרו עדיין צריך עזרה. מה ששאלתם ומה שקראתם עובר איתכם."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "איך נפגשים בבטחה עם קונה או מוכר?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "היפגשו באור יום במקום ציבורי הומה, ובדקו את הפריט לפני שאתם משלמים."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "איך מזהים הצעת עבודה מזויפת?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "מעסיק אמיתי לעולם לא מבקש מכם לשלם כדי לקבל עבודה."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "איך שוכרים בית בבטחה?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ראו את הבית ובדקו מי הבעלים לפני שאתם משלמים משהו."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "איך שומרים על הימורים בשליטה?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "החליטו לפני שמתחילים כמה כסף וזמן אתם יכולים להרשות לעצמכם להפסיד, ועצרו כשמגיעים לשם."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "איפה הכסף שלי?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "פתחו את המעקב. הוא מראה לאיזה שלב הגיע התשלום או ההמרה שלכם."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "אפשר להביא את הרשומות שלי ממערכת אחרת?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "כן. שלחו קובץ, ודוח מראה מה לתקן לפני שמשהו נשמר."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "מישהו יכול לראות איך הצבעתי?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "לא. הבחירה שלכם ננעלת במכשיר שלכם לפני שהיא נשלחת."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "האם אדם יכול לבחון שוב החלטה לגביי?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "כן. עונה לכם מישהו שלא השתתף בהחלטה."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "למה אני רואה פרסומות?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "הפרסומות עוזרות לממן את התוכנית החינמית. בתוכניות בתשלום אין פרסומות."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "מי יכול לראות איפה אני?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "רק האנשים שאתם משתפים, לזמן שתבחרו."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "איך מפנים מקום בטלפון?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "פתחו את האחסון באפליקציה והסירו שירותים שאינכם משתמשים בהם."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "האם האימייל הזה באמת מ-LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni לעולם לא מבקשת בהודעה את הסיסמה, ה-PIN או הקודים שלכם."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "איך LynkAssist עובד?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "הוא עונה מתוך העזרה של LynkOmni ומהרשומות שלכם, ואומר עד כמה הוא בטוח."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "בדיקה לגביי לא עברה. מה אפשר לעשות?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "אתם רואים מה לא עבר, למה, ואיך לתקן."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "מתי משלמים על הימור זוכה?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "כשחברת ההימורים מאשרת את הכרטיס. אז החנות משלמת לכם פעם אחת."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "מישהו משתמש בשם או בתעודה שלי. מה עושים?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "דווחו על כך בדף הבטיחות. אם מישהו נכנס לחשבון שלכם, נעלו אותו."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "איך מדווחים על מודעה?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "בוחרים \"דיווח על המודעה הזו\" מתחת למודעה ואומרים למה."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "למה הופסקה המודעה שלי?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "אדם מצא שהיא מפירה כלל. אנחנו אומרים איזה ולמה."
+   }
+  }
+ ]
+}

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
+ "source_sha256": "e69f2482e14d0c3b0dd80dd88ae22bdbe79d3c1ee3c1d89c2355a7633f4da4a7",
  "texts": {
   "account": "Cont",
   "active": "Activ",
@@ -49,6 +49,7 @@
   "auto_low_float_warning": "Avertizare de fond de schimb scăzut",
   "auto_low_stock_reorder": "Fă o ciornă de reaprovizionare când stocul e scăzut",
   "auto_negative_stock_flag": "Semnalează stocul sub zero",
+  "auto_paper_low_reorder": "Pregătește o comandă de hârtie când o imprimantă are puțină",
   "auto_product_from_photo": "Produs dintr-o fotografie",
   "auto_receipt_delivery": "Trimiteți bonul ales de client",
   "auto_reorder_one_tap": "Comandă din nou cu o singură atingere",
@@ -245,7 +246,6 @@
   "it_cards": "Carduri",
   "it_cash_book": "Registru de casă",
   "it_cash_expected": "Numerarul pe care ar trebui să-l aveți",
-  "it_checks": "Verificări",
   "it_collect_code": "Codul coletului sau codul de ridicare",
   "it_commissions": "Comisioane",
   "it_confirmed": "Confirmat",
@@ -258,6 +258,7 @@
   "it_data_privacy": "Date și confidențialitate",
   "it_data_saver": "Economisire date",
   "it_data_sharing": "Partajarea datelor",
+  "it_developers": "Aplicații și dezvoltatori",
   "it_devices": "Dispozitive",
   "it_directory": "Lista clienților",
   "it_documents": "Documente și semnare",
@@ -792,11 +793,13 @@
   "why_day_close_prepare": "Ați închis ziua, așa că rezumatul a fost pregătit ca să îl verificați.",
   "why_low_stock_reorder": "Unele produse au atins nivelul de reaprovizionare, așa că s-a făcut o ciornă de comandă. Nu se trimite nimic până nu confirmați.",
   "why_negative_stock_flag": "O vânzare a dus un produs sub zero. Vânzarea a trecut; numărați produsul ca să corectați.",
+  "why_paper_low_reorder": "O imprimantă are puțină hârtie, așa că s-a pregătit o comandă. Nimic nu se trimite până nu confirmați.",
   "wipe_help": "Un dispozitiv revocat nu mai funcționează imediat, iar datele lui sunt șterse la următoarea conectare.",
   "works_anywhere": "O singură aplicație pentru afacerea, banii și viața ta de fiecare zi, cu sau fără internet.",
   "write_message": "Scrieți un mesaj",
   "wrong_code": "Cod greșit. Încercați din nou.",
   "your_data_yours": "Datele sunt ale dumneavoastră. Exportați-le oricând.",
-  "your_phone": "Numărul tău de telefon"
+  "your_phone": "Numărul tău de telefon",
+  "it_checks": "Verificări"
  }
 }

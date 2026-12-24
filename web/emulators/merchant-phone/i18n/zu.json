@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
+ "source_sha256": "e69f2482e14d0c3b0dd80dd88ae22bdbe79d3c1ee3c1d89c2355a7633f4da4a7",
  "texts": {
   "account": "I-akhawunti",
   "active": "Kuyasebenza",
@@ -49,6 +49,7 @@
   "auto_low_float_warning": "Isexwayiso semali yokusebenza ephansi",
   "auto_low_stock_reorder": "Bhala i-oda kabusha uma isitoko siphansi",
   "auto_negative_stock_flag": "Phawula isitoko esingaphansi kweqanda",
+  "auto_paper_low_reorder": "Lungisa i-oda lephepha uma iphrinta isizophelelwa",
   "auto_product_from_photo": "Umkhiqizo osuka esithombeni",
   "auto_receipt_delivery": "Thumela irisidi ekhethwe yikhasimende",
   "auto_reorder_one_tap": "I-oda kabusha ngokuthepha kanye",
@@ -245,7 +246,6 @@
   "it_cards": "Amakhadi",
   "it_cash_book": "Incwadi kakheshi",
   "it_cash_expected": "Ukheshi okufanele ube nawo",
-  "it_checks": "Ukuhlola",
   "it_collect_code": "Ikhodi yephasela noma i-Collect Pass",
   "it_commissions": "Amakhomishini",
   "it_confirmed": "Kuqinisekisiwe",
@@ -258,6 +258,7 @@
   "it_data_privacy": "Idatha nobumfihlo",
   "it_data_saver": "Ukonga idatha",
   "it_data_sharing": "Ukwabelana ngedatha",
+  "it_developers": "Izinhlelo nonjiniyela",
   "it_devices": "Amadivayisi",
   "it_directory": "Uhlu lwamakhasimende",
   "it_documents": "Amadokhumenti nokusayina",
@@ -792,11 +793,13 @@
   "why_day_close_prepare": "Uvale usuku, ngakho isifinyezo silungiselwe ukuthi usihlole.",
   "why_low_stock_reorder": "Eminye imikhiqizo ifinyelele ezingeni le-oda kabusha, ngakho kwenziwe i-oda elisalungiswa. Akukho okuthunyelwayo uze uqinisekise.",
   "why_negative_stock_flag": "Ukuthengisa kwehlise umkhiqizo ngaphansi kweqanda. Ukuthengisa kudlulile; bala umkhiqizo ukuze ukulungise.",
+  "why_paper_low_reorder": "Iphrinta isizophelelwa yiphepha, ngakho kulungiswe i-oda. Akukho okuthunyelwayo uze uqinisekise.",
   "wipe_help": "Idivayisi ehoxisiwe iyeka ukusebenza ngokushesha futhi idatha yayo isulwa lapho ixhuma futhi.",
   "works_anywhere": "Uhlelo lokusebenza olulodwa lokuphatha ibhizinisi lakho, imali yakho nempilo yansuku zonke, kunayo noma kungekho i-inthanethi.",
   "write_message": "Bhala umlayezo",
   "wrong_code": "Ikhodi ayilungile. Zama futhi.",
   "your_data_yours": "Idatha yakho ingeyakho. Yikhiphe noma nini.",
-  "your_phone": "Inombolo yakho yocingo"
+  "your_phone": "Inombolo yakho yocingo",
+  "it_checks": "Ukuhlola"
  }
 }

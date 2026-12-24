@@ -1,0 +1,255 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "ms",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Apakah itu LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni membantu anda menguruskan perniagaan, wang dan kehidupan anda, semuanya daripada satu aplikasi, dalam talian atau luar talian."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bolehkah saya terus menjual tanpa internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ya. Jualan disimpan dengan selamat pada peranti dan dihantar sebaik sahaja sambungan kembali."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Apakah maksud dalam giliran, dihantar, diterima, disahkan dan gagal?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Itulah lima keadaan bagi semua yang anda hantar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Adakah LynkOmni memegang wang saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tidak. Rakan kongsi berlesen yang memegang dan memindahkan wang, bukan LynkOmni."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Apakah yang disimpan LynkOmni pada peranti saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hanya apa yang mengekalkan anda log masuk, pilihan anda sendiri dan kerja yang belum anda hantar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mengapa LynkOmni meminta nama sah saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Peraturan dan rakan kongsi berlesen perlu tahu siapa pemilik sesebuah akaun. Orang lain hanya melihat nama paparan dan nama pengguna anda."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bolehkah saya teruskan dengan Google, Microsoft atau Apple?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ya. Anda tetap mengesahkan nombor telefon dengan kodnya sendiri dan memilih nama pengguna sendiri."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Saya tidak boleh log masuk. Apa yang boleh saya buat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pilih Tidak boleh log masuk? pada skrin log masuk. Ia menunjukkan cara kembali yang telah anda sediakan, yang paling kukuh dahulu."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Apakah itu LynkOmni Lite?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Aplikasi yang sama, dihantar lebih ringan untuk telefon dengan ruang kecil atau sambungan lemah."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Apakah maksud nama Lynk?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Setiap nama Lynk dipaparkan dengan perkataan mudah yang menyatakan fungsinya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimanakah saya melaporkan masalah atau sesuatu yang tidak selamat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gunakan Laporkan pada tawaran, kedai, mesej atau profil. Laporan anda mendapat rujukannya sendiri dan anda boleh mengikuti statusnya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimanakah saya tahu jika sesuatu perkhidmatan bermasalah?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buka status.lynkomni.com. Ia menunjukkan setiap perkhidmatan untuk negara anda dan apa yang masih berfungsi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimanakah saya menghubungi seseorang?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buka satu soalan di sini dan pilih Masih perlukan bantuan. Apa yang anda tanya dan apa yang anda baca pergi bersama anda."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana bertemu pembeli atau penjual dengan selamat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Jumpa pada waktu siang di tempat awam yang ramai, dan periksa barang sebelum membayar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana mengesan kerja palsu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Majikan sebenar tidak pernah meminta anda membayar untuk mendapat kerja."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana menyewa rumah dengan selamat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Lihat rumah itu dan pastikan siapa pemiliknya sebelum membuat sebarang bayaran."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana mengawal pertaruhan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tetapkan sebelum bermula berapa banyak wang dan masa yang anda sanggup hilang, dan berhenti apabila mencapainya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Di mana wang saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buka Jejak. Ia menunjukkan langkah yang dicapai oleh bayaran atau tukaran anda."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bolehkah saya bawa rekod dari sistem lain?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ya. Hantar satu fail, dan laporan menunjukkan perkara yang perlu dibetulkan sebelum disimpan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bolehkah sesiapa melihat undi saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tidak. Pilihan anda dikunci pada peranti anda sendiri sebelum dihantar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bolehkah manusia menyemak semula keputusan tentang saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ya. Anda dijawab oleh orang yang tidak terlibat dalam keputusan itu."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mengapa saya melihat iklan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Iklan membantu membiayai pelan percuma. Pelan berbayar tiada iklan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Siapa boleh melihat lokasi saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hanya orang yang anda kongsi, untuk tempoh yang anda pilih."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana mengosongkan ruang pada telefon saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buka Storan dalam aplikasi dan buang perkhidmatan yang tidak digunakan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Adakah e-mel ini memang daripada LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni tidak pernah meminta kata laluan, PIN atau kod anda dalam mesej."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimanakah LynkAssist berfungsi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkAssist menjawab daripada bantuan LynkOmni dan rekod anda, serta menyatakan sejauh mana ia pasti."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Satu semakan tentang saya tidak lulus. Apa yang boleh saya buat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Anda melihat perkara yang tidak lulus, sebabnya, dan cara membetulkannya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bilakah pertaruhan yang menang dibayar?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Apabila syarikat pertaruhan mengesahkan tiket. Kedai kemudian membayar anda sekali."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Seseorang menggunakan nama atau pengenalan saya. Apa perlu saya buat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Laporkan di halaman keselamatan. Jika seseorang memasuki akaun anda, kunci akaun itu."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana saya melaporkan iklan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pilih Laporkan iklan ini di bawah iklan dan nyatakan sebabnya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mengapa iklan saya dihentikan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Seseorang mendapati iklan itu melanggar peraturan. Kami memberitahu anda yang mana dan sebabnya."
+   }
+  }
+ ]
+}

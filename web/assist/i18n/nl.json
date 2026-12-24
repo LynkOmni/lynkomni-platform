@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "a8f46e162fc12235e3c9941bdfe9c47c9b2336208e1b3865b962884dbbb6af28",
+ "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
  "texts": {
   "at_across_title": "Alle diensten vragen",
   "at_after": "Na",
@@ -113,6 +113,24 @@
   "at_w_payment_failing": "Deze betaling mislukt steeds.",
   "at_w_price_below_cost": "Deze prijs ligt onder wat het je kostte ({cost}).",
   "at_w_stock_low": "Dit product ligt onder het bestelniveau.",
-  "at_what": "Wat"
+  "at_what": "Wat",
+  "aw_btn": "Dat klopt niet",
+  "aw_r_unsafe": "Dit kan iemand schaden",
+  "aw_desk": "Antwoorden die als fout zijn gemeld",
+  "aw_n": "Meldingen: {n}",
+  "aw_fixed": "Het antwoord is verbeterd",
+  "aw_right": "Het antwoord is juist",
+  "aw_second": "Iemand anders moet beslissen.",
+  "aw_first": "Publiceer eerst het verbeterde artikel.",
+  "aw_hint": "De regel is vorige week veranderd",
+  "aw_ask": "Wat was er mis?",
+  "aw_r_fact": "Het is niet waar",
+  "aw_r_old": "Het is verouderd",
+  "aw_r_other": "Het gaf geen antwoord op mijn vraag",
+  "aw_r_hard": "Het was moeilijk te volgen",
+  "aw_when": "Iemand bekijkt het uiterlijk {when}.",
+  "aw_offline": "U bent offline. Wat u schrijft, wordt bewaard en verzonden als u weer online bent.",
+  "aw_why": "Schrijf waarom.",
+  "aw_need": "Schrijf eerst waarom."
  }
 }

@@ -38,6 +38,17 @@ class Register(unittest.TestCase):
         self.assertEqual(set(REGISTER["never_audiences"]), {"child", "household"})
         self.assertFalse(set(PLACES) & never, "a place can never also be a protected screen")
 
+    def test_stations_cameras_gates_and_journeys(self):
+        """ADS AND COVERAGE (blueprint 93, owner 2026-11-26): the new places, and what stays free of ads there."""
+        for place in ("station_price_sign", "station_listing", "cctv_installer_listing", "public_camera_page", "gate_lane_idle", "parking_receipt_footer",
+                      "gate_pass_offer", "stop_board", "rider_between_trips", "route_services"):
+            self.assertIn(place, PLACES)
+        for must in ("fuel_and_charging", "emergency_stop", "video", "alarm", "evidence", "control_room", "video_wall", "guard_screen", "toll", "parking_payment",
+                     "hospital", "driver_on_duty", "sos", "theft", "crash", "overdue", "school_bus", "family_safety", "air_cockpit", "flight_ops", "sea_bridge", "betting"):
+            self.assertIn(must, REGISTER["never"])
+        self.assertEqual(REGISTER["never_used"], ["position", "number_plate", "face", "video", "sound"])
+        self.assertFalse([p for p in REGISTER["places"] if p["family"] == "lynkbet" or p["build_section"] in ("4B", "7B", "8B", "9B", "10")])
+
     def test_categories_and_numbers(self):
         c = REGISTER["categories"]
         for must in ("gambling", "adult", "tobacco", "weapons", "political"):
@@ -105,9 +116,9 @@ class Rules(unittest.TestCase):
 
     def test_reports_from_three_shops_pause_the_campaign(self):
         cid = self.camp()
-        self.assertFalse(self.a.report_ad("m1", cid, "misleading")["paused"])
-        self.a.report_ad("m2", cid, "misleading")
-        self.assertTrue(self.a.report_ad("m3", cid, "misleading")["paused"])
+        self.assertFalse(self.a.report_ad("m1", cid, "untrue")["paused"])
+        self.a.report_ad("m2", cid, "untrue")
+        self.assertTrue(self.a.report_ad("m3", cid, "untrue")["paused"])
         self.assertIsNone(self.a.select("m1", "pos_idle"))
 
     def test_merchant_earnings_add_up(self):

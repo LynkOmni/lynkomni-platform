@@ -523,10 +523,6 @@
    "side": "external"
   },
   {
-   "address": "/external/business/orders",
-   "side": "external"
-  },
-  {
    "address": "/external/support",
    "side": "external"
   },
@@ -640,6 +636,10 @@
   },
   {
    "address": "/guard/rentals",
+   "side": "internal"
+  },
+  {
+   "address": "/guard/gate",
    "side": "internal"
   },
   {
@@ -1220,6 +1220,22 @@
   },
   {
    "address": "/external/check",
+   "side": "external"
+  },
+  {
+   "address": "/map",
+   "side": "internal"
+  },
+  {
+   "address": "/external/map",
+   "side": "external"
+  },
+  {
+   "address": "/guard/rounds",
+   "side": "internal"
+  },
+  {
+   "address": "/external/business/orders",
    "side": "external"
   },
   {
@@ -1825,10 +1841,6 @@
    "kind": "storefront_only"
   },
   {
-   "path": "/external/business/orders",
-   "kind": "storefront_only"
-  },
-  {
    "path": "/external/support",
    "kind": "storefront_only"
   },
@@ -1943,6 +1955,10 @@
   {
    "path": "/guard/rentals",
    "kind": "mirrored"
+  },
+  {
+   "path": "/guard/gate",
+   "kind": "workspace_only"
   },
   {
    "path": "/external/tracking",
@@ -2523,6 +2539,22 @@
   {
    "path": "/external/check",
    "kind": "mirrored"
+  },
+  {
+   "path": "/map",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/map",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/guard/rounds",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/external/business/orders",
+   "kind": "storefront_only"
   }
  ],
  "twins": [
@@ -2953,6 +2985,10 @@
   {
    "workspace": "/check",
    "storefront": "/external/check"
+  },
+  {
+   "workspace": "/map",
+   "storefront": "/external/map"
   }
  ]
 }

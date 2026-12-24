@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "93ac77e69fe1f55a89f3870f71cac56af944302a8ea58cf74af233e0d9a315ab",
+ "source_sha256": "6ad37e424bf99faf1faf80019ae139e0a1b526fc90bbb438de52d40830bea7f3",
  "texts": {
   "bp_agree": "{n}. 我同意",
   "bp_alert": "有一則安全提醒待讀。打開訊息查看。",
@@ -22,6 +22,7 @@
   "bp_enter_pin": "請輸入你的 PIN：",
   "bp_handed": "客服人員會打電話或傳訊息給你。你的案件編號是 {case}。",
   "bp_help": "{n}. 說明",
+  "bp_help_articles": "{n}. 說明文章",
   "bp_help_link": "{n}. 傳連結給我",
   "bp_help_person": "{n}. 與真人客服交談",
   "bp_help_pin_help": "{n}. 我忘了 PIN",

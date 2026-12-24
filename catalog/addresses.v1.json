@@ -167,6 +167,8 @@
   "/legal/terms",
   "/loyalty",
   "/marketing",
+  "/marketplace",
+  "/marketplace/delivery",
   "/motion",
   "/motion/air",
   "/motion/land",
@@ -189,8 +191,11 @@
   "/solutions",
   "/solutions/companies",
   "/solutions/individuals",
+  "/solutions/large-organisations",
   "/solutions/merchants",
   "/solutions/organisations",
+  "/solutions/public-bodies",
+  "/solutions/schools",
   "/solutions/suppliers",
   "/start",
   "/stock",
@@ -204,7 +209,59 @@
   "/trust/security",
   "/voting",
   "/check",
-  "/verify"
+  "/verify",
+  "/map",
+  "/ads/policy",
+  "/hardware/check",
+  "/faq/how-lynkassist-works",
+  "/voting/demo",
+  "/voting/directory",
+  "/voting/oversight",
+  "/voting/security",
+  "/voting/transparency",
+  "/voting/verify",
+  "/availability",
+  "/pricing/compare",
+  "/{product}/pricing",
+  "/{product}/features/{feature}",
+  "/tools",
+  "/tools/camera-planner",
+  "/tools/chat-button",
+  "/tools/buy-button",
+  "/tools/loan-calculator",
+  "/tools/margin-calculator",
+  "/tools/qr-code-maker",
+  "/glossary",
+  "/glossary/{term}",
+  "/industries",
+  "/industries/clinics",
+  "/industries/construction",
+  "/industries/farms",
+  "/industries/hotels",
+  "/industries/pharmacies",
+  "/industries/restaurants",
+  "/industries/salons",
+  "/industries/transport",
+  "/templates",
+  "/templates/credit-note",
+  "/templates/delivery-note",
+  "/templates/invoice",
+  "/templates/payslip",
+  "/templates/purchase-order",
+  "/templates/quote",
+  "/templates/receipt",
+  "/templates/timesheet",
+  "/check/coverage",
+  "/about/facts",
+  "/assistant/quality",
+  "/comparisons",
+  "/comparisons/online-only-tills",
+  "/comparisons/paper-records",
+  "/comparisons/separate-apps",
+  "/comparisons/spreadsheets",
+  "/hardware/works-with",
+  "/hardware/guides",
+  "/hardware/order"
  ],
  "app_paths": [
   "/accounting",
@@ -337,7 +394,6 @@
   "/external/stock/listings/new",
   "/external/stock/listings/{LOLST}",
   "/external/business/money/payouts",
-  "/external/business/orders",
   "/external/support",
   "/tracking",
   "/tracking/shipments",
@@ -367,6 +423,7 @@
   "/protection/incidents",
   "/protection/incidents/{LOSNT}",
   "/guard/rentals",
+  "/guard/gate",
   "/external/tracking",
   "/external/tracking/shipments",
   "/external/tracking/shipments/new",
@@ -511,7 +568,11 @@
   "/external/motion/checks",
   "/external/motion/checks/new",
   "/check",
-  "/external/check"
+  "/external/check",
+  "/map",
+  "/external/map",
+  "/guard/rounds",
+  "/external/business/orders"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -607,7 +668,9 @@
   "/{username}/certificates/{LODOC}",
   "/{username}/betting",
   "/track/shared",
-  "/{username}/check"
+  "/{username}/check",
+  "/{username}/chat",
+  "/{username}/map"
  ],
  "username_rule": {
   "format": "instagram",
@@ -750,7 +813,8 @@
    "/motion/jobs",
    "/motion/checks",
    "/motion/checks/new",
-   "/check"
+   "/check",
+   "/map"
   ],
   "storefront_only": [
    "/external/academy/listings",
@@ -823,6 +887,8 @@
    "/guard/assets",
    "/guard/assets/new",
    "/guard/assets/{LOAST}",
+   "/guard/gate",
+   "/guard/rounds",
    "/protection/alerts",
    "/protection/incidents",
    "/protection/incidents/{LOSNT}",
@@ -869,7 +935,8 @@
     "shop.lynkomni.com/track/{LOTKT}",
     "shop.lynkomni.com/{username}/surveys/{LOSRV}",
     "shop.lynkomni.com/{username}/certificates/{LODOC}",
-    "shop.lynkomni.com/{username}/check"
+    "shop.lynkomni.com/{username}/check",
+    "shop.lynkomni.com/{username}/chat"
    ]
   }
  },
@@ -1045,6 +1112,10 @@
   },
   "languages": {
    "default": "en",
+   "folders": {
+    "hr": "hr-hr"
+   },
+   "folders_rule": "A language folder is the language's code in small letters. Where that code is already the address of a product (/hr is LynkHR), the folder is the full standard code with the country instead (/hr-hr for Croatian), so one address never means two pages; tests/test_address_system.py checks every language against every address.",
    "rule": "English at the root of lynkomni.com; every other language in a folder of its lowercase standard code (/fr/pricing, /pt-br/accounting), every page listing all its language versions with English as the default. Never an automatic redirect by place or browser; a bar offers the person's language. A seller's Storefront has a language folder only for pages the seller has translated. App, account, pay and shop addresses never change by language."
   },
   "items": {

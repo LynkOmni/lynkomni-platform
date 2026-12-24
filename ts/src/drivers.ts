@@ -4,7 +4,7 @@
 export interface DriverRelease { version: string; kind: "security" | "required" | "normal"; released_at: number }
 export interface DriverKind { id: string; connections: string[]; virtual: string | null; certified_by?: string; no_stand_in?: string; standards?: string[]; file_instead: string | null }
 export type DriverHwState = "connected" | "not_connected" | "needs_update" | "overdue" | "not_working";
-export interface DriverIntakeRules { came_in: string[]; ladder_came_in: Record<string, string>; by_hand: { reasons: string[]; pin_kinds: string[]; pin_roles: string[]; never: string[] }; no_shortcut: Record<string, string>; touches: Record<string, string[] | string>; files: { max_bytes: number; types: Record<string, string[]>; photo_types: string[]; refused: string[]; states: string[] }; paper_forms: Record<string, string[] | string>; memory: { kinds: string[] } }
+export interface DriverIntakeRules { came_in: string[]; ladder_came_in: Record<string, string>; by_hand: { reasons: string[]; pin_kinds: string[]; pin_roles: string[]; never: string[] }; no_shortcut: Record<string, string>; touches: Record<string, string[] | string>; files: { max_bytes: number; types: Record<string, string[]>; photo_types: string[]; refused: string[]; states: string[] }; paper_forms: Record<string, string[] | string>; memory: { kinds: string[] }; fix: { steps: Record<string, string[]>; extra: Record<string, { after: string; conditions: string[]; kinds: string[] }> } }
 export interface DriverRegister extends Partial<DriverIntakeRules> { pack: DriverRelease & { name: string; signed: string }; previous: DriverRelease[]; update_days: Record<string, number>; where: { online: string; offline: string }; kinds: DriverKind[]; roles: Record<string, { kind: string; ways: string[]; stand_in?: string }>; states: DriverHwState[]; ladder: string[]; speed_targets_ms: Record<string, number>; conditions: Record<string, { state: DriverHwState; warning: string | null; kinds?: string[]; connections?: string[] }>; stand_in_states: DriverHwState[]; future: { interface_version: number; retire_notice_months: number; never_dropped_while_used: boolean; new_kinds_by_register_only: boolean } }
 export interface DriverState { state: "not_installed" | "current" | "available" | "overdue"; latest: string; deadline: number | null; kind?: string; hardware: "on" | "virtual" }
 const DAY = 86400;
@@ -149,4 +149,9 @@ export function joinMemory(seen: [string, number][], records: { device: string; 
     have.add(key); joined.push(rec);
   }
   return { joined, duplicates };
+}
+/** The plain steps behind Fix this for one piece in one condition (D30, D76), in order. */
+export function fixSteps(r: DriverRegister, role: string, condition: string): string[] {
+  const kind = roleKind(r, role) ?? "", extra = Object.entries(r.fix?.extra ?? {});
+  return (r.fix?.steps[condition] ?? []).flatMap((s) => [s, ...extra.filter(([, e]) => e.after === s && e.conditions.includes(condition) && e.kinds.includes(kind)).map(([x]) => x)]);
 }

@@ -23,6 +23,10 @@ class Platform(_Base):
         s.credit, s.shopqr, s.receipts, s.staff = Credit(s.c), ShopQR(s.c), Receipts(s.c), Staff(s.c)
         s.assistant = Assistant(s.c, s.accountant, s.inventory, s.credit, s.rights, ai)
         s.control = ControlCenter(s.c)
+        from services.assist_quality import AssistQuality
+        from services.check_desk import CheckDesk
+        s.check_desk = s.control.check_desk = CheckDesk(s)     # LynkCheck's staff review desk (build section 12, table 117.16)
+        s.assist_quality = AssistQuality(s)                    # LynkAssist's quality desk and safety switches (build section 12, table 75.9)
         s.services = ServiceCatalog(s.c, s.payments, s.rights, s.control)
         s.ads = Ads(s.c, s.control)
         s.billing = Billing(s.c, s.control)
@@ -73,6 +77,8 @@ class Platform(_Base):
         s.vote = Voting(s)                                    # LynkVote in the cloud (VOTE UPDATE, section 4 step E2)
         from services.office_chat import OfficeChat
         s.office_chat = OfficeChat(s)                         # the office services in a customer conversation (section 4 step D4c)
+        from services.attachments import Attachments
+        s.attachments = Attachments(s)                        # files in every chat and support request (ATTACH UPDATE 94, build section 6)
         from services.flow import Flow
         from identity.account import Account
         from identity.automations import register as register_section_2
@@ -166,8 +172,17 @@ class Platform(_Base):
         register_person_7(s.flow, s)
         from services.location import PositionStore
         s.location = PositionStore(s)                         # the one encrypted, time-limited place a position is kept (LOCATION UPDATE, section 7B)
+        from services.map_cloud import MapCloud, register as register_map_7b
+        s.map_cloud = MapCloud(s)                             # LynkMap in the cloud and its automations (MAP, section 7B)
+        register_map_7b(s.flow, s)
         from services.site_automations import register as register_site_5
         register_site_5(s.flow, s)                            # the website's plan finder and sales questions (build section 5)
+        from services.public_check import FakeReports, register as register_check_5
+        s.fake_reports = FakeReports(s)                       # Report a fake on lynkomni.com/verify (LynkCheck, build section 5)
+        register_check_5(s.flow, s)
+        from services.developers import Developers, register as register_dev_11
+        s.developers = Developers(s)                          # LynkDev: the one front door of every API (blueprint 50 and 92; section 11)
+        register_dev_11(s.flow, s)
     def mesh_for(s, ccbox, **kw):
         """A mesh relay whose state is saved in this platform's database."""
         from services.improvements import MeshRelay

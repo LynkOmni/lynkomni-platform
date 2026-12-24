@@ -223,6 +223,9 @@ export const IDEAS = {
   "dont_ask_again_everywhere": true,
   "recommend_yearly": {
    "scale_max": 10,
+   "for_min": 9,
+   "against_max": 6,
+   "every_days": 365,
    "counts_in_monthly_limit": true
   }
  },
@@ -479,6 +482,10 @@ export const IDEA_SERVICES: Record<string, { family: string; name: string }> = {
   "family": "lynkjobs",
   "name": "LynkJobs"
  },
+ "lynkmap": {
+  "family": "lynkmap",
+  "name": "LynkMap"
+ },
  "lynkops": {
   "family": "lynkops",
   "name": "LynkOps"
@@ -538,6 +545,10 @@ export const IDEA_SERVICES: Record<string, { family: string; name: string }> = {
  "lynkvote": {
   "family": "lynkvote",
   "name": "LynkVote"
+ },
+ "map": {
+  "family": "lynkmap",
+  "name": "LynkMap"
  },
  "marketing": {
   "family": "lynkgrow",

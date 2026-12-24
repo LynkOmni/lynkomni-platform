@@ -57,7 +57,8 @@ class Site(unittest.TestCase):
         text = open(os.path.join(ROOT, "web", "site", "sitemap.xml"), encoding="utf-8").read()
         locs = re.findall(r"<loc>([^<]+)</loc>", text)
         built = [p for p in SEARCH["pages"] if p["status"] == "built"]
-        self.assertEqual(len(locs), len(built) * 51)
+        own = [p for p in built if p["kind"] == "product"]                  # each product's own Pricing page is listed too (110.9)
+        self.assertEqual(len(locs), (len(built) + len(own)) * 51)
         self.assertNotIn("https://lynkomni.com/about/leadership</loc>", text)
         robots = open(os.path.join(ROOT, "web", "site", "robots.txt"), encoding="utf-8").read()
         self.assertIn("Sitemap: https://lynkomni.com/sitemap.xml", robots)

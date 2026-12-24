@@ -1415,7 +1415,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/developers.py"
   },
   {
    "id": "app-automations",
@@ -1449,7 +1450,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/developers.py"
   },
   {
    "id": "usage-alert",
@@ -1465,7 +1467,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/developers.py"
   },
   {
    "id": "docs-assistant",
@@ -1614,7 +1617,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/control.py ControlCenter.watch"
   },
   {
    "id": "message-orchestrator",
@@ -2493,7 +2497,7 @@
    "build_section": "3B",
    "family": "lynkqueue",
    "min_tier": "free",
-   "trigger": "schedule:closing",
+   "trigger": "schedule:hourly",
    "action": "Closes tickets still waiting at closing as \"Not served today\"",
    "level": "auto",
    "assist": null,
@@ -3895,32 +3899,6 @@
    "consent": "transactional"
   },
   {
-   "id": "subscription-payment",
-   "area": "Customer app and shop",
-   "build_section": 7,
-   "family": "lynkcheckout",
-   "min_tier": "pro",
-   "trigger": "schedule:daily",
-   "action": "Tell a subscriber before each payment, then ask the provider under their own capped instruction; hold anything else",
-   "level": "auto",
-   "assist": null,
-   "touches": [
-    "money"
-   ],
-   "customer_message": true,
-   "offline": false,
-   "default": "on",
-   "standing_instruction": true,
-   "implemented_by": "services/checkout_automations.py subscription on services/cart.py",
-   "never_doubles_with": [
-    "pay-link-reminder",
-    "basket-reminder",
-    "collect-reminder",
-    "renewal-reminder"
-   ],
-   "consent": "transactional"
-  },
-  {
    "id": "digital-goods-delivery",
    "area": "Customer app and shop",
    "build_section": 7,
@@ -4007,7 +3985,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/developers.py"
   },
   {
    "id": "api-end-of-life",
@@ -4023,7 +4002,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/developers.py"
   },
   {
    "id": "usage-low-alert",
@@ -5251,7 +5231,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/public_check.py register"
   },
   {
    "id": "check-presence-confirmation",
@@ -5269,6 +5250,142 @@
    "default": "on",
    "standing_instruction": false,
    "consent": "transactional"
+  },
+  {
+   "id": "map-names-follow",
+   "area": "Movement",
+   "build_section": "7B",
+   "family": "lynkmap",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "Follow names that changed: a checked name shows from its day, everywhere at once, and the old one still finds the place",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": true,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/map_cloud.py names_follow"
+  },
+  {
+   "id": "map-names-due",
+   "area": "Movement",
+   "build_section": "7B",
+   "family": "lynkmap",
+   "min_tier": "free",
+   "trigger": "schedule:weekly",
+   "action": "List the places whose names were not checked for long, so they are checked again",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/map_cloud.py names_due"
+  },
+  {
+   "id": "map-address-draft",
+   "area": "Movement",
+   "build_section": "7B",
+   "family": "lynkmap",
+   "min_tier": "plus",
+   "trigger": "event:PlaceNameChanged",
+   "action": "Prepare the changed address for a business's open records after its street was renamed; issued papers keep the old name",
+   "level": "draft",
+   "assist": "draft",
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/map_cloud.py address_draft"
+  },
+  {
+   "id": "map-road-news-fade",
+   "area": "Movement",
+   "build_section": "7B",
+   "family": "lynkmap",
+   "min_tier": "free",
+   "trigger": "schedule:hourly",
+   "action": "Let old road reports fade and disappear, each kind after its own time",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": true,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/map_cloud.py road_fade"
+  },
+  {
+   "id": "map-new-way",
+   "area": "Movement",
+   "build_section": "7B",
+   "family": "lynkmap",
+   "min_tier": "free",
+   "trigger": "event:RoadReported",
+   "action": "Find a new way at once when a road ahead is closed, and say how much longer it takes",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": true,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/map_cloud.py new_way"
+  },
+  {
+   "id": "map-share-ends",
+   "area": "Movement",
+   "build_section": "7B",
+   "family": "lynkmap",
+   "min_tier": "free",
+   "trigger": "schedule:minutely",
+   "action": "End a shared position or a meeting by itself at the time the person chose",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": true,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/map_cloud.py share_ends"
+  },
+  {
+   "id": "map-corrections-due",
+   "area": "Movement",
+   "build_section": "7B",
+   "family": "lynkmap",
+   "min_tier": "free",
+   "trigger": "event:MapCorrectionSent",
+   "action": "Tell a checker that a correction waits, never the person who sent it",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/map_cloud.py corrections_due"
+  },
+  {
+   "id": "map-area-refresh",
+   "area": "Movement",
+   "build_section": "7B",
+   "family": "lynkmap",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "Refresh the offline areas a person chose, only on Wi-Fi and while charging, and say how old an area is until then",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/map_cloud.py area_refresh"
   },
   {
    "id": "price-drop",
@@ -5307,6 +5424,51 @@
    "standing_instruction": true,
    "consent": "transactional",
    "implemented_by": "services/market_automations.py regular on services/market.py"
+  },
+  {
+   "id": "subscription-payment",
+   "area": "Customer app and shop",
+   "build_section": 7,
+   "family": "lynkcheckout",
+   "min_tier": "pro",
+   "trigger": "schedule:daily",
+   "action": "Tell a subscriber before each payment, then ask the provider under their own capped instruction; hold anything else",
+   "level": "auto",
+   "assist": null,
+   "touches": [
+    "money"
+   ],
+   "customer_message": true,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": true,
+   "implemented_by": "services/checkout_automations.py subscription on services/cart.py",
+   "never_doubles_with": [
+    "pay-link-reminder",
+    "basket-reminder",
+    "collect-reminder",
+    "renewal-reminder"
+   ],
+   "consent": "transactional"
+  },
+  {
+   "id": "paper-low-reorder",
+   "area": "Business app",
+   "build_section": 5,
+   "family": "lynkpos",
+   "min_tier": "free",
+   "trigger": "metric:paper_low",
+   "action": "Draft an order for printer or label paper when a printer says it is running low",
+   "level": "draft",
+   "assist": "draft",
+   "touches": [
+    "purchase"
+   ],
+   "customer_message": false,
+   "offline": true,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "merchant/automations.py"
   }
  ],
  "careful": [

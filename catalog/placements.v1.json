@@ -855,6 +855,23 @@
    "section": 9
   },
   {
+   "id": "lynkmap",
+   "kind": "product",
+   "places": [
+    "app_nav",
+    "footer",
+    "help",
+    "launcher",
+    "pricing_page",
+    "product_page",
+    "search",
+    "showcase",
+    "sitemap",
+    "website_header"
+   ],
+   "section": "7B"
+  },
+  {
    "id": "lynktrace",
    "kind": "product",
    "places": [
@@ -3694,6 +3711,94 @@
    ],
    "section": 5,
    "what": "Report a fake on every check page"
+  },
+  {
+   "id": "lynkmarket",
+   "kind": "service",
+   "what": "LynkMarket, the public marketplace of every Storefront, and its Delivery page (lynkomni.com/marketplace; it opens in build section 7)",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 5
+  },
+  {
+   "id": "map_people_free",
+   "kind": "service",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": "7B",
+   "what": "LynkMap for people, free always: maps, search by name, landmark, old name or any coordinates, navigation, offline areas and sharing"
+  },
+  {
+   "id": "map_addresses",
+   "kind": "service",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": "7B",
+   "what": "A LynkOmni address for every door: pin, short code, landmark and note, shared by a link that ends"
+  },
+  {
+   "id": "map_offline",
+   "kind": "service",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": "7B",
+   "what": "Maps, search, routes and guidance with no internet"
+  },
+  {
+   "id": "map_road_news",
+   "kind": "service",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": "7B",
+   "what": "Road news from people on the road: floods, closures, potholes, each with its age"
+  },
+  {
+   "id": "map_delivery_areas",
+   "kind": "service",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": "7B",
+   "what": "Delivery areas with their own prices, drawn on the map"
+  },
+  {
+   "id": "map_business_place",
+   "kind": "service",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 7,
+   "what": "A business places its shop, gate and opening hours on the map, after LynkCheck passed the claim"
+  },
+  {
+   "id": "map_names",
+   "kind": "service",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": "7B",
+   "what": "Names that change: countries, towns, streets and places follow by themselves and old names still find them"
   },
   {
    "id": "market_compare",

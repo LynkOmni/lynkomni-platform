@@ -38,8 +38,8 @@ def acts_alone(res):
 
 
 def billed(kind_id):
-    """Does this check count against LynkCheck's own plan? Never when it is inside another service's own plan."""
-    return kind(kind_id)["billed"] != "inside_own_plan"
+    """Does this check count against LynkCheck's own plan? Never when it is inside another service's own plan or always free."""
+    return kind(kind_id)["billed"] not in ("inside_own_plan", "always_free")
 
 
 def outcome(kind_id, native):

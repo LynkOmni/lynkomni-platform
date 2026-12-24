@@ -863,6 +863,8 @@
    "blueprint": "75, 112 (enterprise step 7, AST-01)",
    "service_section": 7,
    "items": [
+    "ag_suggest",
+    "ag_outlook",
     "ag_runs",
     "ag_evals",
     "ag_audit"
@@ -922,6 +924,7 @@
    "service_section": 7,
    "items": [
     "cht_inbox",
+    "cht_assistant",
     "cht_people",
     "cht_queues",
     "cht_levels"
@@ -1082,29 +1085,6 @@
     "desk_returns",
     "desk_reviews",
     "desk_figures"
-   ]
-  },
-  {
-   "id": "storefront_pay_links",
-   "path": "/external/business/pay-links",
-   "items": [
-    "cart_desk",
-    "cart_links",
-    "cart_codes",
-    "cart_plans",
-    "cart_figures",
-    "cart_address"
-   ]
-  },
-  {
-   "id": "storefront_public_page",
-   "path": "/external/business/public-page",
-   "items": [
-    "public_page",
-    "public_address",
-    "public_choices",
-    "public_items",
-    "public_delete"
    ]
   },
   {
@@ -1433,6 +1413,45 @@
     "test_mode"
    ],
    "path": "/business/settings/message-wording"
+  },
+  {
+   "id": "storefront_pay_links",
+   "path": "/external/business/pay-links",
+   "items": [
+    "cart_desk",
+    "cart_links",
+    "cart_codes",
+    "cart_plans",
+    "cart_figures",
+    "cart_address"
+   ]
+  },
+  {
+   "id": "storefront_public_page",
+   "path": "/external/business/public-page",
+   "items": [
+    "public_page",
+    "public_address",
+    "public_choices",
+    "public_items",
+    "public_delete"
+   ]
+  },
+  {
+   "id": "developers",
+   "blueprint": "50, 73.9, 92 (build section 11)",
+   "service_section": 11,
+   "items": [
+    "dev_keys",
+    "dev_requests",
+    "dev_try",
+    "dev_places",
+    "dev_record",
+    "dev_notices",
+    "dev_usage",
+    "dev_connected"
+   ],
+   "path": "/developers"
   }
  ],
  "workspaces": "Who the app is for (catalog/workspaces.v1.json): a person, a company or an organisation; the entity changes words, tabs (an office workspace of a person or an organisation shows Books instead of Chats) and categories only.",

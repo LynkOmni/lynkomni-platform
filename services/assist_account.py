@@ -37,10 +37,16 @@ class AccountAssist:
             "vote_help": self._vote_help,
         }
 
+    def _where(self, person):
+        """The person's language and country, for LynkOmni's safety switches (services/assist_quality.py)."""
+        lang = self.a.db.execute("select lang from acct_people where person=?", (person,)).fetchone()
+        land = self.a.db.execute("select country from acct_signup where person=?", (person,)).fetchone()
+        return {"language": lang and lang[0], "country": land and land[0]}
+
     # ---------------------------------------------------------------- answers
     def ask(self, person, topic, signed_in, stepup_token=None, now=None):
         fresh = bool(stepup_token) and self.a.auth.stepup_valid(stepup_token, now=now)
-        d = AR.answer(topic, signed_in=signed_in, fresh_check=fresh, role="person")
+        d = AR.answer(topic, signed_in=signed_in, fresh_check=fresh, role="person", **self._where(person))
         if not d["answer"]:
             return {"answered": False, "why": d["why"], "class": d["class"]}
         if topic == "sign_in_history":
@@ -55,7 +61,7 @@ class AccountAssist:
     def do(self, person, action_id, confirmed=False, stepup_token=None, now=None, **args):
         """Decide with the register, then run the action's handler. Every decision goes into the history."""
         fresh = bool(stepup_token) and self.a.auth.stepup_valid(stepup_token, now=now)
-        d = AR.decide(action_id, "person", confirmed=confirmed, fresh_check=fresh)
+        d = AR.decide(action_id, "person", confirmed=confirmed, fresh_check=fresh, country=self._where(person)["country"])
         entry = {"id": uuid.uuid4().hex, "action": action_id, "class": d.get("class"), "needs": d["needs"], "why": d["why"], "at": _now(now),
                  "ran": False, "undo": None, "undone": False, "result": None}
         if d["needs"] == "hand_over":

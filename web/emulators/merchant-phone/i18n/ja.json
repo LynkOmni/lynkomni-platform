@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
+ "source_sha256": "e69f2482e14d0c3b0dd80dd88ae22bdbe79d3c1ee3c1d89c2355a7633f4da4a7",
  "texts": {
   "account": "アカウント",
   "active": "有効",
@@ -49,6 +49,7 @@
   "auto_low_float_warning": "残高不足の通知",
   "auto_low_stock_reorder": "在庫が少ないとき発注の下書きを作る",
   "auto_negative_stock_flag": "在庫のマイナスを知らせる",
+  "auto_paper_low_reorder": "プリンターの用紙が少なくなったら注文を下書き",
   "auto_product_from_photo": "写真から商品",
   "auto_receipt_delivery": "お客さまが選んだレシートを送る",
   "auto_reorder_one_tap": "ワンタップ再発注",
@@ -245,7 +246,6 @@
   "it_cards": "カード",
   "it_cash_book": "現金出納帳",
   "it_cash_expected": "手元にあるはずの現金",
-  "it_checks": "確認",
   "it_collect_code": "荷物コードまたは受け取りコード",
   "it_commissions": "手数料",
   "it_confirmed": "確認済み",
@@ -258,6 +258,7 @@
   "it_data_privacy": "データとプライバシー",
   "it_data_saver": "データ節約",
   "it_data_sharing": "データ共有",
+  "it_developers": "アプリと開発者",
   "it_devices": "端末",
   "it_directory": "顧客一覧",
   "it_documents": "書類と署名",
@@ -792,11 +793,13 @@
   "why_day_close_prepare": "1 日を締めたので、確認用に概要を準備しました。",
   "why_low_stock_reorder": "いくつかの商品が発注点に達したため、発注の下書きを作りました。確認するまで何も送りません。",
   "why_negative_stock_flag": "販売で商品の在庫がマイナスになりました。販売は完了しています。商品を数えて直してください。",
+  "why_paper_low_reorder": "プリンターの用紙が少ないため、注文を下書きしました。確認するまで何も送信されません。",
   "wipe_help": "取り消した端末はすぐに使えなくなり、次に接続したときにデータが消去されます。",
   "works_anywhere": "インターネットがあってもなくても、ビジネスもお金も毎日の暮らしもひとつのアプリで動かせます。",
   "write_message": "メッセージを書く",
   "wrong_code": "コードが違います。もう一度お試しください。",
   "your_data_yours": "データはあなたのものです。いつでもエクスポートできます。",
-  "your_phone": "あなたの電話番号"
+  "your_phone": "あなたの電話番号",
+  "it_checks": "確認"
  }
 }

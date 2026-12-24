@@ -4,6 +4,8 @@
  *  Words live in the page's own pack with the prefix stu_. Acts are stu:<what>:<id>. */
 import { STATUS, STATUS_SERVICES } from "./status.generated.js";
 import { stPercent, stWorks } from "./statuslive.js";
+import type { ScFigure, ScMonth } from "./scorelive.js";
+import type { SgFigure } from "./statussignals.js";
 import type { LiveStatus, StIncident, StPlanned, StState } from "./statuslive.js";
 import { nameById, nameLabel } from "./names.js";
 import { sortedOptions } from "./menuorder.js";
@@ -15,11 +17,15 @@ export interface StuLook {
   time: (minute: number) => string;
   /** A day number (minute / 1440) as a date. */
   date: (day: number) => string;
+  /** A month such as 2026-12, written out in the reader's language. */
+  month?: (m: string) => string;
   lang: string; country: string; countryName: string;
   /** A country code as its name, for an incident limited to some countries. */
   countryOf: (code: string) => string;
+  /** Whole milliseconds, written out in the reader's language. */
+  ms: (n: number) => string;
 }
-export interface StuState { account: string; open: string; asking: string; online: boolean; at: number }
+export interface StuState { account: string; open: string; asking: string; online: boolean; at: number; figures: readonly { figure: SgFigure; ms: number | null; at: number | null }[]; score?: readonly ScMonth[]; months?: boolean }
 
 const stuChip = (L: StuLook, s: StState | "none"): string => `<span class="stu-chip stu-${s}">${L.esc(L.t(`stu_s_${s}`))}</span>`;
 const stuName = (L: StuLook, id: string): string => nameLabel(nameById(id) ?? id, L.t);
@@ -40,7 +46,7 @@ function stuIncident(S: LiveStatus, L: StuLook, st: StuState, i: StIncident): st
     `<dt>${L.esc(L.t("stu_affects"))}</dt><dd>${stuList(L, i.services.map((s) => stuName(L, s)))}</dd>`,
     `<dt>${L.esc(L.t("stu_where"))}</dt><dd>${L.esc(where)}</dd>`,
     i.partner ? `<dt>${L.esc(L.t("stu_partner"))}</dt><dd>${L.esc(L.t(`stu_p_${i.partner}`))}</dd>` : "",
-    `<dt>${L.esc(L.t("stu_works"))}</dt><dd>${stuList(L, stWorks(i.kind).map((w) => L.esc(L.t(`stu_w_${w}`))))}</dd>`,
+    `<dt>${L.esc(L.t("stu_works"))}</dt><dd>${stuList(L, stWorks(i.kind, i.partner).map((w) => L.esc(L.t(`stu_w_${w}`))))}</dd>`,
   ].join("");
   const ups = i.updates.filter((u) => u.step !== "suggested").map((u) => `<li><span class="stu-when">${L.esc(L.time(u.at))}</span> <strong>${L.esc(L.t(`stu_step_${u.step}`))}</strong> ${stuChip(L, u.step === "resolved" ? "normal" : u.state)}</li>`).reverse().join("");
   const due = S.reviewDue(st.at).find((d) => d.id === i.id);
@@ -71,6 +77,19 @@ function stuService(S: LiveStatus, L: StuLook, st: StuState, id: string): string
     <p class="stu-note">${L.esc(L.t("stu_history_note"))}</p>${stuFollow(S, L, st, "service", id)}</div>`;
 }
 
+/** Everything the reader follows, in one place, each with one tap to stop. Nothing is shown before they follow something. */
+function stuMine(S: LiveStatus, L: StuLook, st: StuState): string {
+  const mine = S.follows.filter((f) => f.account === st.account); if (mine.length === 0) return "";
+  const label = (f: (typeof mine)[number]): string => { const i = f.scope === "incident" ? S.incidents.find((x) => x.id === f.id) : undefined; return f.scope === "service" ? stuName(L, f.id) : L.esc(i ? L.t(`stu_k_${i.kind}`) : L.countryOf(f.id)); };
+  return `<section class="stu-sec"><h2>${L.esc(L.t("stu_mine"))}</h2><ul class="stu-list">${mine.map((f) => `<li class="stu-row stu-mine"><span class="stu-nm"><strong>${label(f)}</strong> <span class="stu-note">${L.esc(L.t(`stu_by_${f.channel}`))}</span></span><button type="button" data-act="stu:stop:${L.esc(`${f.scope}:${f.id}`)}">${L.esc(L.t("stu_stop"))}</button></li>`).join("")}</ul></section>`;
+}
+/** The public scorecard: how well LynkOmni kept its own promises, the newest month first, the earlier ones on request. A missed month stays. */
+function stuScore(L: StuLook, st: StuState): string {
+  const all = st.score ?? [], shown = st.months ? all : all.slice(0, 1); if (all.length === 0) return "";
+  const said = (f: ScFigure): string => (f.state === "none" ? L.t("stu_sc_none") : f.state === "few" ? L.t("stu_sc_few") : L.t("stu_sc_kept", { kept: f.kept, n: f.due, percent: stPercent(f.shareBp) }));
+  const month = (m: ScMonth): string => `<article class="stu-card" data-month="${m.month}"><h3>${L.esc(L.month ? L.month(m.month) : m.month)}</h3><dl class="stu-kept">${STATUS.scorecard.measures.map((x) => `<dt>${L.esc(L.t(`stu_sc_m_${x.id}`))}</dt><dd>${L.esc(said(m.figures[x.id]))}</dd>`).join("")}<dt>${L.esc(L.t("stu_sc_working"))}</dt><dd>${L.esc(m.workingBp === null ? L.t("stu_no_share") : `${stPercent(m.workingBp)}%`)}</dd></dl></article>`;
+  return `<section class="stu-sec" id="scorecard"><h2>${L.esc(L.t("stu_sc_title"))}</h2><p class="stu-note">${L.esc(L.t("stu_sc_note"))}</p>${shown.map(month).join("")}${all.length > 1 ? `<div class="stu-btns"><button type="button" data-act="stu:months" aria-expanded="${st.months === true}">${L.esc(L.t(st.months ? "stu_sc_less" : "stu_sc_more"))}</button></div>` : ""}</section>`;
+}
 /** The whole public page. Offline, the host hands in the last engine it received and st.online false. */
 export function statusPageHtml(S: LiveStatus, L: StuLook, st: StuState): string {
   const overall = S.overall(L.country, st.at), now = S.open(L.country, st.at), planned = S.upcoming(L.country, st.at);
@@ -83,16 +102,19 @@ export function statusPageHtml(S: LiveStatus, L: StuLook, st: StuState): string 
     <section class="stu-over stu-${overall}" role="status"><p class="stu-big">${L.esc(L.t(overall === "normal" ? "stu_all_normal" : "stu_some"))}</p>
       <p class="stu-note">${L.esc(L.t("stu_for", { country: L.countryName }))} · ${L.esc(L.t("stu_checked", { time: L.time(st.at) }))}</p>${stuFollow(S, L, st, "country", L.country)}</section>
     <section class="stu-sec"><h2>${L.esc(L.t("stu_now"))}</h2>${now.length ? now.map((i) => stuIncident(S, L, st, i)).join("") : `<p class="stu-empty">${L.esc(L.t("stu_none_now"))}</p>`}</section>
+    ${stuMine(S, L, st)}
     <section class="stu-sec"><h2>${L.esc(L.t("stu_planned"))}</h2>${planned.length ? planned.map((p) => stuPlanned(S, L, p, st.at)).join("") : `<p class="stu-empty">${L.esc(L.t("stu_none_planned"))}</p>`}</section>
-    <section class="stu-sec"><h2>${L.esc(L.t("stu_services"))}</h2><p class="stu-note">${L.esc(L.t("stu_services_note"))}</p><ul class="stu-list">${list}</ul></section>`;
+    <section class="stu-sec"><h2>${L.esc(L.t("stu_services"))}</h2><p class="stu-note">${L.esc(L.t("stu_services_note"))}</p><ul class="stu-list">${list}</ul></section>
+    <section class="stu-sec"><h2>${L.esc(L.t("stu_figures"))}</h2><p class="stu-note">${L.esc(L.t("stu_figures_note"))}</p><div class="stu-card"><dl class="stu-dl">${st.figures.map((f) => `<dt>${L.esc(L.t(`stu_fig_${f.figure}`))}</dt><dd>${L.esc(f.ms === null ? L.t("stu_not_measured") : `${L.ms(f.ms)} · ${L.t("stu_checked", { time: L.time(f.at!) })}`)}</dd>`).join("")}</dl></div></section>${stuScore(L, st)}`;
 }
 
 /** The page's acts. Returns true when something changed and the page should be drawn again. */
 export function statusAct(S: LiveStatus, st: StuState, act: string): boolean {
   const [, what = "", a = "", b = "", c = ""] = act.split(":");
   if (what === "open") { st.open = st.open === a ? "" : a; st.asking = ""; return true; }
+  if (what === "months") { st.months = !st.months; return true; }
   if (what === "ask") { st.asking = `${a}:${b}`; return true; }
-  if (what === "by" && (b === "service" || b === "country" || b === "incident")) { S.follow(st.account, b, c, a); st.asking = ""; return true; }
+  if (what === "by" && (b === "service" || b === "country" || b === "incident")) { S.follow(st.account, b, c, a, st.at); st.asking = ""; return true; }
   if (what === "stop" && (a === "service" || a === "country" || a === "incident")) { S.unfollow(st.account, a, b); return true; }
   return false;
 }

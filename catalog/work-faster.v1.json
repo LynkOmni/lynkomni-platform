@@ -502,6 +502,10 @@
   "lynkcheck": {
    "built": [],
    "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynkmap": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
   }
  }
 }

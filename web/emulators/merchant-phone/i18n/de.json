@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
+ "source_sha256": "e69f2482e14d0c3b0dd80dd88ae22bdbe79d3c1ee3c1d89c2355a7633f4da4a7",
  "texts": {
   "account": "Konto",
   "active": "Aktiv",
@@ -49,6 +49,7 @@
   "auto_low_float_warning": "Warnung bei niedrigem Guthaben",
   "auto_low_stock_reorder": "Nachbestellung entwerfen, wenn der Bestand niedrig ist",
   "auto_negative_stock_flag": "Bestand unter null melden",
+  "auto_paper_low_reorder": "Papierbestellung vorbereiten, wenn ein Drucker wenig hat",
   "auto_product_from_photo": "Produkt aus einem Foto",
   "auto_receipt_delivery": "Den vom Kunden gewählten Beleg senden",
   "auto_reorder_one_tap": "Nachbestellung mit einem Tipp",
@@ -245,7 +246,6 @@
   "it_cards": "Karten",
   "it_cash_book": "Kassenbuch",
   "it_cash_expected": "Bargeld, das Sie haben sollten",
-  "it_checks": "Prüfungen",
   "it_collect_code": "Paketcode oder Collect Pass",
   "it_commissions": "Provisionen",
   "it_confirmed": "Bestätigt",
@@ -258,6 +258,7 @@
   "it_data_privacy": "Daten und Datenschutz",
   "it_data_saver": "Datensparmodus",
   "it_data_sharing": "Datenfreigabe",
+  "it_developers": "Apps und Entwickler",
   "it_devices": "Geräte",
   "it_directory": "Kundenliste",
   "it_documents": "Dokumente & Unterschrift",
@@ -792,11 +793,13 @@
   "why_day_close_prepare": "Sie haben den Tag abgeschlossen, daher wurde die Zusammenfassung zur Prüfung vorbereitet.",
   "why_low_stock_reorder": "Einige Produkte haben ihren Meldebestand erreicht, daher wurde eine Bestellung entworfen. Nichts wird gesendet, bevor Sie bestätigen.",
   "why_negative_stock_flag": "Ein Verkauf hat ein Produkt unter null gebracht. Der Verkauf ist durch; zählen Sie das Produkt, um es zu korrigieren.",
+  "why_paper_low_reorder": "Ein Drucker hat wenig Papier, deshalb wurde eine Bestellung vorbereitet. Nichts wird ohne Ihre Bestätigung gesendet.",
   "wipe_help": "Ein widerrufenes Gerät hört sofort auf zu arbeiten, und seine Daten werden bei der nächsten Verbindung gelöscht.",
   "works_anywhere": "Eine App für Ihr Geschäft, Ihr Geld und Ihren Alltag, mit und ohne Internet.",
   "write_message": "Nachricht schreiben",
   "wrong_code": "Falscher Code. Bitte erneut versuchen.",
   "your_data_yours": "Ihre Daten gehören Ihnen. Sie können sie jederzeit exportieren.",
-  "your_phone": "Ihre Telefonnummer"
+  "your_phone": "Ihre Telefonnummer",
+  "it_checks": "Prüfungen"
  }
 }

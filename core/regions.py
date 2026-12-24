@@ -13,7 +13,10 @@ SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "
             "chat_channels", "chat_calls", "pay_in_parts", "listing_sync", "outside_warehouses", "shop_plugins", "transport_bills", "government_fees",
             "betting", "phone_owner_match", "age_id_check", "outside_sign_in",
             "travel_flights", "travel_stays", "travel_cars", "travel_activities", "travel_rail", "travel_esim", "travel_cover",
-            "travel_partner_pay", "supplier_screening", "payroll_engine", "bank_feeds", "weather_data", "drone_zones", "document_reading", "tax_filing", "check_identity", "check_registry", "check_bank_account", "mail_calendar", "data_copy"]
+            "travel_partner_pay", "supplier_screening", "payroll_engine", "bank_feeds", "weather_data", "drone_zones", "document_reading", "tax_filing", "mail_calendar",
+            "campaign_email", "campaign_text", "check_identity", "check_registry", "check_bank_account", "data_copy"]
+# CAMPAIGNS (enterprise step 11, 2026-12-23): "campaign_email" and "campaign_text" (the partners that send a business's own marketing
+# messages; the business pays) are off until one is signed in the country (services/campaign_partners.py); in-app messages work everywhere.
 # LYNKID (section 7, 2026-12-24): "data_copy" (a copy of the person's own data sent to their own cloud storage; nobody pays, the storages' own
 # interfaces are free) is off until the application is approved (services/data_copy_partners.py); downloading works everywhere meanwhile.
 # CHECK UPDATE (blueprint 117, 2026-12-24): "check_identity", "check_registry" and "check_bank_account" (LynkCheck's licensed partners; whoever

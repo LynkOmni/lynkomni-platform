@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
+ "source_sha256": "e69f2482e14d0c3b0dd80dd88ae22bdbe79d3c1ee3c1d89c2355a7633f4da4a7",
  "texts": {
   "account": "Conta",
   "active": "Ativo",
@@ -49,6 +49,7 @@
   "auto_low_float_warning": "Alerta de saldo baixo",
   "auto_low_stock_reorder": "Preparar uma encomenda quando o stock estiver baixo",
   "auto_negative_stock_flag": "Assinalar stock abaixo de zero",
+  "auto_paper_low_reorder": "Preparar uma encomenda de papel quando uma impressora tem pouco",
   "auto_product_from_photo": "Produto a partir de uma foto",
   "auto_receipt_delivery": "Enviar o recibo escolhido pelo cliente",
   "auto_reorder_one_tap": "Encomenda com um toque",
@@ -245,7 +246,6 @@
   "it_cards": "Cartões",
   "it_cash_book": "Livro de caixa",
   "it_cash_expected": "Dinheiro que deve ter",
-  "it_checks": "Verificações",
   "it_collect_code": "Código da encomenda ou Collect Pass",
   "it_commissions": "Comissões",
   "it_confirmed": "Confirmado",
@@ -258,6 +258,7 @@
   "it_data_privacy": "Dados e privacidade",
   "it_data_saver": "Poupança de dados",
   "it_data_sharing": "Partilha de dados",
+  "it_developers": "Aplicações e programadores",
   "it_devices": "Dispositivos",
   "it_directory": "Lista de clientes",
   "it_documents": "Documentos e assinatura",
@@ -792,11 +793,13 @@
   "why_day_close_prepare": "Fechou o dia, por isso o resumo foi preparado para verificar.",
   "why_low_stock_reorder": "Alguns produtos chegaram ao nível de encomenda, por isso foi preparado um rascunho. Nada é enviado até confirmar.",
   "why_negative_stock_flag": "Uma venda deixou um produto abaixo de zero. A venda foi feita; conte o produto para corrigir.",
+  "why_paper_low_reorder": "Uma impressora tem pouco papel, por isso foi preparada uma encomenda. Nada é enviado sem a sua confirmação.",
   "wipe_help": "Um dispositivo revogado deixa de funcionar de imediato e os dados são apagados na próxima ligação.",
   "works_anywhere": "Um app para gerenciar seu negócio, seu dinheiro e seu dia a dia, com ou sem internet.",
   "write_message": "Escrever uma mensagem",
   "wrong_code": "Código errado. Tente novamente.",
   "your_data_yours": "Os seus dados são seus. Exporte-os a qualquer momento.",
-  "your_phone": "O seu número de telefone"
+  "your_phone": "O seu número de telefone",
+  "it_checks": "Verificações"
  }
 }

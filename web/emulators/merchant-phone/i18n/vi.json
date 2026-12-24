@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
+ "source_sha256": "e69f2482e14d0c3b0dd80dd88ae22bdbe79d3c1ee3c1d89c2355a7633f4da4a7",
  "texts": {
   "account": "Tài khoản",
   "active": "Đang hoạt động",
@@ -49,6 +49,7 @@
   "auto_low_float_warning": "Cảnh báo số dư thấp",
   "auto_low_stock_reorder": "Soạn đơn đặt lại khi tồn kho thấp",
   "auto_negative_stock_flag": "Đánh dấu tồn kho dưới không",
+  "auto_paper_low_reorder": "Soạn đơn đặt giấy khi máy in sắp hết",
   "auto_product_from_photo": "Sản phẩm từ ảnh",
   "auto_receipt_delivery": "Gửi biên lai mà khách đã chọn",
   "auto_reorder_one_tap": "Đặt lại bằng một chạm",
@@ -245,7 +246,6 @@
   "it_cards": "Thẻ",
   "it_cash_book": "Sổ quỹ",
   "it_cash_expected": "Tiền mặt cần có",
-  "it_checks": "Kiểm tra",
   "it_collect_code": "Mã bưu kiện hoặc Collect Pass",
   "it_commissions": "Hoa hồng",
   "it_confirmed": "Đã xác nhận",
@@ -258,6 +258,7 @@
   "it_data_privacy": "Dữ liệu và quyền riêng tư",
   "it_data_saver": "Tiết kiệm dữ liệu",
   "it_data_sharing": "Chia sẻ dữ liệu",
+  "it_developers": "Ứng dụng và nhà phát triển",
   "it_devices": "Thiết bị",
   "it_directory": "Danh sách khách hàng",
   "it_documents": "Tài liệu & chữ ký",
@@ -792,11 +793,13 @@
   "why_day_close_prepare": "Bạn đã chốt ngày nên bản tóm tắt đã được chuẩn bị để bạn kiểm tra.",
   "why_low_stock_reorder": "Một số sản phẩm đã chạm mức đặt lại nên một đơn nháp đã được soạn. Không gửi gì cho đến khi bạn xác nhận.",
   "why_negative_stock_flag": "Một đơn bán làm sản phẩm xuống dưới không. Đơn vẫn hoàn tất; hãy đếm sản phẩm để sửa lại.",
+  "why_paper_low_reorder": "Một máy in sắp hết giấy nên đã soạn một đơn đặt. Không gửi gì cho đến khi bạn xác nhận.",
   "wipe_help": "Thiết bị đã thu hồi ngừng hoạt động ngay và dữ liệu của nó được xóa vào lần kết nối tiếp theo.",
   "works_anywhere": "Một ứng dụng để vận hành công việc kinh doanh, tiền bạc và cuộc sống hằng ngày, dù có hay không có internet.",
   "write_message": "Viết tin nhắn",
   "wrong_code": "Sai mã. Thử lại.",
   "your_data_yours": "Dữ liệu là của bạn. Hãy xuất bất cứ lúc nào.",
-  "your_phone": "Số điện thoại của bạn"
+  "your_phone": "Số điện thoại của bạn",
+  "it_checks": "Kiểm tra"
  }
 }

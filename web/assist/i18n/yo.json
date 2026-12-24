@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "a8f46e162fc12235e3c9941bdfe9c47c9b2336208e1b3865b962884dbbb6af28",
+ "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
  "texts": {
   "at_across_title": "Béèrè lọ́wọ́ gbogbo iṣẹ́",
   "at_after": "Lẹ́yìn",
@@ -113,6 +113,24 @@
   "at_w_payment_failing": "Ìsanwó yìí ń kùnà léraléra.",
   "at_w_price_below_cost": "Iye yìí kéré sí iye tí o ná sí i ({cost}).",
   "at_w_stock_low": "Ọjà yìí wà nísàlẹ̀ ìpele àtúnbéèrè.",
-  "at_what": "Kí ni"
+  "at_what": "Kí ni",
+  "aw_btn": "Èyí kò tọ́",
+  "aw_r_unsafe": "Ó lè ṣe ènìyàn léṣe",
+  "aw_desk": "Àwọn ìdáhùn tí wọ́n ní kò tọ́",
+  "aw_n": "Ìròyìn: {n}",
+  "aw_fixed": "A ti ṣàtúnṣe ìdáhùn náà",
+  "aw_right": "Ìdáhùn náà tọ́",
+  "aw_second": "Ẹlòmíràn ni ó gbọ́dọ̀ pinnu.",
+  "aw_first": "Ẹ kọ́kọ́ tẹ àpilẹ̀kọ tí a ṣàtúnṣe jáde.",
+  "aw_hint": "Òfin náà yí padà ní ọ̀sẹ̀ tó kọjá",
+  "aw_ask": "Kí ni kò tọ́?",
+  "aw_r_fact": "Kì í ṣe òtítọ́",
+  "aw_r_old": "Ó ti pẹ́ jù",
+  "aw_r_other": "Kò dáhùn ìbéèrè mi",
+  "aw_r_hard": "Ó ṣòro láti tẹ̀lé",
+  "aw_when": "Ẹnìkan yóò wò ó kí ó tó di {when}.",
+  "aw_offline": "O kò sí lórí ayélujára. A ń fi ohun tí o kọ pamọ́, a ó sì fi ránṣẹ́ nígbà tí o bá padà sórí ayélujára.",
+  "aw_why": "Ẹ kọ ìdí rẹ̀.",
+  "aw_need": "Kọ́kọ́ kọ ìdí rẹ̀."
  }
 }

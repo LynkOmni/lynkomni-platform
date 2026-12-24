@@ -1,0 +1,255 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "ro",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Ce este LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni vă ajută să vă conduceți afacerea, banii și viața, totul dintr-o singură aplicație, online sau offline."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Pot continua să vând fără internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Da. Vânzările sunt salvate în siguranță pe dispozitiv și trimise imediat ce revine conexiunea."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ce înseamnă în așteptare, trimis, acceptat, confirmat și eșuat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sunt cele cinci stări ale oricărui lucru trimis."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni îmi păstrează banii?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nu. Partenerii licențiați păstrează și mută banii, niciodată LynkOmni."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ce păstrează LynkOmni pe dispozitivul meu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Doar ce vă menține conectat, propriile alegeri și lucrul pe care nu l-ați trimis încă."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "De ce cere LynkOmni numele meu legal?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Legea și partenerii licențiați trebuie să știe cine deține un cont. Ceilalți văd doar numele afișat și numele de utilizator."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Pot continua cu Google, Microsoft sau Apple?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Da. Vă confirmați în continuare numărul de telefon cu propriul cod și vă alegeți propriul nume de utilizator."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nu mă pot conecta. Ce pot face?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Alegeți Nu vă puteți conecta? pe ecranul de conectare. Arată căile de revenire configurate, cea mai sigură mai întâi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ce este LynkOmni Lite?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Aceeași aplicație, livrată mai ușoară pentru telefoane cu puțin spațiu sau conexiune slabă."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ce înseamnă numele Lynk?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fiecare nume Lynk este afișat cu un cuvânt simplu care spune ce face."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cum raportez o problemă sau ceva nesigur?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Folosiți Raportați la anunț, magazin, mesaj sau profil. Raportul primește propria referință și îi puteți urmări starea."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cum aflu dacă un serviciu are o problemă?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Deschideți status.lynkomni.com. Arată fiecare serviciu pentru țara dumneavoastră și ce funcționează în continuare."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cum ajung la o persoană?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Deschideți aici o întrebare și alegeți Încă am nevoie de ajutor. Ce ați întrebat și ce ați citit merg împreună cu dumneavoastră."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cum mă întâlnesc în siguranță cu un cumpărător sau vânzător?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Întâlniți-vă ziua într-un loc public aglomerat și verificați obiectul înainte de a plăti."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cum recunosc un loc de muncă fals?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Un angajator real nu vă cere niciodată să plătiți ca să primiți un loc de muncă."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cum închiriez o locuință în siguranță?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vedeți locuința și verificați cine este proprietarul înainte de a plăti ceva."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cum țin pariurile sub control?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hotărâți înainte de a începe câți bani și cât timp vă permiteți să pierdeți și opriți-vă când ajungeți acolo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Unde sunt banii mei?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Deschideți Urmărirea. Arată la ce pas a ajuns plata sau schimbul dumneavoastră."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Îmi pot aduce datele din alt sistem?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Da. Trimiteți un fișier, iar un raport arată ce trebuie corectat înainte de salvare."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Poate vedea cineva cum am votat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nu. Alegerea dumneavoastră este încuiată pe propriul dispozitiv înainte de a fi trimisă."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Poate un om să reanalizeze o decizie despre mine?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Da. Vă răspunde cineva care nu a luat parte la decizie."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "De ce văd reclame?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Reclamele ajută la plata planului gratuit. Planurile plătite nu au reclame."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cine poate vedea unde sunt?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Numai persoanele cu care partajați, pe durata pe care o alegeți."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cum eliberez spațiu pe telefon?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Deschideți Stocare în aplicație și eliminați serviciile pe care nu le folosiți."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Acest e-mail este într-adevăr de la LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni nu cere niciodată parola, PIN-ul sau codurile într-un mesaj."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cum funcționează LynkAssist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Răspunde din ajutorul LynkOmni și din datele dumneavoastră și spune cât de sigur este."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "O verificare despre mine nu a trecut. Ce pot face?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vedeți ce nu a trecut, de ce și cum se repară."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Când se plătește un pariu câștigător?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Când compania de pariuri confirmă biletul. Atunci magazinul vă plătește o singură dată."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cineva îmi folosește numele sau actul de identitate. Ce fac?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Raportați pe pagina de siguranță. Dacă cineva a intrat în contul dumneavoastră, blocați-l."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cum raportez o reclamă?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Alege „Raportează această reclamă” sub reclamă și spune de ce."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "De ce a fost oprită reclama mea?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "O persoană a constatat că încalcă o regulă. Îți spunem care și de ce."
+   }
+  }
+ ]
+}

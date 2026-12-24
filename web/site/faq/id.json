@@ -1,0 +1,255 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "id",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Apa itu LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni membantu Anda menjalankan usaha, uang, dan hidup Anda, semuanya dari satu aplikasi, online atau offline."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bisakah saya tetap berjualan tanpa internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ya. Penjualan disimpan dengan aman di perangkat dan dikirim begitu koneksi kembali."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Apa arti dalam antrean, terkirim, diterima, dikonfirmasi, dan gagal?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Itulah lima keadaan dari apa pun yang Anda kirim."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Apakah LynkOmni memegang uang saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tidak. Mitra berlisensi yang memegang dan memindahkan uang, bukan LynkOmni."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Apa yang disimpan LynkOmni di perangkat saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hanya yang menjaga Anda tetap masuk, pilihan Anda sendiri, dan pekerjaan yang belum Anda kirim."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mengapa LynkOmni meminta nama resmi saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hukum dan mitra berlisensi perlu tahu siapa pemilik sebuah akun. Orang lain hanya melihat nama tampilan dan nama pengguna Anda."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bisakah saya melanjutkan dengan Google, Microsoft, atau Apple?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ya. Anda tetap mengonfirmasi nomor telepon dengan kodenya sendiri dan memilih nama pengguna sendiri."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Saya tidak bisa masuk. Apa yang bisa saya lakukan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pilih Tidak bisa masuk? di layar masuk. Layar itu menampilkan cara kembali yang sudah Anda siapkan, yang terkuat lebih dulu."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Apa itu LynkOmni Lite?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Aplikasi yang sama, dikirim lebih ringan untuk ponsel dengan ruang kecil atau koneksi lemah."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Apa arti nama Lynk?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Setiap nama Lynk ditampilkan dengan kata sederhana yang menjelaskan fungsinya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana cara melaporkan masalah atau sesuatu yang tidak aman?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gunakan Laporkan pada penawaran, toko, pesan, atau profil. Laporan Anda mendapat referensinya sendiri dan Anda bisa mengikuti statusnya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana saya tahu jika sebuah layanan bermasalah?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buka status.lynkomni.com. Halaman itu menampilkan setiap layanan untuk negara Anda dan apa yang masih berfungsi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana cara menghubungi seseorang?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buka sebuah pertanyaan di sini dan pilih Masih butuh bantuan. Yang Anda tanyakan dan yang Anda baca ikut bersama Anda."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana bertemu pembeli atau penjual dengan aman?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bertemulah siang hari di tempat umum yang ramai, dan periksa barangnya sebelum membayar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana mengenali lowongan kerja palsu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pemberi kerja yang asli tidak pernah meminta Anda membayar untuk mendapat pekerjaan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana menyewa rumah dengan aman?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Lihat rumahnya dan pastikan siapa pemiliknya sebelum membayar apa pun."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana menjaga taruhan tetap terkendali?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tentukan sebelum mulai berapa uang dan waktu yang sanggup Anda relakan, dan berhenti saat mencapainya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Di mana uang saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buka Pelacakan. Di sana terlihat tahap yang dicapai pembayaran atau penukaran Anda."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bisakah saya membawa catatan dari sistem lain?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ya. Kirim sebuah file, lalu laporan menunjukkan apa yang harus diperbaiki sebelum disimpan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bisakah orang lain melihat pilihan suara saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tidak. Pilihan Anda dikunci di perangkat Anda sendiri sebelum dikirim."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bisakah manusia meninjau lagi keputusan tentang saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ya. Anda dijawab oleh orang yang tidak ikut mengambil keputusan itu."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mengapa saya melihat iklan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Iklan membantu membiayai paket gratis. Paket berbayar tidak memilikinya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Siapa yang bisa melihat lokasi saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hanya orang yang Anda bagikan, selama waktu yang Anda pilih."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana mengosongkan ruang di ponsel saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buka Penyimpanan di aplikasi dan hapus layanan yang tidak Anda gunakan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Apakah email ini benar dari LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni tidak pernah meminta kata sandi, PIN atau kode Anda lewat pesan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana cara kerja LynkAssist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkAssist menjawab dari bantuan LynkOmni dan catatan Anda, serta menyebutkan seberapa yakin jawabannya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Pemeriksaan tentang saya tidak lolos. Apa yang bisa saya lakukan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Anda melihat apa yang tidak lolos, alasannya, dan cara memperbaikinya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kapan taruhan yang menang dibayar?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Saat perusahaan taruhan mengonfirmasi tiketnya. Setelah itu toko membayar Anda satu kali."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Seseorang memakai nama atau identitas saya. Apa yang harus dilakukan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Laporkan di halaman keamanan. Jika ada yang masuk ke akun Anda, kunci akun itu."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana cara melaporkan iklan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pilih Laporkan iklan ini di bawah iklan dan sebutkan alasannya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mengapa iklan saya dihentikan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Seseorang menemukan iklan itu melanggar aturan. Kami memberi tahu Anda aturan mana dan alasannya."
+   }
+  }
+ ]
+}

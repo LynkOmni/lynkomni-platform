@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "Invii multipli",
   "agr_bulk": "Invia a molti",
@@ -1470,6 +1470,26 @@
   "wk_worker_seasonal": "Stagionale",
   "wk_worker_volunteer": "Volontario",
   "wk_workload": "Carico di lavoro questa settimana",
-  "wk_works_everywhere": "Funziona in qualsiasi browser con accesso e nell'app Business, online e offline."
+  "wk_works_everywhere": "Funziona in qualsiasi browser con accesso e nell'app Business, online e offline.",
+  "pay_why_changed": "Qualcosa è cambiato da quando sono state calcolate queste paghe. Ricalcolale.",
+  "pay_why_order": "Concludi prima le paghe del mese precedente.",
+  "pay_why_on_leave": "Quel giorno la persona è in ferie.",
+  "pay_why_future": "Quel giorno non è ancora arrivato.",
+  "pay_why_books_currency": "Questa contabilità è in un'altra valuta.",
+  "wf_why_circle": "Il nuovo responsabile dipende da questa persona.",
+  "py_owed_back": "Pagato in eccesso",
+  "py_owed_back_rule": "Queste persone hanno lasciato il lavoro. Chiedi loro di restituire questo importo.",
+  "po_why_future": "Quel giorno non è ancora arrivato.",
+  "po_why_ended": "Questo progetto è chiuso o annullato.",
+  "po_why_still_waiting": "Qualcosa è ancora in attesa di approvazione. Prima approvalo o rifiutalo.",
+  "po_why_wbs_in_use": "Quella parte ha già attività, costi o un budget.",
+  "po_change_task": "Modifica un'attività",
+  "po_f_units_done": "Unità completate",
+  "po_f_units_planned": "Unità previste",
+  "po_f_commitment": "Impegno pagato da questa fattura",
+  "agr_why_field_name": "Scrivete i nomi dei campi in minuscolo e senza spazi, come start_day. Da cambiare: {list}",
+  "wk_assist_in_office": "Questi suggerimenti sono in LynkAssist. Apra LynkAssist per vederli.",
+  "wk_page_hr_assist": "Suggerimenti di LynkAssist",
+  "wk_page_pj_assist": "Suggerimenti di LynkAssist"
  }
 }

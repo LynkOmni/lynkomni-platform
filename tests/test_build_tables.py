@@ -5,7 +5,7 @@ import json, os, re, unittest
 from core import build_sections as b
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TABLE_IDS = ["64.11", "64.12", "65.9", "66.10", "67.17", "68.14", "69.14", "70.16", "71.9", "72.9", "73.9", "74.9", "75.9", "76.8", "78.16", "79.10", "80.15", "81.4", "83.6", "84.6", "85.6", "86.12", "87.6", "88.6", "89.10", "90.7", "91.9", "92.4", "93.5", "94.9", "95.8", "96.6", "97.6", "99.6", "101.8", "102.10", "103.9", "104.6", "105.7", "106.9", "107.6", "108.6", "109.6", "110.9", "111.3", "111.4", "113.4", "114.3", "115.2", "116.3", "117.16"]
+TABLE_IDS = ["64.11", "64.12", "65.9", "66.10", "67.17", "68.14", "69.14", "70.16", "71.9", "72.9", "73.9", "74.9", "75.9", "76.8", "78.16", "79.10", "80.15", "81.4", "83.6", "84.6", "85.6", "86.12", "87.6", "88.6", "89.10", "90.7", "91.9", "92.4", "93.5", "94.9", "95.8", "96.6", "97.6", "99.6", "101.8", "102.10", "103.9", "104.6", "105.7", "106.9", "107.6", "108.6", "109.6", "110.9", "111.3", "111.4", "113.4", "114.3", "115.2", "116.3", "117.16", "119.10", "120.12", "121.12"]
 CHANGELOG = open(os.path.join(ROOT, "docs", "lynkomni-changelog.md"), encoding="utf-8").read()
 ORDER = [str(n) for n in b.ORDER]
 
@@ -21,6 +21,15 @@ class BuildTables(unittest.TestCase):
             self.assertEqual(t["blueprint_section"], int(t["id"].split(".")[0]))
             self.assertTrue(t["update"].endswith("UPDATE"), t["id"])
             self.assertTrue(t["rows"], t["id"])
+
+    def test_a_section_waits_only_for_an_open_ledger_item(self):
+        with open(os.path.join(ROOT, "providers", "registry.v1.json"), encoding="utf-8") as f:
+            later = {x["id"]: x["status"] for x in json.load(f)["later"]}
+        waiting = {str(s["n"]): s["waits_for"] for s in b.SECTIONS if s.get("waits_for")}
+        self.assertEqual(set(waiting), {"9C"})
+        for n, item in waiting.items():
+            self.assertEqual(later.get(item), "pending", f"section {n}: {item} is no longer open, so waits_for must go")
+            self.assertNotEqual(b.status(n), "locked")
 
     def test_every_row_names_real_sections_once_per_table(self):
         for t in b.TABLES:

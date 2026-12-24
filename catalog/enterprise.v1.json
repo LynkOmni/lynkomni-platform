@@ -36,7 +36,8 @@
   "jobs",
   "ops",
   "suite",
-  "check"
+  "check",
+  "map"
  ],
  "permissions": [
   "view",
@@ -358,6 +359,14 @@
      "post",
      "export",
      "admin"
+    ],
+    "map": [
+     "view",
+     "prepare",
+     "approve",
+     "post",
+     "export",
+     "admin"
     ]
    },
    "manager": {
@@ -526,6 +535,11 @@
      "approve"
     ],
     "check": [
+     "view",
+     "prepare",
+     "approve"
+    ],
+    "map": [
      "view",
      "prepare",
      "approve"
@@ -1050,6 +1064,7 @@
   "lynkjobs": "jobs",
   "lynkops": "ops",
   "lynksuite": "suite",
-  "lynkcheck": "check"
+  "lynkcheck": "check",
+  "lynkmap": "map"
  }
 }

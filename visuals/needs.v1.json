@@ -1883,6 +1883,80 @@
     "blog-desk"
    ],
    "budget_kb": 12
+  },
+  {
+   "id": "product-map",
+   "kind": "illustration",
+   "scene": "map",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark",
+    "contrast-light",
+    "contrast-dark"
+   ],
+   "alt": "A map with roads and a river, a violet route from a round start to a pin, and a small compass",
+   "purpose": "Empty state, feature header and onboarding for LynkMap",
+   "used_in": [
+    "empty-state",
+    "feature-header",
+    "onboarding"
+   ],
+   "budget_kb": 12
+  },
+  {
+   "id": "guide-connect-usb",
+   "kind": "illustration",
+   "scene": "connect_usb",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark",
+    "contrast-light",
+    "contrast-dark"
+   ],
+   "alt": "A receipt printer joined to a computer by a cable with its plug, and a tick on the screen",
+   "purpose": "Picture guide on the website (/hardware/guides): how a device connects",
+   "used_in": [
+    "website-guides"
+   ],
+   "budget_kb": 12
+  },
+  {
+   "id": "guide-connect-bluetooth",
+   "kind": "illustration",
+   "scene": "connect_bluetooth",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark",
+    "contrast-light",
+    "contrast-dark"
+   ],
+   "alt": "A receipt printer and a phone with waves passing between them, and a tick on the phone",
+   "purpose": "Picture guide on the website (/hardware/guides): how a device connects",
+   "used_in": [
+    "website-guides"
+   ],
+   "budget_kb": 12
+  },
+  {
+   "id": "guide-connect-network",
+   "kind": "illustration",
+   "scene": "connect_network",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark",
+    "contrast-light",
+    "contrast-dark"
+   ],
+   "alt": "A network box joined to a receipt printer and a tablet, with a tick on the tablet",
+   "purpose": "Picture guide on the website (/hardware/guides): how a device connects",
+   "used_in": [
+    "website-guides"
+   ],
+   "budget_kb": 12
   }
  ]
 }

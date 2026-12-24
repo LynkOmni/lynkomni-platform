@@ -1,0 +1,255 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "am",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "LynkOmni ምንድን ነው?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni ንግድዎን፣ ገንዘብዎን እና ሕይወትዎን ከአንድ መተግበሪያ፣ በመስመር ላይም ሆነ ከመስመር ውጭ፣ እንዲያስተዳድሩ ይረዳዎታል።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ያለ ኢንተርኔት መሸጥ መቀጠል እችላለሁ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "አዎ። ሽያጮች በመሣሪያው ላይ በደህና ይቀመጣሉ፣ ግንኙነቱ እንደተመለሰም ይላካሉ።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "በወረፋ ላይ፣ ተልኳል፣ ተቀባይነት አግኝቷል፣ ተረጋግጧል እና አልተሳካም ምን ማለት ናቸው?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "የሚልኩት ማንኛውም ነገር አምስቱ ሁኔታዎች ናቸው።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni ገንዘቤን ይይዛል?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "አይ። ገንዘብ የሚይዙትና የሚያንቀሳቅሱት ፈቃድ ያላቸው አጋሮች ናቸው፣ LynkOmni በጭራሽ አይደለም።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni በመሣሪያዬ ላይ ምን ያስቀምጣል?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "እንደገቡ የሚያቆይዎትን፣ የራስዎን ምርጫዎች እና ገና ያልላኩትን ሥራ ብቻ።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni ሕጋዊ ስሜን ለምን ይጠይቃል?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ሕጉ እና ፈቃድ ያላቸው አጋሮች መለያው የማን እንደሆነ ማወቅ አለባቸው። ሌሎች ሁሉ የሚያዩት የማሳያ ስምዎንና የተጠቃሚ ስምዎን ብቻ ነው።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "በGoogle፣ Microsoft ወይም Apple መቀጠል እችላለሁ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "አዎ። አሁንም የስልክ ቁጥርዎን በራሱ ኮድ ያረጋግጣሉ፣ የራስዎን የተጠቃሚ ስምም ይመርጣሉ።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "መግባት አልቻልኩም። ምን ማድረግ እችላለሁ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "በመግቢያ ማያ ገጹ ላይ መግባት አልቻሉም? የሚለውን ይምረጡ። ያዘጋጁዋቸውን የመመለሻ መንገዶች ያሳያል፣ በጣም ጠንካራው ቀድሞ።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni Lite ምንድን ነው?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ያው መተግበሪያ፣ አነስተኛ ቦታ ወይም ደካማ ግንኙነት ላላቸው ስልኮች ቀለል ብሎ የቀረበ።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "የLynk ስሞች ምን ማለት ናቸው?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "እያንዳንዱ የLynk ስም ምን እንደሚሰራ ከሚናገር ቀላል ቃል ጋር ይታያል።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ችግርን ወይም ደህንነቱ ያልተጠበቀ ነገርን እንዴት ሪፖርት አደርጋለሁ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "በዝርዝሩ፣ በሱቁ፣ በመልእክቱ ወይም በመገለጫው ላይ ሪፖርት አድርግ የሚለውን ይጠቀሙ። ሪፖርትዎ የራሱ ማጣቀሻ ያገኛል፣ ሁኔታውንም መከታተል ይችላሉ።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "አንድ አገልግሎት ችግር እንዳለበት እንዴት አውቃለሁ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "status.lynkomni.com ይክፈቱ። ለአገርዎ እያንዳንዱን አገልግሎት እና አሁንም የሚሰራውን ያሳያል።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ሰው እንዴት አገኛለሁ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "እዚህ አንድ ጥያቄ ከፍተው አሁንም እገዛ እፈልጋለሁ የሚለውን ይምረጡ። የጠየቁትና ያነበቡት ከእርስዎ ጋር ይሄዳል።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ገዢ ወይም ሻጭን በደህና እንዴት ላግኝ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "በቀን ብርሃን ሰው በበዛበት የሕዝብ ቦታ ይገናኙ፣ ከመክፈልዎ በፊትም ዕቃውን ይመርምሩ።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "የሐሰት ሥራን እንዴት ልለይ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "እውነተኛ ቀጣሪ ሥራ ለማግኘት እንዲከፍሉ ፈጽሞ አይጠይቅም።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ቤትን በደህና እንዴት ልከራይ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ማንኛውንም ነገር ከመክፈልዎ በፊት ቤቱን ይዩ፣ ባለቤቱም ማን እንደሆነ ያረጋግጡ።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ውርርድን እንዴት ልቆጣጠር?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ከመጀመርዎ በፊት ምን ያህል ገንዘብና ጊዜ ማጣት እንደሚችሉ ይወስኑ፣ እዚያ ሲደርሱም ያቁሙ።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ገንዘቤ የት ነው?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "መከታተያን ይክፈቱ። ክፍያዎ ወይም ምንዛሪዎ የደረሰበትን ደረጃ ያሳያል።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "መዝገቦቼን ከሌላ ሥርዓት ማምጣት እችላለሁ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "አዎ። ፋይል ይላኩ፣ ምንም ከመቀመጡ በፊት ምን መስተካከል እንዳለበት ሪፖርት ያሳያል።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "እንዴት እንደመረጥኩ ማየት የሚችል አለ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "የለም። ምርጫዎ ከመላኩ በፊት በራስዎ መሣሪያ ላይ ይቆለፋል።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ስለ እኔ የተሰጠን ውሳኔ ሰው እንደገና ማየት ይችላል?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "አዎ። በውሳኔው ያልተሳተፈ ሰው ይመልስልዎታል።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ማስታወቂያ የማየው ለምንድን ነው?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ማስታወቂያዎች ነፃውን ዕቅድ ለመሸፈን ይረዳሉ። የሚከፈልባቸው ዕቅዶች ማስታወቂያ የላቸውም።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "የት እንዳለሁ ማን ማየት ይችላል?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "የሚያጋሯቸው ሰዎች ብቻ፣ እርስዎ በመረጡት ጊዜ ያህል።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "በስልኬ ላይ ቦታ እንዴት ላስለቅቅ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "በመተግበሪያው ውስጥ ማከማቻን ይክፈቱና የማይጠቀሙባቸውን አገልግሎቶች ያስወግዱ።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ይህ ኢሜይል በእርግጥ ከLynkOmni ነው?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni በመልእክት የይለፍ ቃልዎን፣ PIN ወይም ኮዶችን በፍጹም አይጠይቅም።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkAssist እንዴት ይሠራል?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ከLynkOmni የራሱ እገዛና ከራስዎ መዝገቦች ይመልሳል፣ ምን ያህል እርግጠኛ እንደሆነም ይናገራል።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ስለ እኔ የተደረገ ማጣሪያ አላለፈም። ምን ማድረግ እችላለሁ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ምን እንዳላለፈ፣ ለምን እንደሆነና እንዴት እንደሚስተካከል ያያሉ።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ያሸነፈ ውርርድ መቼ ይከፈላል?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "የውርርድ ድርጅቱ ትኬቱን ሲያረጋግጥ። ከዚያም ሱቁ አንድ ጊዜ ይከፍልዎታል።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ሰው ስሜን ወይም መታወቂያዬን እየተጠቀመ ነው። ምን ላድርግ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "በደህንነት ገጹ ላይ ሪፖርት ያድርጉ። ሰው ወደ መለያዎ ከገባ ይቆልፉት።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ማስታወቂያን እንዴት ሪፖርት አደርጋለሁ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ከማስታወቂያው ስር ይህን ማስታወቂያ ሪፖርት አድርግ የሚለውን ይምረጡና ምክንያቱን ይናገሩ።"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "ማስታወቂያዬ ለምን ቆመ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "አንድ ሰው ደንብ እንደጣሰ አረጋግጧል። የትኛውን እና ለምን እንደሆነ እንነግርዎታለን።"
+   }
+  }
+ ]
+}

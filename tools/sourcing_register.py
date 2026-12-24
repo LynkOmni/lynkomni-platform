@@ -47,6 +47,18 @@ def problems(r):
     for words in ("nothing of any other supplier", "never another supplier's name or price", "refusals included", "Screening is never sent by the supplier"):
         if words not in po.get("rule", ""):
             out.append(f"the supplier portal's rule says: {words}")
+    ac = r.get("supplier_account", {})
+    cat, inv, auc = ac.get("catalogue", {}), ac.get("invoice", {}), ac.get("auction", {})
+    if cat.get("columns", [])[:4] != ["item", "name", "unit", "price"] or not 1 <= cat.get("max_rows", 0) <= 100000:
+        out.append("a catalogue has item, name, unit and price, and a limit of rows")
+    if inv.get("states") != ["held", "sent", "taken", "turned_down"]:
+        out.append("a supplier's invoice is held, sent, taken or turned down")
+    if auc.get("min_invited", 0) < 2 or auc.get("max_extensions", 0) < 1 or auc.get("shows") != ["rank", "rank_and_best"]:
+        out.append("an auction invites at least two, has a limit of extensions and shows a rank, never a name")
+    for part, words in ((cat, "nothing joins while one row is wrong"), (inv, "never more than it shipped"), (auc, "never a name"), (ac.get("ship_notice", {}), "never counts as goods received")):
+        if words not in part.get("rule", ""):
+            out.append(f"the supplier account's rule says: {words}")
+
     def floats(x):
         return isinstance(x, float) or (isinstance(x, dict) and any(floats(v) for v in x.values())) or (isinstance(x, list) and any(floats(v) for v in x))
     if floats(r):

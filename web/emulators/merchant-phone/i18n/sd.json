@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
+ "source_sha256": "e69f2482e14d0c3b0dd80dd88ae22bdbe79d3c1ee3c1d89c2355a7633f4da4a7",
  "texts": {
   "account": "اڪائونٽ",
   "active": "فعال",
@@ -49,6 +49,7 @@
   "auto_low_float_warning": "گهٽ بيلنس جي خبرداري",
   "auto_low_stock_reorder": "اسٽاڪ گهٽ ٿيڻ تي ٻيهر آرڊر جو مسودو",
   "auto_negative_stock_flag": "صفر کان گهٽ اسٽاڪ جي نشاندهي",
+  "auto_paper_low_reorder": "پرنٽر ۾ ڪاغذ گهٽ هجي ته آرڊر تيار ڪريو",
   "auto_product_from_photo": "تصوير مان پراڊڪٽ",
   "auto_receipt_delivery": "گراهڪ جي چونڊيل رسيد موڪليو",
   "auto_reorder_one_tap": "هڪ ٽيپ ۾ ٻيهر آرڊر",
@@ -245,7 +246,6 @@
   "it_cards": "ڪارڊ",
   "it_cash_book": "نقدي ڪتاب",
   "it_cash_expected": "توهان وٽ هئڻ واري نقدي",
-  "it_checks": "چڪاسون",
   "it_collect_code": "پارسل ڪوڊ يا وٺڻ جو ڪوڊ",
   "it_commissions": "ڪميشن",
   "it_confirmed": "تصديق ٿيل",
@@ -258,6 +258,7 @@
   "it_data_privacy": "ڊيٽا ۽ رازداري",
   "it_data_saver": "ڊيٽا جي بچت",
   "it_data_sharing": "ڊيٽا شيئرنگ",
+  "it_developers": "ايپس ۽ ڊولپر",
   "it_devices": "ڊوائيسون",
   "it_directory": "گراهڪن جي فهرست",
   "it_documents": "دستاويز ۽ صحيح",
@@ -792,11 +793,13 @@
   "why_day_close_prepare": "توهان ڏينهن بند ڪيو، تنهنڪري جانچ لاءِ خلاصو تيار ڪيو ويو.",
   "why_low_stock_reorder": "ڪجهه پراڊڪٽ ٻيهر آرڊر جي سطح تي پهتا، تنهنڪري آرڊر جو مسودو ٺاهيو ويو. توهان جي تصديق تائين ڪجهه به نٿو موڪليو وڃي.",
   "why_negative_stock_flag": "هڪ وڪري پراڊڪٽ کي صفر کان هيٺ ڪري ڇڏيو. وڪرو ٿي ويو؛ درست ڪرڻ لاءِ پراڊڪٽ ڳڻيو.",
+  "why_paper_low_reorder": "هڪ پرنٽر ۾ ڪاغذ گهٽ آهي، تنهنڪري آرڊر تيار ڪيو ويو. توهان جي تصديق تائين ڪجهه نه موڪليو ويندو.",
   "wipe_help": "منسوخ ٿيل ڊوائيس فوري ڪم ڇڏي ڏئي ٿي ۽ ايندڙ ڳنڍڻ تي ان جو ڊيٽا ميٽجي وڃي ٿو.",
   "works_anywhere": "توهان جي ڪاروبار، پئسي ۽ روزاني زندگي هلائڻ لاءِ هڪ ايپ، انٽرنيٽ سان يا ان کان سواءِ.",
   "write_message": "پيغام لکو",
   "wrong_code": "غلط ڪوڊ. ٻيهر ڪوشش ڪريو.",
   "your_data_yours": "توهان جو ڊيٽا توهان جو آهي. ڪنهن به وقت ايڪسپورٽ ڪريو.",
-  "your_phone": "توهان جو فون نمبر"
+  "your_phone": "توهان جو فون نمبر",
+  "it_checks": "چڪاسون"
  }
 }

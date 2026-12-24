@@ -139,5 +139,8 @@ test("review days by kind; a new version starts in draft and a new count", () =>
   assert.equal(h.get("sell_offline")!.version, 2);
   assert.equal(h.get("sell_offline")!.state, "draft");
   assert.equal(h.answered("u1", "sell_offline"), false);
-  assert.equal(h.read("sell_offline", anyone, "2026-03-01"), null);                       // a draft is not shown
+  // the draft is not shown: readers keep version 1 until version 2 is published (Johnny's HLP-02), and it still comes up for review
+  assert.equal(h.read("sell_offline", anyone, "2026-03-01")!.version, 1);
+  assert.equal(h.answered("u1", "sell_offline", "2026-03-01"), true);
+  assert.deepEqual(h.reviewDue("2027-01-02").map((x) => x.id), ["refund_card", "sell_offline"]);
 });

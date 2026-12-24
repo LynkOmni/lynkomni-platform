@@ -1,6 +1,6 @@
 """Typing stays (owner report 2026-12-02, v0.152.2): pages redraw after each key, so a box must be drawn again from where its
 typing is kept. Every page with review screen buttons is opened on every screen, and every typing box on it gets two keys;
-both must still be in the box afterwards. CI layout job: two of its parts take every second page each (LAYOUT_SHARD), because all
+both must still be in the box afterwards. CI layout job: four of its parts take every fourth page each (LAYOUT_SHARD), because all
 of them in one part ran out of time as pages were added; anywhere else every page is walked."""
 import glob, os, unittest
 
@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "web", "emulators", "dist")
 BOXES = ("input[data-in]:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([disabled]):not([readonly]),"
          " textarea[data-in]:not([disabled])")
-HALF = {"9": 0, "10": 1}.get(os.environ.get("LAYOUT_SHARD", "").split("/")[0])
+QUARTER = {"17": 0, "18": 1, "19": 2, "20": 3}.get(os.environ.get("LAYOUT_SHARD", "").split("/")[0])
 VISIBLE = "e => e.filter((x) => x.offsetParent && x.id && !x.closest('#panel')).map((x) => x.id)"
 
 
@@ -31,7 +31,7 @@ class TypingStays(unittest.TestCase):
     def test_every_box_keeps_what_was_typed(self):
         tried = 0
         pages = sorted(glob.glob(os.path.join(DIST, "lynkomni-*.html")), key=lambda f: (-os.path.getsize(f), f))   # the biggest two are never in one half
-        for path in pages if HALF is None else pages[HALF::2]:
+        for path in pages if QUARTER is None else pages[QUARTER::4]:
             name = os.path.basename(path)
             pg = self.browser.new_page(viewport={"width": 1440, "height": 900})
             pg.goto("file://" + path); pg.wait_for_timeout(400)
@@ -58,7 +58,7 @@ class TypingStays(unittest.TestCase):
                         break
             pg.close()
         # the owner's web view holds nearly all the boxes and is in the second half; the first half has only a few
-        self.assertGreater(tried, 5 if HALF == 0 else 20, "the walk typed into almost no boxes")
+        self.assertGreater(tried, 20 if QUARTER is None else 5, "the walk typed into almost no boxes")
 
 
 if __name__ == "__main__":

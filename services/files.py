@@ -61,6 +61,39 @@ class Files:
             raise KeyError("no such file")
         return d
 
+    def _live(s, m, doc_id):
+        """A file that may be shared, signed or changed: not one waiting in the recycle bin."""
+        d = s._doc(m, doc_id)
+        if d.get("binned"):
+            raise PermissionError("this file is in the recycle bin")
+        return d
+
+    def _version(s, d, n):
+        v = next((x for x in d["versions"] if x["n"] == n), None)
+        if v is None:
+            raise KeyError("no such version")
+        return v
+
+    def _cancel_requests(s, m, doc_id, by, reason="file_changed"):
+        """A signature is asked for on one exact version: when the file changes or goes, every request still open on it ends."""
+        for rid, r in s.requests.items():
+            if r["document"] == doc_id and s.state(rid) in ("sent", "partly_signed"):
+                r["cancelled"] = True
+                r["pending"] = []
+                s._emit(m, "SignatureRequestCancelled", {"request_id": rid, "document_id": doc_id, "reason": reason})
+                s._audit(m, doc_id, "signature_cancelled", by)
+
+    def cancel_request(s, m, rid, by):
+        r = s.requests.get(rid)
+        if not r or r["merchant"] != m:
+            raise KeyError("no such request")
+        if s.state(rid) not in ("sent", "partly_signed"):
+            raise PermissionError("this request is no longer open")
+        r["cancelled"] = True
+        r["pending"] = []
+        s._emit(m, "SignatureRequestCancelled", {"request_id": rid, "document_id": r["document"], "reason": "sender"})
+        s._audit(m, r["document"], "signature_cancelled", by)
+
     def _country(s, m):
         reg = s.p.c.store.of(m, "merchant.registered")
         return (reg[-1]["payload"].get("country") if reg else None) or "XX"
@@ -69,7 +102,9 @@ class Files:
         return s.p.billing.entitlement(m, "lynkfiles")
 
     def used(s, m):
-        return sum(v["size"] for _, d in s.docs.items() if d["merchant"] == m and not d.get("deleted") for v in d["versions"])
+        """Every version kept, and the files of the business's conversations (ATTACH UPDATE 94: they count toward the same storage)."""
+        chats = getattr(s.p, "attachments", None)
+        return sum(v["size"] for _, d in s.docs.items() if d["merchant"] == m and not d.get("deleted") for v in d["versions"]) + (chats.used(m) if chats else 0)
 
     def _check_bytes(s, m, data):
         kind = F.sniff(data)
@@ -105,7 +140,7 @@ class Files:
         return did
 
     def add_version(s, m, doc_id, by, data):
-        d = s._doc(m, doc_id)
+        d = s._live(m, doc_id)
         if d["hold"]:
             raise PermissionError("under legal hold")
         if F.sniff(data) != d["type"]:
@@ -114,13 +149,17 @@ class Files:
         h = s._put_blob(data)
         n = len(d["versions"]) + 1
         d["versions"] = d["versions"] + [{"n": n, "sha256": h, "size": len(data), "by": by}]
+        s._cancel_requests(m, doc_id, by)
+        for rid, r in s.routes.items():                       # approvers approve one text: a change sends a waiting route back
+            if r["doc"] == doc_id and r["state"] == "waiting":
+                r["state"] = "returned"
+                s._emit(m, "approval_route.state", {"route_id": rid, "state": "returned"})
         s._emit(m, "FileVersionAdded", {"document_id": doc_id, "version": n, "sha256": h})
         s._audit(m, doc_id, "version_added", by)
         return n
 
     def restore(s, m, doc_id, by, n):
-        d = s._doc(m, doc_id)
-        old = next(v for v in d["versions"] if v["n"] == n)
+        old = s._version(s._doc(m, doc_id), n)
         return s.add_version(m, doc_id, by, base64.b64decode(s.blobs.get(old["sha256"])["b64"]))
 
     def may_open(s, m, doc_id, perms=None):
@@ -132,12 +171,16 @@ class Files:
         area = AREAS[F.FILES["record_kinds"][d["record_kind"]]]
         return "view" in perms.get(area, []) or "admin" in perms.get(area, [])
 
-    def open(s, m, doc_id, who, perms=None, version=None):
+    def download(s, m, doc_id, who, perms=None, version=None):
+        """The file to keep on a device; written in the audit log as a download."""
+        return s.open(m, doc_id, who, perms, version, what="downloaded")
+
+    def open(s, m, doc_id, who, perms=None, version=None, what="opened"):
         if not s.may_open(m, doc_id, perms):
             raise PermissionError("this record's service does not let you see it")
         d = s._doc(m, doc_id)
-        v = d["versions"][-1] if version is None else next(x for x in d["versions"] if x["n"] == version)
-        s._audit(m, doc_id, "opened", who)
+        v = d["versions"][-1] if version is None else s._version(d, version)
+        s._audit(m, doc_id, what, who)
         return {"type": d["type"], "sha256": v["sha256"], "version": v["n"], "in_browser": d["type"] in OPENABLE or d["scan"] == "clean",
                 "data": base64.b64decode(s.blobs.get(v["sha256"])["b64"])}
 
@@ -155,6 +198,9 @@ class Files:
         d = s._doc(m, doc_id)
         if d["hold"]:
             raise PermissionError("nothing under legal hold is deleted")
+        if any(r["document"] == doc_id and s.state(rid) == "completed" for rid, r in s.requests.items()):
+            raise PermissionError("a signed document is never deleted")
+        s._cancel_requests(m, doc_id, by, "file_deleted")
         for k, l in s.links.items():
             if l["document"] == doc_id and not l["stopped"]:
                 s._stop(m, k, "deleted")
@@ -164,7 +210,7 @@ class Files:
 
     # ---- sharing ---------------------------------------------------------------------------------------------------------------
     def share(s, m, doc_id, by, rights="view", days=None, password=None, download_blocked=False):
-        d = s._doc(m, doc_id)
+        d = s._live(m, doc_id)
         days = F.FILES["sharing"]["default_days"] if days is None else days
         if d["hold"]:
             raise PermissionError("under legal hold")
@@ -181,21 +227,35 @@ class Files:
         s._audit(m, doc_id, "shared", by)
         return lid, token
 
-    def open_link(s, token, password=None):
+    def open_link(s, token, password=None, download=False):
+        """Opens a shared file. After too many wrong passwords in a row the link waits, so a password cannot be guessed; the right
+        password is refused too while it waits, and nothing says which it was."""
         th = _sha(token.encode())
         hit = [(k, l) for k, l in s.links.items() if hmac.compare_digest(l["token_sha"], th)]
         if not hit:
             return {"ok": False, "reason": "unknown"}
         k, l = hit[0]
+        now = int(s.now())
+        if l["password_set"] and now < l.get("wait_until", 0):
+            return {"ok": False, "reason": "wait"}
         pw_ok = None if password is None else (l["pw"] is not None and hmac.compare_digest(_pw(password, bytes.fromhex(l["salt"])), l["pw"]))
-        ok, why = F.share_open(l, int(s.now()), pw_ok)
+        ok, why = F.share_open(l, now, pw_ok)
+        if ok and s.docs.get(l["document"]).get("binned"):
+            ok, why = False, "stopped"
+        if why == "password" and pw_ok is False:
+            l["wrong"] = l.get("wrong", 0) + 1
+            if l["wrong"] >= F.FILES["sharing"]["password_tries"]:
+                l["wrong"], l["wait_until"] = 0, now + F.FILES["sharing"]["password_wait_minutes"] * 60
         if not ok:
             if why == "expired" and not l["stopped"]:
                 s._stop(l["merchant"], k, "expired")
             return {"ok": False, "reason": why}
+        if download and l["download_blocked"]:
+            return {"ok": False, "reason": "download_blocked"}
+        l["wrong"] = 0
         d = s.docs.get(l["document"])
         v = d["versions"][-1]
-        s._audit(l["merchant"], l["document"], "opened", "link:" + k)
+        s._audit(l["merchant"], l["document"], "downloaded" if download else "opened", "link:" + k)
         return {"ok": True, "rights": l["rights"], "download": not l["download_blocked"], "type": d["type"], "sha256": v["sha256"],
                 "data": base64.b64decode(s.blobs.get(v["sha256"])["b64"])}
 
@@ -214,7 +274,12 @@ class Files:
     # ---- signing ---------------------------------------------------------------------------------------------------------------
     def request_signatures(s, m, doc_id, by, signers, level="simple", order="in_order", country=None):
         """signers: their names and contacts as given; they go straight to the vault. Returns one private link token per signer."""
-        d = s._doc(m, doc_id)
+        d = s._live(m, doc_id)
+        if d["hold"]:
+            raise PermissionError("under legal hold")
+        names = [w["person"] if isinstance(w, dict) else " ".join(w.split()).casefold() for w in signers]
+        if len(set(names)) != len(names) or not all(names):
+            raise ValueError("name each signer once")
         if not 1 <= len(signers) <= F.FILES["signing"]["max_signers"]:
             raise ValueError("between one and {} signers".format(F.FILES["signing"]["max_signers"]))
         F.next_signers(order, ["x"], [])
@@ -257,7 +322,7 @@ class Files:
 
     def state(s, rid):
         r = s.requests.get(rid)
-        return F.request_state(r["signers"], r["signed"], r["declined"], int(s.now()) >= r["until"])
+        return F.request_state(r["signers"], r["signed"], r["declined"], int(s.now()) >= r["until"], bool(r.get("cancelled")))
 
     def sign(s, token, seen_sha256):
         """The signer signs the version they saw. Simple: written now. Identity-checked or qualified: sent to the partner and written
@@ -266,6 +331,9 @@ class Files:
         st = s.state(rid)
         if st not in ("sent", "partly_signed"):
             raise PermissionError(f"this request is {st}")
+        doc = s.docs.get(r["document"])
+        if doc.get("binned") or doc["hold"]:
+            raise PermissionError("this document cannot be signed at the moment")
         if str(turn) not in F.next_signers(r["order"], r["signers"], r["signed"], r["declined"]):
             raise PermissionError("not your turn yet")
         if seen_sha256 != r["sha256"]:
@@ -283,9 +351,9 @@ class Files:
         return "waiting_for_partner"
 
     def partner_answer(s, rid, turn, confirmed):
-        """Cloud only: the signing partner's answer for one signer."""
+        """Cloud only: the signing partner's answer for one signer. After a request was refused, cancelled or ended it changes nothing."""
         r = s.requests.get(rid)
-        if str(turn) not in r["pending"]:
+        if str(turn) not in r["pending"] or s.state(rid) not in ("sent", "partly_signed"):
             raise ValueError("nothing waiting for this signer")
         r["pending"] = [t for t in r["pending"] if t != str(turn)]
         if confirmed:
@@ -315,6 +383,10 @@ class Files:
         rid, turn, r = s._req_for(token)
         if s.state(rid) not in ("sent", "partly_signed"):
             raise PermissionError("this request is no longer open")
+        if str(turn) in r["signed"]:
+            raise PermissionError("you have signed; a signature is not taken back")
+        if reason not in ("declined", "wrong_document", "not_me"):
+            raise ValueError("unknown reason")
         r["declined"] = r["declined"] + [str(turn)]
         s._emit(r["merchant"], "SignatureDeclined", {"request_id": rid, "turn": turn, "reason": reason})
         s._audit(r["merchant"], r["document"], "declined", f"signer {turn}")
@@ -322,7 +394,7 @@ class Files:
     # ---- approval routes and document requests (SIX SERVICES UPDATE 69.11; build section 4B) ---------------------------------
     def start_route(s, m, doc_id, by, approvers):
         """An approval route for any document: named approvers in order, never the person who sent it; the tracker shows each step."""
-        s._doc(m, doc_id)
+        s._live(m, doc_id)
         if not approvers or by in approvers or len(set(approvers)) != len(approvers) or len(approvers) > 10:
             raise ValueError("an approval route names 1 to 10 different approvers, never the sender")
         rid = uuid7()
@@ -332,8 +404,12 @@ class Files:
         return rid
 
     def answer_route(s, m, rid, who, answer):
-        r = s.routes[rid]
-        if r["merchant"] != m or r["state"] != "waiting":
+        r = s.routes.get(rid)
+        if not r or r["merchant"] != m:
+            raise KeyError("no such route")
+        if answer not in ("approved", "returned"):
+            raise ValueError("an approver approves or returns")
+        if r["state"] != "waiting":
             raise PermissionError("this route is not waiting for an answer")
         if who != r["approvers"][r["step"] - 1]:
             raise PermissionError("only the approver named for this step answers it")
@@ -357,7 +433,15 @@ class Files:
         return rid
 
     def answer_request(s, m, rid, by, data=None, result="received"):
-        q = s.doc_requests[rid]
+        """received: the document arrived (it may be sent again until it is checked); checked: a person looked at it and it is right;
+        closed: no longer needed. A checked or closed request is finished."""
+        q = s.doc_requests.get(rid)
+        if not q or q["merchant"] != m:
+            raise KeyError("no such request")
+        if result not in ("received", "checked", "closed"):
+            raise ValueError("unknown answer")
+        if q["state"] in ("checked", "closed"):
+            raise PermissionError(f"this request is {q['state']}")
         if result == "received":
             q["doc"] = s.store(m, by, q["record_kind"], q["record_id"] or rid, "other", data)
         elif result == "checked" and not q["doc"]:

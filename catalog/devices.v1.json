@@ -571,11 +571,14 @@
    "blog-desk": "LynkPC",
    "status-page": "LynkMobile",
    "help-center": "LynkMobile",
+   "map-app": "LynkMobile",
    "support-page": "LynkMobile",
    "safety-page": "LynkMobile",
    "pay-page": "LynkMobile",
-   "vote-page": "LynkMobile",
-   "shop-page": "LynkMobile"
+   "support-desk": "LynkPC",
+   "shop-page": "LynkMobile",
+   "control-center": "LynkPC",
+   "vote-page": "LynkMobile"
   }
  },
  "shapes": {

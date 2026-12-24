@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
+ "source_sha256": "e69f2482e14d0c3b0dd80dd88ae22bdbe79d3c1ee3c1d89c2355a7633f4da4a7",
  "texts": {
   "account": "Akaun",
   "active": "Aktif",
@@ -49,6 +49,7 @@
   "auto_low_float_warning": "Amaran apungan rendah",
   "auto_low_stock_reorder": "Draf pesanan semula apabila stok rendah",
   "auto_negative_stock_flag": "Tandakan stok di bawah sifar",
+  "auto_paper_low_reorder": "Sediakan pesanan kertas apabila pencetak hampir kehabisan",
   "auto_product_from_photo": "Produk daripada foto",
   "auto_receipt_delivery": "Hantar resit yang dipilih pelanggan",
   "auto_reorder_one_tap": "Pesan semula sekali ketik",
@@ -245,7 +246,6 @@
   "it_cards": "Kad",
   "it_cash_book": "Buku tunai",
   "it_cash_expected": "Tunai yang sepatutnya ada",
-  "it_checks": "Semakan",
   "it_collect_code": "Kod bungkusan atau Collect Pass",
   "it_commissions": "Komisen",
   "it_confirmed": "Disahkan",
@@ -258,6 +258,7 @@
   "it_data_privacy": "Data dan privasi",
   "it_data_saver": "Penjimat data",
   "it_data_sharing": "Perkongsian data",
+  "it_developers": "Aplikasi dan pembangun",
   "it_devices": "Peranti",
   "it_directory": "Senarai pelanggan",
   "it_documents": "Dokumen & tandatangan",
@@ -792,11 +793,13 @@
   "why_day_close_prepare": "Anda menutup hari, jadi ringkasan disediakan untuk anda semak.",
   "why_low_stock_reorder": "Sesetengah produk mencapai paras pesanan semula, jadi draf pesanan dibuat. Tiada yang dihantar sehingga anda mengesahkan.",
   "why_negative_stock_flag": "Jualan menurunkan produk di bawah sifar. Jualan berjaya; kira produk itu untuk membetulkannya.",
+  "why_paper_low_reorder": "Kertas sebuah pencetak hampir habis, jadi pesanan disediakan. Tiada apa dihantar sehingga anda sahkan.",
   "wipe_help": "Peranti yang dibatalkan berhenti berfungsi serta-merta dan datanya dipadam apabila ia bersambung semula.",
   "works_anywhere": "Satu aplikasi untuk mengurus perniagaan, wang dan kehidupan harian anda, dengan atau tanpa internet.",
   "write_message": "Tulis mesej",
   "wrong_code": "Kod salah. Cuba lagi.",
   "your_data_yours": "Data anda milik anda. Eksport pada sebarang masa.",
-  "your_phone": "Nombor telefon anda"
+  "your_phone": "Nombor telefon anda",
+  "it_checks": "Semakan"
  }
 }

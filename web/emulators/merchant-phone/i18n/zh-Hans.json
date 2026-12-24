@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
+ "source_sha256": "e69f2482e14d0c3b0dd80dd88ae22bdbe79d3c1ee3c1d89c2355a7633f4da4a7",
  "texts": {
   "account": "账户",
   "active": "使用中",
@@ -49,6 +49,7 @@
   "auto_low_float_warning": "余额不足提醒",
   "auto_low_stock_reorder": "库存不足时起草补货单",
   "auto_negative_stock_flag": "标记负库存",
+  "auto_paper_low_reorder": "打印机纸张不足时起草订单",
   "auto_product_from_photo": "用照片建的商品",
   "auto_receipt_delivery": "发送顾客选择的小票",
   "auto_reorder_one_tap": "一键补货",
@@ -245,7 +246,6 @@
   "it_cards": "卡片",
   "it_cash_book": "现金日记账",
   "it_cash_expected": "应有现金",
-  "it_checks": "核查",
   "it_collect_code": "包裹码或取件码",
   "it_commissions": "佣金",
   "it_confirmed": "已确认",
@@ -258,6 +258,7 @@
   "it_data_privacy": "数据和隐私",
   "it_data_saver": "节省流量",
   "it_data_sharing": "数据共享",
+  "it_developers": "应用与开发者",
   "it_devices": "设备",
   "it_directory": "顾客名单",
   "it_documents": "文件与签署",
@@ -792,11 +793,13 @@
   "why_day_close_prepare": "你已日结，所以准备了摘要供你查看。",
   "why_low_stock_reorder": "部分商品达到了补货点，所以起草了一张订单。你确认前不会发送任何内容。",
   "why_negative_stock_flag": "一笔销售让商品库存变成负数。销售已完成；请清点商品进行更正。",
+  "why_paper_low_reorder": "一台打印机的纸快用完了，因此起草了订单。在您确认之前不会发送任何内容。",
   "wipe_help": "被撤销的设备会立即停止工作，下次联网时会删除其中的数据。",
   "works_anywhere": "一个应用，打理你的生意、钱和日常生活，有没有网络都能用。",
   "write_message": "写消息",
   "wrong_code": "验证码错误，请重试。",
   "your_data_yours": "你的数据属于你，随时可以导出。",
-  "your_phone": "您的手机号码"
+  "your_phone": "您的手机号码",
+  "it_checks": "核查"
  }
 }

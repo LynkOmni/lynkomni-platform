@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
+ "source_sha256": "e69f2482e14d0c3b0dd80dd88ae22bdbe79d3c1ee3c1d89c2355a7633f4da4a7",
  "texts": {
   "account": "Fiók",
   "active": "Aktív",
@@ -49,6 +49,7 @@
   "auto_low_float_warning": "Alacsony váltópénz figyelmeztetés",
   "auto_low_stock_reorder": "Utánrendelési tervezet, ha kevés a készlet",
   "auto_negative_stock_flag": "Nulla alatti készlet jelzése",
+  "auto_paper_low_reorder": "Papírrendelés előkészítése, ha egy nyomtatóban kevés van",
   "auto_product_from_photo": "Termék egy fényképből",
   "auto_receipt_delivery": "A vevő által választott nyugta küldése",
   "auto_reorder_one_tap": "Újrarendelés egy érintéssel",
@@ -245,7 +246,6 @@
   "it_cards": "Kártyák",
   "it_cash_book": "Pénztárkönyv",
   "it_cash_expected": "Készpénz, aminek nálad kell lennie",
-  "it_checks": "Ellenőrzések",
   "it_collect_code": "Csomagkód vagy átvételi kód",
   "it_commissions": "Jutalékok",
   "it_confirmed": "Megerősítve",
@@ -258,6 +258,7 @@
   "it_data_privacy": "Adatok és adatvédelem",
   "it_data_saver": "Adattakarékos mód",
   "it_data_sharing": "Adatmegosztás",
+  "it_developers": "Alkalmazások és fejlesztők",
   "it_devices": "Eszközök",
   "it_directory": "Vevőlista",
   "it_documents": "Dokumentumok és aláírás",
@@ -792,11 +793,13 @@
   "why_day_close_prepare": "Lezártad a napot, ezért elkészült az összefoglaló, hogy ellenőrizd.",
   "why_low_stock_reorder": "Néhány termék elérte az újrarendelési szintjét, ezért készült egy rendelési piszkozat. Semmi nem megy el, amíg meg nem erősíted.",
   "why_negative_stock_flag": "Egy eladás nulla alá vitt egy terméket. Az eladás átment; számold meg a terméket a javításhoz.",
+  "why_paper_low_reorder": "Egy nyomtatóban kevés a papír, ezért rendelés készült. Semmi nem megy el, amíg meg nem erősíti.",
   "wipe_help": "A visszavont eszköz azonnal leáll, és az adatai a következő csatlakozáskor törlődnek.",
   "works_anywhere": "Egy alkalmazás a vállalkozásod, a pénzed és a mindennapjaid irányításához, internettel vagy anélkül.",
   "write_message": "Üzenet írása",
   "wrong_code": "Hibás kód. Próbáld újra.",
   "your_data_yours": "Az adataid a tieid. Bármikor exportálhatod őket.",
-  "your_phone": "Telefonszámod"
+  "your_phone": "Telefonszámod",
+  "it_checks": "Ellenőrzések"
  }
 }

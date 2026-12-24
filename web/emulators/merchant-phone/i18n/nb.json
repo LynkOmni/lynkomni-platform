@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
+ "source_sha256": "e69f2482e14d0c3b0dd80dd88ae22bdbe79d3c1ee3c1d89c2355a7633f4da4a7",
  "texts": {
   "account": "Konto",
   "active": "Aktiv",
@@ -49,6 +49,7 @@
   "auto_low_float_warning": "Varsel om lav vekselkasse",
   "auto_low_stock_reorder": "Lag et utkast til etterbestilling når lageret er lavt",
   "auto_negative_stock_flag": "Flagg lager under null",
+  "auto_paper_low_reorder": "Klargjør en papirbestilling når en skriver har lite",
   "auto_product_from_photo": "Produkt fra et bilde",
   "auto_receipt_delivery": "Send kvitteringen kunden valgte",
   "auto_reorder_one_tap": "Bestill på nytt med ett trykk",
@@ -245,7 +246,6 @@
   "it_cards": "Kort",
   "it_cash_book": "Kassebok",
   "it_cash_expected": "Kontanter du bør ha",
-  "it_checks": "Kontroller",
   "it_collect_code": "Pakkekode eller hentekode",
   "it_commissions": "Provisjoner",
   "it_confirmed": "Bekreftet",
@@ -258,6 +258,7 @@
   "it_data_privacy": "Data og personvern",
   "it_data_saver": "Datasparing",
   "it_data_sharing": "Datadeling",
+  "it_developers": "Apper og utviklere",
   "it_devices": "Enheter",
   "it_directory": "Kundeliste",
   "it_documents": "Dokumenter og signering",
@@ -792,11 +793,13 @@
   "why_day_close_prepare": "Du avsluttet dagen, så sammendraget ble laget klart for at du kan sjekke det.",
   "why_low_stock_reorder": "Noen produkter nådde bestillingsnivået sitt, så det ble laget et utkast til ordre. Ingenting sendes før du bekrefter.",
   "why_negative_stock_flag": "Et salg tok et produkt under null. Salget gikk gjennom; tell produktet for å rette det.",
+  "why_paper_low_reorder": "En skriver har lite papir, så en bestilling ble klargjort. Ingenting sendes før du bekrefter.",
   "wipe_help": "En tilbakekalt enhet slutter å virke med en gang, og dataene slettes neste gang den kobler til.",
   "works_anywhere": "Én app for å drive bedriften, pengene og hverdagen din, med eller uten internett.",
   "write_message": "Skriv en melding",
   "wrong_code": "Feil kode. Prøv igjen.",
   "your_data_yours": "Dataene dine er dine. Eksporter dem når som helst.",
-  "your_phone": "Telefonnummeret ditt"
+  "your_phone": "Telefonnummeret ditt",
+  "it_checks": "Kontroller"
  }
 }

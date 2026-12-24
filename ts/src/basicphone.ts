@@ -5,28 +5,29 @@
  *  code once, to the person who just created the account. */
 import { pinProblem } from "./signin.js";
 import { ageCheck } from "./waysin.js";
-import { CH_MAIN_MENU } from "./channels.js";
+import { CH_MAIN_MENU, CH_MORE } from "./channels.js";
 
 export type BpScreen = "welcome" | "pin" | "locked" | "age" | "age_month" | "age_day" | "age_confirm" | "too_young" | "username" | "new_pin" | "pin_again" | "terms" | "created" | "home"
-  | "messages" | "read" | "help" | "states" | "state" | "pin_help" | "pin_reset" | "pin_reset_sent" | "pin_reset_shop" | "link_sent" | "handed" | "bye";
-export interface BpState { screen: BpScreen; signed_in: boolean; limited: boolean; username: string | null; pin: string | null; note: [string, Record<string, string | number>] | null; pick: number | null; back: BpScreen; birth: number[] | null }
+  | "messages" | "read" | "help" | "states" | "state" | "pin_help" | "pin_reset" | "pin_reset_sent" | "pin_reset_shop" | "link_sent" | "handed" | "articles" | "article" | "bye";
+export interface BpState { screen: BpScreen; signed_in: boolean; limited: boolean; username: string | null; pin: string | null; note: [string, Record<string, string | number>] | null; pick: number | null; back: BpScreen; birth: number[] | null; at: number }
 export type BpLine = [string, Record<string, string | number>];
 /** age: the age needed (never shown); today: [y, m, d]; age_blocked: this number came out under age and no ID check cleared it;
  *  security_unread: an unread security alert waits and is shown first on the home page. */
-export interface BpCtx { age: number; today: [number, number, number]; age_blocked?: boolean; lines: [string, string][]; recovery?: string; case?: string; security_unread?: boolean }
+export interface BpCtx { age: number; today: [number, number, number]; age_blocked?: boolean; lines: [string, string][]; /** The public help articles in the person's language: id, title, short answer. */ articles?: [string, string, string][]; recovery?: string; case?: string; security_unread?: boolean }
 export type PinCheck = "ok" | "duress" | "locked" | ["wrong", number];
 export interface BpRules { pinCheck: (pin: string) => PinCheck; usernameCheck: (u: string) => string | null; taken: (u: string) => boolean }
-export type BpAction = { sign_in: true; duress?: true } | { wrong_pin: number } | { create: { username: string; pin: string } } | { read: string } | { send_link: "help" } | { hand_over: "help" } | { pin_reset: "menu" } | { age_refused: true };
+export type BpAction = { sign_in: true; duress?: true } | { wrong_pin: number } | { create: { username: string; pin: string } } | { read: string } | { send_link: string } | { hand_over: "help" } | { pin_reset: "menu" } | { age_refused: true };
 
 export const BP_WELCOME = ["sign_in", "create", "help"] as const;
-export const BP_HELP = ["states", "pin_help", "pin_reset", "link", "person"] as const;
+export const BP_HELP = ["states", "pin_help", "pin_reset", "link", "person", "articles"] as const;
 export const BP_STATES = ["queued", "sent", "accepted", "confirmed", "failed"] as const;
 export const BP_MAX_LINES = 5;
+export const BP_ARTICLES_SHOWN = 2;
 
-export const bpStart = (): BpState => ({ screen: "welcome", signed_in: false, limited: false, username: null, pin: null, note: null, pick: null, back: "welcome", birth: null });
+export const bpStart = (): BpState => ({ screen: "welcome", signed_in: false, limited: false, username: null, pin: null, note: null, pick: null, back: "welcome", birth: null, at: 0 });
 
 /** The menus with a Back line, which take 00 for the Main menu too (identity/basic_phone.py MENUS). */
-export const BP_MENUS: readonly string[] = ["terms", "messages", "read", "help", "states", "state", "pin_help", "pin_reset"];
+export const BP_MENUS: readonly string[] = ["terms", "messages", "read", "help", "states", "state", "pin_help", "pin_reset", "articles", "article"];
 export function bpPage(state: BpState, ctx: BpCtx): BpLine[] {
   if (state.limited) ctx = { ...ctx, lines: [] };                 // the duress home: the same pages, no messages
   const note: BpLine[] = state.note ? [state.note] : [];
@@ -52,6 +53,8 @@ export function bpPage(state: BpState, ctx: BpCtx): BpLine[] {
     }
     case "read": return state.pick !== null && state.pick < ctx.lines.length ? [["bp_msg_read", { title: ctx.lines[state.pick]![1] }], ...back] : back;
     case "help": return [["bp_help_title", {}], ...BP_HELP.map((k, i): BpLine => [`bp_help_${k}`, { n: i + 1 }]), ...back];
+    case "articles": { const arts = ctx.articles ?? []; return [...arts.slice(state.at, state.at + BP_ARTICLES_SHOWN).map((a, i): BpLine => ["bp_msg_line", { n: i + 1, title: a[1] }]), ...(arts.length > BP_ARTICLES_SHOWN ? [["ch_more", { n: CH_MORE }] as BpLine] : []), ...back]; }
+    case "article": return [["bp_msg_read", { title: ctx.articles?.[state.pick ?? 0]?.[2] ?? "" }], ["bp_help_link", { n: 1 }], ...back];
     case "states": return [["bp_states_title", {}], ...BP_STATES.map((k, i): BpLine => [`bp_state_${k}`, { n: i + 1 }]), ...back];
     case "state": return [[`kp_state_${BP_STATES[state.pick ?? 0]}`, {}], ...back];
     case "pin_help": return [["bp_pin_help", {}], ...back];
@@ -142,8 +145,20 @@ export function bpStep(state: BpState, text: string, ctx: BpCtx, rules: BpRules)
       if (pick === "pin_reset") return [to(s, "pin_reset"), false, null];
       if (pick === "link") return [to(s, "link_sent"), true, { send_link: "help" }];
       if (pick === "person") return [to(s, "handed"), true, { hand_over: "help" }];
+      if (pick === "articles" && ctx.articles?.length) return [to({ ...s, at: 0 }, "articles"), false, null];
       return [s, false, null];
     }
+    case "articles": {
+      const arts = ctx.articles ?? [];
+      if (t === "0") return [to(s, "help"), false, null];
+      if (t === CH_MORE && arts.length > BP_ARTICLES_SHOWN) return [{ ...s, at: s.at + BP_ARTICLES_SHOWN < arts.length ? s.at + BP_ARTICLES_SHOWN : 0 }, false, null];   // after the last page, the first again
+      if (n >= 1 && n <= arts.slice(s.at, s.at + BP_ARTICLES_SHOWN).length) return [to({ ...s, pick: s.at + n - 1 }, "article"), false, null];
+      return [s, false, null];
+    }
+    case "article":
+      if (t === "0") return [to(s, "articles"), false, null];
+      if (t === "1") return [to(s, "link_sent"), true, { send_link: ctx.articles![s.pick ?? 0]![0] }];
+      return [s, false, null];
     case "states":
       if (t === "0") return [to(s, "help"), false, null];
       if (n >= 1 && n <= BP_STATES.length) return [to({ ...s, pick: n - 1 }, "state"), false, null];

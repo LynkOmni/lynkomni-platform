@@ -69,6 +69,14 @@ def problems(r):
         out.append("sorting never moves a request into the fast lane")
     if a["rating"]["hide_below"] != 5 or a["rating"]["rest_days"] < 30 or not whole(a["email"]["per_sender_a_day"]):
         out.append("a rating is asked at most once in 30 days and totals under 5 are hidden")
+    d = r["desk_team"]
+    closed = {x["id"] for x in r["desks"] if x.get("restricted")}
+    if any(k not in desks or k in closed or k in v or not set(v) <= set(desks) - closed for k, v in d["overflow"].items()):
+        out.append("a desk's overflow names other desks, never a restricted one")
+    if not all(whole(x) for x in (d["accept_minutes"], *d["no_owner_minutes"].values(), d["hard"]["days"], *d["forecast"].values())) or d["forecast"]["min_weeks"] < 2 or d["forecast"]["full_bp"] > 10000:
+        out.append("the desk's times and forecast are whole, and a forecast needs at least two weeks")
+    if d["no_owner_minutes"]["fast"] >= r["fast_targets"]["reply"] or not set(d["hard"]["levels"]) <= set(r["levels"]):
+        out.append("the alarm rings before the fast lane's promise is broken")
     for f in r["diagnostics"]["fields"]:
         if any(w in f for w in ("name", "phone", "email", "position", "text")):
             out.append(f"diagnostics never carry {f}")

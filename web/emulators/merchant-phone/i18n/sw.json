@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
+ "source_sha256": "e69f2482e14d0c3b0dd80dd88ae22bdbe79d3c1ee3c1d89c2355a7633f4da4a7",
  "texts": {
   "account": "Akaunti",
   "active": "Inatumika",
@@ -49,6 +49,7 @@
   "auto_low_float_warning": "Tahadhari ya salio dogo",
   "auto_low_stock_reorder": "Andaa agizo jipya hisa zikipungua",
   "auto_negative_stock_flag": "Weka alama hisa chini ya sifuri",
+  "auto_paper_low_reorder": "Andaa oda ya karatasi printa inapokaribia kuishiwa",
   "auto_product_from_photo": "Bidhaa kutoka kwa picha",
   "auto_receipt_delivery": "Tuma risiti aliyochagua mteja",
   "auto_reorder_one_tap": "Agiza tena kwa mguso mmoja",
@@ -245,7 +246,6 @@
   "it_cards": "Kadi",
   "it_cash_book": "Daftari la fedha",
   "it_cash_expected": "Fedha unazopaswa kuwa nazo",
-  "it_checks": "Ukaguzi",
   "it_collect_code": "Msimbo wa kifurushi au Collect Pass",
   "it_commissions": "Kamisheni",
   "it_confirmed": "Imethibitishwa",
@@ -258,6 +258,7 @@
   "it_data_privacy": "Data na faragha",
   "it_data_saver": "Okoa data",
   "it_data_sharing": "Kushiriki data",
+  "it_developers": "Programu na wasanidi",
   "it_devices": "Vifaa",
   "it_directory": "Orodha ya wateja",
   "it_documents": "Nyaraka na kusaini",
@@ -792,11 +793,13 @@
   "why_day_close_prepare": "Ulifunga siku, kwa hiyo muhtasari uliandaliwa ili uukague.",
   "why_low_stock_reorder": "Baadhi ya bidhaa zilifikia kiwango cha kuagiza tena, kwa hiyo rasimu ya agizo iliandaliwa. Hakuna kinachotumwa hadi uthibitishe.",
   "why_negative_stock_flag": "Mauzo yalipeleka bidhaa chini ya sifuri. Mauzo yalikamilika; hesabu bidhaa kurekebisha.",
+  "why_paper_low_reorder": "Printa moja inakaribia kuishiwa karatasi, kwa hiyo oda imeandaliwa. Hakuna kinachotumwa hadi uthibitishe.",
   "wipe_help": "Kifaa kilichobatilishwa huacha kufanya kazi mara moja na data yake hufutwa kitakapounganishwa tena.",
   "works_anywhere": "Programu moja ya kuendesha biashara yako, pesa zako na maisha yako ya kila siku, ukiwa na intaneti au bila.",
   "write_message": "Andika ujumbe",
   "wrong_code": "Msimbo si sahihi. Jaribu tena.",
   "your_data_yours": "Data yako ni yako. Ihamishe wakati wowote.",
-  "your_phone": "Namba yako ya simu"
+  "your_phone": "Namba yako ya simu",
+  "it_checks": "Ukaguzi"
  }
 }

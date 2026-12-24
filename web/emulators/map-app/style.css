@@ -1,0 +1,16 @@
+/* LynkMap on a phone: an original LynkOmni phone body. Every colour is a design token. */
+.phone { width: 380px; height: 780px; border-radius: 52px; padding: 16px; position: relative; background: linear-gradient(160deg, var(--device-shell-edge), var(--device-shell) 30%, var(--device-glass)); box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--device-glass) 60%, transparent); }
+.notch { position: absolute; top: 24px; left: 50%; width: 90px; height: 22px; margin-left: -45px; border-radius: var(--radius-control); background: var(--device-glass); z-index: 2; }
+.homebar { position: absolute; bottom: 24px; left: 50%; width: 120px; height: 5px; margin-left: -60px; border-radius: 3px; background: var(--on-device-key); opacity: .5; }
+.pscreen { height: 100%; border-radius: 38px; overflow: hidden; background: var(--bg-base); color: var(--text-primary); display: flex; flex-direction: column; font-family: var(--font-body); font-size: 14px; }
+.pscreen.dark { color-scheme: dark; }
+.ic { display: inline-block; width: 16px; height: 16px; vertical-align: middle; }
+.ic svg { width: 100%; height: 100%; display: block; }
+/* TURN UPDATE 76.8: the phone turned sideways keeps every screen; only the shape changes */
+.phone[data-turn="sideways"] { width: 780px; height: 380px; }
+.phone[data-turn="sideways"] .notch, .phone[data-turn="sideways"] .homebar { display: none; }
+.pscreen { position: relative; }
+.mp-top, .mp-turn { margin-block-start: 34px; } .mp-tools, .mp-xy, .mp-says { margin-block-start: 34px; } .mp-tabs { padding-block-end: 22px !important; }
+.mp.driving > .mp-says { margin-block-start: 0; }
+.phone[data-turn="sideways"] :is(.mp-top, .mp-turn, .mp-tools, .mp-xy, .mp-says) { margin-block-start: 0; }
+.phone:not([data-turn="sideways"]) .mp-panel.tall { max-block-size: calc(100cqh - 112px); }

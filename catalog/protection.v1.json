@@ -153,5 +153,70 @@
    "dropped"
   ],
   "rule": "A safe stop is only for a certified fitting on something on wheels or tracks that is standing still, asked by the owner with their PIN and a reason and agreed by a second person, over a live connection. It is looked at again at the moment it is sent. Only the fitting's own answer makes it confirmed. It is never queued offline, never by voice, never through the API and never by LynkAssist."
+ },
+ "gate": {
+  "plan": [
+   "owner",
+   "manager"
+  ],
+  "post": [
+   "staff",
+   "operator",
+   "manager",
+   "owner"
+  ],
+  "allow": [
+   "owner",
+   "manager"
+  ],
+  "early_s": 900,
+  "pass_s": [
+   300,
+   2592000
+  ],
+  "problems": [
+   "no_pass",
+   "too_early",
+   "too_late",
+   "other_driver",
+   "seal_differs",
+   "theft_mode"
+  ],
+  "never": [
+   "theft_mode"
+  ],
+  "rule": "A pass says which of the owner's own vehicles may leave, with whom, when and with which seal. The person at the gate checks it and decides: LynkOmni never opens or closes a barrier by itself. When something differs, the vehicle leaves only when an owner or a manager who is not the person at the gate agrees with a reason. One reported stolen never leaves on anyone's word at the gate: the owner ends theft mode first. A seal that differs is an alarm, never an accusation. A pass is used once. Works with no connection. No plate, name or place is in an event. LynkGate runs lanes, tolls and barriers (section 9) and reads these passes, never its own."
+ },
+ "rounds": {
+  "plan": [
+   "owner",
+   "manager"
+  ],
+  "walk": [
+   "staff",
+   "driver",
+   "operator",
+   "manager",
+   "owner"
+  ],
+  "points": [
+   1,
+   100
+  ],
+  "walk_s_max": 7200,
+  "late_s": 900,
+  "limit_s": [
+   300,
+   43200
+  ],
+  "clock_s": 120,
+  "code_min": 16,
+  "problems": {
+   "door_open": "door_opened",
+   "seal_broken": "seal_broken",
+   "light_out": null,
+   "other": null
+  },
+  "rule": "A round is a list of points that a person walks and scans. A scan shows that the code was read at that time, never where the person was: no position is kept. A point whose code cannot be read is marked by hand with a reason and stays marked by hand. A point seen sooner than its walk takes is something to look at, never an accusation. A round is never blocked: points not seen are finished with a reason, and the owner and managers are told once. Codes are kept only as fingerprints. LynkCCTV and LynkGate use these same rounds."
  }
 }

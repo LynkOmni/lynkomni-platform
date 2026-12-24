@@ -1,0 +1,255 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "ja",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "LynkOmni とは？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni は、仕事もお金も暮らしも、オンラインでもオフラインでも、ひとつのアプリで管理できるようにします。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "インターネットがなくても販売を続けられますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "はい。販売は端末に安全に保存され、接続が戻りしだい送信されます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "待機中、送信済み、受付済み、確認済み、失敗とは何ですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "送信するものすべてに共通する5つの状態です。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni は私のお金を預かりますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "いいえ。お金を預かり動かすのは認可を受けたパートナーであり、LynkOmni ではありません。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni は私の端末に何を保存しますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "サインイン状態を保つもの、あなた自身の設定、まだ送信していない作業だけです。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni はなぜ本名を尋ねるのですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "法律と認可を受けたパートナーは、アカウントの持ち主を知る必要があります。ほかの人に見えるのは表示名とユーザー名だけです。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Google、Microsoft、Apple で続行できますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "はい。その場合も電話番号を専用のコードで確認し、自分のユーザー名を選びます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "サインインできません。どうすればよいですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "サインイン画面でサインインできませんか？を選んでください。設定済みの復帰方法が、最も安全なものから順に表示されます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni Lite とは？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "同じアプリを、空き容量が少ない端末や接続が弱い端末向けに軽くして届けるものです。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Lynk の名前にはどんな意味がありますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Lynk の名前にはそれぞれ、何をするものかを表すやさしい言葉が添えられています。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "問題や安全でないことを報告するには？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "出品、ショップ、メッセージ、プロフィールにある報告を使ってください。報告には専用の参照番号が付き、状況を確認できます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "サービスに問題があるかどうかを知るには？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "status.lynkomni.com を開いてください。あなたの国の各サービスと、引き続き使えるものが表示されます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "担当者に連絡するには？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ここで質問を開き、まだ解決しないを選んでください。質問した内容と読んだ記事が一緒に引き継がれます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "買い手や売り手と安全に会うには?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "昼間に人の多い公共の場所で会い、支払う前に品物を確認してください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "偽の求人を見分けるには?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "本物の雇用主が、仕事を与えるためにお金を求めることは決してありません。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "安全に家を借りるには?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "何かを支払う前に家を見て、所有者が誰かを確認してください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "賭けをほどほどに保つには?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "始める前に、失ってもよい金額と時間を決め、そこに達したらやめてください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "私のお金はどこにありますか?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "「追跡」を開いてください。支払いや両替がどの段階まで進んだかがわかります。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "別のシステムから記録を移せますか?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "はい。ファイルを送ると、保存する前に直すべき点がレポートに表示されます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "自分の投票内容を誰かに見られますか?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "いいえ。選んだ内容は、送信前にご自身の端末でロックされます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "自分に関する決定を人に見直してもらえますか?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "はい。その決定に関わっていない人がお答えします。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "なぜ広告が表示されるのですか?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "広告は無料プランの費用を支えています。有料プランには広告がありません。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "私の居場所は誰に見えますか?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "あなたが共有した人だけに、あなたが選んだ時間だけ見えます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "スマートフォンの空き容量を増やすには?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "アプリの「ストレージ」を開き、使わないサービスを削除してください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "このメールは本当に LynkOmni からですか?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni がメッセージでパスワード、PIN、コードを尋ねることはありません。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkAssist はどのように働きますか?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni のヘルプとあなた自身の記録から答え、どのくらい確かかを伝えます。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "私についての確認が通りませんでした。どうすればよいですか?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "何が通らなかったか、その理由、直し方がわかります。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "当たった賭けはいつ支払われますか?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "賭けの会社が券を確認したときです。その後、店が一度だけ支払います。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "誰かが私の名前や身分証を使っています。どうすればよいですか?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "安全のページで報告してください。誰かがアカウントに入った場合は、ロックしてください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "広告を報告するには？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "広告の下にある「この広告を報告」を選び、理由を伝えてください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "私の広告はなぜ停止されたのですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "担当者がルール違反を確認しました。どのルールか、なぜかをお伝えします。"
+   }
+  }
+ ]
+}

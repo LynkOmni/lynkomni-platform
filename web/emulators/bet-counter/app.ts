@@ -16,7 +16,7 @@ import { designedState, panelShell, sampleAccount } from "../../../ts/src/device
 import type { Entry } from "../../../ts/src/shell.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
-import { StaffLock, deviceBanners, knowledgeFor, raiseLocal, staffPicker, staffWhoRow, lockWhoButton } from "../../../ts/src/devicekit.js";
+import { StaffLock, deviceBanners, knowledgeFor, packDay, raiseLocal, staffPicker, staffWhoRow, lockWhoButton } from "../../../ts/src/devicekit.js";
 import { pinPad } from "../../../ts/src/signin.js";
 import type { Line as Notice } from "../../../ts/src/notify.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
@@ -99,7 +99,7 @@ const DSH = panelShell({
   account: () => sampleAccount(t, STAFF.find(S.who)?.role ?? "cashier", ["cashier", "manager", "owner"], t("bt_shop"), S.dark ? "dark" : "light", DATA.i18n[S.lang]?.native ?? S.lang, C.pack().sample ? t("sample_country") : C.pack().name),
   run: (a) => { if (a.startsWith("ntf:")) { const nid = a.split(":")[2]; LINES.forEach((l) => { if (l.nid === nid || a === "ntf:allread") { l.read = true; l.acknowledged = true; } }); return; } act(a); },
   redraw: () => draw(), firstRun: true,
-  lines: () => LINES, knowledge: () => knowledgeFor(DATA.i18n, S.lang), crumbLabel: (p) => t(p === "/" ? "bt_shop" : p === "/pos" ? "sell" : p === "/external" ? "bt_storefront" : "bt_title"),
+  lines: () => LINES, knowledge: () => knowledgeFor(DATA.i18n, S.lang), packMade: () => packDay(C.locale()), crumbLabel: (p) => t(p === "/" ? "bt_shop" : p === "/pos" ? "sell" : p === "/external" ? "bt_storefront" : "bt_title"),
 });
 const shellTitle = (): string => document.querySelector("#screen h1, #screen h2")?.textContent?.trim() || t("bt_title");
 const bar = (title: string, back: View = "home"): string => `<div class="bbar"><button type="button" class="bback" data-act="go:${back}" aria-label="${esc(t("back"))}">${icon("ui-arrow-left")}</button><h2>${esc(title)}</h2></div>`;

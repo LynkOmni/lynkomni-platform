@@ -81,3 +81,26 @@
 .lowlit { font-size: 112%; }
 .lowlit button { min-height: 52px; }
 .lowlit button .ic, .lowlit button .ic svg { width: 30px; height: 30px; }
+/* Learn this screen: the screen stays bright behind the lesson, and the lesson keeps to the half its part is not in */
+.dsh-scrim.ln-scrim.ln-scrim.ln-scrim.ln-scrim { padding: 0; background: none; align-items: flex-end; }
+.dsh-scrim.ln-scrim.ln-scrim.ln-scrim.ln-top.ln-top { align-items: flex-start; }
+.ln-scrim .dsh-panel { border: 1px solid var(--border-strong); box-shadow: 0 0 24px -6px color-mix(in srgb, var(--text-primary) 45%, transparent); }
+.ln-scrim.ln-scrim.ln-scrim.ln-scrim .dsh-panel { align-self: auto; max-height: 46%; border-radius: var(--radius-card); }
+.ln-panel h3 { margin: 0 0 4px; font: 700 15px/1.35 var(--font-heading); overflow-wrap: anywhere; }
+.ln-panel p { margin: 0; }
+.ln-panel .ln-body { display: grid; gap: 8px; }
+.ln-panel .ln-choices { display: grid; gap: 8px; }
+.ln-panel .ln-choice { min-height: 44px; padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 14px/1.3 var(--font-body); text-align: start; cursor: pointer; }
+.ln-panel .ln-choice.right { border: 2px solid var(--status-success-border); background: var(--status-success-bg); }
+.ln-panel .ln-nav { display: flex; gap: 8px; flex: none; }
+.dsh-panel.dsh-learn { display: flex; overflow: hidden; }
+.dsh-learn .ln-panel { flex: 1; min-width: 0; min-height: 0; }
+.dsh-learn .ln-body { min-height: 0; overflow-y: auto; padding: 2px; }
+.ln-panel .ln-nav > * { flex: 1 1 0; min-width: 0; width: auto; margin: 0; }
+.ln-panel h2 { margin: 0; }
+.ln-panel h2 small { font: 400 12px/1.3 var(--font-body); color: var(--text-secondary); }
+.ln-scrim .ln-panel h2 { min-height: 32px; font-size: 15px; }
+.ln-scrim.ln-scrim.ln-scrim.ln-scrim .dsh-panel { padding: 12px 16px 16px; }
+.ln-scrim .ln-panel .ln-body { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.ln-scrim .ln-panel h3 { margin: 0; }
+.ln-panel .ln-choices.two { grid-template-columns: 1fr 1fr; }

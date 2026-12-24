@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { acCard, acHelp, acMark, acMarkOne, acMinutes, acNumber, acOpens, acPaper, acPhoneChoice, acPhonePages, acPickProblem, acTalkSay, acTalkStart, acUntil, acWords } from "../src/academy.js";
+import { acCard, acHelp, acMark, acMarkOne, acSitMinutes, acNumber, acOpens, acPaper, acPhoneChoice, acPhonePages, acPickProblem, acTalkSay, acTalkStart, acUntil, acWords } from "../src/academy.js";
 import type { AcQuestion } from "../src/academy.js";
 import { acRun, acTry } from "../src/academycode.js";
 
@@ -47,8 +47,8 @@ test("everyone's paper is equal, their own, and new questions come first", () =>
   const a = acPaper(bank, picks, "amina|1"), b = acPaper(bank, picks, "amina|2", a.ids);
   assert.deepEqual(a, acPaper(bank, picks, "amina|1")); assert.equal(new Set([...a.ids, ...b.ids]).size, 12);   // 6 and then the other 6
   assert.deepEqual([...a.options[a.ids[0]!]!].sort(), [0, 1, 2, 3]);
-  assert.equal(acMinutes(45, 25), 57);   // 45 and a quarter more is 56.25, given as 57
-  assert.equal(acMinutes(60, 500), 120);
+  assert.equal(acSitMinutes(45, 25), 57);   // 45 and a quarter more is 56.25, given as 57
+  assert.equal(acSitMinutes(60, 500), 120);
 });
 test("days: opening, renewals and cards", () => {
   assert.deepEqual(acOpens({ kind: "after_days", days: 7 }, "2026-12-28", "2027-01-03", false), { open: false, day: "2027-01-04" }); assert.equal(acOpens({ kind: "in_order" }, "2026-12-28", "2027-01-03", false).open, false);

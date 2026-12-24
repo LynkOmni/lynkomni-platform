@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "a8f46e162fc12235e3c9941bdfe9c47c9b2336208e1b3865b962884dbbb6af28",
+ "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
  "texts": {
   "at_across_title": "Fesili i auaunaga uma",
   "at_after": "Mulimuli ane",
@@ -113,6 +113,24 @@
   "at_w_payment_failing": "O lenei totogi e le manuia pea.",
   "at_w_price_below_cost": "O lenei tau e maualalo nai lo le tau na e faʻaaluina ({cost}).",
   "at_w_stock_low": "O lenei oloa ua i lalo o lona tulaga e toe oka ai.",
-  "at_what": "O le a"
+  "at_what": "O le a",
+  "aw_btn": "E sese lena",
+  "aw_r_unsafe": "E ono afaina ai se tagata",
+  "aw_desk": "Tali na lipotia e sese",
+  "aw_n": "Lipoti: {n}",
+  "aw_fixed": "Ua faasaʻoina le tali",
+  "aw_right": "E saʻo le tali",
+  "aw_second": "E tatau ona filifili se isi tagata.",
+  "aw_first": "Muamua faasalalau le tusiga ua faasaʻoina.",
+  "aw_hint": "Na suia le tulafono i le vaiaso ua teʻa",
+  "aw_ask": "O le ā le mea na sesē?",
+  "aw_r_fact": "E lē moni",
+  "aw_r_old": "Ua tuai",
+  "aw_r_other": "E leʻi taliina laʻu fesili",
+  "aw_r_hard": "Sa faigatā ona mulimuli i ai",
+  "aw_when": "E vaʻai i ai se tagata aʻo leʻi oʻo i le {when}.",
+  "aw_offline": "E te lē o fesoʻotaʻi. E teuina mea e te tusia ma lafo pe a e toe fesoʻotaʻi.",
+  "aw_why": "Tusi le mafuaʻaga.",
+  "aw_need": "Tusi muamua le māfuaʻaga."
  }
 }

@@ -86,7 +86,7 @@ export function acPaper(bank: readonly AcQuestion[], picks: readonly AcPick[], s
   return { ids, options };
 }
 /** Minutes for this person: the exam's own time and their extra time on top, rounded up to a whole minute. */
-export const acMinutes = (minutes: number, extra = 0): number => Math.ceil((minutes * (100 + Math.min(Math.max(0, extra), AC.exam.extra_time_most))) / 100);
+export const acSitMinutes = (minutes: number, extra = 0): number => Math.ceil((minutes * (100 + Math.min(Math.max(0, extra), AC.exam.extra_time_most))) / 100);
 
 export interface AcRelease { kind: (typeof AC.course.releases)[number]; day?: string; days?: number }
 /** Whether a lesson is open today, and if not, on which day it opens (null when it waits for the lesson before it). */

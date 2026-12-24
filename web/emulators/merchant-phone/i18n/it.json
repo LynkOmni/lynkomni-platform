@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
+ "source_sha256": "e69f2482e14d0c3b0dd80dd88ae22bdbe79d3c1ee3c1d89c2355a7633f4da4a7",
  "texts": {
   "account": "Account",
   "active": "Attivo",
@@ -49,6 +49,7 @@
   "auto_low_float_warning": "Avviso di saldo basso",
   "auto_low_stock_reorder": "Preparare un riordino quando le scorte sono basse",
   "auto_negative_stock_flag": "Segnalare scorte sotto zero",
+  "auto_paper_low_reorder": "Prepara un ordine di carta quando una stampante ne ha poca",
   "auto_product_from_photo": "Prodotto da una foto",
   "auto_receipt_delivery": "Inviare la ricevuta scelta dal cliente",
   "auto_reorder_one_tap": "Riordino con un tocco",
@@ -245,7 +246,6 @@
   "it_cards": "Carte",
   "it_cash_book": "Libro cassa",
   "it_cash_expected": "Contante che dovresti avere",
-  "it_checks": "Verifiche",
   "it_collect_code": "Codice del pacco o Collect Pass",
   "it_commissions": "Commissioni",
   "it_confirmed": "Confermato",
@@ -258,6 +258,7 @@
   "it_data_privacy": "Dati e privacy",
   "it_data_saver": "Risparmio dati",
   "it_data_sharing": "Condivisione dati",
+  "it_developers": "App e sviluppatori",
   "it_devices": "Dispositivi",
   "it_directory": "Elenco clienti",
   "it_documents": "Documenti e firma",
@@ -792,11 +793,13 @@
   "why_day_close_prepare": "Hai chiuso la giornata, quindi il riepilogo è stato preparato da controllare.",
   "why_low_stock_reorder": "Alcuni prodotti hanno raggiunto il livello di riordino, quindi è stata preparata una bozza d'ordine. Nulla viene inviato finché non confermi.",
   "why_negative_stock_flag": "Una vendita ha portato un prodotto sotto zero. La vendita è andata a buon fine; conta il prodotto per correggerlo.",
+  "why_paper_low_reorder": "Una stampante ha poca carta, quindi è stato preparato un ordine. Non parte nulla finché non confermi.",
   "wipe_help": "Un dispositivo revocato smette subito di funzionare e i suoi dati vengono cancellati alla prossima connessione.",
   "works_anywhere": "Un'unica app per gestire la tua attività, il tuo denaro e la tua vita quotidiana, con o senza internet.",
   "write_message": "Scrivi un messaggio",
   "wrong_code": "Codice errato. Riprova.",
   "your_data_yours": "I tuoi dati sono tuoi. Esportali quando vuoi.",
-  "your_phone": "Il tuo numero di telefono"
+  "your_phone": "Il tuo numero di telefono",
+  "it_checks": "Verifiche"
  }
 }

@@ -1643,7 +1643,7 @@
     "merchant": "app.lynkomni.com/files",
     "person": "account.lynkomni.com/documents"
    },
-   "note": "A signature request in LynkFiles (contract version 13): sent, signed by each signer in turn, completed or declined. Signers see it through their own signing link; no signer's name is shown to another.",
+   "note": "A signature request in LynkFiles (contract version 13): sent, signed by each signer in turn, completed, declined, or cancelled when the sender stops it or its file changes (version 24). Signers see it through their own signing link; no signer's name is shown to another.",
    "steps": [
     {
      "id": "sent_for_signing",
@@ -1686,6 +1686,18 @@
      "on": [
       {
        "event": "SignatureDeclined"
+      }
+     ]
+    },
+    {
+     "id": "cancelled",
+     "state": "failed",
+     "customer": true,
+     "terminal": true,
+     "optional": true,
+     "on": [
+      {
+       "event": "SignatureRequestCancelled"
       }
      ]
     }
@@ -2683,6 +2695,124 @@
    ]
   },
   {
+   "id": "support_case",
+   "contract_since": 24,
+   "record": null,
+   "key": "conversation_id",
+   "family": "platform",
+   "ui_section": 6,
+   "viewers": {
+    "person": "account.lynkomni.com/support"
+   },
+   "note": "A request to LynkSupport: received, in progress, waiting for you, resolved, closed. Resolved is not an ending: the person may write again for 14 days; closed is. The helper, the desk and the staff's notes are never shown.",
+   "steps": [
+    {
+     "id": "received",
+     "state": "sent",
+     "customer": true,
+     "on": [
+      {
+       "state": "received"
+      }
+     ]
+    },
+    {
+     "id": "in_progress",
+     "state": "accepted",
+     "customer": true,
+     "again": true,
+     "on": [
+      {
+       "state": "in_progress"
+      }
+     ]
+    },
+    {
+     "id": "case_waiting_for_you",
+     "state": "accepted",
+     "customer": true,
+     "again": true,
+     "optional": true,
+     "on": [
+      {
+       "state": "waiting_for_you"
+      }
+     ]
+    },
+    {
+     "id": "case_resolved",
+     "state": "confirmed",
+     "customer": true,
+     "again": true,
+     "on": [
+      {
+       "state": "resolved"
+      }
+     ]
+    },
+    {
+     "id": "case_closed",
+     "state": "confirmed",
+     "customer": true,
+     "terminal": true,
+     "optional": true,
+     "on": [
+      {
+       "state": "closed"
+      }
+     ]
+    }
+   ],
+   "waits_on_customer": [
+    "case_waiting_for_you"
+   ]
+  },
+  {
+   "id": "safety_report",
+   "contract_since": 24,
+   "record": null,
+   "key": "report_id",
+   "family": "platform",
+   "ui_section": 6,
+   "viewers": {
+    "person": "account.lynkomni.com/support"
+   },
+   "note": "A report to LynkSafety, for the person who made it: received, a person is looking, decided. Nothing about the other side, the decision or the staff is ever shown here.",
+   "steps": [
+    {
+     "id": "received",
+     "state": "sent",
+     "customer": true,
+     "on": [
+      {
+       "state": "received"
+      }
+     ]
+    },
+    {
+     "id": "in_progress",
+     "state": "accepted",
+     "customer": true,
+     "on": [
+      {
+       "state": "in_progress"
+      }
+     ]
+    },
+    {
+     "id": "report_decided",
+     "state": "confirmed",
+     "customer": true,
+     "terminal": true,
+     "on": [
+      {
+       "state": "decided"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "market_order",
    "record": "ORD",
    "key": "order_id",
@@ -2811,7 +2941,7 @@
     "ready"
    ],
    "keep_days": 365,
-   "contract_since": "next"
+   "contract_since": 24
   },
   {
    "id": "refund",
@@ -2863,7 +2993,7 @@
     "requested": 1440
    },
    "keep_days": 365,
-   "contract_since": "next"
+   "contract_since": 24
   },
   {
    "id": "market_return",
@@ -2935,7 +3065,7 @@
     "asked": 2880
    },
    "keep_days": 365,
-   "contract_since": "next"
+   "contract_since": 24
   },
   {
    "id": "market_problem",
@@ -2998,16 +3128,10 @@
     "offered"
    ],
    "keep_days": 365,
-   "contract_since": "next"
+   "contract_since": 24
   }
  ],
  "planned": [
-  {
-   "id": "support_case",
-   "record": "CASE",
-   "ui_section": 6,
-   "note": "LynkSupport cases: received, in progress, waiting for you, resolved. Built with section 6 on the same engine."
-  },
   {
    "id": "shipment",
    "record": "SHP",
@@ -3227,6 +3351,16 @@
     "event": "document_request.state",
     "kind": "document_request",
     "record": "request_id"
+   },
+   {
+    "event": "support.case_state",
+    "kind": "support_case",
+    "record": "conversation_id"
+   },
+   {
+    "event": "safety.report_state",
+    "kind": "safety_report",
+    "record": "report_id"
    },
    {
     "event": "MarketPaymentAsked",

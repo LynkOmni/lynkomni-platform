@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "একসাথে পাঠানো তালিকা",
   "agr_bulk": "অনেকজনকে পাঠান",
@@ -1470,6 +1470,26 @@
   "wk_worker_seasonal": "মৌসুমি",
   "wk_worker_volunteer": "স্বেচ্ছাসেবক",
   "wk_workload": "এই সপ্তাহের কাজের চাপ",
-  "wk_works_everywhere": "যেকোনো সাইন-ইন করা ব্রাউজারে এবং Business অ্যাপে, অনলাইন ও অফলাইনে কাজ করে।"
+  "wk_works_everywhere": "যেকোনো সাইন-ইন করা ব্রাউজারে এবং Business অ্যাপে, অনলাইন ও অফলাইনে কাজ করে।",
+  "pay_why_changed": "এই বেতন হিসাবের পরে কিছু বদলেছে। আবার হিসাব করুন।",
+  "pay_why_order": "আগে আগের মাসের বেতনের কাজ শেষ করুন।",
+  "pay_why_on_leave": "সেদিন তিনি ছুটিতে আছেন।",
+  "pay_why_future": "সেই দিন এখনও আসেনি।",
+  "pay_why_books_currency": "এই হিসাবের খাতা অন্য মুদ্রায়।",
+  "wf_why_circle": "নতুন ব্যবস্থাপক এই ব্যক্তির অধীনে কাজ করেন।",
+  "py_owed_back": "বেশি দেওয়া হয়েছে",
+  "py_owed_back_rule": "এঁরা চাকরি ছেড়ে গেছেন। এই টাকা ফেরত দিতে বলুন।",
+  "po_why_future": "সেই দিন এখনও আসেনি।",
+  "po_why_ended": "এই প্রকল্পটি বন্ধ বা বাতিল।",
+  "po_why_still_waiting": "কিছু এখনও অনুমোদনের অপেক্ষায় আছে। আগে সেটি অনুমোদন বা প্রত্যাখ্যান করুন।",
+  "po_why_wbs_in_use": "এই অংশে ইতিমধ্যে কাজ, খরচ বা বাজেট আছে।",
+  "po_change_task": "একটি কাজ বদলান",
+  "po_f_units_done": "সম্পন্ন একক",
+  "po_f_units_planned": "পরিকল্পিত একক",
+  "po_f_commitment": "এই বিল যে প্রতিশ্রুতি মেটায়",
+  "agr_why_field_name": "ঘরের নাম ছোট হাতের ইংরেজি অক্ষরে, ফাঁক ছাড়া লিখুন, যেমন start_day। বদলান: {list}",
+  "wk_assist_in_office": "এই পরামর্শগুলো LynkAssist এ রাখা আছে। দেখতে LynkAssist খুলুন।",
+  "wk_page_hr_assist": "LynkAssist এর পরামর্শ",
+  "wk_page_pj_assist": "LynkAssist এর পরামর্শ"
  }
 }

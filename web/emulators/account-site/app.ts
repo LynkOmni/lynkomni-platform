@@ -34,6 +34,7 @@ import type { Choice } from "../../../ts/src/interfaces.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { arrowNav, gestures } from "../../../ts/src/gestures.js";
 import { bell, messagesList, whySheet } from "../../../ts/src/notify.js";
+import { newSme, sentMeHtml, smeAct } from "../../../ts/src/sentme.js";
 import type { Line, Sent } from "../../../ts/src/notify.js";
 import { MESSAGES } from "../../../ts/src/parts.generated.js";
 import { askBox, buildPack, confirmCard, decide, lookup, receipt } from "../../../ts/src/assist.js";
@@ -45,6 +46,8 @@ import type { SoundPrefs, Volume } from "../../../ts/src/soundprefs.js";
 import { ptBuyerHtml } from "../../../ts/src/portalbuyer.js";
 import { PT_SAMPLE } from "../../../ts/src/portalsample.generated.js";
 import { suSupplierHtml } from "../../../ts/src/supplierpage.js";
+import { skSupplierHtml, skTyped } from "../../../ts/src/supacctpage.js";
+import type { AcSupplierView } from "../../../ts/src/supacclive.js";
 import { SU_SAMPLE } from "../../../ts/src/supsample.generated.js";
 import type { SuView } from "../../../ts/src/supportal.js";
 import type { PtView } from "../../../ts/src/portallive.js";
@@ -60,7 +63,7 @@ import { paymentOptions } from "../../../ts/src/payments.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
 import { CHAT } from "../../../ts/src/chat.generated.js";
-import { chatDigest, prepareSend, threadHtml } from "../../../ts/src/chatview.js";
+import { chatDigest, chatToEnd, prepareSend, setChatPictures, threadHtml } from "../../../ts/src/chatview.js";
 import type { ChatLook, ChatMsg } from "../../../ts/src/chatview.js";
 import { pcControlsHtml, pcDesk, pcFirstContact, pcHeadHtml, pcInboxHtml, pcLookAlike, pcMay } from "../../../ts/src/personchats.js";
 import type { PcLook } from "../../../ts/src/personchats.js";
@@ -84,7 +87,7 @@ const HEADER_ROOM = { computer: 160, tablet: 160, phone: 160 } as const;   // px
 interface CountryPack { code: string; name: string; currency: string; tz: string; locale: string; sample: boolean; card_networks: string[]; wallets: string[]; providers: string[]; ready: Record<string, { ok: boolean; message: string }>; services: { service: string; id?: string; name: string; icon: string; plain: string; href?: string; state: "available" | "coming_soon" }[] }
 interface BuildData {
   icons: Record<string, string>;
-  brand: { body: string; receipt: string; places: BrandPlaces };
+  brand: { body: string; receipt: string; places: BrandPlaces; identity?: import("../../../ts/src/brand.js").IdentityPictures };
   pictures: { offLight: string; offDark: string; offAlt: string; newsLight?: string; newsDark?: string };
   statePictures: Record<string, Record<"light" | "dark", { svg: string; alt: string; contrast?: string }>>;
   packs: Record<string, CountryPack>; packOrder: string[];
@@ -140,7 +143,7 @@ const S = {
   shares: [] as { id: string; scope: "live" | "trips" | "zones"; until: number }[], plan: null as null | { due: number; checked: boolean }, trusted: "none" as "none" | "invited" | "accepted", passWindow: 0,
   // NEW UPDATE 4 section 2: My details (LynkAttend), My tickets (LynkQueue), My answers and the Panel (LynkSurvey)
   att: "closed" as "closed" | "code_sent" | "open", attShow: "" as "" | "pin" | "idcn", attRequest: null as null | { kind: "delete_my_details" | "dispute"; at: number }, wasThisYou: true,
-  tkLate: false, tkLeft: false, answers: ["sv1", "sv2"] as string[], optOut: [] as string[], panel: false, ptCompany: "", ptF: {} as Record<string, string>, ptNote: "", suF: {} as Record<string, string>, suNote: "",
+  tkLate: false, tkLeft: false, answers: ["sv1", "sv2"] as string[], optOut: [] as string[], panel: false, ptCompany: "", ptF: {} as Record<string, string>, ptNote: "", suF: {} as Record<string, string>, suNote: "", suAcct: skTyped(),
   // MASTER UPDATE section 2: protections (identity/protection.py decides; the page shows), the bell and Messages, LynkAssist
   coolOffUntil: 0, locked: false, advanced: false, secondWay: true, held: "" as "" | "locked" | "cool_off",
   contactChange: null as null | { until: number }, signupWay: "phone" as "phone" | "email",
@@ -167,7 +170,7 @@ const pack = (): CountryPack => DATA.packs[S.country] ?? (DATA.packs[DATA.packOr
 /** The footer's newsletter email (section 4C point 1): drawn by the shared email part, its text kept across redraws. */
 const NEWS = { text: "" };
 const newsBox = (label: string): string => emailFieldHtml({ t }, { id: FOOTER_EMAIL_ID, label, text: NEWS.text });
-const newsWire = (root: ParentNode): void => wireEmails(root, { t, onEmail: (_id, v) => { NEWS.text = v.text; } });
+const newsWire = (root: ParentNode): void => wireEmails(root, { t, onEmail: (id, v) => { if (id === "smeFrom") WY_FIELDS[id] = v.text; else NEWS.text = v.text; } });
 const appFooter = (): string => {
   const p = pack();
   return mainFooterHtml(buildFooter({ now: new Date(), lang: S.lang, words: (k) => (k in EN ? t(k) : undefined),
@@ -239,6 +242,11 @@ let WY_SEED = 20261126;
 const wySample = (k: number): number => { WY_SEED = (WY_SEED * 1103515245 + 12345) % 2147483648; return Math.floor((WY_SEED / 2147483648) * k); };
 const WY = waysStart(T_NOW(), wySample);
 const WY_FIELDS: Record<string, string> = {};
+/** Did LynkOmni send me this? (build section 6): a doubtful email or text beside the list of what was really sent. Nothing typed is kept. */
+const SME = newSme();
+function sentMe(): string {
+  return sentMeHtml(S.sent.map((m) => ({ ...m, title: t(m.title) })), SME, { t, esc, when: (ms) => whenOf(ms / 1000), emailField: (id, label) => emailFieldHtml({ t }, { id, label, text: WY_FIELDS[id] ?? "" }) }, Date.now(), S.link !== "offline");
+}
 let WY_FIELD_CTX: { key: string; ctx: FieldCtx } | null = null;
 function wyFieldCtx(): FieldCtx {
   const key = `${locale()}|${S.lang}`;
@@ -309,11 +317,11 @@ function tell(kind: string, title: string, at = Date.now()): void {
   const k = MESSAGES.kinds[kind]; if (!k) return;
   const nid = `n${S.lines.length + 1}`;
   S.lines.unshift({ nid, kind, title, at });
-  const channels: Sent["channel"][] = k.priority === "critical" ? ["push", "email", "text"] : k.area === "security" ? ["push", "email"] : ["push"];
-  for (const ch of channels) S.sent.unshift({ id: `${nid}-${ch}`, channel: ch, sender: ch === "email" ? k.sender : "LynkOmni", title, at, state: S.link === "offline" ? "queued" : "sent" });
+  const channels: Sent["channel"][] = k.priority === "critical" ? ["push", "email", "text"] : k.area === "security" ? ["push", "email"] : k.area === "support" ? ["email"] : ["push"];
+  for (const ch of channels) S.sent.unshift({ ...(k.speaker ? { who: k.speaker } : {}), id: `${nid}-${ch}`, channel: ch, sender: ch === "email" ? k.sender : "LynkOmni", title, at, state: S.link === "offline" ? "queued" : "sent" });
 }
 const shownLines = (): Line[] => S.lines.map((l) => ({ ...l, title: t(l.title), actions: (MESSAGES.kinds[l.kind]?.actions ?? []).filter((a) => ACT_WORD[a]).map((a) => ({ id: a, label: t(ACT_WORD[a]!) })) }));
-(() => { const at = Date.now(); tell("new_sign_in", "notice_signin", at - 60_000); tell("consent_ending", "notice_consent", at - 3_600_000); S.lines.forEach((l) => { l.read = l.kind !== "new_sign_in"; }); S.lastOpened = at - 1_800_000; })();
+(() => { const at = Date.now(); tell("new_sign_in", "notice_signin", at - 60_000); tell("consent_ending", "notice_consent", at - 3_600_000); tell("support_request_received", "spm_received", at - 7_200_000); S.lines.forEach((l) => { l.read = l.kind !== "new_sign_in"; }); S.lastOpened = at - 1_800_000; })();
 let kpack: { lang: string; entries: ReturnType<typeof buildPack> } | null = null;
 const knowledge = () => { const lang = isTest() ? "en" : S.lang; if (!kpack || kpack.lang !== lang) kpack = { lang, entries: buildPack({ ...EN, ...(PACKS[lang]?.texts ?? {}) }) }; return kpack.entries; };
 /** The protections the cloud enforces, shown before the person tries: a locked account or a cool-off holds these acts. */
@@ -488,6 +496,7 @@ const pcSample = (id: string, out: boolean, author: string, text: string, minute
   return { id, out, author, text, at, state: out ? "confirmed" : "accepted", times: out ? { written: at, sent: at, accepted: at, confirmed: at + 60_000 } : { written: at, accepted: at } }; };
 /** In the inbox a time today shows as a time and an older one as its day, so a row stays short. */
 const pcShort = (at: number): string => { try { return dtf(Date.now() - at < 20 * 3600_000 ? "pc_time" : "pc_day", Date.now() - at < 20 * 3600_000 ? { timeStyle: "short" } : { dateStyle: "medium" }).format(at); } catch { return whenOf(at / 1000); } };
+setChatPictures(DATA.brand.identity);   // LynkAssist's and LynkSupport's profile pictures (CHAT IDENTITY 119)
 const PC = {
   threads: [
     { id: "support", business: "lynksupport", name: "LynkSupport", support: true, startedBy: "me", orders: 0, unread: 0, msgs: [pcSample("s1", true, "customer", "ch_c_order", 4320), pcSample("s2", false, "assistant", "ch_assist_order", 4319)] },
@@ -560,7 +569,7 @@ function pcPage(): string {
   const head = pcHeadHtml(me, look, { lookAlike: like ? known.find((x) => x.username === like) ?? null : null, firstContact: !th.support && pcFirstContact(th.startedBy, th.msgs.filter((m) => m.out).length, th.orders) });
   const talk = blocked ? "" : threadHtml(CHAT, look, { id: th.id, kind: th.support ? "support" : "customer_business", title: th.name, side: "internal", msgs: th.msgs.map((m) => ({ ...m, text: pcText(m.text) })),
     online: pcOnline(), queued: th.msgs.filter((m) => m.out && m.state === "queued").length, reader: th.support ? "support" : "business", draft: S.pcDraft, draftHint: t("ch_hint_message"),
-    warning: S.pcWarn, muted: PC.muted[th.id], details: S.pcDetails, act: "pc" });
+    warning: S.pcWarn, muted: PC.muted[th.id], details: S.pcDetails, act: "pc", ...(th.support ? { identity: { who: "assistant" as const } } : {}) });
   const controls = pcControlsHtml(CHAT, { muted: PC.muted[th.id] ?? null, stopped: PC.stopped.has(th.business), blocked, reportOpen: S.pcReport, reported: PC.reported.has(th.business) }, look, !!th.support);
   return `<section class="card pc pc-thread" aria-label="${esc(th.name)}"><button type="button" class="linkbtn pc-back" data-act="pc:back">${icon("ui-chevron-right", "ic pc-bk")}<span>${esc(t("pc_all"))}</span></button>${head}${talk}</section><div class="card pc">${controls}</div>`;
 }
@@ -688,7 +697,7 @@ function page(): string {
       <div class="card"><h2>${esc(t("close_account"))}</h2><p class="muted">${esc(t("close_hint"))}</p>${S.closing ? `${wait(t("close_requested", { when: dateOf(S.closing) }))}<div class="actions"><button class="primary" data-act="close:cancel">${esc(t("keep_account"))}</button></div>` : `<div class="actions"><button class="secondary" data-act="stepup:close">${esc(t("close_account"))}</button></div>`}</div></div>`;
     case "permissions": pmLoad(); return `<div class="card wide">${permissionsPageHtml(t, PM_STATES)}</div>`;   // PERMISSIONS UPDATE: what this browser lets LynkOmni use
     case "notifications": return notificationSettings();
-    case "messages": return `${pageTitle("messages")}${pcPage()}${S.pcThread ? "" : `<div class="card">${messagesList([...S.sent].sort((x, y) => y.at - x.at).map((m) => ({ ...m, title: t(m.title) })), t, icon, (ms) => whenOf(ms / 1000))}</div>`}`;
+    case "messages": return `${pageTitle("messages")}${pcPage()}${S.pcThread ? "" : `<div class="card">${messagesList([...S.sent].sort((x, y) => y.at - x.at).map((m) => ({ ...m, title: t(m.title) })), t, icon, (ms) => whenOf(ms / 1000))}</div>${sentMe()}`}`;
     case "assist": return assistPage();
     case "support": {
       const desk = (side: "internal" | "external") => t(side === "external" ? "support_seller" : "support_workspace");
@@ -768,7 +777,7 @@ function page(): string {
     case "buyers": {   // LynkStock's supplier portal: the businesses you supply (catalog/sourcing.v1.json portal; ts/src/supplierpage.ts)
       const cash = (minor: number, cur: string): string => { try { return new Intl.NumberFormat(locale(), { style: "currency", currency: cur }).format(minor / 100); } catch { return `${cur} ${(minor / 100).toFixed(2)}`; } };
       const note = S.suNote ? noticeHtml(t, { level: "info", text: t(S.suNote) }) : "";
-      return `${pageTitle("buyers")}<div class="card"><p class="muted">${esc(t("su_sample_on"))}</p>${note}${suSupplierHtml(SU_SAMPLE.view as unknown as SuView, { t, money: cash, icon, prefix: "su:", role: SU_SAMPLE.role }, S.suF)}</div>`;
+      return `${pageTitle("buyers")}<div class="card"><p class="muted">${esc(t("su_sample_on"))}</p>${note}<div class="of-col">${suSupplierHtml(SU_SAMPLE.view as unknown as SuView, { t, money: cash, icon, prefix: "su:", role: SU_SAMPLE.role }, S.suF)}${skSupplierHtml(SU_SAMPLE.account as unknown as AcSupplierView, { t, money: cash, icon, prefix: "su:", role: SU_SAMPLE.role }, SU_SAMPLE.view.currency, S.suAcct)}</div></div>`;
     }
     case "payslips": return `${pageTitle("payslips")}<div class="card">${rows([kv(esc(t("payslip_line", { period: "2026-10", employer: t("client_pharmacy") })), "LODOC-9001-0044-2814", `<button class="secondary" data-act="open:payslip">${esc(t("switch_to"))}</button>`)])}<p class="muted">${esc(t("payslips_empty"))}</p></div>`;
     case "payments": {
@@ -850,7 +859,7 @@ function draw(): void { const dv = document.getElementById("cDevice"); if (dv) d
   document.querySelectorAll<HTMLElement>("#stateButtons button").forEach((b) => b.classList.toggle("on", b.dataset["state"] === S.screen));
   if (WAIT.firstOpen !== FIRST.on) WAIT.setFirstOpen(FIRST.on);      // PLACEHOLDER UPDATE 83: the page waits well on a first open
   wireOutLinks(d, { t: () => t, icon: (id) => DATA.icons[id] ?? "" });   // every link that leaves LynkOmni asks first (EXTERNAL LINKS)
-  newsWire(d); wireFields(d, wyFieldCtx()); wireCodes(d, { t, lang: locale() }); wireNotices(d);
+  newsWire(d); wireFields(d, wyFieldCtx()); wireCodes(d, { t, lang: locale() }); wireNotices(d); chatToEnd(d);
   WAIT.apply(d, { t, online: () => S.link !== "offline", redraw: draw, retryAct: PAGE_RETRY, retryClass: "ph-retry" });
   camSeen();
   TRAIL?.seen(); BAR?.();
@@ -889,6 +898,8 @@ function act(a: string): void {
   if (renameAct(plain(a), "nmr")) { draw(); return; }             // a one-time "has a new name" notice, closed
   const nf = namesFocusOf(plain(a));                              // Names A to Z and "Which one do I need?" from search and help
   if (nf !== null) { S.namesFocus = nf; S.overlay = "names"; draw(); focusName(document, nf); return; }
+  SME.from = WY_FIELDS["smeFrom"] ?? "";
+  if (smeAct(SME, plain(a))) { if (a === "sme:again") delete WY_FIELDS["smeFrom"]; draw(); return; }
   const [k, v = ""] = plain(a).split(/:(.*)/s);
   const now = T_NOW();
   switch (k) {
@@ -900,7 +911,8 @@ function act(a: string): void {
       draw(); return;
     }
     case "su": {   // the supplier portal sample: every action is a request the business answers; it shows here once accepted
-      S.suNote = "su_ok_sample"; draw(); return;
+      if (v.startsWith("sk:skc:")) S.suAcct.grid.act(v.slice(3)); else S.suNote = "su_ok_sample";   // the catalogue table itself works here
+      draw(); return;
     }
     case "wy": {
       const r = waysAct(WY, plain(a), wySample);
@@ -1203,6 +1215,9 @@ function init(): void {
     if (el.dataset["in"]?.startsWith("wy:")) { waysInput(WY, el.dataset["in"], el.value, el.checked); if (el.type === "checkbox") draw(); else waysTyped(document, WY, el.dataset["in"], t); return; }
     if (el.dataset["in"] === "chat") { S.pcDraft = el.value; return; }
     if (el.dataset["in"]?.startsWith("pt:f:")) { S.ptF[el.dataset["in"].slice(5)] = el.value; return; }
+    if (el.dataset["file"]?.startsWith("su:")) { S.suNote = "su_ok_sample"; draw(); return; }
+    if (el.dataset["in"]?.startsWith("su:sk:f:")) { S.suAcct.f[el.dataset["in"].slice(8)] = el.value; return; }
+    if (el.dataset["in"]?.startsWith("su:sk:skc:")) { S.suAcct.grid.input(el.dataset["in"].slice(6), el.value); return; }
     if (el.dataset["in"]?.startsWith("al:")) { if (!LV.redraws(el.dataset["in"])) LV.input(el.dataset["in"], el.value); return; }
     if (el.dataset["in"] === "mc:yncode") { MCK.yes.typed = el.value; return; }
     if (el.dataset["in"] === "td:addr") { TKD.typed = el.value; return; }

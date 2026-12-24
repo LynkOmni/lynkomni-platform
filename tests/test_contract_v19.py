@@ -47,8 +47,8 @@ class ContractV19(unittest.TestCase):
                 self.assertFalse(any(w in field for w in NEVER), f"{n}.{field}")
 
     def test_the_newest_version_has_every_card_and_tracking_kind(self):
-        cards = {k for k, c in json.loads((ROOT / "catalog" / "chat.v1.json").read_text())["cards"]["kinds"].items() if not c.get("contract_since")}
-        kinds = {k["id"] for k in json.loads((ROOT / "catalog" / "tracking.v1.json").read_text())["kinds"] if not k.get("contract_since")}   # "next": joins the next version
+        cards = {k for k, c in json.loads((ROOT / "catalog" / "chat.v1.json").read_text())["cards"]["kinds"].items() if c.get("contract_since", 19) <= 19}
+        kinds = {k["id"] for k in json.loads((ROOT / "catalog" / "tracking.v1.json").read_text())["kinds"] if k.get("contract_since", 19) <= 19}   # "next": joins the next version      # a later kind joins a later version
         self.assertEqual(set(V19["events"]["ConversationCardSent"]["payload"]["properties"]["card"]["enum"]), cards)
         self.assertEqual(set(V19["events"]["TrackingStepMarked"]["payload"]["properties"]["kind"]["enum"]), kinds)
 

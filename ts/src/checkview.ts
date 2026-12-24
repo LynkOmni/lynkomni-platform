@@ -14,7 +14,7 @@ import { CkInspect } from "./inspectview.js";
 import type { AccessGate } from "./permissions.js";
 import { ScanCam } from "./scancam.js";
 import { CkScan } from "./scanview.js";
-import { LiveTrust } from "./trustlive.js";
+import { LiveCheckTrust } from "./checktrustlive.js";
 import { YesDesk } from "./yesno.js";
 import { YES_NO } from "./yesno.generated.js";
 
@@ -33,7 +33,7 @@ export class KdView {
   /** The business's own page: empty until a check passed, or with the sample's checks. */
   private trustOf(sample: boolean): KtDesk {
     const c = this.c, on = (days: number): string => c.day(c.now() + days * 86400);
-    return new KtDesk(new LiveTrust("Mama's Kitchen", "mamas.kitchen", sample ? [{ what: "registry", checked: on(-40), until: on(325) }, { what: "insurance", checked: on(-200), until: on(165) }, { what: "tax_number", checked: on(-400), until: on(-35) }] : [], () => on(0)));
+    return new KtDesk(new LiveCheckTrust("Mama's Kitchen", "mamas.kitchen", sample ? [{ what: "registry", checked: on(-40), until: on(325) }, { what: "insurance", checked: on(-200), until: on(165) }, { what: "tax_number", checked: on(-400), until: on(-35) }] : [], () => on(0)));
   }
   get X(): LiveChecks { return (this.E ??= new LiveChecks(KD_SEATS, () => this.c.now() + this.ago)); }
   reset(): void { this.f = {}; this.note = null; this.open = ""; this.scan.reset(); this.ins.reset(); this.flows.reset(); this.insight.reset(); }

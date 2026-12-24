@@ -122,7 +122,7 @@
    "place": "cache",
    "key": "lynkomni-app-*",
    "kind": "essential",
-   "owner": "web app (LynkOmni Lite modules)",
+   "owner": "web/lite/sw.js",
    "keep": "until_updated",
    "max_bytes": 31457280,
    "cleared": "new_version_or_storage_page",
@@ -258,6 +258,51 @@
    "status": "in_use"
   },
   {
+   "id": "map",
+   "place": "local_storage",
+   "key": "lynkomni.map.v1",
+   "kind": "your_choice",
+   "owner": "web/emulators/map-app/app.ts",
+   "keep": "until_cleared",
+   "max_bytes": 256,
+   "cleared": "clear_my_settings",
+   "synced": true,
+   "hosts": [
+    "app.lynkomni.com"
+   ],
+   "status": "in_use"
+  },
+  {
+   "id": "map_mine",
+   "place": "local_storage",
+   "key": "lynkomni.map.mine.v1",
+   "kind": "your_choice",
+   "owner": "web/emulators/map-app/app.ts",
+   "keep": "until_cleared",
+   "max_bytes": 8192,
+   "cleared": "clear_my_settings",
+   "synced": false,
+   "hosts": [
+    "app.lynkomni.com"
+   ],
+   "status": "in_use"
+  },
+  {
+   "id": "map_areas",
+   "place": "local_storage",
+   "key": "lynkomni.map.areas.v1",
+   "kind": "your_choice",
+   "owner": "web/emulators/map-app/app.ts",
+   "keep": "until_cleared",
+   "max_bytes": 32768,
+   "cleared": "clear_my_settings",
+   "synced": false,
+   "hosts": [
+    "app.lynkomni.com"
+   ],
+   "status": "in_use"
+  },
+  {
    "id": "books",
    "place": "local_storage",
    "key": "lynkomni.books.v1*",
@@ -314,6 +359,36 @@
    "synced": false,
    "hosts": [
     "account.lynkomni.com"
+   ],
+   "status": "in_use"
+  },
+  {
+   "id": "easy_reading",
+   "place": "local_storage",
+   "key": "lynkomni.reading.v1",
+   "kind": "your_choice",
+   "owner": "ts/src/readaloud.ts",
+   "keep": "until_cleared",
+   "max_bytes": 16,
+   "cleared": "clear_my_settings",
+   "synced": false,
+   "hosts": [
+    "*"
+   ],
+   "status": "in_use"
+  },
+  {
+   "id": "site_choices",
+   "place": "local_storage",
+   "key": "lynkomni.site.v1",
+   "kind": "your_choice",
+   "owner": "web/emulators/website/app.ts",
+   "keep": "until_cleared",
+   "max_bytes": 160,
+   "cleared": "clear_my_settings",
+   "synced": false,
+   "hosts": [
+    "lynkomni.com"
    ],
    "status": "in_use"
   }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
+ "source_sha256": "e69f2482e14d0c3b0dd80dd88ae22bdbe79d3c1ee3c1d89c2355a7633f4da4a7",
  "texts": {
   "account": "Compte",
   "active": "Actif",
@@ -49,6 +49,7 @@
   "auto_low_float_warning": "Alerte de float bas",
   "auto_low_stock_reorder": "Préparer une commande quand le stock est bas",
   "auto_negative_stock_flag": "Signaler le stock sous zéro",
+  "auto_paper_low_reorder": "Préparer une commande de papier quand une imprimante n'en a presque plus",
   "auto_product_from_photo": "Produit à partir d'une photo",
   "auto_receipt_delivery": "Envoyer le reçu choisi par le client",
   "auto_reorder_one_tap": "Commande en un geste",
@@ -245,7 +246,6 @@
   "it_cards": "Cartes",
   "it_cash_book": "Livre de caisse",
   "it_cash_expected": "Argent que vous devriez avoir",
-  "it_checks": "Vérifications",
   "it_collect_code": "Code du colis ou Collect Pass",
   "it_commissions": "Commissions",
   "it_confirmed": "Confirmé",
@@ -258,6 +258,7 @@
   "it_data_privacy": "Données et confidentialité",
   "it_data_saver": "Économie de données",
   "it_data_sharing": "Partage de données",
+  "it_developers": "Applications et développeurs",
   "it_devices": "Appareils",
   "it_directory": "Liste des clients",
   "it_documents": "Documents et signature",
@@ -792,11 +793,13 @@
   "why_day_close_prepare": "Vous avez clôturé la journée, donc le résumé a été préparé pour que vous le vérifiiez.",
   "why_low_stock_reorder": "Certains produits ont atteint leur seuil de commande, donc un brouillon de commande a été préparé. Rien n'est envoyé avant votre confirmation.",
   "why_negative_stock_flag": "Une vente a fait passer un produit sous zéro. La vente est passée ; comptez le produit pour corriger.",
+  "why_paper_low_reorder": "Une imprimante n'a presque plus de papier, une commande a donc été préparée. Rien ne part sans votre accord.",
   "wipe_help": "Un appareil révoqué cesse de fonctionner aussitôt et ses données sont effacées à sa prochaine connexion.",
   "works_anywhere": "Une seule app pour gérer votre activité, votre argent et votre quotidien, avec ou sans Internet.",
   "write_message": "Écrire un message",
   "wrong_code": "Code incorrect. Réessayez.",
   "your_data_yours": "Vos données vous appartiennent. Exportez-les à tout moment.",
-  "your_phone": "Votre numéro de téléphone"
+  "your_phone": "Votre numéro de téléphone",
+  "it_checks": "Vérifications"
  }
 }

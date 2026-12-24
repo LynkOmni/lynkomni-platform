@@ -1,0 +1,255 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "tr",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "LynkOmni nedir?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni işinizi, paranızı ve hayatınızı yönetmenize yardım eder; hepsi tek bir uygulamadan, çevrimiçi veya çevrimdışı."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "İnternet olmadan satışa devam edebilir miyim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Evet. Satışlar cihaza güvenle kaydedilir ve bağlantı geri gelir gelmez gönderilir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Sırada, gönderildi, kabul edildi, onaylandı ve başarısız ne demek?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bunlar gönderdiğiniz her şeyin beş durumudur."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni paramı tutuyor mu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hayır. Parayı lisanslı ortaklar tutar ve taşır, asla LynkOmni değil."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni cihazımda ne saklıyor?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yalnızca oturumunuzu açık tutanı, kendi tercihlerinizi ve henüz göndermediğiniz işleri."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni neden yasal adımı soruyor?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yasaların ve lisanslı ortakların bir hesabın kime ait olduğunu bilmesi gerekir. Diğer herkes yalnızca görünen adınızı ve kullanıcı adınızı görür."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Google, Microsoft veya Apple ile devam edebilir miyim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Evet. Telefon numaranızı yine kendi koduyla onaylar ve kendi kullanıcı adınızı seçersiniz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Oturum açamıyorum. Ne yapabilirim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oturum açma ekranında Oturum açamıyor musunuz? seçeneğini seçin. Ayarladığınız geri dönüş yollarını, en güçlüsü önce olacak şekilde gösterir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni Lite nedir?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Aynı uygulama, az alanı veya zayıf bağlantısı olan telefonlar için daha hafif sunulur."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Lynk adları ne anlama geliyor?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Her Lynk adı, ne yaptığını söyleyen sade bir sözcükle gösterilir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bir sorunu veya güvensiz bir şeyi nasıl bildiririm?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "İlanda, mağazada, mesajda veya profilde Bildir seçeneğini kullanın. Bildiriminiz kendi referansını alır ve durumunu izleyebilirsiniz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bir hizmette sorun olduğunu nasıl anlarım?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "status.lynkomni.com adresini açın. Ülkeniz için her hizmeti ve hâlâ çalışanları gösterir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bir kişiye nasıl ulaşırım?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Burada bir soru açın ve Hâlâ takıldım seçeneğini seçin. Sorduğunuz ve okuduğunuz şeyler sizinle birlikte gider."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bir alıcı veya satıcıyla nasıl güvenle buluşurum?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gündüz, kalabalık bir halka açık yerde buluşun ve ödemeden önce ürünü kontrol edin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Sahte bir işi nasıl anlarım?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gerçek bir işveren, iş vermek için sizden asla para istemez."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bir evi nasıl güvenle kiralarım?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Herhangi bir ödeme yapmadan önce evi görün ve sahibinin kim olduğunu kontrol edin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bahsi nasıl kontrol altında tutarım?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Başlamadan önce ne kadar para ve zaman kaybetmeyi göze alabileceğinize karar verin ve oraya ulaşınca durun."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Param nerede?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Takibi açın. Ödemenizin veya döviz işleminizin hangi adıma ulaştığını gösterir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kayıtlarımı başka bir sistemden getirebilir miyim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Evet. Bir dosya gönderin; rapor, kaydetmeden önce neyi düzeltmeniz gerektiğini gösterir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nasıl oy verdiğimi biri görebilir mi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hayır. Seçiminiz gönderilmeden önce kendi cihazınızda kilitlenir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hakkımdaki bir karara bir insan yeniden bakabilir mi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Evet. Karara katılmamış biri size yanıt verir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Neden reklam görüyorum?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Reklamlar ücretsiz planın masrafına yardımcı olur. Ücretli planlarda reklam yoktur."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nerede olduğumu kim görebilir?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yalnızca paylaştığınız kişiler, sizin seçtiğiniz süre boyunca."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Telefonumda nasıl yer açarım?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Uygulamada Depolamayı açın ve kullanmadığınız hizmetleri kaldırın."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bu e-posta gerçekten LynkOmni'den mi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni bir mesajda asla parolanızı, PIN veya kodlarınızı istemez."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkAssist nasıl çalışır?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni'nin kendi yardımından ve sizin kayıtlarınızdan yanıt verir, ne kadar emin olduğunu da söyler."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hakkımdaki bir kontrol geçmedi. Ne yapabilirim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Neyin geçmediğini, nedenini ve nasıl düzeltileceğini görürsünüz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kazanan bahis ne zaman ödenir?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bahis şirketi bileti onayladığında. Ardından dükkân size bir kez ödeme yapar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Biri adımı veya kimliğimi kullanıyor. Ne yapmalıyım?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Güvenlik sayfasında bildirin. Biri hesabınıza girdiyse hesabı kilitleyin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bir reklamı nasıl bildiririm?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Reklamın altında Bu reklamı bildir seçeneğini seçin ve nedenini söyleyin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Reklamım neden durduruldu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bir kişi, reklamın bir kuralı çiğnediğini gördü. Hangisi olduğunu ve nedenini size söyleriz."
+   }
+  }
+ ]
+}

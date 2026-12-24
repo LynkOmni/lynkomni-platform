@@ -3,6 +3,10 @@
  *  voice, hand-over to LynkAssist), the help panel (?) for the screen in view, the account menu, the connection chip with its sync
  *  sheet, the first-run language and region card with one-tap English, and the screen's own address (deep link). The device
  *  supplies what only it knows (its screens, search entries, articles, account and sync state) through DsHost. */
+import { explainFind, explainHtml, explainRead, explainShow } from "./explain.js";
+import { lnAct, lnHtml, lnLesson, lnPoint, lnShow } from "./learn.js";
+import type { LnLesson } from "./learn.js";
+import type { ExLine } from "./explain.js";
 import * as SH from "./shell.js";
 import { bell, count, badge, whySheet } from "./notify.js";
 import type { Line } from "./notify.js";
@@ -13,7 +17,7 @@ import { nameEntries } from "./names.js";
 import { menuWhereIs } from "./menuorder.js";
 import { IdeasHost, ideasLinksHtml, ideasService, ideasSheetHtml, ideasTyped } from "./ideasview.js";
 
-export type DsPanel = "" | "search" | "help" | "account" | "sync" | "locale" | "bell" | "why" | "ideas";
+export type DsPanel = "" | "search" | "help" | "account" | "sync" | "locale" | "bell" | "why" | "ideas" | "explain" | "article" | "learn";
 /** The screen in view: its register id, its title and its address on app.lynkomni.com (catalog/addresses.v1.json). */
 export interface DsScreen { id: string; title: string; path: string }
 export interface DsLocale { language: string; region: string; currency: string; english: boolean }
@@ -32,6 +36,8 @@ export interface DsHost {
   lines?(): Line[];
   /** The offline knowledge pack for LynkAssist's Ask box in help (layer 1), in the device's language. */
   knowledge?(): KEntry[];
+  /** The day that pack was made, in the reader's language: said beside every answer given on the device. */
+  packMade?(): string;
   /** A word for a breadcrumb step's address. */
   crumbLabel?(path: string): string;
   /** FEEDBACK UPDATE: the service a suggestion or rating from this screen is about, with its name; null where none is offered (a
@@ -52,13 +58,18 @@ export class DeviceShell {
   filter = "all"; lastOpened = 0; whyNid = ""; ask = "";
   /** LynkFeedback's Suggest an improvement and Rate this service, the same in every device app (the shared part ideasview.ts). */
   ideas: IdeasHost;
+  /** Explain this screen (build section 6): what the screen in view offers, read from the screen itself; article: the help article open. */
+  private lines_: ExLine[] = [];
+  private article = "";
+  /** Learn this screen: the lesson open now (ts/src/learn.ts). It lives only while the panel is open. */
+  private lesson: LnLesson | null = null;
   constructor(private h: DsHost, opts: { firstRun?: boolean } = {}) {
     this.firstRun = opts.firstRun ?? true;
     this.ideas = new IdeasHost("you", () => ({ service: this.ideasFor()?.service ?? "", language: this.h.locale().language }));
     (globalThis as unknown as { __dsh?: DeviceShell }).__dsh = this;   // lets the layout test open each panel in every language
   }
   /** Opens a panel (or the first-run card) from outside: the layout and accessibility tests walk every shell part. */
-  show(p: DsPanel | "first"): void { if (p === "first") { this.firstRun = true; this.panel = ""; } else { this.firstRun = false; this.panel = p; this.q = p === "search" ? "a" : ""; } this.note = ""; this.h.redraw(); }
+  show(p: DsPanel | "first"): void { if (p === "explain") this.lines_ = explainRead(this.under()); if (p === "article") this.article = "fake-payment"; if (p === "learn") { this.learn(); const l = this.lesson!; this.lesson = lnAct({ ...l, at: l.steps.length - 2 }, "pick:0"); } if (p === "first") { this.firstRun = true; this.panel = ""; } else { this.firstRun = false; this.panel = p; this.q = p === "search" ? "a" : ""; } this.note = ""; this.h.redraw(); }
 
   /** The service this screen's suggestions and ratings are about, or null where none is offered. */
   ideasFor(): { service: string; name: string } | null {
@@ -97,10 +108,16 @@ export class DeviceShell {
       const where = this.q.trim() ? [{ id: "where", kind: "action" as const, title: t("mo_where_is", { thing: this.q.trim() }), act: `dsh:where:${this.q.trim()}`, icon: "product-assist" }] : [];
       body = SH.commandBar(this.q, [...where, ...SH.search([...this.h.entries(), { id: "pictures", kind: "setting", title: t("low_literacy"), act: "dsh:pictures" }, ...nameEntries(t, undefined, "dsh:close")], this.q)], t, icon);
     }
-    else if (p === "help") body = SH.helpPanel(this.h.screen().title, this.h.articles(this.h.screen().id), t, icon, (this.h.knowledge ? this.askPart() : "") + this.ideasLinks());
+    else if (p === "help") body = SH.helpPanel(this.h.screen().title, [...(this.ideasFor() ? [{ id: "learn", title: t("ln_title"), href: "/help/articles/learn-this-screen" }] : []), ...this.h.articles(this.h.screen().id)], t, icon, (this.h.knowledge ? this.askPart() : "") + this.ideasLinks());
     else if (p === "bell" && this.h.lines) body = bell(this.h.lines(), { filter: this.filter, lastOpened: this.lastOpened, areas: [] }, t, icon, this.h.clock);
     else if (p === "why" && this.h.lines) { const l = this.h.lines().find((x) => x.nid === this.whyNid); body = l ? whySheet(l, t, icon) : ""; }
     else if (p === "account") { const a = this.h.account(); body = a ? SH.accountMenu(a, t, icon) + this.picturesToggle() + this.ideasLinks() : ""; }
+    else if (p === "explain") body = explainHtml(this.lines_, t, SH.esc);
+    else if (p === "article") body = this.articleHtml();
+    else if (p === "learn" && this.lesson) {
+      const l = this.lesson, at = lnPoint(l); body = lnHtml(l, t, SH.esc);
+      if (at !== null) queueMicrotask(() => { if (this.lesson !== l || this.panel !== "learn") return; const u = this.under(); if (u instanceof HTMLElement) lnShow(u, explainFind(u)[at]); });   // the page puts this text in place first
+    }
     else if (p === "ideas") { body = ideasSheetHtml(this.ideas, t, icon, (s) => ideasService(s).name); }
     else if (p === "sync") body = SH.syncSheet(this.h.sync(), t, icon, this.h.clock);
     const note = this.note ? `<p class="dsh-note" role="status">${SH.esc(this.note)}</p>` : "";
@@ -108,10 +125,20 @@ export class DeviceShell {
     return `<div class="dsh-scrim" data-act="${p === "locale" ? "" : "dsh:close"}"><div class="dsh-panel dsh-${p}" data-stop="1">${close}${body}${note}</div></div>`;
   }
 
+  /** The general help articles, opened in place: selling without internet, and what makes a payment real (only Confirmed is final). */
+  private articleHtml(): string {
+    const { t } = this.h, fake = this.article === "fake-payment", title = t(fake ? "article_fake_payment" : "article_offline");
+    const lines = fake ? ["queued", "sent", "accepted", "confirmed", "failed"].map((s) => `<p><strong>${SH.esc(t(`st_${s}`))}</strong>: ${SH.esc(t(`kp_state_${s}`))}</p>`) : [t("hp_a_offline_s"), t("hp_a_offline_b1")].map((x) => `<p>${SH.esc(x)}</p>`);
+    return `<aside class="help-panel" role="dialog" aria-label="${SH.esc(title)}"><h2>${SH.esc(title)}</h2>${lines.join("")}</aside>`;
+  }
+  /** Learn this screen (ACADEMY UPDATE 78.10): a lesson made from the screen in view. */
+  private learn(): void { this.lesson = lnLesson(this.ideasFor()?.name ?? "LynkOmni", explainRead(this.under()), this.h.t); }
+  /** The screen in view, under the shell's own panel. */
+  private under(): ParentNode { return document.querySelector(".dsh-scrim")?.parentElement ?? document; }
   /** LynkAssist's Ask box (layer 1 offline): answers from the saved help in the device's language, with its date. */
   askPart(): string {
     const k = this.h.knowledge ? this.h.knowledge() : [];
-    return askBox({ query: this.ask, results: this.ask ? lookup(k, this.ask) : [], online: this.h.sync().link !== "offline", builtOn: "", suggest: k.slice(0, 3).map((e) => e.q) }, this.h.t, this.h.icon);
+    return askBox({ query: this.ask, results: this.ask ? lookup(k, this.ask) : [], online: this.h.sync().link !== "offline", builtOn: this.h.packMade?.() ?? "", suggest: k.slice(0, 3).map((e) => e.q) }, this.h.t, this.h.icon);
   }
   /** The breadcrumb trail of the screen in view (from the address map), compact on small screens. */
   crumbs(compact: boolean): string {
@@ -158,7 +185,18 @@ export class DeviceShell {
       case "toggle:datasaver": case "toggle:forced": case "sync:now": this.h.run(a); this.h.redraw(); return true;
       case "shell:theme": case "shell:signout": this.panel = ""; this.h.run(a); this.h.redraw(); return true;
     }
-    if (k === "help" && v.startsWith("article:")) return say("article_opening");
+    if (k === "help" && v.startsWith("article:")) {
+      const id = v.slice(8);
+      if (id.startsWith("screen-")) { this.lines_ = explainRead(this.under()); return open("explain"); }
+      if (id === "learn") { this.learn(); return open("learn"); }
+      if (id === "offline" || id === "fake-payment") { this.article = id; return open("article"); }
+      return say("article_opening");
+    }
+    if (k === "dsh" && v.startsWith("learn:") && this.lesson) { this.lesson = lnAct(this.lesson, v.slice(6)); this.h.redraw(); return true; }
+    if (k === "dsh" && v.startsWith("show:")) {
+      const root = this.under() as Element; this.panel = ""; this.h.redraw();
+      explainShow(root.isConnected ? root : document, Number(v.slice(5))); return true;
+    }
     if (k === "ntf") {                                    // the bell's own controls; acting on a line is the device's (run)
       const [what = "", nid = ""] = v.split(":");
       if (what === "filter") { this.filter = nid; this.h.redraw(); return true; }
@@ -221,7 +259,7 @@ export function panelShell(o: {
   st: PanelLike; t: SH.T; icon: SH.Icon; clock: (ms: number) => string;
   native(): string; region(): string; currency(): string; pending(): number; lastSync(): number | null;
   screen(): DsScreen; entries(): SH.Entry[]; account?: () => SH.Account | null; run(a: string): void; redraw(): void; firstRun?: boolean;
-  lines?: () => Line[]; knowledge?: () => KEntry[]; crumbLabel?: (path: string) => string;
+  lines?: () => Line[]; knowledge?: () => KEntry[]; packMade?: () => string; crumbLabel?: (path: string) => string;
 }): DeviceShell {
   const ctl = (name: string): HTMLInputElement | null => document.querySelector<HTMLInputElement>(`[data-ctl="${name}"]`);
   return new DeviceShell({
@@ -239,7 +277,7 @@ export function panelShell(o: {
       o.run(a);
     },
     redraw: o.redraw,
-    ...(o.lines ? { lines: o.lines } : {}), ...(o.knowledge ? { knowledge: o.knowledge } : {}), ...(o.crumbLabel ? { crumbLabel: o.crumbLabel } : {}),
+    ...(o.lines ? { lines: o.lines } : {}), ...(o.knowledge ? { knowledge: o.knowledge } : {}), ...(o.packMade ? { packMade: o.packMade } : {}), ...(o.crumbLabel ? { crumbLabel: o.crumbLabel } : {}),
   }, { firstRun: o.firstRun ?? true });
 }
 /** A sample signed-in person for a device (staff on a shop device): never a real person, a masked public id from core/ids.py. */

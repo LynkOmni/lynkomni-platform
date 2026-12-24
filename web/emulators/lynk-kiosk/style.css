@@ -37,3 +37,5 @@
 .kpaper .qpaper .qp-num { font-size: 16px; letter-spacing: 0; }
 /* Turned sideways from the panel (owner, 2026-11-26): the same device held the other way; ts/src/turn.ts turnDevice sets data-turn. */
 .kiosk[data-turn="sideways"] { inline-size: 660px; } .kiosk[data-turn="sideways"] .kscreen { block-size: 370px; }
+.knear { justify-content: flex-start; } .kneeds { display: grid; gap: 12px; inline-size: 100%; justify-items: center; } .knear .kchoice[aria-pressed="true"] { border-color: var(--brand-ink); background: var(--brand-subtle); }
+.kfound { inline-size: 100%; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 4px; border-block-end: 1px solid var(--border-subtle); text-align: start; }

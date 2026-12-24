@@ -1,5 +1,5 @@
 /** What anyone sees of a business's checks (CHECK UPDATE, blueprint 117.7 and 117.8): its check page at shop.lynkomni.com/(username)/check, the
- *  list of checked issuers at /explore/issuers and the business's own choice of what shows, drawn only here from ts/src/trustlive.ts and the
+ *  list of checked issuers at /explore/issuers and the business's own choice of what shows, drawn only here from ts/src/checktrustlive.ts and the
  *  scanner's one answer card (ts/src/scanview.ts). A mark always says what was checked and until when, never a bare tick, a number or a
  *  person, and nothing here is a score. Words live in web/check (prefix kt_). */
 import type { KdRole, KdSaid } from "./checklive.js";
@@ -7,8 +7,8 @@ import { sniffType } from "./drivers.js";
 import { noticeHtml } from "./errorbox.js";
 import { uploadHtml } from "./placeholder.js";
 import type { CkScan } from "./scanview.js";
-import { KT_KINDS, ktFind, LiveTrust } from "./trustlive.js";
-import type { KtIssuer, KtMark, KtPage } from "./trustlive.js";
+import { KT_KINDS, ktFind, LiveCheckTrust } from "./checktrustlive.js";
+import type { KtIssuer, KtMark, KtPage } from "./checktrustlive.js";
 
 export interface KtLook { t: (k: string, v?: Record<string, string | number>) => string; icon: (id: string) => string; date: (iso: string) => string; prefix: string; btn: { primary: string; secondary: string } }
 const ktEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -39,7 +39,7 @@ export function ktIssuersHtml(l: KtLook, rows: readonly KtIssuer[], find: string
 /** The business's own side: which of its passed checks show, a look at the page, and joining the list of issuers. */
 export class KtDesk {
   note: KdSaid | null = null; private kind = KT_KINDS[0]!; private proof = "";
-  constructor(readonly T: LiveTrust) {}
+  constructor(readonly T: LiveCheckTrust) {}
   html(l: KtLook, role: KdRole): string {
     const { t } = l, T = this.T, n = this.note, i = T.issuer, p = l.prefix;
     const told = !n ? "" : n.ok ? noticeHtml(t, { level: "success", text: t(n.word) }) : noticeHtml(t, { level: "error", text: t(n.why), how: t(n.why === "ki_err_role" ? "fd_ask_manager" : "acl_fix_and_save") });

@@ -39,6 +39,9 @@
         "lynk-cdisplay",
         "files-signing",
         "motion-driver-phone",
+        "guard-gate-post",
+        "guard-patrol-phone",
+        "motion-map",
         "motion-tracker-phone",
         "sentry-control-room",
         "motion-dispatch-desk"
@@ -59,6 +62,9 @@
         "stock-scanner",
         "rider-phone",
         "motion-driver-phone",
+        "guard-gate-post",
+        "guard-patrol-phone",
+        "motion-map",
         "motion-tracker-phone",
         "sentry-control-room",
         "motion-dispatch-desk"
@@ -162,17 +168,42 @@
       "status": "planned",
       "build_section": "7B"
     },
-  {
-   "id": "vote_read_aloud",
-   "what": "Read aloud on a ballot: the question and the names in the order this voter sees them, by the device's own voice; never what was chosen",
-   "emulators": [
-    "vote-page"
-   ],
-   "switch": "Silent until the person presses Read aloud; the same button stops it, at the volume of Sounds and vibration",
-   "controls": "the person",
-   "can_turn_off": true,
-   "status": "built",
-   "build_section": "7"
-  }
- ]
+    {
+      "id": "vote_read_aloud",
+      "what": "Read aloud on a ballot: the question and the names in the order this voter sees them, by the device's own voice; never what was chosen",
+      "emulators": [
+        "vote-page"
+      ],
+      "switch": "Silent until the person presses Read aloud; the same button stops it, at the volume of Sounds and vibration",
+      "controls": "the person",
+      "can_turn_off": true,
+      "status": "built",
+      "build_section": "7"
+    },
+    {
+      "id": "map_directions",
+      "what": "The next turn said aloud with the device's own voice while LynkMap guides a person; the same words are on the screen",
+      "emulators": [
+        "map-app"
+      ],
+      "switch": "Voice on or off beside the directions",
+      "controls": "the person; the choice is remembered on the device",
+      "can_turn_off": true,
+      "status": "built",
+      "build_section": "7B"
+    },
+    {
+      "id": "read_aloud",
+      "what": "Read this aloud: help and safety articles read by the device's own voice",
+      "emulators": [
+        "help-center",
+        "safety-page"
+      ],
+      "switch": "Silent until the person presses Read this aloud; the same button stops it, at the volume of Sounds and vibration",
+      "controls": "the person",
+      "can_turn_off": true,
+      "status": "built",
+      "build_section": "6"
+    }
+  ]
 }

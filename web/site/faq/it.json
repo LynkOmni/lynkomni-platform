@@ -1,0 +1,255 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "it",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Che cos'è LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni ti aiuta a gestire la tua attività, il tuo denaro e la tua vita, tutto da un'unica app, online o offline."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Posso continuare a vendere senza internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sì. Le vendite vengono salvate in sicurezza sul dispositivo e inviate appena torna la connessione."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Che cosa significano in coda, inviato, accettato, confermato e non riuscito?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sono i cinque stati di tutto ciò che invii."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni custodisce il mio denaro?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Sono i partner autorizzati a custodire e muovere il denaro, mai LynkOmni."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Che cosa conserva LynkOmni sul mio dispositivo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Solo ciò che ti mantiene connesso, le tue scelte e il lavoro che non hai ancora inviato."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Perché LynkOmni chiede il mio nome legale?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "La legge e i partner autorizzati devono sapere chi è titolare di un account. Tutti gli altri vedono solo il tuo nome visualizzato e il tuo nome utente."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Posso continuare con Google, Microsoft o Apple?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sì. Confermi comunque il tuo numero di telefono con il suo codice e scegli il tuo nome utente."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Non riesco ad accedere. Che cosa posso fare?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Scegli Non riesci ad accedere? nella schermata di accesso. Mostra i modi per rientrare che hai impostato, il più sicuro per primo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Che cos'è LynkOmni Lite?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "La stessa app, fornita più leggera per telefoni con poco spazio o connessione debole."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Che cosa significano i nomi Lynk?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ogni nome Lynk è mostrato con una parola semplice che dice cosa fa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Come segnalo un problema o qualcosa di non sicuro?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usa Segnala sull'annuncio, sul negozio, sul messaggio o sul profilo. La tua segnalazione riceve un proprio riferimento e puoi seguirne lo stato."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Come faccio a sapere se un servizio ha un problema?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Apri status.lynkomni.com. Mostra ogni servizio per il tuo paese e ciò che funziona ancora."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Come parlo con una persona?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Apri una domanda qui e scegli Ho ancora bisogno di aiuto. Ciò che hai chiesto e ciò che hai letto ti accompagnano."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Come incontro in sicurezza chi compra o vende?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Incontratevi di giorno in un luogo pubblico frequentato e controllate l'oggetto prima di pagare."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Come riconosco un falso lavoro?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Un vero datore di lavoro non chiede mai di pagare per avere un lavoro."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Come affitto una casa in sicurezza?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Visitate la casa e verificate di chi è prima di pagare qualsiasi cosa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Come tengo le scommesse sotto controllo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Decidete prima di iniziare quanto denaro e tempo potete permettervi di perdere, e fermatevi quando ci arrivate."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Dove sono i miei soldi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Aprite il tracciamento. Mostra a che punto è il vostro pagamento o cambio."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Posso portare i miei dati da un altro sistema?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sì. Inviate un file e un rapporto mostra che cosa correggere prima di salvare."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Qualcuno può vedere come ho votato?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. La vostra scelta viene chiusa a chiave sul vostro dispositivo prima dell'invio."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Una persona può rivedere una decisione che mi riguarda?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sì. Vi risponde qualcuno che non ha preso parte alla decisione."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Perché vedo la pubblicità?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "La pubblicità aiuta a pagare il piano gratuito. I piani a pagamento non ne hanno."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Chi può vedere dove sono?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Solo le persone con cui condividete, per il tempo che scegliete."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Come libero spazio sul telefono?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Aprite Spazio nell'app e rimuovete i servizi che non usate."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Questa email è davvero di LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni non chiede mai password, PIN o codici in un messaggio."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Come funziona LynkAssist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Risponde usando la guida di LynkOmni e i vostri dati, e dice quanto è sicuro."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Un controllo su di me non è stato superato. Che cosa posso fare?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vedete che cosa non è stato superato, perché e come rimediare."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quando viene pagata una scommessa vincente?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Quando la società di scommesse conferma il biglietto. Allora il negozio vi paga una volta."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Qualcuno usa il mio nome o il mio documento. Che cosa faccio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Segnalatelo nella pagina sulla sicurezza. Se qualcuno è entrato nel vostro account, bloccatelo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Come segnalo un annuncio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Scegli Segnala questo annuncio sotto l’annuncio e di’ perché."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Perché il mio annuncio è stato fermato?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Una persona ha accertato che violava una regola. Ti diciamo quale e perché."
+   }
+  }
+ ]
+}

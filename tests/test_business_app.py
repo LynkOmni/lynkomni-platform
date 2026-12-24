@@ -151,14 +151,19 @@ class Screens(unittest.TestCase):
             self.assertEqual(pg.locator('#display [data-act="ch:person"]').count(), 1, "a person is one tap away")
             pg.click('#display [data-act^="ch:choice:"][data-act$=":ch_c_payment"]')
             pg.wait_for_selector('#display [data-act^="ch:stop:"]', timeout=4000)
-            self.assertIn("LynkAssist", pg.locator("#display .ch-msg.assist .ch-who").last.text_content())
+            self.assertIn("LynkAssist", pg.locator('#display .ch-who[data-who="assistant"]').last.text_content())
+            self.assertEqual(pg.locator('#display .ch-head[data-who="assistant"] .ch-pic[data-place="header"]').count(), 1, "LynkAssist's picture heads the chat while it answers")
             pg.locator('#display [data-act^="ch:stop:"]').click(timeout=4000)   # found again at the click: the answer redraws as it is written
             pg.wait_for_selector('#display [data-act^="ch:stop:"]', state="detached", timeout=3000)
             self.assertEqual(pg.locator('#display .ch-msg.assist .ch-note').count() >= 1, True, "a stopped answer says so and keeps what was written")
             pg.click('#display [data-act="ch:person"]')
             pg.wait_for_selector('#display .ch-sign[data-sign="finding_helper"]', timeout=3000)
             pg.wait_for_selector('#display .ch-sign[data-sign="finding_helper"]', state="detached", timeout=5000)
-            self.assertIn("Amina", pg.locator("#display .ch-msg").last.text_content())
+            # CHAT IDENTITY 119: the join is a line that stays, the agent is named on the message, and the header says who is on now
+            self.assertIn("Amina", pg.locator('#display .ch-line[data-line="joined"]').last.text_content())
+            self.assertEqual(pg.locator('#display .ch-who[data-who="support"]').last.text_content().strip(), "Amina · LynkSupport")
+            self.assertIn("Amina", pg.locator('#display .ch-head[data-who="support"] .ch-head-sub').text_content())
+            self.assertEqual(pg.locator('#display .ch-row .ch-pic[data-who="support"][data-place="message"]').count(), 1, "the LynkSupport emblem sits beside the agent's message, never a photo")
             b.close()
         self.assertEqual(errors, [])
 

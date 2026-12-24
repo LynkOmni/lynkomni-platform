@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
+ "source_sha256": "e69f2482e14d0c3b0dd80dd88ae22bdbe79d3c1ee3c1d89c2355a7633f4da4a7",
  "texts": {
   "account": "Konto",
   "active": "Aktywne",
@@ -49,6 +49,7 @@
   "auto_low_float_warning": "Ostrzeżenie o niskim saldzie obrotowym",
   "auto_low_stock_reorder": "Szkic zamówienia przy niskim stanie",
   "auto_negative_stock_flag": "Oznacz stan poniżej zera",
+  "auto_paper_low_reorder": "Przygotuj zamówienie papieru, gdy drukarka ma go mało",
   "auto_product_from_photo": "Produkt ze zdjęcia",
   "auto_receipt_delivery": "Wyślij paragon wybrany przez klienta",
   "auto_reorder_one_tap": "Ponowne zamówienie jednym dotknięciem",
@@ -245,7 +246,6 @@
   "it_cards": "Karty",
   "it_cash_book": "Książka kasowa",
   "it_cash_expected": "Gotówka, którą powinieneś mieć",
-  "it_checks": "Sprawdzenia",
   "it_collect_code": "Kod paczki lub Collect Pass",
   "it_commissions": "Prowizje",
   "it_confirmed": "Potwierdzone",
@@ -258,6 +258,7 @@
   "it_data_privacy": "Dane i prywatność",
   "it_data_saver": "Oszczędzanie danych",
   "it_data_sharing": "Udostępnianie danych",
+  "it_developers": "Aplikacje i programiści",
   "it_devices": "Urządzenia",
   "it_directory": "Lista klientów",
   "it_documents": "Dokumenty i podpis",
@@ -792,11 +793,13 @@
   "why_day_close_prepare": "Zamknąłeś dzień, więc przygotowano podsumowanie do sprawdzenia.",
   "why_low_stock_reorder": "Niektóre produkty osiągnęły poziom ponownego zamówienia, więc przygotowano szkic zamówienia. Nic nie zostanie wysłane, dopóki nie potwierdzisz.",
   "why_negative_stock_flag": "Sprzedaż obniżyła stan produktu poniżej zera. Sprzedaż przeszła; policz produkt, aby to poprawić.",
+  "why_paper_low_reorder": "Drukarka ma mało papieru, więc przygotowano zamówienie. Nic nie zostanie wysłane bez Twojego potwierdzenia.",
   "wipe_help": "Odwołane urządzenie od razu przestaje działać, a jego dane są czyszczone przy następnym połączeniu.",
   "works_anywhere": "Jedna aplikacja do prowadzenia firmy, finansów i codziennego życia, z internetem i bez niego.",
   "write_message": "Napisz wiadomość",
   "wrong_code": "Błędny kod. Spróbuj ponownie.",
   "your_data_yours": "Twoje dane należą do Ciebie. Eksportuj je w każdej chwili.",
-  "your_phone": "Twój numer telefonu"
+  "your_phone": "Twój numer telefonu",
+  "it_checks": "Sprawdzenia"
  }
 }

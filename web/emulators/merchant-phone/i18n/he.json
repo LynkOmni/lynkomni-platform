@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
+ "source_sha256": "e69f2482e14d0c3b0dd80dd88ae22bdbe79d3c1ee3c1d89c2355a7633f4da4a7",
  "texts": {
   "account": "חשבון",
   "active": "פעיל",
@@ -49,6 +49,7 @@
   "auto_low_float_warning": "התראת יתרה נמוכה",
   "auto_low_stock_reorder": "טיוטת הזמנה חוזרת כשהמלאי נמוך",
   "auto_negative_stock_flag": "סימון מלאי מתחת לאפס",
+  "auto_paper_low_reorder": "הכנת הזמנת נייר כשהוא מתמעט במדפסת",
   "auto_product_from_photo": "מוצר מתמונה",
   "auto_receipt_delivery": "שליחת הקבלה שהלקוח בחר",
   "auto_reorder_one_tap": "הזמנה חוזרת בנגיעה",
@@ -245,7 +246,6 @@
   "it_cards": "כרטיסים",
   "it_cash_book": "ספר קופה",
   "it_cash_expected": "מזומן שאמור להיות אצלכם",
-  "it_checks": "בדיקות",
   "it_collect_code": "קוד חבילה או קוד איסוף",
   "it_commissions": "עמלות",
   "it_confirmed": "אושר",
@@ -258,6 +258,7 @@
   "it_data_privacy": "נתונים ופרטיות",
   "it_data_saver": "חיסכון בנתונים",
   "it_data_sharing": "שיתוף נתונים",
+  "it_developers": "אפליקציות ומפתחים",
   "it_devices": "מכשירים",
   "it_directory": "רשימת לקוחות",
   "it_documents": "מסמכים וחתימה",
@@ -792,11 +793,13 @@
   "why_day_close_prepare": "סגרתם את היום, ולכן הוכן סיכום לבדיקתכם.",
   "why_low_stock_reorder": "כמה מוצרים הגיעו לסף ההזמנה החוזרת, ולכן הוכנה טיוטת הזמנה. שום דבר לא נשלח עד שתאשרו.",
   "why_negative_stock_flag": "מכירה הורידה מוצר אל מתחת לאפס. המכירה בוצעה; ספרו את המוצר כדי לתקן.",
+  "why_paper_low_reorder": "הנייר במדפסת אחת עומד להיגמר, ולכן הוכנה הזמנה. שום דבר לא נשלח עד שתאשרו.",
   "wipe_help": "מכשיר שבוטל מפסיק לעבוד מיד, והנתונים שלו נמחקים בחיבור הבא.",
   "works_anywhere": "אפליקציה אחת לניהול העסק, הכסף והחיים היומיומיים, עם אינטרנט או בלעדיו.",
   "write_message": "כתיבת הודעה",
   "wrong_code": "קוד שגוי. נסו שוב.",
   "your_data_yours": "הנתונים שלכם שייכים לכם. אפשר לייצא אותם בכל עת.",
-  "your_phone": "מספר הטלפון שלך"
+  "your_phone": "מספר הטלפון שלך",
+  "it_checks": "בדיקות"
  }
 }

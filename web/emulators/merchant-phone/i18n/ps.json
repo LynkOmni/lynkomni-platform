@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
+ "source_sha256": "e69f2482e14d0c3b0dd80dd88ae22bdbe79d3c1ee3c1d89c2355a7633f4da4a7",
  "texts": {
   "account": "حساب",
   "active": "فعال",
@@ -49,6 +49,7 @@
   "auto_low_float_warning": "د لږ بیلانس خبرتیا",
   "auto_low_stock_reorder": "د زیرمې کمېدو پر وخت د بیا فرمایش مسوده",
   "auto_negative_stock_flag": "له صفر لاندې زیرمه په نښه کول",
+  "auto_paper_low_reorder": "کله چې د چاپګر کاغذ کم شي د کاغذ فرمایش چمتو کړئ",
   "auto_product_from_photo": "توکی له انځور څخه",
   "auto_receipt_delivery": "هغه رسید لېږل چې پیرودونکي غوره کړی",
   "auto_reorder_one_tap": "په یوه ټک بیا فرمایش",
@@ -245,7 +246,6 @@
   "it_cards": "کارتونه",
   "it_cash_book": "د نغدو کتاب",
   "it_cash_expected": "هغه نغدې چې باید ولرئ",
-  "it_checks": "پلټنې",
   "it_collect_code": "د پارسل کوډ یا د اخیستلو کوډ",
   "it_commissions": "کمیشنونه",
   "it_confirmed": "تایید شو",
@@ -258,6 +258,7 @@
   "it_data_privacy": "معلومات او محرمیت",
   "it_data_saver": "د معلوماتو سپما",
   "it_data_sharing": "د معلوماتو شریکول",
+  "it_developers": "اپونه او پراختیاکوونکي",
   "it_devices": "وسیلې",
   "it_directory": "د پیرودونکو لېست",
   "it_documents": "اسناد او لاسلیک",
@@ -792,11 +793,13 @@
   "why_day_close_prepare": "تاسو ورځ وتړله، نو لنډیز ستاسو د کتلو لپاره چمتو شو.",
   "why_low_stock_reorder": "ځینې توکي د بیا فرمایش کچې ته ورسېدل، نو د فرمایش مسوده جوړه شوه. تر تایید پورې هیڅ نه لېږل کېږي.",
   "why_negative_stock_flag": "یو پلور توکی له صفر لاندې کړ. پلور وشو؛ د سمولو لپاره توکی وشمېرئ.",
+  "why_paper_low_reorder": "د یوه چاپګر کاغذ کم دی، نو فرمایش چمتو شو. تر هغې چې تایید نه کړئ هېڅ نه لېږل کېږي.",
   "wipe_help": "لغوه شوې وسیله سمدستي کار پرېږدي او په راتلونکې نښلېدو یې معلومات پاکېږي.",
   "works_anywhere": "ستاسو د سوداګرۍ، پیسو او ورځني ژوند د چلولو لپاره یو اپ، د انټرنیټ سره یا پرته.",
   "write_message": "پیغام ولیکئ",
   "wrong_code": "کوډ غلط دی. بیا هڅه وکړئ.",
   "your_data_yours": "ستاسو معلومات ستاسو دي. هر وخت یې صادر کړئ.",
-  "your_phone": "ستاسو د تلیفون شمېره"
+  "your_phone": "ستاسو د تلیفون شمېره",
+  "it_checks": "پلټنې"
  }
 }

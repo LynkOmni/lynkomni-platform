@@ -4,7 +4,7 @@
  *  Confirm, D is prepared for a person or the licensed partner; answers go by class (open, personal, verified, by role, never).
  *  Offline layer 1 is the signed knowledge pack (tools/assist/knowledge_pack.py), rebuilt here from the same words and checked
  *  entry by entry against the Python pack. The parts: "Fix this", the Ask box, the Confirm or Deny card and the receipt with Undo. */
-import { ASSIST, FAMILIES, KP_STATES, PRODUCT_PAGES } from "./parts.generated.js";
+import { ASSIST, FAMILIES, KP_HELP, KP_STATES, LANGS, PRODUCT_PAGES } from "./parts.generated.js";
 import { allNames, plainOf, entryOf, nameById, similarGroups, renamedNames } from "./names.js";
 import { esc } from "./shell.js";
 import type { Icon, T } from "./shell.js";
@@ -22,7 +22,7 @@ export function decide(actionId: string, a: Ask): Decision {
   const x = ACTIONS[actionId];
   if (!x) return { run: false, needs: "refused", class: null, why: "as_why_not_registered" };
   const off = new Set(a.switched_off ?? []);
-  if (off.has(actionId) || off.has(x.area) || off.has(`country:${a.country ?? null}`)) return { run: false, needs: "refused", class: null, why: "as_why_switched_off" };
+  if (off.has("all") || off.has(actionId) || off.has(x.area) || off.has(`country:${a.country ?? null}`)) return { run: false, needs: "refused", class: null, why: "as_why_switched_off" };
   if (!x.roles.includes(a.role)) return { run: false, needs: "refused", class: null, why: "as_why_role" };
   let cls = x.class;
   const lim = x.limits;
@@ -79,7 +79,16 @@ export function buildPack(w: Record<string, string>): Entry[] {
     for (const x of renamedNames()) out.push({ id: `renamed-${x.old}`, topic: "how_to", q: fillIn(w["nmi_what_q"], { name: x.old }), a: fillIn(w["nm_now_called"] ?? "{old} is now {name}.", { old: x.old, name: nameById(x.id) ?? "" }), source: "catalog/names.v1.json" });
   }
   for (const s of KP_STATES) out.push({ id: `state-${s}`, topic: "status_word", q: fillIn(w["kp_state_q"] ?? "", { state: w[`st_${s}`] ?? s }), a: w[`kp_state_${s}`] ?? "", source: "the five user states" });
+  // every help article anyone may read (LynkFAQ), when the page carries their words (catalog/help.v1.json offline.pages)
+  for (const a of helpArticles(w)) out.push({ id: `help-${a.id}`, topic: "how_to", q: a.q, a: a.a, source: "catalog/help.v1.json" });
   return out;
+}
+/** The public help articles these words carry, facts filled: the title, the short answer, and the whole answer. */
+export function helpArticles(w: Record<string, string>): { id: string; q: string; short: string; a: string }[] {
+  return KP_HELP.filter(([id]) => w[`hp_a_${id}_t`]).map(([id, body]) => {
+    const said = ["t", "s", ...Array.from({ length: body }, (_, i) => `b${i + 1}`)].map((x) => (w[`hp_a_${id}_${x}`] ?? "").replaceAll("{fact:languages}", String(LANGS.length)));
+    return { id, q: said[0]!, short: said[1]!, a: said.slice(1).filter(Boolean).join(" ") };
+  });
 }
 /** Words, plus three-letter pieces, so the search also works in languages written without spaces (same as the Python pack). */
 export function queryTokens(text: string): Set<string> {

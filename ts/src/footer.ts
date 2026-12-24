@@ -76,7 +76,7 @@ export function columns(lang: string, words?: Words): Column[] {
     { id: "products", title: tt("products"), items: [brand("suite", "LynkSuite", "/suite"), brand("pos", "LynkPOS", "/pos"), brand("stock", "LynkStock", "/stock"), brand("acc", "LynkAcc", "/accounting"), brand("inv", "LynkInv", "/invoicing"), brand("crm", "LynkCRM", "/crm"), brand("ops", "LynkOps", "/ops"),
       brand("stat", "LynkStat", "/analytics"), brand("grow", "LynkGrow", "/marketing"), brand("rewards", "LynkRewards", "/loyalty"), brand("chat", "LynkChat", "/chat"),
       brand("vcard", "LynkVCard", "/cards"), brand("exchange", "LynkExchange", "/exchange"), brand("assist", "LynkAssist", "/assistant"), txt(lang, "pricing", "pricing", "/pricing")] },
-    { id: "move", title: tt("move"), items: [brand("motion", "LynkMotion", "/motion"), brand("trace", "LynkTrace", "/tracking"), brand("guard", "LynkGuard", "/guard"),
+    { id: "move", title: tt("move"), items: [brand("map", "LynkMap", "/map"), brand("motion", "LynkMotion", "/motion"), brand("trace", "LynkTrace", "/tracking"), brand("guard", "LynkGuard", "/guard"),
       brand("sentry", "LynkSentry", "/protection"), brand("cctv", "LynkCCTV", "/cctv"), brand("gate", "LynkGate", "/gate")] },
     { id: "people", title: tt("people"), items: [brand("attend", "LynkAttend", "/attendance"), brand("queue", "LynkQueue", "/queue"), brand("survey", "LynkSurvey", "/survey"), brand("vote", "LynkVote", "/voting"), brand("check", "LynkCheck", "/check")] },
     { id: "work", title: tt("work"), items: [brand("hr", "LynkHR", "/hr"), brand("project", "LynkProj", "/project"), brand("files", "LynkFiles", "/files"), brand("property", "LynkProperty", "/property"),

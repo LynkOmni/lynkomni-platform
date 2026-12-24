@@ -1,0 +1,255 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "ha",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Menene LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni yana taimaka maka ka gudanar da kasuwancinka, kuɗinka da rayuwarka, duka daga manhaja ɗaya, a kan layi ko ba a kan layi ba."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Zan iya ci gaba da sayarwa ba tare da intanet ba?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Eh. Ana adana cinikin da aka yi lafiya a kan na'urar kuma ana aika su da zarar haɗin ya dawo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Menene ma'anar a layi, an aika, an karɓa, an tabbatar da ya gaza?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Su ne yanayi biyar na duk abin da ka aika."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Shin LynkOmni yana riƙe kuɗina?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Aʼa. Abokan hulɗa masu lasisi ne ke riƙe kuɗi da motsa su, ba LynkOmni ba har abada."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Me LynkOmni yake ajiyewa a na'urata?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sai abin da ke sa ka ci gaba da shiga, zaɓinka na kanka da aikin da ba ka aika ba tukuna."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Me ya sa LynkOmni yake tambayar sunana na doka?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Doka da abokan hulɗa masu lasisi suna buƙatar sanin wanda ya mallaki asusu. Sauran mutane suna ganin sunan nunawa da sunan mai amfani kawai."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Zan iya ci gaba da Google, Microsoft ko Apple?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Eh. Har yanzu kana tabbatar da lambar wayarka da lambar sirrinta kuma kana zaɓar sunan mai amfani naka."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ba zan iya shiga ba. Me zan yi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Zaɓi Ba za ka iya shiga ba? a allon shiga. Yana nuna hanyoyin dawowa da ka saita, mafi ƙarfi da farko."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Menene LynkOmni Lite?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Manhajar iri ɗaya, an kawo ta da sauƙi ga wayoyi masu ƙaramin sarari ko raunin haɗi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Menene ma'anar sunayen Lynk?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ana nuna kowane sunan Lynk tare da kalma mai sauƙi da ke faɗin abin da yake yi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ta yaya zan kai rahoton matsala ko wani abu marar aminci?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yi amfani da Kai rahoto a kan talla, shago, saƙo ko bayanin mutum. Rahotonka yana samun lambar nuni tasa kuma za ka iya bin yanayinsa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ta yaya zan san idan wani aiki yana da matsala?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buɗe status.lynkomni.com. Yana nuna kowane aiki na ƙasarka da abin da har yanzu yake aiki."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ta yaya zan kai ga mutum?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buɗe tambaya a nan ka zaɓi Har yanzu ina bukatar taimako. Abin da ka tambaya da abin da ka karanta suna tafiya tare da kai."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Yaya zan haɗu da mai saye ko mai sayarwa lafiya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ku haɗu da rana a wurin jama’a mai cunkoso, kuma ku duba kayan kafin ku biya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Yaya zan gane aikin bogi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mai ɗaukar aiki na gaske ba ya taɓa neman ka biya kafin ka sami aiki."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Yaya zan yi hayar gida lafiya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Duba gidan kuma tabbatar da mai shi kafin ka biya komai."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Yaya zan riƙe caca cikin iko?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yanke shawara kafin ka fara nawa ne kuɗi da lokacin da za ka iya rasawa, kuma ka tsaya idan ka kai can."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ina kuɗina yake?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buɗe Bibiya. Tana nuna matakin da biyanka ko musayarka ta kai."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Zan iya kawo bayanaina daga wani tsari?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "I. Aika fayil, kuma rahoto zai nuna abin da za a gyara kafin a adana komai."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wani zai iya ganin yadda na kaɗa ƙuri’a?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Babu wanda zai gani. An kulle zaɓinka a na’urarka tun kafin a tura shi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mutum zai iya sake duba hukunci game da ni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "I. Wanda bai shiga cikin hukuncin ba zai amsa maka."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Me ya sa nake ganin talla?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Talla tana taimakawa wajen biyan shirin kyauta. Shirin da ake biya ba shi da talla."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wa zai iya ganin inda nake?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mutanen da ka raba da su kawai, na tsawon lokacin da ka zaɓa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Yaya zan samu sarari a wayata?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buɗe Ma’ajiya a manhajar ka cire ayyukan da ba ka amfani da su."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Shin wannan imel daga LynkOmni ne da gaske?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni ba ya taɓa neman kalmar sirri, PIN ko lambobinka a cikin saƙo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Yaya LynkAssist yake aiki?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yana amsawa daga taimakon LynkOmni da bayanan da kake da su, kuma yana faɗin yadda ya tabbata."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wani bincike game da ni bai yi nasara ba. Me zan yi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Za ka ga abin da bai yi nasara ba, dalili, da yadda za a gyara."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Yaushe ake biyan caca da ta ci?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Idan kamfanin caca ya tabbatar da tikiti. Sai shagon ya biya ka sau ɗaya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wani yana amfani da sunana ko katin shaidata. Me zan yi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kai rahoto a shafin tsaro. Idan wani ya shiga asusunka, kulle shi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Yaya zan kai rahoton talla?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Zaɓi Kai rahoton wannan talla a ƙarƙashinsa ka faɗi dalili."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Me ya sa aka tsayar da tallata?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Wani mutum ya gano ya karya doka. Muna gaya maka wacce da dalili."
+   }
+  }
+ ]
+}

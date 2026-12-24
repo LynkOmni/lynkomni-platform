@@ -10,7 +10,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "catalog", "making.v1.json")
 TS = os.path.join(ROOT, "ts", "src", "making.generated.ts")
-CHART = os.path.join(ROOT, "contract", "chart-of-accounts.v17.json")
+CHART = os.path.join(ROOT, "contract", "chart-of-accounts.v18.json")
 
 
 def problems(r):

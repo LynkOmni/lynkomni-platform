@@ -1,0 +1,255 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "sr-Latn",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Šta je LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni vam pomaže da vodite posao, novac i život, sve iz jedne aplikacije, na mreži ili van nje."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mogu li da nastavim da prodajem bez interneta?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Da. Prodaje se bezbedno čuvaju na uređaju i šalju čim se veza vrati."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Šta znače na čekanju, poslato, prihvaćeno, potvrđeno i neuspelo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "To je pet stanja svega što šaljete."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Da li LynkOmni drži moj novac?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ne. Novac drže i prenose licencirani partneri, nikad LynkOmni."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Šta LynkOmni čuva na mom uređaju?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Samo ono što vas drži prijavljenim, vaše sopstvene izbore i rad koji još niste poslali."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Zašto LynkOmni traži moje pravno ime?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Zakon i licencirani partneri moraju da znaju čiji je nalog. Svi ostali vide samo vaše prikazano ime i korisničko ime."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mogu li da nastavim uz Google, Microsoft ili Apple?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Da. I dalje potvrđujete svoj broj telefona njegovim kodom i birate sopstveno korisničko ime."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ne mogu da se prijavim. Šta mogu da uradim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Izaberite Ne možete da se prijavite? na ekranu za prijavu. Prikazuje načine povratka koje ste podesili, najjači prvi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Šta je LynkOmni Lite?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ista aplikacija, isporučena lakša za telefone sa malo prostora ili slabom vezom."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Šta znače nazivi Lynk?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Svaki naziv Lynk prikazuje se uz običnu reč koja kaže čemu služi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kako da prijavim problem ili nešto nebezbedno?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Koristite Prijavi na oglasu, prodavnici, poruci ili profilu. Vaša prijava dobija sopstvenu referencu i možete pratiti njeno stanje."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kako da znam da li usluga ima problem?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Otvorite status.lynkomni.com. Prikazuje svaku uslugu za vašu zemlju i ono što i dalje radi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kako da dođem do osobe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ovde otvorite pitanje i izaberite I dalje mi treba pomoć. Ono što ste pitali i pročitali ide sa vama."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kako da se bezbedno nađem sa kupcem ili prodavcem?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nađite se danju na prometnom javnom mestu i proverite predmet pre plaćanja."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kako da prepoznam lažan posao?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pravi poslodavac nikada ne traži da platite da biste dobili posao."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kako da bezbedno iznajmim stan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pogledajte stan i proverite ko je vlasnik pre nego što bilo šta platite."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kako da držim klađenje pod kontrolom?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pre početka odlučite koliko novca i vremena možete da izgubite i stanite kada to dostignete."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Gde je moj novac?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Otvorite praćenje. Pokazuje do kog je koraka stigla vaša uplata ili razmena."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mogu li da prenesem svoje zapise iz drugog sistema?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Da. Pošaljite datoteku, a izveštaj pokazuje šta da popravite pre nego što se bilo šta sačuva."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Može li iko da vidi kako glasam?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ne. Vaš izbor se zaključava na vašem uređaju pre slanja."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Može li osoba ponovo da pogleda odluku o meni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Da. Odgovara vam neko ko nije učestvovao u odluci."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Zašto vidim oglase?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oglasi pomažu da se plati besplatni plan. Plaćeni planovi ih nemaju."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ko može da vidi gde sam?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Samo osobe s kojima delite, onoliko dugo koliko izaberete."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kako da oslobodim prostor na telefonu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Otvorite skladište u aplikaciji i uklonite usluge koje ne koristite."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Da li je ovaj imejl zaista od LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni nikada u poruci ne traži vašu lozinku, PIN ili kodove."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kako radi LynkAssist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Odgovara iz pomoći LynkOmni i iz vaših zapisa i kaže koliko je siguran."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Provera o meni nije prošla. Šta mogu da uradim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vidite šta nije prošlo, zašto i kako da se popravi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kada se isplaćuje dobitna opklada?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kada kladioničarska kompanija potvrdi listić. Tada vam radnja plaća jednom."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Neko koristi moje ime ili dokument. Šta da radim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Prijavite to na stranici o bezbednosti. Ako je neko ušao u vaš nalog, zaključajte ga."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kako da prijavim oglas?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Izaberite „Prijavi ovaj oglas“ ispod oglasa i recite zašto."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Zašto je moj oglas zaustavljen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Osoba je utvrdila da krši pravilo. Kažemo vam koje i zašto."
+   }
+  }
+ ]
+}

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
+ "source_sha256": "e69f2482e14d0c3b0dd80dd88ae22bdbe79d3c1ee3c1d89c2355a7633f4da4a7",
  "texts": {
   "account": "Račun",
   "active": "Aktivno",
@@ -49,6 +49,7 @@
   "auto_low_float_warning": "Upozorenje o niskom sitnišu",
   "auto_low_stock_reorder": "Napravi nacrt ponovne narudžbe kad su zalihe niske",
   "auto_negative_stock_flag": "Označi zalihe ispod nule",
+  "auto_paper_low_reorder": "Pripremi narudžbu papira kad ga štampač ima malo",
   "auto_product_from_photo": "Proizvod iz fotografije",
   "auto_receipt_delivery": "Pošalji račun koji je kupac odabrao",
   "auto_reorder_one_tap": "Ponovna narudžba jednim dodirom",
@@ -245,7 +246,6 @@
   "it_cards": "Kartice",
   "it_cash_book": "Blagajnički dnevnik",
   "it_cash_expected": "Gotovina koju biste trebali imati",
-  "it_checks": "Provjere",
   "it_collect_code": "Kod paketa ili kod za preuzimanje",
   "it_commissions": "Provizije",
   "it_confirmed": "Potvrđeno",
@@ -258,6 +258,7 @@
   "it_data_privacy": "Podaci i privatnost",
   "it_data_saver": "Ušteda podataka",
   "it_data_sharing": "Dijeljenje podataka",
+  "it_developers": "Aplikacije i programeri",
   "it_devices": "Uređaji",
   "it_directory": "Spisak kupaca",
   "it_documents": "Dokumenti i potpisivanje",
@@ -792,11 +793,13 @@
   "why_day_close_prepare": "Zatvorili ste dan pa je sažetak pripremljen za vašu provjeru.",
   "why_low_stock_reorder": "Neki su proizvodi dosegnuli nivo za ponovnu narudžbu pa je napravljen nacrt narudžbe. Ništa se ne šalje dok ne potvrdite.",
   "why_negative_stock_flag": "Prodaja je spustila proizvod ispod nule. Prodaja je prošla; prebrojite proizvod da ga ispravite.",
+  "why_paper_low_reorder": "Štampač ima malo papira, pa je pripremljena narudžba. Ništa se ne šalje dok ne potvrdite.",
   "wipe_help": "Opozvani uređaj odmah prestaje raditi, a njegovi se podaci brišu pri sljedećem spajanju.",
   "works_anywhere": "Jedna aplikacija za vođenje posla, novca i svakodnevnog života, s internetom ili bez njega.",
   "write_message": "Napišite poruku",
   "wrong_code": "Pogrešan kod. Pokušajte ponovo.",
   "your_data_yours": "Vaši su podaci vaši. Izvezite ih bilo kada.",
-  "your_phone": "Vaš broj telefona"
+  "your_phone": "Vaš broj telefona",
+  "it_checks": "Provjere"
  }
 }
