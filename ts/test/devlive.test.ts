@@ -1,6 +1,7 @@
 const made = <X>(r: { ok: true } & X | { ok: false; why: string }): X => { assert.ok(r.ok); return r as { ok: true } & X; };
 import { DEVELOPERS } from "../src/developers.generated.js";
 import { LiveFiles, dbLines, dfPlan, dfRead, dfWrite } from "../src/devfile.js";
+import { LiveRules, duBody, duPath, duProblem, duWait } from "../src/devauto.js";
 import { devDestination } from "../src/devrules.js";
 import { LiveDoor, doorArgsOk, doorHeaders, doorHide, doorPath, doorRpc, doorSigns, doorTools } from "../src/devdoor.js";
 import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs";
@@ -109,4 +110,24 @@ test("a settings file is shown, applied once, and a batch sends each line once a
   const r = F.apply(id, "ana", text, p.mark, true); assert.ok(r.ok && r.done === 4 && r.secrets[q]!.startsWith("lkwh_")); assert.deepEqual(F.preview(a.app, text, true).steps, []); assert.ok(!F.apply(id, "ana", text, p.mark, true).ok); assert.ok(!X.addHook(id, "ana", "live", q, ["InvoiceIssued"]).ok);
   const pl = a.app.places[0]!, most = DEVELOPERS.rates.per_second.test, rows = Array.from({ length: most + 3 }, (_, i) => JSON.stringify({ ref: `r${i}`, do: "make", in: "pos/catalog", fields: { name: `Item ${i}` } })).join("\n"), bad = F.start(id, "ana", pl.id, `${rows}\nno`); assert.ok(bad.ok && !bad.job && bad.problems.length === 1);
   const j = F.start(id, "ana", pl.id, rows); assert.ok(j.ok && j.job); F.run(id, "ana"); const first = pl.doc.records.length; assert.ok(first <= most && first > 0); for (let i = 0; i < 5; i++) { t++; F.run(id, "ana"); } assert.equal(pl.doc.records.length, most + 3); assert.ok(j.ok && j.job!.state === "done" && LiveFiles.results(j.job!).split("\n").length === most + 4); assert.equal(a.app.keys.length, 0);
+});
+test("app automations: the page's rules agree with the reference (contract/vectors/developers.v1.json rules)", () => {
+  const R = V.rules; for (const c of R.asks) assert.equal(duProblem(c.rule, R.scopes, c.others), c.expect, JSON.stringify(c.rule));
+  for (const [f, want] of R.sends) assert.deepEqual(duBody(f, "sample-1", "ev9"), want); for (const [r, want] of R.paths) assert.equal(duPath(r, "sample-1"), want);
+  assert.deepEqual([1, 2, 3, 4, 5].map(duWait), R.waits);
+});
+test("an app automation does one thing for each event, only where it is allowed, and stops at once", () => {
+  const { c, d, a } = shop(), L = new LiveRules(d), k = live(d, a.id, { networks: ["203.0.113.0/24"] }), doc = { name: "Bill it", when: "SaleRecorded", do: INVW, how: "make", fields: { sale: "{record}" } };
+  assert.deepEqual(L.make(a.id, "eve", k.id, doc), { ok: false, why: "rights" }); const { rule } = made(L.make(a.id, "ana", k.id, doc)); const sale = (n: number): void => { d.happened("shop", "SaleRecorded", `s${n}`, `e${n}`); };
+  assert.deepEqual(L.allow("shop", a.id, rule.id, true), { ok: false, why: "rule_first" }); d.allow("shop", a.id, SALES, true); d.allow("shop", a.id, INVW, true); sale(1); assert.equal(L.run(), 0);
+  made(L.allow("shop", a.id, rule.id, true)); sale(2); sale(2); assert.equal(L.run(), 1); assert.equal(L.run(), 0); assert.equal(rule.runs.length, 1); assert.equal(d.log.at(-1)!.status, 200);
+  sale(3); d.allow("shop", a.id, INVW, false); L.run(); assert.deepEqual([rule.runs[1]!.state, rule.runs[1]!.code], ["failed", "no_consent"]); d.allow("shop", a.id, INVW, true);
+  d.plan = "starter"; sale(4); d.days.set(new Date(c.t * 1000).toISOString().slice(0, 10), DEVELOPERS.plans.starter); L.run(); assert.deepEqual([rule.runs[2]!.state, rule.runs[2]!.code], ["waiting", "day_used_up"]); d.days.clear(); c.t += 59; assert.equal(L.run(), 0); c.t += 1; assert.equal(L.run(), 1);
+  sale(5); L.allow("shop", a.id, rule.id, false); L.run(); assert.equal(rule.runs[3]!.code, "no_consent"); for (let i = 0; i < 200; i++) sale(i + 10); assert.equal(rule.runs.length, 4);
+});
+test("in a practice place one automation starts another, and a circle is refused", () => {
+  const { d, a } = shop(), L = new LiveRules(d); a.scopes = [SALES, INVW, "invoicing:invoices.read", "projects:tasks.write", "projects:tasks.read"].sort(); const p = made(d.newPlace(a.id, "ana", "P", "empty")).place, k = made(d.newKey(a.id, "ana", "test", false, { place: p.id }));
+  made(L.make(a.id, "ana", k.id, { name: "Bill it", when: "SaleRecorded", do: INVW, how: "make", fields: { sale: "{record}" } })); made(L.make(a.id, "ana", k.id, { name: "Check it", when: "InvoiceIssued", do: "projects:tasks.write", how: "make", fields: { about: "{record}" } }));
+  assert.deepEqual(L.make(a.id, "ana", k.id, { name: "Back", when: "TaskCreated", do: INVW, how: "make", fields: { a: 1 } }), { ok: false, why: "rule_loop" });
+  made(d.happenIn(a.id, "ana", p.id, "pos.sales", { total_minor: 5 })); assert.equal(L.run(), 2); assert.deepEqual(p.doc.records.map((r) => [r.kind, r.fields["sale"] ?? r.fields["about"] ?? ""]), [["pos.sales", ""], ["invoicing.invoices", "sample-1"], ["projects.tasks", "sample-2"]]);
 });

@@ -58,6 +58,8 @@ class Developers:
         s.clouds = SandboxCloudEvents()
         from services.dev_files import SettingsFile, Batches
         s.files, s.batches = SettingsFile(s), Batches(s)
+        from services.dev_rules import Rules
+        s.rules = Rules(s)
 
     # ---- small helpers
     def _fact(s, type_, now=None, **facts):
@@ -400,10 +402,13 @@ class Developers:
         r = s.db.execute("select seq from dv_seen where business=?", (business,)).fetchone(); t, n = _now(now), 0
         if not r: return 0
         hooks = [s._hook(x[0]) for x in s.db.execute("select distinct h.hook from dv_hooks h join dv_allowed a on a.app=h.app where a.business=? and h.state in ('on','stopped') and h.env='live'", (business,)).fetchall()]
-        last, may = r[0], {}
+        last, may = r[0], {}; ruled = [x for (x,) in s.db.execute("select distinct r.app from dv_rule_yes y join dv_rules r on r.rule=y.rule where y.business=? and r.state='on'", (business,)).fetchall()]
         for e in s.c.store.since(business, r[0]):
             last = e["seq"]; k = D.EVENTS.get(e["type"])
             if not k: continue
+            for app in ruled:
+                if app not in may: may[app] = s.allowed(business, app) if s._app(app)["state"] == "on" else set()
+                if D.full(k["api"], k["scope"]) in may[app]: s.rules.heard(app, business, e, t, True)
             for h in hooks:
                 if e["type"] not in h["events"]: continue
                 if h["app"] not in may: may[h["app"]] = s.allowed(business, h["app"]) if s._app(h["app"])["state"] == "on" else set()
@@ -479,7 +484,7 @@ class Developers:
     def tidy(s, now=None):
         t = _now(now)
         s.db.execute("delete from dv_log where at<?", (t - D.REG["logs"]["keep_days"] * DAY,)); s.db.execute("delete from dv_repeat where at<?", (t - D.REG["idempotency"]["keep_days"] * DAY,))
-        s.db.execute("delete from dv_sends where state in ('confirmed','failed') and first_at<?", (t - D.REG["webhooks"]["resend_days"] * DAY,)); s.places.tidy(t); s.batches.tidy(t); s.db.commit()
+        s.db.execute("delete from dv_sends where state in ('confirmed','failed') and first_at<?", (t - D.REG["webhooks"]["resend_days"] * DAY,)); s.places.tidy(t); s.batches.tidy(t); s.rules.tidy(t); s.db.commit()
 
 
 def register(flow, p):
@@ -487,6 +492,9 @@ def register(flow, p):
 
     def webhooks(f, person, pl, now):
         return {"hook": pl.get("hook"), "sent": pl.get("confirmed", 0), "why": "apps this business approved were told of its new records"} if pl.get("confirmed") else None
+
+    def app_automations(f, business, pl, now):
+        return {"automations": pl["rule_day"], "why": "apps did what this business allowed them to do by themselves"} if pl.get("rule_day") else None
 
     def webhook_resend(f, person, pl, now):
         return {"hook": pl["hook"], "again": len(pl["again"]), "failed_before": sorted({x["failed_before"] for x in pl["again"]}), "why": "the developer asked for the failed notices again"}
@@ -518,15 +526,19 @@ def register(flow, p):
             if line is not None and d._once(f"eol|{app}|{ver}|{line}"): d._tell(d._app(app), "api_end_of_life", ver, {"days": left, "ends_on": v["ends_on"]}); out.append(app)
         return {"apps": out, "why": "an app uses a version that ends"} if out else None
 
-    for k, fn in {"webhooks": webhooks, "webhook-resend": webhook_resend, "key-rotation-reminder": key_rotation_reminder, "usage-alert": usage_alert, "api-end-of-life": api_end_of_life}.items(): flow.handle(k, fn)
+    for k, fn in {"webhooks": webhooks, "app-automations": app_automations, "webhook-resend": webhook_resend, "key-rotation-reminder": key_rotation_reminder, "usage-alert": usage_alert, "api-end-of-life": api_end_of_life}.items(): flow.handle(k, fn)
 
     def watch(kind, subjects, now):
-        """Every minute: new events are read once and due notices go out. The run is recorded once an hour for each business, so the history stays readable."""
-        if kind == "daily": d.tidy(now)
-        if kind != "minutely": return []
+        """Every minute: new events are read once and due notices go out. The run is recorded once a day, so the history stays readable."""
         out = []
+        if kind == "daily":                                                      # one line a day in each business's history, however busy the day was
+            for m in subjects:
+                y = d.rules.day_of(m, int(now // DAY) - 1)
+                if y: out += flow.on_event(m, {"id": f"dv:rules:{int(now // DAY) - 1}", "type": "any_subscribed", "payload": {"rule_day": y}}, now=now)
+            d.tidy(now)
+        if kind != "minutely": return out
         for m in subjects: d.follow(m, now)
-        got = d.deliver(now); d.batches.run(now)
-        if got["confirmed"]: out += flow.on_event("lynkdev", {"id": f"dv:sent:{int(now // 3600)}", "type": "any_subscribed", "payload": got}, now=now)
+        got = d.deliver(now); d.batches.run(now); d.rules.run(now)
+        if got["confirmed"]: out += flow.on_event("lynkdev", {"id": f"dv:sent:{int(now // DAY)}", "type": "any_subscribed", "payload": got}, now=now)
         return out
     flow.on_tick.append(watch)

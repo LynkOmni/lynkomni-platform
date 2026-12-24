@@ -5538,6 +5538,436 @@
    ]
   ]
  },
+ "rules": {
+  "scopes": [
+   "pos:catalog.read",
+   "pos:catalog.write",
+   "pos:sales.read",
+   "invoicing:invoices.read",
+   "invoicing:invoices.write",
+   "payments:payments.request",
+   "projects:tasks.read",
+   "projects:tasks.write",
+   "documents:webhooks"
+  ],
+  "asks": [
+   {
+    "rule": {
+     "name": "Bill it",
+     "when": "SaleRecorded",
+     "do": "invoicing:invoices.write",
+     "how": "make",
+     "fields": {
+      "sale": "{record}",
+      "note": "from {event} {record}",
+      "total_minor": 100,
+      "paid": false
+     }
+    },
+    "others": [],
+    "expect": null
+   },
+   {
+    "rule": {
+     "name": " ",
+     "when": "SaleRecorded",
+     "do": "invoicing:invoices.write",
+     "how": "make",
+     "fields": {
+      "sale": "{record}",
+      "note": "from {event} {record}",
+      "total_minor": 100,
+      "paid": false
+     }
+    },
+    "others": [],
+    "expect": "rule_name"
+   },
+   {
+    "rule": {
+     "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "when": "SaleRecorded",
+     "do": "invoicing:invoices.write",
+     "how": "make",
+     "fields": {
+      "sale": "{record}",
+      "note": "from {event} {record}",
+      "total_minor": 100,
+      "paid": false
+     }
+    },
+    "others": [],
+    "expect": "rule_name"
+   },
+   {
+    "rule": {
+     "name": "Bill it",
+     "when": "Nothing",
+     "do": "invoicing:invoices.write",
+     "how": "make",
+     "fields": {
+      "sale": "{record}",
+      "note": "from {event} {record}",
+      "total_minor": 100,
+      "paid": false
+     }
+    },
+    "others": [],
+    "expect": "events"
+   },
+   {
+    "rule": {
+     "name": "Bill it",
+     "when": "StockReceived",
+     "do": "invoicing:invoices.write",
+     "how": "make",
+     "fields": {
+      "sale": "{record}",
+      "note": "from {event} {record}",
+      "total_minor": 100,
+      "paid": false
+     }
+    },
+    "others": [],
+    "expect": "events"
+   },
+   {
+    "rule": {
+     "name": "Bill it",
+     "when": "SaleRecorded",
+     "do": "payments:payments.request",
+     "how": "make",
+     "fields": {
+      "sale": "{record}",
+      "note": "from {event} {record}",
+      "total_minor": 100,
+      "paid": false
+     }
+    },
+    "others": [],
+    "expect": "rule_never"
+   },
+   {
+    "rule": {
+     "name": "Bill it",
+     "when": "SaleRecorded",
+     "do": "pos:sales.read",
+     "how": "make",
+     "fields": {
+      "sale": "{record}",
+      "note": "from {event} {record}",
+      "total_minor": 100,
+      "paid": false
+     }
+    },
+    "others": [],
+    "expect": "scopes"
+   },
+   {
+    "rule": {
+     "name": "Bill it",
+     "when": "SaleRecorded",
+     "do": "crm:contacts.write",
+     "how": "make",
+     "fields": {
+      "sale": "{record}",
+      "note": "from {event} {record}",
+      "total_minor": 100,
+      "paid": false
+     }
+    },
+    "others": [],
+    "expect": "scopes"
+   },
+   {
+    "rule": {
+     "name": "Bill it",
+     "when": "SaleRecorded",
+     "do": "documents:webhooks",
+     "how": "make",
+     "fields": {
+      "sale": "{record}",
+      "note": "from {event} {record}",
+      "total_minor": 100,
+      "paid": false
+     }
+    },
+    "others": [],
+    "expect": "scopes"
+   },
+   {
+    "rule": {
+     "name": "Bill it",
+     "when": "SaleRecorded",
+     "do": "invoicing:invoices.write",
+     "how": "delete",
+     "fields": {
+      "sale": "{record}",
+      "note": "from {event} {record}",
+      "total_minor": 100,
+      "paid": false
+     }
+    },
+    "others": [],
+    "expect": "rule_same"
+   },
+   {
+    "rule": {
+     "name": "Bill it",
+     "when": "SaleRecorded",
+     "do": "invoicing:invoices.write",
+     "how": "change",
+     "fields": {
+      "sale": "{record}",
+      "note": "from {event} {record}",
+      "total_minor": 100,
+      "paid": false
+     }
+    },
+    "others": [],
+    "expect": "rule_same"
+   },
+   {
+    "rule": {
+     "name": "Bill it",
+     "when": "ProductCreated",
+     "do": "pos:catalog.write",
+     "how": "change",
+     "fields": {
+      "sale": "{record}",
+      "note": "from {event} {record}",
+      "total_minor": 100,
+      "paid": false
+     }
+    },
+    "others": [],
+    "expect": null
+   },
+   {
+    "rule": {
+     "name": "Bill it",
+     "when": "ProductUpdated",
+     "do": "pos:catalog.write",
+     "how": "change",
+     "fields": {
+      "sale": "{record}",
+      "note": "from {event} {record}",
+      "total_minor": 100,
+      "paid": false
+     }
+    },
+    "others": [],
+    "expect": "rule_loop"
+   },
+   {
+    "rule": {
+     "name": "Bill it",
+     "when": "SaleRecorded",
+     "do": "invoicing:invoices.write",
+     "how": "make",
+     "fields": {}
+    },
+    "others": [],
+    "expect": "rule_fields"
+   },
+   {
+    "rule": {
+     "name": "Bill it",
+     "when": "SaleRecorded",
+     "do": "invoicing:invoices.write",
+     "how": "make",
+     "fields": {
+      "a": "{who}"
+     }
+    },
+    "others": [],
+    "expect": "rule_fields"
+   },
+   {
+    "rule": {
+     "name": "Bill it",
+     "when": "SaleRecorded",
+     "do": "invoicing:invoices.write",
+     "how": "make",
+     "fields": {
+      "a": [
+       1
+      ]
+     }
+    },
+    "others": [],
+    "expect": "rule_fields"
+   },
+   {
+    "rule": {
+     "name": "Bill it",
+     "when": "InvoiceIssued",
+     "do": "invoicing:invoices.write",
+     "how": "make",
+     "fields": {
+      "sale": "{record}",
+      "note": "from {event} {record}",
+      "total_minor": 100,
+      "paid": false
+     }
+    },
+    "others": [],
+    "expect": "rule_loop"
+   },
+   {
+    "rule": {
+     "name": "Back",
+     "when": "TaskCreated",
+     "do": "invoicing:invoices.write",
+     "how": "make",
+     "fields": {
+      "about": "{record}"
+     }
+    },
+    "others": [],
+    "expect": null
+   },
+   {
+    "rule": {
+     "name": "Back",
+     "when": "TaskCreated",
+     "do": "invoicing:invoices.write",
+     "how": "make",
+     "fields": {
+      "about": "{record}"
+     }
+    },
+    "others": [
+     {
+      "name": "Task",
+      "when": "InvoiceIssued",
+      "do": "projects:tasks.write",
+      "how": "make",
+      "fields": {
+       "about": "{record}"
+      }
+     }
+    ],
+    "expect": "rule_loop"
+   },
+   {
+    "rule": {
+     "name": "Back",
+     "when": "TaskCreated",
+     "do": "invoicing:invoices.write",
+     "how": "make",
+     "fields": {
+      "about": "{record}"
+     }
+    },
+    "others": [
+     {
+      "name": "Bill it",
+      "when": "SaleRecorded",
+      "do": "invoicing:invoices.write",
+      "how": "make",
+      "fields": {
+       "sale": "{record}",
+       "note": "from {event} {record}",
+       "total_minor": 100,
+       "paid": false
+      }
+     },
+     {
+      "name": "Task",
+      "when": "InvoiceIssued",
+      "do": "projects:tasks.write",
+      "how": "make",
+      "fields": {
+       "about": "{record}"
+      }
+     }
+    ],
+    "expect": "rule_loop"
+   },
+   {
+    "rule": {
+     "name": "Bill it",
+     "when": "SaleRecorded",
+     "do": "invoicing:invoices.write",
+     "how": "make",
+     "fields": {
+      "sale": "{record}",
+      "note": "from {event} {record}",
+      "total_minor": 100,
+      "paid": false
+     }
+    },
+    "others": [
+     {
+      "name": "Task",
+      "when": "InvoiceIssued",
+      "do": "projects:tasks.write",
+      "how": "make",
+      "fields": {
+       "about": "{record}"
+      }
+     }
+    ],
+    "expect": null
+   }
+  ],
+  "sends": [
+   [
+    {
+     "sale": "{record}",
+     "note": "from {event} {record}",
+     "total_minor": 100,
+     "paid": false
+    },
+    {
+     "sale": "sample-1",
+     "note": "from ev9 sample-1",
+     "total_minor": 100,
+     "paid": false
+    }
+   ]
+  ],
+  "paths": [
+   [
+    {
+     "name": "Bill it",
+     "when": "SaleRecorded",
+     "do": "invoicing:invoices.write",
+     "how": "make",
+     "fields": {
+      "sale": "{record}",
+      "note": "from {event} {record}",
+      "total_minor": 100,
+      "paid": false
+     }
+    },
+    "/v1/invoicing/invoices"
+   ],
+   [
+    {
+     "name": "Bill it",
+     "when": "SaleRecorded",
+     "do": "pos:catalog.write",
+     "how": "change",
+     "fields": {
+      "sale": "{record}",
+      "note": "from {event} {record}",
+      "total_minor": 100,
+      "paid": false
+     }
+    },
+    "/v1/pos/catalog/sample-1"
+   ]
+  ],
+  "waits": [
+   60,
+   600,
+   3600,
+   null,
+   null
+  ]
+ },
  "crossed": [
   {
    "args": [

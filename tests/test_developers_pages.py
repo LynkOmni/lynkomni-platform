@@ -9,7 +9,7 @@ def read(*p):
     with open(os.path.join(ROOT, *p), encoding="utf-8") as f: return f.read()
 
 
-PAGES = ["dev_apps", "dev_keys", "dev_requests", "dev_try", "dev_places", "dev_record", "dev_agents", "dev_file", "dev_notices", "dev_usage", "dev_connected"]
+PAGES = ["dev_apps", "dev_keys", "dev_requests", "dev_try", "dev_places", "dev_record", "dev_agents", "dev_rules", "dev_file", "dev_notices", "dev_usage", "dev_connected"]
 
 
 class DeveloperPages(unittest.TestCase):
@@ -34,7 +34,7 @@ class DeveloperPages(unittest.TestCase):
         live = read("ts", "src", "devlive.ts") + read("ts", "src", "devrules.ts")
         errors = json.loads(read("catalog", "developers.v1.json"))["errors"]
         need = {f"dp_rule_{p}" for p in PAGES} | {f"of_page_{p}" for p in PAGES} | {f"dp_x_{c}" for c in (errors if isinstance(errors, dict) else [e["id"] for e in errors])}
-        need |= {f"dp_why_{w}" for w in re.findall(r'why: "([a-z_]+)"', live)}
+        need |= {f"dp_why_{w}" for w in re.findall(r'why: "([a-z_]+)"', live + read("ts", "src", "devauto.ts"))} | {f"dp_why_{w}" for w in re.findall(r'"(rule_[a-z]+)"', read("ts", "src", "devauto.ts")) if w != "rule_day"}
         need |= {f"dp_{w}" for w in re.findall(r'"dp_([a-z0-9_]+)"', read("ts", "src", "devview.ts"))}
         self.assertEqual(sorted(k for k in need if k not in en), [])
 

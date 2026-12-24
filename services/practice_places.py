@@ -102,6 +102,7 @@ class PracticePlaces:
         for (h,) in s.db.execute("select hook from dv_hooks where app=? and env='test' and state in ('on','stopped')", (x["app"],)).fetchall():
             h = s.dev._hook(h)
             if type_ in h["events"]: s.dev._line_up(h, x["place"], e, t)
+        s.dev.rules.heard(x["app"], x["place"], e, t, False)
         s.db.commit()
 
     def record(s, place, by, id_):

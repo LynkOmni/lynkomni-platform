@@ -907,6 +907,7 @@
     "dev_requests",
     "dev_try",
     "dev_agents",
+    "dev_rules",
     "dev_file",
     "dev_places",
     "dev_record",

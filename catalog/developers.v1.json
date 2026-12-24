@@ -289,6 +289,7 @@
    ]
   }
  },
+ "rules": {"note": "An app's own automations: when something happens in a business, the app makes one record or changes the one that started it, through the same front door as every request. A live one runs only for a business that allowed exactly that automation by name; an automation never changes (make another), so a yes is never stretched. Limits are placeholders until tested at scale.", "per_app": 20, "runs_a_day": 200, "waits_s": [60, 600, 3600], "passing": ["too_fast", "our_side", "day_used_up", "repeat_running"], "keep_days": 30, "never": ["payments:payments.request", "payments:refunds.request", "recovery:retries.write", "cards:cards.freeze_request", "cards:limits.write", "essentials:purchases.request", "exchange:quotes.write", "exchange:transfers.write", "voting:votes.write", "voting:rolls.write", "identity:identity.start", "developer:apps.write", "documents:signatures.write", "jobs:offers.write", "hr:staff.write", "hr:leave.write", "gate:passes.write", "check:checks.write"]},
  "errors": {
   "no_key": [
    401,
@@ -430,7 +431,8 @@
    404,
    "The practice place of this key is no longer there.",
    "Make a key for another practice place."
-  ]
+  ],
+  "rule_day": [429, "This automation has run its most for today in this business.", "Look at why it runs so often; it starts again tomorrow (UTC)."]
  },
  "events": [
   {
