@@ -8479,6 +8479,7 @@
  "dp_x_practice_only": "This looks like a real card number. Practice places take made-up data only.",
  "dp_x_too_big": "This is more than a practice place holds. Send fewer or shorter fields.",
  "dp_x_never_changes": "This kind of record never changes once it is made. Make a new one that corrects it.",
+ "dp_x_wrong_method": "At this address, GET reads, POST makes and PATCH changes a record.",
  "dp_x_place_gone": "The practice place of this key is gone. Make a key for another place.",
  "dp_why_place_gone": "This practice place is gone. Choose another one.",
  "dp_why_practice_only": "This looks like a real card number. Practice places take made-up data only.",

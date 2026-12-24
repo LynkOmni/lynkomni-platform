@@ -5,7 +5,7 @@
 import { DEVELOPERS } from "./developers.generated.js";
 import { DEV_EVENTS, devClean, devCost, devEndpointProblem, devMay, devNextTry, devScopes, devSign, devWrites } from "./devrules.js";
 import type { DevCode } from "./devrules.js";
-import { devChange, devFind, devForward, devKind, devKindRule, devMake, devPage, devPlaceNew, devRelated, devReset, devShown } from "./devplaces.js";
+import { devAsked, devChange, devFill, devFind, devForward, devKind, devKindRule, devMake, devPage, devPlaceNew, devRelated, devReset, devShown } from "./devplaces.js";
 import type { DevFields, DevPlace, DevRecord } from "./devplaces.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 
@@ -97,7 +97,7 @@ export class LiveDev {
   // ---- the front door
   /** One request, answered as the cloud answers it: the reason of every refusal comes with it. */
   call(key: string, scope: string, business: string, method = "GET", body: unknown = null, repeat = "", address = "93.184.216.34", path = ""): DevAnswer {
-    const t = this.now(), id = `req_${this.random(9)}`; let record: string | null = method === "POST" ? null : path.split("?")[0]!.split("/").find((x) => x.startsWith("sample-")) ?? null; let app: DevApp | undefined, k: DevKey | undefined;
+    const t = this.now(), id = `req_${this.random(9)}`; let record: string | null = null; let app: DevApp | undefined, k: DevKey | undefined;
     const done = (status: number, out: unknown, code: DevCode | null = null, again = false): DevAnswer => {
       this.log.push({ id, at: t, app: app?.id ?? "", env: k?.env ?? null, business: app ? business : "", scope: app ? scope : "", method, status, code, sent: devClean(body), again, place: k?.place ?? null, record });
       return { status, body: out, again, id };
@@ -124,7 +124,7 @@ export class LiveDev {
     if (k.place) {
       const spot = app.places.find((x) => x.id === k!.place), kind = devKind(scope); if (!spot) return no("place_gone");
       if (kind) {
-        k.used = t; let shown: unknown;
+        k.used = t; let shown: unknown; const q = devAsked(scope, method, path); if (!q.want) return no("wrong_method"); record = q.id;
         if (!devWrites(scope)) {
           if (record) { const r = devFind(spot.doc, record); if (r?.kind !== kind) return no("not_found"); shown = devShown(r); }
           else { const pg = devPage(spot.doc, kind, /[?&]after=([^&]+)/.exec(path)?.[1] ?? null); if (!pg) return no("not_found"); shown = pg; }
@@ -150,6 +150,8 @@ export class LiveDev {
   private forget(a: DevApp, pid: string): void { for (const k of [...this.repeats.keys()]) if (k.startsWith(`${a.id}|test|${pid}|`)) this.repeats.delete(k); for (const h of a.hooks) h.sends = h.sends.filter((s) => s.from !== pid); }
   resetPlace(id: string, who: string, pid: string, sample: string): DevDone { const x = this.build(id, who, pid); if (typeof x === "string") return devNo(x); devReset(x.p.doc, sample, "sample", this.now(), this.currency); this.forget(x.a, pid); return { ok: true }; }
   deletePlace(id: string, who: string, pid: string): DevDone { const x = this.build(id, who, pid); if (typeof x === "string") return devNo(x); this.forget(x.a, pid); x.a.places = x.a.places.filter((p) => p.id !== pid); for (const k of x.a.keys) if (k.place === pid) k.stopped = true; return { ok: true }; }
+  /** Many records at once, all of them or none; where the place starts from, so nobody is told. */
+  fillPlace(id: string, who: string, pid: string, rows: readonly unknown[]): DevDone<ReturnType<typeof devFill>> { const x = this.build(id, who, pid); if (typeof x === "string") return devNo(x); return { ok: true, ...devFill(x.p.doc, rows, "person", this.now()) }; }
   /** The place's clock and the next turn of its waiting notices go forward together. */
   forwardPlace(id: string, who: string, pid: string, seconds: number): DevDone { const x = this.build(id, who, pid); if (typeof x === "string") return devNo(x); if (!devForward(x.p.doc, seconds)) return devNo("time"); for (const h of x.a.hooks) for (const s of h.sends) if (s.from === pid && s.next !== null) { s.next -= seconds; s.first -= seconds; } return { ok: true }; }
   /** Something happens in the practice business itself, as if at its till. */
@@ -179,9 +181,9 @@ export class LiveDev {
   // ---- notices
   /** The events an app may be told about: those its permissions already let it read. */
   eventsFor(a: DevApp): string[] { return Object.values(DEV_EVENTS).filter((e) => a.scopes.includes(`${e.api}:${e.scope}`)).map((e) => e.type).sort(); }
-  addHook(id: string, who: string, env: DevEnv, url: string, events: readonly string[]): DevDone<{ secret: string; hook: DevHook }> {
+  addHook(id: string, who: string, env: DevEnv, url: string, events: readonly string[], onThisComputer = false): DevDone<{ secret: string; hook: DevHook }> {
     const a = this.app(id); if (!this.may(a, who, "build")) return devNo("rights");
-    const bad = devEndpointProblem(url.trim()); if (bad) return devNo(bad === "needs_https" ? "url_https" : bad === "private_place" ? "url_private" : "url_bad");
+    const bad = onThisComputer && env === "test" && devOwnComputer(url.trim()) ? null : devEndpointProblem(url.trim()); if (bad) return devNo(bad === "needs_https" ? "url_https" : bad === "private_place" ? "url_private" : "url_bad");
     const can = this.eventsFor(a); if (!events.length || events.some((e) => !can.includes(e))) return devNo("events");
     if (a.hooks.length >= DEVELOPERS.webhooks.per_app) return devNo("many");
     const secret = `lkwh_${this.random(32)}`, hook: DevHook = { id: `we${++this.made}`, env, url: url.trim(), events: [...new Set(events)].sort(), secret, old: null, on: "on", n: 0, failing: null, sends: [] };
@@ -210,14 +212,28 @@ export class LiveDev {
     for (const a of this.apps) for (const h of a.hooks) {
       if (!a.on || h.on !== "on") continue;
       for (const s of h.sends.filter((x) => (x.state === "queued" || x.state === "sent") && x.next !== null && x.next <= t)) {
-        s.signed = devSign(this.marks(h, t), t, s.body); s.tries++; s.said = String(this.server);
-        if (this.server >= 200 && this.server < 300) { s.state = "confirmed"; s.next = null; h.failing = null; confirmed++; continue; }
-        failed++; const nx = devNextTry(s.first, s.tries); s.state = nx === null ? "failed" : "sent"; s.next = nx === null ? null : Math.max(nx, t + 1); h.failing ??= t;
-        if (t - h.failing >= DEVELOPERS.webhooks.give_up_hours * 3600) { h.on = "stopped"; for (const x of h.sends) if (x.state === "queued" || x.state === "sent") { x.state = "failed"; x.next = null; x.said ||= "endpoint_stopped"; } }
+        this.sign(h, s); if (this.settle(h, s, this.server)) { confirmed++; continue; } failed++;
         break;
       }
     }
     return { confirmed, failed };
+  }
+  /** The mark a notice carries at this moment, with every secret in use. */
+  sign(h: DevHook, s: DevSend): void { s.signed = devSign(this.marks(h, this.now()), this.now(), s.body); }
+  /** What the developer's server answered (a status, or why there was none): confirmed, or when it is tried again. */
+  settle(h: DevHook, s: DevSend, said: number | string): boolean {
+    const t = this.now(); s.tries++; s.said = String(said);
+    if (typeof said === "number" && said >= 200 && said < 300) { s.state = "confirmed"; s.next = null; h.failing = null; return true; }
+    const nx = devNextTry(s.first, s.tries); s.state = nx === null ? "failed" : "sent"; s.next = nx === null ? null : Math.max(nx, t + 1); h.failing ??= t;
+    if (t - h.failing >= DEVELOPERS.webhooks.give_up_hours * 3600) { h.on = "stopped"; for (const x of h.sends) if (x.state === "queued" || x.state === "sent") { x.state = "failed"; x.next = null; x.said ||= "endpoint_stopped"; } }
+    return false;
+  }
+  /** Everything of this practice engine as text, and back: the command line tool keeps it in the developer's own file. */
+  keep(): string { return JSON.stringify({ v: 1, apps: this.apps, log: this.log, days: [...this.days], cap: this.cap, plan: this.plan, currency: this.currency, server: this.server, made: this.made, repeats: [...this.repeats], allowed: [...this.allowed].map(([b, m]) => [b, [...m].map(([a, s]) => [a, [...s]])]) }); }
+  static from(text: string, now: () => number, random?: (n: number) => string): LiveDev {
+    const d = JSON.parse(text) as { v: number; apps: DevApp[]; log: DevReq[]; days: [string, number][]; cap: number | null; plan: LiveDev["plan"]; currency: string | null; server: number; made: number; repeats: [string, { mark: string; answer: DevAnswer; at: number }][]; allowed: [string, [string, string[]][]][] };
+    if (d.v !== 1 || !Array.isArray(d.apps)) throw new Error("not a practice file"); const X = random ? new LiveDev(now, random) : new LiveDev(now);
+    X.apps = d.apps; X.log = d.log; X.days = new Map(d.days); X.cap = d.cap; X.plan = d.plan; X.currency = d.currency; X.server = d.server; X.made = d.made; X.repeats = new Map(d.repeats); X.allowed = new Map(d.allowed.map(([b, m]) => [b, new Map(m.map(([a, s]) => [a, new Set(s)]))])); return X;
   }
   resend(id: string, who: string, hid: string): DevDone<{ n: number }> {
     const h = this.hook(id, who, hid, "build"); if (typeof h === "string") return devNo(h); if (h.on !== "on") return devNo("off"); const t = this.now(); let n = 0;
@@ -225,6 +241,8 @@ export class LiveDev {
     return { ok: true, n };
   }
 }
+/** An address on the developer's own computer: only the command line tool sends there, and only practice notices. */
+export function devOwnComputer(url: string): boolean { let u: URL; try { u = new URL(url); } catch { return false; } return (u.protocol === "http:" || u.protocol === "https:") && ["localhost", "127.0.0.1", "[::1]"].includes(u.hostname) && !u.username && !u.password && !u.hash; }
 /** Random characters for a key, from the device's own secure source. */
 export function devRandom(n: number): string { const A = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_", b = new Uint8Array(n); crypto.getRandomValues(b); return Array.from(b, (x) => A[x & 63]).join(""); }
 function devNumber(ip: string): number | null { const p = ip.split("."); if (p.length !== 4 || p.some((x) => !/^\d{1,3}$/.test(x) || Number(x) > 255)) return null; return p.reduce((a, x) => a * 256 + Number(x), 0); }

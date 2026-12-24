@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "c52549f60a4a4059e0dd666c7b74039513ace63b10454864df0a3014ff9edc69",
+ "source_sha256": "019794f0ded8ba933ef659e4245a05df18997f21065e63834121cd2e8d20ed3a",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -3076,6 +3076,7 @@
   "dp_x_unknown_scope": "API yìí kò ní irú àyè bẹ́ẹ̀. Yan ọ̀kan nínú àkójọ.",
   "dp_x_unknown_version": "Kò sí irú ẹ̀dà bẹ́ẹ̀. Yan ọ̀kan nínú àkójọ.",
   "dp_x_version_ended": "Ẹ̀dà yìí ti parí. Lọ sí ẹ̀dà lọ́wọ́lọ́wọ́.",
+  "dp_x_wrong_method": "Ní àdírẹ́sì yìí, GET ń kà, POST ń ṣẹ̀dá, PATCH sì ń yí àkọsílẹ̀ padà.",
   "dp_x_wrong_network": "A kò gba kọ́kọ́rọ́ náà láti nẹ́tíwọ́ọ̀kì yìí. Fi àdírẹ́sì náà kún kọ́kọ́rọ́ náà.",
   "dr_add_note": "Fi àkọsílẹ̀ kún un",
   "dr_calendar": "Kàlẹ́ńdà",

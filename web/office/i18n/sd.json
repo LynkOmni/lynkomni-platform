@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "c52549f60a4a4059e0dd666c7b74039513ace63b10454864df0a3014ff9edc69",
+ "source_sha256": "019794f0ded8ba933ef659e4245a05df18997f21065e63834121cd2e8d20ed3a",
  "texts": {
   "acl_accounts_added": "{n} کاتا شامل ٿيا.",
   "acl_accounts_how": "جيترا کاتا گهرجن شامل ڪريو: هر هڪ کي هڪ قطار ۾ لکو، قطارون شامل ڪريو، يا اسپريڊشيٽ مان پيسٽ ڪريو.",
@@ -3076,6 +3076,7 @@
   "dp_x_unknown_scope": "هن API ۾ اهڙي اجازت ناهي. فهرست مان هڪ چونڊيو.",
   "dp_x_unknown_version": "اهڙو ورزن ناهي. فهرست مان هڪ چونڊيو.",
   "dp_x_version_ended": "هي ورزن ختم ٿي ويو. موجوده ورزن تي وڃو.",
+  "dp_x_wrong_method": "هن پتي تي GET پڙهي ٿو، POST ٺاهي ٿو ۽ PATCH رڪارڊ بدلائي ٿو.",
   "dp_x_wrong_network": "هن نيٽ ورڪ کان ڪنجيءَ جي اجازت ناهي. پتو ڪنجيءَ ۾ شامل ڪريو.",
   "dr_add_note": "نوٽ شامل ڪريو",
   "dr_calendar": "ڪئلينڊر",

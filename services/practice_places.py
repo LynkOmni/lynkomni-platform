@@ -64,10 +64,12 @@ class PracticePlaces:
 
     def answer(s, place, app, scope, method, path, body, by, t, seen):
         """What the front door gives a test key of this place."""
-        x = s._place(place); doc, kind = x["doc"], P.kind_of(scope); id_ = None if method == "POST" else seen["record"] or s.dev_record(path)
+        x = s._place(place); doc, kind = x["doc"], P.kind_of(scope); (want, id_) = P.asked(scope, method, path)
         s.db.execute("update dv_places set used=? where place=?", (t, place))
         if kind is None: return {"practice": True, "api": scope.split(":")[0], "path": path}
-        if not D.is_write(scope):
+        if want is None: raise D.ApiError("wrong_method")
+        seen["record"] = id_[:80] if id_ else None
+        if want in ("list", "one"):
             if id_:
                 r = P.find(doc, id_)
                 if not r or r["kind"] != kind: raise D.ApiError("not_found")
@@ -85,10 +87,6 @@ class PracticePlaces:
             if why: raise D.ApiError(why)
             seen["record"] = r["id"]
         s._keep(place, doc, t); s._tell(x, kind, r, did, t); return P.shown(r)
-    @staticmethod
-    def dev_record(path):
-        from services.developers import record_in
-        return record_in(path)
     def happen(s, place, by, kind, fields, now=None):
         """Something happens in the practice business itself, as if at its till: the app hears of it like of a real sale."""
         x = s._mine(place, by); t = time.time() if now is None else now

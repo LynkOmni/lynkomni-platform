@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "c52549f60a4a4059e0dd666c7b74039513ace63b10454864df0a3014ff9edc69",
+ "source_sha256": "019794f0ded8ba933ef659e4245a05df18997f21065e63834121cd2e8d20ed3a",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -3076,6 +3076,7 @@
   "dp_x_unknown_scope": "Le API ayinayo imvume enjalo. Khetha eyodwa ohlwini.",
   "dp_x_unknown_version": "Ayikho inguqulo enjalo. Khetha eyodwa ohlwini.",
   "dp_x_version_ended": "Le nguqulo iphelile. Dlulela kwinguqulo yamanje.",
+  "dp_x_wrong_method": "Kuleli kheli, i-GET iyafunda, i-POST iyakha, i-PATCH ishintsha irekhodi.",
   "dp_x_wrong_network": "Ukhiye awuvunyelwe kule nethiwekhi. Engeza ikheli kukhiye.",
   "dr_add_note": "Engeza inothi",
   "dr_calendar": "Ikhalenda",

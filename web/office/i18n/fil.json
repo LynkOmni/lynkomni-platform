@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "c52549f60a4a4059e0dd666c7b74039513ace63b10454864df0a3014ff9edc69",
+ "source_sha256": "019794f0ded8ba933ef659e4245a05df18997f21065e63834121cd2e8d20ed3a",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -3076,6 +3076,7 @@
   "dp_x_unknown_scope": "Walang ganyang pahintulot ang API na ito. Pumili ng isa sa listahan.",
   "dp_x_unknown_version": "Walang ganyang bersyon. Pumili ng isa sa listahan.",
   "dp_x_version_ended": "Natapos na ang bersyong ito. Lumipat sa kasalukuyan.",
+  "dp_x_wrong_method": "Sa address na ito, nagbabasa ang GET, gumagawa ang POST at nagbabago ng record ang PATCH.",
   "dp_x_wrong_network": "Hindi pinapayagan ang key mula sa network na ito. Idagdag ang address sa key.",
   "dr_add_note": "Idagdag ang tala",
   "dr_calendar": "Kalendaryo",

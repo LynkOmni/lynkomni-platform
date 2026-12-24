@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "c52549f60a4a4059e0dd666c7b74039513ace63b10454864df0a3014ff9edc69",
+ "source_sha256": "019794f0ded8ba933ef659e4245a05df18997f21065e63834121cd2e8d20ed3a",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -3076,6 +3076,7 @@
   "dp_x_unknown_scope": "API này không có quyền đó. Hãy chọn một quyền trong danh sách.",
   "dp_x_unknown_version": "Không có phiên bản đó. Hãy chọn một bản trong danh sách.",
   "dp_x_version_ended": "Phiên bản này đã kết thúc. Hãy chuyển sang bản hiện tại.",
+  "dp_x_wrong_method": "Tại địa chỉ này, GET đọc, POST tạo và PATCH sửa một bản ghi.",
   "dp_x_wrong_network": "Khóa không được phép từ mạng này. Hãy thêm địa chỉ vào khóa.",
   "dr_add_note": "Thêm ghi chú",
   "dr_calendar": "Lịch",

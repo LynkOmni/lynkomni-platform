@@ -14,6 +14,15 @@ def kind_of(scope):
     return None if "." not in name or base in P["not_records"] else f"{api}.{base}"
 
 
+def asked(scope, method, path):
+    """What a request to a practice place wants: read a list or one record, make one, or change one. The record's number is what follows the kind
+    of record in the address, so a wrong number is said to be wrong and never becomes a list or a new record."""
+    parts = [x for x in (path or "").split("?")[0].split("/") if x]; api, rec = scope.split(":")[0], scope.split(":")[1].rsplit(".", 1)[0]
+    if parts[:1] == ["v1"]: parts = parts[1:]
+    if parts[:2] == [api, rec]: parts = parts[1:]                                # /v1/stock/stock/(record) and /v1/stock/(record) both name one record
+    id_ = parts[1] if len(parts) > 1 and parts[0] == rec else None
+    if not D.is_write(scope): return ("one" if id_ else "list", id_) if method == "GET" else (None, None)
+    return ("make", None) if method == "POST" and not id_ else ("change", id_) if method == "PATCH" and id_ else (None, None)
 def new(name, t): return {"name": name, "ahead": 0, "n": 0, "records": []}
 def time_of(place, t): return t + place["ahead"]
 def find(place, id_): return next((r for r in place["records"] if r["id"] == id_), None)

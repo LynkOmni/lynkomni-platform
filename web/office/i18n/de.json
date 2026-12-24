@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "c52549f60a4a4059e0dd666c7b74039513ace63b10454864df0a3014ff9edc69",
+ "source_sha256": "019794f0ded8ba933ef659e4245a05df18997f21065e63834121cd2e8d20ed3a",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -3076,6 +3076,7 @@
   "dp_x_unknown_scope": "Diese API hat keine solche Berechtigung. Wählen Sie eine aus der Liste.",
   "dp_x_unknown_version": "Diese Version gibt es nicht. Wählen Sie eine aus der Liste.",
   "dp_x_version_ended": "Diese Version ist beendet. Wechseln Sie zur aktuellen Version.",
+  "dp_x_wrong_method": "Unter dieser Adresse liest GET, erstellt POST und ändert PATCH einen Eintrag.",
   "dp_x_wrong_network": "Der Schlüssel ist aus diesem Netz nicht erlaubt. Fügen Sie die Adresse dem Schlüssel hinzu.",
   "dr_add_note": "Notiz hinzufügen",
   "dr_calendar": "Kalender",

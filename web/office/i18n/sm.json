@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "c52549f60a4a4059e0dd666c7b74039513ace63b10454864df0a3014ff9edc69",
+ "source_sha256": "019794f0ded8ba933ef659e4245a05df18997f21065e63834121cd2e8d20ed3a",
  "texts": {
   "acl_accounts_added": "Ua faaopoopo teugatupe e {n}.",
   "acl_accounts_how": "Faaopoopo teugatupe e tele e te manaʻomia: tusi taitasi i se laina, faaopoopo laina, pe faapipii mai se laupepa fuainumera.",
@@ -3076,6 +3076,7 @@
   "dp_x_unknown_scope": "E leai se faʻatagaga faapena a lenei API. Filifili se tasi mai le lisi.",
   "dp_x_unknown_version": "E leai se lomiga faapena. Filifili se tasi mai le lisi.",
   "dp_x_version_ended": "Ua uma lenei lomiga. Alu i le lomiga o iai nei.",
+  "dp_x_wrong_method": "I lenei tuatusi, e faitau le GET, e fai le POST, ma e sui e le PATCH se faamaumauga.",
   "dp_x_wrong_network": "E lē faʻatagaina le ki mai lenei fesoʻotaʻiga. Faʻaopoopo le tuatusi i le ki.",
   "dr_add_note": "Faaopoopo le faamatalaga",
   "dr_calendar": "Kalena",

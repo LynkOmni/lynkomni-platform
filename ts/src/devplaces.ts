@@ -2,7 +2,7 @@
  *  its clock and what an app would be told. Shared cases: contract/vectors/developers.v1.json practice (python3 tools/developers_vectors.py).
  *  Whole numbers only; nothing here is ever copied to a real business and nothing that looks like a real card number is kept. */
 import { DEVELOPERS } from "./developers.generated.js";
-import { devApi, devClean } from "./devrules.js";
+import { devApi, devClean, devWrites } from "./devrules.js";
 
 export type DevFields = Record<string, unknown>;
 export interface DevRecord { id: string; kind: string; fields: DevFields; at: number; history: { at: number; by: string; did: "made" | "changed"; fields: string[] }[] }
@@ -16,6 +16,14 @@ export function devKind(scope: string): string | null { const i = scope.indexOf(
 export function devKnownKind(kind: string): boolean { const api = kind.slice(0, kind.indexOf(".")); return !!devApi(api)?.scopes.some((s) => devKind(`${api}:${s}`) === kind); }
 export const devPlaceNew = (name: string): DevPlace => ({ name, ahead: 0, n: 0, records: [] });
 export const devFind = (p: DevPlace, id: string): DevRecord | undefined => p.records.find((r) => r.id === id);
+/** What a request wants: a list, one record, a new one or a change. The record's number is what follows the kind of record in the address. */
+export function devAsked(scope: string, method: string, path: string): { want: "list" | "one" | "make" | "change" | null; id: string | null } {
+  let parts = path.split("?")[0]!.split("/").filter(Boolean); const [api = "", full = ""] = scope.split(":"), rec = full.slice(0, full.lastIndexOf("."));
+  if (parts[0] === "v1") parts = parts.slice(1); if (parts[0] === api && parts[1] === rec) parts = parts.slice(1); // /v1/stock/stock/(record) and /v1/stock/(record) both name one record
+  const id = parts[0] === rec ? parts[1] ?? null : null;
+  if (!devWrites(scope)) return method === "GET" ? { want: id ? "one" : "list", id } : { want: null, id: null };
+  return method === "POST" && !id ? { want: "make", id: null } : method === "PATCH" && id ? { want: "change", id } : { want: null, id: null };
+}
 /** 13 to 19 digits, starting as cards do, that pass the check digit every real card number passes. */
 export function devLooksLikeCard(text: string): boolean {
   let run = "";

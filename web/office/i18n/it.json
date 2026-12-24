@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "c52549f60a4a4059e0dd666c7b74039513ace63b10454864df0a3014ff9edc69",
+ "source_sha256": "019794f0ded8ba933ef659e4245a05df18997f21065e63834121cd2e8d20ed3a",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiungi tutti i conti che ti servono: scrivine uno per riga, aggiungi righe o incollali da un foglio di calcolo.",
@@ -3076,6 +3076,7 @@
   "dp_x_unknown_scope": "Questa API non ha tale permesso. Scegline uno dall'elenco.",
   "dp_x_unknown_version": "Questa versione non esiste. Scegline una dall'elenco.",
   "dp_x_version_ended": "Questa versione è terminata. Passa a quella attuale.",
+  "dp_x_wrong_method": "A questo indirizzo GET legge, POST crea e PATCH modifica una scheda.",
   "dp_x_wrong_network": "La chiave non è permessa da questa rete. Aggiungi l'indirizzo alla chiave.",
   "dr_add_note": "Aggiungi la nota",
   "dr_calendar": "Calendario",

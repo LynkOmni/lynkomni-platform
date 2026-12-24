@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "c52549f60a4a4059e0dd666c7b74039513ace63b10454864df0a3014ff9edc69",
+ "source_sha256": "019794f0ded8ba933ef659e4245a05df18997f21065e63834121cd2e8d20ed3a",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -3076,6 +3076,7 @@
   "dp_x_unknown_scope": "Bu API'nin böyle bir izni yok. Listeden birini seçin.",
   "dp_x_unknown_version": "Böyle bir sürüm yok. Listeden birini seçin.",
   "dp_x_version_ended": "Bu sürüm sona erdi. Geçerli sürüme geçin.",
+  "dp_x_wrong_method": "Bu adreste GET okur, POST oluşturur, PATCH ise bir kaydı değiştirir.",
   "dp_x_wrong_network": "Anahtara bu ağdan izin yok. Adresi anahtara ekleyin.",
   "dr_add_note": "Notu ekle",
   "dr_calendar": "Takvim",

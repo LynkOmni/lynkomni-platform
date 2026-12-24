@@ -1,7 +1,7 @@
 const made = <X>(r: { ok: true } & X | { ok: false; why: string }): X => { assert.ok(r.ok); return r as { ok: true } & X; };
 import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs";
 import { devClean, devCost, devCrossed, devEndpointProblem, devNextTry, devScopes, devSign, devVerify, devWrites } from "../src/devrules.js";
-import { devChange, devFill, devForward, devKind, devLooksLikeCard, devMake, devPage, devPlaceNew, devRelated, devReset } from "../src/devplaces.js";
+import { devChange, devFill, devForward, devKind, devAsked, devLooksLikeCard, devMake, devPage, devPlaceNew, devRelated, devReset } from "../src/devplaces.js";
 import type { DevFields } from "../src/devplaces.js";
 import { LiveDev, devInside, devNetwork } from "../src/devlive.js"; import type { DevApp, DevSpot } from "../src/devlive.js";
 const V = JSON.parse(readFileSync(`${new URL("../../..", import.meta.url).pathname}/contract/vectors/developers.v1.json`, "utf8"));
@@ -52,6 +52,7 @@ test("networks", () => { assert.deepEqual([devInside("203.0.113.0/24", "203.0.11
 test("a practice place tells the same story as the reference", () => {
   const P = V.practice, pl = devPlaceNew("Shop A");
   for (const [k, v] of Object.entries(P.kinds)) assert.equal(devKind(k), v, k);
+  for (const [[s, m, p], [want, id]] of P.asked) assert.deepEqual(devAsked(s, m, p), { want, id }, `${m} ${p}`);
   for (const [k, v] of Object.entries(P.cards)) assert.equal(devLooksLikeCard(k), v, k);
   for (const x of P.story) {
     const a = x.args; let r: unknown;

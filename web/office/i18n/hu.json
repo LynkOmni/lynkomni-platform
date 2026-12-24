@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "c52549f60a4a4059e0dd666c7b74039513ace63b10454864df0a3014ff9edc69",
+ "source_sha256": "019794f0ded8ba933ef659e4245a05df18997f21065e63834121cd2e8d20ed3a",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -3076,6 +3076,7 @@
   "dp_x_unknown_scope": "Ennek az API-nak nincs ilyen engedélye. Válasszon egyet a listából.",
   "dp_x_unknown_version": "Nincs ilyen verzió. Válasszon egyet a listából.",
   "dp_x_version_ended": "Ez a verzió véget ért. Váltson a jelenlegire.",
+  "dp_x_wrong_method": "Ezen a címen a GET olvas, a POST létrehoz, a PATCH pedig módosít egy rekordot.",
   "dp_x_wrong_network": "A kulcs erről a hálózatról nem engedélyezett. Adja hozzá a címet a kulcshoz.",
   "dr_add_note": "Jegyzet hozzáadása",
   "dr_calendar": "Naptár",

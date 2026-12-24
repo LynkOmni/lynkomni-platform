@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "c52549f60a4a4059e0dd666c7b74039513ace63b10454864df0a3014ff9edc69",
+ "source_sha256": "019794f0ded8ba933ef659e4245a05df18997f21065e63834121cd2e8d20ed3a",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -3076,6 +3076,7 @@
   "dp_x_unknown_scope": "Cette API n'a pas cette autorisation. Choisissez-en une de la liste.",
   "dp_x_unknown_version": "Cette version n'existe pas. Choisissez-en une de la liste.",
   "dp_x_version_ended": "Cette version a pris fin. Passez à la version actuelle.",
+  "dp_x_wrong_method": "À cette adresse, GET lit, POST crée et PATCH modifie une fiche.",
   "dp_x_wrong_network": "La clé n'est pas permise depuis ce réseau. Ajoutez l'adresse à la clé.",
   "dr_add_note": "Ajouter la note",
   "dr_calendar": "Agenda",

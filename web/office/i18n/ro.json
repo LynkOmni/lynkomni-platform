@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "c52549f60a4a4059e0dd666c7b74039513ace63b10454864df0a3014ff9edc69",
+ "source_sha256": "019794f0ded8ba933ef659e4245a05df18997f21065e63834121cd2e8d20ed3a",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -3076,6 +3076,7 @@
   "dp_x_unknown_scope": "Acest API nu are o astfel de permisiune. Alege una din listă.",
   "dp_x_unknown_version": "Această versiune nu există. Alege una din listă.",
   "dp_x_version_ended": "Această versiune s-a încheiat. Treci la versiunea actuală.",
+  "dp_x_wrong_method": "La această adresă, GET citește, POST creează și PATCH modifică o înregistrare.",
   "dp_x_wrong_network": "Cheia nu este permisă din această rețea. Adăugați adresa la cheie.",
   "dr_add_note": "Adaugă nota",
   "dr_calendar": "Calendar",

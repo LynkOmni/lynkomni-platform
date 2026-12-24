@@ -1420,8 +1420,8 @@
     {
      "id": "command_line",
      "leader": "A command line tool that sends notices to the developer's own computer",
-     "lynkomni": "Not yet: the same tool, also working offline on practice data",
-     "built": false,
+     "lynkomni": "The tool lynkdev (cli/lynkdev.mjs): practice shops, keys, requests, signed notices to the developer's own computer and a local practice API, all of it also offline",
+     "built": true,
      "build_in": "11"
     },
     {

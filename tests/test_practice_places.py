@@ -51,6 +51,8 @@ class Places(unittest.TestCase):
         self.assertEqual(self.call(self.kb, INVW, "PATCH", "/v1/invoices/sample-1", {"total_minor": 1})["body"]["error"]["code"], "never_changes")
         self.assertEqual(self.call(self.kb, CATW, "POST", body={"card": "4111 1111 1111 1111"})["body"]["error"]["code"], "practice_only")
         self.assertEqual(self.call(self.kb, INV, path="/v1/invoices/sample-9")["body"]["error"]["code"], "not_found")
+        self.assertEqual(self.call(self.kb, INV, path="/v1/invoices/none")["body"]["error"]["code"], "not_found", "a wrong number never becomes the whole list")
+        for m, path in (("DELETE", "/v1/invoices/sample-1"), ("PATCH", "/v1/invoices"), ("POST", "/v1/invoices/sample-1")): self.assertEqual(self.call(self.kb, INVW, m, path, {"total_minor": 1}, rep="w" + m)["status"], 405, m)
         self.assertEqual(self.call(self.kb, CAT, path="/v1/catalog/sample-1")["status"], 404)                                        # an invoice is not found among products
 
     def test_related_records_both_ways(self):

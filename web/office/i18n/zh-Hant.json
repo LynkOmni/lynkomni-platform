@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "c52549f60a4a4059e0dd666c7b74039513ace63b10454864df0a3014ff9edc69",
+ "source_sha256": "019794f0ded8ba933ef659e4245a05df18997f21065e63834121cd2e8d20ed3a",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -3076,6 +3076,7 @@
   "dp_x_unknown_scope": "此 API 沒有這項許可權。請從列表中選擇一項。",
   "dp_x_unknown_version": "沒有這個版本。請從列表中選擇一個。",
   "dp_x_version_ended": "此版本已結束。請改用當前版本。",
+  "dp_x_wrong_method": "在此地址，GET 用於讀取，POST 用於新建，PATCH 用於修改記錄。",
   "dp_x_wrong_network": "不允許從此網路使用該金鑰。請把地址新增到金鑰。",
   "dr_add_note": "新增備註",
   "dr_calendar": "行事曆",

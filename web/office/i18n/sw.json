@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "c52549f60a4a4059e0dd666c7b74039513ace63b10454864df0a3014ff9edc69",
+ "source_sha256": "019794f0ded8ba933ef659e4245a05df18997f21065e63834121cd2e8d20ed3a",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -3076,6 +3076,7 @@
   "dp_x_unknown_scope": "API hii haina ruhusa kama hiyo. Chagua moja kwenye orodha.",
   "dp_x_unknown_version": "Hakuna toleo kama hilo. Chagua moja kwenye orodha.",
   "dp_x_version_ended": "Toleo hili limeisha. Hamia toleo la sasa.",
+  "dp_x_wrong_method": "Kwenye anwani hii, GET husoma, POST hutengeneza na PATCH hubadilisha rekodi.",
   "dp_x_wrong_network": "Ufunguo hauruhusiwi kutoka mtandao huu. Ongeza anwani kwenye ufunguo.",
   "dr_add_note": "Ongeza maelezo",
   "dr_calendar": "Kalenda",

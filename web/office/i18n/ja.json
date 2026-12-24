@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "c52549f60a4a4059e0dd666c7b74039513ace63b10454864df0a3014ff9edc69",
+ "source_sha256": "019794f0ded8ba933ef659e4245a05df18997f21065e63834121cd2e8d20ed3a",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -3076,6 +3076,7 @@
   "dp_x_unknown_scope": "この API にその権限はありません。一覧から選んでください。",
   "dp_x_unknown_version": "そのバージョンはありません。一覧から選んでください。",
   "dp_x_version_ended": "このバージョンは終了しました。現在のバージョンに移ってください。",
+  "dp_x_wrong_method": "このアドレスでは、GET で読み取り、POST で作成、PATCH で記録を変更します。",
   "dp_x_wrong_network": "このネットワークからはキーを使えません。アドレスをキーに追加してください。",
   "dr_add_note": "メモを追加",
   "dr_calendar": "カレンダー",

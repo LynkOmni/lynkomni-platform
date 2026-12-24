@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "c52549f60a4a4059e0dd666c7b74039513ace63b10454864df0a3014ff9edc69",
+ "source_sha256": "019794f0ded8ba933ef659e4245a05df18997f21065e63834121cd2e8d20ed3a",
  "texts": {
   "acl_accounts_added": "Dodano konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta trebate: upišite svaki u red, dodajte redove ili ih zalijepite iz tabele.",
@@ -3076,6 +3076,7 @@
   "dp_x_unknown_scope": "Ovaj API nema takvu dozvolu. Odaberite jednu sa spiska.",
   "dp_x_unknown_version": "Takva verzija ne postoji. Odaberite jednu sa spiska.",
   "dp_x_version_ended": "Ova verzija je završila. Pređite na trenutnu.",
+  "dp_x_wrong_method": "Na ovoj adresi GET čita, POST pravi, a PATCH mijenja zapis.",
   "dp_x_wrong_network": "Ključ nije dozvoljen s ove mreže. Dodajte adresu ključu.",
   "dr_add_note": "Dodaj bilješku",
   "dr_calendar": "Kalendar",
