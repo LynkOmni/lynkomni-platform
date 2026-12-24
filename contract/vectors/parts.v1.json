@@ -16735,6 +16735,32 @@
   },
   {
    "host": "app.lynkomni.com",
+   "path": "/gate/booth",
+   "trail": [
+    "/",
+    "/gate",
+    "/gate/booth"
+   ],
+   "up": "/gate",
+   "siblings": [
+    "/gate/guard"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/gate/guard",
+   "trail": [
+    "/",
+    "/gate",
+    "/gate/guard"
+   ],
+   "up": "/gate",
+   "siblings": [
+    "/gate/booth"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
    "path": "/external/business/orders",
    "trail": [
     "/external",

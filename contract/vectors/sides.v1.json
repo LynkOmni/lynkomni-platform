@@ -1231,6 +1231,14 @@
    "side": "internal"
   },
   {
+   "address": "/gate/booth",
+   "side": "internal"
+  },
+  {
+   "address": "/gate/guard",
+   "side": "internal"
+  },
+  {
    "address": "/external/business/orders",
    "side": "external"
   },
@@ -2542,6 +2550,14 @@
   },
   {
    "path": "/guard/rounds",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/gate/booth",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/gate/guard",
    "kind": "workspace_only"
   },
   {
