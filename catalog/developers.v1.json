@@ -134,6 +134,127 @@
   80,
   100
  ],
+ "practice": {
+  "note": "A practice place is a small made-up business of an app's own: its records, its clock and its notices. It is never joined to a real one, and nothing in it is ever copied to live. The limits are placeholders until tested at scale.",
+  "per_app": 5,
+  "records": 1000,
+  "fields": 40,
+  "longest_text": 500,
+  "page": 50,
+  "longest_step_days": 366,
+  "unused_days": 90,
+  "kinds": {
+   "pos.sales": {
+    "new": "SaleRecorded",
+    "fixed": true
+   },
+   "pos.catalog": {
+    "new": "ProductCreated",
+    "change": "ProductUpdated"
+   },
+   "stock.stock": {
+    "new": "StockReceived",
+    "fixed": true
+   },
+   "invoicing.invoices": {
+    "new": "InvoiceIssued",
+    "fixed": true
+   },
+   "invoicing.credit_notes": {
+    "new": "CreditNoteIssued",
+    "fixed": true
+   },
+   "payments.payments": {
+    "new": "PaymentStatusChanged",
+    "change": "PaymentStatusChanged"
+   },
+   "crm.contacts": {
+    "new": "CustomerRecordCreated"
+   },
+   "queue.tickets": {
+    "new": "TicketIssued"
+   },
+   "trace.shipments": {
+    "new": "ShipmentCreated"
+   },
+   "projects.tasks": {
+    "new": "TaskCreated",
+    "change": "TaskStateChanged"
+   },
+   "chat.messages": {
+    "new": "MessagePosted",
+    "fixed": true
+   }
+  },
+  "not_records": [
+   "tracking",
+   "reports",
+   "exports",
+   "usage",
+   "webhooks"
+  ],
+  "samples": {
+   "empty": [],
+   "shop": [
+    [
+     "pos.catalog",
+     {
+      "name": "Sample coffee 250 g",
+      "price_minor": 4500,
+      "currency": "RWF"
+     }
+    ],
+    [
+     "pos.catalog",
+     {
+      "name": "Sample tea 100 g",
+      "price_minor": 2000,
+      "currency": "RWF"
+     }
+    ],
+    [
+     "stock.stock",
+     {
+      "product": "sample-1",
+      "quantity_thousandths": 40000
+     }
+    ],
+    [
+     "crm.contacts",
+     {
+      "name": "Sample customer"
+     }
+    ],
+    [
+     "pos.sales",
+     {
+      "product": "sample-1",
+      "quantity_thousandths": 2000,
+      "total_minor": 9000,
+      "currency": "RWF"
+     }
+    ],
+    [
+     "pos.sales",
+     {
+      "product": "sample-2",
+      "quantity_thousandths": 3000,
+      "total_minor": 6000,
+      "currency": "RWF"
+     }
+    ],
+    [
+     "invoicing.invoices",
+     {
+      "customer": "sample-4",
+      "sale": "sample-5",
+      "total_minor": 9000,
+      "currency": "RWF"
+     }
+    ]
+   ]
+  }
+ },
  "errors": {
   "no_key": [
    401,
@@ -244,6 +365,31 @@
    500,
    "Something went wrong on our side.",
    "Try again with the same Idempotency-Key. Nothing is done twice."
+  ],
+  "not_found": [
+   404,
+   "There is no such record here.",
+   "Check the record's number, and that it is in this practice place."
+  ],
+  "practice_only": [
+   422,
+   "This looks like a real card number.",
+   "A practice place takes made-up data only. Use a number that is not a card's."
+  ],
+  "too_big": [
+   422,
+   "This is more than a practice place holds.",
+   "Send fewer or shorter fields, or empty the place first."
+  ],
+  "never_changes": [
+   409,
+   "This kind of record never changes once it is made.",
+   "Make a new record that corrects it, such as a credit note or a return."
+  ],
+  "place_gone": [
+   404,
+   "The practice place of this key is no longer there.",
+   "Make a key for another practice place."
   ]
  },
  "events": [

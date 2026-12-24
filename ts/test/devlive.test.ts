@@ -1,6 +1,9 @@
+const made = <X>(r: { ok: true } & X | { ok: false; why: string }): X => { assert.ok(r.ok); return r as { ok: true } & X; };
 import { test } from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs";
 import { devClean, devCost, devCrossed, devEndpointProblem, devNextTry, devScopes, devSign, devVerify, devWrites } from "../src/devrules.js";
-import { LiveDev, devInside, devNetwork } from "../src/devlive.js";
+import { devChange, devFill, devForward, devKind, devLooksLikeCard, devMake, devPage, devPlaceNew, devRelated, devReset } from "../src/devplaces.js";
+import type { DevFields } from "../src/devplaces.js";
+import { LiveDev, devInside, devNetwork } from "../src/devlive.js"; import type { DevApp, DevSpot } from "../src/devlive.js";
 const V = JSON.parse(readFileSync(`${new URL("../../..", import.meta.url).pathname}/contract/vectors/developers.v1.json`, "utf8"));
 const T = 1_800_000_000, SALES = "pos:sales.read", INVW = "invoicing:invoices.write", URL1 = "https://hooks.example.com/lynk";
 test("the page's rules agree with the reference (contract/vectors/developers.v1.json)", () => {
@@ -45,3 +48,32 @@ test("notices: thin, signed, tried for three days, kept while an endpoint is sto
   d.deliver(); assert.ok(h.hook.sends.every((x) => x.state === "confirmed")); d.happened("shop", "SaleRecorded", "s4", "e4"); d.allow("shop", a.id, SALES, false); assert.equal(h.hook.sends[3]!.state, "failed");
 });
 test("networks", () => { assert.deepEqual([devInside("203.0.113.0/24", "203.0.113.255"), devInside("203.0.113.0/24", "203.0.114.0"), devInside("8.8.8.8", "8.8.8.8"), devNetwork("300.1.1.1"), devNetwork("1.1.1.1/33"), devNetwork("x")], [true, false, true, null, null, null]); });
+
+test("a practice place tells the same story as the reference", () => {
+  const P = V.practice, pl = devPlaceNew("Shop A");
+  for (const [k, v] of Object.entries(P.kinds)) assert.equal(devKind(k), v, k);
+  for (const [k, v] of Object.entries(P.cards)) assert.equal(devLooksLikeCard(k), v, k);
+  for (const x of P.story) {
+    const a = x.args; let r: unknown;
+    if (x.do === "reset") r = devReset(pl, a[0], a[1], a[2]) ? null : "sample";
+    else if (x.do === "make") { const w = devMake(pl, a[0], a[1] as DevFields, a[2], a[3]); r = w.ok ? [null, w.record.id] : [w.why, null]; }
+    else if (x.do === "change") { const w = devChange(pl, a[0], a[1], a[2] as DevFields, a[3], a[4]); r = w.ok ? [null, w.names] : [w.why, []]; }
+    else if (x.do === "page") { const w = devPage(pl, a[0], a[1]); r = w ? [null, w] : ["not_found", null]; }
+    else if (x.do === "forward") r = devForward(pl, a[0]) ? null : "time";
+    else if (x.do === "fill") { const w = devFill(pl, a[0], a[1], a[2]); r = [w.bad, w.added]; }
+    else r = devRelated(pl, a[0]);
+    assert.deepEqual(r, x.expect, `${x.do} ${JSON.stringify(a).slice(0, 80)}`);
+  }
+  assert.deepEqual(pl, P.place);
+});
+test("a key of a practice place works only there; the record page shows what happened", () => {
+  let now = T; const X = new LiveDev(() => now), a = made<{ app: DevApp }>(X.create("ana", "Till", ["pos:catalog.read", "pos:catalog.write"])).app;
+  const p = made<{ place: DevSpot }>(X.newPlace(a.id, "ana", "Shop A", "empty")), q = made<{ place: DevSpot }>(X.newPlace(a.id, "ana", "Shop B", "shop"));
+  const k = made<{ key: string }>(X.newKey(a.id, "ana", "test", false, { place: p.place.id })); const h = X.addHook(a.id, "ana", "test", URL1, ["ProductCreated", "ProductUpdated"]); assert.ok(h.ok);
+  const one = X.call(k.key, "pos:catalog.write", "", "POST", { name: "Rice", price_minor: 1200 }, "r1"); assert.equal((one.body as { id: string }).id, "sample-1");
+  X.call(k.key, "pos:catalog.write", "", "PATCH", { price_minor: 1300 }, "", undefined, "/v1/catalog/sample-1"); X.server = 503; assert.deepEqual(X.deliver(), { confirmed: 0, failed: 1 });
+  X.server = 200; assert.ok(X.forwardPlace(a.id, "ana", p.place.id, 60).ok); assert.deepEqual(X.deliver(), { confirmed: 2, failed: 0 });
+  const w = X.about(a, p.place.id, "sample-1")!; assert.deepEqual([w.record.history.map((x) => x.fields), w.requests.length, w.notices.map((n) => n.state)], [[["name", "price_minor"], ["price_minor"]], 2, ["confirmed", "confirmed"]]);
+  assert.equal(((X.call(k.key, "pos:catalog.read", "").body as { records: unknown[] }).records).length, 1); assert.equal(q.place.doc.records.length, 7);
+  assert.ok(X.deletePlace(a.id, "ana", p.place.id).ok); assert.equal(X.call(k.key, "pos:catalog.read", "").status, 401); now++;
+});

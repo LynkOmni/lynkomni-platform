@@ -1413,9 +1413,9 @@
     {
      "id": "records_inspector",
      "leader": "Any record with its related records, requests and events",
-     "lynkomni": "Not yet: the same for every LynkOmni record, with who changed it",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "A practice record with its fields, each change with who and when, the records it names and those that name it, and every request and notice about it. For a real record: what happened, what it belongs with and this app's own requests and notices, only as far as the business allows",
+     "built": true,
+     "where": "services/developers.py record(), services/practice_places.py record(), ts/src/devview.ts, tests/test_practice_places.py"
     },
     {
      "id": "command_line",
@@ -1448,9 +1448,9 @@
     {
      "id": "sandboxes",
      "leader": "Several separate practice places for a team",
-     "lynkomni": "Not yet: separate practice places that can be filled, moved in time and reset",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "Up to five separate practice places for an app, each with its own records, clock and keys: filled with a sample, from a file with every problem named, or as a copy of another; moved forward in time with its waiting notices; started again or deleted alone. A real card number is refused",
+     "built": true,
+     "where": "core/practice.py, services/practice_places.py, ts/src/devplaces.ts, tests/test_practice_places.py"
     }
    ],
    "tasks_target": 20,

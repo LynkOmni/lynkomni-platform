@@ -7,27 +7,30 @@
 import { DEVELOPERS } from "./developers.generated.js";
 import { DEV_EVENTS, devApi, devMay, devWrites } from "./devrules.js";
 import { LiveDev } from "./devlive.js";
-import type { DevAnswer, DevApp, DevDone, DevEnv, DevHook, DevRole, DevSend } from "./devlive.js";
+import { devKind, devKindRule } from "./devplaces.js";
+import type { DevAnswer, DevApp, DevDone, DevEnv, DevHook, DevRole, DevSend, DevSpot } from "./devlive.js";
 import { noticeHtml } from "./errorbox.js";
 import { hintFor } from "./hints.js";
 
 type Td = (k: string, v?: Record<string, string | number>) => string;
 export interface DpCtx { t: Td; icon: (id: string) => string; today: string; money: (cents: number, currency: string) => string }
-export const DEV_PAGES = ["dev_apps", "dev_keys", "dev_requests", "dev_try", "dev_notices", "dev_usage", "dev_connected"] as const;
+export const DEV_PAGES = ["dev_apps", "dev_keys", "dev_requests", "dev_try", "dev_places", "dev_record", "dev_notices", "dev_usage", "dev_connected"] as const;
 const dpEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const DP_ME = "ana.codes", DP_SHOPS: readonly { id: string; name: string }[] = [{ id: "corner-shop", name: "Corner Shop" }, { id: "blue-hill-cafe", name: "Blue Hill Café" }];   // sample names, never translated
+/** What a new record of each kind says when it is made here: made-up, and never a person. */
+const DP_MADE: Record<string, Record<string, unknown>> = { "pos.sales": { total_minor: 2500, currency: "RWF" }, "pos.catalog": { name: "Sample rice 1 kg", price_minor: 1800, currency: "RWF" }, "stock.stock": { product: "sample-1", quantity_thousandths: 5000 }, "invoicing.invoices": { total_minor: 2500, currency: "RWF" }, "invoicing.credit_notes": { total_minor: 500, currency: "RWF" }, "payments.payments": { total_minor: 2500, currency: "RWF", state: "confirmed" }, "crm.contacts": { name: "Sample customer" } };
 const DP_FETCH = ["fe", "tch"].join("");   // the sample code shown to a developer; the page itself never loads anything
 const DP_CODE = ["curl", "JavaScript", "Python", "PHP"] as const;
 
 export class DpView {
   note: { ok: boolean; text: string } | null = null; f: Record<string, string> = {}; ticks = new Set<string>(); open = "";
-  shown: { what: "key" | "secret"; value: string } | null = null; bad = false; answer: DevAnswer | null = null; prove: string | null = null; sampleOn = false;
+  shown: { what: "key" | "secret"; value: string } | null = null; bad = false; answer: DevAnswer | null = null; prove: string | null = null; sure = ""; looking = false; sampleOn = false;
   private E: LiveDev | null = null; private skip = 0; private last = ""; private records = 0;
   constructor(private c: DpCtx) {}
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   get X(): LiveDev { return (this.E ??= new LiveDev(() => Math.floor(Date.parse(`${this.c.today}T09:00:00Z`) / 1000) + this.skip)); }
   get app(): DevApp | undefined { return this.X.app(this.open) ?? this.X.apps[0]; }
-  reset(): void { this.note = null; this.shown = null; this.prove = null; }
+  reset(): void { this.note = null; this.shown = null; this.prove = null; this.sure = ""; this.looking = false; }
   private btn(act: string, word: string, cls = "secondary"): string { return `<button type="button" class="${cls}" data-act="of:dp:${dpEsc(act)}">${dpEsc(this.t(word))}</button>`; }
   private when(at: number | null): string { return at === null ? this.t("dp_never") : new Date(at * 1000).toISOString().slice(0, 16).replace("T", " "); }
   private num(n: number): string { const lang = typeof document !== "undefined" ? document.documentElement.lang || "en" : "en"; try { return new Intl.NumberFormat(lang).format(n); } catch { return String(n); } }
@@ -76,7 +79,7 @@ export class DpView {
       <p class="note">${dpEsc(this.t("dp_chosen", { n: chosen.length }))}</p><div class="acl-acts">${this.btn(act, word, cls)}</div>`;
   }
   private keysPage(a: DevApp): string {
-    const rows = a.keys.map((k) => { const ok = this.X.works(k); return [`${dpEsc(this.t(`dp_env_${k.env}`))} <code dir="ltr" data-names="off">…${dpEsc(k.hint)}</code>`, dpEsc(this.t(ok ? "dp_works" : k.stopped ? "ag_state_stopped" : "dp_ended")), dpEsc(this.day(k.ends)), dpEsc(this.when(k.used)), ok ? `<div class="acl-acts">${this.btn(`roll:${k.id}`, "dp_roll")}${this.btn(`stop:${k.id}`, "ag_stop")}</div>` : ""]; });
+    const rows = a.keys.map((k) => { const ok = this.X.works(k); return [`${dpEsc(this.t(`dp_env_${k.env}`))} <code dir="ltr" data-names="off">…${dpEsc(k.hint)}</code>${k.place ? ` <span class="of-why" data-names="off">${dpEsc(this.X.spot(a, k.place)?.doc.name ?? "")}</span>` : ""}`, dpEsc(this.t(ok ? "dp_works" : k.stopped ? "ag_state_stopped" : "dp_ended")), dpEsc(this.day(k.ends)), dpEsc(this.when(k.used)), ok ? `<div class="acl-acts">${this.btn(`roll:${k.id}`, "dp_roll")}${this.btn(`stop:${k.id}`, "ag_stop")}</div>` : ""]; });
     const prove = this.prove ? `<section class="of-form" role="group"><h2>${dpEsc(this.t("dp_prove"))}</h2><p>${dpEsc(this.t("dp_prove_how"))}</p><div class="acl-acts">${this.btn("proved", "dp_proved", "primary")}${this.btn("unprove", "dp_cancel")}</div></section>` : "";
     return `${this.top("dev_keys")}${prove}${this.box("of_page_dev_keys", rows.length ? this.table(["dp_key", "of_col_state", "dp_ends", "dp_used", "of_col_action"], rows) : `<p class="note">${dpEsc(this.t("dp_no_keys"))}</p>`, "dp_roll_rule")}
       ${this.box("dp_make_key", `<div class="acl-form">${this.field("dpNet", "net", "dp_networks", "203.0.113.0/24", ' dir="ltr"')}</div><p class="note">${dpEsc(this.t("dp_networks_rule"))}</p><div class="acl-acts">${this.btn("key:test", "dp_new_test", "primary")}${this.btn("key:live", "dp_new_live")}</div>`)}`;
@@ -85,7 +88,7 @@ export class DpView {
     const h = this.X.health(a.id), l = this.X.requests(a.id, this.bad).slice(0, 50);
     const why = h.why.length ? `<ul class="rows dp-list" data-order="fixed" data-why="most_used">${h.why.map((w) => `<li><strong>${dpEsc(w.times)} × <code dir="ltr" data-names="off">${dpEsc(w.code)}</code></strong><span>${dpEsc(this.why(w.code))}</span></li>`).join("")}</ul>` : "";
     return `${this.top("dev_requests")}${this.box("dp_today", `<p>${dpEsc(this.t("dp_day", { n: h.calls, bad: h.bad }))}</p>${why}`)}
-      ${this.box("of_page_dev_requests", `<div class="acl-acts">${this.btn("bad", this.bad ? "dp_all" : "dp_only_bad")}</div>${l.length ? this.table(["dr_f_time", "dp_request", "of_entity_business", "dp_answer"], l.map((r) => [dpEsc(this.when(r.at)), `<code dir="ltr" data-names="off">${dpEsc(`${r.method} ${r.scope}`)}</code>`, dpEsc(DP_SHOPS.find((s) => s.id === r.business)?.name ?? r.business), `<strong>${dpEsc(r.status)}</strong> <span class="of-why">${dpEsc(r.code ? this.why(r.code) : this.t(r.again ? "dp_same" : "dp_fine"))}</span>`])) : `<p class="note">${dpEsc(this.t("dp_no_requests"))}</p>`}`)}`;
+      ${this.box("of_page_dev_requests", `<div class="acl-acts">${this.btn("bad", this.bad ? "dp_all" : "dp_only_bad")}</div>${l.length ? this.table(["dr_f_time", "dp_request", "of_entity_business", "dp_answer"], l.map((r) => [dpEsc(this.when(r.at)), `<code dir="ltr" data-names="off">${dpEsc(`${r.method} ${r.scope}`)}</code>`, dpEsc(a.places.find((p) => p.id === (r.place ?? r.business))?.doc.name ?? DP_SHOPS.find((s) => s.id === r.business)?.name ?? r.business), `<strong>${dpEsc(r.status)}</strong> <span class="of-why">${dpEsc(r.code ? this.why(r.code) : this.t(r.again ? "dp_same" : "dp_fine"))}</span>`])) : `<p class="note">${dpEsc(this.t("dp_no_requests"))}</p>`}`)}`;
   }
   private request(a: DevApp): { scope: string; shop: string; write: boolean; path: string } { const scope = a.scopes.includes(this.f["try_scope"] ?? "") ? this.f["try_scope"]! : a.scopes[0]!, [api = "", n = ""] = scope.split(":"); return { scope, shop: this.f["try_shop"] || DP_SHOPS[0]!.id, write: devWrites(scope), path: `/v1/${api}/${n.split(".")[0]}` }; }
   private code(a: DevApp): string {
@@ -96,9 +99,42 @@ export class DpView {
     return `curl -X ${m} "${url}" \\\n  -H "Authorization: Bearer ${k}"${r.write ? ` \\\n  -H "Idempotency-Key: ${rep}" \\\n  -d '{"note":"Sample"}'` : ""}`;
   }
   private tryPage(a: DevApp): string {
-    const form = `<div class="acl-form">${this.pick("dpTry", "try_scope", "dp_permission", a.scopes.map((s) => [s, `${devApi(s.split(":")[0]!)?.name ?? ""} · ${s.split(":")[1]}`] as const))}${this.pick("dpShop", "try_shop", "of_entity_business", DP_SHOPS.map((s) => [s.id, s.name] as const))}</div><div class="acl-acts">${this.btn("run", "of_send_open", "primary")}${this.last && this.request(a).write ? this.btn("again", "dp_again") : ""}</div>`;
+    const form = `<div class="acl-form">${this.pick("dpTry", "try_scope", "dp_permission", a.scopes.map((s) => [s, `${devApi(s.split(":")[0]!)?.name ?? ""} · ${s.split(":")[1]}`] as const))}${this.pick("dpShop", "try_shop", "of_entity_business", [...DP_SHOPS.map((s) => [s.id, s.name] as [string, string]), ...a.places.map((p) => [p.id, p.doc.name] as [string, string])])}</div><div class="acl-acts">${this.btn("run", "of_send_open", "primary")}${this.last && this.request(a).write ? this.btn("again", "dp_again") : ""}</div>`;
     const r = this.answer, out = r ? this.box("dp_answer", `<p><strong>${dpEsc(r.status)}</strong> ${dpEsc(r.status < 400 ? this.t(r.again ? "dp_same" : "dp_fine") : this.why(((r.body as { error: { code: string } }).error).code))}</p><pre class="dp-code" dir="ltr" data-names="off" tabindex="0">${dpEsc(JSON.stringify(r.body, null, 2))}</pre>`) : "";
     return `${this.top("dev_try")}${this.box("of_page_dev_try", form)}${out}${this.box("dp_in_code", `<div class="acl-form">${this.pick("dpLang", "lang", "dp_code_language", DP_CODE.map((x) => [x, x] as const))}</div><pre class="dp-code" dir="ltr" data-names="off" tabindex="0">${dpEsc(this.code(a))}</pre><div class="acl-acts">${this.btn("copycode", "dp_copy")}</div>`, "dp_in_code_rule")}`;
+  }
+  private kindName(kind: string): string { const i = kind.indexOf("."); return `${devApi(kind.slice(0, i))?.name ?? ""} · ${kind.slice(i + 1)}`; }
+  private kinds(a: DevApp): string[] { return [...new Set(a.scopes.map(devKind).filter((k): k is string => k !== null && !!devKindRule(k).new))].sort(); }
+  private spotOf(a: DevApp): DevSpot | undefined { const p = this.X.spot(a, this.f["place"] ?? "") ?? a.places[0]; if (p) this.f["place"] = p.id; return p; }
+  private pickPlace(a: DevApp): string { return this.pick("dpPlace", "place", "dp_place", a.places.map((p) => [p.id, p.doc.name] as const)); }
+  private who(a: DevApp, by: string): string { const k = a.keys.find((x) => x.id === by); return by === "sample" ? this.t("dp_by_sample") : by === "person" ? this.t("sd_you") : this.t("dp_by_key", { hint: k?.hint ?? "" }); }
+  private placesPage(a: DevApp): string {
+    const X = this.X, p = this.spotOf(a), kinds = this.kinds(a);
+    const rows = a.places.map((x) => [`<strong data-names="off">${dpEsc(x.doc.name)}</strong>`, dpEsc(this.num(x.doc.records.length)), dpEsc(this.when(X.now() + x.doc.ahead)), x.id === p?.id ? "" : this.btn(`place:${x.id}`, "dp_open")]);
+    const sure = p && this.sure === p.id ? `<section class="of-form" role="group"><p>${dpEsc(this.t("dp_delete_sure", { name: p.doc.name }))}</p><div class="acl-acts">${this.btn(`delete:${p.id}`, "gl_delete_record", "primary")}${this.btn("keep", "dp_cancel")}</div></section>` : "";
+    const one = p ? `${sure}<section class="of-form"><h2 data-names="off">${dpEsc(p.doc.name)}</h2><div class="acl-acts">${this.btn("placekey", "dp_place_key", "primary")}${this.btn("again:shop", "dp_fill_shop")}${this.btn("again:empty", "dp_empty_it")}${this.btn("sure", "gl_delete_record")}</div>${p.doc.records.length ? this.table(["of_col_record", "dp_kind", "gl_col_when", "of_col_action"], p.doc.records.slice(-8).reverse().map((r) => [`<code dir="ltr" data-names="off">${dpEsc(r.id)}</code>`, `<span data-names="off">${dpEsc(this.kindName(r.kind))}</span>`, dpEsc(this.when(r.at)), this.btn(`look:${r.id}`, "dp_open")])) : `<p class="note">${dpEsc(this.t("dp_empty_place"))}</p>`}
+</section>
+      ${kinds.length ? this.box("dp_in_place", `<div class="acl-form">${this.pick("dpKind", "kind", "dp_kind", kinds.map((k) => [k, this.kindName(k)] as const))}</div><div class="acl-acts">${this.btn("inplace", "dp_do_it", "primary")}</div>`, "dp_in_place_rule") : ""}
+      ${this.box("dp_forward", `<div class="acl-acts">${[1, 7, 30].map((n) => this.btn(`ahead:${n}`, `dp_day_${n}`)).join("")}</div>`, "dp_forward_rule")}` : "", seen = p && this.looking ? this.detail(a, p, this.f["record"] ?? "") : "";
+    const from = [["shop", this.t("dp_start_shop")], ["empty", this.t("dp_start_empty")], ...a.places.map((x) => [x.id, this.t("dp_copy_of", { name: x.doc.name })])] as [string, string][];
+    return `${this.top("dev_places")}${rows.length ? this.box("of_page_dev_places", this.table(["crl_f_name", "gr_col_records", "dp_its_time", "of_col_action"], rows)) : `<p class="note">${dpEsc(this.t("dp_no_places"))}</p>`}${seen}${one}
+      ${this.box("dp_make_place", `<div class="acl-form">${this.field("dpPlaceName", "pname", "crl_f_name", this.t("of_grid_eg", { x: "Corner Shop" }))}${this.pick("dpFrom", "from", "dp_start_with", from)}</div><div class="acl-acts">${this.btn("newplace", "dp_make_place", rows.length ? "secondary" : "primary")}</div>`)}`;
+  }
+  /** Everything about one record, on its own page and beside the list it was opened from. */
+  private recordPage(a: DevApp): string {
+    const p = this.spotOf(a); if (!p) return `${this.top("dev_record")}<div class="of-empty"><p>${dpEsc(this.t("dp_no_places"))}</p><div class="acl-acts">${this.btn("sampleplace", "dp_make_place", "primary")}</div></div>`;
+    const id = (this.f["record"] ?? "").trim();
+    const form = `<div class="acl-form">${this.pickPlace(a)}${this.field("dpRecord", "record", "of_col_record", this.t("of_grid_eg", { x: "sample-5" }), ' dir="ltr"')}</div><div class="acl-acts">${this.btn("find", "of_page_dev_record", "primary")}</div>`;
+    return `${this.top("dev_record")}${this.box("of_page_dev_record", form)}${this.detail(a, p, id)}`;
+  }
+  private detail(a: DevApp, p: DevSpot, id: string): string {
+    const code = (s: string): string => `<code dir="ltr" data-names="off">${dpEsc(s)}</code>`;
+    const w = id ? this.X.about(a, p.id, id) : null;
+    return w ? `<section class="of-form"><h2>${code(w.record.id)}</h2><p data-names="off">${dpEsc(this.kindName(w.record.kind))}</p><pre class="dp-code" dir="ltr" data-names="off" tabindex="0">${dpEsc(JSON.stringify(w.record.fields, null, 2))}</pre></section>
+      ${this.box("ct_history", this.table(["gl_col_when", "of_col_who", "of_col_what"], w.record.history.map((h) => [dpEsc(this.when(h.at)), dpEsc(this.who(a, h.by)), `${dpEsc(this.t(h.did === "made" ? "gl_col_made" : "fw_log_edited"))} ${h.fields.map(code).join(" ")}`])))}
+      ${this.box("dp_related", w.related.length ? this.table(["of_col_record", "dp_kind", "sd_col_fields", "of_col_action"], w.related.map((r) => [code(r.id), `<span data-names="off">${dpEsc(this.kindName(r.kind))}</span>`, dpEsc(this.t(`dp_${r.how}`)), this.btn(`look:${r.id}`, "dp_open")])) : `<p class="note">${dpEsc(this.t("dp_alone"))}</p>`)}
+      ${this.box("of_page_dev_requests", w.requests.length ? this.table(["dr_f_time", "dp_request", "dp_answer"], w.requests.slice(-10).map((r) => [dpEsc(this.when(r.at)), code(`${r.method} ${r.scope}`), `<strong>${dpEsc(r.status)}</strong> <span class="of-why">${dpEsc(r.code ? this.why(r.code) : this.t("dp_fine"))}</span>`])) : `<p class="note">${dpEsc(this.t("dp_no_requests"))}</p>`)}
+      ${this.box("of_page_dev_notices", w.notices.length ? this.table(["dp_number", "sc_col_event", "of_col_state", "fb_col_tries"], w.notices.map((s) => this.sendRow(s))) : `<p class="note">${dpEsc(this.t("dp_no_notices"))}</p>`)}` : "";
   }
   private sendRow(s: DevSend): string[] { return [dpEsc(s.n), `<code dir="ltr" data-names="off">${dpEsc(s.type)}</code>`, dpEsc(this.t(`st_${s.state}`)), dpEsc(s.next !== null && s.tries ? this.t("dp_next", { n: s.tries, when: this.when(s.next) }) : this.t("dp_tries", { n: s.tries }))]; }
   private hookBox(h: DevHook): string {
@@ -110,7 +146,7 @@ export class DpView {
   private noticesPage(a: DevApp): string {
     const can = this.X.eventsFor(a), ev = `<fieldset class="dp-ticks"><legend>${dpEsc(this.t("dp_events"))}</legend>${can.map((e) => `<label class="dp-tick"><input type="checkbox" data-act="of:dp:tick:ev|${dpEsc(e)}"${this.ticks.has(`ev|${e}`) ? " checked" : ""}><code dir="ltr" data-names="off">${dpEsc(e)}</code></label>`).join("") || `<p class="note">${dpEsc(this.t("dp_no_events"))}</p>`}</fieldset>`;
     const play = a.hooks.length ? this.box("dp_play", `<div class="acl-acts">${this.btn("happen", "dp_happen", "primary")}${this.btn("server", this.X.server === 200 ? "dp_break" : "dp_repair")}${this.btn("later", "dp_later")}</div>`, "dp_play_rule") : "";
-    return `${this.top("dev_notices")}${a.hooks.map((h) => this.hookBox(h)).join("")}${play}${this.box("dp_add_hook", `<div class="acl-form">${this.field("dpUrl", "url", "dp_url", ["https:", "", "example.com", "lynkomni"].join("/"), ' dir="ltr" inputmode="url"')}</div>${ev}<div class="acl-acts">${this.btn("addhook", "ex_add_line", a.hooks.length ? "secondary" : "primary")}</div>`)}`;
+    return `${this.top("dev_notices")}${a.hooks.map((h) => this.hookBox(h)).join("")}${play}${this.box("dp_add_hook", `<div class="acl-form">${this.field("dpUrl", "url", "dp_url", ["https:", "", "example.com", "lynkomni"].join("/"), ' dir="ltr" inputmode="url"')}${this.pick("dpHookEnv", "hookenv", "dp_notices_for", [["test", this.t("of_page_dev_places")], ["live", this.t("dp_env_live")]])}</div>${ev}<div class="acl-acts">${this.btn("addhook", "ex_add_line", a.hooks.length ? "secondary" : "primary")}</div>`)}`;
   }
   private usagePage(a: DevApp): string {
     const X = this.X, today = new Date(X.now() * 1000).toISOString().slice(0, 10), n = X.days.get(today) ?? 0, limit = DEVELOPERS.plans[X.plan], price = (c: number): string => this.c.money(c, "USD"), pct = limit ? Math.min(100, Math.floor((n * 100) / limit)) : 0;
@@ -127,7 +163,7 @@ export class DpView {
   draw(page: string): string {
     const a = this.app; if (page === "dev_apps") return this.appsPage();
     if (!a) return `${this.top(page, false)}<div class="of-empty"><p>${dpEsc(this.t("dp_none"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>`;
-    return page === "dev_keys" ? this.keysPage(a) : page === "dev_requests" ? this.requestsPage(a) : page === "dev_try" ? this.tryPage(a) : page === "dev_notices" ? this.noticesPage(a) : page === "dev_usage" ? this.usagePage(a) : this.connectedPage();
+    return page === "dev_keys" ? this.keysPage(a) : page === "dev_requests" ? this.requestsPage(a) : page === "dev_try" ? this.tryPage(a) : page === "dev_places" ? this.placesPage(a) : page === "dev_record" ? this.recordPage(a) : page === "dev_notices" ? this.noticesPage(a) : page === "dev_usage" ? this.usagePage(a) : this.connectedPage();
   }
 
   // ---- what a person does
@@ -138,7 +174,10 @@ export class DpView {
     for (const s of ["pos:sales.read", "stock:stock.read"]) X.allow(shop, a.id, s, true);
     const k = X.newKey(a.id, DP_ME, "live", true); X.newKey(a.id, DP_ME, "test", false);
     if (k.ok) { X.call(k.key, "pos:sales.read", shop); X.call(k.key, "stock:stock.read", shop); X.call(k.key, "invoicing:invoices.read", shop); X.call(k.key, "pos:sales.read", DP_SHOPS[1]!.id); }
-    X.addHook(a.id, DP_ME, "live", ["https:", "", "tillreports.example.com", "lynkomni"].join("/"), ["SaleRecorded", "StockReceived"]); X.happened(shop, "SaleRecorded", "sample-sale-1", "ev1"); X.deliver();
+    X.addHook(a.id, DP_ME, "live", ["https:", "", "tillreports.example.com", "lynkomni"].join("/"), ["SaleRecorded", "StockReceived"]); X.happened(shop, "SaleRecorded", "sample-sale-1", "ev1");
+    const p = X.newPlace(a.id, DP_ME, "Corner Shop practice"); X.addHook(a.id, DP_ME, "test", ["https:", "", "practice.tillreports.example.com", "lynkomni"].join("/"), ["InvoiceIssued", "SaleRecorded"]);
+    const pk = X.newKey(a.id, DP_ME, "test", false, { place: p.ok ? p.place.id : null }); if (pk.ok) { this.skip++; X.call(pk.key, "invoicing:invoices.write", "", "POST", { customer: "sample-4", sale: "sample-6", total_minor: 6000, currency: "RWF" }, "sample-invoice"); X.call(pk.key, "invoicing:invoices.read", "", "GET", null, "", undefined, "/v1/invoices/sample-8"); }
+    X.deliver();
   }
   private copy(text: string): void { try { void navigator.clipboard?.writeText(text).catch(() => undefined); } catch { /* the text stays on screen to be copied by hand */ } this.note = { ok: true, text: this.t("dp_copied") }; }
   private makeKey(env: DevEnv, proved: boolean): void {
@@ -147,8 +186,8 @@ export class DpView {
   }
   private rollKey(id: string, proved: boolean): void { const r = this.X.rollKey(this.app!.id, DP_ME, id, proved); if (this.said(r, "dp_key_made") && r.ok) this.shown = { what: "key", value: r.key }; }
   private run(repeat: string): void {
-    const a = this.app!, r = this.request(a), k = this.X.newKey(a.id, DP_ME, "test", false, { scopes: [r.scope], days: 1 }); if (!k.ok) { this.said(k, "dp_fine"); return; }
-    this.last = repeat; this.answer = this.X.call(k.key, r.scope, r.shop, r.write ? "POST" : "GET", r.write ? { note: "Sample" } : null, r.write ? repeat : ""); a.keys = a.keys.filter((x) => x.id !== k.id);      // the page's own key for one request
+    const a = this.app!, r = this.request(a), k = this.X.newKey(a.id, DP_ME, "test", false, { scopes: [r.scope], days: 1, place: this.X.spot(a, r.shop) ? r.shop : null }); if (!k.ok) { this.said(k, "dp_fine"); return; }
+    this.last = repeat; this.answer = this.X.call(k.key, r.scope, r.shop, r.write ? "POST" : "GET", r.write ? DP_MADE[devKind(r.scope) ?? ""] ?? { note: "Sample" } : null, r.write ? repeat : ""); a.keys = a.keys.filter((x) => x.id !== k.id);      // the page's own key for one request
   }
   act(a: string): boolean {
     if (!a.startsWith("of:dp:")) return false;
@@ -172,13 +211,24 @@ export class DpView {
       case "stop": this.said(X.stopKey(app.id, DP_ME, v), "dp_key_stopped"); break;
       case "bad": this.bad = !this.bad; break;
       case "run": this.skip++; this.run(`try-${X.now()}`); break;
-      case "again": if (this.last) { this.skip++; this.run(this.last); } break;
+      case "again": if (v) { const p = this.spotOf(app); this.looking = false; if (p) this.said(X.resetPlace(app.id, DP_ME, p.id, v), "dp_place_again"); } else if (this.last) { this.skip++; this.run(this.last); } break;
       case "copycode": this.copy(this.code(app)); break;
-      case "addhook": { const r = X.addHook(app.id, DP_ME, "live", this.f["url"] ?? "", chosen("ev")); if (this.said(r, "dp_hook_made") && r.ok) { this.shown = { what: "secret", value: r.secret }; this.f["url"] = ""; clear("ev"); } break; }
+      case "addhook": { const r = X.addHook(app.id, DP_ME, this.f["hookenv"] === "live" ? "live" : "test", this.f["url"] ?? "", chosen("ev")); if (this.said(r, "dp_hook_made") && r.ok) { this.shown = { what: "secret", value: r.secret }; this.f["url"] = ""; clear("ev"); } break; }
       case "secret": { const r = X.rollSecret(app.id, DP_ME, v); if (this.said(r, "dp_secret_made") && r.ok) this.shown = { what: "secret", value: r.secret }; break; }
       case "hook": { const h = app.hooks.find((x) => x.id === v); if (h) this.said(X.switchHook(app.id, DP_ME, v, h.on !== "on"), h.on === "on" ? "dp_is_off" : "dp_is_on"); break; }
       case "resend": { const r = X.resend(app.id, DP_ME, v); if (this.said(r, "dp_resent")) X.deliver(); break; }
-      case "happen": { this.skip++; let n = 0; for (const e of new Set(app.hooks.flatMap((h) => h.events))) { const d = DEV_EVENTS[e]!; this.records++; for (const s of DP_SHOPS) if (X.gives(s.id, app.id).has(`${d.api}:${d.scope}`)) n += X.happened(s.id, e, `sample-${this.records}`, `ev-${s.id}-${this.records}`); } X.deliver(); this.note = n ? { ok: true, text: this.t("dp_happened") } : { ok: false, text: this.t("dp_nobody") }; break; }
+      case "happen": { this.skip++; let n = 0; for (const e of new Set(app.hooks.filter((h) => h.env === "live").flatMap((h) => h.events))) { const d = DEV_EVENTS[e]!; this.records++; for (const s of DP_SHOPS) if (X.gives(s.id, app.id).has(`${d.api}:${d.scope}`)) n += X.happened(s.id, e, `sample-${this.records}`, `ev-${s.id}-${this.records}`); } X.deliver(); this.note = n ? { ok: true, text: this.t("dp_happened") } : { ok: false, text: this.t("dp_nobody") }; break; }
+      case "place": this.looking = false; this.f["place"] = v; break;
+      case "newplace": { const from = this.f["from"] || "shop", copy = X.spot(app, from); const r = X.newPlace(app.id, DP_ME, this.f["pname"] ?? "", copy ? "empty" : from, copy ? from : null); if (this.said(r, "dp_place_made") && r.ok) { this.f["place"] = r.place.id; this.f["pname"] = ""; } break; }
+      case "sampleplace": { const r = X.newPlace(app.id, DP_ME, "Corner Shop"); if (this.said(r, "dp_place_made") && r.ok) { this.f["place"] = r.place.id; this.f["record"] = "sample-5"; } break; }
+      case "placekey": { const p = this.spotOf(app), r = X.newKey(app.id, DP_ME, "test", false, { place: p?.id ?? null }); if (this.said(r, "dp_key_made") && r.ok) this.shown = { what: "key", value: r.key }; break; }
+      case "sure": this.looking = false; this.sure = this.spotOf(app)?.id ?? ""; break;
+      case "keep": this.sure = ""; break;
+      case "delete": this.said(X.deletePlace(app.id, DP_ME, v), "dp_place_gone"); this.sure = ""; break;
+      case "ahead": { const p = this.spotOf(app); if (p && this.said(X.forwardPlace(app.id, DP_ME, p.id, Number(v) * 86400), "dp_moved")) X.deliver(); break; }
+      case "inplace": { const p = this.spotOf(app), kind = this.f["kind"] ?? ""; if (!p) break; this.skip++; const r = X.happenIn(app.id, DP_ME, p.id, kind, { ...(DP_MADE[kind] ?? { note: "Sample" }) }); if (r.ok) { this.note = { ok: true, text: this.t("dp_in_done", { id: r.record.id }) }; X.deliver(); } else this.said(r, "dp_in_done"); break; }
+      case "look": this.f["record"] = v; this.looking = true; break;
+      case "find": { const p = this.spotOf(app), id = (this.f["record"] ?? "").trim(); if (p && !X.about(app, p.id, id)) this.note = { ok: false, text: this.t("dp_x_not_found") }; break; }
       case "server": X.server = X.server === 200 ? 503 : 200; this.note = { ok: true, text: this.t(X.server === 200 ? "dp_server_up" : "dp_server_down") }; break;
       case "later": for (let i = 0; i < 12; i++) { this.skip += 3600; X.deliver(); } this.note = { ok: true, text: this.t("dp_later_done") }; break;
       case "cap": { const m = /^(\d{1,7})(?:[.,](\d{1,2}))?$/.exec((this.f["cap"] ?? "").trim()); if (this.said(X.setCap(m ? Number(m[1]) * 100 + Number((m[2] ?? "").padEnd(2, "0")) : NaN), "dp_saved")) this.f["cap"] = ""; break; }
@@ -191,7 +241,7 @@ export class DpView {
   input(key: string, value: string): boolean {
     if (!key.startsWith("of:dp:")) return false;
     const k = key.slice(6);
-    if (k.startsWith("f:")) { const n = k.slice(2); this.f[n] = value; if (n === "app") { this.open = value; this.answer = null; } if (n === "try_scope" || n === "try_shop") { this.answer = null; this.last = ""; } return ["app", "shop", "try_scope", "try_shop", "lang", "make_api", "more_api", "role"].includes(n); }
+    if (k.startsWith("f:")) { const n = k.slice(2); this.f[n] = value; if (n === "app") { this.open = value; this.answer = null; } if (n === "try_scope" || n === "try_shop") { this.answer = null; this.last = ""; } return ["app", "shop", "try_scope", "try_shop", "lang", "make_api", "more_api", "role", "place", "kind", "from", "hookenv"].includes(n); }
     return false;
   }
 }
