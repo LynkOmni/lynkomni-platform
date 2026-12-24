@@ -35,6 +35,7 @@ class Developers:
         s.p, s.c, s.db, s.web, s.routes = p, p.c, p.c.store.db, web or PracticeWeb(), {}
         from services.practice_places import PracticePlaces
         s.places = PracticePlaces(s)
+        from services.agent_door import AgentDoor
         s.db.executescript("""
         create table if not exists dv_apps(app text primary key, owner text, name text, scopes text, state text, version text, own text, at real);
         create table if not exists dv_team(app text, person text, role text, primary key(app, person));
@@ -52,6 +53,7 @@ class Developers:
         create index if not exists dv_sends_due on dv_sends(state, next_at);
         create table if not exists dv_places(place text primary key, app text, name text, doc text, at real, used real);
         create table if not exists dv_seen(business text primary key, seq integer);""")
+        s.agents = AgentDoor(s)
 
     # ---- small helpers
     def _fact(s, type_, now=None, **facts):
@@ -225,11 +227,11 @@ class Developers:
         """A service's own function that answers one permission: fn(business, method, path, body) -> a plain answer. The front door never
         reads a service's records itself."""
         D.check_scopes([scope]); s.routes[scope] = fn
-    def call(s, key, scope, business, method="GET", path="", body=None, repeat_key=None, address="", version=None, now=None):
-        """One request. Always returns {status, body, headers}: a refusal says why and how to fix it."""
+    def call(s, key, scope, business, method="GET", path="", body=None, repeat_key=None, address="", version=None, now=None, door=None):
+        """One request. (door is the key of an AI agent, whose requests come only through its own door.) Always returns {status, body, headers}: a refusal says why and how to fix it."""
         t, rid, began = _now(now), "req_" + secrets.token_hex(12), time.perf_counter()
         seen = {"app": None, "key_id": None, "env": None, "place": None, "record": None}
-        try: status, out, headers = s._answer(key, scope, business, method.upper(), path, body, repeat_key, address, version, t, seen)
+        try: status, out, headers = s._answer(key, scope, business, method.upper(), path, body, repeat_key, address, version, t, seen, door)
         except D.ApiError as e:
             status, out, headers = e.status, e.body(rid), {"Retry-After": str(e.retry_after)} if e.retry_after is not None else {}
         code = out["error"]["code"] if status >= 400 and "error" in out else None
@@ -237,14 +239,16 @@ class Developers:
                      path.split("?")[0][:200] if seen["app"] else None, json.dumps(D.clean(sorted(body) if isinstance(body, dict) else None)), status, code, int((time.perf_counter() - began) * 1000), t, seen["place"], seen["record"]))
         s.db.commit()
         return {"status": status, "body": out, "headers": {**headers, "Request-Id": rid}}
-    def _answer(s, key, scope, business, method, path, body, repeat_key, address, version, t, seen):
-        if not key: raise D.ApiError("no_key")
-        r = s.db.execute("select key_id,app,env,scopes,networks,ends,stopped,place from dv_keys where digest=?", (lookup_digest(key),)).fetchone() if D.KEY_FORM.match(key) else None
+    def _answer(s, key, scope, business, method, path, body, repeat_key, address, version, t, seen, door=None):
+        if not key and not door: raise D.ApiError("no_key")
+        q = "select key_id,app,env,scopes,networks,ends,stopped,place from dv_keys where "
+        r = s.db.execute(q + "key_id=?", (door,)).fetchone() if door else s.db.execute(q + "digest=?", (lookup_digest(key),)).fetchone() if D.KEY_FORM.match(key) else None
         if not r: raise D.ApiError("bad_key")
+        if not door and s.agents.is_agent(r[0]): raise D.ApiError("agent_only")
         kid, a, env = r[0], s._app(r[1]), r[2]; seen.update(app=a["app"], key_id=kid, env=env, place=r[7]); slot = f"{env}|{r[7]}" if r[7] else env
         if r[6]: raise D.ApiError("key_stopped")
         if r[5] <= t: raise D.ApiError("key_ended")
-        if not D.network_ok(json.loads(r[4]), address): raise D.ApiError("wrong_network")
+        if not door and not D.network_ok(json.loads(r[4]), address): raise D.ApiError("wrong_network")
         if a["state"] != "on": raise D.ApiError("app_stopped")
         s._speed(a, kid, env, t)
         D.check_scopes([scope])

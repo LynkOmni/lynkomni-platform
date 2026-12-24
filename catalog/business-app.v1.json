@@ -906,6 +906,7 @@
     "dev_keys",
     "dev_requests",
     "dev_try",
+    "dev_agents",
     "dev_places",
     "dev_record",
     "dev_notices",

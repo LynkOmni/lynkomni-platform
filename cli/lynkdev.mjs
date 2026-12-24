@@ -6,7 +6,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 
-const here = existsSync(new URL("./dist/devcli.js", import.meta.url)) ? "./dist/devcli.js" : "../ts/dist/src/devcli.js";
+const built = "../ts/dist/src/devcli.js", here = existsSync(new URL(built, import.meta.url)) ? built : "./dist/devcli.js";   // in the repository the fresh build, in the package its own copy
 const { DevCli, cliWords } = await import(here);
 const DIR = process.env.LYNKDEV_HOME || join(homedir(), ".lynkdev"), FILE = join(DIR, "practice.json"), LOCK = join(DIR, "lock");
 const now = () => Math.floor(Date.now() / 1000), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -57,18 +57,33 @@ async function serve(argv, json) {
     req.on("data", (b) => { size += b.length; if (size > 100000) big = true; else parts.push(b); });
     req.on("end", async () => {
       if (big) return answer(res, 413, { error: { code: "too_big", message: "The body is too big.", fix: "Send less at once." } });
+      if (req.url.split("?")[0] === "/agents") {
+        if (req.method !== "POST") return answer(res, 405, { error: { code: "wrong_method", message: "The agents' door takes POST.", fix: "Send one message in a POST." } });
+        let msg; try { msg = JSON.parse(Buffer.concat(parts).toString("utf8")); } catch { return answer(res, 400, { jsonrpc: "2.0", error: { code: -32700, message: "Not JSON" } }); }
+        try { const r = await withFile((c) => c.agentSays(msg, false, { key: /^Bearer (\S+)$/.exec(req.headers.authorization ?? "")?.[1] ?? "", headers: req.headers })); if (!r.body) { res.writeHead(r.status); return res.end(); } return answer(res, r.status, r.body); } catch { return answer(res, 500, { jsonrpc: "2.0", error: { code: -32603, message: "The door could not answer. Try again." } }); }
+      }
       try { const a = await withFile((c) => c.front(req.method, req.url, req.headers.authorization ?? "", String(req.headers["idempotency-key"] ?? ""), Buffer.concat(parts).toString("utf8"))); answer(res, a.status, a.body, a.id); if (!json) process.stdout.write(`${req.method} ${req.url.split("?")[0]}  ${a.status}\n`); }
       catch { answer(res, 500, { error: { code: "refused", message: "The practice API could not answer.", fix: "Try again." } }); }
     });
   });
-  return new Promise((done) => { S.on("error", (e) => done(show({ code: 1, text: e.code === "EADDRINUSE" ? `Port ${port} is in use. Choose another: lynkdev serve --port ${port + 1}` : e.message, json: { error: { code: "port" } } }, json))); S.listen(port, "127.0.0.1", () => show({ code: 0, text: `The practice API answers at http://localhost:${S.address().port}/v1\nPress Ctrl+C to stop.`, json: { url: `http://localhost:${S.address().port}/v1` } }, json)); });
+  return new Promise((done) => { S.on("error", (e) => done(show({ code: 1, text: e.code === "EADDRINUSE" ? `Port ${port} is in use. Choose another: lynkdev serve --port ${port + 1}` : e.message, json: { error: { code: "port" } } }, json))); S.listen(port, "127.0.0.1", () => show({ code: 0, text: `The practice API answers at http://localhost:${S.address().port}/v1\nThe agents' door is http://localhost:${S.address().port}/agents\nPress Ctrl+C to stop.`, json: { url: `http://localhost:${S.address().port}/v1` } }, json)); });
+}
+/** The agents' door over a pipe: one message a line, as the open protocol says. Only messages go to standard output. */
+async function door() {
+  let old = false; const R = createInterface({ input: process.stdin });
+  for await (const line of R) {
+    if (!line.trim()) continue; let msg, r; try { msg = JSON.parse(line); } catch { process.stdout.write(`${JSON.stringify({ jsonrpc: "2.0", error: { code: -32700, message: "Not JSON" } })}\n`); continue; }
+    try { r = await withFile((c) => c.agentSays(msg, old && !msg?.params?._meta?.["io.modelcontextprotocol/protocolVersion"])); } catch (e) { process.stderr.write(`${e.message}\n`); r = { body: { jsonrpc: "2.0", ...(msg?.id === undefined ? {} : { id: msg.id }), error: { code: -32603, message: "The door could not answer. Try again." } } }; }
+    if (msg?.method === "initialize") old = true; if (r.body) process.stdout.write(`${JSON.stringify(r.body)}\n`);
+  }
+  return 0;
 }
 async function shell() {
   process.stdout.write("Type a command, or help. Type exit to leave.\n"); const R = createInterface({ input: process.stdin, output: process.stdout, prompt: "lynkdev> " }); R.prompt();
-  for await (const line of R) { const w = cliWords(line); if (w[0] === "lynkdev") w.shift(); if (["exit", "quit"].includes(w[0])) break; if (["shell", "listen", "serve"].includes(w[0])) process.stdout.write("Use another window for that.\n"); else if (w.length) await one(w, w.includes("--json")).catch((e) => process.stderr.write(`${e.message}\n`)); R.prompt(); }
+  for await (const line of R) { const w = cliWords(line); if (w[0] === "lynkdev") w.shift(); if (["exit", "quit"].includes(w[0])) break; if (["shell", "listen", "serve", "door"].includes(w[0])) process.stdout.write("Use another window for that.\n"); else if (w.length) await one(w, w.includes("--json")).catch((e) => process.stderr.write(`${e.message}\n`)); R.prompt(); }
   R.close(); return 0;
 }
 const one = async (argv, json) => { const w = opened(argv); return show(await withFile((c) => c.run(w)), json); };
 const argv = process.argv.slice(2), json = argv.includes("--json");
-try { const cmd = argv.find((x) => !x.startsWith("--")); process.exitCode = await (cmd === "listen" ? listen(argv, json) : cmd === "serve" ? serve(argv, json) : cmd === "shell" ? shell() : one(argv, json)); }
+try { const cmd = argv.find((x) => !x.startsWith("--")); process.exitCode = await (cmd === "listen" ? listen(argv, json) : cmd === "serve" ? serve(argv, json) : cmd === "door" ? door() : cmd === "shell" ? shell() : one(argv, json)); }
 catch (e) { process.stderr.write(`${e.message}\n`); process.exitCode = 1; }

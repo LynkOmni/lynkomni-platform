@@ -88,8 +88,8 @@ class FrontDoor(unittest.TestCase):
         self.assertEqual(self.code(go(100, None)), "repeat_key_needed")
         a, b = go(100, "one"), go(100, "one"); self.assertEqual((a["body"], b["body"], self.made), ({"made": 1}, {"made": 1}, [100])); self.assertEqual(b["headers"]["Idempotent-Replayed"], "true")
         self.assertEqual(self.code(go(200, "one")), "repeat_key_changed"); self.assertEqual(self.d.usage(self.dev, "2027-01")["days"], {"2027-01-15": 1})
-        def broken(b, m, path, body): raise RuntimeError("inside detail 4711")
-        self.d.route(INVW, broken); r = go(300, "two"); self.assertEqual(self.code(r), "our_side"); self.assertNotIn("4711", json.dumps(r))
+        def broken(b, m, path, body): raise RuntimeError("inside detail zebra-secret")
+        self.d.route(INVW, broken); r = go(300, "two"); self.assertEqual(self.code(r), "our_side"); self.assertNotIn("zebra-secret", json.dumps(r))
         self.d.route(INVW, lambda b, m, path, body: self.made.append(body["total"]) or {"made": len(self.made)})
         self.assertEqual(go(300, "two")["body"], {"made": 2}); self.assertEqual(self.made, [100, 300])     # after our fault the same key may try again
 

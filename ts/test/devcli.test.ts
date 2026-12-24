@@ -52,5 +52,12 @@ test("lynkdev: serve answers the developer's own code like the real API", () => 
   assert.equal(c.front("GET", "/v1/pos/catalog", `Bearer ${key}`, "", "").status, 200); assert.equal(c.front("GET", "/v1/pos/catalog", "", "", "").status, 401);
   assert.equal(c.front("POST", "/v1/pos/catalog", `Bearer ${key}`, "r1", "{").status, 400); const a = c.front("POST", "/v1/pos/catalog", `Bearer ${key}`, "r1", '{"name":"A"}'), b = c.front("POST", "/v1/pos/catalog", `Bearer ${key}`, "r1", '{"name":"A"}'); assert.ok(a.status < 300); assert.deepEqual(a.body, b.body);
 });
+test("lynkdev: an AI tool asks and the developer says yes or no", () => {
+  const { c, run } = tool(); run("start Till"); assert.equal(c.agentSays({ jsonrpc: "2.0", id: 1, method: "tools/list" }, true).status, 401); assert.equal(run("agent Helper").code, 0); assert.equal(run("agent Reader look pos:catalog.write").code, 1);
+  const use = (name: string, args: object): Record<string, unknown> => (c.agentSays({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } }, true).body as { result: { structuredContent: Record<string, unknown> } }).result.structuredContent;
+  use("pos_catalog_make", { fields: { name: "Rice" } }); use("pos_catalog_make", { fields: { name: "Tea" } }); assert.equal((run("agents").json as { waiting: unknown[] }).waiting.length, 2);
+  const id = (run("yes 1").json as { id: string }).id; assert.ok(id); assert.equal(run("no 1").code, 0); assert.equal(run("yes 1").code, 1); assert.equal(use("waiting", { number: 1 })["state"], "done"); assert.equal(use("waiting", { number: 2 })["state"], "refused");
+  assert.equal(new DevCli(c.keep(), () => T).agentSays({ jsonrpc: "2.0", id: 1, method: "ping" }, true).status, 200); assert.equal(run("remove helper").code, 0); assert.equal(c.agentSays({ jsonrpc: "2.0", id: 1, method: "ping" }, true).status, 401);
+});
 // The tool itself, as a developer runs it: its file, its lock, a real server on this computer.
 const file = "../../../cli/lynkdev.test.mjs"; await import(file);

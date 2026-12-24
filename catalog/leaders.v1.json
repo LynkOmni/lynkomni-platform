@@ -1427,8 +1427,8 @@
     {
      "id": "agents_door",
      "leader": "A door for AI agents with logs of each tool call",
-     "lynkomni": "Not yet: the agents' door on LynkAssist's rules: consent, limits and approval by a person",
-     "built": false,
+     "lynkomni": "The agents' door on LynkAssist's rules, by the open Model Context Protocol: an agent works for one person with its own key and permissions, reads with private fields hidden and orders in records pointed out, and every change waits for the person's yes; each tool call is logged; also offline on practice places",
+     "built": true,
      "build_in": "11"
     },
     {

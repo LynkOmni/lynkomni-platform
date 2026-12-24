@@ -4,6 +4,8 @@
  *  scripts and copied into code, like the API's own answers. */
 import { DEVELOPERS } from "./developers.generated.js";
 import { DEV_SAYS } from "./devcli.generated.js";
+import { LiveDoor, doorHeaders, doorOld } from "./devdoor.js";
+import type { DevAgent, DoorLevel } from "./devdoor.js";
 import { DEV_EVENTS, devApi, devVerify, devWrites } from "./devrules.js";
 import { devKnownKind, devTyped } from "./devplaces.js";
 import type { DevFields } from "./devplaces.js";
@@ -12,18 +14,19 @@ import type { DevAnswer, DevApp, DevDone, DevHook, DevSend, DevSpot, DevWhy } fr
 
 export interface CliOut { code: 0 | 1 | 2; text: string; json: unknown }
 export interface CliDue { hook: string; send: string; url: string; headers: Record<string, string>; body: string; type: string; number: number }
-interface Kept { x: string; app: string; place: string; key: string }
+interface Kept { x: string; app: string; place: string; key: string; agent?: string }
 const ME = "me", CLI_WHY: Record<DevWhy, string> = {
   name: "A name has 1 to 50 characters.", rights: "Your role in this app does not allow it.", scopes: "There is no such permission. See: lynkdev scopes", many: "You reached the most allowed. Stop or delete one first.", prove: "A live key is made on lynkomni.com, where you prove it is you.",
   gone: "It is not there.", own_role: "Nobody changes their own role.", person: "That is not a username.", days: "Choose 1 to 365 days.", network: "That is not a network address.", events: "The app has no permission for that event. See: lynkdev events", off: "Switch the address on first.", cents: "Write a whole number of cents.", plan: "The plan does not include this.",
   url_https: "The address must start with https.", url_private: "The address is not on the public internet.", url_bad: "The address cannot be used.", place_name: "Give the practice place a name of its own, 1 to 50 characters.", place_many: `An app has at most ${DEVELOPERS.practice.per_app} practice places. Delete one first.`, place_gone: "There is no such practice place. See: lynkdev places",
-  time: `A clock moves 1 second to ${DEVELOPERS.practice.longest_step_days} days at a time, and only forward.`, practice_only: "This looks like a real card number. Use made-up data only.", no_fields: "Write at least one field=value.", too_big: "This is more than a practice place holds." };
+  time: `A clock moves 1 second to ${DEVELOPERS.practice.longest_step_days} days at a time, and only forward.`, practice_only: "This looks like a real card number. Use made-up data only.", calls: `Choose 1 to ${DEVELOPERS.door.most_calls_a_day} calls a day.`, no_fields: "Write at least one field=value.", too_big: "This is more than a practice place holds." };
 export const CLI_HELP: readonly (readonly [string, string])[] = [
   ["start [name]", "Make an app, a practice shop and a key, ready to use"], ["apps", "Your apps"], ["app <name> [permission...]", "Make an app, or choose one that is there"], ["scopes [api]", "Every permission you can ask for"], ["events", "The events your app may be told about"],
   ["places", "The practice places of this app"], ["place <name> [--sample shop|empty] [--copy <place>]", "Make a practice place, or choose one that is there"], ["reset [--sample shop|empty]", "Start this place again"], ["forward <n>s|m|h|d", "Move this place's clock forward"], ["delete <place>", "Delete a practice place and stop its keys"],
   ["key", "Make a key for this place and remember it"], ["get <api>/<records>[/<record>]", "Read records, or one record"], ["post <api>/<records> field=value...", "Make a record"], ["patch <api>/<records>/<record> field=value...", "Change a record"], ["fill <file.json>", "Add many records at once, all or none"],
   ["happen <api>.<records> [field=value...]", "Something happens in the shop itself"], ["record <record>", "Everything about one record"], ["log [--errors]", "Your requests, and how to fix those that failed"],
-  ["listen <http://localhost:...> [event...]", "Send this app's notices to your own computer"], ["resend", "Send the failed notices again"], ["verify <secret> <signature> <file>", "Is this notice really signed by LynkOmni?"], ["serve [--port 8787]", "Answer your own code at http://localhost, like the real API"], ["shell", "Type commands one after another"], ["help [command]", "This list"]];
+  ["listen <http://localhost:...> [event...]", "Send this app's notices to your own computer"], ["agent <name> [look|ask] [permission...]", "Let an AI tool work in this practice place, for you only"], ["agents", "Your agents, what they did and what waits for your yes"], ["yes <number>", "Say yes to a change an agent asked for"], ["no <number>", "Say no to it"], ["remove <agent>", "Take an agent away"], ["door", "The agents' door on this computer, for an AI tool to start by itself"],
+  ["resend", "Send the failed notices again"], ["verify <secret> <signature> <file>", "Is this notice really signed by LynkOmni?"], ["serve [--port 8787]", "Answer your own code at http://localhost, like the real API"], ["shell", "Type commands one after another"], ["help [command]", "This list"]];
 
 /** Splits what was typed in the shell, with quotes kept together. */
 export function cliWords(line: string): string[] { const out: string[] = []; let now = "", on = false, q = ""; for (const c of line) { if (q) { if (c === q) q = ""; else now += c; } else if (c === "'" || c === '"') { q = c; on = true; } else if (/\s/.test(c)) { if (on) out.push(now); now = ""; on = false; } else { now += c; on = true; } } if (on) out.push(now); return out; }
@@ -44,11 +47,22 @@ export function cliScope(method: string, path: string): { scope: string; path: s
 const CLI_NAMED: Record<string, true> = { sample: true, copy: true, port: true, repeat: true };
 
 export class DevCli {
-  X: LiveDev; private at: Omit<Kept, "x"> = { app: "", place: "", key: "" }; private n = 0;
+  X: LiveDev; private at: Omit<Kept, "x"> = { app: "", place: "", key: "", agent: "" }; private n = 0;
   constructor(kept: string | null, now: () => number, private random?: (n: number) => string) {
-    if (kept) { const k = JSON.parse(kept) as Kept; this.X = LiveDev.from(k.x, now, random); this.at = { app: k.app, place: k.place, key: k.key }; } else this.X = random ? new LiveDev(now, random) : new LiveDev(now);
+    if (kept) { const k = JSON.parse(kept) as Kept; this.X = LiveDev.from(k.x, now, random); this.at = { app: k.app, place: k.place, key: k.key, agent: k.agent ?? "" }; } else this.X = random ? new LiveDev(now, random) : new LiveDev(now);
   }
   keep(): string { return JSON.stringify({ x: this.X.keep(), ...this.at }); }
+  get door(): LiveDoor { return new LiveDoor(this.X, (c) => DEV_SAYS[c] ?? ["Refused.", ""]); }
+  /** One message for the agents' door: from this computer's pipe with the agent made last, or over http with its key and headers. */
+  agentSays(msg: unknown, old: boolean, over?: { key: string; headers: Record<string, string | undefined> }): { status: number; body: Record<string, unknown> | null } {
+    const x = this.door.by(over ? over.key : this.at.agent ?? ""), m = !!msg && typeof msg === "object" && !Array.isArray(msg) ? (msg as Record<string, unknown>) : null, id = m && "id" in m ? { id: m["id"] } : {};
+    if (!x) return { status: 401, body: { jsonrpc: "2.0", ...id, error: { code: 401, message: 'No agent opens this door. Make one first: lynkdev agent "My agent"' } } };
+    const was = over ? doorOld(over.headers["mcp-protocol-version"]) : old;
+    if (over && !was && m && m["method"] !== "initialize" && "id" in m) { const bad = doorHeaders(m, over.headers); if (bad) return { status: 400, body: { jsonrpc: "2.0", ...id, error: { code: -32020, message: `Header mismatch: ${bad}` } } }; }
+    return this.door.answer(x, msg, was);
+  }
+  /** What waits for a yes, from every agent, oldest first. */
+  private asks(a: DevApp): { g: DevAgent; n: number }[] { return this.door.list(a).flatMap((g) => g.waits.filter((w) => w.state === "waiting" && w.at > this.X.now() - DEVELOPERS.door.waits_hours * 3600).map((w) => ({ g, n: w.n, at: w.at }))).sort((x, y) => x.at - y.at); }
   private get app(): DevApp | undefined { return this.X.app(this.at.app); }
   private spot(a: DevApp, id = this.at.place): DevSpot | undefined { return a.places.find((p) => p.id === id || p.doc.name.toLowerCase() === id.toLowerCase()); }
   private ok(text: string, json: unknown = { ok: true }): CliOut { return { code: 0, text, json }; }
@@ -132,6 +146,16 @@ export class DevCli {
         const can = X.eventsFor(a), ev = rest.length ? rest : can, bad = ev.find((e) => !DEV_EVENTS[e]); if (bad) return this.no(`${bad} is not an event. See: lynkdev events`, "events");
         a.hooks = a.hooks.filter((h) => h.url !== one); const r = X.addHook(a.id, ME, "test", one, ev, true); return r.ok ? this.ok(`Listening for ${ev.length} events.\nSecret: ${r.secret}`, { listening: r.hook.id, secret: r.secret, events: r.hook.events }) : this.no(CLI_WHY[r.why], r.why);
       }
+      case "agent": {
+        if (!p) return noPlace(); if (!one) return this.how(cmd); const lv = rest[0] === "look" || rest[0] === "ask" ? (rest.shift() as DoorLevel) : "ask", r = this.door.make(a.id, ME, one, rest.length ? rest : a.scopes, lv, p.id); if (!r.ok) return this.no(CLI_WHY[r.why], r.why); this.at.agent = r.key;
+        return this.ok(`"${r.agent.name}" may work in "${p.doc.name}"${lv === "ask" ? ", and each change waits for your yes" : " and only looks"}.\nKey: ${r.key}\n\nAn AI tool on this computer starts its door with: lynkdev door`, { agent: r.agent.name, key: r.key, level: lv });
+      }
+      case "agents": {
+        const l = this.door.list(a), w = this.asks(a).map((x, i) => ({ i: i + 1, name: x.g.name, y: x.g.waits.find((z) => z.n === x.n)! })); if (!l.length) return this.ok('No agents yet. Try: lynkdev agent "My agent"', { agents: [], waiting: [] });
+        return this.ok(`${this.table(l.map((g) => [g.name, g.level === "ask" ? "asks before each change" : "only looks", g.on ? "on" : "stopped", `${g.log.length} calls`]))}${w.length ? `\n\nWaiting for your yes\n${this.table(w.map((x) => [String(x.i), x.name, x.y.tool, JSON.stringify(x.y.args)]))}` : ""}`, { agents: l.map((g) => ({ name: g.name, level: g.level, on: g.on, log: g.log })), waiting: w.map((x) => ({ number: x.i, agent: x.name, tool: x.y.tool, args: x.y.args })) });
+      }
+      case "yes": case "no": { if (!/^[1-9]\d*$/.test(one)) return this.how(cmd); const x = this.asks(a)[Number(one) - 1]; if (!x) return this.no("Nothing waits with that number. See: lynkdev agents", "gone"); const r = this.door.decide(a.id, ME, x.g.id, x.n, cmd === "yes"); if (!r.ok) return this.no(CLI_WHY[r.why], r.why); return r.state === "refused" ? this.ok("It was not done.", { state: r.state }) : this.answer({ status: r.state === "done" ? 200 : 422, body: r.answer, again: false, id: "" }); }
+      case "remove": { if (!one) return this.how(cmd); const g = this.door.list(a).find((x) => x.name.toLowerCase() === one.toLowerCase()); return g ? this.said(this.door.remove(a.id, ME, g.id), `"${g.name}" is gone and its key no longer works.`) : this.no("There is no such agent. See: lynkdev agents", "gone"); }
       case "resend": { let n = 0; for (const h of a.hooks) { const r = X.resend(a.id, ME, h.id); if (r.ok) n += r.n; } return this.ok(n ? `${n} notices are sent again.` : "No notice failed.", { again: n }); }
       default: return this.how(cmd);
     }

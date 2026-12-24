@@ -9,7 +9,7 @@ def read(*p):
     with open(os.path.join(ROOT, *p), encoding="utf-8") as f: return f.read()
 
 
-PAGES = ["dev_apps", "dev_keys", "dev_requests", "dev_try", "dev_places", "dev_record", "dev_notices", "dev_usage", "dev_connected"]
+PAGES = ["dev_apps", "dev_keys", "dev_requests", "dev_try", "dev_places", "dev_record", "dev_agents", "dev_notices", "dev_usage", "dev_connected"]
 
 
 class DeveloperPages(unittest.TestCase):
@@ -40,6 +40,13 @@ class DeveloperPages(unittest.TestCase):
 
     def test_a_key_or_secret_is_never_kept_on_the_device(self):
         self.assertNotIn("keepValue", read("ts", "src", "devview.ts") + read("ts", "src", "devlive.ts"))
+
+    def test_on_beside_a_state_says_switched_on(self):
+        """English writes "On" for a day and for a switch; in other languages these are two words."""
+        import glob, json
+        here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        for f in glob.glob(os.path.join(here, "web", "office", "i18n", "*.json")):
+            with open(f, encoding="utf-8") as a, open(f.replace("office", "permissions"), encoding="utf-8") as b: self.assertEqual(json.load(a)["texts"]["ag_state_on"], json.load(b)["texts"]["pm_on"], f)
 
 
 if __name__ == "__main__":

@@ -73,6 +73,13 @@ test("Try a request sends the fields that were typed, reads, makes and changes o
   v.input("of:dp:f:try_record", "none"); v.act("of:dp:run"); assert.equal(v.dp.answer!.status, 404); assert.ok(page().includes(EN["dp_x_not_found"]!));
   v.input("of:dp:f:try_record", ""); v.act("of:dp:run"); assert.ok(Array.isArray((v.dp.answer!.body as { records: unknown[] }).records));
 });
+test("the AI agents page: an agent reads, asks, and the person's yes makes the record", () => {
+  const v = view(); v.act("of:dp:sample"); const page = (): string => v.draw("lynkdev", "dev_agents"), place = v.dp.app!.places[0]!; let h = page(); assert.ok(h.includes(EN["ag_waiting"]!) && h.includes("lynkdev door"));
+  const yes = /data-act="(of:dp:agentyes:[^"]+)"/.exec(h)![1]!, n = place.doc.records.length; v.act(yes); assert.equal(place.doc.records.length, n + 1); h = page(); assert.ok(h.includes(EN["ag_ok_done"]!) && !h.includes("agentyes"));
+  v.act("of:dp:agentread"); assert.ok(page().includes("sample-")); v.act("of:dp:agentask"); v.act(/data-act="(of:dp:agentno:[^"]+)"/.exec(page())![1]!); assert.equal(place.doc.records.length, n + 1);
+  v.input("of:dp:f:agname", "Reader"); v.input("of:dp:f:aglevel", "look"); v.act("of:dp:tick:agent|pos:sales.read"); v.act("of:dp:agentmake"); assert.ok(page().includes(EN["dp_once"]!)); assert.equal(v.dp.app!.agents.length, 2);
+  v.act(`of:dp:agentstop:${v.dp.app!.agents[1]!.id}`); assert.ok(page().includes(EN["ag_state_stopped"]!)); v.act(`of:dp:agentgone:${v.dp.app!.agents[1]!.id}`); assert.equal(v.dp.app!.agents.length, 1); assert.ok(!/MISSING:/.test(page()));
+});
 test("the service desk starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
   const v = view();
   for (const p of SD_PAGES) assert.ok(!v.draw("lynkcrm", p).includes(EN["sd_sample_on"]!), `${p} shows no sample before it is loaded`);
