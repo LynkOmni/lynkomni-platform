@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "e0e8fbceb345169314c59b67d1f68bb0d06383badd8ec97516d722588d0b61df",
+ "source_sha256": "296820a6c991af204390ccb040ec5d98e144ad4a4bcacc51352956da6bc67ea5",
  "texts": {
   "hub_act_add_keys": "Kulcsok hozzáadva",
   "hub_act_approve": "Jóváhagyva",
@@ -223,6 +223,7 @@
   "hub_slot_bank_feeds": "Bankszámlakivonat-adatfolyamok",
   "hub_slot_document_reading": "Dokumentumolvasás",
   "hub_slot_tax_filing": "Adóbevallások benyújtása",
-  "hub_slot_mail_calendar": "E-mail- és naptárkapcsolat"
+  "hub_slot_mail_calendar": "E-mail- és naptárkapcsolat",
+  "hub_slot_vehicle_register": "Járműnyilvántartások"
  }
 }

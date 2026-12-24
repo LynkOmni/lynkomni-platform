@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "e0e8fbceb345169314c59b67d1f68bb0d06383badd8ec97516d722588d0b61df",
+ "source_sha256": "296820a6c991af204390ccb040ec5d98e144ad4a4bcacc51352956da6bc67ea5",
  "texts": {
   "hub_act_add_keys": "Okhiye bangeziwe",
   "hub_act_approve": "Kuvunyiwe",
@@ -223,6 +223,7 @@
   "hub_slot_bank_feeds": "Imifudlana yezitatimende zasebhange",
   "hub_slot_document_reading": "Ukufundwa kwamadokhumenti",
   "hub_slot_tax_filing": "Ukufakwa kwezimemezelo zentela",
-  "hub_slot_mail_calendar": "Ukuxhumana kwe-imeyili nekhalenda"
+  "hub_slot_mail_calendar": "Ukuxhumana kwe-imeyili nekhalenda",
+  "hub_slot_vehicle_register": "Amarejista ezimoto"
  }
 }

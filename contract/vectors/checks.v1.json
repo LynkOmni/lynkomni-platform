@@ -13,6 +13,12 @@
    "attend.was_this_you",
    "attend.visitor"
   ],
+  "lynkmotion_land": [
+   "motion.paper",
+   "motion.walk_round",
+   "motion.start_work",
+   "motion.vehicle_register"
+  ],
   "lynkqueue": [
    "queue.ticket",
    "queue.staff_pattern"
@@ -20,6 +26,10 @@
   "lynksurvey": [
    "survey.answer",
    "survey.results"
+  ],
+  "lynktrace": [
+   "trace.hand_over",
+   "trace.custody"
   ]
  },
  "cases": [
@@ -456,6 +466,342 @@
    },
    "kind": "account.phone_owner",
    "native": "sent"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "motion.paper",
+    "native": "ok",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.paper",
+   "native": "ok"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "motion.paper",
+    "native": "ends_soon",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.paper",
+   "native": "ends_soon"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "motion.paper",
+    "native": "ended",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.paper",
+   "native": "ended"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "motion.paper",
+    "native": "missing",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.paper",
+   "native": "missing"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "motion.walk_round",
+    "native": "clean",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.walk_round",
+   "native": "clean"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "motion.walk_round",
+    "native": "minor",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.walk_round",
+   "native": "minor"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "motion.walk_round",
+    "native": "unsafe",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.walk_round",
+   "native": "unsafe"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "motion.walk_round",
+    "native": "not_done",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.walk_round",
+   "native": "not_done"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "motion.start_work",
+    "native": "ready",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.start_work",
+   "native": "ready"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "motion.start_work",
+    "native": "blocked",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.start_work",
+   "native": "blocked"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "motion.start_work",
+    "native": "look",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.start_work",
+   "native": "look"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "motion.start_work",
+    "native": "waiting",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.start_work",
+   "native": "waiting"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "motion.vehicle_register",
+    "native": "matches",
+    "person_decides": false,
+    "record": "LOVER",
+    "result": "passed",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.vehicle_register",
+   "native": "matches"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "motion.vehicle_register",
+    "native": "differs",
+    "person_decides": true,
+    "record": "LOVER",
+    "result": "please_check",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.vehicle_register",
+   "native": "differs"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "motion.vehicle_register",
+    "native": "reported_stolen",
+    "person_decides": true,
+    "record": "LOVER",
+    "result": "please_check",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.vehicle_register",
+   "native": "reported_stolen"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "motion.vehicle_register",
+    "native": "not_known",
+    "person_decides": true,
+    "record": "LOVER",
+    "result": "please_check",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.vehicle_register",
+   "native": "not_known"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "motion.vehicle_register",
+    "native": "sent",
+    "person_decides": false,
+    "record": "LOVER",
+    "result": "waiting",
+    "service": "lynkmotion_land"
+   },
+   "kind": "motion.vehicle_register",
+   "native": "sent"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "trace.hand_over",
+    "native": "sealed",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynktrace"
+   },
+   "kind": "trace.hand_over",
+   "native": "sealed"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "trace.hand_over",
+    "native": "gap",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynktrace"
+   },
+   "kind": "trace.hand_over",
+   "native": "gap"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "trace.hand_over",
+    "native": "no_proof",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynktrace"
+   },
+   "kind": "trace.hand_over",
+   "native": "no_proof"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "trace.custody",
+    "native": "whole",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynktrace"
+   },
+   "kind": "trace.custody",
+   "native": "whole"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "trace.custody",
+    "native": "gap",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynktrace"
+   },
+   "kind": "trace.custody",
+   "native": "gap"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "trace.custody",
+    "native": "changed",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynktrace"
+   },
+   "kind": "trace.custody",
+   "native": "changed"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "trace.custody",
+    "native": "none",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "lynktrace"
+   },
+   "kind": "trace.custody",
+   "native": "none"
   }
  ],
  "description": "Shared cases for LynkCheck's one check engine (catalog/checks.v1.json): every built kind with each of its own outcomes and the result the Python reference gives. Generated by tools/checks_vectors.py.",
