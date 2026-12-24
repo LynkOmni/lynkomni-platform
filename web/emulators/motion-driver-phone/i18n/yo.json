@@ -6,9 +6,9 @@
  "native": "Yorùbá",
  "source_sha256": "c895432f01b12b965aa8cfc9117ec5dd98dd5bb7d64d0f37ca47e8cd5971710a",
  "texts": {
-  "mdp_all_ok": "Kò sí nǹkan láti jábọ̀. O lè wakọ̀.",
+  "mdp_all_ok": "Kò sí nǹkan láti jábọ̀. Ẹ lè wakọ̀.",
   "mdp_arrive": "Mo ti dé",
-  "mdp_blocked": "O kò lè gbéra: a ti sàmì sí ọkọ̀ náà pé kò ní ààbò.",
+  "mdp_blocked": "Ẹ kò lè gbéra: a ti sàmì sí ọkọ̀ náà pé kò ní ààbò.",
   "mdp_check": "Àyẹ̀wò kí ìrìn tó bẹ̀rẹ̀",
   "mdp_checked": "A ti ṣàyẹ̀wò lónìí",
   "mdp_code": "Kóòdù oníbàárà",
@@ -26,7 +26,7 @@
   "mdp_jobs": "Àwọn iṣẹ́",
   "mdp_km": "Kìlómítà {n} lórí mítà",
   "mdp_minor": "Àbùkù kékeré",
-  "mdp_minor_note": "Àwọn àbùkù kékeré wà nínú àtòkọ àtúnṣe. O lè wakọ̀.",
+  "mdp_minor_note": "Àwọn àbùkù kékeré wà nínú àtòkọ àtúnṣe. Ẹ lè wakọ̀.",
   "mdp_no_jobs": "Kò sí iṣẹ́ báyìí.",
   "mdp_photo": "Fọ́tò ẹrù",
   "mdp_r_address_problem": "Ìṣòro àdírẹ́sì",
@@ -45,7 +45,7 @@
   "mdp_today": "Òní",
   "mdp_unsafe": "Kò ní ààbò",
   "mdp_unsafe_note": "Má ṣe wa ọkọ̀ yìí. Yóò dúró títí tí a ó fi tún un ṣe tí alábòójútó yóò sì gbà.",
-  "mdp_vehicle": "Ọkọ̀ rẹ",
+  "mdp_vehicle": "Ọkọ̀ yín",
   "title": "Fóònù awakọ̀ LynkMotion"
  }
 }
