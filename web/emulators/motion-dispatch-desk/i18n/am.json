@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "c584d083b085db1484eb71517391cab6d7275002f58a7c9f6f5668d7d48169ab",
+ "source_sha256": "e847ecc1ba094d6ed6b6accf1dd30e8ec466df2c916481799dec2b0824f628fb",
  "texts": {
   "mdd_away": "{n} ኪሜ ርቀት፣ ክፍት ሥራዎች፦ {m}",
   "mdd_board": "የስምሪት ሰሌዳ",
@@ -22,6 +22,8 @@
   "mdd_left_hours": "ከሰዓቱ ጋር አይገጥምም",
   "mdd_left_load": "ከጭነቱ ጋር አይገጥምም",
   "mdd_left_out": "ያልተካተቱ",
+  "mdd_left_road": "ይህ ተሽከርካሪ የሚሄድበት መንገድ የለም",
+  "mdd_left_size": "ተሽከርካሪው ለዚህ ቦታ በጣም ትልቅ ነው",
   "mdd_none": "እዚህ ምንም ሥራ የለም።",
   "mdd_offer_to": "ለ{name} አቅርብ",
   "mdd_offered_wait": "ለ{name} ቀርቧል። ማንም ካልመለሰ በራሱ ይመለሳል።",

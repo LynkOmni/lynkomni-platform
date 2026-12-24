@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "53fe20c17d3b34fea2ea52edb7c1fd9ef9694e0837d1dc4cc8d8ff3d90c3a685",
+ "source_sha256": "819edfd6da78c451c67c3545c170b228620d862648541b007ddf6caade4cde99",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -8769,6 +8769,13 @@
   "dv_why_unsafe": "請先修好危險故障。",
   "of_page_dv_ask": "詢問車隊情況",
   "of_page_dv_costs": "燃料和費用",
-  "of_page_dv_fleet": "車輛"
+  "of_page_dv_fleet": "車輛",
+  "dv_height": "高度(公分)",
+  "dv_length": "長度(公分)",
+  "dv_size": "路線所用尺寸",
+  "dv_size_rule": "對車輛來說太低、太窄、太短或承重不足的地點和道路不會列入路線。",
+  "dv_weight": "載貨總重(公斤)",
+  "dv_why_size": "請輸入整數公分和公斤。",
+  "dv_width": "寬度(公分)"
  }
 }

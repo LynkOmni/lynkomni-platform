@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "c584d083b085db1484eb71517391cab6d7275002f58a7c9f6f5668d7d48169ab",
+ "source_sha256": "e847ecc1ba094d6ed6b6accf1dd30e8ec466df2c916481799dec2b0824f628fb",
  "texts": {
   "mdd_away": "{n} কিমি দূরে, খোলা কাজ: {m}",
   "mdd_board": "ডিসপ্যাচ বোর্ড",
@@ -22,6 +22,8 @@
   "mdd_left_hours": "সময়ে আঁটে না",
   "mdd_left_load": "বোঝায় আঁটে না",
   "mdd_left_out": "বাদ পড়েছে",
+  "mdd_left_road": "এই গাড়ির চলার মতো রাস্তা নেই",
+  "mdd_left_size": "এই জায়গার জন্য গাড়িটি বেশি বড়",
   "mdd_none": "এখানে কোনো কাজ নেই।",
   "mdd_offer_to": "{name}-কে প্রস্তাব দিন",
   "mdd_offered_wait": "{name}-কে প্রস্তাব দেওয়া হয়েছে। কেউ উত্তর না দিলে এটি নিজে থেকেই ফিরে আসে।",

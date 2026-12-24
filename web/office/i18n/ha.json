@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "53fe20c17d3b34fea2ea52edb7c1fd9ef9694e0837d1dc4cc8d8ff3d90c3a685",
+ "source_sha256": "819edfd6da78c451c67c3545c170b228620d862648541b007ddf6caade4cde99",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -8769,6 +8769,13 @@
   "dv_why_unsafe": "Fara gyara matsala mai haɗari.",
   "of_page_dv_ask": "Tambaya game da motoci",
   "of_page_dv_costs": "Mai da kuɗin kashewa",
-  "of_page_dv_fleet": "Motoci"
+  "of_page_dv_fleet": "Motoci",
+  "dv_height": "Tsawo sama (cm)",
+  "dv_length": "Tsawo (cm)",
+  "dv_size": "Girman mota don hanyoyi",
+  "dv_size_rule": "Wuri ko hanya da ta yi ƙasa, ƙunci, gajarta ko rauni ga motar ba za a saka ta a hanyarta ba.",
+  "dv_weight": "Nauyi tare da kaya (kg)",
+  "dv_why_size": "Rubuta cikakken cm da kg.",
+  "dv_width": "Faɗi (cm)"
  }
 }

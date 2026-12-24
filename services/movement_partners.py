@@ -25,16 +25,31 @@ class VehicleDataProvider:
     def unlink(self, link_id):
         raise NotImplementedError
 
+    def readings(self, link_id):
+        """The vehicle's own positions as the maker's JSON, and how its fields are named (core/tracker_in.py source "fields")."""
+        raise NotImplementedError
+
 
 class SandboxVehicleData(VehicleDataProvider):
     """SANDBOX: no carmaker is connected yet; a link is refused without consent and answered "sandbox" otherwise."""
+    def __init__(self):
+        self.links = set()
+
     def link(self, vehicle_ref, owner_consent_id):
         if not owner_consent_id:
             return {"ok": False, "reason": "consent_missing"}
+        self.links.add(f"sandbox-{vehicle_ref}")
         return {"ok": True, "link_id": f"sandbox-{vehicle_ref}", "status": "sandbox"}
 
     def unlink(self, link_id):
+        self.links.discard(link_id)
         return {"ok": True, "link_id": link_id, "status": "sandbox"}
+
+    def readings(self, link_id):
+        if link_id not in self.links:
+            raise PermissionError("the owner's link has ended")
+        return ('[{"at":"2026-12-24T08:15:30Z","pos":{"lat":-1.944,"lon":30.0619},"kmh":42.5,"ignition":true}]',
+                {"names": {"lat": "pos.lat", "lon": "pos.lon", "t": "at", "speed": "kmh", "engine_on": "ignition"}, "speed": "kmh", "time": "iso"})
 
 
 class MonitoringCentre:

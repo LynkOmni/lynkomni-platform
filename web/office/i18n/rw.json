@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "53fe20c17d3b34fea2ea52edb7c1fd9ef9694e0837d1dc4cc8d8ff3d90c3a685",
+ "source_sha256": "819edfd6da78c451c67c3545c170b228620d862648541b007ddf6caade4cde99",
  "texts": {
   "acl_accounts_added": "Konti {n} zongewemo.",
   "acl_accounts_how": "Ongeramo konti zose ukeneye: andika imwe kuri buri murongo, ongeramo imirongo, cyangwa uzishyiremo uzikuye ku mbonerahamwe.",
@@ -8769,6 +8769,13 @@
   "dv_why_unsafe": "Banza ukemure ikibazo giteje akaga.",
   "of_page_dv_ask": "Baza ku binyabiziga",
   "of_page_dv_costs": "Lisansi n'ikiguzi",
-  "of_page_dv_fleet": "Ibinyabiziga"
+  "of_page_dv_fleet": "Ibinyabiziga",
+  "dv_height": "Ubuhagarike (cm)",
+  "dv_length": "Uburebure (cm)",
+  "dv_size": "Ibipimo by'inzira",
+  "dv_size_rule": "Ahantu cyangwa umuhanda uri hasi, muto, mugufi cyangwa udakomeye bihagije ku kinyabiziga ntushyirwa mu nzira yacyo.",
+  "dv_weight": "Uburemere hamwe n'umuzigo (kg)",
+  "dv_why_size": "Andika cm na kg byuzuye.",
+  "dv_width": "Ubugari (cm)"
  }
 }

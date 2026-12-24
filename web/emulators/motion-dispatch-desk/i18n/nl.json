@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "c584d083b085db1484eb71517391cab6d7275002f58a7c9f6f5668d7d48169ab",
+ "source_sha256": "e847ecc1ba094d6ed6b6accf1dd30e8ec466df2c916481799dec2b0824f628fb",
  "texts": {
   "mdd_away": "{n} km verderop, open opdrachten: {m}",
   "mdd_board": "Planbord",
@@ -22,6 +22,8 @@
   "mdd_left_hours": "Past niet in de uren",
   "mdd_left_load": "Past niet in de lading",
   "mdd_left_out": "Niet ingepland",
+  "mdd_left_road": "Geen weg die dit voertuig mag gebruiken",
+  "mdd_left_size": "Het voertuig is te groot voor deze plek",
   "mdd_none": "Geen opdrachten hier.",
   "mdd_offer_to": "Aanbieden aan {name}",
   "mdd_offered_wait": "Aangeboden aan {name}. Hij komt vanzelf terug als niemand antwoordt.",

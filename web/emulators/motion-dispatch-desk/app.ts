@@ -48,12 +48,13 @@ const DEPOT = [0, 0] as const;
 const now = (): number => Math.floor(Date.now() / 1000);
 const me = (): string => (GATE.role() === "owner" ? "o1" : "m1");
 let D = new LiveDispatch(PEOPLE, now), NUM: Record<string, number> = {}, CREW: DsDriver[] = [];
+const SIZE: Record<string, { h_cm: number }> = { d1: { h_cm: 260 }, d2: { h_cm: 190 } };   // 1048 is a garage 210 cm high: Jean's van is too high for it, Aline's car is not
 function seed(): void {
   D = new LiveDispatch(PEOPLE, now); NUM = {};
   CREW = [{ id: "d1", on_duty: true, place: [0, 5_000], room: 10, skills: [] }, { id: "d2", on_duty: true, place: [0, 40_000], room: 4, skills: [] }, { id: "d3", on_duty: false, place: null, room: 10, skills: [] }];
   const t0 = now();
-  ([[1042, 1, 2], [1043, 2, 1], [1044, 3, 3], [1045, 4, 2], [1046, 5, 1], [1047, 2, 12]] as const).forEach(([n, far, load]) => {
-    const id = D.add({ ref: `job-${n}`, place: [0, far * 10_000], load, stay_s: 300, proof: "code", ...(n === 1045 ? { from: t0, to: t0 + 1800 } : {}), by: "m1" }).id!;
+  ([[1042, 1, 2], [1043, 2, 1], [1044, 3, 3], [1045, 4, 2], [1046, 5, 1], [1047, 2, 12], [1048, 3, 1]] as const).forEach(([n, far, load]) => {
+    const id = D.add({ ref: `job-${n}`, place: [0, far * 10_000], load, stay_s: 300, proof: "code", ...(n === 1045 ? { from: t0, to: t0 + 1800 } : {}), ...(n === 1048 ? { limit: { h_cm: 210 } } : {}), by: "m1" }).id!;
     NUM[id] = n;
   });
   const [a, b, , , e] = D.jobs.map((j) => j.id);
@@ -61,7 +62,7 @@ function seed(): void {
   D.offer(b!, "d1", "m1");                                                              // 1043: offered, not answered yet
   D.offer(e!, "d2", "m1"); D.answer(e!, "d2", true); D.mark({ job: e!, driver: "d2", state: "on_the_way" });   // 1046: Aline is on the way
 }
-const AREA: Record<number, string> = { 1042: "area_1", 1043: "area_2", 1044: "area_3", 1045: "area_1", 1046: "area_2", 1047: "area_3" };
+const AREA: Record<number, string> = { 1042: "area_1", 1043: "area_2", 1044: "area_3", 1045: "area_1", 1046: "area_2", 1047: "area_3", 1048: "area_1" };
 const job = (): DsJob | undefined => D.job(S.open);
 const num = (j: DsJob): string => t("mdd_job", { n: NUM[j.id] ?? 0 });
 const area = (j: DsJob): string => t(AREA[NUM[j.id] ?? 0] ?? "area_1");
@@ -116,13 +117,13 @@ function plan(): DsPlan | null {
   const d = CREW.find((x) => x.id === S.who && x.on_duty && x.place);
   if (!d || GATE.limited) return null;
   const carrying = D.open(d.id).reduce((s, x) => s + x.load, 0);
-  return dsRoute({ start: d.place!, leave: now(), speed: "vehicle", room: d.room - carrying, hours_s: 8 * 3600, back: DEPOT, stops: D.jobs.filter((j) => j.state === "waiting").map((j) => ({ id: j.id, place: j.place, from: j.from, to: j.to, stay_s: j.stay_s, load: j.load })) });
+  return dsRoute({ start: d.place!, leave: now(), speed: "vehicle", size: SIZE[d.id] ?? {}, room: d.room - carrying, hours_s: 8 * 3600, back: DEPOT, stops: D.jobs.filter((j) => j.state === "waiting").map((j) => ({ id: j.id, place: j.place, from: j.from, to: j.to, stay_s: j.stay_s, load: j.load, ...(j.limit ? { limit: j.limit } : {}) })) });
 }
 function route(): string {
   const p = plan(), duty = CREW.filter((d) => d.on_duty);
   const pick = `<div class="acts" role="group" aria-label="${esc(t("mdd_drivers"))}">${duty.map((d) => `<button class="secondary" data-act="who:${d.id}" aria-pressed="${S.who === d.id}">${esc(NAME[d.id] ?? "")}</button>`).join("")}</div>`;
   const stops = p && p.stops.length ? `<ol data-order="fixed" data-why="steps">${p.stops.map((s) => { const j = D.job(s.job)!; return `<li class="row"><div><strong>${esc(num(j))}</strong><span class="sub">${esc(area(j))} · ${esc(t("mdd_stop_line", { time: C.clock(s.arrive * 1000), n: km(s.metres) }))}</span></div>${s.late_s ? `<span class="tag">${esc(t("mdd_late_by", { n: Math.ceil(s.late_s / 60) }))}</span>` : ""}</li>`; }).join("")}</ol><p><strong>${esc(t("mdd_total", { n: km(p.metres), time: C.clock(p.ends * 1000) }))}</strong></p>` : `<p class="sub">${esc(t("mdd_none"))}</p>`;
-  const left = p && p.left_out.length ? `<section class="card" aria-labelledby="c_left"><h3 id="c_left">${esc(t("mdd_left_out"))}</h3>${p.left_out.map((l) => `<div class="row"><div><strong>${esc(num(D.job(l.job)!))}</strong><span class="sub">${esc(t(l.why === "load" ? "mdd_left_load" : "mdd_left_hours"))}</span></div></div>`).join("")}</section>` : "";
+  const left = p && p.left_out.length ? `<section class="card" aria-labelledby="c_left"><h3 id="c_left">${esc(t("mdd_left_out"))}</h3>${p.left_out.map((l) => `<div class="row"><div><strong>${esc(num(D.job(l.job)!))}</strong><span class="sub">${esc(t({ load: "mdd_left_load", hours: "mdd_left_hours", too_many: "mdd_left_hours", size: "mdd_left_size", no_road: "mdd_left_road" }[l.why]))}</span></div></div>`).join("")}</section>` : "";
   return `${backLink()}<h2>${esc(t("mdd_route"))}</h2>${noticeHtml(t, { level: "info", text: t("mdd_route_note") })}${pick}<section class="card" aria-label="${esc(t("ppl_estimate"))}"><p><span class="tag">${esc(t("ppl_estimate"))}</span></p>${stops}</section>${left}`;
 }
 

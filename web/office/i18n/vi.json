@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "53fe20c17d3b34fea2ea52edb7c1fd9ef9694e0837d1dc4cc8d8ff3d90c3a685",
+ "source_sha256": "819edfd6da78c451c67c3545c170b228620d862648541b007ddf6caade4cde99",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -8769,6 +8769,13 @@
   "dv_why_unsafe": "Hãy sửa lỗi nguy hiểm trước.",
   "of_page_dv_ask": "Hỏi về đội xe",
   "of_page_dv_costs": "Nhiên liệu và chi phí",
-  "of_page_dv_fleet": "Xe"
+  "of_page_dv_fleet": "Xe",
+  "dv_height": "Chiều cao (cm)",
+  "dv_length": "Chiều dài (cm)",
+  "dv_size": "Kích thước cho tuyến đường",
+  "dv_size_rule": "Nơi hoặc đường quá thấp, hẹp, ngắn hoặc yếu so với xe sẽ không nằm trong tuyến.",
+  "dv_weight": "Trọng lượng khi chở hàng (kg)",
+  "dv_why_size": "Nhập số cm và kg nguyên.",
+  "dv_width": "Chiều rộng (cm)"
  }
 }

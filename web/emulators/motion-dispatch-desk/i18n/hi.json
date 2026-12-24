@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "c584d083b085db1484eb71517391cab6d7275002f58a7c9f6f5668d7d48169ab",
+ "source_sha256": "e847ecc1ba094d6ed6b6accf1dd30e8ec466df2c916481799dec2b0824f628fb",
  "texts": {
   "mdd_away": "{n} किमी दूर, खुले काम: {m}",
   "mdd_board": "डिस्पैच बोर्ड",
@@ -22,6 +22,8 @@
   "mdd_left_hours": "घंटों में नहीं समाता",
   "mdd_left_load": "भार में नहीं समाता",
   "mdd_left_out": "छूटे हुए",
+  "mdd_left_road": "इस वाहन के लिए कोई सड़क नहीं",
+  "mdd_left_size": "वाहन इस जगह के लिए बहुत बड़ा है",
   "mdd_none": "यहाँ कोई काम नहीं है।",
   "mdd_offer_to": "{name} को दें",
   "mdd_offered_wait": "{name} को प्रस्तावित। कोई जवाब न दे तो यह अपने आप वापस आ जाता है।",

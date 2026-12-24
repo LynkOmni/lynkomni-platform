@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "53fe20c17d3b34fea2ea52edb7c1fd9ef9694e0837d1dc4cc8d8ff3d90c3a685",
+ "source_sha256": "819edfd6da78c451c67c3545c170b228620d862648541b007ddf6caade4cde99",
  "texts": {
   "acl_accounts_added": "{n} cuentas añadidas.",
   "acl_accounts_how": "Añade todas las cuentas que necesites: escribe una por fila, añade filas o pégalas desde una hoja de cálculo.",
@@ -8769,6 +8769,13 @@
   "dv_why_unsafe": "Repare primero el fallo peligroso.",
   "of_page_dv_ask": "Preguntar por la flota",
   "of_page_dv_costs": "Combustible y costes",
-  "of_page_dv_fleet": "Vehículos"
+  "of_page_dv_fleet": "Vehículos",
+  "dv_height": "Altura (cm)",
+  "dv_length": "Longitud (cm)",
+  "dv_size": "Medidas para las rutas",
+  "dv_size_rule": "Un lugar o una carretera demasiado bajos, estrechos, cortos o débiles para el vehículo quedan fuera de su ruta.",
+  "dv_weight": "Peso con la carga (kg)",
+  "dv_why_size": "Escriba cm y kg enteros.",
+  "dv_width": "Anchura (cm)"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "53fe20c17d3b34fea2ea52edb7c1fd9ef9694e0837d1dc4cc8d8ff3d90c3a685",
+ "source_sha256": "819edfd6da78c451c67c3545c170b228620d862648541b007ddf6caade4cde99",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -8769,6 +8769,13 @@
   "dv_why_unsafe": "先に危険な故障を直してください。",
   "of_page_dv_ask": "車両について質問",
   "of_page_dv_costs": "燃料と費用",
-  "of_page_dv_fleet": "車両"
+  "of_page_dv_fleet": "車両",
+  "dv_height": "高さ(cm)",
+  "dv_length": "長さ(cm)",
+  "dv_size": "ルート用のサイズ",
+  "dv_size_rule": "車両に対して低い、狭い、短い、または弱い場所や道路はルートから外します。",
+  "dv_weight": "積載時の重量(kg)",
+  "dv_why_size": "cmとkgは整数で入力してください。",
+  "dv_width": "幅(cm)"
  }
 }

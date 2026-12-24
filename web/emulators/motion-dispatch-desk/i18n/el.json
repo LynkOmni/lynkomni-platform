@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "c584d083b085db1484eb71517391cab6d7275002f58a7c9f6f5668d7d48169ab",
+ "source_sha256": "e847ecc1ba094d6ed6b6accf1dd30e8ec466df2c916481799dec2b0824f628fb",
  "texts": {
   "mdd_away": "{n} χλμ. μακριά, ανοιχτές εργασίες: {m}",
   "mdd_board": "Πίνακας αποστολών",
@@ -22,6 +22,8 @@
   "mdd_left_hours": "Δεν χωρά στις ώρες",
   "mdd_left_load": "Δεν χωρά στο φορτίο",
   "mdd_left_out": "Έμειναν εκτός",
+  "mdd_left_road": "Κανένας δρόμος για αυτό το όχημα",
+  "mdd_left_size": "Το όχημα είναι πολύ μεγάλο για αυτό το μέρος",
   "mdd_none": "Δεν υπάρχουν εργασίες εδώ.",
   "mdd_offer_to": "Πρόταση σε {name}",
   "mdd_offered_wait": "Προτάθηκε σε {name}. Επιστρέφει μόνη της αν δεν απαντήσει κανείς.",

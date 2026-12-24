@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "53fe20c17d3b34fea2ea52edb7c1fd9ef9694e0837d1dc4cc8d8ff3d90c3a685",
+ "source_sha256": "819edfd6da78c451c67c3545c170b228620d862648541b007ddf6caade4cde99",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als je nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -8769,6 +8769,13 @@
   "dv_why_unsafe": "Repareer eerst het gevaarlijke gebrek.",
   "of_page_dv_ask": "Vragen over het wagenpark",
   "of_page_dv_costs": "Brandstof en kosten",
-  "of_page_dv_fleet": "Voertuigen"
+  "of_page_dv_fleet": "Voertuigen",
+  "dv_height": "Hoogte (cm)",
+  "dv_length": "Lengte (cm)",
+  "dv_size": "Maten voor routes",
+  "dv_size_rule": "Een plek of weg die te laag, te smal, te kort of te zwak is voor het voertuig, blijft buiten de route.",
+  "dv_weight": "Gewicht met lading (kg)",
+  "dv_why_size": "Typ hele cm en kg.",
+  "dv_width": "Breedte (cm)"
  }
 }

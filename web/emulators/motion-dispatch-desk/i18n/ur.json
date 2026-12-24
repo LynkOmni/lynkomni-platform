@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "c584d083b085db1484eb71517391cab6d7275002f58a7c9f6f5668d7d48169ab",
+ "source_sha256": "e847ecc1ba094d6ed6b6accf1dd30e8ec466df2c916481799dec2b0824f628fb",
  "texts": {
   "mdd_away": "{n} کلومیٹر دور، کھلے کام: {m}",
   "mdd_board": "ڈسپیچ بورڈ",
@@ -22,6 +22,8 @@
   "mdd_left_hours": "اوقات میں نہیں سماتا",
   "mdd_left_load": "بوجھ میں نہیں سماتا",
   "mdd_left_out": "شامل نہیں",
+  "mdd_left_road": "اس گاڑی کے لیے کوئی سڑک نہیں",
+  "mdd_left_size": "گاڑی اس جگہ کے لیے بہت بڑی ہے",
   "mdd_none": "یہاں کوئی کام نہیں۔",
   "mdd_offer_to": "{name} کو پیش کریں",
   "mdd_offered_wait": "{name} کو پیش کیا گیا۔ اگر کوئی جواب نہ دے تو خود واپس آ جاتا ہے۔",

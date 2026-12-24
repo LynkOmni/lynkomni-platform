@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "53fe20c17d3b34fea2ea52edb7c1fd9ef9694e0837d1dc4cc8d8ff3d90c3a685",
+ "source_sha256": "819edfd6da78c451c67c3545c170b228620d862648541b007ddf6caade4cde99",
  "texts": {
   "acl_accounts_added": "נוספו {n} חשבונות.",
   "acl_accounts_how": "הוסיפו כמה חשבונות שצריך: הקלידו אחד בכל שורה, הוסיפו שורות או הדביקו אותם מגיליון אלקטרוני.",
@@ -8769,6 +8769,13 @@
   "dv_why_unsafe": "תקנו קודם את התקלה המסוכנת.",
   "of_page_dv_ask": "שאלות על צי הרכב",
   "of_page_dv_costs": "דלק ועלויות",
-  "of_page_dv_fleet": "כלי רכב"
+  "of_page_dv_fleet": "כלי רכב",
+  "dv_height": "גובה (ס\"מ)",
+  "dv_length": "אורך (ס\"מ)",
+  "dv_size": "מידות למסלולים",
+  "dv_size_rule": "מקום או כביש נמוך, צר, קצר או חלש מדי לרכב נשאר מחוץ למסלול.",
+  "dv_weight": "משקל עם המטען (ק\"ג)",
+  "dv_why_size": "הקלידו מספרים שלמים של ס\"מ וק\"ג.",
+  "dv_width": "רוחב (ס\"מ)"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "53fe20c17d3b34fea2ea52edb7c1fd9ef9694e0837d1dc4cc8d8ff3d90c3a685",
+ "source_sha256": "819edfd6da78c451c67c3545c170b228620d862648541b007ddf6caade4cde99",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -8769,6 +8769,13 @@
   "dv_why_unsafe": "Először javíttassa meg a veszélyes hibát.",
   "of_page_dv_ask": "Kérdések a flottáról",
   "of_page_dv_costs": "Üzemanyag és költségek",
-  "of_page_dv_fleet": "Járművek"
+  "of_page_dv_fleet": "Járművek",
+  "dv_height": "Magasság (cm)",
+  "dv_length": "Hosszúság (cm)",
+  "dv_size": "Méretek az útvonalhoz",
+  "dv_size_rule": "A járműhöz túl alacsony, keskeny, rövid vagy gyenge hely és út kimarad az útvonalából.",
+  "dv_weight": "Súly rakománnyal (kg)",
+  "dv_why_size": "Egész cm és kg értéket írjon be.",
+  "dv_width": "Szélesség (cm)"
  }
 }

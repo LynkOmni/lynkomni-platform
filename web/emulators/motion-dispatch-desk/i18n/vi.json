@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "c584d083b085db1484eb71517391cab6d7275002f58a7c9f6f5668d7d48169ab",
+ "source_sha256": "e847ecc1ba094d6ed6b6accf1dd30e8ec466df2c916481799dec2b0824f628fb",
  "texts": {
   "mdd_away": "Cách {n} km, việc đang mở: {m}",
   "mdd_board": "Bảng điều phối",
@@ -22,6 +22,8 @@
   "mdd_left_hours": "Không vừa số giờ",
   "mdd_left_load": "Không vừa tải trọng",
   "mdd_left_out": "Bị để lại",
+  "mdd_left_road": "Không có đường nào xe này được đi",
+  "mdd_left_size": "Xe quá lớn so với nơi này",
   "mdd_none": "Không có việc nào ở đây.",
   "mdd_offer_to": "Đề nghị cho {name}",
   "mdd_offered_wait": "Đã đề nghị cho {name}. Việc sẽ tự quay lại nếu không ai trả lời.",

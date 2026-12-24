@@ -8762,5 +8762,12 @@
  "dv_q_drove_most": "Which vehicle drove the farthest?",
  "dv_about_driver": "LynkAssist does not answer about a driver. Ask about vehicles.",
  "dv_not_understood": "LynkAssist did not understand. Choose one of these:",
- "dv_from_records": "From {n} records"
+ "dv_from_records": "From {n} records",
+ "dv_size": "Size for routes",
+ "dv_size_rule": "A place or a road that is too low, narrow, short or weak for the vehicle is left out of its route.",
+ "dv_height": "Height (cm)",
+ "dv_width": "Width (cm)",
+ "dv_length": "Length (cm)",
+ "dv_weight": "Weight with its load (kg)",
+ "dv_why_size": "Type whole cm and kg."
 }

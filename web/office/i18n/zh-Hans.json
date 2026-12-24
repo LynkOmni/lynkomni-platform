@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "53fe20c17d3b34fea2ea52edb7c1fd9ef9694e0837d1dc4cc8d8ff3d90c3a685",
+ "source_sha256": "819edfd6da78c451c67c3545c170b228620d862648541b007ddf6caade4cde99",
  "texts": {
   "acl_accounts_added": "已添加 {n} 个账户。",
   "acl_accounts_how": "按需添加任意数量的账户：每行输入一个、添加行，或从电子表格粘贴。",
@@ -8769,6 +8769,13 @@
   "dv_why_unsafe": "请先修好危险故障。",
   "of_page_dv_ask": "询问车队情况",
   "of_page_dv_costs": "燃料和费用",
-  "of_page_dv_fleet": "车辆"
+  "of_page_dv_fleet": "车辆",
+  "dv_height": "高度(厘米)",
+  "dv_length": "长度(厘米)",
+  "dv_size": "路线所用尺寸",
+  "dv_size_rule": "对车辆来说太低、太窄、太短或承重不足的地点和道路不会列入路线。",
+  "dv_weight": "载货总重(公斤)",
+  "dv_why_size": "请输入整数厘米和公斤。",
+  "dv_width": "宽度(厘米)"
  }
 }

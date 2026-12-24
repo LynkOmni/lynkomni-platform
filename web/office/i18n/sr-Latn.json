@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "53fe20c17d3b34fea2ea52edb7c1fd9ef9694e0837d1dc4cc8d8ff3d90c3a685",
+ "source_sha256": "819edfd6da78c451c67c3545c170b228620d862648541b007ddf6caade4cde99",
  "texts": {
   "acl_accounts_added": "Dodato konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta vam treba: unesite svako u red, dodajte redove ili ih nalepite iz tabele.",
@@ -8769,6 +8769,13 @@
   "dv_why_unsafe": "Prvo popravite opasan kvar.",
   "of_page_dv_ask": "Pitanja o voznom parku",
   "of_page_dv_costs": "Gorivo i troškovi",
-  "of_page_dv_fleet": "Vozila"
+  "of_page_dv_fleet": "Vozila",
+  "dv_height": "Visina (cm)",
+  "dv_length": "Dužina (cm)",
+  "dv_size": "Mere za rute",
+  "dv_size_rule": "Mesto ili put koji je prenizak, preuzak, prekratak ili preslab za vozilo ostaje van rute.",
+  "dv_weight": "Težina sa teretom (kg)",
+  "dv_why_size": "Upišite cele cm i kg.",
+  "dv_width": "Širina (cm)"
  }
 }

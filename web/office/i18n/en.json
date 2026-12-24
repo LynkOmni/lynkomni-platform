@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "53fe20c17d3b34fea2ea52edb7c1fd9ef9694e0837d1dc4cc8d8ff3d90c3a685",
+ "source_sha256": "819edfd6da78c451c67c3545c170b228620d862648541b007ddf6caade4cde99",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -8769,6 +8769,13 @@
   "dv_why_unsafe": "Repair the unsafe fault first.",
   "of_page_dv_ask": "Ask about the fleet",
   "of_page_dv_costs": "Fuel and costs",
-  "of_page_dv_fleet": "Vehicles"
+  "of_page_dv_fleet": "Vehicles",
+  "dv_height": "Height (cm)",
+  "dv_length": "Length (cm)",
+  "dv_size": "Size for routes",
+  "dv_size_rule": "A place or a road that is too low, narrow, short or weak for the vehicle is left out of its route.",
+  "dv_weight": "Weight with its load (kg)",
+  "dv_why_size": "Type whole cm and kg.",
+  "dv_width": "Width (cm)"
  }
 }

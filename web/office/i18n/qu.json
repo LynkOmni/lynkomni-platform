@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "53fe20c17d3b34fea2ea52edb7c1fd9ef9694e0837d1dc4cc8d8ff3d90c3a685",
+ "source_sha256": "819edfd6da78c451c67c3545c170b228620d862648541b007ddf6caade4cde99",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -8769,6 +8769,13 @@
   "dv_why_unsafe": "Puntataqa peligroso waqllisqanta allichay.",
   "of_page_dv_ask": "Awtukunamanta tapuy",
   "of_page_dv_costs": "Gasolina hinaspa qullqi gastu",
-  "of_page_dv_fleet": "Awtukuna"
+  "of_page_dv_fleet": "Awtukuna",
+  "dv_height": "Sayaynin (cm)",
+  "dv_length": "Suninin (cm)",
+  "dv_size": "Ñankunapaq tupu",
+  "dv_size_rule": "Awtupaq ancha pampalla, kichki, uchuylla utaq pisi kallpayuq kitiqa ñanqa manam churakunchu.",
+  "dv_weight": "Llasaynin qipintin (kg)",
+  "dv_why_size": "Hunta cm hinaspa kg qillqay.",
+  "dv_width": "Anchun (cm)"
  }
 }

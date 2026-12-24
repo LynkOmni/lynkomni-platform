@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "c584d083b085db1484eb71517391cab6d7275002f58a7c9f6f5668d7d48169ab",
+ "source_sha256": "e847ecc1ba094d6ed6b6accf1dd30e8ec466df2c916481799dec2b0824f628fb",
  "texts": {
   "mdd_away": "{n} km karupi, kichasqa llamkaykuna: {m}",
   "mdd_board": "Kachana pirqa",
@@ -22,6 +22,8 @@
   "mdd_left_hours": "Manam pachaman haykunchu",
   "mdd_left_load": "Manam q'ipiman haykunchu",
   "mdd_left_out": "Hawapi qhipaqkuna",
+  "mdd_left_road": "Manam kay awtupaq ñan kanchu",
+  "mdd_left_size": "Kay kitipaqqa awtuqa ancha hatunmi",
   "mdd_none": "Kaypi mana llamkay kanchu.",
   "mdd_offer_to": "{name} runaman hayway",
   "mdd_offered_wait": "{name} runaman haywasqa. Mana pipas kutichiptinqa kikillanmanta kutimun.",

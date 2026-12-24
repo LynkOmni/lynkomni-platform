@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "53fe20c17d3b34fea2ea52edb7c1fd9ef9694e0837d1dc4cc8d8ff3d90c3a685",
+ "source_sha256": "819edfd6da78c451c67c3545c170b228620d862648541b007ddf6caade4cde99",
  "texts": {
   "acl_accounts_added": "{n} ሂሳቦች ታክለዋል።",
   "acl_accounts_how": "የሚፈልጉትን ያህል ሂሳቦች ያክሉ፦ በእያንዳንዱ ረድፍ አንድ ይጻፉ፣ ረድፎችን ያክሉ ወይም ከተመን ሉህ ይለጥፏቸው።",
@@ -8769,6 +8769,13 @@
   "dv_why_unsafe": "መጀመሪያ አደገኛውን ብልሽት ይጠግኑ።",
   "of_page_dv_ask": "ስለ ተሽከርካሪዎቹ ይጠይቁ",
   "of_page_dv_costs": "ነዳጅ እና ወጪዎች",
-  "of_page_dv_fleet": "ተሽከርካሪዎች"
+  "of_page_dv_fleet": "ተሽከርካሪዎች",
+  "dv_height": "ቁመት (ሴሜ)",
+  "dv_length": "ርዝመት (ሴሜ)",
+  "dv_size": "ለመንገዶች መጠን",
+  "dv_size_rule": "ለተሽከርካሪው በጣም ዝቅተኛ፣ ጠባብ፣ አጭር ወይም ደካማ የሆነ ቦታ ወይም መንገድ ከጉዞው ይወጣል።",
+  "dv_weight": "ክብደት ከጭነት ጋር (ኪግ)",
+  "dv_why_size": "ሙሉ ሴሜ እና ኪግ ይጻፉ።",
+  "dv_width": "ስፋት (ሴሜ)"
  }
 }

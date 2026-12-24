@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "53fe20c17d3b34fea2ea52edb7c1fd9ef9694e0837d1dc4cc8d8ff3d90c3a685",
+ "source_sha256": "819edfd6da78c451c67c3545c170b228620d862648541b007ddf6caade4cde99",
  "texts": {
   "acl_accounts_added": "Dodano kont: {n}.",
   "acl_accounts_how": "Dodaj tyle kont, ile potrzebujesz: wpisz po jednym w wierszu, dodaj wiersze lub wklej je z arkusza kalkulacyjnego.",
@@ -8769,6 +8769,13 @@
   "dv_why_unsafe": "Najpierw napraw niebezpieczną usterkę.",
   "of_page_dv_ask": "Pytania o flotę",
   "of_page_dv_costs": "Paliwo i koszty",
-  "of_page_dv_fleet": "Pojazdy"
+  "of_page_dv_fleet": "Pojazdy",
+  "dv_height": "Wysokość (cm)",
+  "dv_length": "Długość (cm)",
+  "dv_size": "Wymiary do tras",
+  "dv_size_rule": "Miejsce lub droga zbyt niska, wąska, krótka lub słaba dla pojazdu nie wchodzi do jego trasy.",
+  "dv_weight": "Waga z ładunkiem (kg)",
+  "dv_why_size": "Wpisz pełne cm i kg.",
+  "dv_width": "Szerokość (cm)"
  }
 }

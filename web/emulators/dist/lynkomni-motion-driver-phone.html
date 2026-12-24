@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-SPQATYzJ2bB+XqDpGHsndRvKljL4AV+wYUDNX/RzWvk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-q8VgI2TKtogbeioQYIDeVB+v0R4UPkdq1/o3s5zUSdw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Driver App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the phone a driver uses with LynkMotion: sign in with your own PIN, check the vehicle before the trip, take jobs, drive, arrive and finish each job with the customer&#39;s code or a photo of the parcel, all offline and sent when a link exists.">
@@ -9522,6 +9522,17 @@ class LiveMotion {
         this.units.push({ id, name: u.name.trim(), kind: u.kind, energy: u.energy ?? "liquid", tank: u.tank ?? 0, reading_m: u.reading_m ?? 0, reading_t: this.now(), by: u.by });
         return { ok: true, id };
     }
+    setSize(unit, size, by) {
+        const u = this.unit(unit), v = Object.values(size).filter((x) => x !== undefined);
+        if (!u)
+            return moNo("no_unit");
+        if (!this.may(by, "manage"))
+            return moNo("not_allowed");
+        if (!v.length || !v.every((x) => wholeUp(x) && x > 0))
+            return moNo("size");
+        u.size = { ...size };
+        return { ok: true };
+    }
     odometer(unit, at = this.now()) {
         const u = this.unit(unit);
         if (!u)
@@ -9846,6 +9857,7 @@ const dsWhole = (n) => typeof n === "number" && Number.isSafeInteger(n) && n >= 
 const dsNo = (why) => ({ ok: false, why });
 const dsWay = (a, b) => Math.round((locDistanceMm(a, b) * DR.road_bp) / 10_000 / 1000);
 const dsTime = (metres, speed) => Math.ceil((metres * 1000) / DR.speed_mms[speed]);
+function dsTooBig(size, limit) { return ["h_cm", "w_cm", "l_cm", "kg"].find((k) => size?.[k] !== undefined && limit?.[k] !== undefined && size[k] > limit[k]) ?? null; }
 class LiveDispatch {
     people;
     now;
@@ -9868,10 +9880,12 @@ class LiveDispatch {
             return dsNo("already_there");
         if (!dsWhole(x.stay_s ?? 0) || !dsWhole(x.load ?? 0) || !x.place.every(Number.isSafeInteger))
             return dsNo("not_whole");
+        if (Object.values(x.limit ?? {}).some((n) => !dsWhole(n) || n === 0))
+            return dsNo("not_whole");
         if (x.from !== undefined && x.to !== undefined && x.to < x.from)
             return dsNo("window");
         const id = `j${++this.n}`;
-        const j = { id, ref: x.ref.trim(), place: x.place, from: x.from ?? null, to: x.to ?? null, stay_s: x.stay_s ?? 0, load: x.load ?? 0, skills: [...(x.skills ?? [])], proof: x.proof ?? null, state: "waiting", driver: null, offered_at: null, tried: [], log: [], clash: null };
+        const j = { id, ref: x.ref.trim(), place: x.place, from: x.from ?? null, to: x.to ?? null, stay_s: x.stay_s ?? 0, load: x.load ?? 0, ...(x.limit ? { limit: { ...x.limit } } : {}), skills: [...(x.skills ?? [])], proof: x.proof ?? null, state: "waiting", driver: null, offered_at: null, tried: [], log: [], clash: null };
         this.jobs.push(j);
         j.log.push({ t: this.now(), by: x.by, state: "waiting", note: "" });
         return { ok: true, id };
@@ -10001,43 +10015,58 @@ class LiveDispatch {
 }
 function dsTimes(a, way_of, order) {
     let at = a.start, t = a.leave, metres = 0, late = 0;
-    const stops = [];
+    const stops = [], tolls = new Map(), pay = (w) => { for (const x of w.tolls)
+        tolls.set(x.currency, (tolls.get(x.currency) ?? 0) + x.minor); };
     for (const s of order) {
-        const way = way_of(at, s.place), arrive = t + dsTime(way, a.speed), start = Math.max(arrive, s.from ?? arrive), late_s = s.to === null ? 0 : Math.max(0, start - s.to);
+        const way = way_of(at, s.place), arrive = t + way.s, start = Math.max(arrive, s.from ?? arrive), late_s = s.to === null ? 0 : Math.max(0, start - s.to);
         t = start + s.stay_s;
-        metres += way;
+        metres += way.metres;
         late += late_s;
         at = s.place;
-        stops.push({ job: s.id, arrive, start, leave: t, late_s, metres: way });
+        pay(way);
+        stops.push({ job: s.id, arrive, start, leave: t, late_s, metres: way.metres });
     }
     if (a.back && order.length) {
         const way = way_of(at, a.back);
-        metres += way;
-        t += dsTime(way, a.speed);
+        metres += way.metres;
+        t += way.s;
+        pay(way);
     }
-    return { stops, metres, late_s: late, ends: t };
+    return { stops, metres, late_s: late, ends: t, tolls: [...tolls].map(([currency, minor]) => ({ minor, currency })).sort((x, y) => (x.currency < y.currency ? -1 : 1)) };
 }
 function dsRoute(a) {
     const left_out = [];
     const ways = new Map(); // each way is measured once
-    const way_of = (x, y) => {
+    const leg = (x, y) => {
         const row = ways.get(x) ?? new Map();
         if (!row.size)
             ways.set(x, row);
         let w = row.get(y);
         if (w === undefined) {
-            w = dsWay(x, y);
+            if (a.road) {
+                const g = a.road(x, y, a.size ?? {}, a.leave);
+                w = g && { metres: g.metres, s: g.s, tolls: g.tolls ?? [] };
+            }
+            else {
+                const metres = dsWay(x, y);
+                w = { metres, s: dsTime(metres, a.speed), tolls: [] };
+            }
             row.set(y, w);
         }
         return w;
     };
+    const way_of = (x, y) => leg(x, y) ?? { metres: 1_000_000, s: 86_400, tolls: [] };
     const dsWalk = (order) => dsTimes(a, way_of, order);
     const better = (x, y) => x.late_s < y.late_s || (x.late_s === y.late_s && x.metres < y.metres);
     const fits = (w) => w.ends - a.leave <= a.hours_s;
     let load = 0;
     const take = [];
     for (const s of a.stops) {
-        if (take.length >= DR.max_stops)
+        if (dsTooBig(a.size, s.limit))
+            left_out.push({ job: s.id, why: "size" });
+        else if (leg(a.start, s.place) === null || (a.back && leg(s.place, a.back) === null))
+            left_out.push({ job: s.id, why: "no_road" });
+        else if (take.length >= DR.max_stops)
             left_out.push({ job: s.id, why: "too_many" });
         else if (load + s.load > a.room)
             left_out.push({ job: s.id, why: "load" });
@@ -10093,7 +10122,13 @@ function dsRoute(a) {
         left_out.push({ job: order[drop].id, why: "hours" });
         order = improve(order.filter((_, n) => n !== drop));
     }
-    return { ...dsWalk(order), left_out, estimate: true };
+    for (let k = 1; k < order.length; k++)
+        if (leg(order[k - 1].place, order[k].place) === null) {
+            left_out.push({ job: order[k].id, why: "no_road" });
+            order = order.filter((_, n) => n !== k);
+            k--;
+        }
+    return { ...dsWalk(order), left_out, estimate: !a.road };
 }
 
 // ---- ts/src/history.generated.js

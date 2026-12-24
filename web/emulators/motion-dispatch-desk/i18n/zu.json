@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "c584d083b085db1484eb71517391cab6d7275002f58a7c9f6f5668d7d48169ab",
+ "source_sha256": "e847ecc1ba094d6ed6b6accf1dd30e8ec466df2c916481799dec2b0824f628fb",
  "texts": {
   "mdd_away": "Ibanga elingu-{n} km, imisebenzi evuliwe: {m}",
   "mdd_board": "Ibhodi lokuthumela",
@@ -22,6 +22,8 @@
   "mdd_left_hours": "Akungeni emahoreni",
   "mdd_left_load": "Akungeni emthwalweni",
   "mdd_left_out": "Okushiywe ngaphandle",
+  "mdd_left_road": "Awukho umgwaqo le moto engawusebenzisa",
+  "mdd_left_size": "Imoto inkulu kakhulu kule ndawo",
   "mdd_none": "Ayikho imisebenzi lapha.",
   "mdd_offer_to": "Nikeza u-{name}",
   "mdd_offered_wait": "Unikezwe u-{name}. Uzobuya ngokwawo uma kungekho ophendulayo.",

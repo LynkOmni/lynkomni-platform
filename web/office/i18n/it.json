@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "53fe20c17d3b34fea2ea52edb7c1fd9ef9694e0837d1dc4cc8d8ff3d90c3a685",
+ "source_sha256": "819edfd6da78c451c67c3545c170b228620d862648541b007ddf6caade4cde99",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiungi tutti i conti che ti servono: scrivine uno per riga, aggiungi righe o incollali da un foglio di calcolo.",
@@ -8769,6 +8769,13 @@
   "dv_why_unsafe": "Ripara prima il guasto pericoloso.",
   "of_page_dv_ask": "Domande sulla flotta",
   "of_page_dv_costs": "Carburante e costi",
-  "of_page_dv_fleet": "Veicoli"
+  "of_page_dv_fleet": "Veicoli",
+  "dv_height": "Altezza (cm)",
+  "dv_length": "Lunghezza (cm)",
+  "dv_size": "Misure per i percorsi",
+  "dv_size_rule": "Un luogo o una strada troppo bassi, stretti, corti o deboli per il veicolo restano fuori dal suo percorso.",
+  "dv_weight": "Peso con il carico (kg)",
+  "dv_why_size": "Scrivi cm e kg interi.",
+  "dv_width": "Larghezza (cm)"
  }
 }

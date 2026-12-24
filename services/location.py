@@ -20,6 +20,7 @@ import time
 
 from contract.tools.validate_contract import uuid7
 from core import location as L
+from core import tracker_in
 from core.regions import country
 
 
@@ -250,6 +251,15 @@ class PositionStore:
             s.db.execute("insert into loc_rows values(?,?,?)", (unit, day, nonce + key.encrypt(nonce, json.dumps(rows, separators=(",", ":")).encode(), tag)))
         s.db.commit()
         return {"kept": sum(map(len, days.values())), "refused": no}
+
+    def receive_raw(s, m, device, source, text, how=None, now=None):
+        """What a tracker, a phone, a vehicle's own data or a trip file sent (core/tracker_in.py), through the same door as every
+        other position: the device must have been added, and consent and shift decide. Lines nobody could read are counted by why."""
+        got = tracker_in.read(source, device, text, how)
+        out = s.receive(m, device, got["fixes"], now)
+        for b in got["bad"]:
+            out["refused"][b["why"]] = out["refused"].get(b["why"], 0) + 1
+        return out
 
     # ---- looking
     def _read(s, m, unit, t0, t1, now):

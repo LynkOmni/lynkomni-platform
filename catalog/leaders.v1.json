@@ -1399,16 +1399,16 @@
     {
      "id": "any_tracker",
      "leader": "Connects through its own device, the vehicle maker's data or approved outside hardware; data from more than 9,000 makes and models made alike",
-     "lynkomni": "Not yet in full: driver kinds for trackers exist; any phone as the tracker, outside trackers and the maker's own data through one adapter",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Any phone is the tracker; outside trackers by open standards, trip files and the maker's own data all pass one adapter into the same positions",
+     "built": true,
+     "where": "core/tracker_in.py, ts/src/trackerin.ts and services/location.py receive_raw (tests/test_tracker_in.py, contract/vectors/trackers.v1.json); web/emulators/motion-tracker-phone; the maker's data waits for a signed partner"
     },
     {
      "id": "live_map_trips",
      "leader": "GPS tracking, trips and driver activity on one map",
-     "lynkomni": "Not yet: live map, trips, stops, idling and playback for every kind of unit",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Live places, latest trips, stops, zones and replay on one map, with gaps shown and every look written down; streets come from LynkMap",
+     "built": true,
+     "where": "web/emulators/motion-map on ts/src/location.ts (locTrips, locZoneMoves) and services/location.py"
     },
     {
      "id": "offline_first",
@@ -1448,7 +1448,7 @@
     {
      "id": "routing_restrictions",
      "leader": "Routing that avoids restrictions for the vehicle",
-     "lynkomni": "Not yet: many stops, time windows, size and weight, driver hours, tolls and zones",
+     "lynkomni": "Many stops, time windows, load, driver hours, a vehicle's height, width, length and weight at each place, and a road map's own limits and tolls through one door (ts/src/dispatchlive.ts DsRoad); still to come: LynkMap's roads joined to that door",
      "built": false,
      "build_in": "7B"
     },

@@ -23,9 +23,10 @@ const fvEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").rep
 const fvApart = (s: string): string => `\u2068${s}\u2069`;
 const FV_KIND: Record<MoCostKind, string> = { fuel: "ex_cat_fuel", repair: "fa_mk_repair", service: "fa_mk_service", toll: "dv_c_toll", parking: "dv_c_parking", insurance: "of_acct_6120", tax: "dv_c_tax", fine: "dv_c_fine", other: "ex_cat_other" };
 const FV_DOC: Record<Exclude<MoDocKind, "driver_licence">, string> = { insurance: "of_acct_6120", registration: "dv_p_registration", inspection: "fa_mk_inspection", permit: "dv_p_permit", certificate: "dv_p_certificate" };
+const FV_SIZE = [["h_cm", "dv_height", "260"], ["w_cm", "dv_width", "205"], ["l_cm", "dv_length", "590"], ["kg", "dv_weight", "3500"]] as const;
 const FV_CHECK = { over_tank: "dv_ck_over_tank", far_from_unit: "dv_ck_far", high_use: "dv_ck_high" } as const;
 const FV_STATE = { here: "dv_not_sent", waiting: "of_state_awaiting_approval", posted: "rv_in_books", there: "dv_already_there", other_currency: "dv_not_sent" } as const;
-const FV_WHY: Record<string, string> = { name_missing: "dv_why_name", name_taken: "dv_why_name", amount: "acl_why_amount", not_whole: "acl_why_amount", currency: "cf_why_currency", day: "acl_why_date", ref_missing: "acl_why_ref", already_there: "dv_why_twice", no_unit: "sd_why_state", unsafe: "dv_why_unsafe", expired_needs_reason: "dv_why_expired", goes_back: "gd_why_odometer", interval_missing: "dv_why_interval", same_person: "so_why_own", litres: "dv_why_litres", nothing_to_send: "sd_none" };
+const FV_WHY: Record<string, string> = { name_missing: "dv_why_name", name_taken: "dv_why_name", amount: "acl_why_amount", not_whole: "acl_why_amount", currency: "cf_why_currency", day: "acl_why_date", ref_missing: "acl_why_ref", already_there: "dv_why_twice", no_unit: "sd_why_state", unsafe: "dv_why_unsafe", expired_needs_reason: "dv_why_expired", goes_back: "gd_why_odometer", interval_missing: "dv_why_interval", same_person: "so_why_own", litres: "dv_why_litres", size: "dv_why_size", nothing_to_send: "sd_none" };
 
 export class FleetView {
   readonly F: LiveFleet; f: Record<string, string> = {}; private reply: FlAnswer | null = null;
@@ -121,8 +122,9 @@ export class FleetView {
     const papers = docs.length ? `<ul class="rows">${docs.map((d) => `<li><span>${fvEsc(this.t(FV_DOC[d.kind as keyof typeof FV_DOC]))}</span><span class="note">${fvEsc(d.ends)} · ${fvEsc(this.left(Math.round((Date.parse(d.ends) - Date.parse(today)) / 86_400_000)))}</span></li>`).join("")}</ul>` : "";
     const addDoc = `<div class="acl-form">${this.select("doc", "crl_f_kind", Object.entries(FV_DOC).map(([k, w]) => [k, this.t(w)]))}${this.field("ends", "sc_f_expires", `${Number(today.slice(0, 4)) + 1}-01-31`)}</div><div class="acl-acts">${this.btn(`doc:${u.id}`, "ex_add_line")}</div>`;
     const faults = M.checks.filter((c) => c.unit === u.id).flatMap((c) => c.faults.filter((x) => x.fault === "unsafe" && !x.cleared_by).map((x) => `<li><span><div><strong>${fvEsc(x.note)}</strong><br><span class="note">${fvEsc(c.by)}</span></div></span><span class="acl-acts">${x.fixed_by ? this.btn(`clear:${c.id}:${x.item}`, "dv_safe_again") : this.btn(`fixed:${c.id}:${x.item}`, "fb_outcome_fixed")}</span></li>`));
-    return `${this.section(this.t("gd_driver"), give)}${faults.length ? this.section(this.t("dv_unsafe"), `<ul class="rows">${faults.join("")}</ul>`) : ""}${this.section(this.t("fa_mk_service"), plans + addPlan)}${this.section(this.t("dv_papers"), papers + addDoc)}`;
+    return `${this.section(this.t("gd_driver"), give)}${faults.length ? this.section(this.t("dv_unsafe"), `<ul class="rows">${faults.join("")}</ul>`) : ""}${this.section(this.t("fa_mk_service"), plans + addPlan)}${this.section(this.t("dv_papers"), papers + addDoc)}${this.section(this.t("dv_size"), `${u.size ? `<p>${this.sizes(u).map(fvEsc).join(" · ")}</p>` : ""}<p class="note">${fvEsc(this.t("dv_size_rule"))}</p><div class="acl-form">${FV_SIZE.map(([k, w, eg]) => this.field(k, w, eg)).join("")}</div><div class="acl-acts">${this.btn(`size:${u.id}`, "acl_save")}</div>`)}`;
   }
+  private sizes(u: MoUnit): string[] { return FV_SIZE.filter(([k]) => u.size?.[k] !== undefined).map(([k, w]) => `${this.t(w)}: ${u.size![k]}`); }
   private today(): string { return new Date((this.h.now() + this.h.offset()) * 1000).toISOString().slice(0, 10); }
 
   // ---- fuel and costs ----------------------------------------------------------------------------------------------------------
@@ -184,6 +186,7 @@ export class FleetView {
     else if (k === "plan") { const km = whole("everykm"), days = whole("everydays"); if (this.tell(M.addPlan({ unit: v, name: f["plan"] ?? "", ...(km === undefined ? {} : { metres: km * 1000 }), ...(days === undefined ? {} : { days }), by }))) clear("plan", "everykm", "everydays"); }
     else if (k === "serviced") this.tell(M.serviced(v, by));
     else if (k === "doc") { if (this.tell(M.addDoc({ of: v, kind: this.pick("doc", Object.keys(FV_DOC).map((x) => [x, x])) as MoDocKind, ends: (f["ends"] ?? "").trim(), by }))) clear("ends"); }
+    else if (k === "size") { const s = Object.fromEntries(FV_SIZE.map(([q]) => [q, whole(q)]).filter(([, x]) => x !== undefined)); if (this.tell(M.setSize(v, { ...M.unit(v)?.size, ...s }, by))) clear(...FV_SIZE.map(([q]) => q)); }
     else if (k === "fixed") this.tell(M.fixed(v, p[2] as MoCheckItem, by));
     else if (k === "clear") this.tell(M.clear(v, p[2] as MoCheckItem, by));
     else if (k === "fill") this.fill();

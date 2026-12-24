@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "c584d083b085db1484eb71517391cab6d7275002f58a7c9f6f5668d7d48169ab",
+ "source_sha256": "e847ecc1ba094d6ed6b6accf1dd30e8ec466df2c916481799dec2b0824f628fb",
  "texts": {
   "mdd_away": "Na {n} km, otvoreni poslovi: {m}",
   "mdd_board": "Dispečerska tabla",
@@ -22,6 +22,8 @@
   "mdd_left_hours": "Ne stane u sate",
   "mdd_left_load": "Ne stane u teret",
   "mdd_left_out": "Izostavljeni",
+  "mdd_left_road": "Nema ceste kojom ovo vozilo smije ići",
+  "mdd_left_size": "Vozilo je preveliko za ovo mjesto",
   "mdd_none": "Ovdje nema poslova.",
   "mdd_offer_to": "Ponudi: {name}",
   "mdd_offered_wait": "Ponuđeno: {name}. Vraća se sam ako niko ne odgovori.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "53fe20c17d3b34fea2ea52edb7c1fd9ef9694e0837d1dc4cc8d8ff3d90c3a685",
+ "source_sha256": "819edfd6da78c451c67c3545c170b228620d862648541b007ddf6caade4cde99",
  "texts": {
   "acl_accounts_added": "Ua faaopoopo teugatupe e {n}.",
   "acl_accounts_how": "Faaopoopo teugatupe e tele e te manaʻomia: tusi taitasi i se laina, faaopoopo laina, pe faapipii mai se laupepa fuainumera.",
@@ -8769,6 +8769,13 @@
   "dv_why_unsafe": "Muamua faʻalelei le faʻaletonu matautia.",
   "of_page_dv_ask": "Fesili e uiga i taʻavale",
   "of_page_dv_costs": "Suāuʻu ma tau",
-  "of_page_dv_fleet": "Taʻavale"
+  "of_page_dv_fleet": "Taʻavale",
+  "dv_height": "Maualuga (cm)",
+  "dv_length": "Umi (cm)",
+  "dv_size": "Fua mo auala",
+  "dv_size_rule": "O se nofoaga poʻo se auala e maualalo, vāiti, puʻupuʻu pe vaivai tele mo le taʻavale e lē aofia i lana auala.",
+  "dv_weight": "Mamafa ma le uta (kg)",
+  "dv_why_size": "Tusi numera atoa o cm ma kg.",
+  "dv_width": "Lautele (cm)"
  }
 }

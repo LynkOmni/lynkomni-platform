@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "53fe20c17d3b34fea2ea52edb7c1fd9ef9694e0837d1dc4cc8d8ff3d90c3a685",
+ "source_sha256": "819edfd6da78c451c67c3545c170b228620d862648541b007ddf6caade4cde99",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -8769,6 +8769,13 @@
   "dv_why_unsafe": "Kọ́kọ́ tún àléébù eléwu náà ṣe.",
   "of_page_dv_ask": "Béèrè nípa àwọn ọkọ̀",
   "of_page_dv_costs": "Epo àti ìnáwó",
-  "of_page_dv_fleet": "Àwọn ọkọ̀"
+  "of_page_dv_fleet": "Àwọn ọkọ̀",
+  "dv_height": "Gíga (cm)",
+  "dv_length": "Gígùn (cm)",
+  "dv_size": "Ìwọ̀n fún ọ̀nà",
+  "dv_size_rule": "A kì í fi ibi tàbí ọ̀nà tó relẹ̀, tó há, tó kúrú tàbí tí kò lágbára tó fún ọkọ̀ náà sínú ìrìnàjò rẹ̀.",
+  "dv_weight": "Ìwúwo pẹ̀lú ẹrù (kg)",
+  "dv_why_size": "Tẹ odindi cm àti kg.",
+  "dv_width": "Fífẹ̀ (cm)"
  }
 }

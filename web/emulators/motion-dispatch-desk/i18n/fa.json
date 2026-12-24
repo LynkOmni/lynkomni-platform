@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "c584d083b085db1484eb71517391cab6d7275002f58a7c9f6f5668d7d48169ab",
+ "source_sha256": "e847ecc1ba094d6ed6b6accf1dd30e8ec466df2c916481799dec2b0824f628fb",
  "texts": {
   "mdd_away": "{n} کیلومتر فاصله، کارهای باز: {m}",
   "mdd_board": "تابلوی توزیع",
@@ -22,6 +22,8 @@
   "mdd_left_hours": "در ساعت‌ها جا نمی‌شود",
   "mdd_left_load": "در بار جا نمی‌شود",
   "mdd_left_out": "کنار گذاشته‌شده",
+  "mdd_left_road": "جاده‌ای برای این خودرو نیست",
+  "mdd_left_size": "خودرو برای این جا خیلی بزرگ است",
   "mdd_none": "اینجا کاری نیست.",
   "mdd_offer_to": "پیشنهاد به {name}",
   "mdd_offered_wait": "به {name} پیشنهاد شد. اگر کسی پاسخ ندهد خودش برمی‌گردد.",

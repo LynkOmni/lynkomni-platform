@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "53fe20c17d3b34fea2ea52edb7c1fd9ef9694e0837d1dc4cc8d8ff3d90c3a685",
+ "source_sha256": "819edfd6da78c451c67c3545c170b228620d862648541b007ddf6caade4cde99",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -8769,6 +8769,13 @@
   "dv_why_unsafe": "Baiki kerosakan berbahaya itu dahulu.",
   "of_page_dv_ask": "Tanya tentang armada",
   "of_page_dv_costs": "Bahan api dan kos",
-  "of_page_dv_fleet": "Kenderaan"
+  "of_page_dv_fleet": "Kenderaan",
+  "dv_height": "Tinggi (cm)",
+  "dv_length": "Panjang (cm)",
+  "dv_size": "Ukuran untuk laluan",
+  "dv_size_rule": "Tempat atau jalan yang terlalu rendah, sempit, pendek atau lemah untuk kenderaan tidak dimasukkan dalam laluannya.",
+  "dv_weight": "Berat dengan muatan (kg)",
+  "dv_why_size": "Taip cm dan kg penuh.",
+  "dv_width": "Lebar (cm)"
  }
 }
