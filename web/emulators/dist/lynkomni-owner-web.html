@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-cQYpfRnvhgZMGnuiTQwdsIPuq4hn17xNtTsKRXptkpA=' 'sha256-RB5wXw7E1yMmHeLfdIlANlLQbCb0lJh48uKxMEskp4o='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-cQYpfRnvhgZMGnuiTQwdsIPuq4hn17xNtTsKRXptkpA=' 'sha256-+erZChu3DeI1heHeV1ApF9gPh5icvArdU9UM7ikfcIQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -53590,7 +53590,7 @@ class CaPart {
         const h = head.map((x) => this.t(x));
         if (!rows.length)
             return `<p class="note">${caEsc(this.t("sd_none"))}</p>`;
-        return `<div class="dg-wrap${h.length >= 3 ? " acl-wrap acl-wide" : ""}"><table class="of-table${h.length >= 3 ? " of-stack" : ""}"><thead><tr>${h.map((x, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${caEsc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${caEsc(h[i] ?? "")}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+        return `<div class="dg-wrap${h.length >= 3 ? " acl-wrap acl-wide" : ""}"><table class="of-table of-stack"><thead><tr>${h.map((x, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${caEsc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${caEsc(h[i] ?? "")}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     }
     lang(id, key) { const l = this.h.langs(), v = this.f[key] ?? l[0][0]; return `<label class="of-field" for="${id}"><span>${caEsc(this.t("cc_f_language"))}</span><select id="${id}" data-in="of:cc:ca:f:${key}">${l.map(([a, b]) => `<option value="${caEsc(a)}"${a === v ? " selected" : ""}>${caEsc(b)}</option>`).join("")}</select></label>`; }
     why(w) { return this.t(CA_REFUSED.has(w) ? `ca_why_${w}` : w === "role" || w === "empty" || w === "placeholder" ? `sd_why_${w}` : "sd_why_state"); }
