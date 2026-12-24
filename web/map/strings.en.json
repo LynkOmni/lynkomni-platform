@@ -451,5 +451,8 @@
  "mp_z_sun": "Bright sunlight",
  "mp_z_data": "Use less data",
  "mp_f_where": "Where are you? Type a town, a street or a place code.",
- "mp_f_need": "Near {place}. What do you need?"
+ "mp_f_need": "Near {place}. What do you need?",
+ "mp_see_all": "Whole route",
+ "mp_see_me": "Back to me",
+ "mp_see_turns": "All turns"
 }

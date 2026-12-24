@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "8ada4a08a0d5112ed8d5ce9e6ba876c3753c8a4509c17833fa46d69637e10071",
+ "source_sha256": "9d5b8435648d15446dbc6f91ccb088fe3ea4852463053a020a5e3447fa45856b",
  "texts": {
   "mp_a_booking": "Rezerwacja",
   "mp_a_collection": "Odbiór towaru",
@@ -370,6 +370,9 @@
   "mp_sea": "Otwarta woda",
   "mp_search": "Miasto, ulica lub współrzędne",
   "mp_second": "Druga osoba potwierdza (przykład)",
+  "mp_see_all": "Cała trasa",
+  "mp_see_me": "Wróć do mnie",
+  "mp_see_turns": "Wszystkie skręty",
   "mp_side": "Ruch",
   "mp_signs": "Znaki drogowe",
   "mp_speed": "Prędkość",

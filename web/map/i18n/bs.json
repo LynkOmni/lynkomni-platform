@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "8ada4a08a0d5112ed8d5ce9e6ba876c3753c8a4509c17833fa46d69637e10071",
+ "source_sha256": "9d5b8435648d15446dbc6f91ccb088fe3ea4852463053a020a5e3447fa45856b",
  "texts": {
   "mp_a_booking": "Rezervacija",
   "mp_a_collection": "Preuzimanje robe",
@@ -370,6 +370,9 @@
   "mp_sea": "Otvorena voda",
   "mp_search": "Grad, ulica ili koordinate",
   "mp_second": "Druga osoba potvrđuje (primjer)",
+  "mp_see_all": "Cijela ruta",
+  "mp_see_me": "Nazad na mene",
+  "mp_see_turns": "Sva skretanja",
   "mp_side": "Vozi se",
   "mp_signs": "Saobraćajni znakovi",
   "mp_speed": "Brzina",
