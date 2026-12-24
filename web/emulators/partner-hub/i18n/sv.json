@@ -240,6 +240,7 @@
   "hub_widest": "Bredast täckning",
   "role_partner_manager": "Partneransvarig",
   "role_security_reviewer": "Säkerhetsgranskare",
-  "role_support": "Support"
+  "role_support": "Support",
+  "hub_slot_cloud_events": "Aviseringar till molntjänster"
  }
 }

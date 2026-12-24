@@ -559,6 +559,25 @@
    "billed": "inside_own_plan",
    "status": "built",
    "code": "services/deliverers.py Deliverers.state"
+  },
+  {
+   "id": "trace.pass",
+   "service": "lynktrace",
+   "group": "results",
+   "what": "An open tracking pass: every line signed and sealed, a line a person should look at, or a pass that was changed",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "intact": "passed",
+    "look": "please_check",
+    "broken": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "services/track_passes.py TrackPasses.take"
   }
  ],
  "planned": [

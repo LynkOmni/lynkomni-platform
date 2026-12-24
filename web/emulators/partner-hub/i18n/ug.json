@@ -240,6 +240,7 @@
   "hub_widest": "ئەڭ كەڭ قاپلىنىش",
   "role_partner_manager": "ھەمكار باشقۇرغۇچى",
   "role_security_reviewer": "بىخەتەرلىك تەكشۈرگۈچى",
-  "role_support": "ياردەم"
+  "role_support": "ياردەم",
+  "hub_slot_cloud_events": "بۇلۇت مۇلازىمەتلىرىگە ئۇقتۇرۇش"
  }
 }

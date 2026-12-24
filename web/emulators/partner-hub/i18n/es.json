@@ -240,6 +240,7 @@
   "hub_widest": "Mayor cobertura",
   "role_partner_manager": "Gestor de socios",
   "role_security_reviewer": "Revisor de seguridad",
-  "role_support": "Soporte"
+  "role_support": "Soporte",
+  "hub_slot_cloud_events": "Avisos a servicios en la nube"
  }
 }

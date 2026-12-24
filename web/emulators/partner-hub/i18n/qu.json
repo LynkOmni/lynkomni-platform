@@ -240,6 +240,7 @@
   "hub_widest": "Aswan hatun chaskiy",
   "role_partner_manager": "Yanapaqkunata kamachiq",
   "role_security_reviewer": "Amachay qhawaq",
-  "role_support": "Yanapay"
+  "role_support": "Yanapay",
+  "hub_slot_cloud_events": "Phuyupi servicio nisqakunaman willaykuna"
  }
 }

@@ -240,6 +240,7 @@
   "hub_widest": "सबसे बड़ा दायरा",
   "role_partner_manager": "साझेदार प्रबंधक",
   "role_security_reviewer": "सुरक्षा समीक्षक",
-  "role_support": "सहायता"
+  "role_support": "सहायता",
+  "hub_slot_cloud_events": "क्लाउड सेवाओं को सूचनाएँ"
  }
 }

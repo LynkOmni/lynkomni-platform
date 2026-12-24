@@ -233,5 +233,6 @@
  "hub_way_open": "Open standard",
  "hub_way_person": "By a person",
  "hub_slot_vehicle_register": "Vehicle registers",
- "hub_slot_official_warnings": "Official warnings"
+ "hub_slot_official_warnings": "Official warnings",
+ "hub_slot_cloud_events": "Notices to cloud services"
 }

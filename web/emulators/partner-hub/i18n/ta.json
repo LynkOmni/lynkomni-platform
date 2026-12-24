@@ -240,6 +240,7 @@
   "hub_widest": "மிகப் பெரிய பரப்பு",
   "role_partner_manager": "கூட்டாளர் மேலாளர்",
   "role_security_reviewer": "பாதுகாப்பு மதிப்பாய்வாளர்",
-  "role_support": "உதவி"
+  "role_support": "உதவி",
+  "hub_slot_cloud_events": "கிளவுட் சேவைகளுக்கு அறிவிப்புகள்"
  }
 }

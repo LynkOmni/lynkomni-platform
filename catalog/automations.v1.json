@@ -1426,7 +1426,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/dev_rules.py"
   },
   {
    "id": "key-rotation-reminder",

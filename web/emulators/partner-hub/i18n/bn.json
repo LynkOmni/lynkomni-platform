@@ -240,6 +240,7 @@
   "hub_widest": "সবচেয়ে বড় বিস্তার",
   "role_partner_manager": "অংশীদার ব্যবস্থাপক",
   "role_security_reviewer": "নিরাপত্তা পর্যালোচক",
-  "role_support": "সহায়তা"
+  "role_support": "সহায়তা",
+  "hub_slot_cloud_events": "ক্লাউড পরিষেবায় বিজ্ঞপ্তি"
  }
 }

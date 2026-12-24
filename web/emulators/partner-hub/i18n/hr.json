@@ -240,6 +240,7 @@
   "hub_widest": "Najšira pokrivenost",
   "role_partner_manager": "Voditelj partnera",
   "role_security_reviewer": "Sigurnosni recenzent",
-  "role_support": "Podrška"
+  "role_support": "Podrška",
+  "hub_slot_cloud_events": "Obavijesti uslugama u oblaku"
  }
 }

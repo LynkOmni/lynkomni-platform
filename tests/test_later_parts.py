@@ -8,6 +8,7 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "web", "emulators", "dist")
 APPS = ("merchant-phone", "owner-web")
+WEBSITE = "website"        # its later part is LynkDoc: nobody downloads the documentation before opening one of its pages
 LATER = ("officeview", "workview", "portlive", "deskdemo", "marketdesk")
 
 
@@ -37,9 +38,15 @@ class LaterParts(unittest.TestCase):
             self.assertLess(html.index('id="lynk-langs"'), html.index("globalThis.__lynkLateRun = "), f"{app}: the later part comes after the other languages")
             self.assertLess(len(first), len(html) // 4, f"{app}: the first part should stay small")
 
+    def test_the_website_carries_the_documentation_as_its_later_part(self):
+        src = read("web", "emulators", WEBSITE, "app.ts"); self.assertEqual(re.findall(r'^import (?!type )[^;]*from "[^"]*/docs(?:live|view)\.js";', src, re.M), [])
+        for page in (("lynkomni-website.html",), ("full", "lynkomni-website.html")):
+            scripts = re.findall(r"<script\b[^>]*>(.*?)</script\b[^>]*>", read("web", "emulators", "dist", *page), re.S | re.I); first = next(s for s in scripts if s.startswith("const DATA")); later = next(s for s in scripts if "globalThis.__lynkLateRun = " in s)
+            for name in ("class DocsView", "const DEVDOCS"): self.assertNotIn(name, first); self.assertIn(name, later)
+
     def test_pages_without_office_views_have_no_later_part(self):
         for f in os.listdir(DIST):
-            if f.endswith(".html") and not any(a in f for a in APPS):
+            if f.endswith(".html") and not any(a in f for a in (*APPS, WEBSITE)):
                 self.assertNotIn("__lynkLateRun", read("web", "emulators", "dist", f), f)
 
 

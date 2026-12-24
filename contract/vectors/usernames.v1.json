@@ -452,7 +452,12 @@
   "witness",
   "witnessmirrorsoflynkvotespubliclist",
   "www",
-  "zones"
+  "zones",
+  "into",
+  "notices",
+  "noticesintoadevelopersowncloudqueuebusstreamortopic",
+  "stream",
+  "topic"
  ],
  "cases": [
   {

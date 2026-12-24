@@ -240,6 +240,7 @@
   "hub_widest": "تر ټولو پراخ پوښښ",
   "role_partner_manager": "د ملګرو مدیر",
   "role_security_reviewer": "د امنیت کتونکی",
-  "role_support": "ملاتړ"
+  "role_support": "ملاتړ",
+  "hub_slot_cloud_events": "کلاوډ خدمتونو ته خبرتیاوې"
  }
 }

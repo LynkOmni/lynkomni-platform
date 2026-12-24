@@ -115,6 +115,10 @@ class Platform(_Base):
         from services.deliverers import Deliverers
         s.deliverers = Deliverers(s)                          # who may deliver for shops: every rider and company checked in full (blueprint 104.8)
         from services.checks import Checks
+        from services.check_codes import CheckCodes
+        from services.track_passes import TrackPasses
+        s.track_passes = TrackPasses(s)                       # one record of goods from company to company, signed line by line
+        s.check_codes = CheckCodes(s)                         # the codes a business seals its own documents with
         s.checks = Checks(s)                                  # LynkCheck's one check engine in the cloud (CHECK UPDATE, blueprint 117; the catch-up of v0.275.0)
         s.panel = EmulatorPanel(s.cloud, s, s.notifier)                                 # the Emulator Panel (build section 3A)
         register_section_3b(s.flow, s)
@@ -173,8 +177,12 @@ class Platform(_Base):
         s.fake_reports = FakeReports(s)                       # Report a fake on lynkomni.com/verify (LynkCheck, build section 5)
         register_check_5(s.flow, s)
         from services.developers import Developers, register as register_dev_11
+        from services.docs import Docs, register as register_docs
+        s.docs = Docs(s.c)                                    # LynkDoc: the open door for AI tools and the answers about the APIs (section 11)
         s.developers = Developers(s)                          # LynkDev: the one front door of every API (blueprint 50 and 92; section 11)
-        register_dev_11(s.flow, s)
+        register_dev_11(s.flow, s); register_docs(s.flow, s)
+        from services.api_routes import register as register_apis
+        register_apis(s)                                      # LynkAPI: what each permission really answers, from the service that owns the records (section 11)
     def mesh_for(s, ccbox, **kw):
         """A mesh relay whose state is saved in this platform's database."""
         from services.improvements import MeshRelay

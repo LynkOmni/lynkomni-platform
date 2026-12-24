@@ -240,6 +240,7 @@
   "hub_widest": "Liputan terluas",
   "role_partner_manager": "Pengurus rakan",
   "role_security_reviewer": "Penyemak keselamatan",
-  "role_support": "Sokongan"
+  "role_support": "Sokongan",
+  "hub_slot_cloud_events": "Pemberitahuan ke perkhidmatan awan"
  }
 }
