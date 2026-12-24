@@ -90,6 +90,11 @@
    "title": "LynkSchool and LynkProperty in full"
   },
   {
+   "n": "9C",
+   "title": "LynkMedix in full",
+   "waits_for": "medix_name_clearance"
+  },
+  {
    "n": 10,
    "title": "Exchange"
   },
