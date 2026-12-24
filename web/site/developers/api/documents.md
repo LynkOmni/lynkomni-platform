@@ -1,0 +1,44 @@
+# LynkFiles
+
+This API answers in practice today. Real businesses follow when the APIs open.
+
+| Permission | What it does |
+|---|---|
+| documents:files.read | Reads only |
+| documents:files.write | Makes changes |
+| documents:documents.read | Reads only |
+| documents:documents.write | Makes changes |
+| documents:signatures.write | Makes changes |
+| documents:webhooks | Reads only |
+| documents:tracking.read | Reads only |
+| documents:tracking.events | Reads only |
+
+## What you can ask
+
+| Request | Permission |
+|---|---|
+| GET /v1/documents/files | documents:files.read |
+| GET /v1/documents/files/{record} | documents:files.read |
+| POST /v1/documents/files | documents:files.write |
+| PATCH /v1/documents/files/{record} | documents:files.write |
+| GET /v1/documents/documents | documents:documents.read |
+| GET /v1/documents/documents/{record} | documents:documents.read |
+| POST /v1/documents/documents | documents:documents.write |
+| PATCH /v1/documents/documents/{record} | documents:documents.write |
+| POST /v1/documents/signatures | documents:signatures.write |
+| PATCH /v1/documents/signatures/{record} | documents:signatures.write |
+
+```
+curl "https://api.lynkomni.com/v1/documents/files" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY"
+```
+
+## What your server can hear about
+
+| Notice | Record |
+|---|---|
+| DocumentSigned | request_id |
+| SignatureCompleted | document_id |
+| SignatureDeclined | request_id |
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md

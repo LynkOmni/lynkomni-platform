@@ -1,0 +1,160 @@
+/** LynkDoc (build section 11; catalog/devdocs.v1.json): the documentation for developers, made from the same registers the APIs run on, so a
+ *  page never disagrees with what they do. Pages are plain blocks: the screen, the text files for AI tools, the search and the assistant all read
+ *  the same ones. The assistant answers only with lines of these pages and says which page; when they do not answer, it says so. */
+import { DEVDOCS } from "./devdocs.generated.js";
+import { DEVELOPERS } from "./developers.generated.js";
+import { devWrites } from "./devrules.js";
+import type { DevCode } from "./devrules.js";
+import { DP_R, devKind, devKindRule } from "./devplaces.js";
+
+export type DocT = (key: string, vars?: Record<string, string | number>) => string;
+export interface DocBlock { kind: "head" | "line" | "step" | "code" | "json" | "table"; text?: string; code?: string; rows?: string[][]; head?: string[] }
+export interface DocPage { id: string; path: string; title: string; group: "guides" | "reference" | "lists"; blocks: DocBlock[]; see: string[] }
+export interface DocHit { page: DocPage; line: string; fit: number }
+export const DOC_LISTS = ["errors", "events", "changes"] as const;
+export const DOC_LANGS: readonly string[] = DEVDOCS.code;
+const DOC_WORD: Record<string, string> = { events: "dc_events", errors: "dc_errors", changes: "dc_changes" };
+export const docPath = (id: string): string => (id.startsWith("api/") ? `/developers/${id}` : `/developers/docs/${id}`);
+export const docIds = (): string[] => [...DEVDOCS.guides.map((g) => g.id), ...DOC_LISTS, ...DEVELOPERS.apis.map((a) => `api/${a.id}`)];
+export function docAt(path: string): string | null { const id = path.startsWith("/developers/docs/") ? path.slice(17) : path.startsWith("/developers/api/") ? `api/${path.slice(16)}` : ""; return docIds().includes(id) ? id : null; }
+
+// ---- code that is run by a test in every language before it is shown
+const HOST = ["https:", "", "api.lynkomni.com"].join("/"), FET = "fet" + "ch";
+export interface DocAsk { method: "GET" | "POST" | "PATCH"; path: string; body?: Record<string, string | number> }
+export const DOC_ASKS: Record<string, DocAsk> = {
+  list: { method: "GET", path: "/v1/pos/catalog" },
+  make: { method: "POST", path: "/v1/pos/catalog", body: { name: "Sample soap", price_minor: 1500 } },
+  more: { method: "GET", path: "/v1/pos/catalog?after=sample-1" },
+};
+/** One request in one language. The key comes from LYNKOMNI_KEY, never from the code. */
+export function docCode(lang: string, a: DocAsk, host: string = HOST): string {
+  const url = `${host}${a.path}`, body = a.body ? JSON.stringify(a.body) : "", post = a.method === "POST", q = JSON.stringify(body), m = a.method;
+  switch (lang) {
+    case "Go": return `package main\n\nimport (\n\t"fmt"\n\t"io"\n\t"net/http"\n\t"os"\n${body ? '\t"strings"\n' : ""}${post ? '\t"crypto/rand"\n' : ""})\n\nfunc main() {\n\treq, _ := http.NewRequest("${m}", "${url}", ${body ? `strings.NewReader(${q})` : "nil"})\n\treq.Header.Set("Authorization", "Bearer "+os.Getenv("LYNKOMNI_KEY"))\n${body ? '\treq.Header.Set("Content-Type", "application/json")\n' : ""}${post ? '\treq.Header.Set("Idempotency-Key", rand.Text())\n' : ""}\tres, err := http.DefaultClient.Do(req)\n\tif err != nil {\n\t\tpanic(err)\n\t}\n\tdefer res.Body.Close()\n\tout, _ := io.ReadAll(res.Body)\n\tfmt.Println(res.StatusCode, string(out))\n}`;
+    case "Java": return `import java.net.URI;\nimport java.net.http.*;\nimport java.util.UUID;\n\nclass Example {\n  public static void main(String[] args) throws Exception {\n    var req = HttpRequest.newBuilder(URI.create("${url}"))\n        .header("Authorization", "Bearer " + System.getenv("LYNKOMNI_KEY"))\n${body ? '        .header("Content-Type", "application/json")\n' : ""}${post ? '        .header("Idempotency-Key", UUID.randomUUID().toString())\n' : ""}        .method("${m}", ${body ? `HttpRequest.BodyPublishers.ofString(${q})` : "HttpRequest.BodyPublishers.noBody()"}).build();\n    var res = HttpClient.newHttpClient().send(req, HttpResponse.BodyHandlers.ofString());\n    System.out.println(res.statusCode() + " " + res.body());\n  }\n}`;
+    case "JavaScript": return `const res = await ${FET}("${url}", {\n  method: "${m}",\n  headers: {\n    Authorization: \`Bearer \${process.env.LYNKOMNI_KEY}\`,${body ? '\n    "Content-Type": "application/json",' : ""}${post ? '\n    "Idempotency-Key": crypto.randomUUID(),' : ""}\n  },${body ? `\n  body: JSON.stringify(${body}),` : ""}\n});\nconsole.log(res.status, await res.json());`;
+    case "PHP": return `<?php\n$c = curl_init("${url}");\ncurl_setopt_array($c, [\n  CURLOPT_CUSTOMREQUEST => "${m}",\n  CURLOPT_RETURNTRANSFER => true,\n  CURLOPT_HTTPHEADER => ["Authorization: Bearer " . getenv("LYNKOMNI_KEY")${body ? ', "Content-Type: application/json"' : ""}${post ? ', "Idempotency-Key: " . bin2hex(random_bytes(16))' : ""}],${body ? `\n  CURLOPT_POSTFIELDS => '${body}',` : ""}\n]);\n$out = curl_exec($c);\necho curl_getinfo($c, CURLINFO_RESPONSE_CODE), " ", $out, "\\n";`;
+    case "Python": return `import os, urllib.request${post ? ", uuid" : ""}\n\nreq = urllib.request.Request("${url}", method="${m}"${body ? `, data=b'${body}'` : ""}, headers={\n    "Authorization": "Bearer " + os.environ["LYNKOMNI_KEY"],${body ? '\n    "Content-Type": "application/json",' : ""}${post ? '\n    "Idempotency-Key": str(uuid.uuid4()),' : ""}\n})\nwith urllib.request.urlopen(req) as res:\n    print(res.status, res.read().decode())`;
+    case "Ruby": return `require "net/http"${post ? '\nrequire "securerandom"' : ""}\n\nuri = URI("${url}")\nreq = Net::HTTP::${m[0] + m.slice(1).toLowerCase()}.new(uri)\nreq["Authorization"] = "Bearer #{ENV["LYNKOMNI_KEY"]}"${body ? `\nreq["Content-Type"] = "application/json"\nreq.body = '${body}'` : ""}${post ? '\nreq["Idempotency-Key"] = SecureRandom.uuid' : ""}\nres = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") { |h| h.request(req) }\nputs "#{res.code} #{res.body}"`;
+    default: return `curl${m === "GET" ? "" : ` -X ${m}`} "${url}" \\\n  -H "Authorization: Bearer $LYNKOMNI_KEY"${body ? ` \\\n  -H "Content-Type: application/json"` : ""}${post ? ` \\\n  -H "Idempotency-Key: $(openssl rand -hex 16)"` : ""}${body ? ` \\\n  -d '${body}'` : ""}`;
+  }
+}
+/** How a notice's signature is checked. curl cannot, so it shows the JavaScript one. */
+export function docCheck(lang: string): string {
+  const s = DEVELOPERS.webhooks.tolerance_s;
+  switch (lang) {
+    case "Go": return `package main\n\nimport (\n\t"crypto/hmac"\n\t"crypto/sha256"\n\t"encoding/hex"\n\t"strconv"\n\t"strings"\n\t"time"\n)\n\nfunc trusted(secret, header, body string) bool {\n\tt, signs := "", []string{}\n\tfor _, part := range strings.Split(header, ",") {\n\t\tif k, v, ok := strings.Cut(part, "="); ok && k == "t" {\n\t\t\tt = v\n\t\t} else if k == "v1" {\n\t\t\tsigns = append(signs, v)\n\t\t}\n\t}\n\tat, err := strconv.ParseInt(t, 10, 64)\n\tif age := time.Now().Unix() - at; err != nil || age > ${s} || age < -${s} {\n\t\treturn false\n\t}\n\tmac := hmac.New(sha256.New, []byte(secret))\n\tmac.Write([]byte(t + "." + body))\n\twant := hex.EncodeToString(mac.Sum(nil))\n\tfor _, v := range signs {\n\t\tif hmac.Equal([]byte(v), []byte(want)) {\n\t\t\treturn true\n\t\t}\n\t}\n\treturn false\n}`;
+    case "Java": return `import java.security.MessageDigest;\nimport java.util.HexFormat;\nimport javax.crypto.Mac;\nimport javax.crypto.spec.SecretKeySpec;\n\nclass Notices {\n  static boolean trusted(String secret, String header, String body) throws Exception {\n    String t = "";\n    for (var p : header.split(",")) if (p.startsWith("t=")) t = p.substring(2);\n    if (!t.matches("[0-9]{1,18}") || Math.abs(System.currentTimeMillis() / 1000 - Long.parseLong(t)) > ${s}) return false;\n    var mac = Mac.getInstance("HmacSHA256");\n    mac.init(new SecretKeySpec(secret.getBytes("UTF-8"), "HmacSHA256"));\n    var want = HexFormat.of().formatHex(mac.doFinal((t + "." + body).getBytes("UTF-8"))).getBytes();\n    for (var p : header.split(",")) if (p.startsWith("v1=") && MessageDigest.isEqual(p.substring(3).getBytes(), want)) return true;\n    return false;\n  }\n}`;
+    case "PHP": return `<?php\nfunction trusted(string $secret, string $header, string $body): bool {\n  $t = ""; $signs = [];\n  foreach (explode(",", $header) as $part) {\n    [$k, $v] = array_pad(explode("=", $part, 2), 2, "");\n    if ($k === "t") $t = $v; elseif ($k === "v1") $signs[] = $v;\n  }\n  if (!ctype_digit($t) || abs(time() - (int) $t) > ${s}) return false;\n  $want = hash_hmac("sha256", "$t.$body", $secret);\n  foreach ($signs as $v) if (hash_equals($want, $v)) return true;\n  return false;\n}`;
+    case "Python": return `import hashlib, hmac, time\n\ndef trusted(secret, header, body):\n    parts = [p.split("=", 1) for p in header.split(",") if "=" in p]\n    t = next((v for k, v in parts if k == "t"), "")\n    if not (t.isascii() and t.isdigit()) or abs(time.time() - int(t)) > ${s}:\n        return False\n    want = hmac.new(secret.encode(), f"{t}.{body}".encode(), hashlib.sha256).hexdigest()\n    return any(k == "v1" and hmac.compare_digest(v.encode(), want.encode()) for k, v in parts)`;
+    case "Ruby": return `require "openssl"\n\ndef trusted(secret, header, body)\n  parts = header.split(",").map { |p| p.split("=", 2) }\n  t = parts.find { |k, _| k == "t" }&.last.to_s\n  return false unless t.match?(/\\A[0-9]+\\z/) && (Time.now.to_i - t.to_i).abs <= ${s}\n  want = OpenSSL::HMAC.hexdigest("SHA256", secret, "#{t}.#{body}")\n  parts.any? { |k, v| k == "v1" && v.to_s.bytesize == want.bytesize && OpenSSL.fixed_length_secure_compare(v, want) }\nend`;
+    default: return `import { createHmac, timingSafeEqual } from "node:crypto";\n\nexport function trusted(secret, header, body) {\n  const parts = header.split(",").map((p) => p.split("="));\n  const t = parts.find(([k]) => k === "t")?.[1] ?? "";\n  if (!/^[0-9]+$/.test(t) || Math.abs(Date.now() / 1000 - Number(t)) > ${s}) return false;\n  const want = Buffer.from(createHmac("sha256", secret).update(\`\${t}.\${body}\`).digest("hex"));\n  return parts.some(([k, v = ""]) => k === "v1" && v.length === want.length && timingSafeEqual(Buffer.from(v), want));\n}`;
+  }
+}
+const DOC_AGENT = `{\n  "mcpServers": {\n    "lynkomni": { "command": "lynkdev", "args": ["door"] },\n    "lynkomni-docs": { "url": "https://api.lynkomni.com/docs" }\n  }\n}`;
+export const docCodeOf = (id: string, lang: string): string => (id === "check" ? docCheck(lang) : id === "agent" ? DOC_AGENT : docCode(lang, DOC_ASKS[id]!));
+
+// ---- the pages
+export const docKinds = (api: string): string[] => Object.keys(DP_R.kinds).filter((k) => k.startsWith(`${api}.`));
+/** The requests an API answers in practice today: never one that does not work. */
+export function docRequests(api: string): { method: "GET" | "POST" | "PATCH"; path: string; scope: string }[] {
+  const a = DEVELOPERS.apis.find((x) => x.id === api)!, out: { method: "GET" | "POST" | "PATCH"; path: string; scope: string }[] = [];
+  for (const s of a.scopes) { const kind = devKind(`${api}:${s}`); if (!kind) continue; const at = `/v1/${api}/${kind.slice(api.length + 1)}`; if (!devWrites(s)) out.push({ method: "GET", path: at, scope: s }, { method: "GET", path: `${at}/{record}`, scope: s }); else { out.push({ method: "POST", path: at, scope: s }); if (!devKindRule(kind).fixed) out.push({ method: "PATCH", path: `${at}/{record}`, scope: s }); } }
+  return out;
+}
+export const docError = (code: string, t: DocT): string => t(`dc_x_${code}`);
+export const docSince = (fact: string): string => (DEVDOCS.since as Record<string, string>)[fact] ?? DEVDOCS.first;
+const docVars = (): Record<string, number> => ({ days: DEVELOPERS.idempotency.keep_days, minutes: DEVELOPERS.webhooks.tolerance_s / 60, hours: DEVELOPERS.webhooks.give_up_hours, page: DP_R.page });
+export function docChanges(day = (x: string): string => x): { day: string; facts: string[] }[] {
+  const by = new Map<string, string[]>(); for (const [k, v] of Object.entries(DEVDOCS.since as Record<string, string>)) by.set(v, [...(by.get(v) ?? []), k]);
+  return [...by.entries()].sort((a, b) => (a[0] < b[0] ? 1 : -1)).map(([d, f]) => ({ day: day(d), facts: f.sort() }));
+}
+export function docPage(id: string, t: DocT, lang = "curl"): DocPage {
+  const B: DocBlock[] = [], v = docVars(), page = (title: string, group: DocPage["group"], see: string[]): DocPage => ({ id, path: docPath(id), title, group, blocks: B, see });
+  const g = DEVDOCS.guides.find((x) => x.id === id);
+  if (g) { for (const l of g.lines) B.push(l.kind === "code" ? { kind: "code", code: docCodeOf(l.id, lang) } : { kind: l.kind, text: t(l.id, v) }); return page(t(`dc_g_${id}`), "guides", [...g.see]); }
+  if (id === "errors") { B.push({ kind: "table", head: ["dc_col_error", "dc_col_status", "dc_col_fix"], rows: Object.entries(DEVELOPERS.errors).map(([c, s]) => [c, String(s), docError(c, t)]).sort((a, b) => (a[0]! < b[0]! ? -1 : 1)) }); return page(t("dc_errors"), "lists", ["repeat", "limits"]); }
+  if (id === "events") { B.push({ kind: "line", text: t("dc_c_rule_dev_notices") }, { kind: "table", head: ["dc_col_notice", "dc_col_permission", "dc_col_record"], rows: DEVELOPERS.events.map((e) => [e.type, `${e.api}:${e.scope}`, e.record]).sort((a, b) => (a[0]! < b[0]! ? -1 : 1)) }); return page(t("dc_events"), "lists", ["notices"]); }
+  if (id === "changes") {
+    for (const c of docChanges()) B.push({ kind: "head", text: c.day }, { kind: "table", head: ["dc_new"], rows: c.facts.map((f) => [f.slice(f.indexOf(":") + 1)]) });
+    for (const [f, d] of Object.entries(DEVDOCS.ended as Record<string, string>)) B.push({ kind: "line", text: t("dc_ends", { what: f.slice(f.indexOf(":") + 1), day: d }) });
+    B.push({ kind: "head", text: DEVDOCS.first }, { kind: "line", text: t("dc_first") }, { kind: "line", text: t("dc_c_version_rule") }); return page(t("dc_changes"), "lists", ["versions"]);
+  }
+  const api = DEVELOPERS.apis.find((a) => `api/${a.id}` === id); if (!api) throw new Error(`no such page: ${id}`);
+  const asks = docRequests(api.id), ev = DEVELOPERS.events.filter((e) => e.api === api.id);
+  B.push({ kind: "line", text: t(asks.length ? "dc_works" : "dc_not_open") }, { kind: "table", head: ["dc_col_permission", "dc_col_does"], rows: api.scopes.map((s) => [`${api.id}:${s}`, t(devWrites(s) ? "dc_c_changes" : "dc_c_reads")]) });
+  if (asks.length) {
+    B.push({ kind: "head", text: t("dc_requests") }, { kind: "table", head: ["dc_col_request", "dc_col_permission"], rows: asks.map((a) => [`${a.method} ${a.path}`, `${api.id}:${a.scope}`]) }, { kind: "code", code: docCode(lang, asks.some((a) => a.method === "GET") ? { method: "GET", path: asks.find((a) => a.method === "GET")!.path } : { method: "POST", path: asks[0]!.path, body: { note: "Sample" } }) });
+    const first = asks.find((a) => a.method === "GET"), kind = first ? devKind(`${api.id}:${first.scope}`) : null, s = DP_R.samples.shop.find((x) => x[0] === kind); if (s && asks.some((a) => a.method === "GET")) B.push({ kind: "head", text: t("dc_answer") }, { kind: "json", code: JSON.stringify({ records: [{ id: "sample-1", made_at: 1800000000, changed_at: 1800000000, ...(s[1] as object) }], next: null }, null, 2) });
+  }
+  if (ev.length) B.push({ kind: "head", text: t("dc_events") }, { kind: "table", head: ["dc_col_notice", "dc_col_record"], rows: ev.map((e) => [e.type, e.record]) });
+  return page(api.name, "reference", ["start", "errors", ...(ev.length ? ["notices"] : [])]);
+}
+export const docAll = (t: DocT, lang = "curl"): DocPage[] => docIds().map((id) => docPage(id, t, lang));
+
+// ---- the same pages as text, for AI tools and for reading offline
+const docCell = (s: string): string => s.replaceAll("|", "\\|");
+export function docText(p: DocPage, t: DocT, origin = "https://lynkomni.com"): string {
+  let n = 0; const out = [`# ${p.title}`, ""];
+  for (const b of p.blocks) {
+    if (b.kind === "head") out.push(`## ${b.text}`, ""); else if (b.kind === "line") out.push(b.text!, ""); else if (b.kind === "step") out.push(`${++n}. ${b.text}`, "");
+    else if (b.kind === "table") out.push(`| ${b.head!.map((h) => t(h)).join(" | ")} |`, `|${b.head!.map(() => "---").join("|")}|`, ...b.rows!.map((r) => `| ${r.map(docCell).join(" | ")} |`), "");
+    else out.push(`\`\`\`${b.kind === "json" ? "json" : ""}`, b.code!, "```", "");
+  }
+  if (p.see.length) out.push(`${t("dc_see")}: ${p.see.map((x) => `${origin}${docPath(x)}.md`).join(" ")}`, ""); return out.join("\n");
+}
+/** One short file that tells an AI coding tool how to build on LynkOmni well: the guides it needs, in the order it needs them. */
+export function docSkill(t: DocT): string { return [`---\nname: lynkomni\ndescription: Build on LynkOmni's APIs. Use it for any code that calls api.lynkomni.com or receives LynkOmni's signed notices.\n---`, ...["start", "keys", "repeat", "numbers", "notices", "limits", "permissions", "errors"].map((id) => docText({ ...docPage(id, t), see: [] }, t)), `${t("dc_reference")}: https://lynkomni.com/developers/openapi.json`, ""].join("\n\n"); }
+/** The APIs as one description file that other tools read (OpenAPI 3.1), with only the requests that answer today. */
+export function docOpenApi(t: DocT): Record<string, unknown> {
+  const paths: Record<string, Record<string, unknown>> = {}, field = { type: ["string", "integer", "boolean", "null"], description: t("dc_num_1") };
+  for (const a of DEVELOPERS.apis) for (const r of docRequests(a.id)) {
+    const one = r.path.includes("{record}"), list = r.method === "GET" && !one, params = [...(one ? [{ name: "record", in: "path", required: true, schema: { type: "string" } }] : []), ...(list ? [{ name: "after", in: "query", schema: { type: "string" }, description: t("dc_lis_1", docVars()) }] : []), { name: "business", in: "query", schema: { type: "string" } }, ...(r.method === "POST" ? [{ name: "Idempotency-Key", in: "header", required: true, schema: { type: "string", maxLength: DEVELOPERS.idempotency.longest } }] : []), { name: "LynkOmni-Version", in: "header", schema: { type: "string", enum: DEVELOPERS.versions.known.map((x) => x.id) } }];
+    (paths[r.path] ??= {})[r.method.toLowerCase()] = { operationId: `${a.id}_${r.path.split("/")[3]}_${list ? "list" : r.method === "GET" ? "get" : r.method === "POST" ? "make" : "change"}`.replaceAll("-", "_"), tags: [a.name], security: [{ key: [`${a.id}:${r.scope}`] }], parameters: params, ...(r.method === "GET" ? {} : { requestBody: { required: true, content: { "application/json": { schema: { type: "object", minProperties: 1, maxProperties: DP_R.fields, additionalProperties: field } } } } }), responses: { 200: { description: "OK", content: { "application/json": { schema: { $ref: list ? "#/components/schemas/Page" : "#/components/schemas/Record" } } } }, default: { $ref: "#/components/responses/Problem" } } };
+  }
+  return { openapi: "3.1.0", info: { title: "LynkOmni", version: DEVELOPERS.versions.current }, servers: [{ url: HOST }], tags: DEVELOPERS.apis.filter((a) => docRequests(a.id).length).map((a) => ({ name: a.name })), paths, components: { securitySchemes: { key: { type: "http", scheme: "bearer" } }, schemas: { Record: { type: "object", required: ["id"], properties: { id: { type: "string" }, made_at: { type: "integer" }, changed_at: { type: "integer" } }, additionalProperties: field }, Page: { type: "object", required: ["records", "next"], properties: { records: { type: "array", items: { $ref: "#/components/schemas/Record" } }, next: { type: ["string", "null"] } } }, Problem: { type: "object", required: ["error"], properties: { error: { type: "object", required: ["code", "message", "fix", "request_id"], properties: { code: { type: "string", enum: Object.keys(DEVELOPERS.errors).sort() }, message: { type: "string" }, fix: { type: "string" }, request_id: { type: "string" } } } } } }, responses: { Problem: { description: t("dc_errors"), content: { "application/json": { schema: { $ref: "#/components/schemas/Problem" } } } } } } };
+}
+
+// ---- finding and answering
+/** Words, or pairs of signs where a script writes no spaces. */
+export function docWords(s: string): string[] {
+  const out: string[] = [];
+  for (const w of s.normalize("NFKC").toLocaleLowerCase().match(/[\p{L}\p{M}\p{N}_]+/gu) ?? []) { if (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u.test(w)) { const c = [...w]; if (c.length < 2) out.push(w); for (let i = 0; i + 1 < c.length; i++) out.push(c[i]! + c[i + 1]!); } else { out.push(w); if (w.includes("_")) out.push(...w.split("_").filter(Boolean)); } }
+  return out;
+}
+const docSame = (a: string, b: string): boolean => {
+  if (a === b) return true; const least = /[\p{Script=Hangul}\p{Script=Ethiopic}]/u.test(a) ? 2 : 4, n = Math.min(a.length, b.length), m = Math.max(a.length, b.length); if (n < least) return false;
+  if (least === 4 && m - n <= 3 && (a.length > b.length ? a.endsWith(b) : b.endsWith(a))) return true; let i = 0; while (i < n && a[i] === b[i]) i++; return i >= Math.max(least, Math.ceil(m * 0.5));
+};
+export interface DocIndex { pages: DocPage[]; lines: { page: DocPage; text: string; words: Set<string>; title: boolean }[]; seen: Map<string, number>; all: string[]; small: Set<string> }
+/** The pages in one language, ready to be searched. */
+export function docIndex(t: DocT, speaks = "en", lang = "curl"): DocIndex {
+  const pages = docAll(t, lang), lines: DocIndex["lines"] = [], add = (page: DocPage, text: string, title = false): void => { lines.push({ page, text, words: new Set(docWords(text)), title }); };
+  for (const p of pages) { add(p, p.title, true); for (const b of p.blocks) { if (b.text && b.kind !== "head") add(p, b.text); for (const r of b.rows ?? []) add(p, r.join(" · ")); } }
+  const seen = new Map<string, number>(); for (const l of lines) for (const w of l.words) seen.set(w, (seen.get(w) ?? 0) + 1); return { pages, lines, seen, all: [...seen.keys()], small: new Set(((DEVDOCS.small as Record<string, string>)[speaks] ?? "").split(" ")) };
+}
+function docFit(X: DocIndex, q: string): { asked: number; found: { w: string; near: string[]; worth: number }[] } {
+  const words = [...new Set(docWords(q))].filter((w) => [...w].length > 1 && !X.small.has(w)), found: { w: string; near: string[]; worth: number }[] = []; let asked = 0;
+  for (const w of words) { const near = X.all.filter((x) => docSame(w, x)), n = near.reduce((a, x) => a + X.seen.get(x)!, 0); if (n * 100 > DEVDOCS.limits.common_percent * X.lines.length) continue; const worth = (n ? Math.log2(1 + X.lines.length / n) : Math.log2(1 + X.lines.length) * (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u.test(w) ? 0.25 : 1)) * (n && /[\d_]/.test(w) ? 3 : 1); asked += worth; if (n) found.push({ w, near, worth }); }
+  return { asked, found };
+}
+export function docFind(X: DocIndex, q: string): DocHit[] {
+  const { found } = docFit(X, q), best = new Map<string, DocHit>(); if (!found.length) return [];
+  for (const l of X.lines) { let fit = 0; for (const f of found) if (f.near.some((x) => l.words.has(x))) fit += f.worth * (l.words.has(f.w) ? 1.2 : 1); if (!fit) continue; if (l.title) fit *= 1.5; const old = best.get(l.page.id); if (!old || fit > old.fit) best.set(l.page.id, { page: l.page, line: l.title ? "" : l.text, fit }); }
+  return [...best.values()].sort((a, b) => b.fit - a.fit || (a.page.id < b.page.id ? -1 : 1)).slice(0, DEVDOCS.limits.results);
+}
+/** The answer: lines of the pages, word for word, each with its page; or nothing at all when they do not answer. */
+export function docAnswer(X: DocIndex, q: string): { page: DocPage; line: string }[] {
+  const { asked, found } = docFit(X, q.slice(0, DEVDOCS.limits.question)); if (!asked) return [];
+  const score = X.lines.filter((l) => !l.title).map((l) => ({ l, fit: found.reduce((a, f) => a + (f.near.some((x) => l.words.has(x)) ? f.worth : 0), 0) })).filter((x) => x.fit > 0).sort((a, b) => b.fit - a.fit || (a.l.text < b.l.text ? -1 : 1));
+  const top = score[0]; if (!top || top.fit * 100 < DEVDOCS.limits.least_match_percent * asked) return []; const out: { page: DocPage; line: string }[] = [];
+  for (const s of score) { if (s.fit * 2 < top.fit * 1.4 || out.length >= DEVDOCS.limits.answer_lines) break; if (!out.some((o) => o.line === s.l.text)) out.push({ page: s.l.page, line: s.l.text }); } return out;
+}
+/** What readers could not find and whether a page helped, only as totals. */
+export class DocReaders {
+  private lost = new Map<string, Set<string>>(); private votes = new Map<string, [Set<string>, Set<string>]>();
+  missed(q: string, who: string): boolean { const w = docWords(q).filter((x) => /^\p{L}[\p{L}\p{M}]{1,24}$/u.test(x)); if (/@|\d{4}|lk_/.test(q) || !w.length || w.length > 12) return false; const k = [...new Set(w)].sort().join(" "); this.lost.set(k, (this.lost.get(k) ?? new Set()).add(who)); return true; }
+  vote(page: string, yes: boolean, who: string): void { const v = this.votes.get(page) ?? [new Set(), new Set()]; v[0].delete(who); v[1].delete(who); v[yes ? 0 : 1].add(who); this.votes.set(page, v); }
+  report(): { lost: { words: string; n: number }[]; pages: { page: string; yes: number; no: number }[] } { const m = DEVDOCS.limits.staff_from; return { lost: [...this.lost].map(([words, s]) => ({ words, n: s.size })).filter((x) => x.n >= m).sort((a, b) => b.n - a.n || (a.words < b.words ? -1 : 1)), pages: [...this.votes].map(([page, [y, n]]) => ({ page, yes: y.size, no: n.size })).filter((x) => x.yes + x.no >= m).sort((a, b) => b.no * (a.yes + a.no) - a.no * (b.yes + b.no)) }; }
+}
+export type { DevCode };

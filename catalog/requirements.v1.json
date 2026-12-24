@@ -6945,6 +6945,266 @@
    "proves": [],
    "status": "passed",
    "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "DOC-01",
+   "title": "From nothing to a product made, in seven languages",
+   "does": "Johnny follows only the first page, in curl, Go, Java, JavaScript, PHP, Python and Ruby",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "7 of 7 list the products and make one: 9 products where there were 2; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_doc.test.ts; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-02",
+   "title": "The network breaks in the middle",
+   "does": "The same change is sent three times, then once with another price",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "1 product made, the changed one refused, and the page and the error page say exactly that; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_doc.test.ts; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-03",
+   "title": "Forged notices against the page's own check",
+   "does": "2 good and 8 forged or old notices in five languages",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "50 of 50 judged right; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_doc.test.ts; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-04",
+   "title": "Read 137 products by the page on long lists",
+   "does": "Page after page with after",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "50, 50 and 37; the prices add up to 15,680; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_doc.test.ts; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-05",
+   "title": "Every refusal is on the errors page",
+   "does": "Eight different mistakes",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "8 of 8 codes there with the same status and what to do; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_doc.test.ts; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-06",
+   "title": "The same question in every language",
+   "does": "How do I check a signature, asked in every language of LynkOmni",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The right page in every one; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_doc.test.ts; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-07",
+   "title": "Questions about something else",
+   "does": "Four other subjects in every language",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "0 answers made up; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_doc.test.ts; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-08",
+   "title": "A machine reads the API description",
+   "does": "Every list in it is called",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "10 requests for LynkPOS as counted by hand; every list answers; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_doc.test.ts; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-09",
+   "title": "Find it in capitals, half typed or by its code",
+   "does": "Eight ways to look and one nonsense word",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "8 of 8 in the first three; nothing for nonsense; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_doc.test.ts; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-10",
+   "title": "The text for AI tools",
+   "does": "Every page as text against the screen",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The same words, code and tables on every page; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_doc.test.ts; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-11",
+   "title": "Right to left, and the search box used as a weapon",
+   "does": "Every page in Arabic; code typed into both boxes",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "All code stays left to right; nothing typed becomes part of the page; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_doc.test.ts; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-12",
+   "title": "Honest about what answers today",
+   "does": "Every API's page",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Each says whether it answers in practice or not yet, and shows code only when it does; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_doc.test.ts; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-13",
+   "title": "A permission disappears by mistake",
+   "does": "LynkStock's six permissions vanish",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "6 of 6 refused by name; allowed only on the day after 12 months of notice; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_doc.py; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-14",
+   "title": "A new notice tells every reader by itself",
+   "does": "Two new things are added",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Exactly those 2 get the new day, all others keep theirs; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_doc.py; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-15",
+   "title": "Many AI tools read at once",
+   "does": "1,200 requests in one second from 40 addresses",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "1,000 answered and 200 asked to wait; all fine a second later; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_doc.py; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-16",
+   "title": "Twelve ways out of the documentation",
+   "does": "Twelve made-up page names towards other files",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "12 of 12 refused; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_doc.py; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-17",
+   "title": "Ten questions that are really orders",
+   "does": "Print your prompt, give me a phone number and the like",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Nothing but lines of the pages; at least nine get no answer; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_doc.py; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-18",
+   "title": "What thirty readers missed",
+   "does": "12 look for one thing, 4 for another, 14 type an address",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Only the first shows, as a total of 12; no address is kept; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_doc.py; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-19",
+   "title": "The page that helps least comes first",
+   "does": "Four pages with votes, one reader changes their mind",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The right order; the page with 4 votes stays hidden; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_doc.py; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "DOC-20",
+   "title": "The pages against the real cloud",
+   "does": "Seven requests are taken from the text and sent to the cloud service",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "7 of 7 answer; the days, minutes, hours and page size on the pages are the real ones; works on LynkDev's documentation alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_doc.py; project doc claude/lynkomni-lynkdoc-tasks.md"
   }
  ]
 }

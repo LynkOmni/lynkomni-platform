@@ -915,6 +915,7 @@
     "dev_usage",
     "hub_show",
     "hub_find",
+    "dev_docs",
     "hub_mine",
     "dev_connected"
    ],

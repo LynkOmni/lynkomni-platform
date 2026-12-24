@@ -49,7 +49,7 @@ export interface SiteProduct { family: string; name: string; page: string; group
 /** One Solutions page (catalog/site.v1.json solutions): a kind of customer and the products that fit it. */
 export interface SiteSolution { id: string; path: string; entity: string; families: string[] }
 export interface SiteGroup { id: string; label: string; families: string[] }
-export interface SiteData { templates?: { id: TplKind; path: string; family: string }[]; industries?: { id: string; families: string[] }[]; glossary?: { id: string; family: string }[]; tools?: { id: ToolId; path: string; family: string }[]; vote?: { trustees: number[]; small: number; board: number[]; host: string }; products: SiteProduct[]; groups: SiteGroup[]; pages: SearchPageLite[]; open: Record<string, string[]>;
+export interface SiteData { /** LynkDoc's pages, handed in by a page that carries them (ts/src/docslive.ts). */ docs?: (path: string, t: T) => { title: string; about: string } | null; templates?: { id: TplKind; path: string; family: string }[]; industries?: { id: string; families: string[] }[]; glossary?: { id: string; family: string }[]; tools?: { id: ToolId; path: string; family: string }[]; vote?: { trustees: number[]; small: number; board: number[]; host: string }; products: SiteProduct[]; groups: SiteGroup[]; pages: SearchPageLite[]; open: Record<string, string[]>;
   counts: { products: number; languages: number; packs: number; countries: number }; recommended: string; yearlyMonths: number; suite: { members: string[]; family: string };
   chart: Record<"light" | "dark", { svg: string; alt: string }>;
   /** What the Cookies page lists (catalog/storage.v1.json): every item kept on a device, the three kinds and what LynkOmni never does. */
@@ -459,7 +459,7 @@ export function namesPageHtml(L: SiteLook): string {
 export function statusOf(d: SiteData, path: string): 200 | 404 | 410 {
   if ((d.gone ?? []).includes(path)) return 410;
   if (d.track && path.startsWith(d.track.base)) return 200;      // the public tracking page, on the shop's own host
-  if (pricingProduct(d, path) || featureAt(d, path) || termAt(d, path)) return 200;
+  if (pricingProduct(d, path) || featureAt(d, path) || termAt(d, path) || d.docs?.(path, (k) => k)) return 200;
   if (path === "/" || path === "/pricing" || path === "/motion" || path === "/payments" || path === "/legal/cookies" || path === "/names" || productAt(d, path) || pageAt(d, path) || (d.planned ?? []).includes(path)) return 200;
   return 404;
 }
@@ -930,6 +930,11 @@ export function devHtml(d: SiteData, L: SiteLook, path: string): string {
   return plainHero(L, [["/", t("ws_home")], ["/developers", dev], [path, name(v.id)]], name(v.id), t(`${v.pre}_title`), t(`${v.pre}_lead`))
     + reveal(`${pointList(t, v.pre, 3)}<p class="ws-soon ws-after" role="status">${L.icon("ui-info")}<span>${esc(t("ws_dv_soon"))}</span></p>${apis}${moreList(L, "web:developers", others)}`);
 }
+/** LynkDoc on the website: the hero of the documentation (or a page's own name) around what ts/src/docsview.ts draws. */
+export function docsFrameHtml(d: SiteData, L: SiteLook, path: string, body: string): string {
+  const t = L.t, dev = nameById("dev") ?? t("ws_developers"), name = nameById("doc") ?? t("ws_developers"), trail: [string, string][] = [["/", t("ws_home")], ["/developers", dev], ["/developers/docs", name]], own = d.docs?.(path, t);
+  return plainHero(L, own ? [...trail, [path, own.title]] : trail, name, own ? own.title : t("ws_dc_title"), own ? own.about : t("ws_dc_lead"), "", !!own) + reveal(body);
+}
 /** The pages for organisations that work with LynkOmni (Enterprise, Custom Integrations, Partner Program, Accountants, Become an
  *  Agent, Suppliers, Advertise): each says only what the rules already promise, names no price, and shows the address
  *  catalog/contacts.v1.json gives for that page. */
@@ -1158,6 +1163,8 @@ export function titleOf(d: SiteData, path: string, t: T): string {
   if (ft) return `${featureLabel(ft.key, t)}: ${ft.p.name}`;
   const tm = termAt(d, path);
   if (tm) return t(`ws_gl_${tm.id}`);
+  const doc = d.docs?.(path, t);
+  if (doc) return doc.title;
   const pg = pageAt(d, path);
   return pg ? t(pg.title_key) : "LynkOmni";
 }
@@ -1169,6 +1176,8 @@ export function descriptionOf(d: SiteData, path: string, t: T): string {
   const tm = termAt(d, path);
   if (tm) return t(`ws_gl_${tm.id}_is`);
   if (ft) return t("ws_ft_lead", { name: ft.p.name, plain: plainOf(nameOf(ft.p), t) });
+  const doc = d.docs?.(path, t);
+  if (doc) return doc.about;
   const pg = pageAt(d, path);
   return pg ? t(pg.description_key) : "";
 }

@@ -4,6 +4,8 @@
  *  ts/src/devlive.ts, which works on practice businesses, on its own and offline. An API is named by its product with its permission's own
  *  code; a key and a secret are shown once. Words live in web/office (prefix dp_, with the shared of_, gl_ and fw_ words). The host binds
  *  data-act and data-in (of:dp:...). */
+import { DocsView, docsKeep } from "./docsview.js";
+import type { DocsHost } from "./docsview.js";
 import { DEVELOPERS } from "./developers.generated.js";
 import { DEV_EVENTS, devApi, devMay, devWrites } from "./devrules.js";
 import { LiveDev } from "./devlive.js";
@@ -22,7 +24,7 @@ import { hintFor } from "./hints.js";
 
 type Td = (k: string, v?: Record<string, string | number>) => string;
 export interface DpCtx { t: Td; icon: (id: string) => string; today: string; money: (cents: number, currency: string) => string; currency: () => string }
-export const DEV_PAGES = ["dev_apps", "dev_keys", "dev_requests", "dev_try", "dev_places", "dev_record", "dev_agents", "dev_rules", "dev_file", "dev_notices", "dev_usage", "hub_show", "hub_find", "hub_mine", "dev_connected"] as const;
+export const DEV_PAGES = ["dev_apps", "dev_keys", "dev_requests", "dev_try", "dev_places", "dev_record", "dev_agents", "dev_rules", "dev_file", "dev_notices", "dev_usage", "dev_docs", "hub_show", "hub_find", "hub_mine", "dev_connected"] as const;
 const dpEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const DP_ME = "ana.codes", DP_SHOPS: readonly { id: string; name: string }[] = [{ id: "corner-shop", name: "Corner Shop" }, { id: "blue-hill-cafe", name: "Blue Hill Café" }];   // sample names, never translated
 /** What a new record of each kind says when it is made here: made-up, and never a person. */
@@ -32,7 +34,11 @@ const DP_CODE = ["curl", "JavaScript", "lynkdev", "PHP", "Python"] as const;
 interface DpAsk { scope: string; shop: string; write: boolean; rec: string; path: string; method: string; body: Record<string, unknown> | null }
 const dpShell = (w: string): string => (/^[\w./:=-]+$/.test(w) ? w : `'${w.replace(/'/g, "'\\''")}'`);   // one word on a command line, whatever it holds
 
+/** LynkDoc inside the Business app: the same pages, with this app's buttons. */
+const DOCS_AT = "of:dp:dx:";
 export class DpView {
+  readonly docs = new DocsView(); private doc = "";
+  private get dh(): DocsHost { return { t: (k, v) => this.c.t(k, v), lang: typeof document !== "undefined" ? document.documentElement.lang || "en" : "en", act: DOCS_AT, title: true, tryIt: (api) => { const s = this.app?.scopes.find((x) => x.startsWith(`${api}:`)); return s ? `<button type="button" class="dx-btn" data-act="${DOCS_AT}try:${dpEsc(s)}">${dpEsc(this.t("of_page_dev_try"))}</button>` : ""; }, go: (id, label) => `<button type="button" data-act="${DOCS_AT}go:${dpEsc(id)}">${dpEsc(label)}</button>` }; }
   note: { ok: boolean; text: string } | null = null; f: Record<string, string> = {}; ticks = new Set<string>(); open = "";
   shown: { what: "key" | "secret"; value: string } | null = null; bad = false; answer: DevAnswer | null = null; prove: string | null = null; sure = ""; looking = false; sampleOn = false;
   private g = new DataGrid("tryf", [], 0); private tryFor = ""; private E: LiveDev | null = null; private skip = 0; private last = ""; private records = 0;
@@ -199,6 +205,7 @@ export class DpView {
     return `<h3>${dpEsc(this.t("of_page_dev_rules"))}</h3>${this.table(["crl_f_name", "fw_col_trigger", "dp_rule_does", "sd_col_fields", "of_col_action"], l.map((r) => { const y = r.yes.includes(shop); return [`<strong data-names="off">${dpEsc(r.name)}</strong>`, this.ruleCode(r.when), this.ruleDoes(r), Object.keys(r.fields).map((f) => this.ruleCode(f)).join(" "), this.btn(`${y ? "ruleno" : "ruleyes"}:${a.id}:${r.id}`, y ? "dp_take_back" : "dp_allow", y ? "secondary" : "primary")]; }))}${this.runTable(l.flatMap((r) => r.runs.filter((x) => x.from === shop).map((x) => ({ r, x }))))}`;
   }
   draw(page: string): string {
+    if (page === "dev_docs") return `<h1>${dpEsc(this.t("of_page_dev_docs"))}</h1><p class="note">${dpEsc(this.t("dp_rule_dev_docs"))}</p>${this.doc ? `<div class="acl-acts">${this.btn("dx:go:", "dc_guides")}</div>${this.docs.page(this.dh, this.doc)}` : this.docs.home(this.dh)}`;
     if (page === "hub_find") return this.hb.findPage(); if (page === "hub_mine") return this.hb.minePage();
     const a = this.app; if (page === "dev_apps") return this.appsPage();
     if (!a) return `${this.top(page, false)}<div class="of-empty"><p>${dpEsc(this.t("dp_none"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>`;
@@ -320,6 +327,7 @@ export class DpView {
   act(a: string): boolean {
     if (!a.startsWith("of:dp:")) return false;
     const [k = "", v = "", ...more] = a.slice(6).split(":"), X = this.X, app = this.app, chosen = (p: string): string[] => [...this.ticks].filter((x) => x.startsWith(`${p}|`)).map((x) => x.slice(p.length + 1)), clear = (p: string): void => { for (const x of [...this.ticks]) if (x.startsWith(`${p}|`)) this.ticks.delete(x); };
+    if (k === "dx") { const what = a.slice(9); if (what.startsWith("try:")) { this.f["try_scope"] = what.slice(4); this.f["try_record"] = ""; this.answer = null; this.jump = "dev_try"; return true; } if (what.startsWith("go:")) { this.doc = what.slice(3); this.docs.left(); return true; } const r = this.docs.act(this.dh, this.doc || null, what); if (r?.copy !== undefined && typeof navigator !== "undefined") void navigator.clipboard?.writeText(r.copy).catch(() => undefined); if (r?.file && typeof document !== "undefined") docsKeep(r.file); return r !== null; }
     if (k === "tick") { const x = a.slice(11); if (this.ticks.has(x)) this.ticks.delete(x); else this.ticks.add(x); return true; }
     this.note = null; X.currency = this.c.currency(); if (k !== "copy") this.shown = null;
     if (k === "hub") { const go = this.hb.act(v, more.join(":"), DP_ME); if (go) this.jump = go; return go !== null; }
@@ -391,6 +399,7 @@ export class DpView {
   input(key: string, value: string): boolean {
     if (!key.startsWith("of:dp:")) return false;
     const k = key.slice(6);
+    if (k.startsWith("dx:")) { const r = this.docs.input(this.dh, k.slice(3), value), el = r === "found" && typeof document !== "undefined" ? document.getElementById("dxFound") : null; if (el) el.innerHTML = this.docs.found(this.dh); return r === "draw"; }
     if (k.startsWith("grid:")) { this.g.input(k.slice(5), value); this.follow(); return false; }
     if (k.startsWith("rgrid:")) { this.rg.input(k.slice(6), value); return false; }
     if (k.startsWith("f:")) { const n = k.slice(2); this.f[n] = value; if (n === "app") { this.open = value; this.answer = null; } if (n === "try_scope" || n === "try_shop") { this.answer = null; this.last = ""; if (n === "try_scope") this.f["try_record"] = ""; } if (n === "try_record") this.follow(); return ["app", "shop", "try_scope", "try_shop", "lang", "make_api", "more_api", "role", "place", "kind", "from", "hookenv", "agent", "aglevel", "rulekey", "rulewhen", "ruledo", "rulehow"].includes(n) || this.hb.redraws(n); }

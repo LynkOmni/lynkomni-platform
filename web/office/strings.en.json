@@ -8630,6 +8630,8 @@
  "hb_offer": "Price for one business",
  "hb_offer_sent": "The offer is sent.",
  "hb_join_all": "Join for all my businesses",
+ "of_page_dev_docs": "Documentation",
+ "dp_rule_dev_docs": "Guides, the reference for every API and worked examples, in one place.",
  "dp_x_place_gone": "The practice place of this key is gone. Make a key for another place.",
  "dp_why_place_gone": "This practice place is gone. Choose another one.",
  "dp_why_practice_only": "This looks like a real card number. Practice places take made-up data only.",

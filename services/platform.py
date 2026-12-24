@@ -138,8 +138,10 @@ class Platform(_Base):
         s.fake_reports = FakeReports(s)                       # Report a fake on lynkomni.com/verify (LynkCheck, build section 5)
         register_check_5(s.flow, s)
         from services.developers import Developers, register as register_dev_11
+        from services.docs import Docs, register as register_docs
+        s.docs = Docs(s.c)                                    # LynkDoc: the open door for AI tools and the answers about the APIs (section 11)
         s.developers = Developers(s)                          # LynkDev: the one front door of every API (blueprint 50 and 92; section 11)
-        register_dev_11(s.flow, s)
+        register_dev_11(s.flow, s); register_docs(s.flow, s)
     def mesh_for(s, ccbox, **kw):
         """A mesh relay whose state is saved in this platform's database."""
         from services.improvements import MeshRelay

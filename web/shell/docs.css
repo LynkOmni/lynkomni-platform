@@ -1,0 +1,31 @@
+/* LynkDoc, the developer documentation (ts/src/docsview.ts): the same page on the website and in the Business app. */
+.dx { display: flex; flex-direction: column; gap: 16px; min-inline-size: 0; color: var(--text-primary); }
+.ws-main .dx { max-inline-size: 920px; margin: 0 auto; padding-block: 24px 48px; }
+.dx h1, .dx h2, .dx p { margin: 0; }
+.dx h2, .ws-main .dx h2 { font: 700 18px/1.35 var(--font-heading); letter-spacing: 0; }
+.dx-box { display: flex; flex-direction: column; gap: 10px; min-inline-size: 0; padding: 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); }
+.dx-line { max-inline-size: 72ch; line-height: 1.6; overflow-wrap: anywhere; }
+.dx-step { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; line-height: 1.6; }
+.dx-n { display: grid; place-items: center; inline-size: 28px; block-size: 28px; border-radius: var(--radius-pill); background: var(--brand-subtle); color: var(--brand-ink); font-weight: 700; font-size: 14px; }
+.dx-list { list-style: none; margin: 0; padding: 0; columns: 220px auto; column-gap: 24px; }
+.dx-list > li { break-inside: avoid; }
+.dx-list a, .dx-list button, .dx-hit > a, .dx-hit > button { display: block; box-sizing: border-box; min-block-size: 44px; inline-size: 100%; padding: 11px 0; border: 0; background: none; color: var(--brand-ink); font: 600 15px/1.4 var(--font-body); text-align: start; text-decoration: none; cursor: pointer; white-space: normal; overflow-wrap: anywhere; }
+.dx-list a:hover, .dx-hit > a:hover, .dx-list button:hover, .dx-hit > button:hover { text-decoration: underline; }
+.dx-hits { list-style: none; margin: 0; padding: 0; } .dx-hit { padding-block-end: 8px; border-block-end: 1px solid var(--border-subtle); } .dx-hit:last-child { border: 0; padding: 0; }
+.dx-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: start; }
+.dx-form > .dx-btn { margin-block-start: 26px; }
+.dx-form label, .dx-lang { display: flex; flex-direction: column; gap: 6px; min-inline-size: 0; font: 600 14px/1.4 var(--font-body); }
+.dx-form input { box-sizing: border-box; inline-size: 100%; min-block-size: 48px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 400 16px/1.4 var(--font-body); }
+.dx-btn { min-block-size: 48px; padding: 8px 18px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 15px/1.3 var(--font-body); cursor: pointer; }
+.dx-acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.dx-code { display: block; box-sizing: border-box; max-inline-size: 100%; margin: 0; padding: 14px; overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-subtle); color: var(--text-primary); font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; tab-size: 2; }
+.dx-wrap { overflow-x: auto; min-inline-size: 0; container-type: inline-size; }
+.dx-table { inline-size: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+.dx-table th, .dx-table td { padding: 10px 12px 10px 0; border-block-end: 1px solid var(--border-subtle); text-align: start; vertical-align: top; overflow-wrap: anywhere; }
+.dx-table th { white-space: nowrap; font-weight: 600; color: var(--text-secondary); font-size: 14px; } .dx-table code { overflow-wrap: normal; word-break: normal; font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.dx-table tr:last-child td { border-block-end: 0; }
+@container (max-width: 560px) {
+  .dx-table thead { display: none; } .dx-table, .dx-table tbody, .dx-table tr, .dx-table td { display: block; } .dx-table tr { padding-block: 10px; border-block-end: 1px solid var(--border-subtle); } .dx-table tr:last-child { border: 0; } .dx-table td { padding: 2px 0; border: 0; } .dx-table code { overflow-wrap: anywhere; }
+  .dx-table td[data-label]::before { content: attr(data-label); display: block; color: var(--text-secondary); font: 600 13px/1.4 var(--font-body); }
+}
+.dx-form > :only-child { grid-column: 1 / -1; }

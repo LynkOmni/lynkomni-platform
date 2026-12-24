@@ -9,7 +9,7 @@ export interface DevRecord { id: string; kind: string; fields: DevFields; at: nu
 export interface DevPlace { name: string; ahead: number; n: number; records: DevRecord[] }
 export type DevPlaceWhy = "too_big" | "no_fields" | "practice_only" | "not_found" | "never_changes" | "unknown_scope";
 interface Kind { new?: string; change?: string; fixed?: boolean }
-const DP_R = DEVELOPERS.practice, DP_KINDS = DP_R.kinds as Record<string, Kind>, DP_SAMPLES = DP_R.samples as unknown as Record<string, readonly (readonly [string, DevFields])[]>;
+export const DP_R = DEVELOPERS.practice, DP_KINDS = DP_R.kinds as Record<string, Kind>, DP_SAMPLES = DP_R.samples as unknown as Record<string, readonly (readonly [string, DevFields])[]>;
 export const devKindRule = (kind: string): Kind => DP_KINDS[kind] ?? {};
 
 export function devKind(scope: string): string | null { const i = scope.indexOf(":"), name = scope.slice(i + 1), j = name.lastIndexOf("."), base = name.slice(0, j); return j < 0 || (DP_R.not_records as readonly string[]).includes(base) ? null : `${scope.slice(0, i)}.${base}`; }

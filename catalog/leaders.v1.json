@@ -3663,12 +3663,146 @@
    "name": "LynkDoc",
    "kind": "platform_service",
    "home_section": "11",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Stripe Docs (owner, 23 December 2026), with Mintlify, ReadMe and GitBook compared",
+   "sources": [
+    "https://www.moesif.com/blog/best-practices/api-product-management/the-stripe-developer-experience-and-docs-teardown/",
+    "https://apidog.com/blog/stripe-docs/",
+    "https://stripe.com/en-hr/sessions/2026/developer-keynote",
+    "https://www.mintlify.com/library/mintlify-vs-readme",
+    "https://context7.com/guides/mintlify-vs-gitbook-vs-fern",
+    "https://readme.com/blog/readme-vs-gitbook"
+   ],
+   "gaps": [
+    {
+     "id": "made_from_registers",
+     "leader": "A reference generated from the API description, kept in step by hand or by a tool",
+     "lynkomni": "Every API, permission, notice, error and limit on a page is read from the registers the APIs run on; a test fails when a page is not current",
+     "built": true,
+     "where": "catalog/devdocs.v1.json, tools/devdocs_register.py, ts/src/docslive.ts"
+    },
+    {
+     "id": "runnable_code",
+     "leader": "Code in several languages, some of it runnable",
+     "lynkomni": "Seven languages; every sample is run against the practice server by a test before a page may show it, the check of a signature included",
+     "built": true,
+     "where": "ts/src/docslive.ts docCode, docCheck; ts/test/docslive.test.ts"
+    },
+    {
+     "id": "own_key",
+     "leader": "Test keys filled into the samples of a signed-in reader",
+     "lynkomni": "The key is read from the computer, never written in the code that people copy; practice requests are sent from the developer pages",
+     "built": true,
+     "where": "ts/src/docslive.ts, ts/src/devview.ts tryIt"
+    },
+    {
+     "id": "first_request",
+     "leader": "Quickstarts by goal",
+     "lynkomni": "Thirteen short guides, the first from nothing to a product made",
+     "built": true,
+     "where": "catalog/devdocs.v1.json guides"
+    },
+    {
+     "id": "errors",
+     "leader": "A page of error codes",
+     "lynkomni": "Every code with its status and what to do, in the reader's language, found by typing the code",
+     "built": true,
+     "where": "ts/src/docslive.ts errors"
+    },
+    {
+     "id": "search",
+     "leader": "Search over the documentation",
+     "lynkomni": "Answers while typing, by code, half a word or in capitals, on the device itself, also offline",
+     "built": true,
+     "where": "ts/src/docslive.ts docFind"
+    },
+    {
+     "id": "assistant",
+     "leader": "An AI assistant in the documentation, on paid plans or with credits",
+     "lynkomni": "Answers only with lines of the pages and names the page; says so when they do not answer and hands over to LynkSupport; tried in every language without one false answer",
+     "built": true,
+     "where": "ts/src/docslive.ts docAnswer, core/devdocs.py, services/docs.py docs-assistant"
+    },
+    {
+     "id": "agents_read",
+     "leader": "llms.txt, one full text file, a text page for each page, skill.md",
+     "lynkomni": "Each page as text, all pages in one file, a short file that teaches an AI coding tool, and the website's llms.txt",
+     "built": true,
+     "where": "tools/devdocs_files.mjs, web/site/developers"
+    },
+    {
+     "id": "agents_door",
+     "leader": "A server where AI tools search the documentation",
+     "lynkomni": "An open door by the open Model Context Protocol: search and read, no key, nothing to change, its speed limited for each address",
+     "built": true,
+     "where": "services/docs.py door"
+    },
+    {
+     "id": "openapi",
+     "leader": "The API description to download",
+     "lynkomni": "One OpenAPI 3.1 file with only the requests that answer today and the permission each needs",
+     "built": true,
+     "where": "ts/src/docslive.ts docOpenApi"
+    },
+    {
+     "id": "changelog",
+     "leader": "A changelog and version notes, written by hand",
+     "lynkomni": "What is new is found by the register itself and dated; nothing can disappear without its 12 months of notice",
+     "built": true,
+     "where": "tools/devdocs_register.py merge, ended_problems"
+    },
+    {
+     "id": "translated",
+     "leader": "Few pages in few languages, or translation on the highest plan",
+     "lynkomni": "Every page in every language of LynkOmni, right to left included, with code always left to right",
+     "built": true,
+     "where": "web/devdocs"
+    },
+    {
+     "id": "what_is_missing",
+     "leader": "Page ratings, failed searches and what agents read",
+     "lynkomni": "Did this page help, and what readers looked for in vain: only totals from five people up, never a number or an address",
+     "built": true,
+     "where": "services/docs.py report, ts/src/docslive.ts DocReaders"
+    },
+    {
+     "id": "same_everywhere",
+     "leader": "A website",
+     "lynkomni": "The same pages on the website and inside the Business app, on every device, also offline",
+     "built": true,
+     "where": "ts/src/docsview.ts"
+    },
+    {
+     "id": "honest_state",
+     "leader": "Shows what exists",
+     "lynkomni": "Each API says plainly whether it answers in practice today or not yet",
+     "built": true,
+     "where": "ts/src/docslive.ts dc_works, dc_not_open"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "DOC-01",
+    "DOC-02",
+    "DOC-03",
+    "DOC-04",
+    "DOC-05",
+    "DOC-06",
+    "DOC-07",
+    "DOC-08",
+    "DOC-09",
+    "DOC-10",
+    "DOC-11",
+    "DOC-12",
+    "DOC-13",
+    "DOC-14",
+    "DOC-15",
+    "DOC-16",
+    "DOC-17",
+    "DOC-18",
+    "DOC-19",
+    "DOC-20"
+   ],
+   "status": "passed"
   },
   {
    "id": "api",

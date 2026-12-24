@@ -37,7 +37,10 @@ def args_problem(tool, args):
     sc = tool["inputSchema"]
     if not isinstance(args, dict) or set(args) - set(sc["properties"]) or set(sc["required"]) - set(args): return "arguments"
     for k, v in args.items():
-        t = sc["properties"][k]["type"]
+        t, free = sc["properties"][k]["type"], sc["properties"][k].get("maxLength")   # words to look for, never a part of an address: only their length counts
+        if t == "string" and free:
+            if not isinstance(v, str) or not 0 < len(v) <= free: return "arguments"
+            continue
         if t == "string" and not (isinstance(v, str) and 0 < len(v) <= 80 and "/" not in v and "?" not in v and "&" not in v): return "arguments"
         if t == "integer" and (not isinstance(v, int) or isinstance(v, bool) or v < 1): return "arguments"
         if t == "object" and not isinstance(v, dict): return "arguments"
