@@ -9,7 +9,7 @@ import type { HintKind } from "./hints.js";
 
 /** A column. hint is a word key (an example in the reader's language); format is a hint that is a format, the same in every
  *  language (an email, a phone number, a country code: example gives the page's own country code). */
-export interface GridCol { key: string; label: string; kind: "text" | "amount" | "date" | "choice"; options?: readonly [string, string][]; hint?: string; format?: HintKind; example?: string }
+export interface GridCol { key: string; label: string; kind: "text" | "amount" | "date" | "choice"; options?: readonly [string, string][]; hint?: string; format?: HintKind; example?: string; long?: boolean }   // long: a whole sentence, shown on several lines so it can be read
 export type GridRow = Record<string, string>;
 type Tf = (key: string, vars?: Record<string, string | number>) => string;
 
@@ -52,6 +52,7 @@ export class DataGrid {
       if (c.kind === "choice") return `<select id="${id}" aria-label="${esc(label)}" data-in="${prefix}:${this.id}:${r}:${c.key}">${(c.options ?? []).map(([val, lab]) => `<option value="${esc(val)}"${val === this.rows[r]![c.key] ? " selected" : ""}>${esc(lab)}</option>`).join("")}</select>`;
       const mode = c.kind === "amount" ? "decimal" : c.kind === "date" ? "numeric" : "text";
       const eg = r !== 0 ? "" : c.hint ? t(c.hint) : c.format ? hintFor(c.format, t, undefined, c.example) : "";
+      if (c.long) return `<textarea id="${id}" class="dg-long" rows="${Math.min(5, Math.max(2, Math.ceil(v.length / 18)))}" aria-label="${esc(label)}" data-in="${prefix}:${this.id}:${r}:${c.key}" autocomplete="off"${eg ? ` placeholder="${esc(t("of_grid_eg", { x: eg }))}"` : ""}>${esc(v)}</textarea>`;
       return `<input id="${id}" aria-label="${esc(label)}" data-in="${prefix}:${this.id}:${r}:${c.key}" inputmode="${mode}" autocomplete="off" value="${esc(v)}"${eg ? ` placeholder="${esc(t("of_grid_eg", { x: eg }))}"` : ""}>`;   // examples only on the first row, marked as examples, so an empty table never looks like real lines
     };
     const rows = this.rows.map((_, r) => {
@@ -79,7 +80,7 @@ export class DataGrid {
     if (id !== this.id) return false;
     if (r === "paste") { this.pasted = value; return true; }
     const row = this.rows[Number(r)];
-    if (row && this.cols.some((c) => c.key === key)) row[key] = value;
+    if (row && this.cols.some((c) => c.key === key)) row[key] = value.replace(/\s*\n\s*/g, " ");
     return true;
   }
 }

@@ -104,6 +104,7 @@
 .dg-act { inline-size: 1%; white-space: nowrap; }
 .dg-paste summary { cursor: pointer; color: var(--brand-ink); font-weight: 600; min-block-size: 44px; display: flex; align-items: center; }
 .dg-paste textarea { inline-size: 100%; }
+.dg textarea.dg-long { inline-size: 100%; min-inline-size: 12ch; field-sizing: content; min-block-size: 44px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 15px var(--font-body); resize: vertical; }
 .out-row .out-label { color: var(--text-secondary); font-size: 13px; inline-size: 100%; }
 .dg input::placeholder { color: var(--text-secondary); font-style: italic; opacity: 1; }   /* a hint, never mistaken for a typed value */
 .of-table button.link, .of-table a.link { overflow-wrap: normal; word-break: keep-all; white-space: nowrap; }   /* an action word never splits inside itself */

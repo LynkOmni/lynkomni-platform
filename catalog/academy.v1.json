@@ -45,7 +45,7 @@
  "talk": {"most_tries": 3, "label": "suggestion", "rule": "Written by the teacher. Feedback says what was covered and what was missed, labelled a suggestion; it is never a mark and never kept in a report about the person."},
  "code": {"language": "Python basics", "most_steps": 200000, "most_letters": 20000, "most_items": 20000, "most_depth": 200, "rule": "Runs inside the page in LynkOmni's own small runner, with no files, no network and no way out, and stops by itself."},
  "phone": {"plain_letters": 160, "other_letters": 70, "most_pages": 9, "rule": "A lesson by text on a basic phone: its words only, in pages, 9 for more, 0 to go back."},
- "live": {"attend_bp": 8000, "most_seats": 1000, "rule": "Present means there for most of the class. Somebody under age joins only a class the organisation approved for children, never alone with one adult. Questions go to the teacher only."},
+ "live": {"attend_bp": 8000, "most_seats": 1000, "door_early_minutes": 15, "rule": "Present means there for most of the class. Somebody under age joins only a class the organisation approved for children, never alone with one adult. Questions go to the teacher only."},
  "figures": {"question_least": 20, "too_hard_bp": 2000, "top_share_bp": 2700, "ahead_days": 90},
  "certificate": {"states": ["valid", "expiring", "expired", "withdrawn"], "shows": ["state", "course", "organisation", "day", "until"], "rule": "The check page shows the course, who issued it and whether it still counts, never the person's mark or contact. Withdrawing needs two people and a reason."},
  "groups": {"kinds": ["staff", "customers", "partners", "members"], "rule": "A group outside the organisation sees only its own courses, and its own contact sees only that group."},
@@ -56,5 +56,5 @@
   "claims_refused": ["guaranteed job", "get rich", "100% pass"],
   "rule": "A course goes on sale only after a person at LynkOmni who does not sell it has looked at it. A buyer may have the money back within the refund days while most of the course is still unseen. A payment or a refund counts only when the provider confirms it; paid but not opened is owed back in full. Only somebody who learned from it rates it, once, and no seller can remove a rating."
  },
- "assist": {"does": ["draft_quiz", "suggest_mark", "revision_plan", "who_is_late", "where_they_stop"], "never": ["final_mark", "pass_or_fail", "certificate", "who_may_enrol"]}
+ "assist": {"does": ["draft_quiz", "lessons_from_notes", "suggest_mark", "revision_plan", "who_is_late", "suggest_training", "where_they_stop"], "never": ["final_mark", "pass_or_fail", "certificate", "who_may_enrol"], "reads": ["text", "video", "audio", "slides"], "plan_days": 7, "most_lessons": 20, "title_letters": 60, "words_a_minute": 180, "least_colleagues": 2, "stop_share_bp": 2000, "long_minutes": 10}
 }

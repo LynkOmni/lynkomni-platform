@@ -2356,7 +2356,7 @@
    "offline": false,
    "default": "off",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7 (NEW UPDATE 4, blueprint 63.4) on LynkFlow"
+   "implemented_by": "ts/src/academyattend.ts checkIn (checkOut, close; catalog/academy.v1.json live)"
   },
   {
    "id": "attend-field-shift",

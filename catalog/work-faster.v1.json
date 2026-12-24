@@ -71,8 +71,29 @@
  ],
  "services": {
   "lynkacademy": {
-   "built": [],
-   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+   "built": [
+    {
+     "way": "several_at_once",
+     "file": "ts/src/academyview.ts",
+     "marker": "new DataGrid("
+    },
+    {
+     "way": "paste",
+     "file": "ts/src/academyview.ts",
+     "marker": "new DataGrid("
+    },
+    {
+     "way": "send_and_export",
+     "file": "ts/src/officeview.ts",
+     "marker": "this.outRow(page, this.ac.draw(page))"
+    },
+    {
+     "way": "assist_drafts",
+     "file": "ts/src/academyassist.ts",
+     "marker": "aaLessons"
+    }
+   ],
+   "rest_with": "its remaining ways (file import with column matching, remembered choices, copy, templates, many at once, quick create, keys, scanning) arrive with section 7's last pieces"
   },
   "lynkacc": {
    "built": [

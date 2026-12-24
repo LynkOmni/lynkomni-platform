@@ -14391,6 +14391,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -14441,6 +14442,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -14491,6 +14493,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -14541,6 +14544,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -14591,6 +14595,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -14641,6 +14646,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -14691,6 +14697,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -14752,6 +14759,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -14802,6 +14810,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -14852,6 +14861,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -14902,6 +14912,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -14952,6 +14963,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -15002,6 +15014,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -15052,6 +15065,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -15102,6 +15116,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -15152,6 +15167,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -15213,6 +15229,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -15263,6 +15280,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -15313,6 +15331,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -15363,6 +15382,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -15413,6 +15433,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -15463,6 +15484,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -15513,6 +15535,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -15563,6 +15586,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -15613,6 +15637,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -15663,6 +15688,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -15713,6 +15739,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -15763,6 +15790,7 @@
     "/answers",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -15813,6 +15841,7 @@
     "/answers",
     "/panel",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -15863,6 +15892,58 @@
     "/answers",
     "/panel",
     "/permissions",
+    "/learning",
+    "/documents",
+    "/work",
+    "/saved",
+    "/school",
+    "/home",
+    "/bets",
+    "/me",
+    "/pay",
+    "/scan",
+    "/checks"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/learning",
+   "trail": [
+    "/",
+    "/learning"
+   ],
+   "up": "/",
+   "siblings": [
+    "/billing",
+    "/businesses",
+    "/buyers",
+    "/invoices",
+    "/memberships",
+    "/notifications",
+    "/orders",
+    "/payments",
+    "/payslips",
+    "/privacy",
+    "/profile",
+    "/recover",
+    "/security",
+    "/sign-in",
+    "/sign-up",
+    "/start",
+    "/storefront",
+    "/support",
+    "/transactions",
+    "/wallet",
+    "/trips",
+    "/collect",
+    "/messages",
+    "/assist",
+    "/attendance",
+    "/tickets",
+    "/answers",
+    "/panel",
+    "/permissions",
+    "/votes",
     "/documents",
     "/work",
     "/saved",
@@ -15914,6 +15995,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/work",
     "/saved",
     "/school",
@@ -15964,6 +16046,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/saved",
     "/school",
@@ -16014,6 +16097,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/school",
@@ -16064,6 +16148,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -16114,6 +16199,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -16164,6 +16250,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -16214,6 +16301,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -16264,6 +16352,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -16314,6 +16403,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -16364,6 +16454,7 @@
     "/panel",
     "/permissions",
     "/votes",
+    "/learning",
     "/documents",
     "/work",
     "/saved",
@@ -28840,6 +28931,804 @@
    "class": "A"
   },
   {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "person"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "person",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "person",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "person",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "person",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "academy_study_help"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "learning"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "person",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "person",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "person",
+    "ask_owner_first": [
+     "academy_study_help"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "person",
+    "standing": [
+     "academy_study_help"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "person"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "person",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "person",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "person",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "person",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "academy_revision_plan"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "learning"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "person",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "person",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "person",
+    "ask_owner_first": [
+     "academy_revision_plan"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "person",
+    "standing": [
+     "academy_revision_plan"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "owner"
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "owner",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "fresh_check",
+   "class": "C"
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "academy_draft_lessons"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "learning"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "academy_draft_lessons"
+    ]
+   },
+   "run": false,
+   "needs": "ask_owner",
+   "class": "B"
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "academy_draft_lessons"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "owner"
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "owner",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "fresh_check",
+   "class": "C"
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "academy_suggest_training"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "learning"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "academy_suggest_training"
+    ]
+   },
+   "run": false,
+   "needs": "ask_owner",
+   "class": "B"
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "academy_suggest_training"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "owner",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "academy_who_is_late"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "learning"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "academy_who_is_late"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "academy_who_is_late"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "owner",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "academy_where_they_stop"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "learning"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "academy_where_they_stop"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "academy_where_they_stop"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
    "action": "vote_help",
    "ask": {
     "role": "person"
@@ -41104,6 +41993,126 @@
    "run": false,
    "needs": "prepare_for_later",
    "offline": null
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "person"
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "person",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "person"
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "person",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "owner"
+   },
+   "run": false,
+   "needs": "confirm",
+   "offline": "device"
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "owner"
+   },
+   "run": false,
+   "needs": "confirm",
+   "offline": "device"
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
   },
   {
    "action": "vote_help",

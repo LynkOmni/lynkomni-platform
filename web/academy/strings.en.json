@@ -443,5 +443,22 @@
  "ac_s_idea": "Kind and clear. It could offer something.",
  "ac_s_ask1": "Can I use a wet towel if there is no blanket?",
  "ac_s_ask2": "Who checks that everyone is out?",
- "ac_s_ans2": "The shift manager counts everyone at the gate."
+ "ac_s_ans2": "The shift manager counts everyone at the gate.",
+ "ac_rp_title": "Revision plan",
+ "ac_rp_rule": "LynkAssist makes it from what you missed and what is still to do. It is only a suggestion.",
+ "ac_rp_make": "Make a plan",
+ "ac_rp_missed": "You missed something here",
+ "ac_rp_to_do": "Still to do",
+ "ac_rp_none": "Nothing to go over. Well done!",
+ "ac_nl_title": "Lessons from my notes",
+ "ac_nl_rule": "Leave an empty line between parts. LynkAssist turns each part into a draft lesson for you to check.",
+ "ac_nl_label": "Paste your notes",
+ "ac_nl_make": "Draft the lessons",
+ "ac_nl_made": "Lessons drafted: {n}. Check each one before you save.",
+ "ac_sg_title": "Training LynkAssist suggests",
+ "ac_sg_rule": "Nothing is given until you agree.",
+ "ac_sg_why": "{n} of {all} in the same job have it",
+ "ac_tip_split": "Many people stop at {lesson}. It is long. Try two shorter lessons.",
+ "ac_tip_quiz": "Many people stop at {lesson}. Check that its questions are clear.",
+ "ac_tip_simple": "Many people stop at {lesson}. Add a simpler version or a picture."
 }

@@ -6,6 +6,7 @@
 import { ACADEMY_RULES } from "./academy.generated.js";
 import { acCard, acHelp, acTalkSay, acTalkStart } from "./academy.js";
 import type { AcAnswer, AcHelp, AcQuestion, AcTalkState, AcTurn } from "./academy.js";
+import { aaRevision } from "./academyassist.js";
 import { acTry } from "./academycode.js";
 import type { AcRun } from "./academycode.js";
 import { LiveAcademy } from "./academylive.js";
@@ -44,13 +45,14 @@ export function acSample(day: string): LiveAcademy {
   const pass = (p: string, on: number): void => { must(A.start(p, fire, d(on))); for (const n of [1, 2]) must(A.finish(p, fire, `${fire}.l${n}`, d(on))); const t = must(A.sit(p, fire, `${fire}.l3`, 0, d(on))); must(A.handIn(t, { [`${fire}.q1`]: { a: 1, at: 0 }, [`${fire}.q2`]: { a: 1, at: 0 }, [`${fire}.q3`]: { a: p === "ben" ? "2" : "3", at: 0 } }, 1, d(on))); };
   for (const [p, on] of [["ben", -30], ["chloe", -20], ["dana", -8], ["eli", -6], ["paul", -30]] as const) pass(p, on);
   must(A.start("amina", fire, d(-3))); must(A.finish("amina", fire, `${fire}.l1`, d(-3)));
+  must(A.start("femi", fire, d(-32))); must(A.finish("femi", fire, `${fire}.l1`, d(-32)));
   must(A.start("grace", care, d(-10))); must(A.finish("grace", care, `${care}.l1`, d(-10))); must(A.giveWork("grace", care, `${care}.l2`, "ac_s_work", d(-2))); must(A.suggest("grace", care, `${care}.l2`, 14, "ac_s_idea"));
   must(A.ask("dana", fire, `${fire}.l1`, "ac_s_ask1", d(-1))); must(A.ask("ben", fire, `${fire}.l2`, "ac_s_ask2", d(-9))); must(A.answerAsk("tom", A.asks[1]!.id, "ac_s_ans2")); must(A.askExempt("femi", "femi", fire, "long_absence", d(60), d(-1)));
   must(A.planLive("jean", { course: fire, lesson: `${fire}.l1`, teacher: "tom", start: Date.parse(`${d(3)}T09:00:00Z`), minutes: 60, seats: 12 })); return A;
 }
 
 export class LearnView {
-  course = ""; lesson = ""; note: { ok: boolean; text: string } | null = null; sampleOn = false; private f: Record<string, string> = {}; private help: AcHelp | null = null; private talk: AcTalkState | null = null; private said: { me: boolean; text: string }[] = []; private runs: { right: boolean; run: AcRun }[] | null = null; private simple = false; private card = 0; private shown = false;
+  course = ""; lesson = ""; note: { ok: boolean; text: string } | null = null; sampleOn = false; private f: Record<string, string> = {}; private help: AcHelp | null = null; private talk: AcTalkState | null = null; private said: { me: boolean; text: string }[] = []; private runs: { right: boolean; run: AcRun }[] | null = null; private simple = false; private plan = false; private card = 0; private shown = false;
   constructor(private readonly c: AlCtx, public A: LiveAcademy, public who: string) {}
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private say = (s: string | undefined): string => alSay(this.c.t, s);
@@ -62,7 +64,7 @@ export class LearnView {
   /** The place this page is at, for Back and Forward. */
   place(): string { return this.lesson || this.course; }
   goto(place: string): void { this.clear(); this.course = ""; this.lesson = ""; for (const c of this.A.courses) if (c.id === place) this.course = c.id; else if (place.startsWith(`${c.id}.`)) { this.course = c.id; this.lesson = place; } }
-  private clear(): void { this.note = null; this.f = {}; this.help = null; this.talk = null; this.said = []; this.runs = null; this.simple = false; this.card = 0; this.shown = false; }
+  private clear(): void { this.note = null; this.f = {}; this.help = null; this.plan = false; this.talk = null; this.said = []; this.runs = null; this.simple = false; this.card = 0; this.shown = false; }
   reset(): void { this.clear(); this.course = ""; this.lesson = ""; }
 
   /** The page's inside, without its heading: the list of courses, one course, or one lesson. */
@@ -90,7 +92,12 @@ export class LearnView {
       return `<li class="al-row"><span class="al-n">${done ? this.c.icon("ui-check") : i + 1}</span><span class="al-t"><strong>${alEsc(this.say(l.title))}</strong><br><span class="note">${alEsc(this.t(`ac_k_${l.kind}`))} · ${alEsc(state)}</span></span>${o.open || done ? this.btn(`lesson:${l.id}`, done ? "ac_look" : "ac_open", done || A.next(e, day)?.lesson !== l.id ? "secondary" : "primary", ` aria-label="${alEsc(`${this.t(done ? "ac_look" : "ac_open")}: ${this.say(l.title)}`)}"`) : ""}</li>`;
     }).join("");
     const asked = A.answered(e.course).map((q) => `<li><span><strong>${alEsc(this.say(q.text))}</strong><br>${alEsc(this.say(q.answer))}</span></li>`).join("");
-    return `<div class="acl-acts">${this.btn("home", "ac_all_courses", "link")}</div>${this.noteHtml()}<section class="of-form"><h2>${alEsc(this.say(c.title))}</h2>${this.bar(e)}<ol class="al-list">${rows}</ol><div class="acl-acts">${this.btn(`pack:${e.course}`, "ac_take")}</div></section>${this.helper(e)}${asked ? `<section class="of-form"><h2>${alEsc(this.t("ac_answered"))}</h2><p class="note">${alEsc(this.t("ac_answered_note"))}</p><ul class="rows">${asked}</ul></section>` : ""}`;
+    return `<div class="acl-acts">${this.btn("home", "ac_all_courses", "link")}</div>${this.noteHtml()}<section class="of-form"><h2>${alEsc(this.say(c.title))}</h2>${this.bar(e)}<ol class="al-list">${rows}</ol><div class="acl-acts">${this.btn(`pack:${e.course}`, "ac_take")}</div></section>${this.planHtml(e)}${this.helper(e)}${asked ? `<section class="of-form"><h2>${alEsc(this.t("ac_answered"))}</h2><p class="note">${alEsc(this.t("ac_answered_note"))}</p><ul class="rows">${asked}</ul></section>` : ""}`;
+  }
+  /** LynkAssist's revision plan: which lesson on which day, and why. Never an answer. */
+  private planHtml(e: AcEnrol): string {
+    if (e.done && !this.plan) return ""; const L = this.A.lessonsOf(e), day = this.c.today(), rows = this.plan ? aaRevision(e, L, day, (x) => this.say(x), (l) => this.text(l)) : [];
+    return `<section class="of-form"><h2>${alEsc(this.t("ac_rp_title"))}</h2><p class="note">${alEsc(this.t("ac_rp_rule"))}</p>${this.plan ? (rows.length ? `<ul class="rows">${rows.map((r) => `<li><span><strong>${alEsc(this.say(L.find((l) => l.id === r.lesson)!.title))}</strong><br><span class="note">${alEsc(this.day(r.day))} · ${alEsc(this.t(`ac_rp_${r.why}`))}</span></span></li>`).join("")}</ul>` : `<p>${alEsc(this.t("ac_rp_none"))}</p>`) : `<div class="acl-acts">${this.btn("plan", "ac_rp_make")}</div>`}</section>`;
   }
   private helper(e: AcEnrol): string {
     const h = this.help, L = this.A.lessonsOf(e), where = (id: string | null): string => (id ? this.t("ac_h_from", { lesson: this.say(L.find((l) => l.id === id)?.title) }) : ""); if (!L.some((l) => this.text(l) && l.kind === "text")) return "";
@@ -155,6 +162,7 @@ export class LearnView {
     else if (k === "look") { this.clear(); this.course = v; this.lesson = ""; } else if (k === "lesson") { this.clear(); this.lesson = v; }
     else if (k === "skill") this.ok(A.shareSkill(this.who, v, true, day), "ac_skill_shared"); else if (k === "pack") { const p = A.pack(this.who, v, day); this.note = p ? { ok: true, text: this.t("ac_taken", { n: p.lessons.length, day: this.day(p.until) }) } : { ok: false, text: this.t("ac_why_state") }; }
     else if (k === "help" && e) this.help = (this.f["ask"] ?? "").trim() ? acHelp(this.f["ask"]!, A.lessonsOf(e).filter((x) => ["text", "video", "audio", "slides"].includes(x.kind)).map((x) => ({ lesson: x.id, text: this.text(x) })), { exam: e.tries.some((t) => !t.sent && A.lessonsOf(e).find((x) => x.id === t.lesson)?.kind === "exam"), quiz: A.lessonsOf(e).some((x) => x.kind === "quiz" && !e.lessons[x.id]) ? A.course(e.course)!.bank.map((q) => this.say(q.text)) : [] }) : null;
+    else if (k === "plan" && e) this.plan = true;
     else if (k === "ask" && e) { if (this.ok(A.ask(this.who, e.course, this.lesson, this.f["ask"] ?? "", day), "ac_asked")) { this.help = null; delete this.f["ask"]; } }
     else if (e && l) this.lessonAct(k, v, e, l, day);
     return true;
