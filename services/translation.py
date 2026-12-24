@@ -13,7 +13,7 @@ Rules every translation passes before it is used:
   - nothing is left out or added (each protected token returns exactly once);
   - a translation that fails a rule is refused and the English text is kept, so a screen never shows broken words.
 Language, writing direction and fonts come from design/fonts/scripts.v1.json. Locale changes presentation only."""
-import json, os, re
+import functools, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _PLACEHOLDER = re.compile(r"\{[a-z_][a-z0-9_]*\}")
@@ -46,6 +46,8 @@ def protect(text):
         return f"⟦{len(tokens) - 1}⟧"
     out = _PLACEHOLDER.sub(keep, text)
     for name in GLOSSARY:
+        if name not in out:          # the plain look-up is far quicker than the pattern, and most names are in few texts
+            continue
         out = re.sub(rf"(?<![\w⟦]){re.escape(name)}(?!\w)", keep, out)
     out = _NUMBER.sub(lambda m: m.group(0) if re.search(r"⟦\d*$", out[:m.start()]) else keep(m), out)
     return out, tokens
@@ -160,11 +162,15 @@ _SCRIPT_WORD = {"arabic": "ARABIC", "hebrew": "HEBREW", "devanagari": "DEVANAGAR
 _OTHER_THAN_LATIN = ("CYRILLIC", "GREEK", "ARABIC", "HEBREW", "CJK", "HIRAGANA", "KATAKANA", "HANGUL", "DEVANAGARI", "BENGALI", "TAMIL", "THAI", "ETHIOPIC")
 
 
+@functools.lru_cache(maxsize=None)
+def _script_of(lang):
+    return languages()[lang]["script"]          # read once: the packs are checked a million texts at a time
+
+
 def in_own_script(text, lang):
     """True when a text is written in its language's script (a Latin-script text has no letters of another script)."""
     import unicodedata
-    with open(os.path.join(ROOT, "design", "fonts", "scripts.v1.json"), encoding="utf-8") as f:
-        script = json.load(f)["languages"][lang]["script"]
+    script = _script_of(lang)
     word = _SCRIPT_WORD.get(script)
     rest, _ = protect(text)                                                              # a text of only names, placeholders and numbers has nothing to write in any script
     if script in ("latin", "vietnamese"):   # a Latin-script language never carries letters of another script (a half-converted Serbian Latin word, v0.192.0)

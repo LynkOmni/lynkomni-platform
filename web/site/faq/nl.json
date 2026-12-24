@@ -234,6 +234,22 @@
     "@type": "Answer",
     "text": "Meld het op de veiligheidspagina. Is iemand in uw account gekomen, vergrendel het dan."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Hoe meld ik een advertentie?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kies Deze advertentie melden onder de advertentie en zeg waarom."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Waarom is mijn advertentie gestopt?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Een mens stelde vast dat er een regel is overtreden. Wij zeggen welke en waarom."
+   }
   }
  ]
 }

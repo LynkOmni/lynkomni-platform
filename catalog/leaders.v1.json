@@ -225,7 +225,7 @@
     "PLT-01",
     "STK-02"
    ],
-   "status": "building",
+   "status": "passed",
    "compared": "2026-12-17",
    "standalone": "ts/test/johnny_erp09.test.ts: centres, cycles, profitability and budgets run on LynkAcc's books alone (ts/src/colive.ts on LiveBooks, no other LynkOmni product); ts/test/johnny_erp11b.test.ts: the cash position and 13-week forecast on LynkAcc's books alone (ts/src/cashlive.ts); ts/test/johnny_erp13.test.ts: loans with covenants, a bond with its credit loss, a hedged forward and the maturity ladder on LynkAcc's books alone (ts/src/trslive.ts)",
    "joined": "ts/test/johnny_erp09.test.ts: LynkHR's head count through coTakeHeadcount and LynkStock's purchase requests through coCommitmentsFrom and coProcureGate; ts/test/johnny_erp11b.test.ts: LynkHR's payroll runs through cfPayrollFrom; ts/test/johnny_erp13.test.ts: treasury flows join the 13-week cash forecast through tsForecastFrom",
@@ -382,7 +382,7 @@
     "INV-13",
     "INV-14"
    ],
-   "status": "building",
+   "status": "passed",
    "compared": "2026-12-16",
    "standalone": "ts/test/johnny_erp03b.test.ts: the first three tests use LynkInv alone (ts/src/portallive.ts on ts/src/invlive.ts, no other LynkOmni product)",
    "joined": "ts/test/johnny_erp03b.test.ts: the fourth test joins LiveSales quotes and orders and LynkAcc's books",
@@ -668,18 +668,16 @@
     {
      "id": "catalog_upload",
      "leader": "Suppliers upload and maintain catalogues; punch-out",
-     "lynkomni": "Not built; the business keeps the catalogue from agreements",
-     "built": false,
-     "where": "step 8 with LynkStock purchasing",
-     "build_in": "step 11"
+     "lynkomni": "A supplier uploads its whole catalogue for one agreement, typed, pasted or from an Excel or CSV file; every row is checked first and nothing joins while one is wrong, a price above the agreed one is refused, an owner or manager accepts it with every change shown, and a lower price waits for a second person; a basket filled in the supplier's own shop comes back once and only agreed items are ordered at the agreed price (the shop connection itself is ledger later item supplier_shop_connection)",
+     "built": true,
+     "where": "ts/src/supacclive.ts upload, diff, decideCatalogue, startVisit, basketBack"
     },
     {
      "id": "invoice_flip",
      "leader": "Invoices and ship notices from purchase orders in the supplier account; e-invoicing formats",
-     "lynkomni": "Not built; supplier bills arrive in LynkAcc's bills; e-invoices are task INV-01B",
-     "built": false,
-     "where": "step 11",
-     "build_in": "step 11"
+     "lynkomni": "A supplier sends a ship notice and turns what it shipped into an invoice in one step, at the order's own prices, never more than shipped and never one number twice; the invoice is held until the goods are accepted, then arrives in LynkAcc as a draft bill a person confirms and someone else approves; e-invoices are task INV-01B",
+     "built": true,
+     "where": "supacclive.ts shipNotice, invoice, recheck, receive"
     },
     {
      "id": "bank_details_self",
@@ -700,10 +698,9 @@
     {
      "id": "auctions",
      "leader": "Reverse auctions",
-     "lynkomni": "Not built; sealed RFQ, RFP and tender only",
-     "built": false,
-     "where": "step 9",
-     "build_in": "step 11"
+     "lynkomni": "Live reverse auctions with a highest total, a smallest step, a private target and extra time when the lead changes late; suppliers see their own rank and, if chosen, the best total, never a name; the result follows the ordinary recommendation and second person's approval",
+     "built": true,
+     "where": "supacclive.ts createAuction, auctionBid, auctionFor, closeAuction; sourcelive.ts fromAuction"
     }
    ],
    "tasks_target": 20,
@@ -715,7 +712,19 @@
     "PLT-01",
     "STK-01",
     "STK-01B",
-    "STK-02"
+    "STK-02",
+    "STK-03",
+    "STK-04",
+    "STK-05",
+    "STK-06",
+    "STK-07",
+    "STK-08",
+    "STK-09",
+    "STK-10",
+    "STK-11",
+    "STK-12",
+    "STK-13",
+    "STK-14"
    ],
    "status": "building",
    "compared": "2026-12-16",
@@ -984,10 +993,9 @@
     {
      "id": "send_time",
      "leader": "Send-time and frequency optimisation by AI",
-     "lynkomni": "To build with LynkAssist, always labelled a suggestion",
-     "built": false,
-     "where": null,
-     "build_in": "step 11"
+     "lynkomni": "Nothing goes out in a person's quiet hours by their own local time; best time per person as a labelled suggestion (own history, else a group of at least 5, else a default), inside consent and caps and part of what is approved; every tenth person sent at once to compare, never judged on too few; fewer messages to people who stopped opening",
+     "built": true,
+     "where": "growtime.ts GrowTime; growlive.ts advance"
     },
     {
      "id": "identity",
@@ -999,10 +1007,9 @@
     {
      "id": "live_channels",
      "leader": "Live email, SMS and push providers",
-     "lynkomni": "Sandbox outbox today; live through signed messaging partners in the provider ledger",
-     "built": false,
-     "where": null,
-     "build_in": "step 11"
+     "lynkomni": "Each message handed once to the signed email or text partner under its own number, with a spare; a lost answer is looked up before anything is tried again; only signed notices confirm; an unsigned channel never launches; sandbox until a partner is signed in the country",
+     "built": true,
+     "where": "growsend.ts GrowDelivery; services/campaign_partners.py"
     },
     {
      "id": "country_rules",
@@ -1016,9 +1023,26 @@
    "johnny_tasks": [
     "CRM-02",
     "CRM-07",
-    "GRW-01"
+    "GRW-01",
+    "GRW-02",
+    "GRW-03",
+    "GRW-04",
+    "GRW-05",
+    "GRW-06",
+    "GRW-07",
+    "GRW-08",
+    "GRW-09",
+    "GRW-10",
+    "GRW-11",
+    "GRW-12",
+    "GRW-13",
+    "GRW-14",
+    "GRW-15",
+    "GRW-16",
+    "GRW-17",
+    "GRW-18"
    ],
-   "status": "building",
+   "status": "passed",
    "compared": "2026-12-17",
    "standalone": "ts/test/johnny_crm07.test.ts and ts/test/johnny_grw01.test.ts: the first three tests of each use LynkGrow's engines alone (20,000 contacts; 200 accounts)",
    "joined": "ts/test/johnny_crm07.test.ts and ts/test/johnny_grw01.test.ts: the fourth test of each joins LynkCRM's consent, leads and deals and the Customer 360 doors"
@@ -1149,10 +1173,9 @@
     {
      "id": "ai_agents",
      "leader": "AI agents that answer before escalating, and agent copilot",
-     "lynkomni": "Not yet: LynkAssist drafts and suggestions in the inbox (requirement AI-002)",
-     "built": false,
-     "where": "enterprise step 7, AI-002",
-     "build_in": "step 11"
+     "lynkomni": "The assistant answers first only with answers the business wrote and a lead approved after its test questions passed, in the customer's language, saying it is not a person; it passes on at once when asked, unsure, repeated or on person-only topics, never counts in the service levels, and resolved means the customer said so; labelled suggestions for the team that a person sends",
+     "built": true,
+     "where": "ts/src/chatassist.ts LiveChatAssist; ts/src/caview.ts"
     },
     {
      "id": "api_and_automation",
@@ -1174,6 +1197,24 @@
    "tasks_target": 20,
    "johnny_tasks": [
     "CHT-01",
+    "CHT-02",
+    "CHT-03",
+    "CHT-04",
+    "CHT-05",
+    "CHT-06",
+    "CHT-07",
+    "CHT-08",
+    "CHT-09",
+    "CHT-10",
+    "CHT-11",
+    "CHT-12",
+    "CHT-13",
+    "CHT-14",
+    "CHT-15",
+    "CHT-16",
+    "CHT-17",
+    "CHT-18",
+    "CHT-19",
     "CRM-08"
    ],
    "status": "building",
@@ -1320,7 +1361,7 @@
     "AST-19",
     "AST-20"
    ],
-   "status": "building",
+   "status": "passed",
    "compared": "2026-12-17",
    "standalone": "ts/test/johnny_ast01.test.ts: the first two tests use LynkAssist's agent engine alone (records in memory)",
    "joined": "ts/test/johnny_ast01.test.ts: the third test joins LynkCRM's records and LynkInv's quotes",
@@ -3642,51 +3683,51 @@
     {
      "id": "ways_by_country",
      "leader": "The most fitting payment methods shown first, turned on without code",
-     "lynkomni": "Not yet: the country's own ways to pay from its pack, the ones this buyer used first, and only those the signed provider offers",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "The country's own ways to pay from its pack, only those the signed provider offers, the ones this buyer used first",
+     "built": true,
+     "where": "core/cart.py ways, services/cart.py ways, ts/src/cart.ts caWays"
     },
     {
      "id": "saved_ways",
      "leader": "Payment details saved for next time; one-click payment",
-     "lynkomni": "Not yet: saved ways to pay held by the licensed provider, chosen with one tap and the step-up card where needed",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Saved ways to pay kept by the licensed provider only on the buyer's yes; one tap, with the step-up card for a first use, a much larger amount or after 90 days",
+     "built": true,
+     "where": "services/cart.py keep_way, forget_way; core/cart.py saved_use"
     },
     {
      "id": "own_currency",
      "leader": "The buyer pays in their local currency",
-     "lynkomni": "Not yet: the price in the buyer's currency from a known, dated rate held for a short time; never a guess",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "The price in the buyer's currency from a known, dated rate held for 15 minutes; not shown when no rate is known",
+     "built": true,
+     "where": "core/cart.py quote, services/cart.py in_currency"
     },
     {
      "id": "full_summary",
      "leader": "A summary with tax, delivery, discounts and codes",
-     "lynkomni": "Not yet: one summary with tax, delivery fee, promotions, gift cards and store credit, adding up exactly",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "One summary with items, discount, tax inside or on top, delivery, a tip, gift cards and store credit, adding up exactly",
+     "built": true,
+     "where": "core/cart.py summary, split; ts/src/cartview.ts caBasketHtml"
     },
     {
      "id": "add_ons",
      "leader": "Optional items and upsells",
-     "lynkomni": "Not yet: items the seller offers with the order, never ticked in advance and never on the pay step",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Items the seller offers beside the order, never ticked in advance and never on the pay step",
+     "built": true,
+     "where": "core/cart.py offers, services/cart.py add_offer"
     },
     {
      "id": "split_ways",
      "leader": "One order paid in more than one way",
-     "lynkomni": "Not yet: part gift card or store credit and part another way, each confirmed by itself",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Up to five gift cards or store credit and another way for the rest; the cards are held and used only once the rest is confirmed",
+     "built": true,
+     "where": "services/cart.py pay, _answered"
     },
     {
      "id": "regular_payments",
      "leader": "Subscriptions and free trials",
-     "lynkomni": "Not yet: subscriptions and trials under the buyer's own capped instruction, told before each payment",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Subscriptions and free days under the buyer's own capped instruction, told before each payment, stopped at any time; a rise above what was agreed waits for the buyer",
+     "built": true,
+     "where": "services/cart.py make_plan to plans_day; automation subscription-payment"
     },
     {
      "id": "fix_my_payment",
@@ -3698,9 +3739,9 @@
     {
      "id": "own_look",
      "leader": "15 settings on the full page, 70 on the form; own domain",
-     "lynkomni": "Not yet: the seller's look and domain around the page, never on the pay step itself",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "The seller's colours around the page and its own web address by a checked record, never on the pay step itself",
+     "built": true,
+     "where": "ts/src/cartview.ts caDress, services/cart.py ask_domain, check_domain, address"
     },
     {
      "id": "embedded",
@@ -3712,9 +3753,9 @@
     {
      "id": "tests_and_figures",
      "leader": "Performance reports, recommendations and tests of payment methods",
-     "lynkomni": "Not yet: where buyers stop, by way to pay and country, and a fair test between two layouts; small groups hidden",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Where buyers stop and what each way to pay brings in, and a fair test of two layouts that names a winner only when chance is unlikely; groups below 5 hidden",
+     "built": true,
+     "where": "services/cart.py figures, test_result; core/cart.py funnel, compare; ts/src/cartdesk.ts"
     },
     {
      "id": "tax_handled",
@@ -3732,8 +3773,29 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "compared",
+   "johnny_tasks": [
+    "CRT-01",
+    "CRT-02",
+    "CRT-03",
+    "CRT-04",
+    "CRT-05",
+    "CRT-06",
+    "CRT-07",
+    "CRT-08",
+    "CRT-09",
+    "CRT-10",
+    "CRT-11",
+    "CRT-12",
+    "CRT-13",
+    "CRT-14",
+    "CRT-15",
+    "CRT-16",
+    "CRT-17",
+    "CRT-18",
+    "CRT-19",
+    "CRT-20"
+   ],
+   "status": "building",
    "compared": "2026-12-22"
   },
   {
@@ -4824,8 +4886,8 @@
      "id": "staff_desk_screen",
      "leader": "Team dashboard with prioritisation and CRM revenue",
      "lynkomni": "The staff feedback desk screen in the Control Center (staff.lynkomni.com/control-center): rating trends, alerts, leader tags and the weekly summary on one page",
-     "built": false,
-     "where": "build table 115.2 section 12",
+     "built": true,
+     "where": "ts/src/ideasdesk.ts, web/emulators/control-center (lane M2, build section 12)",
      "build_in": "12"
     }
    ],

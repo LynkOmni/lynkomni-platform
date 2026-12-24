@@ -1,0 +1,200 @@
+"""Johnny's CRT-01 to CRT-20 (section 7, beat the leader for LynkCart): twenty difficult days at a checkout, on LynkCart's real engine used
+on its own. Johnny works at Microsoft; the shops, buyers and figures are invented samples in US cents. Every expected figure is worked by
+hand beside it (TST-001)."""
+import json, os, unittest, uuid
+from unittest import mock
+from core import cart as K, checkout as C
+
+T0, MIN, H, D = 1_800_000_000, 60, 3600, 86400          # 15 January 2027, 08:00 UTC
+DAY0 = T0 // D
+
+
+class Crt(unittest.TestCase):
+    def setUp(self):
+        os.environ["LYNK_MODE"] = "sandbox"; self.addCleanup(lambda: os.environ.pop("LYNK_MODE", None))
+        from services.platform import Platform
+        self.p = Platform(); self.c, self.co = self.p.cart, self.p.checkout; self.m = self.shop()
+
+    def shop(self, country="XX", cur="USD"):
+        m = str(uuid.uuid4()); self.p.business.create(m, "Contoso Shop", "shop", country, cur, now=T0); return m
+    def tier(self, n):
+        from services.billing import FEATURES
+        fs, old = {}, self.p.billing.entitlement
+        for d in FEATURES["lynkcheckout"][:n + 1]: fs.update(d)
+        x = mock.patch.object(self.p.billing, "entitlement", lambda a, f, service=None: fs if f == "lynkcheckout" else old(a, f, service)); x.start(); self.addCleanup(x.stop)
+    def line(self, ref, price, qty=1000, bp=0): return {"ref": ref, "price": price, "qty": qty, "tax_bp": bp}
+    def basket(self, *lines, m=None, now=T0, **k): return self.c.make(m or self.m, "owner", list(lines), now=now, **k)["code"]
+    def card(self, amount, m=None):
+        i = str(uuid.uuid4()); self.p.c.store.append(m or self.m, "dev-1", "GiftCardSold", {"card_id": i, "amount": amount, "currency": "USD", "method": "cash", "top_up": False}); return i
+    def yes(self, code, total, way="visa", now=T0, **k):
+        r = self.c.pay(code, total, way, now=now, **k); self.assertIn("payment", r, r); self.assertEqual(self.co.provider_answer(r["payment"], True, now=now), "confirmed"); return r["payment"]
+    def of(self, kind, m=None): return [e["payload"] for e in self.p.c.store.of(m or self.m, kind)]
+    def no(self, f, *a, **k):
+        with self.assertRaises(ValueError) as e: f(*a, **k)
+        return str(e.exception)
+
+    def test_crt_01_an_order_of_two_hundred_lines_adds_up_to_the_cent(self):
+        """200 lines of 1 item at 9.99 with 8.88% tax and 7% off the order."""
+        r = K.summary([self.line(f"i{n}", 999, 1000, 888) for n in range(200)], False, {"off_bp": 700}, 1500, 250)
+        # goods 200 x 999 = 199,800; 7% = 13,986, which is 69.93 a line: 69 each and 186 lines carry one more (13,986 - 13,800)
+        self.assertEqual((r["goods"], r["discount"], [x["discount"] for x in r["lines"]].count(70)), (199800, 13986, 186))
+        # a line of 929 (999 - 70): tax 8.88% = 82.50 -> 82; of 930: 82.58 -> 83. 186 x 82 + 14 x 83 = 15,252 + 1,162 = 16,414
+        self.assertEqual(929 * 888, 824952); self.assertEqual(r["tax"], 16414)
+        self.assertEqual(r["total"], 199800 - 13986 + 16414 + 1500 + 250)                       # 203,978
+        self.assertEqual(r["total"], 203978); self.no(K.summary, [self.line("x", 1)] * 201, False)
+
+    def test_crt_02_two_tax_rates_inside_the_price_and_a_free_item(self):
+        """A laptop at 1,180.00 with 18% inside, a book at 105.00 with 5% inside and a free cable."""
+        r = K.summary([self.line("laptop", 118000, 1000, 1800), self.line("book", 10500, 1000, 500), self.line("cable", 0, 1000, 1800)], True)
+        self.assertEqual([x["tax"] for x in r["lines"]], [18000, 500, 0])                        # 118,000 / 1.18 = 100,000; 10,500 / 1.05 = 10,000
+        self.assertEqual(r["total"], 128500)
+
+    def test_crt_03_the_price_changes_while_the_buyer_reads(self):
+        """The buyer saw 100.00; a code ended before they pressed Pay. Nothing is charged at a price they did not see."""
+        self.c.set_code(self.m, "FLASH", off_bp=2000, ends_at=T0 + 10 * MIN); code = self.basket(self.line("chair", 12500))
+        self.assertEqual(self.c.use_code(code, "flash", now=T0)["total"], 10000)                 # 12,500 - 2,500
+        self.assertEqual(self.c.pay(code, 10000, "visa", now=T0 + 10 * MIN), {"refused": "price_changed", "total": 12500}); self.assertEqual(self.of("CheckoutPaymentAsked"), [])
+        self.yes(code, 12500, now=T0 + 11 * MIN)
+
+    def test_crt_04_the_last_hundred_uses_of_a_code_in_a_rush(self):
+        """120 buyers press Pay in the same minute with a code good for 100."""
+        self.c.set_code(self.m, "FIRST100", off=1000, most_uses=100); got = []
+        codes = [self.basket(self.line("lamp", 5000)) for _ in range(120)]
+        for x in codes: self.c.use_code(x, "FIRST100", now=T0)
+        for n, x in enumerate(codes): got.append(self.c.pay(x, 4000, "visa", f"b{n}", now=T0))
+        self.assertEqual((sum("payment" in g for g in got), sum(g.get("refused") == "price_changed" for g in got)), (100, 20))
+        for g in got[:7]: self.co.provider_answer(g["payment"], False, "declined", now=T0 + 5)   # 7 declined: 7 uses are free again
+        again = [self.c.use_code(x, "FIRST100", now=T0 + 6).get("total") for x in codes[100:]]; self.assertEqual(again, [4000] * 20)
+        self.assertEqual(sum("payment" in self.c.pay(x, 4000, "visa", f"c{n}", now=T0 + 6) for n, x in enumerate(codes[100:])), 7)
+
+    def test_crt_05_one_gift_card_in_two_browsers(self):
+        """The same 50.00 card is typed in two windows for two orders of 80.00. It is spent once."""
+        card = self.card(5000); a, b = self.basket(self.line("bag", 8000)), self.basket(self.line("bag", 8000)); typed = K.card_code(card)
+        self.assertEqual(self.c.add_card(a, typed, T0)["rest"], 3000); self.assertEqual(self.c.add_card(b, typed, T0)["rest"], 3000)
+        pid = self.c.pay(a, 8000, "visa", now=T0)["payment"]
+        r = self.c.pay(b, 8000, "visa", now=T0 + 1); self.assertEqual(r["rest"], 8000)           # the card is held for the first order
+        self.co.provider_answer(pid, True, now=T0 + 2); self.co.provider_answer(r["payment"], True, now=T0 + 3)
+        self.assertEqual(self.p.office_money.balance(self.m, card), 0); self.assertEqual([x["amount"] for x in self.of("VoucherRedeemed")], [5000]); self.assertEqual(self.of("StoredValueConflictFlagged"), [])
+
+    def test_crt_06_five_cards_then_a_declined_card(self):
+        """Cards of 10, 20, 30, 40 and 50.00 on an order of 200.00; the bank declines the other 50.00."""
+        cards = [self.card(n * 1000) for n in (1, 2, 3, 4, 5)]; code = self.basket(self.line("desk", 20000)); self.assertEqual(self.c.use_cards(code, cards, T0)["rest"], 5000)   # 20,000 - 15,000
+        pid = self.c.pay(code, 20000, "visa", now=T0)["payment"]; self.co.provider_answer(pid, False, "insufficient_funds", now=T0 + 4)
+        self.assertEqual([self.p.office_money.balance(self.m, x) for x in cards], [1000, 2000, 3000, 4000, 5000]); self.assertEqual(self.co.open(code, T0 + 5)["paid"], 0)
+        self.no(self.c.use_cards, code, cards + [self.card(1)], T0); self.yes(code, 20000, now=T0 + 9); self.assertEqual(sum(self.p.office_money.balance(self.m, x) for x in cards), 0)
+
+    def test_crt_07_the_button_is_pressed_twice(self):
+        """A double tap never asks the bank twice, and the provider's repeated answer counts once."""
+        code = self.basket(self.line("tv", 40000)); r = self.c.pay(code, 40000, "visa", now=T0); self.assertEqual(self.no(self.c.pay, code, 40000, "visa", now=T0), "already_waiting")
+        for _ in range(3): self.co.provider_answer(r["payment"], True, now=T0 + 3)
+        self.assertEqual(self.co.open(code, T0 + 4)["paid"], 40000); self.assertEqual(len(self.of("CartPaid")), 1); self.assertEqual(self.no(self.c.pay, code, 40000, "visa", now=T0 + 5), "paid")
+
+    def test_crt_08_the_last_item_and_a_late_yes(self):
+        """One coat left. A second buyer waits; the first one's bank answers after the hold ended and the coat was sold."""
+        self.c.set_stock(self.m, "coat", 1000); a, b = self.basket(self.line("coat", 9000)), self.basket(self.line("coat", 9000))
+        pid = self.c.pay(a, 9000, "visa", now=T0)["payment"]; self.assertEqual(self.c.pay(b, 9000, "visa", now=T0 + 60), {"refused": "not_enough_stock", "ref": "coat"})
+        late = T0 + 16 * MIN; self.yes(b, 9000, now=late); self.assertEqual(self.c.on_hand[(self.m, "coat")], 0)          # a hold lasts 15 minutes
+        self.co.provider_answer(pid, True, now=late + 1)                                       # money taken is served: the owner is told one coat is missing
+        self.assertEqual([(x["product_id"], x["short_milli"]) for x in self.of("StockConflictFlagged")], [("coat", 1000)])
+
+    def test_crt_09_three_items_and_one_is_short(self):
+        """Nothing is half held: with 2 of 3 items there, no item is kept from other buyers."""
+        for r, q in (("a", 5000), ("b", 5000), ("c", 1000)): self.c.set_stock(self.m, r, q)
+        code = self.basket(self.line("a", 100, 2000), self.line("b", 100, 2000), self.line("c", 100, 2000)); self.assertEqual(self.c.pay(code, 600, "visa", now=T0)["ref"], "c")
+        self.assertEqual([self.c._holds(self.m).held(r, T0) for r in "abc"], [0, 0, 0])
+
+    def test_crt_10_a_saved_card_in_the_wrong_hands(self):
+        """A thief has the buyer's phone. A first use, a much larger amount and a long pause all ask for proof."""
+        i = self.c.keep_way("ana", "visa", "prv_1", "4242", True, T0); pay = lambda amount, now, tok=None: self.c.pay(self.basket(self.line("x", amount), now=now), amount, buyer="ana", saved=i, stepup_token=tok, now=now)
+        self.assertEqual(pay(5000, T0), {"refused": "step_up"})
+        with mock.patch.object(self.p.account.ways, "step_up_valid", lambda tok, act, now=None, person=None: tok == "ok" and person == "ana"): r = pay(5000, T0, "ok")
+        self.co.provider_answer(r["payment"], True, now=T0)
+        self.assertIn("payment", pay(10000, T0 + D)); self.assertEqual(pay(10001, T0 + D), {"refused": "step_up"})        # at most twice the most ever paid with it: 2 x 5,000
+        self.assertEqual(pay(100, T0 + 90 * D), {"refused": "step_up"})                         # unused for 90 days
+        self.assertEqual(self.no(self.c.pay, self.basket(self.line("x", 5)), 5, buyer="bob", saved=i, now=T0), "unknown way")
+        self.assertNotIn("prv_1", json.dumps(self.c.ways(self.basket(self.line("x", 5)), "ana", T0)))                 # the page never gets the provider's reference
+
+    def test_crt_11_a_buyer_in_euros_and_a_rate_that_moves(self):
+        """An order of 199.99 shown in euros at 0.9137. The buyer goes for lunch."""
+        code = self.basket(self.line("phone", 19999)); self.c.set_rate("USD", "EUR", 9137, 10000, "sample bank", T0); q = self.c.in_currency(code, "EUR", T0)
+        self.assertEqual((q["amount"], q["until"] - T0), (18273, 15 * MIN))                      # 19,999 x 0.9137 = 18,273.09
+        self.assertEqual(self.c.pay(code, 19999, "visa", quoted="EUR", now=T0 + H), {"refused": "rate_ended"}); self.c.set_rate("USD", "EUR", 9200, 10000, "sample bank", T0 + H)
+        self.assertEqual(self.c.in_currency(code, "EUR", T0 + H)["amount"], 18399)               # 18,399.08
+        self.assertEqual(self.c.pay(code, 19999, "visa", quoted="EUR", now=T0 + H + 1)["charged"], {"amount": 18399, "currency": "EUR"})
+        self.assertIsNone(self.c.in_currency(self.basket(self.line("x", 1), now=T0 + 3 * D), "EUR", T0 + 3 * D)); self.assertIsNone(self.c.in_currency(self.basket(self.line("x", 1)), "JPY", T0))      # too old, and never known: not shown
+
+    def test_crt_12_the_quote_was_for_another_total(self):
+        """The buyer adds an item after seeing the price in euros. The old euro price is not used."""
+        self.c.set_rate("USD", "EUR", 9000, 10000, "sample bank", T0); code = self.basket(self.line("cup", 1000), offers=[self.line("tray", 500)]); self.assertEqual(self.c.in_currency(code, "EUR", T0)["amount"], 900)
+        self.assertEqual(self.c.add_offer(code, "tray", True, T0)["total"], 1500); self.assertEqual(self.c.pay(code, 1500, "visa", quoted="EUR", now=T0), {"refused": "rate_ended"})
+        self.assertEqual(self.c.in_currency(code, "EUR", T0)["amount"], 1350); self.assertIn("charged", self.c.pay(code, 1500, "visa", quoted="EUR", now=T0))
+
+    def test_crt_13_a_year_of_payments_from_the_thirty_first(self):
+        """A monthly plan that starts on 31 January 2027: months without a 31st pay on their last day, and nothing drifts."""
+        import datetime as dt
+        start = (dt.date(2027, 1, 31) - dt.date(1970, 1, 1)).days; days = [dt.date(1970, 1, 1) + dt.timedelta(K.plan_day(start, 0, "month", n)) for n in range(13)]
+        self.assertEqual([d.day for d in days], [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31, 31]); self.assertEqual(days[12], dt.date(2028, 1, 31))
+
+    def test_crt_14_five_hundred_subscribers_and_a_price_rise(self):
+        """500 buyers at 10.00, each agreed to 12.00. The price goes to 11.00, then to 13.00."""
+        self.tier(2); code = self.c.make_plan(self.m, "owner", "Newsletter", 1000, "month", 0, 1200, T0)["code"]
+        ids = [self.c.join_plan(code, f"b{n}", True, T0)["plan"] for n in range(500)]
+        for i in ids: self.c.instruction_answer(i, True, T0)
+        x = self.c.sold_plans(self.m, T0)[0]["id"]; at = lambda n: K.plan_day(DAY0, 0, "month", n) * D
+        first = self.c.plans_day(self.m, at(0)); self.assertEqual(sum(y["amount"] for y in first if y["what"] == "pay"), 500000)        # 500 x 1,000: no free days, and the page they agreed on named today and the amount
+        self.c.price_plan(self.m, x, 1100); self.c.plans_day(self.m, at(1) - 3 * D); due = self.c.plans_day(self.m, at(1)); self.assertEqual((len(due), sum(y["amount"] for y in due if y["what"] == "pay")), (500, 550000))   # 500 x 1,100
+        self.c.price_plan(self.m, x, 1300); self.assertEqual(self.c.sold_plans(self.m, at(1))[0]["over"], 500)
+        for i in ids[:200]: self.c.agree_more(self.c.plans[i]["buyer"], i, 1300)
+        self.c.plans_day(self.m, at(2) - 3 * D); due = self.c.plans_day(self.m, at(2)); self.assertEqual((sum(y["what"] == "pay" for y in due), sum(y["why"] == "over_most" for y in due)), (200, 300))
+
+    def test_crt_15_the_service_was_down_for_two_months(self):
+        """Missed payments are never taken all at once when it comes back."""
+        self.tier(2); i = self.c.start_plan(self.m, "ana", 1000, "month", 0, 1000, "club", T0)["plan"]; self.c.instruction_answer(i, True, T0)
+        back = (K.plan_day(DAY0, 0, "month", 2) + 5) * D; self.assertEqual(self.c.plans_day(self.m, back), []); nxt = K.plan_day(DAY0, 0, "month", 3)
+        self.assertEqual([y["what"] for y in self.c.plans_day(self.m, (nxt - 2) * D)], ["tell"]); self.assertEqual([(y["what"], y["amount"]) for y in self.c.plans_day(self.m, nxt * D)], [("pay", 1000)]); self.assertEqual(len(self.c.plans[i]["paid"]), 1)
+
+    def test_crt_16_someone_points_at_a_famous_domain(self):
+        """A seller asks for addresses that are not theirs; a record found once is checked again."""
+        self.tier(3)
+        for bad in ("lynkomni.com", "pay.lynkomni.com", "PAY.LYNKOMNI.COM.", "shop.lynkomni.example", "10.0.0.1", "a..b", "shop/pay.example", "-x.example"): self.assertIn("domain", self.no(self.c.ask_domain, self.m, bad))
+        other = self.shop(); rec = self.c.ask_domain(self.m, "pay.contoso.example"); self.assertTrue(self.c.check_domain(self.m, ["v=spf1", rec["value"]])); self.assertIn("another business", self.no(self.c.ask_domain, other, "PAY.Contoso.example"))
+        self.assertFalse(self.c.check_domain(self.m, ["v=spf1"])); self.assertTrue(self.c.address(self.m, "z").startswith("https://pay.lynkomni.com/"))      # the record is gone: buyers go to the safe address
+        rec2 = self.c.ask_domain(other, "pay.contoso.example"); self.assertNotEqual(rec2["value"], rec["value"]); self.assertTrue(self.c.check_domain(other, [rec2["value"]]))
+
+    def test_crt_17_where_buyers_stop_by_way_to_pay(self):
+        """40 buyers by card (32 paid), 25 by bank transfer (10 paid) and 3 by QR."""
+        ways = self.c.ways(self.basket(self.line("x", 1)), None, T0)["ways"]; plan = [("visa", 40, 32), ("bank_transfer", 25, 10), ("qr", 3, 3)]; self.assertTrue({w for w, _, _ in plan} <= set(ways)); n = 0
+        for way, all_, paid in plan:
+            for i in range(all_):
+                n += 1; code = self.basket(self.line("x", 100)); self.c.opened(code, f"v{n}", T0); self.c.went_on(code, f"v{n}", T0); self.co.provider_answer(self.c.pay(code, 100, way, now=T0)["payment"], i < paid, "declined", now=T0)
+        f = self.c.figures(self.m, T0); self.assertEqual({r["key"]: r["paid_of_100"] for r in f["ways"]["rows"]}, {"visa": 800, "bank_transfer": 400})          # 32/40 = 80.0; 10/25 = 40.0
+        self.assertEqual(f["ways"]["hidden"], 3); r = f["page"]["rows"][0]; self.assertEqual((r["opened"], r["paid"], r["paid_of_100"], r["lost_at"]), (68, 45, 662, "paid"))     # 45/68 = 66.2; the 23 lost all stopped at the bank
+
+    def test_crt_18_a_test_is_not_won_by_luck(self):
+        """Layout A sold to 52 of 1,000, B to 71 of 1,000. It looks 37% better, and it is still chance."""
+        # d = 71,000 - 52,000 = 19,000; pooled 123 of 2,000: z^2 = 19,000^2 x 2,000 / (10^6 x 123 x 1,877) = 3.13, under 3.8416
+        self.assertEqual(K.compare({"n": 1000, "paid": 52}, {"n": 1000, "paid": 71}), "no_difference")
+        # ten times the visitors: z^2 = 31.3
+        self.assertEqual(K.compare({"n": 10000, "paid": 520}, {"n": 10000, "paid": 710}), "b")
+
+    def test_crt_19_nothing_personal_leaves_the_checkout(self):
+        """A whole order with a name-like buyer, a card, a code and a saved way: read every event written."""
+        self.c.set_code(self.m, "SECRET1", off=100); card = self.card(500); i = self.c.keep_way("maria.gonzalez", "visa", "prv_secret", "4242", True, T0); made = self.c.make(self.m, "owner", [self.line("ring", 5000)], ways={"pickup": 0, "delivery": 700}, now=T0); code = made["code"]
+        self.c.use_code(code, "SECRET1", "maria.gonzalez", T0); self.c.add_card(code, K.card_code(card), T0); self.c.opened(code, "browser-77", T0); v = self.c.receive(code, "delivery", T0); self.assertEqual((v["total"], v["rest"]), (5600, 5100))       # 5,000 - 100 + 700; less 500 on the card
+        with mock.patch.object(self.p.account.ways, "step_up_valid", lambda *a, **k: True): self.co.provider_answer(self.c.pay(code, 5600, buyer="maria.gonzalez", saved=i, now=T0)["payment"], True, now=T0)
+        log = json.dumps(self.p.c.store.since(self.m))
+        for secret in ("maria", "prv_secret", "4242\"", "SECRET1", "browser-77", code): self.assertNotIn(secret, log)
+
+    def test_crt_20_a_day_of_sales_adds_up(self):
+        """1,000 orders of 12.50 with 3 ways to receive; every tenth is declined, every fifth paid order has a tip of 1.00."""
+        m, total, tips, paid = self.m, 0, 0, 0
+        for n in range(1000):
+            code = self.basket(self.line("meal", 1250), ways={"pickup": 0, "delivery": 300}); v = self.c.receive(code, "delivery" if n % 2 else "pickup", T0)
+            if n % 5 == 0: v = self.c.tip(code, 100, T0)
+            r = self.c.pay(code, v["total"], "visa", now=T0); self.co.provider_answer(r["payment"], n % 10 != 0, "declined", now=T0)
+        got = self.of("CartPaid"); self.assertEqual(len(got), 900)                               # 100 declined
+        # goods 900 x 1,250 = 1,125,000; delivery on the 500 odd orders, none declined: 150,000; tips on n = 5, 15, ... (100 orders not declined): 10,000
+        self.assertEqual(sum(x["total"] for x in got), 1125000 + 150000 + 10000)
+
+
+if __name__ == "__main__": unittest.main()

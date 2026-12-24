@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "8ada4a08a0d5112ed8d5ce9e6ba876c3753c8a4509c17833fa46d69637e10071",
+ "source_sha256": "9d5b8435648d15446dbc6f91ccb088fe3ea4852463053a020a5e3447fa45856b",
  "texts": {
   "mp_a_booking": "Reservering",
   "mp_a_collection": "Goederen ophalen",
@@ -370,6 +370,9 @@
   "mp_sea": "Open water",
   "mp_search": "Stad, straat of coördinaten",
   "mp_second": "Een tweede persoon bevestigt (voorbeeld)",
+  "mp_see_all": "Hele route",
+  "mp_see_me": "Terug naar mij",
+  "mp_see_turns": "Alle afslagen",
   "mp_side": "Rijden aan",
   "mp_signs": "Verkeersborden",
   "mp_speed": "Snelheid",

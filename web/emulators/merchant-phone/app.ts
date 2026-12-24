@@ -98,6 +98,8 @@ import type { WorkView } from "../../../ts/src/workview.js";
 import type { pfInvoicerFor } from "../../../ts/src/portlive.js";
 import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
 import type { DdLook, DeskDemo } from "../../../ts/src/deskdemo.js";
+import { paymentOptions } from "../../../ts/src/payments.js";
+import type { CartDemo, CpLook } from "../../../ts/src/cartdemo.js";
 import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
 
 interface BuildData {
@@ -128,7 +130,7 @@ interface BuildData {
   workspaces: Workspaces;
 }
 interface CountryPack {
-  code: string; name: string; currency: string; tz: string; locale: string; sample: boolean;
+  code: string; name: string; currency: string; tz: string; locale: string; sample: boolean; card_networks: string[]; wallets: string[]; providers: string[];
   ready: Record<string, { ok: boolean; message: string }>;
   services: { service: string; name: string; icon: string; state: "available" | "coming_soon" }[];
 }
@@ -1309,7 +1311,7 @@ const DRV = { installed: "1.4.0" as string | null, days: 0, attached: ["receipt_
 const HWL = practiceShop(nowS), HWS = dvState();
 const drvNow = (): number => DRIVERS.pack.released_at + DRV.days * 86400;
 const drv = () => driverState(DRIVERS, DRV.installed, drvNow());
-const SF_VIEW: Record<string, string> = { storefront: "storefront", storefront_listings: "sflistings", storefront_new_listing: "sfnew", storefront_orders: "sforders", storefront_stock: "sfstock", storefront_chats: "sfchats", storefront_payouts: "sfpayouts", driver: "driver", brand_settings: "brand" };
+const SF_VIEW: Record<string, string> = { storefront: "storefront", storefront_listings: "sflistings", storefront_new_listing: "sfnew", storefront_orders: "sforders", storefront_pay_links: "sfcart", storefront_stock: "sfstock", storefront_chats: "sfchats", storefront_payouts: "sfpayouts", driver: "driver", brand_settings: "brand" };
 const sfBar = (title: string, back: string): string => `${topBar(title, back)}<p class="sidechip sf" data-side="external">${icon("ui-cart")}<span>${esc(t("sf_title"))}</span></p>`;
 const sfPlanLine = (): string => t("sf_plan_line", { plan: t("tier_free"), share: new Intl.NumberFormat(locale(), { style: "percent", maximumFractionDigits: 2 }).format((DATA.storefront?.share_bps.free ?? 0) / 10000) });
 function heldList(): string {
@@ -1330,12 +1332,26 @@ function storefrontOrders(): string {
   if (!lateReady()) { whenLate(() => draw()); return `${sfBar(t("sf_orders"), "view:storefront")}<div class="body">${skeletonHtml("list", t("loading"))}</div>`; }
   return `${sfBar(t("sf_orders"), "view:storefront")}<div class="body">${mdDesk().html(mdLook())}<p class="sub">${esc(t("code_hint"))}</p></div>`;
 }
+/** LynkCart for the seller (ts/src/cartdesk.ts), from the page's later part; the answers here are the sandbox's. */
+let CARTD: { key: string; desk: CartDemo } | null = null;
+function cdDesk(): CartDemo {
+  const key = `${S.country}|${S.tier}`, i = ["free", "plus", "pro", "max"].indexOf(S.tier);
+  if (CARTD?.key !== key) CARTD = { key, desk: new (late<typeof CartDemo>("CartDemo"))(CATALOG.map((p) => ({ name: p.name, price: p.price })), paymentOptions(pack(), true).map((w) => w.id), { codes: i > 0, plans: i > 1, domain: i > 2 }) };
+  return CARTD.desk;
+}
+const cdLook = (): CpLook => ({ t, esc, icon: (id) => icon(id, "ic fwd"), money: (n) => money(n), num: mdLook().num, decimals: mdDecimals(), online: online(), day: (iso) => new Intl.DateTimeFormat(locale(), { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" }).format(new Date(`${iso}T00:00:00Z`)),
+  hints: { amount: hintFor("amount", t, locale()), about: t("ckd_hint"), number: new Intl.NumberFormat(locale()).format(10) }, wayName: (id) => paymentOptions(pack(), true).find((w) => w.id === id)?.label ?? id });
+function storefrontCart(): string {
+  if (!lateReady()) { whenLate(() => draw()); return `${sfBar(t("it_pay_links"), "view:storefront")}<div class="body">${skeletonHtml("list", t("loading"))}</div>`; }
+  return `${sfBar(t("it_pay_links"), "view:storefront")}<div class="body">${cdDesk().html(cdLook())}</div>`;
+}
 function storefrontHome(): string {
   return `${sfBar(t("tab_home"), "side:internal")}<div class="body">
     <div class="card" data-item="side_switch"><p class="sub">${esc(t("sf_side_note"))}</p><button class="ghost inline" data-act="side:internal">${icon("ui-home")}<span>${esc(t("sf_switch_to", { side: t("sf_business") }))}</span></button></div>
     <div class="card" data-item="storefront_plan"><h2>${esc(t("sf_plan"))}</h2><p>${esc(sfPlanLine())}</p></div>
     <ul class="list card"><li data-item="offers"><button class="rowbtn" data-act="view:sflistings">${icon("product-pos", "prod")}<span class="main"><span class="nm">${esc(t("sf_offers"))}</span><span class="sub">${esc(t("sf_n_offers", { n: SF.listings.filter((l) => l.published).length }))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button></li>
       <li data-item="market_orders"><button class="rowbtn" data-act="view:sforders">${icon("ui-cart", "prod")}<span class="main"><span class="nm">${esc(t("sf_orders"))}</span></span>${lateReady() && mdDesk().waiting ? `<span class="ms-n">${esc(mdLook().num(mdDesk().waiting))}</span>` : ""}${icon("ui-chevron-right", "ic fwd")}</button></li>
+      <li data-item="cart_desk"><button class="rowbtn" data-act="view:sfcart">${icon("product-checkout", "prod")}<span class="main"><span class="nm">${esc(t("it_pay_links"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button></li>
       <li data-item="orders"><button class="rowbtn" data-act="view:sfstock">${icon("product-stock", "prod")}<span class="main"><span class="nm">${esc(t("sf_stock"))}</span><span class="sub">${esc(t("sf_n_orders", { n: SF.orders.length }))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button></li>
       <li data-item="payouts"><button class="rowbtn" data-act="view:sfpayouts">${icon("product-mpay", "prod")}<span class="main"><span class="nm">${esc(t("sf_payouts"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button></li>
       <li><button class="rowbtn" data-act="view:sfchats">${icon("product-chat", "prod")}<span class="main"><span class="nm">${esc(t("sf_buyer_chats"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button></li>
@@ -1494,7 +1510,7 @@ function bdFix(kind: "logo" | "cover", how: string): void {
   g.drawImage(last.img, box[0], box[1], box[2], box[3], 0, 0, ow, oh);
   c.toBlob((b) => { if (b) void b.arrayBuffer().then((buf) => bdCheck(kind, new Uint8Array(buf), last.name, b.type)); }, "image/webp", 0.9);
 }
-const SF_SCREENS: Record<string, () => string> = { storefront: storefrontHome, sflistings: storefrontListings, sfnew: storefrontNew, sforders: storefrontOrders, sfstock: storefrontStock, sfchats: storefrontChats, sfpayouts: storefrontPayouts, driver: driverScreen, brand: brandScreen };
+const SF_SCREENS: Record<string, () => string> = { storefront: storefrontHome, sflistings: storefrontListings, sfnew: storefrontNew, sforders: storefrontOrders, sfcart: storefrontCart, sfstock: storefrontStock, sfchats: storefrontChats, sfpayouts: storefrontPayouts, driver: driverScreen, brand: brandScreen };
 function business(): string {
   if (S.view === "hub" && S.hub) return hubSection(S.hub);
   if (S.view === "setting" && S.setting) return settingScreen(S.setting);
@@ -1642,7 +1658,7 @@ function shvPlans(): string {
 // ---- LynkAcc, LynkInv, LynkCRM and LynkStat in the Business app (section 4 row 66.10): the same office pages as the browser, drawn by ts/src/officeview.ts ----
 const OF_HUB: Record<string, OfficeService> = { books: "lynkacc", invoicing: "lynkinv", customers: "lynkcrm", reports: "lynkstat", contact_centre: "lynkchat", feedback_programme: "lynksurvey", agents: "lynkassist", flows: "lynkflow", campaigns: "lynkgrow", developers: "lynkdev" };
 // the office views are made from the later part the first time they are used (ts/src/later.ts): the first screen never waits for them
-const OV: OfficeView = madeLater<OfficeView>((): OfficeView => new (late<typeof OfficeView>("OfficeView"))({ projects: (page, title) => WV.port.door(page, title), portfolio: () => WV.port.P, workforce: () => WV.wf.E, payroll: () => WV.pay.P, t, money, icon, chip, nav: NAV, role: "owner", user: "u-owner", today: "2026-11-20", taxBp: () => DATA.taxBp[S.country] ?? 0, dark: () => S.theme === "dark", country: () => S.country, online: () => online() }));
+const OV: OfficeView = madeLater<OfficeView>((): OfficeView => new (late<typeof OfficeView>("OfficeView"))({ projects: (page, title) => WV.port.door(page, title), portfolio: () => WV.port.P, workforce: () => WV.wf.E, payroll: () => WV.pay.P, t, money, icon, chip, nav: NAV, role: "owner", user: "u-owner", business: () => shop(), today: "2026-11-20", taxBp: () => DATA.taxBp[S.country] ?? 0, dark: () => S.theme === "dark", country: () => S.country, online: () => online() }));
 let OFP = "";                                       // the office page open inside its hub
 const ofCurrent = (svc: OfficeService): string => (OFFICE_PAGES[svc].some((p) => p.id === OFP) ? OFP : OFFICE_PAGES[svc][0]!.id);
 function officeHub(id: string, svc: OfficeService): string {
@@ -2016,7 +2032,7 @@ const VIEW_SCREEN: Record<string, string> = { basket: "basket", pay: "pay", cash
   sales: "sales_today", sale: "sales_today", shift: "shift", practice: "practice", item: "product", add: "add_product", received: "stock_received", count: "stock_count", remove: "stock_remove",
   move: "stock_move", suppliers: "suppliers", reorder: "reorder", marketplace: "marketplace", labels: "labels", import: "import_export", thread: "thread", notifications: "notifications",
   account: "account", setting: "settings", cashcheck: "shift", deliveries: "deliveries", delivery: "delivery",
-  storefront: "storefront", sflistings: "storefront_listings", sfnew: "storefront_new_listing", sforders: "storefront_orders", sfstock: "storefront_stock", sfchats: "storefront_chats", sfpayouts: "storefront_payouts", driver: "driver", brand: "brand_settings" };
+  storefront: "storefront", sflistings: "storefront_listings", sfnew: "storefront_new_listing", sforders: "storefront_orders", sfcart: "storefront_pay_links", sfstock: "storefront_stock", sfchats: "storefront_chats", sfpayouts: "storefront_payouts", driver: "driver", brand: "brand_settings" };
 function screenId(): string {
   if (S.view === "hub") return S.hub || "business";
   if (S.view === "svc") return "services";
@@ -2188,6 +2204,7 @@ function act(a: string): void {
   if (SGP.act(a, online())) { draw(); return; }                   // a suggestion card's choice (suggested connections)
   if (k === "page" && S.view === "hub" && WK_HUB[S.hub]) { WKP = v; if (lateReady()) WV.reset(); draw(); return; }   // a LynkHR, LynkProj or LynkFiles page inside its hub
   if (k === "wk" && lateReady() && WV.act(a)) { draw(); return; }
+  if ((k === "cd" || a.startsWith("toggle:cd:")) && lateReady()) { const text = cdDesk().act(a.slice(a.indexOf("cd:") + 3), cdLook()); if (text) { void navigator.clipboard?.writeText(text).catch(() => undefined); toast(t("copied")); } draw(); return; }   // LynkCart for the seller
   if ((k === "ms" || a.startsWith("toggle:ms:")) && lateReady()) { mdDesk().act(a.slice(a.indexOf("ms:") + 3), mdLook()); draw(); return; }   // the shop's side of LynkMarket
   if (k === "page" && S.view === "hub" && OF_HUB[S.hub]) { OFP = v; if (lateReady()) OV.reset(); draw(); return; }   // an office page inside its hub
   if (k === "of" && lateReady() && OV.act(a)) { if (a.startsWith("of:go:")) { OFP = a.slice(6); OV.reset(); } const j = OV.takeJump(); if (j) OFP = j; draw(); return; }
@@ -2393,6 +2410,7 @@ function onInput(el: HTMLInputElement): void {
   if (k.startsWith("bd:")) { brandInput(BS, k, el.value); if (el.type === "color") draw(); return; }
   if (el.id === "ofSearch" && lateReady()) { OV.search(el.value); draw(); keepOf(el.id); return; }
   if (k.startsWith("of:")) { if (el.tagName !== "SELECT" && lateReady() && OV.input(k, el.value)) { draw(); keepOf(el.id); } return; }
+  if (k.startsWith("cd:")) { if (lateReady()) cdDesk().input(k.slice(3), el.value); return; }
   if (k.startsWith("ms:")) { if (lateReady()) mdDesk().input(k.slice(3), el.value); return; }   // typed and kept, never redrawn
   if (k.startsWith("shv:")) { if (el.tagName !== "SELECT" && sharedInput(SHV, k, el.value)) draw(); return; }   // the message pages (CONNECT UPDATE 71.7)
   if (k.startsWith("at:")) { if (el.tagName !== "SELECT" && PH.att.input(k, el.value)) draw(); return; }

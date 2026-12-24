@@ -234,6 +234,22 @@
     "@type": "Answer",
     "text": "請在安全頁面上檢舉。如果有人進入了您的帳戶，請將其鎖定。"
    }
+  },
+  {
+   "@type": "Question",
+   "name": "如何檢舉廣告？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "在廣告下方選擇「檢舉此廣告」，並說明原因。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "我的廣告為什麼被停止？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "人員發現它違反了規則。我們會告訴您是哪一條以及原因。"
+   }
   }
  ]
 }

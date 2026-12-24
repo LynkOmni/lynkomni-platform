@@ -338,25 +338,6 @@
    "implemented_by": "merchant/automations.py"
   },
   {
-   "id": "paper-low-reorder",
-   "area": "Business app",
-   "build_section": 5,
-   "family": "lynkpos",
-   "min_tier": "free",
-   "trigger": "metric:paper_low",
-   "action": "Draft an order for printer or label paper when a printer says it is running low",
-   "level": "draft",
-   "assist": "draft",
-   "touches": [
-    "purchase"
-   ],
-   "customer_message": false,
-   "offline": true,
-   "default": "on",
-   "standing_instruction": false,
-   "implemented_by": "merchant/automations.py"
-  },
-  {
    "id": "expiry-alert",
    "area": "Business app",
    "build_section": 3,
@@ -1631,7 +1612,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/control.py ControlCenter.watch"
   },
   {
    "id": "message-orchestrator",
@@ -5383,6 +5365,51 @@
    "standing_instruction": true,
    "consent": "transactional",
    "implemented_by": "services/market_automations.py regular on services/market.py"
+  },
+  {
+   "id": "subscription-payment",
+   "area": "Customer app and shop",
+   "build_section": 7,
+   "family": "lynkcheckout",
+   "min_tier": "pro",
+   "trigger": "schedule:daily",
+   "action": "Tell a subscriber before each payment, then ask the provider under their own capped instruction; hold anything else",
+   "level": "auto",
+   "assist": null,
+   "touches": [
+    "money"
+   ],
+   "customer_message": true,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": true,
+   "implemented_by": "services/checkout_automations.py subscription on services/cart.py",
+   "never_doubles_with": [
+    "pay-link-reminder",
+    "basket-reminder",
+    "collect-reminder",
+    "renewal-reminder"
+   ],
+   "consent": "transactional"
+  },
+  {
+   "id": "paper-low-reorder",
+   "area": "Business app",
+   "build_section": 5,
+   "family": "lynkpos",
+   "min_tier": "free",
+   "trigger": "metric:paper_low",
+   "action": "Draft an order for printer or label paper when a printer says it is running low",
+   "level": "draft",
+   "assist": "draft",
+   "touches": [
+    "purchase"
+   ],
+   "customer_message": false,
+   "offline": true,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "merchant/automations.py"
   }
  ],
  "careful": [

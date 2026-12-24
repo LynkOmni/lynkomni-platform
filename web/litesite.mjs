@@ -43,7 +43,7 @@ let aside, head;
 [html, head] = take(html, /<header class="pagehead">[\s\S]*?<\/header>\s*/);
 [html, aside] = take(html, /<aside class="panel"[\s\S]*?<\/aside>\s*/);
 let code = "", late = "";
-for (;;) { const s = /<script\b[^>]*>([\s\S]*?)<\/script>\s*/.exec(html); if (!s) break; if (s[1].includes("globalThis.__lynkLateRun = ")) late = s[1]; else code += `${s[1]}\n`; html = html.slice(0, s.index) + html.slice(s.index + s[0].length); }
+for (;;) { const s = /<script\b[^>]*>([\s\S]*?)<\/script\b[^>]*>\s*/i.exec(html); if (!s) break; if (s[1].includes("globalThis.__lynkLateRun = ")) late = s[1]; else code += `${s[1]}\n`; html = html.slice(0, s.index) + html.slice(s.index + s[0].length); }
 if (!late) throw new Error("the page has no later part");
 const more = put("more", "js", late);                       // LynkDoc's pages: downloaded when a person opens one of them, never before (ts/src/later.ts wantLate)
 const store = `${read("web", "lite", "hosted.js")}{ const el = (tag, id, inner) => { const e = document.createElement(tag); e.id = id; e.innerHTML = inner; e.hidden = true; document.body.append(e); };

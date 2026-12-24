@@ -23,6 +23,10 @@ class Platform(_Base):
         s.credit, s.shopqr, s.receipts, s.staff = Credit(s.c), ShopQR(s.c), Receipts(s.c), Staff(s.c)
         s.assistant = Assistant(s.c, s.accountant, s.inventory, s.credit, s.rights, ai)
         s.control = ControlCenter(s.c)
+        from services.assist_quality import AssistQuality
+        from services.check_desk import CheckDesk
+        s.check_desk = s.control.check_desk = CheckDesk(s)     # LynkCheck's staff review desk (build section 12, table 117.16)
+        s.assist_quality = AssistQuality(s)                    # LynkAssist's quality desk and safety switches (build section 12, table 75.9)
         s.services = ServiceCatalog(s.c, s.payments, s.rights, s.control)
         s.ads = Ads(s.c, s.control)
         s.billing = Billing(s.c, s.control)
@@ -73,6 +77,8 @@ class Platform(_Base):
         s.vote = Voting(s)                                    # LynkVote in the cloud (VOTE UPDATE, section 4 step E2)
         from services.office_chat import OfficeChat
         s.office_chat = OfficeChat(s)                         # the office services in a customer conversation (section 4 step D4c)
+        from services.attachments import Attachments
+        s.attachments = Attachments(s)                        # files in every chat and support request (ATTACH UPDATE 94, build section 6)
         from services.flow import Flow
         from identity.account import Account
         from identity.automations import register as register_section_2
@@ -134,8 +140,14 @@ class Platform(_Base):
         from services.checkout_automations import register as register_checkout_7
         s.checkout = Checkout(s)                              # LynkCart in the cloud and Fix my payment (blueprint 67.9, 67.10; section 7)
         register_checkout_7(s.flow, s)
+        from services.cart import Cart
+        from services.domains import Domains
+        s.domains = Domains(lambda m: bool(s.billing.entitlement(m, "lynkcheckout").get("custom_domain")))      # a business's own web addresses (section 7)
+        s.cart = Cart(s)                                      # LynkCart's basket before paying (section 7)
         from services.market import Market
         s.market = Market(s)                                  # LynkMarket's orders, saved lists and buying again (blueprint 104; section 7)
+        from services.market_pages import MarketPages
+        s.market_pages = MarketPages(s)                       # a Storefront's public side: addresses, search, the feed and AI readers (110.9)
         from services.market_automations import register as register_market_7
         register_market_7(s.flow, s)
         from services.location import PositionStore

@@ -385,5 +385,73 @@
    "article_drafted",
    "moved_to_case"
   ]
+ },
+ "answers_first": {
+  "rule": "LynkChat's assistant answers a customer first only with answers the business wrote and a second person approved, in the customer's own language, and says it is an assistant. It never writes an answer of its own, never promises, never decides and never touches money. It passes to a person at once when the customer asks for one, says it did not help, asks something on the person-only list, writes harmful or suspicious words, asks the same thing again, has had max_answers answers, or asks something it has no sure answer for; when two answers fit equally well it asks once which one is meant. It never writes on a conversation a person has, was offered or is looking at, and never on the phone. The question it could not settle counts as unanswered again, so a person still answers it. Its answers never count as a person's reply in the service levels. It is switched on only for a version that passed its test questions and was approved by a lead who wrote none of it; any lead stops it at once. Resolved means the customer said so; a customer who went quiet is counted apart. Help for the team is always a labelled suggestion a person sends.",
+  "channels": [
+   "chat",
+   "in_app",
+   "portal",
+   "text",
+   "email"
+  ],
+  "sure_bp": 7500,
+  "margin_bp": 1500,
+  "max_answers": 3,
+  "quiet_minutes": 1440,
+  "min_tests": 10,
+  "min_person_tests": 3,
+  "right_bp": 8000,
+  "check_min": 5,
+  "check_bp": 4000,
+  "phrases": [
+   "hello",
+   "which",
+   "handover"
+  ],
+  "reasons": [
+   "asked_person",
+   "not_helped",
+   "person_topic",
+   "harmful",
+   "signs",
+   "repeated",
+   "limit",
+   "unsure",
+   "language",
+   "out_of_date"
+  ],
+  "urgent": [
+   "self_harm",
+   "threat"
+  ],
+  "outcomes": [
+   "confirmed",
+   "quiet",
+   "handed_over",
+   "open"
+  ],
+  "approve": [
+   "lead",
+   "admin"
+  ],
+  "write": [
+   "agent",
+   "lead",
+   "admin"
+  ],
+  "log": [
+   "answer_changed",
+   "tested",
+   "approved",
+   "switched_on",
+   "switched_off",
+   "answered",
+   "asked_which",
+   "handed_over",
+   "confirmed",
+   "quiet",
+   "suggested"
+  ]
  }
 }

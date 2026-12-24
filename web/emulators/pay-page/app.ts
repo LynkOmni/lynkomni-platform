@@ -12,10 +12,14 @@ import { Country, EventLog, Words, applyRoot, esc, fitToWidth, newId, pageWaitin
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { brandMark } from "../../../ts/src/brand.js";
 import { CHECKOUT } from "../../../ts/src/checkout.generated.js";
-import { CK_DAY, ckBasketTotal, ckDownloadState, ckEqualShares, ckFixOpen, ckParseAmount, ckReceiptKind, ckState } from "../../../ts/src/checkout.js";
+import { CK_DAY, ckDownloadState, ckEqualShares, ckFixOpen, ckParseAmount, ckReceiptKind, ckState } from "../../../ts/src/checkout.js";
 import type { CkKind } from "../../../ts/src/checkout.js";
 import { ckAmountOf, ckDownloadHtml, ckFixHtml, ckLinkHtml, ckProblem } from "../../../ts/src/checkoutview.js";
 import type { CkLinkView, CkLook } from "../../../ts/src/checkoutview.js";
+import { caCode, caCodeProblem, caOffers, caPlanOk, caQuote, caQuoteOpen, caSavedUse, caSplit, caSummary, caWays } from "../../../ts/src/cart.js";
+import type { CaPromo, CaSummary } from "../../../ts/src/cart.js";
+import { caBasketHtml, caKeepHtml, caPlanHtml, caYouHtml } from "../../../ts/src/cartview.js";
+import { sampleOther, sampleQuote } from "../../../ts/src/samplefx.js";
 import { focusHeadHtml, payHtml } from "../../../ts/src/personframe.js";
 import type { PayStep } from "../../../ts/src/personscan.js";
 import { payMove } from "../../../ts/src/personscan.js";
@@ -26,13 +30,13 @@ import { PageWait } from "../../../ts/src/placeholder.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
-declare const DATA: Build;
-const SAMPLES = ["pay_link", "part_paid", "basket", "collect", "donation", "digital", "paid", "ended", "stopped", "fix", "fix_no_retry", "fix_ended", "download", "download_used", "pay_review", "pay_waiting", "pay_done", "pay_failed"] as const;
+declare const DATA: Build & { taxBp: Record<string, number> };
+const SAMPLES = ["pay_link", "part_paid", "basket", "basket_code", "basket_refused", "basket_cards", "basket_total_first", "basket_you", "plan", "plan_waiting", "plan_on", "plan_stopped", "collect", "donation", "digital", "paid", "ended", "stopped", "fix", "fix_no_retry", "fix_ended", "download", "download_used", "pay_review", "pay_waiting", "pay_done", "pay_failed"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { sample: Sample; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", sample: "pay_link", ticks: 0 };
 /** One sample link, as the cloud would hold it; the page only ever shows what open() gives (never who made it or who paid). */
 const L = { kind: "pay_link" as CkKind, total: 12000 as number | null, paid: 0, stopped: false, endsIn: 30, minePaid: false, membersPaid: 1, amount: null as number | null, typed: "", tried: false, receipt: false,
-  view: "link" as "link" | "pay", step: "review" as PayStep, way: "", payId: "", tries: 1, fixUsed: false, used: 0, delivered: false, at: 0, notified: false };
+  view: "link" as "link" | "pay" | "you", step: "review" as PayStep, way: "", payId: "", tries: 1, fixUsed: false, used: 0, delivered: false, at: 0, notified: false };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
@@ -53,11 +57,64 @@ const ready = (): boolean => !S.realUser || (C.pack().ready["paylinks"]?.ok ?? f
 const ways = () => paymentOptions(C.pack(), C.pack().sample).map((m) => ({ id: m.id, label: m.label, icon: m.icon }));
 const address = (): string => `pay.lynkomni.com${S.sample.startsWith("fix") ? CHECKOUT.fix.path : S.sample.startsWith("download") ? CHECKOUT.digital.download_path : CHECKOUT.link.path}`;
 
+/** The basket as the cloud would hold it: what is in it, what the seller offers beside it, the code, the gift cards and the ways. */
+const SHOP_COLOUR = "#B45309", CARD = "7F3A-90C2-41DE", OFFERED = [{ ref: "bread", name: "p_bread", price: 2 }, { ref: "rice", name: "p_rice", price: 3 }];
+const B = { added: [] as string[], code: "", typed: "", refused: "", tries: 0, cards: [] as string[], cardTyped: "", cardBad: false, own: false, quote: null as { amount: number; until: number } | null, ended: false, proved: false, asked: false, keep: false,
+  saved: { most_paid: 0, last_used: 0 }, used: [] as string[], agreed: false, tried: false, way: "delivery", layout: "a" as "a" | "b", tip: 0, tipTyped: "", tipBad: false, paid: false, plan: "offer" as "offer" | "waiting" | "on" | "stopped" };
+const code10: CaPromo = { off_bp: 1000 };
+const basketLines = () => [...ITEMS.map((i) => ({ ref: i.name, name: i.name, price: unit(i.price), qty: i.qty })), ...OFFERED.filter((o) => B.added.includes(o.ref)).map((o) => ({ ref: o.ref, name: o.name, price: unit(o.price), qty: 1000 }))];
+const basketSum = (): CaSummary => caSummary(basketLines().map((l) => ({ price: l.price, qty: l.qty, tax_bp: DATA.taxBp[C.pack().code] ?? 0 })), true, B.code ? code10 : null, B.way === "pickup" ? 0 : unit(2), B.tip)!;
+const basketSplit = (): { parts: { id: string; amount: number }[]; rest: number } => caSplit(basketSum().total, B.cards.map((id) => ({ id, held: unit(8) })))!;
+const otherMoney = (): string => sampleOther(C.pack().currency);
+const digits = (cur: string): number => new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 2;
+/** The buyer's currency from the one sample table; where it has no rate the page simply does not offer it. */
+function freshQuote(rest: number): { amount: number; until: number } | null {
+  const q = sampleQuote(C.pack().currency, otherMoney(), 10 ** 8), now = Math.floor(Date.now() / 1000); return q ? caQuote(rest, { num: q * 10 ** digits(otherMoney()), den: 10 ** (8 + decimals()), at: now }, now) : null;
+}
+const inBasket = (): boolean => S.sample.startsWith("basket");
+function basketBody(): string {
+  const s = basketSum(), sp = basketSplit(), now = Math.floor(Date.now() / 1000), names = basketLines(); if (!B.quote || B.quote.until <= now) B.quote = freshQuote(sp.rest || 1);
+  const offers = caOffers(OFFERED.map((o) => o.ref), names.map((l) => l.ref === "p_rice" ? "rice" : l.ref), "basket");
+  return `${B.ended ? noticeHtml(t, { level: "warning", text: t("ck_c_rate_ended"), how: t("ck_c_rate_how") }) : ""}${caBasketHtml({ shop: t("sample_shop"), sum: s, rest: sp.rest, items: names.map((l, i) => ({ ref: l.ref, name: t(l.name), qty: new Intl.NumberFormat(W.htmlLang(), { maximumFractionDigits: 3 }).format(l.qty / 1000), amount: s.lines[i]!.goods, added: B.added.includes(l.ref) })),
+    offers: offers.map((r) => { const o = OFFERED.find((x) => x.ref === r)!; return { ref: r, name: t(o.name), amount: unit(o.price) }; }), cards: sp.parts.map((p) => ({ id: p.id, last: p.id.slice(-4), amount: p.amount })),
+    code: { typed: B.typed, on: B.code || null, refused: B.refused || null }, card: { typed: B.cardTyped, refused: B.cardBad }, own: B.quote && ready() ? { currency: otherMoney(), amount: C.money(B.quote.amount, otherMoney()), source: t("ad_sample"), time: C.clock(B.quote.until * 1000), on: B.own } : null,
+    online: S.online, colour: SHOP_COLOUR, dark: S.dark, hint: "SAVE10", layout: B.layout, ways: [{ id: "pickup", fee: 0 }, { id: "delivery", fee: unit(2) }], way: B.way, tip: { typed: B.tipTyped, bad: B.tipBad, hint: hintFor("amount", t, W.htmlLang()) } }, look())}`;
+}
+function planBody(): string {
+  const first = Date.now() + 14 * CK_DAY * 1000; return caPlanHtml({ shop: t("sample_shop"), what: t("pn_sample", { what: t("pp_box") }), amount: unit(15), most: unit(18), every: "month", trial: 14, first: C.date(first), agreed: B.agreed, tried: B.tried, state: B.plan, online: S.online, colour: SHOP_COLOUR, dark: S.dark,
+    soonHtml: ready() ? "" : linkView().comingSoonHtml }, look());
+}
+/** The ways to pay on the pay step: the buyer's own saved way first, then this country's, the last used first. */
+function payWays(): { id: string; label: string; icon: string }[] {
+  const all = ways(); if (!inBasket()) return all; const order = caWays(all.map((w) => w.id), all.map((w) => w.id), B.used), w = all.find((x) => x.icon === "ui-card") ?? all[0];
+  return [...(B.asked && w ? [{ id: "saved", label: t("ck_c_ending", { way: w.label, last: "4242" }), icon: w.icon }] : []), ...order.map((id) => all.find((x) => x.id === id)!)];
+}
+function basketAct(v: string, x: string): void {
+  if (!S.online && v !== "drop") return;
+  if (v === "add") B.added = [...B.added, x]; if (v === "drop") B.added = B.added.filter((r) => r !== x);
+  if (v === "code") { const c = caCode(B.typed), why = B.tries >= CHECKOUT.cart.codes.wrong_tries ? "too_many_tries" : c === "OLD10" ? caCodeProblem({ off_bp: 1000, ends_at: 1 }, 1, 0, false, 2) : caCodeProblem(c === "SAVE10" ? code10 : null, basketSum().goods, 0, false, 0); B.refused = why ?? ""; if (why) B.tries += 1; else { B.code = c!; B.typed = ""; } }
+  if (v === "nocode") B.code = "";
+  if (v === "tip") { const n = B.tipTyped.trim() ? ckParseAmount(B.tipTyped, decimals()) : null; B.tipBad = !n; if (n) { B.tip = n; B.tipTyped = ""; } } if (v === "notip") B.tip = 0;
+  if (v === "card") { const ok = B.cardTyped.replace(/[^0-9a-z]/gi, "").toUpperCase() === CARD.replace(/-/g, "") && !B.cards.length; B.cardBad = !ok; if (ok) { B.cards = [CARD]; B.cardTyped = ""; } }
+  if (v === "nocard") B.cards = B.cards.filter((c) => c !== x);
+  if (v === "you") { B.proved = true; L.view = "pay"; L.step = "review"; send(); }
+  if (v === "start") { B.tried = true; if (B.agreed && caPlanOk("month", 14, unit(15), unit(18)) === null) { B.plan = "waiting"; LOG.emit("CartPlanMoved", { plan: LINK, state: "waiting" }, "server"); window.setTimeout(() => { if (B.plan !== "waiting") return; B.plan = S.fail ? "offer" : "on"; LOG.emit("CartPlanMoved", { plan: LINK, state: S.fail ? "stopped" : "on" }, "server"); draw(); }, 1200); } }
+  if (v === "stop") { B.plan = "stopped"; LOG.emit("CartPlanMoved", { plan: LINK, state: "stopped" }, "server"); }
+  if (["add", "drop", "code", "nocode", "card", "nocard", "tip", "notip"].includes(v)) { B.quote = null; B.ended = false; }
+}
+
 function load(sample: Sample): void {
   S.sample = sample;
   Object.assign(L, { kind: "pay_link", total: unit(120), paid: 0, stopped: false, endsIn: 30, minePaid: false, membersPaid: 1, amount: null, typed: "", tried: false, receipt: false, view: "link", step: "review", way: "", payId: "", tries: 1, fixUsed: false, used: 0, delivered: false, at: 0 });
   if (sample === "part_paid") L.paid = unit(45);
-  if (sample === "basket") { L.kind = "basket"; L.total = ckBasketTotal(ITEMS.map((i) => ({ price: unit(i.price), qty: i.qty }))); }
+Object.assign(B, { added: [], code: "", typed: "", refused: "", tries: 0, cards: [], cardTyped: "", cardBad: false, own: false, quote: null, ended: false, proved: false, asked: false, keep: false, saved: { most_paid: 0, last_used: 0 }, used: [], agreed: false, tried: false, way: "delivery", layout: "a" as "a" | "b", tip: 0, tipTyped: "", tipBad: false, paid: false, plan: "offer" }); if (sample.startsWith("basket")) L.total = basketSum().total;
+  if (sample.startsWith("basket")) L.kind = "basket";
+  if (sample === "basket_total_first") { B.layout = "b"; B.tip = unit(1); B.way = "pickup"; }
+  if (sample === "basket_code") { B.code = "SAVE10"; B.added = ["bread"]; }
+  if (sample === "basket_refused") { B.typed = "OLD10"; B.refused = "ended"; B.cardTyped = "0000"; B.cardBad = true; }
+  if (sample === "basket_cards") B.cards = [CARD];
+  if (sample === "basket_you") { B.asked = true; L.view = "you"; }
+  if (sample.startsWith("plan_")) B.plan = sample === "plan_on" ? "on" : sample === "plan_waiting" ? "waiting" : "stopped";
   if (sample === "collect") { L.kind = "collect"; L.total = unit(100); L.paid = ckEqualShares(unit(100), MEMBERS)!["b"]!; }
   if (sample === "donation") { L.kind = "donation"; L.total = null; L.paid = unit(1350); }
   if (sample === "digital" || sample.startsWith("download")) { L.kind = "digital"; L.total = unit(12); }
@@ -72,25 +129,29 @@ function load(sample: Sample): void {
   }
 }
 function linkView(): CkLinkView {
+  if (inBasket()) { L.total = basketSum().total; L.paid = B.paid ? L.total : 0; }
   const now = Date.now() / 1000, many = CHECKOUT.kinds[L.kind].payers === "many";
   const state = ckState(L.kind, many ? null : L.total, L.paid, now + L.endsIn * CK_DAY - (L.endsIn ? 0 : 1), L.stopped, now);
   const shares = L.kind === "collect" ? ckEqualShares(L.total!, MEMBERS)! : null;
   return { kind: L.kind, state, shop: t("sample_shop"), what: what(), total: L.total, paid: L.paid, due: L.total === null ? null : many ? L.total : L.total - L.paid, payReady: ready(), online: S.online,
-    ...(L.kind === "basket" ? { items: ITEMS.map((i) => ({ name: t(i.name), qty: String(i.qty / 1000), amount: ckBasketTotal([{ price: unit(i.price), qty: i.qty }])! })) } : {}),
+    ...(L.kind === "basket" ? { items: basketLines().map((l, i) => ({ name: t(l.name), qty: String(l.qty / 1000), amount: basketSum().lines[i]!.goods })) } : {}),
     ...(shares ? { share: { mine: shares["a"]!, minePaid: L.minePaid, members: MEMBERS.length, membersPaid: L.membersPaid + (L.minePaid ? 1 : 0) } } : {}),
     ...(L.kind === "donation" ? { suggested: [unit(5), unit(10), unit(25)], goal: unit(5000), receipt: L.receipt, receiptKind: ckReceiptKind(C.pack() as { checkout?: { donor_receipts?: string } }) } : {}),
     amount: L.amount, typed: L.typed, tried: L.tried, comingSoonHtml: L.notified ? noticeHtml(t, { level: "success", text: t("ck_soon_done") }) : noticeHtml(t, { level: "info", text: t("coming_soon"), fix: { label: t("notify_me"), act: "notify:pay" } }) };
 }
 /** Asks the provider (the sandbox here): the request waits, and only the provider's answer makes it paid or failed. */
 function send(): void {
-  const v = linkView(), amount = ckAmountOf(v);
+  const v = linkView(), amount = inBasket() ? basketSplit().rest : ckAmountOf(v), now = Math.floor(Date.now() / 1000), way = L.way || payWays()[0]?.id || "";
   if (L.step !== "review" || !S.online || amount === null) return;
+  if (inBasket() && B.own && !caQuoteOpen(B.quote, now)) { B.quote = null; B.ended = true; L.view = "link"; return; }
+  if (inBasket() && way === "saved" && !B.proved && caSavedUse(B.saved, amount, now) === "step_up") { L.view = "you"; return; }
   L.step = payMove("review", "waiting"); L.payId = newId(); const id = L.payId;
   LOG.emit("CheckoutPaymentAsked", { payment_id: id, link: LINK, amount, currency: C.pack().currency }, "server");
   window.setTimeout(() => {
     if (L.payId !== id || L.step !== "waiting") return;
     const ok = !S.fail; L.step = payMove("waiting", ok ? "done" : "failed"); L.at = Date.now();
     LOG.emit("PaymentStatusChanged", { payment_id: id, from_status: "pending_confirmation", to_status: ok ? "confirmed" : "failed", source: "provider_callback" }, "server");
+    if (ok && inBasket()) { B.paid = true; if (B.cards.length) LOG.emit("VoucherRedeemed", { redemption_id: newId(), voucher_id: newId(), amount: basketSum().total - amount, currency: C.pack().currency }, "server"); LOG.emit("CartPaid", { link: LINK, total: basketSum().total, currency: C.pack().currency, by_cards: basketSum().total - amount }, "server"); if (way !== "saved") B.used = [...B.used, way]; if (B.keep) B.asked = true; if (way === "saved") B.saved = { most_paid: Math.max(B.saved.most_paid, amount), last_used: now }; }
     if (ok) { if (L.kind === "collect") L.minePaid = true; L.paid += amount; if (L.kind === "digital") { L.delivered = true; LOG.emit("DigitalGoodsDelivered", { payment_id: id, link: LINK, grant: newId() }, "server"); }
       if (L.kind === "donation" && L.receipt) LOG.emit("DonorReceiptSent", { payment_id: id, link: LINK, receipt_kind: ckReceiptKind(C.pack() as { checkout?: { donor_receipts?: string } }) }, "server"); }
     else { L.tries += 1; LOG.emit("PaymentFailed", { payment_id: id, link: LINK, reason: "declined" }, "server"); }
@@ -105,11 +166,14 @@ function body(): string {
   }
   if (S.sample.startsWith("download") && L.view === "link")
     return ckDownloadHtml({ state: ckDownloadState(Date.now() / 1000 - 3600, L.used, Date.now() / 1000), shop: t("sample_shop"), files: 2, left: CHECKOUT.digital.most_downloads - L.used, online: S.online }, o);
+  if (L.view === "you") return caYouHtml(o);
+  if (L.view === "link" && inBasket() && ready() && !B.paid) return basketBody();
+  if (L.view === "link" && S.sample.startsWith("plan")) return planBody();
   if (L.view === "pay") {
-    const v = linkView(), w = ways();
+    const v = linkView(), w = payWays(), own = inBasket() && B.own && B.quote ? C.money(B.quote.amount, otherMoney()) : "";
     const after = L.step === "done" && L.kind === "digital" && L.delivered ? `<div class="ck-acts"><button type="button" class="primary" data-act="ck:files">${esc(t("ck_open_files"))}</button></div>` : "";
     const head = L.step === "review" ? focusHeadHtml({ t, icon, lang: W.htmlLang() }, { chip: "", act: "pay:close", cancel: true }) : "";   // the pay focus frame: only Cancel above the payment
-    return head + payHtml({ t, icon, lang: W.htmlLang() }, { step: L.step, name: t("sample_shop"), handle: "mamas.kitchen", what: what(), amount: money(ckAmountOf(v) ?? 0), ways: w, way: L.way || w[0]?.id || "", online: S.online,
+    return head + payHtml({ t, icon, lang: W.htmlLang() }, { step: L.step, name: t("sample_shop"), handle: "mamas.kitchen", what: what(), amount: own || money(inBasket() ? basketSplit().rest : ckAmountOf(v) ?? 0), ways: w, ...(inBasket() && (L.way || w[0]?.id) !== "saved" ? { extra: caKeepHtml(o, B.keep) } : {}), way: L.way || w[0]?.id || "", online: S.online,
       ...(L.at ? { when: C.clock(L.at) } : {}) }) + after;
   }
   return ckLinkHtml(linkView(), o);
@@ -131,7 +195,9 @@ function act(a: string): void {
   if (k === "notify") L.notified = true;
   if (k === "ck") {
     if (v === "pick") { L.amount = Number(x); L.typed = ""; L.tried = false; }
-    if (v === "continue") { L.tried = true; if (ckProblem(linkView()) === null) { L.view = "pay"; L.step = "review"; } }
+    if (v === "c") basketAct(x, a.split(":").slice(3).join(":"));
+    if (v === "continue" && inBasket()) { L.way = ""; L.view = "pay"; L.step = "review"; if (!basketSplit().rest) { L.step = payMove("review", "waiting"); L.step = payMove("waiting", "done"); B.paid = true; L.at = Date.now(); LOG.emit("CartPaid", { link: LINK, total: basketSum().total, currency: C.pack().currency, by_cards: basketSum().total }, "server"); } }
+    else if (v === "continue") { L.tried = true; if (ckProblem(linkView()) === null) { L.view = "pay"; L.step = "review"; } }
     if (v === "retry" && S.online) { L.fixUsed = true; L.view = "pay"; L.step = "review"; send(); }
     if (v === "open" && S.online && L.used < CHECKOUT.digital.most_downloads) { L.used += 1; LOG.emit("DownloadOpened", { file: Number(x) + 1 }, "server"); }
     if (v === "files") { S.sample = "download"; L.view = "link"; L.used = 0; }
@@ -142,7 +208,7 @@ function act(a: string): void {
     if (v === "close") { L.view = "link"; L.step = "review"; L.amount = null; L.typed = ""; L.tried = false; }
   }
   if (k === "toggle" && v === "payway") L.way = x;
-  if (k === "toggle" && v === "ck" && x === "receipt") L.receipt = !L.receipt;
+  if (k === "toggle" && v === "ck") { if (x === "receipt") L.receipt = !L.receipt; if (x === "own") B.own = !B.own; if (x === "way") { B.way = a.split(":")[3] === "pickup" ? "pickup" : "delivery"; B.quote = null; } if (x === "agree") { B.agreed = !B.agreed; B.tried = false; } if (x === "keep") B.keep = !B.keep; }
   draw();
 }
 function panel(): void {
@@ -157,6 +223,7 @@ function main(): void {
   $("#screen").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["act"]?.startsWith("toggle:")) act(el.dataset["act"]); });
   $("#screen").addEventListener("input", (e) => {
     const el = e.target as HTMLInputElement;
+    if (el.dataset["in"] === "ck:c:code") B.typed = el.value; if (el.dataset["in"] === "ck:c:card") B.cardTyped = el.value; if (el.dataset["in"] === "ck:c:tip") B.tipTyped = el.value;
     if (el.dataset["in"] === "ck:amount") { L.typed = el.value; L.amount = el.value.trim() ? ckParseAmount(el.value, decimals()) ?? 0 : null; }   // typing never redraws: nothing typed is lost
   });
   $("#panel").addEventListener("change", (e) => { if (panelChange(e.target as HTMLSelectElement, S, DATA)) { panel(); load(S.sample); } draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });

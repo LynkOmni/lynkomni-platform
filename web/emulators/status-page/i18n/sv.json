@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
+ "source_sha256": "6253de3e28c11365525ed81e02cff65d0e15f437d8fc8a8b658175005f21baba",
  "texts": {
   "stu_affects": "Påverkar",
   "stu_all_normal": "Alla tjänster fungerar normalt.",
@@ -95,6 +95,18 @@
   "stu_x_done": "Vi förnyade certifikatet och kontrollerade varje region.",
   "stu_x_effect": "Nya inloggningar misslyckades. Enheter som redan var inloggade fortsatte fungera.",
   "title": "Statussida för tjänsterna",
-  "stu_mine": "Det här följer du"
+  "stu_mine": "Det här följer du",
+  "stu_sc_title": "Hur väl vi håller våra löften",
+  "stu_sc_note": "Räknas av systemet, skrivs aldrig in. Bara löften vars tid har gått ut räknas, och en månad vi missade står kvar här.",
+  "stu_sc_m_support": "En människa svarar på en supportfråga i tid",
+  "stu_sc_m_safety": "En människa tittar på en säkerhetsrapport i tid",
+  "stu_sc_m_wrong": "Ett felaktigt svar kontrolleras i tid",
+  "stu_sc_m_review": "Vad som hände publiceras i tid",
+  "stu_sc_working": "Våra tjänster var i gång",
+  "stu_sc_kept": "{kept} av {n} hållna ({percent}%)",
+  "stu_sc_few": "Färre än 5, så ingen siffra visas",
+  "stu_sc_none": "Inget förföll",
+  "stu_sc_more": "Visa tidigare månader",
+  "stu_sc_less": "Visa bara den här månaden"
  }
 }

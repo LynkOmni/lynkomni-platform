@@ -152,12 +152,13 @@ test("CHT-01 standalone: service level timers exact in business hours, waiting, 
   assert.deepEqual([I.sla(c, "resolution", T(2026, 12, 28, 11, 30))!.elapsed, I.sla(c, "resolution", T(2026, 12, 28, 11, 30))!.end], [1510, null]);
   I.setState(c, "solved", "a01", T(2026, 12, 28, 11, 30));
   I.setState(c, "closed", "a01", T(2026, 12, 28, 12));
-  assert.equal(I.fromCustomer(c, "Hello? (sample)", T(2026, 12, 28, 13)).why, "closed");
+  const later = I.fromCustomer(c, "Hello? (sample)", T(2026, 12, 28, 13)); assert.equal(later.why, "closed"); assert.notEqual(later.conv, c);   // it goes on in a new conversation
   // The report counts every clock that ran: first reply 1 missed; next reply 2 met plus the reopen's still unanswered 1; periodic
-  // update 2 met and 1 missed (the reopen did not start one: it starts only at an answer); resolution 1 missed (1510 > 960).
+  // update 2 met and 1 missed (the reopen did not start one: it starts only at an answer); resolution 1 missed (1510 > 960). The new
+  // conversation opened at 13:00 adds its own first reply and resolution, both still running.
   assert.deepEqual(I.report(T(2026, 12, 28, 13)), {
-    first_reply: { met: 0, missed: 1, running: 0 }, next_reply: { met: 2, missed: 0, running: 1 },
-    periodic_update: { met: 2, missed: 1, running: 0 }, resolution: { met: 0, missed: 1, running: 0 },
+    first_reply: { met: 0, missed: 1, running: 1 }, next_reply: { met: 2, missed: 0, running: 1 },
+    periodic_update: { met: 2, missed: 1, running: 0 }, resolution: { met: 0, missed: 1, running: 1 },
   });
 });
 

@@ -459,10 +459,9 @@ class WaysIn:
         return {"ok": True, "token": tok, "until": until}
 
     def step_up_valid(self, token, action, now=None, person=None):
-        """The token counts only for the action it was asked for, for a short time; with a person named, only for that person."""
+        """The token counts only for the action it was asked for, for a short time (and, when `person` is named, only for them)."""
         r = self.db.execute("select person,action,at from wi_stepups where token=?", (token or "",)).fetchone()
-        if r and person is not None and r[0] != person: return False
-        return bool(r) and WI.step_up_valid(r[2], r[1], action, _now(now)) and self.a.auth.stepup_valid(token, now=now)
+        return bool(r) and (person is None or r[0] == person) and WI.step_up_valid(r[2], r[1], action, _now(now)) and self.a.auth.stepup_valid(token, now=now)
 
     def _passkey_assertion_stand_in(self, person, locrd, keys_only):
         """The device's own platform checks the passkey or key; here the cloud accepts the credential the device reports when

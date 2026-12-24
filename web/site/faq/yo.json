@@ -234,6 +234,22 @@
     "@type": "Answer",
     "text": "Ẹ fi tó wa létí lórí ojú ìwé ààbò. Bí ẹnì kan bá ti wọ àkáǹtì yín, ẹ tì í pa."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Báwo ni mo ṣe lè fi ìpolówó sùn?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yan Fi ìpolówó yìí sùn lábẹ́ ìpolówó náà kí o sì sọ ìdí."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kí ló dé tí a fi dá ìpolówó mi dúró?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ènìyàn kan rí i pé ó rú òfin. A máa ń sọ èyí tó jẹ́ àti ìdí rẹ̀."
+   }
   }
  ]
 }

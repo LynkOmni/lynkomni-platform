@@ -312,6 +312,27 @@
    "code": "ts/src/checkhelp.ts LiveCheckHelp"
   },
   {
+   "id": "attachment.scan",
+   "service": "chat",
+   "group": "people",
+   "what": "Every file sent in a chat, a case or a comment is looked at before it is delivered: its bytes against its name, programs, hidden macros and size. A held file waits for a person and is never lost",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "device_first",
+   "native": {
+    "safe": "passed",
+    "warned": "passed",
+    "held": "please_check",
+    "refused": "not_passed",
+    "waiting": "waiting"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "core/attachments.py judge"
+  },
+  {
    "id": "account.sent_me",
    "service": "account",
    "group": "people",

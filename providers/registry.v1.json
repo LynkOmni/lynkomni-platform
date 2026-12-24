@@ -3534,6 +3534,89 @@
    "who_pays": "user"
   },
   {
+   "id": "campaign_email",
+   "name": "Email partner for LynkGrow campaigns",
+   "kind": "messaging",
+   "used_by": [
+    "campaign_email"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.campaign_partners:CampaignSender",
+   "sandbox": "services.campaign_partners:SandboxCampaignSender",
+   "needed_from_provider": [
+    "an email sending agreement that allows marketing messages people asked for",
+    "a separate sender for each business with its own checked domain (SPF, DKIM, DMARC)",
+    "one-click unsubscribe headers (RFC 8058) on every message",
+    "our own message number kept with every message, and a way to look it up",
+    "signed notices for delivered, bounced, complained and unsubscribed",
+    "a second partner as the spare"
+   ],
+   "placeholders": [
+    {
+     "file": "services/campaign_partners.py",
+     "token": "SandboxCampaignSender"
+    },
+    {
+     "file": "ts/src/growsend.ts",
+     "token": "SandboxSendPartner"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "Enterprise step 11 (GRW-03): campaigns by email. A campaign that uses email does not launch in a country without a signed partner; in-app messages work everywhere. The business pays the partner's price.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "campaign_text",
+   "name": "Text partner for LynkGrow campaigns",
+   "kind": "messaging",
+   "used_by": [
+    "campaign_text"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.campaign_partners:CampaignSender",
+   "sandbox": "services.campaign_partners:SandboxCampaignSender",
+   "needed_from_provider": [
+    "a text agreement per country that allows marketing messages people asked for",
+    "a registered sender name or number for each business where the country asks for it",
+    "the stop word handled in the country's languages",
+    "our own message number kept with every message, and a way to look it up",
+    "signed notices for delivered, failed and stopped"
+   ],
+   "placeholders": [
+    {
+     "file": "services/campaign_partners.py",
+     "token": "SandboxCampaignSender"
+    },
+    {
+     "file": "ts/src/growsend.ts",
+     "token": "SandboxSendPartner"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "Enterprise step 11 (GRW-03): campaigns by text. A campaign that uses text does not launch in a country without a signed partner; in-app messages work everywhere. The business pays the partner's price.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
    "id": "mail_calendar",
    "name": "Email and calendar connection (a person's own mailbox and calendar)",
    "kind": "productivity",
@@ -4339,6 +4422,51 @@
    "placeholders": [],
    "done_when": "Named and signed: a clinical safety officer who can stop a release, a pharmacist, a laboratory lead, a health lawyer for each country, the data protection officer, outside security testers, and pilot sites that agreed in writing; and MED-01 to MED-40 have passed.",
    "blocks_note": "any real patient's record in LynkMedix"
+  },
+  {
+   "id": "chat_file_storage",
+   "name": "LynkOmni's own storage for files sent in chats, in each data region",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Production storage is part of LynkOmni's own cloud, set up with the rest of the infrastructure; until then the pieces and files are kept in the platform's database.",
+   "placeholders": [
+    {
+     "file": "services/attachments.py",
+     "token": "PLACEHOLDER"
+    }
+   ],
+   "done_when": "Pieces and files are kept encrypted in the business's data region on LynkOmni's own storage, a large file is never read into memory whole, unfinished pieces are cleared after a week, and a file taken back or refused is gone from every copy.",
+   "blocks_note": "keeping real users' files from chats"
+  },
+  {
+   "id": "server_restore_service",
+   "name": "Backups and restore drills on LynkOmni's own servers",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "There is no cloud account yet (owner action, Google Cloud account); the restore drill runs on the copies the page itself keeps.",
+   "placeholders": [
+    {
+     "file": "ts/src/golivelive.ts",
+     "token": "class LiveRestore"
+    }
+   ],
+   "done_when": "Every service's database is backed up in its data region, a drill restores the newest backup into an empty place by itself at least every three months, meets the targets of catalog/golive.v1.json restore with no record lost or doubled, and a person confirms each one.",
+   "blocks_note": "keeping real businesses' records"
+  },
+  {
+   "id": "supplier_shop_connection",
+   "name": "Connections to suppliers' own shops",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Each supplier's shop is connected with that supplier's own address and keys, so it needs a first real supplier; until then only the labelled sample brings a basket back, and catalogues and agreed prices work without it.",
+   "placeholders": [
+    {
+     "file": "ts/src/supacclive.ts",
+     "token": "PLACEHOLDER"
+    }
+   ],
+   "done_when": "A buyer opens a connected supplier's shop through the open standards for this (cXML PunchOut or OCI), the signed basket comes back once and in time through basketBack in the cloud, and tests prove that a changed, late or repeated basket is refused.",
+   "blocks_note": "opening a real supplier's shop from LynkStock"
   },
   {
    "id": "webhook_secret_key",

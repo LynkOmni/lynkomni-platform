@@ -63,6 +63,8 @@ class MemorySecrets:
         return self._v[ref]
     def has(self, ref):
         return ref in self._v
+    def drop(self, ref):
+        self._v.pop(ref, None)
 
 
 def urllib_transport(method, url, headers, body, timeout=20):

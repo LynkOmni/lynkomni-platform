@@ -5,8 +5,10 @@
 import { LiveSourcing, SandboxScreening } from "./sourcelive.js";
 import { LiveSupplierPortal } from "./supportal.js";
 import type { SuView } from "./supportal.js";
+import { LiveSupplierAccount } from "./supacclive.js";
+import type { AcSupplierView } from "./supacclive.js";
 
-export function suSample(): { today: string; role: "supplier_admin"; view: SuView } {
+export function suSample(): { today: string; role: "supplier_admin"; view: SuView; account: AcSupplierView } {
   const clock = { day: "2026-11-02" }, today = (): string => clock.day;
   const S = new LiveSourcing(today); S.people = [{ id: "u-owner", role: "owner" }, { id: "u-buyer", role: "manager" }, { id: "u-staff", role: "staff" }]; S.screening = new SandboxScreening();
   const IBAN = "GB33 BUKB 2020 1555 5555 55", co = (name: string, tax: string) => ({ name, legal_name: `${name} Ltd`, tax_id: tax, country: "GB", currency: "GBP", terms: 30, bank: { iban: IBAN, holder: `${name} Ltd` }, categories: ["packaging"] });
@@ -27,5 +29,13 @@ export function suSample(): { today: string; role: "supplier_admin"; view: SuVie
   clock.day = "2026-12-01"; S.release(ag, [{ sku: "BOX-40", qty: 500_000 }], "2026-12-10", "u-staff");
   const e2 = S.createEvent({ title: "Tape 2027", kind: "rfq", lines: [{ sku: "TAPE-50", qty: 300_000, unit: "roll" }, { sku: "WRAP-1", qty: 50_000, unit: "roll" }], closes: "2026-12-12", priceWeight: 7000, criteria: [{ key: "delivery", weight: 3000 }] }, "u-staff").id!;
   S.invite(e2, reg); S.invite(e2, "Northgate Supplies"); S.publish(e2, "u-staff"); P.bid(me, reg, e2, [210, 1_450], "Delivery in 5 days");
-  return { today: clock.day, role: "supplier_admin", view: P.view(me, reg) as SuView };
+  // The supplier account: a catalogue in use and a new one waiting, half of the last order shipped and invoiced, and an auction under way.
+  let time = "2026-12-01T09:00"; const A = new LiveSupplierAccount(S, P, () => time), r2 = S.releases[S.releases.length - 1]!.id;
+  const row = (item: string, name: string, price: number) => ({ item, name, unit: "each", price, lead_days: 5, min_qty: 100_000 });
+  A.decideCatalogue("u-owner", A.upload(me, reg, ag, [row("BOX-40", "Box 40 cm", 85)]).id!, true); A.upload(me, reg, ag, [row("BOX-40", "Box 40 cm", 82), row("BOX-60", "Box 60 cm", 120)]);
+  A.shipNotice(me, reg, r2, { day: "2026-12-01", arrives: "2026-12-04", ref: "TRK-204", lines: [{ sku: "BOX-40", qty: 250_000 }] }); A.invoice(me, reg, r2, { number: "INV-204", date: "2026-12-01", taxBp: 2000 });
+  const other = P.invite("u-owner", "acct-other", S.reg("Northgate Supplies")!.id, "bidder").id!; P.join(other, "acct-other");
+  const au = A.createAuction({ title: "Pallets 2027", lines: [{ sku: "PAL-1", qty: 200_000, unit: "each" }], starts: "2026-12-01T10:00", ends: "2026-12-01T11:00", ceiling: 300_000, step: 5_000, target: 250_000, shows: "rank_and_best", near: 5, extend: 5, maxExtensions: 3, invited: [reg, "Northgate Supplies"] }, "u-staff").id!;
+  time = "2026-12-01T10:20"; A.auctionBid(me, reg, au, [1_400]); A.auctionBid(other, S.reg("Northgate Supplies")!.id, au, [1_350]);
+  return { today: clock.day, role: "supplier_admin", view: P.view(me, reg) as SuView, account: A.viewFor(me, reg) as AcSupplierView };
 }

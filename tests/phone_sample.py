@@ -57,3 +57,15 @@ def seller_desk(pg, check):
     tap("tab:problems"); tap("take:p1"); tap("answer:p1"); choose("out:part"); tap("answer:p1"); check("seller desk, answering a problem")
     tap("tab:returns"); check("seller desk, items coming back"); tap("retask:r1"); check("seller desk, why not take it back")
     tap("tab:reviews"); tap("take:v2"); tap("say:v2"); check("seller desk, answering a review"); tap("tab:figures"); check("seller desk, figures")
+
+
+def cart_desk(pg, check):
+    """Every view of LynkCart for the seller (payment links, codes, subscriptions, figures, web address; ts/src/cartdesk.ts)."""
+    tap = lambda act: pg.click(f'[data-act="cd:{act}"]')
+    pg.select_option("#cTier", "max"); pg.evaluate("__go('storefront_pay_links')"); pg.wait_for_selector('[data-item="cart_desk"]'); check("cart desk, links")
+    tap("new"); tap("make"); check("cart desk, a link needs its words"); pg.fill("#cd_about", "Cake"); pg.fill("#cd_amount", "25"); tap("make"); check("cart desk, the link is ready")
+    tap("tab:codes"); check("cart desk, codes"); tap("new"); tap("code"); check("cart desk, a code needs its letters")
+    tap("tab:plans"); check("cart desk, subscriptions"); tap("new"); pg.fill("#cd_about", "Box"); pg.fill("#cd_amount", "10"); pg.fill("#cd_most", "5"); tap("plan"); check("cart desk, the highest price is too low")
+    tap("tab:figures"); tap("test"); check("cart desk, figures and the test")
+    tap("tab:address"); pg.fill("#cd_host", "pay.mamas.example"); tap("domain"); tap("check"); check("cart desk, the record is not there yet"); tap("check"); check("cart desk, the address is on")
+    pg.select_option("#cTier", "free"); tap("tab:codes"); check("cart desk, a higher plan")

@@ -15,11 +15,11 @@ import glob, os, unittest
 
 from tests.staff_pin import sign_in
 from core import names as _names
-from tests.phone_sample import fill_phone, sign_in_business, seller_desk
+from tests.phone_sample import fill_phone, sign_in_business, seller_desk, cart_desk
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "web", "emulators", "dist")
-# CI runs this check in all 16 parts of the layout job at once (LAYOUT_SHARD="k/n", k from 1): each part takes every n-th
+# CI runs this check in all 20 parts of the layout job at once (LAYOUT_SHARD="k/n", k from 1): each part takes every n-th
 # emulator, so every emulator is still checked once in every run; the signed-in Business app runs in part 3 (section 4 part 1c).
 # Without the variable, everything runs here.
 _K, _N = (int(x) for x in os.environ.get("LAYOUT_SHARD", "1/1").split("/"))
@@ -36,7 +36,7 @@ except ImportError:          # pragma: no cover
 
 SETTLE = "() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))"
 SIZE_CONTROLS = ("#cSize", "#cView")                 # the emulator panel's size or view choice, where an emulator has one
-PANELS = ("first", "search", "help", "explain", "article", "account", "sync", "bell")
+PANELS = ("first", "search", "help", "explain", "learn", "article", "account", "sync", "bell")
 SHELL_OVERLAYS = ("launcher", "account", "globe", "search", "help", "bell", "sync")
 
 VISIBLE = """const shown = (e) => { if (!e || !e.getClientRects().length) return false; const cs = getComputedStyle(e);
@@ -72,7 +72,8 @@ DIALOGS = "() => {" + VISIBLE + """
     const drawer = r.height >= s.height - 2;                  // a side drawer runs the full height on purpose
     const phone = !cls || cls === 'phone' || cls === 'watch';
     if (!phone && !drawer && (s.bottom - r.bottom) / k < 6) bad.push('dialog glued to the bottom edge on a ' + cls + ': ' + name(el));
-    const inView = (x) => { const q = x.getBoundingClientRect(); return q.height > 0 && q.top >= r.top && q.bottom <= r.bottom; };
+    const box = (x) => { for (let n = x.parentElement; n && n !== el; n = n.parentElement) if (/auto|scroll/.test(getComputedStyle(n).overflowY) && n.scrollHeight > n.clientHeight + 1) return n.getBoundingClientRect(); return r; };   // a list that scrolls inside the dialog
+    const inView = (x) => { const q = x.getBoundingClientRect(), v = box(x); return q.height > 0 && q.top >= Math.max(r.top, v.top) && q.bottom <= Math.min(r.bottom, v.bottom); };
     for (const b of [...el.querySelectorAll('button')].filter((x) => shown(x) && inView(x))) {
       let q = b.getBoundingClientRect();
       if (q.top < 0 || q.bottom > innerHeight) { window.scrollBy(0, q.top - innerHeight / 2); q = b.getBoundingClientRect(); }   // the page only, never the screen
@@ -627,6 +628,7 @@ class FitGuard(unittest.TestCase):
             sizes = pg.eval_on_selector_all("#cSize option", "o => o.map(x => x.value)")
             for size in sizes:
                 pg.select_option("#cSize", size); seller_desk(pg, lambda name: self.check(pg, f"{name} at {size}", found))
+                cart_desk(pg, lambda name: self.check(pg, f"{name} at {size}", found))
                 pg.reload(); pg.wait_for_selector("html[data-ready]"); sign_in_business(pg); pg.click('[data-act="business:0"]'); pg.click('[data-act="start"]'); pg.click('[data-act="localeok"]')
             for kind in ("shop", "no_till", "agent_point", "restaurant"):
                 pg.select_option("#cType", kind)

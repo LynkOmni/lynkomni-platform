@@ -55,6 +55,17 @@ class Support:
     # cases and conversations (separate records)
     def open_case(s, requester, category):
         cid = s.ids.assign("CASE", uuid.uuid4().hex); s.db.execute("insert into cases values(?,?,?,?,?)", (cid, requester, category, "open", time.time())); s.db.commit(); return cid
+    def hardware_problem(s, requester, report, report_id, language="en", account=None):
+        """Report a problem (DRIVER UPDATE D25): a case at the technical desk with only the facts the person saw and sent. The same report sent
+        again (an offline device trying twice) finds the case it already opened."""
+        from core.drivers import report_problems
+        bad = report_problems(report)
+        if bad: raise ValueError("report refused: " + ", ".join(bad))
+        for e in s.c.store.of("_support", "support.audit"):
+            p = e["payload"]
+            if p["action"] == "hardware_problem" and p["detail"]["report_id"] == report_id and p["detail"]["requester"] == requester: return p["conv"]
+        conv = s.open_conversation(requester, "technical", language, account=account, case_id=s.open_case(requester, "technical"))
+        s._log(conv, requester, "hardware_problem", {"report_id": report_id, "requester": requester, "report": dict(report)}); return conv
     def open_conversation(s, customer_ref, category, language="en", account=None, authenticated=False, case_id=None, product=None, now=None, side="internal"):
         """side (BIZZ & DEVICE): "internal" for help with using a service in one's own workspace, "external" for Storefront
         matters (selling, offers, buyers, payouts). The same system and the same case rules; the side only picks the channel:

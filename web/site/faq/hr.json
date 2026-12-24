@@ -234,6 +234,22 @@
     "@type": "Answer",
     "text": "Prijavite to na stranici o sigurnosti. Ako je netko ušao u vaš račun, zaključajte ga."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Kako mogu prijaviti oglas?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Odaberite Prijavi ovaj oglas ispod oglasa i recite zašto."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Zašto je moj oglas zaustavljen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Osoba je utvrdila da krši pravilo. Kažemo vam koje i zašto."
+   }
   }
  ]
 }

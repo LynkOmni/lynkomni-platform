@@ -234,6 +234,22 @@
     "@type": "Answer",
     "text": "Rapporter det på sikkerhetssiden. Hvis noen har kommet inn i kontoen din, lås den."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvordan melder jeg en annonse?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Velg Meld denne annonsen under annonsen, og si hvorfor."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hvorfor ble annonsen min stoppet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "En person fant at den brøt en regel. Vi sier hvilken og hvorfor."
+   }
   }
  ]
 }

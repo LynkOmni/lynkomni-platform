@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
+ "source_sha256": "6253de3e28c11365525ed81e02cff65d0e15f437d8fc8a8b658175005f21baba",
  "texts": {
   "stu_affects": "Betrifft",
   "stu_all_normal": "Alle Dienste laufen normal.",
@@ -95,6 +95,18 @@
   "stu_x_done": "Wir haben das Zertifikat erneuert und jede Region geprüft.",
   "stu_x_effect": "Neue Anmeldungen schlugen fehl. Bereits angemeldete Geräte funktionierten weiter.",
   "title": "Seite zum Dienststatus",
-  "stu_mine": "Was Sie verfolgen"
+  "stu_mine": "Was Sie verfolgen",
+  "stu_sc_title": "Wie gut wir unsere Versprechen halten",
+  "stu_sc_note": "Vom System gezählt, nie eingetippt. Es zählen nur fällige Versprechen, und ein verpasster Monat bleibt hier stehen.",
+  "stu_sc_m_support": "Ein Mensch beantwortet eine Support-Anfrage rechtzeitig",
+  "stu_sc_m_safety": "Ein Mensch sieht sich eine Sicherheitsmeldung rechtzeitig an",
+  "stu_sc_m_wrong": "Eine falsche Antwort wird rechtzeitig geprüft",
+  "stu_sc_m_review": "Was passiert ist, wird rechtzeitig veröffentlicht",
+  "stu_sc_working": "Unsere Dienste liefen",
+  "stu_sc_kept": "{kept} von {n} gehalten ({percent}%)",
+  "stu_sc_few": "Weniger als 5, daher keine Zahl",
+  "stu_sc_none": "Nichts war fällig",
+  "stu_sc_more": "Frühere Monate zeigen",
+  "stu_sc_less": "Nur diesen Monat zeigen"
  }
 }

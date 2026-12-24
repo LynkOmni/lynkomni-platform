@@ -234,6 +234,22 @@
     "@type": "Answer",
     "text": "Zgłoś to na stronie bezpieczeństwa. Jeśli ktoś wszedł na twoje konto, zablokuj je."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Jak zgłosić reklamę?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Wybierz „Zgłoś tę reklamę” pod reklamą i powiedz dlaczego."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Dlaczego zatrzymano moją reklamę?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Człowiek stwierdził, że łamie zasadę. Mówimy, którą i dlaczego."
+   }
   }
  ]
 }
