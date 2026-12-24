@@ -1713,7 +1713,7 @@
  },
  "map_styles": {
   "description": "The five map styles of LynkMap as the owner approved them in the LynkMap preview (locked as MAP, 24 December 2026): exactly these, never another colour theme. common: the same in every style; the violet is only for the route, the person and what is chosen.",
-  "common": {"route": "#5B30D6", "route_edge": "#FFFFFF", "trail": "#C2410C", "night": "#050A2A", "sky": "#0D1230", "glow": "#8FC1FF"},
+  "common": {"route": "#5B30D6", "route_edge": "#FFFFFF", "trail": "#C2410C", "start": "#15803D", "end": "#D92D20", "night": "#050A2A", "sky": "#0D1230", "glow": "#8FC1FF"},
   "styles": {
    "standard": {"theme": "light", "sea": "#9FD3EE", "land": "#F6F3EA", "park": "#CDE8C3", "building": "#E7E1D5", "edge": "#A59FB4", "txt": "#26232F", "halo": "#FFFFFF", "min": "#FFFFFF", "mid": "#FFFFFF", "main": "#FFD56B", "case": "#CFC8BB"},
    "light": {"theme": "light", "sea": "#CFD6DA", "land": "#F4F4F3", "park": "#E6ECE5", "building": "#E8E8EA", "edge": "#B3B3B8", "txt": "#4A4A52", "halo": "#FFFFFF", "min": "#FFFFFF", "mid": "#FFFFFF", "main": "#FFFFFF", "case": "#D2D2D4"},

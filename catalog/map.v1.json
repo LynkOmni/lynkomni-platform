@@ -276,6 +276,19 @@
   "speed_window_s": 900,
   "rule": "Speeds and new roads come only from enough different vehicles, never one trip. A new road is a proposal until a person checks it."
  },
+ "hand": {
+  "rule": "The person's hand always wins. On every map in LynkOmni a person may move, zoom, turn and tilt at any moment and in every mode, while guided and while following a vehicle too; the map never moves under the hand and never goes back by itself. Guidance, the voice, new routes and arriving go on meanwhile. The whole way, each turn and the way back are one tap away.",
+  "leads": [
+   "guide",
+   "unit"
+  ],
+  "returns_by_itself": false,
+  "one_tap": [
+   "whole",
+   "follow",
+   "spot"
+  ]
+ },
  "navigate": {
   "off_route_m": 40,
   "off_route_fixes": 2,

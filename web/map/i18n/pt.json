@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "8ada4a08a0d5112ed8d5ce9e6ba876c3753c8a4509c17833fa46d69637e10071",
+ "source_sha256": "9d5b8435648d15446dbc6f91ccb088fe3ea4852463053a020a5e3447fa45856b",
  "texts": {
   "mp_a_booking": "Reserva",
   "mp_a_collection": "Recolher mercadoria",
@@ -370,6 +370,9 @@
   "mp_sea": "Mar aberto",
   "mp_search": "Cidade, rua ou coordenadas",
   "mp_second": "Uma segunda pessoa confirma (amostra)",
+  "mp_see_all": "Percurso inteiro",
+  "mp_see_me": "Voltar a mim",
+  "mp_see_turns": "Todas as curvas",
   "mp_side": "Conduz-se pela",
   "mp_signs": "Sinais de trânsito",
   "mp_speed": "Velocidade",
