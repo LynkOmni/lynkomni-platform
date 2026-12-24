@@ -255,6 +255,53 @@ def small_asset(asset_id, variant, **kw):
     return Asset(asset_id, variant, rel, path, sha256_file(path), a["minWidthPx"], a["accessibleName"], tuple(sm["viewBox"]))
 
 
+@dataclass(frozen=True)
+class Picture:
+    id: str             # "assistant" or "support"
+    theme: str          # the theme it was asked for
+    small: bool         # the small-size version
+    rel: str
+    path: str
+    sha256: str
+    accessible_name: str
+
+
+PICTURE_FILL = 0.8      # the emblem fills 80% of the LynkSupport circle (blueprint 119.3)
+
+
+def picture(surface_id, theme, size_px, path=None, **kw):
+    """A profile picture by place, theme and circle size (CHAT IDENTITY, blueprint 119): `assistant-profile-picture` (LynkAssist,
+    the same in every theme; its small-size version at or below the release's smallAtOrBelowPx) or `support-profile-picture`
+    (LynkSupport: the emblem on a disc, each theme its own; the small-size emblem where the emblem inside would be under its
+    own minimum width). Product code asks for the place, never for a file."""
+    s = surface(surface_id, path)
+    who = s.get("picture")
+    if not who:
+        raise KeyError(f"surface {surface_id} is not a profile picture")
+    theme_variant(theme)
+    if not isinstance(size_px, int) or size_px not in s["sizesPx"]:
+        raise KeyError(f"surface {surface_id} is not shown at {size_px!r} px; its sizes are {s['sizesPx']}")
+    m = manifest(**kw)
+    pics = m.get("pictures")
+    if not pics or who not in pics:
+        raise KeyError(f"this brand release has no {who} profile picture")
+    e = pics[who]
+    if who == "assistant":
+        small = size_px <= pics["smallAtOrBelowPx"]
+        rel = e["small"] if small else e["svg"]
+    else:
+        small = size_px * PICTURE_FILL < m["assets"]["emblem"]["minWidthPx"]
+        base = "dark" if theme.endswith("dark") else "light"
+        rel = (e["small"] if small else e["variants"])[base]
+    p = _file(rel, **kw)
+    return Picture(who, theme, small, rel, p, sha256_file(p), e["accessibleName"])
+
+
+def picture_svg(surface_id, theme, size_px, **kw):
+    with open(picture(surface_id, theme, size_px, **kw).path, encoding="utf-8") as f:
+        return f.read()
+
+
 def powered_by(badge_tier, screen, merchant_removed=False):
     """Whether the small 'Powered by LynkOmni' wordmark shows. `badge_tier` is the powered_by value in
     billing.FEATURES ('required' on the free tier, 'removable' on paid tiers). Never on money-critical screens."""

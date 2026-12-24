@@ -11,7 +11,7 @@ import { Country, EventLog, Words, applyRoot, esc, fitToWidth, pageWaiting, pane
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { brandMark } from "../../../ts/src/brand.js";
 import { CHAT } from "../../../ts/src/chat.generated.js";
-import { prepareSend } from "../../../ts/src/chatview.js";
+import { chatToEnd, prepareSend, setChatPictures } from "../../../ts/src/chatview.js";
 import { LiveSupport } from "../../../ts/src/supportlive.js";
 import type { SuTopic } from "../../../ts/src/supportlive.js";
 import { supportAct, supportPageHtml } from "../../../ts/src/supportview.js";
@@ -40,6 +40,7 @@ const fmt = (at: number, o: Intl.DateTimeFormatOptions): string => new Intl.Date
 const look = (): SupLook => ({ t, esc, lang: W.htmlLang(), reg: CHAT, first: (id) => NAMES[id] ?? id, when: (at) => fmt(at, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }),
   chat: { t, icon: (id, cls) => icon(id, cls), chip: (s) => chip(s as UserState), clock: (at) => fmt(at, { hour: "numeric", minute: "2-digit" }), reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches } });
 
+setChatPictures(DATA.brand.identity);   // LynkAssist's and LynkSupport's profile pictures (CHAT IDENTITY 119)
 let H = new LiveSupport([]);
 const V: SupState = { who: { account: "ama", side: "internal", asks: "person", service: "lynkpos", level: "help", lang: "en", country: "" }, now: MORNING, topic: "general", text: "", open: "", draft: "", warn: [], details: "", online: true, queued: 0, offer: null, why: false, missing: false, facts: {} };
 /** What the other side does next, when the tester started the request: LynkAssist's answer or a helper joining. */
@@ -60,7 +61,7 @@ function draw(): void {
   const a = document.getElementById("address"); if (a) a.textContent = "lynkomni.com/support";
   const again = el.querySelector(".tbody"); if (again) again.scrollTop = top;
   for (const w of el.querySelectorAll(".ch-who")) w.setAttribute("data-names", "off");   // the chat part already says what LynkAssist is
-  wireNotices(el);
+  wireNotices(el); chatToEnd(el);
   pageWaiting(WAIT, S, el, t, draw);                                               // PLACEHOLDER UPDATE 83
 }
 const assistAnswers = (id: string): void => { const c = H.find(id); if (c && c.step === "assistant") H.assistSays(id, t(c.topic === "technical" ? "sup_x_assist" : "sup_x_assist_none"), c.topic === "technical" ? "printer" : "", V.now); };

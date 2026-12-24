@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { canMove, shownState, editAllowed, ordered, hasWord, mask, liveSign, ownConnection, chatSoundFor, routeSupport, routeTeam, escalate, replyTime, offlineRule, cardAction, toolsOk } from "../src/chat.js";
+import { canMove, shownState, editAllowed, ordered, hasWord, mask, liveSign, ownConnection, chatSoundFor, routeSupport, routeTeam, escalate, replyTime, offlineRule, cardAction, toolsOk, identityPicture, identityLabel, identityHeader, identityLine } from "../src/chat.js";
 import type { ChatState, Msg } from "../src/chat.js";
 import { CHAT } from "../src/chat.generated.js";
 
@@ -33,4 +33,16 @@ test("offline rules, cards, tools, escalation and reply time agree", () => {
   for (const c of V.tools) assert.equal(toolsOk(CHAT, c.choices, c.fields), c.expect, JSON.stringify(c));
   for (const c of V.escalate) assert.equal(escalate(CHAT, c.min, c.setting), c.expect, JSON.stringify(c));
   for (const c of V.reply_time) assert.equal(replyTime(c.xs), c.expect, JSON.stringify(c.xs));
+});
+
+test("chat identity agrees with the Python reference (CHAT IDENTITY 119)", () => {
+  for (const c of V.identity.pictures) assert.deepEqual(identityPicture(CHAT, c.who, c.place), c.expect, JSON.stringify(c));
+  for (const c of V.identity.labels) assert.deepEqual(identityLabel(CHAT, c.author, { name: c.name, supervisor: c.supervisor, business: c.business, ownAssistant: c.own }), c.expect, JSON.stringify(c));
+  for (const c of V.identity.headers) assert.deepEqual(identityHeader(CHAT, c.who, c.name, c.supervisor), c.expect, JSON.stringify(c));
+  for (const c of V.identity.lines) assert.deepEqual(identityLine(CHAT, c.kind, c.values), c.expect, JSON.stringify(c));
+  // both pictures are always the same circle size in the same place
+  for (const place of ["list", "header", "message", "label"]) assert.equal(identityPicture(CHAT, "assistant", place)!.size_px, identityPicture(CHAT, "support", place)!.size_px);
+  assert.equal(identityPicture(CHAT, "assistant", "message")!.small, false);   // the full picture from 28 px
+  assert.equal(identityPicture(CHAT, "assistant", "label")!.small, true);
+  assert.equal(identityPicture(CHAT, "support", "message")!.small, true);      // the small-size emblem beside a message
 });

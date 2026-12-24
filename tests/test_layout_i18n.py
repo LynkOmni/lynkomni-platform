@@ -36,8 +36,8 @@ OVERFLOW = """() => {
     const scrolls = /(auto|scroll)/.test(cs.overflowX) || cs.textOverflow === 'ellipsis';
     if (!scrolls && el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0) bad.push((el.className || el.tagName) + ': ' + (el.textContent || '').trim().slice(0, 40));
     const r = el.getBoundingClientRect(), b = d.getBoundingClientRect();
-    // .tabs and LynkAcc's wide registers (.acl-scroll) scroll sideways inside their own box, which is itself checked here
-    if (r.width && (r.left < b.left - 1 || r.right > b.right + 1) && !el.closest('.tabs') && !(el.parentElement && el.parentElement.closest('.acl-scroll'))) bad.push('outside screen: ' + (el.className || el.tagName));
+    // .tabs, LynkAcc's wide registers (.acl-scroll) and a chat's action row (.tactions, v0.286.0) scroll sideways inside their own box, which is itself checked here
+    if (r.width && (r.left < b.left - 1 || r.right > b.right + 1) && !el.closest('.tabs') && !(el.parentElement && el.parentElement.closest('.acl-scroll')) && !(el.parentElement && el.parentElement.closest('.tactions'))) bad.push('outside screen: ' + (el.className || el.tagName));
   }
   return [...new Set(bad)];
 }"""
