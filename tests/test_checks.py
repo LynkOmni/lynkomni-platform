@@ -29,7 +29,7 @@ class Register(unittest.TestCase):
 
     def test_checks_inside_another_services_plan_are_never_billed_twice(self):
         for k in C.REGISTER["kinds"]:
-            self.assertEqual(C.billed(k["id"]), k["service"] == "lynkcheck", k["id"])               # only LynkCheck's own kinds count against its plan
+            self.assertEqual(C.billed(k["id"]), k["service"] == "lynkcheck" and k["billed"] != "always_free", k["id"])               # only LynkCheck's own kinds count against its plan
         self.assertIn("inside_own_plan", C.REGISTER["always_free"])
 
     def test_partner_checks_are_never_offline_and_name_a_ledger_item(self):
