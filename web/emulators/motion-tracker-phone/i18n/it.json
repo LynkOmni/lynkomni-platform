@@ -7,11 +7,11 @@
  "source_sha256": "fd7a5ac21bf6a73855373d8fd799710035c968a4b87947be50850222539e617e",
  "texts": {
   "mtp_agree": "Accetto",
-  "mtp_agree_1": "Solo durante il tuo turno.",
+  "mtp_agree_1": "Solo durante il suo turno.",
   "mtp_agree_2": "Solo il titolare e i responsabili di {shop} possono vederla.",
   "mtp_agree_3": "Viene cancellata da sola dopo il tempo stabilito dal piano.",
-  "mtp_agree_4": "Puoi smettere in qualsiasi momento.",
-  "mtp_agree_title": "Condividi la tua posizione al lavoro",
+  "mtp_agree_4": "Può smettere in qualsiasi momento.",
+  "mtp_agree_title": "Condivida la sua posizione al lavoro",
   "mtp_batt": "Batteria: {n}%",
   "mtp_end": "Termina il mio turno",
   "mtp_kept": "Posizioni conservate su questo telefono: {n}. Vengono inviate quando c'è una connessione.",
@@ -20,14 +20,14 @@
   "mtp_low": "Batteria scarica: il telefono trasmette meno spesso.",
   "mtp_marked": "Conservate ma segnate come incerte: {n}",
   "mtp_moving": "In movimento",
-  "mtp_off": "La tua posizione non è condivisa",
-  "mtp_on": "La tua posizione è condivisa con {shop}",
+  "mtp_off": "La sua posizione non è condivisa",
+  "mtp_on": "La sua posizione è condivisa con {shop}",
   "mtp_pace": "Ritmo di invio: ogni {n} s",
   "mtp_sent": "Posizioni inviate: {n}",
   "mtp_start": "Inizia il mio turno",
   "mtp_still": "Fermo",
   "mtp_stop": "Interrompi la condivisione",
-  "mtp_why_shift": "Sei fuori turno. Non viene conservato nulla.",
+  "mtp_why_shift": "È fuori turno. Non viene conservato nulla.",
   "title": "Telefono localizzatore LynkMotion"
  }
 }

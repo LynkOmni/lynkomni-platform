@@ -34,7 +34,7 @@
   "mdd_r_unsafe_place": "Luogo non sicuro",
   "mdd_reason": "Motivo",
   "mdd_reason_hint": "Il cliente ha chiesto un altro giorno",
-  "mdd_reason_how": "Scrivi il motivo nella casella, poi riprova.",
+  "mdd_reason_how": "Scriva il motivo nella casella, poi riprovi.",
   "mdd_reason_need": "Serve un motivo.",
   "mdd_route": "Percorso suggerito",
   "mdd_route_note": "Una stima senza mappa stradale. Un piano è solo un suggerimento.",
