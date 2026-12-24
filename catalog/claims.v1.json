@@ -583,6 +583,15 @@
      "marker": "test(\"a full shelf, no room and an unpublished post are refused with the reason\""
     }
    ]
+  },
+  "map_never_guesses": {
+   "what": "LynkMap says when a local rule is not confirmed and never invents one",
+   "where": [
+    {
+     "file": "catalog/map.v1.json",
+     "marker": "A missing local rule is said to be not confirmed, never invented"
+    }
+   ]
   }
  },
  "claims": {
@@ -868,6 +877,9 @@
    ],
    "ws_tl_words_how": [
     "button_words"
+   ],
+   "ws_mv_unknown": [
+    "map_never_guesses"
    ]
   },
   "web/plans": {

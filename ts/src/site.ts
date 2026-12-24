@@ -78,6 +78,8 @@ export interface SiteData { /** LynkDoc's pages, handed in by a page that carrie
   /** What each built emulator needs to run (catalog/emulators.v1.json), for Will It Work?. */
   runs?: EmulatorRegister["emulators"];
   /** Works with LynkOmni: the kinds of hardware the products use (catalog/drivers.v1.json). */
+  /** What LynkMap knows of each country (catalog/map.v1.json geo, catalog/map-countries.v1.json) and the credit every map carries. */
+  map?: { left: string[]; mph: string[]; power: Record<string, [string[], number, number[]]>; shared: Record<string, string[]>; credit: string };
   hardware?: { id: string; by: string[]; std: string[]; used: string[] }[];
   /** The pictures of the connection guides (visuals guide-connect-*), in both themes; the steps beside each say the same in words. */
   guides?: Record<"usb" | "bluetooth" | "network", { light: string; dark: string }> }
@@ -331,7 +333,7 @@ export function productHtml(d: SiteData, L: SiteLook, p: SiteProduct): string {
     ${eyebrow(L.icon(iconOf(nameOf(p)) ?? "ui-info"), t(`ws_g_${p.group}`))}<h1 class="ws-display">${nameLabel(nm === p.name ? nm : p.name, t, "header")}</h1>
     ${nm !== p.name ? `<p class="ws-plainline">${esc(plainOf(nm, t))}</p>` : ""}<p class="ws-lead">${esc(aboutOf(nm, t))}</p><p class="ws-ctas">${notifyOrStart(L, open, p.family)}${open ? link("/pricing", esc(t("ws_see_pricing")), "ws-ghost ws-big") : ""}</p></div>${demoHtml(L, p)}</div></section>
     ${withSticky(`${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_plans"))}</h2>${periodHtml(L)}</div>${plansHtml(L, p, d.recommended)}<p class="ws-ctas">${link(`${p.page}/pricing`, esc(t("ws_pp_title", { name: p.name })), "ws-textlink")}${link("/pricing", esc(t("ws_compare")), "ws-textlink")}</p>`)}
-    ${p.family === "lynkvote" ? reveal(moreList(L, "web:vote", votePages(L))) : ""}${p.family === "lynkcheck" ? reveal(moreList(L, "web:check-product", [["/verify", t("ws_vf_nav")], ["/check/coverage", t("ws_cv_nav")]])) : ""}${p.family === "lynkassist" ? reveal(moreList(L, "web:assist", [["/assistant/quality", t("ws_aq_nav")]])) : ""}${more.length ? reveal(`<div class="ws-sechead"><h2>${esc(t("ws_more_in", { group: t(`ws_g_${p.group}`) }))}</h2></div><ul class="ws-cards">${more.map((x) => card(L, x)).join("")}</ul>`) : ""}`, notifyOrStart(L, open, p.family))}`;
+    ${p.family === "lynkvote" ? reveal(moreList(L, "web:vote", votePages(L))) : ""}${p.family === "lynkmap" ? reveal(moreList(L, "web:map-product", [["/map/coverage", t("ws_mv_nav")], ["/developers/docs", nameById("docs") ?? ""]])) : ""}${p.family === "lynkcheck" ? reveal(moreList(L, "web:check-product", [["/verify", t("ws_vf_nav")], ["/check/coverage", t("ws_cv_nav")]])) : ""}${p.family === "lynkassist" ? reveal(moreList(L, "web:assist", [["/assistant/quality", t("ws_aq_nav")]])) : ""}${more.length ? reveal(`<div class="ws-sechead"><h2>${esc(t("ws_more_in", { group: t(`ws_g_${p.group}`) }))}</h2></div><ul class="ws-cards">${more.map((x) => card(L, x)).join("")}</ul>`) : ""}`, notifyOrStart(L, open, p.family))}`;
 }
 /** The LynkMotion page: its three products, for land, sea and air. */
 export function motionHtml(d: SiteData, L: SiteLook): string {
@@ -648,6 +650,20 @@ export function checkCoverageHtml(d: SiteData, L: SiteLook): string {
   return plainHero(L, [["/", t("ws_home")], ["/check", d.products.find((p) => p.family === "lynkcheck")?.name ?? ""], ["/check/coverage", t("ws_cv_nav")]], t("ws_cv_nav"), t("ws_cv_nav"), t("ws_cv_lead"))
     + reveal(`<ul class="ws-dlcards ws-trlist ws-wklist" data-order="alpha" data-find="off" data-menu="web:coverage">${rows}</ul>`)
     + reveal(moreList(L, "web:coverage-more", [["/verify", t("ws_vf_nav")], ["/availability", t("ws_av_nav")]]));
+}
+/** What the map covers (MAP, blueprint 120.12): what works in every country today, what opens with LynkOmni's own map data, and what is
+ *  known about the visitor's country. A fact nobody has checked for a country is said to be so; the map data is always credited. */
+const MV_NOW: readonly string[] = ["coords", "places"];
+const MV_LATER: readonly string[] = ["roads", "street", "offline", "traffic", "satellite", "drawn"];
+export function mapCoverageHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, m = d.map, c = L.country;
+  const row = (id: string, ok: boolean): string => `<li class="ws-panel ws-contact ws-wkrow" data-label="${esc(t(`ws_mv_${id}`))}"><h3>${esc(t(`ws_mv_${id}`))}</h3><p class="${ok ? "ws-wkok" : "ws-wkno"}">${L.icon(ok ? "ui-check" : "ui-info")}<span>${esc(t(ok ? "ws_av_every" : "ws_coming"))}</span></p></li>`;
+  const list = menuOrder([...MV_NOW.map((id) => ({ id, label: t(`ws_mv_${id}`), ok: true })), ...MV_LATER.map((id) => ({ id, label: t(`ws_mv_${id}`), ok: false }))], L.lang).map((x) => row(x.id, x.ok)).join("");
+  const power = m?.power[c], ride = m?.shared[c], fact = (k: string, v: string): string => `<div><dt>${esc(t(k))}</dt><dd>${v}</dd></div>`;
+  const facts = m && c !== "XX" ? `<article class="ws-panel ws-vt ws-mvfacts"><h2>${esc(L.countryName ?? c)}</h2><dl>${fact("ws_mv_side", esc(t(m.left.includes(c) ? "ws_mv_left" : "ws_mv_right")))}${fact("ws_mv_signs", esc(t(m.mph.includes(c) ? "ws_mv_mi" : "ws_mv_km")))}${power ? fact("ws_mv_power", `<bdi>${esc(`${power[0].join(", ")} · ${power[1]} V · ${power[2].join(" / ")} Hz`)}</bdi>`) : ""}${ride?.length ? fact("ws_mv_ride", `<bdi>${esc(ride.join(", "))}</bdi>`) : ""}</dl><p class="ws-soon">${L.icon("ui-info")}<span>${esc(t("ws_mv_unknown"))}</span></p></article>` : "";
+  return plainHero(L, [["/", t("ws_home")], ["/map", d.products.find((p) => p.family === "lynkmap")?.name ?? ""], ["/map/coverage", t("ws_mv_nav")]], t("ws_mv_nav"), t("ws_mv_nav"), t("ws_mv_lead"))
+    + reveal(`${facts}<ul class="ws-dlcards ws-trlist ws-wklist" data-order="alpha" data-find="off" data-menu="web:map-coverage">${list}</ul>${m ? `<p class="ws-pfnote"><bdi>${esc(m.credit)}</bdi></p>` : ""}`)
+    + reveal(moreList(L, "web:map-more", [["/availability", t("ws_av_nav")], ["/check/coverage", t("ws_cv_nav")]]));
 }
 /** Names of open standards and connections as they are printed on a box: names, never translated. */
 const HW_STD: Record<string, string> = { esc_pos: "ESC/POS", zpl: "ZPL", epl: "EPL", pdf: "PDF", onvif: "ONVIF", rtsp: "RTSP", uvc: "UVC", hid_keyboard: "HID", ble_hid: "HID", ble_beacon: "BLE", ble_gatt: "BLE", nfc_forum: "NFC Forum", mqtt: "MQTT", obd_ii: "OBD-II", dlms_cosem: "DLMS/COSEM", modbus: "Modbus", m_bus: "M-Bus", wiegand: "Wiegand", osdp: "OSDP", matter: "Matter", rs485: "RS-485", epc_gen2: "EPC Gen2", iso_18000_6b: "ISO 18000-6B", en_15509: "EN 15509", contact_id: "Contact ID", sia: "SIA", snmp: "SNMP", sip: "SIP", fido2: "FIDO2", cctalk: "ccTalk", ssp: "SSP", ocpp: "OCPP" };
@@ -1125,6 +1141,7 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/hardware/check") return deviceCheckHtml(d, L);
   if (path === "/verify") return verifyPageHtml(d, L);
   if (path === "/check/coverage") return checkCoverageHtml(d, L);
+  if (path === "/map/coverage") return mapCoverageHtml(d, L);
   if (path === "/hardware/guides") return guidesHtml(d, L);
   if (path === "/hardware/order") return orderHtml(d, L);
   if (path === "/hardware/works-with") return worksWithHtml(d, L);

@@ -249,6 +249,7 @@
   "/voting",
   "/check",
   "/check/coverage",
+  "/map/coverage",
   "/verify",
   "/about/facts",
   "/map",

@@ -492,3 +492,5 @@
 .ws-chat .ch-thread { min-block-size: 0; } .ws-cbnote { margin: 0 12px; font: 400 13px/1.4 var(--font-body); color: var(--text-secondary); }
 .ws-cbgo { display: block; margin-block-start: 4px; } .ws-cbgo .ws-textlink { display: inline-flex; align-items: center; min-block-size: 44px; } .ws-cbclose { margin-inline: 12px; }
 @media (max-width: 359px) { .ws-menubtn > span:last-child { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); } .ws-menubtn { inline-size: 44px; padding: 0; justify-content: center; } }
+.ws-mvfacts dl { margin: 0 0 12px; display: grid; gap: 8px 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); } .ws-mvfacts dt { font: 600 13px/1.4 var(--font-body); color: var(--text-secondary); } .ws-mvfacts dd { margin: 0; }
+.ws-mvfacts.ws-panel { max-inline-size: none; margin-block-end: 16px; } .ws-mvfacts .ws-soon { margin: 0; } .ws-mvfacts ~ .ws-pfnote { margin-block-start: 16px; }
