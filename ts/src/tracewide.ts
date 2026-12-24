@@ -111,6 +111,12 @@ export class LiveTraceWide {
     const x = this.shares.find((s) => s.digest === digest), now = this.trace.now();
     if (!x || x.stopped !== null || now >= x.ends) return null;
     x.opened.push(now);
+    return this.seen(x.id);
+  }
+  /** The same view for the business itself: looking at it is not an opening. */
+  seen(id: string): readonly TwSeen[] {
+    const x = this.shares.find((s) => s.id === id);
+    if (!x) return [];
     const w = x.what, list = "shipment" in w ? [this.trace.get(w.shipment)!] : this.trace.shipments.filter((s) => s.legs[0]!.from === w.from && s.legs.at(-1)!.to === w.to && this.open(s));
     return Object.freeze(list.map((s) => { const v = this.trace.receiverView(s.id)!; return Object.freeze({ ref: s.ref, pieces: v.pieces, delivered: v.delivered, step: v.step, ...v.arrival, problem: s.issues.some((i) => i.ended === null) }); }));
   }

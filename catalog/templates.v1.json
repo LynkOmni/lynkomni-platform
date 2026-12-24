@@ -460,6 +460,9 @@
   "protect": {
    "template": "list"
   },
+  "shipments": {
+   "template": "list"
+  },
   "suggestions": {
    "template": "settings"
   }
