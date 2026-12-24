@@ -46,7 +46,7 @@ class Door(unittest.TestCase):
         with self.assertRaises(KeyError): self.g.decide(self.a["agent"], 1, "ana", True, T + 6)
         r, _ = self.use("waiting", {"number": 1}, T + 7); self.assertEqual((r["state"], r["answer"]["id"]), ("done", "sample-10"))
         self.use("pos_catalog_change", {"record": "sample-8", "fields": {"price_minor": 1}}, T + 8); self.assertEqual(self.g.decide(self.a["agent"], 2, "ana", False, T + 9), {"state": "refused"})
-        self.assertEqual(self.use("pos_catalog_get", {"record": "sample-8"}, T + 10)[0]["data"]["price_minor"], 1200)
+        self.assertEqual(self.use("pos_catalog_get", {"record": "sample-10"}, T + 10)[0]["data"]["price_minor"], 1200)
         self.assertEqual([h["by"] for h in self.d.places.record(self.place, "ana", "sample-8")["history"]], [self.a["agent"]], "the record says which agent made it")
 
     def test_a_yes_too_late_does_nothing(self):

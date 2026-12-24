@@ -20,7 +20,7 @@ class DeveloperPages(unittest.TestCase):
     def test_the_engine_stands_alone(self):
         for f in ("devlive.ts", "devrules.ts", "devplaces.ts"):
             got = set(re.findall(r'^import (?!type)[^;]*from "\./([^"]+)\.js"', read("ts", "src", f), re.M))
-            self.assertEqual(got - {"developers.generated", "devrules", "devplaces", "sha256"}, set(), f)
+            self.assertEqual(got - {"developers.generated", "devrules", "devplaces", "devfields", "sha256"}, set(), f)
 
     def test_every_page_is_registered_and_drawn_only_by_the_shared_view(self):
         view = read("ts", "src", "devview.ts"); lists = read("ts", "src", "officepages.ts"); nav = read("catalog", "business-app.v1.json")
