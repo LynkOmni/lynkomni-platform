@@ -855,7 +855,7 @@ test("LynkTrace: shipments, delivery times with the receiver's code, details to 
   const o = clean("tc_offers"); assert.ok(o.indexOf("$440.00") > 0 && o.indexOf("$440.00") < o.indexOf("$480.00")); assert.ok(o.includes("80% (5)"));
   v.act(`of:tc:book:${W.tenders[0]!.id}:SkyCo`); assert.ok(clean("tc_offers").includes(EN["tc_b_waiting"]!)); v.act(`of:tc:says:yes:${W.tenders[0]!.id}`); assert.equal(L.shipments.at(-1)!.legs[0]!.carrier, "SkyCo");
   // the receiver's code
-  v.input("of:tc:f:code", "WRONG1"); v.act("of:tc:deliver"); assert.ok(clean("tc_windows").includes(t("tc_why_code", { n: 4 }))); v.input("of:tc:f:code", "k7m4p2"); v.act("of:tc:deliver"); assert.ok(clean("tc_windows").includes(EN["tc_delivered_ok"]!));
+  v.input("of:tc:f:code", "WRONG1"); v.act("of:tc:deliver"); assert.ok(clean("tc_windows").includes(t("tc_why_code", { n: 4 }))); v.input("of:tc:f:code", "k7m4p2"); v.act("of:tc:deliver"); assert.ok(clean("tc_windows").includes(EN["so_o_delivered"]!));
   assert.equal(L.receiverView(L.shipments.find((s) => s.ref === "CM-1001")!.id)!.step, "delivered");
   // shared: the code is shown once, and what they see has no carrier
   v.input("of:tc:f:st", "Clinic"); v.input("of:tc:f:sd", "7"); v.act("of:tc:share"); assert.match(clean("tc_shared"), /[0-9a-f]{48}/); v.act(`of:tc:see:${W.shares[1]!.id}`); assert.doesNotMatch(clean("tc_shared"), /[0-9a-f]{48}/);

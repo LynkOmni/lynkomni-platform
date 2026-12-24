@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "5b7d1cdfa0b283e715465962795fecccfe370e30f090966ad6849b13a282d808",
+ "source_sha256": "a86e80e6e2c8e44726102cd744f04fea6a2638bf885c75ad7f9b16a475d2fc10",
  "texts": {
   "account": "Asusu",
   "active": "Mai aiki",
@@ -335,6 +335,7 @@
   "it_sales": "Tallace",
   "it_seats": "Kujeru",
   "it_settings": "Saituna",
+  "it_shipments": "Kayan da aka aika",
   "it_shop_page": "Shafin shago",
   "it_shop_qr": "QR na shago",
   "it_spend": "Kashe kuɗi",

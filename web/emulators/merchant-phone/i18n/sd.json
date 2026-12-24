@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "5b7d1cdfa0b283e715465962795fecccfe370e30f090966ad6849b13a282d808",
+ "source_sha256": "a86e80e6e2c8e44726102cd744f04fea6a2638bf885c75ad7f9b16a475d2fc10",
  "texts": {
   "account": "اڪائونٽ",
   "active": "فعال",
@@ -335,6 +335,7 @@
   "it_sales": "وڪرو",
   "it_seats": "سيٽون",
   "it_settings": "سيٽنگون",
+  "it_shipments": "موڪلون",
   "it_shop_page": "دڪان جو صفحو",
   "it_shop_qr": "دڪان جو QR",
   "it_spend": "خرچ ڪارڊ",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "5b7d1cdfa0b283e715465962795fecccfe370e30f090966ad6849b13a282d808",
+ "source_sha256": "a86e80e6e2c8e44726102cd744f04fea6a2638bf885c75ad7f9b16a475d2fc10",
  "texts": {
   "account": "アカウント",
   "active": "有効",
@@ -335,6 +335,7 @@
   "it_sales": "売上",
   "it_seats": "席数",
   "it_settings": "設定",
+  "it_shipments": "荷物",
   "it_shop_page": "ショップページ",
   "it_shop_qr": "店の QR",
   "it_spend": "支出",

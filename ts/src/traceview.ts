@@ -18,7 +18,7 @@ export const TC_PAGES = ["tc_shipments", "tc_windows", "tc_checks", "tc_offers",
 const tvEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const TV_STAFF = [{ id: "grace", role: "owner", word: "of_sample_staff_1", role_word: "of_role_owner" }, { id: "eric", role: "manager", word: "of_sample_staff_2", role_word: "of_role_manager" }] as const;
 const TV_DAY = 86_400, TV_CODE = "K7M4P2";                          // the sample receiver's code; real codes are kept in the cloud, never here
-const TV_WHY: Record<string, string> = { ref_missing: "tc_why_ref", ref: "tc_why_ref", already_there: "tc_why_ref", pieces: "tc_why_pieces", times: "tc_why_times", time: "tc_why_times", not_offered: "tc_why_not_offered", moved_enough: "tc_why_moved", too_late: "tc_why_too_late", no_more_visits: "tc_why_visits", code_locked: "tc_why_locked", words: "tc_why_words", not_joined: "tc_why_join_first", who: "tc_why_who", days: "tc_why_days", room: "tc_why_room", offer: "tc_why_offer", misses_next_leg: "tc_why_next_leg", said_no: "tc_why_said_no", already_asked: "tc_why_asked", places: "tc_why_places" };
+const TV_WHY: Record<string, string> = { ref_missing: "tc_why_ref", ref: "tc_why_ref", already_there: "tc_why_ref", pieces: "tc_why_pieces", times: "tc_why_times", time: "tc_why_times", not_offered: "tc_why_not_offered", moved_enough: "tc_why_not_offered", too_late: "tc_why_not_offered", no_more_visits: "tc_why_visits", code_locked: "tc_why_locked", words: "tc_why_words", not_joined: "tc_why_join_first", who: "crl_why_name", days: "tc_why_days", room: "gd_why_number", misses_next_leg: "tc_why_next_leg", said_no: "tc_b_no", places: "tc_why_places" };
 const tvDay = (d: string): number | null => { const t = Date.parse(`${d}T00:00:00Z`); return /^\d{4}-\d\d-\d\d$/.test(d) && !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === d ? t / 1000 : null; };
 const tvInt = (s: string): number => (/^\d{1,9}$/.test(s.trim()) ? Number(s.trim()) : NaN);
 
@@ -132,28 +132,28 @@ export class TraceView {
   }
 
   private held(h: TwHeld): string {
-    return `<li><span><strong>${tvEsc(this.ref(h.shipment))}</strong> · ${tvEsc(this.t("tc_carrier_says", { carrier: h.carrier, word: h.word }))}<br><span class="note">${tvEsc(this.when(h.t))}</span></span></li><li class="acl-form">${this.select(`tcH${h.id.replace(/\W/g, "_")}`, `h:${h.id}`, "tc_means", SHIPPING.steps.map((x) => [x, this.stepWord(x)]))}<span class="acl-acts">${this.btn(`settle:${this.W.held.indexOf(h)}`, "acl_save", "primary")}${this.btn(`nothing:${this.W.held.indexOf(h)}`, "tc_no_step")}</span></li>`;
+    return `<li><span><strong>${tvEsc(this.ref(h.shipment))}</strong> · ${tvEsc(this.t("tc_carrier_says", { carrier: `\u2068${h.carrier}\u2069`, word: `\u2068${h.word}\u2069` }))}<br><span class="note">${tvEsc(this.when(h.t))}</span></span></li><li class="acl-form">${this.select(`tcH${h.id.replace(/\W/g, "_")}`, `h:${h.id}`, "tc_means", SHIPPING.steps.map((x) => [x, this.stepWord(x)]))}<span class="acl-acts">${this.btn(`settle:${this.W.held.indexOf(h)}`, "acl_save", "primary")}${this.btn(`nothing:${this.W.held.indexOf(h)}`, "tc_no_step")}</span></li>`;
   }
   private fixText(f: TwFix): string { return f.what === "number" ? this.t("tc_fx_number", { typed: f.now, right: f.suggest ?? "" }) : f.what === "scan_missing" ? this.t("tc_fx_scan", { n: f.piece ?? 1, place: f.now || "–" }) : this.t("tc_fx_no_word"); }
   private checksPage(): string {
     const held = this.W.held.filter((h) => !h.done), fixes = this.W.fixes.filter((f) => !f.done);
     const words = held.length ? this.section(this.t("tc_words_waiting"), `<ul class="rows">${held.map((h) => this.held(h)).join("")}</ul>`) : "";
-    const list = fixes.length ? `<ul class="rows">${fixes.map((f) => `<li><span><strong>${tvEsc(this.ref(f.shipment))}</strong><br>${tvEsc(this.fixText(f))}</span><span class="acl-acts">${this.btn(`fix:yes:${f.id}`, f.what === "number" ? "tc_correct" : "tc_asked_them")}${this.btn(`fix:no:${f.id}`, f.what === "number" ? "tc_not_this" : "tc_leave", "link")}</span></li>`).join("")}</ul>` : `<p class="note">${tvEsc(this.t("tc_all_fine"))}</p>`;
-    const num = this.section(this.t("tc_find_number"), `<div class="acl-form">${this.field("tcNum", "num", "acl_col_reference", "CM-1010")}</div><div class="acl-acts">${this.btn("number", "tc_find", "primary")}</div>`);
-    return `${this.top("tc_checks")}<div class="acl-acts">${this.btn("look", "tc_look", "primary")}</div>${words}${list}${num}`;
+    const list = fixes.length ? `<ul class="rows">${fixes.map((f) => `<li><span><strong>${tvEsc(this.ref(f.shipment))}</strong><br>${tvEsc(this.fixText(f))}</span><span class="acl-acts">${this.btn(`fix:yes:${f.id}`, f.what === "number" ? "tc_correct" : "tc_asked_them")}${f.what === "number" ? this.btn(`fix:no:${f.id}`, "tc_not_this", "link") : ""}</span></li>`).join("")}</ul>` : `<p class="note">${tvEsc(this.t("tc_all_fine"))}</p>`;
+    const num = this.section(this.t("tc_find"), `<div class="acl-form">${this.field("tcNum", "num", "acl_col_reference", "CM-1010")}</div><div class="acl-acts">${this.btn("number", "tc_find", "primary")}</div>`);
+    return `${this.top("tc_checks")}<div class="acl-acts">${this.btn("look", "tc_check_now", "primary")}</div>${words}${list}${num}`;
   }
 
   private tender(x: TwTender): string {
     const s = this.L.get(x.shipment)!, over = this.now >= x.until, b = x.booked, groups = this.W.compare(x.id, this.who) ?? [];
     const rows = groups.flatMap((g) => g.offers.map((o) => [`<strong>${tvEsc(o.carrier)}</strong>`, tvEsc(this.money(o.price, o.currency)), tvEsc(this.when(o.arrive)), tvEsc(o.on_time_bp === null ? this.t("tc_too_few") : `${Math.round(o.on_time_bp / 100)}% (${o.legs})`), b?.carrier === o.carrier ? tvEsc(this.t(`tc_b_${b.answer}`)) : b && b.answer !== "no" ? "" : this.btn(`book:${x.id}:${o.carrier}`, "tc_book", "link")]));
-    const sample = this.sampleOn ? b?.answer === "waiting" ? `<div class="acl-acts">${this.btn(`says:yes:${x.id}`, "tc_sample_yes")}${this.btn(`says:no:${x.id}`, "tc_sample_no")}</div>` : !over && !b ? `<div class="acl-acts">${this.btn(`sampleoffers:${x.id}`, "tc_sample_offers")}</div>` : "" : "";
+    const sample = this.sampleOn ? b?.answer === "waiting" ? `<div class="acl-acts">${this.btn(`says:yes:${x.id}`, "tc_sample_yes")}${this.btn(`says:no:${x.id}`, "tc_sample_no")}</div>` : "" : "";
     return this.section(`${s.ref} · ${this.way(s)}`, `<p class="note">${tvEsc(this.t(over ? "tc_offers_closed" : "tc_offers_until", { time: this.when(x.until) }))}</p>${rows.length ? this.table(["tc_carrier", "of_price", "tc_arrives", "of_case_on_time", "of_col_action"], rows, [1]) : this.none()}${sample}`);
   }
   private offersPage(): string {
     const W = this.W, joined = W.joined.filter((c) => !c.stopped), free = this.L.shipments.filter((s) => s.legs[0]!.left === null && s.legs[0]!.leave > this.now && this.L.receiverView(s.id)!.step === "waiting");
     const cs = joined.length ? this.table(["tc_carrier", "tc_their_words", "of_col_action"], joined.map((c) => [`<strong>${tvEsc(c.carrier)}</strong>`, tvEsc(Object.entries(c.words).map(([w, s]) => `${w}: ${this.stepWord(s)}`).join(" · ")), this.btn(`unplug:${W.joined.indexOf(c)}`, "tc_unplug", "link")])) : this.none();
     const join = `<div class="acl-form">${this.field("tcCn", "cn", "tc_carrier", "RoadCo")}${SHIPPING.steps.map((x) => this.field(`tcW_${x}`, `w:${x}`, `tc_s_${x}`, x === "picked_up" ? "COLLECTED" : x === "at_hub" ? "DEPOT IN" : x === "on_the_way" ? "LINEHAUL" : x === "out_for_delivery" ? "ON VAN" : "PARCEL SHOP")).join("")}</div><div class="acl-acts">${this.btn("join", "tc_join")}</div>`;
-    const ask = free.length && joined.length ? this.section(this.t("tc_ask_offers"), `<div class="acl-form">${this.select("tcAs", "as", "tc_shipment", free.map((s) => [s.id, `${s.ref} · ${this.way(s)}`]))}${this.field("tcAh", "ah", "tc_answer_hours", "6", ' inputmode="numeric"')}</div><div class="acl-acts">${this.btn("ask", "tc_ask_all", "primary")}</div>`) : "";
+    const ask = free.length && joined.length ? this.section(this.t("tc_ask_offers"), `<div class="acl-form">${this.select("tcAs", "as", "tc_shipment", free.map((s) => [s.id, `${s.ref} · ${this.way(s)}`]))}${this.field("tcAh", "ah", "tc_answer_hours", "6", ' inputmode="numeric"')}</div><div class="acl-acts">${this.btn("ask", "tc_ask_offers", "primary")}</div>`) : "";
     return `${this.top("tc_offers")}${W.tenders.map((x) => this.tender(x)).reverse().join("")}${ask}${this.section(this.t("tc_carriers"), cs + join, "tc_rule_carriers")}`;
   }
 
@@ -169,7 +169,7 @@ export class TraceView {
 
   // ---- the sample --------------------------------------------------------------------------------------------------------------
   private loadSample(): void {
-    const t0 = this.now = (tvDay(this.c.today) ?? 0) + 8 * 3600 - this.off(), H = 3600, cur = this.cur(), city = (n: 1 | 2 | 3): string => this.t(n === 1 ? "tc_eg_shop" : n === 2 ? "tc_eg_who" : "tc_eg_shop_2");
+    const t0 = this.now = (tvDay(this.c.today) ?? 0) + 8 * 3600 - this.off(), H = 3600, cur = this.cur(), city = (n: 1 | 2 | 3): string => this.t(n === 1 ? "tc_eg_shop" : n === 2 ? "tc_eg_who" : "tc_eg_place");
     this.people = [...TV_STAFF.map((p) => ({ id: p.id as string, role: p.role as string })), { id: "RoadCo", role: "carrier" }, { id: "SkyCo", role: "carrier" }];
     this.sampleOn = true; this.L = new LiveTrace(this.people, () => this.now); this.W = this.wide();
     const L = this.L, W = this.W, one = (ref: string, pieces: number, kg: number, from: string, to: string, carrier: string, leave: number, arrive: number, cost = 0): string => L.send({ ref, weights: Array.from({ length: pieces }, () => kg * 1000), by: "grace", legs: [{ mode: "road", carrier, from, to, leave: t0 + leave * H, arrive: t0 + arrive * H, cost, currency: cur }] }).id!;
@@ -220,14 +220,14 @@ export class TraceView {
       else {
         const left = s.weights.map((_, i) => i + 1).filter((n) => !L.pieces(id)[n - 1]!.delivered), last = s.hands.at(-1)?.to, from = last === "agency" || last === "carrier" || last === "pickup_point" ? last : "rider";
         const r = W.deliver(id, { pieces: left, from, code: f["code"] ?? "", by: this.who });
-        if (r.why === "code_wrong") this.note = { ok: false, text: this.t("tc_why_code", { n: r.left ?? 0 }) }; else if (this.said(r, "tc_delivered_ok")) clear("code");
+        if (r.why === "code_wrong") this.note = { ok: false, text: this.t("tc_why_code", { n: r.left ?? 0 }) }; else if (this.said(r, "so_o_delivered")) clear("code");
       }
     }
     else if (k === "look") { const n = W.look().length; this.note = { ok: true, text: n ? this.t("tc_found_n", { n }) : this.t("tc_all_fine") }; }
     else if (k === "settle" || k === "nothing") { const h = W.held[Number(v)]; if (h) this.said(W.settle(h.id, k === "nothing" ? null : (f[`h:${h.id}`] || SHIPPING.steps[0]) as TrStep, this.who)); }
     else if (k === "fix") this.said(W.answerFix(p[4] ?? "", v === "yes", this.who));
     else if (k === "number") { const n = (f["num"] ?? "").trim(), ref = n && W.known(n), s = L.shipments.find((x) => x.ref === ref);
-      if (s) this.note = { ok: true, text: `${s.ref}: ${this.stepWord(L.receiverView(s.id)!.step)}` }; else if (n && W.wrongNumber(n)) this.note = { ok: true, text: this.t("tc_near_one") }; else this.note = { ok: false, text: this.t("tc_why_unknown") }; }
+      if (s) this.note = { ok: true, text: `${s.ref}: ${this.stepWord(L.receiverView(s.id)!.step)}` }; else if (n && W.wrongNumber(n)) this.note = { ok: true, text: this.t("tc_found_n", { n: 1 }) }; else this.note = { ok: false, text: this.t("tc_why_unknown") }; }
     else if (k === "join") {
       const name = (f["cn"] ?? "").trim(), words = Object.fromEntries(SHIPPING.steps.map((x) => [(f[`w:${x}`] ?? "").trim(), x]).filter(([w]) => w)) as Record<string, TrStep>;
       if (!name || TV_STAFF.some((s) => s.id === name)) { this.said({ ok: false, why: "words" }); return true; }
@@ -235,8 +235,7 @@ export class TraceView {
       if (this.said(W.join(name, words, this.who))) clear("cn", ...SHIPPING.steps.map((x) => `w:${x}`));
     }
     else if (k === "unplug") { const c = W.joined[Number(v)]; if (c) this.said(W.unplug(c.carrier, this.who)); }
-    else if (k === "ask") { const free = L.shipments.filter((s) => s.legs[0]!.left === null && s.legs[0]!.leave > this.now), id = this.pickOne("as", free), h = tvInt(f["ah"] ?? ""); this.said(W.ask({ shipment: id, leg: 0, carriers: W.joined.filter((c) => !c.stopped).map((c) => c.carrier), until: h >= 1 ? this.now + h * 3600 : NaN, by: this.who })); }
-    else if (k === "sampleoffers") { const x = W.tenders.find((y) => y.id === v); if (x) this.sampleOffers(x); }
+    else if (k === "ask") { const free = L.shipments.filter((s) => s.legs[0]!.left === null && s.legs[0]!.leave > this.now), id = this.pickOne("as", free), h = tvInt(f["ah"] ?? ""); if (this.said(W.ask({ shipment: id, leg: 0, carriers: W.joined.filter((c) => !c.stopped).map((c) => c.carrier), until: h >= 1 ? this.now + h * 3600 : NaN, by: this.who })) && this.sampleOn) this.sampleOffers(W.tenders.at(-1)!); }
     else if (k === "book") this.said(W.book(v, p.slice(4).join(":"), this.who), "tc_b_waiting");
     else if (k === "says") { const x = W.tenders.find((y) => y.id === p[4]); if (x?.booked) this.said(W.answered(x.id, x.booked.carrier, v === "yes"), v === "yes" ? "tc_b_yes" : "tc_b_no"); }
     else if (k === "share") {

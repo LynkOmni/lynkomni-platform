@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "5b7d1cdfa0b283e715465962795fecccfe370e30f090966ad6849b13a282d808",
+ "source_sha256": "a86e80e6e2c8e44726102cd744f04fea6a2638bf885c75ad7f9b16a475d2fc10",
  "texts": {
   "account": "اکاؤنٹ",
   "active": "فعال",
@@ -335,6 +335,7 @@
   "it_sales": "فروخت",
   "it_seats": "نشستیں",
   "it_settings": "ترتیبات",
+  "it_shipments": "کھیپیں",
   "it_shop_page": "دکان کا صفحہ",
   "it_shop_qr": "دکان کا QR",
   "it_spend": "خرچ",

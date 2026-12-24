@@ -1793,9 +1793,9 @@
     {
      "id": "carrier_network",
      "leader": "A large carrier data network",
-     "lynkomni": "Rules and engine built (ts/src/tracewide.ts), screens still to come: carriers joined through the Partner Hub, their steps reported into LynkOmni's own code",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Carriers joined through the Partner Hub, their steps reported into LynkOmni's own code",
+     "built": true,
+     "where": "ts/src/tracewide.ts and ts/src/traceview.ts (ts/test/tracewide.test.ts); a real carrier joins once it is signed through the Partner Hub (ledger delivery_partners)"
     },
     {
      "id": "cold_goods",
@@ -1814,30 +1814,30 @@
     {
      "id": "last_mile",
      "leader": "Last-mile exceptions, insights and delivery dates before buying",
-     "lynkomni": "Rules and engine built (ts/src/tracewide.ts), screens still to come: time windows, reschedule, proof of delivery and the buyer's hand-over code",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Time windows, reschedule, proof of delivery and the buyer's hand-over code",
+     "built": true,
+     "where": "ts/src/tracewide.ts and ts/src/traceview.ts (ts/test/tracewide.test.ts)"
     },
     {
      "id": "shared_dashboards",
      "leader": "Outside people invited to dashboards and alerts",
-     "lynkomni": "Rules and engine built (ts/src/tracewide.ts), screens still to come: one shipment or lane shared for a set time",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "One shipment or lane shared for a set time",
+     "built": true,
+     "where": "ts/src/tracewide.ts and ts/src/traceview.ts (ts/test/tracewide.test.ts)"
     },
     {
      "id": "data_agents",
      "leader": "AI agents that find missing data and correct shipment numbers",
-     "lynkomni": "Rules and engine built (ts/src/tracewide.ts), screens still to come: LynkAssist drafts the correction and a person confirms",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Missing scans, silent trips and wrong numbers are found and drafted; a person confirms",
+     "built": true,
+     "where": "ts/src/tracewide.ts and ts/src/traceview.ts (ts/test/tracewide.test.ts)"
     },
     {
      "id": "carrier_rating",
      "leader": "Rating, tendering and booking of carriers",
-     "lynkomni": "Rules and engine built (ts/src/tracewide.ts), screens still to come: carrier comparison on real results and prices, then a booking a person confirms",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Carrier comparison on real results and prices, then a booking a person confirms",
+     "built": true,
+     "where": "ts/src/tracewide.ts and ts/src/traceview.ts (ts/test/tracewide.test.ts)"
     },
     {
      "id": "yard",

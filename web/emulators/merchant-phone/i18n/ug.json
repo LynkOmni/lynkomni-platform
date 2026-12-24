@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "5b7d1cdfa0b283e715465962795fecccfe370e30f090966ad6849b13a282d808",
+ "source_sha256": "a86e80e6e2c8e44726102cd744f04fea6a2638bf885c75ad7f9b16a475d2fc10",
  "texts": {
   "account": "ھېسابات",
   "active": "ئاكتىپ",
@@ -335,6 +335,7 @@
   "it_sales": "سېتىش",
   "it_seats": "ئورۇنلار",
   "it_settings": "تەڭشەكلەر",
+  "it_shipments": "يوللانمىلار",
   "it_shop_page": "دۇكان بېتى",
   "it_shop_qr": "دۇكان QR كودى",
   "it_spend": "خىراجەت",

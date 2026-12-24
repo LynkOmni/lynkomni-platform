@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "5b7d1cdfa0b283e715465962795fecccfe370e30f090966ad6849b13a282d808",
+ "source_sha256": "a86e80e6e2c8e44726102cd744f04fea6a2638bf885c75ad7f9b16a475d2fc10",
  "texts": {
   "account": "Konto",
   "active": "Aktiv",
@@ -335,6 +335,7 @@
   "it_sales": "Salg",
   "it_seats": "Plasser",
   "it_settings": "Innstillinger",
+  "it_shipments": "Forsendelser",
   "it_shop_page": "Butikkside",
   "it_shop_qr": "Butikkens QR-kode",
   "it_spend": "Utgifter",

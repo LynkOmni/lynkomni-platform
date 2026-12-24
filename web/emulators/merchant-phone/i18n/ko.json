@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "5b7d1cdfa0b283e715465962795fecccfe370e30f090966ad6849b13a282d808",
+ "source_sha256": "a86e80e6e2c8e44726102cd744f04fea6a2638bf885c75ad7f9b16a475d2fc10",
  "texts": {
   "account": "계정",
   "active": "활성",
@@ -335,6 +335,7 @@
   "it_sales": "매출",
   "it_seats": "좌석",
   "it_settings": "설정",
+  "it_shipments": "배송 목록",
   "it_shop_page": "가게 페이지",
   "it_shop_qr": "가게 QR",
   "it_spend": "지출",
