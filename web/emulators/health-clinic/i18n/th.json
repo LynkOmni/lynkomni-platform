@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "d77a0c04d959b143dda582e631eb44d0e28bd1077881d6436cec84aa5be7a914",
+ "source_sha256": "e18b81b05a62de236770779e4f06cdcf66d7f20b72c3bd20478d0d00cb1a3ab7",
  "texts": {
   "hc_add": "เพิ่ม",
   "hc_add_visit": "เพิ่มการตรวจ: {amount}",
@@ -22,7 +22,6 @@
   "hc_cash_all": "รับเงินสดแล้ว",
   "hc_choose_colour": "คุณเป็นผู้เลือกสี",
   "hc_critical": "ผลอันตราย: {name}, {test} {n}",
-  "hc_critical_wait": "ปล่อยผลเมื่อ {n} นาทีก่อน กำลังเรียก {name}",
   "hc_days": "กี่วัน",
   "hc_done": "เสร็จ",
   "hc_finish": "ตรวจเสร็จแล้ว",

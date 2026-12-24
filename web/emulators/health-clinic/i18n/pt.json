@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "d77a0c04d959b143dda582e631eb44d0e28bd1077881d6436cec84aa5be7a914",
+ "source_sha256": "e18b81b05a62de236770779e4f06cdcf66d7f20b72c3bd20478d0d00cb1a3ab7",
  "texts": {
   "hc_add": "Adicionar",
   "hc_add_visit": "Adicionar uma visita: {amount}",
@@ -22,7 +22,6 @@
   "hc_cash_all": "Dinheiro recebido",
   "hc_choose_colour": "É você que escolhe a cor.",
   "hc_critical": "Resultado perigoso: {name}, {test} {n}",
-  "hc_critical_wait": "Entregue há {n} min. A chamar {name}.",
   "hc_days": "Para quantos dias",
   "hc_done": "Feito",
   "hc_finish": "Visita terminada",

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-/6uV8HFwzL4kApR8+xgbG0bUT1Gs4u2UvxTrLODIPLA=' 'sha256-topnggCNQN9k+AI6TyA5t2hAfazAGHUO4oZC3cbRiBI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-/6uV8HFwzL4kApR8+xgbG0bUT1Gs4u2UvxTrLODIPLA=' 'sha256-q+RreETgqnI4FnEaHk7z3rBWGz3A/ARYUrusNgfa6Rk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -14698,7 +14698,7 @@ function alertCardHtml(t, c) {
                 ...(c.extra ?? []),
             ]);
     }
-    return `<section class="al al-card al-l-${done ? "calm" : l}${s.state === "going" && !s.again && !s.help ? " al-held" : ""}" data-alert="${c.word}" data-state="${s.state}" role="${l === "urgent" && s.state === "open" ? "alert" : "status"}">`
+    return `<section class="al al-card al-l-${done ? "calm" : l}${s.state === "going" && !s.again && !s.help ? " al-held" : ""}" data-alert="${c.word}" data-alert-state="${s.state}" role="${l === "urgent" && s.state === "open" ? "alert" : "status"}">`
         + `<p class="al-line">${alertTagHtml(t, c.word)}${c.practice ? ` <span class="al-tag al-note">${alEsc(t("al_practice"))}</span>` : ""} <strong>${alEsc(c.text)}</strong></p>`
         + `<p class="al-sub">${alEsc(alertStateText(t, c))}</p>${(c.more ?? []).map((x) => `<p class="al-sub">${alEsc(x)}</p>`).join("")}${seen}${acts}</section>`;
 }

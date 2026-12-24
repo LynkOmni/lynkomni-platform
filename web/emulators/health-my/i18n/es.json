@@ -4,9 +4,8 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "676798b18ea9634fc759dce2bf89d284f250ee53c8bc1dcb192097e4e0dee69f",
+ "source_sha256": "2fb0e939df8c15d690f0388e84679fcf7eb8cdd18496cb09ac935f3fab384479",
  "texts": {
-  "mh_allergic": "Alergia a: {list}",
   "mh_allergic_how": "Dígaselo a cada médico y farmacéutico.",
   "mh_allergies": "Alergias",
   "mh_ask": "Preguntar a la clínica por qué",

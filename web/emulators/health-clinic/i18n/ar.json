@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "d77a0c04d959b143dda582e631eb44d0e28bd1077881d6436cec84aa5be7a914",
+ "source_sha256": "e18b81b05a62de236770779e4f06cdcf66d7f20b72c3bd20478d0d00cb1a3ab7",
  "texts": {
   "hc_add": "إضافة",
   "hc_add_visit": "إضافة زيارة: {amount}",
@@ -22,7 +22,6 @@
   "hc_cash_all": "تم استلام النقد",
   "hc_choose_colour": "أنت من يختار اللون.",
   "hc_critical": "نتيجة خطيرة: {name}، {test} {n}",
-  "hc_critical_wait": "سُلّمت قبل {n} د. جارٍ استدعاء {name}.",
   "hc_days": "لكم يومًا",
   "hc_done": "تم",
   "hc_finish": "انتهت الزيارة",

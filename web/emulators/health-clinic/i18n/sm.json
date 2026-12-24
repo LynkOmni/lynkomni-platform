@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "d77a0c04d959b143dda582e631eb44d0e28bd1077881d6436cec84aa5be7a914",
+ "source_sha256": "e18b81b05a62de236770779e4f06cdcf66d7f20b72c3bd20478d0d00cb1a3ab7",
  "texts": {
   "hc_add": "Faʻaopoopo",
   "hc_add_visit": "Faʻaopoopo se asiasiga: {amount}",
@@ -22,7 +22,6 @@
   "hc_cash_all": "Tupe ua maua",
   "hc_choose_colour": "O oe e filifilia le lanu.",
   "hc_critical": "Iʻuga matautia: {name}, {test} {n}",
-  "hc_critical_wait": "Faʻasalalau i le {n} minute talu ai. Ua valaʻau {name}.",
   "hc_days": "Mo aso e fia",
   "hc_done": "Ua uma",
   "hc_finish": "Ua maeʻa le asiasiga",

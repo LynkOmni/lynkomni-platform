@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "d77a0c04d959b143dda582e631eb44d0e28bd1077881d6436cec84aa5be7a914",
+ "source_sha256": "e18b81b05a62de236770779e4f06cdcf66d7f20b72c3bd20478d0d00cb1a3ab7",
  "texts": {
   "hc_add": "添加",
   "hc_add_visit": "添加就诊：{amount}",
@@ -22,7 +22,6 @@
   "hc_cash_all": "已收现金",
   "hc_choose_colour": "颜色由您选择。",
   "hc_critical": "危险结果：{name}，{test} {n}",
-  "hc_critical_wait": "{n} 分钟前发布。正在呼叫 {name}。",
   "hc_days": "用几天",
   "hc_done": "完成",
   "hc_finish": "就诊结束",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "d77a0c04d959b143dda582e631eb44d0e28bd1077881d6436cec84aa5be7a914",
+ "source_sha256": "e18b81b05a62de236770779e4f06cdcf66d7f20b72c3bd20478d0d00cb1a3ab7",
  "texts": {
   "hc_add": "Προσθήκη",
   "hc_add_visit": "Προσθήκη επίσκεψης: {amount}",
@@ -22,7 +22,6 @@
   "hc_cash_all": "Μετρητά ελήφθησαν",
   "hc_choose_colour": "Εσείς επιλέγετε το χρώμα.",
   "hc_critical": "Επικίνδυνο αποτέλεσμα: {name}, {test} {n}",
-  "hc_critical_wait": "Παραδόθηκε πριν από {n} λεπτά. Καλείται: {name}.",
   "hc_days": "Για πόσες ημέρες",
   "hc_done": "Έτοιμο",
   "hc_finish": "Τέλος επίσκεψης",

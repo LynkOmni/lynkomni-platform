@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "d77a0c04d959b143dda582e631eb44d0e28bd1077881d6436cec84aa5be7a914",
+ "source_sha256": "e18b81b05a62de236770779e4f06cdcf66d7f20b72c3bd20478d0d00cb1a3ab7",
  "texts": {
   "hc_add": "追加",
   "hc_add_visit": "診察を追加: {amount}",
@@ -22,7 +22,6 @@
   "hc_cash_all": "現金を受け取りました",
   "hc_choose_colour": "色はあなたが選びます。",
   "hc_critical": "危険な結果: {name}、{test} {n}",
-  "hc_critical_wait": "{n}分前に公開。{name}を呼び出し中。",
   "hc_days": "何日分",
   "hc_done": "完了",
   "hc_finish": "診察終了",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "d77a0c04d959b143dda582e631eb44d0e28bd1077881d6436cec84aa5be7a914",
+ "source_sha256": "e18b81b05a62de236770779e4f06cdcf66d7f20b72c3bd20478d0d00cb1a3ab7",
  "texts": {
   "hc_add": "شامل کریں",
   "hc_add_visit": "معائنہ شامل کریں: {amount}",
@@ -22,7 +22,6 @@
   "hc_cash_all": "نقد رقم وصول ہوئی",
   "hc_choose_colour": "رنگ آپ چنتے ہیں۔",
   "hc_critical": "خطرناک نتیجہ: {name}، {test} {n}",
-  "hc_critical_wait": "{n} منٹ پہلے جاری ہوا۔ {name} کو بلایا جا رہا ہے۔",
   "hc_days": "کتنے دنوں کے لیے",
   "hc_done": "ہو گیا",
   "hc_finish": "معائنہ ختم",

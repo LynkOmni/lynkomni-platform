@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "d77a0c04d959b143dda582e631eb44d0e28bd1077881d6436cec84aa5be7a914",
+ "source_sha256": "e18b81b05a62de236770779e4f06cdcf66d7f20b72c3bd20478d0d00cb1a3ab7",
  "texts": {
   "hc_add": "新增",
   "hc_add_visit": "新增就診：{amount}",
@@ -22,7 +22,6 @@
   "hc_cash_all": "已收現金",
   "hc_choose_colour": "顏色由您選擇。",
   "hc_critical": "危險結果：{name}，{test} {n}",
-  "hc_critical_wait": "{n} 分鐘前發布。正在呼叫 {name}。",
   "hc_days": "用幾天",
   "hc_done": "完成",
   "hc_finish": "就診結束",

@@ -74,7 +74,7 @@ export function alertCardHtml(t: T, c: AlertCard): string {
       ...(c.extra ?? []),
     ]);
   }
-  return `<section class="al al-card al-l-${done ? "calm" : l}${s.state === "going" && !s.again && !s.help ? " al-held" : ""}" data-alert="${c.word}" data-state="${s.state}" role="${l === "urgent" && s.state === "open" ? "alert" : "status"}">`
+  return `<section class="al al-card al-l-${done ? "calm" : l}${s.state === "going" && !s.again && !s.help ? " al-held" : ""}" data-alert="${c.word}" data-alert-state="${s.state}" role="${l === "urgent" && s.state === "open" ? "alert" : "status"}">`
     + `<p class="al-line">${alertTagHtml(t, c.word)}${c.practice ? ` <span class="al-tag al-note">${alEsc(t("al_practice"))}</span>` : ""} <strong>${alEsc(c.text)}</strong></p>`
     + `<p class="al-sub">${alEsc(alertStateText(t, c))}</p>${(c.more ?? []).map((x) => `<p class="al-sub">${alEsc(x)}</p>`).join("")}${seen}${acts}</section>`;
 }

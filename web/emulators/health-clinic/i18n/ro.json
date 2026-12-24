@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "d77a0c04d959b143dda582e631eb44d0e28bd1077881d6436cec84aa5be7a914",
+ "source_sha256": "e18b81b05a62de236770779e4f06cdcf66d7f20b72c3bd20478d0d00cb1a3ab7",
  "texts": {
   "hc_add": "Adăugați",
   "hc_add_visit": "Adaugă o vizită: {amount}",
@@ -22,7 +22,6 @@
   "hc_cash_all": "Numerar primit",
   "hc_choose_colour": "Dumneavoastră alegeți culoarea.",
   "hc_critical": "Rezultat periculos: {name}, {test} {n}",
-  "hc_critical_wait": "Transmis acum {n} min. Se cheamă {name}.",
   "hc_days": "Pentru câte zile",
   "hc_done": "Gata",
   "hc_finish": "Vizită terminată",

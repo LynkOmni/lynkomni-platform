@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "d77a0c04d959b143dda582e631eb44d0e28bd1077881d6436cec84aa5be7a914",
+ "source_sha256": "e18b81b05a62de236770779e4f06cdcf66d7f20b72c3bd20478d0d00cb1a3ab7",
  "texts": {
   "hc_add": "ያክሉ",
   "hc_add_visit": "ጉብኝት ጨምር፦ {amount}",
@@ -22,7 +22,6 @@
   "hc_cash_all": "ጥሬ ገንዘብ ተቀብሏል",
   "hc_choose_colour": "ቀለሙን የሚመርጡት እርስዎ ነዎት።",
   "hc_critical": "አደገኛ ውጤት፦ {name}፣ {test} {n}",
-  "hc_critical_wait": "ከ{n} ደቂቃ በፊት ተለቋል። {name} እየተጠሩ ነው።",
   "hc_days": "ለስንት ቀን",
   "hc_done": "ተጠናቋል",
   "hc_finish": "ጉብኝቱ አበቃ",

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-eZwImXQmS4bA8m4TQ9XOcYcTCrDG4uByIwD8u/DhRzA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-6zDZBq1b9Hr0X+CCO4n3uULwMdFbB2TspwEfPlLpsyQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Sea Crew App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the phone a crew member carries with LynkMotion Sea: sign in with your own PIN, see your watches and your rest, answer the anchor alarm, count passengers, write the catch and the logbook. The red Man overboard button works at once, even on the lock screen. It works with no connection and is advisory: it does not replace the radio, charts or an emergency beacon.">
@@ -2454,7 +2454,7 @@ function alertCardHtml(t, c) {
                 ...(c.extra ?? []),
             ]);
     }
-    return `<section class="al al-card al-l-${done ? "calm" : l}${s.state === "going" && !s.again && !s.help ? " al-held" : ""}" data-alert="${c.word}" data-state="${s.state}" role="${l === "urgent" && s.state === "open" ? "alert" : "status"}">`
+    return `<section class="al al-card al-l-${done ? "calm" : l}${s.state === "going" && !s.again && !s.help ? " al-held" : ""}" data-alert="${c.word}" data-alert-state="${s.state}" role="${l === "urgent" && s.state === "open" ? "alert" : "status"}">`
         + `<p class="al-line">${alertTagHtml(t, c.word)}${c.practice ? ` <span class="al-tag al-note">${alEsc(t("al_practice"))}</span>` : ""} <strong>${alEsc(c.text)}</strong></p>`
         + `<p class="al-sub">${alEsc(alertStateText(t, c))}</p>${(c.more ?? []).map((x) => `<p class="al-sub">${alEsc(x)}</p>`).join("")}${seen}${acts}</section>`;
 }
