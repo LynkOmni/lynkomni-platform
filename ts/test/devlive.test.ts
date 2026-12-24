@@ -1,6 +1,7 @@
 const made = <X>(r: { ok: true } & X | { ok: false; why: string }): X => { assert.ok(r.ok); return r as { ok: true } & X; };
 import { DEVELOPERS } from "../src/developers.generated.js";
 import { LiveFiles, dbLines, dfPlan, dfRead, dfWrite } from "../src/devfile.js";
+import { LiveHub, hbFind, hbPeople, hbProblems, hbRisk, hbStars } from "../src/hublive.js"; import type { HbFound, HbPage } from "../src/hublive.js";
 import { LiveRules, duBody, duPath, duProblem, duWait } from "../src/devauto.js";
 import { devDestination } from "../src/devrules.js";
 import { LiveDoor, doorArgsOk, doorHeaders, doorHide, doorPath, doorRpc, doorSigns, doorTools } from "../src/devdoor.js";
@@ -130,4 +131,19 @@ test("in a practice place one automation starts another, and a circle is refused
   made(L.make(a.id, "ana", k.id, { name: "Bill it", when: "SaleRecorded", do: INVW, how: "make", fields: { sale: "{record}" } })); made(L.make(a.id, "ana", k.id, { name: "Check it", when: "InvoiceIssued", do: "projects:tasks.write", how: "make", fields: { about: "{record}" } }));
   assert.deepEqual(L.make(a.id, "ana", k.id, { name: "Back", when: "TaskCreated", do: INVW, how: "make", fields: { a: 1 } }), { ok: false, why: "rule_loop" });
   made(d.happenIn(a.id, "ana", p.id, "pos.sales", { total_minor: 5 })); assert.equal(L.run(), 2); assert.deepEqual(p.doc.records.map((r) => [r.kind, r.fields["sale"] ?? r.fields["about"] ?? ""]), [["pos.sales", ""], ["invoicing.invoices", "sample-1"], ["projects.tasks", "sample-2"]]);
+});
+test("LynkHub: the page's rules agree with the reference (contract/vectors/developers.v1.json hub)", () => {
+  const H = V.hub; for (const c of H.pages) assert.deepEqual(hbProblems(c.page, H.scopes), c.expect, JSON.stringify(c.page).slice(0, 80));
+  for (const [s, r, n] of H.risk) assert.deepEqual([hbRisk(s), hbPeople(s)], [r, n]); for (const [g, want] of H.stars) assert.deepEqual(hbStars(g), want); for (const [a, want] of H.find) assert.deepEqual(hbFind(H.apps as HbFound[], a[0], a[1] ?? "", a[2] ?? "").map((x) => x.name), want, String(a));
+});
+test("LynkHub: nobody joins before the check, a trial ends by itself, and leaving asks for the data to go", () => {
+  const { c, d, a } = shop(), h = new LiveHub(d); assert.deepEqual(d.allow("shop", a.id, SALES, true), { ok: false, why: "join_first" });
+  const hook = made(d.addHook(a.id, "ana", "live", URL1, ["SaleRecorded"])).hook.id, ask = { why: "It cannot work without this.", needed: true }, page: HbPage = { name: "Till Reports", short: "Each day's sales in one picture.", long: "It reads the sales of the day and draws them, so the owner sees at once which hours are busy.", notes: "The first version.", kind: "app", group: "sell", seen_by: "everyone", privacy: URL1, help: URL1, permissions: { [SALES]: ask, [INVW]: { ...ask, needed: false } }, price: null, leave_hook: hook };
+  made(h.write(a.id, "ana", page)); assert.deepEqual(h.problems(a.id).map((x) => x[1]), ["too_few", "never_used", "never_used", "not_answered"]); const k = made(d.newKey(a.id, "ana", "test", false));
+  for (let i = 0; i < 20; i++) { c.t++; d.call(k.key, i % 2 ? SALES : INVW, "", i % 2 ? "GET" : "POST", null, `r${i}`); } made(h.testLeave(a.id, "ana")); assert.deepEqual(h.problems(a.id), []); assert.deepEqual(made(h.send(a.id, "ana")).listed, false);
+  assert.equal(h.look(a.id, true), "checking"); assert.equal(h.find("shop").length, 0); assert.equal(h.look(a.id, true), "listed"); assert.deepEqual(h.join("shop", a.id, [INVW]), { ok: false, why: "needed" }); assert.deepEqual(h.join("shop", a.id, [SALES, INVW], true), { ok: false, why: "trial_reads" });
+  made(h.join("shop", a.id, [SALES], true)); assert.ok(d.gives("shop", a.id).has(SALES)); c.t += 14 * 86400 - 1; h.tick(); assert.ok(h.inside(a.id, "shop")); c.t++; h.tick(); assert.equal(d.gives("shop", a.id).size, 0); assert.deepEqual(h.join("shop", a.id, [SALES], true), { ok: false, why: "tried" });
+  c.t += 30 * 86400; h.tick(); assert.equal(h.gone[0]!.late, true); assert.deepEqual(h.join("two", a.id, [SALES]), { ok: false, why: "closed" }); h.deleted(h.gone[0]!.id); made(h.join("two", a.id, [SALES])); d.askMore(a.id, "ana", ["pos:catalog.read"]); assert.deepEqual(h.join("three", a.id, [SALES]), { ok: false, why: "changed" });
+  assert.deepEqual(h.review("two", a.id, 5, ""), { ok: false, why: "early" }); const l = live(d, a.id, { scopes: [SALES] }); assert.equal(d.call(l.key, SALES, "two").status, 200); c.t += 7 * 86400; made(h.review("two", a.id, 4, "Good.")); assert.deepEqual(h.review("two", a.id, 4, "a@b.co"), { ok: false, why: "mend" });
+  made(h.write(a.id, "ana", { ...page, permissions: { ...page.permissions, "pos:catalog.read": ask } })); assert.ok(h.problems(a.id).some((x) => x[1] === "never_used"));
 });

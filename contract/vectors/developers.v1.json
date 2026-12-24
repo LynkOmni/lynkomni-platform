@@ -5968,6 +5968,641 @@
    null
   ]
  },
+ "hub": {
+  "pages": [
+   {
+    "page": {
+     "name": "Till Reports",
+     "short": "Each day's sales in one picture.",
+     "long": "It reads the sales of the day and draws them, so the owner sees at once which hours are busy.",
+     "notes": "The first version.",
+     "kind": "app",
+     "group": "sell",
+     "seen_by": "everyone",
+     "privacy": "https://example.com/privacy",
+     "help": "https://example.com/help",
+     "permissions": {
+      "pos:sales.read": {
+       "why": "It cannot draw the day without this.",
+       "needed": true
+      },
+      "invoicing:invoices.write": {
+       "why": "It cannot draw the day without this.",
+       "needed": true
+      }
+     },
+     "price": null,
+     "leave_hook": "x"
+    },
+    "expect": []
+   },
+   {
+    "page": {},
+    "expect": [
+     [
+      "name",
+      "length"
+     ],
+     [
+      "short",
+      "length"
+     ],
+     [
+      "long",
+      "length"
+     ],
+     [
+      "notes",
+      "length"
+     ],
+     [
+      "kind",
+      "choose"
+     ],
+     [
+      "group",
+      "choose"
+     ],
+     [
+      "seen_by",
+      "choose"
+     ],
+     [
+      "privacy",
+      "address"
+     ],
+     [
+      "help",
+      "address"
+     ],
+     [
+      "permissions.invoicing:invoices.write",
+      "why"
+     ],
+     [
+      "permissions.pos:sales.read",
+      "why"
+     ]
+    ]
+   },
+   {
+    "page": {
+     "name": " ",
+     "short": "Best app",
+     "long": "It reads the sales of the day and draws them, so the owner sees at once which hours are busy.",
+     "notes": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "kind": "app",
+     "group": "sell",
+     "seen_by": "everyone",
+     "privacy": "https://example.com/privacy",
+     "help": "https://example.com/help",
+     "permissions": {
+      "pos:sales.read": {
+       "why": "It cannot draw the day without this.",
+       "needed": true
+      },
+      "invoicing:invoices.write": {
+       "why": "It cannot draw the day without this.",
+       "needed": true
+      }
+     },
+     "price": null,
+     "leave_hook": "x"
+    },
+    "expect": [
+     [
+      "name",
+      "length"
+     ],
+     [
+      "short",
+      "length"
+     ],
+     [
+      "notes",
+      "length"
+     ],
+     [
+      "short",
+      "never_say:best app"
+     ]
+    ]
+   },
+   {
+    "page": {
+     "name": "Till Reports",
+     "short": "Each day's sales in one picture.",
+     "long": "It reads the sales of the day and draws them, so the owner sees at once which hours are busy. Guaranteed! Call +250 780 000 000.",
+     "notes": "The first version.",
+     "kind": "app",
+     "group": "sell",
+     "seen_by": "everyone",
+     "privacy": "https://example.com/privacy",
+     "help": "https://example.com/help",
+     "permissions": {
+      "pos:sales.read": {
+       "why": "It cannot draw the day without this.",
+       "needed": true
+      },
+      "invoicing:invoices.write": {
+       "why": "It cannot draw the day without this.",
+       "needed": true
+      }
+     },
+     "price": null,
+     "leave_hook": "x"
+    },
+    "expect": [
+     [
+      "long",
+      "never_say:guaranteed"
+     ],
+     [
+      "long",
+      "reach_outside"
+     ]
+    ]
+   },
+   {
+    "page": {
+     "name": "Till Reports",
+     "short": "Unofficial helper, uncertified.",
+     "long": "It reads the sales of the day and draws them, so the owner sees at once which hours are busy. See www.example.com or a@b.co.",
+     "notes": "The first version.",
+     "kind": "app",
+     "group": "sell",
+     "seen_by": "everyone",
+     "privacy": "https://example.com/privacy",
+     "help": "https://example.com/help",
+     "permissions": {
+      "pos:sales.read": {
+       "why": "It cannot draw the day without this.",
+       "needed": true
+      },
+      "invoicing:invoices.write": {
+       "why": "It cannot draw the day without this.",
+       "needed": true
+      }
+     },
+     "price": null,
+     "leave_hook": "x"
+    },
+    "expect": [
+     [
+      "long",
+      "reach_outside"
+     ]
+    ]
+   },
+   {
+    "page": {
+     "name": "Till Reports",
+     "short": "Each day's sales in one picture.",
+     "long": "It reads the sales of the day and draws them, so the owner sees at once which hours are busy.",
+     "notes": "The first version.",
+     "kind": "x",
+     "group": "x",
+     "seen_by": "x",
+     "privacy": "http://a.example.com",
+     "help": "",
+     "permissions": {
+      "pos:sales.read": {
+       "why": "It cannot draw the day without this.",
+       "needed": true
+      },
+      "invoicing:invoices.write": {
+       "why": "It cannot draw the day without this.",
+       "needed": true
+      }
+     },
+     "price": null,
+     "leave_hook": "x"
+    },
+    "expect": [
+     [
+      "kind",
+      "choose"
+     ],
+     [
+      "group",
+      "choose"
+     ],
+     [
+      "seen_by",
+      "choose"
+     ],
+     [
+      "privacy",
+      "address"
+     ],
+     [
+      "help",
+      "address"
+     ]
+    ]
+   },
+   {
+    "page": {
+     "name": "Till Reports",
+     "short": "Each day's sales in one picture.",
+     "long": "It reads the sales of the day and draws them, so the owner sees at once which hours are busy.",
+     "notes": "The first version.",
+     "kind": "app",
+     "group": "sell",
+     "seen_by": "everyone",
+     "privacy": "https://example.com/privacy",
+     "help": "https://example.com/help",
+     "permissions": {
+      "pos:sales.read": {
+       "why": "",
+       "needed": true
+      },
+      "crm:contacts.read": {
+       "why": "It cannot draw the day without this.",
+       "needed": true
+      }
+     },
+     "price": null,
+     "leave_hook": "x"
+    },
+    "expect": [
+     [
+      "permissions.crm:contacts.read",
+      "not_asked"
+     ],
+     [
+      "permissions.invoicing:invoices.write",
+      "why"
+     ],
+     [
+      "permissions.pos:sales.read",
+      "why"
+     ]
+    ]
+   },
+   {
+    "page": {
+     "name": "Till Reports",
+     "short": "Each day's sales in one picture.",
+     "long": "It reads the sales of the day and draws them, so the owner sees at once which hours are busy.",
+     "notes": "The first version.",
+     "kind": "app",
+     "group": "sell",
+     "seen_by": "everyone",
+     "privacy": "https://example.com/privacy",
+     "help": "https://example.com/help",
+     "permissions": {
+      "pos:sales.read": {
+       "why": "It cannot draw the day without this.",
+       "needed": false
+      },
+      "invoicing:invoices.write": {
+       "why": "It cannot draw the day without this.",
+       "needed": false
+      }
+     },
+     "price": null,
+     "leave_hook": "x"
+    },
+    "expect": [
+     [
+      "permissions",
+      "none_needed"
+     ]
+    ]
+   },
+   {
+    "page": {
+     "name": "Till Reports",
+     "short": "Each day's sales in one picture.",
+     "long": "It reads the sales of the day and draws them, so the owner sees at once which hours are busy.",
+     "notes": "The first version.",
+     "kind": "app",
+     "group": "sell",
+     "seen_by": "everyone",
+     "privacy": "https://example.com/privacy",
+     "help": "https://example.com/help",
+     "permissions": {
+      "pos:sales.read": {
+       "why": "It cannot draw the day without this.",
+       "needed": true
+      },
+      "invoicing:invoices.write": {
+       "why": "It cannot draw the day without this.",
+       "needed": true
+      }
+     },
+     "price": {
+      "cents": 0,
+      "period": "month"
+     },
+     "leave_hook": "x"
+    },
+    "expect": [
+     [
+      "price",
+      "price"
+     ]
+    ]
+   },
+   {
+    "page": {
+     "name": "Till Reports",
+     "short": "Each day's sales in one picture.",
+     "long": "It reads the sales of the day and draws them, so the owner sees at once which hours are busy.",
+     "notes": "The first version.",
+     "kind": "app",
+     "group": "sell",
+     "seen_by": "everyone",
+     "privacy": "https://example.com/privacy",
+     "help": "https://example.com/help",
+     "permissions": {
+      "pos:sales.read": {
+       "why": "It cannot draw the day without this.",
+       "needed": true
+      },
+      "invoicing:invoices.write": {
+       "why": "It cannot draw the day without this.",
+       "needed": true
+      }
+     },
+     "price": {
+      "cents": 500,
+      "period": "day"
+     },
+     "leave_hook": "x"
+    },
+    "expect": [
+     [
+      "price",
+      "price"
+     ]
+    ]
+   },
+   {
+    "page": {
+     "name": "Till Reports",
+     "short": "Each day's sales in one picture.",
+     "long": "It reads the sales of the day and draws them, so the owner sees at once which hours are busy.",
+     "notes": "The first version.",
+     "kind": "app",
+     "group": "sell",
+     "seen_by": "everyone",
+     "privacy": "https://example.com/privacy",
+     "help": "https://example.com/help",
+     "permissions": {
+      "pos:sales.read": {
+       "why": "It cannot draw the day without this.",
+       "needed": true
+      },
+      "invoicing:invoices.write": {
+       "why": "It cannot draw the day without this.",
+       "needed": true
+      }
+     },
+     "price": {
+      "cents": 500,
+      "period": "year"
+     },
+     "leave_hook": "x"
+    },
+    "expect": []
+   }
+  ],
+  "scopes": [
+   "pos:sales.read",
+   "invoicing:invoices.write"
+  ],
+  "risk": [
+   [
+    [
+     "pos:sales.read"
+    ],
+    "low",
+    1
+   ],
+   [
+    [
+     "pos:sales.read",
+     "crm:contacts.read"
+    ],
+    "middle",
+    2
+   ],
+   [
+    [
+     "pos:sales.read",
+     "invoicing:invoices.write"
+    ],
+    "high",
+    2
+   ]
+  ],
+  "stars": [
+   [
+    [],
+    {
+     "reviews": 0,
+     "tenths": null
+    }
+   ],
+   [
+    [
+     5,
+     5,
+     5,
+     5
+    ],
+    {
+     "reviews": 4,
+     "tenths": null
+    }
+   ],
+   [
+    [
+     5,
+     4,
+     4,
+     5,
+     3
+    ],
+    {
+     "reviews": 5,
+     "tenths": 42
+    }
+   ],
+   [
+    [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    {
+     "reviews": 5,
+     "tenths": 10
+    }
+   ],
+   [
+    [
+     5,
+     5,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ],
+    {
+     "reviews": 10,
+     "tenths": 42
+    }
+   ],
+   [
+    [
+     3,
+     4,
+     3,
+     4,
+     3,
+     4
+    ],
+    {
+     "reviews": 6,
+     "tenths": 35
+    }
+   ]
+  ],
+  "apps": [
+   {
+    "name": "Busy Hours",
+    "short": "Sales by the hour",
+    "long": "For shops",
+    "kind": "app",
+    "group": "sell",
+    "quality": false
+   },
+   {
+    "name": "alpha",
+    "short": "Counts stock",
+    "long": "and sales",
+    "kind": "app",
+    "group": "sell",
+    "quality": true
+   },
+   {
+    "name": "Zeta Sales",
+    "short": "x",
+    "long": "y",
+    "kind": "agent",
+    "group": "people",
+    "quality": false
+   },
+   {
+    "name": "Été",
+    "short": "Congés",
+    "long": "z",
+    "kind": "connection",
+    "group": "people",
+    "quality": false
+   }
+  ],
+  "find": [
+   [
+    [
+     "",
+     null,
+     null
+    ],
+    [
+     "alpha",
+     "Busy Hours",
+     "Zeta Sales",
+     "Été"
+    ]
+   ],
+   [
+    [
+     "sales",
+     null,
+     null
+    ],
+    [
+     "Zeta Sales",
+     "Busy Hours",
+     "alpha"
+    ]
+   ],
+   [
+    [
+     "SALES hour",
+     null,
+     null
+    ],
+    [
+     "Busy Hours",
+     "Zeta Sales",
+     "alpha"
+    ]
+   ],
+   [
+    [
+     "été",
+     null,
+     null
+    ],
+    [
+     "Été"
+    ]
+   ],
+   [
+    [
+     "",
+     "people",
+     null
+    ],
+    [
+     "Zeta Sales",
+     "Été"
+    ]
+   ],
+   [
+    [
+     "",
+     null,
+     "agent"
+    ],
+    [
+     "Zeta Sales"
+    ]
+   ],
+   [
+    [
+     "nothing",
+     null,
+     null
+    ],
+    []
+   ],
+   [
+    [
+     "a",
+     null,
+     null
+    ],
+    [
+     "alpha",
+     "Busy Hours",
+     "Zeta Sales",
+     "Été"
+    ]
+   ]
+  ]
+ },
  "crossed": [
   {
    "args": [

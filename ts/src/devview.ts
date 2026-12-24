@@ -17,11 +17,12 @@ import type { DfNotice, DfPlan, DfStep } from "./devfile.js";
 import { devKind, devKindRule, devTyped, devTypedBack, devWithCurrency } from "./devplaces.js";
 import type { DevAnswer, DevApp, DevDone, DevEnv, DevHook, DevRole, DevSend, DevSpot } from "./devlive.js";
 import { noticeHtml } from "./errorbox.js";
+import { HbView } from "./hubview.js";
 import { hintFor } from "./hints.js";
 
 type Td = (k: string, v?: Record<string, string | number>) => string;
 export interface DpCtx { t: Td; icon: (id: string) => string; today: string; money: (cents: number, currency: string) => string; currency: () => string }
-export const DEV_PAGES = ["dev_apps", "dev_keys", "dev_requests", "dev_try", "dev_places", "dev_record", "dev_agents", "dev_rules", "dev_file", "dev_notices", "dev_usage", "dev_connected"] as const;
+export const DEV_PAGES = ["dev_apps", "dev_keys", "dev_requests", "dev_try", "dev_places", "dev_record", "dev_agents", "dev_rules", "dev_file", "dev_notices", "dev_usage", "hub_show", "hub_find", "hub_mine", "dev_connected"] as const;
 const dpEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const DP_ME = "ana.codes", DP_SHOPS: readonly { id: string; name: string }[] = [{ id: "corner-shop", name: "Corner Shop" }, { id: "blue-hill-cafe", name: "Blue Hill Café" }];   // sample names, never translated
 /** What a new record of each kind says when it is made here: made-up, and never a person. */
@@ -35,34 +36,39 @@ export class DpView {
   note: { ok: boolean; text: string } | null = null; f: Record<string, string> = {}; ticks = new Set<string>(); open = "";
   shown: { what: "key" | "secret"; value: string } | null = null; bad = false; answer: DevAnswer | null = null; prove: string | null = null; sure = ""; looking = false; sampleOn = false;
   private g = new DataGrid("tryf", [], 0); private tryFor = ""; private E: LiveDev | null = null; private skip = 0; private last = ""; private records = 0;
-  constructor(private c: DpCtx) {}
-  private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
+  constructor(readonly c: DpCtx) {}
+  readonly shops = DP_SHOPS;
+  /** LynkHub's pages, on the same practice engine. */
+  readonly hb = new HbView(this); jump = "";
+  /** The developer's own apps; the samples of others are only on LynkHub. */
+  private get mine(): DevApp[] { return this.X.apps.filter((a) => this.X.role(a, DP_ME) !== null); }
+  t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   /** A made-up record of a kind, in the business's own money. */
   private madeUp(kind: string): Record<string, unknown> { return devWithCurrency(DP_MADE[kind] ?? { note: "Sample" }, this.c.currency()); }
   get X(): LiveDev { return (this.E ??= new LiveDev(() => Math.floor(Date.parse(`${this.c.today}T09:00:00Z`) / 1000) + this.skip)); }
-  get app(): DevApp | undefined { return this.X.app(this.open) ?? this.X.apps[0]; }
+  get app(): DevApp | undefined { const l = this.mine; return l.find((a) => a.id === this.open) ?? l[0]; }
   reset(): void { this.note = null; this.shown = null; this.prove = null; this.sure = ""; this.looking = false; }
-  private btn(act: string, word: string, cls = "secondary"): string { return `<button type="button" class="${cls}" data-act="of:dp:${dpEsc(act)}">${dpEsc(this.t(word))}</button>`; }
+  btn(act: string, word: string, cls = "secondary"): string { return `<button type="button" class="${cls}" data-act="of:dp:${dpEsc(act)}">${dpEsc(this.t(word))}</button>`; }
   private when(at: number | null): string { return at === null ? this.t("dp_never") : new Date(at * 1000).toISOString().slice(0, 16).replace("T", " "); }
   private num(n: number): string { const lang = typeof document !== "undefined" ? document.documentElement.lang || "en" : "en"; try { return new Intl.NumberFormat(lang).format(n); } catch { return String(n); } }
   private day(at: number): string { return new Date(at * 1000).toISOString().slice(0, 10); }
   private said(r: DevDone<object>, ok: string, v?: Record<string, string | number>): boolean { this.note = r.ok ? { ok: true, text: this.t(ok, v) } : { ok: false, text: this.t(`dp_why_${r.why}`) }; return r.ok; }
   /** A permission as people read it: the product, the permission's own code, and whether it only reads. */
-  private scope(s: string): string { const [a = "", n = ""] = s.split(":"); return `<span class="dp-scope"><b>${dpEsc(devApi(a)?.name ?? a)}</b> <code data-names="off" dir="ltr">${dpEsc(n)}</code> <span class="of-why">${dpEsc(this.t(devWrites(s) ? "dp_changes" : "dp_reads"))}</span></span>`; }
-  private table(head: string[], rows: string[][]): string {
+  scope(s: string): string { const [a = "", n = ""] = s.split(":"); return `<span class="dp-scope"><b>${dpEsc(devApi(a)?.name ?? a)}</b> <code data-names="off" dir="ltr">${dpEsc(n)}</code> <span class="of-why">${dpEsc(this.t(devWrites(s) ? "dp_changes" : "dp_reads"))}</span></span>`; }
+  table(head: string[], rows: string[][]): string {
     const h = head.map((x) => this.t(x));
     return `<div class="dg-wrap acl-wrap acl-wide"><table class="of-table of-stack"><thead><tr>${h.map((x) => `<th>${dpEsc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td data-label="${dpEsc(h[i] ?? "")}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
-  private box(title: string, body: string, rule = ""): string { return `<section class="of-form"><h2>${dpEsc(this.t(title))}</h2>${rule ? `<p class="note">${dpEsc(this.t(rule))}</p>` : ""}${body}</section>`; }
-  private field(id: string, key: string, label: string, hint: string, mode = ""): string { return `<label class="of-field" for="${id}"><span>${dpEsc(this.t(label))}</span><input id="${id}" data-in="of:dp:f:${key}" autocomplete="off"${mode} value="${dpEsc(this.f[key] ?? "")}" placeholder="${dpEsc(hint)}"></label>`; }
-  private pick(id: string, key: string, label: string, opts: readonly (readonly [string, string])[], fixed = false): string {
+  box(title: string, body: string, rule = ""): string { return `<section class="of-form"><h2>${dpEsc(this.t(title))}</h2>${rule ? `<p class="note">${dpEsc(this.t(rule))}</p>` : ""}${body}</section>`; }
+  field(id: string, key: string, label: string, hint: string, mode = ""): string { return `<label class="of-field" for="${id}"><span>${dpEsc(this.t(label))}</span><input id="${id}" data-in="of:dp:f:${key}" autocomplete="off"${mode} value="${dpEsc(this.f[key] ?? "")}" placeholder="${dpEsc(hint)}"></label>`; }
+  pick(id: string, key: string, label: string, opts: readonly (readonly [string, string])[], fixed = false): string {
     const v = opts.some(([a]) => a === this.f[key]) ? this.f[key] : opts[0]?.[0] ?? ""; this.f[key] = v ?? "";
     return `<label class="of-field" for="${id}"><span>${dpEsc(this.t(label))}</span><select id="${id}" data-in="of:dp:f:${key}"${fixed ? ' data-order="fixed" data-why="steps"' : ""}>${opts.map(([a, b]) => `<option value="${dpEsc(a)}"${a === v ? " selected" : ""}>${dpEsc(b)}</option>`).join("")}</select></label>`;
   }
-  private top(page: string, choose = true): string {
+  top(page: string, choose = true): string {
     const n = this.note ? (this.note.ok ? noticeHtml(this.t, { level: "success", text: this.note.text }) : noticeHtml(this.t, { level: "error", text: this.note.text, how: this.t("dp_fix") })) : "";
     const a = this.app; if (a) this.f["app"] = a.id;
-    const apps = choose && a ? `<div class="acl-form">${this.pick("dpApp", "app", "dp_app", this.X.apps.map((x) => [x.id, x.name] as const))}</div>` : "";
+    const apps = choose && a ? `<div class="acl-form">${this.pick("dpApp", "app", "dp_app", this.mine.map((x) => [x.id, x.name] as const))}</div>` : "";
     return `<h1>${dpEsc(this.t(`of_page_${page}`))}</h1><p class="of-sample">${this.c.icon("ui-info")}<span>${dpEsc(this.t("dp_practice"))}</span></p>${apps}<p class="note">${dpEsc(this.t(`dp_rule_${page}`))}</p>${n}${this.once()}`;
   }
   /** A new key or secret, shown this one time. */
@@ -74,7 +80,7 @@ export class DpView {
 
   // ---- the developer's pages
   private appsPage(): string {
-    const list = this.X.apps.map((a) => { const h = this.X.health(a.id), own = devMay(this.X.role(a, DP_ME) ?? "", "team"); return [`<strong>${dpEsc(a.name)}</strong>`, dpEsc(this.t(a.on ? "ag_state_on" : "ag_state_stopped")), dpEsc(this.t("dp_day", { n: h.calls, bad: h.bad })), `<div class="acl-acts">${a.id === this.app?.id ? "" : this.btn(`open:${a.id}`, "dp_open")}${own ? this.btn(`switch:${a.id}`, a.on ? "ag_stop" : "dp_start") : ""}</div>`]; });
+    const list = this.mine.map((a) => { const h = this.X.health(a.id), own = devMay(this.X.role(a, DP_ME) ?? "", "team"); return [`<strong>${dpEsc(a.name)}</strong>`, dpEsc(this.t(a.on ? "ag_state_on" : "ag_state_stopped")), dpEsc(this.t("dp_day", { n: h.calls, bad: h.bad })), `<div class="acl-acts">${a.id === this.app?.id ? "" : this.btn(`open:${a.id}`, "dp_open")}${own ? this.btn(`switch:${a.id}`, a.on ? "ag_stop" : "dp_start") : ""}</div>`]; });
     const a = this.app, own = a && devMay(this.X.role(a, DP_ME) ?? "", "team");
     const about = a ? this.box("dp_permissions", `<ul class="rows dp-list" data-order="alpha">${a.scopes.map((s) => `<li data-label="${dpEsc(s)}">${this.scope(s)}</li>`).join("")}</ul>${this.scopeForm("more", "dp_ask_more")}`, "dp_permissions_rule")
       + this.box("dp_team", this.table(["gl_col_person", "of_col_role", "of_col_action"], a.team.map((m) => [`<span data-names="off">@${dpEsc(m.person)}</span>`, dpEsc(this.t(`dp_role_${m.role}`)), own && m.role !== "owner" ? this.btn(`leave:${m.person}`, "of_grid_remove_short") : ""]))
@@ -184,8 +190,8 @@ export class DpView {
   /** The business's side: every app that may see it, each permission with its own switch, and when the app last looked. */
   private connectedPage(): string {
     const shop = this.f["shop"] || DP_SHOPS[0]!.id, X = this.X;
-    const cards = X.apps.map((a) => { const g = X.gives(shop, a.id); return `<section class="of-form"><h2>${dpEsc(a.name)}</h2><p>${dpEsc(this.t("dp_last_look", { when: this.when(X.lastLook(shop, a.id)) }))}</p><ul class="rows dp-list" data-order="alpha">${a.scopes.map((s) => `<li data-label="${dpEsc(s)}">${this.scope(s)}<span class="dp-end">${this.btn(`${g.has(s) ? "deny" : "allow"}:${a.id}:${s}`, g.has(s) ? "dp_take_back" : "dp_allow", g.has(s) ? "secondary" : "primary")}</span></li>`).join("")}</ul>${this.connectedRules(a, shop)}</section>`; }).join("");
-    return `${this.top("dev_connected", false)}<div class="acl-form">${this.pick("dpMine", "shop", "of_entity_business", DP_SHOPS.map((s) => [s.id, s.name] as const))}</div>${cards}`;
+    const cards = X.apps.filter((a) => this.hb.hub.inside(a.id, shop)).map((a) => { const g = X.gives(shop, a.id); return `<section class="of-form"><h2>${dpEsc(a.name)}</h2><p>${dpEsc(this.t("dp_last_look", { when: this.when(X.lastLook(shop, a.id)) }))}</p><ul class="rows dp-list" data-order="alpha">${a.scopes.map((s) => `<li data-label="${dpEsc(s)}">${this.scope(s)}<span class="dp-end">${this.btn(`${g.has(s) ? "deny" : "allow"}:${a.id}:${s}`, g.has(s) ? "dp_take_back" : "dp_allow", g.has(s) ? "secondary" : "primary")}</span></li>`).join("")}</ul>${this.connectedRules(a, shop)}</section>`; }).join("");
+    return `${this.top("dev_connected", false)}<div class="acl-form">${this.pick("dpMine", "shop", "of_entity_business", DP_SHOPS.map((s) => [s.id, s.name] as const))}</div>${cards || `<div class="of-empty"><p>${dpEsc(this.t("hb_no_apps"))}</p><div class="acl-acts">${this.btn("hub:list", "of_page_hub_find", "primary")}</div></div>`}`;
   }
   /** What the app would do by itself here, each with its own yes. */
   private connectedRules(a: DevApp, shop: string): string {
@@ -193,9 +199,10 @@ export class DpView {
     return `<h3>${dpEsc(this.t("of_page_dev_rules"))}</h3>${this.table(["crl_f_name", "fw_col_trigger", "dp_rule_does", "sd_col_fields", "of_col_action"], l.map((r) => { const y = r.yes.includes(shop); return [`<strong data-names="off">${dpEsc(r.name)}</strong>`, this.ruleCode(r.when), this.ruleDoes(r), Object.keys(r.fields).map((f) => this.ruleCode(f)).join(" "), this.btn(`${y ? "ruleno" : "ruleyes"}:${a.id}:${r.id}`, y ? "dp_take_back" : "dp_allow", y ? "secondary" : "primary")]; }))}${this.runTable(l.flatMap((r) => r.runs.filter((x) => x.from === shop).map((x) => ({ r, x }))))}`;
   }
   draw(page: string): string {
+    if (page === "hub_find") return this.hb.findPage(); if (page === "hub_mine") return this.hb.minePage();
     const a = this.app; if (page === "dev_apps") return this.appsPage();
     if (!a) return `${this.top(page, false)}<div class="of-empty"><p>${dpEsc(this.t("dp_none"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>`;
-    return page === "dev_keys" ? this.keysPage(a) : page === "dev_requests" ? this.requestsPage(a) : page === "dev_try" ? this.tryPage(a) : page === "dev_places" ? this.placesPage(a) : page === "dev_record" ? this.recordPage(a) : page === "dev_agents" ? this.agentsPage(a) : page === "dev_rules" ? this.rulesPage(a) : page === "dev_file" ? this.filePage(a) : page === "dev_notices" ? this.noticesPage(a) : page === "dev_usage" ? this.usagePage(a) : this.connectedPage();
+    return page === "dev_keys" ? this.keysPage(a) : page === "dev_requests" ? this.requestsPage(a) : page === "dev_try" ? this.tryPage(a) : page === "dev_places" ? this.placesPage(a) : page === "dev_record" ? this.recordPage(a) : page === "dev_agents" ? this.agentsPage(a) : page === "hub_show" ? this.hb.showPage(a) : page === "dev_rules" ? this.rulesPage(a) : page === "dev_file" ? this.filePage(a) : page === "dev_notices" ? this.noticesPage(a) : page === "dev_usage" ? this.usagePage(a) : this.connectedPage();
   }
 
   // ---- what a person does
@@ -203,10 +210,10 @@ export class DpView {
   private sample(): void {
     const X = this.X; X.currency = this.c.currency(); const r = X.create(DP_ME, "Till Reports", ["pos:sales.read", "stock:stock.read", "invoicing:invoices.read", "invoicing:invoices.write"]); if (!r.ok) return;
     const a = r.app, shop = DP_SHOPS[0]!.id; this.open = a.id; this.sampleOn = true; X.setRole(a.id, DP_ME, "kofi.dev", "developer"); X.setRole(a.id, DP_ME, "lin.w", "viewer");
-    for (const s of ["pos:sales.read", "stock:stock.read"]) X.allow(shop, a.id, s, true);
+    X.addHook(a.id, DP_ME, "live", ["https:", "", "tillreports.example.com", "lynkomni"].join("/"), ["SaleRecorded", "StockReceived"]); this.hb.joinSample(a, DP_ME, shop, ["pos:sales.read", "stock:stock.read"]);
     const k = X.newKey(a.id, DP_ME, "live", true); X.newKey(a.id, DP_ME, "test", false);
     if (k.ok) { X.call(k.key, "pos:sales.read", shop); X.call(k.key, "stock:stock.read", shop); X.call(k.key, "invoicing:invoices.read", shop); X.call(k.key, "pos:sales.read", DP_SHOPS[1]!.id); }
-    X.addHook(a.id, DP_ME, "live", ["https:", "", "tillreports.example.com", "lynkomni"].join("/"), ["SaleRecorded", "StockReceived"]); X.happened(shop, "SaleRecorded", "sample-sale-1", "ev1");
+    X.happened(shop, "SaleRecorded", "sample-sale-1", "ev1");
     const p = X.newPlace(a.id, DP_ME, "Corner Shop practice"); X.addHook(a.id, DP_ME, "test", ["https:", "", "practice.tillreports.example.com", "lynkomni"].join("/"), ["InvoiceIssued", "SaleRecorded"]);
     const pk = X.newKey(a.id, DP_ME, "test", false, { place: p.ok ? p.place.id : null }); if (pk.ok) { this.skip++; X.call(pk.key, "invoicing:invoices.write", "", "POST", devWithCurrency({ customer: "sample-4", sale: "sample-6", total_minor: 6000 }, this.c.currency()), "sample-invoice"); X.call(pk.key, "invoicing:invoices.read", "", "GET", null, "", undefined, "/v1/invoices/sample-8"); }
     if (p.ok) { const g = this.door.make(a.id, DP_ME, "Sales helper", ["pos:sales.read", "invoicing:invoices.read", "invoicing:invoices.write"], "ask", p.place.id); if (g.ok) { const x = { a, g: g.agent }; this.door.use(x, "pos_sales_list", {}); this.door.use(x, "invoicing_invoices_make", { fields: this.madeUp("invoicing.invoices") }); } }
@@ -283,7 +290,7 @@ export class DpView {
   private get files(): LiveFiles { return new LiveFiles(this.X); }
   private plan: DfPlan | null = null;
   private wrong: [number, string][] = [];
-  private area(id: string, key: string, label: string, eg: string): string { return `<label class="of-field" for="${id}"><span>${dpEsc(this.t(label))}</span><textarea id="${id}" class="of-note" rows="6" dir="ltr" spellcheck="false" autocomplete="off" data-draft data-in="of:dp:f:${key}" placeholder="${dpEsc(eg)}">${dpEsc(this.f[key] ?? "")}</textarea></label>`; }
+  area(id: string, key: string, label: string, eg: string): string { return `<label class="of-field" for="${id}"><span>${dpEsc(this.t(label))}</span><textarea id="${id}" class="of-note" rows="6" dir="ltr" spellcheck="false" autocomplete="off" data-draft data-in="of:dp:f:${key}" placeholder="${dpEsc(eg)}">${dpEsc(this.f[key] ?? "")}</textarea></label>`; }
   /** A problem of a file in the reader's words where there are some, else that it is not written as the file needs it. */
   private fileWhy(code: string): string { const k: Record<string, string> = { permission: "dp_why_scopes", person: "dp_why_person", name: "dp_why_place_name", events: "dp_why_events", cents: "dp_why_cents", many: "dp_why_many", address: "dp_why_url_bad", twice: "of_issue_duplicate_ref", cloud_soon: "dp_why_cloud_soon", nothing: "of_issue_required_empty" }; return this.t(k[code] ?? (code in DEVELOPERS.errors ? `dp_x_${code}` : "dp_file_wrong")); }
   private stepRow(x: DfStep, stays = false): string[] {
@@ -315,6 +322,7 @@ export class DpView {
     const [k = "", v = "", ...more] = a.slice(6).split(":"), X = this.X, app = this.app, chosen = (p: string): string[] => [...this.ticks].filter((x) => x.startsWith(`${p}|`)).map((x) => x.slice(p.length + 1)), clear = (p: string): void => { for (const x of [...this.ticks]) if (x.startsWith(`${p}|`)) this.ticks.delete(x); };
     if (k === "tick") { const x = a.slice(11); if (this.ticks.has(x)) this.ticks.delete(x); else this.ticks.add(x); return true; }
     this.note = null; X.currency = this.c.currency(); if (k !== "copy") this.shown = null;
+    if (k === "hub") { const go = this.hb.act(v, more.join(":"), DP_ME); if (go) this.jump = go; return go !== null; }
     if (k === "sample") { this.sample(); return true; }
     if (k === "make") { const r = X.create(DP_ME, this.f["name"] ?? "", chosen("make")); if (this.said(r, "dp_made") && r.ok) { this.open = r.app.id; this.f["name"] = ""; clear("make"); } return true; }
     if (k === "copy") { if (this.shown) this.copy(this.shown.value); return true; }
@@ -385,7 +393,7 @@ export class DpView {
     const k = key.slice(6);
     if (k.startsWith("grid:")) { this.g.input(k.slice(5), value); this.follow(); return false; }
     if (k.startsWith("rgrid:")) { this.rg.input(k.slice(6), value); return false; }
-    if (k.startsWith("f:")) { const n = k.slice(2); this.f[n] = value; if (n === "app") { this.open = value; this.answer = null; } if (n === "try_scope" || n === "try_shop") { this.answer = null; this.last = ""; if (n === "try_scope") this.f["try_record"] = ""; } if (n === "try_record") this.follow(); return ["app", "shop", "try_scope", "try_shop", "lang", "make_api", "more_api", "role", "place", "kind", "from", "hookenv", "agent", "aglevel", "rulekey", "rulewhen", "ruledo", "rulehow"].includes(n); }
+    if (k.startsWith("f:")) { const n = k.slice(2); this.f[n] = value; if (n === "app") { this.open = value; this.answer = null; } if (n === "try_scope" || n === "try_shop") { this.answer = null; this.last = ""; if (n === "try_scope") this.f["try_record"] = ""; } if (n === "try_record") this.follow(); return ["app", "shop", "try_scope", "try_shop", "lang", "make_api", "more_api", "role", "place", "kind", "from", "hookenv", "agent", "aglevel", "rulekey", "rulewhen", "ruledo", "rulehow"].includes(n) || this.hb.redraws(n); }
     return false;
   }
 }

@@ -22,7 +22,7 @@ export interface DevApp { id: string; name: string; scopes: string[]; on: boolea
 export interface DevSpot { id: string; doc: DevPlace }
 export interface DevReq { id: string; at: number; app: string; env: DevEnv | null; business: string; scope: string; method: string; status: number; code: DevCode | null; sent: unknown; again: boolean; place: string | null; record: string | null }
 export interface DevAnswer { status: number; body: unknown; again: boolean; id: string }
-export type DevWhy = "name" | "rights" | "scopes" | "many" | "prove" | "gone" | "own_role" | "person" | "days" | "network" | "events" | "off" | "cents" | "plan" | "url_https" | "url_private" | "url_bad" | "place_name" | "place_many" | "place_gone" | "time" | "practice_only" | "no_fields" | "too_big" | "calls" | "cloud_soon" | "file" | "moved" | "rule_name" | "rule_never" | "rule_same" | "rule_fields" | "rule_loop" | "rule_first" | "last_scope";
+export type DevWhy = "name" | "rights" | "scopes" | "many" | "prove" | "gone" | "own_role" | "person" | "days" | "network" | "events" | "off" | "cents" | "plan" | "url_https" | "url_private" | "url_bad" | "place_name" | "place_many" | "place_gone" | "time" | "practice_only" | "no_fields" | "too_big" | "calls" | "cloud_soon" | "file" | "moved" | "rule_name" | "rule_never" | "rule_same" | "rule_fields" | "rule_loop" | "rule_first" | "join_first" | "last_scope";
 export type DevDone<X = object> = ({ ok: true } & X) | { ok: false; why: DevWhy };
 const devNo = (why: DevWhy): { ok: false; why: DevWhy } => ({ ok: false, why });
 const DEV_DAY = 86400;
@@ -34,6 +34,8 @@ export class LiveDev {
   allowed = new Map<string, Map<string, Set<string>>>();
   /** What the practice server of the developer answers. */
   server = 200;
+  /** LynkHub says here whether a permission may be allowed: only for an app this business joined, and only what was looked at. */
+  gate: ((business: string, app: string, scope: string) => boolean) | null = null;
   /** The app automations listen here: the app, where it happened, what, the record, the event, and whether it is real. */
   heard: ((a: DevApp, from: string, type: string, record: string, event: string, live: boolean) => void) | null = null;
   private repeats = new Map<string, { mark: string; answer: DevAnswer; at: number }>(); private second = new Map<string, { at: number; n: number }>(); private made = 0;
@@ -100,7 +102,7 @@ export class LiveDev {
   // ---- a business's permission
   gives(business: string, app: string): Set<string> { return this.allowed.get(business)?.get(app) ?? new Set(); }
   allow(business: string, app: string, scope: string, yes: boolean): DevDone {
-    const a = this.app(app); if (!a) return devNo("gone"); if (yes && !a.scopes.includes(scope)) return devNo("scopes");
+    const a = this.app(app); if (!a) return devNo("gone"); if (yes && this.gate && !this.gate(business, app, scope)) return devNo("join_first"); if (yes && !a.scopes.includes(scope)) return devNo("scopes");
     const b = this.allowed.get(business) ?? new Map<string, Set<string>>(), s = b.get(app) ?? new Set<string>(); if (yes) s.add(scope); else s.delete(scope);
     b.set(app, s); this.allowed.set(business, b);
     if (!yes) for (const h of a.hooks) for (const x of h.sends) { const e = DEV_EVENTS[x.type]!; if (x.from === business && (x.state === "queued" || x.state === "sent") && `${e.api}:${e.scope}` === scope) { x.state = "failed"; x.said = "no_consent"; x.next = null; } }

@@ -913,6 +913,9 @@
     "dev_record",
     "dev_notices",
     "dev_usage",
+    "hub_show",
+    "hub_find",
+    "hub_mine",
     "dev_connected"
    ],
    "path": "/developers"
