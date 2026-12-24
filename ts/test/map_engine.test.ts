@@ -6,7 +6,7 @@ import { createHash, createHmac } from "node:crypto";
 import { mpAreaM2, mpBorder, mpHere, mpMoney, mpSun } from "../src/mapgeo.js";
 import type { MpWorld } from "../src/mapgeo.js";
 import { LiveMap, MpHistory, mpDiffer, mpFold, mpOpen } from "../src/maplive.js";
-import { MpNet, mpNews } from "../src/mapnet.js";
+import { MpGuide, MpNet, mpNews } from "../src/mapnet.js";
 import { mpFlow, mpIn, mpNewRoads, mpOut, mpPass, mpRideTo, mpSay, mpUsual } from "../src/mapwork.js";
 import { MAP_REG } from "../src/map.generated.js";
 import type { LocPlace } from "../src/location.js";
@@ -134,4 +134,10 @@ test("a roundabout is one step with its exit, never two small turns", () => {
   assert.deepEqual(way(12), [["start", "South", null, 200], ["roundabout", "West", 1, 230], ["arrive", "West", null, 0]]);
   assert.deepEqual(way(14)[1], ["roundabout", "East", 3, 290]);
   const no = new MpNet([...net.nodes.values()], [...net.roads.values()].map((r) => (r.id === "West" ? { ...r, no: ["car" as const] } : r))), r = no.route({ from: 11, to: 13, mode: "car", at: T }); assert.ok(r.ok); assert.equal(no.steps(r, "car")[1]!.exit, 1, "a road a car may not take is not counted");
+});
+
+test("a real jump is believed after three positions that agree, a stray one never", () => {
+  const net = new MpNet([0, 1, 2, 3].map((i) => ({ id: i, at: [0, i * 40 * E] as LocPlace })), [0, 1, 2].map((i) => ({ id: `r${i}`, a: i, b: i + 1, m: 40_000, kind: "main" as const, name: "Coast Road" }))), g = new MpGuide(net, { from: 0, to: 3, mode: "car", at: T }), fix = (s: number, km: number) => g.fix({ t: T + s, at: [0, Math.round(km * E)], acc_m: 5, speed_mms: 15_000 });
+  fix(0, 1); assert.deepEqual(fix(2, 70).doubts, ["jump"]); assert.deepEqual(fix(4, 1.06).doubts, []); assert.ok(Math.abs(fix(6, 1.09).left_m - 118_910) <= 5, "one stray position changes nothing");
+  assert.deepEqual([fix(8, 70).doubts, fix(10, 70.03).doubts, fix(12, 70.06).doubts], [["jump"], ["jump"], []]); assert.ok(Math.abs(fix(14, 70.09).left_m - 49_910) <= 10, "120 km less 70.09");
 });

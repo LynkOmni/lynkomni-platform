@@ -3,6 +3,7 @@
  *  are not allowed, height, weight and length, opening hours of borders and ferries, and fresh road reports. Whole numbers only:
  *  metres, milliseconds inside a sum, whole seconds outside. */
 import { MAP_REG } from "./map.generated.js";
+import { LOCATION } from "./location.generated.js";
 import { locDistanceMm, locOffLineMm } from "./location.js";
 import type { LocPlace } from "./location.js";
 import { mpAlong, mpBearing, mpTurn } from "./mapgeo.js";
@@ -268,7 +269,7 @@ export class MpGuide {
   steps: MpStep[] = [];
   private ends: number[] = [];                                                       // metres from the start to each leg's end
   private lines: LocPlace[][] = [];
-  private done_m = 0; private off = 0; private last: MpFix | null = null; private speed = 0; private said = new Set<string>();
+  private done_m = 0; private off = 0; private last: MpFix | null = null; private away: MpFix[] = []; private speed = 0; private said = new Set<string>();
   route!: MpRoute;
   rerouted = 0;
   constructor(readonly net: MpNet, public ask: MpAsk, route?: MpRoute) { const r = route ?? net.route(ask); if (!r.ok) throw new Error(r.why); this.take(r); }
@@ -307,7 +308,10 @@ export class MpGuide {
   }
   /** A new position. One that may not be real never moves the traveller. */
   fix(x: MpFix, news: readonly MpReport[] = this.ask.news ?? []): MpNow {
-    const N = MAP_REG.navigate, doubts = mpDoubts(x, this.last);
+    const N = MAP_REG.navigate;
+    let doubts = mpDoubts(x, this.last);
+    // The location core's rule: when three jumps in a row agree with each other, the new place is real (a ferry, a phone that slept).
+    if (doubts.length === 1 && doubts[0] === "jump" && x.acc_m <= N.poor_accuracy_m) { const b = this.away.at(-1); this.away = b && !mpDoubts(x, b).length ? [...this.away, x] : [x]; if (this.away.length >= LOCATION.fix.new_place_after) { doubts = []; this.last = null; this.away = []; } } else this.away = [];
     this.ask = { ...this.ask, news };
     if (doubts.length || x.acc_m > N.poor_accuracy_m) return this.quiet(x.t, doubts);
     const hit = this.match(x.at);
