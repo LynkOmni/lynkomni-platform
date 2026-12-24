@@ -234,6 +234,22 @@
     "@type": "Answer",
     "text": "Iripoti kwenye ukurasa wa usalama. Mtu akiwa ameingia kwenye akaunti yako, ifunge."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Ninaripotije tangazo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Chagua Ripoti tangazo hili chini ya tangazo na useme sababu."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kwa nini tangazo langu lilisimamishwa?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mtu aligundua kwamba lilivunja kanuni. Tunakuambia ni ipi na kwa nini."
+   }
   }
  ]
 }

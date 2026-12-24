@@ -9,6 +9,7 @@ import { LiveInbox } from "./inboxlive.js";
 import { LiveService, sampleCalendar } from "./servicelive.js";
 import type { SvCase, SvCause, SvPriority, SvSeverity, SvTargetState } from "./servicelive.js";
 import { SERVICE } from "./service.generated.js";
+import { GOLIVE } from "./golive.generated.js";
 import { noticeHtml } from "./errorbox.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
@@ -16,6 +17,8 @@ export interface SdCtx { t: Tf; icon: (id: string) => string; today: string }
 /** LynkCRM's service pages and LynkChat's inbox as LynkCRM's door. */
 /** The sample's customer organisations: key and name (sample names, never translated). */
 const SD_ORGS: [string, string][] = [["contoso", "Contoso"], ["fabrikam", "Fabrikam"]];
+/** The word for a kind of case: the desk's own, one an industry pack brought, or a case moved in from an earlier system. */
+const sdCatWord = (c: string): string => (c === "billing" || c === "technical" ? `sd_cat_${c}` : c === "moved_in" ? "of_page_ent_movein" : Object.values(GOLIVE.industry).some((p) => (p.cases as readonly string[]).includes(c)) ? `gvc_${c}` : "of_col_case");
 export const SD_PAGES = ["crm_cases", "crm_inbox", "crm_service", "crm_knowledge", "crm_portal", "crm_quality", "crm_visits"] as const;
 const sdEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** Who you can work as (the sample is labelled Sample). */
@@ -99,7 +102,7 @@ export class SdView {
   private casesPage(): string {
     const X = this.X;
     const row = (c: SvCase): string[] => [
-      `<strong>${sdEsc(c.ref)}</strong><br><span class="note">${sdEsc(this.t(`sd_cat_${c.category}`))} · ${sdEsc(this.t(`sd_ch_${c.channel}`))}</span>`,
+      `<strong>${sdEsc(c.ref)}</strong><br><span class="note">${sdEsc(this.t(sdCatWord(c.category)))} · ${sdEsc(this.t(`sd_ch_${c.channel}`))}</span>`,
       `${sdEsc(this.t(`sd_prio_${c.priority}`))}<br><span class="note">${sdEsc(this.t(`sd_sev_${c.severity}`))}</span>`,
       this.level(X.sla(c.id, "first", this.now)), this.level(X.sla(c.id, "resolve", this.now)),
       `${sdEsc(this.t(`sd_state_${c.state}`))}<br><span class="note">${c.agent ? sdEsc(this.who2(c.agent)) : sdEsc(this.t(`sd_queue_${c.queueWhy ?? "none"}`))}${c.level ? ` · ${sdEsc(this.t(`sd_level_${SERVICE.escalation.levels[c.level]}`))}` : ""}</span>`,

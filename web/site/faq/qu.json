@@ -234,6 +234,22 @@
     "@type": "Answer",
     "text": "Waqaychay p'anqapi willakuy. Pipas cuentaykiman yaykurqan chayqa, llaviy."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Imaynatataq huk willakuymanta willasaq?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Willakuypa uranpi Kay willakuymanta willay nisqata akllay, imarayku kasqantapas niy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Imaraykutaq willakuyniy sayachisqa karqan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Huk runa kamachiyta p’akisqanta tarirqan. Mayqin kasqanta, imarayku kasqantapas niykiku."
+   }
   }
  ]
 }

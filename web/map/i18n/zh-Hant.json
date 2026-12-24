@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "8ada4a08a0d5112ed8d5ce9e6ba876c3753c8a4509c17833fa46d69637e10071",
+ "source_sha256": "9d5b8435648d15446dbc6f91ccb088fe3ea4852463053a020a5e3447fa45856b",
  "texts": {
   "mp_a_booking": "預約",
   "mp_a_collection": "取貨",
@@ -370,6 +370,9 @@
   "mp_sea": "開放水域",
   "mp_search": "城市、街道或座標",
   "mp_second": "第二個人確認（示範）",
+  "mp_see_all": "整條路線",
+  "mp_see_me": "回到我的位置",
+  "mp_see_turns": "所有轉彎",
   "mp_side": "行車方向",
   "mp_signs": "道路標誌",
   "mp_speed": "速度",

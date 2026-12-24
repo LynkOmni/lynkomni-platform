@@ -234,6 +234,22 @@
     "@type": "Answer",
     "text": "Signalez-le sur la page de sécurité. Si quelqu’un est entré dans votre compte, verrouillez-le."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Comment signaler une publicité ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Choisissez « Signaler cette publicité » sous la publicité et dites pourquoi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Pourquoi ma publicité a-t-elle été arrêtée ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Une personne a constaté qu’elle ne respectait pas une règle. Nous vous disons laquelle et pourquoi."
+   }
   }
  ]
 }

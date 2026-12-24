@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "8ada4a08a0d5112ed8d5ce9e6ba876c3753c8a4509c17833fa46d69637e10071",
+ "source_sha256": "9d5b8435648d15446dbc6f91ccb088fe3ea4852463053a020a5e3447fa45856b",
  "texts": {
   "mp_a_booking": "Бронювання",
   "mp_a_collection": "Отримання товару",
@@ -370,6 +370,9 @@
   "mp_sea": "Відкрита вода",
   "mp_search": "Місто, вулиця або координати",
   "mp_second": "Друга людина підтверджує (зразок)",
+  "mp_see_all": "Увесь маршрут",
+  "mp_see_me": "Назад до мене",
+  "mp_see_turns": "Усі повороти",
   "mp_side": "Рух",
   "mp_signs": "Дорожні знаки",
   "mp_speed": "Швидкість",

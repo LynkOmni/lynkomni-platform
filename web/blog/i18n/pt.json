@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "876da427710ca68a4c1366124e7159c342851ce443448c5e40a7bcb765fc6a9c",
+ "source_sha256": "e43da23e77ab65818d85adf05733c812548d5d9b05f83e3c4ff9e48af023764a",
  "texts": {
   "lb_add": "Adicionar uma parte",
   "lb_all": "Todos os temas",
@@ -212,7 +212,7 @@
   "lb_s1_l3": "Convide a sua equipa, e cada pessoa entra com o seu próprio PIN.",
   "lb_s1_p1": "Cada loja pode agora vender ao balcão e online a partir de um só lugar. Uma venda na caixa e uma encomenda da sua Storefront usam os mesmos produtos, os mesmos preços e o mesmo stock, por isso nada é escrito duas vezes.",
   "lb_s1_p2": "Quando a internet falha, a caixa continua a vender. As vendas esperam em segurança no dispositivo e são enviadas assim que a ligação volta. Nada se perde e ninguém espera ao balcão.",
-  "lb_s1_p3": "Os planos começam grátis. O plano que a maioria das lojas escolhe aparece aqui, lido em direto da nossa tabela de preços, por isso esta publicação nunca mostra um preço antigo.",
+  "lb_s1_p3": "Os planos começam grátis. O preço de um plano aparece aqui, lido em direto da nossa tabela de preços, por isso esta publicação nunca mostra um preço antigo.",
   "lb_s1_title": "LynkPOS vende ao balcão e online num só lugar",
   "lb_s2_desc": "Cada venda, fatura e pagamento chega sozinho ao LynkAcc, na conta certa, para que as suas contas estejam prontas quando estiver.",
   "lb_s2_h1": "Porque é importante",

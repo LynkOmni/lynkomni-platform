@@ -39,7 +39,8 @@
   "health-my": "A person's own health records in their own account.",
   "health-laboratory": "The laboratory's staff tablet; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
   "health-pharmacy": "The pharmacy's staff tablet; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
-  "health-clinic": "The clinic's staff tablet; it joins the panel together with its product, once the ledger item medix_name_clearance is done."
+  "health-clinic": "The clinic's staff tablet; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
+  "control-center": "LynkOmni's own Control Center in a staff member's browser (staff.lynkomni.com/control-center); never assigned to a business."
  },
  "no_panel_services": [
   "lynkacc",
@@ -1038,9 +1039,9 @@
     "LynkTab",
     "LynkKiosk"
    ],
-   "built_in": null,
+   "built_in": "guard-gate-post",
    "build_section": "7B",
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",

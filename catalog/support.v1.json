@@ -353,5 +353,15 @@
    "rule": "One rating question per case, only to a person who said yes to it, never after a fast-lane case, and never again within 30 days. The survey question after a case closes goes only to someone who was not asked for a rating, under the same rest. Totals under 5 are hidden."
   },
   "rule": "Each runs once for the same event, says why it ran, and can be switched off by LynkOmni staff. Switching one off never removes a promise: the case keeps its time."
+ },
+ "desk_team": {
+  "agreed": "2026-12-24 (build section 12, lane M2; master blueprint 74, build table 74.9 and 119.10)",
+  "rule": "Passing on: the helper who has a conversation keeps it until someone accepts; a reason and a note always go with it; after accept_minutes it comes back and can be passed again. Fast-lane requests stay with the restricted desks. A lead sees only their own desk. A lead who joins a conversation shows as a line and stays until it ends, so nobody joins or leaves silently. A learner's answers go out only while their lead is in the conversation. When a shift ends, every open conversation goes to a colleague with a note, or back in line at its old place. A quieter desk helps only when a reply is at risk and nobody at its own desk is free, never with the restricted desks. The forecast is an estimate and is always called one. All figures here are working values.",
+  "pass_reasons": ["outside_desk", "needs_skill", "needs_rights", "higher_help", "other_team", "not_solved"],
+  "accept_minutes": 10,
+  "no_owner_minutes": {"fast": 2, "other": 15},
+  "hard": {"levels": ["higher", "dedicated"], "days": 7, "rule": "Hard: the fast lane, a higher or dedicated level, or a request that came back. Among equally busy helpers it goes to the one who had the fewest hard ones in the last 7 days."},
+  "overflow": {"general": ["account", "technical"], "account": ["general"], "billing": ["payments", "account"], "payments": ["billing"], "technical": ["general"], "storefront": ["general"], "ads_report": ["advertisers"], "advertisers": ["ads_report"], "motion": ["trace", "technical"], "trace": ["motion", "technical"], "guard": ["sentry"], "sentry": ["guard"]},
+  "forecast": {"weeks": 4, "min_weeks": 2, "minutes_each": 15, "full_bp": 8000}
  }
 }

@@ -1,0 +1,23 @@
+{
+ "version": 1,
+ "agreed": "2026-11-28 (SEO UPDATE, blueprint 97) and 2026-11-18 (CONNECT UPDATE, blueprint 71.7)",
+ "rule": "How LynkReach measures search. Search engines' own free reports and the website's own daily totals, never a tracker, a script, a cookie or an address of a visitor. Anything seen by fewer than 5 is hidden, and so is the part that would give it away. A figure is always from a report that was read, with its day; nothing is estimated. It only informs: a person decides every change to a page.",
+ "min_group": 5,
+ "sources": {
+  "google": { "name": "Google Search Console", "late_days": 3, "states": true },
+  "bing": { "name": "Bing Webmaster Tools", "late_days": 3, "states": true }
+ },
+ "came_from": ["search", "ai_answer", "social", "other_site", "direct"],
+ "keep_months": 16,
+ "watch": {
+  "period_days": 28,
+  "fall_bp": 3000,
+  "fall_min_clicks": 50,
+  "few_clicks_min_shown": 1000,
+  "few_clicks_bp": 100,
+  "few_clicks_position_tenths": 100,
+  "not_seen_after_days": 60,
+  "same_search_min_shown": 100
+ },
+ "page_states": ["listed", "waiting", "left_out", "blocked", "error", "unknown"]
+}

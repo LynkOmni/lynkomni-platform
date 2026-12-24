@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "876da427710ca68a4c1366124e7159c342851ce443448c5e40a7bcb765fc6a9c",
+ "source_sha256": "e43da23e77ab65818d85adf05733c812548d5d9b05f83e3c4ff9e48af023764a",
  "texts": {
   "lb_add": "Dodaj dio",
   "lb_all": "Sve teme",
@@ -212,7 +212,7 @@
   "lb_s1_l3": "Pozovite svoj tim, a svaka se osoba prijavljuje vlastitim PIN.",
   "lb_s1_p1": "Svaka prodavnica sada može prodavati za pultom i na internetu s jednog mjesta. Prodaja na kasi i narudžba iz vašeg Storefront koriste iste proizvode, iste cijene i iste zalihe, pa se ništa ne upisuje dvaput.",
   "lb_s1_p2": "Kad internet nestane, kasa nastavlja raditi. Prodaje sigurno čekaju na uređaju i šalju se čim se veza vrati. Ništa se ne gubi i niko ne čeka za pultom.",
-  "lb_s1_p3": "Paketi počinju besplatno. Paket koji odabire većina prodavnica prikazan je ovdje, očitan uživo iz našeg cjenika, pa ova objava nikad ne prikazuje staru cijenu.",
+  "lb_s1_p3": "Paketi počinju besplatno. Cijena jednog paketa prikazana je ovdje, očitana uživo iz našeg cjenika, pa ova objava nikad ne prikazuje staru cijenu.",
   "lb_s1_title": "LynkPOS prodaje za pultom i na internetu na jednom mjestu",
   "lb_s2_desc": "Svaka prodaja, račun i plaćanje sami stižu u LynkAcc, na pravi konto, pa su vam knjige spremne kad ste i vi.",
   "lb_s2_h1": "Zašto je to važno",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "876da427710ca68a4c1366124e7159c342851ce443448c5e40a7bcb765fc6a9c",
+ "source_sha256": "e43da23e77ab65818d85adf05733c812548d5d9b05f83e3c4ff9e48af023764a",
  "texts": {
   "lb_add": "Thêm một phần",
   "lb_all": "Mọi chủ đề",
@@ -212,7 +212,7 @@
   "lb_s1_l3": "Mời nhóm của bạn, mỗi người đăng nhập bằng mã PIN riêng.",
   "lb_s1_p1": "Giờ đây mọi cửa hàng đều có thể bán tại quầy và trực tuyến từ một nơi. Một lần bán ở máy tính tiền và một đơn từ Storefront của bạn dùng chung sản phẩm, giá và tồn kho, nên không gì phải nhập hai lần.",
   "lb_s1_p2": "Khi mất mạng, máy tính tiền vẫn tiếp tục bán. Các giao dịch chờ an toàn trên thiết bị và được gửi ngay khi có kết nối. Không mất gì và không ai phải chờ ở quầy.",
-  "lb_s1_p3": "Các gói bắt đầu miễn phí. Gói mà hầu hết cửa hàng chọn hiện ở đây, đọc trực tiếp từ bảng giá của chúng tôi, nên bài này không bao giờ hiện giá cũ.",
+  "lb_s1_p3": "Các gói bắt đầu miễn phí. Giá của một gói hiện ở đây, đọc trực tiếp từ bảng giá của chúng tôi, nên bài này không bao giờ hiện giá cũ.",
   "lb_s1_title": "LynkPOS bán tại quầy và trực tuyến ở cùng một nơi",
   "lb_s2_desc": "Mỗi giao dịch bán, hóa đơn và khoản thanh toán tự vào LynkAcc, đúng tài khoản, để sổ sách sẵn sàng khi bạn sẵn sàng.",
   "lb_s2_h1": "Vì sao điều này quan trọng",

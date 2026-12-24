@@ -27,8 +27,8 @@ export function checkResult(kindId: string, native: string): CheckResult {
 /** May the next step start by itself on this result? Never on please_check or while waiting. */
 export const checkActsAlone = (res: CheckResult): boolean => Boolean((CHECKS_REG.acts_alone as Record<string, boolean>)[res]);
 
-/** Does this check count against LynkCheck's own plan? Never when it is inside another service's own plan. */
-export const checkBilled = (kindId: string): boolean => checkKind(kindId).billed !== "inside_own_plan";
+/** Does this check count against LynkCheck's own plan? Never when it is inside another service's own plan or always free. */
+export const checkBilled = (kindId: string): boolean => !["inside_own_plan", "always_free"].includes(checkKind(kindId).billed);
 
 /** What a service gets back when it asks. */
 export function checkOutcome(kindId: string, native: string): CheckOutcome {

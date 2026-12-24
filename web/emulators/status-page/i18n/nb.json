@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
+ "source_sha256": "6253de3e28c11365525ed81e02cff65d0e15f437d8fc8a8b658175005f21baba",
  "texts": {
   "stu_affects": "Berører",
   "stu_all_normal": "Alle tjenester fungerer normalt.",
@@ -95,6 +95,18 @@
   "stu_x_done": "Vi fornyet sertifikatet og sjekket hver region.",
   "stu_x_effect": "Nye pålogginger mislyktes. Enheter som allerede var logget inn, fortsatte å virke.",
   "title": "Statusside for tjenestene",
-  "stu_mine": "Dette følger du"
+  "stu_mine": "Dette følger du",
+  "stu_sc_title": "Hvor godt vi holder løftene våre",
+  "stu_sc_note": "Telles av systemet, aldri skrevet inn. Bare løfter som har forfalt teller, og en måned vi bommet på blir stående her.",
+  "stu_sc_m_support": "Et menneske svarer på en støtteforespørsel i tide",
+  "stu_sc_m_safety": "Et menneske ser på en sikkerhetsrapport i tide",
+  "stu_sc_m_wrong": "Et feil svar sjekkes i tide",
+  "stu_sc_m_review": "Hva som skjedde publiseres i tide",
+  "stu_sc_working": "Tjenestene våre var i drift",
+  "stu_sc_kept": "{kept} av {n} holdt ({percent}%)",
+  "stu_sc_few": "Færre enn 5, så ingen tall vises",
+  "stu_sc_none": "Ingenting forfalt",
+  "stu_sc_more": "Vis tidligere måneder",
+  "stu_sc_less": "Vis bare denne måneden"
  }
 }

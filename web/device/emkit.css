@@ -48,3 +48,8 @@
 /* The hardware line (DRIVER UPDATE D12): what a piece of hardware is doing and what is used instead, in words, never colour alone. */
 .hwd-line { display: grid; gap: 2px; margin: 0; padding: 6px 12px; border-block-end: 1px solid var(--status-warning-border); background: var(--status-warning-bg); color: var(--status-warning-text); font-size: 13px; overflow-wrap: anywhere; }
 .hwd-line p { margin: 0; }
+/* Fix this (DRIVER UPDATE D30): numbered steps, each ticked by the person who did it. */
+.emk-steps { margin: 0; padding-inline-start: 22px; display: grid; gap: 8px; }
+.emk-steps .emk-choice { inline-size: 100%; text-align: start; grid-template-columns: 1fr auto; align-items: center; }
+.emk-steps .emk-choice[aria-pressed="true"]::after { content: "\2713" / ""; font-weight: 700; color: var(--brand-ink); }
+.emk-steps > li::marker { font-weight: 700; }

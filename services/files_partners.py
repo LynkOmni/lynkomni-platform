@@ -47,6 +47,7 @@ class SandboxQualifiedSign(QualifiedSign):
 
 class FileScan:
     def scan(self, document_id, data):
+        """{"state": "clean" | "not_clean" | "not_scanned"}: only "clean" may ever be shown as safe."""
         raise NotImplementedError
 
 

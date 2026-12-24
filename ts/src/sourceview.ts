@@ -54,7 +54,7 @@ export class SourceView {
   private table(head: string[], rows: string[][], num: number[] = []): string { return this.tableWords(head.map((h) => this.t(h)), rows, num); }
   /** A table whose headings are already words (a criterion's own name, say). */
   private tableWords(head: string[], rows: string[][], num: number[] = []): string {
-    return `<div class="dg-wrap"><table class="of-table of-stack"><thead><tr>${head.map((h, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${scEsc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${scEsc(head[i] ?? "")}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    return `<div class="dg-wrap${head.length > 4 ? " acl-wide" : ""}"><table class="of-table of-stack"><thead><tr>${head.map((h, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${scEsc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${scEsc(head[i] ?? "")}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
   private acts(list: string[]): string { return list.length ? `<span class="acl-acts">${list.join("")}</span>` : ""; }
   private why(word: string): string { return `<span class="of-why">${scEsc(this.t(word))}</span>`; }
@@ -132,7 +132,7 @@ export class SourceView {
     const E = this.S;
     const list = E.events.slice().reverse().map((e) => [`<strong>${scEsc(e.id)}</strong><br><span class="note">${scEsc(e.title)}</span>`, scEsc(this.t(`sc_k_${e.kind}`)), scEsc(e.closes), scEsc(this.t(`sc_e_${e.state}`)), scEsc(String(E.received(e.id).length)), this.acts([this.btn(`evopen:${e.id}`, this.open === `evopen:${e.id}` ? "sc_hide" : "acl_open_item", "link")])]);
     const id = this.open.startsWith("evopen:") ? this.open.slice(7) : "", ev = E.event(id);
-    const form = `<section class="of-form"><h2>${scEsc(this.t("sc_new_event"))}</h2><div class="acl-form">${this.field("scTitle", "title", "sc_f_title", "sc_hint_title")}${this.select("scKind", "kind", "wh_f_kind", SOURCING.events.kinds.map((k) => [k, this.t(`sc_k_${k}`)] as [string, string]))}${this.field("scCloses", "closes", "sc_f_closes", "of_hint_date")}${this.field("scPw", "pw", "sc_f_price_weight", "sc_hint_price_weight", "decimal")}</div>
+    const form = `<section class="of-form"><h2>${scEsc(this.t("sc_new_event"))}</h2><div class="acl-form">${this.field("scTitle", "title", "sc_f_title", "sc_hint_title")}${this.select("scKind", "kind", "wh_f_kind", SOURCING.events.kinds.filter((k) => k !== "auction").map((k) => [k, this.t(`sc_k_${k}`)] as [string, string]))}${this.field("scCloses", "closes", "sc_f_closes", "of_hint_date")}${this.field("scPw", "pw", "sc_f_price_weight", "sc_hint_price_weight", "decimal")}</div>
       <h3>${scEsc(this.t("sc_what_wanted"))}</h3>${this.grid("cl", this.clCols()).html(this.c.t, scEsc, "of:sc:grid")}<h3>${scEsc(this.t("sc_criteria"))}</h3><p class="note">${scEsc(this.t("sc_weights_rule"))}</p>${this.grid("cr", this.crCols()).html(this.c.t, scEsc, "of:sc:grid")}
       <div class="acl-acts">${this.btn("newevent", "acl_save", "primary")}</div></section>`;
     return `${this.top("st_sourcing", "sc_events_rule")}${list.length ? this.table(["sc_col_event", "wh_f_kind", "sc_f_closes", "sc_col_state", "sc_col_bids", "of_col_action"], list, [4]) : `<p class="note">${scEsc(this.t("so_none"))}</p>`}${ev ? this.eventDetail(ev) : ""}${form}`;

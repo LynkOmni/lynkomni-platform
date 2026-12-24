@@ -1,0 +1,167 @@
+{
+ "version": 1,
+ "agreed": "2026-11-18 (CONNECT UPDATE, blueprint 71.7: one email template system, sender proof, sending streams and the safety phrase)",
+ "rule": "Every email LynkOmni sends is made by core/emails.py from this register: one template, light and dark, in the reader's language and direction, with a plain-text copy, no tracking and no web loads. Its words live in web/email (em_ and the message kind); a kind without words is never sent as an email. A button opens the page that open_at names; a person without an account gets their own private link instead (compose link). The person's secret word (identity/ways_in.py) is in every email LynkOmni sends them, never in the subject or the line shown on a locked screen. Each stream sends from its own address, so trouble with news never stops a security alert. No domain sends before SPF, DKIM and DMARC are found on it. An optional email can always be stopped in one tap, and is not sent until the company's postal address is known.",
+ "template": {
+  "width_px": 560,
+  "max_lines": 5,
+  "max_subject": 78,
+  "max_preheader": 110,
+  "max_html_kb": 100,
+  "buttons": 1,
+  "logo_height_px": 28,
+  "mark_height_px": 18
+ },
+ "streams": [
+  {
+   "id": "security",
+   "senders": [
+    "no-reply@mail.lynkomni.com"
+   ],
+   "optional": false,
+   "may_pause": false
+  },
+  {
+   "id": "documents",
+   "senders": [
+    "receipts@mail.lynkomni.com",
+    "invoices@mail.lynkomni.com",
+    "bookings@mail.lynkomni.com"
+   ],
+   "optional": false,
+   "may_pause": false
+  },
+  {
+   "id": "account",
+   "senders": [
+    "notifications@mail.lynkomni.com",
+    "billing@mail.lynkomni.com",
+    "developers@mail.lynkomni.com",
+    "status@mail.lynkomni.com"
+   ],
+   "optional": false,
+   "may_pause": false
+  },
+  {
+   "id": "news",
+   "senders": [
+    "updates@news.lynkomni.com"
+   ],
+   "optional": true,
+   "may_pause": true
+  }
+ ],
+ "proof": {
+  "records": [
+   "spf",
+   "dkim",
+   "dmarc"
+  ],
+  "dkim_min_bits": 2048,
+  "dmarc_policies": [
+   "quarantine",
+   "reject"
+  ],
+  "domains": [
+   "mail.lynkomni.com",
+   "news.lynkomni.com"
+  ]
+ },
+ "watch": {
+  "min_sent": 1000,
+  "complaint_max_bp": 10,
+  "bounce_max_bp": 200,
+  "rule": "Counted by stream from the sending partner's reports, as totals only. Above either limit the news stream pauses until a person at LynkOmni starts it again; any other stream only tells the staff, because a security alert or a receipt must still go out."
+ },
+ "postal_address": null,
+ "postal_address_note": "The law in many countries asks for the sender's postal address on optional emails. It is filled in once the company has its address; until then the news stream does not send.",
+ "signs": {
+  "this_was_not_me": [
+   "if_not_you",
+   "if_you"
+  ],
+  "not_me": [
+   "if_not_you",
+   "if_you"
+  ]
+ },
+ "buttons": {
+  "this_was_not_me": [
+   "ntf_act_this_was_not_me",
+   "/security"
+  ],
+  "not_me": [
+   "ntf_act_this_was_not_me",
+   "/attendance"
+  ],
+  "cancel_change": [
+   "ntf_act_cancel_change",
+   "/security"
+  ],
+  "cancel_recovery": [
+   "ntf_act_cancel_recovery",
+   "/recover"
+  ],
+  "cancel_close": [
+   "ntf_act_cancel_close",
+   "/privacy"
+  ]
+ },
+ "open_at": {
+  "data_export_ready": "/privacy",
+  "account_created": "/",
+  "consent_ending": "/privacy",
+  "renewal_reminder": "/billing",
+  "staff_role_changed": "/work",
+  "confirm_your_number": "/profile",
+  "number_removed_reassigned": "/profile",
+  "device_hard_locked": "/businesses",
+  "device_copy_suspended": "/businesses",
+  "device_integrity": "/businesses",
+  "device_wiped": "/businesses",
+  "trip_plan_overdue": "/trips",
+  "receipt": "/orders",
+  "document": "/documents",
+  "owner_summary": "https://app.lynkomni.com/business/daily-close",
+  "invoice_overdue": "https://app.lynkomni.com/invoicing",
+  "attend_pin_sent": "/attendance",
+  "attend_was_this_you": "/attendance",
+  "attend_flag_for_manager": "https://app.lynkomni.com/attendance/check-ins",
+  "attend_pin_blocked": "https://app.lynkomni.com/attendance/people",
+  "attend_request_raised": "https://app.lynkomni.com/attendance/people",
+  "survey_invite": "/answers",
+  "survey_you_said": "/answers",
+  "vote_invitation": "/votes",
+  "vote_reminder": "/votes",
+  "ballot_receipt": "/votes",
+  "vote_results": "/votes",
+  "vote_credential_reissued": "/votes",
+  "vote_rules_changed": "/votes",
+  "vote_anomaly_flagged": "https://app.lynkomni.com/voting",
+  "please_sign": "/documents",
+  "signature_completed": "https://app.lynkomni.com/files",
+  "signature_declined": "https://app.lynkomni.com/files",
+  "approval_waiting": "https://app.lynkomni.com/files",
+  "document_requested": "/documents",
+  "exchange_completed": "https://app.lynkomni.com/exchange",
+  "exchange_failed": "https://app.lynkomni.com/exchange",
+  "exchange_refunded": "https://app.lynkomni.com/exchange",
+  "assist_morning_brief": "https://app.lynkomni.com/assistant",
+  "assist_saved_answer": "https://app.lynkomni.com/assistant",
+  "urgent_broadcast": "/messages",
+  "email_in_arrived": "https://app.lynkomni.com/files",
+  "message_wording_test": "https://app.lynkomni.com/business/settings/message-wording",
+  "fair_use_warning": "https://app.lynkomni.com/business/message-results",
+  "leave_request_answered": "/work",
+  "review_cycle_opened": "/work",
+  "staff_document_expiring": "/work",
+  "hr_case_step": "/work",
+  "board_pack_ready": "https://app.lynkomni.com/analytics",
+  "blog_new_post": "https://lynkomni.com/blog",
+  "blog_weekly_digest": "https://lynkomni.com/blog",
+  "blog_review_due": "https://staff.lynkomni.com/blog",
+  "blog_check_flagged": "https://staff.lynkomni.com/blog",
+  "idea_status_changed": "https://lynkomni.com/feedback",
+  "idea_shipped_thanks": "https://lynkomni.com/feedback"
+ }
+}

@@ -5,7 +5,7 @@
  * A piece of hardware never stops the work: when it is down, its stand-in takes over, or the work goes on by hand.
  */
 import { DRIVERS } from "./drivers.generated.js";
-import { checkIntake, ladderWalk, paperForm, roleKind, conditionsFor, roleStatus, type IntakeReport, type RoleStatus } from "./drivers.js";
+import { checkIntake, fixSteps, ladderWalk, paperForm, roleKind, conditionsFor, roleStatus, type IntakeReport, type RoleStatus } from "./drivers.js";
 import { noticeHtml } from "./errorbox.js";
 import { hardwareNoneHtml } from "./devicenote.js";
 
@@ -24,9 +24,13 @@ const SAMPLE_BYTES: Record<string, number[]> = {
   mp4: [0, 0, 0, 0x18, 0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6f, 0x6d], program: [0x4d, 0x5a, 0x90, 0x00, 0x03],
 };
 
+/** Fix this for one piece (D25, D30, D76): the steps ticked, whether it was checked again and still fails, and the report to LynkSupport. */
+export interface HwFix { role: string; condition: string; tried: string[]; still: boolean; report: "" | "shown" | "queued" | "sent" }
+
 /** The hardware of one device and the condition of each piece (all connected to begin with). */
 export class HwSim {
   intake: HwIntake | null = null;
+  fix: HwFix | null = null;
   cond: Record<string, string> = {};
   constructor(public roles: string[]) { for (const r of roles) this.cond[r] = "connected"; }
   set(role: string, condition: string): boolean {
@@ -63,7 +67,31 @@ export class HwSim {
     const i = this.intake; if (!i?.report) return;
     i.state = i.report.errors.length ? "failed" : !online ? "queued" : i.report.needs_second ? "sent" : "accepted";
   }
-  close(): void { this.intake = null; }
+  close(): void { this.intake = null; this.fix = null; }
+  /** Fix this: opens the steps for a piece that has a warning. */
+  openFix(role: string): boolean {
+    const c = this.cond[role] ?? "connected";
+    if (!this.roles.includes(role) || !fixSteps(DRIVERS, role, c).length) return false;
+    this.intake = null; this.fix = { role, condition: c, tried: [], still: false, report: "" }; return true;
+  }
+  /** A step ticked or unticked by the person who did it. */
+  tick(step: string): void {
+    const f = this.fix; if (!f || f.report === "queued" || f.report === "sent") return;
+    f.tried = fixSteps(DRIVERS, f.role, f.condition).filter((s) => (s === step) !== f.tried.includes(s));
+  }
+  /** Check again: reads the piece itself. Working again closes the sheet; nothing is ever called fixed on a tick alone. */
+  recheck(): boolean {
+    const f = this.fix; if (!f) return false;
+    const c = this.cond[f.role] ?? "connected";
+    if (!fixSteps(DRIVERS, f.role, c).length) { this.fix = null; return true; }
+    if (c !== f.condition) this.fix = { role: f.role, condition: c, tried: [], still: true, report: "" }; else f.still = true;
+    return false;
+  }
+  /** Report a problem: first the facts are shown in full, then the person sends them; offline they wait on the device. */
+  report(online: boolean): void {
+    const f = this.fix; if (!f) return;
+    if (f.report === "") f.report = "shown"; else if (f.report === "shown") f.report = online ? "sent" : "queued";
+  }
 }
 
 /** The sheet for sending a file, photo or paper form instead (D19 to D21): what to send, labelled samples, the check report with its fix,
@@ -84,6 +112,21 @@ export function intakeSheetHtml(t: T, sim: HwSim): string {
     <button type="button" class="emk-btn" data-act="emk:ficlose">${hwEsc(t("emk_close"))}</button></div></div>`;
 }
 
+/** The Fix this sheet (D30, D76): the steps to tick, Check again, and Report a problem with every fact shown before it is sent (D25). */
+export function fixSheetHtml(t: T, sim: HwSim, device: string): string {
+  const f = sim.fix; if (!f) return "";
+  const done = f.report === "queued" || f.report === "sent", title = t(f.report ? "emk_fx_report" : "emk_fx_title"), step = (s: string): string => hwEsc(t(`emk_fx_s_${s}`));
+  const piece = `<p><strong>${hwEsc(t(`emk_hw_${f.role}`))}:</strong> ${hwEsc(t(`emk_hwc_${f.condition}`))}.</p>`;
+  const body = !f.report
+    ? `${piece}<ol class="emk-steps">${fixSteps(DRIVERS, f.role, f.condition).map((s) => `<li><button type="button" class="emk-choice" data-act="emk:fxtick:${s}" aria-pressed="${f.tried.includes(s)}">${step(s)}</button></li>`).join("")}</ol>
+      ${f.still ? noticeHtml(t, { level: "warning", text: t("emk_fx_still"), fix: { act: "emk:fxreport", label: t("emk_fx_report") } }) : ""}`
+    : `${piece}<p class="emk-note">LynkDriver ${hwEsc(DRIVERS.pack.version)} · ${hwEsc(t(`emk_em_${device.replace(".", "_")}`))}</p>${f.tried.length ? `<p class="emk-note">${hwEsc(t("emk_fx_tried"))}</p><ul class="emk-steps">${f.tried.map((s) => `<li>${step(s)}</li>`).join("")}</ul>` : ""}
+      <p>${hwEsc(t(done ? "emk_fx_person" : "emk_fx_facts"))}</p>${done ? `<p role="status"><span class="chip st-${f.report}">${hwEsc(t(`st_${f.report}`))}</span></p>` : ""}`;
+  const go = done ? "" : f.report ? ["emk:fxreport", "emk_fx_send"] : ["emk:fxcheck", "emk_fx_check"];
+  return `<div class="emk-sheet" role="dialog" aria-label="${hwEsc(title)}"><h2>${hwEsc(title)}</h2>${body}<div class="emk-tabs">${go ? `<button type="button" class="emk-btn primary" data-act="${go[0]}">${hwEsc(t(go[1] ?? ""))}</button>` : ""}
+    <button type="button" class="emk-btn" data-act="emk:ficlose">${hwEsc(t("emk_close"))}</button></div></div>`;
+}
+
 /** The tester's Hardware control in the panel, or the plain line when the device uses no extra hardware. */
 export function hardwarePanelHtml(t: T, sim: HwSim): string {
   if (!sim.roles.length) return hardwareNoneHtml(t);
@@ -93,13 +136,14 @@ export function hardwarePanelHtml(t: T, sim: HwSim): string {
 }
 
 /** The line on the device's own screen for each piece that is not fine: what happened and what is used instead. Nothing when all is fine. */
-export function hardwareLineHtml(t: T, sim: HwSim, signedIn = true): string {
+export function hardwareLineHtml(t: T, sim: HwSim, signedIn = true, staff = true): string {
   const p = sim.problems();
   if (!p.length) return "";
   return `<div class="hwd-line" role="status">${p.map((s) => {
     const instead = s.stand_in ? ` ${hwEsc(t("emk_hw_using").replace("{x}", t(`emk_hws_${s.stand_in}`)))}` : s.next === "by_hand" ? ` ${hwEsc(t("emk_hw_by_hand"))}` : "";
     const w = s.next && signedIn ? sim.instead(s.role) : { file: null, paper: null };   // the ladder's last step (D19, D21): only after a staff PIN
-    const acts = (w.file ? `<button type="button" class="emk-btn" data-act="emk:intake:${s.role}">${hwEsc(t("emk_fi_send"))}</button>` : "")
+    const acts = (signedIn && staff && fixSteps(DRIVERS, s.role, sim.cond[s.role] ?? "").length ? `<button type="button" class="emk-btn" data-act="emk:fix:${s.role}">${hwEsc(t("emk_fx_title"))}</button>` : "")
+      + (w.file ? `<button type="button" class="emk-btn" data-act="emk:intake:${s.role}">${hwEsc(t("emk_fi_send"))}</button>` : "")
       + (w.paper ? `<button type="button" class="emk-btn" data-act="emk:paper:${s.role}">${hwEsc(t("emk_fi_paper"))}</button>` : "");
     return `<p><strong>${hwEsc(t(`emk_hw_${s.role}`))}:</strong> ${hwEsc(t(`emk_hwc_${sim.cond[s.role]}`))}.${instead}</p>${acts ? `<p class="hwd-acts">${acts}</p>` : ""}`;
   }).join("")}</div>`;

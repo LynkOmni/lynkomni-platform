@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "8ada4a08a0d5112ed8d5ce9e6ba876c3753c8a4509c17833fa46d69637e10071",
+ "source_sha256": "9d5b8435648d15446dbc6f91ccb088fe3ea4852463053a020a5e3447fa45856b",
  "texts": {
   "mp_a_booking": "Tusi o le nofoaga",
   "mp_a_collection": "Aoina o oloa",
@@ -370,6 +370,9 @@
   "mp_sea": "Sami matala",
   "mp_search": "Taulaga, auala po o faamaumauga o le nofoaga",
   "mp_second": "Ua faamaonia e le tagata lona lua (faataitai)",
+  "mp_see_all": "Le auala atoa",
+  "mp_see_me": "Toe foʻi iā aʻu",
+  "mp_see_turns": "Liliu uma",
   "mp_side": "Ave taavale i le",
   "mp_signs": "Faailoga o auala",
   "mp_speed": "Saosaoa",

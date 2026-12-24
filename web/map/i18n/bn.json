@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "8ada4a08a0d5112ed8d5ce9e6ba876c3753c8a4509c17833fa46d69637e10071",
+ "source_sha256": "9d5b8435648d15446dbc6f91ccb088fe3ea4852463053a020a5e3447fa45856b",
  "texts": {
   "mp_a_booking": "বুকিং",
   "mp_a_collection": "মাল সংগ্রহ",
@@ -370,6 +370,9 @@
   "mp_sea": "খোলা জল",
   "mp_search": "শহর, রাস্তা বা স্থানাঙ্ক",
   "mp_second": "দ্বিতীয় একজন নিশ্চিত করেন (নমুনা)",
+  "mp_see_all": "পুরো পথ",
+  "mp_see_me": "আমার কাছে ফিরুন",
+  "mp_see_turns": "সব মোড়",
   "mp_side": "গাড়ি চলে",
   "mp_signs": "সড়ক চিহ্ন",
   "mp_speed": "গতি",

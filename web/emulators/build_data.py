@@ -21,7 +21,7 @@ def svg(path):
 
 
 # Shared word packs: an emulator that imports the module carries the folder's words too (one translation, used everywhere).
-SHARED_WORDS = (("ts/src/shell.js", os.path.join("web", "shell")), ("ts/src/deviceshell.js", os.path.join("web", "shell")), ("ts/src/queuedesk.js", os.path.join("web", "shell")), ("ts/src/surveydesk.js", os.path.join("web", "shell")), ("ts/src/trackview.js", os.path.join("web", "tracking")), ("ts/src/emulator.js", os.path.join("web", "pos")), ("ts/src/ads.js", os.path.join("web", "pos")), ("ts/src/placeholder.js", os.path.join("web", "wait")), ("ts/src/sharedview.js", os.path.join("web", "shared")), ("ts/src/hints.js", os.path.join("web", "shell")), ("ts/src/footer.js", os.path.join("web", "footer")), ("ts/src/appshell.js", os.path.join("web", "navigation")), ("ts/src/chatview.js", os.path.join("web", "chat")), ("ts/src/assistview.js", os.path.join("web", "assist")), ("ts/src/wrongview.js", os.path.join("web", "assist")), ("ts/src/officeview.js", os.path.join("web", "office")), ("ts/src/deskdemo.js", os.path.join("web", "market")), ("ts/src/officeview.js", os.path.join("web", "portal")), ("ts/src/workview.js", os.path.join("web", "work")), ("ts/src/waysview.js", os.path.join("web", "waysin")), ("ts/src/fields.js", os.path.join("web", "fields")), ("ts/src/emailfield.js", os.path.join("web", "fields")), ("ts/src/surveydesk.js", os.path.join("web", "fields")), ("ts/src/partnerhub.js", os.path.join("web", "shell")), ("ts/src/history.js", os.path.join("web", "shell")), ("ts/src/emkit.js", os.path.join("web", "shell")))   # the device kit's settings words (emk_) live in the shell words   # Partner Hub Connect shows the shell's staff PIN pad
+SHARED_WORDS = (("ts/src/shell.js", os.path.join("web", "shell")), ("ts/src/deviceshell.js", os.path.join("web", "shell")), ("ts/src/queuedesk.js", os.path.join("web", "shell")), ("ts/src/surveydesk.js", os.path.join("web", "shell")), ("ts/src/trackview.js", os.path.join("web", "tracking")), ("ts/src/emulator.js", os.path.join("web", "pos")), ("ts/src/ads.js", os.path.join("web", "pos")), ("ts/src/placeholder.js", os.path.join("web", "wait")), ("ts/src/sharedview.js", os.path.join("web", "shared")), ("ts/src/hints.js", os.path.join("web", "shell")), ("ts/src/footer.js", os.path.join("web", "footer")), ("ts/src/appshell.js", os.path.join("web", "navigation")), ("ts/src/chatview.js", os.path.join("web", "chat")), ("ts/src/assistview.js", os.path.join("web", "assist")), ("ts/src/wrongview.js", os.path.join("web", "assist")), ("ts/src/qualityview.js", os.path.join("web", "assist")), ("ts/src/checkdeskview.js", os.path.join("web", "assist")), ("ts/src/officeview.js", os.path.join("web", "office")), ("ts/src/deskdemo.js", os.path.join("web", "market")), ("ts/src/cartdemo.js", os.path.join("web", "checkout")), ("ts/src/officeview.js", os.path.join("web", "portal")), ("ts/src/workview.js", os.path.join("web", "work")), ("ts/src/waysview.js", os.path.join("web", "waysin")), ("ts/src/fields.js", os.path.join("web", "fields")), ("ts/src/emailfield.js", os.path.join("web", "fields")), ("ts/src/surveydesk.js", os.path.join("web", "fields")), ("ts/src/partnerhub.js", os.path.join("web", "shell")), ("ts/src/history.js", os.path.join("web", "shell")), ("ts/src/emkit.js", os.path.join("web", "shell")))   # the device kit's settings words (emk_) live in the shell words   # Partner Hub Connect shows the shell's staff PIN pad
 
 
 def uses_shell(emulator):
@@ -32,7 +32,7 @@ def uses_shell(emulator):
 
 # Word folders a page carries when it uses the module anywhere, even through another shared part (the footer and the
 # shell use ts/src/names.ts): every Lynk name a page shows must carry its plain word (catalog/names.v1.json).
-DEEP_WORDS = (("errorbox", os.path.join("web", "fields")), ("names", os.path.join("web", "names")), ("nameinfo", os.path.join("web", "nameinfo")), ("plans", os.path.join("web", "plans")), ("outlink", os.path.join("web", "outlink")), ("permissions", os.path.join("web", "permissions")), ("portalbuyer", os.path.join("web", "portal")), ("supplierpage", os.path.join("web", "portal")), ("suggestview", os.path.join("web", "suggest")), ("blogview", os.path.join("web", "blog")), ("ideasview", os.path.join("web", "ideas")), ("menuorder", os.path.join("web", "menuorder")), ("personframe", os.path.join("web", "person")), ("personframe", os.path.join("web", "navigation")), ("checkoutview", os.path.join("web", "checkout")), ("savedposts", os.path.join("web", "blog")), ("marketview", os.path.join("web", "market")), ("mapview", os.path.join("web", "map")), ("mapphone", os.path.join("web", "map")))
+DEEP_WORDS = (("errorbox", os.path.join("web", "fields")), ("names", os.path.join("web", "names")), ("nameinfo", os.path.join("web", "nameinfo")), ("plans", os.path.join("web", "plans")), ("outlink", os.path.join("web", "outlink")), ("permissions", os.path.join("web", "permissions")), ("portalbuyer", os.path.join("web", "portal")), ("supplierpage", os.path.join("web", "portal")), ("suggestview", os.path.join("web", "suggest")), ("blogview", os.path.join("web", "blog")), ("ideasview", os.path.join("web", "ideas")), ("menuorder", os.path.join("web", "menuorder")), ("personframe", os.path.join("web", "person")), ("personframe", os.path.join("web", "navigation")), ("checkoutview", os.path.join("web", "checkout")), ("savedposts", os.path.join("web", "blog")), ("marketview", os.path.join("web", "market")), ("mapview", os.path.join("web", "map")), ("mapphone", os.path.join("web", "map")), ("hwview", os.path.join("web", "hardware")))
 
 
 def imported_modules(emulator):
@@ -41,12 +41,17 @@ def imported_modules(emulator):
     return set(re.findall(r'^import\s+(?!type\b)[^;]*?from\s+"[./]*(?:ts/src/)?([a-z]+)\.js";', imported_sources(emulator), re.M))
 
 
+# Pages that draw a chat only in their later part (LynkChat's team inbox in the owner's browser; ts/src/later.ts): the chat's words
+# and the two profile pictures travel with them too, although the first part never names the chat.
+LATE_CHAT = ("owner-web",)
+
+
 def shared_folders(emulator):
     with open(os.path.join(ROOT, "web", "emulators", emulator, "app.ts"), encoding="utf-8") as f:
         src = f.read()
     mods = imported_modules(emulator)
     deep = [folder for module, folder in DEEP_WORDS if module in mods]
-    return list(dict.fromkeys([folder for module, folder in SHARED_WORDS if module in src and os.path.isdir(os.path.join(ROOT, folder))] + deep))
+    return list(dict.fromkeys([folder for module, folder in SHARED_WORDS if module in src and os.path.isdir(os.path.join(ROOT, folder))] + deep + ([os.path.join("web", "chat")] if emulator in LATE_CHAT else [])))
 
 
 def _packs(base):
@@ -73,8 +78,8 @@ def _packs(base):
 
 # The MASTER UPDATE section 1 parts (the bell, sign-in parts, LynkAssist, breadcrumbs): their words travel only in a file that
 # shows them, so a device that does not import them never carries their words (size budget).
-PART_MODULES = ("explain.ts", "sentme.ts", "devicekit.ts", "signin.ts", "notify.ts", "assist.ts", "breadcrumbs.ts", "attenddesk.ts", "queuedesk.ts", "surveydesk.ts", "peoplehub.ts", "afterpay.ts", "officeview.ts", "workview.ts", "waysview.ts", "ads.ts", "hints.ts", "emkit.ts", "placeholder.ts", "brandview.ts")   # ads and hints: their words travel only with pages that import them
-PART_WORDS = {"explain.ts": ("ex_",), "sentme.ts": ("sme_",), "signin.ts": ("pin_", "match_"), "notify.ts": ("ntf_", "msg_"), "assist.ts": ("as_",), "breadcrumbs.ts": ("crumbs",), "peopleparts.ts": ("ppl_",),
+PART_MODULES = ("explain.ts", "supportmail.ts", "sentme.ts", "devicekit.ts", "signin.ts", "notify.ts", "assist.ts", "breadcrumbs.ts", "attenddesk.ts", "queuedesk.ts", "surveydesk.ts", "peoplehub.ts", "afterpay.ts", "officeview.ts", "workview.ts", "waysview.ts", "ads.ts", "hints.ts", "emkit.ts", "placeholder.ts", "brandview.ts")   # ads and hints: their words travel only with pages that import them
+PART_WORDS = {"explain.ts": ("ex_",), "learn.ts": ("ln_",), "supportmail.ts": ("spm_",), "sentme.ts": ("sme_",), "signin.ts": ("pin_", "match_"), "notify.ts": ("ntf_", "msg_"), "assist.ts": ("as_",), "breadcrumbs.ts": ("crumbs",), "peopleparts.ts": ("ppl_",),
               "attenddesk.ts": ("ppl_at_",), "queuedesk.ts": ("ppl_qu_",), "surveydesk.ts": ("ppl_sv_",),   # build section 3B: each desk's own words travel only with that desk
               "emkit.ts": ("emk_",), "emulatorpanel.ts": ("emp_",),
               "appshell.ts": ("nv_",), "chatview.ts": ("ch_",), "assistview.ts": ("at_",), "wrongview.ts": ("aw_",), "officeview.ts": ("of_",), "workview.ts": ("wk_",), "waysview.ts": ("wy_",),
@@ -177,6 +182,15 @@ def market_words(emulator, texts):
     return {k for k in texts if k in named or k in desk or (buyer and not k.startswith("mkd_"))}
 
 
+def checkout_words(emulator, texts):
+    """LynkCart's words a page can show: the pay page's are all but the seller's; the Business app's are those the seller's side (ts/src/cartdesk.ts) names."""
+    import re
+    if "checkoutview" in imported_modules(emulator): return {k for k in texts if not k.startswith("ckd_")}
+    with open(os.path.join(ROOT, "ts", "src", "cartdesk.ts"), encoding="utf-8") as f: src = f.read()
+    named = set(re.findall(r"[\"'`](ckd?_[a-z0-9_]+)[\"'`]", src)) | {f"ck_c_every_{e}" for e in ("week", "two_weeks", "month")} | imported_literals(emulator)
+    return {k for k in texts if k in named}
+
+
 ONE_TRACKER = {"shop-page": "market_order"}          # pages that draw a single kind of tracker and never the control tower, scans or own steps (size budget)
 
 
@@ -222,11 +236,17 @@ def language_packs(emulator):
         if folder.endswith("market"):   # LynkMarket's words: the shop page carries the buyer's, the seller's desk (ts/src/marketdesk.ts) its own and the ones it borrows
             keep = market_words(emulator, shared.get("en", {}).get("texts", {}))
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
+        if folder.endswith("checkout"):
+            keep = checkout_words(emulator, shared.get("en", {}).get("texts", {}))
+            shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
         if folder.endswith(("shell", "assist")) and part_words_left_out(emulator):
             out = part_words_left_out(emulator)
             # a word the page's own code uses always stays, even under another part's prefix (owner report 2026-11-19: the queue
             # page borrowed two LynkAttend words, ppl_at_way_whatsapp and ppl_at_way_lynkchat, and showed their raw names)
             needed = imported_literals(emulator)
+            if imports_part(emulator, "hwview.ts"):          # the Hardware page names each device by its role, in the words the device kit already has
+                from core import hardware
+                needed |= {f"emk_hw_{r}" for r in hardware.REGISTER["tests"]} | {f"emk_hwc_{c}" for c in ("connected", "broken", "battery_low")}
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if not k.startswith(out) or k in needed}} for lang, v in shared.items()}
         own = {lang: {**own[lang], "texts": {**shared[lang]["texts"], **own[lang]["texts"]}} for lang in own if lang in shared}
     with open(os.path.join(ROOT, "catalog", "help.v1.json"), encoding="utf-8") as f:
@@ -242,6 +262,17 @@ def language_packs(emulator):
     if imports_part(emulator, "readaloud.ts"):                        # Read this aloud travels with every page that has it (build section 6)
         shell = _packs(os.path.join(ROOT, "web", "shell"))
         own = {lang: {**own[lang], "texts": {**{k: x for k, x in shell[lang]["texts"].items() if k.startswith("ra_")}, **own[lang]["texts"]}} for lang in own}
+    typed = [m for m in ("datagrid.ts", "outputs.ts") if imports_part(emulator, m)]
+    if typed and os.path.join("web", "office") not in shared_folders(emulator):          # the editable table and the outputs row bring only their own words
+        keys = tuple(("of_grid_", "of_col_action") if m == "datagrid.ts" else ("of_out_",) for m in typed); keys = tuple(k for x in keys for k in x)
+        office = _packs(os.path.join(ROOT, "web", "office"))
+        own = {lang: {**own[lang], "texts": {**{k: x for k, x in office.get(lang, {}).get("texts", {}).items() if k.startswith(keys)}, **own[lang]["texts"]}} for lang in own}
+    if imports_part(emulator, "hardwarehelp.ts"):                     # the hardware pages' own shared words, exactly those they name (DRIVER UPDATE D77)
+        import re
+        with open(os.path.join(ROOT, "ts", "src", "hardwarehelp.ts"), encoding="utf-8") as f:
+            named = set(re.findall(r'"([a-z][a-z0-9_]*)"', f.read()))
+        shell = _packs(os.path.join(ROOT, "web", "shell"))
+        own = {lang: {**own[lang], "texts": {**{k: x for k, x in shell[lang]["texts"].items() if k in named}, **own[lang]["texts"]}} for lang in own}
     carried = [m for m in ("devicenote.ts", "keyboard.ts") if imports_part(emulator, m)]
     if carried:                                                      # the panel's plain lines and the drawn keyboard travel with every page that shows them
         import re
@@ -383,6 +414,9 @@ def icons_used(emulator):
             if name.endswith((".ts", ".html")) and not name.endswith(".generated.ts"):
                 with open(os.path.join(folder, name), encoding="utf-8") as f:
                     text += f.read()
+    if imports_part(emulator, "chatview.ts"):   # the join, transfer, waiting and exit lines take their icons from the chat register, which no source file names
+        with open(os.path.join(ROOT, "catalog", "chat.v1.json"), encoding="utf-8") as f:
+            text += "".join(f'"{x["icon"]}"' for x in json.load(f)["identity"]["lines"].values())
     all_ids = [i["id"] if isinstance(i, dict) else i for i in brand.manifest()["icons"]]
     return sorted(i for i in all_ids if i.startswith(("status-", "product-")) or re.search(r"[\"'`/:]" + re.escape(i) + r"[\"'`@]", text))
 
@@ -468,6 +502,15 @@ def _gone_paths():
         return list(json.load(f)["system"].get("gone", {}).get("paths", []))
 
 
+def _vote_facts():
+    """The numbers LynkVote's public pages say, from its register (catalog/vote.v1.json) and the agreed size of its board."""
+    with open(os.path.join(ROOT, "catalog", "vote.v1.json"), encoding="utf-8") as f:
+        v = json.load(f)
+    with open(os.path.join(ROOT, "catalog", "site.v1.json"), encoding="utf-8") as f:
+        board = json.load(f)["vote_board"]
+    return {"trustees": [v["trustees"]["min"], v["trustees"]["max"]], "small": v["small_group_min"], "board": [board["min"], board["max"]], "host": "vote.lynkomni.com"}
+
+
 def _ad_policy():
     """The kinds of ad by rule and how many businesses' reports pause one (catalog/ads.v1.json), for the ad policy page."""
     with open(os.path.join(ROOT, "catalog", "ads.v1.json"), encoding="utf-8") as f:
@@ -513,6 +556,21 @@ def _api_families():
         return sorted({a["family"] for a in json.load(f)["apis"] if a.get("family")})
 
 
+def _assist_quality():
+    """The bars LynkAssist must pass, for its public quality page (catalog/assist-trust.v1.json quality)."""
+    with open(os.path.join(ROOT, "catalog", "assist-trust.v1.json"), encoding="utf-8") as f:
+        q = json.load(f)["quality"]
+    return {"samples": q["language_bar"]["min_samples"], "solved": q["language_bar"]["solved_alone_min_bp"], "wrong": q["language_bar"]["wrong_max_bp"], "runs": q["new_skill"]["act_after"]["runs"], "accepted": q["new_skill"]["act_after"]["accepted_min_bp"]}
+
+
+def _hardware_kinds():
+    """Works with LynkOmni: every kind of hardware a product uses, how it connects and its standards (catalog/drivers.v1.json)."""
+    with open(os.path.join(ROOT, "catalog", "drivers.v1.json"), encoding="utf-8") as f:
+        d = json.load(f)
+    used = {k["id"]: [fam for fam, kinds in d["services"].items() if k["id"] in kinds and fam in billing.FAMILIES] for k in d["kinds"]}
+    return [{"id": k["id"], "by": k["connections"], "std": k["standards"], "used": used[k["id"]]} for k in d["kinds"] if used[k["id"]] and k["id"] != "mesh_relay"]   # the relay is a LynkOmni device, not hardware to buy
+
+
 def _site_contacts():
     """The email address each website page shows (catalog/contacts.v1.json shown_on): never typed in a page."""
     with open(os.path.join(ROOT, "catalog", "contacts.v1.json"), encoding="utf-8") as f:
@@ -550,7 +608,7 @@ def site():
         if feats:
             out[-1]["features"] = feats
     built = set(reg["built"]) | {p["breadcrumb"][-1] for p in pages if p["kind"] in reg["built_kinds"]}
-    gates = sorted({g for k, g in reg["gates"].items() if k != "rule"})
+    gates = sorted({g for k, g in reg["gates"].items() if k != "rule"} | {"payments", "phone_owner_match", "hr_checks", "tenant_screening", "supplier_screening"})   # the last five: Where checks work
     codes = list(country_packs(phone=False))
     open_ = {c: [g for g in gates if providers.availability(g, c)["state"] == "available"] for c in codes}
     chart = {th: {"svg": svg(visuals.get("chart-pricing-ladder", th).path), "alt": visuals.get("chart-pricing-ladder", th).alt} for th in ("light", "dark")}
@@ -563,7 +621,7 @@ def site():
     return {"site": {"open": open_, "counts": counts, "recommended": reg["recommended_tier"]["tier"], "yearlyMonths": billing.YEARLY_MONTHS, "suite": suite, "chart": chart, "products": out, "groups": [{"id": g["id"], "label": g["label_key"], "families": g["families"]} for g in groups],
                      "pages": [{k: v for k, v in p.items() if k in ("url", "kind", "title_key", "description_key", "breadcrumb", "langs")} for p in pages if p["breadcrumb"][-1] in built],
                      "planned": sorted(p["breadcrumb"][-1] for p in pages if p["breadcrumb"][-1] not in built),
-                     "gone": _gone_paths(), "solutions": reg["solutions"]["pages"], "contacts": _site_contacts(), "apis": _api_families(), "finder": _plan_finder(), "track": _track_numbers(), "adPolicy": _ad_policy(), "runs": _emulator_needs(), "deliveryShareBps": billing.SERVICE_FEES["delivery_share_bps"], "api": {"prices": dict(billing.API_PRICES), "free": dict(billing.API_FREE_MONTHLY), "discount_bps": billing.API_BUSINESS_DISCOUNT_BPS, "family": "lynkdev", "discount_tier": "business"}, "sales": {k: reg["sales"][k] for k in ("larger_buyer", "hand_over_page", "next_pages")},
+                     "gone": _gone_paths(), "solutions": reg["solutions"]["pages"], "contacts": _site_contacts(), "apis": _api_families(), "comparisons": {k: v for k, v in reg["comparisons"].items() if k != "rule"}, "quality": _assist_quality(), "company": {k: v for k, v in reg["company"].items() if k != "rule"}, "finder": _plan_finder(), "track": _track_numbers(), "tools": reg["tools"]["list"], "templates": reg["templates"]["list"], "industries": reg["industries"]["pages"], "glossary": reg["glossary"]["terms"], "adPolicy": _ad_policy(), "vote": _vote_facts(), "runs": _emulator_needs(), "hardware": _hardware_kinds(), "guides": {k: {th: svg(visuals.get(f"guide-connect-{k}", th).path) for th in ("light", "dark")} for k in ("usb", "bluetooth", "network")}, "deliveryShareBps": billing.SERVICE_FEES["delivery_share_bps"], "api": {"prices": dict(billing.API_PRICES), "free": dict(billing.API_FREE_MONTHLY), "discount_bps": billing.API_BUSINESS_DISCOUNT_BPS, "family": "lynkdev", "discount_tier": "business"}, "sales": {k: reg["sales"][k] for k in ("larger_buyer", "hand_over_page", "next_pages")},
                      "storage": _storage_lite()}}
 
 
@@ -585,7 +643,7 @@ def partner_hub():
     every slot which countries each ordered list of providers covers (widest coverage first), else the country's authority,
     else the gap's reason. Countries are packed as two-letter codes run together, values as provider positions; no key or price."""
     import providers
-    from providers import directory as D, connect as K
+    from providers import directory as D, connect as K, ways as WY
     d = D.directory()
     packs = set(d["groups"]["ALL"]) | set(d["groups"]["NO_RESIDENTS"])
     order = {p["id"]: i for i, p in enumerate(d["providers"])}
@@ -608,12 +666,21 @@ def partner_hub():
                 else:
                     v = "G:" + D.gap_reason(sid, c)
             inv.setdefault(v, []).append(c)
-        slots.append({"id": sid, "name": item["name"], "who_pays": item.get("who_pays", "user"), "needs": item.get("needed_from_provider", []),
+        slots.append({"id": sid, "name": item["name"], "who_pays": item.get("who_pays", "user"), "needs": item.get("needed_from_provider", []), "built": bool(item.get("real_adapter")),
                       "cells": {k: "".join(v) for k, v in inv.items()}})
     provs = [{"id": p["id"], "name": p["name"], "slots": p["slots"], "countries": len(D.countries_of(p)), "route": p["route"], "sandbox": p["sandbox"],
               "cost": p["cost"], "signup": _bare(p.get("signup")), "docs": _bare(p["docs"]), "connector": p.get("connect"),
-              "keys": K.key_names(p["connect"]) if p.get("connect") else [], "ask": p["ask_for"]} for p in d["providers"]]
-    return {"partnerHub": {"providers": provs, "slots": slots, "authorities": auths, "tally": D.tally()}}
+              "keys": K.key_names(p["connect"]) if p.get("connect") else [], "ask": p["ask_for"], "ways": WY.ways_of(p["how"]), "auth": p["auth"]} for p in d["providers"]]
+    return {"partnerHub": {"providers": provs, "slots": slots, "authorities": auths, "tally": D.tally(), "sections": hub_sections()}}
+
+
+def hub_sections():
+    """The portal's sections (providers/sections.v1.json): each service under its Lynk name, and general use."""
+    with open(os.path.join(ROOT, "providers", "sections.v1.json"), encoding="utf-8") as f:
+        secs = json.load(f)["sections"]
+    with open(os.path.join(ROOT, "catalog", "names.v1.json"), encoding="utf-8") as f:
+        name = {q: n["name"] + (" " + q.rsplit("_", 1)[1].capitalize() if len(n.get("families", [])) > 1 else "") for n in json.load(f)["names"] for q in (n.get("families") or [n.get("family")]) if q}
+    return [{"id": s["id"], "name": None if s["id"] == "general" else name[s["id"]], "slots": s["slots"]} for s in secs]
 
 def main(emulator):
     with open(os.path.join(ROOT, "design", "tokens.v1.json"), encoding="utf-8") as f:
@@ -642,7 +709,7 @@ def main(emulator):
                   # the browser tab icon (brand surface "favicon"): the light-theme emblem for light browsers, the dark-theme emblem for dark ones
                   "favicon": {th: svg(brand.for_surface("favicon", th).path) for th in ("light", "dark")},
                   # LynkAssist's and LynkSupport's profile pictures, on the pages that draw a chat (CHAT IDENTITY, blueprint 119)
-                  **({"identity": identity_pictures()} if imports_part(emulator, "chatview.ts") else {})},
+                  **({"identity": identity_pictures()} if imports_part(emulator, "chatview.ts") or "setIdentityPictures(DATA" in imported_sources(emulator) or emulator in LATE_CHAT else {})},
         "pictures": {"offLight": svg(pic["light"].path), "offDark": svg(pic["dark"].path), "offAlt": pic["light"].alt,
                      # the LynkLetter picture fills the newsletter box of the main footer (no empty space), on pages that draw it
                      **({"newsLight": svg(visuals.get("spot-newsletter", "light").path), "newsDark": svg(visuals.get("spot-newsletter", "dark").path)} if "footer" in imported_modules(emulator) else {})},
@@ -662,6 +729,7 @@ def main(emulator):
         **({"automations": automations(3), "taxBp": tax_rates(), "autoSystem": auto_system()} if emulator == "owner-web" else {}),
         **({"planLimits": plan_limits(), "consentLinks": consent_links()} if emulator in ("owner-web", "merchant-phone") else {}),
         **({"assistLimits": assist_limits(), "taxBp": tax_rates()} if emulator == "merchant-phone" else {}),
+        **({"taxBp": tax_rates()} if emulator == "pay-page" else {}),
         **({"storefront": storefront_plans()} if emulator in ("account-site", "merchant-phone") else {}),
         **(business_app() if emulator == "merchant-phone" else {}),
         # LynkAttend, LynkQueue and LynkSurvey plan numbers (billing FAMILIES and FEATURES, locked), for every device that runs their engine

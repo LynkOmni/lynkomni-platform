@@ -74,12 +74,13 @@ class Files:
             raise KeyError("no such version")
         return v
 
-    def _cancel_requests(s, m, doc_id, by):
+    def _cancel_requests(s, m, doc_id, by, reason="file_changed"):
         """A signature is asked for on one exact version: when the file changes or goes, every request still open on it ends."""
         for rid, r in s.requests.items():
             if r["document"] == doc_id and s.state(rid) in ("sent", "partly_signed"):
                 r["cancelled"] = True
                 r["pending"] = []
+                s._emit(m, "SignatureRequestCancelled", {"request_id": rid, "document_id": doc_id, "reason": reason})
                 s._audit(m, doc_id, "signature_cancelled", by)
 
     def cancel_request(s, m, rid, by):
@@ -90,6 +91,7 @@ class Files:
             raise PermissionError("this request is no longer open")
         r["cancelled"] = True
         r["pending"] = []
+        s._emit(m, "SignatureRequestCancelled", {"request_id": rid, "document_id": r["document"], "reason": "sender"})
         s._audit(m, r["document"], "signature_cancelled", by)
 
     def _country(s, m):
@@ -100,7 +102,9 @@ class Files:
         return s.p.billing.entitlement(m, "lynkfiles")
 
     def used(s, m):
-        return sum(v["size"] for _, d in s.docs.items() if d["merchant"] == m and not d.get("deleted") for v in d["versions"])
+        """Every version kept, and the files of the business's conversations (ATTACH UPDATE 94: they count toward the same storage)."""
+        chats = getattr(s.p, "attachments", None)
+        return sum(v["size"] for _, d in s.docs.items() if d["merchant"] == m and not d.get("deleted") for v in d["versions"]) + (chats.used(m) if chats else 0)
 
     def _check_bytes(s, m, data):
         kind = F.sniff(data)
@@ -196,7 +200,7 @@ class Files:
             raise PermissionError("nothing under legal hold is deleted")
         if any(r["document"] == doc_id and s.state(rid) == "completed" for rid, r in s.requests.items()):
             raise PermissionError("a signed document is never deleted")
-        s._cancel_requests(m, doc_id, by)
+        s._cancel_requests(m, doc_id, by, "file_deleted")
         for k, l in s.links.items():
             if l["document"] == doc_id and not l["stopped"]:
                 s._stop(m, k, "deleted")

@@ -6,8 +6,9 @@ import { SUPPORT_RULES } from "./support.generated.js";
 import { suFastTopic, suPack, suPromise } from "./supportlive.js";
 import type { LiveSupport, SuAsk, SuCase, SuConsent, SuTopic } from "./supportlive.js";
 import { threadHtml } from "./chatview.js";
-import type { ChatLook, ChatMsg } from "./chatview.js";
+import type { ChatLook } from "./chatview.js";
 import type { ChatRegister } from "./chat.js";
+import { supTeam, supportTalk } from "./supporttalk.js";
 import { sortedOptions } from "./menuorder.js";
 import { noticeHtml } from "./errorbox.js";
 
@@ -66,18 +67,7 @@ const supReason = (c: SuCase): string => (c.fast ? "fast_lane" : c.written && c.
 /** The opened request: where it stands, what a helper asks to see, then the conversation from the shared chat part. */
 function supCase(H: LiveSupport, L: SupLook, st: SupState, c: SuCase): string {
   const seen = H.forPerson(st.who.account, c.id)!;
-  // CHAT IDENTITY 119: a helper's messages carry 'Ana · LynkSupport' (display name only, a lead says Supervisor), and each
-  // helper's arrival is a line in the conversation, so nobody joins silently and the saved conversation shows every name in order
-  const msgs: ChatMsg[] = []; let on = "";
-  const lead = (who: string): boolean => !!H.helpers.find((h) => h.id === who)?.lead;
-  const join = (who: string, at: number, key: string): void => { on = who; msgs.push({ id: `${c.id}-j-${key}`, author: "system", out: false, text: "", at, state: "accepted", line: { kind: lead(who) ? "supervisor_joined" : "joined", values: { name: L.first(who) } } }); };
-  seen.messages.forEach((m, i) => {
-    if (m.from === "helper" && m.who !== on) join(m.who, m.at, String(i));
-    msgs.push({ id: `${c.id}-${i}`, author: m.from === "assist" ? "assistant" : m.from === "person" ? "customer" : "support", out: m.from === "person", text: m.text, at: m.at,
-      state: st.online || i < seen.messages.length - st.queued ? "accepted" : "queued", times: { written: m.at }, ...(m.from === "helper" ? { from: { name: L.first(m.who), supervisor: lead(m.who) } } : {}) });
-  });
-  const live = (c.step === "assigned" || c.step === "waiting_for_person") && c.helper ? c.helper : "";
-  if (live && live !== on) join(live, st.now, "now");
+  const { msgs, live, lead } = supportTalk(H, { ...c, messages: seen.messages }, { name: L.first, now: st.now, me: st.who.account, team: (d) => supTeam(L.t, d), queued: st.online ? 0 : st.queued });
   const identity = live ? { who: "support" as const, name: L.first(live), supervisor: lead(live) } : seen.messages.some((m) => m.from === "assist") ? { who: "assistant" as const } : undefined;
   const asks = H.consents.filter((k) => k.case === c.id);
   const joined = c.step === "assigned" && c.answered === null && c.helper ? { sign: "typing", author: "support" } : undefined;

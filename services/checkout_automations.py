@@ -1,6 +1,6 @@
 """LynkCart's and LynkRecover's automations of build section 7 (blueprint 67.9 and 67.10), registered in
 catalog/automations.v1.json and run by LynkFlow on services/checkout.py. Each tells a person something they agreed to hear,
-once; none asks the provider for money, and no event carries a contact, a name or a link's code (codes go only to the message
+once; only a subscription asks the provider for money, under the buyer's own capped instruction (services/cart.py), and no event carries a contact, a name or a link's code (codes go only to the message
 engine's own hand-over, never into the log)."""
 from merchant.cloud import SIGNALS
 
@@ -50,7 +50,16 @@ def register(flow, platform):
         _signal(f, m, "DonorReceiptSent", {"payment_id": p["payment_id"], "link": pay["link"], "receipt_kind": kind, "channel": pay["channel"], "lang": pay["lang"]}, "donor-receipt", now)
         return {"receipt_kind": kind, "why": "the provider confirmed a donation and the donor asked for a receipt; it is a donor receipt only where the country's rule is confirmed, never called a tax receipt before that"}
 
+    def subscription(f, m, p, now):
+        done = platform.cart.plans_day(m, now)
+        for d in done:
+            x = platform.cart.plans[d["plan"]]; base = {"plan": d["plan"], "day": d["day"], "amount": d["amount"], "currency": x["currency"]}
+            if d["what"] == "pay": _signal(f, m, "CartPlanAsked", base, "subscription-payment", now)
+            else: _signal(f, m, "CartPlanTold", {**base, "why": d["why"], "channel": x["channel"], "lang": x["lang"]}, "subscription-payment", now)
+        return {"done": len(done), "why": "a subscription tells the buyer before each payment, asks the provider only for what was told and agreed, and holds anything else"} if done else None
+
     for aid, fn in {
+        "subscription-payment": subscription,
         "pay-link-reminder": remind("pay_link", "pay-link-reminder", "an unpaid pay link is reminded once, only to a payer who said yes to a reminder"),
         "basket-reminder": remind("basket", "basket-reminder", "an unpaid basket is reminded once, only to a buyer who said yes to a reminder"),
         "collect-reminder": remind("collect", "collect-reminder", "members who have not paid their share are reminded once"),

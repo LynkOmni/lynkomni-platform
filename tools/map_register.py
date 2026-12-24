@@ -65,6 +65,8 @@ def problems(r):
             out.append(f"geo {name}: real countries, once each, in order")
     if not set(r["places"]["help"]) <= set(r["places"]["kinds"]):
         out.append("help places are place kinds")
+    if r["hand"]["returns_by_itself"] or set(r["hand"]["one_tap"]) != {"whole", "follow", "spot"} or not r["hand"]["leads"]:
+        out.append("the person's hand always wins: the map never goes back by itself, and the whole way, a turn and the way back are one tap away")
     last = None
     for t, v in r["plans"].items():
         if last and any(b is not None and a is not None and b <= a for a, b in ((last[k], v[k]) for k in v)):

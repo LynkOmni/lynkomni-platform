@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "8ada4a08a0d5112ed8d5ce9e6ba876c3753c8a4509c17833fa46d69637e10071",
+ "source_sha256": "9d5b8435648d15446dbc6f91ccb088fe3ea4852463053a020a5e3447fa45856b",
  "texts": {
   "mp_a_booking": "Kuhifadhi nafasi",
   "mp_a_collection": "Kuchukua bidhaa",
@@ -370,6 +370,9 @@
   "mp_sea": "Maji wazi",
   "mp_search": "Mji, mtaa au viwianishi",
   "mp_second": "Mtu wa pili anathibitisha (mfano)",
+  "mp_see_all": "Njia yote",
+  "mp_see_me": "Rudi kwangu",
+  "mp_see_turns": "Kona zote",
   "mp_side": "Endesha upande wa",
   "mp_signs": "Alama za barabarani",
   "mp_speed": "Kasi",

@@ -11,5 +11,6 @@
 .phone[data-turn="sideways"] .notch, .phone[data-turn="sideways"] .homebar { display: none; }
 .pscreen { position: relative; }
 .mp-top, .mp-turn { margin-block-start: 34px; } .mp-tools, .mp-xy, .mp-says { margin-block-start: 34px; } .mp-tabs { padding-block-end: 22px !important; }
+.mp.driving > .mp-says { margin-block-start: 0; }
 .phone[data-turn="sideways"] :is(.mp-top, .mp-turn, .mp-tools, .mp-xy, .mp-says) { margin-block-start: 0; }
 .phone:not([data-turn="sideways"]) .mp-panel.tall { max-block-size: calc(100cqh - 112px); }

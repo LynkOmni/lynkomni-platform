@@ -1,0 +1,784 @@
+{
+ "cards": [
+  {
+   "row": {
+    "id": "same",
+    "now": {
+     "answers": 1000,
+     "solved": 700,
+     "handed": 200,
+     "said": 10,
+     "read": 40,
+     "wrong": 1,
+     "rated": 100,
+     "happy": 90
+    },
+    "before": {
+     "answers": 1000,
+     "solved": 700,
+     "handed": 200,
+     "said": 10,
+     "read": 40,
+     "wrong": 1,
+     "rated": 100,
+     "happy": 90
+    }
+   },
+   "expect": {
+    "id": "same",
+    "now": {
+     "solved_alone": 7000,
+     "hand_overs": 2000,
+     "that_is_wrong": 100,
+     "wrong": 250,
+     "satisfaction": 9000
+    },
+    "before": {
+     "solved_alone": 7000,
+     "hand_overs": 2000,
+     "that_is_wrong": 100,
+     "wrong": 250,
+     "satisfaction": 9000
+    },
+    "worse": [],
+    "state": "fine"
+   }
+  },
+  {
+   "row": {
+    "id": "a_point_less",
+    "now": {
+     "answers": 1000,
+     "solved": 690,
+     "handed": 200,
+     "said": 10,
+     "read": 0,
+     "wrong": 0,
+     "rated": 0,
+     "happy": 0
+    },
+    "before": {
+     "answers": 1000,
+     "solved": 700,
+     "handed": 200,
+     "said": 10,
+     "read": 0,
+     "wrong": 0,
+     "rated": 0,
+     "happy": 0
+    }
+   },
+   "expect": {
+    "id": "a_point_less",
+    "now": {
+     "solved_alone": 6900,
+     "hand_overs": 2000,
+     "that_is_wrong": 100
+    },
+    "before": {
+     "solved_alone": 7000,
+     "hand_overs": 2000,
+     "that_is_wrong": 100
+    },
+    "worse": [],
+    "state": "fine"
+   }
+  },
+  {
+   "row": {
+    "id": "more_than_a_point",
+    "now": {
+     "answers": 1000,
+     "solved": 689,
+     "handed": 200,
+     "said": 10,
+     "read": 0,
+     "wrong": 0,
+     "rated": 0,
+     "happy": 0
+    },
+    "before": {
+     "answers": 1000,
+     "solved": 700,
+     "handed": 200,
+     "said": 10,
+     "read": 0,
+     "wrong": 0,
+     "rated": 0,
+     "happy": 0
+    }
+   },
+   "expect": {
+    "id": "more_than_a_point",
+    "now": {
+     "solved_alone": 6890,
+     "hand_overs": 2000,
+     "that_is_wrong": 100
+    },
+    "before": {
+     "solved_alone": 7000,
+     "hand_overs": 2000,
+     "that_is_wrong": 100
+    },
+    "worse": [
+     "solved_alone"
+    ],
+    "state": "worse"
+   }
+  },
+  {
+   "row": {
+    "id": "wrong_up",
+    "now": {
+     "answers": 1000,
+     "solved": 700,
+     "handed": 200,
+     "said": 10,
+     "read": 50,
+     "wrong": 2,
+     "rated": 0,
+     "happy": 0
+    },
+    "before": {
+     "answers": 1000,
+     "solved": 700,
+     "handed": 200,
+     "said": 10,
+     "read": 50,
+     "wrong": 1,
+     "rated": 0,
+     "happy": 0
+    }
+   },
+   "expect": {
+    "id": "wrong_up",
+    "now": {
+     "solved_alone": 7000,
+     "hand_overs": 2000,
+     "that_is_wrong": 100,
+     "wrong": 400
+    },
+    "before": {
+     "solved_alone": 7000,
+     "hand_overs": 2000,
+     "that_is_wrong": 100,
+     "wrong": 200
+    },
+    "worse": [
+     "wrong"
+    ],
+    "state": "worse"
+   }
+  },
+  {
+   "row": {
+    "id": "few",
+    "now": {
+     "answers": 49,
+     "solved": 1,
+     "handed": 40,
+     "said": 9,
+     "read": 19,
+     "wrong": 9,
+     "rated": 19,
+     "happy": 1
+    },
+    "before": {
+     "answers": 1000,
+     "solved": 700,
+     "handed": 0,
+     "said": 0,
+     "read": 0,
+     "wrong": 0,
+     "rated": 0,
+     "happy": 0
+    }
+   },
+   "expect": {
+    "id": "few",
+    "now": {},
+    "before": {
+     "solved_alone": 7000,
+     "hand_overs": 0,
+     "that_is_wrong": 0
+    },
+    "worse": [],
+    "state": "few"
+   }
+  },
+  {
+   "row": {
+    "id": "new",
+    "now": {
+     "answers": 300,
+     "solved": 200,
+     "handed": 50,
+     "said": 2,
+     "read": 20,
+     "wrong": 0,
+     "rated": 20,
+     "happy": 19
+    },
+    "before": {
+     "answers": 0,
+     "solved": 0,
+     "handed": 0,
+     "said": 0,
+     "read": 0,
+     "wrong": 0,
+     "rated": 0,
+     "happy": 0
+    }
+   },
+   "expect": {
+    "id": "new",
+    "now": {
+     "solved_alone": 6666,
+     "hand_overs": 1667,
+     "that_is_wrong": 67,
+     "wrong": 0,
+     "satisfaction": 9500
+    },
+    "before": {},
+    "worse": [],
+    "state": "fine"
+   }
+  },
+  {
+   "row": {
+    "id": "thirds",
+    "now": {
+     "answers": 300,
+     "solved": 200,
+     "handed": 100,
+     "said": 1,
+     "read": 30,
+     "wrong": 1,
+     "rated": 30,
+     "happy": 20
+    },
+    "before": {
+     "answers": 300,
+     "solved": 200,
+     "handed": 100,
+     "said": 1,
+     "read": 30,
+     "wrong": 1,
+     "rated": 30,
+     "happy": 20
+    }
+   },
+   "expect": {
+    "id": "thirds",
+    "now": {
+     "solved_alone": 6666,
+     "hand_overs": 3334,
+     "that_is_wrong": 34,
+     "wrong": 334,
+     "satisfaction": 6666
+    },
+    "before": {
+     "solved_alone": 6666,
+     "hand_overs": 3334,
+     "that_is_wrong": 34,
+     "wrong": 334,
+     "satisfaction": 6666
+    },
+    "worse": [],
+    "state": "fine"
+   }
+  }
+ ],
+ "release": [
+  {
+   "rows": [
+    {
+     "id": "same",
+     "now": {
+      "answers": 1000,
+      "solved": 700,
+      "handed": 200,
+      "said": 10,
+      "read": 40,
+      "wrong": 1,
+      "rated": 100,
+      "happy": 90
+     },
+     "before": {
+      "answers": 1000,
+      "solved": 700,
+      "handed": 200,
+      "said": 10,
+      "read": 40,
+      "wrong": 1,
+      "rated": 100,
+      "happy": 90
+     }
+    },
+    {
+     "id": "a_point_less",
+     "now": {
+      "answers": 1000,
+      "solved": 690,
+      "handed": 200,
+      "said": 10,
+      "read": 0,
+      "wrong": 0,
+      "rated": 0,
+      "happy": 0
+     },
+     "before": {
+      "answers": 1000,
+      "solved": 700,
+      "handed": 200,
+      "said": 10,
+      "read": 0,
+      "wrong": 0,
+      "rated": 0,
+      "happy": 0
+     }
+    },
+    {
+     "id": "more_than_a_point",
+     "now": {
+      "answers": 1000,
+      "solved": 689,
+      "handed": 200,
+      "said": 10,
+      "read": 0,
+      "wrong": 0,
+      "rated": 0,
+      "happy": 0
+     },
+     "before": {
+      "answers": 1000,
+      "solved": 700,
+      "handed": 200,
+      "said": 10,
+      "read": 0,
+      "wrong": 0,
+      "rated": 0,
+      "happy": 0
+     }
+    },
+    {
+     "id": "wrong_up",
+     "now": {
+      "answers": 1000,
+      "solved": 700,
+      "handed": 200,
+      "said": 10,
+      "read": 50,
+      "wrong": 2,
+      "rated": 0,
+      "happy": 0
+     },
+     "before": {
+      "answers": 1000,
+      "solved": 700,
+      "handed": 200,
+      "said": 10,
+      "read": 50,
+      "wrong": 1,
+      "rated": 0,
+      "happy": 0
+     }
+    },
+    {
+     "id": "few",
+     "now": {
+      "answers": 49,
+      "solved": 1,
+      "handed": 40,
+      "said": 9,
+      "read": 19,
+      "wrong": 9,
+      "rated": 19,
+      "happy": 1
+     },
+     "before": {
+      "answers": 1000,
+      "solved": 700,
+      "handed": 0,
+      "said": 0,
+      "read": 0,
+      "wrong": 0,
+      "rated": 0,
+      "happy": 0
+     }
+    },
+    {
+     "id": "new",
+     "now": {
+      "answers": 300,
+      "solved": 200,
+      "handed": 50,
+      "said": 2,
+      "read": 20,
+      "wrong": 0,
+      "rated": 20,
+      "happy": 19
+     },
+     "before": {
+      "answers": 0,
+      "solved": 0,
+      "handed": 0,
+      "said": 0,
+      "read": 0,
+      "wrong": 0,
+      "rated": 0,
+      "happy": 0
+     }
+    },
+    {
+     "id": "thirds",
+     "now": {
+      "answers": 300,
+      "solved": 200,
+      "handed": 100,
+      "said": 1,
+      "read": 30,
+      "wrong": 1,
+      "rated": 30,
+      "happy": 20
+     },
+     "before": {
+      "answers": 300,
+      "solved": 200,
+      "handed": 100,
+      "said": 1,
+      "read": 30,
+      "wrong": 1,
+      "rated": 30,
+      "happy": 20
+     }
+    }
+   ],
+   "expect": {
+    "go": false,
+    "worse": [
+     "more_than_a_point",
+     "wrong_up"
+    ]
+   }
+  },
+  {
+   "rows": [
+    {
+     "id": "same",
+     "now": {
+      "answers": 1000,
+      "solved": 700,
+      "handed": 200,
+      "said": 10,
+      "read": 40,
+      "wrong": 1,
+      "rated": 100,
+      "happy": 90
+     },
+     "before": {
+      "answers": 1000,
+      "solved": 700,
+      "handed": 200,
+      "said": 10,
+      "read": 40,
+      "wrong": 1,
+      "rated": 100,
+      "happy": 90
+     }
+    },
+    {
+     "id": "a_point_less",
+     "now": {
+      "answers": 1000,
+      "solved": 690,
+      "handed": 200,
+      "said": 10,
+      "read": 0,
+      "wrong": 0,
+      "rated": 0,
+      "happy": 0
+     },
+     "before": {
+      "answers": 1000,
+      "solved": 700,
+      "handed": 200,
+      "said": 10,
+      "read": 0,
+      "wrong": 0,
+      "rated": 0,
+      "happy": 0
+     }
+    }
+   ],
+   "expect": {
+    "go": true,
+    "worse": []
+   }
+  },
+  {
+   "rows": [],
+   "expect": {
+    "go": true,
+    "worse": []
+   }
+  }
+ ],
+ "languages": [
+  {
+   "x": {
+    "answers": 200,
+    "solved": 120,
+    "handed": 0,
+    "said": 0,
+    "read": 50,
+    "wrong": 1,
+    "rated": 0,
+    "happy": 0
+   },
+   "expect": true
+  },
+  {
+   "x": {
+    "answers": 199,
+    "solved": 199,
+    "handed": 0,
+    "said": 0,
+    "read": 50,
+    "wrong": 0,
+    "rated": 0,
+    "happy": 0
+   },
+   "expect": false
+  },
+  {
+   "x": {
+    "answers": 200,
+    "solved": 119,
+    "handed": 0,
+    "said": 0,
+    "read": 50,
+    "wrong": 0,
+    "rated": 0,
+    "happy": 0
+   },
+   "expect": false
+  },
+  {
+   "x": {
+    "answers": 500,
+    "solved": 400,
+    "handed": 0,
+    "said": 0,
+    "read": 49,
+    "wrong": 1,
+    "rated": 0,
+    "happy": 0
+   },
+   "expect": false
+  },
+  {
+   "x": {
+    "answers": 500,
+    "solved": 400,
+    "handed": 0,
+    "said": 0,
+    "read": 19,
+    "wrong": 0,
+    "rated": 0,
+    "happy": 0
+   },
+   "expect": false
+  }
+ ],
+ "skills": [
+  {
+   "x": {
+    "runs": 0,
+    "accepted": 0,
+    "wrong": 0
+   },
+   "expect": "suggest"
+  },
+  {
+   "x": {
+    "runs": 499,
+    "accepted": 499,
+    "wrong": 0
+   },
+   "expect": "suggest"
+  },
+  {
+   "x": {
+    "runs": 500,
+    "accepted": 475,
+    "wrong": 5
+   },
+   "expect": "act"
+  },
+  {
+   "x": {
+    "runs": 500,
+    "accepted": 474,
+    "wrong": 0
+   },
+   "expect": "suggest"
+  },
+  {
+   "x": {
+    "runs": 500,
+    "accepted": 500,
+    "wrong": 6
+   },
+   "expect": "suggest"
+  },
+  {
+   "x": {
+    "runs": 1000,
+    "accepted": 960,
+    "wrong": 10
+   },
+   "expect": "act"
+  }
+ ],
+ "steps": [
+  {
+   "do": "off",
+   "who": "theo",
+   "role": "assist_staff",
+   "target": "queue",
+   "why": "wrong times",
+   "ready": true,
+   "expect": "",
+   "off": [
+    "queue"
+   ]
+  },
+  {
+   "do": "off",
+   "who": "mina",
+   "role": "assist_lead",
+   "target": "queue",
+   "why": "again",
+   "ready": true,
+   "expect": "already",
+   "off": [
+    "queue"
+   ]
+  },
+  {
+   "do": "off",
+   "who": "theo",
+   "role": "assist_staff",
+   "target": "all",
+   "why": " ",
+   "ready": true,
+   "expect": "reason",
+   "off": [
+    "queue"
+   ]
+  },
+  {
+   "do": "off",
+   "who": "x",
+   "role": "cashier",
+   "target": "all",
+   "why": "no",
+   "ready": true,
+   "expect": "role",
+   "off": [
+    "queue"
+   ]
+  },
+  {
+   "do": "on",
+   "who": "mina",
+   "role": "assist_lead",
+   "target": "queue",
+   "why": "",
+   "ready": true,
+   "expect": "reason",
+   "off": [
+    "queue"
+   ]
+  },
+  {
+   "do": "on",
+   "who": "theo",
+   "role": "assist_staff",
+   "target": "queue",
+   "why": "fixed",
+   "ready": true,
+   "expect": "role",
+   "off": [
+    "queue"
+   ]
+  },
+  {
+   "do": "on",
+   "who": "theo",
+   "role": "assist_lead",
+   "target": "queue",
+   "why": "fixed",
+   "ready": true,
+   "expect": "same",
+   "off": [
+    "queue"
+   ]
+  },
+  {
+   "do": "on",
+   "who": "mina",
+   "role": "assist_lead",
+   "target": "queue",
+   "why": "fixed",
+   "ready": true,
+   "expect": "",
+   "off": []
+  },
+  {
+   "do": "off",
+   "who": "mina",
+   "role": "assist_lead",
+   "target": "language:sw",
+   "why": "odd words",
+   "ready": true,
+   "expect": "",
+   "off": [
+    "language:sw"
+   ]
+  },
+  {
+   "do": "on",
+   "who": "ola",
+   "role": "owner",
+   "target": "language:sw",
+   "why": "better",
+   "ready": false,
+   "expect": "bar",
+   "off": [
+    "language:sw"
+   ]
+  },
+  {
+   "do": "on",
+   "who": "ola",
+   "role": "owner",
+   "target": "language:sw",
+   "why": "better",
+   "ready": true,
+   "expect": "",
+   "off": []
+  },
+  {
+   "do": "on",
+   "who": "ola",
+   "role": "owner",
+   "target": "language:sw",
+   "why": "again",
+   "ready": true,
+   "expect": "already",
+   "off": []
+  }
+ ]
+}

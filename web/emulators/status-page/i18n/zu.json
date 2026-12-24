@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
+ "source_sha256": "6253de3e28c11365525ed81e02cff65d0e15f437d8fc8a8b658175005f21baba",
  "texts": {
   "stu_affects": "Kuthinta",
   "stu_all_normal": "Zonke izinsizakalo zisebenza ngokujwayelekile.",
@@ -95,6 +95,18 @@
   "stu_x_done": "Sivuselele isitifiketi sahlola isifunda ngasinye.",
   "stu_x_effect": "Ukungena okusha kwehlulekile. Amadivayisi abesevele engenile aqhubeke nokusebenza.",
   "title": "Ikhasi lesimo sezinsizakalo",
-  "stu_mine": "Okulandelayo"
+  "stu_mine": "Okulandelayo",
+  "stu_sc_title": "Sizigcina kanjani izithembiso zethu",
+  "stu_sc_note": "Kubalwa uhlelo, akukaze kuthayishwe. Kubalwa kuphela izithembiso esezifike isikhathi, futhi inyanga esehluleke kuyo ihlala lapha.",
+  "stu_sc_m_support": "Umuntu uphendula isicelo sosizo ngesikhathi",
+  "stu_sc_m_safety": "Umuntu ubheka umbiko wokuphepha ngesikhathi",
+  "stu_sc_m_wrong": "Impendulo engalungile ihlolwa ngesikhathi",
+  "stu_sc_m_review": "Okwenzekile kushicilelwa ngesikhathi",
+  "stu_sc_working": "Izinsizakalo zethu bezisebenza",
+  "stu_sc_kept": "Kugcinwe ezingu-{kept} kwezingu-{n} ({percent}%)",
+  "stu_sc_few": "Ngaphansi kuka-5, ngakho asikho isibalo esiboniswayo",
+  "stu_sc_none": "Akukho obekufike isikhathi",
+  "stu_sc_more": "Bonisa izinyanga ezedlule",
+  "stu_sc_less": "Bonisa le nyanga kuphela"
  }
 }

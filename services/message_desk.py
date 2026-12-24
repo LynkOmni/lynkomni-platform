@@ -168,7 +168,8 @@ class MessageDesk:
         s.tokens[secrethash.lookup_digest(tok)] = {"merchant": m, "record": record, "until": now + SYS["reply_email"]["token_days"] * 86400}
         return PATTERNS["reply"].replace("{token}", tok)
 
-    def reply_email(s, token, text, now):
+    def reply_email(s, token, text, now, attachments=(), sender_email="", event_id=None):
+        """An answer by email lands where its own address belongs; its files join the same conversation, each checked first (ATTACH UPDATE 94)."""
         t = s.tokens.get(secrethash.lookup_digest(token or ""))
         if not t or now > t["until"]:
             return {"state": "refused", "reason": "unknown_or_old_address"}
@@ -179,7 +180,16 @@ class MessageDesk:
         else:
             s.threads.setdefault((t["merchant"], t["record"]), []).append({"from": "email", "at": now, "text": text})
         s._emit(t["merchant"], "MessageReplied", {"channel": "email", "lands_in": where, "record": t["record"], "text_sha256": _sha(text or "")})
-        return {"state": "landed", "lands_in": where, "record": t["record"]}
+        out = {"state": "landed", "lands_in": where, "record": t["record"]}
+        if attachments:
+            files = list(attachments)
+            if len(files) > SYS["email_in"]["max_attachments"]:
+                return {**out, "files": [], "files_refused": "too_many_attachments"}
+            try:
+                out["files"] = s.p.attachments.by_email(t["record"], sender_email, files, event_id or _sha((text or "") + str(now)))
+            except KeyError:                                     # an invoice thread or a case with no conversation: its files are asked for by link
+                out.update(files=[], files_refused="no_conversation")
+        return out
 
     def thread(s, m, record):
         return list(s.threads.get((m, record), ()))

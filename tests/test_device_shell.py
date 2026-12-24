@@ -18,7 +18,7 @@ except ImportError:          # pragma: no cover
     sync_playwright = None
 
 # Devices with the full shell bar (search, help, account, chip), and the state that shows a signed-in screen.
-NAVIGATED = {"pos-terminal": "pin", "counter-tablet": "sell", "kitchen-screen": None, "bet-counter": "home", "rider-phone": "list", "motion-driver-phone": "home", "guard-patrol-phone": "round", "health-clinic": "waiting", "health-pharmacy": "todo", "health-laboratory": "todo", "motion-map": "map", "motion-tracker-phone": "sharing", "sentry-control-room": "board", "motion-dispatch-desk": "board", "stock-scanner": "list", "owner-web": None}
+NAVIGATED = {"pos-terminal": "pin", "counter-tablet": "sell", "kitchen-screen": None, "bet-counter": "home", "rider-phone": "list", "motion-driver-phone": "home", "guard-gate-post": "board", "guard-patrol-phone": "round", "health-clinic": "waiting", "health-pharmacy": "todo", "health-laboratory": "todo", "motion-map": "map", "motion-tracker-phone": "sharing", "sentry-control-room": "board", "motion-dispatch-desk": "board", "stock-scanner": "list", "owner-web": None}
 NOT_NAVIGATED = ("customer-display", "vcard-card", "mesh-relay", "track-page", "lynk-kiosk", "lynk-dscreen", "lynk-cdisplay", "queue-page", "survey-page", "files-signing", "status-page", "help-center", "map-app", "support-page", "safety-page", "pay-page", "shop-page", "health-my")
 ACCOUNT_PAGES = {"health-my"}                    # a person's own pages, on account.lynkomni.com
 PROMO = re.compile(r"powered by|sponsored|promot", re.I)
@@ -129,6 +129,37 @@ class ShellParts(unittest.TestCase):
                         pg.click(f'.dsh-panel [data-act="help:article:{a}"]'); self.assertGreater(len(pg.inner_text(".dsh-panel .help-panel")), 80); pg.click(".dsh-x"); pg.click('[data-act="dsh:help"]')
                     self.assertEqual(errors, []); b.close()
 
+    def test_learn_this_screen_points_at_each_part_and_presses_nothing(self):
+        """Build section 6 (ACADEMY UPDATE 78.10): a short lesson from the screen itself; the sheet never lies over the part it speaks about."""
+        covers = """() => { const a = document.querySelector('.mo-found').getBoundingClientRect(), b = document.querySelector('.ln-scrim .dsh-panel').getBoundingClientRect();
+            const y = a.top + a.height / 2, x = a.left + a.width / 2; return y > b.top && y < b.bottom && x > b.left && x < b.right; }"""
+        with sync_playwright() as p:
+            for emu, state in {**NAVIGATED, "merchant-phone": "stock"}.items():
+                with self.subTest(emu):
+                    b, pg, errors = open_page(p, emu)
+                    if emu == "merchant-phone":
+                        pg.wait_for_selector("html[data-ready]"); pg.evaluate(f"__go({json.dumps(state)})")
+                    else:
+                        pg.click('[data-act="dsh:localeok"]')
+                        if state == "pin":
+                            for k in ("d1", "d2", "d3", "d4", "enter"): pg.click(f'.keypad [data-act="{k}"]')
+                        elif state: jump(pg, emu, state)
+                    before = pg.text_content("#address") if pg.locator("#address").count() else ""
+                    pg.click('[data-act="dsh:help"]'); pg.click('.dsh-panel [data-act="help:article:learn"]')
+                    parts = 0; questions = 0
+                    for _ in range(12):
+                        if pg.locator('.ln-panel [data-act="dsh:close"]').count(): break
+                        if pg.locator(".ln-choice").count():
+                            questions += 1; self.assertTrue(pg.locator('[data-act="dsh:learn:next"]').is_disabled(), "a question waits for its answer")
+                            pg.click('.ln-choice >> nth=0'); self.assertEqual(pg.locator(".ln-choice.right").count(), 1)
+                        elif pg.locator(".mo-found").count():
+                            parts += 1; self.assertEqual(pg.locator(".mo-found").count(), 1); self.assertFalse(pg.evaluate(covers), pg.inner_text(".ln-panel h3"))
+                        pg.click('[data-act="dsh:learn:next"]')
+                    self.assertGreaterEqual(parts, 1); self.assertGreaterEqual(questions, 1); self.assertEqual(pg.locator(".mo-found").count(), 0)
+                    if before: self.assertEqual(pg.text_content("#address"), before, "nothing was pressed")
+                    pg.click('.ln-panel [data-act="dsh:close"]'); self.assertEqual(pg.locator(".dsh-panel").count(), 0)
+                    self.assertEqual(errors, []); b.close()
+
     def test_targets_are_44_px_at_full_size(self):
         css = open(os.path.join(ROOT, "web", "device", "deviceshell.css"), encoding="utf-8").read()
         self.assertRegex(css, r"\.dsh-btn \{[^}]*min-width: 44px;[^}]*min-height: 44px")
@@ -157,7 +188,8 @@ class ShellParts(unittest.TestCase):
             for line in open(app, encoding="utf-8"):
                 if "PATH" in line or "path:" in line:
                     for path in re.findall(r'"(/[a-z0-9/_-]*)"', line):
-                        if not path_ok(("account" if emu in ACCOUNT_PAGES else "app") + ".lynkomni.com" + path):
+                        host = "lynkomni.com" if "`lynkomni.com$" in line else "account.lynkomni.com" if emu in ACCOUNT_PAGES else "app.lynkomni.com"   # the help centre stands on the website itself
+                        if not path_ok(host + path):
                             bad.append(f"{emu}: {path}")
         self.assertEqual(bad, [])
 

@@ -22,7 +22,7 @@ export function decide(actionId: string, a: Ask): Decision {
   const x = ACTIONS[actionId];
   if (!x) return { run: false, needs: "refused", class: null, why: "as_why_not_registered" };
   const off = new Set(a.switched_off ?? []);
-  if (off.has(actionId) || off.has(x.area) || off.has(`country:${a.country ?? null}`)) return { run: false, needs: "refused", class: null, why: "as_why_switched_off" };
+  if (off.has("all") || off.has(actionId) || off.has(x.area) || off.has(`country:${a.country ?? null}`)) return { run: false, needs: "refused", class: null, why: "as_why_switched_off" };
   if (!x.roles.includes(a.role)) return { run: false, needs: "refused", class: null, why: "as_why_role" };
   let cls = x.class;
   const lim = x.limits;

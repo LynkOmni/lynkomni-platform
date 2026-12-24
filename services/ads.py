@@ -71,12 +71,13 @@ class Ads:
             reason = "age-sensitive category: allowed only where every target country allows it"
         elif c["category"] in REGULATED and not set(c["countries"]) <= set(c["licensed_in"]):
             reason = "regulated category: advertiser must be licensed in every target country"
-        s.c.store.append(COMPANY, reviewer, "ad.reviewed", {"id": cid, "approved": reason is None, "reason": reason})
+        s.c.store.append(COMPANY, reviewer, "ad.reviewed", {"id": cid, "approved": reason is None, "reason": reason, "by": reviewer})
         return {"approved": reason is None, "reason": reason}
     def _all(s): return {e["payload"]["id"]: e["payload"] for e in s.c.store.of(COMPANY, "ad.campaign")}
     def _active(s):
         ok = {e["payload"]["id"]: e["payload"]["approved"] for e in s.c.store.of(COMPANY, "ad.reviewed")}
-        return {k: v for k, v in s._all().items() if ok.get(k)}
+        d = s.desk()
+        return {k: v for k, v in s._all().items() if ok.get(k) and d.shows(k)}       # approved, and not paused, changed or stopped at the desk
 
     # merchant controls (register merchant_controls)
     def set_ad_free(s, m, on=True): s.c.store.append(m, "server", "ad.plan", {"ad_free": on})
@@ -130,13 +131,54 @@ class Ads:
         c = s._all()[cid]
         return {"advertiser": c["advertiser"], "because": ["this screen's subject" if context else "this kind of screen", "your country"],
                 "never": "your personal data, history or position"}
-    def report_ad(s, m, cid, reason):
-        s.c.store.append(m, "server", "ad.reported", {"campaign_id": cid, "reason": reason})
-        by = {e["merchant"] for e in s.c.store.all_of("ad.reported") if e["payload"]["campaign_id"] == cid}
-        if len(by) >= CAPS["reports_before_pause"] and cid in s._active():
-            s.c.store.append(COMPANY, "server", "ad.reviewed", {"id": cid, "approved": False, "reason": "paused after reports, waiting for a person's review"})
-            return {"paused": True}
-        return {"paused": False}
+    # the Report this ad desk (79.10; core/ad_desk.py): the stored events are replayed, so the desk and the screens never disagree
+    def desk(s):
+        from core.ad_desk import AdDesk
+        d, all_ = AdDesk(), s._all()
+        for e in s.c.store.all_of("ad.reviewed", "ad.reported", "ad.decided", "ad.resent", "ad.appealed", "ad.appeal_answered"):
+            p, at = e["payload"], int(e["payload"].get("at", 0))
+            cid = p.get("campaign_id") or p.get("id")
+            if e["type"] == "ad.reviewed":
+                if p["approved"] and cid not in d.ads: d.add(cid, all_[cid]["advertiser"], p.get("by", "policy"))
+            elif e["type"] == "ad.reported": d.report(cid, e["merchant"], p["reason"], at)
+            elif e["type"] == "ad.decided": d.decide(p["by"], cid, p["outcome"], p["rule"], p["why"], at)
+            elif e["type"] == "ad.resent": d.resend(cid, at)
+            elif e["type"] == "ad.appealed": d.appeal(cid, at)
+            else: d.answer(p["by"], cid, p["answer"], p["why"], at)
+        return d
+    def _try(s, do):
+        """Tries the step on the desk as it stands; a refused step is never written."""
+        d = s.desk(); why = do(d)
+        if why: raise {"missing": KeyError, "own": PermissionError}.get(why, ValueError)(why)
+        return d
+    def report_ad(s, m, cid, reason, at=None):
+        """One report per shop for each look; reports from several different shops pause the advert until a person decides."""
+        at = int(time.time() // 60) if at is None else at
+        d = s.desk(); why = d.report(cid, m, reason, at)
+        if why == "reason": raise ValueError("choose a reason from the list")
+        if not why: s.c.store.append(m, "server", "ad.reported", {"campaign_id": cid, "reason": reason, "at": at})
+        return {"paused": cid in d.ads and not d.shows(cid), "counted": not why}
+    def decide_ad(s, who, cid, outcome, rule, why, at):
+        s._try(lambda d: d.decide(who, cid, outcome, rule, why, at))
+        s.c.store.append(COMPANY, "server", "ad.decided", {"campaign_id": cid, "by": who, "outcome": outcome, "rule": rule, "why": why, "at": at})
+    def resend_ad(s, advertiser, cid, creative, at):
+        """The advertiser changes the words of an advert it was asked to change; it stays off until a person has looked."""
+        c = s._all()[cid]
+        if c["advertiser"] != advertiser: raise PermissionError("not your advert")
+        s._try(lambda d: d.resend(cid, at))
+        s.c.store.append(COMPANY, "server", "ad.campaign", {**c, "creative": creative})
+        s.c.store.append(COMPANY, "server", "ad.resent", {"campaign_id": cid, "at": at})
+    def appeal_ad(s, advertiser, cid, at):
+        if s._all()[cid]["advertiser"] != advertiser: raise PermissionError("not your advert")
+        s._try(lambda d: d.appeal(cid, at))
+        s.c.store.append(COMPANY, "server", "ad.appealed", {"campaign_id": cid, "at": at})
+    def answer_appeal(s, who, cid, answer, why, at):
+        s._try(lambda d: d.answer(who, cid, answer, why, at))
+        s.c.store.append(COMPANY, "server", "ad.appeal_answered", {"campaign_id": cid, "by": who, "answer": answer, "why": why, "at": at})
+    def for_advertiser(s, advertiser):
+        """The advertiser support desk: each of an advertiser's adverts as the advertiser itself reads it; never who reported it."""
+        d = s.desk()
+        return {cid: d.told_advertiser(cid) if cid in d.ads else {"state": "not_approved"} for cid, c in s._all().items() if c["advertiser"] == advertiser}
 
     # serving
     def select(s, m, surface, screen=None, lang="en", context=None, merchant_type=None, today=None, audience=None, workspace=None):
