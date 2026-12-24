@@ -79,7 +79,7 @@ function tiNmea(text: string, device: string, good: LocFix[], bad: TiBad[]): voi
 }
 
 /** JSON with every number kept as it was written. */
-function tiJson(text: string): unknown {
+export function tiJson(text: string): unknown {
   JSON.parse(text);                                                                             // refuses what is not JSON
   return JSON.parse(text.replace(/"(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g, (x) => (x[0] === '"' ? x : `"${x}"`)));
 }

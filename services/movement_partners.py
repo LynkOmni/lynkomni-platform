@@ -71,6 +71,11 @@ class TransportData:
     def leg_status(self, mode, carrier_ref):
         raise NotImplementedError
 
+    def around(self, kind, south, west, north, east):
+        """What ships ("vessel") or aircraft ("aircraft") broadcast about themselves inside a box, satellites included, as
+        (source, text) for core/broadcasts.py. It is shown live and never kept."""
+        raise NotImplementedError
+
 
 class SandboxTransportData(TransportData):
     """SANDBOX: a fixed, clearly labelled sample status for road, rail, sea or air."""
@@ -80,6 +85,14 @@ class SandboxTransportData(TransportData):
         if mode not in self.MODES:
             raise ValueError(f"unknown mode {mode}")
         return {"mode": mode, "carrier_ref": carrier_ref, "step": "on_the_way", "status": "sandbox"}
+
+    def around(self, kind, south, west, north, east):
+        if kind not in ("vessel", "aircraft") or not all(isinstance(x, int) for x in (south, west, north, east)) or south >= north or west >= east:
+            raise ValueError("a kind and a box in whole micro-degrees")
+        lat, lon = (south + north) // 2, (west + east) // 2
+        if kind == "aircraft":
+            return "aircraft_json", '{"aircraft":[{"hex":"000001","flight":"SAMPLE","alt_baro":10000,"gs":250,"track":90,"lat":%d.%06d,"lon":%d.%06d}]}' % (*divmod(abs(lat), 10**6), *divmod(abs(lon), 10**6)) if lat >= 0 and lon >= 0 else '{"aircraft":[]}'
+        return "ais", "!AIVDM,1,1,,B,177KQJ5000G?tO`K>RA1wUbN0TKH,0*5C"
 
 
 class SatelliteMessaging:

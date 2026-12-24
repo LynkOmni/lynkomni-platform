@@ -1559,7 +1559,7 @@
     {
      "id": "ais_network",
      "leader": "More than 13,000 AIS receivers and satellite AIS",
-     "lynkomni": "Other vessels only through a licensed AIS partner (ledger transport_data); own receivers through LynkDriver",
+     "lynkomni": "Ships' own radio messages from the user's receiver, their satellites and the licensed partner are read into one live view that keeps nothing (core/broadcasts.py, ts/src/broadcasts.ts LiveAround); still to come: its page",
      "built": false,
      "build_in": "7B"
     },
@@ -1675,21 +1675,21 @@
     {
      "id": "space_adsb",
      "leader": "Satellite ADS-B with a position every minute, on the top plan",
-     "lynkomni": "Only through a licensed data partner (ledger transport_data)",
+     "lynkomni": "Aircraft positions from satellites come through the licensed partner's door into the same live view (services/movement_partners.py TransportData.around, ts/src/broadcasts.ts); still to come: its page",
      "built": false,
      "build_in": "7B"
     },
     {
      "id": "datalink",
      "leader": "Datalink providers joined to the tracking",
-     "lynkomni": "Not yet: satellite trackers and own ADS-B receivers through LynkDriver and partners",
+     "lynkomni": "The user's own receiver tracks their own aircraft into the location core, and everyone else only live (core/broadcasts.py, LiveAround.hear); still to come: its page",
      "built": false,
      "build_in": "7B"
     },
     {
      "id": "predictions",
      "leader": "Predicted arrival, taxi time and runway from years of data",
-     "lynkomni": "Not yet: an arrival time with its reasons, labelled an estimate; marked as waiting for real data",
+     "lynkomni": "The arrival in its parts, to take-off, in the air and to the stand, from the pilots' confirmed logs with how many stand behind each (ts/src/airlive.ts predict); no runway is guessed; still to come: its page",
      "built": false,
      "build_in": "7B"
     },
@@ -1703,7 +1703,7 @@
     {
      "id": "weather_maps",
      "leader": "Premium weather and maps",
-     "lynkomni": "Not yet: through weather and chart partners, advisory only",
+     "lynkomni": "The partner's forecast at both ends of a flight read against the owner's own wind, visibility and cloud limits (ts/src/airlive.ts weather), never called safe; still to come: its page; charts wait for a chart partner",
      "built": false,
      "build_in": "7B"
     },
