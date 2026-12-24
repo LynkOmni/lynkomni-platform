@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "6b0853ade71b4ad12c3fd5c45f9c573f057461ea9b6b65a3d050b0cec6c804b4",
+ "source_sha256": "f86a1cbe1208e3641983259a6e9211839a7cd49a312680514f59022107a13908",
  "texts": {
   "account": "Tài khoản",
   "active": "Đang hoạt động",
@@ -261,7 +261,7 @@
   "it_directory": "Danh sách khách hàng",
   "it_documents": "Tài liệu & chữ ký",
   "it_drafts": "Bản nháp",
-  "it_driving": "Lái xe an toàn",
+  "it_driving": "Xe",
   "it_evidence_packs": "Gói bằng chứng",
   "it_expenses": "Chi phí",
   "it_export": "Xuất",

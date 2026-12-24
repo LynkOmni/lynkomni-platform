@@ -7,6 +7,7 @@
  *  invoice never changes (credit note instead); an electronic payment counts only when the provider confirms; a bank match and
  *  a lead score are suggestions; an estimate is always labelled; a measure that divides by zero shows nothing; a branch role
  *  sees only its branch; groups below the minimum are hidden. */
+import { flMinor } from "./fleetlive.js";
 import { deliverOutput, OUTPUT_KINDS, screenDoc, withOutputs } from "./outputs.js";
 import type { OutputKind } from "./outputs.js";
 import { OFFICE_PAGES } from "./officepages.js";
@@ -239,7 +240,7 @@ export class OfficeView {
     this.fw = new FwView({ t: c.t, icon: c.icon, today: c.today, money: c.money });
     this.gr = new GrView({ t: c.t, icon: c.icon, today: c.today, money: c.money });
     this.gd = new GuardView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today) });
-    this.dv = new DriveView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today) });
+    this.dv = new DriveView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), books: () => this.acc.books, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0) });
     this.tc = new TraceView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), currency: () => this.acc.books.gl.entity.currency, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => Number(x) * 10 ** (apMajorText(0, cur).split(".")[1]?.length ?? 0) });
     this.gw = new GwView({ t: c.t, icon: c.icon, today: c.today, grow: () => this.gr.X });
     this.cd = new CdView({ t: c.t, icon: c.icon, today: c.today, crm: () => this.crm.crm, crmSample: () => { this.crm.act("of:crm:sample"); this.crm.takeJump(); }, grow: () => this.gr.X, forms: () => this.gw.X,

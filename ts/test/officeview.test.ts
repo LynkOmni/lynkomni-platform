@@ -879,4 +879,16 @@ test("LynkMotion: a week seen by the driver first, why it happened, tips, the ho
   act("confirm"); assert.ok(clean("dv_hours").includes(EN["ct_why_reason"]!)); put("dreason", "Loading"); act("confirm"); assert.equal(v.dv.X.days.length, 2);
   // the rule: one writes it, another approves it
   who("eric"); for (const [k, x] of [["drive_day_s", "9:00"], ["drive_unbroken_s", "4:30"], ["break_s", "0:45"], ["rest_s", "11:00"], ["drive_week_s", "48:00"], ["src", "Policy 2"]]) put(k!, x!); act("rule"); const r = v.dv.X.rules.at(-1)!; act(`approve:${r.id}`); assert.ok(clean("dv_hours").includes(EN["dv_why_someone"]!)); assert.equal(r.ok, null); who("grace"); act(`approve:${r.id}`); assert.equal(v.dv.X.limits()!.drive_unbroken_s, 4.5 * 3600);
+  // vehicles, fuel and costs, and questions (the sample's own figures, worked by hand from its litres and trips)
+  who("grace"); const fv = (a: string): boolean => act(`fv:${a}`), typed = (k: string, x: string): boolean => v.input(`of:dv:fv:f:${k}`, x), M = v.dv.motion;
+  h = clean("dv_fleet"); assert.ok(h.includes(EN["dv_unsafe"]!) && h.includes(EN["dv_service_soon"]!) && h.includes(EN["dv_nobody"]!));
+  typed("unit", M.units[3]!.id); typed("driver", "Samuel"); fv(`give:${M.units[3]!.id}`); h = clean("dv_fleet"); assert.ok(h.includes(EN["dv_why_unsafe"]!) && h.includes(EN["dv_eg_fault"]!), "an unsafe vehicle is not given out");
+  const c0 = M.checks[0]!; fv(`fixed:${c0.id}:brakes`); fv(`clear:${c0.id}:brakes`); fv(`give:${M.units[3]!.id}`); assert.equal(M.driverAt(M.units[3]!.id, v.dv.now), "Samuel");
+  h = clean("dv_costs"); assert.ok(h.includes(EN["dv_ck_over_tank"]!) && h.includes("T-318") === false && h.includes(EN["dv_not_sent"]!));
+  const left = v.dv.fleet.F.toSend(v.dv.fleet.F.span("this_month").from.slice(0, 7), "grace"), repair = M.costs.find((x) => x.ref === "G-88")!; fv(`there:${repair.id}`); typed("thereref", "B-12"); fv("thereok"); assert.equal(v.dv.fleet.F.stateOf(repair), "there");
+  fv(`send:${v.dv.fleet.F.span("this_month").from.slice(0, 7)}`); h = clean("dv_costs"); assert.ok(h.includes(EN["ts_ok_sent"]!) && h.includes(EN["of_state_awaiting_approval"]!)); assert.equal(v.dv.fleet.F.batches[0]!.costs.length, left.length - 1);
+  typed("famount", "abc"); fv("fill"); assert.ok(clean("dv_costs").includes(EN["dv_why_litres"]!)); const n0 = M.fills.length; typed("famount", "30,5"); typed("fcost", "45.10"); fv("fill"); assert.equal(M.fills.length, n0 + 1); assert.equal(M.fills.at(-1)!.amount, 30_500);
+  typed("q", EN["dv_q_unsafe"]!); fv("ask"); assert.ok(clean("dv_ask").includes(EN["sd_none"]!)); typed("q", "Is Paul a bad driver?"); fv("ask"); assert.ok(clean("dv_ask").includes(EN["dv_about_driver"]!));
+  fv("q:papers"); h = clean("dv_ask"); assert.ok(h.includes(t("dv_days_left", { n: 12 })) && h.includes(t("dv_from_records", { n: 1 })));
+  who("Paul"); h = clean("dv_costs"); assert.ok(!h.includes(EN["fa_col_costs"]!) && h.includes(EN["dv_add_fill"]!), "a driver adds a fill and never sees the costs"); for (const p of DV_PAGES) clean(p);
 });

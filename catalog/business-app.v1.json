@@ -928,9 +928,13 @@
    "blueprint": "91 (LOCATION UPDATE)",
    "service_section": "7B",
    "items": [
-    "dv_hours"
+    "dv_fleet",
+    "dv_costs",
+    "dv_drive",
+    "dv_hours",
+    "dv_ask"
    ],
-   "path": "/motion/drivers"
+   "path": "/motion/land"
   },
   {
    "id": "contact_centre",

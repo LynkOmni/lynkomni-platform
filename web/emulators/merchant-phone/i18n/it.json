@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "6b0853ade71b4ad12c3fd5c45f9c573f057461ea9b6b65a3d050b0cec6c804b4",
+ "source_sha256": "f86a1cbe1208e3641983259a6e9211839a7cd49a312680514f59022107a13908",
  "texts": {
   "account": "Account",
   "active": "Attivo",
@@ -261,7 +261,7 @@
   "it_directory": "Elenco clienti",
   "it_documents": "Documenti e firma",
   "it_drafts": "Bozze",
-  "it_driving": "Guida sicura",
+  "it_driving": "Veicoli",
   "it_evidence_packs": "Pacchetti di prove",
   "it_expenses": "Spese",
   "it_export": "Esporta",

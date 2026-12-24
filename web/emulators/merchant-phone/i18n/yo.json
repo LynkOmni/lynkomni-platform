@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "6b0853ade71b4ad12c3fd5c45f9c573f057461ea9b6b65a3d050b0cec6c804b4",
+ "source_sha256": "f86a1cbe1208e3641983259a6e9211839a7cd49a312680514f59022107a13908",
  "texts": {
   "account": "Àkọọ́lẹ̀",
   "active": "Ó ń ṣiṣẹ́",
@@ -261,7 +261,7 @@
   "it_directory": "Àkójọ oníbàárà",
   "it_documents": "Ìwé àti ìbuwọ́lù",
   "it_drafts": "Àwọn àkọsílẹ̀",
-  "it_driving": "Wíwakọ̀ láìléwu",
+  "it_driving": "Àwọn ọkọ̀",
   "it_evidence_packs": "Àpò ẹ̀rí",
   "it_expenses": "Ìnáwó",
   "it_export": "Gbígbé jáde",

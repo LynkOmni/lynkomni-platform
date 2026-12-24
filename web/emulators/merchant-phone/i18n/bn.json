@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "6b0853ade71b4ad12c3fd5c45f9c573f057461ea9b6b65a3d050b0cec6c804b4",
+ "source_sha256": "f86a1cbe1208e3641983259a6e9211839a7cd49a312680514f59022107a13908",
  "texts": {
   "account": "অ্যাকাউন্ট",
   "active": "সক্রিয়",
@@ -261,7 +261,7 @@
   "it_directory": "গ্রাহক তালিকা",
   "it_documents": "নথি ও স্বাক্ষর",
   "it_drafts": "খসড়া",
-  "it_driving": "নিরাপদ গাড়ি চালানো",
+  "it_driving": "গাড়ি",
   "it_evidence_packs": "প্রমাণের প্যাক",
   "it_expenses": "খরচ",
   "it_export": "রপ্তানি",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "6b0853ade71b4ad12c3fd5c45f9c573f057461ea9b6b65a3d050b0cec6c804b4",
+ "source_sha256": "f86a1cbe1208e3641983259a6e9211839a7cd49a312680514f59022107a13908",
  "texts": {
   "account": "Hesap",
   "active": "Etkin",
@@ -261,7 +261,7 @@
   "it_directory": "Müşteri listesi",
   "it_documents": "Belgeler ve imza",
   "it_drafts": "Taslaklar",
-  "it_driving": "Güvenli sürüş",
+  "it_driving": "Araçlar",
   "it_evidence_packs": "Kanıt paketleri",
   "it_expenses": "Giderler",
   "it_export": "Dışa aktar",

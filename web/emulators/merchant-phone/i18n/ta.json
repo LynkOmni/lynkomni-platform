@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "6b0853ade71b4ad12c3fd5c45f9c573f057461ea9b6b65a3d050b0cec6c804b4",
+ "source_sha256": "f86a1cbe1208e3641983259a6e9211839a7cd49a312680514f59022107a13908",
  "texts": {
   "account": "கணக்கு",
   "active": "செயலில்",
@@ -261,7 +261,7 @@
   "it_directory": "வாடிக்கையாளர் பட்டியல்",
   "it_documents": "ஆவணங்கள் மற்றும் கையொப்பம்",
   "it_drafts": "வரைவுகள்",
-  "it_driving": "பாதுகாப்பான ஓட்டுதல்",
+  "it_driving": "வாகனங்கள்",
   "it_evidence_packs": "சான்றுத் தொகுப்புகள்",
   "it_expenses": "செலவுகள்",
   "it_export": "ஏற்றுமதி",

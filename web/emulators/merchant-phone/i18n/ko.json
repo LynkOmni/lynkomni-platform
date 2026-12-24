@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "6b0853ade71b4ad12c3fd5c45f9c573f057461ea9b6b65a3d050b0cec6c804b4",
+ "source_sha256": "f86a1cbe1208e3641983259a6e9211839a7cd49a312680514f59022107a13908",
  "texts": {
   "account": "계정",
   "active": "활성",
@@ -261,7 +261,7 @@
   "it_directory": "고객 목록",
   "it_documents": "문서 및 서명",
   "it_drafts": "초안",
-  "it_driving": "안전 운전",
+  "it_driving": "차량",
   "it_evidence_packs": "증빙 묶음",
   "it_expenses": "지출",
   "it_export": "내보내기",

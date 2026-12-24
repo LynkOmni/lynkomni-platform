@@ -24,9 +24,9 @@ export const OFFICE_PAGES: Record<OfficeService, readonly { id: string; slot: st
   // LynkTrace (section 7B): shipments, delivery times, details to check, carriers and their offers, and what is shown outside
   lynktrace: [{ id: "tc_shipments", slot: "overview" }, { id: "tc_windows", slot: "list" }, { id: "tc_checks", slot: "list" }, { id: "tc_offers", slot: "settings" }, { id: "tc_shared", slot: "settings" }],
   // LynkMotion (section 7B): safe driving, seen by the driver first, and driving hours
-  lynkmotion_land: [{ id: "dv_drive", slot: "overview" }, { id: "dv_hours", slot: "list" }],
+  lynkmotion_land: [{ id: "dv_fleet", slot: "overview" }, { id: "dv_costs", slot: "list" }, { id: "dv_drive", slot: "list" }, { id: "dv_hours", slot: "list" }, { id: "dv_ask", slot: "reports" }],
 };
-export const OFFICE_PATHS: Record<OfficeService, string> = { lynkacc: "/accounting", lynkinv: "/invoicing", lynkcrm: "/crm", lynkstat: "/analytics", lynkchat: "/chat", lynksurvey: "/survey", lynkassist: "/assistant", lynkflow: "/business/automations", lynkgrow: "/marketing/campaigns", lynkguard: "/guard", lynktrace: "/tracking", lynkmotion_land: "/motion/drivers" };
+export const OFFICE_PATHS: Record<OfficeService, string> = { lynkacc: "/accounting", lynkinv: "/invoicing", lynkcrm: "/crm", lynkstat: "/analytics", lynkchat: "/chat", lynksurvey: "/survey", lynkassist: "/assistant", lynkflow: "/business/automations", lynkgrow: "/marketing/campaigns", lynkguard: "/guard", lynktrace: "/tracking", lynkmotion_land: "/motion/land" };
 export type WorkService = "lynkhr" | "lynkproject" | "lynkfiles";
 export const WORK_SERVICES: readonly WorkService[] = ["lynkhr", "lynkproject", "lynkfiles"];
 export const WORK_PATHS: Record<WorkService, string> = { lynkhr: "/hr", lynkproject: "/project", lynkfiles: "/files" };

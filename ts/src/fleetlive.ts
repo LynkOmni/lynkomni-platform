@@ -25,6 +25,8 @@ const flFold = (s: string): string => s.normalize("NFKD").replace(/\p{M}/gu, "")
 const flPairs = (s: string): Set<string> => { const out = new Set<string>(); for (const w of flFold(s).split(" ")) { const c = [...w]; if (c.length === 1) out.add(w); for (let i = 0; i + 1 < c.length; i++) out.add(c[i]! + c[i + 1]!); } return out; };
 /** A typed amount such as 42.5 or 42,5 as whole thousandths, or null. Never a guess. */
 export function flMilli(text: string): number | null { const m = /^(\d{1,6})(?:[.,](\d{1,3}))?$/.exec(text.trim()); return m ? Number(m[1]) * 1000 + Number((m[2] ?? "").padEnd(3, "0")) : null; }
+/** A typed amount as whole minor units of a currency with this many decimals, or null. */
+export function flMinor(text: string, decimals: number): number | null { const m = /^(\d{1,12})(?:[.,](\d+))?$/.exec(text.trim()); return m && (m[2] ?? "").length <= decimals ? Number(`${m[1]}${(m[2] ?? "").padEnd(decimals, "0")}`) : null; }
 
 export class LiveFleet {
   batches: FlBatch[] = [];

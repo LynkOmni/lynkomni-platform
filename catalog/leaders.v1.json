@@ -1427,9 +1427,9 @@
     {
      "id": "fuel_and_costs",
      "leader": "Fuel reports",
-     "lynkomni": "Not yet: fuel, tolls and costs for each unit, posted to LynkAcc once",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Fuel use between full fills, odd fills shown, every cost of a vehicle with its cost per km, and each cost to LynkAcc once for a second person",
+     "built": true,
+     "where": "ts/src/fleetlive.ts and ts/src/fleetview.ts (ts/test/fleetlive.test.ts)"
     },
     {
      "id": "safety_coaching",
@@ -1455,9 +1455,9 @@
     {
      "id": "ask_the_fleet",
      "leader": "A generative AI assistant answers questions about the fleet",
-     "lynkomni": "Not yet: LynkAssist answers from the fleet's own records with links, never decides about a person",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Questions typed in the person's own language, answered only from the fleet's records with how many stand behind each figure; never about a driver",
+     "built": true,
+     "where": "ts/src/fleetlive.ts and ts/src/fleetview.ts (ts/test/fleetlive.test.ts)"
     },
     {
      "id": "driving_hours",

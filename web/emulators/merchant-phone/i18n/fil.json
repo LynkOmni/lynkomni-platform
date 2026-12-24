@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "6b0853ade71b4ad12c3fd5c45f9c573f057461ea9b6b65a3d050b0cec6c804b4",
+ "source_sha256": "f86a1cbe1208e3641983259a6e9211839a7cd49a312680514f59022107a13908",
  "texts": {
   "account": "Account",
   "active": "Aktibo",
@@ -261,7 +261,7 @@
   "it_directory": "Listahan ng customer",
   "it_documents": "Mga dokumento at pirma",
   "it_drafts": "Mga draft",
-  "it_driving": "Ligtas na pagmamaneho",
+  "it_driving": "Mga sasakyan",
   "it_evidence_packs": "Mga evidence pack",
   "it_expenses": "Mga gastos",
   "it_export": "Export",
