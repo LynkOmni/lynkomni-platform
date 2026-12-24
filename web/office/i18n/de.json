@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
+ "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -8912,6 +8912,8 @@
   "gd_herd_names": "Namen, mit Komma getrennt",
   "gd_herd_rule": "Sie erfahren es, wenn eines das Gebiet verlässt.",
   "gd_ty_animal": "Tier",
-  "gd_why_area": "Geben Sie die Mitte wie -1.95, 30.06 und eine Entfernung von 20 bis 500000 m ein."
+  "gd_why_area": "Geben Sie die Mitte wie -1.95, 30.06 und eine Entfernung von 20 bis 500000 m ein.",
+  "crl_ev_job_done": "Besuch erledigt",
+  "crl_ev_job_failed": "Besuch nicht abgeschlossen"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
+ "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
  "texts": {
   "acl_accounts_added": "계정 {n}개를 추가했습니다.",
   "acl_accounts_how": "필요한 만큼 계정을 추가하세요: 한 행에 하나씩 입력하거나, 행을 추가하거나, 스프레드시트에서 붙여 넣으세요.",
@@ -8912,6 +8912,8 @@
   "gd_herd_names": "이름(쉼표로 구분)",
   "gd_herd_rule": "한 마리라도 구역을 벗어나면 알려 드립니다.",
   "gd_ty_animal": "동물",
-  "gd_why_area": "한가운데를 -1.95, 30.06처럼, 거리를 20에서 500000미터로 입력하세요."
+  "gd_why_area": "한가운데를 -1.95, 30.06처럼, 거리를 20에서 500000미터로 입력하세요.",
+  "crl_ev_job_done": "방문 완료",
+  "crl_ev_job_failed": "방문이 완료되지 않음"
  }
 }

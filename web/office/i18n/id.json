@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
+ "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -8912,6 +8912,8 @@
   "gd_herd_names": "Nama, dipisahkan dengan koma",
   "gd_herd_rule": "Anda diberi tahu saat salah satunya keluar dari area.",
   "gd_ty_animal": "Hewan",
-  "gd_why_area": "Ketik titik tengah seperti -1.95, 30.06 dan jarak dari 20 sampai 500000 m."
+  "gd_why_area": "Ketik titik tengah seperti -1.95, 30.06 dan jarak dari 20 sampai 500000 m.",
+  "crl_ev_job_done": "Kunjungan selesai",
+  "crl_ev_job_failed": "Kunjungan tidak selesai"
  }
 }

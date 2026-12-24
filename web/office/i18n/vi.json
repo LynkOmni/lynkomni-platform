@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
+ "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -8912,6 +8912,8 @@
   "gd_herd_names": "Tên, cách nhau bằng dấu phẩy",
   "gd_herd_rule": "Bạn được báo khi một con rời khỏi khu vực.",
   "gd_ty_animal": "Động vật",
-  "gd_why_area": "Nhập điểm giữa như -1.95, 30.06 và khoảng cách từ 20 đến 500000 m."
+  "gd_why_area": "Nhập điểm giữa như -1.95, 30.06 và khoảng cách từ 20 đến 500000 m.",
+  "crl_ev_job_done": "Đã thăm xong",
+  "crl_ev_job_failed": "Chuyến thăm chưa hoàn thành"
  }
 }

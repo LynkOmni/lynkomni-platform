@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
+ "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -8912,6 +8912,8 @@
   "gd_herd_names": "Names, with a comma between them",
   "gd_herd_rule": "You are told when one of them leaves the area.",
   "gd_ty_animal": "Animal",
-  "gd_why_area": "Type the middle like -1.95, 30.06 and a distance from 20 to 500000 m."
+  "gd_why_area": "Type the middle like -1.95, 30.06 and a distance from 20 to 500000 m.",
+  "crl_ev_job_done": "Visit done",
+  "crl_ev_job_failed": "Visit not completed"
  }
 }

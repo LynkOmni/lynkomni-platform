@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
+ "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -8912,6 +8912,8 @@
   "gd_herd_names": "名稱，用逗號隔開",
   "gd_herd_rule": "有動物離開區域時會通知您。",
   "gd_ty_animal": "動物",
-  "gd_why_area": "請這樣輸入中心：-1.95, 30.06，距離為 20 到 500000 公尺。"
+  "gd_why_area": "請這樣輸入中心：-1.95, 30.06，距離為 20 到 500000 公尺。",
+  "crl_ev_job_done": "到訪已完成",
+  "crl_ev_job_failed": "到訪未完成"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
+ "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiungi tutti i conti che ti servono: scrivine uno per riga, aggiungi righe o incollali da un foglio di calcolo.",
@@ -8912,6 +8912,8 @@
   "gd_herd_names": "Nomi, separati da una virgola",
   "gd_herd_rule": "Viene avvisato quando uno esce dalla zona.",
   "gd_ty_animal": "Animale",
-  "gd_why_area": "Scriva il centro come -1.95, 30.06 e una distanza da 20 a 500000 m."
+  "gd_why_area": "Scriva il centro come -1.95, 30.06 e una distanza da 20 a 500000 m.",
+  "crl_ev_job_done": "Visita effettuata",
+  "crl_ev_job_failed": "Visita non completata"
  }
 }

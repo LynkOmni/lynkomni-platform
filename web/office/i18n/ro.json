@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
+ "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -8912,6 +8912,8 @@
   "gd_herd_names": "Nume, separate prin virgulă",
   "gd_herd_rule": "Sunteți anunțat când unul iese din zonă.",
   "gd_ty_animal": "Animal",
-  "gd_why_area": "Scrieți mijlocul ca -1.95, 30.06 și o distanță de la 20 la 500000 m."
+  "gd_why_area": "Scrieți mijlocul ca -1.95, 30.06 și o distanță de la 20 la 500000 m.",
+  "crl_ev_job_done": "Vizită efectuată",
+  "crl_ev_job_failed": "Vizită nefinalizată"
  }
 }

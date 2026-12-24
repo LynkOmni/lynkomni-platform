@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
+ "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -8912,6 +8912,8 @@
   "gd_herd_names": "Navn, med komma mellom",
   "gd_herd_rule": "Du får beskjed når ett av dem forlater området.",
   "gd_ty_animal": "Dyr",
-  "gd_why_area": "Skriv midten som -1.95, 30.06 og en avstand fra 20 til 500000 m."
+  "gd_why_area": "Skriv midten som -1.95, 30.06 og en avstand fra 20 til 500000 m.",
+  "crl_ev_job_done": "Besøket er utført",
+  "crl_ev_job_failed": "Besøket ble ikke fullført"
  }
 }

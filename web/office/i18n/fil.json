@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
+ "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -8912,6 +8912,8 @@
   "gd_herd_names": "Mga pangalan, may kuwit sa pagitan",
   "gd_herd_rule": "Sasabihan ka kapag may lumabas sa lugar.",
   "gd_ty_animal": "Hayop",
-  "gd_why_area": "I-type ang gitna gaya ng -1.95, 30.06 at layong mula 20 hanggang 500000 m."
+  "gd_why_area": "I-type ang gitna gaya ng -1.95, 30.06 at layong mula 20 hanggang 500000 m.",
+  "crl_ev_job_done": "Tapos na ang pagbisita",
+  "crl_ev_job_failed": "Hindi natapos ang pagbisita"
  }
 }

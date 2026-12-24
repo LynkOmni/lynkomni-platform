@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
+ "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
  "texts": {
   "acl_accounts_added": "Ua faaopoopo teugatupe e {n}.",
   "acl_accounts_how": "Faaopoopo teugatupe e tele e te manaʻomia: tusi taitasi i se laina, faaopoopo laina, pe faapipii mai se laupepa fuainumera.",
@@ -8912,6 +8912,8 @@
   "gd_herd_names": "Igoa, ma se koma i le va",
   "gd_herd_rule": "E taʻu atu iā te oe pe a alu ese se tasi mai le vaega.",
   "gd_ty_animal": "Manu",
-  "gd_why_area": "Lolomi le ogatotonu pei o le -1.95, 30.06 ma se mamao mai le 20 i le 500000 m."
+  "gd_why_area": "Lolomi le ogatotonu pei o le -1.95, 30.06 ma se mamao mai le 20 i le 500000 m.",
+  "crl_ev_job_done": "Ua maeʻa le asiasiga",
+  "crl_ev_job_failed": "E leʻi maeʻa le asiasiga"
  }
 }

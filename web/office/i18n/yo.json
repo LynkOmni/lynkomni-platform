@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
+ "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -8912,6 +8912,8 @@
   "gd_herd_names": "Àwọn orúkọ, pẹ̀lú àmì ìdánudúró láàárín wọn",
   "gd_herd_rule": "A ó sọ fún ọ nígbà tí ọ̀kan bá kúrò ní agbègbè náà.",
   "gd_ty_animal": "Ẹranko",
-  "gd_why_area": "Kọ àárín náà bíi -1.95, 30.06 àti ìjìnnà láti 20 sí 500000 m."
+  "gd_why_area": "Kọ àárín náà bíi -1.95, 30.06 àti ìjìnnà láti 20 sí 500000 m.",
+  "crl_ev_job_done": "Ìbẹ̀wò ti parí",
+  "crl_ev_job_failed": "Ìbẹ̀wò kò parí"
  }
 }

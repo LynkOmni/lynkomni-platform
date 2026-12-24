@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
+ "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -8912,6 +8912,8 @@
   "gd_herd_names": "Sutikuna, comawan rakisqa",
   "gd_herd_rule": "Huk uywa kitimanta lluqsiptin willasqaykiku.",
   "gd_ty_animal": "Uywa",
-  "gd_why_area": "Chawpinta -1.95, 30.06 hina qillqay, karu kaynintapas 20 manta 500000 m kama."
+  "gd_why_area": "Chawpinta -1.95, 30.06 hina qillqay, karu kaynintapas 20 manta 500000 m kama.",
+  "crl_ev_job_done": "Watukuyqa tukusqañam",
+  "crl_ev_job_failed": "Watukuyqa manam tukusqachu"
  }
 }

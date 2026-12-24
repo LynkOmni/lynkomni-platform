@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
+ "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -8912,6 +8912,8 @@
   "gd_herd_names": "Adlar, aralarında virgülle",
   "gd_herd_rule": "Biri alandan çıkınca size haber verilir.",
   "gd_ty_animal": "Hayvan",
-  "gd_why_area": "Ortayı -1.95, 30.06 gibi ve 20 ile 500000 m arasında bir mesafe yazın."
+  "gd_why_area": "Ortayı -1.95, 30.06 gibi ve 20 ile 500000 m arasında bir mesafe yazın.",
+  "crl_ev_job_done": "Ziyaret tamamlandı",
+  "crl_ev_job_failed": "Ziyaret tamamlanmadı"
  }
 }

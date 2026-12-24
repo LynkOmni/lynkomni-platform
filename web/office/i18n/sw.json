@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
+ "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -8912,6 +8912,8 @@
   "gd_herd_names": "Majina, yakitenganishwa kwa mkato",
   "gd_herd_rule": "Unaambiwa mmoja wao anapotoka kwenye eneo.",
   "gd_ty_animal": "Mnyama",
-  "gd_why_area": "Andika katikati kama -1.95, 30.06 na umbali kutoka 20 hadi 500000 m."
+  "gd_why_area": "Andika katikati kama -1.95, 30.06 na umbali kutoka 20 hadi 500000 m.",
+  "crl_ev_job_done": "Ziara imekamilika",
+  "crl_ev_job_failed": "Ziara haikukamilika"
  }
 }

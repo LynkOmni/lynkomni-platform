@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
+ "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -8912,6 +8912,8 @@
   "gd_herd_names": "Nevek, vesszővel elválasztva",
   "gd_herd_rule": "Értesítést kap, ha valamelyik elhagyja a területet.",
   "gd_ty_animal": "Állat",
-  "gd_why_area": "Írja be a közepét így: -1.95, 30.06, és egy távolságot 20 és 500000 m között."
+  "gd_why_area": "Írja be a közepét így: -1.95, 30.06, és egy távolságot 20 és 500000 m között.",
+  "crl_ev_job_done": "A látogatás megtörtént",
+  "crl_ev_job_failed": "A látogatás nem fejeződött be"
  }
 }

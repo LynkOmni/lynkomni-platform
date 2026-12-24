@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
+ "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
  "texts": {
   "acl_accounts_added": "Dodano kont: {n}.",
   "acl_accounts_how": "Dodaj tyle kont, ile potrzebujesz: wpisz po jednym w wierszu, dodaj wiersze lub wklej je z arkusza kalkulacyjnego.",
@@ -8912,6 +8912,8 @@
   "gd_herd_names": "Nazwy oddzielone przecinkami",
   "gd_herd_rule": "Dowiesz się, gdy któreś opuści obszar.",
   "gd_ty_animal": "Zwierzę",
-  "gd_why_area": "Wpisz środek w ten sposób: -1.95, 30.06 i odległość od 20 do 500000 m."
+  "gd_why_area": "Wpisz środek w ten sposób: -1.95, 30.06 i odległość od 20 do 500000 m.",
+  "crl_ev_job_done": "Wizyta wykonana",
+  "crl_ev_job_failed": "Wizyta niezakończona"
  }
 }

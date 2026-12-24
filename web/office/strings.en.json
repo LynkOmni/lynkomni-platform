@@ -1372,6 +1372,8 @@
  "crl_ev_created": "Created",
  "crl_ev_edited": "{field} changed from {from} to {to}",
  "crl_ev_imported": "{n} records brought in",
+ "crl_ev_job_done": "Visit done",
+ "crl_ev_job_failed": "Visit not completed",
  "crl_ev_linked": "Linked to a company",
  "crl_ev_merged": "{n} records merged into this one",
  "crl_ev_merged_into": "Merged into another record",
