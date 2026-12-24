@@ -66,11 +66,23 @@ const supReason = (c: SuCase): string => (c.fast ? "fast_lane" : c.written && c.
 /** The opened request: where it stands, what a helper asks to see, then the conversation from the shared chat part. */
 function supCase(H: LiveSupport, L: SupLook, st: SupState, c: SuCase): string {
   const seen = H.forPerson(st.who.account, c.id)!;
-  const msgs: ChatMsg[] = seen.messages.map((m, i) => ({ id: `${c.id}-${i}`, author: m.from === "assist" ? "assistant" : m.from === "person" ? "customer" : "staff", out: m.from === "person", text: m.text, at: m.at, state: st.online || i < seen.messages.length - st.queued ? "accepted" : "queued", times: { written: m.at } }));
+  // CHAT IDENTITY 119: a helper's messages carry 'Ana · LynkSupport' (display name only, a lead says Supervisor), and each
+  // helper's arrival is a line in the conversation, so nobody joins silently and the saved conversation shows every name in order
+  const msgs: ChatMsg[] = []; let on = "";
+  const lead = (who: string): boolean => !!H.helpers.find((h) => h.id === who)?.lead;
+  const join = (who: string, at: number, key: string): void => { on = who; msgs.push({ id: `${c.id}-j-${key}`, author: "system", out: false, text: "", at, state: "accepted", line: { kind: lead(who) ? "supervisor_joined" : "joined", values: { name: L.first(who) } } }); };
+  seen.messages.forEach((m, i) => {
+    if (m.from === "helper" && m.who !== on) join(m.who, m.at, String(i));
+    msgs.push({ id: `${c.id}-${i}`, author: m.from === "assist" ? "assistant" : m.from === "person" ? "customer" : "support", out: m.from === "person", text: m.text, at: m.at,
+      state: st.online || i < seen.messages.length - st.queued ? "accepted" : "queued", times: { written: m.at }, ...(m.from === "helper" ? { from: { name: L.first(m.who), supervisor: lead(m.who) } } : {}) });
+  });
+  const live = (c.step === "assigned" || c.step === "waiting_for_person") && c.helper ? c.helper : "";
+  if (live && live !== on) join(live, st.now, "now");
+  const identity = live ? { who: "support" as const, name: L.first(live), supervisor: lead(live) } : seen.messages.some((m) => m.from === "assist") ? { who: "assistant" as const } : undefined;
   const asks = H.consents.filter((k) => k.case === c.id);
-  const joined = c.step === "assigned" && c.answered === null && c.helper ? { sign: "typing", author: "staff" } : undefined;
+  const joined = c.step === "assigned" && c.answered === null && c.helper ? { sign: "typing", author: "support" } : undefined;
   return `<div class="sup-open">${supWhere(H, L, st, c)}${asks.filter((k) => k.state === "asked").map((k) => supConsent(L, st, k)).join("")}${asks.filter((k) => supOn(k, st.now)).map((k) => supActive(L, k)).join("")}
-    ${threadHtml(L.reg, L.chat, { id: c.id, kind: "support", title: c.text, side: c.side, msgs, online: st.online, queued: st.queued, ...(joined ? { sign: joined } : {}), assistFirst: c.step === "assistant", ...(supReason(c) ? { reason: supReason(c) } : {}), draft: st.draft, draftHint: L.t("sup_reply_hint"), warning: st.warn, ...(st.details ? { details: st.details } : {}), readerShowsSeen: true, act: "ch" })}</div>`;
+    ${threadHtml(L.reg, L.chat, { id: c.id, kind: "support", title: c.text, side: c.side, msgs, online: st.online, queued: st.queued, ...(joined ? { sign: joined } : {}), assistFirst: c.step === "assistant", ...(supReason(c) ? { reason: supReason(c) } : {}), draft: st.draft, draftHint: L.t("sup_reply_hint"), warning: st.warn, ...(st.details ? { details: st.details } : {}), readerShowsSeen: true, act: "ch", ...(identity ? { identity } : {}) })}</div>`;
 }
 /** The person's requests, newest first, one opened in place. */
 function supCases(H: LiveSupport, L: SupLook, st: SupState): string {
