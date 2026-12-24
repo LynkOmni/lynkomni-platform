@@ -18,10 +18,19 @@ def langs():
         return sorted(json.load(f)["languages"])
 
 
+def folders():
+    """Language folders that differ from the language's own code, because that code is a product's address (/hr is LynkHR)."""
+    with open(os.path.join(ROOT, "catalog", "addresses.v1.json"), encoding="utf-8") as f:
+        return json.load(f)["system"]["languages"]["folders"]
+
+
+FOLDERS = folders()
+
+
 def lang_url(url, lang):
     """The address of a page in one language: the main website carries the language as its first step; English has none (ts/src/pagehead.ts)."""
     path = url[len(ORIGIN):] or "/"
-    return url if lang == "en" else f"{ORIGIN}/{lang}{'' if path == '/' else path}"
+    return url if lang == "en" else f"{ORIGIN}/{FOLDERS.get(lang, lang.lower())}{'' if path == '/' else path}"
 
 
 def files():
@@ -31,9 +40,12 @@ def files():
     # Each page's language versions are named in its own head (ts/src/pagehead.ts: one alternate per language and x-default), so
     # the sitemap lists every address once and stays small.
     out = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for p in sorted(pages, key=lambda x: x["url"]):
+    with open(os.path.join(ROOT, "catalog", "site.v1.json"), encoding="utf-8") as f:
+        own_pricing = json.load(f)["product_pages"]["pricing"]
+    urls = [p["url"] for p in pages] + [f'{p["url"]}/pricing' for p in pages if own_pricing and p["kind"] == "product"]   # each product's own Pricing page
+    for u in sorted(urls):
         for l in L:
-            out.append(f'<url><loc>{escape(lang_url(p["url"], l))}</loc></url>')
+            out.append(f'<url><loc>{escape(lang_url(u, l))}</loc></url>')
     out.append("</urlset>")
     robots = ("# lynkomni.com: every public page may be read; app, account, pay, staff, partner and API hosts are separate and never indexed.\n"
               "User-agent: *\nAllow: /\n\nSitemap: https://lynkomni.com/sitemap.xml\n")
@@ -54,7 +66,7 @@ def llms(pages):
     with open(os.path.join(ROOT, "catalog", "names.v1.json"), encoding="utf-8") as f:
         names = sorted((n for n in json.load(f)["names"] if n.get("kind") != "engine"), key=lambda n: n["name"].lower())   # engines are never promoted
     out = ["# LynkOmni", "", f"> {ws['ws_tagline']} {ws['ws_plain_line']}", "",
-           "LynkOmni is made by CruxOmni Group. Money is held only by licensed partners, never by LynkOmni.", "", "## Pages", ""]
+           ws["ws_ab_made"], ws["ws_profile_trust"], *(ws[f"ws_fx_n{i}"] for i in range(1, 6)), "", "Facts to quote: https://lynkomni.com/about/facts", "", "## Pages", ""]
     sys.path.insert(0, ROOT)
     from services import billing
     with open(os.path.join(ROOT, "catalog", "products.v1.json"), encoding="utf-8") as f:

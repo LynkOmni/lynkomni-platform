@@ -23,7 +23,7 @@ def numbers():
         "language_packs": len(langs["languages"]),
         "ecosystem_revenue": rm.ecosystem_totals(),
         "stage_names": rm.STAGE_NAMES,                  # the stages are sizes (proving ground, regional scale, global scale), never countries
-        "contract_version": 23, "event_types": len(json.loads((ROOT / "contract" / "event-payloads.v23.json").read_text())["events"]),
+        "contract_version": 24, "event_types": len(json.loads((ROOT / "contract" / "event-payloads.v24.json").read_text())["events"]),
         "currencies": len(json.loads((ROOT / "contract" / "currencies.v1.json").read_text())["decimals"]),
         "country_packs": len([f for f in (ROOT / "contract" / "country-packs").iterdir() if f.suffix == ".json" and f.stem != "XX"]),
     }

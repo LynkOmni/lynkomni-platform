@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
+ "source_sha256": "6253de3e28c11365525ed81e02cff65d0e15f437d8fc8a8b658175005f21baba",
  "texts": {
   "stu_affects": "Affects",
   "stu_all_normal": "Every service is running normally.",
@@ -95,6 +95,18 @@
   "stu_x_done": "We renewed the certificate and checked every region.",
   "stu_x_effect": "New sign-ins failed. Devices that were already signed in kept working.",
   "title": "Service status page",
-  "stu_mine": "What you follow"
+  "stu_mine": "What you follow",
+  "stu_sc_title": "How well we keep our promises",
+  "stu_sc_note": "Counted by the system, never typed. Only promises already due count, and a month we missed stays here.",
+  "stu_sc_m_support": "A person answers a support request in time",
+  "stu_sc_m_safety": "A person looks at a safety report in time",
+  "stu_sc_m_wrong": "A wrong answer is checked in time",
+  "stu_sc_m_review": "What happened is published in time",
+  "stu_sc_working": "Our services were running",
+  "stu_sc_kept": "{kept} of {n} kept ({percent}%)",
+  "stu_sc_few": "Fewer than 5, so no figure is shown",
+  "stu_sc_none": "Nothing was due",
+  "stu_sc_more": "Show earlier months",
+  "stu_sc_less": "Show only this month"
  }
 }

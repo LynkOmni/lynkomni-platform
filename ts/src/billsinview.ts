@@ -2,7 +2,7 @@
  *  drafts to check, one draft with what was read beside what will be confirmed, confirming and refusing. Drawn only here from
  *  ts/src/billsinlive.ts. Words live in web/office (prefix bi_). The host binds data-act, data-in and data-file (of:bn:...). */
 import { LiveBillsIn, SandboxDocReader, SandboxEInvoiceInbox, BILLS_IN } from "./billsinlive.js";
-import type { BiDraft, BiField } from "./billsinlive.js";
+import type { BiDraft, BiEDoc, BiField } from "./billsinlive.js";
 import type { LiveAP } from "./aplive.js";
 import type { LiveSuppliers } from "./suplive.js";
 import type { LiveBooks } from "./acclive.js";
@@ -13,7 +13,7 @@ import { glDecimals } from "./glcore.js";
 import { uploadHtml } from "./placeholder.js";
 
 export interface BnCtx { t: (k: string, v?: Record<string, string | number>) => string; icon: (id: string) => string; today: string; books: () => LiveBooks; ap: () => LiveAP; sups: () => LiveSuppliers;
-  /** Loads LynkAcc's own buying sample (suppliers, an order, a receipt) when there are no suppliers yet. */ sampleBuying: () => void; /** The e-invoice network is signed in the business's country. */ netOn?: () => boolean; /** The document reader is. */ readerOn?: () => boolean }
+  /** Loads LynkAcc's own buying sample (suppliers, an order, a receipt) when there are no suppliers yet. */ sampleBuying: () => void; /** Invoices suppliers sent from their own account in LynkStock (ts/src/supacclive.ts); they need no network. */ supplierBills?: () => BiEDoc[]; /** The e-invoice network is signed in the business's country. */ netOn?: () => boolean; /** The document reader is. */ readerOn?: () => boolean }
 export const BN_PAGES = ["ap_bills_in"] as const;
 const bnEsc = (s: unknown): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const BN_LABEL: Record<BiField, string> = { supplier: "acl_f_supplier", number: "bi_f_number", date: "acl_f_date", currency: "gl_f_currency", net: "bi_f_net", tax_bp: "acl_f_tax", total: "bi_f_total" };
@@ -28,7 +28,7 @@ export class BnView {
   takeJump(): string | null { const j = this.jump; this.jump = null; return j; }
   get X(): LiveBillsIn {
     const ap = this.c.ap();
-    if (!this.E || this.of !== ap) { this.of = ap; this.E = new LiveBillsIn(ACC_PEOPLE, ap, this.c.sups(), this.reader, this.inbox, () => this.c.today, () => this.sampleOn || !!this.c.readerOn?.()); }
+    if (!this.E || this.of !== ap) { this.of = ap; this.E = new LiveBillsIn(ACC_PEOPLE, ap, this.c.sups(), this.reader, { receive: () => [...this.inbox.receive(), ...(this.c.supplierBills?.() ?? [])] }, () => this.c.today, () => this.sampleOn || !!this.c.readerOn?.()); }
     return this.E;
   }
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
@@ -53,6 +53,7 @@ export class BnView {
   draw(page: string): string {
     const X = this.X, d = this.open ? X.draft(this.open) : undefined;
     if (d) return this.one(page, d);
+    if (this.c.supplierBills) X.collect();   // what suppliers sent from their own account waits here at once, each taken once
     const netOn = this.sampleOn || !!this.c.netOn?.(), readerOn = X.readerOn();
     const ways = `<section class="of-form" aria-label="${bnEsc(this.t("of_page_ap_bills_in"))}">
       ${netOn ? `<div class="acl-acts">${this.btn("fetch", "bi_fetch", "primary")}</div>` : `<p class="note">${bnEsc(this.t("bi_net_soon"))}</p>`}

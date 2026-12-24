@@ -4,9 +4,10 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "4b50047c1409a9d78f36e52eb1b6226eb9400b28cb7552b455fe4b7d1a49558a",
+ "source_sha256": "bf030b881ce850c97b47f0bf714bfbd85a8c328522cd32d8f23e04b40b731de9",
  "texts": {
   "pp_book": "রান্নার প্রণালীর বই",
+  "pp_box": "মাসিক চায়ের বাক্স",
   "pp_fund": "স্কুলের ছাদের তহবিল",
   "pp_gift": "সহকর্মীর জন্য বিদায়ী উপহার",
   "title": "পেমেন্ট পাতা"

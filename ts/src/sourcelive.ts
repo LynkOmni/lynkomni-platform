@@ -60,7 +60,7 @@ export class SandboxScreening implements Screening {
   }
 }
 
-const srcDayOk = (d: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(d) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
+export const srcDayOk = (d: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
 const srcDays = (a: string, b: string): number => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400000);
 /** The same day a number of months later (the last day of the month where that day does not exist). */
 export function srcAddMonths(day: string, months: number): string {
@@ -177,7 +177,7 @@ export class LiveSourcing {
   // ---- sourcing events, sealed bids, evaluation and award (PRC-002) ----------------------------------------------------------------
   createEvent(o: { title: string; kind: EventKind; lines: EventLine[]; closes: string; priceWeight: number; criteria: Criterion[] }, by: string): SrcRes {
     if (!o.title.trim()) return { ok: false, why: "sr_why_title" };
-    if (!(SOURCING.events.kinds as readonly string[]).includes(o.kind)) return { ok: false, why: "acl_why_state" };
+    if (!(SOURCING.events.kinds as readonly string[]).includes(o.kind) || o.kind === "auction") return { ok: false, why: "acl_why_state" };   // an auction is run by ts/src/supacclive.ts
     if (!o.lines.length || o.lines.some((l) => !l.sku.trim() || !Number.isInteger(l.qty) || l.qty <= 0)) return { ok: false, why: "sr_why_lines" };
     if (!srcDayOk(o.closes) || o.closes < this.today()) return { ok: false, why: "sr_why_closes" };
     const ws = [o.priceWeight, ...o.criteria.map((c) => c.weight)];
@@ -186,6 +186,19 @@ export class LiveSourcing {
     const id = `RFQ-${1000 + this.events.length + 1}`;
     this.events.push({ id, title: o.title.trim(), kind: o.kind, lines: o.lines.map((l) => ({ ...l, sku: l.sku.trim() })), closes: o.closes, priceWeight: o.priceWeight, criteria: o.criteria.map((c) => ({ key: c.key.trim(), weight: c.weight })),
       by, state: "draft", invited: [], opener: null, witness: null, openedAt: null, conflicts: {}, scores: [], recommended: null, awardedBy: null, agreement: null, cancelWhy: "" });
+    return { ok: true, id };
+  }
+  /** A closed auction's result (ts/src/supacclive.ts): every supplier's last bid, already open to the business, joins as an opened
+   *  event on price alone, so the recommendation, the second person's approval and the agreement are the ordinary ones. */
+  fromAuction(o: { title: string; lines: EventLine[]; day: string; invited: string[]; bids: { reg: string; lines: BidLine[]; at: string; version: number }[] }, by: string): SrcRes {
+    if (!o.bids.length) return { ok: false, why: "acl_why_state" };
+    const id = `RFQ-${1000 + this.events.length + 1}`;
+    this.events.push({ id, title: o.title, kind: "auction", lines: o.lines.map((l) => ({ ...l })), closes: o.day, priceWeight: 10000, criteria: [], by, state: "opened", invited: [...o.invited], opener: by, witness: null, openedAt: this.today(),
+      conflicts: {}, scores: [], recommended: null, awardedBy: null, agreement: null, cancelWhy: "" });
+    for (const b of o.bids) {
+      this.sealed.set(`${id}/${b.reg}`, { lines: b.lines.map((l) => ({ price: l.price })), note: "" });
+      this.receipts.push({ event: id, reg: b.reg, at: b.at, version: b.version, fingerprint: fp({ e: id, r: b.reg, v: b.version, l: b.lines.map((l) => l.price), n: "" }) });
+    }
     return { ok: true, id };
   }
   invite(id: string, reg: string): SrcRes {
@@ -230,7 +243,9 @@ export class LiveSourcing {
   /** An evaluator names the suppliers they have a conflict with before scoring; they never score those. */
   declare(id: string, evaluator: string, conflictWith: string[]): SrcRes {
     const e = this.event(id); if (!e || !["opened"].includes(e.state)) return { ok: false, why: "acl_why_state" };
-    e.conflicts[evaluator] = conflictWith.map((k) => this.reg(k)?.id ?? k); return { ok: true };
+    // a conflict once said stays, and what the person had already scored for that supplier no longer counts
+    const all = [...new Set([...(e.conflicts[evaluator] ?? []), ...conflictWith.map((k) => this.reg(k)?.id ?? k)])];
+    e.conflicts[evaluator] = all; e.scores = e.scores.filter((s) => !(s.evaluator === evaluator && all.includes(s.reg))); return { ok: true };
   }
   score(id: string, evaluator: string, reg: string, key: string, score: number): SrcRes {
     const e = this.event(id), r = this.reg(reg); if (!e || !r || e.state !== "opened") return { ok: false, why: "acl_why_state" };
@@ -261,12 +276,14 @@ export class LiveSourcing {
     const e = this.event(id), r = this.reg(reg); if (!e || !r || e.state !== "opened") return { ok: false, why: "acl_why_state" };
     const rk = this.rank(id); if (!rk.some((x) => x.reg === r.id)) return { ok: false, why: "acl_why_state" };
     if (rk[0]!.reg !== r.id && !reason.trim()) return { ok: false, why: "sr_why_reason_not_best" };
+    if (e.conflicts[by]?.includes(r.id)) return { ok: false, why: "sr_why_conflict_award" };
     e.recommended = { reg: r.id, by, reason: reason.trim() }; return { ok: true };
   }
   /** Approves the award (an owner or manager who did not recommend it) and makes the purchase agreement at the bid's prices. */
   award(id: string, who: string, o: { kind: AgreementKind; from: string; to: string; cap: number | null }): SrcRes {
     const e = this.event(id); if (!e || e.state !== "opened" || !e.recommended) return { ok: false, why: "acl_why_state" };
     const bad = this.mayDecide(who, e.recommended.by); if (bad) return { ok: false, why: bad };
+    if (e.conflicts[who]?.includes(e.recommended.reg)) return { ok: false, why: "sr_why_conflict_award" };
     if (!this.eligible(e.recommended.reg)) return { ok: false, why: "sr_why_not_eligible" };
     const b = this.bids(id)!.find((x) => x.reg === e.recommended!.reg)!;
     const a = this.makeAgreement({ kind: o.kind, reg: e.recommended.reg, lines: e.lines.map((l, i) => ({ sku: l.sku, unit: l.unit, price: b.lines[i]!.price })), from: o.from, to: o.to, cap: o.cap, event: e.id }, e.recommended.by, who);
@@ -336,6 +353,8 @@ export class LiveSourcing {
   decideChange(id: string, yes: boolean, who: string): SrcRes {
     const c = this.changes.find((x) => x.id === id); if (!c || c.state !== "waiting") return { ok: false, why: "acl_why_state" };
     const bad = this.mayDecide(who, c.by); if (bad) return { ok: false, why: bad };
+    if (yes && c.field === "cap" && c.value !== null && (c.value as number) < this.agreement(c.agreement)!.used) return { ok: false, why: "sr_why_cap" };   // more was ordered since it was asked
+    if (yes && c.field === "to" && (c.value as string) < this.agreement(c.agreement)!.from) return { ok: false, why: "sr_why_dates" };
     c.state = yes ? "approved" : "rejected"; c.decidedBy = who;
     if (yes) {
       const a = this.agreement(c.agreement)!;

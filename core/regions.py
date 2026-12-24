@@ -13,7 +13,10 @@ SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "
             "chat_channels", "chat_calls", "pay_in_parts", "listing_sync", "outside_warehouses", "shop_plugins", "transport_bills", "government_fees",
             "betting", "phone_owner_match", "age_id_check", "outside_sign_in",
             "travel_flights", "travel_stays", "travel_cars", "travel_activities", "travel_rail", "travel_esim", "travel_cover",
-            "travel_partner_pay", "supplier_screening", "payroll_engine", "bank_feeds", "weather_data", "drone_zones", "document_reading", "tax_filing", "mail_calendar"]
+            "travel_partner_pay", "supplier_screening", "payroll_engine", "bank_feeds", "weather_data", "drone_zones", "document_reading", "tax_filing", "mail_calendar",
+            "campaign_email", "campaign_text"]
+# CAMPAIGNS (enterprise step 11, 2026-12-23): "campaign_email" and "campaign_text" (the partners that send a business's own marketing
+# messages; the business pays) are off until one is signed in the country (services/campaign_partners.py); in-app messages work everywhere.
 # TAX FILING (enterprise step 11, 2026-12-23): "tax_filing" (the tax authority's own filing connection or a certified filing partner; the
 # business pays its fee, shown first or inside its plan) is off until one is signed in the country (services/tax_filing_partners.py);
 # returns are prepared, agreed with the books, reviewed and printed everywhere meanwhile, and the business files them itself.

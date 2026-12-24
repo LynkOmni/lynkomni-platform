@@ -78,6 +78,65 @@ def conditions_for(role):
     return out
 
 
+FIX = REGISTER["fix"]
+
+
+def fix_steps(role, condition):
+    """The plain steps behind Fix this for one piece in one condition (D30, D76), in order. Every step is done by the person's own hands;
+    none opens anything or changes a setting that touches money."""
+    return _steps(role_kind(role), condition)
+
+
+def _steps(kind, condition):
+    out = []
+    for step in FIX["steps"].get(condition, []):
+        out.append(step)
+        for x, e in FIX["extra"].items():
+            if e["after"] == step and condition in e["conditions"] and kind in e["kinds"]: out.append(x)
+    return out
+
+
+def _can_have(kind, condition):
+    v = REGISTER["conditions"][condition]
+    return ("kinds" not in v or kind in v["kinds"]) and ("connections" not in v or bool(set(v["connections"]) & set(KINDS[kind]["connections"])))
+
+
+def help_page(kind):
+    """The help page of one kind of hardware (D77), made only from the register: connections, open standards by their published names, the
+    stand-in or the rule where none may stand in, the file and paper form that can take over, and the guide."""
+    k = KINDS[kind]
+    std = [REGISTER["standard_labels"][s] for s in k["standards"] if s in REGISTER["standard_labels"]]
+    steps = []
+    if kind not in FIX["installer"] and kind not in FIX["no_steps"]:
+        steps = [x for c in ("broken", "paper_out", "battery_low") if _can_have(kind, c) for x in _steps(kind, c)]
+    f = k.get("file_instead")
+    return {"id": kind, "connections": list(k["connections"]), "standards": list(dict.fromkeys(std)), "partner": bool(set(k["standards"]) & set(REGISTER["standard_plain"]["partner"])),
+            "stand_in": k.get("virtual"), "rule": None if k.get("virtual") else NO_SHORTCUT[kind], "file": f if f and f != "never" else None, "paper": paper_form(kind),
+            "installer": kind in FIX["installer"], "steps": steps}
+
+
+def problem_report(role, condition, device, tried):
+    """The facts of Report a problem (D25): the piece, its condition, the driver version, the kind of device (never the name its owner gave it) and the steps tried, never personal data."""
+    steps = fix_steps(role, condition) if role in REGISTER["roles"] else []
+    if not steps: raise ValueError("no such hardware problem")
+    return {"role": role, "condition": condition, "driver": REGISTER["pack"]["version"], "device": device, "tried": [x for x in steps if x in set(tried)]}
+
+
+def _device_kinds():
+    with open(os.path.join(ROOT, "catalog", "emulators.v1.json"), encoding="utf-8") as f: return {e["id"] for e in json.load(f)["emulators"]}
+
+
+def report_problems(report):
+    """Why a problem report is refused by the cloud: a fact that is not on the list, a missing one, or one that is not real."""
+    if set(report) != set(FIX["report_fields"]): return ["fields"]
+    out = []
+    if report["role"] not in REGISTER["roles"] or not fix_steps(report["role"], report["condition"]): return ["hardware"]
+    if report["driver"] not in [REGISTER["pack"]["version"]] + [p["version"] for p in REGISTER["previous"]]: out.append("driver")
+    if report["device"] not in _device_kinds(): out.append("device")
+    if [x for x in fix_steps(report["role"], report["condition"]) if x in report["tried"]] != report["tried"]: out.append("tried")
+    return out
+
+
 # ---- DRIVER UPDATE part C: the ladder moving work, files, paper forms, memory (D18 to D24, D59) ------------------------------------------
 LADDER_CAME_IN, BY_HAND, NO_SHORTCUT = REGISTER["ladder_came_in"], REGISTER["by_hand"], REGISTER["no_shortcut"]
 FILES, PAPER, TOUCHES = REGISTER["files"], REGISTER["paper_forms"], REGISTER["touches"]
@@ -229,6 +288,17 @@ def validate():
     so = REGISTER.get("software_only") or {}
     if so.get("supplied_by") != "user" or so.get("lynkomni_hardware") != "only_when_ordered":
         problems.append("software only: hardware comes from the user and LynkOmni hardware only when ordered")
+    for r in REGISTER["roles"]:                                   # every warning carries its own steps (D76), and no step opens anything or touches money (D30)
+        for c in conditions_for(r) if role_kind(r) in KINDS else ():
+            if REGISTER["conditions"][c]["warning"] and not fix_steps(r, c): problems.append(f"{r} {c}: a warning without its Fix this steps")
+    plain = {x for k, v in REGISTER["standard_plain"].items() if k != "rule" for x in v}
+    for k in REGISTER["kinds"]:                                   # every kind can make its help page (D77)
+        for x in k.get("standards", []):
+            if (x in REGISTER["standard_labels"]) == (x in plain): problems.append(f"{k['id']}: the standard {x} has one published name, or is said not to have one")
+        if not k.get("virtual") and k["id"] not in REGISTER["no_shortcut"]: problems.append(f"{k['id']}: a help page needs its stand-in or its rule")
+    if set(FIX["installer"]) & set(FIX["no_steps"]) or (set(FIX["installer"]) | set(FIX["no_steps"])) - set(KINDS): problems.append("installer and no_steps name kinds once")
+    used = {x for v in FIX["steps"].values() for x in v} | set(FIX["extra"])
+    if used & set(FIX["never_steps"]): problems.append("Fix this never opens anything or changes a setting that touches money")
     for k in REGISTER["kinds"]:                                   # a stand-in on a phone or screen, or the written reason why not
         if not k.get("virtual") and not k.get("no_stand_in"): problems.append(f"{k['id']}: needs a stand-in or a reason why it has none")
         if not k.get("standards"): problems.append(f"{k['id']}: needs its open standards (D2)")

@@ -65,6 +65,10 @@ def problems(r):
     for k, w in r["works_partner"].items():
         if k not in r["partner_names"]["slots"] or not {"offline", "cash"} <= set(w) <= {x for v in r["works"].values() for x in v}:
             out.append(f"{k}: a partner slot of the register, with selling offline, cash and known words")
+    sc = r["scorecard"]
+    if sc["hide_below"] < 5 or not 1 <= sc["months"] <= 24 or len({m["id"] for m in sc["measures"]}) != len(sc["measures"]):
+        out.append("the scorecard hides figures below 5, keeps 1 to 24 months and names each measure once")
+    out += [f"scorecard {m['id']}: {m['from']} does not exist" for m in sc["measures"] if not os.path.isfile(os.path.join(ROOT, m["from"]))]
     if "confirm" in r["roles"]["signal"] or r["roles"]["signal"] != ["suggest"]:
         out.append("a health signal only ever suggests")
     if not any("confirm" in v for k, v in r["roles"].items() if k != "signal"):

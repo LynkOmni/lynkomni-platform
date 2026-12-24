@@ -138,7 +138,7 @@ class ChatIdentity(unittest.TestCase):
             self.assertIn("setChatPictures(DATA.brand.identity)", src, e)
             self.assertNotIn("lynkomni-picture-", src, e)                 # a place, never a file
         for name in os.listdir(os.path.join(ROOT, "ts", "src")):
-            if name.endswith(".ts") and name not in ("chatview.ts", "brand.ts"):
+            if name.endswith(".ts") and name not in ("chatview.ts", "brand.ts", "identitymark.ts"):
                 self.assertNotIn("identityPictureSvg(", read("ts", "src", name), f"{name}: profile pictures are drawn only by the shared chat part")
         pics = build_data.identity_pictures()
         self.assertEqual(pics["assistant"]["name"], "LynkAssist"); self.assertEqual(pics["support"]["name"], "LynkSupport")

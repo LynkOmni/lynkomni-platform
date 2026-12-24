@@ -1,0 +1,60 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { hwAbilities, hwLane, hwMayAllowAgain, hwMayChange, hwMorning, hwOffers, hwPrintAs, hwWarnings, type HwProfile } from "../src/hwrules.js";
+import { LiveHardware, PRACTICE_HARDWARE, PracticeBus, type HwFound } from "../src/hwlive.js";
+import { DRIVERS } from "../src/drivers.generated.js";
+
+const vec = JSON.parse(readFileSync(`${process.cwd()}/../contract/vectors/hardware.v1.json`, "utf8")) as { now: number; warnings: { readings: Record<string, number>; last_seen: number; expect: string[] }[]; morning: { devices: { id: string; broken: boolean; readings: Record<string, number>; last_seen: number }[]; expect: unknown }[];
+  abilities: { profile: HwProfile | null; expect: unknown; scripts: Record<string, string>; cut: boolean }[]; lane: { restarts: number[]; expect: string }[]; may: Record<string, [boolean, boolean]> };
+const DAY = 86400;
+function shop(): { h: LiveHardware; bus: PracticeBus; clock: { t: number } } { const clock = { t: vec.now }, bus = new PracticeBus([...PRACTICE_HARDWARE]); return { h: new LiveHardware(bus, "main", () => clock.t), bus, clock }; }
+
+test("the hardware rules answer as the Python reference does", () => {
+  for (const c of vec.warnings) assert.deepEqual(hwWarnings(c.readings, c.last_seen, vec.now), c.expect);
+  for (const c of vec.morning) assert.deepEqual(hwMorning(c.devices, vec.now), c.expect);
+  for (const c of vec.abilities) { const can = hwAbilities(c.profile); assert.deepEqual(can, c.expect); assert.equal(hwOffers(can, "cut"), c.cut); for (const [s, how] of Object.entries(c.scripts)) assert.equal(hwPrintAs(can, s), how); }
+  for (const c of vec.lane) assert.equal(hwLane(c.restarts, vec.now), c.expect);
+  for (const [r, [a, b]] of Object.entries(vec.may)) assert.deepEqual([hwMayChange(r), hwMayAllowAgain(r)], [a, b]);
+});
+
+test("plug in and it works: found, recognised, tested; the next of the same model needs no setup; an unknown one works in plain mode", () => {
+  const { h } = shop();
+  assert.equal(h.find().length, 7);
+  const a = h.add("P-0001", "front", "manager"); assert.ok(a.ok && a.device.role === "receipt_printer" && !a.device.broken && !h.can(a.device).plain);
+  assert.equal(h.find().length, 6); assert.equal(h.profiles.size, 1);
+  const b = h.add("P-0002", "kitchen", "owner", "kitchen_printer"); assert.ok(b.ok && b.device.role === "kitchen_printer"); assert.equal(h.profiles.size, 1);
+  const c = h.add("P-0005", "stock", "owner"); assert.ok(c.ok && h.can(c.device).plain && hwPrintAs(h.can(c.device), "Arab") === "picture");
+  assert.deepEqual(h.add("P-0003", "front", "cashier"), { ok: false, why: "not_allowed" });
+  assert.deepEqual(h.add("P-0003", "front", "owner", "scale"), { ok: false, why: "wrong_role" });
+  assert.deepEqual(h.byPlace().map((g) => g.place), ["front", "kitchen", "stock"]);
+});
+
+test("a replacement keeps the role, the place, the rules and the history; lost hardware never comes back without the owner", () => {
+  const { h, clock } = shop();
+  const a = h.add("P-0001", "kitchen", "owner", "kitchen_printer"); if (!a.ok) throw new Error(a.why); a.device.rules["drinks"] = "yes";
+  clock.t += DAY; const r = h.replace("P-0001", "P-0007", "manager"); if (!r.ok) throw new Error(r.why);
+  assert.deepEqual([r.device.role, r.device.place, r.device.rules["drinks"], h.devices.length], ["kitchen_printer", "kitchen", "yes", 1]);
+  assert.deepEqual(r.device.history.map((x) => x.what), ["added", "tested", "replaced", "added", "tested"]);
+  assert.ok(h.remove("P-0007", "stolen", "manager").ok); assert.ok(!h.find().some((f) => f.serial === "P-0007"));
+  assert.deepEqual(h.add("P-0007", "front", "owner"), { ok: false, why: "blocked" });
+  assert.equal(h.allowAgain("P-0007", "manager"), false); assert.equal(h.allowAgain("P-0007", "owner"), true); assert.ok(h.add("P-0007", "front", "owner").ok);
+});
+
+test("the morning check, the warnings, moving the whole site, and one hanging device never touching another", () => {
+  const { h, bus, clock } = shop();
+  h.add("P-0001", "front", "owner"); h.add("P-0003", "front", "owner"); assert.deepEqual(h.morning(), { ready: true, fix: [] });
+  assert.deepEqual(h.reading("P-0001", { paper_percent: 8 }), ["paper_low"]); assert.deepEqual(h.morning().fix, [{ id: "P-0001", fix: "paper_low" }]);
+  assert.equal(h.moveSite("new shop", "cashier"), 0); assert.equal(h.moveSite("new shop", "owner"), 2); assert.equal(h.byPlace()[0]!.devices.length, 2);
+  const other = JSON.stringify(h.get("P-0003")); for (let i = 0; i < 3; i++) assert.equal(h.hung("P-0001", clock.t + i), "restart"); assert.equal(h.hung("P-0001", clock.t + 4), "stand_in");
+  assert.equal(JSON.stringify(h.get("P-0003")), other); assert.ok(h.get("P-0001")!.broken);
+  bus.fails.add("P-0003"); assert.equal(h.test("P-0003", "cashier"), false); assert.ok(h.get("P-0003")!.broken);
+});
+
+test("the speed targets are met on practice hardware, with a crowded site (D41)", () => {
+  const many: HwFound[] = Array.from({ length: 500 }, (_, i) => ({ ...PRACTICE_HARDWARE[i % 7]!, serial: `S-${i}` })), h = new LiveHardware(new PracticeBus(many), "big", () => vec.now), T = DRIVERS.speed_targets_ms!;
+  const ms = (f: () => void): number => { const a = performance.now(); f(); return performance.now() - a; };
+  for (let i = 0; i < 300; i++) h.add(`S-${i}`, "front", "owner");
+  assert.ok(ms(() => h.find()) < T["find_first_device"]!); assert.ok(ms(() => h.add("S-300", "stock", "owner")) < T["pair"]!);
+  assert.ok(ms(() => h.reading("S-3", { battery_percent: 40 })) < T["scan_to_screen"]!); assert.ok(ms(() => h.test("S-0", "owner")) < T["print_after_confirmed"]!); assert.ok(ms(() => { h.get("S-1")!.restarts = [vec.now, vec.now, vec.now]; h.hung("S-1"); }) < T["stand_in_switch"]!); assert.ok(ms(() => h.morning()) < T["app_ready"]!);
+});

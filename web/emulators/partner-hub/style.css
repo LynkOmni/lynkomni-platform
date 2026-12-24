@@ -54,3 +54,13 @@
 .hub-empty { margin: 0; color: var(--text-secondary); }
 .hub-msgbox { position: sticky; inset-block-start: -16px; z-index: 2; background: var(--bg-base); padding-block: 4px; }
 .hub-track { display: block; block-size: 10px; border-radius: var(--radius-pill); background: var(--bg-subtle); overflow: hidden; }
+/* The portal in sections: the list of services beside the chosen one's providers. */
+.hub-secs { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 16px; align-items: start; }
+[data-columns="1"] .hub-secs { grid-template-columns: 1fr; }
+.hub-secs .hub-secnav { display: flex; flex-direction: column; gap: 2px; }
+.hub-secs .tab { min-height: 40px; padding: 6px 12px; border: 0; border-radius: var(--radius-small); background: transparent; color: var(--text-primary); font: 600 14px var(--font-body); text-align: start; cursor: pointer; overflow-wrap: anywhere; }
+.hub-secs .tab.on { background: var(--brand-subtle); color: var(--brand-ink); }
+.hub-cards { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 12px; }
+.hub-cards > li { break-inside: avoid; margin-block-end: 12px; }
+[data-columns="1"] .hub-cards { columns: 1; }
+.hub-names { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }

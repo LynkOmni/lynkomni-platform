@@ -234,6 +234,22 @@
     "@type": "Answer",
     "text": "Hãy báo cáo trên trang an toàn. Nếu ai đó đã vào tài khoản của bạn, hãy khóa lại."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Làm sao để báo cáo một quảng cáo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Chọn Báo cáo quảng cáo này bên dưới quảng cáo và cho biết lý do."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Vì sao quảng cáo của tôi bị dừng?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Có người xác định quảng cáo đã vi phạm một quy tắc. Chúng tôi cho bạn biết quy tắc nào và vì sao."
+   }
   }
  ]
 }

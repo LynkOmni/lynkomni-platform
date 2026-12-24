@@ -93,9 +93,15 @@ export function whatYouGetHtml(list: readonly TierFeatures[], tiers: readonly st
   return `<div class="pl-get"><p class="pl-head">${esc(head)}</p><ul>${keys.slice(0, show).map((k) => planLineHtml(k, now.get(k) ?? null, t, locale, icon)).join("")}</ul>${more > 0 ? `<p class="pl-more">${esc(t("pl_and_more", { n: more }))}</p>` : ""}</div>`;
 }
 /** Every feature of a product, plan by plan: a table on a wide screen that turns into one card per feature on a narrow one. */
-export function planCompareHtml(list: readonly TierFeatures[], tiers: readonly string[], t: T, locale: string, icon: (id: string) => string, recommended: string): string {
+export function planCompareHtml(list: readonly TierFeatures[], tiers: readonly string[], t: T, locale: string, icon: (id: string) => string, recommended: string, to?: (key: string) => string): string {
   const all = resolveTiers(list), keys = featureKeys(list);
   const head = `<tr><th scope="col">${esc(t("pl_feature"))}</th>${tiers.map((tr) => `<th scope="col"${tr === recommended ? ' class="best"' : ""}>${esc(t(`ws_tier_${tr}`))}</th>`).join("")}</tr>`;
-  const rows = keys.map((k) => `<tr><th scope="row">${esc(label(k, t))}</th>${all.map((d, i) => `<td data-tier="${esc(t(`ws_tier_${tiers[i]}`))}">${valueHtml(k, d.has(k) ? d.get(k) : undefined, t, locale, icon)}</td>`).join("")}</tr>`).join("");
+  const rows = keys.map((k) => `<tr><th scope="row">${to ? `<a href="${esc(to(k))}" data-go="${esc(to(k))}">${esc(label(k, t))}</a>` : esc(label(k, t))}</th>${all.map((d, i) => `<td data-tier="${esc(t(`ws_tier_${tiers[i]}`))}">${valueHtml(k, d.has(k) ? d.get(k) : undefined, t, locale, icon)}</td>`).join("")}</tr>`).join("");
   return `<details class="pl-compare"><summary>${esc(t("pl_compare", { n: keys.length }))}</summary><div class="pl-scroll"><table class="pl-table"><thead>${head}</thead><tbody>${rows}</tbody></table></div></details>`;
+}
+/** A feature's own words, the first plan that has it (-1 when none has), and its one row plan by plan (the page of one feature). */
+export const featureLabel = (key: string, t: T): string => label(key, t);
+export function firstTier(list: readonly TierFeatures[], key: string): number { return resolveTiers(list).findIndex((d) => d.has(key) && !nothing(shown(key, d.get(key)))); }
+export function featureRowHtml(list: readonly TierFeatures[], tiers: readonly string[], key: string, t: T, locale: string, icon: (id: string) => string): string {
+  return `<dl class="pl-one">${resolveTiers(list).map((d, i) => `<div><dt>${esc(t(`ws_tier_${tiers[i]}`))}</dt><dd>${valueHtml(key, d.has(key) ? d.get(key) : undefined, t, locale, icon)}</dd></div>`).join("")}</dl>`;
 }

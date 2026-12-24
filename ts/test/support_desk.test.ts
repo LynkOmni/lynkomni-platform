@@ -8,6 +8,7 @@ import { LiveStatus } from "../src/statuslive.js";
 import { SupportAutomations } from "../src/supportauto.js";
 import { CHAT } from "../src/chat.generated.js";
 import { newSudState, sudDraft, sudMine, sudSay, supportDeskAct, supportDeskHtml } from "../src/supportdesk.js";
+import { supportTalk } from "../src/supporttalk.js";
 import type { SudLook } from "../src/supportdesk.js";
 
 const MON = Date.UTC(2026, 11, 21) / 60_000, at = (h: number, m = 0): number => MON + h * 60 + m;       // Monday 21 December 2026
@@ -64,4 +65,12 @@ test("a suggestion never says a sentence twice, nor what the person was already 
 
 test("typed words are never read as page code", () => {
   const { H, A, st } = desk(); st.open = put(H, ask({ text: "<img src=x>" })); H.assign(at(9, 5)); assert.ok(!supportDeskHtml(H, A, L, st).includes("<img src=x"));
+});
+
+test("the desk and the person's page read one conversation: names with LynkSupport, arrivals as lines, LynkAssist's help for the helper only", () => {
+  const { H, st } = desk(), id = put(H, ask()); H.assign(at(9, 5)); st.open = id; assert.ok(sudSay(H, st, t, "Fixed"));
+  const c = H.find(id)!, mine = supportTalk(H, c, { name: (x) => `N-${x}`, now: at(11), me: "ana" }), theirs = supportTalk(H, c, { name: (x) => `N-${x}`, now: at(11), me: c.account });
+  assert.deepEqual(mine.msgs.map((m) => m.line?.kind ?? m.author), ["customer", "joined", "support"]);
+  assert.deepEqual(mine.msgs.map((m) => m.out), [false, false, true]); assert.deepEqual(theirs.msgs.map((m) => m.out), [true, false, false]);
+  assert.deepEqual([mine.msgs[2]!.from, mine.live, theirs.msgs[1]!.line!.values], [{ name: "N-ana", supervisor: false }, "ana", { name: "N-ana" }]);
 });

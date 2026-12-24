@@ -75,6 +75,10 @@ export function clearMySettings(): number {
   } catch { /* blocked store: nothing kept there */ }
   return n;
 }
+/** The free space this device still offers the page, in whole megabytes, when the browser says (light mode, ts/src/lite.ts). */
+export async function freeSpace(): Promise<number | undefined> {
+  try { const e = await navigator.storage.estimate(); return e.quota === undefined ? undefined : Math.floor((e.quota - (e.usage ?? 0)) / 1048576); } catch { return undefined; }
+}
 /** Keys a part tried to keep that are not in the register (never written; the tests fail on any). */
 export const refusedKeys = (): string[] => [...stRefused];
 

@@ -69,3 +69,8 @@
 .stu-detail { padding: 10px 12px 14px; display: flex; flex-direction: column; gap: 8px; background: var(--bg-subtle); }
 .stu-share { margin: 0; font: 600 14px var(--font-body); overflow-wrap: anywhere; }
 .stu-svc:focus-visible, .stu-btns button:focus-visible, .stu-mine button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+/* The scorecard: a long promise stands above its figure, so neither is squeezed. */
+.stu-kept { margin: 0; display: flex; flex-direction: column; font-size: 14px; }
+.stu-kept dt { color: var(--text-primary); overflow-wrap: anywhere; }
+.stu-kept dd { margin: 2px 0 12px; font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.stu-kept dd:last-child { margin-block-end: 0; }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
+ "source_sha256": "6253de3e28c11365525ed81e02cff65d0e15f437d8fc8a8b658175005f21baba",
  "texts": {
   "stu_affects": "影响范围",
   "stu_all_normal": "所有服务运行正常。",
@@ -95,6 +95,18 @@
   "stu_x_done": "我们续订了证书并检查了每个区域。",
   "stu_x_effect": "新的登录失败。已登录的设备继续正常工作。",
   "title": "服务状态页面",
-  "stu_mine": "您关注的内容"
+  "stu_mine": "您关注的内容",
+  "stu_sc_title": "我们信守承诺的情况",
+  "stu_sc_note": "由系统统计，从不手动填写。只统计已到期的承诺，未做到的月份也会留在这里。",
+  "stu_sc_m_support": "有人按时答复支持请求",
+  "stu_sc_m_safety": "有人按时查看安全举报",
+  "stu_sc_m_wrong": "错误答案按时得到核查",
+  "stu_sc_m_review": "事件经过按时公布",
+  "stu_sc_working": "我们的服务正常运行",
+  "stu_sc_kept": "{n} 项中兑现 {kept} 项（{percent}%）",
+  "stu_sc_few": "少于 5 项，因此不显示数字",
+  "stu_sc_none": "没有到期的承诺",
+  "stu_sc_more": "显示更早的月份",
+  "stu_sc_less": "只显示本月"
  }
 }

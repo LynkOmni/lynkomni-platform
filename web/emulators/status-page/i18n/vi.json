@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
+ "source_sha256": "6253de3e28c11365525ed81e02cff65d0e15f437d8fc8a8b658175005f21baba",
  "texts": {
   "stu_affects": "Ảnh hưởng đến",
   "stu_all_normal": "Mọi dịch vụ đang hoạt động bình thường.",
@@ -95,6 +95,18 @@
   "stu_x_done": "Chúng tôi đã gia hạn chứng chỉ và kiểm tra từng khu vực.",
   "stu_x_effect": "Các lần đăng nhập mới bị lỗi. Thiết bị đã đăng nhập sẵn vẫn hoạt động.",
   "title": "Trang trạng thái dịch vụ",
-  "stu_mine": "Những gì bạn theo dõi"
+  "stu_mine": "Những gì bạn theo dõi",
+  "stu_sc_title": "Chúng tôi giữ lời hứa tốt đến đâu",
+  "stu_sc_note": "Do hệ thống đếm, không bao giờ nhập tay. Chỉ tính những lời hứa đã đến hạn, và tháng chúng tôi lỡ hẹn vẫn nằm ở đây.",
+  "stu_sc_m_support": "Có người trả lời yêu cầu hỗ trợ đúng hạn",
+  "stu_sc_m_safety": "Có người xem báo cáo an toàn đúng hạn",
+  "stu_sc_m_wrong": "Câu trả lời sai được kiểm tra đúng hạn",
+  "stu_sc_m_review": "Chuyện đã xảy ra được công bố đúng hạn",
+  "stu_sc_working": "Dịch vụ của chúng tôi hoạt động",
+  "stu_sc_kept": "Giữ được {kept} trên {n} ({percent}%)",
+  "stu_sc_few": "Ít hơn 5 nên không hiển thị số liệu",
+  "stu_sc_none": "Không có gì đến hạn",
+  "stu_sc_more": "Hiện các tháng trước",
+  "stu_sc_less": "Chỉ hiện tháng này"
  }
 }

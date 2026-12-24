@@ -234,6 +234,22 @@
     "@type": "Answer",
     "text": "Güvenlik sayfasında bildirin. Biri hesabınıza girdiyse hesabı kilitleyin."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Bir reklamı nasıl bildiririm?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Reklamın altında Bu reklamı bildir seçeneğini seçin ve nedenini söyleyin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Reklamım neden durduruldu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bir kişi, reklamın bir kuralı çiğnediğini gördü. Hangisi olduğunu ve nedenini size söyleriz."
+   }
   }
  ]
 }

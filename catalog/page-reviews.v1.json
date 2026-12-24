@@ -1,0 +1,5 @@
+{
+ "version": 1,
+ "rule": "When each public page was last read by its owner (catalog/site.v1.json reviews). An entry is a page's path with the day, the role that read it and the mark of the words read. Written only by tools/page_reviews.py, only after a person has read the page.",
+ "read": {}
+}

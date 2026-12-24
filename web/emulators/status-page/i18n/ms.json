@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
+ "source_sha256": "6253de3e28c11365525ed81e02cff65d0e15f437d8fc8a8b658175005f21baba",
  "texts": {
   "stu_affects": "Menjejaskan",
   "stu_all_normal": "Semua perkhidmatan berjalan seperti biasa.",
@@ -95,6 +95,18 @@
   "stu_x_done": "Kami memperbaharui sijil dan menyemak setiap rantau.",
   "stu_x_effect": "Log masuk baharu gagal. Peranti yang sudah log masuk terus berfungsi.",
   "title": "Halaman status perkhidmatan",
-  "stu_mine": "Perkara yang anda ikuti"
+  "stu_mine": "Perkara yang anda ikuti",
+  "stu_sc_title": "Sejauh mana kami menepati janji",
+  "stu_sc_note": "Dikira oleh sistem, tidak pernah ditaip. Hanya janji yang sudah tiba tarikhnya dikira, dan bulan yang terlepas kekal di sini.",
+  "stu_sc_m_support": "Seseorang menjawab permintaan sokongan tepat pada masanya",
+  "stu_sc_m_safety": "Seseorang melihat laporan keselamatan tepat pada masanya",
+  "stu_sc_m_wrong": "Jawapan yang salah disemak tepat pada masanya",
+  "stu_sc_m_review": "Apa yang berlaku diterbitkan tepat pada masanya",
+  "stu_sc_working": "Perkhidmatan kami berjalan",
+  "stu_sc_kept": "{kept} daripada {n} ditepati ({percent}%)",
+  "stu_sc_few": "Kurang daripada 5, jadi angka tidak ditunjukkan",
+  "stu_sc_none": "Tiada yang tiba tarikhnya",
+  "stu_sc_more": "Tunjukkan bulan terdahulu",
+  "stu_sc_less": "Tunjukkan bulan ini sahaja"
  }
 }

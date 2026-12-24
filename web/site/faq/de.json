@@ -234,6 +234,22 @@
     "@type": "Answer",
     "text": "Melden Sie es auf der Sicherheitsseite. War jemand in Ihrem Konto, sperren Sie es."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie melde ich eine Anzeige?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Wählen Sie unter der Anzeige „Diese Anzeige melden“ und sagen Sie, warum."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Warum wurde meine Anzeige gestoppt?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ein Mensch hat festgestellt, dass sie eine Regel verletzt. Wir sagen Ihnen, welche und warum."
+   }
   }
  ]
 }

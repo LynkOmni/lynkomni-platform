@@ -1,0 +1,73 @@
+/** Practice places (build section 11, LynkDev): the port of core/practice.py, a small made-up business of an app's own with its records,
+ *  its clock and what an app would be told. Shared cases: contract/vectors/developers.v1.json practice (python3 tools/developers_vectors.py).
+ *  Whole numbers only; nothing here is ever copied to a real business and nothing that looks like a real card number is kept. */
+import { DEVELOPERS } from "./developers.generated.js";
+import { devApi, devClean } from "./devrules.js";
+
+export type DevFields = Record<string, unknown>;
+export interface DevRecord { id: string; kind: string; fields: DevFields; at: number; history: { at: number; by: string; did: "made" | "changed"; fields: string[] }[] }
+export interface DevPlace { name: string; ahead: number; n: number; records: DevRecord[] }
+export type DevPlaceWhy = "too_big" | "practice_only" | "not_found" | "never_changes" | "unknown_scope";
+interface Kind { new?: string; change?: string; fixed?: boolean }
+const DP_R = DEVELOPERS.practice, DP_KINDS = DP_R.kinds as Record<string, Kind>, DP_SAMPLES = DP_R.samples as unknown as Record<string, readonly (readonly [string, DevFields])[]>;
+export const devKindRule = (kind: string): Kind => DP_KINDS[kind] ?? {};
+
+export function devKind(scope: string): string | null { const i = scope.indexOf(":"), name = scope.slice(i + 1), j = name.lastIndexOf("."), base = name.slice(0, j); return j < 0 || (DP_R.not_records as readonly string[]).includes(base) ? null : `${scope.slice(0, i)}.${base}`; }
+export function devKnownKind(kind: string): boolean { const api = kind.slice(0, kind.indexOf(".")); return !!devApi(api)?.scopes.some((s) => devKind(`${api}:${s}`) === kind); }
+export const devPlaceNew = (name: string): DevPlace => ({ name, ahead: 0, n: 0, records: [] });
+export const devFind = (p: DevPlace, id: string): DevRecord | undefined => p.records.find((r) => r.id === id);
+/** 13 to 19 digits, starting as cards do, that pass the check digit every real card number passes. */
+export function devLooksLikeCard(text: string): boolean {
+  let run = "";
+  for (const ch of `${text}.`) {
+    if (ch >= "0" && ch <= "9") { run += ch; continue; }
+    if ((ch === " " || ch === "-") && run) continue;
+    if (run.length >= 13 && run.length <= 19 && "23456".includes(run[0]!)) { let n = 0; for (let i = 0; i < run.length; i++) { const d = Number(run[run.length - 1 - i]); n += i % 2 ? (d > 4 ? d * 2 - 9 : d * 2) : d; } if (n % 10 === 0) return true; }
+    run = "";
+  }
+  return false;
+}
+export function devFieldsProblem(fields: unknown): DevPlaceWhy | null {
+  if (!fields || typeof fields !== "object" || Array.isArray(fields)) return "too_big";
+  const e = Object.entries(fields); if (!e.length || e.length > DP_R.fields) return "too_big";
+  for (const [k, v] of e) {
+    if ([...k].length > 60 || (typeof v === "object" && v !== null) || v === undefined || (typeof v === "number" && !Number.isSafeInteger(v)) || (typeof v === "string" && [...v].length > DP_R.longest_text)) return "too_big";
+    if (devLooksLikeCard(k) || ((typeof v === "string" || typeof v === "number") && devLooksLikeCard(String(v)))) return "practice_only";
+  }
+  return null;
+}
+export type DevMade = { ok: true; record: DevRecord; names: string[] } | { ok: false; why: DevPlaceWhy };
+export function devMake(p: DevPlace, kind: string, fields: DevFields, by: string, t: number): DevMade {
+  const bad = devFieldsProblem(fields); if (bad) return { ok: false, why: bad }; if (p.records.length >= DP_R.records) return { ok: false, why: "too_big" };
+  const at = t + p.ahead, kept = devClean(fields) as DevFields, names = Object.keys(kept).sort(), record: DevRecord = { id: `sample-${++p.n}`, kind, fields: kept, at, history: [{ at, by, did: "made", fields: names }] };
+  p.records.push(record); return { ok: true, record, names };
+}
+/** Only what really differs is written; an issued record never changes. */
+export function devChange(p: DevPlace, id: string, kind: string, fields: DevFields, by: string, t: number): DevMade {
+  const r = devFind(p, id); if (!r || r.kind !== kind) return { ok: false, why: "not_found" }; if (devKindRule(kind).fixed) return { ok: false, why: "never_changes" };
+  const bad = devFieldsProblem(fields); if (bad) return { ok: false, why: bad };
+  const kept = devClean(fields) as DevFields, names = Object.keys(kept).filter((k) => !(k in r.fields) || r.fields[k] !== kept[k]).sort(); if (Object.keys({ ...r.fields, ...kept }).length > DP_R.fields) return { ok: false, why: "too_big" };
+  if (names.length) { Object.assign(r.fields, kept); r.history.push({ at: t + p.ahead, by, did: "changed", fields: names }); } return { ok: true, record: r, names };
+}
+export function devShown(r: DevRecord): DevFields { return { id: r.id, made_at: r.at, changed_at: r.history.at(-1)!.at, ...Object.fromEntries(Object.entries(r.fields).filter(([k]) => !["id", "made_at", "changed_at"].includes(k))) }; }
+export function devPage(p: DevPlace, kind: string, after: string | null = null): { records: DevFields[]; next: string | null } | null {
+  let rows = p.records.filter((r) => r.kind === kind); if (after !== null) { const i = rows.findIndex((r) => r.id === after); if (i < 0) return null; rows = rows.slice(i + 1); }
+  const cut = rows.slice(0, DP_R.page); return { records: cut.map(devShown), next: rows.length > cut.length ? cut.at(-1)!.id : null };
+}
+export function devForward(p: DevPlace, seconds: number): boolean { if (!Number.isInteger(seconds) || seconds < 1 || seconds > DP_R.longest_step_days * 86400) return false; p.ahead += seconds; return true; }
+/** Many records at once, all of them or none, with every problem by its row. */
+export function devFill(p: DevPlace, rows: readonly unknown[], by: string, t: number): { bad: { row: number; why: DevPlaceWhy }[]; added: number } {
+  let bad: { row: number; why: DevPlaceWhy }[] = [];
+  rows.forEach((x, i) => { const ok = Array.isArray(x) && x.length === 2 && typeof x[0] === "string" && devKnownKind(x[0]), why = ok ? devFieldsProblem((x as unknown[])[1]) : "unknown_scope"; if (why) bad.push({ row: i + 1, why }); });
+  if (!bad.length && p.records.length + rows.length > DP_R.records) bad = [{ row: DP_R.records - p.records.length + 1, why: "too_big" }];
+  if (bad.length) return { bad, added: 0 };
+  for (const [k, f] of rows as [string, DevFields][]) devMake(p, k, f, by, t); return { bad: [], added: rows.length };
+}
+/** An amount in a sample is in the money the caller names. */
+export const devWithCurrency = (f: DevFields, currency: string | null): DevFields => (currency && Object.keys(f).some((k) => k.endsWith("_minor")) ? { ...f, currency } : { ...f });
+export function devReset(p: DevPlace, sample: string, by: string, t: number, currency: string | null = null): boolean { const s = DP_SAMPLES[sample]; if (!s) return false; p.ahead = 0; p.n = 0; p.records = []; devFill(p, s.map(([k, f]) => [k, devWithCurrency(f, currency)]), by, t); return true; }
+/** Records this one names, and records that name it. */
+export function devRelated(p: DevPlace, id: string): { id: string; kind: string; how: "names" | "named_by" }[] {
+  const r = devFind(p, id); if (!r) return []; const mine = new Set(Object.values(r.fields).filter((v) => typeof v === "string"));
+  return p.records.filter((x) => x.id !== id && (mine.has(x.id) || Object.values(x.fields).includes(id))).map((x) => ({ id: x.id, kind: x.kind, how: mine.has(x.id) ? "names" : "named_by" }));
+}

@@ -435,6 +435,7 @@
     "agents",
     "flows",
     "campaigns",
+    "developers",
     "cards",
     "online_shop",
     "agent_earnings",
@@ -458,6 +459,7 @@
     "storefront",
     "storefront_listings",
     "storefront_orders",
+    "storefront_pay_links",
     "storefront_payouts"
    ]
   }
@@ -835,7 +837,9 @@
     "motion-dispatch-desk",
     "support-desk",
     "guard-patrol-phone",
-    "shop-page"
+    "shop-page",
+    "control-center",
+    "guard-gate-post"
    ],
    "one_place": {
     "track-page": "One public page (shop.lynkomni.com/track/<id>) opened from a link; the phone browser's own Back leaves it.",

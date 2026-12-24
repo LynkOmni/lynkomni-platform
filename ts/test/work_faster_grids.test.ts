@@ -63,5 +63,5 @@ test("pages with result tables offer the shared outputs row; pages without a tab
   const v = office();
   v.draw("lynkchat" as never, "cht_inbox"); v.cc.act("of:cc:sample");
   assert.match(v.draw("lynkchat" as never, "cht_inbox"), /data-act="of:out:cht_inbox:csv"/);
-  assert.doesNotMatch(v.draw("lynkgrow" as never, "gr_email"), /data-act="of:out:/, "an empty page has nothing to export");
+  assert.doesNotMatch(v.draw("lynkgrow" as never, "gr_journey"), /data-act="of:out:/, "an empty page has nothing to export");
 });

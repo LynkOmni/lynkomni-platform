@@ -311,6 +311,20 @@
     "add a person's name, contact, ID number, bank details, health, family or union details, or any words a person wrote",
     "add a position, a place name, a plate or a registration"
    ]
+  },
+  {
+   "from_schema_version": 23,
+   "to_schema_version": 24,
+   "agreed": "2026-12-24 (MAP UPDATE, master blueprint section 120; LynkFiles' cancelled requests; the trackers of build sections 6 and 7)",
+   "rule": "Version 24 adds the events PlaceNameChanged, PlaceNameUndone, PlaceSucceeded and SignatureRequestCancelled, and the tracking kinds support_case, safety_report, market_order, refund, market_return and market_problem. A version 23 event reads as version 24 with schema_version raised and nothing else changed.",
+   "never": [
+    "rescale an amount",
+    "rewrite a stored event",
+    "change an identifier",
+    "change an event type",
+    "add a person's name, contact, ID number, bank details, health, family or union details, or any words a person wrote",
+    "add a position, a place name, a plate or a registration"
+   ]
   }
  ]
 }

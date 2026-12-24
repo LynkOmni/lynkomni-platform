@@ -122,6 +122,27 @@ def gaps(reason="local_partner_to_find"):
     return {sid: sorted(c for c, v in rows.items() if v == "gap:" + reason) for sid, rows in coverage().items() if any(v == "gap:" + reason for v in rows.values())}
 
 
+def _message(name, slot_name, c, asks):
+    who = directory()["requester"]
+    return "\n".join([
+        f"Subject: {who['company']} integration request: {who['product']} with {name} for {slot_name} ({c})",
+        "",
+        f"{who['company']} would like to connect its product {who['product']} to {name} for {slot_name} in {c}.",
+        "Please share:",
+        *[f"- {a}" for a in asks],
+        "",
+        f"{who['company']} can provide its company registration, the licences held by its partners, a security questionnaire and its webhook addresses.",
+    ])
+
+
+def own_pack(pid, name, docs, slot, country):
+    """The same pack for a provider staff added themselves: it asks for what the slot needs."""
+    item, c = slots()[slot], (country or "").upper()
+    asks = list(item.get("needed_from_provider", []))
+    return {"provider": pid, "slot": slot, "country": c, "route": "apply", "route_words": directory()["routes"]["apply"], "signup": None, "docs": docs,
+            "sandbox": "on_request", "ask_for": asks, "who_pays": item.get("who_pays"), "cost": "paid", "connector": None, "message": _message(name, item["name"], c, asks)}
+
+
 def request_pack(pid, slot, country):
     """Everything staff need to ask a provider for access: the route, where to go, what to ask for, what we hand over, and a
     ready request message in plain words. The message never carries a key, a name of a person or a price."""
@@ -133,16 +154,7 @@ def request_pack(pid, slot, country):
         raise ValueError(f"{pid} does not cover {c}")
     route = directory()["routes"][p["route"]]
     asks = list(dict.fromkeys(p["ask_for"] + item.get("needed_from_provider", [])))
-    who = directory()["requester"]
-    message = "\n".join([
-        f"Subject: {who['company']} integration request: {who['product']} with {p['name']} for {item['name']} ({c})",
-        "",
-        f"{who['company']} would like to connect its product {who['product']} to {p['name']} for {item['name']} in {c}.",
-        "Please share:",
-        *[f"- {a}" for a in asks],
-        "",
-        f"{who['company']} can provide its company registration, the licences held by its partners, a security questionnaire and its webhook addresses.",
-    ])
+    message = _message(p["name"], item["name"], c, asks)
     return {"provider": pid, "slot": slot, "country": c, "route": p["route"], "route_words": route, "signup": p.get("signup"),
             "docs": p["docs"], "sandbox": p["sandbox"], "ask_for": asks, "who_pays": item.get("who_pays"), "cost": p["cost"], "connector": p.get("connect"),
             "message": message}
