@@ -1112,6 +1112,10 @@
     {
      "file": "merchant/delivery.py",
      "token": "SANDBOX"
+    },
+    {
+     "file": "services/deliverers.py",
+     "token": "SandboxVerifier"
     }
    ],
    "when_off": {

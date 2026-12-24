@@ -452,6 +452,48 @@
    "billed": "inside_own_plan",
    "status": "built",
    "code": "ts/src/movechecks.ts mcCustody"
+  },
+  {
+   "id": "delivery.rider",
+   "service": "lynkmarket",
+   "group": "people",
+   "what": "A rider who delivers for shops: identity with a live face, phone, address, vehicle papers, training and, where the law allows, a record check, then a yes from two people",
+   "how": "partner",
+   "partner": "delivery_partners",
+   "consent": "person",
+   "record": "own",
+   "offline": "never",
+   "native": {
+    "verified": "passed",
+    "waiting": "waiting",
+    "paused": "not_passed",
+    "please_check": "please_check",
+    "removed": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "services/deliverers.py Deliverers.state"
+  },
+  {
+   "id": "delivery.company",
+   "service": "lynkmarket",
+   "group": "businesses",
+   "what": "A company that delivers for shops: register, owners, licence, tax number, insurance and payout account, then a yes from two people",
+   "how": "partner",
+   "partner": "delivery_partners",
+   "consent": "person",
+   "record": "own",
+   "offline": "never",
+   "native": {
+    "verified": "passed",
+    "waiting": "waiting",
+    "paused": "not_passed",
+    "please_check": "please_check",
+    "removed": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "services/deliverers.py Deliverers.state"
   }
  ],
  "planned": [
