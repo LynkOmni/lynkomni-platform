@@ -4,6 +4,7 @@ Every decision the owner made, newest first. Lines are never deleted: a changed 
 
 | Date | Decision | Applied in |
 |---|---|---|
+| 2026-12-24 | Website Solutions pages: households and freelancers stay on Individuals & Freelancers, and businesses on Companies; no second page for the same search. (v0.283.0, pull request #436) | pull request #436 |
 | 2026-12-23 | LynkSafety's working values, waiting for the owner's approval: first look within 1 hour for danger, a child or a threat; 1 day for serious reports; 3 days for the rest. No emergency numbers are shown until they are confirmed in the country packs. (v0.278.0, pull request #428) | pull request #428 |
 | 2026-12-23 | LynkSupport's working values, shown nowhere as promises, waiting for the owner's approval: open Monday to Saturday 06:00 to 20:00 UTC; first answer within 480, 240, 120 or 60 open minutes by plan, 15 for safety, security and fraud. (v0.277.0, pull request #427) | pull request #427 |
 | 2026-12-23 | Owner hard rule: every reply of every LynkOmni session ends with What next, and the session carries on without waiting for "Go". (v0.275.1) | v0.275.1 |

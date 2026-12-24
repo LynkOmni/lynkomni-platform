@@ -2,6 +2,24 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.285.1 (2026-12-24)
+French wording (Lynk Build M, translation testing).
+- 18 French texts brought to the glossary across eight packs: a plan is "formule", a manager is "responsable", chat is "discussion", and Internet takes a capital.
+
+## v0.285.0 (2026-12-24)
+LynkMotion map (pull request #440, lane M4, section 7B; merged in train 6 of 24 December).
+- The vehicles and the workers on shift on a map to scale, with trips to replay, zones, and a list of who looked, in all 51 languages.
+
+## v0.284.0 (2026-12-24)
+LynkAssist reads documents and suggests (pull request #438, lane M5, enterprise step 11; merged in train 6 of 24 December).
+- LynkAssist suggests the account for a bill, the invoice a payment settles, the terms in a contract, a forecast with its range, and unusual figures. Nothing changes until a person confirms. Johnny's AST-01B passed.
+- Fixed on the way: LynkAcc's dashboard broke an amount over two lines in Arabic.
+
+## v0.283.0 (2026-12-24)
+LynkMarket, Delivery and three Solutions pages on the website (pull request #436, lane M1, section 5; merged in train 6 of 24 December).
+- The website has LynkMarket (/marketplace) and Delivery (/marketplace/delivery), which says who delivers, how the hand-over code works and who pays what. Both say "Coming to your country soon." until they open.
+- New Solutions pages: schools, public bodies and large organisations.
+
 ## v0.282.1 (2026-12-24)
 Account page speed and French wording (train 5; lane M2's fix from pull requests #427 to #429, and Lynk Build M).
 - The account page lays out the cards below the screen only when they come near it, so the first tap answers sooner. The speed check had measured 135 ms against its 120 ms limit on one run.
