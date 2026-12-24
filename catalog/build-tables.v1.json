@@ -3791,6 +3791,69 @@
      "progress": {}
     }
    ]
+  },
+  {
+   "id": "121.12",
+   "update": "MED UPDATE",
+   "blueprint_section": 121,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "MED: LynkMedix's product and price page, only after the lawyer clears the names.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "6"
+     ],
+     "part": "MED: Help for LynkMedix, and health services by country on LynkStatus.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "9C"
+     ],
+     "part": "MED: Groundwork (three billing families, names, addresses, menus, links, automations and LynkAssist entries, the patient record, permissions, history, offline rules, country packs, practice mode, the leader comparison; the product mark waits for the lawyer); the clinic with My health; pharmacy, laboratory, vaccines, mother and child, community health and LynkMedix Supply; dental, eye and hearing, mind and recovery, long-term care, home care, video and animal health; the hospital; the networks with LynkMedix Cover, the middle link to insurers; all 48 improvements in their pieces; then the proof: MED-01 to MED-40, the twelve journeys and the measured targets.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "11"
+     ],
+     "part": "MED: Connections for developers in the open health standards, test people, Works with LynkMedix.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "MED: Staff side: licence checks for insurers and suppliers, free Plus for public and charity clinics, the safety file, health safety reports.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "13"
+     ],
+     "part": "MED: Check-in on LynkKiosk and the staff boards on LynkDScreen.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "14"
+     ],
+     "part": "MED: Phone apps: background reminders, watch, on-device listening, the emergency card, and going live country by country with pilot sites and outside safety and security reviews.",
+     "done": {},
+     "progress": {}
+    }
+   ]
   }
  ]
 }

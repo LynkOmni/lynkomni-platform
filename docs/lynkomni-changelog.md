@@ -2,12 +2,21 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.297.0 (2026-12-24)
+LynkMedix joins the build (Lynk Build M; owner's lock MED; blueprint section 121).
+- LynkMedix, LynkOmni's health service, now has its place in the build order: its own section 9C, after LynkSchool and LynkProperty (9B) and before Exchange (10).
+- Build table 121.12 names every part and the section that builds it, so no section can close while one of its LynkMedix parts is missing.
+- Nobody can take LynkMedix, its plan names or "health" as a username.
+- Two items wait in the ledger: the lawyer's yes for the names, and the people and pilot sites needed before the first real patient.
+- Nothing of LynkMedix itself is built yet, and it is on no public page. No product mark, billing family, domain or advert is made before the lawyer clears the names.
+
 ## v0.296.2 (2026-12-24)
 Better wording (Lynk Build M and Lynk Build E, pull request #451's last piece).
 - French office pages: the whole pack was read through once against the English, and about 170 texts were corrected. Among them: a cost was labelled as a payment ("Encaisser"), a paid bill read "A payé", the ledger had the register's name, and a stock pack was called a file.
 - Eleven English labels in the office pages had two meanings behind one word (for example Left, On, Fixed, Pack, Text). Each now uses a clearer text the pages already had in every language, so the other languages are right too.
 - LynkMap speaks to people in one polite voice in Spanish, Italian, Dutch, Romanian and Yoruba, and 305 map texts read better in 31 languages.
 - The French office pack is not recorded as fully tested yet: its second independent pass is still to do.
+- The code scan finds the saved Kotlin files again: it looked for them under another name than the tests save them, downloaded everything on every run and was refused by the download site. A test keeps the two names the same.
 
 ## v0.296.1 (2026-12-24)
 Merge train 7's own fixes (by Lynk Build M).
