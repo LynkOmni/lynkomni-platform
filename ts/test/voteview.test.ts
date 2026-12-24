@@ -29,7 +29,7 @@ test("the review shows the choice before anything is locked, warns about a blank
   const r = vtReviewHtml(ballot("choose", [1]), o, false); assert.match(r, /Jean/); assert.doesNotMatch(r, /Rose/); assert.match(vtReviewHtml(ballot("choose", []), o, false), /blank vote/); assert.match(vtReviewHtml(ballot("choose", [1]), off, false), /data-act="vt:test" disabled data-why/); assert.doesNotMatch(vtReviewHtml(ballot("choose", [1]), o, true), /vt:cast/);
 });
 test("the test's secret travels only after the #, and the second device shows what was locked", () => {
-  const a = vtTestAddress("b1", "seed"); assert.equal(a.split("#")[1], "b1.seed"); assert.doesNotMatch(a.split("#")[0]!, /seed|\?/); assert.match(vtTestHtml(a, o), /<svg class="qr-code"/); assert.doesNotMatch(vtTestHtml(a, o).replace(/<svg[\s\S]*?<\/svg>/, ""), /seed/);
+  const a = vtTestAddress("b1", "seed"); assert.ok(a.startsWith(`https://${VOTER.address.host}${VOTER.address.check}#`)); assert.equal(a.split("#")[1], "b1.seed"); assert.doesNotMatch(a.split("#")[0]!, /seed|\?/); assert.match(vtTestHtml(a, o), /<svg class="qr-code"/); assert.doesNotMatch(vtTestHtml(a, o).replace(/<svg[\s\S]*?<\/svg>/, ""), /seed/);
   assert.match(vtSecondHtml({ ...ballot("choose", []), title: "Chair", read: [0, 1, 0] }, o), /Jean/); assert.doesNotMatch(vtSecondHtml({ ...ballot("choose", []), title: "Chair", read: null }, o), /Jean/);
 });
 test("the receipt and the badge never carry a choice, and a vote kept offline is never called done", () => {

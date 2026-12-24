@@ -61,7 +61,7 @@ export function vtReviewHtml(v: VtBallotView, o: VtLook, busy: boolean): string 
 }
 
 // ---- the test on a second device, and the receipt ------------------------------------------------------------------------------------
-export const vtTestAddress = (id: string, seed: string): string => `https://${VOTER.address.host}${VOTER.address.check}#${id}.${seed}`;
+export const vtTestAddress = (id: string, seed: string): string => `https://vote.lynkomni.com${VOTER.address.check}#${id}.${seed}`;
 export function vtTestHtml(address: string, o: VtLook): string {
   return vtCard(`<h1>${o.esc(o.t("vt_test"))}</h1><p>${o.esc(o.t("vt_test_note"))}</p><div class="vt-qr">${qrSvg(address, o.t("vt_test"), o.esc)}</div><div class="vt-acts">${vtBtn(o, "go:second", VOTER.address.host + VOTER.address.check)}${vtBtn(o, "fresh", o.t("vt_test_fresh"), true)}</div>`);
 }

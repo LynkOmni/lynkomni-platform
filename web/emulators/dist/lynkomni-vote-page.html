@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-KEcRGW4BiP2CMTcYcmfMBwEd6HbrHAAv31h3Cs8fcuI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-maA4U5o25Y9DUNuCdxs+Pn7koRPo9JTldS2fY4b0DdA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Vote Page</title>
 <meta name="description" content="Interactive emulator of a voter's own page, opened from a private link with no account (vote.lynkomni.com): the ballot, its review, a test on a second device, the receipt, a code sheet, reasons for and against, a report from a polling place, results, a petition and a contest. The choice is locked on this device with the real rules. Sample votes and sample names only.">
@@ -8541,7 +8541,7 @@ function vtReviewHtml(v, o, busy) {
     const { t } = o, warn = v.look.warn === "blank" ? vtSay(o, "warning", t("vt_w_blank")) : v.look.warn ? vtSay(o, "info", t("vt_w_some")) : "";
     return vtCard(`${vtHead(o, v.title, t("vt_review"))}${vtPickedHtml(v, v.look.values ?? [], o)}${warn}${busy ? `<p class="vt-note" role="status">${o.icon("ui-lock")}<span>${o.esc(t("vt_locking"))}</span></p>` : `<div class="vt-acts">${vtBtn(o, "cast", t("vt_cast"), true)}${vtBtn(o, "go:ballot", t("change"))}${vtBtn(o, "test", t("vt_test"), false, vtOff(o))}</div>`}<p class="vt-note">${o.icon("ui-lock")}<span>${o.esc(t("vt_secret"))}</span></p>`, v.large ? "vt-big" : "");
 }
-const vtTestAddress = (id, seed) => `https://${VOTER.address.host}${VOTER.address.check}#${id}.${seed}`;
+const vtTestAddress = (id, seed) => `https://vote.lynkomni.com${VOTER.address.check}#${id}.${seed}`;
 function vtTestHtml(address, o) {
     return vtCard(`<h1>${o.esc(o.t("vt_test"))}</h1><p>${o.esc(o.t("vt_test_note"))}</p><div class="vt-qr">${qrSvg(address, o.t("vt_test"), o.esc)}</div><div class="vt-acts">${vtBtn(o, "go:second", VOTER.address.host + VOTER.address.check)}${vtBtn(o, "fresh", o.t("vt_test_fresh"), true)}</div>`);
 }
