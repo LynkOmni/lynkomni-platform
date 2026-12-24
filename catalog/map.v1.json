@@ -171,6 +171,7 @@
  "choices": [
   "fastest",
   "shortest",
+  "avoid_big_roads",
   "cheapest",
   "least_fuel",
   "safest_at_night",
@@ -179,6 +180,7 @@
  ],
  "weights": {
   "unlit_bp": 30000,
+  "big_road_bp": 40000,
   "turn_easiest_s": 45,
   "narrow_easiest_bp": 20000,
   "idle_m": 4

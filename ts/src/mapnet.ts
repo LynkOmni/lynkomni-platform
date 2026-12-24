@@ -139,6 +139,7 @@ export class MpNet {
       if (choice === "shortest") cost = a.m;
       else if (choice === "least_fuel") cost = Math.ceil((a.m * 10_000) / MAP_REG.surfaces[r.surface ?? "paved"]) + Math.ceil(add / 1000) * w.idle_m;
       else if (choice === "cheapest") cost = (r.toll?.minor ?? 0) * 1_000_000 + a.m * (v.fuel_ml_km ?? use?.fuel_ml ?? 0) * (v.fuel_minor_l ?? 100) + Math.ceil(go / 1000);
+      else if (choice === "avoid_big_roads" && (r.kind === "motorway" || r.kind === "trunk")) cost = Math.round((cost * w.big_road_bp) / 10_000);
       else if (choice === "safest_at_night" && r.lit === false) cost = Math.round((cost * w.unlit_bp) / 10_000);
       else if (choice === "easiest") cost = Math.round((cost * (r.narrow || r.kind === "lane" ? w.narrow_easiest_bp : 10_000)) / 10_000) + (prev >= 0 && Math.abs(mpTurn(this.arcs[prev]!.outB, a.inB)) >= MAP_REG.navigate.turn_deg ? w.turn_easiest_s * 1000 : 0);
       const k = key + cost;

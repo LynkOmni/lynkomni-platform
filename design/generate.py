@@ -99,9 +99,10 @@ def sounds_ts():
     return (f"// {HEADER}\n/** The shared key tones and press vibrations (design/tokens.v1.json sounds), small on purpose so a light emulator such as\n"
             f" *  the button phone can play them without the whole token or emulator register. */\nexport const SOUNDS = {json.dumps(snd)} as const;\n")
 def map_ts():
-    """The five map styles (MAP, owner 2026-12-24) with the brand's accessible violet for the route, the person and what is chosen."""
-    styles = {k: {**v, "mine": resolved(v["theme"])["brand-ink"]} for k, v in SRC["map_styles"]["styles"].items()}
-    return f"// {HEADER}\n/** LynkMap's five map styles (design/tokens.v1.json map_styles). mine: the violet for the route, the person and what is chosen. */\nexport const MAP_STYLES = {json.dumps(styles)} as const;\n"
+    """The five map styles (MAP, owner 2026-12-24) as approved in the LynkMap preview."""
+    m = SRC["map_styles"]
+    styles = {k: {**m["common"], **v} for k, v in m["styles"].items()}
+    return f"// {HEADER}\n/** LynkMap's five map styles (design/tokens.v1.json map_styles). route: the violet for the route, the person and what is chosen. */\nexport const MAP_STYLES = {json.dumps(styles)} as const;\n"
 def build(): return {"ts/src/mapstyle.generated.ts": map_ts(), "ts/src/sounds.generated.ts": sounds_ts(), "design/generated/tokens.css": css(), "design/generated/tailwind.preset.cjs": tailwind(), "ts/src/tokens.ts": ts(),
                      "android/core/src/main/kotlin/com/lynkomni/core/Tokens.kt": kotlin(), "ios/Sources/LynkCore/Tokens.swift": swift()}
 if __name__ == "__main__":
