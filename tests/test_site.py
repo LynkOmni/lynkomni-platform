@@ -56,9 +56,10 @@ class Site(unittest.TestCase):
     def test_sitemap_lists_only_built_pages(self):
         text = open(os.path.join(ROOT, "web", "site", "sitemap.xml"), encoding="utf-8").read()
         locs = re.findall(r"<loc>([^<]+)</loc>", text)
+        from tools.site_files import docs_urls
         built = [p for p in SEARCH["pages"] if p["status"] == "built"]
         own = [p for p in built if p["kind"] == "product"]                  # each product's own Pricing page is listed too (110.9)
-        self.assertEqual(len(locs), (len(built) + len(own)) * 51)
+        self.assertEqual(len(locs), (len(built) + len(own) + len(docs_urls())) * 51)      # and LynkDoc's guides, lists and the APIs that answer
         self.assertNotIn("https://lynkomni.com/about/leadership</loc>", text)
         robots = open(os.path.join(ROOT, "web", "site", "robots.txt"), encoding="utf-8").read()
         self.assertIn("Sitemap: https://lynkomni.com/sitemap.xml", robots)

@@ -7558,6 +7558,30 @@
   },
   {
    "host": "lynkomni.com",
+   "path": "/developers/api/{api}",
+   "trail": [
+    "/",
+    "/developers",
+    "/developers/api",
+    "/developers/api/{api}"
+   ],
+   "up": "/developers/api",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/developers/docs/{page}",
+   "trail": [
+    "/",
+    "/developers",
+    "/developers/docs",
+    "/developers/docs/{page}"
+   ],
+   "up": "/developers/docs",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
    "path": "/industries",
    "trail": [
     "/",
