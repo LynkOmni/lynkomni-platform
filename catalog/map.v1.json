@@ -154,7 +154,15 @@
    "truck": 5555
   }
  },
- "kinds_rule": "LynkOmni's own planning speeds in millimetres a second, not legal limits; 0 means this way of travelling never uses it. A speed limit on the map is always kept when it is lower.",
+ "kinds_rule": "LynkOmni's own planning speeds in millimetres a second, not legal limits; 0 means this way of travelling never uses it. A speed limit on the map is always kept, and in traffic people drive below it: limit_share_bp is the part of the limit they really reach.",
+ "limit_share_bp": {
+  "car": 7000,
+  "motorbike": 8200,
+  "tricycle": 7000,
+  "bicycle": 10000,
+  "bus": 6000,
+  "truck": 6000
+ },
  "surfaces": {
   "paved": 10000,
   "gravel": 7000,

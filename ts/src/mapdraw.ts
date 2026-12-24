@@ -142,6 +142,9 @@ const grow = (z: number, stops: readonly (readonly [number, number])[], base = 1
 const CASE = [[2.6, 8, 44], [2.2, 7, 38], [1.6, 6, 34], [0.8, 5, 28], [0.3, 2.6, 20]] as const, FILL = [[1, 1.8, 6, 38], [0.6, 1.5, 5, 33], [0.3, 1, 4.2, 29], [0, 0.5, 3.4, 23], [0, 0.2, 1.6, 16]] as const;
 export const mpRoadWidth = (c: 0 | 1 | 2 | 3 | 4, z: number): { edge: number; fill: number } => ({ edge: z < 11 ? 0 : grow(z, [[11, CASE[c][0]], [14, CASE[c][1]], [18, CASE[c][2]]]), fill: z < 8 ? 0 : grow(z, [[8, FILL[c][0]], [11, FILL[c][1]], [14, FILL[c][2]], [18, FILL[c][3]]]) });
 
+/** Main roads of the whole world: thinner, and seen from further away than streets. */
+export const mpMainWidth = (c: 0 | 1 | 2 | 3 | 4, z: number): number => { const from = [4, 5, 5.5, 6, 9][c]!; return z < from ? 0 : Math.max(mpRoadWidth(c, z).fill, grow(z, [[from, 0.6], [8, [1.8, 1.6, 1.3, 1.1, 0.8][c]!], [11, [2.4, 2.1, 1.7, 1.5, 1][c]!]], 1)); };
+
 let pictureCanvas: HTMLCanvasElement | null = null;
 /** The ground picture (the whole world as one square map), bent onto the globe or laid on the tilted map. */
 function drawPicture(g: CanvasRenderingContext2D, e: Eye, p: MpPicture, alpha: number, quick: boolean): void {
@@ -220,7 +223,12 @@ export function mpDraw(g: CanvasRenderingContext2D, city: MpScene, c: MpCam, sty
     g.globalAlpha = 1;
   }
   for (const a of o.areas ?? []) { near([...a.pts, a.pts[0]!], true); g.fillStyle = a.colour ?? P.route; g.globalAlpha = 0.16; g.fill(); g.globalAlpha = 1; g.strokeStyle = a.colour ?? P.route; g.lineWidth = 2; g.setLineDash([4, 4]); g.stroke(); g.setLineDash([]); }
-  const vis = z < 8 ? [] : city.near(box).map((i) => city.lines[i]!).filter((l) => hit(l.box)); let roads = 0;
+  const main = world && z >= 4 ? world.near(box).map((i) => world.lines[i]!).filter((l) => hit(l.box)) : []; let roads = 0;
+  for (const edge of [true, false]) for (const cl of [3, 2, 1, 0] as const) {
+    const w = edge ? mpRoadWidth(cl, z).edge : mpMainWidth(cl, z); if (w < 0.15 || (o.quick && ball && cl > 0)) continue;
+    g.strokeStyle = edge ? P.case : z < 11 && cl > 1 ? P.edge : cl < 2 ? P.main : P.mid; const n = strokes(main.filter((l) => l.c === cl).map((l) => ({ rings: l.rings, off: turnOf(l.box) })), w); if (!edge) roads += n;
+  }
+  const vis = z < 8 ? [] : city.near(box).map((i) => city.lines[i]!).filter((l) => hit(l.box));
   for (const edge of [true, false]) for (const cl of [4, 3, 2, 1, 0] as const) {
     const w = mpRoadWidth(cl, z)[edge ? "edge" : "fill"]; if (w < 0.15) continue;
     g.strokeStyle = edge ? P.case : cl < 2 ? P.main : cl < 4 ? P.mid : P.min;
@@ -238,7 +246,7 @@ export function mpDraw(g: CanvasRenderingContext2D, city: MpScene, c: MpCam, sty
   g.textAlign = "center";
   g.textAlign = "center";
   for (const s of scenes) for (const l of s.labels) if (l.kind === "area" && z >= 10 && z < 16) { const q = e.at(l.at); if (!q) continue; ink(14); const w = g.measureText(l.name).width; if (free([q.x - w / 2 - 2, q.y - 10, q.x + w / 2 + 2, q.y + 10])) { g.strokeText(l.name, q.x, q.y); g.fillText(l.name, q.x, q.y); names.push(l.name); } }
-  g.textAlign = "left"; const least = z < 4 ? 3_000 : z < 5 ? 1_200 : z < 6 ? 300 : 0;
+  g.textAlign = "left"; const least = z < 4 ? 3_000 : z < 5 ? 1_200 : z < 6 ? 300 : z < 7 ? 120 : z < 8 ? 50 : z < 9 ? 20 : 0;
   for (const l of world?.labels ?? []) if (l.kind === "city" && z >= 3 && z < 12.5) { const q = e.at(l.at); if (!q || q.x < -20 || q.y < 0 || q.x > c.w || q.y > c.h) continue; if (z < 11 && l.size >= least) { g.beginPath(); g.arc(q.x, q.y, 3, 0, 7); g.fillStyle = P.txt; g.fill(); g.strokeStyle = P.halo; g.lineWidth = 1.5; g.stroke(); } ink(13); const w = g.measureText(l.name).width; if (!free([q.x + 6, q.y - 9, q.x + 10 + w, q.y + 9])) continue; g.strokeText(l.name, q.x + 7.8, q.y); g.fillText(l.name, q.x + 7.8, q.y); names.push(l.name); }
   g.textAlign = "center";
   for (const l of world?.labels ?? []) if (l.kind === "country" && z >= 1 && z < 6) { const q = e.at(l.at); if (!q) continue; const px = grow(z, [[1, 11], [5, 17]], 1); ink(px); const rows: string[] = []; for (const w of l.name.split(" ")) { const last = rows.at(-1); if (last !== undefined && g.measureText(`${last} ${w}`).width <= px * 7) rows[rows.length - 1] = `${last} ${w}`; else rows.push(w); } const wd = Math.max(...rows.map((r) => g.measureText(r).width)), ht = rows.length * px * 1.2; if (!free([q.x - wd / 2 - 2, q.y - ht / 2 - 2, q.x + wd / 2 + 2, q.y + ht / 2 + 2])) continue; g.globalAlpha = 0.8; rows.forEach((r, i) => { const y = q.y - ht / 2 + (i + 0.5) * px * 1.2; g.strokeText(r, q.x, y); g.fillText(r, q.x, y); }); g.globalAlpha = 1; names.push(l.name); }

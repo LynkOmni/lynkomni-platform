@@ -102,7 +102,7 @@ export class MpNet {
     if ((r.h_cm && v.h_cm && v.h_cm >= r.h_cm) || (r.w_cm && v.w_cm && v.w_cm > r.w_cm) || (r.l_cm && v.l_cm && v.l_cm > r.l_cm) || (r.kg && v.kg && v.kg > r.kg) || (r.no_danger && v.danger)) return 0;
     if (mode === "wheelchair" && r.surface && r.surface !== "paved") return 0;
     const s = Math.floor((top * (foot ? 10_000 : MAP_REG.surfaces[r.surface ?? "paved"])) / 10_000);
-    return r.limit_kmh && !foot ? Math.min(s, Math.floor((r.limit_kmh * 1_000_000) / 3600)) : s;
+    return r.limit_kmh && !foot ? Math.min(s, Math.floor((r.limit_kmh * 100 * (MAP_REG.limit_share_bp as Record<string, number>)[mode]!) / 3600)) : s;
   }
 
   route(q: MpAsk): MpRoute | MpNoRoute {

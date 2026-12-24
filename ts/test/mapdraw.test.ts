@@ -63,3 +63,12 @@ test("drawing: streets once, nothing over anything, taps found, the credit there
   texts.length = 0; const w = mpDraw(g, city, cam({ zoom: 3, at: [0, 30e6] }), "standard", { grid: true, grid_words: { equator: "Equator 0°", prime: "Prime meridian 0°" }, night_at: 1_798_000_000, credit: false }, "x", world); assert.ok(w.names.includes("Rwanda") && w.names.includes("Kampala")); assert.ok(!texts.includes(MAP_REG.credit));
   assert.equal(mpDraw(g, city, cam({ zoom: 16, tilt: 60, turn: 200 }), "dark", { trail: [at(0, 0), at(4, 4)], areas: [{ pts: [at(0, 0), at(3, 0), at(3, 3)] }], news: [at(1, 0)] }, "x", world).roads, 1);
 });
+
+test("main roads of the whole world show from far, and a speed limit is not the speed people reach", async () => {
+  const g = new Proxy({} as Record<string, unknown>, { get: (t, k) => (k === "measureText" ? (x: string) => ({ width: x.length * 7 }) : k === "createRadialGradient" ? () => ({ addColorStop: () => {} }) : k in t ? t[k as string] : () => {}), set: (t, k, v) => { t[k as string] = v; return true; } }) as unknown as CanvasRenderingContext2D;
+  const world = new MpScene({ lines: [{ c: 0, pts: [[4_050_000, 9_700_000], [3_860_000, 11_510_000]] }, { c: 3, pts: [[3_860_000, 11_510_000], [2_900_000, 11_150_000]] }] }), none = new MpScene({}), at: LocPlace = [3_900_000, 10_700_000];
+  assert.deepEqual([3, 4.6, 7].map((zoom) => mpDraw(g, none, cam({ at, zoom }), "standard", {}, "x", world).roads), [0, 1, 2]);
+  const { MpNet } = await import("../src/mapnet.js"), net = new MpNet([{ id: 1, at: K }, { id: 2, at: [K[0], K[1] + 10_000] }], [{ id: "a", a: 1, b: 2, m: 1_000, kind: "motorway", limit_kmh: 50 }]);
+  // 50 km/h is 13,888 mm a second; 70% of it is 9,722 mm: 1,000 m take 103 s. On a motorbike 82% is 11,388 mm: 88 s.
+  const s = (mode: "car" | "motorbike"): number => { const r = net.route({ from: 1, to: 2, mode, at: 0 }); assert.ok(r.ok); return r.s; }; assert.deepEqual([s("car"), s("motorbike")], [103, 88]);
+});
