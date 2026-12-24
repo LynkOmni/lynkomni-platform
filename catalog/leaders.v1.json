@@ -2063,8 +2063,8 @@
     {
      "id": "mass_messages",
      "leader": "25 or more ways to reach people",
-     "lynkomni": "Partly: everyone in a place is asked if they are safe and the answers are counted live, needing help becomes an SOS at once and no answer is never shown as safe (ts/src/sentryplans.ts); still to come: the question sent to each person's phone through the message register, with its answer page",
-     "built": false,
+     "lynkomni": "Everyone in a place asked at once if they are safe, by push, bell and text, and asked again until they answer; LynkAttend can say who is inside; the person answers on their phone, also offline; answers counted live, needing help tells everyone in charge at once, no answer is never shown as safe; only the answer is kept, never a position (services/safe_checks.py, ts/src/sentryplans.ts)",
+     "built": true,
      "build_in": "7B"
     },
     {

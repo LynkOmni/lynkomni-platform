@@ -25,7 +25,7 @@ import type { LocFix } from "../../../ts/src/location.js";
 
 
 declare const DATA: Build;
-const S: PanelState & { moving: boolean; battery: number; said: string; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", moving: true, battery: 80, said: "", ticks: 0 };
+const S: PanelState & { moving: boolean; battery: number; said: string; ticks: number; asked: boolean; safe: "" | "safe" | "need_help"; went: boolean } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", moving: true, battery: 80, said: "", ticks: 0, asked: false, safe: "", went: false };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
@@ -73,6 +73,14 @@ const DSH = panelShell({
   run: (a) => { act(a); }, redraw: () => draw(),
 });
 
+/** "Are you safe?" (LynkSentry; services/safe_checks.py for_person and answer): asked of everyone in a place, answered by the person
+ *  signed in, with or without sharing a position. The answer waits on the phone without internet and is never shown as sent before it is. */
+function safeAsk(): string {
+  if (!S.asked) return "";
+  const both = (["safe", "need_help"] as const).filter((x) => x !== S.safe).map((x) => `<button class="${x === "need_help" ? "danger" : "primary"}" data-act="answer:${x}">${esc(t(x === "safe" ? "mtp_sc_safe" : "mtp_sc_help"))}</button>`).join("");
+  const said = !S.safe ? "" : S.went ? noticeHtml(t, { level: S.safe === "safe" ? "success" : "warning", text: t(S.safe === "safe" ? "mtp_sc_said_safe" : "mtp_sc_said_help") }) : noticeHtml(t, { level: "warning", text: t("mtp_sc_wait") });
+  return `<section class="mcard ask" aria-labelledby="scq"><h2 id="scq">${esc(t("mtp_sc_title"))}</h2><p>${esc(t("mtp_sc_text", { shop: t("sample_shop"), place: "Depot 1" }))}</p>${said}${S.safe ? `<p>${esc(t("mtp_sc_change"))}</p>` : ""}<div class="mgrid">${both}</div></section>`;
+}
 function home(): string {
   const shop = t("sample_shop");
   if (!AGREED.has(me())) return `<h2>${esc(t("mtp_agree_title"))}</h2><section class="mcard" aria-label="${esc(t("mtp_agree_title"))}"><ul class="facts" data-order="fixed" data-why="steps">
@@ -112,7 +120,7 @@ function drawScreen(): void {
   const top = (bar: string): string => `<header class="rtop"><span class="rmark">${icon("product-motion")}</span><strong>${esc(t("title"))}</strong>${bar}</header>`;
   if (!GATE.open) el.innerHTML = `${top("")}<div class="rbody">${GATE.view()}</div>${DSH.overlay()}`;
   else { el.classList.toggle("lowlit", DSH.pictures);
-    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${home()}</div>${DSH.overlay()}`; }
+    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${safeAsk()}${home()}</div>${DSH.overlay()}`; }
   const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
 }
 function act(a: string): void {
@@ -122,16 +130,18 @@ function act(a: string): void {
   else if (a === "stop") { AGREED.delete(who); ON_SHIFT.delete(who); }        // one tap: nothing more is kept from now on
   else if (a === "start" && AGREED.has(who)) ON_SHIFT.add(who);
   else if (a === "end") ON_SHIFT.delete(who);
+  else if (a === "answer:safe" || a === "answer:need_help") { S.safe = a === "answer:safe" ? "safe" : "need_help"; S.went = S.online; }
   else if (a === "back") { back(); return; }
   draw();
 }
 function panel(): void {
   $("#panel").innerHTML = panelHtml(DM.touch() ? ["online", "country", "dark", "lang", "turn"] : ["online", "country", "dark", "lang"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "ask", "off_shift", "sharing", "still", "low_battery", "last_message"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "ask", "off_shift", "sharing", "still", "low_battery", "last_message", "safe_ask", "safe_said", "safe_help", "safe_waiting"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); draw(); return; }   // for duress, type the sample duress PIN shown on the lock
     GATE.goAfterPin(() => { seed(); const who = me(); AGREED.delete(who); ON_SHIFT.delete(who); if (k !== "ask") AGREED.add(who); if (k !== "ask" && k !== "off_shift") ON_SHIFT.add(who); S.moving = k !== "still"; const was = S.battery = 80;
       S.battery = k === "low_battery" ? 15 : k === "last_message" ? 4 : 80; S.said = locBatterySays(was, S.battery) ?? "";
+      S.asked = k.startsWith("safe_"); S.safe = k === "safe_said" ? "safe" : k === "safe_help" || k === "safe_waiting" ? "need_help" : ""; S.went = k !== "safe_waiting"; if (k === "safe_waiting" || !S.online) { S.online = k !== "safe_waiting"; panel(); }
       draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
 }
 function main(): void {
@@ -142,7 +152,7 @@ function main(): void {
   document.addEventListener("input", (e) => { DSH.input(e.target as HTMLInputElement); });
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; }
     if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); if (c.dataset["ctl"] === "turn") (window as unknown as { __refit: () => void }).__refit(); });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (GATE.tick()) draw(); }, 400);
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (S.safe && !S.went && S.online && S.ticks % 5 === 0) { S.went = true; draw(); } if (GATE.tick()) draw(); }, 400);
   const base = Number($("#rig").dataset["width"]) || 400;
   (window as unknown as { __refit: () => void }).__refit = () => { const r = $("#rig"); document.documentElement.style.setProperty("--fit", String(Math.min(1, (r.clientWidth - 8) / (S.turn === "sideways" ? 800 : base)))); };
   addEventListener("resize", () => (window as unknown as { __refit: () => void }).__refit());

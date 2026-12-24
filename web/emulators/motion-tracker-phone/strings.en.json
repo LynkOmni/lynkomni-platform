@@ -21,5 +21,13 @@
  "mtp_kept": "Positions kept on this phone: {n}. They are sent when a link exists.",
  "mtp_sent": "Positions sent: {n}",
  "mtp_left": "Left out because they made no sense: {n}",
- "mtp_marked": "Kept but marked as uncertain: {n}"
+ "mtp_marked": "Kept but marked as uncertain: {n}",
+ "mtp_sc_title": "Are you safe?",
+ "mtp_sc_text": "{shop} is asking everyone at {place}. Only your answer is kept, never where you are.",
+ "mtp_sc_safe": "I am safe",
+ "mtp_sc_help": "I need help",
+ "mtp_sc_said_safe": "You said you are safe.",
+ "mtp_sc_said_help": "You asked for help. The people in charge are told at once.",
+ "mtp_sc_wait": "No internet: your answer goes as soon as there is a link. If you need help now, call someone.",
+ "mtp_sc_change": "You can change your answer."
 }

@@ -1097,6 +1097,28 @@
    "build_section": "7B"
   },
   {
+   "id": "safe_check",
+   "area": "movement",
+   "trigger": "SafeCheckAsked",
+   "audience": "staff",
+   "basis": "safety",
+   "priority": "critical",
+   "channels": [
+    "bell",
+    "push",
+    "text"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [
+    "i_am_safe",
+    "i_need_help"
+   ],
+   "build_section": "7B"
+  },
+  {
    "id": "last_report",
    "area": "movement",
    "trigger": "DeviceLastReport",
