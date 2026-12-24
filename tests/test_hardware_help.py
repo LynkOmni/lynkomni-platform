@@ -48,5 +48,28 @@ class ReportAProblem(unittest.TestCase):
                 self.s.hardware_problem("person-1", bad, "rep-2")
 
 
+class HelpPages(unittest.TestCase):
+    """D77: one page for each kind, made only from the register."""
+
+    def test_every_kind_has_a_page_and_unknown_standards_are_refused(self):
+        self.assertEqual(len(D.REGISTER["kinds"]), len([D.help_page(k) for k in D.KINDS]))
+        k = D.KINDS["scale"]; old = k["standards"]
+        try:
+            k["standards"] = ["made_up"]
+            self.assertTrue(any("one published name" in p for p in D.validate()))
+        finally:
+            k["standards"] = old
+
+    def test_two_pages_by_hand(self):
+        self.assertEqual(D.help_page("receipt_printer"), {"id": "receipt_printer", "connections": ["usb", "bluetooth", "network", "serial"], "standards": ["ESC/POS"], "partner": False,
+                         "stand_in": "screen_receipt", "rule": None, "file": None, "paper": None, "installer": False, "steps": ["power", "cable", "restart", "pair", "paper", "charge"]})
+        g = D.help_page("gate_controller")
+        self.assertEqual((g["rule"], g["file"], g["paper"], g["installer"], g["steps"]), ("by_hand_with_pin", "paper_log", "gate_log", True, []))
+
+    def test_a_licensed_path_is_never_called_an_open_standard(self):
+        for k in ("card_reader", "fiscal_device", "satellite_tracker"):
+            p = D.help_page(k); self.assertTrue(p["partner"]); self.assertEqual(p["standards"], [])
+
+
 if __name__ == "__main__":
     unittest.main()

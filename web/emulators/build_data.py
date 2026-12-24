@@ -202,6 +202,12 @@ def language_packs(emulator):
     if imports_part(emulator, "readaloud.ts"):                        # Read this aloud travels with every page that has it (build section 6)
         shell = _packs(os.path.join(ROOT, "web", "shell"))
         own = {lang: {**own[lang], "texts": {**{k: x for k, x in shell[lang]["texts"].items() if k.startswith("ra_")}, **own[lang]["texts"]}} for lang in own}
+    if imports_part(emulator, "hardwarehelp.ts"):                     # the hardware pages' own shared words, exactly those they name (DRIVER UPDATE D77)
+        import re
+        with open(os.path.join(ROOT, "ts", "src", "hardwarehelp.ts"), encoding="utf-8") as f:
+            named = set(re.findall(r'"([a-z][a-z0-9_]*)"', f.read()))
+        shell = _packs(os.path.join(ROOT, "web", "shell"))
+        own = {lang: {**own[lang], "texts": {**{k: x for k, x in shell[lang]["texts"].items() if k in named}, **own[lang]["texts"]}} for lang in own}
     carried = [m for m in ("devicenote.ts", "keyboard.ts") if imports_part(emulator, m)]
     if carried:                                                      # the panel's plain lines and the drawn keyboard travel with every page that shows them
         import re

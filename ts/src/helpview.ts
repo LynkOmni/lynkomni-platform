@@ -14,11 +14,14 @@ import type { ReadAloud } from "./readaloud.js";
 export interface HpLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; lang: string; today: string;
   /** A day (YYYY-MM-DD) as a date in the reader's language. */
   date: (day: string) => string }
-export interface HpState { reader: HlpReader; q: string; asked: string; open: string; saying: string; stuck: string; online: boolean; packDay: string; service: string; aloud?: ReadAloud;
+export interface HpState { reader: HlpReader; q: string; asked: string; open: string; saying: string; stuck: string; online: boolean; packDay: string; service: string; /** A long topic the reader opened. */ more?: string; aloud?: ReadAloud;
   /** What stands under an answer: That is wrong (ts/src/wrongview.ts), handed in by the page. */
   under?: (a: { id: string; title: string; sentences: string[] }) => string }
 
 const hpBtn = (L: HpLook, act: string, key: string, cls = ""): string => `<button type="button"${cls ? ` class="${cls}"` : ""} data-act="${L.esc(act)}">${L.esc(L.t(key))}</button>`;
+
+/** A topic with more questions than this stays closed until it is opened. */
+const HP_LONG = 20;
 
 /** Was this helpful? One answer per person per version; No asks what was wrong; a visitor is asked to sign in. */
 function hpHelpful(H: LiveHelp, L: HpLook, st: HpState, id: string): string {
@@ -60,7 +63,10 @@ export function helpPageHtml(H: LiveHelp, L: HpLook, st: HpState): string {
   // every question by topic, the topics and the services A to Z in the reader's language
   const topics = sortedOptions([...new Set(ordered.map((a) => hlpTopic(a.id)))].map((k) => ({ value: k as string, label: L.t(`hp_t_${k}`) })), L.lang).rest;
   const pick = ids !== null || services.length < 2 ? "" : `<label class="hp-field" for="hpService"><span>${L.esc(L.t("hp_service"))}</span><select id="hpService" data-in="hp:service"><option value=""${st.service === "" ? " selected" : ""}>${L.esc(L.t("hp_every_service"))}</option>${sortedOptions(services.map((s) => ({ value: s, label: nameById(s) ?? s })), L.lang).rest.map((o) => `<option value="${L.esc(o.value)}"${o.value === st.service ? " selected" : ""}>${L.esc(o.label)}</option>`).join("")}</select></label>`;
-  const lists = ids !== null ? (ordered.length ? `<ul class="hp-list">${ordered.map(row).join("")}</ul>` : "") : topics.map((o) => `<h3 class="hp-topic">${L.esc(o.label)}</h3><ul class="hp-list">${ordered.filter((a) => hlpTopic(a.id) === (o.value as HlpTopic)).map(row).join("")}</ul>`).join("");
+  const lists = ids !== null ? (ordered.length ? `<ul class="hp-list">${ordered.map(row).join("")}</ul>` : "") : topics.map((o) => {
+    const mineHere = ordered.filter((a) => hlpTopic(a.id) === (o.value as HlpTopic)), long = mineHere.length > HP_LONG, open = !long || st.more === o.value || mineHere.some((a) => a.id === st.open);
+    const head = long ? `<button type="button" class="hp-q" data-act="hp:more:${L.esc(o.value)}" aria-expanded="${open}"><span>${L.esc(o.label)} <span class="hp-count">${new Intl.NumberFormat(L.lang).format(mineHere.length)}</span></span></button>` : L.esc(o.label);
+    return `<h3 class="hp-topic${long ? " hp-long" : ""}">${head}</h3>${open ? `<ul class="hp-list">${mineHere.map(row).join("")}</ul>` : ""}`; }).join("");
   return `${st.online ? "" : noticeHtml(L.t, { level: "info", text: L.t("hp_offline", { day: L.date(st.packDay) }) })}${box}${found}
     ${lists ? `<section class="hp-sec"><h2>${L.esc(L.t(ids !== null ? "hp_results" : "hp_all"))}</h2>${pick}${lists}</section>` : ""}`;
 }
@@ -71,6 +77,7 @@ export function helpAct(H: LiveHelp, st: HpState, L: HpLook, act: string): boole
   if (what === "search") { st.asked = st.q.trim(); st.open = ""; st.stuck = ""; return true; }
   if (what === "clear") { st.q = ""; st.asked = ""; st.open = ""; return true; }
   if (what === "open") { st.open = st.open === a ? "" : a; st.saying = ""; st.stuck = ""; return true; }
+  if (what === "more") { const shut = st.more === a || hlpTopic(st.open) === a; st.more = shut ? "" : a; if (shut) st.open = ""; return true; }
   if (what === "yes") { H.helpful(st.reader, a, true, "", L.today); return true; }
   if (what === "say") { st.saying = a; return true; }
   if (what === "no") { H.helpful(st.reader, b, false, a, L.today); st.saying = ""; return true; }

@@ -17,6 +17,7 @@ import { HELP_RULES } from "../../../ts/src/help.generated.js";
 import { helpAct, helpPageHtml } from "../../../ts/src/helpview.js";
 import type { HpLook, HpState } from "../../../ts/src/helpview.js";
 import { wireNotices } from "../../../ts/src/errorbox.js";
+import { hardwareArticles } from "../../../ts/src/hardwarehelp.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { easyAct, ReadAloud } from "../../../ts/src/readaloud.js";
@@ -27,8 +28,8 @@ import type { WrLook } from "../../../ts/src/wrongview.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-type Stage = "visitor" | "signed_in" | "staff" | "found" | "nothing" | "opened" | "what_was_wrong" | "stuck" | "answer_wrong" | "answer_checked";
-const STAGES: readonly Stage[] = ["visitor", "signed_in", "staff", "found", "nothing", "opened", "what_was_wrong", "stuck", "answer_wrong", "answer_checked"];
+type Stage = "visitor" | "signed_in" | "staff" | "found" | "nothing" | "opened" | "what_was_wrong" | "stuck" | "hardware" | "hardware_page" | "answer_wrong" | "answer_checked";
+const STAGES: readonly Stage[] = ["visitor", "signed_in", "staff", "found", "nothing", "opened", "what_was_wrong", "stuck", "hardware", "hardware_page", "answer_wrong", "answer_checked"];
 /** Every article is listed in catalog/help.v1.json (kind, audience, topic, service); its words are hp_a_<id>_t, _s and _b1, _b2. */
 const ARTICLES = HELP_RULES.articles;
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "visitor", ticks: 0 };
@@ -61,6 +62,8 @@ function sample(): LiveHelp {
     h.write("wren", { id: a.id, kind: a.kind, service: a.service, audience: a.audience, title: t(`hp_a_${a.id}_t`), summary: t(`hp_a_${a.id}_s`), body });
     h.submit("wren", a.id); h.approve("eda", a.id); h.approve("cal", a.id); h.publish("eda", a.id, TODAY);
   }
+  // one page for each kind of hardware, made from the driver register (DRIVER UPDATE D77)
+  for (const a of hardwareArticles(t, W.htmlLang())) { h.write("wren", { ...a, kind: "how_to", service: "", audience: "everyone" }); h.submit("wren", a.id); h.approve("eda", a.id); h.publish("eda", a.id, TODAY); }
   for (const v of VOTES) h.helpful(v.reader, v.id, v.yes, v.reason, TODAY);
   return h;
 }
@@ -110,6 +113,7 @@ function stage(k: Stage): void {
   if (k === "answer_checked") { const a = shown(); if (a) { const r = WR.report(V.reader.account, a, "old", V.asked, NOW()); WR.decide("lea", r.id!, "right", t("aw_hint"), a.version, NOW()); } }
   if (k === "nothing") { V.q = "zzzz qqqq"; V.asked = V.q; }
   if (k === "opened" || k === "what_was_wrong" || k === "stuck") V.open = "offline";
+  V.more = k === "hardware" ? "hardware" : ""; if (k === "hardware_page") V.open = "hw_receipt_printer";
   if (k === "what_was_wrong") V.saying = "offline";
   if (k === "stuck") V.stuck = "offline";
   draw();
