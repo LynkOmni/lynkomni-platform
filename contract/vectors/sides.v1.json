@@ -1223,6 +1223,14 @@
    "side": "external"
   },
   {
+   "address": "/guard/rounds",
+   "side": "internal"
+  },
+  {
+   "address": "/external/business/orders",
+   "side": "external"
+  },
+  {
    "address": "/",
    "side": "internal"
   },
@@ -1301,14 +1309,6 @@
   {
    "address": "app.lynkomni.com/business",
    "side": "internal"
-  },
-  {
-   "address": "/guard/rounds",
-   "side": "internal"
-  },
-  {
-   "address": "/external/business/orders",
-   "side": "external"
   }
  ],
  "kinds": [

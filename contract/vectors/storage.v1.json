@@ -1,5 +1,6 @@
 {
  "clearable": [
+  "easy_reading",
   "map",
   "map_areas",
   "map_mine",
@@ -13,8 +14,7 @@
   "names_welcomed",
   "recent_searches",
   "saved_posts",
-  "sounds",
-  "easy_reading"
+  "sounds"
  ],
  "description": "Which register item a kept key belongs to (core/storage.py is the reference).",
  "item_for": [
