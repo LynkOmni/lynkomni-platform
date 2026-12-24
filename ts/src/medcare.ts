@@ -50,7 +50,7 @@ export class MedLog {
 
 export interface MedBatch { batch: string; item: string; expiry: number; left: number; hold: string | null }
 export interface MedOrder { id: string; p: string; test: string; by: string; at: number; result: number | null; critical: boolean; released: number | null; confirmed: { by: string; at: number } | null }
-export interface MedRx { id: string; p: string; item: string; qty: number; by: string; at: number; warned: string[]; reason: string | null; how: string | null; given: { batch: string; qty: number; at: number; by: string }[] }
+export interface MedRx { id: string; p: string; item: string; qty: number; by: string; at: number; warned: string[]; reason: string | null; how: string | null; given: { batch: string; qty: number; at: number; by: string; second: string | null }[]; days: number | null; left: number; asked: { id: string; by: string; why: string; at: number } | null; stopped: string | null; ready: number | null; door: number | null; handed: number | null }
 export interface MedOptions { list?: MedList; limits?: MedLimits; danger?: (signs: Record<string, number>) => MedColour | null }
 
 export class LiveMed {
@@ -59,10 +59,13 @@ export class LiveMed {
   constructor(dev: string, private staff: readonly MedStaff[], private readonly now: () => number, private readonly opt: MedOptions = {}) { this.log = new MedLog(dev); }
 
   // ---- who may do what
+  clock(): number { return this.now(); }
+  needsTwo(item: string): boolean { return this.opt.list?.two_people?.includes(item) ?? false; }
   private who(id: string): MedStaff | null { const s = this.staff.find((x) => x.id === id); return s && (s.until === undefined || s.until > this.now()) ? s : null; }
   roleOf(by: string): MedRole | null { return this.who(by)?.role ?? null; }
   can(by: string, act: MedAct): boolean { const s = this.who(by); return !!s && (HEALTH_REG.can[act] as readonly string[]).includes(s.role); }
-  private put(by: string, p: string, kind: string, d: Record<string, unknown>): MedOp { this.cache = null; return this.log.add({ at: this.now(), by, p, kind, d }); }
+  /** Writes one entry. The pharmacy and the laboratory (medpharm.ts, medlab.ts) write through here too, after their own checks. */
+  put(by: string, p: string, kind: string, d: Record<string, unknown>): MedOp { this.cache = null; return this.log.add({ at: this.now(), by, p, kind, d }); }
   join(from: Iterable<MedOp>): { added: number; same: number } { this.cache = null; return this.log.join(from); }
 
   // ---- reading the log
@@ -196,56 +199,76 @@ export class LiveMed {
 
   // ---- medicines
   /** What the licensed list says about this medicine for this patient, with the day of the list. No list, no silence: it says so. */
-  check(p: string, item: string): { warnings: string[]; list_day: number | null } {
+  check(p: string, item: string, but?: string): { warnings: string[]; list_day: number | null } {
     const L = this.opt.list; if (!L) return { warnings: ["no_list"], list_day: null };
     const of = [item, ...(L.of[item] ?? [])], w: string[] = [];
     if (!L.of[item]) w.push("not_on_list");
     for (const a of this.allergies(p)) if (of.includes(a)) w.push(`allergy:${a}`);
-    for (const r of this.rx(p)) { const o = [r.item, ...(L.of[r.item] ?? [])]; if (L.clash.some(([a, b]) => (of.includes(a) && o.includes(b)) || (of.includes(b) && o.includes(a)))) w.push(`clash:${r.item}`); }
+    for (const r of this.rx(p)) { if (r.id === but || r.stopped) continue; const o = [r.item, ...(L.of[r.item] ?? [])]; if (L.clash.some(([a, b]) => (of.includes(a) && o.includes(b)) || (of.includes(b) && o.includes(a)))) w.push(`clash:${r.item}`); }
     return { warnings: [...new Set(w)], list_day: L.day };
   }
+  /** What the list or the allergies say now that the prescriber had not seen: an allergy written down after the prescription, a new clash.
+   *  A clash the prescriber accepted on the other medicine, or answered here, is not asked again. */
+  news(rx: MedRx): string[] {
+    const known = new Set([...rx.warned, ...this.of(rx.p, "rx_answer").filter((o) => o.d.rx === rx.id && o.d.go === true).flatMap((o) => o.d.warned as string[])]), all = this.rx(rx.p);
+    return this.check(rx.p, rx.item, rx.id).warnings.filter((w) => !known.has(w) && !(w.startsWith("clash:") && all.some((x) => x.item === w.slice(6) && x.warned.includes(`clash:${rx.item}`))));
+  }
   /** The doctor may go on after a warning, with a reason that is kept beside it. */
-  prescribe(by: string, p: string, item: string, qty: number, reason?: string, how?: string): MedR<{ id: string; warned: string[] }> | { ok: false; why: "warning"; warnings: string[]; list_day: number | null } {
+  prescribe(by: string, p: string, item: string, qty: number, reason?: string, how?: string, days?: number): MedR<{ id: string; warned: string[] }> | { ok: false; why: "warning"; warnings: string[]; list_day: number | null } {
     if (!this.can(by, "prescribe")) return mcNo("role");
-    if (!Number.isSafeInteger(qty) || qty < 1) return mcNo("whole_number");
+    if (!Number.isSafeInteger(qty) || qty < 1 || (days !== undefined && (!Number.isSafeInteger(days) || days < 1))) return mcNo("whole_number");
     const c = this.check(p, item);
     if (c.warnings.length && !reason?.trim()) return { ok: false, why: "warning", warnings: c.warnings, list_day: c.list_day };
-    return { ok: true, id: this.put(by, p, "rx", { item, qty, warned: c.warnings, reason: reason ?? null, how: how?.trim() || null }).id, warned: c.warnings };
+    return { ok: true, id: this.put(by, p, "rx", { item, qty, warned: c.warnings, reason: reason ?? null, how: how?.trim() || null, ...(days === undefined ? {} : { days }) }).id, warned: c.warnings };
   }
   rx(p?: string): MedRx[] {
     const m = new Map<string, MedRx>();
     for (const o of p === undefined ? this.log.all() : this.of(p)) {
-      if (o.kind === "rx") m.set(o.id, { id: o.id, p: o.p, item: mcS(o.d.item), qty: mcN(o.d.qty), by: o.by, at: o.at, warned: o.d.warned as string[], reason: o.d.reason as string | null, how: (o.d.how as string | null | undefined) ?? null, given: [] });
-      if (o.kind === "dispensed") m.get(mcS(o.d.rx))?.given.push({ batch: mcS(o.d.batch), qty: mcN(o.d.qty), at: o.at, by: o.by });
+      if (o.kind === "rx") m.set(o.id, { id: o.id, p: o.p, item: mcS(o.d.item), qty: mcN(o.d.qty), by: o.by, at: o.at, warned: o.d.warned as string[], reason: o.d.reason as string | null, how: (o.d.how as string | null | undefined) ?? null, given: [], days: (o.d.days as number | undefined) ?? null, left: mcN(o.d.qty), asked: null, stopped: null, ready: null, door: null, handed: null });
+      const x = o.d.rx === undefined ? undefined : m.get(mcS(o.d.rx)); if (!x) continue;
+      if (o.kind === "dispensed") { x.given.push({ batch: mcS(o.d.batch), qty: mcN(o.d.qty), at: o.at, by: o.by, second: (o.d.second as string | null | undefined) ?? null }); x.left -= mcN(o.d.qty); x.ready = o.at; x.door = x.handed = null; }
+      if (o.kind === "unpacked") { const g = x.given.filter((y) => y.at === x.ready); x.given = x.given.filter((y) => y.at !== x.ready); for (const y of g) x.left += y.qty; x.ready = x.given.at(-1)?.at ?? null; x.handed = x.ready; }
+      if (o.kind === "rx_asked") x.asked = { id: o.id, by: o.by, why: mcS(o.d.why), at: o.at };
+      if (o.kind === "rx_answer") { x.asked = null; if (o.d.go !== true) x.stopped = mcS(o.d.why); }
+      if (o.kind === "to_door") x.door = o.at;
+      if (o.kind === "handed") x.handed = o.at;
     }
     return [...m.values()];
   }
-  receive(by: string, item: string, batch: string, qty: number, expiry: number): MedR { if (!this.can(by, "stock")) return mcNo("role"); if (!Number.isSafeInteger(qty) || qty < 1) return mcNo("whole_number"); this.put(by, "", "batch", { item, batch, qty, expiry }); return { ok: true }; }
+  receive(by: string, item: string, batch: string, qty: number, expiry: number): MedR { if (!this.can(by, "stock")) return mcNo("role"); if (!Number.isSafeInteger(qty) || qty < 1) return mcNo("whole_number"); const old = this.stock().find((b) => b.batch === batch); if (old && (old.item !== item || old.expiry !== expiry)) return mcNo("other_pack"); if (expiry <= this.now()) return mcNo("out_of_date"); this.put(by, "", "batch", { item, batch, qty, expiry }); return { ok: true }; }
   /** Held by a recall, a warm fridge or a person: nothing of it leaves, here or on any device that has joined. */
   hold(by: string, batch: string, why: string): MedR { if (!this.can(by, "stock")) return mcNo("role"); if (!why.trim()) return mcNo("reason"); this.put(by, "", "hold", { batch, why }); return { ok: true }; }
   stock(): MedBatch[] {
     const m = new Map<string, MedBatch>(), all = this.log.all();
     for (const o of all) if (o.kind === "batch") { const b = m.get(mcS(o.d.batch)); if (b) b.left += mcN(o.d.qty); else m.set(mcS(o.d.batch), { batch: mcS(o.d.batch), item: mcS(o.d.item), expiry: mcN(o.d.expiry), left: mcN(o.d.qty), hold: null }); }
-    for (const o of all) { const b = o.d.batch === undefined ? undefined : m.get(mcS(o.d.batch)); if (!b) continue; if (o.kind === "dispensed" || o.kind === "vaccine") b.left -= mcN(o.d.qty); if (o.kind === "hold") b.hold = mcS(o.d.why); }
+    for (const o of all) { const b = o.d.batch === undefined ? undefined : m.get(mcS(o.d.batch)); if (!b) continue; if (o.kind === "dispensed" || o.kind === "vaccine") b.left -= mcN(o.d.qty); if (o.kind === "unpacked") b.left += mcN(o.d.qty); if (o.kind === "written_off") b.left -= mcN(o.d.qty); if (o.kind === "counted") b.left += mcN(o.d.diff); if (o.kind === "hold") b.hold = mcS(o.d.why); if (o.kind === "let_go") b.hold = null; }
     return [...m.values()];
   }
-  private pick(item: string, qty: number): { batch: string; qty: number }[] | null {
+  /** The shelf that ends first, never held and never out of date; null when there is not enough. */
+  pick(item: string, qty: number): { batch: string; qty: number }[] | null {
     const out: { batch: string; qty: number }[] = []; let need = qty;
     for (const b of this.stock().filter((x) => x.item === item && !x.hold && x.expiry > this.now() && x.left > 0).sort((a, b) => a.expiry - b.expiry || (a.batch < b.batch ? -1 : 1))) { if (!need) break; const q = Math.min(need, b.left); out.push({ batch: b.batch, qty: q }); need -= q; }
     return need ? null : out;
   }
-  /** Out of the shelf that ends first, never held and never out of date. Some medicines need a second person. */
-  dispense(by: string, rx: string, second?: string): MedR<{ from: { batch: string; qty: number }[] }> {
+  /** Out of the shelf that ends first, never held and never out of date. Some medicines need a second person. Nothing leaves while the
+   *  prescriber has a question to answer, or when something new speaks against it. `part` gives what there is; the rest stays owed. */
+  dispense(by: string, rx: string, second?: string, part?: number): MedR<{ from: { batch: string; qty: number }[] }> {
     if (!this.can(by, "dispense")) return mcNo("role");
     const r = this.rx().find((x) => x.id === rx); if (!r) return mcNo("unknown");
-    if (r.given.length) return mcNo("already_given");
-    if (this.opt.list?.two_people?.includes(r.item) && (!second || second === by || !this.can(second, "dispense"))) return mcNo("second_person");
-    const from = this.pick(r.item, r.qty); if (!from) return mcNo("not_enough");
+    if (r.left < 1) return mcNo("already_given");
+    if (r.stopped) return mcNo("stopped"); if (r.asked) return mcNo("asked"); if (this.news(r).length) return mcNo("warning");
+    if (this.needsTwo(r.item) && (!second || second === by || !this.can(second, "dispense"))) return mcNo("second_person");
+    if (part !== undefined && (!Number.isSafeInteger(part) || part < 1 || part > r.left)) return mcNo("whole_number");
+    const from = this.pick(r.item, part ?? r.left); if (!from) return mcNo("not_enough");
     for (const f of from) this.put(by, r.p, "dispensed", { rx, batch: f.batch, qty: f.qty, second: second ?? null });
     return { ok: true, from };
   }
   /** Everyone who received a batch, each once, so the pharmacist can reach them. */
-  received(batch: string): string[] { return [...new Set(this.log.all().filter((o) => (o.kind === "dispensed" || o.kind === "vaccine") && o.d.batch === batch).map((o) => this.id(o.p)))].sort(); }
+  received(batch: string): string[] {
+    const n = new Map<string, number>();
+    for (const o of this.log.all()) if (o.d.batch === batch && (o.kind === "dispensed" || o.kind === "vaccine" || o.kind === "unpacked")) n.set(this.id(o.p), (n.get(this.id(o.p)) ?? 0) + (o.kind === "unpacked" ? -1 : 1) * mcN(o.d.qty));
+    return [...n].filter(([, q]) => q > 0).map(([p]) => p).sort();
+  }
   /** A fridge that left the maker's range for longer than the maker allows: every batch in it is held at once. */
   fridge(by: string, batches: readonly string[], reads: readonly { at: number; centi: number }[], range: { low: number; high: number; minutes: number }): { held: string[]; outside: number } {
     let worst = 0, from: number | null = null;

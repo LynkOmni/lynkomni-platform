@@ -167,6 +167,13 @@
    "nurse",
    "doctor",
    "clinical_lead"
+  ],
+  "question": [
+   "pharmacist"
+  ],
+  "answer": [
+   "doctor",
+   "clinical_lead"
   ]
  },
  "always_together": [
@@ -918,5 +925,42 @@
   "needs": "the person's yes before it starts; stops at once when they say stop",
   "kept": "the recording and its words are deleted when the note is signed, refused or after the hours below; the signed note keeps only which line each fact came from",
   "hours": 24
+ },
+ "pharmacy": {
+  "note": "Everything the pharmacy decides about a medicine (section 121.12). The person who asks, holds, counts or throws away never settles it alone where two people are needed. LynkOmni never sells a medicine and never says one is safe: it shows what the licensed list says and a pharmacist decides.",
+  "states": [
+   "to_do",
+   "asked",
+   "stopped",
+   "part",
+   "ready",
+   "on_the_way",
+   "handed"
+  ],
+  "soon_days": 60,
+  "hold_whys": [
+   "looks_wrong",
+   "damaged",
+   "too_warm",
+   "notice"
+  ],
+  "count_whys": [
+   "broken",
+   "lost",
+   "typed_wrong",
+   "not_known"
+  ],
+  "two_people_for": [
+   "dispense",
+   "count",
+   "write_off"
+  ],
+  "message_never_says": [
+   "item",
+   "qty",
+   "how",
+   "reason"
+  ],
+  "door_needs_a_yes": true
  }
 }
