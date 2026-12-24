@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "bc5b22412f237dc2022c6275f3d8e7766d397f1a75513ee2695e9d44687befaf",
+ "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -8785,6 +8785,17 @@
   "ca_words": "Khi nào một người tiếp nhận",
   "ca_words_rule": "Khi khách hàng dùng một trong những từ này, một người sẽ tiếp nhận. Mỗi ngôn ngữ cần những từ riêng, cách nhau bằng dấu chấm phẩy.",
   "cc_rule_cht_assistant": "Trợ lý chỉ trả lời bằng những câu trả lời do nhóm của bạn viết và một trưởng nhóm đã duyệt. Khi không chắc, nó chuyển cho một người.",
-  "of_page_cht_assistant": "Trả lời trước"
+  "of_page_cht_assistant": "Trả lời trước",
+  "gr_exp_few": "Còn quá ít người để đánh giá: mỗi nhóm cần ít nhất {n}.",
+  "gr_exp_lift": "Cao hơn nhóm đối chứng",
+  "gr_exp_rate": "Tỷ lệ đạt mục tiêu",
+  "gr_exp_rule": "Bao nhiêu người trong mỗi nhóm đạt mục tiêu. Đây chỉ là góc nhìn, không phải bằng chứng.",
+  "gr_exp_title": "Kết quả thử nghiệm cho thấy",
+  "gr_guard_bounces": "Chiến dịch tự tạm dừng: quá nhiều tin bị trả lại. Hãy kiểm tra danh sách rồi tiếp tục.",
+  "gr_guard_complaints": "Chiến dịch tự tạm dừng: quá nhiều người phàn nàn. Hãy tìm hiểu lý do rồi tiếp tục.",
+  "gr_guard_domain": "Chiến dịch tự tạm dừng: tên miền gửi bị mất một bản ghi. Hãy kiểm tra tên miền rồi tiếp tục.",
+  "gr_log_resubscribed": "Đã đăng ký lại",
+  "gr_skip_same_person": "Cùng một người, đã gửi rồi",
+  "gr_why_test_phone": "Thêm số điện thoại vào danh sách thử để thử tin nhắn SMS."
  }
 }

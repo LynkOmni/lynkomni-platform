@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "bc5b22412f237dc2022c6275f3d8e7766d397f1a75513ee2695e9d44687befaf",
+ "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -8785,6 +8785,17 @@
   "ca_words": "Når en person tar over",
   "ca_words_rule": "Når en kunde bruker et av disse ordene, tar en person over. Hvert språk trenger sine egne ord, med semikolon mellom.",
   "cc_rule_cht_assistant": "Assistenten svarer bare med svar teamet ditt har skrevet og en leder har godkjent. Når den ikke er sikker, gir den videre til en person.",
-  "of_page_cht_assistant": "Svarer først"
+  "of_page_cht_assistant": "Svarer først",
+  "gr_exp_few": "Foreløpig for få personer til å bedømme: hver gruppe trenger minst {n}.",
+  "gr_exp_lift": "Over kontrollgruppen",
+  "gr_exp_rate": "Andel som nådde det",
+  "gr_exp_rule": "Hvor mange i hver gruppe som nådde målet. En oversikt, aldri et bevis.",
+  "gr_exp_title": "Hva testen viser",
+  "gr_guard_bounces": "Den satte seg selv på pause: for mange meldinger kom i retur. Sjekk listen, og fortsett deretter.",
+  "gr_guard_complaints": "Den satte seg selv på pause: for mange klaget. Finn årsaken, og fortsett deretter.",
+  "gr_guard_domain": "Den satte seg selv på pause: avsenderdomenet har mistet en oppføring. Sjekk domenet, og fortsett deretter.",
+  "gr_log_resubscribed": "Meldt på igjen",
+  "gr_skip_same_person": "Samme person, allerede sendt",
+  "gr_why_test_phone": "Legg til et telefonnummer i testlisten for å teste en SMS."
  }
 }

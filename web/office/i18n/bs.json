@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "bc5b22412f237dc2022c6275f3d8e7766d397f1a75513ee2695e9d44687befaf",
+ "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
  "texts": {
   "acl_accounts_added": "Dodano konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta trebate: upišite svaki u red, dodajte redove ili ih zalijepite iz tabele.",
@@ -8785,6 +8785,17 @@
   "ca_words": "Kada preuzima osoba",
   "ca_words_rule": "Kada klijent upotrijebi jednu od ovih riječi, preuzima osoba. Svakom jeziku trebaju njegove riječi, sa tačkom i zarezom između.",
   "cc_rule_cht_assistant": "Pomoćnik odgovara samo odgovorima koje je vaš tim napisao i rukovodilac odobrio. Kada nije siguran, predaje osobi.",
-  "of_page_cht_assistant": "Odgovara prvi"
+  "of_page_cht_assistant": "Odgovara prvi",
+  "gr_exp_few": "Još je premalo osoba za ocjenu: svaka grupa treba najmanje {n}.",
+  "gr_exp_lift": "Iznad kontrolne skupine",
+  "gr_exp_rate": "Udio onih koji su ga dostigli",
+  "gr_exp_rule": "Koliko je osoba u svakoj grupi dostiglo cilj. Ovo je samo prikaz, nikad dokaz.",
+  "gr_exp_title": "Šta test pokazuje",
+  "gr_guard_bounces": "Kampanja se sama pauzirala: previše poruka se vratilo. Provjerite popis, pa nastavite.",
+  "gr_guard_complaints": "Kampanja se sama pauzirala: previše se osoba žalilo. Istražite razlog, pa nastavite.",
+  "gr_guard_domain": "Kampanja se sama pauzirala: domena za slanje je izgubila zapis. Provjerite domenu, pa nastavite.",
+  "gr_log_resubscribed": "Ponovo prijavljen",
+  "gr_skip_same_person": "Ista osoba, već poslano",
+  "gr_why_test_phone": "Dodajte broj telefona na popis za testiranje da isprobate SMS."
  }
 }

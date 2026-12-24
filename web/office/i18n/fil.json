@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "bc5b22412f237dc2022c6275f3d8e7766d397f1a75513ee2695e9d44687befaf",
+ "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -8785,6 +8785,17 @@
   "ca_words": "Kapag tao na ang hahawak",
   "ca_words_rule": "Kapag ginamit ng customer ang isa sa mga salitang ito, tao na ang hahawak. Kailangan ng bawat wika ng sarili nitong mga salita, na may tuldok-kuwit sa pagitan.",
   "cc_rule_cht_assistant": "Sumasagot lang ang katulong gamit ang mga sagot na isinulat ng team mo at inaprubahan ng isang lead. Kapag hindi ito sigurado, ipinapasa nito sa isang tao.",
-  "of_page_cht_assistant": "Unang sumasagot"
+  "of_page_cht_assistant": "Unang sumasagot",
+  "gr_exp_few": "Kakaunti pa ang mga tao para humusga: kailangan ng bawat grupo ng hindi bababa sa {n}.",
+  "gr_exp_lift": "Higit sa control group",
+  "gr_exp_rate": "Bahaging nakaabot",
+  "gr_exp_rule": "Ilang tao sa bawat grupo ang nakaabot sa layunin. Isa itong pagtingin, hindi kailanman patunay.",
+  "gr_exp_title": "Ang ipinapakita ng pagsubok",
+  "gr_guard_bounces": "Kusa itong huminto: masyadong maraming mensahe ang bumalik. Suriin ang listahan, saka ituloy.",
+  "gr_guard_complaints": "Kusa itong huminto: masyadong maraming tao ang nagreklamo. Alamin ang dahilan, saka ituloy.",
+  "gr_guard_domain": "Kusa itong huminto: nawalan ng record ang domain na pinagpapadalhan. Suriin ang domain, saka ituloy.",
+  "gr_log_resubscribed": "Nag-subscribe muli",
+  "gr_skip_same_person": "Iisang tao, naipadala na",
+  "gr_why_test_phone": "Magdagdag ng numero ng telepono sa listahan ng pagsubok para masubukan ang text."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "bc5b22412f237dc2022c6275f3d8e7766d397f1a75513ee2695e9d44687befaf",
+ "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -8785,6 +8785,17 @@
   "ca_words": "Mikor veszi át egy ember",
   "ca_words_rule": "Ha egy ügyfél ezen szavak egyikét használja, egy ember veszi át. Minden nyelvnek saját szavakra van szüksége, pontosvesszővel elválasztva.",
   "cc_rule_cht_assistant": "Az asszisztens csak olyan válaszokat ad, amelyeket az Ön csapata írt és egy vezető jóváhagyott. Ha nem biztos benne, átadja egy embernek.",
-  "of_page_cht_assistant": "Elsőként válaszol"
+  "of_page_cht_assistant": "Elsőként válaszol",
+  "gr_exp_few": "Még túl kevesen vannak az értékeléshez: minden csoportban legalább {n} fő kell.",
+  "gr_exp_lift": "A kontrollcsoport felett",
+  "gr_exp_rate": "Akik elérték, arányuk",
+  "gr_exp_rule": "Hányan érték el a célt az egyes csoportokban. Ez csak áttekintés, sosem bizonyíték.",
+  "gr_exp_title": "Mit mutat a teszt",
+  "gr_guard_bounces": "Magától szünetel: túl sok üzenet pattant vissza. Ellenőrizze a listát, majd folytassa.",
+  "gr_guard_complaints": "Magától szünetel: túl sokan panaszkodtak. Nézzen utána az okának, majd folytassa.",
+  "gr_guard_domain": "Magától szünetel: a küldő tartomány elvesztett egy rekordot. Ellenőrizze a tartományt, majd folytassa.",
+  "gr_log_resubscribed": "Újra feliratkozott",
+  "gr_skip_same_person": "Ugyanaz a személy, már elküldve",
+  "gr_why_test_phone": "SMS teszteléséhez adjon telefonszámot a tesztlistájához."
  }
 }

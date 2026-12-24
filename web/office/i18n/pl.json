@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "bc5b22412f237dc2022c6275f3d8e7766d397f1a75513ee2695e9d44687befaf",
+ "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
  "texts": {
   "acl_accounts_added": "Dodano kont: {n}.",
   "acl_accounts_how": "Dodaj tyle kont, ile potrzebujesz: wpisz po jednym w wierszu, dodaj wiersze lub wklej je z arkusza kalkulacyjnego.",
@@ -8785,6 +8785,17 @@
   "ca_words": "Kiedy przejmuje osoba",
   "ca_words_rule": "Gdy klient użyje jednego z tych słów, przejmuje osoba. Każdy język potrzebuje własnych słów, oddzielonych średnikiem.",
   "cc_rule_cht_assistant": "Asystent odpowiada tylko odpowiedziami, które napisał Twój zespół i zatwierdził kierownik. Gdy nie ma pewności, przekazuje rozmowę osobie.",
-  "of_page_cht_assistant": "Odpowiada pierwszy"
+  "of_page_cht_assistant": "Odpowiada pierwszy",
+  "gr_exp_few": "Na razie za mało osób, aby ocenić: każda grupa potrzebuje co najmniej {n}.",
+  "gr_exp_lift": "Powyżej grupy kontrolnej",
+  "gr_exp_rate": "Odsetek, który go osiągnął",
+  "gr_exp_rule": "Ile osób w każdej grupie osiągnęło cel. To tylko obraz, nigdy dowód.",
+  "gr_exp_title": "Co pokazuje test",
+  "gr_guard_bounces": "Kampania wstrzymała się sama: wróciło zbyt wiele wiadomości. Sprawdź listę, a potem wznów.",
+  "gr_guard_complaints": "Kampania wstrzymała się sama: zbyt wiele osób się poskarżyło. Zbadaj przyczynę, a potem wznów.",
+  "gr_guard_domain": "Kampania wstrzymała się sama: domena wysyłkowa straciła wpis. Sprawdź domenę, a potem wznów.",
+  "gr_log_resubscribed": "Zapisany ponownie",
+  "gr_skip_same_person": "Ta sama osoba, już wysłano",
+  "gr_why_test_phone": "Aby przetestować SMS, dodaj numer telefonu do listy testowej."
  }
 }

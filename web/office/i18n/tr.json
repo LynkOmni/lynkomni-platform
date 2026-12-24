@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "bc5b22412f237dc2022c6275f3d8e7766d397f1a75513ee2695e9d44687befaf",
+ "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -8785,6 +8785,17 @@
   "ca_words": "Ne zaman bir kişi devralır",
   "ca_words_rule": "Müşteri bu sözlerden birini kullandığında bir kişi devralır. Her dilin kendi sözleri gerekir, aralarında noktalı virgülle.",
   "cc_rule_cht_assistant": "Asistan yalnızca ekibinizin yazdığı ve bir yöneticinin onayladığı yanıtlarla yanıt verir. Emin olmadığında bir kişiye aktarır.",
-  "of_page_cht_assistant": "Önce yanıtlar"
+  "of_page_cht_assistant": "Önce yanıtlar",
+  "gr_exp_few": "Karar vermek için henüz çok az kişi var: her grupta en az {n} kişi gerekir.",
+  "gr_exp_lift": "Kontrol grubunun üzerinde",
+  "gr_exp_rate": "Hedefe ulaşanların payı",
+  "gr_exp_rule": "Her grupta kaç kişinin hedefe ulaştığı. Bu bir görünümdür, asla kanıt değildir.",
+  "gr_exp_title": "Testin gösterdiği",
+  "gr_guard_bounces": "Kendiliğinden duraklatıldı: çok fazla mesaj geri döndü. Listeyi kontrol edin, sonra sürdürün.",
+  "gr_guard_complaints": "Kendiliğinden duraklatıldı: çok fazla kişi şikâyet etti. Nedenini araştırın, sonra sürdürün.",
+  "gr_guard_domain": "Kendiliğinden duraklatıldı: gönderim alan adı bir kaydını kaybetti. Alan adını kontrol edin, sonra sürdürün.",
+  "gr_log_resubscribed": "Yeniden abone oldu",
+  "gr_skip_same_person": "Aynı kişi, zaten gönderildi",
+  "gr_why_test_phone": "Kısa mesajı denemek için test listenize bir telefon numarası ekleyin."
  }
 }

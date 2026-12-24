@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "bc5b22412f237dc2022c6275f3d8e7766d397f1a75513ee2695e9d44687befaf",
+ "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als je nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -8785,6 +8785,17 @@
   "ca_words": "Wanneer een persoon overneemt",
   "ca_words_rule": "Als een klant een van deze woorden gebruikt, neemt een persoon over. Elke taal heeft eigen woorden nodig, met een puntkomma ertussen.",
   "cc_rule_cht_assistant": "De assistent antwoordt alleen met antwoorden die uw team schreef en een leidinggevende goedkeurde. Als hij het niet zeker weet, geeft hij het door aan een persoon.",
-  "of_page_cht_assistant": "Antwoordt eerst"
+  "of_page_cht_assistant": "Antwoordt eerst",
+  "gr_exp_few": "Nog te weinig mensen om te oordelen: elke groep heeft er minstens {n} nodig.",
+  "gr_exp_lift": "Boven de controlegroep",
+  "gr_exp_rate": "Aandeel dat het bereikte",
+  "gr_exp_rule": "Hoeveel mensen in elke groep het doel hebben bereikt. Een beeld, nooit een bewijs.",
+  "gr_exp_title": "Wat de test laat zien",
+  "gr_guard_bounces": "De campagne heeft zichzelf gepauzeerd: te veel berichten kwamen terug. Controleer de lijst en hervat daarna.",
+  "gr_guard_complaints": "De campagne heeft zichzelf gepauzeerd: te veel mensen klaagden. Zoek de reden uit en hervat daarna.",
+  "gr_guard_domain": "De campagne heeft zichzelf gepauzeerd: het verzenddomein mist een record. Controleer het domein en hervat daarna.",
+  "gr_log_resubscribed": "Opnieuw aangemeld",
+  "gr_skip_same_person": "Zelfde persoon, al verzonden",
+  "gr_why_test_phone": "Voeg een telefoonnummer toe aan uw testlijst om een sms te testen."
  }
 }

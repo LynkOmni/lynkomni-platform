@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "bc5b22412f237dc2022c6275f3d8e7766d397f1a75513ee2695e9d44687befaf",
+ "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -8785,6 +8785,17 @@
   "ca_words": "When a person takes over",
   "ca_words_rule": "When a customer uses one of these words, a person takes over. Each language needs its own words, with a semicolon between them.",
   "cc_rule_cht_assistant": "The assistant answers only with answers your team wrote and a lead approved. When it is not sure, it passes to a person.",
-  "of_page_cht_assistant": "Answers first"
+  "of_page_cht_assistant": "Answers first",
+  "gr_exp_few": "Too few people to judge yet: each group needs at least {n}.",
+  "gr_exp_lift": "Above the holdout",
+  "gr_exp_rate": "Share that reached it",
+  "gr_exp_rule": "How many people in each group reached the goal. A view, never proof.",
+  "gr_exp_title": "What the test shows",
+  "gr_guard_bounces": "It paused by itself: too many messages bounced. Check the list, then resume.",
+  "gr_guard_complaints": "It paused by itself: too many people complained. Look into it, then resume.",
+  "gr_guard_domain": "It paused by itself: the sending domain lost a record. Check the domain, then resume.",
+  "gr_log_resubscribed": "Subscribed again",
+  "gr_skip_same_person": "Same person, already sent",
+  "gr_why_test_phone": "Add a phone number to your test list to test a text."
  }
 }

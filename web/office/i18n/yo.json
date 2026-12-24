@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "bc5b22412f237dc2022c6275f3d8e7766d397f1a75513ee2695e9d44687befaf",
+ "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -8785,6 +8785,17 @@
   "ca_words": "Ìgbà tí ènìyàn máa gbà á",
   "ca_words_rule": "Tí oníbàárà bá lo ọ̀kan nínú àwọn ọ̀rọ̀ yìí, ènìyàn yóò gbà á. Èdè kọ̀ọ̀kan nílò àwọn ọ̀rọ̀ tirẹ̀, pẹ̀lú àmì ìdánudúró díẹ̀ láàrin wọn.",
   "cc_rule_cht_assistant": "Olùrànlọ́wọ́ náà ń fi ìdáhùn tí ẹgbẹ́ rẹ kọ tí aṣáájú sì fọwọ́ sí nìkan dáhùn. Tí kò bá dá a lójú, ó máa ń gbé e fún ènìyàn.",
-  "of_page_cht_assistant": "Ó ń dáhùn ṣáájú"
+  "of_page_cht_assistant": "Ó ń dáhùn ṣáájú",
+  "gr_exp_few": "Àwọn ènìyàn kéré jù láti ṣe ìdájọ́ báyìí: ẹgbẹ́ kọ̀ọ̀kan nílò ó kéré tán {n}.",
+  "gr_exp_lift": "Lókè ẹgbẹ́ ìṣàkóso",
+  "gr_exp_rate": "Ìpín àwọn tí ó dé ibẹ̀",
+  "gr_exp_rule": "Iye ènìyàn nínú ẹgbẹ́ kọ̀ọ̀kan tí ó dé ibi àfojúsùn. Ìwòye lásán ni, kì í ṣe ẹ̀rí.",
+  "gr_exp_title": "Ohun tí ìdánwò náà fi hàn",
+  "gr_guard_bounces": "Ó dá ara rẹ̀ dúró: ọ̀rọ̀ tí ó padà pọ̀ jù. Yẹ àkójọ náà wò, lẹ́yìn náà tẹ̀síwájú.",
+  "gr_guard_complaints": "Ó dá ara rẹ̀ dúró: àwọn tí ó ṣàròyé pọ̀ jù. Wádìí ìdí rẹ̀, lẹ́yìn náà tẹ̀síwájú.",
+  "gr_guard_domain": "Ó dá ara rẹ̀ dúró: orúkọ-ìkápá ìfiránṣẹ́ ti pàdánù àkọsílẹ̀ kan. Yẹ orúkọ-ìkápá náà wò, lẹ́yìn náà tẹ̀síwájú.",
+  "gr_log_resubscribed": "Ó tún forúkọ sílẹ̀",
+  "gr_skip_same_person": "Ẹni kan náà ni, a ti fi ránṣẹ́",
+  "gr_why_test_phone": "Fi nọ́ńbà fóònù kan kún àkójọ ìdánwò rẹ láti dán ọ̀rọ̀ SMS wò."
  }
 }

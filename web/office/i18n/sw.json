@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "bc5b22412f237dc2022c6275f3d8e7766d397f1a75513ee2695e9d44687befaf",
+ "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -8785,6 +8785,17 @@
   "ca_words": "Wakati mtu anachukua nafasi",
   "ca_words_rule": "Mteja anapotumia mojawapo ya maneno haya, mtu huchukua nafasi. Kila lugha inahitaji maneno yake, yakitenganishwa kwa nukta mkato.",
   "cc_rule_cht_assistant": "Msaidizi hujibu tu kwa majibu yaliyoandikwa na timu yako na kuidhinishwa na kiongozi. Asipokuwa na uhakika, hupitisha kwa mtu.",
-  "of_page_cht_assistant": "Hujibu kwanza"
+  "of_page_cht_assistant": "Hujibu kwanza",
+  "gr_exp_few": "Watu bado ni wachache mno kuamua: kila kikundi kinahitaji angalau {n}.",
+  "gr_exp_lift": "Juu ya kikundi cha udhibiti",
+  "gr_exp_rate": "Sehemu waliolifikia",
+  "gr_exp_rule": "Ni watu wangapi katika kila kikundi walifikia lengo. Ni mtazamo tu, si uthibitisho.",
+  "gr_exp_title": "Jaribio linaonyesha nini",
+  "gr_guard_bounces": "Imejisimamisha yenyewe: ujumbe mwingi mno umerudi. Kagua orodha, kisha endelea.",
+  "gr_guard_complaints": "Imejisimamisha yenyewe: watu wengi mno wamelalamika. Tafuta sababu, kisha endelea.",
+  "gr_guard_domain": "Imejisimamisha yenyewe: kikoa cha kutuma kimepoteza rekodi. Kagua kikoa, kisha endelea.",
+  "gr_log_resubscribed": "Amejiandikisha tena",
+  "gr_skip_same_person": "Mtu huyohuyo, tayari imetumwa",
+  "gr_why_test_phone": "Ongeza nambari ya simu kwenye orodha yako ya majaribio ili kujaribu ujumbe mfupi."
  }
 }

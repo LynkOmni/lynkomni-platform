@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "bc5b22412f237dc2022c6275f3d8e7766d397f1a75513ee2695e9d44687befaf",
+ "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -8785,6 +8785,17 @@
   "ca_words": "Kapan seseorang mengambil alih",
   "ca_words_rule": "Saat pelanggan memakai salah satu kata ini, seseorang mengambil alih. Setiap bahasa perlu katanya sendiri, dengan titik koma di antaranya.",
   "cc_rule_cht_assistant": "Asisten hanya menjawab dengan jawaban yang ditulis tim Anda dan disetujui seorang pimpinan. Saat tidak yakin, ia meneruskan ke seseorang.",
-  "of_page_cht_assistant": "Menjawab lebih dulu"
+  "of_page_cht_assistant": "Menjawab lebih dulu",
+  "gr_exp_few": "Orangnya masih terlalu sedikit untuk dinilai: tiap kelompok perlu paling sedikit {n}.",
+  "gr_exp_lift": "Di atas kelompok kontrol",
+  "gr_exp_rate": "Bagian yang mencapainya",
+  "gr_exp_rule": "Berapa orang di tiap kelompok yang mencapai tujuan. Ini gambaran, bukan bukti.",
+  "gr_exp_title": "Yang ditunjukkan pengujian",
+  "gr_guard_bounces": "Kampanye berhenti sendiri: terlalu banyak pesan terpental. Periksa daftarnya, lalu lanjutkan.",
+  "gr_guard_complaints": "Kampanye berhenti sendiri: terlalu banyak orang mengeluh. Cari tahu sebabnya, lalu lanjutkan.",
+  "gr_guard_domain": "Kampanye berhenti sendiri: domain pengirim kehilangan satu catatan. Periksa domainnya, lalu lanjutkan.",
+  "gr_log_resubscribed": "Berlangganan lagi",
+  "gr_skip_same_person": "Orang yang sama, sudah dikirim",
+  "gr_why_test_phone": "Tambahkan nomor telepon ke daftar uji Anda untuk menguji SMS."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "bc5b22412f237dc2022c6275f3d8e7766d397f1a75513ee2695e9d44687befaf",
+ "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -8785,6 +8785,17 @@
   "ca_words": "Quando entra uma pessoa",
   "ca_words_rule": "Quando um cliente usa uma destas palavras, entra uma pessoa. Cada idioma precisa das suas próprias palavras, separadas por ponto e vírgula.",
   "cc_rule_cht_assistant": "O assistente responde só com respostas que a sua equipa escreveu e um responsável aprovou. Quando não tem a certeza, passa a uma pessoa.",
-  "of_page_cht_assistant": "Responde primeiro"
+  "of_page_cht_assistant": "Responde primeiro",
+  "gr_exp_few": "Ainda há poucas pessoas para julgar: cada grupo precisa de pelo menos {n}.",
+  "gr_exp_lift": "Acima do grupo de controle",
+  "gr_exp_rate": "Parcela que a atingiu",
+  "gr_exp_rule": "Quantas pessoas em cada grupo atingiram a meta. É uma visão, nunca uma prova.",
+  "gr_exp_title": "O que o teste mostra",
+  "gr_guard_bounces": "Ela pausou sozinha: mensagens demais voltaram. Verifique a lista e depois retome.",
+  "gr_guard_complaints": "Ela pausou sozinha: pessoas demais reclamaram. Investigue o motivo e depois retome.",
+  "gr_guard_domain": "Ela pausou sozinha: o domínio de envio perdeu um registro. Verifique o domínio e depois retome.",
+  "gr_log_resubscribed": "Inscrito de novo",
+  "gr_skip_same_person": "Mesma pessoa, já enviado",
+  "gr_why_test_phone": "Adicione um número de telefone à sua lista de teste para testar um SMS."
  }
 }

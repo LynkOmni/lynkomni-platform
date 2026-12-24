@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "bc5b22412f237dc2022c6275f3d8e7766d397f1a75513ee2695e9d44687befaf",
+ "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
  "texts": {
   "acl_accounts_added": "已添加 {n} 个账户。",
   "acl_accounts_how": "按需添加任意数量的账户：每行输入一个、添加行，或从电子表格粘贴。",
@@ -8785,6 +8785,17 @@
   "ca_words": "何时由人工接手",
   "ca_words_rule": "客户使用其中一个词时，由人工接手。每种语言都需要自己的词，用分号隔开。",
   "cc_rule_cht_assistant": "助手只使用由您的团队编写并经负责人批准的答案回答。不确定时，会转交给人工。",
-  "of_page_cht_assistant": "先行回答"
+  "of_page_cht_assistant": "先行回答",
+  "gr_exp_few": "目前人数太少，无法判断：每组至少需要 {n} 人。",
+  "gr_exp_lift": "高于对照组",
+  "gr_exp_rate": "达到目标的比例",
+  "gr_exp_rule": "每组有多少人达到目标。这只是一种观察，绝不是证明。",
+  "gr_exp_title": "测试结果说明",
+  "gr_guard_bounces": "活动已自动暂停：退回的消息太多。请检查名单，然后恢复。",
+  "gr_guard_complaints": "活动已自动暂停：投诉的人太多。请查明原因，然后恢复。",
+  "gr_guard_domain": "活动已自动暂停：发送域名缺少一条记录。请检查域名，然后恢复。",
+  "gr_log_resubscribed": "重新订阅",
+  "gr_skip_same_person": "同一个人，已发送",
+  "gr_why_test_phone": "要测试短信，请在测试名单中添加电话号码。"
  }
 }

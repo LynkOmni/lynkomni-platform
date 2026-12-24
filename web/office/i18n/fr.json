@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "bc5b22412f237dc2022c6275f3d8e7766d397f1a75513ee2695e9d44687befaf",
+ "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -8785,6 +8785,17 @@
   "ca_words": "Quand une personne prend le relais",
   "ca_words_rule": "Quand un client emploie un de ces mots, une personne prend le relais. Chaque langue a besoin de ses propres mots, séparés par un point-virgule.",
   "cc_rule_cht_assistant": "L'assistant répond seulement avec les réponses écrites par votre équipe et approuvées par un responsable. S'il n'est pas sûr, il passe la main à une personne.",
-  "of_page_cht_assistant": "Répond en premier"
+  "of_page_cht_assistant": "Répond en premier",
+  "gr_exp_few": "Encore trop peu de personnes pour juger : chaque groupe doit en compter au moins {n}.",
+  "gr_exp_lift": "Au-dessus du groupe témoin",
+  "gr_exp_rate": "Part qui l’a atteint",
+  "gr_exp_rule": "Combien de personnes de chaque groupe ont atteint l’objectif. C’est une vue, jamais une preuve.",
+  "gr_exp_title": "Ce que montre le test",
+  "gr_guard_bounces": "Elle s’est mise en pause d’elle-même : trop de messages sont revenus. Vérifiez la liste, puis reprenez.",
+  "gr_guard_complaints": "Elle s’est mise en pause d’elle-même : trop de personnes se sont plaintes. Cherchez la raison, puis reprenez.",
+  "gr_guard_domain": "Elle s’est mise en pause d’elle-même : le domaine d’envoi a perdu un enregistrement. Vérifiez le domaine, puis reprenez.",
+  "gr_log_resubscribed": "Réinscrit",
+  "gr_skip_same_person": "Même personne, déjà envoyé",
+  "gr_why_test_phone": "Ajoutez un numéro de téléphone à votre liste de test pour tester un SMS."
  }
 }

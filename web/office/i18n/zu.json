@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "bc5b22412f237dc2022c6275f3d8e7766d397f1a75513ee2695e9d44687befaf",
+ "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -8785,6 +8785,17 @@
   "ca_words": "Uma umuntu ethatha",
   "ca_words_rule": "Uma ikhasimende lisebenzisa elinye lala magama, umuntu uyathatha. Ulimi ngalunye ludinga amagama alo, ahlukaniswe ngekhefana elinechashazi.",
   "cc_rule_cht_assistant": "Umsizi uphendula kuphela ngezimpendulo ezibhalwe yithimba lakho futhi zagunyazwa umholi. Uma ungaqiniseki, udlulisela kumuntu.",
-  "of_page_cht_assistant": "Iphendula kuqala"
+  "of_page_cht_assistant": "Iphendula kuqala",
+  "gr_exp_few": "Abantu basebancane kakhulu ukuthi kunganqunywa: iqembu ngalinye lidinga okungenani {n}.",
+  "gr_exp_lift": "Ngaphezu kweqembu lokulawula",
+  "gr_exp_rate": "Ingxenye efinyelele",
+  "gr_exp_rule": "Bangaki abantu eqenjini ngalinye abafinyelele umgomo. Lokhu kuwumbono nje, akusona isiqiniseko.",
+  "gr_exp_title": "Okuboniswa ukuhlola",
+  "gr_guard_bounces": "Uzimise ngokwawo: imilayezo eminingi kakhulu ibuyile. Hlola uhlu, bese uqhubeka.",
+  "gr_guard_complaints": "Uzimise ngokwawo: abantu abaningi kakhulu bakhalazile. Thola isizathu, bese uqhubeka.",
+  "gr_guard_domain": "Uzimise ngokwawo: isizinda sokuthumela silahlekelwe irekhodi. Hlola isizinda, bese uqhubeka.",
+  "gr_log_resubscribed": "Ubhalise futhi",
+  "gr_skip_same_person": "Umuntu ofanayo, sekuthunyelwe",
+  "gr_why_test_phone": "Engeza inombolo yocingo ohlwini lwakho lokuhlola ukuze uhlole umlayezo obhaliwe."
  }
 }

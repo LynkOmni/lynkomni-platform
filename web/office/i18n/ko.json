@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "bc5b22412f237dc2022c6275f3d8e7766d397f1a75513ee2695e9d44687befaf",
+ "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
  "texts": {
   "acl_accounts_added": "계정 {n}개를 추가했습니다.",
   "acl_accounts_how": "필요한 만큼 계정을 추가하세요: 한 행에 하나씩 입력하거나, 행을 추가하거나, 스프레드시트에서 붙여 넣으세요.",
@@ -8785,6 +8785,17 @@
   "ca_words": "사람이 맡을 때",
   "ca_words_rule": "고객이 이 말 중 하나를 쓰면 사람이 맡습니다. 언어마다 세미콜론으로 나눈 고유한 말이 필요합니다.",
   "cc_rule_cht_assistant": "도우미는 팀이 쓰고 책임자가 승인한 답변으로만 답합니다. 확실하지 않으면 사람에게 넘깁니다.",
-  "of_page_cht_assistant": "먼저 답하기"
+  "of_page_cht_assistant": "먼저 답하기",
+  "gr_exp_few": "아직 판단하기에는 사람이 너무 적습니다: 그룹마다 최소 {n}명이 필요합니다.",
+  "gr_exp_lift": "대조군 대비",
+  "gr_exp_rate": "도달한 비율",
+  "gr_exp_rule": "각 그룹에서 목표에 도달한 사람 수입니다. 참고용이며 증거가 아닙니다.",
+  "gr_exp_title": "테스트 결과",
+  "gr_guard_bounces": "반송된 메시지가 너무 많아 스스로 일시 중지되었습니다. 목록을 확인한 다음 재개하세요.",
+  "gr_guard_complaints": "불만을 제기한 사람이 너무 많아 스스로 일시 중지되었습니다. 원인을 살펴본 다음 재개하세요.",
+  "gr_guard_domain": "발신 도메인의 레코드가 사라져 스스로 일시 중지되었습니다. 도메인을 확인한 다음 재개하세요.",
+  "gr_log_resubscribed": "다시 구독함",
+  "gr_skip_same_person": "같은 사람, 이미 보냄",
+  "gr_why_test_phone": "문자를 테스트하려면 테스트 목록에 전화번호를 추가하세요."
  }
 }

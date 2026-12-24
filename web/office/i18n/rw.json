@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "bc5b22412f237dc2022c6275f3d8e7766d397f1a75513ee2695e9d44687befaf",
+ "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
  "texts": {
   "acl_accounts_added": "Konti {n} zongewemo.",
   "acl_accounts_how": "Ongeramo konti zose ukeneye: andika imwe kuri buri murongo, ongeramo imirongo, cyangwa uzishyiremo uzikuye ku mbonerahamwe.",
@@ -8785,6 +8785,17 @@
   "ca_words": "Igihe umuntu abifata",
   "ca_words_rule": "Iyo umukiriya akoresheje rimwe muri aya magambo, umuntu arabifata. Buri rurimi rukeneye amagambo yarwo, atandukanyijwe n'akabago n'akitso.",
   "cc_rule_cht_assistant": "Umufasha asubiza gusa akoresheje ibisubizo itsinda ryawe ryanditse kandi umuyobozi yemeje. Iyo atizeye, abyoherereza umuntu.",
-  "of_page_cht_assistant": "Asubiza mbere"
+  "of_page_cht_assistant": "Asubiza mbere",
+  "gr_exp_few": "Abantu baracyari bake ku buryo utafata umwanzuro: buri tsinda rikeneye nibura {n}.",
+  "gr_exp_lift": "Hejuru y'itsinda ry'igenzura",
+  "gr_exp_rate": "Igice cy'abayigezeho",
+  "gr_exp_rule": "Abantu bangahe muri buri tsinda bageze ku ntego. Ni ishusho gusa, si gihamya.",
+  "gr_exp_title": "Ibyo igerageza ryerekana",
+  "gr_guard_bounces": "Byihagaritse: ubutumwa bwinshi cyane bwagarutse. Genzura urutonde, hanyuma ukomeze.",
+  "gr_guard_complaints": "Byihagaritse: abantu benshi cyane binubye. Shaka impamvu, hanyuma ukomeze.",
+  "gr_guard_domain": "Byihagaritse: izina ry'urubuga ryohereza ryatakaje inyandiko. Genzura izina ry'urubuga, hanyuma ukomeze.",
+  "gr_log_resubscribed": "Yongeye kwiyandikisha",
+  "gr_skip_same_person": "Ni umuntu umwe, byamaze koherezwa",
+  "gr_why_test_phone": "Ongeraho nimero ya telefone ku rutonde rw'igerageza kugira ngo ugerageze ubutumwa bugufi."
  }
 }

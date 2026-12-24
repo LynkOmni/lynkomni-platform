@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "bc5b22412f237dc2022c6275f3d8e7766d397f1a75513ee2695e9d44687befaf",
+ "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -8785,6 +8785,17 @@
   "ca_words": "När en person tar över",
   "ca_words_rule": "När en kund använder ett av dessa ord tar en person över. Varje språk behöver sina egna ord, med semikolon emellan.",
   "cc_rule_cht_assistant": "Assistenten svarar bara med svar som ert team har skrivit och en ledare har godkänt. När den inte är säker lämnar den över till en person.",
-  "of_page_cht_assistant": "Svarar först"
+  "of_page_cht_assistant": "Svarar först",
+  "gr_exp_few": "Ännu för få personer för att bedöma: varje grupp behöver minst {n}.",
+  "gr_exp_lift": "Över kontrollgruppen",
+  "gr_exp_rate": "Andel som nådde det",
+  "gr_exp_rule": "Hur många i varje grupp som nådde målet. En överblick, aldrig ett bevis.",
+  "gr_exp_title": "Vad testet visar",
+  "gr_guard_bounces": "Den pausade sig själv: för många meddelanden studsade. Kontrollera listan och återuppta sedan.",
+  "gr_guard_complaints": "Den pausade sig själv: för många klagade. Ta reda på orsaken och återuppta sedan.",
+  "gr_guard_domain": "Den pausade sig själv: avsändardomänen har förlorat en post. Kontrollera domänen och återuppta sedan.",
+  "gr_log_resubscribed": "Prenumererar igen",
+  "gr_skip_same_person": "Samma person, redan skickat",
+  "gr_why_test_phone": "Lägg till ett telefonnummer i testlistan för att testa ett sms."
  }
 }

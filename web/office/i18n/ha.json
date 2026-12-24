@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "bc5b22412f237dc2022c6275f3d8e7766d397f1a75513ee2695e9d44687befaf",
+ "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -8785,6 +8785,17 @@
   "ca_words": "Lokacin da mutum ke karɓa",
   "ca_words_rule": "Idan abokin ciniki ya yi amfani da ɗaya daga cikin waɗannan kalmomi, mutum ya karɓa. Kowane harshe yana buƙatar kalmominsa, da waƙafi mai ruwa a tsakani.",
   "cc_rule_cht_assistant": "Mataimakin yana amsawa ne kawai da amsoshin da ƙungiyarka ta rubuta kuma shugaba ya amince da su. Idan bai tabbata ba, yana miƙawa ga mutum.",
-  "of_page_cht_assistant": "Yana amsawa da farko"
+  "of_page_cht_assistant": "Yana amsawa da farko",
+  "gr_exp_few": "Mutanen sun yi kaɗan don yanke hukunci tukuna: kowace ƙungiya tana buƙatar aƙalla {n}.",
+  "gr_exp_lift": "Sama da ƙungiyar kwatanci",
+  "gr_exp_rate": "Kason waɗanda suka kai",
+  "gr_exp_rule": "Mutane nawa a kowace ƙungiya suka kai ga burin. Kallo ne kawai, ba hujja ba.",
+  "gr_exp_title": "Abin da gwajin ya nuna",
+  "gr_guard_bounces": "Ya dakata da kansa: saƙonni da yawa sun dawo. Duba jerin, sannan ka ci gaba.",
+  "gr_guard_complaints": "Ya dakata da kansa: mutane da yawa sun yi ƙorafi. Bincika dalilin, sannan ka ci gaba.",
+  "gr_guard_domain": "Ya dakata da kansa: yankin aikawa ya rasa wani bayani. Duba yankin, sannan ka ci gaba.",
+  "gr_log_resubscribed": "Ya sake yin rajista",
+  "gr_skip_same_person": "Mutum ɗaya ne, an riga an aika",
+  "gr_why_test_phone": "Ƙara lambar waya a jerin gwajinka don gwada saƙon tes."
  }
 }

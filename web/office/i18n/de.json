@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "bc5b22412f237dc2022c6275f3d8e7766d397f1a75513ee2695e9d44687befaf",
+ "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -8785,6 +8785,17 @@
   "ca_words": "Wann eine Person übernimmt",
   "ca_words_rule": "Nutzt ein Kunde eines dieser Wörter, übernimmt eine Person. Jede Sprache braucht ihre eigenen Wörter, mit Semikolon getrennt.",
   "cc_rule_cht_assistant": "Der Assistent antwortet nur mit Antworten, die Ihr Team geschrieben und eine Leitung freigegeben hat. Ist er nicht sicher, gibt er an eine Person ab.",
-  "of_page_cht_assistant": "Antwortet zuerst"
+  "of_page_cht_assistant": "Antwortet zuerst",
+  "gr_exp_few": "Noch zu wenige Personen für ein Urteil: Jede Gruppe braucht mindestens {n}.",
+  "gr_exp_lift": "Über der Kontrollgruppe",
+  "gr_exp_rate": "Anteil, der es erreicht hat",
+  "gr_exp_rule": "Wie viele Personen in jeder Gruppe das Ziel erreicht haben. Eine Ansicht, nie ein Beweis.",
+  "gr_exp_title": "Was der Test zeigt",
+  "gr_guard_bounces": "Die Kampagne hat sich selbst pausiert: Zu viele Nachrichten kamen zurück. Prüfen Sie die Liste und setzen Sie dann fort.",
+  "gr_guard_complaints": "Die Kampagne hat sich selbst pausiert: Zu viele Personen haben sich beschwert. Klären Sie den Grund und setzen Sie dann fort.",
+  "gr_guard_domain": "Die Kampagne hat sich selbst pausiert: Der Sendedomain fehlt ein Eintrag. Prüfen Sie die Domain und setzen Sie dann fort.",
+  "gr_log_resubscribed": "Wieder angemeldet",
+  "gr_skip_same_person": "Gleiche Person, bereits gesendet",
+  "gr_why_test_phone": "Fügen Sie Ihrer Testliste eine Telefonnummer hinzu, um eine SMS zu testen."
  }
 }

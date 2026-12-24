@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "bc5b22412f237dc2022c6275f3d8e7766d397f1a75513ee2695e9d44687befaf",
+ "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -8785,6 +8785,17 @@
   "ca_words": "何時由真人接手",
   "ca_words_rule": "客戶使用其中一個詞時，由真人接手。每種語言都需要自己的詞，用分號隔開。",
   "cc_rule_cht_assistant": "助理只使用由您的團隊撰寫並經負責人核准的答案回答。不確定時，會轉交給真人。",
-  "of_page_cht_assistant": "先行回答"
+  "of_page_cht_assistant": "先行回答",
+  "gr_exp_few": "目前人數太少，無法判斷：每組至少需要 {n} 人。",
+  "gr_exp_lift": "高於對照組",
+  "gr_exp_rate": "達到目標的比例",
+  "gr_exp_rule": "每組有多少人達到目標。這只是一種觀察，絕不是證明。",
+  "gr_exp_title": "測試結果說明",
+  "gr_guard_bounces": "活動已自動暫停：退回的訊息太多。請檢查名單，然後繼續。",
+  "gr_guard_complaints": "活動已自動暫停：投訴的人太多。請查明原因，然後繼續。",
+  "gr_guard_domain": "活動已自動暫停：傳送網域缺少一筆記錄。請檢查網域，然後繼續。",
+  "gr_log_resubscribed": "重新訂閱",
+  "gr_skip_same_person": "同一個人，已傳送",
+  "gr_why_test_phone": "若要測試簡訊，請在測試名單中加入電話號碼。"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "bc5b22412f237dc2022c6275f3d8e7766d397f1a75513ee2695e9d44687befaf",
+ "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -8785,6 +8785,17 @@
   "ca_words": "Când preia o persoană",
   "ca_words_rule": "Când un client folosește unul dintre aceste cuvinte, preia o persoană. Fiecare limbă are nevoie de propriile cuvinte, cu punct și virgulă între ele.",
   "cc_rule_cht_assistant": "Asistentul răspunde doar cu răspunsuri scrise de echipa dumneavoastră și aprobate de un responsabil. Când nu este sigur, trece la o persoană.",
-  "of_page_cht_assistant": "Răspunde primul"
+  "of_page_cht_assistant": "Răspunde primul",
+  "gr_exp_few": "Încă sunt prea puține persoane pentru a judeca: fiecare grup are nevoie de cel puțin {n}.",
+  "gr_exp_lift": "Peste grupul de control",
+  "gr_exp_rate": "Ponderea celor care l-au atins",
+  "gr_exp_rule": "Câte persoane din fiecare grup au atins obiectivul. Este o imagine, niciodată o dovadă.",
+  "gr_exp_title": "Ce arată testul",
+  "gr_guard_bounces": "S-a oprit singură: prea multe mesaje au fost returnate. Verificați lista, apoi reluați.",
+  "gr_guard_complaints": "S-a oprit singură: prea multe persoane s-au plâns. Aflați motivul, apoi reluați.",
+  "gr_guard_domain": "S-a oprit singură: domeniul de trimitere a pierdut o înregistrare. Verificați domeniul, apoi reluați.",
+  "gr_log_resubscribed": "Abonat din nou",
+  "gr_skip_same_person": "Aceeași persoană, deja trimis",
+  "gr_why_test_phone": "Adăugați un număr de telefon în lista de test pentru a testa un SMS."
  }
 }
