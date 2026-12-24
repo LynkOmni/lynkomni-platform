@@ -104,6 +104,7 @@ Every way to connect a provider, in the Partner Hub (pull request #461; owner, 1
 - A provider without LynkOmni's own steps for it can be tested and put under contract, but never switched on.
 - Found while joining (Lynk Build M): calls to a provider now refuse encryption older than TLS 1.2, and LynkAssist's and LynkSupport's pictures reach a page only as a plain drawing. Both came from the code scan.
 - Also found while joining: the Business menu stood in its list twice, so parts of the app disagreed about it. It stands there once now, with both Developers and pay links, and a new test refuses any list that holds the same thing twice.
+- Also found by GitHub's screen checks: the name of a number column never wrapped, so long words pushed lists too wide in several languages. It wraps now, everywhere. The screen checks run in 20 parts instead of 16, because each part had come close to its 25 minutes.
 - LynkAcc, LynkInv, LynkGrow and LynkAssist have passed their comparison with the leader: every gap built and 20 tasks each (lane M5).
 
 ## v0.319.0 (2026-12-24)
