@@ -39,6 +39,20 @@ def problems(r):
         if must not in where:
             out.append(f"the rule says: {must}")
 
+    with open(os.path.join(ROOT, "catalog", "names.v1.json"), encoding="utf-8") as f:
+        known = {n["id"] for n in json.load(f)["names"]}
+    with open(os.path.join(ROOT, r["articles_from"], "strings.en.json"), encoding="utf-8") as f:
+        said = json.load(f)
+    if len({a["id"] for a in r["articles"]}) != len(r["articles"]):
+        out.append("every article is listed once")
+    for a in r["articles"]:
+        if a["topic"] not in r["topics"] or a["kind"] not in r["kinds"] or a["audience"] not in r["audiences"] or (a["service"] and a["service"] not in known):
+            out.append(f"{a['id']}: its topic, kind, audience and service are in the registers")
+        if any(f"hp_a_{a['id']}_{k}" not in said for k in ["t", "s"] + [f"b{i}" for i in range(1, a["body"] + 1)]):
+            out.append(f"{a['id']}: its title, summary and body are written")
+    if {k.split("_t")[0] for k in said if k.startswith("hp_a_") and k.endswith("_t")} != {f"hp_a_{a['id']}" for a in r["articles"]}:
+        out.append("an article that is written is in the list")
+
     def floats(x):
         return isinstance(x, float) or (isinstance(x, dict) and any(floats(v) for v in x.values())) or (isinstance(x, list) and any(floats(v) for v in x))
     if floats(r):

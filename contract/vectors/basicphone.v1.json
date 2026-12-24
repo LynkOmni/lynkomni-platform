@@ -24,7 +24,154 @@
   ],
   "recovery": "7F3K-9Q2M-X81B-4TZC",
   "case": "LOCASE-2101-7710-0042",
-  "security_unread": true
+  "security_unread": true,
+  "articles": [
+   [
+    "what_is",
+    "What is LynkOmni?",
+    "LynkOmni helps you run your business, your money and your life, all from one app, online or offline."
+   ],
+   [
+    "offline",
+    "Can I keep selling without internet?",
+    "Yes. Sales are saved safely on the device and sent the moment the connection returns."
+   ],
+   [
+    "states",
+    "What do queued, sent, accepted, confirmed and failed mean?",
+    "They are the five states of anything you send."
+   ],
+   [
+    "money",
+    "Does LynkOmni hold my money?",
+    "No. Licensed partners hold and move money, never LynkOmni."
+   ],
+   [
+    "device_keeps",
+    "What does LynkOmni keep on my device?",
+    "Only what keeps you signed in, your own choices, and work you have not sent yet."
+   ],
+   [
+    "legal_name_why",
+    "Why does LynkOmni ask for my legal name?",
+    "The law and licensed partners need to know who holds an account. Everyone else sees only your display name and username."
+   ],
+   [
+    "outside_sign_in",
+    "Can I continue with Google, Microsoft or Apple?",
+    "Yes. You still confirm your phone number with its own code and choose your own username."
+   ],
+   [
+    "cant_sign_in",
+    "I cannot sign in. What can I do?",
+    "Choose Can't sign in? on the sign-in screen. It shows the ways back that you set up, strongest first."
+   ],
+   [
+    "lite",
+    "What is LynkOmni Lite?",
+    "The same app, delivered lighter for phones with little space or a weak connection."
+   ],
+   [
+    "names",
+    "What do the Lynk names mean?",
+    "Every Lynk name is shown with a plain word that says what it does."
+   ],
+   [
+    "report",
+    "How do I report a problem or something unsafe?",
+    "Use Report on the listing, shop, message or profile. Your report gets its own reference and you can follow its status."
+   ],
+   [
+    "status_where",
+    "How do I know if a service has a problem?",
+    "Open status.lynkomni.com. It shows every service for your country and what still works."
+   ],
+   [
+    "reach_person",
+    "How do I reach a person?",
+    "Open a question here and choose Still stuck. What you asked and what you read go with you."
+   ],
+   [
+    "meet_buyer",
+    "How do I meet a buyer or seller safely?",
+    "Meet in a busy public place in daylight, and check the item before you pay."
+   ],
+   [
+    "fake_job",
+    "How do I spot a fake job?",
+    "A real employer never asks you to pay to get a job."
+   ],
+   [
+    "rent_home",
+    "How do I rent a home safely?",
+    "See the home and check who owns it before you pay anything."
+   ],
+   [
+    "safer_betting",
+    "How do I keep betting under control?",
+    "Decide how much money and time you can afford to lose before you start, and stop when you reach it."
+   ],
+   [
+    "where_money",
+    "Where is my money?",
+    "Open Track. It shows the step your payment or exchange has reached."
+   ],
+   [
+    "move_in",
+    "Can I bring my records from another system?",
+    "Yes. Send a file, and a report shows what to fix before anything is saved."
+   ],
+   [
+    "vote_secret",
+    "Can anyone see how I voted?",
+    "No. Your choice is locked on your own device before it is sent."
+   ],
+   [
+    "human_review",
+    "Can a person look again at a decision about me?",
+    "Yes. Someone who took no part in the decision answers you."
+   ],
+   [
+    "ads_why",
+    "Why do I see adverts?",
+    "Adverts help pay for the free plan. Paid plans have none."
+   ],
+   [
+    "location_private",
+    "Who can see where I am?",
+    "Only the people you share with, for the time you choose."
+   ],
+   [
+    "free_space",
+    "How do I free space on my phone?",
+    "Open Storage in the app and remove the services you do not use."
+   ],
+   [
+    "fake_email",
+    "Is this email really from LynkOmni?",
+    "LynkOmni never asks for your password, PIN or codes in a message."
+   ],
+   [
+    "assist_how",
+    "How does LynkAssist work?",
+    "It answers from LynkOmni's own help and your own records, and says how sure it is."
+   ],
+   [
+    "check_failed",
+    "A check about me did not pass. What can I do?",
+    "You see what did not pass, why, and how to fix it."
+   ],
+   [
+    "bet_paid",
+    "When is a winning bet paid?",
+    "When the betting company confirms the ticket. The shop then pays you once."
+   ],
+   [
+    "identity_stolen",
+    "Someone is using my name or my ID. What do I do?",
+    "Report it on the safety page. If someone got into your account, lock it."
+   ]
+  ]
  },
  "pin": "4719",
  "duress": "8642",
@@ -301,6 +448,12 @@
       }
      ],
      [
+      "bp_help_articles",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_back",
       {
        "n": 0
@@ -484,6 +637,12 @@
       "bp_help_person",
       {
        "n": 5
+      }
+     ],
+     [
+      "bp_help_articles",
+      {
+       "n": 6
       }
      ],
      [
@@ -918,6 +1077,12 @@
       "bp_help_person",
       {
        "n": 5
+      }
+     ],
+     [
+      "bp_help_articles",
+      {
+       "n": 6
       }
      ],
      [
@@ -1902,6 +2067,12 @@
       }
      ],
      [
+      "bp_help_articles",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_back",
       {
        "n": 0
@@ -2004,6 +2175,12 @@
       "bp_help_person",
       {
        "n": 5
+      }
+     ],
+     [
+      "bp_help_articles",
+      {
+       "n": 6
       }
      ],
      [
@@ -2085,6 +2262,12 @@
       }
      ],
      [
+      "bp_help_articles",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_back",
       {
        "n": 0
@@ -2187,6 +2370,12 @@
       "bp_help_person",
       {
        "n": 5
+      }
+     ],
+     [
+      "bp_help_articles",
+      {
+       "n": 6
       }
      ],
      [
@@ -2331,6 +2520,12 @@
       }
      ],
      [
+      "bp_help_articles",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_back",
       {
        "n": 0
@@ -2470,6 +2665,12 @@
       }
      ],
      [
+      "bp_help_articles",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_back",
       {
        "n": 0
@@ -2560,6 +2761,12 @@
       }
      ],
      [
+      "bp_help_articles",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_back",
       {
        "n": 0
@@ -2590,6 +2797,1212 @@
     "action": {
      "hand_over": "help"
     }
+   }
+  ],
+  [
+   {
+    "input": null,
+    "page": [
+     [
+      "bp_title",
+      {}
+     ],
+     [
+      "bp_sign_in",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_create",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "3",
+    "screen": "help",
+    "page": [
+     [
+      "bp_help_title",
+      {}
+     ],
+     [
+      "bp_help_states",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_help_pin_help",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_help_pin_reset",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "bp_help_link",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "bp_help_person",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "bp_help_articles",
+      {
+       "n": 6
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "6",
+    "screen": "articles",
+    "page": [
+     [
+      "bp_msg_line",
+      {
+       "n": 1,
+       "title": "What is LynkOmni?"
+      }
+     ],
+     [
+      "bp_msg_line",
+      {
+       "n": 2,
+       "title": "Can I keep selling without internet?"
+      }
+     ],
+     [
+      "ch_more",
+      {
+       "n": "9"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "article",
+    "page": [
+     [
+      "bp_msg_read",
+      {
+       "title": "LynkOmni helps you run your business, your money and your life, all from one app, online or offline."
+      }
+     ],
+     [
+      "bp_help_link",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "0",
+    "screen": "articles",
+    "page": [
+     [
+      "bp_msg_line",
+      {
+       "n": 1,
+       "title": "What is LynkOmni?"
+      }
+     ],
+     [
+      "bp_msg_line",
+      {
+       "n": 2,
+       "title": "Can I keep selling without internet?"
+      }
+     ],
+     [
+      "ch_more",
+      {
+       "n": "9"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "9",
+    "screen": "articles",
+    "page": [
+     [
+      "bp_msg_line",
+      {
+       "n": 1,
+       "title": "What do queued, sent, accepted, confirmed and failed mean?"
+      }
+     ],
+     [
+      "bp_msg_line",
+      {
+       "n": 2,
+       "title": "Does LynkOmni hold my money?"
+      }
+     ],
+     [
+      "ch_more",
+      {
+       "n": "9"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "2",
+    "screen": "article",
+    "page": [
+     [
+      "bp_msg_read",
+      {
+       "title": "No. Licensed partners hold and move money, never LynkOmni."
+      }
+     ],
+     [
+      "bp_help_link",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "5",
+    "screen": "article",
+    "page": [
+     [
+      "bp_msg_read",
+      {
+       "title": "No. Licensed partners hold and move money, never LynkOmni."
+      }
+     ],
+     [
+      "bp_help_link",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "link_sent",
+    "page": [
+     [
+      "bp_link_sent",
+      {}
+     ]
+    ],
+    "ends": true,
+    "action": {
+     "send_link": "money"
+    }
+   }
+  ],
+  [
+   {
+    "input": null,
+    "page": [
+     [
+      "bp_title",
+      {}
+     ],
+     [
+      "bp_sign_in",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_create",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "3",
+    "screen": "help",
+    "page": [
+     [
+      "bp_help_title",
+      {}
+     ],
+     [
+      "bp_help_states",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_help_pin_help",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_help_pin_reset",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "bp_help_link",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "bp_help_person",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "bp_help_articles",
+      {
+       "n": 6
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "6",
+    "screen": "articles",
+    "page": [
+     [
+      "bp_msg_line",
+      {
+       "n": 1,
+       "title": "What is LynkOmni?"
+      }
+     ],
+     [
+      "bp_msg_line",
+      {
+       "n": 2,
+       "title": "Can I keep selling without internet?"
+      }
+     ],
+     [
+      "ch_more",
+      {
+       "n": "9"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "9",
+    "screen": "articles",
+    "page": [
+     [
+      "bp_msg_line",
+      {
+       "n": 1,
+       "title": "What do queued, sent, accepted, confirmed and failed mean?"
+      }
+     ],
+     [
+      "bp_msg_line",
+      {
+       "n": 2,
+       "title": "Does LynkOmni hold my money?"
+      }
+     ],
+     [
+      "ch_more",
+      {
+       "n": "9"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "9",
+    "screen": "articles",
+    "page": [
+     [
+      "bp_msg_line",
+      {
+       "n": 1,
+       "title": "What does LynkOmni keep on my device?"
+      }
+     ],
+     [
+      "bp_msg_line",
+      {
+       "n": 2,
+       "title": "Why does LynkOmni ask for my legal name?"
+      }
+     ],
+     [
+      "ch_more",
+      {
+       "n": "9"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "9",
+    "screen": "articles",
+    "page": [
+     [
+      "bp_msg_line",
+      {
+       "n": 1,
+       "title": "Can I continue with Google, Microsoft or Apple?"
+      }
+     ],
+     [
+      "bp_msg_line",
+      {
+       "n": 2,
+       "title": "I cannot sign in. What can I do?"
+      }
+     ],
+     [
+      "ch_more",
+      {
+       "n": "9"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "9",
+    "screen": "articles",
+    "page": [
+     [
+      "bp_msg_line",
+      {
+       "n": 1,
+       "title": "What is LynkOmni Lite?"
+      }
+     ],
+     [
+      "bp_msg_line",
+      {
+       "n": 2,
+       "title": "What do the Lynk names mean?"
+      }
+     ],
+     [
+      "ch_more",
+      {
+       "n": "9"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "9",
+    "screen": "articles",
+    "page": [
+     [
+      "bp_msg_line",
+      {
+       "n": 1,
+       "title": "How do I report a problem or something unsafe?"
+      }
+     ],
+     [
+      "bp_msg_line",
+      {
+       "n": 2,
+       "title": "How do I know if a service has a problem?"
+      }
+     ],
+     [
+      "ch_more",
+      {
+       "n": "9"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "9",
+    "screen": "articles",
+    "page": [
+     [
+      "bp_msg_line",
+      {
+       "n": 1,
+       "title": "How do I reach a person?"
+      }
+     ],
+     [
+      "bp_msg_line",
+      {
+       "n": 2,
+       "title": "How do I meet a buyer or seller safely?"
+      }
+     ],
+     [
+      "ch_more",
+      {
+       "n": "9"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "9",
+    "screen": "articles",
+    "page": [
+     [
+      "bp_msg_line",
+      {
+       "n": 1,
+       "title": "How do I spot a fake job?"
+      }
+     ],
+     [
+      "bp_msg_line",
+      {
+       "n": 2,
+       "title": "How do I rent a home safely?"
+      }
+     ],
+     [
+      "ch_more",
+      {
+       "n": "9"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "3",
+    "screen": "articles",
+    "page": [
+     [
+      "bp_msg_line",
+      {
+       "n": 1,
+       "title": "How do I spot a fake job?"
+      }
+     ],
+     [
+      "bp_msg_line",
+      {
+       "n": 2,
+       "title": "How do I rent a home safely?"
+      }
+     ],
+     [
+      "ch_more",
+      {
+       "n": "9"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "article",
+    "page": [
+     [
+      "bp_msg_read",
+      {
+       "title": "A real employer never asks you to pay to get a job."
+      }
+     ],
+     [
+      "bp_help_link",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "00",
+    "screen": "welcome",
+    "page": [
+     [
+      "bp_title",
+      {}
+     ],
+     [
+      "bp_sign_in",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_create",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   }
+  ],
+  [
+   {
+    "input": null,
+    "page": [
+     [
+      "bp_title",
+      {}
+     ],
+     [
+      "bp_sign_in",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_create",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "1",
+    "screen": "pin",
+    "page": [
+     [
+      "bp_enter_pin",
+      {}
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "8642",
+    "screen": "home",
+    "page": [
+     [
+      "bp_alert",
+      {}
+     ],
+     [
+      "bp_home",
+      {}
+     ],
+     [
+      "bp_messages",
+      {
+       "n": 1,
+       "count": 0
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": {
+     "sign_in": true,
+     "duress": true
+    }
+   },
+   {
+    "input": "2",
+    "screen": "help",
+    "page": [
+     [
+      "bp_help_title",
+      {}
+     ],
+     [
+      "bp_help_states",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_help_pin_help",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_help_pin_reset",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "bp_help_link",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "bp_help_person",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "bp_help_articles",
+      {
+       "n": 6
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "6",
+    "screen": "articles",
+    "page": [
+     [
+      "bp_msg_line",
+      {
+       "n": 1,
+       "title": "What is LynkOmni?"
+      }
+     ],
+     [
+      "bp_msg_line",
+      {
+       "n": 2,
+       "title": "Can I keep selling without internet?"
+      }
+     ],
+     [
+      "ch_more",
+      {
+       "n": "9"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "2",
+    "screen": "article",
+    "page": [
+     [
+      "bp_msg_read",
+      {
+       "title": "Yes. Sales are saved safely on the device and sent the moment the connection returns."
+      }
+     ],
+     [
+      "bp_help_link",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "0",
+    "screen": "articles",
+    "page": [
+     [
+      "bp_msg_line",
+      {
+       "n": 1,
+       "title": "What is LynkOmni?"
+      }
+     ],
+     [
+      "bp_msg_line",
+      {
+       "n": 2,
+       "title": "Can I keep selling without internet?"
+      }
+     ],
+     [
+      "ch_more",
+      {
+       "n": "9"
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "0",
+    "screen": "help",
+    "page": [
+     [
+      "bp_help_title",
+      {}
+     ],
+     [
+      "bp_help_states",
+      {
+       "n": 1
+      }
+     ],
+     [
+      "bp_help_pin_help",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "bp_help_pin_reset",
+      {
+       "n": 3
+      }
+     ],
+     [
+      "bp_help_link",
+      {
+       "n": 4
+      }
+     ],
+     [
+      "bp_help_person",
+      {
+       "n": 5
+      }
+     ],
+     [
+      "bp_help_articles",
+      {
+       "n": 6
+      }
+     ],
+     [
+      "ch_back",
+      {
+       "n": 0
+      }
+     ],
+     [
+      "ch_main_menu",
+      {
+       "n": "00"
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
+   },
+   {
+    "input": "0",
+    "screen": "home",
+    "page": [
+     [
+      "bp_alert",
+      {}
+     ],
+     [
+      "bp_home",
+      {}
+     ],
+     [
+      "bp_messages",
+      {
+       "n": 1,
+       "count": 0
+      }
+     ],
+     [
+      "bp_help",
+      {
+       "n": 2
+      }
+     ],
+     [
+      "ch_end",
+      {
+       "n": 0
+      }
+     ]
+    ],
+    "ends": false,
+    "action": null
    }
   ],
   [
@@ -2837,6 +4250,12 @@
       }
      ],
      [
+      "bp_help_articles",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_back",
       {
        "n": 0
@@ -2977,6 +4396,12 @@
       "bp_help_person",
       {
        "n": 5
+      }
+     ],
+     [
+      "bp_help_articles",
+      {
+       "n": 6
       }
      ],
      [
@@ -3230,6 +4655,12 @@
       }
      ],
      [
+      "bp_help_articles",
+      {
+       "n": 6
+      }
+     ],
+     [
       "ch_back",
       {
        "n": 0
@@ -3317,6 +4748,12 @@
       "bp_help_person",
       {
        "n": 5
+      }
+     ],
+     [
+      "bp_help_articles",
+      {
+       "n": 6
       }
      ],
      [

@@ -28,6 +28,8 @@ export interface Programme { id: string; name: string; portfolio: string }
 export interface Project {
   id: string; code: string; name: string; portfolio: string; programme: string | null; state: PfState; pm: string;
   start: string; billing: BillKind | null; contract: number; customer: string; capital: boolean; eac: EacMethod; etc: number | null;
+  /** Who added it (or asked for it): somebody else approves it. */
+  by: string;
 }
 export interface WbsEl {
   project: string; code: string; name: string; method: Method; closed: boolean;
@@ -36,11 +38,13 @@ export interface WbsEl {
 export interface PfLink { from: string; kind: LinkKind; lag: number }
 export interface PfTask { id: string; project: string; wbs: string; name: string; days: number; links: PfLink[]; assign: { resource: string; minutes: number }[]; done: boolean }
 export interface Resource { id: string; name: string; kind: (typeof PFR.resources.kinds)[number]; capacity: number; costRate: number; billRate: number; person: string | null }
-export interface BudgetVersion { n: number; kind: (typeof PFR.budgets.versions)[number]; lines: { wbs: string; kind: BudgetKind; amount: number }[]; reason: string; by: string; approvedBy: string | null }
+export interface BudgetVersion { n: number; kind: (typeof PFR.budgets.versions)[number]; lines: { wbs: string; kind: BudgetKind; amount: number }[]; reason: string; by: string; approvedBy: string | null; refusedBy?: string; refusal?: string;
+  /** The tasks as they were planned when this version was approved: planned value is measured against these, so a plan that slips shows as late. */
+  plan?: { wbs: string; start: string; days: number }[] }
 export interface Commitment { id: string; project: string; wbs: string; kind: (typeof PFR.commitments.kinds)[number]; supplier: string; amount: number; billed: number; by: string }
 export interface Actual {
   id: string; project: string; wbs: string; source: (typeof PFR.actuals.sources)[number]; day: string; amount: number; by: string; approvedBy: string | null;
-  resource: string | null; minutes: number; billable: boolean; markupBp: number; commitment: string | null; bill: string | null; text: string;
+  resource: string | null; minutes: number; billable: boolean; markupBp: number; commitment: string | null; bill: string | null; text: string; refusedBy?: string; refusal?: string;
 }
 export interface FixedLine { id: string; project: string; day: string; amount: number; bill: string | null }
 export interface Milestone { id: string; project: string; name: string; amount: number; accepted: { by: string; day: string; ref: string } | null; bill: string | null }
@@ -76,6 +80,7 @@ export function pfInvoicerFor(inv: LiveInvoices): PfInvoicer {
 }
 
 const pfDayOk = (d: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(d) && fromDayNumber(dayNumber(d)) === d;
+const pfOpen = (v: BudgetVersion): boolean => !v.approvedBy && !v.refusedBy;
 const pfWhole = (n: number): boolean => Number.isSafeInteger(n);
 
 /** The working-day calendar: Monday to Friday by default (0 is Sunday) less the listed holidays. Working days are numbered so
@@ -152,12 +157,24 @@ export class LivePortfolio {
   setRole(p: string, r: PfRole, by: string): PfRes {
     if (!(r in PFR.roles)) return { ok: false, why: "role" };
     if (this.roles.size > 0 && this.roles.get(by) !== "owner") return { ok: false, why: "owner_only" };
+    if (r !== "owner" && this.roles.get(p) === "owner" && [...this.roles.values()].filter((x) => x === "owner").length === 1) return { ok: false, why: "state" };   // never without an owner
     this.roles.set(p, r); this.log(by, "role", p); return { ok: true };
   }
-  project(id: string): Project | undefined { return this.projects.find((x) => x.id === id || x.code === id); }
-  task(id: string): PfTask | undefined { return this.tasks.find((x) => x.id === id); }
+  // found by id at once, so a portfolio of thousands of tasks stays quick (both lists only grow)
+  private pMap = new Map<string, Project>(); private tMap = new Map<string, PfTask>(); private pN = 0; private tN = 0;
+  project(id: string): Project | undefined { for (; this.pN < this.projects.length; this.pN++) { const p = this.projects[this.pN]!; this.pMap.set(p.id, p); } return this.pMap.get(id) ?? this.projects.find((x) => x.code === id); }
+  task(id: string): PfTask | undefined { for (; this.tN < this.tasks.length; this.tN++) { const t = this.tasks[this.tN]!; this.tMap.set(t.id, t); } return this.tMap.get(id); }
   el(project: string, code: string): WbsEl | undefined { return this.wbs.find((x) => x.project === project && x.code === code); }
   private canPlan(p: Project, by: string): boolean { return this.roles.get(by) === "owner" || this.roles.get(by) === "portfolio_manager" || (this.roles.get(by) === "project_manager" && p.pm === by); }
+
+  /** Closed and cancelled projects are not planned or booked to any more. */
+  ended(p: Project): boolean { return p.state === "closed" || p.state === "cancelled"; }
+  /** The holidays the organisation lists: the whole list each time; every schedule is worked out again. */
+  setHolidays(days: readonly string[], by: string): PfRes {
+    if (!this.may(by, ["owner", "portfolio_manager", "resource_manager"])) return { ok: false, why: "role" };
+    if (!days.every(pfDayOk)) return { ok: false, why: "day" };
+    this.cal.holidays = new Set(days); this.cache = null; this.log(by, "holidays", String(this.cal.holidays.size)); return { ok: true, value: this.cal.holidays.size };
+  }
 
   // ---- portfolios, programmes and projects ------------------------------------------------------------------------------------
   addPortfolio(name: string, manager: string, by: string): PfRes {
@@ -170,7 +187,7 @@ export class LivePortfolio {
     if (!this.portfolios.some((x) => x.id === portfolio)) return { ok: false, why: "portfolio" };
     const id = this.nid("PG"); this.programmes.push({ id, name: name.trim(), portfolio }); this.log(by, "programme", id); return { ok: true, id };
   }
-  addProject(o: { code: string; name: string; portfolio: string; programme?: string | null; pm: string; start: string; billing?: BillKind | null; contract?: number; customer?: string; capital?: boolean; eac?: EacMethod }, by: string): PfRes {
+  addProject(o: { code: string; name: string; portfolio: string; programme?: string | null; pm: string; start: string; billing?: BillKind | null; contract?: number; customer?: string; capital?: boolean; eac?: EacMethod; askedBy?: string }, by: string): PfRes {
     if (!this.may(by, ["owner", "portfolio_manager", "project_manager"])) return { ok: false, why: "role" };
     if (!o.code.trim() || this.projects.some((x) => x.code === o.code.trim())) return { ok: false, why: "code" };
     if (!this.portfolios.some((x) => x.id === o.portfolio)) return { ok: false, why: "portfolio" };
@@ -183,7 +200,7 @@ export class LivePortfolio {
     if (o.billing && o.billing !== "time_materials" && contract <= 0) return { ok: false, why: "contract" };
     const id = this.pubId("PRJ");
     this.projects.push({ id, code: o.code.trim(), name: o.name.trim(), portfolio: o.portfolio, programme: o.programme ?? null, state: "proposed", pm: o.pm,
-      start: this.cal.next(o.start), billing: o.billing ?? null, contract, customer: o.customer ?? "", capital: !!o.capital, eac: o.eac ?? "cpi", etc: null });
+      start: this.cal.next(o.start), billing: o.billing ?? null, contract, customer: o.customer ?? "", capital: !!o.capital, eac: o.eac ?? "cpi", etc: null, by: o.askedBy ?? by });
     this.cache = null; this.log(by, "project", id); return { ok: true, id };
   }
   move(project: string, to: PfState, by: string, reason = ""): PfRes {
@@ -191,31 +208,41 @@ export class LivePortfolio {
     if (!(PFR.moves[p.state] as readonly string[]).includes(to)) return { ok: false, why: "move" };
     if (to === "approved" && !this.may(by, ["owner", "portfolio_manager"])) return { ok: false, why: "role" };
     if (!this.canPlan(p, by) && !this.may(by, ["owner", "portfolio_manager"])) return { ok: false, why: "role" };
+    if (to === "approved" && p.by === by) return { ok: false, why: "own_work" };
+    if (to === "closed" && (this.waiting(p.id).length || this.versions(p.id).some((v) => pfOpen(v)) || this.bills.some((b) => b.project === p.id && b.state === "prepared"))) return { ok: false, why: "still_waiting" };
     if ((to === "cancelled" || to === "on_hold") && !reason.trim()) return { ok: false, why: "reason" };
-    p.state = to; this.log(by, `move:${to}`, p.id, reason || undefined); return { ok: true };
+    p.state = to; this.cache = null; this.log(by, `move:${to}`, p.id, reason || undefined); return { ok: true };
   }
 
   // ---- work breakdown ------------------------------------------------------------------------------------------------------
   addWbs(project: string, code: string, name: string, method: Method, by: string): PfRes {
     const p = this.project(project); if (!p) return { ok: false, why: "project" };
     if (!this.canPlan(p, by)) return { ok: false, why: "role" };
+    if (this.ended(p)) return { ok: false, why: "ended" };
     if (!/^\d+(\.\d+)*$/.test(code) || code.split(".").length > PFR.wbs.max_depth) return { ok: false, why: "wbs_code" };
     if (this.el(p.id, code)) return { ok: false, why: "wbs_twice" };
     const parent = code.includes(".") ? code.slice(0, code.lastIndexOf(".")) : null;
     if (parent && !this.el(p.id, parent)) return { ok: false, why: "wbs_parent" };
     if (!PFR.progress.methods.includes(method)) return { ok: false, why: "method" };
+    // what is booked on a lowest element would be left hanging, and counted twice, once something sits below it
+    if (parent && this.isLeaf(p.id, parent) && this.inUse(p.id, parent)) return { ok: false, why: "wbs_in_use" };
+    if (parent && this.el(p.id, parent)!.closed) return { ok: false, why: "wbs_closed" };
     this.wbs.push({ project: p.id, code, name: name.trim(), method, closed: false, percentBp: 0, weights: [], started: false, done: false, units: [0, 0] });
     this.log(by, "wbs", `${p.id}:${code}`); return { ok: true };
   }
   /** The lowest elements: no other element below them. Budgets, costs and progress sit only there. */
   leaves(project: string): WbsEl[] { const els = this.wbs.filter((x) => x.project === project); return els.filter((e) => !els.some((o) => o.code.startsWith(e.code + "."))); }
   isLeaf(project: string, code: string): boolean { return !!this.el(project, code) && !this.wbs.some((o) => o.project === project && o.code.startsWith(code + ".")); }
-  /** An element with costs or time is never deleted; it is closed. */
+  private inUse(project: string, code: string): boolean {
+    return this.tasks.some((t) => t.project === project && t.wbs === code) || this.actuals.some((a) => a.project === project && a.wbs === code) || this.commitments.some((c) => c.project === project && c.wbs === code)
+      || this.versions(project).some((v) => !v.refusedBy && v.lines.some((l) => l.wbs === code));
+  }
+  /** An element with costs, time or a budget is never deleted; it is closed. */
   removeWbs(project: string, code: string, by: string): PfRes {
     const p = this.project(project); if (!p || !this.el(p.id, code)) return { ok: false, why: "wbs" };
     if (!this.canPlan(p, by)) return { ok: false, why: "role" };
     const inUse = (c: string): boolean => c === code || c.startsWith(code + ".");
-    if (this.actuals.some((a) => a.project === p.id && inUse(a.wbs)) || this.commitments.some((a) => a.project === p.id && inUse(a.wbs))) {
+    if (this.versions(p.id).some((v) => !v.refusedBy && v.lines.some((l) => inUse(l.wbs))) || this.actuals.some((a) => a.project === p.id && inUse(a.wbs)) || this.commitments.some((a) => a.project === p.id && inUse(a.wbs))) {
       for (const e of this.wbs) if (e.project === p.id && inUse(e.code)) e.closed = true;
       this.log(by, "wbs_closed", `${p.id}:${code}`); return { ok: true, why: "closed" };
     }
@@ -227,17 +254,33 @@ export class LivePortfolio {
   addTask(o: { project: string; wbs: string; name: string; days: number }, by: string): PfRes {
     const p = this.project(o.project); if (!p) return { ok: false, why: "project" };
     if (!this.canPlan(p, by)) return { ok: false, why: "role" };
+    if (this.ended(p)) return { ok: false, why: "ended" };
     if (!this.isLeaf(p.id, o.wbs)) return { ok: false, why: "wbs_leaf" };
+    if (this.el(p.id, o.wbs)!.closed) return { ok: false, why: "wbs_closed" };
     if (!pfWhole(o.days) || o.days < 0 || o.days > 2000) return { ok: false, why: "days" };
     if (!o.name.trim()) return { ok: false, why: "name" };
     const id = this.pubId("TSK"); this.tasks.push({ id, project: p.id, wbs: o.wbs, name: o.name.trim(), days: o.days, links: [], assign: [], done: false });
     this.cache = null; this.log(by, "task", id); return { ok: true, id };
+  }
+  /** Changes how long a task takes; everything that waits on it moves. */
+  setDays(task: string, days: number, by: string): PfRes {
+    const t = this.task(task); if (!t) return { ok: false, why: "task" };
+    const p = this.project(t.project)!; if (!this.canPlan(p, by)) return { ok: false, why: "role" };
+    if (this.ended(p)) return { ok: false, why: "ended" };
+    if (!pfWhole(days) || days < 0 || days > 2000) return { ok: false, why: "days" };
+    const was = t.days; t.days = days; this.cache = null; this.log(by, "task_days", t.id, `${was}>${days}`); return { ok: true };
+  }
+  unlink(task: string, from: string, by: string): PfRes {
+    const t = this.task(task); if (!t || !t.links.some((l) => l.from === from)) return { ok: false, why: "task" };
+    if (!this.canPlan(this.project(t.project)!, by)) return { ok: false, why: "role" };
+    t.links = t.links.filter((l) => l.from !== from); this.cache = null; this.log(by, "unlink", `${from}>${t.id}`); return { ok: true };
   }
   /** A task may wait on a task of any project; links never make a circle. */
   link(task: string, from: string, kind: LinkKind, lag: number, by: string): PfRes {
     const t = this.task(task), f = this.task(from);
     if (!t || !f || t.id === f.id) return { ok: false, why: "task" };
     const p = this.project(t.project)!; if (!this.canPlan(p, by)) return { ok: false, why: "role" };
+    if (this.ended(p)) return { ok: false, why: "ended" };
     if (!PFR.links.kinds.includes(kind)) return { ok: false, why: "link_kind" };
     if (!pfWhole(lag) || Math.abs(lag) > PFR.links.max_lag_days) return { ok: false, why: "lag" };
     if (t.links.some((l) => l.from === f.id)) return { ok: false, why: "link_twice" };
@@ -305,26 +348,32 @@ export class LivePortfolio {
     const id = this.nid("RS"); this.resources.push({ id, name: o.name.trim(), kind: o.kind, capacity: o.capacity, costRate: o.costRate, billRate: o.billRate, person: o.person ?? null });
     this.log(by, "resource", id); return { ok: true, id };
   }
+  /** Assigning no minutes takes the person off the task. */
   assign(task: string, resource: string, minutes: number, by: string): PfRes {
     const t = this.task(task), r = this.resource(resource); if (!t || !r) return { ok: false, why: "task" };
     if (!this.canPlan(this.project(t.project)!, by) && !this.may(by, ["resource_manager"])) return { ok: false, why: "role" };
+    if (this.ended(this.project(t.project)!)) return { ok: false, why: "ended" };
+    if (minutes === 0 && t.assign.some((x) => x.resource === r.id)) { t.assign = t.assign.filter((x) => x.resource !== r.id); this.ver++; this.log(by, "unassign", `${r.id}>${t.id}`); return { ok: true }; }
     if (!pfWhole(minutes) || minutes <= 0 || minutes > 1440) return { ok: false, why: "minutes" };
     const a = t.assign.find((x) => x.resource === r.id); if (a) a.minutes = minutes; else t.assign.push({ resource: r.id, minutes });
-    this.log(by, "assign", `${r.id}>${t.id}`); return { ok: true };
+    this.ver++; this.log(by, "assign", `${r.id}>${t.id}`); return { ok: true };
   }
-  /** Assigned minutes on each working day; over capacity is an overload for the resource manager, never blocked. */
+  /** Assigned minutes on each working day, a cancelled project's left out; over capacity is an overload for the resource manager, never blocked. */
   load(resource: string): Map<number, number> {
     const s = this.schedule(), m = new Map<number, number>();
-    for (const t of this.tasks) for (const a of t.assign) if (a.resource === resource) { const x = s.get(t.id)!; for (let k = x.es; k < x.ef; k++) m.set(k, (m.get(k) ?? 0) + a.minutes); }
+    for (const t of this.tasks) if (this.project(t.project)!.state !== "cancelled") for (const a of t.assign) if (a.resource === resource) { const x = s.get(t.id)!; for (let k = x.es; k < x.ef; k++) m.set(k, (m.get(k) ?? 0) + a.minutes); }
     return m;
   }
+  private over: { s: Map<string, Sched>; n: number; ver: number; list: { resource: string; day: string; minutes: number; capacity: number; projects: string[] }[] } | null = null; private ver = 0;
   overloads(): { resource: string; day: string; minutes: number; capacity: number; projects: string[] }[] {
-    const out: { resource: string; day: string; minutes: number; capacity: number; projects: string[] }[] = [], s = this.schedule();
-    for (const r of this.resources) for (const [k, n] of [...this.load(r.id)].sort((a, b) => a[0] - b[0])) if (n > r.capacity) {
-      const projects = [...new Set(this.tasks.filter((t) => t.assign.some((a) => a.resource === r.id) && s.get(t.id)!.es <= k && k < s.get(t.id)!.ef).map((t) => t.project))];
+    const s = this.schedule(); if (this.over && this.over.s === s && this.over.n === this.resources.length && this.over.ver === this.ver) return this.over.list;   // asked for by every project's health
+    const out: { resource: string; day: string; minutes: number; capacity: number; projects: string[] }[] = [];
+    for (const r of this.resources) { const mine = this.tasks.filter((t) => t.assign.some((a) => a.resource === r.id) && this.project(t.project)!.state !== "cancelled");
+      for (const [k, n] of [...this.load(r.id)].sort((a, b) => a[0] - b[0])) if (n > r.capacity) {
+      const projects = [...new Set(mine.filter((t) => s.get(t.id)!.es <= k && k < s.get(t.id)!.ef).map((t) => t.project))];
       out.push({ resource: r.id, day: this.cal.day(k), minutes: n, capacity: r.capacity, projects });
-    }
-    return out;
+    } }
+    this.over = { s, n: this.resources.length, ver: this.ver, list: out }; return out;
   }
 
   // ---- budgets --------------------------------------------------------------------------------------------------------------
@@ -335,7 +384,8 @@ export class LivePortfolio {
   prepareBudget(project: string, lines: { wbs: string; kind: BudgetKind; amount: number }[], by: string, reason = ""): PfRes {
     const p = this.project(project); if (!p) return { ok: false, why: "project" };
     if (!this.may(by, PFR.approval.prepare) || !this.canPlan(p, by)) return { ok: false, why: "role" };
-    if (this.versions(p.id).some((v) => !v.approvedBy)) return { ok: false, why: "budget_waiting" };
+    if (this.ended(p)) return { ok: false, why: "ended" };
+    if (this.versions(p.id).some(pfOpen)) return { ok: false, why: "budget_waiting" };
     if (!lines.length) return { ok: false, why: "lines" };
     for (const l of lines) {
       if (!this.isLeaf(p.id, l.wbs)) return { ok: false, why: "wbs_leaf" };
@@ -349,10 +399,18 @@ export class LivePortfolio {
     this.budgets.set(p.id, vs); this.log(by, "budget", `${p.id}:v${n}`, reason || undefined); return { ok: true, value: n };
   }
   approveBudget(project: string, by: string): PfRes {
-    const v = this.versions(project).find((x) => !x.approvedBy); if (!v) return { ok: false, why: "nothing_waiting" };
+    const v = this.versions(project).find(pfOpen); if (!v) return { ok: false, why: "nothing_waiting" };
     if (!this.may(by, PFR.approval.approve_budget)) return { ok: false, why: "role" };
     if (v.by === by) return { ok: false, why: "own_work" };
-    v.approvedBy = by; this.log(by, "budget_approved", `${project}:v${v.n}`); return { ok: true, value: v.n };
+    v.approvedBy = by; v.plan = this.tasks.filter((t) => t.project === project).map((t) => ({ wbs: t.wbs, start: this.startDay(t.id), days: t.days }));
+    this.log(by, "budget_approved", `${project}:v${v.n}`); return { ok: true, value: v.n };
+  }
+  /** Sends a waiting budget back with the reason (an approver, or whoever prepared it): it is kept, and a new one can be prepared. */
+  refuseBudget(project: string, by: string, reason: string): PfRes {
+    const v = this.versions(project).find(pfOpen); if (!v) return { ok: false, why: "nothing_waiting" };
+    if (v.by !== by && !this.may(by, PFR.approval.approve_budget)) return { ok: false, why: "role" };
+    if (!reason.trim()) return { ok: false, why: "reason" };
+    v.refusedBy = by; v.refusal = reason.trim(); this.log(by, "budget_refused", `${project}:v${v.n}`, reason.trim()); return { ok: true, value: v.n };
   }
   bacOf(project: string, wbs?: string): number {
     const v = this.budget(project); if (!v) return 0;
@@ -363,6 +421,7 @@ export class LivePortfolio {
   commit(o: { project: string; wbs: string; kind: Commitment["kind"]; supplier: string; amount: number }, by: string): PfRes {
     const p = this.project(o.project); if (!p) return { ok: false, why: "project" };
     if (!this.may(by, ["owner", "finance"])) return { ok: false, why: "role" };
+    if (this.ended(p)) return { ok: false, why: "ended" };
     if (!this.isLeaf(p.id, o.wbs) || this.el(p.id, o.wbs)!.closed) return { ok: false, why: "wbs_leaf" };
     if (!pfWhole(o.amount) || o.amount <= 0) return { ok: false, why: "amount" };
     const id = this.nid("CM"); this.commitments.push({ id, project: p.id, wbs: o.wbs, kind: o.kind, supplier: o.supplier, amount: o.amount, billed: 0, by });
@@ -374,8 +433,12 @@ export class LivePortfolio {
   logTime(o: { task: string; resource: string; day: string; minutes: number; billable: boolean }, by: string): PfRes {
     const t = this.task(o.task), r = this.resource(o.resource); if (!t || !r) return { ok: false, why: "task" };
     if (r.person !== by && !this.canPlan(this.project(t.project)!, by)) return { ok: false, why: "own_time" };
+    if (this.ended(this.project(t.project)!)) return { ok: false, why: "ended" };
     if (!pfDayOk(o.day)) return { ok: false, why: "day" };
+    if (o.day > this.today) return { ok: false, why: "future" };
     if (!pfWhole(o.minutes) || o.minutes <= 0 || o.minutes > 1440) return { ok: false, why: "minutes" };
+    // a day has 1,440 minutes, however many tasks and projects they are on
+    if (this.actuals.filter((a) => a.source === "time" && a.resource === r.id && a.day === o.day && !a.refusedBy).reduce((n, a) => n + a.minutes, o.minutes) > 1440) return { ok: false, why: "minutes" };
     if (this.el(t.project, t.wbs)!.closed) return { ok: false, why: "wbs_closed" };
     const id = this.nid("AT");
     this.actuals.push({ id, project: t.project, wbs: t.wbs, source: "time", day: o.day, amount: mulDiv(o.minutes, r.costRate, 60), by, approvedBy: null,
@@ -385,8 +448,11 @@ export class LivePortfolio {
   /** Expenses, materials and supplier bills; a supplier bill may name the commitment it clears. */
   addCost(o: { project: string; wbs: string; source: "expense" | "supplier_bill" | "material"; day: string; amount: number; text: string; billable?: boolean; markupBp?: number; commitment?: string | null }, by: string): PfRes {
     const p = this.project(o.project); if (!p) return { ok: false, why: "project" };
-    if (!this.may(by, ["owner", "finance", "project_manager"])) return { ok: false, why: "role" };
-    if (!this.isLeaf(p.id, o.wbs) || this.el(p.id, o.wbs)!.closed) return { ok: false, why: "wbs_leaf" };
+    if (!this.may(by, ["owner", "finance"]) && !(this.roles.get(by) === "project_manager" && p.pm === by)) return { ok: false, why: "role" };
+    // a supplier's bill for something already ordered still comes after the project or the element has closed
+    const ordered = !!o.commitment && this.isLeaf(p.id, o.wbs);
+    if (this.ended(p) && !ordered) return { ok: false, why: "ended" };
+    if (!this.isLeaf(p.id, o.wbs) || (this.el(p.id, o.wbs)!.closed && !ordered)) return { ok: false, why: "wbs_leaf" };
     if (!pfDayOk(o.day) || !pfWhole(o.amount) || o.amount <= 0) return { ok: false, why: "amount" };
     const mk = o.markupBp ?? 0; if (!pfWhole(mk) || mk < 0 || mk > PFR.billing.markup_max_bp) return { ok: false, why: "markup" };
     if (o.commitment) { const c = this.commitments.find((x) => x.id === o.commitment); if (!c || c.project !== p.id || c.wbs !== o.wbs || o.source !== "supplier_bill") return { ok: false, why: "commitment" }; }
@@ -398,7 +464,7 @@ export class LivePortfolio {
   /** Time is approved by the project manager or someone above; costs by finance or the owner; never by the person who entered it. */
   approveActual(id: string, by: string): PfRes {
     const a = this.actuals.find((x) => x.id === id); if (!a) return { ok: false, why: "actual" };
-    if (a.approvedBy) return { ok: false, why: "done_already" };
+    if (a.approvedBy || a.refusedBy) return { ok: false, why: "done_already" };
     if (a.by === by || (a.resource && this.resource(a.resource)?.person === by)) return { ok: false, why: "own_work" };
     const p = this.project(a.project)!;
     if (a.source === "time") { if (!this.may(by, PFR.approval.approve_time) || (this.roles.get(by) === "project_manager" && p.pm !== by)) return { ok: false, why: "role" }; }
@@ -407,14 +473,26 @@ export class LivePortfolio {
     if (a.commitment) { const c = this.commitments.find((x) => x.id === a.commitment)!; c.billed += a.amount; }
     this.log(by, "actual_approved", a.id); return { ok: true };
   }
+  /** What waits for approval on a project: time and costs neither approved nor sent back. */
+  waiting(project: string): Actual[] { return this.actuals.filter((a) => a.project === project && !a.approvedBy && !a.refusedBy); }
+  /** Sends a time or cost entry back with the reason, by whoever may approve it or by the person who entered it. It never counts. */
+  refuseActual(id: string, by: string, reason: string): PfRes {
+    const a = this.actuals.find((x) => x.id === id); if (!a) return { ok: false, why: "actual" };
+    if (a.approvedBy || a.refusedBy) return { ok: false, why: "done_already" };
+    const p = this.project(a.project)!, mine = a.by === by || (!!a.resource && this.resource(a.resource)?.person === by);
+    if (!mine && !(a.source === "time" ? this.may(by, PFR.approval.approve_time) && (this.roles.get(by) !== "project_manager" || p.pm === by) : this.may(by, ["owner", "finance"]))) return { ok: false, why: "role" };
+    if (!reason.trim()) return { ok: false, why: "reason" };
+    a.refusedBy = by; a.refusal = reason.trim(); this.log(by, "actual_refused", a.id, reason.trim()); return { ok: true };
+  }
 
   // ---- progress and earned value --------------------------------------------------------------------------------------------
   setProgress(project: string, code: string, o: { percentBp?: number; weights?: WbsEl["weights"]; done?: boolean; started?: boolean; units?: [number, number]; milestone?: string }, by: string): PfRes {
     const p = this.project(project), e = p ? this.el(p.id, code) : undefined; if (!p || !e) return { ok: false, why: "wbs" };
     if (!this.canPlan(p, by)) return { ok: false, why: "role" };
+    if (this.ended(p)) return { ok: false, why: "ended" };
     if (!this.isLeaf(p.id, code)) return { ok: false, why: "wbs_leaf" };
     if (o.percentBp !== undefined) { if (e.method !== "percent" || !pfWhole(o.percentBp) || o.percentBp < 0 || o.percentBp > 10000) return { ok: false, why: "percent" }; e.percentBp = o.percentBp; }
-    if (o.weights) { if (e.method !== "milestone_weights" || o.weights.reduce((s, w) => s + w.weightBp, 0) !== 10000 || !o.weights.every((w) => pfWhole(w.weightBp) && w.weightBp > 0)) return { ok: false, why: "weights" }; e.weights = o.weights.map((w) => ({ ...w })); }
+    if (o.weights) { if (e.method !== "milestone_weights" || o.weights.reduce((s, w) => s + w.weightBp, 0) !== 10000 || new Set(o.weights.map((w) => w.name.trim())).size !== o.weights.length || o.weights.some((w) => !w.name.trim()) || !o.weights.every((w) => pfWhole(w.weightBp) && w.weightBp > 0)) return { ok: false, why: "weights" }; e.weights = o.weights.map((w) => ({ ...w })); }
     if (o.milestone) { const w = e.weights.find((x) => x.name === o.milestone); if (!w) return { ok: false, why: "milestone" }; w.done = true; }
     if (o.started !== undefined) e.started = o.started || e.started;
     if (o.done !== undefined) { e.done = o.done; if (o.done) e.started = true; }
@@ -431,13 +509,15 @@ export class LivePortfolio {
       case "units": return e.units[1] > 0 ? mulDiv(e.units[0], 10000, e.units[1]) : 0;
     }
   }
-  /** Planned value of an element at a status date: its budget times the working days passed over the working days planned. */
+  /** Planned value of an element at a status date: its budget times the working days passed over the working days planned, on the
+   *  dates the approved budget was made with (an element with no tasks then uses its tasks now). */
   pvOf(project: string, code: string, status: string): number {
     const bac = this.bacOf(project, code); if (!bac) return 0;
     const s = this.schedule(), cut = this.cal.index(fromDayNumber(dayNumber(status) + 1));
     let planned = 0, passed = 0, milestoneDue = false, any = false;
-    for (const t of this.tasks) if (t.project === project && t.wbs === code) {
-      any = true; const x = s.get(t.id)!; planned += t.days; passed += Math.min(t.days, Math.max(0, cut - x.es)); if (t.days === 0 && cut > x.es) milestoneDue = true;
+    const base = (this.budget(project)?.plan ?? []).filter((t) => t.wbs === code).map((t) => ({ es: this.cal.index(t.start), days: t.days }));
+    for (const t of base.length ? base : this.tasks.filter((x) => x.project === project && x.wbs === code).map((x) => ({ es: s.get(x.id)!.es, days: x.days }))) {
+      any = true; planned += t.days; passed += Math.min(t.days, Math.max(0, cut - t.es)); if (t.days === 0 && cut > t.es) milestoneDue = true;
     }
     if (!any) return 0;
     if (planned === 0) return milestoneDue ? bac : 0;
@@ -529,16 +609,20 @@ export class LivePortfolio {
     if (!this.canPlan(this.project(m.project)!, by)) return { ok: false, why: "role" };
     if (m.accepted) return { ok: false, why: "done_already" };
     if (!pfDayOk(day) || !ref.trim()) return { ok: false, why: "reference" };
+    if (day > this.today) return { ok: false, why: "future" };
     m.accepted = { by, day, ref: ref.trim() }; this.log(by, "accepted", m.id); return { ok: true };
   }
   billedSoFar(project: string): number { return this.bills.filter((b) => b.project === project && b.state !== "cancelled").reduce((s, b) => s + b.total, 0); }
-  /** What would go on the next bill on a day: nothing already on a bill, nothing twice. */
+  /** What would go on the next bill on a day: nothing already on a bill, nothing twice. A time-and-materials contract value is a
+   *  ceiling: the item that reaches it is billed for the part below it, and nothing goes on a bill above it. */
   due(project: string, day: string): BillLine[] {
     const p = this.project(project)!; const out: BillLine[] = [];
     if (p.billing === "time_materials") {
-      for (const a of this.actuals) if (a.project === p.id && a.approvedBy && a.billable && !a.bill && a.day <= day) {
-        if (a.source === "time") { const r = this.resource(a.resource!)!; out.push({ ref: a.id, text: `${a.text} · ${r.name} · ${a.day}`, amount: mulDiv(a.minutes, r.billRate, 60) }); }
-        else out.push({ ref: a.id, text: `${a.text} · ${a.day}`, amount: a.amount + mulDiv(a.amount, a.markupBp, 10000) });
+      let room = p.contract > 0 ? p.contract - this.billedSoFar(p.id) : Infinity;
+      const put = (ref: string, text: string, amount: number): void => { const n = Math.min(amount, room); if (n > 0) { out.push({ ref, text, amount: n }); room -= n; } };
+      for (const a of this.actuals.filter((x) => x.project === p.id && x.approvedBy && x.billable && !x.bill && x.day <= day).sort((x, y) => (x.day < y.day ? -1 : x.day > y.day ? 1 : 0))) {
+        if (a.source === "time") { const r = this.resource(a.resource!)!; put(a.id, `${a.text} · ${r.name} · ${a.day}`, mulDiv(a.minutes, r.billRate, 60)); }
+        else put(a.id, `${a.text} · ${a.day}`, a.amount + mulDiv(a.amount, a.markupBp, 10000));
       }
     } else if (p.billing === "fixed") {
       for (const f of this.fixed) if (f.project === p.id && !f.bill && f.day <= day) out.push({ ref: f.id, text: f.day, amount: f.amount });

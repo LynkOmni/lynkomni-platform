@@ -781,6 +781,28 @@ test("Bills received are drafts until a person confirms; an e-invoice's figures 
   const u = X.waiting()[0]!; v.act(`of:bn:open:${u.id}`); v.act("of:bn:confirm"); assert.equal(v.bn.note!.text, EN["bi_why_supplier"]); v.input("of:bn:f:reason", "not_ours"); v.act("of:bn:refuse"); assert.equal(X.waiting().length, 0);
   assert.equal(v.bn.fileIn("of:bn:photo", new TextEncoder().encode("a,b")), true); assert.equal(v.bn.note!.text, EN["bi_why_type"]); clean();
 });
+test("Supply plan, import costs, warehouse work, changes and maintenance start empty; the sample keeps its own stock and books", () => {
+  const v = view(), clean = (p: string): string => { const h = v.draw("lynkacc", p); assert.ok(!/MISSING:|undefined|NaN/.test(h), `${p}: ${h.match(/MISSING:\w+|.{40}(undefined|NaN)/)?.[0]}`); return h; }, act = (a: string): void => { v.act(`of:sn:${a}`); }, set = (k: string, x: string): void => { v.input(`of:sn:${k}`, x); }, ok = (): void => assert.equal(v.sn.note?.ok, true, v.sn.note?.text);
+  const pages = ["st_plan", "st_landed", "st_floor", "mk_changes", "st_care"]; for (const p of pages) assert.ok(clean(p).includes(EN["wh_first"]!), `${p} starts empty`);
+  act("sample"); for (const p of pages) assert.ok(clean(p).includes(EN["wh_sample_on"]!), `${p} is labelled Sample`);
+  assert.deepEqual([v.sales.stock.items.length, v.acc.books.entries.length], [0, 0], "nothing of the sample reaches the business's records");
+  const W = v.sn.W, value = (): number => W.books().balance("1200");
+  // the plan: 30 lamps here, 60 wanted in 9 days and 80 more in 24, 10 kept as safety stock, 20 already in production
+  assert.ok(W.plan.latest()!.lines.length > 2); const buy = W.plan.latest()!.lines.find((l) => l.source === "buy")!; act(`release:${buy.id}`); ok(); assert.ok(buy.order); assert.ok(clean("st_plan").includes(buy.order), "the line shows its purchase request, which still needs its own approval");
+  // the freight bill is above what was agreed: Eric entered it, the owner decides
+  const s = W.land.shipments[0]!; assert.equal(s.charges[1]!.state, "held"); act(`accept:${s.no}:1`); assert.equal(v.sn.note?.ok, false); set(`f:br:${s.no}:1`, "Fuel"); act(`accept:${s.no}:1`); ok(); act(`okbill:${s.no}:1`); ok(); act(`share:${s.no}:1`); ok(); assert.equal(value(), W.stock.totalValue(), "stock and books agree"); clean("st_landed");
+  // the next pick into a new carton: a wrong bin counts for nothing
+  const F = W.floor, t1 = F.tasks.find((x) => x.kind === "pick" && x.state === "open")!, units = F.units.length; set("f:tb:pick", "B1"); set("f:ti:pick", t1.sku); act(`task:${t1.id}`); assert.equal(v.sn.note?.text, EN["sn_why_scan_bin"]); assert.equal(F.units.length, units);
+  for (const x of F.tasks.filter((y) => y.kind === "pick" && y.state === "open")) { clean("st_floor"); set("f:tb:pick", x.from); set("f:ti:pick", x.sku); act(`task:${x.id}`); ok(); }
+  for (const u of F.units) { set(`f:ug:${u.no}`, "12000"); act(`shut:${u.no}`); ok(); } assert.ok(clean("st_floor").includes('class="qr-code"')); act("send:SO-1001"); ok();
+  // the change Grace asked for, approved by the owner; the repair finished only once the machine runs
+  const c = W.eng.changes[0]!; act(`yes:${c.no}`); ok(); assert.equal(c.state, "approved"); clean("mk_changes");
+  const o = W.care.orders[0]!; set("f:re", "CV1"); set("f:rt", "2026-11-20 10:15"); act("runs"); ok(); assert.equal(o.down, 135); set(`f:of:${o.no}`, "Worn"); act(`finish:${o.no}`); ok(); act(`close:${o.no}`); assert.equal(v.sn.note?.ok, false, "the owner finished it, so someone else closes it"); set("who", "u-jean"); act(`close:${o.no}`); ok(); act("askdue"); ok(); clean("st_care"); clean("acc_journal");
+  // back to the business's own records, with its own stock
+  act("own"); assert.ok(clean("st_plan").includes(EN["wh_first"]!)); set("who", "u-owner"); v.sales.stock.addWarehouse("MAIN", "Main"); v.sales.stock.addItem("PEN", "Pen"); for (const p of ["st_plan", "st_landed", "st_floor", "st_care"]) assert.ok(!clean(p).includes(EN["wh_sample_on"]!));
+  set("grid:snset:0:lead", "7"); set("grid:snset:0:safety", "5"); set("grid:snset:0:price", "2"); act("settings"); ok(); act("run"); ok(); assert.deepEqual(v.sn.W.plan.latest()!.lines.map((l) => [l.sku, l.qty]), [["PEN", 5_000]]);
+  assert.ok(!/MISSING:/.test(v.draw("lynkacc", "st_value")));
+});
 test("LynkAssist's suggestions: off until switched on, nothing changes before Confirm, and each service shows its own part", () => {
   const v = view(), clean = (s: "lynkassist" | "lynkacc" | "lynkinv" | "lynkcrm", p: string): string => { const h = v.draw(s, p); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/.{30}(MISSING:\w+|undefined|NaN)/)?.[0]); return h; };
   assert.ok(clean("lynkassist", "ag_suggest").includes(EN["rd_on_how"]!)); assert.ok(!clean("lynkassist", "ag_suggest").includes("of:rd:on"), "an accountant asks the owner or a manager");

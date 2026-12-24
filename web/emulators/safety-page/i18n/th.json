@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "797e800fd120b2db10c76ac4eda4343178ed61e56fa6b9d8e98efd595fee6e34",
+ "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
  "texts": {
   "sfr_about": "คำตัดสินเกี่ยวกับคุณ",
   "sfr_again": "รายงานเรื่องอื่น",
@@ -96,6 +96,9 @@
   "sfr_x_facts": "ผู้ผลิตบอกเราว่ากระเป๋าใบนี้เป็นของปลอม",
   "sfr_x_item": "กระเป๋าหนัง",
   "sfr_x_restored": "ใบเสร็จแสดงว่ากระเป๋าเป็นของแท้",
-  "title": "หน้าความปลอดภัย"
+  "title": "หน้าความปลอดภัย",
+  "sfr_call": "โทร {number}",
+  "sfr_call_in": "หมายเลขฉุกเฉินใน{country}:",
+  "sfr_stay": "อยู่อย่างปลอดภัย"
  }
 }

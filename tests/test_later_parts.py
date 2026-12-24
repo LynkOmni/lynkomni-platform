@@ -8,7 +8,7 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "web", "emulators", "dist")
 APPS = ("merchant-phone", "owner-web")
-LATER = ("officeview", "workview", "portlive")
+LATER = ("officeview", "workview", "portlive", "deskdemo", "marketdesk")
 
 
 def read(*p):

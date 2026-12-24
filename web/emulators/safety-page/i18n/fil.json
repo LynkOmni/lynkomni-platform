@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "797e800fd120b2db10c76ac4eda4343178ed61e56fa6b9d8e98efd595fee6e34",
+ "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
  "texts": {
   "sfr_about": "Mga pasya tungkol sa iyo",
   "sfr_again": "Mag-ulat ng iba pa",
@@ -96,6 +96,9 @@
   "sfr_x_facts": "Sinabi sa amin ng gumawa na peke ang bag na ito.",
   "sfr_x_item": "Bag na katad",
   "sfr_x_restored": "Ipinapakita ng resibo na tunay ang bag.",
-  "title": "Pahina ng Kaligtasan"
+  "title": "Pahina ng Kaligtasan",
+  "sfr_call": "Tumawag sa {number}",
+  "sfr_call_in": "Numerong pang-emerhensiya sa {country}:",
+  "sfr_stay": "Pananatiling ligtas"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "797e800fd120b2db10c76ac4eda4343178ed61e56fa6b9d8e98efd595fee6e34",
+ "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
  "texts": {
   "sfr_about": "Entscheidungen über Sie",
   "sfr_again": "Etwas anderes melden",
@@ -96,6 +96,9 @@
   "sfr_x_facts": "Der Hersteller hat uns gesagt, dass diese Tasche eine Fälschung ist.",
   "sfr_x_item": "Ledertasche",
   "sfr_x_restored": "Die Quittung zeigt, dass die Tasche echt ist.",
-  "title": "Sicherheitsseite"
+  "title": "Sicherheitsseite",
+  "sfr_call": "{number} anrufen",
+  "sfr_call_in": "Notrufnummer in {country}:",
+  "sfr_stay": "Sicher bleiben"
  }
 }

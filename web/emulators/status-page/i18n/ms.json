@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "1693a15f34b31d76bc308ec769faa7f0fb44eb3485b1a080f131cb1a1a775399",
+ "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
  "texts": {
   "stu_affects": "Menjejaskan",
   "stu_all_normal": "Semua perkhidmatan berjalan seperti biasa.",
@@ -15,6 +15,11 @@
   "stu_days": "{n} hari",
   "stu_ended": "Berakhir: {time}",
   "stu_everywhere": "Semua negara",
+  "stu_fig_message": "Mesej",
+  "stu_fig_page_open": "Membuka halaman",
+  "stu_fig_sign_in": "Log masuk",
+  "stu_figures": "Angka",
+  "stu_figures_note": "Nilai tengah ukuran sebenar bagi sejam yang lalu.",
   "stu_follow": "Beritahu saya tentang ini",
   "stu_follow_note": "Pilih cara anda diberitahu. Tidak sekali-kali melalui SMS atau panggilan.",
   "stu_following": "Anda akan diberitahu tentang ini.",
@@ -33,6 +38,7 @@
   "stu_no_share": "Belum ada rekod.",
   "stu_none_now": "Tiada masalah buat masa ini.",
   "stu_none_planned": "Tiada kerja terancang.",
+  "stu_not_measured": "Belum diukur.",
   "stu_now": "Sedang berlaku",
   "stu_offline": "Anda di luar talian. Ini status terakhir yang diterima peranti ini.",
   "stu_other_days": "Hari yang tidak biasa",
@@ -88,6 +94,7 @@
   "stu_x_changes": "Tarikh pembaharuan kini disemak setiap hari.",
   "stu_x_done": "Kami memperbaharui sijil dan menyemak setiap rantau.",
   "stu_x_effect": "Log masuk baharu gagal. Peranti yang sudah log masuk terus berfungsi.",
-  "title": "Halaman status perkhidmatan"
+  "title": "Halaman status perkhidmatan",
+  "stu_mine": "Perkara yang anda ikuti"
  }
 }

@@ -8,10 +8,10 @@
  *    to the points done out of all points, so agile work counts in earned value; velocity per closed sprint.
  *  - Risk forecast and status summary: named signals from the project's own figures into points 0 to 100 with every reason, the
  *    finish forecast from SPI; labelled a forecast, and the summary a draft. It never changes the plan.
- *  Money dmWhole minor units, scores and shares basis points, no decimals. LynkProj's portfolio engine is the only place a project
+ *  Money whole minor units, scores and shares basis points, no decimals. LynkProj's portfolio engine is the only place a project
  *  is made or measured; this file only asks it. */
 import { PORTFOLIO } from "./portfolio.generated.js";
-import { mulDiv } from "./books.js";
+import { dayNumber, fromDayNumber, mulDiv } from "./books.js";
 import type { LivePortfolio, PfRes, PfRole } from "./portlive.js";
 
 const PJ_DEMAND = PORTFOLIO.demand, PJ_RISK = PORTFOLIO.risk, PJ_SPRINT = PORTFOLIO.sprints;
@@ -60,7 +60,7 @@ export class LiveDemand {
     if (!this.P.portfolios.some((p) => p.id === o.portfolio)) return { ok: false, why: "portfolio" };
     if (!dmWhole(o.cost) || o.cost <= 0) return { ok: false, why: "amount" };
     if (!dmWhole(o.days) || o.days <= 0) return { ok: false, why: "days" };
-    const id = this.nid("PJ_DEMAND");
+    const id = this.nid("RQ");
     this.requests.push({ id, code, title: o.title.trim(), by, portfolio: o.portfolio, cost: o.cost, days: o.days, state: "submitted", scores: new Map(), decidedBy: null, reason: "", project: null, n: this.requests.length + 1 });
     return { ok: true, id };
   }
@@ -88,7 +88,7 @@ export class LiveDemand {
     if (r.state !== "scored") return { ok: false, why: r.state === "submitted" ? "dm_why_not_scored" : "state" };
     if (r.by === by) return { ok: false, why: "dm_why_own_request" };
     if (!this.may(by, PJ_DEMAND.decide)) return { ok: false, why: "role" };
-    const made = this.P.addProject({ code: r.code, name: r.title, portfolio: r.portfolio, pm: o.pm, start: o.start }, by);
+    const made = this.P.addProject({ code: r.code, name: r.title, portfolio: r.portfolio, pm: o.pm, start: o.start, askedBy: r.by }, by);
     if (!made.ok) return made;
     r.state = "approved"; r.decidedBy = by; r.project = made.id ?? null; return { ok: true, id: made.id };
   }
@@ -121,7 +121,7 @@ export class LiveDemand {
   }
   totals(s: DmScenario): DmTotals {
     let cost = 0, days = 0, score = 0;
-    for (const id of s.picks) { const r = this.request(id)!; cost += r.cost; days += r.days; score += this.score(r) ?? 0; }
+    for (const id of s.picks) { const r = this.request(id)!; if (r.state === "rejected" || r.state === "withdrawn") continue; cost += r.cost; days += r.days; score += this.score(r) ?? 0; }
     const over = Math.max(0, cost - s.budget), overDays = s.days > 0 ? Math.max(0, days - s.days) : 0;
     return { cost, days, score, fits: over === 0 && overDays === 0, over, overDays };
   }
@@ -141,8 +141,9 @@ export class LiveDemand {
     if (!this.may(by, PJ_DEMAND.decide)) return { ok: false, why: "role" };
     if (!this.totals(s).fits) return { ok: false, why: "dm_why_not_fit" };
     const done: string[] = [], failed: { id: string; why: string }[] = [];
-    for (const r of s.picks) { const a = this.approve(r, o, by); if (a.ok) done.push(r); else failed.push({ id: r, why: a.why ?? "state" }); }
-    s.applied = true; return { ok: true, done, failed };
+    for (const r of s.picks) { if (this.request(r)!.state === "approved") continue; const a = this.approve(r, o, by); if (a.ok) done.push(r); else failed.push({ id: r, why: a.why ?? "state" }); }
+    // what could not be approved yet may be tried again once its reason is gone
+    s.applied = !failed.some((f) => { const st = this.request(f.id)!.state; return st === "submitted" || st === "scored"; }); return { ok: true, done, failed };
   }
 
   // ---- sprints in the plan --------------------------------------------------------------------------------------------------------
@@ -163,9 +164,9 @@ export class LiveDemand {
     if (e.method !== "units") return { ok: false, why: "dm_why_units" };
     if (!(this.role(by) === "owner" || this.role(by) === "portfolio_manager" || (this.role(by) === "project_manager" && p.pm === by))) return { ok: false, why: "role" };
     if (!o.name.trim()) return { ok: false, why: "name" };
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(o.start)) return { ok: false, why: "day" };
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(o.start) || fromDayNumber(dayNumber(o.start)) !== o.start) return { ok: false, why: "day" };
     if (!dmWhole(o.days) || o.days < 1 || o.days > PJ_SPRINT.max_days) return { ok: false, why: "days" };
-    const id = this.nid("PJ_SPRINT"); this.sprints.push({ id, project: p.id, wbs: o.wbs, name: o.name.trim(), start: o.start, days: o.days, state: "planned", done: 0, total: 0 });
+    const id = this.nid("SP"); this.sprints.push({ id, project: p.id, wbs: o.wbs, name: o.name.trim(), start: o.start, days: o.days, state: "planned", done: 0, total: 0 });
     return { ok: true, id };
   }
   plan(item: string, sprint: string | null, by: string): PfRes {
@@ -235,6 +236,11 @@ export class LiveDemand {
       const now = P.cal.index(status), end = P.cal.index(finish);
       if (end > now) forecast = P.cal.day(now + Math.ceil(((end - now) * 10000) / f.spi));
     }
+    // past the planned finish with work left: the work left at the pace so far, counted from the status date; no pace, no forecast
+    if (finish && finish < status && f.bac > 0 && f.ev < f.bac) {
+      const first = P.cal.index(p.start), now = P.cal.index(status);
+      forecast = f.ev > 0 ? P.cal.day(now + Math.ceil(((now - first) * (f.bac - f.ev)) / f.ev)) : null;
+    }
     return { points, level, reasons, finish, forecast };
   }
   /** A draft status summary from the project's own figures. A person checks it and sends it; LynkAssist never sends it. */
@@ -244,7 +250,7 @@ export class LiveDemand {
     const out: SummaryLine[] = [{ key: "dm_sum_head", vars: { code: p.code, name: p.name, day: status } }, { key: `dm_sum_rag_${h.rag}`, vars: {} }];
     out.push({ key: "dm_sum_tasks", vars: { done, n: tasks.length } });
     if (f.bac > 0) out.push({ key: "dm_sum_progress", vars: { pct: `${Math.floor(mulDiv(f.ev, 10000, f.bac) / 100)}` } });
-    if (r.finish) out.push({ key: r.forecast && r.forecast !== r.finish ? "dm_sum_finish_late" : "dm_sum_finish", vars: { day: r.finish, forecast: r.forecast ?? r.finish } });
+    if (r.finish && r.forecast) out.push({ key: r.forecast !== r.finish ? "dm_sum_finish_late" : "dm_sum_finish", vars: { day: r.finish, forecast: r.forecast ?? r.finish } });
     out.push({ key: `dm_sum_risk_${r.level}`, vars: { n: r.points } });
     return out;
   }

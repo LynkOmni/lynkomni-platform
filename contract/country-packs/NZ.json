@@ -291,5 +291,13 @@
   "regulator": null,
   "confirmed": false,
   "note": "Set per country after the lawyer's check (REMINDER item 9); unknown until then, and the strict default of catalog/storage.v1.json applies."
+ },
+ "safety": {
+  "emergency": [
+   "111"
+  ],
+  "confirmed": true,
+  "source": "https://www.police.govt.nz/contact-us/calling-emergency-111",
+  "read": "2026-12-23"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "a8f46e162fc12235e3c9941bdfe9c47c9b2336208e1b3865b962884dbbb6af28",
+ "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
  "texts": {
   "at_across_title": "Întreabă în toate serviciile",
   "at_after": "După",
@@ -113,6 +113,24 @@
   "at_w_payment_failing": "Această plată tot eșuează.",
   "at_w_price_below_cost": "Acest preț este sub cât te-a costat ({cost}).",
   "at_w_stock_low": "Acest produs este sub nivelul de reaprovizionare.",
-  "at_what": "Ce"
+  "at_what": "Ce",
+  "aw_btn": "Este greșit",
+  "aw_r_unsafe": "Ar putea face rău cuiva",
+  "aw_desk": "Răspunsuri semnalate ca greșite",
+  "aw_n": "Raportări: {n}",
+  "aw_fixed": "Răspunsul este corectat",
+  "aw_right": "Răspunsul este corect",
+  "aw_second": "Trebuie să decidă altă persoană.",
+  "aw_first": "Publicați mai întâi articolul corectat.",
+  "aw_hint": "Regula s-a schimbat săptămâna trecută",
+  "aw_ask": "Ce nu a fost în regulă?",
+  "aw_r_fact": "Nu este adevărat",
+  "aw_r_old": "Nu mai este de actualitate",
+  "aw_r_other": "Nu a răspuns la întrebarea mea",
+  "aw_r_hard": "A fost greu de urmărit",
+  "aw_when": "O persoană se uită până la {when}.",
+  "aw_offline": "Sunteți offline. Ce scrieți este păstrat și trimis când reveniți online.",
+  "aw_why": "Scrie de ce.",
+  "aw_need": "Scrie mai întâi de ce."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "797e800fd120b2db10c76ac4eda4343178ed61e56fa6b9d8e98efd595fee6e34",
+ "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
  "texts": {
   "sfr_about": "あなたに関する決定",
   "sfr_again": "別の報告をする",
@@ -96,6 +96,9 @@
   "sfr_x_facts": "メーカーから、このバッグは偽物だと連絡がありました。",
   "sfr_x_item": "革のバッグ",
   "sfr_x_restored": "レシートにより、バッグが本物だと分かりました。",
-  "title": "安全ページ"
+  "title": "安全ページ",
+  "sfr_call": "{number} に電話する",
+  "sfr_call_in": "{country}の緊急通報番号:",
+  "sfr_stay": "安全に過ごすために"
  }
 }

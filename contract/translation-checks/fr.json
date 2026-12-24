@@ -51,10 +51,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-22",
-   "fingerprint": "7839e9158aef65ad31220493cf3e8db85bcc3beb6686b36aa087cac84c587deb",
-   "retranslated": 1,
-   "texts": 108
+   "date": "2026-12-24",
+   "fingerprint": "ee1663fa315db12bfaf5665751413690ff6ce186d4ea587f3d5cb7d1437547a2",
+   "retranslated": 0,
+   "texts": 126
   },
   "bet-counter": {
    "checks": [
@@ -121,10 +121,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-22",
-   "fingerprint": "04d9bda59dde7d92d9d99d07c1d17e4efe303d2cdb51200a350cba423ae3b714",
-   "retranslated": 1,
-   "texts": 81
+   "date": "2026-12-24",
+   "fingerprint": "0bfa1ad6bb40ce36fb85862a7481ac009508ed2e7ce4e03502a1ffa5700f31f0",
+   "retranslated": 0,
+   "texts": 82
   },
   "chat": {
    "checks": [
@@ -514,9 +514,9 @@
     "voice"
    ],
    "date": "2026-12-24",
-   "fingerprint": "ed0f47dce11f52113ea1b85297aed500a55ee8593d08b0a1907cc5091b518bb9",
-   "retranslated": 3,
-   "texts": 1465
+   "fingerprint": "01d8ac839f2486c259250756084fa11251abf66232fb10a4a9bf2b1086247744",
+   "retranslated": 1,
+   "texts": 1493
   },
   "status-page": {
    "checks": [
@@ -527,10 +527,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-23",
-   "fingerprint": "f642e63946350bf3d240b4ba26b6ccf5853a8435877e1e3c1ac6cb9976bb44e1",
-   "retranslated": 1,
-   "texts": 83
+   "date": "2026-12-24",
+   "fingerprint": "c9fb5c9861f8829e6ecc631acd4f8ab697274944601bc47e66ee2bf51bcc3102",
+   "retranslated": 0,
+   "texts": 90
   },
   "stock-scanner": {
    "checks": [
@@ -598,9 +598,9 @@
     "voice"
    ],
    "date": "2026-12-24",
-   "fingerprint": "0835333983988f362b46e5ec3215334e506ca126684a096483f5ea8d40449700",
-   "retranslated": 3,
-   "texts": 275
+   "fingerprint": "caa402f5121d7dfa4ba729dadef411d81d4441a4e688e0887ed82b3b0052e1a2",
+   "retranslated": 1,
+   "texts": 285
   },
   "vcard-card": {
    "checks": [
@@ -654,9 +654,9 @@
     "voice"
    ],
    "date": "2026-12-24",
-   "fingerprint": "de54e30cb78dbd6e3446424d193bab34d315778def94e7d5f3258f10d51805e7",
-   "retranslated": 3,
-   "texts": 1468
+   "fingerprint": "947ae3310d145e524a3e75bdf8b87069ff5c5f9fca1e8165d54882b71f147274",
+   "retranslated": 0,
+   "texts": 1485
   }
  },
  "voice": "vous (polite form)"

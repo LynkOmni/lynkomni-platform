@@ -1223,6 +1223,14 @@
    "side": "external"
   },
   {
+   "address": "/guard/rounds",
+   "side": "internal"
+  },
+  {
+   "address": "/external/business/orders",
+   "side": "external"
+  },
+  {
    "address": "/",
    "side": "internal"
   },
@@ -2523,6 +2531,14 @@
   {
    "path": "/external/map",
    "kind": "mirrored"
+  },
+  {
+   "path": "/guard/rounds",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/external/business/orders",
+   "kind": "storefront_only"
   }
  ],
  "twins": [

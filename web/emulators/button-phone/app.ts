@@ -17,6 +17,7 @@ import type { ChQAction, ChQCtx, ChQState, ChSCtx, ChSState, ChState } from "../
 import { ASK_INTENTS, nextCode, runningLate, ticketNumber, waitMinutes } from "../../../ts/src/queue.js";
 import { askAnswer } from "../../../ts/src/queueask.js";
 import type { AskIntent } from "../../../ts/src/queue.js";
+import { helpArticles } from "../../../ts/src/assist.js";
 import { bpPage, bpStart, bpStep, textNotification } from "../../../ts/src/basicphone.js";
 import { ageBlocked } from "../../../ts/src/waysin.js";
 import type { BpCtx, BpState, PinCheck } from "../../../ts/src/basicphone.js";
@@ -83,7 +84,7 @@ const mfCtx = (): MfCtx => { const km = (x: number): string => new Intl.NumberFo
 const ACCT_PIN = "4719";                 // the sample account's PIN
 const DURESS_PIN = "8642";               // the sample duress PIN (owner rule 2026-11-24): the same pages, and the cloud raises the alert silently
 const SAMPLE_USER = "ama.shop";          // "*" types it: a basic phone types letters by tapping a key several times
-const acctCtx = (): BpCtx => { const d = new Date(); return { age: 18, today: [d.getFullYear(), d.getMonth() + 1, d.getDate()], age_blocked: ageBlocked(PH.ageRefusedAt), lines: [["n1", t("bp_new_sign_in")], ["n2", t("bp_low_rice")], ["n3", t("bp_day_closed")]].filter(([nid]) => !PH.read.has(nid!)) as [string, string][], recovery: "7F3K-9Q2M-X81B-4TZC", case: "LOCASE-2101-7710-0042" }; };
+const acctCtx = (): BpCtx => { const d = new Date(); return { age: 18, today: [d.getFullYear(), d.getMonth() + 1, d.getDate()], age_blocked: ageBlocked(PH.ageRefusedAt), lines: [["n1", t("bp_new_sign_in")], ["n2", t("bp_low_rice")], ["n3", t("bp_day_closed")]].filter(([nid]) => !PH.read.has(nid!)) as [string, string][], recovery: "7F3K-9Q2M-X81B-4TZC", case: "LOCASE-2101-7710-0042", articles: helpArticles(DATA.i18n[S.lang]?.texts ?? DATA.i18n["en"]?.texts ?? {}).map((x): [string, string, string] => [x.id, x.q, x.short]) }; };
 const acctRules = {
   pinCheck: (p: string): PinCheck => { if (p === ACCT_PIN) { PH.wrong = 0; return "ok"; } if (p === DURESS_PIN) { PH.wrong = 0; return "duress"; } PH.wrong += 1; return PH.wrong >= 10 ? "locked" : ["wrong", 10 - PH.wrong]; },
   usernameCheck: (u: string): string | null => { const r = check(u); return r.ok ? null : r.reason; },
@@ -140,7 +141,8 @@ function sellFromChannel(prod: number, qtyMilli: number): void {
   p.level -= qtyMilli; S.total += sale.total; S.count += 1; cart.clear();
 }
 function channelAct(a: string): void {
-  const n = /^d(\d)$/.exec(a);
+  const n = /^d(\d)$/.exec(a), long = PH.mode !== "idle" && a.startsWith("nav:") ? document.querySelector<HTMLElement>("#screen .bussd") : null;
+  if (long) { long.scrollTop += a === "nav:down" ? 40 : -40; return; }      // the up and down keys read a page longer than the box
   if (PH.mode === "idle") {
     const pickMode = (i: number): void => { PH.mode = (["ussd", "sms", "voice", "acct", "queue", "survey", "map"] as const)[i] ?? "ussd"; PH.st = chStart(); PH.acct = bpStart(); QQ.st = chQStart(QQ.me !== null); SQ.st = chSStart(); MF.st = mfStart(); PH.input = ""; PH.sms = ""; PH.reply = ""; PH.ended = false; };
     if (n && Number(n[1]) >= 1 && Number(n[1]) <= 7) pickMode(Number(n[1]) - 1);

@@ -67,7 +67,7 @@ export class AgreeView {
   private none(word = "wf_none"): string { return `<p class="note">${agrEsc(this.t(word))}</p>`; }
   private label(word: string): string { return `<p class="of-sample">${this.c.icon("ui-info")}<span>${agrEsc(this.t(word))}</span></p>`; }
   private said(r: { ok: boolean; why?: string; missing?: string[] }, okWord: string, vars: Record<string, string | number> = {}): boolean {
-    this.note = r.ok ? { ok: true, text: this.t(okWord, vars) } : { ok: false, text: r.why === "agr_why_missing" ? this.t("agr_why_missing", { list: (r.missing ?? []).join(", ") }) : this.t(r.why ?? "agr_why_form") };
+    this.note = r.ok ? { ok: true, text: this.t(okWord, vars) } : { ok: false, text: r.why === "agr_why_missing" || r.why === "agr_why_field_name" ? this.t(r.why, { list: (r.missing ?? []).join(", ") }) : this.t(r.why ?? "agr_why_form") };
     return r.ok;
   }
   private contractOpts(): [string, string][] { return this.K.contracts.map((c) => [String(c.n), `${c.n} · ${c.title}`] as [string, string]); }
@@ -123,7 +123,7 @@ export class AgreeView {
     const A = this.Ag, tops = this.templateOpts();
     const list = A.templates.map((t) => [agrEsc(t.title), agrEsc(String(t.versions.at(-1)!.v)), `<code dir="ltr">${agrEsc(agFields(t.versions.at(-1)!.body).join(", ") || "–")}</code>`]);
     const add = `<div class="acl-form">${this.select("agTc", "tc", "agr_f_change", [["", this.t("agr_new_template")], ...tops])}${this.field("agTt", "tt", "ct_f_title", "agr_hint_title")}</div>
-      <label class="of-field" for="agTb"><span>${agrEsc(this.t("agr_f_body"))}</span><textarea id="agTb" rows="4" data-draft data-in="wk:ag:f:tb" placeholder="${agrEsc(this.t("of_grid_eg", { x: this.t("agr_hint_body") }))}">${agrEsc(this.f["tb"] ?? "")}</textarea></label>
+      <label class="of-field sv-field" for="agTb"><span>${agrEsc(this.t("agr_f_body"))}</span><textarea id="agTb" rows="4" data-draft data-in="wk:ag:f:tb" placeholder="${agrEsc(this.t("of_grid_eg", { x: this.t("agr_hint_body") }))}">${agrEsc(this.f["tb"] ?? "")}</textarea></label>
       <div class="acl-acts">${this.btn("template", "agr_save_template", "primary")}</div>`;
     let gen = "";
     if (tops.length) {

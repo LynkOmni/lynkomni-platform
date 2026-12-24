@@ -65,6 +65,23 @@ def status(family, rule, facts=None):
     return ("due", REGISTER["home_sections"].get(family))
 
 
+def platform_facts():
+    """The same facts for a service with no price of its own: places by the item's `service`, its emulator by name."""
+    f = _facts()
+    f["places"] = {i.get("service") for i in _load("catalog", "placements.v1.json")["items"]}
+    emus = json.dumps(_load("catalog", "emulators.v1.json"))
+    f["emulator"] = lambda s: json.dumps(REGISTER["platform_services"][s]["emulator"]) in emus
+    return f
+
+
+def platform_status(service, rule, facts=None):
+    """("met", None), ("not_applicable", reason) or ("due", build section) for a service of platform_services."""
+    f = (facts or platform_facts())[rule]
+    if f(service) if callable(f) else service in f: return ("met", None)
+    reason = REGISTER["not_applicable"].get(rule, {}).get(service)
+    return ("not_applicable", reason) if reason and RULES[rule]["na_allowed"] else ("due", REGISTER["platform_services"][service]["home"])
+
+
 def table(families):
     facts = _facts()
     return {f: {r: status(f, r, facts) for r in RULES} for f in families}
@@ -78,4 +95,10 @@ def due(section, families=None):
         for r, (state, where) in row.items():
             if state == "due" and str(where) == str(section):
                 out.append((f, r, RULES[r]["what"]))
+    if families is None:
+        facts = platform_facts()
+        for s in REGISTER["platform_services"]:
+            for r in REGISTER["platform_rules"]:
+                state, where = platform_status(s, r, facts)
+                if state == "due" and str(where) == str(section): out.append((s, r, RULES[r]["what"]))
     return out

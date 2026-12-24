@@ -63,7 +63,7 @@ export class GlView {
   constructor(private c: GlCtx) {}
   private get L(): LiveBooks { return this.c.books(); }
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
-  private kindWord = (k: string): string => this.t(k.startsWith("making_") ? "acl_e_making" : `acl_e_${k}`);
+  private kindWord = (k: string): string => this.t(k.startsWith("making_") ? "acl_e_making" : k.startsWith("care_") ? "of_page_st_care" : `acl_e_${k}`);
 
   // ---- parts -----------------------------------------------------------------------------------------------------------------
   private people(): string {

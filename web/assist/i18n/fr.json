@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "a8f46e162fc12235e3c9941bdfe9c47c9b2336208e1b3865b962884dbbb6af28",
+ "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
  "texts": {
   "at_across_title": "Questions sur tous les services",
   "at_after": "Après",
@@ -113,6 +113,24 @@
   "at_w_payment_failing": "Ce paiement échoue sans cesse.",
   "at_w_price_below_cost": "Ce prix est inférieur à ce qu'il vous a coûté ({cost}).",
   "at_w_stock_low": "Ce produit est sous son seuil de réapprovisionnement.",
-  "at_what": "Quoi"
+  "at_what": "Quoi",
+  "aw_btn": "C’est faux",
+  "aw_r_unsafe": "Cela pourrait nuire à quelqu’un",
+  "aw_desk": "Réponses signalées comme fausses",
+  "aw_n": "Signalements : {n}",
+  "aw_fixed": "La réponse est corrigée",
+  "aw_right": "La réponse est juste",
+  "aw_second": "Une autre personne doit décider.",
+  "aw_first": "Publiez d’abord l’article corrigé.",
+  "aw_hint": "La règle a changé la semaine dernière",
+  "aw_ask": "Qu'est-ce qui n'allait pas ?",
+  "aw_r_fact": "Ce n'est pas vrai",
+  "aw_r_old": "Ce n'est plus à jour",
+  "aw_r_other": "Cela ne répondait pas à ma question",
+  "aw_r_hard": "C'était difficile à suivre",
+  "aw_when": "Une personne l'examine au plus tard le {when}.",
+  "aw_offline": "Vous êtes hors ligne. Ce que vous écrivez est gardé et envoyé quand vous êtes de nouveau en ligne.",
+  "aw_why": "Écrivez pourquoi.",
+  "aw_need": "Écrivez d'abord pourquoi."
  }
 }

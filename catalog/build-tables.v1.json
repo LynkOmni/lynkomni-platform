@@ -742,7 +742,12 @@
       "6"
      ],
      "part": "The \"will it work?\" public page; help and LynkAssist answers for the panel in 38 languages",
-     "done": {}
+     "done": {},
+     "progress": {
+      "5": [
+       "v0.295.0: the Will It Work? public page (/hardware/check), read from the emulator register"
+      ]
+     }
     },
     {
      "sections": [
@@ -866,7 +871,8 @@
       "6"
      ],
      "part": "Help and guides as full search pages; the moderated community; the public scorecard; \"Explain this screen\" and \"Show me how\"; plain-language mode, read-aloud and the safety response; \"report a fake email\"; \"What LynkOmni sent me\"; status from the health signals",
-     "done": {}
+     "done": {},
+     "progress": {}
     },
     {
      "sections": [
@@ -970,7 +976,8 @@
       "6"
      ],
      "part": "Support case, safety report, feedback and waiting-list trackers; LynkAssist's \"where is my...\" answers",
-     "done": {}
+     "done": {},
+     "progress": {}
     },
     {
      "sections": [
@@ -1189,7 +1196,8 @@
       "6"
      ],
      "part": "Support: LynkAssist first, warm hand-over, place in line, \"Message me instead\", reply-time promises, out-of-hours cases, first-message understanding, the fast lane, incident mode, offering help first, reopening, joining duplicates, screen view with consent, diagnostics",
-     "done": {}
+     "done": {},
+     "progress": {}
     },
     {
      "sections": [
@@ -1306,7 +1314,8 @@
       "6"
      ],
      "part": "\"That is wrong\" and its review; the public \"How LynkAssist works\" page; sensitive moments",
-     "done": {}
+     "done": {},
+     "progress": {}
     },
     {
      "sections": [
@@ -1573,7 +1582,12 @@
       "5"
      ],
      "part": "The Advertise with LynkOmni page, the ad policy page, house ads for LynkOmni's own services on Free, the Sponsored label and Why am I seeing this? on the website",
-     "done": {}
+     "done": {},
+     "progress": {
+      "5": [
+       "v0.295.0: the ad policy page (/ads/policy), read from the ads register; the Advertise page, house ads and the Sponsored label on the website are still to do"
+      ]
+     }
     },
     {
      "sections": [
@@ -2836,7 +2850,8 @@
       "7"
      ],
      "part": "LynkMarket for buyers in the customer app, shop and pay pages: every category a shop offers (food and drink, groceries, goods, services, digital products and the rest), search and filters by category, pickup or delivery at checkout, the LynkOmni tracking code on every order and the Track page for buyers Delivery fees (104.7): the seller sets its own delivery fee (fixed, by distance or area, free above an amount, or free); the buyer may pick a signed-up option with its fee, time and rating; the seller chooses what the buyer sees and may pay part of a fee; the full fee before paying; cash on delivery in catalog/cash.v1.json, owed to the seller.",
-     "done": {}
+     "done": {},
+     "progress": {}
     },
     {
      "sections": [
@@ -3164,7 +3179,8 @@
       "7"
      ],
      "part": "shop.lynkomni.com: LynkMarket at /, /explore with categories and local pages in search only from 5 live listings, one item as /(username)/(list)/(readable-name)-(id) with names in any script turned into plain Latin letters (at most 60 characters, the id decides), the seller's language folders only for translated pages, the seller's own domain as the main address, the product feed the seller switches on, AI readers switchable per Storefront, a deleted Storefront answering gone; the account site's own areas. The app shell: the business in the address (app.lynkomni.com/(business-handle)/...) with service words reserved as usernames, a changed handle redirecting forever for its owner, and the external mirror /(handle)/external/... for every mirrored path",
-     "done": {}
+     "done": {},
+     "progress": {}
     },
     {
      "sections": [
@@ -3668,6 +3684,109 @@
       "12"
      ],
      "part": "CHAT IDENTITY: the contact centre and staff desk write the join, transfer, supervisor, shift-end and exit events that draw the lines (cloud only), with the required hand-over note.",
+     "done": {},
+     "progress": {}
+    }
+   ]
+  },
+  {
+   "id": "120.12",
+   "update": "MAP UPDATE",
+   "blueprint_section": 120,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "MAP: LynkMap's product page, pricing place and the coverage page on the website.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "6"
+     ],
+     "part": "MAP: Help for LynkMap and 'Report a map mistake'; the honest line on LynkStatus when a map source or route engine is out (66).",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "MAP: The customer's live page and saved addresses; a business claims its place through LynkCheck (61); the promise with a remedy (55).",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "7B"
+     ],
+     "part": "MAP: The map engine, the drawing in five styles, names that change, arriving, LynkMap's own screens and team side, the online part, when location is off, its 20 Johnny tasks and task 21; then LynkOmni's own street map, navigation in full, tracking improvements 26 to 38 and the tracking products' maps moved onto the one map part.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "8"
+     ],
+     "part": "MAP: Bookings on the map; informal transport with bookings and fares (44).",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "8B"
+     ],
+     "part": "MAP: Jobs near home on the map.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "9"
+     ],
+     "part": "MAP: Fuel, chargers, cameras and gates on the map; inside maps with LynkStock (51).",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "9B"
+     ],
+     "part": "MAP: School buses and properties on the map.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "11"
+     ],
+     "part": "MAP: The map API at the new prices, names by day and changes since a number (84), and the open tracking pass (54).",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "MAP: Checking map corrections and name changes on the staff side; map safety (62); protected places and homes (63).",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "13"
+     ],
+     "part": "MAP: Wall screens and boards.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "14"
+     ],
+     "part": "MAP: Phone sensors and background use, car screens and the watch; safe while driving (59); street photos (40), road news from phone to phone (42), say where you are (48), camera view (50) and fake position detection (53) finished on real phones; the button to the device's location setting.",
      "done": {},
      "progress": {}
     }

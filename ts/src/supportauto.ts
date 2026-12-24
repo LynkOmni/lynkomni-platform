@@ -46,6 +46,8 @@ export class SupportAutomations {
     if (a) this.S.assistSays(id, a.sentences.join(" "), a.id, at); else this.S.person(id, at);
     this.ran("support-first-line", id, at, a ? `article ${a.id}` : "no article answers this, a person was asked"); return { answer: a, person: !a };
   }
+  /** Still stuck on a help article: the request opens with that article already tried, and a person is asked for. */
+  fromHelp(x: SuAsk, article: string): SuRes { const r = this.S.open(x); if (!r.ok) return r; const c = this.S.find(r.id!)!; if (this.H.get(article) && !c.tried.includes(article)) c.tried.push(article); if (c.step === "assistant") this.S.person(c.id, x.at); return r; }
   /** case-triage: the topic from the article that answers it, and the highest support level across the account's plans. */
   triage(id: string, levels: readonly SuLevel[], at: number): boolean {
     const c = this.S.find(id); if (!c || !this.may("case-triage", id)) return false;

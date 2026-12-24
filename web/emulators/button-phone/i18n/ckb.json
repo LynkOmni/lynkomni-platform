@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "93ac77e69fe1f55a89f3870f71cac56af944302a8ea58cf74af233e0d9a315ab",
+ "source_sha256": "6ad37e424bf99faf1faf80019ae139e0a1b526fc90bbb438de52d40830bea7f3",
  "texts": {
   "bp_agree": "{n}. ڕازیم",
   "bp_alert": "ئاگادارییەکی ئاسایش چاوەڕێیە. نامەکان بکەرەوە بۆ خوێندنەوەی.",
@@ -22,6 +22,7 @@
   "bp_enter_pin": "PINەکەت بنووسە:",
   "bp_handed": "کەسێک پەیوەندیت پێوە دەکات یان نامەت بۆ دەنێرێت. ژمارەی دۆسیەکەت {case}ە.",
   "bp_help": "{n}. یارمەتی",
+  "bp_help_articles": "{n}. وتارەکانی یارمەتی",
   "bp_help_link": "{n}. بەستەرێکم بۆ بنێرە",
   "bp_help_person": "{n}. لەگەڵ کەسێک قسە بکە",
   "bp_help_pin_help": "{n}. PINەکەمم لەبیرچووە",
