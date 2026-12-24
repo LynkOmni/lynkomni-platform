@@ -29,3 +29,4 @@
   .dx-table td[data-label]::before { content: attr(data-label); display: block; color: var(--text-secondary); font: 600 13px/1.4 var(--font-body); }
 }
 .dx-form > :only-child { grid-column: 1 / -1; }
+.dx-code code { font: inherit; }

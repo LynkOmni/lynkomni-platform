@@ -34,7 +34,7 @@ export class DocsView {
     if (b.kind === "line") return `<p class="dx-line">${dxEsc(b.text)}</p>`;
     if (b.kind === "step") return `<div class="dx-step"><span class="dx-n">${n}</span><span>${dxEsc(b.text)}</span></div>`;
     if (b.kind === "table") { const heads = b.head!.map((x) => h.t(x)); return `<div class="dx-wrap"><table class="dx-table"><thead><tr>${heads.map((x) => `<th scope="col">${dxEsc(x)}</th>`).join("")}</tr></thead><tbody>${b.rows!.map((r) => `<tr>${r.map((c, k) => `<td data-label="${dxEsc(heads[k])}">${DX_CODE.test(c) ? `<code dir="ltr" data-names="off">${dxEsc(c)}</code>` : dxEsc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
-    return `${picker}<pre class="dx-code" dir="ltr" data-names="off" tabindex="0">${dxEsc(b.code)}</pre><div class="dx-acts">${this.btn(h, `copy:${i}`, this.copied === String(i) ? "dc_c_copied" : "dc_c_copy")}</div>`;
+    return `${picker}<pre class="dx-code" dir="ltr" data-names="off" tabindex="0"><code>${dxEsc(b.code)}</code></pre><div class="dx-acts">${this.btn(h, `copy:${i}`, this.copied === String(i) ? "dc_c_copied" : "dc_c_copy")}</div>`;
   }
   page(h: DocsHost, id: string): string {
     const p = docPage(id, h.t, this.code); let n = 0, picked = false;

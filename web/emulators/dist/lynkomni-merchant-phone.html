@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-KmmX8BEKheXVfMAlINW6ePhbno3RHi53iUyXSjQFi80=' 'sha256-adhlh7uNwtz7yjrEhhUZn8V7ot1X+bBLI3B/LcOP29g='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-KmmX8BEKheXVfMAlINW6ePhbno3RHi53iUyXSjQFi80=' 'sha256-2+ExzEY7BHnM/vt1yK8Tl2Q8DndvvivhylBJBIIpb7U='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -610,6 +610,7 @@ html { font-size: 100%; }
   .dx-table td[data-label]::before { content: attr(data-label); display: block; color: var(--text-secondary); font: 600 13px/1.4 var(--font-body); }
 }
 .dx-form > :only-child { grid-column: 1 / -1; }
+.dx-code code { font: inherit; }
 
 /* LynkFeedback (FEEDBACK UPDATE, owner 2026-12-17): the shared part ts/src/ideasview.ts. Suggest an improvement and Rate this
    service sit in a sheet the host page already has; the ideas board lives on lynkomni.com/feedback. Tokens only; logical CSS. */
@@ -65415,7 +65416,7 @@ class DocsView {
             const heads = b.head.map((x) => h.t(x));
             return `<div class="dx-wrap"><table class="dx-table"><thead><tr>${heads.map((x) => `<th scope="col">${dxEsc(x)}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c, k) => `<td data-label="${dxEsc(heads[k])}">${DX_CODE.test(c) ? `<code dir="ltr" data-names="off">${dxEsc(c)}</code>` : dxEsc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
         }
-        return `${picker}<pre class="dx-code" dir="ltr" data-names="off" tabindex="0">${dxEsc(b.code)}</pre><div class="dx-acts">${this.btn(h, `copy:${i}`, this.copied === String(i) ? "dc_c_copied" : "dc_c_copy")}</div>`;
+        return `${picker}<pre class="dx-code" dir="ltr" data-names="off" tabindex="0"><code>${dxEsc(b.code)}</code></pre><div class="dx-acts">${this.btn(h, `copy:${i}`, this.copied === String(i) ? "dc_c_copied" : "dc_c_copy")}</div>`;
     }
     page(h, id) {
         const p = docPage(id, h.t, this.code);
