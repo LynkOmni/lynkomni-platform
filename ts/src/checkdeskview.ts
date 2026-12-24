@@ -19,6 +19,9 @@ const CR_SIGN: Readonly<Record<string, string>> = { same_device: "crv_s_device",
 const CR_TICK: Readonly<Record<string, string>> = { both: "crv_k_both", source: "crv_k_source", shared: "crv_k_shared", registry: "crv_k_registry" };
 const CR_OUT: Readonly<Record<CdOutcome, string>> = { fine: "crv_o_fine", not_fine: "crv_o_not_fine" };
 const CR_WHY: Readonly<Record<string, string>> = { match: "crv_r_match", shared: "crv_r_shared", mistake: "crv_r_mistake", no_match: "crv_r_no_match", copied: "crv_r_copied", not_real: "crv_r_not_real" };
+/** The words of a kind of case and of a reason, for the other parts that name them. */
+export const crTopicWord = (x: string): string => CR_TOPIC[x as CdTopic] ?? "crv_t_result";
+export const crReasonWord = (x: string): string => CR_WHY[x] ?? "crv_r_match";
 const crNum = (L: CrLook, n: number): string => new Intl.NumberFormat(L.lang).format(n);
 const crBtn = (L: CrLook, act: string, word: string, cls = "btn ghost"): string => `<button type="button" class="${cls}" data-act="${L.esc(act)}">${L.esc(L.t(word))}</button>`;
 /** The signs that carry a number; the others say no more than the heading. */

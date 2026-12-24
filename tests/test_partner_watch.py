@@ -133,7 +133,7 @@ class InTheCloud(unittest.TestCase):
         self.w.hourly(DAY); self.w.hourly(DAY)
         self.assertEqual(self.w.beside(self.a), [(self.b, 100), (self.a, 76)]); self.assertEqual(len(self.events("partner.scored")), 2)
         self.w.new_month(); s = self.w.hourly(DAY)[self.a]; self.assertEqual((s["score"], s["before"]), (None, 76))
-        self.assertRaises(ValueError, self.w.figures, self.a, requests=1.5); self.assertRaises(ValueError, self.w.decide, "ana", "partner_manager", self.a, "keep", " ")
+        self.w.decide("ana", "partner_manager", self.a, "improve", "Slow in the evenings"); self.assertEqual(self.events("partner.decided"), [{"connection": self.a, "what": "improve", "why": "Slow in the evenings", "by": "ana"}]); self.assertRaises(ValueError, self.w.figures, self.a, requests=1.5); self.assertRaises(ValueError, self.w.decide, "ana", "partner_manager", self.a, "keep", " ")
 
     def test_the_log_never_holds_a_key_or_a_request(self):
         self.route(); self.w.send("customer-request-77", SLOT, CC, DAY)

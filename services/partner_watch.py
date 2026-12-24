@@ -18,8 +18,8 @@ class PartnerWatch:
         self.hub.watch, self.routes = self, PW.Routes({})
         self.papers, self.told, self.scores, self.counted, self.sent = {}, {}, {}, {}, {}
 
-    def _log(self, what, **more):
-        self.c.store.append(COMPANY, "server", what, more)
+    def _log(self, type_, **more):
+        self.c.store.append(COMPANY, "server", type_, more)
 
     @staticmethod
     def _may(role, what):
