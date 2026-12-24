@@ -3117,15 +3117,602 @@
    ],
    "keep_days": 365,
    "contract_since": 24
-  }
- ],
- "planned": [
+  },
   {
    "id": "shipment",
    "record": "SHP",
-   "ui_section": 7,
-   "note": "LynkTrace shipments (NEW UPDATE 1): online shop orders, supplier purchase orders and parcels sent by own riders, partner carriers or agencies, with legs, scans, hand-overs, exceptions, attempts and receiver choices on the contract version 4 events. The receiver's tracking and custody pages come in section 7; the full engine in section 7B."
+   "key": "shipment_id",
+   "family": "lynktrace",
+   "ui_section": "7B",
+   "contract_since": 25,
+   "parent": {
+    "kind": "order",
+    "event": "ShipmentCreated",
+    "field": "order_id"
+   },
+   "viewers": {
+    "merchant": "app.lynkomni.com/tracking/shipments/{LOSHP}",
+    "customer": "shop.lynkomni.com/track/{LOSHP}"
+   },
+   "note": "A shipment in LynkTrace, from ready to in the receiver's hands. A step is reached only by a scan, a hand-over or a reported problem; the receiver sees the steps, never who carries it or where it is.",
+   "steps": [
+    {
+     "id": "prepared",
+     "state": "sent",
+     "customer": true,
+     "on": [
+      {
+       "event": "ShipmentCreated"
+      }
+     ]
+    },
+    {
+     "id": "picked_up",
+     "state": "accepted",
+     "customer": true,
+     "on": [
+      {
+       "event": "ShipmentScanned",
+       "when": {
+        "step": [
+         "picked_up"
+        ]
+       }
+      }
+     ],
+     "optional": true
+    },
+    {
+     "id": "at_hub",
+     "state": "accepted",
+     "customer": true,
+     "on": [
+      {
+       "event": "ShipmentScanned",
+       "when": {
+        "step": [
+         "at_hub"
+        ]
+       }
+      }
+     ],
+     "optional": true,
+     "again": true
+    },
+    {
+     "id": "on_the_way",
+     "state": "accepted",
+     "customer": true,
+     "on": [
+      {
+       "event": "ShipmentScanned",
+       "when": {
+        "step": [
+         "on_the_way"
+        ]
+       }
+      }
+     ],
+     "again": true
+    },
+    {
+     "id": "out_for_delivery",
+     "state": "accepted",
+     "customer": true,
+     "on": [
+      {
+       "event": "ShipmentScanned",
+       "when": {
+        "step": [
+         "out_for_delivery"
+        ]
+       }
+      }
+     ],
+     "optional": true,
+     "again": true
+    },
+    {
+     "id": "at_pickup_point",
+     "state": "accepted",
+     "customer": true,
+     "on": [
+      {
+       "event": "ShipmentScanned",
+       "when": {
+        "step": [
+         "at_pickup_point"
+        ]
+       }
+      }
+     ],
+     "optional": true,
+     "again": true
+    },
+    {
+     "id": "problem",
+     "state": "accepted",
+     "customer": true,
+     "on": [
+      {
+       "event": "ShipmentExceptionRaised"
+      }
+     ],
+     "optional": true,
+     "again": true
+    },
+    {
+     "id": "delivered",
+     "state": "confirmed",
+     "customer": true,
+     "on": [
+      {
+       "event": "ShipmentHandedOver",
+       "when": {
+        "to_role": [
+         "receiver"
+        ]
+       }
+      }
+     ],
+     "terminal": true
+    }
+   ],
+   "promise": {
+    "prepared": 1440,
+    "picked_up": 1440,
+    "at_hub": 1440,
+    "on_the_way": 4320,
+    "out_for_delivery": 720,
+    "at_pickup_point": 10080,
+    "problem": 1440
+   },
+   "waits_on_customer": [
+    "at_pickup_point"
+   ],
+   "told_by": {
+    "at_pickup_point": "pickup-point-ready",
+    "problem": "shipment-exception-alert"
+   },
+   "keep_days": 400
   },
+  {
+   "id": "asset_trip",
+   "record": "TRP",
+   "key": "trip_id",
+   "family": "lynkguard",
+   "ui_section": "7B",
+   "contract_since": 25,
+   "viewers": {
+    "merchant": "app.lynkomni.com/guard/assets"
+   },
+   "note": "A trip of a protected vehicle or thing in LynkGuard: started and ended. Never shown to a customer.",
+   "steps": [
+    {
+     "id": "started",
+     "state": "accepted",
+     "customer": false,
+     "on": [
+      {
+       "event": "AssetTripStarted"
+      }
+     ]
+    },
+    {
+     "id": "completed",
+     "state": "confirmed",
+     "customer": false,
+     "on": [
+      {
+       "event": "AssetTripEnded"
+      }
+     ],
+     "terminal": true
+    }
+   ],
+   "keep_days": 90
+  },
+  {
+   "id": "rental",
+   "record": null,
+   "key": "rental_id",
+   "family": "lynkguard",
+   "ui_section": "7B",
+   "contract_since": 25,
+   "viewers": {
+    "merchant": "app.lynkomni.com/guard/rentals"
+   },
+   "note": "A rental in LynkGuard: handed over once the renter was told it is tracked, and returned.",
+   "steps": [
+    {
+     "id": "handed_over",
+     "state": "accepted",
+     "customer": false,
+     "on": [
+      {
+       "event": "RentalStarted"
+      }
+     ]
+    },
+    {
+     "id": "item_back",
+     "state": "confirmed",
+     "customer": false,
+     "on": [
+      {
+       "event": "RentalEnded"
+      }
+     ],
+     "terminal": true
+    }
+   ],
+   "keep_days": 400
+  },
+  {
+   "id": "theft_recovery",
+   "record": null,
+   "key": "recovery_id",
+   "family": "lynkguard",
+   "ui_section": "7B",
+   "contract_since": 25,
+   "viewers": {
+    "merchant": "app.lynkomni.com/guard/assets"
+   },
+   "note": "Theft mode of one vehicle or thing in LynkGuard: switched on by the owner or a manager, and off again. LynkOmni never contacts the police by itself, and no step says where anything is.",
+   "steps": [
+    {
+     "id": "started",
+     "state": "accepted",
+     "customer": false,
+     "on": [
+      {
+       "state": "on"
+      }
+     ]
+    },
+    {
+     "id": "closed",
+     "state": "confirmed",
+     "customer": false,
+     "on": [
+      {
+       "state": "off"
+      }
+     ],
+     "terminal": true
+    }
+   ],
+   "keep_days": 400
+  },
+  {
+   "id": "sentry_incident",
+   "record": "SNT",
+   "key": "incident_id",
+   "family": "lynksentry",
+   "ui_section": "7B",
+   "contract_since": 25,
+   "viewers": {
+    "merchant": "app.lynkomni.com/protection/incidents/{LOSNT}"
+   },
+   "note": "A LynkSentry incident (theft, tamper, crash, SOS or broken custody): raised, and closed by a person with an outcome. It never closes by itself and never says who or where.",
+   "steps": [
+    {
+     "id": "raised",
+     "state": "sent",
+     "customer": false,
+     "on": [
+      {
+       "event": "SentryIncidentOpened"
+      }
+     ]
+    },
+    {
+     "id": "closed",
+     "state": "confirmed",
+     "customer": false,
+     "on": [
+      {
+       "event": "SentryIncidentClosed"
+      }
+     ],
+     "terminal": true
+    }
+   ],
+   "promise": {
+    "raised": 15
+   },
+   "keep_days": 400
+  },
+  {
+   "id": "trip",
+   "record": "TRP",
+   "key": "trip_id",
+   "family": "lynkmotion_land",
+   "ui_section": "7B",
+   "contract_since": 25,
+   "viewers": {
+    "merchant": "app.lynkomni.com/motion/trips/{LOTRP}"
+   },
+   "note": "A trip in LynkMotion, worked out from positions that never enter the event log: started and ended.",
+   "steps": [
+    {
+     "id": "started",
+     "state": "accepted",
+     "customer": false,
+     "on": [
+      {
+       "event": "TripStarted"
+      }
+     ]
+    },
+    {
+     "id": "completed",
+     "state": "confirmed",
+     "customer": false,
+     "on": [
+      {
+       "event": "TripEnded"
+      }
+     ],
+     "terminal": true
+    }
+   ],
+   "keep_days": 90
+  },
+  {
+   "id": "voyage",
+   "record": null,
+   "key": "voyage_id",
+   "family": "lynkmotion_sea",
+   "ui_section": "7B",
+   "contract_since": 25,
+   "viewers": {
+    "merchant": "app.lynkomni.com/motion/sea/shore"
+   },
+   "note": "A voyage in LynkMotion Sea: planned, under way, late when its plan's time has passed, arrived. Advisory only: it is never a passage clearance and never calls a rescue service.",
+   "steps": [
+    {
+     "id": "planned",
+     "state": "sent",
+     "customer": false,
+     "on": [
+      {
+       "state": "planned"
+      }
+     ]
+    },
+    {
+     "id": "under_way",
+     "state": "accepted",
+     "customer": false,
+     "on": [
+      {
+       "state": "under_way"
+      }
+     ],
+     "again": true
+    },
+    {
+     "id": "overdue",
+     "state": "accepted",
+     "customer": false,
+     "on": [
+      {
+       "state": "overdue"
+      }
+     ],
+     "optional": true,
+     "again": true
+    },
+    {
+     "id": "arrived",
+     "state": "confirmed",
+     "customer": false,
+     "on": [
+      {
+       "state": "arrived"
+      }
+     ],
+     "terminal": true
+    },
+    {
+     "id": "cancelled",
+     "state": "failed",
+     "customer": false,
+     "on": [
+      {
+       "state": "cancelled"
+      }
+     ],
+     "terminal": true
+    }
+   ],
+   "keep_days": 400
+  },
+  {
+   "id": "flight",
+   "record": null,
+   "key": "flight_id",
+   "family": "lynkmotion_air",
+   "ui_section": "7B",
+   "contract_since": 25,
+   "viewers": {
+    "merchant": "app.lynkomni.com/motion/air/operations"
+   },
+   "note": "A flight in LynkMotion Air: its plan written, in the air, late when its deadline has passed, landed. Advisory only: it is never filed with an authority and never says a flight may go.",
+   "steps": [
+    {
+     "id": "planned",
+     "state": "sent",
+     "customer": false,
+     "on": [
+      {
+       "event": "FlightPlanFiled"
+      }
+     ]
+    },
+    {
+     "id": "in_the_air",
+     "state": "accepted",
+     "customer": false,
+     "on": [
+      {
+       "state": "in_the_air"
+      }
+     ],
+     "again": true
+    },
+    {
+     "id": "overdue",
+     "state": "accepted",
+     "customer": false,
+     "on": [
+      {
+       "event": "FlightOverdue"
+      }
+     ],
+     "optional": true,
+     "again": true
+    },
+    {
+     "id": "landed",
+     "state": "confirmed",
+     "customer": false,
+     "on": [
+      {
+       "state": "landed"
+      }
+     ],
+     "terminal": true
+    },
+    {
+     "id": "cancelled",
+     "state": "failed",
+     "customer": false,
+     "on": [
+      {
+       "state": "cancelled"
+      }
+     ],
+     "terminal": true
+    }
+   ],
+   "keep_days": 400
+  },
+  {
+   "id": "unit_service",
+   "record": null,
+   "key": "service_id",
+   "family": "lynkmotion_land",
+   "ui_section": "7B",
+   "contract_since": 25,
+   "viewers": {
+    "merchant": "app.lynkomni.com/motion/checks"
+   },
+   "note": "One service of a vehicle, boat or aircraft: due, being done, done.",
+   "steps": [
+    {
+     "id": "due",
+     "state": "sent",
+     "customer": false,
+     "on": [
+      {
+       "state": "due"
+      }
+     ]
+    },
+    {
+     "id": "in_progress",
+     "state": "accepted",
+     "customer": false,
+     "on": [
+      {
+       "state": "in_progress"
+      }
+     ],
+     "optional": true
+    },
+    {
+     "id": "completed",
+     "state": "confirmed",
+     "customer": false,
+     "on": [
+      {
+       "state": "done"
+      }
+     ],
+     "terminal": true
+    }
+   ],
+   "promise": {
+    "due": 20160
+   },
+   "keep_days": 400
+  },
+  {
+   "id": "unit_document",
+   "record": null,
+   "key": "document_id",
+   "family": "lynkmotion_land",
+   "ui_section": "7B",
+   "contract_since": 25,
+   "viewers": {
+    "merchant": "app.lynkomni.com/motion/checks"
+   },
+   "note": "A vehicle's, boat's, aircraft's or driver's paper that runs out: due for renewal, asked for, renewed, or run out.",
+   "steps": [
+    {
+     "id": "due",
+     "state": "sent",
+     "customer": false,
+     "on": [
+      {
+       "state": "due"
+      }
+     ]
+    },
+    {
+     "id": "requested",
+     "state": "accepted",
+     "customer": false,
+     "on": [
+      {
+       "state": "asked"
+      }
+     ],
+     "optional": true
+    },
+    {
+     "id": "renewed",
+     "state": "confirmed",
+     "customer": false,
+     "on": [
+      {
+       "state": "renewed"
+      }
+     ],
+     "terminal": true
+    },
+    {
+     "id": "expired",
+     "state": "failed",
+     "customer": false,
+     "on": [
+      {
+       "state": "expired"
+      }
+     ],
+     "terminal": true
+    }
+   ],
+   "promise": {
+    "due": 20160,
+    "requested": 20160
+   },
+   "keep_days": 400
+  }
+ ],
+ "planned": [
   {
    "id": "booking",
    "record": "BK",
@@ -3143,24 +3730,6 @@
    "record": "TRP",
    "ui_section": "7B",
    "note": "One leg of a journey (road, rail, sea or air) inside a shipment or a traveller's journey pass (LOTRP-)."
-  },
-  {
-   "id": "asset_trip",
-   "record": "TRP",
-   "ui_section": "7B",
-   "note": "A trip of a protected vehicle or asset (LynkGuard): started, in progress, ended, from AssetTripStarted and AssetTripEnded."
-  },
-  {
-   "id": "rental",
-   "record": "AST",
-   "ui_section": "7B",
-   "note": "A rental from hand-over to return (LynkGuard rental mode): renter told, handed over, returned, checked."
-  },
-  {
-   "id": "sentry_incident",
-   "record": "SNT",
-   "ui_section": "7B",
-   "note": "A LynkSentry incident (LOSNT-): opened, with the owner and trusted contacts, closed; routed to the safety desk."
   },
   {
    "id": "verification",
@@ -3409,6 +3978,31 @@
     "event": "MarketProblemMoved",
     "kind": "market_problem",
     "record": "problem_id"
+   },
+   {
+    "event": "voyage.state",
+    "kind": "voyage",
+    "record": "voyage_id"
+   },
+   {
+    "event": "flight.state",
+    "kind": "flight",
+    "record": "flight_id"
+   },
+   {
+    "event": "unit_service.state",
+    "kind": "unit_service",
+    "record": "service_id"
+   },
+   {
+    "event": "unit_document.state",
+    "kind": "unit_document",
+    "record": "document_id"
+   },
+   {
+    "event": "theft_recovery.state",
+    "kind": "theft_recovery",
+    "record": "recovery_id"
    }
   ]
  },

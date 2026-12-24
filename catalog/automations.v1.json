@@ -5365,6 +5365,40 @@
    "standing_instruction": true,
    "consent": "transactional",
    "implemented_by": "services/market_automations.py regular on services/market.py"
+  },
+  {
+   "id": "flight-late-told",
+   "area": "Movement",
+   "build_section": "7B",
+   "family": "lynkmotion_air",
+   "min_tier": "free",
+   "trigger": "event:FlightOverdue",
+   "action": "Tell the operations desk, then the contacts in the plan, that a flight has not landed by its deadline, and that a person must call the rescue service",
+   "level": "inform",
+   "assist": "watch",
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/move_watch.py told_flight"
+  },
+  {
+   "id": "voyage-late-told",
+   "area": "Movement",
+   "build_section": "7B",
+   "family": "lynkmotion_sea",
+   "min_tier": "free",
+   "trigger": "event:VoyageLate",
+   "action": "Tell the shore office, then the contacts in the plan, that a vessel has not arrived by its deadline, and that a person must call the rescue service",
+   "level": "inform",
+   "assist": "watch",
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/move_watch.py told_voyage"
   }
  ],
  "careful": [

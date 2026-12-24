@@ -333,7 +333,9 @@
     "places.read",
     "routes.read",
     "maps.read",
-    "zones.events"
+    "zones.events",
+    "tracking.read",
+    "tracking.events"
    ],
    "own_account": true,
    "endpoints": [
@@ -402,7 +404,12 @@
    "waits": {
     "routes.read": "the roads of LynkMap",
     "maps.read": "the maps of LynkMap"
-   }
+   },
+   "tracks": [
+    "trip",
+    "unit_service",
+    "unit_document"
+   ]
   },
   {
    "id": "motion-sea",
@@ -416,7 +423,9 @@
     "voyages.read",
     "places.read",
     "maps.read",
-    "zones.events"
+    "zones.events",
+    "tracking.read",
+    "tracking.events"
    ],
    "own_account": true,
    "endpoints": [
@@ -487,7 +496,10 @@
    },
    "waits": {
     "maps.read": "the maps of LynkMap"
-   }
+   },
+   "tracks": [
+    "voyage"
+   ]
   },
   {
    "id": "motion-air",
@@ -501,7 +513,9 @@
     "flights.read",
     "places.read",
     "maps.read",
-    "zones.events"
+    "zones.events",
+    "tracking.read",
+    "tracking.events"
    ],
    "own_account": true,
    "endpoints": [
@@ -576,7 +590,10 @@
    },
    "waits": {
     "maps.read": "the maps of LynkMap"
-   }
+   },
+   "tracks": [
+    "flight"
+   ]
   },
   {
    "id": "map",
@@ -604,7 +621,9 @@
    "scopes": [
     "shipments.read",
     "shipments.write",
-    "proof.read"
+    "proof.read",
+    "tracking.read",
+    "tracking.events"
    ],
    "own_account": true,
    "endpoints": [
@@ -673,7 +692,10 @@
     "ShipmentHandedOver": "proof.read",
     "ShipmentExceptionRaised": "shipments.read"
    },
-   "waits": {}
+   "waits": {},
+   "tracks": [
+    "shipment"
+   ]
   },
   {
    "id": "guard",
@@ -685,7 +707,9 @@
    "scopes": [
     "assets.read",
     "rules.read",
-    "zones.events"
+    "zones.events",
+    "tracking.read",
+    "tracking.events"
    ],
    "own_account": true,
    "endpoints": [
@@ -732,7 +756,12 @@
     "ZoneEntered": "zones.events",
     "ZoneLeft": "zones.events"
    },
-   "waits": {}
+   "waits": {},
+   "tracks": [
+    "asset_trip",
+    "rental",
+    "theft_recovery"
+   ]
   },
   {
    "id": "sentry",
@@ -744,7 +773,9 @@
    "scopes": [
     "alerts.read",
     "alerts.events",
-    "incidents.read"
+    "incidents.read",
+    "tracking.read",
+    "tracking.events"
    ],
    "own_account": true,
    "endpoints": [
@@ -796,7 +827,10 @@
     "SentryIncidentOpened": "incidents.read",
     "SentryIncidentClosed": "incidents.read"
    },
-   "waits": {}
+   "waits": {},
+   "tracks": [
+    "sentry_incident"
+   ]
   },
   {
    "id": "cctv",

@@ -3577,6 +3577,29 @@
    "actions": [],
    "build_section": 7,
    "note": "LynkMarket: a regular order was not placed, and why (104)"
+  },
+  {
+   "id": "craft_late",
+   "area": "safety",
+   "trigger": "FlightOverdue",
+   "audience": "trusted_contact",
+   "basis": "safety",
+   "priority": "critical",
+   "channels": [
+    "bell",
+    "push",
+    "email",
+    "text"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [
+    "acknowledge"
+   ],
+   "build_section": "7B",
+   "note": "an aircraft or a vessel has not arrived by the deadline of its plan; never says where it is, and never that LynkOmni has called anybody"
   }
  ],
  "system": {

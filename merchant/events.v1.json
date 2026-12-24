@@ -1087,6 +1087,15 @@
     "payment_id"
    ],
    "note": "The buyer stopped it: the payment partner ends the instruction."
+  },
+  "VoyageLate": {
+   "written_by": "cloud",
+   "payload": [
+    "voyage_id",
+    "step",
+    "late_s"
+   ],
+   "note": "The deadline of a voyage's plan passed with no arrival (services/move_watch.py): each step once, to the shore office, then the contacts in the plan, then the line that a person must call the rescue service. Never a position or a name."
   }
  }
 }

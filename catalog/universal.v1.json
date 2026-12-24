@@ -415,7 +415,8 @@
    "lynkgrow": "Takes no money; it takes no money in person",
    "lynkqueue": "Takes no money; payment at the counter goes through LynkPOS",
    "lynkessential": "Bills paid remotely through the provider; cash at an agent point goes through LynkPOS",
-   "lynkjobs": "Job fees and passes are paid remotely; no money is taken in person"
+   "lynkjobs": "Job fees and passes are paid remotely; no money is taken in person",
+   "lynksentry": "Takes no money; it takes no money in person"
   },
   "emulator": {
    "lynkassist": "Runs inside every emulator's screens; it has no device of its own"

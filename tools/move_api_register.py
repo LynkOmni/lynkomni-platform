@@ -42,7 +42,7 @@ def problems(reg):
     newest = max(glob.glob(os.path.join(ROOT, "contract", "event-payloads.v*.json")), key=lambda p: int(re.search(r"v(\d+)\.json$", p)[1]))
     events, out, seen = load(newest)["events"], [], set()
     for a in (x for x in reg["apis"] if x["id"] in MINE):
-        used = set(a["events"].values()) | set(a["waits"])
+        used = set(a["events"].values()) | set(a["waits"]) | ({"tracking.read", "tracking.events"} if a.get("tracks") else set())   # the trackers' own two scopes (tracking_rule)
         for e in a["endpoints"]:
             key = f"{e['method']} {e['path']}"
             used.add(e["scope"])
