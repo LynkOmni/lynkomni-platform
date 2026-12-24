@@ -103,6 +103,19 @@ class HealthScreens(unittest.TestCase):
         look = lambda c: pg.locator(f'#screen [data-act="colour:{c}"]').evaluate("e => getComputedStyle(e).backgroundColor")
         self.assertEqual(len({look(c) for c in ("red", "orange", "yellow", "green")}), 4)
 
+    def test_typing_stays_in_every_box(self):
+        """tests/test_typing_stays.py does not sign in, so a staff tablet types into its own boxes here."""
+        pg, tried = self.page("health-clinic"), 0
+        self.sign(pg, "ama")
+        for go in (None, "Alma"):
+            if go:
+                pg.locator("#screen .jb", has_text=go).click()
+            for box in pg.eval_on_selector_all("#screen input[id^='f_']", "l => l.map((x) => x.id)"):
+                pg.locator(f"#{box}").click(); pg.keyboard.type("12", delay=20); pg.wait_for_timeout(60)
+                self.assertEqual(pg.locator(f"#{box}").input_value(), "12", box); tried += 1
+        self.assertGreaterEqual(tried, 7)
+        self.assertEqual(self.errors, [])
+
     def test_the_duress_pin_shows_nobody(self):
         pg = self.page("health-clinic")
         self.sign(pg, "ama", "8642")
