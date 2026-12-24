@@ -79,10 +79,10 @@ export class LiveBooking {
   private may(who: string, what: keyof typeof R.roles): boolean { const r = this.people.find((p) => p.id === who)?.role; return !!r && (R.roles[what] as readonly string[]).includes(r); }
   private id(p: string): string { return `${p}${++this.n}`; }
   place(id: string): BkPlace | undefined { return this.places.find((x) => x.id === id); }
-  unit(id: string): BkUnit | undefined { return this.units.find((x) => x.id === id); }
+  unit(id: string): BkUnit | undefined { return this.unitAt.get(id); }
   service(id: string): BkService | undefined { return this.services.find((x) => x.id === id); }
   session(id: string): BkSession | undefined { return this.sessions.find((x) => x.id === id); }
-  get(id: string): Bk | undefined { return this.bookings.find((x) => x.id === id); }
+  get(id: string): Bk | undefined { return this.bookAt.get(id); }
   zone(s: BkService): string { return this.place(s.place)!.zone; }
 
   // ---- setting up
@@ -99,7 +99,7 @@ export class LiveBooking {
     if (!x.name.trim()) return bkRefuse("name");
     if (!bkWhole(fits) || fits < 1) return bkRefuse("fits");
     if (hours && (hours.length !== 7 || hours.some((d) => d.some(([a, b], i) => !bkWhole(a) || !bkWhole(b) || a >= b || b > 2880 || (i > 0 && a < d[i - 1]![1]))))) return bkRefuse("hours");
-    const id = this.id("un"); this.units.push({ id, place: x.place, name: x.name.trim(), kind: x.kind, fits, hours, stopped: false }); return { ok: true, id };
+    const id = this.id("un"), u: BkUnit = { id, place: x.place, name: x.name.trim(), kind: x.kind, fits, hours, stopped: false }; this.units.push(u); this.unitAt.set(id, u); return { ok: true, id };
   }
   addService(x: Partial<Omit<BkService, "id">> & Pick<BkService, "place" | "name" | "way" | "kind" | "price" | "currency"> & { by: string }): BkRes {
     if (!this.may(x.by, "set_up")) return bkRefuse("not_allowed");
@@ -139,13 +139,16 @@ export class LiveBooking {
   }
 
   // ---- what is free
+  /** Which bookings ever took a unit, so a house with hundreds of rooms stays fast. A booking that moved on is skipped by its own units. */
+  private byUnit = new Map<string, Bk[]>(); private unitAt = new Map<string, BkUnit>(); private bookAt = new Map<string, Bk>();
+  private index(b: Bk): void { this.bookAt.set(b.id, b); for (const u of b.units) { const l = this.byUnit.get(u); if (!l) this.byUnit.set(u, [b]); else if (!l.includes(b)) l.push(b); } }
   private live(b: Bk): boolean { return b.state === "confirmed" || b.state === "checked_in" || b.state === "asked" || (b.state === "held" && b.until! > this.now()); }
   private kept(b: Bk): [number, number] { const s = this.service(b.service)!; return [b.from - s.before * 60, b.to + s.after * 60]; }
   /** Whether the unit is open for the whole stretch and nothing else has it. */
   unitFree(u: BkUnit, from: number, to: number, but = ""): boolean {
     if (u.stopped) return false;
     if (this.busy.some((b) => b.unit === u.id && b.from < to && b.to > from)) return false;
-    return !this.bookings.some((b) => { if (b.id === but || b.clash || !b.units.includes(u.id) || !this.live(b)) return false; const [a, z] = this.kept(b); return a < to && z > from; });
+    return !(this.byUnit.get(u.id) ?? []).some((b) => { if (b.id === but || b.clash || !b.units.includes(u.id) || !this.live(b)) return false; const [a, z] = this.kept(b); return a < to && z > from; });
   }
   private openFor(u: BkUnit, from: number, to: number): boolean {
     if (!u.hours) return true;
@@ -261,7 +264,7 @@ export class LiveBooking {
     const f = this.fit(s, a, x.customer);
     if (typeof f === "string") return bkRefuse(f);
     const id = this.id("bk"), t = this.now();
-    this.bookings.push({ id, service, units: f.units, session: a.session ?? null, seats: f.seats, from: f.from, to: f.to, guests: a.guests, customer: x.customer, source: x.source, quote: q, state: "held", until: t + secs, made: t, digest: null, paid: [], back: [], owed_back: 0, cash: false, asked: null, coming: false, fee: 0, first: x.first ?? false, log: [{ t, what: "held", by: x.customer }], dispute: null, clash: null, ask: { ...a }, pass: null });
+    this.bookings.push({ id, service, units: f.units, session: a.session ?? null, seats: f.seats, from: f.from, to: f.to, guests: a.guests, customer: x.customer, source: x.source, quote: q, state: "held", until: t + secs, made: t, digest: null, paid: [], back: [], owed_back: 0, cash: false, asked: null, coming: false, fee: 0, first: x.first ?? false, log: [{ t, what: "held", by: x.customer }], dispute: null, clash: null, ask: { ...a }, pass: null }); this.index(this.bookings.at(-1)!);
     return { ok: true, id, quote: q };
   }
   private set(b: Bk, state: BkState, by: string): boolean { if (state === "released") this.owe(b, this.paidIn(b) - this.givenBack(b));
@@ -301,7 +304,7 @@ export class LiveBooking {
       if (!this.isHeld(b)) {
         const f = b.back.length ? "place_gone" : this.fit(s, b.ask, b.customer, b.id);      // once money went back, the booking is over
         if (typeof f === "string") { if (b.state === "held") this.set(b, "released", "clock"); this.owe(b, this.paidIn(b) - this.givenBack(b)); return { ok: false, why: "place_gone", owed_back: b.owed_back }; }
-        b.units = f.units; b.state = "held"; b.until = this.now() + R.hold.pay_s; b.owed_back = 0;
+        b.units = f.units; this.index(b); b.state = "held"; b.until = this.now() + R.hold.pay_s; b.owed_back = 0;
       }
       if (this.paidIn(b) < (b.quote.deposit && s.cash ? b.quote.deposit : b.quote.total)) return { ok: true, id };
       if (s.approve) { this.set(b, "asked", b.customer); return { ok: true, id }; }
@@ -358,7 +361,7 @@ export class LiveBooking {
     if (typeof q === "string") return bkRefuse(q);
     const f = this.fit(s, ask, b.customer, b.id);
     if (typeof f === "string") return bkRefuse(f);
-    const was = b.quote.total; Object.assign(b, { ask, from: f.from, to: f.to, units: f.units, seats: f.seats, session: ask.session ?? null, guests: ask.guests, quote: q, asked: null, coming: false });
+    const was = b.quote.total; Object.assign(b, { ask, from: f.from, to: f.to, units: f.units, seats: f.seats, session: ask.session ?? null, guests: ask.guests, quote: q, asked: null, coming: false }); this.index(b);
     b.log.push({ t: this.now(), what: "changed", by: who });
     this.owe(b, this.paidIn(b) - this.givenBack(b) - q.total);
     this.freed();
@@ -483,7 +486,7 @@ export class LiveBooking {
       if (!s || typeof q === "string" || typeof w === "string") { out.refused.push(x.key); continue; }
       const f = this.fit(s, x.ask, x.customer), ok = typeof f !== "string", id = this.id("bk");
       this.bookings.push({ id, service: s.id, units: ok ? f.units : [], session: x.ask.session ?? null, seats: ok ? f.seats : [...(x.ask.seats ?? [])], from: w[0], to: w[1], guests: x.ask.guests, customer: x.customer, source: x.source, quote: q, state: "confirmed", until: null, made: x.t, digest: x.digest, paid: [], back: [], owed_back: 0, cash: q.total > 0, asked: null, coming: false, fee: 0, first: false,
-        log: [{ t: x.t, what: `offline:${x.key}`, by: x.customer }], dispute: null, clash: ok ? null : f, ask: { ...x.ask }, pass: null });
+        log: [{ t: x.t, what: `offline:${x.key}`, by: x.customer }], dispute: null, clash: ok ? null : f, ask: { ...x.ask }, pass: null }); this.index(this.bookings.at(-1)!);
       (ok ? out.added : out.clashes).push(id);
     }
     return out;

@@ -9242,6 +9242,266 @@
    "proves": [],
    "status": "passed",
    "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
+   "id": "BKG-01",
+   "title": "A wedding party's 18 rooms over a weekend: all of them or none, at the weekend's price",
+   "does": "A wedding party's 18 rooms over a weekend: all of them or none, at the weekend's price",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-02",
+   "title": "A clinic: doctor, room and machine at once, with cleaning after and a doctor who falls ill",
+   "does": "A clinic: doctor, room and machine at once, with cleaning after and a doctor who falls ill",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-03",
+   "title": "The night the clocks change: a day of 23 hours has 23 starts, one of 25 has 25, and nights still count as nights",
+   "does": "The night the clocks change: a day of 23 hours has 23 starts, one of 25 has 25, and nights still count as nights",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-04",
+   "title": "Two desks without a network sell the last room twice: the first keeps it, the other is moved, nothing is lost",
+   "does": "Two desks without a network sell the last room twice: the first keeps it, the other is moved, nothing is lost",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-05",
+   "title": "A full Saturday: silent guests are freed, and the place goes down the waiting list one by one",
+   "does": "A full Saturday: silent guests are freed, and the place goes down the waiting list one by one",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-06",
+   "title": "A sold-out concert: a limit for each person, honest resale, and a chain of tickets where only the last one works",
+   "does": "A sold-out concert: a limit for each person, honest resale, and a chain of tickets where only the last one works",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-07",
+   "title": "A company's month: what is inside the rules goes, what is above waits, and the bill holds only what is owed",
+   "does": "A company's month: what is inside the rules goes, what is above waits, and the bill holds only what is owed",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-08",
+   "title": "A restaurant's evening: the smallest table that fits, two put together, and a kitchen that takes 12 guests at a time",
+   "does": "A restaurant's evening: the smallest table that fits, two put together, and a kitchen that takes 12 guests at a time",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-09",
+   "title": "Seven friends share a house: parts add up exactly, and when one pays too late everybody's money is owed back",
+   "does": "Seven friends share a house: parts add up exactly, and when one pays too late everybody's money is owed back",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-10",
+   "title": "One price with everything in it: groups, season, last minute and a code, rounded the same way every time",
+   "does": "One price with everything in it: groups, season, last minute and a code, rounded the same way every time",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-11",
+   "title": "The business makes its rules harder: nobody who booked before pays more than was shown",
+   "does": "The business makes its rules harder: nobody who booked before pays more than was shown",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-12",
+   "title": "A journey in four parts: one timeline, the tight change named, and what breaks when the first part falls",
+   "does": "A journey in four parts: one timeline, the tight change named, and what breaks when the first part falls",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-13",
+   "title": "A pass of ten through a busy month: used, given back, lost to a no-show, and over on its last day",
+   "does": "A pass of ten through a busy month: used, given back, lost to a no-show, and over on its last day",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-14",
+   "title": "A gift of 100.00 spent over three visits and given back once, to the last cent",
+   "does": "A gift of 100.00 spent over three visits and given back once, to the last cent",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-15",
+   "title": "One company, places in three time zones: each keeps its own day and its own opening hours",
+   "does": "One company, places in three time zones: each keeps its own day and its own opening hours",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-16",
+   "title": "One flat on three sites: every calendar is read once, nothing echoes, and no name ever leaves",
+   "does": "One flat on three sites: every calendar is read once, nothing echoes, and no name ever leaves",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-17",
+   "title": "At the door of a stadium: copies, guesses, wrong gates and cancelled tickets all stay outside",
+   "does": "At the door of a stadium: copies, guesses, wrong gates and cancelled tickets all stay outside",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-18",
+   "title": "Every Tuesday at 18:00 for a year: the hour stays 18:00 through both clock changes",
+   "does": "Every Tuesday at 18:00 for a year: the hour stays 18:00 through both clock changes",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-19",
+   "title": "A no-show that was not one: disputed, settled by someone else, and paid back exactly once",
+   "does": "A no-show that was not one: disputed, settled by someone else, and paid back exactly once",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "BKG-20",
+   "title": "A chain's 500 rooms and 10,000 requests: no room is ever sold twice in one night, and it stays fast",
+   "does": "A chain's 500 rooms and 10,000 requests: no room is ever sold twice in one night, and it stays fast",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
   }
  ]
 }
