@@ -29,7 +29,7 @@ export interface MpRoute { ok: true; legs: MpLeg[]; m: number; s: number; wait_s
 export type MpNoRoute = { ok: false; why: "same_place" | "no_place" | "no_way" | "mode" };
 
 interface Arc { road: MpRoad; from: number; to: number; m: number; inB: number; outB: number }
-const kindOf = MAP_REG.kinds as unknown as Record<string, Record<string, number>>;
+const mpKindOf = MAP_REG.kinds as unknown as Record<string, Record<string, number>>;
 const mpUse = (mode: MpMode): { fuel_ml: number; wh: number } | null => (MAP_REG.use_per_km as Record<string, { fuel_ml: number; wh: number }>)[mode] ?? null;
 
 class MpHeap {
@@ -97,7 +97,7 @@ export class MpNet {
 
   /** Millimetres a second on this piece, 0 when this vehicle may not or cannot use it. */
   private speed(a: Arc, mode: MpMode, v: MpVehicle): number {
-    const r = a.road, foot = mode === "walk" || mode === "wheelchair", top = kindOf[r.kind]![mode]!;
+    const r = a.road, foot = mode === "walk" || mode === "wheelchair", top = mpKindOf[r.kind]![mode]!;
     if (!top || (r.oneway && a.from !== r.a && !foot) || r.no?.includes(mode) || (r.only && !r.only.includes(mode))) return 0;
     if ((r.h_cm && v.h_cm && v.h_cm >= r.h_cm) || (r.w_cm && v.w_cm && v.w_cm > r.w_cm) || (r.l_cm && v.l_cm && v.l_cm > r.l_cm) || (r.kg && v.kg && v.kg > r.kg) || (r.no_danger && v.danger)) return 0;
     if (mode === "wheelchair" && r.surface && r.surface !== "paved") return 0;

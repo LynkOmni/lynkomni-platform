@@ -258,6 +258,21 @@
    "status": "in_use"
   },
   {
+   "id": "map",
+   "place": "local_storage",
+   "key": "lynkomni.map.v1",
+   "kind": "your_choice",
+   "owner": "web/emulators/map-app/app.ts",
+   "keep": "until_cleared",
+   "max_bytes": 256,
+   "cleared": "clear_my_settings",
+   "synced": true,
+   "hosts": [
+    "app.lynkomni.com"
+   ],
+   "status": "in_use"
+  },
+  {
    "id": "books",
    "place": "local_storage",
    "key": "lynkomni.books.v1*",

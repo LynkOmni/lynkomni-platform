@@ -1,5 +1,6 @@
 {
  "clearable": [
+  "map",
   "menu_pins",
   "menu_seen",
   "names_brackets",

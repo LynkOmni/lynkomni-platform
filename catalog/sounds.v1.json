@@ -163,6 +163,18 @@
       "area": "safety",
       "status": "planned",
       "build_section": "7B"
+    },
+    {
+      "id": "map_directions",
+      "what": "The next turn said aloud with the device's own voice while LynkMap guides a person; the same words are on the screen",
+      "emulators": [
+        "map-app"
+      ],
+      "switch": "Voice on or off beside the directions",
+      "controls": "the person; the choice is remembered on the device",
+      "can_turn_off": true,
+      "status": "built",
+      "build_section": "7B"
     }
   ]
 }

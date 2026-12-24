@@ -3,7 +3,7 @@
  "agreed": "2026-12-24",
  "blueprint": "MAP (owner, 24 December 2026; project doc claude/lynkomni-map-update.md)",
  "rule": "LynkMap works fully on its own and under every LynkOmni service that shows a map. The place, the person and the business are three different things: road rules follow the place, language follows the person, the books follow the business. A missing local rule is said to be not confirmed, never invented. A saved address is private until its owner shares it. A person's own history stays on their phone. A report shows its age and fades. Nothing is learned or shown from fewer than five different vehicles. A flag is never an accusation. Whole numbers only: micro-degrees, metres, seconds, millimetres a second and minor units.",
- "credit": "© OpenStreetMap contributors",
+ "credit": "© OpenStreetMap contributors, GeoNames",
  "styles": [
   "standard",
   "light",
