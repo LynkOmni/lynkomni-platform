@@ -335,7 +335,7 @@ export class GvView {
   /** A small sample branch, moved up to its rehearsal through the same steps as a real one. */
   loadSample(): void {
     this.sampleOn = true; this.later = 0; this.f = {}; this.seen = new Set(); this.sheet = null; const sv = this.empty(), s = (this.demo = this.make(sv, "u-owner")), G = s.go, by = "u-amina", y = this.c.today.slice(0, 4), day = `${y}-01-01`, cc = this.c.country?.() || "KE", cur = sv.books.startIn(cc) ? sv.books.gl.entity.currency : "USD", dec = glDecimals(cur) ?? 2, unit = 10 ** dec, n = (x: number): string => (dec ? `${x}.${"0".repeat(dec)}` : String(x));
-    const file = (kind: string, header: string[], rows: string[][], sums: Record<string, number> = {}): void => { G.addFile(s.plan, { kind, name: `${kind}.csv`, header, rows, map: gvGuess(kind, header), control: { count: rows.length, sums } } as Omit<GvFile, "by" | "values">, by); };
+    const file = (kind: string, header: string[], rows: string[][], sums: Record<string, number> = {}): void => { G.addFile(s.plan, { kind, name: `${kind.replaceAll("_", "-")}.csv`, header, rows, map: gvGuess(kind, header), control: { count: rows.length, sums } } as Omit<GvFile, "by" | "values">, by); };
     s.plan = G.open({ name: "Baobab Trading", country: cc, currency: cur, decimals: dec, day }, by).id!;
     file("customers", ["ref", "name"], [["C1", "Savanna Foods"], ["C2", "Lakeside Clinics"]]); file("suppliers", ["ref", "name"], [["S1", "Rift Power"]]);
     file("open_invoices", ["number", "customer_ref", "issued_on", "due_on", "amount"], [["INV-101", "C1", `${Number(y) - 1}-12-02`, `${y}-01-01`, n(1800)], ["INV-102", "C2", `${Number(y) - 1}-12-20`, `${y}-01-19`, n(3000)]], { amount: 4800 * unit });

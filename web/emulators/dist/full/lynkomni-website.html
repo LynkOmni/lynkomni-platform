@@ -658,6 +658,7 @@ body { margin: 0; min-height: 100vh; }
 /* An editable grid measures its own space: one row per line across while it fits, small cards (each cell named) only below 440 px. */
 .dg-wrap { container-type: inline-size; inline-size: 100%; }
 .dg-wrap > .of-stack td { overflow-wrap: anywhere; }   /* a list with many columns and long words still fits its room: a cell wraps before the table grows past it (found on the supplier list in Ukrainian) */
+:lang(ta) .dg-wrap > .of-table:not(.dg) th { overflow-wrap: anywhere; }   /* Tamil joins several words into one, and Tamil print may turn such a word at any syllable: a long column name turns instead of pushing the list out of its room */
 .dg { inline-size: 100%; }
 .dg td { vertical-align: top; }
 @container (max-width: 440px) {

@@ -43,7 +43,7 @@ let aside, head;
 [html, head] = take(html, /<header class="pagehead">[\s\S]*?<\/header>\s*/);
 [html, aside] = take(html, /<aside class="panel"[\s\S]*?<\/aside>\s*/);
 let code = "";
-for (;;) { const s = /<script\b[^>]*>([\s\S]*?)<\/script>\s*/.exec(html); if (!s) break; code += `${s[1]}\n`; html = html.slice(0, s.index) + html.slice(s.index + s[0].length); }
+for (;;) { const s = /<script\b[^>]*>([\s\S]*?)<\/script\b[^>]*>\s*/i.exec(html); if (!s) break; code += `${s[1]}\n`; html = html.slice(0, s.index) + html.slice(s.index + s[0].length); }
 const store = `${read("web", "lite", "hosted.js")}{ const el = (tag, id, inner) => { const e = document.createElement(tag); e.id = id; e.innerHTML = inner; e.hidden = true; document.body.append(e); };
 el("div", "lynk-review", ${JSON.stringify(aside[0])}); el("template", "lynk-langs", "{}"); el("template", "lynk-lite", ${JSON.stringify(JSON.stringify({ langs: Object.fromEntries(Object.entries(langs).map(([k, n]) => [k, `/${n}`])), sw: "/sw.js" }))}); }\n`;
 const app = put("app", "js", store + code.replace(/^"use strict";\n/, ""));
