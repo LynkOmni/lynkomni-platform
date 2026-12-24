@@ -13,7 +13,7 @@
   },
   {
    "@type": "Question",
-   "name": "Puis-je continuer à vendre sans internet ?",
+   "name": "Puis-je continuer à vendre sans Internet ?",
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Oui. Les ventes sont enregistrées en sécurité sur l'appareil et envoyées dès que la connexion revient."
