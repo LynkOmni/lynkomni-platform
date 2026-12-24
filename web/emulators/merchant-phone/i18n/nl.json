@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "f86a1cbe1208e3641983259a6e9211839a7cd49a312680514f59022107a13908",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "Account",
   "active": "Actief",
@@ -799,6 +799,8 @@
   "write_message": "Schrijf een bericht",
   "wrong_code": "Onjuiste code. Probeer opnieuw.",
   "your_data_yours": "Je gegevens zijn van jou. Exporteer ze op elk moment.",
-  "your_phone": "Je telefoonnummer"
+  "your_phone": "Je telefoonnummer",
+  "it_flying": "Vluchten",
+  "it_sailing": "Reizen"
  }
 }

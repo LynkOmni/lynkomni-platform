@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "f86a1cbe1208e3641983259a6e9211839a7cd49a312680514f59022107a13908",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "Konto",
   "active": "Aktiv",
@@ -799,6 +799,8 @@
   "write_message": "Skriv en melding",
   "wrong_code": "Feil kode. Prøv igjen.",
   "your_data_yours": "Dataene dine er dine. Eksporter dem når som helst.",
-  "your_phone": "Telefonnummeret ditt"
+  "your_phone": "Telefonnummeret ditt",
+  "it_flying": "Flyginger",
+  "it_sailing": "Turer"
  }
 }

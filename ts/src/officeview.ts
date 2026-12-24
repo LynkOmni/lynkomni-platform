@@ -64,6 +64,7 @@ import { GD_PAGES, GuardView } from "./guardview.js";
 import { apMajorText } from "./aplive.js";
 import { TC_PAGES, TraceView } from "./traceview.js";
 import { DriveView, DV_PAGES } from "./coachview.js";
+import { AIR_PAGES, AirView, SEA_PAGES, SeaView } from "./seaairview.js";
 import { GW_PAGES, GwView } from "./growthview.js";
 import { CO_PAGES, CoView } from "./coview.js";
 import { FC_PAGES, FcView } from "./forecastview.js";
@@ -191,6 +192,8 @@ export class OfficeView {
   tc: TraceView;
   /** LynkMotion's safe driving and driving hours (ts/src/coachview.ts on LynkMotion's engines). */
   dv: DriveView;
+  /** LynkMotion Sea and Air (section 7B, ts/src/seaairview.ts): voyages, flights and who is nearby. */
+  sea: SeaView; air: AirView;
   co: CoView;
   fc: FcView;
   bd: BdView;
@@ -240,6 +243,7 @@ export class OfficeView {
     this.fw = new FwView({ t: c.t, icon: c.icon, today: c.today, money: c.money });
     this.gr = new GrView({ t: c.t, icon: c.icon, today: c.today, money: c.money });
     this.gd = new GuardView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today) });
+    this.sea = new SeaView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today) }); this.air = new AirView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today) });
     this.dv = new DriveView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), books: () => this.acc.books, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0) });
     this.tc = new TraceView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), currency: () => this.acc.books.gl.entity.currency, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => Number(x) * 10 ** (apMajorText(0, cur).split(".")[1]?.length ?? 0) });
     this.gw = new GwView({ t: c.t, icon: c.icon, today: c.today, grow: () => this.gr.X });
@@ -287,6 +291,8 @@ export class OfficeView {
     if ((AG_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.ag.draw(page));
     if ((FW_PAGES as readonly string[]).includes(page)) return this.fw.draw(page);
     if ((GR_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.gr.draw(page));
+    if ((SEA_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.sea.draw(page));
+    if ((AIR_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.air.draw(page));
     if ((DV_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.dv.draw(page));
     if ((TC_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.tc.draw(page));
     if ((GD_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.gd.draw(page));
@@ -510,7 +516,7 @@ export class OfficeView {
       if (d && (OUTPUT_KINDS as readonly string[]).includes(kind)) deliverOutput(d, kind as OutputKind);
       return true;
     }
-    if (this.gd.act(a) || this.tc.act(a) || this.dv.act(a) || this.rd.act(a) || this.acc.act(a) || this.crm.act(a) || this.pipe.act(a) || this.ct.act(a) || this.inv.act(a) || this.sales.act(a) || this.gl.act(a) || this.buy.act(a) || this.gp.act(a) || this.mk.act(a) || this.gc.act(a) || this.bf.act(a) || this.cd.act(a) || this.cu.act(a) || this.vr.act(a) || this.dr.act(a) || this.ei.act(a) || this.bn.act(a) || this.wh.act(a) || this.sc.act(a) || this.sa.act(a) || this.exp.act(a) || this.com.act(a) || this.rev.act(a) || this.cs.act(a) || this.sd.act(a) || this.cc.act(a) || this.fb.act(a) || this.ag.act(a) || this.fw.act(a) || this.gr.act(a) || this.gw.act(a) || this.pa.act(a) || this.fa.act(a) || this.co.act(a) || this.fc.act(a) || this.pt.act(a) || this.bd.act(a) || this.cf.act(a) || this.ts.act(a)) return true;
+    if (this.gd.act(a) || this.tc.act(a) || this.dv.act(a) || (a.startsWith("of:vf:se:") && this.sea.act(a.slice(9).split(":"))) || (a.startsWith("of:vf:ai:") && this.air.act(a.slice(9).split(":"))) || this.rd.act(a) || this.acc.act(a) || this.crm.act(a) || this.pipe.act(a) || this.ct.act(a) || this.inv.act(a) || this.sales.act(a) || this.gl.act(a) || this.buy.act(a) || this.gp.act(a) || this.mk.act(a) || this.gc.act(a) || this.bf.act(a) || this.cd.act(a) || this.cu.act(a) || this.vr.act(a) || this.dr.act(a) || this.ei.act(a) || this.bn.act(a) || this.wh.act(a) || this.sc.act(a) || this.sa.act(a) || this.exp.act(a) || this.com.act(a) || this.rev.act(a) || this.cs.act(a) || this.sd.act(a) || this.cc.act(a) || this.fb.act(a) || this.ag.act(a) || this.fw.act(a) || this.gr.act(a) || this.gw.act(a) || this.pa.act(a) || this.fa.act(a) || this.co.act(a) || this.fc.act(a) || this.pt.act(a) || this.bd.act(a) || this.cf.act(a) || this.ts.act(a)) return true;
     const [, k = "", v = "", w = ""] = a.split(":");
     if (k === "tab") this.tab = v === "more" ? "details" : v;
     else if (k === "addfig" && (STATS.measures.figures as readonly string[]).includes(v)) this.measure = `${this.measure.trimEnd()} ${v}`.trim();   // a figure's code goes into the formula
@@ -519,7 +525,7 @@ export class OfficeView {
   /** Typing in an office field; returns true when it was one. */
   input(key: string, value: string): boolean {
     if (!key.startsWith("of:")) return false;
-    if (this.gd.input(key, value) || this.tc.input(key, value) || this.dv.input(key, value) || this.rd.input(key, value) || this.acc.input(key, value) || this.crm.input(key, value) || this.pipe.input(key, value) || this.ct.input(key, value) || this.inv.input(key, value) || this.sales.input(key, value) || this.gl.input(key, value) || this.buy.input(key, value) || this.gp.input(key, value) || this.mk.input(key, value) || this.gc.input(key, value) || this.bf.input(key, value) || this.cd.input(key, value) || this.cu.input(key, value) || this.vr.input(key, value) || this.dr.input(key, value) || this.ei.input(key, value) || this.bn.input(key, value) || this.wh.input(key, value) || this.sc.input(key, value) || this.exp.input(key, value) || this.com.input(key, value) || this.rev.input(key, value) || this.cs.input(key, value) || this.sd.input(key, value) || this.cc.input(key, value) || this.fb.input(key, value) || this.ag.input(key, value) || this.fw.input(key, value) || this.gr.input(key, value) || this.gw.input(key, value) || this.pa.input(key, value) || this.sa.input(key, value) || this.fa.input(key, value) || this.co.input(key, value) || this.fc.input(key, value) || this.pt.input(key, value) || this.bd.input(key, value) || this.cf.input(key, value) || this.ts.input(key, value)) return true;
+    if (this.gd.input(key, value) || this.tc.input(key, value) || this.dv.input(key, value) || (key.startsWith("of:vf:se:") && this.sea.input(key.slice(9), value)) || (key.startsWith("of:vf:ai:") && this.air.input(key.slice(9), value)) || this.rd.input(key, value) || this.acc.input(key, value) || this.crm.input(key, value) || this.pipe.input(key, value) || this.ct.input(key, value) || this.inv.input(key, value) || this.sales.input(key, value) || this.gl.input(key, value) || this.buy.input(key, value) || this.gp.input(key, value) || this.mk.input(key, value) || this.gc.input(key, value) || this.bf.input(key, value) || this.cd.input(key, value) || this.cu.input(key, value) || this.vr.input(key, value) || this.dr.input(key, value) || this.ei.input(key, value) || this.bn.input(key, value) || this.wh.input(key, value) || this.sc.input(key, value) || this.exp.input(key, value) || this.com.input(key, value) || this.rev.input(key, value) || this.cs.input(key, value) || this.sd.input(key, value) || this.cc.input(key, value) || this.fb.input(key, value) || this.ag.input(key, value) || this.fw.input(key, value) || this.gr.input(key, value) || this.gw.input(key, value) || this.pa.input(key, value) || this.sa.input(key, value) || this.fa.input(key, value) || this.co.input(key, value) || this.fc.input(key, value) || this.pt.input(key, value) || this.bd.input(key, value) || this.cf.input(key, value) || this.ts.input(key, value)) return true;
     const [, k = "", f = ""] = key.split(":");
     if (k === "entity") { this.entityKind = value; return true; }
     if (k === "measure") this.measure = value;
@@ -527,5 +533,5 @@ export class OfficeView {
     return true;
   }
   search(q: string): void { this.query = q; this.crm.query = q; }
-  reset(): void { this.record = ""; this.tab = "details"; this.query = ""; this.crm.query = ""; this.crm.open = ""; this.ct.open = 0; this.sd.reset(); this.cu.reset(); this.cc.reset(); this.gd.reset(); this.tc.reset(); this.dv.reset(); this.pa.reset(); this.sa.reset(); this.ag.reset(); this.fw.reset(); this.gr.reset(); this.gw.reset(); this.co.reset(); this.fc.reset(); this.pt.reset(); this.bd.reset(); this.cf.reset(); this.ts.reset(); }
+  reset(): void { this.record = ""; this.tab = "details"; this.query = ""; this.crm.query = ""; this.crm.open = ""; this.ct.open = 0; this.sd.reset(); this.cu.reset(); this.cc.reset(); this.gd.reset(); this.tc.reset(); this.dv.reset(); this.sea.reset(); this.air.reset(); this.pa.reset(); this.sa.reset(); this.ag.reset(); this.fw.reset(); this.gr.reset(); this.gw.reset(); this.co.reset(); this.fc.reset(); this.pt.reset(); this.bd.reset(); this.cf.reset(); this.ts.reset(); }
 }

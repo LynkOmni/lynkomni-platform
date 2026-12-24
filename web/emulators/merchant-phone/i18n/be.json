@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "f86a1cbe1208e3641983259a6e9211839a7cd49a312680514f59022107a13908",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "Уліковы запіс",
   "active": "Актыўна",
@@ -799,6 +799,8 @@
   "write_message": "Напішыце паведамленне",
   "wrong_code": "Няправільны код. Паспрабуйце яшчэ раз.",
   "your_data_yours": "Вашы даныя належаць вам. Экспартуйце іх у любы час.",
-  "your_phone": "Ваш нумар тэлефона"
+  "your_phone": "Ваш нумар тэлефона",
+  "it_flying": "Палёты",
+  "it_sailing": "Рэйсы"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "f86a1cbe1208e3641983259a6e9211839a7cd49a312680514f59022107a13908",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "Konto",
   "active": "Aktiv",
@@ -799,6 +799,8 @@
   "write_message": "Nachricht schreiben",
   "wrong_code": "Falscher Code. Bitte erneut versuchen.",
   "your_data_yours": "Ihre Daten gehören Ihnen. Sie können sie jederzeit exportieren.",
-  "your_phone": "Ihre Telefonnummer"
+  "your_phone": "Ihre Telefonnummer",
+  "it_flying": "Flüge",
+  "it_sailing": "Fahrten"
  }
 }

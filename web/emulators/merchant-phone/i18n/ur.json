@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "f86a1cbe1208e3641983259a6e9211839a7cd49a312680514f59022107a13908",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "اکاؤنٹ",
   "active": "فعال",
@@ -799,6 +799,8 @@
   "write_message": "پیغام لکھیں",
   "wrong_code": "غلط کوڈ۔ دوبارہ کوشش کریں۔",
   "your_data_yours": "آپ کا ڈیٹا آپ کا ہے۔ اسے کبھی بھی ایکسپورٹ کریں۔",
-  "your_phone": "آپ کا فون نمبر"
+  "your_phone": "آپ کا فون نمبر",
+  "it_flying": "پروازیں",
+  "it_sailing": "سفر"
  }
 }

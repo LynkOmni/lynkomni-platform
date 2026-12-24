@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "f86a1cbe1208e3641983259a6e9211839a7cd49a312680514f59022107a13908",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "חשבון",
   "active": "אַקטיוו",
@@ -799,6 +799,8 @@
   "write_message": "שרײַבט אַ מעלדונג",
   "wrong_code": "פֿאַלשער קאָד. פּרובירט נאָכאַמאָל.",
   "your_data_yours": "אײַערע דאַטן געהערן צו אײַך. עקספּאָרטירט זיי ווען איר ווילט.",
-  "your_phone": "אײַער טעלעפֿאָן־נומער"
+  "your_phone": "אײַער טעלעפֿאָן־נומער",
+  "it_flying": "פֿליען",
+  "it_sailing": "נסיעות"
  }
 }

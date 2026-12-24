@@ -1524,9 +1524,9 @@
     {
      "id": "fleet_voyages",
      "leader": "The whole fleet's voyages in one dashboard",
-     "lynkomni": "Not yet: voyages, port calls, crew and logbook for one boat up to a shipping line",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Every voyage of every boat in one place: who is late and what to do, arrival, weather, port calls, people on board, reports afterwards, and boats added many at once; the logbook is kept on the bridge",
+     "built": true,
+     "where": "ts/src/seaairview.ts SeaView (vf_voyages) on ts/src/sealive.ts, in the browser and the Business app"
     },
     {
      "id": "passage_plan",
@@ -1559,9 +1559,9 @@
     {
      "id": "ais_network",
      "leader": "More than 13,000 AIS receivers and satellite AIS",
-     "lynkomni": "Ships' own radio messages from the user's receiver, their satellites and the licensed partner are read into one live view that keeps nothing (core/broadcasts.py, ts/src/broadcasts.ts LiveAround); still to come: its page",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Ships' own radio messages from the user's receiver, their satellites and the licensed partner, in one live view that keeps nothing and never says the way is clear",
+     "built": true,
+     "where": "ts/src/seaairview.ts (vf_ships) on ts/src/broadcasts.ts and core/broadcasts.py; coverage beyond the user's own receiver waits for a signed partner"
     },
     {
      "id": "weather",
@@ -1640,9 +1640,9 @@
     {
      "id": "fleet_flights",
      "leader": "Fleet management, schedule view and unlimited flight alerts",
-     "lynkomni": "Not yet: every flight, aircraft and drone of the organisation with its alerts",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Every flight, aircraft and drone of the organisation in one place: who is late and what to do, before take-off, landings, and many added at once",
+     "built": true,
+     "where": "ts/src/seaairview.ts AirView (vf_flights) on ts/src/airlive.ts, in the browser and the Business app"
     },
     {
      "id": "overdue",
@@ -1675,23 +1675,23 @@
     {
      "id": "space_adsb",
      "leader": "Satellite ADS-B with a position every minute, on the top plan",
-     "lynkomni": "Aircraft positions from satellites come through the licensed partner's door into the same live view (services/movement_partners.py TransportData.around, ts/src/broadcasts.ts); still to come: its page",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Aircraft positions from satellites come through the licensed partner into the same live view",
+     "built": true,
+     "where": "services/movement_partners.py TransportData.around, ts/src/broadcasts.ts and ts/src/seaairview.ts (vf_planes); off until a partner is signed"
     },
     {
      "id": "datalink",
      "leader": "Datalink providers joined to the tracking",
-     "lynkomni": "The user's own receiver tracks their own aircraft into the location core, and everyone else only live (core/broadcasts.py, LiveAround.hear); still to come: its page",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "The user's own receiver shows aircraft nearby live and tracks their own aircraft into the location core",
+     "built": true,
+     "where": "core/broadcasts.py, ts/src/broadcasts.ts and ts/src/seaairview.ts (vf_planes)"
     },
     {
      "id": "predictions",
      "leader": "Predicted arrival, taxi time and runway from years of data",
-     "lynkomni": "The arrival in its parts, to take-off, in the air and to the stand, from the pilots' confirmed logs with how many stand behind each (ts/src/airlive.ts predict); no runway is guessed; still to come: its page",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "The arrival in its parts, to take-off, in the air and to the stand, from the pilots' confirmed logs with how many flights stand behind it; no runway is guessed; better the more flights an organisation confirms",
+     "built": true,
+     "where": "ts/src/airlive.ts predict and ts/src/seaairview.ts (vf_flights)"
     },
     {
      "id": "privacy",
@@ -1703,9 +1703,9 @@
     {
      "id": "weather_maps",
      "leader": "Premium weather and maps",
-     "lynkomni": "The partner's forecast at both ends of a flight read against the owner's own wind, visibility and cloud limits (ts/src/airlive.ts weather), never called safe; still to come: its page; charts wait for a chart partner",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "The partner's forecast at both ends of a flight read against the owner's own wind, visibility and cloud limits, never called safe; charts wait for a chart partner",
+     "built": true,
+     "where": "ts/src/airlive.ts weather and ts/src/seaairview.ts (vf_flights); off until a weather partner is signed"
     },
     {
      "id": "streaming_api",

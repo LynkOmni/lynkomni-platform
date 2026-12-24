@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "f86a1cbe1208e3641983259a6e9211839a7cd49a312680514f59022107a13908",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "اڪائونٽ",
   "active": "فعال",
@@ -799,6 +799,8 @@
   "write_message": "پيغام لکو",
   "wrong_code": "غلط ڪوڊ. ٻيهر ڪوشش ڪريو.",
   "your_data_yours": "توهان جو ڊيٽا توهان جو آهي. ڪنهن به وقت ايڪسپورٽ ڪريو.",
-  "your_phone": "توهان جو فون نمبر"
+  "your_phone": "توهان جو فون نمبر",
+  "it_flying": "اڏامون",
+  "it_sailing": "سفرن جي فهرست"
  }
 }

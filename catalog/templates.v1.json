@@ -466,6 +466,12 @@
   "driving": {
    "template": "list"
   },
+  "sailing": {
+   "template": "list"
+  },
+  "flying": {
+   "template": "list"
+  },
   "suggestions": {
    "template": "settings"
   }

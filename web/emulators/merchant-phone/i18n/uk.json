@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "f86a1cbe1208e3641983259a6e9211839a7cd49a312680514f59022107a13908",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "Обліковий запис",
   "active": "Активний",
@@ -799,6 +799,8 @@
   "write_message": "Напишіть повідомлення",
   "wrong_code": "Неправильний код. Спробуйте ще раз.",
   "your_data_yours": "Ваші дані належать вам. Експортуйте їх будь-коли.",
-  "your_phone": "Ваш номер телефону"
+  "your_phone": "Ваш номер телефону",
+  "it_flying": "Польоти",
+  "it_sailing": "Рейси"
  }
 }

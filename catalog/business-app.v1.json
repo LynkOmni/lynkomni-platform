@@ -928,13 +928,30 @@
    "blueprint": "91 (LOCATION UPDATE)",
    "service_section": "7B",
    "items": [
-    "dv_fleet",
     "dv_costs",
     "dv_drive",
     "dv_hours",
     "dv_ask"
    ],
    "path": "/motion/land"
+  },
+  {
+   "id": "sailing",
+   "blueprint": "91 (LOCATION UPDATE)",
+   "service_section": "7B",
+   "items": [
+    "vf_ships"
+   ],
+   "path": "/motion/sea"
+  },
+  {
+   "id": "flying",
+   "blueprint": "91 (LOCATION UPDATE)",
+   "service_section": "7B",
+   "items": [
+    "vf_planes"
+   ],
+   "path": "/motion/air"
   },
   {
    "id": "contact_centre",
