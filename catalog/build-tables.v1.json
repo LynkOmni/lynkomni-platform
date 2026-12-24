@@ -283,7 +283,9 @@
       "5"
      ],
      "part": "Product and pricing pages updated; pages for each kind of entity (households and freelancers, businesses, non-profits, schools, public bodies, large organisations)",
-     "done": {}
+     "done": {
+      "5": "v0.283.0"
+     }
     },
     {
      "sections": [
@@ -2825,7 +2827,9 @@
       "5"
      ],
      "part": "The website's LynkMarket and delivery pages, information only: every category, the ways to receive an order, the firm tracking rule and how delivery companies and riders sign up and are verified, in every language, with their search register entries.",
-     "done": {}
+     "done": {
+      "5": "v0.283.0"
+     }
     },
     {
      "sections": [

@@ -53,7 +53,9 @@ export interface SiteData { products: SiteProduct[]; groups: SiteGroup[]; pages:
   /** The API price list (billing API_PRICES in whole US cents, API_FREE_MONTHLY, the Business discount in basis points, the developer family). */
   api?: { prices: Record<string, number>; free: Record<string, number>; discount_bps: number; family: string; discount_tier: string };
   /** Where a tracking number opens (catalog/addresses.v1.json shop_paths /track/{id}): the host and the kinds of number it takes. */
-  track?: { base: string; kinds: string[] } }
+  track?: { base: string; kinds: string[] };
+  /** LynkOmni's share of a delivery fee in basis points (billing SERVICE_FEES delivery_share_bps), only on deliveries it matched. */
+  deliveryShareBps?: number }
 export type DemoDevice = "phone" | "tablet" | "computer";
 /** What a page needs from its host: words, language, theme, country, the logo, the emblem and icons, and what the visitor has done. */
 export interface SiteLook { t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
@@ -101,6 +103,7 @@ export function usd(cents: number, locale: string): string {
   try { return siteFmt(locale, { style: "currency", currency: "USD", minimumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100); }
   catch { return `$${(cents / 100).toFixed(cents % 100 ? 2 : 0)}`; }
 }
+const percentText = (share: number, locale: string): string => { try { return siteFmt(locale, { style: "percent", maximumFractionDigits: 0 }).format(share); } catch { return `${Math.round(share * 100)}%`; } };
 const num = (n: number, locale: string): string => { try { return siteFmt(locale, {}).format(n); } catch { return String(n); } };
 /** A plan's price as the visitor chose to see it: a month, or a year at 10 months' price (billing yearly_cents). */
 const periodCents = (L: SiteLook, cents: number): number => (L.yearly ? cents * (L.yearlyMonths ?? 10) : cents);
@@ -310,7 +313,7 @@ function apiPricesHtml(d: SiteData, L: SiteLook): string {
     return unit === "each" ? t("ws_ap_each", { price: p }) : unit === "month" ? t("ws_month", { price: p }) : unit === "m" ? t("ws_ap_chars", { price: p, n: num(1000000, L.locale) }) : t("ws_ap_per", { price: p, n: num(1000, L.locale) }); };
   const rows = API_ROWS.filter(([k]) => k in a.prices).map(([k, label, unit, free]) => `<tr><th scope="row">${esc(t(label, { n: num(25, L.locale) }))}</th><td data-tier="${esc(t("ws_ap_price"))}">${esc(price(a.prices[k]!, unit))}</td><td data-tier="${esc(t("ws_ap_free"))}">${free && a.free[free] ? esc(num(a.free[free]!, L.locale)) : ""}</td></tr>`).join("");
   const dev = d.products.find((p) => p.family === a.family);
-  const pct = ((): string => { try { return siteFmt(L.locale, { style: "percent", maximumFractionDigits: 0 }).format(a.discount_bps / 10000); } catch { return `${a.discount_bps / 100}%`; } })();
+  const pct = percentText(a.discount_bps / 10000, L.locale);
   return `<div class="ws-pgroup ws-apiprices"><h2>${esc(t("ws_ap_title"))}</h2><p class="ws-lead">${esc(t("ws_ap_lead"))}</p><table class="ws-ptable"><thead><tr><th scope="col">${esc(t("ws_ap_use"))}</th><th scope="col">${esc(t("ws_ap_price"))}</th><th scope="col">${esc(t("ws_ap_free"))}</th></tr></thead><tbody>${rows}</tbody></table>
     <p class="ws-pfnote">${esc(t("ws_ap_free_note"))}</p><p class="ws-pfnote">${esc(t("ws_ap_discount", { plan: t(`ws_tier_${a.discount_tier}`), percent: pct }))}</p>${dev ? `<p>${link(pathOf(dev) ?? dev.page, esc(dev.name), "ws-textlink")}</p>` : ""}</div>`;
 }
@@ -462,7 +465,26 @@ export function contactHtml(d: SiteData, L: SiteLook): string {
 }
 function nameHero(L: SiteLook, path: string, id: string, lead: string): string {
   const nm = nameById(id) ?? "";
-  return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", L.t("ws_home")], [path, nm]])}${eyebrow(L.icon(iconOf(nm) ?? "ui-info"), plainOf(nm, L.t))}<h1 class="ws-display">${nameLabel(nm, L.t, "header")}</h1><p class="ws-lead">${esc(lead)}</p></div></div></section>`;
+  return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", L.t("ws_home")], [path, nm]])}${eyebrow(iconOf(nm) ? L.icon(iconOf(nm)!) : L.emblem, plainOf(nm, L.t))}<h1 class="ws-display">${nameLabel(nm, L.t, "header")}</h1><p class="ws-lead">${esc(lead)}</p></div></div></section>`;
+}
+/** LynkMarket, the public marketplace (MARKETPLACE UPDATE, blueprint 104), and its Delivery page: information only until build
+ *  section 7 opens it. They say what the agreed rules promise: every category, pickup or delivery, one tracking code from LynkOmni,
+ *  delivered only on the hand-over code, and full checks before anyone carries an order. LynkOmni's share comes from billing. */
+export function marketHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t;
+  return nameHero(L, "/marketplace", "market", t("ws_mk_lead"))
+    + reveal(`${pointList(t, "ws_mk", 4)}<p class="ws-solopen">${esc(t("ws_mk_law"))}</p><p class="ws-soon ws-after" role="status">${L.icon("ui-info")}<span>${esc(t("ws_coming"))}</span></p>`)
+    + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_mk_sell"))}</h2><p>${esc(t("ws_mk_sell_text"))}</p><p>${link("/start", esc(t("ws_start")), "ws-ghost")}</p></article>
+      <article class="ws-panel"><h2>${esc(t("ws_dv_nav"))}</h2><p>${esc(t("ws_dv_lead"))}</p><p>${link("/marketplace/delivery", esc(t("ws_dv_title")), "ws-textlink")}</p></article></div>`)
+    + reveal(moreList(L, "web:market", [["/solutions/merchants", t("ws_sol_merchants")], ["/solutions/suppliers", t("ws_sol_suppliers")], ["/payments", t("ws_pay_nav")]]));
+}
+export function deliveryHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, market = nameById("market") ?? "", pct = percentText((d.deliveryShareBps ?? 0) / 10000, L.locale);
+  const join = [1, 2, 3].map((i) => `<li>${esc(t(`ws_dv_j${i}`))}</li>`).join("") + (d.deliveryShareBps ? `<li>${esc(t("ws_dv_j4", { percent: pct }))}</li>` : "");
+  return plainHero(L, [["/", t("ws_home")], ["/marketplace", market], ["/marketplace/delivery", t("ws_dv_nav")]], t("ws_dv_nav"), t("ws_dv_title"), t("ws_dv_lead"))
+    + reveal(`${pointList(t, "ws_dv", 3)}<p class="ws-soon ws-after" role="status">${L.icon("ui-info")}<span>${esc(t("ws_coming"))}</span></p>`)
+    + reveal(`<article class="ws-panel"><h2>${esc(t("ws_dv_join"))}</h2><ul class="ws-tkhelp">${join}</ul></article>${trackBoxHtml(d, L)}`, "ws-stack")
+    + reveal(moreList(L, "web:delivery", [["/marketplace", market], ["/partners", t("ws_ct_partner")], ["/safety", nameById("safety") ?? ""]]));
 }
 export function supportHtml(d: SiteData, L: SiteLook): string {
   const t = L.t, assist = d.products.find((p) => p.family === "lynkassist");
@@ -658,11 +680,14 @@ export function solutionsHtml(d: SiteData, L: SiteLook): string {
   return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/solutions", t("ws_solutions")]])}${eyebrow(L.emblem, t("ws_sol_eyebrow"))}<h1 class="ws-display">${esc(t("ws_sol_title"))}</h1>
     <p class="ws-lead">${esc(t("ws_sol_lead"))}</p></div></div></section>${reveal(`<ul class="ws-cards ws-solcards ws-solhub" data-order="alpha" data-find="off" data-menu="web:solutions">${cards}</ul><p class="ws-solopen">${esc(t("ws_sol_open"))}</p>`)}`;
 }
+/** Where each kind of customer goes next, beside every solution. */
+const SOL_MORE: Record<string, [string, string][]> = { large_organisations: [["/enterprise", "ws_ct_ent"], ["/enterprise/integrations", "ws_in_nav"]], suppliers: [["/marketplace", "@market"], ["/suppliers", "ws_su_nav"]],
+  merchants: [["/marketplace", "@market"], ["/hardware", "ws_hw_nav"]], public_bodies: [["/enterprise", "ws_ct_ent"]] };
 export function solutionHtml(d: SiteData, L: SiteLook, sol: SiteSolution): string {
   const t = L.t, list = solProducts(d, sol, L.lang);
   return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/solutions", t("ws_solutions")], [sol.path, t(`ws_sol_${sol.id}`)]])}${eyebrow(L.emblem, t(`ws_sol_${sol.id}`))}<h1 class="ws-display">${esc(t(`ws_sol_${sol.id}_title`))}</h1>
     <p class="ws-lead">${esc(t(`ws_sol_${sol.id}_lead`))}</p><p class="ws-ctas">${link("/start", esc(t("ws_start")), "ws-primary ws-big")}${link("/pricing", esc(t("ws_see_pricing")), "ws-ghost ws-big")}</p></div></div></section>
-    ${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_sol_fit"))}</h2></div><ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:solution-${esc(sol.id)}">${list.map((p) => solCard(L, p)).join("")}</ul><p class="ws-solopen">${esc(t("ws_sol_open"))}</p><p>${link("/solutions", esc(t("ws_sol_all")), "ws-textlink")}</p>`)}`;
+    ${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_sol_fit"))}</h2></div><ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:solution-${esc(sol.id)}">${list.map((p) => solCard(L, p)).join("")}</ul><p class="ws-solopen">${esc(t("ws_sol_open"))}</p>${moreList(L, "web:solution-more", [["/solutions", t("ws_sol_all")], ...(SOL_MORE[sol.id] ?? []).map(([p, k]) => [p, k.startsWith("@") ? nameById(k.slice(1)) ?? "" : t(k)] as [string, string])])}`)}`;
 }
 /** The page for an address. */
 export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
@@ -687,6 +712,8 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/trust") return trustHtml(d, L);
   if (path === "/trust/security") return trustSecurityHtml(d, L);
   if (path === "/trust/disclosure") return trustDisclosureHtml(d, L);
+  if (path === "/marketplace") return marketHtml(d, L);
+  if (path === "/marketplace/delivery") return deliveryHtml(d, L);
   if (path === "/contact") return contactHtml(d, L);
   if (path === "/support") return supportHtml(d, L);
   if (path === "/safety") return safetyHtml(d, L);
