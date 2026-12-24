@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "Массовые отправки",
   "agr_bulk": "Отправить многим",
@@ -1487,6 +1487,9 @@
   "po_f_units_done": "Выполнено единиц",
   "po_f_units_planned": "Запланировано единиц",
   "po_f_commitment": "Обязательство, которое оплачивает этот счёт",
-  "agr_why_field_name": "Пишите названия полей строчными латинскими буквами без пробелов, например start_day. Измените: {list}"
+  "agr_why_field_name": "Пишите названия полей строчными латинскими буквами без пробелов, например start_day. Измените: {list}",
+  "wk_assist_in_office": "Эти предложения хранятся в LynkAssist. Откройте LynkAssist, чтобы их увидеть.",
+  "wk_page_hr_assist": "Предложения LynkAssist",
+  "wk_page_pj_assist": "Предложения LynkAssist"
  }
 }

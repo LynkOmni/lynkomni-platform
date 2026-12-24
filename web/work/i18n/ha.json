@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "Aikawar jama'a",
   "agr_bulk": "Aika ga mutane da yawa",
@@ -1487,6 +1487,9 @@
   "po_f_units_done": "Raka'o'in da aka gama",
   "po_f_units_planned": "Raka'o'in da aka tsara",
   "po_f_commitment": "Alƙawarin da wannan lissafin yake biya",
-  "agr_why_field_name": "Rubuta sunayen filaye da ƙananan haruffa ba tare da sarari ba, kamar start_day. Da fatan a canza: {list}"
+  "agr_why_field_name": "Rubuta sunayen filaye da ƙananan haruffa ba tare da sarari ba, kamar start_day. Da fatan a canza: {list}",
+  "wk_assist_in_office": "Waɗannan shawarwari suna cikin LynkAssist. Buɗe LynkAssist don ganin su.",
+  "wk_page_hr_assist": "Shawarwarin LynkAssist",
+  "wk_page_pj_assist": "Shawarwarin LynkAssist"
  }
 }

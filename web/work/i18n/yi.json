@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "געשיקט צו א סך",
   "agr_bulk": "שיקן צו א סך",
@@ -1487,6 +1487,9 @@
   "po_f_units_done": "פֿאַרטיקע איינסן",
   "po_f_units_planned": "געפּלאַנטע איינסן",
   "po_f_commitment": "די התחייבות וואָס דער דאָזיקער חשבון באַצאָלט",
-  "agr_why_field_name": "שרײַבט די נעמען פֿון פֿעלדער מיט קליינע לאַטײַנישע אותיות אָן ליידיקע ערטער, ווי start_day. ענדערט: {list}"
+  "agr_why_field_name": "שרײַבט די נעמען פֿון פֿעלדער מיט קליינע לאַטײַנישע אותיות אָן ליידיקע ערטער, ווי start_day. ענדערט: {list}",
+  "wk_assist_in_office": "די פֿאָרשלאָגן זענען אין LynkAssist. עפֿנט LynkAssist צו זען זיי.",
+  "wk_page_hr_assist": "פֿאָרשלאָגן פֿון LynkAssist",
+  "wk_page_pj_assist": "פֿאָרשלאָגן פֿון LynkAssist"
  }
 }

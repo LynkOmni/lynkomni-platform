@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "اجتماعی ترسیلات",
   "agr_bulk": "بہت سوں کو بھیجیں",
@@ -1487,6 +1487,9 @@
   "po_f_units_done": "مکمل شدہ یونٹ",
   "po_f_units_planned": "منصوبہ بند یونٹ",
   "po_f_commitment": "وہ وعدہ جو یہ بل ادا کرتا ہے",
-  "agr_why_field_name": "خانوں کے نام چھوٹے لاطینی حروف میں بغیر خالی جگہ کے لکھیں، جیسے start_day۔ براہ کرم بدلیں: {list}"
+  "agr_why_field_name": "خانوں کے نام چھوٹے لاطینی حروف میں بغیر خالی جگہ کے لکھیں، جیسے start_day۔ براہ کرم بدلیں: {list}",
+  "wk_assist_in_office": "یہ تجاویز LynkAssist میں رکھی ہیں۔ دیکھنے کے لیے LynkAssist کھولیں۔",
+  "wk_page_hr_assist": "LynkAssist کی تجاویز",
+  "wk_page_pj_assist": "LynkAssist کی تجاویز"
  }
 }

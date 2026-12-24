@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "Масови изпращания",
   "agr_bulk": "Изпрати на много хора",
@@ -1487,6 +1487,9 @@
   "po_f_units_done": "Изпълнени единици",
   "po_f_units_planned": "Планирани единици",
   "po_f_commitment": "Ангажимент, който тази фактура плаща",
-  "agr_why_field_name": "Пишете имената на полетата с малки латински букви без интервали, например start_day. Моля, променете: {list}"
+  "agr_why_field_name": "Пишете имената на полетата с малки латински букви без интервали, например start_day. Моля, променете: {list}",
+  "wk_assist_in_office": "Тези предложения са в LynkAssist. Отворете LynkAssist, за да ги видите.",
+  "wk_page_hr_assist": "Предложения от LynkAssist",
+  "wk_page_pj_assist": "Предложения от LynkAssist"
  }
 }

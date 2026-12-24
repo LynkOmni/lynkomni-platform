@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "ناردنە بەکۆمەڵەکان",
   "agr_bulk": "بۆ زۆر کەس بنێرە",
@@ -1487,6 +1487,9 @@
   "po_f_units_done": "یەکە تەواوبووەکان",
   "po_f_units_planned": "یەکە پلاندانراوەکان",
   "po_f_commitment": "ئەو پابەندییەی ئەم پسوولەیە دەیدات",
-  "agr_why_field_name": "ناوی خانەکان بە پیتی بچووکی لاتینی و بێ بۆشایی بنووسە، وەک start_day. تکایە بیگۆڕە: {list}"
+  "agr_why_field_name": "ناوی خانەکان بە پیتی بچووکی لاتینی و بێ بۆشایی بنووسە، وەک start_day. تکایە بیگۆڕە: {list}",
+  "wk_assist_in_office": "ئەم پێشنیارانە لە LynkAssist هەڵگیراون. بۆ بینینیان LynkAssist بکەرەوە.",
+  "wk_page_hr_assist": "پێشنیارەکانی LynkAssist",
+  "wk_page_pj_assist": "پێشنیارەکانی LynkAssist"
  }
 }

@@ -412,3 +412,4 @@
 .ws-stick { display: none; }
 [data-columns="1"] .ws-stick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; position: sticky; inset-block-end: 0; z-index: 4; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--bg-surface); border-block-start: 1px solid var(--border-subtle); }
 [data-columns="1"] .ws-stick > a, [data-columns="1"] .ws-stick > button { flex: 1 1 auto; }
+.ws-stack > .ws-wrap { display: grid; gap: 24px; }

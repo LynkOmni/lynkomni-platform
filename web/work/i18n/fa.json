@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "ارسال‌های گروهی",
   "agr_bulk": "ارسال به افراد زیاد",
@@ -1487,6 +1487,9 @@
   "po_f_units_done": "واحدهای انجام‌شده",
   "po_f_units_planned": "واحدهای برنامه‌ریزی‌شده",
   "po_f_commitment": "تعهدی که این صورت‌حساب می‌پردازد",
-  "agr_why_field_name": "نام فیلدها را با حروف کوچک لاتین و بدون فاصله بنویسید، مانند start_day. لطفاً تغییر دهید: {list}"
+  "agr_why_field_name": "نام فیلدها را با حروف کوچک لاتین و بدون فاصله بنویسید، مانند start_day. لطفاً تغییر دهید: {list}",
+  "wk_assist_in_office": "این پیشنهادها در LynkAssist نگه‌داری می‌شوند. برای دیدنشان LynkAssist را باز کنید.",
+  "wk_page_hr_assist": "پیشنهادهای LynkAssist",
+  "wk_page_pj_assist": "پیشنهادهای LynkAssist"
  }
 }

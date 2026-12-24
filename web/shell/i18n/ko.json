@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "5b435da1513a4b98e47efa8fac25fc790dee61d7e5b7d63878a4ae8f150df2d6",
+ "source_sha256": "357ca8281f582a961b7a6c6ce20d920e8a3e5ed961fbb9394142b5a14e72f26c",
  "texts": {
   "account_menu": "계정",
   "action_add": "첫 항목 추가",
@@ -1470,6 +1470,7 @@
   "emk_em_motion_dispatch_desk": "배차 데스크",
   "emk_em_sentry_control_room": "관제실",
   "emk_em_motion_tracker_phone": "추적 앱",
-  "ppl_at_id_twice": "이 신분증은 이미 여기에 등록되어 있습니다. 한 사람에게는 기록이 하나만 있습니다."
+  "ppl_at_id_twice": "이 신분증은 이미 여기에 등록되어 있습니다. 한 사람에게는 기록이 하나만 있습니다.",
+  "emk_em_motion_map": "지도 앱"
  }
 }

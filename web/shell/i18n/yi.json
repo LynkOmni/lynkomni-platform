@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "5b435da1513a4b98e47efa8fac25fc790dee61d7e5b7d63878a4ae8f150df2d6",
+ "source_sha256": "357ca8281f582a961b7a6c6ce20d920e8a3e5ed961fbb9394142b5a14e72f26c",
  "texts": {
   "account_menu": "חשבון",
   "action_add": "לייגט צו דעם ערשטן",
@@ -1470,6 +1470,7 @@
   "emk_em_motion_dispatch_desk": "דיספּעטש־טיש",
   "emk_em_sentry_control_room": "קאָנטראָל־צימער",
   "emk_em_motion_tracker_phone": "טרעקער־אַפּ",
-  "ppl_at_id_twice": "דער אידענטיטעט־דאָקומענט איז שוין דאָ פֿאַרשריבן. יעדער מענטש האָט נאָר איין רעקאָרד."
+  "ppl_at_id_twice": "דער אידענטיטעט־דאָקומענט איז שוין דאָ פֿאַרשריבן. יעדער מענטש האָט נאָר איין רעקאָרד.",
+  "emk_em_motion_map": "מאַפּע־אַפּ"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "5b435da1513a4b98e47efa8fac25fc790dee61d7e5b7d63878a4ae8f150df2d6",
+ "source_sha256": "357ca8281f582a961b7a6c6ce20d920e8a3e5ed961fbb9394142b5a14e72f26c",
  "texts": {
   "account_menu": "கணக்கு",
   "action_add": "முதலாவதைச் சேர்க்கவும்",
@@ -1470,6 +1470,7 @@
   "emk_em_motion_dispatch_desk": "அனுப்புகை மேசை",
   "emk_em_sentry_control_room": "கட்டுப்பாட்டு அறை",
   "emk_em_motion_tracker_phone": "கண்காணிப்பு செயலி",
-  "ppl_at_id_twice": "இந்த அடையாள ஆவணம் இங்கே ஏற்கனவே பதிவாகியுள்ளது. ஒவ்வொருவருக்கும் ஒரே ஒரு பதிவுதான்."
+  "ppl_at_id_twice": "இந்த அடையாள ஆவணம் இங்கே ஏற்கனவே பதிவாகியுள்ளது. ஒவ்வொருவருக்கும் ஒரே ஒரு பதிவுதான்.",
+  "emk_em_motion_map": "வரைபடச் செயலி"
  }
 }

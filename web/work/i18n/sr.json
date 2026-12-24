@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "Групна слања",
   "agr_bulk": "Пошаљи многима",
@@ -1487,6 +1487,9 @@
   "po_f_units_done": "Урађене јединице",
   "po_f_units_planned": "Планиране јединице",
   "po_f_commitment": "Обавеза коју овај рачун плаћа",
-  "agr_why_field_name": "Пишите називе поља малим латиничним словима без размака, на пример start_day. Промените: {list}"
+  "agr_why_field_name": "Пишите називе поља малим латиничним словима без размака, на пример start_day. Промените: {list}",
+  "wk_assist_in_office": "Ови предлози су у LynkAssist апликацији. Отворите LynkAssist да их видите.",
+  "wk_page_hr_assist": "Предлози LynkAssist помоћника",
+  "wk_page_pj_assist": "Предлози LynkAssist помоћника"
  }
 }

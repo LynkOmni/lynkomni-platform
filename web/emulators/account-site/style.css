@@ -45,9 +45,6 @@ button, input, select { font: inherit; color: inherit; }
 .pagetitle { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-block-end: 12px; }
 .pagetitle h1 { font: 700 var(--text-24) var(--font-heading); margin: 0; overflow-wrap: anywhere; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-/* Cards still below the screen are laid out when they come near it, so a tap answers sooner (time budget, web/budgets.v1.json). A card in
-   use is always whole: its focus ring and an open list may reach past its edge. */
-.wy-sec > .wy-card:not(:focus-within), .cards > .card:not(:focus-within) { content-visibility: auto; contain-intrinsic-size: auto 320px; }
 .card { padding: 14px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); min-width: 0; }
 .card h2 { font-size: var(--text-16); margin: 0 0 8px; overflow-wrap: anywhere; }
 .card .muted, .muted { color: var(--text-secondary); font-size: var(--text-12); overflow-wrap: anywhere; }
@@ -200,3 +197,6 @@ button, input, select { font: inherit; color: inherit; }
 .sp-callout .lpl, .sp-fact .lpl, .sp-product .lpl { color: inherit; }   /* on the tinted box the plain word keeps the text colour, so it keeps its contrast */
 .sp-alt, .sp-asof { color: var(--text-secondary); font-size: var(--text-14); }
 .sp-code { margin: 0; padding: 10px 12px; border-radius: var(--radius-card); background: var(--bg-subtle); overflow-x: auto; }
+/* Cards still below the screen are laid out when they come near it, so a tap answers sooner (time budget, web/budgets.v1.json). A card in
+   use is always whole: its focus ring and an open list may reach past its edge. */
+.wy-sec > .wy-card:not(:focus-within), .cards > .card:not(:focus-within) { content-visibility: auto; contain-intrinsic-size: auto 320px; }

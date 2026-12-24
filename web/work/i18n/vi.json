@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "Các lần gửi hàng loạt",
   "agr_bulk": "Gửi cho nhiều người",
@@ -1487,6 +1487,9 @@
   "po_f_units_done": "Đơn vị đã xong",
   "po_f_units_planned": "Đơn vị dự kiến",
   "po_f_commitment": "Cam kết mà hóa đơn này thanh toán",
-  "agr_why_field_name": "Viết tên trường bằng chữ thường, không có khoảng trắng, chẳng hạn start_day. Vui lòng sửa: {list}"
+  "agr_why_field_name": "Viết tên trường bằng chữ thường, không có khoảng trắng, chẳng hạn start_day. Vui lòng sửa: {list}",
+  "wk_assist_in_office": "Các gợi ý này nằm trong LynkAssist. Mở LynkAssist để xem.",
+  "wk_page_hr_assist": "Gợi ý của LynkAssist",
+  "wk_page_pj_assist": "Gợi ý của LynkAssist"
  }
 }

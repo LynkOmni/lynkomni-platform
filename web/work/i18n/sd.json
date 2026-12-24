@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "گڏيل موڪليل",
   "agr_bulk": "ڪيترن کي موڪليو",
@@ -1487,6 +1487,9 @@
   "po_f_units_done": "مڪمل ٿيل يونٽ",
   "po_f_units_planned": "رٿيل يونٽ",
   "po_f_commitment": "اهو واعدو جيڪو هي بل ادا ڪري ٿو",
-  "agr_why_field_name": "خانن جا نالا ننڍن لاطيني اکرن ۾ بنا خال جي لکو، جيئن start_day. مهرباني ڪري بدلايو: {list}"
+  "agr_why_field_name": "خانن جا نالا ننڍن لاطيني اکرن ۾ بنا خال جي لکو، جيئن start_day. مهرباني ڪري بدلايو: {list}",
+  "wk_assist_in_office": "هي تجويزون LynkAssist ۾ رکيل آهن. ڏسڻ لاءِ LynkAssist کوليو.",
+  "wk_page_hr_assist": "LynkAssist جون تجويزون",
+  "wk_page_pj_assist": "LynkAssist جون تجويزون"
  }
 }

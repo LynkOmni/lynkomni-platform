@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "Масавыя адпраўкі",
   "agr_bulk": "Адправіць многім",
@@ -1487,6 +1487,9 @@
   "po_f_units_done": "Выканана адзінак",
   "po_f_units_planned": "Запланавана адзінак",
   "po_f_commitment": "Абавязацельства, якое аплачвае гэты рахунак",
-  "agr_why_field_name": "Пішыце назвы палёў малымі лацінскімі літарамі без прабелаў, напрыклад start_day. Змяніце: {list}"
+  "agr_why_field_name": "Пішыце назвы палёў малымі лацінскімі літарамі без прабелаў, напрыклад start_day. Змяніце: {list}",
+  "wk_assist_in_office": "Гэтыя прапановы захоўваюцца ў LynkAssist. Адкрыйце LynkAssist, каб іх убачыць.",
+  "wk_page_hr_assist": "Прапановы LynkAssist",
+  "wk_page_pj_assist": "Прапановы LynkAssist"
  }
 }

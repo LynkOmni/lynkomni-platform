@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "5b435da1513a4b98e47efa8fac25fc790dee61d7e5b7d63878a4ae8f150df2d6",
+ "source_sha256": "357ca8281f582a961b7a6c6ce20d920e8a3e5ed961fbb9394142b5a14e72f26c",
  "texts": {
   "account_menu": "Профил",
   "action_add": "Добавете първия",
@@ -1470,6 +1470,7 @@
   "emk_em_motion_dispatch_desk": "Диспечерски пулт",
   "emk_em_sentry_control_room": "Контролна зала",
   "emk_em_motion_tracker_phone": "Приложение тракер",
-  "ppl_at_id_twice": "Този документ за самоличност вече е регистриран тук. Всеки човек има само един запис."
+  "ppl_at_id_twice": "Този документ за самоличност вече е регистриран тук. Всеки човек има само един запис.",
+  "emk_em_motion_map": "Приложение с карта"
  }
 }

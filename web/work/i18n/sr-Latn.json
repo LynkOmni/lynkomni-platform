@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "Grupna slanja",
   "agr_bulk": "Pošalji mnogima",
@@ -1487,6 +1487,9 @@
   "po_f_units_done": "Urađene jedinice",
   "po_f_units_planned": "Planirane jedinice",
   "po_f_commitment": "Obaveza koju ovaj račun plaća",
-  "agr_why_field_name": "Pišite nazive polja malim slovima bez razmaka, na primer start_day. Promenite: {list}"
+  "agr_why_field_name": "Pišite nazive polja malim slovima bez razmaka, na primer start_day. Promenite: {list}",
+  "wk_assist_in_office": "Ovi predlozi su u LynkAssist aplikaciji. Otvorite LynkAssist da ih vidite.",
+  "wk_page_hr_assist": "Predlozi LynkAssist pomoćnika",
+  "wk_page_pj_assist": "Predlozi LynkAssist pomoćnika"
  }
 }

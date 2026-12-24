@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "Trimiteri în masă",
   "agr_bulk": "Trimite la mai mulți",
@@ -1487,6 +1487,9 @@
   "po_f_units_done": "Unități realizate",
   "po_f_units_planned": "Unități planificate",
   "po_f_commitment": "Angajamentul plătit de această factură",
-  "agr_why_field_name": "Scrieți numele câmpurilor cu litere mici, fără spații, de exemplu start_day. Schimbați: {list}"
+  "agr_why_field_name": "Scrieți numele câmpurilor cu litere mici, fără spații, de exemplu start_day. Schimbați: {list}",
+  "wk_assist_in_office": "Aceste sugestii sunt în LynkAssist. Deschideți LynkAssist pentru a le vedea.",
+  "wk_page_hr_assist": "Sugestii de la LynkAssist",
+  "wk_page_pj_assist": "Sugestii de la LynkAssist"
  }
 }
