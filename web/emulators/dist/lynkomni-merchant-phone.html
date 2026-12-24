@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-jN4sK+3/TTqmZi6Zcjh36wE01XklpE0rN6MsHD0sPCQ=' 'sha256-h4KiO1ZVhLSqrOjs83zd6jFlBkoWZoBG/OgFxSwgI3w='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-jN4sK+3/TTqmZi6Zcjh36wE01XklpE0rN6MsHD0sPCQ=' 'sha256-4ObYgFUArWyaLEKSuk24xRbw1Qbx8c4cg/W33jiILps='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -63865,7 +63865,7 @@ class TraceView {
         else
             this.note = why.length ? { ok: false, text: `${good ? `${this.t("acl_rows_saved", { n: good })} ` : ""}${this.t("crl_rows_to_fix", { n: why.length })}` } : { ok: true, text: this.t("acl_rows_saved", { n: good }) };
     }
-    cur() { return this.c.currency?.() || "USD"; }
+    cur() { return this.c.currency(); }
     stateCell(s) {
         const v = this.L.receiverView(s.id), p = s.issues.find((i) => i.ended === null);
         return `${tvEsc(this.stepWord(v.step))}${v.pieces > 1 ? ` · ${v.delivered}/${v.pieces}` : ""}${p ? `<br><strong>${tvEsc(this.t(`tc_p_${p.problem}`))}</strong>` : ""}`;

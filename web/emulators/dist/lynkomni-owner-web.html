@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-n09sCfRgpGK0ow8n0rRBxkQuODC4acvQxJeYrHr6Tdw=' 'sha256-Tvh4e2em9FrIbv+Md8XEyCziRUJNcx6pD/0DYaA26XI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-n09sCfRgpGK0ow8n0rRBxkQuODC4acvQxJeYrHr6Tdw=' 'sha256-SFcIg34iTDyDCGUYhch1KEr7nycvB2EubD9un4/i32s='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -53948,7 +53948,7 @@ class TraceView {
         else
             this.note = why.length ? { ok: false, text: `${good ? `${this.t("acl_rows_saved", { n: good })} ` : ""}${this.t("crl_rows_to_fix", { n: why.length })}` } : { ok: true, text: this.t("acl_rows_saved", { n: good }) };
     }
-    cur() { return this.c.currency?.() || "USD"; }
+    cur() { return this.c.currency(); }
     stateCell(s) {
         const v = this.L.receiverView(s.id), p = s.issues.find((i) => i.ended === null);
         return `${tvEsc(this.stepWord(v.step))}${v.pieces > 1 ? ` · ${v.delivered}/${v.pieces}` : ""}${p ? `<br><strong>${tvEsc(this.t(`tc_p_${p.problem}`))}</strong>` : ""}`;

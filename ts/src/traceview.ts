@@ -13,7 +13,7 @@ import type { GridCol } from "./datagrid.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface TvCtx { t: Tf; icon: (id: string) => string; today: string; /** Minutes between UTC and the business's own time. */ offset?: () => number; currency?: () => string; money?: (minor: number, currency: string) => string; minor?: (typed: string, currency: string) => number | null }
+export interface TvCtx { t: Tf; icon: (id: string) => string; today: string; /** Minutes between UTC and the business's own time. */ offset?: () => number; currency: () => string; money?: (minor: number, currency: string) => string; minor?: (typed: string, currency: string) => number | null }
 export const TC_PAGES = ["tc_shipments", "tc_windows", "tc_checks", "tc_offers", "tc_shared"] as const;
 const tvEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const TV_STAFF = [{ id: "grace", role: "owner", word: "of_sample_staff_1", role_word: "of_role_owner" }, { id: "eric", role: "manager", word: "of_sample_staff_2", role_word: "of_role_manager" }] as const;
@@ -98,7 +98,7 @@ export class TraceView {
     if (!rows.length) this.note = { ok: false, text: this.t("tc_why_ref") };
     else this.note = why.length ? { ok: false, text: `${good ? `${this.t("acl_rows_saved", { n: good })} ` : ""}${this.t("crl_rows_to_fix", { n: why.length })}` } : { ok: true, text: this.t("acl_rows_saved", { n: good }) };
   }
-  private cur(): string { return this.c.currency?.() || "USD"; }
+  private cur(): string { return this.c.currency(); }
   private stateCell(s: TrShipment): string {
     const v = this.L.receiverView(s.id)!, p = s.issues.find((i) => i.ended === null);
     return `${tvEsc(this.stepWord(v.step))}${v.pieces > 1 ? ` · ${v.delivered}/${v.pieces}` : ""}${p ? `<br><strong>${tvEsc(this.t(`tc_p_${p.problem}`))}</strong>` : ""}`;
