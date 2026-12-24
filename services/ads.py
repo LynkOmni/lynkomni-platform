@@ -4,6 +4,7 @@ capped, never in the never list, never on a paid tier, never for a child or in a
 legal and policy sign-off. Offline: devices cache a bundle, and their impressions sync later. Only impressions that were really
 seen count; devices never bill; advertisers see totals only, and never below the report minimum."""
 import json, os, time, uuid
+from datetime import date
 from core.locale import t
 from core.regions import country
 from services.control import COMPANY
@@ -43,23 +44,24 @@ def may_show(place, screen=None, audience=None, workspace=None, ad_free=False, h
 def counts(visible_pct, visible_ms):
     """An impression counts only when at least half the ad was on screen for at least a second."""
     return (visible_pct or 0) >= VIEW["min_visible_pct"] and (visible_ms or 0) >= VIEW["min_visible_ms"]
-BILLABLE = {"cpm": "ad.impression", "cpc": "ad.click", "cpa": "ad.conversion"}
+BILLABLE = {"cpm": "ad.impression", "cpc": "ad.click", "cpa": "ad.conversion", "share": "ad.conversion", "month": None}   # share: a part of a confirmed sale's value; month: a sponsor's fixed fee
 def _id(): return uuid.uuid4().hex
 
 
 class Ads:
+    sales = None     # set by the platform: services/ad_sales.py says whether an advert it sold may be handed out now (dates, day's budget, unpaid invoices)
     billing = None   # set by the platform: ads show on a product's place only while that product is on its Free tier
     SURFACE_PRODUCT = {k: p["family"] for k, p in PLACES.items() if p["family"] not in ("platform", "storefront")}
     def __init__(s, c, control): s.c, s.control = c, control
 
     # advertiser side
     def create_campaign(s, advertiser, category, creative, countries, model, price_minor, budget_minor, currency,
-                        surfaces=None, licensed_in=(), merchant_types=None, contexts=None):
+                        surfaces=None, licensed_in=(), merchant_types=None, contexts=None, day_minor=None):
         cid = _id()
         s.c.store.append(COMPANY, "server", "ad.campaign", {"id": cid, "advertiser": advertiser, "category": category, "creative": creative,
                          "countries": list(countries), "model": model, "price_minor": price_minor, "budget_minor": budget_minor,
                          "currency": currency, "surfaces": list(surfaces or SURFACES), "licensed_in": list(licensed_in),
-                         "merchant_types": merchant_types, "contexts": contexts})
+                         "merchant_types": merchant_types, "contexts": contexts, **({"day_minor": day_minor} if day_minor else {})})
         return cid
     def review(s, cid, reviewer="policy"):
         c = s._all()[cid]; reason = None
@@ -181,7 +183,7 @@ class Ads:
         return {cid: d.told_advertiser(cid) if cid in d.ads else {"state": "not_approved"} for cid, c in s._all().items() if c["advertiser"] == advertiser}
 
     # serving
-    def select(s, m, surface, screen=None, lang="en", context=None, merchant_type=None, today=None, audience=None, workspace=None):
+    def select(s, m, surface, screen=None, lang="en", context=None, merchant_type=None, today=None, audience=None, workspace=None, now=None):
         if surface not in SURFACES:
             raise ValueError(f"unknown ad surface {surface}")   # ads only in registered places
         if screen in BLOCKED_SCREENS or audience in NEVER_AUDIENCES or workspace in NEVER_AUDIENCES:
@@ -205,7 +207,9 @@ class Ads:
                 continue
             if (c["contexts"] and context not in c["contexts"]) or (c["merchant_types"] and merchant_type not in c["merchant_types"]):
                 continue
-            if s._cost(c, s._valid(cid)) >= c["budget_minor"]:
+            if s.sales and not s.sales.serves(cid, now):
+                continue
+            if c["model"] != "month" and s._cost(c, s._valid(cid)) >= c["budget_minor"]:
                 continue
             shown = sum(1 for e in s.c.store.of(m, "ad.impression") if e["payload"]["campaign_id"] == cid and e["ts"][:10] == today)
             if shown >= DAILY_CAP:
@@ -222,7 +226,10 @@ class Ads:
     def impression(s, m, device, cid, surface, visible_pct=None, visible_ms=None):
         s.c.store.append(m, device, "ad.impression", {"campaign_id": cid, "surface": surface, "visible_pct": visible_pct, "visible_ms": visible_ms})
     def click(s, m, device, cid, surface): s.c.store.append(m, device, "ad.click", {"campaign_id": cid, "surface": surface})
-    def conversion(s, m, cid, surface): s.c.store.append(m, "server", "ad.conversion", {"campaign_id": cid, "surface": surface})
+    def conversion(s, m, cid, surface, value_minor=0): s.c.store.append(m, "server", "ad.conversion", {"campaign_id": cid, "surface": surface, **({"value_minor": value_minor} if value_minor else {})})
+    def take_off(s, cid, events, by, why, at):
+        """Clicks or showings a person found invalid: they never count again, for the advertiser's cost or for anyone's share."""
+        s.c.store.append(COMPANY, "server", "ad.invalid", {"campaign_id": cid, "events": sorted(events), "by": by, "why": why, "at": at})
     def receipt_footer(s, m, lang="en", **kw):
         """The labelled ad for a receipt, or None. Pass it to receipt_text(ad=...); it prints last and never on a fiscal document."""
         return s.select(m, "receipt_footer", screen="receipt", lang=lang, **kw)
@@ -232,9 +239,11 @@ class Ads:
     def _seen(p):
         return (p.get("visible_pct") or 0) >= VIEW["min_visible_pct"] and (p.get("visible_ms") or 0) >= VIEW["min_visible_ms"]
     def _valid(s, cid):
+        off = {x for e in s.c.store.of(COMPANY, "ad.invalid") if e["payload"]["campaign_id"] == cid for x in e["payload"]["events"]}
+        own = s.sales.own(cid) if s.sales else set()
         seen, per_hour, imp_merchants, out = {}, {}, set(), []
         for e in s.c.store.all_of("ad.impression", "ad.click", "ad.conversion"):
-            if e["payload"]["campaign_id"] != cid:
+            if e["payload"]["campaign_id"] != cid or e["id"] in off or e["merchant"] in own:
                 continue
             if e["type"] == "ad.impression":
                 if not s._seen(e["payload"]):
@@ -250,8 +259,19 @@ class Ads:
         return out
     @staticmethod
     def _cost(c, ev):
-        n = sum(1 for e in ev if e["type"] == BILLABLE[c["model"]])
-        return min(n * c["price_minor"] // (1000 if c["model"] == "cpm" else 1), c["budget_minor"])
+        if not c.get("day_minor"):
+            n = sum(1 for e in ev if e["type"] == BILLABLE[c["model"]])
+            return min(n * c["price_minor"] // (1000 if c["model"] == "cpm" else 1), c["budget_minor"])
+        from core.ad_sales import spent                                      # sold through the portal: never above the budget for a day either
+        return spent({"how": c["model"], "price": c["price_minor"], "day": c["day_minor"], "total": c["budget_minor"]}, Ads.by_day(c, ev)) // 1000
+    @staticmethod
+    def by_day(c, ev):
+        """{day since 1970: [how many count, their value]} of the events this campaign pays for."""
+        out = {}
+        for e in ev:
+            if e["type"] == BILLABLE[c["model"]]:
+                d = out.setdefault(date.fromisoformat(e["ts"][:10]).toordinal() - 719163, [0, 0]); d[0] += 1; d[1] += int(e["payload"].get("value_minor", 0))
+        return out
     def report(s, cid):
         """Totals only. Below the report minimum the counts are withheld, so no single shop or person can be picked out."""
         c, ev = s._all()[cid], s._valid(cid)

@@ -1,0 +1,25 @@
+{
+ "version": 1,
+ "agreed": "2026-12-24 (build section 12, lane M2; blueprint 67.14, 79.10, 93.5 and 93.6)",
+ "rule": "How a business buys an advert, from first draft to invoice. Prices live only in services/billing.py AD_PRICES; the places only in catalog/ads.v1.json. A person at LynkOmni approves every advert and every change of its words, never whoever made it. An advertiser pays only for adverts really seen, real clicks and confirmed sales, never more than its budget for the day or in all. Invalid traffic is taken off before the invoice, or paid back with a credit note after it. An issued invoice never changes.",
+ "streams": {
+  "places": {"how": ["cpm"], "places": ["discover_listing", "shop_search_sponsored", "rider_between_trips", "station_listing", "essential_offer"]},
+  "receipts": {"how": ["cpm"], "places": ["receipt_footer", "parking_receipt_footer"]},
+  "till": {"how": ["cpm"], "places": ["pos_idle", "pos_after_sale"]},
+  "dashboard": {"how": ["cpm"], "places": ["dashboard_card"]},
+  "screens": {"how": ["cpm"], "places": ["customer_display_idle", "dscreen_signage", "station_price_sign", "gate_lane_idle", "stop_board", "public_camera_page"]},
+  "listings": {"how": ["cpc"], "places": ["discover_listing", "shop_search_sponsored", "station_listing", "cctv_installer_listing", "route_services"]},
+  "suppliers": {"how": ["cpc", "share"], "places": ["reorder_promoted", "cctv_installer_listing"]},
+  "offers": {"how": ["share"], "places": ["loyalty_offer", "gate_pass_offer"]},
+  "sponsor": {"how": ["month"], "places": ["category_sponsor"]},
+  "bookings": {"how": ["share"], "places": ["booking_listing"]}
+ },
+ "not_sold": ["services_promoted"],
+ "words": {"max": 90, "promises": ["guaranteed", "risk free", "risk-free", "100%", "no risk", "miracle"], "min_shout": 5, "phone_digits": 8},
+ "days": {"longest": 365, "month": 30},
+ "look": {"hours": 24, "outcomes": ["approved", "change", "refused"], "needs_rule": ["change", "refused"]},
+ "pacing": {"ahead_minutes": 120, "low_pct": 80, "rule": "The day's budget opens evenly through the day, two hours ahead, so an advert does not spend it all in the morning."},
+ "invalid": {"burst": 5, "burst_minutes": 10, "shop_clicks": 20, "shop_pct": 30, "outcomes": ["take_off", "keep"], "rule": "The signs only ask a person to look. A shop or a device is never called dishonest: the odd clicks are taken off, and nothing else happens."},
+ "invoice": {"due_days": 14, "hold_days": 7, "rule": "One invoice a month for each advertiser, in US dollars. New showings wait when an invoice is hold_days past its due day, and start again once it is paid."},
+ "note": "Hours, minutes, percentages and days are working values."
+}

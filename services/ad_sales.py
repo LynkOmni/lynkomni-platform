@@ -1,0 +1,190 @@
+"""Selling adverts in the cloud (platform.ad_sales; build section 12, blueprint 67.14, 79.10, 93.6), on core/ad_sales.py. The advertiser's
+portal, the look before an advert shows, the odd-clicks desk and the month's invoices. What an advert showed and what it cost comes only
+from services/ads.py; this service never counts by itself, and it never takes a payment: the payment partner's answer calls paid().
+The log holds codes and whole numbers, never an advert's words."""
+import time
+
+from core import ad_sales as A
+from core.regions import COUNTRIES, country, enabled
+from services.ads import REPORT_MIN
+from services.control import COMPANY
+
+
+def _min(now): return int(time.time() if now is None else now) // 60
+
+
+class AdSales:
+    def __init__(self, platform):
+        self.p, self.c, self.ads = platform, platform.c, platform.ads
+        self.desk, self.camp, self.shops, self.n = A.Sales({}), {}, {}, 0
+        self.ads.sales = self
+
+    def _log(self, what, **more): self.c.store.append(COMPANY, "server", what, more)
+
+    def team(self, person, advertiser, shops=()):
+        """Who works for which advertiser ("staff" for LynkOmni's own people; an agency's person only with the advertiser's yes, given in
+        its own settings). shops: the advertiser's own accounts, whose clicks never count. An empty advertiser takes the person off."""
+        if not advertiser: self.desk.teams.pop(person, None); return
+        self.desk.teams[person] = advertiser
+        if shops: self.shops[advertiser] = set(shops)
+
+    def countries(self, codes):
+        out = {}
+        for k in codes:
+            if k not in COUNTRIES: continue
+            c = country(k)
+            out[k] = {"index": int(round(c.get("price_index", 1.0) * 100)), "blocked": list(c.get("blocked_ad_categories", ())), "allowed": list(c.get("allowed_ad_categories", ())), "on": bool(enabled(k, "ads"))}
+        return out
+
+    # ---- the advertiser
+    def draft(self, who, ad, i=None):
+        if i is None: self.n += 1; i = f"ad{self.n}"
+        r = self.desk.draft(who, i, ad)
+        if r: raise PermissionError(r) if r == "not_yours" else ValueError(r)
+        return i
+
+    def check(self, i, now=None):
+        a = self.desk.ads[i]
+        return A.problems(a, self.countries(a["countries"]), _min(now) // A.DAY)
+
+    def send(self, who, i, now=None):
+        a = self.desk.ads.get(i, {"countries": []})
+        r = self.desk.send(who, i, self.countries(a["countries"]), _min(now))
+        if not r: self._log("adsale.sent", ad=i)
+        return r
+
+    def words(self, who, i, words, now=None):
+        r = self.desk.words(who, i, words, _min(now))
+        if not r: self._log("adsale.words_sent", ad=i)
+        return r
+
+    def pause(self, who, i, on=True): return self._do("adsale.paused" if on else "adsale.resumed", i, self.desk.pause(who, i, on))
+    def end(self, who, i): return self._do("adsale.ended", i, self.desk.end(who, i))
+    def budget(self, who, i, day, total):
+        r = self.desk.budget(who, i, day, total, self.milli(i)[1])
+        if not r and i in self.camp: self._sync(i)
+        return self._do("adsale.budget", i, r)
+
+    def _do(self, what, i, r):
+        if not r: self._log(what, ad=i)
+        return r
+
+    def report(self, who, i):
+        """Totals only, and nothing below the smallest number that may be shown; the cost is always shown, because it is their bill."""
+        a = self.desk.ads.get(i)
+        if not a or self.desk.teams.get(who) not in (a["advertiser"], "staff"): raise PermissionError("not_yours")
+        if i not in self.camp: return {"seen": None, "clicks": None, "sales": None, "spent": 0}
+        ev = self.ads._valid(self.camp[i])
+        def n(k): x = sum(e["type"] == k for e in ev); return x if x >= REPORT_MIN else None
+        return {"seen": n("ad.impression"), "clicks": n("ad.click"), "sales": n("ad.conversion"), "spent": self.cents(i)}
+
+    # ---- LynkOmni's people look
+    def waiting(self, now=None):
+        """What waits for a person, the soonest due first, with the signs LynkAssist found (automation ads-prescreen: a draft, never a decision)."""
+        return [{"id": i, "due": self.desk.ads[i]["due"], "signs": A.signs(self.desk.ads[i]["new"] or self.desk.ads[i]["words"])} for i in self.desk.waiting()]
+
+    def look(self, who, i, outcome, rule="", why="", now=None):
+        a = self.desk.ads.get(i)
+        first = bool(a and a["state"] == "checking")
+        r = self.desk.look(who, i, outcome, rule, why, _min(now))
+        if r: return r
+        self._log("adsale.looked", ad=i, by=who, outcome=outcome, rule=rule)
+        if outcome == "approved": self._sync(i, who) if first else self._sync(i)
+        return ""
+
+    def _sync(self, i, reviewer=None):
+        """The advert as services/ads.py serves it. Its number stays the same when words or budget change."""
+        a = self.desk.ads[i]
+        if reviewer:
+            self.camp[i] = self.ads.create_campaign(a["advertiser"], a["category"], a["words"], a["countries"], a["how"], a["price"], a["total"], "USD", a["places"], a["licensed"], day_minor=a["day"] or None)
+            self.ads.review(self.camp[i], reviewer)
+            return
+        self.c.store.append(COMPANY, "server", "ad.campaign", {**self.ads._all()[self.camp[i]], "creative": a["words"], "budget_minor": a["total"], "day_minor": a["day"] or None})
+
+    # ---- showing and cost
+    def _events(self, i): return self.ads._valid(self.camp[i])
+
+    def own(self, cid):
+        """The advertiser's own shops: what they show or press never counts."""
+        i = next((k for k, v in self.camp.items() if v == cid), None)
+        return self.shops.get(self.desk.ads[i]["advertiser"], set()) if i else set()
+
+    def milli(self, i, day=None):
+        """(spent on that day, spent in all), in thousandths of a cent."""
+        a = self.desk.ads[i]
+        if i not in self.camp or a["how"] == "month": return 0, 0
+        days = self.ads.by_day({"model": a["how"]}, self._events(i))
+        return (A.spent(a, {day: days[day]}) if day in days else 0), A.spent(a, days)
+
+    def cents(self, i, day=None):
+        a = self.desk.ads[i]
+        if a["how"] != "month": return self.milli(i)[1] // 1000
+        if i not in self.camp: return 0
+        n = a["price"] * len(a["countries"])                                          # a sponsor pays each month as it starts
+        return min(a["total"], n * max(0, ((_min(None) // A.DAY if day is None else day) - a["start"]) // A.R["days"]["month"] + 1)) if (day is None or day >= a["start"]) else 0
+
+    def serves(self, cid, now=None):
+        i = next((k for k, v in self.camp.items() if v == cid), None)
+        if i is None: return True                                                     # not sold here (LynkOmni's own managed set-up)
+        at = _min(now)
+        return self.desk.running(i, at, *self.milli(i, at // A.DAY))
+
+    def alerts(self, now=None):
+        """[(advert, "low" or "ended")]: what each advertiser is told now, each once."""
+        d, out = _min(now) // A.DAY, []
+        for i in sorted(self.camp):
+            k = self.desk.tell(i, d, self.milli(i)[1])
+            if k: out.append((i, k)); self._log("adsale.told", ad=i, told=k)
+        return out
+
+    # ---- the odd-clicks desk
+    def odd(self, i):
+        ev, seen = self._events(i), {}
+        for e in ev:
+            if e["type"] == "ad.impression": seen[e["merchant"]] = seen.get(e["merchant"], 0) + 1
+        from datetime import datetime
+        done = {x for e in self.c.store.of(COMPANY, "adsale.kept") if e["payload"]["ad"] == i for x in e["payload"]["events"]}
+        rows = [[e["id"], e["merchant"], e.get("device") or "", int(datetime.fromisoformat(e["ts"].replace("Z", "+00:00")).timestamp()) // 60] for e in ev if e["type"] == "ad.click" and e["id"] not in done]
+        return A.odd(rows, seen)
+
+    def odd_decide(self, who, i, clicks, outcome, why, now=None):
+        """A person, never the one who approved the advert, takes the clicks off or lets them count."""
+        if self.desk.teams.get(who) != "staff": return "role"
+        if who == self.desk.ads[i]["by"]: return "own"
+        if outcome not in A.R["invalid"]["outcomes"]: return "outcome"
+        if not why.strip(): return "why"
+        if not clicks or not set(clicks) <= {x for f in self.odd(i) for x in f["clicks"]}: return "missing"
+        if outcome == "take_off": self.ads.take_off(self.camp[i], clicks, who, why.strip(), _min(now))
+        else: self._log("adsale.kept", ad=i, events=sorted(clicks), by=who, why=why.strip())
+        return ""
+
+    # ---- invoices
+    def close_month(self, advertiser, month, now=None):
+        """The month's one document, or None. Its number is LynkOmni's own running number, its public id the invoice kind."""
+        at = _min(now)
+        mine = [i for i in sorted(self.camp) if self.desk.ads[i]["advertiser"] == advertiser]
+        d = self.desk.close_month(advertiser, month, {i: self.cents(i, at // A.DAY) for i in mine}, at)
+        if d is None: return None
+        d["id"] = self.p.ids.assign("INV", f"adsale-{d['n']}")
+        self._log("adsale.document", n=d["n"], id=d["id"], kind=d["kind"], advertiser=advertiser, month=month, total=d["total"])
+        for l in d["lines"]:                                                          # shares go to the owners of the places; a sponsor's and the service fee are LynkOmni's
+            a = self.desk.ads[l["id"]]
+            if a["how"] != "month": self.ads.settle(self.camp[l["id"]])
+            own = l["fee"] + (l["amount"] if a["how"] == "month" else 0)
+            if own > 0: self.p.control.record_revenue(advertiser, "advertising", own, "USD", a["countries"][0])
+        return d
+
+    def paid(self, n, now=None):
+        r = self.desk.paid(n, _min(now))
+        if not r: self._log("adsale.paid", n=n)
+        return r
+
+    def documents(self, who):
+        org = self.desk.teams.get(who)
+        return [d for d in self.desk.docs if org == "staff" or d["org"] == org]
+
+    def totals(self, day=None):
+        """For the Control Center: how many adverts run, wait and are owed; totals only."""
+        a = list(self.desk.ads.values())
+        return {"running": sum(x["state"] == "approved" for x in a), "waiting": len(self.desk.waiting()), "advertisers": len({x["advertiser"] for x in a if x["state"] in ("approved", "paused")}),
+                "owed": sum(d["total"] for d in self.desk.docs if d["kind"] == "invoice" and d["paid"] is None)}

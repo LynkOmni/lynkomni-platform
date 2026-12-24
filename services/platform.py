@@ -37,6 +37,8 @@ class Platform(_Base):
         s.ads.billing = s.billing
         s.identity = StepUp()
         s.services.identity = s.identity
+        from services.ad_sales import AdSales
+        s.ad_sales = AdSales(s)                                # selling adverts: portal, looks, odd clicks and invoices (build section 12, 67.14 and 93.6)
         s.dev = DevPlatform(s.c, s.billing, s.rights)
         s.ids, s.vault, s.caps = IdAllocator(s.c.store.db), PiiVault(s.c.store.db), Capabilities(s.c.store.db)
         s.idp = IdentityPlatform(s.c, s.ids)
