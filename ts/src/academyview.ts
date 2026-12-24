@@ -5,7 +5,7 @@
  *  ts/src/academyshop.ts, which work on their own. Words live in web/academy (prefix ac_). The host binds data-act (of:ac:...) and
  *  data-in (of:ac:...). */
 import { ACADEMY_RULES, ACADEMY_SHARE_BPS } from "./academy.generated.js";
-import { acNumber } from "./academy.js";
+import { acNumber, acTidy } from "./academy.js";
 import { acSample, alEsc, alList, alSay, alWhy, LearnView } from "./academylearn.js";
 import { LiveAcademy } from "./academylive.js";
 import type { AcCourse, AcDuty, AcLesson, AcRes } from "./academylive.js";
@@ -184,7 +184,7 @@ export class AcView {
   }
   private addQ(r: Record<string, string>): AcRes {
     const c = this.cur(); if (!c) return { ok: false, why: "course" }; const kind = (r["kind"] || "one") as "one", o = (r["options"] ?? "").split(";").map((x) => x.trim()).filter(Boolean), right = (r["right"] ?? "").trim(), all: string = kind, find = (x: string): number => { const n = Number(x); return Number.isInteger(n) && n >= 1 && n <= o.length ? n - 1 : o.findIndex((y) => y.toLowerCase() === x.trim().toLowerCase()); };
-    const n = acNumber(right), yes = [this.t("ac_yes").toLowerCase(), "1"].includes(right.toLowerCase());
+    const n = acNumber(right), yes = right === "1" || acTidy(right) === acTidy(this.t("ac_yes"));
     return this.X.addQuestion(this.who, c.id, { bank: "main", kind, level: "easy", points: all === "open" ? 10 : 1, text: (r["text"] ?? "").trim(), ...(all === "one" || all === "many" ? { options: o, right: (all === "one" ? [right] : right.split(/[;,]/)).map(find) } : all === "yes_no" ? { right: right ? [yes ? 0 : 1] : [] } : all === "short" ? { words: right.split(";").map((x) => x.trim()).filter(Boolean) } : all === "number" ? { number: { is: n && n[0] % n[1] === 0n ? String(n[0] / n[1]) : right.replace(",", "."), within: "0" } } : {}) });
   }
   input(key: string, value: string): boolean {

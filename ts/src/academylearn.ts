@@ -98,8 +98,9 @@ export class LearnView {
     return `<section class="of-form"><h2>${alEsc(this.t("ac_h_title"))}</h2><p class="note">${alEsc(this.t("ac_h_rule"))}</p>${this.box("alAsk", "ask", "ac_h_label", "ac_h_eg")}<div class="acl-acts">${this.btn("help", "ac_h_find", "primary")}</div><div aria-live="polite">${out}</div></section>`;
   }
   private box(id: string, key: string, label: string, eg: string, big = false, code = false): string {
-    const at = `id="${id}" data-in="${this.c.prefix}f:${key}" data-draft placeholder="${alEsc(this.t("ac_eg_is", { x: this.t(eg) }))}"`, v = alEsc(this.f[key] ?? "");
-    return `<label class="of-field al-wide" for="${id}"><span>${alEsc(this.t(label))}</span>${big ? `<textarea class="of-note${code ? " al-code-box" : ""}" rows="${code ? 7 : 4}"${code ? ' dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" data-names="off"' : ""} ${at}>${v}</textarea>` : `<input autocomplete="off" ${at} value="${v}">`}</label>`;
+    const p = this.c.prefix, v = alEsc(this.f[key] ?? ""), ph = alEsc(this.t("ac_eg_is", { x: this.t(eg) }));
+    const inside = !big ? `<input id="${id}" autocomplete="off" data-in="${p}f:${key}" data-draft placeholder="${ph}" value="${v}">` : code ? `<textarea id="${id}" class="of-note al-code-box" rows="7" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" data-names="off" data-in="${p}f:${key}" data-draft placeholder="${ph}">${v}</textarea>` : `<textarea id="${id}" class="of-note" rows="4" data-in="${p}f:${key}" data-draft placeholder="${ph}">${v}</textarea>`;
+    return `<label class="of-field al-wide" for="${id}"><span>${alEsc(this.t(label))}</span>${inside}</label>`;
   }
 
   // ---- one lesson -------------------------------------------------------------------------------------------------------------------
