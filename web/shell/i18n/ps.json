@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
+ "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
  "texts": {
   "account_menu": "حساب",
   "action_add": "لومړی زیات کړئ",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "د میلمنو هرکلی",
   "emk_em_attend_visitor_kiosk": "د میلمنو کیوسک",
   "emk_em_essential_agent_counter": "د استازي کاونټر",
+  "emk_em_guard_gate_post": "د دروازې اپلیکېشن",
   "emk_em_guard_patrol_phone": "د ګزمې اپلیکېشن",
   "emk_em_motion_dispatch_desk": "د لېږد مېز",
   "emk_em_motion_driver_phone": "د چلوونکي اپ",
@@ -1539,7 +1540,6 @@
   "your_handle_business": "ستاسو د سوداګرۍ پېژند",
   "your_handle_partner": "ستاسو د شریک پېژند",
   "your_handle_shop": "ستاسو د هټۍ پېژند",
-  "your_handle_user": "ستاسو کارن نوم",
-  "emk_em_guard_gate_post": "د دروازې اپلیکېشن"
+  "your_handle_user": "ستاسو کارن نوم"
  }
 }

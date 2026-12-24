@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
+ "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
  "texts": {
   "account_menu": "Compte",
   "action_add": "Ajouter le premier",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "Accueil des visiteurs",
   "emk_em_attend_visitor_kiosk": "Borne visiteurs",
   "emk_em_essential_agent_counter": "Comptoir d'agent",
+  "emk_em_guard_gate_post": "Appli poste d'entrée",
   "emk_em_guard_patrol_phone": "Appli de ronde",
   "emk_em_motion_dispatch_desk": "Poste de répartition",
   "emk_em_motion_driver_phone": "Appli chauffeur",
@@ -1539,7 +1540,6 @@
   "your_handle_business": "L'identifiant de votre entreprise",
   "your_handle_partner": "Votre identifiant de partenaire",
   "your_handle_shop": "L'identifiant de votre boutique",
-  "your_handle_user": "Votre nom d'utilisateur",
-  "emk_em_guard_gate_post": "Appli poste d'entrée"
+  "your_handle_user": "Votre nom d'utilisateur"
  }
 }

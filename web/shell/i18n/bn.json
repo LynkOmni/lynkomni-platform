@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
+ "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
  "texts": {
   "account_menu": "অ্যাকাউন্ট",
   "action_add": "প্রথমটি যোগ করুন",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "অতিথি অভ্যর্থনা",
   "emk_em_attend_visitor_kiosk": "অতিথি কিয়স্ক",
   "emk_em_essential_agent_counter": "এজেন্ট কাউন্টার",
+  "emk_em_guard_gate_post": "গেট পোস্ট অ্যাপ",
   "emk_em_guard_patrol_phone": "টহল অ্যাপ",
   "emk_em_motion_dispatch_desk": "ডিসপ্যাচ ডেস্ক",
   "emk_em_motion_driver_phone": "চালকের অ্যাপ",
@@ -1539,7 +1540,6 @@
   "your_handle_business": "আপনার ব্যবসার হ্যান্ডেল",
   "your_handle_partner": "আপনার অংশীদার হ্যান্ডেল",
   "your_handle_shop": "আপনার দোকানের হ্যান্ডেল",
-  "your_handle_user": "আপনার ইউজারনেম",
-  "emk_em_guard_gate_post": "গেট পোস্ট অ্যাপ"
+  "your_handle_user": "আপনার ইউজারনেম"
  }
 }

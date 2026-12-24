@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
+ "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
  "texts": {
   "account_menu": "Hesap",
   "action_add": "İlkini ekle",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "Ziyaretçi karşılama",
   "emk_em_attend_visitor_kiosk": "Ziyaretçi kiosku",
   "emk_em_essential_agent_counter": "Temsilci tezgâhı",
+  "emk_em_guard_gate_post": "Kapı noktası uygulaması",
   "emk_em_guard_patrol_phone": "Devriye uygulaması",
   "emk_em_motion_dispatch_desk": "Sevk masası",
   "emk_em_motion_driver_phone": "Sürücü uygulaması",
@@ -1539,7 +1540,6 @@
   "your_handle_business": "İşletmenizin kullanıcı adı",
   "your_handle_partner": "Ortak kullanıcı adınız",
   "your_handle_shop": "Mağazanızın kullanıcı adı",
-  "your_handle_user": "Kullanıcı adınız",
-  "emk_em_guard_gate_post": "Kapı noktası uygulaması"
+  "your_handle_user": "Kullanıcı adınız"
  }
 }

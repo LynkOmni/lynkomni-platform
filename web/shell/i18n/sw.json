@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
+ "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
  "texts": {
   "account_menu": "Akaunti",
   "action_add": "Ongeza ya kwanza",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "Mapokezi ya wageni",
   "emk_em_attend_visitor_kiosk": "Kioski ya wageni",
   "emk_em_essential_agent_counter": "Kaunta ya wakala",
+  "emk_em_guard_gate_post": "Programu ya lango",
   "emk_em_guard_patrol_phone": "Programu ya doria",
   "emk_em_motion_dispatch_desk": "Dawati la usambazaji",
   "emk_em_motion_driver_phone": "Programu ya dereva",
@@ -1539,7 +1540,6 @@
   "your_handle_business": "Utambulisho wa biashara yako",
   "your_handle_partner": "Utambulisho wako wa mshirika",
   "your_handle_shop": "Utambulisho wa duka lako",
-  "your_handle_user": "Jina lako la mtumiaji",
-  "emk_em_guard_gate_post": "Programu ya lango"
+  "your_handle_user": "Jina lako la mtumiaji"
  }
 }

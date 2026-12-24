@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
+ "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
  "texts": {
   "account_menu": "Account",
   "action_add": "Idagdag ang una",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "Pagtanggap ng bisita",
   "emk_em_attend_visitor_kiosk": "Kiosk ng bisita",
   "emk_em_essential_agent_counter": "Counter ng ahente",
+  "emk_em_guard_gate_post": "App ng tarangkahan",
   "emk_em_guard_patrol_phone": "App ng ronda",
   "emk_em_motion_dispatch_desk": "Dispatch desk",
   "emk_em_motion_driver_phone": "App ng driver",
@@ -1539,7 +1540,6 @@
   "your_handle_business": "Ang handle ng negosyo mo",
   "your_handle_partner": "Ang partner handle mo",
   "your_handle_shop": "Ang handle ng tindahan mo",
-  "your_handle_user": "Ang username mo",
-  "emk_em_guard_gate_post": "App ng tarangkahan"
+  "your_handle_user": "Ang username mo"
  }
 }

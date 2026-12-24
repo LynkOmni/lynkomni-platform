@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
+ "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
  "texts": {
   "account_menu": "حساب",
   "action_add": "اولین را اضافه کنید",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "پذیرش مهمانان",
   "emk_em_attend_visitor_kiosk": "کیوسک مهمانان",
   "emk_em_essential_agent_counter": "پیشخوان نماینده",
+  "emk_em_guard_gate_post": "برنامهٔ دروازه",
   "emk_em_guard_patrol_phone": "برنامهٔ گشت",
   "emk_em_motion_dispatch_desk": "میز توزیع",
   "emk_em_motion_driver_phone": "برنامه راننده",
@@ -1539,7 +1540,6 @@
   "your_handle_business": "شناسه کسب‌وکار شما",
   "your_handle_partner": "شناسه همکاری شما",
   "your_handle_shop": "شناسه فروشگاه شما",
-  "your_handle_user": "نام کاربری شما",
-  "emk_em_guard_gate_post": "برنامهٔ دروازه"
+  "your_handle_user": "نام کاربری شما"
  }
 }

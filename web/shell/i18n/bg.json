@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
+ "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
  "texts": {
   "account_menu": "Профил",
   "action_add": "Добавете първия",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "Рецепция за посетители",
   "emk_em_attend_visitor_kiosk": "Киоск за посетители",
   "emk_em_essential_agent_counter": "Гише на агент",
+  "emk_em_guard_gate_post": "Приложение за портала",
   "emk_em_guard_patrol_phone": "Приложение за обход",
   "emk_em_motion_dispatch_desk": "Диспечерски пулт",
   "emk_em_motion_driver_phone": "Приложение за шофьори",
@@ -1539,7 +1540,6 @@
   "your_handle_business": "Идентификатор на бизнеса ви",
   "your_handle_partner": "Вашият партньорски идентификатор",
   "your_handle_shop": "Идентификатор на магазина ви",
-  "your_handle_user": "Потребителското ви име",
-  "emk_em_guard_gate_post": "Приложение за портала"
+  "your_handle_user": "Потребителското ви име"
  }
 }

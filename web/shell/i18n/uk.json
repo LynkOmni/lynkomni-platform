@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
+ "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
  "texts": {
   "account_menu": "Акаунт",
   "action_add": "Додати перший",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "Прийом відвідувачів",
   "emk_em_attend_visitor_kiosk": "Кіоск для відвідувачів",
   "emk_em_essential_agent_counter": "Стійка агента",
+  "emk_em_guard_gate_post": "Застосунок поста",
   "emk_em_guard_patrol_phone": "Застосунок обходу",
   "emk_em_motion_dispatch_desk": "Диспетчерський пульт",
   "emk_em_motion_driver_phone": "Застосунок водія",
@@ -1539,7 +1540,6 @@
   "your_handle_business": "Ім'я вашого бізнесу",
   "your_handle_partner": "Ваше ім'я партнера",
   "your_handle_shop": "Ім'я вашого магазину",
-  "your_handle_user": "Ваше ім'я користувача",
-  "emk_em_guard_gate_post": "Застосунок поста"
+  "your_handle_user": "Ваше ім'я користувача"
  }
 }

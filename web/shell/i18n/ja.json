@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
+ "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
  "texts": {
   "account_menu": "アカウント",
   "action_add": "最初の 1 件を追加",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "来訪者受付",
   "emk_em_attend_visitor_kiosk": "来訪者キオスク",
   "emk_em_essential_agent_counter": "代理店カウンター",
+  "emk_em_guard_gate_post": "ゲート詰所アプリ",
   "emk_em_guard_patrol_phone": "巡回アプリ",
   "emk_em_motion_dispatch_desk": "配車デスク",
   "emk_em_motion_driver_phone": "ドライバーアプリ",
@@ -1539,7 +1540,6 @@
   "your_handle_business": "あなたのビジネスのハンドル",
   "your_handle_partner": "あなたのパートナーハンドル",
   "your_handle_shop": "あなたのショップのハンドル",
-  "your_handle_user": "あなたのユーザー名",
-  "emk_em_guard_gate_post": "ゲート詰所アプリ"
+  "your_handle_user": "あなたのユーザー名"
  }
 }

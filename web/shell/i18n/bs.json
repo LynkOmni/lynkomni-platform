@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
+ "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
  "texts": {
   "account_menu": "Račun",
   "action_add": "Dodaj prvi",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "Recepcija za posjetioce",
   "emk_em_attend_visitor_kiosk": "Kiosk za posjetioce",
   "emk_em_essential_agent_counter": "Šalter agenta",
+  "emk_em_guard_gate_post": "Aplikacija za kapiju",
   "emk_em_guard_patrol_phone": "Aplikacija za obilazak",
   "emk_em_motion_dispatch_desk": "Dispečerski pult",
   "emk_em_motion_driver_phone": "Aplikacija za vozače",
@@ -1539,7 +1540,6 @@
   "your_handle_business": "Identifikator vaše kompanije",
   "your_handle_partner": "Vaš partnerski identifikator",
   "your_handle_shop": "Identifikator vaše prodavnice",
-  "your_handle_user": "Vaše korisničko ime",
-  "emk_em_guard_gate_post": "Aplikacija za kapiju"
+  "your_handle_user": "Vaše korisničko ime"
  }
 }

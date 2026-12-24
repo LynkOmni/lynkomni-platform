@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
+ "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
  "texts": {
   "account_menu": "Akun",
   "action_add": "Tambahkan yang pertama",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "Resepsionis tamu",
   "emk_em_attend_visitor_kiosk": "Kios tamu",
   "emk_em_essential_agent_counter": "Konter agen",
+  "emk_em_guard_gate_post": "Aplikasi pos gerbang",
   "emk_em_guard_patrol_phone": "Aplikasi patroli",
   "emk_em_motion_dispatch_desk": "Meja dispatch",
   "emk_em_motion_driver_phone": "Aplikasi pengemudi",
@@ -1539,7 +1540,6 @@
   "your_handle_business": "Handle bisnis Anda",
   "your_handle_partner": "Handle mitra Anda",
   "your_handle_shop": "Handle toko Anda",
-  "your_handle_user": "Nama pengguna Anda",
-  "emk_em_guard_gate_post": "Aplikasi pos gerbang"
+  "your_handle_user": "Nama pengguna Anda"
  }
 }

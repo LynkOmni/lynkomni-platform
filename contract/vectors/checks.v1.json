@@ -17,6 +17,10 @@
    "attend.was_this_you",
    "attend.visitor"
   ],
+  "lynkcheck": [
+   "device.fit",
+   "message.origin"
+  ],
   "lynkqueue": [
    "queue.ticket",
    "queue.staff_pattern"
@@ -27,10 +31,6 @@
   ],
   "support": [
    "support.caller"
-  ],
-  "lynkcheck": [
-   "device.fit",
-   "message.origin"
   ]
  },
  "cases": [

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
+ "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Dodaj pierwszy",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "Recepcja dla gości",
   "emk_em_attend_visitor_kiosk": "Kiosk dla gości",
   "emk_em_essential_agent_counter": "Stanowisko agenta",
+  "emk_em_guard_gate_post": "Aplikacja posterunku",
   "emk_em_guard_patrol_phone": "Aplikacja obchodu",
   "emk_em_motion_dispatch_desk": "Stanowisko dyspozytora",
   "emk_em_motion_driver_phone": "Aplikacja kierowcy",
@@ -1539,7 +1540,6 @@
   "your_handle_business": "Nazwa Twojej firmy",
   "your_handle_partner": "Twoja nazwa partnera",
   "your_handle_shop": "Nazwa Twojego sklepu",
-  "your_handle_user": "Twoja nazwa użytkownika",
-  "emk_em_guard_gate_post": "Aplikacja posterunku"
+  "your_handle_user": "Twoja nazwa użytkownika"
  }
 }

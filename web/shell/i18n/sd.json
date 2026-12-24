@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
+ "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
  "texts": {
   "account_menu": "اڪائونٽ",
   "action_add": "پهريون شامل ڪريو",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "مهمانن جو استقبال",
   "emk_em_attend_visitor_kiosk": "مهمانن جو ڪيوسڪ",
   "emk_em_essential_agent_counter": "ايجنٽ ڪائونٽر",
+  "emk_em_guard_gate_post": "گيٽ پوسٽ ايپ",
   "emk_em_guard_patrol_phone": "گشت ايپ",
   "emk_em_motion_dispatch_desk": "موڪلڻ واري ميز",
   "emk_em_motion_driver_phone": "ڊرائيور ايپ",
@@ -1539,7 +1540,6 @@
   "your_handle_business": "توهان جي ڪاروبار جو هينڊل",
   "your_handle_partner": "توهان جو ڀائيوار هينڊل",
   "your_handle_shop": "توهان جي دڪان جو هينڊل",
-  "your_handle_user": "توهان جو يوزر نالو",
-  "emk_em_guard_gate_post": "گيٽ پوسٽ ايپ"
+  "your_handle_user": "توهان جو يوزر نالو"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
+ "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
  "texts": {
   "account_menu": "Tài khoản",
   "action_add": "Thêm mục đầu tiên",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "Lễ tân khách",
   "emk_em_attend_visitor_kiosk": "Ki-ốt khách",
   "emk_em_essential_agent_counter": "Quầy đại lý",
+  "emk_em_guard_gate_post": "Ứng dụng chốt cổng",
   "emk_em_guard_patrol_phone": "Ứng dụng tuần tra",
   "emk_em_motion_dispatch_desk": "Bàn điều phối",
   "emk_em_motion_driver_phone": "Ứng dụng tài xế",
@@ -1539,7 +1540,6 @@
   "your_handle_business": "Tên định danh doanh nghiệp của bạn",
   "your_handle_partner": "Tên định danh đối tác của bạn",
   "your_handle_shop": "Tên định danh cửa hàng của bạn",
-  "your_handle_user": "Tên người dùng của bạn",
-  "emk_em_guard_gate_post": "Ứng dụng chốt cổng"
+  "your_handle_user": "Tên người dùng của bạn"
  }
 }

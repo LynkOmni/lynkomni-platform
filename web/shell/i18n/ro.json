@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
+ "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
  "texts": {
   "account_menu": "Cont",
   "action_add": "Adăugați primul",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "Recepția vizitatorilor",
   "emk_em_attend_visitor_kiosk": "Chioșc pentru vizitatori",
   "emk_em_essential_agent_counter": "Ghișeu de agent",
+  "emk_em_guard_gate_post": "Aplicația postului de poartă",
   "emk_em_guard_patrol_phone": "Aplicația de rond",
   "emk_em_motion_dispatch_desk": "Pupitru de dispecerat",
   "emk_em_motion_driver_phone": "Aplicația șoferului",
@@ -1539,7 +1540,6 @@
   "your_handle_business": "Identificatorul firmei",
   "your_handle_partner": "Identificatorul partenerului",
   "your_handle_shop": "Identificatorul magazinului",
-  "your_handle_user": "Numele tău de utilizator",
-  "emk_em_guard_gate_post": "Aplicația postului de poartă"
+  "your_handle_user": "Numele tău de utilizator"
  }
 }

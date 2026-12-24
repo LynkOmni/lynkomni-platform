@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
+ "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
  "texts": {
   "account_menu": "الحساب",
   "action_add": "أضف الأول",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "استقبال الزوار",
   "emk_em_attend_visitor_kiosk": "كشك الزوار",
   "emk_em_essential_agent_counter": "مكتب الوكيل",
+  "emk_em_guard_gate_post": "تطبيق البوابة",
   "emk_em_guard_patrol_phone": "تطبيق الدورية",
   "emk_em_motion_dispatch_desk": "مكتب التوزيع",
   "emk_em_motion_driver_phone": "تطبيق السائق",
@@ -1539,7 +1540,6 @@
   "your_handle_business": "معرّف نشاطك التجاري",
   "your_handle_partner": "معرّفك كشريك",
   "your_handle_shop": "معرّف متجرك",
-  "your_handle_user": "اسم المستخدم الخاص بك",
-  "emk_em_guard_gate_post": "تطبيق البوابة"
+  "your_handle_user": "اسم المستخدم الخاص بك"
  }
 }

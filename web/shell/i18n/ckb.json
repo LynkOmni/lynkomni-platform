@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
+ "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
  "texts": {
   "account_menu": "هەژمار",
   "action_add": "یەکەم زیاد بکە",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "پێشوازی میوانان",
   "emk_em_attend_visitor_kiosk": "کیۆسکی میوانان",
   "emk_em_essential_agent_counter": "مێزی بریکار",
+  "emk_em_guard_gate_post": "ئەپی دەروازە",
   "emk_em_guard_patrol_phone": "ئەپی پاسەوانی",
   "emk_em_motion_dispatch_desk": "مێزی ناردن",
   "emk_em_motion_driver_phone": "ئەپی شۆفێر",
@@ -1539,7 +1540,6 @@
   "your_handle_business": "ناسێنەری بازرگانییەکەت",
   "your_handle_partner": "ناسێنەری هاوبەشییەکەت",
   "your_handle_shop": "ناسێنەری دوکانەکەت",
-  "your_handle_user": "ناوی بەکارهێنەری تۆ",
-  "emk_em_guard_gate_post": "ئەپی دەروازە"
+  "your_handle_user": "ناوی بەکارهێنەری تۆ"
  }
 }

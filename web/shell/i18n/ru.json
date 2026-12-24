@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
+ "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
  "texts": {
   "account_menu": "Аккаунт",
   "action_add": "Добавить первый",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "Приём посетителей",
   "emk_em_attend_visitor_kiosk": "Киоск для посетителей",
   "emk_em_essential_agent_counter": "Стойка агента",
+  "emk_em_guard_gate_post": "Приложение поста",
   "emk_em_guard_patrol_phone": "Приложение обхода",
   "emk_em_motion_dispatch_desk": "Диспетчерский пульт",
   "emk_em_motion_driver_phone": "Приложение водителя",
@@ -1539,7 +1540,6 @@
   "your_handle_business": "Имя вашего бизнеса",
   "your_handle_partner": "Ваше имя партнёра",
   "your_handle_shop": "Имя вашего магазина",
-  "your_handle_user": "Ваше имя пользователя",
-  "emk_em_guard_gate_post": "Приложение поста"
+  "your_handle_user": "Ваше имя пользователя"
  }
 }

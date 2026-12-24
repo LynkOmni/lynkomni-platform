@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
+ "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
  "texts": {
   "account_menu": "Account",
   "action_add": "Add the first one",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "Visitor reception",
   "emk_em_attend_visitor_kiosk": "Visitor kiosk",
   "emk_em_essential_agent_counter": "Agent counter",
+  "emk_em_guard_gate_post": "Gate post app",
   "emk_em_guard_patrol_phone": "Patrol app",
   "emk_em_motion_dispatch_desk": "Dispatch desk",
   "emk_em_motion_driver_phone": "Driver app",
@@ -1539,7 +1540,6 @@
   "your_handle_business": "Your business handle",
   "your_handle_partner": "Your partner handle",
   "your_handle_shop": "Your shop handle",
-  "your_handle_user": "Your username",
-  "emk_em_guard_gate_post": "Gate post app"
+  "your_handle_user": "Your username"
  }
 }

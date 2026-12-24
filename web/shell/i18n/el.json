@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
+ "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
  "texts": {
   "account_menu": "Λογαριασμός",
   "action_add": "Προσθήκη του πρώτου",
@@ -178,6 +178,7 @@
   "emk_em_attend_reception": "Υποδοχή επισκεπτών",
   "emk_em_attend_visitor_kiosk": "Περίπτερο επισκεπτών",
   "emk_em_essential_agent_counter": "Γκισέ πράκτορα",
+  "emk_em_guard_gate_post": "Εφαρμογή πύλης",
   "emk_em_guard_patrol_phone": "Εφαρμογή περιπολίας",
   "emk_em_motion_dispatch_desk": "Θέση αποστολών",
   "emk_em_motion_driver_phone": "Εφαρμογή οδηγού",
@@ -1539,7 +1540,6 @@
   "your_handle_business": "Το αναγνωριστικό της επιχείρησής σας",
   "your_handle_partner": "Το αναγνωριστικό συνεργάτη σας",
   "your_handle_shop": "Το αναγνωριστικό του καταστήματός σας",
-  "your_handle_user": "Το όνομα χρήστη σας",
-  "emk_em_guard_gate_post": "Εφαρμογή πύλης"
+  "your_handle_user": "Το όνομα χρήστη σας"
  }
 }

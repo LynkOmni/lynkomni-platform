@@ -2,6 +2,107 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.343.0 (2026-12-24)
+Practice places and the record page (lane M1, section 11).
+- Up to five made-up businesses for each app, each with its own clock. A real card number is refused.
+
+## v0.342.0 (2026-12-24)
+LynkDev's screens (lane M1, section 11).
+- Apps, keys, every request with its reason and fix, and Try a request, in the Business app and on the owner's computer.
+
+## v0.341.0 (2026-12-24)
+LynkDev's engine (lane M1, section 11).
+- Apps, keys, a business's permission by name, one front door for every API, limits, and signed notices. Practice only for now.
+
+## v0.340.0 (2026-12-24)
+Even spacing on the website (lane M1).
+- The blank gaps between sections are gone.
+
+## v0.339.0 (2026-12-24)
+The Hardware page in the Business app (lane M1, DRIVER UPDATE).
+- Find your devices, test, move, replace or remove them, and fix a warning. It runs on practice hardware until LynkDriver is installed on a real device.
+
+## v0.338.0 (2026-12-24)
+Chat Button, Buy Button, picture guides and ordering hardware (lane M1).
+- Plain links for a business's own website, with no script and no cookies.
+
+## v0.337.0 (2026-12-24)
+Is It Real? and Report a fake (lane M1, LynkCheck).
+- Check a link, an address or a message on your own device; nothing pasted is sent or kept.
+
+## v0.336.0 (2026-12-24)
+Works with LynkOmni, and the camera planner (lane M1).
+- Forty-one kinds of hardware with their open standards, and a planner for cameras, disk space and internet speed.
+
+## v0.335.0 (2026-12-24)
+Where adverts may stand, and a sample advert (lane M1).
+- Ten new places, 29 more screens that never show adverts, and what an advert is never chosen from: where you are, a plate, a face, video or sound.
+
+## v0.334.0 (2026-12-24)
+One email template and how emails are sent (lane M1).
+- Seventy-five emails have their words in every language, in light and dark, with no tracking. For the owner to look at (REMINDER item 21).
+
+## v0.333.0 (2026-12-24)
+Comparisons, LynkAssist's quality page, and page owners (lane M1).
+- LynkOmni beside paper, spreadsheets, separate apps and online-only tills, with its own weak sides shown and no company named.
+
+## v0.332.0 (2026-12-24)
+The facts page and the claims check (lane M1, SEO UPDATE).
+- Every public sentence with a number or a promise must name its proof, or nothing is published.
+
+## v0.331.0 (2026-12-24)
+The website as real published pages (lane M1).
+- One command writes every page in every language as its own file, readable without scripts, with its sitemaps and redirects. It goes online when the cloud account is open.
+
+## v0.330.0 (2026-12-24)
+LynkOmni Lite in the browser (lane M1, LITE UPDATE).
+- It installs from the browser, works without internet, carries only your languages, and light mode comes on by itself on a weak device.
+
+## v0.329.0 (2026-12-24)
+Free business templates (lane M1).
+- Eight papers, from an invoice to a timesheet, printed or saved as PDF, Word, Excel or CSV. Nothing typed is kept.
+
+## v0.328.0 (2026-12-24)
+Glossary and Industries (lane M1).
+- Sixteen business words explained, and eight kinds of business.
+
+## v0.327.0 (2026-12-24)
+Free tools (lane M1).
+- A QR code maker, a margin calculator and a loan calculator.
+
+## v0.326.0 (2026-12-24)
+Pricing, comparing and availability pages (lane M1).
+- Every product has its own pricing page and a page for each plan feature. Compare Products and Availability join them, and Croatian pages live at /hr-hr because /hr is LynkHR's.
+
+## v0.325.0 (2026-12-24)
+LynkVote's six public pages (lane M1, #460).
+- How voting is secured, a demo vote, checking a result, the directory, the oversight board and the transparency report.
+
+## v0.324.0 (2026-12-24)
+LynkCart in full for section 7, and a shop's public side (lane M3, #457).
+- The basket shows one summary that adds up exactly: items, codes, tax, delivery, a tip, gift cards and store credit. Subscriptions are told before each payment and never take more than was agreed.
+- Sellers get links, codes, subscriptions, a fair test of two layouts and their own web address. Search, the product feed and AI readers stay off until the seller switches them on.
+- LynkCart's 20 hard tasks passed.
+
+## v0.323.0 (2026-12-24)
+LynkGuard's gate post (lane M4, #455).
+- A guard checks the pass, the driver and the seal at the gate, online or offline. A manager approves a difference with their own PIN.
+
+## v0.322.0 (2026-12-24)
+On every map, your hand wins (Lynk Build E, #451).
+- You can move and zoom at any moment while being guided, see the whole route or each turn, and go back to guidance in one tap.
+- A way starts at a green round mark and ends at a red pin, on every map style.
+
+## v0.321.0 (2026-12-24)
+LynkMedix joined with the other services, piece 2 (the MED session, #458).
+- Its twelve journeys run with other services: each step once, and a named person gets the task when a service is off. No private health fact crosses.
+
+## v0.320.0 (2026-12-24)
+Every way to connect a provider, in the Partner Hub (pull request #461; owner, 15:44).
+- Seventeen ways to connect, from an API or files to a person, so every provider in the directory can be added and tested. Staff can also add one that is not listed.
+- The providers stand in a section for each service, with one for general use.
+- A provider without LynkOmni's own steps for it can be tested and put under contract, but never switched on.
+
 ## v0.319.0 (2026-12-24)
 Contract version 24 (Lynk Build M): names of places that change, cancelled signatures, and six more trackers.
 - When a street, town or country gets a new name, every business with a record there is told by an event, never with the name itself. A wrong name can now be taken back by a second person, and a place that was joined, split or removed points to what it became.
