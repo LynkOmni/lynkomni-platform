@@ -20,7 +20,7 @@ import { loadPrefs } from "../../../ts/src/soundprefs.js";
 import { MapView } from "../../../ts/src/mapview.js";
 
 declare const DATA: Build & { map: { currency: string; tiers: string[]; cents: number[]; features: TierFeatures[] | null; yearMonths: number; best: string; apiFree: number; api: [string, number][] } };
-const STAGES = ["explore", "place", "style", "route", "border", "guide", "lost", "arrived", "track", "unit", "plans"] as const;
+const STAGES = ["explore", "place", "style", "route", "border", "guide", "lost", "arrived", "track", "unit", "team", "areas", "day", "sales", "files", "changes", "plans"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "explore", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -67,7 +67,7 @@ function main(): void {
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) { V.act(b.dataset["act"] ?? ""); seen(); } });
   document.addEventListener("submit", (e) => { if ((e.target as HTMLElement).matches("[data-map-find]")) { e.preventDefault(); V.act("map:find"); } });
   document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement; if (i.matches("[data-in]:not(select)")) V.input(i.dataset["in"] ?? "", i.value); });
-  document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement; if (i.matches("select[data-in]")) V.input(i.dataset["in"] ?? "", i.value); });
+  document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement; if (i.matches("select[data-in]")) V.input(i.dataset["in"] ?? "", i.value); else if (i.matches("[data-map-file]")) { const f = (e.target as HTMLInputElement).files?.[0]; if (f) void f.text().then((x) => V.file(x, f.name)); } });
   $("#panel").addEventListener("change", (e) => { if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); }, 400);
   fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 400);

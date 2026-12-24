@@ -211,6 +211,10 @@ export class LiveMap {
     this.note(x.by, "area_added", id);
     return { ok: true, id };
   }
+  removeArea(id: string, by: string): MpRes {
+    if (!this.may(by, "areas")) return mpNo("not_allowed"); const i = this.areas.findIndex((a) => a.id === id); if (i < 0) return mpNo("not_there");
+    this.areas.splice(i, 1); this.note(by, "area_removed", id); return { ok: true, id };
+  }
   /** What delivery to a door costs here: the cheaper of two that overlap, named; a no-go area wins; nothing is guessed outside. */
   deliverTo(at: LocPlace, currency: string): { ok: true; area: string; name: string; minor: number; currency: string } | { ok: false; why: "outside" | "no_go" } {
     const here = this.areas.filter((a) => locInZone(at, { shape: "polygon", points: a.points }));
