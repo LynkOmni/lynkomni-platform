@@ -9355,5 +9355,19 @@
  "dp_empty_place": "This place is empty.",
  "dp_x_wrong_fields": "Some fields are missing, wrong or not known here. Look at the list of fields of this permission.",
  "dp_x_refused": "The service itself said no. Read its reason and change the request.",
- "dp_why_wrong_fields": "Some fields are missing, wrong or not known here. Look at the list of fields of this permission."
+ "dp_why_wrong_fields": "Some fields are missing, wrong or not known here. Look at the list of fields of this permission.",
+ "of_page_dev_signin": "Sign-in for your app",
+ "dp_rule_dev_signin": "People sign in to your app with their LynkOmni account. They see each fact you ask for and say yes or no.",
+ "dp_si_back": "Addresses people go back to, one on each line",
+ "dp_si_why": "Why you ask, in words people will read",
+ "dp_si_facts": "Facts you ask for",
+ "dp_si_server": "My app has its own server that can keep a secret",
+ "dp_si_out": "Address we tell when someone signs out (optional)",
+ "dp_si_wait": "Until LynkOmni has checked this, only your own team can sign in.",
+ "dp_si_button": "The button for your website",
+ "dp_si_bad_back": "Each address starts with https and has no star and nothing after #.",
+ "dp_si_bad_why": "Write the reason in 10 to 200 characters.",
+ "dp_si_name": "Display name",
+ "dp_si_adult": "Adult or not",
+ "dp_si_continue": "Continue with LynkOmni"
 }

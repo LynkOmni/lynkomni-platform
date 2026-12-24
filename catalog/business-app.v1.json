@@ -1409,6 +1409,7 @@
     "dev_agents",
     "dev_rules",
     "dev_file",
+    "dev_signin",
     "dev_places",
     "dev_record",
     "dev_notices",

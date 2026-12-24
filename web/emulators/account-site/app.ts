@@ -18,6 +18,8 @@ import type { Access, AccessState } from "../../../ts/src/permissions.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { signUpHtml, signInHtml, recoverHtml, lostPhoneHtml, securityHtml, waysStart, waysAct, waysInput, waysTyped, stepUpHtml, stepUpOpen } from "../../../ts/src/waysview.js";
 import type { WaysLook } from "../../../ts/src/waysview.js";
+import { elAppsHtml, elYesHtml } from "../../../ts/src/elsewhereview.js";
+import type { ElApp, ElShown } from "../../../ts/src/elsewhereview.js";
 import { outsideShown } from "../../../ts/src/waysin.js";
 import { codeFieldHtml, wireCodes } from "../../../ts/src/codefield.js";
 import { phoneFieldHtml, wireFields, countryNamer, type FieldCtx } from "../../../ts/src/fields.js";
@@ -95,8 +97,8 @@ type Overlay = null | "launcher" | "account" | "globe" | "cmd" | "help" | "bell"
 const VIEWS = ["universal", "phone.touch", "tablet.touch", "computer.touch", "computer.pointer"] as const;
 const SIZE_OF_CLASS: Record<string, Viewport> = { phone: "phone", watch: "phone", voice: "phone", tablet: "tablet", eink: "tablet", computer: "computer", tv: "computer" };
 const TEST_VIEW: Record<string, string> = { computer: "computer.pointer", tablet: "tablet.touch", phone: "phone.touch", phone_side: "phone.touch" };
-type Screen = "signin" | "signup" | "recover" | "pay" | Page;
-const SCREENS: Screen[] = ["signin", "signup", "recover", ...PAGES, "pay"];
+type Screen = "signin" | "signup" | "recover" | "authorize" | "pay" | Page;
+const SCREENS: Screen[] = ["signin", "signup", "recover", "authorize", ...PAGES, "pay"];
 /** Sample credential ids in the one public id format (core/ids.py: valid check digits; tests/test_emulators.py checks every id written here). */
 const SAMPLE_CRD = ["LOCRD-0001-0002-0015", "LOCRD-0001-0002-0023", "LOCRD-0001-0002-0031", "LOCRD-0001-0002-0049", "LOCRD-0001-0002-0056", "LOCRD-0001-0002-0064", "LOCRD-0001-0002-0072", "LOCRD-0001-0002-0080"];
 // The sample account opened before the LynkLedger and LynkDash name changes, so its owner sees each one-time notice once.
@@ -384,7 +386,7 @@ function doLock(by: "in_person" | "not_me" | "assist"): void {
 }
 
 // ---------------------------------------------------------------- navigation
-const signedIn = (): boolean => !["signin", "signup", "recover"].includes(S.screen);
+const signedIn = (): boolean => !["signin", "signup", "recover", "authorize"].includes(S.screen);
 /** The personal account frame (INTERFACE UPDATE 73.9): the five places, the pages of the open one, the one Scan and the pay focus
  *  frame are drawn only by ts/src/personframe.ts on catalog/person-app.v1.json. */
 // Saved posts (section 7): LynkBlog posts kept on this device (ts/src/savedposts.ts); the sample's packs and the cloud's later
@@ -403,7 +405,7 @@ const pageLayout = () => layoutFor(DEVICES, { interface: S.choice?.interface ?? 
 const placeMenu = (look: "row" | "column" | "list"): string => placeMenuHtml(personLook(), { page: S.screen, look, of: (p) => ({ label: t(`page_${p}`), icon: PAGE_ICON[p as Page] ?? "ui-grid" }) });
 const PAGE_ICON: Record<Page, string> = { overview: "ui-home", profile: "ui-user", security: "ui-lock", businesses: "ui-grid", orders: "ui-cart", transactions: "ui-receipt", wallet: "ui-pay-wallet", billing: "ui-pay-card", memberships: "ui-check", privacy: "ui-doc", permissions: "ui-lock", notifications: "ui-bell", support: "ui-info", payslips: "ui-doc", payments: "ui-pay-instant", start: "ui-bolt", storefront: "ui-cart", trips: "ui-globe", collect: "ui-qr", messages: "product-chat", assist: "product-assist",
   attendance: "product-attend", tickets: "product-queue", answers: "product-survey", panel: "product-survey", invoices: "product-inv", buyers: "product-stock", scan: "ui-qr", me: "ui-user", saved: "ui-doc" };
-const screenPath = (): string => (S.screen === "signin" ? "/sign-in" : S.screen === "signup" ? "/sign-up" : S.screen === "recover" ? "/recover" : S.screen === "pay" ? "/pay" : pagePath(S.screen));
+const screenPath = (): string => (S.screen === "signin" ? "/sign-in" : S.screen === "signup" ? "/sign-up" : S.screen === "recover" ? "/recover" : S.screen === "authorize" ? "/authorize" : S.screen === "pay" ? "/pay" : pagePath(S.screen));
 const sync = (): SyncInfo => ({ link: S.link, pending: S.pending, lastSync: S.lastSync, dataSaver: false, forcedOffline: false });
 const statePic = (kind: StateKind): Pic | null => {
   const id = STATE_PICTURE[kind];
@@ -508,6 +510,18 @@ const off = (s: string): string => `<span class="status-off">${icon("ui-info")}<
 const authMark = (): string => `<div class="auth-mark">${brandMark(DATA.brand.places, "auth-onboarding", S.theme === "dark", "mark")}</div>`;
 function authSignIn(): string { wySync(); return authMark() + signInHtml(wyLook(), WY); }
 function authSignUp(): string { wySync(); return authMark() + signUpHtml(wyLook(), WY); }
+/** Continue with LynkOmni (build section 11): a made-up app asks, the person says yes to each fact, and the app joins their list. */
+const EL = { pick: new Set<string>(), apps: [] as ElApp[], told: "" };
+const EL_APP = { app: "book-club", name: "Book Club", site: "bookclub.example.com" };
+const elAsk = (): ElShown => ({ app: EL_APP.name, purpose: "So your books are there on every device.", goesTo: EL_APP.site, teamOnly: false, me: { name: t("person_name"), username: S.signUp.username || "grace.k" },
+  facts: [{ fact: "name", needed: true, value: t("person_name") }, { fact: "email", needed: false, value: "grace@example.com" }, { fact: "adult", needed: false, value: "" }] });
+function elAct(k: string, v: string): void {
+  if (k === "pick") { if (EL.pick.has(v)) EL.pick.delete(v); else EL.pick.add(v); return; }   // the tick already shows it: nothing is drawn again
+  else if (k === "show") { EL.pick.clear(); EL.told = ""; S.screen = "authorize"; }
+  else if (k === "stop") { EL.apps = EL.apps.filter((a) => a.app !== v); EL.told = t("wy_el_stopped", { app: EL_APP.name }); record("ConsentWithdrawn", "server", { scope: "developer-app" }); }
+  else { if (k === "yes") { EL.apps = [{ app: EL_APP.app, name: EL_APP.name, facts: ["name", ...EL.pick], since: dateOf(T_NOW()) }]; EL.told = t("wy_el_signed", { app: EL_APP.name }); record("ConsentGranted", "server", { scope: "developer-app" }); record("SignedInElsewhere", "server", { app: EL_APP.app }); } S.screen = "security"; }
+  draw();
+}
 function authRecover(): string { wySync(); return `${authMark()}<div class="wy-stack">${recoverHtml(wyLook(), WY)}${WY.rc.problem === "lost_phone" ? lostPhoneHtml(wyLook(), WY) : ""}</div>`; }
 
 // ---------------------------------------------------------------- the one Scan and the pay focus frame
@@ -562,6 +576,7 @@ function page(): string {
     case "signin": return authSignIn();
     case "signup": return authSignUp();
     case "recover": return authRecover();
+    case "authorize": return authMark() + elYesHtml(wyLook(), elAsk(), EL.pick);
     case "saved": return `${pageTitle("saved")}<div class="sp">${SPV.open ? spReadHtml(spView(), spLook()) : spListHtml(spView(), spLook())}</div>`;
     case "scan": return `${pageTitle("scan")}${oneScanHtml(personLook(), { ...S.scan, online: S.link !== "offline", samples: SCAN_SAMPLES })}`;
     case "me": return `${pageTitle("me")}<div class="card"><h2>${esc(t("person_name"))}</h2><p class="muted"><span dir="ltr">@${esc(S.signUp.username || "grace.k")}</span></p><div class="lynkid-box"><span>${esc(maskId(LYNKID))}</span></div></div>${S.size === "computer" ? "" : `<div class="card pn-mecard">${placeMenu("list")}</div>`}`;
@@ -589,6 +604,7 @@ function page(): string {
       <div class="card"><h2>${esc(t("active_sessions"))}</h2>${rows(S.sessions.map((s) => kv(esc(t("session_line", { site: t(`site_${s.site}`), device: t(s.device), place: t(s.place) })), esc(whenOf(s.at)), `<button class="secondary" data-act="session:revoke:${s.tail}">${esc(t("remove"))}</button>`)))}<div class="actions"><button class="secondary" data-act="session:all">${icon("ui-signout")}<span>${esc(t("sign_out_everywhere"))}</span></button></div></div>
       <div class="card"><h2>${esc(t("recent_events"))}</h2><ul class="evlist">${S.secEvents.slice(0, 8).map((e) => `<li><span class="t">${esc(whenOf(e.at))}</span><span class="w">${esc(t(SECURITY_EVENT_KEY[e.type] ?? e.type))}</span></li>`).join("")}</ul></div>
       <div class="card"><h2>${esc(t("recovery_settings"))}</h2>${rows([ok(t("recovery_code_set")) + `<button class="secondary" data-act="recovery:newcode">${esc(t("new_recovery_code"))}</button>`, kv(esc(t("backup_contact")), "•••• 2210"), kv(esc(t("second_device")), S.passkeys.length > 1 ? ok(t("verified")) : wait(t("not_yet")))])}</div>
+      <div class="card wide">${EL.told ? noticeHtml(t, { level: "success", text: EL.told }) : ""}${elAppsHtml(wyLook(), EL.apps, t("revoke"))}</div>
       <div class="card wide"><h2>${esc(t("connected_apps"))}</h2>${S.consents.length ? rows(S.consents.map((c, i) => { const st = consentState(c, now); return kv(esc(`${c.scope}: ${c.purpose}`), st === "ending_soon" ? wait(t("consent_ending", { n: Math.ceil((c.expires - now) / DAY) })) : st === "active" ? ok(t("consent_active", { when: dateOf(c.expires) })) : off(t("ev_consent_withdrawn")), st === "active" || st === "ending_soon" ? `<button class="secondary" data-act="consent:withdraw:${i}">${esc(t("revoke"))}</button>` : ""); })) : `<p class="muted">${esc(t("no_connected_apps"))}</p>`}</div>
     </div>`;
     case "businesses": return `${pageTitle("businesses")}<div class="cards">
@@ -986,6 +1002,7 @@ function act(a: string): void {
       const tail = v.replace(/^revoke:/, ""); S.sessions = S.sessions.filter((s) => s.tail !== tail); secEvent("SessionRevoked"); draw(); return;
     }
     case "recovery": if (v === "newcode") { stepUp(a); } return;
+    case "el": { const [k = "", id = ""] = v.split(":"); elAct(k, id); return; }
     case "consent": { const i = Number(v.replace(/^withdraw:/, "")); const c = S.consents[i]; if (c) { c.withdrawn = now; secEvent("ConsentWithdrawn"); } draw(); return; }
     case "stepup": {
       if (v === "ok") { const then = S.stepup?.then ?? ""; S.stepup = { ok: true, then }; S.overlay = null;
@@ -1103,7 +1120,7 @@ function init(): void {
   sel.insertAdjacentHTML("afterbegin", Object.entries(PACKS).map(([code, p]) => `<option value="${esc(code)}" lang="${esc(code)}" dir="${p.dir}">${esc(p.native)}</option>`).join(""));
   sel.value = "en";
   sel.addEventListener("change", (e) => { S.lang = pick(Object.keys(PACKS).concat(["xx", "xx-rtl"]), (e.target as HTMLSelectElement).value, S.lang); draw(); });
-  $("#stateButtons").innerHTML = SCREENS.map((k) => `<button type="button" data-state="${k}">${esc(k === "signin" ? "Sign in" : k === "signup" ? "Sign up" : k === "recover" ? "Recover" : k)}</button>`).join("");
+  $("#stateButtons").innerHTML = SCREENS.map((k) => `<button type="button" data-state="${k}">${esc(k === "signin" ? "Sign in" : k === "signup" ? "Sign up" : k === "recover" ? "Recover" : k === "authorize" ? "Sign in to another app" : k)}</button>`).join("");
   $("#stateButtons").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("button[data-state]"); if (b) { const picked = SCREENS.find((k) => k === b.dataset["state"]); if (picked) { S.screen = picked; S.overlay = null; if (picked === "pay") S.pay = { step: "review", way: "", ref: "LOLST-2026-1222-0014", at: 0 }; if (picked === "recover") { S.recover = { otherDevice: null, hasCode: null, started: null }; Object.assign(WY.rc, waysStart(T_NOW(), wySample).rc); } if (picked === "signup") { S.signUp = {}; S.username = ""; S.cloud = null; WY.su.done = []; WY.su.start = null; WY.out.provider = null; WY.out.cancelled = null; WY.su.ageOk = false; WY.su.ageConfirm = false; WY.su.birth = { d: "", m: "", y: "" }; } if (picked === "signin") { WY.si.step = "who"; WY.si.via = null; WY.out.provider = null; WY.out.cancelled = null; } draw(); } } });
   $("#display").addEventListener("click", (e) => {   // Ask now on the Permissions page (the gate shows LynkOmni's card first)
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-pm^="ask:"]');
@@ -1132,7 +1149,7 @@ function init(): void {
     if (el.dataset["in"] === "pn:code") { S.scan.text = el.value; return; }
     if (el.id === "usernameIn") { act(`username:${el.value}`); const inp = $<HTMLInputElement>("#usernameIn"); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
   });
-  $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["act"]?.startsWith("toggle:")) act(el.dataset["act"]); });
+  $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["act"]?.startsWith("toggle:") || el.dataset["act"]?.startsWith("el:pick:")) act(el.dataset["act"]); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && !(e.target as HTMLElement).matches("input,select,textarea")) { e.preventDefault(); act("shell:search"); }
     if (e.key === "Enter" && (e.target as HTMLElement).dataset?.["in"] === "chat") { e.preventDefault(); S.pcDraft = (e.target as HTMLInputElement).value; pcSend(); return; }

@@ -6,7 +6,7 @@ from urllib.parse import urlencode, urlsplit
 from core import developers as D
 
 with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "sign-in-elsewhere.v1.json"), encoding="utf-8") as _f: REG = json.load(_f)
-LIM, FACTS, ISSUER = REG["limits"], REG["facts"], REG["issuer"]
+LIM, FACTS, ISSUER, STAY = REG["limits"], REG["facts"], REG["issuer"], REG["stay"]["scope"]
 b64 = lambda raw: base64.urlsafe_b64encode(raw).rstrip(b"=").decode()
 unb64 = lambda s: base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
 
@@ -20,7 +20,7 @@ def redirect_problem(url, test=False):
 
 def facts(scope):
     """The facts a request names, in the register's order; ValueError for one LynkOmni never gives."""
-    asked = set((scope or "").split())
+    asked = set((scope or "").split()) - {STAY}
     if "openid" not in asked: raise ValueError("openid")
     if asked - set(FACTS): raise ValueError(sorted(asked - set(FACTS))[0])
     return [f for f in FACTS if f in asked]
@@ -47,28 +47,56 @@ def public(key):
     return {**j, "use": "sig", "alg": "ES256", "kid": b64(hashlib.sha256(json.dumps(j, sort_keys=True, separators=(",", ":")).encode()).digest())}
 
 
-def sign(key, claims, typ="JWT"):
+def _signed(key, head, claims):
     from cryptography.hazmat.primitives import hashes
     from cryptography.hazmat.primitives.asymmetric import ec, utils
-    head = ".".join(b64(json.dumps(x, separators=(",", ":"), ensure_ascii=False).encode()) for x in ({"alg": "ES256", "kid": public(key)["kid"], "typ": typ}, claims))
-    r, s = utils.decode_dss_signature(_private(key).sign(head.encode(), ec.ECDSA(hashes.SHA256()))); return head + "." + b64(r.to_bytes(32, "big") + s.to_bytes(32, "big"))
-
-
-def read(token, keys):
-    """What another company's app does with an answer: the claims when one of LynkOmni's public keys signed them, else None."""
+    text = ".".join(b64(json.dumps(x, separators=(",", ":"), ensure_ascii=False).encode()) for x in (head, claims))
+    r, s = utils.decode_dss_signature(_private(key).sign(text.encode(), ec.ECDSA(hashes.SHA256()))); return text + "." + b64(r.to_bytes(32, "big") + s.to_bytes(32, "big"))
+def _checked(token, jwk):
+    """The claims when this public key signed them with ES256, else None. The key never comes from the token's own words except in a proof."""
     from cryptography.exceptions import InvalidSignature
     from cryptography.hazmat.primitives import hashes
     from cryptography.hazmat.primitives.asymmetric import ec, utils
     try:
-        a, b, c = token.split("."); head, sig = json.loads(unb64(a)), unb64(c); k = next(k for k in keys if k["kid"] == head["kid"])
-        if head["alg"] != "ES256" or len(sig) != 64: return None
-        pub = ec.EllipticCurvePublicNumbers(int.from_bytes(unb64(k["x"]), "big"), int.from_bytes(unb64(k["y"]), "big"), ec.SECP256R1()).public_key()
+        a, b, c = token.split("."); sig = unb64(c)
+        if json.loads(unb64(a)).get("alg") != "ES256" or len(sig) != 64: return None
+        pub = ec.EllipticCurvePublicNumbers(int.from_bytes(unb64(jwk["x"]), "big"), int.from_bytes(unb64(jwk["y"]), "big"), ec.SECP256R1()).public_key()
         pub.verify(utils.encode_dss_signature(int.from_bytes(sig[:32], "big"), int.from_bytes(sig[32:], "big")), f"{a}.{b}".encode(), ec.ECDSA(hashes.SHA256())); return json.loads(unb64(b))
-    except (InvalidSignature, StopIteration, ValueError, KeyError, TypeError): return None
+    except (InvalidSignature, AttributeError, KeyError, TypeError, ValueError): return None
+def sign(key, claims, typ="JWT"): return _signed(key, {"alg": "ES256", "kid": public(key)["kid"], "typ": typ}, claims)
+def read(token, keys):
+    """What another company's app does with an answer: the claims when one of LynkOmni's public keys signed them, else None."""
+    try: kid = json.loads(unb64(token.split(".")[0]))["kid"]
+    except (AttributeError, KeyError, TypeError, ValueError): return None
+    k = next((k for k in keys if k["kid"] == kid), None); return _checked(token, k) if k else None
+
+
+def thumb(j):
+    """The fingerprint of an app's own public key (RFC 7638), P-256 only; None for anything else."""
+    try:
+        if j["kty"] != "EC" or j["crv"] != "P-256" or "d" in j or len(unb64(j["x"])) != 32 or len(unb64(j["y"])) != 32: return None
+        return b64(hashlib.sha256(json.dumps({k: j[k] for k in ("crv", "kty", "x", "y")}, sort_keys=True, separators=(",", ":")).encode()).digest())
+    except (KeyError, TypeError, ValueError): return None
+
+
+def proof(key, method, url, now, access=None, jti=None):
+    """What an app sends with a request to show it still holds its own key (DPoP, RFC 9449): for this method, this address, this moment and this token."""
+    pub = {k: public(key)[k] for k in ("kty", "crv", "x", "y")}
+    claims = {"jti": jti or b64(os.urandom(12)), "htm": method, "htu": url, "iat": int(now), **({"ath": b64(hashlib.sha256(access.encode()).digest())} if access else {})}
+    return _signed(key, {"alg": "ES256", "typ": "dpop+jwt", "jwk": pub}, claims)
+def proof_of(token, method, url, now, access=None):
+    """(the key's fingerprint, the proof's own number) of a good proof, else None. The caller keeps the number, so a proof works once."""
+    try: head = json.loads(unb64(token.split(".")[0])); t = thumb(head["jwk"])
+    except (AttributeError, IndexError, KeyError, TypeError, ValueError): return None
+    if not t or head.get("typ") != "dpop+jwt": return None
+    c = _checked(token, head["jwk"])
+    if not c or c.get("htm") != method or c.get("htu") != url or not isinstance(c.get("iat"), int) or abs(now - c["iat"]) > LIM["proof_s"] or not isinstance(c.get("jti"), str) or not 8 <= len(c["jti"]) <= 100: return None
+    if (b64(hashlib.sha256(access.encode()).digest()) if access else None) != c.get("ath"): return None
+    return t, c["jti"]
 
 
 def discovery():
     """The page every sign-in library reads first: /.well-known/openid-configuration."""
-    return {"issuer": ISSUER, "authorization_endpoint": ISSUER + "/authorize", "token_endpoint": ISSUER + "/token", "userinfo_endpoint": ISSUER + "/userinfo", "jwks_uri": ISSUER + "/keys", "revocation_endpoint": ISSUER + "/revoke",
-            "scopes_supported": list(FACTS), "claims_supported": [c for f in FACTS.values() for c in f["claims"]], "response_types_supported": ["code"], "response_modes_supported": ["query"], "grant_types_supported": ["authorization_code"], "subject_types_supported": ["pairwise"],
-            "id_token_signing_alg_values_supported": ["ES256"], "token_endpoint_auth_methods_supported": ["client_secret_basic", "none"], "code_challenge_methods_supported": ["S256"], "authorization_response_iss_parameter_supported": True, "backchannel_logout_supported": True, "backchannel_logout_session_supported": False}
+    return {"issuer": ISSUER, "authorization_endpoint": ISSUER + "/authorize", "token_endpoint": ISSUER + "/token", "userinfo_endpoint": ISSUER + "/userinfo", "jwks_uri": ISSUER + "/keys", "revocation_endpoint": ISSUER + "/revoke", "pushed_authorization_request_endpoint": ISSUER + "/par",
+            "scopes_supported": [*FACTS, STAY], "claims_supported": [c for f in FACTS.values() for c in f["claims"]], "response_types_supported": ["code"], "response_modes_supported": ["query"], "grant_types_supported": ["authorization_code", "refresh_token"], "subject_types_supported": ["pairwise"],
+            "id_token_signing_alg_values_supported": ["ES256"], "token_endpoint_auth_methods_supported": ["client_secret_basic", "none"], "code_challenge_methods_supported": ["S256"], "dpop_signing_alg_values_supported": ["ES256"], "authorization_response_iss_parameter_supported": True, "backchannel_logout_supported": True, "backchannel_logout_session_supported": False}

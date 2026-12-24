@@ -69,6 +69,52 @@ class Flow(Base):
         except Exception: return []
 
 
+class Keys(Base):
+    """The app's own key, requests sent first from its server, and refresh keys (points 24, 25 and 27)."""
+    def stay_app(self, **k):
+        app = self.e.make_app("dev", "Stays", T); sec = self.e.register(app, "dev", [CB], "So your books are there on every device", ("name",), ("email",), "server", OUT, "fresh", T, stay=True, **k)["client_secret"]
+        for x in ("staff1", "staff2"): self.e.look(app, x, True, now=T)
+        return app, sec
+    def test_a_stolen_token_opens_nothing_without_the_apps_own_key(self):
+        mine, thief = E.new_key(), E.new_key(); pf = lambda k, m, path, t, a=None, **x: E.proof(k, m, E.ISSUER + path, t, a, **x)
+        r = self.e.token(self.app, self.yes()["code"][0], CB, V, self.secret, now=T + 1, dpop=pf(mine, "POST", "/token", T + 1)); a = r["access_token"]; self.assertEqual(r["token_type"], "DPoP")
+        self.assertTrue(self.e.userinfo(a, T + 2, pf(mine, "GET", "/userinfo", T + 2, a))["sub"]); self.refused("invalid_token", self.e.userinfo, a, T + 2); self.refused("invalid_token", self.e.userinfo, a, T + 2, pf(thief, "GET", "/userinfo", T + 2, a))
+        once = pf(mine, "GET", "/userinfo", T + 3, a); self.e.userinfo(a, T + 3, once); self.refused("invalid_dpop_proof", self.e.userinfo, a, T + 3, once)                       # the thief copied a whole request
+        for bad in (pf(mine, "POST", "/userinfo", T + 4, a), pf(mine, "GET", "/token", T + 4, a), pf(mine, "GET", "/userinfo", T - 57, a), pf(mine, "GET", "/userinfo", T + 4), pf(mine, "GET", "/userinfo", T + 4, "other"), "x.y.z", ""): self.refused("invalid_dpop_proof", self.e.userinfo, a, T + 4, bad)      # 61 seconds old is over the 60
+    def test_a_request_sent_first_cannot_be_changed_and_works_once(self):
+        app, sec = self.stay_app(pushed_only=True); q = dict(redirect_uri=CB, scope="openid name", state="st", code_challenge=E.challenge(V)); self.refused("invalid_request", self.e.ask, app, **q, now=T)
+        self.refused("invalid_client", self.e.push, app, "lks_wrong", T, **q); u = self.e.push(app, sec, T, **q); self.assertEqual(u["expires_in"], 60); self.refused("invalid_request_uri", self.e.ask_pushed, self.app, u["request_uri"], T)
+        u = self.e.push(app, sec, T, **q)["request_uri"]; self.assertTrue(self.e.ask_pushed(app, u, T + 59)); self.refused("invalid_request_uri", self.e.ask_pushed, app, u, T + 59); u = self.e.push(app, sec, T, **q)["request_uri"]; self.refused("invalid_request_uri", self.e.ask_pushed, app, u, T + 60)
+        self.refused("invalid_scope", self.e.push, app, sec, T, **{**q, "scope": "openid phone"}); self.refused("invalid_request", self.e.push, app, sec, T, **q, admin="1")
+    def test_a_refresh_key_changes_each_time_and_one_used_twice_ends_the_session(self):
+        app, sec = self.stay_app(); again = lambda k, t: self.e.token(app, client_secret=sec, grant_type="refresh_token", refresh_token=k, now=t)
+        self.refused("invalid_scope", self.ask, scope="openid offline_access"); one = self.swap(self.yes(app=app, scope="openid name offline_access")["code"][0], app=app, secret=sec); self.assertEqual(one["scope"], "openid name offline_access")
+        two = again(one["refresh_token"], T + 4000); self.assertNotEqual(two["refresh_token"], one["refresh_token"]); self.assertEqual(E.read(two["id_token"], self.e.keys(T)["keys"])["auth_time"], T); self.assertTrue(self.e.userinfo(two["access_token"], T + 4001))
+        self.refused("invalid_grant", again, one["refresh_token"], T + 4002); self.refused("invalid_grant", again, two["refresh_token"], T + 4003); self.refused("invalid_token", self.e.userinfo, two["access_token"], T + 4003); self.assertEqual(self.a.db.execute("select count(*) from el_out").fetchone()[0], 1)          # the app is told once
+        r = self.swap(self.yes(app=app, scope="openid name offline_access", now=T + 5000)["code"][0], T + 5001, app, sec); self.refused("invalid_grant", again, r["refresh_token"], T + 5001 + 90 * DAY)
+        r = self.swap(self.yes(app=app, scope="openid name offline_access", now=T + 6000)["code"][0], T + 6001, app, sec); self.e.revoke(app, r["refresh_token"], sec, T + 6002); self.refused("invalid_token", self.e.userinfo, r["access_token"], T + 6003)
+    def test_a_refresh_key_belongs_to_the_device_that_got_it(self):
+        app, sec = self.stay_app(); mine, thief = E.new_key(), E.new_key(); pf = lambda k, t: E.proof(k, "POST", E.ISSUER + "/token", t)
+        r = self.e.token(app, self.yes(app=app, scope="openid name offline_access")["code"][0], CB, V, sec, now=T + 1, dpop=pf(mine, T + 1)); go = lambda k, t, p: self.e.token(app, client_secret=sec, grant_type="refresh_token", refresh_token=k, now=t, dpop=p)
+        self.refused("invalid_dpop_proof", go, r["refresh_token"], T + 9, None); self.refused("invalid_dpop_proof", go, r["refresh_token"], T + 9, pf(thief, T + 9)); self.assertTrue(go(r["refresh_token"], T + 10, pf(mine, T + 10))["refresh_token"])
+
+
+class Worn(Base):
+    """Nobody is worn down into a yes, and a new device proves itself first (point 32)."""
+    def test_forty_requests_in_a_row_are_stopped_and_the_person_is_told_once(self):
+        seen = 0
+        for i in range(40):
+            try: self.e.shown(self.jo, self.ask(now=T + i), T + i); seen += 1
+            except Refused as x: self.assertEqual(x.code, "access_denied")
+        self.assertEqual(seen, 10); self.assertEqual(len(self.p.c.store.of(self.jo, "ElsewhereAskedTooOften")), 1); self.assertTrue(self.e.shown(self.jo, self.ask(now=T + 10 + 3600), T + 10 + 3600))
+    def test_ordinary_use_is_never_stopped(self):
+        for i in range(30): self.yes(now=T + i)
+    def test_a_yes_on_a_new_device_needs_a_fresh_check(self):
+        tok = self.a.sign_in(self.jo, "account", "New laptop", "Kigali", T + 5); q = self.ask(now=T + 6)
+        with self.assertRaisesRegex(PermissionError, "new"): self.e.answer(self.jo, tok, q, True, (), T + 6)
+        self.assertIn("code=", self.e.answer(self.jo, tok, q, True, (), T + 7, token="fresh"))
+
+
 class Looked(Base):
     def test_only_the_team_before_it_is_looked_at_and_again_after_a_change(self):
         app, sec = self.make("dev", "New one"); q = self.ask(app); self.refused("access_denied", self.e.shown, self.jo, q, T); self.refused("access_denied", self.e.answer, self.jo, self.tok, q, True, (), T); self.assertTrue(self.e.shown("dev", q, T)["team_only"] if self.a._lynkid("dev") else True)
@@ -102,7 +148,7 @@ class Stopping(Base):
         first = self.e.keys(T)["keys"]; self.assertEqual(len(first), 1); two = self.e.keys(T + 83 * DAY)["keys"]; self.assertEqual((len(two), two[0]), (2, first[0]))                       # 90 - 7 = 83
         kid = lambda t: E.public(self.e._key(t))["kid"]; self.assertEqual((kid(T + 89 * DAY), kid(T + 90 * DAY)), (first[0]["kid"], two[1]["kid"])); self.assertEqual(len(self.e.keys(T + 92 * DAY)["keys"]), 1)
     def test_discovery_names_only_what_exists(self):
-        d = E.discovery(); self.assertEqual(d["scopes_supported"], list(E.FACTS)); self.assertNotIn("phone", json.dumps(d)); self.assertTrue(all(d[k].startswith(E.ISSUER) for k in d if k.endswith(("endpoint", "uri"))))
+        d = E.discovery(); self.assertEqual(d["scopes_supported"], [*E.FACTS, "offline_access"]); self.assertNotIn("phone", json.dumps(d)); self.assertTrue(all(d[k].startswith(E.ISSUER) for k in d if k.endswith(("endpoint", "uri"))))
 
 
 if __name__ == "__main__": unittest.main()

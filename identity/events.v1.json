@@ -812,6 +812,13 @@
    ],
    "note": "CHAT UPDATE 74: the person unblocked a business."
   },
+  "ElsewhereAskedTooOften": {
+   "payload": [
+    "lynkid",
+    "app"
+   ],
+   "note": "Other apps asked this person to sign in again and again without a finish, so asking is paused for the rest of the hour. The person is told; it is never an accusation against the app."
+  },
   "SignedInElsewhere": {
    "payload": [
     "lynkid",
