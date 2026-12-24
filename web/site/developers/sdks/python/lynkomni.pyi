@@ -175,7 +175,7 @@ class TracePasses(TypedDict):
     lines: int
     holder: str | None
     known: list[Any]
-    pass: dict[str, Any]
+    record: dict[str, Any]
     changed_at: int
 class InvoicingInvoicesNew(TypedDict):
     customer: str
@@ -241,7 +241,7 @@ class TracePassesNew(TypedDict):
     weight_g: NotRequired[int | None]
     cold_low_tenths: NotRequired[int | None]
     cold_high_tenths: NotRequired[int | None]
-    pass: NotRequired[dict[str, Any] | None]
+    record: NotRequired[dict[str, Any] | None]
 class CrmContactsChange(TypedDict):
     fields: dict[str, Any]
 class ProjectsTasksChange(TypedDict):

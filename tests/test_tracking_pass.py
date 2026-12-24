@@ -19,7 +19,7 @@ class Pass(Base):
     def test_from_shop_to_carrier_to_a_company_that_never_heard_of_lynkomni(self):
         x = self.new(); self.step(x, "handed_over", to=self.k2, country="KE"); mine = self.ok("trace:passes.read", tail=f"/{x['id']}"); self.assertEqual((mine["lines"], mine["holder"], mine["check"]), (2, "@northtruck", "passed"))
         s, y = self.give(mine["record"]); self.assertEqual((s, y["id"]), (200, x["id"])); other = TP.new_key()                      # the third company works on its own computer with its own key
-        z = self.step(y, "handed_over", m="m2", to=TP.public(other), country="TZ"); far = TP.add(TP.add(z["record"], other, "Pwani Boats", "customs", TP.stamp(NOW + 50), country="TZ", place="Zanzibar"), other, "Pwani Boats", "delivered", TP.stamp(NOW + 60), country="TZ")
+        z = self.step(y, "handed_over", m="m2", to=TP.public(other), country="TZ"); far = TP.add(TP.add(z["record"], other, "Pwani Boats", "customs", TP.stamp(time.time() + 50), country="TZ", place="Zanzibar"), other, "Pwani Boats", "delivered", TP.stamp(time.time() + 60), country="TZ")
         s, back = self.give(far, "m1"); self.assertEqual((s, back["lines"], back["state"], back["check"], back["holder"]), (200, 5, "delivered", "passed", None)); self.assertEqual({k["handle"] for k in back["known"]}, {"@cornershop", "@northtruck"}, "the boat company is only what it says of itself")
         self.assertEqual(self.ask("trace:passes.write", "PATCH", f"/{x['id']}", {"step": "held"})[0], 422)
         self.assertEqual(self.ok("trace:passes.write", "POST", body={"record": mine["record"]})["lines"], 5, "an older copy never takes anything away")

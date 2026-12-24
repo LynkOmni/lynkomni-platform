@@ -25,7 +25,7 @@ export interface MapPlaces { id: string; kind: string; name: string; latitude_ud
 export interface MapAreas { id: string; kind: string; name: string; points: MapAreasPoints[]; price_minor: number | null; currency: string | null; state: string; version: number }
 export interface MapMaps { id: string; place: string; kind: string; lang: string; name: string; from_day: string }
 export interface CheckCodes { id: string; sha256: string; issuer: string; state: string; made_at: number }
-export interface TracePasses { id: string; goods: string; state: string; check: string; why: unknown[]; lines: number; holder: string | null; known: unknown[]; pass: Record<string, unknown>; changed_at: number }
+export interface TracePasses { id: string; goods: string; state: string; check: string; why: unknown[]; lines: number; holder: string | null; known: unknown[]; record: Record<string, unknown>; changed_at: number }
 export interface InvoicingInvoicesNew { customer: string; lines: InvoicingInvoicesLinesNew[]; due_days?: number | null; taxes?: InvoicingInvoicesTaxesNew[] | null }
 export interface InvoicingCreditNotesNew { invoice: string; amount_minor: number; reason: string }
 export interface CrmContactsNew { kind: "citizen_case" | "client" | "contact" | "customer" | "donor" | "guardian" | "lead" | "member" | "partner" | "payee" | "pledge" | "student" | "supplier"; name?: string | null; email?: string | null; phone?: string | null; tags?: unknown[] | null; fields?: Record<string, unknown> | null }
@@ -38,7 +38,7 @@ export interface CheckoutPaylinksNew { kind: "pay_link" | "donation"; amount_min
 export interface MapPlacesNew { kind: "home" | "work" | "shop" | "branch" | "gate" | "warehouse" | "clinic" | "hospital" | "pharmacy" | "police" | "fire" | "safe_place" | "repair" | "fuel" | "charger" | "school" | "market" | "landmark" | "site" | "customer" | "other"; name: string; latitude_udeg: number; longitude_udeg: number; landmark?: string | null; public?: boolean | null }
 export interface MapAreasNew { kind: "delivery" | "sales" | "field" | "site" | "no_go"; name: string; points: MapAreasPointsNew[]; price_minor?: number | null; currency?: string | null }
 export interface CheckCodesNew { sha256: string }
-export interface TracePassesNew { pieces?: number | null; weight_g?: number | null; cold_low_tenths?: number | null; cold_high_tenths?: number | null; pass?: Record<string, unknown> | null }
+export interface TracePassesNew { pieces?: number | null; weight_g?: number | null; cold_low_tenths?: number | null; cold_high_tenths?: number | null; record?: Record<string, unknown> | null }
 export interface CrmContactsChange { fields: Record<string, unknown> }
 export interface ProjectsTasksChange { state: string }
 export interface CheckoutPaylinksChange { state: string }

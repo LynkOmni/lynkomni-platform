@@ -533,7 +533,7 @@ type TracePasses struct {
 	Lines     int64          `json:"lines"`
 	Holder    *string        `json:"holder,omitempty"`
 	Known     []any          `json:"known"`
-	Pass      map[string]any `json:"pass"`
+	Record    map[string]any `json:"record"`
 	ChangedAt int64          `json:"changed_at"`
 }
 type InvoicingInvoicesNew struct {
@@ -612,7 +612,7 @@ type TracePassesNew struct {
 	WeightG        *int64         `json:"weight_g,omitempty"`
 	ColdLowTenths  *int64         `json:"cold_low_tenths,omitempty"`
 	ColdHighTenths *int64         `json:"cold_high_tenths,omitempty"`
-	Pass           map[string]any `json:"pass,omitempty"`
+	Record         map[string]any `json:"record,omitempty"`
 }
 type CrmContactsChange struct {
 	Fields map[string]any `json:"fields"`
