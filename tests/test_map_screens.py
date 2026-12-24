@@ -61,7 +61,7 @@ class TwentyTasksOnTheScreen(unittest.TestCase):
             st('day',2500); d2=txt(); act('map:w-vans:3',1500); d3=txt(); all9=lambda s:sorted(set(re.findall(r'Stop (\d+)',s))); late=[]
             for a1,b1,t1 in re.findall(r'Promised: ([\d:]+ [AP]M) to ([\d:]+ [AP]M) / ([\d:]+ [AP]M)',d3):
                 z=lambda s:(int(s[:2])%12+(12 if 'PM' in s else 0))*60+int(s[3:5])
-                if not z(a1)<=z(t1)<=z(b1): late.append((a1,b1,t1))
+                if (z(t1)-z(a1))%1440>(z(b1)-z(a1))%1440: late.append((a1,b1,t1))
             ok('MAP-06',len(all9(d3))==9 and not late,(all9(d3),'late',late,re.findall(r'[\d.]+ km, back at [\d:]+ [AP]M',d3)))
             # 10
             st('explore'); got=[]
