@@ -77,6 +77,7 @@ class Account:
         create table if not exists acct_requests(id text primary key, person text, opened real, due real, ready real, expires real);
         create table if not exists acct_apps(application_id text primary key, person text, lodoc text, country text, steps text, status text, gateway_ref text, lynkoid text);
         create table if not exists acct_display_names(person text, name text, latin text, at real, first int);
+        create table if not exists acct_legal_quiet(person text, request text, receiver text, at real);
         create table if not exists acct_display_refused(person text, name text, at real);
         create table if not exists acct_legal_told(person text, use text, receiver text, at real);
         create table if not exists acct_legal_went(person text, use text, receiver text, at real);
@@ -284,6 +285,30 @@ class Account:
     def legal_name_for(s, person, use, receiver, now=None):
         """The gate: the legal name itself, only for a registered use the person was told about first."""
         return s.p.vault.get(s._legal_gate(person, use, receiver, now))
+    # ---- requests from an authority (build section 12; services/legal_desk.py is the only caller, after two people decided)
+    def record_for_law(s, person, fields):
+        """Only the approved fields of the account itself."""
+        r = s.db.execute("select username from acct_people where person=?", (person,)).fetchone(); su = s.db.execute("select country, at from acct_signup where person=?", (person,)).fetchone()
+        if not r: raise KeyError("no such account")
+        c = s.auth.db.execute("select phone, email from identities where person=?", (person,)).fetchone() if "contact" in fields else None
+        get = {"username": lambda: r[0], "opened": lambda: su[1], "country": lambda: su[0], "contact": lambda: [s.p.vault.get(x) for x in (c or ()) if x],
+               "display_names": lambda: [n for n, in s.db.execute("select name from acct_display_names where person=? order by at", (person,))]}
+        return {f: get[f]() for f in fields}
+    def legal_name_by_law(s, person, request, receiver, quiet, now=None):
+        """A legal request two people approved. The person is told first, or, where the law forbids telling, on the day that ban
+        ends (law_told); until then the pass is not on their list but in LynkOmni's own log."""
+        if not quiet: return s.p.vault.get(s.share_legal_name_ref(person, "legal_request", receiver, now))
+        r = s.db.execute("select legal_ref from acct_signup where person=?", (person,)).fetchone()
+        if not r or not r[0]: raise ValueError("the account has no legal name")
+        s.db.execute("insert into acct_legal_quiet values(?,?,?,?)", (person, request, receiver, _now(now))); s.db.commit()
+        return s.p.vault.get(r[0])
+    def law_told(s, person, request, now=None):
+        """The ban on telling has ended: every quiet pass joins Where your legal name went, with its own day."""
+        rows = s.db.execute("select receiver, at from acct_legal_quiet where person=? and request=?", (person, request)).fetchall()
+        for receiver, at in rows:
+            s.tell_legal_name_use(person, "legal_request", receiver, now); s.db.execute("insert into acct_legal_went values(?,?,?,?)", (person, "legal_request", receiver, at))
+            s.emit(person, "LegalNameShared", {"lynkid": s._lynkid(person), "use": "legal_request", "receiver": "authority"}, now)
+        s.db.execute("delete from acct_legal_quiet where person=? and request=?", (person, request)); s.db.commit()
     def legal_name_went(s, person):
         """Where your legal name went: every receiver, the use and when (the account site's Your names page, section 7)."""
         from core import ways_in

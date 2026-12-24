@@ -200,6 +200,12 @@
       "receiver": "authority",
       "reason": "law",
       "section": "12"
+    },
+    {
+      "id": "support_case",
+      "receiver": "support",
+      "reason": "consent",
+      "section": "12"
     }
   ],
   "basic_phone_sign_up": {

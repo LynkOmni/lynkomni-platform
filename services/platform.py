@@ -109,6 +109,8 @@ class Platform(_Base):
         s.notifier.on_state = lambda line, state, channel: s.c.store.append(line["business"] or line["person"], "server", "notification.state",
                                                                             {"nid": line["nid"], "kind": line["kind"], "state": state, "channel": channel})
         from services.look_review import LookReview
+        from services.legal_desk import LegalDesk
+        s.legal_desk = LegalDesk(s)                           # legal requests, and a legal name with the person's own yes (build section 12, table 103.9)
         s.look_review = LookReview(s)                         # the staff review of display names and pictures (build section 12, tables 103.9 and 106.9)
         s.attendance = Attendance(s.cloud, s, s.notifier, SandboxPeopleMessages())   # LynkAttend in full (build section 3B)
         from people.queue import Queue
