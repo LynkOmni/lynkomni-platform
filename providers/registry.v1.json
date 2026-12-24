@@ -1206,7 +1206,8 @@
    "name": "Merchant of record and tax on digital sales (Storefront)",
    "kind": "marketplace",
    "used_by": [
-    "marketplace"
+    "marketplace",
+    "app_charges"
    ],
    "countries": "all",
    "status": "sandbox",

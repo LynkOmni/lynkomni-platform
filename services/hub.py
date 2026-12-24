@@ -28,6 +28,8 @@ class Hub:
         create table if not exists hb_staff(n integer primary key autoincrement, app text, person text, what text, why text, note text, at real);
         create table if not exists hb_appeals(app text primary key, words text, at real, state text, by text);
         create table if not exists hb_seen(app text, day text, n integer, primary key(app, day));""")
+        from services.hub_money import Money
+        s.money = Money(s)
     def _row(s, app):
         r = s.db.execute("select state,live,draft,mark,looked_at,version,stopped_why from hb_apps where app=?", (app,)).fetchone()
         if not r: raise KeyError("this app has no page yet")
@@ -127,7 +129,7 @@ class Hub:
     # ---- finding
     def _page(s, app, now=None):
         r, t = s._row(app), _now(now); x = r["live"]; sc = sorted(x["permissions"]); given = [n for (n,) in s.db.execute("select stars from hb_reviews where app=? and hidden is null", (app,)).fetchall()]
-        return {"app": app, **{k: x[k] for k in ("name", "short", "long", "kind", "group", "privacy", "help", "price")}, "permissions": [{"scope": p, **x["permissions"][p], "changes": D.is_write(p), "about_people": U.personal(p)} for p in sc],
+        return {"app": app, **{k: x[k] for k in ("name", "short", "long", "kind", "group", "privacy", "help", "price")}, "about": " ".join(sc).replace(":", " ").replace(".", " "), "permissions": [{"scope": p, **x["permissions"][p], "changes": D.is_write(p), "about_people": U.personal(p)} for p in sc],
                 "risk": U.risk(sc), "looked_at": r["looked_at"], "look_covers": H["people"]["questions"], "version": r["version"], "stars": U.stars(given), "quality": not s.missing(app, t),
                 "automations": [{"rule": z["rule"], "name": z["name"], "when": z["when"], "do": z["do"], "how": z["how"]} for z in s.dev.rules.of(app, "on") if (s.dev.rules._key(z["key_id"]) or (0, ""))[1] == "live"],
                 "notes": [{"version": v, "notes": n, "at": at} for v, n, at in s.db.execute("select version,notes,at from hb_versions where app=? order by version desc", (app,)).fetchall()]}
@@ -215,7 +217,7 @@ class Hub:
         for r in s.dev.rules.of(app):
             if s.db.execute("select 1 from dv_rule_yes where rule=? and business=?", (r["rule"], business)).fetchone(): s.dev.rules.take_back(business, r["rule"], t)
         s.dev.take_back(business, app, None, t); leave = "lv_" + secrets.token_hex(8)
-        s.db.execute("insert into hb_leaves values(?,?,?,?,?,?,?,?,0)", (leave, app, business, t, "waiting", 0, t, None)); s.db.commit(); s.dev._fact("hub.app.left", t, app_id=app, leave=leave); s._send_leaves(t); return leave
+        s.db.execute("insert into hb_leaves values(?,?,?,?,?,?,?,?,0)", (leave, app, business, t, "waiting", 0, t, None)); s.db.commit(); s.money.give_back(app, business, t); s.dev._fact("hub.app.left", t, app_id=app, leave=leave); s._send_leaves(t); return leave
     def _send_leaves(s, t):
         for leave, app, business, at, tries in s.db.execute("select leave,app,business,at,tries from hb_leaves where state='waiting' and next_at<=?", (t,)).fetchall():
             r = s._row(app); hook = s._leave_hook(app, r["live"] or {}); ok = bool(hook) and s._say_leave(hook, leave, business, at, True); nxt = None if ok else D.next_try(at, tries + 1)
@@ -311,7 +313,7 @@ class Hub:
     # ---- the clock
     def tick(s, now=None):
         """Leave notices again, trials that end, answers that are late, and apps whose check is a year old."""
-        t = _now(now); s._send_leaves(t)
+        t = _now(now); s._send_leaves(t); s.money.tick(t)
         for app, b, ends, told in s.db.execute("select app,business,trial_ends,told from hb_joined where left is null and trial_ends is not null").fetchall():
             if ends <= t: s._out(b, app, t); s._say(b, "hub_trial_ended", app)
             elif not told and ends - t <= H["trial"]["tell_before_days"] * DAY: s.db.execute("update hb_joined set told=1 where app=? and business=?", (app, b)); s._say(b, "hub_trial_ends", app)

@@ -1,6 +1,8 @@
 """LynkHub's rules (build section 11; catalog/hub.v1.json): what an app's page needs, what LynkOmni looks at before anyone may join, which
 change is looked at again, how risky an app's permissions are, when stars show, what checked quality is and how the list is ordered. Pure
 rules; whole numbers only. A risk is about what an app may reach, never about a person."""
+import calendar, math
+from datetime import datetime, timezone
 import hashlib, json, os, re
 from core import developers as D
 from core.claims import has
@@ -67,6 +69,14 @@ def stars(given):
     """The average in tenths, rounded once, half up; nothing shows below five reviews."""
     n = len(given)
     return {"reviews": n, "tenths": None} if n < H["reviews"]["shown_from"] else {"reviews": n, "tenths": (sum(given) * 20 + n) // (2 * n)}
+def period_end(start, period, n=1):
+    """The end of the n-th month or year from the first day, so 31 January, 28 February, 31 March."""
+    d = datetime.fromtimestamp(start, timezone.utc); k = d.month - 1 + n * (12 if period == "year" else 1); y, m = d.year + k // 12, k % 12 + 1
+    return d.replace(year=y, month=m, day=min(d.day, calendar.monthrange(y, m)[1])).timestamp()
+def back(cents, starts, ends, t):
+    """What goes back: the days not begun, out of all days of the period, rounded down to a whole cent."""
+    days = round((ends - starts) / 86400); used = max(0, math.ceil((t - starts) / 86400))
+    return cents * max(0, days - used) // days
 def quality(m):
     """Checked quality, and what is missing for it."""
     Q, out = H["quality"], []
@@ -84,7 +94,7 @@ def find(apps, words="", group=None, kind=None):
     ask, out = [w for w in re.findall(r"\w+", (words or "").casefold()) if len(w) > 1], []
     for a in apps:
         if (group and a["group"] != group) or (kind and a["kind"] != kind): continue
-        fit = sum(3 if w in a["name"].casefold() else 2 if w in a["short"].casefold() else 1 if w in a["long"].casefold() else 0 for w in ask)
+        fit = sum(3 if w in a["name"].casefold() else 2 if w in a["short"].casefold() else 1 if w in (a["long"] + " " + a.get("about", "")).casefold() else 0 for w in ask)
         if ask and not fit: continue
         out.append((-fit, not a["quality"], a["name"].casefold(), a))
     return [x[3] for x in sorted(out, key=lambda x: x[:3])]

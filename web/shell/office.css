@@ -226,3 +226,4 @@
 .dp-tick { display: flex; gap: 10px; align-items: center; min-height: 44px; min-inline-size: 0; } .dp-tick input { inline-size: 20px; block-size: 20px; min-height: 0; flex: none; margin: 0; } .dp-tick code { overflow-wrap: anywhere; }
 .dp-list { list-style: none; margin: 0; padding: 0; } .dp-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; padding-block: 8px; border-block-end: 1px solid var(--border-subtle); } .dp-list li:last-child { border-block-end: 0; } .dp-end { margin-inline-start: auto; }
 .dp-once { border-color: var(--status-warning-border); background: var(--status-warning-bg); }
+.hv-p { margin: 0 0 8px; }   /* the lines about an app on LynkHub */

@@ -153,4 +153,32 @@ class Trust(Base):
         self.assertIsNone(self.h.figures(self.app, "dev", T)["looks"]); self.h.page(self.app, now=T); self.assertEqual(self.h.figures(self.app, "dev", T)["looks"], 5)
 
 
+
+class Money(Base):
+    def setUp(self):
+        super().setUp(); self.m = self.h.money; self.m.open = lambda c: c == "AA"; self.m.country = lambda b: "ZZ" if b == "far" else "AA"
+        self.price = {"cents": 3100, "period": "month"}; self.h.write(self.app, "dev", {**self.page, "price": self.price}, T); self.list_()
+    def join(self, b, t=T): self.h.join(b, self.app, f"owner-{b}", [SALES], self.price, t); self.h.tick(t); return self.m.seller.asked[-1][1] if self.m.seller.asked else None
+    def test_paid_only_when_the_partner_says_so_and_once(self):
+        ref = self.join("shop"); self.assertEqual(self.m.of("shop")[0]["state"], "sent"); self.assertEqual([self.m.answer(ref, True, 0, T + 1) for _ in range(2)], ["paid", "paid"]); [self.h.tick(T + i * DAY) for i in range(20)]
+        self.assertEqual((len(self.m.of("shop")), self.m.earned(self.app, "dev", T, T + DAY)), (1, {"bills": 1, "took": 3100, "back": 0, "share": None, "yours": None}))
+        self.assertEqual(self.m.answer("ab_x:1", True), None); self.assertEqual(self.m.answer(ref.split(":")[0] + ":9", False), "paid")
+    def test_months_keep_their_first_day(self):
+        from datetime import datetime, timezone
+        d = lambda *a: datetime(*a, tzinfo=timezone.utc).timestamp(); a = d(2027, 1, 31); self.assertEqual([U.period_end(a, "month", n) for n in (1, 2, 3)], [d(2027, 2, 28), d(2027, 3, 31), d(2027, 4, 30)]); self.assertEqual(U.period_end(d(2028, 2, 29), "year"), d(2029, 2, 28))
+    def test_nothing_is_charged_without_a_partner_or_in_a_trial(self):
+        self.h.join("far", self.app, "owner-far", [SALES], self.price, T); self.h.join("two", self.app, "owner-two", [SALES], now=T, trial=True); self.h.tick(T + DAY); self.assertEqual((self.m.seller.asked, self.m.of("far"), self.m.of("two")), ([], [], []))
+        import providers; self.assertFalse(providers.ready("app_charges", "AA")[0])
+    def test_days_not_used_come_back(self):
+        ref = self.join("shop"); self.m.answer(ref, True, 0, T); b = self.m.of("shop")[0]; days = round((b["ends"] - b["starts"]) / DAY); self.h.leave("shop", self.app, "owner-shop", T + 10 * DAY); self.assertEqual(self.m.of("shop")[0]["back"], 3100 * (days - 10) // days); self.assertEqual(self.m.seller.asked[-1][0], "refund")
+        self.assertEqual([U.back(3100, 0, 31 * DAY, t * DAY) for t in (0, 10, 10.5, 31, 40)], [3100, 2100, 2000, 0, 0])      # 31 days at 100 a day; half a day counts as begun
+    def test_a_payment_that_fails_is_tried_and_then_ends(self):
+        self.join("shop"); seen = []
+        for day in (0, 3, 7, 14):
+            self.h.tick(T + day * DAY); ref = self.m.seller.asked[-1][1]; seen.append(self.m.answer(ref, False, 0, T + day * DAY))
+        self.assertEqual((seen, self.h.in_(self.app, "shop"), len(self.m.seller.asked)), (["again"] * 3 + ["unpaid"], False, 4))
+    def test_paid_after_leaving_goes_back_whole(self):
+        ref = self.join("shop"); self.h.leave("shop", self.app, "owner-shop", T); self.m.answer(ref, True, 0, T + 60); self.assertEqual(self.m.of("shop")[0]["back"], 3100)
+
+
 if __name__ == "__main__": unittest.main()

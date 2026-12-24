@@ -103,9 +103,9 @@ def hub():
     ok = {"name": "Till Reports", "short": "Each day's sales in one picture.", "long": "It reads the sales of the day and draws them, so the owner sees at once which hours are busy.", "notes": "The first version.", "kind": "app", "group": "sell", "seen_by": "everyone", "privacy": "https://example.com/privacy", "help": "https://example.com/help", "permissions": {s: ask for s in sc}, "price": None, "leave_hook": "x"}
     pages = [ok, {}, {**ok, "name": " ", "short": "Best app", "notes": "x" * 501}, {**ok, "long": ok["long"] + " Guaranteed! Call +250 780 000 000."}, {**ok, "short": "Unofficial helper, uncertified.", "long": ok["long"] + " See www.example.com or a@b.co."}, {**ok, "kind": "x", "group": "x", "seen_by": "x", "privacy": "http://a.example.com", "help": ""},
              {**ok, "permissions": {sc[0]: {"why": "", "needed": True}, "crm:contacts.read": ask}}, {**ok, "permissions": {s: {**ask, "needed": False} for s in sc}}, {**ok, "price": {"cents": 0, "period": "month"}}, {**ok, "price": {"cents": 500, "period": "day"}}, {**ok, "price": {"cents": 500, "period": "year"}}]
-    apps = [{"name": n, "short": s, "long": l, "kind": k, "group": g, "quality": q} for n, s, l, k, g, q in (("Busy Hours", "Sales by the hour", "For shops", "app", "sell", False), ("alpha", "Counts stock", "and sales", "app", "sell", True), ("Zeta Sales", "x", "y", "agent", "people", False), ("Été", "Congés", "z", "connection", "people", False))]
+    apps = [{"name": n, "short": s, "long": l, "kind": k, "group": g, "quality": q, "about": "stock stock read" if n == "alpha" else ""} for n, s, l, k, g, q in (("Busy Hours", "Sales by the hour", "For shops", "app", "sell", False), ("alpha", "Counts stock", "and sales", "app", "sell", True), ("Zeta Sales", "x", "y", "agent", "people", False), ("Été", "Congés", "z", "connection", "people", False))]
     return {"pages": [{"page": x, "expect": B.listing_problems(x, sc)} for x in pages], "scopes": sc, "risk": [[s, B.risk(s), B.people_needed(s)] for s in (["pos:sales.read"], ["pos:sales.read", "crm:contacts.read"], sc)],
-            "stars": [[g, B.stars(g)] for g in ([], [5] * 4, [5, 4, 4, 5, 3], [1] * 5, [5, 5, 4, 4, 4, 4, 4, 4, 4, 4], [3, 4] * 3)], "apps": apps, "find": [[a, [x["name"] for x in B.find(apps, *a)]] for a in (["", None, None], ["sales", None, None], ["SALES hour", None, None], ["été", None, None], ["", "people", None], ["", None, "agent"], ["nothing", None, None], ["a", None, None])]}
+            "stars": [[g, B.stars(g)] for g in ([], [5] * 4, [5, 4, 4, 5, 3], [1] * 5, [5, 5, 4, 4, 4, 4, 4, 4, 4, 4], [3, 4] * 3)], "apps": apps, "find": [[a, [x["name"] for x in B.find(apps, *a)]] for a in (["", None, None], ["sales", None, None], ["SALES hour", None, None], ["été", None, None], ["", "people", None], ["", None, "agent"], ["nothing", None, None], ["a", None, None], ["stock", None, None], ["read", None, None])]}
 
 
 def build():
@@ -121,7 +121,7 @@ def build():
     reg["errors"] = {k: x[0] for k, x in D.REG["errors"].items()}                                  # the page has its own words for them, in every language
     reg["apis"] = [{"id": a["id"], "family": a["family"], "name": a["name"].removesuffix(" API"), "scopes": a["scopes"], "own": a["own_account"]} for a in D.APIS.values() if a["scopes"]]
     reg["own_ways"] = billing.API_OWN_ACCOUNT
-    reg["hub"] = {**{k: x for k, x in B.H.items() if k in ("kinds", "listing", "seen_by", "automatic", "people", "personal_apis", "trial", "leave", "reviews", "offers", "reports")}, "never": B.NEVER, "groups": B.GROUPS}
+    reg["hub"] = {**{k: x for k, x in B.H.items() if k in ("kinds", "listing", "seen_by", "automatic", "people", "personal_apis", "trial", "leave", "reviews", "offers", "reports", "quality")}, "never": B.NEVER, "groups": B.GROUPS}
     calls = 0; plans = {}
     for tier, f in zip(billing.FAMILIES["lynkdev"][2], billing.FEATURES["lynkdev"]): calls = f["api_calls_per_day"]; plans[tier] = calls
     reg["plans"] = plans; reg["extra_cents_per_1000"] = int(Meter.OVER_USD * 100000)

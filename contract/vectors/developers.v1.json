@@ -6484,7 +6484,8 @@
     "long": "For shops",
     "kind": "app",
     "group": "sell",
-    "quality": false
+    "quality": false,
+    "about": ""
    },
    {
     "name": "alpha",
@@ -6492,7 +6493,8 @@
     "long": "and sales",
     "kind": "app",
     "group": "sell",
-    "quality": true
+    "quality": true,
+    "about": "stock stock read"
    },
    {
     "name": "Zeta Sales",
@@ -6500,7 +6502,8 @@
     "long": "y",
     "kind": "agent",
     "group": "people",
-    "quality": false
+    "quality": false,
+    "about": ""
    },
    {
     "name": "Été",
@@ -6508,7 +6511,8 @@
     "long": "z",
     "kind": "connection",
     "group": "people",
-    "quality": false
+    "quality": false,
+    "about": ""
    }
   ],
   "find": [
@@ -6599,6 +6603,26 @@
      "Busy Hours",
      "Zeta Sales",
      "Été"
+    ]
+   ],
+   [
+    [
+     "stock",
+     null,
+     null
+    ],
+    [
+     "alpha"
+    ]
+   ],
+   [
+    [
+     "read",
+     null,
+     null
+    ],
+    [
+     "alpha"
     ]
    ]
   ]

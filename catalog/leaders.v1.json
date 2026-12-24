@@ -3530,107 +3530,107 @@
     {
      "id": "one_place",
      "leader": "One marketplace for apps, agents and connections, with search that understands a need",
-     "lynkomni": "LynkOmni has no app directory yet",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "Apps, agents and connections in one list; the search reads the words, the page and what the app may read; the order is written down and never sold",
+     "built": true,
+     "where": "core/hub.py find, ts/src/hubview.ts"
     },
     {
      "id": "review_before_install",
      "leader": "A security review before anyone may install, private listings included, with yearly re-reviews and a fee for paid apps",
-     "lynkomni": "No review of outside apps yet",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "Exactly the version that runs is looked at before anyone joins, invited businesses included; two different people when it changes or reads personal data; every year again; never a fee",
+     "built": true,
+     "where": "services/hub.py send, look, tick"
     },
     {
      "id": "review_what_it_covers",
      "leader": "Says a passed review is not a guarantee",
-     "lynkomni": "To say on every app's page what was checked, when, and what was not",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "Every app's page says what was looked at, when, and that it is no promise of no faults",
+     "built": true,
+     "where": "ts/src/hubview.ts"
     },
     {
      "id": "scopes_before_install",
      "leader": "Permissions shown at install and controlled by the administrator",
-     "lynkomni": "A business allows each permission and each automation by name (LynkDev); it is not yet shown on an app's own page before joining",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "Each permission with the developer's reason, each automation and the risk are shown before joining, and each is a yes by name",
+     "built": true,
+     "where": "services/hub.py page, join; ts/src/hubview.ts"
     },
     {
      "id": "private_offers",
      "leader": "Private offers with their own price, accepted inside the account, with one bill",
-     "lynkomni": "No offers yet",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "A price for one business, answered by its owner or manager, ending by itself; a later one replaces it",
+     "built": true,
+     "where": "services/hub.py offer; ts/src/hublive.ts offer, answer"
     },
     {
      "id": "billing",
      "leader": "All app charges go through the platform's own billing",
-     "lynkomni": "No charges for outside apps yet; the money has to go through the licensed payment partner",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "Bills before each period, paid only on the licensed partner's answer, tried again on fixed days, unused days given back always; off until a partner is signed. The share for LynkOmni waits for the owner",
+     "built": true,
+     "where": "services/hub_money.py, services/storefront_partners.py MerchantOfRecord"
     },
     {
      "id": "trials",
      "leader": "Trials and test drives",
-     "lynkomni": "Practice places exist (LynkDev); an app cannot yet be tried in one before joining",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "14 days that only read, no payment details, ending by themselves",
+     "built": true,
+     "where": "services/hub.py join, tick"
     },
     {
      "id": "reviews",
      "leader": "Customer reviews (over 186,000), with rules against false ones",
-     "lynkomni": "No reviews yet; only a business that really used the app may write one",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "Only a business that used the app for a week; hidden below five; the developer answers",
+     "built": true,
+     "where": "services/hub.py review"
     },
     {
      "id": "quality_badge",
      "leader": "A quality mark for apps that meet measured standards for speed, design and care",
-     "lynkomni": "No measured quality mark yet",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "Measured every day from the app's own figures; cannot be bought or asked for",
+     "built": true,
+     "where": "core/hub.py quality, ts/src/hublive.ts missing"
     },
     {
      "id": "clean_uninstall",
      "leader": "Uninstalling removes what the app added",
-     "lynkomni": "Leaving stops permissions, notices and automations at once (LynkDev); the app is not yet told to delete the business's data, nor asked to prove it",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "Everything stops at once; the app is told to delete and has to say when it did; the business sees the answer; an app that does not answer is closed",
+     "built": true,
+     "where": "services/hub.py leave, deleted, left"
     },
     {
      "id": "changed_app",
      "leader": "An app that changes its main purpose is reviewed again",
-     "lynkomni": "A new permission waits for each business; a changed app is not yet reviewed again",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "A new permission, automation, kind, leave address or price closes the app to new businesses until it was looked at again",
+     "built": true,
+     "where": "services/hub.py current, may_join"
     },
     {
      "id": "installs_and_updates",
      "leader": "Install for the whole organisation, with versions and notes of what changed",
-     "lynkomni": "No installs or version notes yet",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "One yes for every business of a group, all or none; each version with its notes",
+     "built": true,
+     "where": "services/hub.py join_many; ts/src/hublive.ts joinAll"
     },
     {
      "id": "developer_portal",
      "leader": "A partner console: listing, review state, leads, installs and payouts",
-     "lynkomni": "LynkDev has the app's own pages; there is no listing side yet",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "The app's page, what to put right all at once, the state, who is in it, trying it or left, reviews and what was earned",
+     "built": true,
+     "where": "ts/src/hubview.ts showPage, services/hub_money.py earned"
     },
     {
      "id": "agents_listed",
      "leader": "Outside agents have their own identity, limited access and a risk score",
-     "lynkomni": "An agent has its own key and every change waits for a yes (LynkDev's agents' door); agents are not yet listed or scored",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "Agents are listed like apps with their risk; every change they ask for waits for a yes",
+     "built": true,
+     "where": "core/hub.py risk, services/agent_door.py"
     },
     {
      "id": "removed_apps",
      "leader": "Apps that break the rules are suspended and their developer is told",
-     "lynkomni": "No enforcement steps or appeal yet",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "Closing takes one person with a reason, removing two; the developer is told why and appeals to somebody else",
+     "built": true,
+     "where": "services/hub.py close, remove, appeal"
     }
    ],
    "tasks_target": 20,

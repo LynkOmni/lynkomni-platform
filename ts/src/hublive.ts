@@ -36,11 +36,11 @@ export const hbPersonal = (s: string): boolean => (HB.personal_apis as readonly 
 export const hbRisk = (scopes: readonly string[]): HbRisk => (scopes.some(devWrites) ? "high" : scopes.some(hbPersonal) ? "middle" : "low");
 export const hbPeople = (scopes: readonly string[]): number => (hbRisk(scopes) === "low" ? HB.people.reads : HB.people.changes_or_personal);
 export function hbStars(given: readonly number[]): { reviews: number; tenths: number | null } { const n = given.length; return { reviews: n, tenths: n < HB.reviews.shown_from ? null : Math.floor((given.reduce((a, b) => a + b, 0) * 20 + n) / (2 * n)) }; }
-export interface HbFound { name: string; short: string; long: string; kind: string; group: string; quality: boolean }
+export interface HbFound { name: string; short: string; long: string; kind: string; group: string; quality: boolean; about: string }
 /** How well the words fit, then checked quality, then the name. Never paid. */
 export function hbFind<A extends HbFound>(apps: readonly A[], words = "", group = "", kind = ""): A[] {
   const ask = (words.toLowerCase().match(/[\p{L}\p{N}_]+/gu) ?? []).filter((w) => [...w].length > 1), low = (s: string): string => s.toLowerCase();
-  return apps.filter((a) => (!group || a.group === group) && (!kind || a.kind === kind)).map((a) => ({ a, fit: ask.reduce((n, w) => n + (low(a.name).includes(w) ? 3 : low(a.short).includes(w) ? 2 : low(a.long).includes(w) ? 1 : 0), 0) })).filter((x) => !ask.length || x.fit)
+  return apps.filter((a) => (!group || a.group === group) && (!kind || a.kind === kind)).map((a) => ({ a, fit: ask.reduce((n, w) => n + (low(a.name).includes(w) ? 3 : low(a.short).includes(w) ? 2 : low(`${a.long} ${a.about}`).includes(w) ? 1 : 0), 0) })).filter((x) => !ask.length || x.fit)
     .sort((x, y) => y.fit - x.fit || Number(y.a.quality) - Number(x.a.quality) || (low(x.a.name) < low(y.a.name) ? -1 : low(x.a.name) > low(y.a.name) ? 1 : 0)).map((x) => x.a);
 }
 
@@ -84,13 +84,26 @@ export class LiveHub {
   figures(app: string): { inside: number; trying: number; left: number } { const j = this.joined.filter((x) => x.app === app && x.left === null); return { inside: j.filter((x) => x.ends === null).length, trying: j.filter((x) => x.ends !== null).length, left: this.gone.filter((g) => g.app === app).length }; }
 
   // ---- the business
-  show(app: string): HbShown | null { const r = this.row(app), p = r?.live; return r && p ? { app, page: p, name: p.name, short: p.short, long: p.long, kind: p.kind, group: p.group, quality: false, risk: hbRisk(Object.keys(p.permissions)), looked: r.looked, stars: hbStars(this.reviews.filter((v) => v.app === app).map((v) => v.stars)), news: r.news } : null; }
+  show(app: string): HbShown | null { const r = this.row(app), p = r?.live; return r && p ? { app, page: p, name: p.name, short: p.short, long: p.long, kind: p.kind, group: p.group, about: Object.keys(p.permissions).join(" ").replace(/[:.]/g, " "), quality: this.missing(app).length === 0, risk: hbRisk(Object.keys(p.permissions)), looked: r.looked, stars: hbStars(this.reviews.filter((v) => v.app === app).map((v) => v.stars)), news: r.news } : null; }
   find(business: string, words = "", group = "", kind = ""): HbShown[] { return hbFind(this.rows.filter((r) => r.state === "listed" && r.live && (r.live.seen_by === "everyone" || r.invited.includes(business))).map((r) => this.show(r.app)!), words, group, kind); }
   join(business: string, app: string, scopes: readonly string[], trial = false): HbDone<{ ends: number | null }> {
     const r = this.row(app), p = r?.live; if (!r || !p || r.state !== "listed" || (p.seen_by === "invited" && !r.invited.includes(business))) return hbNo("closed"); if (!this.current(app)) return hbNo("changed");
     if (trial && scopes.some(devWrites)) return hbNo("trial_reads"); if (scopes.some((s) => !(s in p.permissions)) || !scopes.length || Object.entries(p.permissions).some(([s, v]) => v.needed && !(trial && devWrites(s)) && !scopes.includes(s))) return hbNo("needed");
     const old = this.joined.find((j) => j.app === app && j.business === business); if (trial && old) return hbNo("tried"); const t = this.X.now(), ends = trial ? t + HB.trial.days * HB_DAY : null;
-    if (old) { this.stop(business, app); this.joined = this.joined.filter((j) => j !== old); } this.joined.push({ app, business, at: t, ends, left: null, price: trial ? null : p.price }); for (const s of scopes) this.X.allow(business, app, s, true); return { ok: true, ends };
+    if (old) { this.stop(business, app); this.joined = this.joined.filter((j) => j !== old); } this.joined.push({ app, business, at: t, ends, left: null, price: trial ? null : this.priceFor(app, business) }); for (const s of scopes) this.X.allow(business, app, s, true); return { ok: true, ends };
+  }
+  /** One yes for several businesses of a person: all of them or none. */
+  joinAll(businesses: readonly string[], app: string, scopes: readonly string[]): HbDone { const l = businesses.filter((b) => !this.inside(app, b)); for (const b of l) { const r = this.join(b, app, scopes); if (!r.ok) { for (const x of l) if (x !== b && this.inside(app, x)) { this.stop(x, app); this.joined = this.joined.filter((j) => j.app !== app || j.business !== x); } return r; } } return { ok: true }; }
+  offers: { id: string; app: string; business: string; price: HbPrice; ends: number; state: "open" | "accepted" | "declined" }[] = [];
+  /** A price for one business; the owner or a manager answers it. */
+  offer(app: string, who: string, business: string, price: HbPrice, days = 30): HbDone { const r = this.row(app); if (!this.mine(app, who) || !r?.live) return hbNo("owner"); if (!hbPriceOk(price)) return hbNo("mend"); this.offers = this.offers.filter((o) => o.app !== app || o.business !== business || o.state !== "open"); if (r.live.seen_by === "invited" && !r.invited.includes(business)) r.invited.push(business); this.offers.push({ id: `of${this.X.next()}`, app, business, price, ends: this.X.now() + days * HB_DAY, state: "open" }); return { ok: true }; }
+  answer(id: string, yes: boolean): HbDone { const o = this.offers.find((x) => x.id === id && x.state === "open" && x.ends > this.X.now()); if (!o) return hbNo("gone"); o.state = yes ? "accepted" : "declined"; return { ok: true }; }
+  priceFor(app: string, business: string): HbPrice | null { return this.offers.find((o) => o.app === app && o.business === business && o.state === "accepted" && o.ends > this.X.now())?.price ?? this.row(app)?.live?.price ?? null; }
+  /** What is missing for checked quality, from the app's own figures. */
+  missing(app: string): string[] {
+    const Q = HB.quality, from = this.X.now() - Q.days * HB_DAY, l = this.X.log.filter((q) => q.app === app && q.env === "live" && q.at > from), n = (this.X.app(app)?.hooks ?? []).filter((h) => h.env === "live").flatMap((h) => h.sends).filter((x) => x.state === "confirmed" || x.state === "failed"), out: string[] = [];
+    if (l.length < Q.least_calls) out.push("calls"); if (l.filter((q) => q.status >= 400).length * 100 > Q.most_bad_percent * l.length) out.push("bad"); if (n.length && n.filter((x) => x.state === "confirmed").length * 100 < Q.least_notices_percent * n.length) out.push("notices");
+    const s = hbStars(this.reviews.filter((v) => v.app === app).map((v) => v.stars)); if (s.tenths === null || s.tenths < Q.least_stars_tenths) out.push("stars"); if (this.gone.some((g) => g.app === app && g.late)) out.push("leaves"); return out;
   }
   private stop(business: string, app: string): void { for (const s of [...this.X.gives(business, app)]) this.X.allow(business, app, s, false); for (const r of this.X.app(app)?.rules ?? []) { r.yes = r.yes.filter((b) => b !== business); for (const x of r.runs) if (x.from === business && x.state === "waiting") { x.state = "failed"; x.code = "no_consent"; } } }
   leave(business: string, app: string): HbDone { const j = this.inside(app, business); if (!j) return hbNo("gone"); j.left = this.X.now(); this.stop(business, app); this.gone.unshift({ id: `lv${this.X.next()}`, app, business, at: j.left, done: null, late: false }); return { ok: true }; }
