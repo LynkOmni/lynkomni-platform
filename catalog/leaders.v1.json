@@ -2659,9 +2659,9 @@
     {
      "id": "cases",
      "leader": "Case management and a review panel",
-     "lynkomni": "Not yet: cases, a review desk, two people for hard ones, reasons and timers",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Cases with a review desk on the phone and in the browser: two people for hard ones, a reason for every no, timers and every look written down",
+     "built": true,
+     "where": "core/checkcases.py, services/check_cases.py, ts/src/checkview.ts"
     },
     {
      "id": "link_analysis",
@@ -2687,9 +2687,9 @@
     {
      "id": "reuse",
      "leader": "Identity shared again with the person's yes",
-     "lynkomni": "Not yet: My checks: one check used again everywhere with the person's yes each time, withdrawn at any time",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "My checks: one check used again everywhere with the person's yes each time, withdrawn at any time, and the ones the person picks are told when a detail changes",
+     "built": true,
+     "where": "services/check_cases.py, ts/src/mychecks.ts"
     },
     {
      "id": "reports",
