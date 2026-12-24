@@ -3630,6 +3630,17 @@
    "what": "Report a fake on every check page"
   },
   {
+   "id": "lynkmarket",
+   "kind": "service",
+   "what": "LynkMarket, the public marketplace of every Storefront, and its Delivery page (lynkomni.com/marketplace; it opens in build section 7)",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 5
+  },
+  {
    "id": "market_compare",
    "kind": "feature",
    "service": "storefront",

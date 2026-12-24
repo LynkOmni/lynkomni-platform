@@ -1202,7 +1202,7 @@
    ],
    "step": 11,
    "text": "Reading documents, suggested coding and matching, forecasts with ranges and anomaly signals, always labelled and confirmed by a person",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "AUT-001",
@@ -3075,8 +3075,8 @@
    "proves": [
     "AI-001"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_ast01b.test.ts; project doc claude/lynkomni-ast01b-test.md"
   },
   {
    "id": "CRM-07B",

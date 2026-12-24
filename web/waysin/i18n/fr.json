@@ -201,7 +201,7 @@
   "wy_pw_lv_weak": "Faible",
   "wy_pw_meter": "Solidité : {level}",
   "wy_pw_mismatch": "Les deux mots de passe ne sont pas identiques.",
-  "wy_pw_never": "LynkOmni ne vous demande jamais votre mot de passe par e-mail, SMS, chat ou appel téléphonique.",
+  "wy_pw_never": "LynkOmni ne vous demande jamais votre mot de passe par e-mail, SMS, discussion ou appel téléphonique.",
   "wy_pw_new_label": "Nouveau mot de passe",
   "wy_pw_personal": "Il contient votre nom, votre identifiant, votre e-mail ou votre numéro de téléphone, que d'autres peuvent connaître. Un mot de passe sans eux est plus sûr.",
   "wy_pw_reset_note": "Vous avez prouvé que c'est vous. Choisissez un nouveau mot de passe ; vos anciens appareils et contacts sont prévenus.",
