@@ -12,7 +12,7 @@ import { DOOR, LiveDoor, doorTools } from "./devdoor.js";
 import type { DevAgent, DoorLevel, DoorSaid } from "./devdoor.js";
 import { LiveFiles } from "./devfile.js";
 import { LiveRules, duMayDo } from "./devauto.js";
-import type { DevRule } from "./devauto.js";
+import type { DevRule, DevRun } from "./devauto.js";
 import type { DfNotice, DfPlan, DfStep } from "./devfile.js";
 import { devKind, devKindRule, devTyped, devTypedBack, devWithCurrency } from "./devplaces.js";
 import type { DevAnswer, DevApp, DevDone, DevEnv, DevHook, DevRole, DevSend, DevSpot } from "./devlive.js";
@@ -190,7 +190,7 @@ export class DpView {
   /** What the app would do by itself here, each with its own yes. */
   private connectedRules(a: DevApp, shop: string): string {
     const l = a.rules.filter((r) => r.on && this.rules.live(a, r)); if (!l.length) return "";
-    return `<h3>${dpEsc(this.t("of_page_dev_rules"))}</h3>${this.table(["crl_f_name", "fw_col_trigger", "dp_rule_does", "sd_col_fields", "of_col_action"], l.map((r) => { const y = r.yes.includes(shop); return [`<strong data-names="off">${dpEsc(r.name)}</strong>`, this.ruleCode(r.when), this.ruleDoes(r), Object.keys(r.fields).map((f) => this.ruleCode(f)).join(" "), this.btn(`${y ? "ruleno" : "ruleyes"}:${a.id}:${r.id}`, y ? "dp_take_back" : "dp_allow", y ? "secondary" : "primary")]; }))}`;
+    return `<h3>${dpEsc(this.t("of_page_dev_rules"))}</h3>${this.table(["crl_f_name", "fw_col_trigger", "dp_rule_does", "sd_col_fields", "of_col_action"], l.map((r) => { const y = r.yes.includes(shop); return [`<strong data-names="off">${dpEsc(r.name)}</strong>`, this.ruleCode(r.when), this.ruleDoes(r), Object.keys(r.fields).map((f) => this.ruleCode(f)).join(" "), this.btn(`${y ? "ruleno" : "ruleyes"}:${a.id}:${r.id}`, y ? "dp_take_back" : "dp_allow", y ? "secondary" : "primary")]; }))}${this.runTable(l.flatMap((r) => r.runs.filter((x) => x.from === shop).map((x) => ({ r, x }))))}`;
   }
   draw(page: string): string {
     const a = this.app; if (page === "dev_apps") return this.appsPage();
@@ -250,17 +250,22 @@ export class DpView {
   }
   private ruleCode(s: string): string { return `<code dir="ltr" data-names="off">${dpEsc(s)}</code>`; }
   private ruleDoes(r: DevRule): string { return `${this.scope(r.do)} ${dpEsc(this.t(r.how === "make" ? "dp_rule_make" : "dp_rule_change"))}`; }
+  /** The latest runs, newest first: which automation, about which record, and how it ended. */
+  private runTable(l: { r: DevRule; x: DevRun }[]): string {
+    const rows = l.sort((p, q) => q.x.at - p.x.at).slice(0, 20).map(({ r, x }) => [dpEsc(this.when(x.at)), `<span data-names="off">${dpEsc(r.name)}</span>`, this.ruleCode(x.record), dpEsc(this.t({ waiting: "fw_out_waiting", done: "fw_out_done", failed: "fw_out_dead" }[x.state])), x.code ? dpEsc(this.why(x.code)) : x.made ? this.ruleCode(x.made) : ""]);
+    return rows.length ? this.table(["dr_f_time", "fw_col_flow", "of_col_record", "of_col_state", "ex_col_detail"], rows) : "";
+  }
   private rulesPage(a: DevApp): string {
     const L = this.rules, keys = L.keys(a), keyName = (id: string): string => { const k = a.keys.find((x) => x.id === id); return k ? `${this.t(`dp_env_${k.env}`)} …${k.hint}${k.place ? ` ${this.X.spot(a, k.place)?.doc.name ?? ""}` : ""}` : this.t("dp_ended"); };
     if (!a.places.length && !keys.length) return `${this.top("dev_rules")}<div class="of-empty"><p>${dpEsc(this.t("dp_no_places"))}</p><div class="acl-acts">${this.btn("sampleplace", "dp_make_place", "primary")}</div></div>`;
     const rows = a.rules.map((r) => [`<strong data-names="off">${dpEsc(r.name)}</strong>`, this.ruleCode(r.when), this.ruleDoes(r), `<span data-names="off">${dpEsc(keyName(r.key))}</span>`, dpEsc(this.t(r.on ? "ag_state_on" : "ag_state_stopped")), `<div class="acl-acts">${this.btn(`ruleset:${r.id}`, r.on ? "ag_stop" : "dp_start")}${this.btn(`rulegone:${r.id}`, "of_grid_remove_short")}</div>`]);
-    const runs = a.rules.flatMap((r) => r.runs.map((x) => ({ r, x }))).sort((p, q) => q.x.at - p.x.at).slice(0, 20).map(({ r, x }) => [dpEsc(this.when(x.at)), `<span data-names="off">${dpEsc(r.name)}</span>`, this.ruleCode(x.record), dpEsc(this.t({ waiting: "fw_out_waiting", done: "fw_out_done", failed: "fw_out_dead" }[x.state])), x.code ? dpEsc(this.why(x.code)) : x.made ? this.ruleCode(x.made) : ""]);
+    const runs = this.runTable(a.rules.flatMap((r) => r.runs.map((x) => ({ r, x }))));
     const key = keys.some((k) => k.id === this.f["rulekey"]) ? this.f["rulekey"]! : keys[0]?.id ?? "", can = keys.find((k) => k.id === key)?.scopes ?? [], does = can.filter(duMayDo), when = this.X.eventsFor(a).filter((e) => can.includes(`${DEV_EVENTS[e]!.api}:${DEV_EVENTS[e]!.scope}`)), scope = does.includes(this.f["ruledo"] ?? "") ? this.f["ruledo"]! : does[0] ?? "";
     const grid = scope ? this.ruleGrid(scope) : null, whys = grid?.rows.map((r) => (r["value"]!.trim() && !r["name"]!.trim() ? "of_issue_required_empty" : null)) ?? [];
     const form = !keys.length ? `<p class="note">${dpEsc(this.t("dp_no_keys"))}</p><div class="acl-acts">${this.btn("placekey", "dp_place_key", "primary")}</div>` : !grid || !when.length ? `<div class="acl-form">${this.pick("dpRuleKey", "rulekey", "dp_key", keys.map((k) => [k.id, keyName(k.id)] as const))}</div><p class="note">${dpEsc(this.t("dp_x_scope_missing"))}</p>`
       : `<div class="acl-form">${this.pick("dpRuleKey", "rulekey", "dp_key", keys.map((k) => [k.id, keyName(k.id)] as const))}${this.field("dpRuleName", "rulename", "fw_flow_name", this.t("of_grid_eg", { x: "Bill each sale" }))}${this.pick("dpRuleWhen", "rulewhen", "fw_col_trigger", when.map((e) => [e, e] as const))}${this.pick("dpRuleDo", "ruledo", "dp_rule_does", does.map((s) => [s, `${devApi(s.split(":")[0]!)?.name ?? ""} · ${s.split(":")[1]}`] as const))}${this.pick("dpRuleHow", "rulehow", "of_col_what", [["make", this.t("dp_rule_make")], ["change", this.t("dp_rule_change")]])}</div>
         ${grid.html(this.t, dpEsc, "of:dp:rgrid", whys)}<p class="note">${dpEsc(this.t("dp_rule_record", { mark: "{record}" }))}</p><div class="acl-acts">${this.btn("rulemake", "fw_new_flow", a.rules.length ? "secondary" : "primary")}</div>`;
-    const play = a.rules.length ? this.box("fw_try", `<div class="acl-acts">${this.btn("ruleplay", "dp_do_it", "primary")}</div>${runs.length ? this.table(["dr_f_time", "fw_col_flow", "of_col_record", "of_col_state", "ex_col_detail"], runs) : ""}`) : "";
+    const play = a.rules.length ? this.box("fw_try", `<div class="acl-acts">${this.btn("ruleplay", "dp_do_it", "primary")}</div>${runs}`) : "";
     return `${this.top("dev_rules")}${rows.length ? this.box("of_page_dev_rules", this.table(["crl_f_name", "fw_col_trigger", "dp_rule_does", "dp_key", "of_col_state", "of_col_action"], rows)) : `<p class="note">${dpEsc(this.t("fw_empty"))}</p>`}${play}${this.box("fw_new_flow", form)}`;
   }
   /** What starts each automation happens once: in its practice place, or in the shops that allowed it. */
