@@ -3627,6 +3627,16 @@
    },
    {
     "args": [
+     "projects:projects.write",
+     {
+      "calendar": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Another tool//EN\r\nBEGIN:VTODO\r\nUID:1@tool.example\r\nSUMMARY:Order the paint\r\nDUE;VALUE=DATE:20270115\r\nEND:VTODO\r\nEND:VCALENDAR\r\n"
+     },
+     true
+    ],
+    "expect": []
+   },
+   {
+    "args": [
      "invoicing:invoices.write",
      null,
      false
@@ -4016,7 +4026,10 @@
     "answer": {
      "id": "sample-16",
      "name": "Sample project",
-     "method": "list"
+     "method": "list",
+     "added": null,
+     "already": null,
+     "unused": null
     }
    },
    {

@@ -21247,6 +21247,80 @@
       "$ref": "#/components/responses/Problem"
      }
     }
+   },
+   "patch": {
+    "operationId": "projects_projects_change",
+    "tags": [
+     "LynkProj"
+    ],
+    "security": [
+     {
+      "key": [
+       "projects:projects.write"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "calendar": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "calendar"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
    }
   },
   "/v1/projects/tasks": {

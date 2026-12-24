@@ -1,7 +1,7 @@
 """What each permission takes and gives (catalog/api-fields.v1.json; LynkAPI, build section 11): one check for every request, real or practice, and
 the same answer from a practice place as from a real business. Pure rules, the same as ts/src/devfields.ts (shared cases:
 contract/vectors/developers.v1.json fields). Whole numbers only. A field or value is refused by name, and every wrong one is named at once."""
-import base64, datetime as dt, hashlib
+import base64, datetime as dt, hashlib, re
 from core import developers as D, files as FL, map_rules as MR, tracking_pass as TP
 from core.books import ADDED_TAXES, round_div
 from core.money import FALLBACK_CURRENCY
@@ -105,6 +105,7 @@ def refused(place, scope, body, id_=None):
         except Exception: return 422, "data is the file in base64"
         if FL.sniff(raw) in (None, "blocked"): return 422, "this type of file is not kept"
     if scope == "checkout:paylinks.write" and id_ is None and ((body["kind"] == "pay_link" and not (body.get("amount_minor") or 0) > 0) or not 1 <= (30 if body.get("days") is None else body["days"]) <= 90): return 422, "a link needs an amount above nothing and lasts 1 to 90 days"
+    if scope == "projects:projects.write" and id_ and not CALENDAR.match(body["calendar"]): return 422, "this is not a calendar file"
     if scope == "trace:passes.write":
         if body.get("record") is not None or body.get("epcis") is not None: return 422, PASS_PRACTICE
         if id_ is None: return None if TP.goods_ok({k: v for k, v in body.items() if v is not None}) else (422, TP.REG["says"]["shape"])
@@ -122,6 +123,7 @@ def refused(place, scope, body, id_=None):
     return None
 
 
+CALENDAR = re.compile(r"\ufeff?BEGIN:VCALENDAR\r?\n")
 PASS_PRACTICE = "a practice place makes its own passes: send the goods, then one step after another"
 SEAL_SAYS = {"sha256": "sha256 is the file's fingerprint: 64 characters, 0 to 9 and a to f"}
 
@@ -142,6 +144,8 @@ def answer(place, scope, r, now):
     want = F["answers"].get(scope)
     if want is None: return shown(place, r, now)
     if scope == "checkout:paylinks.write": x = shown(place, r, now); return {**x, "url": f"https://pay.lynkomni.com/link#practice-{r['id']}"} if len(r["history"]) == 1 else x
+    if scope == "projects:projects.write":
+        one = len(r["history"]) == 1; return {**shown(place, r, now), "added": None if one else len(re.findall(r"BEGIN:V(?:TODO|EVENT)", r["fields"]["calendar"])), "already": None if one else 0, "unused": None if one else 0}
     if scope == "check:codes.write": return {**shown(place, r, now), "code": f"PRACTICE-{r['id']}" if len(r["history"]) == 1 else None}
     have = {**r["fields"], "id": r["id"], "state": "awaiting_approval"}
     if scope == "invoicing:credit_notes.write": have["owed_minor"] = shown(place, next(x for x in place["records"] if x["id"] == r["fields"]["invoice"]), r["at"])["owed_minor"]

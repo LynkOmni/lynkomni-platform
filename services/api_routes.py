@@ -151,11 +151,18 @@ def register(p):
     # ---- LynkProj
     def project(i, v): return {"id": i, "name": v["name"], "method": v["method"]}
     def task(i, v): return {"id": i, "project": v["project"], "title": v["title"], "state": v["state"], "priority": v["priority"], "due_day": v["due"], "days": v["days"], "waits_on": list(v["waits_on"])}
-    def make_project(m, b): i = p.projects.create(m, "api", b["name"], b.get("method") or "list"); return project(i, p.projects.projects[i])
+    def make_project(m, b): i = p.projects.create(m, "api", b["name"], b.get("method") or "list"); return {**project(i, p.projects.projects[i]), "added": None, "already": None, "unused": None}
     def make_task(m, b): i = p.projects.add_task(m, b["project"], "api", b["title"], b.get("priority") or "normal", due=b.get("due_day"), days=1 if b.get("days") is None else b["days"]); return task(i, p.projects.tasks[i])
+    def bring_tasks(m, i, b):
+        if i not in p.projects.projects or p.projects.projects[i]["merchant"] != m: raise KeyError("there is no such record")
+        return {**project(i, p.projects.projects[i]), **p.projects.from_calendar(m, i, "api", b["calendar"])}
     def move_task(m, i, b): p.projects.move(m, i, b["state"], "api"); return task(i, p.projects.tasks[i])
-    reads("projects:projects.read", lambda m, q: [project(k, v) for k, v in own(p.projects.projects, m)]); writes("projects:projects.write", make_project)
-    reads("projects:tasks.read", lambda m, q: [task(k, v) for k, v in own(p.projects.tasks, m) if q.get("project") in (None, v["project"])]); writes("projects:tasks.write", make_task, move_task)
+    reads("projects:projects.read", lambda m, q: [project(k, v) for k, v in own(p.projects.projects, m)]); writes("projects:projects.write", make_project, bring_tasks)
+    def tasks(m, method, path, body):
+        if method != "GET": raise D.ApiError("wrong_method")
+        one, q = _ask(path); l = [task(k, v) for k, v in own(p.projects.tasks, m) if q.get("project") in (None, v["project"])]
+        return {"calendar": p.projects.calendar(m, q.get("project"))} if one is None and q.get("as") == "calendar" else _show(l, one, q)
+    d.route("projects:tasks.read", tasks); writes("projects:tasks.write", make_task, move_task)
 
     # ---- LynkCart: a link is made and read; what was paid counts only once the provider said so
     def link(v): return {"id": v["id"], "kind": v["kind"], "currency": v["currency"], "total_minor": v["total"], "paid_minor": v["paid"], "state": p.checkout.state(v["id"]), "made_at": int(v["made_at"]), "ends_at": int(v["ends_at"]), "ref": v["ref"]}

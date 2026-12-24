@@ -111,7 +111,7 @@ public final class LynkOmni {
   public final CheckApi check = new CheckApi();
   public final class HrApi { public final Records staff = new Records("hr", "staff", "lgmc"); public final Records leave = new Records("hr", "leave", "lgm"); }
   public final HrApi hr = new HrApi();
-  public final class ProjectsApi { public final Records projects = new Records("projects", "projects", "lgm"); public final Records tasks = new Records("projects", "tasks", "lgmc"); public final Records time = new Records("projects", "time", "lg"); }
+  public final class ProjectsApi { public final Records projects = new Records("projects", "projects", "lgmc"); public final Records tasks = new Records("projects", "tasks", "lgmc"); public final Records time = new Records("projects", "time", "lg"); }
   public final ProjectsApi projects = new ProjectsApi();
   public final class SchoolApi { public final Records classes = new Records("school", "classes", "lg"); public final Records timetable = new Records("school", "timetable", "lg"); public final Records attendance = new Records("school", "attendance", "lg"); public final Records marks = new Records("school", "marks", "lg"); public final Records fees = new Records("school", "fees", "lg"); }
   public final SchoolApi school = new SchoolApi();

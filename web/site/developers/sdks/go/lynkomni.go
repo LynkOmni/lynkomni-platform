@@ -328,7 +328,7 @@ func apis(c *Client) Apis {
 		Voting:     VotingAPI{Votes: r("voting", "votes", "lgmc"), Rolls: r("voting", "rolls", "mc"), Results: r("voting", "results", "lg"), Proofs: r("voting", "proofs", "lg")},
 		Check:      CheckAPI{Checks: r("check", "checks", "lgmc"), Codes: r("check", "codes", "lgmc")},
 		Hr:         HrAPI{Staff: r("hr", "staff", "lgmc"), Leave: r("hr", "leave", "lgm")},
-		Projects:   ProjectsAPI{Projects: r("projects", "projects", "lgm"), Tasks: r("projects", "tasks", "lgmc"), Time: r("projects", "time", "lg")},
+		Projects:   ProjectsAPI{Projects: r("projects", "projects", "lgmc"), Tasks: r("projects", "tasks", "lgmc"), Time: r("projects", "time", "lg")},
 		School:     SchoolAPI{Classes: r("school", "classes", "lg"), Timetable: r("school", "timetable", "lg"), Attendance: r("school", "attendance", "lg"), Marks: r("school", "marks", "lg"), Fees: r("school", "fees", "lg")},
 		Academy:    AcademyAPI{Courses: r("academy", "courses", "lgmc"), Learners: r("academy", "learners", "lg"), Results: r("academy", "results", "lg")},
 		Property:   PropertyAPI{Properties: r("property", "properties", "lg"), Units: r("property", "units", "lg"), Leases: r("property", "leases", "lg"), Repairs: r("property", "repairs", "lgmc")},
@@ -649,6 +649,9 @@ type TracePassesChange struct {
 	Place   *string        `json:"place,omitempty"`
 	To      *string        `json:"to,omitempty"`
 	Epcis   map[string]any `json:"epcis,omitempty"`
+}
+type ProjectsProjectsChange struct {
+	Calendar string `json:"calendar"`
 }
 
 // </register>

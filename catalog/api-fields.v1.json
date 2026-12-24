@@ -44,13 +44,15 @@
   "map:places.write": {"version": "whole", "kind": "text?", "name": "text?", "latitude_udeg": "whole?", "longitude_udeg": "whole?", "landmark": "text?", "public": "yesno?"},
   "map:areas.write": {"name": "text?", "points": "list?", "price_minor": "money?", "currency": "text?", "state": "text?"},
   "check:codes.write": {"state": "text"},
-  "trace:passes.write": {"step": "text?", "at": "text?", "country": "text?", "place": "text?", "to": "text?", "epcis": "object?"}
+  "trace:passes.write": {"step": "text?", "at": "text?", "country": "text?", "place": "text?", "to": "text?", "epcis": "object?"},
+  "projects:projects.write": {"calendar": "text"}
  },
  "answers": {
   "invoicing:credit_notes.write": {"id": "text", "invoice": "text", "owed_minor": "money"},
   "accounting:journal.draft": {"id": "text", "state": "text"},
   "checkout:paylinks.write": {"id": "text", "kind": "text", "currency": "text", "total_minor": "money?", "paid_minor": "money", "state": "text", "made_at": "time", "ends_at": "time", "ref": "text?", "url": "text?"},
-  "check:codes.write": {"id": "text", "sha256": "text", "issuer": "text", "state": "text", "made_at": "time", "code": "text?"}
+  "check:codes.write": {"id": "text", "sha256": "text", "issuer": "text", "state": "text", "made_at": "time", "code": "text?"},
+  "projects:projects.write": {"id": "text", "name": "text", "method": "text", "added": "whole?", "already": "whole?", "unused": "whole?"}
  },
  "choices": {
   "crm:contacts.write kind": "crm.v1.json kinds",
@@ -89,7 +91,8 @@
   "check:codes.write": {"sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"},
   "check:codes.write change": {"state": "withdrawn"},
   "trace:passes.write": {"pieces": 3, "weight_g": 12500},
-  "trace:passes.write change": {"step": "picked_up", "country": "KE", "place": "Nairobi"}
+  "trace:passes.write change": {"step": "picked_up", "country": "KE", "place": "Nairobi"},
+  "projects:projects.write change": {"calendar": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Another tool//EN\r\nBEGIN:VTODO\r\nUID:1@tool.example\r\nSUMMARY:Order the paint\r\nDUE;VALUE=DATE:20270115\r\nEND:VTODO\r\nEND:VCALENDAR\r\n"}
  },
  "inside": {
   "invoicing:invoices.write taxes": {"kind": "text", "rate_bp": "whole"},

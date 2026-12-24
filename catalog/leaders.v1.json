@@ -3122,9 +3122,9 @@
     {
      "id": "integrations",
      "leader": "Connectors to other work tools",
-     "lynkomni": "Through the open API in section 11",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "Projects and tasks through the open API with kits in seven languages, signed notices when a task changes, the agents' door for AI tools, and calendar files both ways: another tool's tasks come into a project once, and dated tasks open in any calendar",
+     "built": true,
+     "where": "services/api_routes.py projects, core/calendar_file.py, services/projects.py from_calendar and calendar, tests/test_calendar_file.py"
     }
    ],
    "tasks_target": 20,

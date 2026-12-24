@@ -2292,6 +2292,7 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/projects/projects | projects:projects.read |
 | GET /v1/projects/projects/{record} | projects:projects.read |
 | POST /v1/projects/projects | projects:projects.write |
+| PATCH /v1/projects/projects/{record} | projects:projects.write |
 | GET /v1/projects/tasks | projects:tasks.read |
 | GET /v1/projects/tasks/{record} | projects:tasks.read |
 | POST /v1/projects/tasks | projects:tasks.write |

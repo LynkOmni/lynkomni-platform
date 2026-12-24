@@ -58,7 +58,7 @@ APIS = {
     "voting": {"votes": "lgmc", "rolls": "mc", "results": "lg", "proofs": "lg"},
     "check": {"checks": "lgmc", "codes": "lgmc"},
     "hr": {"staff": "lgmc", "leave": "lgm"},
-    "projects": {"projects": "lgm", "tasks": "lgmc", "time": "lg"},
+    "projects": {"projects": "lgmc", "tasks": "lgmc", "time": "lg"},
     "school": {"classes": "lg", "timetable": "lg", "attendance": "lg", "marks": "lg", "fees": "lg"},
     "academy": {"courses": "lgmc", "learners": "lg", "results": "lg"},
     "property": {"properties": "lg", "units": "lg", "leases": "lg", "repairs": "lgmc"},
