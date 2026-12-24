@@ -1540,6 +1540,14 @@
   "your_handle_business": "Имя вашего бизнеса",
   "your_handle_partner": "Ваше имя партнёра",
   "your_handle_shop": "Имя вашего магазина",
-  "your_handle_user": "Ваше имя пользователя"
+  "your_handle_user": "Ваше имя пользователя",
+  "emk_em_motion_flight_ops": "Управление полётами",
+  "emk_em_motion_cockpit": "Кабина пилота",
+  "emk_em_motion_shore_office": "Береговой офис",
+  "emk_em_motion_bridge": "Приложение мостика лодки",
+  "emk_em_guard_monitoring_wall": "Стена наблюдения",
+  "emk_em_motion_hangar": "Ангар",
+  "emk_em_motion_drone_pilot": "Пилот дрона",
+  "emk_em_motion_crew_phone": "Приложение экипажа"
  }
 }

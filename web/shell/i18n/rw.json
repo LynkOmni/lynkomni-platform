@@ -1540,6 +1540,14 @@
   "your_handle_business": "Irangamuntu y'ubucuruzi bwawe",
   "your_handle_partner": "Irangamuntu yawe y'umufatanyabikorwa",
   "your_handle_shop": "Irangamuntu y'iduka ryawe",
-  "your_handle_user": "Izina ukoresha"
+  "your_handle_user": "Izina ukoresha",
+  "emk_em_motion_flight_ops": "Ibikorwa by'ingendo z'indege",
+  "emk_em_motion_cockpit": "Icyumba cy'umupilote",
+  "emk_em_motion_shore_office": "Ibiro byo ku nkombe",
+  "emk_em_motion_bridge": "Porogaramu y'icyumba cy'ubwato",
+  "emk_em_guard_monitoring_wall": "Urukuta rwo kugenzura",
+  "emk_em_motion_hangar": "Igaraji y'indege",
+  "emk_em_motion_drone_pilot": "Umupilote wa drone",
+  "emk_em_motion_crew_phone": "Porogaramu y'abakozi b'ubwato"
  }
 }

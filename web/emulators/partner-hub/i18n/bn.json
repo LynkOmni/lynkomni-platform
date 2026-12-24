@@ -238,6 +238,8 @@
   "hub_widest": "সবচেয়ে বড় বিস্তার",
   "role_partner_manager": "অংশীদার ব্যবস্থাপক",
   "role_security_reviewer": "নিরাপত্তা পর্যালোচক",
-  "role_support": "সহায়তা"
+  "role_support": "সহায়তা",
+  "hub_slot_official_warnings": "সরকারি সতর্কতা",
+  "hub_slot_vehicle_register": "যানবাহন নিবন্ধন তালিকা"
  }
 }

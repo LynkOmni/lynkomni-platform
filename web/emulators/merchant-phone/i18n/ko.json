@@ -799,6 +799,11 @@
   "write_message": "메시지 쓰기",
   "wrong_code": "코드가 틀렸습니다. 다시 시도하세요.",
   "your_data_yours": "데이터는 사용자의 것입니다. 언제든 내보낼 수 있습니다.",
-  "your_phone": "전화번호"
+  "your_phone": "전화번호",
+  "it_driving": "차량",
+  "it_protect": "내 물건 보호하기",
+  "it_shipments": "배송 목록",
+  "it_flying": "비행 목록",
+  "it_sailing": "항해 목록"
  }
 }

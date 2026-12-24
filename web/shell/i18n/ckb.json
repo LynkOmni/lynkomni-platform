@@ -1540,6 +1540,14 @@
   "your_handle_business": "ناسێنەری بازرگانییەکەت",
   "your_handle_partner": "ناسێنەری هاوبەشییەکەت",
   "your_handle_shop": "ناسێنەری دوکانەکەت",
-  "your_handle_user": "ناوی بەکارهێنەری تۆ"
+  "your_handle_user": "ناوی بەکارهێنەری تۆ",
+  "emk_em_motion_flight_ops": "کارەکانی فڕین",
+  "emk_em_motion_cockpit": "ژووری فڕۆکەوان",
+  "emk_em_motion_shore_office": "نووسینگەی کەناراو",
+  "emk_em_motion_bridge": "ئەپی پردی بەلەم",
+  "emk_em_guard_monitoring_wall": "دیواری چاودێری",
+  "emk_em_motion_hangar": "هەنگار",
+  "emk_em_motion_drone_pilot": "فڕۆکەوانی درۆن",
+  "emk_em_motion_crew_phone": "ئەپی کارمەندانی بەلەم"
  }
 }

@@ -522,6 +522,10 @@
   "why_sync_retry": "Kết nối đã trở lại; doanh số và thanh toán được gửi trước, hình ảnh sau cùng.",
   "wrong_code": "Sai mã",
   "wrong_pin": "Sai mã PIN",
-  "your_total": "Tổng của bạn"
+  "your_total": "Tổng của bạn",
+  "ch_menu_sos": "{n}. Xin giúp đỡ ngay",
+  "ch_sos": "Gửi lời kêu cứu ngay bây giờ?",
+  "ch_sos_sent": "Đã gửi. Những người phụ trách đã được báo. Nếu có thể, hãy gọi số khẩn cấp tại địa phương.",
+  "ch_sos_yes": "{n}. Có, gửi đi"
  }
 }

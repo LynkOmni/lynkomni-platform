@@ -1540,6 +1540,14 @@
   "your_handle_business": "あなたのビジネスのハンドル",
   "your_handle_partner": "あなたのパートナーハンドル",
   "your_handle_shop": "あなたのショップのハンドル",
-  "your_handle_user": "あなたのユーザー名"
+  "your_handle_user": "あなたのユーザー名",
+  "emk_em_motion_flight_ops": "運航管理",
+  "emk_em_motion_cockpit": "操縦室",
+  "emk_em_motion_shore_office": "陸の事務所",
+  "emk_em_motion_bridge": "船のブリッジアプリ",
+  "emk_em_guard_monitoring_wall": "監視ウォール",
+  "emk_em_motion_hangar": "格納庫",
+  "emk_em_motion_drone_pilot": "ドローン操縦者",
+  "emk_em_motion_crew_phone": "乗組員アプリ"
  }
 }

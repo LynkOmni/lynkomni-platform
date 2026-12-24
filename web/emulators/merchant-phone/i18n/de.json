@@ -799,6 +799,11 @@
   "write_message": "Nachricht schreiben",
   "wrong_code": "Falscher Code. Bitte erneut versuchen.",
   "your_data_yours": "Ihre Daten gehören Ihnen. Sie können sie jederzeit exportieren.",
-  "your_phone": "Ihre Telefonnummer"
+  "your_phone": "Ihre Telefonnummer",
+  "it_driving": "Fahrzeuge",
+  "it_protect": "Meine Dinge schützen",
+  "it_shipments": "Sendungen",
+  "it_flying": "Flüge",
+  "it_sailing": "Fahrten"
  }
 }

@@ -799,6 +799,11 @@
   "write_message": "כתיבת הודעה",
   "wrong_code": "קוד שגוי. נסו שוב.",
   "your_data_yours": "הנתונים שלכם שייכים לכם. אפשר לייצא אותם בכל עת.",
-  "your_phone": "מספר הטלפון שלך"
+  "your_phone": "מספר הטלפון שלך",
+  "it_driving": "כלי רכב",
+  "it_protect": "הגנה על הדברים שלי",
+  "it_shipments": "משלוחים",
+  "it_flying": "טיסות",
+  "it_sailing": "הפלגות"
  }
 }

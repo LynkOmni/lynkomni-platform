@@ -238,6 +238,8 @@
   "hub_widest": "Ueneaji mpana zaidi",
   "role_partner_manager": "Msimamizi wa washirika",
   "role_security_reviewer": "Mkaguzi wa usalama",
-  "role_support": "Msaada"
+  "role_support": "Msaada",
+  "hub_slot_official_warnings": "Maonyo rasmi",
+  "hub_slot_vehicle_register": "Rejista za magari"
  }
 }

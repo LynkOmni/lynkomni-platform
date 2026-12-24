@@ -522,6 +522,10 @@
   "why_sync_retry": "Conexiunea a revenit; vânzările și plățile au fost trimise primele, imaginile ultimele.",
   "wrong_code": "Cod greșit",
   "wrong_pin": "PIN greșit",
-  "your_total": "Totalul tău"
+  "your_total": "Totalul tău",
+  "ch_menu_sos": "{n}. Cereți ajutor acum",
+  "ch_sos": "Trimiteți acum un apel de ajutor?",
+  "ch_sos_sent": "Trimis. Responsabilii au fost anunțați. Dacă puteți, sunați la numărul local de urgență.",
+  "ch_sos_yes": "{n}. Da, trimiteți-l"
  }
 }

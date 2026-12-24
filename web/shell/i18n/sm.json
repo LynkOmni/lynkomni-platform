@@ -1540,6 +1540,14 @@
   "your_handle_business": "Le faailoa o lau pisinisi",
   "your_handle_partner": "Lou faailoa paaga",
   "your_handle_shop": "Le faailoa o lau faleoloa",
-  "your_handle_user": "Lou igoa faʻaaoga"
+  "your_handle_user": "Lou igoa faʻaaoga",
+  "emk_em_motion_flight_ops": "Galuega o malaga vaalele",
+  "emk_em_motion_cockpit": "Potu pailate",
+  "emk_em_motion_shore_office": "Ofisa i uta",
+  "emk_em_motion_bridge": "Polokalame o le potu faʻafoe",
+  "emk_em_guard_monitoring_wall": "Puipui mataʻituina",
+  "emk_em_motion_hangar": "Fale vaalele",
+  "emk_em_motion_drone_pilot": "Paelate terone",
+  "emk_em_motion_crew_phone": "Polokalame a le auvaʻa"
  }
 }

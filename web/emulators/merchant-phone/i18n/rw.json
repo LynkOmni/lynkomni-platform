@@ -799,6 +799,11 @@
   "write_message": "Andika ubutumwa",
   "wrong_code": "Kode si yo. Ongera ugerageze.",
   "your_data_yours": "Amakuru yawe ni ayawe. Yohereze hanze igihe icyo ari cyo cyose.",
-  "your_phone": "Nimero ya telefoni yawe"
+  "your_phone": "Nimero ya telefoni yawe",
+  "it_driving": "Ibinyabiziga",
+  "it_protect": "Rinda ibintu byanjye",
+  "it_shipments": "Ibyoherejwe",
+  "it_flying": "Ingendo z'indege",
+  "it_sailing": "Ingendo"
  }
 }

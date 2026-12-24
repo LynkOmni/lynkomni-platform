@@ -238,6 +238,8 @@
   "hub_widest": "הכיסוי הרחב ביותר",
   "role_partner_manager": "מנהל שותפים",
   "role_security_reviewer": "בודק אבטחה",
-  "role_support": "תמיכה"
+  "role_support": "תמיכה",
+  "hub_slot_official_warnings": "אזהרות רשמיות",
+  "hub_slot_vehicle_register": "מרשמי כלי רכב"
  }
 }

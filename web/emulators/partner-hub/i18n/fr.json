@@ -238,6 +238,8 @@
   "hub_widest": "Couverture la plus large",
   "role_partner_manager": "Responsable partenaires",
   "role_security_reviewer": "Contrôleur de sécurité",
-  "role_support": "Assistance"
+  "role_support": "Assistance",
+  "hub_slot_official_warnings": "Alertes officielles",
+  "hub_slot_vehicle_register": "Registres des véhicules"
  }
 }

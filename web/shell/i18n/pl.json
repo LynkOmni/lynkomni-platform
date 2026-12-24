@@ -1540,6 +1540,14 @@
   "your_handle_business": "Nazwa Twojej firmy",
   "your_handle_partner": "Twoja nazwa partnera",
   "your_handle_shop": "Nazwa Twojego sklepu",
-  "your_handle_user": "Twoja nazwa użytkownika"
+  "your_handle_user": "Twoja nazwa użytkownika",
+  "emk_em_motion_flight_ops": "Operacje lotnicze",
+  "emk_em_motion_cockpit": "Kokpit",
+  "emk_em_motion_shore_office": "Biuro na lądzie",
+  "emk_em_motion_bridge": "Aplikacja mostka łodzi",
+  "emk_em_guard_monitoring_wall": "Ściana monitoringu",
+  "emk_em_motion_hangar": "Hangar",
+  "emk_em_motion_drone_pilot": "Pilot drona",
+  "emk_em_motion_crew_phone": "Aplikacja załogi"
  }
 }

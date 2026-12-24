@@ -238,6 +238,8 @@
   "hub_widest": "涵蓋最廣",
   "role_partner_manager": "合作夥伴經理",
   "role_security_reviewer": "安全審查員",
-  "role_support": "支援"
+  "role_support": "支援",
+  "hub_slot_official_warnings": "官方警報",
+  "hub_slot_vehicle_register": "車輛登記庫"
  }
 }

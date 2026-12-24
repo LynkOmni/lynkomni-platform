@@ -335,7 +335,74 @@
     "maps.read",
     "zones.events"
    ],
-   "own_account": true
+   "own_account": true,
+   "endpoints": [
+    {
+     "method": "GET",
+     "path": "/v1/motion/land/units",
+     "scope": "units.read",
+     "gives": [
+      "id",
+      "name",
+      "kind",
+      "given_out",
+      "service",
+      "unsafe"
+     ]
+    },
+    {
+     "method": "GET",
+     "path": "/v1/motion/land/units/{id}",
+     "scope": "units.read",
+     "gives": [
+      "id",
+      "name",
+      "kind",
+      "given_out",
+      "service",
+      "unsafe"
+     ]
+    },
+    {
+     "method": "GET",
+     "path": "/v1/motion/land/trips",
+     "scope": "trips.read",
+     "gives": [
+      "id",
+      "unit",
+      "start",
+      "end",
+      "distance_m",
+      "duration_s",
+      "stops",
+      "gaps"
+     ]
+    },
+    {
+     "method": "GET",
+     "path": "/v1/motion/land/units/{id}/place",
+     "scope": "places.read",
+     "gives": [
+      "id",
+      "lat",
+      "lon",
+      "at",
+      "accuracy_m"
+     ],
+     "own_only": true
+    }
+   ],
+   "events": {
+    "UnitAdded": "units.read",
+    "TripStarted": "trips.read",
+    "TripEnded": "trips.read",
+    "ZoneEntered": "zones.events",
+    "ZoneLeft": "zones.events"
+   },
+   "waits": {
+    "routes.read": "the roads of LynkMap",
+    "maps.read": "the maps of LynkMap"
+   }
   },
   {
    "id": "motion-sea",
@@ -351,7 +418,76 @@
     "maps.read",
     "zones.events"
    ],
-   "own_account": true
+   "own_account": true,
+   "endpoints": [
+    {
+     "method": "GET",
+     "path": "/v1/motion/sea/vessels",
+     "scope": "units.read",
+     "gives": [
+      "id",
+      "name",
+      "capacity"
+     ]
+    },
+    {
+     "method": "GET",
+     "path": "/v1/motion/sea/voyages",
+     "scope": "voyages.read",
+     "gives": [
+      "id",
+      "vessel",
+      "ref",
+      "state",
+      "leave",
+      "deadline",
+      "left",
+      "ended",
+      "calls",
+      "late"
+     ]
+    },
+    {
+     "method": "GET",
+     "path": "/v1/motion/sea/voyages/{id}",
+     "scope": "voyages.read",
+     "gives": [
+      "id",
+      "vessel",
+      "ref",
+      "state",
+      "leave",
+      "deadline",
+      "left",
+      "ended",
+      "calls",
+      "late"
+     ]
+    },
+    {
+     "method": "GET",
+     "path": "/v1/motion/sea/vessels/{id}/place",
+     "scope": "places.read",
+     "gives": [
+      "id",
+      "lat",
+      "lon",
+      "at",
+      "accuracy_m"
+     ],
+     "own_only": true
+    }
+   ],
+   "events": {
+    "UnitAdded": "units.read",
+    "TripStarted": "voyages.read",
+    "TripEnded": "voyages.read",
+    "ZoneEntered": "zones.events",
+    "ZoneLeft": "zones.events"
+   },
+   "waits": {
+    "maps.read": "the maps of LynkMap"
+   }
   },
   {
    "id": "motion-air",
@@ -367,7 +503,80 @@
     "maps.read",
     "zones.events"
    ],
-   "own_account": true
+   "own_account": true,
+   "endpoints": [
+    {
+     "method": "GET",
+     "path": "/v1/motion/air/aircraft",
+     "scope": "units.read",
+     "gives": [
+      "id",
+      "name",
+      "kind",
+      "airframe_s",
+      "landings"
+     ]
+    },
+    {
+     "method": "GET",
+     "path": "/v1/motion/air/flights",
+     "scope": "flights.read",
+     "gives": [
+      "id",
+      "aircraft",
+      "ref",
+      "from",
+      "to",
+      "state",
+      "leave",
+      "deadline",
+      "took_off",
+      "landed",
+      "late"
+     ]
+    },
+    {
+     "method": "GET",
+     "path": "/v1/motion/air/flights/{id}",
+     "scope": "flights.read",
+     "gives": [
+      "id",
+      "aircraft",
+      "ref",
+      "from",
+      "to",
+      "state",
+      "leave",
+      "deadline",
+      "took_off",
+      "landed",
+      "late"
+     ]
+    },
+    {
+     "method": "GET",
+     "path": "/v1/motion/air/aircraft/{id}/place",
+     "scope": "places.read",
+     "gives": [
+      "id",
+      "lat",
+      "lon",
+      "at",
+      "accuracy_m"
+     ],
+     "own_only": true
+    }
+   ],
+   "events": {
+    "UnitAdded": "units.read",
+    "FlightPlanFiled": "flights.read",
+    "FlightOverdue": "flights.read",
+    "ZoneEntered": "zones.events",
+    "ZoneLeft": "zones.events"
+   },
+   "waits": {
+    "maps.read": "the maps of LynkMap"
+   }
   },
   {
    "id": "map",
@@ -397,7 +606,74 @@
     "shipments.write",
     "proof.read"
    ],
-   "own_account": true
+   "own_account": true,
+   "endpoints": [
+    {
+     "method": "GET",
+     "path": "/v1/tracking/shipments",
+     "scope": "shipments.read",
+     "gives": [
+      "id",
+      "ref",
+      "pieces",
+      "delivered",
+      "step",
+      "arrive",
+      "early",
+      "late",
+      "problems_open"
+     ]
+    },
+    {
+     "method": "GET",
+     "path": "/v1/tracking/shipments/{id}",
+     "scope": "shipments.read",
+     "gives": [
+      "id",
+      "ref",
+      "pieces",
+      "delivered",
+      "step",
+      "arrive",
+      "early",
+      "late",
+      "problems_open"
+     ]
+    },
+    {
+     "method": "POST",
+     "path": "/v1/tracking/shipments",
+     "scope": "shipments.write",
+     "gives": [
+      "id",
+      "ref"
+     ],
+     "takes": [
+      "ref",
+      "weights_g",
+      "legs",
+      "promised"
+     ]
+    },
+    {
+     "method": "GET",
+     "path": "/v1/tracking/shipments/{id}/proof",
+     "scope": "proof.read",
+     "gives": [
+      "id",
+      "hand_overs",
+      "gaps",
+      "sealed"
+     ]
+    }
+   ],
+   "events": {
+    "ShipmentCreated": "shipments.read",
+    "ShipmentScanned": "shipments.read",
+    "ShipmentHandedOver": "proof.read",
+    "ShipmentExceptionRaised": "shipments.read"
+   },
+   "waits": {}
   },
   {
    "id": "guard",
@@ -411,7 +687,52 @@
     "rules.read",
     "zones.events"
    ],
-   "own_account": true
+   "own_account": true,
+   "endpoints": [
+    {
+     "method": "GET",
+     "path": "/v1/guard/assets",
+     "scope": "assets.read",
+     "gives": [
+      "id",
+      "name",
+      "kind",
+      "watched",
+      "stolen",
+      "stolen_since"
+     ]
+    },
+    {
+     "method": "GET",
+     "path": "/v1/guard/assets/{id}",
+     "scope": "assets.read",
+     "gives": [
+      "id",
+      "name",
+      "kind",
+      "watched",
+      "stolen",
+      "stolen_since"
+     ]
+    },
+    {
+     "method": "GET",
+     "path": "/v1/guard/assets/{id}/rules",
+     "scope": "rules.read",
+     "gives": [
+      "id",
+      "moved_m",
+      "hours",
+      "has_zone"
+     ]
+    }
+   ],
+   "events": {
+    "TheftModeOn": "assets.read",
+    "ZoneEntered": "zones.events",
+    "ZoneLeft": "zones.events"
+   },
+   "waits": {}
   },
   {
    "id": "sentry",
@@ -425,7 +746,57 @@
     "alerts.events",
     "incidents.read"
    ],
-   "own_account": true
+   "own_account": true,
+   "endpoints": [
+    {
+     "method": "GET",
+     "path": "/v1/protection/alerts",
+     "scope": "alerts.read",
+     "gives": [
+      "id",
+      "alert",
+      "level",
+      "at"
+     ]
+    },
+    {
+     "method": "GET",
+     "path": "/v1/protection/incidents",
+     "scope": "incidents.read",
+     "gives": [
+      "id",
+      "kind",
+      "level",
+      "opened",
+      "taken",
+      "closed",
+      "outcome",
+      "alerts"
+     ]
+    },
+    {
+     "method": "GET",
+     "path": "/v1/protection/incidents/{id}",
+     "scope": "incidents.read",
+     "gives": [
+      "id",
+      "kind",
+      "level",
+      "opened",
+      "taken",
+      "closed",
+      "outcome",
+      "alerts"
+     ]
+    }
+   ],
+   "events": {
+    "ProtectionAlertRaised": "alerts.events",
+    "ProtectionAlertCleared": "alerts.events",
+    "SentryIncidentOpened": "incidents.read",
+    "SentryIncidentClosed": "incidents.read"
+   },
+   "waits": {}
   },
   {
    "id": "cctv",
@@ -843,5 +1214,20 @@
   "docs": "/developers/docs",
   "sdks": "/developers/sdks",
   "api_pages": "/developers/api"
+ },
+ "request": {
+  "version": "v1",
+  "page": 50,
+  "page_max": 100,
+  "signature_s": 300,
+  "retry_s": [
+   60,
+   300,
+   1800,
+   7200,
+   43200
+  ],
+  "keep_key_s": 86400,
+  "rule": "An answer holds only the fields its endpoint lists in gives; anything else is dropped before it leaves. A path, a scope or a plan that does not fit is refused in that order, with a plain reason. A write carries its own key, so sending it twice makes one record. A place is only of the account's own unit, only for the account's own app, and every look is written down. A quiet call for help is never in an answer or a notice. Notices go only to a secure public address, are signed, are tried again on fixed waits and may come twice."
  }
 }

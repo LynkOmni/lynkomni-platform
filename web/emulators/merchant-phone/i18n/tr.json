@@ -799,6 +799,11 @@
   "write_message": "Mesaj yazın",
   "wrong_code": "Yanlış kod. Tekrar deneyin.",
   "your_data_yours": "Verileriniz sizindir. İstediğiniz zaman dışa aktarın.",
-  "your_phone": "Telefon numaranız"
+  "your_phone": "Telefon numaranız",
+  "it_driving": "Araçlar",
+  "it_protect": "Eşyalarımı koru",
+  "it_shipments": "Gönderiler",
+  "it_flying": "Uçuşlar",
+  "it_sailing": "Seferler"
  }
 }

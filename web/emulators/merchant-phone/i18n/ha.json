@@ -799,6 +799,11 @@
   "write_message": "Rubuta saƙo",
   "wrong_code": "Lamba ba daidai ba. Sake gwadawa.",
   "your_data_yours": "Bayananku naku ne. Fitar da su kowane lokaci.",
-  "your_phone": "Lambar wayarku"
+  "your_phone": "Lambar wayarku",
+  "it_driving": "Motoci",
+  "it_protect": "Kare kayana",
+  "it_shipments": "Kayan da aka aika",
+  "it_flying": "Tashe-tashen jirgi",
+  "it_sailing": "Duk tafiyar ruwa"
  }
 }

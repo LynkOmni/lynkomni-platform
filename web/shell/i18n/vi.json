@@ -1540,6 +1540,14 @@
   "your_handle_business": "Tên định danh doanh nghiệp của bạn",
   "your_handle_partner": "Tên định danh đối tác của bạn",
   "your_handle_shop": "Tên định danh cửa hàng của bạn",
-  "your_handle_user": "Tên người dùng của bạn"
+  "your_handle_user": "Tên người dùng của bạn",
+  "emk_em_motion_flight_ops": "Điều hành bay",
+  "emk_em_motion_cockpit": "Buồng lái",
+  "emk_em_motion_shore_office": "Văn phòng trên bờ",
+  "emk_em_motion_bridge": "Ứng dụng buồng lái thuyền",
+  "emk_em_guard_monitoring_wall": "Màn hình giám sát",
+  "emk_em_motion_hangar": "Nhà chứa máy bay",
+  "emk_em_motion_drone_pilot": "Phi công drone",
+  "emk_em_motion_crew_phone": "Ứng dụng thủy thủ"
  }
 }

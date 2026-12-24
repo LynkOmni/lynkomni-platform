@@ -522,6 +522,10 @@
   "why_sync_retry": "Visszatért a kapcsolat; előbb az eladásokat és fizetéseket küldtük, a képeket utoljára.",
   "wrong_code": "Hibás kód",
   "wrong_pin": "Hibás PIN",
-  "your_total": "Végösszeged"
+  "your_total": "Végösszeged",
+  "ch_menu_sos": "{n}. Segítséget kérek most",
+  "ch_sos": "Elküldi most a segélykérést?",
+  "ch_sos_sent": "Elküldve. A felelősök értesültek. Ha tudja, hívja a helyi segélyhívót.",
+  "ch_sos_yes": "{n}. Igen, küldje el"
  }
 }

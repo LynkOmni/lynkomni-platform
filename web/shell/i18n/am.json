@@ -1540,6 +1540,14 @@
   "your_handle_business": "የንግድዎ መለያ ስም",
   "your_handle_partner": "የአጋርነት መለያ ስምዎ",
   "your_handle_shop": "የሱቅዎ መለያ ስም",
-  "your_handle_user": "የእርስዎ የተጠቃሚ ስም"
+  "your_handle_user": "የእርስዎ የተጠቃሚ ስም",
+  "emk_em_motion_flight_ops": "የበረራ ሥራ",
+  "emk_em_motion_cockpit": "የአብራሪ ክፍል",
+  "emk_em_motion_shore_office": "የየብስ ቢሮ",
+  "emk_em_motion_bridge": "የጀልባ መሪ ክፍል መተግበሪያ",
+  "emk_em_guard_monitoring_wall": "የመከታተያ ግድግዳ",
+  "emk_em_motion_hangar": "የአውሮፕላን ማቆያ",
+  "emk_em_motion_drone_pilot": "ድሮን አብራሪ",
+  "emk_em_motion_crew_phone": "የመርከበኞች መተግበሪያ"
  }
 }

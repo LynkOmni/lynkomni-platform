@@ -1540,6 +1540,14 @@
   "your_handle_business": "De handle van je bedrijf",
   "your_handle_partner": "Je partnerhandle",
   "your_handle_shop": "De handle van je winkel",
-  "your_handle_user": "Je gebruikersnaam"
+  "your_handle_user": "Je gebruikersnaam",
+  "emk_em_motion_flight_ops": "Vluchtoperaties",
+  "emk_em_motion_cockpit": "Cockpit",
+  "emk_em_motion_shore_office": "Kantoor aan wal",
+  "emk_em_motion_bridge": "Brug-app van de boot",
+  "emk_em_guard_monitoring_wall": "Bewakingswand",
+  "emk_em_motion_hangar": "Hangar",
+  "emk_em_motion_drone_pilot": "Dronepiloot",
+  "emk_em_motion_crew_phone": "Bemanningsapp"
  }
 }

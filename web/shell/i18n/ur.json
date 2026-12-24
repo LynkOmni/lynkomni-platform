@@ -1540,6 +1540,14 @@
   "your_handle_business": "آپ کے کاروبار کا ہینڈل",
   "your_handle_partner": "آپ کا پارٹنر ہینڈل",
   "your_handle_shop": "آپ کی دکان کا ہینڈل",
-  "your_handle_user": "آپ کا صارف نام"
+  "your_handle_user": "آپ کا صارف نام",
+  "emk_em_motion_flight_ops": "پرواز آپریشنز",
+  "emk_em_motion_cockpit": "کاک پٹ",
+  "emk_em_motion_shore_office": "ساحلی دفتر",
+  "emk_em_motion_bridge": "کشتی کے برج کی ایپ",
+  "emk_em_guard_monitoring_wall": "نگرانی دیوار",
+  "emk_em_motion_hangar": "ہینگر",
+  "emk_em_motion_drone_pilot": "ڈرون پائلٹ",
+  "emk_em_motion_crew_phone": "عملے کی ایپ"
  }
 }

@@ -799,6 +799,11 @@
   "write_message": "Tulis pesan",
   "wrong_code": "Kode salah. Coba lagi.",
   "your_data_yours": "Data Anda milik Anda. Ekspor kapan saja.",
-  "your_phone": "Nomor telepon Anda"
+  "your_phone": "Nomor telepon Anda",
+  "it_driving": "Kendaraan",
+  "it_protect": "Lindungi barang saya",
+  "it_shipments": "Kiriman",
+  "it_flying": "Penerbangan",
+  "it_sailing": "Pelayaran"
  }
 }

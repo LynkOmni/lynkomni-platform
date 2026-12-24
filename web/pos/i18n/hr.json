@@ -522,6 +522,10 @@
   "why_sync_retry": "Veza se vratila; prodaje i plaćanja poslani su prvi, slike posljednje.",
   "wrong_code": "Pogrešan kod",
   "wrong_pin": "Pogrešan PIN",
-  "your_total": "Vaš ukupni iznos"
+  "your_total": "Vaš ukupni iznos",
+  "ch_menu_sos": "{n}. Zatraži pomoć sada",
+  "ch_sos": "Poslati sada poziv u pomoć?",
+  "ch_sos_sent": "Poslano. Odgovorne osobe su obaviještene. Ako možete, nazovite lokalni broj za hitne slučajeve.",
+  "ch_sos_yes": "{n}. Da, pošalji"
  }
 }

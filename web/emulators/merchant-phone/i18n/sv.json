@@ -799,6 +799,11 @@
   "write_message": "Skriv ett meddelande",
   "wrong_code": "Fel kod. Försök igen.",
   "your_data_yours": "Dina data är dina. Exportera dem när som helst.",
-  "your_phone": "Ditt telefonnummer"
+  "your_phone": "Ditt telefonnummer",
+  "it_driving": "Fordon",
+  "it_protect": "Skydda mina saker",
+  "it_shipments": "Försändelser",
+  "it_flying": "Flygningar",
+  "it_sailing": "Resor"
  }
 }

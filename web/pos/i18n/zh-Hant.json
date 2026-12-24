@@ -522,6 +522,10 @@
   "why_sync_retry": "連線已恢復；先傳送了銷售和付款，圖片最後傳送。",
   "wrong_code": "代碼錯誤",
   "wrong_pin": "密碼錯誤",
-  "your_total": "您的合計"
+  "your_total": "您的合計",
+  "ch_menu_sos": "{n}. 立即求助",
+  "ch_sos": "現在發送求助嗎？",
+  "ch_sos_sent": "已發送。負責人已收到通知。如果可以，請撥打當地緊急電話。",
+  "ch_sos_yes": "{n}. 是，發送"
  }
 }

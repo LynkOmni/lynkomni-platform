@@ -238,6 +238,8 @@
   "hub_widest": "Ευρύτερη κάλυψη",
   "role_partner_manager": "Υπεύθυνος συνεργατών",
   "role_security_reviewer": "Ελεγκτής ασφαλείας",
-  "role_support": "Υποστήριξη"
+  "role_support": "Υποστήριξη",
+  "hub_slot_official_warnings": "Επίσημες προειδοποιήσεις",
+  "hub_slot_vehicle_register": "Μητρώα οχημάτων"
  }
 }

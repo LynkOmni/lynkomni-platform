@@ -1,0 +1,21 @@
+{
+ "title": "LynkSentry monitoring wall",
+ "gwl_alarms": "Alarms",
+ "gwl_quiet": "No open alarms",
+ "gwl_n_waiting": "Waiting: {n}",
+ "gwl_n_taken": "Being handled: {n}",
+ "gwl_nobody": "Nobody has it yet",
+ "gwl_taken": "Being handled",
+ "gwl_since": "Since {time}",
+ "gwl_more": "More alarms: {n}",
+ "gwl_k_theft": "Possible theft",
+ "gwl_k_tamper": "Tampering",
+ "gwl_k_crash": "Crash",
+ "gwl_k_custody": "Broken seal",
+ "gwl_k_other": "Alarm",
+ "gwl_k_urgent": "Urgent: control room needed",
+ "gwl_old": "Not up to date. Last news at {time}.",
+ "gwl_rule": "An alarm is never an accusation.",
+ "gwl_van": "Van {n}",
+ "gwl_truck": "Truck {n}"
+}

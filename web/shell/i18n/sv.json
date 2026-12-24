@@ -1540,6 +1540,14 @@
   "your_handle_business": "Ditt företags identifierare",
   "your_handle_partner": "Din partneridentifierare",
   "your_handle_shop": "Din butiks identifierare",
-  "your_handle_user": "Ditt användarnamn"
+  "your_handle_user": "Ditt användarnamn",
+  "emk_em_motion_flight_ops": "Flygoperationer",
+  "emk_em_motion_cockpit": "Cockpit",
+  "emk_em_motion_shore_office": "Landkontor",
+  "emk_em_motion_bridge": "Båtens bryggapp",
+  "emk_em_guard_monitoring_wall": "Övervakningsvägg",
+  "emk_em_motion_hangar": "Hangar",
+  "emk_em_motion_drone_pilot": "Drönarpilot",
+  "emk_em_motion_crew_phone": "Besättningsapp"
  }
 }

@@ -238,6 +238,8 @@
   "hub_widest": "最も広いカバー範囲",
   "role_partner_manager": "パートナー管理者",
   "role_security_reviewer": "セキュリティ審査者",
-  "role_support": "サポート"
+  "role_support": "サポート",
+  "hub_slot_official_warnings": "公式の警報",
+  "hub_slot_vehicle_register": "車両登録簿"
  }
 }

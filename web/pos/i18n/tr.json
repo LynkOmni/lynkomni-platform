@@ -522,6 +522,10 @@
   "why_sync_retry": "Bağlantı geri geldi; önce satışlar ve ödemeler, en son resimler gönderildi.",
   "wrong_code": "Yanlış kod",
   "wrong_pin": "Yanlış PIN",
-  "your_total": "Toplamınız"
+  "your_total": "Toplamınız",
+  "ch_menu_sos": "{n}. Şimdi yardım iste",
+  "ch_sos": "Şimdi yardım çağrısı gönderilsin mi?",
+  "ch_sos_sent": "Gönderildi. Sorumlulara haber verildi. Yapabiliyorsanız yerel acil numarayı arayın.",
+  "ch_sos_yes": "{n}. Evet, gönder"
  }
 }

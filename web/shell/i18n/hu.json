@@ -1540,6 +1540,14 @@
   "your_handle_business": "A vállalkozásod azonosítója",
   "your_handle_partner": "A partnerazonosítód",
   "your_handle_shop": "Az üzleted azonosítója",
-  "your_handle_user": "Felhasználóneved"
+  "your_handle_user": "Felhasználóneved",
+  "emk_em_motion_flight_ops": "Repülési ügyelet",
+  "emk_em_motion_cockpit": "Pilótafülke",
+  "emk_em_motion_shore_office": "Parti iroda",
+  "emk_em_motion_bridge": "Hajóhíd alkalmazás",
+  "emk_em_guard_monitoring_wall": "Megfigyelőfal",
+  "emk_em_motion_hangar": "Hangár",
+  "emk_em_motion_drone_pilot": "Drónpilóta",
+  "emk_em_motion_crew_phone": "Legénységi alkalmazás"
  }
 }

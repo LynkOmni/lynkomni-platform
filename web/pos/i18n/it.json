@@ -522,6 +522,10 @@
   "why_sync_retry": "La connessione è tornata; prima sono state inviate vendite e pagamenti, per ultime le immagini.",
   "wrong_code": "Codice errato",
   "wrong_pin": "PIN errato",
-  "your_total": "Il tuo totale"
+  "your_total": "Il tuo totale",
+  "ch_menu_sos": "{n}. Chiedi aiuto ora",
+  "ch_sos": "Inviare ora una richiesta di aiuto?",
+  "ch_sos_sent": "Inviata. I responsabili sono avvisati. Se può, chiami il numero di emergenza locale.",
+  "ch_sos_yes": "{n}. Sì, inviala"
  }
 }

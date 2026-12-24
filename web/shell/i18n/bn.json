@@ -1540,6 +1540,14 @@
   "your_handle_business": "আপনার ব্যবসার হ্যান্ডেল",
   "your_handle_partner": "আপনার অংশীদার হ্যান্ডেল",
   "your_handle_shop": "আপনার দোকানের হ্যান্ডেল",
-  "your_handle_user": "আপনার ইউজারনেম"
+  "your_handle_user": "আপনার ইউজারনেম",
+  "emk_em_motion_flight_ops": "উড়ান পরিচালনা",
+  "emk_em_motion_cockpit": "ককপিট",
+  "emk_em_motion_shore_office": "তীরের অফিস",
+  "emk_em_motion_bridge": "নৌকার ব্রিজ অ্যাপ",
+  "emk_em_guard_monitoring_wall": "নজরদারি দেয়াল",
+  "emk_em_motion_hangar": "হ্যাঙ্গার",
+  "emk_em_motion_drone_pilot": "ড্রোন পাইলট",
+  "emk_em_motion_crew_phone": "নাবিক অ্যাপ"
  }
 }

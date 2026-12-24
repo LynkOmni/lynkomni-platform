@@ -522,6 +522,10 @@
   "why_sync_retry": "Koneksi kembali; penjualan dan pembayaran dikirim lebih dulu, gambar terakhir.",
   "wrong_code": "Kode salah",
   "wrong_pin": "PIN salah",
-  "your_total": "Total Anda"
+  "your_total": "Total Anda",
+  "ch_menu_sos": "{n}. Minta tolong sekarang",
+  "ch_sos": "Kirim panggilan minta tolong sekarang?",
+  "ch_sos_sent": "Terkirim. Para penanggung jawab sudah diberi tahu. Jika bisa, hubungi nomor darurat setempat.",
+  "ch_sos_yes": "{n}. Ya, kirim"
  }
 }

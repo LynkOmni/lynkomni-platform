@@ -522,6 +522,10 @@
   "why_sync_retry": "Die Verbindung ist zurück; zuerst wurden Verkäufe und Zahlungen gesendet, Bilder zuletzt.",
   "wrong_code": "Falscher Code",
   "wrong_pin": "Falsche PIN",
-  "your_total": "Ihre Summe"
+  "your_total": "Ihre Summe",
+  "ch_menu_sos": "{n}. Jetzt um Hilfe bitten",
+  "ch_sos": "Jetzt einen Hilferuf senden?",
+  "ch_sos_sent": "Gesendet. Die Verantwortlichen sind informiert. Wenn Sie können, rufen Sie den örtlichen Notruf an.",
+  "ch_sos_yes": "{n}. Ja, senden"
  }
 }

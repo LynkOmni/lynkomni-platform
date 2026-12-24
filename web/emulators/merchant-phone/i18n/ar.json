@@ -799,6 +799,11 @@
   "write_message": "اكتب رسالة",
   "wrong_code": "رمز خاطئ. حاول مرة أخرى.",
   "your_data_yours": "بياناتك ملكك. صدّرها في أي وقت.",
-  "your_phone": "رقم هاتفك"
+  "your_phone": "رقم هاتفك",
+  "it_driving": "المركبات",
+  "it_protect": "حماية أشيائي",
+  "it_shipments": "الشحنات",
+  "it_flying": "الرحلات",
+  "it_sailing": "الرحلات البحرية"
  }
 }

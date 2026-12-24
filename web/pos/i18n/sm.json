@@ -522,6 +522,10 @@
   "why_sync_retry": "Na toe foʻi mai le fesoʻotaʻiga; na muamua auina faʻatauga ma totogi, ma mulimuli ata.",
   "wrong_code": "Koti sese",
   "wrong_pin": "PIN sese",
-  "your_total": "Lau aofaʻiga"
+  "your_total": "Lau aofaʻiga",
+  "ch_menu_sos": "{n}. Ole atu mo se fesoasoani nei",
+  "ch_sos": "E auina atu nei se valaau mo se fesoasoani?",
+  "ch_sos_sent": "Ua auina atu. Ua logoina tagata o loʻo gafa ma lea mea. A mafai, valaau le numera o faalavelave faafuaseʻi i lou nuʻu.",
+  "ch_sos_yes": "{n}. Ioe, auina atu"
  }
 }

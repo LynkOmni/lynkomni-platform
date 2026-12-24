@@ -238,6 +238,8 @@
   "hub_widest": "Copertura più ampia",
   "role_partner_manager": "Gestore dei partner",
   "role_security_reviewer": "Revisore della sicurezza",
-  "role_support": "Assistenza"
+  "role_support": "Assistenza",
+  "hub_slot_official_warnings": "Allerte ufficiali",
+  "hub_slot_vehicle_register": "Registri dei veicoli"
  }
 }

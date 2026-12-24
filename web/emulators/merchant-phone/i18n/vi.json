@@ -799,6 +799,11 @@
   "write_message": "Viết tin nhắn",
   "wrong_code": "Sai mã. Thử lại.",
   "your_data_yours": "Dữ liệu là của bạn. Hãy xuất bất cứ lúc nào.",
-  "your_phone": "Số điện thoại của bạn"
+  "your_phone": "Số điện thoại của bạn",
+  "it_driving": "Xe",
+  "it_protect": "Bảo vệ đồ của tôi",
+  "it_shipments": "Lô hàng",
+  "it_flying": "Các chuyến bay",
+  "it_sailing": "Chuyến đi"
  }
 }

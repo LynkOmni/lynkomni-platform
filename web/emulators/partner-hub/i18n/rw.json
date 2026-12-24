@@ -238,6 +238,8 @@
   "hub_widest": "Bigera kure kurusha",
   "role_partner_manager": "Umuyobozi w'abafatanyabikorwa",
   "role_security_reviewer": "Umugenzuzi w'umutekano",
-  "role_support": "Ubufasha"
+  "role_support": "Ubufasha",
+  "hub_slot_official_warnings": "Imiburo yemewe",
+  "hub_slot_vehicle_register": "Ibitabo by'ibinyabiziga"
  }
 }

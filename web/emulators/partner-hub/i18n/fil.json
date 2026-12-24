@@ -238,6 +238,8 @@
   "hub_widest": "Pinakamalawak na saklaw",
   "role_partner_manager": "Partner manager",
   "role_security_reviewer": "Security reviewer",
-  "role_support": "Suporta"
+  "role_support": "Suporta",
+  "hub_slot_official_warnings": "Mga opisyal na babala",
+  "hub_slot_vehicle_register": "Mga rehistro ng sasakyan"
  }
 }

@@ -522,6 +522,10 @@
   "why_sync_retry": "Bumalik ang koneksyon; inunang ipadala ang benta at bayad, huli ang mga larawan.",
   "wrong_code": "Maling code",
   "wrong_pin": "Maling PIN",
-  "your_total": "Iyong kabuuan"
+  "your_total": "Iyong kabuuan",
+  "ch_menu_sos": "{n}. Humingi ng tulong ngayon",
+  "ch_sos": "Magpadala ng tawag ng saklolo ngayon?",
+  "ch_sos_sent": "Naipadala na. Nasabihan na ang mga namamahala. Kung kaya mo, tumawag sa lokal na numero ng emergency.",
+  "ch_sos_yes": "{n}. Oo, ipadala"
  }
 }

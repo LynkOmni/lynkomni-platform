@@ -799,6 +799,11 @@
   "write_message": "メッセージを書く",
   "wrong_code": "コードが違います。もう一度お試しください。",
   "your_data_yours": "データはあなたのものです。いつでもエクスポートできます。",
-  "your_phone": "あなたの電話番号"
+  "your_phone": "あなたの電話番号",
+  "it_driving": "車両",
+  "it_protect": "持ち物を守る",
+  "it_shipments": "荷物",
+  "it_flying": "フライト一覧",
+  "it_sailing": "航海一覧"
  }
 }

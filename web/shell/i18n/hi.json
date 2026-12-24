@@ -1540,6 +1540,14 @@
   "your_handle_business": "आपके व्यवसाय का हैंडल",
   "your_handle_partner": "आपका पार्टनर हैंडल",
   "your_handle_shop": "आपकी दुकान का हैंडल",
-  "your_handle_user": "आपका यूज़रनेम"
+  "your_handle_user": "आपका यूज़रनेम",
+  "emk_em_motion_flight_ops": "उड़ान संचालन",
+  "emk_em_motion_cockpit": "कॉकपिट",
+  "emk_em_motion_shore_office": "तट कार्यालय",
+  "emk_em_motion_bridge": "नाव ब्रिज ऐप",
+  "emk_em_guard_monitoring_wall": "निगरानी दीवार",
+  "emk_em_motion_hangar": "हैंगर",
+  "emk_em_motion_drone_pilot": "ड्रोन पायलट",
+  "emk_em_motion_crew_phone": "चालक दल ऐप"
  }
 }

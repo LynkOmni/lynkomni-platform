@@ -1540,6 +1540,14 @@
   "your_handle_business": "ستاسو د سوداګرۍ پېژند",
   "your_handle_partner": "ستاسو د شریک پېژند",
   "your_handle_shop": "ستاسو د هټۍ پېژند",
-  "your_handle_user": "ستاسو کارن نوم"
+  "your_handle_user": "ستاسو کارن نوم",
+  "emk_em_motion_flight_ops": "د الوتنو عملیات",
+  "emk_em_motion_cockpit": "کاکپیټ",
+  "emk_em_motion_shore_office": "د وچې دفتر",
+  "emk_em_motion_bridge": "د کښتۍ د پل اپلېکېشن",
+  "emk_em_guard_monitoring_wall": "د څارنې دیوال",
+  "emk_em_motion_hangar": "هنګر",
+  "emk_em_motion_drone_pilot": "د ډرون پیلوټ",
+  "emk_em_motion_crew_phone": "د عملې اپلېکېشن"
  }
 }

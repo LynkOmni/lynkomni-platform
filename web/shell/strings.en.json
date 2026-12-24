@@ -1533,5 +1533,13 @@
  "ln_done": "You know this screen now. You can take the lesson again at any time.",
  "ln_again": "Take it again",
  "ln_finish": "Finish",
- "emk_em_guard_gate_post": "Gate post app"
+ "emk_em_guard_gate_post": "Gate post app",
+ "emk_em_motion_crew_phone": "Crew app",
+ "emk_em_motion_bridge": "Boat bridge app",
+ "emk_em_guard_monitoring_wall": "Monitoring wall",
+ "emk_em_motion_flight_ops": "Flight operations",
+ "emk_em_motion_cockpit": "Cockpit",
+ "emk_em_motion_shore_office": "Shore office app",
+ "emk_em_motion_hangar": "Hangar",
+ "emk_em_motion_drone_pilot": "Drone pilot"
 }

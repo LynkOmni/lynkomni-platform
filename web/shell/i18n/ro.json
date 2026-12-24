@@ -1540,6 +1540,14 @@
   "your_handle_business": "Identificatorul firmei",
   "your_handle_partner": "Identificatorul partenerului",
   "your_handle_shop": "Identificatorul magazinului",
-  "your_handle_user": "Numele tău de utilizator"
+  "your_handle_user": "Numele tău de utilizator",
+  "emk_em_motion_flight_ops": "Operațiuni de zbor",
+  "emk_em_motion_cockpit": "Cabina de pilotaj",
+  "emk_em_motion_shore_office": "Biroul de la țărm",
+  "emk_em_motion_bridge": "Aplicația punții bărcii",
+  "emk_em_guard_monitoring_wall": "Perete de supraveghere",
+  "emk_em_motion_hangar": "Hangar",
+  "emk_em_motion_drone_pilot": "Pilot de dronă",
+  "emk_em_motion_crew_phone": "Aplicația echipajului"
  }
 }

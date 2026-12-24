@@ -799,6 +799,11 @@
   "write_message": "Scrieți un mesaj",
   "wrong_code": "Cod greșit. Încercați din nou.",
   "your_data_yours": "Datele sunt ale dumneavoastră. Exportați-le oricând.",
-  "your_phone": "Numărul tău de telefon"
+  "your_phone": "Numărul tău de telefon",
+  "it_driving": "Vehicule",
+  "it_protect": "Protejează bunurile mele",
+  "it_shipments": "Expedieri",
+  "it_flying": "Zboruri",
+  "it_sailing": "Călătorii"
  }
 }

@@ -1540,6 +1540,14 @@
   "your_handle_business": "Идентификатор ваше фирме",
   "your_handle_partner": "Ваш партнерски идентификатор",
   "your_handle_shop": "Идентификатор ваше продавнице",
-  "your_handle_user": "Ваше корисничко име"
+  "your_handle_user": "Ваше корисничко име",
+  "emk_em_motion_flight_ops": "Летачке операције",
+  "emk_em_motion_cockpit": "Пилотска кабина",
+  "emk_em_motion_shore_office": "Канцеларија на копну",
+  "emk_em_motion_bridge": "Апликација за мост чамца",
+  "emk_em_guard_monitoring_wall": "Зид за надзор",
+  "emk_em_motion_hangar": "Хангар",
+  "emk_em_motion_drone_pilot": "Пилот дрона",
+  "emk_em_motion_crew_phone": "Апликација за посаду"
  }
 }

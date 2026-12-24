@@ -799,6 +799,11 @@
   "write_message": "Andika ujumbe",
   "wrong_code": "Msimbo si sahihi. Jaribu tena.",
   "your_data_yours": "Data yako ni yako. Ihamishe wakati wowote.",
-  "your_phone": "Namba yako ya simu"
+  "your_phone": "Namba yako ya simu",
+  "it_driving": "Magari",
+  "it_protect": "Linda vitu vyangu",
+  "it_shipments": "Mizigo",
+  "it_flying": "Safari za ndege",
+  "it_sailing": "Safari"
  }
 }

@@ -1540,6 +1540,14 @@
   "your_handle_business": "แฮนเดิลธุรกิจของคุณ",
   "your_handle_partner": "แฮนเดิลพาร์ทเนอร์ของคุณ",
   "your_handle_shop": "แฮนเดิลร้านของคุณ",
-  "your_handle_user": "ชื่อผู้ใช้ของคุณ"
+  "your_handle_user": "ชื่อผู้ใช้ของคุณ",
+  "emk_em_motion_flight_ops": "ฝ่ายปฏิบัติการบิน",
+  "emk_em_motion_cockpit": "ห้องนักบิน",
+  "emk_em_motion_shore_office": "สำนักงานบนฝั่ง",
+  "emk_em_motion_bridge": "แอปสะพานเดินเรือ",
+  "emk_em_guard_monitoring_wall": "ผนังเฝ้าระวัง",
+  "emk_em_motion_hangar": "โรงเก็บเครื่องบิน",
+  "emk_em_motion_drone_pilot": "นักบินโดรน",
+  "emk_em_motion_crew_phone": "แอปลูกเรือ"
  }
 }

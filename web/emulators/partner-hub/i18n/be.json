@@ -238,6 +238,8 @@
   "hub_widest": "Найшырэйшае пакрыццё",
   "role_partner_manager": "Менеджар партнёраў",
   "role_security_reviewer": "Правершчык бяспекі",
-  "role_support": "Падтрымка"
+  "role_support": "Падтрымка",
+  "hub_slot_official_warnings": "Афіцыйныя папярэджанні",
+  "hub_slot_vehicle_register": "Рэестры транспартных сродкаў"
  }
 }

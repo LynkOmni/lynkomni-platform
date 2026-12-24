@@ -799,6 +799,11 @@
   "write_message": "Kọ ọ̀rọ̀",
   "wrong_code": "Kóòdù kò tọ̀nà. Gbìyànjú lẹ́ẹ̀kan sí i.",
   "your_data_yours": "Dátà rẹ jẹ́ tìrẹ. Gbé e jáde nígbàkigbà.",
-  "your_phone": "Nọ́mbà fóònù rẹ"
+  "your_phone": "Nọ́mbà fóònù rẹ",
+  "it_driving": "Àwọn ọkọ̀",
+  "it_protect": "Dáàbò bo àwọn ohun mi",
+  "it_shipments": "Àwọn ẹrù tí a fi ránṣẹ́",
+  "it_flying": "Àwọn ìfòlókè",
+  "it_sailing": "Àwọn ìrìnàjò"
  }
 }

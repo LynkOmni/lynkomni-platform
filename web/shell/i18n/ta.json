@@ -1540,6 +1540,14 @@
   "your_handle_business": "உங்கள் வணிகத்தின் அடையாளப்பெயர்",
   "your_handle_partner": "உங்கள் கூட்டாளர் அடையாளப்பெயர்",
   "your_handle_shop": "உங்கள் கடையின் அடையாளப்பெயர்",
-  "your_handle_user": "உங்கள் பயனர்பெயர்"
+  "your_handle_user": "உங்கள் பயனர்பெயர்",
+  "emk_em_motion_flight_ops": "பறப்புச் செயல்பாடுகள்",
+  "emk_em_motion_cockpit": "விமானி அறை",
+  "emk_em_motion_shore_office": "கரை அலுவலகம்",
+  "emk_em_motion_bridge": "படகு மேடைச் செயலி",
+  "emk_em_guard_monitoring_wall": "கண்காணிப்புச் சுவர்",
+  "emk_em_motion_hangar": "விமானக் கொட்டகை",
+  "emk_em_motion_drone_pilot": "ட்ரோன் விமானி",
+  "emk_em_motion_crew_phone": "குழுவினர் செயலி"
  }
 }

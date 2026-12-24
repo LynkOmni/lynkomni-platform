@@ -238,6 +238,8 @@
   "hub_widest": "가장 넓은 범위",
   "role_partner_manager": "파트너 관리자",
   "role_security_reviewer": "보안 검토자",
-  "role_support": "지원"
+  "role_support": "지원",
+  "hub_slot_official_warnings": "공식 경보",
+  "hub_slot_vehicle_register": "차량 등록부"
  }
 }

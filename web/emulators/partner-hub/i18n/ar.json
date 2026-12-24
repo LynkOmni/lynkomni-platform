@@ -238,6 +238,8 @@
   "hub_widest": "أوسع تغطية",
   "role_partner_manager": "مدير الشركاء",
   "role_security_reviewer": "مراجع الأمن",
-  "role_support": "الدعم"
+  "role_support": "الدعم",
+  "hub_slot_official_warnings": "تحذيرات رسمية",
+  "hub_slot_vehicle_register": "سجلات المركبات"
  }
 }

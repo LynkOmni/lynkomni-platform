@@ -1540,6 +1540,14 @@
   "your_handle_business": "El identificador de tu empresa",
   "your_handle_partner": "Tu identificador de socio",
   "your_handle_shop": "El identificador de tu tienda",
-  "your_handle_user": "Tu nombre de usuario"
+  "your_handle_user": "Tu nombre de usuario",
+  "emk_em_motion_flight_ops": "Operaciones de vuelo",
+  "emk_em_motion_cockpit": "Cabina",
+  "emk_em_motion_shore_office": "Oficina en tierra",
+  "emk_em_motion_bridge": "App del puente del barco",
+  "emk_em_guard_monitoring_wall": "Muro de vigilancia",
+  "emk_em_motion_hangar": "Hangar",
+  "emk_em_motion_drone_pilot": "Piloto de dron",
+  "emk_em_motion_crew_phone": "App de la tripulación"
  }
 }

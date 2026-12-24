@@ -238,6 +238,8 @@
   "hub_widest": "Sili ona lautele",
   "role_partner_manager": "Pule o paaga",
   "role_security_reviewer": "Siaki saogalemu",
-  "role_support": "Lagolago"
+  "role_support": "Lagolago",
+  "hub_slot_official_warnings": "Lapataiga aloaia",
+  "hub_slot_vehicle_register": "Tusi resitara o taavale"
  }
 }

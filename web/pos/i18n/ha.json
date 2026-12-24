@@ -522,6 +522,10 @@
   "why_sync_retry": "Haɗi ya dawo; an fara aika sayarwa da biya, hotuna a ƙarshe.",
   "wrong_code": "Lamba ba daidai ba",
   "wrong_pin": "PIN ba daidai ba",
-  "your_total": "Jimillarku"
+  "your_total": "Jimillarku",
+  "ch_menu_sos": "{n}. Nemi taimako yanzu",
+  "ch_sos": "A aika kiran neman agaji yanzu?",
+  "ch_sos_sent": "An aika. An sanar da masu kula. Idan za ku iya, ku kira lambar gaggawa ta yankinku.",
+  "ch_sos_yes": "{n}. Eh, aika"
  }
 }

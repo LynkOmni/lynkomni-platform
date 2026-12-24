@@ -1540,6 +1540,14 @@
   "your_handle_business": "Ruranaykipa riqsichiq sutin",
   "your_handle_partner": "Yanapakuq riqsichiq sutiyki",
   "your_handle_shop": "Tiendaykipa riqsichiq sutin",
-  "your_handle_user": "Usuario sutiyki"
+  "your_handle_user": "Usuario sutiyki",
+  "emk_em_motion_flight_ops": "Phaway kamachiy",
+  "emk_em_motion_cockpit": "Piloto wasi",
+  "emk_em_motion_shore_office": "Allpapi oficina",
+  "emk_em_motion_bridge": "Wampu kamachina wasi app",
+  "emk_em_guard_monitoring_wall": "Qhawana pirqa",
+  "emk_em_motion_hangar": "Antanka wasi",
+  "emk_em_motion_drone_pilot": "Dron pusaq",
+  "emk_em_motion_crew_phone": "Wampu llamk'aqkunapa app"
  }
 }

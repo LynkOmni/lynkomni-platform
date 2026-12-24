@@ -799,6 +799,11 @@
   "write_message": "Tusi se savali",
   "wrong_code": "Sese le numera. Toe taumafai.",
   "your_data_yours": "O au faamatalaga e ou lava. Auina atu i soo se taimi.",
-  "your_phone": "Lou numera telefoni"
+  "your_phone": "Lou numera telefoni",
+  "it_driving": "Taʻavale",
+  "it_protect": "Puipui aʻu mea",
+  "it_shipments": "Uta auina atu",
+  "it_flying": "Malaga vaalele",
+  "it_sailing": "Malaga uma"
  }
 }

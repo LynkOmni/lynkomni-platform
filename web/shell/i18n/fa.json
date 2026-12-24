@@ -1540,6 +1540,14 @@
   "your_handle_business": "شناسه کسب‌وکار شما",
   "your_handle_partner": "شناسه همکاری شما",
   "your_handle_shop": "شناسه فروشگاه شما",
-  "your_handle_user": "نام کاربری شما"
+  "your_handle_user": "نام کاربری شما",
+  "emk_em_motion_flight_ops": "عملیات پرواز",
+  "emk_em_motion_cockpit": "کابین خلبان",
+  "emk_em_motion_shore_office": "دفتر ساحلی",
+  "emk_em_motion_bridge": "برنامهٔ پل قایق",
+  "emk_em_guard_monitoring_wall": "دیوار پایش",
+  "emk_em_motion_hangar": "آشیانه",
+  "emk_em_motion_drone_pilot": "خلبان پهپاد",
+  "emk_em_motion_crew_phone": "برنامهٔ خدمه"
  }
 }

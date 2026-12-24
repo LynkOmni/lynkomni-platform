@@ -238,6 +238,8 @@
   "hub_widest": "Phạm vi rộng nhất",
   "role_partner_manager": "Quản lý đối tác",
   "role_security_reviewer": "Người rà soát bảo mật",
-  "role_support": "Hỗ trợ"
+  "role_support": "Hỗ trợ",
+  "hub_slot_official_warnings": "Cảnh báo chính thức",
+  "hub_slot_vehicle_register": "Sổ đăng ký phương tiện"
  }
 }

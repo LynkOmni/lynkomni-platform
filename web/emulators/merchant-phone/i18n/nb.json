@@ -799,6 +799,11 @@
   "write_message": "Skriv en melding",
   "wrong_code": "Feil kode. Prøv igjen.",
   "your_data_yours": "Dataene dine er dine. Eksporter dem når som helst.",
-  "your_phone": "Telefonnummeret ditt"
+  "your_phone": "Telefonnummeret ditt",
+  "it_driving": "Kjøretøy",
+  "it_protect": "Beskytt tingene mine",
+  "it_shipments": "Forsendelser",
+  "it_flying": "Flyginger",
+  "it_sailing": "Turer"
  }
 }

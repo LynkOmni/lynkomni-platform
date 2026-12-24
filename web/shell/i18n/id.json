@@ -1540,6 +1540,14 @@
   "your_handle_business": "Handle bisnis Anda",
   "your_handle_partner": "Handle mitra Anda",
   "your_handle_shop": "Handle toko Anda",
-  "your_handle_user": "Nama pengguna Anda"
+  "your_handle_user": "Nama pengguna Anda",
+  "emk_em_motion_flight_ops": "Operasi penerbangan",
+  "emk_em_motion_cockpit": "Kokpit",
+  "emk_em_motion_shore_office": "Kantor darat",
+  "emk_em_motion_bridge": "Aplikasi anjungan kapal",
+  "emk_em_guard_monitoring_wall": "Dinding pemantauan",
+  "emk_em_motion_hangar": "Hanggar",
+  "emk_em_motion_drone_pilot": "Pilot drone",
+  "emk_em_motion_crew_phone": "Aplikasi awak kapal"
  }
 }

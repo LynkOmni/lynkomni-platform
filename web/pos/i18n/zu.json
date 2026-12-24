@@ -522,6 +522,10 @@
   "why_sync_retry": "Ukuxhumana kubuyile; ukuthengisa nezinkokhelo kuthunyelwe kuqala, izithombe ekugcineni.",
   "wrong_code": "Ikhodi ayilungile",
   "wrong_pin": "I-PIN ayilungile",
-  "your_total": "Isamba sakho"
+  "your_total": "Isamba sakho",
+  "ch_menu_sos": "{n}. Cela usizo manje",
+  "ch_sos": "Thumela isicelo sosizo manje?",
+  "ch_sos_sent": "Sithunyelwe. Abaphethe batsheliwe. Uma ukwazi, shayela inombolo yezimo eziphuthumayo yendawo yakho.",
+  "ch_sos_yes": "{n}. Yebo, sithumele"
  }
 }

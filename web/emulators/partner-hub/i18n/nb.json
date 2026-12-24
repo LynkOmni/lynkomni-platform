@@ -238,6 +238,8 @@
   "hub_widest": "Bredest dekning",
   "role_partner_manager": "Partneransvarlig",
   "role_security_reviewer": "Sikkerhetsgransker",
-  "role_support": "Brukerstøtte"
+  "role_support": "Brukerstøtte",
+  "hub_slot_official_warnings": "Offisielle varsler",
+  "hub_slot_vehicle_register": "Kjøretøyregistre"
  }
 }

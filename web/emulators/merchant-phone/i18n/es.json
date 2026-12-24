@@ -799,6 +799,11 @@
   "write_message": "Escribe un mensaje",
   "wrong_code": "Código incorrecto. Inténtalo de nuevo.",
   "your_data_yours": "Tus datos son tuyos. Expórtalos cuando quieras.",
-  "your_phone": "Tu número de teléfono"
+  "your_phone": "Tu número de teléfono",
+  "it_driving": "Vehículos",
+  "it_protect": "Proteger mis bienes",
+  "it_shipments": "Envíos",
+  "it_flying": "Vuelos",
+  "it_sailing": "Viajes"
  }
 }

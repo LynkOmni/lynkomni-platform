@@ -1062,9 +1062,9 @@
    "devices": [
     "LynkDScreen"
    ],
-   "built_in": null,
+   "built_in": "guard-monitoring-wall",
    "build_section": "7B",
-   "planned": true,
+   "planned": false,
    "counted": false,
    "customer_facing": true,
    "user": "none",
@@ -1298,9 +1298,9 @@
     "LynkTab",
     "LynkPC"
    ],
-   "built_in": null,
+   "built_in": "motion-bridge",
    "build_section": "7B",
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",
@@ -1326,9 +1326,9 @@
    "devices": [
     "LynkMobile"
    ],
-   "built_in": null,
+   "built_in": "motion-crew-phone",
    "build_section": "7B",
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",
@@ -1354,9 +1354,9 @@
    "devices": [
     "LynkPC"
    ],
-   "built_in": null,
+   "built_in": "motion-shore-office",
    "build_section": "7B",
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",
@@ -1382,9 +1382,9 @@
    "devices": [
     "LynkTab"
    ],
-   "built_in": null,
+   "built_in": "motion-cockpit",
    "build_section": "7B",
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",
@@ -1410,9 +1410,9 @@
    "devices": [
     "LynkPC"
    ],
-   "built_in": null,
+   "built_in": "motion-flight-ops",
    "build_section": "7B",
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",
@@ -1439,9 +1439,9 @@
     "LynkMobile",
     "LynkTab"
    ],
-   "built_in": null,
+   "built_in": "motion-drone-pilot",
    "build_section": "7B",
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",
@@ -1468,9 +1468,9 @@
     "LynkTab",
     "LynkPC"
    ],
-   "built_in": null,
+   "built_in": "motion-hangar",
    "build_section": "7B",
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",

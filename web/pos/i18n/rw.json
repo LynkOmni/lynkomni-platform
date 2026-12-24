@@ -522,6 +522,10 @@
   "why_sync_retry": "Umuyoboro wagarutse; igurisha n'ubwishyu byoherejwe mbere, amashusho nyuma.",
   "wrong_code": "Kode itari yo",
   "wrong_pin": "PIN itari yo",
-  "your_total": "Igiteranyo cyawe"
+  "your_total": "Igiteranyo cyawe",
+  "ch_menu_sos": "{n}. Saba ubufasha ubu",
+  "ch_sos": "Kohereza ubutabazi ubu?",
+  "ch_sos_sent": "Byoherejwe. Ababishinzwe babimenyeshejwe. Niba ubishoboye, hamagara nimero y'ubutabazi y'aho uri.",
+  "ch_sos_yes": "{n}. Yego, bwohereze"
  }
 }

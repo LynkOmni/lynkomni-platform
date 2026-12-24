@@ -571,7 +571,14 @@
   "/map",
   "/external/map",
   "/guard/rounds",
-  "/external/business/orders"
+  "/external/business/orders",
+  "/motion/sea/bridge",
+  "/motion/sea/crew",
+  "/motion/sea/shore",
+  "/motion/air/cockpit",
+  "/motion/air/operations",
+  "/motion/air/drone",
+  "/motion/air/hangar"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -910,7 +917,14 @@
    "/survey/tasks",
    "/survey/panel",
    "/survey/kiosk",
-   "/essential"
+   "/essential",
+   "/motion/sea/bridge",
+   "/motion/sea/crew",
+   "/motion/sea/shore",
+   "/motion/air/cockpit",
+   "/motion/air/operations",
+   "/motion/air/drone",
+   "/motion/air/hangar"
   ],
   "public": {
    "lists": [

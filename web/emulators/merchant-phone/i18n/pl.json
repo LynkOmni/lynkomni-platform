@@ -799,6 +799,11 @@
   "write_message": "Napisz wiadomość",
   "wrong_code": "Błędny kod. Spróbuj ponownie.",
   "your_data_yours": "Twoje dane należą do Ciebie. Eksportuj je w każdej chwili.",
-  "your_phone": "Twój numer telefonu"
+  "your_phone": "Twój numer telefonu",
+  "it_driving": "Pojazdy",
+  "it_protect": "Chroń moje rzeczy",
+  "it_shipments": "Przesyłki",
+  "it_flying": "Loty",
+  "it_sailing": "Rejsy"
  }
 }

@@ -522,6 +522,10 @@
   "why_sync_retry": "Muunganisho umerudi; mauzo na malipo yametumwa kwanza, picha mwisho.",
   "wrong_code": "Msimbo si sahihi",
   "wrong_pin": "PIN si sahihi",
-  "your_total": "Jumla yako"
+  "your_total": "Jumla yako",
+  "ch_menu_sos": "{n}. Omba msaada sasa",
+  "ch_sos": "Tuma wito wa msaada sasa?",
+  "ch_sos_sent": "Imetumwa. Wahusika wameambiwa. Ukiweza, piga nambari ya dharura ya eneo lako.",
+  "ch_sos_yes": "{n}. Ndiyo, tuma"
  }
 }

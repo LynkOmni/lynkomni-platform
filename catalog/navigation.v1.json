@@ -462,6 +462,53 @@
     "storefront_pay_links",
     "storefront_payouts"
    ]
+  },
+  {
+   "service": "business",
+   "family": null,
+   "overview": "business",
+   "lists": [
+    "daily_close",
+    "money",
+    "invoicing",
+    "customers",
+    "books",
+    "loyalty",
+    "growth",
+    "assistant",
+    "agents",
+    "flows",
+    "campaigns",
+    "protect",
+    "shipments",
+    "driving",
+    "sailing",
+    "flying",
+    "cards",
+    "online_shop",
+    "agent_earnings",
+    "pickup_point",
+    "academy",
+    "deliveries",
+    "team",
+    "people",
+    "projects",
+    "documents",
+    "branches_devices",
+    "plans_billing",
+    "driver",
+    "brand_settings"
+   ],
+   "reports": "reports",
+   "automations": "automations",
+   "emulators": "emulators",
+   "settings": "settings",
+   "storefront": [
+    "storefront",
+    "storefront_listings",
+    "storefront_orders",
+    "storefront_payouts"
+   ]
   }
  ],
  "header_ways_in": {
@@ -839,7 +886,14 @@
     "guard-patrol-phone",
     "shop-page",
     "control-center",
-    "guard-gate-post"
+    "guard-gate-post",
+    "motion-bridge",
+    "motion-crew-phone",
+    "motion-shore-office",
+    "motion-cockpit",
+    "motion-flight-ops",
+    "motion-drone-pilot",
+    "motion-hangar"
    ],
    "one_place": {
     "track-page": "One public page (shop.lynkomni.com/track/<id>) opened from a link; the phone browser's own Back leaves it.",
@@ -847,6 +901,7 @@
     "customer-display": "Faces the customer and follows the till's sale step by step; the customer never moves between places on it.",
     "lynk-cdisplay": "Faces the customer and follows the counter; nothing on it moves between places.",
     "lynk-dscreen": "A display screen showing called tickets; nobody taps it.",
+    "guard-monitoring-wall": "A display screen showing open alarms; nobody taps it.",
     "mesh-relay": "One status screen of the nearby relay; there are no places to move between.",
     "status-page": "One public page (status.lynkomni.com); a service opens in place, so nothing is behind it but the browser's own Back.",
     "help-center": "One public page (lynkomni.com/faq); a question opens in place and a search shows its results on the same page, so nothing is behind it but the browser's own Back.",

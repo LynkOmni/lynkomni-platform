@@ -176,8 +176,8 @@
   "motion-dispatch-desk": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
-   "file_kb": 1950,
-   "file_kb_reason": "Set on 23 December 2026 (build section 7B, lane M4): the LynkMotion dispatch desk is a staff tablet with the same shared parts and words in all 51 language packs as the driver phone, plus the dispatch engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+   "file_kb": 2120,
+   "file_kb_reason": "Raised to 2120 KB on 24 December 2026 (build section 7B on LynkMap): the map is now LynkMap's own part with its road engine, and the page carries 76 KB of sample streets; a real app gets its areas from LynkOmni's map store. Set on 23 December 2026 (build section 7B, lane M4): the LynkMotion dispatch desk is a staff tablet with the same shared parts and words in all 51 language packs as the driver phone, plus the dispatch engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
   "pay-page": {
    "first_tap": "[data-act=\"ck:continue\"]",
@@ -212,8 +212,8 @@
   "motion-map": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
-   "file_kb": 1950,
-   "file_kb_reason": "Set on 23 December 2026 (build section 7B, lane M4): the LynkMotion map is a staff tablet with the same shared parts and words in all 51 language packs as the driver phone, plus the location rules; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+   "file_kb": 2120,
+   "file_kb_reason": "Raised to 2120 KB on 24 December 2026 (build section 7B on LynkMap): the map is now LynkMap's own part with its road engine, and the page carries 76 KB of sample streets; a real app gets its areas from LynkOmni's map store. Set on 23 December 2026 (build section 7B, lane M4): the LynkMotion map is a staff tablet with the same shared parts and words in all 51 language packs as the driver phone, plus the location rules; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
   "map-app": {
    "first_tap": "[data-act=\"map:tab:plans\"]",
@@ -250,6 +250,54 @@
    "root": "#screen",
    "file_kb": 1950,
    "file_kb_reason": "Set on 23 December 2026 (build section 7B, lane M4): the LynkGuard gate post is a staff tablet with the same shared parts and words in all 51 language packs as the driver phone, plus the gate engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "motion-drone-pilot": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 1950,
+   "file_kb_reason": "Set on 23 December 2026 (build section 7B, lane M4): the LynkMotion Air drone pilot phone is a staff phone like the driver phone, with the same shared parts and words in all 51 language packs, plus the aircraft and location engines; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "motion-crew-phone": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 1950,
+   "file_kb_reason": "Set on 23 December 2026 (build section 7B, lane M4): the LynkMotion Sea crew phone is a staff phone like the driver phone, with the same shared parts and words in all 51 language packs, plus the sea and location engines; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "motion-bridge": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 1950,
+   "file_kb_reason": "Set on 23 December 2026 (build section 7B, lane M4): the LynkMotion Sea bridge is a staff tablet with the same shared parts and words in all 51 language packs as the driver phone, plus the sea and location engines; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "guard-monitoring-wall": {
+   "first_tap": "[data-state=\"many\"]",
+   "root": "#screen",
+   "file_kb": 1950,
+   "file_kb_reason": "Set on 23 December 2026 (build section 7B, lane M4): the LynkSentry monitoring wall is a wall screen with the same shared parts and words in all 51 language packs as LynkDScreen, plus the incident engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "motion-hangar": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 1950,
+   "file_kb_reason": "Set on 23 December 2026 (build section 7B, lane M4): the LynkMotion Air hangar is a staff tablet with the same shared parts and words in all 51 language packs as the driver phone, plus the aircraft and location engines; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "motion-flight-ops": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 1950,
+   "file_kb_reason": "Set on 23 December 2026 (build section 7B, lane M4): the LynkMotion Air flight operations desk is a staff computer screen with the same shared parts and words in all 51 language packs as the driver phone, plus the aircraft and location engines; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "motion-cockpit": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 1950,
+   "file_kb_reason": "Set on 23 December 2026 (build section 7B, lane M4): the LynkMotion Air cockpit is a staff tablet with the same shared parts and words in all 51 language packs as the driver phone, plus the aircraft and location engines; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "motion-shore-office": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 1970,
+   "file_kb_reason": "Raised to 1970 KB on 24 December 2026 (section 7B): the registers every page carries now list the location services' emulators, skills, alert card, links and words. A real app downloads one language at a time. First-screen and tap budgets are unchanged. Set on 23 December 2026 (build section 7B, lane M4): the LynkMotion Sea shore office is a staff computer screen with the same shared parts and words in all 51 language packs as the driver phone, plus the sea and location engines; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   }
  }
 }

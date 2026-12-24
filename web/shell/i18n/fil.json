@@ -1540,6 +1540,14 @@
   "your_handle_business": "Ang handle ng negosyo mo",
   "your_handle_partner": "Ang partner handle mo",
   "your_handle_shop": "Ang handle ng tindahan mo",
-  "your_handle_user": "Ang username mo"
+  "your_handle_user": "Ang username mo",
+  "emk_em_motion_flight_ops": "Operasyon ng lipad",
+  "emk_em_motion_cockpit": "Kabina ng piloto",
+  "emk_em_motion_shore_office": "Opisina sa pampang",
+  "emk_em_motion_bridge": "App ng tulay ng bangka",
+  "emk_em_guard_monitoring_wall": "Pader ng pagbabantay",
+  "emk_em_motion_hangar": "Hangar",
+  "emk_em_motion_drone_pilot": "Piloto ng drone",
+  "emk_em_motion_crew_phone": "App ng tripulante"
  }
 }

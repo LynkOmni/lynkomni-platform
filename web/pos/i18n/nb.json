@@ -522,6 +522,10 @@
   "why_sync_retry": "Forbindelsen kom tilbake; salg og betalinger ble sendt først, bilder sist.",
   "wrong_code": "Feil kode",
   "wrong_pin": "Feil PIN-kode",
-  "your_total": "Din sum"
+  "your_total": "Din sum",
+  "ch_menu_sos": "{n}. Be om hjelp nå",
+  "ch_sos": "Sende et nødrop nå?",
+  "ch_sos_sent": "Sendt. De ansvarlige har fått beskjed. Ring det lokale nødnummeret hvis du kan.",
+  "ch_sos_yes": "{n}. Ja, send det"
  }
 }

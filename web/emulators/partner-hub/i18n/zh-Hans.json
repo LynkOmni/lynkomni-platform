@@ -238,6 +238,8 @@
   "hub_widest": "覆盖最广",
   "role_partner_manager": "合作伙伴经理",
   "role_security_reviewer": "安全审核员",
-  "role_support": "支持"
+  "role_support": "支持",
+  "hub_slot_official_warnings": "官方预警",
+  "hub_slot_vehicle_register": "车辆登记库"
  }
 }

@@ -238,6 +238,8 @@
   "hub_widest": "Najšira pokrivenost",
   "role_partner_manager": "Menadžer partnera",
   "role_security_reviewer": "Sigurnosni recenzent",
-  "role_support": "Podrška"
+  "role_support": "Podrška",
+  "hub_slot_official_warnings": "Zvanična upozorenja",
+  "hub_slot_vehicle_register": "Registri vozila"
  }
 }

@@ -1540,6 +1540,14 @@
   "your_handle_business": "Sunan kasuwancinka",
   "your_handle_partner": "Sunanka na abokin hulɗa",
   "your_handle_shop": "Sunan shagonka",
-  "your_handle_user": "Sunan mai amfani naka"
+  "your_handle_user": "Sunan mai amfani naka",
+  "emk_em_motion_flight_ops": "Ayyukan tashin jirgi",
+  "emk_em_motion_cockpit": "Ɗakin matuƙi",
+  "emk_em_motion_shore_office": "Ofishin bakin teku",
+  "emk_em_motion_bridge": "Manhajar gadar jirgi",
+  "emk_em_guard_monitoring_wall": "Bangon sa ido",
+  "emk_em_motion_hangar": "Rumfar jirgi",
+  "emk_em_motion_drone_pilot": "Matukin jirgi mara matuki",
+  "emk_em_motion_crew_phone": "Manhajar ma'aikatan jirgi"
  }
 }

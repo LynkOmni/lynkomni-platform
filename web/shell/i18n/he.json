@@ -1540,6 +1540,14 @@
   "your_handle_business": "מזהה העסק שלך",
   "your_handle_partner": "מזהה השותף שלך",
   "your_handle_shop": "מזהה החנות שלך",
-  "your_handle_user": "שם המשתמש שלך"
+  "your_handle_user": "שם המשתמש שלך",
+  "emk_em_motion_flight_ops": "מבצעי טיסה",
+  "emk_em_motion_cockpit": "תא הטייס",
+  "emk_em_motion_shore_office": "משרד החוף",
+  "emk_em_motion_bridge": "אפליקציית גשר הסירה",
+  "emk_em_guard_monitoring_wall": "קיר ניטור",
+  "emk_em_motion_hangar": "האנגר",
+  "emk_em_motion_drone_pilot": "טייס רחפן",
+  "emk_em_motion_crew_phone": "אפליקציית הצוות"
  }
 }

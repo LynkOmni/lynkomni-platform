@@ -522,6 +522,10 @@
   "why_sync_retry": "Sambungan kembali; jualan dan bayaran dihantar dahulu, gambar terakhir.",
   "wrong_code": "Kod salah",
   "wrong_pin": "PIN salah",
-  "your_total": "Jumlah anda"
+  "your_total": "Jumlah anda",
+  "ch_menu_sos": "{n}. Minta bantuan sekarang",
+  "ch_sos": "Hantar panggilan bantuan sekarang?",
+  "ch_sos_sent": "Sudah dihantar. Orang yang bertanggungjawab telah diberitahu. Jika boleh, hubungi nombor kecemasan tempatan.",
+  "ch_sos_yes": "{n}. Ya, hantar"
  }
 }

@@ -1540,6 +1540,14 @@
   "your_handle_business": "Das Handle deines Unternehmens",
   "your_handle_partner": "Dein Partner-Handle",
   "your_handle_shop": "Das Handle deines Geschäfts",
-  "your_handle_user": "Dein Benutzername"
+  "your_handle_user": "Dein Benutzername",
+  "emk_em_motion_flight_ops": "Flugbetrieb",
+  "emk_em_motion_cockpit": "Cockpit",
+  "emk_em_motion_shore_office": "Büro an Land",
+  "emk_em_motion_bridge": "Bootsbrücken-App",
+  "emk_em_guard_monitoring_wall": "Überwachungswand",
+  "emk_em_motion_hangar": "Hangar",
+  "emk_em_motion_drone_pilot": "Drohnenpilot",
+  "emk_em_motion_crew_phone": "Besatzungs-App"
  }
 }

@@ -447,7 +447,12 @@
   "witness",
   "witnessmirrorsoflynkvotespubliclist",
   "www",
-  "zones"
+  "zones",
+  "officialwarnings",
+  "registers",
+  "vehicle",
+  "vehicleregisters",
+  "warnings"
  ],
  "cases": [
   {

@@ -522,6 +522,10 @@
   "why_sync_retry": "网络已恢复；先发送了销售和付款，图片最后发送。",
   "wrong_code": "代码错误",
   "wrong_pin": "密码错误",
-  "your_total": "您的合计"
+  "your_total": "您的合计",
+  "ch_menu_sos": "{n}. 立即求助",
+  "ch_sos": "现在发送求助吗？",
+  "ch_sos_sent": "已发送。负责人已收到通知。如果可以，请拨打当地紧急电话。",
+  "ch_sos_yes": "{n}. 是，发送"
  }
 }

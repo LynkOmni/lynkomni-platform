@@ -522,6 +522,10 @@
   "why_sync_retry": "De verbinding kwam terug; verkopen en betalingen gingen eerst, afbeeldingen als laatste.",
   "wrong_code": "Onjuiste code",
   "wrong_pin": "Onjuiste pincode",
-  "your_total": "Je totaal"
+  "your_total": "Je totaal",
+  "ch_menu_sos": "{n}. Nu om hulp vragen",
+  "ch_sos": "Nu een hulproep versturen?",
+  "ch_sos_sent": "Verstuurd. De verantwoordelijken weten het. Bel als het kan het lokale noodnummer.",
+  "ch_sos_yes": "{n}. Ja, versturen"
  }
 }

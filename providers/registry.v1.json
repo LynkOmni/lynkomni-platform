@@ -1116,6 +1116,10 @@
     {
      "file": "merchant/delivery.py",
      "token": "SANDBOX"
+    },
+    {
+     "file": "services/deliverers.py",
+     "token": "SandboxVerifier"
     }
    ],
    "when_off": {
@@ -1374,7 +1378,7 @@
     "visual": "state-coming-soon",
     "message": "Coming to your country soon."
    },
-   "notes": "BIZZ & DEVICE 48.17: basic phones with no apps (interface phone.text) use LynkPOS by USSD, text message or a voice menu through one engine (core/channels.py, ts/src/channels.ts). The channel stays off for real users until a gateway is signed in the country; LynkPOS itself is never gated.",
+   "notes": "Sealed location texts from a phone or tracker with no network (blueprint section 49; services/location_send.py) come in through the same gateway. BIZZ & DEVICE 48.17: basic phones with no apps (interface phone.text) use LynkPOS by USSD, text message or a voice menu through one engine (core/channels.py, ts/src/channels.ts). The channel stays off for real users until a gateway is signed in the country; LynkPOS itself is never gated.",
    "integrate": [
     "Sign the agreement and get sandbox credentials",
     "Write the real adapter next to the sandbox one behind the same interface",
@@ -3655,6 +3659,77 @@
     "Set status to contract_signed, then the country switches on by itself"
    ],
    "who_pays": "none"
+  },
+  {
+   "id": "vehicle_register",
+   "name": "Vehicle registers",
+   "kind": "vehicle_register",
+   "used_by": [
+    "vehicle_register"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.movement_partners:VehicleRegister",
+   "sandbox": "services.movement_partners:SandboxVehicleRegister",
+   "needed_from_provider": [
+    "access to the official vehicle register, or a licensed partner of it, per country",
+    "an answer of yes, no or not known only: is the vehicle in this business's name, and is it reported stolen",
+    "never the owner's name, address or number",
+    "the price per check, shown before it starts"
+   ],
+   "placeholders": [
+    {
+     "file": "services/movement_partners.py",
+     "token": "SandboxVehicleRegister"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "CHECK UPDATE (blueprint 117, section 7B): LynkCheck's vehicle ownership check for LynkMotion. Papers typed in by the business, the look round and the custody checks need no partner. A register that differs is Please check for a person, never an accusation.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "official_warnings",
+   "name": "Official warnings",
+   "kind": "official_warnings",
+   "used_by": [
+    "official_warnings"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.movement_partners:OfficialWarnings",
+   "sandbox": "services.movement_partners:SandboxWarnings",
+   "needed_from_provider": [
+    "permission to use the warning feeds, with their attribution rules",
+    "the list of official warning services by country",
+    "how often the feeds may be read"
+   ],
+   "placeholders": [
+    {
+     "file": "services/movement_partners.py",
+     "token": "SandboxWarnings"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "LOCATION UPDATE (blueprint 91, section 7B): LynkSentry. The feeds are free and in an open standard (Common Alerting Protocol, ITU X.1303); the terms are agreed first. No warning is never shown as no danger.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "none"
   }
  ],
  "later": [
@@ -4361,6 +4436,10 @@
    "placeholders": [
     {
      "file": "services/location.py",
+     "token": "PLACEHOLDER"
+    },
+    {
+     "file": "services/location_send.py",
      "token": "PLACEHOLDER"
     }
    ],

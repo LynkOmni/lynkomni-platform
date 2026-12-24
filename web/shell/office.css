@@ -221,6 +221,14 @@
 .ag-doc { border: 1px solid var(--border-strong); border-radius: var(--radius-card); padding: 12px 16px; background: var(--bg-surface); margin-block-start: 8px; }
 .ag-doc p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .of-field > .note + button { margin-block-start: 6px; align-self: flex-start; }   /* a button under a field note never touches it (found on Bills in: It is right) */
+/* LynkCRM's customer map: 6 by 5 squares to scale; the numbers are the territories of the table below. It never turns round in a right-to-left language. */
+.fcm-map { position: relative; flex: none; direction: ltr; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; padding: 4px; inline-size: 100%; max-inline-size: 760px; border: 1px solid var(--border-strong); border-radius: var(--radius-small); overflow: hidden; background: var(--bg-base); }
+.fcm-c { aspect-ratio: 1; min-inline-size: 0; padding: 0; margin: 0; border: 0; border-radius: 0; box-shadow: inset 0 0 0 1px var(--border-subtle); background: none; }
+button.fcm-c { cursor: pointer; background: var(--bg-subtle); } button.fcm-c[aria-pressed="true"] { background: var(--brand-subtle); box-shadow: inset 0 0 0 3px var(--brand-primary); }
+button.fcm-c:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
+.fcm-d { position: absolute; transform: translate(-50%, -50%); pointer-events: none; }
+.fcm-n { vertical-align: middle; }
+.fcm-d, .fcm-n { box-sizing: border-box; min-inline-size: 22px; block-size: 22px; padding: 0 4px; display: inline-grid; place-items: center; border-radius: var(--radius-pill); border: 2px solid var(--bg-surface); background: var(--brand-primary); color: var(--on-brand); font: 700 13px/1 var(--font-body); }
 .sn-label { display: flex; gap: 16px; align-items: center; padding: 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-card); max-inline-size: 360px; }
 .sn-label .qr-code { flex: 0 0 120px; inline-size: 120px; block-size: 120px; }
 .sn-label p { margin: 4px 0 0; }

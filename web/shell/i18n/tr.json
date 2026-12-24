@@ -1540,6 +1540,14 @@
   "your_handle_business": "İşletmenizin kullanıcı adı",
   "your_handle_partner": "Ortak kullanıcı adınız",
   "your_handle_shop": "Mağazanızın kullanıcı adı",
-  "your_handle_user": "Kullanıcı adınız"
+  "your_handle_user": "Kullanıcı adınız",
+  "emk_em_motion_flight_ops": "Uçuş operasyonları",
+  "emk_em_motion_cockpit": "Kokpit",
+  "emk_em_motion_shore_office": "Kara ofisi",
+  "emk_em_motion_bridge": "Tekne köprüüstü uygulaması",
+  "emk_em_guard_monitoring_wall": "İzleme duvarı",
+  "emk_em_motion_hangar": "Hangar",
+  "emk_em_motion_drone_pilot": "Dron pilotu",
+  "emk_em_motion_crew_phone": "Mürettebat uygulaması"
  }
 }

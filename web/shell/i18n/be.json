@@ -1540,6 +1540,14 @@
   "your_handle_business": "Ідэнтыфікатар вашага бізнесу",
   "your_handle_partner": "Ваш партнёрскі ідэнтыфікатар",
   "your_handle_shop": "Ідэнтыфікатар вашай крамы",
-  "your_handle_user": "Ваша імя карыстальніка"
+  "your_handle_user": "Ваша імя карыстальніка",
+  "emk_em_motion_flight_ops": "Кіраванне палётамі",
+  "emk_em_motion_cockpit": "Кабіна пілота",
+  "emk_em_motion_shore_office": "Берагавы офіс",
+  "emk_em_motion_bridge": "Праграма мастка лодкі",
+  "emk_em_guard_monitoring_wall": "Сцяна назірання",
+  "emk_em_motion_hangar": "Ангар",
+  "emk_em_motion_drone_pilot": "Пілот дрона",
+  "emk_em_motion_crew_phone": "Праграма экіпажа"
  }
 }

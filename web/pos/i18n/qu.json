@@ -522,6 +522,10 @@
   "why_sync_retry": "Tinkiy kutimurqan; ñawpaqta rantikuykuna qullqi qaykunapas apachisqa karqan, qhipatataq fotokuna.",
   "wrong_code": "Pantasqa codigo",
   "wrong_pin": "Pantasqa PIN",
-  "your_total": "Llapan yupayniyki"
+  "your_total": "Llapan yupayniyki",
+  "ch_menu_sos": "{n}. Kunan yanapayta mañakuy",
+  "ch_sos": "Kunan yanapay mañakuyta apachisunchu?",
+  "ch_sos_sent": "Apachisqañam. Kamachikuqkunaman willasqañam. Atispaykiqa, llaqtaykipa usqay yanapay yupayninta waqyay.",
+  "ch_sos_yes": "{n}. Arí, apachiy"
  }
 }
