@@ -2929,7 +2929,7 @@
     "ready"
    ],
    "keep_days": 365,
-   "contract_since": "next"
+   "contract_since": 24
   },
   {
    "id": "refund",
@@ -2981,7 +2981,7 @@
     "requested": 1440
    },
    "keep_days": 365,
-   "contract_since": "next"
+   "contract_since": 24
   },
   {
    "id": "market_return",
@@ -3053,7 +3053,7 @@
     "asked": 2880
    },
    "keep_days": 365,
-   "contract_since": "next"
+   "contract_since": 24
   },
   {
    "id": "market_problem",
@@ -3116,7 +3116,7 @@
     "offered"
    ],
    "keep_days": 365,
-   "contract_since": "next"
+   "contract_since": 24
   }
  ],
  "planned": [
