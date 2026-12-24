@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "c584d083b085db1484eb71517391cab6d7275002f58a7c9f6f5668d7d48169ab",
+ "source_sha256": "e847ecc1ba094d6ed6b6accf1dd30e8ec466df2c916481799dec2b0824f628fb",
  "texts": {
   "mdd_away": "A {n} km, trabajos abiertos: {m}",
   "mdd_board": "Tablero de despacho",
@@ -22,6 +22,8 @@
   "mdd_left_hours": "No cabe en las horas",
   "mdd_left_load": "No cabe en la carga",
   "mdd_left_out": "No incluidos",
+  "mdd_left_road": "Ninguna carretera que este vehículo pueda usar",
+  "mdd_left_size": "El vehículo es demasiado grande para este lugar",
   "mdd_none": "No hay trabajos aquí.",
   "mdd_offer_to": "Ofrecer a {name}",
   "mdd_offered_wait": "Ofrecido a {name}. Vuelve por sí solo si nadie responde.",

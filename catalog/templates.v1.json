@@ -457,6 +457,21 @@
   "campaigns": {
    "template": "list"
   },
+  "protect": {
+   "template": "list"
+  },
+  "shipments": {
+   "template": "list"
+  },
+  "driving": {
+   "template": "list"
+  },
+  "sailing": {
+   "template": "list"
+  },
+  "flying": {
+   "template": "list"
+  },
   "suggestions": {
    "template": "settings"
   }

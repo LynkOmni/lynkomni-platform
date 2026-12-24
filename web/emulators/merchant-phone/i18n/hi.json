@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "खाता",
   "active": "सक्रिय",
@@ -261,6 +261,7 @@
   "it_directory": "ग्राहक सूची",
   "it_documents": "दस्तावेज़ और हस्ताक्षर",
   "it_drafts": "ड्राफ़्ट",
+  "it_driving": "वाहन",
   "it_evidence_packs": "सबूत पैकेट",
   "it_expenses": "ख़र्च",
   "it_export": "निर्यात करें",
@@ -317,6 +318,7 @@
   "it_profit": "मुनाफ़ा",
   "it_profit_loss": "लाभ और हानि",
   "it_projects": "परियोजनाएँ",
+  "it_protect": "मेरी चीज़ें सुरक्षित रखें",
   "it_protection": "सुरक्षा",
   "it_qr": "दुकान का QR",
   "it_queue": "कतार",
@@ -334,6 +336,7 @@
   "it_sales": "बिक्री",
   "it_seats": "सीटें",
   "it_settings": "सेटिंग",
+  "it_shipments": "शिपमेंट",
   "it_shop_page": "दुकान का पेज",
   "it_shop_qr": "दुकान का QR",
   "it_spend": "ख़र्च",
@@ -796,6 +799,8 @@
   "write_message": "संदेश लिखें",
   "wrong_code": "गलत कोड। फिर से कोशिश करें।",
   "your_data_yours": "आपका डेटा आपका है। इसे कभी भी निर्यात करें।",
-  "your_phone": "आपका फ़ोन नंबर"
+  "your_phone": "आपका फ़ोन नंबर",
+  "it_flying": "उड़ानें",
+  "it_sailing": "यात्राएँ"
  }
 }

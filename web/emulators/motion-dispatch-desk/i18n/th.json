@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "c584d083b085db1484eb71517391cab6d7275002f58a7c9f6f5668d7d48169ab",
+ "source_sha256": "e847ecc1ba094d6ed6b6accf1dd30e8ec466df2c916481799dec2b0824f628fb",
  "texts": {
   "mdd_away": "ห่าง {n} กม. งานที่ค้างอยู่: {m}",
   "mdd_board": "กระดานจ่ายงาน",
@@ -22,6 +22,8 @@
   "mdd_left_hours": "เกินชั่วโมงทำงาน",
   "mdd_left_load": "เกินน้ำหนักบรรทุก",
   "mdd_left_out": "ไม่ได้จัดลง",
+  "mdd_left_road": "ไม่มีถนนที่รถคันนี้ใช้ได้",
+  "mdd_left_size": "รถใหญ่เกินไปสำหรับที่นี่",
   "mdd_none": "ไม่มีงานที่นี่",
   "mdd_offer_to": "เสนอให้ {name}",
   "mdd_offered_wait": "เสนอให้ {name} แล้ว งานจะกลับมาเองถ้าไม่มีใครตอบ",

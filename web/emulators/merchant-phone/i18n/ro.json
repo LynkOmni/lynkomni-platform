@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "Cont",
   "active": "Activ",
@@ -261,6 +261,7 @@
   "it_directory": "Lista clienților",
   "it_documents": "Documente și semnare",
   "it_drafts": "Ciorne",
+  "it_driving": "Vehicule",
   "it_evidence_packs": "Pachete de dovezi",
   "it_expenses": "Cheltuieli",
   "it_export": "Export",
@@ -317,6 +318,7 @@
   "it_profit": "Profit",
   "it_profit_loss": "Profit și pierdere",
   "it_projects": "Proiecte",
+  "it_protect": "Protejează bunurile mele",
   "it_protection": "Protecție",
   "it_qr": "Codul QR al magazinului",
   "it_queue": "Coadă",
@@ -334,6 +336,7 @@
   "it_sales": "Vânzări",
   "it_seats": "Locuri",
   "it_settings": "Setări",
+  "it_shipments": "Expedieri",
   "it_shop_page": "Pagina magazinului",
   "it_shop_qr": "Codul QR al magazinului",
   "it_spend": "Cheltuieli",
@@ -796,6 +799,8 @@
   "write_message": "Scrieți un mesaj",
   "wrong_code": "Cod greșit. Încercați din nou.",
   "your_data_yours": "Datele sunt ale dumneavoastră. Exportați-le oricând.",
-  "your_phone": "Numărul tău de telefon"
+  "your_phone": "Numărul tău de telefon",
+  "it_flying": "Zboruri",
+  "it_sailing": "Călătorii"
  }
 }

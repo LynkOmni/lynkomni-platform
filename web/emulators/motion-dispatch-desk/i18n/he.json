@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "c584d083b085db1484eb71517391cab6d7275002f58a7c9f6f5668d7d48169ab",
+ "source_sha256": "e847ecc1ba094d6ed6b6accf1dd30e8ec466df2c916481799dec2b0824f628fb",
  "texts": {
   "mdd_away": "במרחק {n} ק״מ, משימות פתוחות: {m}",
   "mdd_board": "לוח שיבוץ",
@@ -22,6 +22,8 @@
   "mdd_left_hours": "לא נכנס בשעות",
   "mdd_left_load": "לא נכנס במטען",
   "mdd_left_out": "נשארו בחוץ",
+  "mdd_left_road": "אין כביש שהרכב הזה רשאי לנסוע בו",
+  "mdd_left_size": "הרכב גדול מדי למקום הזה",
   "mdd_none": "אין כאן משימות.",
   "mdd_offer_to": "להציע ל־{name}",
   "mdd_offered_wait": "הוצעה ל־{name}. היא חוזרת מעצמה אם אף אחד לא עונה.",

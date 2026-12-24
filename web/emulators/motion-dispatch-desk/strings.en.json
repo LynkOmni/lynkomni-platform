@@ -39,6 +39,8 @@
  "mdd_left_out": "Left out",
  "mdd_left_load": "Does not fit the load",
  "mdd_left_hours": "Does not fit the hours",
+ "mdd_left_size": "The vehicle is too big for this place",
+ "mdd_left_road": "No road this vehicle may use",
  "mdd_r_nobody_there": "Nobody there",
  "mdd_r_refused": "Refused",
  "mdd_r_address_problem": "Problem with the address",

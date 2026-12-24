@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "c584d083b085db1484eb71517391cab6d7275002f58a7c9f6f5668d7d48169ab",
+ "source_sha256": "e847ecc1ba094d6ed6b6accf1dd30e8ec466df2c916481799dec2b0824f628fb",
  "texts": {
   "mdd_away": "A {n} km, lavori aperti: {m}",
   "mdd_board": "Tabellone di smistamento",
@@ -22,6 +22,8 @@
   "mdd_left_hours": "Non rientra nelle ore",
   "mdd_left_load": "Non rientra nel carico",
   "mdd_left_out": "Lasciati fuori",
+  "mdd_left_road": "Nessuna strada che questo veicolo possa usare",
+  "mdd_left_size": "Il veicolo è troppo grande per questo luogo",
   "mdd_none": "Nessun lavoro qui.",
   "mdd_offer_to": "Offri a {name}",
   "mdd_offered_wait": "Offerto a {name}. Torna indietro da solo se nessuno risponde.",

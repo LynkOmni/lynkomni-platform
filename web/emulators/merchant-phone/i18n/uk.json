@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "Обліковий запис",
   "active": "Активний",
@@ -261,6 +261,7 @@
   "it_directory": "Список клієнтів",
   "it_documents": "Документи та підпис",
   "it_drafts": "Чернетки",
+  "it_driving": "Транспорт",
   "it_evidence_packs": "Пакети доказів",
   "it_expenses": "Витрати",
   "it_export": "Експорт",
@@ -317,6 +318,7 @@
   "it_profit": "Прибуток",
   "it_profit_loss": "Прибутки й збитки",
   "it_projects": "Проєкти",
+  "it_protect": "Захистити мої речі",
   "it_protection": "Захист",
   "it_qr": "QR магазину",
   "it_queue": "Черга",
@@ -334,6 +336,7 @@
   "it_sales": "Продажі",
   "it_seats": "Місця",
   "it_settings": "Налаштування",
+  "it_shipments": "Відправлення",
   "it_shop_page": "Сторінка магазину",
   "it_shop_qr": "QR магазину",
   "it_spend": "Витрати",
@@ -796,6 +799,8 @@
   "write_message": "Напишіть повідомлення",
   "wrong_code": "Неправильний код. Спробуйте ще раз.",
   "your_data_yours": "Ваші дані належать вам. Експортуйте їх будь-коли.",
-  "your_phone": "Ваш номер телефону"
+  "your_phone": "Ваш номер телефону",
+  "it_flying": "Польоти",
+  "it_sailing": "Рейси"
  }
 }

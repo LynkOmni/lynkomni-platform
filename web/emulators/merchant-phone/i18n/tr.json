@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "Hesap",
   "active": "Etkin",
@@ -261,6 +261,7 @@
   "it_directory": "Müşteri listesi",
   "it_documents": "Belgeler ve imza",
   "it_drafts": "Taslaklar",
+  "it_driving": "Araçlar",
   "it_evidence_packs": "Kanıt paketleri",
   "it_expenses": "Giderler",
   "it_export": "Dışa aktar",
@@ -317,6 +318,7 @@
   "it_profit": "Kâr",
   "it_profit_loss": "Kâr ve zarar",
   "it_projects": "Projeler",
+  "it_protect": "Eşyalarımı koru",
   "it_protection": "Koruma",
   "it_qr": "Dükkân QR'ı",
   "it_queue": "Sıra",
@@ -334,6 +336,7 @@
   "it_sales": "Satışlar",
   "it_seats": "Koltuklar",
   "it_settings": "Ayarlar",
+  "it_shipments": "Gönderiler",
   "it_shop_page": "Dükkân sayfası",
   "it_shop_qr": "Dükkân QR'ı",
   "it_spend": "Harcama",
@@ -796,6 +799,8 @@
   "write_message": "Mesaj yazın",
   "wrong_code": "Yanlış kod. Tekrar deneyin.",
   "your_data_yours": "Verileriniz sizindir. İstediğiniz zaman dışa aktarın.",
-  "your_phone": "Telefon numaranız"
+  "your_phone": "Telefon numaranız",
+  "it_flying": "Uçuşlar",
+  "it_sailing": "Seferler"
  }
 }

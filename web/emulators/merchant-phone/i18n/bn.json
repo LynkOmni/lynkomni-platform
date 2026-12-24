@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "অ্যাকাউন্ট",
   "active": "সক্রিয়",
@@ -261,6 +261,7 @@
   "it_directory": "গ্রাহক তালিকা",
   "it_documents": "নথি ও স্বাক্ষর",
   "it_drafts": "খসড়া",
+  "it_driving": "গাড়ি",
   "it_evidence_packs": "প্রমাণের প্যাক",
   "it_expenses": "খরচ",
   "it_export": "রপ্তানি",
@@ -317,6 +318,7 @@
   "it_profit": "লাভ",
   "it_profit_loss": "লাভ ও ক্ষতি",
   "it_projects": "প্রকল্প",
+  "it_protect": "আমার জিনিস সুরক্ষা করুন",
   "it_protection": "সুরক্ষা",
   "it_qr": "দোকানের QR",
   "it_queue": "সারি",
@@ -334,6 +336,7 @@
   "it_sales": "বিক্রি",
   "it_seats": "আসন",
   "it_settings": "সেটিংস",
+  "it_shipments": "চালান",
   "it_shop_page": "দোকানের পৃষ্ঠা",
   "it_shop_qr": "দোকানের QR",
   "it_spend": "খরচ",
@@ -796,6 +799,8 @@
   "write_message": "বার্তা লিখুন",
   "wrong_code": "কোড ভুল। আবার চেষ্টা করুন।",
   "your_data_yours": "আপনার তথ্য আপনার। যেকোনো সময় রপ্তানি করুন।",
-  "your_phone": "আপনার ফোন নম্বর"
+  "your_phone": "আপনার ফোন নম্বর",
+  "it_flying": "উড়ানসমূহ",
+  "it_sailing": "যাত্রাসমূহ"
  }
 }

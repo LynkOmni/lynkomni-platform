@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "حساب",
   "active": "فعال",
@@ -261,6 +261,7 @@
   "it_directory": "فهرست مشتریان",
   "it_documents": "اسناد و امضا",
   "it_drafts": "پیش‌نویس‌ها",
+  "it_driving": "خودروها",
   "it_evidence_packs": "بسته‌های مدرک",
   "it_expenses": "هزینه‌ها",
   "it_export": "خروجی",
@@ -317,6 +318,7 @@
   "it_profit": "سود",
   "it_profit_loss": "سود و زیان",
   "it_projects": "پروژه‌ها",
+  "it_protect": "محافظت از وسایلم",
   "it_protection": "حفاظت",
   "it_qr": "QR فروشگاه",
   "it_queue": "نوبت‌دهی",
@@ -334,6 +336,7 @@
   "it_sales": "فروش",
   "it_seats": "جایگاه‌ها",
   "it_settings": "تنظیمات",
+  "it_shipments": "مرسوله‌ها",
   "it_shop_page": "صفحه فروشگاه",
   "it_shop_qr": "QR فروشگاه",
   "it_spend": "خرج کارت",
@@ -796,6 +799,8 @@
   "write_message": "پیامی بنویسید",
   "wrong_code": "کد اشتباه است. دوباره تلاش کنید.",
   "your_data_yours": "داده‌های شما مال شماست. هر زمان خروجی بگیرید.",
-  "your_phone": "شماره تلفن شما"
+  "your_phone": "شماره تلفن شما",
+  "it_flying": "پروازها",
+  "it_sailing": "سفرها"
  }
 }

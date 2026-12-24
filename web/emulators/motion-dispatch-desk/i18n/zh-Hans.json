@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "c584d083b085db1484eb71517391cab6d7275002f58a7c9f6f5668d7d48169ab",
+ "source_sha256": "e847ecc1ba094d6ed6b6accf1dd30e8ec466df2c916481799dec2b0824f628fb",
  "texts": {
   "mdd_away": "相距 {n} 公里，未完成任务：{m}",
   "mdd_board": "调度看板",
@@ -22,6 +22,8 @@
   "mdd_left_hours": "超出工时",
   "mdd_left_load": "超出载量",
   "mdd_left_out": "未排入",
+  "mdd_left_road": "没有这辆车可以走的道路",
+  "mdd_left_size": "车辆太大,进不了这个地点",
   "mdd_none": "这里没有任务。",
   "mdd_offer_to": "派给{name}",
   "mdd_offered_wait": "已派给{name}。如果无人回应，它会自动退回。",

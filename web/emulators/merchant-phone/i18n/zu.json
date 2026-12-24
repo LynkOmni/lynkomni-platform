@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "I-akhawunti",
   "active": "Kuyasebenza",
@@ -261,6 +261,7 @@
   "it_directory": "Uhlu lwamakhasimende",
   "it_documents": "Amadokhumenti nokusayina",
   "it_drafts": "Okusalungiswa",
+  "it_driving": "Izimoto",
   "it_evidence_packs": "Amaphakethe obufakazi",
   "it_expenses": "Izindleko",
   "it_export": "Khipha",
@@ -317,6 +318,7 @@
   "it_profit": "Inzuzo",
   "it_profit_loss": "Inzuzo nokulahlekelwa",
   "it_projects": "Amaphrojekthi",
+  "it_protect": "Vikela izinto zami",
   "it_protection": "Ukuvikelwa",
   "it_qr": "I-QR yesitolo",
   "it_queue": "Ulayini",
@@ -334,6 +336,7 @@
   "it_sales": "Ukuthengisa",
   "it_seats": "Izihlalo",
   "it_settings": "Izilungiselelo",
+  "it_shipments": "Okuthunyelwe",
   "it_shop_page": "Ikhasi lesitolo",
   "it_shop_qr": "I-QR yesitolo",
   "it_spend": "Ukusebenzisa imali",
@@ -796,6 +799,8 @@
   "write_message": "Bhala umlayezo",
   "wrong_code": "Ikhodi ayilungile. Zama futhi.",
   "your_data_yours": "Idatha yakho ingeyakho. Yikhiphe noma nini.",
-  "your_phone": "Inombolo yakho yocingo"
+  "your_phone": "Inombolo yakho yocingo",
+  "it_flying": "Izindiza",
+  "it_sailing": "Izinkambo"
  }
 }

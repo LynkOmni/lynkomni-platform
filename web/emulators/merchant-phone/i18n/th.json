@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "บัญชี",
   "active": "ใช้งานอยู่",
@@ -261,6 +261,7 @@
   "it_directory": "รายชื่อลูกค้า",
   "it_documents": "เอกสารและลายเซ็น",
   "it_drafts": "ฉบับร่าง",
+  "it_driving": "ยานพาหนะ",
   "it_evidence_packs": "ชุดหลักฐาน",
   "it_expenses": "ค่าใช้จ่าย",
   "it_export": "ส่งออก",
@@ -317,6 +318,7 @@
   "it_profit": "กำไร",
   "it_profit_loss": "กำไรขาดทุน",
   "it_projects": "โครงการ",
+  "it_protect": "ปกป้องสิ่งของของฉัน",
   "it_protection": "การป้องกัน",
   "it_qr": "QR ร้าน",
   "it_queue": "คิว",
@@ -334,6 +336,7 @@
   "it_sales": "ยอดขาย",
   "it_seats": "ที่นั่งผู้ใช้",
   "it_settings": "การตั้งค่า",
+  "it_shipments": "การจัดส่ง",
   "it_shop_page": "หน้าร้าน",
   "it_shop_qr": "QR ร้าน",
   "it_spend": "การใช้จ่าย",
@@ -796,6 +799,8 @@
   "write_message": "เขียนข้อความ",
   "wrong_code": "รหัสไม่ถูกต้อง ลองอีกครั้ง",
   "your_data_yours": "ข้อมูลของคุณเป็นของคุณ ส่งออกได้ทุกเมื่อ",
-  "your_phone": "เบอร์โทรของคุณ"
+  "your_phone": "เบอร์โทรของคุณ",
+  "it_flying": "เที่ยวบิน",
+  "it_sailing": "เที่ยวเรือทั้งหมด"
  }
 }

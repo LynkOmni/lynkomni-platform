@@ -46,6 +46,17 @@ def problems(r):
                         ("sos", ("free on every plan", "the same press counts once", "still raised", "warned not to call", "the duress PIN looks the same", "no place is kept")),
                         ("hazards", ("only from official warning services", "never says a place is safe", "never shown as no danger", "A person decides"))):
         out += [f"the {part} rule says: {w}" for w in words if w not in r[part]["rule"]]
+    kinds = load(os.path.join(ROOT, "catalog", "location.v1.json"))["kinds"]
+    for k, v in r["things"]["types"].items():
+        if v["kind"] not in kinds or v["kind"] == "person" or (v["moved_m"] is None) != (v["kind"] == "animal"):
+            out.append(f"{k} is a kind of the location core, never a person, and only an animal has no spot")
+        if v["moved_m"] and not r["guard"]["moved_m_range"][0] <= v["moved_m"] <= r["guard"]["moved_m_range"][1]:
+            out.append(f"{k} starts inside the distances an owner may set")
+    for part, words in (("things", ("never a thing to protect",)), ("loans", ("before they agree", "never stolen", "never an accusation")),
+                        ("backup", ("never where",)), ("evidence", ("never sends it", "never a position of a person"))):
+        out += [f"the {part} rule says: {w}" for w in words if w not in r[part]["rule"]]
+    if r["evidence"]["give"] != ["owner"]:
+        out.append("only the owner gives an evidence pack")
     return out
 
 

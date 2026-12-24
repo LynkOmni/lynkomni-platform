@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "c584d083b085db1484eb71517391cab6d7275002f58a7c9f6f5668d7d48169ab",
+ "source_sha256": "e847ecc1ba094d6ed6b6accf1dd30e8ec466df2c916481799dec2b0824f628fb",
  "texts": {
   "mdd_away": "{n} km stąd, otwarte zlecenia: {m}",
   "mdd_board": "Tablica dyspozytora",
@@ -22,6 +22,8 @@
   "mdd_left_hours": "Nie mieści się w godzinach",
   "mdd_left_load": "Nie mieści się w ładunku",
   "mdd_left_out": "Pominięte",
+  "mdd_left_road": "Brak drogi, którą może jechać ten pojazd",
+  "mdd_left_size": "Pojazd jest za duży na to miejsce",
   "mdd_none": "Nie ma tu zleceń.",
   "mdd_offer_to": "Zaproponuj: {name}",
   "mdd_offered_wait": "Zaproponowano: {name}. Wróci samo, jeśli nikt nie odpowie.",

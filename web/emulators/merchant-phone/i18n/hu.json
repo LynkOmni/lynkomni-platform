@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "Fiók",
   "active": "Aktív",
@@ -261,6 +261,7 @@
   "it_directory": "Vevőlista",
   "it_documents": "Dokumentumok és aláírás",
   "it_drafts": "Piszkozatok",
+  "it_driving": "Járművek",
   "it_evidence_packs": "Bizonyítékcsomagok",
   "it_expenses": "Kiadások",
   "it_export": "Exportálás",
@@ -317,6 +318,7 @@
   "it_profit": "Nyereség",
   "it_profit_loss": "Eredménykimutatás",
   "it_projects": "Projektek",
+  "it_protect": "A dolgaim védelme",
   "it_protection": "Védelem",
   "it_qr": "Az üzlet QR-kódja",
   "it_queue": "Sor",
@@ -334,6 +336,7 @@
   "it_sales": "Eladások",
   "it_seats": "Helyek",
   "it_settings": "Beállítások",
+  "it_shipments": "Küldemények",
   "it_shop_page": "Az üzlet oldala",
   "it_shop_qr": "Az üzlet QR-kódja",
   "it_spend": "Kiadások",
@@ -796,6 +799,8 @@
   "write_message": "Üzenet írása",
   "wrong_code": "Hibás kód. Próbáld újra.",
   "your_data_yours": "Az adataid a tieid. Bármikor exportálhatod őket.",
-  "your_phone": "Telefonszámod"
+  "your_phone": "Telefonszámod",
+  "it_flying": "Járatok",
+  "it_sailing": "Utak"
  }
 }

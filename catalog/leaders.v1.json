@@ -1399,16 +1399,16 @@
     {
      "id": "any_tracker",
      "leader": "Connects through its own device, the vehicle maker's data or approved outside hardware; data from more than 9,000 makes and models made alike",
-     "lynkomni": "Not yet in full: driver kinds for trackers exist; any phone as the tracker, outside trackers and the maker's own data through one adapter",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Any phone is the tracker; outside trackers by open standards, trip files and the maker's own data all pass one adapter into the same positions",
+     "built": true,
+     "where": "core/tracker_in.py, ts/src/trackerin.ts and services/location.py receive_raw (tests/test_tracker_in.py, contract/vectors/trackers.v1.json); web/emulators/motion-tracker-phone; the maker's data waits for a signed partner"
     },
     {
      "id": "live_map_trips",
      "leader": "GPS tracking, trips and driver activity on one map",
-     "lynkomni": "Not yet: live map, trips, stops, idling and playback for every kind of unit",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Live places, latest trips, stops, zones and replay on one map, with gaps shown and every look written down; streets come from LynkMap",
+     "built": true,
+     "where": "web/emulators/motion-map on ts/src/location.ts (locTrips, locZoneMoves) and services/location.py"
     },
     {
      "id": "offline_first",
@@ -1427,16 +1427,16 @@
     {
      "id": "fuel_and_costs",
      "leader": "Fuel reports",
-     "lynkomni": "Not yet: fuel, tolls and costs for each unit, posted to LynkAcc once",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Fuel use between full fills, odd fills shown, every cost of a vehicle with its cost per km, and each cost to LynkAcc once for a second person",
+     "built": true,
+     "where": "ts/src/fleetlive.ts and ts/src/fleetview.ts (ts/test/fleetlive.test.ts)"
     },
     {
      "id": "safety_coaching",
      "leader": "Driver safety and AI-based video coaching",
-     "lynkomni": "Not yet: coaching scores the driver sees first, never an accusation; dashcam video joins with LynkCCTV",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Coaching the driver sees first, may explain and agrees to, never an accusation; dashcam video joins with LynkCCTV (section 9)",
+     "built": true,
+     "where": "ts/src/coachlive.ts and ts/src/coachview.ts (ts/test/coachlive.test.ts)"
     },
     {
      "id": "dashcam_video",
@@ -1448,23 +1448,23 @@
     {
      "id": "routing_restrictions",
      "leader": "Routing that avoids restrictions for the vehicle",
-     "lynkomni": "Not yet: many stops, time windows, size and weight, driver hours, tolls and zones",
+     "lynkomni": "Many stops, time windows, load, driver hours, a vehicle's height, width, length and weight at each place, and a road map's own limits and tolls through one door (ts/src/dispatchlive.ts DsRoad); still to come: LynkMap's roads joined to that door",
      "built": false,
      "build_in": "7B"
     },
     {
      "id": "ask_the_fleet",
      "leader": "A generative AI assistant answers questions about the fleet",
-     "lynkomni": "Not yet: LynkAssist answers from the fleet's own records with links, never decides about a person",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Questions typed in the person's own language, answered only from the fleet's records with how many stand behind each figure; never about a driver",
+     "built": true,
+     "where": "ts/src/fleetlive.ts and ts/src/fleetview.ts (ts/test/fleetlive.test.ts)"
     },
     {
      "id": "driving_hours",
      "leader": "Compliance reports",
-     "lynkomni": "Not yet: driving hours and rest for each country's pack, certified logbooks only through a certified partner",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Driving, breaks and rest against the organisation's own approved rule, made stricter by a country's confirmed one; never an invented legal limit",
+     "built": true,
+     "where": "ts/src/coachlive.ts and ts/src/coachview.ts (ts/test/coachlive.test.ts); a certified logbook waits for a certified partner"
     },
     {
      "id": "open_platform",
@@ -1524,9 +1524,9 @@
     {
      "id": "fleet_voyages",
      "leader": "The whole fleet's voyages in one dashboard",
-     "lynkomni": "Not yet: voyages, port calls, crew and logbook for one boat up to a shipping line",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Every voyage of every boat in one place: who is late and what to do, arrival, weather, port calls, people on board, reports afterwards, and boats added many at once; the logbook is kept on the bridge",
+     "built": true,
+     "where": "ts/src/seaairview.ts SeaView (vf_voyages) on ts/src/sealive.ts, in the browser and the Business app"
     },
     {
      "id": "passage_plan",
@@ -1559,9 +1559,9 @@
     {
      "id": "ais_network",
      "leader": "More than 13,000 AIS receivers and satellite AIS",
-     "lynkomni": "Other vessels only through a licensed AIS partner (ledger transport_data); own receivers through LynkDriver",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Ships' own radio messages from the user's receiver, their satellites and the licensed partner, in one live view that keeps nothing and never says the way is clear",
+     "built": true,
+     "where": "ts/src/seaairview.ts (vf_ships) on ts/src/broadcasts.ts and core/broadcasts.py; coverage beyond the user's own receiver waits for a signed partner"
     },
     {
      "id": "weather",
@@ -1640,9 +1640,9 @@
     {
      "id": "fleet_flights",
      "leader": "Fleet management, schedule view and unlimited flight alerts",
-     "lynkomni": "Not yet: every flight, aircraft and drone of the organisation with its alerts",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Every flight, aircraft and drone of the organisation in one place: who is late and what to do, before take-off, landings, and many added at once",
+     "built": true,
+     "where": "ts/src/seaairview.ts AirView (vf_flights) on ts/src/airlive.ts, in the browser and the Business app"
     },
     {
      "id": "overdue",
@@ -1675,23 +1675,23 @@
     {
      "id": "space_adsb",
      "leader": "Satellite ADS-B with a position every minute, on the top plan",
-     "lynkomni": "Only through a licensed data partner (ledger transport_data)",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Aircraft positions from satellites come through the licensed partner into the same live view",
+     "built": true,
+     "where": "services/movement_partners.py TransportData.around, ts/src/broadcasts.ts and ts/src/seaairview.ts (vf_planes); off until a partner is signed"
     },
     {
      "id": "datalink",
      "leader": "Datalink providers joined to the tracking",
-     "lynkomni": "Not yet: satellite trackers and own ADS-B receivers through LynkDriver and partners",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "The user's own receiver shows aircraft nearby live and tracks their own aircraft into the location core",
+     "built": true,
+     "where": "core/broadcasts.py, ts/src/broadcasts.ts and ts/src/seaairview.ts (vf_planes)"
     },
     {
      "id": "predictions",
      "leader": "Predicted arrival, taxi time and runway from years of data",
-     "lynkomni": "Not yet: an arrival time with its reasons, labelled an estimate; marked as waiting for real data",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "The arrival in its parts, to take-off, in the air and to the stand, from the pilots' confirmed logs with how many flights stand behind it; no runway is guessed; better the more flights an organisation confirms",
+     "built": true,
+     "where": "ts/src/airlive.ts predict and ts/src/seaairview.ts (vf_flights)"
     },
     {
      "id": "privacy",
@@ -1703,9 +1703,9 @@
     {
      "id": "weather_maps",
      "leader": "Premium weather and maps",
-     "lynkomni": "Not yet: through weather and chart partners, advisory only",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "The partner's forecast at both ends of a flight read against the owner's own wind, visibility and cloud limits, never called safe; charts wait for a chart partner",
+     "built": true,
+     "where": "ts/src/airlive.ts weather and ts/src/seaairview.ts (vf_flights); off until a weather partner is signed"
     },
     {
      "id": "streaming_api",
@@ -1793,9 +1793,9 @@
     {
      "id": "carrier_network",
      "leader": "A large carrier data network",
-     "lynkomni": "Not yet: carriers joined through the Partner Hub, their steps reported into LynkOmni's own code",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Carriers joined through the Partner Hub, their steps reported into LynkOmni's own code",
+     "built": true,
+     "where": "ts/src/tracewide.ts and ts/src/traceview.ts (ts/test/tracewide.test.ts); a real carrier joins once it is signed through the Partner Hub (ledger delivery_partners)"
     },
     {
      "id": "cold_goods",
@@ -1814,30 +1814,30 @@
     {
      "id": "last_mile",
      "leader": "Last-mile exceptions, insights and delivery dates before buying",
-     "lynkomni": "Not yet: time windows, reschedule, proof of delivery and the buyer's hand-over code",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Time windows, reschedule, proof of delivery and the buyer's hand-over code",
+     "built": true,
+     "where": "ts/src/tracewide.ts and ts/src/traceview.ts (ts/test/tracewide.test.ts)"
     },
     {
      "id": "shared_dashboards",
      "leader": "Outside people invited to dashboards and alerts",
-     "lynkomni": "Not yet: one shipment or lane shared for a set time",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "One shipment or lane shared for a set time",
+     "built": true,
+     "where": "ts/src/tracewide.ts and ts/src/traceview.ts (ts/test/tracewide.test.ts)"
     },
     {
      "id": "data_agents",
      "leader": "AI agents that find missing data and correct shipment numbers",
-     "lynkomni": "Not yet: LynkAssist drafts the correction and a person confirms",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Missing scans, silent trips and wrong numbers are found and drafted; a person confirms",
+     "built": true,
+     "where": "ts/src/tracewide.ts and ts/src/traceview.ts (ts/test/tracewide.test.ts)"
     },
     {
      "id": "carrier_rating",
      "leader": "Rating, tendering and booking of carriers",
-     "lynkomni": "Not yet: carrier comparison on real results and prices, then a booking a person confirms",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Carrier comparison on real results and prices, then a booking a person confirms",
+     "built": true,
+     "where": "ts/src/tracewide.ts and ts/src/traceview.ts (ts/test/tracewide.test.ts)"
     },
     {
      "id": "yard",
@@ -1910,9 +1910,9 @@
     {
      "id": "hidden_backup",
      "leader": "Battery-powered hidden units",
-     "lynkomni": "Not yet: a second hidden tracker beside the first, with its battery watched",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "A second hidden tracker beside the first, with its battery watched",
+     "built": true,
+     "where": "ts/src/guardcare.ts and ts/src/guardview.ts (ts/test/guardcare.test.ts)"
     },
     {
      "id": "jamming",
@@ -1932,15 +1932,15 @@
      "id": "police_partnership",
      "leader": "A formal agreement with every UK police force and trained agents",
      "lynkomni": "An evidence pack the owner sends; agreements only through signed recovery and monitoring partners (ledger monitoring)",
-     "built": false,
-     "build_in": "7B"
+     "built": true,
+     "where": "ts/src/guardcare.ts evidence and ts/src/guardview.ts; the agreements themselves wait for a signed recovery or monitoring partner (ledger monitoring)"
     },
     {
      "id": "certification",
      "leader": "Insurer-approved product classes",
      "lynkomni": "Certified trackers come from their makers through LynkDriver; an insurer pack from the record",
-     "built": false,
-     "build_in": "7B"
+     "built": true,
+     "where": "ts/src/guardcare.ts evidence and ts/src/guardview.ts; the certificate itself comes with the maker's tracker"
     },
     {
      "id": "safe_stop",
@@ -1952,23 +1952,23 @@
     {
      "id": "rentals_keys",
      "leader": "Dealer and fleet products",
-     "lynkomni": "Not yet: rentals, driver sharing, curfews and driver identity",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Rentals, driver sharing, curfews and driver identity: the driver sees the trackers and limits first and agrees",
+     "built": true,
+     "where": "ts/src/guardcare.ts and ts/src/guardview.ts (ts/test/guardcare.test.ts): one named adult driver who agrees first, hours, area and speed limits"
     },
     {
      "id": "health",
      "leader": "Vehicle health and service reminders",
-     "lynkomni": "Through LynkMotion on the same core, never entered twice",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "A vehicle's service and unsafe faults come from LynkMotion on the same core, read by name and never entered twice; an unsafe vehicle is not lent",
+     "built": true,
+     "where": "ts/src/guardcare.ts healthOf and ts/src/guardview.ts, joined in ts/src/officeview.ts"
     },
     {
      "id": "anything_owned",
      "leader": "Cars, motorcycles, leisure vehicles, vans and farm machines",
-     "lynkomni": "Not yet: also tools, containers, cargo, boats and animals",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Vehicles, tools, containers, cargo, boats, farm machines, and animals that share an area and are told on when one leaves it",
+     "built": true,
+     "where": "ts/src/guardcare.ts protectThing and ts/src/guardview.ts (ts/test/guardcare.test.ts, ts/test/officeview.test.ts)"
     }
    ],
    "tasks_target": 20,

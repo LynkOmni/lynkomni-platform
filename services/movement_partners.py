@@ -26,16 +26,31 @@ class VehicleDataProvider:
     def unlink(self, link_id):
         raise NotImplementedError
 
+    def readings(self, link_id):
+        """The vehicle's own positions as the maker's JSON, and how its fields are named (core/tracker_in.py source "fields")."""
+        raise NotImplementedError
+
 
 class SandboxVehicleData(VehicleDataProvider):
     """SANDBOX: no carmaker is connected yet; a link is refused without consent and answered "sandbox" otherwise."""
+    def __init__(self):
+        self.links = set()
+
     def link(self, vehicle_ref, owner_consent_id):
         if not owner_consent_id:
             return {"ok": False, "reason": "consent_missing"}
+        self.links.add(f"sandbox-{vehicle_ref}")
         return {"ok": True, "link_id": f"sandbox-{vehicle_ref}", "status": "sandbox"}
 
     def unlink(self, link_id):
+        self.links.discard(link_id)
         return {"ok": True, "link_id": link_id, "status": "sandbox"}
+
+    def readings(self, link_id):
+        if link_id not in self.links:
+            raise PermissionError("the owner's link has ended")
+        return ('[{"at":"2026-12-24T08:15:30Z","pos":{"lat":-1.944,"lon":30.0619},"kmh":42.5,"ignition":true}]',
+                {"names": {"lat": "pos.lat", "lon": "pos.lon", "t": "at", "speed": "kmh", "engine_on": "ignition"}, "speed": "kmh", "time": "iso"})
 
 
 class MonitoringCentre:
@@ -57,6 +72,11 @@ class TransportData:
     def leg_status(self, mode, carrier_ref):
         raise NotImplementedError
 
+    def around(self, kind, south, west, north, east):
+        """What ships ("vessel") or aircraft ("aircraft") broadcast about themselves inside a box, satellites included, as
+        (source, text) for core/broadcasts.py. It is shown live and never kept."""
+        raise NotImplementedError
+
 
 class SandboxTransportData(TransportData):
     """SANDBOX: a fixed, clearly labelled sample status for road, rail, sea or air."""
@@ -66,6 +86,14 @@ class SandboxTransportData(TransportData):
         if mode not in self.MODES:
             raise ValueError(f"unknown mode {mode}")
         return {"mode": mode, "carrier_ref": carrier_ref, "step": "on_the_way", "status": "sandbox"}
+
+    def around(self, kind, south, west, north, east):
+        if kind not in ("vessel", "aircraft") or not all(isinstance(x, int) for x in (south, west, north, east)) or south >= north or west >= east:
+            raise ValueError("a kind and a box in whole micro-degrees")
+        lat, lon = (south + north) // 2, (west + east) // 2
+        if kind == "aircraft":
+            return "aircraft_json", '{"aircraft":[{"hex":"000001","flight":"SAMPLE","alt_baro":10000,"gs":250,"track":90,"lat":%d.%06d,"lon":%d.%06d}]}' % (*divmod(abs(lat), 10**6), *divmod(abs(lon), 10**6)) if lat >= 0 and lon >= 0 else '{"aircraft":[]}'
+        return "ais", "!AIVDM,1,1,,B,177KQJ5000G?tO`K>RA1wUbN0TKH,0*5C"
 
 
 class SatelliteMessaging:

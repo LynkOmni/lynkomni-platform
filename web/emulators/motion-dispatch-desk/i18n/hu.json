@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "c584d083b085db1484eb71517391cab6d7275002f58a7c9f6f5668d7d48169ab",
+ "source_sha256": "e847ecc1ba094d6ed6b6accf1dd30e8ec466df2c916481799dec2b0824f628fb",
  "texts": {
   "mdd_away": "{n} km-re, nyitott munkák: {m}",
   "mdd_board": "Diszpécsertábla",
@@ -22,6 +22,8 @@
   "mdd_left_hours": "Nem fér bele az órákba",
   "mdd_left_load": "Nem fér bele a rakományba",
   "mdd_left_out": "Kimaradtak",
+  "mdd_left_road": "Nincs út, amelyet ez a jármű használhat",
+  "mdd_left_size": "A jármű túl nagy ehhez a helyhez",
   "mdd_none": "Itt nincs munka.",
   "mdd_offer_to": "Felajánlás neki: {name}",
   "mdd_offered_wait": "Felajánlva neki: {name}. Magától visszakerül, ha senki sem válaszol.",

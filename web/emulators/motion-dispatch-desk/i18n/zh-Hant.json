@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "c584d083b085db1484eb71517391cab6d7275002f58a7c9f6f5668d7d48169ab",
+ "source_sha256": "e847ecc1ba094d6ed6b6accf1dd30e8ec466df2c916481799dec2b0824f628fb",
  "texts": {
   "mdd_away": "相距 {n} 公里，未完成任務：{m}",
   "mdd_board": "調度看板",
@@ -22,6 +22,8 @@
   "mdd_left_hours": "超出工時",
   "mdd_left_load": "超出載量",
   "mdd_left_out": "未排入",
+  "mdd_left_road": "沒有這輛車可以走的道路",
+  "mdd_left_size": "車輛太大,進不了這個地點",
   "mdd_none": "這裡沒有任務。",
   "mdd_offer_to": "派給{name}",
   "mdd_offered_wait": "已派給{name}。如果無人回應，它會自動退回。",

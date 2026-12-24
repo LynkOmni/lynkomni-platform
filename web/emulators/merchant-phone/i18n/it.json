@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "Account",
   "active": "Attivo",
@@ -261,6 +261,7 @@
   "it_directory": "Elenco clienti",
   "it_documents": "Documenti e firma",
   "it_drafts": "Bozze",
+  "it_driving": "Veicoli",
   "it_evidence_packs": "Pacchetti di prove",
   "it_expenses": "Spese",
   "it_export": "Esporta",
@@ -317,6 +318,7 @@
   "it_profit": "Utile",
   "it_profit_loss": "Conto economico",
   "it_projects": "Progetti",
+  "it_protect": "Proteggi i miei beni",
   "it_protection": "Protezione",
   "it_qr": "QR del negozio",
   "it_queue": "Coda",
@@ -334,6 +336,7 @@
   "it_sales": "Vendite",
   "it_seats": "Postazioni",
   "it_settings": "Impostazioni",
+  "it_shipments": "Spedizioni",
   "it_shop_page": "Pagina del negozio",
   "it_shop_qr": "QR del negozio",
   "it_spend": "Spesa",
@@ -796,6 +799,8 @@
   "write_message": "Scrivi un messaggio",
   "wrong_code": "Codice errato. Riprova.",
   "your_data_yours": "I tuoi dati sono tuoi. Esportali quando vuoi.",
-  "your_phone": "Il tuo numero di telefono"
+  "your_phone": "Il tuo numero di telefono",
+  "it_flying": "Voli",
+  "it_sailing": "Viaggi"
  }
 }

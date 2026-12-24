@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "Konto",
   "active": "Aktiv",
@@ -261,6 +261,7 @@
   "it_directory": "Kundeliste",
   "it_documents": "Dokumenter og signering",
   "it_drafts": "Utkast",
+  "it_driving": "Kjøretøy",
   "it_evidence_packs": "Bevispakker",
   "it_expenses": "Utgifter",
   "it_export": "Eksportere",
@@ -317,6 +318,7 @@
   "it_profit": "Fortjeneste",
   "it_profit_loss": "Resultatregnskap",
   "it_projects": "Prosjekter",
+  "it_protect": "Beskytt tingene mine",
   "it_protection": "Beskyttelse",
   "it_qr": "Butikkens QR-kode",
   "it_queue": "Kø",
@@ -334,6 +336,7 @@
   "it_sales": "Salg",
   "it_seats": "Plasser",
   "it_settings": "Innstillinger",
+  "it_shipments": "Forsendelser",
   "it_shop_page": "Butikkside",
   "it_shop_qr": "Butikkens QR-kode",
   "it_spend": "Utgifter",
@@ -796,6 +799,8 @@
   "write_message": "Skriv en melding",
   "wrong_code": "Feil kode. Prøv igjen.",
   "your_data_yours": "Dataene dine er dine. Eksporter dem når som helst.",
-  "your_phone": "Telefonnummeret ditt"
+  "your_phone": "Telefonnummeret ditt",
+  "it_flying": "Flyginger",
+  "it_sailing": "Turer"
  }
 }

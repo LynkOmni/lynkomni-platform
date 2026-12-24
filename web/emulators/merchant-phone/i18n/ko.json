@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "계정",
   "active": "활성",
@@ -261,6 +261,7 @@
   "it_directory": "고객 목록",
   "it_documents": "문서 및 서명",
   "it_drafts": "초안",
+  "it_driving": "차량",
   "it_evidence_packs": "증빙 묶음",
   "it_expenses": "지출",
   "it_export": "내보내기",
@@ -317,6 +318,7 @@
   "it_profit": "이익",
   "it_profit_loss": "손익",
   "it_projects": "프로젝트",
+  "it_protect": "내 물건 보호하기",
   "it_protection": "보호",
   "it_qr": "가게 QR",
   "it_queue": "대기열",
@@ -334,6 +336,7 @@
   "it_sales": "매출",
   "it_seats": "좌석",
   "it_settings": "설정",
+  "it_shipments": "배송 목록",
   "it_shop_page": "가게 페이지",
   "it_shop_qr": "가게 QR",
   "it_spend": "지출",
@@ -796,6 +799,8 @@
   "write_message": "메시지 쓰기",
   "wrong_code": "코드가 틀렸습니다. 다시 시도하세요.",
   "your_data_yours": "데이터는 사용자의 것입니다. 언제든 내보낼 수 있습니다.",
-  "your_phone": "전화번호"
+  "your_phone": "전화번호",
+  "it_flying": "비행 목록",
+  "it_sailing": "항해 목록"
  }
 }
