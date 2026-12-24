@@ -11,7 +11,7 @@ import { DeviceMode, deviceChoiceHtml } from "../../../ts/src/devicemode.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { brandMark } from "../../../ts/src/brand.js";
-import { watchNames } from "../../../ts/src/names.js";
+import { nameById, plainOf, watchNames } from "../../../ts/src/names.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { ideasService } from "../../../ts/src/ideasview.js";
@@ -19,9 +19,13 @@ import { LiveIdeas } from "../../../ts/src/ideaslive.js";
 import type { IdKind, IdStatus } from "../../../ts/src/ideaslive.js";
 import { ccDeskAct, ccDeskHtml, ccDeskInput, ccLoad, ccMayWeek, newCcView } from "../../../ts/src/ideasdesk.js";
 import type { CcLook } from "../../../ts/src/ideasdesk.js";
+import { cpAct, cpBarHtml, cpFindsHtml, cpHealthHtml, cpNamesHtml, cpParts } from "../../../ts/src/controlview.js";
+import type { CpData, CpLook } from "../../../ts/src/controlview.js";
+import { cwTotals } from "../../../ts/src/controlwatch.js";
+import type { CwPart, CwRow } from "../../../ts/src/controlwatch.js";
 
 declare const DATA: Build;
-const STAGES = ["signed_in", "lock_screen", "duress", "ideas_to_check", "idea_open", "idea_done", "ratings", "rating_drop", "many_reports", "week", "nothing_yet"] as const;
+const STAGES = ["signed_in", "lock_screen", "duress", "ideas_to_check", "idea_open", "idea_done", "ratings", "rating_drop", "many_reports", "week", "nothing_yet", "names", "searches", "all_is_fine", "something_fell"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage } = { online: true, fail: false, type: "shop", tier: "max", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "ideas_to_check" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -35,15 +39,28 @@ const WAIT = new PageWait();
 const STAFF = new StaffLock([
   { person: "noor", name: "Noor", role: "feedback_lead", pin: "2468", duress: "1590" },
   { person: "ben", name: "Ben", role: "feedback_staff", pin: "1357" },
+  { person: "ola", name: "Ola", role: "owner", pin: "8024" },
 ]);
 const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "control-center", online: () => S.online, redraw: () => draw(), emit: (type, payload, origin) => { LOG.emit(type, payload, origin); }, onLock: () => TRAIL?.clear("staff_lock") });
 const DM = new DeviceMode(DEVICES, "computer", "non_touch");
 const NOW = Math.floor(Date.now() / 3_600_000) * 3_600_000, HOUR = 3_600_000, DAYMS = 24 * HOUR;
-const team = (): LiveIdeas => { const L = new LiveIdeas(); L.staff.set("noor", "feedback_lead"); L.staff.set("ben", "feedback_staff"); return L; };
+const team = (): LiveIdeas => { const L = new LiveIdeas(); L.staff.set("noor", "feedback_lead"); L.staff.set("ben", "feedback_staff"); L.staff.set("ola", "owner"); return L; };
 let D = team();
 /** What the duress PIN opens: a quiet desk with nothing in it, while the alert leaves silently. */
 const QUIET = team();
 const V = newCcView("noor");
+/** Which part of the Control Center is open, and its totals (samples; services/name_asks.py, services/menu_finds.py and services/control.py in real use). */
+let PART: CwPart = "feedback", DATA2: CpData = { names: [], finds: [], rows: [], min: 5 };
+const role = (): string => GATE.me()?.role ?? "";
+const plook = (): CpLook => ({ t, esc, lang: C.locale(), name: (id) => nameById(id) ?? id, plain: (id) => plainOf(nameById(id) ?? id, t), language: (code) => { try { return new Intl.DisplayNames([S.lang], { type: "language" }).of(code) ?? code; } catch { return code; } } });
+function totals(k: Stage): CpData {
+  const day = (ago: number): string => new Date(NOW - ago * DAYMS).toISOString().slice(0, 10), since = day(30);
+  const rate = (kind: "delivery" | "email" | "partner", id: string, good: number, all: number, g: number, a: number): CwRow => ({ kind, id, now: { good, all }, before: { good: g, all: a } }), fell = k === "something_fell";
+  return { min: 5, names: cwTotals({ [day(40)]: { flow: 90 }, [day(12)]: { stat: 21, mesh: 9, crm: 3 }, [day(2)]: { stat: 13, mesh: 8, proof: 6, crm: 1 } }, since, 5),
+    finds: cwTotals({ [day(9)]: { "en\tpayroll": 14, "sw\tmshahara": 6, "fr\tfiche de paie": 4 }, [day(1)]: { "en\tpayroll": 5, "sw\tmshahara": 5, "fr\tfiche de paie": 3, "en\tbarcode": 2 } }, since, 5),
+    rows: [{ kind: "revenue", id: "all", now: { cents: fell ? 1_310_000 : 1_890_000, businesses: 240 }, before: { cents: 1_820_000, businesses: 236 } }, rate("delivery", "all", 1_962, 1_980, 1_890, 1_905), rate("email", "all", fell ? 4_610 : 5_020, 5_060, 4_900, 4_940),
+      rate("partner", t("cp_x_partner", { n: 1 }), 968, 1_000, 971, 1_000), rate("partner", t("cp_x_partner", { n: 2 }), 11, 12, 0, 0)] };
+}
 /** The average of solved support cases (ts/src/supportauto.ts ratings(); a sample here). */
 let CASES: { n: number; average100: number } | null = null;
 const look = (): CcLook => ({ t, esc, lang: C.locale(), service: (id) => ideasService(id).name, title: (i) => i.title,
@@ -52,7 +69,7 @@ const look = (): CcLook => ({ t, esc, lang: C.locale(), service: (id) => ideasSe
 
 /** Sample ideas and ratings up to a stage, made by the engine's own steps. */
 function stage(k: Stage): void {
-  S.stage = k; D = team(); Object.assign(V, newCcView(V.me)); CASES = null; if (k === "nothing_yet") return;
+  S.stage = k; D = team(); Object.assign(V, newCcView(V.me)); CASES = null; DATA2 = totals(k); PART = k === "names" ? "names" : k === "searches" ? "finds" : k === "all_is_fine" || k === "something_fell" ? "health" : "feedback"; if (k === "nothing_yet") { DATA2 = { names: [], finds: [], rows: [], min: 5 }; return; }
   CASES = { n: 38, average100: 442 };
   const idea = (key: string, service: string, kind: IdKind, country: string, daysAgo: number, votes: number, path: IdStatus[] = [], check = false): string => {
     const at = NOW - daysAgo * DAYMS, r = D.suggest(`p-${key}`, { kind, service, title: t(key), text: "", lang: S.lang, country, public: true }, at), id = r.ok && "id" in r.value ? r.value.id : "";
@@ -78,6 +95,7 @@ function signedIn(): void { const p = GATE.me()?.person ?? "noor"; if (p !== V.m
 
 function act(a: string): void {
   if (GATE.act(a)) return;
+  const p = cpAct(role(), a); if (p) { PART = p; V.msg = null; draw(); return; }
   const n = D.events.length;
   if (!ccDeskAct(D, V, t, S.online, NOW, a)) return;
   for (const e of D.events.slice(n)) LOG.emit(e.type, { idea: e.ref, ...(e.to ? { to: e.to } : {}) }, "server");
@@ -88,7 +106,8 @@ function screen(): string {
   if (!GATE.open) return `${head}<main class="hub-main">${GATE.view("dk-gate dk-scroll")}</main>`;
   const wrap = (body: string): string => `${head}<main class="hub-main" id="main" tabindex="-1">${GATE.whoRow()}<div data-wait-area data-shape="list" class="cc-desk">${body}</div></main>`;
   if (GATE.limited) return wrap(ccDeskHtml(QUIET, look(), newCcView("ben"), NOW, null));
-  signedIn(); return wrap(ccDeskHtml(D, look(), V, NOW, CASES));
+  signedIn(); if (!cpParts(role()).includes(PART)) PART = "feedback";
+  const L = plook(); return wrap(`${cpBarHtml(L, role(), PART)}${PART === "names" ? cpNamesHtml(L, DATA2) : PART === "finds" ? cpFindsHtml(L, DATA2) : PART === "health" ? cpHealthHtml(L, DATA2) : ccDeskHtml(D, look(), V, NOW, CASES)}`);
 }
 function draw(): void {
   const el = $("#screen"); DM.apply(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
@@ -104,21 +123,24 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   stateButtons($("#stateButtons"), STAGES, (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); GATE.open = false; draw(); return; }
+    // how things stand is the owner's own part: the lock asks for Ola's PIN there, and for Noor's again after it
+    const mine = (x: string): boolean => x === "all_is_fine" || x === "something_fell", swap = mine(k) ? GATE.me()?.person !== "ola" : mine(S.stage) && k !== "signed_in"; if (swap) GATE.lockNow();
     if (k !== "signed_in") stage(k as Stage);
+    if (swap) { GATE.open = false; GATE.who = mine(k) ? "ola" : "noor"; }
     GATE.goAfterPin(() => draw()); draw();                                            // the PIN is never skipped
   });
 }
 /** Back and Forward (NAVIGATION UPDATE 102): the open page or idea is a step of the one address. A staff Lock clears the trail. */
 const place = (): string => "/control-center";
-type Place = { tab: typeof V.tab; open: string };
+type Place = { part: CwPart; tab: typeof V.tab; open: string };
 let TRAIL: ScreenTrail<Place> | null = null;
 let BAR: (() => void) | null = null;
 const navButtons = (): string => `<span class="navbtns">${(["back", "forward", "reload"] as const).map((w) => `<button type="button" class="navb${w === "forward" ? " fwd" : ""}" id="${w === "back" ? "hBack" : w === "forward" ? "hFwd" : "hReload"}" data-hist="${w}" aria-label="${esc(t(`key_${w}`))}" title="${esc(t(`key_${w}`))}"${w === "back" && !TRAIL?.canBack() ? " disabled" : w === "forward" && !TRAIL?.canForward() ? " disabled" : ""}>${icon(w === "reload" ? "ui-sync" : "ui-arrow-left")}</button>`).join("")}</span>`;
 function startTrail(): void {
   TRAIL = new ScreenTrail<Place>(HISTORY_RULES, {
-    address: () => (GATE.open && !GATE.limited ? `${place()}?step=${V.tab === "ideas" ? V.open || "ideas" : V.tab}` : ""),
-    snapshot: () => ({ tab: V.tab, open: V.open }),
-    restore: (c) => { V.open = c.open; V.tab = c.tab; V.msg = null; ccLoad(D, V, NOW); draw(); },
+    address: () => (GATE.open && !GATE.limited ? `${place()}?step=${PART !== "feedback" ? PART : V.tab === "ideas" ? V.open || "ideas" : V.tab}` : ""),
+    snapshot: () => ({ part: PART, tab: V.tab, open: V.open }),
+    restore: (c) => { V.open = c.open; V.tab = c.tab; PART = c.part; V.msg = null; ccLoad(D, V, NOW); draw(); },
     view: () => ({ scroll: document.querySelector<HTMLElement>("#screen .hub-main")?.scrollTop ?? 0 }),
   }, { device: "computer", keys: true, guard: new LeaveGuard(HISTORY_RULES, () => document.getElementById("screen"), (k) => t(k)) });
   BAR = wireBrowserBar(document, { back: () => TRAIL?.back(), forward: () => TRAIL?.forward(), reload: () => draw(), canBack: () => TRAIL?.canBack() ?? false, canForward: () => TRAIL?.canForward() ?? false });

@@ -2,19 +2,20 @@
 Management view, not statutory accounts: reconcile monthly to bank and provider statements."""
 import datetime as dt
 from core.locale import FMT, local_dt
+from core import control_watch
 
 COMPANY = "_company"
-ROLE_VIEWS = {"founder": {"revenue", "profit", "acquisition", "reliability", "volume", "alerts"},
+ROLE_VIEWS = {"founder": {"revenue", "profit", "acquisition", "reliability", "volume", "alerts", "health"},
               "finance": {"revenue", "profit", "volume"},
               "country_lead": {"revenue", "profit", "acquisition"},   # role string "country_lead:RW"
               "support": {"reliability"}}
 
 # LynkOmni's own company reports are added up in US dollars; an amount with no known rate is kept apart in its own currency.
-REPORT_CURRENCY = "USD"
+REPORT_CURRENCY = control_watch.RULES["report_currency"]
 
 class ControlCenter:
     MIN_GROUP = 3  # smaller country groups are hidden to protect merchant privacy
-    def __init__(s, c): s.c = c
+    def __init__(s, c): s.c, s.watching = c, control_watch.Watch()
     def record_revenue(s, merchant, stream, amount_minor, currency, country_code, ts=None):
         s.c.store.append(COMPANY, "server", "revenue.earned", {"merchant": merchant, "stream": stream, "amount_minor": amount_minor,
                          "currency": currency, "country": country_code, "usd_minor": s.c.fx.try_convert(amount_minor, currency, REPORT_CURRENCY)}, ts=ts)
@@ -88,6 +89,35 @@ class ControlCenter:
             if p and p[-1]["profit_usd_minor"] < 0:
                 out.append({"alert": "negative_margin", "country": c, "period": p[-1]["period"]})
         return out
+    def health(s, now):
+        """This week against the week before, as totals only: income, orders delivered, emails that went out and each partner's answers.
+        An income with no known rate is left out, never guessed."""
+        end, week = dt.datetime.strptime(now, FMT), dt.timedelta(days=control_watch.W["days"])
+        def split(events):
+            """(this week's, the week before's); each week runs up to its end and leaves its first moment to the week before."""
+            at = [(dt.datetime.strptime(e["ts"], FMT), e) for e in events]
+            return [e for t, e in at if end - week < t <= end], [e for t, e in at if end - 2 * week < t <= end - week]
+        def money(es): return {"cents": sum(e["payload"]["usd_minor"] or 0 for e in es), "businesses": len({e["payload"]["merchant"] for e in es})}
+        def rate(es, good): return {"good": sum(1 for e in es if good(e)), "all": len(es)}
+        def row(kind, id_, events, f):
+            a, b = split(events)
+            return {"kind": kind, "id": id_, "now": f(a), "before": f(b)}
+        rows = [row("revenue", "all", s.c.store.of(COMPANY, "revenue.earned"), money)]
+        orders = [e for e in s.c.store.all_of("service.fulfilled", "service.refund_due") if e["type"] == "service.fulfilled" or e["payload"]["reason"] != "cancelled"]
+        rows.append(row("delivery", "all", orders, lambda es: rate(es, lambda e: e["type"] == "service.fulfilled")))
+        mail = [e for e in s.c.store.all_of("notification.state") if e["payload"]["channel"] == "email" and e["payload"]["state"] in ("sent", "failed")]
+        rows.append(row("email", "all", mail, lambda es: rate(es, lambda e: e["payload"]["state"] == "sent")))
+        tries = s.c.store.all_of("payment.attempt")
+        for name in sorted({e["payload"]["provider"] for e in tries}):
+            rows.append(row("partner", name, [e for e in tries if e["payload"]["provider"] == name], lambda es: rate(es, lambda e: e["payload"]["ok"])))
+        return rows
+    def watch(s, now):
+        """Automation control-center-alerts, hourly: a fall is told once, and once more when it is over. It only tells."""
+        r = s.watching.look(s.health(now))
+        for what, xs in r.items():
+            for x in xs:
+                s.c.store.append(COMPANY, "server", "control.alert", {"what": what, "kind": x["kind"], "id": x["id"], "now": x["now"], "before": x["before"]}, ts=now)
+        return r
     def view(s, role, name, now=None, **kw):
         """Role-checked, audit-logged entry point. country_lead is limited to its own country."""
         base, _, scope = role.partition(":")
@@ -100,4 +130,5 @@ class ControlCenter:
         if name == "acquisition": return {"funnel": s.funnel(now), "cac": s.cac()}
         if name == "reliability": return s.reliability()
         if name == "volume": return s.volume_vs_revenue()
+        if name == "health": return [control_watch.judge(r) for r in s.health(now)]
         return s.alerts()

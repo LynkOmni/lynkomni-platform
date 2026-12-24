@@ -1,0 +1,740 @@
+{
+ "runs": [
+  [
+   {
+    "rows": [
+     {
+      "kind": "revenue",
+      "id": "all",
+      "now": {
+       "cents": 100000,
+       "businesses": 9
+      },
+      "before": {
+       "cents": 100000,
+       "businesses": 9
+      }
+     }
+    ],
+    "judged": [
+     {
+      "kind": "revenue",
+      "id": "all",
+      "state": "fine",
+      "now": 100000,
+      "before": 100000,
+      "drop": 0
+     }
+    ],
+    "told": [],
+    "over": [],
+    "open": []
+   },
+   {
+    "rows": [
+     {
+      "kind": "revenue",
+      "id": "all",
+      "now": {
+       "cents": 80001,
+       "businesses": 9
+      },
+      "before": {
+       "cents": 100000,
+       "businesses": 9
+      }
+     }
+    ],
+    "judged": [
+     {
+      "kind": "revenue",
+      "id": "all",
+      "state": "fine",
+      "now": 80001,
+      "before": 100000,
+      "drop": 1999
+     }
+    ],
+    "told": [],
+    "over": [],
+    "open": []
+   },
+   {
+    "rows": [
+     {
+      "kind": "revenue",
+      "id": "all",
+      "now": {
+       "cents": 80000,
+       "businesses": 9
+      },
+      "before": {
+       "cents": 100000,
+       "businesses": 9
+      }
+     }
+    ],
+    "judged": [
+     {
+      "kind": "revenue",
+      "id": "all",
+      "state": "look",
+      "now": 80000,
+      "before": 100000,
+      "drop": 2000
+     }
+    ],
+    "told": [
+     {
+      "kind": "revenue",
+      "id": "all",
+      "state": "look",
+      "now": 80000,
+      "before": 100000,
+      "drop": 2000
+     }
+    ],
+    "over": [],
+    "open": [
+     "revenue:all"
+    ]
+   },
+   {
+    "rows": [
+     {
+      "kind": "revenue",
+      "id": "all",
+      "now": {
+       "cents": 70000,
+       "businesses": 9
+      },
+      "before": {
+       "cents": 100000,
+       "businesses": 9
+      }
+     }
+    ],
+    "judged": [
+     {
+      "kind": "revenue",
+      "id": "all",
+      "state": "look",
+      "now": 70000,
+      "before": 100000,
+      "drop": 3000
+     }
+    ],
+    "told": [],
+    "over": [],
+    "open": [
+     "revenue:all"
+    ]
+   },
+   {
+    "rows": [
+     {
+      "kind": "revenue",
+      "id": "all",
+      "now": {
+       "cents": 120000,
+       "businesses": 9
+      },
+      "before": {
+       "cents": 100000,
+       "businesses": 9
+      }
+     }
+    ],
+    "judged": [
+     {
+      "kind": "revenue",
+      "id": "all",
+      "state": "fine",
+      "now": 120000,
+      "before": 100000,
+      "drop": 0
+     }
+    ],
+    "told": [],
+    "over": [
+     {
+      "kind": "revenue",
+      "id": "all",
+      "state": "fine",
+      "now": 120000,
+      "before": 100000,
+      "drop": 0
+     }
+    ],
+    "open": []
+   },
+   {
+    "rows": [
+     {
+      "kind": "revenue",
+      "id": "all",
+      "now": {
+       "cents": 10,
+       "businesses": 2
+      },
+      "before": {
+       "cents": 100000,
+       "businesses": 9
+      }
+     }
+    ],
+    "judged": [
+     {
+      "kind": "revenue",
+      "id": "all",
+      "state": "few",
+      "now": null,
+      "before": null,
+      "drop": 0
+     }
+    ],
+    "told": [],
+    "over": [],
+    "open": []
+   },
+   {
+    "rows": [
+     {
+      "kind": "revenue",
+      "id": "all",
+      "now": {
+       "cents": 0,
+       "businesses": 9
+      },
+      "before": {
+       "cents": 0,
+       "businesses": 9
+      }
+     }
+    ],
+    "judged": [
+     {
+      "kind": "revenue",
+      "id": "all",
+      "state": "few",
+      "now": null,
+      "before": null,
+      "drop": 0
+     }
+    ],
+    "told": [],
+    "over": [],
+    "open": []
+   },
+   {
+    "rows": [
+     {
+      "kind": "revenue",
+      "id": "all",
+      "now": {
+       "cents": 0,
+       "businesses": 4
+      },
+      "before": {
+       "cents": 50000,
+       "businesses": 5
+      }
+     }
+    ],
+    "judged": [
+     {
+      "kind": "revenue",
+      "id": "all",
+      "state": "look",
+      "now": 0,
+      "before": 50000,
+      "drop": 10000
+     }
+    ],
+    "told": [
+     {
+      "kind": "revenue",
+      "id": "all",
+      "state": "look",
+      "now": 0,
+      "before": 50000,
+      "drop": 10000
+     }
+    ],
+    "over": [],
+    "open": [
+     "revenue:all"
+    ]
+   }
+  ],
+  [
+   {
+    "rows": [
+     {
+      "kind": "email",
+      "id": "all",
+      "now": {
+       "good": 990,
+       "all": 1000
+      },
+      "before": {
+       "good": 990,
+       "all": 1000
+      }
+     },
+     {
+      "kind": "delivery",
+      "id": "all",
+      "now": {
+       "good": 95,
+       "all": 100
+      },
+      "before": {
+       "good": 96,
+       "all": 100
+      }
+     }
+    ],
+    "judged": [
+     {
+      "kind": "email",
+      "id": "all",
+      "state": "fine",
+      "now": 9900,
+      "before": 9900,
+      "drop": 0
+     },
+     {
+      "kind": "delivery",
+      "id": "all",
+      "state": "fine",
+      "now": 9500,
+      "before": 9600,
+      "drop": 100
+     }
+    ],
+    "told": [],
+    "over": [],
+    "open": []
+   },
+   {
+    "rows": [
+     {
+      "kind": "email",
+      "id": "all",
+      "now": {
+       "good": 949,
+       "all": 1000
+      },
+      "before": {
+       "good": 990,
+       "all": 1000
+      }
+     },
+     {
+      "kind": "delivery",
+      "id": "all",
+      "now": {
+       "good": 49,
+       "all": 49
+      },
+      "before": {
+       "good": 96,
+       "all": 100
+      }
+     }
+    ],
+    "judged": [
+     {
+      "kind": "email",
+      "id": "all",
+      "state": "look",
+      "now": 9490,
+      "before": 9900,
+      "drop": 410
+     },
+     {
+      "kind": "delivery",
+      "id": "all",
+      "state": "few",
+      "now": null,
+      "before": null,
+      "drop": 0
+     }
+    ],
+    "told": [
+     {
+      "kind": "email",
+      "id": "all",
+      "state": "look",
+      "now": 9490,
+      "before": 9900,
+      "drop": 410
+     }
+    ],
+    "over": [],
+    "open": [
+     "email:all"
+    ]
+   },
+   {
+    "rows": [
+     {
+      "kind": "email",
+      "id": "all",
+      "now": {
+       "good": 960,
+       "all": 1000
+      },
+      "before": {
+       "good": 990,
+       "all": 1000
+      }
+     }
+    ],
+    "judged": [
+     {
+      "kind": "email",
+      "id": "all",
+      "state": "look",
+      "now": 9600,
+      "before": 9900,
+      "drop": 300
+     }
+    ],
+    "told": [],
+    "over": [],
+    "open": [
+     "email:all"
+    ]
+   },
+   {
+    "rows": [
+     {
+      "kind": "email",
+      "id": "all",
+      "now": {
+       "good": 961,
+       "all": 1000
+      },
+      "before": {
+       "good": 990,
+       "all": 1000
+      }
+     }
+    ],
+    "judged": [
+     {
+      "kind": "email",
+      "id": "all",
+      "state": "fine",
+      "now": 9610,
+      "before": 9900,
+      "drop": 290
+     }
+    ],
+    "told": [],
+    "over": [
+     {
+      "kind": "email",
+      "id": "all",
+      "state": "fine",
+      "now": 9610,
+      "before": 9900,
+      "drop": 290
+     }
+    ],
+    "open": []
+   },
+   {
+    "rows": [
+     {
+      "kind": "email",
+      "id": "all",
+      "now": {
+       "good": 0,
+       "all": 99
+      },
+      "before": {
+       "good": 990,
+       "all": 1000
+      }
+     }
+    ],
+    "judged": [
+     {
+      "kind": "email",
+      "id": "all",
+      "state": "few",
+      "now": null,
+      "before": null,
+      "drop": 0
+     }
+    ],
+    "told": [],
+    "over": [],
+    "open": []
+   },
+   {
+    "rows": [
+     {
+      "kind": "email",
+      "id": "all",
+      "now": {
+       "good": 999,
+       "all": 1000
+      },
+      "before": {
+       "good": 5,
+       "all": 10
+      }
+     }
+    ],
+    "judged": [
+     {
+      "kind": "email",
+      "id": "all",
+      "state": "fine",
+      "now": 9990,
+      "before": null,
+      "drop": 0
+     }
+    ],
+    "told": [],
+    "over": [],
+    "open": []
+   }
+  ],
+  [
+   {
+    "rows": [
+     {
+      "kind": "partner",
+      "id": "a",
+      "now": {
+       "good": 19,
+       "all": 20
+      },
+      "before": {
+       "good": 20,
+       "all": 20
+      }
+     },
+     {
+      "kind": "partner",
+      "id": "b",
+      "now": {
+       "good": 18,
+       "all": 20
+      },
+      "before": {
+       "good": 18,
+       "all": 20
+      }
+     }
+    ],
+    "judged": [
+     {
+      "kind": "partner",
+      "id": "a",
+      "state": "look",
+      "now": 9500,
+      "before": 10000,
+      "drop": 500
+     },
+     {
+      "kind": "partner",
+      "id": "b",
+      "state": "fine",
+      "now": 9000,
+      "before": 9000,
+      "drop": 0
+     }
+    ],
+    "told": [
+     {
+      "kind": "partner",
+      "id": "a",
+      "state": "look",
+      "now": 9500,
+      "before": 10000,
+      "drop": 500
+     }
+    ],
+    "over": [],
+    "open": [
+     "partner:a"
+    ]
+   },
+   {
+    "rows": [
+     {
+      "kind": "partner",
+      "id": "a",
+      "now": {
+       "good": 20,
+       "all": 20
+      },
+      "before": {
+       "good": 19,
+       "all": 20
+      }
+     },
+     {
+      "kind": "partner",
+      "id": "b",
+      "now": {
+       "good": 17,
+       "all": 20
+      },
+      "before": {
+       "good": 18,
+       "all": 20
+      }
+     }
+    ],
+    "judged": [
+     {
+      "kind": "partner",
+      "id": "a",
+      "state": "fine",
+      "now": 10000,
+      "before": 9500,
+      "drop": 0
+     },
+     {
+      "kind": "partner",
+      "id": "b",
+      "state": "look",
+      "now": 8500,
+      "before": 9000,
+      "drop": 500
+     }
+    ],
+    "told": [
+     {
+      "kind": "partner",
+      "id": "b",
+      "state": "look",
+      "now": 8500,
+      "before": 9000,
+      "drop": 500
+     }
+    ],
+    "over": [
+     {
+      "kind": "partner",
+      "id": "a",
+      "state": "fine",
+      "now": 10000,
+      "before": 9500,
+      "drop": 0
+     }
+    ],
+    "open": [
+     "partner:b"
+    ]
+   },
+   {
+    "rows": [
+     {
+      "kind": "partner",
+      "id": "b",
+      "now": {
+       "good": 1,
+       "all": 3
+      },
+      "before": {
+       "good": 18,
+       "all": 20
+      }
+     }
+    ],
+    "judged": [
+     {
+      "kind": "partner",
+      "id": "b",
+      "state": "few",
+      "now": null,
+      "before": null,
+      "drop": 0
+     }
+    ],
+    "told": [],
+    "over": [],
+    "open": [
+     "partner:b"
+    ]
+   },
+   {
+    "rows": [
+     {
+      "kind": "partner",
+      "id": "b",
+      "now": {
+       "good": 2,
+       "all": 3
+      },
+      "before": {
+       "good": 0,
+       "all": 0
+      }
+     }
+    ],
+    "judged": [
+     {
+      "kind": "partner",
+      "id": "b",
+      "state": "few",
+      "now": null,
+      "before": null,
+      "drop": 0
+     }
+    ],
+    "told": [],
+    "over": [],
+    "open": [
+     "partner:b"
+    ]
+   },
+   {
+    "rows": [
+     {
+      "kind": "partner",
+      "id": "b",
+      "now": {
+       "good": 299,
+       "all": 300
+      },
+      "before": {
+       "good": 17,
+       "all": 20
+      }
+     }
+    ],
+    "judged": [
+     {
+      "kind": "partner",
+      "id": "b",
+      "state": "fine",
+      "now": 9966,
+      "before": 8500,
+      "drop": 0
+     }
+    ],
+    "told": [],
+    "over": [
+     {
+      "kind": "partner",
+      "id": "b",
+      "state": "fine",
+      "now": 9966,
+      "before": 8500,
+      "drop": 0
+     }
+    ],
+    "open": []
+   }
+  ]
+ ]
+}
