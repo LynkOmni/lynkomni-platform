@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
+ "source_sha256": "2f7d135a0f8c90d02b61ded00bf026cb4dab74bd0a043486f9bfb77db11523ac",
  "texts": {
   "nma_academy": "Hozz létre és végezz el tanfolyamokat leckékkel és tanúsítványokkal.",
   "nma_acc": "Tartsd rendben a könyvelést, a kiadásokat és a jelentéseket.",
@@ -17,6 +17,7 @@
   "nma_booking": "Utazás, jegyek és időpontok foglalása egy helyen.",
   "nma_cctv": "Minden helyszín minden kamerájának nézése, rögzítése és keresése egy helyen.",
   "nma_chat": "Csevegj az ügyfeleiddel és a csapatoddal egy beérkező mappában.",
+  "nma_check": "Ellenőrizzen személyeket, cégeket, dokumentumokat, jegyeket és termékeket egy helyen.",
   "nma_checkout": "Küldj fizetési linket vagy mutass QR-kódot, hogy az ügyfelek fizethessenek.",
   "nma_crest": "Hitelkeret egy engedélyes hitelezőtől.",
   "nma_crm": "Kövesd nyomon az ügyfeleket, az üzleteket és a teendőket.",

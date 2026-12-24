@@ -1,4 +1,4 @@
-"""LynkCheckout in the cloud (SERVICES UPDATE, blueprint 67.10) and LynkRecover's Fix my payment (67.9), on the rules of
+"""LynkCart in the cloud (SERVICES UPDATE, blueprint 67.10) and LynkRecover's Fix my payment (67.9), on the rules of
 core/checkout.py: pay links, baskets, collect from many, donations and fundraising, digital goods and the fix link.
 
 - A payment counts only when the provider confirms it: `provider_answer` is the cloud's alone, and a repeated answer changes nothing.

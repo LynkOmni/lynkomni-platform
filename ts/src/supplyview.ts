@@ -79,7 +79,7 @@ export class SnView {
   private opts = (list: readonly string[]): [string, string][] => list.map((k) => [k, this.w(k)]);
   private ticks(kind: string, list: readonly string[]): string { return `<ul class="rows">${list.map((x) => `<li><label class="of-check"><input type="checkbox" data-act="of:sn:tick:${kind}:${snEsc(x)}"${this.picked.has(`${kind}:${x}`) ? " checked" : ""}><span>${this.code(x)}</span></label></li>`).join("")}</ul>`; }
   private table(head: string[], rows: string[][], num: number[] = []): string {
-    return `<div class="dg-wrap"><table class="of-table of-stack"><thead><tr>${head.map((h, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${snEsc(this.t(h))}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${snEsc(this.t(head[i]!))}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    return `<div class="dg-wrap${head.length >= 3 ? " acl-wrap acl-wide" : ""}"><table class="of-table of-stack"><thead><tr>${head.map((h, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${snEsc(this.t(h))}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${snEsc(this.t(head[i]!))}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
   private acts(list: string[]): string { return list.length ? `<div class="acl-acts">${list.join("")}</div>` : ""; }
   private form(title: string, body: string): string { return `<section class="of-form"><h2>${snEsc(this.t(title))}</h2>${body}</section>`; }

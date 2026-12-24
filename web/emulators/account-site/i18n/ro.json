@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "95db0d31039f8089591ae6895d6980032c56707053adee2eb2364dd1b0e9f733",
+ "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
  "texts": {
   "active_sessions": "Sesiuni active",
   "add_passkey": "Adaugă o cheie de acces",
@@ -203,6 +203,7 @@
   "page_permissions": "Permisiuni",
   "page_privacy": "Confidențialitate și date",
   "page_profile": "Profil",
+  "page_saved": "Articole salvate",
   "page_scan": "Scanează",
   "page_security": "Centrul de securitate",
   "page_start": "Pornește o afacere",

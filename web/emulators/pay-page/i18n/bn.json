@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "bn",
+ "native": "বাংলা",
+ "source_sha256": "4b50047c1409a9d78f36e52eb1b6226eb9400b28cb7552b455fe4b7d1a49558a",
+ "texts": {
+  "pp_book": "রান্নার প্রণালীর বই",
+  "pp_fund": "স্কুলের ছাদের তহবিল",
+  "pp_gift": "সহকর্মীর জন্য বিদায়ী উপহার",
+  "title": "পেমেন্ট পাতা"
+ }
+}

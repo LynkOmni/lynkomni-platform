@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
+ "source_sha256": "2f7d135a0f8c90d02b61ded00bf026cb4dab74bd0a043486f9bfb77db11523ac",
  "texts": {
   "nma_academy": "Fai ma auai i vasega ma lesona ma tusi faʻamaonia.",
   "nma_acc": "Ia lelei au tusi, tupe faʻaalu ma lipoti.",
@@ -17,6 +17,7 @@
   "nma_booking": "Tusi malaga, pepa ulufale ma taimi i le nofoaga e tasi.",
   "nma_cctv": "Mataʻitū, puʻe ma suʻe meapueata uma i nofoaga uma i le nofoaga e tasi.",
   "nma_chat": "Talanoa ma au tagata faʻatau ma lau au i le pusa e tasi.",
+  "nma_check": "Siaki tagata, pisinisi, pepa, tiketi ma oloa i le nofoaga e tasi.",
   "nma_checkout": "Lafo se soʻotaga totogi pe faʻaali se koti QR ina ia mafai ona totogi mai tagata faʻatau.",
   "nma_crest": "O se laina aitalafu mai se tagata faʻaune e iai le laisene.",
   "nma_crm": "Mataʻitū au tagata faʻatau, maliliega ma mea e tatau ona faia.",

@@ -759,6 +759,15 @@
     "by_automation"
    ],
    "note": "A donor's receipt was sent: donor_receipt only where the country's rule is confirmed, otherwise payment_receipt; never a tax receipt."
+  },
+  "DealMentioned": {
+   "written_by": "cloud",
+   "payload": [
+    "deal",
+    "note",
+    "mentioned"
+   ],
+   "note": "A note in a deal's room mentions people of the deal team: each is told once. References only, never the note's words, a name or a contact."
   }
  }
 }
