@@ -36,6 +36,12 @@ def problems(r):
     for m in r["modes"]:
         if not any(v[m] for v in r["kinds"].values()):
             out.append(f"{m}: can go nowhere")
+    ar = r["arrivals"]
+    for k, v in ar["uses"].items():
+        if not (v["near_m"] > v["door_m"] >= 25) or not v["shows"] or v["follow"] not in ar["follow"] or not v["done_by"]:
+            out.append(f"arrivals {k}: near before the door, what is shown, who says it is done and what a waiting person may see")
+    if ar["fixes"] < 3 or ar["uses"]["school_bus"]["follow"] != "stops_only" or ar["uses"]["delivery"]["proof"] is None:
+        out.append("arrivals: three positions at least, never a child on the map, and a delivery needs its proof")
     n = r["names"]
     if set(n["rules"]) != set(n["kinds"]) or any(set(v) != set(n["sources"]) for v in n["rules"].values()) or set(n["stale_days"]) != set(n["kinds"]):
         out.append("names: every kind of place says who may change its name and when it is checked again")

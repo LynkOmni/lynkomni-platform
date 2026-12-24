@@ -663,6 +663,480 @@
   "confirmed": false,
   "note": "Road side and speed unit are general knowledge, checked against each country's law before it opens (ledger item map_country_rules). Emergency numbers, truck limits and tolls come only from the country pack once confirmed; until then the screen says not confirmed for this country."
  },
+ "arrivals": {
+  "stages": [
+   "on_way",
+   "soon",
+   "near",
+   "arrived",
+   "done"
+  ],
+  "fixes": 3,
+  "slow_mms": 1500,
+  "rule": "Arrived is said only when three positions agree at the door and the traveller has slowed, never because the time ran out. Done is said only by who the use names: a parcel is delivered only on its hand-over. The arrival is a time from and to, on the clock of the place with the traveller's own beside it. What is not known (door, floor, berth, hours) is said to be missing. Who follows the traveller sees no more than the use allows.",
+  "follow": {
+   "none": "nobody sees the traveller",
+   "agreed": "only people who agreed, until the share ends",
+   "near_only": "the receiver sees the vehicle only near the door",
+   "stops_only": "guardians see stops, never a child"
+  },
+  "uses": {
+   "person": {
+    "what": "A person going somewhere",
+    "done_by": "person",
+    "clock": "place",
+    "near_m": 150,
+    "door_m": 25,
+    "shows": [
+     "door",
+     "landmark",
+     "parking",
+     "open",
+     "last_steps",
+     "clock"
+    ],
+    "tells": [],
+    "proof": null,
+    "late_after_s": 0,
+    "follow": "none"
+   },
+   "meeting": {
+    "what": "People meeting at a point",
+    "done_by": "person",
+    "clock": "place",
+    "near_m": 150,
+    "door_m": 25,
+    "shows": [
+     "door",
+     "landmark",
+     "last_steps",
+     "clock"
+    ],
+    "tells": [
+     {
+      "who": "people",
+      "before_s": 600
+     }
+    ],
+    "proof": null,
+    "late_after_s": 0,
+    "follow": "agreed"
+   },
+   "delivery": {
+    "what": "A parcel, meal or shop order (LynkTrace, LynkMarket)",
+    "done_by": "handover",
+    "clock": "place",
+    "near_m": 500,
+    "door_m": 30,
+    "shows": [
+     "door",
+     "gate",
+     "floor",
+     "landmark",
+     "note",
+     "contact",
+     "window"
+    ],
+    "tells": [
+     {
+      "who": "receiver",
+      "before_s": 900
+     }
+    ],
+    "proof": "handover_code",
+    "late_after_s": 900,
+    "follow": "near_only"
+   },
+   "collection": {
+    "what": "A driver collecting goods (LynkMotion, LynkStock)",
+    "done_by": "handover",
+    "clock": "place",
+    "near_m": 500,
+    "door_m": 60,
+    "shows": [
+     "door",
+     "dock",
+     "contact",
+     "open",
+     "window"
+    ],
+    "tells": [
+     {
+      "who": "sender",
+      "before_s": 1800
+     }
+    ],
+    "proof": "handover_code",
+    "late_after_s": 900,
+    "follow": "none"
+   },
+   "fleet_stop": {
+    "what": "A stop of a vehicle's day (LynkMotion)",
+    "done_by": "driver",
+    "clock": "place",
+    "near_m": 500,
+    "door_m": 60,
+    "shows": [
+     "door",
+     "dock",
+     "parking",
+     "open",
+     "window",
+     "next_stop"
+    ],
+    "tells": [
+     {
+      "who": "desk",
+      "before_s": 0
+     }
+    ],
+    "proof": "position_and_time",
+    "late_after_s": 900,
+    "follow": "none"
+   },
+   "field_visit": {
+    "what": "A visit to a customer (LynkCRM, LynkProj)",
+    "done_by": "person",
+    "clock": "place",
+    "near_m": 300,
+    "door_m": 40,
+    "shows": [
+     "door",
+     "floor",
+     "contact",
+     "window",
+     "parking"
+    ],
+    "tells": [
+     {
+      "who": "customer",
+      "before_s": 1800
+     }
+    ],
+    "proof": "check_in",
+    "late_after_s": 600,
+    "follow": "none"
+   },
+   "ship": {
+    "what": "A ship reaching port (LynkMotion Sea, LynkTrace)",
+    "done_by": "port",
+    "clock": "port",
+    "near_m": 20000,
+    "door_m": 500,
+    "shows": [
+     "berth",
+     "anchorage",
+     "tide",
+     "pilot",
+     "window"
+    ],
+    "tells": [
+     {
+      "who": "agent",
+      "before_s": 86400
+     },
+     {
+      "who": "agent",
+      "before_s": 21600
+     }
+    ],
+    "proof": "port_record",
+    "late_after_s": 3600,
+    "follow": "none"
+   },
+   "aircraft": {
+    "what": "An aircraft landing (LynkMotion Air, LynkTrace)",
+    "done_by": "crew",
+    "clock": "port",
+    "near_m": 20000,
+    "door_m": 3000,
+    "shows": [
+     "airfield",
+     "stand",
+     "window"
+    ],
+    "tells": [
+     {
+      "who": "ground",
+      "before_s": 3600
+     }
+    ],
+    "proof": "flight_log",
+    "late_after_s": 900,
+    "follow": "none"
+   },
+   "border": {
+    "what": "Reaching a border",
+    "done_by": "person",
+    "clock": "place",
+    "near_m": 5000,
+    "door_m": 200,
+    "shows": [
+     "open",
+     "documents",
+     "money",
+     "clock",
+     "side",
+     "units"
+    ],
+    "tells": [
+     {
+      "who": "person",
+      "before_s": 3600
+     }
+    ],
+    "proof": null,
+    "late_after_s": 0,
+    "follow": "none"
+   },
+   "charge": {
+    "what": "An electric vehicle reaching a charger",
+    "done_by": "person",
+    "clock": "place",
+    "near_m": 1000,
+    "door_m": 30,
+    "shows": [
+     "plug",
+     "power",
+     "open",
+     "price"
+    ],
+    "tells": [
+     {
+      "who": "person",
+      "before_s": 600
+     }
+    ],
+    "proof": null,
+    "late_after_s": 0,
+    "follow": "none"
+   },
+   "booking": {
+    "what": "A guest reaching a booking (LynkBooking)",
+    "done_by": "business",
+    "clock": "place",
+    "near_m": 500,
+    "door_m": 40,
+    "shows": [
+     "door",
+     "floor",
+     "parking",
+     "window",
+     "contact"
+    ],
+    "tells": [
+     {
+      "who": "business",
+      "before_s": 900
+     }
+    ],
+    "proof": "check_in",
+    "late_after_s": 900,
+    "follow": "none"
+   },
+   "travel": {
+    "what": "A traveller reaching an airport, station or hotel (LynkBooking)",
+    "done_by": "person",
+    "clock": "port",
+    "near_m": 3000,
+    "door_m": 300,
+    "shows": [
+     "terminal",
+     "gate",
+     "counter_closes",
+     "check_in_from",
+     "clock",
+     "money"
+    ],
+    "tells": [
+     {
+      "who": "person",
+      "before_s": 10800
+     }
+    ],
+    "proof": null,
+    "late_after_s": 0,
+    "follow": "none"
+   },
+   "queue": {
+    "what": "A person coming to a queue (LynkQueue)",
+    "done_by": "business",
+    "clock": "place",
+    "near_m": 300,
+    "door_m": 40,
+    "shows": [
+     "door",
+     "open",
+     "wait"
+    ],
+    "tells": [
+     {
+      "who": "person",
+      "before_s": 0
+     }
+    ],
+    "proof": "check_in",
+    "late_after_s": 300,
+    "follow": "none"
+   },
+   "work": {
+    "what": "Staff coming to work or to a site (LynkAttend, LynkHR)",
+    "done_by": "person",
+    "clock": "place",
+    "near_m": 200,
+    "door_m": 50,
+    "shows": [
+     "door",
+     "open",
+     "window"
+    ],
+    "tells": [],
+    "proof": "sign_in",
+    "late_after_s": 300,
+    "follow": "none"
+   },
+   "interview": {
+    "what": "A person coming to an interview (LynkJobs)",
+    "done_by": "business",
+    "clock": "place",
+    "near_m": 300,
+    "door_m": 40,
+    "shows": [
+     "door",
+     "floor",
+     "contact",
+     "window"
+    ],
+    "tells": [
+     {
+      "who": "business",
+      "before_s": 900
+     }
+    ],
+    "proof": "check_in",
+    "late_after_s": 600,
+    "follow": "none"
+   },
+   "school_bus": {
+    "what": "A school bus reaching a stop (LynkSchool)",
+    "done_by": "driver",
+    "clock": "place",
+    "near_m": 800,
+    "door_m": 40,
+    "shows": [
+     "stop",
+     "window"
+    ],
+    "tells": [
+     {
+      "who": "guardian",
+      "before_s": 600
+     }
+    ],
+    "proof": "boarding_list",
+    "late_after_s": 300,
+    "follow": "stops_only"
+   },
+   "viewing": {
+    "what": "A home viewing (LynkProperty)",
+    "done_by": "person",
+    "clock": "place",
+    "near_m": 300,
+    "door_m": 40,
+    "shows": [
+     "door",
+     "gate",
+     "contact",
+     "window"
+    ],
+    "tells": [
+     {
+      "who": "agent",
+      "before_s": 900
+     }
+    ],
+    "proof": null,
+    "late_after_s": 600,
+    "follow": "none"
+   },
+   "help": {
+    "what": "Reaching a clinic, pharmacy, police or fire station",
+    "done_by": "person",
+    "clock": "place",
+    "near_m": 300,
+    "door_m": 40,
+    "shows": [
+     "door",
+     "entrance",
+     "open",
+     "contact"
+    ],
+    "tells": [],
+    "proof": null,
+    "late_after_s": 0,
+    "follow": "none"
+   },
+   "patrol": {
+    "what": "A guard or responder reaching a place (LynkGuard, LynkSentry)",
+    "done_by": "person",
+    "clock": "place",
+    "near_m": 500,
+    "door_m": 50,
+    "shows": [
+     "door",
+     "gate",
+     "note"
+    ],
+    "tells": [
+     {
+      "who": "desk",
+      "before_s": 0
+     }
+    ],
+    "proof": "check_in",
+    "late_after_s": 0,
+    "follow": "none"
+   },
+   "shared_ride": {
+    "what": "A shared taxi, bus or ferry reaching a stop",
+    "done_by": "driver",
+    "clock": "place",
+    "near_m": 500,
+    "door_m": 50,
+    "shows": [
+     "stop",
+     "fare",
+     "next_ride"
+    ],
+    "tells": [
+     {
+      "who": "rider",
+      "before_s": 300
+     }
+    ],
+    "proof": null,
+    "late_after_s": 0,
+    "follow": "none"
+   },
+   "vote": {
+    "what": "A voter reaching a polling place (LynkVote)",
+    "done_by": "person",
+    "clock": "place",
+    "near_m": 300,
+    "door_m": 40,
+    "shows": [
+     "door",
+     "open",
+     "documents",
+     "wait"
+    ],
+    "tells": [],
+    "proof": null,
+    "late_after_s": 0,
+    "follow": "none"
+   }
+  }
+ },
  "names": {
   "kinds": [
    "country",
