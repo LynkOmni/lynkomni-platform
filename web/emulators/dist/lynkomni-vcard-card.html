@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-lc8zVTQHFl3N3FtMFe1cV+VuWKtCH6+nrgLTkZZYQE4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ByWHuCU7lHKzloL9KaHUFSOrHW7ID5z+T4hortQVums='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkVCard Card</title>
 <meta name="description" content="Interactive emulator of the LynkVCard: the four tier faces as a real card that flips to its back, freeze (shown as frozen only when the issuer confirms) and card details shown only after a fresh check inside the licensed issuer's secure display, hidden again after a short time and never offline. No card number ever reaches this screen.">
@@ -5121,7 +5121,7 @@ function decide(actionId, a) {
     if (!x)
         return { run: false, needs: "refused", class: null, why: "as_why_not_registered" };
     const off = new Set(a.switched_off ?? []);
-    if (off.has(actionId) || off.has(x.area) || off.has(`country:${a.country ?? null}`))
+    if (off.has("all") || off.has(actionId) || off.has(x.area) || off.has(`country:${a.country ?? null}`))
         return { run: false, needs: "refused", class: null, why: "as_why_switched_off" };
     if (!x.roles.includes(a.role))
         return { run: false, needs: "refused", class: null, why: "as_why_role" };

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "833e1fc0d9861b7577314f3157810032e97c0613f218278a1c96e63e8ea5ce1b",
+ "source_sha256": "70ad81209b277f064f46233e0724d173fd6265d2bcd7dc500b7ba2641e17d368",
  "texts": {
   "hp_a_cant_sign_in_b1": "Ma'aikatan tallafi da LynkAssist ba za su taɓa iya kammala dawo da asusu ko canza bayanan shigarka a madadinka ba. Bayan dawo da asusu, wasu ayyuka suna jiran awa 24 don kare asusunka.",
   "hp_a_cant_sign_in_s": "Zaɓi Ba za ka iya shiga ba? a allon shiga. Yana nuna hanyoyin dawowa da ka saita, mafi ƙarfi da farko.",
@@ -228,6 +228,7 @@
   "ah_h_log": "Abin da ya canza",
   "ah_log_sure": "Yana faɗin yadda ya tabbata kuma yana nuna yadda aka lissafa adadi.",
   "ah_log_across": "Masu kasuwanci za su iya yin tambaya ɗaya kan ayyuka da yawa.",
-  "ah_log_wrong": "Za ka iya cewa amsa ba daidai ba ce, sai mutum ya duba ta."
+  "ah_log_wrong": "Za ka iya cewa amsa ba daidai ba ce, sai mutum ya duba ta.",
+  "ah_log_people": "Mutane a LynkOmni suna karanta ɗan samfurin amsoshi daga taimakon jama’a, ba tare da ganin wanda ya yi tambaya ba, kuma suna iya kashe kowane ɓangare na LynkAssist nan take."
  }
 }

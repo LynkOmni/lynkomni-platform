@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "833e1fc0d9861b7577314f3157810032e97c0613f218278a1c96e63e8ea5ce1b",
+ "source_sha256": "70ad81209b277f064f46233e0724d173fd6265d2bcd7dc500b7ba2641e17d368",
  "texts": {
   "hp_a_cant_sign_in_b1": "Wafanyakazi wa msaada na LynkAssist hawawezi kamwe kukamilisha urejeshaji wala kubadilisha vitambulisho vyako kwa niaba yako. Baada ya urejeshaji, baadhi ya vitendo husubiri saa 24 ili kulinda akaunti yako.",
   "hp_a_cant_sign_in_s": "Chagua Huwezi kuingia? kwenye skrini ya kuingia. Inaonyesha njia za kurudi ulizoweka, iliyo imara zaidi kwanza.",
@@ -228,6 +228,7 @@
   "ah_h_log": "Kilichobadilika",
   "ah_log_sure": "Inasema ina uhakika kiasi gani na kuonyesha jinsi takwimu ilivyokokotolewa.",
   "ah_log_across": "Wamiliki wanaweza kuuliza swali moja kuhusu huduma kadhaa.",
-  "ah_log_wrong": "Unaweza kusema kwamba jibu si sahihi, na mtu hulikagua."
+  "ah_log_wrong": "Unaweza kusema kwamba jibu si sahihi, na mtu hulikagua.",
+  "ah_log_people": "Watu wa LynkOmni husoma sampuli ndogo ya majibu ya msaada wa umma bila kuona aliyeuliza, na wanaweza kuzima mara moja sehemu yoyote ya LynkAssist."
  }
 }

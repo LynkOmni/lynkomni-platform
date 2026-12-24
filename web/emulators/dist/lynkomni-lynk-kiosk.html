@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-pA1IDy+JD6ZlAQIJXmmHIpU1KH/ejByWPs3e9k7F9Z0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Mlruw3M8I8uF90o+9hNTPlSsvIpJyUaI6yFAH/Mb3Ng='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkKiosk</title>
 <meta name="description" content="Interactive emulator of LynkKiosk, the self-service kiosk: check in or out with LynkAttend, take a ticket with LynkQueue and give an answer with LynkSurvey, by touch or by buttons only, with or without internet.">
@@ -5273,7 +5273,7 @@ function decide(actionId, a) {
     if (!x)
         return { run: false, needs: "refused", class: null, why: "as_why_not_registered" };
     const off = new Set(a.switched_off ?? []);
-    if (off.has(actionId) || off.has(x.area) || off.has(`country:${a.country ?? null}`))
+    if (off.has("all") || off.has(actionId) || off.has(x.area) || off.has(`country:${a.country ?? null}`))
         return { run: false, needs: "refused", class: null, why: "as_why_switched_off" };
     if (!x.roles.includes(a.role))
         return { run: false, needs: "refused", class: null, why: "as_why_role" };

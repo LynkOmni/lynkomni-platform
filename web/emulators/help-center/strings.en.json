@@ -221,5 +221,6 @@
  "ah_h_log": "What has changed",
  "ah_log_sure": "It says how sure it is and shows how a figure was worked out.",
  "ah_log_across": "Owners can ask one question across several services.",
- "ah_log_wrong": "You can say that an answer is wrong, and a person checks it."
+ "ah_log_wrong": "You can say that an answer is wrong, and a person checks it.",
+ "ah_log_people": "People at LynkOmni read a small sample of answers from public help, without seeing who asked, and can switch any part of LynkAssist off at once."
 }

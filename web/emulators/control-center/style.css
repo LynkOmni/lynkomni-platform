@@ -65,3 +65,7 @@
 .cp-state[data-state="look"] { background: var(--status-warning-bg); border-color: var(--status-warning-border); }
 .cc-rows .cp-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; } .cp-row > :nth-child(even) { text-align: end; justify-self: end; } .cp-row .cp-state { grid-column: 2; justify-self: end; }
 .cc-rows .cp-row + .cp-row { padding-block-start: 6px; border-block-start: 1px solid var(--border-subtle); }
+.cc-scores { display: flex; flex-direction: column; gap: 12px; } .cc-scores > h2 { margin: 0; font: 700 16px var(--font-heading); color: var(--text-primary); } .cc-scores > .field { max-inline-size: 320px; }
+.cc-list-gap { display: flex; flex-direction: column; gap: 8px; }
+.aq-offs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; } .aq-off { display: flex; flex-direction: column; gap: 8px; padding-block-end: 12px; border-block-end: 1px solid var(--border-subtle); }
+.cc-form > .btn { min-height: 48px; justify-self: start; align-self: end; }

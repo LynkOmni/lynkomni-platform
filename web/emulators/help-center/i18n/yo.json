@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "833e1fc0d9861b7577314f3157810032e97c0613f218278a1c96e63e8ea5ce1b",
+ "source_sha256": "70ad81209b277f064f46233e0724d173fd6265d2bcd7dc500b7ba2641e17d368",
  "texts": {
   "hp_a_cant_sign_in_b1": "Àwọn òṣìṣẹ́ àtìlẹ́yìn àti LynkAssist kò lè parí ìgbàpadà láé, wọn kò sì lè yí àwọn ẹ̀rí ìwọlé rẹ padà fún ọ. Lẹ́yìn ìgbàpadà, àwọn ìgbésẹ̀ kan máa dúró fún wákàtí 24 láti dáàbò bo àkáǹtì rẹ.",
   "hp_a_cant_sign_in_s": "Yan O kò lè wọlé? lórí ojú-ìbòjú ìwọlé. Ó ń fi àwọn ọ̀nà ìpadà tí o ti ṣètò hàn, èyí tó lágbára jù lọ ṣáájú.",
@@ -228,6 +228,7 @@
   "ah_h_log": "Ohun tó ti yí padà",
   "ah_log_sure": "Ó ń sọ bí ó ṣe dájú tó, ó sì ń fi hàn bí a ṣe ṣírò iye kan.",
   "ah_log_across": "Àwọn oníṣòwò lè béèrè ìbéèrè kan nípa iṣẹ́ púpọ̀.",
-  "ah_log_wrong": "O lè sọ pé ìdáhùn kan kò tọ̀nà, ènìyàn yóò sì yẹ̀ ẹ́ wò."
+  "ah_log_wrong": "O lè sọ pé ìdáhùn kan kò tọ̀nà, ènìyàn yóò sì yẹ̀ ẹ́ wò.",
+  "ah_log_people": "Àwọn ènìyàn ní LynkOmni ń ka àpẹẹrẹ kékeré nínú ìdáhùn ìrànlọ́wọ́ gbogbogbò, láìrí ẹni tó béèrè, wọ́n sì lè pa apá èyíkéyìí nínú LynkAssist lẹ́sẹ̀kẹsẹ̀."
  }
 }

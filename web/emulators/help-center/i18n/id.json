@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "833e1fc0d9861b7577314f3157810032e97c0613f218278a1c96e63e8ea5ce1b",
+ "source_sha256": "70ad81209b277f064f46233e0724d173fd6265d2bcd7dc500b7ba2641e17d368",
  "texts": {
   "hp_a_cant_sign_in_b1": "Staf dukungan dan LynkAssist tidak pernah dapat menyelesaikan pemulihan atau mengubah kredensial Anda untuk Anda. Setelah pemulihan, beberapa tindakan menunggu 24 jam untuk melindungi akun Anda.",
   "hp_a_cant_sign_in_s": "Pilih Tidak bisa masuk? di layar masuk. Layar itu menampilkan cara kembali yang sudah Anda siapkan, yang terkuat lebih dulu.",
@@ -228,6 +228,7 @@
   "ah_h_log": "Yang berubah",
   "ah_log_sure": "LynkAssist menyebutkan seberapa yakin dan menunjukkan cara angka dihitung.",
   "ah_log_across": "Pemilik bisa mengajukan satu pertanyaan untuk beberapa layanan.",
-  "ah_log_wrong": "Anda bisa mengatakan jawaban salah, dan seseorang memeriksanya."
+  "ah_log_wrong": "Anda bisa mengatakan jawaban salah, dan seseorang memeriksanya.",
+  "ah_log_people": "Orang di LynkOmni membaca sampel kecil jawaban dari bantuan umum tanpa melihat siapa yang bertanya, dan dapat langsung mematikan bagian mana pun dari LynkAssist."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "833e1fc0d9861b7577314f3157810032e97c0613f218278a1c96e63e8ea5ce1b",
+ "source_sha256": "70ad81209b277f064f46233e0724d173fd6265d2bcd7dc500b7ba2641e17d368",
  "texts": {
   "hp_a_cant_sign_in_b1": "Support staff and LynkAssist can never finish a recovery or change your sign-in details for you. After a recovery, some actions wait 24 hours to keep your account safe.",
   "hp_a_cant_sign_in_s": "Choose Can't sign in? on the sign-in screen. It shows the ways back that you set up, strongest first.",
@@ -228,6 +228,7 @@
   "ah_h_log": "What has changed",
   "ah_log_sure": "It says how sure it is and shows how a figure was worked out.",
   "ah_log_across": "Owners can ask one question across several services.",
-  "ah_log_wrong": "You can say that an answer is wrong, and a person checks it."
+  "ah_log_wrong": "You can say that an answer is wrong, and a person checks it.",
+  "ah_log_people": "People at LynkOmni read a small sample of answers from public help, without seeing who asked, and can switch any part of LynkAssist off at once."
  }
 }

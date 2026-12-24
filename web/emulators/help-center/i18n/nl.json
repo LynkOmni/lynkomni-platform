@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "833e1fc0d9861b7577314f3157810032e97c0613f218278a1c96e63e8ea5ce1b",
+ "source_sha256": "70ad81209b277f064f46233e0724d173fd6265d2bcd7dc500b7ba2641e17d368",
  "texts": {
   "hp_a_cant_sign_in_b1": "Supportmedewerkers en LynkAssist kunnen nooit een herstel afronden of uw inloggegevens voor u wijzigen. Na een herstel wachten sommige acties 24 uur om uw account te beschermen.",
   "hp_a_cant_sign_in_s": "Kies Kunt u niet inloggen? op het inlogscherm. Het toont de manieren om terug te komen die u hebt ingesteld, de sterkste eerst.",
@@ -228,6 +228,7 @@
   "ah_h_log": "Wat er is veranderd",
   "ah_log_sure": "Hij zegt hoe zeker hij is en laat zien hoe een cijfer is berekend.",
   "ah_log_across": "Eigenaren kunnen één vraag stellen over meerdere diensten.",
-  "ah_log_wrong": "U kunt zeggen dat een antwoord fout is, en een mens controleert het."
+  "ah_log_wrong": "U kunt zeggen dat een antwoord fout is, en een mens controleert het.",
+  "ah_log_people": "Mensen bij LynkOmni lezen een kleine steekproef van antwoorden uit de openbare hulp, zonder te zien wie de vraag stelde, en kunnen elk deel van LynkAssist meteen uitzetten."
  }
 }

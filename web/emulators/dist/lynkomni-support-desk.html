@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-OZ6RQtDvSITzoGBhlIWv59WaPOv1wcO8bzgtiYVgp8E='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-4TR2+T2v7suwd2Jbtw2ZAvs3hcbH45JV/ENF1P5Zybo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Support Desk on LynkPC</title>
 <meta name="description" content="Interactive emulator of LynkOmni's own support desk at staff.lynkomni.com/support: each request with its two clocks, the conversation, notes, joining a person's requests and requests that open again.">
@@ -5178,7 +5178,7 @@ function decide(actionId, a) {
     if (!x)
         return { run: false, needs: "refused", class: null, why: "as_why_not_registered" };
     const off = new Set(a.switched_off ?? []);
-    if (off.has(actionId) || off.has(x.area) || off.has(`country:${a.country ?? null}`))
+    if (off.has("all") || off.has(actionId) || off.has(x.area) || off.has(`country:${a.country ?? null}`))
         return { run: false, needs: "refused", class: null, why: "as_why_switched_off" };
     if (!x.roles.includes(a.role))
         return { run: false, needs: "refused", class: null, why: "as_why_role" };

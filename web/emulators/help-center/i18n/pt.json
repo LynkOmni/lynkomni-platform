@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "833e1fc0d9861b7577314f3157810032e97c0613f218278a1c96e63e8ea5ce1b",
+ "source_sha256": "70ad81209b277f064f46233e0724d173fd6265d2bcd7dc500b7ba2641e17d368",
  "texts": {
   "hp_a_cant_sign_in_b1": "A equipa de apoio e o LynkAssist nunca podem concluir uma recuperação nem alterar os seus dados de acesso por si. Após uma recuperação, algumas ações esperam 24 horas para proteger a sua conta.",
   "hp_a_cant_sign_in_s": "Escolha Não consegue iniciar sessão? no ecrã de início de sessão. Mostra as formas de voltar que configurou, a mais segura primeiro.",
@@ -228,6 +228,7 @@
   "ah_h_log": "O que mudou",
   "ah_log_sure": "Diz quão seguro está e mostra como um número foi calculado.",
   "ah_log_across": "Os proprietários podem fazer uma pergunta sobre vários serviços.",
-  "ah_log_wrong": "Pode dizer que uma resposta está errada, e uma pessoa verifica-a."
+  "ah_log_wrong": "Pode dizer que uma resposta está errada, e uma pessoa verifica-a.",
+  "ah_log_people": "Pessoas na LynkOmni leem uma pequena amostra de respostas da ajuda pública, sem ver quem perguntou, e podem desligar de imediato qualquer parte do LynkAssist."
  }
 }

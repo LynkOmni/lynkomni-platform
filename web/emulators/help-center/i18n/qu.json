@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "833e1fc0d9861b7577314f3157810032e97c0613f218278a1c96e63e8ea5ce1b",
+ "source_sha256": "70ad81209b277f064f46233e0724d173fd6265d2bcd7dc500b7ba2641e17d368",
  "texts": {
   "hp_a_cant_sign_in_b1": "Yanapaq llamk'aqkunapas LynkAssistpas manam hayk'appas kutichipuyta tukuyta atinkuchu, nitaq yaykuna willayniykikunata qanpa rantiyki tikrayta. Kutichipuy qhipata, wakin ruwaykuna 24 horata suyanku cuentaykita amachanapaq.",
   "hp_a_cant_sign_in_s": "Yaykuna pantallapi ¿Manachu yaykuyta atinki? nisqata akllay. Churasqayki kutimuna ñankunata rikuchin, aswan sinchi kaq ñawpaqta.",
@@ -228,6 +228,7 @@
   "ah_h_log": "Imataq tikrasqa",
   "ah_log_sure": "Hayk’a seguro kasqanta nin, yupaypas imayna yupasqa kasqanta rikuchin.",
   "ah_log_across": "Dueñokuna huk tapuyta achka servicio nisqamanta tapuyta atinku.",
-  "ah_log_wrong": "Kutichiy mana allinchu niyta atinki, huk runataq qhawan."
+  "ah_log_wrong": "Kutichiy mana allinchu niyta atinki, huk runataq qhawan.",
+  "ah_log_people": "LynkOmnipi runakuna llapa runapaq yanapaymanta pisi kutichiykunata ñawinchanku, pi tapusqanta mana rikuspa, hinaspa LynkAssistpa mayqin rakintapas chaylla wañuchiyta atinku."
  }
 }

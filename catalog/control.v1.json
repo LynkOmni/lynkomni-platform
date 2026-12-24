@@ -3,6 +3,7 @@
  "agreed": "2026-12-24 (build section 12, lane M2; master blueprint 19, 45 E, 84.6 and 116.3)",
  "rule": "LynkOmni's Control Center (staff.lynkomni.com/control-center) shows totals only: no business, person, device or place is ever named, and every look is logged. Each part opens only for the roles listed here. An alert is told once when a figure falls and once when it is back; it only tells, a person decides. A figure with too few behind it is never judged. All thresholds are working values.",
  "parts": {
+  "assist": ["owner", "assist_lead", "assist_staff"],
   "feedback": ["owner", "feedback_lead", "feedback_staff"],
   "finds": ["owner", "feedback_lead", "feedback_staff"],
   "health": ["owner"],

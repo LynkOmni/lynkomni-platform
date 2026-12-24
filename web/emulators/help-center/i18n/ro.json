@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "833e1fc0d9861b7577314f3157810032e97c0613f218278a1c96e63e8ea5ce1b",
+ "source_sha256": "70ad81209b277f064f46233e0724d173fd6265d2bcd7dc500b7ba2641e17d368",
  "texts": {
   "hp_a_cant_sign_in_b1": "Personalul de asistență și LynkAssist nu pot niciodată încheia o recuperare sau schimba datele de conectare în locul dumneavoastră. După o recuperare, unele acțiuni așteaptă 24 de ore pentru a proteja contul.",
   "hp_a_cant_sign_in_s": "Alegeți Nu vă puteți conecta? pe ecranul de conectare. Arată căile de revenire configurate, cea mai sigură mai întâi.",
@@ -228,6 +228,7 @@
   "ah_h_log": "Ce s-a schimbat",
   "ah_log_sure": "Spune cât de sigur este și arată cum a fost calculată o cifră.",
   "ah_log_across": "Proprietarii pot pune o singură întrebare despre mai multe servicii.",
-  "ah_log_wrong": "Poți spune că un răspuns este greșit, iar o persoană îl verifică."
+  "ah_log_wrong": "Poți spune că un răspuns este greșit, iar o persoană îl verifică.",
+  "ah_log_people": "Oamenii de la LynkOmni citesc o mică mostră de răspunsuri din ajutorul public, fără să vadă cine a întrebat, și pot opri imediat orice parte a LynkAssist."
  }
 }

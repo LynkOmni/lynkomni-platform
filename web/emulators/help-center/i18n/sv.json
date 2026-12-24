@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "833e1fc0d9861b7577314f3157810032e97c0613f218278a1c96e63e8ea5ce1b",
+ "source_sha256": "70ad81209b277f064f46233e0724d173fd6265d2bcd7dc500b7ba2641e17d368",
  "texts": {
   "hp_a_cant_sign_in_b1": "Supportpersonal och LynkAssist kan aldrig slutföra en återställning eller ändra dina inloggningsuppgifter åt dig. Efter en återställning väntar vissa åtgärder 24 timmar för att skydda ditt konto.",
   "hp_a_cant_sign_in_s": "Välj Kan du inte logga in? på inloggningsskärmen. Den visar vägarna tillbaka som du har ställt in, den starkaste först.",
@@ -228,6 +228,7 @@
   "ah_h_log": "Vad som har ändrats",
   "ah_log_sure": "Den säger hur säker den är och visar hur en siffra räknades ut.",
   "ah_log_across": "Ägare kan ställa en fråga över flera tjänster.",
-  "ah_log_wrong": "Du kan säga att ett svar är fel, och en person kontrollerar det."
+  "ah_log_wrong": "Du kan säga att ett svar är fel, och en person kontrollerar det.",
+  "ah_log_people": "Människor på LynkOmni läser ett litet urval svar från den öppna hjälpen utan att se vem som frågade, och kan genast stänga av vilken del av LynkAssist som helst."
  }
 }

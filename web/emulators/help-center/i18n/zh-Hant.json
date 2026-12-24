@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "833e1fc0d9861b7577314f3157810032e97c0613f218278a1c96e63e8ea5ce1b",
+ "source_sha256": "70ad81209b277f064f46233e0724d173fd6265d2bcd7dc500b7ba2641e17d368",
  "texts": {
   "hp_a_cant_sign_in_b1": "支援人員和 LynkAssist 絕不能替您完成復原或變更您的登入憑證。復原之後，部分操作會等待 24 小時以保護您的帳戶。",
   "hp_a_cant_sign_in_s": "在登入畫面選擇無法登入？。它會顯示您已設定的找回方式，最安全的排在最前。",
@@ -228,6 +228,7 @@
   "ah_h_log": "有哪些變更",
   "ah_log_sure": "它會說明有多確定，並展示數字是如何算出的。",
   "ah_log_across": "擁有者可以就多項服務一次提問。",
-  "ah_log_wrong": "您可以指出回答有誤，由真人查核。"
+  "ah_log_wrong": "您可以指出回答有誤，由真人查核。",
+  "ah_log_people": "LynkOmni 的工作人員會閱讀少量公開說明中的回答，看不到是誰提問，並可立即關閉 LynkAssist 的任何部分。"
  }
 }

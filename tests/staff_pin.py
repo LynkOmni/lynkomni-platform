@@ -6,7 +6,8 @@ that visit screens through the panel do the same with the first person's sample 
 # device: the first person's sample PIN (web/emulators/<device>/app.ts STAFF)
 PINS = {"counter-tablet": "1234", "stock-scanner": "2468", "rider-phone": "1357", "motion-driver-phone": "1357", "motion-map": "2580", "motion-tracker-phone": "1357", "sentry-control-room": "2580", "motion-dispatch-desk": "2580", "kitchen-screen": "3691", "bet-counter": "1234", "partner-hub": "2468", "support-desk": "2468", "control-center": "2468", "blog-desk": "2468"}
 # Screens that belong to one role: the lock asks for that person's PIN there.
-ROLE_PINS = {("support-desk", "team_board"): "1357", ("control-center", "all_is_fine"): "8024", ("control-center", "something_fell"): "8024"}
+ROLE_PINS = {("support-desk", "team_board"): "1357", ("control-center", "all_is_fine"): "8024", ("control-center", "something_fell"): "8024",
+             **{("control-center", s): "5937" for s in ("answers_to_read", "answer_could_harm", "scores_got_worse", "switched_off")}}
 # Buttons that only lock, pick a person, ask for the duress PIN or open a manager's approval pad.
 NOT_A_SCREEN = {"locked", "lock_screen", "pick_staff", "duress", "approve_second"}
 

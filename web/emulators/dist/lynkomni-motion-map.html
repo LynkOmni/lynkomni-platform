@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-EXW3HC2BaOjsxFrIgxuJkBTJgv7dzpFYxXC1OFW+G9A='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ygirmIJrzdOLkT7svMNQhdgcw1E7ZgOMM6DcRJ52xbE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Map on LynkTab</title>
 <meta name="description" content="Interactive emulator of the LynkMotion map on a tablet: sign in with your own PIN and see where your vehicles and your workers on shift are, replay a trip, and see who came into or left a zone. Each person sees only what their role allows, and every look at a position is written down.">
@@ -5174,7 +5174,7 @@ function decide(actionId, a) {
     if (!x)
         return { run: false, needs: "refused", class: null, why: "as_why_not_registered" };
     const off = new Set(a.switched_off ?? []);
-    if (off.has(actionId) || off.has(x.area) || off.has(`country:${a.country ?? null}`))
+    if (off.has("all") || off.has(actionId) || off.has(x.area) || off.has(`country:${a.country ?? null}`))
         return { run: false, needs: "refused", class: null, why: "as_why_switched_off" };
     if (!x.roles.includes(a.role))
         return { run: false, needs: "refused", class: null, why: "as_why_role" };

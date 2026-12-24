@@ -23,6 +23,8 @@ class Platform(_Base):
         s.credit, s.shopqr, s.receipts, s.staff = Credit(s.c), ShopQR(s.c), Receipts(s.c), Staff(s.c)
         s.assistant = Assistant(s.c, s.accountant, s.inventory, s.credit, s.rights, ai)
         s.control = ControlCenter(s.c)
+        from services.assist_quality import AssistQuality
+        s.assist_quality = AssistQuality(s)                    # LynkAssist's quality desk and safety switches (build section 12, table 75.9)
         s.services = ServiceCatalog(s.c, s.payments, s.rights, s.control)
         s.ads = Ads(s.c, s.control)
         s.billing = Billing(s.c, s.control)

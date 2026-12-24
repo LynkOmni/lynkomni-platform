@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "833e1fc0d9861b7577314f3157810032e97c0613f218278a1c96e63e8ea5ce1b",
+ "source_sha256": "70ad81209b277f064f46233e0724d173fd6265d2bcd7dc500b7ba2641e17d368",
  "texts": {
   "hp_a_cant_sign_in_b1": "Az ügyfélszolgálat munkatársai és a LynkAssist soha nem fejezhetnek be helyreállítást, és nem módosíthatják Ön helyett a belépési adatait. Helyreállítás után egyes műveletek 24 órát várnak a fiókja védelmében.",
   "hp_a_cant_sign_in_s": "Válassza a Nem tud bejelentkezni? lehetőséget a bejelentkezési képernyőn. Megmutatja az Ön által beállított visszajutási módokat, a legerősebbel kezdve.",
@@ -228,6 +228,7 @@
   "ah_h_log": "Mi változott",
   "ah_log_sure": "Megmondja, mennyire biztos, és megmutatja, hogyan jött ki egy szám.",
   "ah_log_across": "A tulajdonosok egy kérdést tehetnek fel több szolgáltatásról.",
-  "ah_log_wrong": "Jelezheti, hogy egy válasz téves, és egy ember ellenőrzi."
+  "ah_log_wrong": "Jelezheti, hogy egy válasz téves, és egy ember ellenőrzi.",
+  "ah_log_people": "A LynkOmni munkatársai a nyilvános súgó válaszainak kis mintáját olvassák el, anélkül hogy látnák, ki kérdezett, és a LynkAssist bármely részét azonnal kikapcsolhatják."
  }
 }

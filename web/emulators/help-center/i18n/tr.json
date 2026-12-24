@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "833e1fc0d9861b7577314f3157810032e97c0613f218278a1c96e63e8ea5ce1b",
+ "source_sha256": "70ad81209b277f064f46233e0724d173fd6265d2bcd7dc500b7ba2641e17d368",
  "texts": {
   "hp_a_cant_sign_in_b1": "Destek personeli ve LynkAssist asla bir kurtarmayı tamamlayamaz veya kimlik bilgilerinizi sizin yerinize değiştiremez. Kurtarmadan sonra bazı işlemler hesabınızı korumak için 24 saat bekler.",
   "hp_a_cant_sign_in_s": "Oturum açma ekranında Oturum açamıyor musunuz? seçeneğini seçin. Ayarladığınız geri dönüş yollarını, en güçlüsü önce olacak şekilde gösterir.",
@@ -228,6 +228,7 @@
   "ah_h_log": "Ne değişti",
   "ah_log_sure": "Ne kadar emin olduğunu söyler ve bir rakamın nasıl hesaplandığını gösterir.",
   "ah_log_across": "İşletme sahipleri birden çok hizmet için tek soru sorabilir.",
-  "ah_log_wrong": "Bir yanıtın yanlış olduğunu söyleyebilirsiniz; bir insan onu kontrol eder."
+  "ah_log_wrong": "Bir yanıtın yanlış olduğunu söyleyebilirsiniz; bir insan onu kontrol eder.",
+  "ah_log_people": "LynkOmni’deki insanlar, herkese açık yardımdaki yanıtların küçük bir örneğini kimin sorduğunu görmeden okur ve LynkAssist’in herhangi bir bölümünü hemen kapatabilir."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "833e1fc0d9861b7577314f3157810032e97c0613f218278a1c96e63e8ea5ce1b",
+ "source_sha256": "70ad81209b277f064f46233e0724d173fd6265d2bcd7dc500b7ba2641e17d368",
  "texts": {
   "hp_a_cant_sign_in_b1": "Nhân viên hỗ trợ và LynkAssist không bao giờ có thể hoàn tất việc khôi phục hay đổi thông tin đăng nhập thay bạn. Sau khi khôi phục, một số thao tác chờ 24 giờ để bảo vệ tài khoản của bạn.",
   "hp_a_cant_sign_in_s": "Chọn Không đăng nhập được? trên màn hình đăng nhập. Màn hình đó hiện các cách quay lại bạn đã thiết lập, cách mạnh nhất trước.",
@@ -228,6 +228,7 @@
   "ah_h_log": "Những gì đã thay đổi",
   "ah_log_sure": "Trợ lý nói mức độ chắc chắn và cho thấy số liệu được tính thế nào.",
   "ah_log_across": "Chủ sở hữu có thể đặt một câu hỏi cho nhiều dịch vụ.",
-  "ah_log_wrong": "Bạn có thể báo câu trả lời sai, và một người sẽ kiểm tra."
+  "ah_log_wrong": "Bạn có thể báo câu trả lời sai, và một người sẽ kiểm tra.",
+  "ah_log_people": "Nhân viên LynkOmni đọc một mẫu nhỏ câu trả lời từ trợ giúp công khai mà không thấy ai đã hỏi, và có thể tắt ngay bất kỳ phần nào của LynkAssist."
  }
 }

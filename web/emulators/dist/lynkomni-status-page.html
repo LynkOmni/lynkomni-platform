@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-0UGtfMN84r2SnV9wBQCNuUmLXv0hFwJkwcde4McOTj4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-rRWjFM2MQvxlOB/d0/TzXNIMpJR8RvBRfv6cUOUJ/+8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Service Status Page</title>
 <meta name="description" content="Interactive emulator of the public service status page: how every service is for the reader's country, what is happening now with each dated update and what still works, planned work, and every service A to Z with its last 90 days.">
@@ -5442,7 +5442,7 @@ function decide(actionId, a) {
     if (!x)
         return { run: false, needs: "refused", class: null, why: "as_why_not_registered" };
     const off = new Set(a.switched_off ?? []);
-    if (off.has(actionId) || off.has(x.area) || off.has(`country:${a.country ?? null}`))
+    if (off.has("all") || off.has(actionId) || off.has(x.area) || off.has(`country:${a.country ?? null}`))
         return { run: false, needs: "refused", class: null, why: "as_why_switched_off" };
     if (!x.roles.includes(a.role))
         return { run: false, needs: "refused", class: null, why: "as_why_role" };

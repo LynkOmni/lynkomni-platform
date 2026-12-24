@@ -20,6 +20,20 @@ ORDER = ["A", "B", "C", "D"]
 AUTOMATION_LEVEL = {k: v["level"] for k, v in REG["classes"].items()}
 
 
+_staff_off = frozenset                                          # what LynkOmni's own staff have switched off, for everyone
+
+
+def set_staff_off(lookup):
+    """services/assist_quality.py hands in its safety switches; they count at every decision and every answer."""
+    global _staff_off
+    _staff_off = lookup
+
+
+def is_off(action_id, country=None, switched_off=()):
+    """Has the owner, or LynkOmni's own staff, switched this off?"""
+    return bool({"all", action_id, ACTIONS[action_id]["area"], f"country:{country}"} & (set(switched_off) | _staff_off()))
+
+
 def _up(cls):
     return ORDER[min(ORDER.index(cls) + 1, len(ORDER) - 1)]
 
@@ -31,7 +45,7 @@ def decide(action_id, role, done_today=0, amount_minor=None, confirmed=False, fr
     a = ACTIONS.get(action_id)
     if a is None:
         return {"run": False, "needs": "refused", "why": "not in the LynkAssist register"}
-    if {action_id, a["area"], f"country:{country}"} & set(switched_off):
+    if is_off(action_id, country, switched_off):
         return {"run": False, "needs": "refused", "why": "switched off"}
     if role not in a["roles"]:
         return {"run": False, "needs": "refused", "why": f"a {role} may not do this"}
@@ -52,11 +66,13 @@ def decide(action_id, role, done_today=0, amount_minor=None, confirmed=False, fr
     return {"run": True, "class": cls, "needs": "none", "why": "allowed by the register", "undo": a["undo"]}
 
 
-def answer(topic, signed_in=False, fresh_check=False, role=None):
+def answer(topic, signed_in=False, fresh_check=False, role=None, language=None, country=None):
     """Who may be told what. Returns {"answer": bool, "class": n, "why": ...}."""
     t = REG["topics"].get(topic)
     if t is None:
         return {"answer": False, "class": None, "why": "I do not know; here is where to find out"}
+    if {"all", f"topic:{topic}", f"language:{language}", f"country:{country}"} & _staff_off():
+        return {"answer": False, "class": t["class"], "why": "switched off"}
     c = t["class"]
     if c == 5:
         return {"answer": False, "class": 5, "why": "never given out, to protect you"}

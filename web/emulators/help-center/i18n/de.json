@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "833e1fc0d9861b7577314f3157810032e97c0613f218278a1c96e63e8ea5ce1b",
+ "source_sha256": "70ad81209b277f064f46233e0724d173fd6265d2bcd7dc500b7ba2641e17d368",
  "texts": {
   "hp_a_cant_sign_in_b1": "Support-Mitarbeitende und LynkAssist können niemals eine Wiederherstellung abschließen oder Ihre Anmeldedaten für Sie ändern. Nach einer Wiederherstellung warten manche Aktionen 24 Stunden, um Ihr Konto zu schützen.",
   "hp_a_cant_sign_in_s": "Wählen Sie Anmeldung nicht möglich? auf dem Anmeldebildschirm. Dort stehen die Wege zurück, die Sie eingerichtet haben, der sicherste zuerst.",
@@ -228,6 +228,7 @@
   "ah_h_log": "Was sich geändert hat",
   "ah_log_sure": "Er sagt, wie sicher er ist, und zeigt, wie eine Zahl berechnet wurde.",
   "ah_log_across": "Inhaber können eine Frage über mehrere Dienste stellen.",
-  "ah_log_wrong": "Sie können sagen, dass eine Antwort falsch ist, und ein Mensch prüft sie."
+  "ah_log_wrong": "Sie können sagen, dass eine Antwort falsch ist, und ein Mensch prüft sie.",
+  "ah_log_people": "Menschen bei LynkOmni lesen eine kleine Auswahl von Antworten aus der öffentlichen Hilfe, ohne zu sehen, wer gefragt hat, und können jeden Teil von LynkAssist sofort ausschalten."
  }
 }

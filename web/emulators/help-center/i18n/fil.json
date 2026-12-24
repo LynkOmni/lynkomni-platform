@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "833e1fc0d9861b7577314f3157810032e97c0613f218278a1c96e63e8ea5ce1b",
+ "source_sha256": "70ad81209b277f064f46233e0724d173fd6265d2bcd7dc500b7ba2641e17d368",
  "texts": {
   "hp_a_cant_sign_in_b1": "Hindi kailanman makukumpleto ng support staff at ng LynkAssist ang recovery o mababago ang mga kredensyal mo para sa iyo. Pagkatapos ng recovery, naghihintay ng 24 oras ang ilang aksyon para protektahan ang account mo.",
   "hp_a_cant_sign_in_s": "Piliin ang Hindi makapag-sign in? sa screen ng pagpasok. Ipinapakita nito ang mga paraan ng pagbalik na itinakda mo, pinakamatibay muna.",
@@ -228,6 +228,7 @@
   "ah_h_log": "Ano ang nagbago",
   "ah_log_sure": "Sinasabi nito kung gaano ito katiyak at ipinapakita kung paano kinuwenta ang halaga.",
   "ah_log_across": "Makapagtatanong ang mga may-ari ng iisang tanong sa ilang serbisyo.",
-  "ah_log_wrong": "Masasabi mong mali ang isang sagot, at sinusuri ito ng isang tao."
+  "ah_log_wrong": "Masasabi mong mali ang isang sagot, at sinusuri ito ng isang tao.",
+  "ah_log_people": "Bumabasa ang mga tao sa LynkOmni ng maliit na sample ng mga sagot mula sa pampublikong tulong, nang hindi nakikita kung sino ang nagtanong, at kaya nilang i-off agad ang anumang bahagi ng LynkAssist."
  }
 }

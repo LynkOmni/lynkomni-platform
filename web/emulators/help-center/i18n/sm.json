@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "833e1fc0d9861b7577314f3157810032e97c0613f218278a1c96e63e8ea5ce1b",
+ "source_sha256": "70ad81209b277f064f46233e0724d173fd6265d2bcd7dc500b7ba2641e17d368",
  "texts": {
   "hp_a_cant_sign_in_b1": "E lē mafai lava e le aufaigaluega fesoasoani ma LynkAssist ona faʻamaeʻa se toe faʻafoʻisia pe sui au faʻamatalaga saini mo oe. A maeʻa se toe faʻafoʻisia, e faʻatali nisi gaioiga mo le 24 itula e puipui ai lau teugātupe.",
   "hp_a_cant_sign_in_s": "Filifili E lē mafai ona saini i totonu? i le lau e saini ai. E faʻaali mai ai auala e toe foʻi ai na e faʻatulagaina, e muamua le aupito mālosi.",
@@ -228,6 +228,7 @@
   "ah_h_log": "Mea ua suia",
   "ah_log_sure": "E taʻu mai lona mautinoa ma faʻaali mai le auala na maua ai se numera.",
   "ah_log_across": "E mafai e tagata e ana pisinisi ona fesili faʻatasi i ni auʻaunaga eseese.",
-  "ah_log_wrong": "E mafai ona e fai mai ua sese se tali, ma siaki e se tagata."
+  "ah_log_wrong": "E mafai ona e fai mai ua sese se tali, ma siaki e se tagata.",
+  "ah_log_people": "E faitau e tagata i LynkOmni se faataitaiga laʻititi o tali mai le fesoasoani lautele, e aunoa ma le iloa po o ai na fesili, ma e mafai ona latou tapē loa soʻo se vaega o LynkAssist."
  }
 }

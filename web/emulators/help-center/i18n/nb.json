@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "833e1fc0d9861b7577314f3157810032e97c0613f218278a1c96e63e8ea5ce1b",
+ "source_sha256": "70ad81209b277f064f46233e0724d173fd6265d2bcd7dc500b7ba2641e17d368",
  "texts": {
   "hp_a_cant_sign_in_b1": "Kundestøtte og LynkAssist kan aldri fullføre en gjenoppretting eller endre innloggingsopplysningene dine for deg. Etter en gjenoppretting venter noen handlinger 24 timer for å beskytte kontoen din.",
   "hp_a_cant_sign_in_s": "Velg Får du ikke logget inn? på innloggingsskjermen. Den viser veiene tilbake som du har satt opp, den sterkeste først.",
@@ -228,6 +228,7 @@
   "ah_h_log": "Hva som er endret",
   "ah_log_sure": "Den sier hvor sikker den er, og viser hvordan et tall ble regnet ut.",
   "ah_log_across": "Eiere kan stille ett spørsmål på tvers av flere tjenester.",
-  "ah_log_wrong": "Du kan si at et svar er feil, og en person sjekker det."
+  "ah_log_wrong": "Du kan si at et svar er feil, og en person sjekker det.",
+  "ah_log_people": "Folk i LynkOmni leser et lite utvalg svar fra den åpne hjelpen uten å se hvem som spurte, og kan slå av en hvilken som helst del av LynkAssist med en gang."
  }
 }
