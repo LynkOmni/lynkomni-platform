@@ -15,7 +15,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { CHAT } from "../../../ts/src/chat.generated.js";
-import { prepareSend } from "../../../ts/src/chatview.js";
+import { chatToEnd, prepareSend, setChatPictures } from "../../../ts/src/chatview.js";
 import { LiveSupport } from "../../../ts/src/supportlive.js";
 import type { SuAsk } from "../../../ts/src/supportlive.js";
 import { SupportAutomations } from "../../../ts/src/supportauto.js";
@@ -27,6 +27,7 @@ import { newWrDesk, wrongDeskAct, wrongDeskHtml } from "../../../ts/src/wrongvie
 import type { SudLook } from "../../../ts/src/supportdesk.js";
 
 declare const DATA: Build;
+setChatPictures(DATA.brand.identity);   // LynkAssist's and LynkSupport's profile pictures (CHAT IDENTITY 119)
 const STAGES = ["signed_in", "lock_screen", "duress", "morning", "at_risk", "waiting_for_person", "same_person", "opened_again", "evening", "wrong_answers"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage } = { online: true, fail: false, type: "shop", tier: "max", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "morning" };
@@ -122,7 +123,7 @@ function draw(): void {
   const m = el.querySelector<HTMLElement>(".hub-main"); if (m) m.scrollTop = keep;
   for (const w of el.querySelectorAll(".ch-who")) w.setAttribute("data-names", "off");      // the chat part already says what LynkAssist is
   const ad = document.getElementById("address"); if (ad) ad.textContent = `https://staff.lynkomni.com${place()}`;
-  wireNotices(el); pageWaiting(WAIT, { online: S.online, firstOpen: S.firstOpen }, el, t, draw);
+  wireNotices(el); chatToEnd(el); pageWaiting(WAIT, { online: S.online, firstOpen: S.firstOpen }, el, t, draw);
   TRAIL?.seen(); BAR?.();
 }
 function panel(): void {
