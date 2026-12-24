@@ -220,7 +220,8 @@
   "first_call_minutes": 0,
   "again_minutes": 5,
   "move_up_after_calls": 2,
-  "note": "the place may set shorter waits, never longer"
+  "quiet_minutes": 10,
+  "note": "the place may set shorter waits, never longer; quiet_minutes: how long someone who is on the way may say nothing before they are called again, and twice as long before everybody is (LIVE ALERTS, a sample until the clinical safety officer sets it)"
  },
  "counts": {
   "smallest_group": 5

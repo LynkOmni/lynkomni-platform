@@ -4,6 +4,7 @@
  *  person at the gate, approves with their own PIN and a reason; one reported stolen never leaves. The person decides: LynkOmni
  *  never opens or closes a barrier by itself. The real engine is ts/src/gatepostlive.ts LiveGatePost; an alarm is an incident of
  *  ts/src/sentrylive.ts. No plate, name or place is in an event. Works with no connection. Sample data only. */
+import { alertNoteHtml } from "../../../ts/src/alertcard.js";
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
@@ -107,7 +108,7 @@ function unitView(): string {
       ${G.checked ? "" : `<div class="acts"><button class="primary" data-act="check"${G.same === null ? " disabled" : ""}>${esc(t("gpo_check"))}</button></div>`}</section>` : "";
   const ready = !p || G.checked, bad = ready ? P.check(id, seen()) : [];
   const result = !ready ? "" : !bad.length ? `${noticeHtml(t, { level: "success", text: t("gpo_ok") })}<div class="acts"><button class="primary" data-act="out">${esc(t("gpo_let_out"))}</button></div>`
-    : `${bad.map((x) => noticeHtml(t, { level: "warning", text: why(x) })).join("")}<div class="acts"><button class="primary" data-act="hold">${esc(t("gpo_hold"))}</button>${bad.includes("theft_mode") ? "" : `<button class="secondary" data-act="ask">${esc(t("gpo_allow"))}</button>`}</div>`;
+    : `${bad.map((x) => alertNoteHtml(t, { word: "please_check", text: why(x) })).join("")}<div class="acts"><button class="primary" data-act="hold">${esc(t("gpo_hold"))}</button>${bad.includes("theft_mode") ? "" : `<button class="secondary" data-act="ask">${esc(t("gpo_allow"))}</button>`}</div>`;
   return `${head}${p ? `<p>${esc(windowOf(id))}</p>` : ""}${h ? `<p><span class="tag">${esc(t("gpo_held", { time: clock(h) }))}</span></p>` : ""}${ask}${result}${G.sure ? `<div class="card" role="alertdialog" aria-labelledby="gSure"><h3 id="gSure">${esc(t("gpo_sure"))}</h3><div class="acts"><button class="primary" data-act="passed:yes">${esc(t("ppl_sv_yes"))}</button><button class="secondary" data-act="passed:no">${esc(t("ppl_sv_no"))}</button></div></div>` : `<div class="acts"><button class="secondary" data-act="passed:ask">${esc(t("gpo_unchecked"))}</button></div>`}`;
 }
 /** A manager or the owner, never the person at the gate, with a reason and their own PIN on this tablet. */

@@ -242,6 +242,20 @@
       "area": "safety",
       "status": "built",
       "build_section": "7B"
+    },
+    {
+      "id": "live_alerts",
+      "what": "LIVE ALERTS on the health tablets: a patient who needs someone now, when it comes and again at each call until somebody is on the way; never in the quiet duress view",
+      "emulators": [
+        "health-clinic",
+        "health-laboratory"
+      ],
+      "switch": "Volume only (Sounds and vibration: low, medium or high); a safety alert always sounds",
+      "controls": "manager",
+      "can_turn_off": false,
+      "area": "safety",
+      "status": "built",
+      "build_section": "9C"
     }
   ]
 }

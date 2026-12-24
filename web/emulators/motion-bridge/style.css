@@ -43,6 +43,6 @@
 /* Man overboard: one red button on every screen, the lock screen included */
 .tscreen .mobbtn { min-block-size: var(--touch-target); padding: 8px 16px; border-radius: var(--radius-control); border: 2px solid var(--status-danger-border); background: var(--status-danger-bg); color: var(--text-primary); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .tscreen .mobbar { padding: 8px 14px 0; display: grid; }
-.tscreen .mob { border: 2px solid var(--status-danger-border); background: var(--status-danger-bg); } .tscreen .mob .big { font: 700 22px/1.3 var(--font-heading); }
+.tscreen .mob { border-inline-start: 6px solid var(--status-danger-text); } .tscreen .mob .big { font: 700 22px/1.3 var(--font-heading); }
 .tscreen .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; align-items: start; }
 .tscreen .field select { min-block-size: 48px; padding: 8px 10px; border-radius: var(--radius-control); border: 1px solid var(--border-strong); background: var(--bg-base); color: var(--text-primary); font: inherit; }

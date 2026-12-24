@@ -19,6 +19,12 @@ import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 import { turnDevice } from "../../../ts/src/turn.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
+import { alertNoteHtml, alertTagHtml, AlertBell, alertRing } from "../../../ts/src/alertcard.js";
+import { medAlertAct, medAlertCards, medAlertsHtml } from "../../../ts/src/medalert.js";
+import type { MedAlertBox, MedAlertHost } from "../../../ts/src/medalert.js";
+import { loadPrefs } from "../../../ts/src/soundprefs.js";
+import { feelFor } from "../../../ts/src/notify.js";
+import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
 import { LiveMed } from "../../../ts/src/medcare.js";
 import type { MedOp, MedRole } from "../../../ts/src/medcare.js";
 import { HwSim, hardwareLineHtml, hardwarePanelHtml, intakeSheetHtml } from "../../../ts/src/hardware.js";
@@ -111,13 +117,22 @@ const notice = (): string => (S.msg ? noticeHtml(t, { level: S.msg.level, text: 
 const tag = (word: string): string => `<span class="tag">${esc(word)}</span>`;
 const tickBox = (id: string, label: string): string => `<label class="tick"><input type="checkbox" data-tick="${id}"${S.tick[id] ? " checked" : ""}><span>${esc(label)}</span></label>`;
 const stateWord = (x: MedLabLine): string => t(x.state === "to_take" ? "lb_s_to_take" : x.state === "taken" ? "lb_s_taken" : x.state === "here" ? "lb_s_here" : x.state === "to_check" ? "lb_s_check" : x.state === "away" ? "lb_s_away" : "lb_done");
-const lateTag = (x: MedLabLine): string => (x.late ? `<span class="tri tri-red">${icon("ui-warning")}${esc(t("lb_late"))}</span>` : "");
+const lateTag = (x: MedLabLine): string => (x.late ? alertTagHtml(t, "overdue") : "");
 const whyWord = (w: string): string => t(w === "no_label" ? "lb_w_label" : w === "too_little" ? "lb_w_little" : w === "broken" ? "lb_w_broken" : "lb_w_old");
 const WHYS = ["no_label", "too_little", "broken", "too_old"] as const;
 const usualLine = (x: string): string => { const u = medSampleTest(x).usual; return t("lb_usual", { low: bare(x, u.low), high: val(x, u.high) }); };
 const usualTag = (x: string, v: number): string => { const u = L.usual(x, v); return M.danger(x, v) ? `<span class="tri tri-red">${icon("ui-warning")}${esc(t("lb_danger"))}</span>` : u === "usual" ? "" : `<span class="tri tri-yellow">${esc(t(u === "below" ? "lb_below" : "lb_above"))}</span>`; };
-/** Dangerous results call the clinicians from here too, so the laboratory sees that somebody is on the way. */
-const calls = (): string => (hidden() ? "" : M.chase(["ama", "nia"]).map((x) => { const o = M.orders().find((y) => y.id === x.order)!; return noticeHtml(t, { level: "error", text: t("lb_critical", { name: name(x.p), test: testWord(o.test), n: val(o.test, o.result ?? 0) }), how: t("lb_critical_wait", { n: num(x.waited), name: who(x.call) }), ...(M.can(me(), "confirm") ? { fix: { label: t("lb_seen_it"), act: `seen:${x.order}` } } : {}) }); }).join(""));
+/** A dangerous result calls the clinicians on whatever page they are, until somebody says what was done (LIVE ALERTS). */
+let BOX: MedAlertBox | null = null; const BELL = new AlertBell();
+const host = (): MedAlertHost => ({ t, me: me(), line: ["ama", "nia"], people: [...TEAM, ...CARE], name: who, num, when: (m) => C.clock(m * 60_000), text: (o) => t("lb_critical", { name: name(o.p), test: testWord(o.test), n: val(o.test, o.result ?? 0) }), typed: S.f.al_text ?? "", box: BOX });
+const calls = (): string => (!hidden() ? medAlertsHtml(M, host()) : "");
+/** It sounds when it comes and at each call; never in the quiet duress view. A minute that passes is shown at once, but never while somebody types. */
+let MINUTE = 0;
+function ringNow(): void {
+  if (!GATE.open || !(!hidden())) return;
+  const s = BELL.due(medAlertCards(M, host())); if (s) alertRing(feelFor(s, { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[loadPrefs().volume] ?? 0.06);
+  if (now() !== MINUTE) { const f = document.activeElement; MINUTE = now(); if (!(f && $("#screen").contains(f) && /^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName)) && M.dangerous([]).length) draw(); }
+}
 function todo(): string {
   const lab = role() === "laboratory", all = hidden() ? [] : L.waiting().filter((x) => lab || x.state === "to_take" || x.state === "taken"), tubes = lab ? L.waiting().filter((x) => x.state === "taken" || x.state === "here").map((x) => x.no!).slice(0, 2) : [];
   return `<h2>${esc(t("lb_todo"))} <span class="count">${esc(num(all.length))}</span></h2>${notice()}
@@ -129,7 +144,7 @@ const label = (x: MedLabLine): string => `<div class="rxlabel"><strong>${esc(x.n
 function one(): string {
   const x = hidden() ? undefined : L.one(S.id); if (!x) return todo();
   const o = x.order, test = medSampleTest(o.test), lab = role() === "laboratory", before = L.before(o.id), head = `<button class="link" data-act="back">${icon("ui-arrow-left")}${esc(t("back"))}</button><h2>${esc(`${name(o.p)} · ${testWord(o.test)}`)}</h2>${notice()}
-    <p class="acts"><span class="tag">${esc(stateWord(x))}</span>${lateTag(x)}</p><p class="sub">${esc([t("lb_asked_by", { name: who(o.by) }), x.no ?? "", x.place ?? ""].filter(Boolean).join(" · "))}</p>${x.refused ? noticeHtml(t, { level: "warning", text: `${t("lb_cannot")}: ${whyWord(x.refused)}`, how: t("lb_take_new") }) : ""}`;
+    <p class="acts"><span class="tag">${esc(stateWord(x))}</span>${lateTag(x)}</p><p class="sub">${esc([t("lb_asked_by", { name: who(o.by) }), x.no ?? "", x.place ?? ""].filter(Boolean).join(" · "))}</p>${x.refused ? alertNoteHtml(t, { word: "please_check", text: `${t("lb_cannot")}: ${whyWord(x.refused)}`, how: t("lb_take_new") }) : ""}`;
   if (x.state === "to_take") return `${head}${card("take", t("lb_take"), `${tickBox("asked", t("lb_name_asked"))}<div class="acts">${btn("take", t("lb_take"), true)}</div>`)}`;
   const tube = card("tube", t("lb_number"), `${label(x)}<div class="acts"><button class="secondary" data-act="print">${esc(t("lb_print"))}</button></div>${S.printed === o.id ? `<p class="ok">${icon("ui-check")} ${esc(t("done"))}</p>` : ""}`);
   if (!lab) return `${head}${tube}`;
@@ -139,11 +154,11 @@ function one(): string {
   const enter = (word: string, main: boolean): string => `<div class="inline">${field("value", `${t("lb_result")} (${test.unit})`, bare(o.test, test.usual.low), { max: 8 })}${btn("enter", word, main)}</div>`;
   if (x.state === "away") return `${head}${tube}${card("back", t("lb_came_back"), `${info}${enter(t("lb_save"), true)}`)}${refuse}`;
   const wait = ready || x.from === "away" ? "" : noticeHtml(t, { level: "error", text: t("lb_control_first"), fix: { label: t("lb_controls"), act: "view:control" } });
-  if (x.state === "to_check") { const again = L.lookAgain(o.id); return `${head}${wait}${card("check", t("lb_s_check"), `<p class="big">${esc(val(o.test, x.value!))} ${usualTag(o.test, x.value!)}</p>${info}${again ? `${noticeHtml(t, { level: "warning", text: t("lb_look"), how: t("lb_look_how") })}${tickBox("looked", t("lb_looked"))}` : ""}<div class="acts">${btn("release", t("lb_release"), true)}</div>`)}${card("type", t("lb_correct"), enter(t("lb_save"), false))}${refuse}`; }
+  if (x.state === "to_check") { const again = L.lookAgain(o.id); return `${head}${wait}${card("check", t("lb_s_check"), `<p class="big">${esc(val(o.test, x.value!))} ${usualTag(o.test, x.value!)}</p>${info}${again ? `${alertNoteHtml(t, { word: "please_check", text: t("lb_look"), how: t("lb_look_how") })}${tickBox("looked", t("lb_looked"))}` : ""}<div class="acts">${btn("release", t("lb_release"), true)}</div>`)}${card("type", t("lb_correct"), enter(t("lb_save"), false))}${refuse}`; }
   return `${head}${wait || card("type", t("lb_result"), `${info}${enter(t("lb_save"), true)}`)}${card("away", t("lb_other_lab"), `<div class="inline">${field("place", t("lb_which_lab"), t("lb_p_lake"), { max: 80 })}${btn("away", t("lb_send"))}</div>`)}${refuse}${tube}`;
 }
 function control(): string {
-  return `<h2>${esc(t("lb_controls"))}</h2><p class="sub">${esc(t("lb_control_note"))}</p>${notice()}${hidden() ? "" : MED_SAMPLE_TESTS.map((x) => { const c = L.lastControl(x.id), ok = L.ready(x.id); return card(`q${x.id}`, testWord(x.id), `<p>${ok ? `<span class="tri tri-green">${icon("ui-check")}${esc(t("lb_passed"))}</span>` : c && !c.passed ? `<span class="tri tri-red">${icon("ui-warning")}${esc(t("lb_failed"))}</span>` : `<span class="tri">${esc(t("lb_control_first"))}</span>`} <span class="sub">${c ? esc(`${val(x.id, c.value)} · ${who(c.by)} · ${C.date(c.at * 60_000)}, ${C.clock(c.at * 60_000)}`) : ""}</span></p>
+  return `<h2>${esc(t("lb_controls"))}</h2><p class="sub">${esc(t("lb_control_note"))}</p>${notice()}${hidden() ? "" : MED_SAMPLE_TESTS.map((x) => { const c = L.lastControl(x.id), ok = L.ready(x.id); return card(`q${x.id}`, testWord(x.id), `<p>${ok ? `<span class="tri tri-green">${icon("ui-check")}${esc(t("lb_passed"))}</span>` : c && !c.passed ? `<span class="tri tri-orange">${icon("ui-warning")}${esc(t("lb_failed"))}</span>` : `<span class="tri">${esc(t("lb_control_first"))}</span>`} <span class="sub">${c ? esc(`${val(x.id, c.value)} · ${who(c.by)} · ${C.date(c.at * 60_000)}, ${C.clock(c.at * 60_000)}`) : ""}</span></p>
     <div class="inline">${field(`c_${x.id}`, medKeepOrder(`${bare(x.id, x.control.low)} – ${bare(x.id, x.control.high)} ${x.unit}`, W.dir()), bare(x.id, x.control.low), { max: 8 })}${btn(`control:${x.id}`, t("lb_save"), !ok)}</div>`); }).join("")}`;
 }
 function machine(): string {
@@ -152,7 +167,7 @@ function machine(): string {
 }
 function doneList(): string {
   const all = hidden() ? [] : L.released().slice(0, 20);
-  return `<h2>${esc(t("lb_done"))}</h2>${notice()}${all.length ? `<ul data-order="fixed" data-why="time_size">${all.map((x) => { const o = x.order, fx = L.fixed(o.id).at(-1); return `<li class="card"><div class="row"><div><strong>${esc(`${name(o.p)} · ${testWord(o.test)}`)}</strong><span>${esc(val(o.test, o.result ?? 0))} ${usualTag(o.test, o.result ?? 0)}</span>${fx ? `<span class="sub">${esc(`${t("lb_was", { n: val(o.test, fx.was) })} ${fx.why}`)}</span>` : ""}</div><span class="tag">${esc(o.confirmed ? t("lb_seen_by", { name: who(o.confirmed.by) }) : t(o.critical ? "lb_calling" : "lb_not_seen"))}</span></div>
+  return `<h2>${esc(t("lb_done"))}</h2>${notice()}${all.length ? `<ul data-order="fixed" data-why="time_size">${all.map((x) => { const o = x.order, fx = L.fixed(o.id).at(-1); return `<li class="card"><div class="row"><div><strong>${esc(`${name(o.p)} · ${testWord(o.test)}`)}</strong><span>${esc(val(o.test, o.result ?? 0))} ${usualTag(o.test, o.result ?? 0)}</span>${fx ? `<span class="sub">${esc(`${t("lb_was", { n: val(o.test, fx.was) })} ${fx.why}`)}</span>` : ""}</div>${o.critical && !o.steps.some((x) => x.what === "done") ? alertTagHtml(t, "urgent") : `<span class="tag">${esc(o.confirmed ? t("lb_seen_by", { name: who(o.confirmed.by) }) : t("lb_not_seen"))}</span>`}</div>
     ${S.open === o.id ? `<div class="inline">${field("fixv", `${t("lb_right_value")} (${medSampleTest(o.test).unit})`, bare(o.test, o.result ?? 0), { max: 8 })}${field("fixw", t("lb_reason"), t("lb_fix_hint"), { max: 200 })}${btn(`fix:${o.id}`, t("lb_save"), true)}</div>` : `<div class="acts"><button class="secondary" data-act="openfix:${esc(o.id)}">${esc(t("lb_correct"))}</button></div>`}</li>`; }).join("")}</ul>` : `<p class="sub">${esc(t("lb_none"))}</p>`}`;
 }
 
@@ -193,6 +208,7 @@ function act(a: string): void {
   if (a.startsWith("emk:")) { const [, k, v] = a.split(":"); if (k === "intake") HW.open(v!, "file"); else if (k === "paper") HW.open(v!, "paper"); else if (k === "fisample") HW.sample(v === "program" ? "program" : "good"); else if (k === "fisend") HW.send(S.online); else if (k === "ficlose") HW.close(); draw(); return; }
   if (GATE.act(a)) { if (!GATE.open) { fresh(); S.id = ""; S.view = "todo"; HW.close(); } draw(); return; }
   if (!GATE.open || (hidden() && !a.startsWith("view:"))) { draw(); return; }
+  { const r = medAlertAct(M, me(), a, S.f.al_text ?? ""); if (r) { BOX = r.box; if (!BOX) delete S.f.al_text; if (r.wrote) S.msg = null; tell(); draw(); return; } }
   const i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1), u = me(), f = (x: string): string => (S.f[x] ?? "").trim();
   const go = (r: { ok: boolean; why?: string }, box = "value", ...clear: string[]): boolean => { if (r.ok) done(...clear); else refused(r.why ?? "", box); return r.ok; };
   const read = (box: string, x: string): number | null => { const n = medValueRead(plain(f(box)), medSampleTest(x).places); if (n === null) need(box); return n; };
@@ -237,7 +253,7 @@ function main(): void {
   const typed = (e: Event): void => { const el = e.target as HTMLInputElement; if (e.type === "input" && DSH.input(el)) return; const q = el.dataset?.["tick"]; if (q) { S.tick[q] = el.checked; return; } const k = el.dataset?.["field"]; if (k) S.f[k] = e.type === "input" && el.tagName === "INPUT" ? el.value.slice(0, 300) : el.value; };
   document.addEventListener("input", typed); document.addEventListener("change", typed);
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (c.dataset["kit"]?.startsWith("hw:")) { HW.set(c.dataset["kit"].slice(3), c.value); draw(); return; } if (DEV.change(c)) { panel(); draw(); return; } if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) draw(); }, 400);
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) draw(); ringNow(); }, 400);
   new DeviceKeyboard(() => document.getElementById("screen"), (k) => t(k), () => DM.touch());
   REFIT = fitRig($("#rig"), 760); turnNow();
 }
