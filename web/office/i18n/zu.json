@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "2f5e959d8905227ef830fd041e4c298c71f00bc09bcdf5f7c910c2d431312300",
+ "source_sha256": "7575052e789d91d8c7f96abb8b25297ca8167fa551eca4d6dc24ffc3b183981f",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -7920,7 +7920,7 @@
   "so_hint_taxno": "123456789",
   "so_hint_terms": "30",
   "so_hold_limit": "Kudlula umkhawulo wesikweletu",
-  "so_hold_manual_hold": "Kumisiwe",
+  "so_hold_manual_hold": "Kubanjiwe",
   "so_hold_overdue": "Kukhona okubambezelekile",
   "so_invoice": "Yenza i-invoyisi yalokho okulethiwe",
   "so_invoices_h": "Ama-invoyisi avela kuma-oda",
@@ -8595,6 +8595,21 @@
   "wh_with_expiry": "Inosuku lokuphelelwa",
   "wh_write_off_rule": "Ukususa isitoko kulinda umphathi noma umnikazi, hhayi lowo ocelayo.",
   "wh_write_offs": "Isitoko esisusiwe",
-  "wh_yes": "Yebo"
+  "wh_yes": "Yebo",
+  "so_why_not_sent": "Lelo qoqo noma leyo nombolo ye-serial ayikho kulokhu kulethwa.",
+  "sr_why_conflict_award": "Umuntu omemezele ukungqubuzana nalo mhlinzeki akakwazi ukumncoma noma ukumgunyaza.",
+  "st_why_short": "Okukhululekile lapha kungaphansi kwalokho.",
+  "wh_lot_all": "Konke okungenile kutholakele: {n}.",
+  "wh_lot_missing": "Akutholakalanga: {n}. Bala izindawo ezingenhla.",
+  "wh_lot_where": "Lapho kukhona khona lonke iqoqo {code}",
+  "wh_mv_to_production": "Kusetshenziswe ekukhiqizeni",
+  "wh_ok_recall": "Iqoqo {code} manje libanjwe yonke indawo.",
+  "wh_ok_recall_end": "Iqoqo {code} lingasetshenziswa futhi.",
+  "wh_on_hold": "Kubanjiwe",
+  "wh_recall": "Bamba leli qoqo yonke indawo",
+  "wh_recall_end": "Yeka leli qoqo",
+  "wh_recall_on": "Kubanjwe yonke indawo kusukela {day}: {why}",
+  "wh_recall_rule": "Iqoqo elibanjiwe alisetshenziswa, alihanjiswa futhi alilethwa. Omunye umuntu kufanele aliyeke futhi.",
+  "wh_why_count_again": "Isitokwe sinyakazile kusukela kulokhu kubala. Kwenqabe bese uyabala futhi."
  }
 }

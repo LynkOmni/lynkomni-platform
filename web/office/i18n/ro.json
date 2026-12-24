@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "2f5e959d8905227ef830fd041e4c298c71f00bc09bcdf5f7c910c2d431312300",
+ "source_sha256": "7575052e789d91d8c7f96abb8b25297ca8167fa551eca4d6dc24ffc3b183981f",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -8595,6 +8595,21 @@
   "wh_with_expiry": "Cu dată de expirare",
   "wh_write_off_rule": "O scoatere din evidență așteaptă un manager sau proprietarul, niciodată persoana care cere.",
   "wh_write_offs": "Anulări de creanțe",
-  "wh_yes": "Da"
+  "wh_yes": "Da",
+  "so_why_not_sent": "Acel lot sau număr de serie nu a fost în această livrare.",
+  "sr_why_conflict_award": "Cine a declarat un conflict cu acest furnizor nu îl poate recomanda sau aproba.",
+  "st_why_short": "Aici este disponibil mai puțin de atât.",
+  "wh_lot_all": "Tot ce a intrat este găsit: {n}.",
+  "wh_lot_missing": "Negăsit: {n}. Numărați locurile de mai sus.",
+  "wh_lot_where": "Unde se află tot lotul {code}",
+  "wh_mv_to_production": "Folosit în producție",
+  "wh_ok_recall": "Lotul {code} este acum blocat peste tot.",
+  "wh_ok_recall_end": "Lotul {code} poate fi folosit din nou.",
+  "wh_on_hold": "Blocat",
+  "wh_recall": "Blochează acest lot peste tot",
+  "wh_recall_end": "Deblochează acest lot",
+  "wh_recall_on": "Blocat peste tot din {day}: {why}",
+  "wh_recall_rule": "Nimic nu folosește, mută sau livrează un lot blocat. Altcineva trebuie să îl deblocheze.",
+  "wh_why_count_again": "Stocul s-a schimbat după acest inventar. Respingeți-l și numărați din nou."
  }
 }

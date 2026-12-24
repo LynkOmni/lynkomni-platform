@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "2f5e959d8905227ef830fd041e4c298c71f00bc09bcdf5f7c910c2d431312300",
+ "source_sha256": "7575052e789d91d8c7f96abb8b25297ca8167fa551eca4d6dc24ffc3b183981f",
  "texts": {
   "acl_accounts_added": "{n} ሂሳቦች ታክለዋል።",
   "acl_accounts_how": "የሚፈልጉትን ያህል ሂሳቦች ያክሉ፦ በእያንዳንዱ ረድፍ አንድ ይጻፉ፣ ረድፎችን ያክሉ ወይም ከተመን ሉህ ይለጥፏቸው።",
@@ -8595,6 +8595,21 @@
   "wh_with_expiry": "የማብቂያ ቀን ያለው",
   "wh_write_off_rule": "ስረዛ ሥራ አስኪያጅን ወይም ባለቤቱን ይጠብቃል፣ ጠያቂውን ፈጽሞ አይደለም።",
   "wh_write_offs": "ስረዛዎች",
-  "wh_yes": "አዎ"
+  "wh_yes": "አዎ",
+  "so_why_not_sent": "ያ ስብስብ ወይም ተከታታይ ቁጥር በዚህ አቅርቦት ውስጥ አልነበረም።",
+  "sr_why_conflict_award": "ከዚህ አቅራቢ ጋር ግጭት ያሳወቀ ሰው ሊመክረው ወይም ሊያጸድቀው አይችልም።",
+  "st_why_short": "እዚህ ነፃ ያለው ከዚያ ያነሰ ነው።",
+  "wh_lot_all": "የገባው ሁሉ ተገኝቷል፦ {n}።",
+  "wh_lot_missing": "ያልተገኘ፦ {n}። ከላይ ያሉትን ቦታዎች ይቁጠሩ።",
+  "wh_lot_where": "ስብስብ {code} ሁሉ የት እንዳለ",
+  "wh_mv_to_production": "ለምርት የዋለ",
+  "wh_ok_recall": "ስብስብ {code} አሁን በሁሉም ቦታ ታግዷል።",
+  "wh_ok_recall_end": "ስብስብ {code} እንደገና ሊሠራበት ይችላል።",
+  "wh_on_hold": "ታግዷል",
+  "wh_recall": "ይህን ስብስብ በሁሉም ቦታ ያግዱ",
+  "wh_recall_end": "የዚህን ስብስብ እገዳ አንሳ",
+  "wh_recall_on": "ከ{day} ጀምሮ በሁሉም ቦታ ታግዷል፦ {why}",
+  "wh_recall_rule": "የታገደ ስብስብ አይሠራበትም፣ አይንቀሳቀስም፣ አይደርስም። ሌላ ሰው እገዳውን ማንሳት አለበት።",
+  "wh_why_count_again": "ከዚህ ቆጠራ በኋላ ክምችቱ ተንቀሳቅሷል። ውድቅ ያድርጉትና እንደገና ይቁጠሩ።"
  }
 }

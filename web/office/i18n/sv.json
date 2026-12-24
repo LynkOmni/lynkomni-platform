@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "2f5e959d8905227ef830fd041e4c298c71f00bc09bcdf5f7c910c2d431312300",
+ "source_sha256": "7575052e789d91d8c7f96abb8b25297ca8167fa551eca4d6dc24ffc3b183981f",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -7920,7 +7920,7 @@
   "so_hint_taxno": "123456789",
   "so_hint_terms": "30",
   "so_hold_limit": "Över kreditgränsen",
-  "so_hold_manual_hold": "Spärrad",
+  "so_hold_manual_hold": "Spärrat",
   "so_hold_overdue": "Något är sent",
   "so_invoice": "Fakturera det som levererats",
   "so_invoices_h": "Fakturor från ordrar",
@@ -8595,6 +8595,21 @@
   "wh_with_expiry": "Med utgångsdatum",
   "wh_write_off_rule": "En avskrivning väntar på en chef eller ägaren, aldrig den som frågar.",
   "wh_write_offs": "Avskrivningar av fordringar",
-  "wh_yes": "Ja"
+  "wh_yes": "Ja",
+  "so_why_not_sent": "Det partiet eller serienumret fanns inte i den här leveransen.",
+  "sr_why_conflict_award": "Den som har uppgett jäv mot den här leverantören kan inte rekommendera eller godkänna den.",
+  "st_why_short": "Det finns mindre än så ledigt här.",
+  "wh_lot_all": "Allt som kom in är redovisat: {n}.",
+  "wh_lot_missing": "Inte redovisat: {n}. Räkna platserna ovan.",
+  "wh_lot_where": "Var hela parti {code} finns",
+  "wh_mv_to_production": "Använt i produktion",
+  "wh_ok_recall": "Parti {code} är nu spärrat överallt.",
+  "wh_ok_recall_end": "Parti {code} kan användas igen.",
+  "wh_on_hold": "Spärrat",
+  "wh_recall": "Spärra det här partiet överallt",
+  "wh_recall_end": "Släpp det här partiet",
+  "wh_recall_on": "Spärrat överallt sedan {day}: {why}",
+  "wh_recall_rule": "Ett spärrat parti används, flyttas eller levereras inte. Någon annan måste släppa det.",
+  "wh_why_count_again": "Lagret har ändrats sedan den här inventeringen. Avslå den och räkna igen."
  }
 }

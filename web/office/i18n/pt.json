@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "2f5e959d8905227ef830fd041e4c298c71f00bc09bcdf5f7c910c2d431312300",
+ "source_sha256": "7575052e789d91d8c7f96abb8b25297ca8167fa551eca4d6dc24ffc3b183981f",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -8595,6 +8595,21 @@
   "wh_with_expiry": "Com data de validade",
   "wh_write_off_rule": "Um abate espera por um responsável ou pelo proprietário, nunca por quem o pede.",
   "wh_write_offs": "Abates",
-  "wh_yes": "Sim"
+  "wh_yes": "Sim",
+  "so_why_not_sent": "Esse lote ou número de série não estava nesta entrega.",
+  "sr_why_conflict_award": "Quem declarou um conflito com este fornecedor não o pode recomendar nem aprovar.",
+  "st_why_short": "Há menos do que isso disponível aqui.",
+  "wh_lot_all": "Tudo o que entrou está localizado: {n}.",
+  "wh_lot_missing": "Por localizar: {n}. Conte os locais acima.",
+  "wh_lot_where": "Onde está todo o lote {code}",
+  "wh_mv_to_production": "Usado na produção",
+  "wh_ok_recall": "O lote {code} está agora bloqueado em todo o lado.",
+  "wh_ok_recall_end": "O lote {code} pode voltar a ser usado.",
+  "wh_on_hold": "Bloqueado",
+  "wh_recall": "Bloquear este lote em todo o lado",
+  "wh_recall_end": "Libertar este lote",
+  "wh_recall_on": "Bloqueado em todo o lado desde {day}: {why}",
+  "wh_recall_rule": "Nada usa, move ou entrega um lote bloqueado. Outra pessoa tem de o libertar.",
+  "wh_why_count_again": "O stock mudou desde este inventário. Rejeite-o e conte de novo."
  }
 }

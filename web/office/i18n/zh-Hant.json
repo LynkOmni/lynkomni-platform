@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "2f5e959d8905227ef830fd041e4c298c71f00bc09bcdf5f7c910c2d431312300",
+ "source_sha256": "7575052e789d91d8c7f96abb8b25297ca8167fa551eca4d6dc24ffc3b183981f",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -7920,7 +7920,7 @@
   "so_hint_taxno": "123456789",
   "so_hint_terms": "30",
   "so_hold_limit": "超出信用額度",
-  "so_hold_manual_hold": "已暫停",
+  "so_hold_manual_hold": "已扣留",
   "so_hold_overdue": "有款項逾期",
   "so_invoice": "為已出貨部分開發票",
   "so_invoices_h": "訂單發票",
@@ -8595,6 +8595,21 @@
   "wh_with_expiry": "有到期日",
   "wh_write_off_rule": "報廢等待經理或所有者批准，絕不由申請人批准。",
   "wh_write_offs": "報廢",
-  "wh_yes": "是"
+  "wh_yes": "是",
+  "so_why_not_sent": "該批次或序列號不在這次交貨中。",
+  "sr_why_conflict_award": "宣告與這個供應商有衝突的人不能推薦或核准它。",
+  "st_why_short": "這裡可用的數量沒有那麼多。",
+  "wh_lot_all": "入庫的全部都已找到：{n}。",
+  "wh_lot_missing": "尚未找到：{n}。請清點上面的地點。",
+  "wh_lot_where": "批次 {code} 的全部去向",
+  "wh_mv_to_production": "用於生產",
+  "wh_ok_recall": "批次 {code} 現已在所有地方扣留。",
+  "wh_ok_recall_end": "批次 {code} 可以再次使用。",
+  "wh_on_hold": "已扣留",
+  "wh_recall": "在所有地方扣留此批次",
+  "wh_recall_end": "解除此批次的扣留",
+  "wh_recall_on": "自 {day} 起在所有地方扣留：{why}",
+  "wh_recall_rule": "被扣留的批次不會被使用、移動或交付。必須由另一個人解除扣留。",
+  "wh_why_count_again": "這次盤點之後庫存有變動。請拒絕它並重新盤點。"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "2f5e959d8905227ef830fd041e4c298c71f00bc09bcdf5f7c910c2d431312300",
+ "source_sha256": "7575052e789d91d8c7f96abb8b25297ca8167fa551eca4d6dc24ffc3b183981f",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -7920,7 +7920,7 @@
   "so_hint_taxno": "123456789",
   "so_hint_terms": "30",
   "so_hold_limit": "Manu limitemanta aswan",
-  "so_hold_manual_hold": "Harkasqa",
+  "so_hold_manual_hold": "Hark'asqa",
   "so_hold_overdue": "Imapas tardachkan",
   "so_invoice": "Apachisqata facturay",
   "so_invoices_h": "Mañakuykunamanta facturakuna",
@@ -8595,6 +8595,21 @@
   "wh_with_expiry": "Tukukuy p'unchawniyuq",
   "wh_write_off_rule": "Qulluyqa huk kamachiqta utaq dueñota suyan, manam hayk'appas mañakuqtachu.",
   "wh_write_offs": "Manukunata pichay",
-  "wh_yes": "Arí"
+  "wh_yes": "Arí",
+  "so_why_not_sent": "Chay huñu utaq serie yupay manam kay apachiypichu karqan.",
+  "sr_why_conflict_award": "Kay qumuqwan conflictoyuq kasqanta niq runaqa manam payta yuyaychaytachu nitaq uyaykuytachu atin.",
+  "st_why_short": "Kaypi aswan pisillam libre kachkan.",
+  "wh_lot_all": "Llapan yaykumuqqa tarisqañam: {n}.",
+  "wh_lot_missing": "Manaraq tarisqa: {n}. Hawapi kaq kitikunata yupay.",
+  "wh_lot_where": "Maypim kachkan llapan huñu {code}",
+  "wh_mv_to_production": "Ruraypi apaykachasqa",
+  "wh_ok_recall": "Huñu {code} kunanqa maypipas hark'asqam.",
+  "wh_ok_recall_end": "Huñu {code} watiqmanta apaykachay atikunmi.",
+  "wh_on_hold": "Hark'asqa",
+  "wh_recall": "Kay huñuta maypipas hark'ay",
+  "wh_recall_end": "Kay huñuta kachariy",
+  "wh_recall_on": "Maypipas hark'asqa {day} p'unchawmanta: {why}",
+  "wh_recall_rule": "Hark'asqa huñuqa manam apaykachasqachu, manam kuyuchisqachu, manam apachisqachu. Huk runam kacharinan.",
+  "wh_why_count_again": "Kay yupaymanta qhipaman stock kuyurqan. Ama chaskiychu, watiqmanta yupay."
  }
 }

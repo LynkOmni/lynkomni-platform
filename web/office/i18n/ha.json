@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "2f5e959d8905227ef830fd041e4c298c71f00bc09bcdf5f7c910c2d431312300",
+ "source_sha256": "7575052e789d91d8c7f96abb8b25297ca8167fa551eca4d6dc24ffc3b183981f",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -7920,7 +7920,7 @@
   "so_hint_taxno": "123456789",
   "so_hint_terms": "30",
   "so_hold_limit": "Ya wuce iyakar bashi",
-  "so_hold_manual_hold": "An dakatar",
+  "so_hold_manual_hold": "An riƙe",
   "so_hold_overdue": "Akwai abin da ya makara",
   "so_invoice": "Rubuta takardar kuɗin abin da aka kai",
   "so_invoices_h": "Takardun kuɗi daga oda",
@@ -8595,6 +8595,21 @@
   "wh_with_expiry": "Mai ranar ƙarewa",
   "wh_write_off_rule": "Cire kaya yana jiran manaja ko mai shi, ba wanda ya nema ba.",
   "wh_write_offs": "Kayan da aka cire",
-  "wh_yes": "E"
+  "wh_yes": "E",
+  "so_why_not_sent": "Wannan rukuni ko lambar jeri ba ya cikin wannan isarwa.",
+  "sr_why_conflict_award": "Wanda ya bayyana rikici da wannan mai samarwa ba zai iya ba da shawararsa ko amince da shi ba.",
+  "st_why_short": "Abin da yake a sake a nan bai kai haka ba.",
+  "wh_lot_all": "An gano duk abin da ya shigo: {n}.",
+  "wh_lot_missing": "Ba a gano ba: {n}. Ka ƙidaya wuraren da ke sama.",
+  "wh_lot_where": "Inda duk rukunin {code} yake",
+  "wh_mv_to_production": "An yi amfani da shi wajen samarwa",
+  "wh_ok_recall": "Yanzu an riƙe rukunin {code} a ko'ina.",
+  "wh_ok_recall_end": "Ana iya sake amfani da rukunin {code}.",
+  "wh_on_hold": "An riƙe",
+  "wh_recall": "Riƙe wannan rukuni a ko'ina",
+  "wh_recall_end": "Saki wannan rukuni",
+  "wh_recall_on": "An riƙe a ko'ina tun {day}: {why}",
+  "wh_recall_rule": "Ba a amfani da rukunin da aka riƙe, ba a motsa shi, ba a isar da shi. Dole wani dabam ya sake shi.",
+  "wh_why_count_again": "Kaya sun motsa tun wannan ƙidaya. Ka ƙi ta ka sake ƙidayawa."
  }
 }

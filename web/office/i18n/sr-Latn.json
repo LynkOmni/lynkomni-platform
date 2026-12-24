@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "2f5e959d8905227ef830fd041e4c298c71f00bc09bcdf5f7c910c2d431312300",
+ "source_sha256": "7575052e789d91d8c7f96abb8b25297ca8167fa551eca4d6dc24ffc3b183981f",
  "texts": {
   "acl_accounts_added": "Dodato konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta vam treba: unesite svako u red, dodajte redove ili ih nalepite iz tabele.",
@@ -7920,7 +7920,7 @@
   "so_hint_taxno": "123456789",
   "so_hint_terms": "30",
   "so_hold_limit": "Iznad kreditnog limita",
-  "so_hold_manual_hold": "Blokirano",
+  "so_hold_manual_hold": "Zadržana",
   "so_hold_overdue": "Nešto kasni",
   "so_invoice": "Fakturiši isporučeno",
   "so_invoices_h": "Računi iz narudžbina",
@@ -8595,6 +8595,21 @@
   "wh_with_expiry": "Sa datumom isteka",
   "wh_write_off_rule": "Otpis čeka menadžera ili vlasnika, nikad osobu koja ga traži.",
   "wh_write_offs": "Otpisi",
-  "wh_yes": "Da"
+  "wh_yes": "Da",
+  "so_why_not_sent": "Ta serija ili serijski broj nije bio u ovoj isporuci.",
+  "sr_why_conflict_award": "Ko je prijavio sukob sa ovim dobavljačem ne može da ga predloži ni odobri.",
+  "st_why_short": "Ovde je slobodno manje od toga.",
+  "wh_lot_all": "Sve što je stiglo je pronađeno: {n}.",
+  "wh_lot_missing": "Nije pronađeno: {n}. Prebrojte mesta iznad.",
+  "wh_lot_where": "Gde je cela serija {code}",
+  "wh_mv_to_production": "Utrošeno u proizvodnji",
+  "wh_ok_recall": "Serija {code} je sada zadržana svuda.",
+  "wh_ok_recall_end": "Serija {code} se ponovo može koristiti.",
+  "wh_on_hold": "Zadržana",
+  "wh_recall": "Zadrži ovu seriju svuda",
+  "wh_recall_end": "Pusti ovu seriju",
+  "wh_recall_on": "Zadržana svuda od {day}: {why}",
+  "wh_recall_rule": "Zadržana serija se ne koristi, ne premešta i ne isporučuje. Neko drugi mora ponovo da je pusti.",
+  "wh_why_count_again": "Zalihe su se promenile posle ovog popisa. Odbijte ga i prebrojte ponovo."
  }
 }

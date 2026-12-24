@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "2f5e959d8905227ef830fd041e4c298c71f00bc09bcdf5f7c910c2d431312300",
+ "source_sha256": "7575052e789d91d8c7f96abb8b25297ca8167fa551eca4d6dc24ffc3b183981f",
  "texts": {
   "acl_accounts_added": "Konti {n} zongewemo.",
   "acl_accounts_how": "Ongeramo konti zose ukeneye: andika imwe kuri buri murongo, ongeramo imirongo, cyangwa uzishyiremo uzikuye ku mbonerahamwe.",
@@ -7920,7 +7920,7 @@
   "so_hint_taxno": "123456789",
   "so_hint_terms": "30",
   "so_hold_limit": "Birenze urugero rw'inguzanyo",
-  "so_hold_manual_hold": "Byahagaritswe",
+  "so_hold_manual_hold": "Cyahagaritswe",
   "so_hold_overdue": "Hari ibyatinze",
   "so_invoice": "Shyira kuri fagitire ibyoherejwe",
   "so_invoices_h": "Fagitire z'amatumiza",
@@ -8595,6 +8595,21 @@
   "wh_with_expiry": "Gifite itariki yo kurangira",
   "wh_write_off_rule": "Gukura mu bubiko bitegereza umuyobozi cyangwa nyiri ubucuruzi, ntibitegereza uwabisabye.",
   "wh_write_offs": "Ibyakuwe mu bubiko",
-  "wh_yes": "Yego"
+  "wh_yes": "Yego",
+  "so_why_not_sent": "Icyo cyiciro cyangwa iyo nimero ntibyari muri uku kugemura.",
+  "sr_why_conflict_award": "Uwatangaje ivuguruzanya n'uyu utanga ibicuruzwa ntashobora kumusaba cyangwa kumwemeza.",
+  "st_why_short": "Ibihari hano ni bike kurusha ibyo.",
+  "wh_lot_all": "Ibyinjiye byose byabonetse: {n}.",
+  "wh_lot_missing": "Ibitarabonetse: {n}. Bara ahantu hari hejuru.",
+  "wh_lot_where": "Aho icyiciro {code} cyose kiri",
+  "wh_mv_to_production": "Byakoreshejwe mu gukora ibicuruzwa",
+  "wh_ok_recall": "Icyiciro {code} ubu cyahagaritswe ahantu hose.",
+  "wh_ok_recall_end": "Icyiciro {code} gishobora kongera gukoreshwa.",
+  "wh_on_hold": "Cyahagaritswe",
+  "wh_recall": "Hagarika iki cyiciro ahantu hose",
+  "wh_recall_end": "Rekura iki cyiciro",
+  "wh_recall_on": "Cyahagaritswe ahantu hose kuva {day}: {why}",
+  "wh_recall_rule": "Icyiciro cyahagaritswe ntigikoreshwa, ntikimurwa kandi ntikigemurwa. Undi muntu ni we ugomba kukirekura.",
+  "wh_why_count_again": "Ububiko bwahindutse nyuma y'iri barura. Ryange wongere ubare."
  }
 }

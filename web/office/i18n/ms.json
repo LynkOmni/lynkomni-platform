@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "2f5e959d8905227ef830fd041e4c298c71f00bc09bcdf5f7c910c2d431312300",
+ "source_sha256": "7575052e789d91d8c7f96abb8b25297ca8167fa551eca4d6dc24ffc3b183981f",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -7920,7 +7920,7 @@
   "so_hint_taxno": "123456789",
   "so_hint_terms": "30",
   "so_hold_limit": "Melebihi had kredit",
-  "so_hold_manual_hold": "Disekat",
+  "so_hold_manual_hold": "Ditahan",
   "so_hold_overdue": "Ada yang tertunggak",
   "so_invoice": "Invois yang telah dihantar",
   "so_invoices_h": "Invois daripada pesanan",
@@ -8595,6 +8595,21 @@
   "wh_with_expiry": "Dengan tarikh luput",
   "wh_write_off_rule": "Hapus kira menunggu pengurus atau pemilik, tidak pernah peminta.",
   "wh_write_offs": "Hapus kira",
-  "wh_yes": "Ya"
+  "wh_yes": "Ya",
+  "so_why_not_sent": "Lot atau nombor siri itu tiada dalam penghantaran ini.",
+  "sr_why_conflict_award": "Orang yang mengisytiharkan konflik dengan pembekal ini tidak boleh mengesyorkan atau meluluskannya.",
+  "st_why_short": "Stok bebas di sini kurang daripada itu.",
+  "wh_lot_all": "Semua yang masuk telah ditemui: {n}.",
+  "wh_lot_missing": "Belum ditemui: {n}. Kira tempat di atas.",
+  "wh_lot_where": "Di mana seluruh lot {code} berada",
+  "wh_mv_to_production": "Digunakan dalam pengeluaran",
+  "wh_ok_recall": "Lot {code} kini ditahan di semua tempat.",
+  "wh_ok_recall_end": "Lot {code} boleh digunakan semula.",
+  "wh_on_hold": "Ditahan",
+  "wh_recall": "Tahan lot ini di semua tempat",
+  "wh_recall_end": "Lepaskan lot ini",
+  "wh_recall_on": "Ditahan di semua tempat sejak {day}: {why}",
+  "wh_recall_rule": "Lot yang ditahan tidak digunakan, dipindahkan atau dihantar. Orang lain mesti melepaskannya semula.",
+  "wh_why_count_again": "Stok berubah sejak kiraan ini. Tolak dan kira semula."
  }
 }
