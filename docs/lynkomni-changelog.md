@@ -2,6 +2,124 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.285.1 (2026-12-24)
+French wording (Lynk Build M, translation testing).
+- 18 French texts brought to the glossary across eight packs: a plan is "formule", a manager is "responsable", chat is "discussion", and Internet takes a capital.
+
+## v0.285.0 (2026-12-24)
+LynkMotion map (pull request #440, lane M4, section 7B; merged in train 6 of 24 December).
+- The vehicles and the workers on shift on a map to scale, with trips to replay, zones, and a list of who looked, in all 51 languages.
+
+## v0.284.0 (2026-12-24)
+LynkAssist reads documents and suggests (pull request #438, lane M5, enterprise step 11; merged in train 6 of 24 December).
+- LynkAssist suggests the account for a bill, the invoice a payment settles, the terms in a contract, a forecast with its range, and unusual figures. Nothing changes until a person confirms. Johnny's AST-01B passed.
+- Fixed on the way: LynkAcc's dashboard broke an amount over two lines in Arabic.
+
+## v0.283.0 (2026-12-24)
+LynkMarket, Delivery and three Solutions pages on the website (pull request #436, lane M1, section 5; merged in train 6 of 24 December).
+- The website has LynkMarket (/marketplace) and Delivery (/marketplace/delivery), which says who delivers, how the hand-over code works and who pays what. Both say "Coming to your country soon." until they open.
+- New Solutions pages: schools, public bodies and large organisations.
+
+## v0.282.1 (2026-12-24)
+Account page speed and French wording (train 5; lane M2's fix from pull requests #427 to #429, and Lynk Build M).
+- The account page lays out the cards below the screen only when they come near it, so the first tap answers sooner. The speed check had measured 135 ms against its 120 ms limit on one run.
+- Three French office texts corrected in the translation testing.
+
+## v0.282.0 (2026-12-23)
+LynkMotion tracker phone (pull request #434, lane M4, section 7B; merged in train 4 of 23 December).
+- A worker's own phone can be the tracker, only after they agree and only during their shift, with sharing stopped in one tap, in all 51 languages.
+- Fixed in the train: on the tracker phone and the driver phone, a button alone on its row now takes the whole row and long words wrap (the Tamil "I agree" spilled).
+
+## v0.281.0 (2026-12-23)
+Developers tab, Track box and sticky button (pull request #432, lane M1, section 5; merged in train 4 of 23 December).
+- Pricing has a Developers tab with the price of every API, read from billing.
+- The home and support pages have a Track box: type a tracking number and open its page, with short help.
+- On a phone, product and pricing pages keep their main button in reach at the bottom.
+
+## v0.280.0 (2026-12-23)
+Customer data under purpose limits (pull request #430, lane M5, enterprise step 11; merged in train 4 of 23 December).
+- LynkCRM finds the same person across services and joins only by a person's decision, undone exactly; audiences are used only for the purpose people agreed to; copies, corrections and deletions reach every service; country rules count only after a recorded legal review. Johnny's CRM-07B passed.
+
+## v0.279.0 (2026-12-23)
+Ten support automations (pull request #429, lane M2, section 6; merged in train 4 of 23 December).
+- Ten section 6 automations now run on LynkSupport's and LynkFAQ's own engines, each at the level the register gives it.
+
+## v0.278.0 (2026-12-23)
+LynkSafety (pull request #428, lane M2, section 6; merged in train 4 of 23 December).
+- The safety page (lynkomni.com/safety) with its engine. Anyone reports something harmful with or without an account, sees what happens next, and can appeal. Danger, a child or a threat goes first, and the page says to contact local emergency services first.
+
+## v0.277.0 (2026-12-23)
+LynkSupport (pull request #427, lane M2, section 6; merged in train 4 of 23 December).
+- The support page (lynkomni.com/support) with its engine. A person asks by topic, sees when the team answers, writes to a person, follows the request in place and says whether it was solved. Safety, security and fraud are always open and go first.
+
+## v0.276.0 (2026-12-23)
+Saved posts (pull request #426, lane M3, section 7; merged in train 4 of 23 December).
+- LynkBlog posts can be kept on the device and read offline. Only the device holds a saved post.
+
+## v0.275.1 (2026-12-23)
+Checks fix (Lynk Build M).
+- The screen checks now run in 12 parts, not 10. Each part had grown to 22 to 24 minutes against a 25 minute limit, and one part ran out of time on main after train 3. The typing check now runs as two halves in two parts (lane M5's fix). No screen changed.
+- The owner's rule "always say What next" is now in the rules file, so every session reads it from the code too.
+
+## v0.275.0 (2026-12-23)
+LynkCheck's one check engine, and the already built checks moved onto it (CHECK UPDATE catch-up, by Lynk Build M).
+- New: the one check engine. Its rules live in `catalog/checks.v1.json`, with `core/checks.py`, `ts/src/checks.ts` and shared cases (`python3 tools/checks_vectors.py`). Every check answers passed, not passed or please check, or waiting while a partner or a person has not answered. "Please check" never acts by itself and is never an accusation.
+- Moved onto the engine, with nothing changed for users and no price changed: LynkAttend's door checks, "Was this you?" and visitor decisions; LynkQueue's Check ticket and its staff flags; LynkSurvey's answers and verified results; the sign-up codes, the age check, the partner's ID checks and the phone owner check.
+- New in the cloud (`services/checks.py`): one list of every "Please check" of a business across LynkAttend, LynkQueue and LynkSurvey, and a person's own checks as the groundwork of My checks. The list shows a record and its reason, never a name or a number.
+- These checks sit inside their own services' plans and are never billed twice.
+
+## v0.274.0 (2026-12-23)
+LynkCheck is registered across the ecosystem (CHECK UPDATE, owner 23 December 2026; master blueprint section 117; groundwork by Lynk Build M).
+- New billing family `lynkcheck`: LynkCheck Free, Plus, Pro and Max at $0, $9, $29 and $79 a month per organisation, outside LynkSuite. Extras: 500 check cases for $3 and 5,000 check codes for $2. LynkOmni's share on partner checks is 10% on top of the partner's price. All pinned by the price lock.
+- LynkCheck is in the names register (plain word Check, in every language), the address map (/check, /verify, app /check, account /checks, shop /(username)/check), the product catalog, the footer, the People menu group, the Solutions pages, placements, role areas, the API register, the hardware register and the plan words (19 new words in all 51 packs).
+- Its 28 automations, 35 connections, 7 planned emulators, planned tracker, planned LynkAssist skill, leader entry (to find, section 7) and build table 117.16 are registered. Its product mark is in @lynkomni/icons 1.14.0 and its picture is drawn; both are drafts until a designer signs off.
+- The revenue model shows LynkCheck as its own assumed stream outside the agreed totals ($449, $25,668 and $784,300 a month at the three stages; the adoption mix and the partner price are assumptions).
+- Nothing of LynkCheck is switched on for users yet: it is built in its sections (5 to 14, in full in section 7).
+
+## v0.273.0 (2026-12-23)
+LynkCheckout is now called LynkCart (owner, 23 December 2026).
+- The name changed everywhere a person can see it: the names register (with a "now called" line, so a search for the old name finds the new one), the registers, the API name, the help answers and the emulators. Nothing else about the service changes: it stays an internal payment engine with no plan or price.
+- The plain word stays "Pay links & QR" until the owner decides between Checkout and Cart.
+- LynkCart and LynkVCard are in one "Which one do I need?" group, because cart and card sound alike.
+- /cart forwards to /payments, like /checkout. The old name stays a reserved username, and lynkcart is reserved too.
+- Code names, the family id `lynkcheckout`, addresses inside the app and published contract versions keep the old name.
+
+## v0.272.0 (2026-12-23)
+LynkSentry control room (pull request #425, lane M4, section 7B; merged in train 3 of 23 December).
+- LynkSentry control room (section 7B): staff in the control room see every open alarm with the most urgent first, say "I have it", write notes, hand an incident over by name, and close it with an outcome and a note, on the real incident engine, in all 51 languages.
+
+## v0.271.0 (2026-12-23)
+Plan finder on Pricing and the product question box (pull request #424, lane M1, section 5; merged in train 3 of 23 December).
+- Pricing helps a visitor find the cheapest plan for the services they need, and the questions page answers questions about products. The question is never kept or sent, and a larger organisation is handed to a person and never quoted a price.
+
+## v0.270.1 (2026-12-23)
+Code scan fix (from pull request #422's later push, lane M5; merged in train 3 of 23 December).
+- The code scan no longer saves the Kotlin library cache without its test libraries, so the Kotlin check stops failing when the library site limits downloads.
+
+## v0.270.0 (2026-12-23)
+Deal room (enterprise step 11, Johnny's CRM-03B) (pull request #422, lane M5; merged in train 2 of 23 December).
+- Deal room (enterprise step 11, COL-001): every deal has a team room with notes that mention people, tasks with owners and days, and meetings and emails from each person's own calendar and mailbox with their consent; My deal work shows a person's messages, tasks and connections. Deal and lead lines on a customer's timeline now have their words. Johnny's CRM-03B passed.
+
+## v0.269.0 (2026-12-23)
+Pay page, Fix my payment and download pages (pull request #419, lane M3, section 7; merged in train 2 of 23 December).
+- Pay page, Fix my payment and download pages (section 7, blueprint 67.9 and 67.10): the public pages behind a pay link, drawn only by `ts/src/checkoutview.ts` on `ts/src/checkout.ts`; emulator `pay-page`; 55 words in every language; leader gap fix_my_payment built.
+
+## v0.268.0 (2026-12-23)
+Tax returns (enterprise step 11, Johnny's ERP-12B) (pull request #418, lane M5; merged in train 2 of 23 December).
+- Tax returns (enterprise step 11, TAX-003): LynkAcc prepares a tax return from the books for each tax registration, checks it against the tax accounts, has a second person review it, and files it only through the country's signed tax filing connection; where none is signed the business files itself and records the reference. Johnny's ERP-12B passed.
+
+## v0.267.0 (2026-12-23)
+LynkMotion dispatch desk (pull request #417, lane M4, section 7B; merged in train 2 of 23 December).
+- LynkMotion dispatch desk (section 7B): the dispatcher's tablet shows every job on one board, says who could take a job and why the others cannot, offers, takes back and cancels with a reason, settles a clash with a driver's offline mark and plans a driver's route as an estimate, on the real dispatch engine, in all 51 languages. The Kotlin tests in CI keep their own saved downloads, so they no longer ask Maven Central for the JUnit files on every run.
+
+## v0.266.0 (2026-12-23)
+LynkFAQ help page with its first 15 articles (pull request #416, lane M2, section 6; merged in train 2 of 23 December).
+- LynkFAQ: the public help page with its first 15 articles in all 51 languages (search with one answer from the article's own words, Was this helpful?, Still stuck hand-over).
+
+## v0.265.0 (2026-12-23)
+LynkStatus: six leader gaps marked built (pull request #411, lane M2, section 6; merged in train 2 of 23 December).
+- Leaders register: six LynkStatus gaps marked built.
+
 ## v0.264.0 (2026-12-23)
 Moderated community (enterprise step 11, Johnny's CRM-08B) (pull request #421, lane M5; merged without the master, records written after).
 - Customers and partners ask and answer in LynkCRM's community; spaces are moderated before or after, private details are refused, reports are settled by a person, best answers become knowledge article drafts and private matters move to support cases. Requirement PRT-002; Johnny's CRM-08B passed.
@@ -40,9 +158,9 @@ bills by e-invoice or photo (enterprise step 11, Johnny's ERP-02B) (pull request
 - Rows and tasks: Requirement AP-002 and task ERP-02B (marked on the rebase after step 10 closes).
 
 ## v0.257.0 (2026-12-23)
-Section 7: LynkCheckout in the cloud and Fix my payment, with six automations (67.9, 67.10) (pull request #405, lane M3; merged in the train of 23 December).
-- Section 7, LynkCheckout in the cloud and Fix my payment (blueprint 67.9, 67.10): pay links paid in parts, baskets, collect from many, donations, digital goods delivered once after the provider confirms, one reminder where agreed, and the fix link with a plain reason. Rules in catalog/checkout.v1.json; code in services/checkout.py and services/checkout_automations.py.
-- Rows and tasks: Part of 67.17 (section 7): LynkCheckout's cloud engine and Fix my payment. The row stays open for the screens, the customer side of LynkRewards, gift cards, scan and pay, pre-orders, saved ways to pay, pay in parts and the LynkVCard additions. - Automations with code: pay-link-reminder, basket-reminder, collect-reminder, fix-my-payment-link, digital-goods-delivery, donor-receipt.
+Section 7: LynkCart in the cloud and Fix my payment, with six automations (67.9, 67.10) (pull request #405, lane M3; merged in the train of 23 December).
+- Section 7, LynkCart in the cloud and Fix my payment (blueprint 67.9, 67.10): pay links paid in parts, baskets, collect from many, donations, digital goods delivered once after the provider confirms, one reminder where agreed, and the fix link with a plain reason. Rules in catalog/checkout.v1.json; code in services/checkout.py and services/checkout_automations.py.
+- Rows and tasks: Part of 67.17 (section 7): LynkCart's cloud engine and Fix my payment. The row stays open for the screens, the customer side of LynkRewards, gift cards, scan and pay, pre-orders, saved ways to pay, pay in parts and the LynkVCard additions. - Automations with code: pay-link-reminder, basket-reminder, collect-reminder, fix-my-payment-link, digital-goods-delivery, donor-receipt.
 
 ## v0.256.0 (2026-12-23)
 e-invoices in the sandbox (enterprise step 11, Johnny's INV-01B) (pull request #404, lane M5; merged in the train of 23 December).
@@ -195,8 +313,8 @@ Group payment runs: one run across several companies (pull request #373, lane M5
 - Rows and tasks: No build-table rows. Task ERP-02C passed; requirement AP-005 accepted.
 
 ## v0.225.0 (2026-12-23)
-Leaders of LynkVote, LynkAcademy, LynkCheckout, LynkMarket and LynkID (pull request #372, lane M3; merged in the train of 23 December).
-- The leaders of LynkVote, LynkAcademy, LynkCheckout, LynkMarket and LynkID are recorded with their sources, and 76 gaps compared: 15 built, 61 placed in the section that builds them.
+Leaders of LynkVote, LynkAcademy, LynkCart, LynkMarket and LynkID (pull request #372, lane M3; merged in the train of 23 December).
+- The leaders of LynkVote, LynkAcademy, LynkCart, LynkMarket and LynkID are recorded with their sources, and 76 gaps compared: 15 built, 61 placed in the section that builds them.
 
 ## v0.224.0 (2026-12-23)
 LynkQueue's section 6 leader gaps (journeys across places, Ask about my ticket) (pull request #371, lane M2; merged in the train of 23 December).
@@ -996,7 +1114,7 @@ The website lynkomni.com, first step (build section 5), redesigned to the owner'
 - New words in all 38 languages; a new brand place, web-showcase, for the emblem at the centre of the network.
 
 ## v0.133.0 (2026-11-29)
-Payments are internal (owner): LynkMPay, LynkCheckout and LynkRecover are LynkOmni's own payment engines, never products.
+Payments are internal (owner): LynkMPay, LynkCart and LynkRecover are LynkOmni's own payment engines, never products.
 - They have no plan or price of their own and are gone from the website menus, footer, pricing and product pages; /mpay, /checkout and /recover now lead to one information page, /payments (built with the website in section 5).
 - Every service that takes money uses them (LynkPOS, LynkInv, LynkSchool, LynkAcademy, LynkProperty, LynkJobs, LynkBooking, LynkBet, LynkEssential), and their features (more partners, retries, LynkProof, LynkSplit, pay links, repeat payments) come with that service at its own tier.
 - To make up for the retired tiers, the services that carry most payments were topped up: LynkPOS $15/$35/$89 (was $12/$29/$79), LynkInv $7/$19/$48 (was $5/$15/$39), LynkOps $21/$51/$133 (was $20/$49/$129) and LynkSuite $32/$81/$205 (was $29/$75/$195, still about 36% below its nine services). One more LynkPOS device is now $10 a month (the locked rule: Pro price per device times 1.35). The other services that take money keep their prices.
@@ -1712,7 +1830,7 @@ Section 4, step D5 (the office services in the browser, in 38 languages):
 Section 4, step D4c (CHAT UPDATE 74.5 and ASSIST UPDATE 75.6: the office services in a conversation, and LynkAssist's office skills):
 - The office cards work in the cloud (services/office_chat.py):
   - LynkInv's invoice, quote and credit-note cards, LynkAcc's statement and reminder cards and LynkStat's report card, each read from its own service;
-  - Pay opens LynkCheckout's pay link and is never offered offline or on an invoice with nothing left to pay; Accept opens LynkInv;
+  - Pay opens LynkCart's pay link and is never offered offline or on an invoice with nothing left to pay; Accept opens LynkInv;
   - from a conversation: make a quote or an invoice (an invoice waiting for approval sends no card), note a payment promise, add a new customer (name and contacts to the vault), a note or a follow-up;
   - every conversation goes on the customer's LynkCRM timeline and on the record it is about;
   - the chat figures (first reply, time to solve, reopened, solved by LynkAssist alone) come from real conversations; "usually replies within" needs at least 20 replies; the chats behind a figure open only for the owner and managers.
@@ -2022,7 +2140,7 @@ ADS UPDATE, the groundwork (owner request; master blueprint section 79):
 
 ## v0.51.2 (2026-11-19)
 Tracking through every service's API (owner request):
-- Every service that has a tracker now shows its steps through its own API: tracking.read gives a record's steps in the five states (queued, sent, accepted, confirmed, failed) and tracking.events sends a notice at each step. Added for LynkPOS (orders, deliveries, leases, agent requests, device requests), LynkAcc (payouts, tax returns), LynkInv (invoices, quotes), LynkCRM (repairs), LynkStock (group orders), LynkMPay (payments, financing), LynkCheckout (standing payments, collections), LynkAttend, LynkQueue and LynkSurvey.
+- Every service that has a tracker now shows its steps through its own API: tracking.read gives a record's steps in the five states (queued, sent, accepted, confirmed, failed) and tracking.events sends a notice at each step. Added for LynkPOS (orders, deliveries, leases, agent requests, device requests), LynkAcc (payouts, tax returns), LynkInv (invoices, quotes), LynkCRM (repairs), LynkStock (group orders), LynkMPay (payments, financing), LynkCart (standing payments, collections), LynkAttend, LynkQueue and LynkSurvey.
 - Outside apps get only the customer view: no address, phone number, rider identity or position. Personal account trackers (sign-up, recovery, data requests, payout changes) are never in an API.
 - A test fails if a tracked kind has no API, so new trackers follow automatically. Each API is still built in its own build section.
 
@@ -2395,7 +2513,7 @@ Before section 4 (owner request): one tracking system for every service that mov
 - Tracking: one register (catalog/tracking.v1.json) and one engine (services/tracking.py, with the TypeScript port ts/src/tracking.ts and shared vectors) follow 18 kinds of record from the event log: delivery, order, payment, agent request, group order, device lease, business registration, account recovery, data download, payout account change, staff pay, repair, invoice, quote, standing payment, collection, get paid early and tax return. Six more are planned with their build sections (support case 6, refund 7, shipment 7, booking 8, airtime/data/bill 9, exchange order 10). A step is reached only by an event the cloud recorded; the state chip uses only queued, sent, accepted, confirmed and failed; customers see only their steps (no ids, addresses, phone numbers or positions); live progress is a share of the trip in steps of 5%, never a position, and is cleared when the trip ends.
 - Tracking is wired into the platform: every recorded event feeds it (core/events.py observers), it raises TrackingStepReached, and two automations use it: order-updates (tells the customer each step by SMS or chat in their language, quiet hours 21:00 to 07:00 in the shop's time zone unless the step needs them) and tracking-late-watch (tells the owner once when a promised time is missed). Automations: 106.
 - New screens: the customer's tracking page (new emulator track-page, shop.lynkomni.com/track/(order)), the Business app's Deliveries list and delivery timeline, "On the way" on Home and "Deliver this order" on a receipt, the rider phone's tracker with "Share trip progress" (rider's choice, this trip only), and the account site's Orders page with the person's own order trackers. Every tracker is drawn by one look (ts/src/trackview.ts) so a step reads the same everywhere. The tracker words live in their own pack (web/tracking) that travels only with the tracker.
-- Office services for everyone: accounting (LynkAcc), invoicing (LynkInv), contacts (LynkCRM), analytics (LynkStat), the LynkOps tier, stock (LynkStock), business chat (LynkChat), LynkAssist, pay links (LynkCheckout) and LynkSuite work for a person (household money or freelance work), a company of any size, or an organisation (non-profit, school, faith group, association or club, cooperative, public body). catalog/workspaces.v1.json and core/workspaces.py set the words, tabs, income and expense categories (each posts to one global chart account) and organisation funds (restricted or unrestricted). Prices, limits, events and rules are the same for everyone. The Business app setup asks "Who is LynkOmni for?" first; the account site has "Run your affairs" to start a personal, company or organisation workspace.
+- Office services for everyone: accounting (LynkAcc), invoicing (LynkInv), contacts (LynkCRM), analytics (LynkStat), the LynkOps tier, stock (LynkStock), business chat (LynkChat), LynkAssist, pay links (LynkCart) and LynkSuite work for a person (household money or freelance work), a company of any size, or an organisation (non-profit, school, faith group, association or club, cooperative, public body). catalog/workspaces.v1.json and core/workspaces.py set the words, tabs, income and expense categories (each posts to one global chart account) and organisation funds (restricted or unrestricted). Prices, limits, events and rules are the same for everyone. The Business app setup asks "Who is LynkOmni for?" first; the account site has "Run your affairs" to start a personal, company or organisation workspace.
 - Footer: the full LynkOmni logo (light and dark versions) sits above "Works with or without internet"; long lists wrap into columns of six so there is no empty space, and future items follow the same rule; every product's short name carries a plain word, for example "LynkAcc (Accounting)"; Solutions gains Individuals & Freelancers, Companies and Organisations & Non-profits; container queries keep it right at every width.
 - Favicon: the emblem for light browsers and the emblem for dark browsers (brand place favicon), in every emulator and the showcase. Leftover fixed: the emulated browser tab used the one-colour (all white) mark; it now shows the emblem that matches the page's theme.
 - Leftovers fixed: the rider phone's title broke into pieces on a narrow screen; the build now refuses renamed imports (they silently broke the merchant phone and account site files); trackers never read a summary as live progress (no "NaN%").
@@ -2528,7 +2646,7 @@ Step 0, one global structure (blueprint 42 A and 44 L row 0), built and locked.
 ## v0.17.0 (2026-11-07)
 - The whole LynkOmni system was reviewed end to end and every conflict fixed, so all parts work as one. There is now one product list, one address map and one email map, and automatic checks stop them from ever disagreeing with the footer, billing or the code.
 - Support follows the plan: every product's Plus gives priority help, Pro higher priority and Max a dedicated manager, including LynkPOS and LynkSuite.
-- The footer lists LynkOps, LynkCheckout and LynkRecover. The "not available" picture is now "coming soon", matching the rule that users never read "not available".
+- The footer lists LynkOps, LynkCart and LynkRecover. The "not available" picture is now "coming soon", matching the rule that users never read "not available".
 - The revenue model counts every income stream across the ecosystem (agent services, setup fees, hardware, partner referrals) minus discounts and partner costs, per day, month and year. The new rates are assumptions.
 
 ## v0.16.3 (2026-11-07)
@@ -2543,7 +2661,7 @@ Step 0, one global structure (blueprint 42 A and 44 L row 0), built and locked.
 
 ## v0.16.0 (2026-11-07)
 - New prices, locked as version 2. LynkPOS is now $0, $12, $29 and $79 a month, with every agent, collection and partner service at every level, unlimited sales, and an Agent point mode planned for vendors who run LynkPOS full-time.
-- Three standalone services: LynkAcc for accounting (it takes over LynkLedger), LynkInv for invoicing (moved out of LynkCheckout, which keeps pay links and QR) and LynkCRM for customers. Each can be bought alone; LynkOps puts all three together for less ($0, $12, $29, $79).
+- Three standalone services: LynkAcc for accounting (it takes over LynkLedger), LynkInv for invoicing (moved out of LynkCart, which keeps pay links and QR) and LynkCRM for customers. Each can be bought alone; LynkOps puts all three together for less ($0, $12, $29, $79).
 - Invoicing is friendlier on Free: five invoices a month, credit notes and a pay link on every invoice at every level.
 - LynkSuite now holds nine services for $0, $29, $75 and $195, and also replaces LynkOps. A business is never billed twice: bundles replace their services, LynkPOS Pro and Max include LynkRewards, and a service above its bundle's level costs only the difference.
 - The revenue model was re-run with the new prices (the adoption mix, including the new services, is an assumption, not a forecast).

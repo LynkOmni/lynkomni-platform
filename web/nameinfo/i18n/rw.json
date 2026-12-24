@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
+ "source_sha256": "2f7d135a0f8c90d02b61ded00bf026cb4dab74bd0a043486f9bfb77db11523ac",
  "texts": {
   "nma_academy": "Kora kandi wige amasomo, afite amasomo arambuye n'impamyabumenyi.",
   "nma_acc": "Gumana ibitabo, amafaranga wakoresheje na raporo bifite gahunda.",
@@ -17,6 +17,7 @@
   "nma_booking": "Fata umwanya w'ingendo, amatike n'amasaha yo guhura ahantu hamwe.",
   "nma_cctv": "Reba, fata amashusho kandi ushakishe muri kamera zose z'ahantu hose ahantu hamwe.",
   "nma_chat": "Ganira n'abakiriya n'itsinda ryawe ahantu hamwe.",
+  "nma_check": "Genzura abantu, ubucuruzi, inyandiko, amatike n'ibicuruzwa ahantu hamwe.",
   "nma_checkout": "Ohereza ihuza ryo kwishyura cyangwa werekane kode ya QR kugira ngo wishyurwe.",
   "nma_crest": "Inguzanyo itangwa n'uguriza ufite uruhushya.",
   "nma_crm": "Kurikirana abakiriya bawe, amasezerano n'ibyo ugomba gukurikirana.",

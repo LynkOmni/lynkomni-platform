@@ -477,6 +477,10 @@
     "templates_repeat": "A vote is never cast on a schedule",
     "assist_drafts": "LynkAssist never fills in or casts a ballot"
    }
+  },
+  "lynkcheck": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
   }
  }
 }

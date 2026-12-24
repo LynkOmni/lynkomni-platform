@@ -652,7 +652,7 @@
    "doors": [],
    "step": 11,
    "text": "Return preparation, reconciliation, review and filing only through a supported integration",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "TAX-004",
@@ -1201,7 +1201,7 @@
    ],
    "step": 11,
    "text": "Reading documents, suggested coding and matching, forecasts with ranges and anomaly signals, always labelled and confirmed by a person",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "AUT-001",
@@ -1775,7 +1775,7 @@
    ],
    "step": 11,
    "text": "Identity resolution with confidence, human review and reversible merges",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "CDP-002",
@@ -1787,7 +1787,7 @@
    ],
    "step": 11,
    "text": "Event collection with consent and audience activation under purpose limits",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "AUT-002",
@@ -1847,7 +1847,7 @@
    ],
    "step": 11,
    "text": "Shared account workspaces, mentions, tasks; email and calendar sync through providers",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "MOB-001",
@@ -1918,7 +1918,7 @@
    ],
    "step": 11,
    "text": "Country marketing and retention rules only after legal review; data requests and legal holds",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "MIG-002",
@@ -2268,8 +2268,8 @@
    "proves": [
     "COL-001"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_crm03b.test.ts; project doc claude/lynkomni-crm03b-test.md"
   },
   {
    "id": "CRM-04",
@@ -3074,8 +3074,8 @@
    "proves": [
     "AI-001"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_ast01b.test.ts; project doc claude/lynkomni-ast01b-test.md"
   },
   {
    "id": "CRM-07B",
@@ -3092,8 +3092,8 @@
     "CDP-002",
     "PRV-001"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_crm07b.test.ts; project doc claude/lynkomni-crm07b-test.md"
   },
   {
    "id": "CRM-08B",
@@ -3453,8 +3453,8 @@
    "proves": [
     "TAX-003"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_erp12b.test.ts; project doc claude/lynkomni-erp12b-test.md"
   },
   {
    "id": "ERP-13",

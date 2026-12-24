@@ -253,7 +253,7 @@ class Edge:
 
 
 class GuestCheckout:
-    """LynkCheckout guest and passkey flow (LynkOne merged). Methods come from the country pack, never from IP or GPS filtering."""
+    """LynkCart guest and passkey flow (LynkOne merged). Methods come from the country pack, never from IP or GPS filtering."""
     def __init__(s, p): s.p = p
     def methods(s, country_code, buyer_choice=None, ip_hint=None, location=None, location_consent=False):
         pk = country(country_code); opts = list(pk.get("providers", [])) + list(pk.get("wallets", [])) + list(pk.get("card_networks", []))

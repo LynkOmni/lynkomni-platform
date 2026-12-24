@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
+ "source_sha256": "e52d817718f5faa85a3acf30499ed6e1f287cd33ecf110725e5f4fb350cb6856",
  "texts": {
   "nm_academy": "강좌 및 교육",
   "nm_acc": "회계",
@@ -20,6 +20,7 @@
   "nm_cctv": "보안 카메라",
   "nm_cdisplay": "카운터 위 작은 화면",
   "nm_chat": "비즈니스 채팅",
+  "nm_check": "확인",
   "nm_checkout": "결제 링크 및 QR",
   "nm_compare_title": "어떤 것이 필요한가요?",
   "nm_crest": "신용카드",

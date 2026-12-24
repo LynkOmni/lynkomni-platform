@@ -247,6 +247,16 @@ def _gate(p):
     return wrap(p, post + arm + car + ticket, 3)
 
 
+@scene("check")
+def _check(p):
+    """LynkCheck: a document with a square code and a round seal with a tick, and a phone scanning it."""
+    doc = (rr(74, 50, 112, 150, 10, p.surface) + path("M92 76h76M92 94h60M92 112h44", stroke=p.ink2, stroke_width=4, stroke_linecap="round") +
+           "".join(rr(92 + 12 * i, 140 + 12 * j, 9, 9, 2, p.ink if (i + j) % 2 == 0 else p.accent, stroke="none") for i in range(3) for j in range(3)))
+    seal = circ(176, 170, 26, p.accent) + check(176, 172, 22, p.on_accent)
+    phone = rr(222, 84, 58, 106, 10, p.surface) + rr(232, 98, 38, 38, 6, p.accent_soft) + path("M238 117h26", stroke=p.accent_ink, stroke_width=3, stroke_linecap="round") + circ(251, 172, 5, p.ink2, stroke="none")
+    return wrap(p, doc + seal + phone, 2)
+
+
 @scene("attendance")
 def _attendance(p):
     """LynkAttend: a door device with a PIN keypad and a fingerprint, a clock for the time in, and a check mark."""

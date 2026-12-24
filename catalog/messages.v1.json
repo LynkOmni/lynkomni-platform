@@ -2190,7 +2190,7 @@
     "pay"
    ],
    "build_section": "9B",
-   "note": "LynkProperty: rent is due soon; paying opens LynkCheckout and is never taken automatically"
+   "note": "LynkProperty: rent is due soon; paying opens LynkCart and is never taken automatically"
   },
   {
    "id": "repair_update",
@@ -2393,7 +2393,7 @@
    "lock_screen": "neutral",
    "actions": [],
    "build_section": 7,
-   "note": "LynkCheckout: an unpaid basket, once, only with consent (67.10)"
+   "note": "LynkCart: an unpaid basket, once, only with consent (67.10)"
   },
   {
    "id": "collect_share_due",
@@ -2415,7 +2415,7 @@
     "pay_share"
    ],
    "build_section": 7,
-   "note": "LynkCheckout: your share of a collect-from-many link is still to pay (67.10)"
+   "note": "LynkCart: your share of a collect-from-many link is still to pay (67.10)"
   },
   {
    "id": "digital_goods_ready",
@@ -2436,7 +2436,7 @@
     "open_item"
    ],
    "build_section": 7,
-   "note": "LynkCheckout: digital goods ready after the provider confirmed the payment (67.10)"
+   "note": "LynkCart: digital goods ready after the provider confirmed the payment (67.10)"
   },
   {
    "id": "donor_receipt",
@@ -2455,7 +2455,7 @@
    "lock_screen": "neutral",
    "actions": [],
    "build_section": 7,
-   "note": "LynkCheckout: a donor receipt, only where the country's rules are confirmed (67.10)"
+   "note": "LynkCart: a donor receipt, only where the country's rules are confirmed (67.10)"
   },
   {
    "id": "fix_my_payment",
@@ -3434,6 +3434,27 @@
    ],
    "build_section": 5,
    "note": "LynkStat: a scheduled day came and last month's pack is not issued, so nothing was sent; told once to the person who set the schedule"
+  },
+  {
+   "id": "deal_mention",
+   "area": "customers",
+   "trigger": "DealMentioned",
+   "audience": "staff",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [
+    "open_deal"
+   ],
+   "build_section": 4,
+   "note": "LynkCRM: someone on the deal's team mentioned you in a note; the message names the deal and never repeats the note's words."
   }
  ],
  "system": {

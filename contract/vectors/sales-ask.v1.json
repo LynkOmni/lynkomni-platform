@@ -1,0 +1,899 @@
+{
+ "cases": [
+  {
+   "lang": "en",
+   "out": {
+    "family": "lynkacc",
+    "kind": "product",
+    "next": null,
+    "page": null,
+    "reason": null
+   },
+   "people": null,
+   "places": null,
+   "question": "How much is LynkAcc?"
+  },
+  {
+   "lang": "en",
+   "out": {
+    "family": null,
+    "kind": "hand_over",
+    "next": null,
+    "page": "/enterprise",
+    "reason": "people"
+   },
+   "people": 250,
+   "places": null,
+   "question": "How much is LynkAcc?"
+  },
+  {
+   "lang": "en",
+   "out": {
+    "family": null,
+    "kind": "hand_over",
+    "next": null,
+    "page": "/enterprise",
+    "reason": "places"
+   },
+   "people": null,
+   "places": 10,
+   "question": "How much is LynkAcc?"
+  },
+  {
+   "lang": "en",
+   "out": {
+    "family": "lynkacc",
+    "kind": "product",
+    "next": null,
+    "page": null,
+    "reason": null
+   },
+   "people": 249,
+   "places": 9,
+   "question": "How much is LynkAcc?"
+  },
+  {
+   "lang": "en",
+   "out": {
+    "family": null,
+    "kind": "hand_over",
+    "next": null,
+    "page": "/enterprise",
+    "reason": "people"
+   },
+   "people": 5000,
+   "places": 3,
+   "question": "How much is LynkAcc?"
+  },
+  {
+   "lang": "en",
+   "out": {
+    "family": "lynkinv",
+    "kind": "product",
+    "next": null,
+    "page": null,
+    "reason": null
+   },
+   "people": null,
+   "places": null,
+   "question": "what does invoicing cost"
+  },
+  {
+   "lang": "en",
+   "out": {
+    "family": "lynkacademy",
+    "kind": "product",
+    "next": null,
+    "page": null,
+    "reason": null
+   },
+   "people": null,
+   "places": null,
+   "question": "LynkAcademy for our school"
+  },
+  {
+   "lang": "en",
+   "out": {
+    "family": null,
+    "kind": "not_sure",
+    "next": [
+     "/faq",
+     "/contact"
+    ],
+    "page": null,
+    "reason": null
+   },
+   "people": null,
+   "places": null,
+   "question": "LynkAcc or LynkInv?"
+  },
+  {
+   "lang": "en",
+   "out": {
+    "family": null,
+    "kind": "not_sure",
+    "next": [
+     "/faq",
+     "/contact"
+    ],
+    "page": null,
+    "reason": null
+   },
+   "people": null,
+   "places": null,
+   "question": "What is the weather?"
+  },
+  {
+   "lang": "en",
+   "out": {
+    "family": null,
+    "kind": "not_sure",
+    "next": [
+     "/faq",
+     "/contact"
+    ],
+    "page": null,
+    "reason": null
+   },
+   "people": null,
+   "places": null,
+   "question": ""
+  },
+  {
+   "lang": "en",
+   "out": {
+    "family": "lynkpos",
+    "kind": "product",
+    "next": null,
+    "page": null,
+    "reason": null
+   },
+   "people": null,
+   "places": null,
+   "question": "price of lynkpos please"
+  },
+  {
+   "lang": "en",
+   "out": {
+    "family": null,
+    "kind": "hand_over",
+    "next": null,
+    "page": "/enterprise",
+    "reason": "asked"
+   },
+   "people": null,
+   "places": null,
+   "question": "Do you have an Enterprise plan for LynkAcc?"
+  },
+  {
+   "lang": "en",
+   "out": {
+    "family": null,
+    "kind": "not_sure",
+    "next": [
+     "/faq",
+     "/contact"
+    ],
+    "page": null,
+    "reason": null
+   },
+   "people": null,
+   "places": null,
+   "question": "LynkMPay"
+  },
+  {
+   "lang": "en",
+   "out": {
+    "family": "lynkacc",
+    "kind": "product",
+    "next": null,
+    "page": null,
+    "reason": null
+   },
+   "people": null,
+   "places": null,
+   "question": "accounting"
+  },
+  {
+   "lang": "en",
+   "out": {
+    "family": null,
+    "kind": "not_sure",
+    "next": [
+     "/faq",
+     "/contact"
+    ],
+    "page": null,
+    "reason": null
+   },
+   "people": null,
+   "places": null,
+   "question": "Accounting and Invoicing"
+  },
+  {
+   "lang": "en",
+   "out": {
+    "family": "lynkchat",
+    "kind": "product",
+    "next": null,
+    "page": null,
+    "reason": null
+   },
+   "people": null,
+   "places": null,
+   "question": "LynkChat"
+  },
+  {
+   "lang": "en",
+   "out": {
+    "family": "lynkchat",
+    "kind": "product",
+    "next": null,
+    "page": null,
+    "reason": null
+   },
+   "people": null,
+   "places": null,
+   "question": "business chat for my shop"
+  },
+  {
+   "lang": "en",
+   "out": {
+    "family": "lynkacc",
+    "kind": "product",
+    "next": null,
+    "page": null,
+    "reason": null
+   },
+   "people": null,
+   "places": null,
+   "question": "? accounting ?"
+  },
+  {
+   "lang": "en",
+   "out": {
+    "family": "lynkinv",
+    "kind": "product",
+    "next": null,
+    "page": null,
+    "reason": null
+   },
+   "people": null,
+   "places": null,
+   "question": "? invoicing ?"
+  },
+  {
+   "lang": "fr",
+   "out": {
+    "family": "lynkcrm",
+    "kind": "product",
+    "next": null,
+    "page": null,
+    "reason": null
+   },
+   "people": null,
+   "places": null,
+   "question": "Combien coûte LynkCRM ?"
+  },
+  {
+   "lang": "fr",
+   "out": {
+    "family": null,
+    "kind": "hand_over",
+    "next": null,
+    "page": "/enterprise",
+    "reason": "people"
+   },
+   "people": 250,
+   "places": null,
+   "question": "Combien coûte LynkCRM ?"
+  },
+  {
+   "lang": "fr",
+   "out": {
+    "family": null,
+    "kind": "hand_over",
+    "next": null,
+    "page": "/enterprise",
+    "reason": "places"
+   },
+   "people": null,
+   "places": 10,
+   "question": "Combien coûte LynkCRM ?"
+  },
+  {
+   "lang": "fr",
+   "out": {
+    "family": "lynkcrm",
+    "kind": "product",
+    "next": null,
+    "page": null,
+    "reason": null
+   },
+   "people": 249,
+   "places": 9,
+   "question": "Combien coûte LynkCRM ?"
+  },
+  {
+   "lang": "fr",
+   "out": {
+    "family": null,
+    "kind": "hand_over",
+    "next": null,
+    "page": "/enterprise",
+    "reason": "people"
+   },
+   "people": 5000,
+   "places": 3,
+   "question": "Combien coûte LynkCRM ?"
+  },
+  {
+   "lang": "fr",
+   "out": {
+    "family": "lynkstock",
+    "kind": "product",
+    "next": null,
+    "page": null,
+    "reason": null
+   },
+   "people": null,
+   "places": null,
+   "question": "le prix de LynkStock"
+  },
+  {
+   "lang": "fr",
+   "out": {
+    "family": null,
+    "kind": "not_sure",
+    "next": [
+     "/faq",
+     "/contact"
+    ],
+    "page": null,
+    "reason": null
+   },
+   "people": null,
+   "places": null,
+   "question": "Bonjour"
+  },
+  {
+   "lang": "fr",
+   "out": {
+    "family": "lynkacc",
+    "kind": "product",
+    "next": null,
+    "page": null,
+    "reason": null
+   },
+   "people": null,
+   "places": null,
+   "question": "? comptabilité ?"
+  },
+  {
+   "lang": "fr",
+   "out": {
+    "family": "lynkinv",
+    "kind": "product",
+    "next": null,
+    "page": null,
+    "reason": null
+   },
+   "people": null,
+   "places": null,
+   "question": "? facturation ?"
+  }
+ ],
+ "sales": {
+  "hand_over_page": "/enterprise",
+  "larger_buyer": {
+   "people": 250,
+   "places": 10
+  },
+  "next_pages": [
+   "/faq",
+   "/contact"
+  ],
+  "open_topics": [
+   "price",
+   "plan_features",
+   "country_availability"
+  ],
+  "rule": "The website's two automations (catalog/automations.v1.json plan-finder and sales-questions; core/plan_finder.py, services/site_automations.py). LynkAssist answers a visitor only on the open topics, from the registers, labelled a suggestion; a larger buyer is handed to the address of hand_over_page (catalog/contacts.v1.json), never answered with a made-up price. The sizes are LynkOmni's own starting figures and change only here."
+ },
+ "words": {
+  "en": [
+   {
+    "family": "lynkpos",
+    "words": [
+     "LynkPOS",
+     "Point of sale"
+    ]
+   },
+   {
+    "family": "lynkvcard",
+    "words": [
+     "LynkVCard",
+     "Virtual cards"
+    ]
+   },
+   {
+    "family": "lynkacc",
+    "words": [
+     "LynkAcc",
+     "Accounting"
+    ]
+   },
+   {
+    "family": "lynkinv",
+    "words": [
+     "LynkInv",
+     "Invoicing"
+    ]
+   },
+   {
+    "family": "lynkcrm",
+    "words": [
+     "LynkCRM",
+     "Customers"
+    ]
+   },
+   {
+    "family": "lynkops",
+    "words": [
+     "LynkOps",
+     "Office bundle"
+    ]
+   },
+   {
+    "family": "lynkstock",
+    "words": [
+     "LynkStock",
+     "Inventory"
+    ]
+   },
+   {
+    "family": "lynkstat",
+    "words": [
+     "LynkStat",
+     "Analytics"
+    ]
+   },
+   {
+    "family": "lynkrewards",
+    "words": [
+     "LynkRewards",
+     "Loyalty"
+    ]
+   },
+   {
+    "family": "lynkchat",
+    "words": [
+     "LynkChat",
+     "Business chat"
+    ]
+   },
+   {
+    "family": "lynkgrow",
+    "words": [
+     "LynkGrow",
+     "Marketing"
+    ]
+   },
+   {
+    "family": "lynkassist",
+    "words": [
+     "LynkAssist",
+     "AI assistant"
+    ]
+   },
+   {
+    "family": "lynkguard",
+    "words": [
+     "LynkGuard",
+     "Vehicle & asset protection"
+    ]
+   },
+   {
+    "family": "lynksuite",
+    "words": [
+     "LynkSuite",
+     "All-in-one"
+    ]
+   },
+   {
+    "family": "lynkdev",
+    "words": [
+     "LynkDev",
+     "Developer platform"
+    ]
+   },
+   {
+    "family": "lynkbooking",
+    "words": [
+     "LynkBooking",
+     "Travel & ticketing"
+    ]
+   },
+   {
+    "family": "lynkessential",
+    "words": [
+     "LynkEssential",
+     "Bills & connectivity"
+    ]
+   },
+   {
+    "family": "lynkbet",
+    "words": [
+     "LynkBet",
+     "Betting"
+    ]
+   },
+   {
+    "family": "lynkattend",
+    "words": [
+     "LynkAttend",
+     "Attendance"
+    ]
+   },
+   {
+    "family": "lynkqueue",
+    "words": [
+     "LynkQueue",
+     "Queue & tickets"
+    ]
+   },
+   {
+    "family": "lynksurvey",
+    "words": [
+     "LynkSurvey",
+     "Surveys"
+    ]
+   },
+   {
+    "family": "lynkexchange",
+    "words": [
+     "LynkExchange",
+     "Currency exchange"
+    ]
+   },
+   {
+    "family": "lynkvote",
+    "words": [
+     "LynkVote",
+     "Voting"
+    ]
+   },
+   {
+    "family": "lynkcheck",
+    "words": [
+     "LynkCheck",
+     "Check"
+    ]
+   },
+   {
+    "family": "lynkhr",
+    "words": [
+     "LynkHR",
+     "Staff management"
+    ]
+   },
+   {
+    "family": "lynkproject",
+    "words": [
+     "LynkProj",
+     "Projects"
+    ]
+   },
+   {
+    "family": "lynkschool",
+    "words": [
+     "LynkSchool",
+     "School management"
+    ]
+   },
+   {
+    "family": "lynkacademy",
+    "words": [
+     "LynkAcademy",
+     "Courses & training"
+    ]
+   },
+   {
+    "family": "lynkproperty",
+    "words": [
+     "LynkProperty",
+     "Property management"
+    ]
+   },
+   {
+    "family": "lynkfiles",
+    "words": [
+     "LynkFiles",
+     "Documents & signing"
+    ]
+   },
+   {
+    "family": "lynkjobs",
+    "words": [
+     "LynkJobs",
+     "Jobs & hiring"
+    ]
+   },
+   {
+    "family": "lynktrace",
+    "words": [
+     "LynkTrace",
+     "Order & delivery tracking"
+    ]
+   },
+   {
+    "family": "lynksentry",
+    "words": [
+     "LynkSentry",
+     "Theft & incident alerts"
+    ]
+   },
+   {
+    "family": "lynkcctv",
+    "words": [
+     "LynkCCTV",
+     "Security cameras"
+    ]
+   },
+   {
+    "family": "lynkgate",
+    "words": [
+     "LynkGate",
+     "Gate"
+    ]
+   }
+  ],
+  "fr": [
+   {
+    "family": "lynkpos",
+    "words": [
+     "LynkPOS",
+     "Point de vente"
+    ]
+   },
+   {
+    "family": "lynkvcard",
+    "words": [
+     "LynkVCard",
+     "Cartes virtuelles"
+    ]
+   },
+   {
+    "family": "lynkacc",
+    "words": [
+     "LynkAcc",
+     "Comptabilité"
+    ]
+   },
+   {
+    "family": "lynkinv",
+    "words": [
+     "LynkInv",
+     "Facturation"
+    ]
+   },
+   {
+    "family": "lynkcrm",
+    "words": [
+     "LynkCRM",
+     "Clients"
+    ]
+   },
+   {
+    "family": "lynkops",
+    "words": [
+     "LynkOps",
+     "Pack bureau"
+    ]
+   },
+   {
+    "family": "lynkstock",
+    "words": [
+     "LynkStock",
+     "Stocks"
+    ]
+   },
+   {
+    "family": "lynkstat",
+    "words": [
+     "LynkStat",
+     "Analyses"
+    ]
+   },
+   {
+    "family": "lynkrewards",
+    "words": [
+     "LynkRewards",
+     "Fidélité"
+    ]
+   },
+   {
+    "family": "lynkchat",
+    "words": [
+     "LynkChat",
+     "Discussion professionnelle"
+    ]
+   },
+   {
+    "family": "lynkgrow",
+    "words": [
+     "LynkGrow",
+     "Marketing"
+    ]
+   },
+   {
+    "family": "lynkassist",
+    "words": [
+     "LynkAssist",
+     "Assistant IA"
+    ]
+   },
+   {
+    "family": "lynkguard",
+    "words": [
+     "LynkGuard",
+     "Protection des véhicules et des biens"
+    ]
+   },
+   {
+    "family": "lynksuite",
+    "words": [
+     "LynkSuite",
+     "Tout-en-un"
+    ]
+   },
+   {
+    "family": "lynkdev",
+    "words": [
+     "LynkDev",
+     "Plateforme développeurs"
+    ]
+   },
+   {
+    "family": "lynkbooking",
+    "words": [
+     "LynkBooking",
+     "Voyages et billetterie"
+    ]
+   },
+   {
+    "family": "lynkessential",
+    "words": [
+     "LynkEssential",
+     "Factures et connectivité"
+    ]
+   },
+   {
+    "family": "lynkbet",
+    "words": [
+     "LynkBet",
+     "Paris sportifs"
+    ]
+   },
+   {
+    "family": "lynkattend",
+    "words": [
+     "LynkAttend",
+     "Présence"
+    ]
+   },
+   {
+    "family": "lynkqueue",
+    "words": [
+     "LynkQueue",
+     "File d'attente et tickets"
+    ]
+   },
+   {
+    "family": "lynksurvey",
+    "words": [
+     "LynkSurvey",
+     "Enquêtes"
+    ]
+   },
+   {
+    "family": "lynkexchange",
+    "words": [
+     "LynkExchange",
+     "Change de devises"
+    ]
+   },
+   {
+    "family": "lynkvote",
+    "words": [
+     "LynkVote",
+     "Vote"
+    ]
+   },
+   {
+    "family": "lynkcheck",
+    "words": [
+     "LynkCheck",
+     "Vérification"
+    ]
+   },
+   {
+    "family": "lynkhr",
+    "words": [
+     "LynkHR",
+     "Gestion du personnel"
+    ]
+   },
+   {
+    "family": "lynkproject",
+    "words": [
+     "LynkProj",
+     "Projets"
+    ]
+   },
+   {
+    "family": "lynkschool",
+    "words": [
+     "LynkSchool",
+     "Gestion scolaire"
+    ]
+   },
+   {
+    "family": "lynkacademy",
+    "words": [
+     "LynkAcademy",
+     "Cours et formation"
+    ]
+   },
+   {
+    "family": "lynkproperty",
+    "words": [
+     "LynkProperty",
+     "Gestion immobilière"
+    ]
+   },
+   {
+    "family": "lynkfiles",
+    "words": [
+     "LynkFiles",
+     "Documents et signature"
+    ]
+   },
+   {
+    "family": "lynkjobs",
+    "words": [
+     "LynkJobs",
+     "Emplois et recrutement"
+    ]
+   },
+   {
+    "family": "lynktrace",
+    "words": [
+     "LynkTrace",
+     "Suivi des commandes et livraisons"
+    ]
+   },
+   {
+    "family": "lynksentry",
+    "words": [
+     "LynkSentry",
+     "Alertes vol et incidents"
+    ]
+   },
+   {
+    "family": "lynkcctv",
+    "words": [
+     "LynkCCTV",
+     "Caméras de sécurité"
+    ]
+   },
+   {
+    "family": "lynkgate",
+    "words": [
+     "LynkGate",
+     "Barrière"
+    ]
+   }
+  ]
+ }
+}
