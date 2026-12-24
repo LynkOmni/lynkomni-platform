@@ -37,6 +37,12 @@ export class LiveTrace {
   constructor(public people: readonly { id: string; role: string }[], public now: () => number) {}
 
   private may(who: string, what: keyof typeof SH.roles): boolean { const r = this.people.find((p) => p.id === who)?.role; return !!r && (SH.roles[what] as readonly string[]).includes(r); }
+  /** A carrier works only on the legs it carries; everybody else on every shipment of the business. */
+  private mayScan(who: string, s: TrShipment, n?: number): boolean {
+    if (!this.may(who, "scan")) return false;
+    if (this.people.find((p) => p.id === who)?.role !== "carrier") return true;
+    return n === undefined ? s.legs.some((l) => l.carrier === who) : s.legs[n]?.carrier === who;
+  }
   get(id: string): TrShipment | undefined { return this.shipments.find((s) => s.id === id); }
 
   // ---- sending
@@ -66,7 +72,7 @@ export class LiveTrace {
   scan(shipment: string, x: Omit<TrScan, "place"> & { place?: string | null }): TrRes {
     const s = this.get(shipment);
     if (!s) return trNo("no_shipment");
-    if (!this.may(x.by, "scan")) return trNo("not_allowed");
+    if (!this.mayScan(x.by, s)) return trNo("not_allowed");
     if (!Number.isSafeInteger(x.piece) || x.piece < 1 || x.piece > s.weights.length) return trNo("no_piece");
     if (!trWhole(x.t) || x.t > this.now()) return trNo("time");
     if (!(SH.steps as readonly string[]).includes(x.step)) return trNo("step");
@@ -92,7 +98,7 @@ export class LiveTrace {
   leg(shipment: string, n: number, what: "left" | "came", t: number, by: string): TrRes {
     const s = this.get(shipment), l = s?.legs[n];
     if (!s || !l) return trNo("no_leg");
-    if (!this.may(by, "scan")) return trNo("not_allowed");
+    if (!this.mayScan(by, s, n)) return trNo("not_allowed");
     if (!trWhole(t) || t > this.now()) return trNo("time");
     if (what === "left" && n > 0 && s.legs[n - 1]!.came === null) return trNo("leg_before");
     if (what === "came" && (l.left === null || t < l.left)) return trNo("not_left");
@@ -109,7 +115,7 @@ export class LiveTrace {
   handOver(shipment: string, x: { pieces: readonly number[]; from: TrHolder; to: TrHolder; method: TrMethod; proof_ok: boolean; t: number; by: string }): TrRes & { gap?: boolean } {
     const s = this.get(shipment);
     if (!s) return trNo("no_shipment");
-    if (!this.may(x.by, "scan")) return trNo("not_allowed");
+    if (!this.mayScan(x.by, s)) return trNo("not_allowed");
     const pieces = [...new Set(x.pieces)].sort((a, b) => a - b);
     if (!pieces.length || pieces.some((p) => !Number.isSafeInteger(p) || p < 1 || p > s.weights.length)) return trNo("no_piece");
     if (x.from === "receiver" || x.to === "sender" || x.from === x.to && x.from !== "carrier") return trNo("holders");
@@ -141,7 +147,7 @@ export class LiveTrace {
   problem(shipment: string, problem: TrProblem, by: string, t: number = this.now()): TrRes & { offer?: readonly TrNext[] } {
     const s = this.get(shipment);
     if (!s) return trNo("no_shipment");
-    if (!this.may(by, "scan")) return trNo("not_allowed");
+    if (!this.mayScan(by, s)) return trNo("not_allowed");
     if (!(problem in SH.exceptions)) return trNo("problem");
     if (s.issues.some((i) => i.problem === problem && i.ended === null)) return trNo("already_open");
     const id = `p${++this.n}`;

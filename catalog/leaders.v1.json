@@ -1793,7 +1793,7 @@
     {
      "id": "carrier_network",
      "leader": "A large carrier data network",
-     "lynkomni": "Not yet: carriers joined through the Partner Hub, their steps reported into LynkOmni's own code",
+     "lynkomni": "Rules and engine built (ts/src/tracewide.ts), screens still to come: carriers joined through the Partner Hub, their steps reported into LynkOmni's own code",
      "built": false,
      "build_in": "7B"
     },
@@ -1814,28 +1814,28 @@
     {
      "id": "last_mile",
      "leader": "Last-mile exceptions, insights and delivery dates before buying",
-     "lynkomni": "Not yet: time windows, reschedule, proof of delivery and the buyer's hand-over code",
+     "lynkomni": "Rules and engine built (ts/src/tracewide.ts), screens still to come: time windows, reschedule, proof of delivery and the buyer's hand-over code",
      "built": false,
      "build_in": "7B"
     },
     {
      "id": "shared_dashboards",
      "leader": "Outside people invited to dashboards and alerts",
-     "lynkomni": "Not yet: one shipment or lane shared for a set time",
+     "lynkomni": "Rules and engine built (ts/src/tracewide.ts), screens still to come: one shipment or lane shared for a set time",
      "built": false,
      "build_in": "7B"
     },
     {
      "id": "data_agents",
      "leader": "AI agents that find missing data and correct shipment numbers",
-     "lynkomni": "Not yet: LynkAssist drafts the correction and a person confirms",
+     "lynkomni": "Rules and engine built (ts/src/tracewide.ts), screens still to come: LynkAssist drafts the correction and a person confirms",
      "built": false,
      "build_in": "7B"
     },
     {
      "id": "carrier_rating",
      "leader": "Rating, tendering and booking of carriers",
-     "lynkomni": "Not yet: carrier comparison on real results and prices, then a booking a person confirms",
+     "lynkomni": "Rules and engine built (ts/src/tracewide.ts), screens still to come: carrier comparison on real results and prices, then a booking a person confirms",
      "built": false,
      "build_in": "7B"
     },
