@@ -3634,8 +3634,29 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "building"
+   "johnny_tasks": [
+    "HUB-01",
+    "HUB-02",
+    "HUB-03",
+    "HUB-04",
+    "HUB-05",
+    "HUB-06",
+    "HUB-07",
+    "HUB-08",
+    "HUB-09",
+    "HUB-10",
+    "HUB-11",
+    "HUB-12",
+    "HUB-13",
+    "HUB-14",
+    "HUB-15",
+    "HUB-16",
+    "HUB-17",
+    "HUB-18",
+    "HUB-19",
+    "HUB-20"
+   ],
+   "status": "passed"
   },
   {
    "id": "doc",

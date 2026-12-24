@@ -6685,6 +6685,266 @@
    "proves": [],
    "status": "passed",
    "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "HUB-01",
+   "title": "Find the right app among two hundred",
+   "does": "200 pages, 40 for invoices, 10 of those with checked quality; the list comes in two orders",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "40 found, the 10 checked ones first, the same order however they came; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-02",
+   "title": "One yes for eighty companies",
+   "does": "A group joins 80 companies at once, then tries two more where one is not theirs",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "80 of 80 work at once; the pair is refused whole and changes nothing; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-03",
+   "title": "A permission slipped in after the check",
+   "does": "An app that was looked at asks for customers' contacts later",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The new permission is refused, the old one works on, and nobody new can join; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-04",
+   "title": "An automation slipped in after the check",
+   "does": "A checked app adds an automation that makes invoices",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Closed to new businesses until two people looked again; the automation is named on its page; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-05",
+   "title": "A reviewer who is also the developer",
+   "does": "A reviewer joins the app's team; another reviewer says yes three times",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The first is refused; three yeses of one person count once; it opens on the second person's; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-06",
+   "title": "A page full of big words",
+   "does": "A page holds five promises and an email address",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "All 6 problems named at once; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-07",
+   "title": "A queue of thirty and five working days",
+   "does": "30 apps are sent, one a day",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The oldest first, and exactly 24 late on day 29; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-08",
+   "title": "Thirty trials that all end",
+   "does": "30 businesses begin a 14-day trial, one a day",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "23 trying and 7 over on day 20; 0 on day 43, and every one of their 30 calls refused; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-09",
+   "title": "Leaving while notices wait",
+   "does": "50 sales wait for a silent address when the business leaves",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "0 of the 50 sales sent, 1 leave notice delivered once the address is back; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-10",
+   "title": "A hundred leave and nine are never answered",
+   "does": "100 businesses leave; the app says 91 times that the data is gone",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "9 marked late, the app closed on day 30, and open again only after the ninth answer; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-11",
+   "title": "Another app claims the data is gone",
+   "does": "Four wrong keys say a business's data was deleted",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "4 of 4 refused, the answer still waits; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-12",
+   "title": "A flood of false reviews",
+   "does": "200 businesses join and give five stars without using the app; one that used it gives two",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "0 of 200 taken, 1 kept, no average shown below five; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-13",
+   "title": "Quality to the exact line",
+   "does": "The figures stand exactly on every line, then one step under each of six",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Given on the line, refused six times with the reason; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-14",
+   "title": "A private price for one company",
+   "does": "Two offers of 30 and 25 dollars on an app of 40",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Only the later counts: 25 for the one company, 40 for all others, 180 dollars less a year; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-15",
+   "title": "A price raised behind the customers' back",
+   "does": "9 dollars become 19 while a business is in the app",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "New businesses see 19 only after the check; the one inside keeps 9; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-16",
+   "title": "An unsafe app in two hundred businesses",
+   "does": "Two people remove an app that 200 businesses use",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "It takes the second person; then 200 of 200 calls refused and 200 leaves begun; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-17",
+   "title": "A decision that was wrong",
+   "does": "An app is closed wrongly and its developer appeals on day 29",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Whoever closed it cannot decide; somebody else opens it again; both acts are kept; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-18",
+   "title": "A year later",
+   "does": "The check is a year old and nothing changed",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The developer is told, last year's practice no longer counts, and it stays open once looked at again; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-19",
+   "title": "An app only for the group",
+   "does": "12 invited companies try to join before and after the check",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "12 refused before, 12 in after, and nobody else ever sees it; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
+  },
+  {
+   "id": "HUB-20",
+   "title": "An auditor looks for words in the events",
+   "does": "A review, a report and a closing note hold known words; every stored event is read",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "0 words and 0 keys found, one record of joining; works on LynkDev and LynkHub alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_hub.py; project doc claude/lynkomni-lynkhub-tasks.md"
   }
  ]
 }
