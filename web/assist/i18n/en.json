@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "a8f46e162fc12235e3c9941bdfe9c47c9b2336208e1b3865b962884dbbb6af28",
+ "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
  "texts": {
   "at_across_title": "Ask across services",
   "at_after": "After",
@@ -113,6 +113,24 @@
   "at_w_payment_failing": "This payment keeps failing.",
   "at_w_price_below_cost": "This price is below what it cost you ({cost}).",
   "at_w_stock_low": "This product is below its reorder level.",
-  "at_what": "What"
+  "at_what": "What",
+  "aw_btn": "That is wrong",
+  "aw_r_unsafe": "It could harm someone",
+  "aw_desk": "Answers people said are wrong",
+  "aw_n": "Reports: {n}",
+  "aw_fixed": "The answer is corrected",
+  "aw_right": "The answer is right",
+  "aw_second": "Another person must decide.",
+  "aw_first": "Publish the corrected article first.",
+  "aw_hint": "The rule changed last week",
+  "aw_ask": "What was wrong?",
+  "aw_r_fact": "It is not true",
+  "aw_r_old": "It is out of date",
+  "aw_r_other": "It did not answer my question",
+  "aw_r_hard": "It was hard to follow",
+  "aw_when": "A person looks at it by {when}.",
+  "aw_offline": "You are offline. What you write is kept and sent when you are back online.",
+  "aw_why": "Write why.",
+  "aw_need": "Write why first."
  }
 }

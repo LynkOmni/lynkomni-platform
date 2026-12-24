@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "a8f46e162fc12235e3c9941bdfe9c47c9b2336208e1b3865b962884dbbb6af28",
+ "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
  "texts": {
   "at_across_title": "Tanya semua layanan",
   "at_after": "Sesudah",
@@ -113,6 +113,24 @@
   "at_w_payment_failing": "Pembayaran ini terus gagal.",
   "at_w_price_below_cost": "Harga ini di bawah biaya Anda ({cost}).",
   "at_w_stock_low": "Produk ini di bawah batas pemesanan ulang.",
-  "at_what": "Apa"
+  "at_what": "Apa",
+  "aw_btn": "Itu salah",
+  "aw_r_unsafe": "Ini bisa merugikan seseorang",
+  "aw_desk": "Jawaban yang dilaporkan salah",
+  "aw_n": "Laporan: {n}",
+  "aw_fixed": "Jawaban sudah diperbaiki",
+  "aw_right": "Jawabannya benar",
+  "aw_second": "Orang lain harus memutuskan.",
+  "aw_first": "Terbitkan dulu artikel yang sudah diperbaiki.",
+  "aw_hint": "Aturannya berubah minggu lalu",
+  "aw_ask": "Apa yang salah?",
+  "aw_r_fact": "Itu tidak benar",
+  "aw_r_old": "Sudah usang",
+  "aw_r_other": "Tidak menjawab pertanyaan saya",
+  "aw_r_hard": "Sulit diikuti",
+  "aw_when": "Seseorang memeriksanya paling lambat {when}.",
+  "aw_offline": "Anda sedang offline. Yang Anda tulis disimpan dan dikirim saat Anda online lagi.",
+  "aw_why": "Tulis alasannya.",
+  "aw_need": "Tulis dulu alasannya."
  }
 }

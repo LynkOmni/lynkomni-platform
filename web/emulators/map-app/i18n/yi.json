@@ -1,0 +1,15 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "yi",
+ "native": "ייִדיש",
+ "source_sha256": "b8b439f6f0fffe818cf1e60d02c0dad4e449ad2f00ba6df6711b0d9644dcfc67",
+ "texts": {
+  "title": "LynkMap",
+  "ws_tier_free": "אומזיסט",
+  "ws_tier_max": "מאַקס",
+  "ws_tier_plus": "פּלוס",
+  "ws_tier_pro": "פּראָ"
+ }
+}

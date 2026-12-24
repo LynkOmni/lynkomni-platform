@@ -1,0 +1,239 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "sm",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "O le ā le LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "E fesoasoani LynkOmni e faʻatautaia lau pisinisi, au tupe ma lou olaga, mai le polokalama e tasi, fesoʻotaʻi pe leai."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E mafai ona ou faʻatau atu pea e aunoa ma le initaneti?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ioe. E teu saogalemu faʻatauga i le masini ma lafo loa pe a toe maua le fesoʻotaʻiga."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "O le ā le uiga o le faʻatali i le laina, ua lafo, ua talia, ua faʻamaonia ma ua lē manuia?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "O tulaga ia e lima o soʻo se mea e te lafoina."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E taofi e LynkOmni aʻu tupe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Leai. O paʻaga laiseneina e taofia ma faʻagaoioi tupe, e lē o LynkOmni lava."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "O le ā e teu e LynkOmni i laʻu masini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Naʻo le mea e tumau ai lou saini i totonu, au lava filifiliga ma galuega e te leʻi lafoina."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Aiseā e fesili mai ai LynkOmni mo loʻu igoa faʻaletulafono?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "E manaʻomia e le tulafono ma paʻaga laiseneina ona iloa poʻo ai e ana le teugātupe. O isi tagata uma e naʻo lou igoa faʻaali ma lou igoa faʻaaogā e vaʻaia."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E mafai ona ou faʻaauau i le Google, Microsoft poʻo le Apple?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ioe. E te faʻamaonia pea lau numera telefoni i lana lava numera faʻamaonia ma filifili lou lava igoa faʻaaogā."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E lē mafai ona ou saini i totonu. O le ā se mea ou te faia?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Filifili E lē mafai ona saini i totonu? i le lau e saini ai. E faʻaali mai ai auala e toe foʻi ai na e faʻatulagaina, e muamua le aupito mālosi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "O le ā le LynkOmni Lite?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "O le polokalama lava lea e tasi, ua momoli māmā mo telefoni e laʻititi le avanoa pe vaivai le fesoʻotaʻiga."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "O le ā le uiga o igoa Lynk?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "E faʻaalia igoa Lynk taʻitasi faʻatasi ma se upu faigofie e taʻu mai ai lana galuega."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E faʻapefea ona ou lipotia se faʻafitauli poʻo se mea e lē saogalemu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Faʻaaogā Lipoti i le lisi, le faleoloa, le feʻau poʻo le talaaga. E maua e lau lipoti lana lava faʻasinoga ma e mafai ona e mulimuli i lona tulaga."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E faʻapefea ona ou iloa pe i ai se faʻafitauli o se auaunaga?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tatala status.lynkomni.com. E faʻaali mai ai auaunaga taʻitasi mo lou atunuʻu ma mea o loʻo galulue pea."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E faʻapefea ona ou fesoʻotaʻi ma se tagata?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tatala se fesili iinei ma filifili O loʻo ou manaʻomia pea se fesoasoani. O le mea na e fesili ai ma le mea na e faitauina e alu faʻatasi ma oe."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E faapefea ona ou feiloaʻi saogalemu ma se tagata faatau?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Feiloaʻi i le ao i se nofoaga e toʻatele ai tagata, ma siaki le mea ae e te leʻi totogia."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E faapefea ona ou iloa se galuega pepelo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "E le talosagaina lava oe e se pule moni e totogi ina ia maua se galuega."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E faapefea ona ou mautotogi saogalemu se fale?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vaai i le fale ma siaki po o ai e ana ae e te leʻi totogia se mea."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E faapefea ona ou pulea laʻu peti?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Filifili ae e te leʻi amataina po o le a le tele o le tupe ma le taimi e mafai ona e lusia, ma taofi pe a e oo i ai."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "O fea laʻu tupe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tatala le Siakiina. E faaalia ai le laasaga ua oo i ai lau totogi poʻo lau suiga tupe."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E mafai ona ou aumai aʻu faamaumauga mai se isi faiga?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ioe. Lafo mai se faila, ona faaalia lea e se lipoti mea e faasaʻo ae e te leʻi teuina se mea."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E mafai e se isi ona vaai pe na faapefea ona ou palota?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Leai. E lokaina lau filifiliga i lau lava masini ae e leʻi lafoina."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E mafai e se tagata ona toe vaai i se faaiuga e uiga ia te au?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ioe. E tali atu se tagata e leʻi auai i le faaiuga."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Aisea ou te vaai ai i faasalalauga?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "E fesoasoani faasalalauga e totogi ai le polokalame e leai se totogi. E leai ni faasalalauga i polokalame totogi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "O ai e mafai ona vaai pe o fea ou te i ai?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Na o tagata e te faasoa i ai, mo le taimi e te filifilia."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E faapefea ona ou maua se avanoa i laʻu telefoni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tatala le Teuga i le polokalama ma aveese auaunaga e te le faaaogaina."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E moni lava na sau lenei imeli mai LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "E le fesili lava LynkOmni mo lau upu faalilolilo, PIN poʻo numera i se feau."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E faapefea ona galue LynkAssist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "E tali mai i le fesoasoani a LynkOmni ma au lava faamaumauga, ma ta mai le mautinoa o le tali."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "E leʻi pasi se siaki e uiga ia te aʻu. O le a se mea e mafai ona ou faia?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "E te vaai i le mea e leʻi pasi, le mafuaaga, ma le auala e faasaʻo ai."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "O afea e totogi ai se siaki ua manumalo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pe a faamaonia e le kamupani o faiga taaloga le pepa. Ona totogi atu lea o oe e le faleoloa i le taimi e tasi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "O loʻo faaaoga e se tasi loʻu igoa poʻo laʻu ID. O le a se mea ou te faia?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Lipoti i le itulau o le saogalemu. Afai ua ulu atu se tasi i lau faamatalaga, loka loa."
+   }
+  }
+ ]
+}

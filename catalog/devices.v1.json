@@ -571,7 +571,12 @@
    "blog-desk": "LynkPC",
    "status-page": "LynkMobile",
    "help-center": "LynkMobile",
-   "pay-page": "LynkMobile"
+   "map-app": "LynkMobile",
+   "support-page": "LynkMobile",
+   "safety-page": "LynkMobile",
+   "pay-page": "LynkMobile",
+   "support-desk": "LynkPC",
+   "shop-page": "LynkMobile"
   }
  },
  "shapes": {

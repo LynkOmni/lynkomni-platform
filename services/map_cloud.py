@@ -1,0 +1,291 @@
+"""LynkMap in the cloud (MAP, section 7B; rules: core/map_rules.py, catalog/map.v1.json): a person's and a team's places and lists on every
+device, links that end, sharing where I am, road news, corrections, changed names, and offline areas that are due.
+
+A private place (its name, its position and what to look for) is kept only in the vault. A shared position is only the last one, only in memory,
+and is gone when the share ends or is stopped. A link's code is in the answer once and kept as a digest. No signal and no automation's record carries
+a name, a position, a contact or anyone's words."""
+import json
+import secrets
+import time
+import uuid
+
+from core import map_rules as R
+from core.secrethash import lookup_digest
+
+DESK = "lynkmap"          # the map itself: names, road news and corrections belong to no business
+HOST = "https://app.lynkomni.com/map"
+
+
+def _now(now): return int(time.time() if now is None else now)
+
+
+class MapCloud:
+    def __init__(s, platform):
+        s.p, s.vault, s.db = platform, platform.vault, platform.c.store.db
+        s.last = {}           # share_id -> (position, moment): never written down
+        s.db.executescript("""
+        create table if not exists map_place(place_id text primary key, owner text, kind text, ref text, public integer, version integer, made integer, seen_at integer);
+        create table if not exists map_list(owner text, name text, place_id text, primary key(owner, name, place_id));
+        create table if not exists map_link(digest text primary key, owner text, place_id text, ends integer, off integer);
+        create table if not exists map_share(share_id text primary key, who text, viewers text, ends integer, off integer);
+        create table if not exists map_report(road text, kind text, t integer, by_digest text, gone integer, checker integer);
+        create table if not exists map_route(owner text, route_id text, roads text, primary key(owner, route_id));
+        create table if not exists map_fix(fix_id text primary key, target text, kind text, words_ref text, by_digest text, state text, sent integer, decided_by text);
+        create table if not exists map_name(change_id text primary key, place text, kind text, lang text, text text, from_day text, source text, by_digest text, said integer, checks text, state text, live_at integer);
+        create table if not exists map_known(place text primary key, kind text, seen_at integer);
+        create table if not exists map_use(owner text, service text, record text, paper text, place text, primary key(owner, service, record));
+        create table if not exists map_area(owner text, area_id text, saved integer, primary key(owner, area_id));""")
+
+    # ---- places and lists, on every device of their owner
+    def _tier(s, owner):
+        return s.p.billing.tier(owner, "lynkmap") or "free"
+
+    def put(s, owner, kind, name, at, landmark="", public=False, place_id=None, version=None, now=None):
+        """A new place, or a change to one. version: what the device last had; an older one is answered with what is kept, never overwritten."""
+        name = (name or "").strip()
+        if not name or len(name) > R.MAP["places"]["name_max"]: raise ValueError("name")
+        if not R.place_ok(at): raise ValueError("place")
+        if kind not in R.MAP["places"]["kinds"]: raise ValueError("kind")
+        t, row = _now(now), s._row(owner, place_id) if place_id else None
+        if place_id and not row: raise LookupError("no such place")
+        if row and version is not None and version != row["version"]: return {**s.get(owner, place_id), "clash": True}
+        if not row and s.db.execute("select count(*) from map_place where owner=?", (owner,)).fetchone()[0] >= R.MAP["plans"][s._tier(owner)]["places"]: raise ValueError("plan_places")
+        ref = s.vault.put(owner, "map_place", json.dumps({"name": name, "at": list(at), "landmark": landmark.strip()}))
+        if row: s.db.execute("delete from pii_vault where ref=?", (row["ref"],))
+        pid = place_id or str(uuid.uuid4())
+        s.db.execute("insert or replace into map_place values(?,?,?,?,?,?,?,?)", (pid, owner, kind, ref, int(public), (row["version"] + 1) if row else 1, row["made"] if row else t, t)); s.db.commit()
+        return s.get(owner, pid)
+
+    def _row(s, owner, place_id):
+        r = s.db.execute("select place_id, owner, kind, ref, public, version, made, seen_at from map_place where place_id=? and owner=?", (place_id, owner)).fetchone()
+        return dict(zip(("place_id", "owner", "kind", "ref", "public", "version", "made", "seen_at"), r)) if r else None
+
+    def get(s, owner, place_id):
+        r = s._row(owner, place_id)
+        return {"place_id": place_id, "kind": r["kind"], "public": bool(r["public"]), "version": r["version"], **json.loads(s.vault.get(r["ref"]))} if r else None
+
+    def places(s, owner):
+        return [s.get(owner, r[0]) for r in s.db.execute("select place_id from map_place where owner=? order by made, place_id", (owner,)).fetchall()]
+
+    def shown(s, owner):
+        """What a customer sees of a business: only what it chose to show."""
+        return [{k: p[k] for k in ("place_id", "kind", "name", "at", "landmark")} for p in s.places(owner) if p["public"]]
+
+    def remove(s, owner, place_id):
+        r = s._row(owner, place_id)
+        if not r: return False
+        for q in ("delete from map_place where place_id=?", "delete from map_list where place_id=?", "delete from map_link where place_id=?"): s.db.execute(q, (place_id,))
+        s.db.execute("delete from pii_vault where ref=?", (r["ref"],)); s.db.commit()
+        return True
+
+    def in_list(s, owner, name, place_id, on=True):
+        if not s._row(owner, place_id): raise LookupError("no such place")
+        if on: s.db.execute("insert or ignore into map_list values(?,?,?)", (owner, name.strip(), place_id))
+        else: s.db.execute("delete from map_list where owner=? and name=? and place_id=?", (owner, name.strip(), place_id))
+        s.db.commit()
+
+    def lists(s, owner):
+        out = {}
+        for n, p in s.db.execute("select name, place_id from map_list where owner=? order by name, place_id", (owner,)): out.setdefault(n, []).append(p)
+        return out
+
+    # ---- links that end
+    def link(s, owner, place_id, days=None, now=None):
+        a = R.MAP["address"]; days = a["share_default_days"] if days is None else days; p = s.get(owner, place_id)
+        if not p: raise LookupError("no such place")
+        if not isinstance(days, int) or not a["share_days"][0] <= days <= a["share_days"][1]: raise ValueError("days")
+        if not p["landmark"]: raise ValueError("nothing_to_look_for")
+        code, ends = secrets.token_urlsafe(24), _now(now) + days * R.DAY
+        s.db.execute("insert into map_link values(?,?,?,?,0)", (lookup_digest(code), owner, place_id, ends)); s.db.commit()
+        return {"url": f"{HOST}#{code}", "ends": ends}
+
+    def open_link(s, code, now=None):
+        r = s.db.execute("select owner, place_id, ends, off from map_link where digest=?", (lookup_digest(code or ""),)).fetchone()
+        p = s.get(r[0], r[1]) if r and not r[3] and r[2] > _now(now) else None
+        return {k: p[k] for k in ("name", "at", "landmark")} if p else None
+
+    def stop_links(s, owner, place_id):
+        n = s.db.execute("update map_link set off=1 where owner=? and place_id=? and off=0", (owner, place_id)).rowcount; s.db.commit()
+        return n
+
+    # ---- sharing where I am: on purpose, for a time, seen only by those named
+    def share_me(s, who, viewers, seconds, now=None):
+        if not R.share_seconds_ok(seconds): raise ValueError("how_long")
+        viewers = sorted({v for v in viewers if v and v != who})
+        if not viewers: raise ValueError("people")
+        sid, ends = str(uuid.uuid4()), _now(now) + seconds
+        s.db.execute("insert into map_share values(?,?,?,?,0)", (sid, who, json.dumps(viewers), ends)); s.db.commit()
+        return {"share_id": sid, "ends": ends}
+
+    def _share(s, sid, now):
+        r = s.db.execute("select who, viewers, ends, off from map_share where share_id=?", (sid,)).fetchone()
+        if not r or r[3] or r[2] <= now: s.last.pop(sid, None); return None
+        return {"who": r[0], "viewers": json.loads(r[1]), "ends": r[2]}
+
+    def i_am(s, who, share_id, at, now=None):
+        t = _now(now); x = s._share(share_id, t)
+        if not x or x["who"] != who: return False
+        if not R.place_ok(at): raise ValueError("place")
+        s.last[share_id] = (tuple(at), t)
+        return True
+
+    def where_is(s, viewer, share_id, now=None):
+        t = _now(now); x = s._share(share_id, t)
+        if not x or viewer not in x["viewers"] or share_id not in s.last: return None
+        at, seen = s.last[share_id]
+        return {"at": list(at), "age_s": t - seen, "ends": x["ends"]}
+
+    def stop_me(s, who, share_id):
+        n = s.db.execute("update map_share set off=1 where share_id=? and who=? and off=0", (share_id, who)).rowcount; s.db.commit()
+        s.last.pop(share_id, None) if n else None
+        return bool(n)
+
+    # ---- road news
+    def report(s, by, road, kind, gone=False, checker=False, now=None):
+        if kind not in R.MAP["reports"]["kinds"]: raise ValueError("kind")
+        t = _now(now); was = {(x["road"], x["kind"]): x["state"] for x in s.news(t)}
+        s.db.execute("insert into map_report values(?,?,?,?,?,?)", (road, kind, t, lookup_digest(by), int(gone), int(checker))); s.db.commit()
+        x = next((x for x in s.news(t) if (x["road"], x["kind"]) == (road, kind)), None)
+        if x and x["state"] == "stands" and was.get((road, kind)) != "stands": s.p.cloud.signal(DESK, "RoadReported", {"road": road, "kind": kind, "state": "stands"}, now=now)
+        return x["state"] if x else "gone"
+
+    def news(s, now=None):
+        return R.road_news([dict(zip(("road", "kind", "t", "by", "gone", "checker"), r)) for r in s.db.execute("select road, kind, t, by_digest, gone, checker from map_report")], _now(now))
+
+    def plan(s, owner, route_id, roads):
+        """The roads of a planned route, so a closed one is known before leaving; an empty list ends it."""
+        s.db.execute("delete from map_route where owner=? and route_id=?", (owner, route_id))
+        if roads: s.db.execute("insert into map_route values(?,?,?)", (owner, route_id, json.dumps(sorted(set(roads)))))
+        s.db.commit()
+
+    # ---- corrections: checked by someone else
+    def correct(s, by, target, kind, words, now=None):
+        c = R.MAP["corrections"]
+        if kind not in c["kinds"]: raise ValueError("kind")
+        t, d = _now(now), lookup_digest(by)
+        many = s.db.execute("select count(*) from map_fix where by_digest=? and sent>?", (d, t - c["mass"]["window_s"])).fetchone()[0] + 1 > c["mass"]["count"]
+        fid = str(uuid.uuid4())
+        s.db.execute("insert into map_fix values(?,?,?,?,?,?,?,null)", (fid, target, kind, s.vault.put(by, "map_words", words[:R.MAP["places"]["note_max"]]), d, "checking" if many else "sent", t)); s.db.commit()
+        s.p.cloud.signal(DESK, "MapCorrectionSent", {"fix_id": fid, "kind": kind, "held": many}, now=now)
+        return {"fix_id": fid, "held": many}
+
+    def decide(s, fix_id, yes, checker, role):
+        r = s.db.execute("select by_digest, state from map_fix where fix_id=?", (fix_id,)).fetchone()
+        if not r or r[1] not in ("sent", "checking"): raise LookupError("nothing waits")
+        if not R.may(role, "check"): raise PermissionError("the owner or a manager checks")
+        if lookup_digest(checker) == r[0]: raise PermissionError("nobody checks their own correction")
+        s.db.execute("update map_fix set state=?, decided_by=? where fix_id=?", ("accepted" if yes else "refused", checker, fix_id)); s.db.commit()
+        return "accepted" if yes else "refused"
+
+    def waiting(s): return [r[0] for r in s.db.execute("select fix_id from map_fix where state in ('sent','checking') order by sent, fix_id")]
+
+    # ---- names that change
+    def know(s, place, kind, now=None):
+        if kind not in R.MAP["names"]["kinds"]: raise ValueError("kind")
+        s.db.execute("insert or replace into map_known values(?,?,?)", (place, kind, _now(now))); s.db.commit()
+
+    def say_name(s, place, lang, text, source, by, from_day=None, now=None):
+        """A new name for a place. Days are written 2026-12-24; without one it counts from the day it is checked."""
+        k = s.db.execute("select kind from map_known where place=?", (place,)).fetchone(); text = " ".join((text or "").split())
+        if not k: raise LookupError("no such place")
+        if source not in R.MAP["names"]["sources"]: raise ValueError("source")
+        if not text or len(text) > R.MAP["names"]["text_max"] or "://" in text or "@" in text or sum(c.isdigit() for c in text) >= 7: raise ValueError("name")
+        if R.name_step(k[0], source, 1, [], 0, 0) == "refused": raise PermissionError("source")
+        t, d = _now(now), lookup_digest(by)
+        if s.db.execute("select 1 from map_name where place=? and lang=? and text=? and by_digest=? and state!='refused'", (place, lang, text, d)).fetchone(): raise ValueError("asked_twice")
+        cid = str(uuid.uuid4())
+        s.db.execute("insert into map_name values(?,?,?,?,?,?,?,?,?,?,?,null)", (cid, place, k[0], lang, text, from_day, source, d, t, "[]", "said")); s.db.commit(); s._walk(t)
+        return {"change_id": cid, "state": s.db.execute("select state from map_name where change_id=?", (cid,)).fetchone()[0]}
+
+    def check_name(s, change_id, checker, now=None):
+        r = s.db.execute("select by_digest, checks from map_name where change_id=? and state not in ('live','refused')", (change_id,)).fetchone()
+        if not r: raise LookupError("nothing waits")
+        if lookup_digest(checker) == r[0]: raise PermissionError("nobody checks their own name")
+        s.db.execute("update map_name set checks=? where change_id=?", (json.dumps(sorted(set(json.loads(r[1])) | {checker})), change_id)); s.db.commit(); s._walk(_now(now))
+        return s.db.execute("select state from map_name where change_id=?", (change_id,)).fetchone()[0]
+
+    def _walk(s, t):
+        """Moves each name one step where its rule allows it; answers what became live now."""
+        day, live = time.strftime("%Y-%m-%d", time.gmtime(t)), []
+        for cid, place, kind, lang, text, from_day, source, said, checks in s.db.execute("select change_id, place, kind, lang, text, from_day, source, said, checks from map_name where state not in ('live','refused') order by said, change_id").fetchall():
+            people = s.db.execute("select count(distinct by_digest) from map_name where place=? and lang=? and text=? and source='person' and said>? and state!='refused'", (place, lang, text, t - R.MAP["names"]["agree_window_s"])).fetchone()[0]
+            st = R.name_step(kind, source, people, json.loads(checks), said, t)
+            if st == "live" and from_day and from_day > day: st = "waiting"
+            if st == "live" and s.name(place, lang) == text: s.db.execute("update map_name set state='live', live_at=? where change_id=?", (t, cid)); continue      # five people said the same: one change, told once
+            s.db.execute("update map_name set state=?, live_at=? where change_id=?", (st, t if st == "live" else None, cid))
+            if st == "live": s.db.execute("update map_known set seen_at=? where place=?", (t, place)); live.append((cid, place, kind))
+        s.db.commit()
+        for cid, place, kind in live:
+            s.p.cloud.signal(DESK, "PlaceNameChanged", {"change_id": cid, "place_ref": place, "kind": kind}, now=t)
+            for (owner,) in s.db.execute("select distinct owner from map_use where place=? order by owner", (place,)).fetchall(): s.p.cloud.signal(owner, "PlaceNameChanged", {"change_id": cid, "place_ref": place, "kind": kind}, now=t)
+        return [c for c, _, _ in live]
+
+    def name(s, place, lang="en"):
+        r = s.db.execute("select text from map_name where place=? and lang=? and state='live' order by live_at desc, change_id limit 1", (place, lang)).fetchone()
+        return r[0] if r else None
+
+    def uses(s, owner, service, record, paper, place):
+        """A record that stands at a place. paper: what kind it is, so an issued one keeps the name of its day."""
+        s.db.execute("insert or replace into map_use values(?,?,?,?,?)", (owner, service, record, paper, place)); s.db.commit()
+
+    # ---- maps for no internet
+    def saved_area(s, owner, area_id, now=None):
+        s.db.execute("insert or replace into map_area values(?,?,?)", (owner, area_id, _now(now))); s.db.commit()
+
+    def due_areas(s, owner, wifi, charging, now=None):
+        return [a for a, t in s.db.execute("select area_id, saved from map_area where owner=? order by area_id", (owner,)) if R.area_due(t, _now(now), wifi, charging)]
+
+
+class MapAutomations:
+    """The eight automations of LynkMap (catalog/automations.v1.json map-*). None moves money or writes to a customer."""
+    def __init__(s, platform): s.p, s.m = platform, platform.map_cloud
+
+    def names_follow(s, f, subject, p, now):
+        live = s.m._walk(int(now)) if subject == DESK else []
+        return {"changes": live, "why": "a checked name reached its day, so it shows everywhere; the old one still finds the place"} if live else None
+
+    def names_due(s, f, subject, p, now):
+        if subject != DESK: return None
+        stale = R.MAP["names"]["stale_days"]
+        due = [x for x, k, t in s.m.db.execute("select place, kind, seen_at from map_known order by place") if now - t > stale[k] * R.DAY]
+        return {"places": due[:500], "count": len(due), "why": "these places' names were not checked for longer than their kind allows"} if due else None
+
+    def address_draft(s, f, subject, p, now):
+        if subject == DESK: return None
+        rows = s.m.db.execute("select service, record, paper from map_use where owner=? and place=? order by service, record", (subject, p["place_ref"])).fetchall()
+        keep = R.MAP["names"]["never_changed"]; change = [{"service": a, "record": b} for a, b, c in rows if c not in keep]
+        if not change: return None
+        return {"change_id": p["change_id"], "records": change, "kept": sum(c in keep for _, _, c in rows), "why": "the street of these records has a new name; the new address waits as a draft, and issued papers keep the old one"}
+
+    def road_fade(s, f, subject, p, now):
+        if subject != DESK: return None
+        longest, n = R.MAP["reports"]["kinds"], 0
+        for kind, k in longest.items(): n += s.m.db.execute("delete from map_report where kind=? and t<=?", (kind, int(now) - k["live_s"])).rowcount
+        s.m.db.commit()
+        return {"faded": n, "why": "these road reports were older than their kind lives"} if n else None
+
+    def new_way(s, f, subject, p, now):
+        if subject != DESK or R.MAP["reports"]["kinds"][p["kind"]]["does"] != "blocks": return None
+        hit = [{"owner": o, "route": r} for o, r, roads in s.m.db.execute("select owner, route_id, roads from map_route order by owner, route_id") if p["road"] in json.loads(roads)]
+        return {"road": p["road"], "routes": hit, "why": "two people closed a road that these planned routes use; each device finds its new way"} if hit else None
+
+    def share_ends(s, f, subject, p, now):
+        if subject != DESK: return None
+        n = s.m.db.execute("update map_share set off=1 where off=0 and ends<=?", (int(now),)).rowcount; s.m.db.commit()
+        for sid in list(s.m.last): s.m._share(sid, int(now))      # an ended one forgets its position
+        return {"ended": n, "why": "the time the person chose is over, so nobody sees them any more"} if n else None
+
+    def corrections_due(s, f, subject, p, now):
+        w = s.m.waiting() if subject == DESK else []
+        return {"fix_id": p["fix_id"], "waiting": len(w), "held": p["held"], "why": "a correction waits for a person who did not send it"} if p["fix_id"] in w else None
+
+    def area_refresh(s, f, subject, p, now):
+        due = s.m.due_areas(subject, True, True, now)
+        return {"areas": due, "only_on": ["wifi", "charging"], "why": "these saved areas are more than thirty days old; the device fetches them on Wi-Fi while it charges"} if due else None
+
+
+def register(flow, platform):
+    a = MapAutomations(platform)
+    for aid, fn in {"map-names-follow": a.names_follow, "map-names-due": a.names_due, "map-address-draft": a.address_draft, "map-road-news-fade": a.road_fade, "map-new-way": a.new_way,
+                    "map-share-ends": a.share_ends, "map-corrections-due": a.corrections_due, "map-area-refresh": a.area_refresh}.items(): flow.handle(aid, fn)
+    return a

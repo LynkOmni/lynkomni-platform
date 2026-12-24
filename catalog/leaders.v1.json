@@ -992,10 +992,9 @@
     {
      "id": "identity",
      "leader": "Identity resolution and audience activation in a customer data platform",
-     "lynkomni": "Step 11 (task CRM-07B: CDP-001, CDP-002)",
-     "built": false,
-     "where": null,
-     "build_in": "step 11"
+     "lynkomni": "Likely matches across LynkCRM, LynkGrow and forms with their evidence, joined only by a person and undone exactly; audiences used only for the purpose people agreed to",
+     "built": true,
+     "where": "ts/src/cdplive.ts, ts/src/cdpview.ts"
     },
     {
      "id": "live_channels",
@@ -1008,10 +1007,9 @@
     {
      "id": "country_rules",
      "leader": "Country marketing rules",
-     "lynkomni": "Step 11 after legal review (task CRM-07B: PRV-001)",
-     "built": false,
-     "where": null,
-     "build_in": "step 11"
+     "lynkomni": "A country rule counts only once its legal review is recorded by a second person; safe defaults until then",
+     "built": true,
+     "where": "ts/src/cdplive.ts"
     }
    ],
    "tasks_target": 20,
@@ -1482,6 +1480,146 @@
    "tasks_target": 20,
    "johnny_tasks": [],
    "status": "to_find"
+  },
+  {
+   "id": "lynkmap",
+   "name": "LynkMap",
+   "kind": "product",
+   "home_section": "7B",
+   "leader": "HERE Technologies (first in Counterpoint's 2026 location platform index, ninth year running, and in Omdia's 2026 index), with Google Maps, the map people use every day, and TomTom compared",
+   "sources": [
+    "https://counterpointresearch.com",
+    "https://marketminute.com",
+    "https://blog.google",
+    "https://docs.here.com"
+   ],
+   "gaps": [
+    {
+     "id": "offline",
+     "leader": "Offline areas with routes; some search and live parts need a network",
+     "lynkomni": "Search, routes, new ways after a wrong turn and guidance on the device alone; an old map says its age",
+     "built": true,
+     "where": "ts/src/mapnet.ts MpNet, MpGuide; ts/src/maplive.ts search"
+    },
+    {
+     "id": "no_street_names",
+     "leader": "Plus Codes and pins; search leans on street addresses",
+     "lynkomni": "A door found by landmark, also misspelt, by its short spoken code, or by its old name",
+     "built": true,
+     "where": "ts/src/maplive.ts add, search, doorway; ts/src/mapnames.ts find"
+    },
+    {
+     "id": "names_change",
+     "leader": "Names updated by the provider; old names often still find the place",
+     "lynkomni": "Names with start and end days, who may change each kind and who checks it, old names kept, issued papers unchanged, phones taking only what changed",
+     "built": true,
+     "where": "ts/src/mapnames.ts LiveNames"
+    },
+    {
+     "id": "vehicle_routes",
+     "leader": "Truck routing by size, weight and dangerous goods; electric routing with charging stops",
+     "lynkomni": "The same for eight ways of travelling, with paths for motorbikes and no steps for a wheelchair",
+     "built": true,
+     "where": "ts/src/mapnet.ts route, electric"
+    },
+    {
+     "id": "road_news",
+     "leader": "Reports from very many drivers",
+     "lynkomni": "One person warns, two close a road, each report fades by its age, also from phone to phone with no internet; proven on samples only",
+     "built": true,
+     "where": "ts/src/mapnet.ts mpNews; ts/src/mapwork.ts mpPass"
+    },
+    {
+     "id": "informal_transport",
+     "leader": "Bus and rail timetables; informal lines in few cities",
+     "lynkomni": "Shared taxi lines, usual fares and waits learned from at least five rides",
+     "built": true,
+     "where": "ts/src/mapwork.ts mpUsual, mpRideTo"
+    },
+    {
+     "id": "drawing",
+     "leader": "Globe to street in one move, tilt, 3D buildings, several styles",
+     "lynkomni": "The same with LynkOmni's own drawing in five styles",
+     "built": true,
+     "where": "ts/src/mapdraw.ts"
+    },
+    {
+     "id": "screens",
+     "leader": "Finished apps on phones, cars, watches and the web",
+     "lynkomni": "Not yet: the approved design on every device, in every language, on both sides",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "street_data",
+     "leader": "Own street maps of nearly every country, updated daily",
+     "lynkomni": "Not yet: LynkOmni's own street map from open data, updated every day",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "satellite",
+     "leader": "Close satellite and street pictures",
+     "lynkomni": "Not yet: open satellite pictures of about 10 m, closer ones by partner",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "live_traffic",
+     "leader": "Live traffic from very many devices",
+     "lynkomni": "Not yet: speeds from LynkOmni's own vehicles from five up, a traffic partner per country",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "places",
+     "leader": "Hundreds of millions of places with hours, photos and reviews",
+     "lynkomni": "Not yet: open place data joined with LynkMarket, Storefront and LynkPOS businesses, and reviews only from real customers",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "map_api",
+     "leader": "Documented map, search and routing services with kits",
+     "lynkomni": "Not yet: the map API at the approved prices",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "sensors_car_watch",
+     "leader": "Lane guidance, camera view, car screens and watch",
+     "lynkomni": "Not yet: phone sensors, camera view, car screens and watch",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
+   "tasks_target": 20,
+   "johnny_tasks": [
+    "MAP-01",
+    "MAP-02",
+    "MAP-03",
+    "MAP-04",
+    "MAP-05",
+    "MAP-06",
+    "MAP-07",
+    "MAP-08",
+    "MAP-09",
+    "MAP-10",
+    "MAP-11",
+    "MAP-12",
+    "MAP-13",
+    "MAP-14",
+    "MAP-15",
+    "MAP-16",
+    "MAP-17",
+    "MAP-18",
+    "MAP-19",
+    "MAP-20"
+   ],
+   "status": "building",
+   "compared": "2026-12-24",
+   "standalone": "ts/test/johnny_map.test.ts: all twenty tasks run on LynkMap's engine alone, no other LynkOmni product",
+   "joined": "ts/test/johnny_map.test.ts MAP-16: one parcel by truck, plane and motorbike with LynkTrace beside it"
   },
   {
    "id": "lynkmotion_land",
@@ -2339,7 +2477,28 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
+   "johnny_tasks": [
+    "ATT-01",
+    "ATT-02",
+    "ATT-03",
+    "ATT-04",
+    "ATT-05",
+    "ATT-06",
+    "ATT-07",
+    "ATT-08",
+    "ATT-09",
+    "ATT-10",
+    "ATT-11",
+    "ATT-12",
+    "ATT-13",
+    "ATT-14",
+    "ATT-15",
+    "ATT-16",
+    "ATT-17",
+    "ATT-18",
+    "ATT-19",
+    "ATT-20"
+   ],
    "status": "building",
    "compared": "2026-12-18",
    "tasks_in": "6"
@@ -2429,7 +2588,28 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
+   "johnny_tasks": [
+    "QUE-01",
+    "QUE-02",
+    "QUE-03",
+    "QUE-04",
+    "QUE-05",
+    "QUE-06",
+    "QUE-07",
+    "QUE-08",
+    "QUE-09",
+    "QUE-10",
+    "QUE-11",
+    "QUE-12",
+    "QUE-13",
+    "QUE-14",
+    "QUE-15",
+    "QUE-16",
+    "QUE-17",
+    "QUE-18",
+    "QUE-19",
+    "QUE-20"
+   ],
    "status": "building",
    "compared": "2026-12-18",
    "tasks_in": "6"
@@ -2814,9 +2994,27 @@
    "tasks_target": 20,
    "johnny_tasks": [
     "HR-01",
-    "ERP-07"
+    "ERP-07",
+    "HR-02",
+    "HR-03",
+    "HR-04",
+    "HR-05",
+    "HR-06",
+    "HR-07",
+    "HR-08",
+    "HR-09",
+    "HR-10",
+    "HR-11",
+    "HR-12",
+    "HR-13",
+    "HR-14",
+    "HR-15",
+    "HR-16",
+    "HR-17",
+    "HR-18",
+    "HR-19"
    ],
-   "status": "building",
+   "status": "passed",
    "compared": "2026-12-18"
   },
   {
@@ -2911,7 +3109,26 @@
    ],
    "tasks_target": 20,
    "johnny_tasks": [
-    "PRJ-01"
+    "PRJ-01",
+    "PRJ-02",
+    "PRJ-03",
+    "PRJ-04",
+    "PRJ-05",
+    "PRJ-06",
+    "PRJ-07",
+    "PRJ-08",
+    "PRJ-09",
+    "PRJ-10",
+    "PRJ-11",
+    "PRJ-12",
+    "PRJ-13",
+    "PRJ-14",
+    "PRJ-15",
+    "PRJ-16",
+    "PRJ-17",
+    "PRJ-18",
+    "PRJ-19",
+    "PRJ-20"
    ],
    "status": "building",
    "compared": "2026-12-18"
@@ -3159,7 +3376,26 @@
    ],
    "tasks_target": 20,
    "johnny_tasks": [
-    "FIL-01"
+    "FIL-01",
+    "FIL-02",
+    "FIL-03",
+    "FIL-04",
+    "FIL-05",
+    "FIL-06",
+    "FIL-07",
+    "FIL-08",
+    "FIL-09",
+    "FIL-10",
+    "FIL-11",
+    "FIL-12",
+    "FIL-13",
+    "FIL-14",
+    "FIL-15",
+    "FIL-16",
+    "FIL-17",
+    "FIL-18",
+    "FIL-19",
+    "FIL-20"
    ],
    "status": "building",
    "compared": "2026-12-18"
@@ -3573,8 +3809,8 @@
      "id": "categories_sections",
      "leader": "Categories and sections with article lists and reordering",
      "lynkomni": "Help home by service and by task, every list through the shared sorter and long-list part",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/helpview.ts topics and the service chooser; catalog/help.v1.json articles"
     },
     {
      "id": "team_publishing",
@@ -3615,8 +3851,8 @@
      "id": "was_this_helpful",
      "leader": "Article votes and comments",
      "lynkomni": "Was this helpful? with a reason when not, one answer per person per article version, totals hidden below 5, and Still stuck opens support with the article already attached",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/helplive.ts helpful, totals; ts/src/supportauto.ts fromHelp"
     },
     {
      "id": "content_gaps",
@@ -3643,12 +3879,33 @@
      "id": "faq_structured_data",
      "leader": "Help centre pages indexed by search engines",
      "lynkomni": "FAQ structured data built from the same source (SEO UPDATE 97.6), only for public articles",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "tools/help_site_data.py, web/site/faq (one file per language)"
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
+   "johnny_tasks": [
+    "HLP-01",
+    "HLP-02",
+    "HLP-03",
+    "HLP-04",
+    "HLP-05",
+    "HLP-06",
+    "HLP-07",
+    "HLP-08",
+    "HLP-09",
+    "HLP-10",
+    "HLP-11",
+    "HLP-12",
+    "HLP-13",
+    "HLP-14",
+    "HLP-15",
+    "HLP-16",
+    "HLP-17",
+    "HLP-18",
+    "HLP-19",
+    "HLP-20"
+   ],
    "status": "building"
   },
   {
@@ -3691,43 +3948,45 @@
      "id": "assist_first",
      "leader": "AI agents answer first and hand over to a person",
      "lynkomni": "LynkAssist answers first from the help articles, then a warm hand-over with a summary and the steps already tried, so nobody repeats themselves; a person is always one tap away",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/supportlive.ts open, assistSays, person, handover; ts/src/supportview.ts; web/emulators/support-page"
     },
     {
      "id": "place_in_line",
      "leader": "Queue position and estimated wait in messaging",
      "lynkomni": "Place in line with an honest wait range from the last hour's real waits, Message me instead, and a reply-time promise by plan shown before the person writes",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/supportlive.ts place, messageMe, suPromise; ts/src/supportview.ts; web/emulators/support-page"
     },
     {
      "id": "out_of_hours",
      "leader": "Business hours with out-of-office handling",
      "lynkomni": "Out of hours the conversation becomes a case with its promise day in the person's own time zone; nothing is ever dropped",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/supportlive.ts person, suPromise; ts/src/supportview.ts; web/emulators/support-page"
     },
     {
      "id": "entitlement_clocks",
      "leader": "Service-level targets with milestones on cases",
      "lynkomni": "Reply and resolve clocks by support level in business minutes, paused while waiting for the customer, with at-risk and breached shown to staff and the tracker shown to the person",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "build_in": "6",
+     "where": "ts/src/supportlive.ts clocks; ts/src/supportdesk.ts (both clocks, on time, at risk, missed, paused); the tracker support_case"
     },
     {
      "id": "incident_mode",
      "leader": "Customer Service Incident Management: link cases to an incident and broadcast updates",
      "lynkomni": "Incident mode: cases about a confirmed incident join it, each person gets the status updates in their language and one closing note, and the fast lane stays open for other matters",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/supportlive.ts incident, looksLike, link, incidentStep; ts/src/supportview.ts; web/emulators/support-page"
     },
     {
      "id": "duplicates_reopen",
      "leader": "Case merge and reopen rules",
      "lynkomni": "Joining duplicates keeps both histories; reopening within the window returns to the same person where possible; after it a new linked case opens",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "build_in": "6",
+     "where": "ts/src/supportlive.ts join and write; ts/src/supportdesk.ts (joined only with a reason, both histories kept)"
     },
     {
      "id": "swarming",
@@ -3740,22 +3999,22 @@
      "id": "screen_view",
      "leader": "Screen sharing and co-browse add-ons",
      "lynkomni": "Screen view only with the person's consent each time, never during a payment, count, signature or PIN, ended by either side, and the diagnostics pack the person reads before sending",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/supportlive.ts startView, sees, endView, suPack; ts/src/supportview.ts; web/emulators/support-page"
     },
     {
      "id": "offer_help_first",
      "leader": "Proactive service from detected problems",
      "lynkomni": "Help offered first when a known problem touches the person (a failed payout, a stuck tracker), once, with Why am I seeing this?",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/supportlive.ts offer, answerOffer; ts/src/supportview.ts; web/emulators/support-page"
     },
     {
      "id": "consent_access",
      "leader": "Agents see the customer record",
      "lynkomni": "Support sees customer data only through a time-limited consent record, listed in the person's account and ended by them at any time",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/supportlive.ts askConsent, answerConsent, endConsent, maySee; ts/src/supportview.ts; web/emulators/support-page"
     },
     {
      "id": "quality",
@@ -3768,13 +4027,34 @@
      "id": "desks",
      "leader": "Queues by product and channel",
      "lynkomni": "The desks of 74.9, 79.10 and 91.9 (seller support, ads, advertisers, the four location desks, large organisations) as rows of one register, each with its hours, languages and promise",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "catalog/support.v1.json desks; ts/src/supportlive.ts suDesk"
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "compared"
+   "johnny_tasks": [
+    "SUP-01",
+    "SUP-02",
+    "SUP-03",
+    "SUP-04",
+    "SUP-05",
+    "SUP-06",
+    "SUP-07",
+    "SUP-08",
+    "SUP-09",
+    "SUP-10",
+    "SUP-11",
+    "SUP-12",
+    "SUP-13",
+    "SUP-14",
+    "SUP-15",
+    "SUP-16",
+    "SUP-17",
+    "SUP-18",
+    "SUP-19",
+    "SUP-20"
+   ],
+   "status": "building"
   },
   {
    "id": "status",
@@ -3844,8 +4124,9 @@
      "id": "subscribers",
      "leader": "Subscribers by email, text and webhook, per component",
      "lynkomni": "Tell me about this: per service, country or one incident, by bell, push and email (never text or a call), through the message register with one tap to stop; webhooks for developers through the API",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "build_in": "6",
+     "where": "ts/src/statuslive.ts follow, notices; ts/src/statusview.ts (Tell me about this, What you follow, one tap to stop); catalog/messages.v1.json incident_notice. The developer webhook itself is section 11 (M1)"
     },
     {
      "id": "history_uptime",
@@ -3865,8 +4146,8 @@
      "id": "from_health_signals",
      "leader": "Component automation by email, API or integrations",
      "lynkomni": "A suggested incident from the health signals (CONNECT UPDATE 71.9) that a person confirms; live routes for LynkExchange and the partner slots read from the same signals",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/statussignals.ts read, route; catalog/status.v1.json signals"
     },
     {
      "id": "in_product",
@@ -3879,12 +4160,33 @@
      "id": "metrics",
      "leader": "System metrics such as response time",
      "lynkomni": "Public figures only from real measurements with their time, never a made-up number; a figure not yet measured says so",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/statussignals.ts measure, figures; ts/src/statusview.ts Figures"
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
+   "johnny_tasks": [
+    "STS-01",
+    "STS-02",
+    "STS-03",
+    "STS-04",
+    "STS-05",
+    "STS-06",
+    "STS-07",
+    "STS-08",
+    "STS-09",
+    "STS-10",
+    "STS-11",
+    "STS-12",
+    "STS-13",
+    "STS-14",
+    "STS-15",
+    "STS-16",
+    "STS-17",
+    "STS-18",
+    "STS-19",
+    "STS-20"
+   ],
    "status": "building"
   },
   {
@@ -4234,10 +4536,9 @@
     {
      "id": "offline_app",
      "leader": "Reading needs the internet",
-     "lynkomni": "The Saved posts screen in the LynkOmni app, opening saved posts offline",
-     "built": false,
-     "where": "build table 114.3, section 7",
-     "build_in": "7"
+     "lynkomni": "The Saved posts screen in the LynkOmni app: saved posts open offline with their facts as saved; online again a corrected post is fetched afresh and a moved one says where it went; kept only on the device",
+     "built": true,
+     "where": "ts/src/savedposts.ts SavedShelf, spListHtml, spReadHtml; account.lynkomni.com/saved"
     }
    ],
    "tasks_target": 20,
@@ -4291,79 +4592,79 @@
     {
      "id": "every_category",
      "leader": "Goods in most categories",
-     "lynkomni": "Not yet: every category a shop offers: food and drink, groceries, goods, services and digital products, with search and filters",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Every category a shop offers, food and drink, groceries, goods, services and digital products, with search in any script, filters and sorting; paying never moves a result",
+     "built": true,
+     "where": "core/market.py find, ts/src/marketview.ts, web/emulators/shop-page"
     },
     {
      "id": "shopping_helper",
      "leader": "A shopping assistant",
-     "lynkomni": "Not yet: LynkAssist answers from the sellers' own listings, with its sources, and never ranks for money without the word Sponsored",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "LynkAssist finds up to three items from the sellers' own listings and shows what it understood, answers a question about an item only in the shop's own words, compares prices by size, buys an earlier order again only after a yes, with Undo, and fills in a problem form without sending it; no shop pays to be suggested and what was asked is never kept",
+     "built": true,
+     "where": "core/market.py help_read, help_suggest, help_say, help_value and help_report, ts/src/markethelp.ts, services/assist_market.py"
     },
     {
      "id": "picture_search",
      "leader": "Search with the camera",
-     "lynkomni": "Not yet: search by a photo or a code, on the device where possible, with the picture not kept",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Search with a picture, read on the person's own device and never sent or kept: a product's barcode finds exactly that product, a LynkOmni code opens its item, and otherwise the items that look most like it, always called a likeness; a barcode number typed in the search works too",
+     "built": true,
+     "where": "core/picture_look.py, ts/src/picturelook.ts, ts/src/barread.ts, ts/src/marketlook.ts, services/market.py with_picture"
     },
     {
      "id": "lists_and_price_drops",
      "leader": "Lists, and a message when a price drops",
-     "lynkomni": "Not yet: saved lists that can be shared, and a price or back-in-stock message only when asked",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Saved lists that can be shared without showing whose they are, the price on the day an item was saved, and a price or back-in-stock message only when asked, once each",
+     "built": true,
+     "where": "services/market.py alerts_due, services/market_automations.py, ts/src/marketview.ts savedHtml"
     },
     {
      "id": "compare",
      "leader": "Similar items and unit prices side by side",
-     "lynkomni": "Not yet: compare up to four items side by side with the price for each unit",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Two to four items side by side, with the price for each kilogram, litre, metre or piece, and what is best marked only where it can truly be compared",
+     "built": true,
+     "where": "core/market.py compare, ts/src/marketview.ts mkCompareHtml"
     },
     {
      "id": "true_reviews",
      "leader": "Customer reviews",
-     "lynkomni": "Not yet: reviews only from confirmed orders (LOREV-), with pictures, the seller's answer and no paid reviews",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Reviews only from people who received the item, once for each order, with the seller's one answer and no paid reviews. Up to 4 pictures, checked before anyone sees them, with location and camera data removed; anyone can report one",
+     "built": true,
+     "where": "services/market.py review and add_review_picture, services/images.py, ts/src/marketcare.ts mcReviewHtml, ts/src/picturefile.ts"
     },
     {
      "id": "buy_again",
      "leader": "Buy again and favourite reorders",
-     "lynkomni": "Not yet: buy again from past orders, with today's price shown first",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Buy again from past orders, with today's price beside the price paid then, and only what is still sold goes in the basket",
+     "built": true,
+     "where": "core/market.py buy_again, services/market.py buy_again, ts/src/marketview.ts againHtml"
     },
     {
      "id": "regular_orders",
      "leader": "Regular deliveries with a discount",
-     "lynkomni": "Not yet: regular orders under the buyer's own instruction, told before each one, stopped in one tap",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Regular orders at the shop's own discount under the buyer's own instruction: told three days before with the full amount, never more than they were told or than their own limit, skipped or stopped in one tap",
+     "built": true,
+     "where": "core/market.py regular_day, services/market.py start_regular and regular_day, ts/src/marketcare.ts mcRegularsHtml"
     },
     {
      "id": "buyer_protection",
      "leader": "A guarantee when an item does not arrive or is not as described",
-     "lynkomni": "Not yet: one place to report a problem; paid but not delivered is always owed back, through the licensed provider",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "One place to report a problem; a shop that does not answer in 48 hours, or an answer the buyer does not accept, goes to a person at LynkSupport; money comes back through the licensed partner, never more than was paid",
+     "built": true,
+     "where": "services/market.py report, offer and decide, ts/src/marketcare.ts mcReportHtml"
     },
     {
      "id": "easy_returns",
      "leader": "Free returns on many items",
-     "lynkomni": "Not yet: returns followed step by step, by each seller's stated rules",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Each shop's own return rule shows before anyone pays and holds from the day of the order; the return is followed step by step and the price is owed back as soon as the shop has the item",
+     "built": true,
+     "where": "core/market.py may_return, services/market.py ask_return and move_return, ts/src/marketcare.ts mcReturnHtml"
     },
     {
      "id": "pickup_or_delivery",
      "leader": "Same-day and next-day delivery",
-     "lynkomni": "Not yet: pickup or delivery with the full fee before paying, and a tracking code only LynkOmni issues",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Pickup or delivery is the buyer's choice, with the full fee before paying, a tracking code only LynkOmni issues, and received only on the buyer's own code",
+     "built": true,
+     "where": "core/market.py delivery_choices, services/market.py order and hand_over, ts/src/marketview.ts receiveHtml"
     },
     {
      "id": "delivery_network",
@@ -4375,9 +4676,9 @@
     {
      "id": "seller_figures",
      "leader": "Search, purchase, price and review trends for sellers",
-     "lynkomni": "Not yet: what buyers looked for, saw and bought from the seller's own shop; small groups hidden",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "What buyers looked for, saw and bought from the shop's own page over 28 days against the 28 before, with money, reviews and price history; visits counted once a day, groups under 5 hidden, never who",
+     "built": true,
+     "where": "services/market.py figures, saw and looked_for, core/market.py per_hundred and change, ts/src/marketdesk.ts figures"
     },
     {
      "id": "fake_goods",
@@ -4402,8 +4703,29 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "compared",
+   "johnny_tasks": [
+    "MRK-01",
+    "MRK-02",
+    "MRK-03",
+    "MRK-04",
+    "MRK-05",
+    "MRK-06",
+    "MRK-07",
+    "MRK-08",
+    "MRK-09",
+    "MRK-10",
+    "MRK-11",
+    "MRK-12",
+    "MRK-13",
+    "MRK-14",
+    "MRK-15",
+    "MRK-16",
+    "MRK-17",
+    "MRK-18",
+    "MRK-19",
+    "MRK-20"
+   ],
+   "status": "building",
    "compared": "2026-12-22"
   },
   {
@@ -4446,15 +4768,16 @@
      "id": "report_forms",
      "leader": "Custom queues by policy",
      "lynkomni": "The forms of 67.14, 68.14 and 69.14 (marketplaces, a fake voting page, job and property adverts, a fake email, an ad) as rows of one register, each with its questions, urgency and desk",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "catalog/safety.v1.json things and reasons (each with its urgency, desk and first look); ts/src/safetyview.ts reportFormHtml"
     },
     {
      "id": "urgent_first",
      "leader": "Prioritisation by risk scores",
      "lynkomni": "Danger to a person goes first with its own clock and shows local emergency numbers from the country pack at once; LynkOmni never claims to be an emergency service",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "build_in": "6",
+     "where": "ts/src/safetylive.ts queue, late (its own clock); ts/src/safetyview.ts emergencyHtml; tools/country_safety.py (33 countries read from an official source; the others say to contact local emergency services, with no number)"
     },
     {
      "id": "notice_and_action",
@@ -4467,29 +4790,29 @@
      "id": "statement_of_reasons",
      "leader": "Statements of reasons generated for every enforcement",
      "lynkomni": "The person affected is told what was restricted, why (the rule and the facts), whether a person or a tool found it, and how to appeal, in their language",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/safetylive.ts decide, about; ts/src/safetyview.ts Decisions about you"
     },
     {
      "id": "appeals",
      "leader": "An appeal workflow",
      "lynkomni": "Appeal within the window from the statement itself; a different person decides; the answer restores or confirms with its reason; the human-review request path of 69.14 uses the same flow",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/safetylive.ts appeal, answerAppeal (183 days, someone who took no part)"
     },
     {
      "id": "reporter_protection",
      "leader": "Reporter details handled by the platform",
      "lynkomni": "The reporter is never shown to the reported side; reports can be made without an account; a reporter who misuses reports is limited, never punished for one mistake",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/safetylive.ts waits, decide (refuses facts that name the reporter), status"
     },
     {
      "id": "interim_measures",
      "leader": "Automated enforcement actions",
      "lynkomni": "Only reversible measures before a decision (hide from search, pause new orders), each ended by the decision and each one told",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/safetylive.ts hold, held; catalog/safety.v1.json interim"
     },
     {
      "id": "transparency",
@@ -4509,20 +4832,42 @@
      "id": "tracker",
      "leader": "Case status for moderators",
      "lynkomni": "The safety report tracker for the reporter in the five states (TRACKING UPDATE 72.9), with no detail of the other side",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "catalog/tracking.v1.json safety_report; services/support.py Safety.move"
     },
     {
      "id": "safer_words",
      "leader": "Policy pages",
      "lynkomni": "Safety help for each service (safer betting 86.12, meeting a buyer, job scams, renting) and the safety response in plain-language and read-aloud modes",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "build_in": "6",
+     "where": "catalog/help.v1.json (meet_buyer, fake_job, rent_home, safer_betting, report); ts/src/safetyview.ts Staying safe; ts/src/readaloud.ts (help and safety pages)"
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "compared"
+   "johnny_tasks": [
+    "SFT-01",
+    "SFT-02",
+    "SFT-03",
+    "SFT-04",
+    "SFT-05",
+    "SFT-06",
+    "SFT-07",
+    "SFT-08",
+    "SFT-09",
+    "SFT-10",
+    "SFT-11",
+    "SFT-12",
+    "SFT-13",
+    "SFT-14",
+    "SFT-15",
+    "SFT-16",
+    "SFT-17",
+    "SFT-18",
+    "SFT-19",
+    "SFT-20"
+   ],
+   "status": "building"
   },
   {
    "id": "flow",

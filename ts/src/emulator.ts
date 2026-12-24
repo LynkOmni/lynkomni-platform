@@ -1,4 +1,5 @@
 import type { BrandPlaces } from "./brand.js";
+import type { IdentityPictures } from "./brand.js";
 import { markFor } from "./brand.js";
 /** Shared runtime of every real-device emulator (build section 3): screen words in every language, the country chooser, money
  *  and clock formatting through the country pack, the event log with the five honest states and the sandbox cloud's answers.
@@ -8,10 +9,10 @@ import { buildFooter, mainFooterHtml, newsArt, shortFooterHtml } from "./footer.
 import type { UserState } from "./pos.js";
 import { FIRST_OPEN_WORD, PAGE_RETRY, PageWait } from "./placeholder.js";
 
-export interface CountryPack { code: string; name: string; currency: string; tz: string; locale: string; ui: string; sample: boolean; card_networks: string[]; wallets: string[]; providers: string[];
+export interface CountryPack { code: string; name: string; currency: string; tz: string; locale: string; ui: string; sample: boolean; card_networks: string[]; wallets: string[]; providers: string[]; em?: string[];
   ready: Record<string, { ok: boolean; message: string }>; services: { service: string; id?: string; name: string; icon: string; href?: string; state: "available" | "coming_soon" }[] }
 export interface LanguagePack { native: string; dir: "ltr" | "rtl"; texts: Record<string, string> }
-export interface Build { icons: Record<string, string>; statePictures: Record<string, Record<string, { svg: string; alt: string }>>; brand: { body: string; receipt: string; places: BrandPlaces; favicon?: { light: string; dark: string } }; pictures: { offLight: string; offDark: string; offAlt: string; newsLight?: string; newsDark?: string };
+export interface Build { icons: Record<string, string>; statePictures: Record<string, Record<string, { svg: string; alt: string }>>; brand: { body: string; receipt: string; places: BrandPlaces; favicon?: { light: string; dark: string }; identity?: IdentityPictures }; pictures: { offLight: string; offDark: string; offAlt: string; newsLight?: string; newsDark?: string };
   states: Record<string, { label: string; meaning: string }>; packs: Record<string, CountryPack>; packOrder: string[]; i18n: Record<string, LanguagePack>;
   entitlements?: Record<string, Record<string, unknown>> }
 

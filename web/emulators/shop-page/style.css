@@ -1,0 +1,100 @@
+/* The shop page in a phone browser: an original LynkOmni phone body. Every colour is a design token. */
+.phone { width: 380px; height: 780px; border-radius: 52px; padding: 16px; position: relative; background: linear-gradient(160deg, var(--device-shell-edge), var(--device-shell) 30%, var(--device-glass)); box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--device-glass) 60%, transparent); } /* hardware shape */
+.notch { position: absolute; top: 24px; left: 50%; width: 90px; height: 22px; margin-left: -45px; border-radius: var(--radius-control); background: var(--device-glass); z-index: 2; }
+.homebar { position: absolute; bottom: 24px; left: 50%; width: 120px; height: 5px; margin-left: -60px; border-radius: 3px; background: var(--on-device-key); opacity: .5; } /* hardware shape */
+.pscreen { height: 100%; border-radius: 38px; overflow: hidden; background: var(--bg-base); color: var(--text-primary); display: flex; flex-direction: column; font-family: var(--font-body); font-size: 14px; } /* hardware shape */
+.pscreen.dark { color-scheme: dark; }
+.ic { display: inline-block; width: 16px; height: 16px; vertical-align: middle; }
+.ic svg { width: 100%; height: 100%; display: block; }
+.urlbar { display: flex; align-items: center; gap: 6px; margin: 48px 12px 0; padding: 2px 10px; border-radius: var(--radius-pill); background: var(--bg-subtle); color: var(--text-primary); font: 12px var(--font-body); min-width: 0; }
+.urlbar .u { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.pbody { flex: 1; overflow: auto; padding: 14px 16px 40px; display: flex; flex-direction: column; gap: 12px; }
+.plogo { display: inline-flex; inline-size: 96px; } .plogo svg { inline-size: 100%; block-size: auto; display: block; }
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--radius-pill); font: 600 11px var(--font-body); align-self: flex-start; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-primary); }
+.chip .ic { width: 12px; height: 12px; }
+.primary, .secondary { min-height: 48px; padding: 0 16px; border-radius: var(--radius-control); font: 600 15px var(--font-body); cursor: pointer; }
+.primary { border: 1px solid var(--brand-primary); background: var(--brand-primary); color: var(--on-brand); }
+.secondary { border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); }
+.primary:disabled, .secondary:disabled { opacity: .55; cursor: default; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 12px; }
+.muted { margin: 0 0 4px; color: var(--text-secondary); font-size: 13px; overflow-wrap: anywhere; }
+.card { padding: 12px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); }
+.state.coming-soon { padding: 12px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 8px; }
+.state.coming-soon h2 { margin: 0; font: 600 15px var(--font-heading); } .state.coming-soon p { margin: 0; overflow-wrap: anywhere; }
+
+
+/* TURN UPDATE 76.8: the phone turned sideways keeps every screen; only the shape changes */
+.phone[data-turn="sideways"] { width: 780px; height: 380px; }
+.phone[data-turn="sideways"] .notch, .phone[data-turn="sideways"] .homebar { display: none; }
+.pwait { display: flex; flex-direction: column; gap: 12px; }
+.navb { inline-size: 32px; block-size: 32px; display: inline-grid; place-items: center; border: 0; border-radius: var(--radius-small); background: transparent; color: inherit; cursor: pointer; flex: none; }
+.navb:disabled { opacity: .4; cursor: default; }
+.navb.fwd svg, [dir="rtl"] .navb.bk svg { transform: scaleX(-1); } [dir="rtl"] .navb.fwd svg { transform: none; }
+
+/* LynkMarket (ts/src/marketview.ts) */
+.mk { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.mk h1 { margin: 0; font: 700 22px var(--font-heading); overflow-wrap: anywhere; }
+.mk h2 { margin: 0; font: 600 16px var(--font-heading); overflow-wrap: anywhere; }
+.mk h3 { margin: 12px 0 6px; font: 600 14px var(--font-heading); color: var(--brand-ink); padding-inline-start: 8px; border-inline-start: 3px solid var(--brand-ink); }
+.mk p { margin: 0; overflow-wrap: anywhere; }
+.mk-bar { display: flex; flex-wrap: wrap; gap: 8px; } .mk-bar button { flex: 1 1 auto; }
+.mk-bar button, .mk-acts button, .mk-findrow button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.mk-find { display: grid; gap: 6px; } .mk-find label { font-weight: 600; }
+.mk-findrow { display: flex; flex-wrap: wrap; gap: 8px; } .mk-findrow input { flex: 1 1 160px; } .mk-findrow textarea { flex: 1 1 100%; min-block-size: 72px; resize: none; } .mk-findrow button { flex: 1 0 auto; }
+.mk input[type="search"], .mk input[type="text"], .mk select { min-block-size: 48px; padding: 0 12px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 16px var(--font-body); inline-size: 100%; min-inline-size: 0; box-sizing: border-box; }
+.mk-cats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.mk-chip { display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; padding: 0 14px; border-radius: var(--radius-pill); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 500 14px var(--font-body); cursor: pointer; }
+.mk-tools { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); padding: 0 12px; }
+.mk-tools summary { min-block-size: 48px; display: flex; align-items: center; font-weight: 600; cursor: pointer; } .mk-tools[open] { padding-block-end: 12px; }
+.mk-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin-block-end: 12px; }
+.mk-grid label { display: grid; gap: 6px; align-content: start; min-inline-size: 0; }
+.mk-grid .mk-check, .mk-pickme { display: flex; align-items: center; gap: 10px; min-block-size: 44px; cursor: pointer; }
+.mk-check input, .mk-pickme input, .mk-choose input { inline-size: 20px; block-size: 20px; flex: none; margin: 0; }
+.mk-acts { display: flex; flex-wrap: wrap; gap: 8px; } .mk-acts button { flex: 1 1 auto; }
+.mk-count, .mk-note, .mk-sub, .mk-unit, .mk-stars { color: var(--text-secondary); font-size: 13px; }
+.mk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.mk-card { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); padding: 12px; display: grid; gap: 10px; min-inline-size: 0; align-content: start; }
+.mk-open { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: start; cursor: pointer; min-block-size: 44px; border-radius: var(--radius-small); }
+.mk-pic { inline-size: 56px; block-size: 56px; border-radius: var(--radius-control); background: var(--brand-subtle); color: var(--brand-ink); display: grid; place-items: center; } .mk-pic .ic { inline-size: 26px; block-size: 26px; }
+.mk-text { display: grid; gap: 2px; min-inline-size: 0; overflow-wrap: anywhere; } .mk-text strong { font-size: 15px; }
+.mk-price { font: 700 16px var(--font-heading); } .mk-out { font-weight: 600; }
+.mk-empty { display: grid; justify-items: center; gap: 10px; text-align: center; padding: 20px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); } .mk-empty > .ic { inline-size: 32px; block-size: 32px; color: var(--brand-ink); }
+.mk-shop, .mk-seller { display: flex; align-items: center; gap: 12px; min-inline-size: 0; }
+.mk-seller { inline-size: 100%; padding: 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); color: inherit; font: inherit; text-align: start; cursor: pointer; box-sizing: border-box; } .mk-seller > span:nth-child(2) { flex: 1; display: grid; min-inline-size: 0; overflow-wrap: anywhere; } [dir="rtl"] .mk-seller > .ic { transform: scaleX(-1); }
+.mk-item { display: grid; gap: 10px; min-inline-size: 0; }
+.mk-hero { block-size: 120px; border-radius: var(--radius-card); background: var(--brand-subtle); color: var(--brand-ink); display: grid; place-items: center; } .mk-hero .ic { inline-size: 48px; block-size: 48px; }
+.mk-big { font: 700 24px var(--font-heading); }
+.mk-ways { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; } .mk-ways li { display: inline-flex; align-items: center; gap: 6px; }
+.mk-cmp { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.mk-cmpc, .mk-box { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); padding: 12px; display: grid; gap: 10px; align-content: start; min-inline-size: 0; }
+.mk-cmpc dl { margin: 0; display: grid; gap: 8px; } .mk-cmpc dt { color: var(--text-secondary); font-size: 13px; } .mk-cmpc dd { margin: 0; overflow-wrap: anywhere; }
+.mk-best { display: flex; align-items: center; gap: 4px; font-weight: 600; color: var(--brand-ink); }
+.mk-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; } .mk-lines li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; }
+.mk-lname { grid-column: 1 / -1; font-weight: 600; overflow-wrap: anywhere; } .mk-line { font-weight: 600; text-align: end; }
+.mk-qty { display: inline-flex; align-items: center; gap: 12px; } .mk-q { inline-size: 44px; block-size: 44px; display: grid; place-items: center; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); cursor: pointer; }
+.mk-sums { margin: 0; display: grid; gap: 6px; } .mk-sums > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; } .mk-sums dt { color: var(--text-secondary); } .mk-sums dd { margin: 0; font-weight: 600; }
+.mk-total { border-block-start: 1px solid var(--border-subtle); padding-block-start: 8px; } .mk-total dt { color: var(--text-primary); font-weight: 600; } .mk-total dd { font: 700 20px var(--font-heading); }
+.mk-choose { margin: 0; padding: 0; border: 0; display: grid; gap: 8px; min-inline-size: 0; } .mk-choose legend { font-weight: 600; padding: 0; margin-block-end: 6px; }
+.mk-choose label { display: flex; align-items: center; gap: 12px; min-block-size: 48px; padding: 8px 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); cursor: pointer; box-sizing: border-box; } .mk-choose label:has(input:checked) { border-color: var(--brand-ink); background: var(--brand-subtle); } .mk-choose label:has(input:checked) .mk-sub { color: var(--text-primary); }
+.mk-by { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; min-inline-size: 0; overflow-wrap: anywhere; } .mk-by .mk-sub { grid-column: 1 / -1; } .mk-fee { font-weight: 700; }
+.mk-keep { margin: 0; padding: 0; border: 0; display: grid; gap: 2px; min-inline-size: 0; } .mk-keep legend { font: 600 16px var(--font-heading); padding: 0; } .mk-keep .mk-pickme span { overflow-wrap: anywhere; min-inline-size: 0; }
+.mk textarea { min-block-size: 96px; padding: 12px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 16px var(--font-body); inline-size: 100%; box-sizing: border-box; resize: vertical; }
+.mk-help { display: grid; gap: 8px; } .mk-help button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; } .mk-offer { display: grid; gap: 8px; }
+.mk-picwhy { display: grid; gap: 10px; } .mk-picwhy:empty { display: none; }
+.mk-pics { display: grid; gap: 10px; min-inline-size: 0; } .mk-pics h2 { margin: 0; }
+.mk-thumbs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); align-items: start; } .mk-thumbs li { display: grid; gap: 6px; min-inline-size: 0; }
+.mk-thumbs .ph-upload { grid-template-columns: 1fr; } .mk-thumbs .ph-uname { overflow-wrap: anywhere; font-size: 13px; } .mk-thumbs .ph-ustate { font-size: 13px; color: var(--text-secondary); }
+.mk-thumb { padding: 0; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: none; overflow: hidden; cursor: pointer; } .mk-thumb .ph-pic, .mk-large .ph-pic { display: block; inline-size: 100%; }
+.mk-large { max-inline-size: 420px; }
+.mk-starpick > div { display: flex; flex-wrap: wrap; gap: 8px; } .mk-starpick label { flex: 1 1 40px; justify-content: center; gap: 4px; padding: 8px 2px; }
+.mk-lines .mk-plain .mk-lname { grid-column: 1; }
+.mk .mk-plainh { margin: 0; padding: 0; border: 0; color: var(--text-primary); font: 600 15px var(--font-heading); }
+/* LynkAssist helps a person shop (ts/src/markethelp.ts) */
+.mk-help-out { display: grid; gap: 10px; } .mk-help-out h2 { margin: 0; } .mk-help-out > p { margin: 0; }
+.mk-chip svg { inline-size: 16px; block-size: 16px; } .mk-why { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.mk-said { margin: 8px 0 0; padding: 8px 12px; border-inline-start: 3px solid var(--brand-primary); background: var(--bg-subtle); border-radius: var(--radius-small); color: var(--text-primary); overflow-wrap: anywhere; }
+.mk-tools > * + * { margin-block-start: 10px; }
+/* Search with a picture (ts/src/marketlook.ts) */
+.mk-mine { max-inline-size: 180px; } .mk-mine .ph-pic, .mk-pic .ph-pic { display: block; inline-size: 100%; } .mk-pic { overflow: hidden; }
+/* The buyer's own hand-over code (ts/src/marketcare.ts) */
+.mk-hand { display: grid; gap: 10px; justify-items: start; } .mk-hand p { margin: 0; } .mk-code { font: 700 32px/1.2 var(--font-body); letter-spacing: 6px; }

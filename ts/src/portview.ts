@@ -30,7 +30,7 @@ export const PO_PEOPLE: [string, string, PfRole][] = [["po-own", "Satya", "owner
 export class PortView {
   note: { ok: boolean; text: string } | null = null; f: Record<string, string> = {}; sampleOn = false; who = "po-own"; pick = ""; status: string; statusTyped: string | null = null;
   P: LivePortfolio;
-  wg = new DataGrid("pow", [], 0); tg = new DataGrid("pot", [], 0); bg = new DataGrid("pob", [], 0); mg = new DataGrid("pom", [], 0);
+  wg = new DataGrid("pow", [], 0); tg = new DataGrid("pot", [], 0); bg = new DataGrid("pob", [], 0); mg = new DataGrid("pom", [], 0); qg = new DataGrid("poq", [], 0); open = "";
   constructor(private c: PortCtx) { this.status = c.today; this.P = this.fresh(c.today); }
   private fresh(base: string): LivePortfolio { const people = new PfList(); people.list = PO_PEOPLE.map(([id, name]) => ({ id, name })); return new LivePortfolio({ today: this.c.today, people, base }); }
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
@@ -96,18 +96,18 @@ export class PortView {
     return `<strong>${poEsc(this.t(`po_rag_${h.rag}`))}</strong><br><span class="note">${poEsc(reasons)}</span>`;
   }
   private portfolioPage(): string {
-    const P = this.P, r = P.rollup(null, this.status), money = this.money;
+    const P = this.P, r = P.rollup(null, this.status), money = this.money, f = (k: string): string => this.f[k] ?? "";
     const figs = money ? this.table(["po_col_measure", "po_col_value"], [
       [poEsc(this.t("po_m_bac")), this.m(r.bac)], [poEsc(this.t("po_m_pv")), this.m(r.pv)], [poEsc(this.t("po_m_ev")), this.m(r.ev)], [poEsc(this.t("po_m_ac")), this.m(r.ac)],
       [poEsc(this.t("po_m_cpi")), poEsc(poRatio(r.cpi))], [poEsc(this.t("po_m_spi")), poEsc(poRatio(r.spi))], [poEsc(this.t("po_m_eac")), this.m(r.eac)], [poEsc(this.t("po_m_committed")), this.m(r.committed)],
       [poEsc(this.t("po_m_margin")), r.margin === null ? "–" : `${this.m(r.margin)} (${poEsc(poPct(r.marginBp))})`]], [1]) : this.hidden();
     const counts = `<p>${poEsc(this.t("po_counts", { n: r.projects, red: r.red, amber: r.amber, green: r.green }))}</p>`;
     const rows = P.projects.map((p) => {
-      const f = P.ev(p.id, this.status), next = (PORTFOLIO.moves[p.state] as readonly string[]).filter((s) => s === "approved" || s === "active");   // closing, holding and cancelling are never one tap
+      const ev = P.ev(p.id, this.status), next = (PORTFOLIO.moves[p.state] as readonly string[]).filter((s) => s === "approved" || s === "active");   // closing, holding and cancelling are never one tap
       const a = next.map((s) => this.btn(`move:${p.id}:${s}`, `po_go_${s}`, s === "approved" ? "primary" : "secondary"));
       const about = `${this.name(p.pm)} · ${this.t(p.capital ? "po_capital" : p.billing ? `po_b_${p.billing}` : "po_internal")}`;
       return [`<strong>${poEsc(p.code)}</strong> ${poEsc(p.name)}<br><span class="note">${poEsc(about)}</span>`, poEsc(this.t(`po_st_${p.state}`)),
-        ...(money ? [poEsc(poRatio(f.cpi)), poEsc(poRatio(f.spi)), this.m(f.eac)] : []), this.healthCell(p.id), this.acts(a)];
+        ...(money ? [poEsc(poRatio(ev.cpi)), poEsc(poRatio(ev.spi)), this.m(ev.eac)] : []), this.healthCell(p.id), this.acts(a)];
     });
     const head = ["po_col_project", "wf_col_state", ...(money ? ["po_m_cpi", "po_m_spi", "po_m_eac"] : []), "po_col_health", "of_col_action"];
     const kinds: [string, string][] = [["", this.t("po_internal")], ...PORTFOLIO.billing.kinds.map((k) => [k, this.t(`po_b_${k}`)] as [string, string]), ["capital", this.t("po_capital")]];
@@ -115,7 +115,12 @@ export class PortView {
     const form = this.section("po_add_project", `<div class="acl-form">${this.field("poPc", "pc", "po_f_code", "po_hint_code")}${this.field("poPn", "pn", "wf_f_name", "po_hint_name")}${this.select("poPm", "ppm", "po_col_pm", pms)}
       ${this.field("poPs", "ps", "po_f_start", "of_hint_date", "numeric")}${this.select("poPk", "pk", "po_col_billing", kinds)}${this.field("poPv", "pv", "po_f_contract", "po_hint_amount", "decimal")}${this.field("poCu", "pcu", "po_f_customer", "po_hint_customer")}</div>
       <div class="acl-acts">${this.btn("project", "po_add_project", "primary")}</div>`, "po_add_rule");
-    return `${this.top("pj_portfolio")}${this.section("po_rollup", counts + figs)}${this.section("po_projects", this.table(head, rows, money ? [2, 3, 4] : []))}${form}`;
+    // closing, holding and cancelling: chosen on purpose, with a reason
+    const later = P.projects.filter((p) => (PORTFOLIO.moves[p.state] as readonly string[]).some((s) => s !== "approved")), cp = later.find((p) => p.id === f("cp")) ?? later[0];
+    const change = cp ? this.section("pt_change_state", `<div class="acl-form">${this.select("poCp", "cp", "po_f_project", later.map((p) => [p.id, `${p.code} · ${p.name}`] as [string, string]))}
+      ${this.select("poCs2", "cst", "wf_col_state", (["on_hold", "active", "closed", "cancelled"] as const).map((s) => [s, this.t(`po_st_${s}`)] as [string, string]))}${this.field("poCr", "cr", "wf_f_reason", "wf_hint_reason")}</div>
+      <div class="acl-acts">${this.btn("state", "acl_save", "primary")}</div>`) : "";
+    return `${this.top("pj_portfolio")}${this.section("po_rollup", counts + figs)}${this.section("po_projects", this.table(head, rows, money ? [2, 3, 4] : []))}${change}${form}`;
   }
 
   // ---- the plan: work breakdown, tasks, links, schedule (PRJ-001) ------------------------------------------------------------
@@ -141,16 +146,19 @@ export class PortView {
     const link = mine.length > 1 || (mine.length && topts.length > 1) ? this.section("po_add_link", `<div class="acl-form">${this.select("poLt", "lt", "po_f_task", mine)}${this.select("poLf", "lf", "po_f_waits_on", topts)}
       ${this.select("poLk", "lk", "po_f_link", PORTFOLIO.links.kinds.map((k) => [k, this.t(`po_l_${k}`)] as [string, string]))}${this.field("poLl", "ll", "po_f_lag", "po_hint_lag", "numeric")}</div>
       <div class="acl-acts">${this.btn("link", "po_add_link", "primary")}</div>`, "po_link_rule") : "";
+    const linked = mine.flatMap(([id, label]) => P.task(id)!.links.map((l) => [poEsc(label), poEsc(P.task(l.from)?.name ?? ""), poEsc(this.t(`po_l_${l.kind}`)), this.acts([this.btn(`unlink:${id}:${l.from}`, "gl_remove", "link")])]));
+    const change = mine.length ? this.section("po_change_task", `<div class="acl-form">${this.select("poDt", "dt", "po_f_task", mine)}${this.field("poDd", "dd", "po_f_days", "po_hint_days", "numeric")}</div><div class="acl-acts">${this.btn("days", "acl_save", "primary")}</div>
+      ${linked.length ? this.table(["po_f_task", "po_f_waits_on", "po_f_link", "of_col_action"], linked) : ""}`) : "";
     const finish = P.projectFinish(p.id);
     return `${this.top("pj_plan")}${finish ? `<p>${poEsc(this.t("po_finish", { day: finish, n: P.critical(p.id).length }))}</p>` : ""}
       ${this.section("po_wbs", (wbs.length ? this.table(["po_f_wbs", "wf_f_name", "po_f_method", "po_col_level"], wbs) : this.none()) + `<h3>${poEsc(this.t("po_add_wbs"))}</h3>${this.wbsGrid().html(this.c.t, poEsc, "wk:po:grid")}<div class="acl-acts">${this.btn("wbs", "po_add_wbs", "primary")}</div>`, "po_wbs_rule")}
       ${this.section("po_tasks", (tasks.length ? this.table(["po_f_task", "po_f_wbs", "po_f_days", "po_col_start", "po_col_finish", "po_col_float", "po_col_critical", "po_f_waits_on", "of_col_action"], tasks, [2, 5]) : this.none())
-        + (this.leafOpts().length ? `<h3>${poEsc(this.t("po_add_tasks"))}</h3>${this.taskGrid().html(this.c.t, poEsc, "wk:po:grid")}<div class="acl-acts">${this.btn("tasks", "po_add_tasks", "primary")}</div>` : ""), "po_calendar_rule")}${link}`;
+        + (this.leafOpts().length ? `<h3>${poEsc(this.t("po_add_tasks"))}</h3>${this.taskGrid().html(this.c.t, poEsc, "wk:po:grid")}<div class="acl-acts">${this.btn("tasks", "po_add_tasks", "primary")}</div>` : ""), "po_calendar_rule")}${change}${link}`;
   }
 
   // ---- shared people and overloads ---------------------------------------------------------------------------------------------
   private resourcesPage(): string {
-    const P = this.P, money = this.money;
+    const P = this.P, money = this.money; this.f["hol"] ??= [...P.cal.holidays].sort().join(", ");   // the whole list, so saving one day never drops the others
     const res = P.resources.map((r) => [poEsc(r.name), poEsc(this.t(`po_r_${r.kind}`)), poEsc(this.t("po_minutes_day", { n: r.capacity })), ...(money ? [this.m(r.costRate), this.m(r.billRate)] : []),
       poEsc(String(P.tasks.filter((t) => t.assign.some((a) => a.resource === r.id)).length))]);
     const over = P.overloads().map((o) => [poEsc(P.resource(o.resource)?.name ?? ""), poEsc(o.day), poEsc(this.t("po_minutes_day", { n: o.minutes })), poEsc(this.t("po_minutes_day", { n: o.capacity })), poEsc(o.projects.map((x) => P.project(x)?.code ?? "").join(", "))]);
@@ -161,7 +169,7 @@ export class PortView {
       ${this.field("poRc", "rc", "po_f_capacity", "po_hint_minutes", "numeric")}${money ? this.field("poRcr", "rcr", "po_f_cost_rate", "po_hint_rate", "decimal") + this.field("poRbr", "rbr", "po_f_bill_rate", "po_hint_rate", "decimal") : ""}</div>
       <div class="acl-acts">${this.btn("resource", "po_add_resource", "primary")}</div>`);
     return `${this.top("pj_resources")}${this.section("po_resources", res.length ? this.table(["wf_f_name", "wf_f_kind", "po_f_capacity", ...(money ? ["po_f_cost_rate", "po_f_bill_rate"] : []), "po_col_tasks"], res, money ? [3, 4, 5] : [3]) : this.none())}
-      ${this.section("po_overloads", over.length ? this.table(["po_col_resource", "po_col_day", "po_col_assigned", "po_f_capacity", "po_col_projects"], over) : `<p class="note">${poEsc(this.t("po_no_overloads"))}</p>`, "po_overload_rule")}${assign}${add}`;
+      ${this.section("po_overloads", over.length ? this.table(["po_col_resource", "po_col_day", "po_col_assigned", "po_f_capacity", "po_col_projects"], over) : `<p class="note">${poEsc(this.t("po_no_overloads"))}</p>`, "po_overload_rule")}${assign}${this.section("wf_f_holidays", `<div class="acl-form">${this.field("poHol", "hol", "wf_f_holidays", "wf_hint_holidays")}</div><div class="acl-acts">${this.btn("holidays", "acl_save", "primary")}</div>`, "po_calendar_rule")}${add}`;
   }
 
   // ---- money: budgets, commitments, costs, progress, earned value (PRJ-002) ----------------------------------------------------
@@ -179,31 +187,46 @@ export class PortView {
     const eacPick = `<div class="acl-form">${this.select("poEm", "em", "po_f_eac", PORTFOLIO.earned_value.eac_methods.map((m) => [m, this.t(`po_e_${m}`)] as [string, string]))}${this.field("poEtc", "etc", "po_m_etc", "po_hint_amount", "decimal")}</div>
       <div class="acl-acts">${this.btn("eac", "po_set_eac")}</div>`;
     const vs = P.versions(p.id).map((v) => [poEsc(String(v.n)), poEsc(this.t(`po_v_${v.kind}`)), this.m(v.lines.reduce((s, l) => s + l.amount, 0)), poEsc(v.reason || "–"), poEsc(this.name(v.by)),
-      v.approvedBy ? poEsc(this.t("po_approved_by", { name: this.name(v.approvedBy) })) : this.acts(v.by === who ? [this.why("wf_why_own")] : [this.btn(`budgetyes:${p.id}`, "wf_approve", "primary")])]);
-    const budget = this.section("po_budgets", (vs.length ? this.table(["po_col_version", "wf_f_kind", "po_f_amount", "wf_f_reason", "po_col_by", "wf_col_state"], vs, [2]) : this.none())
+      v.refusedBy ? `${poEsc(this.t("py_rs_refused"))}<br><span class="note">${poEsc(v.refusal ?? "")}</span>` : v.approvedBy ? poEsc(this.t("po_approved_by", { name: this.name(v.approvedBy) })) : this.acts(v.by === who ? [this.why("wf_why_own"), this.btn(`budgetno:${p.id}`, "py_withdraw", "link")] : [this.btn(`budgetyes:${p.id}`, "wf_approve", "primary"), this.btn(`budgetno:${p.id}`, "wf_reject", "link")])]);
+    const budget = this.section("po_budgets", (vs.length ? this.table(["po_col_version", "wf_f_kind", "po_f_amount", "wf_f_reason", "po_col_by", "wf_col_state"], vs, [2]) : this.none()) + (this.open === "budgetno" ? this.refuseBox("nobudget") : "")
       + `<h3>${poEsc(this.t(P.baseline(p.id) ? "po_revise_budget" : "po_prepare_budget"))}</h3>${this.budgetGrid().html(this.c.t, poEsc, "wk:po:grid")}${P.baseline(p.id) ? this.field("poBr", "br", "wf_f_reason", "wf_hint_reason") : ""}
         <div class="acl-acts">${this.btn("budget", P.baseline(p.id) ? "po_revise_budget" : "po_prepare_budget", "primary")}</div>`, "po_budget_rule");
     const cms = P.commitments.filter((c) => c.project === p.id).map((c) => [poEsc(c.supplier), `<span dir="ltr">${poEsc(c.wbs)}</span>`, this.m(c.amount), this.m(c.billed), this.m(P.open(c))]);
     const commit = this.section("po_commitments", (cms.length ? this.table(["po_f_supplier", "po_f_wbs", "po_f_amount", "po_col_billed", "po_col_open"], cms, [2, 3, 4]) : this.none())
       + `<div class="acl-form">${this.select("poCw", "cw", "po_f_wbs", this.leafOpts())}${this.field("poCs", "cs", "po_f_supplier", "po_hint_supplier")}${this.field("poCa", "ca", "po_f_amount", "po_hint_amount", "decimal")}</div>
       <div class="acl-acts">${this.btn("commit", "po_add_commitment", "primary")}</div>`, "po_commit_rule");
-    const waiting = P.actuals.filter((a) => a.project === p.id && !a.approvedBy).map((a) => {
+    const waiting = P.waiting(p.id).map((a) => {
       const own = a.by === who || (a.resource !== null && P.resource(a.resource)?.person === who);
-      return [poEsc(a.day), poEsc(this.t(`po_src_${a.source}`)), poEsc(a.text), a.source === "time" ? poEsc(this.t("po_minutes", { n: a.minutes })) : "–", this.m(a.amount), this.acts(own ? [this.why("wf_why_own")] : [this.btn(`actyes:${a.id}`, "wf_approve", "primary")])];
+      return [poEsc(a.day), poEsc(this.t(`po_src_${a.source}`)), poEsc(a.text), a.source === "time" ? poEsc(this.t("po_minutes", { n: a.minutes })) : "–", this.m(a.amount), this.acts(own ? [this.why("wf_why_own"), this.btn(`actno:${a.id}`, "py_withdraw", "link")] : [this.btn(`actyes:${a.id}`, "wf_approve", "primary"), this.btn(`actno:${a.id}`, "wf_reject", "link")])];
     });
     const costs = this.section("po_costs", `<p>${poEsc(this.t("po_ac_line", { n: P.actuals.filter((a) => a.project === p.id && a.approvedBy).length }))}</p>`
-      + (waiting.length ? this.table(["po_col_day", "po_col_source", "po_col_what", "po_col_time", "po_f_amount", "of_col_action"], waiting, [4]) : `<p class="note">${poEsc(this.t("po_none_waiting"))}</p>`)
+      + (waiting.length ? this.table(["po_col_day", "po_col_source", "po_col_what", "po_col_time", "po_f_amount", "of_col_action"], waiting, [4]) : `<p class="note">${poEsc(this.t("po_none_waiting"))}</p>`) + (this.open.startsWith("actno:") ? this.refuseBox(`noact:${this.open.slice(6)}`) : "")
       + `<div class="acl-form">${this.select("poXw", "xw", "po_f_wbs", this.leafOpts())}${this.select("poXs", "xs", "po_col_source", (["expense", "supplier_bill", "material"] as const).map((s) => [s, this.t(`po_src_${s}`)] as [string, string]))}
         ${this.field("poXd", "xd", "po_col_day", "of_hint_date", "numeric")}${this.field("poXt", "xt", "po_col_what", "po_hint_cost")}${this.field("poXa", "xa", "po_f_amount", "po_hint_amount", "decimal")}
-        ${this.select("poXb", "xb", "po_f_billable", [["no", this.t("wf_no")], ["yes", this.t("wf_yes")]])}${this.field("poXm", "xm", "po_f_markup", "po_hint_markup", "decimal")}</div>
+        ${this.select("poXb", "xb", "po_f_billable", [["no", this.t("wf_no")], ["yes", this.t("wf_yes")]])}${this.field("poXm", "xm", "po_f_markup", "po_hint_markup", "decimal")}
+        ${P.commitments.some((c) => c.project === p.id) ? this.select("poXc", "xc", "po_f_commitment", [["", this.t("gl_none")], ...P.commitments.filter((c) => c.project === p.id).map((c) => [c.id, `${c.wbs} · ${c.supplier}`] as [string, string])]) : ""}</div>
       <div class="acl-acts">${this.btn("cost", "po_add_cost", "primary")}</div>`, "po_cost_rule");
-    const prog = P.leaves(p.id).map((e) => [`<span dir="ltr">${poEsc(e.code)}</span>`, poEsc(e.name), poEsc(this.t(`po_p_${e.method}`)), poEsc(poPct(P.progressBp(e))), this.m(P.bacOf(p.id, e.code))]);
-    const progress = this.section("po_progress", (prog.length ? this.table(["po_f_wbs", "wf_f_name", "po_f_method", "po_col_progress", "po_m_bac"], prog, [3, 4]) : this.none())
-      + `<div class="acl-form">${this.select("poGw", "gw", "po_f_wbs", this.leafOpts())}${this.field("poGv", "gv", "po_f_progress", "po_hint_progress", "decimal")}</div><div class="acl-acts">${this.btn("progress", "po_set_progress", "primary")}</div>`, "po_progress_rule");
+    // each lowest part takes its progress the one way it is measured
+    const leaves = P.leaves(p.id), by = (m: Method): [string, string][] => leaves.filter((e) => e.method === m).map((e) => [e.code, `${e.code} · ${e.name}`] as [string, string]);
+    const prog = leaves.map((e) => {
+      const mark = e.method === "zero_hundred" && !e.done ? [this.btn(`mark:${e.code}:done`, "po_mark_done", "link")] : e.method === "fifty_fifty" && !e.done ? [...(e.started ? [] : [this.btn(`mark:${e.code}:start`, "po_go_active", "link")]), this.btn(`mark:${e.code}:done`, "po_mark_done", "link")] : [];
+      const w = e.method === "milestone_weights" ? e.weights.map((x, i) => `<br><span class="note">${poEsc(`${x.name} ${poPct(x.weightBp)}`)}${x.done ? ` · ${poEsc(this.t("po_done"))}` : ""}</span>${x.done ? "" : ` ${this.btn(`mark:${e.code}:w${i}`, "po_mark_done", "link")}`}`).join("") : "";
+      return [`<span dir="ltr">${poEsc(e.code)}</span>`, `${poEsc(e.name)}${w}`, poEsc(this.t(`po_p_${e.method}`)), poEsc(poPct(P.progressBp(e))), this.m(P.bacOf(p.id, e.code)), this.acts(mark)];
+    });
+    const pct = by("percent"), uns = by("units"), wts = by("milestone_weights");
+    const progress = this.section("po_progress", (prog.length ? this.table(["po_f_wbs", "wf_f_name", "po_f_method", "po_col_progress", "po_m_bac", "of_col_action"], prog, [3, 4]) : this.none())
+      + (pct.length ? `<div class="acl-form">${this.select("poGw", "gw", "po_f_wbs", pct)}${this.field("poGv", "gv", "po_f_progress", "po_hint_progress", "decimal")}</div><div class="acl-acts">${this.btn("progress", "po_set_progress", "primary")}</div>` : "")
+      + (uns.length ? `<h3>${poEsc(this.t("po_p_units"))}</h3><div class="acl-form">${this.select("poUw", "uw", "po_f_wbs", uns)}${this.field("poUd", "ud", "po_f_units_done", "po_hint_days", "numeric")}${this.field("poUp", "up", "po_f_units_planned", "po_hint_progress", "numeric")}</div><div class="acl-acts">${this.btn("units", "po_set_progress", "primary")}</div>` : "")
+      + (wts.length ? `<h3>${poEsc(this.t("po_p_milestone_weights"))}</h3><div class="acl-form">${this.select("poWw", "ww", "po_f_wbs", wts)}</div>${this.weightGrid().html(this.c.t, poEsc, "wk:po:grid")}<div class="acl-acts">${this.btn("weights", "acl_save", "primary")}</div>` : ""), "po_progress_rule");
     return `${this.top("pj_money")}${this.section("po_ev", ev + eacPick, "po_ev_rule")}<p>${this.healthCell(p.id)}</p>${budget}${commit}${costs}${progress}`;
   }
 
   // ---- billing (PRJ-003) ---------------------------------------------------------------------------------------------------------
+  private weightGrid(): DataGrid {
+    const cols: GridCol[] = [{ key: "name", label: "wf_f_name", kind: "text", hint: "po_hint_wbs_name" }, { key: "share", label: "sc_f_weight", kind: "amount", hint: "po_hint_progress" }];
+    const g = new DataGrid("poq", cols, 0); g.rows = this.qg.rows.length ? this.qg.rows : [{ name: "", share: "" }]; this.qg = g; return g;
+  }
+  private refuseBox(act: string): string { return `<div class="acl-form">${this.field("poNo", "no", "wf_f_reason", "wf_hint_reason")}</div><div class="acl-acts">${this.btn(act, "wf_reject", "primary")}${this.btn("closebox", "crl_cancel")}</div>`; }
   private msGrid(): DataGrid {
     const cols: GridCol[] = [{ key: "a", label: "po_col_when", kind: "text", hint: "po_hint_when" }, { key: "amount", label: "po_f_amount", kind: "amount", hint: "po_hint_amount" }];
     const g = new DataGrid("pom", cols, 0); g.rows = this.mg.rows.length ? this.mg.rows : [{ a: "", amount: "" }]; this.mg = g; return g;
@@ -323,7 +346,7 @@ export class PortView {
     const parts = a.split(":"), k = parts[2] ?? "", v = parts[3] ?? "", x = parts[4] ?? "", who = this.who, P = this.P, f = this.f, p = this.proj;
     if (k !== "grid") this.note = null;
     if (k === "sample") this.loadSample();
-    else if (k === "grid") { const g = [this.wbsGrid(), this.taskGrid(), this.budgetGrid(), this.msGrid()].find((y) => y.id === v); const n = g ? g.act(parts.slice(3).join(":")) : -1; if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; }
+    else if (k === "grid") { const g = [this.wbsGrid(), this.taskGrid(), this.budgetGrid(), this.msGrid(), this.weightGrid()].find((y) => y.id === v); const n = g ? g.act(parts.slice(3).join(":")) : -1; if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; }
     else if (k === "move") this.said(P.move(v, x as never, who), "wf_ok_saved");
     else if (k === "project") {
       const kind = f["pk"] ?? "", r = P.addProject({ code: (f["pc"] ?? "").trim(), name: f["pn"] ?? "", portfolio: P.portfolios[0]?.id ?? "", pm: f["ppm"] ?? "po-pm", start: (f["ps"] ?? "").trim(),
@@ -343,15 +366,33 @@ export class PortView {
       const rows = this.budgetGrid().filled(), lines = rows.map((r) => ({ wbs: r["wbs"] ?? "", kind: (r["kind"] ?? "labour") as never, amount: parseAmount((r["amount"] ?? "").trim(), 2) ?? -1 }));
       if (this.said(P.prepareBudget(p.id, lines, who, f["br"] ?? ""), "po_ok_budget")) { this.bg.reset(1); f["br"] = ""; }
     }
+    else if (k === "state") {
+      const id = f["cp"] ?? P.projects.find((y) => (PORTFOLIO.moves[y.state] as readonly string[]).some((q) => q !== "approved"))?.id ?? "";
+      if (this.said(P.move(id, (f["cst"] ?? "on_hold") as never, who, f["cr"] ?? ""), "wf_ok_saved")) { f["cr"] = ""; delete f["cp"]; }
+    }
+    else if (k === "days" && p) { const d = (f["dd"] ?? "").trim(); if (this.said(P.setDays(f["dt"] ?? P.tasks.find((y) => y.project === p.id)?.id ?? "", /^\d+$/.test(d) ? Number(d) : -1, who), "wf_ok_saved")) f["dd"] = ""; }
+    else if (k === "unlink") this.said(P.unlink(v, x, who), "wf_ok_saved");
+    else if (k === "holidays") { if (this.said(P.setHolidays((f["hol"] ?? "").split(",").map((y) => y.trim()).filter(Boolean), who), "wf_ok_saved")) delete f["hol"]; }
+    else if (k === "budgetno" || k === "actno") { this.open = k === "actno" ? `actno:${v}` : k; f["no"] = ""; }
+    else if (k === "closebox") this.open = "";
+    else if (k === "nobudget" && p) { if (this.said(P.refuseBudget(p.id, who, f["no"] ?? ""), "wf_ok_saved")) this.open = ""; }
+    else if (k === "noact") { if (this.said(P.refuseActual(v, who, f["no"] ?? ""), "wf_ok_saved")) this.open = ""; }
+    else if (k === "mark" && p) this.said(P.setProgress(p.id, v, x === "done" ? { done: true } : x === "start" ? { started: true } : { milestone: P.el(p.id, v)?.weights[Number(x.slice(1))]?.name ?? "" }, who), "wf_ok_saved");
+    else if (k === "units" && p) { const n = (y: string): number => (/^\d+$/.test((f[y] ?? "").trim()) ? Number((f[y] ?? "").trim()) : -1); const code = f["uw"] ?? P.leaves(p.id).find((e) => e.method === "units")?.code ?? ""; if (this.said(P.setProgress(p.id, code, { units: [n("ud"), n("up")] }, who), "wf_ok_saved")) { f["ud"] = ""; f["up"] = ""; } }
+    else if (k === "weights" && p) {
+      const code = f["ww"] ?? P.leaves(p.id).find((e) => e.method === "milestone_weights")?.code ?? "", was = P.el(p.id, code)?.weights ?? [];
+      const list = this.weightGrid().filled().map((y) => ({ name: (y["name"] ?? "").trim(), weightBp: parseAmount((y["share"] ?? "").trim(), 2) ?? 0, done: was.some((q) => q.name === (y["name"] ?? "").trim() && q.done) }));
+      if (this.said(P.setProgress(p.id, code, { weights: list }, who), "wf_ok_saved")) this.qg.reset(1);
+    }
     else if (k === "budgetyes") this.said(P.approveBudget(v, who), "wf_ok_saved");
     else if (k === "commit" && p) { if (this.said(P.commit({ project: p.id, wbs: f["cw"] ?? this.leafOpts()[0]?.[0] ?? "", kind: "purchase_order", supplier: (f["cs"] ?? "").trim(), amount: this.amount("ca") }, who), "wf_ok_saved")) { f["cs"] = ""; f["ca"] = ""; } }
     else if (k === "cost" && p) {
       const mk = (f["xm"] ?? "").trim(), bp = mk ? parseAmount(mk, 2) : 0;
-      const r = P.addCost({ project: p.id, wbs: f["xw"] ?? this.leafOpts()[0]?.[0] ?? "", source: (f["xs"] ?? "expense") as never, day: (f["xd"] ?? "").trim(), amount: this.amount("xa"), text: f["xt"] ?? "", billable: f["xb"] === "yes", markupBp: bp ?? -1 }, who);
+      const r = P.addCost({ project: p.id, wbs: P.commitments.find((c) => c.id === f["xc"])?.wbs ?? f["xw"] ?? this.leafOpts()[0]?.[0] ?? "", commitment: f["xc"] || null, source: (f["xs"] ?? "expense") as never, day: (f["xd"] ?? "").trim(), amount: this.amount("xa"), text: f["xt"] ?? "", billable: f["xb"] === "yes", markupBp: bp ?? -1 }, who);
       if (this.said(r, "po_ok_cost")) for (const y of ["xd", "xt", "xa", "xm"]) f[y] = "";
     }
     else if (k === "actyes") this.said(P.approveActual(v, who), "wf_ok_saved");
-    else if (k === "progress" && p) { const bp = parseAmount((f["gv"] ?? "").trim(), 2); if (this.said(P.setProgress(p.id, f["gw"] ?? this.leafOpts()[0]?.[0] ?? "", { percentBp: bp ?? -1 }, who), "wf_ok_saved")) f["gv"] = ""; }
+    else if (k === "progress" && p) { const bp = parseAmount((f["gv"] ?? "").trim(), 2); if (this.said(P.setProgress(p.id, f["gw"] ?? P.leaves(p.id).find((e) => e.method === "percent")?.code ?? "", { percentBp: bp ?? -1 }, who), "wf_ok_saved")) f["gv"] = ""; }
     else if (k === "eac" && p) {
       const m = (f["em"] ?? "cpi") as EacMethod, etc = (f["etc"] ?? "").trim();
       const r = m === "bottom_up" && etc ? P.setEtc(p.id, this.amount("etc"), who) : P.setEacMethod(p.id, m, who);
@@ -382,9 +423,9 @@ export class PortView {
     const rest = key.slice(6);
     if (rest.startsWith("f:")) this.f[rest.slice(2)] = value;
     else if (rest === "who") this.who = value;
-    else if (rest === "pick") { this.pick = value; this.wg.reset(0); this.tg.reset(0); this.bg.reset(0); }
+    else if (rest === "pick") { this.pick = value; this.wg.reset(0); this.tg.reset(0); this.bg.reset(0); this.qg.reset(0); this.open = ""; for (const k of ["gw", "uw", "ww", "xw", "xc", "cw", "dt", "lt"]) delete this.f[k]; }
     else if (rest === "status") { this.statusTyped = value; if (/^\d{4}-\d{2}-\d{2}$/.test(value.trim())) this.status = value.trim(); }
-    else if (rest.startsWith("grid:")) { const id = rest.slice(5).split(":")[0]; const g = [this.wg, this.tg, this.bg, this.mg].find((y) => y.id === id); g?.input(rest.slice(5), value); }
+    else if (rest.startsWith("grid:")) { const id = rest.slice(5).split(":")[0]; const g = [this.wg, this.tg, this.bg, this.mg, this.qg].find((y) => y.id === id); g?.input(rest.slice(5), value); }
     return true;
   }
 }

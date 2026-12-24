@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "Mga maramihang padala",
   "agr_bulk": "Ipadala sa marami",
@@ -1470,6 +1470,26 @@
   "wk_worker_seasonal": "Pana-panahon",
   "wk_worker_volunteer": "Boluntaryo",
   "wk_workload": "Dami ng trabaho ngayong linggo",
-  "wk_works_everywhere": "Gumagana sa anumang naka-sign-in na browser at sa Business app, online at offline."
+  "wk_works_everywhere": "Gumagana sa anumang naka-sign-in na browser at sa Business app, online at offline.",
+  "pay_why_changed": "May nagbago mula nang kalkulahin ang sahod na ito. Kalkulahin itong muli.",
+  "pay_why_order": "Tapusin muna ang sahod ng naunang buwan.",
+  "pay_why_on_leave": "Naka-leave siya sa araw na iyon.",
+  "pay_why_future": "Hindi pa dumarating ang araw na iyon.",
+  "pay_why_books_currency": "Nasa ibang pera ang mga aklat na ito.",
+  "wf_why_circle": "Nasa ilalim ng taong ito ang bagong manedyer.",
+  "py_owed_back": "Sumobrang bayad",
+  "py_owed_back_rule": "Umalis na ang mga taong ito. Hilingin sa kanilang ibalik ito.",
+  "po_why_future": "Hindi pa dumarating ang araw na iyon.",
+  "po_why_ended": "Sarado o kanselado na ang proyektong ito.",
+  "po_why_still_waiting": "May naghihintay pa ng pag-apruba. Aprubahan o tanggihan muna ito.",
+  "po_why_wbs_in_use": "May mga gawain, gastos o badyet na ang bahaging iyon.",
+  "po_change_task": "Baguhin ang isang gawain",
+  "po_f_units_done": "Mga yunit na tapos",
+  "po_f_units_planned": "Mga yunit na nakaplano",
+  "po_f_commitment": "Pangakong binabayaran ng singil na ito",
+  "agr_why_field_name": "Isulat ang pangalan ng mga field sa maliliit na titik na walang puwang, gaya ng start_day. Pakibago: {list}",
+  "wk_assist_in_office": "Nasa LynkAssist ang mga mungkahing ito. Buksan ang LynkAssist para makita.",
+  "wk_page_hr_assist": "Mga mungkahi ng LynkAssist",
+  "wk_page_pj_assist": "Mga mungkahi ng LynkAssist"
  }
 }

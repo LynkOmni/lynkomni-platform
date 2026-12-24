@@ -15,6 +15,15 @@
   "clipboard": {"query": "clipboard-read", "used_by": ["paste_codes"], "instead": "type_code", "where": ["browser", "desktop"]}
  },
  "states": ["ask", "allowed", "blocked", "not_on_device"],
+ "place": {
+  "rule": "A place asked for by a feature (MAP, when location is off): the feature is never blocked, the person can always choose a place by hand, and each reason has its own words and its own way out. A rough position finds what is near and never guides.",
+  "says": ["here", "rough", "approximate_only", "only_while_open", "refused", "blocked", "switched_off", "not_found", "not_on_device"],
+  "rough_over_m": 60,
+  "find_s": 20,
+  "guides": ["here", "only_while_open"],
+  "finds_near": ["here", "only_while_open", "rough", "approximate_only"],
+  "settings_button": ["android", "ios"]
+ },
  "never_on": ["payment", "pin", "cash_count", "void", "refund", "signature", "fiscal", "ballot"],
  "devices": {
   "own": "A person's own phone, computer or browser: the person decides, after LynkOmni's card.",

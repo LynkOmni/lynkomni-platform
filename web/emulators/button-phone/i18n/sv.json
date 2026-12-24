@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "93ac77e69fe1f55a89f3870f71cac56af944302a8ea58cf74af233e0d9a315ab",
+ "source_sha256": "6ad37e424bf99faf1faf80019ae139e0a1b526fc90bbb438de52d40830bea7f3",
  "texts": {
   "bp_agree": "{n}. Jag godkänner",
   "bp_alert": "Säkerhetslarm väntar. Öppna Meddelanden för att läsa det.",
@@ -22,6 +22,7 @@
   "bp_enter_pin": "Ange din PIN:",
   "bp_handed": "En person ringer eller sms:ar dig. Ditt ärendenummer är {case}.",
   "bp_help": "{n}. Hjälp",
+  "bp_help_articles": "{n}. Hjälpartiklar",
   "bp_help_link": "{n}. Skicka mig en länk",
   "bp_help_person": "{n}. Prata med en person",
   "bp_help_pin_help": "{n}. Jag har glömt min PIN",

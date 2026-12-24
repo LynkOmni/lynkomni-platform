@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "1693a15f34b31d76bc308ec769faa7f0fb44eb3485b1a080f131cb1a1a775399",
+ "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
  "texts": {
   "stu_affects": "Påverkar",
   "stu_all_normal": "Alla tjänster fungerar normalt.",
@@ -15,6 +15,11 @@
   "stu_days": "{n} dagar",
   "stu_ended": "Slutade: {time}",
   "stu_everywhere": "Alla länder",
+  "stu_fig_message": "Meddelanden",
+  "stu_fig_page_open": "Öppna en sida",
+  "stu_fig_sign_in": "Logga in",
+  "stu_figures": "Siffror",
+  "stu_figures_note": "Mittvärdet av de verkliga mätningarna den senaste timmen.",
   "stu_follow": "Meddela mig om detta",
   "stu_follow_note": "Välj hur du vill få besked. Aldrig via sms eller samtal.",
   "stu_following": "Du får besked om detta.",
@@ -33,6 +38,7 @@
   "stu_no_share": "Ingen uppgift ännu.",
   "stu_none_now": "Inga problem just nu.",
   "stu_none_planned": "Inget planerat arbete.",
+  "stu_not_measured": "Inte uppmätt ännu.",
   "stu_now": "Händer nu",
   "stu_offline": "Du är offline. Det här är den senaste statusen som enheten tog emot.",
   "stu_other_days": "Dagar som inte var normala",
@@ -88,6 +94,7 @@
   "stu_x_changes": "Förnyelsedatum kontrolleras nu varje dag.",
   "stu_x_done": "Vi förnyade certifikatet och kontrollerade varje region.",
   "stu_x_effect": "Nya inloggningar misslyckades. Enheter som redan var inloggade fortsatte fungera.",
-  "title": "Statussida för tjänsterna"
+  "title": "Statussida för tjänsterna",
+  "stu_mine": "Det här följer du"
  }
 }

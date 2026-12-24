@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "93ac77e69fe1f55a89f3870f71cac56af944302a8ea58cf74af233e0d9a315ab",
+ "source_sha256": "6ad37e424bf99faf1faf80019ae139e0a1b526fc90bbb438de52d40830bea7f3",
  "texts": {
   "bp_agree": "{n}. আমি সম্মত",
   "bp_alert": "নিরাপত্তা সতর্কতা অপেক্ষায় আছে। পড়তে বার্তা খুলুন।",
@@ -22,6 +22,7 @@
   "bp_enter_pin": "আপনার PIN দিন:",
   "bp_handed": "একজন মানুষ আপনাকে কল বা বার্তা দেবেন। আপনার কেস নম্বর {case}।",
   "bp_help": "{n}. সাহায্য",
+  "bp_help_articles": "{n}. সহায়তা নিবন্ধ",
   "bp_help_link": "{n}. আমাকে একটি লিঙ্ক পাঠান",
   "bp_help_person": "{n}. একজন মানুষের সাথে কথা বলুন",
   "bp_help_pin_help": "{n}. আমি PIN ভুলে গেছি",

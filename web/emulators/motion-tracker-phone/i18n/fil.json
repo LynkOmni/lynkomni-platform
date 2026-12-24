@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fil",
+ "native": "Filipino",
+ "source_sha256": "fd7a5ac21bf6a73855373d8fd799710035c968a4b87947be50850222539e617e",
+ "texts": {
+  "mtp_agree": "Sumasang-ayon ako",
+  "mtp_agree_1": "Habang nasa shift ka lang.",
+  "mtp_agree_2": "Ang may-ari at mga manager lang ng {shop} ang makakakita.",
+  "mtp_agree_3": "Kusa itong nabubura pagkalipas ng panahong itinakda ng plan.",
+  "mtp_agree_4": "Puwede kang huminto anumang oras.",
+  "mtp_agree_title": "Ibahagi ang posisyon mo sa trabaho",
+  "mtp_batt": "Baterya: {n}%",
+  "mtp_end": "Tapusin ang shift ko",
+  "mtp_kept": "Mga posisyong nakatago sa teleponong ito: {n}. Ipapadala kapag may koneksyon.",
+  "mtp_last": "Halos ubos na ang baterya: naipadala ang huling mensahe.",
+  "mtp_left": "Inalis dahil hindi makatwiran: {n}",
+  "mtp_low": "Mahina ang baterya: mas madalang mag-ulat ang telepono.",
+  "mtp_marked": "Itinago pero minarkahang hindi tiyak: {n}",
+  "mtp_moving": "Gumagalaw",
+  "mtp_off": "Hindi ibinabahagi ang posisyon mo",
+  "mtp_on": "Ibinabahagi ang posisyon mo sa {shop}",
+  "mtp_pace": "Bilis ng pag-uulat: bawat {n} seg",
+  "mtp_sent": "Mga posisyong naipadala: {n}",
+  "mtp_start": "Simulan ang shift ko",
+  "mtp_still": "Nakahinto",
+  "mtp_stop": "Ihinto ang pagbabahagi",
+  "mtp_why_shift": "Wala ka sa shift. Walang itinatago.",
+  "title": "Tracker na telepono ng LynkMotion"
+ }
+}

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "Achkaman apachisqakuna",
   "agr_bulk": "Achkaman apachiy",
@@ -1470,6 +1470,26 @@
   "wk_worker_seasonal": "Pachapaq llamk'aq",
   "wk_worker_volunteer": "Voluntario",
   "wk_workload": "Kay semanapa llamk'ay llasan",
-  "wk_works_everywhere": "Ima yaykusqa navegadorpipas, negocio aplicacionpipas llamk'an, internetwan mana internetwanpas."
+  "wk_works_everywhere": "Ima yaykusqa navegadorpipas, negocio aplicacionpipas llamk'an, internetwan mana internetwanpas.",
+  "pay_why_changed": "Kay paga yupasqa qhepaman imapas tikrakun. Wakmanta yupay.",
+  "pay_why_order": "Ñawpaqta ñawpaq killap pagayninta tukuy.",
+  "pay_why_on_leave": "Chay p'unchawqa samachkan.",
+  "pay_why_future": "Chay p'unchawqa manaraqmi chayamunchu.",
+  "pay_why_books_currency": "Kay yupay p'anqakunaqa huk qullqipi kachkan.",
+  "wf_why_circle": "Musuq kamachiqqa kay runap kamachisqanmi.",
+  "py_owed_back": "Aswan pagasqa",
+  "py_owed_back_rule": "Kay runakunaqa llamk'ayta saqirqankuña. Kay qullqita kutichinankupaq mañakuy.",
+  "po_why_future": "Chay p'unchawqa manaraqmi chayamunchu.",
+  "po_why_ended": "Kay ruwayqa wisq'asqa utaq chinkachisqa kachkan.",
+  "po_why_still_waiting": "Imapas arinikuyta suyachkanraq. Ñawpaqta arinikuy utaq mana munaychu.",
+  "po_why_wbs_in_use": "Chay t'aqaqa ña llamk'aykunayuq, qullqi gastuyuq utaq qullqi yupayniyuqmi.",
+  "po_change_task": "Huk llamk'ayta tikray",
+  "po_f_units_done": "Tukusqa hukkuna",
+  "po_f_units_planned": "Yuyaychasqa hukkuna",
+  "po_f_commitment": "Kay pagana qillqap pagasqan rimanakuy",
+  "agr_why_field_name": "Kampukunapa sutinta uchuy qillqakunawan mana chusaqniyuq qillqay, start_day hina. Tikray: {list}",
+  "wk_assist_in_office": "Kay yuyaychaykunaqa LynkAssist ukupim. Qhawanaykipaq LynkAssist nisqata kichay.",
+  "wk_page_hr_assist": "LynkAssist yuyaychayninkuna",
+  "wk_page_pj_assist": "LynkAssist yuyaychayninkuna"
  }
 }

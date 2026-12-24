@@ -4999,6 +4999,496 @@
    ]
   ]
  },
+ "map": {
+  "names": {
+   "clinic": "Clinic",
+   "pharmacy": "Pharmacy",
+   "fuel": "Fuel"
+  },
+  "places": {
+   "kigali": "Kigali",
+   "2p43+8x": "Kigali"
+  },
+  "found": {
+   "clinic": [
+    "A, 1 km",
+    "B, 2 km",
+    "C, 3 km",
+    "D, 4 km"
+   ],
+   "pharmacy": [
+    "E, 1 km"
+   ],
+   "fuel": []
+  },
+  "sessions": [
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "mp_f_where",
+       {}
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "",
+     "page": [
+      [
+       "mp_nothing",
+       {}
+      ],
+      [
+       "mp_f_where",
+       {}
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "nowhere",
+     "page": [
+      [
+       "mp_nothing",
+       {}
+      ],
+      [
+       "mp_f_where",
+       {}
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "Kigali",
+     "page": [
+      [
+       "mp_f_need",
+       {
+        "place": "Kigali"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Clinic"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Pharmacy"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Fuel"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "A, 1 km"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "B, 2 km"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "C, 3 km"
+       }
+      ],
+      [
+       "ch_more",
+       {
+        "n": "9"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "9",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "D, 4 km"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "9",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "D, 4 km"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "mp_f_need",
+       {
+        "place": "Kigali"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Clinic"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Pharmacy"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Fuel"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "E, 1 km"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "mp_f_need",
+       {
+        "place": "Kigali"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Clinic"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Pharmacy"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Fuel"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "3",
+     "page": [
+      [
+       "mp_nothing",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ],
+      [
+       "ch_main_menu",
+       {
+        "n": "00"
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "00",
+     "page": [
+      [
+       "mp_f_where",
+       {}
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "mp_f_where",
+       {}
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "2P43+8X",
+     "page": [
+      [
+       "mp_f_need",
+       {
+        "place": "Kigali"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Clinic"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Pharmacy"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Fuel"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "7",
+     "page": [
+      [
+       "mp_f_need",
+       {
+        "place": "Kigali"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Clinic"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Pharmacy"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Fuel"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "mp_f_where",
+       {}
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true
+    }
+   ]
+  ]
+ },
  "main_menu": "00",
  "heard": [
   {

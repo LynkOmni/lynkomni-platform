@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "93ac77e69fe1f55a89f3870f71cac56af944302a8ea58cf74af233e0d9a315ab",
+ "source_sha256": "6ad37e424bf99faf1faf80019ae139e0a1b526fc90bbb438de52d40830bea7f3",
  "texts": {
   "bp_agree": "{n}. Принимаю",
   "bp_alert": "Ждёт оповещение о безопасности. Откройте Сообщения, чтобы прочитать.",
@@ -22,6 +22,7 @@
   "bp_enter_pin": "Введите свой PIN:",
   "bp_handed": "Вам позвонит или напишет человек. Номер вашего обращения: {case}.",
   "bp_help": "{n}. Помощь",
+  "bp_help_articles": "{n}. Справочные статьи",
   "bp_help_link": "{n}. Пришлите мне ссылку",
   "bp_help_person": "{n}. Поговорить с человеком",
   "bp_help_pin_help": "{n}. Я забыл PIN",

@@ -27,6 +27,17 @@ export function pmDecide(kind: Access, device: DeviceKind, screen: string | null
   if (device === "shared" || device === "customer") return "manager";
   return "card";
 }
+export type PlaceSays = (typeof PERMISSIONS.place.says)[number];
+/** What a feature that needs a place says (the same rule as core/permissions.py place_says). */
+export function pmPlaceSays(state: AccessState, error: 0 | 1 | 2 | 3 = 0, acc_m: number | null = null, precise = true, background = false, scope: "always" | "while_using" = "always"): PlaceSays {
+  if (state === "not_on_device" || state === "blocked") return state;
+  if (error === 1) return state === "allowed" ? "switched_off" : "refused";
+  if (error === 2) return "switched_off";
+  if (error === 3 || acc_m === null) return state === "allowed" || error === 3 ? "not_found" : "refused";
+  if (!precise) return "approximate_only";
+  if (acc_m > PERMISSIONS.place.rough_over_m) return "rough";
+  return background && scope === "while_using" ? "only_while_open" : "here";
+}
 /** A base role's rights in one area. */
 export const pmRights = (role: string, area: string): readonly string[] => ROLE_RIGHTS[role]?.[area] ?? [];
 /** null when a role change may go ahead (after the step-up card), else the reason it may not (core/permissions.py role_change). */
@@ -96,6 +107,17 @@ export async function askDevice(kind: Access): Promise<boolean> {
 /** Opens the back camera to read a code, after AccessGate said "use". The caller stops every track when it is done; nothing is kept. */
 export async function openCamera(): Promise<MediaStream | null> {
   try { return await (navigator as Nav).mediaDevices.getUserMedia({ video: { facingMode: "environment" } }); } catch { return null; }
+}
+
+export interface PlaceFix { t: number; at: readonly [number, number]; acc_m: number; speed_mms: number | null }
+/** Follows where the device is, after AccessGate said "use", until the returned function is called. Whole numbers only (millionths of a
+ *  degree, metres, millimetres a second). Nothing is kept or sent here. */
+export function watchPlace(on: (f: PlaceFix) => void, bad: (error: 1 | 2 | 3) => void): () => void {
+  const g = typeof navigator === "undefined" ? undefined : (navigator as Nav).geolocation;
+  if (!g) { bad(2); return () => undefined; }
+  const id = g.watchPosition((p) => on({ t: Math.floor(p.timestamp / 1000), at: [Math.round(p.coords.latitude * 1e6), Math.round(p.coords.longitude * 1e6)], acc_m: Math.ceil(p.coords.accuracy), speed_mms: p.coords.speed === null || !Number.isFinite(p.coords.speed) ? null : Math.round(p.coords.speed * 1000) }),
+    (e) => bad(e.code as 1 | 2 | 3), { enableHighAccuracy: true, maximumAge: 5000, timeout: PERMISSIONS.place.find_s * 1000 });
+  return () => g.clearWatch(id);
 }
 
 // ---- What people see -------------------------------------------------------------------------------------------------------------

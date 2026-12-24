@@ -1,3 +1,4 @@
+import { CD_PAGES } from "../src/cdpview.js";
 import { CU_PAGES } from "../src/communityview.js";
 import { EI_PAGES } from "../src/einvview.js";
 import { DR_PAGES } from "../src/dealroomview.js";
@@ -19,6 +20,7 @@ import { CS_PAGES } from "../src/successview.js";
 import { SD_PAGES } from "../src/serviceview.js";
 import { CC_PAGES } from "../src/ccview.js";
 import { FB_PAGES } from "../src/feedview.js";
+import { RD_PAGES } from "../src/readview.js";
 import { AG_PAGES } from "../src/agentview.js";
 import { FW_PAGES } from "../src/flowview.js";
 import { GR_PAGES } from "../src/growview.js";
@@ -52,7 +54,7 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(DEV_PAGES as readonly string[]).includes(p.id) && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EI_PAGES as readonly string[]).includes(p.id) && !(CU_PAGES as readonly string[]).includes(p.id) && !(DR_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(DEV_PAGES as readonly string[]).includes(p.id) && !(RD_PAGES as readonly string[]).includes(p.id) && !(CU_PAGES as readonly string[]).includes(p.id) && !(DR_PAGES as readonly string[]).includes(p.id) && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EI_PAGES as readonly string[]).includes(p.id) && !(CD_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
 test("LynkDev's pages say they are practice, start with a first step, and draw the sample in full", () => {
@@ -787,4 +789,57 @@ test("Bills received are drafts until a person confirms; an e-invoice's figures 
   v.input("of:bn:f:total", "2750.00"); v.act("of:bn:agree:total"); v.act("of:bn:confirm"); assert.equal(v.bn.note!.text, EN["bi_ok_confirmed"]); assert.equal(v.acc.books.bills.length, bills + 2);
   const u = X.waiting()[0]!; v.act(`of:bn:open:${u.id}`); v.act("of:bn:confirm"); assert.equal(v.bn.note!.text, EN["bi_why_supplier"]); v.input("of:bn:f:reason", "not_ours"); v.act("of:bn:refuse"); assert.equal(X.waiting().length, 0);
   assert.equal(v.bn.fileIn("of:bn:photo", new TextEncoder().encode("a,b")), true); assert.equal(v.bn.note!.text, EN["bi_why_type"]); clean();
+});
+test("Supply plan, import costs, warehouse work, changes and maintenance start empty; the sample keeps its own stock and books", () => {
+  const v = view(), clean = (p: string): string => { const h = v.draw("lynkacc", p); assert.ok(!/MISSING:|undefined|NaN/.test(h), `${p}: ${h.match(/MISSING:\w+|.{40}(undefined|NaN)/)?.[0]}`); return h; }, act = (a: string): void => { v.act(`of:sn:${a}`); }, set = (k: string, x: string): void => { v.input(`of:sn:${k}`, x); }, ok = (): void => assert.equal(v.sn.note?.ok, true, v.sn.note?.text);
+  const pages = ["st_plan", "st_landed", "st_floor", "mk_changes", "st_care"]; for (const p of pages) assert.ok(clean(p).includes(EN["wh_first"]!), `${p} starts empty`);
+  act("sample"); for (const p of pages) assert.ok(clean(p).includes(EN["wh_sample_on"]!), `${p} is labelled Sample`);
+  assert.deepEqual([v.sales.stock.items.length, v.acc.books.entries.length], [0, 0], "nothing of the sample reaches the business's records");
+  const W = v.sn.W, value = (): number => W.books().balance("1200");
+  // the plan: 30 lamps here, 60 wanted in 9 days and 80 more in 24, 10 kept as safety stock, 20 already in production
+  assert.ok(W.plan.latest()!.lines.length > 2); const buy = W.plan.latest()!.lines.find((l) => l.source === "buy")!; act(`release:${buy.id}`); ok(); assert.ok(buy.order); assert.ok(clean("st_plan").includes(buy.order), "the line shows its purchase request, which still needs its own approval");
+  // the freight bill is above what was agreed: Eric entered it, the owner decides
+  const s = W.land.shipments[0]!; assert.equal(s.charges[1]!.state, "held"); act(`accept:${s.no}:1`); assert.equal(v.sn.note?.ok, false); set(`f:br:${s.no}:1`, "Fuel"); act(`accept:${s.no}:1`); ok(); act(`okbill:${s.no}:1`); ok(); act(`share:${s.no}:1`); ok(); assert.equal(value(), W.stock.totalValue(), "stock and books agree"); clean("st_landed");
+  // the next pick into a new carton: a wrong bin counts for nothing
+  const F = W.floor, t1 = F.tasks.find((x) => x.kind === "pick" && x.state === "open")!, units = F.units.length; set("f:tb:pick", "B1"); set("f:ti:pick", t1.sku); act(`task:${t1.id}`); assert.equal(v.sn.note?.text, EN["sn_why_scan_bin"]); assert.equal(F.units.length, units);
+  for (const x of F.tasks.filter((y) => y.kind === "pick" && y.state === "open")) { clean("st_floor"); set("f:tb:pick", x.from); set("f:ti:pick", x.sku); act(`task:${x.id}`); ok(); }
+  for (const u of F.units) { set(`f:ug:${u.no}`, "12000"); act(`shut:${u.no}`); ok(); } assert.ok(clean("st_floor").includes('class="qr-code"')); act("send:SO-1001"); ok();
+  // the change Grace asked for, approved by the owner; the repair finished only once the machine runs
+  const c = W.eng.changes[0]!; act(`yes:${c.no}`); ok(); assert.equal(c.state, "approved"); clean("mk_changes");
+  const o = W.care.orders[0]!; set("f:re", "CV1"); set("f:rt", "2026-11-20 10:15"); act("runs"); ok(); assert.equal(o.down, 135); set(`f:of:${o.no}`, "Worn"); act(`finish:${o.no}`); ok(); act(`close:${o.no}`); assert.equal(v.sn.note?.ok, false, "the owner finished it, so someone else closes it"); set("who", "u-jean"); act(`close:${o.no}`); ok(); act("askdue"); ok(); clean("st_care"); clean("acc_journal");
+  // back to the business's own records, with its own stock
+  act("own"); assert.ok(clean("st_plan").includes(EN["wh_first"]!)); set("who", "u-owner"); v.sales.stock.addWarehouse("MAIN", "Main"); v.sales.stock.addItem("PEN", "Pen"); for (const p of ["st_plan", "st_landed", "st_floor", "st_care"]) assert.ok(!clean(p).includes(EN["wh_sample_on"]!));
+  set("grid:snset:0:lead", "7"); set("grid:snset:0:safety", "5"); set("grid:snset:0:price", "2"); act("settings"); ok(); act("run"); ok(); assert.deepEqual(v.sn.W.plan.latest()!.lines.map((l) => [l.sku, l.qty]), [["PEN", 5_000]]);
+  assert.ok(!/MISSING:/.test(v.draw("lynkacc", "st_value")));
+});
+test("LynkAssist's suggestions: off until switched on, nothing changes before Confirm, and each service shows its own part", () => {
+  const v = view(), clean = (s: "lynkassist" | "lynkacc" | "lynkinv" | "lynkcrm", p: string): string => { const h = v.draw(s, p); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/.{30}(MISSING:\w+|undefined|NaN)/)?.[0]); return h; };
+  assert.ok(clean("lynkassist", "ag_suggest").includes(EN["rd_on_how"]!)); assert.ok(!clean("lynkassist", "ag_suggest").includes("of:rd:on"), "an accountant asks the owner or a manager");
+  v.input("of:rd:who", "u-jean"); v.act("of:rd:on"); assert.equal(v.rd.note!.text, EN["rd_ok_on"]); assert.ok(clean("lynkassist", "ag_suggest").includes(EN["rd_contract_soon"]!));
+  v.act("of:rd:look"); assert.ok(v.rd.note!.ok, v.rd.note!.text); clean("lynkassist", "ag_outlook"); clean("lynkassist", "ag_agents");
+  // The business's own figures: a bank line that names a customer's invoice is suggested, and confirming it settles the invoice.
+  const B = v.acc.books, day = v.rd.X.today(); assert.ok(B.sale({ date: day, net: 120_000, taxBp: 0, way: "credit", ref: "INV-77", by: "u-amina", customer: "Northwind Traders" }).ok);
+  const l = B.addBankLine({ date: day, amount: 120_000, ref: "TRF 9", desc: "NORTHWIND INV-77" }); assert.ok(l.ok); v.act("of:rd:look"); const s = v.rd.X.open("acc").find((x) => x.subject === l.id)!;
+  assert.ok(s); assert.equal(B.owedBy("Northwind Traders"), 120_000); v.act(`of:rd:yes:${s.id}`); assert.equal(v.rd.note!.text, EN["rd_ok_confirmed"]); assert.equal(B.owedBy("Northwind Traders"), 0);
+  // The sample is a business of its own: the books stay as they are.
+  const entries = B.entries.length; v.act("of:rd:sample"); const h = clean("lynkassist", "ag_suggest"); for (const w of ["rd_sample_on", "rd_tie", "rd_signs", "rd_k_coding"]) assert.ok(h.includes(EN[w]!), w);
+  const out = clean("lynkassist", "ag_outlook"); assert.ok(out.includes("Tailspin Toys")); assert.ok(out.includes(EN["rd_col_low"]!)); assert.ok(!clean("lynkcrm", "crm_assist").includes("Tailspin Toys")); assert.ok(clean("lynkinv", "inv_assist").includes("Tailspin Toys")); assert.ok(clean("lynkacc", "acc_assist").includes("Contoso Cleaning"));
+  const c = v.rd.X.open("files")[0]!; v.act(`of:rd:yes:${c.id}`); assert.equal(v.rd.note!.text, EN["rd_why_unsure"]); v.input(`of:rd:f:t${c.id}renewal`, "manual"); v.act(`of:rd:agree:${c.id}:notice_days`); assert.equal(v.rd.note!.text, EN["of_done"]); v.act(`of:rd:yes:${c.id}`); assert.equal(v.rd.note!.text, EN["rd_ok_confirmed"]);
+  const odd = v.rd.X.open("inv")[0]!; v.act(`of:rd:no:${odd.id}`); assert.equal(v.rd.note!.ok, false); v.input(`of:rd:f:why${odd.id}`, "Holiday"); v.act(`of:rd:no:${odd.id}`); assert.equal(v.rd.note!.text, EN["rd_ok_refused"]); clean("lynkassist", "ag_outlook");
+  v.input("of:ag:who", "grace"); v.input("of:ag:f:why", "Checking"); v.act("of:ag:stop_all"); v.act("of:rd:look"); assert.equal(v.rd.note!.text, EN["ag_why_stopped"], "one stop switch for every agent"); assert.equal(B.entries.length, entries); v.act("of:rd:mine"); clean("lynkassist", "ag_suggest");
+});
+
+test("Customer data: likely matches with their evidence, purposes, an audience, a person's copy and a country rule", () => {
+  const v = view(), clean = (page: string, s: "lynkcrm" | "lynkgrow" = "lynkcrm"): string => { const h = v.draw(s, page); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; };
+  for (const p of CD_PAGES) assert.ok(clean(p).includes(EN["fa_first"]!)); v.act("of:cd:sample"); for (const p of CD_PAGES) assert.equal(clean(p, "lynkgrow"), clean(p), "one engine, two doors");
+  const X = v.cd.X; assert.equal(X.joins.length, 1); let m = X.matches(); assert.ok(m.length >= 2); assert.ok(clean("crm_same_person").includes(EN["cd_e_phone"]!));
+  const i = m.findIndex((x) => x.level !== "sure"); v.act(`of:cd:join:${i}`); assert.equal(v.cd.note!.text, EN["ct_why_reason"]); v.input(`of:cd:f:why${i}`, "Confirmed on a call"); v.act(`of:cd:join:${i}`); assert.equal(v.cd.note!.ok, true, v.cd.note!.text); assert.ok(clean("crm_same_person").includes(EN["cd_why_held"]!), "a match under legal hold says so instead of a button");
+  v.act("of:cd:undo:1"); assert.ok(clean("crm_same_person").includes(EN["gl_undone"]!));
+  // Three looked twice: Maya and Lena can be reached, Arjun unsubscribed.
+  const a = X.audiences[0]!; assert.deepEqual([X.preview(a.id, "email").matched, X.preview(a.id, "email").left], [3, { stopped: 1 }]); clean("crm_data_use"); v.input(`of:cd:f:use${a.id}`, "product_study"); v.act(`of:cd:use:${a.id}`); assert.equal(v.cd.note!.text, EN["cd_why_purpose"]);
+  v.input(`of:cd:f:use${a.id}`, "campaign"); v.act(`of:cd:use:${a.id}`); assert.equal(v.cd.note!.ok, true, v.cd.note!.text); assert.deepEqual(v.gr.X.segments.at(-1)!.keys, ["cd1", "cd4"]);
+  v.input("of:cd:f:pfind", "nobody@x.example"); v.act("of:cd:permit"); assert.equal(v.cd.note!.text, EN["cd_why_find"]); v.input("of:cd:f:pfind", "lena@fox.example"); v.input("of:cd:f:ppurpose", "offers"); v.input("of:cd:f:pans", "no"); v.input("of:cd:f:phow", "Website form"); v.act("of:cd:permit"); assert.equal(X.preview(a.id, "email").matched, 2);
+  v.act(`of:cd:copy:${X.requests[0]!.id}`); let h = clean("crm_privacy"); assert.ok(h.includes(EN["cd_their_copy"]!) && h.includes("maya.lindqvist@halden.example"));
+  const del = X.requests[1]!.id; v.input(`of:cd:f:how${del}`, "Called the number on file"); v.act(`of:cd:know:${del}`); v.act(`of:cd:do:${del}`); v.act(`of:cd:do:${del}`); assert.equal(v.cd.note!.text, EN["so_why_own"]); v.input("of:cd:who", "u-jean"); v.act(`of:cd:do:${del}`); assert.equal(v.gr.X.contacts.has("cd4"), false); assert.ok(clean("crm_privacy").includes(EN["crl_ev_erased"]!));
+  v.input("of:cd:f:vcountry", "DE"); v.act("of:cd:review"); assert.equal(v.cd.note!.text, EN["cd_why_review"]); v.input("of:cd:f:vlawyer", "K. Weber"); v.input("of:cd:f:vref", "Letter 14"); v.act("of:cd:review"); assert.equal(X.ruleFor("DE").reviewed, true); h = clean("crm_privacy"); assert.ok(h.includes("K. Weber"));
 });

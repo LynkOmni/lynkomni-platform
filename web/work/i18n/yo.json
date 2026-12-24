@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "Àwọn ìfiránṣẹ́ sí ọ̀pọ̀",
   "agr_bulk": "Fi ránṣẹ́ sí ọ̀pọ̀",
@@ -1470,6 +1470,26 @@
   "wk_worker_seasonal": "Ti àsìkò",
   "wk_worker_volunteer": "Olùyọ̀ǹda ara ẹni",
   "wk_workload": "Ẹrù iṣẹ́ ọ̀sẹ̀ yìí",
-  "wk_works_everywhere": "Ó ń ṣiṣẹ́ nínú ẹ̀rọ aṣàwákiri èyíkéyìí tí a ti wọlé àti nínú ìṣàfilọ́lẹ̀ Business, lórí ayélujára àti láìsí ayélujára."
+  "wk_works_everywhere": "Ó ń ṣiṣẹ́ nínú ẹ̀rọ aṣàwákiri èyíkéyìí tí a ti wọlé àti nínú ìṣàfilọ́lẹ̀ Business, lórí ayélujára àti láìsí ayélujára.",
+  "pay_why_changed": "Ohun kan ti yí padà láti ìgbà tí a ti ṣírò owó oṣù yìí. Tún un ṣírò.",
+  "pay_why_order": "Kọ́kọ́ parí owó oṣù ti oṣù tó ṣáájú.",
+  "pay_why_on_leave": "Ẹni yìí wà ní ìsinmi ní ọjọ́ yẹn.",
+  "pay_why_future": "Ọjọ́ yẹn kò tíì dé.",
+  "pay_why_books_currency": "Ìwé ìṣirò yìí wà ní owó orílẹ̀-èdè mìíràn.",
+  "wf_why_circle": "Alábòójútó tuntun náà wà lábẹ́ ẹni yìí.",
+  "py_owed_back": "Owó tó pọ̀ jù",
+  "py_owed_back_rule": "Àwọn ènìyàn yìí ti kúrò níṣẹ́. Ní kí wọ́n dá owó yìí padà.",
+  "po_why_future": "Ọjọ́ yẹn kò tíì dé.",
+  "po_why_ended": "A ti parí iṣẹ́ àkànṣe yìí tàbí a ti fagilé e.",
+  "po_why_still_waiting": "Ohun kan ṣì ń dúró de ìfọwọ́sí. Kọ́kọ́ fọwọ́ sí i tàbí kọ̀ ọ́.",
+  "po_why_wbs_in_use": "Apá yẹn ti ní iṣẹ́, ìnáwó tàbí ètò ìnáwó tẹ́lẹ̀.",
+  "po_change_task": "Yí iṣẹ́ kan padà",
+  "po_f_units_done": "Ẹyọ tó ti parí",
+  "po_f_units_planned": "Ẹyọ tí a gbèrò",
+  "po_f_commitment": "Àdéhùn tí ìwé owó yìí ń san",
+  "agr_why_field_name": "Ẹ kọ orúkọ àpótí ní lẹ́tà kékeré láìsí àlàfo, bíi start_day. Ẹ jọ̀wọ́ ẹ yí i padà: {list}",
+  "wk_assist_in_office": "Àwọn àbá yìí wà nínú LynkAssist. Ṣí LynkAssist láti rí wọn.",
+  "wk_page_hr_assist": "Àwọn àbá LynkAssist",
+  "wk_page_pj_assist": "Àwọn àbá LynkAssist"
  }
 }

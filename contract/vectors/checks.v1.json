@@ -6,7 +6,8 @@
    "account.age",
    "account.age_id",
    "account.identity",
-   "account.phone_owner"
+   "account.phone_owner",
+   "account.sent_me"
   ],
   "lynkattend": [
    "attend.check_in",
@@ -24,6 +25,9 @@
   "lynksurvey": [
    "survey.answer",
    "survey.results"
+  ],
+  "support": [
+   "support.caller"
   ]
  },
  "cases": [
@@ -460,6 +464,160 @@
    },
    "kind": "account.phone_owner",
    "native": "sent"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "support.caller",
+    "native": "match",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "support"
+   },
+   "kind": "support.caller",
+   "native": "match"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "support.caller",
+    "native": "wrong_number",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "support"
+   },
+   "kind": "support.caller",
+   "native": "wrong_number"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "support.caller",
+    "native": "not_me",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "support"
+   },
+   "kind": "support.caller",
+   "native": "not_me"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "support.caller",
+    "native": "asked",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "support"
+   },
+   "kind": "support.caller",
+   "native": "asked"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "support.caller",
+    "native": "ended",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "support"
+   },
+   "kind": "support.caller",
+   "native": "ended"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "account.sent_me",
+    "native": "sent",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "account"
+   },
+   "kind": "account.sent_me",
+   "native": "sent"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "account.sent_me",
+    "native": "not_ours",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "account"
+   },
+   "kind": "account.sent_me",
+   "native": "not_ours"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "account.sent_me",
+    "native": "not_listed",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "account"
+   },
+   "kind": "account.sent_me",
+   "native": "not_listed"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "account.sent_me",
+    "native": "person",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "account"
+   },
+   "kind": "account.sent_me",
+   "native": "person"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "account.sent_me",
+    "native": "choose",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "account"
+   },
+   "kind": "account.sent_me",
+   "native": "choose"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "account.sent_me",
+    "native": "offline",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "account"
+   },
+   "kind": "account.sent_me",
+   "native": "offline"
   },
   {
    "expect": {

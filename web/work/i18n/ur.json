@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "اجتماعی ترسیلات",
   "agr_bulk": "بہت سوں کو بھیجیں",
@@ -1470,6 +1470,26 @@
   "wk_worker_seasonal": "موسمی",
   "wk_worker_volunteer": "رضاکار",
   "wk_workload": "اس ہفتے کا کام کا بوجھ",
-  "wk_works_everywhere": "ہر سائن ان براؤزر اور Business ایپ میں، آن لائن اور آف لائن کام کرتا ہے۔"
+  "wk_works_everywhere": "ہر سائن ان براؤزر اور Business ایپ میں، آن لائن اور آف لائن کام کرتا ہے۔",
+  "pay_why_changed": "اس تنخواہ کے حساب کے بعد کچھ بدل گیا ہے۔ دوبارہ حساب کریں۔",
+  "pay_why_order": "پہلے پچھلے مہینے کی تنخواہ مکمل کریں۔",
+  "pay_why_on_leave": "یہ شخص اس دن چھٹی پر ہے۔",
+  "pay_why_future": "وہ دن ابھی نہیں آیا۔",
+  "pay_why_books_currency": "یہ کھاتے کسی اور کرنسی میں ہیں۔",
+  "wf_why_circle": "نیا منیجر اسی شخص کے ماتحت ہے۔",
+  "py_owed_back": "زیادہ ادائیگی",
+  "py_owed_back_rule": "یہ لوگ نوکری چھوڑ چکے ہیں۔ ان سے یہ رقم واپس کرنے کو کہیں۔",
+  "po_why_future": "وہ دن ابھی نہیں آیا۔",
+  "po_why_ended": "یہ منصوبہ بند یا منسوخ ہے۔",
+  "po_why_still_waiting": "کچھ ابھی بھی منظوری کا منتظر ہے۔ پہلے اسے منظور یا مسترد کریں۔",
+  "po_why_wbs_in_use": "اس حصے میں پہلے سے کام، اخراجات یا بجٹ موجود ہے۔",
+  "po_change_task": "کام تبدیل کریں",
+  "po_f_units_done": "مکمل شدہ یونٹ",
+  "po_f_units_planned": "منصوبہ بند یونٹ",
+  "po_f_commitment": "وہ وعدہ جو یہ بل ادا کرتا ہے",
+  "agr_why_field_name": "خانوں کے نام چھوٹے لاطینی حروف میں بغیر خالی جگہ کے لکھیں، جیسے start_day۔ براہ کرم بدلیں: {list}",
+  "wk_assist_in_office": "یہ تجاویز LynkAssist میں رکھی ہیں۔ دیکھنے کے لیے LynkAssist کھولیں۔",
+  "wk_page_hr_assist": "LynkAssist کی تجاویز",
+  "wk_page_pj_assist": "LynkAssist کی تجاویز"
  }
 }

@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "fil",
+ "native": "Filipino",
+ "source_sha256": "21338304ca4fdaf03e50d09c8f3adc44386ec13a4640a8d256e256c27dcb4c37",
+ "texts": {
+  "sh_book": "Aklat ng mga recipe",
+  "sh_headphones": "Mga headphone",
+  "sh_lesson": "Aralin sa gitara",
+  "sh_music_shop": "Bahay ng Tunog",
+  "title": "Pahina ng tindahan"
+ }
+}

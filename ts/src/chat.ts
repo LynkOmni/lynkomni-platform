@@ -6,6 +6,14 @@ export type ChatState = "queued" | "sent" | "accepted" | "confirmed" | "failed";
 interface SignRule { from: string[]; motion: string; words: string; vars?: string[]; team_only?: boolean; person_can_turn_off?: boolean; stage?: number; lasts?: string; counter?: string }
 interface SoundRule { tone: string | null; vibrate: string | null; own_action?: boolean; repeat_until_opened?: boolean; build_section?: string; note?: string }
 interface CardRule { service: string; actions: string[]; link: string; build_section: string; offline: string; note?: string }
+export interface ChatIdentity {
+  pictures: Record<string, { place: string; name: string; small_at_or_below_px: number; same_in_both_themes: boolean; marked?: string; header?: string; verified?: string }>;
+  sizes_px: Record<string, number>;
+  labels: Record<string, { words: string; vars: string[]; picture: string; badge?: string; also?: string }>;
+  header: Record<string, { title: string; under: string; under_supervisor?: string; vars?: string[]; verified?: boolean }>;
+  lines: Record<string, { icon: string; words: string; vars: string[]; needs?: string; assistant_returns?: boolean }>;
+  agent_help: { words: string; seen_by: string[] };
+}
 export interface ChatRegister {
   kinds: Record<string, { side: string; between: string[]; inbox: string; desk: string | null }>;
   states: { order: ChatState[]; next: Record<string, string[]>; device_writes: string[]; cloud_writes: string[] };
@@ -20,6 +28,7 @@ export interface ChatRegister {
   offline: { what: Record<string, string> };
   cards: { kinds: Record<string, CardRule> };
   tools: { choices: { max: number }; form_fields: string[]; form_max_fields: number };
+  identity: ChatIdentity;
   [k: string]: unknown;
 }
 const ALWAYS_SEEN = ["business", "support", "assistant"];
@@ -180,4 +189,48 @@ export function cardAction(reg: ChatRegister, kind: string, action: string, onli
 export function toolsOk(reg: ChatRegister, choices = 0, fields: readonly string[] = []): boolean {
   const t = reg.tools;
   return choices <= t.choices.max && fields.length <= t.form_max_fields && fields.every((f) => t.form_fields.includes(f));
+}
+
+// ---- CHAT IDENTITY (master blueprint 119): the two pictures, the labels, the header and the lines ---------------------------
+export interface IdPicture { who: string; place: string; size_px: number; small: boolean; themed: boolean }
+/** Which picture a place shows and at what size; null for anyone but LynkAssist and LynkSupport (agents have no photo). */
+export function identityPicture(reg: ChatRegister, who: string, place: string): IdPicture | null {
+  const p = reg.identity.pictures[who]; const size = reg.identity.sizes_px[place];
+  if (!p || size === undefined) return null;
+  return { who, place: p.place, size_px: size, small: size <= p.small_at_or_below_px, themed: !p.same_in_both_themes };
+}
+export interface IdLabel { kind: string; words: string; vars: Record<string, string>; picture: string; badge?: string; also?: string }
+/** The label on a message ('Ama · LynkSupport'); null for the customer's own message or when the name is missing. */
+export function identityLabel(reg: ChatRegister, author: string, o: { name?: string; supervisor?: boolean; business?: string; ownAssistant?: boolean } = {}): IdLabel | null {
+  let kind: string;
+  if (author === "assistant") kind = o.ownAssistant && o.business ? "business_assistant" : "assistant";
+  else if (author === "support") kind = o.supervisor ? "support_supervisor" : "support";
+  else if (author === "business") kind = "business";
+  else return null;
+  const lab = reg.identity.labels[kind]!;
+  const have: Record<string, string> = { name: o.name ?? "", business: o.business ?? "" };
+  if (lab.vars.some((v) => !String(have[v] ?? "").trim())) return null;
+  const vars: Record<string, string> = {};
+  for (const v of lab.vars) vars[v] = have[v]!;
+  const out: IdLabel = { kind, words: lab.words, vars, picture: lab.picture };
+  if (lab.badge) out.badge = lab.badge;
+  if (lab.also) out.also = lab.also;
+  return out;
+}
+export interface IdHeader { title: string; under: string | null; vars: Record<string, string>; verified: boolean }
+export function identityHeader(reg: ChatRegister, who: string, name = "", supervisor = false): IdHeader | null {
+  const h = reg.identity.header[who];
+  if (!h) return null;
+  if (who === "assistant") return { title: h.title, under: h.under, vars: {}, verified: false };
+  if (!String(name).trim()) return { title: h.title, under: null, vars: {}, verified: true };
+  return { title: h.title, under: supervisor ? h.under_supervisor! : h.under, vars: { name }, verified: true };
+}
+export interface IdLine { kind: string; icon: string; words: string; vars: Record<string, string | number>; assistant_returns: boolean }
+/** A join, transfer, waiting, shift-end or exit line; null when a value it needs is missing. */
+export function identityLine(reg: ChatRegister, kind: string, values: Record<string, string | number> = {}): IdLine | null {
+  const ln = reg.identity.lines[kind];
+  if (!ln || ln.vars.some((v) => String(values[v] ?? "").trim() === "")) return null;
+  const vars: Record<string, string | number> = {};
+  for (const v of ln.vars) vars[v] = values[v]!;
+  return { kind, icon: ln.icon, words: ln.words, vars, assistant_returns: !!ln.assistant_returns };
 }

@@ -302,7 +302,8 @@
    "similar": [
     "LynkTrace",
     "LynkGuard",
-    "LynkSentry"
+    "LynkSentry",
+    "LynkMap"
    ]
   },
   {
@@ -502,6 +503,17 @@
    "icon": "product-jobs",
    "spoken": "Link Jobs",
    "similar": []
+  },
+  {
+   "name": "LynkMap",
+   "brand_first": "LynkMap (Maps & directions)",
+   "plain_first": "Maps & directions (LynkMap)",
+   "part_of": null,
+   "icon": "product-map",
+   "spoken": "Link Map",
+   "similar": [
+    "LynkMotion"
+   ]
   },
   {
    "name": "LynkTrace",

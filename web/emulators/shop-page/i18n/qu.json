@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "qu",
+ "native": "Runasimi",
+ "source_sha256": "21338304ca4fdaf03e50d09c8f3adc44386ec13a4640a8d256e256c27dcb4c37",
+ "texts": {
+  "sh_book": "Mikhuna ruraymanta qillqa",
+  "sh_headphones": "Uyarinakuna",
+  "sh_lesson": "Guitarra yachachiy",
+  "sh_music_shop": "Uyariy Wasi",
+  "title": "Tiendap p'anqan"
+ }
+}

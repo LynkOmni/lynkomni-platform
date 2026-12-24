@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "1693a15f34b31d76bc308ec769faa7f0fb44eb3485b1a080f131cb1a1a775399",
+ "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
  "texts": {
   "stu_affects": "Ảnh hưởng đến",
   "stu_all_normal": "Mọi dịch vụ đang hoạt động bình thường.",
@@ -15,6 +15,11 @@
   "stu_days": "{n} ngày",
   "stu_ended": "Kết thúc: {time}",
   "stu_everywhere": "Mọi quốc gia",
+  "stu_fig_message": "Tin nhắn",
+  "stu_fig_page_open": "Mở một trang",
+  "stu_fig_sign_in": "Đăng nhập",
+  "stu_figures": "Số liệu",
+  "stu_figures_note": "Giá trị ở giữa của các lần đo thật trong một giờ qua.",
   "stu_follow": "Báo cho tôi về việc này",
   "stu_follow_note": "Chọn cách bạn được báo. Không bao giờ qua SMS hay cuộc gọi.",
   "stu_following": "Bạn sẽ được báo về việc này.",
@@ -33,6 +38,7 @@
   "stu_no_share": "Chưa có ghi nhận.",
   "stu_none_now": "Hiện không có sự cố nào.",
   "stu_none_planned": "Không có công việc theo kế hoạch.",
+  "stu_not_measured": "Chưa đo.",
   "stu_now": "Đang diễn ra",
   "stu_offline": "Bạn đang ngoại tuyến. Đây là trạng thái gần nhất mà thiết bị này nhận được.",
   "stu_other_days": "Những ngày không bình thường",
@@ -88,6 +94,7 @@
   "stu_x_changes": "Ngày gia hạn hiện được kiểm tra hằng ngày.",
   "stu_x_done": "Chúng tôi đã gia hạn chứng chỉ và kiểm tra từng khu vực.",
   "stu_x_effect": "Các lần đăng nhập mới bị lỗi. Thiết bị đã đăng nhập sẵn vẫn hoạt động.",
-  "title": "Trang trạng thái dịch vụ"
+  "title": "Trang trạng thái dịch vụ",
+  "stu_mine": "Những gì bạn theo dõi"
  }
 }

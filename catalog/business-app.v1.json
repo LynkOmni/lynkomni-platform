@@ -863,6 +863,8 @@
    "blueprint": "75, 112 (enterprise step 7, AST-01)",
    "service_section": 7,
    "items": [
+    "ag_suggest",
+    "ag_outlook",
     "ag_runs",
     "ag_evals",
     "ag_audit"
@@ -1058,6 +1060,18 @@
     "stock_hold",
     "identity_check",
     "publish"
+   ]
+  },
+  {
+   "id": "storefront_orders",
+   "path": "/external/business/orders",
+   "items": [
+    "market_orders",
+    "desk_orders",
+    "desk_problems",
+    "desk_returns",
+    "desk_reviews",
+    "desk_figures"
    ]
   },
   {

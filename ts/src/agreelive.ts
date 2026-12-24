@@ -30,7 +30,13 @@ export interface Batch { id: string; template: string; at: string; by: string; i
 export interface AgForm { id: string; template: string; title: string; until: string; level: SignLevel; open: boolean; by: string; items: BatchItem[] }
 
 const agAddDays = (d: string, n: number): string => new Date(Date.parse(`${d}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
-const agDayOk = (d: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(d) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
+const agDayOk = (d: string): boolean => { const x = /^\d{4}-\d{2}-\d{2}$/.test(d) ? Date.parse(`${d}T00:00:00Z`) : NaN; return !Number.isNaN(x) && new Date(x).toISOString().slice(0, 10) === d; };
+/** A money amount as people write it in a letter: whole minor units with the currency's own decimals, 120000000 USD is 1,200,000.00 USD. */
+export function agMoney(minor: number, currency: string): string {
+  let digits = 2; try { digits = new Intl.NumberFormat("en", { style: "currency", currency }).resolvedOptions().maximumFractionDigits ?? 2; } catch { /* an unknown code keeps two decimals */ }
+  const s = String(Math.abs(minor)).padStart(digits + 1, "0"), whole = s.slice(0, s.length - digits).replace(/\B(?=(\d{3})+$)/g, ",");
+  return `${minor < 0 ? "-" : ""}${whole}${digits ? `.${s.slice(-digits)}` : ""} ${currency}`;
+}
 const agClean = (s: string): string => Array.from(s ?? "").map((c) => (/[\p{L}\p{N}]/u.test(c) ? c.toLowerCase() : " ")).join("");
 /** The words of a text that carry meaning (min_word letters or more). */
 export const agWords = (s: string): string[] => agClean(s).split(/\s+/).filter((w) => Array.from(w).length >= AGR.search.min_word);
@@ -47,6 +53,8 @@ export function agScore(question: readonly string[], text: string): number {
   for (const q of question) { let best = 0; for (const w of words) { const c = agClose(q, w); if (c > best) best = c; if (best === 3) break; } total += best; }
   return total;
 }
+/** Anything in curly brackets that is not a field name, such as {Customer} or {start day}: it would reach the signer unfilled. */
+export const agBadFields = (body: string): string[] => [...new Set((body.match(/\{[^{}]*\}|[{}]/g) ?? []).filter((x) => !/^\{[a-z][a-z0-9_]*\}$/.test(x)))];
 /** The named fields of a template, in the order first met: {customer}, {start_day}. */
 export function agFields(body: string): string[] { const out: string[] = []; for (const m of body.matchAll(/\{([a-z][a-z0-9_]*)\}/g)) if (!out.includes(m[1]!)) out.push(m[1]!); return out; }
 
@@ -72,7 +80,7 @@ export class LiveAgreements {
   /** What the review found, most serious first. Read from the agreement's current version; nothing is changed. */
   review(n: number): Finding[] {
     const c = this.K.contract(n); if (!c) return [];
-    const v = this.K.current(c), t = v.terms, out: Finding[] = [];
+    const v = this.K.current(c), t = (c.kind === "master" ? this.K.inForce(n) : null) ?? v.terms, out: Finding[] = [];
     for (const id of this.playbook.required[c.kind] ?? []) if (!v.clauses.some((x) => x.id === id)) out.push({ key: "agr_f_missing_clause", level: "high", vars: { clause: this.K.clauses.find((x) => x.id === id)?.title ?? id } });
     for (const x of v.clauses) { const lib = this.K.clauses.find((l) => l.id === x.id); if (lib && lib.versions.at(-1)!.v > x.v) out.push({ key: "agr_f_old_clause", level: "medium", vars: { clause: x.title, v: x.v, latest: lib.versions.at(-1)!.v } }); }
     if (this.playbook.max_term_months > 0 && t.term_months > this.playbook.max_term_months) out.push({ key: "agr_f_long_term", level: "medium", vars: { n: t.term_months, max: this.playbook.max_term_months } });
@@ -114,6 +122,7 @@ export class LiveAgreements {
     if (!/^[a-z][a-z0-9_-]{1,39}$/.test(id) || !title.trim()) return { ok: false, why: "agr_why_template" };
     const text = body.trim();
     if (!text || Array.from(text).length > AGR.templates.max_chars) return { ok: false, why: "agr_why_body" };
+    const bad = agBadFields(text); if (bad.length) return { ok: false, why: "agr_why_field_name", missing: bad };
     if (agFields(text).length > AGR.templates.max_fields) return { ok: false, why: "agr_why_fields" };
     const t = this.template(id);
     if (!t) { this.templates.push({ id, title: title.trim(), versions: [{ v: 1, body: text }] }); return { ok: true, id }; }
@@ -123,7 +132,7 @@ export class LiveAgreements {
   /** Values a template may take from an agreement's own terms. */
   dataFrom(n: number): Record<string, string> {
     const s = this.summary(n); if (!s) return {};
-    return { title: s.title, customer: s.account, start_day: s.start, end_day: s.end, notice_day: s.notice_by ?? "", currency: s.currency, value_minor: String(s.value) };
+    return { title: s.title, customer: s.account, start_day: s.start, end_day: s.end, notice_day: s.notice_by ?? "", currency: s.currency, value: agMoney(s.value, s.currency), value_minor: String(s.value) };
   }
   private fill(t: Template, data: Record<string, string>): { text: string; missing: string[] } {
     const body = t.versions.at(-1)!.body, missing = agFields(body).filter((f) => !(data[f] ?? "").trim());
@@ -176,6 +185,7 @@ export class LiveAgreements {
     const t = this.template(templateId); if (!t) return { ok: false, why: "agr_why_template" };
     if (!AGR.bulk.roles.includes(this.role(who))) return { ok: false, why: "agr_why_role" };
     const today = this.K.today();
+    if (!FILES.signing.levels[o.level as keyof typeof FILES.signing.levels]) return { ok: false, why: "sg_why_level" };
     if (!o.title.trim()) return { ok: false, why: "agr_why_template" };
     if (!agDayOk(o.until) || o.until < today || o.until > agAddDays(today, AGR.forms.max_days)) return { ok: false, why: "agr_why_until" };
     const id = this.nid("FM"); this.forms.push({ id, template: t.id, title: o.title.trim(), until: o.until, level: o.level, open: true, by: who, items: [] });
