@@ -206,5 +206,60 @@
    "approved"
   ],
   "rule": "A review is written only after the incident is closed. Its figures come from the record and cannot be typed. A person approves it who did not write it, and an approved review never changes. Every action has a person and a day. It asks what to do better, never who to blame."
+ },
+ "sos": {
+  "sources": [
+   "phone",
+   "tracker",
+   "button",
+   "basic_phone",
+   "someone_else"
+  ],
+  "ways": [
+   "internet",
+   "nearby",
+   "text",
+   "satellite"
+  ],
+  "hold_ms": 3000,
+  "presses": 3,
+  "presses_within_ms": 2000,
+  "countdown_s": 5,
+  "same_press_s": 60,
+  "late_s": 120,
+  "future_s": 300,
+  "assign": [
+   "owner",
+   "manager"
+  ],
+  "quiet_word": [
+   4,
+   20
+  ],
+  "words": [
+   "sos"
+  ],
+  "rule": "Anyone can ask for help from a phone, a tracker, a button or a basic phone, with or without the internet, and it is free on every plan. Every way that works is tried and the same press counts once. An SOS that arrives late is still raised, with the time it was pressed. A button is held or pressed three times, so a knock never calls anyone. A quiet SOS shows nothing on the device it came from, and everyone told is warned not to call or write to that person. Saying I am safe needs the person's own PIN; the duress PIN looks the same and keeps the SOS open. A button belongs to one adult who agreed to it, and no place is kept here."
+ },
+ "hazards": {
+  "events": [
+   "weather",
+   "flood",
+   "road",
+   "fire",
+   "earthquake",
+   "other"
+  ],
+  "severities": [
+   "minor",
+   "moderate",
+   "severe",
+   "extreme"
+  ],
+  "tell_from": "severe",
+  "stale_s": 21600,
+  "near_m": 5000,
+  "max_area_points": 200,
+  "rule": "Warnings come only from official warning services and licensed partners, with their name and the time they were made, and are shown in their own words. LynkSentry says which of your places and things are inside a warned area; it never says a place is safe, and no warning is never shown as no danger. A warning ends when its source ends it or its time is over. A person decides whether to ask everyone if they are safe."
  }
 }

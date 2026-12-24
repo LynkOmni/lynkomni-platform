@@ -42,7 +42,9 @@ def problems(r):
             out.append(f"the safe stop rule says: {w}")
     for part, words in (("playbooks", ("other than its writer approves", "never changes", "skipped with a reason")),
                         ("safe_check", ("never where they are", "never as safe", "free on every plan")),
-                        ("after_review", ("cannot be typed", "did not write it", "never who to blame"))):
+                        ("after_review", ("cannot be typed", "did not write it", "never who to blame")),
+                        ("sos", ("free on every plan", "the same press counts once", "still raised", "warned not to call", "the duress PIN looks the same", "no place is kept")),
+                        ("hazards", ("only from official warning services", "never says a place is safe", "never shown as no danger", "A person decides"))):
         out += [f"the {part} rule says: {w}" for w in words if w not in r[part]["rule"]]
     return out
 
