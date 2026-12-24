@@ -1,0 +1,243 @@
+{
+ "right": [
+  {
+   "src": "print('Hello')",
+   "typed": [],
+   "out": "Hello\n"
+  },
+  {
+   "src": "name = input('Name? ')\nprint('Hi', name + '!')",
+   "typed": [
+    "Amina"
+   ],
+   "out": "Name? Hi Amina!\n"
+  },
+  {
+   "src": "a, b = 7, -2\nprint(a // b, a % b, -a // 2, -a % 3, a / b, a ** 3, 2 ** -1)",
+   "typed": [],
+   "out": "-4 -1 -4 2 -3.5 343 0.5\n"
+  },
+  {
+   "src": "print(0.1 + 0.2, 1e16, 1.5e-7, 3.0, 10 / 5, 1 / 3, 123456789.123)",
+   "typed": [],
+   "out": "0.30000000000000004 1e+16 1.5e-07 3.0 2.0 0.3333333333333333 123456789.123\n"
+  },
+  {
+   "src": "print(7.5 // 2, -7.5 // 2, -7.5 % 2, 7.5 % -2, 0.0 * -1)",
+   "typed": [],
+   "out": "3.0 -4.0 0.5 -0.5 -0.0\n"
+  },
+  {
+   "src": "print(round(2.5), round(3.5), round(2.675, 2), round(-0.5), round(1.005, 2), round(5))",
+   "typed": [],
+   "out": "2 4 2.67 0 1.0 5\n"
+  },
+  {
+   "src": "print(f'{3.14159:.2f} {1234567:,} {7:03d} {1234.5:,.2f} {-5:04d} {2.5:.0f} {0.125:.2f}')",
+   "typed": [],
+   "out": "3.14 1,234,567 007 1,234.50 -005 2 0.12\n"
+  },
+  {
+   "src": "total = 0\nfor i in range(1, 11):\n    if i % 2 == 0:\n        continue\n    total += i\nprint(total)",
+   "typed": [],
+   "out": "25\n"
+  },
+  {
+   "src": "n = int(input())\nwhile n != 1:\n    print(n, end=' ')\n    n = n // 2 if n % 2 == 0 else 3 * n + 1\nprint(n)",
+   "typed": [
+    "6"
+   ],
+   "out": "6 3 10 5 16 8 4 2 1\n"
+  },
+  {
+   "src": "def fact(n):\n    if n < 2:\n        return 1\n    return n * fact(n - 1)\nprint(fact(25))",
+   "typed": [],
+   "out": "15511210043330985984000000\n"
+  },
+  {
+   "src": "def greet(name, word='Hello'):\n    return word + ', ' + name\nprint(greet('Ben'))\nprint(greet('Ben', word='Hi'))\nprint(greet(word='Hey', name='Cleo'))",
+   "typed": [],
+   "out": "Hello, Ben\nHi, Ben\nHey, Cleo\n"
+  },
+  {
+   "src": "x = [3, 1, 2]\nx.append(5)\nx.sort()\nprint(x, len(x), x[-1], x[1:3], x[::-1], sum(x), max(x))\nx.insert(1, 9)\nprint(x.pop(), x, x.index(9), 9 in x, 4 not in x)",
+   "typed": [],
+   "out": "[1, 2, 3, 5] 4 5 [2, 3] [5, 3, 2, 1] 11 5\n5 [1, 9, 2, 3] 1 True True\n"
+  },
+  {
+   "src": "words = 'the cat and the dog'.split()\ncount = {}\nfor w in words:\n    count[w] = count.get(w, 0) + 1\nfor w, n in sorted(count.items()):\n    print(w, n)\nprint(count)",
+   "typed": [],
+   "out": "and 1\ncat 1\ndog 1\nthe 2\n{'the': 2, 'cat': 1, 'and': 1, 'dog': 1}\n"
+  },
+  {
+   "src": "print([i * i for i in range(6) if i % 2], [a + b for a, b in zip([1, 2], [3, 4])])\nfor i, c in enumerate('añ中', 1):\n    print(i, c)",
+   "typed": [],
+   "out": "[1, 9, 25] [4, 6]\n1 a\n2 ñ\n3 中\n"
+  },
+  {
+   "src": "print(('a', 1), (2,), {'k': [1, None, True]}, \"it's\", ['it\\'s', 'a\\nb'])",
+   "typed": [],
+   "out": "('a', 1) (2,) {'k': [1, None, True]} it's [\"it's\", 'a\\nb']\n"
+  },
+  {
+   "src": "s = 'Kigali'\nprint(s.upper(), s.lower(), s[0], s[-2:], s.find('g'), s.replace('i', 'o'), s.count('i'), s.startswith('Ki'), '-'.join(['a', 'b']), 'ab' * 3)",
+   "typed": [],
+   "out": "KIGALI kigali K li 2 Kogalo 2 True a-b ababab\n"
+  },
+  {
+   "src": "print(1 < 2 < 3, 1 == 1.0, 'a' < 'b', not 0, None is None, [] or 'empty', 0 and 5, [1, 2] == [1, 2], (1, 2) < (1, 3))",
+   "typed": [],
+   "out": "True True True True True empty 0 True True\n"
+  },
+  {
+   "src": "grid = [[0] * 3 for i in range(2)]\ngrid[1][2] = 7\nprint(grid)\na = [1, 2]\nb = a\nb.append(3)\nprint(a)",
+   "typed": [],
+   "out": "[[0, 0, 0], [0, 0, 7]]\n[1, 2, 3]\n"
+  },
+  {
+   "src": "i = 0\nwhile True:\n    i += 1\n    if i > 3:\n        break\nelse_ = i\nprint(else_)  # done",
+   "typed": [],
+   "out": "4\n"
+  },
+  {
+   "src": "print(int('42') + 1, float('2.50'), str(5) + '5', bool(''), int(3.9), int(-3.9), abs(-4), min(3, 1, 2), list('ab'))",
+   "typed": [],
+   "out": "43 2.5 55 False 3 -3 4 1 ['a', 'b']\n"
+  },
+  {
+   "src": "x = 5\ndef f():\n    x = 9\n    return x\nprint(f(), x)\nprint(sorted([3, 1, 2], reverse=True), 'dog' in 'hotdog', 2 ** 100)",
+   "typed": [],
+   "out": "9 5\n[3, 2, 1] True 1267650600228229401496703205376\n"
+  },
+  {
+   "src": "d = {'a': 1}\nd['b'] = 2\nd['a'] += 5\nprint(d, len(d), 'a' in d, list(d.keys()), list(d.values()), d.pop('b'), d)",
+   "typed": [],
+   "out": "{'a': 6} 2 True ['a', 'b'] [6, 2] 2 {'a': 6}\n"
+  },
+  {
+   "src": "total = (1 +\n  2 +\n  3)\nif total == 6: print('six')\nprint('a', 'b', sep='-', end='.\\n')",
+   "typed": [],
+   "out": "six\na-b.\n"
+  },
+  {
+   "src": "def fib(n):\n    a, b = 0, 1\n    out = []\n    while len(out) < n:\n        out.append(a)\n        a, b = b, a + b\n    return out\nprint(fib(10))",
+   "typed": [],
+   "out": "[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]\n"
+  },
+  {
+   "src": "def show(x):\n    print(x)\nprint(show(3))\nprint('Ali'.title(), 'ben ali'.title(), 'x'.capitalize(), '12'.isdigit(), 'a1'.isalpha())",
+   "typed": [],
+   "out": "3\nNone\nAli Ben Ali X True False\n"
+  }
+ ],
+ "wrong": [
+  {
+   "src": "print(1 / 0)",
+   "out": "",
+   "why": "zero",
+   "line": 1
+  },
+  {
+   "src": "print(x)",
+   "out": "",
+   "why": "name",
+   "line": 1
+  },
+  {
+   "src": "x = 5\nprint('a' + x)",
+   "out": "",
+   "why": "kind",
+   "line": 2
+  },
+  {
+   "src": "print(int('five'))",
+   "out": "",
+   "why": "value",
+   "line": 1
+  },
+  {
+   "src": "a = [1, 2]\n\nprint(a[2])",
+   "out": "",
+   "why": "index",
+   "line": 3
+  },
+  {
+   "src": "print({'a': 1}['b'])",
+   "out": "",
+   "why": "key",
+   "line": 1
+  },
+  {
+   "src": "if True:\nprint(1)",
+   "out": "",
+   "why": "indent",
+   "line": 2
+  },
+  {
+   "src": "print('a'",
+   "out": "",
+   "why": "words",
+   "line": 1
+  },
+  {
+   "src": "print('abc)",
+   "out": "",
+   "why": "words",
+   "line": 1
+  },
+  {
+   "src": "x = = 3",
+   "out": "",
+   "why": "words",
+   "line": 1
+  },
+  {
+   "src": "print(5 % 0)",
+   "out": "",
+   "why": "zero",
+   "line": 1
+  },
+  {
+   "src": "a, b = [1, 2, 3]",
+   "out": "",
+   "why": "value",
+   "line": 1
+  },
+  {
+   "src": "x = 1\n  y = 2",
+   "out": "",
+   "why": "indent",
+   "line": 2
+  },
+  {
+   "src": "print(max([]))",
+   "out": "",
+   "why": "value",
+   "line": 1
+  },
+  {
+   "src": "print(input())",
+   "out": "",
+   "why": "value",
+   "line": 1
+  },
+  {
+   "src": "def f(a):\n    return a\nprint(f(1) + f('b'))",
+   "out": "",
+   "why": "kind",
+   "line": 3
+  },
+  {
+   "src": "for i in 5:\n    print(i)",
+   "out": "",
+   "why": "kind",
+   "line": 1
+  },
+  {
+   "src": "print([3, 'a'] < [3, 4])",
+   "out": "",
+   "why": "kind",
+   "line": 1
+  }
+ ]
+}
