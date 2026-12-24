@@ -129,7 +129,9 @@
    "slots": [
     "svc_listing_connectors",
     "svc_chat_channels",
-    "ads_network"
+    "ads_network",
+    "campaign_email",
+    "campaign_text"
    ]
   },
   {

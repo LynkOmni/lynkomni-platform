@@ -4,7 +4,7 @@
  *  state, banners, "Why am I seeing this?", the sound, vibration and light for each priority, the lock-screen wording, and the
  *  message parts (an email, a text and the Messages list). Words come through t(); the kinds and priorities from the register. */
 import { explainText, namesMode } from "./names.js";
-import { identityMark } from "./brand.js";
+import { identityMark } from "./identitymark.js";
 import { MESSAGES, MESSAGE_SYSTEM } from "./parts.generated.js";
 import { esc } from "./shell.js";
 import type { Icon, T } from "./shell.js";

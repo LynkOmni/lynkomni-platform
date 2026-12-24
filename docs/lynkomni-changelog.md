@@ -102,6 +102,7 @@ Every way to connect a provider, in the Partner Hub (pull request #461; owner, 1
 - Seventeen ways to connect, from an API or files to a person, so every provider in the directory can be added and tested. Staff can also add one that is not listed.
 - The providers stand in a section for each service, with one for general use.
 - A provider without LynkOmni's own steps for it can be tested and put under contract, but never switched on.
+- Found while joining (Lynk Build M): calls to a provider now refuse encryption older than TLS 1.2, and LynkAssist's and LynkSupport's pictures reach a page only as a plain drawing. Both came from the code scan.
 
 ## v0.319.0 (2026-12-24)
 Contract version 24 (Lynk Build M): names of places that change, cancelled signatures, and six more trackers.

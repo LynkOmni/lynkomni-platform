@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-EO/FXwKhzDO7KEa7aHZjfOf7K7SL8eOXESBzpa4KXQQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-F8zI5Aha2kK3LgrXbs7Ay67xRF361sBDqTSq0HjqQE0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkPOS Kitchen Screen</title>
 <meta name="description" content="Interactive emulator of the kitchen screen for restaurant mode (N1): a wall-mounted display that shows every table order as it is sent from the till, with a bump bar to mark items ready. Works offline over the shop's network or LynkMesh.">
@@ -2062,8 +2062,17 @@ function identityPictureSvg(p, who, sizePx, dark) {
     const n = ++PIC_SEQ;
     return svg.replace(/lynk-assist-disc(-small)?/g, (m) => `${m}-${n}`);
 }
+
+// ---- ts/src/identitymark.js
+
 let PAGE_PICS = null;
-function setIdentityPictures(p) { PAGE_PICS = p ?? null; }
+const plainDrawing = (x) => typeof x === "string" && /^<svg[\s>]/.test(x) && x.trimEnd().endsWith("</svg>") && !/<(?:script|foreignObject|iframe|image|a|use|style)[\s>/]|\son[a-z]+\s*=|(?:href|src)\s*=|javascript:|url\((?!#)/i.test(x);
+const drawings = (p) => [p.assistant, p.support.light, p.support.dark].flatMap((x) => [x.full, x.small]);
+function setIdentityPictures(p) {
+    if (p && !drawings(p).every(plainDrawing))
+        throw new Error("a profile picture must be a plain drawing from the brand module");
+    PAGE_PICS = p ?? null;
+}
 function identityMark(who, sizePx) {
     if (!PAGE_PICS)
         return "";

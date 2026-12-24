@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-6zoWGtjCLjprP4CzLfkgrGBtboKP5yvcfZXM18N61fM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-x0YtOFvQtY6iLBxOy2nK4Yu/Kpt7vh51Wk76UM9WD/M='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMesh Relay</title>
 <meta name="description" content="Interactive emulator of LynkMesh: a till with no connection hands a sealed batch of sales to a nearby LynkOmni device that has one. The sale shows sent, awaiting cloud until the cloud accepts it. LynkMesh carries data, never money, and takes no fee.">
@@ -1894,8 +1894,17 @@ function identityPictureSvg(p, who, sizePx, dark) {
     const n = ++PIC_SEQ;
     return svg.replace(/lynk-assist-disc(-small)?/g, (m) => `${m}-${n}`);
 }
+
+// ---- ts/src/identitymark.js
+
 let PAGE_PICS = null;
-function setIdentityPictures(p) { PAGE_PICS = p ?? null; }
+const plainDrawing = (x) => typeof x === "string" && /^<svg[\s>]/.test(x) && x.trimEnd().endsWith("</svg>") && !/<(?:script|foreignObject|iframe|image|a|use|style)[\s>/]|\son[a-z]+\s*=|(?:href|src)\s*=|javascript:|url\((?!#)/i.test(x);
+const drawings = (p) => [p.assistant, p.support.light, p.support.dark].flatMap((x) => [x.full, x.small]);
+function setIdentityPictures(p) {
+    if (p && !drawings(p).every(plainDrawing))
+        throw new Error("a profile picture must be a plain drawing from the brand module");
+    PAGE_PICS = p ?? null;
+}
 function identityMark(who, sizePx) {
     if (!PAGE_PICS)
         return "";

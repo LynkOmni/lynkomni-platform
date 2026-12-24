@@ -140,13 +140,3 @@ export function identityPictureSvg(p: IdentityPictures, who: "assistant" | "supp
   const n = ++PIC_SEQ;
   return svg.replace(/lynk-assist-disc(-small)?/g, (m) => `${m}-${n}`);
 }
-/** The pictures the page was built with, set once (ts/src/chatview.ts setChatPictures does it for a page that has a chat), so a
- *  notification or an email can carry the same two pictures. */
-let PAGE_PICS: IdentityPictures | null = null;
-export function setIdentityPictures(p: IdentityPictures | null | undefined): void { PAGE_PICS = p ?? null; }
-/** One of the two pictures in both themes, for the page's theme to show its own; empty when the page was built without them. */
-export function identityMark(who: "assistant" | "support", sizePx: number): string {
-  if (!PAGE_PICS) return "";
-  const p = PAGE_PICS, one = (dark: boolean): string => identityPictureSvg(p, who, sizePx, dark);
-  return `<span class="idpic" data-who="${who}" data-brand-place="${who}-profile-picture" data-size="${sizePx}" aria-hidden="true">${who === "assistant" ? one(false) : `<span class="on-light">${one(false)}</span><span class="on-dark">${one(true)}</span>`}</span>`;
-}

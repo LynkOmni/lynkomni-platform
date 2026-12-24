@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-WnT+MHOjKbxMjCpQ5WNDkHe8YXl0Oj9In5CfjZmapUU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-jdZNgNWjIEBKCORBgIyVu/n4ObAOomc6t4ZbrhuDPPg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Tracker App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of a worker&#39;s phone used as a tracker with LynkMotion: the worker agrees first, the position is shared only during the shift and only with the owner and managers, sharing stops in one tap, the phone reports less often on a low battery, and positions made offline are kept and sent when a link exists.">
@@ -2094,8 +2094,17 @@ function identityPictureSvg(p, who, sizePx, dark) {
     const n = ++PIC_SEQ;
     return svg.replace(/lynk-assist-disc(-small)?/g, (m) => `${m}-${n}`);
 }
+
+// ---- ts/src/identitymark.js
+
 let PAGE_PICS = null;
-function setIdentityPictures(p) { PAGE_PICS = p ?? null; }
+const plainDrawing = (x) => typeof x === "string" && /^<svg[\s>]/.test(x) && x.trimEnd().endsWith("</svg>") && !/<(?:script|foreignObject|iframe|image|a|use|style)[\s>/]|\son[a-z]+\s*=|(?:href|src)\s*=|javascript:|url\((?!#)/i.test(x);
+const drawings = (p) => [p.assistant, p.support.light, p.support.dark].flatMap((x) => [x.full, x.small]);
+function setIdentityPictures(p) {
+    if (p && !drawings(p).every(plainDrawing))
+        throw new Error("a profile picture must be a plain drawing from the brand module");
+    PAGE_PICS = p ?? null;
+}
 function identityMark(who, sizePx) {
     if (!PAGE_PICS)
         return "";

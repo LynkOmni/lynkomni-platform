@@ -1,7 +1,7 @@
 /** The two pictures outside the chat, and one conversation for both sides (CHAT IDENTITY, blueprint 119; build section 6). */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { setIdentityPictures } from "../src/brand.js";
+import { plainDrawing, setIdentityPictures } from "../src/identitymark.js";
 import { banner, bell, mailPart, messagesList } from "../src/notify.js";
 import { supportMail } from "../src/supportmail.js";
 import { MESSAGES } from "../src/parts.generated.js";
@@ -32,4 +32,9 @@ test("an email names who speaks: a helper by display name, LynkAssist as an assi
   assert.match(mailPart({ ...m, from: { who: "assistant" } }, "", t), /<svg>AF<\/svg><\/span><span><strong>LynkAssist<\/strong><span>msg_assistant/);
   const { from: _f, ...plain } = m; assert.doesNotMatch(mailPart(plain, "", t), /idpic|mfrom/);
   assert.match(messagesList([{ id: "1", channel: "email", sender: "s", title: "x", at: 1, state: "sent", who: "support" }], t, icon, () => ""), /idpic/);
+});
+test("a picture is taken only when it is a plain drawing", () => {
+  assert.ok(plainDrawing('<svg viewBox="0 0 1 1"><circle fill="url(#g)" r="1"/></svg>'));
+  for (const bad of ["", "text", "<img src=x onerror=alert(1)>", "<svg><script>1</script></svg>", '<svg onload="x"></svg>', '<svg><a href="x"></a></svg>', '<svg><image href="https://x"/></svg>', '<svg><rect fill="url(https://x)"/></svg>', "<svg></svg><b>"]) assert.ok(!plainDrawing(bad), bad);
+  assert.throws(() => setIdentityPictures({ ...pics, assistant: { ...pics.assistant, full: "<b>x</b>" } }), /plain drawing/);
 });

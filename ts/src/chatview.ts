@@ -15,7 +15,8 @@
  *  t(). Chat is customer-and-business and support only; it is never called end-to-end encrypted. */
 import type { ChatRegister, ChatState, SoundMoment } from "./chat.js";
 import { liveSign, mask, ownConnection, shownState, chatSoundFor, identityPicture, identityLabel, identityHeader, identityLine } from "./chat.js";
-import { identityPictureSvg, setIdentityPictures, type IdentityPictures } from "./brand.js";
+import { identityPictureSvg, type IdentityPictures } from "./brand.js";
+import { setIdentityPictures } from "./identitymark.js";
 import type { SoundSet, Sound } from "./keytones.js";
 import { playSound } from "./keytones.js";
 import { noticeHtml } from "./errorbox.js";
