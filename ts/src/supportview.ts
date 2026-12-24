@@ -8,7 +8,7 @@ import type { LiveSupport, SuAsk, SuCase, SuConsent, SuTopic } from "./supportli
 import { threadHtml } from "./chatview.js";
 import type { ChatLook } from "./chatview.js";
 import type { ChatRegister } from "./chat.js";
-import { supportTalk } from "./supporttalk.js";
+import { supTeam, supportTalk } from "./supporttalk.js";
 import { sortedOptions } from "./menuorder.js";
 import { noticeHtml } from "./errorbox.js";
 
@@ -67,7 +67,7 @@ const supReason = (c: SuCase): string => (c.fast ? "fast_lane" : c.written && c.
 /** The opened request: where it stands, what a helper asks to see, then the conversation from the shared chat part. */
 function supCase(H: LiveSupport, L: SupLook, st: SupState, c: SuCase): string {
   const seen = H.forPerson(st.who.account, c.id)!;
-  const { msgs, live, lead } = supportTalk(H, { ...c, messages: seen.messages }, { name: L.first, now: st.now, me: st.who.account, queued: st.online ? 0 : st.queued });
+  const { msgs, live, lead } = supportTalk(H, { ...c, messages: seen.messages }, { name: L.first, now: st.now, me: st.who.account, team: (d) => supTeam(L.t, d), queued: st.online ? 0 : st.queued });
   const identity = live ? { who: "support" as const, name: L.first(live), supervisor: lead(live) } : seen.messages.some((m) => m.from === "assist") ? { who: "assistant" as const } : undefined;
   const asks = H.consents.filter((k) => k.case === c.id);
   const joined = c.step === "assigned" && c.answered === null && c.helper ? { sign: "typing", author: "support" } : undefined;

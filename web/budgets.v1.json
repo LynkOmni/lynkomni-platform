@@ -200,8 +200,8 @@
   "support-page": {
    "first_tap": "[data-act=\"sup:start\"]",
    "root": "#screen",
-   "file_kb": 1450,
-   "file_kb_reason": "Raised from 1440 to 1450 KB on 24 December 2026 (build section 6, ACADEMY UPDATE 78.10): the shared device shell every page carries grew by about 7 KB with Learn this screen; this page shows no lesson itself. First-screen and tap budgets are unchanged. Raised from 1400 to 1440 KB on 24 December 2026 (build section 6, CHAT IDENTITY 119): the pictures of LynkAssist and LynkSupport in messages, and who speaks said in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are unchanged. New in build section 6 (lane M2): the support page with the support engine, the shared conversation part, the menu sorter, names with their plain words and the message part, in all 51 languages; a real page downloads one language at a time."
+   "file_kb": 1470,
+   "file_kb_reason": "Raised from 1450 to 1470 KB on 24 December 2026 (build section 12, CHAT UPDATE 74): the person's page reads the same support engine, which now passes a chat on, ends a shift and shows who took over in which team, in all 51 languages; a real page downloads one language at a time. First-screen and tap budgets are unchanged. Raised from 1440 to 1450 KB on 24 December 2026 (build section 6, ACADEMY UPDATE 78.10): the shared device shell every page carries grew by about 7 KB with Learn this screen; this page shows no lesson itself. First-screen and tap budgets are unchanged. Raised from 1400 to 1440 KB on 24 December 2026 (build section 6, CHAT IDENTITY 119): the pictures of LynkAssist and LynkSupport in messages, and who speaks said in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are unchanged. New in build section 6 (lane M2): the support page with the support engine, the shared conversation part, the menu sorter, names with their plain words and the message part, in all 51 languages; a real page downloads one language at a time."
   },
   "safety-page": {
    "first_tap": "[data-act=\"sfr:send\"]",

@@ -22,6 +22,7 @@ import { SupportAutomations } from "../../../ts/src/supportauto.js";
 import { LiveHelp } from "../../../ts/src/helplive.js";
 import { LiveStatus } from "../../../ts/src/statuslive.js";
 import { newSudState, sudMine, sudSay, supportDeskAct, supportDeskHtml } from "../../../ts/src/supportdesk.js";
+import { supportLeadAct, supportLeadInput } from "../../../ts/src/supportleadview.js";
 import { LiveWrongs } from "../../../ts/src/wronglive.js";
 import { newWrDesk, wrongDeskAct, wrongDeskHtml } from "../../../ts/src/wrongview.js";
 import type { SudLook } from "../../../ts/src/supportdesk.js";
@@ -30,7 +31,7 @@ import { adDeskAct, adDeskHtml, adDeskInput, adkMineHtml, newAdkView } from "../
 import type { AdkLook } from "../../../ts/src/addeskview.js";
 
 declare const DATA: Build;
-const STAGES = ["signed_in", "lock_screen", "duress", "morning", "at_risk", "waiting_for_person", "same_person", "opened_again", "evening", "wrong_answers", "adverts"] as const;
+const STAGES = ["signed_in", "lock_screen", "duress", "morning", "at_risk", "waiting_for_person", "same_person", "opened_again", "evening", "wrong_answers", "adverts", "offered", "end_of_shift", "team_board"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage } = { online: true, fail: false, type: "shop", tier: "max", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "morning" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -46,7 +47,7 @@ const STAFF = new StaffLock([
   { person: "lea", name: "Lea", role: "support_lead", pin: "1357" },
   { person: "sam", name: "Sam", role: "support_safety", pin: "8024" },
 ]);
-const NAMES: Readonly<Record<string, string>> = { ana: "Ana", lea: "Lea", sam: "Sam", ama: "Ama", kofi: "Kofi", grace: "Grace", juma: "Juma", dora: "Dora Beds" };
+const NAMES: Readonly<Record<string, string>> = { ana: "Ana", lea: "Lea", sam: "Sam", ama: "Ama", kofi: "Kofi", bilal: "Bilal", grace: "Grace", juma: "Juma", dora: "Dora Beds" };
 const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "support-desk", online: () => S.online, redraw: () => draw(), emit: (type, payload, origin) => { LOG.emit(type, payload, origin); }, onLock: () => TRAIL?.clear("staff_lock") });
 const DM = new DeviceMode(DEVICES, "computer", "non_touch");
 const DAY = ((): number => { let d = Math.floor(Date.now() / 86_400_000); while (new Date(d * 86_400_000).getUTCDay() !== 1) d -= 1; return d * 1440; })();      // the Monday of this week, 00:00 UTC
@@ -98,7 +99,21 @@ function stage(k: Stage): void {
     H.helpers[0]!.desk = "advertisers"; V.open = ask("dora", "adk_x_ask", m(9, 15), { topic: "general", asks: "advertiser" }); H.assign(m(9, 16));
   }
   if (k === "evening") V.now = m(19, 50);
+  if (k === "offered" || k === "end_of_shift" || k === "team_board") teamDay(k, a, b);
   if (GATE.open && V.me === "sam") V.open = sudMine(H, "sam")[0]?.id ?? "";
+}
+/** The team's own day: a colleague offers a request, a shift ends, or the lead looks at the board (the same weekday's past requests make the estimate). */
+function teamDay(k: Stage, mine: string, other: string): void {
+  const m = (h: number, min = 0): number => DAY + h * 60 + min, lea = H.helpers.find((h) => h.id === "lea")!;
+  H.helpers.push({ id: "bilal", desk: "technical", langs: ["en", S.lang], lead: false, online: true, last: 0 }); lea.online = true;
+  if (k === "end_of_shift") { V.shift = {}; V.now = m(13); return; }
+  H.say("ana", mine, t("sud_x_fix"), m(9, 57)); H.pass("ana", other, { helper: k === "offered" && V.me === "ana" ? "bilal" : "lea" }, "needs_skill", t("sul_note_hint"), m(9, 58));
+  if (k === "offered") { V.open = other; if (V.me === "ana") { H.accept("bilal", other, m(9, 59)); H.pass("bilal", other, { helper: "ana" }, "needs_skill", t("sul_note_hint"), m(9, 59)); V.open = mine; } return; }
+  H.accept("lea", other, m(9, 59)); H.setHelper("lea", "bilal", { learner: true });
+  for (let w = 1; w <= 3; w++) for (const [h, n] of [[6, 2], [9, 7], [12, 4], [17, 9]] as const) for (let i = 0; i < n * 3; i++) {
+    const at = m(h) - w * 10_080 + i, id = H.open({ account: `x${w}-${h}-${i}`, topic: "technical", side: "internal", asks: "person", service: "lynkpos", level: "help", lang: "en", country: "", text: t("sud_x_drawer"), at }).id!; H.person(id, at); H.find(id)!.answered = at + 5; H.find(id)!.step = "closed"; H.find(id)!.resolved = at + 20;
+  }
+  V.board = V.me === "lea"; V.now = m(10, 5);
 }
 function signedIn(): void { const p = GATE.me()?.person ?? "ana"; if (p !== V.me) { V.me = p; stage(S.stage); V.open = sudMine(H, p)[0]?.id ?? ""; } }
 
@@ -123,7 +138,8 @@ function act(a: string): void {
   AV.msg = null;
   WD.msg = null;
   if (what === "wait") { send(V.draft, false, true); return; }
-  if (supportDeskAct(H, A, V, t, a)) draw();
+  const before = H.cases.flatMap((c) => c.lines).length;
+  if (supportLeadAct(H, V, t, a) || supportDeskAct(H, A, V, t, a)) { if (H.cases.flatMap((c) => c.lines).length > before) LOG.emit("ConversationHandedOver", { from: "helper", to: "helper" }, "server"); draw(); }
 }
 function screen(): string {
   const head = `<header class="hub-head">${brandMark(DATA.brand.places, "web-header", S.dark, "hub-logo", 110)}<strong>${esc(t("sud_title"))}</strong></header>`;
@@ -147,7 +163,10 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   stateButtons($("#stateButtons"), STAGES, (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); GATE.open = false; draw(); return; }
+    // the board is the team lead's own: the lock asks for Lea's PIN there, and for Ana's again after it
+    const lead = k === "team_board", was = S.stage === "team_board", swap = lead ? GATE.me()?.person !== "lea" : was && k !== "signed_in"; if (swap) GATE.lockNow();
     if (k !== "signed_in") stage(k as Stage);
+    if (swap) { GATE.open = false; GATE.who = lead ? "lea" : "ana"; }
     GATE.goAfterPin(() => draw()); draw();                                            // the PIN is never skipped
   });
 }
@@ -171,9 +190,9 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? ""; stage("morning"); panel(); draw(); startTrail();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
-  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k === "chat") V.draft = i.value; else if (k === "sud:note") V.note = i.value; else if (k === "sud:why") V.why = i.value; else if (k && adDeskInput(AV, k, i.value)) return; else if (k?.startsWith("aw:why:")) WD.whys[k.slice(7)] = i.value; });
+  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k === "chat") V.draft = i.value; else if (k && i.tagName === "INPUT" && supportLeadInput(H, V, k, i.value)) return; else if (k === "sud:note") V.note = i.value; else if (k === "sud:why") V.why = i.value; else if (k && adDeskInput(AV, k, i.value)) return; else if (k?.startsWith("aw:why:")) WD.whys[k.slice(7)] = i.value; });
   document.addEventListener("keydown", (e) => { const i = e.target as HTMLInputElement; if (e.key === "Enter" && i.dataset?.["in"] === "chat") { e.preventDefault(); V.draft = i.value; send(V.draft); return; } GATE.key(e); });
-  document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement, k = i.dataset?.["in"]; if (k) adDeskInput(AV, k, i.value); });
+  document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement, k = i.dataset?.["in"]; if (k && i.tagName === "SELECT" && supportLeadInput(H, V, k, i.value) === "chosen") { draw(); return; } if (k) adDeskInput(AV, k, i.value); });
   $("#panel").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["ctl"] === "version") { DM.version = el.value === "touch" ? "touch" : "non_touch"; panel(); draw(); return; } const lang = S.lang; if (panelChange(el as unknown as HTMLSelectElement, S, DATA)) panel(); if (S.lang !== lang) stage(S.stage); draw(); });
   window.setInterval(() => { if (GATE.tick()) draw(); }, 1000);
   fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 1180);

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "84a38a8896e10bed3cb52fcc2ffff23684774bd7f76cfa321d24c79c05196c1d",
+ "source_sha256": "ac3616a554d41c78e4358bb2e0c1c831b8cd10c3ef387d3bcaf9a399078501e0",
  "texts": {
   "sup_active": "يمكن لـ {who} رؤية هذا حتى {when}.",
   "sup_ask_minutes": "لمدة {n} دقيقة. ينتهي ذلك تلقائيًا.",
@@ -113,6 +113,17 @@
   "sck_why": "لماذا ينبغي أن نغيّره؟",
   "sck_need": "اكتب السبب أولًا.",
   "sck_btn": "هذا خطأ",
-  "sck_also": "يسجّل «قفل كل شيء» الخروج من جميع أجهزتكم. وأخبروا أيضًا مصرفكم والشرطة المحلية."
+  "sck_also": "يسجّل «قفل كل شيء» الخروج من جميع أجهزتكم. وأخبروا أيضًا مصرفكم والشرطة المحلية.",
+  "sud_d_general": "مساعدة عامة",
+  "sud_d_account": "الحسابات",
+  "sud_d_billing": "الخطط والفواتير",
+  "sud_d_payments": "المدفوعات",
+  "sud_d_technical": "مساعدة تقنية",
+  "sud_d_storefront": "واجهة المتجر",
+  "sud_d_ads_report": "إعلانات مُبلّغ عنها",
+  "sud_d_advertisers": "المعلنون",
+  "sud_d_organisations": "الجهات",
+  "sud_d_safety": "السلامة",
+  "sud_d_security": "الأمان"
  }
 }

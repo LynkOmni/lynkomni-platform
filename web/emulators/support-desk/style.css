@@ -65,3 +65,15 @@
 .aw-list > .sud-block { break-inside: avoid; margin-block-end: 12px; }
 .aw-list p, .aw-why { margin: 0; color: var(--text-primary); }
 .aw-why { padding-inline-start: 20px; }
+
+/* Passing on, shifts and the lead's board (ts/src/supportleadview.ts) */
+.sul-bar { margin-block-end: 12px; } .sul-tab[aria-current="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }
+.sul-shift { margin-block-end: 16px; }
+.sul-offers { display: flex; flex-direction: column; gap: 12px; margin-block-end: 12px; } .sul-offers h2 { margin: 0; font: 700 17px var(--font-heading); }
+.sul-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; align-items: end; }
+.sul-form > .btn { justify-self: start; }
+.sul-cards { columns: 2 340px; column-gap: 16px; margin-block-start: 12px; } .sul-cards > .sud-block { break-inside: avoid; margin-block-end: 12px; }
+.sul-cards p, .sul-offers p { margin: 0; color: var(--text-primary); overflow-wrap: anywhere; } .sul-big { font: 700 24px var(--font-heading); }
+.sul-rows li { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.sul-bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13px; } .sul-bars li { display: grid; grid-template-columns: 5.5em minmax(0, 1fr) 2em; align-items: center; gap: 8px; }
+[aria-pressed="true"].btn { background: var(--brand-subtle); border-color: var(--brand-ink); }

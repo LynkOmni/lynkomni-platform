@@ -7,7 +7,8 @@ import type { LiveSupport, SuCase, SuClock, SuDeskId } from "./supportlive.js";
 import type { SupportAutomations } from "./supportauto.js";
 import { threadHtml } from "./chatview.js";
 import type { ChatLook } from "./chatview.js";
-import { supportTalk } from "./supporttalk.js";
+import { supportBarHtml, supportBoardHtml, supportOffersHtml, supportPassHtml, supportShiftHtml } from "./supportleadview.js";
+import { supTeam, supportTalk } from "./supporttalk.js";
 import type { ChatRegister } from "./chat.js";
 import { noticeHtml } from "./errorbox.js";
 import type { Notice } from "./errorbox.js";
@@ -17,8 +18,9 @@ export interface SudLook { t: (k: string, v?: Record<string, string | number>) =
   when: (at: number) => string;
   /** Someone's display name, or the helper's first name. */
   name: (id: string) => string }
-export interface SudState { me: string; now: number; online: boolean; open: string; draft: string; warn: string[]; details: string; note: string; joining: string; why: string; msg: Notice | null }
-export const newSudState = (me: string, now: number): SudState => ({ me, now, online: true, open: "", draft: "", warn: [], details: "", note: "", joining: "", why: "", msg: null });
+export interface SudState { me: string; now: number; online: boolean; open: string; draft: string; warn: string[]; details: string; note: string; joining: string; why: string; msg: Notice | null;
+  /** Passing the open request on, the notes of a shift that ends, and the lead's board. */ pass: { open: boolean; to: string; reason: string; note: string }; shift: Record<string, string> | null; board: boolean }
+export const newSudState = (me: string, now: number): SudState => ({ me, now, online: true, open: "", draft: "", warn: [], details: "", note: "", joining: "", why: "", msg: null, pass: { open: false, to: "", reason: "", note: "" }, shift: null, board: false });
 
 const sudBtn = (L: SudLook, act: string, key: string, cls = "", off = ""): string => `<button type="button" class="btn${cls ? ` ${cls}` : ""}" data-act="${L.esc(act)}"${off ? ` disabled data-why="${L.esc(off)}"` : ""}>${L.esc(L.t(key))}</button>`;
 const sudOpen = (c: SuCase): boolean => c.step === "waiting" || c.step === "assigned" || c.step === "waiting_for_person";
@@ -55,31 +57,32 @@ function sudOthers(H: LiveSupport, L: SudLook, st: SudState, c: SuCase): string 
   return `<article class="sud-block"><h3>${L.esc(L.t("sud_others"))}</h3>${others.map((x) => `<div class="sud-other"><p><strong>${L.esc(x.text)}</strong> · ${L.esc(L.when(x.at))}</p>${st.joining !== x.id ? sudBtn(L, `sud:joining:${x.id}`, "sud_join", "ghost")
     : `<label class="field" for="sudWhy"><span>${L.esc(L.t("sud_join_why"))}</span><input id="sudWhy" data-in="sud:why" value="${L.esc(st.why)}" placeholder="${L.esc(L.t("sud_join_hint"))}" autocomplete="off"></label>${sudBtn(L, `sud:join:${x.id}`, "sud_join")}`}</div>`).join("")}</article>`;
 }
-const SUD_LOG: Readonly<Record<string, string>> = { opened: "sud_h_opened", given: "sud_h_given", back_in_line: "sud_h_back", raised: "sud_h_raised", joined: "sud_h_joined", resolved: "sud_h_solved", reopened: "sud_h_reopened", closed: "sud_h_closed" };
+const SUD_LOG: Readonly<Record<string, string>> = { opened: "sud_h_opened", given: "sud_h_given", back_in_line: "sud_h_back", raised: "sud_h_raised", passed: "sul_moves", joined: "sud_h_joined", resolved: "sud_h_solved", reopened: "sud_h_reopened", closed: "sud_h_closed" };
 function sudHistory(L: SudLook, c: SuCase): string {
   const rows = c.audit.filter((a) => SUD_LOG[a.what]); return `<article class="sud-block"><h3>${L.esc(L.t("sud_history"))}</h3><ol class="sud-log">${rows.map((a) => `<li><span>${L.esc(L.when(a.at))}</span><span>${L.esc(L.t(SUD_LOG[a.what]!))}${a.what === "joined" && a.why ? `: ${L.esc(a.why)}` : ""}</span></li>`).join("")}</ol></article>`;
 }
 function sudCase(H: LiveSupport, A: SupportAutomations, L: SudLook, st: SudState): string {
   const c = st.open ? H.forHelper(st.me, st.open) : null; if (!c) return `<div class="sud-main"><p class="sud-none">${L.esc(L.t("sud_none"))}</p></div>`;
-  const k = H.clocks(c.id, st.now)!, mine = c.helper === st.me && sudOpen(c), s = mine ? A.suggest(st.me, c.id, st.now) : null, notes = c.messages.filter((m) => m.from === "note");
-  const { msgs } = supportTalk(H, c, { name: L.name, now: st.now, me: st.me });
+  const k = H.clocks(c.id, st.now)!, mine = c.helper === st.me && sudOpen(c), inIt = mine || (c.with.includes(st.me) && sudOpen(c)), s = mine ? A.suggest(st.me, c.id, st.now) : null, notes = c.messages.filter((m) => m.from === "note");
+  const { msgs } = supportTalk(H, c, { name: L.name, now: st.now, me: st.me, team: (d) => supTeam(L.t, d) });
   const draft = sudDraft(s?.answer?.sentences ?? [], c.messages.map((m) => m.text));
   // LynkAssist's help stands in the conversation for the helper only (CHAT IDENTITY 119): labelled so, never sent by itself, never on the person's page
   if (draft) msgs.push({ id: `${c.id}-tip`, author: "assistant", out: false, text: draft, at: st.now, state: "accepted", agentOnly: true, noteHtml: `<span class="sud-acts">${sudBtn(L, "sud:use", "sud_use", "ghost")}</span>` });
   const tried = c.tried.length ? `<p class="sud-tried"><strong>${L.esc(L.t("sud_tried"))}</strong> ${L.esc(c.messages.filter((m) => m.from === "assist").map((m) => m.text).join(" "))}</p>` : "";
-  const talk = mine ? threadHtml(L.reg, L.chat, { id: c.id, kind: "support", title: L.name(c.account), side: c.side, msgs, online: st.online, teamView: true, draft: st.draft, draftHint: L.t("sud_hint_answer"), warning: st.warn, ...(st.details ? { details: st.details } : {}), readerShowsSeen: true, act: "ch" })
+  const talk = inIt ? threadHtml(L.reg, L.chat, { id: c.id, kind: "support", title: L.name(c.account), side: c.side, msgs, online: st.online, teamView: true, draft: st.draft, draftHint: L.t("sud_hint_answer"), warning: st.warn, ...(st.details ? { details: st.details } : {}), readerShowsSeen: true, act: "ch" })
     : `<ul class="sud-log">${msgs.filter((m) => !m.line).map((m) => `<li><span>${L.esc(L.when(m.at))}</span><span>${L.esc(m.text)}</span></li>`).join("")}</ul>`;
   const acts = mine ? `<div class="sud-acts">${sudBtn(L, "sud:wait", "sud_wait", "ghost")}${sudBtn(L, "sud:solve", "sud_solve", "", c.answered === null ? L.t("sud_answer_first") : "")}</div>` : "";
   return `<div class="sud-main"><h2>${L.esc(L.name(c.account))} · ${L.esc(L.t(`sud_t_${c.topic}`))}</h2>${c.after ? `<p>${L.esc(L.t("sud_linked", { id: c.after }))}</p>` : ""}
     <div class="sud-clocks">${sudClock(L, "sud_first", k.reply)}${sudClock(L, "sud_resolve", k.resolve)}</div>${tried}
     <article class="sud-block sud-talk">${talk}${acts}</article>
+    ${mine ? supportPassHtml(H, L, st, c) : ""}
     <article class="sud-block"><h3>${L.esc(L.t("sud_add_note"))}</h3><p class="sud-only">${L.esc(L.t("sud_note_only"))}</p>${notes.map((m) => `<p class="sud-noted"><strong>${L.esc(L.name(m.who))}</strong> ${L.esc(m.text)}</p>`).join("")}
       <label class="field" for="sudNote"><span>${L.esc(L.t("sud_note"))}</span><input id="sudNote" data-in="sud:note" value="${L.esc(st.note)}" placeholder="${L.esc(L.t("sud_note_hint"))}" autocomplete="off"></label>${sudBtn(L, "sud:note", "sud_add_note", "ghost")}</article>
     ${sudOthers(H, L, st, c)}${sudHistory(L, c)}</div>`;
 }
 /** The whole desk for the helper signed in. */
 export function supportDeskHtml(H: LiveSupport, A: SupportAutomations, L: SudLook, st: SudState): string {
-  return `${st.msg ? `<div class="sud-msg">${noticeHtml(L.t, st.msg)}</div>` : ""}<div class="sud-grid">${sudList(H, L, st)}${sudCase(H, A, L, st)}</div>`;
+  return `${st.msg ? `<div class="sud-msg">${noticeHtml(L.t, st.msg)}</div>` : ""}${supportBarHtml(H, L, st)}${st.shift ? supportShiftHtml(H, L, st) : ""}${st.board ? supportBoardHtml(H, L, st) : `${supportOffersHtml(H, L, st)}<div class="sud-grid">${sudList(H, L, st)}${sudCase(H, A, L, st)}</div>`}`;
 }
 const sudOk = (t: SudLook["t"], key: string): Notice => ({ level: "success", text: t(key) });
 const sudEmpty = (t: SudLook["t"], key: string, field: string, focus: string): Notice => ({ level: "error", text: t(key), fix: { label: t(field), focus } });
@@ -89,12 +92,12 @@ const sudOffline = (t: SudLook["t"]): Notice => ({ level: "error", text: t("offl
 export function sudSay(H: LiveSupport, st: SudState, t: SudLook["t"], text: string, wait = false): boolean {
   if (!st.online) { st.msg = sudOffline(t); return false; }
   if (text.trim() === "") { st.msg = sudEmpty(t, "sud_empty", "sud_hint_answer", "chIn"); return false; }
-  const r = H.say(st.me, st.open, text, st.now, wait); if (r.ok) { st.draft = ""; st.warn = []; st.msg = sudOk(t, "sud_ok_sent"); } return r.ok;
+  const r = H.say(st.me, st.open, text, st.now, wait); if (r.ok) { st.draft = ""; st.warn = []; st.msg = sudOk(t, "sud_ok_sent"); } else if (r.why === "learner") st.msg = { level: "info", text: t("sul_learner") }; return r.ok;
 }
 /** The desk's own acts (the chat's stay with the host). True: draw again. */
 export function supportDeskAct(H: LiveSupport, A: SupportAutomations, st: SudState, t: SudLook["t"], act: string): boolean {
   const [, what = "", a = ""] = act.split(":"); if (what !== "open") st.msg = null;
-  if (what === "open") { Object.assign(st, { open: a, draft: "", warn: [], details: "", note: "", joining: "", why: "", msg: null }); return true; }
+  if (what === "open") { Object.assign(st, { open: a, draft: "", warn: [], details: "", note: "", joining: "", why: "", msg: null, pass: { open: false, to: "", reason: "", note: "" } }); return true; }
   if (what === "use") { st.draft = sudDraft(A.suggest(st.me, st.open, st.now)?.answer?.sentences ?? [], []) || st.draft; return true; }
   if (!st.online && (what === "solve" || what === "note" || what === "join")) { st.msg = sudOffline(t); return true; }
   if (what === "solve") { if (H.resolve(st.me, st.open, st.now).ok) { st.open = sudMine(H, st.me)[0]?.id ?? ""; st.msg = sudOk(t, "sud_ok_solved"); H.assign(st.now); } return true; }
