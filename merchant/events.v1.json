@@ -1107,6 +1107,63 @@
     "again"
    ],
    "note": "The scans a gate made with no internet reached the cloud: counts only."
+  },
+  "CheckRequested": {
+   "written_by": "cloud",
+   "payload": [
+    "check",
+    "steps"
+   ],
+   "note": "A check waits for the person's yes. Never who it is about. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckResultRecorded": {
+   "written_by": "cloud",
+   "payload": [
+    "check",
+    "result",
+    "acts_alone"
+   ],
+   "note": "A check's answer: passed, not passed or please check. Please check never acts by itself. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckFeeRecorded": {
+   "written_by": "cloud",
+   "payload": [
+    "check",
+    "price",
+    "share",
+    "payer"
+   ],
+   "note": "A partner did a paid step: its price and LynkOmni's share, and who pays. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckStoppedByPerson": {
+   "written_by": "cloud",
+   "payload": [
+    "check"
+   ],
+   "note": "The person did not start this check: it stopped at once and goes to the safety desk. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckConsentWithdrawn": {
+   "written_by": "cloud",
+   "payload": [
+    "check",
+    "delete_day"
+   ],
+   "note": "The person withdrew: sharing stopped, and the day the data goes. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckDisputeOpened": {
+   "written_by": "cloud",
+   "payload": [
+    "check"
+   ],
+   "note": "The person says a result is wrong; someone who did not decide it looks again. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckPartnerUnavailable": {
+   "written_by": "cloud",
+   "payload": [
+    "country",
+    "since_day"
+   ],
+   "note": "A partner is down: its checks went to the next one or wait. Never the partner's name. Moves into the contract with LynkCheck's contract version."
   }
  }
 }

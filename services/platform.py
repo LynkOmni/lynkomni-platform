@@ -107,6 +107,8 @@ class Platform(_Base):
         from services.checks import Checks
         from services.check_codes import CheckCodes
         s.check_codes = CheckCodes(s)                         # LynkCheck's signed check codes for documents, tickets and labels (117.3 C to E and H)
+        from services.check_cases import CheckCases
+        s.check_cases = CheckCases(s)                         # LynkCheck's flows, cases, partners, fees and review desk (117.4 to 117.6)
         s.checks = Checks(s)                                  # LynkCheck's one check engine in the cloud (CHECK UPDATE, blueprint 117; the catch-up of v0.275.0)
         s.panel = EmulatorPanel(s.cloud, s, s.notifier)                                 # the Emulator Panel (build section 3A)
         register_section_3b(s.flow, s)

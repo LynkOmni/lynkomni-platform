@@ -519,5 +519,286 @@
    "recalled",
    "other"
   ]
+ },
+ "cases": {
+  "rule": "A business asks and says why; the person sees who asks, what is checked, who sees it and for how long, and agrees; nothing starts before. Each step answers passed, not passed or please check. A doubtful one goes to a person who did not ask for it, a sensitive one to two different people, never to LynkAssist or an automation. A check already passed is used again only with the person's yes each time and costs nothing. The person can stop, withdraw and dispute.",
+  "steps": [
+   {
+    "id": "email_code",
+    "subject": "person",
+    "how": "own",
+    "good_months": 12,
+    "partner": null
+   },
+   {
+    "id": "phone_code",
+    "subject": "person",
+    "how": "own",
+    "good_months": 12,
+    "partner": null
+   },
+   {
+    "id": "identity",
+    "subject": "person",
+    "how": "partner",
+    "good_months": 24,
+    "partner": "check_identity",
+    "sensitive": false
+   },
+   {
+    "id": "over_age",
+    "subject": "person",
+    "how": "partner",
+    "good_months": 24,
+    "partner": "check_identity",
+    "says": "yes_or_no"
+   },
+   {
+    "id": "address",
+    "subject": "person",
+    "how": "partner",
+    "good_months": 12,
+    "partner": "check_identity"
+   },
+   {
+    "id": "right_to_work",
+    "subject": "person",
+    "how": "partner",
+    "good_months": 12,
+    "partner": "six_background_checks",
+    "sensitive": true
+   },
+   {
+    "id": "qualification",
+    "subject": "person",
+    "how": "partner",
+    "good_months": 60,
+    "partner": "six_background_checks"
+   },
+   {
+    "id": "reference",
+    "subject": "person",
+    "how": "own",
+    "good_months": 12,
+    "partner": null
+   },
+   {
+    "id": "background",
+    "subject": "person",
+    "how": "partner",
+    "good_months": 12,
+    "partner": "six_background_checks",
+    "sensitive": true,
+    "law": true
+   },
+   {
+    "id": "child_clearance",
+    "subject": "person",
+    "how": "partner",
+    "good_months": 12,
+    "partner": "six_background_checks",
+    "sensitive": true,
+    "law": true
+   },
+   {
+    "id": "vouched",
+    "subject": "person",
+    "how": "own",
+    "good_months": 12,
+    "partner": null,
+    "law": true
+   },
+   {
+    "id": "registry",
+    "subject": "business",
+    "how": "partner",
+    "good_months": 12,
+    "partner": "check_registry"
+   },
+   {
+    "id": "owners",
+    "subject": "business",
+    "how": "partner",
+    "good_months": 12,
+    "partner": "check_registry",
+    "sensitive": true
+   },
+   {
+    "id": "licence",
+    "subject": "business",
+    "how": "own",
+    "good_months": 12,
+    "partner": null
+   },
+   {
+    "id": "insurance",
+    "subject": "business",
+    "how": "own",
+    "good_months": 12,
+    "partner": null
+   },
+   {
+    "id": "tax_number",
+    "subject": "business",
+    "how": "partner",
+    "good_months": 12,
+    "partner": "check_registry"
+   },
+   {
+    "id": "bank_account",
+    "subject": "business",
+    "how": "partner",
+    "good_months": 12,
+    "partner": "check_bank_account"
+   },
+   {
+    "id": "screening",
+    "subject": "business",
+    "how": "partner",
+    "good_months": 3,
+    "partner": "supplier_screening",
+    "sensitive": true
+   }
+  ],
+  "templates": {
+   "new_staff": [
+    "identity",
+    "right_to_work",
+    "reference"
+   ],
+   "new_rider": [
+    "identity",
+    "licence",
+    "insurance"
+   ],
+   "new_tenant": [
+    "identity",
+    "address",
+    "reference"
+   ],
+   "new_supplier": [
+    "registry",
+    "owners",
+    "tax_number",
+    "bank_account",
+    "screening"
+   ],
+   "new_seller": [
+    "identity",
+    "registry"
+   ],
+   "school_staff": [
+    "identity",
+    "qualification",
+    "child_clearance"
+   ],
+   "event_entry": [
+    "identity"
+   ],
+   "customer": [
+    "identity",
+    "address"
+   ]
+  },
+  "states": {
+   "asked": [
+    "running",
+    "refused",
+    "stopped",
+    "closed"
+   ],
+   "running": [
+    "review",
+    "passed",
+    "not_passed",
+    "withdrawn",
+    "stopped",
+    "closed"
+   ],
+   "review": [
+    "passed",
+    "not_passed",
+    "withdrawn",
+    "stopped"
+   ],
+   "passed": [
+    "withdrawn",
+    "review"
+   ],
+   "not_passed": [
+    "withdrawn",
+    "review"
+   ],
+   "refused": [],
+   "stopped": [],
+   "withdrawn": [],
+   "closed": []
+  },
+  "roles": {
+   "ask": [
+    "owner",
+    "manager",
+    "staff"
+   ],
+   "decide": [
+    "owner",
+    "manager",
+    "reviewer"
+   ],
+   "see": [
+    "owner",
+    "manager",
+    "reviewer",
+    "auditor"
+   ],
+   "set": [
+    "owner",
+    "manager"
+   ]
+  },
+  "review": {
+   "answer_hours": 24,
+   "reasons": [
+    "matches",
+    "paper_clear",
+    "explained",
+    "does_not_match",
+    "paper_unclear",
+    "paper_expired",
+    "not_this_person",
+    "law_forbids",
+    "other"
+   ],
+   "sensitive_people": 2,
+   "dispute_hours": 72
+  },
+  "picture_days": 30,
+  "inactive_days": 30,
+  "notice_days": 7,
+  "levels": [
+   "low",
+   "medium",
+   "high"
+  ],
+  "signs": [
+   "recent_sim_change",
+   "shared_device",
+   "shared_number",
+   "shared_face",
+   "many_tries"
+  ],
+  "level_rule": "No sign is low, one is medium, two or more are high. A flow may ask more steps at a higher level; a level never passes or fails anyone.",
+  "control": {
+   "least_bp": 2500,
+   "rule": "Everyone who holds at least 25% through all the layers together, or more than half at every step, is found; shares are exact fractions."
+  },
+  "pattern": {
+   "least": 3,
+   "rule": "Cases of one business that share a device, number or face are shown together from this many; never between businesses, never an automatic refusal."
+  },
+  "fee": {
+   "share": "check_partner_share_bps",
+   "rule": "The partner's price and LynkOmni's share are shown and agreed before the step, paid by whoever the business set, and taken only when the partner did the check. LynkOmni pays nothing. Above the business's cap a paid step waits for an owner or manager who did not ask."
+  }
  }
 }
