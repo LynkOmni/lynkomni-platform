@@ -2043,6 +2043,7 @@ button, input, select { font: inherit; color: inherit; }
 .card.rowbtn { flex-direction: row; padding: 10px 12px; }
 .list.card > li > .rowbtn { padding-inline: 12px; }   /* a list drawn as a card keeps its words off the edge */
 .rowbtn > .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.rowbtn.static:has(> button) { flex-wrap: wrap; } .rowbtn.static:has(> button) > .main { flex: 1 1 9rem; }   /* where a language needs more room, the button goes under its row */
 .rowbtn > .ic:last-child { color: var(--text-muted); }
 .nm { font-weight: 600; font-size: 14px; }
 .sub { color: var(--text-secondary); font-size: 12px; }
