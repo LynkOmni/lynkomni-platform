@@ -4,9 +4,10 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "4b50047c1409a9d78f36e52eb1b6226eb9400b28cb7552b455fe4b7d1a49558a",
+ "source_sha256": "bf030b881ce850c97b47f0bf714bfbd85a8c328522cd32d8f23e04b40b731de9",
  "texts": {
   "pp_book": "Livre de recettes",
+  "pp_box": "Coffret de thé mensuel",
   "pp_fund": "Fonds pour le toit de l'école",
   "pp_gift": "Cadeau de départ pour une collègue",
   "title": "Page de paiement"

@@ -1385,6 +1385,18 @@
     "test_mode"
    ],
    "path": "/business/settings/message-wording"
+  },
+  {
+   "id": "storefront_pay_links",
+   "path": "/external/business/pay-links",
+   "items": [
+    "cart_desk",
+    "cart_links",
+    "cart_codes",
+    "cart_plans",
+    "cart_figures",
+    "cart_address"
+   ]
   }
  ],
  "workspaces": "Who the app is for (catalog/workspaces.v1.json): a person, a company or an organisation; the entity changes words, tabs (an office workspace of a person or an organisation shows Books instead of Chats) and categories only.",

@@ -203,6 +203,9 @@
   "storefront_orders": {
    "template": "list"
   },
+  "storefront_pay_links": {
+   "template": "list"
+  },
   "storefront_stock": {
    "template": "list"
   },

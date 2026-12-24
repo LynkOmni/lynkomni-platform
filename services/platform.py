@@ -136,8 +136,14 @@ class Platform(_Base):
         from services.checkout_automations import register as register_checkout_7
         s.checkout = Checkout(s)                              # LynkCart in the cloud and Fix my payment (blueprint 67.9, 67.10; section 7)
         register_checkout_7(s.flow, s)
+        from services.cart import Cart
+        from services.domains import Domains
+        s.domains = Domains(lambda m: bool(s.billing.entitlement(m, "lynkcheckout").get("custom_domain")))      # a business's own web addresses (section 7)
+        s.cart = Cart(s)                                      # LynkCart's basket before paying (section 7)
         from services.market import Market
         s.market = Market(s)                                  # LynkMarket's orders, saved lists and buying again (blueprint 104; section 7)
+        from services.market_pages import MarketPages
+        s.market_pages = MarketPages(s)                       # a Storefront's public side: addresses, search, the feed and AI readers (110.9)
         from services.market_automations import register as register_market_7
         register_market_7(s.flow, s)
         from services.location import PositionStore
