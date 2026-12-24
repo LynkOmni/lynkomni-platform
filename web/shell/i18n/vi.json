@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "32670037767702e8033c9e25891846f525c5a32bff3b141fe43a982b220bb4cc",
+ "source_sha256": "869188cfbe695042857daf7fd12af87061cd6777bc9a6bfb86b9de646e3618d6",
  "texts": {
   "account_menu": "Tài khoản",
   "action_add": "Thêm mục đầu tiên",
@@ -1468,6 +1468,8 @@
   "ppl_qa_star_hint": "Nhấn * để nói một câu hỏi mẫu.",
   "emk_em_motion_driver_phone": "Ứng dụng tài xế",
   "emk_em_motion_dispatch_desk": "Bàn điều phối",
-  "emk_em_sentry_control_room": "Phòng điều khiển"
+  "emk_em_sentry_control_room": "Phòng điều khiển",
+  "emk_em_motion_tracker_phone": "Ứng dụng định vị",
+  "emk_em_motion_map": "Ứng dụng bản đồ"
  }
 }

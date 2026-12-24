@@ -116,6 +116,7 @@ export class LiveProcure {
     if (sup) return { ok: false, why: sup };
     const po = this.next("PO"), name = this.sups.find(r.supplier)!.name;
     const lines: PoLine[] = r.lines.map((l, i) => ({ ...l, item: l.sku || `L${i + 1}`, received: 0, returned: 0 }));
+    if (new Set(lines.map((l) => l.item)).size !== lines.length) lines.forEach((l, i) => { if (lines.findIndex((x) => x.item === l.item) < i || lines.filter((x) => x.item === l.item).length > 1) l.item = `${l.item}#${i + 1}`; });   // one item for two places keeps two lines
     for (const l of lines) { const a = this.books.addOrder({ number: po, supplier: name, item: l.item, qty: l.qty, price: l.price }); if (!a.ok) return { ok: false, why: a.why ?? "acl_why_state" }; }
     this.orders.push({ no: po, req: no, supplier: name, lines, state: "sent", by, day: this.today(), confirmed: null });
     r.state = "ordered"; r.po = po;
@@ -126,27 +127,39 @@ export class LiveProcure {
   receive(po: string, lines: { line: number; qty: number; lot?: string; expiry?: string; serials?: string[]; bin?: string }[], by: string): PrRes {
     const o = this.po(po);
     if (!o || !["sent", "confirmed", "part_received"].includes(o.state)) return { ok: false, why: "acl_why_state" };
-    for (const x of lines) { const l = o.lines[x.line]; if (!l || !Number.isInteger(x.qty) || x.qty <= 0 || x.qty > l.qty - (l.received - l.returned)) return { ok: false, why: "pr_why_more_than_ordered" }; }
+    if (!lines.length) return { ok: false, why: "so_why_lines" };
+    // the whole delivery is checked before any of it is taken: a line in two lots counts together, and nothing is half received
+    const sum = new Map<number, number>(), named = new Set<string>();
+    for (const x of lines) {
+      const l = o.lines[x.line], n = (sum.get(x.line) ?? 0) + x.qty; sum.set(x.line, n);
+      if (!l || !Number.isInteger(x.qty) || x.qty <= 0 || n > l.qty - (l.received - l.returned)) return { ok: false, why: "pr_why_more_than_ordered" };
+      if (l.kind !== "goods") continue;
+      const bad = this.stock.receiveProblem({ sku: l.sku, wh: l.wh, unitCost: l.price, ...x }); if (bad) return { ok: false, why: bad };
+      for (const k of x.serials ?? []) { const id = `${l.sku}|${k.trim()}`; if (named.has(id)) return { ok: false, why: "wh_why_serial_twice" }; named.add(id); }
+    }
     const service = lines.every((x) => o.lines[x.line]!.kind === "service"), no = this.next(service ? "SES" : "GRN"), day = this.today(), done: Receipt["lines"] = [];
     for (const x of lines) {
       const l = o.lines[x.line]!;
       if (l.kind === "goods") { const s = this.stock.receive({ sku: l.sku, wh: l.wh, qty: x.qty, unitCost: l.price, ref: no, day, ...(x.lot ? { lot: x.lot } : {}), ...(x.expiry ? { expiry: x.expiry } : {}), ...(x.serials?.length ? { serials: x.serials } : {}), ...(x.bin ? { bin: x.bin } : {}) }); if (!s.ok) return { ok: false, why: s.why ?? "acl_why_state" }; }
-      const b = this.books.addReceipt({ number: no, order: po, item: l.item, qty: x.qty, date: day, by, ...(l.kind === "service" ? { account: l.account } : {}) });
-      if (!b.ok) return { ok: false, why: b.why ?? "acl_why_state" };
       l.received += x.qty; done.push({ line: x.line, qty: x.qty, value: mulDiv(x.qty, l.price, 1000) });
+    }
+    for (const [i, qty] of sum) {                           // the books take each line once, whatever lots it came in
+      const l = o.lines[i]!, b = this.books.addReceipt({ number: no, order: po, item: l.item, qty, date: day, by, ...(l.kind === "service" ? { account: l.account } : {}) });
+      if (!b.ok) return { ok: false, why: b.why ?? "acl_why_state" };
     }
     this.receipts.push({ no, po, day, by, lines: done, back: false, reason: "" });
     o.state = o.lines.every((l) => l.received - l.returned >= l.qty) ? "received" : "part_received";
     return { ok: true, id: no };
   }
   /** Goods sent back to the supplier before their bill: off stock and off what is owed, at the order's price. */
-  sendBack(po: string, line: number, qty: number, reason: string, by: string): PrRes {
+  sendBack(po: string, line: number, qty: number, reason: string, by: string, pick: { lot?: string; serials?: string[] } = {}): PrRes {
     const o = this.po(po), l = o?.lines[line];
     if (!o || !l) return { ok: false, why: "acl_why_state" };
     if (!reason.trim()) return { ok: false, why: "so_why_reason" };
     if (!Number.isInteger(qty) || qty <= 0 || qty > l.received - l.returned) return { ok: false, why: "pr_why_more_than_received" };
+    if (l.kind === "goods" && this.stock.item(l.sku)?.tracking === "serial" && !pick.serials?.length) return { ok: false, why: "wh_why_serials" };   // which units go back is never guessed
     const no = this.next("RTS"), day = this.today();
-    if (l.kind === "goods") { const s = this.stock.sendBack({ sku: l.sku, wh: l.wh, qty, unitCost: l.price, ref: no, day }); if (!s.ok) return { ok: false, why: s.why ?? "acl_why_state" }; }
+    if (l.kind === "goods") { const s = this.stock.sendBack({ sku: l.sku, wh: l.wh, qty, unitCost: l.price, ref: no, day, ...pick }); if (!s.ok) return { ok: false, why: s.why ?? "acl_why_state" }; }
     const b = this.books.returnReceipt({ number: no, order: po, item: l.item, qty, date: day, by, ...(l.kind === "service" ? { account: l.account } : {}) });
     if (!b.ok) return { ok: false, why: b.why ?? "acl_why_state" };
     l.returned += qty;

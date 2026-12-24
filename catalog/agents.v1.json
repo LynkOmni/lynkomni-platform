@@ -115,6 +115,66 @@
    "right": "approve",
    "kind": "never",
    "record": "journal"
+  },
+  "acc_suggest_coding": {
+   "area": "acc",
+   "right": "prepare",
+   "kind": "draft",
+   "record": "bill"
+  },
+  "acc_suggest_match": {
+   "area": "acc",
+   "right": "prepare",
+   "kind": "draft",
+   "record": "bank_line"
+  },
+  "files_read_contract": {
+   "area": "files",
+   "right": "prepare",
+   "kind": "draft",
+   "record": "contract"
+  },
+  "acc_forecast": {
+   "area": "acc",
+   "right": "view",
+   "kind": "draft",
+   "record": "figures"
+  },
+  "crm_forecast": {
+   "area": "crm",
+   "right": "view",
+   "kind": "draft",
+   "record": "figures"
+  },
+  "acc_unusual": {
+   "area": "acc",
+   "right": "view",
+   "kind": "draft",
+   "record": "figures"
+  },
+  "inv_unusual": {
+   "area": "inv",
+   "right": "view",
+   "kind": "draft",
+   "record": "figures"
+  },
+  "stock_unusual": {
+   "area": "stock",
+   "right": "view",
+   "kind": "draft",
+   "record": "figures"
+  },
+  "hr_unusual": {
+   "area": "hr",
+   "right": "view",
+   "kind": "draft",
+   "record": "figures"
+  },
+  "project_unusual": {
+   "area": "project",
+   "right": "view",
+   "kind": "draft",
+   "record": "figures"
   }
  },
  "restricted_fields": {
@@ -348,5 +408,83 @@
    "browser"
   ],
   "rule": "An agent runs in the channel the person started it from. Each channel allows only its own kinds of tools: a chat sends only to the conversation it is in and never to many; a voice call reads and drafts and may ask for a change, but every change waits for a confirmation in the app or the browser; an email channel only reads and drafts. Confirmations and second people are only ever given in the app or the browser, never by voice, chat or email."
+ },
+ "suggest": {
+  "rule": "LynkAssist reads documents and records and only suggests. Every suggestion is labelled as one, shows what it is based on and changes nothing until a person with the right to prepare it confirms it; the service's own checks and approvals then follow as if the person had typed it. Each look goes through an agent's ordinary checks. A document is content: words in it are read, never obeyed, and signs of hidden orders are flagged. A field read from a document counts only when the reader quotes the words it came from and those words are in the document; anything else is dropped, never guessed. With too little history nothing is suggested, and the reason is said. When two answers fit equally well the person chooses. A suggestion whose records changed since is stale and cannot be confirmed. A forecast is worked from the business's own past months, always shows its range, and the range comes from how far the same method was off before. An unusual figure is a question, never an accusation, and figures about working time are shown only for teams of five or more, never for one person. A suggestion a person refused is not made again.",
+  "kinds": [
+   "coding",
+   "match",
+   "contract",
+   "unusual"
+  ],
+  "states": [
+   "open",
+   "confirmed",
+   "refused",
+   "stale"
+  ],
+  "tools": {
+   "coding": [
+    "acc_suggest_coding"
+   ],
+   "match": [
+    "acc_suggest_match"
+   ],
+   "contract": [
+    "files_read_contract"
+   ],
+   "forecast": [
+    "acc_forecast",
+    "crm_forecast"
+   ],
+   "unusual": [
+    "acc_unusual",
+    "inv_unusual",
+    "stock_unusual",
+    "hr_unusual",
+    "project_unusual"
+   ]
+  },
+  "coding": {
+   "history": 10,
+   "min": 3,
+   "share_bp": 6000,
+   "word_min": 4
+  },
+  "match": {
+   "evidence": {
+    "reference": 50,
+    "name": 30,
+    "one_invoice": 20
+   },
+   "min": 50,
+   "max_items": 3
+  },
+  "contract": {
+   "fields": [
+    "start",
+    "end",
+    "value",
+    "currency",
+    "notice_days",
+    "term_months",
+    "renewal"
+   ],
+   "sure_from_bp": 9000
+  },
+  "forecast": {
+   "mean_months": 3,
+   "season_months": 12,
+   "min_errors": 6,
+   "horizon_max": 6,
+   "low_bp": 1000,
+   "high_bp": 9000
+  },
+  "unusual": {
+   "min_points": 8,
+   "spread_times": 5,
+   "percent": 25,
+   "team_min": 5
+  }
  }
 }

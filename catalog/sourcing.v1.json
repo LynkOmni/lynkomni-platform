@@ -26,7 +26,7 @@
  },
  "evaluation": {
   "score_max": 10,
-  "rule": "Weights are whole basis points that add up to 10,000, price included. The lowest total gets the full price weight and every other bid the price weight times lowest over its own total. Each other criterion gets its weight times the evaluators' scores over the most they could give. Points are whole numbers, rounded to the nearest with halves away from zero. An evaluator who declared a conflict with a supplier never scores it. Ties go to the lower price."
+  "rule": "Weights are whole basis points that add up to 10,000, price included. The lowest total gets the full price weight and every other bid the price weight times lowest over its own total. Each other criterion gets its weight times the evaluators' scores over the most they could give. Points are whole numbers, rounded to the nearest with halves away from zero. An evaluator who declared a conflict with a supplier never scores it, and neither recommends nor approves it; a conflict said later stays and takes the scores already given with it. Ties go to the lower price."
  },
  "award": {
   "rule": "The buyer recommends a supplier (a reason is needed for anyone but the best ranked). An owner or a manager who did not recommend approves the award, which makes a purchase agreement at the bid's prices."

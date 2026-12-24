@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "32670037767702e8033c9e25891846f525c5a32bff3b141fe43a982b220bb4cc",
+ "source_sha256": "869188cfbe695042857daf7fd12af87061cd6777bc9a6bfb86b9de646e3618d6",
  "texts": {
   "account_menu": "Akaunti",
   "action_add": "Ongeza ya kwanza",
@@ -1468,6 +1468,8 @@
   "ppl_qa_star_hint": "Bonyeza * kusema swali la mfano.",
   "emk_em_motion_driver_phone": "Programu ya dereva",
   "emk_em_motion_dispatch_desk": "Dawati la usambazaji",
-  "emk_em_sentry_control_room": "Chumba cha udhibiti"
+  "emk_em_sentry_control_room": "Chumba cha udhibiti",
+  "emk_em_motion_tracker_phone": "Programu ya ufuatiliaji",
+  "emk_em_motion_map": "Programu ya ramani"
  }
 }
