@@ -153,5 +153,88 @@
    "dropped"
   ],
   "rule": "A safe stop is only for a certified fitting on something on wheels or tracks that is standing still, asked by the owner with their PIN and a reason and agreed by a second person, over a live connection. It is looked at again at the moment it is sent. Only the fitting's own answer makes it confirmed. It is never queued offline, never by voice, never through the API and never by LynkAssist."
+ },
+ "things": {
+  "types": {
+   "car": {
+    "kind": "vehicle",
+    "moved_m": 100
+   },
+   "motorbike": {
+    "kind": "vehicle",
+    "moved_m": 50
+   },
+   "van": {
+    "kind": "vehicle",
+    "moved_m": 100
+   },
+   "trailer": {
+    "kind": "vehicle",
+    "moved_m": 50
+   },
+   "camper": {
+    "kind": "vehicle",
+    "moved_m": 100
+   },
+   "farm_machine": {
+    "kind": "equipment",
+    "moved_m": 200
+   },
+   "tool": {
+    "kind": "thing",
+    "moved_m": 50
+   },
+   "container": {
+    "kind": "thing",
+    "moved_m": 100
+   },
+   "cargo": {
+    "kind": "thing",
+    "moved_m": 100
+   },
+   "boat": {
+    "kind": "vessel",
+    "moved_m": 200
+   },
+   "animal": {
+    "kind": "animal",
+    "moved_m": null
+   }
+  },
+  "rule": "The usual distance for each kind of thing is only a start; the owner changes it. An animal walks about, so it is protected by a zone and never by a spot. A person or a child is never a thing to protect."
+ },
+ "loans": {
+  "lend": [
+   "owner",
+   "manager"
+  ],
+  "kinds": [
+   "rental",
+   "shared",
+   "work"
+  ],
+  "days_max": 366,
+  "late_s": 1800,
+  "end": [
+   "owner",
+   "manager"
+  ],
+  "rule": "A vehicle is lent to one named adult for a set time, never to two people at once. The driver sees beforehand that the vehicle has trackers, how many and which limits apply, and nothing starts before they agree. Taking and giving back are noted by both sides with the odometer. While it is lent the watch on its spot rests, and it is on again when it is back. A limit that is passed is told to the driver first and is a fact, never an accusation. Late is late, never stolen: only a person says it is stolen. Outside the loan the driver sees nothing of the vehicle and the owner sees nothing of the driver."
+ },
+ "backup": {
+  "every_s": [
+   3600,
+   604800
+  ],
+  "warn_percent": 20,
+  "missed": 3,
+  "rule": "A second tracker in the same thing reports seldom so that its battery lasts. When the first one falls silent while the second still speaks, that is told as tampering and the second one takes over. The owner knows where it is; a driver is told that there are two trackers, never where. Its battery is watched, and a second tracker that stops speaking is told too."
+ },
+ "evidence": {
+  "give": [
+   "owner"
+  ],
+  "days_max": 90,
+  "rule": "The owner makes the pack and sends it; LynkOmni never sends it to the police or an insurer by itself. It holds the protection that was on, the alarms with who ended them, the times of theft mode and the recovery links by who got them, never a link's secret, and never a position of a person. A fingerprint shows any later change."
  }
 }
