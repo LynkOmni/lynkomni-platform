@@ -1238,14 +1238,140 @@
    "email"
   ]
  },
- "standard_labels": {"ble_beacon": "Bluetooth beacon", "ble_gatt": "Bluetooth GATT", "ble_hid": "Bluetooth HID", "browser": "HTML", "cctalk": "ccTalk", "contact_id": "Contact ID", "dlms_cosem": "DLMS/COSEM", "en_15509": "EN 15509", "epc_gen2": "EPC Gen2", "epl": "EPL", "esc_pos": "ESC/POS", "fido2": "FIDO2", "hid_keyboard": "USB HID", "iso_18000_6b": "ISO-18000-6B", "m_bus": "M-Bus", "matter": "Matter", "modbus": "Modbus", "mqtt": "MQTT", "nfc_forum": "NFC Forum", "obd_ii": "OBD-II", "ocpp": "OCPP", "onvif": "ONVIF", "osdp": "OSDP", "pdf": "PDF", "printer_kick": "ESC/POS", "rs485": "RS-485", "rtsp": "RTSP", "serial": "RS-232", "sia": "SIA", "sip": "SIP", "snmp": "SNMP", "ssp": "SSP", "usb_power": "USB", "uvc": "UVC", "wiegand": "Wiegand", "zpl": "ZPL"},
- "standard_plain": {"rule": "Not the name of a published standard, so a help page never lists it as one; a licensed path says so in words.", "partner": ["payment_partner_path", "satellite_partner_path", "tax_authority_path"], "unnamed": ["audio", "dry_contact", "led_sign_protocols", "lynkdriver_profile", "lynkmesh", "reader_export", "scale_output", "second_screen", "system_print", "tracker_protocols"]},
- "fix": {"rule": "D25, D30, D76: every hardware warning carries its own plain steps, and Report a problem when they do not help. A step is something a person does with their own hands; nothing here opens a gate, a door, a drawer or a pump, or changes a setting that touches money. The problem goes to LynkSupport as a case with only the facts named here, shown in full before the person sends them.",
-  "steps": {"unplugged": ["power", "cable", "pair"], "paper_out": ["paper"], "battery_low": ["charge"], "needs_update": ["update"], "overdue": ["update"], "broken": ["power", "cable", "restart", "pair"]},
-  "extra": {"clean": {"after": "cable", "conditions": ["broken"], "kinds": ["barcode_scanner", "camera", "fingerprint_reader"]}},
-  "installer": ["alarm_panel", "backup_power", "door_access", "ev_charger", "fiscal_device", "gate_controller", "pump_controller", "relay_board", "tank_gauge", "turnstile", "utility_meter", "weighbridge"],
-  "no_steps": ["ballot_scanner", "e_seal", "mesh_relay", "security_key", "tag"],
+ "standard_labels": {
+  "ble_beacon": "Bluetooth beacon",
+  "ble_gatt": "Bluetooth GATT",
+  "ble_hid": "Bluetooth HID",
+  "browser": "HTML",
+  "cctalk": "ccTalk",
+  "contact_id": "Contact ID",
+  "dlms_cosem": "DLMS/COSEM",
+  "en_15509": "EN 15509",
+  "epc_gen2": "EPC Gen2",
+  "epl": "EPL",
+  "esc_pos": "ESC/POS",
+  "fido2": "FIDO2",
+  "hid_keyboard": "USB HID",
+  "iso_18000_6b": "ISO-18000-6B",
+  "m_bus": "M-Bus",
+  "matter": "Matter",
+  "modbus": "Modbus",
+  "mqtt": "MQTT",
+  "nfc_forum": "NFC Forum",
+  "obd_ii": "OBD-II",
+  "ocpp": "OCPP",
+  "onvif": "ONVIF",
+  "osdp": "OSDP",
+  "pdf": "PDF",
+  "printer_kick": "ESC/POS",
+  "rs485": "RS-485",
+  "rtsp": "RTSP",
+  "serial": "RS-232",
+  "sia": "SIA",
+  "sip": "SIP",
+  "snmp": "SNMP",
+  "ssp": "SSP",
+  "usb_power": "USB",
+  "uvc": "UVC",
+  "wiegand": "Wiegand",
+  "zpl": "ZPL"
+ },
+ "standard_plain": {
+  "rule": "Not the name of a published standard, so a help page never lists it as one; a licensed path says so in words.",
+  "partner": [
+   "payment_partner_path",
+   "satellite_partner_path",
+   "tax_authority_path"
+  ],
+  "unnamed": [
+   "audio",
+   "dry_contact",
+   "led_sign_protocols",
+   "lynkdriver_profile",
+   "lynkmesh",
+   "reader_export",
+   "scale_output",
+   "second_screen",
+   "system_print",
+   "tracker_protocols"
+  ]
+ },
+ "fix": {
+  "rule": "D25, D30, D76: every hardware warning carries its own plain steps, and Report a problem when they do not help. A step is something a person does with their own hands; nothing here opens a gate, a door, a drawer or a pump, or changes a setting that touches money. The problem goes to LynkSupport as a case with only the facts named here, shown in full before the person sends them.",
+  "steps": {
+   "unplugged": [
+    "power",
+    "cable",
+    "pair"
+   ],
+   "paper_out": [
+    "paper"
+   ],
+   "battery_low": [
+    "charge"
+   ],
+   "needs_update": [
+    "update"
+   ],
+   "overdue": [
+    "update"
+   ],
+   "broken": [
+    "power",
+    "cable",
+    "restart",
+    "pair"
+   ]
+  },
+  "extra": {
+   "clean": {
+    "after": "cable",
+    "conditions": [
+     "broken"
+    ],
+    "kinds": [
+     "barcode_scanner",
+     "camera",
+     "fingerprint_reader"
+    ]
+   }
+  },
+  "installer": [
+   "alarm_panel",
+   "backup_power",
+   "door_access",
+   "ev_charger",
+   "fiscal_device",
+   "gate_controller",
+   "pump_controller",
+   "relay_board",
+   "tank_gauge",
+   "turnstile",
+   "utility_meter",
+   "weighbridge"
+  ],
+  "no_steps": [
+   "ballot_scanner",
+   "e_seal",
+   "mesh_relay",
+   "security_key",
+   "tag"
+  ],
   "page_rule": "D77: every kind has one help page, made from this register: its connections, open standards, stand-in, what can be sent instead, its paper form and its guide. Hardware that carries power, fuel, law or a way through is never opened or switched off by the person: whoever installed it is asked.",
-  "never_steps": ["open_gate", "open_door", "open_drawer", "start_pump", "payment_setting"],
-  "report_fields": ["role", "condition", "driver", "device", "tried"], "topic": "technical"}
+  "never_steps": [
+   "open_gate",
+   "open_door",
+   "open_drawer",
+   "start_pump",
+   "payment_setting"
+  ],
+  "report_fields": [
+   "role",
+   "condition",
+   "driver",
+   "device",
+   "tried"
+  ],
+  "topic": "technical"
+ }
 }

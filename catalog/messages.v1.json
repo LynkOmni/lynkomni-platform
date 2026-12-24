@@ -62,7 +62,6 @@
   "full": "full text, only if the person chooses it for that kind",
   "none": "nothing on the lock screen"
  },
- "speakers": {"assistant": "LynkAssist speaks: its picture, its name and 'Assistant, not a person'.", "support": "LynkSupport speaks: its emblem picture and its name, or the helper's display name and LynkSupport; never a photo of the helper.", "rule": "CHAT IDENTITY (blueprint 119): a notification or email in which LynkAssist or LynkSupport speaks carries that picture, from the brand places assistant-profile-picture and support-profile-picture and, in an email, the release's email images. Every other message is from LynkOmni itself and carries neither."},
  "never_in_a_message": [
   "password",
   "sign_in_code_without_app",
@@ -946,64 +945,6 @@
    "lock_screen": "neutral",
    "actions": [],
    "build_section": 4
-  },
-  {
-   "id": "support_request_received",
-   "area": "support",
-   "speaker": "support",
-   "trigger": "CaseOpened",
-   "audience": "person",
-   "basis": "transaction",
-   "priority": "normal",
-   "channels": [
-    "bell",
-    "email"
-   ],
-   "sender": "notifications@mail.lynkomni.com",
-   "group": "update",
-   "can_turn_off": true,
-   "lock_screen": "neutral",
-   "actions": [],
-   "build_section": 6
-  },
-  {
-   "id": "support_answered",
-   "area": "support",
-   "speaker": "support",
-   "trigger": "MessagePosted",
-   "audience": "person",
-   "basis": "transaction",
-   "priority": "normal",
-   "channels": [
-    "bell",
-    "push",
-    "email"
-   ],
-   "sender": "notifications@mail.lynkomni.com",
-   "group": "update",
-   "can_turn_off": true,
-   "lock_screen": "neutral",
-   "actions": [],
-   "build_section": 6
-  },
-  {
-   "id": "support_solved",
-   "area": "support",
-   "speaker": "support",
-   "trigger": "CaseStateChanged",
-   "audience": "person",
-   "basis": "transaction",
-   "priority": "normal",
-   "channels": [
-    "bell",
-    "email"
-   ],
-   "sender": "notifications@mail.lynkomni.com",
-   "group": "update",
-   "can_turn_off": true,
-   "lock_screen": "neutral",
-   "actions": [],
-   "build_section": 6
   },
   {
    "id": "incident_notice",
@@ -3618,6 +3559,83 @@
    "actions": [],
    "build_section": 7,
    "note": "LynkMarket: a regular order was not placed, and why (104)"
+  },
+  {
+   "id": "support_request_received",
+   "area": "support",
+   "speaker": "support",
+   "trigger": "CaseOpened",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 6
+  },
+  {
+   "id": "support_answered",
+   "area": "support",
+   "speaker": "support",
+   "trigger": "MessagePosted",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 6
+  },
+  {
+   "id": "support_solved",
+   "area": "support",
+   "speaker": "support",
+   "trigger": "CaseStateChanged",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 6
+  },
+  {
+   "id": "subscription_payment_soon",
+   "area": "money",
+   "trigger": "CartPlanTold",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkCart: a subscription's next payment, a few days before, or why it is held"
   }
  ],
  "system": {
@@ -3830,5 +3848,10 @@
     "failed": "failed"
    }
   }
+ },
+ "speakers": {
+  "assistant": "LynkAssist speaks: its picture, its name and 'Assistant, not a person'.",
+  "support": "LynkSupport speaks: its emblem picture and its name, or the helper's display name and LynkSupport; never a photo of the helper.",
+  "rule": "CHAT IDENTITY (blueprint 119): a notification or email in which LynkAssist or LynkSupport speaks carries that picture, from the brand places assistant-profile-picture and support-profile-picture and, in an email, the release's email images. Every other message is from LynkOmni itself and carries neither."
  }
 }

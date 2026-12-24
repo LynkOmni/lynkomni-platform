@@ -116,6 +116,7 @@ class Emulators(unittest.TestCase):
             urls -= {"http://www.w3.org/2005/Atom", "https://jsonfeed.org/version/1.1"}   # names inside the Atom and JSON feeds LynkBlog writes (ts/src/bloglive.ts feeds, v0.205.0); never loaded
             urls -= {"http://www.opengis.net/kml/2.2", "http://www.topografix.com/GPX/1/1"}   # names inside the KML and GPX map files LynkMap writes (ts/src/mapwork.ts, MAP); never loaded
             urls = {u for u in urls if not u.startswith("http://schemas.openxmlformats.org/")}   # names inside the Word and Excel files a page makes (ts/src/outputs.ts, v0.151.0); never loaded
+            urls = {u for u in urls if not u.startswith("https://example.com/")}   # the example address of a typing box and of sample apps (the domain reserved for examples; PLT-01, v0.318.0); never loaded
             self.assertEqual(urls, set(), f"{f}: must not load anything from the web")
             self.assertNotRegex(txt, r"""(src|href)=["']https?://|url\(["']?https?://|fetch\(|XMLHttpRequest|navigator\.sendBeacon""", f"{f}: must not load anything from the web")
             # the only <link> allowed is the favicon, built in as data (brand surface favicon: the emblem for light and for dark)

@@ -1,0 +1,600 @@
+{
+ "description": "When light mode is on and why (core/lite.py is the reference).",
+ "light_mode": [
+  {
+   "a": [
+    {},
+    "auto"
+   ],
+   "expect": {
+    "on": false,
+    "why": "fast"
+   }
+  },
+  {
+   "a": [
+    {},
+    "on"
+   ],
+   "expect": {
+    "on": true,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {},
+    "off"
+   ],
+   "expect": {
+    "on": false,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "cores": 8,
+     "memory_gb": 8
+    },
+    "auto"
+   ],
+   "expect": {
+    "on": false,
+    "why": "fast"
+   }
+  },
+  {
+   "a": [
+    {
+     "cores": 8,
+     "memory_gb": 8
+    },
+    "on"
+   ],
+   "expect": {
+    "on": true,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "cores": 8,
+     "memory_gb": 8
+    },
+    "off"
+   ],
+   "expect": {
+    "on": false,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "cores": 8,
+     "memory_gb": 2
+    },
+    "auto"
+   ],
+   "expect": {
+    "on": true,
+    "why": "memory"
+   }
+  },
+  {
+   "a": [
+    {
+     "cores": 8,
+     "memory_gb": 2
+    },
+    "on"
+   ],
+   "expect": {
+    "on": true,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "cores": 8,
+     "memory_gb": 2
+    },
+    "off"
+   ],
+   "expect": {
+    "on": false,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "memory_gb": 0.5
+    },
+    "auto"
+   ],
+   "expect": {
+    "on": true,
+    "why": "memory"
+   }
+  },
+  {
+   "a": [
+    {
+     "memory_gb": 0.5
+    },
+    "on"
+   ],
+   "expect": {
+    "on": true,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "memory_gb": 0.5
+    },
+    "off"
+   ],
+   "expect": {
+    "on": false,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "cores": 2,
+     "memory_gb": 4,
+     "touch": true
+    },
+    "auto"
+   ],
+   "expect": {
+    "on": false,
+    "why": "fast"
+   }
+  },
+  {
+   "a": [
+    {
+     "cores": 2,
+     "memory_gb": 4,
+     "touch": true
+    },
+    "on"
+   ],
+   "expect": {
+    "on": true,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "cores": 2,
+     "memory_gb": 4,
+     "touch": true
+    },
+    "off"
+   ],
+   "expect": {
+    "on": false,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "cores": 2,
+     "touch": true
+    },
+    "auto"
+   ],
+   "expect": {
+    "on": true,
+    "why": "memory"
+   }
+  },
+  {
+   "a": [
+    {
+     "cores": 2,
+     "touch": true
+    },
+    "on"
+   ],
+   "expect": {
+    "on": true,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "cores": 2,
+     "touch": true
+    },
+    "off"
+   ],
+   "expect": {
+    "on": false,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "cores": 2
+    },
+    "auto"
+   ],
+   "expect": {
+    "on": false,
+    "why": "fast"
+   }
+  },
+  {
+   "a": [
+    {
+     "cores": 2
+    },
+    "on"
+   ],
+   "expect": {
+    "on": true,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "cores": 2
+    },
+    "off"
+   ],
+   "expect": {
+    "on": false,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "memory_gb": 1,
+     "save_data": true
+    },
+    "auto"
+   ],
+   "expect": {
+    "on": true,
+    "why": "data"
+   }
+  },
+  {
+   "a": [
+    {
+     "memory_gb": 1,
+     "save_data": true
+    },
+    "on"
+   ],
+   "expect": {
+    "on": true,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "memory_gb": 1,
+     "save_data": true
+    },
+    "off"
+   ],
+   "expect": {
+    "on": false,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "save_data": false
+    },
+    "auto"
+   ],
+   "expect": {
+    "on": false,
+    "why": "fast"
+   }
+  },
+  {
+   "a": [
+    {
+     "save_data": false
+    },
+    "on"
+   ],
+   "expect": {
+    "on": true,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "save_data": false
+    },
+    "off"
+   ],
+   "expect": {
+    "on": false,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "network": "2g"
+    },
+    "auto"
+   ],
+   "expect": {
+    "on": true,
+    "why": "network"
+   }
+  },
+  {
+   "a": [
+    {
+     "network": "2g"
+    },
+    "on"
+   ],
+   "expect": {
+    "on": true,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "network": "2g"
+    },
+    "off"
+   ],
+   "expect": {
+    "on": false,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "memory_gb": 8,
+     "network": "slow-2g"
+    },
+    "auto"
+   ],
+   "expect": {
+    "on": true,
+    "why": "network"
+   }
+  },
+  {
+   "a": [
+    {
+     "memory_gb": 8,
+     "network": "slow-2g"
+    },
+    "on"
+   ],
+   "expect": {
+    "on": true,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "memory_gb": 8,
+     "network": "slow-2g"
+    },
+    "off"
+   ],
+   "expect": {
+    "on": false,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "network": "3g"
+    },
+    "auto"
+   ],
+   "expect": {
+    "on": false,
+    "why": "fast"
+   }
+  },
+  {
+   "a": [
+    {
+     "network": "3g"
+    },
+    "on"
+   ],
+   "expect": {
+    "on": true,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "network": "3g"
+    },
+    "off"
+   ],
+   "expect": {
+    "on": false,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "storage_mb": 199
+    },
+    "auto"
+   ],
+   "expect": {
+    "on": true,
+    "why": "storage"
+   }
+  },
+  {
+   "a": [
+    {
+     "storage_mb": 199
+    },
+    "on"
+   ],
+   "expect": {
+    "on": true,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "storage_mb": 199
+    },
+    "off"
+   ],
+   "expect": {
+    "on": false,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "storage_mb": 200
+    },
+    "auto"
+   ],
+   "expect": {
+    "on": false,
+    "why": "fast"
+   }
+  },
+  {
+   "a": [
+    {
+     "storage_mb": 200
+    },
+    "on"
+   ],
+   "expect": {
+    "on": true,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "storage_mb": 200
+    },
+    "off"
+   ],
+   "expect": {
+    "on": false,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "storage_mb": 0
+    },
+    "auto"
+   ],
+   "expect": {
+    "on": true,
+    "why": "storage"
+   }
+  },
+  {
+   "a": [
+    {
+     "storage_mb": 0
+    },
+    "on"
+   ],
+   "expect": {
+    "on": true,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "storage_mb": 0
+    },
+    "off"
+   ],
+   "expect": {
+    "on": false,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "network": "2g",
+     "storage_mb": 10
+    },
+    "auto"
+   ],
+   "expect": {
+    "on": true,
+    "why": "network"
+   }
+  },
+  {
+   "a": [
+    {
+     "network": "2g",
+     "storage_mb": 10
+    },
+    "on"
+   ],
+   "expect": {
+    "on": true,
+    "why": "choice"
+   }
+  },
+  {
+   "a": [
+    {
+     "network": "2g",
+     "storage_mb": 10
+    },
+    "off"
+   ],
+   "expect": {
+    "on": false,
+    "why": "choice"
+   }
+  }
+ ],
+ "version": 1
+}

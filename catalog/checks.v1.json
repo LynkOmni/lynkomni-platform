@@ -355,6 +355,50 @@
    "code": "ts/src/sentme.ts smeOutcome"
   },
   {
+   "id": "device.fit",
+   "service": "lynkcheck",
+   "group": "devices",
+   "what": "Will It Work?: whether a device a person has can show a service's screens, all of them, with something missing, or not at all",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "works": "passed",
+    "needs_more": "please_check",
+    "too_small": "not_passed"
+   },
+   "billed": "always_free",
+   "status": "built",
+   "code": "ts/src/site.ts deviceCheckHtml"
+  },
+  {
+   "id": "message.origin",
+   "service": "lynkcheck",
+   "group": "things",
+   "what": "Is it real? on lynkomni.com/verify: a pasted link, email address, message or LynkOmni code",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "link_ours": "passed",
+    "link_outside": "please_check",
+    "link_look_alike": "not_passed",
+    "link_unsafe": "not_passed",
+    "email_ours": "please_check",
+    "email_outside": "not_passed",
+    "email_look_alike": "not_passed",
+    "code_written_right": "waiting",
+    "code_mistyped": "not_passed"
+   },
+   "billed": "always_free",
+   "status": "built",
+   "code": "core/verify.py find"
+  },
+  {
    "id": "partner.paper",
    "service": "partner_hub",
    "group": "businesses",
@@ -402,22 +446,10 @@
    "build_section": "8B"
   },
   {
-   "id": "device.fit",
-   "group": "devices",
-   "what": "Will It Work?, device fit, the LynkDriver connection test and device health",
-   "build_section": "5"
-  },
-  {
    "id": "thing.label",
    "group": "things",
    "what": "Genuine-product labels, vehicles, property and inspections",
    "build_section": "7"
-  },
-  {
-   "id": "message.origin",
-   "group": "things",
-   "what": "Is this really from them? for messages, links, QR codes and agents",
-   "build_section": "5"
   },
   {
    "id": "helper.proof",

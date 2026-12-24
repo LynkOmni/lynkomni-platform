@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "8ada4a08a0d5112ed8d5ce9e6ba876c3753c8a4509c17833fa46d69637e10071",
+ "source_sha256": "9d5b8435648d15446dbc6f91ccb088fe3ea4852463053a020a5e3447fa45856b",
  "texts": {
   "mp_a_booking": "ئالدىن بەلگىلەش",
   "mp_a_collection": "مال ئېلىش",
@@ -370,6 +370,9 @@
   "mp_sea": "ئوچۇق سۇ",
   "mp_search": "شەھەر، كوچا ياكى كوئوردېنات",
   "mp_second": "ئىككىنچى كىشى جەزملەيدۇ (ئۈلگە)",
+  "mp_see_all": "پۈتۈن يول",
+  "mp_see_me": "ماڭا قايتىش",
+  "mp_see_turns": "ھەممە بۇرۇلۇشلار",
   "mp_side": "ھەيدەش تەرىپى",
   "mp_signs": "يول بەلگىلىرى",
   "mp_speed": "سۈرئەت",

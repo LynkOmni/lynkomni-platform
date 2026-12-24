@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "876da427710ca68a4c1366124e7159c342851ce443448c5e40a7bcb765fc6a9c",
+ "source_sha256": "e43da23e77ab65818d85adf05733c812548d5d9b05f83e3c4ff9e48af023764a",
  "texts": {
   "lb_add": "Fi apá kan kún un",
   "lb_all": "Gbogbo àkòrí",
@@ -212,7 +212,7 @@
   "lb_s1_l3": "Pe ẹgbẹ́ rẹ, kí ènìyàn kọ̀ọ̀kan wọlé pẹ̀lú PIN tirẹ̀.",
   "lb_s1_p1": "Gbogbo ṣọ́ọ̀bù lè tà ní káńtà àti lórí ayélujára láti ibì kan báyìí. Títà ní ibi ìsanwó àti ìbéèrè ọjà láti Storefront rẹ ń lo àwọn ọjà kan náà, iye owó kan náà àti ọjà ìpamọ́ kan náà, nítorí náà a kò tẹ nǹkan lẹ́ẹ̀mejì.",
   "lb_s1_p2": "Tí íńtánẹ́ẹ̀tì bá lọ, ẹ̀rọ ìsanwó ń bá iṣẹ́ lọ. Àwọn ìdúnàádúrà ń dúró láìléwu lórí ẹ̀rọ, a sì ń fi wọ́n ránṣẹ́ ní kété tí ìsopọ̀ bá padà. Kò sí ohun tó ń sọnù, kò sì sí ẹni tó ń dúró ní káńtà.",
-  "lb_s1_p3": "Àwọn ètò bẹ̀rẹ̀ lọ́fẹ̀ẹ́. Ètò tí ọ̀pọ̀ ṣọ́ọ̀bù ń yàn wà níbí, a kà á tààrà láti inú àkójọ iye owó wa, nítorí náà àròkọ yìí kò ní fi iye owó àtijọ́ hàn láé.",
+  "lb_s1_p3": "Àwọn ètò bẹ̀rẹ̀ lọ́fẹ̀ẹ́. Iye owó ètò kan wà níbí, a kà á tààrà láti inú àkójọ iye owó wa, nítorí náà àròkọ yìí kò ní fi iye owó àtijọ́ hàn láé.",
   "lb_s1_title": "LynkPOS ń tà ní káńtà àti lórí ayélujára ní ibì kan",
   "lb_s2_desc": "Gbogbo títà, ìwé owó àti ìsanwó ń wọ inú LynkAcc fúnra wọn, sí àkáǹtì tó tọ́, kí àwọn ìwé rẹ lè ṣetán nígbà tí ìwọ náà bá ṣetán.",
   "lb_s2_h1": "Ìdí tó fi ṣe pàtàkì",

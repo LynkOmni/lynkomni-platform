@@ -8,10 +8,11 @@ import type { T } from "./shell.js";
 
 export interface SearchPage { url: string; kind: string; title_key: string; description_key: string; breadcrumb: string[]; langs: "all" | string[] }
 /** The address of a page in one language: the main website carries the language as its first step (/fr/pricing); English has none. */
+const HEAD_FOLDERS: Record<string, string> = { hr: "hr-hr" };   // the same as ts/src/site.ts LANGUAGE_FOLDERS (ts/test/site.test.ts compares them)
 export function langUrl(url: string, lang: string): string {
   const u = new URL(url);
   if (u.hostname !== "lynkomni.com" || lang === "en") return u.href;
-  return `${u.origin}/${lang}${u.pathname === "/" ? "" : u.pathname}`;
+  return `${u.origin}/${HEAD_FOLDERS[lang] ?? lang.toLowerCase()}${u.pathname === "/" ? "" : u.pathname}`;
 }
 /** The head of a public page, as tags. JSON-LD goes in its own script, which the page's safety policy pins by hash like any other. */
 export function pageHead(p: SearchPage, lang: string, t: T, crumbLabel: (path: string) => string): string {

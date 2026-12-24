@@ -12,7 +12,6 @@ export const G = BigInt(VOTE.group.g);
 
 // ---- SHA-256 and HMAC (FIPS 180-4, RFC 2104) -------------------------------------------------------------------------------------
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
-export { sha256 };
 export const hex = shaHex;
 const utf8 = shaUtf8;
 export function hmacSha256(key: Uint8Array, msg: Uint8Array): Uint8Array {

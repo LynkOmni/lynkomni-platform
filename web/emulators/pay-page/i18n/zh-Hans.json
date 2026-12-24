@@ -4,9 +4,10 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "4b50047c1409a9d78f36e52eb1b6226eb9400b28cb7552b455fe4b7d1a49558a",
+ "source_sha256": "bf030b881ce850c97b47f0bf714bfbd85a8c328522cd32d8f23e04b40b731de9",
  "texts": {
   "pp_book": "食谱书",
+  "pp_box": "每月茶叶礼盒",
   "pp_fund": "学校屋顶基金",
   "pp_gift": "送给同事的离别礼物",
   "title": "付款页面"

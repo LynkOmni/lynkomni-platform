@@ -575,3 +575,36 @@ def _on4(p):
     b = (rr(92, 116, 136, 72, 6, p.surface) + path("M84 116l14-32h124l14 32z", p.accent_soft) + stripes + rr(142, 144, 36, 44, 4, p.accent_soft) + rr(100, 132, 32, 24, 3, p.surface, stroke_width=2) +
          path("M254 140V92M242 104l12-12 12 12", stroke=p.accent_ink, stroke_width=3.5) + coin(64, 150, 14, p) + sparkle(256, 60, 10, p.accent))
     return wrap(p, b, 1)
+
+
+# ---------------------------------------------------------------- picture guides (website /hardware/guides, DRIVER UPDATE D9)
+def _printer(x, y, p):
+    """A small receipt printer with a paper coming out, for the connection guides."""
+    return (path(f"M{n(x + 22)} {n(y)}v-34h52v34", p.surface) + path(f"M{n(x + 32)} {n(y - 22)}h32M{n(x + 32)} {n(y - 11)}h22", stroke=p.ink2, stroke_width=2) +
+            rr(x, y, 96, 58, 9, p.accent_soft) + rr(x + 14, y + 9, 68, 8, 3, p.ink, stroke="none") + circ(x + 78, y + 40, 5, p.accent, stroke="none"))
+
+
+@scene("connect_usb")
+def _connect_usb(p):
+    """A receipt printer joined to a computer by a cable with its plug."""
+    b = (_printer(38, 104, p) + rr(186, 74, 100, 68, 8, p.surface) + rr(196, 84, 80, 48, 4, p.accent_soft) + path("M176 152h120l8 14H168z", p.surface) +
+         path("M86 162v18q0 12 12 12h50", stroke=p.accent_ink, stroke_width=5) + rr(148, 184, 26, 16, 4, p.accent) + rr(174, 187, 12, 10, 2, p.surface) + path("M186 192h28q14 0 14-14v-12", stroke=p.accent_ink, stroke_width=5) +
+         check(236, 108, 22, p.accent_ink))
+    return wrap(p, b, 1)
+
+
+@scene("connect_bluetooth")
+def _connect_bluetooth(p):
+    """A receipt printer and a phone next to each other with waves passing between them, no cable."""
+    waves = "".join(path(f"M{n(158 + 16 * i)} {n(118 - 8 * i)}q{n(10 + 4 * i)} {n(14 + 8 * i)} 0 {n(28 + 16 * i)}", stroke=p.accent_ink, stroke_width=4) for i in range(3))
+    b = _printer(38, 104, p) + waves + rr(226, 66, 62, 116, 11, p.surface) + rr(235, 80, 44, 70, 5, p.accent_soft) + circ(257, 165, 5, p.ink2, stroke="none") + check(257, 114, 22, p.accent_ink)
+    return wrap(p, b, 2)
+
+
+@scene("connect_network")
+def _connect_network(p):
+    """A network box in the middle with its waves, joined to a receipt printer and a tablet."""
+    b = (wifi_arcs(160, 66, p, p.accent_ink) + rr(124, 82, 72, 26, 7, p.surface) + "".join(circ(140 + 14 * i, 95, 3.5, p.accent, stroke="none") for i in range(3)) +
+         path("M124 95H84v34M196 95h48v29", stroke=p.accent_ink, stroke_width=4, stroke_dasharray="2 9") +
+         _printer(36, 144, p) + rr(196, 124, 96, 72, 9, p.surface) + rr(206, 134, 76, 52, 4, p.accent_soft) + check(244, 160, 22, p.accent_ink))
+    return wrap(p, b, 3)

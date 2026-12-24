@@ -4,9 +4,10 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "4b50047c1409a9d78f36e52eb1b6226eb9400b28cb7552b455fe4b7d1a49558a",
+ "source_sha256": "bf030b881ce850c97b47f0bf714bfbd85a8c328522cd32d8f23e04b40b731de9",
  "texts": {
   "pp_book": "Кніга рэцэптаў",
+  "pp_box": "Штомесячны набор гарбаты",
   "pp_fund": "Фонд на школьны дах",
   "pp_gift": "Развітальны падарунак калезе",
   "title": "Старонка аплаты"

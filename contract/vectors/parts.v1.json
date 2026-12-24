@@ -172,7 +172,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -184,7 +191,9 @@
     "/about/leadership"
    ],
    "up": "/about",
-   "siblings": []
+   "siblings": [
+    "/about/facts"
+   ]
   },
   {
    "host": "lynkomni.com",
@@ -265,7 +274,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -347,7 +363,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -429,7 +452,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -511,7 +541,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -593,7 +630,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -675,7 +719,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -757,7 +808,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -839,7 +897,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -921,7 +986,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -1037,7 +1109,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -1119,7 +1198,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -1201,7 +1287,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -1283,7 +1376,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -1365,7 +1465,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -1447,7 +1554,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -1529,7 +1643,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -1611,7 +1732,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -1693,7 +1821,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -1817,7 +1952,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -1910,7 +2052,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -2003,7 +2152,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -2085,7 +2241,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -2167,19 +2330,15 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
-  },
-  {
-   "host": "lynkomni.com",
-   "path": "/faq/how-lynkassist-works",
-   "trail": [
-    "/",
-    "/faq",
-    "/faq/how-lynkassist-works"
-   ],
-   "up": "/faq",
-   "siblings": []
   },
   {
    "host": "lynkomni.com",
@@ -2260,7 +2419,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -2342,7 +2508,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -2424,7 +2597,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -2506,7 +2686,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -2588,7 +2775,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -2601,7 +2795,10 @@
    ],
    "up": "/hardware",
    "siblings": [
-    "/hardware/check"
+    "/hardware/check",
+    "/hardware/works-with",
+    "/hardware/guides",
+    "/hardware/order"
    ]
   },
   {
@@ -2683,7 +2880,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -2765,7 +2969,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -2847,7 +3058,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -2929,7 +3147,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -3011,7 +3236,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -3093,7 +3325,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -3175,7 +3414,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -3257,7 +3503,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -3339,7 +3592,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -3421,7 +3681,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -3503,7 +3770,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -3585,7 +3859,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -3667,7 +3948,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -3749,7 +4037,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -3831,7 +4126,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -3924,7 +4226,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -4048,7 +4357,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -4130,7 +4446,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -4212,7 +4535,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -4294,7 +4624,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -4387,7 +4724,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -4469,7 +4813,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -4551,7 +4902,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -4633,7 +4991,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -4715,7 +5080,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -4797,7 +5169,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -4879,7 +5258,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -4961,7 +5347,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -5043,7 +5436,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -5125,7 +5525,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -5207,7 +5614,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -5441,7 +5855,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -5523,7 +5944,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -5605,7 +6033,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -5687,7 +6122,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -5769,7 +6211,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -5851,7 +6300,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -5933,7 +6389,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -6015,7 +6478,14 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -6123,7 +6593,14 @@
     "/trust",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -6205,7 +6682,14 @@
     "/trust",
     "/voting",
     "/verify",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -6287,7 +6771,14 @@
     "/trust",
     "/voting",
     "/check",
-    "/map"
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -6369,7 +6860,14 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
    ]
   },
   {
@@ -6393,7 +6891,1327 @@
    ],
    "up": "/hardware",
    "siblings": [
-    "/hardware/lease"
+    "/hardware/lease",
+    "/hardware/works-with",
+    "/hardware/guides",
+    "/hardware/order"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/faq/how-lynkassist-works",
+   "trail": [
+    "/",
+    "/faq",
+    "/faq/how-lynkassist-works"
+   ],
+   "up": "/faq",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/voting/demo",
+   "trail": [
+    "/",
+    "/voting",
+    "/voting/demo"
+   ],
+   "up": "/voting",
+   "siblings": [
+    "/voting/directory",
+    "/voting/oversight",
+    "/voting/security",
+    "/voting/transparency",
+    "/voting/verify"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/voting/directory",
+   "trail": [
+    "/",
+    "/voting",
+    "/voting/directory"
+   ],
+   "up": "/voting",
+   "siblings": [
+    "/voting/demo",
+    "/voting/oversight",
+    "/voting/security",
+    "/voting/transparency",
+    "/voting/verify"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/voting/oversight",
+   "trail": [
+    "/",
+    "/voting",
+    "/voting/oversight"
+   ],
+   "up": "/voting",
+   "siblings": [
+    "/voting/demo",
+    "/voting/directory",
+    "/voting/security",
+    "/voting/transparency",
+    "/voting/verify"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/voting/security",
+   "trail": [
+    "/",
+    "/voting",
+    "/voting/security"
+   ],
+   "up": "/voting",
+   "siblings": [
+    "/voting/demo",
+    "/voting/directory",
+    "/voting/oversight",
+    "/voting/transparency",
+    "/voting/verify"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/voting/transparency",
+   "trail": [
+    "/",
+    "/voting",
+    "/voting/transparency"
+   ],
+   "up": "/voting",
+   "siblings": [
+    "/voting/demo",
+    "/voting/directory",
+    "/voting/oversight",
+    "/voting/security",
+    "/voting/verify"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/voting/verify",
+   "trail": [
+    "/",
+    "/voting",
+    "/voting/verify"
+   ],
+   "up": "/voting",
+   "siblings": [
+    "/voting/demo",
+    "/voting/directory",
+    "/voting/oversight",
+    "/voting/security",
+    "/voting/transparency"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/availability",
+   "trail": [
+    "/",
+    "/availability"
+   ],
+   "up": "/",
+   "siblings": [
+    "/about",
+    "/academy",
+    "/accounting",
+    "/ads",
+    "/agents",
+    "/analytics",
+    "/assistant",
+    "/attendance",
+    "/betting",
+    "/blog",
+    "/booking",
+    "/brand",
+    "/cards",
+    "/careers",
+    "/cctv",
+    "/chat",
+    "/contact",
+    "/crm",
+    "/developers",
+    "/download",
+    "/enterprise",
+    "/essential",
+    "/exchange",
+    "/faq",
+    "/feedback",
+    "/files",
+    "/gate",
+    "/guard",
+    "/hardware",
+    "/how-it-works",
+    "/hr",
+    "/investors",
+    "/invoicing",
+    "/jobs",
+    "/legal/accessibility",
+    "/legal/compliance",
+    "/legal/cookies",
+    "/legal/copyright",
+    "/legal/law-enforcement",
+    "/legal/privacy",
+    "/legal/terms",
+    "/loyalty",
+    "/marketing",
+    "/marketplace",
+    "/motion",
+    "/names",
+    "/newsroom",
+    "/ops",
+    "/partners",
+    "/payments",
+    "/pos",
+    "/pricing",
+    "/project",
+    "/property",
+    "/protection",
+    "/queue",
+    "/roadmap",
+    "/safety",
+    "/school",
+    "/solutions",
+    "/start",
+    "/stock",
+    "/suite",
+    "/suppliers",
+    "/support",
+    "/survey",
+    "/tracking",
+    "/trust",
+    "/voting",
+    "/check",
+    "/verify",
+    "/map",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/pricing/compare",
+   "trail": [
+    "/",
+    "/pricing",
+    "/pricing/compare"
+   ],
+   "up": "/pricing",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/{product}/pricing",
+   "trail": [
+    "/",
+    "/{product}/pricing"
+   ],
+   "up": "/",
+   "siblings": [
+    "/about",
+    "/academy",
+    "/accounting",
+    "/ads",
+    "/agents",
+    "/analytics",
+    "/assistant",
+    "/attendance",
+    "/betting",
+    "/blog",
+    "/booking",
+    "/brand",
+    "/cards",
+    "/careers",
+    "/cctv",
+    "/chat",
+    "/contact",
+    "/crm",
+    "/developers",
+    "/download",
+    "/enterprise",
+    "/essential",
+    "/exchange",
+    "/faq",
+    "/feedback",
+    "/files",
+    "/gate",
+    "/guard",
+    "/hardware",
+    "/how-it-works",
+    "/hr",
+    "/investors",
+    "/invoicing",
+    "/jobs",
+    "/legal/accessibility",
+    "/legal/compliance",
+    "/legal/cookies",
+    "/legal/copyright",
+    "/legal/law-enforcement",
+    "/legal/privacy",
+    "/legal/terms",
+    "/loyalty",
+    "/marketing",
+    "/marketplace",
+    "/motion",
+    "/names",
+    "/newsroom",
+    "/ops",
+    "/partners",
+    "/payments",
+    "/pos",
+    "/pricing",
+    "/project",
+    "/property",
+    "/protection",
+    "/queue",
+    "/roadmap",
+    "/safety",
+    "/school",
+    "/solutions",
+    "/start",
+    "/stock",
+    "/suite",
+    "/suppliers",
+    "/support",
+    "/survey",
+    "/tracking",
+    "/trust",
+    "/voting",
+    "/check",
+    "/verify",
+    "/map",
+    "/availability",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/{product}/features/{feature}",
+   "trail": [
+    "/",
+    "/{product}/features/{feature}"
+   ],
+   "up": "/",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/tools",
+   "trail": [
+    "/",
+    "/tools"
+   ],
+   "up": "/",
+   "siblings": [
+    "/about",
+    "/academy",
+    "/accounting",
+    "/ads",
+    "/agents",
+    "/analytics",
+    "/assistant",
+    "/attendance",
+    "/betting",
+    "/blog",
+    "/booking",
+    "/brand",
+    "/cards",
+    "/careers",
+    "/cctv",
+    "/chat",
+    "/contact",
+    "/crm",
+    "/developers",
+    "/download",
+    "/enterprise",
+    "/essential",
+    "/exchange",
+    "/faq",
+    "/feedback",
+    "/files",
+    "/gate",
+    "/guard",
+    "/hardware",
+    "/how-it-works",
+    "/hr",
+    "/investors",
+    "/invoicing",
+    "/jobs",
+    "/legal/accessibility",
+    "/legal/compliance",
+    "/legal/cookies",
+    "/legal/copyright",
+    "/legal/law-enforcement",
+    "/legal/privacy",
+    "/legal/terms",
+    "/loyalty",
+    "/marketing",
+    "/marketplace",
+    "/motion",
+    "/names",
+    "/newsroom",
+    "/ops",
+    "/partners",
+    "/payments",
+    "/pos",
+    "/pricing",
+    "/project",
+    "/property",
+    "/protection",
+    "/queue",
+    "/roadmap",
+    "/safety",
+    "/school",
+    "/solutions",
+    "/start",
+    "/stock",
+    "/suite",
+    "/suppliers",
+    "/support",
+    "/survey",
+    "/tracking",
+    "/trust",
+    "/voting",
+    "/check",
+    "/verify",
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/glossary",
+    "/industries",
+    "/templates",
+    "/comparisons"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/tools/camera-planner",
+   "trail": [
+    "/",
+    "/tools",
+    "/tools/camera-planner"
+   ],
+   "up": "/tools",
+   "siblings": [
+    "/tools/chat-button",
+    "/tools/buy-button",
+    "/tools/loan-calculator",
+    "/tools/margin-calculator",
+    "/tools/qr-code-maker"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/tools/chat-button",
+   "trail": [
+    "/",
+    "/tools",
+    "/tools/chat-button"
+   ],
+   "up": "/tools",
+   "siblings": [
+    "/tools/camera-planner",
+    "/tools/buy-button",
+    "/tools/loan-calculator",
+    "/tools/margin-calculator",
+    "/tools/qr-code-maker"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/tools/buy-button",
+   "trail": [
+    "/",
+    "/tools",
+    "/tools/buy-button"
+   ],
+   "up": "/tools",
+   "siblings": [
+    "/tools/camera-planner",
+    "/tools/chat-button",
+    "/tools/loan-calculator",
+    "/tools/margin-calculator",
+    "/tools/qr-code-maker"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/tools/loan-calculator",
+   "trail": [
+    "/",
+    "/tools",
+    "/tools/loan-calculator"
+   ],
+   "up": "/tools",
+   "siblings": [
+    "/tools/camera-planner",
+    "/tools/chat-button",
+    "/tools/buy-button",
+    "/tools/margin-calculator",
+    "/tools/qr-code-maker"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/tools/margin-calculator",
+   "trail": [
+    "/",
+    "/tools",
+    "/tools/margin-calculator"
+   ],
+   "up": "/tools",
+   "siblings": [
+    "/tools/camera-planner",
+    "/tools/chat-button",
+    "/tools/buy-button",
+    "/tools/loan-calculator",
+    "/tools/qr-code-maker"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/tools/qr-code-maker",
+   "trail": [
+    "/",
+    "/tools",
+    "/tools/qr-code-maker"
+   ],
+   "up": "/tools",
+   "siblings": [
+    "/tools/camera-planner",
+    "/tools/chat-button",
+    "/tools/buy-button",
+    "/tools/loan-calculator",
+    "/tools/margin-calculator"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/glossary",
+   "trail": [
+    "/",
+    "/glossary"
+   ],
+   "up": "/",
+   "siblings": [
+    "/about",
+    "/academy",
+    "/accounting",
+    "/ads",
+    "/agents",
+    "/analytics",
+    "/assistant",
+    "/attendance",
+    "/betting",
+    "/blog",
+    "/booking",
+    "/brand",
+    "/cards",
+    "/careers",
+    "/cctv",
+    "/chat",
+    "/contact",
+    "/crm",
+    "/developers",
+    "/download",
+    "/enterprise",
+    "/essential",
+    "/exchange",
+    "/faq",
+    "/feedback",
+    "/files",
+    "/gate",
+    "/guard",
+    "/hardware",
+    "/how-it-works",
+    "/hr",
+    "/investors",
+    "/invoicing",
+    "/jobs",
+    "/legal/accessibility",
+    "/legal/compliance",
+    "/legal/cookies",
+    "/legal/copyright",
+    "/legal/law-enforcement",
+    "/legal/privacy",
+    "/legal/terms",
+    "/loyalty",
+    "/marketing",
+    "/marketplace",
+    "/motion",
+    "/names",
+    "/newsroom",
+    "/ops",
+    "/partners",
+    "/payments",
+    "/pos",
+    "/pricing",
+    "/project",
+    "/property",
+    "/protection",
+    "/queue",
+    "/roadmap",
+    "/safety",
+    "/school",
+    "/solutions",
+    "/start",
+    "/stock",
+    "/suite",
+    "/suppliers",
+    "/support",
+    "/survey",
+    "/tracking",
+    "/trust",
+    "/voting",
+    "/check",
+    "/verify",
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/industries",
+    "/templates",
+    "/comparisons"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/glossary/{term}",
+   "trail": [
+    "/",
+    "/glossary",
+    "/glossary/{term}"
+   ],
+   "up": "/glossary",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/industries",
+   "trail": [
+    "/",
+    "/industries"
+   ],
+   "up": "/",
+   "siblings": [
+    "/about",
+    "/academy",
+    "/accounting",
+    "/ads",
+    "/agents",
+    "/analytics",
+    "/assistant",
+    "/attendance",
+    "/betting",
+    "/blog",
+    "/booking",
+    "/brand",
+    "/cards",
+    "/careers",
+    "/cctv",
+    "/chat",
+    "/contact",
+    "/crm",
+    "/developers",
+    "/download",
+    "/enterprise",
+    "/essential",
+    "/exchange",
+    "/faq",
+    "/feedback",
+    "/files",
+    "/gate",
+    "/guard",
+    "/hardware",
+    "/how-it-works",
+    "/hr",
+    "/investors",
+    "/invoicing",
+    "/jobs",
+    "/legal/accessibility",
+    "/legal/compliance",
+    "/legal/cookies",
+    "/legal/copyright",
+    "/legal/law-enforcement",
+    "/legal/privacy",
+    "/legal/terms",
+    "/loyalty",
+    "/marketing",
+    "/marketplace",
+    "/motion",
+    "/names",
+    "/newsroom",
+    "/ops",
+    "/partners",
+    "/payments",
+    "/pos",
+    "/pricing",
+    "/project",
+    "/property",
+    "/protection",
+    "/queue",
+    "/roadmap",
+    "/safety",
+    "/school",
+    "/solutions",
+    "/start",
+    "/stock",
+    "/suite",
+    "/suppliers",
+    "/support",
+    "/survey",
+    "/tracking",
+    "/trust",
+    "/voting",
+    "/check",
+    "/verify",
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/templates",
+    "/comparisons"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/industries/clinics",
+   "trail": [
+    "/",
+    "/industries",
+    "/industries/clinics"
+   ],
+   "up": "/industries",
+   "siblings": [
+    "/industries/construction",
+    "/industries/farms",
+    "/industries/hotels",
+    "/industries/pharmacies",
+    "/industries/restaurants",
+    "/industries/salons",
+    "/industries/transport"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/industries/construction",
+   "trail": [
+    "/",
+    "/industries",
+    "/industries/construction"
+   ],
+   "up": "/industries",
+   "siblings": [
+    "/industries/clinics",
+    "/industries/farms",
+    "/industries/hotels",
+    "/industries/pharmacies",
+    "/industries/restaurants",
+    "/industries/salons",
+    "/industries/transport"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/industries/farms",
+   "trail": [
+    "/",
+    "/industries",
+    "/industries/farms"
+   ],
+   "up": "/industries",
+   "siblings": [
+    "/industries/clinics",
+    "/industries/construction",
+    "/industries/hotels",
+    "/industries/pharmacies",
+    "/industries/restaurants",
+    "/industries/salons",
+    "/industries/transport"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/industries/hotels",
+   "trail": [
+    "/",
+    "/industries",
+    "/industries/hotels"
+   ],
+   "up": "/industries",
+   "siblings": [
+    "/industries/clinics",
+    "/industries/construction",
+    "/industries/farms",
+    "/industries/pharmacies",
+    "/industries/restaurants",
+    "/industries/salons",
+    "/industries/transport"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/industries/pharmacies",
+   "trail": [
+    "/",
+    "/industries",
+    "/industries/pharmacies"
+   ],
+   "up": "/industries",
+   "siblings": [
+    "/industries/clinics",
+    "/industries/construction",
+    "/industries/farms",
+    "/industries/hotels",
+    "/industries/restaurants",
+    "/industries/salons",
+    "/industries/transport"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/industries/restaurants",
+   "trail": [
+    "/",
+    "/industries",
+    "/industries/restaurants"
+   ],
+   "up": "/industries",
+   "siblings": [
+    "/industries/clinics",
+    "/industries/construction",
+    "/industries/farms",
+    "/industries/hotels",
+    "/industries/pharmacies",
+    "/industries/salons",
+    "/industries/transport"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/industries/salons",
+   "trail": [
+    "/",
+    "/industries",
+    "/industries/salons"
+   ],
+   "up": "/industries",
+   "siblings": [
+    "/industries/clinics",
+    "/industries/construction",
+    "/industries/farms",
+    "/industries/hotels",
+    "/industries/pharmacies",
+    "/industries/restaurants",
+    "/industries/transport"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/industries/transport",
+   "trail": [
+    "/",
+    "/industries",
+    "/industries/transport"
+   ],
+   "up": "/industries",
+   "siblings": [
+    "/industries/clinics",
+    "/industries/construction",
+    "/industries/farms",
+    "/industries/hotels",
+    "/industries/pharmacies",
+    "/industries/restaurants",
+    "/industries/salons"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/templates",
+   "trail": [
+    "/",
+    "/templates"
+   ],
+   "up": "/",
+   "siblings": [
+    "/about",
+    "/academy",
+    "/accounting",
+    "/ads",
+    "/agents",
+    "/analytics",
+    "/assistant",
+    "/attendance",
+    "/betting",
+    "/blog",
+    "/booking",
+    "/brand",
+    "/cards",
+    "/careers",
+    "/cctv",
+    "/chat",
+    "/contact",
+    "/crm",
+    "/developers",
+    "/download",
+    "/enterprise",
+    "/essential",
+    "/exchange",
+    "/faq",
+    "/feedback",
+    "/files",
+    "/gate",
+    "/guard",
+    "/hardware",
+    "/how-it-works",
+    "/hr",
+    "/investors",
+    "/invoicing",
+    "/jobs",
+    "/legal/accessibility",
+    "/legal/compliance",
+    "/legal/cookies",
+    "/legal/copyright",
+    "/legal/law-enforcement",
+    "/legal/privacy",
+    "/legal/terms",
+    "/loyalty",
+    "/marketing",
+    "/marketplace",
+    "/motion",
+    "/names",
+    "/newsroom",
+    "/ops",
+    "/partners",
+    "/payments",
+    "/pos",
+    "/pricing",
+    "/project",
+    "/property",
+    "/protection",
+    "/queue",
+    "/roadmap",
+    "/safety",
+    "/school",
+    "/solutions",
+    "/start",
+    "/stock",
+    "/suite",
+    "/suppliers",
+    "/support",
+    "/survey",
+    "/tracking",
+    "/trust",
+    "/voting",
+    "/check",
+    "/verify",
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/comparisons"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/templates/credit-note",
+   "trail": [
+    "/",
+    "/templates",
+    "/templates/credit-note"
+   ],
+   "up": "/templates",
+   "siblings": [
+    "/templates/delivery-note",
+    "/templates/invoice",
+    "/templates/payslip",
+    "/templates/purchase-order",
+    "/templates/quote",
+    "/templates/receipt",
+    "/templates/timesheet"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/templates/delivery-note",
+   "trail": [
+    "/",
+    "/templates",
+    "/templates/delivery-note"
+   ],
+   "up": "/templates",
+   "siblings": [
+    "/templates/credit-note",
+    "/templates/invoice",
+    "/templates/payslip",
+    "/templates/purchase-order",
+    "/templates/quote",
+    "/templates/receipt",
+    "/templates/timesheet"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/templates/invoice",
+   "trail": [
+    "/",
+    "/templates",
+    "/templates/invoice"
+   ],
+   "up": "/templates",
+   "siblings": [
+    "/templates/credit-note",
+    "/templates/delivery-note",
+    "/templates/payslip",
+    "/templates/purchase-order",
+    "/templates/quote",
+    "/templates/receipt",
+    "/templates/timesheet"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/templates/payslip",
+   "trail": [
+    "/",
+    "/templates",
+    "/templates/payslip"
+   ],
+   "up": "/templates",
+   "siblings": [
+    "/templates/credit-note",
+    "/templates/delivery-note",
+    "/templates/invoice",
+    "/templates/purchase-order",
+    "/templates/quote",
+    "/templates/receipt",
+    "/templates/timesheet"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/templates/purchase-order",
+   "trail": [
+    "/",
+    "/templates",
+    "/templates/purchase-order"
+   ],
+   "up": "/templates",
+   "siblings": [
+    "/templates/credit-note",
+    "/templates/delivery-note",
+    "/templates/invoice",
+    "/templates/payslip",
+    "/templates/quote",
+    "/templates/receipt",
+    "/templates/timesheet"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/templates/quote",
+   "trail": [
+    "/",
+    "/templates",
+    "/templates/quote"
+   ],
+   "up": "/templates",
+   "siblings": [
+    "/templates/credit-note",
+    "/templates/delivery-note",
+    "/templates/invoice",
+    "/templates/payslip",
+    "/templates/purchase-order",
+    "/templates/receipt",
+    "/templates/timesheet"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/templates/receipt",
+   "trail": [
+    "/",
+    "/templates",
+    "/templates/receipt"
+   ],
+   "up": "/templates",
+   "siblings": [
+    "/templates/credit-note",
+    "/templates/delivery-note",
+    "/templates/invoice",
+    "/templates/payslip",
+    "/templates/purchase-order",
+    "/templates/quote",
+    "/templates/timesheet"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/templates/timesheet",
+   "trail": [
+    "/",
+    "/templates",
+    "/templates/timesheet"
+   ],
+   "up": "/templates",
+   "siblings": [
+    "/templates/credit-note",
+    "/templates/delivery-note",
+    "/templates/invoice",
+    "/templates/payslip",
+    "/templates/purchase-order",
+    "/templates/quote",
+    "/templates/receipt"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/check/coverage",
+   "trail": [
+    "/",
+    "/check",
+    "/check/coverage"
+   ],
+   "up": "/check",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/about/facts",
+   "trail": [
+    "/",
+    "/about",
+    "/about/facts"
+   ],
+   "up": "/about",
+   "siblings": [
+    "/about/leadership"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/assistant/quality",
+   "trail": [
+    "/",
+    "/assistant",
+    "/assistant/quality"
+   ],
+   "up": "/assistant",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/comparisons",
+   "trail": [
+    "/",
+    "/comparisons"
+   ],
+   "up": "/",
+   "siblings": [
+    "/about",
+    "/academy",
+    "/accounting",
+    "/ads",
+    "/agents",
+    "/analytics",
+    "/assistant",
+    "/attendance",
+    "/betting",
+    "/blog",
+    "/booking",
+    "/brand",
+    "/cards",
+    "/careers",
+    "/cctv",
+    "/chat",
+    "/contact",
+    "/crm",
+    "/developers",
+    "/download",
+    "/enterprise",
+    "/essential",
+    "/exchange",
+    "/faq",
+    "/feedback",
+    "/files",
+    "/gate",
+    "/guard",
+    "/hardware",
+    "/how-it-works",
+    "/hr",
+    "/investors",
+    "/invoicing",
+    "/jobs",
+    "/legal/accessibility",
+    "/legal/compliance",
+    "/legal/cookies",
+    "/legal/copyright",
+    "/legal/law-enforcement",
+    "/legal/privacy",
+    "/legal/terms",
+    "/loyalty",
+    "/marketing",
+    "/marketplace",
+    "/motion",
+    "/names",
+    "/newsroom",
+    "/ops",
+    "/partners",
+    "/payments",
+    "/pos",
+    "/pricing",
+    "/project",
+    "/property",
+    "/protection",
+    "/queue",
+    "/roadmap",
+    "/safety",
+    "/school",
+    "/solutions",
+    "/start",
+    "/stock",
+    "/suite",
+    "/suppliers",
+    "/support",
+    "/survey",
+    "/tracking",
+    "/trust",
+    "/voting",
+    "/check",
+    "/verify",
+    "/map",
+    "/availability",
+    "/{product}/pricing",
+    "/tools",
+    "/glossary",
+    "/industries",
+    "/templates"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/comparisons/online-only-tills",
+   "trail": [
+    "/",
+    "/comparisons",
+    "/comparisons/online-only-tills"
+   ],
+   "up": "/comparisons",
+   "siblings": [
+    "/comparisons/paper-records",
+    "/comparisons/separate-apps",
+    "/comparisons/spreadsheets"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/comparisons/paper-records",
+   "trail": [
+    "/",
+    "/comparisons",
+    "/comparisons/paper-records"
+   ],
+   "up": "/comparisons",
+   "siblings": [
+    "/comparisons/online-only-tills",
+    "/comparisons/separate-apps",
+    "/comparisons/spreadsheets"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/comparisons/separate-apps",
+   "trail": [
+    "/",
+    "/comparisons",
+    "/comparisons/separate-apps"
+   ],
+   "up": "/comparisons",
+   "siblings": [
+    "/comparisons/online-only-tills",
+    "/comparisons/paper-records",
+    "/comparisons/spreadsheets"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/comparisons/spreadsheets",
+   "trail": [
+    "/",
+    "/comparisons",
+    "/comparisons/spreadsheets"
+   ],
+   "up": "/comparisons",
+   "siblings": [
+    "/comparisons/online-only-tills",
+    "/comparisons/paper-records",
+    "/comparisons/separate-apps"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/hardware/works-with",
+   "trail": [
+    "/",
+    "/hardware",
+    "/hardware/works-with"
+   ],
+   "up": "/hardware",
+   "siblings": [
+    "/hardware/lease",
+    "/hardware/check",
+    "/hardware/guides",
+    "/hardware/order"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/hardware/guides",
+   "trail": [
+    "/",
+    "/hardware",
+    "/hardware/guides"
+   ],
+   "up": "/hardware",
+   "siblings": [
+    "/hardware/lease",
+    "/hardware/check",
+    "/hardware/works-with",
+    "/hardware/order"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/hardware/order",
+   "trail": [
+    "/",
+    "/hardware",
+    "/hardware/order"
+   ],
+   "up": "/hardware",
+   "siblings": [
+    "/hardware/lease",
+    "/hardware/check",
+    "/hardware/works-with",
+    "/hardware/guides"
    ]
   },
   {
@@ -10612,6 +12430,7 @@
    "up": "/guard",
    "siblings": [
     "/guard/rentals",
+    "/guard/gate",
     "/guard/rounds"
    ]
   },
@@ -10688,6 +12507,22 @@
    "up": "/guard",
    "siblings": [
     "/guard/assets",
+    "/guard/gate",
+    "/guard/rounds"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/guard/gate",
+   "trail": [
+    "/",
+    "/guard",
+    "/guard/gate"
+   ],
+   "up": "/guard",
+   "siblings": [
+    "/guard/assets",
+    "/guard/rentals",
     "/guard/rounds"
    ]
   },
@@ -14894,7 +16729,8 @@
    "up": "/guard",
    "siblings": [
     "/guard/assets",
-    "/guard/rentals"
+    "/guard/rentals",
+    "/guard/gate"
    ]
   },
   {
@@ -16986,6 +18822,7 @@
     "/{username}/queue",
     "/{username}/betting",
     "/{username}/check",
+    "/{username}/chat",
     "/{username}/map"
    ]
   },
@@ -17062,6 +18899,7 @@
     "/{username}/reviews",
     "/{username}/betting",
     "/{username}/check",
+    "/{username}/chat",
     "/{username}/map"
    ]
   },
@@ -17118,6 +18956,7 @@
     "/{username}/reviews",
     "/{username}/queue",
     "/{username}/check",
+    "/{username}/chat",
     "/{username}/map"
    ]
   },
@@ -17143,6 +18982,23 @@
     "/{username}/reviews",
     "/{username}/queue",
     "/{username}/betting",
+    "/{username}/chat",
+    "/{username}/map"
+   ]
+  },
+  {
+   "host": "shop.lynkomni.com",
+   "path": "/{username}/chat",
+   "trail": [
+    "/{username}",
+    "/{username}/chat"
+   ],
+   "up": "/{username}",
+   "siblings": [
+    "/{username}/reviews",
+    "/{username}/queue",
+    "/{username}/betting",
+    "/{username}/check",
     "/{username}/map"
    ]
   },
@@ -17158,7 +19014,8 @@
     "/{username}/reviews",
     "/{username}/queue",
     "/{username}/betting",
-    "/{username}/check"
+    "/{username}/check",
+    "/{username}/chat"
    ]
   },
   {

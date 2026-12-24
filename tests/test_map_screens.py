@@ -122,6 +122,86 @@ class WhenLocationIsOff(unittest.TestCase):
             c.set_geolocation({"latitude": -1.2972, "longitude": 36.816, "accuracy": 900}); pg.wait_for_timeout(1300); self.assertIn("Your route stays ready", txt(".mp-body")); self.assertTrue(pg.is_visible(".mp-turn")); c.close()
             c, pg, act, txt = self.page(b); act("map:me"); pg.wait_for_timeout(500); self.assertIn("may not use your location", txt(".mp-body .lf-msg")); c.close(); b.close()
 
+    def test_the_hand_always_wins(self):
+        """MAP-22 (owner 24 December 2026): the map can be moved and zoomed at any moment, while guided and while following too. It stays where
+        the person puts it while guidance goes on; the whole route, one turn and the way back are one tap away."""
+        ink = """()=>{const c=document.querySelector('#screen canvas'),g=c.getContext('2d'),d=g.getImageData(0,0,c.width,c.height).data;
+          let a=c.width,b=c.height,x=0,y=0;for(let j=0;j<c.height;j+=2)for(let i=0;i<c.width;i+=2){const k=(j*c.width+i)*4;
+          if(Math.abs(d[k]-91)<10&&Math.abs(d[k+1]-46)<14&&Math.abs(d[k+2]-214)<16){a=Math.min(a,i);b=Math.min(b,j);x=Math.max(x,i);y=Math.max(y,j)}}
+          return [a/c.width,b/c.height,x/c.width,y/c.height]}"""
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            ctx = b.new_context(viewport={"width": 1100, "height": 900}, has_touch=True)
+            pg, errs = ctx.new_page(), []
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE)
+            pg.wait_for_timeout(1200)
+
+            def press(sel, wait=1200):
+                pg.evaluate("s=>document.querySelector(s).click()", sel)
+                pg.wait_for_timeout(wait)
+            state, act = (lambda k: press(f'#stateButtons [data-state="{k}"]', 2500)), (lambda a: press(f'#screen [data-act="{a}"]', 1500))
+            mark = lambda: [float(x) for x in re.findall(r"-?[\d.]+", pg.evaluate("document.querySelector('#screen .mp-puck').style.transform"))[:2]]
+            free = lambda: pg.locator('#screen [data-act="map:follow"]').count() == 1
+            left = lambda: pg.inner_text("#mpArr")
+            state("guide")
+            box = pg.locator("#screen canvas").bounding_box()
+            x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] * 0.42
+            cdp = ctx.new_cdp_session(pg)
+
+            def fingers(kind, *at):
+                cdp.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": [{"x": u, "y": v, "id": i} for i, (u, v) in enumerate(at)]})
+            still = mark()
+            pg.wait_for_timeout(700)
+            self.assertLess(math.dist(still, mark()), 3, "untouched, the map follows the traveller")
+            self.assertFalse(free())
+            fingers("touchStart", (x - 90, y), (x + 90, y))
+            for i in range(1, 15):
+                fingers("touchMove", (x - 90 + i * 5, y), (x + 90 - i * 5, y))
+                pg.wait_for_timeout(16)
+            fingers("touchEnd")
+            pg.wait_for_timeout(300)
+            self.assertTrue(free(), "two fingers take the map during guidance")
+            before, was = left(), mark()
+            pg.wait_for_timeout(6000)
+            self.assertTrue(free(), "it never goes back by itself")
+            self.assertNotEqual(before, left(), "guidance goes on meanwhile")
+            self.assertGreater(math.dist(was, mark()), 1, "the traveller moves on the map that stands still")
+            act("map:whole")
+            self.assertTrue(pg.evaluate("""()=>{const r=document.querySelector('#screen .mp-turn').getBoundingClientRect(),h=document.querySelector('#screen .mp-hand button').getBoundingClientRect();return h.top>=r.bottom}"""), "no button under the turn card")
+            card = pg.evaluate("""()=>{const q=s=>document.querySelector('#screen '+s).getBoundingClientRect(),m=q('canvas');return [(q('.mp-turn').bottom-m.top)/m.height,(q('.mp-panel').top-m.top)/m.height]}""")
+            seen = pg.evaluate(ink)
+            self.assertTrue(seen[0] > 0.01 and seen[2] < 0.99 and seen[1] > card[0] and seen[3] < card[1], f"the whole route shows, start to end: {seen} between {card}")
+            ends = pg.evaluate("""()=>{const c=document.querySelector('#screen canvas'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,n={start:0,end:0};
+              for(let k=0;k<d.length;k+=4){if(d[k]===21&&d[k+1]===128&&d[k+2]===61)n.start++;if(d[k]===217&&d[k+1]===45&&d[k+2]===32)n.end++}return n}""")
+            self.assertTrue(ends["start"] > 40 and ends["end"] > 40, f"a green mark where it starts, a red pin where it ends: {ends}")
+            act("map:spot:2")
+            self.assertTrue(free())
+            act("map:follow")
+            self.assertFalse(free(), "one tap goes back")
+            pg.mouse.move(x, y)
+            pg.mouse.wheel(0, 300)
+            pg.wait_for_timeout(300)
+            self.assertTrue(free(), "a mouse wheel takes it too")
+            act("map:follow")
+            pg.focus("#screen canvas")
+            pg.keyboard.press("ArrowUp")
+            self.assertTrue(free(), "and the keys")
+            state("unit")
+            live = lambda: pg.get_attribute('#screen [data-act="map:live"]', "aria-pressed")
+            self.assertEqual(live(), "true")
+            pg.mouse.move(x, y)
+            pg.mouse.down()
+            pg.mouse.move(x - 60, y + 30, steps=6)
+            pg.mouse.up()
+            pg.wait_for_timeout(500)
+            self.assertEqual(live(), "false", "a followed vehicle lets go of the map")
+            act("map:whole")
+            act("map:live")
+            self.assertEqual(live(), "true")
+            b.close()
+        self.assertEqual(errs, [])
+
 
 if __name__ == "__main__":
     unittest.main()

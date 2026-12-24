@@ -1,0 +1,11 @@
+/* The Hardware page (ts/src/hwview.ts): every device by place. Tokens only. */
+.dv-page { display: grid; gap: 16px; min-inline-size: 0; } .dv-page h3 { margin: 0 0 8px; font: 700 18px var(--font-heading); color: var(--text-primary); } .dv-page h4 { margin: 12px 0 4px; font: 700 15px var(--font-heading); color: var(--text-primary); }
+.dv-page p { margin: 0; } .dv-page ul, .dv-page ol { list-style: none; margin: 0; padding: 0; }
+.dv-list, .dv-found ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; align-items: start; }
+.dv-card, .dv-found li { display: grid; gap: 10px; padding: 14px 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); min-inline-size: 0; }
+.dv-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; color: var(--text-primary); } .dv-sub, .dv-head span { color: var(--text-secondary); font-size: 14px; }
+.dv-row { display: flex; flex-wrap: wrap; gap: 8px; } .dv-row button { inline-size: auto; margin: 0; } .dv-ask { font-weight: 600; color: var(--text-primary); }
+.dv-morning, .dv-ok { display: flex; gap: 8px; align-items: center; color: var(--text-primary); font-weight: 600; } .dv-morning { padding: 12px 16px; border-radius: var(--radius-card); background: var(--status-success-bg); } .dv-morning.dv-fix { background: var(--status-warning-bg); }
+.dv-morning .ic, .dv-ok .ic, .dv-morning svg, .dv-ok svg { inline-size: 20px; block-size: 20px; flex: none; }
+.dv-practice { justify-self: start; padding: 4px 12px; border-radius: var(--radius-pill); background: var(--bg-subtle); color: var(--text-primary); font-size: 13px; font-weight: 600; }
+.dv-log li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding-block: 6px; border-block-start: 1px solid var(--border-subtle); font-size: 14px; color: var(--text-primary); }

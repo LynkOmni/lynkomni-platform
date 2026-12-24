@@ -44,6 +44,7 @@
   "engaged_at": 30,
   "qualified_at": 80,
   "qualified_roles": 2,
+  "shared_endings": ["co.uk", "org.uk", "ac.uk", "gov.uk", "com.au", "net.au", "org.au", "co.nz", "co.za", "co.ke", "or.ke", "co.rw", "org.rw", "gov.rw", "ac.rw", "co.ug", "co.tz", "com.ng", "com.gh", "com.eg", "co.in", "co.jp", "co.kr", "com.br", "com.mx", "com.ar", "com.cn", "com.tr", "com.sg", "com.my", "co.id"],
   "free_mail": ["gmail.com", "outlook.com", "hotmail.com", "yahoo.com", "icloud.com", "proton.me", "mail.com"],
   "programme_states": ["draft", "in_review", "approved", "live", "closed"],
   "programme_moves": {"draft": ["in_review"], "in_review": ["draft", "approved"], "approved": ["live", "draft"], "live": ["closed"], "closed": []}

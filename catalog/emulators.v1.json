@@ -26,17 +26,17 @@
   "queue-page": "A page a customer opens on their own phone.",
   "survey-page": "A page a person opens on their own phone.",
   "status-page": "A public page anyone opens on their own phone.",
+  "map-app": "LynkMap on a person's own phone, tablet or computer; nothing to connect or count.",
   "help-center": "A public page anyone opens on their own phone.",
   "support-page": "A person's own page on their own phone.",
   "safety-page": "A public page anyone opens on their own phone.",
   "website": "The public website lynkomni.com, open to anyone in any browser; nothing to connect or count.",
   "partner-hub": "LynkOmni's own staff screen in a staff member's browser (staff.lynkomni.com/partner-hub/connect); never assigned to a business.",
   "blog-desk": "LynkOmni's own LynkBlog desk in a staff member's browser (staff.lynkomni.com/blog); never assigned to a business.",
-  "support-desk": "LynkOmni's own support desk in a staff member's browser (staff.lynkomni.com/support); never assigned to a business.",
-  "control-center": "LynkOmni's own Control Center in a staff member's browser (staff.lynkomni.com/control-center); never assigned to a business.",
   "pay-page": "A page a person opens from a pay link on their own phone.",
-  "map-app": "LynkMap on a person's own phone, tablet or computer; nothing to connect or count.",
-  "shop-page": "LynkMarket and a shop, opened by a person on their own phone."
+  "support-desk": "LynkOmni's own support desk in a staff member's browser (staff.lynkomni.com/support); never assigned to a business.",
+  "shop-page": "LynkMarket and a shop, opened by a person on their own phone.",
+  "control-center": "LynkOmni's own Control Center in a staff member's browser (staff.lynkomni.com/control-center); never assigned to a business."
  },
  "no_panel_services": [
   "lynkacc",
@@ -1035,9 +1035,9 @@
     "LynkTab",
     "LynkKiosk"
    ],
-   "built_in": null,
+   "built_in": "guard-gate-post",
    "build_section": "7B",
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",

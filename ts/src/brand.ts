@@ -140,13 +140,3 @@ export function identityPictureSvg(p: IdentityPictures, who: "assistant" | "supp
   const n = ++PIC_SEQ;
   return svg.replace(/lynk-assist-disc(-small)?/g, (m) => `${m}-${n}`);
 }
-/** The page's own data, written into the page by the build from the locked brand release (web/emulators/build_data.py). */
-declare const DATA: { brand?: { identity?: IdentityPictures } } | undefined;
-/** The two pictures this page was built with. Nothing can hand in another drawing: they are read only from the page's own data. */
-const pagePictures = (): IdentityPictures | null => (typeof DATA === "undefined" ? null : DATA?.brand?.identity ?? null);
-/** One of the two pictures in both themes, for the page's theme to show its own; empty when the page was built without them. */
-export function identityMark(who: "assistant" | "support", sizePx: number): string {
-  const p = pagePictures(); if (!p) return "";
-  const one = (dark: boolean): string => identityPictureSvg(p, who, sizePx, dark);
-  return `<span class="idpic" data-who="${who}" data-brand-place="${who}-profile-picture" data-size="${sizePx}" aria-hidden="true">${who === "assistant" ? one(false) : `<span class="on-light">${one(false)}</span><span class="on-dark">${one(true)}</span>`}</span>`;
-}

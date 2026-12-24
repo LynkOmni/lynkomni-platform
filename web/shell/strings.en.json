@@ -1491,6 +1491,7 @@
  "sme_report": "Report it",
  "sme_again": "Look again",
  "emk_em_motion_map": "Map app",
+ "emk_em_guard_patrol_phone": "Patrol app",
  "emk_fx_s_power": "Check that it is switched on.",
  "emk_fx_s_cable": "Check its cable, or bring it closer if it has none.",
  "emk_fx_s_restart": "Switch it off, wait ten seconds, then switch it on.",
@@ -1532,5 +1533,5 @@
  "ln_done": "You know this screen now. You can take the lesson again at any time.",
  "ln_again": "Take it again",
  "ln_finish": "Finish",
- "emk_em_guard_patrol_phone": "Patrol app"
+ "emk_em_guard_gate_post": "Gate post app"
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "876da427710ca68a4c1366124e7159c342851ce443448c5e40a7bcb765fc6a9c",
+ "source_sha256": "e43da23e77ab65818d85adf05733c812548d5d9b05f83e3c4ff9e48af023764a",
  "texts": {
   "lb_add": "Einen Teil hinzufügen",
   "lb_all": "Alle Themen",
@@ -212,7 +212,7 @@
   "lb_s1_l3": "Laden Sie Ihr Team ein, und jede Person meldet sich mit ihrer eigenen PIN an.",
   "lb_s1_p1": "Jedes Geschäft kann jetzt an der Theke und online von einem Ort aus verkaufen. Ein Verkauf an der Kasse und eine Bestellung aus Ihrer Storefront nutzen dieselben Produkte, dieselben Preise und denselben Bestand, also wird nichts doppelt eingetippt.",
   "lb_s1_p2": "Wenn das Internet ausfällt, verkauft die Kasse weiter. Verkäufe warten sicher auf dem Gerät und werden gesendet, sobald die Verbindung zurück ist. Nichts geht verloren und niemand wartet an der Theke.",
-  "lb_s1_p3": "Die Tarife beginnen kostenlos. Der Tarif, den die meisten Geschäfte wählen, wird hier gezeigt, live aus unserer Preisliste gelesen, also zeigt dieser Beitrag nie einen alten Preis.",
+  "lb_s1_p3": "Die Tarife beginnen kostenlos. Der Preis eines Tarifs wird hier gezeigt, live aus unserer Preisliste gelesen, also zeigt dieser Beitrag nie einen alten Preis.",
   "lb_s1_title": "LynkPOS verkauft an der Theke und online an einem Ort",
   "lb_s2_desc": "Jeder Verkauf, jede Rechnung und jede Zahlung kommt von selbst in LynkAcc an, auf dem richtigen Konto, damit Ihre Bücher fertig sind, wenn Sie es sind.",
   "lb_s2_h1": "Warum das wichtig ist",

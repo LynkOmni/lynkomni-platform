@@ -124,7 +124,7 @@ class InTheCloud(unittest.TestCase):
             self.assertRaises(ValueError, bad)
 
     def test_going_live_needs_the_papers(self):
-        cid = self.hub.db.execute("insert into pc_conn(provider,slot,country,step,refs,test_ok,live_ok,contract_ref,approvals,created,updated) values('x',?,'UG','contract_signed','{}',1,1,'LODOC-1','[]',0,0)", (SLOT,)).lastrowid
+        cid = self.hub.db.execute("insert into pc_conn(provider,slot,country,step,refs,test_ok,live_ok,contract_ref,approvals,created,updated) values('pawapay','momo_mtn','UG','contract_signed','{}',1,1,'LODOC-1','[]',0,0)").lastrowid
         with self.assertRaisesRegex(ValueError, "every needed paper"): self.hub.approve("ana", "partner_manager", cid)
 
     def test_scorecards_each_hour_and_beside_each_other(self):

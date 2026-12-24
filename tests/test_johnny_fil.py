@@ -73,6 +73,8 @@ class Cloud(unittest.TestCase):
         s.assertEqual(s.f.sign(ana, sha1), "partly_signed"); s.no(PermissionError, s.f.decline, ana)     # a signature is not taken back
         s.f.add_version("m1", d, "johnny", pdf(100, 2)); sha2 = s.f.open("m1", d, "johnny")["sha256"]
         s.assertEqual(s.f.state(rid), "cancelled"); s.no(PermissionError, s.f.sign, ben, sha1); s.no(PermissionError, s.f.sign, ben, sha2)
+        gone = lambda: [(e["payload"]["request_id"], e["payload"]["reason"]) for e in s.p.c.store.of("m1", "SignatureRequestCancelled")]
+        s.assertEqual(gone(), [(rid, "file_changed")])                                          # the tracker ends too (contract version 24)
         s.assertIn("signature_cancelled", s.log(d)); s.no(ValueError, s.f.request_signatures, "m1", d, "johnny", ["Ana,  ana@x.example", "ana, ANA@x.example"])
         rid, toks = s.f.request_signatures("m1", d, "johnny", ["Ana", "Ben", "Chi"], order="together")
         s.assertEqual([s.f.sign(t, sha2) for t in reversed(toks)], ["partly_signed", "partly_signed", "completed"])

@@ -203,6 +203,9 @@
   "storefront_orders": {
    "template": "list"
   },
+  "storefront_pay_links": {
+   "template": "list"
+  },
   "storefront_stock": {
    "template": "list"
   },
@@ -462,6 +465,9 @@
   },
   "suggestions": {
    "template": "settings"
+  },
+  "developers": {
+   "template": "list"
   }
  },
  "places": {
@@ -491,6 +497,7 @@
   "browser-frame": "page",
   "website": "page",
   "motion-driver-phone": "device",
+  "guard-gate-post": "device",
   "motion-map": "device",
   "motion-tracker-phone": "device",
   "sentry-control-room": "device",

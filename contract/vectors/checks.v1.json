@@ -17,6 +17,10 @@
    "attend.was_this_you",
    "attend.visitor"
   ],
+  "lynkcheck": [
+   "device.fit",
+   "message.origin"
+  ],
   "lynkqueue": [
    "queue.ticket",
    "queue.staff_pattern"
@@ -690,6 +694,174 @@
    },
    "kind": "account.sent_me",
    "native": "offline"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "device.fit",
+    "native": "works",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkcheck"
+   },
+   "kind": "device.fit",
+   "native": "works"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "device.fit",
+    "native": "needs_more",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynkcheck"
+   },
+   "kind": "device.fit",
+   "native": "needs_more"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "device.fit",
+    "native": "too_small",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "device.fit",
+   "native": "too_small"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "message.origin",
+    "native": "link_ours",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkcheck"
+   },
+   "kind": "message.origin",
+   "native": "link_ours"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "message.origin",
+    "native": "link_outside",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynkcheck"
+   },
+   "kind": "message.origin",
+   "native": "link_outside"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "message.origin",
+    "native": "link_look_alike",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "message.origin",
+   "native": "link_look_alike"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "message.origin",
+    "native": "link_unsafe",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "message.origin",
+   "native": "link_unsafe"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "message.origin",
+    "native": "email_ours",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynkcheck"
+   },
+   "kind": "message.origin",
+   "native": "email_ours"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "message.origin",
+    "native": "email_outside",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "message.origin",
+   "native": "email_outside"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "message.origin",
+    "native": "email_look_alike",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "message.origin",
+   "native": "email_look_alike"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "message.origin",
+    "native": "code_written_right",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "lynkcheck"
+   },
+   "kind": "message.origin",
+   "native": "code_written_right"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "message.origin",
+    "native": "code_mistyped",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "message.origin",
+   "native": "code_mistyped"
   },
   {
    "expect": {

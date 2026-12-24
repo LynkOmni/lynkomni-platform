@@ -6,6 +6,7 @@ import { STATE_PICTURE, Undo, accountMenu, viewSheet, IFACE_NAME, chart, comingS
 import type { AddressMap, ChatLang, ChatMessage, Entry, Icon, Link, NavItem, Notice, Pic, StateKind, SyncInfo, T, UsernameStatus, Viewport } from "../../../ts/src/shell.js";
 import type { UserState } from "../../../ts/src/pos.js";
 import { brandMark, markFor } from "../../../ts/src/brand.js";
+import { setIdentityPictures } from "../../../ts/src/identitymark.js";
 import { buildFooter, mainFooterHtml, newsArt, FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
 import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
@@ -182,6 +183,7 @@ function peopleCard(): string {
   const call = `<div class="actions"><button type="button" class="secondary" data-act="ppl:call">${esc(t(S.called ? "demo_back_waiting" : "demo_call_next"))}</button></div>`;
   return `<div class="card" style="grid-column:1/-1"><h2>${esc(t("demo_people_card"))}</h2><div class="pstack"><div>${tk}${call}</div>${idcnEntry({ typed: 6, checkers: ["Ama", "Ben", "Grace"], me: "Grace", chosen: S.checker, triesLeft: null }, t)}${quickRating(t("demo_rate_title"), S.rate, t)}${scoreScale(t("demo_score_title"), S.score, t)}${rateUs(icon, t)}</div></div>`;
 }
+setIdentityPictures(DATA.brand.identity);   // a notification or an email in which LynkAssist or LynkSupport speaks carries their picture (CHAT IDENTITY 119)
 function messagesCard(): string {
   const p = pack();
   const sent: Sent[] = [{ id: "m1", channel: "email", sender: "receipts@mail.lynkomni.com", title: t("demo_mail_title"), at: T0 - 600_000, state: "confirmed" }, { id: "m2", channel: "text", sender: "LynkOmni", title: t("demo_text"), at: T0 - 590_000, state: S.link === "offline" ? "queued" : "sent" }];

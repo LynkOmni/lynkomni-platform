@@ -15,5 +15,6 @@ test("the account site's supplier sample is the real engine's output", () => {
   assert.equal(s.view.certs[0]!.state, "expiring");
   assert.deepEqual(s.view.invitations.map((e) => e.outcome), ["won", "open"]);
   assert.ok(s.view.releases.some((r) => !r.confirmed));
+  assert.deepEqual([s.account.agreements[0]!.live, s.account.agreements[0]!.waiting, s.account.invoices[0]!.state, s.account.auctions[0]!.rank, s.account.auctions[0]!.best], [1, true, "held", 2, 270_000]);
   assert.ok(s.view.scorecard && s.view.scorecard.deliveries === 1);
 });
