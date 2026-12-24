@@ -530,6 +530,10 @@
   "support-page": "page",
   "safety-page": "page",
   "guard-patrol-phone": "device",
+  "health-clinic": "device",
+  "health-pharmacy": "device",
+  "health-laboratory": "device",
+  "health-my": "page",
   "shop-page": "page"
  },
  "frames": {
