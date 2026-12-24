@@ -268,7 +268,7 @@ test("MAP-19: a basic phone finds a clinic", () => {
   // Monday 06:00 UTC is 07:00 in Douala: Hill opens at 08:00, Night is open from Sunday 18:00 to 08:00, Lake has not said.
   const got = l.help("clinic", here, 60); assert.deepEqual(got.map((x) => [x.place.name, x.open, x.m]), [["Night Clinic", true, 3_450], ["Lake Clinic", null, 800], ["Hill Clinic", false, 1_200]]);
   const pages = mpText(got.map((x) => ({ name: x.place.name, m: x.m, toward: ["north", "east", "south", "west"][Math.round(mpBearing(here, x.place.at) / 90) % 4]!, open: x.open, code: mpSpoken(x.place.at) })), { open: "open", closed: "closed", unknown: "hours unknown", km: "km", m: "m" });
-  assert.equal(pages.length, 1); assert.ok(pages[0]!.length <= 160); assert.ok(pages[0]!.startsWith("1 Night Clinic, 3.4 km east, open, ")); assert.ok(pages[0]!.includes("\n2 Lake Clinic, 800 m west, hours unknown, "));
+  assert.equal(pages.length, 1); assert.ok(pages[0]!.length <= 160); assert.ok(pages[0]!.startsWith("1 Night Clinic, 3.5 km east, open, ")); assert.ok(pages[0]!.includes("\n2 Lake Clinic, 800 m west, hours unknown, "));
 });
 
 test("MAP-20: a wrong road is reported, checked by someone else, corrected, and can be undone", () => {

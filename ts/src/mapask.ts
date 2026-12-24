@@ -7,7 +7,7 @@ export interface MqHow { locale: string; modes: readonly (readonly [string, stri
 export interface MqRead { places: string[]; mode: string | null; clock_min: number | null; m: number | null; s: number | null; numbers: number[] }
 const NO_SPACES = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u;
 /** Digits of any writing as 0 to 9. */
-const mqDigits = (s: string): string => s.replace(/\p{Nd}/gu, (d) => { const c = d.codePointAt(0)!; let z = c; while (/\p{Nd}/u.test(String.fromCodePoint(z - 1)) && c - z < 9) z--; return c < 128 ? d : String((c - z) % 10); });
+export const mqDigits = (s: string): string => s.replace(/\p{Nd}/gu, (d) => { const c = d.codePointAt(0)!; let z = c; while (/\p{Nd}/u.test(String.fromCodePoint(z - 1)) && c - z < 9) z--; return c < 128 ? d : String((c - z) % 10); });
 
 /** How a unit is written in a language: the short, the long and the narrow way, without its number. */
 function mqUnit(locale: string, unit: string): string[] {

@@ -30,6 +30,7 @@ export const mpGlobe = (c: MpCam): boolean => (c.globe ?? true) && c.zoom < MP_Z
 export const mpMiddle = (c: MpCam): { x: number; y: number } => { const p = c.pad ?? { top: 0, right: 0, bottom: 0, left: 0 }; return { x: (p.left + c.w - p.right) / 2, y: (p.top + c.h - p.bottom) / 2 }; };
 const RAD = (c: MpCam): number => (TILE * 2 ** c.zoom) / (2 * Math.PI) / Math.max(0.12, Math.cos((c.at[0] / 1e6) * DR));
 const mppOf = (c: MpCam): number => (40_075_016.686 * Math.cos((c.at[0] / 1e6) * DR)) / (TILE * 2 ** c.zoom);
+export const mpMppOf = mppOf;
 
 /** The camera worked out once a frame: place in, screen out. A unit vector is used on the globe, map units on the flat map. */
 class Eye {

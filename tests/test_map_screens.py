@@ -1,0 +1,90 @@
+"""Johnny's twenty LynkMap tasks (MAP-01 to MAP-20) done on the real screen, by the same buttons a person presses, with the internet
+switched off (MAP, owner 24 December 2026). ts/test/johnny_map.test.ts proves the engine with figures worked by hand; this proves that
+each task can be done and is answered on the page. The town, the vehicles and the shops are samples. CI layout job."""
+import math, os, re, unittest
+
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:  # pragma: no cover
+    sync_playwright = None
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PAGE = os.path.join(ROOT, "web", "emulators", "dist", "lynkomni-map-app.html")
+
+
+@unittest.skipIf(sync_playwright is None, "needs the browser (CI layout job)")
+class TwentyTasksOnTheScreen(unittest.TestCase):
+    def test_every_task_is_done_and_answered_with_no_internet(self):
+        done, errs = [], []
+
+        def ok(task, passed, seen):
+            done.append(task)
+            with self.subTest(task):
+                self.assertTrue(passed, f"{task}: {seen}")
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            ctx = b.new_context(viewport={"width": 1100, "height": 900})
+            pg = ctx.new_page()
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE)
+            pg.wait_for_timeout(1200)
+            ctx.set_offline(True)
+            act=lambda a,w=500:(pg.evaluate("a=>{const e=document.querySelector(`#screen [data-act=\"${a}\"]`);if(!e)throw Error('no '+a);e.click()}",a),pg.wait_for_timeout(w))
+            st=lambda k,w=900:(pg.evaluate("k=>document.querySelector(`#stateButtons [data-state=\"${k}\"]`).click()",k),pg.wait_for_timeout(w))
+            txt=lambda q='.mp-body':pg.evaluate("q=>[...document.querySelectorAll('#screen '+q)].map(e=>e.innerText).join(' | ')",q).replace('\n',' / ')
+            op=lambda i:pg.evaluate("i=>{document.querySelector(i).open=true}",i)
+            def find(q): pg.fill('#mp-q',q); pg.wait_for_timeout(250); return txt('.mp-res')
+            def ask(q): op('#mpAsk'); pg.fill('#mp-ask',q); act('map:asked',900); return txt('.mp-said')
+            km=lambda s:float(re.search(r'([\d.,]+) km',s)[1].replace(',',''))
+            # 1
+            st('explore'); a=txt(); st('guide',2500); g=txt('.mp-turn'); act('map:wrong',400); w=txt('.mp-says'); pg.wait_for_timeout(9000); w2=txt('.mp-says')+txt('.mp-turn'); ok('MAP-01','Map from' in a and g and 'Wrong turn' in w and 'New way found' in w2,(re.search('Map from[^/|]*',a)[0],g,w,w2))
+            act('map:stop')
+            # 2
+            st('place'); op('#mpDoor'); pg.fill('#mp-name',"Grace's house"); pg.fill('#mp-mark','Behind the blue church'); act('map:save'); f=find('blu chruch'); act('map:hit:0',1200); pg.evaluate("[...document.querySelectorAll('#screen [data-act^=\"map:share:\"]')][0].click()"); pg.wait_for_timeout(300); s=txt('.mp-said'); ok('MAP-02',"Grace's house" in f and '#' in s,(f,s))
+            # 3
+            st('route'); act('map:mode:truck'); op('#mpVehicle'); pg.fill('#mp-veh-h','4.2'); pg.fill('#mp-veh-t','40'); act('map:vehicle'); t=txt(); ok('MAP-03','No height or weight limit is written' in t and pg.input_value('#mp-veh-h')=='4.2',t[-900:-600])
+            # 4
+            act('map:mode:motorbike'); m=txt('.mp-opt'); act('map:mode:car'); c=txt('.mp-opt'); mm=int(re.search(r'(\d+) min',m)[1]); cc=int(re.search(r'(\d+) min',c)[1]); ok('MAP-04',mm<=cc,(m,c))
+            # 7
+            op('#mpVehicle'); act('map:electric'); pg.fill('#mp-veh-batt','50'); pg.fill('#mp-veh-range','300'); act('map:vehicle'); e=txt('.mp-said'); k=km(txt('.mp-opt')); want=math.floor(50-k/300*100); pg.fill('#mp-veh-batt','11'); pg.fill('#mp-veh-range','60'); act('map:vehicle'); e2=txt('.mp-said'); ok('MAP-07',f'{want}%' in e and 'not enough' in e2,(k,want,e,e2)); act('map:electric')
+            # 5
+            st('guide',2500); act('map:flood',1500); n=txt('.mp-says'); pg.wait_for_timeout(2500); ok('MAP-05','flood' in n and 'New way' in n,(n,txt('.mp-says')))
+            # 8
+            act('map:dark',2500); d=txt('.mp-says'); act('map:dark',1500); ok('MAP-08','No satellites' in d,d)
+            # 9
+            act('map:false',1600); x=txt('.mp-says'); ok('MAP-09','cannot be right' in x,x); act('map:stop')
+            # 6
+            st('day',2500); d2=txt(); act('map:w-vans:3',1500); d3=txt(); all9=lambda s:sorted(set(re.findall(r'Stop (\d+)',s))); late=[]
+            for a1,b1,t1 in re.findall(r'Promised: ([\d:]+ [AP]M) to ([\d:]+ [AP]M) / ([\d:]+ [AP]M)',d3):
+                z=lambda s:(int(s[:2])%12+(12 if 'PM' in s else 0))*60+int(s[3:5])
+                if not z(a1)<=z(t1)<=z(b1): late.append((a1,b1,t1))
+            ok('MAP-06',len(all9(d3))==9 and not late,(all9(d3),'late',late,re.findall(r'[\d.]+ km, back at [\d:]+ [AP]M',d3)))
+            # 10
+            st('explore'); got=[]
+            for q in ('-1.284100, 36.821900',"1°17′02.76″S 36°49′18.84″E",'6GCRPR8C+9Q'): find(q); act('map:hit:0',900); got.append(re.search(r'Decimal[^/]*/ ([^/]+)',txt())[1].strip() if 'Decimal' in txt() else txt()[:120])
+            sixth=re.search(r'(\d+[A-Z] [A-Z]{2} \d+ \d+)',txt()); 
+            if sixth: find(sixth[1]); act('map:hit:0',900); got.append(txt()[:160])
+            ok('MAP-10',len(got)==4,got)
+            # 11, 12
+            st('border',2500); bo=txt(); ok('MAP-11','Border' in bo or 'border' in bo,re.findall(r'(?:Now in|You are)[^/]*',bo)+re.findall(r'[^/]*(?:close|border)[^/]*',bo)[:3])
+            st('explore'); y=ask('From Apia to Pago Pago'); ok('MAP-12','24' in y or 'day' in y,y)
+            # 13
+            st('team',1500); act('map:w-many:' if pg.locator('#screen [data-act="map:w-many:"]').count() else 'map:w-many',600); t0=pg.evaluate("performance.now()"); act('map:out',1500); [act('map:out',700) for _ in range(8)]; sn=txt('#mpSeen'); ok('MAP-13',int(re.sub(r'\D','',sn))==100000,sn); act('map:w-many',300); st('track')
+            # 14
+            act('map:unit:a',900); pg.evaluate("()=>{const r=document.querySelector('#mp-replay');r.value=500;r.dispatchEvent(new Event('input',{bubbles:true}))}"); pg.wait_for_timeout(300); u=txt('#mpUnit'); st('check',1500); ch=txt(); ok('MAP-14','at the door from' in ch and u,(re.search(r'[^/]*at the door[^/]*',ch)[0],u[:120]))
+            ok('MAP-15','20 min late' in ch,re.search(r'[^/]*late[^/]*',ch)[0]); ok('MAP-17','60 L' in ch and '12 min' in ch,re.search(r'[^/]*fuel gone[^/]*',ch)[0])
+            # 20
+            pg.evaluate("[...document.querySelectorAll('#screen [data-act^=\"map:w-yes:\"]')][0].click()"); pg.wait_for_timeout(300); y1=txt(); pg.evaluate("[...document.querySelectorAll('#screen [data-act^=\"map:w-unfix:\"]')][0].click()"); pg.wait_for_timeout(300); st('changes'); y2=txt(); ok('MAP-20','Safi Shop Eastleigh' in y1 and 'Changed' in y2,(y1[-160:],y2[:160]))
+            # 16
+            st('track'); op('#mpParcel'); pa=txt('#mpParcel'); ok('MAP-16',pa.count('–')==3,pa)
+            # 18
+            st('guide',600); act('map:stop'); st('route'); act('map:mode:walk'); wk=txt('.mp-steps'); act('map:mode:wheelchair'); wh=txt('.mp-steps')+txt('p[role=status]'); ok('MAP-18',wk and 'steps' not in wh.lower(),(wk[:200],wh[:200]))
+            # 19
+            st('explore'); op('#mpNear'); act('map:near:clinic'); h=txt('#mpNear'); lines=pg.evaluate("[...document.querySelectorAll('#screen .mp-text')].map(e=>e.innerText.length)"); ok('MAP-19','Open now' in h and all(l<=160 for l in lines),(lines,h[:600]))
+            b.close()
+        self.assertEqual(errs, [])
+        self.assertEqual(len(set(done)), 20)
+
+
+if __name__ == "__main__":
+    unittest.main()

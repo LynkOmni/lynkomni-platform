@@ -248,7 +248,7 @@ export interface MpTextRow { name: string; m: number; toward: string; open: bool
 export function mpText(rows: readonly MpTextRow[], words: { open: string; closed: string; unknown: string; km: string; m: string }, max = 160): string[] {
   const pages: string[] = [];
   rows.forEach((r, i) => {
-    const far = r.m < 1000 ? `${r.m} ${words.m}` : `${Math.floor(r.m / 1000)}.${Math.floor((r.m % 1000) / 100)} ${words.km}`, line = `${i + 1} ${r.name}, ${far} ${r.toward}, ${r.open === null ? words.unknown : r.open ? words.open : words.closed}, ${r.code}`, last = pages.at(-1);
+    const far = r.m < 1000 ? `${r.m} ${words.m}` : `${Math.floor(Math.round(r.m / 100) / 10)}.${Math.round(r.m / 100) % 10} ${words.km}`, line = `${i + 1} ${r.name}, ${far} ${r.toward}, ${r.open === null ? words.unknown : r.open ? words.open : words.closed}, ${r.code}`, last = pages.at(-1);
     if (last !== undefined && last.length + 1 + line.length <= max) pages[pages.length - 1] = `${last}\n${line}`; else pages.push(line.slice(0, max));
   });
   return pages;

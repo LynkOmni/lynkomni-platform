@@ -85,3 +85,4 @@
 .mp label.mp-file { position: relative; display: flex; align-items: center; justify-content: center; min-block-size: 48px; padding: 0 16px; margin-block-end: 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); color: var(--text-primary); font-weight: 600; cursor: pointer; }
 .mp-file input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; cursor: pointer; } .mp-file:focus-within { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 [data-visit="true"] .mp-tabs { display: none; }
+.mp #mpVehicle { margin-block-end: 10px; } .mp .mp-text { white-space: pre-line; }
