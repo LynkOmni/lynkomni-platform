@@ -8,7 +8,7 @@
    "name": "Che cos'è LynkOmni?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "LynkOmni ti aiuta a gestire la tua attività, il tuo denaro e la tua vita, tutto da un'unica app, online o offline."
+    "text": "LynkOmni la aiuta a gestire la sua attività, il suo denaro e la sua vita, tutto da un'unica app, online o offline."
    }
   },
   {
@@ -24,7 +24,7 @@
    "name": "Che cosa significano in coda, inviato, accettato, confermato e non riuscito?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Sono i cinque stati di tutto ciò che invii."
+    "text": "Sono i cinque stati di tutto ciò che invia."
    }
   },
   {
@@ -40,7 +40,7 @@
    "name": "Che cosa conserva LynkOmni sul mio dispositivo?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Solo ciò che ti mantiene connesso, le tue scelte e il lavoro che non hai ancora inviato."
+    "text": "Solo ciò che la mantiene connesso, le sue scelte e il lavoro che non ha ancora inviato."
    }
   },
   {
@@ -48,7 +48,7 @@
    "name": "Perché LynkOmni chiede il mio nome legale?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "La legge e i partner autorizzati devono sapere chi è titolare di un account. Tutti gli altri vedono solo il tuo nome visualizzato e il tuo nome utente."
+    "text": "La legge e i partner autorizzati devono sapere chi è titolare di un account. Tutti gli altri vedono solo il suo nome visualizzato e il suo nome utente."
    }
   },
   {
@@ -56,7 +56,7 @@
    "name": "Posso continuare con Google, Microsoft o Apple?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Sì. Confermi comunque il tuo numero di telefono con il suo codice e scegli il tuo nome utente."
+    "text": "Sì. Confermi comunque il suo numero di telefono con il suo codice e scelga il suo nome utente."
    }
   },
   {
@@ -64,7 +64,7 @@
    "name": "Non riesco ad accedere. Che cosa posso fare?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Scegli Non riesci ad accedere? nella schermata di accesso. Mostra i modi per rientrare che hai impostato, il più sicuro per primo."
+    "text": "Scelga Non riesce ad accedere? nella schermata di accesso. Mostra i modi per rientrare che ha impostato, il più sicuro per primo."
    }
   },
   {
@@ -88,7 +88,7 @@
    "name": "Come segnalo un problema o qualcosa di non sicuro?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Usa Segnala sull'annuncio, sul negozio, sul messaggio o sul profilo. La tua segnalazione riceve un proprio riferimento e puoi seguirne lo stato."
+    "text": "Usi Segnala sull'annuncio, sul negozio, sul messaggio o sul profilo. La sua segnalazione riceve un proprio riferimento e può seguirne lo stato."
    }
   },
   {
@@ -96,7 +96,7 @@
    "name": "Come faccio a sapere se un servizio ha un problema?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Apri status.lynkomni.com. Mostra ogni servizio per il tuo paese e ciò che funziona ancora."
+    "text": "Apra status.lynkomni.com. Mostra ogni servizio per il suo paese e ciò che funziona ancora."
    }
   },
   {
@@ -104,7 +104,7 @@
    "name": "Come parlo con una persona?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Apri una domanda qui e scegli Ho ancora bisogno di aiuto. Ciò che hai chiesto e ciò che hai letto ti accompagnano."
+    "text": "Apra una domanda qui e scelga Ho ancora bisogno di aiuto. Ciò che ha chiesto e ciò che ha letto la accompagnano."
    }
   },
   {
@@ -112,7 +112,7 @@
    "name": "Come incontro in sicurezza chi compra o vende?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Incontratevi di giorno in un luogo pubblico frequentato e controllate l'oggetto prima di pagare."
+    "text": "Si incontri di giorno in un luogo pubblico frequentato e controlli l'oggetto prima di pagare."
    }
   },
   {
@@ -128,7 +128,7 @@
    "name": "Come affitto una casa in sicurezza?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Visitate la casa e verificate di chi è prima di pagare qualsiasi cosa."
+    "text": "Visiti la casa e verifichi di chi è prima di pagare qualsiasi cosa."
    }
   },
   {
@@ -136,7 +136,7 @@
    "name": "Come tengo le scommesse sotto controllo?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Decidete prima di iniziare quanto denaro e tempo potete permettervi di perdere, e fermatevi quando ci arrivate."
+    "text": "Decida prima di iniziare quanto denaro e tempo può permettersi di perdere, e si fermi quando ci arriva."
    }
   },
   {
@@ -144,7 +144,7 @@
    "name": "Dove sono i miei soldi?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Aprite il tracciamento. Mostra a che punto è il vostro pagamento o cambio."
+    "text": "Apra il tracciamento. Mostra a che punto è il suo pagamento o cambio."
    }
   },
   {
@@ -152,7 +152,7 @@
    "name": "Posso portare i miei dati da un altro sistema?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Sì. Inviate un file e un rapporto mostra che cosa correggere prima di salvare."
+    "text": "Sì. Invii un file e un rapporto mostra che cosa correggere prima di salvare."
    }
   },
   {
@@ -160,7 +160,7 @@
    "name": "Qualcuno può vedere come ho votato?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. La vostra scelta viene chiusa a chiave sul vostro dispositivo prima dell'invio."
+    "text": "No. La sua scelta viene chiusa a chiave sul suo dispositivo prima dell'invio."
    }
   },
   {
@@ -168,7 +168,7 @@
    "name": "Una persona può rivedere una decisione che mi riguarda?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Sì. Vi risponde qualcuno che non ha preso parte alla decisione."
+    "text": "Sì. Le risponde qualcuno che non ha preso parte alla decisione."
    }
   },
   {
@@ -184,7 +184,7 @@
    "name": "Chi può vedere dove sono?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Solo le persone con cui condividete, per il tempo che scegliete."
+    "text": "Solo le persone con cui condivide, per il tempo che sceglie."
    }
   },
   {
@@ -192,7 +192,7 @@
    "name": "Come libero spazio sul telefono?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Aprite Spazio nell'app e rimuovete i servizi che non usate."
+    "text": "Apra Spazio nell'app e rimuova i servizi che non usa."
    }
   },
   {
@@ -208,7 +208,7 @@
    "name": "Come funziona LynkAssist?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Risponde usando la guida di LynkOmni e i vostri dati, e dice quanto è sicuro."
+    "text": "Risponde usando la guida di LynkOmni e i suoi dati, e dice quanto è sicuro."
    }
   },
   {
@@ -216,7 +216,7 @@
    "name": "Un controllo su di me non è stato superato. Che cosa posso fare?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Vedete che cosa non è stato superato, perché e come rimediare."
+    "text": "Veda che cosa non è stato superato, perché e come rimediare."
    }
   },
   {
@@ -224,7 +224,7 @@
    "name": "Quando viene pagata una scommessa vincente?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Quando la società di scommesse conferma il biglietto. Allora il negozio vi paga una volta."
+    "text": "Quando la società di scommesse conferma il biglietto. Allora il negozio le paga una volta."
    }
   },
   {
@@ -232,7 +232,7 @@
    "name": "Qualcuno usa il mio nome o il mio documento. Che cosa faccio?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Segnalatelo nella pagina sulla sicurezza. Se qualcuno è entrato nel vostro account, bloccatelo."
+    "text": "Lo segnali nella pagina sulla sicurezza. Se qualcuno è entrato nel suo account, lo blocchi."
    }
   },
   {
@@ -240,7 +240,7 @@
    "name": "Come segnalo un annuncio?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Scegli Segnala questo annuncio sotto l’annuncio e di’ perché."
+    "text": "Scelga Segnala questo annuncio sotto l’annuncio e dica perché."
    }
   },
   {
@@ -248,7 +248,7 @@
    "name": "Perché il mio annuncio è stato fermato?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Una persona ha accertato che violava una regola. Ti diciamo quale e perché."
+    "text": "Una persona ha accertato che violava una regola. Le diciamo quale e perché."
    }
   }
  ]

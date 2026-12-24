@@ -8,7 +8,7 @@
    "name": "¿Qué es LynkOmni?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "LynkOmni te ayuda a llevar tu negocio, tu dinero y tu vida, todo desde una sola aplicación, con o sin conexión."
+    "text": "LynkOmni le ayuda a llevar su negocio, su dinero y su vida, todo desde una sola aplicación, con o sin conexión."
    }
   },
   {
@@ -24,7 +24,7 @@
    "name": "¿Qué significan en cola, enviado, aceptado, confirmado y fallido?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Son los cinco estados de todo lo que envías."
+    "text": "Son los cinco estados de todo lo que envía."
    }
   },
   {
@@ -40,7 +40,7 @@
    "name": "¿Qué guarda LynkOmni en mi dispositivo?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Solo lo que mantiene tu sesión iniciada, tus propias elecciones y el trabajo que aún no has enviado."
+    "text": "Solo lo que mantiene su sesión iniciada, sus propias elecciones y el trabajo que aún no ha enviado."
    }
   },
   {
@@ -48,7 +48,7 @@
    "name": "¿Por qué LynkOmni pide mi nombre legal?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "La ley y los socios con licencia necesitan saber quién es titular de una cuenta. Los demás solo ven tu nombre visible y tu nombre de usuario."
+    "text": "La ley y los socios con licencia necesitan saber quién es titular de una cuenta. Los demás solo ven su nombre visible y su nombre de usuario."
    }
   },
   {
@@ -56,7 +56,7 @@
    "name": "¿Puedo continuar con Google, Microsoft o Apple?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Sí. Igualmente confirmas tu número de teléfono con su propio código y eliges tu propio nombre de usuario."
+    "text": "Sí. Igualmente confirma su número de teléfono con su propio código y elige su propio nombre de usuario."
    }
   },
   {
@@ -64,7 +64,7 @@
    "name": "No puedo iniciar sesión. ¿Qué puedo hacer?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Elige ¿No puedes iniciar sesión? en la pantalla de inicio de sesión. Muestra las formas de volver que configuraste, la más segura primero."
+    "text": "Elija ¿No puede iniciar sesión? en la pantalla de inicio de sesión. Muestra las formas de volver que configuró, la más segura primero."
    }
   },
   {
@@ -88,7 +88,7 @@
    "name": "¿Cómo informo de un problema o de algo inseguro?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Usa Denunciar en el anuncio, la tienda, el mensaje o el perfil. Tu denuncia recibe su propia referencia y puedes seguir su estado."
+    "text": "Use Denunciar en el anuncio, la tienda, el mensaje o el perfil. Su denuncia recibe su propia referencia y puede seguir su estado."
    }
   },
   {
@@ -96,7 +96,7 @@
    "name": "¿Cómo sé si un servicio tiene un problema?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Abre status.lynkomni.com. Muestra cada servicio para tu país y lo que sigue funcionando."
+    "text": "Abra status.lynkomni.com. Muestra cada servicio para su país y lo que sigue funcionando."
    }
   },
   {
@@ -104,7 +104,7 @@
    "name": "¿Cómo hablo con una persona?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Abre una pregunta aquí y elige Sigo con dudas. Lo que preguntaste y lo que leíste van contigo."
+    "text": "Abra una pregunta aquí y elija Sigo con dudas. Lo que preguntó y lo que leyó van con usted."
    }
   },
   {
