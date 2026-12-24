@@ -86,6 +86,20 @@ class PartnerHubConnect(unittest.TestCase):
         self.assertNotIn("urlopen", open(os.path.join(ROOT, "providers", "ways.py"), encoding="utf-8").read(), "a redirect is never followed")
         self.assertTrue(socket.getaddrinfo)
 
+    def test_a_call_never_uses_old_encryption(self):
+        import ssl
+        from unittest import mock
+        from providers import ways
+        seen = []
+        class Stop(Exception):
+            pass
+        def wrap(ctx, *a, **k):
+            seen.append(ctx.minimum_version)
+            raise Stop
+        with mock.patch.object(ways.socket, "create_connection"), mock.patch.object(ssl.SSLContext, "wrap_socket", wrap), self.assertRaises(Stop):
+            ways.real_call("https://ok.example.com/", {}, lambda h, p, type=None: [(0, 0, 0, "", ("8.8.8.8", p))])
+        self.assertEqual(seen, [ssl.TLSVersion.TLSv1_2])
+
     def test_a_test_says_only_what_it_proved(self):
         from providers import ways
         api = {"base_url": "https://a.example.com/", "test_path": "/ping", "secret_key": "k"}
