@@ -8,6 +8,7 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 SRC = os.path.join(ROOT, "catalog", "health.v1.json")
 TS = os.path.join(ROOT, "ts", "src", "health.generated.ts")
 DECIDES = {"prescribe", "order", "settle"}
@@ -57,6 +58,26 @@ def problems(r):
         out.append("groups below five are hidden and a critical result is called at once and again within five minutes")
     if not {"diagnose", "prescribe", "sign", "decide_claim"} <= set(r["assist"]["never"]):
         out.append("LynkAssist never diagnoses, prescribes, signs or decides a claim")
+    from core import connections  # the services a journey may name are the real ones
+    from services import billing
+    real = set(billing.SERVICES) | set(connections.PLATFORM)
+    for j, steps in r["journeys"].items():
+        for s in steps:
+            if s["person"] not in roles or (s["with"] is not None and s["with"] not in real):
+                out.append(f"journey {j}: step {s['step']} names a real service and a real role")
+            if s["with"] == "lynkbet":
+                out.append(f"journey {j}: LynkBet is never connected to health")
+        if len({s["step"] for s in steps}) != len(steps):
+            out.append(f"journey {j}: each step once")
+    if len(r["journeys"]) != 12:
+        out.append("journeys: the twelve the owner approved")
+    if set(r["journey_may_carry"]) & set(r["private_words"]["fields"]):
+        out.append("journeys: nothing private may cross to another service")
+    if r["listening"]["hours"] > 24:
+        out.append("listening: a recording is never kept longer than a day")
+    for part, who in r["assist"]["may_read"].items():
+        if not who or not set(who) <= set(roles):
+            out.append(f"assist {part}: real roles only")
     if not {"medicine_list", "critical_limits", "danger_signs", "vaccine_dates"} <= set(r["handed_in"]):
         out.append("clinical numbers and lists are handed in, never written here")
     return out
