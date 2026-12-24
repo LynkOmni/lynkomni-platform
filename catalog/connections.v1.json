@@ -1993,6 +1993,366 @@
    "planned_events": [],
    "consent": "person",
    "build_section": 7
+  },
+  {
+   "id": "medix-care-booking",
+   "from": "lynkmedix_care",
+   "to": "lynkbooking",
+   "what": "Visits, rooms and equipment are booked with a time and place only; no commission is taken for health care",
+   "events": [],
+   "planned_events": [],
+   "consent": "person",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-queue",
+   "from": "lynkmedix_care",
+   "to": "lynkqueue",
+   "what": "A ticket by number, danger first by the triage colour, never a name or an illness",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-chat",
+   "from": "lynkmedix_care",
+   "to": "lynkchat",
+   "what": "Safe messages and video visits between a patient and the care team",
+   "events": [],
+   "planned_events": [],
+   "consent": "person",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-map",
+   "from": "lynkmedix_care",
+   "to": "lynkmap",
+   "what": "Nearest open clinic, home-visit areas and outbreak counts, never a person on the map",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-motion-land",
+   "from": "lynkmedix_care",
+   "to": "lynkmotion_land",
+   "what": "The place's own ambulances and visit cars; the family sees On the way",
+   "events": [],
+   "planned_events": [],
+   "consent": "person",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-trace",
+   "from": "lynkmedix_care",
+   "to": "lynktrace",
+   "what": "Samples and medicines on the move, handed over with a code and no medicine name",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-sentry",
+   "from": "lynkmedix_care",
+   "to": "lynksentry",
+   "what": "A warm fridge or a staff alarm calls the person on duty until somebody answers",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-guard",
+   "from": "lynkmedix_care",
+   "to": "lynkguard",
+   "what": "Medical equipment that must not leave the site",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-pos",
+   "from": "lynkmedix_care",
+   "to": "lynkpos",
+   "what": "Counter sales at the pharmacy and front desk, with a care code only",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-inv",
+   "from": "lynkmedix_care",
+   "to": "lynkinv",
+   "what": "Bills with amount, day and care code, never why",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-acc",
+   "from": "lynkmedix_care",
+   "to": "lynkacc",
+   "what": "The books take each bill and payment once, never a diagnosis",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-stock",
+   "from": "lynkmedix_care",
+   "to": "lynkstock",
+   "what": "Medicines by batch and expiry, cold chain, holds and recalls",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-hr",
+   "from": "lynkmedix_care",
+   "to": "lynkhr",
+   "what": "Rosters, on-call and licences that expire; access is given only when both are in order",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-attend",
+   "from": "lynkmedix_care",
+   "to": "lynkattend",
+   "what": "Who is on duty now, for calls and cover",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-check",
+   "from": "lynkmedix_care",
+   "to": "lynkcheck",
+   "what": "Staff licences, genuine medicines and inspections",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-academy",
+   "from": "lynkmedix_care",
+   "to": "lynkacademy",
+   "what": "Required training for staff, health lessons for families",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-jobs",
+   "from": "lynkmedix_care",
+   "to": "lynkjobs",
+   "what": "Vacancies and cover shifts for licensed staff",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-school",
+   "from": "lynkmedix_care",
+   "to": "lynkschool",
+   "what": "Vaccine days and clinic notes, only what the guardian agreed to",
+   "events": [],
+   "planned_events": [],
+   "consent": "person",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-files",
+   "from": "lynkmedix_care",
+   "to": "lynkfiles",
+   "what": "Consents, policies and sealed records",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-stat",
+   "from": "lynkmedix_care",
+   "to": "lynkstat",
+   "what": "Management figures as counts, small groups hidden",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-survey",
+   "from": "lynkmedix_care",
+   "to": "lynksurvey",
+   "what": "A short survey after a visit, never after a death or a sensitive visit",
+   "events": [],
+   "planned_events": [],
+   "consent": "person",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-assist",
+   "from": "lynkmedix_care",
+   "to": "lynkassist",
+   "what": "Drafts with a source for every fact; a named person signs",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-project",
+   "from": "lynkmedix_care",
+   "to": "lynkproject",
+   "what": "Building works, audits and improvement plans with their tasks",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-property",
+   "from": "lynkmedix_care",
+   "to": "lynkproperty",
+   "what": "Clinic buildings, leases and repairs",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-cctv",
+   "from": "lynkmedix_care",
+   "to": "lynkcctv",
+   "what": "Entrances and stores only, never where care is given",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-gate",
+   "from": "lynkmedix_care",
+   "to": "lynkgate",
+   "what": "An ambulance lane and visitor passes",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-exchange",
+   "from": "lynkmedix_care",
+   "to": "lynkexchange",
+   "what": "Paying a supplier or a hospital abroad through the licensed partner",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-care-dev",
+   "from": "lynkmedix_care",
+   "to": "lynkdev",
+   "what": "Open health standards for checked partner apps, with consent for each use",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-cover-medix-care",
+   "from": "lynkmedix_cover",
+   "to": "lynkmedix_care",
+   "what": "Plans, cover checks, approvals and claims carried between clinics and insurers; only the insurer decides",
+   "events": [],
+   "planned_events": [],
+   "consent": "person",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-cover-essential",
+   "from": "lynkmedix_cover",
+   "to": "lynkessential",
+   "what": "People find cover from licensed insurers; the insurer issues it and the card shows here",
+   "events": [],
+   "planned_events": [],
+   "consent": "person",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-cover-hr",
+   "from": "lynkmedix_cover",
+   "to": "lynkhr",
+   "what": "An employer sees who is covered and the total cost, never who was ill",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-cover-crm",
+   "from": "lynkmedix_cover",
+   "to": "lynkcrm",
+   "what": "Insurers and employers as contacts; patients are never sales contacts",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-supply-medix-care",
+   "from": "lynkmedix_supply",
+   "to": "lynkmedix_care",
+   "what": "Orders, batches, short deliveries and recalls between clinics and licensed suppliers, with no patient or prescriber",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-supply-stock",
+   "from": "lynkmedix_supply",
+   "to": "lynkstock",
+   "what": "A delivery is counted into stock by batch and expiry",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-supply-trace",
+   "from": "lynkmedix_supply",
+   "to": "lynktrace",
+   "what": "The delivery is tracked and handed over with a code",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
+  },
+  {
+   "id": "medix-supply-inv",
+   "from": "lynkmedix_supply",
+   "to": "lynkinv",
+   "what": "The supplier's bill joins the order it belongs to",
+   "events": [],
+   "planned_events": [],
+   "consent": "merchant",
+   "build_section": "9C"
   }
  ],
  "journeys": [

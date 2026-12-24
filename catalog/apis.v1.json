@@ -837,6 +837,51 @@
     "webhooks"
    ],
    "own_account": true
+  },
+  {
+   "id": "medix-care",
+   "family": "lynkmedix_care",
+   "name": "LynkMedix Care API",
+   "can": "A place's own bookings, visits, stock and counts, and a person's record only with that person's yes for each use, in the open health standards; never a name with an illness, medicine or result in any notice",
+   "usage": "plan_limits",
+   "build_section": 11,
+   "scopes": [
+    "visits.read",
+    "visits.write",
+    "records.read_with_consent",
+    "counts.read"
+   ],
+   "own_account": true
+  },
+  {
+   "id": "medix-cover",
+   "family": "lynkmedix_cover",
+   "name": "LynkMedix Cover API",
+   "can": "An insurer's own plans, members, cover answers, approvals and claims; a decision is written only by the insurer; a claim sent twice is one claim",
+   "usage": "plan_limits",
+   "build_section": 11,
+   "scopes": [
+    "plans.write",
+    "members.write",
+    "cover.read",
+    "claims.read",
+    "claims.decide"
+   ],
+   "own_account": true
+  },
+  {
+   "id": "medix-supply",
+   "family": "lynkmedix_supply",
+   "name": "LynkMedix Supply API",
+   "can": "A supplier's own orders, batches, deliveries and recall notices, never a patient or a prescriber",
+   "usage": "plan_limits",
+   "build_section": 11,
+   "scopes": [
+    "orders.read",
+    "orders.write",
+    "recalls.write"
+   ],
+   "own_account": true
   }
  ],
  "paths": {

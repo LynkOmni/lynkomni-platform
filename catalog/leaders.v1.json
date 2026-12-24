@@ -5042,6 +5042,42 @@
    "johnny_tasks": [],
    "status": "compared",
    "compared": "2026-12-22"
+  },
+  {
+   "id": "lynkmedix_care",
+   "name": "LynkMedix Care",
+   "kind": "product",
+   "home_section": "9C",
+   "leader": null,
+   "sources": [],
+   "gaps": [],
+   "tasks_target": 20,
+   "johnny_tasks": [],
+   "status": "to_find"
+  },
+  {
+   "id": "lynkmedix_cover",
+   "name": "LynkMedix Cover",
+   "kind": "product",
+   "home_section": "9C",
+   "leader": null,
+   "sources": [],
+   "gaps": [],
+   "tasks_target": 20,
+   "johnny_tasks": [],
+   "status": "to_find"
+  },
+  {
+   "id": "lynkmedix_supply",
+   "name": "LynkMedix Supply",
+   "kind": "product",
+   "home_section": "9C",
+   "leader": null,
+   "sources": [],
+   "gaps": [],
+   "tasks_target": 20,
+   "johnny_tasks": [],
+   "status": "to_find"
   }
  ]
 }
