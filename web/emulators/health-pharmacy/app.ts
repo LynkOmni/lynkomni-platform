@@ -118,7 +118,7 @@ function second(): string {
   if (S.signed) return `<p class="ok">${icon("ui-check")} ${esc(t("rx_approved_by", { name: who(S.signed) }))}</p>`;
   const w = S.two;
   return card("two", t("rx_second"), !w ? `<p class="sub">${esc(t("rx_second_how"))}</p><div class="acts">${others().map((x) => `<button class="secondary" data-act="two:${x}">${esc(`${who(x)} · ${t(`role_${TEAM.find((y) => y.id === x)!.role}`)}`)}</button>`).join("")}</div>`
-    : `${pinPad({ entered: w.pin.length, length: STAFF.lengthOf(w.who), wrong: STAFF.wrong.get(w.who) ?? 0, waitLeft: Math.max(0, Math.ceil(((STAFF.waitUntil.get(w.who) ?? 0) - Date.now()) / 1000)), pictures: false, sound: GATE.sound, title: t("dk_pin_for", { name: who(w.who) }) }, t, icon)}<div class="acts"><button class="secondary" data-act="two:">${esc(t("rx_cancel"))}</button></div>`);
+    : `<div class="dk-gate">${pinPad({ entered: w.pin.length, length: STAFF.lengthOf(w.who), wrong: STAFF.wrong.get(w.who) ?? 0, waitLeft: Math.max(0, Math.ceil(((STAFF.waitUntil.get(w.who) ?? 0) - Date.now()) / 1000)), pictures: GATE.pictures, sound: GATE.sound, title: t("dk_pin_for", { name: who(w.who) }) }, t, icon)}</div><div class="acts"><button class="secondary" data-act="two:">${esc(t("rx_cancel"))}</button></div>`);
 }
 const stateTag = (r: MedRx): string => (r.asked ? tag(t("rx_waits_doctor")) : r.given.length ? tag(t("rx_owed", { n: num(r.left) })) : M.needsTwo(r.item) ? tag(t("rx_second")) : "");
 function todo(): string {
@@ -236,7 +236,7 @@ function act(a: string): void {
   const i = a.indexOf(":"), k = i < 0 ? a : a.slice(0, i), v = i < 0 ? "" : a.slice(i + 1), u = me(), f = (x: string): string => (S.f[x] ?? "").trim(), two = S.signed || undefined;
   const go = (r: { ok: boolean; why?: string }, ...clear: string[]): boolean => { if (r.ok) { done(...clear); S.signed = ""; } else refused(r.why ?? ""); return r.ok; };
   if (k === "back") { back(); return; }
-  if (k === "pin") { pinKey(v); draw(); return; }
+  if (k === "pin") { if (v === "pictures") GATE.pictures = !GATE.pictures; else if (v === "sound") GATE.sound = !GATE.sound; else pinKey(v); draw(); return; }
   if (k === "view") { fresh(); S.view = v as View; S.id = ""; }
   else if (k === "pack") { fresh(); S.view = "pack"; S.id = v; }
   else if (k === "batch") { fresh(); S.view = "batch"; S.id = v; }
