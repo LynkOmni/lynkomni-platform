@@ -397,7 +397,7 @@
 /* The plan finder on the Pricing page: ticks, plan level, the lowest price with its parts, always labelled a suggestion. */
 .ws-pfout h3 { margin: 0; font: 700 18px var(--font-heading); color: var(--text-primary); }
 .ws-pfrow { grid-template-columns: 1fr auto auto; }
-.ws-pfrow a { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--brand-ink); font-weight: 600; }
+.ws-pfrow a { display: inline-block; padding-block: 11px; min-block-size: 44px; color: var(--brand-ink); font-weight: 600; }
 [data-columns="1"] .ws-pfrow { grid-template-columns: 1fr auto auto; }
 .ws-pfnone, .ws-pfnote, .ws-pfextra { margin: 0; color: var(--text-secondary); font-size: 14px; }
 /* The product question box on the questions page. */
@@ -413,3 +413,9 @@
 [data-columns="1"] .ws-stick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; position: sticky; inset-block-end: 0; z-index: 4; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--bg-surface); border-block-start: 1px solid var(--border-subtle); }
 [data-columns="1"] .ws-stick > a, [data-columns="1"] .ws-stick > button { flex: 1 1 auto; }
 .ws-stack > .ws-wrap { display: grid; gap: 24px; }
+/* The ad policy's three lists, and Will It Work?: what the device has, then each service with its answer. */
+.ws-pocols { columns: 3 280px; column-gap: 24px; } .ws-pocols > .ws-panel { break-inside: avoid; margin-block-end: 24px; } .ws-pocols h2 { margin: 0; font: 700 20px var(--font-heading); }
+.ws-wrap > h2.ws-wkh { margin: 0 0 10px; font: 700 18px var(--font-heading); color: var(--text-primary); }
+.ws-wkrow h3 { margin: 0; font: 700 18px var(--font-heading); } .ws-wkrow h3 > a { display: inline-block; padding-block: 11px; min-block-size: 44px; color: var(--brand-ink); } .ws-wkrow p { margin: 0; }
+.ws-panel p.ws-wkok, .ws-panel p.ws-wkno { display: flex; gap: 8px; align-items: center; color: var(--text-primary); font-weight: 600; } .ws-wkrow .ic { display: inline-flex; flex: none; inline-size: 20px; block-size: 20px; } .ws-wkrow .ic svg { inline-size: 100%; block-size: 100%; } .ws-wkok .ic { color: var(--brand-ink); }
+.ws-poboxes > .ws-panel { margin-block-end: 24px; break-inside: avoid; } .ws-poboxes { columns: 2 320px; column-gap: 24px; } .ws-poboxes h2 { margin: 0 0 8px; font: 700 20px var(--font-heading); }

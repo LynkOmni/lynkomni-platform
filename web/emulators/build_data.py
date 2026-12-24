@@ -431,6 +431,21 @@ def _gone_paths():
         return list(json.load(f)["system"].get("gone", {}).get("paths", []))
 
 
+def _ad_policy():
+    """The kinds of ad by rule and how many businesses' reports pause one (catalog/ads.v1.json), for the ad policy page."""
+    with open(os.path.join(ROOT, "catalog", "ads.v1.json"), encoding="utf-8") as f:
+        a = json.load(f)
+    return {"categories": {k: a["categories"][k] for k in ("blocked", "age_sensitive", "regulated")}, "reports": a["caps"]["reports_before_pause"]}
+
+
+def _emulator_needs():
+    """What every built emulator needs from a device (catalog/emulators.v1.json), for the website's Will It Work? page."""
+    with open(os.path.join(ROOT, "catalog", "emulators.v1.json"), encoding="utf-8") as f:
+        ems = json.load(f)["emulators"]
+    return [{"id": e["id"], "service": e["service"], "touch": e["checks"]["touch"] is True, "min_short_side_px": e["needs"]["min_short_side_px"], "outputs": e["needs"]["outputs"]}
+            for e in ems if not e["planned"]]
+
+
 def _track_numbers():
     """The numbers the public tracking page opens and its host (catalog/addresses.v1.json shop_paths): never typed in a page."""
     with open(os.path.join(ROOT, "catalog", "addresses.v1.json"), encoding="utf-8") as f:
@@ -511,7 +526,7 @@ def site():
     return {"site": {"open": open_, "counts": counts, "recommended": reg["recommended_tier"]["tier"], "yearlyMonths": billing.YEARLY_MONTHS, "suite": suite, "chart": chart, "products": out, "groups": [{"id": g["id"], "label": g["label_key"], "families": g["families"]} for g in groups],
                      "pages": [{k: v for k, v in p.items() if k in ("url", "kind", "title_key", "description_key", "breadcrumb", "langs")} for p in pages if p["breadcrumb"][-1] in built],
                      "planned": sorted(p["breadcrumb"][-1] for p in pages if p["breadcrumb"][-1] not in built),
-                     "gone": _gone_paths(), "solutions": reg["solutions"]["pages"], "contacts": _site_contacts(), "apis": _api_families(), "finder": _plan_finder(), "track": _track_numbers(), "deliveryShareBps": billing.SERVICE_FEES["delivery_share_bps"], "api": {"prices": dict(billing.API_PRICES), "free": dict(billing.API_FREE_MONTHLY), "discount_bps": billing.API_BUSINESS_DISCOUNT_BPS, "family": "lynkdev", "discount_tier": "business"}, "sales": {k: reg["sales"][k] for k in ("larger_buyer", "hand_over_page", "next_pages")},
+                     "gone": _gone_paths(), "solutions": reg["solutions"]["pages"], "contacts": _site_contacts(), "apis": _api_families(), "finder": _plan_finder(), "track": _track_numbers(), "adPolicy": _ad_policy(), "runs": _emulator_needs(), "deliveryShareBps": billing.SERVICE_FEES["delivery_share_bps"], "api": {"prices": dict(billing.API_PRICES), "free": dict(billing.API_FREE_MONTHLY), "discount_bps": billing.API_BUSINESS_DISCOUNT_BPS, "family": "lynkdev", "discount_tier": "business"}, "sales": {k: reg["sales"][k] for k in ("larger_buyer", "hand_over_page", "next_pages")},
                      "storage": _storage_lite()}}
 
 

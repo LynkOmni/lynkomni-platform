@@ -210,7 +210,9 @@
   "/voting",
   "/check",
   "/verify",
-  "/map"
+  "/map",
+  "/ads/policy",
+  "/hardware/check"
  ],
  "app_paths": [
   "/accounting",
