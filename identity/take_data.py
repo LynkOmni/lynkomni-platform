@@ -55,6 +55,7 @@ class TakeData:
         if part == "sign_ins": return [{k: x[k] for k in ("site", "device_name", "place", "started")} for x in a.sessions(person, now)]
         if part == "addresses": return [{k: x[k] for k in ("label", "text", "at")} for x in a.follow.addresses(person)]
         if part == "checks": return a.p.check_cases.mine(person, now) if hasattr(a.p, "check_cases") else []
+        if part == "votes": return [{k: x[k] for k in ("vote", "when", "voted", "opens_at", "closes_at", "receipt")} for x in a.p.vote_voter.mine(person, now)] if hasattr(a.p, "vote_voter") else []
         if part in s.extra: return s.extra[part](person)
         return [{"what": x["what"], "at": x["at"]} for x in kept[part]["lines"]] if part in kept else []
 

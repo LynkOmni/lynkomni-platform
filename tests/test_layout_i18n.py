@@ -348,6 +348,8 @@ class AccountLayout(DarkPass, unittest.TestCase):
         if pg.locator('[data-act="md:looked:kept"]').count() != 1: found["my data step"] = "a changed step did not come back"
         pg.locator('input[data-act="md:memory"]').click(); check("my data memory off")
         if pg.locator('input[data-act="md:memory"]').is_checked(): found["my data tick"] = "a tick made by hand does not count"
+        pg.click('#stateButtons button[data-state="votes"]'); check("my votes"); pg.click('[data-act="mv:drop:v2"]'); check("my votes delete"); pg.click('[data-act="mv:drop:v2"]'); check("my votes deleted"); pg.click('[data-act="mv:vote:v1"]'); check("my votes open"); [x.click() for x in pg.locator(".md details summary").all()]; check("my votes questions")
+        pg.click('#stateButtons button[data-state="messages"]'); [pg.click('[data-act="pc:back"]') for _ in range(pg.locator('[data-act="pc:back"]').count())]; pg.click('[data-act="pc:open:coop"]'); check("chat vote card")
         pg.click('#stateButtons button[data-state="checks"]'); check("my checks")
         pg.click('[data-act="mc:told:"]'); check("my checks nobody chosen"); pg.click('[data-act="mc:tell:u1"]'); pg.click('[data-act="mc:told:"]'); check("my checks told")
         if pg.locator(".mc-up").count(): found["my checks tick"] = "a tick made by hand does not count"
@@ -476,6 +478,7 @@ DEVICES = {
     "mesh-relay": (["#screenA", "#screenB"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "owner-web": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "track-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "vote-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),           # build section 7 (blueprint 68.14)
     "pay-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),            # build section 7 (blueprint 67.9, 67.10)
     "status-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 6
     "shop-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),            # build section 7 (blueprint 104)

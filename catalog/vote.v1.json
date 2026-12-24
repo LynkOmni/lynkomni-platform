@@ -341,6 +341,17 @@
    "problem": "/problem",
    "rule": "A private code travels only after the # of an address, so no server log or other site ever sees it."
   },
+  "helper": {
+   "rule": "LynkAssist's LynkVote skill for voters: it explains voting and lists the person's own votes. It never suggests a choice, never asks how somebody voted, never gives or takes a code, and never casts a ballot.",
+   "topics": [
+    { "id": "seen", "q": "vt_ask_seen", "a": "vt_secret" },
+    { "id": "change", "q": "vt_ask_change", "a": "vt_ask_change_a" },
+    { "id": "arrived", "q": "vt_ask_arrived", "a": "vt_ask_arrived_a" },
+    { "id": "code", "q": "vt_lost", "a": "vt_ask_code_a" },
+    { "id": "who", "q": "vt_ask_who", "a": "vt_ask_who_a" },
+    { "id": "pressure", "q": "vt_press", "a": "vt_press_note" }
+   ]
+  },
   "looks": {
    "stops": [
     "too_many",
@@ -442,7 +453,7 @@
    ],
    "most_for_one": 100,
    "free_a_day": 1,
-   "rule": "A contest is never called an election. A paid vote counts only when the payment provider confirms it, a failed one is never counted, and money can never buy a vote in anything that is not a contest."
+   "rule": "A contest is never called an election. A paid vote counts only when the payment provider confirms it, a failed one is never counted, one confirmed only after the close is owed back in full, and money can never buy a vote in anything that is not a contest."
   },
   "results": {
    "states": [

@@ -1,7 +1,8 @@
 /** LynkVote's counting methods (VOTE UPDATE, master blueprint 68.5; section 4 step E1): the TypeScript port of core/vote_count.py,
  *  checked against contract/vectors/vote.v1.json. Whole numbers and exact fractions only (BigInt); ties broken by the published
  *  draw (SHA-256 of the vote's seed and each candidate's id); "what if" is always labelled and never the official result. */
-import { hex, sha256 } from "./votecrypto.js";
+import { sha256 } from "./sha256.js";
+import { hex } from "./votecrypto.js";
 import { VOTE } from "./vote.generated.js";
 
 // ---- exact fractions ---------------------------------------------------------------------------------------------------------

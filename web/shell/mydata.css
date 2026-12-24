@@ -11,3 +11,8 @@
 .md-ticks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); column-gap: 12px; } .md-take h2 { font-size: 1.05rem; }
 .md-take .bd-file { position: absolute; inline-size: 1px; block-size: 1px; min-block-size: 0; padding: 0; opacity: 0; overflow: hidden; clip-path: inset(50%); } .md-take .bd-upload { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; } .md-take .bd-file:focus-visible + .bd-upload { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .md-next { margin-block: 12px; }
+.md-list:has(> li:only-child) { columns: auto; }   /* a single card takes the whole width */
+/* My votes: LynkAssist's answers and the invitation card in a chat (ts/src/myvotes.ts) */
+.mv-ask { display: flex; align-items: center; gap: 8px; } .mv-ask svg { flex: none; inline-size: 20px; block-size: 20px; }
+.md details { border-block-start: 1px solid var(--border-subtle); padding-block: 4px; } .md summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 600; } .md details p { padding-block-end: 8px; }
+.mv-card { display: grid; gap: 6px; justify-items: start; min-inline-size: 0; overflow-wrap: anywhere; }

@@ -128,6 +128,31 @@
    "expect": "fixed"
   },
   {
+   "kind": "votes",
+   "days": null,
+   "expect": "fixed"
+  },
+  {
+   "kind": "votes",
+   "days": 0,
+   "expect": "fixed"
+  },
+  {
+   "kind": "votes",
+   "days": 30,
+   "expect": "fixed"
+  },
+  {
+   "kind": "votes",
+   "days": 90,
+   "expect": "fixed"
+  },
+  {
+   "kind": "votes",
+   "days": 365,
+   "expect": "fixed"
+  },
+  {
    "kind": "sign_ins",
    "days": null,
    "expect": "fixed"
@@ -251,6 +276,16 @@
   },
   {
    "kind": "checks",
+   "one": true,
+   "expect": false
+  },
+  {
+   "kind": "votes",
+   "one": false,
+   "expect": false
+  },
+  {
+   "kind": "votes",
    "one": true,
    "expect": false
   },
@@ -805,6 +840,7 @@
     "memory",
     "messages",
     "checks",
+    "votes",
     "sign_ins",
     "orders",
     "addresses"

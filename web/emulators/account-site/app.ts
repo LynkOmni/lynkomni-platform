@@ -67,6 +67,8 @@ import type { PcLook } from "../../../ts/src/personchats.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { SavedShelf, spListHtml, spReadHtml } from "../../../ts/src/savedposts.js";
 import type { SpAnswer, SpLook } from "../../../ts/src/savedposts.js";
+import { MyVotes, myVotesHtml, voteCardHtml } from "../../../ts/src/myvotes.js";
+import type { MvLook, MvVote } from "../../../ts/src/myvotes.js";
 import { MyChecks, mcDoc, myChecksHtml } from "../../../ts/src/mychecks.js";
 import type { McLook } from "../../../ts/src/mychecks.js";
 import { MyDataPage, myDataHtml } from "../../../ts/src/mydata.js";
@@ -410,6 +412,13 @@ const MCK = new MyChecks([
   [{ kind: "check_request", at: mcDay(0), name: "Mama's Kitchen" }, { kind: "check_dispute_open", at: mcDay(-1), day: mcDay(3) }, { kind: "check_not_passed", at: mcDay(-6) }, { kind: "check_paper_ending", at: mcDay(-9), day: mcDay(21) }],
   new YesAnswer((code) => { const q = { ADUT: { question: "adult", can: true }, WXRK: { question: "work", can: true }, QUAL: { question: "qualified", can: false } }[code.slice(0, 4)]; return q ? { name: "Corner Shop", handle: "corner.shop", country: S.country === "sample" ? "" : S.country, ...q } : null; }, () => true, ["ADUT-2345-6789", "WXRK-2345-6789", "QUAL-2345-6789"]));   // sample codes ADUT, WXRK and QUAL; in use the cloud reads the code (services/check_yes.py)
 const mcLook = (): McLook => ({ t, esc, icon, prefix: "mc:", usd: spLook().usd, lang: isTest() ? "en" : S.lang, day: (iso) => dateOf(Date.parse(iso) / 1000) });
+// My votes (LynkVote, VOTE UPDATE 68.14): sample votes of this person; in use the cloud sends them (services/vote_voter.py mine)
+const MV = new MyVotes([
+  { id: "v1", title: "av_eg_chair", from: "Hillside Cooperative", when: "open", opens: Date.now() - 86_400_000, closes: Date.now() + 2 * 86_400_000, voted: false, again: true, receipt: null, results: false },
+  { id: "v2", title: "av_eg_sunday", from: "Blue Bird School", when: "open", opens: Date.now() - 86_400_000, closes: Date.now() + 86_400_000, voted: true, again: true, receipt: "3f9a0c2e81bd4476a90e5b1c7d2f6083", results: false },
+  { id: "v3", title: "av_eg_project", from: "Green Market", when: "closed", opens: Date.now() - 20 * 86_400_000, closes: Date.now() - 12 * 86_400_000, voted: true, again: true, receipt: null, results: true }]);
+const mvLook = (): MvLook => ({ t, esc, icon, prefix: "mv:", when: (at) => dateOf(at / 1000) }), mvIn = (x: MvVote): MvVote => ({ ...x, title: t(x.title) });
+const mvPage = (): string => myVotesHtml(Object.assign(Object.create(MV) as MyVotes, { list: MV.list.map(mvIn) }), mvLook());
 // LynkID: what LynkOmni keeps about this person and the privacy checkup (ts/src/mydata.ts); in use the cloud sends it (identity/my_data.py kept and checkup)
 let MD_MEM = [{ id: "1", what: "pd_eg_shop", at: T_NOW() - 30 * DAY }, { id: "2", what: "pd_eg_short", at: T_NOW() - 90 * DAY }];
 const mdSafe = (m: { id: string }): boolean => { const l = S.lines.find((x) => m.id.startsWith(`${x.nid}-`)); return !!l && !l.read && ["security", "safety"].includes(MESSAGES.kinds[l.kind]?.area ?? ""); };   // a safety message not read yet stays
@@ -418,7 +427,7 @@ const MDP = new MyDataPage({
   assist: { lines: () => S.history.map((h) => ({ id: String(h.at), what: t(ASSIST_DEMO[h.action] ?? h.action), at: h.at / 1000 })), drop: (id) => mdDrop(S.history, (h) => String(h.at) !== id) },
   memory: { lines: () => MD_MEM.map((m) => ({ ...m, what: t(m.what) })), drop: (id) => { const n = MD_MEM.length; MD_MEM = MD_MEM.filter((m) => m.id !== id); return MD_MEM.length < n; } },
   messages: { lines: () => [...S.sent].sort((a, b) => b.at - a.at).map((m) => ({ id: m.id.replace(/:/g, "."), what: t(m.title), at: m.at / 1000, stays: mdSafe(m) })), drop: (id) => mdDrop(S.sent, (m) => m.id.replace(/:/g, ".") !== id || mdSafe(m)) },
-  searches: { clear: () => clearKept("recent_searches") }, checks: { count: () => MCK.list.length }, sign_ins: { count: () => S.sessions.length }, orders: {},
+  searches: { clear: () => clearKept("recent_searches") }, checks: { count: () => MCK.list.length }, votes: { count: () => MV.list.length }, sign_ins: { count: () => S.sessions.length }, orders: {},
 }, (step, page) => {
   const live = S.consents.filter((c) => !c.withdrawn && c.expires > T_NOW());
   if (step === "sharing") return { lines: live.map((c) => t(`role_${c.scope}`)), marks: live.map((c) => `${c.scope}:${c.grantee}`) };
@@ -431,7 +440,7 @@ const MDP = new MyDataPage({
 // LynkID: the file a person takes away, choices that follow them and saved addresses (ts/src/takedata.ts); in use the cloud makes the file (identity/take_data.py)
 const TKD = new TakeData([{ id: "a0", label: "home", text: "KG 7 Ave, Kigali" }]);
 const tkRows = (): Record<string, unknown> => ({ profile: { lynkid: LYNKID, username: S.signUp.username || "grace.k", display_name: t("person_name"), language: S.lang }, settings: { choices: { language: isTest() ? "en" : S.lang, theme: S.theme }, keep_days: { assist: MDP.days("assist"), messages: MDP.days("messages") }, assist_memory: MDP.memoryOn },
-  sharing: S.consents, assist: MDP.lines("assist"), memory: MDP.lines("memory"), messages: MDP.lines("messages"), checks: MCK.list.map((c) => ({ business: c.name, state: c.state })), sign_ins: S.sessions.map((x) => ({ site: x.site, device: t(x.device), at: x.at })), orders: [], addresses: TKD.addresses.map(({ label, text }) => ({ label, text })) });
+  sharing: S.consents, assist: MDP.lines("assist"), memory: MDP.lines("memory"), messages: MDP.lines("messages"), checks: MCK.list.map((c) => ({ business: c.name, state: c.state })), votes: MV.list.map((x) => ({ vote: t(x.title), from: x.from, voted: x.voted, receipt: x.receipt })), sign_ins: S.sessions.map((x) => ({ site: x.site, device: t(x.device), at: x.at })), orders: [], addresses: TKD.addresses.map(({ label, text }) => ({ label, text })) });
 async function takeFile(to: "make" | "send"): Promise<void> {
   const now = T_NOW(); record("DataRequestOpened", "server", { due_at: now }); record("DataRequestReady", "server", { expires_at: now + 7 * DAY });
   const data = await tdFile(tkRows(), [...TKD.parts], (p) => t(tdPartWord(p)), isTest() ? "en" : S.lang, document.querySelector("#display")?.getAttribute("dir") === "rtl" ? "rtl" : "ltr", new Date().toISOString().slice(0, 19) + "Z");
@@ -458,7 +467,7 @@ const turned = (): boolean => S.testSize === "phone_side" && S.size === "phone";
 const pageLayout = () => layoutFor(DEVICES, { interface: S.choice?.interface ?? "universal", ...(turned() ? { width: 844, height: 390 } : { width: { computer: 1280, tablet: 800, phone: 390 }[S.size] ?? 1280, height: { computer: 800, tablet: 1280, phone: 844 }[S.size] ?? 800 }) });
 const placeMenu = (look: "row" | "column" | "list"): string => placeMenuHtml(personLook(), { page: S.screen, look, of: (p) => ({ label: t(`page_${p}`), icon: PAGE_ICON[p as Page] ?? "ui-grid" }) });
 const PAGE_ICON: Record<Page, string> = { overview: "ui-home", profile: "ui-user", security: "ui-lock", businesses: "ui-grid", orders: "ui-cart", transactions: "ui-receipt", wallet: "ui-pay-wallet", billing: "ui-pay-card", memberships: "ui-check", privacy: "ui-doc", permissions: "ui-lock", notifications: "ui-bell", support: "ui-info", payslips: "ui-doc", payments: "ui-pay-instant", start: "ui-bolt", storefront: "ui-cart", trips: "ui-globe", collect: "ui-qr", messages: "product-chat", assist: "product-assist",
-  attendance: "product-attend", tickets: "product-queue", answers: "product-survey", panel: "product-survey", invoices: "product-inv", buyers: "product-stock", scan: "ui-qr", me: "ui-user", saved: "ui-doc", checks: "ui-check" };
+  attendance: "product-attend", tickets: "product-queue", answers: "product-survey", panel: "product-survey", invoices: "product-inv", buyers: "product-stock", scan: "ui-qr", me: "ui-user", saved: "ui-doc", checks: "ui-check", votes: "product-vote" };
 const screenPath = (): string => (S.screen === "signin" ? "/sign-in" : S.screen === "signup" ? "/sign-up" : S.screen === "recover" ? "/recover" : S.screen === "pay" ? "/pay" : pagePath(S.screen));
 const sync = (): SyncInfo => ({ link: S.link, pending: S.pending, lastSync: S.lastSync, dataSaver: false, forcedOffline: false });
 const statePic = (kind: StateKind): Pic | null => {
@@ -479,6 +488,7 @@ const PC = {
   threads: [
     { id: "support", business: "lynksupport", name: "LynkSupport", support: true, startedBy: "me", orders: 0, unread: 0, msgs: [pcSample("s1", true, "customer", "ch_c_order", 4320), pcSample("s2", false, "assistant", "ch_assist_order", 4319)] },
     { id: "kitchen", business: "mamas.kitchen", name: "Mama's Kitchen", verified: true, startedBy: "me", orders: 2, unread: 1, msgs: [pcSample("k1", true, "customer", "ch_hint_message", 95), pcSample("k2", false, "business", "ch_sample_reply", 90)] },
+    { id: "coop", business: "hillside.coop", name: "Hillside Cooperative", startedBy: "business", orders: 1, unread: 1, msgs: [{ ...pcSample("h1", false, "business", "", 40), card: { kind: "vote_invitation", label: "v1" } }] },
     { id: "copy", business: "mamas_kitchen", name: "Mamas Kitchen", startedBy: "business", orders: 0, unread: 1, msgs: [pcSample("c1", false, "business", "pc_sample_open", 30)] },
   ] as PcThread[],
   muted: {} as Record<string, string | null>, stopped: new Set<string>(), blocked: new Set<string>(), reported: new Set<string>(), seq: 0,
@@ -487,7 +497,7 @@ const pcText = (x: string): string => (/^(ch|pc)_[a-z_]+$/.test(x) ? t(x) : x);
 const pcOnline = (): boolean => S.link !== "offline";
 const pcChip = (s: UserState): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
 const pcLook = (): PcLook => ({ t, icon: (id, cls) => icon(id, cls), chip: pcChip, clock: (at) => whenOf(at / 1000), esc, btn: { primary: "primary", secondary: "secondary" }, online: pcOnline(),
-  card: (kind) => `<span class="pc-card">${icon(kind === "photo" ? "ui-doc" : "ui-mic")}<span>${esc(t(`pc_card_${kind}`))}</span></span>`,
+  card: (kind, label) => kind === "vote_invitation" && MV.list.some((x) => x.id === label) ? `<span class="pc-card">${icon("product-vote")}${voteCardHtml(mvIn(MV.list.find((x) => x.id === label)!), mvLook())}</span>` : `<span class="pc-card">${icon(kind === "photo" ? "ui-doc" : "ui-mic")}<span>${esc(t(`pc_card_${kind}`))}</span></span>`,
   reducedMotion: S.mode === "lite" || matchMedia("(prefers-reduced-motion: reduce)").matches });
 const pcOpen = (): PcThread | undefined => PC.threads.find((x) => x.id === S.pcThread);
 /** Online, a queued message leaves the device (sent); the cloud alone then says it reached the other side (accepted). */
@@ -570,7 +580,7 @@ function authRecover(): string { wySync(); return `${authMark()}<div class="wy-s
 const SCAN_SAMPLES = [
   { kind: "pay", text: "https://pay.lynkomni.com/listings/LOLST-2026-1222-0014" }, { kind: "collect", text: "https://shop.lynkomni.com/track/LOSHP-2026-1222-0030" },
   { kind: "join_queue", text: "https://shop.lynkomni.com/mamas.kitchen/queue" }, { kind: "connect_emulator", text: "https://app.lynkomni.com/business/emulators?code=K7M2QX" },
-  { kind: "open", text: "https://shop.lynkomni.com/track/LOORD-2026-1222-0048" }];
+  { kind: "open_ballot", text: "https://vote.lynkomni.com/ballot#k3Jd-88xQ_2" }, { kind: "open", text: "https://shop.lynkomni.com/track/LOORD-2026-1222-0048" }];
 /** The country's own ways to pay from its pack, never cash (a remote payment). */
 const payWays = () => paymentOptions(pack(), pack().sample).map((m) => ({ id: m.id, label: `ft_pm_${m.id}` in EN ? t(`ft_pm_${m.id}`) : m.label, icon: m.icon }));   // brands stay names; the general ways are translated
 let CAM: { stream: MediaStream; stop: () => void } | null = null;
@@ -597,7 +607,7 @@ function openCode(r: CodeRead): void {
   record("CodeOpened", "device", { kind: r.kind, host: r.host, path: r.path });
   S.scan = { text: "", read: null, camera: "off" };
   if (r.kind === "pay") { S.pay = { step: "review", way: "", ref: r.value, at: 0 }; S.screen = "pay"; }
-  else S.screen = r.kind === "collect" ? "collect" : r.kind === "join_queue" ? "tickets" : r.kind === "connect_emulator" ? "businesses" : r.path.startsWith("/track/") ? "orders" : "overview";
+  else S.screen = r.kind === "collect" ? "collect" : r.kind === "join_queue" ? "tickets" : r.kind === "connect_emulator" ? "businesses" : r.kind === "open_ballot" ? "votes" : r.path.startsWith("/track/") ? "orders" : "overview";
 }
 function paySend(): void {
   if (S.pay.step !== "review" || S.link === "offline") return;
@@ -618,6 +628,7 @@ function page(): string {
     case "signup": return authSignUp();
     case "recover": return authRecover();
     case "checks": return `${pageTitle("checks")}${myChecksHtml(MCK, mcLook())}`;
+    case "votes": return `${pageTitle("votes")}${mvPage()}`;
     case "saved": return `${pageTitle("saved")}<div class="sp">${SPV.open ? spReadHtml(spView(), spLook()) : spListHtml(spView(), spLook())}</div>`;
     case "scan": return `${pageTitle("scan")}${oneScanHtml(personLook(), { ...S.scan, online: S.link !== "offline", samples: SCAN_SAMPLES })}`;
     case "me": return `${pageTitle("me")}<div class="card"><h2>${esc(t("person_name"))}</h2><p class="muted"><span dir="ltr">@${esc(S.signUp.username || "grace.k")}</span></p><div class="lynkid-box"><span>${esc(maskId(LYNKID))}</span></div></div>${S.size === "computer" ? "" : `<div class="card pn-mecard">${placeMenu("list")}</div>`}`;
@@ -936,6 +947,7 @@ function act(a: string): void {
       draw(); return;
     }
     case "md": MDP.act(v, S.link !== "offline"); draw(); return;   // LynkID: what is kept, deleted by the person
+    case "mv": { const [what = "", id = ""] = v.split(":"), to = MV.act(what, id, S.link !== "offline"); if (S.screen === "messages") S.screen = "votes"; if (to) record("PageOpened", "device", { address: to }); draw(); return; }   // My votes: the ballot opens at vote.lynkomni.com
     case "mc": { const [what = "", id = ""] = v.split(":"), out = OUTPUT_KINDS.find((x) => x === id); if (what === "out" && out) { deliverOutput(mcDoc(MCK, mcLook(), t("page_checks"), isTest() ? "en" : S.lang, document.querySelector("#display")?.getAttribute("dir") === "rtl" ? "rtl" : "ltr"), out); return; } MCK.act(what, id, S.link !== "offline"); draw(); return; }   // My checks: every act is the person's own
     case "scan": {
       const [what = "", x = ""] = v.split(":");

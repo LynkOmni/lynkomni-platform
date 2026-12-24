@@ -76,6 +76,7 @@ class MyData:
             i = k["id"]; lines = s.joined[i][0](person) if i in s.joined else []
             count = {"sign_ins": lambda: s.db.execute("select count(*) from acct_sessions where person=?", (person,)).fetchone()[0]}.get(i, lambda: len(lines))()
             if i == "checks" and hasattr(s.a.p, "check_cases"): count = len(s.a.p.check_cases.mine(person, now))
+            if i == "votes" and hasattr(s.a.p, "vote_voter"): count = len(s.a.p.vote_voter.mine(person, now))
             out.append({"kind": i, "place": k["place"], "count": None if k["place"] == "device" or i == "orders" else count, "delete": k["delete"], "page": k.get("page"), "days": s.days(person, i), "choices": k["days"], "why": k["why"], "lines": lines if k["delete"] == "item" else []})
         return out
 

@@ -132,7 +132,7 @@ def build():
         e["schema_version"] = 19
     # the cards and tracking kinds added in build section 4B join here; older versions keep the lists they were published with
     with open(os.path.join(CAT, "chat.v1.json"), encoding="utf-8") as f:
-        cards = list(json.load(f)["cards"]["kinds"])
+        cards = [k for k, c in json.load(f)["cards"]["kinds"].items() if not c.get("contract_since")]
     enum = v["events"]["ConversationCardSent"]["payload"]["properties"]["card"]["enum"]
     enum += [k for k in cards if k not in enum]
     with open(os.path.join(CAT, "tracking.v1.json"), encoding="utf-8") as f:

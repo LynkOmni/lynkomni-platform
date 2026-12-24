@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "source",
+ "kept_in_english": [],
+ "lang": "en",
+ "native": "English",
+ "source_sha256": "7abfee904a4377921a59cda6029ced756f0bf528f43270069ae071057db023f5",
+ "texts": {
+  "title": "Vote page",
+  "vp_chair": "Choose the new chair",
+  "vp_con": "Best market stall",
+  "vp_motion": "Open on Sundays",
+  "vp_no": "No",
+  "vp_order": "Which project first?",
+  "vp_pet": "A safe crossing by the school",
+  "vp_pet_text": "Children cross a busy road every morning.",
+  "vp_r_against": "Staff need a day of rest.",
+  "vp_r_for": "Families are free that day.",
+  "vp_s1": "More evening classes",
+  "vp_s2": "Lower yearly fees",
+  "vp_s3": "A new playground",
+  "vp_yes": "Yes"
+ }
+}

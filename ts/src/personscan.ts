@@ -7,9 +7,9 @@ import { PERSON } from "./person.generated.js";
 import { ALPHABET, CODE_LENGTH } from "./queue.js";
 import { check } from "./usernames.js";
 
-export type ScanKind = "pay" | "collect" | "join_queue" | "connect_emulator" | "open" | "outside" | "unknown";
+export type ScanKind = "pay" | "collect" | "join_queue" | "connect_emulator" | "open_ballot" | "open" | "outside" | "unknown";
 export type PayStep = "review" | "waiting" | "done" | "failed";
-export interface ScanCode { kind: string; host: string; path: string; query?: string; offline: boolean }
+export interface ScanCode { kind: string; host: string; path: string; query?: string; private?: boolean; offline: boolean }
 export interface PersonRegister {
   places: Record<string, readonly string[]>;
   scan: { rule: string; max_length: number; open_hosts: readonly string[]; codes: readonly ScanCode[]; planned: Record<string, string>; results: readonly string[] };
@@ -18,6 +18,7 @@ export interface PersonRegister {
 export interface CodeRead { kind: ScanKind; host: string; path: string; value: string; look_alike: boolean }
 
 const NO: CodeRead = { kind: "unknown", host: "", path: "", value: "", look_alike: false };
+const PRIVATE = /^[A-Za-z0-9._-]{4,200}$/;
 const ADDRESS = /^(?:https:\/\/)?([a-z0-9.-]+)((?:\/[a-z0-9._-]*)*)(?:\?([a-z0-9=_-]+))?$/i;
 
 /** The bottom-bar place a page belongs to, or null. */
@@ -44,13 +45,19 @@ function matchShape(pattern: string, text: string): [string, string][] | null {
 export function readCode(raw: string | null | undefined): CodeRead {
   const text = (raw ?? "").trim(), S = PERSON.scan;
   if (!text || text.length > S.max_length) return NO;
+  const cut = text.indexOf("#");
+  if (cut >= 0) {                                     // a ballot's private code stands only after the #, and is never given back
+    const w = ADDRESS.exec(text.slice(0, cut)), at = w?.[1]?.toLowerCase() ?? "";
+    if (w && !w[3] && PRIVATE.test(text.slice(cut + 1)) && S.codes.some((c) => c.private && c.host === at && c.path === w[2])) return { ...NO, kind: "open_ballot", host: at, path: w[2] ?? "" };
+    return w && S.open_hosts.includes(at) ? NO : outsideOf(text);
+  }
   const m = ADDRESS.exec(text), host = m?.[1]?.toLowerCase() ?? "";
   if (m && S.open_hosts.includes(host)) {
     const path = m[2] || "/", query = m[3] ?? "";
     if (path.includes("//") || path.split("/").some((seg) => seg === "." || seg === "..")) return NO;
     let damaged = false;
     for (const c of S.codes) {
-      if (c.host !== host || !!c.query !== !!query) continue;
+      if (c.private || c.host !== host || !!c.query !== !!query) continue;
       const got = matchShape(c.path, path), more = c.query ? matchShape(c.query, query) : [];
       if (!got || !more) continue;
       const tokens = [...got, ...more];
@@ -59,6 +66,9 @@ export function readCode(raw: string | null | undefined): CodeRead {
     }
     return query || damaged ? NO : { ...NO, kind: "open", host, path };
   }
+  return outsideOf(text);
+}
+function outsideOf(text: string): CodeRead {
   const out = classifyLink(text);
   return out.ok && out.host && !out.inside ? { ...NO, kind: "outside", host: out.shown, look_alike: out.look_alike } : NO;
 }

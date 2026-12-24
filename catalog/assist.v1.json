@@ -1994,6 +1994,24 @@
    "offline": "never"
   },
   {
+   "id": "vote_help",
+   "area": "voting",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 7,
+   "status": "built",
+   "note": "LynkAssist's LynkVote skill for voters (row 75.9; services/assist_account.py on catalog/vote.v1.json voter.helper): explains voting and lists the person's own votes with their times; it never suggests a choice, asks how somebody voted, gives or takes a code, or casts a ballot",
+   "offline": "device"
+  },
+  {
    "id": "check_draft_flow",
    "area": "checks",
    "class": "B",

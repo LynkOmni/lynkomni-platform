@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "5914bc9e3f3ff0d4a1db85ee8a75dae6f9aa3367946a777f08928970340720ea",
+ "source_sha256": "94313a1199d8ac1ceccc5e27370e39be5fcc20535fb6489f305ca8ba25b37fba",
  "texts": {
   "pn_address": "A kód alatti cím",
   "pn_camera_on": "Kód keresése.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "Az eszköz csatlakoztatása egy vállalkozáshoz",
   "pn_k_join_queue": "Beállás a sorba",
   "pn_k_open": "LynkOmni-oldal megnyitása",
+  "pn_k_open_ballot": "Szavazólap megnyitása",
   "pn_k_pay": "Fizetés",
   "pn_needs_net": "A folytatáshoz csatlakozzon az internethez. A kód itt marad.",
   "pn_no_camera": "A kamera itt nem tud kódot olvasni. Írja be a kód alatt látható címet.",

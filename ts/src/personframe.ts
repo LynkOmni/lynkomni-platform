@@ -38,7 +38,7 @@ export function placeMenuHtml(look: PersonLook, o: { page: string; look: "row" |
 }
 
 export interface ScanView { text: string; read: CodeRead | null; camera: "off" | "on" | "none"; online: boolean; samples: readonly { kind: string; text: string }[] }
-const SCAN_ICON: Record<string, string> = { pay: "ui-pay-card", collect: "ui-cart", join_queue: "product-queue", connect_emulator: "ui-grid", open: "ui-globe" };
+const SCAN_ICON: Record<string, string> = { pay: "ui-pay-card", collect: "ui-cart", join_queue: "product-queue", connect_emulator: "ui-grid", open_ballot: "product-vote", open: "ui-globe" };
 
 function readHtml(look: PersonLook, v: ScanView): string {
   const { t } = look, r = v.read;

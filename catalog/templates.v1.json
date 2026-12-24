@@ -503,6 +503,7 @@
   "sentry-control-room": "device",
   "motion-dispatch-desk": "device",
   "pay-page": "page",
+  "vote-page": "page",
   "support-page": "page",
   "safety-page": "page",
   "shop-page": "page"

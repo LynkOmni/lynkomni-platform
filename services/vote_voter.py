@@ -103,10 +103,10 @@ class VoterSide:
     def lost(s, m, vid, ref, contact, device, now=None):
         """The same answer for everyone. A new code goes only to the contact already on the roll, never to one typed here."""
         same, now = {"answer": "if_it_matches"}, s._now(now); v = s.v.votes.get(vid)
-        if not v or v["merchant"] != m or not s._limit("lost", f"{vid}|{ref}", RULES["lost_code"]["most_a_day"], now) or not s._limit("lost_device", device, 3 * RULES["lost_code"]["most_a_day"], now): return same
+        if not v or v["merchant"] != m or not s._limit("lost_device", device, 3 * RULES["lost_code"]["most_a_day"], now): return same
         place = next((x for x in v["roll"] if x["ref"] == ref), None); typed = str(contact).strip().lower()
         to = next((r for f, r in (place or {}).get("vault", {}).items() if f in ("email", "phone") and s.p.vault.get(r).strip().lower() == typed), None) if place else None
-        if not to or v["state"] not in ("roll_ready", "open"): return same
+        if not to or v["state"] not in ("roll_ready", "open") or not s._limit("lost", f"{vid}|{ref}", RULES["lost_code"]["most_a_day"], now): return same      # only right tries count, so a stranger cannot lock anyone out
         used = any(x["ref"] == ref and x["used"] is True and not x.get("pressure") for k, x in s.v.voters.items() if k.startswith(vid + "|"))
         if used and not v["rules"]["vote_again"]: s.outbox.append({"to": to, "kind": "already_voted", "vote": vid}); return same
         s.outbox.append({"to": to, "kind": "new_code", "vote": vid, "code": s._new_code(m, vid, ref, "lost")}); return same
@@ -142,7 +142,7 @@ class VoterSide:
         if not sh: raise PermissionError("no code sheet")
         row = sh["rows"].get(R.sheet_print(vid, sh["sheet"], choice_code))
         if not row: raise ValueError("no such code on the sheet")
-        receipt = s.v.cast_as(m, vid, key, row["ballot"], "online_link" if "online_link" in v["rules"]["ways"] else v["rules"]["ways"][0]); return {"receipt": receipt, "check": R.open_number(vid, sh["sheet"], choice_code, row["sealed"])}
+        receipt = s.v.cast_as(m, vid, key, row["ballot"], "online_link" if "online_link" in v["rules"]["ways"] else v["rules"]["ways"][0], sheet=True); return {"receipt": receipt, "check": R.open_number(vid, sh["sheet"], choice_code, row["sealed"])}
 
     # ---- passing a vote on -----------------------------------------------------------------------------------------------------------
     def pass_to(s, m, vid, code, to_ref):
@@ -179,6 +179,11 @@ class VoterSide:
         x = s.mine_.get(f"{person}|{vid}")
         if not x or not s.check(vid, receipt)["on_list"]: return False
         x["receipt"] = receipt; return True
+    def forget_receipt(s, person, vid):
+        """The person deletes a receipt they kept. Their vote stays as it is."""
+        x = s.mine_.get(f"{person}|{vid}")
+        if not x or not x["receipt"]: return False
+        x["receipt"] = None; return True
     def mine(s, person, now=None):
         """What is on my ballot: every vote this person is on the roll for, what waits for them first."""
         now, out = s._now(now), []
@@ -251,24 +256,25 @@ class VoterSide:
         x["state"] = to
 
     # ---- contests ----------------------------------------------------------------------------------------------------------------------
+    def _running(s, v, now): return v["state"] == "open" and R.window(v["rules"].get("opens_at"), v["rules"].get("closes_at"), s._now(now)) == "open"
     def buy(s, m, vid, person, candidate, count, price_minor, currency, now=None):
         """Paid contest votes: asked now, counted only when the provider confirms. Never for anything but a contest."""
         v, d = s.v._vote(m, vid), RULES["contest"]; r = v["rules"]
         if r["kind"] not in d["kinds"]: raise PermissionError("money can never buy a vote here")
-        if v["state"] != "open" or candidate not in r["candidates"]: raise PermissionError("not open")
+        if not s._running(v, now) or candidate not in r["candidates"]: raise PermissionError("not open")
         if any(isinstance(x, bool) or not isinstance(x, int) or x < 1 for x in (count, price_minor)): raise ValueError("whole numbers only")
         who = _d("contest", vid, person); had = sum(x["count"] for _, x in s.buys.items() if x["who"] == who and x["state"] != "failed")
         if had + count > d["most_for_one"]: raise PermissionError("most_for_one")
         if not providers.ready("paylinks", s.p.c.profile(m)["country"])[0]: raise PermissionError("coming_soon")
         i = secrets.token_hex(8); s.buys.put(i, {"vid": vid, "who": who, "candidate": candidate, "count": count, "amount": count * price_minor, "currency": currency, "state": "sent", "at": s._now(now)}); return i
-    def provider_answer(s, i, ok):
-        """Written by the cloud alone, once; a repeat changes nothing."""
+    def provider_answer(s, i, ok, now=None):
+        """Written by the cloud alone, once; a repeat changes nothing. Money confirmed only after the close buys nothing: it is owed back."""
         x = s.buys[i]
         if x["state"] != "sent": return False
-        x["state"] = "confirmed" if ok else "failed"; return True
+        x["state"] = "failed" if not ok else "confirmed" if s._running(s.v.votes.get(x["vid"]), now) else "refund_due"; return True
     def free_vote(s, m, vid, person, candidate, now=None):
         v = s.v._vote(m, vid)
-        if v["rules"]["kind"] not in RULES["contest"]["kinds"] or v["state"] != "open" or candidate not in v["rules"]["candidates"]: raise PermissionError("not open")
+        if v["rules"]["kind"] not in RULES["contest"]["kinds"] or not s._running(v, now) or candidate not in v["rules"]["candidates"]: raise PermissionError("not open")
         k = _d("free", vid, person, int(s._now(now) // DAY))
         if k in s.free: return False
         s.free.put(k, {"vid": vid, "candidate": candidate}); return True

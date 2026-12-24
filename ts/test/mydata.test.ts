@@ -18,7 +18,7 @@ function page(): { P: MyDataPage; mem: { id: string; what: string; at: number }[
 test("the device and the reference agree on times, deletions and the checkup's states", () => {
   for (const c of V.days) assert.equal(mdKeepProblem(c.kind, c.days), c.expect); for (const c of V.may) assert.equal(mdMayDelete(c.kind, c.one), c.expect);
   for (const c of V.steps) assert.equal(mdStepState(c.seen_at, c.seen, c.value, c.now), c.expect); for (const c of V.due) assert.equal(mdDue(c.at, c.days, c.now), c.expect);
-  assert.equal(MD_KINDS.length, 7); assert.equal(MD_STEPS.length, 6);
+  assert.equal(MD_KINDS.length, 8); assert.equal(MD_STEPS.length, 6);
 });
 test("deleting: one line, all after asking once more, an unread safety message stays, and nothing without the internet but this device's searches", () => {
   const { P, mem, msgs, html } = page(); html(); P.act("all:messages", false); assert.equal(P.told?.word, "pd_err_online"); P.act("all:searches", false); assert.equal(P.told?.word, "pd_ok_deleted");

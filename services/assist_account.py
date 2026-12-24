@@ -10,6 +10,7 @@ Account answers and actions, always through services/assist_register.py (the reg
 - "Everything LynkAssist did": every decision, run or not, with why, and Undo while it can be undone. History is the person's
   own and is never shown to anyone else."""
 import time, uuid
+from core.vote_voter import helper as ballot_help
 from services import assist_register as AR
 
 UNDO_S = 30
@@ -33,6 +34,7 @@ class AccountAssist:
             "export_my_data": self._export,
             "close_account": self._close,
             "lock_everything": self._lock,
+            "vote_help": self._vote_help,
         }
 
     # ---------------------------------------------------------------- answers
@@ -118,6 +120,12 @@ class AccountAssist:
 
     def _close(self, person, stepup_token=None, now=None):
         return self.a.request_close(person, stepup_token, now)
+
+    def _vote_help(self, person, topic=None, now=None):
+        """LynkVote for voters: an explanation in the register's own words, or the person's own votes. Never a suggestion, a code or a choice."""
+        if topic is not None: return {"label": "explains", **ballot_help(topic)}
+        mine = self.a.p.vote_voter.mine(person, now) if hasattr(getattr(self.a, "p", None), "vote_voter") else []
+        return {"label": "explains", "votes": [{k: x[k] for k in ("vote", "when", "voted", "opens_at", "closes_at")} for x in mine]}
 
     def _lock(self, person, now=None):
         return self.a.protect.lock_everything(person, "assist", verified=True, now=now)

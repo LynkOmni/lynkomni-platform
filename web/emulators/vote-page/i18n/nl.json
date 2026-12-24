@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nl",
+ "native": "Nederlands",
+ "source_sha256": "7abfee904a4377921a59cda6029ced756f0bf528f43270069ae071057db023f5",
+ "texts": {
+  "title": "Stempagina",
+  "vp_chair": "Kies de nieuwe voorzitter",
+  "vp_con": "Beste marktkraam",
+  "vp_motion": "Op zondag open",
+  "vp_no": "Nee",
+  "vp_order": "Welk project eerst?",
+  "vp_pet": "Een veilige oversteek bij de school",
+  "vp_pet_text": "Kinderen steken elke ochtend een drukke weg over.",
+  "vp_r_against": "Personeel heeft een rustdag nodig.",
+  "vp_r_for": "Gezinnen zijn die dag vrij.",
+  "vp_s1": "Meer avondlessen",
+  "vp_s2": "Lagere jaarbijdrage",
+  "vp_s3": "Een nieuwe speeltuin",
+  "vp_yes": "Ja"
+ }
+}

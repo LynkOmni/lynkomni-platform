@@ -45,7 +45,7 @@ class Voting:
         s.mirrors = mirrors if mirrors is not None else [SandboxVoteMirror("sandbox-witness-a"), SandboxVoteMirror("sandbox-witness-b")]
         s.votes, s.voters, s.ballots, s.links = Table(db, "vote_votes"), Table(db, "vote_voters"), Table(db, "vote_ballots"), Table(db, "vote_links")
         s.gov, s.decisions, s.minutes, s.history = Table(db, "vote_gov"), Table(db, "vote_decisions"), Table(db, "vote_minutes"), Table(db, "vote_history")
-        s.spoilt = Table(db, "vote_spoilt")
+        s.spoilt, s.seen = Table(db, "vote_spoilt"), Table(db, "vote_seen")
 
     # ---- helpers ---------------------------------------------------------------------------------------------------------------
     def _emit(s, m, type_, payload):
@@ -266,7 +266,7 @@ class Voting:
             raise PermissionError("this way to vote is not open for this vote")
         return s.cast_as(m, vid, f"{vid}|{_fp(code)}", ballot, way)
 
-    def cast_as(s, m, vid, key, ballot, way):
+    def cast_as(s, m, vid, key, ballot, way, sheet=False):
         """Casts for one place on the roll (the key is the fingerprint of its code). A vote passed to someone else is replaced by the
         voter's own; a ballot under a pressure code is taken like any other and set aside."""
         v, voter = s._vote(m, vid), s.voters.get(key)
@@ -275,13 +275,20 @@ class Voting:
             raise PermissionError("this code is not on the roll")
         if R.window(v["rules"].get("opens_at"), v["rules"].get("closes_at"), s.now(), v["rules"].get("early_from"), v["rules"].get("early_groups") or (), s._place(v, voter["ref"])["group"]) in ("soon", "closed"):
             raise PermissionError("voting is not open now")
+        fp = f"{vid}|{R.ballot_print(ballot)}"
+        twin = None if sheet else s.seen.get(fp)                 # every locked ballot is unlike any other; a sheet's own ballots may come back
+        if twin and voter["used"] is True:
+            return twin["code"]                                   # the device sends again what already arrived: the same receipt, counted once
+        if twin:
+            raise PermissionError("a copy of another ballot is never cast")
         if voter["used"] and not v["rules"]["vote_again"] and voter["used"] != "proxy":
             raise PermissionError("already voted")
-        if f"{vid}|{R.ballot_print(ballot)}" in s.spoilt:
+        if fp in s.spoilt:
             raise PermissionError("a tested ballot is never cast")
         if not V.check_ballot(s.key(v), vid, s.contests_of(v, voter["ref"]), ballot):
             raise ValueError("ballot_proof_failed")
         tcode = V.tracking_code(v["head"], vid, ballot)
+        s.seen.put(fp, {"code": tcode})                           # the ballot's own fingerprint and its public code, never whose it is
         s.ballots.put(f"{vid}|{tcode}", {"code": tcode, "ballot": ballot, "counts": not voter.get("pressure")})
         link = key
         prev = s.links.get(link)
@@ -404,7 +411,7 @@ class Voting:
         if len(parts_by_trustee) < rules["threshold"]:
             raise PermissionError("a threshold of trustees must open the count together")
         for j, parts in parts_by_trustee.items():
-            if len(parts) != len(op["cts"]) or not all(V.check_partial(v["publics"], p, ct, f"{vid}:{i}") for i, (p, ct) in enumerate(zip(parts, op["cts"]))):
+            if len(parts) != len(op["cts"]) or any(p["index"] != j for p in parts) or not all(V.check_partial(v["publics"], p, ct, f"{vid}:{i}") for i, (p, ct) in enumerate(zip(parts, op["cts"]))):
                 raise ValueError(f"trustee {j}'s opening does not check")
         chosen = sorted(parts_by_trustee)[:rules["threshold"]]
         heaviest = max([x["weight"] for x in v["roll"]] or [1])
@@ -521,8 +528,11 @@ class Voting:
             if rule == "delegates":
                 for c, seats in C.dhondt(totals, b["rules"]["seats"], seed=b["rules"]["seed"])["seats"].items():
                     delegates[c] += seats
-            if n >= small:
-                shown.append({"vote": b["public_id"], "totals": totals})
+            shown.append({"vote": b["public_id"], "totals": totals, "n": n})
+        keep = {x["vote"] for x in shown if x["n"] >= small}
+        if rule == "pooled":                                          # the total is public here, so one hidden branch alone would be given away by it
+            keep = set(R.groups_shown({x["vote"]: x["n"] for x in shown}, small)[0])
+        shown = [{"vote": x["vote"], "totals": x["totals"]} for x in shown if x["vote"] in keep]
         score = {"pooled": pooled, "branch_vote": branch_wins, "delegates": delegates}[rule]
         ranked = sorted(cands, key=lambda c: (-score[c], C.lots(cands, f["rules"]["seed"]).index(c)))
         return {"rule": rule, "score": score, "winners": ranked[:f["rules"]["seats"]], "branches": len(branch_votes), "shown": shown,

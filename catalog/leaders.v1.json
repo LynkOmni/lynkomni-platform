@@ -2529,23 +2529,23 @@
     {
      "id": "voter_checks_choice",
      "leader": "The voter checks with a receipt and an election app that the right choice was recorded and counted",
-     "lynkomni": "Not yet: the second-device checking app and Check my vote on the voter's page",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "The voter tests the device on a second one, which reads what was really locked, keeps a receipt that never shows the choice, finds it on the public list, and with a code sheet gets the check number printed beside their choice",
+     "built": true,
+     "where": "services/vote_voter.py test, tested, check, cast_by_sheet; ts/src/votevoter.ts; ts/src/voteview.ts"
     },
     {
      "id": "voter_page",
      "leader": "Voting from any place and device, in several languages",
-     "lynkomni": "Not yet: vote.lynkomni.com with the ballot, receipt, blank-ballot warnings and lost-code recovery in every interface language",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "vote.lynkomni.com opens from a private link with no account: every kind of ballot, review, blank-ballot warning, receipt, voting again, lost-code recovery, early voting, results, petitions and contests, in every interface language; My votes in the account",
+     "built": true,
+     "where": "ts/src/voteview.ts, ts/src/myvotes.ts, web/emulators/vote-page, services/vote_voter.py"
     },
     {
      "id": "accessible_voting",
      "leader": "Works with assistive technology for voters with disabilities",
-     "lynkomni": "Not yet: the voter's page checked by screen reader, keys only, large type and long languages; audio ballots by phone follow in section 9",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "The voter's page works by screen reader, keys only, large type, read aloud and right to left, checked on every screen in every language and size; audio ballots by phone follow in section 9",
+     "built": true,
+     "where": "ts/src/voteview.ts, tests/test_layout_i18n.py, tests/test_fit_guard.py"
     },
     {
      "id": "phone_and_text",
@@ -2591,7 +2591,28 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
+   "johnny_tasks": [
+    "VOT-01",
+    "VOT-02",
+    "VOT-03",
+    "VOT-04",
+    "VOT-05",
+    "VOT-06",
+    "VOT-07",
+    "VOT-08",
+    "VOT-09",
+    "VOT-10",
+    "VOT-11",
+    "VOT-12",
+    "VOT-13",
+    "VOT-14",
+    "VOT-15",
+    "VOT-16",
+    "VOT-17",
+    "VOT-18",
+    "VOT-19",
+    "VOT-20"
+   ],
    "status": "compared",
    "compared": "2026-12-22"
   },

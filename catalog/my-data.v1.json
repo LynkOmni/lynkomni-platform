@@ -8,6 +8,7 @@
   { "id": "messages", "place": "cloud", "delete": "item", "days": [30, 90], "default_days": 90, "why": null, "from": "services/messages.py lines of the person's own" },
   { "id": "searches", "place": "device", "delete": "all", "days": [], "default_days": null, "why": null, "from": "ts/src/placeholder.ts recent searches (catalog/storage.v1.json recent_searches)" },
   { "id": "checks", "place": "cloud", "delete": "page", "page": "checks", "days": [], "default_days": null, "why": null, "from": "services/check_cases.py mine and forget" },
+  { "id": "votes", "place": "cloud", "delete": "page", "page": "votes", "days": [], "default_days": null, "why": null, "from": "services/vote_voter.py mine and forget_receipt" },
   { "id": "sign_ins", "place": "cloud", "delete": "never", "days": [365], "default_days": 365, "why": "safety", "from": "identity/account.py acct_sessions" },
   { "id": "orders", "place": "cloud", "delete": "never", "page": "orders", "days": [], "default_days": null, "why": "law", "from": "the shops' and payment records" }
  ],
@@ -26,7 +27,7 @@
  "download": {
   "rule": "One file with everything, made at the moment the person fetches it and kept nowhere by LynkOmni. The person ticks the parts and proves it is them. A plain page to read, and one data file for each part that any other service can read; a list with each file's fingerprint shows that nothing was changed. Never in it: a password, a key, a code, a card number, anything about another person beyond the names on the person's own records, or how LynkOmni protects accounts. A copy may go straight to the person's own cloud storage: only the storage's own answer, written by the cloud, says it arrived.",
   "days": 7,
-  "parts": ["profile", "settings", "sharing", "assist", "memory", "messages", "checks", "sign_ins", "orders", "addresses"],
+  "parts": ["profile", "settings", "sharing", "assist", "memory", "messages", "checks", "votes", "sign_ins", "orders", "addresses"],
   "most_bytes": 52428800,
   "copy_states": ["sent", "confirmed", "failed"],
   "bring_back": ["settings"]

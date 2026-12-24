@@ -76,7 +76,8 @@
    "scan",
    "me",
    "saved",
-   "checks"
+   "checks",
+   "votes"
   ]
  },
  "recovery": [

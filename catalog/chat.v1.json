@@ -689,6 +689,17 @@
     "build_section": "4B",
     "offline": "opens",
     "note": "A customer project's progress (tasks done, the next milestone) and, at a stage, Accept that opens LynkProj's own sign-off; never shows costs or time rates"
+   },
+   "vote_invitation": {
+    "service": "lynkvote",
+    "actions": [
+     "open_vote"
+    ],
+    "link": "vote-chat",
+    "build_section": "7",
+    "offline": "opens",
+    "contract_since": 24,
+    "note": "What is being voted on and until when, never a private code, a choice or a result; Open goes to the person's own ballot at vote.lynkomni.com, never inside the chat"
    }
   },
   "panels": {

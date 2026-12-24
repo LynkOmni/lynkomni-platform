@@ -770,6 +770,18 @@
    "build_section": "8"
   },
   {
+   "id": "vote-chat",
+   "from": "lynkvote",
+   "to": "lynkchat",
+   "what": "An invitation to vote sent as a card: what is being voted on and until when; it opens the person's own ballot at vote.lynkomni.com, never the ballot itself",
+   "events": [
+    "ConversationCardSent"
+   ],
+   "planned_events": [],
+   "consent": "person",
+   "build_section": "7"
+  },
+  {
    "id": "files-chat",
    "from": "lynkfiles",
    "to": "lynkchat",

@@ -518,5 +518,11 @@
  "pd_err_empty": "The address is missing.",
  "pd_err_full": "You can keep {n} addresses.",
  "pd_err_secret": "This looks like a card number, so it is not kept.",
- "pd_how_address": "Type the street, the number and the town."
+ "pd_how_address": "Type the street, the number and the town.",
+ "page_votes": "My votes",
+ "pd_k_votes": "Your votes and receipts",
+ "av_eg_chair": "Choose the new chair",
+ "av_eg_sunday": "Open on Sundays",
+ "av_eg_project": "Which project first?",
+ "pc_card_vote_invitation": "Invitation to vote"
 }

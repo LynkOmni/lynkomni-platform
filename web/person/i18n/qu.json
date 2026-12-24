@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "5914bc9e3f3ff0d4a1db85ee8a75dae6f9aa3367946a777f08928970340720ea",
+ "source_sha256": "94313a1199d8ac1ceccc5e27370e39be5fcc20535fb6489f305ca8ba25b37fba",
  "texts": {
   "pn_address": "Codigopa uranpi kaq direccion",
   "pn_camera_on": "Codigota maskachkan.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "Kay aparatota negociowan tinkichiy",
   "pn_k_join_queue": "Filaman yaykuy",
   "pn_k_open": "LynkOmni qillqata kichay",
+  "pn_k_open_ballot": "Votana papelta kichay",
   "pn_k_pay": "Pagay",
   "pn_needs_net": "Internetman tinkikuy qatipanaykipaq. Codigoqa kaypim qhipan.",
   "pn_no_camera": "Camaraqa kaypi mana codigota ñawinchayta atinchu. Codigopa uranpi qillqasqa direccionta qillqay.",

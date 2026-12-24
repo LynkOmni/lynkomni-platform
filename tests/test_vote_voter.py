@@ -23,6 +23,13 @@ class Voter(S.Base):
         self.v.close("m1", vid); cts = self.v.to_open("m1", vid, self.rng); v = self.v.votes.get(vid); return self.v.publish_tally("m1", vid, {j: self.v.trustee_open(v["publics"], j, self.keys[j], cts, vid, self.rng) for j in (1, 3)})
     def words(self): return json.dumps([e["payload"] for e in self.p.c.store.since("m1")])
 
+    def test_the_card_names_the_open_vote_and_nothing_about_a_voter(self):
+        vid = self.start(closes_at=self.t + 1000); c = self.p.office_chat.open("m1"); card = self.p.office_chat.card("m1", c, "vote_invitation", vid)
+        self.assertEqual((card["service"], card["body"], card["actions"]), ("lynkvote", {"vote": self.v.votes.get(vid)["public_id"], "kind": "election_one_seat", "closes_at": self.t + 1000}, ["open_vote"]))
+        self.assertEqual(self.p.office_chat.act("m1", c, "vote_invitation", vid, "open_vote"), {"opens": "lynkvote", "address": "https://vote.lynkomni.com/my-ballot"})
+        self.vote(vid, "M1", [1, 0, 0]); self.count(vid)
+        with self.assertRaises(ValueError): self.p.office_chat.card("m1", c, "vote_invitation", vid)
+
     def test_vectors_are_current(self):
         self.assertEqual(open(vote_voter_vectors.OUT, encoding="utf-8").read(), json.dumps(vote_voter_vectors.build(), ensure_ascii=False, indent=1) + "\n")
 
@@ -52,7 +59,7 @@ class Voter(S.Base):
         vid = self.start(); same = [self.x.lost("m1", vid, r, c, d) for r, c, d in (("M1", "m1@example.org", "a"), ("M1", "thief@example.org", "b"), ("M99", "m1@example.org", "c"))]
         self.assertEqual(len({json.dumps(x) for x in same}), 1); [x] = self.x.outbox; self.assertEqual((x["kind"], self.p.vault.get(x["to"])), ("new_code", "m1@example.org"))
         with self.assertRaises(PermissionError): self.vote(vid, "M1", [1, 0, 0])
-        self.vote(vid, "M1", [1, 0, 0], x["code"]); self.x.lost("m1", vid, "M1", "m1@example.org", "a"); self.assertEqual(self.x.outbox[-1]["kind"], "already_voted"); self.x.lost("m1", vid, "M1", "m1@example.org", "z"); self.assertEqual(len(self.x.outbox), 2)       # three tries a day
+        self.vote(vid, "M1", [1, 0, 0], x["code"]); self.x.lost("m1", vid, "M1", "m1@example.org", "a"); self.assertEqual(self.x.outbox[-1]["kind"], "already_voted"); [self.x.lost("m1", vid, "M1", "m1@example.org", "z") for _ in range(2)]; self.assertEqual(len(self.x.outbox), 3)       # three right tries a day; a stranger's wrong ones never use them up
         self.assertNotIn(x["code"], self.words())
 
     def test_a_pressure_code_looks_the_same_and_is_set_aside(self):
@@ -132,9 +139,26 @@ class Account(M.Kept):
         self.a.set_legal_name(self.me, "Grace Mukamana", p.vault.put(self.me, "legal_name", "Grace Mukamana")); vid = p.vote.create("m1", "owner", "election_one_seat", "plurality", ["A", "B"]); p.vote.key_ceremony("m1", vid, rng); code = x.join_account("m1", vid, "M1", self.me)
         self.assertEqual((x.mine(self.other), x.mine(self.me)[0]["when"]), ([], "soon")); p.vote.lock_roll("m1", vid); p.vote.open("m1", vid); o = x.open("m1", vid, code); r = p.vote.cast("m1", vid, code, V.public_ballot(R.locked_with("s", o["key"], vid, o["contests"], [[1, 0]])))
         self.assertFalse(x.keep_receipt(self.other, vid, r)); self.assertFalse(x.keep_receipt(self.me, vid, "0" * 64)); self.assertTrue(x.keep_receipt(self.me, vid, r)); [m] = x.mine(self.me); self.assertEqual((m["voted"], m["receipt"], m["when"]), (True, r, "open"))
+        self.assertFalse(x.forget_receipt(self.other, vid)); self.assertTrue(x.forget_receipt(self.me, vid)); self.assertFalse(x.forget_receipt(self.me, vid)); [m] = x.mine(self.me); self.assertEqual((m["voted"], m["receipt"]), (True, None))   # their vote stays
 
 
 for _n in [n for n in dir(M.Kept) if n.startswith("test")]: setattr(Account, _n, None)
+
+
+class Helping(unittest.TestCase):
+    """LynkAssist's skill for voters (row 75.9) and the invitation card in a chat (row 74.9)."""
+    def test_it_explains_and_never_suggests(self):
+        from services import assist_register as AR
+        self.assertEqual((AR.ACTIONS["vote_help"]["status"], AR.ACTIONS["vote_help"]["roles"], AR.ACTIONS["vote_help"]["touches"]), ("built", ["person"], []))
+        words = json.load(open("web/vote/strings.en.json", encoding="utf-8"))
+        for t in R.RULES["helper"]["topics"]: h = R.helper(t["id"]); self.assertIn(h["question"], words); self.assertIn(h["answer"], words)
+        self.assertIn("never suggests a choice", words[R.helper("who")["answer"]])
+        with self.assertRaises(KeyError): R.helper("winner")
+
+    def test_a_card_says_what_and_until_when_and_opens_the_own_ballot(self):
+        from core import chat as CH
+        self.assertNotIn("ballot", CH.CARDS); self.assertTrue(CH.card_action("vote_invitation", "open_vote")); self.assertFalse(CH.card_action("vote_invitation", "pay"))
+
 
 if __name__ == "__main__":
     unittest.main()

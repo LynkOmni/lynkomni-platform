@@ -12,9 +12,10 @@ event."""
 import time, uuid
 
 from core import chat as CH
+from core.vote_voter import RULES as VOTER
 from services.improvements import Table
 
-OFFICE_CARDS = {k: v for k, v in CH.CARDS.items() if v["service"] in ("lynkinv", "lynkacc", "lynkstat", "lynkfiles", "lynkhr", "lynkproject")}   # the LynkFiles, LynkHR and LynkProj cards joined in build section 4B
+OFFICE_CARDS = {k: v for k, v in CH.CARDS.items() if v["service"] in ("lynkinv", "lynkacc", "lynkstat", "lynkfiles", "lynkhr", "lynkproject", "lynkvote")}   # the LynkFiles, LynkHR and LynkProj cards joined in build section 4B
 OPEN_CHATS_ROLES = ("owner", "manager")          # who may open the chats behind a figure (74.5: by role)
 
 
@@ -78,6 +79,11 @@ class OfficeChat:
             pr = pj._project(m, rec)
             nxt = sorted((v["day"], k) for k, v in pr["milestones"].items() if not v["reached"])
             return {"tasks": len(tasks), "done": sum(1 for t in tasks if t["state"] == "done"), "next_milestone": nxt[0][1] if nxt else None}   # never costs or rates
+        if kind == "vote_invitation":                                   # what and until when; never a code, a choice, the turnout or a result
+            v = s.p.vote.votes.get(rec)
+            if not v or v["merchant"] != m or v["state"] != "open":
+                raise ValueError("no open vote with that id")
+            return {"vote": v["public_id"], "kind": v["rules"]["kind"], "closes_at": v["rules"].get("closes_at")}
         raise ValueError("not an office card")
 
     def card(s, m, conv, kind, record, online=True):
@@ -110,6 +116,9 @@ class OfficeChat:
             return {"opens": "lynkinv", "quote": record}
         if action == "sign":
             return {"opens": "lynkfiles", "document": record, "step": "signing"}
+        if action == "open_vote":                                       # the person's own ballot, after their own sign-in; never inside the chat
+            a = VOTER["address"]
+            return {"opens": "lynkvote", "address": f"https://{a['host']}{a['my_ballot']}"}
         if action == "upload":
             return {"opens": "lynkfiles", "request": record, "step": "upload"}
         if action == "chat_about":

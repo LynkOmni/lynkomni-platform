@@ -118,3 +118,10 @@ def equal_space(sides, seed, most=5):
 
 
 def share_bp(count, total): return 0 if not total else (count * 10000 * 2 + total) // (2 * total)
+
+
+def helper(topic):
+    """LynkAssist's words for a voter's question (catalog/vote.v1.json voter.helper): a word name each, never a choice."""
+    t = next((x for x in RULES["helper"]["topics"] if x["id"] == topic), None)
+    if t is None: raise KeyError(topic)
+    return {"topic": topic, "question": t["q"], "answer": t["a"]}

@@ -13,6 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(ROOT, "catalog", "person-app.v1.json"), encoding="utf-8") as _f:
     APP = json.load(_f)
 SCAN = APP["scan"]
+_PRIVATE = re.compile(r"^[A-Za-z0-9._-]{4,200}$")
 _ADDRESS = re.compile(r"^(?:https://)?([a-z0-9.-]+)((?:/[a-z0-9._-]*)*)(?:\?([a-z0-9=_-]+))?$", re.I)
 
 
@@ -54,6 +55,12 @@ def read_code(text):
     text = (text or "").strip()
     if not text or len(text) > SCAN["max_length"]:
         return no
+    whole, sep, private = text.partition("#")                 # a ballot's private code stands only after the #, and is never given back
+    if sep:
+        m = _ADDRESS.match(whole)
+        if m and not m.group(3) and _PRIVATE.match(private) and any(c.get("private") and c["host"] == m.group(1).lower() and c["path"] == m.group(2) for c in SCAN["codes"]):
+            return {**no, "kind": "open_ballot", "host": m.group(1).lower(), "path": m.group(2)}
+        return no if m and m.group(1).lower() in SCAN["open_hosts"] else _outside(text, no)
     m = _ADDRESS.match(text)
     host = m.group(1).lower() if m else ""
     if host in SCAN["open_hosts"]:
@@ -62,7 +69,7 @@ def read_code(text):
             return no
         damaged = False
         for c in SCAN["codes"]:
-            if c["host"] != host or bool(c.get("query")) != bool(query):
+            if c.get("private") or c["host"] != host or bool(c.get("query")) != bool(query):
                 continue
             got = _match(c["path"], path)
             more = _match(c["query"], query) if query else []
@@ -75,6 +82,10 @@ def read_code(text):
         if query or damaged:
             return no
         return {**no, "kind": "open", "host": host, "path": path}
+    return _outside(text, no)
+
+
+def _outside(text, no):
     out = classify(text)
     if out["ok"] and out["host"] and not out["inside"]:
         return {**no, "kind": "outside", "host": out["shown"], "look_alike": out["look_alike"]}
@@ -92,6 +103,8 @@ def problems():
     with open(os.path.join(ROOT, "catalog", "addresses.v1.json"), encoding="utf-8") as f:
         a = json.load(f)
     paths = {"pay.lynkomni.com": a["pay_paths"], "shop.lynkomni.com": a["shop_paths"], "app.lynkomni.com": [p if isinstance(p, str) else p["path"] for p in a["app_paths"]]}
+    with open(os.path.join(ROOT, "catalog", "vote.v1.json"), encoding="utf-8") as f:
+        paths["vote.lynkomni.com"] = [v for k, v in json.load(f)["voter"]["address"].items() if k not in ("host", "rule")]
     for c in SCAN["codes"]:
         if c["path"] not in paths.get(c["host"], []):
             out.append(f"{c['host']}{c['path']} is not in the address map")
