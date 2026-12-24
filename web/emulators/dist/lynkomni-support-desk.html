@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-0chOUaMaL0MunT+OSmzv2jn3Jya8o6gNjvI9L2k6++4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-pDxPskjJZjdnNenAayLpjmRp+G7xhutt72q+cT/rwGw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Support Desk on LynkPC</title>
 <meta name="description" content="Interactive emulator of LynkOmni's own support desk at staff.lynkomni.com/support: each request with its two clocks, the conversation, notes, joining a person's requests and requests that open again.">
@@ -9523,7 +9523,7 @@ function sudCase(H, A, L, st) {
     if (!c)
         return `<div class="sud-main"><p class="sud-none">${L.esc(L.t("sud_none"))}</p></div>`;
     const k = H.clocks(c.id, st.now), mine = c.helper === st.me && sudOpen(c), s = mine ? A.suggest(st.me, c.id, st.now) : null, notes = c.messages.filter((m) => m.from === "note");
-    const msgs = c.messages.filter((m) => m.from !== "note").map((m, i) => ({ id: `${c.id}-${i}`, author: m.from === "assist" ? "assistant" : m.from === "person" ? "customer" : "staff", out: m.from === "helper", text: m.text, at: m.at, state: "accepted", times: { written: m.at } }));
+    const msgs = c.messages.filter((m) => m.from !== "note").map((m, i) => ({ id: `${c.id}-${i}`, author: m.from === "assist" ? "assistant" : m.from === "person" ? "customer" : "support", out: m.from === "helper" && m.who === st.me, ...(m.from === "helper" ? { from: { name: L.name(m.who) } } : {}), text: m.text, at: m.at, state: "accepted", times: { written: m.at } }));
     const draft = sudDraft(s?.answer?.sentences ?? [], c.messages.map((m) => m.text)), tips = draft ? `<div class="sud-tip"><p><strong>${L.esc(L.t("sud_suggested"))}</strong></p><p>${L.esc(draft)}</p>${sudBtn(L, "sud:use", "sud_use", "ghost")}</div>` : "";
     const tried = c.tried.length ? `<p class="sud-tried"><strong>${L.esc(L.t("sud_tried"))}</strong> ${L.esc(c.messages.filter((m) => m.from === "assist").map((m) => m.text).join(" "))}</p>` : "";
     const talk = mine ? threadHtml(L.reg, L.chat, { id: c.id, kind: "support", title: L.name(c.account), side: c.side, msgs, online: st.online, teamView: true, draft: st.draft, draftHint: L.t("sud_hint_answer"), warning: st.warn, ...(st.details ? { details: st.details } : {}), readerShowsSeen: true, act: "ch" })
@@ -10351,6 +10351,7 @@ function wireBrowserBar(doc, ways) {
 
 
 
+setChatPictures(DATA.brand.identity); // LynkAssist's and LynkSupport's profile pictures (CHAT IDENTITY 119)
 const STAGES = ["signed_in", "lock_screen", "duress", "morning", "at_risk", "waiting_for_person", "same_person", "opened_again", "evening", "wrong_answers"];
 const S = { online: true, fail: false, type: "shop", tier: "max", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "morning" };
 const W = new Words(DATA.i18n, () => S.lang);
@@ -10524,6 +10525,7 @@ function draw() {
     if (ad)
         ad.textContent = `https://staff.lynkomni.com${place()}`;
     wireNotices(el);
+    chatToEnd(el);
     pageWaiting(WAIT, { online: S.online, firstOpen: S.firstOpen }, el, t, draw);
     TRAIL?.seen();
     BAR?.();

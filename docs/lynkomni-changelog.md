@@ -9,6 +9,9 @@ Merge train 7's own fixes (by Lynk Build M).
 - The French "Waiting for you" on trackers keeps its checked wording ("En attente de votre action") in both places it is used.
 - A week's attendance hours for the payroll draft are counted on the place's own calendar (LynkAttend week_minutes), so today's shift is never missed in places ahead of UTC (lane M2's ask).
 - Word packs of the shell, the website, the office pages and the trackers were stamped again with the joined English, with no translation changed.
+- The support team's desk follows CHAT IDENTITY: the shared chat part has its pictures there, and a colleague's answer is marked "Name · LynkSupport".
+- The screen checks on GitHub run in 16 parts instead of 12: four new pages (LynkMap, the patrol phone, the shop page, the support desk) had pushed three parts past their 25 minutes.
+- File limits of 23 pages rise a little, each with its written reason; first-screen and tap limits are unchanged.
 - French translation testing: the records of the packs the train changed are renewed only where the review was done; the others are listed as due (tools/translation/quality.py report).
 
 ## v0.296.0 (2026-12-24)
