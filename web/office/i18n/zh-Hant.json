@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "220fd5eadd360fbd73949f9a4b50450716a2cad201179d13d3a231fadc40ae08",
+ "source_sha256": "0ad2501c1dfbf30ddc368c0ca4e806b311583e496c47dfd5241559bf78513fc9",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -3233,6 +3233,7 @@
   "dp_si_name": "顯示名稱",
   "dp_si_out": "有人登出時我們通知的地址（選填）",
   "dp_si_server": "我的應用程式有自己的伺服器，能夠保管密鑰",
+  "dp_si_stay": "讓使用者保持登入，直到他們自己停止",
   "dp_si_wait": "在 LynkOmni 檢查之前，只有你自己的團隊可以登入。",
   "dp_si_why": "你為何索取，用人們會讀到的話來寫",
   "dp_start": "開啟",

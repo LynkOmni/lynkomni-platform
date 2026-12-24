@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "220fd5eadd360fbd73949f9a4b50450716a2cad201179d13d3a231fadc40ae08",
+ "source_sha256": "0ad2501c1dfbf30ddc368c0ca4e806b311583e496c47dfd5241559bf78513fc9",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -3233,6 +3233,7 @@
   "dp_si_name": "Sunan nunawa",
   "dp_si_out": "Adireshin da muke sanarwa idan wani ya fita (na zaɓi)",
   "dp_si_server": "Manhajata tana da uwar garken kanta da za ta iya adana sirri",
+  "dp_si_stay": "Bar mutane a ciki har sai sun tsayar",
   "dp_si_wait": "Har sai LynkOmni ya duba wannan, ma'aikatanka kaɗai za su iya shiga.",
   "dp_si_why": "Dalilin da kake tambaya, da kalmomin da mutane za su karanta",
   "dp_start": "Kunna",

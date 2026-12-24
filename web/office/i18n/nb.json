@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "220fd5eadd360fbd73949f9a4b50450716a2cad201179d13d3a231fadc40ae08",
+ "source_sha256": "0ad2501c1dfbf30ddc368c0ca4e806b311583e496c47dfd5241559bf78513fc9",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -3233,6 +3233,7 @@
   "dp_si_name": "Visningsnavn",
   "dp_si_out": "Adresse vi varsler når noen logger ut (valgfritt)",
   "dp_si_server": "Appen min har egen server som kan holde på en hemmelighet",
+  "dp_si_stay": "Hold folk innlogget til de stopper det",
   "dp_si_wait": "Til LynkOmni har kontrollert dette, kan bare ditt eget team logge inn.",
   "dp_si_why": "Hvorfor du spør, med ord folk vil lese",
   "dp_start": "Slå på",

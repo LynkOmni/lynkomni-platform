@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "220fd5eadd360fbd73949f9a4b50450716a2cad201179d13d3a231fadc40ae08",
+ "source_sha256": "0ad2501c1dfbf30ddc368c0ca4e806b311583e496c47dfd5241559bf78513fc9",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -3233,6 +3233,7 @@
   "dp_si_name": "Tên hiển thị",
   "dp_si_out": "Địa chỉ chúng tôi báo khi có người đăng xuất (không bắt buộc)",
   "dp_si_server": "Ứng dụng của tôi có máy chủ riêng giữ được bí mật",
+  "dp_si_stay": "Giữ mọi người đăng nhập cho đến khi họ dừng lại",
   "dp_si_wait": "Cho đến khi LynkOmni kiểm tra xong, chỉ nhóm của bạn đăng nhập được.",
   "dp_si_why": "Vì sao bạn hỏi, bằng lời mọi người sẽ đọc",
   "dp_start": "Bật",

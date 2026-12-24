@@ -9361,6 +9361,7 @@
  "dp_si_back": "Addresses people go back to, one on each line",
  "dp_si_why": "Why you ask, in words people will read",
  "dp_si_facts": "Facts you ask for",
+ "dp_si_stay": "Keep people signed in until they stop it",
  "dp_si_server": "My app has its own server that can keep a secret",
  "dp_si_out": "Address we tell when someone signs out (optional)",
  "dp_si_wait": "Until LynkOmni has checked this, only your own team can sign in.",

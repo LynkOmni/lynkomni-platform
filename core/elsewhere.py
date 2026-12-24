@@ -100,3 +100,10 @@ def discovery():
     return {"issuer": ISSUER, "authorization_endpoint": ISSUER + "/authorize", "token_endpoint": ISSUER + "/token", "userinfo_endpoint": ISSUER + "/userinfo", "jwks_uri": ISSUER + "/keys", "revocation_endpoint": ISSUER + "/revoke", "pushed_authorization_request_endpoint": ISSUER + "/par",
             "scopes_supported": [*FACTS, STAY], "claims_supported": [c for f in FACTS.values() for c in f["claims"]], "response_types_supported": ["code"], "response_modes_supported": ["query"], "grant_types_supported": ["authorization_code", "refresh_token"], "subject_types_supported": ["pairwise"],
             "id_token_signing_alg_values_supported": ["ES256"], "token_endpoint_auth_methods_supported": ["client_secret_basic", "none"], "code_challenge_methods_supported": ["S256"], "dpop_signing_alg_values_supported": ["ES256"], "authorization_response_iss_parameter_supported": True, "backchannel_logout_supported": True, "backchannel_logout_session_supported": False}
+
+
+def inside_app(agent="", dest=""):
+    """Is the page inside another app's window or another page's frame, where that app could read what is typed? The browser says so itself: its own words
+    for a built-in window, and Sec-Fetch-Dest for a frame. Both are signs, not proof, so nothing else here rests on them."""
+    a = agent or ""
+    return dest in ("iframe", "frame", "embed", "object") or "; wv)" in a or bool(re.search(r"\((iPhone|iPad|iPod)[^)]*\).*AppleWebKit(?!.*Safari/)", a))

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "220fd5eadd360fbd73949f9a4b50450716a2cad201179d13d3a231fadc40ae08",
+ "source_sha256": "0ad2501c1dfbf30ddc368c0ca4e806b311583e496c47dfd5241559bf78513fc9",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiungi tutti i conti che ti servono: scrivine uno per riga, aggiungi righe o incollali da un foglio di calcolo.",
@@ -3233,6 +3233,7 @@
   "dp_si_name": "Nome visibile",
   "dp_si_out": "Indirizzo che avvisiamo quando qualcuno esce (facoltativo)",
   "dp_si_server": "La mia app ha un proprio server che può custodire un segreto",
+  "dp_si_stay": "Mantieni le persone connesse finché non lo interrompono",
   "dp_si_wait": "Finché LynkOmni non ha controllato, può accedere solo il tuo team.",
   "dp_si_why": "Perché lo chiedi, con parole che le persone leggeranno",
   "dp_start": "Attiva",

@@ -1,28 +1,49 @@
 /** Continue with LynkOmni on the person's side (build section 11; rules identity/elsewhere.py): the page where they say yes, and the list of apps they
  *  sign in to. Words live in web/waysin (prefix wy_el_). No DOM here: functions return HTML, the host binds data-act="el:...". */
 export interface ElLook { t: (k: string, v?: Record<string, string | number>) => string; icon: (id: string) => string; btn: { primary: string; secondary: string } }
-export interface ElShown { app: string; purpose: string; goesTo: string; teamOnly: boolean; /** The person's own display name and username. */ me: { name: string; username: string }; facts: readonly { fact: string; needed: boolean; value: string }[] }
-export interface ElApp { app: string; name: string; facts: readonly string[]; since: string }
+export interface ElShown {
+  app: string; /** Who runs it, as LynkOmni's people checked it. */ company: string; purpose: string; goesTo: string; /** Only its own team can use it: LynkOmni has not looked at it yet. */ teamOnly: boolean;
+  /** The app keeps the person signed in until they stop it. */ stays: boolean; /** They said yes to all of this before: one tap goes on. */ again: boolean;
+  /** The person's own display name and username. */ me: { name: string; username: string };
+  /** The workspaces that may sign in instead, when the app is also for businesses; empty when it is not. */ workspaces: readonly { id: string; name: string }[]; as: string;
+  facts: readonly { fact: string; needed: boolean; value: string }[];
+}
+export interface ElApp { app: string; name: string; company: string; org: string; facts: readonly string[]; since: string; last: string; /** The day its access ends when it was not used for six months, else empty. */ ends: string }
+export interface ElStopped { name: string; state: "asked" | "deleted" | "no_answer" }
 const elEsc = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const EL_WORDS: Record<string, string> = { name: "wy_el_name", username: "wy_el_username", email: "wy_el_email", language: "wy_el_language", adult: "wy_el_adult" };
+const EL_WORDS: Record<string, string> = { name: "wy_el_name", username: "wy_el_username", picture: "wy_el_picture", country: "wy_el_country", email: "wy_el_email", language: "wy_el_language", adult: "wy_el_adult" };
+const elSub = (s: string): string => `<span class="wy-sub">${elEsc(s)}</span>`;
+const elBtn = (look: ElLook, act: string, word: string, kind: "primary" | "secondary" = "secondary", extra = ""): string => `<button type="button" class="${look.btn[kind]}" data-act="el:${elEsc(act)}"${extra}>${elEsc(word)}</button>`;
 
-/** The yes page: who asks, why, each fact with what would be given, and where the person goes next. A fact the app does not need starts off. */
+/** The yes page: who asks and who runs it, why, each fact with what would be given, and where the person goes next. A fact the app does not need starts
+ *  off. Someone who said yes to all of it before goes on with one tap, and still sees what the app gets. */
 export function elYesHtml(look: ElLook, x: ElShown, picked: ReadonlySet<string>): string {
   const t = look.t, fact = (f: ElShown["facts"][number]): string => {
     const what = `<span class="wy-main"><span class="wy-nm">${elEsc(t(EL_WORDS[f.fact]!))}</span>${f.value ? `<span class="wy-sub" data-names="off"><bdi>${elEsc(f.value)}</bdi></span>` : ""}</span>`;
-    return `<li>${f.needed ? `${what}<span class="wy-sub">${elEsc(t("wy_el_needed"))}</span>` : `<label class="wy-check wy-el"><input type="checkbox" data-act="el:pick:${elEsc(f.fact)}"${picked.has(f.fact) ? " checked" : ""}>${what}</label>`}</li>`;
+    return `<li>${x.again ? what : f.needed ? `${what}${elSub(t("wy_el_needed"))}` : `<label class="wy-check wy-el"><input type="checkbox" data-act="el:pick:${elEsc(f.fact)}"${picked.has(f.fact) ? " checked" : ""}>${what}</label>`}</li>`;
   };
+  const as = x.workspaces.length ? `<div class="wy-field"><label for="elAs">${elEsc(t("wy_el_as"))}</label><select id="elAs" data-in="el:as" data-order="fixed" data-why="most_used"><option value="">${elEsc(t("wy_el_me"))}</option>${x.workspaces.map((w) => `<option value="${elEsc(w.id)}"${w.id === x.as ? " selected" : ""}>${elEsc(w.name)}</option>`).join("")}</select>${x.as ? `<p class="wy-sub">${elEsc(t("wy_el_org"))}</p>` : ""}</div>` : "";
   return `<div class="wy-auth-wrap"><div class="wy wy-auth"><h1>${elEsc(t("wy_el_title", { app: x.app }))}</h1>
-    <p class="wy-preview"><span data-names="off"><bdi>${elEsc(x.me.name)}</bdi></span> <span class="wy-handle" dir="ltr">@${elEsc(x.me.username)}</span></p>
-    <p class="wy-note" data-names="off">${elEsc(x.purpose)}</p>
+    <p class="wy-sub"><span data-names="off">${elEsc(t("wy_el_run", { name: x.company }))}</span> · <bdi dir="ltr">${elEsc(x.goesTo)}</bdi>${x.teamOnly ? "" : ` · ${elEsc(t("wy_el_looked"))}`}</p>
+    <p class="wy-preview"><span data-names="off"><bdi>${elEsc(x.me.name)}</bdi></span> <span class="wy-handle" dir="ltr">@${elEsc(x.me.username)}</span></p>${as}
+    ${x.again ? `<p class="wy-note">${elEsc(t("wy_el_before"))}</p>` : `<h2>${elEsc(t("wy_el_why"))}</h2><p class="wy-note" data-names="off">${elEsc(x.purpose)}</p>`}
     <h2>${elEsc(t("wy_el_gets", { app: x.app }))}</h2><ul class="wy-rows">${x.facts.map(fact).join("")}</ul>
-    <p class="wy-note">${elEsc(t("wy_el_never"))}</p>${x.teamOnly ? `<p class="wy-note"><strong>${elEsc(t("wy_el_team"))}</strong></p>` : ""}
-    <div class="wy-btns"><button type="button" class="${look.btn.secondary}" data-act="el:no">${elEsc(t("wy_not_now"))}</button><button type="button" class="${look.btn.primary}" data-act="el:yes" data-wait>${elEsc(t("wy_el_yes"))}</button></div>
+    <p class="wy-note">${elEsc(t("wy_el_never"))}</p>${x.stays ? `<p class="wy-note">${elEsc(t("wy_el_stays"))}</p>` : ""}${x.teamOnly ? `<p class="wy-note"><strong>${elEsc(t("wy_el_team"))}</strong></p>` : ""}
+    <div class="wy-btns">${elBtn(look, "no", t("wy_not_now"))}${elBtn(look, "yes", x.again ? t("wy_el_again", { name: x.me.name }) : t("wy_el_yes"), "primary", " data-wait")}</div>
     <p class="wy-sub">${elEsc(t("wy_el_back", { site: x.goesTo }))}</p></div></div>`;
 }
-/** The apps the person signs in to: what each gets, since when, and Stop. */
-export function elAppsHtml(look: ElLook, apps: readonly ElApp[], stopWord: string): string {
-  const t = look.t;
-  return `<h2 class="wy-el-head">${elEsc(t("wy_el_apps"))}</h2>${apps.length ? `<ul class="wy-rows">${apps.map((a) => `<li><span class="wy-main"><span class="wy-nm" data-names="off">${elEsc(a.name)}</span><span class="wy-sub">${a.facts.map((f) => elEsc(t(EL_WORDS[f]!))).join(" · ")}</span><span class="wy-sub">${elEsc(a.since)}</span></span><button type="button" class="${look.btn.secondary}" data-act="el:stop:${elEsc(a.app)}">${elEsc(stopWord)}</button></li>`).join("")}</ul>`
-    : `<p class="wy-note">${elEsc(t("wy_el_none"))}</p><div class="wy-btns"><button type="button" class="${look.btn.secondary}" data-act="el:show">${elEsc(t("wy_el_show"))}</button></div>`}`;
+/** Opened inside another app's window, where that app could read what is typed: nothing can be typed here, only the way out is shown. */
+export function elInsideHtml(look: ElLook): string { return `<div class="wy-auth-wrap"><div class="wy wy-auth"><h1>${elEsc(look.t("wy_el_inside"))}</h1></div></div>`; }
+/** The apps the person signs in to: what each gets, when it was used, and what can be done about it; then what stopped apps said about the person's data. */
+export function elAppsHtml(look: ElLook, apps: readonly ElApp[], stopped: readonly ElStopped[], stopWord: string): string {
+  const t = look.t, id = (a: ElApp): string => `${a.app}${a.org ? `|${a.org}` : ""}`;
+  const row = (a: ElApp): string => `<li class="wy-ask"><span class="wy-main"><span class="wy-nm" data-names="off">${elEsc(a.name)}${a.org ? ` · ${elEsc(a.org)}` : ""}</span><span class="wy-sub" data-names="off">${elEsc(t("wy_el_run", { name: a.company }))}</span>${elSub(a.facts.map((f) => t(EL_WORDS[f]!)).join(" · "))}${elSub(`${t("wy_el_used", { when: a.last })} · ${t("wy_el_since", { when: a.since })}`)}${a.ends ? `<span class="wy-sub"><strong>${elEsc(t("wy_el_unused", { when: a.ends }))}</strong></span>` : ""}</span>
+    <span class="wy-links">${a.ends ? elBtn(look, `keep:${id(a)}`, t("wy_el_keep"), "primary") : ""}${elBtn(look, `stop:${id(a)}`, stopWord)}${elBtn(look, `out:${id(a)}`, t("wy_el_out"))}${elBtn(look, `report:${a.app}`, t("wy_el_report"))}</span></li>`;
+  const gone = stopped.length ? `<ul class="wy-rows">${stopped.map((x) => `<li><span class="wy-main"><span class="wy-nm" data-names="off">${elEsc(x.name)}</span>${elSub(t(`wy_el_${x.state}`))}</span></li>`).join("")}</ul>` : "";
+  return `<h2 class="wy-el-head">${elEsc(t("wy_el_apps"))}</h2>${apps.length ? `<ul class="wy-rows">${apps.map(row).join("")}</ul>` : `<p class="wy-note">${elEsc(t("wy_el_none"))}</p>`}${gone}
+    ${apps.length ? "" : `<div class="wy-btns">${elBtn(look, "show", t("wy_el_show"))}</div>`}`;
+}
+/** Before an account is closed: the apps that depend on it, so nobody is locked out of them by surprise. */
+export function elClosingHtml(look: ElLook, apps: readonly ElApp[]): string {
+  return apps.length ? `<p class="wy-note">${elEsc(look.t("wy_el_closing"))}</p><ul class="wy-list">${apps.map((a) => `<li data-names="off">${elEsc(a.name)}</li>`).join("")}</ul>` : "";
 }

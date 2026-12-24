@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "220fd5eadd360fbd73949f9a4b50450716a2cad201179d13d3a231fadc40ae08",
+ "source_sha256": "0ad2501c1dfbf30ddc368c0ca4e806b311583e496c47dfd5241559bf78513fc9",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -3233,6 +3233,7 @@
   "dp_si_name": "Rikuchina suti",
   "dp_si_out": "Pipas lluqsiptin willasqayku direccion (munaspaqa)",
   "dp_si_server": "Aplicacionniyqa kikinpa servidorninyuqmi, pakasqa clave waqaychaq",
+  "dp_si_stay": "Runakunata yaykusqata waqaychay sayachinankukama",
   "dp_si_wait": "LynkOmni kayta qawanankama, equipollaykim yaykuyta atin.",
   "dp_si_why": "Imanasqa mañakunki, runakunapa ñawinchanan rimaykunawan",
   "dp_start": "Hap'ichiy",

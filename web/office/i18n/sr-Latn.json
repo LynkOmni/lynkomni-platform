@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "220fd5eadd360fbd73949f9a4b50450716a2cad201179d13d3a231fadc40ae08",
+ "source_sha256": "0ad2501c1dfbf30ddc368c0ca4e806b311583e496c47dfd5241559bf78513fc9",
  "texts": {
   "acl_accounts_added": "Dodato konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta vam treba: unesite svako u red, dodajte redove ili ih nalepite iz tabele.",
@@ -3233,6 +3233,7 @@
   "dp_si_name": "Ime za prikaz",
   "dp_si_out": "Adresa kojoj javljamo kada se neko odjavi (neobavezno)",
   "dp_si_server": "Moja aplikacija ima sopstveni server koji može da čuva tajnu",
+  "dp_si_stay": "Ljudi ostaju prijavljeni dok to ne zaustave",
   "dp_si_wait": "Dok LynkOmni ovo ne proveri, može da se prijavi samo vaš tim.",
   "dp_si_why": "Zašto tražite, rečima koje će ljudi čitati",
   "dp_start": "Uključi",

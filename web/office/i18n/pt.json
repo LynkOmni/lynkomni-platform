@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "220fd5eadd360fbd73949f9a4b50450716a2cad201179d13d3a231fadc40ae08",
+ "source_sha256": "0ad2501c1dfbf30ddc368c0ca4e806b311583e496c47dfd5241559bf78513fc9",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -3233,6 +3233,7 @@
   "dp_si_name": "Nome de exibição",
   "dp_si_out": "Endereço que avisamos quando alguém termina sessão (opcional)",
   "dp_si_server": "A minha aplicação tem um servidor próprio que pode guardar um segredo",
+  "dp_si_stay": "Manter as pessoas com sessão iniciada até a pararem",
   "dp_si_wait": "Até o LynkOmni verificar isto, só a sua própria equipa pode iniciar sessão.",
   "dp_si_why": "Porque pede, em palavras que as pessoas vão ler",
   "dp_start": "Ligar",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "220fd5eadd360fbd73949f9a4b50450716a2cad201179d13d3a231fadc40ae08",
+ "source_sha256": "0ad2501c1dfbf30ddc368c0ca4e806b311583e496c47dfd5241559bf78513fc9",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -3233,6 +3233,7 @@
   "dp_si_name": "Nama paparan",
   "dp_si_out": "Alamat yang kami maklumkan apabila seseorang log keluar (pilihan)",
   "dp_si_server": "Aplikasi saya ada pelayan sendiri yang boleh menyimpan rahsia",
+  "dp_si_stay": "Kekalkan orang log masuk sehingga mereka menghentikannya",
   "dp_si_wait": "Sehingga LynkOmni menyemak ini, hanya pasukan anda sendiri boleh log masuk.",
   "dp_si_why": "Sebab anda meminta, dengan perkataan yang akan dibaca orang",
   "dp_start": "Hidupkan",

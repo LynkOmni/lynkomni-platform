@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "220fd5eadd360fbd73949f9a4b50450716a2cad201179d13d3a231fadc40ae08",
+ "source_sha256": "0ad2501c1dfbf30ddc368c0ca4e806b311583e496c47dfd5241559bf78513fc9",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -3233,6 +3233,7 @@
   "dp_si_name": "Görünen ad",
   "dp_si_out": "Biri oturumu kapattığında haber verdiğimiz adres (isteğe bağlı)",
   "dp_si_server": "Uygulamamın sır saklayabilen kendi sunucusu var",
+  "dp_si_stay": "Kişiler durdurana kadar oturumları açık kalsın",
   "dp_si_wait": "LynkOmni bunu kontrol edene kadar yalnızca kendi ekibiniz oturum açabilir.",
   "dp_si_why": "Neden istediğiniz, insanların okuyacağı sözlerle",
   "dp_start": "Aç",

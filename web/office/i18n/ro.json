@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "220fd5eadd360fbd73949f9a4b50450716a2cad201179d13d3a231fadc40ae08",
+ "source_sha256": "0ad2501c1dfbf30ddc368c0ca4e806b311583e496c47dfd5241559bf78513fc9",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -3233,6 +3233,7 @@
   "dp_si_name": "Nume afișat",
   "dp_si_out": "Adresa pe care o anunțăm când cineva se deconectează (opțional)",
   "dp_si_server": "Aplicația mea are propriul server, care poate păstra un secret",
+  "dp_si_stay": "Păstrează oamenii conectați până când opresc ei",
   "dp_si_wait": "Până când LynkOmni verifică, doar echipa ta se poate conecta.",
   "dp_si_why": "De ce ceri, în cuvinte pe care oamenii le vor citi",
   "dp_start": "Porniți",
