@@ -135,6 +135,8 @@ class Platform(_Base):
         from services.safe_checks import SafeChecks
         s.safe_checks = SafeChecks(s)                         # LynkSentry's "are you safe?" sent to everyone in a place (catalog/protection.v1.json safe_check, section 7B)
         s.flow.on_tick.append(lambda kind, subjects, now: (s.safe_checks.tick(now), [])[1] if kind == "minutely" else [])
+        from services.move_automations import register as register_moves_7b
+        register_moves_7b(s.flow, s)                          # the automations of the location services (section 7B)
         from services.site_automations import register as register_site_5
         register_site_5(s.flow, s)                            # the website's plan finder and sales questions (build section 5)
     def mesh_for(s, ccbox, **kw):

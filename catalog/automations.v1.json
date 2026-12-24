@@ -2001,7 +2001,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py",
+   "implemented_by": "services/move_automations.py window",
    "consent": "transactional"
   },
   {
@@ -2019,8 +2019,11 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py",
-   "consent": "transactional"
+   "implemented_by": "services/move_automations.py exception",
+   "consent": "transactional",
+   "never_doubles_with": [
+    "redelivery-offer"
+   ]
   },
   {
    "id": "redelivery-offer",
@@ -2037,7 +2040,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py",
+   "implemented_by": "services/move_automations.py redelivery",
    "consent": "transactional"
   },
   {
@@ -2055,7 +2058,7 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py",
+   "implemented_by": "services/move_automations.py ready",
    "consent": "transactional"
   },
   {
@@ -2075,7 +2078,7 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py",
+   "implemented_by": "services/move_automations.py zone_moves",
    "consent": "transactional"
   },
   {
@@ -2093,7 +2096,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py"
+   "implemented_by": "services/move_automations.py still"
   },
   {
    "id": "promise-at-risk",
@@ -2110,7 +2113,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py"
+   "implemented_by": "services/move_automations.py risk"
   },
   {
    "id": "proof-onto-invoice",
@@ -2127,7 +2130,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py"
+   "implemented_by": "services/move_automations.py proof"
   },
   {
    "id": "cash-on-delivery-check",
@@ -2144,7 +2147,7 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py"
+   "implemented_by": "services/move_automations.py unpaid"
   },
   {
    "id": "theft-tamper-alert",
@@ -2161,7 +2164,7 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py"
+   "implemented_by": "services/move_automations.py theft"
   },
   {
    "id": "curfew-zone-breach",
@@ -2178,7 +2181,7 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py"
+   "implemented_by": "services/move_automations.py breach"
   },
   {
    "id": "rental-ending",
@@ -2195,7 +2198,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py",
+   "implemented_by": "services/move_automations.py rental",
    "consent": "transactional"
   },
   {
@@ -2213,7 +2216,7 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py",
+   "implemented_by": "services/move_automations.py tag",
    "consent": "transactional"
   },
   {
@@ -2233,7 +2236,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py",
+   "implemented_by": "services/move_automations.py share_ending",
    "consent": "transactional"
   },
   {
@@ -2251,7 +2254,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py"
+   "implemented_by": "services/move_automations.py daily"
   },
   {
    "id": "control-tower-summary",
@@ -2268,7 +2271,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 1, blueprint 49 D) on LynkFlow and services/tracking.py"
+   "implemented_by": "services/move_automations.py summary"
   },
   {
    "id": "attend-hours-to-payroll",
@@ -2374,7 +2377,7 @@
    "offline": false,
    "default": "off",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 4, blueprint 63.4) on LynkFlow"
+   "implemented_by": "services/move_automations.py field_shift"
   },
   {
    "id": "attend-fire-list-incident",
@@ -2391,7 +2394,7 @@
    "offline": false,
    "default": "off",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (NEW UPDATE 4, blueprint 63.4) on LynkFlow"
+   "implemented_by": "services/move_automations.py fire_list"
   },
   {
    "id": "attend-was-this-you",
@@ -4167,7 +4170,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned for build section 7B on the tracking engine (services/tracking.py)"
+   "implemented_by": "services/move_automations.py assign"
   },
   {
    "id": "tracking-replan-failed",
@@ -4184,8 +4187,12 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned for build section 7B on the tracking engine (services/tracking.py)",
-   "consent": "transactional"
+   "implemented_by": "services/move_automations.py replan",
+   "consent": "transactional",
+   "never_doubles_with": [
+    "order-updates",
+    "tracking-delay-notice"
+   ]
   },
   {
    "id": "tracking-close-the-loop",
