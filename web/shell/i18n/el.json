@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "04a4be54ebb44ecba7b1472aa24ecfda72f2e33dfcc4713d06106ccdec1c921b",
  "texts": {
   "account_menu": "Λογαριασμός",
   "action_add": "Προσθήκη του πρώτου",
@@ -178,6 +178,8 @@
   "emk_em_attend_reception": "Υποδοχή επισκεπτών",
   "emk_em_attend_visitor_kiosk": "Περίπτερο επισκεπτών",
   "emk_em_essential_agent_counter": "Γκισέ πράκτορα",
+  "emk_em_gate_guard": "Εφαρμογή φύλακα πύλης",
+  "emk_em_gate_lane_booth": "Εφαρμογή θαλάμου λωρίδας",
   "emk_em_guard_gate_post": "Εφαρμογή πύλης",
   "emk_em_guard_patrol_phone": "Εφαρμογή περιπολίας",
   "emk_em_motion_dispatch_desk": "Θέση αποστολών",

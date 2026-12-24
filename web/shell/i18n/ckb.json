@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "04a4be54ebb44ecba7b1472aa24ecfda72f2e33dfcc4713d06106ccdec1c921b",
  "texts": {
   "account_menu": "هەژمار",
   "action_add": "یەکەم زیاد بکە",
@@ -178,6 +178,8 @@
   "emk_em_attend_reception": "پێشوازی میوانان",
   "emk_em_attend_visitor_kiosk": "کیۆسکی میوانان",
   "emk_em_essential_agent_counter": "مێزی بریکار",
+  "emk_em_gate_guard": "ئەپی پاسەوانی دەروازە",
+  "emk_em_gate_lane_booth": "ئەپی کوشکی ڕێڕەو",
   "emk_em_guard_gate_post": "ئەپی دەروازە",
   "emk_em_guard_patrol_phone": "ئەپی پاسەوانی",
   "emk_em_motion_dispatch_desk": "مێزی ناردن",

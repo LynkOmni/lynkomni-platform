@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "04a4be54ebb44ecba7b1472aa24ecfda72f2e33dfcc4713d06106ccdec1c921b",
  "texts": {
   "account_menu": "حساب",
   "action_add": "اولین را اضافه کنید",
@@ -178,6 +178,8 @@
   "emk_em_attend_reception": "پذیرش مهمانان",
   "emk_em_attend_visitor_kiosk": "کیوسک مهمانان",
   "emk_em_essential_agent_counter": "پیشخوان نماینده",
+  "emk_em_gate_guard": "برنامه نگهبان دروازه",
+  "emk_em_gate_lane_booth": "برنامه اتاقک مسیر",
   "emk_em_guard_gate_post": "برنامهٔ دروازه",
   "emk_em_guard_patrol_phone": "برنامهٔ گشت",
   "emk_em_motion_dispatch_desk": "میز توزیع",

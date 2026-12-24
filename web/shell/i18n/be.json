@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "04a4be54ebb44ecba7b1472aa24ecfda72f2e33dfcc4713d06106ccdec1c921b",
  "texts": {
   "account_menu": "Уліковы запіс",
   "action_add": "Дадаць першы",
@@ -178,6 +178,8 @@
   "emk_em_attend_reception": "Рэцэпцыя для наведвальнікаў",
   "emk_em_attend_visitor_kiosk": "Кіёск для наведвальнікаў",
   "emk_em_essential_agent_counter": "Акенца агента",
+  "emk_em_gate_guard": "Праграма ахоўніка варот",
+  "emk_em_gate_lane_booth": "Праграма для будкі каля паласы",
   "emk_em_guard_gate_post": "Праграма паста",
   "emk_em_guard_patrol_phone": "Праграма абходу",
   "emk_em_motion_dispatch_desk": "Дыспетчарскі пульт",

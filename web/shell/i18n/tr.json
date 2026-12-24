@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "04a4be54ebb44ecba7b1472aa24ecfda72f2e33dfcc4713d06106ccdec1c921b",
  "texts": {
   "account_menu": "Hesap",
   "action_add": "İlkini ekle",
@@ -178,6 +178,8 @@
   "emk_em_attend_reception": "Ziyaretçi karşılama",
   "emk_em_attend_visitor_kiosk": "Ziyaretçi kiosku",
   "emk_em_essential_agent_counter": "Temsilci tezgâhı",
+  "emk_em_gate_guard": "Kapı görevlisi uygulaması",
+  "emk_em_gate_lane_booth": "Şerit kabini uygulaması",
   "emk_em_guard_gate_post": "Kapı noktası uygulaması",
   "emk_em_guard_patrol_phone": "Devriye uygulaması",
   "emk_em_motion_dispatch_desk": "Sevk masası",

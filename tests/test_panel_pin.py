@@ -19,6 +19,8 @@ DEVICES = {
     "rider-phone": ("1357", "pin:{}"),
     "motion-driver-phone": ("1357", "pin:{}"),
     "guard-gate-post": ("1357", "pin:{}"),
+    "gate-lane-booth": ("1357", "pin:{}"),
+    "gate-guard": ("1357", "pin:{}"),
     "guard-patrol-phone": ("1357", "pin:{}"),
     "motion-map": ("2580", "pin:{}"),
     "motion-tracker-phone": ("1357", "pin:{}"),
@@ -28,7 +30,7 @@ DEVICES = {
     "bet-counter": ("1234", "pin:{}"),
 }
 # Buttons that only lock, pick a person or ask for the duress PIN; a manager's approval pad is its own screen.
-NOT_A_SCREEN = {"locked", "lock_screen", "pick_staff", "duress", "approve_second"}
+NOT_A_SCREEN = {"locked", "lock_screen", "pick_staff", "duress", "approve_second", "locked_emergency"}
 # On the kitchen screen's Free plan the orders print on paper and nobody uses the screen, so there is nothing to sign in to.
 NO_SCREEN_IN_USE = {("kitchen-screen", "printed")}
 PAD = '[data-act^="pin:"], [data-act="d1"]'
@@ -62,7 +64,7 @@ class PanelNeverSkipsThePin(unittest.TestCase):
             b.close()
 
 
-LOCKS = {"stock-scanner": "lock_screen", "rider-phone": "lock_screen", "motion-driver-phone": "lock_screen", "guard-gate-post": "lock_screen", "guard-patrol-phone": "lock_screen", "motion-map": "lock_screen", "motion-tracker-phone": "lock_screen", "sentry-control-room": "lock_screen", "motion-dispatch-desk": "lock_screen", "kitchen-screen": "lock_screen", "bet-counter": "lock_screen", "counter-tablet": "locked"}
+LOCKS = {"stock-scanner": "lock_screen", "rider-phone": "lock_screen", "motion-driver-phone": "lock_screen", "guard-gate-post": "lock_screen", "gate-lane-booth": "lock_screen", "gate-guard": "lock_screen", "guard-patrol-phone": "lock_screen", "motion-map": "lock_screen", "motion-tracker-phone": "lock_screen", "sentry-control-room": "lock_screen", "motion-dispatch-desk": "lock_screen", "kitchen-screen": "lock_screen", "bet-counter": "lock_screen", "counter-tablet": "locked"}
 DOTS = ".pinpad .pdot, .lock .dots i"
 LANG = '#cLang, select[data-ctl="lang"]'
 KEYS_FIT = """() => { const k = document.querySelector('.pinpad .pkeys') || document.querySelector('.lock .soft');

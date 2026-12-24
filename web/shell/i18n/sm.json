@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "04a4be54ebb44ecba7b1472aa24ecfda72f2e33dfcc4713d06106ccdec1c921b",
  "texts": {
   "account_menu": "Teugatupe",
   "action_add": "Faaopoopo le muamua",
@@ -178,6 +178,8 @@
   "emk_em_attend_reception": "Taliaga o tagata asiasi",
   "emk_em_attend_visitor_kiosk": "Kiosk o tagata asiasi",
   "emk_em_essential_agent_counter": "Laulau a le sui",
+  "emk_em_gate_guard": "Polokalame o le leoleo faitotoʻa",
+  "emk_em_gate_lane_booth": "Polokalame o le fale laina",
   "emk_em_guard_gate_post": "Polokalame faitotoʻa",
   "emk_em_guard_patrol_phone": "Polokalame leoleo",
   "emk_em_motion_dispatch_desk": "Kesi faʻasoa galuega",

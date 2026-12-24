@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "04a4be54ebb44ecba7b1472aa24ecfda72f2e33dfcc4713d06106ccdec1c921b",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Lägg till den första",
@@ -178,6 +178,8 @@
   "emk_em_attend_reception": "Besöksmottagning",
   "emk_em_attend_visitor_kiosk": "Besökskiosk",
   "emk_em_essential_agent_counter": "Ombudsdisk",
+  "emk_em_gate_guard": "App för grindvakten",
+  "emk_em_gate_lane_booth": "App för körfältsbåset",
   "emk_em_guard_gate_post": "Grindpostapp",
   "emk_em_guard_patrol_phone": "Rondapp",
   "emk_em_motion_dispatch_desk": "Trafikledning",

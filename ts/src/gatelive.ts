@@ -3,19 +3,19 @@
  *  tolls, zones, money, emergencies, lanes that turn round, disputes and the matching of every opening. It works alone and without the
  *  internet. A plate, a tag or a phone number is only ever kept as a one-way code. The barrier itself stays with the site's hardware:
  *  this engine answers open, pay, check or stop, and the barrier's own safety sensor always wins. Times are UTC seconds. */
-import { GATE } from "./gate.generated.js";
+import { GATE_RULES } from "./gate.generated.js";
 import { gtInHours, gtParkingPrice, gtParkingProblem, gtPassRead, gtPassToken, gtPlateCode, gtPlateNear, gtSplit, gtTollPrice, gtTooFast, gtZoneDue } from "./gate.js";
 import type { GtHours, GtParking, GtToll } from "./gate.js";
 
-export type GtType = keyof typeof GATE.types;
-export type GtTier = (typeof GATE.tiers)[number];
-export type GtSiteKind = keyof typeof GATE.sites;
-export type GtFlag = (typeof GATE.flags)[number];
-export type GtPassKind = (typeof GATE.pass_kinds)[number];
-export type GtWay = (typeof GATE.pay.ways)[number];
-export type GtAccountKind = (typeof GATE.account_kinds)[number];
-export type GtUrgent = (typeof GATE.emergency.kinds)[number];
-type GtTurnStep = (typeof GATE.reversible.steps)[number];
+export type GtType = keyof typeof GATE_RULES.types;
+export type GtTier = (typeof GATE_RULES.tiers)[number];
+export type GtSiteKind = keyof typeof GATE_RULES.sites;
+export type GtFlag = (typeof GATE_RULES.flags)[number];
+export type GtPassKind = (typeof GATE_RULES.pass_kinds)[number];
+export type GtWay = (typeof GATE_RULES.pay.ways)[number];
+export type GtAccountKind = (typeof GATE_RULES.account_kinds)[number];
+export type GtUrgent = (typeof GATE_RULES.emergency.kinds)[number];
+type GtTurnStep = (typeof GATE_RULES.reversible.steps)[number];
 export interface GtRes { ok: boolean; why?: string; id?: string }
 export interface GtSite { id: string; name: string; kind: GtSiteKind; currency: string; parking?: GtParking; toll?: GtToll; exit_s?: number; spaces?: number; hours?: GtHours[]; zone?: GtHours[]; passback?: boolean; missing_metres?: number; max_grams?: number; second?: boolean; offline_passages?: number }
 export interface GtLane { id: string; site: string; name: string; dir: "in" | "out"; turns: boolean; types: GtType[]; people: boolean; at_m: number; shut: { from: number; until: number; note: string } | null; urgent: { kind: GtUrgent; t: number } | null; turn: { step: GtTurnStep; to: "in" | "out"; by: string; t: number; second: string | null } | null }
@@ -24,9 +24,9 @@ export interface GtPass { id: string; kind: GtPassKind; site: string; name: stri
 export interface GtStay { id: string; site: string; came: number; lane: string; plate: string | null; account: string | null; given: number; given_by: string[]; paid: number; paid_t: number | null; left: number | null; cls: string }
 export interface GtPay { id: string; for: string; way: GtWay; amount: number; change: number; t: number; by: string; state: "waiting" | "paid" | "failed" }
 export interface GtSeen { cls?: string; plate?: string; sure?: number; tag?: string; qr?: string; ticket?: string; lost?: boolean; grams?: number; goods?: boolean; used_bp?: number; emission?: string }
-export interface GtAnswer { answer: (typeof GATE.answers)[number]; flags: GtFlag[]; why: string | null; price: number; due: number; how: (typeof GATE.opened)[number] | null; who: string | null; metres: number | null; marked: boolean }
-export interface GtPassed { id: string; lane: string; site: string; dir: "in" | "out"; t: number; how: (typeof GATE.opened)[number]; who: string | null; flags: GtFlag[]; price: number; paid: number; by: string | null; second: string | null; reason: string; cls: string; metres: number | null; went: number | null; again: number }
-export interface GtDispute { id: string; passed: string; by: string; t: number; text: string; state: (typeof GATE.dispute.states)[number]; decided: string | null; reason: string; back: number }
+export interface GtAnswer { answer: (typeof GATE_RULES.answers)[number]; flags: GtFlag[]; why: string | null; price: number; due: number; how: (typeof GATE_RULES.opened)[number] | null; who: string | null; metres: number | null; marked: boolean }
+export interface GtPassed { id: string; lane: string; site: string; dir: "in" | "out"; t: number; how: (typeof GATE_RULES.opened)[number]; who: string | null; flags: GtFlag[]; price: number; paid: number; by: string | null; second: string | null; reason: string; cls: string; metres: number | null; went: number | null; again: number }
+export interface GtDispute { id: string; passed: string; by: string; t: number; text: string; state: (typeof GATE_RULES.dispute.states)[number]; decided: string | null; reason: string; back: number }
 interface GtHere extends GtAnswer { seen: GtSeen; plate: string | null; tag: string | null; stay: string | null; paid: number; pay: string | null; t: number }
 
 const gtOk = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
@@ -46,15 +46,15 @@ export class LiveGate {
   watch: { code: string; note: string; stop: boolean; by: string }[] = [];
   drawers: { id: string; who: string; site: string; opened: number; float: number; counted: number | null; closed: number | null }[] = [];
   /** What the site did: who, what and when. No plate, name or phone number is ever in it. */
-  log: { t: number; what: (typeof GATE.log)[number]; by: string | null; ref: string }[] = [];
+  log: { t: number; what: (typeof GATE_RULES.log)[number]; by: string | null; ref: string }[] = [];
   online = true;
   private here = new Map<string, GtHere>();
   private n = 0;
   constructor(public people: readonly { id: string; role: string }[], private key: string, public now: () => number, public plan: GtTier = "Max", public offset = 0) {}
 
-  private may(who: string, what: keyof typeof GATE.roles): boolean { const r = this.people.find((p) => p.id === who)?.role; return !!r && (GATE.roles[what] as readonly string[]).includes(r); }
+  private may(who: string, what: keyof typeof GATE_RULES.roles): boolean { const r = this.people.find((p) => p.id === who)?.role; return !!r && (GATE_RULES.roles[what] as readonly string[]).includes(r); }
   private id(p: string): string { return `${p}${++this.n}`; }
-  private note(what: (typeof GATE.log)[number], by: string | null, ref: string): void { this.log.push({ t: this.now(), what, by, ref }); }
+  private note(what: (typeof GATE_RULES.log)[number], by: string | null, ref: string): void { this.log.push({ t: this.now(), what, by, ref }); }
   site(id: string): GtSite | undefined { return this.sites.find((s) => s.id === id); }
   lane(id: string): GtLane | undefined { return this.lanes.find((l) => l.id === id); }
   account(id: string): GtAccount | undefined { return this.accounts.find((a) => a.id === id); }
@@ -62,7 +62,7 @@ export class LiveGate {
   codeOf(s: string): string | null { return this.code(s); }
   private code(s: string | undefined): string | null { return s ? gtPlateCode(this.key, s) : null; }
   /** Does this plan have this kind of gate? */
-  has(type: GtType): boolean { return GATE.tiers.indexOf(this.plan) >= GATE.tiers.indexOf(GATE.types[type].tier as GtTier); }
+  has(type: GtType): boolean { return GATE_RULES.tiers.indexOf(this.plan) >= GATE_RULES.tiers.indexOf(GATE_RULES.types[type].tier as GtTier); }
 
   // ---- setting up
   addSite(x: Omit<GtSite, "id">, by: string): GtRes {
@@ -75,7 +75,7 @@ export class LiveGate {
     if (x.kind === "road") need.push("distance"); if (x.kind === "zone") need.push("congestion");
     if (x.toll?.weight) need.push("weight"); if (x.toll?.times || x.toll?.space) need.push("dynamic"); if (x.toll?.emission) need.push("emission");
     if (need.some((t) => !this.has(t))) return gtNo("higher_plan");
-    if (x.toll && [...(x.toll.times ?? []), ...(x.toll.space ?? [])].some((f) => !gtOk(f.bp) || f.bp > GATE.toll.max_factor_bp)) return gtNo("price_factor");
+    if (x.toll && [...(x.toll.times ?? []), ...(x.toll.space ?? [])].some((f) => !gtOk(f.bp) || f.bp > GATE_RULES.toll.max_factor_bp)) return gtNo("price_factor");
     const id = this.id("gs"); this.sites.push({ ...x, id }); return { ok: true, id };
   }
   addLane(x: { site: string; name: string; dir: "in" | "out"; types: readonly GtType[]; turns?: boolean; people?: boolean; at_m?: number }, by: string): GtRes {
@@ -83,7 +83,7 @@ export class LiveGate {
     if (!this.site(x.site)) return gtNo("no_site");
     if (!x.types.length || new Set(x.types).size !== x.types.length) return gtNo("types");
     if (x.types.some((t) => !this.has(t)) || (x.turns && !this.has("reversible")) || (x.types.filter((t) => ["tag", "plate", "qr", "contactless", "manual"].includes(t)).length > 1 && !this.has("hybrid") && x.types.some((t) => !["qr", "manual", "barrier"].includes(t)))) return gtNo("higher_plan");
-    const max = x.people ? GATE.people_gates[this.plan] : null;
+    const max = x.people ? GATE_RULES.people_gates[this.plan] : null;
     if (max !== null && this.lanes.filter((l) => l.people).length >= max) return gtNo("higher_plan");
     if (x.at_m !== undefined && !gtOk(x.at_m)) return gtNo("not_whole");
     const id = this.id("gl"); this.lanes.push({ id, site: x.site, name: x.name, dir: x.dir, turns: !!x.turns, types: [...x.types], people: !!x.people, at_m: x.at_m ?? 0, shut: null, urgent: null, turn: null }); return { ok: true, id };
@@ -110,9 +110,9 @@ export class LiveGate {
     if (!this.site(x.site)) return gtNo("no_site");
     if (!x.name.trim()) return gtNo("name_missing");
     if (!gtOk(x.from) || !gtOk(x.until) || x.until <= x.from || x.until <= this.now()) return gtNo("times");
-    const days = (GATE.pass.max_days as Record<string, number>)[x.kind]; if (days && x.until - x.from > days * DAY_S) return gtNo("too_long");
+    const days = (GATE_RULES.pass.max_days as Record<string, number>)[x.kind]; if (days && x.until - x.from > days * DAY_S) return gtNo("too_long");
     if (["season", "fleet", "exempt", "resident", "staff"].includes(x.kind) && !this.may(host, "manage")) return gtNo("not_allowed");
-    const cap = GATE.visitor_passes_month[this.plan], month = (t: number): string => new Date((t + this.offset) * 1000).toISOString().slice(0, 7);
+    const cap = GATE_RULES.visitor_passes_month[this.plan], month = (t: number): string => new Date((t + this.offset) * 1000).toISOString().slice(0, 7);
     if (cap !== null && this.log.filter((l) => l.what === "issued" && month(l.t) === month(this.now())).length >= cap) return gtNo("month_full");
     const plate = x.plate ? this.code(x.plate) : null; if (x.plate && !plate) return gtNo("plate");
     const id = this.id("gp"); this.passes.push({ id, kind: x.kind, site: x.site, name: x.name.trim(), from: x.from, until: x.until, entries: x.entries === undefined ? 1 : x.entries, plate, host, cancelled: false, used: [] });
@@ -153,7 +153,7 @@ export class LiveGate {
     const s = this.site(l.site)!, t = this.now(), can = (x: GtType): boolean => l.types.includes(x), flags: GtFlag[] = [], flag = (f: GtFlag): void => { if (!flags.includes(f)) flags.push(f); };
     const plate = can("plate") ? this.code(seen.plate) : null, tag = can("tag") ? this.code(seen.tag) : null;
     let who: string | null = null, how: GtAnswer["how"] = null, why: string | null = null, stay: GtStay | undefined, acc: GtAccount | undefined, pass: GtPass | undefined;
-    const sure = (seen.sure ?? 100) >= GATE.plate.confident;
+    const sure = (seen.sure ?? 100) >= GATE_RULES.plate.confident;
     // The lane's own order decides which way is tried first.
     for (const ty of l.types) {
       if (who) break;
@@ -197,7 +197,7 @@ export class LiveGate {
     if (!who && plate && (s.kind === "toll" || s.kind === "road" || s.kind === "zone")) who = `v${plate}`;
     if (acc?.kind === "exempt") { how = "exempt"; due = 0; }
     if (acc?.kind === "postpaid") due = 0;
-    if (acc?.kind === "prepaid" && due) { const lim = s.offline_passages ?? GATE.offline.prepaid_limit_passages; if (!this.online && acc.unsent >= lim) why = "offline_limit"; else if (acc.balance >= due) due = 0; else why = "balance_low"; }
+    if (acc?.kind === "prepaid" && due) { const lim = s.offline_passages ?? GATE_RULES.offline.prepaid_limit_passages; if (!this.online && acc.unsent >= lim) why = "offline_limit"; else if (acc.balance >= due) due = 0; else why = "balance_low"; }
     // The answer: stop, look, pay or open.
     const priced = s.kind === "toll" || s.kind === "zone" || (s.kind === "road" && l.dir === "in");
     let answer: GtAnswer["answer"] = "open";
@@ -225,7 +225,7 @@ export class LiveGate {
   private passWhy(p: GtPass, t: number, dir: "in" | "out"): string | null {
     if (p.cancelled) return "pass_cancelled";
     if (dir === "out") return this.inside(p.id, p.site) ? null : "pass_used";            // someone inside may always leave
-    if (t < p.from - GATE.pass.early_s) return "pass_early"; if (t >= p.until) return "pass_ended";
+    if (t < p.from - GATE_RULES.pass.early_s) return "pass_early"; if (t >= p.until) return "pass_ended";
     return p.entries !== null && p.used.length >= p.entries ? "pass_used" : null;
   }
   /** The ways to pay at a lane now. Cash is always one where a person or a machine takes money. */
@@ -297,7 +297,7 @@ export class LiveGate {
     const l = this.lane(lane), h = this.here.get(lane); if (!l) return gtNo("no_lane"); if (!this.isOpen(lane)) return gtNo("lane_closed"); if (!h) return gtNo("nobody");
     let how = h.how;
     if (h.answer !== "open") {
-      if (!by || !this.may(by, "booth")) return gtNo("not_allowed"); if (reason.trim().length < GATE.remote.reasons_min) return gtNo("reason_missing");
+      if (!by || !this.may(by, "booth")) return gtNo("not_allowed"); if (reason.trim().length < GATE_RULES.remote.reasons_min) return gtNo("reason_missing");
       if (h.answer === "stop" && !this.may(by, "decide")) return gtNo("needs_manager");
       if (this.site(l.site)!.second && (!second || second === by || !this.may(second, "remote"))) return gtNo("needs_second");
       if (h.due > 0 || !how) how = "person";
@@ -312,11 +312,11 @@ export class LiveGate {
     this.here.delete(lane); this.note("opened", by, id); return stay ? { ok: true, id, ticket: stay } : { ok: true, id };
   }
   /** Nobody comes through: the driver turned back. */
-  turnBack(lane: string, by: string): GtRes { const h = this.here.get(lane); if (!h) return gtNo("nobody"); if (h.paid) return gtNo("paid_already"); this.here.delete(lane); this.note("refused", by, lane); return { ok: true }; }
+  turnBack(lane: string, by: string): GtRes { const h = this.here.get(lane); if (!h) return gtNo("nobody"); if (h.paid) return gtNo("paid_already"); if (h.pay && this.pays.find((p) => p.id === h.pay)!.state === "waiting") return gtNo("payment_waiting"); this.here.delete(lane); this.note("refused", by, lane); return { ok: true }; }
   /** Opened from the control room or an allowed phone, always with a reason, and with a second person where the site asks for one. */
   remote(lane: string, by: string, reason: string, second: string | null = null): GtRes {
     const l = this.lane(lane); if (!l) return gtNo("no_lane"); if (!this.may(by, "remote")) return gtNo("not_allowed"); if (!this.online) return gtNo("needs_internet"); if (!this.isOpen(lane)) return gtNo("lane_closed");
-    if (reason.trim().length < GATE.remote.reasons_min) return gtNo("reason_missing");
+    if (reason.trim().length < GATE_RULES.remote.reasons_min) return gtNo("reason_missing");
     if (this.site(l.site)!.second && (!second || second === by || !this.may(second, "remote"))) return gtNo("needs_second");
     const h = this.here.get(lane), id = this.id("gv"); this.passed.push({ id, lane, site: l.site, dir: l.dir, t: this.now(), how: "remote", who: h?.who ?? null, flags: h?.flags ?? [], price: h?.price ?? 0, paid: h?.paid ?? 0, by, second, reason: reason.trim(), cls: h?.seen.cls ?? "car", metres: h?.metres ?? null, went: null, again: 0 });
     this.here.delete(lane); this.note("remote", by, id); return { ok: true, id };
@@ -339,12 +339,12 @@ export class LiveGate {
   glass: { digest: string; used: number | null }[] = [];
   told: { t: number; what: "glass_used"; ref: string }[] = [];
   makeGlass(count: number, by: string, random: (below: number) => number): GtRes & { codes?: string[] } {
-    if (this.people.find((p) => p.id === by)?.role !== "owner") return gtNo("needs_owner"); if (!gtOk(count) || !count || count > GATE.glass.codes_max) return gtNo("too_many");
-    const L = GATE.glass.letters, codes = Array.from({ length: count }, () => Array.from({ length: GATE.glass.length }, () => L[random(L.length)]).join(""));
+    if (this.people.find((p) => p.id === by)?.role !== "owner") return gtNo("needs_owner"); if (!gtOk(count) || !count || count > GATE_RULES.glass.codes_max) return gtNo("too_many");
+    const L = GATE_RULES.glass.letters, codes = Array.from({ length: count }, () => Array.from({ length: GATE_RULES.glass.length }, () => L[random(L.length)]).join(""));
     this.glass = codes.map((c) => ({ digest: this.code(`GLASS${c}`)!, used: null })); return { ok: true, codes };
   }
   useGlass(code: string, lane: string, reason: string): GtRes {
-    const l = this.lane(lane); if (!l) return gtNo("no_lane"); if (reason.trim().length < GATE.remote.reasons_min) return gtNo("reason_missing");
+    const l = this.lane(lane); if (!l) return gtNo("no_lane"); if (reason.trim().length < GATE_RULES.remote.reasons_min) return gtNo("reason_missing");
     const d = this.code(`GLASS${code}`), g = this.glass.find((x) => x.digest === d); if (!g) return gtNo("code"); if (g.used !== null) return gtNo("already");
     g.used = this.now(); const id = this.id("gv"); this.passed.push({ id, lane, site: l.site, dir: l.dir, t: this.now(), how: "person", who: null, flags: [], price: 0, paid: 0, by: null, second: null, reason: reason.trim(), cls: "car", metres: null, went: null, again: 0 });
     this.told.push({ t: this.now(), what: "glass_used", ref: lane }); this.note("glass_used", null, lane); return { ok: true, id };
@@ -368,7 +368,7 @@ export class LiveGate {
   /** Step 3: a second person confirms, soon after the lane was seen empty. */
   turnConfirm(lane: string, by: string): GtRes {
     const x = this.lane(lane)?.turn; if (!x || x.step !== "empty") return gtNo("order"); if (!this.may(by, "remote")) return gtNo("not_allowed"); if (by === x.by) return gtNo("needs_second");
-    if (this.now() - x.t > GATE.reversible.confirm_s) { x.step = "closed"; return gtNo("look_again"); } x.step = "confirmed"; x.second = by; return { ok: true };
+    if (this.now() - x.t > GATE_RULES.reversible.confirm_s) { x.step = "closed"; return gtNo("look_again"); } x.step = "confirmed"; x.second = by; return { ok: true };
   }
   /** Steps 4 and 5: the lights change, and only then the lane opens the other way. If the lights fail, it stays closed. */
   turnDone(lane: string, lights: boolean): GtRes { const l = this.lane(lane), x = l?.turn; if (!l || !x || x.step !== "confirmed") return gtNo("order"); if (!lights) return gtNo("lights"); l.dir = x.to; l.turn = null; this.note("lane_turned", x.second, lane); return { ok: true }; }
@@ -376,7 +376,7 @@ export class LiveGate {
   // ---- disputes and checking the income
   dispute(passed: string, by: string, text: string): GtRes {
     const p = this.passed.find((x) => x.id === passed); if (!p) return gtNo("no_passage"); if (!text.trim()) return gtNo("reason_missing"); if (!p.price) return gtNo("nothing_due");
-    if (this.disputes.some((d) => d.passed === passed)) return gtNo("already"); if (this.now() - p.t > GATE.dispute.days * DAY_S) return gtNo("too_late");
+    if (this.disputes.some((d) => d.passed === passed)) return gtNo("already"); if (this.now() - p.t > GATE_RULES.dispute.days * DAY_S) return gtNo("too_late");
     const id = this.id("gx"); this.disputes.push({ id, passed, by, t: this.now(), text: text.trim(), state: "open", decided: null, reason: "", back: 0 }); this.note("disputed", null, id); return { ok: true, id };
   }
   /** The operator decides, never the person who opened the gate that time. What is given back goes to the balance or by the provider. */

@@ -70,7 +70,7 @@ test("GTE-04: cash counts at once, a provider's payment only when it says so, an
   at(8); const tk = [0, 1, 2, 3].map(() => { g.arrive(i, {}); return must(g.open(i)).ticket!; }); at(10);
   assert.equal(ans(g.arrive(o, { ticket: tk[0] })).due, 500); assert.equal(g.payHere(o, "cash", "cat", 1_000).why, "no_drawer"); const d = must(g.openDrawer(s, "cat", 5_000)).id;
   assert.equal(g.payHere(o, "cash", "cat", 400).why, "not_enough"); assert.equal(must(g.payHere(o, "cash", "cat", 1_000)).change, 500); must(g.open(o));
-  g.arrive(o, { ticket: tk[1] }); const p = must(g.payHere(o, "contactless", "cat")); assert.equal(g.open(o).why, "not_allowed", "still waiting for the provider"); assert.equal(g.payHere(o, "contactless", "cat").why, "already");
+  g.arrive(o, { ticket: tk[1] }); const p = must(g.payHere(o, "contactless", "cat")); assert.equal(g.open(o).why, "not_allowed", "still waiting for the provider"); assert.equal(g.payHere(o, "contactless", "cat").why, "already"); assert.equal(g.turnBack(o, "cat").why, "payment_waiting");
   g.answered(p.id, false); const p2 = must(g.payHere(o, "contactless", "cat")); g.answered(p2.id, true); g.answered(p2.id, true); must(g.open(o)); assert.equal(g.stays.find((q) => q.id === tk[1])!.paid, 500, "the same answer twice pays once");
   g.online = false; g.arrive(o, { ticket: tk[2] }); assert.equal(g.payHere(o, "contactless", "cat").why, "needs_internet"); must(g.payHere(o, "cash", "cat", 500)); must(g.open(o));
   g.arrive(o, { ticket: tk[3] }); must(g.open(o, "gus", "Card machine broken")); g.online = true;

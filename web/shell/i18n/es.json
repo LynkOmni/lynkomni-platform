@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "04a4be54ebb44ecba7b1472aa24ecfda72f2e33dfcc4713d06106ccdec1c921b",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Añadir el primero",
@@ -178,6 +178,8 @@
   "emk_em_attend_reception": "Recepción de visitantes",
   "emk_em_attend_visitor_kiosk": "Quiosco de visitantes",
   "emk_em_essential_agent_counter": "Mostrador de agente",
+  "emk_em_gate_guard": "App del vigilante de la entrada",
+  "emk_em_gate_lane_booth": "App de la cabina de carril",
   "emk_em_guard_gate_post": "App del puesto de entrada",
   "emk_em_guard_patrol_phone": "App de ronda",
   "emk_em_motion_dispatch_desk": "Mesa de despacho",

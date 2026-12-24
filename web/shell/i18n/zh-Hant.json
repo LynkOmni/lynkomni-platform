@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "04a4be54ebb44ecba7b1472aa24ecfda72f2e33dfcc4713d06106ccdec1c921b",
  "texts": {
   "account_menu": "帳戶",
   "action_add": "新增第一個",
@@ -178,6 +178,8 @@
   "emk_em_attend_reception": "訪客接待",
   "emk_em_attend_visitor_kiosk": "訪客自助機",
   "emk_em_essential_agent_counter": "代理櫃台",
+  "emk_em_gate_guard": "大門保全應用程式",
+  "emk_em_gate_lane_booth": "車道崗亭應用程式",
   "emk_em_guard_gate_post": "門崗應用程式",
   "emk_em_guard_patrol_phone": "巡邏應用程式",
   "emk_em_motion_dispatch_desk": "調度台",

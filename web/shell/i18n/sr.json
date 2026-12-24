@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "04a4be54ebb44ecba7b1472aa24ecfda72f2e33dfcc4713d06106ccdec1c921b",
  "texts": {
   "account_menu": "Налог",
   "action_add": "Додај први",
@@ -178,6 +178,8 @@
   "emk_em_attend_reception": "Рецепција за посетиоце",
   "emk_em_attend_visitor_kiosk": "Киоск за посетиоце",
   "emk_em_essential_agent_counter": "Шалтер агента",
+  "emk_em_gate_guard": "Апликација за чувара капије",
+  "emk_em_gate_lane_booth": "Апликација за кабину траке",
   "emk_em_guard_gate_post": "Апликација за капију",
   "emk_em_guard_patrol_phone": "Апликација за обилазак",
   "emk_em_motion_dispatch_desk": "Диспечерски пулт",

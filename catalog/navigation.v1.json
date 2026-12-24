@@ -839,7 +839,9 @@
     "guard-patrol-phone",
     "shop-page",
     "control-center",
-    "guard-gate-post"
+    "guard-gate-post",
+    "gate-lane-booth",
+    "gate-guard"
    ],
    "one_place": {
     "track-page": "One public page (shop.lynkomni.com/track/<id>) opened from a link; the phone browser's own Back leaves it.",
