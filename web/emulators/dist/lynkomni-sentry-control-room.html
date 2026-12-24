@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-oPn7QZxhj0S84VpiTxq2kL7gGKLf38bNjdJChGugchk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-6wMJGKExZ32+P4J2ziy7K7OfAY75q3uy6UlNvNRhg14='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkSentry Control Room on LynkTab</title>
 <meta name="description" content="Interactive emulator of the tablet a control room uses with LynkSentry: every open incident, who has it, notes, hand-over, closing with an outcome, and the review afterwards.">
@@ -9535,7 +9535,7 @@ function locZoneProblems(z) {
     return out;
 }
 function inPolygon(p, pts) {
-    const rel = pts.map((q) => [q[0] - p[0], locLonDiff(p[1], q[1])]);
+    const first = pts[0][1], here = locLonDiff(first, p[1]), rel = pts.map((q) => [q[0] - p[0], locLonDiff(first, q[1]) - here]); // from the first corner: the other side of the world is never inside
     let inside = false, edge = false;
     rel.forEach(([y1, x1], i) => {
         const [y2, x2] = rel[(i + 1) % rel.length];

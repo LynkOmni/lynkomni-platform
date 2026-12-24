@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-uhMdOiwrX8mmTUloFCsNUQGuVYMysQH7U/4HptL7D0M='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-s7PfHfq1wV87A2X+h398pb0ligIKv9l0dbsAu6NfyT8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Map on LynkTab</title>
 <meta name="description" content="Interactive emulator of the LynkMotion map on a tablet: sign in with your own PIN and see where your vehicles and your workers on shift are, replay a trip, and see who came into or left a zone. Each person sees only what their role allows, and every look at a position is written down.">
@@ -9553,7 +9553,7 @@ function locZoneProblems(z) {
     return out;
 }
 function inPolygon(p, pts) {
-    const rel = pts.map((q) => [q[0] - p[0], locLonDiff(p[1], q[1])]);
+    const first = pts[0][1], here = locLonDiff(first, p[1]), rel = pts.map((q) => [q[0] - p[0], locLonDiff(first, q[1]) - here]); // from the first corner: the other side of the world is never inside
     let inside = false, edge = false;
     rel.forEach(([y1, x1], i) => {
         const [y2, x2] = rel[(i + 1) % rel.length];

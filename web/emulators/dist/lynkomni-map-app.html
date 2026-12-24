@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-fpky/w9LpVaiOcIgjmTtS3S5jnMRBOW/BfHS+b7Po10='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Wit4u8eQEx2MyEnT7XZE6WPKJaMtAJUv/O4SaDDQnLA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMap</title>
 <meta name="description" content="Interactive emulator of LynkMap on a person's own phone, tablet or computer: look anywhere in the world, find a way, be guided with no internet, follow what moves and see the plans.">
@@ -9090,7 +9090,7 @@ function locZoneProblems(z) {
     return out;
 }
 function inPolygon(p, pts) {
-    const rel = pts.map((q) => [q[0] - p[0], locLonDiff(p[1], q[1])]);
+    const first = pts[0][1], here = locLonDiff(first, p[1]), rel = pts.map((q) => [q[0] - p[0], locLonDiff(first, q[1]) - here]); // from the first corner: the other side of the world is never inside
     let inside = false, edge = false;
     rel.forEach(([y1, x1], i) => {
         const [y2, x2] = rel[(i + 1) % rel.length];

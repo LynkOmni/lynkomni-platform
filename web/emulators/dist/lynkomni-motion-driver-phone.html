@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-2A7PwxMBPDgl+CQ4OgzJCoGrF36daegreaDV6gJYPUU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ECj087LvY5OkBNsfmnJDby7MSYNObUImCd6OJpC+hO8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Driver App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the phone a driver uses with LynkMotion: sign in with your own PIN, check the vehicle before the trip, take jobs, drive, arrive and finish each job with the customer&#39;s code or a photo of the parcel, all offline and sent when a link exists.">
@@ -9562,7 +9562,7 @@ function locZoneProblems(z) {
     return out;
 }
 function inPolygon(p, pts) {
-    const rel = pts.map((q) => [q[0] - p[0], locLonDiff(p[1], q[1])]);
+    const first = pts[0][1], here = locLonDiff(first, p[1]), rel = pts.map((q) => [q[0] - p[0], locLonDiff(first, q[1]) - here]); // from the first corner: the other side of the world is never inside
     let inside = false, edge = false;
     rel.forEach(([y1, x1], i) => {
         const [y2, x2] = rel[(i + 1) % rel.length];

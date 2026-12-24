@@ -8,7 +8,7 @@ import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { Country, EventLog, Words, applyRoot, esc, fitToWidth, pageWaiting, panelChange, panelHtml, stateButtons } from "../../../ts/src/emulator.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { brandMark } from "../../../ts/src/brand.js";
-import { PageWait } from "../../../ts/src/placeholder.js";
+import { PAGE_RETRY, PageWait, TIMING, skeletonHtml } from "../../../ts/src/placeholder.js";
 import { nameById, watchNames } from "../../../ts/src/names.js";
 import { clearMySettings, freeSpace, keepValue, keptValue } from "../../../ts/src/storage.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
@@ -30,9 +30,9 @@ import { CHAT } from "../../../ts/src/chat.generated.js";
 import { wireSiteMotion } from "../../../ts/src/sitemotion.js";
 import { BrowserTrail, HashWindow, MemoryWindow } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
-import { docAt, docPage } from "../../../ts/src/docslive.js";
-import { DocsView, docsKeep } from "../../../ts/src/docsview.js";
-import type { DocsHost } from "../../../ts/src/docsview.js";
+import type { docAt as docAtT, docPage as docPageT } from "../../../ts/src/docslive.js";
+import { late, lateReady, madeLater, wantLate, whenLate } from "../../../ts/src/later.js";
+import type { DocsView, docsKeep as docsKeepT, DocsHost } from "../../../ts/src/docsview.js";
 import { blogAct, blogFacts, blogFactsFrom, blogInput, blogPageHtml, BL_STAFF, sampleBlog } from "../../../ts/src/blogview.js";
 import type { BlogPage } from "../../../ts/src/blogview.js";
 import { IdeasHost, ideasBoardHtml, ideasBoardTyped, ideasLinksHtml, ideasSheetHtml, ideasTyped } from "../../../ts/src/ideasview.js";
@@ -117,10 +117,19 @@ function footer(): string {
     (label) => emailFieldHtml({ t }, { id: FOOTER_EMAIL_ID, label, text: NEWS.text }), newsArt(DATA)));
 }
 /** LynkDoc (/developers/docs, its pages and /developers/api/(api)): drawn by ts/src/docsview.ts from the same registers as the APIs. */
-const DOCS = new DocsView();
+// LynkDoc is this page's later part: nobody waits for it, or downloads it, before opening one of its pages.
+const DOCS = madeLater(() => new (late<typeof DocsView>("DocsView"))()), docsAt = (p: string): string | null => (lateReady() ? late<typeof docAtT>("docAt")(p) : null);
+const docsDue = (p: string): boolean => p.startsWith("/developers/") && !lateReady(); let docsSince = 0;
+/** One of its pages opened before the part is here: a page published ahead stays as it is, otherwise its outline shows and the page follows by itself. */
+function docsWait(el: HTMLElement): string | null {
+  if (!docsSince) { docsSince = Date.now(); whenLate(draw); }
+  wantLate(); if (!DRAWN && el.childElementCount) return null;
+  const left = TIMING.SLOW_AFTER - (Date.now() - docsSince); if (left > 0) window.setTimeout(() => { if (docsDue(S.path)) draw(); }, left + 5);
+  return `<div data-due>${skeletonHtml("text", t("loading"), 6)}${left > 0 ? "" : `<p class="ph-slow" role="status">${esc(t("ph_slow"))} <button type="button" class="ws-secondary" data-act="${PAGE_RETRY}">${esc(t("action_retry"))}</button></p>`}</div>`;
+}
 const docsHost = (): DocsHost => ({ t: (k, v) => t(k, v), lang: S.lang, act: "dx:", go: (id, label) => link(id.startsWith("api/") ? `/developers/${id}` : `/developers/docs/${id}`, esc(label)) });
-DATA.site.docs = (path, w) => { const id = docAt(path); if (!id) return null; const p = docPage(id, w); return { title: p.title, about: p.blocks.find((b) => b.kind === "line")?.text ?? w("ws_dc_lead") }; };
-const docsHtml = (path: string): string | null => { const id = docAt(path); return id || path === "/developers/docs" ? docsFrameHtml(DATA.site, look(), path, id ? DOCS.page(docsHost(), id) : DOCS.home(docsHost())) : null; };
+DATA.site.docs = (path, w) => { const id = docsAt(path); if (!id) return null; const p = late<typeof docPageT>("docPage")(id, w); return { title: p.title, about: p.blocks.find((b) => b.kind === "line")?.text ?? w("ws_dc_lead") }; };
+const docsHtml = (path: string): string | null => { const id = docsAt(path); return id || path === "/developers/docs" ? docsFrameHtml(DATA.site, look(), path, id ? DOCS.page(docsHost(), id) : DOCS.home(docsHost())) : null; };
 function facts(): void {
   const f = S.path.startsWith("/blog") ? { ...pageFacts(DATA.site, S.path, S.lang, t), ...blogFacts(blogPage(), S.path) } : pageFacts(DATA.site, S.path, S.lang, t);
   const here = DATA.site.products.find((p) => p.page === S.path);
@@ -131,8 +140,9 @@ function facts(): void {
 }
 function draw(): void {
   const el = $("#screen"); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); if (light().on) el.setAttribute("data-mode", "lite"); else el.removeAttribute("data-mode");
+  const due = docsDue(S.path) ? docsWait(el) : ""; if (due === null) return;
   STOP?.();                                                         // the content waits; the header stays
-  const top = `${siteHeaderHtml(DATA.site, look())}<main id="main" class="ws-main" tabindex="-1" data-wait-area data-shape="${shapeOf(S.path)}">${S.path === "/feedback" ? feedbackPageHtml() : ((S.path.startsWith("/blog") ? blogPageHtml(blogPage(), S.path) : docsHtml(S.path)) ?? sitePageHtml(DATA.site, look(), S.path) + productIdeas())}</main>`;
+  const top = `${siteHeaderHtml(DATA.site, look())}<main id="main" class="ws-main" tabindex="-1" data-wait-area data-shape="${shapeOf(S.path)}">${due ? due : S.path === "/feedback" ? feedbackPageHtml() : ((S.path.startsWith("/blog") ? blogPageHtml(blogPage(), S.path) : docsHtml(S.path)) ?? sitePageHtml(DATA.site, look(), S.path) + productIdeas())}</main>`;
   // The footer stays where it is while only the header and the page change (speed budget: a tap never lays the footer out again);
   // a new language, theme or country draws everything.
   const page = el.querySelector<HTMLElement>(":scope > .ws-page"), live = page?.querySelector<HTMLElement>(":scope > footer.mainfoot"), liveKey = `${S.lang}|${S.dark}|${C.pack().code}`;
@@ -193,7 +203,7 @@ function act(a: string): void {
   const [k = "", v = "", x = ""] = a.split(":");
   if (k === "bl") { if (blogAct(blogPage(), S.path, a)) { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } return; }
   if (k === "fk") { IH.act(a, Date.now()); if ((v === "suggest" || v === "rate") && x) FB.service = x; if (S.path !== "/feedback" && IH.mode) { go("/feedback"); return; } const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; return; }
-  if (k === "dx") { const keep = $("#screen").scrollTop, r = DOCS.act(docsHost(), docAt(S.path), a.slice(3)); if (r?.copy !== undefined) void navigator.clipboard?.writeText(r.copy).catch(() => undefined); if (r?.file) docsKeep(r.file); draw(); $("#screen").scrollTop = keep; return; }
+  if (k === "dx") { const keep = $("#screen").scrollTop, r = DOCS.act(docsHost(), docsAt(S.path), a.slice(3)); if (r?.copy !== undefined) void navigator.clipboard?.writeText(r.copy).catch(() => undefined); if (r?.file) late<typeof docsKeepT>("docsKeep")(r.file); draw(); $("#screen").scrollTop = keep; return; }
   if (k === "support") { IH.close(); go("/support"); return; }
   if (k === "ad") { if (v === "why") AD.why = !AD.why; else if (v === "report") AD.reported = true; redraw(); return; }   // the sample ad on /ads: nothing is counted or sent
   if (k !== "site") return;

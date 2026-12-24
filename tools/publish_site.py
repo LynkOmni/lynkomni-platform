@@ -85,7 +85,7 @@ def draw(port, lang, paths):
         pg.on("pageerror", lambda e: wrong.append(str(e)))
         pg.goto(f"http://127.0.0.1:{port}{SF.lang_url(ORIGIN, lang)[len(ORIGIN):] or '/'}"); pg.wait_for_selector(f'#screen[lang="{lang}"] h1', timeout=60000)
         for path in paths:
-            pg.evaluate(GO, path); pg.wait_for_timeout(60); pg.evaluate("() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))")
+            pg.evaluate(GO, path); pg.wait_for_timeout(60); pg.wait_for_selector("#screen [data-due]", state="detached", timeout=60000); pg.evaluate("() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))")
             out[path] = pg.evaluate(TAKE)
         b.close()
     if wrong: raise SystemExit(f"{lang}: {wrong[0]}")
