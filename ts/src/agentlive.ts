@@ -40,7 +40,7 @@ export interface AgRun {
 export interface AgPlanner { name: string; retention: "zero" | "kept"; plan(prompt: string, tools: readonly AgTool[]): { tool: AgTool; args: Record<string, unknown> }[] }
 export interface AgLog { day: string; who: string; what: (typeof AG.audit)[number]; agent: string; run: string; detail: string }
 /** A service door: reads records of its own business and carries out an allowed tool as the person the agent acts for. */
-export interface AgDoor { business: string; areas?: readonly string[]; read(kind: string, id: string): Record<string, unknown> | null; act(tool: AgTool, args: Record<string, unknown>, as: string): AgRes }
+export interface AgDoor { business: string; areas?: readonly string[]; /** The only tools this door answers (LynkAssist's suggestions, ts/src/readlive.ts); such a door is asked first for them. */ tools?: readonly AgTool[]; read(kind: string, id: string): Record<string, unknown> | null; act(tool: AgTool, args: Record<string, unknown>, as: string): AgRes }
 
 /** Rights of a base role in an area (catalog/enterprise.v1.json roles.base). */
 export function agRight(role: string, area: string, right: string): boolean {
@@ -115,8 +115,9 @@ export class LiveAgents {
   private note(day: string, who: string, what: AgLog["what"], agent: string, run: string, detail: string): void { this.log.push({ day, who, what, agent, run, detail }); }
   addPerson(p: AgPerson): void { this.people.push(p); }
   addDoor(d: AgDoor): void { this.doors.push(d); }
-  private door(business: string, area: string): AgDoor | undefined {
-    const mine = this.doors.filter((d) => d.business === business);
+  private door(business: string, area: string, tool: AgTool): AgDoor | undefined {
+    const own = this.doors.find((d) => d.business === business && d.tools?.includes(tool)); if (own) return own;
+    const mine = this.doors.filter((d) => d.business === business && !d.tools);
     return mine.find((d) => d.areas?.includes(area)) ?? mine.find((d) => !d.areas);   // one door per service area, or one for all
   }
 
@@ -229,7 +230,7 @@ export class LiveAgents {
     return { ok: outcome !== "refused", why };
   }
   private execute(r: AgRun, a: AgAgent, call: AgCall, day: string, recipients: number): AgRes {
-    const tool = AG.tools[call.tool], door = this.door(a.business, tool.area);
+    const tool = AG.tools[call.tool], door = this.door(a.business, tool.area, call.tool);
     if (!door) return this.step(r, a, call, day, "refused", "no_door");
     const u = this.usage(a.id, day); u.calls += 1;
     if (tool.kind === "send") u.sends += 1;

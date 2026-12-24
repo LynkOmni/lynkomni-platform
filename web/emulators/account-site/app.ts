@@ -45,6 +45,8 @@ import type { SoundPrefs, Volume } from "../../../ts/src/soundprefs.js";
 import { ptBuyerHtml } from "../../../ts/src/portalbuyer.js";
 import { PT_SAMPLE } from "../../../ts/src/portalsample.generated.js";
 import { suSupplierHtml } from "../../../ts/src/supplierpage.js";
+import { skSupplierHtml, skTyped } from "../../../ts/src/supacctpage.js";
+import type { AcSupplierView } from "../../../ts/src/supacclive.js";
 import { SU_SAMPLE } from "../../../ts/src/supsample.generated.js";
 import type { SuView } from "../../../ts/src/supportal.js";
 import type { PtView } from "../../../ts/src/portallive.js";
@@ -59,7 +61,7 @@ import { paymentOptions } from "../../../ts/src/payments.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
 import { CHAT } from "../../../ts/src/chat.generated.js";
-import { chatDigest, prepareSend, threadHtml } from "../../../ts/src/chatview.js";
+import { chatDigest, chatToEnd, prepareSend, setChatPictures, threadHtml } from "../../../ts/src/chatview.js";
 import type { ChatLook, ChatMsg } from "../../../ts/src/chatview.js";
 import { pcControlsHtml, pcDesk, pcFirstContact, pcHeadHtml, pcInboxHtml, pcLookAlike, pcMay } from "../../../ts/src/personchats.js";
 import type { PcLook } from "../../../ts/src/personchats.js";
@@ -73,7 +75,7 @@ const HEADER_ROOM = { computer: 160, tablet: 160, phone: 160 } as const;   // px
 interface CountryPack { code: string; name: string; currency: string; tz: string; locale: string; sample: boolean; card_networks: string[]; wallets: string[]; providers: string[]; ready: Record<string, { ok: boolean; message: string }>; services: { service: string; id?: string; name: string; icon: string; plain: string; href?: string; state: "available" | "coming_soon" }[] }
 interface BuildData {
   icons: Record<string, string>;
-  brand: { body: string; receipt: string; places: BrandPlaces };
+  brand: { body: string; receipt: string; places: BrandPlaces; identity?: import("../../../ts/src/brand.js").IdentityPictures };
   pictures: { offLight: string; offDark: string; offAlt: string; newsLight?: string; newsDark?: string };
   statePictures: Record<string, Record<"light" | "dark", { svg: string; alt: string; contrast?: string }>>;
   packs: Record<string, CountryPack>; packOrder: string[];
@@ -129,7 +131,7 @@ const S = {
   shares: [] as { id: string; scope: "live" | "trips" | "zones"; until: number }[], plan: null as null | { due: number; checked: boolean }, trusted: "none" as "none" | "invited" | "accepted", passWindow: 0,
   // NEW UPDATE 4 section 2: My details (LynkAttend), My tickets (LynkQueue), My answers and the Panel (LynkSurvey)
   att: "closed" as "closed" | "code_sent" | "open", attShow: "" as "" | "pin" | "idcn", attRequest: null as null | { kind: "delete_my_details" | "dispute"; at: number }, wasThisYou: true,
-  tkLate: false, tkLeft: false, answers: ["sv1", "sv2"] as string[], optOut: [] as string[], panel: false, ptCompany: "", ptF: {} as Record<string, string>, ptNote: "", suF: {} as Record<string, string>, suNote: "",
+  tkLate: false, tkLeft: false, answers: ["sv1", "sv2"] as string[], optOut: [] as string[], panel: false, ptCompany: "", ptF: {} as Record<string, string>, ptNote: "", suF: {} as Record<string, string>, suNote: "", suAcct: skTyped(),
   // MASTER UPDATE section 2: protections (identity/protection.py decides; the page shows), the bell and Messages, LynkAssist
   coolOffUntil: 0, locked: false, advanced: false, secondWay: true, held: "" as "" | "locked" | "cool_off",
   contactChange: null as null | { until: number }, signupWay: "phone" as "phone" | "email",
@@ -411,6 +413,7 @@ const pcSample = (id: string, out: boolean, author: string, text: string, minute
   return { id, out, author, text, at, state: out ? "confirmed" : "accepted", times: out ? { written: at, sent: at, accepted: at, confirmed: at + 60_000 } : { written: at, accepted: at } }; };
 /** In the inbox a time today shows as a time and an older one as its day, so a row stays short. */
 const pcShort = (at: number): string => { try { return dtf(Date.now() - at < 20 * 3600_000 ? "pc_time" : "pc_day", Date.now() - at < 20 * 3600_000 ? { timeStyle: "short" } : { dateStyle: "medium" }).format(at); } catch { return whenOf(at / 1000); } };
+setChatPictures(DATA.brand.identity);   // LynkAssist's and LynkSupport's profile pictures (CHAT IDENTITY 119)
 const PC = {
   threads: [
     { id: "support", business: "lynksupport", name: "LynkSupport", support: true, startedBy: "me", orders: 0, unread: 0, msgs: [pcSample("s1", true, "customer", "ch_c_order", 4320), pcSample("s2", false, "assistant", "ch_assist_order", 4319)] },
@@ -482,7 +485,7 @@ function pcPage(): string {
   const head = pcHeadHtml(me, look, { lookAlike: like ? known.find((x) => x.username === like) ?? null : null, firstContact: !th.support && pcFirstContact(th.startedBy, th.msgs.filter((m) => m.out).length, th.orders) });
   const talk = blocked ? "" : threadHtml(CHAT, look, { id: th.id, kind: th.support ? "support" : "customer_business", title: th.name, side: "internal", msgs: th.msgs.map((m) => ({ ...m, text: pcText(m.text) })),
     online: pcOnline(), queued: th.msgs.filter((m) => m.out && m.state === "queued").length, reader: th.support ? "support" : "business", draft: S.pcDraft, draftHint: t("ch_hint_message"),
-    warning: S.pcWarn, muted: PC.muted[th.id], details: S.pcDetails, act: "pc" });
+    warning: S.pcWarn, muted: PC.muted[th.id], details: S.pcDetails, act: "pc", ...(th.support ? { identity: { who: "assistant" as const } } : {}) });
   const controls = pcControlsHtml(CHAT, { muted: PC.muted[th.id] ?? null, stopped: PC.stopped.has(th.business), blocked, reportOpen: S.pcReport, reported: PC.reported.has(th.business) }, look, !!th.support);
   return `<section class="card pc pc-thread" aria-label="${esc(th.name)}"><button type="button" class="linkbtn pc-back" data-act="pc:back">${icon("ui-chevron-right", "ic pc-bk")}<span>${esc(t("pc_all"))}</span></button>${head}${talk}</section><div class="card pc">${controls}</div>`;
 }
@@ -688,7 +691,7 @@ function page(): string {
     case "buyers": {   // LynkStock's supplier portal: the businesses you supply (catalog/sourcing.v1.json portal; ts/src/supplierpage.ts)
       const cash = (minor: number, cur: string): string => { try { return new Intl.NumberFormat(locale(), { style: "currency", currency: cur }).format(minor / 100); } catch { return `${cur} ${(minor / 100).toFixed(2)}`; } };
       const note = S.suNote ? noticeHtml(t, { level: "info", text: t(S.suNote) }) : "";
-      return `${pageTitle("buyers")}<div class="card"><p class="muted">${esc(t("su_sample_on"))}</p>${note}${suSupplierHtml(SU_SAMPLE.view as unknown as SuView, { t, money: cash, icon, prefix: "su:", role: SU_SAMPLE.role }, S.suF)}</div>`;
+      return `${pageTitle("buyers")}<div class="card"><p class="muted">${esc(t("su_sample_on"))}</p>${note}<div class="of-col">${suSupplierHtml(SU_SAMPLE.view as unknown as SuView, { t, money: cash, icon, prefix: "su:", role: SU_SAMPLE.role }, S.suF)}${skSupplierHtml(SU_SAMPLE.account as unknown as AcSupplierView, { t, money: cash, icon, prefix: "su:", role: SU_SAMPLE.role }, SU_SAMPLE.view.currency, S.suAcct)}</div></div>`;
     }
     case "payslips": return `${pageTitle("payslips")}<div class="card">${rows([kv(esc(t("payslip_line", { period: "2026-10", employer: t("client_pharmacy") })), "LODOC-9001-0044-2814", `<button class="secondary" data-act="open:payslip">${esc(t("switch_to"))}</button>`)])}<p class="muted">${esc(t("payslips_empty"))}</p></div>`;
     case "payments": {
@@ -770,7 +773,7 @@ function draw(): void { const dv = document.getElementById("cDevice"); if (dv) d
   document.querySelectorAll<HTMLElement>("#stateButtons button").forEach((b) => b.classList.toggle("on", b.dataset["state"] === S.screen));
   if (WAIT.firstOpen !== FIRST.on) WAIT.setFirstOpen(FIRST.on);      // PLACEHOLDER UPDATE 83: the page waits well on a first open
   wireOutLinks(d, { t: () => t, icon: (id) => DATA.icons[id] ?? "" });   // every link that leaves LynkOmni asks first (EXTERNAL LINKS)
-  newsWire(d); wireFields(d, wyFieldCtx()); wireCodes(d, { t, lang: locale() }); wireNotices(d);
+  newsWire(d); wireFields(d, wyFieldCtx()); wireCodes(d, { t, lang: locale() }); wireNotices(d); chatToEnd(d);
   WAIT.apply(d, { t, online: () => S.link !== "offline", redraw: draw, retryAct: PAGE_RETRY, retryClass: "ph-retry" });
   camSeen();
   TRAIL?.seen(); BAR?.();
@@ -820,7 +823,8 @@ function act(a: string): void {
       draw(); return;
     }
     case "su": {   // the supplier portal sample: every action is a request the business answers; it shows here once accepted
-      S.suNote = "su_ok_sample"; draw(); return;
+      if (v.startsWith("sk:skc:")) S.suAcct.grid.act(v.slice(3)); else S.suNote = "su_ok_sample";   // the catalogue table itself works here
+      draw(); return;
     }
     case "wy": {
       const r = waysAct(WY, plain(a), wySample);
@@ -1113,6 +1117,9 @@ function init(): void {
     if (el.dataset["in"]?.startsWith("wy:")) { waysInput(WY, el.dataset["in"], el.value, el.checked); if (el.type === "checkbox") draw(); else waysTyped(document, WY, el.dataset["in"], t); return; }
     if (el.dataset["in"] === "chat") { S.pcDraft = el.value; return; }
     if (el.dataset["in"]?.startsWith("pt:f:")) { S.ptF[el.dataset["in"].slice(5)] = el.value; return; }
+    if (el.dataset["file"]?.startsWith("su:")) { S.suNote = "su_ok_sample"; draw(); return; }
+    if (el.dataset["in"]?.startsWith("su:sk:f:")) { S.suAcct.f[el.dataset["in"].slice(8)] = el.value; return; }
+    if (el.dataset["in"]?.startsWith("su:sk:skc:")) { S.suAcct.grid.input(el.dataset["in"].slice(6), el.value); return; }
     if (el.dataset["in"]?.startsWith("su:f:")) { S.suF[el.dataset["in"].slice(5)] = el.value; return; }
     if (el.dataset["in"] === "pn:code") { S.scan.text = el.value; return; }
     if (el.id === "usernameIn") { act(`username:${el.value}`); const inp = $<HTMLInputElement>("#usernameIn"); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }

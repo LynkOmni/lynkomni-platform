@@ -841,6 +841,14 @@
       "android": "lynkomni_icon_product_check",
       "ios": "lynkomni-icon-product-check"
     },
+    "product-map": {
+      "group": "products",
+      "accessibleName": "Maps and directions",
+      "svg": "icons/lynkomni-icon-product-map.svg",
+      "react": "ProductMapIcon",
+      "android": "lynkomni_icon_product_map",
+      "ios": "lynkomni-icon-product-map"
+    },
     "ui-pay-card": {
       "group": "ui",
       "accessibleName": "Card payment",
@@ -993,6 +1001,102 @@
       "android": "lynkomni_icon_ui_commission",
       "ios": "lynkomni-icon-ui-commission"
     },
+    "ui-locate": {
+      "group": "ui",
+      "accessibleName": "Where I am",
+      "svg": "icons/lynkomni-icon-ui-locate.svg",
+      "react": "UiLocateIcon",
+      "android": "lynkomni_icon_ui_locate",
+      "ios": "lynkomni-icon-ui-locate"
+    },
+    "ui-layers": {
+      "group": "ui",
+      "accessibleName": "Map style",
+      "svg": "icons/lynkomni-icon-ui-layers.svg",
+      "react": "UiLayersIcon",
+      "android": "lynkomni_icon_ui_layers",
+      "ios": "lynkomni-icon-ui-layers"
+    },
+    "ui-compass": {
+      "group": "ui",
+      "accessibleName": "North up",
+      "svg": "icons/lynkomni-icon-ui-compass.svg",
+      "react": "UiCompassIcon",
+      "android": "lynkomni_icon_ui_compass",
+      "ios": "lynkomni-icon-ui-compass"
+    },
+    "ui-route": {
+      "group": "ui",
+      "accessibleName": "Directions",
+      "svg": "icons/lynkomni-icon-ui-route.svg",
+      "react": "UiRouteIcon",
+      "android": "lynkomni_icon_ui_route",
+      "ios": "lynkomni-icon-ui-route"
+    },
+    "ui-go-straight": {
+      "group": "ui",
+      "accessibleName": "Go straight on",
+      "svg": "icons/lynkomni-icon-ui-go-straight.svg",
+      "react": "UiGoStraightIcon",
+      "android": "lynkomni_icon_ui_go_straight",
+      "ios": "lynkomni-icon-ui-go-straight"
+    },
+    "ui-turn-left": {
+      "group": "ui",
+      "accessibleName": "Turn left",
+      "svg": "icons/lynkomni-icon-ui-turn-left.svg",
+      "react": "UiTurnLeftIcon",
+      "android": "lynkomni_icon_ui_turn_left",
+      "ios": "lynkomni-icon-ui-turn-left"
+    },
+    "ui-turn-right": {
+      "group": "ui",
+      "accessibleName": "Turn right",
+      "svg": "icons/lynkomni-icon-ui-turn-right.svg",
+      "react": "UiTurnRightIcon",
+      "android": "lynkomni_icon_ui_turn_right",
+      "ios": "lynkomni-icon-ui-turn-right"
+    },
+    "ui-turn-round": {
+      "group": "ui",
+      "accessibleName": "Turn round",
+      "svg": "icons/lynkomni-icon-ui-turn-round.svg",
+      "react": "UiTurnRoundIcon",
+      "android": "lynkomni_icon_ui_turn_round",
+      "ios": "lynkomni-icon-ui-turn-round"
+    },
+    "ui-roundabout": {
+      "group": "ui",
+      "accessibleName": "Roundabout",
+      "svg": "icons/lynkomni-icon-ui-roundabout.svg",
+      "react": "UiRoundaboutIcon",
+      "android": "lynkomni_icon_ui_roundabout",
+      "ios": "lynkomni-icon-ui-roundabout"
+    },
+    "ui-user-plus": {
+      "group": "ui",
+      "accessibleName": "Joined",
+      "svg": "icons/lynkomni-icon-ui-user-plus.svg",
+      "react": "UiUserPlusIcon",
+      "android": "lynkomni_icon_ui_user_plus",
+      "ios": "lynkomni-icon-ui-user-plus"
+    },
+    "ui-transfer": {
+      "group": "ui",
+      "accessibleName": "Passed on",
+      "svg": "icons/lynkomni-icon-ui-transfer.svg",
+      "react": "UiTransferIcon",
+      "android": "lynkomni_icon_ui_transfer",
+      "ios": "lynkomni-icon-ui-transfer"
+    },
+    "ui-clock": {
+      "group": "ui",
+      "accessibleName": "Waiting",
+      "svg": "icons/lynkomni-icon-ui-clock.svg",
+      "react": "UiClockIcon",
+      "android": "lynkomni_icon_ui_clock",
+      "ios": "lynkomni-icon-ui-clock"
+    },
     "lit-sell": {
       "group": "lowlit",
       "accessibleName": "Sell",
@@ -1088,6 +1192,33 @@
       "react": "LitSettingsIcon",
       "android": "lynkomni_icon_lit_settings",
       "ios": "lynkomni-icon-lit-settings"
+    }
+  },
+  "pictures": {
+    "sizesPx": {
+      "chat_list": 48,
+      "chat_header": 44,
+      "beside_message": 28
+    },
+    "smallAtOrBelowPx": 24,
+    "fullFromPx": 28,
+    "assistant": {
+      "accessibleName": "LynkAssist",
+      "name": "Neural Link",
+      "svg": "svg/lynkomni-picture-assistant.svg",
+      "small": "svg/lynkomni-picture-assistant-small.svg"
+    },
+    "support": {
+      "accessibleName": "LynkSupport",
+      "clearSpaceException": "Owner, 2026-12-24: in the LynkSupport profile picture only, the emblem has less clear space than a quarter of its height, so that it fits its circle. Nowhere else.",
+      "variants": {
+        "light": "svg/lynkomni-picture-support-light.svg",
+        "dark": "svg/lynkomni-picture-support-dark.svg"
+      },
+      "small": {
+        "light": "svg/lynkomni-picture-support-small-light.svg",
+        "dark": "svg/lynkomni-picture-support-small-dark.svg"
+      }
     }
   },
   "files": {
@@ -1271,6 +1402,10 @@
       "sha256": "7c4e708edddffb7dddaea83077dda9ff1dda56783de8381caeb16f29130956c3",
       "bytes": 569
     },
+    "android/res/drawable/lynkomni_icon_product_map.xml": {
+      "sha256": "5d6a655434015724f0a59c3ed75cf97391f1924abf966bbaeb0938267b803b05",
+      "bytes": 644
+    },
     "android/res/drawable/lynkomni_icon_product_motion.xml": {
       "sha256": "891ed7d82aa46e6aeade2acc58ddb553ed09464573b88954718a989d01904017",
       "bytes": 611
@@ -1411,6 +1546,10 @@
       "sha256": "6e503b2301b680030c795352fdb5377f625afeac4822aa66724e4e26d61e4e98",
       "bytes": 512
     },
+    "android/res/drawable/lynkomni_icon_ui_clock.xml": {
+      "sha256": "dda870e2b38ac58dc48eaa372c92f861a8413f545a1210de8e17c7696a7bd11f",
+      "bytes": 544
+    },
     "android/res/drawable/lynkomni_icon_ui_close.xml": {
       "sha256": "81f5a9bf2e5425979edaff9fa55348cd59db02b004ce822f3508384ce3ca1fb5",
       "bytes": 520
@@ -1418,6 +1557,10 @@
     "android/res/drawable/lynkomni_icon_ui_commission.xml": {
       "sha256": "db7ec883d59097d65af65ef51e57c1e0fe59fb4695da0dfaeeba0d23cd75b3d0",
       "bytes": 618
+    },
+    "android/res/drawable/lynkomni_icon_ui_compass.xml": {
+      "sha256": "731b01e66601f30f0e96a0d72e1be27134163d6f1bf3da9cadb3041afaec72d6",
+      "bytes": 559
     },
     "android/res/drawable/lynkomni_icon_ui_copy.xml": {
       "sha256": "d5ff5fe4ee565fb5a91d4adf3eb96943060b424b42d1a517f3004e4af4d0d8ea",
@@ -1439,6 +1582,10 @@
       "sha256": "9b41df5b8af60a02eb5bc9c1e7335c936167279cdd6567f4f57af915aa9662be",
       "bytes": 582
     },
+    "android/res/drawable/lynkomni_icon_ui_go_straight.xml": {
+      "sha256": "c60bf023b77528aa35d6e2b74d0b2d14e82dbc26146937472dff5702d627392b",
+      "bytes": 521
+    },
     "android/res/drawable/lynkomni_icon_ui_grid.xml": {
       "sha256": "6d82665395d171764811a7c2e586bf28dd9b22f7841b3f17705c70d47d226260",
       "bytes": 617
@@ -1450,6 +1597,14 @@
     "android/res/drawable/lynkomni_icon_ui_info.xml": {
       "sha256": "2e4a239a115d33dde4943fe8a0e57c51dd16cf0ec47392b6d5d9f12f9564671d",
       "bytes": 555
+    },
+    "android/res/drawable/lynkomni_icon_ui_layers.xml": {
+      "sha256": "10856824d4be1de89034f281166b9e58bc968d877604e3be5e70bee42093dc27",
+      "bytes": 546
+    },
+    "android/res/drawable/lynkomni_icon_ui_locate.xml": {
+      "sha256": "a5ec07c111bde8490d63e341b8ccc38f4643a1379df7fa03ea2274cb55aed3f8",
+      "bytes": 601
     },
     "android/res/drawable/lynkomni_icon_ui_lock.xml": {
       "sha256": "3c257b42a3f047954a686cb04afc8039b336d50b4d59aca03709844b6873782e",
@@ -1515,6 +1670,14 @@
       "sha256": "6337062609567b9521022b321a0b0b2e465325d83e63a8ba6580d035fc533e8f",
       "bytes": 541
     },
+    "android/res/drawable/lynkomni_icon_ui_roundabout.xml": {
+      "sha256": "8665b83116fccd7512a5651d39b2dab7a0afb83b89155b3ff70745972ec8eb9c",
+      "bytes": 564
+    },
+    "android/res/drawable/lynkomni_icon_ui_route.xml": {
+      "sha256": "4d21bfe5db915544534761344327277ef3e0bfd8c62d80f3dabae6d2eccaa382",
+      "bytes": 635
+    },
     "android/res/drawable/lynkomni_icon_ui_search.xml": {
       "sha256": "41e70331edcbfda90035eabf56404bdfd7901af373f39e4c40bbe8415044913d",
       "bytes": 546
@@ -1535,9 +1698,25 @@
       "sha256": "76c848defa9a1332aa971e43946ddfe5f4bd09afe47891db7f74026d0161339f",
       "bytes": 563
     },
+    "android/res/drawable/lynkomni_icon_ui_transfer.xml": {
+      "sha256": "64c854ab3859f99944ffdf101ffa2a27ec75a2d13823db592f657f07a7f95440",
+      "bytes": 542
+    },
     "android/res/drawable/lynkomni_icon_ui_trash.xml": {
       "sha256": "f921ca9f0547039a9d056363cee8c8a5f083f2a263518d79f669184baf658950",
       "bytes": 550
+    },
+    "android/res/drawable/lynkomni_icon_ui_turn_left.xml": {
+      "sha256": "b9e0c94a5ed046421ba4591538d9efe63b646516d6a0d126972e05865795a6ef",
+      "bytes": 538
+    },
+    "android/res/drawable/lynkomni_icon_ui_turn_right.xml": {
+      "sha256": "ba6b4f937504aeb13ef15675bd1f56de41444813061f7c1809adc38a4e16dac1",
+      "bytes": 538
+    },
+    "android/res/drawable/lynkomni_icon_ui_turn_round.xml": {
+      "sha256": "a4cf77fcfd6c290cdf226b90ae29074bb82e9aa5201c4981c9742de6d05e370e",
+      "bytes": 538
     },
     "android/res/drawable/lynkomni_icon_ui_undo.xml": {
       "sha256": "f7c712072c3e4ff74b34f36726d5d8d9e2a574c96397f48554ecec4504691861",
@@ -1546,6 +1725,10 @@
     "android/res/drawable/lynkomni_icon_ui_user.xml": {
       "sha256": "804d45aec43138dffb48177fc5e08fb2b2a4aada82fcdc82404a2b17fd0752c2",
       "bytes": 552
+    },
+    "android/res/drawable/lynkomni_icon_ui_user_plus.xml": {
+      "sha256": "ec7561275e30bed2319dffc117b331a71e9dfd1a76538a84c0b8bb4e82184075",
+      "bytes": 568
     },
     "android/res/drawable/lynkomni_icon_ui_warning.xml": {
       "sha256": "4970447e982149a03e4fb22f87b8afad3608737efba6210a2fc9a8e01d854513",
@@ -1759,6 +1942,10 @@
       "sha256": "0055a54b7af40d3f9b297b811c8b2ad810996681d61f2b218789ccb51f880501",
       "bytes": 246
     },
+    "icons/lynkomni-icon-product-map.svg": {
+      "sha256": "1ffe4ccc2248bfb0486d7d51700dc7350542746efa81d248eca123a3da9a2b7e",
+      "bytes": 321
+    },
     "icons/lynkomni-icon-product-motion.svg": {
       "sha256": "8470cceb6e817905756c31bb230709360551c8c57193ecbd5e3694a1f33b92eb",
       "bytes": 288
@@ -1899,6 +2086,10 @@
       "sha256": "cf25eaa76b559615a229f6c7a64ea9c9e8416b92b7103eab542929289e095a2f",
       "bytes": 189
     },
+    "icons/lynkomni-icon-ui-clock.svg": {
+      "sha256": "056c5404052970f5c1b590320b2af3aa0d5aee1c101a48ddc754dc901b6b5f3d",
+      "bytes": 221
+    },
     "icons/lynkomni-icon-ui-close.svg": {
       "sha256": "bcfb97bbefa5947878abe17063c437dfd5b24b4b3e2947832bef452f2584f13e",
       "bytes": 197
@@ -1906,6 +2097,10 @@
     "icons/lynkomni-icon-ui-commission.svg": {
       "sha256": "f11439f5c47c0c6693aebcbc21a3cf028f688015e448cd3bce123a5564789bf0",
       "bytes": 294
+    },
+    "icons/lynkomni-icon-ui-compass.svg": {
+      "sha256": "2c62f96e19032480a680fdafc3345dcf437e3503dc1d25f1d637031456f64962",
+      "bytes": 236
     },
     "icons/lynkomni-icon-ui-copy.svg": {
       "sha256": "6265f8662b9cd60eb91c6ef743d85b91c53ed8ccfae10558f869847820e90f0d",
@@ -1927,6 +2122,10 @@
       "sha256": "228f01c52b4f87a82b7f3f126689df57236f6505b47c292b953110bae37f95c3",
       "bytes": 259
     },
+    "icons/lynkomni-icon-ui-go-straight.svg": {
+      "sha256": "1e18fd859db12c389295432f33487dc55d079d65a3bfb8d2804c20c0e99d5ea8",
+      "bytes": 198
+    },
     "icons/lynkomni-icon-ui-grid.svg": {
       "sha256": "b2306832dec6e0fc4d5df469a77427fd63ddd8fb07a9835c90b5ff24880f9a1a",
       "bytes": 294
@@ -1938,6 +2137,14 @@
     "icons/lynkomni-icon-ui-info.svg": {
       "sha256": "c3da960f7caac44bfe97f2f604dc1249a842f39d080b4fb907c4283951b68590",
       "bytes": 232
+    },
+    "icons/lynkomni-icon-ui-layers.svg": {
+      "sha256": "05c7dd865aa634d096dc04b2d6456eb1fd33110142b513b7e47c4817f01e9cc3",
+      "bytes": 223
+    },
+    "icons/lynkomni-icon-ui-locate.svg": {
+      "sha256": "23cfc370a9d369461f3c1532eb8c3472924d2bb5e14acbd5488a66551ea1e22c",
+      "bytes": 278
     },
     "icons/lynkomni-icon-ui-lock.svg": {
       "sha256": "a9cf19da4b6721c22bc2f808ae6c3ba51924eae21dcc490ef4114f5dff0b761e",
@@ -2003,6 +2210,14 @@
       "sha256": "8d02969c37d404ff38bbd8ba17e324c8148e38963595d9c636197c043dc351f3",
       "bytes": 218
     },
+    "icons/lynkomni-icon-ui-roundabout.svg": {
+      "sha256": "b07217c71c63d40fdf027faccf446cd30ce786c443bd1ad91b9f7bcd3eccab74",
+      "bytes": 241
+    },
+    "icons/lynkomni-icon-ui-route.svg": {
+      "sha256": "5752aa5202b9af34460f7726d17cf4284fbd55b4e7b4e0f82c6e6906a1a47d94",
+      "bytes": 312
+    },
     "icons/lynkomni-icon-ui-search.svg": {
       "sha256": "e5c9b044937c837fe52ce029386760ae3399d0bcf6c429563072cd8deb66ffcb",
       "bytes": 223
@@ -2023,13 +2238,33 @@
       "sha256": "090c6516613b9c076acba44ba5b6f8aa506622cac620dfe3ece9cd26e5930f5e",
       "bytes": 240
     },
+    "icons/lynkomni-icon-ui-transfer.svg": {
+      "sha256": "10e97889499c3f3239a05c8717fb690c88c6ad62ddcec5b24007539e15c55ed5",
+      "bytes": 219
+    },
     "icons/lynkomni-icon-ui-trash.svg": {
       "sha256": "326d6dad6cac98c1a461f7076f2584f145078b501083b9fd0f63107d55518c8f",
       "bytes": 227
     },
+    "icons/lynkomni-icon-ui-turn-left.svg": {
+      "sha256": "d25ceb1b195f3055bae516ac26bd55a4cf998aa59caed962a8c42f6d09f68ac2",
+      "bytes": 215
+    },
+    "icons/lynkomni-icon-ui-turn-right.svg": {
+      "sha256": "a3fff020a2e09793b2c82aaa5e17f9db4ca252353d06d4ac9eb9324b1f3f2dfe",
+      "bytes": 215
+    },
+    "icons/lynkomni-icon-ui-turn-round.svg": {
+      "sha256": "43c8adf4ba9a9496318d98d408fd00196d7cc6f9723c0a500becfe249f0a0cb6",
+      "bytes": 215
+    },
     "icons/lynkomni-icon-ui-undo.svg": {
       "sha256": "e45fc99118176b17b938294faaf596555f6fe2261d200d9b27a3919310ae42e4",
       "bytes": 215
+    },
+    "icons/lynkomni-icon-ui-user-plus.svg": {
+      "sha256": "460f31d5dbaa850c9e8149b47ae29bf6790953b4160886e55e82a829e7daca6a",
+      "bytes": 245
     },
     "icons/lynkomni-icon-ui-user.svg": {
       "sha256": "0684ffdbed183afaa018eebc2fcbdc0ef5e6c96ec130cd6c7472e91b2f2b9e59",
@@ -2359,6 +2594,14 @@
       "sha256": "756c67210a7ff26a1f9a1ed591b0b98e801e0ba6cd7878394f933fed09fa977d",
       "bytes": 667
     },
+    "icons/react/ProductMapIcon.d.ts": {
+      "sha256": "be7e3631c71f5df7af17799b6b04fcf2011d3ef9ac248129527758233f5d5140",
+      "bytes": 72
+    },
+    "icons/react/ProductMapIcon.js": {
+      "sha256": "d9d5e30d7fc80f56b02089d48c006626178f71c72f6f83ac2d3260e9119c06aa",
+      "bytes": 736
+    },
     "icons/react/ProductMotionIcon.d.ts": {
       "sha256": "d152ac0f30ee7fd890866394eeddfbd4caf7575568068f2f051c14bb0cde22b2",
       "bytes": 78
@@ -2639,6 +2882,14 @@
       "sha256": "7c3db1bf79196a32f7145bdf66e8a2a314d8e697e6d3413d5b8235574d457099",
       "bytes": 612
     },
+    "icons/react/UiClockIcon.d.ts": {
+      "sha256": "586d1ca619d4eb3e09c44732e7c706094a432fc66e3a17e3fb335337602cfeba",
+      "bytes": 66
+    },
+    "icons/react/UiClockIcon.js": {
+      "sha256": "f8d272d308b6622c3f119bc639d020a474b1b65df1855164091bcb909a905729",
+      "bytes": 630
+    },
     "icons/react/UiCloseIcon.d.ts": {
       "sha256": "c46179914c06792fa56f5bb3f6988fa7161e9d5ef4da655b9170d0c8abed9de6",
       "bytes": 66
@@ -2654,6 +2905,14 @@
     "icons/react/UiCommissionIcon.js": {
       "sha256": "3b9b81368c4086dd202afdb3653faedf83d3dc694b868b7b8a3e46662dfc0a8d",
       "bytes": 714
+    },
+    "icons/react/UiCompassIcon.d.ts": {
+      "sha256": "74ad19de9b0bfe9a139cd40048c1df0b390e248749be95645e7be7182a0b4c63",
+      "bytes": 70
+    },
+    "icons/react/UiCompassIcon.js": {
+      "sha256": "d7a5ea8cafbfbd62b554819c33ec00218e948c8c2d183566ef22b97d06289313",
+      "bytes": 649
     },
     "icons/react/UiCopyIcon.d.ts": {
       "sha256": "1a6c3520718e0d9bd539704789141e3266aa0a4e7779eb0368ef9be713918733",
@@ -2695,6 +2954,14 @@
       "sha256": "a7e926334a41468648b3fbb41dace966e0fc7dc1de403393afb373ae383abdbc",
       "bytes": 668
     },
+    "icons/react/UiGoStraightIcon.d.ts": {
+      "sha256": "183631138d47070173c4c540834fb3e7ea0eb0e272229393e3b8ce374d044064",
+      "bytes": 76
+    },
+    "icons/react/UiGoStraightIcon.js": {
+      "sha256": "f51023479187c87bd30943c0dc734adfcf17da8867bf932fb7a704796d477eaa",
+      "bytes": 617
+    },
     "icons/react/UiGridIcon.d.ts": {
       "sha256": "552aadf25117084822c76e44c9e286f4df52ea61f1c73936851d16101aa12b86",
       "bytes": 64
@@ -2718,6 +2985,22 @@
     "icons/react/UiInfoIcon.js": {
       "sha256": "6965cf03bb188e28a552c76163532dc3ea44b6e8e5de58a53908f3ddaced3b1f",
       "bytes": 639
+    },
+    "icons/react/UiLayersIcon.d.ts": {
+      "sha256": "091322371c337ffa5a404b765f914c921d38b6aadc4450beddae969fb10390f2",
+      "bytes": 68
+    },
+    "icons/react/UiLayersIcon.js": {
+      "sha256": "7ef6a0c15e8fa176cd24cebeebb3d81e40f95c2b1d164ad498455027a8a4a63a",
+      "bytes": 634
+    },
+    "icons/react/UiLocateIcon.d.ts": {
+      "sha256": "1ccfbc18a575d976da39a73e55b1182cf4aef87f712d32ac6977947119d472eb",
+      "bytes": 68
+    },
+    "icons/react/UiLocateIcon.js": {
+      "sha256": "942405ce78da8b1f794da8e60a25dbef4f8fd42d9f583897e0ca7de57a7d6d02",
+      "bytes": 689
     },
     "icons/react/UiLockIcon.d.ts": {
       "sha256": "521bc36c21b996950c41423518722afe04cfbd4b921163094d899f06111ab2e8",
@@ -2847,6 +3130,22 @@
       "sha256": "636092653d03cceb8bed90a0788e025be55de1b916159ad0b3a15823a3b1d01b",
       "bytes": 631
     },
+    "icons/react/UiRoundaboutIcon.d.ts": {
+      "sha256": "8069b7e0b0ee5fa6d993ab12c1352b447960f3f7f8d028f520dbb70eb6b8c5ef",
+      "bytes": 76
+    },
+    "icons/react/UiRoundaboutIcon.js": {
+      "sha256": "b587246ffedd46c01f3e9411eb00add696705116cac3ba486692d7eddfd7d4f7",
+      "bytes": 660
+    },
+    "icons/react/UiRouteIcon.d.ts": {
+      "sha256": "d2f9427c484def7d7b8a18cf5e31976b5dd51b985a876d81aae4111f948bb97a",
+      "bytes": 66
+    },
+    "icons/react/UiRouteIcon.js": {
+      "sha256": "b5678f2a3d33cafe44f9c2f0117b34bddcf7457ce33a3b393044ad8d9508d2b4",
+      "bytes": 721
+    },
     "icons/react/UiSearchIcon.d.ts": {
       "sha256": "8fe03b0cda5d0363b7da68241532846e9768778c56cbeda28778225bb052b5c8",
       "bytes": 68
@@ -2887,6 +3186,14 @@
       "sha256": "2bf28baa431fe1b9c774f06fc61ca48f9f52a3bbc176366e93ead45bacef78f2",
       "bytes": 649
     },
+    "icons/react/UiTransferIcon.d.ts": {
+      "sha256": "01bf4144fc5a086a3ecaa9ed168bb3042243143ef911fbaeb1a69d81434dfae6",
+      "bytes": 72
+    },
+    "icons/react/UiTransferIcon.js": {
+      "sha256": "43940e74fbd6d7f0a952854ce7b4d3f26bcedfc302660d478f82f90321d1b63a",
+      "bytes": 634
+    },
     "icons/react/UiTrashIcon.d.ts": {
       "sha256": "d80a17baa0e8d1abd93386d9a4cfc53bd32082a0182719e4e1a0860a80f59901",
       "bytes": 66
@@ -2894,6 +3201,30 @@
     "icons/react/UiTrashIcon.js": {
       "sha256": "a652790013b1afdcb52cf4f0b3872f49143a39af90c39e67e18715f3d1bc1c1c",
       "bytes": 636
+    },
+    "icons/react/UiTurnLeftIcon.d.ts": {
+      "sha256": "1f275ae2ea6cca784c11e4988692d3d73dd2c45d87f84a6d7500b56245431e66",
+      "bytes": 72
+    },
+    "icons/react/UiTurnLeftIcon.js": {
+      "sha256": "f5d5acd1abe3428e7bb3c1251180ffc3887bf5195a9abd7823a8cad074dea102",
+      "bytes": 630
+    },
+    "icons/react/UiTurnRightIcon.d.ts": {
+      "sha256": "ffe49747a790cb1837a3ff5aa89c216fba43f213fea025d165eac6afebc510a5",
+      "bytes": 74
+    },
+    "icons/react/UiTurnRightIcon.js": {
+      "sha256": "0a8d574e05f41d7102ee1d30825ab6f6f362a76af132d5b2282f499a0fd9bc50",
+      "bytes": 632
+    },
+    "icons/react/UiTurnRoundIcon.d.ts": {
+      "sha256": "377a8b9206be1c62f80d023710acd80109de9014055bf8310e17d1e53773fc0a",
+      "bytes": 74
+    },
+    "icons/react/UiTurnRoundIcon.js": {
+      "sha256": "e88e4a6056e9c3cbf75a47885b53b832cd694c08a2700ed3f0abc69d25f10064",
+      "bytes": 632
     },
     "icons/react/UiUndoIcon.d.ts": {
       "sha256": "03fbbe9cfbf7da188f14087ac7ef3e7a049f93cea8226ce242032e925c6859c4",
@@ -2911,6 +3242,14 @@
       "sha256": "a672c7fb12014072ec0491b2e3760bcf145b7b249204590ec4b2d9f38dd02d2b",
       "bytes": 636
     },
+    "icons/react/UiUserPlusIcon.d.ts": {
+      "sha256": "de99998394809897c656154f3bcd37f26f00c38c8be9f39a27a1bb24eb05f90f",
+      "bytes": 72
+    },
+    "icons/react/UiUserPlusIcon.js": {
+      "sha256": "a0dbcfb6fba485e1e1061d1c98d0df02a8b94cb88c208be012e9d1ba727ad616",
+      "bytes": 660
+    },
     "icons/react/UiWarningIcon.d.ts": {
       "sha256": "30127e8e57493058ba98e0622f2a7d2bb2aad590c4d97aee3a48cc4ae1855aeb",
       "bytes": 70
@@ -2920,12 +3259,12 @@
       "bytes": 628
     },
     "icons/react/index.d.ts": {
-      "sha256": "57584f5693b7d64fedd7419ddd43a70b77293ed87ac35bec409d0c9554e58a36",
-      "bytes": 9025
+      "sha256": "8c8add8697772af7329b577518fb712a42bdfaa93cb4b8d97e10a4a381fb361a",
+      "bytes": 10060
     },
     "icons/react/index.js": {
-      "sha256": "9e2aabd4d70b1764ba916b1f7279e75909e9dd113fc8afff28472aee09962646",
-      "bytes": 6092
+      "sha256": "28076bff582f1db46c70fba940332f228afdc485b9ba6f750603d855124b0b2f",
+      "bytes": 6784
     },
     "ios/LynkOmniBrand.xcassets/Contents.json": {
       "sha256": "f5fb0e1f3a8142892ed092efb5955c1c2cc537003a89ad7bbdb9dade7fe8985f",
@@ -3375,6 +3714,14 @@
       "sha256": "0055a54b7af40d3f9b297b811c8b2ad810996681d61f2b218789ccb51f880501",
       "bytes": 246
     },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-product-map.imageset/Contents.json": {
+      "sha256": "70eae1d668d3238d0a217071991acb0f61ba397c403647d967784ad22c35d4f6",
+      "bytes": 281
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-product-map.imageset/lynkomni-icon-product-map.svg": {
+      "sha256": "1ffe4ccc2248bfb0486d7d51700dc7350542746efa81d248eca123a3da9a2b7e",
+      "bytes": 321
+    },
     "ios/LynkOmniIcons.xcassets/lynkomni-icon-product-motion.imageset/Contents.json": {
       "sha256": "b8b21b7614918beaf41932556290c9472c09d0e276ab8c1212902fca2d3c4e14",
       "bytes": 284
@@ -3655,6 +4002,14 @@
       "sha256": "cf25eaa76b559615a229f6c7a64ea9c9e8416b92b7103eab542929289e095a2f",
       "bytes": 189
     },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-clock.imageset/Contents.json": {
+      "sha256": "2591f49846d54826ab087cef44e2a41620e8d8beebaf72bc496d09340e090364",
+      "bytes": 278
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-clock.imageset/lynkomni-icon-ui-clock.svg": {
+      "sha256": "056c5404052970f5c1b590320b2af3aa0d5aee1c101a48ddc754dc901b6b5f3d",
+      "bytes": 221
+    },
     "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-close.imageset/Contents.json": {
       "sha256": "fcbdb037ed752f599dc8742ec8a3919bf9f524922bb2f9f95c289c4781a52050",
       "bytes": 278
@@ -3670,6 +4025,14 @@
     "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-commission.imageset/lynkomni-icon-ui-commission.svg": {
       "sha256": "f11439f5c47c0c6693aebcbc21a3cf028f688015e448cd3bce123a5564789bf0",
       "bytes": 294
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-compass.imageset/Contents.json": {
+      "sha256": "ef30892aedb81f32e03f3bab797090572c3ff805cffd0c898250fb638f923c73",
+      "bytes": 280
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-compass.imageset/lynkomni-icon-ui-compass.svg": {
+      "sha256": "2c62f96e19032480a680fdafc3345dcf437e3503dc1d25f1d637031456f64962",
+      "bytes": 236
     },
     "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-copy.imageset/Contents.json": {
       "sha256": "a33cec2e43ad1443f3dc6e656e30ac2956f2bc6b6d27781eb74145c1ed053cfc",
@@ -3711,6 +4074,14 @@
       "sha256": "228f01c52b4f87a82b7f3f126689df57236f6505b47c292b953110bae37f95c3",
       "bytes": 259
     },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-go-straight.imageset/Contents.json": {
+      "sha256": "23f9f6438a1c779f93fa411ba5993b4bb5599293121589de563ad8d46e7c22f3",
+      "bytes": 284
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-go-straight.imageset/lynkomni-icon-ui-go-straight.svg": {
+      "sha256": "1e18fd859db12c389295432f33487dc55d079d65a3bfb8d2804c20c0e99d5ea8",
+      "bytes": 198
+    },
     "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-grid.imageset/Contents.json": {
       "sha256": "2f3bba36de3cb519fce57b124344505abbb560036ac7ed459f2086f3b12334e2",
       "bytes": 277
@@ -3734,6 +4105,22 @@
     "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-info.imageset/lynkomni-icon-ui-info.svg": {
       "sha256": "c3da960f7caac44bfe97f2f604dc1249a842f39d080b4fb907c4283951b68590",
       "bytes": 232
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-layers.imageset/Contents.json": {
+      "sha256": "2f830ccd30e6ee00db1b49412284609665a823f51ca1b7eb391b990d7b1eb982",
+      "bytes": 279
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-layers.imageset/lynkomni-icon-ui-layers.svg": {
+      "sha256": "05c7dd865aa634d096dc04b2d6456eb1fd33110142b513b7e47c4817f01e9cc3",
+      "bytes": 223
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-locate.imageset/Contents.json": {
+      "sha256": "f02dfc655f7956a5795228d6140c9d559fd6f5b8658e2f468fa6f8c8206a4a9b",
+      "bytes": 279
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-locate.imageset/lynkomni-icon-ui-locate.svg": {
+      "sha256": "23cfc370a9d369461f3c1532eb8c3472924d2bb5e14acbd5488a66551ea1e22c",
+      "bytes": 278
     },
     "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-lock.imageset/Contents.json": {
       "sha256": "85c151394c52aaf93552717f1784ef99d1acd4f1ab6f42e5cee604fbf9731fa6",
@@ -3863,6 +4250,22 @@
       "sha256": "8d02969c37d404ff38bbd8ba17e324c8148e38963595d9c636197c043dc351f3",
       "bytes": 218
     },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-roundabout.imageset/Contents.json": {
+      "sha256": "b5dc78fbea8b8abe09de27b9772f649a0b80bd250a7f8024ca0a8ed1813c5ccc",
+      "bytes": 283
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-roundabout.imageset/lynkomni-icon-ui-roundabout.svg": {
+      "sha256": "b07217c71c63d40fdf027faccf446cd30ce786c443bd1ad91b9f7bcd3eccab74",
+      "bytes": 241
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-route.imageset/Contents.json": {
+      "sha256": "c39f8f5f401e1e631d04e10ddacb2aa4d80fe064134440a188350e1a7a64a884",
+      "bytes": 278
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-route.imageset/lynkomni-icon-ui-route.svg": {
+      "sha256": "5752aa5202b9af34460f7726d17cf4284fbd55b4e7b4e0f82c6e6906a1a47d94",
+      "bytes": 312
+    },
     "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-search.imageset/Contents.json": {
       "sha256": "0b3e07a7b355110c59f4f6ba3fea0c6c6b08dfc46b081d9f9878de13f0367541",
       "bytes": 279
@@ -3903,6 +4306,14 @@
       "sha256": "090c6516613b9c076acba44ba5b6f8aa506622cac620dfe3ece9cd26e5930f5e",
       "bytes": 240
     },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-transfer.imageset/Contents.json": {
+      "sha256": "9f48caa921b2caa7eab1731f07a97db9cb5ed8004acee64bdb824339011f13f0",
+      "bytes": 281
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-transfer.imageset/lynkomni-icon-ui-transfer.svg": {
+      "sha256": "10e97889499c3f3239a05c8717fb690c88c6ad62ddcec5b24007539e15c55ed5",
+      "bytes": 219
+    },
     "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-trash.imageset/Contents.json": {
       "sha256": "d67522b61319dce5d323b00b160bc8f7f99881506d75d0b3cc33b10ac611d33b",
       "bytes": 278
@@ -3911,6 +4322,30 @@
       "sha256": "326d6dad6cac98c1a461f7076f2584f145078b501083b9fd0f63107d55518c8f",
       "bytes": 227
     },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-turn-left.imageset/Contents.json": {
+      "sha256": "385dbd8d7bdb5297362a3d03de841b31a2df024f515ebcb54a55660636899069",
+      "bytes": 282
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-turn-left.imageset/lynkomni-icon-ui-turn-left.svg": {
+      "sha256": "d25ceb1b195f3055bae516ac26bd55a4cf998aa59caed962a8c42f6d09f68ac2",
+      "bytes": 215
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-turn-right.imageset/Contents.json": {
+      "sha256": "b5b67f8e15131eb9e27b70a96b8109f85db66e9a8a889bde5e21f17b82c6023e",
+      "bytes": 283
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-turn-right.imageset/lynkomni-icon-ui-turn-right.svg": {
+      "sha256": "a3fff020a2e09793b2c82aaa5e17f9db4ca252353d06d4ac9eb9324b1f3f2dfe",
+      "bytes": 215
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-turn-round.imageset/Contents.json": {
+      "sha256": "2cc68146c0420ed34f7232753913ccc1afba9519fe85787889cd25f63423881b",
+      "bytes": 283
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-turn-round.imageset/lynkomni-icon-ui-turn-round.svg": {
+      "sha256": "43c8adf4ba9a9496318d98d408fd00196d7cc6f9723c0a500becfe249f0a0cb6",
+      "bytes": 215
+    },
     "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-undo.imageset/Contents.json": {
       "sha256": "1208d7dc4bedd0b581e4b2bdc57e91681d46399d04a6cdbd627596153dedf39a",
       "bytes": 277
@@ -3918,6 +4353,14 @@
     "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-undo.imageset/lynkomni-icon-ui-undo.svg": {
       "sha256": "e45fc99118176b17b938294faaf596555f6fe2261d200d9b27a3919310ae42e4",
       "bytes": 215
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-user-plus.imageset/Contents.json": {
+      "sha256": "6b7f638bf302a78815815660345bd561882a1abc4d37589be6f4c6d7fbf99bda",
+      "bytes": 282
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-user-plus.imageset/lynkomni-icon-ui-user-plus.svg": {
+      "sha256": "460f31d5dbaa850c9e8149b47ae29bf6790953b4160886e55e82a829e7daca6a",
+      "bytes": 245
     },
     "ios/LynkOmniIcons.xcassets/lynkomni-icon-ui-user.imageset/Contents.json": {
       "sha256": "f43d913a3f10a715da42a26fbd6c3802edc2a92d92f1d17b82f396b9db414663",
@@ -4147,6 +4590,30 @@
       "sha256": "744f325827dc66e0d8c9cd6e1d893e5f38f4c10ac77207591bcaa9abcc2954b8",
       "bytes": 5777
     },
+    "svg/lynkomni-picture-assistant-small.svg": {
+      "sha256": "09960927e7c30b737b37f9e495f3a618c5b698a0728541a32ce07a6d3838e9bf",
+      "bytes": 2110
+    },
+    "svg/lynkomni-picture-assistant.svg": {
+      "sha256": "a1d13a904a8158b53f910d0b9e0724089b34aee0076e98c644ecb2eab7146009",
+      "bytes": 2729
+    },
+    "svg/lynkomni-picture-support-dark.svg": {
+      "sha256": "11981eb6c79176acafb8459d79d8e3d5a7c11dab56361997fc4d16f0eceac039",
+      "bytes": 5215
+    },
+    "svg/lynkomni-picture-support-light.svg": {
+      "sha256": "06dd558894e039d07b95c7dbaae4e59a335fca2f5b12b1531ac0e07b4e49ac95",
+      "bytes": 5215
+    },
+    "svg/lynkomni-picture-support-small-dark.svg": {
+      "sha256": "7f2a5470935553b1c42e4fe19774b0582a91c85f9693fd337c752640e8df1cf5",
+      "bytes": 5052
+    },
+    "svg/lynkomni-picture-support-small-light.svg": {
+      "sha256": "6edddab567545aa39df01291b8f389d20d0602278d4594f79a3c2a0141e6331a",
+      "bytes": 5052
+    },
     "svg/lynkomni-wordmark-contrast-dark.svg": {
       "sha256": "aeb2fbf257486827919a50a50730d630c16be471011dfbbe1dc669f13d5d32ef",
       "bytes": 4851
@@ -4232,6 +4699,30 @@
     "email/wordmark-dark@2x.png": {
       "sha256": "eb9105cca9847d4e31e1fb751ccdc29579d50a4987cf62271b2cc78e24f009b1",
       "bytes": 3546
+    },
+    "email/picture-assistant.png": {
+      "sha256": "69e4981cfb79a449cf4b09f0b9954b427311fb74060f4de473b5e0ced144ca02",
+      "bytes": 6668
+    },
+    "email/picture-assistant@2x.png": {
+      "sha256": "11efec853bd6dfc324db2c21ed5dad20e67a300d824ce4fd8e8abc97c0ab7c24",
+      "bytes": 13917
+    },
+    "email/picture-support-light.png": {
+      "sha256": "96577ef6fdd0fdc07f521657e97740ec04c2f70e779572adc0825bab25c912c8",
+      "bytes": 2874
+    },
+    "email/picture-support-light@2x.png": {
+      "sha256": "6dcaf1568ecd776fdedaee66355caa0927b5049c92bd5633c140841c41d351eb",
+      "bytes": 5886
+    },
+    "email/picture-support-dark.png": {
+      "sha256": "f852c3ff6f4c373c2bec944adf23e9b5ec485a70a65b9fb57021a87c023cdb59",
+      "bytes": 3064
+    },
+    "email/picture-support-dark@2x.png": {
+      "sha256": "1b32d82407fb508deaf12993c62d231d4e80f485c9c3e3589e12b28ef3ff16cb",
+      "bytes": 6217
     },
     "web/icons-snippet.json": {
       "sha256": "d1cb9898c4c8da5dac7fcf8c5cac059ca6e4ac4ad63ee35d66639bb6eddda80c",

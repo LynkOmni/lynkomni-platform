@@ -6,6 +6,8 @@ import { LiveChatAssist, caDecide } from "./chatassist.js";
 import type { CaDecision, CaReason } from "./chatassist.js";
 import type { LiveInbox } from "./inboxlive.js";
 import { SERVICE } from "./service.generated.js";
+import { CHAT } from "./chat.generated.js";
+import { agentHelpHtml } from "./chatview.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 
@@ -65,7 +67,7 @@ export class CaPart {
   beside(conv: string): string {
     const g = this.A.suggest(conv, this.h.who(), this.h.now()); if (!g || (!g.cards.length && !g.reason && !g.tried.length)) return "";
     const lines = [g.reason ? this.t("ca_passed_why", { why: this.reason(g.reason) }) : "", g.tried.length ? this.t("ca_tried", { titles: g.tried.join(", ") }) : "", g.waited > 0 ? this.t("ca_waited", { n: g.waited }) : ""].filter(Boolean);
-    return this.section("ca_suggest", lines.map((x) => `<p>${caEsc(x)}</p>`).join("") + g.cards.map((c) => `<p><strong>${caEsc(c.title)}</strong><br><bdi>${caEsc(c.text)}</bdi></p><div class="acl-acts">${this.btn(`use:${c.id}`, "ca_use")}</div>`).join(""), "ca_suggest_rule");
+    return this.section("ca_suggest", agentHelpHtml(CHAT, { t: this.t }) + lines.map((x) => `<p>${caEsc(x)}</p>`).join("") + g.cards.map((c) => `<p><strong>${caEsc(c.title)}</strong><br><bdi>${caEsc(c.text)}</bdi></p><div class="acl-acts">${this.btn(`use:${c.id}`, "ca_use")}</div>`).join(""), "ca_suggest_rule");
   }
   private told(d: CaDecision): string { return d.do === "answer" ? this.t("ca_do_answer", { title: this.title(d.card) }) : d.do === "which" ? this.t("ca_do_which", { titles: d.cards.map((x) => this.title(x)).join(", ") }) : d.do === "thanks" ? this.t("ca_do_thanks") : this.t("ca_do_person", { why: this.reason(d.reason) }); }
   private saveAnswers(): void {

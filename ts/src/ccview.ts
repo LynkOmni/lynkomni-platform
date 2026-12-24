@@ -7,17 +7,22 @@
  *  the shared service words sd_). The host binds data-act (of:cc:...) and data-in (of:cc:...). */
 import { CC_METRICS, IN_ASSISTANT, LiveInbox } from "./inboxlive.js";
 import { CaPart } from "./caview.js";
-import type { CcPriority, CcState, CcTarget, Conversation, InChannel } from "./inboxlive.js";
+import { CHAT } from "./chat.generated.js";
+import { detailsHtml, messageHtml } from "./chatview.js";
+import type { ChatLook, ChatMsg, ThreadView } from "./chatview.js";
+import type { CcPriority, CcState, CcTarget, Conversation, InChannel, InMessage } from "./inboxlive.js";
 import { SERVICE } from "./service.generated.js";
 import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface CcCtx { t: Tf; icon: (id: string) => string; today: string }
+export interface CcCtx { t: Tf; icon: (id: string) => string; today: string; chip?: ChatLook["chip"]; /** the business's name beside its people's names */ business?: () => string }
 export const CC_PAGES = ["cht_board", "cht_inbox", "cht_assistant", "cht_people", "cht_queues", "cht_levels"] as const;
 const CCV = SERVICE.contact_centre;
 const ccEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+/** The acts of the shared chat part inside the console, and the sample business when the host gives no name. */
+const CC_CH = "of:cc:ch", CC_BUSINESS = "Kivu Fresh Market";
 /** The sample's customer organisations: key and name (sample names, never translated). */
 const CC_ORGS: [string, string][] = [["contoso", "Contoso"], ["fabrikam", "Fabrikam"]];
 /** Who you can work as (the sample is labelled Sample); a person's name is never translated. */
@@ -48,7 +53,7 @@ export class CcView {
     }
     return this.E;
   }
-  private ca: CaPart | null = null;
+  private ca: CaPart | null = null; private more = "";
   /** The assistant that answers first (ts/src/caview.ts), on this same inbox. */
   get assistant(): CaPart {
     void this.X;
@@ -156,10 +161,20 @@ export class CcView {
     g.rows = keep; if (!keep.length) g.reset(2); this.srWhy = why;
     this.note = why.length ? { ok: false, text: `${good ? `${this.t("acl_rows_saved", { n: good })} ` : ""}${this.t("crl_rows_to_fix", { n: why.length })}` } : { ok: true, text: this.t("acl_rows_saved", { n: good }) };
   }
+  private look(): ChatLook { return { t: this.t, icon: (id) => this.c.icon(id), chip: this.c.chip ?? (() => ""), clock: (at) => ccHhmm(at) }; }
+  private threadView(id: string, msgs: ChatMsg[]): ThreadView { return { id, kind: "customer_business", title: this.t("cc_console"), side: "internal", msgs, online: true, teamView: true, reader: "business", draft: "", draftHint: "", act: CC_CH }; }
+  /** One message for the shared chat part (CHAT IDENTITY 119): the reader's own on their side, a colleague as 'Name · Business', the business's own assistant marked as not a person. */
+  private chatMsg(m: InMessage): ChatMsg {
+    const X = this.X, business = this.c.business?.() || CC_BUSINESS, helper = m.author === IN_ASSISTANT, mine = !m.fromCustomer && m.author === this.who;
+    const note = m.fromCustomer ? `${this.t("sd_from_customer")} · ${m.answeredBy ? this.t("cc_answered_by", { name: this.who2(X.messages.find((x) => x.id === m.answeredBy)?.author ?? "") }) : this.t("cc_not_answered")}` : m.kind === "note" ? this.t("sd_note_only_team") : "";
+    return { id: m.id, author: m.fromCustomer ? "customer" : helper ? "assistant" : "business", out: mine, text: m.text, at: m.at, state: "accepted", times: { sent: m.at },
+      ...(m.fromCustomer ? {} : { from: { name: this.who2(m.author), business, ownAssistant: helper } }), ...(note ? { noteHtml: `<span class="ch-note">${ccEsc(note)}</span>` } : {}) };
+  }
   private console(id: string): string {
     const X = this.X, c = X.conv(id); if (!c) return "";
     X.look(c.id, this.who, this.now);
-    const msgs = X.staffView(c.id).map((m) => `<div class="of-form"><p class="note">${ccEsc(m.fromCustomer ? this.t("sd_from_customer") : this.who2(m.author))} · ${ccEsc(ccHhmm(m.at))}${m.kind === "note" ? ` · <strong>${ccEsc(this.t("sd_note_only_team"))}</strong>` : ""}${m.fromCustomer ? ` · ${ccEsc(m.answeredBy ? this.t("cc_answered_by", { name: this.who2(X.messages.find((x) => x.id === m.answeredBy)?.author ?? "") }) : this.t("cc_not_answered"))}` : ""}</p><p>${ccEsc(m.text)}</p></div>`).join("");
+    const list = X.staffView(c.id).map((m) => this.chatMsg(m)), look = this.look(), view = this.threadView(c.id, list), more = list.find((m) => m.id === this.more);
+    const msgs = `<div class="ch-msgs" role="log" aria-label="${ccEsc(this.t("cc_console"))}">${list.map((m) => messageHtml(CHAT, look, m, view)).join("")}</div>${more ? detailsHtml(CHAT, look, more, CC_CH) : ""}`;
     const others = X.others(c.id, this.who, this.now);
     const guard = others.length ? noticeHtml(this.t, { level: "warning", text: this.t("sd_someone_else", { name: others.map((o) => this.who2(o)).join(", ") }), how: this.t("sd_someone_else_how") }) : "";
     const offer = c.offered?.to === this.who ? `${noticeHtml(this.t, { level: "info", text: this.t("cc_offered_you", { n: CCV.offer_minutes }) })}<div class="acl-acts">${this.btn("accept", "cc_accept", "primary")}${this.btn("decline", "cc_decline")}</div>` : "";
@@ -232,7 +247,8 @@ export class CcView {
     if (k === "sample") this.loadSample();
     else if (k === "tick") { this.now += Number(v); this.assistant.A.tick(this.now); const r = X.tick(this.now); this.note = { ok: true, text: this.t("cc_ok_tick", { away: r.away, routed: r.routed }) }; }
     else if (k === "route") this.note = { ok: true, text: this.t("cc_ok_routed", { n: X.route(this.now) }) };
-    else if (k === "open") { this.open = v; this.held = false; this.seenId = X.staffView(v).at(-1)?.id ?? ""; }
+    else if (k === "ch") this.more = v === "details" ? parts.slice(4).join(":") : "";
+    else if (k === "open") { this.more = ""; this.open = v; this.held = false; this.seenId = X.staffView(v).at(-1)?.id ?? ""; }
     else if (k === "close") this.open = "";
     else if (k === "accept") this.said(X.accept(this.open, this.who, this.now), "cc_ok_accepted");
     else if (k === "decline") { if (this.said(X.decline(this.open, this.who, this.now), "cc_ok_declined")) this.open = ""; }

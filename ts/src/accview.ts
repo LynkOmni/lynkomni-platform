@@ -513,9 +513,9 @@ export class AccView {
   }
   /** A file chosen in a file box: its type from its bytes (programs refused), read, then checked by the Move in rules. */
   /** A file meant for another LynkAcc page (bills received): that page takes it. */
-  otherFiles: ((key: string, name: string, bytes: Uint8Array) => boolean) | null = null;
+  otherFiles: ((key: string, name: string, bytes: Uint8Array) => boolean | Promise<boolean>) | null = null;
   async fileIn(key: string, name: string, bytes: Uint8Array): Promise<boolean> {
-    if (this.otherFiles?.(key, name, bytes)) return true;
+    if (await this.otherFiles?.(key, name, bytes)) return true;
     if (key.startsWith("of:gl:ev:")) {   // evidence for a bank adjustment (catalog/gl.v1.json reconciliation): kept with its line
       this.books.actor = this.who;
       this.said(this.books.attach(key.slice(9), { name, type: sniffType(bytes), size: bytes.length }, this.who), "acl_ok_doc");
@@ -654,7 +654,7 @@ export class AccView {
       ${this.books.entries.length ? this.outRow("acc_journal") : ""}
       ${led ? `<table class="of-table"><thead><tr><th>${aclEsc(this.t("of_col_date"))}</th><th>${aclEsc(this.t("of_col_record"))}</th><th>${aclEsc(this.t("of_col_what"))}</th><th class="of-num">${aclEsc(this.t("of_col_amount"))}</th><th class="of-num">${aclEsc(this.t("acl_running"))}</th></tr></thead><tbody>${led}</tbody></table>` : `<p class="note">${aclEsc(this.t("acl_no_moves"))}</p>`}${this.docsHtml()}${this.auditHtml()}`;
   }
-  private kindWord(kind: string): string { return kind.startsWith("making_") ? this.t("acl_e_making") : kind.startsWith("adj_") ? this.t(kind === "adj_accrual_back" ? "acl_e_accrual_back" : `acl_adj_${kind.slice(4)}`) : this.t(`acl_e_${kind}`); }
+  private kindWord(kind: string): string { return kind.startsWith("making_") ? this.t("acl_e_making") : kind.startsWith("care_") ? this.t("of_page_st_care") : kind.startsWith("adj_") ? this.t(kind === "adj_accrual_back" ? "acl_e_accrual_back" : `acl_adj_${kind.slice(4)}`) : this.t(`acl_e_${kind}`); }
   private grid(head: readonly string[], rows: string[][], num: readonly number[] = []): string {
     const wide = head.length > 4 ? " acl-wide" : "";
     return `<div class="acl-wrap${wide}"><table class="of-table of-stack"><thead><tr>${head.map((h, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${aclEsc(this.t(h))}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${aclEsc(this.t(head[i] ?? ""))}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
