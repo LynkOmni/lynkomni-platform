@@ -87,7 +87,7 @@ export function devRefuses(p: DevPlace, scope: string, body: DevFields, id: stri
   if (scope === "documents:files.write") { const b = rfxBytes(body["data"]); if (!b) return no(422, "data is the file in base64"); if (!rfxType(b)) return no(422, "this type of file is not kept"); }
   if (scope === "checkout:paylinks.write" && !id) { const d = (body["days"] ?? 30) as number; if ((body["kind"] === "pay_link" && rfxInt(body["amount_minor"]) <= 0) || d < 1 || d > 90) return no(422, "a link needs an amount above nothing and lasts 1 to 90 days"); }
   if (scope === "trace:passes.write") {
-    const says = RFX.pass_says, given = (k: string): boolean => (body[k] ?? null) !== null, step = body["step"] as string | undefined; if (given("pass") || given("epcis")) return no(422, says["practice"]!);
+    const says = RFX.pass_says, given = (k: string): boolean => (body[k] ?? null) !== null, step = body["step"] as string | undefined; if (given("record") || given("epcis")) return no(422, says["practice"]!);
     if (!id) { const g = (k: string): number | null => (body[k] ?? null) as number | null, lo = g("cold_low_tenths"), hi = g("cold_high_tenths"), most = (n: number | null, m: number): boolean => n === null || (n >= 1 && n <= m); if (!most(g("pieces"), 1_000_000) || !most(g("weight_g"), 1_000_000_000) || (lo === null) !== (hi === null) || (lo !== null && hi !== null && (lo < -2000 || hi > 2000 || lo > hi))) return no(422, says["shape"]!); }
     else { if (!step) return no(422, "step is needed"); const was = find("trace.passes", id)?.fields["step"] as string | undefined; if (was && RFX.pass_ends.includes(was)) return no(422, says["after_end"]!); if (given("to") !== (step === "handed_over")) return no(422, says["line"]!); }
   }

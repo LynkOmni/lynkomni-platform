@@ -12,7 +12,7 @@ The first lines of the file explain how to make your own key, start a pass, add 
 
 ## In LynkOmni
 
-- `POST /v1/trace/passes` starts a pass, or takes one another company gave you (`pass`).
+- `POST /v1/trace/passes` starts a pass, or takes one another company gave you (`record`).
 - `PATCH /v1/trace/passes/{id}` adds a step, or brings in what another tracking system reported (`epcis`).
 - `GET /v1/trace/passes/{id}` gives the pass, what the check says and which keys belong to a LynkOmni business. Add `?as=epcis` for the open standard.
 

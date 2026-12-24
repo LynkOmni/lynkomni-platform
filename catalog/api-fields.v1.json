@@ -20,7 +20,7 @@
   "map:areas.read": {"id": "text", "kind": "text", "name": "text", "points": "list", "price_minor": "money?", "currency": "text?", "state": "text", "version": "whole"},
   "map:maps.read": {"id": "text", "place": "text", "kind": "text", "lang": "text", "name": "text", "from_day": "day"},
   "check:codes.read": {"id": "text", "sha256": "text", "issuer": "text", "state": "text", "made_at": "time"},
-  "trace:passes.read": {"id": "text", "goods": "text", "state": "text", "check": "text", "why": "list", "lines": "whole", "holder": "text?", "known": "list", "pass": "object", "changed_at": "time"}
+  "trace:passes.read": {"id": "text", "goods": "text", "state": "text", "check": "text", "why": "list", "lines": "whole", "holder": "text?", "known": "list", "record": "object", "changed_at": "time"}
  },
  "takes": {
   "invoicing:invoices.write": {"customer": "text", "lines": "list", "due_days": "whole?", "taxes": "list?"},
@@ -35,7 +35,7 @@
   "map:places.write": {"kind": "text", "name": "text", "latitude_udeg": "whole", "longitude_udeg": "whole", "landmark": "text?", "public": "yesno?"},
   "map:areas.write": {"kind": "text", "name": "text", "points": "list", "price_minor": "money?", "currency": "text?"},
   "check:codes.write": {"sha256": "text"},
-  "trace:passes.write": {"pieces": "whole?", "weight_g": "whole?", "cold_low_tenths": "whole?", "cold_high_tenths": "whole?", "pass": "object?"}
+  "trace:passes.write": {"pieces": "whole?", "weight_g": "whole?", "cold_low_tenths": "whole?", "cold_high_tenths": "whole?", "record": "object?"}
  },
  "changes": {
   "crm:contacts.write": {"fields": "object"},

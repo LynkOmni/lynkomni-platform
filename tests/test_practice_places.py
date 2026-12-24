@@ -115,7 +115,7 @@ class Places(unittest.TestCase):
         real = Base("setUp"); real.setUp(); real.p.business.db.execute("insert or ignore into biz(lynkoid,country,currency) values('m1','RW','RWF')"); real.p.business.take_username("m1", "cornershop", now=T); d = real.d; place = d.places.make(real.app, "dev", "Same", "shop", now=T); key = d.new_key(real.app, "dev", "test", now=T, place=place)["key"]; n = 0; compared = 0
         staff = real.p.hr.add("m1", "boss", "permanent", "2026-01-01", "x"); real.p.hr.set_entitlement("m1", staff, "annual", 10); bill = real.ok("invoicing:invoices.write", "POST", body=F.F["samples"]["invoicing:invoices.write"])["id"]; pr = real.ok("projects:projects.write", "POST", body={"name": "x"})["id"]
         mine = {"sample-7": bill, "sample-8": pr, "sample-9": staff}; swap = lambda b: {k: mine.get(v, v) if isinstance(v, str) else v for k, v in b.items()} if isinstance(b, dict) else b
-        kind = lambda v: {k: None if k in ("pass", "known") else kind(x) for k, x in v.items()} if isinstance(v, dict) else [kind(x) for x in v] if isinstance(v, list) else type(v).__name__ if v is not None else None
+        kind = lambda v: {k: None if k in ("known",) or k == "record" and isinstance(x, dict) else kind(x) for k, x in v.items()} if isinstance(v, dict) else [kind(x) for x in v] if isinstance(v, list) else type(v).__name__ if v is not None else None
         for scope in F.F["takes"]:
             good = F.F["samples"][scope]; first = next(iter(good)); tries = [good, None, {}, [], {first: good[first]}, {**good, "nobody": 1}, {**good, first: 7.5}, {**good, first: ""}, {k: v for k, v in good.items() if k != first}, {**good, first: "\u00e9" if isinstance(good[first], str) else []}]
             for b in tries:

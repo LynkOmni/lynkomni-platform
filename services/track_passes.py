@@ -48,25 +48,25 @@ class TrackPasses:
         name, key = s._me(owner); at = at or T.stamp(t)
         if T.when(at) is None: raise ValueError("line")
         if T.when(at) > t + T.LIM["ahead_s"]: raise ValueError("ahead")
-        return s._keep(owner, T.add(x["pass"], key, name, step, at, **more), t)
+        return s._keep(owner, T.add(x["record"], key, name, step, at, **more), t)
 
     def take(s, owner, p, now=None):
         """A pass another company gave: checked whole, joined with the copy this business has, and kept."""
         t = int(time.time() if now is None else now); r = T.check(p, t)
         if r["result"] == "broken": raise ValueError(r["why"][0][0])
-        mine = s.get(owner, ref(p["id"])); return s._keep(owner, T.join(mine["pass"], p) if mine else p, t)
+        mine = s.get(owner, ref(p["id"])); return s._keep(owner, T.join(mine["record"], p) if mine else p, t)
 
     def bring_in(s, owner, id_, epcis, now=None):
         """What another tracking system reported about these goods, each line marked as reported; one already in the pass is not added again."""
         t = int(time.time() if now is None else now); x = s.get(owner, id_)
         if not x: raise KeyError("there is no such record")
-        p = x["pass"]; name, key = s._me(owner); new = [e for e in T.from_epcis(epcis)[0].get(p["id"], []) if e not in [[l["step"], l["at"]] for l in p["lines"]] and T.when(e[1]) <= t + T.LIM["ahead_s"]]
+        p = x["record"]; name, key = s._me(owner); new = [e for e in T.from_epcis(epcis)[0].get(p["id"], []) if e not in [[l["step"], l["at"]] for l in p["lines"]] and T.when(e[1]) <= t + T.LIM["ahead_s"]]
         if not new: raise ValueError("none")
         for step, at in new: p = T.add(p, key, name, step, at, source="epcis")
         return s._keep(owner, p, t)
 
     def _show(s, row, now):
         p = json.loads(row[0]); r = T.check(p, now); names = {l["by"]["key"] for l in p["lines"]} | {r["holder"]}
-        return {"id": ref(p["id"]), "goods": p["id"], "state": r["state"], "check": CK.outcome("trace.pass", r["result"])["result"], "why": [{"line": n, "says": SAYS[w]} for w, n in r["why"]], "lines": r["lines"], "holder": s.who(r["holder"]), "known": [{"key": k, "handle": h} for k in sorted(names) if (h := s.who(k))], "pass": p, "changed_at": row[1]}
+        return {"id": ref(p["id"]), "goods": p["id"], "state": r["state"], "check": CK.outcome("trace.pass", r["result"])["result"], "why": [{"line": n, "says": SAYS[w]} for w, n in r["why"]], "lines": r["lines"], "holder": s.who(r["holder"]), "known": [{"key": k, "handle": h} for k in sorted(names) if (h := s.who(k))], "record": p, "changed_at": row[1]}
     def of(s, owner, now=None): t = time.time() if now is None else now; return [s._show(r, t) for r in s.db.execute("select doc, changed from tp_pass where owner=? order by made, rowid", (owner,)).fetchall()]
     def get(s, owner, id_, now=None): r = s.db.execute("select doc, changed from tp_pass where owner=? and id=?", (owner, id_)).fetchone(); return s._show(r, time.time() if now is None else now) if r else None

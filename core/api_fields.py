@@ -106,7 +106,7 @@ def refused(place, scope, body, id_=None):
         if FL.sniff(raw) in (None, "blocked"): return 422, "this type of file is not kept"
     if scope == "checkout:paylinks.write" and id_ is None and ((body["kind"] == "pay_link" and not (body.get("amount_minor") or 0) > 0) or not 1 <= (30 if body.get("days") is None else body["days"]) <= 90): return 422, "a link needs an amount above nothing and lasts 1 to 90 days"
     if scope == "trace:passes.write":
-        if body.get("pass") is not None or body.get("epcis") is not None: return 422, PASS_PRACTICE
+        if body.get("record") is not None or body.get("epcis") is not None: return 422, PASS_PRACTICE
         if id_ is None: return None if TP.goods_ok({k: v for k, v in body.items() if v is not None}) else (422, TP.REG["says"]["shape"])
         was = r("trace.passes", id_)["fields"].get("step")
         if not body.get("step"): return 422, "step is needed"

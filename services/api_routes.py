@@ -227,9 +227,9 @@ def register(p):
         except ValueError as e: raise ValueError(PASS_SAYS.get(e.args[0], str(e.args[0])))
     def passes(m, method, path, body):
         if method != "GET": raise D.ApiError("wrong_method")
-        one, q = _ask(path); r = _show(p.track_passes.of(m), one, q); return {"id": one, "epcis": to_epcis(r["pass"])} if one and q.get("as") == "epcis" else r
+        one, q = _ask(path); r = _show(p.track_passes.of(m), one, q); return {"id": one, "epcis": to_epcis(r["record"])} if one and q.get("as") == "epcis" else r
     def make_pass(m, b):
-        if b.get("pass") is not None: return passing(p.track_passes.take, m, b["pass"])
+        if b.get("record") is not None: return passing(p.track_passes.take, m, b["record"])
         return passing(p.track_passes.start, m, {k: v for k, v in b.items() if v is not None})
     def grow_pass(m, i, b):
         if b.get("epcis") is not None: return passing(p.track_passes.bring_in, m, i, b["epcis"])
