@@ -5699,8 +5699,9 @@
     {
      "id": "sign_in_elsewhere",
      "leader": "Signs people in to other companies' apps",
-     "lynkomni": "Not yet: sign in to other apps with LynkOmni, sharing only what the person agrees to",
+     "lynkomni": "In part: Continue with LynkOmni works in the cloud on the open standards, each app with its own number for a person, each fact with its own yes, apps told of a sign-out; its screens and button come next",
      "built": false,
+     "where": "identity/elsewhere.py, core/elsewhere.py",
      "build_in": "11"
     },
     {

@@ -812,6 +812,13 @@
    ],
    "note": "CHAT UPDATE 74: the person unblocked a business."
   },
+  "SignedInElsewhere": {
+   "payload": [
+    "lynkid",
+    "app"
+   ],
+   "note": "The person signed in to another company's app with LynkOmni (build section 11). Never what was shared or the app's own number for the person."
+  },
   "BusinessReported": {
    "payload": [
     "lynkid",

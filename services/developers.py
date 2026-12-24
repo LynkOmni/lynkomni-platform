@@ -91,11 +91,12 @@ class Developers:
         s.db.execute("insert into dv_told values(?)", (key,)); s.db.commit(); return True
 
     # ---- apps and their team
-    def create_app(s, person, name, scopes, own_business=None, now=None):
-        """An app of a developer, or (own_business) a business's own app for its own data: that one needs no LynkDev plan."""
+    def create_app(s, person, name, scopes, own_business=None, now=None, sign_in_only=False):
+        """An app of a developer, or (own_business) a business's own app for its own data: that one needs no LynkDev plan. One that only signs people in
+        (identity/elsewhere.py) asks no business for anything."""
         name = (name or "").strip()
         if not 1 <= len(name) <= 50: raise ValueError("an app's name has 1 to 50 characters")
-        scopes = D.check_scopes(scopes)
+        scopes = [] if sign_in_only else D.check_scopes(scopes)
         if own_business and not all(D.APIS[x.split(":")[0]]["own_account"] for x in scopes): raise D.ApiError("scope_missing")
         app = secrets.token_hex(6)
         s.db.execute("insert into dv_apps values(?,?,?,?,?,?,?,?)", (app, person, name, json.dumps(scopes), "on", D.REG["versions"]["current"], own_business, _now(now)))
