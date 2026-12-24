@@ -153,5 +153,58 @@
    "dropped"
   ],
   "rule": "A safe stop is only for a certified fitting on something on wheels or tracks that is standing still, asked by the owner with their PIN and a reason and agreed by a second person, over a live connection. It is looked at again at the moment it is sent. Only the fitting's own answer makes it confirmed. It is never queued offline, never by voice, never through the API and never by LynkAssist."
+ },
+ "playbooks": {
+  "write": [
+   "owner",
+   "manager",
+   "operator"
+  ],
+  "approve": [
+   "owner",
+   "manager"
+  ],
+  "steps_max": 30,
+  "within_s_range": [
+   60,
+   604800
+  ],
+  "states": [
+   "draft",
+   "approved",
+   "replaced"
+  ],
+  "rule": "A response plan is a checked list of steps for one kind of incident. Someone other than its writer approves it, and an approved plan never changes: a change is a new version. It starts by itself when such an incident opens. Every step names who does it and by when, and is done by a person or skipped with a reason. A late step is shown, never hidden. An incident closes only when every step that must be done is done or skipped."
+ },
+ "safe_check": {
+  "ask": [
+   "owner",
+   "manager",
+   "operator"
+  ],
+  "ask_again_s": 300,
+  "rounds_max": 3,
+  "answers": [
+   "safe",
+   "need_help"
+  ],
+  "keep_days": 30,
+  "rule": "Everyone in a place is asked if they are safe. Only who was asked and what they answered is kept, never where they are. Someone who needs help becomes an SOS at once. No answer is shown as no answer, never as safe. A person may change their answer. Asking is free on every plan. The answers are deleted after 30 days, and the numbers stay."
+ },
+ "after_review": {
+  "write": [
+   "owner",
+   "manager",
+   "operator"
+  ],
+  "approve": [
+   "owner",
+   "manager"
+  ],
+  "states": [
+   "draft",
+   "approved"
+  ],
+  "rule": "A review is written only after the incident is closed. Its figures come from the record and cannot be typed. A person approves it who did not write it, and an approved review never changes. Every action has a person and a day. It asks what to do better, never who to blame."
  }
 }

@@ -40,6 +40,10 @@ def problems(r):
     for w in ("standing still", "never queued offline", "never by voice", "never through the API", "never by LynkAssist"):
         if w not in s["rule"]:
             out.append(f"the safe stop rule says: {w}")
+    for part, words in (("playbooks", ("other than its writer approves", "never changes", "skipped with a reason")),
+                        ("safe_check", ("never where they are", "never as safe", "free on every plan")),
+                        ("after_review", ("cannot be typed", "did not write it", "never who to blame"))):
+        out += [f"the {part} rule says: {w}" for w in words if w not in r[part]["rule"]]
     return out
 
 
