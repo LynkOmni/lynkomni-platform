@@ -17,12 +17,12 @@ export interface MedList { day: number; of: Record<string, readonly string[]>; c
 /** The laboratory lead's own critical limits, in the test's smallest whole unit. */
 export type MedLimits = Record<string, { low?: number; high?: number }>;
 
-const no = (why: string): { ok: false; why: string } => ({ ok: false, why });
-const S = (v: unknown): string => String(v);
-const N = (v: unknown): number => Number(v);
+const mcNo = (why: string): { ok: false; why: string } => ({ ok: false, why });
+const mcS = (v: unknown): string => String(v);
+const mcN = (v: unknown): number => Number(v);
 
 /** By time, then by device, then by that device's own count (10 after 9, never as text). */
-export function medOrder(a: MedOp, b: MedOp): number { const i = a.id.lastIndexOf(":"), j = b.id.lastIndexOf(":"), x = a.id.slice(0, i), y = b.id.slice(0, j); return a.at - b.at || (x < y ? -1 : x > y ? 1 : N(a.id.slice(i + 1)) - N(b.id.slice(j + 1))); }
+export function medOrder(a: MedOp, b: MedOp): number { const i = a.id.lastIndexOf(":"), j = b.id.lastIndexOf(":"), x = a.id.slice(0, i), y = b.id.slice(0, j); return a.at - b.at || (x < y ? -1 : x > y ? 1 : mcN(a.id.slice(i + 1)) - mcN(b.id.slice(j + 1))); }
 /** Entries that are only ever added. Joining the same entry twice changes nothing. */
 export class MedLog {
   private readonly m = new Map<string, MedOp>();
@@ -39,7 +39,7 @@ export class MedLog {
   }
   join(from: Iterable<MedOp>): { added: number; same: number } {
     let added = 0, same = 0;
-    for (const o of from) if (this.m.has(o.id)) same++; else { this.m.set(o.id, o); added++; const [d, k] = o.id.split(":"); if (d === this.dev) { this.seq = Math.max(this.seq, N(k)); this.last = Math.max(this.last, o.at); } }
+    for (const o of from) if (this.m.has(o.id)) same++; else { this.m.set(o.id, o); added++; const [d, k] = o.id.split(":"); if (d === this.dev) { this.seq = Math.max(this.seq, mcN(k)); this.last = Math.max(this.last, o.at); } }
     if (added) this.sorted = null;
     return { added, same };
   }
@@ -50,7 +50,7 @@ export class MedLog {
 
 export interface MedBatch { batch: string; item: string; expiry: number; left: number; hold: string | null }
 export interface MedOrder { id: string; p: string; test: string; by: string; at: number; result: number | null; critical: boolean; released: number | null; confirmed: { by: string; at: number } | null }
-export interface MedRx { id: string; p: string; item: string; qty: number; by: string; at: number; warned: string[]; reason: string | null; given: { batch: string; qty: number; at: number; by: string }[] }
+export interface MedRx { id: string; p: string; item: string; qty: number; by: string; at: number; warned: string[]; reason: string | null; how: string | null; given: { batch: string; qty: number; at: number; by: string }[] }
 export interface MedOptions { list?: MedList; limits?: MedLimits; danger?: (signs: Record<string, number>) => MedColour | null }
 
 export class LiveMed {
@@ -69,7 +69,7 @@ export class LiveMed {
   private read(): NonNullable<LiveMed["cache"]> {
     if (this.cache && this.cache.n === this.log.size) return this.cache;
     const root = new Map<string, string>(), by = new Map<string, MedOp[]>();
-    for (const o of this.log.all()) { if (o.kind === "patient") root.set(o.p, o.p); if (o.kind === "joined") root.set(S(o.d.gone), o.p); }
+    for (const o of this.log.all()) { if (o.kind === "patient") root.set(o.p, o.p); if (o.kind === "joined") root.set(mcS(o.d.gone), o.p); }
     const find = (p: string): string => { let x = p, k = 0; while (root.has(x) && root.get(x) !== x && k++ < 50) x = root.get(x)!; return x; };
     for (const p of root.keys()) root.set(p, find(p));
     for (const o of this.log.all()) { const p = root.get(o.p) ?? o.p, l = by.get(p); if (l) l.push(o); else by.set(p, [o]); }
@@ -83,56 +83,56 @@ export class LiveMed {
   // ---- the patient
   /** A patient may be unknown: a tag stands for the name until somebody knows it. The name itself is only a vault reference. */
   register(by: string, x: { ref?: string; tag?: string }): MedR<{ p: string }> {
-    if (!this.can(by, "register")) return no("role");
-    if (!x.ref && !x.tag) return no("name_or_tag");
+    if (!this.can(by, "register")) return mcNo("role");
+    if (!x.ref && !x.tag) return mcNo("name_or_tag");
     const p = `${this.log.dev}-P${this.kinds("patient").filter((o) => o.id.startsWith(`${this.log.dev}:`)).length + 1}`;
     this.put(by, p, "patient", { ref: x.ref ?? null, tag: x.tag ?? null });
     return { ok: true, p };
   }
   /** Two records of one person become one only when a named person says so; everything of both stays. */
   joinPatients(by: string, keep: string, gone: string, why: string): MedR {
-    if (!this.can(by, "join")) return no("role");
-    if (this.id(keep) === this.id(gone)) return no("same");
-    if (!why.trim()) return no("reason");
-    if (![keep, gone].every((p) => this.read().root.has(p))) return no("unknown");
+    if (!this.can(by, "join")) return mcNo("role");
+    if (this.id(keep) === this.id(gone)) return mcNo("same");
+    if (!why.trim()) return mcNo("reason");
+    if (![keep, gone].every((p) => this.read().root.has(p))) return mcNo("unknown");
     this.put(by, this.id(keep), "joined", { gone: this.id(gone), why });
     return { ok: true };
   }
   /** Allergies and warnings are always added together, whoever wrote them and wherever. */
-  allergy(by: string, p: string, to: string): MedR { if (!this.can(by, "allergy")) return no("role"); this.put(by, p, "allergy", { to }); return { ok: true }; }
-  allergies(p: string): string[] { return [...new Set(this.of(p, "allergy").map((o) => S(o.d.to)))].sort(); }
+  allergy(by: string, p: string, to: string): MedR { if (!this.can(by, "allergy")) return mcNo("role"); this.put(by, p, "allergy", { to }); return { ok: true }; }
+  allergies(p: string): string[] { return [...new Set(this.of(p, "allergy").map((o) => mcS(o.d.to)))].sort(); }
 
   /** One value that two people may change apart. Each change names the one it was made on, so a clash is seen and never overwritten. */
   setField(by: string, p: string, field: string, value: string): MedR {
-    if (!this.can(by, "field")) return no("role");
+    if (!this.can(by, "field")) return mcNo("role");
     this.put(by, p, "field", { field, value, on: this.heads(p, field).map((o) => o.id) });
     return { ok: true };
   }
   private heads(p: string, field: string): MedOp[] { const l = this.of(p, "field").filter((o) => o.d.field === field), old = new Set(l.flatMap((o) => o.d.on as string[])); return l.filter((o) => !old.has(o.id)); }
   field(p: string, field: string): { value: string | null; disagree: { value: string; by: string; at: number }[] } {
-    const h = this.heads(p, field), v = new Set(h.map((o) => S(o.d.value)));
-    return { value: v.size === 1 ? [...v][0]! : null, disagree: v.size > 1 ? h.map((o) => ({ value: S(o.d.value), by: o.by, at: o.at })) : [] };
+    const h = this.heads(p, field), v = new Set(h.map((o) => mcS(o.d.value)));
+    return { value: v.size === 1 ? [...v][0]! : null, disagree: v.size > 1 ? h.map((o) => ({ value: mcS(o.d.value), by: o.by, at: o.at })) : [] };
   }
   settle(by: string, p: string, field: string, value: string): MedR {
-    if (!this.can(by, "settle")) return no("role");
-    if (!this.field(p, field).disagree.length) return no("nothing_to_settle");
+    if (!this.can(by, "settle")) return mcNo("role");
+    if (!this.field(p, field).disagree.length) return mcNo("nothing_to_settle");
     this.put(by, p, "field", { field, value, on: this.heads(p, field).map((o) => o.id), settled: true });
     return { ok: true };
   }
   disagreements(): { p: string; field: string }[] {
     const out: { p: string; field: string }[] = [];
-    for (const p of this.patients()) for (const f of new Set(this.of(p, "field").map((o) => S(o.d.field)))) if (this.field(p, f).disagree.length) out.push({ p, field: f });
+    for (const p of this.patients()) for (const f of new Set(this.of(p, "field").map((o) => mcS(o.d.field)))) if (this.field(p, f).disagree.length) out.push({ p, field: f });
     return out;
   }
 
   // ---- triage and notes
   signs(by: string, p: string, s: Record<string, number>, colour?: MedColour): MedR<{ colour: MedColour | null }> {
-    if (!this.can(by, "signs")) return no("role");
+    if (!this.can(by, "signs")) return mcNo("role");
     const c = colour ?? this.opt.danger?.(s) ?? null;
     this.put(by, p, "signs", { s, colour: c });
     return { ok: true, colour: c };
   }
-  arrive(by: string, p: string): MedR { if (!this.can(by, "register")) return no("role"); this.put(by, p, "arrived", {}); return { ok: true }; }
+  arrive(by: string, p: string): MedR { if (!this.can(by, "register")) return mcNo("role"); this.put(by, p, "arrived", {}); return { ok: true }; }
   /** Danger first, then who came first. Nobody is ever dropped from the line. */
   line(): { p: string; colour: MedColour; at: number }[] {
     const rank: Record<MedColour, number> = { red: 0, orange: 1, yellow: 2, green: 3, black: 4 }, out: { p: string; colour: MedColour; at: number }[] = [];
@@ -146,30 +146,30 @@ export class LiveMed {
   }
   /** A note is signed by the person who writes it. A correction shows the old one, who changed it and why. */
   note(by: string, p: string, text: string, o: { topic?: string; fixes?: string; why?: string } = {}): MedR<{ id: string }> {
-    if (!this.can(by, "note")) return no("role");
-    if (o.fixes && !o.why?.trim()) return no("reason");
+    if (!this.can(by, "note")) return mcNo("role");
+    if (o.fixes && !o.why?.trim()) return mcNo("reason");
     return { ok: true, id: this.put(by, p, "note", { text, topic: o.topic ?? null, fixes: o.fixes ?? null, why: o.why ?? null }).id };
   }
-  seen(by: string, p: string): MedR { if (!this.can(by, "note")) return no("role"); this.put(by, p, "seen", {}); return { ok: true }; }
+  seen(by: string, p: string): MedR { if (!this.can(by, "note")) return mcNo("role"); this.put(by, p, "seen", {}); return { ok: true }; }
 
   // ---- tests: every one is followed until somebody closes it
-  order(by: string, p: string, test: string): MedR<{ id: string }> { if (!this.can(by, "order")) return no("role"); return { ok: true, id: this.put(by, p, "order", { test }).id }; }
+  order(by: string, p: string, test: string): MedR<{ id: string }> { if (!this.can(by, "order")) return mcNo("role"); return { ok: true, id: this.put(by, p, "order", { test }).id }; }
   result(by: string, order: string, value: number): MedR<{ critical: boolean }> {
-    if (!this.can(by, "result")) return no("role");
+    if (!this.can(by, "result")) return mcNo("role");
     const o = this.log.all().find((x) => x.id === order && x.kind === "order");
-    if (!o) return no("unknown");
-    if (!Number.isSafeInteger(value)) return no("whole_number");
-    const l = this.opt.limits?.[S(o.d.test)], critical = !!l && ((l.low !== undefined && value < l.low) || (l.high !== undefined && value > l.high));
+    if (!o) return mcNo("unknown");
+    if (!Number.isSafeInteger(value)) return mcNo("whole_number");
+    const l = this.opt.limits?.[mcS(o.d.test)], critical = !!l && ((l.low !== undefined && value < l.low) || (l.high !== undefined && value > l.high));
     this.put(by, o.p, "result", { order, value, critical });
     return { ok: true, critical };
   }
-  confirm(by: string, order: string): MedR { if (!this.can(by, "confirm")) return no("role"); const o = this.orders().find((x) => x.id === order); if (!o || o.released === null) return no("no_result"); this.put(by, o.p, "confirmed", { order }); return { ok: true }; }
+  confirm(by: string, order: string): MedR { if (!this.can(by, "confirm")) return mcNo("role"); const o = this.orders().find((x) => x.id === order); if (!o || o.released === null) return mcNo("no_result"); this.put(by, o.p, "confirmed", { order }); return { ok: true }; }
   orders(p?: string): MedOrder[] {
     const m = new Map<string, MedOrder>();
     for (const o of p === undefined ? this.log.all() : this.of(p)) {
-      if (o.kind === "order") m.set(o.id, { id: o.id, p: o.p, test: S(o.d.test), by: o.by, at: o.at, result: null, critical: false, released: null, confirmed: null });
-      const x = m.get(S(o.d.order)); if (!x) continue;
-      if (o.kind === "result") { x.result = N(o.d.value); x.critical = o.d.critical === true; x.released = o.at; x.confirmed = null; }
+      if (o.kind === "order") m.set(o.id, { id: o.id, p: o.p, test: mcS(o.d.test), by: o.by, at: o.at, result: null, critical: false, released: null, confirmed: null });
+      const x = m.get(mcS(o.d.order)); if (!x) continue;
+      if (o.kind === "result") { x.result = mcN(o.d.value); x.critical = o.d.critical === true; x.released = o.at; x.confirmed = null; }
       if (o.kind === "confirmed" && !x.confirmed) x.confirmed = { by: o.by, at: o.at };
     }
     return [...m.values()];
@@ -184,11 +184,11 @@ export class LiveMed {
     }
     return out;
   }
-  refer(by: string, p: string, to: string): MedR<{ id: string }> { if (!this.can(by, "refer")) return no("role"); return { ok: true, id: this.put(by, p, "referral", { to }).id }; }
-  closeReferral(by: string, id: string, how: string): MedR { if (!this.can(by, "refer")) return no("role"); const o = this.log.all().find((x) => x.id === id && x.kind === "referral"); if (!o || !how.trim()) return no("unknown"); this.put(by, o.p, "referral_closed", { id, how }); return { ok: true }; }
+  refer(by: string, p: string, to: string): MedR<{ id: string }> { if (!this.can(by, "refer")) return mcNo("role"); return { ok: true, id: this.put(by, p, "referral", { to }).id }; }
+  closeReferral(by: string, id: string, how: string): MedR { if (!this.can(by, "refer")) return mcNo("role"); const o = this.log.all().find((x) => x.id === id && x.kind === "referral"); if (!o || !how.trim()) return mcNo("unknown"); this.put(by, o.p, "referral_closed", { id, how }); return { ok: true }; }
   /** Nothing lost: every test and referral nobody has closed, the oldest first, each with a named person. */
   open(): { kind: "test" | "referral"; id: string; p: string; owner: string; at: number }[] {
-    const done = new Set(this.kinds("referral_closed").map((o) => S(o.d.id))), gone = (id: string) => this.who(id) === null;
+    const done = new Set(this.kinds("referral_closed").map((o) => mcS(o.d.id))), gone = (id: string) => this.who(id) === null;
     const lead = this.staff.find((s) => s.role === "clinical_lead" && !gone(s.id))?.id ?? "owner";
     return [...this.orders().filter((o) => !o.confirmed).map((o) => ({ kind: "test" as const, id: o.id, p: o.p, owner: gone(o.by) ? lead : o.by, at: o.at })),
       ...this.kinds("referral").filter((o) => !done.has(o.id)).map((o) => ({ kind: "referral" as const, id: o.id, p: o.p, owner: gone(o.by) ? lead : o.by, at: o.at }))].sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1));
@@ -205,28 +205,28 @@ export class LiveMed {
     return { warnings: [...new Set(w)], list_day: L.day };
   }
   /** The doctor may go on after a warning, with a reason that is kept beside it. */
-  prescribe(by: string, p: string, item: string, qty: number, reason?: string): MedR<{ id: string; warned: string[] }> | { ok: false; why: "warning"; warnings: string[]; list_day: number | null } {
-    if (!this.can(by, "prescribe")) return no("role");
-    if (!Number.isSafeInteger(qty) || qty < 1) return no("whole_number");
+  prescribe(by: string, p: string, item: string, qty: number, reason?: string, how?: string): MedR<{ id: string; warned: string[] }> | { ok: false; why: "warning"; warnings: string[]; list_day: number | null } {
+    if (!this.can(by, "prescribe")) return mcNo("role");
+    if (!Number.isSafeInteger(qty) || qty < 1) return mcNo("whole_number");
     const c = this.check(p, item);
     if (c.warnings.length && !reason?.trim()) return { ok: false, why: "warning", warnings: c.warnings, list_day: c.list_day };
-    return { ok: true, id: this.put(by, p, "rx", { item, qty, warned: c.warnings, reason: reason ?? null }).id, warned: c.warnings };
+    return { ok: true, id: this.put(by, p, "rx", { item, qty, warned: c.warnings, reason: reason ?? null, how: how?.trim() || null }).id, warned: c.warnings };
   }
   rx(p?: string): MedRx[] {
     const m = new Map<string, MedRx>();
     for (const o of p === undefined ? this.log.all() : this.of(p)) {
-      if (o.kind === "rx") m.set(o.id, { id: o.id, p: o.p, item: S(o.d.item), qty: N(o.d.qty), by: o.by, at: o.at, warned: o.d.warned as string[], reason: o.d.reason as string | null, given: [] });
-      if (o.kind === "dispensed") m.get(S(o.d.rx))?.given.push({ batch: S(o.d.batch), qty: N(o.d.qty), at: o.at, by: o.by });
+      if (o.kind === "rx") m.set(o.id, { id: o.id, p: o.p, item: mcS(o.d.item), qty: mcN(o.d.qty), by: o.by, at: o.at, warned: o.d.warned as string[], reason: o.d.reason as string | null, how: (o.d.how as string | null | undefined) ?? null, given: [] });
+      if (o.kind === "dispensed") m.get(mcS(o.d.rx))?.given.push({ batch: mcS(o.d.batch), qty: mcN(o.d.qty), at: o.at, by: o.by });
     }
     return [...m.values()];
   }
-  receive(by: string, item: string, batch: string, qty: number, expiry: number): MedR { if (!this.can(by, "stock")) return no("role"); if (!Number.isSafeInteger(qty) || qty < 1) return no("whole_number"); this.put(by, "", "batch", { item, batch, qty, expiry }); return { ok: true }; }
+  receive(by: string, item: string, batch: string, qty: number, expiry: number): MedR { if (!this.can(by, "stock")) return mcNo("role"); if (!Number.isSafeInteger(qty) || qty < 1) return mcNo("whole_number"); this.put(by, "", "batch", { item, batch, qty, expiry }); return { ok: true }; }
   /** Held by a recall, a warm fridge or a person: nothing of it leaves, here or on any device that has joined. */
-  hold(by: string, batch: string, why: string): MedR { if (!this.can(by, "stock")) return no("role"); if (!why.trim()) return no("reason"); this.put(by, "", "hold", { batch, why }); return { ok: true }; }
+  hold(by: string, batch: string, why: string): MedR { if (!this.can(by, "stock")) return mcNo("role"); if (!why.trim()) return mcNo("reason"); this.put(by, "", "hold", { batch, why }); return { ok: true }; }
   stock(): MedBatch[] {
     const m = new Map<string, MedBatch>(), all = this.log.all();
-    for (const o of all) if (o.kind === "batch") { const b = m.get(S(o.d.batch)); if (b) b.left += N(o.d.qty); else m.set(S(o.d.batch), { batch: S(o.d.batch), item: S(o.d.item), expiry: N(o.d.expiry), left: N(o.d.qty), hold: null }); }
-    for (const o of all) { const b = o.d.batch === undefined ? undefined : m.get(S(o.d.batch)); if (!b) continue; if (o.kind === "dispensed" || o.kind === "vaccine") b.left -= N(o.d.qty); if (o.kind === "hold") b.hold = S(o.d.why); }
+    for (const o of all) if (o.kind === "batch") { const b = m.get(mcS(o.d.batch)); if (b) b.left += mcN(o.d.qty); else m.set(mcS(o.d.batch), { batch: mcS(o.d.batch), item: mcS(o.d.item), expiry: mcN(o.d.expiry), left: mcN(o.d.qty), hold: null }); }
+    for (const o of all) { const b = o.d.batch === undefined ? undefined : m.get(mcS(o.d.batch)); if (!b) continue; if (o.kind === "dispensed" || o.kind === "vaccine") b.left -= mcN(o.d.qty); if (o.kind === "hold") b.hold = mcS(o.d.why); }
     return [...m.values()];
   }
   private pick(item: string, qty: number): { batch: string; qty: number }[] | null {
@@ -236,11 +236,11 @@ export class LiveMed {
   }
   /** Out of the shelf that ends first, never held and never out of date. Some medicines need a second person. */
   dispense(by: string, rx: string, second?: string): MedR<{ from: { batch: string; qty: number }[] }> {
-    if (!this.can(by, "dispense")) return no("role");
-    const r = this.rx().find((x) => x.id === rx); if (!r) return no("unknown");
-    if (r.given.length) return no("already_given");
-    if (this.opt.list?.two_people?.includes(r.item) && (!second || second === by || !this.can(second, "dispense"))) return no("second_person");
-    const from = this.pick(r.item, r.qty); if (!from) return no("not_enough");
+    if (!this.can(by, "dispense")) return mcNo("role");
+    const r = this.rx().find((x) => x.id === rx); if (!r) return mcNo("unknown");
+    if (r.given.length) return mcNo("already_given");
+    if (this.opt.list?.two_people?.includes(r.item) && (!second || second === by || !this.can(second, "dispense"))) return mcNo("second_person");
+    const from = this.pick(r.item, r.qty); if (!from) return mcNo("not_enough");
     for (const f of from) this.put(by, r.p, "dispensed", { rx, batch: f.batch, qty: f.qty, second: second ?? null });
     return { ok: true, from };
   }
@@ -254,60 +254,60 @@ export class LiveMed {
     return { held, outside: worst };
   }
   vaccinate(by: string, p: string, vaccine: string): MedR<{ batch: string }> {
-    if (!this.can(by, "vaccine")) return no("role");
-    const f = this.pick(vaccine, 1); if (!f) return no("not_enough");
+    if (!this.can(by, "vaccine")) return mcNo("role");
+    const f = this.pick(vaccine, 1); if (!f) return mcNo("not_enough");
     this.put(by, p, "vaccine", { vaccine, batch: f[0]!.batch, qty: 1 });
     return { ok: true, batch: f[0]!.batch };
   }
   /** The next dates, from the ministry's own list of days after birth. */
   vaccineDates(p: string, born: number, list: readonly { vaccine: string; dose: number; day: number }[]): { vaccine: string; dose: number; due: number; done: boolean }[] {
-    const n: Record<string, number> = {}; for (const o of this.of(p, "vaccine")) n[S(o.d.vaccine)] = (n[S(o.d.vaccine)] ?? 0) + 1;
+    const n: Record<string, number> = {}; for (const o of this.of(p, "vaccine")) n[mcS(o.d.vaccine)] = (n[mcS(o.d.vaccine)] ?? 0) + 1;
     return list.map((x) => ({ vaccine: x.vaccine, dose: x.dose, due: born + x.day * 1440, done: (n[x.vaccine] ?? 0) >= x.dose }));
   }
 
   // ---- wards
-  admit(by: string, p: string, bed: string): MedR { if (!this.can(by, "bed")) return no("role"); const b = this.beds(); if (b.has(bed)) return no("bed_taken"); if ([...b.values()].includes(this.id(p))) return no("has_a_bed"); this.put(by, p, "admitted", { bed }); return { ok: true }; }
-  move(by: string, p: string, bed: string): MedR { if (!this.can(by, "bed")) return no("role"); const b = this.beds(); if (b.has(bed)) return no("bed_taken"); if (![...b.values()].includes(this.id(p))) return no("no_bed"); this.put(by, p, "moved", { bed }); return { ok: true }; }
-  discharge(by: string, p: string): MedR { if (!this.can(by, "bed")) return no("role"); if (![...this.beds().values()].includes(this.id(p))) return no("no_bed"); this.put(by, p, "discharged", {}); return { ok: true }; }
+  admit(by: string, p: string, bed: string): MedR { if (!this.can(by, "bed")) return mcNo("role"); const b = this.beds(); if (b.has(bed)) return mcNo("bed_taken"); if ([...b.values()].includes(this.id(p))) return mcNo("has_a_bed"); this.put(by, p, "admitted", { bed }); return { ok: true }; }
+  move(by: string, p: string, bed: string): MedR { if (!this.can(by, "bed")) return mcNo("role"); const b = this.beds(); if (b.has(bed)) return mcNo("bed_taken"); if (![...b.values()].includes(this.id(p))) return mcNo("no_bed"); this.put(by, p, "moved", { bed }); return { ok: true }; }
+  discharge(by: string, p: string): MedR { if (!this.can(by, "bed")) return mcNo("role"); if (![...this.beds().values()].includes(this.id(p))) return mcNo("no_bed"); this.put(by, p, "discharged", {}); return { ok: true }; }
   beds(): Map<string, string> {
     const at = new Map<string, string>();
-    for (const o of this.log.all()) { const p = this.id(o.p); if (o.kind === "admitted" || o.kind === "moved") at.set(p, S(o.d.bed)); if (o.kind === "discharged") at.delete(p); }
+    for (const o of this.log.all()) { const p = this.id(o.p); if (o.kind === "admitted" || o.kind === "moved") at.set(p, mcS(o.d.bed)); if (o.kind === "discharged") at.delete(p); }
     return new Map([...at].map(([p, b]) => [b, p]));
   }
   /** A dose on the round: once for each planned time, by two people where the list asks for it. A missed one stays on the list until said why. */
   give(by: string, p: string, item: string, due: number, o: { second?: string; missed?: string } = {}): MedR {
-    if (!this.can(by, "give")) return no("role");
-    if (this.of(p, "dose").some((x) => x.d.item === item && x.d.due === due)) return no("already_given");
-    if (o.missed === undefined && this.opt.list?.two_people?.includes(item) && (!o.second || o.second === by || !this.can(o.second, "give"))) return no("second_person");
-    if (o.missed !== undefined && !o.missed.trim()) return no("reason");
+    if (!this.can(by, "give")) return mcNo("role");
+    if (this.of(p, "dose").some((x) => x.d.item === item && x.d.due === due)) return mcNo("already_given");
+    if (o.missed === undefined && this.opt.list?.two_people?.includes(item) && (!o.second || o.second === by || !this.can(o.second, "give"))) return mcNo("second_person");
+    if (o.missed !== undefined && !o.missed.trim()) return mcNo("reason");
     this.put(by, p, "dose", { item, due, second: o.second ?? null, missed: o.missed ?? null });
     return { ok: true };
   }
 
   // ---- money: a bill line carries a care code, never why
   bill(by: string, p: string, lines: readonly { code: string; cents: number }[]): MedR<{ id: string; cents: number }> {
-    if (!this.can(by, "bill")) return no("role");
-    if (!lines.length || lines.some((l) => !Number.isSafeInteger(l.cents) || l.cents < 0)) return no("whole_number");
+    if (!this.can(by, "bill")) return mcNo("role");
+    if (!lines.length || lines.some((l) => !Number.isSafeInteger(l.cents) || l.cents < 0)) return mcNo("whole_number");
     const cents = lines.reduce((a, l) => a + l.cents, 0);
     return { ok: true, id: this.put(by, p, "bill", { lines, cents }).id, cents };
   }
   cash(by: string, bill: string, cents: number): MedR<{ left: number }> {
-    if (!this.can(by, "bill")) return no("role");
+    if (!this.can(by, "bill")) return mcNo("role");
     const o = this.log.all().find((x) => x.id === bill && x.kind === "bill"), left = this.owed(bill);
-    if (!o || !Number.isSafeInteger(cents) || cents < 1 || cents > left) return no("amount");
+    if (!o || !Number.isSafeInteger(cents) || cents < 1 || cents > left) return mcNo("amount");
     this.put(by, o.p, "cash", { bill, cents });
     return { ok: true, left: left - cents };
   }
-  owed(bill: string): number { let c = 0; for (const o of this.log.all()) { if (o.id === bill) c += N(o.d.cents); if (o.kind === "cash" && o.d.bill === bill) c -= N(o.d.cents); } return c; }
+  owed(bill: string): number { let c = 0; for (const o of this.log.all()) { if (o.id === bill) c += mcN(o.d.cents); if (o.kind === "cash" && o.d.bill === bill) c -= mcN(o.d.cents); } return c; }
 
   // ---- who sees what
   /** Each person sees only their part, and every look is written down. Extra-locked notes need a reason when life is at risk. */
   view(by: string, p: string, o: { save_life?: string } = {}): MedR<{ parts: Partial<Record<MedPart, unknown>>; hidden: number }> {
-    const s = this.who(by); if (!s) return no("role");
+    const s = this.who(by); if (!s) return mcNo("role");
     const glass = o.save_life?.trim() ? this.can(by, "break_glass") : false;
-    if (o.save_life !== undefined && !glass) return no("reason");
+    if (o.save_life !== undefined && !glass) return mcNo("reason");
     const mine = new Set<string>(HEALTH_REG.roles[s.role]); if (glass) for (const x of ["allergies", "medicines", "tests", "notes", "locked"]) mine.add(x);
-    const all = this.of(p, "note"), locked = (x: MedOp) => (HEALTH_REG.locked_topics as readonly string[]).includes(S(x.d.topic)), parts: Partial<Record<MedPart, unknown>> = {};
+    const all = this.of(p, "note"), locked = (x: MedOp) => (HEALTH_REG.locked_topics as readonly string[]).includes(mcS(x.d.topic)), parts: Partial<Record<MedPart, unknown>> = {};
     const first = this.of(p, "patient").find((x) => x.d.ref) ?? this.of(p, "patient")[0];
     if (mine.has("identity")) parts.identity = { ref: first?.d.ref ?? null, tag: this.of(p, "patient")[0]?.d.tag ?? null };
     if (mine.has("visit")) parts.visit = this.of(p, "arrived").length;
@@ -327,18 +327,18 @@ export class LiveMed {
     return this.of(p, "look").map((o) => ({ by: o.by, at: o.at, glass: (o.d.glass as string | null) ?? null, odd: !ties.has(`${o.by}/${Math.floor(o.at / 1440)}`) && !o.d.glass }));
   }
   /** The person, and only the person, lets another place see the record, until a day, and may stop it at any time. */
-  share(p: string, place: string, until: number, person: string): MedR { if (person !== `person:${this.id(p)}`) return no("only_the_person"); if (until <= this.now()) return no("needs_an_end"); this.put(person, p, "share", { place, until }); return { ok: true }; }
-  stop(p: string, place: string, person: string): MedR { if (person !== `person:${this.id(p)}`) return no("only_the_person"); this.put(person, p, "unshare", { place }); return { ok: true }; }
-  shared(p: string, place: string): boolean { let on = false; for (const o of this.of(p)) if (o.d.place === place) { if (o.kind === "share") on = N(o.d.until) > this.now(); if (o.kind === "unshare") on = false; } return on; }
+  share(p: string, place: string, until: number, person: string): MedR { if (person !== `person:${this.id(p)}`) return mcNo("only_the_person"); if (until <= this.now()) return mcNo("needs_an_end"); this.put(person, p, "share", { place, until }); return { ok: true }; }
+  stop(p: string, place: string, person: string): MedR { if (person !== `person:${this.id(p)}`) return mcNo("only_the_person"); this.put(person, p, "unshare", { place }); return { ok: true }; }
+  shared(p: string, place: string): boolean { let on = false; for (const o of this.of(p)) if (o.d.place === place) { if (o.kind === "share") on = mcN(o.d.until) > this.now(); if (o.kind === "unshare") on = false; } return on; }
   /** What another place gets: the summary while shared; afterwards nothing new, only what the law makes that place keep. */
-  forPlace(p: string, place: string): MedR<{ ops: MedOp[] }> { if (!this.shared(p, place)) return no("not_shared"); return { ok: true, ops: this.of(p).filter((o) => o.kind !== "look" && !(o.kind === "note" && (HEALTH_REG.locked_topics as readonly string[]).includes(S(o.d.topic)))) }; }
+  forPlace(p: string, place: string): MedR<{ ops: MedOp[] }> { if (!this.shared(p, place)) return mcNo("not_shared"); return { ok: true, ops: this.of(p).filter((o) => o.kind !== "look" && !(o.kind === "note" && (HEALTH_REG.locked_topics as readonly string[]).includes(mcS(o.d.topic)))) }; }
 
   // ---- the emergency card: short enough for a printed code, readable with no internet
   card(p: string): string { const f = (k: string) => encodeURIComponent(this.field(p, k).value ?? ""); return [HEALTH_REG.rights.card_starts_with, f("blood_group"), this.allergies(p).map(encodeURIComponent).join(","), f("conditions"), [...new Set(this.rx(p).map((r) => r.item))].map(encodeURIComponent).join(","), f("contact")].join("|"); }
   static readCard(s: string): MedR<{ blood_group: string; allergies: string[]; conditions: string; medicines: string[]; contact: string }> {
-    const x = s.split("|"); if (x[0] !== HEALTH_REG.rights.card_starts_with || x.length !== 6) return no("not_a_card");
+    const x = s.trim().split("\n").at(-1)!.split("|");   // plain words for anybody come first, the reader's line last if (x[0] !== HEALTH_REG.rights.card_starts_with || x.length !== 6) return mcNo("not_a_card");
     const l = (v: string) => v.split(",").filter(Boolean).map(decodeURIComponent);
-    try { return { ok: true, blood_group: decodeURIComponent(x[1]!), allergies: l(x[2]!), conditions: decodeURIComponent(x[3]!), medicines: l(x[4]!), contact: decodeURIComponent(x[5]!) }; } catch { return no("not_a_card"); }
+    try { return { ok: true, blood_group: decodeURIComponent(x[1]!), allergies: l(x[2]!), conditions: decodeURIComponent(x[3]!), medicines: l(x[4]!), contact: decodeURIComponent(x[5]!) }; } catch { return mcNo("not_a_card"); }
   }
 }
 
