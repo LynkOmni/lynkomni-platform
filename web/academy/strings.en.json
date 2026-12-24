@@ -77,7 +77,7 @@
  "ac_talk_eg": "I am here to help",
  "ac_talk_send": "Say it",
  "ac_code_label": "Your program",
- "ac_code_eg": "print(1 + 1)",
+ "ac_code_eg": "print(\"Hello\")",
  "ac_code_run": "Run it",
  "ac_code_right": "Test {n}: right",
  "ac_code_not": "Test {n}: not yet",
