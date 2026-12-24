@@ -92,6 +92,14 @@ test("LynkGuard: things, lending with the driver's yes, both sides' notes, the s
   v.act("of:gd:lend"); assert.ok(clean("gd_lending").includes(EN["gd_why_adult_only"]!)); v.act("of:gd:adult"); v.act("of:gd:lend");
   const R = v.gd.X.loans.at(-1)!; assert.deepEqual([R.driver, R.limits.max_mms, R.until - R.from], ["Rose", 25_000, 2 * 86_400]);
   v.input("of:gd:f:eu", "Motorbike 3"); v.input("of:gd:f:e1", "2026-11-20"); v.input("of:gd:f:e2", "2026-11-21"); v.act("of:gd:evidence");
+  // animals share one area; a cow that walked out is told, and "it was me" ends it
+  let h = clean("gd_things"); assert.ok(h.includes("Cow 12") && h.includes(EN["gd_a_zone_breach"]!)); const cow = v.gd.X.guard.alarms.find((a) => a.unit === "Cow 12")!;
+  assert.equal(v.gd.X.guard.alarms.filter((a) => a.alarm === "zone_breach").length, 1); v.act(`of:gd:mine:${cow.id}`); assert.equal(cow.ended!.by, "grace"); assert.ok(!clean("gd_things").includes(EN["gd_a_zone_breach"]!));
+  const herd = (n: string, m: string, f: string) => { v.input("of:gd:f:hn", n); v.input("of:gd:f:hm", m); v.input("of:gd:f:hf", f); v.act("of:gd:herd"); return clean("gd_things"); };
+  assert.ok(herd("Goat 1, Goat 2", "north", "300").includes(EN["gd_why_area"]!)); assert.ok(herd("Goat 1, Goat 2", "-1.5, 30.6", "10").includes(EN["gd_why_area"]!)); assert.ok(herd("Goat 1, Trailer 2", "-1.5, 30.6", "300").includes(EN["dv_why_name"]!));
+  assert.ok(herd("Goat 1, Goat 2", "-1.5, 30.6", "300").includes(t("acl_rows_saved", { n: 2 }))); assert.equal(v.gd.X.guard.item("Goat 2")!.kind, "animal"); assert.equal(v.gd.X.guard.item("Trailer 2")!.kind, "vehicle");
+  // vehicle health is LynkMotion's own word, read by name and entered nowhere else; alone, LynkGuard says nothing about it
+  assert.ok(!clean("gd_things").includes("LynkMotion:")); v.act("of:dv:sample"); h = clean("gd_things"); assert.ok(h.includes(`LynkMotion: ${EN["dv_why_unsafe"]!}`), "Van 4's brakes"); 
   assert.match(clean("gd_evidence"), /[0-9a-f]{64}/); assert.ok(clean("gd_evidence").includes(EN["gd_a_tamper"]!));
 });
 test("LynkSurvey's feedback programme starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {

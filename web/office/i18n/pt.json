@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "47ab46f1216872c38f378feed2f5c0a4c94cdf98769c0ddd364960b6cc85c19c",
+ "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -8904,6 +8904,14 @@
   "vf_why_port": "Escreva o nome do porto.",
   "vf_why_speed": "Escreva um número acima de zero, como 8.5.",
   "vf_wind": "Vento mais forte (nós)",
-  "vf_within": "Aterra em quantas horas no máximo"
+  "vf_within": "Aterra em quantas horas no máximo",
+  "gd_herd": "Animais numa zona",
+  "gd_herd_eg": "Vaca 12, Vaca 15",
+  "gd_herd_far": "Até onde podem ir (m)",
+  "gd_herd_mid": "Centro da zona (latitude, longitude)",
+  "gd_herd_names": "Nomes, separados por vírgulas",
+  "gd_herd_rule": "É avisado quando um deles sai da zona.",
+  "gd_ty_animal": "Animal",
+  "gd_why_area": "Escreva o centro como -1.95, 30.06 e uma distância de 20 a 500000 m."
  }
 }

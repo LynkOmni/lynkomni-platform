@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "47ab46f1216872c38f378feed2f5c0a4c94cdf98769c0ddd364960b6cc85c19c",
+ "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -8904,6 +8904,14 @@
   "vf_why_port": "請輸入港口名稱。",
   "vf_why_speed": "請輸入大於零的數字，例如 8.5。",
   "vf_wind": "最強的風（節）",
-  "vf_within": "最多多少小時內降落"
+  "vf_within": "最多多少小時內降落",
+  "gd_herd": "區域內的動物",
+  "gd_herd_eg": "乳牛 12, 乳牛 15",
+  "gd_herd_far": "最遠可走多遠（公尺）",
+  "gd_herd_mid": "區域中心（緯度，經度）",
+  "gd_herd_names": "名稱，用逗號隔開",
+  "gd_herd_rule": "有動物離開區域時會通知您。",
+  "gd_ty_animal": "動物",
+  "gd_why_area": "請這樣輸入中心：-1.95, 30.06，距離為 20 到 500000 公尺。"
  }
 }

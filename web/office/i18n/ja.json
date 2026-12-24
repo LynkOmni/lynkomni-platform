@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "47ab46f1216872c38f378feed2f5c0a4c94cdf98769c0ddd364960b6cc85c19c",
+ "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -8904,6 +8904,14 @@
   "vf_why_port": "港の名前を入力してください。",
   "vf_why_speed": "8.5 のように、ゼロより大きい数を入力してください。",
   "vf_wind": "最も強い風（ノット）",
-  "vf_within": "何時間以内に着陸"
+  "vf_within": "何時間以内に着陸",
+  "gd_herd": "区域内の動物",
+  "gd_herd_eg": "牛 12, 牛 15",
+  "gd_herd_far": "行ける距離（メートル）",
+  "gd_herd_mid": "区域の中心（緯度、経度）",
+  "gd_herd_names": "名前（読点かコンマで区切る）",
+  "gd_herd_rule": "区域から出た動物がいるとお知らせします。",
+  "gd_ty_animal": "動物",
+  "gd_why_area": "中心を -1.95, 30.06 のように、距離を 20 から 500000 メートルで入力してください。"
  }
 }

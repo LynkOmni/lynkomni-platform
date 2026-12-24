@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "47ab46f1216872c38f378feed2f5c0a4c94cdf98769c0ddd364960b6cc85c19c",
+ "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
  "texts": {
   "acl_accounts_added": "已添加 {n} 个账户。",
   "acl_accounts_how": "按需添加任意数量的账户：每行输入一个、添加行，或从电子表格粘贴。",
@@ -8904,6 +8904,14 @@
   "vf_why_port": "请输入港口名称。",
   "vf_why_speed": "请输入大于零的数字，例如 8.5。",
   "vf_wind": "最强的风（节）",
-  "vf_within": "最多多少小时内降落"
+  "vf_within": "最多多少小时内降落",
+  "gd_herd": "区域内的动物",
+  "gd_herd_eg": "奶牛 12, 奶牛 15",
+  "gd_herd_far": "最远可走多远（米）",
+  "gd_herd_mid": "区域中心（纬度，经度）",
+  "gd_herd_names": "名称，用逗号隔开",
+  "gd_herd_rule": "有动物离开区域时会通知您。",
+  "gd_ty_animal": "动物",
+  "gd_why_area": "请这样输入中心：-1.95, 30.06，距离为 20 到 500000 米。"
  }
 }

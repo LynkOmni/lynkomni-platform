@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "47ab46f1216872c38f378feed2f5c0a4c94cdf98769c0ddd364960b6cc85c19c",
+ "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -8904,6 +8904,14 @@
   "vf_why_port": "Bhala igama letheku.",
   "vf_why_speed": "Bhala inombolo engaphezu kukaziro, njengo-8.5.",
   "vf_wind": "Umoya onamandla kakhulu (amanodi)",
-  "vf_within": "Yehla phakathi kwamahora amangaki"
+  "vf_within": "Yehla phakathi kwamahora amangaki",
+  "gd_herd": "Izilwane endaweni ethile",
+  "gd_herd_eg": "Inkomo 12, Inkomo 15",
+  "gd_herd_far": "Zingaya kude kangakanani (m)",
+  "gd_herd_mid": "Maphakathi nendawo (latitude, longitude)",
+  "gd_herd_names": "Amagama, ahlukaniswe ngokhefana",
+  "gd_herd_rule": "Uyatshelwa uma esinye siphuma endaweni.",
+  "gd_ty_animal": "Isilwane",
+  "gd_why_area": "Bhala imaphakathi njengo -1.95, 30.06 nebanga elisuka ku-20 liye ku-500000 m."
  }
 }

@@ -8897,5 +8897,13 @@
  "vf_why_speed": "Type a number above zero, like 8.5.",
  "vf_why_port": "Type the name of the port.",
  "vf_why_away": "This boat is still on another voyage.",
- "vf_drone": "Drone"
+ "vf_drone": "Drone",
+ "gd_ty_animal": "Animal",
+ "gd_herd": "Animals in an area",
+ "gd_herd_rule": "You are told when one of them leaves the area.",
+ "gd_herd_names": "Names, with a comma between them",
+ "gd_herd_eg": "Cow 12, Cow 15",
+ "gd_herd_mid": "Middle of the area (latitude, longitude)",
+ "gd_herd_far": "How far they may go (m)",
+ "gd_why_area": "Type the middle like -1.95, 30.06 and a distance from 20 to 500000 m."
 }

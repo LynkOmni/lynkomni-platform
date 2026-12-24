@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "47ab46f1216872c38f378feed2f5c0a4c94cdf98769c0ddd364960b6cc85c19c",
+ "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
  "texts": {
   "acl_accounts_added": "Ua faaopoopo teugatupe e {n}.",
   "acl_accounts_how": "Faaopoopo teugatupe e tele e te manaʻomia: tusi taitasi i se laina, faaopoopo laina, pe faapipii mai se laupepa fuainumera.",
@@ -8904,6 +8904,14 @@
   "vf_why_port": "Lolomi le igoa o le uafu.",
   "vf_why_speed": "Lolomi se numera e sili atu i le selo, pei o le 8.5.",
   "vf_wind": "Matagi sili ona malosi (nota)",
-  "vf_within": "E tulaʻi i totonu o le fia itula"
+  "vf_within": "E tulaʻi i totonu o le fia itula",
+  "gd_herd": "Manu i se vaega",
+  "gd_herd_eg": "Povi 12, Povi 15",
+  "gd_herd_far": "O le ā le mamao e mafai ona ō i ai (m)",
+  "gd_herd_mid": "Ogatotonu o le vaega (latitu, lonitu)",
+  "gd_herd_names": "Igoa, ma se koma i le va",
+  "gd_herd_rule": "E taʻu atu iā te oe pe a alu ese se tasi mai le vaega.",
+  "gd_ty_animal": "Manu",
+  "gd_why_area": "Lolomi le ogatotonu pei o le -1.95, 30.06 ma se mamao mai le 20 i le 500000 m."
  }
 }

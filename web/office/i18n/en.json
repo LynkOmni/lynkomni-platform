@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "47ab46f1216872c38f378feed2f5c0a4c94cdf98769c0ddd364960b6cc85c19c",
+ "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -8904,6 +8904,14 @@
   "vf_why_port": "Type the name of the port.",
   "vf_why_speed": "Type a number above zero, like 8.5.",
   "vf_wind": "Strongest wind (knots)",
-  "vf_within": "Lands within how many hours"
+  "vf_within": "Lands within how many hours",
+  "gd_herd": "Animals in an area",
+  "gd_herd_eg": "Cow 12, Cow 15",
+  "gd_herd_far": "How far they may go (m)",
+  "gd_herd_mid": "Middle of the area (latitude, longitude)",
+  "gd_herd_names": "Names, with a comma between them",
+  "gd_herd_rule": "You are told when one of them leaves the area.",
+  "gd_ty_animal": "Animal",
+  "gd_why_area": "Type the middle like -1.95, 30.06 and a distance from 20 to 500000 m."
  }
 }

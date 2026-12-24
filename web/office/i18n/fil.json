@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "47ab46f1216872c38f378feed2f5c0a4c94cdf98769c0ddd364960b6cc85c19c",
+ "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -8904,6 +8904,14 @@
   "vf_why_port": "I-type ang pangalan ng pantalan.",
   "vf_why_speed": "Mag-type ng numerong higit sa sero, gaya ng 8.5.",
   "vf_wind": "Pinakamalakas na hangin (knot)",
-  "vf_within": "Lalapag sa loob ng ilang oras"
+  "vf_within": "Lalapag sa loob ng ilang oras",
+  "gd_herd": "Mga hayop sa isang lugar",
+  "gd_herd_eg": "Baka 12, Baka 15",
+  "gd_herd_far": "Gaano kalayo sila puwedeng pumunta (m)",
+  "gd_herd_mid": "Gitna ng lugar (latitude, longitude)",
+  "gd_herd_names": "Mga pangalan, may kuwit sa pagitan",
+  "gd_herd_rule": "Sasabihan ka kapag may lumabas sa lugar.",
+  "gd_ty_animal": "Hayop",
+  "gd_why_area": "I-type ang gitna gaya ng -1.95, 30.06 at layong mula 20 hanggang 500000 m."
  }
 }

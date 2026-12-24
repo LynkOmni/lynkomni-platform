@@ -1959,16 +1959,16 @@
     {
      "id": "health",
      "leader": "Vehicle health and service reminders",
-     "lynkomni": "Through LynkMotion on the same core, never entered twice",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "A vehicle's service and unsafe faults come from LynkMotion on the same core, read by name and never entered twice; an unsafe vehicle is not lent",
+     "built": true,
+     "where": "ts/src/guardcare.ts healthOf and ts/src/guardview.ts, joined in ts/src/officeview.ts"
     },
     {
      "id": "anything_owned",
      "leader": "Cars, motorcycles, leisure vehicles, vans and farm machines",
-     "lynkomni": "Tools, containers, cargo, boats and farm machines are built; animals need their area drawn on the map (LynkMap)",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Vehicles, tools, containers, cargo, boats, farm machines, and animals that share an area and are told on when one leaves it",
+     "built": true,
+     "where": "ts/src/guardcare.ts protectThing and ts/src/guardview.ts (ts/test/guardcare.test.ts, ts/test/officeview.test.ts)"
     }
    ],
    "tasks_target": 20,

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "47ab46f1216872c38f378feed2f5c0a4c94cdf98769c0ddd364960b6cc85c19c",
+ "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
  "texts": {
   "acl_accounts_added": "{n} ሂሳቦች ታክለዋል።",
   "acl_accounts_how": "የሚፈልጉትን ያህል ሂሳቦች ያክሉ፦ በእያንዳንዱ ረድፍ አንድ ይጻፉ፣ ረድፎችን ያክሉ ወይም ከተመን ሉህ ይለጥፏቸው።",
@@ -8904,6 +8904,14 @@
   "vf_why_port": "የወደቡን ስም ይጻፉ።",
   "vf_why_speed": "ከዜሮ በላይ ቁጥር ይጻፉ፣ ለምሳሌ 8.5።",
   "vf_wind": "በጣም ኃይለኛ ነፋስ (ኖት)",
-  "vf_within": "ቢበዛ በስንት ሰዓት ውስጥ ያርፋል"
+  "vf_within": "ቢበዛ በስንት ሰዓት ውስጥ ያርፋል",
+  "gd_herd": "በአንድ አካባቢ ያሉ እንስሳት",
+  "gd_herd_eg": "ላም 12, ላም 15",
+  "gd_herd_far": "ምን ያህል ርቀት መሄድ ይችላሉ (ሜትር)",
+  "gd_herd_mid": "የአካባቢው መሃል (ኬክሮስ፣ ኬንትሮስ)",
+  "gd_herd_names": "ስሞች፣ በኮማ የተለዩ",
+  "gd_herd_rule": "አንዱ ከአካባቢው ሲወጣ ይነገርዎታል።",
+  "gd_ty_animal": "እንስሳ",
+  "gd_why_area": "መሃሉን እንደ -1.95, 30.06 እና ከ20 እስከ 500000 ሜትር ርቀት ይጻፉ።"
  }
 }

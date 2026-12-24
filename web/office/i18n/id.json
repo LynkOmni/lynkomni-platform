@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "47ab46f1216872c38f378feed2f5c0a4c94cdf98769c0ddd364960b6cc85c19c",
+ "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -8904,6 +8904,14 @@
   "vf_why_port": "Ketik nama pelabuhan.",
   "vf_why_speed": "Ketik angka di atas nol, seperti 8.5.",
   "vf_wind": "Angin terkuat (knot)",
-  "vf_within": "Mendarat paling lama dalam berapa jam"
+  "vf_within": "Mendarat paling lama dalam berapa jam",
+  "gd_herd": "Hewan di suatu area",
+  "gd_herd_eg": "Sapi 12, Sapi 15",
+  "gd_herd_far": "Seberapa jauh boleh pergi (m)",
+  "gd_herd_mid": "Tengah area (lintang, bujur)",
+  "gd_herd_names": "Nama, dipisahkan dengan koma",
+  "gd_herd_rule": "Anda diberi tahu saat salah satunya keluar dari area.",
+  "gd_ty_animal": "Hewan",
+  "gd_why_area": "Ketik titik tengah seperti -1.95, 30.06 dan jarak dari 20 sampai 500000 m."
  }
 }

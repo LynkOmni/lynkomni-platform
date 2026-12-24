@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "47ab46f1216872c38f378feed2f5c0a4c94cdf98769c0ddd364960b6cc85c19c",
+ "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -8904,6 +8904,14 @@
   "vf_why_port": "Scrieți numele portului.",
   "vf_why_speed": "Scrieți un număr peste zero, cum ar fi 8.5.",
   "vf_wind": "Cel mai puternic vânt (noduri)",
-  "vf_within": "Aterizează în cel mult câte ore"
+  "vf_within": "Aterizează în cel mult câte ore",
+  "gd_herd": "Animale într-o zonă",
+  "gd_herd_eg": "Vaca 12, Vaca 15",
+  "gd_herd_far": "Cât de departe pot merge (m)",
+  "gd_herd_mid": "Mijlocul zonei (latitudine, longitudine)",
+  "gd_herd_names": "Nume, separate prin virgulă",
+  "gd_herd_rule": "Sunteți anunțat când unul iese din zonă.",
+  "gd_ty_animal": "Animal",
+  "gd_why_area": "Scrieți mijlocul ca -1.95, 30.06 și o distanță de la 20 la 500000 m."
  }
 }

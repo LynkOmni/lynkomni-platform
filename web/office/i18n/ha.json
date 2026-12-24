@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "47ab46f1216872c38f378feed2f5c0a4c94cdf98769c0ddd364960b6cc85c19c",
+ "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -8904,6 +8904,14 @@
   "vf_why_port": "Rubuta sunan tashar jirgi.",
   "vf_why_speed": "Rubuta lamba sama da sifili, kamar 8.5.",
   "vf_wind": "Iska mafi ƙarfi (ƙulli)",
-  "vf_within": "Zai sauka cikin awa nawa mafi yawa"
+  "vf_within": "Zai sauka cikin awa nawa mafi yawa",
+  "gd_herd": "Dabbobi a wani yanki",
+  "gd_herd_eg": "Saniya 12, Saniya 15",
+  "gd_herd_far": "Nisan da za su iya zuwa (m)",
+  "gd_herd_mid": "Tsakiyar yankin (latitud, longitud)",
+  "gd_herd_names": "Sunaye, da waƙafi a tsakaninsu",
+  "gd_herd_rule": "Ana gaya muku idan ɗaya ta bar yankin.",
+  "gd_ty_animal": "Dabba",
+  "gd_why_area": "Rubuta tsakiyar kamar -1.95, 30.06 da nisa daga 20 zuwa 500000 m."
  }
 }

@@ -6,17 +6,18 @@ import { GUARDING } from "./guarding.generated.js";
 import { LiveGuard } from "./guardlive.js";
 import type { GdPerson, GdRes } from "./guardlive.js";
 import { LiveGuardCare } from "./guardcare.js";
-import type { GcLimits, GcLoan, GcThing } from "./guardcare.js";
+import { vfPlace } from "./seaairview.js";
+import type { GcHealth, GcLimits, GcLoan, GcThing } from "./guardcare.js";
 import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface GvCtx { t: Tf; icon: (id: string) => string; today: string; /** Minutes between UTC and the business's own time. */ offset?: () => number }
+export interface GvCtx { t: Tf; icon: (id: string) => string; today: string; /** Minutes between UTC and the business's own time. */ offset?: () => number; /** LynkMotion's own word on a vehicle of this name, when the business uses it: read, never entered again. */ health?: (unit: string) => GcHealth | null }
 export const GD_PAGES = ["gd_things", "gd_lending", "gd_trackers", "gd_evidence"] as const;
 const gvEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const GV_STAFF: readonly (GdPerson & { word: string; role_word: string })[] = [{ id: "grace", role: "owner", word: "of_sample_staff_1", role_word: "of_role_owner" }, { id: "eric", role: "manager", word: "of_sample_staff_2", role_word: "of_role_manager" }];
-/** An animal needs a zone drawn on a map, so it is not offered in this table. */
+/** An animal walks about, so it is added with its area below and is not offered in this table. */
 const GV_TYPES = (Object.keys(GUARDING.things.types) as GcThing[]).filter((x) => GUARDING.things.types[x].moved_m !== null);
 const GV_WHY = new Set(["adult_only", "lent_then", "not_agreed", "odometer", "tracker", "distance", "loan_time", "hours", "number", "driver"]);
 const GV_DAY = 86_400, GV_FIRST_S = 300;                              // the first tracker's usual pace while standing still
@@ -31,7 +32,8 @@ export class GuardView {
   private people: GdPerson[] = [...GV_STAFF];
   private G: LiveGuard; private K: LiveGuardCare;
   private pack: ReturnType<LiveGuardCare["evidence"]> = null;
-  constructor(private c: GvCtx) { this.now = (gvDay(c.today) ?? 0) + 10 * 3600; this.G = new LiveGuard(this.people, () => this.now); this.K = new LiveGuardCare(this.G); }
+  constructor(private c: GvCtx) { this.now = (gvDay(c.today) ?? 0) + 10 * 3600; this.G = new LiveGuard(this.people, () => this.now); this.K = this.make(); }
+  private make(): LiveGuardCare { return new LiveGuardCare(this.G, () => undefined, (u) => this.c.health?.(u) ?? null); }
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   get X(): LiveGuardCare { return this.K; }
   reset(): void { this.note = null; this.open = ""; }
@@ -66,10 +68,11 @@ export class GuardView {
   }
   private why(w: string): { text: string; how?: string } {
     if (w === "not_allowed" || w === "no_loan" || w === "other_side") return { text: this.t("sd_why_state"), how: this.t("fd_ask_manager") };
+    if (w === "unsafe") return { text: this.t("dv_why_unsafe") };
     if (w === "too_early" || w === "too_late") w = "loan_time"; else if (w === "speed") w = "number";
     return { text: this.t(w === "time" ? "cm_why_day" : GV_WHY.has(w) ? `gd_why_${w}` : "sd_why_state") };
   }
-  private things(): [string, string][] { return this.G.items.map((i) => [i.unit, i.unit]); }
+  private things(): [string, string][] { return this.G.items.filter((i) => i.kind !== "animal").map((i) => [i.unit, i.unit]); }
 
   // ---- pages -------------------------------------------------------------------------------------------------------------------
   draw(page: string): string {
@@ -97,10 +100,26 @@ export class GuardView {
     if (!rows.length) this.note = { ok: false, text: this.t("crl_why_name") };
     else this.note = why.length ? { ok: false, text: `${good ? `${this.t("acl_rows_saved", { n: good })} ` : ""}${this.t("crl_rows_to_fix", { n: why.length })}` } : { ok: true, text: this.t("acl_rows_saved", { n: good }) };
   }
+  /** Several animals that share one area, saved together: a name already used by something else is never taken over. */
+  private saveHerd(): void {
+    const f = this.f, names = [...new Set((f["hn"] ?? "").split(/[,;،、，]/).map((x) => x.trim()).filter(Boolean))], at = vfPlace(f["hm"] ?? ""), far = gvInt(f["hf"] ?? "");
+    if (!names.length) { this.note = { ok: false, text: this.t("crl_why_name") }; return; }
+    if (names.some((u) => { const i = this.G.item(u); return i && i.kind !== "animal"; })) { this.note = { ok: false, text: this.t("dv_why_name") }; return; }
+    for (const unit of names) {
+      const res = at ? this.K.protectThing({ unit, type: "animal", zone: { shape: "circle", lat: at[0], lon: at[1], radius_m: far }, by: this.who }) : { ok: false, why: "zone" };
+      if (!res.ok) { this.note = { ok: false, text: this.t(res.why === "zone" ? "gd_why_area" : "sd_why_state") }; return; }
+      this.types[unit] = "animal";
+    }
+    for (const k of ["hn", "hm", "hf"]) f[k] = "";
+    this.note = { ok: true, text: this.t("acl_rows_saved", { n: names.length }) };
+  }
   private thingsPage(): string {
-    const state = (u: string): string => { const i = this.G.item(u)!, l = this.K.live(u); return i.theft ? `<strong>${gvEsc(this.t("gd_stolen"))}</strong>` : gvEsc(l ? `${this.t("gd_lent")} · ${l.driver}` : this.t(i.armed ? "gd_watched" : "gd_resting")); };
-    const rows = this.G.items.map((i) => [`<strong>${gvEsc(i.unit)}</strong>`, gvEsc(this.t(`gd_ty_${this.types[i.unit] ?? "car"}`)), gvEsc(String(i.moved_m)), state(i.unit), this.boss() ? this.btn(`theft:${i.theft ? "off" : "on"}:${this.G.items.indexOf(i)}`, i.theft ? "gd_is_back" : "gd_mark_stolen", "link") : ""]);
-    const add = this.boss() ? this.section(this.t("gd_add"), `${this.grid().html(this.c.t, gvEsc, "of:gd:grid", this.tgWhy)}<div class="acl-acts">${this.btn("savethings", "acl_save", "primary")}${this.G.items.length ? "" : this.btn("sample", "so_load_sample")}</div>`) : "";
+    const state = (u: string): string => { const i = this.G.item(u)!, l = this.K.live(u); return i.theft ? `<strong>${gvEsc(this.t("gd_stolen"))}</strong>` : gvEsc(l ? `${this.t("gd_lent")} · ${l.driver}` : this.t(i.armed || i.kind === "animal" ? "gd_watched" : "gd_resting")); };
+    const care = (u: string): string => { const h = this.K.healthOf(u); return h ? `<div class="note">LynkMotion: ${gvEsc(this.t(h.unsafe ? "dv_why_unsafe" : h.service === "due" ? "dv_service_due" : h.service === "soon" ? "dv_service_soon" : "dv_all_good"))}</div>` : ""; };
+    const told = (u: string): string => { const a = this.G.alarms.filter((x) => x.unit === u && !x.ended).at(-1); return a ? `<div><strong>${gvEsc(this.t(`gd_a_${a.alarm}`))}</strong> · ${gvEsc(this.when(a.t))}</div>` : ""; };
+    const mine = (u: string): string => { const a = this.G.alarms.filter((x) => x.unit === u && !x.ended).at(-1); return a ? `<button class="link" data-act="of:gd:mine:${gvEsc(a.id)}">${gvEsc(this.t("gd_was_me", { name: this.name(this.who) }))}</button>` : ""; };
+    const rows = this.G.items.map((i) => [`<strong>${gvEsc(i.unit)}</strong>`, gvEsc(this.t(`gd_ty_${this.types[i.unit] ?? "car"}`)), gvEsc(String(i.kind === "animal" && i.zone?.shape === "circle" ? i.zone.radius_m : i.moved_m)), `<div>${state(i.unit)}</div>${told(i.unit)}${care(i.unit)}`, this.boss() ? mine(i.unit) + this.btn(`theft:${i.theft ? "off" : "on"}:${this.G.items.indexOf(i)}`, i.theft ? "gd_is_back" : "gd_mark_stolen", "link") : ""]);
+    const add = this.boss() ? this.section(this.t("gd_add"), `${this.grid().html(this.c.t, gvEsc, "of:gd:grid", this.tgWhy)}<div class="acl-acts">${this.btn("savethings", "acl_save", "primary")}${this.G.items.length ? "" : this.btn("sample", "so_load_sample")}</div>`) + this.section(this.t("gd_herd"), `<div class="acl-form">${this.field("gdHn", "hn", "gd_herd_names", this.t("gd_herd_eg"))}${this.field("gdHm", "hm", "gd_herd_mid", "-1.95, 30.06", ' dir="ltr"')}${this.field("gdHf", "hf", "gd_herd_far", "600", ' inputmode="numeric"')}</div><div class="acl-acts">${this.btn("herd", "acl_save")}</div>`, "gd_herd_rule") : "";
     return `${this.top("gd_things")}${rows.length ? this.table(["gd_thing", "ex_col_kind", "gd_distance", "of_col_state", "of_col_action"], rows, [2]) : `<div class="of-empty"><p>${gvEsc(this.t("sd_none"))}</p><p class="note">${gvEsc(this.t("gd_first"))}</p></div>`}${add}`;
   }
 
@@ -154,8 +173,8 @@ export class GuardView {
 
   // ---- the sample --------------------------------------------------------------------------------------------------------------
   private loadSample(): void {
-    this.people = [...GV_STAFF]; this.G = new LiveGuard(this.people, () => this.now); const K = this.K = new LiveGuardCare(this.G), t0 = this.now = (gvDay(this.c.today) ?? 0) + 10 * 3600;
-    for (const [u, y] of [["Van 7", "van"], ["Motorbike 3", "motorbike"], ["Trailer 2", "trailer"], ["Drill 12", "tool"]] as [string, GcThing][]) { K.protectThing({ unit: u, type: y, by: "grace" }); this.types[u] = y; }
+    this.people = [...GV_STAFF]; this.G = new LiveGuard(this.people, () => this.now); const K = this.K = this.make(), t0 = this.now = (gvDay(this.c.today) ?? 0) + 10 * 3600;
+    for (const [u, y] of [["Van 7", "van"], ["Motorbike 3", "motorbike"], ["Trailer 2", "trailer"], ["Drill 12", "tool"], ["Van 4", "van"]] as [string, GcThing][]) { K.protectThing({ unit: u, type: y, by: "grace" }); this.types[u] = y; }
     for (const u of ["Motorbike 3", "Trailer 2", "Drill 12"]) this.G.arm(u, [0, 0], "grace");
     const day = Math.floor(t0 / GV_DAY) * GV_DAY - (this.c.offset?.() ?? 0) * 60;
     K.pair({ unit: "Van 7", main: "TRK 1042", backup: "TRK 2217", every_s: GV_DAY, hint: this.t("gd_hint_where"), by: "grace" });
@@ -163,6 +182,9 @@ export class GuardView {
     const a = K.lend({ unit: "Van 7", kind: "rental", driver: "Paul", adult: true, from: day, until: day + 2 * GV_DAY, by: "eric", limits: { hours: { from_min: 360, to_min: 1320, offset_min: this.c.offset?.() ?? 0 }, max_mms: 25_000 } }).id!;
     K.agree(a, "Paul"); K.take(a, "eric", 48_200, this.t("gd_hint_note"));
     K.lend({ unit: "Motorbike 3", kind: "work", driver: "Chantal", adult: true, from: day + GV_DAY, until: day + 2 * GV_DAY, by: "eric" });
+    // two cows in a field of 600 m; one walks out of it (1 000 micro-degrees north are about 111 m)
+    for (const u of ["Cow 12", "Cow 15"]) { K.protectThing({ unit: u, type: "animal", zone: { shape: "circle", lat: -1_500_000, lon: 30_600_000, radius_m: 600 }, by: "grace" }); this.types[u] = "animal"; }
+    this.G.watch("Cow 12", [2, 3, 7, 8].map((q, i) => ({ device: "Cow 12", seq: i, t: t0 + i * 600, lat: -1_500_000 + q * 1000, lon: 30_600_000, acc_m: 10, state: "ok" as const })));
     // the motorbike's first tracker falls silent and the second one still speaks
     this.now = t0 + 3600; K.heard("TRK 1042", this.now); K.heard("TRK 2217", this.now, 82); K.heard("TRK 2218", this.now, 18); K.pairState("Motorbike 3", GV_FIRST_S);
     this.sampleOn = true;
@@ -178,6 +200,8 @@ export class GuardView {
     else if (k === "tick") { this.now += Number(v); if (K.trackers.some((x) => x.unit === "Van 7")) K.heard("TRK 1042", this.now); K.lateNow(); for (const x of K.trackers) K.pairState(x.unit, GV_FIRST_S); }
     else if (k === "grid") { const n = this.grid().act(p.slice(3).join(":")); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; }
     else if (k === "savethings") this.saveThings();
+    else if (k === "herd") this.saveHerd();
+    else if (k === "mine") this.said(this.G.itWasMe(v, this.who));
     else if (k === "theft") { const i = this.G.items[Number(p[4])]; if (i) this.said(this.G.theft(i.unit, v === "on", this.who)); }
     else if (k === "adult") f["adult"] = f["adult"] ? "" : "1";
     else if (k === "lend") {

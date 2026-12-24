@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "47ab46f1216872c38f378feed2f5c0a4c94cdf98769c0ddd364960b6cc85c19c",
+ "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
  "texts": {
   "acl_accounts_added": "Dodato konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta vam treba: unesite svako u red, dodajte redove ili ih nalepite iz tabele.",
@@ -8904,6 +8904,14 @@
   "vf_why_port": "Upišite naziv luke.",
   "vf_why_speed": "Upišite broj veći od nule, na primer 8.5.",
   "vf_wind": "Najjači vetar (čvorovi)",
-  "vf_within": "Sleće najkasnije za koliko sati"
+  "vf_within": "Sleće najkasnije za koliko sati",
+  "gd_herd": "Životinje na području",
+  "gd_herd_eg": "Krava 12, Krava 15",
+  "gd_herd_far": "Koliko daleko smeju da idu (m)",
+  "gd_herd_mid": "Sredina područja (širina, dužina)",
+  "gd_herd_names": "Imena odvojena zarezom",
+  "gd_herd_rule": "Javimo vam kad neka od njih napusti područje.",
+  "gd_ty_animal": "Životinja",
+  "gd_why_area": "Upišite sredinu kao -1.95, 30.06 i udaljenost od 20 do 500000 m."
  }
 }

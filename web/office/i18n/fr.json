@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "47ab46f1216872c38f378feed2f5c0a4c94cdf98769c0ddd364960b6cc85c19c",
+ "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -8904,6 +8904,14 @@
   "vf_why_port": "Saisissez le nom du port.",
   "vf_why_speed": "Saisissez un nombre supérieur à zéro, comme 8.5.",
   "vf_wind": "Vent le plus fort (nœuds)",
-  "vf_within": "Atterrit en combien d'heures au plus"
+  "vf_within": "Atterrit en combien d'heures au plus",
+  "gd_herd": "Animaux dans une zone",
+  "gd_herd_eg": "Vache 12, Vache 15",
+  "gd_herd_far": "Jusqu'où ils peuvent aller (m)",
+  "gd_herd_mid": "Milieu de la zone (latitude, longitude)",
+  "gd_herd_names": "Noms, séparés par une virgule",
+  "gd_herd_rule": "Vous êtes prévenu quand l'un d'eux quitte la zone.",
+  "gd_ty_animal": "Animal",
+  "gd_why_area": "Saisissez le milieu comme -1.95, 30.06 et une distance de 20 à 500000 m."
  }
 }

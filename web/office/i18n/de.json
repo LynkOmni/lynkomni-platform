@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "47ab46f1216872c38f378feed2f5c0a4c94cdf98769c0ddd364960b6cc85c19c",
+ "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -8904,6 +8904,14 @@
   "vf_why_port": "Geben Sie den Namen des Hafens ein.",
   "vf_why_speed": "Geben Sie eine Zahl über null ein, etwa 8.5.",
   "vf_wind": "Stärkster Wind (Knoten)",
-  "vf_within": "Landung in höchstens wie vielen Stunden"
+  "vf_within": "Landung in höchstens wie vielen Stunden",
+  "gd_herd": "Tiere in einem Gebiet",
+  "gd_herd_eg": "Kuh 12, Kuh 15",
+  "gd_herd_far": "Wie weit sie gehen dürfen (m)",
+  "gd_herd_mid": "Mitte des Gebiets (Breite, Länge)",
+  "gd_herd_names": "Namen, mit Komma getrennt",
+  "gd_herd_rule": "Sie erfahren es, wenn eines das Gebiet verlässt.",
+  "gd_ty_animal": "Tier",
+  "gd_why_area": "Geben Sie die Mitte wie -1.95, 30.06 und eine Entfernung von 20 bis 500000 m ein."
  }
 }

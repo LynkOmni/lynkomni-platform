@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "47ab46f1216872c38f378feed2f5c0a4c94cdf98769c0ddd364960b6cc85c19c",
+ "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als je nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -8904,6 +8904,14 @@
   "vf_why_port": "Typ de naam van de haven.",
   "vf_why_speed": "Typ een getal boven nul, zoals 8.5.",
   "vf_wind": "Sterkste wind (knopen)",
-  "vf_within": "Landt binnen hoeveel uur"
+  "vf_within": "Landt binnen hoeveel uur",
+  "gd_herd": "Dieren in een gebied",
+  "gd_herd_eg": "Koe 12, Koe 15",
+  "gd_herd_far": "Hoe ver ze mogen gaan (m)",
+  "gd_herd_mid": "Midden van het gebied (breedte, lengte)",
+  "gd_herd_names": "Namen, met een komma ertussen",
+  "gd_herd_rule": "U hoort het als er een het gebied verlaat.",
+  "gd_ty_animal": "Dier",
+  "gd_why_area": "Typ het midden zoals -1.95, 30.06 en een afstand van 20 tot 500000 m."
  }
 }

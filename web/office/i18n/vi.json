@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "47ab46f1216872c38f378feed2f5c0a4c94cdf98769c0ddd364960b6cc85c19c",
+ "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -8904,6 +8904,14 @@
   "vf_why_port": "Nhập tên cảng.",
   "vf_why_speed": "Nhập một số lớn hơn không, như 8.5.",
   "vf_wind": "Gió mạnh nhất (hải lý/giờ)",
-  "vf_within": "Hạ cánh trong tối đa bao nhiêu giờ"
+  "vf_within": "Hạ cánh trong tối đa bao nhiêu giờ",
+  "gd_herd": "Động vật trong một khu vực",
+  "gd_herd_eg": "Bò 12, Bò 15",
+  "gd_herd_far": "Chúng được đi xa bao nhiêu (m)",
+  "gd_herd_mid": "Giữa khu vực (vĩ độ, kinh độ)",
+  "gd_herd_names": "Tên, cách nhau bằng dấu phẩy",
+  "gd_herd_rule": "Bạn được báo khi một con rời khỏi khu vực.",
+  "gd_ty_animal": "Động vật",
+  "gd_why_area": "Nhập điểm giữa như -1.95, 30.06 và khoảng cách từ 20 đến 500000 m."
  }
 }

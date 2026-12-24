@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "47ab46f1216872c38f378feed2f5c0a4c94cdf98769c0ddd364960b6cc85c19c",
+ "source_sha256": "de0cff1d60b0d445e796d2b2d7f060a1f1e5caae121158b62a1e1f5f5beff75d",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -8904,6 +8904,14 @@
   "vf_why_port": "Kọ orúkọ èbúté náà.",
   "vf_why_speed": "Kọ nọ́mbà tó ju òdo lọ, bíi 8.5.",
   "vf_wind": "Afẹ́fẹ́ tó lágbára jù (nọ́ọ̀tì)",
-  "vf_within": "Yóò balẹ̀ láàrin wákàtí mélòó"
+  "vf_within": "Yóò balẹ̀ láàrin wákàtí mélòó",
+  "gd_herd": "Àwọn ẹranko ní agbègbè kan",
+  "gd_herd_eg": "Màlúù 12, Màlúù 15",
+  "gd_herd_far": "Ibi tí wọ́n lè lọ jìnnà tó (m)",
+  "gd_herd_mid": "Àárín agbègbè náà (látítúùdù, lóńgítúùdù)",
+  "gd_herd_names": "Àwọn orúkọ, pẹ̀lú àmì ìdánudúró láàárín wọn",
+  "gd_herd_rule": "A ó sọ fún ọ nígbà tí ọ̀kan bá kúrò ní agbègbè náà.",
+  "gd_ty_animal": "Ẹranko",
+  "gd_why_area": "Kọ àárín náà bíi -1.95, 30.06 àti ìjìnnà láti 20 sí 500000 m."
  }
 }
