@@ -192,12 +192,16 @@
    "id": "chat",
    "family": "lynkchat",
    "name": "LynkChat API",
-   "can": "Customer-business messages and support only, routing and summaries",
+   "can": "Customer-business messages and support only, queues, people's statuses, reply times and routing",
    "usage": "partner_cost_outside_channels",
    "build_section": 7,
    "scopes": [
     "conversations.read",
-    "messages.write"
+    "conversations.write",
+    "messages.write",
+    "queues.read",
+    "statuses.read",
+    "statuses.write"
    ],
    "own_account": true
   },

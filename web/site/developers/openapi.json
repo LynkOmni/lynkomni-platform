@@ -4138,7 +4138,227 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "channel": {
+              "type": "string"
+             },
+             "lang": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "priority": {
+              "type": "string"
+             },
+             "tags": {
+              "type": "array"
+             },
+             "queue": {
+              "type": "string"
+             },
+             "customer": {
+              "type": "string"
+             },
+             "with_person": {
+              "type": "boolean"
+             },
+             "unanswered": {
+              "type": "integer"
+             },
+             "opened_at": {
+              "type": "integer"
+             },
+             "last_at": {
+              "type": "integer"
+             },
+             "reply": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "reply_due_at": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "messages": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "string"
+                },
+                "by": {
+                 "type": "string"
+                },
+                "text": {
+                 "type": "string"
+                },
+                "at": {
+                 "type": "integer"
+                }
+               },
+               "required": [
+                "id",
+                "by",
+                "text",
+                "at"
+               ]
+              }
+             }
+            },
+            "required": [
+             "id",
+             "channel",
+             "lang",
+             "state",
+             "priority",
+             "tags",
+             "queue",
+             "customer",
+             "with_person",
+             "unanswered",
+             "opened_at",
+             "last_at",
+             "reply",
+             "reply_due_at",
+             "messages"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "operationId": "chat_conversations_make",
+    "tags": [
+     "LynkChat"
+    ],
+    "security": [
+     {
+      "key": [
+       "chat:conversations.write"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "maxLength": 200
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "channel": {
+          "type": "string",
+          "enum": [
+           "chat",
+           "email",
+           "portal",
+           "phone",
+           "text",
+           "in_app"
+          ]
+         },
+         "customer": {
+          "type": "string"
+         },
+         "text": {
+          "type": "string"
+         },
+         "lang": {
+          "type": "string"
+         },
+         "subject": {
+          "type": "string"
+         },
+         "priority": {
+          "type": "string",
+          "enum": [
+           "low",
+           "normal",
+           "high",
+           "urgent"
+          ]
+         },
+         "ref": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "channel",
+         "customer",
+         "text"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
         }
        }
       }
@@ -4209,6 +4429,187 @@
       "content": {
        "application/json": {
         "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "channel": {
+           "type": "string"
+          },
+          "lang": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "priority": {
+           "type": "string"
+          },
+          "tags": {
+           "type": "array"
+          },
+          "queue": {
+           "type": "string"
+          },
+          "customer": {
+           "type": "string"
+          },
+          "with_person": {
+           "type": "boolean"
+          },
+          "unanswered": {
+           "type": "integer"
+          },
+          "opened_at": {
+           "type": "integer"
+          },
+          "last_at": {
+           "type": "integer"
+          },
+          "reply": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "reply_due_at": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "messages": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "by": {
+              "type": "string"
+             },
+             "text": {
+              "type": "string"
+             },
+             "at": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "by",
+             "text",
+             "at"
+            ]
+           }
+          }
+         },
+         "required": [
+          "id",
+          "channel",
+          "lang",
+          "state",
+          "priority",
+          "tags",
+          "queue",
+          "customer",
+          "with_person",
+          "unanswered",
+          "opened_at",
+          "last_at",
+          "reply",
+          "reply_due_at",
+          "messages"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "patch": {
+    "operationId": "chat_conversations_change",
+    "tags": [
+     "LynkChat"
+    ],
+    "security": [
+     {
+      "key": [
+       "chat:conversations.write"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "state": {
+          "type": "string",
+          "enum": [
+           "open",
+           "pending",
+           "on_hold",
+           "solved",
+           "closed"
+          ]
+         },
+         "tags": {
+          "type": "array"
+         },
+         "group": {
+          "type": "string"
+         },
+         "note": {
+          "type": "string"
+         }
+        },
+        "required": [],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
          "$ref": "#/components/schemas/Record"
         }
        }
@@ -4267,17 +4668,26 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "conversation": {
+          "type": "string"
+         },
+         "text": {
+          "type": "string"
+         },
+         "kind": {
+          "type": "string",
+          "enum": [
+           "public",
+           "note"
+          ]
+         }
+        },
+        "required": [
+         "conversation",
+         "text"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -4289,6 +4699,531 @@
        "application/json": {
         "schema": {
          "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/chat/queues": {
+   "get": {
+    "operationId": "chat_queues_list",
+    "tags": [
+     "LynkChat"
+    ],
+    "security": [
+     {
+      "key": [
+       "chat:queues.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "A list shows 50 records at a time. To get the next ones, send the last record's number as after."
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "waiting": {
+              "type": "integer"
+             },
+             "offered": {
+              "type": "integer"
+             },
+             "longest_minutes": {
+              "type": "integer"
+             },
+             "at_risk": {
+              "type": "integer"
+             },
+             "missed": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "name",
+             "waiting",
+             "offered",
+             "longest_minutes",
+             "at_risk",
+             "missed"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/chat/queues/{record}": {
+   "get": {
+    "operationId": "chat_queues_get",
+    "tags": [
+     "LynkChat"
+    ],
+    "security": [
+     {
+      "key": [
+       "chat:queues.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "waiting": {
+           "type": "integer"
+          },
+          "offered": {
+           "type": "integer"
+          },
+          "longest_minutes": {
+           "type": "integer"
+          },
+          "at_risk": {
+           "type": "integer"
+          },
+          "missed": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "name",
+          "waiting",
+          "offered",
+          "longest_minutes",
+          "at_risk",
+          "missed"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/chat/statuses": {
+   "get": {
+    "operationId": "chat_statuses_list",
+    "tags": [
+     "LynkChat"
+    ],
+    "security": [
+     {
+      "key": [
+       "chat:statuses.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "A list shows 50 records at a time. To get the next ones, send the last record's number as after."
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "status": {
+              "type": "string"
+             },
+             "custom": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "load": {
+              "type": "integer"
+             },
+             "capacity": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "status",
+             "custom",
+             "load",
+             "capacity"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "operationId": "chat_statuses_make",
+    "tags": [
+     "LynkChat"
+    ],
+    "security": [
+     {
+      "key": [
+       "chat:statuses.write"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "maxLength": 200
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "person": {
+          "type": "string"
+         },
+         "status": {
+          "type": "string",
+          "enum": [
+           "online",
+           "away",
+           "offline"
+          ]
+         },
+         "custom": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "person",
+         "status"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/chat/statuses/{record}": {
+   "get": {
+    "operationId": "chat_statuses_get",
+    "tags": [
+     "LynkChat"
+    ],
+    "security": [
+     {
+      "key": [
+       "chat:statuses.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "status": {
+           "type": "string"
+          },
+          "custom": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "load": {
+           "type": "integer"
+          },
+          "capacity": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "status",
+          "custom",
+          "load",
+          "capacity"
+         ]
         }
        }
       }

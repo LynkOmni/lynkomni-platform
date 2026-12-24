@@ -134,6 +134,8 @@ type GrowthAPI struct {
 type ChatAPI struct {
 	Conversations Records
 	Messages      Records
+	Queues        Records
+	Statuses      Records
 }
 type PaymentsAPI struct {
 	Payments Records
@@ -298,7 +300,7 @@ func apis(c *Client) Apis {
 		Rewards:    RewardsAPI{Points: r("rewards", "points", "lgmc")},
 		Analytics:  AnalyticsAPI{Reports: r("analytics", "reports", "r"), Exports: r("analytics", "exports", "r")},
 		Growth:     GrowthAPI{Campaigns: r("growth", "campaigns", "lg"), Audiences: r("growth", "audiences", "lg")},
-		Chat:       ChatAPI{Conversations: r("chat", "conversations", "lg"), Messages: r("chat", "messages", "m")},
+		Chat:       ChatAPI{Conversations: r("chat", "conversations", "lgmc"), Messages: r("chat", "messages", "m"), Queues: r("chat", "queues", "lg"), Statuses: r("chat", "statuses", "lgm")},
 		Payments:   PaymentsAPI{Payments: r("payments", "payments", "lgmc"), Refunds: r("payments", "refunds", "mc")},
 		Recovery:   RecoveryAPI{Retries: r("recovery", "retries", "lgmc")},
 		Checkout:   CheckoutAPI{Paylinks: r("checkout", "paylinks", "lgmc")},
@@ -368,6 +370,12 @@ type MapAreasPointsNew struct {
 type MapAreasPoints struct {
 	LatitudeUdeg  int64 `json:"latitude_udeg"`
 	LongitudeUdeg int64 `json:"longitude_udeg"`
+}
+type ChatConversationsMessages struct {
+	Id   string `json:"id"`
+	By   string `json:"by"`
+	Text string `json:"text"`
+	At   int64  `json:"at"`
 }
 type PosSales struct {
 	Id            string          `json:"id"`
@@ -536,6 +544,39 @@ type TracePasses struct {
 	Record    map[string]any `json:"record"`
 	ChangedAt int64          `json:"changed_at"`
 }
+type ChatConversations struct {
+	Id         string                      `json:"id"`
+	Channel    string                      `json:"channel"`
+	Lang       string                      `json:"lang"`
+	State      string                      `json:"state"`
+	Priority   string                      `json:"priority"`
+	Tags       []any                       `json:"tags"`
+	Queue      string                      `json:"queue"`
+	Customer   string                      `json:"customer"`
+	WithPerson bool                        `json:"with_person"`
+	Unanswered int64                       `json:"unanswered"`
+	OpenedAt   int64                       `json:"opened_at"`
+	LastAt     int64                       `json:"last_at"`
+	Reply      *string                     `json:"reply,omitempty"`
+	ReplyDueAt *int64                      `json:"reply_due_at,omitempty"`
+	Messages   []ChatConversationsMessages `json:"messages,omitempty"`
+}
+type ChatQueues struct {
+	Id             string `json:"id"`
+	Name           string `json:"name"`
+	Waiting        int64  `json:"waiting"`
+	Offered        int64  `json:"offered"`
+	LongestMinutes int64  `json:"longest_minutes"`
+	AtRisk         int64  `json:"at_risk"`
+	Missed         int64  `json:"missed"`
+}
+type ChatStatuses struct {
+	Id       string  `json:"id"`
+	Status   string  `json:"status"`
+	Custom   *string `json:"custom,omitempty"`
+	Load     int64   `json:"load"`
+	Capacity int64   `json:"capacity"`
+}
 type InvoicingInvoicesNew struct {
 	Customer string                      `json:"customer"`
 	Lines    []InvoicingInvoicesLinesNew `json:"lines"`
@@ -614,6 +655,25 @@ type TracePassesNew struct {
 	ColdHighTenths *int64         `json:"cold_high_tenths,omitempty"`
 	Record         map[string]any `json:"record,omitempty"`
 }
+type ChatConversationsNew struct {
+	Channel  string  `json:"channel"`
+	Customer string  `json:"customer"`
+	Text     string  `json:"text"`
+	Lang     *string `json:"lang,omitempty"`
+	Subject  *string `json:"subject,omitempty"`
+	Priority *string `json:"priority,omitempty"`
+	Ref      *string `json:"ref,omitempty"`
+}
+type ChatMessagesNew struct {
+	Conversation string  `json:"conversation"`
+	Text         string  `json:"text"`
+	Kind         *string `json:"kind,omitempty"`
+}
+type ChatStatusesNew struct {
+	Person string  `json:"person"`
+	Status string  `json:"status"`
+	Custom *string `json:"custom,omitempty"`
+}
 type CrmContactsChange struct {
 	Fields map[string]any `json:"fields"`
 }
@@ -652,6 +712,12 @@ type TracePassesChange struct {
 }
 type ProjectsProjectsChange struct {
 	Calendar string `json:"calendar"`
+}
+type ChatConversationsChange struct {
+	State *string `json:"state,omitempty"`
+	Tags  []any   `json:"tags,omitempty"`
+	Group *string `json:"group,omitempty"`
+	Note  *string `json:"note,omitempty"`
 }
 
 // </register>

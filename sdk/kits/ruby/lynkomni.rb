@@ -30,7 +30,7 @@ module LynkOmni
     "rewards" => { "points" => "lgmc" }.freeze,
     "analytics" => { "reports" => "r", "exports" => "r" }.freeze,
     "growth" => { "campaigns" => "lg", "audiences" => "lg" }.freeze,
-    "chat" => { "conversations" => "lg", "messages" => "m" }.freeze,
+    "chat" => { "conversations" => "lgmc", "messages" => "m", "queues" => "lg", "statuses" => "lgm" }.freeze,
     "payments" => { "payments" => "lgmc", "refunds" => "mc" }.freeze,
     "recovery" => { "retries" => "lgmc" }.freeze,
     "checkout" => { "paylinks" => "lgmc" }.freeze,

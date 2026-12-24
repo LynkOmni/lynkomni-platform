@@ -225,6 +225,9 @@
    "chat.messages": {
     "new": "MessagePosted",
     "fixed": true
+   },
+   "chat.conversations": {
+    "new": "ConversationOpened"
    }
   },
   "not_records": [
@@ -300,6 +303,14 @@
      {
       "kind": "permanent",
       "role": "cashier"
+     }
+    ],
+    [
+     "chat.conversations",
+     {
+      "channel": "chat",
+      "customer": "sample-4",
+      "text": "Where is my order?"
      }
     ]
    ]

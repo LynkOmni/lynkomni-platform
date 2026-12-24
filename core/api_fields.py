@@ -77,7 +77,15 @@ def _spot(place, r, now): return {"version": len(r["history"])}
 def _area(place, r, now): f = r["fields"]; return {"state": f.get("state") or "on", "version": len(r["history"]), "currency": f.get("currency")}
 def _seal(place, r, now): return {"issuer": "@practice", "state": r["fields"].get("state") or "valid"}
 def _pass(place, r, now): return {"goods": f"https://shop.lynkomni.com/track/practice-{r['id']}", "state": r["fields"].get("step") or "created", "check": "passed", "lines": len(r["history"]), "holder": "@practice"}
-WORKS = {"trace.passes": _pass, "check.codes": _seal, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
+def _talk(place, r, now):
+    """A practice conversation: the customer wrote once; what the app wrote back is in the practice messages. Its clock is always open, with a normal target."""
+    f = r["fields"]; told = any(x["kind"] == "chat.messages" and x["fields"].get("conversation") == r["id"] and x["fields"].get("kind") != "note" for x in place["records"]); state = f.get("state") or ("open" if told else "new"); at, t = r["at"] // 60, CHAT["targets"][f.get("priority") or "normal"]
+    n = now // 60 - at; reply = None if told or state in ("solved", "closed") else "missed" if n > t else "paused" if state == "pending" else "at_risk" if n * 10000 >= t * CHAT["at_risk_bp"] else "running"
+    return {"lang": f.get("lang") or "en", "state": state, "priority": f.get("priority") or "normal", "queue": "standard", "unanswered": 0 if told else 1, "opened_at": at * 60, "last_at": at * 60, "reply": reply, "reply_due_at": (at + t) * 60 if reply in ("running", "at_risk") else None}
+_SV = D._read("service.v1.json")
+CHAT = {"targets": {k: v["first_reply"] for k, v in _SV["contact_centre"]["targets"].items()}, "at_risk_bp": _SV["sla"]["at_risk_bp"],
+        "says": {"empty": "write something first", "placeholder": "a word in brackets is still open", "closed": "the conversation is closed: a new message from the customer opens a new one", "solve_first": "a conversation is solved before it is closed", "note": "say in a note why it moves to another group", "group": "nobody is in that group", "custom": "that status is not one of the business's own, or it does not go with away"}}
+WORKS = {"chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
 EMPTY = {"text": "", "money": 0, "whole": 0, "yesno": False, "list": [], "object": {}}
 
 
@@ -113,6 +121,13 @@ def refused(place, scope, body, id_=None):
         if not body.get("step"): return 422, "step is needed"
         if was and TP.STEPS[was]["ends"]: return 422, TP.REG["says"]["after_end"]
         if (body.get("to") is not None) != (body["step"] == "handed_over"): return 422, TP.REG["says"]["line"]
+    if scope == "chat:statuses.write": return (404, "there is no such record") if not r("hr.staff", body["person"]) else (422, CHAT["says"]["custom"]) if body.get("custom") is not None else None
+    if scope in ("chat:messages.write", "chat:conversations.write"):
+        talk = r("chat.conversations", id_ or body.get("conversation")); state = talk and _talk(place, talk, talk["at"])["state"]
+        if scope == "chat:messages.write" and not talk: return 404, "there is no such record"
+        if id_ is None: why = "empty" if not body["text"].strip() else None if scope != "chat:messages.write" else "placeholder" if re.search(r"\{[A-Za-z0-9_]+\}", body["text"]) else "closed" if state == "closed" else None
+        else: why = "closed" if state == "closed" else "solve_first" if body.get("state") == "closed" and state != "solved" else "note" if body.get("group") and not (body.get("note") or "").strip() else "group" if body.get("group") else None
+        if why: return 422, CHAT["says"][why]
     if scope == "check:codes.write" and id_ is None and (len(body["sha256"]) != 64 or set(body["sha256"]) - set("0123456789abcdef")): return 422, SEAL_SAYS["sha256"]
     if scope in ("map:places.write", "map:areas.write"):
         was = r(scope.split(":")[1].replace("places.write", "map.places").replace("areas.write", "map.areas"), id_) if id_ else None; f = {**(was["fields"] if was else {}), **{k: v for k, v in body.items() if v is not None}}
@@ -147,6 +162,8 @@ def answer(place, scope, r, now):
     if scope == "projects:projects.write":
         one = len(r["history"]) == 1; return {**shown(place, r, now), "added": None if one else len(re.findall(r"BEGIN:V(?:TODO|EVENT)", r["fields"]["calendar"])), "already": None if one else 0, "unused": None if one else 0}
     if scope == "check:codes.write": return {**shown(place, r, now), "code": f"PRACTICE-{r['id']}" if len(r["history"]) == 1 else None}
+    if scope == "chat:messages.write":
+        mine = [x for x in place["records"] if x["kind"] == "chat.messages" and x["fields"].get("conversation") == r["fields"]["conversation"] and x["fields"].get("kind") != "note"]; return {"id": r["id"], "conversation": r["fields"]["conversation"], "answered": int(bool(mine) and mine[0]["id"] == r["id"]), "hidden": []}
     have = {**r["fields"], "id": r["id"], "state": "awaiting_approval"}
     if scope == "invoicing:credit_notes.write": have["owed_minor"] = shown(place, next(x for x in place["records"] if x["id"] == r["fields"]["invoice"]), r["at"])["owed_minor"]
     return {k: have[k] for k in want}

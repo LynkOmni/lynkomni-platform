@@ -77,6 +77,7 @@ class Shape(Base):
         sid = t.p.hr.add("m1", "boss", "permanent", "2026-01-01", "x"); t.p.hr.set_entitlement("m1", sid, "annual", 40); t.ok("hr:leave.write", "POST", body={"staff": sid, "kind": "annual", "half_days": 2, "first_day": "2027-02-01", "last_day": "2027-02-01"}); t.p.business.db.execute("insert or ignore into biz(lynkoid,country,currency) values('m1','RW','RWF')"); t.ok("checkout:paylinks.write", "POST", body={"kind": "pay_link", "amount_minor": 500})
         t.p.business.db.execute("insert or ignore into biz(lynkoid,country,currency) values('m1','RW','RWF')"); t.p.business.take_username("m1", "cornershop", now=1_800_000_000)
         for scope in ("map:places.write", "map:areas.write", "check:codes.write", "trace:passes.write"): t.ok(scope, "POST", body=F["samples"][scope])
+        t.p.contact.of("m1").add_agent("ama", "Ama"); t.ok("chat:conversations.write", "POST", body=F["samples"]["chat:conversations.write"])
         t.p.map_cloud.know("st1", "street", now=1_800_000_000); t.p.map_cloud.say_name("st1", "en", "Old Road", "official", "council", now=1_800_000_000)
         for scope, want in F["gives"].items():
             l = t.ok(scope)["records"]; t.assertTrue(l, scope)

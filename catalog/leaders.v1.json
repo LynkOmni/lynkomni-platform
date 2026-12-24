@@ -1180,9 +1180,9 @@
     {
      "id": "api_and_automation",
      "leader": "APIs and triggers on queues, statuses and SLAs",
-     "lynkomni": "Not yet: the contact centre's own API endpoints and automations (SLA at risk alerts, idle reminders) in catalog/apis.v1.json and catalog/automations.v1.json",
-     "built": false,
-     "where": "section 14",
+     "lynkomni": "Conversations, messages, queues with their waits and late replies, and people's statuses in the API; an app never answers over a person, notes and contacts never leave; a warning once when a reply is nearly late and once when it is late; one reminder to a quiet customer in the business's own words and open hours",
+     "built": true,
+     "where": "services/contact_centre.py, core/inbox.py; chat permissions in services/api_routes.py; automations chat-reply-due and chat-quiet-reminder",
      "build_in": "11"
     },
     {

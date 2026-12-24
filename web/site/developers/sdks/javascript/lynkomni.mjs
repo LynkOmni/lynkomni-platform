@@ -27,7 +27,7 @@ const APIS = {
   "rewards": {"points": "lgmc"},
   "analytics": {"reports": "r", "exports": "r"},
   "growth": {"campaigns": "lg", "audiences": "lg"},
-  "chat": {"conversations": "lg", "messages": "m"},
+  "chat": {"conversations": "lgmc", "messages": "m", "queues": "lg", "statuses": "lgm"},
   "payments": {"payments": "lgmc", "refunds": "mc"},
   "recovery": {"retries": "lgmc"},
   "checkout": {"paylinks": "lgmc"},

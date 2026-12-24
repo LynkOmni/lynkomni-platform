@@ -5,7 +5,7 @@ import { shaHex, sha256 } from "./sha256.js";
 import type { DevFields, DevPlace, DevRecord } from "./devplaces.js";
 
 type Dict = Record<string, Record<string, string>>;
-const RFX = DEVELOPERS.fields as unknown as { gives: Dict; takes: Dict; changes: Dict; answers: Dict; inside: Dict; choices: Record<string, readonly string[]>; moves: Record<string, readonly string[]>; samples: Record<string, DevFields>; open_leave: readonly string[]; added_taxes: readonly string[]; map_says: Record<string, string>; seal_says: Record<string, string>; pass_says: Record<string, string>; pass_ends: readonly string[]; currency: string; allowed: Record<string, string | null>; blocked: readonly string[] };
+const RFX = DEVELOPERS.fields as unknown as { gives: Dict; takes: Dict; changes: Dict; answers: Dict; inside: Dict; choices: Record<string, readonly string[]>; moves: Record<string, readonly string[]>; samples: Record<string, DevFields>; open_leave: readonly string[]; added_taxes: readonly string[]; map_says: Record<string, string>; seal_says: Record<string, string>; chat: { targets: Record<string, number>; at_risk_bp: number; says: Record<string, string> }; pass_says: Record<string, string>; pass_ends: readonly string[]; currency: string; allowed: Record<string, string | null>; blocked: readonly string[] };
 const RFX_DAY = 86400, rfxObj = (v: unknown): v is DevFields => !!v && typeof v === "object" && !Array.isArray(v), rfxWhole = (v: unknown): v is number => Number.isSafeInteger(v), rfxOwn = <T>(d: Record<string, T>, k: string): T | undefined => (Object.hasOwn(d, k) ? d[k] : undefined);
 const rfxDay = (v: unknown): boolean => typeof v === "string" && /^\d{4}-\d\d-\d\d$/.test(v) && !Number.isNaN(Date.parse(v)) && new Date(Date.parse(v)).toISOString().slice(0, 10) === v;
 const RFX_IS: Record<string, (v: unknown) => boolean> = { text: (v) => typeof v === "string", day: rfxDay, whole: rfxWhole, money: rfxWhole, yesno: (v) => typeof v === "boolean", list: Array.isArray, object: rfxObj }, RFX_A: Record<string, string> = { text: "text", day: "a day such as 2027-01-31", whole: "a whole number", money: "a whole number", yesno: "true or false", list: "a list", object: "an object" };
@@ -39,8 +39,15 @@ function rfxInvoice(p: DevPlace, r: DevRecord, now: number): DevFields {
   const credited = p.records.filter((x) => x.kind === "invoicing.credit_notes" && x.fields["invoice"] === r.id).reduce((a, x) => a + rfxInt(x.fields["amount_minor"]), 0), owed = net + tax - held - credited, due = r.at + (rfxInt(f["due_days"]) || 14) * RFX_DAY;
   return { number: `P${1 + p.records.filter((x) => x.kind === r.kind && rfxNo(x.id) < rfxNo(r.id)).length}`, state: owed === 0 && credited ? "credited" : now > due ? "overdue" : "issued", net_minor: net, tax_minor: tax, total_minor: net + tax, paid_minor: 0, credited_minor: credited, owed_minor: owed, issued_at: r.at, due_at: due };
 }
+const rfxTold = (p: DevPlace, conv: unknown): DevRecord[] => p.records.filter((x) => x.kind === "chat.messages" && x.fields["conversation"] === conv && x.fields["kind"] !== "note");
+/** A practice conversation: the customer wrote once; what the app wrote back is in the practice messages. Its clock is always open. */
+function rfxTalk(p: DevPlace, r: DevRecord, now: number): DevFields {
+  const f = r.fields, told = rfxTold(p, r.id).length > 0, state = (f["state"] as string) || (told ? "open" : "new"), pri = (f["priority"] as string) || "normal", at = Math.floor(r.at / 60), t = RFX.chat.targets[pri]!, n = Math.floor(now / 60) - at;
+  const reply = told || state === "solved" || state === "closed" ? null : n > t ? "missed" : state === "pending" ? "paused" : n * 10000 >= t * RFX.chat.at_risk_bp ? "at_risk" : "running";
+  return { lang: f["lang"] || "en", state, priority: pri, queue: "standard", unanswered: told ? 0 : 1, opened_at: at * 60, last_at: at * 60, reply, reply_due_at: reply === "running" || reply === "at_risk" ? (at + t) * 60 : null };
+}
 const RFX_WORKS: Record<string, (p: DevPlace, r: DevRecord, now: number) => DevFields> = {
-  "trace.passes": (_, r) => ({ goods: `https://shop.lynkomni.com/track/practice-${r.id}`, state: r.fields["step"] || "created", check: "passed", lines: r.history.length, holder: "@practice" }),
+  "chat.conversations": rfxTalk, "trace.passes": (_, r) => ({ goods: `https://shop.lynkomni.com/track/practice-${r.id}`, state: r.fields["step"] || "created", check: "passed", lines: r.history.length, holder: "@practice" }),
   "check.codes": (_, r) => ({ issuer: "@practice", state: r.fields["state"] || "valid" }), "map.places": (_, r) => ({ version: r.history.length }), "map.areas": (_, r) => ({ state: r.fields["state"] || "on", version: r.history.length, currency: r.fields["currency"] ?? null }),
   "invoicing.invoices": rfxInvoice, "documents.files": () => ({ version: 1 }), "stock.stock": (_, r) => ({ below_nothing: rfxInt(r.fields["quantity_thousandths"]) < 0 }), "projects.projects": (_, r) => ({ method: r.fields["method"] || "list" }), "pos.catalog": (_, r) => ({ unit: r.fields["unit"] || "each", tracks_stock: r.fields["tracks_stock"] ?? true }),
   "checkout.paylinks": (_, r, now) => { const ends = r.at + (rfxInt(r.fields["days"]) || 30) * RFX_DAY; return { total_minor: r.fields["amount_minor"] ?? null, made_at: r.at, ends_at: ends, state: r.fields["state"] || (now >= ends ? "ended" : "open") }; },
@@ -92,6 +99,12 @@ export function devRefuses(p: DevPlace, scope: string, body: DevFields, id: stri
     if (!id) { const g = (k: string): number | null => (body[k] ?? null) as number | null, lo = g("cold_low_tenths"), hi = g("cold_high_tenths"), most = (n: number | null, m: number): boolean => n === null || (n >= 1 && n <= m); if (!most(g("pieces"), 1_000_000) || !most(g("weight_g"), 1_000_000_000) || (lo === null) !== (hi === null) || (lo !== null && hi !== null && (lo < -2000 || hi > 2000 || lo > hi))) return no(422, says["shape"]!); }
     else { if (!step) return no(422, "step is needed"); const was = find("trace.passes", id)?.fields["step"] as string | undefined; if (was && RFX.pass_ends.includes(was)) return no(422, says["after_end"]!); if (given("to") !== (step === "handed_over")) return no(422, says["line"]!); }
   }
+  if (scope === "chat:statuses.write") return !find("hr.staff", body["person"]) ? no(404, "there is no such record") : (body["custom"] ?? null) !== null ? no(422, RFX.chat.says["custom"]!) : null;
+  if (scope === "chat:messages.write" || scope === "chat:conversations.write") {
+    const talk = find("chat.conversations", id ?? body["conversation"]), state = talk && rfxTalk(p, talk, talk.at)["state"], told = scope === "chat:messages.write", w = (k: string): string => String(body[k] ?? "").trim(); if (told && !talk) return no(404, "there is no such record");
+    const why = !id ? (!w("text") ? "empty" : !told ? null : /\{\w+\}/.test(w("text")) ? "placeholder" : state === "closed" ? "closed" : null) : state === "closed" ? "closed" : body["state"] === "closed" && state !== "solved" ? "solve_first" : body["group"] ? (w("note") ? "group" : "note") : null;
+    if (why) return no(422, RFX.chat.says[why]!);
+  }
   if (scope === "check:codes.write" && !id && !/^[0-9a-f]{64}$/.test(body["sha256"] as string)) return no(422, RFX.seal_says["sha256"]!);
   if (scope === "map:places.write" || scope === "map:areas.write") { const w = rfxMap(scope, body, id ? find(scope === "map:places.write" ? "map.places" : "map.areas", id) : undefined); if (w) return no(422, RFX.map_says[w]!); }
   return null;
@@ -104,6 +117,7 @@ export function devKept(scope: string, body: DevFields): DevFields { if (scope !
 export function devReply(p: DevPlace, scope: string, r: DevRecord, now: number): DevFields | null {
   const want = rfxOwn(RFX.answers, scope), x = devLike(p, r, now); if (!want) return x; if (scope === "projects:projects.write") { const first = r.history.length === 1; return { ...x, added: first ? null : [...String(r.fields["calendar"]).matchAll(/BEGIN:V(?:TODO|EVENT)/g)].length, already: first ? null : 0, unused: first ? null : 0 }; }
   if (scope === "check:codes.write") return { ...x, code: r.history.length === 1 ? `PRACTICE-${r.id}` : null }; if (scope === "checkout:paylinks.write") return r.history.length === 1 ? { ...x, url: `https://pay.lynkomni.com/link#practice-${r.id}` } : x;
+  if (scope === "chat:messages.write") return { id: r.id, conversation: r.fields["conversation"], answered: rfxTold(p, r.fields["conversation"])[0]?.id === r.id ? 1 : 0, hidden: [] };
   const have: DevFields = { ...r.fields, id: r.id, state: "awaiting_approval" }; if (scope === "invoicing:credit_notes.write") have["owed_minor"] = devLike(p, p.records.find((y) => y.id === r.fields["invoice"])!, r.at)!["owed_minor"];
   return Object.fromEntries(Object.keys(want).map((k) => [k, have[k]]));
 }

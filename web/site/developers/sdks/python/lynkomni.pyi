@@ -28,6 +28,11 @@ class MapAreasPointsNew(TypedDict):
 class MapAreasPoints(TypedDict):
     latitude_udeg: int
     longitude_udeg: int
+class ChatConversationsMessages(TypedDict):
+    id: str
+    by: str
+    text: str
+    at: int
 class PosSales(TypedDict):
     id: str
     made_at: int
@@ -177,6 +182,36 @@ class TracePasses(TypedDict):
     known: list[Any]
     record: dict[str, Any]
     changed_at: int
+class ChatConversations(TypedDict):
+    id: str
+    channel: str
+    lang: str
+    state: str
+    priority: str
+    tags: list[Any]
+    queue: str
+    customer: str
+    with_person: bool
+    unanswered: int
+    opened_at: int
+    last_at: int
+    reply: str | None
+    reply_due_at: int | None
+    messages: list[ChatConversationsMessages] | None
+class ChatQueues(TypedDict):
+    id: str
+    name: str
+    waiting: int
+    offered: int
+    longest_minutes: int
+    at_risk: int
+    missed: int
+class ChatStatuses(TypedDict):
+    id: str
+    status: str
+    custom: str | None
+    load: int
+    capacity: int
 class InvoicingInvoicesNew(TypedDict):
     customer: str
     lines: list[InvoicingInvoicesLinesNew]
@@ -242,6 +277,22 @@ class TracePassesNew(TypedDict):
     cold_low_tenths: NotRequired[int | None]
     cold_high_tenths: NotRequired[int | None]
     record: NotRequired[dict[str, Any] | None]
+class ChatConversationsNew(TypedDict):
+    channel: Literal["chat", "email", "portal", "phone", "text", "in_app"]
+    customer: str
+    text: str
+    lang: NotRequired[str | None]
+    subject: NotRequired[str | None]
+    priority: NotRequired[Literal["low", "normal", "high", "urgent"] | None]
+    ref: NotRequired[str | None]
+class ChatMessagesNew(TypedDict):
+    conversation: str
+    text: str
+    kind: NotRequired[Literal["public", "note"] | None]
+class ChatStatusesNew(TypedDict):
+    person: str
+    status: Literal["online", "away", "offline"]
+    custom: NotRequired[str | None]
 class CrmContactsChange(TypedDict):
     fields: dict[str, Any]
 class ProjectsTasksChange(TypedDict):
@@ -273,6 +324,11 @@ class TracePassesChange(TypedDict):
     epcis: NotRequired[dict[str, Any] | None]
 class ProjectsProjectsChange(TypedDict):
     calendar: str
+class ChatConversationsChange(TypedDict):
+    state: NotRequired[str | None]
+    tags: NotRequired[list[Any] | None]
+    group: NotRequired[str | None]
+    note: NotRequired[str | None]
 
 G = TypeVar("G")
 class Page(TypedDict, Generic[G]):
@@ -386,14 +442,27 @@ class _Growth:
     campaigns: _GrowthCampaigns
     audiences: _GrowthAudiences
 class _ChatConversations:
-    def list(self, **query: Any) -> Page[dict[str, Any]]: ...
-    def each(self, **query: Any) -> Iterator[dict[str, Any]]: ...
-    def get(self, id: str, **query: Any) -> dict[str, Any]: ...
+    def list(self, **query: Any) -> Page[ChatConversations]: ...
+    def each(self, **query: Any) -> Iterator[ChatConversations]: ...
+    def get(self, id: str, **query: Any) -> ChatConversations: ...
+    def make(self, fields: ChatConversationsNew, repeat_key: str | None = None) -> ChatConversations: ...
+    def change(self, id: str, fields: ChatConversationsChange, repeat_key: str | None = None) -> ChatConversations: ...
 class _ChatMessages:
-    def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
+    def make(self, fields: ChatMessagesNew, repeat_key: str | None = None) -> dict[str, Any]: ...
+class _ChatQueues:
+    def list(self, **query: Any) -> Page[ChatQueues]: ...
+    def each(self, **query: Any) -> Iterator[ChatQueues]: ...
+    def get(self, id: str, **query: Any) -> ChatQueues: ...
+class _ChatStatuses:
+    def list(self, **query: Any) -> Page[ChatStatuses]: ...
+    def each(self, **query: Any) -> Iterator[ChatStatuses]: ...
+    def get(self, id: str, **query: Any) -> ChatStatuses: ...
+    def make(self, fields: ChatStatusesNew, repeat_key: str | None = None) -> ChatStatuses: ...
 class _Chat:
     conversations: _ChatConversations
     messages: _ChatMessages
+    queues: _ChatQueues
+    statuses: _ChatStatuses
 class _PaymentsPayments:
     def list(self, **query: Any) -> Page[dict[str, Any]]: ...
     def each(self, **query: Any) -> Iterator[dict[str, Any]]: ...

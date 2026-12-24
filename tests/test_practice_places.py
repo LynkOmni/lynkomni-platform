@@ -48,7 +48,7 @@ class Places(unittest.TestCase):
     def test_a_repeat_makes_one_record_and_the_rules_of_real_records_hold(self):
         for _ in range(2): r = self.call(self.kb, INVW, "POST", body=BILL, rep="same"); self.assertEqual(r["body"]["id"], "sample-1")
         self.assertEqual(r["headers"].get("Idempotent-Replayed"), "true"); self.assertEqual(len(self.call(self.kb, INV)["body"]["records"]), 1)
-        self.assertEqual(self.call(self.ka, INVW, "POST", body=BILL, rep="same")["body"]["id"], "sample-10")            # the same repeat key in another place is another request; the sample made 9
+        self.assertEqual(self.call(self.ka, INVW, "POST", body=BILL, rep="same")["body"]["id"], "sample-11")            # the same repeat key in another place is another request; the sample made 9
         self.assertEqual(self.call(self.kb, INVW, "PATCH", "/v1/invoices/sample-1", {"total_minor": 1})["body"]["error"]["code"], "never_changes")
         self.assertEqual(self.call(self.kb, CATW, "POST", body={"card": "4111 1111 1111 1111"})["body"]["error"]["code"], "practice_only")
         self.assertEqual(self.call(self.kb, INV, path="/v1/invoices/sample-9")["body"]["error"]["code"], "not_found")
@@ -82,7 +82,7 @@ class Places(unittest.TestCase):
 
     def test_copy_reset_and_delete(self):
         c = self.pl.make(self.app, self.dev, "Copy", copy_of=self.a, now=T); self.pl.reset(self.a, self.dev, now=T)
-        self.assertEqual({x["name"]: x["records"] for x in self.pl.of(self.app, self.dev)}, {"Shop A": 0, "Shop B": 0, "Copy": 9})
+        self.assertEqual({x["name"]: x["records"] for x in self.pl.of(self.app, self.dev)}, {"Shop A": 0, "Shop B": 0, "Copy": 10})
         self.pl.delete(self.a, self.dev, now=T); self.assertEqual(self.call(self.ka, CAT)["body"]["error"]["code"], "key_stopped")
         with self.assertRaises(ValueError): self.pl.make(self.app, self.dev, "COPY", now=T)
         for n in range(3): self.pl.make(self.app, self.dev, f"P{n}", now=T)
@@ -114,7 +114,7 @@ class Places(unittest.TestCase):
         from tests.test_api_routes import Base
         real = Base("setUp"); real.setUp(); real.p.business.db.execute("insert or ignore into biz(lynkoid,country,currency) values('m1','RW','RWF')"); real.p.business.take_username("m1", "cornershop", now=T); d = real.d; place = d.places.make(real.app, "dev", "Same", "shop", now=T); key = d.new_key(real.app, "dev", "test", now=T, place=place)["key"]; n = 0; compared = 0
         staff = real.p.hr.add("m1", "boss", "permanent", "2026-01-01", "x"); real.p.hr.set_entitlement("m1", staff, "annual", 10); bill = real.ok("invoicing:invoices.write", "POST", body=F.F["samples"]["invoicing:invoices.write"])["id"]; pr = real.ok("projects:projects.write", "POST", body={"name": "x"})["id"]
-        mine = {"sample-7": bill, "sample-8": pr, "sample-9": staff}; swap = lambda b: {k: mine.get(v, v) if isinstance(v, str) else v for k, v in b.items()} if isinstance(b, dict) else b
+        mine = {"sample-7": bill, "sample-8": pr, "sample-9": staff, "sample-10": real.ok("chat:conversations.write", "POST", body={"channel": "chat", "customer": "c", "text": "Hello"})["id"]}; real.p.contact.of("m1").add_agent(staff, "x"); swap = lambda b: {k: mine.get(v, v) if isinstance(v, str) else v for k, v in b.items()} if isinstance(b, dict) else b
         kind = lambda v: {k: None if k in ("known",) or k == "record" and isinstance(x, dict) else kind(x) for k, x in v.items()} if isinstance(v, dict) else [kind(x) for x in v] if isinstance(v, list) else type(v).__name__ if v is not None else None
         for scope in F.F["takes"]:
             good = F.F["samples"][scope]; first = next(iter(good)); tries = [good, None, {}, [], {first: good[first]}, {**good, "nobody": 1}, {**good, first: 7.5}, {**good, first: ""}, {k: v for k, v in good.items() if k != first}, {**good, first: "\u00e9" if isinstance(good[first], str) else []}]
@@ -123,7 +123,7 @@ class Places(unittest.TestCase):
                 self.assertEqual(a["status"], p["status"], (scope, b, a["body"], p["body"]))
                 if a["status"] == 200: self.assertEqual(kind(a["body"]), kind(p["body"]), scope)
                 else: self.assertEqual((a["body"]["error"]["code"], a["body"]["error"].get("fields")), (p["body"]["error"]["code"], p["body"]["error"].get("fields")), (scope, b))
-        self.assertEqual(compared, 130)
+        self.assertEqual(compared, 160)
         for scope in F.F["gives"]:
             r = d.call(key, scope, "", "GET", f"/v1/{scope.replace(':', '/').rsplit('.', 1)[0]}", now=T + 500)["body"]["records"] if scope.split(":")[1] in real.d._app(real.app)["scopes"] or scope in real.scopes else []
             for x in r: self.assertEqual(set(x), set(F.F["gives"][scope]), scope)

@@ -5410,6 +5410,41 @@
    "default": "on",
    "standing_instruction": false,
    "implemented_by": "merchant/automations.py"
+  },
+  {
+   "id": "chat-reply-due",
+   "area": "LynkChat",
+   "build_section": 11,
+   "family": "lynkchat",
+   "min_tier": "pro",
+   "trigger": "schedule:minutely",
+   "action": "Tell the person who has a conversation, or the leads when nobody has it, once when its reply is nearly late and once when it is late",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/contact_centre.py"
+  },
+  {
+   "id": "chat-quiet-reminder",
+   "area": "LynkChat",
+   "build_section": 11,
+   "family": "lynkchat",
+   "min_tier": "pro",
+   "trigger": "schedule:hourly",
+   "action": "Send the business's own reminder once when a conversation waits on a customer who stays quiet",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "off",
+   "standing_instruction": false,
+   "implemented_by": "services/contact_centre.py",
+   "consent": "transactional"
   }
  ],
  "careful": [

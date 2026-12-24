@@ -8,6 +8,7 @@ from core import api_fields as F, developers as D
 
 from core.tracking_pass import to_epcis
 from services.check_codes import SAYS as SEAL_SAYS
+from services.contact_centre import APP, SAYS as CHAT_SAYS
 from services.track_passes import SAYS as PASS_SAYS
 PAGE = D.REG["practice"]["page"]
 def _epoch(ts): return calendar.timegm(time.strptime(ts[:19], "%Y-%m-%dT%H:%M:%S"))
@@ -243,6 +244,22 @@ def register(p):
         if not b.get("step"): raise D.ApiError("wrong_fields", detail=["step is needed"])
         return passing(p.track_passes.add, m, i, b["step"], at=b.get("at"), **{k: b.get(k) for k in ("country", "place", "to")})
     d.route("trace:passes.read", passes); writes("trace:passes.write", make_pass, grow_pass)
+
+    # ---- LynkChat: conversations, queues, people's statuses and reply times; never a note, a contact or a card number
+    def said(fn, *a, **k):
+        try: return fn(*a, **k)
+        except ValueError as e: raise ValueError(CHAT_SAYS.get(e.args[0], str(e.args[0])))
+    chat = p.contact
+    def talks(m, q):
+        words = q.get("with") == "messages"; l = [c for c in chat.of(m).convs.values() if q.get("state") in (None, c["state"]) and q.get("customer") in (None, c["customer"])]
+        return [chat.shown(m, c, words=words) for c in reversed(l)]
+    def begin(m, b):
+        r = said(chat.receive, m, b["channel"], b["customer"], b["text"], b.get("lang") or "en", b.get("subject") or "", b.get("priority"), b.get("ref")); return chat.shown(m, chat.of(m).convs[r["conv"]])
+    def tell(m, b):
+        r = said(chat.answer, m, b["conversation"], APP, b["text"], b.get("kind") or "public"); return {"id": r["id"], "conversation": b["conversation"], "answered": r["answered"], "hidden": r.get("masked", [])}
+    reads("chat:conversations.read", talks); reads("chat:queues.read", lambda m, q: chat.queues(m)); reads("chat:statuses.read", lambda m, q: chat.people(m)); writes("chat:messages.write", tell)
+    writes("chat:conversations.write", begin, lambda m, i, b: chat.shown(m, said(chat.move, m, i, APP, b.get("state"), b.get("tags"), b.get("group"), b.get("note"))))
+    writes("chat:statuses.write", lambda m, b: said(chat.status, m, b["person"], b["status"], b.get("custom")))
 
     # ---- LynkCheck: the results a business may act on, each with its reasons, never as an accusation
     reads("check:checks.read", lambda m, q: [{"id": x["record"], "service": x["service"], "kind": x["kind"], "result": x["check"]["result"] if isinstance(x["check"], dict) else x["check"], "reasons": x["reasons"]} for x in p.checks.please_check(m)])

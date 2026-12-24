@@ -145,7 +145,7 @@ def build():
     reg["errors"] = {k: x[0] for k, x in D.REG["errors"].items()}                                  # the page has its own words for them, in every language
     reg["apis"] = [{"id": a["id"], "family": a["family"], "name": a["name"].removesuffix(" API"), "scopes": a["scopes"], "own": a["own_account"]} for a in D.APIS.values() if a["scopes"]]
     c = FL.FILES["content"]
-    reg["fields"] = {**{k: AF.F[k] for k in ("gives", "takes", "changes", "answers", "inside", "samples")}, "choices": AF.CHOICES, "moves": AF.MOVES, "open_leave": AF.OPEN_LEAVE, "added_taxes": AF.ADDED_TAXES, "map_says": AF.MAP_SAYS, "seal_says": AF.SEAL_SAYS, "pass_says": {**{k: AF.TP.REG["says"][k] for k in ("shape", "after_end", "line")}, "practice": AF.PASS_PRACTICE}, "pass_ends": [k for k, v in AF.TP.STEPS.items() if v["ends"]], "currency": FALLBACK_CURRENCY, "allowed": c["allowed"], "blocked": c["blocked_starts"]}
+    reg["fields"] = {**{k: AF.F[k] for k in ("gives", "takes", "changes", "answers", "inside", "samples")}, "choices": AF.CHOICES, "moves": AF.MOVES, "open_leave": AF.OPEN_LEAVE, "added_taxes": AF.ADDED_TAXES, "map_says": AF.MAP_SAYS, "seal_says": AF.SEAL_SAYS, "chat": AF.CHAT, "pass_says": {**{k: AF.TP.REG["says"][k] for k in ("shape", "after_end", "line")}, "practice": AF.PASS_PRACTICE}, "pass_ends": [k for k, v in AF.TP.STEPS.items() if v["ends"]], "currency": FALLBACK_CURRENCY, "allowed": c["allowed"], "blocked": c["blocked_starts"]}
     reg["own_ways"] = billing.API_OWN_ACCOUNT
     reg["hub"] = {**{k: x for k, x in B.H.items() if k in ("kinds", "listing", "seen_by", "automatic", "people", "personal_apis", "trial", "leave", "reviews", "offers", "reports", "quality")}, "never": B.NEVER, "groups": B.GROUPS}
     calls = 0; plans = {}
