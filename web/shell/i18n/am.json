@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
+ "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
  "texts": {
   "account_menu": "መለያ",
   "action_add": "የመጀመሪያውን ያክሉ",
@@ -1521,6 +1521,23 @@
   "spm_again": "አልተፈታም? በ{days} ቀናት ውስጥ እንደገና ይጻፉ፣ እንደገና ይከፈታል።",
   "spm_reason": "ይህ የደረሰዎት ከLynkSupport እገዛ ስለጠየቁ ነው።",
   "msg_assistant": "ረዳት፣ ሰው አይደለም",
-  "spm_open": "ጥያቄዎችዎ"
+  "spm_open": "ጥያቄዎችዎ",
+  "ln_title": "ይህን ገጽ ይማሩ",
+  "ln_intro": "አጭር ትምህርት። የዚህን ገጽ እያንዳንዱን ክፍል በተራ ያሳያል፤ ምንም አይጫንም።",
+  "ln_of": "ደረጃ {n} ከ{total}",
+  "ln_press": "ይህን ይጫኑታል።",
+  "ln_fill": "ይህን ይሞላሉ ወይም እዚህ ይመርጣሉ።",
+  "ln_next": "ቀጣይ",
+  "ln_back": "ተመለስ",
+  "ln_q_name": "{name} ምንድን ነው?",
+  "ln_q_paid": "አንድ ክፍያ ይህን ያሳያል፦ {state}። ገንዘቡ የመጨረሻ ነው?",
+  "ln_yes": "አዎ",
+  "ln_no": "የለም",
+  "ln_right": "ትክክል ነው።",
+  "ln_wrong": "ሙሉ በሙሉ አይደለም። ትክክለኛው መልስ ምልክት ተደርጎበታል።",
+  "ln_answer_first": "መጀመሪያ መልስ ይምረጡ።",
+  "ln_done": "አሁን ይህን ገጽ ያውቁታል። ትምህርቱን በማንኛውም ጊዜ እንደገና መውሰድ ይችላሉ።",
+  "ln_again": "እንደገና ይውሰዱ",
+  "ln_finish": "ጨርስ"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
+ "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
  "texts": {
   "account_menu": "계정",
   "action_add": "첫 항목 추가",
@@ -1521,6 +1521,23 @@
   "spm_again": "해결되지 않았나요? {days}일 안에 다시 쓰시면 다시 열립니다.",
   "spm_reason": "LynkSupport에 도움을 요청하셔서 보내 드리는 메시지입니다.",
   "msg_assistant": "도우미, 사람이 아닙니다",
-  "spm_open": "내 요청"
+  "spm_open": "내 요청",
+  "ln_title": "이 화면 배우기",
+  "ln_intro": "짧은 수업입니다. 이 화면의 각 부분을 차례로 보여 주며 아무것도 누르지 않습니다.",
+  "ln_of": "{total}단계 중 {n}단계",
+  "ln_press": "이것을 누릅니다.",
+  "ln_fill": "이것을 채우거나 여기서 고릅니다.",
+  "ln_next": "다음",
+  "ln_back": "뒤로",
+  "ln_q_name": "{name}은(는) 무엇인가요?",
+  "ln_q_paid": "결제에 다음이 표시됩니다: {state}. 돈이 확정되었나요?",
+  "ln_yes": "예",
+  "ln_no": "아니요",
+  "ln_right": "맞습니다.",
+  "ln_wrong": "조금 다릅니다. 정답이 표시되어 있습니다.",
+  "ln_answer_first": "먼저 답을 고르세요.",
+  "ln_done": "이제 이 화면을 알게 되었습니다. 언제든지 수업을 다시 들을 수 있습니다.",
+  "ln_again": "다시 하기",
+  "ln_finish": "마치기"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
+ "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Legg til den første",
@@ -1521,6 +1521,23 @@
   "spm_again": "Ikke løst? Skriv igjen innen {days} dager, så åpnes den på nytt.",
   "spm_reason": "Du får dette fordi du ba LynkSupport om hjelp.",
   "msg_assistant": "Assistent, ikke et menneske",
-  "spm_open": "Henvendelsene dine"
+  "spm_open": "Henvendelsene dine",
+  "ln_title": "Lær denne skjermen",
+  "ln_intro": "En kort leksjon. Den viser hver del av denne skjermen etter tur og trykker ikke på noe.",
+  "ln_of": "Trinn {n} av {total}",
+  "ln_press": "Denne trykker du på.",
+  "ln_fill": "Denne fyller du ut, eller du velger her.",
+  "ln_next": "Neste",
+  "ln_back": "Tilbake",
+  "ln_q_name": "Hva er {name}?",
+  "ln_q_paid": "En betaling viser: {state}. Er pengene endelige?",
+  "ln_yes": "Ja",
+  "ln_no": "Nei",
+  "ln_right": "Det er riktig.",
+  "ln_wrong": "Ikke helt. Det riktige svaret er merket.",
+  "ln_answer_first": "Velg et svar først.",
+  "ln_done": "Nå kjenner du denne skjermen. Du kan ta leksjonen på nytt når som helst.",
+  "ln_again": "Ta den på nytt",
+  "ln_finish": "Fullfør"
  }
 }

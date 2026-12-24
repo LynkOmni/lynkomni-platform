@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
+ "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
  "texts": {
   "account_menu": "Konti",
   "action_add": "Ongeraho icya mbere",
@@ -1521,6 +1521,23 @@
   "spm_again": "Ntibwakemutse? Ongera wandike mu minsi {days}, burongera bufungurwe.",
   "spm_reason": "Wabonye ubu butumwa kuko wasabye LynkSupport ubufasha.",
   "msg_assistant": "Umufasha, si umuntu",
-  "spm_open": "Ibyo wasabye"
+  "spm_open": "Ibyo wasabye",
+  "ln_title": "Iga iyi paji",
+  "ln_intro": "Isomo rigufi. Ryerekana buri gice cy’iyi paji uko gikurikirana kandi nta kintu rikanda.",
+  "ln_of": "Intambwe ya {n} kuri {total}",
+  "ln_press": "Iki ni icyo ukanda.",
+  "ln_fill": "Iki uracyuzuza cyangwa ugahitamo hano.",
+  "ln_next": "Komeza",
+  "ln_back": "Subira inyuma",
+  "ln_q_name": "{name} ni iki?",
+  "ln_q_paid": "Ubwishyu burerekana: {state}. Ese amafaranga yemejwe burundu?",
+  "ln_yes": "Yego",
+  "ln_no": "Oya",
+  "ln_right": "Ni byo.",
+  "ln_wrong": "Si byo neza. Igisubizo gikwiye cyashyizweho ikimenyetso.",
+  "ln_answer_first": "Banza uhitemo igisubizo.",
+  "ln_done": "Ubu uzi iyi paji. Ushobora kongera gufata iri somo igihe icyo ari cyo cyose.",
+  "ln_again": "Ongera urifate",
+  "ln_finish": "Soza"
  }
 }

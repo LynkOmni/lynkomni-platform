@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
+ "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
  "texts": {
   "account_menu": "Cont",
   "action_add": "Adăugați primul",
@@ -1521,6 +1521,23 @@
   "spm_again": "Nu este rezolvată? Scrieți din nou în {days} zile și se redeschide.",
   "spm_reason": "Primiți acest mesaj pentru că ați cerut ajutor de la LynkSupport.",
   "msg_assistant": "Asistent, nu o persoană",
-  "spm_open": "Solicitările dumneavoastră"
+  "spm_open": "Solicitările dumneavoastră",
+  "ln_title": "Învață acest ecran",
+  "ln_intro": "O lecție scurtă. Arată pe rând fiecare parte a acestui ecran și nu apasă nimic.",
+  "ln_of": "Pasul {n} din {total}",
+  "ln_press": "Aici se apasă.",
+  "ln_fill": "Aici se completează sau se alege.",
+  "ln_next": "Următorul",
+  "ln_back": "Înapoi",
+  "ln_q_name": "Ce este {name}?",
+  "ln_q_paid": "O plată arată: {state}. Sunt banii definitivi?",
+  "ln_yes": "Da",
+  "ln_no": "Nu",
+  "ln_right": "Corect.",
+  "ln_wrong": "Nu chiar. Răspunsul corect este marcat.",
+  "ln_answer_first": "Alege mai întâi un răspuns.",
+  "ln_done": "Acum cunoști acest ecran. Poți relua lecția oricând.",
+  "ln_again": "Reia",
+  "ln_finish": "Încheie"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
+ "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
  "texts": {
   "account_menu": "アカウント",
   "action_add": "最初の 1 件を追加",
@@ -1521,6 +1521,23 @@
   "spm_again": "解決していませんか？{days} 日以内にもう一度書くと再開します。",
   "spm_reason": "LynkSupport にお問い合わせいただいたためお送りしています。",
   "msg_assistant": "アシスタント（人ではありません）",
-  "spm_open": "あなたの依頼"
+  "spm_open": "あなたの依頼",
+  "ln_title": "この画面を学ぶ",
+  "ln_intro": "短いレッスンです。この画面の各部分を順番に示し、何も押しません。",
+  "ln_of": "ステップ {n}/{total}",
+  "ln_press": "ここを押します。",
+  "ln_fill": "ここに入力するか、ここで選びます。",
+  "ln_next": "次へ",
+  "ln_back": "戻る",
+  "ln_q_name": "{name}とは何ですか？",
+  "ln_q_paid": "支払いに「{state}」と表示されています。お金は確定していますか？",
+  "ln_yes": "はい",
+  "ln_no": "いいえ",
+  "ln_right": "正解です。",
+  "ln_wrong": "少し違います。正しい答えに印が付いています。",
+  "ln_answer_first": "先に答えを選んでください。",
+  "ln_done": "この画面がわかりました。レッスンはいつでももう一度受けられます。",
+  "ln_again": "もう一度",
+  "ln_finish": "終了"
  }
 }

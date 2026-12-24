@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
+ "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
  "texts": {
   "account_menu": "Compte",
   "action_add": "Ajouter le premier",
@@ -1521,6 +1521,23 @@
   "spm_again": "Pas résolue ? Écrivez de nouveau sous {days} jours et elle se rouvre.",
   "spm_reason": "Vous recevez ceci parce que vous avez demandé de l'aide à LynkSupport.",
   "msg_assistant": "Assistant, pas une personne",
-  "spm_open": "Vos demandes"
+  "spm_open": "Vos demandes",
+  "ln_title": "Apprendre cet écran",
+  "ln_intro": "Une courte leçon. Elle montre tour à tour chaque partie de cet écran et n’appuie sur rien.",
+  "ln_of": "Étape {n} sur {total}",
+  "ln_press": "Vous appuyez dessus.",
+  "ln_fill": "Vous remplissez ce champ ou choisissez ici.",
+  "ln_next": "Suivant",
+  "ln_back": "Retour",
+  "ln_q_name": "Qu’est-ce que {name} ?",
+  "ln_q_paid": "Un paiement affiche : {state}. L’argent est-il définitif ?",
+  "ln_yes": "Oui",
+  "ln_no": "Non",
+  "ln_right": "C’est exact.",
+  "ln_wrong": "Pas tout à fait. La bonne réponse est marquée.",
+  "ln_answer_first": "Choisissez d’abord une réponse.",
+  "ln_done": "Vous connaissez maintenant cet écran. Vous pouvez reprendre la leçon à tout moment.",
+  "ln_again": "Recommencer",
+  "ln_finish": "Terminer"
  }
 }

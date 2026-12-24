@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-A/w0Bjq1riZ8XHypPc6h/Tg1WsfOB7ST0OGC5cAMdZ0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-yNKOAqp2f9O3804DgQaRoEpa3rVu/vV2eDdVD9m82Ao='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkFiles Signing Tablet</title>
 <meta name="description" content="Interactive emulator of the LynkFiles Signing Tablet: the person reads every page, signs exactly the version they saw with a finger, a stylus or their typed name, and gets the verification code, which never shows who signed.">
@@ -903,6 +903,29 @@ body { margin: 0; min-height: 100vh; }
 .lowlit { font-size: 112%; }
 .lowlit button { min-height: 52px; }
 .lowlit button .ic, .lowlit button .ic svg { width: 30px; height: 30px; }
+/* Learn this screen: the screen stays bright behind the lesson, and the lesson keeps to the half its part is not in */
+.dsh-scrim.ln-scrim.ln-scrim.ln-scrim.ln-scrim { padding: 0; background: none; align-items: flex-end; }
+.dsh-scrim.ln-scrim.ln-scrim.ln-scrim.ln-top.ln-top { align-items: flex-start; }
+.ln-scrim .dsh-panel { border: 1px solid var(--border-strong); box-shadow: 0 0 24px -6px color-mix(in srgb, var(--text-primary) 45%, transparent); }
+.ln-scrim.ln-scrim.ln-scrim.ln-scrim .dsh-panel { align-self: auto; max-height: 46%; border-radius: var(--radius-card); }
+.ln-panel h3 { margin: 0 0 4px; font: 700 15px/1.35 var(--font-heading); overflow-wrap: anywhere; }
+.ln-panel p { margin: 0; }
+.ln-panel .ln-body { display: grid; gap: 8px; }
+.ln-panel .ln-choices { display: grid; gap: 8px; }
+.ln-panel .ln-choice { min-height: 44px; padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 600 14px/1.3 var(--font-body); text-align: start; cursor: pointer; }
+.ln-panel .ln-choice.right { border: 2px solid var(--status-success-border); background: var(--status-success-bg); }
+.ln-panel .ln-nav { display: flex; gap: 8px; flex: none; }
+.dsh-panel.dsh-learn { display: flex; overflow: hidden; }
+.dsh-learn .ln-panel { flex: 1; min-width: 0; min-height: 0; }
+.dsh-learn .ln-body { min-height: 0; overflow-y: auto; padding: 2px; }
+.ln-panel .ln-nav > * { flex: 1 1 0; min-width: 0; width: auto; margin: 0; }
+.ln-panel h2 { margin: 0; }
+.ln-panel h2 small { font: 400 12px/1.3 var(--font-body); color: var(--text-secondary); }
+.ln-scrim .ln-panel h2 { min-height: 32px; font-size: 15px; }
+.ln-scrim.ln-scrim.ln-scrim.ln-scrim .dsh-panel { padding: 12px 16px 16px; }
+.ln-scrim .ln-panel .ln-body { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.ln-scrim .ln-panel h3 { margin: 0; }
+.ln-panel .ln-choices.two { grid-template-columns: 1fr 1fr; }
 
 /* Non-touch versions (DEVICE 48.17.14): the screen takes no taps; the device's own keys move a thick, always-visible focus ring. */
 [data-touch="no"] { touch-action: none; }
@@ -5753,6 +5776,69 @@ function explainShow(root, at) {
     return true;
 }
 
+// ---- ts/src/learn.js
+
+
+const LN_PARTS = 6;
+function lnChoices(name, t) {
+    const own = plainOf(name, t);
+    if (!own)
+        return null;
+    const all = NAMES_REG.names.filter((n) => n.kind === "product" && n.name !== name).map((n) => plainOf(n.name, t)).filter((p) => p && p !== own);
+    if (all.length < 2)
+        return null;
+    let h = 0;
+    for (const c of name)
+        h = (h * 31 + c.charCodeAt(0)) % 9973;
+    const a = all[h % all.length], rest = all.filter((x) => x !== a), b = rest[(h * 7 + 3) % rest.length], right = h % 3, choices = [a, b];
+    choices.splice(right, 0, own);
+    return { choices, right };
+}
+function lnLesson(name, lines, t) {
+    const q = lnChoices(name, t);
+    return { name, at: 0, picked: null, steps: [{ kind: "start" }, ...lines.filter((l) => !l.off).slice(0, LN_PARTS).map((line) => ({ kind: "part", line })), ...(q ? [{ kind: "name", ...q }] : []), { kind: "paid" }, { kind: "end" }] };
+}
+function lnAct(l, a) {
+    const s = l.steps[l.at], asks = s.kind === "name" || s.kind === "paid";
+    if (a === "again")
+        return { ...l, at: 0, picked: null };
+    if (a === "back")
+        return l.at > 0 ? { ...l, at: l.at - 1, picked: null } : l;
+    if (a === "next")
+        return l.at < l.steps.length - 1 && !(asks && l.picked === null) ? { ...l, at: l.at + 1, picked: null } : l;
+    if (a.startsWith("pick:") && asks && l.picked === null)
+        return { ...l, picked: Number(a.slice(5)) };
+    return l;
+}
+const lnPoint = (l) => { const s = l.steps[l.at]; return s.kind === "part" ? s.line.at : null; };
+function lnAsk(q, choices, right, picked, why, t, esc) {
+    const said = picked === null ? "" : `<p role="status">${esc(t(picked === right ? "ln_right" : "ln_wrong"))}${why ? ` ${esc(why)}` : ""}</p>`; // above the choices: always in view on a small screen
+    return `<h3>${esc(q)}</h3>${said}<div class="ln-choices${choices.length === 2 ? " two" : ""}" data-order="fixed" data-why="own_order">${choices.map((c, i) => `<button type="button" class="ln-choice${picked !== null && i === right ? " right" : ""}" data-act="dsh:learn:pick:${i}"${picked === null ? "" : ` aria-disabled="true"`} aria-pressed="${picked === i}">${esc(c)}${picked !== null && i === right ? ` <span aria-hidden="true">✓</span>` : ""}</button>`).join("")}</div>`;
+}
+function lnHtml(l, t, esc) {
+    const s = l.steps[l.at], asks = s.kind === "name" || s.kind === "paid", last = s.kind === "end";
+    const body = s.kind === "start" ? `<p><strong>${nameLabel(l.name, t) || esc(l.name)}</strong></p><p>${esc(t("ln_intro"))}</p>`
+        : s.kind === "part" ? `<h3>${esc(s.line.label)}${s.line.more ? ` <small>${esc(t("ex_more", { n: s.line.more }))}</small>` : ""}</h3><p>${esc(t(s.line.kind === "press" ? "ln_press" : "ln_fill"))}</p>`
+            : s.kind === "name" ? lnAsk(t("ln_q_name", { name: l.name }), s.choices, s.right, l.picked, "", t, esc)
+                : s.kind === "paid" ? lnAsk(t("ln_q_paid", { state: t("st_sent") }), [t("ln_yes"), t("ln_no")], 1, l.picked, `${t("st_confirmed")}: ${t("kp_state_confirmed")}`, t, esc)
+                    : `<p>${esc(t("ln_done"))}</p>`;
+    return `<aside class="help-panel ln-panel" role="dialog" aria-label="${esc(t("ln_title"))}"><h2>${esc(t("ln_title"))} <small>${esc(t("ln_of", { n: l.at + 1, total: l.steps.length }))}</small></h2><div class="ln-body"${s.kind === "name" ? ` data-names="off"` : ""}>${body}</div>
+    <div class="ln-nav" data-order="fixed" data-why="steps">${last ? `<button type="button" class="dsh-secondary" data-act="dsh:learn:again">${esc(t("ln_again"))}</button><button type="button" class="dsh-primary" data-act="dsh:close">${esc(t("ln_finish"))}</button>`
+        : `${l.at === 0 ? "" : `<button type="button" class="dsh-secondary" data-act="dsh:learn:back">${esc(t("ln_back"))}</button>`}<button type="button" class="dsh-primary" data-act="dsh:learn:next"${asks && l.picked === null ? ` disabled data-why="${esc(t("ln_answer_first"))}"` : ""}>${esc(t("ln_next"))}</button>`}</div></aside>`;
+}
+function lnShow(root, el) {
+    const scrim = root.querySelector(".dsh-scrim");
+    if (!scrim)
+        return;
+    scrim.classList.add("ln-scrim");
+    if (!el)
+        return;
+    el.scrollIntoView({ block: "center", inline: "nearest" });
+    el.classList.add("mo-found");
+    const r = root.getBoundingClientRect(), e = el.getBoundingClientRect();
+    scrim.classList.toggle("ln-top", e.top + e.height / 2 > r.top + r.height / 2);
+}
+
 // ---- ts/src/idformat.js
 function luhnDigit(p11) {
     let s = 0;
@@ -6983,6 +7069,7 @@ function ideasBoardHtml(H, f, t, icon, services, heading = true) {
 
 
 
+
 const APP_HOST = "app.lynkomni.com";
 class DeviceShell {
     h;
@@ -6998,6 +7085,7 @@ class DeviceShell {
     ideas;
     lines_ = [];
     article = "";
+    lesson = null;
     constructor(h, opts = {}) {
         this.h = h;
         this.firstRun = opts.firstRun ?? true;
@@ -7006,7 +7094,11 @@ class DeviceShell {
     }
     show(p) { if (p === "explain")
         this.lines_ = explainRead(this.under()); if (p === "article")
-        this.article = "fake-payment"; if (p === "first") {
+        this.article = "fake-payment"; if (p === "learn") {
+        this.learn();
+        const l = this.lesson;
+        this.lesson = lnAct({ ...l, at: l.steps.length - 2 }, "pick:0");
+    } if (p === "first") {
         this.firstRun = true;
         this.panel = "";
     }
@@ -7048,7 +7140,7 @@ class DeviceShell {
             body = SH.commandBar(this.q, [...where, ...SH.search([...this.h.entries(), { id: "pictures", kind: "setting", title: t("low_literacy"), act: "dsh:pictures" }, ...nameEntries(t, undefined, "dsh:close")], this.q)], t, icon);
         }
         else if (p === "help")
-            body = SH.helpPanel(this.h.screen().title, this.h.articles(this.h.screen().id), t, icon, (this.h.knowledge ? this.askPart() : "") + this.ideasLinks());
+            body = SH.helpPanel(this.h.screen().title, [...(this.ideasFor() ? [{ id: "learn", title: t("ln_title"), href: "/help/articles/learn-this-screen" }] : []), ...this.h.articles(this.h.screen().id)], t, icon, (this.h.knowledge ? this.askPart() : "") + this.ideasLinks());
         else if (p === "bell" && this.h.lines)
             body = bell(this.h.lines(), { filter: this.filter, lastOpened: this.lastOpened, areas: [] }, t, icon, this.h.clock);
         else if (p === "why" && this.h.lines) {
@@ -7063,6 +7155,14 @@ class DeviceShell {
             body = explainHtml(this.lines_, t, SH.esc);
         else if (p === "article")
             body = this.articleHtml();
+        else if (p === "learn" && this.lesson) {
+            const l = this.lesson, at = lnPoint(l);
+            body = lnHtml(l, t, SH.esc);
+            if (at !== null)
+                queueMicrotask(() => { if (this.lesson !== l || this.panel !== "learn")
+                    return; const u = this.under(); if (u instanceof HTMLElement)
+                    lnShow(u, explainFind(u)[at]); }); // the page puts this text in place first
+        }
         else if (p === "ideas") {
             body = ideasSheetHtml(this.ideas, t, icon, (s) => ideasService(s).name);
         }
@@ -7077,6 +7177,7 @@ class DeviceShell {
         const lines = fake ? ["queued", "sent", "accepted", "confirmed", "failed"].map((s) => `<p><strong>${SH.esc(t(`st_${s}`))}</strong>: ${SH.esc(t(`kp_state_${s}`))}</p>`) : [t("hp_a_offline_s"), t("hp_a_offline_b1")].map((x) => `<p>${SH.esc(x)}</p>`);
         return `<aside class="help-panel" role="dialog" aria-label="${SH.esc(title)}"><h2>${SH.esc(title)}</h2>${lines.join("")}</aside>`;
     }
+    learn() { this.lesson = lnLesson(this.ideasFor()?.name ?? "LynkOmni", explainRead(this.under()), this.h.t); }
     under() { return document.querySelector(".dsh-scrim")?.parentElement ?? document; }
     askPart() {
         const k = this.h.knowledge ? this.h.knowledge() : [];
@@ -7189,11 +7290,20 @@ class DeviceShell {
                 this.lines_ = explainRead(this.under());
                 return open("explain");
             }
+            if (id === "learn") {
+                this.learn();
+                return open("learn");
+            }
             if (id === "offline" || id === "fake-payment") {
                 this.article = id;
                 return open("article");
             }
             return say("article_opening");
+        }
+        if (k === "dsh" && v.startsWith("learn:") && this.lesson) {
+            this.lesson = lnAct(this.lesson, v.slice(6));
+            this.h.redraw();
+            return true;
         }
         if (k === "dsh" && v.startsWith("show:")) {
             const root = this.under();

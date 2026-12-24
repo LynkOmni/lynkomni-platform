@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
+ "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
  "texts": {
   "account_menu": "Fiók",
   "action_add": "Az első hozzáadása",
@@ -1521,6 +1521,23 @@
   "spm_again": "Nem oldódott meg? Írjon újra {days} napon belül, és ismét megnyílik.",
   "spm_reason": "Azért kapja ezt, mert segítséget kért a LynkSupporttól.",
   "msg_assistant": "Asszisztens, nem ember",
-  "spm_open": "Az Ön kérései"
+  "spm_open": "Az Ön kérései",
+  "ln_title": "A képernyő megismerése",
+  "ln_intro": "Rövid lecke. Sorban megmutatja a képernyő minden részét, és semmit sem nyom meg.",
+  "ln_of": "{n}. lépés, összesen {total}",
+  "ln_press": "Ezt meg kell nyomni.",
+  "ln_fill": "Ezt ki kell tölteni, vagy itt kell választani.",
+  "ln_next": "Tovább",
+  "ln_back": "Vissza",
+  "ln_q_name": "Mi az a {name}?",
+  "ln_q_paid": "Egy fizetés ezt mutatja: {state}. Végleges a pénz?",
+  "ln_yes": "Igen",
+  "ln_no": "Nem",
+  "ln_right": "Így van.",
+  "ln_wrong": "Nem egészen. A helyes választ megjelöltük.",
+  "ln_answer_first": "Előbb válasszon egy választ.",
+  "ln_done": "Most már ismeri ezt a képernyőt. A leckét bármikor megismételheti.",
+  "ln_again": "Újra",
+  "ln_finish": "Befejezés"
  }
 }

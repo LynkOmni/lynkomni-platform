@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
+ "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
  "texts": {
   "account_menu": "Akaunti",
   "action_add": "Ongeza ya kwanza",
@@ -1521,6 +1521,23 @@
   "spm_again": "Halijatatuliwa? Andika tena ndani ya siku {days} na litafunguka tena.",
   "spm_reason": "Umepata ujumbe huu kwa sababu uliomba msaada wa LynkSupport.",
   "msg_assistant": "Msaidizi, si mtu",
-  "spm_open": "Maombi yako"
+  "spm_open": "Maombi yako",
+  "ln_title": "Jifunze skrini hii",
+  "ln_intro": "Somo fupi. Linaonyesha kila sehemu ya skrini hii kwa zamu na halibonyezi chochote.",
+  "ln_of": "Hatua ya {n} kati ya {total}",
+  "ln_press": "Hiki unakibonyeza.",
+  "ln_fill": "Hiki unakijaza au unachagua hapa.",
+  "ln_next": "Endelea",
+  "ln_back": "Rudi",
+  "ln_q_name": "{name} ni nini?",
+  "ln_q_paid": "Malipo yanaonyesha: {state}. Je, pesa ni za mwisho?",
+  "ln_yes": "Ndiyo",
+  "ln_no": "Hapana",
+  "ln_right": "Ni sahihi.",
+  "ln_wrong": "Si sahihi kabisa. Jibu sahihi limewekewa alama.",
+  "ln_answer_first": "Chagua jibu kwanza.",
+  "ln_done": "Sasa unaijua skrini hii. Unaweza kurudia somo wakati wowote.",
+  "ln_again": "Rudia",
+  "ln_finish": "Maliza"
  }
 }

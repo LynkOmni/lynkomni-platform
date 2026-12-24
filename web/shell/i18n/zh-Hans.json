@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
+ "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
  "texts": {
   "account_menu": "账户",
   "action_add": "添加第一个",
@@ -1521,6 +1521,23 @@
   "spm_again": "还没解决？在 {days} 天内再次留言，请求会重新打开。",
   "spm_reason": "您收到此消息，是因为您向 LynkSupport 寻求过帮助。",
   "msg_assistant": "助手，不是真人",
-  "spm_open": "您的请求"
+  "spm_open": "您的请求",
+  "ln_title": "学习此屏幕",
+  "ln_intro": "一堂短课。它依次展示此屏幕的每个部分，不会按下任何按钮。",
+  "ln_of": "第 {n} 步，共 {total} 步",
+  "ln_press": "这里用来按。",
+  "ln_fill": "这里用来填写或选择。",
+  "ln_next": "下一步",
+  "ln_back": "返回",
+  "ln_q_name": "{name} 是什么？",
+  "ln_q_paid": "一笔付款显示：{state}。钱是否已最终到账？",
+  "ln_yes": "有",
+  "ln_no": "没有",
+  "ln_right": "正确。",
+  "ln_wrong": "不完全对。正确答案已标出。",
+  "ln_answer_first": "请先选择一个答案。",
+  "ln_done": "您现在已了解此屏幕。您可以随时重新学习。",
+  "ln_again": "再学一次",
+  "ln_finish": "完成"
  }
 }

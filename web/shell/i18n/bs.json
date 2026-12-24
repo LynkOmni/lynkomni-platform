@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
+ "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
  "texts": {
   "account_menu": "Račun",
   "action_add": "Dodaj prvi",
@@ -1521,6 +1521,23 @@
   "spm_again": "Nije riješen? Pišite ponovo u roku od {days} dana i opet se otvara.",
   "spm_reason": "Ovo ste dobili jer ste od LynkSupport tražili pomoć.",
   "msg_assistant": "Asistent, nije osoba",
-  "spm_open": "Vaši zahtjevi"
+  "spm_open": "Vaši zahtjevi",
+  "ln_title": "Naučite ovaj ekran",
+  "ln_intro": "Kratka lekcija. Redom pokazuje svaki dio ovog ekrana i ništa ne pritišće.",
+  "ln_of": "Korak {n} od {total}",
+  "ln_press": "Ovo pritisnete.",
+  "ln_fill": "Ovo popunite ili odaberete ovdje.",
+  "ln_next": "Dalje",
+  "ln_back": "Nazad",
+  "ln_q_name": "Šta je {name}?",
+  "ln_q_paid": "Uplata pokazuje: {state}. Je li novac konačan?",
+  "ln_yes": "Da",
+  "ln_no": "Ne",
+  "ln_right": "Tačno.",
+  "ln_wrong": "Ne baš. Tačan odgovor je označen.",
+  "ln_answer_first": "Prvo odaberite odgovor.",
+  "ln_done": "Sada poznajete ovaj ekran. Lekciju možete ponoviti u bilo koje vrijeme.",
+  "ln_again": "Ponovi lekciju",
+  "ln_finish": "Završi"
  }
 }

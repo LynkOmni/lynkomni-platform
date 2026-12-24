@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
+ "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Den ersten Eintrag hinzufügen",
@@ -1521,6 +1521,23 @@
   "spm_again": "Nicht gelöst? Schreiben Sie innerhalb von {days} Tagen erneut, dann öffnet sie sich wieder.",
   "spm_reason": "Sie erhalten dies, weil Sie LynkSupport um Hilfe gebeten haben.",
   "msg_assistant": "Assistent, kein Mensch",
-  "spm_open": "Ihre Anfragen"
+  "spm_open": "Ihre Anfragen",
+  "ln_title": "Diesen Bildschirm lernen",
+  "ln_intro": "Eine kurze Lektion. Sie zeigt nacheinander jeden Teil dieses Bildschirms und drückt nichts.",
+  "ln_of": "Schritt {n} von {total}",
+  "ln_press": "Darauf drücken Sie.",
+  "ln_fill": "Das füllen Sie aus oder wählen Sie hier.",
+  "ln_next": "Weiter",
+  "ln_back": "Zurück",
+  "ln_q_name": "Was ist {name}?",
+  "ln_q_paid": "Eine Zahlung zeigt: {state}. Ist das Geld endgültig da?",
+  "ln_yes": "Ja",
+  "ln_no": "Nein",
+  "ln_right": "Das ist richtig.",
+  "ln_wrong": "Nicht ganz. Die richtige Antwort ist markiert.",
+  "ln_answer_first": "Wählen Sie zuerst eine Antwort.",
+  "ln_done": "Sie kennen diesen Bildschirm jetzt. Sie können die Lektion jederzeit wiederholen.",
+  "ln_again": "Wiederholen",
+  "ln_finish": "Beenden"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
+ "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
  "texts": {
   "account_menu": "Account",
   "action_add": "Add the first one",
@@ -1521,6 +1521,23 @@
   "spm_again": "Not solved? Write again within {days} days and it opens again.",
   "spm_reason": "You get this because you asked LynkSupport for help.",
   "msg_assistant": "Assistant, not a person",
-  "spm_open": "Your requests"
+  "spm_open": "Your requests",
+  "ln_title": "Learn this screen",
+  "ln_intro": "A short lesson. It shows each part of this screen in turn and presses nothing.",
+  "ln_of": "Step {n} of {total}",
+  "ln_press": "You press this.",
+  "ln_fill": "You fill this in or choose here.",
+  "ln_next": "Next",
+  "ln_back": "Back",
+  "ln_q_name": "What is {name}?",
+  "ln_q_paid": "A payment shows: {state}. Is the money final?",
+  "ln_yes": "Yes",
+  "ln_no": "No",
+  "ln_right": "That is right.",
+  "ln_wrong": "Not quite. The right answer is marked.",
+  "ln_answer_first": "Choose an answer first.",
+  "ln_done": "You know this screen now. You can take the lesson again at any time.",
+  "ln_again": "Take it again",
+  "ln_finish": "Finish"
  }
 }

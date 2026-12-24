@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
+ "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Ñawpaq kaqta yapay",
@@ -1521,6 +1521,23 @@
   "spm_again": "Manaraqchu allichasqa? {days} punchawpi huktawan qillqay, huktawanmi kichakunqa.",
   "spm_reason": "Kayta chaskinki LynkSupportta yanapayta mañasqaykirayku.",
   "msg_assistant": "Yanapaq, mana runachu",
-  "spm_open": "Mañakusqaykikuna"
+  "spm_open": "Mañakusqaykikuna",
+  "ln_title": "Kay qhawanata yachay",
+  "ln_intro": "Huch’uy yachachiy. Kay qhawanap sapa parten ñiqinman hina rikuchin, manan imatapas ñit’inchu.",
+  "ln_of": "{n} ñiqi puriy, {total}manta",
+  "ln_press": "Kayta ñit’inki.",
+  "ln_fill": "Kayta hunt’anki utaq kaypi akllanki.",
+  "ln_next": "Qatiq",
+  "ln_back": "Kutiy",
+  "ln_q_name": "¿Imataq {name}?",
+  "ln_q_paid": "Huk payay rikuchin: {state}. ¿Qullqi ña chiqapchu?",
+  "ln_yes": "Ari",
+  "ln_no": "Manam",
+  "ln_right": "Allinmi.",
+  "ln_wrong": "Manaraq allinchu. Allin kutichiyqa markasqam.",
+  "ln_answer_first": "Ñawpaqta huk kutichiyta akllay.",
+  "ln_done": "Kunanqa kay qhawanata riqsinkiña. Munasqayki pacha yachachiyta kutipayta atinki.",
+  "ln_again": "Kutipay",
+  "ln_finish": "Tukuy"
  }
 }

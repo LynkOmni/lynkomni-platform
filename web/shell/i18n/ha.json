@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
+ "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
  "texts": {
   "account_menu": "Asusu",
   "action_add": "Ƙara na farko",
@@ -1521,6 +1521,23 @@
   "spm_again": "Ba a warware ba? Sake rubutawa cikin kwanaki {days} kuma za ta sake buɗewa.",
   "spm_reason": "Ka sami wannan saboda ka nemi taimako daga LynkSupport.",
   "msg_assistant": "Mataimaki, ba mutum ba",
-  "spm_open": "Buƙatunka"
+  "spm_open": "Buƙatunka",
+  "ln_title": "Koyi wannan allon",
+  "ln_intro": "Gajeren darasi. Yana nuna kowane ɓangare na wannan allon ɗaya bayan ɗaya, ba ya danna komai.",
+  "ln_of": "Mataki na {n} cikin {total}",
+  "ln_press": "Ana danna wannan.",
+  "ln_fill": "Ana cike wannan ko a zaɓa a nan.",
+  "ln_next": "Na gaba",
+  "ln_back": "Koma",
+  "ln_q_name": "Mene ne {name}?",
+  "ln_q_paid": "Wani biya yana nuna: {state}. Shin kuɗin ya tabbata?",
+  "ln_yes": "I",
+  "ln_no": "Aʼa",
+  "ln_right": "Daidai ne.",
+  "ln_wrong": "Ba daidai ba sosai. An yi wa amsar da ta dace alama.",
+  "ln_answer_first": "Zaɓi amsa tukuna.",
+  "ln_done": "Yanzu ka san wannan allon. Za ka iya sake ɗaukar darasin a kowane lokaci.",
+  "ln_again": "Sake ɗauka",
+  "ln_finish": "Gama"
  }
 }

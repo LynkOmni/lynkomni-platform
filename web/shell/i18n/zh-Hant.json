@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
+ "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
  "texts": {
   "account_menu": "帳戶",
   "action_add": "新增第一個",
@@ -1521,6 +1521,23 @@
   "spm_again": "還沒解決？在 {days} 天內再次留言，請求會重新開啟。",
   "spm_reason": "您收到此訊息，是因為您向 LynkSupport 尋求過協助。",
   "msg_assistant": "助理，不是真人",
-  "spm_open": "您的請求"
+  "spm_open": "您的請求",
+  "ln_title": "學習此畫面",
+  "ln_intro": "一堂短課。它依序展示此畫面的每個部分，不會按下任何按鈕。",
+  "ln_of": "第 {n} 步，共 {total} 步",
+  "ln_press": "這裡用來按。",
+  "ln_fill": "這裡用來填寫或選擇。",
+  "ln_next": "下一步",
+  "ln_back": "返回",
+  "ln_q_name": "{name} 是什麼？",
+  "ln_q_paid": "一筆付款顯示：{state}。錢是否已最終入帳？",
+  "ln_yes": "有",
+  "ln_no": "沒有",
+  "ln_right": "正確。",
+  "ln_wrong": "不完全對。正確答案已標出。",
+  "ln_answer_first": "請先選擇一個答案。",
+  "ln_done": "您現在已了解此畫面。您可以隨時重新學習。",
+  "ln_again": "再學一次",
+  "ln_finish": "完成"
  }
 }

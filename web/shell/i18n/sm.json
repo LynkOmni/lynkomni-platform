@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
+ "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
  "texts": {
   "account_menu": "Teugatupe",
   "action_add": "Faaopoopo le muamua",
@@ -1521,6 +1521,23 @@
   "spm_again": "E leʻi foʻia? Toe tusi mai i totonu o aso e {days} ona toe tatala lea.",
   "spm_reason": "Ua e maua lenei mea ona sa e talosaga i LynkSupport mo se fesoasoani.",
   "msg_assistant": "Fesoasoani, e lē o se tagata",
-  "spm_open": "Au talosaga"
+  "spm_open": "Au talosaga",
+  "ln_title": "Aʻoaʻo lenei laulau",
+  "ln_intro": "O se lesona puʻupuʻu. E faʻaali taʻitasi vaega uma o lenei laulau ma e leai se mea e oomi.",
+  "ln_of": "Laasaga {n} o le {total}",
+  "ln_press": "E te oomi lenei.",
+  "ln_fill": "E te faʻatumu lenei pe filifili iinei.",
+  "ln_next": "Sosoo ai",
+  "ln_back": "Toe foʻi",
+  "ln_q_name": "O le a le {name}?",
+  "ln_q_paid": "O loʻo faʻaali mai se totogi: {state}. Ua mautinoa le tupe?",
+  "ln_yes": "Ioe",
+  "ln_no": "Leai",
+  "ln_right": "E saʻo lena.",
+  "ln_wrong": "E leʻi saʻo atoatoa. Ua maka le tali saʻo.",
+  "ln_answer_first": "Filifili muamua se tali.",
+  "ln_done": "Ua e iloa nei lenei laulau. E mafai ona toe fai le lesona i soʻo se taimi.",
+  "ln_again": "Toe fai",
+  "ln_finish": "Faʻauma"
  }
 }

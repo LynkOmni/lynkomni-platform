@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
+ "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
  "texts": {
   "account_menu": "I-akhawunti",
   "action_add": "Engeza eyokuqala",
@@ -1521,6 +1521,23 @@
   "spm_again": "Asixazululwanga? Bhala futhi ezinsukwini ezingu-{days} bese siyavuleka futhi.",
   "spm_reason": "Uthola lokhu ngoba ucele usizo ku-LynkSupport.",
   "msg_assistant": "Umsizi, akuyena umuntu",
-  "spm_open": "Izicelo zakho"
+  "spm_open": "Izicelo zakho",
+  "ln_title": "Funda lesi sikrini",
+  "ln_intro": "Isifundo esifushane. Sibonisa ingxenye ngayinye yalesi sikrini ngokulandelana futhi asicindezeli lutho.",
+  "ln_of": "Isinyathelo {n} kwezingu-{total}",
+  "ln_press": "Lokhu uyakucindezela.",
+  "ln_fill": "Lokhu uyakugcwalisa noma ukhethe lapha.",
+  "ln_next": "Okulandelayo",
+  "ln_back": "Emuva",
+  "ln_q_name": "Yini i-{name}?",
+  "ln_q_paid": "Inkokhelo ibonisa: {state}. Ingabe imali isiqinisekisiwe?",
+  "ln_yes": "Yebo",
+  "ln_no": "Cha",
+  "ln_right": "Kulungile.",
+  "ln_wrong": "Akunjalo ngokuphelele. Impendulo efanele imakiwe.",
+  "ln_answer_first": "Khetha impendulo kuqala.",
+  "ln_done": "Manje usiyazi lesi sikrini. Ungaphinda isifundo noma nini.",
+  "ln_again": "Phinda",
+  "ln_finish": "Qeda"
  }
 }

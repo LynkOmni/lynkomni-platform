@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
+ "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
  "texts": {
   "account_menu": "Àkáǹtì",
   "action_add": "Ṣàfikún àkọ́kọ́",
@@ -1521,6 +1521,23 @@
   "spm_again": "Kò tíì yanjú? Kọ̀wé lẹ́ẹ̀kan sí i láàárín ọjọ́ {days}, yóò sì tún ṣí.",
   "spm_reason": "O gba èyí nítorí pé o béèrè ìrànlọ́wọ́ lọ́wọ́ LynkSupport.",
   "msg_assistant": "Olùrànlọ́wọ́, kì í ṣe ènìyàn",
-  "spm_open": "Àwọn ìbéèrè rẹ"
+  "spm_open": "Àwọn ìbéèrè rẹ",
+  "ln_title": "Kọ́ ojú ìwé yìí",
+  "ln_intro": "Ẹ̀kọ́ kúkúrú kan. Ó ń fi apá kọ̀ọ̀kan ojú ìwé yìí hàn ní ọ̀kọ̀ọ̀kan, kò sì ní tẹ ohunkóhun.",
+  "ln_of": "Ìgbésẹ̀ {n} nínú {total}",
+  "ln_press": "A máa ń tẹ èyí.",
+  "ln_fill": "A máa ń kún èyí tàbí yàn níbí.",
+  "ln_next": "Èyí tó kàn",
+  "ln_back": "Padà",
+  "ln_q_name": "Kí ni {name}?",
+  "ln_q_paid": "Ìsanwó kan fi hàn pé: {state}. Ṣé owó náà ti dájú?",
+  "ln_yes": "Bẹ́ẹ̀ ni",
+  "ln_no": "Rárá",
+  "ln_right": "Ó tọ̀nà.",
+  "ln_wrong": "Kò rí bẹ́ẹ̀ pátápátá. A ti sàmì sí ìdáhùn tó tọ́.",
+  "ln_answer_first": "Kọ́kọ́ yan ìdáhùn kan.",
+  "ln_done": "O ti mọ ojú ìwé yìí báyìí. O lè tún ẹ̀kọ́ náà ṣe nígbàkúùgbà.",
+  "ln_again": "Tún un ṣe",
+  "ln_finish": "Parí"
  }
 }

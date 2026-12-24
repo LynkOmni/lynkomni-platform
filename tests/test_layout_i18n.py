@@ -59,7 +59,7 @@ SIZE = "() => { const r = document.querySelector('#device').getBoundingClientRec
 
 
 VIEW_OF = {"computer": "computer.pointer", "tablet": "tablet.touch", "phone": "phone.touch"}   # browser-frame test views (DEVICE 48.17)
-SHELL_PANELS = ("first", "search", "help", "explain", "article", "account", "sync")
+SHELL_PANELS = ("first", "search", "help", "explain", "learn", "article", "account", "sync")
 
 
 def shell_parts(pg, check):

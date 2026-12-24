@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
+ "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
  "texts": {
   "account_menu": "Account",
   "action_add": "Idagdag ang una",
@@ -1521,6 +1521,23 @@
   "spm_again": "Hindi pa nalutas? Sumulat muli sa loob ng {days} araw at magbubukas ito ulit.",
   "spm_reason": "Natanggap mo ito dahil humingi ka ng tulong sa LynkSupport.",
   "msg_assistant": "Assistant, hindi tao",
-  "spm_open": "Ang mga kahilingan mo"
+  "spm_open": "Ang mga kahilingan mo",
+  "ln_title": "Pag-aralan ang screen na ito",
+  "ln_intro": "Isang maikling aralin. Ipinapakita nito ayon sa ayos ang bawat bahagi ng screen na ito at walang pinipindot.",
+  "ln_of": "Hakbang {n} ng {total}",
+  "ln_press": "Pinipindot mo ito.",
+  "ln_fill": "Pinupunan mo ito o pumipili ka rito.",
+  "ln_next": "Susunod",
+  "ln_back": "Bumalik",
+  "ln_q_name": "Ano ang {name}?",
+  "ln_q_paid": "Ipinapakita ng isang bayad: {state}. Pinal na ba ang pera?",
+  "ln_yes": "Oo",
+  "ln_no": "Hindi",
+  "ln_right": "Tama iyan.",
+  "ln_wrong": "Hindi eksakto. Minarkahan ang tamang sagot.",
+  "ln_answer_first": "Pumili muna ng sagot.",
+  "ln_done": "Alam mo na ang screen na ito. Maaari mong ulitin ang aralin kahit kailan.",
+  "ln_again": "Ulitin",
+  "ln_finish": "Tapusin"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
+ "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
  "texts": {
   "account_menu": "Akaun",
   "action_add": "Tambah yang pertama",
@@ -1521,6 +1521,23 @@
   "spm_again": "Belum selesai? Tulis semula dalam {days} hari dan ia dibuka semula.",
   "spm_reason": "Anda menerima ini kerana meminta bantuan LynkSupport.",
   "msg_assistant": "Pembantu, bukan manusia",
-  "spm_open": "Permintaan anda"
+  "spm_open": "Permintaan anda",
+  "ln_title": "Pelajari skrin ini",
+  "ln_intro": "Pelajaran ringkas. Setiap bahagian skrin ini ditunjukkan mengikut giliran tanpa menekan apa pun.",
+  "ln_of": "Langkah {n} daripada {total}",
+  "ln_press": "Ini untuk ditekan.",
+  "ln_fill": "Ini diisi atau dipilih di sini.",
+  "ln_next": "Seterusnya",
+  "ln_back": "Kembali",
+  "ln_q_name": "Apakah itu {name}?",
+  "ln_q_paid": "Satu bayaran menunjukkan: {state}. Adakah wang itu muktamad?",
+  "ln_yes": "Ya",
+  "ln_no": "Tidak",
+  "ln_right": "Betul.",
+  "ln_wrong": "Kurang tepat. Jawapan yang betul telah ditanda.",
+  "ln_answer_first": "Pilih jawapan dahulu.",
+  "ln_done": "Kini anda kenal skrin ini. Anda boleh mengulang pelajaran ini mengikut keperluan anda.",
+  "ln_again": "Ulang",
+  "ln_finish": "Tamat"
  }
 }

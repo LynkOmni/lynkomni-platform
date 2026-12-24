@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
+ "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Lägg till den första",
@@ -1521,6 +1521,23 @@
   "spm_again": "Inte löst? Skriv igen inom {days} dagar så öppnas det på nytt.",
   "spm_reason": "Du får detta för att du bad LynkSupport om hjälp.",
   "msg_assistant": "Assistent, inte en människa",
-  "spm_open": "Dina ärenden"
+  "spm_open": "Dina ärenden",
+  "ln_title": "Lär dig den här skärmen",
+  "ln_intro": "En kort lektion. Den visar varje del av skärmen i tur och ordning och trycker inte på något.",
+  "ln_of": "Steg {n} av {total}",
+  "ln_press": "Den här trycker du på.",
+  "ln_fill": "Den här fyller du i, eller så väljer du här.",
+  "ln_next": "Nästa",
+  "ln_back": "Tillbaka",
+  "ln_q_name": "Vad är {name}?",
+  "ln_q_paid": "En betalning visar: {state}. Är pengarna slutgiltiga?",
+  "ln_yes": "Ja",
+  "ln_no": "Nej",
+  "ln_right": "Det stämmer.",
+  "ln_wrong": "Inte riktigt. Rätt svar är markerat.",
+  "ln_answer_first": "Välj ett svar först.",
+  "ln_done": "Nu kan du den här skärmen. Du kan göra om lektionen när som helst.",
+  "ln_again": "Gör om",
+  "ln_finish": "Avsluta"
  }
 }

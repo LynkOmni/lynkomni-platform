@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
+ "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
  "texts": {
   "account_menu": "Tài khoản",
   "action_add": "Thêm mục đầu tiên",
@@ -1521,6 +1521,23 @@
   "spm_again": "Chưa giải quyết xong? Viết lại trong vòng {days} ngày và yêu cầu sẽ mở lại.",
   "spm_reason": "Bạn nhận được thư này vì đã nhờ LynkSupport trợ giúp.",
   "msg_assistant": "Trợ lý, không phải người thật",
-  "spm_open": "Yêu cầu của bạn"
+  "spm_open": "Yêu cầu của bạn",
+  "ln_title": "Tìm hiểu màn hình này",
+  "ln_intro": "Một bài học ngắn. Bài học lần lượt chỉ từng phần của màn hình này và không nhấn gì cả.",
+  "ln_of": "Bước {n} trên {total}",
+  "ln_press": "Phần này để nhấn.",
+  "ln_fill": "Phần này để điền hoặc chọn tại đây.",
+  "ln_next": "Tiếp theo",
+  "ln_back": "Quay lại",
+  "ln_q_name": "{name} là gì?",
+  "ln_q_paid": "Một khoản thanh toán hiển thị: {state}. Tiền đã chắc chắn chưa?",
+  "ln_yes": "Có",
+  "ln_no": "Không",
+  "ln_right": "Đúng rồi.",
+  "ln_wrong": "Chưa hẳn. Câu trả lời đúng đã được đánh dấu.",
+  "ln_answer_first": "Hãy chọn một câu trả lời trước.",
+  "ln_done": "Giờ bạn đã biết màn hình này. Bạn có thể học lại bất cứ lúc nào.",
+  "ln_again": "Học lại",
+  "ln_finish": "Kết thúc"
  }
 }
