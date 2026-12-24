@@ -491,6 +491,7 @@
   "browser-frame": "page",
   "website": "page",
   "motion-driver-phone": "device",
+  "motion-drone-pilot": "device",
   "motion-crew-phone": "device",
   "motion-bridge": "device",
   "guard-monitoring-wall": "device",
