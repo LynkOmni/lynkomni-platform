@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-Z2egMEpmOFocfngUKPi289yZEvik+ry7icj+m/7zIpw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-K/lHyMHDViiqgapbq5AwocgnGsrx1B2/iC5N5wjUXfI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Partner Hub Connect on LynkPC</title>
 <meta name="description" content="Interactive emulator of LynkOmni's own staff screen at staff.lynkomni.com/partner-hub/connect: find who can provide a service in a country, request access, add keys to the secret store, test in the sandbox, record the contract, two approvals, go live and unplug.">
@@ -1939,12 +1939,12 @@ function identityPictureSvg(p, who, sizePx, dark) {
     const n = ++PIC_SEQ;
     return svg.replace(/lynk-assist-disc(-small)?/g, (m) => `${m}-${n}`);
 }
-let PAGE_PICS = null;
-function setIdentityPictures(p) { PAGE_PICS = p ?? null; }
+const pagePictures = () => (typeof DATA === "undefined" ? null : DATA?.brand?.identity ?? null);
 function identityMark(who, sizePx) {
-    if (!PAGE_PICS)
+    const p = pagePictures();
+    if (!p)
         return "";
-    const p = PAGE_PICS, one = (dark) => identityPictureSvg(p, who, sizePx, dark);
+    const one = (dark) => identityPictureSvg(p, who, sizePx, dark);
     return `<span class="idpic" data-who="${who}" data-brand-place="${who}-profile-picture" data-size="${sizePx}" aria-hidden="true">${who === "assistant" ? one(false) : `<span class="on-light">${one(false)}</span><span class="on-dark">${one(true)}</span>`}</span>`;
 }
 

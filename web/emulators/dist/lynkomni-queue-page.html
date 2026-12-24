@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-IsvGAqUzsZxmuBhCiuoUT8yLujcRcm/t7xarprJk5ZQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-F8Nt7/L4xvL2RIc/q0SFBKWoGVQPiUontJVvz2iMhl0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkQueue on Your Phone</title>
 <meta name="description" content="Interactive emulator of the LynkQueue page a person opens on their own phone, with no app and no account: see the wait, join the queue, follow the ticket, Running late and Leave queue, and the place's public queue page.">
@@ -2330,12 +2330,12 @@ function identityPictureSvg(p, who, sizePx, dark) {
     const n = ++PIC_SEQ;
     return svg.replace(/lynk-assist-disc(-small)?/g, (m) => `${m}-${n}`);
 }
-let PAGE_PICS = null;
-function setIdentityPictures(p) { PAGE_PICS = p ?? null; }
+const pagePictures = () => (typeof DATA === "undefined" ? null : DATA?.brand?.identity ?? null);
 function identityMark(who, sizePx) {
-    if (!PAGE_PICS)
+    const p = pagePictures();
+    if (!p)
         return "";
-    const p = PAGE_PICS, one = (dark) => identityPictureSvg(p, who, sizePx, dark);
+    const one = (dark) => identityPictureSvg(p, who, sizePx, dark);
     return `<span class="idpic" data-who="${who}" data-brand-place="${who}-profile-picture" data-size="${sizePx}" aria-hidden="true">${who === "assistant" ? one(false) : `<span class="on-light">${one(false)}</span><span class="on-dark">${one(true)}</span>`}</span>`;
 }
 
