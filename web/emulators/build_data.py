@@ -231,6 +231,22 @@ def brand_places():
     return out
 
 
+def identity_pictures():
+    """The two profile pictures a chat shows (CHAT IDENTITY, blueprint 119), from the brand places assistant-profile-picture and
+    support-profile-picture: the full and the small-size drawing of each, LynkSupport's in both themes. The size at which the
+    small one takes over is worked out by the brand module, so the screen never decides it."""
+    def small_until(sid):
+        sizes = sorted(brand.surface(sid)["sizesPx"])
+        return max([z for z in sizes if brand.picture(sid, "light", z).small] or [0])
+    a, sp = "assistant-profile-picture", "support-profile-picture"
+    big = max(brand.surface(a)["sizesPx"])
+    tiny = min(brand.surface(a)["sizesPx"])
+    return {"assistant": {"full": svg(brand.picture(a, "light", big).path), "small": svg(brand.picture(a, "light", tiny).path),
+                          "smallAtOrBelowPx": brand.manifest()["pictures"]["smallAtOrBelowPx"], "name": brand.picture(a, "light", big).accessible_name},
+            "support": {**{th: {"full": svg(brand.picture(sp, th, big).path), "small": svg(brand.picture(sp, th, tiny).path)} for th in ("light", "dark")},
+                        "smallAtOrBelowPx": small_until(sp), "name": brand.picture(sp, "light", big).accessible_name}}
+
+
 def entitlement(family, tier):
     out = {}
     for d in billing.FEATURES[family][: billing.SERVICES[family].index(tier) + 1]:
@@ -542,7 +558,9 @@ def main(emulator):
                   "receipt": svg(brand.for_surface("receipt-header", "light", printing=True).path),
                   "places": brand_places(),
                   # the browser tab icon (brand surface "favicon"): the light-theme emblem for light browsers, the dark-theme emblem for dark ones
-                  "favicon": {th: svg(brand.for_surface("favicon", th).path) for th in ("light", "dark")}},
+                  "favicon": {th: svg(brand.for_surface("favicon", th).path) for th in ("light", "dark")},
+                  # LynkAssist's and LynkSupport's profile pictures, on the pages that draw a chat (CHAT IDENTITY, blueprint 119)
+                  **({"identity": identity_pictures()} if imports_part(emulator, "chatview.ts") else {})},
         "pictures": {"offLight": svg(pic["light"].path), "offDark": svg(pic["dark"].path), "offAlt": pic["light"].alt,
                      # the LynkLetter picture fills the newsletter box of the main footer (no empty space), on pages that draw it
                      **({"newsLight": svg(visuals.get("spot-newsletter", "light").path), "newsDark": svg(visuals.get("spot-newsletter", "dark").path)} if "footer" in imported_modules(emulator) else {})},
