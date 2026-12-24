@@ -1230,6 +1230,13 @@
     "why"
    ],
    "note": "A software helper tried what it may not do; nothing happened. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckTrustChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "shown"
+   ],
+   "note": "A business chose which of its own passed checks its trust page shows: how many, never which. Moves into the contract with LynkCheck's contract version."
   }
  }
 }

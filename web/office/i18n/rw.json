@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "384059621c15951b33a1e794fcb986eae9eac6617d0207a98d7271efecbd0625",
+ "source_sha256": "cfe8a6448a4a829774dfad88549a90ea8ac9beb0a9d4bf9bec725145d9323b17",
  "texts": {
   "acl_accounts_added": "Konti {n} zongewemo.",
   "acl_accounts_how": "Ongeramo konti zose ukeneye: andika imwe kuri buri murongo, ongeramo imirongo, cyangwa uzishyiremo uzikuye ku mbonerahamwe.",
@@ -6090,6 +6090,7 @@
   "of_page_ck_desk": "Ibiro by’isuzuma",
   "of_page_ck_inspect": "Ubugenzuzi",
   "of_page_ck_scan": "Soma ugenzure",
+  "of_page_ck_trust": "Urupapuro rw'icyizere",
   "of_page_crm_abm": "Konti zigambiriwe",
   "of_page_crm_agents": "Abakozi ba AI ku bakiriya",
   "of_page_crm_cases": "Ibibazo",

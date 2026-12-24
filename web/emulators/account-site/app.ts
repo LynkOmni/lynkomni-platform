@@ -67,7 +67,9 @@ import type { PcLook } from "../../../ts/src/personchats.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { SavedShelf, spListHtml, spReadHtml } from "../../../ts/src/savedposts.js";
 import type { SpAnswer, SpLook } from "../../../ts/src/savedposts.js";
-import { MyChecks, myChecksHtml } from "../../../ts/src/mychecks.js";
+import { MyChecks, mcDoc, myChecksHtml } from "../../../ts/src/mychecks.js";
+import type { McLook } from "../../../ts/src/mychecks.js";
+import { deliverOutput, OUTPUT_KINDS } from "../../../ts/src/outputs.js";
 import { SP_SAMPLE } from "../../../ts/src/savedsample.generated.js";
 import type { BlSaved } from "../../../ts/src/bloglive.js";
 const HEADER_ROOM = { computer: 160, tablet: 160, phone: 160 } as const;   // px the shell header gives its brand place at each size; web-header shows the logo from 96 px (brand/surfaces.v1.json), so every size has room for it
@@ -399,7 +401,10 @@ const MCK = new MyChecks([
   { id: "c2", name: "Hillside Homes", handle: "hillside.homes", why: "mc_eg_home", months: 6, fee: 66, steps: [...mcPassed("identity"), { step: "address", result: "not_passed", fix: "recent_paper" }], reuse: [], state: "not_passed", looked: 2 },
   { id: "c3", name: "City Pharmacy", handle: "city.pharmacy", why: "mc_eg_job", months: 12, fee: 0, steps: mcPassed("identity", "right_to_work", "qualification"), reuse: [], state: "passed", looked: 3, until: mcDay(410) },
   { id: "c4", name: "Blue Bird School", handle: "bluebird.school", why: "mc_eg_job", months: 12, fee: 0, steps: [...mcPassed("identity"), { step: "child_clearance", result: "please_check" }], reuse: [], state: "review", looked: 1 },
-], () => mcDay(3), (c) => (c.id === "c3" ? mcDay(365) : null));
+], () => mcDay(3), (c) => (c.id === "c3" ? mcDay(365) : null),
+  { detail: "address", who: [{ id: "u1", name: "City Pharmacy" }, { id: "u2", name: "Hillside Homes" }], on: [] },
+  [{ kind: "check_request", at: mcDay(0), name: "Mama's Kitchen" }, { kind: "check_dispute_open", at: mcDay(-1), day: mcDay(3) }, { kind: "check_not_passed", at: mcDay(-6) }, { kind: "check_paper_ending", at: mcDay(-9), day: mcDay(21) }]);
+const mcLook = (): McLook => ({ t, esc, icon, prefix: "mc:", usd: spLook().usd, day: (iso) => dateOf(Date.parse(iso) / 1000) });
 const personLook = (): PersonLook => ({ t, icon, lang: isTest() ? "en" : S.lang });
 const turned = (): boolean => S.testSize === "phone_side" && S.size === "phone";      // TURN UPDATE 76.8: the phone turned sideways (844 by 390)
 const pageLayout = () => layoutFor(DEVICES, { interface: S.choice?.interface ?? "universal", ...(turned() ? { width: 844, height: 390 } : { width: { computer: 1280, tablet: 800, phone: 390 }[S.size] ?? 1280, height: { computer: 800, tablet: 1280, phone: 844 }[S.size] ?? 800 }) });
@@ -564,7 +569,7 @@ function page(): string {
     case "signin": return authSignIn();
     case "signup": return authSignUp();
     case "recover": return authRecover();
-    case "checks": return `${pageTitle("checks")}${myChecksHtml(MCK, { t, esc, icon, prefix: "mc:", usd: spLook().usd, day: (iso) => dateOf(Date.parse(iso) / 1000) })}`;
+    case "checks": return `${pageTitle("checks")}${myChecksHtml(MCK, mcLook())}`;
     case "saved": return `${pageTitle("saved")}<div class="sp">${SPV.open ? spReadHtml(spView(), spLook()) : spListHtml(spView(), spLook())}</div>`;
     case "scan": return `${pageTitle("scan")}${oneScanHtml(personLook(), { ...S.scan, online: S.link !== "offline", samples: SCAN_SAMPLES })}`;
     case "me": return `${pageTitle("me")}<div class="card"><h2>${esc(t("person_name"))}</h2><p class="muted"><span dir="ltr">@${esc(S.signUp.username || "grace.k")}</span></p><div class="lynkid-box"><span>${esc(maskId(LYNKID))}</span></div></div>${S.size === "computer" ? "" : `<div class="card pn-mecard">${placeMenu("list")}</div>`}`;
@@ -875,7 +880,7 @@ function act(a: string): void {
       if (what === "back") SPV.open = null;
       draw(); return;
     }
-    case "mc": { const [what = "", id = ""] = v.split(":"); MCK.act(what, id, S.link !== "offline"); draw(); return; }   // My checks: every act is the person's own
+    case "mc": { const [what = "", id = ""] = v.split(":"), out = OUTPUT_KINDS.find((x) => x === id); if (what === "out" && out) { deliverOutput(mcDoc(MCK, mcLook(), t("page_checks"), isTest() ? "en" : S.lang, document.querySelector("#display")?.getAttribute("dir") === "rtl" ? "rtl" : "ltr"), out); return; } MCK.act(what, id, S.link !== "offline"); draw(); return; }   // My checks: every act is the person's own
     case "scan": {
       const [what = "", x = ""] = v.split(":");
       if (what === "camera") { void camOn(); return; }
@@ -1131,7 +1136,7 @@ function init(): void {
     if (el.dataset["in"] === "pn:code") { S.scan.text = el.value; return; }
     if (el.id === "usernameIn") { act(`username:${el.value}`); const inp = $<HTMLInputElement>("#usernameIn"); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
   });
-  $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["act"]?.startsWith("toggle:")) act(el.dataset["act"]); });
+  $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (/^(toggle|mc):/.test(el.dataset["act"] ?? "")) act(el.dataset["act"]!); });   // a tick acts once, on change
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && !(e.target as HTMLElement).matches("input,select,textarea")) { e.preventDefault(); act("shell:search"); }
     if (e.key === "Enter" && (e.target as HTMLElement).dataset?.["in"] === "chat") { e.preventDefault(); S.pcDraft = (e.target as HTMLInputElement).value; pcSend(); return; }

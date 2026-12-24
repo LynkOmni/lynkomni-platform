@@ -1049,5 +1049,39 @@
  "plan_told_percent": [
   80,
   100
- ]
+ ],
+ "trust": {
+  "rule": "A business's trust page shows only checks that passed, are still good and that the business itself chose to show: what was checked and until when, never a number, a paper or a person. A check that ends leaves the page the same day by itself. The list of checked issuers names organisations that issue papers and results: each has passed the registered business check, and two people at LynkOmni looked at its proof that it issues what it says. Nothing here is a score or a promise of how a business will act, and not being on it says nothing bad.",
+  "may_show": [
+   "registry",
+   "licence",
+   "insurance",
+   "tax_number",
+   "bank_account"
+  ],
+  "never_show": {
+   "owners": "it names people",
+   "screening": "a watch list check is never shown to others"
+  },
+  "issuers": {
+   "kinds": [
+    "university",
+    "school",
+    "training_centre",
+    "exam_board",
+    "licensing_body",
+    "public_body",
+    "other"
+   ],
+   "needs": "registry",
+   "staff_yes": 2,
+   "refuse_reasons": [
+    "proof_unclear",
+    "not_an_issuer",
+    "asked_again_too_soon"
+   ]
+  },
+  "page": "shop.lynkomni.com/(username)/check",
+  "directory": "shop.lynkomni.com/explore/issuers"
+ }
 }

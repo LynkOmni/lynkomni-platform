@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "384059621c15951b33a1e794fcb986eae9eac6617d0207a98d7271efecbd0625",
+ "source_sha256": "cfe8a6448a4a829774dfad88549a90ea8ac9beb0a9d4bf9bec725145d9323b17",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -6090,6 +6090,7 @@
   "of_page_ck_desk": "Prüftisch",
   "of_page_ck_inspect": "Kontrollen",
   "of_page_ck_scan": "Scannen und prüfen",
+  "of_page_ck_trust": "Vertrauensseite",
   "of_page_crm_abm": "Zielaccounts",
   "of_page_crm_agents": "KI-Agenten bei Kunden",
   "of_page_crm_cases": "Fälle",

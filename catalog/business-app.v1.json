@@ -906,7 +906,8 @@
     "ck_desk",
     "ck_all",
     "ck_scan",
-    "ck_inspect"
+    "ck_inspect",
+    "ck_trust"
    ],
    "path": "/check"
   },

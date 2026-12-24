@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "384059621c15951b33a1e794fcb986eae9eac6617d0207a98d7271efecbd0625",
+ "source_sha256": "cfe8a6448a4a829774dfad88549a90ea8ac9beb0a9d4bf9bec725145d9323b17",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -6090,6 +6090,7 @@
   "of_page_ck_desk": "Granskningsbord",
   "of_page_ck_inspect": "Inspektioner",
   "of_page_ck_scan": "Skanna och kontrollera",
+  "of_page_ck_trust": "Förtroendesida",
   "of_page_crm_abm": "Målkonton",
   "of_page_crm_agents": "AI-agenter hos kunder",
   "of_page_crm_cases": "Fall",

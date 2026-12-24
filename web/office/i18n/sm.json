@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "384059621c15951b33a1e794fcb986eae9eac6617d0207a98d7271efecbd0625",
+ "source_sha256": "cfe8a6448a4a829774dfad88549a90ea8ac9beb0a9d4bf9bec725145d9323b17",
  "texts": {
   "acl_accounts_added": "Ua faaopoopo teugatupe e {n}.",
   "acl_accounts_how": "Faaopoopo teugatupe e tele e te manaʻomia: tusi taitasi i se laina, faaopoopo laina, pe faapipii mai se laupepa fuainumera.",
@@ -6090,6 +6090,7 @@
   "of_page_ck_desk": "Laulau iloilo",
   "of_page_ck_inspect": "Asiasiga",
   "of_page_ck_scan": "Sikeni ma siaki",
+  "of_page_ck_trust": "Itulau o le faʻatuatuaina",
   "of_page_crm_abm": "Tala faʻapisinisi faʻamoemoeina",
   "of_page_crm_agents": "Sui AI i luga o tagata faʻatau",
   "of_page_crm_cases": "Mataupu",

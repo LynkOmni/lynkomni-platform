@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "384059621c15951b33a1e794fcb986eae9eac6617d0207a98d7271efecbd0625",
+ "source_sha256": "cfe8a6448a4a829774dfad88549a90ea8ac9beb0a9d4bf9bec725145d9323b17",
  "texts": {
   "acl_accounts_added": "Προστέθηκαν {n} λογαριασμοί.",
   "acl_accounts_how": "Προσθέστε όσους λογαριασμούς χρειάζεστε: πληκτρολογήστε τον καθένα σε μια γραμμή, προσθέστε γραμμές ή επικολλήστε τους από υπολογιστικό φύλλο.",
@@ -6090,6 +6090,7 @@
   "of_page_ck_desk": "Γραφείο εξέτασης",
   "of_page_ck_inspect": "Επιθεωρήσεις",
   "of_page_ck_scan": "Σάρωση και έλεγχος",
+  "of_page_ck_trust": "Σελίδα εμπιστοσύνης",
   "of_page_crm_abm": "Λογαριασμοί-στόχοι",
   "of_page_crm_agents": "Πράκτορες ΤΝ στους πελάτες",
   "of_page_crm_cases": "Περιπτώσεις",

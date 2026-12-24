@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "384059621c15951b33a1e794fcb986eae9eac6617d0207a98d7271efecbd0625",
+ "source_sha256": "cfe8a6448a4a829774dfad88549a90ea8ac9beb0a9d4bf9bec725145d9323b17",
  "texts": {
   "acl_accounts_added": "{n} חשבונות צוגעלייגט.",
   "acl_accounts_how": "לייגט צו אַזוי פֿיל חשבונות ווי איר דאַרפֿט: שרײַבט איינעם אין יעדער שורה, לייגט צו שורות, אָדער קלעפּט זיי אַרײַן פֿון אַ טאַבעלע.",
@@ -6090,6 +6090,7 @@
   "of_page_ck_desk": "איבערקוק־טיש",
   "of_page_ck_inspect": "אינספּעקציעס",
   "of_page_ck_scan": "סקענען און קאָנטראָלירן",
+  "of_page_ck_trust": "צוטרוי־זײַט",
   "of_page_crm_abm": "ציל־חשבונות",
   "of_page_crm_agents": "קי־אַגענטן ביי קונים",
   "of_page_crm_cases": "פֿאַלן",

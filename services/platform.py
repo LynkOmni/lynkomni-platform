@@ -112,7 +112,9 @@ class Platform(_Base):
         from services.check_papers import CheckPapers
         from services.check_sealed import CheckSealed
         s.check_papers, s.check_sealed = CheckPapers(s), CheckSealed(s)      # LynkCheck's papers, badges, access reviews and inspections; sealed bids and fair draws
+        from services.check_trust import CheckTrust
         from services.check_watch import CheckWatch
+        s.check_trust = CheckTrust(s)                         # LynkCheck's trust page and the list of checked issuers (117.8, 117.10)
         from services.check_automations import register as register_check_7
         s.check_watch = CheckWatch(s)                         # LynkCheck's re-checks, registry changes, updates told once and software helpers
         register_check_7(s.flow, s)                           # LynkCheck's automations (blueprint 117.11)

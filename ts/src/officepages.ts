@@ -20,7 +20,7 @@ export const OFFICE_PAGES: Record<OfficeService, readonly { id: string; slot: st
   lynkflow: [{ id: "fw_flows", slot: "overview" }, { id: "fw_builder", slot: "list" }, { id: "fw_runs", slot: "list" }, { id: "fw_tests", slot: "list" }, { id: "fw_dead", slot: "list" }, { id: "fw_log", slot: "reports" }],
   lynkgrow: [{ id: "gr_campaigns", slot: "overview" }, { id: "gr_journey", slot: "list" }, { id: "gr_audience", slot: "list" }, { id: "gr_email", slot: "settings" }, { id: "gr_results", slot: "reports" }, { id: "gr_pages", slot: "list" }, { id: "gr_forms", slot: "list" }, { id: "gr_abm", slot: "list" }, { id: "gr_brand", slot: "settings" }, { id: "crm_same_person", slot: "list" }, { id: "crm_data_use", slot: "settings" }, { id: "crm_privacy", slot: "list" }],
   // LynkCheck (section 7, Johnny's CHK-01 to CHK-20): works on its own
-  lynkcheck: [{ id: "ck_desk", slot: "overview" }, { id: "ck_all", slot: "list" }, { id: "ck_scan", slot: "list" }, { id: "ck_inspect", slot: "list" }],
+  lynkcheck: [{ id: "ck_desk", slot: "overview" }, { id: "ck_all", slot: "list" }, { id: "ck_scan", slot: "list" }, { id: "ck_inspect", slot: "list" }, { id: "ck_trust", slot: "list" }],
 };
 export const OFFICE_PATHS: Record<OfficeService, string> = { lynkacc: "/accounting", lynkinv: "/invoicing", lynkcrm: "/crm", lynkstat: "/analytics", lynkchat: "/chat", lynksurvey: "/survey", lynkassist: "/assistant", lynkflow: "/business/automations", lynkgrow: "/marketing/campaigns", lynkcheck: "/check" };
 export type WorkService = "lynkhr" | "lynkproject" | "lynkfiles";
