@@ -290,6 +290,10 @@ def brand_places():
     return out
 
 
+#: Pages without a chat of their own whose notifications, emails or help still carry one of the two pictures (CHAT IDENTITY 119).
+PICTURE_PAGES = ("browser-frame", "help-center")
+
+
 def identity_pictures():
     """The two profile pictures a chat shows (CHAT IDENTITY, blueprint 119), from the brand places assistant-profile-picture and
     support-profile-picture: the full and the small-size drawing of each, LynkSupport's in both themes. The size at which the
@@ -651,7 +655,7 @@ def main(emulator):
                   # the browser tab icon (brand surface "favicon"): the light-theme emblem for light browsers, the dark-theme emblem for dark ones
                   "favicon": {th: svg(brand.for_surface("favicon", th).path) for th in ("light", "dark")},
                   # LynkAssist's and LynkSupport's profile pictures, on the pages that draw a chat (CHAT IDENTITY, blueprint 119)
-                  **({"identity": identity_pictures()} if imports_part(emulator, "chatview.ts") or "setIdentityPictures(DATA" in imported_sources(emulator) else {})},
+                  **({"identity": identity_pictures()} if imports_part(emulator, "chatview.ts") or emulator in PICTURE_PAGES else {})},
         "pictures": {"offLight": svg(pic["light"].path), "offDark": svg(pic["dark"].path), "offAlt": pic["light"].alt,
                      # the LynkLetter picture fills the newsletter box of the main footer (no empty space), on pages that draw it
                      **({"newsLight": svg(visuals.get("spot-newsletter", "light").path), "newsDark": svg(visuals.get("spot-newsletter", "dark").path)} if "footer" in imported_modules(emulator) else {})},

@@ -1,13 +1,13 @@
 /** The two pictures outside the chat, and one conversation for both sides (CHAT IDENTITY, blueprint 119; build section 6). */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { setIdentityPictures } from "../src/brand.js";
 import { banner, bell, mailPart, messagesList } from "../src/notify.js";
 import { supportMail } from "../src/supportmail.js";
 import { MESSAGES } from "../src/parts.generated.js";
 
 const t = (k: string, v: Record<string, string | number> = {}): string => [k, ...Object.values(v)].join(" "), icon = (id: string): string => `[${id}]`;
 const pics = { assistant: { full: "<svg>AF</svg>", small: "<svg>AS</svg>", smallAtOrBelowPx: 24, name: "LynkAssist" }, support: { light: { full: "<svg>LF</svg>", small: "<svg>LS</svg>" }, dark: { full: "<svg>DF</svg>", small: "<svg>DS</svg>" }, smallAtOrBelowPx: 28, name: "LynkSupport" } };
+const setIdentityPictures = (p: unknown): void => { (globalThis as { DATA?: unknown }).DATA = p ? { brand: { identity: p } } : undefined; };   // what the build writes into a page
 const list = (kind: string): string => bell([{ nid: "1", kind, title: "x", at: 5 }], { filter: "all", lastOpened: 0, areas: [] }, t, icon, () => "");
 
 test("a line from LynkAssist or LynkSupport carries its picture; every other line keeps its icon", () => {

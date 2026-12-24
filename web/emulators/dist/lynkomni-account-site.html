@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-W+YMumGiaaqS/mKljJgopC2TJlBsqoHsKZCiZaDBw1c='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-JT427ril5LCKF7io3Ymvps8tP1uzVd5SWrJqKC8dzNQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -3233,12 +3233,12 @@ function identityPictureSvg(p, who, sizePx, dark) {
     const n = ++PIC_SEQ;
     return svg.replace(/lynk-assist-disc(-small)?/g, (m) => `${m}-${n}`);
 }
-let PAGE_PICS = null;
-function setIdentityPictures(p) { PAGE_PICS = p ?? null; }
+const pagePictures = () => (typeof DATA === "undefined" ? null : DATA?.brand?.identity ?? null);
 function identityMark(who, sizePx) {
-    if (!PAGE_PICS)
+    const p = pagePictures();
+    if (!p)
         return "";
-    const p = PAGE_PICS, one = (dark) => identityPictureSvg(p, who, sizePx, dark);
+    const one = (dark) => identityPictureSvg(p, who, sizePx, dark);
     return `<span class="idpic" data-who="${who}" data-brand-place="${who}-profile-picture" data-size="${sizePx}" aria-hidden="true">${who === "assistant" ? one(false) : `<span class="on-light">${one(false)}</span><span class="on-dark">${one(true)}</span>`}</span>`;
 }
 
@@ -11788,7 +11788,7 @@ const CHAT = { "kinds": { "customer_business": { "side": "internal", "between": 
 
 const chEsc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 let CH_PICS = null;
-function setChatPictures(p) { CH_PICS = p ?? null; setIdentityPictures(p); }
+function setChatPictures(p) { CH_PICS = p ?? null; }
 function chatPictureHtml(reg, who, place) {
     const pic = identityPicture(reg, who, place);
     if (!pic || !CH_PICS)
