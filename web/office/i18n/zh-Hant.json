@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
+ "source_sha256": "2d96597bcd2ec41fc4df8ae4cc0b0235b4e5a195e1c35319a3a6f7aa33c562b3",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -8796,6 +8796,16 @@
   "gr_guard_domain": "活動已自動暫停：傳送網域缺少一筆記錄。請檢查網域，然後繼續。",
   "gr_log_resubscribed": "重新訂閱",
   "gr_skip_same_person": "同一個人，已傳送",
-  "gr_why_test_phone": "若要測試簡訊，請在測試名單中加入電話號碼。"
+  "gr_why_test_phone": "若要測試簡訊，請在測試名單中加入電話號碼。",
+  "cc_follows": "延續先前的對話",
+  "cc_leave": "已離開團隊",
+  "cc_masked": "已隱藏一個卡號或代碼。",
+  "cc_nobody": "目前這裡沒有人能接手這些對話",
+  "cc_nobody_group": "這個團隊裡沒有人",
+  "cc_nobody_language": "這裡沒有人會說這種語言",
+  "cc_nobody_rule": "請加入會該語言或技能的人，或轉交給其他團隊。",
+  "cc_nobody_skill": "這裡沒有人具備所需技能",
+  "cc_ok_left": "已完成。回到佇列的對話：{n}。",
+  "cc_ok_newer": "已傳送。在此期間客戶又寫了訊息。仍待回覆：{n}。"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
+ "source_sha256": "2d96597bcd2ec41fc4df8ae4cc0b0235b4e5a195e1c35319a3a6f7aa33c562b3",
  "texts": {
   "acl_accounts_added": "Dodano kont: {n}.",
   "acl_accounts_how": "Dodaj tyle kont, ile potrzebujesz: wpisz po jednym w wierszu, dodaj wiersze lub wklej je z arkusza kalkulacyjnego.",
@@ -8796,6 +8796,16 @@
   "gr_guard_domain": "Kampania wstrzymała się sama: domena wysyłkowa straciła wpis. Sprawdź domenę, a potem wznów.",
   "gr_log_resubscribed": "Zapisany ponownie",
   "gr_skip_same_person": "Ta sama osoba, już wysłano",
-  "gr_why_test_phone": "Aby przetestować SMS, dodaj numer telefonu do listy testowej."
+  "gr_why_test_phone": "Aby przetestować SMS, dodaj numer telefonu do listy testowej.",
+  "cc_follows": "Kontynuacja wcześniejszej rozmowy",
+  "cc_leave": "Nie jest już w zespole",
+  "cc_masked": "Ukryto numer karty lub kod.",
+  "cc_nobody": "Nikt tutaj nie może ich jeszcze przejąć",
+  "cc_nobody_group": "W tym zespole nikogo nie ma",
+  "cc_nobody_language": "Nikt tutaj nie mówi w tym języku",
+  "cc_nobody_rule": "Dodaj osobę z tym językiem lub umiejętnością albo przekaż je innemu zespołowi.",
+  "cc_nobody_skill": "Nikt tutaj nie ma potrzebnej umiejętności",
+  "cc_ok_left": "Gotowe. Rozmowy z powrotem w kolejce: {n}.",
+  "cc_ok_newer": "Wysłano. Klient w międzyczasie napisał ponownie. Do odpowiedzi zostało: {n}."
  }
 }

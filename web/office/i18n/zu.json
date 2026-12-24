@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
+ "source_sha256": "2d96597bcd2ec41fc4df8ae4cc0b0235b4e5a195e1c35319a3a6f7aa33c562b3",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -8796,6 +8796,16 @@
   "gr_guard_domain": "Uzimise ngokwawo: isizinda sokuthumela silahlekelwe irekhodi. Hlola isizinda, bese uqhubeka.",
   "gr_log_resubscribed": "Ubhalise futhi",
   "gr_skip_same_person": "Umuntu ofanayo, sekuthunyelwe",
-  "gr_why_test_phone": "Engeza inombolo yocingo ohlwini lwakho lokuhlola ukuze uhlole umlayezo obhaliwe."
+  "gr_why_test_phone": "Engeza inombolo yocingo ohlwini lwakho lokuhlola ukuze uhlole umlayezo obhaliwe.",
+  "cc_follows": "Iqhubeka nengxoxo yangaphambili",
+  "cc_leave": "Ulishiyile ithimba",
+  "cc_masked": "Inombolo yekhadi noma ikhodi ifihliwe.",
+  "cc_nobody": "Akekho lapha ongazithatha okwamanje",
+  "cc_nobody_group": "Akekho muntu kuleli thimba",
+  "cc_nobody_language": "Akekho lapha okhuluma lolu limi",
+  "cc_nobody_rule": "Engeza umuntu onolimi noma ikhono, noma uzidlulisele kwelinye ithimba.",
+  "cc_nobody_skill": "Akekho lapha onekhono elidingekayo",
+  "cc_ok_left": "Kwenziwe. Izingxoxo ezibuyele kulayini: {n}.",
+  "cc_ok_newer": "Kuthunyelwe. Ikhasimende libhale futhi phakathi naleso sikhathi. Okusamele kuphendulwe: {n}."
  }
 }

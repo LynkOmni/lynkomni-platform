@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
+ "source_sha256": "2d96597bcd2ec41fc4df8ae4cc0b0235b4e5a195e1c35319a3a6f7aa33c562b3",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -8796,6 +8796,16 @@
   "gr_guard_domain": "Den pausade sig själv: avsändardomänen har förlorat en post. Kontrollera domänen och återuppta sedan.",
   "gr_log_resubscribed": "Prenumererar igen",
   "gr_skip_same_person": "Samma person, redan skickat",
-  "gr_why_test_phone": "Lägg till ett telefonnummer i testlistan för att testa ett sms."
+  "gr_why_test_phone": "Lägg till ett telefonnummer i testlistan för att testa ett sms.",
+  "cc_follows": "Fortsätter ett tidigare samtal",
+  "cc_leave": "Har lämnat teamet",
+  "cc_masked": "Ett kortnummer eller en kod doldes.",
+  "cc_nobody": "Ingen här kan ta dessa ännu",
+  "cc_nobody_group": "Det finns ingen i detta team",
+  "cc_nobody_language": "Ingen här talar detta språk",
+  "cc_nobody_rule": "Lägg till någon med språket eller färdigheten, eller lämna dem till ett annat team.",
+  "cc_nobody_skill": "Ingen här har den färdighet som behövs",
+  "cc_ok_left": "Klart. Samtal tillbaka i kön: {n}.",
+  "cc_ok_newer": "Skickat. Kunden skrev igen under tiden. Kvar att besvara: {n}."
  }
 }

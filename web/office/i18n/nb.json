@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
+ "source_sha256": "2d96597bcd2ec41fc4df8ae4cc0b0235b4e5a195e1c35319a3a6f7aa33c562b3",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -8796,6 +8796,16 @@
   "gr_guard_domain": "Den satte seg selv på pause: avsenderdomenet har mistet en oppføring. Sjekk domenet, og fortsett deretter.",
   "gr_log_resubscribed": "Meldt på igjen",
   "gr_skip_same_person": "Samme person, allerede sendt",
-  "gr_why_test_phone": "Legg til et telefonnummer i testlisten for å teste en SMS."
+  "gr_why_test_phone": "Legg til et telefonnummer i testlisten for å teste en SMS.",
+  "cc_follows": "Fortsetter en tidligere samtale",
+  "cc_leave": "Har forlatt teamet",
+  "cc_masked": "Et kortnummer eller en kode ble skjult.",
+  "cc_nobody": "Ingen her kan ta disse ennå",
+  "cc_nobody_group": "Det er ingen i dette teamet",
+  "cc_nobody_language": "Ingen her snakker dette språket",
+  "cc_nobody_rule": "Legg til noen med språket eller ferdigheten, eller gi dem til et annet team.",
+  "cc_nobody_skill": "Ingen her har ferdigheten som trengs",
+  "cc_ok_left": "Ferdig. Samtaler tilbake i køen: {n}.",
+  "cc_ok_newer": "Sendt. Kunden skrev igjen i mellomtiden. Gjenstår å svare på: {n}."
  }
 }

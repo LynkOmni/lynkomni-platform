@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
+ "source_sha256": "2d96597bcd2ec41fc4df8ae4cc0b0235b4e5a195e1c35319a3a6f7aa33c562b3",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -8796,6 +8796,16 @@
   "gr_guard_domain": "Chiến dịch tự tạm dừng: tên miền gửi bị mất một bản ghi. Hãy kiểm tra tên miền rồi tiếp tục.",
   "gr_log_resubscribed": "Đã đăng ký lại",
   "gr_skip_same_person": "Cùng một người, đã gửi rồi",
-  "gr_why_test_phone": "Thêm số điện thoại vào danh sách thử để thử tin nhắn SMS."
+  "gr_why_test_phone": "Thêm số điện thoại vào danh sách thử để thử tin nhắn SMS.",
+  "cc_follows": "Tiếp nối một cuộc trò chuyện trước",
+  "cc_leave": "Đã rời nhóm",
+  "cc_masked": "Đã ẩn một số thẻ hoặc mã.",
+  "cc_nobody": "Chưa ai ở đây có thể nhận những cuộc này",
+  "cc_nobody_group": "Không có ai trong nhóm này",
+  "cc_nobody_language": "Không ai ở đây nói ngôn ngữ này",
+  "cc_nobody_rule": "Hãy thêm người biết ngôn ngữ hoặc có kỹ năng đó, hoặc chuyển cho nhóm khác.",
+  "cc_nobody_skill": "Không ai ở đây có kỹ năng cần thiết",
+  "cc_ok_left": "Xong. Cuộc trò chuyện quay lại hàng chờ: {n}.",
+  "cc_ok_newer": "Đã gửi. Trong lúc đó khách hàng lại viết. Còn phải trả lời: {n}."
  }
 }

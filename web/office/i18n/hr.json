@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
+ "source_sha256": "2d96597bcd2ec41fc4df8ae4cc0b0235b4e5a195e1c35319a3a6f7aa33c562b3",
  "texts": {
   "acl_accounts_added": "Dodano konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta trebate: upišite svaki u redak, dodajte retke ili ih zalijepite iz proračunske tablice.",
@@ -8796,6 +8796,16 @@
   "gr_guard_domain": "Kampanja se sama pauzirala: domena za slanje izgubila je zapis. Provjerite domenu, zatim nastavite.",
   "gr_log_resubscribed": "Ponovno prijavljen",
   "gr_skip_same_person": "Ista osoba, već poslano",
-  "gr_why_test_phone": "Dodajte telefonski broj na popis za testiranje kako biste isprobali SMS."
+  "gr_why_test_phone": "Dodajte telefonski broj na popis za testiranje kako biste isprobali SMS.",
+  "cc_follows": "Nastavlja raniji razgovor",
+  "cc_leave": "Napustio je tim",
+  "cc_masked": "Broj kartice ili kod je skriven.",
+  "cc_nobody": "Ovdje ih još nitko ne može preuzeti",
+  "cc_nobody_group": "U ovom timu nema nikoga",
+  "cc_nobody_language": "Ovdje nitko ne govori ovaj jezik",
+  "cc_nobody_rule": "Dodajte nekoga s tim jezikom ili vještinom ili ih predajte drugom timu.",
+  "cc_nobody_skill": "Ovdje nitko nema potrebnu vještinu",
+  "cc_ok_left": "Gotovo. Razgovori vraćeni u red: {n}.",
+  "cc_ok_newer": "Poslano. Klijent je u međuvremenu ponovno pisao. Još za odgovoriti: {n}."
  }
 }

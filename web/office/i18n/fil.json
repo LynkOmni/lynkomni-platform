@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
+ "source_sha256": "2d96597bcd2ec41fc4df8ae4cc0b0235b4e5a195e1c35319a3a6f7aa33c562b3",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -8796,6 +8796,16 @@
   "gr_guard_domain": "Kusa itong huminto: nawalan ng record ang domain na pinagpapadalhan. Suriin ang domain, saka ituloy.",
   "gr_log_resubscribed": "Nag-subscribe muli",
   "gr_skip_same_person": "Iisang tao, naipadala na",
-  "gr_why_test_phone": "Magdagdag ng numero ng telepono sa listahan ng pagsubok para masubukan ang text."
+  "gr_why_test_phone": "Magdagdag ng numero ng telepono sa listahan ng pagsubok para masubukan ang text.",
+  "cc_follows": "Karugtong ng naunang usapan",
+  "cc_leave": "Umalis na sa team",
+  "cc_masked": "May itinagong numero ng card o code.",
+  "cc_nobody": "Wala pang makakakuha ng mga ito rito",
+  "cc_nobody_group": "Walang tao sa team na ito",
+  "cc_nobody_language": "Walang nagsasalita ng wikang ito rito",
+  "cc_nobody_rule": "Magdagdag ng taong may ganitong wika o kasanayan, o ipasa ang mga ito sa ibang team.",
+  "cc_nobody_skill": "Walang may kailangang kasanayan dito",
+  "cc_ok_left": "Tapos na. Mga usapang bumalik sa pila: {n}.",
+  "cc_ok_newer": "Naipadala na. Sumulat muli ang customer habang tumatagal. Sasagutin pa: {n}."
  }
 }

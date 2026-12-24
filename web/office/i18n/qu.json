@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
+ "source_sha256": "2d96597bcd2ec41fc4df8ae4cc0b0235b4e5a195e1c35319a3a6f7aa33c562b3",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -8796,6 +8796,16 @@
   "gr_guard_domain": "Kikillanmanta sayarun: apachiq dominiom huk qillqata chinkachirun. Dominiota qaway, chaymanta hinallataq ruray.",
   "gr_log_resubscribed": "Wakmanta qillqakusqa",
   "gr_skip_same_person": "Kikin runa, ñam apachisqaña",
-  "gr_why_test_phone": "Willakuyta pruebanaykipaq, pruebana listaykiman telefono yupayta yapay."
+  "gr_why_test_phone": "Willakuyta pruebanaykipaq, pruebana listaykiman telefono yupayta yapay.",
+  "cc_follows": "Ñawpaq rimanakuyta qatiq",
+  "cc_leave": "Huñumanta lluqsirqaña",
+  "cc_masked": "Tarjeta yupay utaq pakasqa yupay pakasqaña.",
+  "cc_nobody": "Kaypiqa manaraqmi pipas kaykunata hapiyta atinchu",
+  "cc_nobody_group": "Kay huñupiqa manam pipas kanchu",
+  "cc_nobody_language": "Kaypiqa manam pipas kay simita rimanchu",
+  "cc_nobody_rule": "Chay simiyuq utaq yachayniyuq runata yapay, utaq huk huñuman quy.",
+  "cc_nobody_skill": "Kaypiqa manam pipapas munasqa yachaynin kanchu",
+  "cc_ok_left": "Tukusqaña. Fila nisqaman kutiq rimanakuykuna: {n}.",
+  "cc_ok_newer": "Kachasqaña. Chaykamaqa rantiqqa yapamanta qillqamurqa. Kutichinapaqraq: {n}."
  }
 }

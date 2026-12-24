@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
+ "source_sha256": "2d96597bcd2ec41fc4df8ae4cc0b0235b4e5a195e1c35319a3a6f7aa33c562b3",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -8796,6 +8796,16 @@
   "gr_guard_domain": "Elle s’est mise en pause d’elle-même : le domaine d’envoi a perdu un enregistrement. Vérifiez le domaine, puis reprenez.",
   "gr_log_resubscribed": "Réinscrit",
   "gr_skip_same_person": "Même personne, déjà envoyé",
-  "gr_why_test_phone": "Ajoutez un numéro de téléphone à votre liste de test pour tester un SMS."
+  "gr_why_test_phone": "Ajoutez un numéro de téléphone à votre liste de test pour tester un SMS.",
+  "cc_follows": "Suite d’une conversation précédente",
+  "cc_leave": "A quitté l’équipe",
+  "cc_masked": "Un numéro de carte ou un code a été masqué.",
+  "cc_nobody": "Personne ici ne peut encore les prendre",
+  "cc_nobody_group": "Il n’y a personne dans cette équipe",
+  "cc_nobody_language": "Personne ici ne parle cette langue",
+  "cc_nobody_rule": "Ajoutez quelqu’un qui a la langue ou la compétence, ou confiez-les à une autre équipe.",
+  "cc_nobody_skill": "Personne ici n’a la compétence nécessaire",
+  "cc_ok_left": "C’est fait. Conversations remises dans la file : {n}.",
+  "cc_ok_newer": "Envoyé. Le client a réécrit entre-temps. Encore à répondre : {n}."
  }
 }

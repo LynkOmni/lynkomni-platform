@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
+ "source_sha256": "2d96597bcd2ec41fc4df8ae4cc0b0235b4e5a195e1c35319a3a6f7aa33c562b3",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -8796,6 +8796,16 @@
   "gr_guard_domain": "Kendiliğinden duraklatıldı: gönderim alan adı bir kaydını kaybetti. Alan adını kontrol edin, sonra sürdürün.",
   "gr_log_resubscribed": "Yeniden abone oldu",
   "gr_skip_same_person": "Aynı kişi, zaten gönderildi",
-  "gr_why_test_phone": "Kısa mesajı denemek için test listenize bir telefon numarası ekleyin."
+  "gr_why_test_phone": "Kısa mesajı denemek için test listenize bir telefon numarası ekleyin.",
+  "cc_follows": "Önceki bir görüşmenin devamı",
+  "cc_leave": "Ekipten ayrıldı",
+  "cc_masked": "Bir kart numarası veya kod gizlendi.",
+  "cc_nobody": "Burada bunları alabilecek kimse henüz yok",
+  "cc_nobody_group": "Bu ekipte kimse yok",
+  "cc_nobody_language": "Burada kimse bu dili konuşmuyor",
+  "cc_nobody_rule": "Bu dili veya beceriyi bilen birini ekleyin ya da başka bir ekibe devredin.",
+  "cc_nobody_skill": "Burada kimsede gereken beceri yok",
+  "cc_ok_left": "Tamamlandı. Sıraya dönen görüşmeler: {n}.",
+  "cc_ok_newer": "Gönderildi. Müşteri bu arada yeniden yazdı. Yanıtlanacak: {n}."
  }
 }

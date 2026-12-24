@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
+ "source_sha256": "2d96597bcd2ec41fc4df8ae4cc0b0235b4e5a195e1c35319a3a6f7aa33c562b3",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -8796,6 +8796,16 @@
   "gr_guard_domain": "Ó dá ara rẹ̀ dúró: orúkọ-ìkápá ìfiránṣẹ́ ti pàdánù àkọsílẹ̀ kan. Yẹ orúkọ-ìkápá náà wò, lẹ́yìn náà tẹ̀síwájú.",
   "gr_log_resubscribed": "Ó tún forúkọ sílẹ̀",
   "gr_skip_same_person": "Ẹni kan náà ni, a ti fi ránṣẹ́",
-  "gr_why_test_phone": "Fi nọ́ńbà fóònù kan kún àkójọ ìdánwò rẹ láti dán ọ̀rọ̀ SMS wò."
+  "gr_why_test_phone": "Fi nọ́ńbà fóònù kan kún àkójọ ìdánwò rẹ láti dán ọ̀rọ̀ SMS wò.",
+  "cc_follows": "Ìtẹ̀síwájú ìjíròrò ìṣáájú",
+  "cc_leave": "Ti kúrò nínú ẹgbẹ́",
+  "cc_masked": "A ti fi nọ́ńbà káàdì tàbí kóòdù pamọ́.",
+  "cc_nobody": "Kò tíì sí ẹni tó lè gba ìwọ̀nyí níbí",
+  "cc_nobody_group": "Kò sí ẹnikẹ́ni nínú ẹgbẹ́ yìí",
+  "cc_nobody_language": "Kò sí ẹni tó ń sọ èdè yìí níbí",
+  "cc_nobody_rule": "Fi ẹnìkan tó ní èdè tàbí ìmọ̀ náà kún un, tàbí fà wọ́n lé ẹgbẹ́ mìíràn lọ́wọ́.",
+  "cc_nobody_skill": "Kò sí ẹni tó ní ìmọ̀ tí a nílò níbí",
+  "cc_ok_left": "Ó ti parí. Àwọn ìjíròrò tó padà sórí ìlà: {n}.",
+  "cc_ok_newer": "A ti fi ránṣẹ́. Oníbàárà tún kọ̀wé láàárín àkókò náà. Ó kù láti dáhùn: {n}."
  }
 }

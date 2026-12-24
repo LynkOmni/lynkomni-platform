@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
+ "source_sha256": "2d96597bcd2ec41fc4df8ae4cc0b0235b4e5a195e1c35319a3a6f7aa33c562b3",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -8796,6 +8796,16 @@
   "gr_guard_domain": "Ya dakata da kansa: yankin aikawa ya rasa wani bayani. Duba yankin, sannan ka ci gaba.",
   "gr_log_resubscribed": "Ya sake yin rajista",
   "gr_skip_same_person": "Mutum ɗaya ne, an riga an aika",
-  "gr_why_test_phone": "Ƙara lambar waya a jerin gwajinka don gwada saƙon tes."
+  "gr_why_test_phone": "Ƙara lambar waya a jerin gwajinka don gwada saƙon tes.",
+  "cc_follows": "Ci gaban wata tattaunawa ta baya",
+  "cc_leave": "Ya bar tawagar",
+  "cc_masked": "An ɓoye lambar kati ko lambar sirri.",
+  "cc_nobody": "Babu wanda zai iya ɗaukar waɗannan a nan tukuna",
+  "cc_nobody_group": "Babu kowa a wannan tawaga",
+  "cc_nobody_language": "Babu mai jin wannan yaren a nan",
+  "cc_nobody_rule": "Ƙara wanda ya iya yaren ko ƙwarewar, ko a miƙa su ga wata tawaga.",
+  "cc_nobody_skill": "Babu mai ƙwarewar da ake buƙata a nan",
+  "cc_ok_left": "An gama. Tattaunawar da suka koma layi: {n}.",
+  "cc_ok_newer": "An aika. Abokin ciniki ya sake rubutowa a halin. Saura a amsa: {n}."
  }
 }

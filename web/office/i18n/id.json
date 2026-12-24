@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
+ "source_sha256": "2d96597bcd2ec41fc4df8ae4cc0b0235b4e5a195e1c35319a3a6f7aa33c562b3",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -8796,6 +8796,16 @@
   "gr_guard_domain": "Kampanye berhenti sendiri: domain pengirim kehilangan satu catatan. Periksa domainnya, lalu lanjutkan.",
   "gr_log_resubscribed": "Berlangganan lagi",
   "gr_skip_same_person": "Orang yang sama, sudah dikirim",
-  "gr_why_test_phone": "Tambahkan nomor telepon ke daftar uji Anda untuk menguji SMS."
+  "gr_why_test_phone": "Tambahkan nomor telepon ke daftar uji Anda untuk menguji SMS.",
+  "cc_follows": "Lanjutan percakapan sebelumnya",
+  "cc_leave": "Sudah keluar dari tim",
+  "cc_masked": "Nomor kartu atau kode disembunyikan.",
+  "cc_nobody": "Belum ada yang bisa menangani ini di sini",
+  "cc_nobody_group": "Tidak ada orang di tim ini",
+  "cc_nobody_language": "Tidak ada yang berbicara bahasa ini di sini",
+  "cc_nobody_rule": "Tambahkan orang dengan bahasa atau keahlian itu, atau serahkan ke tim lain.",
+  "cc_nobody_skill": "Tidak ada yang punya keahlian yang diperlukan di sini",
+  "cc_ok_left": "Selesai. Percakapan yang kembali ke antrean: {n}.",
+  "cc_ok_newer": "Terkirim. Pelanggan menulis lagi sementara itu. Masih harus dijawab: {n}."
  }
 }

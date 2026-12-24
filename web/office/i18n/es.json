@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
+ "source_sha256": "2d96597bcd2ec41fc4df8ae4cc0b0235b4e5a195e1c35319a3a6f7aa33c562b3",
  "texts": {
   "acl_accounts_added": "{n} cuentas añadidas.",
   "acl_accounts_how": "Añade todas las cuentas que necesites: escribe una por fila, añade filas o pégalas desde una hoja de cálculo.",
@@ -8796,6 +8796,16 @@
   "gr_guard_domain": "Se pausó sola: el dominio de envío perdió un registro. Revise el dominio y luego reanude.",
   "gr_log_resubscribed": "Suscrito de nuevo",
   "gr_skip_same_person": "La misma persona, ya enviado",
-  "gr_why_test_phone": "Añada un número de teléfono a su lista de prueba para probar un SMS."
+  "gr_why_test_phone": "Añada un número de teléfono a su lista de prueba para probar un SMS.",
+  "cc_follows": "Continúa una conversación anterior",
+  "cc_leave": "Ha dejado el equipo",
+  "cc_masked": "Se ocultó un número de tarjeta o un código.",
+  "cc_nobody": "Nadie aquí puede atender estas todavía",
+  "cc_nobody_group": "No hay nadie en este equipo",
+  "cc_nobody_language": "Nadie aquí habla este idioma",
+  "cc_nobody_rule": "Añada a alguien con el idioma o la habilidad, o páselas a otro equipo.",
+  "cc_nobody_skill": "Nadie aquí tiene la habilidad necesaria",
+  "cc_ok_left": "Hecho. Conversaciones de vuelta en la cola: {n}.",
+  "cc_ok_newer": "Enviado. El cliente volvió a escribir mientras tanto. Quedan por responder: {n}."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
+ "source_sha256": "2d96597bcd2ec41fc4df8ae4cc0b0235b4e5a195e1c35319a3a6f7aa33c562b3",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -8796,6 +8796,16 @@
   "gr_guard_domain": "Die Kampagne hat sich selbst pausiert: Der Sendedomain fehlt ein Eintrag. Prüfen Sie die Domain und setzen Sie dann fort.",
   "gr_log_resubscribed": "Wieder angemeldet",
   "gr_skip_same_person": "Gleiche Person, bereits gesendet",
-  "gr_why_test_phone": "Fügen Sie Ihrer Testliste eine Telefonnummer hinzu, um eine SMS zu testen."
+  "gr_why_test_phone": "Fügen Sie Ihrer Testliste eine Telefonnummer hinzu, um eine SMS zu testen.",
+  "cc_follows": "Setzt eine frühere Unterhaltung fort",
+  "cc_leave": "Hat das Team verlassen",
+  "cc_masked": "Eine Kartennummer oder ein Code wurde ausgeblendet.",
+  "cc_nobody": "Diese kann hier noch niemand übernehmen",
+  "cc_nobody_group": "In diesem Team ist niemand",
+  "cc_nobody_language": "Hier spricht niemand diese Sprache",
+  "cc_nobody_rule": "Fügen Sie jemanden mit der Sprache oder Fähigkeit hinzu oder geben Sie die Unterhaltungen an ein anderes Team ab.",
+  "cc_nobody_skill": "Hier hat niemand die nötige Fähigkeit",
+  "cc_ok_left": "Erledigt. Unterhaltungen zurück in der Warteschlange: {n}.",
+  "cc_ok_newer": "Gesendet. Der Kunde hat inzwischen wieder geschrieben. Noch zu beantworten: {n}."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
+ "source_sha256": "2d96597bcd2ec41fc4df8ae4cc0b0235b4e5a195e1c35319a3a6f7aa33c562b3",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiungi tutti i conti che ti servono: scrivine uno per riga, aggiungi righe o incollali da un foglio di calcolo.",
@@ -8796,6 +8796,16 @@
   "gr_guard_domain": "Si è messa in pausa da sola: il dominio di invio ha perso un record. Controlli il dominio, poi riprenda.",
   "gr_log_resubscribed": "Iscritto di nuovo",
   "gr_skip_same_person": "Stessa persona, già inviato",
-  "gr_why_test_phone": "Aggiunga un numero di telefono alla lista di prova per provare un SMS."
+  "gr_why_test_phone": "Aggiunga un numero di telefono alla lista di prova per provare un SMS.",
+  "cc_follows": "Continua una conversazione precedente",
+  "cc_leave": "Ha lasciato il team",
+  "cc_masked": "Un numero di carta o un codice è stato nascosto.",
+  "cc_nobody": "Nessuno qui può ancora occuparsi di queste",
+  "cc_nobody_group": "Non c’è nessuno in questo team",
+  "cc_nobody_language": "Nessuno qui parla questa lingua",
+  "cc_nobody_rule": "Aggiunga qualcuno con la lingua o la competenza, oppure le passi a un altro team.",
+  "cc_nobody_skill": "Nessuno qui ha la competenza necessaria",
+  "cc_ok_left": "Fatto. Conversazioni tornate in coda: {n}.",
+  "cc_ok_newer": "Inviato. Nel frattempo il cliente ha scritto di nuovo. Ancora da rispondere: {n}."
  }
 }

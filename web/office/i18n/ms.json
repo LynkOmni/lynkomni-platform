@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
+ "source_sha256": "2d96597bcd2ec41fc4df8ae4cc0b0235b4e5a195e1c35319a3a6f7aa33c562b3",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -8796,6 +8796,16 @@
   "gr_guard_domain": "Kempen terhenti sendiri: domain penghantaran kehilangan satu rekod. Semak domain, kemudian sambung.",
   "gr_log_resubscribed": "Melanggan semula",
   "gr_skip_same_person": "Orang yang sama, sudah dihantar",
-  "gr_why_test_phone": "Tambah nombor telefon pada senarai ujian anda untuk menguji SMS."
+  "gr_why_test_phone": "Tambah nombor telefon pada senarai ujian anda untuk menguji SMS.",
+  "cc_follows": "Sambungan perbualan terdahulu",
+  "cc_leave": "Telah meninggalkan pasukan",
+  "cc_masked": "Nombor kad atau kod telah disembunyikan.",
+  "cc_nobody": "Belum ada sesiapa di sini yang boleh mengendalikan ini",
+  "cc_nobody_group": "Tiada sesiapa dalam pasukan ini",
+  "cc_nobody_language": "Tiada sesiapa di sini bertutur bahasa ini",
+  "cc_nobody_rule": "Tambah orang dengan bahasa atau kemahiran itu, atau serahkan kepada pasukan lain.",
+  "cc_nobody_skill": "Tiada sesiapa di sini mempunyai kemahiran yang diperlukan",
+  "cc_ok_left": "Selesai. Perbualan yang kembali ke barisan: {n}.",
+  "cc_ok_newer": "Dihantar. Pelanggan menulis lagi sementara itu. Masih perlu dijawab: {n}."
  }
 }

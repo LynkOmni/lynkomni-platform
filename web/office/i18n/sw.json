@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
+ "source_sha256": "2d96597bcd2ec41fc4df8ae4cc0b0235b4e5a195e1c35319a3a6f7aa33c562b3",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -8796,6 +8796,16 @@
   "gr_guard_domain": "Imejisimamisha yenyewe: kikoa cha kutuma kimepoteza rekodi. Kagua kikoa, kisha endelea.",
   "gr_log_resubscribed": "Amejiandikisha tena",
   "gr_skip_same_person": "Mtu huyohuyo, tayari imetumwa",
-  "gr_why_test_phone": "Ongeza nambari ya simu kwenye orodha yako ya majaribio ili kujaribu ujumbe mfupi."
+  "gr_why_test_phone": "Ongeza nambari ya simu kwenye orodha yako ya majaribio ili kujaribu ujumbe mfupi.",
+  "cc_follows": "Inaendeleza mazungumzo ya awali",
+  "cc_leave": "Ameondoka kwenye timu",
+  "cc_masked": "Nambari ya kadi au msimbo umefichwa.",
+  "cc_nobody": "Hakuna mtu hapa anayeweza kuyachukua haya bado",
+  "cc_nobody_group": "Hakuna mtu katika timu hii",
+  "cc_nobody_language": "Hakuna mtu hapa anayezungumza lugha hii",
+  "cc_nobody_rule": "Ongeza mtu mwenye lugha au ujuzi huo, au yakabidhi kwa timu nyingine.",
+  "cc_nobody_skill": "Hakuna mtu hapa mwenye ujuzi unaohitajika",
+  "cc_ok_left": "Imekamilika. Mazungumzo yaliyorudi kwenye foleni: {n}.",
+  "cc_ok_newer": "Imetumwa. Mteja ameandika tena wakati huo. Bado kujibiwa: {n}."
  }
 }

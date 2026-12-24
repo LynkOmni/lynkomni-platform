@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
+ "source_sha256": "2d96597bcd2ec41fc4df8ae4cc0b0235b4e5a195e1c35319a3a6f7aa33c562b3",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -8796,6 +8796,16 @@
   "gr_guard_domain": "Magától szünetel: a küldő tartomány elvesztett egy rekordot. Ellenőrizze a tartományt, majd folytassa.",
   "gr_log_resubscribed": "Újra feliratkozott",
   "gr_skip_same_person": "Ugyanaz a személy, már elküldve",
-  "gr_why_test_phone": "SMS teszteléséhez adjon telefonszámot a tesztlistájához."
+  "gr_why_test_phone": "SMS teszteléséhez adjon telefonszámot a tesztlistájához.",
+  "cc_follows": "Korábbi beszélgetés folytatása",
+  "cc_leave": "Elhagyta a csapatot",
+  "cc_masked": "Egy kártyaszámot vagy kódot elrejtettünk.",
+  "cc_nobody": "Ezeket itt még senki sem tudja átvenni",
+  "cc_nobody_group": "Ebben a csapatban nincs senki",
+  "cc_nobody_language": "Itt senki sem beszéli ezt a nyelvet",
+  "cc_nobody_rule": "Vegyen fel valakit, akinek megvan a nyelve vagy készsége, vagy adja át őket másik csapatnak.",
+  "cc_nobody_skill": "Itt senkinek sincs meg a szükséges készsége",
+  "cc_ok_left": "Kész. A sorba visszakerült beszélgetések: {n}.",
+  "cc_ok_newer": "Elküldve. Az ügyfél közben újra írt. Még megválaszolandó: {n}."
  }
 }

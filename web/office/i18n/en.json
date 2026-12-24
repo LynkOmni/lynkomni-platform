@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
+ "source_sha256": "2d96597bcd2ec41fc4df8ae4cc0b0235b4e5a195e1c35319a3a6f7aa33c562b3",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -8796,6 +8796,16 @@
   "gr_guard_domain": "It paused by itself: the sending domain lost a record. Check the domain, then resume.",
   "gr_log_resubscribed": "Subscribed again",
   "gr_skip_same_person": "Same person, already sent",
-  "gr_why_test_phone": "Add a phone number to your test list to test a text."
+  "gr_why_test_phone": "Add a phone number to your test list to test a text.",
+  "cc_follows": "Continues an earlier conversation",
+  "cc_leave": "Has left the team",
+  "cc_masked": "A card number or code was hidden.",
+  "cc_nobody": "Nobody here can take these yet",
+  "cc_nobody_group": "No one is in this team",
+  "cc_nobody_language": "No one here speaks this language",
+  "cc_nobody_rule": "Add someone with the language or skill, or hand them to another team.",
+  "cc_nobody_skill": "No one here has the skill it needs",
+  "cc_ok_left": "Done. Conversations back in line: {n}.",
+  "cc_ok_newer": "Sent. The customer wrote again meanwhile. Still to answer: {n}."
  }
 }

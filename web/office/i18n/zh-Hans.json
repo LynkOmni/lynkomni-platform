@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "479410ed436774c2c0b55b3e2da1d5f2baae4b1079f60b5dbee7f5ff0c98b647",
+ "source_sha256": "2d96597bcd2ec41fc4df8ae4cc0b0235b4e5a195e1c35319a3a6f7aa33c562b3",
  "texts": {
   "acl_accounts_added": "已添加 {n} 个账户。",
   "acl_accounts_how": "按需添加任意数量的账户：每行输入一个、添加行，或从电子表格粘贴。",
@@ -8796,6 +8796,16 @@
   "gr_guard_domain": "活动已自动暂停：发送域名缺少一条记录。请检查域名，然后恢复。",
   "gr_log_resubscribed": "重新订阅",
   "gr_skip_same_person": "同一个人，已发送",
-  "gr_why_test_phone": "要测试短信，请在测试名单中添加电话号码。"
+  "gr_why_test_phone": "要测试短信，请在测试名单中添加电话号码。",
+  "cc_follows": "延续之前的会话",
+  "cc_leave": "已离开团队",
+  "cc_masked": "已隐藏一个卡号或代码。",
+  "cc_nobody": "目前这里没有人能接手这些会话",
+  "cc_nobody_group": "这个团队里没有人",
+  "cc_nobody_language": "这里没有人会说这种语言",
+  "cc_nobody_rule": "请添加会该语言或技能的人，或转交给其他团队。",
+  "cc_nobody_skill": "这里没有人具备所需技能",
+  "cc_ok_left": "已完成。回到队列的会话：{n}。",
+  "cc_ok_newer": "已发送。在此期间客户又写了消息。仍待回复：{n}。"
  }
 }
