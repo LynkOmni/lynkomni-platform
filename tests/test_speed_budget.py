@@ -77,11 +77,11 @@ class TimeToSkeleton(unittest.TestCase):
     after; a page with its own First open box (pageWaiting) and a device with the kit (emkit) are both measured."""
     KIT, OWN, SHELL = '[data-kit="firstopen"]', '[data-ctl="firstopen"]', "#cFirst"
     PAGES = {"counter-tablet": KIT, "kitchen-screen": KIT, "lynk-kiosk": KIT, "lynk-dscreen": KIT,
-             "lynk-cdisplay": KIT, "customer-display": KIT, "track-page": OWN, "queue-page": OWN, "survey-page": OWN, "status-page": OWN, "help-center": OWN, "pay-page": OWN, "support-page": OWN, "safety-page": OWN, "vcard-card": OWN,
+             "lynk-cdisplay": KIT, "customer-display": KIT, "track-page": OWN, "queue-page": OWN, "survey-page": OWN, "status-page": OWN, "help-center": OWN, "map-app": OWN, "pay-page": OWN, "shop-page": OWN, "support-page": OWN, "safety-page": OWN, "vcard-card": OWN,
              "owner-web": OWN, "browser-frame": SHELL, "account-site": SHELL, "website": OWN}
     # first screen is sign-in, with nothing to load: the POS terminal, the betting counter (v0.97.1), the rider phone and the stock scanner (v0.98.0), the signing tablet (v0.131.0) and the Business app wait on every screen after it (checked
     # by the fit guard with First open); the button phone and the mesh relay never wait (catalog/placeholders.v1.json waits)
-    NOT_HERE = {"partner-hub", "blog-desk", "pos-terminal", "bet-counter", "files-signing", "rider-phone", "motion-driver-phone", "motion-map", "motion-tracker-phone", "sentry-control-room", "motion-dispatch-desk", "stock-scanner", "merchant-phone", "button-phone", "mesh-relay"}
+    NOT_HERE = {"partner-hub", "blog-desk", "pos-terminal", "bet-counter", "files-signing", "rider-phone", "motion-driver-phone", "guard-patrol-phone", "motion-map", "motion-tracker-phone", "sentry-control-room", "motion-dispatch-desk", "stock-scanner", "merchant-phone", "button-phone", "support-desk", "mesh-relay"}
 
     def test_every_page_is_measured_or_says_why_not(self):
         built = {f[len("lynkomni-"):-len(".html")] for f in os.listdir(DIST) if f.startswith("lynkomni-") and f.endswith(".html")}

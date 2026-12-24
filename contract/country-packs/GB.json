@@ -221,5 +221,14 @@
   "regulator": null,
   "confirmed": false,
   "note": "Set per country after the lawyer's check (REMINDER item 9); unknown until then, and the strict default of catalog/storage.v1.json applies."
+ },
+ "safety": {
+  "emergency": [
+   "999",
+   "112"
+  ],
+  "confirmed": true,
+  "source": "https://www.gov.uk/guidance/999-and-112-the-uks-national-emergency-numbers",
+  "read": "2026-12-23"
  }
 }

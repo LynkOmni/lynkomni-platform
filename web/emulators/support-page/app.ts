@@ -16,13 +16,15 @@ import { LiveSupport } from "../../../ts/src/supportlive.js";
 import type { SuTopic } from "../../../ts/src/supportlive.js";
 import { supportAct, supportPageHtml } from "../../../ts/src/supportview.js";
 import type { SupLook, SupState } from "../../../ts/src/supportview.js";
+import { LiveCheckHelp } from "../../../ts/src/checkhelp.js";
+import { callerHtml, checkHelpAct, checkHelpHtml, newSckState } from "../../../ts/src/checkhelpview.js";
 import { wireNotices } from "../../../ts/src/errorbox.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["start", "assistant", "in_line", "closed", "danger", "with_person", "allow_facts", "allow_screen", "viewing", "known_problem", "solved", "help_offered"] as const;
+const STAGES = ["start", "assistant", "in_line", "closed", "danger", "with_person", "allow_facts", "allow_screen", "viewing", "known_problem", "solved", "help_offered", "is_this_you", "caller_confirmed", "your_checks", "result_wrong", "result_checked", "identity_used"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "start", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -43,15 +45,21 @@ const look = (): SupLook => ({ t, esc, lang: W.htmlLang(), reg: CHAT, first: (id
 setChatPictures(DATA.brand.identity);   // LynkAssist's and LynkSupport's profile pictures (CHAT IDENTITY 119)
 let H = new LiveSupport([]);
 const V: SupState = { who: { account: "ama", side: "internal", asks: "person", service: "lynkpos", level: "help", lang: "en", country: "" }, now: MORNING, topic: "general", text: "", open: "", draft: "", warn: [], details: "", online: true, queued: 0, offer: null, why: false, missing: false, facts: {} };
+/** LynkCheck's help: the caller check, results a person says are wrong, and someone using their identity (ts/src/checkhelp.ts). */
+const two = (): number => { let v = 100; while (v >= 90) v = crypto.getRandomValues(new Uint8Array(1))[0]! & 127; return 10 + v; };
+let CKH = new LiveCheckHelp(H, [], two);
+const Q = newSckState("ama", MORNING);
+/** Where a link leads, shown in the address bar: the account site is its own emulator. */
+let GO = "";
 /** What the other side does next, when the tester started the request: LynkAssist's answer or a helper joining. */
 let NEXT: { run: () => void; ticks: number } | null = null;
 
 function page(): string {
-  V.online = S.online; V.facts = { app_version: "0.259.0", device_class: "LynkPOS", language: W.htmlLang(), ...(S.country === "XX" ? {} : { country: S.country }), online: t(S.online ? "sup_on" : "sup_off"), queued: 3, last_error_ref: "PRN-12" };
+  V.online = Q.online = S.online; Q.now = V.now; V.facts = { app_version: "0.259.0", device_class: "LynkPOS", language: W.htmlLang(), ...(S.country === "XX" ? {} : { country: S.country }), online: t(S.online ? "sup_on" : "sup_off"), queued: 3, last_error_ref: "PRN-12" };
   const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96);
-  return `<div class="urlbar">${icon("ui-lock")}<span class="u">lynkomni.com/support</span></div><div class="tbody">
+  return `<div class="urlbar">${icon("ui-lock")}<span class="u">${esc(GO || "lynkomni.com/support")}</span></div><div class="tbody">
     <div class="thead">${logo}</div><h1>${esc(t("sup_heading"))}</h1>
-    <div class="twait" data-wait-area data-shape="chat">${supportPageHtml(H, look(), V)}</div>${appShortFooter(C)}</div>`;
+    <div class="twait" data-wait-area data-shape="chat">${callerHtml(CKH, look(), Q)}${supportPageHtml(H, look(), V)}${checkHelpHtml(CKH, look(), Q)}</div>${appShortFooter(C)}</div>`;
 }
 function draw(): void {
   const el = $("#screen"), body = el.querySelector(".tbody"), top = body ? body.scrollTop : 0;
@@ -88,6 +96,11 @@ function act(a: string): void {
     if (what === "closedetails") { V.details = ""; draw(); return; }
     return;
   }
+  GO = "";
+  if (a === "sck:lock" || a === "sck:allow") {                                      // both are done on the account site, after a fresh check of who you are
+    GO = "account.lynkomni.com/security"; if (a === "sck:allow") later(() => { CKH.allowAgain("ama", true); GO = ""; }); draw(); return;
+  }
+  if (area === "sck") { if (checkHelpAct(CKH, Q, V.who, t("sck_stolen"), a)) { if (what === "stolen") V.open = ""; draw(); } return; }
   if (area !== "sup") return;
   if (supportAct(H, V, a)) { if (what === "start" && !V.missing) follow(V.open); draw(); }
 }
@@ -97,11 +110,25 @@ function stage(k: Stage): void {
   S.stage = k; NEXT = null;
   H = new LiveSupport([{ id: "ana", desk: "technical", langs: ["en", S.lang], lead: false, online: true, last: 0 }, { id: "sam", desk: "safety", langs: ["en"], lead: true, online: true, last: 0 }]);
   Object.assign(V, { now: MORNING, topic: "general", text: "", open: "", draft: "", warn: [], details: "", queued: 0, offer: null, why: false, missing: false }); V.who = { ...V.who, lang: S.lang, country: S.country };
+  CKH = new LiveCheckHelp(H, ["sam", "ana"], two); Object.assign(Q, newSckState("ama", V.now)); GO = "";
   const at = V.now - 30, ask = (topic: SuTopic, when: number, account = "ama"): string => { const text = t("sup_text_hint"), id = H.open({ ...V.who, account, topic, text, at: when }).id!; return id; };
   if (k === "closed") V.now = NIGHT;
   if (k === "danger") V.topic = "safety";
   if (k === "help_offered") { H.offer("ama", "payout_failed", "p1"); V.offer = { kind: "payout_failed", record: "p1" }; }
-  if (k !== "start" && k !== "closed" && k !== "danger" && k !== "help_offered") {
+  const checks = ["is_this_you", "caller_confirmed", "your_checks", "result_wrong", "result_checked", "identity_used"].includes(k);
+  if (checks) {
+    if (k === "is_this_you" || k === "caller_confirmed") {
+      const id = ask("technical", at); H.person(id, at + 1); H.assign(at + 2); H.say("ana", id, t("sup_x_helper", { who: "Ana" }), at + 3);
+      const q = CKH.askCaller("ana", id, V.now - 1).id; if (q && k === "caller_confirmed") CKH.answerCaller("ama", q, CKH.callers[0]!.number, V.now);
+    } else {
+      CKH.record({ account: "ama", kind: "account.phone_owner", native: "go", at: at - 4000, by: "partner" });
+      const c = CKH.record({ account: "ama", kind: "account.identity", native: "failed", at: at - 3000, by: "partner" });
+      if (k === "result_wrong") Q.wrong = c;
+      if (k === "result_checked") { const d = CKH.dispute("ama", c, t("sck_hint"), at - 2000).id!; CKH.partnerAgain(d, "confirmed"); CKH.decide("sam", d, "changed", "confirmed", t("sck_hint"), at); CKH.decide("ana", d, "changed", "confirmed", t("sck_hint"), at + 1); }
+      if (k === "identity_used") CKH.stolen({ ...V.who, text: t("sck_stolen"), at: V.now });
+    }
+  }
+  if (!checks && k !== "start" && k !== "closed" && k !== "danger" && k !== "help_offered") {
     if (k === "in_line") {                                                          // six people were answered in the last hour, two wait before this person
       [3, 4, 6, 9, 12].forEach((w, i) => { const x = ask("technical", at - w, `q${i}`); H.person(x, at - w); H.assign(at); const h = H.find(x)!.helper; if (h) { H.say(h, x, ".", at); H.resolve(h, x, at); } });
       H.offline("ana", at); for (let i = 0; i < 2; i += 1) H.person(ask("technical", at + i, `w${i}`), at + i);
@@ -127,7 +154,7 @@ function main(): void {
   panel(); stage("start");
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
-  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k === "sup:text") V.text = i.value; else if (k === "chat") V.draft = i.value; });
+  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k === "sup:text") V.text = i.value; else if (k === "chat") V.draft = i.value; else if (k === "sck:why") Q.why = i.value; });
   document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement; if (i.dataset?.["in"] === "sup:topic") { V.topic = i.value as SuTopic; draw(); } });
   document.addEventListener("keydown", (e) => { const i = e.target as HTMLInputElement; if (e.key === "Enter" && i.dataset?.["in"] === "chat") { e.preventDefault(); V.draft = i.value; send(V.draft); } });
   $("#panel").addEventListener("change", (e) => {

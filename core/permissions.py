@@ -37,6 +37,29 @@ def decide(kind, device, screen=None, state="ask", where="browser"):
     return "card"
 
 
+def place_says(state, error=0, acc_m=None, precise=True, background=False, scope="always"):
+    """What a feature that needs a place says (MAP, when location is off).
+    state: what the device says about location; error: 0 none, 1 not allowed, 2 no position, 3 too long; acc_m: how rough the
+    position is; precise: the person allows the exact place; background and scope: a feature that goes on when the app is closed, and
+    whether the person allowed that (always) or only while using the app (while_using)."""
+    pl = REG["place"]
+    if state == "not_on_device":
+        return "not_on_device"
+    if state == "blocked":
+        return "blocked"
+    if error == 1:
+        return "switched_off" if state == "allowed" else "refused"
+    if error == 2:
+        return "switched_off"
+    if error == 3 or acc_m is None:
+        return "not_found" if state == "allowed" or error == 3 else "refused"
+    if not precise:
+        return "approximate_only"
+    if acc_m > pl["rough_over_m"]:
+        return "rough"
+    return "only_while_open" if background and scope == "while_using" else "here"
+
+
 def other_way(kind):
     return KINDS[kind]["instead"]
 

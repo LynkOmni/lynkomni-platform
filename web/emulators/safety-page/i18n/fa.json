@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "797e800fd120b2db10c76ac4eda4343178ed61e56fa6b9d8e98efd595fee6e34",
+ "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
  "texts": {
   "sfr_about": "تصمیم‌ها درباره شما",
   "sfr_again": "گزارش مورد دیگر",
@@ -96,6 +96,9 @@
   "sfr_x_facts": "سازنده به ما گفت این کیف تقلبی است.",
   "sfr_x_item": "کیف چرمی",
   "sfr_x_restored": "رسید نشان می‌دهد که کیف اصل است.",
-  "title": "صفحه ایمنی"
+  "title": "صفحه ایمنی",
+  "sfr_call": "تماس با {number}",
+  "sfr_call_in": "شمارهٔ اضطراری در {country}:",
+  "sfr_stay": "ایمن ماندن"
  }
 }

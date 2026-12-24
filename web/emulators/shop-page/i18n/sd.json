@@ -1,0 +1,15 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sd",
+ "native": "سنڌي",
+ "source_sha256": "21338304ca4fdaf03e50d09c8f3adc44386ec13a4640a8d256e256c27dcb4c37",
+ "texts": {
+  "sh_book": "پچاءَ جو ڪتاب",
+  "sh_headphones": "هيڊفون",
+  "sh_lesson": "گٽار جو سبق",
+  "sh_music_shop": "آواز گهر",
+  "title": "دڪان جو صفحو"
+ }
+}

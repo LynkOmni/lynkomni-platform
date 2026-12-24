@@ -1047,6 +1047,18 @@
    ]
   },
   {
+   "id": "storefront_orders",
+   "path": "/external/business/orders",
+   "items": [
+    "market_orders",
+    "desk_orders",
+    "desk_problems",
+    "desk_returns",
+    "desk_reviews",
+    "desk_figures"
+   ]
+  },
+  {
    "id": "storefront_stock",
    "path": "/external/stock/listings",
    "items": [

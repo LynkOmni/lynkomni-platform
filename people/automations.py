@@ -1,6 +1,7 @@
 """The automations of LynkAttend, LynkQueue and LynkSurvey in build section 3B, each registered in catalog/automations.v1.json and
 run by LynkFlow (services/flow.py). None moves money, changes a credential or decides anything about a person: they tell, mark and
 remind. "Was this you?" and reminders are messages the person or manager already chose; warning signs are only "Please check"."""
+from people import common
 from merchant.cloud import SIGNALS
 
 
@@ -43,7 +44,7 @@ def register(flow, platform):
         return {"told": len(told), "why": "5 people or fewer are ahead of someone who joined by phone, so they are told \"Please come now\" (once)"} if told else None
 
     def not_served_today(f, m, p, now):
-        closed = sum(len(qu.close_day(m, pl, now)) for pl in qu.closing_due(m, now))
+        closed = sum(len(qu.close_day(m, pl, now)) for pl in qu.closing_due(m, now)) + len(qu.close_stale(m, now))
         return {"closed": closed, "why": "a ticket is for today only: tickets still waiting at closing are closed and marked \"Not served today\""} if closed else None
 
     def open_counter(f, m, p, now):
@@ -51,11 +52,10 @@ def register(flow, platform):
         return {"suggested": p["section"], "why": "the longest wait in this section is over 30 minutes; LynkAssist suggests opening another counter and the manager decides"}
 
     def busy_forecast(f, m, p, now):
-        import time
         if not qu._ent(m)["busy_forecast"]: return None
-        tomorrow, found = (time.gmtime(now).tm_wday + 1) % 7, 0
+        found = 0
         for pl in qu.places(m):
-            busy = qu.forecast(m, pl, tomorrow, now)
+            busy = qu.forecast(m, pl, (common.weekday(common.local(qu._place(pl)["tz"], now)[0]) + 1) % 7, now)      # tomorrow where the place is
             if busy:
                 found += 1; _signal(f, m, "AlertSent", {"kind": "queue_busy_forecast", "ref": pl, "detail": {"busy": busy[:3]}}, "queue-busy-forecast", now)
         return {"places": found, "why": "from this place's own past days: tomorrow's busy hours for each section, so staff can be planned ahead (an estimate)"} if found else None

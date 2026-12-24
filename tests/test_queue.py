@@ -23,7 +23,7 @@ class QueueTests(unittest.TestCase):
         self.p = Platform(); self.q = self.p.queue; self.m = uuid4(); self.boss = uuid4(); self.staff = uuid4()
         self.p.billing.set_plan(self.m, "lynkqueue", "plus")
         self.q.add_manager(self.m, self.boss)
-        self.place = self.q.add_place(self.m, self.boss, country="CM", now=T0)            # "One place": section GEN with 2 counters
+        self.place = self.q.add_place(self.m, self.boss, country="CM", tz="UTC", now=T0)  # "One place": section GEN with 2 counters
         self.q.add_section(self.m, self.place, "LAB", self.boss, now=T0)
         self.c1, self.c2 = [c["counter_id"] for c in self.q._counters(self.place)]
         self.lab = self.q.add_counter(self.m, self.place, ["LAB"], self.boss, now=T0)
@@ -158,6 +158,16 @@ class QueueTests(unittest.TestCase):
         self.sync(); live = self.q.live(self.m, self.place, now=T0)
         self.assertEqual([c["state"] for c in live["counters"]], ["open", "paused", "closed"])
 
+    def test_the_line_in_one_pass_is_what_call_next_would_do_one_by_one(self):
+        import random
+        rnd = random.Random(3)
+        for _ in range(300):
+            w = [{"id": i, "seq": rnd.random() * 9, "priority": rnd.random() < .3, "appointment": rnd.choice([None, None, None, 540, 600, 700]), "held": rnd.random() < .1} for i in range(rnd.randint(0, 14))]
+            since, now, left, got = rnd.randint(0, 4), rnd.choice([500, 595, 720]), list(w), []; n = since
+            while (x := R.pick_next(left, n, now)) is not None:
+                t = next(t for t in left if t["id"] == x); left.remove(t); got.append(x); n = 0 if t["priority"] else n + 1
+            self.assertEqual(R.line_order(w, since, now), got)
+
     # ---- the person on the phone
     def test_running_late_once_leave_and_please_come_now(self):
         self.k.counter_state(self.c1, "open"); tickets = self.give(7)
@@ -272,8 +282,8 @@ class QueueTests(unittest.TestCase):
 
     def test_closing_and_the_forecast_run_by_themselves(self):
         self.give(3); self.sync(); f = self.p.flow
-        self.assertEqual(f.tick("closing", [self.m], now=T0 + 3600), [])                                   # still open: nothing is closed early
-        self.assertEqual(f.tick("closing", [self.m], now=T0 + DAY + 8 * 3600 + 60)[0]["closed"], 3)
+        self.assertEqual([r for r in f.tick("hourly", [self.m], now=T0 + 3600) if "closed" in r], [])                                   # still open: nothing is closed early
+        self.assertEqual([r["closed"] for r in f.tick("hourly", [self.m], now=T0 + DAY + 8 * 3600 + 60) if "closed" in r], [3])
         self.assertEqual(len(self.events("TicketNotServedToday")), 3)
         self.assertEqual(f.tick("daily", [self.m], now=T0 + 6 * DAY)[0]["places"], 1)                      # the same weekday comes tomorrow
 

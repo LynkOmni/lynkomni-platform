@@ -9,7 +9,7 @@
 import { esc } from "./shell.js";
 import type { Icon, T } from "./shell.js";
 import { newId, randomBelow, randomBytes } from "./emulator.js";
-import { ATTEND_SETS, IDCN_LENGTH, IDCN_TRIES, PIN_GROUP_SIZE, PIN_LENGTH, PIN_PAUSE_SECONDS, PIN_TRIES_BEFORE_PAUSE, checkerFlags, door, idcn, isEasyPin, meansOf, newPin, noCheckOutDue, pinGroupWarning, setsAllowed } from "./attendance.js";
+import { ATTEND_SETS, IDCN_LENGTH, IDCN_TRIES, PIN_GROUP_SIZE, PIN_LENGTH, PIN_PAUSE_SECONDS, PIN_TRIES_BEFORE_PAUSE, checkerFlags, door, idcn, isEasyPin, meansOf, newPin, LONGEST_SHIFT_MINUTES, noCheckOutDue, pinGroupWarning, setsAllowed } from "./attendance.js";
 import type { AttendSet, DoorOut, Means } from "./attendance.js";
 import { idcnEntry } from "./peopleparts.js";
 import { noticeHtml, type Notice } from "./errorbox.js";
@@ -93,6 +93,8 @@ export class AttendDesk {
     if (!d.name.trim()) { this.note = "ppl_at_name_needed"; return false; }
     const code = idcn(d.idNumber);
     if (code === null) { this.note = "ppl_at_too_few"; return false; }       // "Please register another ID document for this person."
+    const same = (x: string): string => x.toUpperCase().replace(/[^\p{L}\p{N}]/gu, "");
+    if (this.people.some((p) => p.idDoc === d.idDoc && same(p.idNumber) === same(d.idNumber))) { this.note = "ppl_at_id_twice"; return false; }   // one person, one record: nobody is paid twice
     if (!this.sets().includes(d.set)) { this.note = "ppl_at_not_allowed"; return false; }
     if (this.full()) { this.note = "ppl_at_limit"; return false; }
     const p: Person = { id: newId(), name: d.name.trim(), set: d.set, idDoc: d.idDoc, idNumber: d.idNumber, idcn: code, pin: "", pinState: "none", agreed: null, enrolled: [], confirmed: false, sent: null, lang: "en", wasThisYou: true,
@@ -222,7 +224,8 @@ export class AttendDesk {
     const m = this.person(id); if (!m || m.state === "in" || m.id === this.me || !(AT_HAND_REASONS as readonly string[]).includes(reason)) return false;
     this.record(m, "in", "hand", null, null, ["by_hand", ...(this.clockWrong ? ["device_clock_wrong"] : [])], { by: this.me, reason }); this.log("hand_check_in", m.id); return true;
   }
-  /** Missed check-out: marked 2 hours after the shift ends (at midnight without shifts); the manager fixes the time with a reason. */
+  /** Missed check-out: marked 2 hours after the shift ends (at midnight without shifts); the manager fixes the time with a reason.
+   *  The minutes count from midnight of the check-in's own day, so more than 1440 is the next day (a night shift). */
   markNoCheckOut(minuteOfDay: number): number {
     let n = 0;
     for (const r of this.recs) if (r.outAt === null) { const d = new Date(r.inAt); if (minuteOfDay >= noCheckOutDue(d.getHours() * 60 + d.getMinutes(), this.shiftEnd) && !r.flags.includes("no_check_out")) { this.flag(r, "no_check_out"); n++; } }
@@ -231,7 +234,8 @@ export class AttendDesk {
   fixCheckOut(recId: string): boolean {
     const r = this.recs.find((x) => x.id === recId), m = r && this.person(r.person); if (!r || !m || r.outAt !== null || m.id === this.me) return false;
     r.old.push({ outAt: r.outAt, reason: "missed_check_out" });                          // the old line is kept
-    const end = new Date(r.inAt); end.setHours(0, this.shiftEnd ?? 1439, 0, 0); r.outAt = Math.max(end.getTime(), r.inAt); m.state = "out";
+    const from = new Date(r.inAt), start = from.getHours() * 60 + from.getMinutes(), night = this.shiftEnd !== null && this.shiftEnd < start && this.shiftEnd + 1440 - start <= LONGEST_SHIFT_MINUTES;
+    const end = new Date(r.inAt); end.setHours(0, (this.shiftEnd ?? 1439) + (night ? 1440 : 0), 0, 0); r.outAt = Math.max(end.getTime(), r.inAt); m.state = "out";
     this.emit("AttendanceCorrected", { record_id: r.id, by: this.me, reason: "missed_check_out" }); this.log("corrected_missed_check_out", m.id); return true;
   }
   /** The clock guard: when the device comes online with a wrong clock, the records it made are marked for the manager. */
@@ -388,7 +392,7 @@ export function peopleView(d: AttendDesk, L: AtLook): string {
 }
 
 /** Each desk message through the shared part (section 4C point 2): the field it is about and how to fix it. */
-const AT_FIELD: Record<string, [string, string]> = { ppl_at_name_needed: ["atName", "ppl_at_name"], ppl_at_too_few: ["atId", "ppl_at_id_number"], ppl_at_id_mismatch: ["atFull", "ppl_at_agree_full_id_number"], ppl_at_visitor_needed: ["atV", "ppl_at_name"] };
+const AT_FIELD: Record<string, [string, string]> = { ppl_at_name_needed: ["atName", "ppl_at_name"], ppl_at_too_few: ["atId", "ppl_at_id_number"], ppl_at_id_twice: ["atId", "ppl_at_id_number"], ppl_at_id_mismatch: ["atFull", "ppl_at_agree_full_id_number"], ppl_at_visitor_needed: ["atV", "ppl_at_name"] };
 function atNotice(L: AtLook, key: string, text: string): string {
   const f = AT_FIELD[key];
   const n: Notice = f ? { level: "error", text, field: f[0], fix: { label: L.t("fd_go_to", { field: L.t(f[1]) }), focus: f[0] } }

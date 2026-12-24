@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "2f7d135a0f8c90d02b61ded00bf026cb4dab74bd0a043486f9bfb77db11523ac",
+ "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
  "texts": {
   "nma_academy": "Dala futhi uthathe izifundo, ezinezifundo ezincane nezitifiketi.",
   "nma_acc": "Gcina amabhuku akho, izindleko nemibiko kuhlelekile.",
@@ -41,6 +41,7 @@
   "nma_inv": "Dala uthumele ama-invoyisi ubone ukuthi akhokhelwa nini.",
   "nma_jobs": "Faka imisebenzi, thola umsebenzi futhi uqashe abantu.",
   "nma_letter": "Izibuyekezo zemikhiqizo, amathiphu nezindaba ze-LynkOmni nge-imeyili, kuphela uma ucela.",
+  "nma_map": "Thola izindawo, uthole indlela futhi udwebe izindawo zokulethwa, nangaphandle kwe-inthanethi.",
   "nma_market": "Thola futhi uthenge kuzo zonke ii-Storefront: izitolo, abathengisi nabahlinzeki endaweni eyodwa.",
   "nma_mesh": "Idlulisa ukuthengisa phakathi kwamadivayisi aseduze uma kungekho i-inthanethi.",
   "nma_motion": "Landelela ukulethwa, uhambo nezinto zakho nsuku zonke.",

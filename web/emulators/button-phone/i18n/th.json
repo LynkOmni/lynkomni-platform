@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "93ac77e69fe1f55a89f3870f71cac56af944302a8ea58cf74af233e0d9a315ab",
+ "source_sha256": "6ad37e424bf99faf1faf80019ae139e0a1b526fc90bbb438de52d40830bea7f3",
  "texts": {
   "bp_agree": "{n}. ฉันยอมรับ",
   "bp_alert": "มีการแจ้งเตือนความปลอดภัยรออยู่ เปิดข้อความเพื่ออ่าน",
@@ -22,6 +22,7 @@
   "bp_enter_pin": "ใส่ PIN ของคุณ:",
   "bp_handed": "เจ้าหน้าที่จะโทรหรือส่งข้อความหาคุณ หมายเลขเรื่องของคุณคือ {case}",
   "bp_help": "{n}. ความช่วยเหลือ",
+  "bp_help_articles": "{n}. บทความช่วยเหลือ",
   "bp_help_link": "{n}. ส่งลิงก์ให้ฉัน",
   "bp_help_person": "{n}. คุยกับเจ้าหน้าที่",
   "bp_help_pin_help": "{n}. ฉันลืม PIN",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "a8f46e162fc12235e3c9941bdfe9c47c9b2336208e1b3865b962884dbbb6af28",
+ "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
  "texts": {
   "at_across_title": "Preguntar a todos los servicios",
   "at_after": "Después",
@@ -113,6 +113,24 @@
   "at_w_payment_failing": "Este pago sigue fallando.",
   "at_w_price_below_cost": "Este precio es menor de lo que te costó ({cost}).",
   "at_w_stock_low": "Este producto está por debajo de su nivel de reposición.",
-  "at_what": "Qué"
+  "at_what": "Qué",
+  "aw_btn": "Eso está mal",
+  "aw_r_unsafe": "Podría hacer daño a alguien",
+  "aw_desk": "Respuestas señaladas como incorrectas",
+  "aw_n": "Avisos: {n}",
+  "aw_fixed": "La respuesta está corregida",
+  "aw_right": "La respuesta es correcta",
+  "aw_second": "Debe decidir otra persona.",
+  "aw_first": "Publique primero el artículo corregido.",
+  "aw_hint": "La regla cambió la semana pasada",
+  "aw_ask": "¿Qué estaba mal?",
+  "aw_r_fact": "No es verdad",
+  "aw_r_old": "Está desactualizado",
+  "aw_r_other": "No respondía a mi pregunta",
+  "aw_r_hard": "Era difícil de seguir",
+  "aw_when": "Una persona lo revisa antes de: {when}.",
+  "aw_offline": "Estás sin conexión. Lo que escribas se guarda y se envía cuando vuelvas a estar en línea.",
+  "aw_why": "Escribe el motivo.",
+  "aw_need": "Escribe primero por qué."
  }
 }

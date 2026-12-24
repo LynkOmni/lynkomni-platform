@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "93ac77e69fe1f55a89f3870f71cac56af944302a8ea58cf74af233e0d9a315ab",
+ "source_sha256": "6ad37e424bf99faf1faf80019ae139e0a1b526fc90bbb438de52d40830bea7f3",
  "texts": {
   "bp_agree": "{n}. Sumasang-ayon ako",
   "bp_alert": "May naghihintay na security alert. Buksan ang Mga Mensahe para basahin.",
@@ -22,6 +22,7 @@
   "bp_enter_pin": "Ilagay ang iyong PIN:",
   "bp_handed": "Tatawagan o ite-text ka ng isang tao. Ang numero ng kaso mo ay {case}.",
   "bp_help": "{n}. Tulong",
+  "bp_help_articles": "{n}. Mga artikulo ng tulong",
   "bp_help_link": "{n}. Padalhan ako ng link",
   "bp_help_person": "{n}. Makipag-usap sa isang tao",
   "bp_help_pin_help": "{n}. Nakalimutan ko ang PIN ko",

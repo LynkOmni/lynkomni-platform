@@ -19,7 +19,9 @@ export interface StUpdate { step: StStep; at: number; by: string; state: StState
 export interface StReview { at: number; by: string; cause: string; effect: string; done: string; changes: string }
 export interface StIncident extends StScope { id: string; kind: StKind; step: StStep; from: number; to: number | null; by: string; confirmedBy: string | null; spans: StSpan[]; updates: StUpdate[]; review: StReview | null }
 export interface StPlanned { id: string; services: string[]; countries: string[]; from: number; to: number; announced: number; urgent: string; by: string; begun: number | null; ended: number | null }
-export interface StFollow { account: string; scope: (typeof STATUS.follow.scopes)[number]; id: string; channel: StChannel }
+export interface StFollow { account: string; scope: (typeof STATUS.follow.scopes)[number]; id: string; channel: StChannel; since?: number }
+/** One message to send through the message register (incident_notice); what: the step, or announced, reminder, begun, ended, what_happened. */
+export interface StNotice { account: string; channel: StChannel; message: "incident_notice"; about: string; what: string; at: number }
 export interface StDay { day: number; known: boolean; state: StState; minutes: number; lost: number }
 export interface StHistory { days: StDay[]; minutes: number; lost: number; shareBp: number | null }
 export interface StLine { service: string; state: StState; kind: StKind | null; works: readonly string[] }
@@ -30,13 +32,14 @@ const stRank = (s: StState): number => STATUS.rank[s];
 export const stWorst = (a: StState, b: StState): StState => (stRank(b) > stRank(a) ? b : a);
 /** Basis points as a percentage in text, from whole numbers only: 9995 is "99.95". */
 export const stPercent = (bp: number): string => `${Math.floor(bp / 100)}.${String(bp % 100).padStart(2, "0")}`;
-export const stWorks = (kind: StKind): readonly string[] => STATUS.works[kind];
+/** What still works: by the partner slot where the register says so (only a partner that does not answer), else by the kind. */
+export const stWorks = (kind: StKind, partner = ""): readonly string[] => (kind === "partner_down" ? (STATUS.works_partner as Readonly<Record<string, readonly string[]>>)[partner] : undefined) ?? STATUS.works[kind];
 
 export class LiveStatus {
   readonly incidents: StIncident[] = [];
   readonly planned: StPlanned[] = [];
   readonly follows: StFollow[] = [];
-  private n = 0;
+  private n = 0; private readonly sent = new Set<string>();
   /** staff: who holds which role (a health signal is listed with the role "signal"); since: the minute the record began. */
   constructor(private readonly staff: Readonly<Record<string, StRole>>, readonly since: number) {}
 
@@ -162,7 +165,7 @@ export class LiveStatus {
   }
 
   /** Tell me about this: a service, a country or one incident, by a free way only. */
-  follow(account: string, scope: StFollow["scope"], id: string, channel: string): StRes {
+  follow(account: string, scope: StFollow["scope"], id: string, channel: string, since = 0): StRes {
     if (!(STATUS.follow.channels as readonly string[]).includes(channel)) return { ok: false, why: "channel" };
     if (!(STATUS.follow.scopes as readonly string[]).includes(scope) || id === "") return { ok: false, why: "missing" };
     if (scope === "service" && !this.known([id])) return { ok: false, why: "missing" };
@@ -170,7 +173,7 @@ export class LiveStatus {
     const mine = this.follows.filter((f) => f.account === account);
     if (mine.some((f) => f.scope === scope && f.id === id)) return { ok: false, why: "twice" };
     if (mine.length >= STATUS.follow.max_per_account) return { ok: false, why: "many" };
-    this.follows.push({ account, scope, id, channel: channel as StChannel });
+    this.follows.push({ account, scope, id, channel: channel as StChannel, since });
     return { ok: true };
   }
   unfollow(account: string, scope: StFollow["scope"], id: string): boolean {
@@ -181,13 +184,37 @@ export class LiveStatus {
   isFollowing(account: string, scope: StFollow["scope"], id: string): boolean { return this.follows.some((f) => f.account === account && f.scope === scope && f.id === id); }
   /** Who is told of an incident's updates, each account once with the way of its first matching choice. Nobody for an unconfirmed one. */
   toldOf(id: string): { account: string; channel: StChannel }[] {
-    const i = this.find(id), out = new Map<string, StChannel>();
-    if (!i || !this.shown(i)) return [];
+    const i = this.find(id);
+    return !i || !this.shown(i) ? [] : this.followersOf(i, Infinity);
+  }
+  /** Each account that follows this, once, with the way of its first matching choice; only those who followed by that minute. */
+  private followersOf(x: { id: string; services: readonly string[]; countries: readonly string[] }, by: number): { account: string; channel: StChannel }[] {
+    const out = new Map<string, StChannel>();
     for (const f of this.follows) {
-      const hit = f.scope === "incident" ? f.id === i.id : f.scope === "service" ? i.services.includes(f.id) : i.countries.length === 0 || i.countries.includes(f.id);
+      const hit = (f.since ?? 0) <= by && (f.scope === "incident" ? f.id === x.id : f.scope === "service" ? x.services.includes(f.id) : x.countries.length === 0 || x.countries.includes(f.id));
       if (hit && !out.has(f.account)) out.set(f.account, f.channel);
     }
     return [...out].map(([account, channel]) => ({ account, channel }));
+  }
+  /** What is still to be told by a minute, each thing once per account: every dated step of a confirmed incident, What happened, and
+   *  planned work announced, a day ahead, begun and ended. Someone who followed later is not sent what came before. */
+  notices(at: number): StNotice[] {
+    const out: StNotice[] = [];
+    const tell = (x: { id: string; services: readonly string[]; countries: readonly string[] }, what: string, when: number, mark = what): void => {
+      if (when > at) return;
+      for (const f of this.followersOf(x, when)) { const k = `${f.account}|${x.id}|${mark}`; if (!this.sent.has(k)) { this.sent.add(k); out.push({ ...f, message: "incident_notice", about: x.id, what, at: when }); } }
+    };
+    for (const i of this.incidents) if (this.shown(i)) {
+      i.updates.forEach((u, k) => { if (u.step !== "suggested" && u.step !== "dismissed") tell(i, u.step, u.at, `${k}`); });
+      if (i.review) tell(i, "what_happened", i.review.at);
+    }
+    for (const p of this.planned) {
+      tell(p, "announced", p.announced);
+      if (p.begun === null && this.remindDue(at).includes(p) && p.from - p.announced > STATUS.planned.remind_minutes) tell(p, "reminder", p.from - STATUS.planned.remind_minutes);
+      if (p.begun !== null) tell(p, "begun", p.begun);
+      if (p.ended !== null) tell(p, "ended", p.ended);
+    }
+    return out;
   }
 
   /** Minutes an incident spent in a major state. */
@@ -216,7 +243,7 @@ export class LiveStatus {
       if (state === "normal") continue;
       const inc = this.incidents.filter((i) => this.shown(i) && this.covers(i, s, country) && i.spans.some((sp) => sp.from <= at && (sp.to === null || at < sp.to)))
         .sort((a, b) => stRank(b.spans[b.spans.length - 1]!.state) - stRank(a.spans[a.spans.length - 1]!.state))[0];
-      out.push({ service: s, state, kind: inc?.kind ?? null, works: inc ? stWorks(inc.kind) : ["offline", "cash"] });
+      out.push({ service: s, state, kind: inc?.kind ?? null, works: inc ? stWorks(inc.kind, inc.partner) : ["offline", "cash"] });
     }
     return out;
   }

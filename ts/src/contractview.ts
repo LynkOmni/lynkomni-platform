@@ -15,7 +15,7 @@ import type { GridCol } from "./datagrid.js";
 import { parseAmount } from "./enterprise.js";
 import { deliverOutput, outputsHtml, OUTPUT_KINDS } from "./outputs.js";
 import type { OutDoc, OutputKind } from "./outputs.js";
-import type { SignLevel } from "./signlive.js";
+import type { SignLevel, SignRequest } from "./signlive.js";
 
 type Tf = (key: string, vars?: Record<string, string | number>) => string;
 export interface CtCtx { t: Tf; icon: (id: string) => string; today: string; chip: (s: "queued" | "sent" | "accepted" | "confirmed" | "failed") => string;
@@ -29,6 +29,7 @@ const ctMajor = (minor: number, cur: string): string => {
   return `${w.toLocaleString("en").replace(/,/g, " ")}${d ? `.${String(f).padStart(d, "0")}` : ""} ${cur}`;
 };
 const LEVELS: readonly SignLevel[] = ["simple", "identity_checked"] as unknown as readonly SignLevel[];
+const ORDERS = ["in_order", "together"] as const, CT_SIGNER = "buyer@fabrikam.example";
 /** Only the signing steps carry a state chip (sent while out, confirmed once signed in full); draft, expired and ended are plain words. */
 const STATE_CHIP: Partial<Record<string, "sent" | "confirmed">> = { out_for_signature: "sent", active: "confirmed" };
 
@@ -115,6 +116,8 @@ export class ContractView {
     if (value === null) return "ct_why_value";
     return { start: (this.f["start"] ?? "").trim(), end: (this.f["end"] ?? "").trim(), value, currency: cur, renewal: this.pick("renewal", this.words("ct_ren_", CT.renewal_modes)) as Terms["renewal"], notice_days: num("notice"), term_months: num("term") };
   }
+  /** The signer a button stands for: the one in its row, or whoever is next. */
+  private signerAt(r: SignRequest, v: string): string { return (v !== "" ? r.signers[Number(v)] : this.k.signer.next(r)[0]) ?? ""; }
   private draftNew(): void {
     const terms = this.terms();
     if (typeof terms === "string") { this.note = { ok: false, text: this.t(terms) }; return; }
@@ -144,13 +147,15 @@ export class ContractView {
     const facts = this.table(["acl_f_customer", "crl_f_kind", "ct_f_start", "ct_col_ends", "of_col_value", "ct_f_renewal"], [[ctEsc(c.account), ctEsc(this.t(`ct_kind_${c.kind}`)), ctEsc(t.start), ctEsc(t.end), ctEsc(ctMajor(t.value, t.currency)),
       ctEsc(this.t(`ct_ren_${t.renewal}`))]]);
     const versions = this.table(["gl_col_version", "acl_col_date", "ct_col_by", "gl_col_fingerprint", "ct_f_clauses"], c.versions.map((v) => [`${v.v}${c.signedVersion === v.v ? ` · ${ctEsc(this.t("ct_signed_version"))}` : ""}`, ctEsc(v.at), ctEsc(this.name(v.by)), `<code>${ctEsc(v.hash.slice(0, 12))}</code>`, ctEsc(v.clauses.map((x) => x.title).join(", "))]));
-    const editable = !held && ["draft", "out_for_signature"].includes(c.state);
-    const sendPart = !held && c.state === "draft" ? `<h2>${ctEsc(this.t("sg_send"))}</h2><section class="of-form" aria-label="${ctEsc(this.t("sg_send"))}">${this.field("ctSigner", "signer", "ct_f_signer", "", "email")}${this.select("ctLvl", "level", "sg_f_level", this.words("sg_l_", LEVELS))}
+    const old = this.k.oldClauses(c.n), editable = !held && ["draft", "out_for_signature"].includes(c.state);
+    const sendPart = !held && c.state === "draft" ? `<h2>${ctEsc(this.t("sg_send"))}</h2><section class="of-form" aria-label="${ctEsc(this.t("sg_send"))}"><label class="of-field sv-field" for="ctSigner"><span>${ctEsc(this.t("sg_f_signers"))}</span><textarea id="ctSigner" rows="3" data-draft inputmode="email" autocomplete="off" data-in="of:ct:f:signer" placeholder="${ctEsc(this.t("of_grid_eg", { x: CT_SIGNER }))}">${ctEsc(this.f["signer"] ?? "")}</textarea></label>${this.select("ctOrd", "order", "ct_f_order", this.words("ct_o_", ORDERS))}${this.select("ctLvl", "level", "sg_f_level", this.words("sg_l_", LEVELS))}
       <div class="acl-acts"><button class="primary" data-act="of:ct:send">${ctEsc(this.t("sg_send"))}</button></div></section>` : "";
     const signPart = c.state === "out_for_signature" && r ? `<h2>${ctEsc(this.t("ct_signer_side"))}</h2><p class="of-sample">${this.c.icon("ui-info")}<span>${ctEsc(this.t("ct_signer_sample"))}</span></p>
-      <p>${ctEsc(this.t("ct_out_to", { who: r.signers.join(", "), v: r.version }))}</p><div class="acl-acts">${signer ? `<button class="secondary" data-act="of:ct:see">${ctEsc(this.t("ct_as_signer_open"))}</button><button class="primary" data-act="of:ct:sign">${ctEsc(this.t("ct_as_signer_sign"))}</button>` : ""}
+      <p>${ctEsc(this.t("ct_out_to", { who: r.signers.join(", "), v: r.version }))}</p>${this.table(["ct_f_signer", "of_col_state", "of_col_action"], r.signers.map((s, i) => [`<span dir="ltr">${ctEsc(s)}</span>`,
+        ctEsc(this.t(r.signed.includes(s) ? "sg_s_completed" : r.waiting.includes(s) ? "ct_waits_partner" : "ct_waits_sign")), next.includes(s) ? `<div class="acl-acts"><button class="secondary" data-act="of:ct:see:${i}">${ctEsc(this.t("ct_as_signer_open"))}</button><button class="${s === signer ? "primary" : "secondary"}" data-act="of:ct:sign:${i}">${ctEsc(this.t("ct_as_signer_sign"))}</button><button class="link" data-act="of:ct:refuse:${i}">${ctEsc(this.t("ct_as_signer_refuse"))}</button></div>` : ""]))}<div class="acl-acts">
       ${waiting ? `<button class="primary" data-act="of:ct:partner:yes">${ctEsc(this.t("ct_partner_yes"))}</button><button class="secondary" data-act="of:ct:partner:no">${ctEsc(this.t("ct_partner_no"))}</button>` : ""}</div>` : "";
     const revise = editable ? `<h2>${ctEsc(this.t("ct_revise"))}</h2><p class="note">${ctEsc(this.t(c.state === "out_for_signature" ? "ct_revise_out" : "ct_revise_rule"))}</p><section class="of-form" aria-label="${ctEsc(this.t("ct_revise"))}">
+      ${old.length ? `<p class="note">${ctEsc(this.t("ct_old_wording", { list: old.map((id) => this.k.clauses.find((x) => x.id === id)?.title ?? "").join(", ") }))}</p><div class="acl-acts"><button class="secondary" data-act="of:ct:newest">${ctEsc(this.t("ct_take_new"))}</button></div>` : ""}
       ${this.clausePicker("rpick", this.revPicked ?? cur.clauses.map((x) => x.id))}${this.field("ctRVal", "r_value", "of_col_value", "ct_hint_value", "decimal")}${this.field("ctREnd", "r_end", "ct_f_end", "of_hint_date", "numeric")}
       <div class="acl-acts"><button class="secondary" data-act="of:ct:revise">${ctEsc(this.t("ct_save_version"))}</button></div></section>` : "";
     const amends = master ? this.k.contracts.filter((x) => x.parent === c.n) : [];
@@ -221,9 +226,11 @@ export class ContractView {
     else if (key === "grid") { const added = this.grid().act(a.split(":").slice(3).join(":")); if (added > 0) this.note = { ok: true, text: this.t("of_grid_added", { n: added }) }; }
     else if (key === "saveclauses") this.saveClauses();
     else if (key === "draft") this.draftNew();
-    else if (key === "send") { const r = this.k.send(n, [(this.f["signer"] ?? "").trim()], this.pick("level", this.words("sg_l_", LEVELS)) as SignLevel, who); this.why(r, "ct_sent"); }
-    else if (key === "see" && c?.sign) { const r = this.k.signer.req(c.sign)!; this.why(this.k.signer.see(c.sign, this.k.signer.next(r)[0] ?? "", this.k.current(c).hash), "ct_seen"); }
-    else if (key === "sign" && c?.sign) { const r = this.k.signer.req(c.sign)!; this.why(this.k.signer.sign(c.sign, this.k.signer.next(r)[0] ?? "", this.k.current(c).hash), "ct_signed_now"); this.k.settle(n); }
+    else if (key === "send") { const r = this.k.send(n, (this.f["signer"] ?? "").split(/[\n,;]/), this.pick("level", this.words("sg_l_", LEVELS)) as SignLevel, who, this.pick("order", this.words("ct_o_", ORDERS))); this.why(r, "ct_sent"); if (r.ok) delete this.f["signer"]; }
+    else if (key === "see" && c?.sign) { const r = this.k.signer.req(c.sign)!; this.why(this.k.signer.see(c.sign, this.signerAt(r, v), this.k.current(c).hash), "ct_seen"); }
+    else if (key === "sign" && c?.sign) { const r = this.k.signer.req(c.sign)!; this.why(this.k.signer.sign(c.sign, this.signerAt(r, v), this.k.current(c).hash), "ct_signed_now"); this.k.settle(n); }
+    else if (key === "refuse" && c?.sign) { const r = this.k.signer.req(c.sign)!; this.why(this.k.signer.decline(c.sign, this.signerAt(r, v)), "ct_h_declined"); this.k.settle(n); }
+    else if (key === "newest" && c) { const r = this.k.revise(n, { clauses: this.k.current(c).clauses.map((x) => x.id) }, who); this.why(r, "ct_version_saved"); if (r.ok) this.revPicked = null; }
     else if (key === "partner" && c?.sign) { const r = this.k.signer.req(c.sign)!; this.why(this.k.signer.partnerAnswer(c.sign, r.waiting[0] ?? "", v === "yes"), "acl_ok_kept"); this.k.settle(n); }
     else if (key === "revise" && c) {
       const cur = this.k.current(c).terms, rv = (this.f["r_value"] ?? "").trim(), re = (this.f["r_end"] ?? "").trim(), terms: Partial<Terms> = {};

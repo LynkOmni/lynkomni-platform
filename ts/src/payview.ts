@@ -17,6 +17,12 @@ import type { GridCol } from "./datagrid.js";
 import { parseAmount } from "./enterprise.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
+/** An amount in the business's own currency as everywhere else, or in another one with its code and that currency's decimals. */
+export function moneyIn(own: (minor: number) => string, n: number, cur: string, ownCur: string): string {
+  if (!cur || cur === ownCur) return own(n);
+  let d = 2; try { d = new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 2; } catch { /* a code nobody knows keeps two */ }
+  const per = 10 ** d, a = Math.abs(n), f = String(a % per).padStart(d, "0"); return `${n < 0 ? "-" : ""}${cur} ${Math.floor(a / per)}${d ? `.${f}` : ""}`;
+}
 export interface PayCtx { t: Tf; money: (minor: number) => string; icon: (id: string) => string; today: string; wf: WorkforceView; books?: () => LiveBooks }
 export const PAY_PAGES = ["hr_comp", "hr_time", "hr_payroll"] as const;
 const pyEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -57,7 +63,8 @@ export class PayView {
   private get day(): string { return this.c.today; }
   private role(id: string): string { return this.c.wf.E.user(id)?.role ?? "staff"; }
   private seesPay(person?: string): boolean { const r = this.role(this.who); return r === "owner" || r === "hr" || person === this.who; }
-  private m(n: number): string { return pyEsc(this.c.money(n)); }
+  private money(n: number, cur = ""): string { return moneyIn(this.c.money, n, cur, this.c.wf.currency()); }
+  private m(n: number, cur = ""): string { return pyEsc(this.money(n, cur)); }
   private name(id: string): string { return this.c.wf.E.person(id)?.name ?? id; }
 
   // ---- parts -----------------------------------------------------------------------------------------------------------------
@@ -108,10 +115,10 @@ export class PayView {
   // ---- pay and benefits (HCM-005) --------------------------------------------------------------------------------------------
   private compPage(): string {
     const P = this.P, people = this.people(), mine = new Set(people.map(([id]) => id));
-    const recs = P.records.filter((r) => mine.has(r.person) && this.seesPay(r.person)).slice().reverse().map((r) => [pyEsc(this.name(r.person)), pyEsc(r.from), this.m(r.yearly), pyEsc(r.currency),
-      pyEsc(this.t(`py_rs_${r.state}`)) + (r.reason ? `<br><span class="note">${pyEsc(r.reason)}</span>` : ""),
+    const recs = P.records.filter((r) => mine.has(r.person) && this.seesPay(r.person)).slice().reverse().map((r) => [pyEsc(this.name(r.person)), pyEsc(r.from), this.m(r.yearly, r.currency), pyEsc(r.currency),
+      pyEsc(this.t(`py_rs_${r.state}`)) + (r.refusal ?? r.reason ? `<br><span class="note">${pyEsc(r.refusal ?? r.reason)}</span>` : ""),
       this.acts(r.state === "waiting" ? (r.by === this.who || r.person === this.who ? [this.why("wf_why_own")] : [this.btn(`payyes:${r.id}`, "wf_approve", "primary"), this.btn(`payno:${r.id}`, "wf_refuse", "link")]) : [])]);
-    const extras = P.extras.filter((x) => mine.has(x.person) && this.seesPay(x.person)).map((x) => [pyEsc(this.name(x.person)), pyEsc(this.t(`py_x_${x.kind}`)), pyEsc(x.name), this.m(x.monthly), pyEsc(x.from)]);
+    const extras = P.extras.filter((x) => mine.has(x.person) && this.seesPay(x.person)).map((x) => [pyEsc(this.name(x.person)), pyEsc(this.t(`py_x_${x.kind}`)), pyEsc(x.name), this.m(x.monthly, this.P.currencyOn(x.person, x.from)), pyEsc(x.from)]);
     const hidden = this.seesPay() ? "" : `<p class="note">${pyEsc(this.t("py_pay_hidden"))}</p>`;
     const form = this.seesPay() ? this.section("py_set_pay", `<div class="acl-form">${this.select("pyPayP", "pp", "wf_f_name", people)}${this.field("pyPayFrom", "pfrom", "wf_f_day", "of_hint_date")}${this.field("pyPayAmt", "pamt", "py_f_yearly", "of_hint_price", "decimal")}${this.field("pyPayCur", "pcur", "py_f_currency", "py_hint_currency")}${this.field("pyPayWhy", "pwhy", "wf_f_reason", "wf_hint_reason")}</div><div class="acl-acts">${this.btn("setpay", "acl_save", "primary")}</div>`, "py_pay_rule")
       + this.section("py_add_extra", `<div class="acl-form">${this.select("pyXP", "xp", "wf_f_name", people)}${this.select("pyXK", "xk", "wf_f_kind", [["allowance", this.t("py_x_allowance")], ["benefit", this.t("py_x_benefit")]])}${this.field("pyXN", "xn", "py_f_what", "py_hint_extra")}${this.field("pyXM", "xm", "py_f_monthly", "of_hint_price", "decimal")}${this.field("pyXF", "xf", "wf_f_day", "of_hint_date")}</div><div class="acl-acts">${this.btn("extra", "acl_save", "primary")}</div>`, "py_extra_rule") : "";
@@ -154,7 +161,7 @@ export class PayView {
       if ((o.state === "open" || o.state === "claimed") && o.by === who) a.push(this.btn(`unpost:${o.id}`, "py_withdraw", "link"));
       return [pyEsc(o.day), this.times(o), pyEsc(this.t(o.state === "open" ? "wf_pos_open" : o.state === "withdrawn" ? "wf_st_withdrawn" : `py_os_${o.state}`)) + (o.claimant ? `<br><span class="note">${pyEsc(this.name(o.claimant))}</span>` : ""), this.acts(a)];
     });
-    const form = `<div class="acl-form">${this.field("pyOsD", "osd", "wf_f_day", "of_hint_date")}${this.field("pyOsS", "oss", "py_f_start", "py_hint_start")}${this.field("pyOsE", "ose", "py_f_end", "py_hint_end")}${this.field("pyOsB", "osb", "py_f_break", "py_hint_break", "numeric")}</div><div class="acl-acts">${this.btn("post", "py_post_open")}</div>`;
+    const form = `<div class="acl-form">${this.field("pyOsD", "osd", "wf_f_day", "of_hint_date")}${this.field("pyOsS", "oss", "py_f_start", "py_hint_start")}${this.field("pyOsE", "ose", "py_f_end", "py_hint_end")}${this.field("pyOsB", "osb", "py_f_break", "py_hint_break", "numeric")}</div><div class="acl-acts">${this.btn("postopen", "py_post_open")}</div>`;
     return this.section("py_open_shifts", `${rows.length ? this.table(["wf_f_day", "py_col_times", "wf_col_state", "of_col_action"], rows) : this.none()}${form}`, "py_open_rule");
   }
   private swapsHtml(): string {
@@ -197,11 +204,11 @@ export class PayView {
       return `${this.top("hr_payroll", "py_rule_hr_payroll")}${engine}${this.section("py_my_payslips", mineRuns.length ? mineRuns.map((r) => this.slipHtml(r, P.payslip(r.id, this.who, this.who)!)).join("") : this.none(), "py_self_rule")}`;
     }
     const runs = P.runs.slice().reverse().map((r) => [`<strong>${pyEsc(r.id)}</strong><br><span class="note">${pyEsc(r.period)}${r.engine?.sample ? ` · ${pyEsc(this.t("py_sample_run"))}` : ""}</span>`, pyEsc(this.t(`py_st_${r.state}`)),
-      pyEsc(String(r.slips.length)), this.m(r.total.gross), this.m(r.total.net), this.acts(this.runActs(r))]);
+      pyEsc(String(r.slips.length)), this.m(r.total.gross, r.currency), this.m(r.total.net, r.currency), this.acts(this.runActs(r))]);
     const cur = P.run(this.run);
     const calc = this.section("py_calculate", `<div class="acl-form">${this.field("pyPer", "per", "py_f_period", "py_hint_period")}</div><div class="acl-acts">${this.btn("calc", "py_do_calculate", "primary")}</div>`, "py_run_rule");
     return `${this.top("hr_payroll", "py_rule_hr_payroll")}${engine}${this.section("py_runs", runs.length ? this.table(["py_col_run", "wf_col_state", "wf_col_people", "py_col_gross", "py_col_net", "of_col_action"], runs, [2, 3, 4]) : this.none())}
-      ${cur ? this.runDetail(cur) : ""}${calc}${this.c.books ? this.reconcileHtml() : ""}`;
+      ${cur ? this.runDetail(cur) : ""}${this.owedBackHtml()}${calc}${this.c.books ? this.reconcileHtml() : ""}`;
   }
   private runActs(r: PayRun): string[] {
     const a = [this.btn(`runopen:${r.id}`, this.run === r.id ? "wf_hide" : "acl_open_item", "link")];
@@ -212,19 +219,26 @@ export class PayView {
     return a;
   }
   private runDetail(r: PayRun): string {
-    const slips = r.slips.map((s) => [pyEsc(s.name), this.m(s.gross), this.m(s.employeeTax), this.m(s.employeeSocial), this.m(s.net), this.m(s.employerSocial), pyEsc(s.cc || "—")]);
+    const cur = r.currency, m = (n: number): string => this.m(n, cur);
+    const slips = r.slips.map((s) => [pyEsc(s.name), m(s.gross), m(s.employeeTax), m(s.employeeSocial), m(s.net), m(s.employerSocial), pyEsc(s.cc || "—")]);
     const held = r.held.map((p) => { const done = this.P.leaving[p] ?? []; return [pyEsc(this.name(p)), this.acts((PY_HR.checklists["leaving"] ?? []).filter((i) => i.must && !done.includes(i.id)).map((i) => this.btn(`leave:${p}:${i.id}`, `wk_step_${i.id}`, "link")))]; });
     const { lines, dims } = this.P.journalLines(r);
-    const jl = lines.map(([a, d, c], i) => { const dim = dims[i] ?? {}; return [pyEsc(a), pyEsc([dim["cost_centre"], dim["project"]].filter(Boolean).join(" · ") || "—"), d ? this.m(d) : "", c ? this.m(c) : ""]; });
-    return this.section("py_run_detail", `<p>${pyEsc(this.t("py_totals", { gross: this.c.money(r.total.gross), tax: this.c.money(r.total.tax), social: this.c.money(r.total.social), net: this.c.money(r.total.net) }))}</p>
+    const jl = lines.map(([a, d, c], i) => { const dim = dims[i] ?? {}; return [pyEsc(a), pyEsc([dim["cost_centre"], dim["project"]].filter(Boolean).join(" · ") || "—"), d ? m(d) : "", c ? m(c) : ""]; });
+    return this.section("py_run_detail", `<p>${pyEsc(this.t("py_totals", { gross: this.money(r.total.gross, cur), tax: this.money(r.total.tax, cur), social: this.money(r.total.social, cur), net: this.money(r.total.net, cur) }))}</p>
       ${r.held.length ? `<h3>${pyEsc(this.t("py_held"))}</h3><p class="note">${pyEsc(this.t("wk_checklist_rule"))}</p>${this.table(["wf_f_name", "of_col_action"], held)}` : ""}
       ${this.table(["wf_f_name", "py_col_gross", "py_col_tax", "py_col_social", "py_col_net", "py_col_employer", "wf_f_cost_centre"], slips, [1, 2, 3, 4, 5])}
       <h3>${pyEsc(this.t("py_journal"))}</h3><p class="note">${pyEsc(this.t("py_journal_rule"))}</p>${this.table(["py_col_account", "py_col_where", "py_col_debit", "py_col_credit"], jl, [2, 3])}`, r.engine?.sample ? "py_engine_sample" : undefined);
   }
   private slipHtml(r: PayRun, s: Payslip): string {
-    const rows = s.lines.map((l) => [pyEsc(this.t(`py_k_${l.kind}`)), this.m(l.amount)]);
-    rows.push([pyEsc(this.t("py_col_tax")), this.m(-s.employeeTax)], [pyEsc(this.t("py_col_social")), this.m(-s.employeeSocial)], [`<strong>${pyEsc(this.t("py_col_net"))}</strong>`, `<strong>${this.m(s.net)}</strong>`]);
+    const m = (n: number): string => this.m(n, r.currency);
+    const rows = s.lines.map((l) => [pyEsc(this.t(`py_k_${l.kind}`)), m(l.amount)]);
+    rows.push([pyEsc(this.t("py_col_tax")), m(-s.employeeTax)], [pyEsc(this.t("py_col_social")), m(-s.employeeSocial)], [`<strong>${pyEsc(this.t("py_col_net"))}</strong>`, `<strong>${m(s.net)}</strong>`]);
     return `<h3>${pyEsc(this.t("py_payslip_for", { period: r.period }))}${r.engine?.sample ? ` · ${pyEsc(this.t("py_sample_run"))}` : ""}</h3>${this.table(["py_col_line", "py_col_amount"], rows, [1])}`;
+  }
+  /** People who left after being paid too much: shown to whoever runs payroll, never taken from anyone by itself. */
+  private owedBackHtml(): string {
+    const rows = this.P.owedBack(this.who).map((x) => [pyEsc(this.name(x.person)), this.m(x.amount, x.currency)]);
+    return rows.length ? this.section("py_owed_back", this.table(["wf_f_name", "py_col_amount"], rows, [1]), "py_owed_back_rule") : "";
   }
   private reconcileHtml(): string {
     const rows = this.P.reconcile(this.c.books!()).map((r) => [pyEsc(r.account), this.m(r.books), this.m(r.runs), r.difference ? `<strong>${this.m(r.difference)}</strong>` : this.m(0)]);
@@ -267,7 +281,7 @@ export class PayView {
     else if (k === "extra") { const amt = parseAmount((f["xm"] ?? "").trim(), 2) ?? -1; if (this.said(P.addExtra({ person: f["xp"] ?? this.people()[0]?.[0] ?? "", kind: (f["xk"] ?? "allowance") as "allowance" | "benefit", name: f["xn"] ?? "", monthly: amt, from: (f["xf"] ?? "").trim() }, who), "wf_ok_saved")) for (const q of ["xn", "xm", "xf"]) f[q] = ""; }
     else if (k === "project") { if (this.said(P.addProject((f["pjc"] ?? "").trim(), f["pjn"] ?? "", who), "wf_ok_saved")) { f["pjc"] = ""; f["pjn"] = ""; } }
     else if (k === "shift") { const s = pyTime(f["shs"]), e = pyTime(f["she"]), b = pyWhole(f["shb"]); const r = s === null || e === null || b === null ? { ok: false, why: "pay_why_times" } : P.planShift({ person: f["shp"] ?? this.people()[0]?.[0] ?? "", day: (f["shd"] ?? "").trim(), start: s, end: e <= s ? e + 1440 : e, agreed: f["sha"] === "yes", breakMinutes: b }, who); this.said(r, "wf_ok_saved"); }
-    else if (k === "post") { const s = pyTime(f["oss"]), e = pyTime(f["ose"]), b = pyWhole(f["osb"]); const r = s === null || e === null || b === null ? { ok: false, why: "pay_why_times" } : P.postOpenShift({ day: (f["osd"] ?? "").trim(), start: s, end: e <= s ? e + 1440 : e, breakMinutes: b }, who); if (this.said(r, "wf_ok_saved")) for (const q of ["osd", "oss", "ose", "osb"]) f[q] = ""; }
+    else if (k === "postopen") { const s = pyTime(f["oss"]), e = pyTime(f["ose"]), b = pyWhole(f["osb"]); const r = s === null || e === null || b === null ? { ok: false, why: "pay_why_times" } : P.postOpenShift({ day: (f["osd"] ?? "").trim(), start: s, end: e <= s ? e + 1440 : e, breakMinutes: b }, who); if (this.said(r, "wf_ok_saved")) for (const q of ["osd", "oss", "ose", "osb"]) f[q] = ""; }
     else if (k === "claim") this.said(P.claimOpenShift(v, who), "py_ok_claimed");
     else if (k === "claimyes") this.said(P.decideClaim(v, true, who), "wf_ok_saved");
     else if (k === "claimno") this.said(P.decideClaim(v, false, who), "wf_ok_saved");

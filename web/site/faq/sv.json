@@ -1,0 +1,239 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "sv",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Vad är LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni hjälper dig att sköta ditt företag, dina pengar och ditt liv, allt från en app, online eller offline."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan jag fortsätta sälja utan internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Försäljningar sparas säkert på enheten och skickas så snart anslutningen är tillbaka."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Vad betyder i kö, skickad, mottagen, bekräftad och misslyckad?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "De är de fem tillstånden för allt du skickar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Håller LynkOmni mina pengar?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nej. Licensierade partner håller och flyttar pengar, aldrig LynkOmni."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Vad sparar LynkOmni på min enhet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bara det som håller dig inloggad, dina egna val och arbete du inte har skickat än."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Varför frågar LynkOmni efter mitt juridiska namn?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Lagen och licensierade partner behöver veta vem som har ett konto. Alla andra ser bara ditt visningsnamn och användarnamn."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan jag fortsätta med Google, Microsoft eller Apple?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Du bekräftar ändå ditt telefonnummer med en egen kod och väljer ditt eget användarnamn."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Jag kan inte logga in. Vad kan jag göra?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Välj Kan du inte logga in? på inloggningsskärmen. Den visar vägarna tillbaka som du har ställt in, den starkaste först."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Vad är LynkOmni Lite?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Samma app, levererad lättare för telefoner med lite utrymme eller svag anslutning."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Vad betyder Lynk-namnen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Varje Lynk-namn visas med ett vanligt ord som säger vad det gör."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur anmäler jag ett problem eller något osäkert?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Använd Anmäl på annonsen, butiken, meddelandet eller profilen. Din anmälan får en egen referens och du kan följa dess status."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur vet jag om en tjänst har problem?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Öppna status.lynkomni.com. Där visas varje tjänst för ditt land och vad som fortfarande fungerar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur når jag en person?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Öppna en fråga här och välj Fortfarande fast. Det du frågade och det du läste följer med dig."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur träffar jag en köpare eller säljare säkert?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Träffas i dagsljus på en livlig offentlig plats och kontrollera varan innan du betalar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur känner jag igen ett falskt jobb?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "En riktig arbetsgivare ber dig aldrig betala för att få ett jobb."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur hyr jag en bostad säkert?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Se bostaden och kontrollera vem som äger den innan du betalar något."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur håller jag spelandet under kontroll?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bestäm hur mycket pengar och tid du har råd att förlora innan du börjar, och sluta när du når dit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Var är mina pengar?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Öppna Spårning. Där syns vilket steg din betalning eller växling har nått."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan jag ta med mina uppgifter från ett annat system?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Skicka en fil, så visar en rapport vad som ska rättas innan något sparas."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan någon se hur jag röstade?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nej. Ditt val låses på din egen enhet innan det skickas."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan en människa titta igen på ett beslut om mig?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Du får svar av någon som inte deltog i beslutet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Varför ser jag annonser?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Annonser hjälper till att betala gratisplanen. Betalda planer har inga."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Vem kan se var jag är?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bara de du delar med, så länge du väljer."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur frigör jag utrymme på telefonen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Öppna Lagring i appen och ta bort tjänster du inte använder."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Är det här mejlet verkligen från LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni ber aldrig om ditt lösenord, din PIN eller dina koder i ett meddelande."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur fungerar LynkAssist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Den svarar utifrån LynkOmnis egen hjälp och dina egna uppgifter, och säger hur säker den är."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "En kontroll om mig godkändes inte. Vad kan jag göra?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Du ser vad som inte godkändes, varför, och hur du rättar det."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "När betalas ett vinnande spel ut?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "När spelbolaget bekräftar kupongen. Då betalar butiken dig en gång."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Någon använder mitt namn eller min legitimation. Vad gör jag?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Rapportera det på säkerhetssidan. Om någon har kommit in på ditt konto, lås det."
+   }
+  }
+ ]
+}

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "2f7d135a0f8c90d02b61ded00bf026cb4dab74bd0a043486f9bfb77db11523ac",
+ "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
  "texts": {
   "nma_academy": "Crie e faça cursos, com aulas e certificados.",
   "nma_acc": "Mantenha suas contas, despesas e relatórios em ordem.",
@@ -41,6 +41,7 @@
   "nma_inv": "Crie e envie faturas e veja quando são pagas.",
   "nma_jobs": "Publique vagas, encontre trabalho e contrate pessoas.",
   "nma_letter": "Novidades de produtos, dicas e notícias da LynkOmni por e-mail, só quando você pedir.",
+  "nma_map": "Encontre lugares, veja o caminho e desenhe zonas de entrega, também sem internet.",
   "nma_market": "Encontre e compre em cada Storefront: lojas, vendedores e fornecedores num só lugar.",
   "nma_mesh": "Passa vendas entre aparelhos próximos quando não há internet.",
   "nma_motion": "Acompanhe entregas, viagens e suas próprias coisas no dia a dia.",
