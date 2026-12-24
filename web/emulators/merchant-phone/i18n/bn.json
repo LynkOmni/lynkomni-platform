@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "96db8e6530cca74b5ebd5220a584a4869fe00fe7937c708e5c7f445a41c6091b",
+ "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
  "texts": {
   "account": "অ্যাকাউন্ট",
   "active": "সক্রিয়",
@@ -258,6 +258,7 @@
   "it_data_privacy": "তথ্য ও গোপনীয়তা",
   "it_data_saver": "ডেটা সাশ্রয়",
   "it_data_sharing": "তথ্য শেয়ার",
+  "it_developers": "অ্যাপ ও ডেভেলপার",
   "it_devices": "ডিভাইস",
   "it_directory": "গ্রাহক তালিকা",
   "it_documents": "নথি ও স্বাক্ষর",

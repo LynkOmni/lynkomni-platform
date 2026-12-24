@@ -899,6 +899,20 @@
    "path": "/marketing/campaigns"
   },
   {
+   "id": "developers",
+   "blueprint": "50, 73.9, 92 (build section 11)",
+   "service_section": 11,
+   "items": [
+    "dev_keys",
+    "dev_requests",
+    "dev_try",
+    "dev_notices",
+    "dev_usage",
+    "dev_connected"
+   ],
+   "path": "/developers"
+  },
+  {
    "id": "contact_centre",
    "blueprint": "74",
    "service_section": 7,

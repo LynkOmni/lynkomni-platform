@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "96db8e6530cca74b5ebd5220a584a4869fe00fe7937c708e5c7f445a41c6091b",
+ "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
  "texts": {
   "account": "खाता",
   "active": "सक्रिय",
@@ -258,6 +258,7 @@
   "it_data_privacy": "डेटा और निजता",
   "it_data_saver": "डेटा बचत",
   "it_data_sharing": "डेटा साझा करना",
+  "it_developers": "ऐप और डेवलपर",
   "it_devices": "डिवाइस",
   "it_directory": "ग्राहक सूची",
   "it_documents": "दस्तावेज़ और हस्ताक्षर",

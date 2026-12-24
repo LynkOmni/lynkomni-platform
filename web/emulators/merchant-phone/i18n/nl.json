@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "96db8e6530cca74b5ebd5220a584a4869fe00fe7937c708e5c7f445a41c6091b",
+ "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
  "texts": {
   "account": "Account",
   "active": "Actief",
@@ -258,6 +258,7 @@
   "it_data_privacy": "Gegevens en privacy",
   "it_data_saver": "Databesparing",
   "it_data_sharing": "Gegevens delen",
+  "it_developers": "Apps en ontwikkelaars",
   "it_devices": "Apparaten",
   "it_directory": "Klantenlijst",
   "it_documents": "Documenten & ondertekening",

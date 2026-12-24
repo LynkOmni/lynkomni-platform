@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "96db8e6530cca74b5ebd5220a584a4869fe00fe7937c708e5c7f445a41c6091b",
+ "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
  "texts": {
   "account": "Asusu",
   "active": "Mai aiki",
@@ -258,6 +258,7 @@
   "it_data_privacy": "Bayanai da sirri",
   "it_data_saver": "Rage amfani da data",
   "it_data_sharing": "Raba bayanai",
+  "it_developers": "Manhajoji da masu haɓakawa",
   "it_devices": "Na'urori",
   "it_directory": "Jerin abokan ciniki",
   "it_documents": "Takardu da sa hannu",

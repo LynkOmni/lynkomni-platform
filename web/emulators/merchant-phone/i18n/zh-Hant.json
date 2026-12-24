@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "96db8e6530cca74b5ebd5220a584a4869fe00fe7937c708e5c7f445a41c6091b",
+ "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
  "texts": {
   "account": "帳戶",
   "active": "使用中",
@@ -258,6 +258,7 @@
   "it_data_privacy": "資料和隱私",
   "it_data_saver": "節省流量",
   "it_data_sharing": "資料分享",
+  "it_developers": "應用與開發者",
   "it_devices": "裝置",
   "it_directory": "顧客名單",
   "it_documents": "文件與簽署",

@@ -1399,14 +1399,14 @@
     {
      "id": "console",
      "leader": "A console in the browser: overview, logs, errors, health, events, endpoints",
-     "lynkomni": "Not yet: the developer portal on every device, in every language",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "The developer pages in the Business app: apps with their team and permissions, keys, every request with its reason and its fix, notices with their tries, use and the monthly limit, and the business's own page of connected apps, on every device and in every language",
+     "built": true,
+     "where": "ts/src/devview.ts, ts/src/devlive.ts, ts/test/devlive.test.ts, tests/test_developers_pages.py"
     },
     {
      "id": "explorer",
      "leader": "An explorer that builds a request and prints its code; a shell",
-     "lynkomni": "Not yet: the explorer and practice data for every API",
+     "lynkomni": "In part: Try a request sends it to a practice shop and prints its code in four languages, with an answer for every API; still to build: its own fields for each request, and a shell",
      "built": false,
      "build_in": "11"
     },

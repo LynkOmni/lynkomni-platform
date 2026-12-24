@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "96db8e6530cca74b5ebd5220a584a4869fe00fe7937c708e5c7f445a41c6091b",
+ "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
  "texts": {
   "account": "መለያ",
   "active": "ንቁ",
@@ -258,6 +258,7 @@
   "it_data_privacy": "ውሂብና ግላዊነት",
   "it_data_saver": "ውሂብ ቆጣቢ",
   "it_data_sharing": "ውሂብ ማጋራት",
+  "it_developers": "መተግበሪያዎች እና ገንቢዎች",
   "it_devices": "መሣሪያዎች",
   "it_directory": "የደንበኞች ዝርዝር",
   "it_documents": "ሰነዶች እና ፊርማ",

@@ -457,6 +457,9 @@
   "campaigns": {
    "template": "list"
   },
+  "developers": {
+   "template": "list"
+  },
   "suggestions": {
    "template": "settings"
   }

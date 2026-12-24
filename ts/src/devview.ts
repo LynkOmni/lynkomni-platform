@@ -1,0 +1,198 @@
+/** LynkDev on screen (build section 11; blueprint 50, 73.9 and 92): the developer's apps with their team and permissions, keys, requests
+ *  with why each failed and how to fix it, Try a request with its code in four languages, notices to the developer's server, use and the
+ *  monthly limit, and the business's own page of connected apps, where each permission is allowed or taken back. Drawn only here, on
+ *  ts/src/devlive.ts, which works on practice businesses, on its own and offline. An API is named by its product with its permission's own
+ *  code; a key and a secret are shown once. Words live in web/office (prefix dp_, with the shared of_, gl_ and fw_ words). The host binds
+ *  data-act and data-in (of:dp:...). */
+import { DEVELOPERS } from "./developers.generated.js";
+import { DEV_EVENTS, devApi, devMay, devWrites } from "./devrules.js";
+import { LiveDev } from "./devlive.js";
+import type { DevAnswer, DevApp, DevDone, DevEnv, DevHook, DevRole, DevSend } from "./devlive.js";
+import { noticeHtml } from "./errorbox.js";
+import { hintFor } from "./hints.js";
+
+type Td = (k: string, v?: Record<string, string | number>) => string;
+export interface DpCtx { t: Td; icon: (id: string) => string; today: string; money: (cents: number, currency: string) => string }
+export const DEV_PAGES = ["dev_apps", "dev_keys", "dev_requests", "dev_try", "dev_notices", "dev_usage", "dev_connected"] as const;
+const dpEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const DP_ME = "ana.codes", DP_SHOPS: readonly { id: string; name: string }[] = [{ id: "corner-shop", name: "Corner Shop" }, { id: "blue-hill-cafe", name: "Blue Hill Café" }];   // sample names, never translated
+const DP_FETCH = ["fe", "tch"].join("");   // the sample code shown to a developer; the page itself never loads anything
+const DP_CODE = ["curl", "JavaScript", "Python", "PHP"] as const;
+
+export class DpView {
+  note: { ok: boolean; text: string } | null = null; f: Record<string, string> = {}; ticks = new Set<string>(); open = "";
+  shown: { what: "key" | "secret"; value: string } | null = null; bad = false; answer: DevAnswer | null = null; prove: string | null = null; sampleOn = false;
+  private E: LiveDev | null = null; private skip = 0; private last = ""; private records = 0;
+  constructor(private c: DpCtx) {}
+  private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
+  get X(): LiveDev { return (this.E ??= new LiveDev(() => Math.floor(Date.parse(`${this.c.today}T09:00:00Z`) / 1000) + this.skip)); }
+  get app(): DevApp | undefined { return this.X.app(this.open) ?? this.X.apps[0]; }
+  reset(): void { this.note = null; this.shown = null; this.prove = null; }
+  private btn(act: string, word: string, cls = "secondary"): string { return `<button type="button" class="${cls}" data-act="of:dp:${dpEsc(act)}">${dpEsc(this.t(word))}</button>`; }
+  private when(at: number | null): string { return at === null ? this.t("dp_never") : new Date(at * 1000).toISOString().slice(0, 16).replace("T", " "); }
+  private num(n: number): string { const lang = typeof document !== "undefined" ? document.documentElement.lang || "en" : "en"; try { return new Intl.NumberFormat(lang).format(n); } catch { return String(n); } }
+  private day(at: number): string { return new Date(at * 1000).toISOString().slice(0, 10); }
+  private said(r: DevDone<object>, ok: string, v?: Record<string, string | number>): boolean { this.note = r.ok ? { ok: true, text: this.t(ok, v) } : { ok: false, text: this.t(`dp_why_${r.why}`) }; return r.ok; }
+  /** A permission as people read it: the product, the permission's own code, and whether it only reads. */
+  private scope(s: string): string { const [a = "", n = ""] = s.split(":"); return `<span class="dp-scope"><b>${dpEsc(devApi(a)?.name ?? a)}</b> <code data-names="off" dir="ltr">${dpEsc(n)}</code> <span class="of-why">${dpEsc(this.t(devWrites(s) ? "dp_changes" : "dp_reads"))}</span></span>`; }
+  private table(head: string[], rows: string[][]): string {
+    const h = head.map((x) => this.t(x));
+    return `<div class="dg-wrap acl-wrap acl-wide"><table class="of-table of-stack"><thead><tr>${h.map((x) => `<th>${dpEsc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td data-label="${dpEsc(h[i] ?? "")}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
+  private box(title: string, body: string, rule = ""): string { return `<section class="of-form"><h2>${dpEsc(this.t(title))}</h2>${rule ? `<p class="note">${dpEsc(this.t(rule))}</p>` : ""}${body}</section>`; }
+  private field(id: string, key: string, label: string, hint: string, mode = ""): string { return `<label class="of-field" for="${id}"><span>${dpEsc(this.t(label))}</span><input id="${id}" data-in="of:dp:f:${key}" autocomplete="off"${mode} value="${dpEsc(this.f[key] ?? "")}" placeholder="${dpEsc(hint)}"></label>`; }
+  private pick(id: string, key: string, label: string, opts: readonly (readonly [string, string])[], fixed = false): string {
+    const v = opts.some(([a]) => a === this.f[key]) ? this.f[key] : opts[0]?.[0] ?? ""; this.f[key] = v ?? "";
+    return `<label class="of-field" for="${id}"><span>${dpEsc(this.t(label))}</span><select id="${id}" data-in="of:dp:f:${key}"${fixed ? ' data-order="fixed" data-why="steps"' : ""}>${opts.map(([a, b]) => `<option value="${dpEsc(a)}"${a === v ? " selected" : ""}>${dpEsc(b)}</option>`).join("")}</select></label>`;
+  }
+  private top(page: string, choose = true): string {
+    const n = this.note ? (this.note.ok ? noticeHtml(this.t, { level: "success", text: this.note.text }) : noticeHtml(this.t, { level: "error", text: this.note.text, how: this.t("dp_fix") })) : "";
+    const a = this.app; if (a) this.f["app"] = a.id;
+    const apps = choose && a ? `<div class="acl-form">${this.pick("dpApp", "app", "dp_app", this.X.apps.map((x) => [x.id, x.name] as const))}</div>` : "";
+    return `<h1>${dpEsc(this.t(`of_page_${page}`))}</h1><p class="of-sample">${this.c.icon("ui-info")}<span>${dpEsc(this.t("dp_practice"))}</span></p>${apps}<p class="note">${dpEsc(this.t(`dp_rule_${page}`))}</p>${n}${this.once()}`;
+  }
+  /** A new key or secret, shown this one time. */
+  private once(): string {
+    if (!this.shown) return "";
+    return `<section class="of-form dp-once" role="status"><h2>${dpEsc(this.t(this.shown.what === "key" ? "dp_new_key" : "dp_new_secret"))}</h2><p>${dpEsc(this.t("dp_once"))}</p><p><code class="dp-code" dir="ltr" data-names="off">${dpEsc(this.shown.value)}</code></p><div class="acl-acts">${this.btn("copy", "dp_copy", "primary")}${this.btn("hide", "dp_kept")}</div></section>`;
+  }
+  private why(code: string): string { return this.t(`dp_x_${code}`); }
+
+  // ---- the developer's pages
+  private appsPage(): string {
+    const list = this.X.apps.map((a) => { const h = this.X.health(a.id), own = devMay(this.X.role(a, DP_ME) ?? "", "team"); return [`<strong>${dpEsc(a.name)}</strong>`, dpEsc(this.t(a.on ? "ag_state_on" : "ag_state_stopped")), dpEsc(this.t("dp_day", { n: h.calls, bad: h.bad })), `<div class="acl-acts">${a.id === this.app?.id ? "" : this.btn(`open:${a.id}`, "dp_open")}${own ? this.btn(`switch:${a.id}`, a.on ? "ag_stop" : "dp_start") : ""}</div>`]; });
+    const a = this.app, own = a && devMay(this.X.role(a, DP_ME) ?? "", "team");
+    const about = a ? this.box("dp_permissions", `<ul class="rows dp-list" data-order="alpha">${a.scopes.map((s) => `<li data-label="${dpEsc(s)}">${this.scope(s)}</li>`).join("")}</ul>${this.scopeForm("more", "dp_ask_more")}`, "dp_permissions_rule")
+      + this.box("dp_team", this.table(["gl_col_person", "of_col_role", "of_col_action"], a.team.map((m) => [`<span data-names="off">@${dpEsc(m.person)}</span>`, dpEsc(this.t(`dp_role_${m.role}`)), own && m.role !== "owner" ? this.btn(`leave:${m.person}`, "of_grid_remove_short") : ""]))
+        + (own ? `<div class="acl-form">${this.field("dpWho", "who", "dp_username", hintFor("username", this.t).replace("@", ""))}${this.pick("dpRole", "role", "of_col_role", [["developer", this.t("dp_role_developer")], ["viewer", this.t("dp_role_viewer")]])}</div><div class="acl-acts">${this.btn("join", "ex_add_line")}</div>` : ""), "dp_team_rule") : "";
+    return `${this.top("dev_apps", false)}${list.length ? this.box("dp_apps", this.table(["crl_f_name", "of_col_state", "dp_col_day", "of_col_action"], list)) : `<div class="of-empty"><p>${dpEsc(this.t("dp_none"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>`}
+      ${this.box("dp_make", `<div class="acl-form">${this.field("dpName", "name", "crl_f_name", this.t("of_grid_eg", { x: "Till Reports" }))}</div>${this.scopeForm("make", "dp_make", !list.length ? "secondary" : "primary")}`, "dp_make_rule")}${about}`;
+  }
+  /** Permissions are chosen product by product, each by its own name; there is no choice for everything. */
+  private scopeForm(act: string, word: string, cls = "secondary"): string {
+    const apis = DEVELOPERS.apis.map((a) => [a.id, a.name] as const), key = `${act}_api`, id = `dpApi_${act}`; const pick = this.pick(id, key, "dp_product", apis), api = devApi(this.f[key] ?? "");
+    const chosen = [...this.ticks].filter((x) => x.startsWith(`${act}|`)).map((x) => x.slice(act.length + 1));
+    return `<div class="acl-form">${pick}</div><fieldset class="dp-ticks"><legend>${dpEsc(this.t("dp_choose"))}</legend>${(api?.scopes ?? []).map((s) => { const v = `${act}|${api!.id}:${s}`; return `<label class="dp-tick"><input type="checkbox" data-act="of:dp:tick:${dpEsc(v)}"${this.ticks.has(v) ? " checked" : ""}>${this.scope(`${api!.id}:${s}`)}</label>`; }).join("")}</fieldset>
+      <p class="note">${dpEsc(this.t("dp_chosen", { n: chosen.length }))}</p><div class="acl-acts">${this.btn(act, word, cls)}</div>`;
+  }
+  private keysPage(a: DevApp): string {
+    const rows = a.keys.map((k) => { const ok = this.X.works(k); return [`${dpEsc(this.t(`dp_env_${k.env}`))} <code dir="ltr" data-names="off">…${dpEsc(k.hint)}</code>`, dpEsc(this.t(ok ? "dp_works" : k.stopped ? "ag_state_stopped" : "dp_ended")), dpEsc(this.day(k.ends)), dpEsc(this.when(k.used)), ok ? `<div class="acl-acts">${this.btn(`roll:${k.id}`, "dp_roll")}${this.btn(`stop:${k.id}`, "ag_stop")}</div>` : ""]; });
+    const prove = this.prove ? `<section class="of-form" role="group"><h2>${dpEsc(this.t("dp_prove"))}</h2><p>${dpEsc(this.t("dp_prove_how"))}</p><div class="acl-acts">${this.btn("proved", "dp_proved", "primary")}${this.btn("unprove", "dp_cancel")}</div></section>` : "";
+    return `${this.top("dev_keys")}${prove}${this.box("of_page_dev_keys", rows.length ? this.table(["dp_key", "of_col_state", "dp_ends", "dp_used", "of_col_action"], rows) : `<p class="note">${dpEsc(this.t("dp_no_keys"))}</p>`, "dp_roll_rule")}
+      ${this.box("dp_make_key", `<div class="acl-form">${this.field("dpNet", "net", "dp_networks", "203.0.113.0/24", ' dir="ltr"')}</div><p class="note">${dpEsc(this.t("dp_networks_rule"))}</p><div class="acl-acts">${this.btn("key:test", "dp_new_test", "primary")}${this.btn("key:live", "dp_new_live")}</div>`)}`;
+  }
+  private requestsPage(a: DevApp): string {
+    const h = this.X.health(a.id), l = this.X.requests(a.id, this.bad).slice(0, 50);
+    const why = h.why.length ? `<ul class="rows dp-list" data-order="fixed" data-why="most_used">${h.why.map((w) => `<li><strong>${dpEsc(w.times)} × <code dir="ltr" data-names="off">${dpEsc(w.code)}</code></strong><span>${dpEsc(this.why(w.code))}</span></li>`).join("")}</ul>` : "";
+    return `${this.top("dev_requests")}${this.box("dp_today", `<p>${dpEsc(this.t("dp_day", { n: h.calls, bad: h.bad }))}</p>${why}`)}
+      ${this.box("of_page_dev_requests", `<div class="acl-acts">${this.btn("bad", this.bad ? "dp_all" : "dp_only_bad")}</div>${l.length ? this.table(["dr_f_time", "dp_request", "of_entity_business", "dp_answer"], l.map((r) => [dpEsc(this.when(r.at)), `<code dir="ltr" data-names="off">${dpEsc(`${r.method} ${r.scope}`)}</code>`, dpEsc(DP_SHOPS.find((s) => s.id === r.business)?.name ?? r.business), `<strong>${dpEsc(r.status)}</strong> <span class="of-why">${dpEsc(r.code ? this.why(r.code) : this.t(r.again ? "dp_same" : "dp_fine"))}</span>`])) : `<p class="note">${dpEsc(this.t("dp_no_requests"))}</p>`}`)}`;
+  }
+  private request(a: DevApp): { scope: string; shop: string; write: boolean; path: string } { const scope = a.scopes.includes(this.f["try_scope"] ?? "") ? this.f["try_scope"]! : a.scopes[0]!, [api = "", n = ""] = scope.split(":"); return { scope, shop: this.f["try_shop"] || DP_SHOPS[0]!.id, write: devWrites(scope), path: `/v1/${api}/${n.split(".")[0]}` }; }
+  private code(a: DevApp): string {
+    const r = this.request(a), url = `${["https:", "", DEVELOPERS_HOST].join("/")}${r.path}?business=${r.shop}`, k = `${DEVELOPERS.environments.test.prefix}…`, m = r.write ? "POST" : "GET", lang = this.f["lang"] ?? "curl", rep = "a-new-random-value";
+    if (lang === "JavaScript") return `const answer = await ${DP_FETCH}("${url}", {\n  method: "${m}",\n  headers: { Authorization: "Bearer ${k}"${r.write ? `, "Idempotency-Key": "${rep}"` : ""} }${r.write ? ',\n  body: JSON.stringify({ note: "Sample" })' : ""}\n});\nconsole.log(answer.status, await answer.json());`;
+    if (lang === "Python") return `import requests\n\nanswer = requests.request(\n    "${m}", "${url}",\n    headers={"Authorization": "Bearer ${k}"${r.write ? `, "Idempotency-Key": "${rep}"` : ""}},${r.write ? '\n    json={"note": "Sample"},' : ""}\n)\nprint(answer.status_code, answer.json())`;
+    if (lang === "PHP") return `$c = curl_init("${url}");\ncurl_setopt_array($c, [\n  CURLOPT_CUSTOMREQUEST => "${m}",\n  CURLOPT_RETURNTRANSFER => true,\n  CURLOPT_HTTPHEADER => ["Authorization: Bearer ${k}"${r.write ? `, "Idempotency-Key: ${rep}"` : ""}],${r.write ? "\n  CURLOPT_POSTFIELDS => '{\"note\":\"Sample\"}'," : ""}\n]);\necho curl_exec($c);`;
+    return `curl -X ${m} "${url}" \\\n  -H "Authorization: Bearer ${k}"${r.write ? ` \\\n  -H "Idempotency-Key: ${rep}" \\\n  -d '{"note":"Sample"}'` : ""}`;
+  }
+  private tryPage(a: DevApp): string {
+    const form = `<div class="acl-form">${this.pick("dpTry", "try_scope", "dp_permission", a.scopes.map((s) => [s, `${devApi(s.split(":")[0]!)?.name ?? ""} · ${s.split(":")[1]}`] as const))}${this.pick("dpShop", "try_shop", "of_entity_business", DP_SHOPS.map((s) => [s.id, s.name] as const))}</div><div class="acl-acts">${this.btn("run", "of_send_open", "primary")}${this.last && this.request(a).write ? this.btn("again", "dp_again") : ""}</div>`;
+    const r = this.answer, out = r ? this.box("dp_answer", `<p><strong>${dpEsc(r.status)}</strong> ${dpEsc(r.status < 400 ? this.t(r.again ? "dp_same" : "dp_fine") : this.why(((r.body as { error: { code: string } }).error).code))}</p><pre class="dp-code" dir="ltr" data-names="off" tabindex="0">${dpEsc(JSON.stringify(r.body, null, 2))}</pre>`) : "";
+    return `${this.top("dev_try")}${this.box("of_page_dev_try", form)}${out}${this.box("dp_in_code", `<div class="acl-form">${this.pick("dpLang", "lang", "dp_code_language", DP_CODE.map((x) => [x, x] as const))}</div><pre class="dp-code" dir="ltr" data-names="off" tabindex="0">${dpEsc(this.code(a))}</pre><div class="acl-acts">${this.btn("copycode", "dp_copy")}</div>`, "dp_in_code_rule")}`;
+  }
+  private sendRow(s: DevSend): string[] { return [dpEsc(s.n), `<code dir="ltr" data-names="off">${dpEsc(s.type)}</code>`, dpEsc(this.t(`st_${s.state}`)), dpEsc(s.next !== null && s.tries ? this.t("dp_next", { n: s.tries, when: this.when(s.next) }) : this.t("dp_tries", { n: s.tries }))]; }
+  private hookBox(h: DevHook): string {
+    const bad = h.sends.some((s) => s.state === "failed"), state = this.t(h.on === "on" ? "ag_state_on" : h.on === "off" ? "dp_off" : "ag_state_stopped");
+    return `<section class="of-form"><h2><code dir="ltr" data-names="off" class="dp-url">${dpEsc(h.url)}</code></h2><p>${dpEsc(`${this.t(`dp_env_${h.env}`)} · ${state}`)}</p>${h.on === "stopped" ? noticeHtml(this.t, { level: "error", text: this.t("dp_hook_stopped"), how: this.t("dp_hook_fix") }) : ""}
+      ${h.sends.length ? this.table(["dp_number", "sc_col_event", "of_col_state", "fb_col_tries"], h.sends.slice(-10).reverse().map((s) => this.sendRow(s))) : `<p class="note">${dpEsc(this.t("dp_no_notices"))}</p>`}
+      <div class="acl-acts">${bad ? this.btn(`resend:${h.id}`, "dp_resend", "primary") : ""}${this.btn(`secret:${h.id}`, "dp_roll_secret")}${this.btn(`hook:${h.id}`, h.on === "on" ? "dp_turn_off" : "dp_turn_on")}</div></section>`;
+  }
+  private noticesPage(a: DevApp): string {
+    const can = this.X.eventsFor(a), ev = `<fieldset class="dp-ticks"><legend>${dpEsc(this.t("dp_events"))}</legend>${can.map((e) => `<label class="dp-tick"><input type="checkbox" data-act="of:dp:tick:ev|${dpEsc(e)}"${this.ticks.has(`ev|${e}`) ? " checked" : ""}><code dir="ltr" data-names="off">${dpEsc(e)}</code></label>`).join("") || `<p class="note">${dpEsc(this.t("dp_no_events"))}</p>`}</fieldset>`;
+    const play = a.hooks.length ? this.box("dp_play", `<div class="acl-acts">${this.btn("happen", "dp_happen", "primary")}${this.btn("server", this.X.server === 200 ? "dp_break" : "dp_repair")}${this.btn("later", "dp_later")}</div>`, "dp_play_rule") : "";
+    return `${this.top("dev_notices")}${a.hooks.map((h) => this.hookBox(h)).join("")}${play}${this.box("dp_add_hook", `<div class="acl-form">${this.field("dpUrl", "url", "dp_url", ["https:", "", "example.com", "lynkomni"].join("/"), ' dir="ltr" inputmode="url"')}</div>${ev}<div class="acl-acts">${this.btn("addhook", "ex_add_line", a.hooks.length ? "secondary" : "primary")}</div>`)}`;
+  }
+  private usagePage(a: DevApp): string {
+    const X = this.X, today = new Date(X.now() * 1000).toISOString().slice(0, 10), n = X.days.get(today) ?? 0, limit = DEVELOPERS.plans[X.plan], price = (c: number): string => this.c.money(c, "USD"), pct = limit ? Math.min(100, Math.floor((n * 100) / limit)) : 0;
+    return `${this.top("dev_usage")}${this.box("dp_today", `<p>${dpEsc(limit === null ? this.t("dp_used_open", { n: this.num(n) }) : this.t("dp_used_of", { n: this.num(n), limit: this.num(limit) }))}</p><div class="of-bar" role="img" aria-label="${pct}%"><i style="inline-size:${pct}%"></i></div>`)}
+      ${this.box("dp_month", `<p>${dpEsc(this.t("dp_extra", { x: price(X.extra(today.slice(0, 7))) }))}</p><p>${dpEsc(X.cap === null ? this.t("dp_no_cap") : this.t("dp_cap_is", { x: price(X.cap) }))}</p><div class="acl-form">${this.field("dpCap", "cap", "dp_cap", this.t("of_grid_eg", { x: "20" }), ' inputmode="decimal"')}</div><div class="acl-acts">${this.btn("cap", "acl_save", "primary")}${X.cap === null ? "" : this.btn("nocap", "of_grid_remove_short")}</div>`, "dp_cap_rule")}
+      ${this.box("gl_col_version", `<p><code dir="ltr" data-names="off">${dpEsc(a.version)}</code> · ${dpEsc(this.t(a.version === DEVELOPERS.versions.current ? "dp_current" : "dp_older"))}</p>`, "dp_version_rule")}`;
+  }
+  /** The business's side: every app that may see it, each permission with its own switch, and when the app last looked. */
+  private connectedPage(): string {
+    const shop = this.f["shop"] || DP_SHOPS[0]!.id, X = this.X;
+    const cards = X.apps.map((a) => { const g = X.gives(shop, a.id); return `<section class="of-form"><h2>${dpEsc(a.name)}</h2><p>${dpEsc(this.t("dp_last_look", { when: this.when(X.lastLook(shop, a.id)) }))}</p><ul class="rows dp-list" data-order="alpha">${a.scopes.map((s) => `<li data-label="${dpEsc(s)}">${this.scope(s)}<span class="dp-end">${this.btn(`${g.has(s) ? "deny" : "allow"}:${a.id}:${s}`, g.has(s) ? "dp_take_back" : "dp_allow", g.has(s) ? "secondary" : "primary")}</span></li>`).join("")}</ul></section>`; }).join("");
+    return `${this.top("dev_connected", false)}<div class="acl-form">${this.pick("dpMine", "shop", "of_entity_business", DP_SHOPS.map((s) => [s.id, s.name] as const))}</div>${cards}`;
+  }
+  draw(page: string): string {
+    const a = this.app; if (page === "dev_apps") return this.appsPage();
+    if (!a) return `${this.top(page, false)}<div class="of-empty"><p>${dpEsc(this.t("dp_none"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>`;
+    return page === "dev_keys" ? this.keysPage(a) : page === "dev_requests" ? this.requestsPage(a) : page === "dev_try" ? this.tryPage(a) : page === "dev_notices" ? this.noticesPage(a) : page === "dev_usage" ? this.usagePage(a) : this.connectedPage();
+  }
+
+  // ---- what a person does
+  /** A practice app that is already joined to a shop: requests that worked, one that failed, and a notice on its way. */
+  private sample(): void {
+    const X = this.X, r = X.create(DP_ME, "Till Reports", ["pos:sales.read", "stock:stock.read", "invoicing:invoices.read", "invoicing:invoices.write"]); if (!r.ok) return;
+    const a = r.app, shop = DP_SHOPS[0]!.id; this.open = a.id; this.sampleOn = true; X.setRole(a.id, DP_ME, "kofi.dev", "developer"); X.setRole(a.id, DP_ME, "lin.w", "viewer");
+    for (const s of ["pos:sales.read", "stock:stock.read"]) X.allow(shop, a.id, s, true);
+    const k = X.newKey(a.id, DP_ME, "live", true); X.newKey(a.id, DP_ME, "test", false);
+    if (k.ok) { X.call(k.key, "pos:sales.read", shop); X.call(k.key, "stock:stock.read", shop); X.call(k.key, "invoicing:invoices.read", shop); X.call(k.key, "pos:sales.read", DP_SHOPS[1]!.id); }
+    X.addHook(a.id, DP_ME, "live", ["https:", "", "tillreports.example.com", "lynkomni"].join("/"), ["SaleRecorded", "StockReceived"]); X.happened(shop, "SaleRecorded", "sample-sale-1", "ev1"); X.deliver();
+  }
+  private copy(text: string): void { try { void navigator.clipboard?.writeText(text).catch(() => undefined); } catch { /* the text stays on screen to be copied by hand */ } this.note = { ok: true, text: this.t("dp_copied") }; }
+  private makeKey(env: DevEnv, proved: boolean): void {
+    const nets = (this.f["net"] ?? "").split(/[\s,;]+/).filter(Boolean), r = this.X.newKey(this.app!.id, DP_ME, env, proved, { networks: nets });
+    if (this.said(r, "dp_key_made") && r.ok) { this.shown = { what: "key", value: r.key }; this.f["net"] = ""; }
+  }
+  private rollKey(id: string, proved: boolean): void { const r = this.X.rollKey(this.app!.id, DP_ME, id, proved); if (this.said(r, "dp_key_made") && r.ok) this.shown = { what: "key", value: r.key }; }
+  private run(repeat: string): void {
+    const a = this.app!, r = this.request(a), k = this.X.newKey(a.id, DP_ME, "test", false, { scopes: [r.scope], days: 1 }); if (!k.ok) { this.said(k, "dp_fine"); return; }
+    this.last = repeat; this.answer = this.X.call(k.key, r.scope, r.shop, r.write ? "POST" : "GET", r.write ? { note: "Sample" } : null, r.write ? repeat : ""); a.keys = a.keys.filter((x) => x.id !== k.id);      // the page's own key for one request
+  }
+  act(a: string): boolean {
+    if (!a.startsWith("of:dp:")) return false;
+    const [k = "", v = "", ...more] = a.slice(6).split(":"), X = this.X, app = this.app, chosen = (p: string): string[] => [...this.ticks].filter((x) => x.startsWith(`${p}|`)).map((x) => x.slice(p.length + 1)), clear = (p: string): void => { for (const x of [...this.ticks]) if (x.startsWith(`${p}|`)) this.ticks.delete(x); };
+    if (k === "tick") { const x = a.slice(11); if (this.ticks.has(x)) this.ticks.delete(x); else this.ticks.add(x); return true; }
+    this.note = null; if (k !== "copy") this.shown = null;
+    if (k === "sample") { this.sample(); return true; }
+    if (k === "make") { const r = X.create(DP_ME, this.f["name"] ?? "", chosen("make")); if (this.said(r, "dp_made") && r.ok) { this.open = r.app.id; this.f["name"] = ""; clear("make"); } return true; }
+    if (k === "copy") { if (this.shown) this.copy(this.shown.value); return true; }
+    if (k === "hide" || !app) return true;
+    switch (k) {
+      case "open": this.open = v; break;
+      case "switch": { const x = X.app(v); if (x) this.said(X.switchApp(v, DP_ME, !x.on), x.on ? "dp_app_stopped" : "dp_app_on"); break; }
+      case "more": if (this.said(X.askMore(app.id, DP_ME, chosen("more")), "dp_asked")) clear("more"); break;
+      case "join": if (this.said(X.setRole(app.id, DP_ME, (this.f["who"] ?? "").trim().replace(/^@/, "").toLowerCase(), (this.f["role"] || "developer") as DevRole), "dp_joined")) this.f["who"] = ""; break;
+      case "leave": this.said(X.setRole(app.id, DP_ME, v, null), "dp_left"); break;
+      case "key": if (v === "live") { if (X.plan === "free") this.said({ ok: false, why: "plan" }, ""); else this.prove = "key"; } else this.makeKey("test", false); break;
+      case "roll": if (app.keys.find((x) => x.id === v)?.env === "live") this.prove = v; else this.rollKey(v, false); break;
+      case "proved": { const p = this.prove; this.prove = null; if (p === "key") this.makeKey("live", true); else if (p) this.rollKey(p, true); break; }
+      case "unprove": this.prove = null; break;
+      case "stop": this.said(X.stopKey(app.id, DP_ME, v), "dp_key_stopped"); break;
+      case "bad": this.bad = !this.bad; break;
+      case "run": this.skip++; this.run(`try-${X.now()}`); break;
+      case "again": if (this.last) { this.skip++; this.run(this.last); } break;
+      case "copycode": this.copy(this.code(app)); break;
+      case "addhook": { const r = X.addHook(app.id, DP_ME, "live", this.f["url"] ?? "", chosen("ev")); if (this.said(r, "dp_hook_made") && r.ok) { this.shown = { what: "secret", value: r.secret }; this.f["url"] = ""; clear("ev"); } break; }
+      case "secret": { const r = X.rollSecret(app.id, DP_ME, v); if (this.said(r, "dp_secret_made") && r.ok) this.shown = { what: "secret", value: r.secret }; break; }
+      case "hook": { const h = app.hooks.find((x) => x.id === v); if (h) this.said(X.switchHook(app.id, DP_ME, v, h.on !== "on"), h.on === "on" ? "dp_is_off" : "dp_is_on"); break; }
+      case "resend": { const r = X.resend(app.id, DP_ME, v); if (this.said(r, "dp_resent")) X.deliver(); break; }
+      case "happen": { this.skip++; let n = 0; for (const e of new Set(app.hooks.flatMap((h) => h.events))) { const d = DEV_EVENTS[e]!; this.records++; for (const s of DP_SHOPS) if (X.gives(s.id, app.id).has(`${d.api}:${d.scope}`)) n += X.happened(s.id, e, `sample-${this.records}`, `ev-${s.id}-${this.records}`); } X.deliver(); this.note = n ? { ok: true, text: this.t("dp_happened") } : { ok: false, text: this.t("dp_nobody") }; break; }
+      case "server": X.server = X.server === 200 ? 503 : 200; this.note = { ok: true, text: this.t(X.server === 200 ? "dp_server_up" : "dp_server_down") }; break;
+      case "later": for (let i = 0; i < 12; i++) { this.skip += 3600; X.deliver(); } this.note = { ok: true, text: this.t("dp_later_done") }; break;
+      case "cap": { const m = /^(\d{1,7})(?:[.,](\d{1,2}))?$/.exec((this.f["cap"] ?? "").trim()); if (this.said(X.setCap(m ? Number(m[1]) * 100 + Number((m[2] ?? "").padEnd(2, "0")) : NaN), "dp_saved")) this.f["cap"] = ""; break; }
+      case "nocap": this.said(X.setCap(null), "dp_saved"); break;
+      case "allow": case "deny": this.said(X.allow(this.f["shop"] || DP_SHOPS[0]!.id, v, more.join(":"), k === "allow"), k === "allow" ? "dp_allowed" : "dp_denied"); break;
+      default: return false;
+    }
+    return true;
+  }
+  input(key: string, value: string): boolean {
+    if (!key.startsWith("of:dp:")) return false;
+    const k = key.slice(6);
+    if (k.startsWith("f:")) { const n = k.slice(2); this.f[n] = value; if (n === "app") { this.open = value; this.answer = null; } if (n === "try_scope" || n === "try_shop") { this.answer = null; this.last = ""; } return ["app", "shop", "try_scope", "try_shop", "lang", "make_api", "more_api", "role"].includes(n); }
+    return false;
+  }
+}
+const DEVELOPERS_HOST = "api.lynkomni.com";

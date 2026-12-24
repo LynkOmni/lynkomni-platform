@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "96db8e6530cca74b5ebd5220a584a4869fe00fe7937c708e5c7f445a41c6091b",
+ "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
  "texts": {
   "account": "บัญชี",
   "active": "ใช้งานอยู่",
@@ -258,6 +258,7 @@
   "it_data_privacy": "ข้อมูลและความเป็นส่วนตัว",
   "it_data_saver": "ประหยัดข้อมูล",
   "it_data_sharing": "การแบ่งปันข้อมูล",
+  "it_developers": "แอปและนักพัฒนา",
   "it_devices": "อุปกรณ์",
   "it_directory": "รายชื่อลูกค้า",
   "it_documents": "เอกสารและลายเซ็น",

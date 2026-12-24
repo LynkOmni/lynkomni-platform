@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "96db8e6530cca74b5ebd5220a584a4869fe00fe7937c708e5c7f445a41c6091b",
+ "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
  "texts": {
   "account": "اکاؤنٹ",
   "active": "فعال",
@@ -258,6 +258,7 @@
   "it_data_privacy": "ڈیٹا اور رازداری",
   "it_data_saver": "ڈیٹا کی بچت",
   "it_data_sharing": "ڈیٹا شیئرنگ",
+  "it_developers": "ایپس اور ڈویلپرز",
   "it_devices": "ڈیوائسز",
   "it_directory": "گاہکوں کی فہرست",
   "it_documents": "دستاویزات اور دستخط",

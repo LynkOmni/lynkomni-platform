@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "96db8e6530cca74b5ebd5220a584a4869fe00fe7937c708e5c7f445a41c6091b",
+ "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
  "texts": {
   "account": "계정",
   "active": "활성",
@@ -258,6 +258,7 @@
   "it_data_privacy": "데이터 및 개인정보",
   "it_data_saver": "데이터 절약",
   "it_data_sharing": "데이터 공유",
+  "it_developers": "앱과 개발자",
   "it_devices": "기기",
   "it_directory": "고객 목록",
   "it_documents": "문서 및 서명",
