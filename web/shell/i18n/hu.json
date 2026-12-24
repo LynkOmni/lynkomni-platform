@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
+ "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
  "texts": {
   "account_menu": "Fiók",
   "action_add": "Az első hozzáadása",
@@ -1481,6 +1481,21 @@
   "ex_more": "és még {n}",
   "ex_off": "Most nem érhető el: {why}",
   "ex_none": "Ezen a képernyőn nincs mit megnyomni.",
-  "ra_easy": "Egyszerű olvasás"
+  "ra_easy": "Egyszerű olvasás",
+  "sme_title": "A LynkOmni küldte ezt nekem?",
+  "sme_note": "Hasonlítson össze egy e-mailt vagy SMS-t azzal, amit valóban küldtünk.",
+  "sme_from": "A cím, ahonnan jött",
+  "sme_look": "Keresés",
+  "sme_choose": "Ezeket küldtük Önnek. Itt van az Öné?",
+  "sme_none": "Az enyém nincs itt",
+  "sme_sent": "A LynkOmni ezt ekkor küldte Önnek: {when}.",
+  "sme_o_not_ours": "Ez nem a LynkOmnitól jött. Erről a címről soha nem küldünk.",
+  "sme_o_not_listed": "Nincs nyoma, hogy ezt mi küldtük volna Önnek.",
+  "sme_o_person": "Ez egy valódi LynkOmni-cím, ahonnan ember válaszol, ezért nincs ebben a listában.",
+  "sme_o_offline": "Amíg nincs internet, a legújabb üzenetek hiányozhatnak ebből a listából.",
+  "sme_how_fake": "Ne nyissa meg a hivatkozásait, és ne válaszoljon. Jelentse.",
+  "sme_how_person": "Ha nem Ön írt nekünk először, kérdezzen meg minket, mielőtt válaszol.",
+  "sme_report": "Jelentés",
+  "sme_again": "Új keresés"
  }
 }

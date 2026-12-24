@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
+ "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
  "texts": {
   "account_menu": "Account",
   "action_add": "Aggiungi il primo",
@@ -1481,6 +1481,21 @@
   "ex_more": "e altri {n}",
   "ex_off": "Non disponibile ora: {why}",
   "ex_none": "In questa schermata non c'è nulla da premere.",
-  "ra_easy": "Lettura semplice"
+  "ra_easy": "Lettura semplice",
+  "sme_title": "Me l'ha inviato LynkOmni?",
+  "sme_note": "Confronti un'email o un SMS con ciò che le abbiamo davvero inviato.",
+  "sme_from": "L'indirizzo da cui è arrivato",
+  "sme_look": "Cerca",
+  "sme_choose": "Le abbiamo inviato questi. Il suo è qui?",
+  "sme_none": "Il mio non è qui",
+  "sme_sent": "LynkOmni le ha inviato questo il {when}.",
+  "sme_o_not_ours": "Questo non viene da LynkOmni. Non inviamo mai da quell'indirizzo.",
+  "sme_o_not_listed": "Non risulta che le abbiamo inviato questo.",
+  "sme_o_person": "È un vero indirizzo LynkOmni da cui risponde una persona, quindi non è in questo elenco.",
+  "sme_o_offline": "Senza connessione, in questo elenco possono mancare i messaggi più recenti.",
+  "sme_how_fake": "Non apra i link e non risponda. Lo segnali.",
+  "sme_how_person": "Se non ci ha scritto per primo, ce lo chieda prima di rispondere.",
+  "sme_report": "Segnala",
+  "sme_again": "Cerca di nuovo"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
+ "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Legg til den første",
@@ -1481,6 +1481,21 @@
   "ex_more": "og {n} til",
   "ex_off": "Ikke tilgjengelig nå: {why}",
   "ex_none": "Det er ingenting å trykke på her.",
-  "ra_easy": "Enkel lesing"
+  "ra_easy": "Enkel lesing",
+  "sme_title": "Har LynkOmni sendt meg dette?",
+  "sme_note": "Sammenlign en e-post eller SMS med det vi virkelig har sendt deg.",
+  "sme_from": "Adressen den kom fra",
+  "sme_look": "Søk",
+  "sme_choose": "Vi har sendt deg disse. Er din her?",
+  "sme_none": "Min er ikke her",
+  "sme_sent": "LynkOmni sendte deg dette {when}.",
+  "sme_o_not_ours": "Dette kom ikke fra LynkOmni. Vi sender aldri fra den adressen.",
+  "sme_o_not_listed": "Vi har ingen oversikt over at vi har sendt deg dette.",
+  "sme_o_person": "Dette er en ekte LynkOmni-adresse som et menneske svarer fra, så den er ikke i denne listen.",
+  "sme_o_offline": "Mens du er frakoblet, kan de nyeste meldingene mangle i listen.",
+  "sme_how_fake": "Ikke åpne lenkene og ikke svar. Rapporter det.",
+  "sme_how_person": "Hvis du ikke skrev til oss først, spør oss før du svarer.",
+  "sme_report": "Rapporter",
+  "sme_again": "Søk igjen"
  }
 }

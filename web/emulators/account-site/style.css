@@ -200,3 +200,8 @@ button, input, select { font: inherit; color: inherit; }
 .sp-callout .lpl, .sp-fact .lpl, .sp-product .lpl { color: inherit; }   /* on the tinted box the plain word keeps the text colour, so it keeps its contrast */
 .sp-alt, .sp-asof { color: var(--text-secondary); font-size: var(--text-14); }
 .sp-code { margin: 0; padding: 10px 12px; border-radius: var(--radius-card); background: var(--bg-subtle); overflow-x: auto; }
+.sme { margin-block-start: 14px; display: flex; flex-direction: column; gap: 10px; }
+.sme-list button { min-height: 44px; height: auto; white-space: normal; overflow-wrap: anywhere; text-align: start; }
+.sme button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }
+.sme .sme-go { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); text-decoration: none; font-weight: 600; }
+.sme .field, .sme .ef { max-width: 480px; }

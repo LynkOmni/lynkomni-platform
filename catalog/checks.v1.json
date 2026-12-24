@@ -310,6 +310,28 @@
    "billed": "inside_own_plan",
    "status": "built",
    "code": "ts/src/checkhelp.ts LiveCheckHelp"
+  },
+  {
+   "id": "account.sent_me",
+   "service": "account",
+   "group": "people",
+   "what": "A person compares a doubtful email or text with the list of what LynkOmni really sent them; a known address alone never proves a message",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "sent": "passed",
+    "not_ours": "not_passed",
+    "not_listed": "please_check",
+    "person": "please_check",
+    "choose": "waiting",
+    "offline": "waiting"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/sentme.ts smeOutcome"
   }
  ],
  "planned": [

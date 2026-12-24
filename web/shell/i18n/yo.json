@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
+ "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
  "texts": {
   "account_menu": "Àkáǹtì",
   "action_add": "Ṣàfikún àkọ́kọ́",
@@ -1481,6 +1481,21 @@
   "ex_more": "àti {n} míràn",
   "ex_off": "Kò sí báyìí: {why}",
   "ex_none": "Kò sí ohun tí ẹ máa tẹ̀ lórí ojú ìwòye yìí.",
-  "ra_easy": "Kíkà tó rọrùn"
+  "ra_easy": "Kíkà tó rọrùn",
+  "sme_title": "Ṣé LynkOmni ló fi èyí ránṣẹ́ sí mi?",
+  "sme_note": "Fi ímeèlì tàbí àtẹ̀jíṣẹ́ wé ohun tí a fi ránṣẹ́ sí ọ ní tòótọ́.",
+  "sme_from": "Àdírẹ́sì tí ó ti wá",
+  "sme_look": "Wá a",
+  "sme_choose": "A fi ìwọ̀nyí ránṣẹ́ sí ọ. Ṣé tìrẹ wà níbí?",
+  "sme_none": "Tèmi kò sí níbí",
+  "sme_sent": "LynkOmni fi èyí ránṣẹ́ sí ọ ní {when}.",
+  "sme_o_not_ours": "Èyí kò wá láti LynkOmni. A kì í fi ohunkóhun ránṣẹ́ láti àdírẹ́sì yẹn.",
+  "sme_o_not_listed": "A kò ní àkọsílẹ̀ pé a fi èyí ránṣẹ́ sí ọ.",
+  "sme_o_person": "Àdírẹ́sì LynkOmni gidi ni èyí tí ènìyàn ń dáhùn láti ibẹ̀, nítorí náà kò sí nínú àtòkọ yìí.",
+  "sme_o_offline": "Nígbà tí o kò sí lórí ayélujára, àwọn ìfiránṣẹ́ tuntun lè má sí nínú àtòkọ yìí.",
+  "sme_how_fake": "Má ṣe ṣí àwọn ìjápọ̀ rẹ̀, má sì dáhùn. Fi ẹjọ́ rẹ̀ sùn.",
+  "sme_how_person": "Bí kì í bá ṣe ìwọ ló kọ́kọ́ kọ̀wé sí wa, béèrè lọ́wọ́ wa kí o tó dáhùn.",
+  "sme_report": "Fi ẹjọ́ sùn",
+  "sme_again": "Tún wá a"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
+ "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Lägg till den första",
@@ -1481,6 +1481,21 @@
   "ex_more": "och {n} till",
   "ex_off": "Inte tillgängligt nu: {why}",
   "ex_none": "Det finns inget att trycka på här.",
-  "ra_easy": "Enkel läsning"
+  "ra_easy": "Enkel läsning",
+  "sme_title": "Har LynkOmni skickat det här till mig?",
+  "sme_note": "Jämför ett mejl eller sms med det vi verkligen har skickat till dig.",
+  "sme_from": "Adressen det kom från",
+  "sme_look": "Sök",
+  "sme_choose": "Vi har skickat de här till dig. Finns ditt här?",
+  "sme_none": "Mitt finns inte här",
+  "sme_sent": "LynkOmni skickade det här till dig {when}.",
+  "sme_o_not_ours": "Det här kom inte från LynkOmni. Vi skickar aldrig från den adressen.",
+  "sme_o_not_listed": "Vi har ingen uppgift om att vi har skickat det här till dig.",
+  "sme_o_person": "Det är en äkta LynkOmni-adress som en människa svarar från, så den finns inte i listan.",
+  "sme_o_offline": "Medan du är offline kan de senaste meddelandena saknas i listan.",
+  "sme_how_fake": "Öppna inte länkarna och svara inte. Rapportera det.",
+  "sme_how_person": "Om du inte skrev till oss först, fråga oss innan du svarar.",
+  "sme_report": "Rapportera",
+  "sme_again": "Sök igen"
  }
 }

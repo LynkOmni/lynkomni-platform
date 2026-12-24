@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
+ "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
  "texts": {
   "account_menu": "Hesap",
   "action_add": "İlkini ekle",
@@ -1481,6 +1481,21 @@
   "ex_more": "ve {n} tane daha",
   "ex_off": "Şu anda kullanılamıyor: {why}",
   "ex_none": "Bu ekranda basılacak bir şey yok.",
-  "ra_easy": "Kolay okuma"
+  "ra_easy": "Kolay okuma",
+  "sme_title": "Bunu bana LynkOmni mi gönderdi?",
+  "sme_note": "Bir e-postayı veya SMS'i size gerçekten gönderdiklerimizle karşılaştırın.",
+  "sme_from": "Geldiği adres",
+  "sme_look": "Ara",
+  "sme_choose": "Size bunları gönderdik. Sizinki burada mı?",
+  "sme_none": "Benimki burada değil",
+  "sme_sent": "LynkOmni bunu size {when} tarihinde gönderdi.",
+  "sme_o_not_ours": "Bu LynkOmni'den gelmedi. O adresten asla göndermeyiz.",
+  "sme_o_not_listed": "Bunu size gönderdiğimize dair bir kayıt yok.",
+  "sme_o_person": "Bu, bir kişinin yanıt verdiği gerçek bir LynkOmni adresi, bu yüzden listede yok.",
+  "sme_o_offline": "Çevrimdışıyken en yeni mesajlar bu listede eksik olabilir.",
+  "sme_how_fake": "Bağlantılarını açmayın ve yanıtlamayın. Bildirin.",
+  "sme_how_person": "Bize ilk siz yazmadıysanız, yanıtlamadan önce bize sorun.",
+  "sme_report": "Bildir",
+  "sme_again": "Yeniden ara"
  }
 }

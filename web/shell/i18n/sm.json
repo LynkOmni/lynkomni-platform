@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
+ "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
  "texts": {
   "account_menu": "Teugatupe",
   "action_add": "Faaopoopo le muamua",
@@ -1481,6 +1481,21 @@
   "ex_more": "ma le {n} isi",
   "ex_off": "E le avanoa nei: {why}",
   "ex_none": "E leai se mea e oomi i lenei lau.",
-  "ra_easy": "Faitau faigofie"
+  "ra_easy": "Faitau faigofie",
+  "sme_title": "Na auina mai e LynkOmni lenei mea ia te aʻu?",
+  "sme_note": "Faʻatusatusa se imeli po o se feʻau i mea moni na matou auina atu ia te oe.",
+  "sme_from": "O le tuatusi na sau ai",
+  "sme_look": "Saʻili",
+  "sme_choose": "Na matou auina atu nei ia te oe. O iai lau feʻau iinei?",
+  "sme_none": "E le o iinei laʻu feʻau",
+  "sme_sent": "Na auina atu e LynkOmni lenei mea ia te oe i le {when}.",
+  "sme_o_not_ours": "E lei sau lenei mea mai LynkOmni. Matou te le auina atu lava mai lena tuatusi.",
+  "sme_o_not_listed": "E leai se matou faʻamaumauga na auina atu lenei mea ia te oe.",
+  "sme_o_person": "O se tuatusi moni lenei a LynkOmni e tali mai ai se tagata, o lea e le o iai i lenei lisi.",
+  "sme_o_offline": "A e le o iai i luga o le initaneti, atonu e misi feʻau fou i lenei lisi.",
+  "sme_how_fake": "Aua le tatalaina ona sootaga pe tali atu. Lipoti mai.",
+  "sme_how_person": "Afai e te lei muamua tusi mai ia i matou, fesili mai ae e te lei tali atu.",
+  "sme_report": "Lipoti",
+  "sme_again": "Toe saʻili"
  }
 }

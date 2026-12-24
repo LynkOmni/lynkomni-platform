@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
+ "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
  "texts": {
   "account_menu": "계정",
   "action_add": "첫 항목 추가",
@@ -1481,6 +1481,21 @@
   "ex_more": "외 {n}개",
   "ex_off": "지금은 쓸 수 없음: {why}",
   "ex_none": "이 화면에는 누를 것이 없습니다.",
-  "ra_easy": "쉬운 읽기"
+  "ra_easy": "쉬운 읽기",
+  "sme_title": "LynkOmni가 보낸 것이 맞나요?",
+  "sme_note": "이메일이나 문자를 실제로 보내 드린 것과 비교해 보세요.",
+  "sme_from": "보낸 사람 주소",
+  "sme_look": "찾기",
+  "sme_choose": "이 메시지들을 보내 드렸습니다. 받으신 것이 여기 있나요?",
+  "sme_none": "여기에 없어요",
+  "sme_sent": "LynkOmni가 {when}에 보낸 메시지입니다.",
+  "sme_o_not_ours": "LynkOmni에서 보낸 것이 아닙니다. 그 주소로는 절대 보내지 않습니다.",
+  "sme_o_not_listed": "이것을 보내 드린 기록이 없습니다.",
+  "sme_o_person": "직원이 직접 답장하는 진짜 LynkOmni 주소이므로 이 목록에는 없습니다.",
+  "sme_o_offline": "오프라인일 때는 최신 메시지가 목록에 없을 수 있습니다.",
+  "sme_how_fake": "링크를 열거나 답장하지 말고 신고하세요.",
+  "sme_how_person": "먼저 문의하신 적이 없다면 답장하기 전에 저희에게 물어보세요.",
+  "sme_report": "신고하기",
+  "sme_again": "다시 찾기"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
+ "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
  "texts": {
   "account_menu": "Akaun",
   "action_add": "Tambah yang pertama",
@@ -1481,6 +1481,21 @@
   "ex_more": "dan {n} lagi",
   "ex_off": "Tidak tersedia sekarang: {why}",
   "ex_none": "Tiada apa untuk ditekan pada skrin ini.",
-  "ra_easy": "Bacaan mudah"
+  "ra_easy": "Bacaan mudah",
+  "sme_title": "Adakah LynkOmni menghantar ini kepada saya?",
+  "sme_note": "Bandingkan e-mel atau SMS dengan mesej yang memang kami hantar kepada anda.",
+  "sme_from": "Alamat asal mesej ini",
+  "sme_look": "Cari",
+  "sme_choose": "Kami menghantar ini kepada anda. Adakah mesej anda di sini?",
+  "sme_none": "Mesej saya tiada di sini",
+  "sme_sent": "LynkOmni menghantar ini kepada anda pada {when}.",
+  "sme_o_not_ours": "Ini bukan daripada LynkOmni. Kami tidak pernah menghantar dari alamat itu.",
+  "sme_o_not_listed": "Kami tiada rekod menghantar ini kepada anda.",
+  "sme_o_person": "Ini alamat LynkOmni sebenar yang dijawab oleh seseorang, jadi ia tiada dalam senarai ini.",
+  "sme_o_offline": "Semasa anda luar talian, senarai ini mungkin tiada mesej terbaharu.",
+  "sme_how_fake": "Jangan buka pautannya atau membalas. Laporkan.",
+  "sme_how_person": "Jika anda tidak menulis kepada kami dahulu, tanya kami sebelum membalas.",
+  "sme_report": "Laporkan",
+  "sme_again": "Cari lagi"
  }
 }

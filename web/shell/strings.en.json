@@ -1474,5 +1474,20 @@
  "ex_more": "and {n} more",
  "ex_off": "Not available now: {why}",
  "ex_none": "There is nothing to press on this screen.",
- "ra_easy": "Simple reading"
+ "ra_easy": "Simple reading",
+ "sme_title": "Did LynkOmni send me this?",
+ "sme_note": "Compare an email or text with what we really sent you.",
+ "sme_from": "The address it came from",
+ "sme_look": "Look",
+ "sme_choose": "We sent you these. Is yours here?",
+ "sme_none": "Mine is not here",
+ "sme_sent": "LynkOmni sent you this on {when}.",
+ "sme_o_not_ours": "This did not come from LynkOmni. We never send from that address.",
+ "sme_o_not_listed": "We have no record of sending you this.",
+ "sme_o_person": "This is a real LynkOmni address that a person answers from, so it is not in this list.",
+ "sme_o_offline": "This list may miss the newest messages while you are offline.",
+ "sme_how_fake": "Do not open its links or reply. Report it.",
+ "sme_how_person": "If you did not write to us first, ask us before you reply.",
+ "sme_report": "Report it",
+ "sme_again": "Look again"
 }

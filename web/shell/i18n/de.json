@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
+ "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Den ersten Eintrag hinzufügen",
@@ -1481,6 +1481,21 @@
   "ex_more": "und {n} weitere",
   "ex_off": "Jetzt nicht verfügbar: {why}",
   "ex_none": "Auf diesem Bildschirm gibt es nichts zu drücken.",
-  "ra_easy": "Einfaches Lesen"
+  "ra_easy": "Einfaches Lesen",
+  "sme_title": "Hat LynkOmni mir das geschickt?",
+  "sme_note": "Vergleichen Sie eine E-Mail oder SMS mit dem, was wir Ihnen wirklich geschickt haben.",
+  "sme_from": "Die Adresse, von der es kam",
+  "sme_look": "Suchen",
+  "sme_choose": "Das haben wir Ihnen geschickt. Ist Ihre Nachricht dabei?",
+  "sme_none": "Meine ist nicht dabei",
+  "sme_sent": "LynkOmni hat Ihnen das am {when} geschickt.",
+  "sme_o_not_ours": "Das kam nicht von LynkOmni. Von dieser Adresse senden wir nie.",
+  "sme_o_not_listed": "Wir haben keinen Eintrag, dass wir Ihnen das geschickt haben.",
+  "sme_o_person": "Das ist eine echte LynkOmni-Adresse, von der ein Mensch antwortet, deshalb steht sie nicht in dieser Liste.",
+  "sme_o_offline": "Ohne Internet können in dieser Liste die neuesten Nachrichten fehlen.",
+  "sme_how_fake": "Öffnen Sie keine Links und antworten Sie nicht. Melden Sie es.",
+  "sme_how_person": "Wenn Sie uns nicht zuerst geschrieben haben, fragen Sie uns, bevor Sie antworten.",
+  "sme_report": "Melden",
+  "sme_again": "Erneut suchen"
  }
 }

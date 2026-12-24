@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
+ "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
  "texts": {
   "account_menu": "I-akhawunti",
   "action_add": "Engeza eyokuqala",
@@ -1481,6 +1481,21 @@
   "ex_more": "nokunye okungu-{n}",
   "ex_off": "Akutholakali manje: {why}",
   "ex_none": "Akukho okungacindezelwa kulesi sikrini.",
-  "ra_easy": "Ukufunda okulula"
+  "ra_easy": "Ukufunda okulula",
+  "sme_title": "Ingabe iLynkOmni ingithumelele lokhu?",
+  "sme_note": "Qhathanisa i-imeyili noma i-SMS nalokho esikuthumele khona ngempela.",
+  "sme_from": "Ikheli evele kulo",
+  "sme_look": "Bheka",
+  "sme_choose": "Sikuthumelele lokhu. Ingabe okwakho kukhona lapha?",
+  "sme_none": "Okwami akukho lapha",
+  "sme_sent": "I-LynkOmni ikuthumelele lokhu ngo-{when}.",
+  "sme_o_not_ours": "Lokhu akuvelanga kwa-LynkOmni. Asilokothi sithumele sisebenzisa lelo kheli.",
+  "sme_o_not_listed": "Asinalo irekhodi lokukuthumelela lokhu.",
+  "sme_o_person": "Leli ikheli langempela le-LynkOmni umuntu aphendula ngalo, ngakho alikho kulolu hlu.",
+  "sme_o_offline": "Uma ungaxhunyiwe, lolu hlu lungase luntule imiyalezo emisha kakhulu.",
+  "sme_how_fake": "Ungavuli izixhumanisi zakho futhi ungaphenduli. Kubike.",
+  "sme_how_person": "Uma ungasibhalelanga kuqala, sibuze ngaphambi kokuphendula.",
+  "sme_report": "Kubike",
+  "sme_again": "Bheka futhi"
  }
 }

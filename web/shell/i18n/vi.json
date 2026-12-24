@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
+ "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
  "texts": {
   "account_menu": "Tài khoản",
   "action_add": "Thêm mục đầu tiên",
@@ -1481,6 +1481,21 @@
   "ex_more": "và {n} mục nữa",
   "ex_off": "Hiện chưa dùng được: {why}",
   "ex_none": "Không có gì để nhấn trên màn hình này.",
-  "ra_easy": "Đọc đơn giản"
+  "ra_easy": "Đọc đơn giản",
+  "sme_title": "LynkOmni có gửi cho tôi cái này không?",
+  "sme_note": "So sánh một email hoặc tin nhắn với những gì chúng tôi thật sự đã gửi cho bạn.",
+  "sme_from": "Địa chỉ đã gửi đến",
+  "sme_look": "Tìm",
+  "sme_choose": "Chúng tôi đã gửi cho bạn những tin này. Tin của bạn có ở đây không?",
+  "sme_none": "Tin của tôi không có ở đây",
+  "sme_sent": "LynkOmni đã gửi cho bạn tin này vào {when}.",
+  "sme_o_not_ours": "Tin này không đến từ LynkOmni. Chúng tôi không bao giờ gửi từ địa chỉ đó.",
+  "sme_o_not_listed": "Chúng tôi không có ghi nhận đã gửi cho bạn tin này.",
+  "sme_o_person": "Đây là địa chỉ LynkOmni thật do một người trả lời, nên không có trong danh sách này.",
+  "sme_o_offline": "Khi bạn ngoại tuyến, danh sách này có thể thiếu những tin mới nhất.",
+  "sme_how_fake": "Đừng mở liên kết và đừng trả lời. Hãy báo cáo.",
+  "sme_how_person": "Nếu bạn không viết cho chúng tôi trước, hãy hỏi chúng tôi trước khi trả lời.",
+  "sme_report": "Báo cáo",
+  "sme_again": "Tìm lại"
  }
 }

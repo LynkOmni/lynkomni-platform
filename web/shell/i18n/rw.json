@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
+ "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
  "texts": {
   "account_menu": "Konti",
   "action_add": "Ongeraho icya mbere",
@@ -1481,6 +1481,21 @@
   "ex_more": "n’ibindi {n}",
   "ex_off": "Ntibiboneka ubu: {why}",
   "ex_none": "Nta cyo gukanda kuri iyi ecran.",
-  "ra_easy": "Gusoma byoroshye"
+  "ra_easy": "Gusoma byoroshye",
+  "sme_title": "Ese ibi ni LynkOmni yabinyoherereje?",
+  "sme_note": "Gereranya imeyili cyangwa ubutumwa n'ibyo twakoherereje koko.",
+  "sme_from": "Aderesi byaturutseho",
+  "sme_look": "Shaka",
+  "sme_choose": "Ibi ni byo twakoherereje. Ese ibyawe birimo?",
+  "sme_none": "Ibyanjye ntibirimo",
+  "sme_sent": "LynkOmni yakoherereje ibi ku wa {when}.",
+  "sme_o_not_ours": "Ibi ntibyavuye kuri LynkOmni. Ntitujya twohereza duturutse kuri iyo aderesi.",
+  "sme_o_not_listed": "Nta nyandiko dufite yerekana ko twakoherereje ibi.",
+  "sme_o_person": "Iyi ni aderesi nyayo ya LynkOmni isubirizwaho n'umuntu, ni yo mpamvu itari kuri uru rutonde.",
+  "sme_o_offline": "Iyo udafite interineti, uru rutonde rushobora kuburamo ubutumwa bushya.",
+  "sme_how_fake": "Ntufungure amahuza yabwo kandi ntusubize. Bumenyekanishe.",
+  "sme_how_person": "Niba atari wowe wabanje kutwandikira, tubaze mbere yo gusubiza.",
+  "sme_report": "Bimenyekanishe",
+  "sme_again": "Ongera ushake"
  }
 }

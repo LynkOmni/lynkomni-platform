@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
+ "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
  "texts": {
   "account_menu": "账户",
   "action_add": "添加第一个",
@@ -1481,6 +1481,21 @@
   "ex_more": "以及另外 {n} 项",
   "ex_off": "现在不可用：{why}",
   "ex_none": "此屏幕上没有可按的内容。",
-  "ra_easy": "简易阅读"
+  "ra_easy": "简易阅读",
+  "sme_title": "这是 LynkOmni 发给我的吗？",
+  "sme_note": "把邮件或短信与我们真正发给您的内容对比。",
+  "sme_from": "发来的地址",
+  "sme_look": "查找",
+  "sme_choose": "这些是我们发给您的。您的在这里吗？",
+  "sme_none": "我的不在这里",
+  "sme_sent": "LynkOmni 于 {when} 发给您的。",
+  "sme_o_not_ours": "这不是 LynkOmni 发的。我们从不使用那个地址发送。",
+  "sme_o_not_listed": "我们没有向您发送过此内容的记录。",
+  "sme_o_person": "这是由真人回复的真实 LynkOmni 地址，因此不在此列表中。",
+  "sme_o_offline": "离线时，此列表可能缺少最新消息。",
+  "sme_how_fake": "请勿打开其中的链接或回复，请举报。",
+  "sme_how_person": "如果不是您先联系我们，请在回复前先问我们。",
+  "sme_report": "举报",
+  "sme_again": "重新查找"
  }
 }

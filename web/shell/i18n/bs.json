@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
+ "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
  "texts": {
   "account_menu": "Račun",
   "action_add": "Dodaj prvi",
@@ -1481,6 +1481,21 @@
   "ex_more": "i još {n}",
   "ex_off": "Trenutno nije dostupno: {why}",
   "ex_none": "Na ovom ekranu nema ničega za pritisnuti.",
-  "ra_easy": "Jednostavno čitanje"
+  "ra_easy": "Jednostavno čitanje",
+  "sme_title": "Da li mi je LynkOmni ovo poslao?",
+  "sme_note": "Uporedite e-poštu ili SMS s onim što smo vam zaista poslali.",
+  "sme_from": "Adresa s koje je stiglo",
+  "sme_look": "Traži",
+  "sme_choose": "Poslali smo vam ovo. Je li vaša poruka ovdje?",
+  "sme_none": "Moje nema ovdje",
+  "sme_sent": "LynkOmni vam je ovo poslao {when}.",
+  "sme_o_not_ours": "Ovo nije stiglo od LynkOmni. Nikada ne šaljemo s te adrese.",
+  "sme_o_not_listed": "Nemamo zapis da smo vam ovo poslali.",
+  "sme_o_person": "Ovo je prava adresa LynkOmni s koje odgovara osoba, pa nije na ovom spisku.",
+  "sme_o_offline": "Dok ste van mreže, na spisku možda nema najnovijih poruka.",
+  "sme_how_fake": "Ne otvarajte njene linkove i ne odgovarajte. Prijavite je.",
+  "sme_how_person": "Ako nam niste prvi pisali, pitajte nas prije nego što odgovorite.",
+  "sme_report": "Prijavi",
+  "sme_again": "Traži ponovo"
  }
 }

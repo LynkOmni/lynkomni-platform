@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
+ "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
  "texts": {
   "account_menu": "帳戶",
   "action_add": "新增第一個",
@@ -1481,6 +1481,21 @@
   "ex_more": "以及另外 {n} 項",
   "ex_off": "現在無法使用：{why}",
   "ex_none": "此畫面上沒有可按的內容。",
-  "ra_easy": "簡易閱讀"
+  "ra_easy": "簡易閱讀",
+  "sme_title": "這是 LynkOmni 傳給我的嗎？",
+  "sme_note": "把電子郵件或簡訊與我們真正傳給您的內容比對。",
+  "sme_from": "寄來的地址",
+  "sme_look": "查詢",
+  "sme_choose": "這些是我們傳給您的。您的在這裡嗎？",
+  "sme_none": "我的不在這裡",
+  "sme_sent": "LynkOmni 於 {when} 傳給您的。",
+  "sme_o_not_ours": "這不是 LynkOmni 傳的。我們從不使用那個地址傳送。",
+  "sme_o_not_listed": "我們沒有傳送此內容給您的紀錄。",
+  "sme_o_person": "這是由真人回覆的真實 LynkOmni 地址，因此不在此清單中。",
+  "sme_o_offline": "離線時，此清單可能缺少最新訊息。",
+  "sme_how_fake": "請勿開啟其中的連結或回覆，請檢舉。",
+  "sme_how_person": "如果不是您先聯絡我們，請在回覆前先問我們。",
+  "sme_report": "檢舉",
+  "sme_again": "重新查詢"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
+ "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
  "texts": {
   "account_menu": "Account",
   "action_add": "Voeg de eerste toe",
@@ -1481,6 +1481,21 @@
   "ex_more": "en nog {n}",
   "ex_off": "Nu niet beschikbaar: {why}",
   "ex_none": "Er is niets om op te drukken op dit scherm.",
-  "ra_easy": "Eenvoudig lezen"
+  "ra_easy": "Eenvoudig lezen",
+  "sme_title": "Heeft LynkOmni mij dit gestuurd?",
+  "sme_note": "Vergelijk een e-mail of sms met wat we u echt hebben gestuurd.",
+  "sme_from": "Het adres waar het vandaan kwam",
+  "sme_look": "Zoeken",
+  "sme_choose": "We hebben u deze gestuurd. Staat de uwe erbij?",
+  "sme_none": "De mijne staat er niet bij",
+  "sme_sent": "LynkOmni heeft u dit gestuurd op {when}.",
+  "sme_o_not_ours": "Dit kwam niet van LynkOmni. We sturen nooit vanaf dat adres.",
+  "sme_o_not_listed": "We kunnen niet terugvinden dat we u dit hebben gestuurd.",
+  "sme_o_person": "Dit is een echt LynkOmni-adres waarvandaan een mens antwoordt, dus het staat niet in deze lijst.",
+  "sme_o_offline": "Zolang u offline bent, kunnen de nieuwste berichten in deze lijst ontbreken.",
+  "sme_how_fake": "Open de links niet en antwoord niet. Meld het.",
+  "sme_how_person": "Als u ons niet eerst hebt geschreven, vraag het ons dan voordat u antwoordt.",
+  "sme_report": "Melden",
+  "sme_again": "Opnieuw zoeken"
  }
 }

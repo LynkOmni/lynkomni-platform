@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
+ "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Dodaj pierwszy",
@@ -1481,6 +1481,21 @@
   "ex_more": "i jeszcze {n}",
   "ex_off": "Teraz niedostępne: {why}",
   "ex_none": "Na tym ekranie nie ma nic do naciśnięcia.",
-  "ra_easy": "Proste czytanie"
+  "ra_easy": "Proste czytanie",
+  "sme_title": "Czy to LynkOmni mi to wysłał?",
+  "sme_note": "Porównaj e-mail lub SMS z tym, co naprawdę Ci wysłaliśmy.",
+  "sme_from": "Adres, z którego przyszło",
+  "sme_look": "Szukaj",
+  "sme_choose": "Wysłaliśmy Ci te wiadomości. Czy jest tu Twoja?",
+  "sme_none": "Mojej tu nie ma",
+  "sme_sent": "LynkOmni wysłał Ci to {when}.",
+  "sme_o_not_ours": "To nie przyszło od LynkOmni. Nigdy nie wysyłamy z tego adresu.",
+  "sme_o_not_listed": "Nie mamy zapisu, że Ci to wysłaliśmy.",
+  "sme_o_person": "To prawdziwy adres LynkOmni, z którego odpowiada człowiek, dlatego nie ma go na tej liście.",
+  "sme_o_offline": "Gdy jesteś offline, na liście może brakować najnowszych wiadomości.",
+  "sme_how_fake": "Nie otwieraj linków i nie odpowiadaj. Zgłoś to.",
+  "sme_how_person": "Jeśli to nie Ty napisałeś do nas pierwszy, zapytaj nas, zanim odpowiesz.",
+  "sme_report": "Zgłoś",
+  "sme_again": "Szukaj ponownie"
  }
 }

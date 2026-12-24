@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
+ "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
  "texts": {
   "account_menu": "Asusu",
   "action_add": "Ƙara na farko",
@@ -1481,6 +1481,21 @@
   "ex_more": "da ƙarin {n}",
   "ex_off": "Babu shi yanzu: {why}",
   "ex_none": "Babu abin dannawa a wannan allon.",
-  "ra_easy": "Karatu mai sauƙi"
+  "ra_easy": "Karatu mai sauƙi",
+  "sme_title": "Shin LynkOmni ne ya aiko mini wannan?",
+  "sme_note": "Kwatanta imel ko saƙon rubutu da abin da muka aiko maka da gaske.",
+  "sme_from": "Adireshin da ya fito daga gare shi",
+  "sme_look": "Duba",
+  "sme_choose": "Mun aiko maka waɗannan. Naka yana nan?",
+  "sme_none": "Nawa ba ya nan",
+  "sme_sent": "LynkOmni ya aiko maka wannan a {when}.",
+  "sme_o_not_ours": "Wannan saƙo ba daga LynkOmni yake ba. Adireshin nan ba namu ba ne.",
+  "sme_o_not_listed": "Ba mu da rikodin cewa mun aiko maka wannan.",
+  "sme_o_person": "Wannan adireshin LynkOmni ne na gaske da mutum ke amsawa daga gare shi, don haka ba ya cikin wannan jerin.",
+  "sme_o_offline": "Wannan jerin na iya rasa sababbin saƙonni yayin da ba ka kan layi.",
+  "sme_how_fake": "Kada ka buɗe hanyoyin haɗinsa ko ka amsa. Kai rahotonsa.",
+  "sme_how_person": "Idan ba kai ka fara rubuta mana ba, tambaye mu kafin ka amsa.",
+  "sme_report": "Kai rahotonsa",
+  "sme_again": "Sake dubawa"
  }
 }

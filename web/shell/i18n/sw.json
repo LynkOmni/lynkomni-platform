@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
+ "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
  "texts": {
   "account_menu": "Akaunti",
   "action_add": "Ongeza ya kwanza",
@@ -1481,6 +1481,21 @@
   "ex_more": "na {n} zaidi",
   "ex_off": "Haipatikani sasa: {why}",
   "ex_none": "Hakuna cha kubonyeza kwenye skrini hii.",
-  "ra_easy": "Usomaji rahisi"
+  "ra_easy": "Usomaji rahisi",
+  "sme_title": "Je, LynkOmni ndiyo ilinitumia hii?",
+  "sme_note": "Linganisha barua pepe au SMS na tulichokutumia kweli.",
+  "sme_from": "Anwani ilikotoka",
+  "sme_look": "Tafuta",
+  "sme_choose": "Tulikutumia hizi. Je, yako ipo hapa?",
+  "sme_none": "Yangu haipo hapa",
+  "sme_sent": "LynkOmni ilikutumia hii tarehe {when}.",
+  "sme_o_not_ours": "Hii haikutoka LynkOmni. Hatutumi kamwe kutoka anwani hiyo.",
+  "sme_o_not_listed": "Hatuna rekodi ya kukutumia hii.",
+  "sme_o_person": "Hii ni anwani halisi ya LynkOmni ambayo mtu hujibu, kwa hiyo haipo kwenye orodha hii.",
+  "sme_o_offline": "Ukiwa nje ya mtandao, orodha hii inaweza kukosa ujumbe mpya zaidi.",
+  "sme_how_fake": "Usifungue viungo vyake wala kujibu. Iripoti.",
+  "sme_how_person": "Ikiwa hukutuandikia kwanza, tuulize kabla ya kujibu.",
+  "sme_report": "Iripoti",
+  "sme_again": "Tafuta tena"
  }
 }

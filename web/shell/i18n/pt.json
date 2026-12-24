@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
+ "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
  "texts": {
   "account_menu": "Conta",
   "action_add": "Adicionar o primeiro",
@@ -1481,6 +1481,21 @@
   "ex_more": "e mais {n}",
   "ex_off": "Indisponível agora: {why}",
   "ex_none": "Não há nada para premir neste ecrã.",
-  "ra_easy": "Leitura simples"
+  "ra_easy": "Leitura simples",
+  "sme_title": "Foi o LynkOmni que me enviou isto?",
+  "sme_note": "Compare um e-mail ou SMS com o que realmente lhe enviámos.",
+  "sme_from": "O endereço de onde veio",
+  "sme_look": "Procurar",
+  "sme_choose": "Enviámos-lhe estas. A sua está aqui?",
+  "sme_none": "A minha não está aqui",
+  "sme_sent": "O LynkOmni enviou-lhe isto em {when}.",
+  "sme_o_not_ours": "Isto não veio do LynkOmni. Nunca enviamos desse endereço.",
+  "sme_o_not_listed": "Não temos registo de lhe ter enviado isto.",
+  "sme_o_person": "É um endereço verdadeiro do LynkOmni a partir do qual responde uma pessoa, por isso não está nesta lista.",
+  "sme_o_offline": "Sem ligação, podem faltar nesta lista as mensagens mais recentes.",
+  "sme_how_fake": "Não abra as ligações nem responda. Denuncie.",
+  "sme_how_person": "Se não nos escreveu primeiro, pergunte-nos antes de responder.",
+  "sme_report": "Denunciar",
+  "sme_again": "Procurar de novo"
  }
 }

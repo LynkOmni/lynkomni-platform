@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
+ "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
  "texts": {
   "account_menu": "መለያ",
   "action_add": "የመጀመሪያውን ያክሉ",
@@ -1481,6 +1481,21 @@
   "ex_more": "እና ሌሎች {n}",
   "ex_off": "አሁን አይገኝም፦ {why}",
   "ex_none": "በዚህ ማያ ገጽ ላይ የሚጫን ነገር የለም።",
-  "ra_easy": "ቀላል ንባብ"
+  "ra_easy": "ቀላል ንባብ",
+  "sme_title": "ይህን የላከልኝ LynkOmni ነው?",
+  "sme_note": "ኢሜይልን ወይም ጽሑፍን በእርግጥ ከላክንልዎ ጋር ያወዳድሩ።",
+  "sme_from": "የመጣበት አድራሻ",
+  "sme_look": "ፈልግ",
+  "sme_choose": "እነዚህን ልከንልዎታል። የእርስዎ እዚህ አለ?",
+  "sme_none": "የእኔ እዚህ የለም",
+  "sme_sent": "LynkOmni ይህን በ{when} ልኮልዎታል።",
+  "sme_o_not_ours": "ይህ ከLynkOmni አልመጣም። ከዚያ አድራሻ ፈጽሞ አንልክም።",
+  "sme_o_not_listed": "ይህን እንደላክንልዎ የሚያሳይ መዝገብ የለንም።",
+  "sme_o_person": "ይህ ሰው የሚመልስበት እውነተኛ የLynkOmni አድራሻ ነው፤ ስለዚህ በዚህ ዝርዝር ውስጥ የለም።",
+  "sme_o_offline": "ከመስመር ውጭ ሲሆኑ ይህ ዝርዝር አዳዲስ መልዕክቶችን ላያካትት ይችላል።",
+  "sme_how_fake": "አገናኞቹን አይክፈቱ ወይም አይመልሱ። ሪፖርት ያድርጉት።",
+  "sme_how_person": "መጀመሪያ እርስዎ ካልጻፉልን ከመመለስዎ በፊት ይጠይቁን።",
+  "sme_report": "ሪፖርት አድርግ",
+  "sme_again": "እንደገና ፈልግ"
  }
 }

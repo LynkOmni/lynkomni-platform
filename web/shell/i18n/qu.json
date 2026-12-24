@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
+ "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Ñawpaq kaqta yapay",
@@ -1481,6 +1481,21 @@
   "ex_more": "hinaspa {n} aswan",
   "ex_off": "Kunan mana kanchu: {why}",
   "ex_none": "Kay pantallapi manam ñit'inapaq kanchu.",
-  "ra_easy": "Facil ñawinchay"
+  "ra_easy": "Facil ñawinchay",
+  "sme_title": "LynkOmnichu kayta apachimuwarqa?",
+  "sme_note": "Correota utaq qillqa willayta tupachiy chiqap apachisqaykuwan.",
+  "sme_from": "Maymanta hamusqan direccion",
+  "sme_look": "Maskay",
+  "sme_choose": "Kaykunata apachirqayki. Qampaqqa kaypichu?",
+  "sme_none": "Ñuqapaqqa manam kaypichu",
+  "sme_sent": "LynkOmni kayta apachisurqanki {when} punchawpi.",
+  "sme_o_not_ours": "Kayqa manam LynkOmnimantachu hamun. Manam haykappas chay direccionmanta apachinikuchu.",
+  "sme_o_not_listed": "Manam kayta apachisqaykumanta qillqasqa kanchu.",
+  "sme_o_person": "Kayqa chiqap LynkOmni direccionmi, runam chaymanta kutichin, chaynaqa manam kay listapichu.",
+  "sme_o_offline": "Mana internetwan kaspaykiqa, musuq willaykuna faltanmanmi kay listapi.",
+  "sme_how_fake": "Ama enlacenkunata kichariychu, ama kutichiychu. Willakuy.",
+  "sme_how_person": "Mana qam ñawpaqta qillqamuwaptiykikuqa, manaraq kutichispa tapuwayku.",
+  "sme_report": "Willakuy",
+  "sme_again": "Watiqmanta maskay"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
+ "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
  "texts": {
   "account_menu": "アカウント",
   "action_add": "最初の 1 件を追加",
@@ -1481,6 +1481,21 @@
   "ex_more": "ほか{n}件",
   "ex_off": "今は使えません:{why}",
   "ex_none": "この画面には押せるものがありません。",
-  "ra_easy": "やさしい表示"
+  "ra_easy": "やさしい表示",
+  "sme_title": "これは LynkOmni が送ったもの？",
+  "sme_note": "届いたメールや SMS を、実際にお送りしたものと比べます。",
+  "sme_from": "送信元のアドレス",
+  "sme_look": "探す",
+  "sme_choose": "お送りしたのはこちらです。お手元のものはありますか？",
+  "sme_none": "ここにはない",
+  "sme_sent": "LynkOmni が {when} にお送りしたものです。",
+  "sme_o_not_ours": "これは LynkOmni からではありません。そのアドレスから送ることは決してありません。",
+  "sme_o_not_listed": "お送りした記録がありません。",
+  "sme_o_person": "人が返信に使う LynkOmni の本物のアドレスなので、この一覧にはありません。",
+  "sme_o_offline": "オフラインの間は、最新のメッセージが一覧にないことがあります。",
+  "sme_how_fake": "リンクを開いたり返信したりせず、報告してください。",
+  "sme_how_person": "先にご連絡いただいていない場合は、返信する前にお問い合わせください。",
+  "sme_report": "報告する",
+  "sme_again": "もう一度探す"
  }
 }

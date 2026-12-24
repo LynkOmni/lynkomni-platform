@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
+ "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
  "texts": {
   "account_menu": "Cont",
   "action_add": "Adăugați primul",
@@ -1481,6 +1481,21 @@
   "ex_more": "și încă {n}",
   "ex_off": "Indisponibil acum: {why}",
   "ex_none": "Nu este nimic de apăsat pe acest ecran.",
-  "ra_easy": "Citire simplă"
+  "ra_easy": "Citire simplă",
+  "sme_title": "Mi-a trimis LynkOmni acest mesaj?",
+  "sme_note": "Comparați un e-mail sau un SMS cu ce v-am trimis cu adevărat.",
+  "sme_from": "Adresa de la care a venit",
+  "sme_look": "Caută",
+  "sme_choose": "V-am trimis acestea. Este și al dumneavoastră aici?",
+  "sme_none": "Al meu nu este aici",
+  "sme_sent": "LynkOmni v-a trimis acest mesaj pe {when}.",
+  "sme_o_not_ours": "Acesta nu a venit de la LynkOmni. Nu trimitem niciodată de la acea adresă.",
+  "sme_o_not_listed": "Nu avem nicio evidență că v-am trimis acest mesaj.",
+  "sme_o_person": "Este o adresă LynkOmni reală de la care răspunde un om, deci nu apare în această listă.",
+  "sme_o_offline": "Cât timp sunteți offline, din listă pot lipsi cele mai noi mesaje.",
+  "sme_how_fake": "Nu deschideți linkurile și nu răspundeți. Raportați-l.",
+  "sme_how_person": "Dacă nu ne-ați scris primul, întrebați-ne înainte de a răspunde.",
+  "sme_report": "Raportează",
+  "sme_again": "Caută din nou"
  }
 }

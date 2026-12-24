@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
+ "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
  "texts": {
   "account_menu": "Account",
   "action_add": "Idagdag ang una",
@@ -1481,6 +1481,21 @@
   "ex_more": "at {n} pa",
   "ex_off": "Hindi available ngayon: {why}",
   "ex_none": "Walang mapipindot sa screen na ito.",
-  "ra_easy": "Simpleng pagbasa"
+  "ra_easy": "Simpleng pagbasa",
+  "sme_title": "Ipinadala ba ito sa akin ng LynkOmni?",
+  "sme_note": "Ihambing ang isang email o text sa talagang ipinadala namin sa iyo.",
+  "sme_from": "Ang address na pinanggalingan nito",
+  "sme_look": "Hanapin",
+  "sme_choose": "Ipinadala namin sa iyo ang mga ito. Narito ba ang sa iyo?",
+  "sme_none": "Wala rito ang sa akin",
+  "sme_sent": "Ipinadala ito sa iyo ng LynkOmni noong {when}.",
+  "sme_o_not_ours": "Hindi ito galing sa LynkOmni. Hindi kami kailanman nagpapadala mula sa address na iyon.",
+  "sme_o_not_listed": "Wala kaming tala na ipinadala namin ito sa iyo.",
+  "sme_o_person": "Tunay itong address ng LynkOmni na sinasagot ng tao, kaya wala ito sa listahang ito.",
+  "sme_o_offline": "Maaaring kulang ng pinakabagong mensahe ang listahang ito habang offline ka.",
+  "sme_how_fake": "Huwag buksan ang mga link nito at huwag sumagot. I-report ito.",
+  "sme_how_person": "Kung hindi ikaw ang unang sumulat sa amin, magtanong muna sa amin bago sumagot.",
+  "sme_report": "I-report ito",
+  "sme_again": "Hanapin muli"
  }
 }
