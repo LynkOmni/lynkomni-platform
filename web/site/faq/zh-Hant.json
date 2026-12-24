@@ -1,0 +1,239 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "zh-Hant",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "什麼是 LynkOmni？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni 協助您打理生意、資金和生活，全部在一個應用程式中完成，線上或離線皆可。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "沒有網路時還能繼續銷售嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "可以。銷售紀錄會安全地儲存在裝置上，連線恢復後立即傳送。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "排隊中、已傳送、已接收、已確認和失敗分別是什麼意思？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "它們是您傳送的任何內容的五種狀態。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni 會保管我的錢嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "不會。資金由持牌合作夥伴保管和移轉，絕不是 LynkOmni。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni 在我的裝置上保存什麼？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "只保存讓您維持登入的內容、您自己的選擇以及您尚未傳送的工作。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni 為什麼要我的法定姓名？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "法律和持牌合作夥伴需要知道帳戶屬於誰。其他人只能看到您的顯示名稱和使用者名稱。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "我可以使用 Google、Microsoft 或 Apple 繼續嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "可以。您仍需用獨立的驗證碼確認手機號碼，並選擇自己的使用者名稱。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "我無法登入。該怎麼辦？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "在登入畫面選擇無法登入？。它會顯示您已設定的找回方式，最安全的排在最前。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "什麼是 LynkOmni Lite？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "同一個應用程式，以更輕量的方式提供給儲存空間小或網路較弱的手機。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Lynk 名稱是什麼意思？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "每個 Lynk 名稱都搭配一個說明其用途的白話詞語。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "如何檢舉問題或不安全的情況？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "在商品資訊、商店、訊息或個人檔案上使用檢舉。您的檢舉會有自己的編號，您可以查看其進度。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "如何知道某項服務出了問題？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "開啟 status.lynkomni.com。它會顯示您所在國家的每項服務以及仍可使用的部分。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "如何聯絡真人？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "在這裡開啟一個問題並選擇仍需協助。您問過和讀過的內容會隨您一起轉交。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "如何安全地與買家或賣家見面？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "白天在人多的公共場所見面，付款前先檢查物品。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "如何識別假工作？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "真正的雇主絕不會要求您付錢才能得到工作。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "如何安全地租屋？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "付任何錢之前，先看屋並核實屋主是誰。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "如何控制投注？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "開始前先決定您能承受損失多少錢和時間，達到後就停下。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "我的錢在哪裡？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "開啟「追蹤」，即可看到您的付款或兌換進行到哪一步。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "我可以把紀錄從其他系統帶過來嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "可以。傳送一個檔案，儲存之前會有一份報告說明需要修正什麼。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "有人能看到我投了什麼嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "不能。您的選擇在送出前就已在您自己的裝置上鎖定。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "可以由真人重新檢視關於我的決定嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "可以。由沒有參與該決定的人回覆您。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "我為什麼會看到廣告？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "廣告協助支付免費方案的費用。付費方案沒有廣告。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "誰能看到我在哪裡？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "只有您與之分享的人，並且只在您選擇的時間內。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "如何釋放手機空間？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "在應用程式中開啟「儲存空間」，移除您不使用的服務。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "這封郵件真的來自 LynkOmni 嗎？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni 絕不會在訊息中索取您的密碼、PIN 或驗證碼。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkAssist 是如何運作的？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "它根據 LynkOmni 自己的說明和您自己的紀錄回答，並說明有多大把握。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "關於我的一項檢查沒有通過。我該怎麼辦？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "您會看到什麼沒有通過、為什麼，以及如何解決。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "贏了的投注什麼時候付款？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "投注公司確認票券之後。然後店家會向您付款一次。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "有人在使用我的姓名或證件。我該怎麼辦？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "請在安全頁面上檢舉。如果有人進入了您的帳戶，請將其鎖定。"
+   }
+  }
+ ]
+}

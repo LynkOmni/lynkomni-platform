@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "93ac77e69fe1f55a89f3870f71cac56af944302a8ea58cf74af233e0d9a315ab",
+ "source_sha256": "6ad37e424bf99faf1faf80019ae139e0a1b526fc90bbb438de52d40830bea7f3",
  "texts": {
   "bp_agree": "{n}. 同意する",
   "bp_alert": "セキュリティのお知らせがあります。メッセージを開いて読んでください。",
@@ -22,6 +22,7 @@
   "bp_enter_pin": "PIN を入力：",
   "bp_handed": "担当者からお電話かメッセージが届きます。ケース番号は {case} です。",
   "bp_help": "{n}. ヘルプ",
+  "bp_help_articles": "{n}. ヘルプ記事",
   "bp_help_link": "{n}. リンクを送ってほしい",
   "bp_help_person": "{n}. 担当者と話す",
   "bp_help_pin_help": "{n}. PIN を忘れた",

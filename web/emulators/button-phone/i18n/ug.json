@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "93ac77e69fe1f55a89f3870f71cac56af944302a8ea58cf74af233e0d9a315ab",
+ "source_sha256": "6ad37e424bf99faf1faf80019ae139e0a1b526fc90bbb438de52d40830bea7f3",
  "texts": {
   "bp_agree": "{n}. قوشۇلىمەن",
   "bp_alert": "بىخەتەرلىك ئاگاھلاندۇرۇشى كۈتۈۋاتىدۇ. ئوقۇش ئۈچۈن ئۇچۇرلارنى ئېچىڭ.",
@@ -22,6 +22,7 @@
   "bp_enter_pin": "PIN ىڭىزنى كىرگۈزۈڭ:",
   "bp_handed": "بىر ئادەم سىزگە تېلېفون قىلىدۇ ياكى ئۇچۇر يازىدۇ. ئەھۋال نومۇرىڭىز {case}.",
   "bp_help": "{n}. ياردەم",
+  "bp_help_articles": "{n}. ياردەم ماقالىلىرى",
   "bp_help_link": "{n}. ماڭا ئۇلانما ئەۋەتىڭ",
   "bp_help_person": "{n}. بىر ئادەم بىلەن سۆزلىشىش",
   "bp_help_pin_help": "{n}. PIN ىمنى ئۇنتۇپ قالدىم",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "797e800fd120b2db10c76ac4eda4343178ed61e56fa6b9d8e98efd595fee6e34",
+ "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
  "texts": {
   "sfr_about": "나에 관한 결정",
   "sfr_again": "다른 신고하기",
@@ -96,6 +96,9 @@
   "sfr_x_facts": "제조사가 이 가방이 위조품이라고 알려 주었습니다.",
   "sfr_x_item": "가죽 가방",
   "sfr_x_restored": "영수증으로 가방이 진품임을 확인했습니다.",
-  "title": "안전 페이지"
+  "title": "안전 페이지",
+  "sfr_call": "{number}에 전화하기",
+  "sfr_call_in": "{country}의 긴급 전화번호:",
+  "sfr_stay": "안전하게 지내기"
  }
 }

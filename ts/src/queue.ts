@@ -43,8 +43,36 @@ export function pickNext(waiting: readonly Waiting[], servedSincePriority: numbe
   if (normal.length) return normal[0]!.id;
   return [...live].sort((a, b) => (appt(a) ?? 0) - (appt(b) ?? 0) || a.seq - b.seq)[0]!.id;
 }
+/** The whole line, exactly as pickNext would call it one by one, in a single pass (a full hall is a thousand people). */
+export function lineOrder(waiting: readonly Waiting[], servedSincePriority: number, nowMinute: number, balance = PRIORITY_BALANCE): string[] {
+  const live = waiting.filter((t) => !t.held), out: string[] = []; let since = servedSincePriority;
+  const appt = (t: Waiting): number | null => t.appointment ?? null, bySeq = (a: Waiting, b: Waiting): number => a.seq - b.seq;
+  const appts = live.filter((t) => appt(t) !== null).sort((a, b) => appt(a)! - appt(b)! || a.seq - b.seq), due = appts.filter((t) => appt(t)! <= nowMinute + APPOINTMENT_GRACE_MINUTES);
+  const normal = live.filter((t) => !t.priority && appt(t) === null).sort(bySeq), prio = live.filter((t) => t.priority && appt(t) === null).sort(bySeq);
+  for (const t of due) { out.push(t.id); since = t.priority ? 0 : since + 1; }
+  for (let n = 0, p = 0; n < normal.length || p < prio.length;) {
+    if (p < prio.length && (since >= balance || n >= normal.length)) { out.push(prio[p++]!.id); since = 0; } else { out.push(normal[n++]!.id); since += 1; }
+  }
+  return [...out, ...appts.slice(due.length).map((t) => t.id)];
+}
 export const placeOf = (id: string, order: readonly string[]): number => order.indexOf(id) + 1;
 export const waitMinutes = (place: number, avg: number, open: number): number | null => (open < 1 ? null : Math.ceil((place * avg) / open));
+/** Minutes until a section closes, or null when it is closed now; it may stay open past midnight, or always (core/queue_tickets.py). */
+export function minutesLeft(opens: number, closes: number, minute: number): number | null {
+  if (opens % 1440 === closes % 1440) return 1440;
+  if (opens < closes) return minute >= opens && minute < closes ? closes - minute : null;
+  return minute >= opens ? 1440 - minute + closes : minute < closes ? closes - minute : null;
+}
+export const LONGEST_SERVICE_MINUTES = 240;
+/** The usual serving time after one more person, in hundredths of a minute, so small steps are never rounded away. */
+export const learned = (hundredths: number, seconds: number): number => (seconds > 0 && seconds <= LONGEST_SERVICE_MINUTES * 60 ? Math.max(50, Math.floor((hundredths * 9 + Math.floor((seconds * 100) / 60) + 5) / 10)) : hundredths);
+export const usualMinutes = (hundredths: number): number => Math.max(1, Math.floor((hundredths + 50) / 100));
+/** The arrival number that puts a ticket where the new order has it; priority and appointment tickets (special) do not count. */
+export function seqBetween(order: readonly string[], id: string, seqs: Readonly<Record<string, number>>, special: ReadonlySet<string> = new Set()): number {
+  const i = order.indexOf(id), before = order.slice(0, i).filter((t) => !special.has(t)), after = order.slice(i + 1).filter((t) => !special.has(t));
+  const low = before.length ? seqs[before[before.length - 1]!]! : after.length ? seqs[after[0]!]! - 1 : 0;
+  return after.length ? (low + seqs[after[0]!]!) / 2 : low + 0.5;
+}
 export function putBack(order: readonly string[], id: string, missedMinute: number, nowMinute: number): string[] | null {
   if (nowMinute - missedMinute > PUT_BACK_MINUTES) return null;
   const rest = order.filter((t) => t !== id), at = Math.min(PUT_BACK_AFTER, rest.length);

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "797e800fd120b2db10c76ac4eda4343178ed61e56fa6b9d8e98efd595fee6e34",
+ "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
  "texts": {
   "sfr_about": "Beslut om dig",
   "sfr_again": "Anmäl något annat",
@@ -96,6 +96,9 @@
   "sfr_x_facts": "Tillverkaren sa till oss att väskan är en kopia.",
   "sfr_x_item": "Läderväska",
   "sfr_x_restored": "Kvittot visar att väskan är äkta.",
-  "title": "Säkerhetssida"
+  "title": "Säkerhetssida",
+  "sfr_call": "Ring {number}",
+  "sfr_call_in": "Nödnummer i {country}:",
+  "sfr_stay": "Var trygg"
  }
 }

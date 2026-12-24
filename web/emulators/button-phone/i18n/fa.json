@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "93ac77e69fe1f55a89f3870f71cac56af944302a8ea58cf74af233e0d9a315ab",
+ "source_sha256": "6ad37e424bf99faf1faf80019ae139e0a1b526fc90bbb438de52d40830bea7f3",
  "texts": {
   "bp_agree": "{n}. می‌پذیرم",
   "bp_alert": "یک هشدار امنیتی منتظر است. پیام‌ها را باز کنید.",
@@ -22,6 +22,7 @@
   "bp_enter_pin": "PIN خود را وارد کنید:",
   "bp_handed": "یک نفر با شما تماس می‌گیرد یا پیام می‌دهد. شماره پرونده شما {case} است.",
   "bp_help": "{n}. راهنما",
+  "bp_help_articles": "{n}. مقاله‌های راهنما",
   "bp_help_link": "{n}. برایم پیوند بفرستید",
   "bp_help_person": "{n}. گفتگو با یک نفر",
   "bp_help_pin_help": "{n}. PIN را فراموش کرده‌ام",

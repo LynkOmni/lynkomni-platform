@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "797e800fd120b2db10c76ac4eda4343178ed61e56fa6b9d8e98efd595fee6e34",
+ "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
  "texts": {
   "sfr_about": "قرارات تخصك",
   "sfr_again": "الإبلاغ عن شيء آخر",
@@ -96,6 +96,9 @@
   "sfr_x_facts": "أخبرنا الصانع أن هذه الحقيبة مقلّدة.",
   "sfr_x_item": "حقيبة جلدية",
   "sfr_x_restored": "يُظهر الإيصال أن الحقيبة أصلية.",
-  "title": "صفحة السلامة"
+  "title": "صفحة السلامة",
+  "sfr_call": "الاتصال بالرقم {number}",
+  "sfr_call_in": "رقم الطوارئ في {country}:",
+  "sfr_stay": "البقاء في أمان"
  }
 }

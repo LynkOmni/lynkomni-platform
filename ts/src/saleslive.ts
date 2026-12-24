@@ -293,17 +293,17 @@ export class LiveSales {
 
   // ---- delivery (SD-003) ----------------------------------------------------------------------------------------------------
   /** Delivers what is held on the named lines (all held units when qty is left out); posts the cost once. */
-  deliver(no: string, by: string, pick?: { line: number; qty: number }[]): Res {
+  deliver(no: string, by: string, pick?: { line: number; qty: number; lot?: string; serials?: string[]; bin?: string }[]): Res {
     const o = this.so(no);
     if (!o || !["confirmed", "released", "partly_delivered", "delivered", "partly_invoiced"].includes(o.state)) return { ok: false, why: o?.state === "credit_hold" ? "so_why_on_hold" : "so_why_state" };
-    const want = pick ?? o.lines.map((l, i) => ({ line: i, qty: this.ready(l) })).filter((x) => x.qty > 0);
+    const want: { line: number; qty: number; lot?: string; serials?: string[]; bin?: string }[] = pick ?? o.lines.map((l, i) => ({ line: i, qty: this.ready(l) })).filter((x) => x.qty > 0);
     if (!want.length) return { ok: false, why: "so_why_nothing_held" };
     const dn = this.next("DN"), lines: Delivery["lines"] = [];
     for (const w of want) {
       const l = o.lines[w.line];
       if (!l) return { ok: false, why: "so_why_line" };
       if (!l.holdId && (!soWholeQty(w.qty) || w.qty > this.ready(l))) return { ok: false, why: "so_why_qty" };
-      const r = l.holdId ? this.stock.deliver({ holdId: l.holdId, qty: w.qty, ref: dn, day: this.today() }) : { ok: true, cost: 0 };
+      const r = l.holdId ? this.stock.deliver({ holdId: l.holdId, qty: w.qty, ref: dn, day: this.today(), ...(w.lot ? { lot: w.lot } : {}), ...(w.serials?.length ? { serials: w.serials } : {}), ...(w.bin ? { bin: w.bin } : {}) }) : { ok: true, cost: 0 };
       if (!r.ok) return { ok: false, why: r.why ?? "so_why_state" };
       l.delivered += w.qty; lines.push({ line: w.line, qty: w.qty, cost: r.cost ?? 0 });
     }

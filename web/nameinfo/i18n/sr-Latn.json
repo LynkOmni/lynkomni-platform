@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "2f7d135a0f8c90d02b61ded00bf026cb4dab74bd0a043486f9bfb77db11523ac",
+ "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
  "texts": {
   "nma_academy": "Napravite i pohađajte kurseve sa lekcijama i sertifikatima.",
   "nma_acc": "Držite knjige, troškove i izveštaje u redu.",
@@ -41,6 +41,7 @@
   "nma_inv": "Napravite i pošaljite fakture i vidite kada su plaćene.",
   "nma_jobs": "Objavljujte poslove, nađite posao i zapošljavajte ljude.",
   "nma_letter": "Novosti o proizvodima, saveti i vesti iz LynkOmni imejlom, samo kada zatražite.",
+  "nma_map": "Pronađite mesta, dobijte uputstva za put i nacrtajte zone dostave, i bez interneta.",
   "nma_market": "Pronađite i kupujte iz svakog izloga: prodavnice, prodavci i dobavljači na jednom mestu.",
   "nma_mesh": "Prenosi prodaju između obližnjih uređaja kada nema interneta.",
   "nma_motion": "Pratite dostave, putovanja i svoje stvari iz dana u dan.",

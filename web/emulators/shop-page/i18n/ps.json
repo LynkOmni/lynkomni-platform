@@ -1,0 +1,15 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ps",
+ "native": "پښتو",
+ "source_sha256": "21338304ca4fdaf03e50d09c8f3adc44386ec13a4640a8d256e256c27dcb4c37",
+ "texts": {
+  "sh_book": "د پخلي کتاب",
+  "sh_headphones": "غوږۍ",
+  "sh_lesson": "د ګیټار درس",
+  "sh_music_shop": "د غږ کور",
+  "title": "د هټۍ پاڼه"
+ }
+}

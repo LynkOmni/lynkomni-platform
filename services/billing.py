@@ -35,6 +35,7 @@ FAMILIES = {
  "lynkmotion_land": ("LynkOmni Motion Land", "LynkMotion Land", MT, (0, 15, 49, 149), "movement", False),   # everyday tracking: vehicles, things, workers on shift
  "lynkmotion_sea":  ("LynkOmni Motion Sea", "LynkMotion Sea", MT, (0, 19, 69, 199), "movement", False),     # vessels
  "lynkmotion_air":  ("LynkOmni Motion Air", "LynkMotion Air", MT, (0, 29, 99, 299), "movement", False),     # aircraft and drones
+ "lynkmap":      ("LynkOmni Maps", "LynkMap", MT, (0, 9, 29, 79), "movement", False),            # MAP (owner approved and locked 2026-12-24): per organisation, free for people, outside LynkSuite
  "lynktrace":    ("LynkOmni Trace", "LynkTrace", MT, (0, 9, 29, 79), "movement", False),         # order and delivery tracking
  "lynkguard":    ("LynkOmni Guard", "LynkGuard", MT, (0, 15, 49, 149), "movement", False),    # NEW UPDATE 1 (2026-11-10): vehicle and asset protection
  "lynksentry":   ("LynkOmni Sentry", "LynkSentry", MT, (0, 9, 29, 79), "movement", False),       # theft and incident alerts; safety alerts free for everyone
@@ -183,6 +184,12 @@ FEATURES = {
                 dict(alarm_desk_seats=1, incident_files=True, escalation_chain=True),
                 dict(alarm_desk_seats=5, control_room=True, disaster_mode=True, api=True, webhooks=True),
                 dict(alarm_desk_seats=25, monitoring_partner=True, control_room_wall=True)],
+ # MAP (owner approved and locked 2026-12-24): agrees with catalog/map.v1.json plans; LOCKED by tests/test_price_lock.py. Maps, search, navigation, offline areas
+ # and sharing are free for people, always; the map inside every other service costs nothing extra. None = unlimited.
+ "lynkmap": [dict(map_people=3, map_places=250, delivery_areas=1, offline_countries=0, map_own_place=True, map_sharing=True, map_team_routes=False, map_area_prices=False, map_sales_heat_reach=False, map_many_stops=False, map_on_website=False, map_pin_colour=False, map_inside_buildings=False, map_files_api=False, map_roles_records=False),
+             dict(map_people=10, map_places=2500, delivery_areas=25, offline_countries=1, map_team_routes=True, map_area_prices=True),
+             dict(map_people=50, map_places=25000, delivery_areas=500, offline_countries=5, map_sales_heat_reach=True, map_many_stops=True, map_on_website=True, map_pin_colour=True),
+             dict(map_people=250, map_places=250000, delivery_areas=None, offline_countries=None, map_inside_buildings=True, map_files_api=True, map_roles_records=True)],
  "lynkguard": [dict(assets=1, extra_asset_cents=None, tracker="phone", history_days=7, zones=1, crash_detection=True, sos=True, moved_without_you=True,
                     trusted_contacts=True, trip_plan=True, store_and_forward=True, mesh_relay=True, text_tracking=True, gone_silent=False, api=False),
                dict(assets=3, connected_car=True, history_days=90, zones=10, theft_and_tow_alerts=True, after_hours_alerts=True, police_report_pack=True,
@@ -517,13 +524,14 @@ def location_discount_cents(tiers):
 # charged only where a service has a real running cost; LOCKED with the prices. Money services add no fee beyond their tiers.
 API_PRICES = {
     "tracking_shipment_cents": 1,                 # each tracked shipment
-    "geocoding_per_1000_cents": 100, "routing_per_1000_cents": 100, "routing_25_stops_per_1000_cents": 200,
-    "map_tiles_per_1000_cents": 50, "offline_region_month_cents": 1000, "zone_events_per_1000_cents": 100,
+    "geocoding_per_1000_cents": 50, "routing_per_1000_cents": 50, "routing_25_stops_per_1000_cents": 200,
+    "map_tiles_per_1000_cents": 10,   # MAP, owner approved 2026-12-24 (map, search and routes were 50, 100 and 100)
+    "offline_region_month_cents": 1000, "zone_events_per_1000_cents": 100,
     "lynkstat_queries_per_1000_cents": 100,       # above the plan
     "lynkassist_requests_per_1000_cents": 200,    # above the plan
     "translation_per_million_chars_cents": 500,
 }
-API_FREE_MONTHLY = {"tracked_shipments": 100, "geocoding": 10000, "routing": 10000, "map_tiles": 50000}   # on a LynkDev production plan
+API_FREE_MONTHLY = {"tracked_shipments": 100, "geocoding": 100000, "routing": 100000, "map_tiles": 100000}   # on a LynkDev production plan
 API_BUSINESS_DISCOUNT_BPS = 2000                  # LynkDev Business; Enterprise is by contract
 API_OWN_ACCOUNT = {"pro": ("read", "webhooks"), "max": ("read", "write", "webhooks")}   # a business's own apps on its own data
 

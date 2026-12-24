@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "797e800fd120b2db10c76ac4eda4343178ed61e56fa6b9d8e98efd595fee6e34",
+ "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
  "texts": {
   "sfr_about": "Decisiones sobre ti",
   "sfr_again": "Denunciar otra cosa",
@@ -96,6 +96,9 @@
   "sfr_x_facts": "El fabricante nos dijo que este bolso es una copia.",
   "sfr_x_item": "Bolso de cuero",
   "sfr_x_restored": "El recibo demuestra que el bolso es auténtico.",
-  "title": "Página de Seguridad"
+  "title": "Página de Seguridad",
+  "sfr_call": "Llamar al {number}",
+  "sfr_call_in": "Número de emergencia en {country}:",
+  "sfr_stay": "Mantenerse a salvo"
  }
 }

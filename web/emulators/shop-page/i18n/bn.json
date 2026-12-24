@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "bn",
+ "native": "বাংলা",
+ "source_sha256": "21338304ca4fdaf03e50d09c8f3adc44386ec13a4640a8d256e256c27dcb4c37",
+ "texts": {
+  "sh_book": "রান্নার বই",
+  "sh_headphones": "হেডফোন",
+  "sh_lesson": "গিটারের পাঠ",
+  "sh_music_shop": "শব্দ ঘর",
+  "title": "দোকানের পাতা"
+ }
+}

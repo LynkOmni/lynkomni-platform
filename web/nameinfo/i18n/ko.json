@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "2f7d135a0f8c90d02b61ded00bf026cb4dab74bd0a043486f9bfb77db11523ac",
+ "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
  "texts": {
   "nma_academy": "수업과 수료증이 있는 강좌를 만들고 수강하세요.",
   "nma_acc": "장부, 지출, 보고서를 깔끔하게 관리하세요.",
@@ -41,6 +41,7 @@
   "nma_inv": "청구서를 만들어 보내고 언제 결제되었는지 확인하세요.",
   "nma_jobs": "채용 공고를 내고, 일자리를 찾고, 사람을 채용하세요.",
   "nma_letter": "제품 업데이트, 팁, LynkOmni 소식을 이메일로, 원할 때만 보내 드립니다.",
+  "nma_map": "인터넷 없이도 장소를 찾고 길을 안내받고 배달 구역을 그리세요.",
   "nma_market": "모든 Storefront에서 찾고 구매하세요: 상점, 판매자, 공급업체가 한곳에 있습니다.",
   "nma_mesh": "인터넷이 없을 때 가까운 기기끼리 판매 내역을 전달합니다.",
   "nma_motion": "배송, 이동, 내 물건을 매일 확인하세요.",

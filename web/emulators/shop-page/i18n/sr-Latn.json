@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sr-Latn",
+ "native": "Srpski (latinica)",
+ "source_sha256": "21338304ca4fdaf03e50d09c8f3adc44386ec13a4640a8d256e256c27dcb4c37",
+ "texts": {
+  "sh_book": "Knjiga recepata",
+  "sh_headphones": "Slušalice",
+  "sh_lesson": "Čas gitare",
+  "sh_music_shop": "Kuća zvuka",
+  "title": "Stranica prodavnice"
+ }
+}

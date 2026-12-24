@@ -73,7 +73,8 @@ class ContractV23(unittest.TestCase):
 
         def walk(o):
             if isinstance(o, dict):
-                if o.get("build_section") == "7B" and "planned_events" in o:
+                # LynkMap's links (MAP, 24 December 2026) joined after this version; their events wait for the next contract version.
+                if o.get("build_section") == "7B" and "planned_events" in o and not o.get("id", "").endswith("-map"):
                     found.append(o)
                 for v in o.values():
                     walk(v)

@@ -20,7 +20,7 @@ interface Level { onHand: number; value: number; negValue: number }   // thousan
 export interface Layer { id: string; sku: string; wh: string; bin: string; lot: string; serial: string; expiry: string; qty: number; value: number; day: string; seq: number; ref: string }
 export interface Hold { id: string; ref: string; sku: string; wh: string; qty: number; held: number; delivered: number; at: number }
 export interface Trace { lot: string; serial: string; qty: number }
-export interface Move { id: string; kind: "receive" | "deliver" | "return_good" | "return_damaged" | "adjust" | "sale" | "transfer_out" | "transfer_in" | "count" | "write_off" | "bin_move" | "to_production"; sku: string; wh: string; qty: number; cost: number; ref: string; day: string; picks?: Trace[] }
+export interface Move { id: string; kind: "receive" | "deliver" | "return_good" | "return_damaged" | "adjust" | "sale" | "transfer_out" | "transfer_in" | "count" | "write_off" | "bin_move" | "to_production" | "maintenance" | "landed"; sku: string; wh: string; qty: number; cost: number; ref: string; day: string; picks?: Trace[] }
 export interface Warehouse { code: string; name: string; kind: typeof STOCK.warehouses.kinds[number]; bins: { zone: string; bin: string }[] }
 export interface Flag { id: string; kind: "negative"; sku: string; wh: string; qty: number; ref: string; day: string; open: boolean }
 export interface TransferLine { sku: string; qty: number; value: number; received: number; arrived: number; layers: Layer[] }
@@ -143,12 +143,12 @@ export class LiveStock {
     return { ok: true, id: to };
   }
   /** Material leaves for a production order at its cost (posted once by the caller), never more than is free. */
-  toProduction(o: { sku: string; wh: string; qty: number; ref: string; day: string; lot?: string; serials?: string[] }): Res & { cost?: number } {
+  toProduction(o: { sku: string; wh: string; qty: number; ref: string; day: string; lot?: string; serials?: string[]; kind?: "to_production" | "maintenance" }): Res & { cost?: number } {
     if (!this.item(o.sku)) return { ok: false, why: "st_why_sku" };
     if (!stWholeQty(o.qty) || o.qty > this.available(o.sku, o.wh)) return { ok: false, why: "st_why_qty" };
     const r = this.issue(o.sku, o.wh, o.qty, o.day, { ...(o.serials ? { serials: o.serials } : {}), ...(o.lot ? { lot: o.lot } : {}) });
     if (!r.ok) return r;
-    this.moves.push({ id: this.nextId("m"), kind: "to_production", sku: o.sku, wh: o.wh, qty: o.qty, cost: r.cost, ref: o.ref, day: o.day, picks: r.picks });
+    this.moves.push({ id: this.nextId("m"), kind: o.kind ?? "to_production", sku: o.sku, wh: o.wh, qty: o.qty, cost: r.cost, ref: o.ref, day: o.day, picks: r.picks });
     return { ok: true, cost: r.cost };
   }
   /** Average cost in minor units for one whole unit (1,000 thousandths). */
@@ -168,6 +168,8 @@ export class LiveStock {
     return this.layers.filter((x) => x.sku === sku && x.wh === wh && x.qty > 0 && !(x.expiry && x.expiry < today) && !this.isBlocked(sku, wh, x.lot))
       .sort((a, b) => (a.expiry && b.expiry ? a.expiry.localeCompare(b.expiry) : a.expiry ? -1 : b.expiry ? 1 : 0) || a.seq - b.seq);
   }
+  /** The layers in the order they leave (for picking, ts/src/floorlive.ts). */
+  leaving = (sku: string, wh: string, today: string): readonly Layer[] => this.order(sku, wh, today);
   expired = (today: string): Layer[] => this.layers.filter((x) => x.qty > 0 && x.expiry && x.expiry < today);
   expiringBy = (day: string, today: string): Layer[] => this.layers.filter((x) => x.qty > 0 && x.expiry && x.expiry >= today && x.expiry <= day).sort((a, b) => a.expiry.localeCompare(b.expiry));
 
@@ -231,10 +233,10 @@ export class LiveStock {
   // ---- issuing: one way for every exit, by the item's costing method ------------------------------------------------------------
   /** Takes qty off hand and gives back its cost and what lots and serials left. Specific identification needs the named lots or
    *  serials; the others leave in their order (an expired lot never). A shortfall below nothing is refused unless allowed. */
-  private issue(sku: string, wh: string, qty: number, day: string, pick: { lot?: string; serials?: string[]; ref?: string } = {}, allowNegative = false): { ok: true; cost: number; picks: Trace[]; taken: Layer[] } | { ok: false; why: string } {
+  private issue(sku: string, wh: string, qty: number, day: string, pick: { lot?: string; serials?: string[]; ref?: string; bin?: string } = {}, allowNegative = false): { ok: true; cost: number; picks: Trace[]; taken: Layer[] } | { ok: false; why: string } {
     const it = this.item(sku); if (!it) return { ok: false, why: "st_why_sku" };
     const l = this.lvl(sku, wh), named = (pick.serials ?? []).map((s) => s.trim()).filter(Boolean);
-    let pool = this.order(sku, wh, day);
+    let pool = this.order(sku, wh, day).filter((x) => !pick.bin || x.bin === pick.bin);
     if (named.length) {
       if (named.length !== qty / 1000 || new Set(named).size !== named.length) return { ok: false, why: "wh_why_serials" };
       pool = named.map((s) => pool.find((x) => x.serial === s)).filter((x): x is Layer => !!x);
@@ -243,7 +245,7 @@ export class LiveStock {
     else if (pick.ref) pool = [...pool.filter((x) => x.ref === pick.ref), ...pool.filter((x) => x.ref !== pick.ref)];
     if (it.costing === "specific" && !named.length && !pick.lot && !allowNegative) return { ok: false, why: "wh_why_name_lot" };   // a counter sale never waits
     const fromLayers = Math.min(qty, pool.reduce((s, x) => s + x.qty, 0)), short = qty - fromLayers;
-    if (short > 0 && (pick.lot || named.length || !allowNegative)) return { ok: false, why: pick.lot || named.length ? "wh_why_lot_short" : "st_why_qty" };
+    if (short > 0 && (pick.lot || pick.bin || named.length || !allowNegative)) return { ok: false, why: pick.lot || pick.bin || named.length ? "wh_why_lot_short" : "st_why_qty" };
     // cost of what leaves: moving average from the level, else exactly from the layers taken
     const picks: Trace[] = [], taken: Layer[] = []; let layerCost = 0, need = fromLayers;
     for (const x of pool) {
@@ -298,12 +300,12 @@ export class LiveStock {
     return { ok: true };
   }
   /** Delivers held units of a line at the item's cost. Returns the cost to post (once, by the delivery's number). */
-  deliver(o: { holdId: string; qty: number; ref: string; day: string; serials?: string[]; lot?: string }): Res & { cost?: number } {
+  deliver(o: { holdId: string; qty: number; ref: string; day: string; serials?: string[]; lot?: string; bin?: string }): Res & { cost?: number } {
     const h = this.holds.find((x) => x.id === o.holdId);
     if (!h) return { ok: false, why: "st_why_hold" };
     if (this.moves.some((m) => m.kind === "deliver" && m.ref === o.ref && m.sku === h.sku)) return { ok: false, why: "st_why_twice" };
     if (!stWholeQty(o.qty) || o.qty > h.held) return { ok: false, why: "st_why_more_than_held" };
-    const r = this.issue(h.sku, h.wh, o.qty, o.day, { ...(o.serials ? { serials: o.serials } : {}), ...(o.lot ? { lot: o.lot } : {}) }, this.negative === "allow_flag");
+    const r = this.issue(h.sku, h.wh, o.qty, o.day, { ...(o.serials?.length ? { serials: o.serials } : {}), ...(o.lot ? { lot: o.lot } : {}), ...(o.bin ? { bin: o.bin } : {}) }, this.negative === "allow_flag");
     if (!r.ok) return r;
     h.held -= o.qty; h.delivered += o.qty; this.flag(h.sku, h.wh, o.ref, o.day);
     this.moves.push({ id: this.nextId("m"), kind: "deliver", sku: h.sku, wh: h.wh, qty: o.qty, cost: r.cost, ref: o.ref, day: o.day, picks: r.picks });
@@ -369,6 +371,21 @@ export class LiveStock {
     }
     this.moves.push({ id: this.nextId("m"), kind: "bin_move", sku: o.sku, wh: o.wh, qty: o.qty, cost: 0, ref: `${o.from}>${o.to}`, day: o.day });
     return { ok: true };
+  }
+
+  /** A cost that arrives after the goods (freight, duty; catalog/supply.v1.json landed) joins the receipt it belongs to: the share of
+   *  the units still here raises their value, the share of the units already gone is given back to post as cost of goods. */
+  addCost(o: { ref: string; sku: string; amount: number; day: string; by: string }): Res & { kept?: number; gone?: number } {
+    const got = this.moves.filter((m) => m.kind === "receive" && m.ref === o.ref && m.sku === o.sku).reduce((s, m) => s + m.qty, 0);
+    if (!got) return { ok: false, why: "st_why_sku" };
+    if (!Number.isInteger(o.amount) || !o.amount) return { ok: false, why: "acl_why_amount" };
+    if (this.transfers.some((t) => t.lines.some((l) => l.sku === o.sku && l.layers.some((y) => y.qty > 0 && y.ref === o.ref)))) return { ok: false, why: "sn_why_transit" };
+    const here = this.layers.filter((x) => x.sku === o.sku && x.ref === o.ref && x.qty > 0), left = here.reduce((s, x) => s + x.qty, 0), kept = left === got ? o.amount : mulDiv(o.amount, left, got);
+    let done = 0, seen = 0; const whs = new Set<string>();
+    for (const x of here) { seen += x.qty; const v = mulDiv(kept, seen, left) - done; done += v; x.value += v; this.lvl(x.sku, x.wh).value += v; whs.add(x.wh); }
+    if (this.item(o.sku)!.costing === "average") for (const w of whs) this.spreadAverage(o.sku, w, this.lvl(o.sku, w).value);
+    this.moves.push({ id: this.nextId("m"), kind: "landed", sku: o.sku, wh: [...whs][0] ?? "", qty: 0, cost: kept, ref: o.ref, day: o.day });
+    return { ok: true, kept, gone: o.amount - kept };
   }
 
   // ---- transfers between warehouses (WH-001) ------------------------------------------------------------------------------------

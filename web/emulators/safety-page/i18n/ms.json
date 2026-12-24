@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "797e800fd120b2db10c76ac4eda4343178ed61e56fa6b9d8e98efd595fee6e34",
+ "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
  "texts": {
   "sfr_about": "Keputusan tentang anda",
   "sfr_again": "Laporkan perkara lain",
@@ -96,6 +96,9 @@
   "sfr_x_facts": "Pembuatnya memberitahu kami bahawa beg ini tiruan.",
   "sfr_x_item": "Beg kulit",
   "sfr_x_restored": "Resit menunjukkan bahawa beg ini tulen.",
-  "title": "Halaman Keselamatan"
+  "title": "Halaman Keselamatan",
+  "sfr_call": "Telefon {number}",
+  "sfr_call_in": "Nombor kecemasan di {country}:",
+  "sfr_stay": "Kekal selamat"
  }
 }

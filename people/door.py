@@ -9,6 +9,7 @@ from contract.tools.validate_contract import uuid7
 from core import attendance as R
 from dv.box import LocalRejection
 from people.attendance import idcn_check, pin_check
+from people.common import added_device_may
 
 
 class Door:
@@ -18,10 +19,12 @@ class Door:
         s.inside, s.visitors, s.blocked = {}, {}, set()
         if pack: s.load(pack)
     def load(s, pack):
-        """Fresh check values from the cloud (when online). People already inside stay inside."""
+        """Fresh check values from the cloud (when online). People already inside stay inside, unless the cloud says that
+        very check-in has ended (they left by another door, or a manager fixed a forgotten check-out)."""
         s.pack, s.by_pin, s.people = pack, {p["pin_check"]: p for p in pack["people"]}, {p["member_id"]: p for p in pack["people"]}
         s.blocked |= {p["member_id"] for p in pack["people"] if p["blocked"]}
         for p in pack["people"]:
+            if p["member_id"] in s.inside and s.inside[p["member_id"]][0] == p.get("closed"): del s.inside[p["member_id"]]
             if p.get("open") and p["member_id"] not in s.inside: s.inside[p["member_id"]] = (p["open"]["record_id"], p["open"]["in_at"])
     def _ready(s):
         if not s.pack: raise LocalRejection("device_not_registered")          # only a door device the manager added counts
@@ -69,7 +72,7 @@ class Door:
             res.update(s._record(member, direction, out["means"], out["backup_from"], checker if out["means"] == "idcn" else None, flags))
         return res
     def _record(s, member, direction, means, backup, checker, flags, extra=None):
-        s.box._guard("CheckIn" if direction == "in" else "CheckOut")
+        added_device_may(s.box, "CheckIn" if direction == "in" else "CheckOut")
         base = {"member_id": member, "device_id": s.box.d, "means": means, **({"backup_from": backup} if backup else {}), **({"checker_id": checker} if checker else {}), **({"flags": flags} if flags else {})}
         if direction == "in":
             rec = uuid7(); s.box._emit("CheckedIn", {"record_id": rec, **base, **(extra or {})}); s.inside[member] = (rec, s._now())
@@ -98,7 +101,7 @@ class Door:
     # ---- visitors and the fire list (both work offline)
     def visitor_in(s, host, id_document, allowed_by=None, with_guardian=False):
         """Door staff check the ID document. Without one the visitor waits for the manager's yes."""
-        s._ready(); s.box._guard("SignInVisitor")
+        s._ready(); added_device_may(s.box, "SignInVisitor")
         if id_document not in ("official", "work", "none"): raise ValueError("official, work or none")
         v = uuid7(); waiting = id_document == "none" and not allowed_by
         s.box._emit("VisitorSignedIn", {"visitor_id": v, "place_id": s.pack["place_id"], "host_id": host, "id_document": id_document, **({"allowed_by": allowed_by} if allowed_by else {}), **({"with_guardian": True} if with_guardian else {})})
@@ -114,6 +117,6 @@ class Door:
         s.box._emit("VisitorSignedOut", {"visitor_id": visitor}); s.visitors[visitor] = "left"
     def fire_list(s, by):
         """One button lists everyone inside, staff and visitors, to tick off at the meeting point."""
-        s._ready(); s.box._guard("OpenFireList")
+        s._ready(); added_device_may(s.box, "OpenFireList")
         s.box._emit("FireListOpened", {"place_id": s.pack["place_id"], "by": by})
         return {"staff": sorted(s.inside), "visitors": sorted(v for v, st in s.visitors.items() if st == "inside")}

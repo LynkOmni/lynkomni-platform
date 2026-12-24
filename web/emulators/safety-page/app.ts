@@ -11,15 +11,16 @@ import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { brandMark } from "../../../ts/src/brand.js";
 import { LiveSafety } from "../../../ts/src/safetylive.js";
 import type { SaTarget } from "../../../ts/src/safetylive.js";
-import { newSfForm, safetyAct, safetyInput, safetyOnline, safetyPageHtml } from "../../../ts/src/safetyview.js";
+import { newSfForm, safetyArticleText, safetyAct, safetyInput, safetyOnline, safetyPageHtml } from "../../../ts/src/safetyview.js";
 import type { SfLook, SfState } from "../../../ts/src/safetyview.js";
 import { wireNotices } from "../../../ts/src/errorbox.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import { watchNames } from "../../../ts/src/names.js";
+import { easyAct, ReadAloud } from "../../../ts/src/readaloud.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["visitor", "from_an_offer", "danger", "sent", "by_number", "my_reports", "on_hold", "decision", "asking_again", "looked_again", "account_closed"] as const;
+const STAGES = ["visitor", "from_an_offer", "danger", "sent", "by_number", "my_reports", "on_hold", "decision", "asking_again", "looked_again", "account_closed", "staying_safe"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "visitor", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -30,12 +31,14 @@ const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`statu
 const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); });
 const WAIT = new PageWait();
 const NOW = Math.floor(Date.now() / 86_400_000) * 1440 + 600;                      // today, 10:00 UTC
-const look = (): SfLook => ({ t, esc, lang: W.htmlLang(), when: (at) => new Intl.DateTimeFormat(C.locale(), at - V.now > 14 * 1440 ? { day: "numeric", month: "short", year: "numeric" } : { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(at * 60_000) });
+/** The country's emergency numbers, only from its pack and only when read from an official source (tools/country_safety.py). */
+const emergency = (): { country: string; numbers: readonly string[] } => { const p = C.pack(); let name = p.name; try { name = new Intl.DisplayNames([W.htmlLang()], { type: "region" }).of(p.code) ?? p.name; } catch { /* the pack's own name */ } return { country: name, numbers: p.em ?? [] }; };
+const look = (): SfLook => ({ t, esc, emergency: emergency(), lang: W.htmlLang(), when: (at) => new Intl.DateTimeFormat(C.locale(), at - V.now > 14 * 1440 ? { day: "numeric", month: "short", year: "numeric" } : { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(at * 60_000) });
 /** Sample numbers in the real format's shape; real ones come only from the cloud. */
 let minted = 0;
 const make = (): LiveSafety => { minted = 0; return new LiveSafety([{ id: "ines", desk: "safety" }, { id: "omar", desk: "safety" }, { id: "li", desk: "safety" }, { id: "sam", desk: "security" }], () => `LORPT-SAMPLE-${++minted}`, (code) => `LO${code}-`); };
 let H = make();
-const V: SfState = { account: "", now: NOW, online: true, form: newSfForm(), appeal: "", why: "", missing: false, waiting: [], check: "", checked: "" };
+const V: SfState = { account: "", now: NOW, online: true, form: newSfForm(), appeal: "", why: "", missing: false, waiting: [], check: "", checked: "", helpOpen: "", aloud: new ReadAloud(() => draw()) };
 const item = (owner: string): SaTarget => ({ kind: "offer", ref: "LOLST-SAMPLE-1", label: t("sfr_x_item"), owner, lang: S.lang });
 
 function page(): string {
@@ -56,7 +59,7 @@ function draw(): void {
 }
 /** A state of the page for review, made by the engine's own steps. */
 function stage(k: Stage): void {
-  S.stage = k; H = make(); Object.assign(V, { account: k === "visitor" || k === "danger" || k === "by_number" ? "" : "ama", form: newSfForm(), appeal: "", why: "", missing: false, waiting: [], check: "", checked: "" });
+  S.stage = k; H = make(); V.aloud!.stop(); Object.assign(V, { account: k === "visitor" || k === "danger" || k === "by_number" ? "" : "ama", form: newSfForm(), appeal: "", why: "", missing: false, waiting: [], check: "", checked: "", helpOpen: k === "staying_safe" ? "meet_buyer" : "" });
   const at = NOW - 600;
   if (k === "from_an_offer" || k === "sent") V.form = newSfForm(item("kofi"));
   if (k === "danger") V.form.reason = "danger";
@@ -85,7 +88,9 @@ function panel(): void {
 function main(): void {
   S.country = DATA.packOrder[0] ?? "";
   panel(); stage("visitor");
-  document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled") && safetyAct(H, V, b.dataset["act"] ?? "")) draw(); });
+  document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (!b || b.hasAttribute("disabled")) return; const a = b.dataset["act"] ?? "";
+    if (easyAct(a)) { draw(); return; }
+    if (a.startsWith("ra:")) V.aloud!.press(a.slice(3), safetyArticleText(t, a.slice(3)), W.htmlLang()); else if (safetyAct(H, V, a)) draw(); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
   const kept = (e: Event): void => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"] ?? ""; if (k.startsWith("sfr:") && safetyInput(V, k, i.value, i.checked)) draw(); };
   document.addEventListener("input", (e) => { if ((e.target as HTMLElement).matches("input:not([type=checkbox]), textarea")) kept(e); });

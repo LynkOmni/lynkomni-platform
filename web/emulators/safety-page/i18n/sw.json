@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "797e800fd120b2db10c76ac4eda4343178ed61e56fa6b9d8e98efd595fee6e34",
+ "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
  "texts": {
   "sfr_about": "Maamuzi kukuhusu",
   "sfr_again": "Ripoti jambo lingine",
@@ -96,6 +96,9 @@
   "sfr_x_facts": "Mtengenezaji alituambia kwamba mkoba huu ni bandia.",
   "sfr_x_item": "Mkoba wa ngozi",
   "sfr_x_restored": "Risiti inaonyesha kwamba mkoba ni halisi.",
-  "title": "Ukurasa wa Usalama"
+  "title": "Ukurasa wa Usalama",
+  "sfr_call": "Piga {number}",
+  "sfr_call_in": "Nambari ya dharura nchini {country}:",
+  "sfr_stay": "Kubaki salama"
  }
 }

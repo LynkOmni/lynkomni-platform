@@ -4,7 +4,7 @@
  *  shows nothing about who signed. */
 
 export interface FilesRegister {
-  content: { allowed: Record<string, string | null>; blocked_starts: string[]; max_mb: number };
+  content: { allowed: Record<string, string | null>; inside: Record<string, { at: number; hex: string }>; blocked_starts: string[]; max_mb: number };
   signing: { levels: Record<string, { partner: string | null }>; orders: string[]; states: string[]; code_groups: number; code_group_length: number; max_signers: number; link_days: number };
   sharing: { rights: string[]; max_days: number; default_days: number; password_min: number };
   [k: string]: unknown;
@@ -17,7 +17,11 @@ const hex = (b: Uint8Array): string => Array.from(b.subarray(0, 16), (x) => x.to
 export function sniff(F: FilesRegister, data: Uint8Array): string | null {
   const head = hex(data);
   if (F.content.blocked_starts.some((b) => head.startsWith(b))) return "blocked";
-  for (const [name, magic] of Object.entries(F.content.allowed)) if (magic && head.startsWith(magic)) return name;
+  for (const [name, magic] of Object.entries(F.content.allowed)) {
+    if (!magic || !head.startsWith(magic)) continue;
+    const also = F.content.inside[name];                    // RIFF is also sound and film: a picture says WEBP further in
+    if (!also || head.slice(also.at * 2, also.at * 2 + also.hex.length) === also.hex) return name;
+  }
   let text: string;
   try { text = new TextDecoder("utf-8", { fatal: true }).decode(data); } catch { return null; }
   for (const ch of text) { const c = ch.codePointAt(0)!; if (!("\t\n\r".includes(ch) || (c >= 32 && c !== 127))) return null; }
