@@ -1370,7 +1370,7 @@
     "visual": "state-coming-soon",
     "message": "Coming to your country soon."
    },
-   "notes": "BIZZ & DEVICE 48.17: basic phones with no apps (interface phone.text) use LynkPOS by USSD, text message or a voice menu through one engine (core/channels.py, ts/src/channels.ts). The channel stays off for real users until a gateway is signed in the country; LynkPOS itself is never gated.",
+   "notes": "Sealed location texts from a phone or tracker with no network (blueprint section 49; services/location_send.py) come in through the same gateway. BIZZ & DEVICE 48.17: basic phones with no apps (interface phone.text) use LynkPOS by USSD, text message or a voice menu through one engine (core/channels.py, ts/src/channels.ts). The channel stays off for real users until a gateway is signed in the country; LynkPOS itself is never gated.",
    "integrate": [
     "Sign the agreement and get sandbox credentials",
     "Write the real adapter next to the sandbox one behind the same interface",
@@ -4274,6 +4274,10 @@
    "placeholders": [
     {
      "file": "services/location.py",
+     "token": "PLACEHOLDER"
+    },
+    {
+     "file": "services/location_send.py",
      "token": "PLACEHOLDER"
     }
    ],

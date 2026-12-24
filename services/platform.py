@@ -136,6 +136,8 @@ class Platform(_Base):
         register_market_7(s.flow, s)
         from services.location import PositionStore
         s.location = PositionStore(s)                         # the one encrypted, time-limited place a position is kept (LOCATION UPDATE, section 7B)
+        from services.location_send import LocationSending
+        s.sending = LocationSending(s)                        # how records reach it when there is no network (blueprint section 49)
         from services.map_cloud import MapCloud, register as register_map_7b
         s.map_cloud = MapCloud(s)                             # LynkMap in the cloud and its automations (MAP, section 7B)
         register_map_7b(s.flow, s)

@@ -32,7 +32,7 @@ def AESGCM(key):
 DAY = 86_400
 AREA = {"vessel": "lynkmotion_sea", "aircraft": "lynkmotion_air", "drone": "lynkmotion_air"}       # everything else is on land
 LIMIT = {"vessel": ("vessels", "extra_vessel_cents"), "aircraft": ("aircraft", "extra_aircraft_cents"), "drone": ("drones", None)}
-FIELDS = ("device", "seq", "t", "lat", "lon", "acc_m", "speed_mms", "suspect", "engine_on")
+FIELDS = ("device", "seq", "t", "lat", "lon", "acc_m", "speed_mms", "suspect", "engine_on", "via")
 SHARE_KEEP_DAYS = 30                     # the longest a share can last (identity/arrive_safe.py)
 
 

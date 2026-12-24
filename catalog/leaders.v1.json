@@ -1553,9 +1553,9 @@
     {
      "id": "offline_first",
      "leader": "A connected platform",
-     "lynkomni": "Not yet: the unit keeps recording without a network and its late positions join the same trip",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "The unit keeps recording without a network; its late positions are uploaded in order, count once and join the same trip; a sealed text, a phone nearby or a satellite carries the last place",
+     "built": true,
+     "where": "services/location_send.py, core/location_send.py, ts/src/locsend.ts LsOutbox, services/location.py (tests/test_location_send.py)"
     },
     {
      "id": "maintenance",
@@ -1685,9 +1685,9 @@
     {
      "id": "small_boats",
      "leader": "AIS-equipped vessels",
-     "lynkomni": "Not yet: a phone is the tracker for a canoe or a fishing boat, working offline",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "A phone is the tracker for a canoe or a fishing boat; it keeps its record at sea and sends it from the shore, by another boat or by a sealed text",
+     "built": true,
+     "where": "services/location_send.py relay and receive_small, ts/src/locsend.ts, ts/src/sealive.ts (tests/test_location_send.py)"
     },
     {
      "id": "anchor_mob",

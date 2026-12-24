@@ -49,9 +49,9 @@ class Table:
 class MeshRelay:
     """LynkMesh: a nearby device carries sealed batches to the cloud. It carries data, never money. No fee, no payment to relays.
     The relay cannot read a batch. Anything that parses as plain JSON is refused unless a test allows plaintext."""
-    def __init__(s, ccbox, limit=60, window=60, now=time.time, allow_plaintext=False, db=None):
+    def __init__(s, ccbox, limit=60, window=60, now=time.time, allow_plaintext=False, db=None, table="mesh"):
         s.cc, s.limit, s.window, s.now, s.allow_plaintext = ccbox, limit, window, now, allow_plaintext
-        s.items, s.hits = Table(db or sqlite3.connect(":memory:"), "mesh"), {}
+        s.items, s.hits = Table(db or sqlite3.connect(":memory:"), table), {}
     @staticmethod
     def _looks_plain(body):
         try: json.loads(body); return True

@@ -6,7 +6,7 @@ import { LOCATION } from "./location.generated.js";
 
 export type LocKind = Exclude<keyof typeof LOCATION.kinds, "rule">;
 export type LocPlace = readonly [lat: number, lon: number];
-export interface LocFix { device: string; seq: number; t: number; lat: number; lon: number; acc_m: number; speed_mms?: number | null; suspect?: boolean; engine_on?: boolean }
+export interface LocFix { device: string; seq: number; t: number; lat: number; lon: number; acc_m: number; speed_mms?: number | null; suspect?: boolean; engine_on?: boolean; via?: string }
 export type LocState = "ok" | (typeof LOCATION.fix.uncertain)[number];
 export interface LocKept extends LocFix { state: LocState }
 export interface LocRefused { device: string | null; seq: number | null; why: (typeof LOCATION.fix.refused)[number] }
