@@ -15,6 +15,8 @@ import { brandMark } from "../../../ts/src/brand.js";
 import { LiveStatus } from "../../../ts/src/statuslive.js";
 import type { StFollow } from "../../../ts/src/statuslive.js";
 import { scorecard, scReview } from "../../../ts/src/scorelive.js";
+import { checkReportHtml } from "../../../ts/src/checkreport.js";
+import type { CtReport } from "../../../ts/src/checktrust.js";
 import type { ScPromise } from "../../../ts/src/scorelive.js";
 import { STATUS_SERVICES } from "../../../ts/src/status.generated.js";
 import { StatusSignals } from "../../../ts/src/statussignals.js";
@@ -26,8 +28,8 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-type Stage = "normal" | "investigating" | "identified" | "monitoring" | "resolved" | "reviewed" | "planned" | "in_progress" | "running_late" | "elsewhere" | "following";
-const STAGES: readonly Stage[] = ["normal", "investigating", "identified", "monitoring", "resolved", "reviewed", "planned", "in_progress", "running_late", "elsewhere", "following"];
+type Stage = "normal" | "investigating" | "identified" | "monitoring" | "resolved" | "reviewed" | "planned" | "in_progress" | "running_late" | "elsewhere" | "following" | "yearly_report";
+const STAGES: readonly Stage[] = ["normal", "investigating", "identified", "monitoring", "resolved", "reviewed", "planned", "in_progress", "running_late", "elsewhere", "following", "yearly_report"];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "identified", ticks: 0 };
 const V: StuState = { account: "reader", open: "", asking: "", online: true, at: 0, figures: [] };
 const KEPT: StFollow[] = [];                  // what the reader follows, kept while the sample is rebuilt
@@ -90,6 +92,10 @@ function sample(stage: Stage): LiveStatus {
 function samplePromises(id: string, n: number, missed: number): ScPromise[] {
   return Array.from({ length: n }, (_, i) => ({ id: `${id}${i}`, due: NOW - 60 - Math.floor((i * 29 * DAY) / n), kept: i % 17 >= missed }));
 }
+/** A sample of LynkCheck's yearly report (services/check_trust.py in real use); the page shows it only once a year has been made public. */
+const YEAR: CtReport = { year: 2026, checks: { people: { passed: 41_200, not_passed: 2_310, look: 640 }, businesses: { passed: 5_120, not_passed: 402, look: 88 }, documents: { passed: 18_900, not_passed: null, look: null } }, wrong: { asked: 212, changed: 31, in_time: 205 }, stolen: 9,
+  authority: { total: { received: 10, answered: 6, refused: null }, countries: { KE: null, RW: null } }, fairness: { looked: 6, mended: 4 } };
+const report = (): string => (S.stage === "yearly_report" ? checkReportHtml({ t, esc, lang: C.locale(), country: placeName }, YEAR, { edition: 1, reason: "", day: Math.floor(NOW / DAY) }) : "");
 function page(): string {
   const st = S.online || !LAST ? sample(S.stage) : LAST;
   if (S.online) LAST = st;
@@ -100,7 +106,7 @@ function page(): string {
   const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96);
   return `<div class="urlbar">${icon("ui-lock")}<span class="u">status.lynkomni.com</span></div><div class="tbody">
     <div class="thead">${logo}</div><h1>${esc(t("stu_heading"))}</h1>
-    <div class="twait" data-wait-area data-shape="list">${statusPageHtml(st, look(), V)}</div>${appShortFooter(C)}</div>`;
+    <div class="twait" data-wait-area data-shape="list">${statusPageHtml(st, look(), V)}${report()}</div>${appShortFooter(C)}</div>`;
 }
 function draw(): void {
   const el = $("#screen"), body = el.querySelector(".tbody"), top = body ? body.scrollTop : 0;

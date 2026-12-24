@@ -213,6 +213,7 @@ class Images:
         s.p = p
         s.store, s.processor, s.safety = store or SandboxPictureStore(), processor or SandboxPictureProcessor(), safety or SandboxPictureSafety()
         db = p.c.store.db
+        s.review = None                                  # the staff review of build section 12 (services/look_review.py): (picture, owner, why, by) -> hidden
         s.pics, s.looks, s.refusals = Table(db, "pictures"), Table(db, "brand_looks"), Table(db, "picture_refusals")
 
     def _emit(s, owner, type_, payload, person=False):
@@ -279,6 +280,8 @@ class Images:
                          "state": state, "review": ("asked" if held_by_person else scan["state"]) if state == "accepted" else None, "described": False,
                          "asked_about": [p["reason"] for p in problems] if held_by_person else [], "fingerprint": found["fingerprint"], **({"look": PL.look(pw, ph, rgba)} if kind == "product_photo" else {}),
                          "visibility": visibility or (BR.B["avatar_visibility"]["default"] if person else None), "reports": 0})
+        if s.review and (held_by_person or scan["state"] == "held"):
+            s.review(pid, owner, "asked" if held_by_person else "held")
         if person:
             s._emit(owner, "ProfilePictureChanged", {"lynkid": s.p.account._lynkid(owner), "visibility": s.pics.get(pid)["visibility"]}, person=True)
         elif BR.KINDS[kind]["who"] not in QUIET:
@@ -306,11 +309,31 @@ class Images:
             r["state"], r["review"] = "confirmed", None
         else:
             s._delete(r)
-        if BR.KINDS[r["kind"]]["who"] == "business":
-            s._emit(r["owner"], "PictureChecked", {"picture_id": picture_id, "result": "shown" if show else "refused"})
+        s._checked(picture_id, r, show)
         return r["state"]
 
+    def _checked(s, picture_id, r, show):
+        if BR.KINDS[r["kind"]]["who"] == "business":
+            s._emit(r["owner"], "PictureChecked", {"picture_id": picture_id, "result": "shown" if show else "refused"})
+
+    def decided(s, picture_id, fine):
+        """What the staff review decided. A refused picture stays hidden, not deleted, while its owner may ask for another look."""
+        r = s.pics.get(picture_id)
+        if not r or r.get("removed"):
+            return
+        r["state"], r["review"] = ("confirmed", None) if fine else ("accepted", "refused")
+        s._checked(picture_id, r, fine)
+
+    def forget(s, picture_id):
+        """The time to ask for another look is over: the files of a refused picture are deleted."""
+        r = s.pics.get(picture_id)
+        if r and not r.get("removed"):
+            s._delete(r)
+
     def _delete(s, r):
+        if s.review and not s.p.look_review.gone(r._k):  # LynkSafety needs it: gone for everyone, its files kept for them alone
+            r["state"], r["removed"] = "failed", True
+            return
         for size in BR.KINDS[r["kind"]]["sizes"]:
             s.store.delete(f"{r._k}/{size}")
         r["state"] = "failed"
@@ -381,15 +404,18 @@ class Images:
             out.append((r["position"], k))
         return [k for _, k in sorted(out)]
 
-    def report(s, picture_id, reason):
-        """Report this picture: it is hidden at once from the reporter and waits for a person (staff review, section 12)."""
+    def report(s, picture_id, reason, by=None):
+        """Report this picture: it is hidden at once from the reporter and waits for a person (staff review, section 12). Harmful, adult
+        and copied pictures, and any picture several people report, are hidden from everyone until then. by: who reports, so one person
+        counts once; the owner is never told who it was."""
         r = s.pics.get(picture_id)
-        if not r:
+        if not r or r.get("removed"):
             raise KeyError("no such picture")
         if reason not in ("harmful", "adult", "copies_a_brand", "not_theirs", "other"):
             raise ValueError("unknown reason")
         r["reports"] = r["reports"] + 1
-        if r["reports"] >= 3 or reason == "copies_a_brand":
+        hide = s.review(picture_id, r["owner"], reason, by or f"report {r['reports']}") if s.review else r["reports"] >= 3 or reason == "copies_a_brand"
+        if hide and r["state"] == "confirmed":
             r["state"], r["review"] = "accepted", "reported"
         return {"held": r["state"] == "accepted"}
 
