@@ -1,0 +1,410 @@
+{
+ "version": 1,
+ "agreed": "Owner, 23 December 2026: CHECK UPDATE (master blueprint section 117; project doc claude/lynkomni-lynkcheck.md), approved with all 102 improvements. This register is the one check engine's rules: v0.275.0 holds the results, the rules that always hold, the tiers (which agree with services/billing.py FEATURES lynkcheck), what is always free, and the already built checks of LynkAttend, LynkQueue, LynkSurvey, sign-up and the phone owner check moved onto the engine as a catch-up. The rest of LynkCheck joins in its build sections (build table 117.16).",
+ "rule": "One check engine, one register: every service asks LynkCheck instead of checking by itself, and every check answers with one of three results: passed, not_passed or please_check (waiting while a partner or a person has not answered). Please check never acts by itself and is never an accusation: a person looks. LynkAssist never decides about a person. The asker sees the result and the fields it needs, never the whole ID. No event carries a name, number, face, ID number or position. A check inside another service's own plan is never billed twice. A kind is added here first, with the native outcomes of its service mapped to the three results (core/checks.py, ts/src/checks.ts; python3 tools/checks_vectors.py after a change; tests/test_checks.py).",
+ "results": [
+  "passed",
+  "not_passed",
+  "please_check"
+ ],
+ "waiting": "waiting",
+ "acts_alone": {
+  "passed": true,
+  "not_passed": true,
+  "please_check": false,
+  "waiting": false
+ },
+ "decides": {
+  "please_check": "A person decides; sensitive cases need two different people; never LynkAssist, never an automation",
+  "not_passed": "The person is always told where, why and how to fix"
+ },
+ "record": {
+  "id": "LOVER",
+  "note": "A check that needs a record keeps it as a verification record (LOVER-, core/ids.py VER); a check inside another service keeps that service's own record"
+ },
+ "groups": [
+  "people",
+  "businesses",
+  "documents",
+  "tickets",
+  "results",
+  "devices",
+  "flags",
+  "things"
+ ],
+ "always_free": [
+  "open_check_page",
+  "scan_code",
+  "check_message_link_agent",
+  "report_fake",
+  "my_checks",
+  "trust_page",
+  "inside_own_plan"
+ ],
+ "inside_own_plan": "The checks already inside another service's own plan (LynkAttend door checks, LynkQueue tickets, LynkSurvey answers and verified results, sign-up codes and the like) are never counted against LynkCheck's check cases or check codes and never billed twice.",
+ "partner_share": {
+  "fee": "check_partner_share_bps",
+  "note": "The partner's price plus LynkOmni's share (services/billing.py SERVICE_FEES check_partner_share_bps), taken by the payment partner, shown before the check starts and carried by whoever needs the check; an assumption per country until a partner is signed"
+ },
+ "tiers": {
+  "family": "lynkcheck",
+  "features": [
+   "cases_per_month",
+   "codes_per_month",
+   "flows",
+   "watched",
+   "helper_proofs",
+   "records_months"
+  ],
+  "note": "The numbers live only in services/billing.py FEATURES lynkcheck and are pinned by tests/test_price_lock.py"
+ },
+ "never": [
+  "Sharing flags or block lists between businesses",
+  "A score that rates a person",
+  "Any automatic refusal of a person",
+  "Selling or advertising from check data",
+  "A check without the person knowing",
+  "Treating a software helper as a person"
+ ],
+ "kinds": [
+  {
+   "id": "attend.check_in",
+   "service": "lynkattend",
+   "group": "flags",
+   "what": "A check-in or check-out at the door: clean, or with a warning sign for the manager to look at",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "clean": "passed",
+    "flagged": "please_check"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "people/attendance.py Attendance.check_of"
+  },
+  {
+   "id": "attend.was_this_you",
+   "service": "lynkattend",
+   "group": "people",
+   "what": "Was this you? after each check: the person says the check was not theirs",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "yes": "passed",
+    "not_me": "please_check"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "people/attendance.py Attendance.not_me"
+  },
+  {
+   "id": "attend.visitor",
+   "service": "lynkattend",
+   "group": "people",
+   "what": "A visitor waiting at reception is let in or turned away by a person",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "allow": "passed",
+    "refuse": "not_passed",
+    "waiting": "waiting"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "people/attendance.py Attendance.decide_visitor"
+  },
+  {
+   "id": "queue.ticket",
+   "service": "lynkqueue",
+   "group": "tickets",
+   "what": "Check ticket: real, for this place and for today, or Not valid here",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "valid": "passed",
+    "not_valid": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "people/keeper.py Keeper.check_ticket"
+  },
+  {
+   "id": "queue.staff_pattern",
+   "service": "lynkqueue",
+   "group": "flags",
+   "what": "Priority or Put back used far more than the others do",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "flagged": "please_check"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "people/queue.py Queue.please_check"
+  },
+  {
+   "id": "survey.answer",
+   "service": "lynksurvey",
+   "group": "flags",
+   "what": "An answer is accepted, or waits as Please check for a manager, who accepts it or sets it aside; Please check never deletes",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "accepted": "passed",
+    "please_check": "please_check",
+    "set_aside": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "people/survey.py Survey._take and decide_flag"
+  },
+  {
+   "id": "survey.results",
+   "service": "lynksurvey",
+   "group": "results",
+   "what": "The public check link of verified results: real and untouched, or changed since",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "real_and_untouched": "passed",
+    "changed_since": "not_passed",
+    "unknown": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "people/survey.py Survey.check_link"
+  },
+  {
+   "id": "account.code",
+   "service": "account",
+   "group": "people",
+   "what": "The email or phone code at sign-up, sign-in and a contact change",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "never",
+   "native": {
+    "match": "passed",
+    "wrong_or_expired": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "identity/account.py Account (code_matches)"
+  },
+  {
+   "id": "account.age",
+   "service": "account",
+   "group": "people",
+   "what": "The neutral age check on the device: adult or not; the date is forgotten at once",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "adult": "passed",
+    "not_adult": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "core/ways_in.py age_check"
+  },
+  {
+   "id": "account.age_id",
+   "service": "account",
+   "group": "people",
+   "what": "The licensed partner's ID check that confirms age: adult yes or no, never the document, date or age",
+   "how": "partner",
+   "partner": "age_id_check",
+   "consent": "person",
+   "record": "LOVER",
+   "offline": "never",
+   "native": {
+    "confirmed": "passed",
+    "failed": "not_passed",
+    "sent": "waiting"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "identity/account.py Account.partner_age_answer"
+  },
+  {
+   "id": "account.identity",
+   "service": "account",
+   "group": "people",
+   "what": "The licensed partner's identity check before a first paid Storefront offer and other higher-risk steps",
+   "how": "partner",
+   "partner": "payments",
+   "consent": "person",
+   "record": "LOVER",
+   "offline": "never",
+   "native": {
+    "confirmed": "passed",
+    "failed": "not_passed",
+    "sent": "waiting"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "identity/account.py Account.partner_identity_answer"
+  },
+  {
+   "id": "account.phone_owner",
+   "service": "account",
+   "group": "people",
+   "what": "The phone owner check with the SIM-swap check through the mobile network, or the ID document where no network is signed",
+   "how": "partner",
+   "partner": "phone_owner_networks",
+   "consent": "person",
+   "record": "LOVER",
+   "offline": "never",
+   "native": {
+    "go": "passed",
+    "fix": "not_passed",
+    "stop": "not_passed",
+    "wait": "waiting",
+    "sent": "waiting"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "identity/phone_owner.py PhoneOwner.network_answer"
+  }
+ ],
+ "planned": [
+  {
+   "id": "document.code",
+   "group": "documents",
+   "what": "A check code and QR on every document LynkOmni issues, checked online and offline",
+   "build_section": "7"
+  },
+  {
+   "id": "ticket.used_once",
+   "group": "tickets",
+   "what": "Tickets and passes used once across LynkBooking, LynkBet, LynkGate and LynkMarket hand-over codes",
+   "build_section": "7"
+  },
+  {
+   "id": "business.registry",
+   "group": "businesses",
+   "what": "Registered business, owners and people in control, licence, tax number, insurance and payout account through partners",
+   "build_section": "7"
+  },
+  {
+   "id": "person.background",
+   "group": "people",
+   "what": "Address, right to work, qualification, reference and background checks through licensed partners, a record check only where the law allows",
+   "build_section": "8B"
+  },
+  {
+   "id": "device.fit",
+   "group": "devices",
+   "what": "Will It Work?, device fit, the LynkDriver connection test and device health",
+   "build_section": "5"
+  },
+  {
+   "id": "thing.label",
+   "group": "things",
+   "what": "Genuine-product labels, vehicles, property and inspections",
+   "build_section": "7"
+  },
+  {
+   "id": "message.origin",
+   "group": "things",
+   "what": "Is this really from them? for messages, links, QR codes and agents",
+   "build_section": "5"
+  },
+  {
+   "id": "helper.proof",
+   "group": "things",
+   "what": "A software helper's proof of who it acts for, what it may do, its limits and its end date",
+   "build_section": "11"
+  }
+ ],
+ "emulators": {
+  "note": "LynkCheck's seven emulators (blueprint 117.12) join catalog/emulators.v1.json, with their slots in billing, in the section that builds them (catalog/emulators.v1.json later_services).",
+  "planned": [
+   {
+    "id": "check.desk",
+    "devices": [
+     "LynkPC",
+     "LynkTab"
+    ],
+    "build_section": "7",
+    "customer_facing": false
+   },
+   {
+    "id": "check.scanner",
+    "devices": [
+     "LynkMobile",
+     "LynkPOS"
+    ],
+    "build_section": "7",
+    "customer_facing": false
+   },
+   {
+    "id": "check.inspector",
+    "devices": [
+     "LynkMobile",
+     "LynkTab"
+    ],
+    "build_section": "7",
+    "customer_facing": false
+   },
+   {
+    "id": "check.kiosk",
+    "devices": [
+     "LynkKiosk"
+    ],
+    "build_section": "13",
+    "customer_facing": true
+   },
+   {
+    "id": "check.dscreen",
+    "devices": [
+     "LynkDScreen"
+    ],
+    "build_section": "13",
+    "customer_facing": true
+   },
+   {
+    "id": "check.my_checks",
+    "devices": [
+     "LynkMobile",
+     "LynkTab",
+     "LynkPC"
+    ],
+    "build_section": "7",
+    "customer_facing": true
+   },
+   {
+    "id": "check.basic_phone",
+    "devices": [
+     "LynkMobile"
+    ],
+    "build_section": "7",
+    "customer_facing": true
+   }
+  ]
+ }
+}

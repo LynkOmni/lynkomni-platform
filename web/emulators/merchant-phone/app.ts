@@ -80,7 +80,7 @@ import { layoutFor } from "../../../ts/src/interfaces.js";
 import { applyLayout } from "../../../ts/src/turn.js";
 import { CHAT } from "../../../ts/src/chat.generated.js";
 import { routeSupport } from "../../../ts/src/chat.js";
-import { chatDigest, codeWords, inboxRowHtml, muteHtml, playChat, prepareSend, threadHtml } from "../../../ts/src/chatview.js";
+import { chatDigest, chatToEnd, codeWords, inboxRowHtml, muteHtml, playChat, prepareSend, setChatPictures, threadHtml } from "../../../ts/src/chatview.js";
 import type { ChatField, ChatLook, ChatMsg } from "../../../ts/src/chatview.js";
 import { TRUST } from "../../../ts/src/assisttrust.generated.js";
 import { certainty, guard, remember, warning, work } from "../../../ts/src/assisttrust.js";
@@ -101,7 +101,7 @@ interface BuildData {
   people: { attend: Record<AtTier, AtPlan>; queue: Record<AtTier, QuPlan>; survey: Record<AtTier, SvPlan> };
   storefront?: { tiers: string[]; prices_usd: Record<string, number>; share_bps: Record<string, number>; min_age: number };
   icons: Record<string, string>;
-  brand: { body: string; receipt: string; places: BrandPlaces };
+  brand: { body: string; receipt: string; places: BrandPlaces; identity?: import("../../../ts/src/brand.js").IdentityPictures };
   pictures: { offLight: string; offDark: string; offAlt: string };
   agentPicture: { light: string; dark: string };
   states: Record<string, { label: string; meaning: string }>;
@@ -153,7 +153,9 @@ interface Sale extends DaySale { at: number; tendered?: number; customer?: strin
 interface Msg extends Omit<ChatMsg, "choices" | "state"> { state: UserState; lang?: string; choices?: string[] }
 /** A conversation (LOCNV-; cid is its uuid in the events). Live signs live only here, never in an event. */
 interface Thread { id: string; cid: string; name: string; msgs: Msg[]; unread: number; order: boolean; assigned: string; lang: string; support?: boolean;
-  sign?: { sign: string; author: string; vars?: Record<string, string | number> }; muted?: string | null; unreadFrom?: string; reason?: string; person?: boolean }
+  sign?: { sign: string; author: string; vars?: Record<string, string | number> }; muted?: string | null; unreadFrom?: string; reason?: string; person?: boolean;
+  /** the LynkSupport person on the chat now (display name only; CHAT IDENTITY 119) */
+  agent?: { name: string; supervisor?: boolean } }
 interface Item extends Product, StockItem { unit: string; variants: string[]; branch: string; supplier: string }
 interface Customer { id: string; name: string; owes: number }
 /** A delivery booked from a sale: the shop's own rider or a partner; its steps come from the tracking engine. */
@@ -621,7 +623,11 @@ function toPerson(th: Thread): void {
   setTimeout(() => {
     th.sign = undefined;
     if (online()) emit("ConversationRouted", { conversation_id: th.cid, to: r.to, desk: "orders", ...(r.helper ? { helper_id: r.helper } : {}), reason: r.reason, translate: r.translate }, "server");
-    th.msgs.push({ id: newId(), author: "system", out: false, text: t("ch_sign_joined", { first_name: "Amina", team: "LynkSupport" }), at: Date.now(), state: "accepted" });
+    // CHAT IDENTITY 119: nobody joins silently; the join is a line that stays in the conversation, and every message of the
+    // person carries 'Amina · LynkSupport' (display name only, never a photo)
+    th.agent = { name: "Amina" };
+    th.msgs.push({ id: newId(), author: "system", out: false, text: "", at: Date.now(), state: "accepted", line: { kind: "joined", values: { name: th.agent.name } } });
+    th.msgs.push({ id: newId(), author: "support", out: false, text: "ch_sample_agent", at: Date.now(), state: "accepted", from: { name: th.agent.name } });
     chatSound("support_joined"); draw();
   }, 2000);
 }
@@ -1187,7 +1193,8 @@ function chats(): string {
       ${threadHtml(CHAT, look, { id: th.id, kind: th.support ? "support" : "customer_business", title: th.name, side: "internal", msgs, sign: th.sign, online: online(),
         wasOffline: S.chatBack > 0, queued: online() ? S.chatBack : queued, unreadFrom: th.unreadFrom, reader: th.support ? "support" : "customer", teamView: true,
         draft: S.draft, draftHint: t("ch_hint_message"), warning: S.chatWarn, muted: th.muted, assistFirst: !!th.support && !th.person, reason: th.reason,
-        details: S.chatDetails, beforeCompose: tools })}`;
+        details: S.chatDetails, beforeCompose: tools,
+        ...(th.support ? { identity: th.agent ? { who: "support" as const, name: th.agent.name, supervisor: th.agent.supervisor } : { who: "assistant" as const } } : {}) })}`;
   }
   const shown = S.threads.filter((x) => x.support || S.chatFilter === "all" || (S.chatFilter === "unread" && x.unread > 0) || (S.chatFilter === "assigned" && x.assigned === "me") || (S.chatFilter === "orders" && x.order));
   const look: ChatLook = { t, icon: (id, cls) => icon(id, cls), chip: (st) => chip(st), clock, reducedMotion: reduced() };
@@ -1360,6 +1367,7 @@ function driverScreen(): string {
 // ---- Brand settings (PROFILE AND BRAND UPDATE 106, build table 106.9 section 5): logo, cover, colours and a live preview ---------
 const BS = brandStart("");
 /** The placeholder pictures (owner 2026-12-01): the person placeholder, LynkOmni's emblem for a business and its cover, from the brand module. */
+setChatPictures(DATA.brand.identity);   // LynkAssist's and LynkSupport's profile pictures (CHAT IDENTITY 119)
 setBrandPlaceholders({ person: DATA.icons["ui-user"] ?? "", business: markFor(DATA.brand.places, "placeholder-picture", false).svg,
   cover: markFor(DATA.brand.places, "placeholder-cover", false).svg, edit: DATA.icons["ui-edit"] ?? "" });
 let bdPreviewPicked = false;   // the preview starts in the app's own theme until the owner picks one
@@ -1625,7 +1633,7 @@ function officeHub(id: string, svc: OfficeService): string {
 }
 // ---- LynkHR, LynkProj and LynkFiles in the Business app (build section 4B step 4): the same pages as the browser, drawn by ts/src/workview.ts ----
 const WK_HUB: Record<string, WorkService> = { people: "lynkhr", projects: "lynkproject", documents: "lynkfiles" };
-const WV: WorkView = madeLater<WorkView>((): WorkView => new (late<typeof WorkView>("WorkView"))({ country: () => S.country, invoicer: () => late<typeof pfInvoicerFor>("pfInvoicerFor")(OV.inv.L), t, money, icon, chip, nav: NAV, today: "2026-11-25", dealPlans: () => OV.pipe.deals.plans(OV.pipe.who), contracts: () => OV.ct.draw("fl_contracts"), contractBook: () => OV.ct, books: () => OV.acc.books, expenses: (page) => OV.exp.draw(page), commission: (page) => OV.com.draw(page), success: (page) => OV.cs.draw(page), revenue: (page) => OV.rev.draw(page), capital: (page) => OV.fa.draw(page), controlling: (page) => OV.co.draw(page), forecast: (page) => OV.fc.draw(page) }));
+const WV: WorkView = madeLater<WorkView>((): WorkView => new (late<typeof WorkView>("WorkView"))({ country: () => S.country, invoicer: () => late<typeof pfInvoicerFor>("pfInvoicerFor")(OV.inv.L), t, money, icon, chip, nav: NAV, today: "2026-11-25", dealPlans: () => OV.pipe.deals.plans(OV.pipe.who), contracts: () => OV.ct.draw("fl_contracts"), contractBook: () => OV.ct, books: () => OV.acc.books, expenses: (page) => OV.exp.draw(page), commission: (page) => OV.com.draw(page), success: (page) => OV.cs.draw(page), revenue: (page) => OV.rev.draw(page), capital: (page) => OV.fa.draw(page), controlling: (page) => OV.co.draw(page), assist: (page) => OV.rd.draw(page), forecast: (page) => OV.fc.draw(page) }));
 let WKP = "";                                       // the page open inside its hub
 const WK_IDS = new Set(Object.values(WORK_PAGES).flatMap((ps) => ps.map((p) => p.id)));
 const wkCurrent = (svc: WorkService): string => (WORK_PAGES[svc].some((p) => p.id === WKP) ? WKP : WORK_PAGES[svc][0]!.id);
@@ -1833,7 +1841,7 @@ function agentSend(): void {
 
 // ---- a business without a till (41 E: Home, Invoices, Customers, Chats, Business) -----------------------------------------
 /** Invoicing is LynkInv (services/invoicing.py, a cloud service): issued invoices never change (a credit note instead), every
- *  invoice is paid through a LynkCheckout pay link, and an electronic payment counts only when the provider confirms it. */
+ *  invoice is paid through a LynkCart pay link, and an electronic payment counts only when the provider confirms it. */
 function invoices(): string {
   return `${topBar(t("tab_invoices"))}<div class="body"><button class="big" data-act="newinvoice">${icon("ui-plus")}<span>${esc(t("new_invoice"))}</span></button>
     <ul class="list card">${S.invoices.map((v) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(v.number)} · ${esc(v.customer)}</span><span class="sub">${esc(v.id)} · ${esc(money(v.amount))}</span></span>${chip(v.state)}</div></li>`).join("") || `<li><p class="info">${esc(t("no_invoices"))}</p></li>`}</ul>
@@ -2049,7 +2057,7 @@ const DM = new DeviceMode(DEVICES, "smartphone");
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "pos.merchant_phone", "Phone", { short_side: 390, touch: true, camera: true, speaker: true, device_print: true }, "android"), (type, payload, origin) => { emit(type, payload, origin); });
 KIT.role = () => staffTill() ? (GATE.role() || null) : S.role;   // PERMISSIONS UPDATE: only the owner or a manager changes this device's access
 const KW = wireKit(KIT, { t, icon: (id, cls) => icon(id, cls), online: () => online(), redraw: () => draw() });
-function draw(): void { const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = deviceChoiceHtml(DM, t);   /* how this device is used (owner, 2026-11-26) */ drawScreen(); KW.after($("#app")); wireFields($("#app"), fieldCtx()); wireNotices($("#app")); TRAIL?.seen(); }
+function draw(): void { const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = deviceChoiceHtml(DM, t);   /* how this device is used (owner, 2026-11-26) */ drawScreen(); chatToEnd(document); KW.after($("#app")); wireFields($("#app"), fieldCtx()); wireNotices($("#app")); TRAIL?.seen(); }
 /** Back and Forward (NAVIGATION UPDATE 102): every place of the app has its address from the screen register; the shared
  *  history part watches after each draw, and Back (the phone's edge swipe, Alt with the Left arrow, the panel's Back) puts the
  *  earlier place back. Finished sales and sign-up leave no step to go back into; signing out or locking clears the trail. */

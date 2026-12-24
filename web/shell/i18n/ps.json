@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "ba2d7d992926bebda38daf7faffc008c87ff0aa67f297c3f035166b11d08cc45",
+ "source_sha256": "869188cfbe695042857daf7fd12af87061cd6777bc9a6bfb86b9de646e3618d6",
  "texts": {
   "account_menu": "حساب",
   "action_add": "لومړی زیات کړئ",
@@ -1467,6 +1467,9 @@
   "ppl_qu_j_hidden": "{n} ټکټونه په وړو ډلو کې دي او جلا نه ښودل کېږي.",
   "ppl_qa_star_hint": "د بېلګې پوښتنې ویلو لپاره * کېکاږئ.",
   "emk_em_motion_driver_phone": "د چلوونکي اپ",
-  "emk_em_motion_dispatch_desk": "د لېږد مېز"
+  "emk_em_motion_dispatch_desk": "د لېږد مېز",
+  "emk_em_sentry_control_room": "د کنټرول خونه",
+  "emk_em_motion_tracker_phone": "د څارنې اپلیکېشن",
+  "emk_em_motion_map": "د نقشې اپلیکېشن"
  }
 }

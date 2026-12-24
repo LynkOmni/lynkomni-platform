@@ -8,7 +8,7 @@ const root = new URL("../../..", import.meta.url).pathname;
 const V = JSON.parse(readFileSync(`${root}/contract/vectors/checkout.v1.json`, "utf8"));
 const same = (got: unknown, c: { in: unknown[]; out: unknown }): void => assert.deepEqual(got, c.out, JSON.stringify(c.in).slice(0, 200));
 
-test("LynkCheckout's sums agree with the Python reference: baskets, shares and how long a link lasts", () => {
+test("LynkCart's sums agree with the Python reference: baskets, shares and how long a link lasts", () => {
   for (const c of V.basket) same(ckBasketTotal(c.in[0]), c);
   for (const c of V.equal) same(ckEqualShares(c.in[0], c.in[1]), c);
   for (const c of V.own) same(ckOwnShares(c.in[0], c.in[1]), c);

@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sw",
+ "native": "Kiswahili",
+ "source_sha256": "fd7a5ac21bf6a73855373d8fd799710035c968a4b87947be50850222539e617e",
+ "texts": {
+  "mtp_agree": "Nakubali",
+  "mtp_agree_1": "Ukiwa zamuni tu.",
+  "mtp_agree_2": "Ni mmiliki na mameneja wa {shop} pekee wanaoweza kuliona.",
+  "mtp_agree_3": "Linafutwa lenyewe baada ya muda uliowekwa na mpango.",
+  "mtp_agree_4": "Unaweza kuacha wakati wowote.",
+  "mtp_agree_title": "Shiriki eneo lako kazini",
+  "mtp_batt": "Betri: {n}%",
+  "mtp_end": "Maliza zamu yangu",
+  "mtp_kept": "Maeneo yaliyohifadhiwa kwenye simu hii: {n}. Yanatumwa muunganisho ukipatikana.",
+  "mtp_last": "Betri inakaribia kuisha: ujumbe wa mwisho ulitumwa.",
+  "mtp_left": "Yaliyoachwa kwa kuwa hayakueleweka: {n}",
+  "mtp_low": "Betri iko chini: simu inaripoti mara chache.",
+  "mtp_marked": "Yaliyohifadhiwa lakini yamewekwa alama ya shaka: {n}",
+  "mtp_moving": "Inatembea",
+  "mtp_off": "Eneo lako halishirikiwi",
+  "mtp_on": "Eneo lako linashirikiwa na {shop}",
+  "mtp_pace": "Kasi ya kuripoti: kila s {n}",
+  "mtp_sent": "Maeneo yaliyotumwa: {n}",
+  "mtp_start": "Anza zamu yangu",
+  "mtp_still": "Imesimama",
+  "mtp_stop": "Acha kushiriki",
+  "mtp_why_shift": "Hauko zamuni. Hakuna kinachohifadhiwa.",
+  "title": "Simu ya ufuatiliaji ya LynkMotion"
+ }
+}

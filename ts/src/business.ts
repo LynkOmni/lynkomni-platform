@@ -135,7 +135,7 @@ export const PAY_WAYS: readonly PayWay[] = [
   { id: "card", method: "card", online: true, provider: "card" },                  // on the LynkPOS handheld or a terminal
   { id: "tap_to_pay", method: "card", online: true, provider: "tap_to_pay" },       // the phone itself, through a certified acquirer (7)
   { id: "bank_transfer", method: "bank_transfer", online: true, provider: "bank_transfer" },
-  { id: "qr", method: "other", online: true, provider: "qr" },                      // LynkCheckout: the customer pays on the pay page
+  { id: "qr", method: "other", online: true, provider: "qr" },                      // LynkCart: the customer pays on the pay page
   { id: "pay_link", method: "other", online: true, provider: "pay_link" },
   { id: "credit", method: "credit", online: false, provider: null },                // pay later on credit, with the customer attached
 ];

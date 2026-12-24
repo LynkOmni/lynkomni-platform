@@ -954,7 +954,7 @@
    "doors": [],
    "step": 11,
    "text": "Demand forecasts, MRP, safety stock, lead times, lot sizing and planner workbench",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "PLN-002",
@@ -966,7 +966,7 @@
    ],
    "step": 11,
    "text": "Freight cost allocation, landed cost and carrier invoice reconciliation",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "WH-001",
@@ -1000,7 +1000,7 @@
    "doors": [],
    "step": 11,
    "text": "Directed put-away and picking, waves, handling units, labels and dispatch",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "MFG-001",
@@ -1032,7 +1032,7 @@
    "doors": [],
    "step": 11,
    "text": "Engineering revisions, change orders and effectivity",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "EAM-001",
@@ -1044,7 +1044,7 @@
    ],
    "step": 11,
    "text": "Equipment, maintenance plans, work orders, spares and downtime; costs through finance",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "PRJ-001",
@@ -1209,7 +1209,7 @@
    ],
    "step": 11,
    "text": "Reading documents, suggested coding and matching, forecasts with ranges and anomaly signals, always labelled and confirmed by a person",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "AUT-001",
@@ -1807,7 +1807,7 @@
    ],
    "step": 11,
    "text": "Identity resolution with confidence, human review and reversible merges",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "CDP-002",
@@ -1819,7 +1819,7 @@
    ],
    "step": 11,
    "text": "Event collection with consent and audience activation under purpose limits",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "AUT-002",
@@ -1958,7 +1958,7 @@
    ],
    "step": 11,
    "text": "Country marketing and retention rules only after legal review; data requests and legal holds",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "MIG-002",
@@ -3118,8 +3118,8 @@
    "proves": [
     "AI-001"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_ast01b.test.ts; project doc claude/lynkomni-ast01b-test.md"
   },
   {
    "id": "CRM-07B",
@@ -3136,8 +3136,8 @@
     "CDP-002",
     "PRV-001"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_crm07b.test.ts; project doc claude/lynkomni-crm07b-test.md"
   },
   {
    "id": "CRM-08B",
@@ -3534,8 +3534,129 @@
     "MFG-003",
     "EAM-001"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_stk02.test.ts; project doc claude/lynkomni-stk02-test.md"
+  },
+  {
+   "id": "STK-04",
+   "title": "A lot recalled everywhere",
+   "does": "A supplier recalls a lot of 1,000 that is in two warehouses, on the road and with a customer; a counter sale goes on; the lot is destroyed and new stock arrives",
+   "products": ["lynkstock", "lynkacc"],
+   "passes": "Nothing uses, moves or promises the lot from that moment, on the road and returned units included; every unit is accounted for; stock agrees with the books",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_stk_more.test.ts; project doc claude/lynkomni-lynkstock-tasks.md"
+  },
+  {
+   "id": "STK-05",
+   "title": "A weekend below nothing",
+   "does": "A store sells more than it has without the network; a transfer, a return and a count follow",
+   "products": ["lynkstock", "lynkacc"],
+   "passes": "Each arrival settles what was oversold at its own cost, the count ends the shortage, and stock agrees with the books after every step",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_stk_more.test.ts; project doc claude/lynkomni-lynkstock-tasks.md"
+  },
+  {
+   "id": "STK-06",
+   "title": "Counting while selling",
+   "does": "A year-end count with deliveries during it, a stale count and two orders holding more than is found",
+   "products": ["lynkstock"],
+   "passes": "Differences are booked, not figures; a stale line is refused and counted again; the newer order gives way and is filled first when stock arrives",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_stk_more.test.ts; project doc claude/lynkomni-lynkstock-tasks.md"
+  },
+  {
+   "id": "STK-07",
+   "title": "Three costing methods in a year of rising prices",
+   "does": "FIFO, moving average and specific identification on boxes of three that never cost whole cents, sold to the last unit and returned one by one",
+   "products": ["lynkstock"],
+   "passes": "Each method is exact to the cent and no cent is left behind",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_stk_more.test.ts; project doc claude/lynkomni-lynkstock-tasks.md"
+  },
+  {
+   "id": "STK-08",
+   "title": "500 laptops by serial number",
+   "does": "Two costs, an order with one item on two lines, wrong and repeated serial numbers, and returns",
+   "products": ["lynkstock", "lynkinv", "lynkacc"],
+   "passes": "Which unit leaves or comes back is never guessed; a delivery leaves whole or not at all; each unit returns at its own cost",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_stk_more.test.ts; project doc claude/lynkomni-lynkstock-tasks.md"
+  },
+  {
+   "id": "STK-09",
+   "title": "A contested award",
+   "does": "Three bids, an evaluator who declares a conflict after scoring, a tie, and conflicted people who try to recommend and approve",
+   "products": ["lynkstock"],
+   "passes": "The late conflict takes its scores with it, nobody conflicted decides, and the tie goes to the lower price",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_stk_more.test.ts; project doc claude/lynkomni-lynkstock-tasks.md"
+  },
+  {
+   "id": "STK-10",
+   "title": "A framework agreement through its year",
+   "does": "Release orders, a price change, a cap change overtaken by orders, a lapsed certificate, a second supplier, spend and the scorecard",
+   "products": ["lynkstock"],
+   "passes": "Orders keep the price they were given, no cap ends below what is ordered, and nothing is ordered while a certificate is out of date",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_stk_more.test.ts; project doc claude/lynkomni-lynkstock-tasks.md"
+  },
+  {
+   "id": "STK-11",
+   "title": "One order into two warehouses",
+   "does": "A purchase order for one item in two places and pumps by serial number, received in lots, with wrong lines and goods sent back",
+   "products": ["lynkstock", "lynkacc"],
+   "passes": "A delivery is taken whole or not at all, never more than ordered however it is split, and stock agrees with what is owed",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_stk_more.test.ts; project doc claude/lynkomni-lynkstock-tasks.md"
+  },
+  {
+   "id": "STK-12",
+   "title": "A part recalled in the middle of a run",
+   "does": "Battery cells are recalled during production; the run goes on with another lot; the finished lot is traced, held and cleared",
+   "products": ["lynkstock", "lynkacc"],
+   "passes": "Work in progress and variances agree with the cost sheet; the lot is traced both ways; a passed check never frees a recalled lot",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_stk_more.test.ts; project doc claude/lynkomni-lynkstock-tasks.md"
+  },
+  {
+   "id": "STK-13",
+   "title": "40,000 moves on 5,000 items",
+   "does": "Receipts, sales and transfers in four warehouses against a calculation that shares no code with the engine",
+   "products": ["lynkstock"],
+   "passes": "Every item in every place agrees in quantity and value, within seconds",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_stk_more.test.ts; project doc claude/lynkomni-lynkstock-tasks.md"
+  },
+  {
+   "id": "STK-14",
+   "title": "Three vans for a month",
+   "does": "Vans loaded by the oldest cost, a box lost on the road, one van oversold and topped up",
+   "products": ["lynkstock", "lynkacc"],
+   "passes": "The lost box is closed by someone else, the top-up settles the oversale, and the month closes to the cent",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_stk_more.test.ts; project doc claude/lynkomni-lynkstock-tasks.md"
   },
   {
    "id": "PLT-01",

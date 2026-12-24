@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ha",
+ "native": "Hausa",
+ "source_sha256": "fd7a5ac21bf6a73855373d8fd799710035c968a4b87947be50850222539e617e",
+ "texts": {
+  "mtp_agree": "Na yarda",
+  "mtp_agree_1": "Lokacin da kake bakin aiki kawai.",
+  "mtp_agree_2": "Mai shi da manajojin {shop} ne kawai za su iya gani.",
+  "mtp_agree_3": "Ana goge shi da kansa bayan lokacin da tsarin ya ƙayyade.",
+  "mtp_agree_4": "Za ka iya dakatarwa a kowane lokaci.",
+  "mtp_agree_title": "Raba wurin da kake a wurin aiki",
+  "mtp_batt": "Batir: {n}%",
+  "mtp_end": "Gama aikina",
+  "mtp_kept": "Wuraren da aka adana a wannan wayar: {n}. Ana aika su idan an sami haɗi.",
+  "mtp_last": "Batir ya kusa ƙarewa: an aika saƙon ƙarshe.",
+  "mtp_left": "An bar su saboda ba su da ma'ana: {n}",
+  "mtp_low": "Batir ya yi ƙasa: wayar tana ba da rahoto da wuya.",
+  "mtp_marked": "An adana amma an yi musu alamar rashin tabbas: {n}",
+  "mtp_moving": "Yana tafiya",
+  "mtp_off": "Ba a raba wurin da kake",
+  "mtp_on": "Ana raba wurin da kake da {shop}",
+  "mtp_pace": "Saurin ba da rahoto: kowane daƙiƙa {n}",
+  "mtp_sent": "Wuraren da aka aika: {n}",
+  "mtp_start": "Fara aikina",
+  "mtp_still": "Yana tsaye",
+  "mtp_stop": "Daina rabawa",
+  "mtp_why_shift": "Ba ka bakin aiki. Ba a adana komai.",
+  "title": "Wayar bibiya ta LynkMotion"
+ }
+}

@@ -202,7 +202,8 @@ class TestGates(Base):
         self.do_sync()
         # the fixture package has no pwa files etc. for every listed surface file, so only structure is asserted here
         probs = check.surface_checks(**self.kw)
-        self.assertTrue(all("is not in the brand lock" in p or "is not vendored" in p for p in probs), probs)
+        # (the fixture package is an older release shape without the profile pictures of CHAT IDENTITY 119)
+        self.assertTrue(all("is not in the brand lock" in p or "is not vendored" in p or "the brand release has no" in p for p in probs), probs)
 
     def test_surface_rules_reject_bad_entries(self):
         bad = {"surfaces": [{"id": "Bad_Id", "status": "maybe", "uses": []}, {"id": "ok-one", "status": "live", "offline": True, "uses": [{"asset": "logo", "variants": ["neon"]}]}]}
@@ -267,6 +268,11 @@ class TestPlacement(Base):
 
     def test_every_place_resolves_in_every_theme_and_width(self):
         for s in brand.surfaces():
+            if s.get("picture"):                       # a profile picture is asked for by place, theme and size (tests/test_chat_identity.py)
+                for theme in brand.THEMES:
+                    for size in s["sizesPx"]:
+                        self.assertTrue(os.path.isfile(brand.picture(s["id"], theme, size).path))
+                continue
             for theme in brand.THEMES:
                 for w in (None, 20, 60, 100, 300):
                     if s["colour"] == "theme" and theme not in {v for u in s["uses"] for v in u["variants"]}:

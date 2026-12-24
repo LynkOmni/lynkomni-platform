@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "es",
+ "native": "Español",
+ "source_sha256": "fd7a5ac21bf6a73855373d8fd799710035c968a4b87947be50850222539e617e",
+ "texts": {
+  "mtp_agree": "Acepto",
+  "mtp_agree_1": "Solo mientras está de turno.",
+  "mtp_agree_2": "Solo el propietario y los gerentes de {shop} pueden verla.",
+  "mtp_agree_3": "Se borra sola después del tiempo que fija el plan.",
+  "mtp_agree_4": "Puede parar en cualquier momento.",
+  "mtp_agree_title": "Compartir su posición en el trabajo",
+  "mtp_batt": "Batería: {n} %",
+  "mtp_end": "Terminar mi turno",
+  "mtp_kept": "Posiciones guardadas en este teléfono: {n}. Se envían cuando hay conexión.",
+  "mtp_last": "Batería casi agotada: se envió un último mensaje.",
+  "mtp_left": "Descartadas por no tener sentido: {n}",
+  "mtp_low": "Batería baja: el teléfono informa con menos frecuencia.",
+  "mtp_marked": "Guardadas pero marcadas como dudosas: {n}",
+  "mtp_moving": "En movimiento",
+  "mtp_off": "Su posición no se comparte",
+  "mtp_on": "Su posición se comparte con {shop}",
+  "mtp_pace": "Ritmo de envío: cada {n} s",
+  "mtp_sent": "Posiciones enviadas: {n}",
+  "mtp_start": "Empezar mi turno",
+  "mtp_still": "Detenido",
+  "mtp_stop": "Dejar de compartir",
+  "mtp_why_shift": "Está fuera de turno. No se guarda nada.",
+  "title": "Teléfono rastreador de LynkMotion"
+ }
+}
