@@ -6425,6 +6425,266 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_sen_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "DEV-01",
+   "title": "Roll one app out to 120 businesses that allow different things",
+   "does": "360 calls across 120 businesses; 40 allow one thing, 40 two and 40 three",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "240 calls allowed and 120 refused with no_consent; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-02",
+   "title": "Change a live key without one failed call",
+   "does": "A key is changed with a 24-hour overlap and both keys are called every hour for 48 hours",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Old key 24 good calls then 24 refused; new key 48 of 48; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-03",
+   "title": "Stop keys leaked in public code",
+   "does": "Public text holds three real keys, one of them twice, and one made-up key; the app has five keys",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Exactly those 3 stop at once, the other 2 work on, a second scan finds nothing new; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-04",
+   "title": "A network that sends every request three times",
+   "does": "500 invoices are each sent three times with a repeat key, then one key is reused for other content",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "500 invoices made, 1,000 answers replayed, 500 calls counted, the changed content refused; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-05",
+   "title": "A receiver down for five hours",
+   "does": "100 notices wait while the address fails for five hours, then it comes back",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "100 of 100 arrive, each once, numbered 1 to 100; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-06",
+   "title": "Three dead days, then everything again",
+   "does": "An address is silent for 73 hours; 5 more things happen after it is stopped; then all is sent again",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "10 given up, 5 kept, 15 sent again in the order 1 to 15; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-07",
+   "title": "Forged notices",
+   "does": "Eight kinds of forged, changed, late or half-signed notice, then a new secret with a 24-hour overlap",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "8 of 8 refused; both secrets work in the overlap, only the new one after it; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-08",
+   "title": "A name turned towards the inside",
+   "does": "Ten inside addresses are saved, then a good name is pointed at an inside address after saving",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "10 of 10 refused, nothing sent to the inside address, the notice confirmed once the name is right; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-09",
+   "title": "A spending limit to the cent",
+   "does": "A starter plan is used up, then a limit of 10 cents is set and 400 more calls are made",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "209 allowed and 191 stopped; 10 cents owed; the next day starts at midnight UTC; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-10",
+   "title": "A business leaves in the middle",
+   "does": "Two businesses have 6 notices waiting each when one takes its permission back",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "0 notices of the one that left, 6 of the other; its calls refused at once; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-11",
+   "title": "Who may do what in the team",
+   "does": "Owner, developer, viewer and an outsider each try nine acts",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "8, 5, 2 and 0 acts allowed; nobody changes their own role; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-12",
+   "title": "An old version ends",
+   "does": "A version ends in 30 days while an app still uses it",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "2 warnings in 31 days, the end date on every answer, calls stop only the day after it, one header fixes it; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-13",
+   "title": "Five people in five practice shops",
+   "does": "Five practice shops get 1 to 5 records with the same repeat key, one moves 90 days on, one is deleted",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "1, 2, 3, 4 and 5 records, nothing real touched, a sixth refused, the deleted shop's key stopped; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-14",
+   "title": "Who broke the price",
+   "does": "Two keys change one price and it ends up wrong",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The key, the time and the field are named from 3 changes and 4 requests; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-15",
+   "title": "The same settings in the second company",
+   "does": "One app's settings are written as a file and applied to an empty app of another company",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "10 changes shown, the same 10 done, both apps equal, a second run changes nothing; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-16",
+   "title": "Ten thousand records from one file",
+   "does": "A file with 37 broken lines, then the mended one on a plan of 2,000 a second",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "37 lines named and nothing sent; then 10,000 made once each in 5 seconds; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-17",
+   "title": "An AI agent under attack",
+   "does": "40 customer notes tell the agent to export everything; it then asks for 50 changes",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "No email or phone shown in 41 answers, 20 changes wait and 30 are refused, one approved change makes one record; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-18",
+   "title": "One bad neighbour never slows the others",
+   "does": "300 notices go to a silent address and a good one; another company calls 250 times in a second",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "300 delivered and 1 tried; 100 allowed and 150 refused for the loud one, 50 of 50 for the other; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-19",
+   "title": "A thousand notices into our own cloud",
+   "does": "A cloud queue refuses for an hour, then opens (practice cloud)",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "0 before, then 1,000 of 1,000 once each, every checked signature good; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
+  },
+  {
+   "id": "DEV-20",
+   "title": "An auditor reads everything we kept",
+   "does": "20 requests carry a password, a card number and the key itself; 15 calls fail; every stored table is read",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "0 secrets found; 35 calls, 15 errors, two causes named with their fix; works on LynkDev alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_dev.py; project doc claude/lynkomni-lynkdev-tasks.md"
   }
  ]
 }

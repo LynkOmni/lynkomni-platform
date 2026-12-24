@@ -1455,9 +1455,29 @@
    ],
    "tasks_target": 20,
    "johnny_tasks": [
-    "PLT-01"
+    "PLT-01",
+    "DEV-01",
+    "DEV-02",
+    "DEV-03",
+    "DEV-04",
+    "DEV-05",
+    "DEV-06",
+    "DEV-07",
+    "DEV-08",
+    "DEV-09",
+    "DEV-10",
+    "DEV-11",
+    "DEV-12",
+    "DEV-13",
+    "DEV-14",
+    "DEV-15",
+    "DEV-16",
+    "DEV-17",
+    "DEV-18",
+    "DEV-19",
+    "DEV-20"
    ],
-   "status": "building"
+   "status": "passed"
   },
   {
    "id": "lynkbooking",
