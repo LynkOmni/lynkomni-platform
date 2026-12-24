@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { driverFallback, driverState, ladderNext, needsInstall, conditionsFor, roleKind, roleStatus, ladderWalk, byHandProblems, sniffType, checkIntake, mayJoin, joinMemory } from "../src/drivers.js";
+import { driverFallback, driverState, ladderNext, needsInstall, conditionsFor, roleKind, roleStatus, fixSteps, ladderWalk, byHandProblems, sniffType, checkIntake, mayJoin, joinMemory } from "../src/drivers.js";
 import { DRIVERS } from "../src/drivers.generated.js";
 
 const root = new URL("../../..", import.meta.url).pathname;
@@ -25,6 +25,7 @@ test("each piece offers only the conditions it can have (D13)", () => {
   for (const [r, c] of Object.entries(V.conditions_for)) assert.deepEqual(conditionsFor(DRIVERS, r), c, r);
 });
 test("the ladder, typing by hand, file checks and memory agree with the Python reference (DRIVER UPDATE D18 to D24, D59)", () => {
+  for (const c of V.fix) assert.deepEqual(fixSteps(DRIVERS, c.role, c.condition), c.steps, `${c.role} ${c.condition}`);
   for (const c of V.ladder_walk) assert.deepEqual(ladderWalk(DRIVERS, c.role, c.have), c.step, `${c.role} ${JSON.stringify(c.have)}`);
   for (const c of V.by_hand) assert.deepEqual(byHandProblems(DRIVERS, c.kind, c.entry), c.problems, `${c.kind} ${JSON.stringify(c.entry)}`);
   const hex = (h: string): Uint8Array => new Uint8Array((h.match(/../g) ?? []).map((x) => parseInt(x, 16)));

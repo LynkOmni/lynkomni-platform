@@ -29,7 +29,7 @@
 .pn-what .deeplink { overflow-wrap: anywhere; }
 .pn-out { margin: 0; }
 .pn-focus { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 6px 12px; border-block-end: 1px solid var(--border-subtle); background: var(--bg-surface); }
-.shell .pn-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--text-primary); font: inherit; font-weight: 600; cursor: pointer; }
+.shell .pn-back, .pn-focus .pn-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--text-primary); font: inherit; font-weight: 600; cursor: pointer; }
 .pn-back .ic { width: 20px; height: 20px; }
 [dir="rtl"] .pn-back .flip { transform: scaleX(-1); }
 .pn-pay { width: min(100%, 480px); margin-inline: auto; }

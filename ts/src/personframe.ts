@@ -65,7 +65,7 @@ export function oneScanHtml(look: PersonLook, v: ScanView): string {
   return `<div class="cards pn-scan"><div class="card"><p class="muted">${pnEsc(t("pn_scan_help"))}</p>${cam}</div><div class="card">${readHtml(look, v)}${typed}<h2 class="pn-can">${pnEsc(t("pn_can_scan"))}</h2><ul class="pn-samples" data-order="alpha" data-menu="scan">${list}</ul></div></div>`;
 }
 
-export interface PayView { step: PayStep; name: string; handle: string; what: string; amount: string; ways: readonly { id: string; label: string; icon: string }[]; way: string; online: boolean; when?: string }
+export interface PayView { step: PayStep; name: string; handle: string; what: string; amount: string; ways: readonly { id: string; label: string; icon: string }[]; way: string; online: boolean; when?: string; extra?: string }
 /** The pay focus frame's head: only Back or Cancel and the connection chip (catalog/navigation.v1.json header.focus). */
 export const focusHeadHtml = (look: PersonLook, o: { chip: string; act: string; cancel: boolean }): string =>
   `<header class="pn-focus" role="banner"><button type="button" class="pn-back" data-act="${pnEsc(o.act)}">${look.icon("ui-arrow-left", "ic flip")}<span>${pnEsc(look.t(o.cancel ? "cancel" : "nv_back"))}</span></button>${o.chip}</header>`;
@@ -75,7 +75,7 @@ export function payHtml(look: PersonLook, v: PayView): string {
   const who = `<dl class="pn-bill"><div><dt>${pnEsc(t("pn_pay_to"))}</dt><dd><strong>${pnEsc(v.name)}</strong><span class="sub" dir="ltr">@${pnEsc(v.handle)}</span></dd></div><div><dt>${pnEsc(t("pn_pay_for"))}</dt><dd>${pnEsc(v.what)}</dd></div><div class="pn-total"><dt>${pnEsc(t("pn_pay_total"))}</dt><dd>${pnEsc(v.amount)}</dd></div></dl>`;
   const back = `<button type="button" class="secondary" data-act="pay:close">${pnEsc(t("close"))}</button>`;
   const step = v.step === "review"
-    ? `<p class="muted">${pnEsc(t("pn_pay_check"))}</p><fieldset class="pn-ways" data-order="fixed" data-why="most_used"><legend>${pnEsc(t("pn_pay_way"))}</legend>${v.ways.map((w) => `<label><input type="radio" name="pnWay" value="${pnEsc(w.id)}" data-act="toggle:payway:${pnEsc(w.id)}"${w.id === v.way ? " checked" : ""}>${look.icon(w.icon)}<span>${pnEsc(w.label)}</span></label>`).join("")}</fieldset>`
+    ? `<p class="muted">${pnEsc(t("pn_pay_check"))}</p><fieldset class="pn-ways" data-order="fixed" data-why="most_used"><legend>${pnEsc(t("pn_pay_way"))}</legend>${v.ways.map((w) => `<label><input type="radio" name="pnWay" value="${pnEsc(w.id)}" data-act="toggle:payway:${pnEsc(w.id)}"${w.id === v.way ? " checked" : ""}>${look.icon(w.icon)}<span>${pnEsc(w.label)}</span></label>`).join("")}</fieldset>${v.extra ?? ""}`
       + `${v.online ? "" : noticeHtml(t, { level: "info", text: t("pn_needs_net") })}<div class="actions"><button type="button" class="primary" data-act="pay:send" data-wait${v.online ? "" : ` disabled data-why="${pnEsc(t("pn_needs_net"))}"`}>${pnEsc(t("pn_pay_now", { amount: v.amount }))}</button></div>`
     : v.step === "waiting" ? `${noticeHtml(t, { level: "info", text: t("pn_pay_waiting") })}<div class="actions">${back}</div>`
     : v.step === "done" ? `${noticeHtml(t, { level: "success", text: t("pn_pay_done"), ...(v.when ? { how: v.when } : {}) })}<div class="actions">${back}</div>`

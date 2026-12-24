@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "876da427710ca68a4c1366124e7159c342851ce443448c5e40a7bcb765fc6a9c",
+ "source_sha256": "e43da23e77ab65818d85adf05733c812548d5d9b05f83e3c4ff9e48af023764a",
  "texts": {
   "lb_add": "Dodaj część",
   "lb_all": "Wszystkie tematy",
@@ -212,7 +212,7 @@
   "lb_s1_l3": "Zaproś zespół, a każda osoba loguje się własnym PIN.",
   "lb_s1_p1": "Każdy sklep może teraz sprzedawać przy ladzie i online z jednego miejsca. Sprzedaż przy kasie i zamówienie z Twojej Storefront korzystają z tych samych produktów, tych samych cen i tego samego magazynu, więc nic nie jest wpisywane dwa razy.",
   "lb_s1_p2": "Gdy internet przestaje działać, kasa dalej sprzedaje. Transakcje czekają bezpiecznie na urządzeniu i są wysyłane, gdy tylko połączenie wróci. Nic nie ginie i nikt nie czeka przy ladzie.",
-  "lb_s1_p3": "Plany zaczynają się od darmowego. Plan wybierany przez większość sklepów jest pokazany tutaj, czytany na żywo z naszego cennika, więc ten wpis nigdy nie pokaże starej ceny.",
+  "lb_s1_p3": "Plany zaczynają się od darmowego. Cena jednego planu jest pokazana tutaj, czytana na żywo z naszego cennika, więc ten wpis nigdy nie pokaże starej ceny.",
   "lb_s1_title": "LynkPOS sprzedaje przy ladzie i online w jednym miejscu",
   "lb_s2_desc": "Każda sprzedaż, faktura i płatność trafia sama do LynkAcc, na właściwe konto, więc Twoje księgi są gotowe, kiedy Ty jesteś.",
   "lb_s2_h1": "Dlaczego to ważne",

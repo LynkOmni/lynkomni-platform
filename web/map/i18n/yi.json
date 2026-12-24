@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "8ada4a08a0d5112ed8d5ce9e6ba876c3753c8a4509c17833fa46d69637e10071",
+ "source_sha256": "9d5b8435648d15446dbc6f91ccb088fe3ea4852463053a020a5e3447fa45856b",
  "texts": {
   "mp_a_booking": "רעזערוואַציע",
   "mp_a_collection": "אָפּנעמען סחורה",
@@ -370,6 +370,9 @@
   "mp_sea": "אָפֿענער ים",
   "mp_search": "שטאט, גאַס אָדער קאָאָרדינאַטן",
   "mp_second": "אַ צווייטער מענטש באַשטעטיקט (מוסטער)",
+  "mp_see_all": "דער גאַנצער וועג",
+  "mp_see_me": "צוריק צו מיר",
+  "mp_see_turns": "אַלע קערן",
   "mp_side": "מע פֿאָרט אויף",
   "mp_signs": "וועגצייכנס",
   "mp_speed": "גיכקייט",

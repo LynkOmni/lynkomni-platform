@@ -4,9 +4,10 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "4b50047c1409a9d78f36e52eb1b6226eb9400b28cb7552b455fe4b7d1a49558a",
+ "source_sha256": "bf030b881ce850c97b47f0bf714bfbd85a8c328522cd32d8f23e04b40b731de9",
  "texts": {
   "pp_book": "Littafin dafa abinci",
+  "pp_box": "Akwatin shayi na kowane wata",
   "pp_fund": "Asusun rufin makaranta",
   "pp_gift": "Kyautar ban kwana ga abokin aiki",
   "title": "Shafin biya"

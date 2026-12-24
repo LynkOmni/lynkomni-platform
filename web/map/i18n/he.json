@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "8ada4a08a0d5112ed8d5ce9e6ba876c3753c8a4509c17833fa46d69637e10071",
+ "source_sha256": "9d5b8435648d15446dbc6f91ccb088fe3ea4852463053a020a5e3447fa45856b",
  "texts": {
   "mp_a_booking": "הזמנת מקום",
   "mp_a_collection": "איסוף סחורה",
@@ -370,6 +370,9 @@
   "mp_sea": "מים פתוחים",
   "mp_search": "עיר, רחוב או קואורדינטות",
   "mp_second": "אדם שני מאשר (דוגמה)",
+  "mp_see_all": "כל המסלול",
+  "mp_see_me": "חזרה אליי",
+  "mp_see_turns": "כל הפניות",
   "mp_side": "נוהגים בצד",
   "mp_signs": "תמרורים",
   "mp_speed": "מהירות",

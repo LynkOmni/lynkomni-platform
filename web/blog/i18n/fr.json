@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "876da427710ca68a4c1366124e7159c342851ce443448c5e40a7bcb765fc6a9c",
+ "source_sha256": "e43da23e77ab65818d85adf05733c812548d5d9b05f83e3c4ff9e48af023764a",
  "texts": {
   "lb_add": "Ajouter une partie",
   "lb_all": "Tous les sujets",
@@ -212,7 +212,7 @@
   "lb_s1_l3": "Invitez votre équipe, et chaque personne se connecte avec son propre PIN.",
   "lb_s1_p1": "Chaque boutique peut désormais vendre au comptoir et en ligne depuis un seul endroit. Une vente à la caisse et une commande de votre vitrine utilisent les mêmes produits, les mêmes prix et le même stock, donc rien n'est saisi deux fois.",
   "lb_s1_p2": "Quand Internet coupe, la caisse continue de vendre. Les ventes attendent en sécurité sur l'appareil et partent dès que la connexion revient. Rien n'est perdu et personne n'attend au comptoir.",
-  "lb_s1_p3": "Les formules commencent gratuitement. La formule que choisissent la plupart des boutiques est affichée ici, lue en direct dans notre liste de prix, donc cet article ne montre jamais un ancien prix.",
+  "lb_s1_p3": "Les formules commencent gratuitement. Le prix d'une formule est affiché ici, lu en direct dans notre liste de prix, donc cet article ne montre jamais un ancien prix.",
   "lb_s1_title": "LynkPOS vend au comptoir et en ligne au même endroit",
   "lb_s2_desc": "Chaque vente, facture et paiement arrive tout seul dans LynkAcc, sur le bon compte, pour que vos comptes soient prêts quand vous l'êtes.",
   "lb_s2_h1": "Pourquoi c'est important",

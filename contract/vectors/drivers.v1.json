@@ -1657,6 +1657,686 @@
    "broken"
   ]
  },
+ "fix": [
+  {
+   "role": "receipt_printer",
+   "condition": "connected",
+   "steps": []
+  },
+  {
+   "role": "receipt_printer",
+   "condition": "battery_low",
+   "steps": [
+    "charge"
+   ]
+  },
+  {
+   "role": "receipt_printer",
+   "condition": "unplugged",
+   "steps": [
+    "power",
+    "cable",
+    "pair"
+   ]
+  },
+  {
+   "role": "receipt_printer",
+   "condition": "paper_out",
+   "steps": [
+    "paper"
+   ]
+  },
+  {
+   "role": "receipt_printer",
+   "condition": "needs_update",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "receipt_printer",
+   "condition": "overdue",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "receipt_printer",
+   "condition": "broken",
+   "steps": [
+    "power",
+    "cable",
+    "restart",
+    "pair"
+   ]
+  },
+  {
+   "role": "ticket_printer",
+   "condition": "connected",
+   "steps": []
+  },
+  {
+   "role": "ticket_printer",
+   "condition": "battery_low",
+   "steps": [
+    "charge"
+   ]
+  },
+  {
+   "role": "ticket_printer",
+   "condition": "unplugged",
+   "steps": [
+    "power",
+    "cable",
+    "pair"
+   ]
+  },
+  {
+   "role": "ticket_printer",
+   "condition": "paper_out",
+   "steps": [
+    "paper"
+   ]
+  },
+  {
+   "role": "ticket_printer",
+   "condition": "needs_update",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "ticket_printer",
+   "condition": "overdue",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "ticket_printer",
+   "condition": "broken",
+   "steps": [
+    "power",
+    "cable",
+    "restart",
+    "pair"
+   ]
+  },
+  {
+   "role": "kitchen_printer",
+   "condition": "connected",
+   "steps": []
+  },
+  {
+   "role": "kitchen_printer",
+   "condition": "battery_low",
+   "steps": [
+    "charge"
+   ]
+  },
+  {
+   "role": "kitchen_printer",
+   "condition": "unplugged",
+   "steps": [
+    "power",
+    "cable",
+    "pair"
+   ]
+  },
+  {
+   "role": "kitchen_printer",
+   "condition": "paper_out",
+   "steps": [
+    "paper"
+   ]
+  },
+  {
+   "role": "kitchen_printer",
+   "condition": "needs_update",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "kitchen_printer",
+   "condition": "overdue",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "kitchen_printer",
+   "condition": "broken",
+   "steps": [
+    "power",
+    "cable",
+    "restart",
+    "pair"
+   ]
+  },
+  {
+   "role": "label_printer",
+   "condition": "connected",
+   "steps": []
+  },
+  {
+   "role": "label_printer",
+   "condition": "battery_low",
+   "steps": [
+    "charge"
+   ]
+  },
+  {
+   "role": "label_printer",
+   "condition": "unplugged",
+   "steps": [
+    "power",
+    "cable",
+    "pair"
+   ]
+  },
+  {
+   "role": "label_printer",
+   "condition": "paper_out",
+   "steps": [
+    "paper"
+   ]
+  },
+  {
+   "role": "label_printer",
+   "condition": "needs_update",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "label_printer",
+   "condition": "overdue",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "label_printer",
+   "condition": "broken",
+   "steps": [
+    "power",
+    "cable",
+    "restart",
+    "pair"
+   ]
+  },
+  {
+   "role": "scanner",
+   "condition": "connected",
+   "steps": []
+  },
+  {
+   "role": "scanner",
+   "condition": "battery_low",
+   "steps": [
+    "charge"
+   ]
+  },
+  {
+   "role": "scanner",
+   "condition": "unplugged",
+   "steps": [
+    "power",
+    "cable",
+    "pair"
+   ]
+  },
+  {
+   "role": "scanner",
+   "condition": "needs_update",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "scanner",
+   "condition": "overdue",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "scanner",
+   "condition": "broken",
+   "steps": [
+    "power",
+    "cable",
+    "clean",
+    "restart",
+    "pair"
+   ]
+  },
+  {
+   "role": "cash_drawer",
+   "condition": "connected",
+   "steps": []
+  },
+  {
+   "role": "cash_drawer",
+   "condition": "unplugged",
+   "steps": [
+    "power",
+    "cable",
+    "pair"
+   ]
+  },
+  {
+   "role": "cash_drawer",
+   "condition": "needs_update",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "cash_drawer",
+   "condition": "overdue",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "cash_drawer",
+   "condition": "broken",
+   "steps": [
+    "power",
+    "cable",
+    "restart",
+    "pair"
+   ]
+  },
+  {
+   "role": "scale",
+   "condition": "connected",
+   "steps": []
+  },
+  {
+   "role": "scale",
+   "condition": "battery_low",
+   "steps": [
+    "charge"
+   ]
+  },
+  {
+   "role": "scale",
+   "condition": "unplugged",
+   "steps": [
+    "power",
+    "cable",
+    "pair"
+   ]
+  },
+  {
+   "role": "scale",
+   "condition": "needs_update",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "scale",
+   "condition": "overdue",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "scale",
+   "condition": "broken",
+   "steps": [
+    "power",
+    "cable",
+    "restart",
+    "pair"
+   ]
+  },
+  {
+   "role": "card_reader",
+   "condition": "connected",
+   "steps": []
+  },
+  {
+   "role": "card_reader",
+   "condition": "battery_low",
+   "steps": [
+    "charge"
+   ]
+  },
+  {
+   "role": "card_reader",
+   "condition": "unplugged",
+   "steps": [
+    "power",
+    "cable",
+    "pair"
+   ]
+  },
+  {
+   "role": "card_reader",
+   "condition": "needs_update",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "card_reader",
+   "condition": "overdue",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "card_reader",
+   "condition": "broken",
+   "steps": [
+    "power",
+    "cable",
+    "restart",
+    "pair"
+   ]
+  },
+  {
+   "role": "fingerprint_reader",
+   "condition": "connected",
+   "steps": []
+  },
+  {
+   "role": "fingerprint_reader",
+   "condition": "battery_low",
+   "steps": [
+    "charge"
+   ]
+  },
+  {
+   "role": "fingerprint_reader",
+   "condition": "unplugged",
+   "steps": [
+    "power",
+    "cable",
+    "pair"
+   ]
+  },
+  {
+   "role": "fingerprint_reader",
+   "condition": "needs_update",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "fingerprint_reader",
+   "condition": "overdue",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "fingerprint_reader",
+   "condition": "broken",
+   "steps": [
+    "power",
+    "cable",
+    "clean",
+    "restart",
+    "pair"
+   ]
+  },
+  {
+   "role": "pager",
+   "condition": "connected",
+   "steps": []
+  },
+  {
+   "role": "pager",
+   "condition": "unplugged",
+   "steps": [
+    "power",
+    "cable",
+    "pair"
+   ]
+  },
+  {
+   "role": "pager",
+   "condition": "needs_update",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "pager",
+   "condition": "overdue",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "pager",
+   "condition": "broken",
+   "steps": [
+    "power",
+    "cable",
+    "restart",
+    "pair"
+   ]
+  },
+  {
+   "role": "camera",
+   "condition": "connected",
+   "steps": []
+  },
+  {
+   "role": "camera",
+   "condition": "unplugged",
+   "steps": [
+    "power",
+    "cable",
+    "pair"
+   ]
+  },
+  {
+   "role": "camera",
+   "condition": "needs_update",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "camera",
+   "condition": "overdue",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "camera",
+   "condition": "broken",
+   "steps": [
+    "power",
+    "cable",
+    "clean",
+    "restart",
+    "pair"
+   ]
+  },
+  {
+   "role": "bump_bar",
+   "condition": "connected",
+   "steps": []
+  },
+  {
+   "role": "bump_bar",
+   "condition": "battery_low",
+   "steps": [
+    "charge"
+   ]
+  },
+  {
+   "role": "bump_bar",
+   "condition": "unplugged",
+   "steps": [
+    "power",
+    "cable",
+    "pair"
+   ]
+  },
+  {
+   "role": "bump_bar",
+   "condition": "needs_update",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "bump_bar",
+   "condition": "overdue",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "bump_bar",
+   "condition": "broken",
+   "steps": [
+    "power",
+    "cable",
+    "restart",
+    "pair"
+   ]
+  },
+  {
+   "role": "speaker",
+   "condition": "connected",
+   "steps": []
+  },
+  {
+   "role": "speaker",
+   "condition": "battery_low",
+   "steps": [
+    "charge"
+   ]
+  },
+  {
+   "role": "speaker",
+   "condition": "unplugged",
+   "steps": [
+    "power",
+    "cable",
+    "pair"
+   ]
+  },
+  {
+   "role": "speaker",
+   "condition": "needs_update",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "speaker",
+   "condition": "overdue",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "speaker",
+   "condition": "broken",
+   "steps": [
+    "power",
+    "cable",
+    "restart",
+    "pair"
+   ]
+  },
+  {
+   "role": "feedback_buttons",
+   "condition": "connected",
+   "steps": []
+  },
+  {
+   "role": "feedback_buttons",
+   "condition": "battery_low",
+   "steps": [
+    "charge"
+   ]
+  },
+  {
+   "role": "feedback_buttons",
+   "condition": "unplugged",
+   "steps": [
+    "power",
+    "cable",
+    "pair"
+   ]
+  },
+  {
+   "role": "feedback_buttons",
+   "condition": "needs_update",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "feedback_buttons",
+   "condition": "overdue",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "feedback_buttons",
+   "condition": "broken",
+   "steps": [
+    "power",
+    "cable",
+    "restart",
+    "pair"
+   ]
+  },
+  {
+   "role": "number_board",
+   "condition": "connected",
+   "steps": []
+  },
+  {
+   "role": "number_board",
+   "condition": "unplugged",
+   "steps": [
+    "power",
+    "cable",
+    "pair"
+   ]
+  },
+  {
+   "role": "number_board",
+   "condition": "needs_update",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "number_board",
+   "condition": "overdue",
+   "steps": [
+    "update"
+   ]
+  },
+  {
+   "role": "number_board",
+   "condition": "broken",
+   "steps": [
+    "power",
+    "cable",
+    "restart",
+    "pair"
+   ]
+  }
+ ],
  "ladder_walk": [
   {
    "role": "receipt_printer",

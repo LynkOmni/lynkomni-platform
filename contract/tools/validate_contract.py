@@ -44,11 +44,12 @@ REGISTRY_V19 = load("event-payloads.v19.json")
 REGISTRY_V20 = load("event-payloads.v20.json")
 REGISTRY_V21 = load("event-payloads.v21.json")
 REGISTRY_V22 = load("event-payloads.v22.json")        # v22 (2026-12-01: PROFILE AND BRAND UPDATE, pictures and brand colours)
-REGISTRY = load("event-payloads.v23.json")            # the current version (v23, 2026-12-22: LOCATION UPDATE, the events of the 7B links)
-REGISTRIES = {1: REGISTRY_V1, 2: REGISTRY_V2, 3: REGISTRY_V3, 4: REGISTRY_V4, 5: REGISTRY_V5, 6: REGISTRY_V6, 7: REGISTRY_V7, 8: REGISTRY_V8, 9: REGISTRY_V9, 10: REGISTRY_V10, 11: REGISTRY_V11, 12: REGISTRY_V12, 13: REGISTRY_V13, 14: REGISTRY_V14, 15: REGISTRY_V15, 16: REGISTRY_V16, 17: REGISTRY_V17, 18: REGISTRY_V18, 19: REGISTRY_V19, 20: REGISTRY_V20, 21: REGISTRY_V21, 22: REGISTRY_V22, 23: REGISTRY}
+REGISTRY_V23 = load("event-payloads.v23.json")        # v23 (2026-12-22: LOCATION UPDATE, the events of the 7B links)
+REGISTRY = load("event-payloads.v24.json")            # the current version (v24, 2026-12-24: MAP UPDATE, names of places that change)
+REGISTRIES = {1: REGISTRY_V1, 2: REGISTRY_V2, 3: REGISTRY_V3, 4: REGISTRY_V4, 5: REGISTRY_V5, 6: REGISTRY_V6, 7: REGISTRY_V7, 8: REGISTRY_V8, 9: REGISTRY_V9, 10: REGISTRY_V10, 11: REGISTRY_V11, 12: REGISTRY_V12, 13: REGISTRY_V13, 14: REGISTRY_V14, 15: REGISTRY_V15, 16: REGISTRY_V16, 17: REGISTRY_V17, 18: REGISTRY_V18, 19: REGISTRY_V19, 20: REGISTRY_V20, 21: REGISTRY_V21, 22: REGISTRY_V22, 23: REGISTRY_V23, 24: REGISTRY}
 CURRENCIES = load("currencies.v1.json")["decimals"]
 PERMS = load("permissions.v1.json")
-REGISTER = load("command-policy-register.v23.json")
+REGISTER = load("command-policy-register.v24.json")
 CURRENT_VERSION = max(REGISTRIES)                        # the newest version this validator reads
 STATES = load("state-machines.v1.json")
 CHART = load("chart-of-accounts.v4.json")["accounts"]   # JournalPosted names only accounts of the global chart
@@ -286,7 +287,7 @@ class Device:
         evt = {
             "event_id": uuid7(), "origin": "device", "merchant_id": MERCHANT, "branch_id": BRANCH,
             "device_id": self.id, "actor_user_id": USER, "device_seq": self.seq, "type": etype,
-            "schema_version": 23, "occurred_at_device": ts(at or self.clock), "prev_hash": self.prev,
+            "schema_version": 24, "occurred_at_device": ts(at or self.clock), "prev_hash": self.prev,
             "payload": payload, "signature": fake_sig(),
         }
         self.prev = event_hash(evt)

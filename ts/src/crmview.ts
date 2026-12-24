@@ -25,6 +25,8 @@ export interface CrmCtx {
   owedBy?: (name: string) => number | null;
   /** A customer's quotes, orders and invoices as frozen copies from LynkInv (INT-001: shown here, never changed here). */
   sales?: (name: string) => SalesStatus;
+  /** The own fields a company holds (ts/src/shapelive.ts), read from the settings that are live. */
+  ownFields?: (account: string) => [string, string][];
   /** Customer 360 (C360-003): each part a frozen copy from the service that owns it, with where it came from and when. */
   facets?: (customer: { name: string; emails: readonly string[] }) => C360Facet[];
 }
@@ -137,7 +139,7 @@ export class CrmView {
     const contacts = this.crm.contactsAt(a.id);
     return `<p><button class="link" data-act="of:crm:back">${crlEsc(this.t("of_back_to_list"))}</button></p><h1>${crlEsc(a.name)}</h1>${this.sampleLine()}${this.noteHtml()}
       <p class="note">${crlEsc(a.id)}${parent ? ` · ${crlEsc(this.t("crl_part_of", { name: parent.name }))}` : ""}</p>
-      <table class="of-table"><tbody>${facts.filter(([, v]) => v).map(([k, v]) => `<tr><th scope="row">${crlEsc(this.t(k))}</th><td>${crlEsc(v)}</td></tr>`).join("")}</tbody></table>
+      <table class="of-table"><tbody>${facts.filter(([, v]) => v).map(([k, v]) => `<tr><th scope="row">${crlEsc(this.t(k))}</th><td>${crlEsc(v)}</td></tr>`).join("")}${(this.c.ownFields?.(a.id) ?? []).map(([k, v]) => `<tr><th scope="row">${crlEsc(k)}</th><td>${crlEsc(v)}</td></tr>`).join("")}</tbody></table>
       <h2>${crlEsc(this.t("crl_owed"))}</h2>${money}<div class="acl-acts"><button class="secondary" data-act="of:crm:toacc">${crlEsc(this.t("crl_open_acc"))}</button></div>
       <h2>${crlEsc(this.t("crl_contacts"))}</h2>${contacts.length ? `<ul class="rows">${contacts.map((c) => `<li class="crl-row"><span><strong>${crlEsc(c.name)}</strong>${c.title ? ` · ${crlEsc(c.title)}` : ""}${c.tz ? ` · ${crlEsc(c.tz)}` : ""}</span><span class="note">${crlEsc(this.t(this.crm.mayContact(c.id, "email") ? "crl_may_email" : "crl_no_consent"))}</span></li>`).join("")}</ul>` : `<p class="note">${crlEsc(this.t("crl_no_contacts"))}</p>`}
       ${this.salesHtml(a.name)}
@@ -178,6 +180,7 @@ export class CrmView {
     switch (e.kind) {
       case "edited": return this.t("crl_ev_edited", { field, from: e.from ? this.valueWord(e.field ?? "", e.from) : this.t("crl_blank"), to: e.to ? this.valueWord(e.field ?? "", e.to) : this.t("crl_blank") });
       case "merged": return this.t("crl_ev_merged", { n: (e.to ?? "").split(",").filter(Boolean).length });
+      case "past_activity": return this.t("crl_ev_past_activity", { date: e.from ?? "", what: e.to ?? "" });
       case "imported": return this.t("crl_ev_imported", { n: e.to ?? "0" });
       case "consent_given": case "consent_withdrawn": return this.t(`crl_ev_${e.kind}`, { field });
       default: return DEAL_LINE[e.kind] ? this.t("dr_ev_deal", { what: DEAL_LINE[e.kind]!.map((w) => this.t(w)).join(", ") }) : this.t(`crl_ev_${e.kind}`);

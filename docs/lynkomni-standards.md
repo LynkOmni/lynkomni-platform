@@ -45,6 +45,15 @@ A piece of work is "done" only when every line is true:
 - Public identifiers come only from the identifier registry.
 - Chat is customer-business and support only, and never claims end-to-end encryption.
 
+## 6b. Writing (every page, screen, email and message)
+- Plain words first: short sentences, the everyday word, and what the reader can do next.
+- Capitals only where a name or a format needs them. No dashes as punctuation, no exclamation marks, no shouting.
+- Promise only what is built, tested or agreed. A number or a comparison names its proof in catalog/claims.v1.json; never perfect, guaranteed, unhackable or most popular.
+- The company's fixed words (the tag phrase, the plain line, the definition and the rest) are never reworded, and names are never translated.
+- An error says where, why and how to fix it, and never blames the reader.
+- An email says why it was sent and never asks for a password, a PIN or a code. Its footer carries the way to stop optional messages and the fixed copyright line.
+- Checked by the claims check (core/claims.py), the names and letter case tests and tests/test_writing_rules.py.
+
 ## 7. Design, brand and pictures
 - Colours and fonts come only from the design tokens; fonts and languages from design/fonts/scripts.v1.json. Never load fonts or logos from another website.
 - Logos and icons come only from the brand module, by place, never by file.

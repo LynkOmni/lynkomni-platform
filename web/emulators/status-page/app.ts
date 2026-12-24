@@ -14,6 +14,9 @@ import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { brandMark } from "../../../ts/src/brand.js";
 import { LiveStatus } from "../../../ts/src/statuslive.js";
 import type { StFollow } from "../../../ts/src/statuslive.js";
+import { scorecard, scReview } from "../../../ts/src/scorelive.js";
+import type { ScPromise } from "../../../ts/src/scorelive.js";
+import { STATUS_SERVICES } from "../../../ts/src/status.generated.js";
 import { StatusSignals } from "../../../ts/src/statussignals.js";
 import { statusAct, statusPageHtml } from "../../../ts/src/statusview.js";
 import type { StuLook, StuState } from "../../../ts/src/statusview.js";
@@ -49,6 +52,7 @@ const look = (): StuLook => ({ t, esc, icon, lang: W.htmlLang(), country: C.pack
   time: (m) => fmt(m * 60000, sameDay(m, NOW) ? { hour: "2-digit", minute: "2-digit" } : { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }),
   date: (d) => fmt(d * DAY * 60000 + 720 * 60000, { day: "numeric", month: "short", year: "numeric" }),
   countryOf: placeName,
+  month: (m) => fmt(Date.parse(`${m}-15T12:00:00Z`), { month: "long", year: "numeric" }),
   ms: (n) => new Intl.NumberFormat(C.locale(), { style: "unit", unit: "millisecond", unitDisplay: "long" }).format(n) });
 
 /** The sample status up to a stage, written through the engine's own checks by sample staff: the page holds no step of its own. */
@@ -82,12 +86,17 @@ function sample(stage: Stage): LiveStatus {
   for (const f of KEPT) st.follow(f.account, f.scope, f.id, f.channel, f.since ?? 0);
   return st;
 }
+/** Sample promises for the review only (the page's note says Sample): on the real page they come from the support, safety and wrong-answer desks. */
+function samplePromises(id: string, n: number, missed: number): ScPromise[] {
+  return Array.from({ length: n }, (_, i) => ({ id: `${id}${i}`, due: NOW - 60 - Math.floor((i * 29 * DAY) / n), kept: i % 17 >= missed }));
+}
 function page(): string {
   const st = S.online || !LAST ? sample(S.stage) : LAST;
   if (S.online) LAST = st;
   V.online = S.online; V.at = NOW;
   // sample readings for opening a page; the other two stay not measured, as on the real page before its first five measurements
   const G = new StatusSignals(st); [820, 640, 910, 700, 760].forEach((ms, i) => G.measure("page_open", ms, NOW - 9 + i)); V.figures = G.figures(NOW);
+  V.score = scorecard({ support: samplePromises("support", 40, 2), safety: samplePromises("safety", 12, 1), wrong: samplePromises("wrong", 4, 0), review: scReview(st, NOW) }, st, STATUS_SERVICES.map((x) => x.id), NOW);
   const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96);
   return `<div class="urlbar">${icon("ui-lock")}<span class="u">status.lynkomni.com</span></div><div class="tbody">
     <div class="thead">${logo}</div><h1>${esc(t("stu_heading"))}</h1>

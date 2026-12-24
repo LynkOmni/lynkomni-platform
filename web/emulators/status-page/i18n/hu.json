@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
+ "source_sha256": "6253de3e28c11365525ed81e02cff65d0e15f437d8fc8a8b658175005f21baba",
  "texts": {
   "stu_affects": "Érinti",
   "stu_all_normal": "Minden szolgáltatás rendesen működik.",
@@ -95,6 +95,18 @@
   "stu_x_done": "Megújítottuk a tanúsítványt, és minden régiót ellenőriztünk.",
   "stu_x_effect": "Az új bejelentkezések sikertelenek voltak. A már bejelentkezett eszközök tovább működtek.",
   "title": "A szolgáltatások állapotoldala",
-  "stu_mine": "Amit követ"
+  "stu_mine": "Amit követ",
+  "stu_sc_title": "Mennyire tartjuk be az ígéreteinket",
+  "stu_sc_note": "A rendszer számolja, soha nem kézzel írjuk be. Csak a lejárt határidejű ígéretek számítanak, és az elmulasztott hónap itt marad.",
+  "stu_sc_m_support": "Egy ember időben válaszol a támogatási kérésre",
+  "stu_sc_m_safety": "Egy ember időben megnézi a biztonsági bejelentést",
+  "stu_sc_m_wrong": "A hibás választ időben ellenőrizzük",
+  "stu_sc_m_review": "Időben közzétesszük, mi történt",
+  "stu_sc_working": "Szolgáltatásaink működtek",
+  "stu_sc_kept": "{n} ígéretből {kept} teljesült ({percent}%)",
+  "stu_sc_few": "5-nél kevesebb, ezért nem mutatunk számot",
+  "stu_sc_none": "Semmi nem járt le",
+  "stu_sc_more": "Korábbi hónapok megjelenítése",
+  "stu_sc_less": "Csak ez a hónap"
  }
 }

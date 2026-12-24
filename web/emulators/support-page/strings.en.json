@@ -106,5 +106,16 @@
  "sck_why": "Why should we change it?",
  "sck_need": "Write why first.",
  "sck_btn": "That is wrong",
- "sck_also": "Lock everything signs out all your devices. Tell your bank and the local police too."
+ "sck_also": "Lock everything signs out all your devices. Tell your bank and the local police too.",
+ "sud_d_general": "General help",
+ "sud_d_account": "Accounts",
+ "sud_d_billing": "Plans and bills",
+ "sud_d_payments": "Payments",
+ "sud_d_technical": "Technical help",
+ "sud_d_storefront": "Storefront",
+ "sud_d_ads_report": "Reported adverts",
+ "sud_d_advertisers": "Advertisers",
+ "sud_d_organisations": "Organisations",
+ "sud_d_safety": "Safety",
+ "sud_d_security": "Security"
 }

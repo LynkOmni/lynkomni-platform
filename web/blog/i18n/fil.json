@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "876da427710ca68a4c1366124e7159c342851ce443448c5e40a7bcb765fc6a9c",
+ "source_sha256": "e43da23e77ab65818d85adf05733c812548d5d9b05f83e3c4ff9e48af023764a",
  "texts": {
   "lb_add": "Magdagdag ng bahagi",
   "lb_all": "Lahat ng paksa",
@@ -212,7 +212,7 @@
   "lb_s1_l3": "Imbitahan ang team mo, at nagsa-sign in ang bawat isa gamit ang sariling PIN.",
   "lb_s1_p1": "Kaya na ng bawat tindahan na magbenta sa counter at online mula sa iisang lugar. Iisa ang produkto, presyo at stock na gamit ng benta sa kaha at ng order mula sa iyong Storefront, kaya walang tina-type nang dalawang beses.",
   "lb_s1_p2": "Kapag nawala ang internet, tuloy ang kaha. Ligtas na naghihintay sa device ang mga transaksyon at ipinapadala agad pagbalik ng koneksyon. Walang nawawala at walang naghihintay sa counter.",
-  "lb_s1_p3": "Nagsisimula nang libre ang mga plan. Ipinapakita rito ang plan na pinipili ng karamihan ng tindahan, binabasa nang live mula sa listahan ng presyo namin, kaya hindi kailanman magpapakita ng lumang presyo ang post na ito.",
+  "lb_s1_p3": "Nagsisimula nang libre ang mga plan. Ipinapakita rito ang presyo ng isang plan, binabasa nang live mula sa listahan ng presyo namin, kaya hindi kailanman magpapakita ng lumang presyo ang post na ito.",
   "lb_s1_title": "Nagbebenta ang LynkPOS sa counter at online sa iisang lugar",
   "lb_s2_desc": "Bawat benta, invoice at bayad ay kusang pumapasok sa LynkAcc, sa tamang account, kaya handa ang libro mo kapag handa ka na.",
   "lb_s2_h1": "Bakit ito mahalaga",

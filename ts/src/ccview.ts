@@ -5,18 +5,24 @@
  *  conditions, groups and way of sharing; and the service levels with their report. Pages are drawn only here, from LynkChat's
  *  engine (ts/src/inboxlive.ts), which works on its own with no other LynkOmni product. Words live in web/office (prefix cc_, and
  *  the shared service words sd_). The host binds data-act (of:cc:...) and data-in (of:cc:...). */
-import { CC_METRICS, LiveInbox } from "./inboxlive.js";
-import type { CcPriority, CcState, CcTarget, Conversation, InChannel } from "./inboxlive.js";
+import { CC_METRICS, IN_ASSISTANT, LiveInbox } from "./inboxlive.js";
+import { CaPart } from "./caview.js";
+import { CHAT } from "./chat.generated.js";
+import { detailsHtml, messageHtml } from "./chatview.js";
+import type { ChatLook, ChatMsg, ThreadView } from "./chatview.js";
+import type { CcPriority, CcState, CcTarget, Conversation, InChannel, InMessage } from "./inboxlive.js";
 import { SERVICE } from "./service.generated.js";
 import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface CcCtx { t: Tf; icon: (id: string) => string; today: string }
-export const CC_PAGES = ["cht_board", "cht_inbox", "cht_people", "cht_queues", "cht_levels"] as const;
+export interface CcCtx { t: Tf; icon: (id: string) => string; today: string; chip?: ChatLook["chip"]; /** the business's name beside its people's names */ business?: () => string }
+export const CC_PAGES = ["cht_board", "cht_inbox", "cht_assistant", "cht_people", "cht_queues", "cht_levels"] as const;
 const CCV = SERVICE.contact_centre;
 const ccEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+/** The acts of the shared chat part inside the console, and the sample business when the host gives no name. */
+const CC_CH = "of:cc:ch", CC_BUSINESS = "Kivu Fresh Market";
 /** The sample's customer organisations: key and name (sample names, never translated). */
 const CC_ORGS: [string, string][] = [["contoso", "Contoso"], ["fabrikam", "Fabrikam"]];
 /** Who you can work as (the sample is labelled Sample); a person's name is never translated. */
@@ -47,11 +53,17 @@ export class CcView {
     }
     return this.E;
   }
+  private ca: CaPart | null = null; private more = "";
+  /** The assistant that answers first (ts/src/caview.ts), on this same inbox. */
+  get assistant(): CaPart {
+    void this.X;
+    return (this.ca ??= new CaPart({ t: this.c.t, inbox: () => this.X, who: () => this.who, now: () => this.now, langs: () => [["en", "en"], ["fr", "fr"]], say: (n) => { this.note = n; } }));
+  }
   title(page: string): string { return this.t(`of_page_${page}`); }
   reset(): void { this.note = null; this.held = false; }
 
   // ---- parts -------------------------------------------------------------------------------------------------------------------
-  private who2(id: string | null): string { const s = CC_SEATS.find((p) => p.id === id); return s ? this.t(s.name) : id ?? ""; }
+  private who2(id: string | null): string { if (id === IN_ASSISTANT) return this.t("ca_name"); const s = CC_SEATS.find((p) => p.id === id); return s ? this.t(s.name) : id ?? ""; }
   private orgName(org: string): string { return CC_ORGS.find(([k]) => k === org)?.[1] ?? org; }
   private top(page: string): string {
     const n = this.note ? (this.note.ok ? noticeHtml(this.t, { level: "success", text: this.note.text }) : noticeHtml(this.t, { level: "error", text: this.note.text, how: this.t("wf_fix") })) : "";
@@ -94,10 +106,11 @@ export class CcView {
 
   // ---- pages -------------------------------------------------------------------------------------------------------------------
   draw(page: string): string {
-    if (!this.X.convs.length && page !== "cht_levels" && page !== "cht_queues") return this.empty(page);
+    if (!this.X.convs.length && page !== "cht_levels" && page !== "cht_queues" && page !== "cht_assistant") return this.empty(page);
     switch (page) {
       case "cht_board": return this.boardPage();
       case "cht_inbox": return this.inboxPage();
+      case "cht_assistant": return `${this.top("cht_assistant")}${this.assistant.page()}${this.X.convs.length ? "" : `<div class="acl-acts">${this.btn("sample", "wf_load_sample")}</div>`}`;
       case "cht_people": return this.peoplePage();
       case "cht_queues": return this.queuesPage();
       case "cht_levels": return this.levelsPage();
@@ -108,7 +121,9 @@ export class CcView {
     const b = this.X.board(this.now);
     const qs = b.queues.map((q) => [ccEsc(q.id === "standard" ? this.t("cc_queue_standard") : this.t(`cc_group_${q.name}`)), ccEsc(String(q.waiting)), ccEsc(String(q.offered)), ccEsc(this.t("sd_minutes", { n: q.longest })), ccEsc(String(q.atRisk)), ccEsc(String(q.missed))]);
     const ps = b.agents.map((a) => [ccEsc(this.who2(a.id)), `<strong>${ccEsc(a.custom ?? this.t(`cc_status_${a.status}`))}</strong>`, ccEsc(this.t("cc_load", { load: a.load, capacity: a.capacity }))]);
-    return `${this.top("cht_board")}<p>${ccEsc(this.t("cc_totals", { open: b.open, solved: b.solved }))}</p>${this.section("cc_queues", this.table(["cc_col_queue", "cc_col_waiting", "cc_col_offered", "cc_col_longest", "sd_sla_at_risk", "sd_sla_missed"], qs, [1, 2, 3, 4, 5]))}${this.section("cc_people", this.table(["sd_col_agent", "cc_col_status", "cc_col_load"], ps))}<div class="acl-acts">${this.btn("route", "cc_route", "primary")}</div>`;
+    const stuck = this.X.nobody(this.now).map((s) => { const c = this.X.conv(s.conv)!; return [`<strong>${ccEsc(this.t(`sd_ch_${c.channel}`))}</strong><br><span class="note">${ccEsc(this.orgName(c.org))} · ${ccEsc(c.lang)}</span>`, ccEsc(this.t(`cc_nobody_${s.why}`)), `<span class="acl-acts">${this.btn(`open:${c.id}`, "sd_open", "link")}</span>`]; });
+    const nobody = stuck.length ? this.section("cc_nobody", this.table(["sd_col_channel", "gr_col_reason", "of_col_action"], stuck), "cc_nobody_rule") : "";
+    return `${this.top("cht_board")}<p>${ccEsc(this.t("cc_totals", { open: b.open, solved: b.solved }))}</p>${nobody}${this.section("cc_queues", this.table(["cc_col_queue", "cc_col_waiting", "cc_col_offered", "cc_col_longest", "sd_sla_at_risk", "sd_sla_missed"], qs, [1, 2, 3, 4, 5]))}${this.section("cc_people", this.table(["sd_col_agent", "cc_col_status", "cc_col_load"], ps))}<div class="acl-acts">${this.btn("route", "cc_route", "primary")}</div>`;
   }
   private inboxPage(): string {
     const X = this.X;
@@ -148,10 +163,20 @@ export class CcView {
     g.rows = keep; if (!keep.length) g.reset(2); this.srWhy = why;
     this.note = why.length ? { ok: false, text: `${good ? `${this.t("acl_rows_saved", { n: good })} ` : ""}${this.t("crl_rows_to_fix", { n: why.length })}` } : { ok: true, text: this.t("acl_rows_saved", { n: good }) };
   }
+  private look(): ChatLook { return { t: this.t, icon: (id) => this.c.icon(id), chip: this.c.chip ?? (() => ""), clock: (at) => ccHhmm(at) }; }
+  private threadView(id: string, msgs: ChatMsg[]): ThreadView { return { id, kind: "customer_business", title: this.t("cc_console"), side: "internal", msgs, online: true, teamView: true, reader: "business", draft: "", draftHint: "", act: CC_CH }; }
+  /** One message for the shared chat part (CHAT IDENTITY 119): the reader's own on their side, a colleague as 'Name · Business', the business's own assistant marked as not a person. */
+  private chatMsg(m: InMessage): ChatMsg {
+    const X = this.X, business = this.c.business?.() || CC_BUSINESS, helper = m.author === IN_ASSISTANT, mine = !m.fromCustomer && m.author === this.who;
+    const note = m.fromCustomer ? `${this.t("sd_from_customer")} · ${m.answeredBy ? this.t("cc_answered_by", { name: this.who2(X.messages.find((x) => x.id === m.answeredBy)?.author ?? "") }) : this.t("cc_not_answered")}` : m.kind === "note" ? this.t("sd_note_only_team") : "";
+    return { id: m.id, author: m.fromCustomer ? "customer" : helper ? "assistant" : "business", out: mine, text: m.text, at: m.at, state: "accepted", times: { sent: m.at },
+      ...(m.fromCustomer ? {} : { from: { name: this.who2(m.author), business, ownAssistant: helper } }), ...(note ? { noteHtml: `<span class="ch-note">${ccEsc(note)}</span>` } : {}) };
+  }
   private console(id: string): string {
     const X = this.X, c = X.conv(id); if (!c) return "";
-    X.look(c.id, this.who, this.now);
-    const msgs = X.staffView(c.id).map((m) => `<div class="of-form"><p class="note">${ccEsc(m.fromCustomer ? this.t("sd_from_customer") : this.who2(m.author))} · ${ccEsc(ccHhmm(m.at))}${m.kind === "note" ? ` · <strong>${ccEsc(this.t("sd_note_only_team"))}</strong>` : ""}${m.fromCustomer ? ` · ${ccEsc(m.answeredBy ? this.t("cc_answered_by", { name: this.who2(X.messages.find((x) => x.id === m.answeredBy)?.author ?? "") }) : this.t("cc_not_answered"))}` : ""}</p><p>${ccEsc(m.text)}</p></div>`).join("");
+    X.look(c.id, this.who, this.now); this.seenId = X.of(c.id).at(-1)?.id ?? "";   // what is on the screen is what the person has read
+    const list = X.staffView(c.id).map((m) => this.chatMsg(m)), look = this.look(), view = this.threadView(c.id, list), more = list.find((m) => m.id === this.more);
+    const msgs = `<div class="ch-msgs" role="log" aria-label="${ccEsc(this.t("cc_console"))}">${list.map((m) => messageHtml(CHAT, look, m, view)).join("")}</div>${more ? detailsHtml(CHAT, look, more, CC_CH) : ""}`;
     const others = X.others(c.id, this.who, this.now);
     const guard = others.length ? noticeHtml(this.t, { level: "warning", text: this.t("sd_someone_else", { name: others.map((o) => this.who2(o)).join(", ") }), how: this.t("sd_someone_else_how") }) : "";
     const offer = c.offered?.to === this.who ? `${noticeHtml(this.t, { level: "info", text: this.t("cc_offered_you", { n: CCV.offer_minutes }) })}<div class="acl-acts">${this.btn("accept", "cc_accept", "primary")}${this.btn("decline", "cc_decline")}</div>` : "";
@@ -162,15 +187,15 @@ export class CcView {
     const transfer = `<div class="acl-form">${this.select("ccTo", "to", "cc_f_transfer", CC_GROUPS.map((g) => [g, this.t(`cc_group_${g}`)] as [string, string]))}${this.field("ccWhy", "why", "cc_f_transfer_note", "cc_hint_transfer_note")}</div><div class="acl-acts">${this.btn("transfer", "cc_transfer")}</div>`;
     const clocks = CC_METRICS.map((m) => `<p><span class="note">${ccEsc(this.t(`cc_metric_${m}`))}</span><br>${this.level(X.sla(c.id, m, this.now))}</p>`).join("");
     const live = c.state === "solved" || c.state === "closed";
-    return this.section("cc_console", `<p><strong>${ccEsc(this.t(`sd_ch_${c.channel}`))}</strong> · ${ccEsc(this.orgName(c.org))} · ${ccEsc(this.t(`cc_state_${c.state}`))} · ${ccEsc(this.with(c))}</p>${clocks}${msgs}${guard}${offer}${c.state === "closed" ? "" : write}${c.state === "closed" ? "" : states}${live ? "" : transfer}<div class="acl-acts">${this.btn("close", "cc_close_console", "link")}</div>`, "cc_console_rule");
+    return this.section("cc_console", `<p><strong>${ccEsc(this.t(`sd_ch_${c.channel}`))}</strong> · ${ccEsc(this.orgName(c.org))} · ${ccEsc(this.t(`cc_state_${c.state}`))} · ${ccEsc(this.with(c))}</p>${c.follows ? `<p class="note">${ccEsc(this.t("cc_follows"))}</p>` : ""}${clocks}${msgs}${c.state === "closed" || c.state === "solved" ? "" : this.assistant.beside(c.id)}${guard}${offer}${c.state === "closed" ? "" : write}${c.state === "closed" ? "" : states}${live ? "" : transfer}<div class="acl-acts">${this.btn("close", "cc_close_console", "link")}</div>`, "cc_console_rule");
   }
   private peoplePage(): string {
     const X = this.X, me = X.agent(this.who)!;
     const statuses = (CCV.statuses as readonly string[]).filter((s) => s !== me.status || me.custom).map((s) => this.btn(`status:${s}`, `cc_go_${s}`)).join("") + X.customStatuses.filter((s) => s !== me.custom).map((s, i) => this.btn(`custom:${i}`, "cc_go_custom", "secondary", { name: s })).join("");
-    const ps = X.agents.map((a) => [ccEsc(this.who2(a.id)), ccEsc(this.t(`cc_role_${a.role}`)), ccEsc(a.groups.map((g) => this.t(`cc_group_${g}`)).join(", ")), `<strong>${ccEsc(a.custom ?? this.t(`cc_status_${a.status}`))}</strong>`,
-      ccEsc((SERVICE.channels as readonly InChannel[]).map((ch) => `${this.t(`sd_ch_${ch}`)} ${a.capacity[ch]}`).join(" · "))]);
+    const ps = X.agents.filter((a) => !a.gone).map((a) => [ccEsc(this.who2(a.id)), ccEsc(this.t(`cc_role_${a.role}`)), ccEsc(a.groups.map((g) => this.t(`cc_group_${g}`)).join(", ")), `<strong>${ccEsc(a.custom ?? this.t(`cc_status_${a.status}`))}</strong>`,
+      ccEsc((SERVICE.channels as readonly InChannel[]).map((ch) => `${this.t(`sd_ch_${ch}`)} ${a.capacity[ch]}`).join(" · ")), ...(me.role === "lead" ? [a.id === me.id ? "" : `<span class="acl-acts">${this.btn(`leave:${a.id}`, "cc_leave", "link")}</span>`] : [])]);
     const add = me.role === "lead" ? this.section("cc_custom", `<div class="acl-form">${this.field("ccCs", "custom", "cc_f_custom", "cc_hint_custom")}</div><div class="acl-acts">${this.btn("addcustom", "cc_add_custom", "primary")}</div>`, "cc_custom_rule") : "";
-    return `${this.top("cht_people")}${this.section("cc_my_status", `<p>${ccEsc(this.t("cc_you_are", { status: me.custom ?? this.t(`cc_status_${me.status}`) }))}</p><div class="acl-acts">${statuses}</div>`, "cc_status_rule")}${this.section("cc_people", this.table(["sd_col_agent", "cc_col_role", "cc_col_groups", "cc_col_status", "cc_col_capacity"], ps))}${add}`;
+    return `${this.top("cht_people")}${this.section("cc_my_status", `<p>${ccEsc(this.t("cc_you_are", { status: me.custom ?? this.t(`cc_status_${me.status}`) }))}</p><div class="acl-acts">${statuses}</div>`, "cc_status_rule")}${this.section("cc_people", this.table(["sd_col_agent", "cc_col_role", "cc_col_groups", "cc_col_status", "cc_col_capacity", ...(me.role === "lead" ? ["of_col_action"] : [])], ps))}${add}`;
   }
   private queuesPage(): string {
     const X = this.X;
@@ -192,9 +217,10 @@ export class CcView {
 
   // ---- the sample: conversations on every channel the contact centre takes -----------------------------------------------------
   private loadSample(): void {
-    this.E = null; const X = this.X, d = this.c.today;
+    this.E = null; this.ca = null; const X = this.X, d = this.c.today;
     for (const s of CC_SEATS) X.setStatus(s.id, s.role === "observer" ? "offline" : "online", ccMin(d, 9));
     X.addCustomStatus("max", this.t("cc_sample_meeting"));
+    this.assistant.sample("ana", "max", ccMin(d, 8));
     const mk = (ch: InChannel, org: string, lang: string, h: number, mi: number, p: CcPriority, text: string): string => {
       const at = ccMin(d, h, mi); const id = X.open(ch, `c-${org}`, org, lang, "", at, { priority: p }).id!; X.fromCustomer(id, text, at); return id;
     };
@@ -206,7 +232,13 @@ export class CcView {
     for (const c of X.convs) if (c.offered) X.accept(c.id, c.offered.to, ccMin(d, 9, 50));
     X.write(a, X.conv(a)!.assignee ?? "ana", "public", "Thank you. We are checking the seats now (sample).", ccMin(d, 9, 55));
     X.addSaved(this.t("sd_hint_saved_title"), "Hello, your refund is on its way (sample).", { state: "pending", variants: { fr: "Bonjour, votre remboursement est en route (exemple)." } });
+    mk("email", "fabrikam", "sw", 9, 56, "normal", "Habari, nahitaji msaada na ankara yangu (mfano).");   // a language nobody here has: the board says so
     mk("chat", "contoso", "en", 9, 58, "urgent", "We cannot sign in at all (sample).");
+    // what the assistant did this morning: two settled, one went to a person at the customer's wish, one was a refund
+    const first = (ch: InChannel, org: string, lang: string, mi: number, text: string): string => { const id = mk(ch, org, lang, 9, mi, "normal", text); this.assistant.A.handle(id, ccMin(d, 9, mi)); return id; };
+    const A = this.assistant.A;
+    A.helped(first("chat", "fabrikam", "en", 10, "What are your opening hours? (sample)"), true, ccMin(d, 9, 12)); A.helped(first("in_app", "contoso", "fr", 15, "Quelles sont vos heures d'ouverture ? (exemple)"), true, ccMin(d, 9, 16));
+    A.helped(first("email", "contoso", "en", 20, "Can I change my delivery day? (sample)"), false, ccMin(d, 9, 30)); first("text", "fabrikam", "en", 52, "I want a refund and to change my delivery day (sample)");
     this.now = ccMin(d, 10); this.sampleOn = true;
   }
 
@@ -216,9 +248,10 @@ export class CcView {
     const parts = a.split(":"), k = parts[2] ?? "", v = parts[3] ?? "", X = this.X, f = this.f;
     this.note = null;
     if (k === "sample") this.loadSample();
-    else if (k === "tick") { this.now += Number(v); const r = X.tick(this.now); this.note = { ok: true, text: this.t("cc_ok_tick", { away: r.away, routed: r.routed }) }; }
+    else if (k === "tick") { this.now += Number(v); this.assistant.A.tick(this.now); const r = X.tick(this.now); this.note = { ok: true, text: this.t("cc_ok_tick", { away: r.away, routed: r.routed }) }; }
     else if (k === "route") this.note = { ok: true, text: this.t("cc_ok_routed", { n: X.route(this.now) }) };
-    else if (k === "open") { this.open = v; this.held = false; this.seenId = X.staffView(v).at(-1)?.id ?? ""; }
+    else if (k === "ch") this.more = v === "details" ? parts.slice(4).join(":") : "";
+    else if (k === "open") { this.more = ""; this.open = v; this.held = false; }
     else if (k === "close") this.open = "";
     else if (k === "accept") this.said(X.accept(this.open, this.who, this.now), "cc_ok_accepted");
     else if (k === "decline") { if (this.said(X.decline(this.open, this.who, this.now), "cc_ok_declined")) this.open = ""; }
@@ -227,9 +260,13 @@ export class CcView {
       const sv = f["saved"] ? X.fill(f["saved"], {}, c?.lang) : null;
       if (sv && !sv.ok) { this.said(sv, ""); return true; }
       const text = (f["text"] ?? "").trim() || sv?.text || "";
-      const r = f["saved"] && !(f["text"] ?? "").trim() ? X.useSaved(this.open, f["saved"], this.who, {}, this.now, k === "sendany") : X.write(this.open, this.who, "public", text, this.now, k === "sendany", this.seenId || undefined);
+      const r = f["saved"] && !(f["text"] ?? "").trim() ? X.useSaved(this.open, f["saved"], this.who, {}, this.now, k === "sendany", this.seenId || undefined) : X.write(this.open, this.who, "public", text, this.now, k === "sendany", this.seenId || undefined);
       this.held = !!r.held && !r.ok;
-      if (this.said(r, r.answered ? "sd_ok_sent" : "cc_ok_follow_up")) { f["text"] = ""; f["saved"] = ""; this.seenId = X.staffView(this.open).at(-1)?.id ?? ""; }
+      if (this.said(r, r.answered ? "sd_ok_sent" : "cc_ok_follow_up")) { 
+        f["text"] = ""; f["saved"] = "";
+        if (r.newer) this.note = { ok: true, text: this.t("cc_ok_newer", { n: r.newer }) };
+        if (r.masked) this.note = { ok: true, text: `${this.note!.text} ${this.t("cc_masked")}` };
+      }
     } else if (k === "addnote") { if (this.said(X.write(this.open, this.who, "note", (f["text"] ?? "").trim(), this.now), "sd_ok_note")) f["text"] = ""; }
     else if (k === "state") this.said(X.setState(this.open, v as CcState, this.who, this.now), "cc_ok_state");
     else if (k === "transfer") { if (this.said(X.transfer(this.open, f["to"] || CC_GROUPS[0], this.who, (f["why"] ?? "").trim(), this.now), "cc_ok_transferred")) { f["why"] = ""; this.open = ""; } }
@@ -237,10 +274,14 @@ export class CcView {
     else if (k === "grid") { const added = this.srGrid().act(parts.slice(3).join(":")); if (added > 0) this.note = { ok: true, text: this.t("of_grid_added", { n: added }) }; }
     else if (k === "status") this.said(X.setStatus(this.who, v as never, this.now), "cc_ok_status");
     else if (k === "custom") this.said(X.setStatus(this.who, "away", this.now, X.customStatuses[Number(v)] ?? ""), "cc_ok_status");
+    else if (k === "leave") { const r = X.leave(v, this.who, this.now); this.said(r, "cc_ok_left", { n: r.returned ?? 0 }); }
     else if (k === "addcustom") { if (this.said(X.addCustomStatus(this.who, (f["custom"] ?? "").trim()), "cc_ok_custom")) f["custom"] = ""; }
     else if (k === "addqueue") {
       const g = f["qgroup"] || CC_GROUPS[0], ch = f["qch"] ?? "", lang = f["qlang"] ?? "", fb = f["qfall"] ?? "";
       this.said(X.addQueue(this.who, { id: `q_${g}_${X.queues.length + 1}`, name: g, channels: ch ? [ch as InChannel] : [], langs: lang ? [lang] : [], primary: [g], fallback: fb ? [fb] : [], mode: (f["qmode"] || "spare_capacity") as never }), "cc_ok_queue");
+    } else if (k === "ca") {
+      const did = this.assistant.act(v, parts.slice(4).join(":"), this.open); if (did === false) return false;
+      if (typeof did === "string") { f["text"] = did; f["saved"] = ""; }
     } else return false;
     return true;
   }
@@ -248,6 +289,7 @@ export class CcView {
     if (!key.startsWith("of:cc:")) return false;
     const k = key.slice(6);
     if (k === "who") { this.who = value; this.note = null; this.held = false; return true; }
+    if (k.startsWith("ca:")) return this.assistant.input(k.slice(3), value);
     if (k.startsWith("grid:")) { this.srGrid().input(k.slice(5), value); return false; }
     if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return ["f:saved", "f:to", "f:srstate", "f:qgroup", "f:qch", "f:qlang", "f:qfall", "f:qmode"].includes(k); }
     return false;

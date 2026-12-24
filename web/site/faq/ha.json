@@ -234,6 +234,22 @@
     "@type": "Answer",
     "text": "Kai rahoto a shafin tsaro. Idan wani ya shiga asusunka, kulle shi."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Yaya zan kai rahoton talla?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Zaɓi Kai rahoton wannan talla a ƙarƙashinsa ka faɗi dalili."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Me ya sa aka tsayar da tallata?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Wani mutum ya gano ya karya doka. Muna gaya maka wacce da dalili."
+   }
   }
  ]
 }

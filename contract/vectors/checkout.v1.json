@@ -12962,6 +12962,7744 @@ null
 "out": "ended"
 }
 ],
+"cart_summary": [
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+},
+{
+"price": 250,
+"qty": 3000,
+"tax_bp": 0
+},
+{
+"price": 1000,
+"qty": 1000,
+"tax_bp": 500
+}
+],
+false,
+null,
+0
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 0,
+"tax": 540,
+"total": 3539
+},
+{
+"goods": 750,
+"discount": 0,
+"tax": 0,
+"total": 750
+},
+{
+"goods": 1000,
+"discount": 0,
+"tax": 50,
+"total": 1050
+}
+],
+"goods": 4749,
+"discount": 0,
+"tax": 590,
+"included": false,
+"delivery": 0,
+"tip": 0,
+"total": 5339
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+},
+{
+"price": 250,
+"qty": 3000,
+"tax_bp": 0
+},
+{
+"price": 1000,
+"qty": 1000,
+"tax_bp": 500
+}
+],
+false,
+null,
+350
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 0,
+"tax": 540,
+"total": 3539
+},
+{
+"goods": 750,
+"discount": 0,
+"tax": 0,
+"total": 750
+},
+{
+"goods": 1000,
+"discount": 0,
+"tax": 50,
+"total": 1050
+}
+],
+"goods": 4749,
+"discount": 0,
+"tax": 590,
+"included": false,
+"delivery": 350,
+"tip": 0,
+"total": 5689
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+},
+{
+"price": 250,
+"qty": 3000,
+"tax_bp": 0
+},
+{
+"price": 1000,
+"qty": 1000,
+"tax_bp": 500
+}
+],
+false,
+{
+"off_bp": 1000
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 300,
+"tax": 486,
+"total": 3185
+},
+{
+"goods": 750,
+"discount": 75,
+"tax": 0,
+"total": 675
+},
+{
+"goods": 1000,
+"discount": 100,
+"tax": 45,
+"total": 945
+}
+],
+"goods": 4749,
+"discount": 475,
+"tax": 531,
+"included": false,
+"delivery": 0,
+"tip": 0,
+"total": 4805
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+},
+{
+"price": 250,
+"qty": 3000,
+"tax_bp": 0
+},
+{
+"price": 1000,
+"qty": 1000,
+"tax_bp": 500
+}
+],
+false,
+{
+"off_bp": 1000
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 300,
+"tax": 486,
+"total": 3185
+},
+{
+"goods": 750,
+"discount": 75,
+"tax": 0,
+"total": 675
+},
+{
+"goods": 1000,
+"discount": 100,
+"tax": 45,
+"total": 945
+}
+],
+"goods": 4749,
+"discount": 475,
+"tax": 531,
+"included": false,
+"delivery": 350,
+"tip": 0,
+"total": 5155
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+},
+{
+"price": 250,
+"qty": 3000,
+"tax_bp": 0
+},
+{
+"price": 1000,
+"qty": 1000,
+"tax_bp": 500
+}
+],
+false,
+{
+"off_bp": 3333
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 1000,
+"tax": 360,
+"total": 2359
+},
+{
+"goods": 750,
+"discount": 250,
+"tax": 0,
+"total": 500
+},
+{
+"goods": 1000,
+"discount": 333,
+"tax": 33,
+"total": 700
+}
+],
+"goods": 4749,
+"discount": 1583,
+"tax": 393,
+"included": false,
+"delivery": 0,
+"tip": 0,
+"total": 3559
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+},
+{
+"price": 250,
+"qty": 3000,
+"tax_bp": 0
+},
+{
+"price": 1000,
+"qty": 1000,
+"tax_bp": 500
+}
+],
+false,
+{
+"off_bp": 3333
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 1000,
+"tax": 360,
+"total": 2359
+},
+{
+"goods": 750,
+"discount": 250,
+"tax": 0,
+"total": 500
+},
+{
+"goods": 1000,
+"discount": 333,
+"tax": 33,
+"total": 700
+}
+],
+"goods": 4749,
+"discount": 1583,
+"tax": 393,
+"included": false,
+"delivery": 350,
+"tip": 0,
+"total": 3909
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+},
+{
+"price": 250,
+"qty": 3000,
+"tax_bp": 0
+},
+{
+"price": 1000,
+"qty": 1000,
+"tax_bp": 500
+}
+],
+false,
+{
+"off": 100
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 63,
+"tax": 528,
+"total": 3464
+},
+{
+"goods": 750,
+"discount": 16,
+"tax": 0,
+"total": 734
+},
+{
+"goods": 1000,
+"discount": 21,
+"tax": 49,
+"total": 1028
+}
+],
+"goods": 4749,
+"discount": 100,
+"tax": 577,
+"included": false,
+"delivery": 0,
+"tip": 0,
+"total": 5226
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+},
+{
+"price": 250,
+"qty": 3000,
+"tax_bp": 0
+},
+{
+"price": 1000,
+"qty": 1000,
+"tax_bp": 500
+}
+],
+false,
+{
+"off": 100
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 63,
+"tax": 528,
+"total": 3464
+},
+{
+"goods": 750,
+"discount": 16,
+"tax": 0,
+"total": 734
+},
+{
+"goods": 1000,
+"discount": 21,
+"tax": 49,
+"total": 1028
+}
+],
+"goods": 4749,
+"discount": 100,
+"tax": 577,
+"included": false,
+"delivery": 350,
+"tip": 0,
+"total": 5576
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+},
+{
+"price": 250,
+"qty": 3000,
+"tax_bp": 0
+},
+{
+"price": 1000,
+"qty": 1000,
+"tax_bp": 500
+}
+],
+false,
+{
+"off": 999999
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 2999,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 750,
+"discount": 750,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 1000,
+"discount": 1000,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 4749,
+"discount": 4749,
+"tax": 0,
+"included": false,
+"delivery": 0,
+"tip": 0,
+"total": 0
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+},
+{
+"price": 250,
+"qty": 3000,
+"tax_bp": 0
+},
+{
+"price": 1000,
+"qty": 1000,
+"tax_bp": 500
+}
+],
+false,
+{
+"off": 999999
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 2999,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 750,
+"discount": 750,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 1000,
+"discount": 1000,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 4749,
+"discount": 4749,
+"tax": 0,
+"included": false,
+"delivery": 350,
+"tip": 0,
+"total": 350
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+},
+{
+"price": 250,
+"qty": 3000,
+"tax_bp": 0
+},
+{
+"price": 1000,
+"qty": 1000,
+"tax_bp": 500
+}
+],
+true,
+null,
+0
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 0,
+"tax": 457,
+"total": 2999
+},
+{
+"goods": 750,
+"discount": 0,
+"tax": 0,
+"total": 750
+},
+{
+"goods": 1000,
+"discount": 0,
+"tax": 48,
+"total": 1000
+}
+],
+"goods": 4749,
+"discount": 0,
+"tax": 505,
+"included": true,
+"delivery": 0,
+"tip": 0,
+"total": 4749
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+},
+{
+"price": 250,
+"qty": 3000,
+"tax_bp": 0
+},
+{
+"price": 1000,
+"qty": 1000,
+"tax_bp": 500
+}
+],
+true,
+null,
+350
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 0,
+"tax": 457,
+"total": 2999
+},
+{
+"goods": 750,
+"discount": 0,
+"tax": 0,
+"total": 750
+},
+{
+"goods": 1000,
+"discount": 0,
+"tax": 48,
+"total": 1000
+}
+],
+"goods": 4749,
+"discount": 0,
+"tax": 505,
+"included": true,
+"delivery": 350,
+"tip": 0,
+"total": 5099
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+},
+{
+"price": 250,
+"qty": 3000,
+"tax_bp": 0
+},
+{
+"price": 1000,
+"qty": 1000,
+"tax_bp": 500
+}
+],
+true,
+{
+"off_bp": 1000
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 300,
+"tax": 412,
+"total": 2699
+},
+{
+"goods": 750,
+"discount": 75,
+"tax": 0,
+"total": 675
+},
+{
+"goods": 1000,
+"discount": 100,
+"tax": 43,
+"total": 900
+}
+],
+"goods": 4749,
+"discount": 475,
+"tax": 455,
+"included": true,
+"delivery": 0,
+"tip": 0,
+"total": 4274
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+},
+{
+"price": 250,
+"qty": 3000,
+"tax_bp": 0
+},
+{
+"price": 1000,
+"qty": 1000,
+"tax_bp": 500
+}
+],
+true,
+{
+"off_bp": 1000
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 300,
+"tax": 412,
+"total": 2699
+},
+{
+"goods": 750,
+"discount": 75,
+"tax": 0,
+"total": 675
+},
+{
+"goods": 1000,
+"discount": 100,
+"tax": 43,
+"total": 900
+}
+],
+"goods": 4749,
+"discount": 475,
+"tax": 455,
+"included": true,
+"delivery": 350,
+"tip": 0,
+"total": 4624
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+},
+{
+"price": 250,
+"qty": 3000,
+"tax_bp": 0
+},
+{
+"price": 1000,
+"qty": 1000,
+"tax_bp": 500
+}
+],
+true,
+{
+"off_bp": 3333
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 1000,
+"tax": 305,
+"total": 1999
+},
+{
+"goods": 750,
+"discount": 250,
+"tax": 0,
+"total": 500
+},
+{
+"goods": 1000,
+"discount": 333,
+"tax": 32,
+"total": 667
+}
+],
+"goods": 4749,
+"discount": 1583,
+"tax": 337,
+"included": true,
+"delivery": 0,
+"tip": 0,
+"total": 3166
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+},
+{
+"price": 250,
+"qty": 3000,
+"tax_bp": 0
+},
+{
+"price": 1000,
+"qty": 1000,
+"tax_bp": 500
+}
+],
+true,
+{
+"off_bp": 3333
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 1000,
+"tax": 305,
+"total": 1999
+},
+{
+"goods": 750,
+"discount": 250,
+"tax": 0,
+"total": 500
+},
+{
+"goods": 1000,
+"discount": 333,
+"tax": 32,
+"total": 667
+}
+],
+"goods": 4749,
+"discount": 1583,
+"tax": 337,
+"included": true,
+"delivery": 350,
+"tip": 0,
+"total": 3516
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+},
+{
+"price": 250,
+"qty": 3000,
+"tax_bp": 0
+},
+{
+"price": 1000,
+"qty": 1000,
+"tax_bp": 500
+}
+],
+true,
+{
+"off": 100
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 63,
+"tax": 448,
+"total": 2936
+},
+{
+"goods": 750,
+"discount": 16,
+"tax": 0,
+"total": 734
+},
+{
+"goods": 1000,
+"discount": 21,
+"tax": 47,
+"total": 979
+}
+],
+"goods": 4749,
+"discount": 100,
+"tax": 495,
+"included": true,
+"delivery": 0,
+"tip": 0,
+"total": 4649
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+},
+{
+"price": 250,
+"qty": 3000,
+"tax_bp": 0
+},
+{
+"price": 1000,
+"qty": 1000,
+"tax_bp": 500
+}
+],
+true,
+{
+"off": 100
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 63,
+"tax": 448,
+"total": 2936
+},
+{
+"goods": 750,
+"discount": 16,
+"tax": 0,
+"total": 734
+},
+{
+"goods": 1000,
+"discount": 21,
+"tax": 47,
+"total": 979
+}
+],
+"goods": 4749,
+"discount": 100,
+"tax": 495,
+"included": true,
+"delivery": 350,
+"tip": 0,
+"total": 4999
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+},
+{
+"price": 250,
+"qty": 3000,
+"tax_bp": 0
+},
+{
+"price": 1000,
+"qty": 1000,
+"tax_bp": 500
+}
+],
+true,
+{
+"off": 999999
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 2999,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 750,
+"discount": 750,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 1000,
+"discount": 1000,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 4749,
+"discount": 4749,
+"tax": 0,
+"included": true,
+"delivery": 0,
+"tip": 0,
+"total": 0
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+},
+{
+"price": 250,
+"qty": 3000,
+"tax_bp": 0
+},
+{
+"price": 1000,
+"qty": 1000,
+"tax_bp": 500
+}
+],
+true,
+{
+"off": 999999
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 2999,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 750,
+"discount": 750,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 1000,
+"discount": 1000,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 4749,
+"discount": 4749,
+"tax": 0,
+"included": true,
+"delivery": 350,
+"tip": 0,
+"total": 350
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+}
+],
+false,
+null,
+0
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 0,
+"tax": 540,
+"total": 3539
+}
+],
+"goods": 2999,
+"discount": 0,
+"tax": 540,
+"included": false,
+"delivery": 0,
+"tip": 0,
+"total": 3539
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+}
+],
+false,
+null,
+350
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 0,
+"tax": 540,
+"total": 3539
+}
+],
+"goods": 2999,
+"discount": 0,
+"tax": 540,
+"included": false,
+"delivery": 350,
+"tip": 0,
+"total": 3889
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+}
+],
+false,
+{
+"off_bp": 1000
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 300,
+"tax": 486,
+"total": 3185
+}
+],
+"goods": 2999,
+"discount": 300,
+"tax": 486,
+"included": false,
+"delivery": 0,
+"tip": 0,
+"total": 3185
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+}
+],
+false,
+{
+"off_bp": 1000
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 300,
+"tax": 486,
+"total": 3185
+}
+],
+"goods": 2999,
+"discount": 300,
+"tax": 486,
+"included": false,
+"delivery": 350,
+"tip": 0,
+"total": 3535
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+}
+],
+false,
+{
+"off_bp": 3333
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 1000,
+"tax": 360,
+"total": 2359
+}
+],
+"goods": 2999,
+"discount": 1000,
+"tax": 360,
+"included": false,
+"delivery": 0,
+"tip": 0,
+"total": 2359
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+}
+],
+false,
+{
+"off_bp": 3333
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 1000,
+"tax": 360,
+"total": 2359
+}
+],
+"goods": 2999,
+"discount": 1000,
+"tax": 360,
+"included": false,
+"delivery": 350,
+"tip": 0,
+"total": 2709
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+}
+],
+false,
+{
+"off": 100
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 100,
+"tax": 522,
+"total": 3421
+}
+],
+"goods": 2999,
+"discount": 100,
+"tax": 522,
+"included": false,
+"delivery": 0,
+"tip": 0,
+"total": 3421
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+}
+],
+false,
+{
+"off": 100
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 100,
+"tax": 522,
+"total": 3421
+}
+],
+"goods": 2999,
+"discount": 100,
+"tax": 522,
+"included": false,
+"delivery": 350,
+"tip": 0,
+"total": 3771
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+}
+],
+false,
+{
+"off": 999999
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 2999,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 2999,
+"discount": 2999,
+"tax": 0,
+"included": false,
+"delivery": 0,
+"tip": 0,
+"total": 0
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+}
+],
+false,
+{
+"off": 999999
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 2999,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 2999,
+"discount": 2999,
+"tax": 0,
+"included": false,
+"delivery": 350,
+"tip": 0,
+"total": 350
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+}
+],
+true,
+null,
+0
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 0,
+"tax": 457,
+"total": 2999
+}
+],
+"goods": 2999,
+"discount": 0,
+"tax": 457,
+"included": true,
+"delivery": 0,
+"tip": 0,
+"total": 2999
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+}
+],
+true,
+null,
+350
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 0,
+"tax": 457,
+"total": 2999
+}
+],
+"goods": 2999,
+"discount": 0,
+"tax": 457,
+"included": true,
+"delivery": 350,
+"tip": 0,
+"total": 3349
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+}
+],
+true,
+{
+"off_bp": 1000
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 300,
+"tax": 412,
+"total": 2699
+}
+],
+"goods": 2999,
+"discount": 300,
+"tax": 412,
+"included": true,
+"delivery": 0,
+"tip": 0,
+"total": 2699
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+}
+],
+true,
+{
+"off_bp": 1000
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 300,
+"tax": 412,
+"total": 2699
+}
+],
+"goods": 2999,
+"discount": 300,
+"tax": 412,
+"included": true,
+"delivery": 350,
+"tip": 0,
+"total": 3049
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+}
+],
+true,
+{
+"off_bp": 3333
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 1000,
+"tax": 305,
+"total": 1999
+}
+],
+"goods": 2999,
+"discount": 1000,
+"tax": 305,
+"included": true,
+"delivery": 0,
+"tip": 0,
+"total": 1999
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+}
+],
+true,
+{
+"off_bp": 3333
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 1000,
+"tax": 305,
+"total": 1999
+}
+],
+"goods": 2999,
+"discount": 1000,
+"tax": 305,
+"included": true,
+"delivery": 350,
+"tip": 0,
+"total": 2349
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+}
+],
+true,
+{
+"off": 100
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 100,
+"tax": 442,
+"total": 2899
+}
+],
+"goods": 2999,
+"discount": 100,
+"tax": 442,
+"included": true,
+"delivery": 0,
+"tip": 0,
+"total": 2899
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+}
+],
+true,
+{
+"off": 100
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 100,
+"tax": 442,
+"total": 2899
+}
+],
+"goods": 2999,
+"discount": 100,
+"tax": 442,
+"included": true,
+"delivery": 350,
+"tip": 0,
+"total": 3249
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+}
+],
+true,
+{
+"off": 999999
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 2999,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 2999,
+"discount": 2999,
+"tax": 0,
+"included": true,
+"delivery": 0,
+"tip": 0,
+"total": 0
+}
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+}
+],
+true,
+{
+"off": 999999
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 2999,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 2999,
+"discount": 2999,
+"tax": 0,
+"included": true,
+"delivery": 350,
+"tip": 0,
+"total": 350
+}
+},
+{
+"in": [
+[
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+}
+],
+false,
+null,
+0
+],
+"out": {
+"lines": [
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"included": false,
+"delivery": 0,
+"tip": 0,
+"total": 0
+}
+},
+{
+"in": [
+[
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+}
+],
+false,
+null,
+350
+],
+"out": {
+"lines": [
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"included": false,
+"delivery": 350,
+"tip": 0,
+"total": 350
+}
+},
+{
+"in": [
+[
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+}
+],
+false,
+{
+"off_bp": 1000
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"included": false,
+"delivery": 0,
+"tip": 0,
+"total": 0
+}
+},
+{
+"in": [
+[
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+}
+],
+false,
+{
+"off_bp": 1000
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"included": false,
+"delivery": 350,
+"tip": 0,
+"total": 350
+}
+},
+{
+"in": [
+[
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+}
+],
+false,
+{
+"off_bp": 3333
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"included": false,
+"delivery": 0,
+"tip": 0,
+"total": 0
+}
+},
+{
+"in": [
+[
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+}
+],
+false,
+{
+"off_bp": 3333
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"included": false,
+"delivery": 350,
+"tip": 0,
+"total": 350
+}
+},
+{
+"in": [
+[
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+}
+],
+false,
+{
+"off": 100
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"included": false,
+"delivery": 0,
+"tip": 0,
+"total": 0
+}
+},
+{
+"in": [
+[
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+}
+],
+false,
+{
+"off": 100
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"included": false,
+"delivery": 350,
+"tip": 0,
+"total": 350
+}
+},
+{
+"in": [
+[
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+}
+],
+false,
+{
+"off": 999999
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"included": false,
+"delivery": 0,
+"tip": 0,
+"total": 0
+}
+},
+{
+"in": [
+[
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+}
+],
+false,
+{
+"off": 999999
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"included": false,
+"delivery": 350,
+"tip": 0,
+"total": 350
+}
+},
+{
+"in": [
+[
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+}
+],
+true,
+null,
+0
+],
+"out": {
+"lines": [
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"included": true,
+"delivery": 0,
+"tip": 0,
+"total": 0
+}
+},
+{
+"in": [
+[
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+}
+],
+true,
+null,
+350
+],
+"out": {
+"lines": [
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"included": true,
+"delivery": 350,
+"tip": 0,
+"total": 350
+}
+},
+{
+"in": [
+[
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+}
+],
+true,
+{
+"off_bp": 1000
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"included": true,
+"delivery": 0,
+"tip": 0,
+"total": 0
+}
+},
+{
+"in": [
+[
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+}
+],
+true,
+{
+"off_bp": 1000
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"included": true,
+"delivery": 350,
+"tip": 0,
+"total": 350
+}
+},
+{
+"in": [
+[
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+}
+],
+true,
+{
+"off_bp": 3333
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"included": true,
+"delivery": 0,
+"tip": 0,
+"total": 0
+}
+},
+{
+"in": [
+[
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+}
+],
+true,
+{
+"off_bp": 3333
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"included": true,
+"delivery": 350,
+"tip": 0,
+"total": 350
+}
+},
+{
+"in": [
+[
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+}
+],
+true,
+{
+"off": 100
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"included": true,
+"delivery": 0,
+"tip": 0,
+"total": 0
+}
+},
+{
+"in": [
+[
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+}
+],
+true,
+{
+"off": 100
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"included": true,
+"delivery": 350,
+"tip": 0,
+"total": 350
+}
+},
+{
+"in": [
+[
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+}
+],
+true,
+{
+"off": 999999
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"included": true,
+"delivery": 0,
+"tip": 0,
+"total": 0
+}
+},
+{
+"in": [
+[
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+},
+{
+"price": 1,
+"qty": 333,
+"tax_bp": 2000
+}
+],
+true,
+{
+"off": 999999
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+},
+{
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"total": 0
+}
+],
+"goods": 0,
+"discount": 0,
+"tax": 0,
+"included": true,
+"delivery": 350,
+"tip": 0,
+"total": 350
+}
+},
+{
+"in": [
+[
+{
+"price": 987654321,
+"qty": 123456,
+"tax_bp": 1750
+}
+],
+false,
+null,
+0
+],
+"out": {
+"lines": [
+{
+"goods": 121931851853,
+"discount": 0,
+"tax": 21338074074,
+"total": 143269925927
+}
+],
+"goods": 121931851853,
+"discount": 0,
+"tax": 21338074074,
+"included": false,
+"delivery": 0,
+"tip": 0,
+"total": 143269925927
+}
+},
+{
+"in": [
+[
+{
+"price": 987654321,
+"qty": 123456,
+"tax_bp": 1750
+}
+],
+false,
+null,
+350
+],
+"out": {
+"lines": [
+{
+"goods": 121931851853,
+"discount": 0,
+"tax": 21338074074,
+"total": 143269925927
+}
+],
+"goods": 121931851853,
+"discount": 0,
+"tax": 21338074074,
+"included": false,
+"delivery": 350,
+"tip": 0,
+"total": 143269926277
+}
+},
+{
+"in": [
+[
+{
+"price": 987654321,
+"qty": 123456,
+"tax_bp": 1750
+}
+],
+false,
+{
+"off_bp": 1000
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 121931851853,
+"discount": 12193185185,
+"tax": 19204266667,
+"total": 128942933335
+}
+],
+"goods": 121931851853,
+"discount": 12193185185,
+"tax": 19204266667,
+"included": false,
+"delivery": 0,
+"tip": 0,
+"total": 128942933335
+}
+},
+{
+"in": [
+[
+{
+"price": 987654321,
+"qty": 123456,
+"tax_bp": 1750
+}
+],
+false,
+{
+"off_bp": 1000
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 121931851853,
+"discount": 12193185185,
+"tax": 19204266667,
+"total": 128942933335
+}
+],
+"goods": 121931851853,
+"discount": 12193185185,
+"tax": 19204266667,
+"included": false,
+"delivery": 350,
+"tip": 0,
+"total": 128942933685
+}
+},
+{
+"in": [
+[
+{
+"price": 987654321,
+"qty": 123456,
+"tax_bp": 1750
+}
+],
+false,
+{
+"off_bp": 3333
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 121931851853,
+"discount": 40639886223,
+"tax": 14226093985,
+"total": 95518059615
+}
+],
+"goods": 121931851853,
+"discount": 40639886223,
+"tax": 14226093985,
+"included": false,
+"delivery": 0,
+"tip": 0,
+"total": 95518059615
+}
+},
+{
+"in": [
+[
+{
+"price": 987654321,
+"qty": 123456,
+"tax_bp": 1750
+}
+],
+false,
+{
+"off_bp": 3333
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 121931851853,
+"discount": 40639886223,
+"tax": 14226093985,
+"total": 95518059615
+}
+],
+"goods": 121931851853,
+"discount": 40639886223,
+"tax": 14226093985,
+"included": false,
+"delivery": 350,
+"tip": 0,
+"total": 95518059965
+}
+},
+{
+"in": [
+[
+{
+"price": 987654321,
+"qty": 123456,
+"tax_bp": 1750
+}
+],
+false,
+{
+"off": 100
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 121931851853,
+"discount": 100,
+"tax": 21338074057,
+"total": 143269925810
+}
+],
+"goods": 121931851853,
+"discount": 100,
+"tax": 21338074057,
+"included": false,
+"delivery": 0,
+"tip": 0,
+"total": 143269925810
+}
+},
+{
+"in": [
+[
+{
+"price": 987654321,
+"qty": 123456,
+"tax_bp": 1750
+}
+],
+false,
+{
+"off": 100
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 121931851853,
+"discount": 100,
+"tax": 21338074057,
+"total": 143269925810
+}
+],
+"goods": 121931851853,
+"discount": 100,
+"tax": 21338074057,
+"included": false,
+"delivery": 350,
+"tip": 0,
+"total": 143269926160
+}
+},
+{
+"in": [
+[
+{
+"price": 987654321,
+"qty": 123456,
+"tax_bp": 1750
+}
+],
+false,
+{
+"off": 999999
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 121931851853,
+"discount": 999999,
+"tax": 21337899074,
+"total": 143268750928
+}
+],
+"goods": 121931851853,
+"discount": 999999,
+"tax": 21337899074,
+"included": false,
+"delivery": 0,
+"tip": 0,
+"total": 143268750928
+}
+},
+{
+"in": [
+[
+{
+"price": 987654321,
+"qty": 123456,
+"tax_bp": 1750
+}
+],
+false,
+{
+"off": 999999
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 121931851853,
+"discount": 999999,
+"tax": 21337899074,
+"total": 143268750928
+}
+],
+"goods": 121931851853,
+"discount": 999999,
+"tax": 21337899074,
+"included": false,
+"delivery": 350,
+"tip": 0,
+"total": 143268751278
+}
+},
+{
+"in": [
+[
+{
+"price": 987654321,
+"qty": 123456,
+"tax_bp": 1750
+}
+],
+true,
+null,
+0
+],
+"out": {
+"lines": [
+{
+"goods": 121931851853,
+"discount": 0,
+"tax": 18160063042,
+"total": 121931851853
+}
+],
+"goods": 121931851853,
+"discount": 0,
+"tax": 18160063042,
+"included": true,
+"delivery": 0,
+"tip": 0,
+"total": 121931851853
+}
+},
+{
+"in": [
+[
+{
+"price": 987654321,
+"qty": 123456,
+"tax_bp": 1750
+}
+],
+true,
+null,
+350
+],
+"out": {
+"lines": [
+{
+"goods": 121931851853,
+"discount": 0,
+"tax": 18160063042,
+"total": 121931851853
+}
+],
+"goods": 121931851853,
+"discount": 0,
+"tax": 18160063042,
+"included": true,
+"delivery": 350,
+"tip": 0,
+"total": 121931852203
+}
+},
+{
+"in": [
+[
+{
+"price": 987654321,
+"qty": 123456,
+"tax_bp": 1750
+}
+],
+true,
+{
+"off_bp": 1000
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 121931851853,
+"discount": 12193185185,
+"tax": 16344056738,
+"total": 109738666668
+}
+],
+"goods": 121931851853,
+"discount": 12193185185,
+"tax": 16344056738,
+"included": true,
+"delivery": 0,
+"tip": 0,
+"total": 109738666668
+}
+},
+{
+"in": [
+[
+{
+"price": 987654321,
+"qty": 123456,
+"tax_bp": 1750
+}
+],
+true,
+{
+"off_bp": 1000
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 121931851853,
+"discount": 12193185185,
+"tax": 16344056738,
+"total": 109738666668
+}
+],
+"goods": 121931851853,
+"discount": 12193185185,
+"tax": 16344056738,
+"included": true,
+"delivery": 350,
+"tip": 0,
+"total": 109738667018
+}
+},
+{
+"in": [
+[
+{
+"price": 987654321,
+"qty": 123456,
+"tax_bp": 1750
+}
+],
+true,
+{
+"off_bp": 3333
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 121931851853,
+"discount": 40639886223,
+"tax": 12107314030,
+"total": 81291965630
+}
+],
+"goods": 121931851853,
+"discount": 40639886223,
+"tax": 12107314030,
+"included": true,
+"delivery": 0,
+"tip": 0,
+"total": 81291965630
+}
+},
+{
+"in": [
+[
+{
+"price": 987654321,
+"qty": 123456,
+"tax_bp": 1750
+}
+],
+true,
+{
+"off_bp": 3333
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 121931851853,
+"discount": 40639886223,
+"tax": 12107314030,
+"total": 81291965630
+}
+],
+"goods": 121931851853,
+"discount": 40639886223,
+"tax": 12107314030,
+"included": true,
+"delivery": 350,
+"tip": 0,
+"total": 81291965980
+}
+},
+{
+"in": [
+[
+{
+"price": 987654321,
+"qty": 123456,
+"tax_bp": 1750
+}
+],
+true,
+{
+"off": 100
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 121931851853,
+"discount": 100,
+"tax": 18160063027,
+"total": 121931851753
+}
+],
+"goods": 121931851853,
+"discount": 100,
+"tax": 18160063027,
+"included": true,
+"delivery": 0,
+"tip": 0,
+"total": 121931851753
+}
+},
+{
+"in": [
+[
+{
+"price": 987654321,
+"qty": 123456,
+"tax_bp": 1750
+}
+],
+true,
+{
+"off": 100
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 121931851853,
+"discount": 100,
+"tax": 18160063027,
+"total": 121931851753
+}
+],
+"goods": 121931851853,
+"discount": 100,
+"tax": 18160063027,
+"included": true,
+"delivery": 350,
+"tip": 0,
+"total": 121931852103
+}
+},
+{
+"in": [
+[
+{
+"price": 987654321,
+"qty": 123456,
+"tax_bp": 1750
+}
+],
+true,
+{
+"off": 999999
+},
+0
+],
+"out": {
+"lines": [
+{
+"goods": 121931851853,
+"discount": 999999,
+"tax": 18159914106,
+"total": 121930851854
+}
+],
+"goods": 121931851853,
+"discount": 999999,
+"tax": 18159914106,
+"included": true,
+"delivery": 0,
+"tip": 0,
+"total": 121930851854
+}
+},
+{
+"in": [
+[
+{
+"price": 987654321,
+"qty": 123456,
+"tax_bp": 1750
+}
+],
+true,
+{
+"off": 999999
+},
+350
+],
+"out": {
+"lines": [
+{
+"goods": 121931851853,
+"discount": 999999,
+"tax": 18159914106,
+"total": 121930851854
+}
+],
+"goods": 121931851853,
+"discount": 999999,
+"tax": 18159914106,
+"included": true,
+"delivery": 350,
+"tip": 0,
+"total": 121930852204
+}
+},
+{
+"in": [
+[],
+false,
+null,
+0
+],
+"out": null
+},
+{
+"in": [
+[],
+false,
+null,
+350
+],
+"out": null
+},
+{
+"in": [
+[],
+false,
+{
+"off_bp": 1000
+},
+0
+],
+"out": null
+},
+{
+"in": [
+[],
+false,
+{
+"off_bp": 1000
+},
+350
+],
+"out": null
+},
+{
+"in": [
+[],
+false,
+{
+"off_bp": 3333
+},
+0
+],
+"out": null
+},
+{
+"in": [
+[],
+false,
+{
+"off_bp": 3333
+},
+350
+],
+"out": null
+},
+{
+"in": [
+[],
+false,
+{
+"off": 100
+},
+0
+],
+"out": null
+},
+{
+"in": [
+[],
+false,
+{
+"off": 100
+},
+350
+],
+"out": null
+},
+{
+"in": [
+[],
+false,
+{
+"off": 999999
+},
+0
+],
+"out": null
+},
+{
+"in": [
+[],
+false,
+{
+"off": 999999
+},
+350
+],
+"out": null
+},
+{
+"in": [
+[],
+true,
+null,
+0
+],
+"out": null
+},
+{
+"in": [
+[],
+true,
+null,
+350
+],
+"out": null
+},
+{
+"in": [
+[],
+true,
+{
+"off_bp": 1000
+},
+0
+],
+"out": null
+},
+{
+"in": [
+[],
+true,
+{
+"off_bp": 1000
+},
+350
+],
+"out": null
+},
+{
+"in": [
+[],
+true,
+{
+"off_bp": 3333
+},
+0
+],
+"out": null
+},
+{
+"in": [
+[],
+true,
+{
+"off_bp": 3333
+},
+350
+],
+"out": null
+},
+{
+"in": [
+[],
+true,
+{
+"off": 100
+},
+0
+],
+"out": null
+},
+{
+"in": [
+[],
+true,
+{
+"off": 100
+},
+350
+],
+"out": null
+},
+{
+"in": [
+[],
+true,
+{
+"off": 999999
+},
+0
+],
+"out": null
+},
+{
+"in": [
+[],
+true,
+{
+"off": 999999
+},
+350
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 0
+}
+],
+false,
+null,
+0
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 0
+}
+],
+false,
+null,
+350
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 0
+}
+],
+false,
+{
+"off_bp": 1000
+},
+0
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 0
+}
+],
+false,
+{
+"off_bp": 1000
+},
+350
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 0
+}
+],
+false,
+{
+"off_bp": 3333
+},
+0
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 0
+}
+],
+false,
+{
+"off_bp": 3333
+},
+350
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 0
+}
+],
+false,
+{
+"off": 100
+},
+0
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 0
+}
+],
+false,
+{
+"off": 100
+},
+350
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 0
+}
+],
+false,
+{
+"off": 999999
+},
+0
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 0
+}
+],
+false,
+{
+"off": 999999
+},
+350
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 0
+}
+],
+true,
+null,
+0
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 0
+}
+],
+true,
+null,
+350
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 0
+}
+],
+true,
+{
+"off_bp": 1000
+},
+0
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 0
+}
+],
+true,
+{
+"off_bp": 1000
+},
+350
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 0
+}
+],
+true,
+{
+"off_bp": 3333
+},
+0
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 0
+}
+],
+true,
+{
+"off_bp": 3333
+},
+350
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 0
+}
+],
+true,
+{
+"off": 100
+},
+0
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 0
+}
+],
+true,
+{
+"off": 100
+},
+350
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 0
+}
+],
+true,
+{
+"off": 999999
+},
+0
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 0
+}
+],
+true,
+{
+"off": 999999
+},
+350
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 1000,
+"tax_bp": 10001
+}
+],
+false,
+null,
+0
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 1000,
+"tax_bp": 10001
+}
+],
+false,
+null,
+350
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 1000,
+"tax_bp": 10001
+}
+],
+false,
+{
+"off_bp": 1000
+},
+0
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 1000,
+"tax_bp": 10001
+}
+],
+false,
+{
+"off_bp": 1000
+},
+350
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 1000,
+"tax_bp": 10001
+}
+],
+false,
+{
+"off_bp": 3333
+},
+0
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 1000,
+"tax_bp": 10001
+}
+],
+false,
+{
+"off_bp": 3333
+},
+350
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 1000,
+"tax_bp": 10001
+}
+],
+false,
+{
+"off": 100
+},
+0
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 1000,
+"tax_bp": 10001
+}
+],
+false,
+{
+"off": 100
+},
+350
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 1000,
+"tax_bp": 10001
+}
+],
+false,
+{
+"off": 999999
+},
+0
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 1000,
+"tax_bp": 10001
+}
+],
+false,
+{
+"off": 999999
+},
+350
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 1000,
+"tax_bp": 10001
+}
+],
+true,
+null,
+0
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 1000,
+"tax_bp": 10001
+}
+],
+true,
+null,
+350
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 1000,
+"tax_bp": 10001
+}
+],
+true,
+{
+"off_bp": 1000
+},
+0
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 1000,
+"tax_bp": 10001
+}
+],
+true,
+{
+"off_bp": 1000
+},
+350
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 1000,
+"tax_bp": 10001
+}
+],
+true,
+{
+"off_bp": 3333
+},
+0
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 1000,
+"tax_bp": 10001
+}
+],
+true,
+{
+"off_bp": 3333
+},
+350
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 1000,
+"tax_bp": 10001
+}
+],
+true,
+{
+"off": 100
+},
+0
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 1000,
+"tax_bp": 10001
+}
+],
+true,
+{
+"off": 100
+},
+350
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 1000,
+"tax_bp": 10001
+}
+],
+true,
+{
+"off": 999999
+},
+0
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 5,
+"qty": 1000,
+"tax_bp": 10001
+}
+],
+true,
+{
+"off": 999999
+},
+350
+],
+"out": null
+},
+{
+"in": [
+[
+{
+"price": 1999,
+"qty": 1500,
+"tax_bp": 1800
+},
+{
+"price": 250,
+"qty": 3000,
+"tax_bp": 0
+},
+{
+"price": 1000,
+"qty": 1000,
+"tax_bp": 500
+}
+],
+false,
+null,
+350,
+200
+],
+"out": {
+"lines": [
+{
+"goods": 2999,
+"discount": 0,
+"tax": 540,
+"total": 3539
+},
+{
+"goods": 750,
+"discount": 0,
+"tax": 0,
+"total": 750
+},
+{
+"goods": 1000,
+"discount": 0,
+"tax": 50,
+"total": 1050
+}
+],
+"goods": 4749,
+"discount": 0,
+"tax": 590,
+"included": false,
+"delivery": 350,
+"tip": 200,
+"total": 5889
+}
+}
+],
+"cart_spread": [
+{
+"in": [
+100,
+[
+1,
+1,
+1
+]
+],
+"out": [
+34,
+33,
+33
+]
+},
+{
+"in": [
+0,
+[
+5
+]
+],
+"out": [
+0
+]
+},
+{
+"in": [
+7,
+[
+3,
+0,
+4
+]
+],
+"out": [
+3,
+0,
+4
+]
+},
+{
+"in": [
+10,
+[
+0,
+0
+]
+],
+"out": [
+0,
+0
+]
+},
+{
+"in": [
+99999999999,
+[
+1,
+2,
+3
+]
+],
+"out": [
+16666666667,
+33333333333,
+49999999999
+]
+}
+],
+"cart_code": [
+{
+"in": [
+"save-10"
+],
+"out": "SAVE10"
+},
+{
+"in": [
+" a b c d "
+],
+"out": "ABCD"
+},
+{
+"in": [
+"abc"
+],
+"out": null
+},
+{
+"in": [
+"SAVE 10%"
+],
+"out": null
+},
+{
+"in": [
+null
+],
+"out": null
+},
+{
+"in": [
+"AAAAAAAAAAAAAAAAAAAAAAAAA"
+],
+"out": null
+},
+{
+"in": [
+"éé12"
+],
+"out": null
+}
+],
+"cart_code_problem": [
+{
+"in": [
+null,
+499,
+1,
+false,
+1797900000
+],
+"out": "unknown"
+},
+{
+"in": [
+null,
+499,
+1,
+true,
+1797900000
+],
+"out": "unknown"
+},
+{
+"in": [
+null,
+499,
+2,
+false,
+1797900000
+],
+"out": "unknown"
+},
+{
+"in": [
+null,
+499,
+2,
+true,
+1797900000
+],
+"out": "unknown"
+},
+{
+"in": [
+null,
+500,
+1,
+false,
+1797900000
+],
+"out": "unknown"
+},
+{
+"in": [
+null,
+500,
+1,
+true,
+1797900000
+],
+"out": "unknown"
+},
+{
+"in": [
+null,
+500,
+2,
+false,
+1797900000
+],
+"out": "unknown"
+},
+{
+"in": [
+null,
+500,
+2,
+true,
+1797900000
+],
+"out": "unknown"
+},
+{
+"in": [
+{
+"off": 100
+},
+499,
+1,
+false,
+1797900000
+],
+"out": null
+},
+{
+"in": [
+{
+"off": 100
+},
+499,
+1,
+true,
+1797900000
+],
+"out": null
+},
+{
+"in": [
+{
+"off": 100
+},
+499,
+2,
+false,
+1797900000
+],
+"out": null
+},
+{
+"in": [
+{
+"off": 100
+},
+499,
+2,
+true,
+1797900000
+],
+"out": null
+},
+{
+"in": [
+{
+"off": 100
+},
+500,
+1,
+false,
+1797900000
+],
+"out": null
+},
+{
+"in": [
+{
+"off": 100
+},
+500,
+1,
+true,
+1797900000
+],
+"out": null
+},
+{
+"in": [
+{
+"off": 100
+},
+500,
+2,
+false,
+1797900000
+],
+"out": null
+},
+{
+"in": [
+{
+"off": 100
+},
+500,
+2,
+true,
+1797900000
+],
+"out": null
+},
+{
+"in": [
+{
+"off": 1,
+"least": 500,
+"each_once": true
+},
+499,
+1,
+false,
+1797900000
+],
+"out": "too_small"
+},
+{
+"in": [
+{
+"off": 1,
+"least": 500,
+"each_once": true
+},
+499,
+1,
+true,
+1797900000
+],
+"out": "already_used"
+},
+{
+"in": [
+{
+"off": 1,
+"least": 500,
+"each_once": true
+},
+499,
+2,
+false,
+1797900000
+],
+"out": "too_small"
+},
+{
+"in": [
+{
+"off": 1,
+"least": 500,
+"each_once": true
+},
+499,
+2,
+true,
+1797900000
+],
+"out": "already_used"
+},
+{
+"in": [
+{
+"off": 1,
+"least": 500,
+"each_once": true
+},
+500,
+1,
+false,
+1797900000
+],
+"out": null
+},
+{
+"in": [
+{
+"off": 1,
+"least": 500,
+"each_once": true
+},
+500,
+1,
+true,
+1797900000
+],
+"out": "already_used"
+},
+{
+"in": [
+{
+"off": 1,
+"least": 500,
+"each_once": true
+},
+500,
+2,
+false,
+1797900000
+],
+"out": null
+},
+{
+"in": [
+{
+"off": 1,
+"least": 500,
+"each_once": true
+},
+500,
+2,
+true,
+1797900000
+],
+"out": "already_used"
+},
+{
+"in": [
+{
+"off": 1,
+"ends_at": 1797900000
+},
+499,
+1,
+false,
+1797900000
+],
+"out": "ended"
+},
+{
+"in": [
+{
+"off": 1,
+"ends_at": 1797900000
+},
+499,
+1,
+true,
+1797900000
+],
+"out": "ended"
+},
+{
+"in": [
+{
+"off": 1,
+"ends_at": 1797900000
+},
+499,
+2,
+false,
+1797900000
+],
+"out": "ended"
+},
+{
+"in": [
+{
+"off": 1,
+"ends_at": 1797900000
+},
+499,
+2,
+true,
+1797900000
+],
+"out": "ended"
+},
+{
+"in": [
+{
+"off": 1,
+"ends_at": 1797900000
+},
+500,
+1,
+false,
+1797900000
+],
+"out": "ended"
+},
+{
+"in": [
+{
+"off": 1,
+"ends_at": 1797900000
+},
+500,
+1,
+true,
+1797900000
+],
+"out": "ended"
+},
+{
+"in": [
+{
+"off": 1,
+"ends_at": 1797900000
+},
+500,
+2,
+false,
+1797900000
+],
+"out": "ended"
+},
+{
+"in": [
+{
+"off": 1,
+"ends_at": 1797900000
+},
+500,
+2,
+true,
+1797900000
+],
+"out": "ended"
+},
+{
+"in": [
+{
+"off": 1,
+"ends_at": 1797900001,
+"most_uses": 2
+},
+499,
+1,
+false,
+1797900000
+],
+"out": null
+},
+{
+"in": [
+{
+"off": 1,
+"ends_at": 1797900001,
+"most_uses": 2
+},
+499,
+1,
+true,
+1797900000
+],
+"out": null
+},
+{
+"in": [
+{
+"off": 1,
+"ends_at": 1797900001,
+"most_uses": 2
+},
+499,
+2,
+false,
+1797900000
+],
+"out": "used_up"
+},
+{
+"in": [
+{
+"off": 1,
+"ends_at": 1797900001,
+"most_uses": 2
+},
+499,
+2,
+true,
+1797900000
+],
+"out": "used_up"
+},
+{
+"in": [
+{
+"off": 1,
+"ends_at": 1797900001,
+"most_uses": 2
+},
+500,
+1,
+false,
+1797900000
+],
+"out": null
+},
+{
+"in": [
+{
+"off": 1,
+"ends_at": 1797900001,
+"most_uses": 2
+},
+500,
+1,
+true,
+1797900000
+],
+"out": null
+},
+{
+"in": [
+{
+"off": 1,
+"ends_at": 1797900001,
+"most_uses": 2
+},
+500,
+2,
+false,
+1797900000
+],
+"out": "used_up"
+},
+{
+"in": [
+{
+"off": 1,
+"ends_at": 1797900001,
+"most_uses": 2
+},
+500,
+2,
+true,
+1797900000
+],
+"out": "used_up"
+}
+],
+"cart_offers": [
+{
+"in": [
+[
+"a",
+"b",
+"c",
+"d",
+"e"
+],
+[
+"b"
+],
+"basket"
+],
+"out": [
+"a",
+"c",
+"d"
+]
+},
+{
+"in": [
+[
+"a",
+"b",
+"c",
+"d",
+"e"
+],
+[
+"b"
+],
+"pay"
+],
+"out": []
+}
+],
+"cart_split": [
+{
+"in": [
+1000,
+[
+{
+"id": "x",
+"held": 300
+},
+{
+"id": "y",
+"held": -5
+},
+{
+"id": "z",
+"held": 900
+}
+]
+],
+"out": {
+"parts": [
+{
+"id": "x",
+"amount": 300
+},
+{
+"id": "z",
+"amount": 700
+}
+],
+"rest": 0
+}
+},
+{
+"in": [
+1000,
+[]
+],
+"out": {
+"parts": [],
+"rest": 1000
+}
+},
+{
+"in": [
+0,
+[
+{
+"id": "x",
+"held": 5
+}
+]
+],
+"out": {
+"parts": [],
+"rest": 0
+}
+},
+{
+"in": [
+10,
+[
+{
+"id": "x",
+"held": 5
+},
+{
+"id": "x",
+"held": 5
+}
+]
+],
+"out": null
+},
+{
+"in": [
+10,
+[
+{
+"id": "0",
+"held": 1
+},
+{
+"id": "1",
+"held": 1
+},
+{
+"id": "2",
+"held": 1
+},
+{
+"id": "3",
+"held": 1
+},
+{
+"id": "4",
+"held": 1
+},
+{
+"id": "5",
+"held": 1
+}
+]
+],
+"out": null
+}
+],
+"cart_ways": [
+{
+"in": [
+[
+"visa",
+"mastercard",
+"mobile_money",
+"bank_transfer"
+],
+[
+"visa",
+"mobile_money"
+],
+[]
+],
+"out": [
+"visa",
+"mobile_money"
+]
+},
+{
+"in": [
+[
+"visa",
+"mastercard",
+"mobile_money",
+"bank_transfer"
+],
+[
+"visa",
+"mobile_money"
+],
+[
+"visa",
+"mobile_money",
+"visa",
+"crypto"
+]
+],
+"out": [
+"visa",
+"mobile_money"
+]
+},
+{
+"in": [
+[
+"visa",
+"mastercard",
+"mobile_money",
+"bank_transfer"
+],
+[
+"visa",
+"mobile_money"
+],
+[
+"mobile_money"
+]
+],
+"out": [
+"mobile_money",
+"visa"
+]
+},
+{
+"in": [
+[
+"visa",
+"mastercard",
+"mobile_money",
+"bank_transfer"
+],
+[],
+[]
+],
+"out": []
+},
+{
+"in": [
+[
+"visa",
+"mastercard",
+"mobile_money",
+"bank_transfer"
+],
+[],
+[
+"visa",
+"mobile_money",
+"visa",
+"crypto"
+]
+],
+"out": []
+},
+{
+"in": [
+[
+"visa",
+"mastercard",
+"mobile_money",
+"bank_transfer"
+],
+[],
+[
+"mobile_money"
+]
+],
+"out": []
+},
+{
+"in": [
+[
+"visa",
+"mastercard",
+"mobile_money",
+"bank_transfer"
+],
+[
+"mastercard",
+"visa",
+"mobile_money",
+"bank_transfer"
+],
+[]
+],
+"out": [
+"visa",
+"mastercard",
+"mobile_money",
+"bank_transfer"
+]
+},
+{
+"in": [
+[
+"visa",
+"mastercard",
+"mobile_money",
+"bank_transfer"
+],
+[
+"mastercard",
+"visa",
+"mobile_money",
+"bank_transfer"
+],
+[
+"visa",
+"mobile_money",
+"visa",
+"crypto"
+]
+],
+"out": [
+"visa",
+"mobile_money",
+"mastercard",
+"bank_transfer"
+]
+},
+{
+"in": [
+[
+"visa",
+"mastercard",
+"mobile_money",
+"bank_transfer"
+],
+[
+"mastercard",
+"visa",
+"mobile_money",
+"bank_transfer"
+],
+[
+"mobile_money"
+]
+],
+"out": [
+"mobile_money",
+"visa",
+"mastercard",
+"bank_transfer"
+]
+}
+],
+"cart_saved": [
+{
+"in": [
+{
+"most_paid": 0,
+"last_used": 1797900000
+},
+1,
+1797900000
+],
+"out": "step_up"
+},
+{
+"in": [
+{
+"most_paid": 0,
+"last_used": 1797900000
+},
+1,
+1805589600
+],
+"out": "step_up"
+},
+{
+"in": [
+{
+"most_paid": 0,
+"last_used": 1797900000
+},
+1,
+1805676000
+],
+"out": "step_up"
+},
+{
+"in": [
+{
+"most_paid": 0,
+"last_used": 1797900000
+},
+2000,
+1797900000
+],
+"out": "step_up"
+},
+{
+"in": [
+{
+"most_paid": 0,
+"last_used": 1797900000
+},
+2000,
+1805589600
+],
+"out": "step_up"
+},
+{
+"in": [
+{
+"most_paid": 0,
+"last_used": 1797900000
+},
+2000,
+1805676000
+],
+"out": "step_up"
+},
+{
+"in": [
+{
+"most_paid": 0,
+"last_used": 1797900000
+},
+2001,
+1797900000
+],
+"out": "step_up"
+},
+{
+"in": [
+{
+"most_paid": 0,
+"last_used": 1797900000
+},
+2001,
+1805589600
+],
+"out": "step_up"
+},
+{
+"in": [
+{
+"most_paid": 0,
+"last_used": 1797900000
+},
+2001,
+1805676000
+],
+"out": "step_up"
+},
+{
+"in": [
+{
+"most_paid": 1000,
+"last_used": 1797900000
+},
+1,
+1797900000
+],
+"out": "one_tap"
+},
+{
+"in": [
+{
+"most_paid": 1000,
+"last_used": 1797900000
+},
+1,
+1805589600
+],
+"out": "one_tap"
+},
+{
+"in": [
+{
+"most_paid": 1000,
+"last_used": 1797900000
+},
+1,
+1805676000
+],
+"out": "step_up"
+},
+{
+"in": [
+{
+"most_paid": 1000,
+"last_used": 1797900000
+},
+2000,
+1797900000
+],
+"out": "one_tap"
+},
+{
+"in": [
+{
+"most_paid": 1000,
+"last_used": 1797900000
+},
+2000,
+1805589600
+],
+"out": "one_tap"
+},
+{
+"in": [
+{
+"most_paid": 1000,
+"last_used": 1797900000
+},
+2000,
+1805676000
+],
+"out": "step_up"
+},
+{
+"in": [
+{
+"most_paid": 1000,
+"last_used": 1797900000
+},
+2001,
+1797900000
+],
+"out": "step_up"
+},
+{
+"in": [
+{
+"most_paid": 1000,
+"last_used": 1797900000
+},
+2001,
+1805589600
+],
+"out": "step_up"
+},
+{
+"in": [
+{
+"most_paid": 1000,
+"last_used": 1797900000
+},
+2001,
+1805676000
+],
+"out": "step_up"
+}
+],
+"cart_quote": [
+{
+"in": [
+1,
+{
+"num": 9137,
+"den": 10000,
+"at": 1797900000
+},
+1797899999
+],
+"out": null
+},
+{
+"in": [
+1,
+{
+"num": 9137,
+"den": 10000,
+"at": 1797900000
+},
+1797900000
+],
+"out": {
+"amount": 1,
+"until": 1797900900
+}
+},
+{
+"in": [
+1,
+{
+"num": 9137,
+"den": 10000,
+"at": 1797900000
+},
+1798029599
+],
+"out": {
+"amount": 1,
+"until": 1798030499
+}
+},
+{
+"in": [
+1,
+{
+"num": 9137,
+"den": 10000,
+"at": 1797900000
+},
+1798029600
+],
+"out": null
+},
+{
+"in": [
+1,
+null,
+1797899999
+],
+"out": null
+},
+{
+"in": [
+1,
+null,
+1797900000
+],
+"out": null
+},
+{
+"in": [
+1,
+null,
+1798029599
+],
+"out": null
+},
+{
+"in": [
+1,
+null,
+1798029600
+],
+"out": null
+},
+{
+"in": [
+1,
+{
+"num": 1,
+"den": 10000,
+"at": 1797900000
+},
+1797899999
+],
+"out": null
+},
+{
+"in": [
+1,
+{
+"num": 1,
+"den": 10000,
+"at": 1797900000
+},
+1797900000
+],
+"out": {
+"amount": 1,
+"until": 1797900900
+}
+},
+{
+"in": [
+1,
+{
+"num": 1,
+"den": 10000,
+"at": 1797900000
+},
+1798029599
+],
+"out": {
+"amount": 1,
+"until": 1798030499
+}
+},
+{
+"in": [
+1,
+{
+"num": 1,
+"den": 10000,
+"at": 1797900000
+},
+1798029600
+],
+"out": null
+},
+{
+"in": [
+1999,
+{
+"num": 9137,
+"den": 10000,
+"at": 1797900000
+},
+1797899999
+],
+"out": null
+},
+{
+"in": [
+1999,
+{
+"num": 9137,
+"den": 10000,
+"at": 1797900000
+},
+1797900000
+],
+"out": {
+"amount": 1826,
+"until": 1797900900
+}
+},
+{
+"in": [
+1999,
+{
+"num": 9137,
+"den": 10000,
+"at": 1797900000
+},
+1798029599
+],
+"out": {
+"amount": 1826,
+"until": 1798030499
+}
+},
+{
+"in": [
+1999,
+{
+"num": 9137,
+"den": 10000,
+"at": 1797900000
+},
+1798029600
+],
+"out": null
+},
+{
+"in": [
+1999,
+null,
+1797899999
+],
+"out": null
+},
+{
+"in": [
+1999,
+null,
+1797900000
+],
+"out": null
+},
+{
+"in": [
+1999,
+null,
+1798029599
+],
+"out": null
+},
+{
+"in": [
+1999,
+null,
+1798029600
+],
+"out": null
+},
+{
+"in": [
+1999,
+{
+"num": 1,
+"den": 10000,
+"at": 1797900000
+},
+1797899999
+],
+"out": null
+},
+{
+"in": [
+1999,
+{
+"num": 1,
+"den": 10000,
+"at": 1797900000
+},
+1797900000
+],
+"out": {
+"amount": 1,
+"until": 1797900900
+}
+},
+{
+"in": [
+1999,
+{
+"num": 1,
+"den": 10000,
+"at": 1797900000
+},
+1798029599
+],
+"out": {
+"amount": 1,
+"until": 1798030499
+}
+},
+{
+"in": [
+1999,
+{
+"num": 1,
+"den": 10000,
+"at": 1797900000
+},
+1798029600
+],
+"out": null
+},
+{
+"in": [
+1000000000000,
+{
+"num": 9137,
+"den": 10000,
+"at": 1797900000
+},
+1797899999
+],
+"out": null
+},
+{
+"in": [
+1000000000000,
+{
+"num": 9137,
+"den": 10000,
+"at": 1797900000
+},
+1797900000
+],
+"out": {
+"amount": 913700000000,
+"until": 1797900900
+}
+},
+{
+"in": [
+1000000000000,
+{
+"num": 9137,
+"den": 10000,
+"at": 1797900000
+},
+1798029599
+],
+"out": {
+"amount": 913700000000,
+"until": 1798030499
+}
+},
+{
+"in": [
+1000000000000,
+{
+"num": 9137,
+"den": 10000,
+"at": 1797900000
+},
+1798029600
+],
+"out": null
+},
+{
+"in": [
+1000000000000,
+null,
+1797899999
+],
+"out": null
+},
+{
+"in": [
+1000000000000,
+null,
+1797900000
+],
+"out": null
+},
+{
+"in": [
+1000000000000,
+null,
+1798029599
+],
+"out": null
+},
+{
+"in": [
+1000000000000,
+null,
+1798029600
+],
+"out": null
+},
+{
+"in": [
+1000000000000,
+{
+"num": 1,
+"den": 10000,
+"at": 1797900000
+},
+1797899999
+],
+"out": null
+},
+{
+"in": [
+1000000000000,
+{
+"num": 1,
+"den": 10000,
+"at": 1797900000
+},
+1797900000
+],
+"out": {
+"amount": 100000000,
+"until": 1797900900
+}
+},
+{
+"in": [
+1000000000000,
+{
+"num": 1,
+"den": 10000,
+"at": 1797900000
+},
+1798029599
+],
+"out": {
+"amount": 100000000,
+"until": 1798030499
+}
+},
+{
+"in": [
+1000000000000,
+{
+"num": 1,
+"den": 10000,
+"at": 1797900000
+},
+1798029600
+],
+"out": null
+}
+],
+"cart_plan_ok": [
+{
+"in": [
+"week",
+0,
+1000,
+999
+],
+"out": "over_most"
+},
+{
+"in": [
+"week",
+0,
+1000,
+1000
+],
+"out": null
+},
+{
+"in": [
+"week",
+90,
+1000,
+999
+],
+"out": "over_most"
+},
+{
+"in": [
+"week",
+90,
+1000,
+1000
+],
+"out": null
+},
+{
+"in": [
+"week",
+91,
+1000,
+999
+],
+"out": "trial"
+},
+{
+"in": [
+"week",
+91,
+1000,
+1000
+],
+"out": "trial"
+},
+{
+"in": [
+"week",
+-1,
+1000,
+999
+],
+"out": "trial"
+},
+{
+"in": [
+"week",
+-1,
+1000,
+1000
+],
+"out": "trial"
+},
+{
+"in": [
+"month",
+0,
+1000,
+999
+],
+"out": "over_most"
+},
+{
+"in": [
+"month",
+0,
+1000,
+1000
+],
+"out": null
+},
+{
+"in": [
+"month",
+90,
+1000,
+999
+],
+"out": "over_most"
+},
+{
+"in": [
+"month",
+90,
+1000,
+1000
+],
+"out": null
+},
+{
+"in": [
+"month",
+91,
+1000,
+999
+],
+"out": "trial"
+},
+{
+"in": [
+"month",
+91,
+1000,
+1000
+],
+"out": "trial"
+},
+{
+"in": [
+"month",
+-1,
+1000,
+999
+],
+"out": "trial"
+},
+{
+"in": [
+"month",
+-1,
+1000,
+1000
+],
+"out": "trial"
+},
+{
+"in": [
+"day",
+0,
+1000,
+999
+],
+"out": "every"
+},
+{
+"in": [
+"day",
+0,
+1000,
+1000
+],
+"out": "every"
+},
+{
+"in": [
+"day",
+90,
+1000,
+999
+],
+"out": "every"
+},
+{
+"in": [
+"day",
+90,
+1000,
+1000
+],
+"out": "every"
+},
+{
+"in": [
+"day",
+91,
+1000,
+999
+],
+"out": "every"
+},
+{
+"in": [
+"day",
+91,
+1000,
+1000
+],
+"out": "every"
+},
+{
+"in": [
+"day",
+-1,
+1000,
+999
+],
+"out": "every"
+},
+{
+"in": [
+"day",
+-1,
+1000,
+1000
+],
+"out": "every"
+}
+],
+"cart_plan_day": [
+{
+"in": [
+20834,
+0,
+"week",
+0
+],
+"out": 20834
+},
+{
+"in": [
+20834,
+0,
+"week",
+1
+],
+"out": 20841
+},
+{
+"in": [
+20834,
+0,
+"week",
+12
+],
+"out": 20918
+},
+{
+"in": [
+20834,
+0,
+"two_weeks",
+0
+],
+"out": 20834
+},
+{
+"in": [
+20834,
+0,
+"two_weeks",
+1
+],
+"out": 20848
+},
+{
+"in": [
+20834,
+0,
+"two_weeks",
+12
+],
+"out": 21002
+},
+{
+"in": [
+20834,
+0,
+"month",
+0
+],
+"out": 20834
+},
+{
+"in": [
+20834,
+0,
+"month",
+1
+],
+"out": 20865
+},
+{
+"in": [
+20834,
+0,
+"month",
+12
+],
+"out": 21199
+},
+{
+"in": [
+20834,
+14,
+"week",
+0
+],
+"out": 20848
+},
+{
+"in": [
+20834,
+14,
+"week",
+1
+],
+"out": 20855
+},
+{
+"in": [
+20834,
+14,
+"week",
+12
+],
+"out": 20932
+},
+{
+"in": [
+20834,
+14,
+"two_weeks",
+0
+],
+"out": 20848
+},
+{
+"in": [
+20834,
+14,
+"two_weeks",
+1
+],
+"out": 20862
+},
+{
+"in": [
+20834,
+14,
+"two_weeks",
+12
+],
+"out": 21016
+},
+{
+"in": [
+20834,
+14,
+"month",
+0
+],
+"out": 20848
+},
+{
+"in": [
+20834,
+14,
+"month",
+1
+],
+"out": 20877
+},
+{
+"in": [
+20834,
+14,
+"month",
+12
+],
+"out": 21213
+}
+],
+"cart_plan_due": [
+{
+"in": [
+100,
+96,
+null,
+1000,
+1100
+],
+"out": null
+},
+{
+"in": [
+100,
+96,
+null,
+1050,
+1100
+],
+"out": null
+},
+{
+"in": [
+100,
+96,
+null,
+1200,
+1100
+],
+"out": null
+},
+{
+"in": [
+100,
+96,
+1000,
+1000,
+1100
+],
+"out": null
+},
+{
+"in": [
+100,
+96,
+1000,
+1050,
+1100
+],
+"out": null
+},
+{
+"in": [
+100,
+96,
+1000,
+1200,
+1100
+],
+"out": null
+},
+{
+"in": [
+100,
+97,
+null,
+1000,
+1100
+],
+"out": "tell"
+},
+{
+"in": [
+100,
+97,
+null,
+1050,
+1100
+],
+"out": "tell"
+},
+{
+"in": [
+100,
+97,
+null,
+1200,
+1100
+],
+"out": "tell"
+},
+{
+"in": [
+100,
+97,
+1000,
+1000,
+1100
+],
+"out": null
+},
+{
+"in": [
+100,
+97,
+1000,
+1050,
+1100
+],
+"out": null
+},
+{
+"in": [
+100,
+97,
+1000,
+1200,
+1100
+],
+"out": null
+},
+{
+"in": [
+100,
+100,
+null,
+1000,
+1100
+],
+"out": "hold"
+},
+{
+"in": [
+100,
+100,
+null,
+1050,
+1100
+],
+"out": "hold"
+},
+{
+"in": [
+100,
+100,
+null,
+1200,
+1100
+],
+"out": "hold"
+},
+{
+"in": [
+100,
+100,
+1000,
+1000,
+1100
+],
+"out": "pay"
+},
+{
+"in": [
+100,
+100,
+1000,
+1050,
+1100
+],
+"out": "hold"
+},
+{
+"in": [
+100,
+100,
+1000,
+1200,
+1100
+],
+"out": "hold"
+},
+{
+"in": [
+100,
+101,
+null,
+1000,
+1100
+],
+"out": "missed"
+},
+{
+"in": [
+100,
+101,
+null,
+1050,
+1100
+],
+"out": "missed"
+},
+{
+"in": [
+100,
+101,
+null,
+1200,
+1100
+],
+"out": "missed"
+},
+{
+"in": [
+100,
+101,
+1000,
+1000,
+1100
+],
+"out": "missed"
+},
+{
+"in": [
+100,
+101,
+1000,
+1050,
+1100
+],
+"out": "missed"
+},
+{
+"in": [
+100,
+101,
+1000,
+1200,
+1100
+],
+"out": "missed"
+}
+],
+"cart_domain": [
+{
+"in": [
+"Pay.Shop.example"
+],
+"out": "pay.shop.example"
+},
+{
+"in": [
+"shop"
+],
+"out": null
+},
+{
+"in": [
+"1.2.3.4"
+],
+"out": null
+},
+{
+"in": [
+"pay.lynkomni.com"
+],
+"out": null
+},
+{
+"in": [
+"a_b.example"
+],
+"out": null
+},
+{
+"in": [
+"-a.example"
+],
+"out": null
+},
+{
+"in": [
+"x.example/path"
+],
+"out": null
+},
+{
+"in": [
+"xn--caf-dma.example."
+],
+"out": "xn--caf-dma.example"
+},
+{
+"in": [
+""
+],
+"out": null
+},
+{
+"in": [
+null
+],
+"out": null
+},
+{
+"in": [
+"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example"
+],
+"out": null
+}
+],
+"cart_funnel": [
+{
+"in": [
+[
+{
+"key": "visa",
+"opened": 200,
+"went_on": 150,
+"asked": 140,
+"paid": 133
+},
+{
+"key": "mobile_money",
+"opened": 4,
+"went_on": 4,
+"asked": 4,
+"paid": 4
+},
+{
+"key": "bank",
+"opened": 5,
+"went_on": 5,
+"asked": 5,
+"paid": 5
+},
+{
+"key": "qr",
+"opened": 9,
+"went_on": 6,
+"asked": 3,
+"paid": 0
+}
+]
+],
+"out": {
+"rows": [
+{
+"key": "visa",
+"opened": 200,
+"went_on": 150,
+"asked": 140,
+"paid": 133,
+"paid_of_100": 665,
+"lost_at": "went_on"
+},
+{
+"key": "bank",
+"opened": 5,
+"went_on": 5,
+"asked": 5,
+"paid": 5,
+"paid_of_100": 1000,
+"lost_at": null
+},
+{
+"key": "qr",
+"opened": 9,
+"went_on": 6,
+"asked": 3,
+"paid": 0,
+"paid_of_100": 0,
+"lost_at": "went_on"
+}
+],
+"hidden": 4
+}
+},
+{
+"in": [
+[]
+],
+"out": {
+"rows": [],
+"hidden": 0
+}
+}
+],
+"cart_layout": [
+{
+"in": [
+"00000000ff"
+],
+"out": "a"
+},
+{
+"in": [
+"00000001ff"
+],
+"out": "b"
+},
+{
+"in": [
+"deadbeef"
+],
+"out": "b"
+}
+],
+"cart_compare": [
+{
+"in": [
+{
+"n": 99,
+"paid": 50
+},
+{
+"n": 500,
+"paid": 1
+}
+],
+"out": "too_few"
+},
+{
+"in": [
+{
+"n": 1000,
+"paid": 120
+},
+{
+"n": 1000,
+"paid": 149
+}
+],
+"out": "no_difference"
+},
+{
+"in": [
+{
+"n": 1000,
+"paid": 120
+},
+{
+"n": 1000,
+"paid": 150
+}
+],
+"out": "b"
+},
+{
+"in": [
+{
+"n": 1000,
+"paid": 150
+},
+{
+"n": 1000,
+"paid": 120
+}
+],
+"out": "a"
+},
+{
+"in": [
+{
+"n": 100,
+"paid": 0
+},
+{
+"n": 100,
+"paid": 0
+}
+],
+"out": "no_difference"
+},
+{
+"in": [
+{
+"n": 100,
+"paid": 100
+},
+{
+"n": 100,
+"paid": 100
+}
+],
+"out": "no_difference"
+},
+{
+"in": [
+{
+"n": 10000000,
+"paid": 5000000
+},
+{
+"n": 10000000,
+"paid": 5005000
+}
+],
+"out": "b"
+}
+],
 "receipt": [
 {
 "in": [

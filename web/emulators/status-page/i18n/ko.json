@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
+ "source_sha256": "6253de3e28c11365525ed81e02cff65d0e15f437d8fc8a8b658175005f21baba",
  "texts": {
   "stu_affects": "영향 범위",
   "stu_all_normal": "모든 서비스가 정상적으로 운영되고 있습니다.",
@@ -95,6 +95,18 @@
   "stu_x_done": "인증서를 갱신하고 모든 지역을 점검했습니다.",
   "stu_x_effect": "새 로그인이 실패했습니다. 이미 로그인된 기기는 계속 작동했습니다.",
   "title": "서비스 상태 페이지",
-  "stu_mine": "내가 받아보는 소식"
+  "stu_mine": "내가 받아보는 소식",
+  "stu_sc_title": "약속을 얼마나 지키고 있나요",
+  "stu_sc_note": "시스템이 세며 직접 입력하지 않습니다. 기한이 지난 약속만 세고, 지키지 못한 달도 여기에 남습니다.",
+  "stu_sc_m_support": "지원 요청에 사람이 제때 답변",
+  "stu_sc_m_safety": "안전 신고를 사람이 제때 확인",
+  "stu_sc_m_wrong": "잘못된 답변을 제때 점검",
+  "stu_sc_m_review": "무슨 일이 있었는지 제때 공개",
+  "stu_sc_working": "서비스가 작동한 비율",
+  "stu_sc_kept": "{n}건 중 {kept}건 지킴({percent}%)",
+  "stu_sc_few": "5건 미만이라 수치를 표시하지 않습니다",
+  "stu_sc_none": "기한이 된 것이 없습니다",
+  "stu_sc_more": "이전 달 보기",
+  "stu_sc_less": "이번 달만 보기"
  }
 }

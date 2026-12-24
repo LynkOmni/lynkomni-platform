@@ -9,7 +9,7 @@ import type { HintKind } from "./hints.js";
 
 /** A column. hint is a word key (an example in the reader's language); format is a hint that is a format, the same in every
  *  language (an email, a phone number, a country code: example gives the page's own country code). */
-export interface GridCol { key: string; label: string; kind: "text" | "amount" | "date" | "choice"; options?: readonly [string, string][]; hint?: string; format?: HintKind; example?: string }
+export interface GridCol { key: string; label: string; kind: "text" | "amount" | "date" | "choice"; options?: readonly [string, string][]; hint?: string; format?: HintKind; example?: string; /** an example that is the same in every language (a number, a time) */ eg?: string }
 export type GridRow = Record<string, string>;
 type Tf = (key: string, vars?: Record<string, string | number>) => string;
 
@@ -51,7 +51,7 @@ export class DataGrid {
       if (c.kind === "choice" && !(c.options ?? []).some(([val]) => val === v) && (c.options ?? []).length) { this.rows[r]![c.key] = (c.options ?? []).some(([val]) => val === this.fill[c.key]) ? this.fill[c.key]! : c.options![0]![0]; }   // what shows is what is saved
       if (c.kind === "choice") return `<select id="${id}" aria-label="${esc(label)}" data-in="${prefix}:${this.id}:${r}:${c.key}">${(c.options ?? []).map(([val, lab]) => `<option value="${esc(val)}"${val === this.rows[r]![c.key] ? " selected" : ""}>${esc(lab)}</option>`).join("")}</select>`;
       const mode = c.kind === "amount" ? "decimal" : c.kind === "date" ? "numeric" : "text";
-      const eg = r !== 0 ? "" : c.hint ? t(c.hint) : c.format ? hintFor(c.format, t, undefined, c.example) : "";
+      const eg = r !== 0 ? "" : c.eg ? c.eg : c.hint ? t(c.hint) : c.format ? hintFor(c.format, t, undefined, c.example) : "";
       return `<input id="${id}" aria-label="${esc(label)}" data-in="${prefix}:${this.id}:${r}:${c.key}" inputmode="${mode}" autocomplete="off" value="${esc(v)}"${eg ? ` placeholder="${esc(t("of_grid_eg", { x: eg }))}"` : ""}>`;   // examples only on the first row, marked as examples, so an empty table never looks like real lines
     };
     const rows = this.rows.map((_, r) => {
@@ -60,7 +60,7 @@ export class DataGrid {
     }).join("");
     return `<div class="dg-wrap${this.cols.length >= 5 ? " dg-many" : ""}"><table class="of-table dg"><thead><tr>${this.cols.map((c) => `<th>${esc(t(c.label))}</th>`).join("")}<th><span class="sr-only">${esc(t("of_col_action"))}</span></th></tr></thead><tbody>${rows}</tbody></table></div>
       <div class="acl-acts"><button class="secondary" data-act="${prefix}:${this.id}:add">${esc(t("of_grid_add"))}</button></div>
-      <details class="dg-paste"${this.pasted ? " open" : ""}><summary>${esc(t("of_grid_paste"))}</summary><label class="of-field" for="dg-${this.id}-paste"><span>${esc(t("of_grid_paste_how"))}</span><textarea id="dg-${this.id}-paste" rows="3" data-draft data-in="${prefix}:${this.id}:paste" placeholder="${esc(t("of_grid_paste_hint"))}"></textarea></label>
+      <details class="dg-paste"${this.pasted ? " open" : ""}><summary>${esc(t("of_grid_paste"))}</summary><label class="of-field" for="dg-${this.id}-paste"><span>${esc(t("of_grid_paste_how"))}</span><textarea id="dg-${this.id}-paste" rows="3" data-draft data-in="${prefix}:${this.id}:paste" placeholder="${esc(this.cols.some((c) => c.eg) ? this.cols.map((c) => c.eg ?? (c.hint ? t(c.hint) : "")).join(", ") : t("of_grid_paste_hint"))}"></textarea></label>
       <div class="acl-acts"><button class="secondary" data-act="${prefix}:${this.id}:fill">${esc(t("of_grid_fill"))}</button></div></details>`;
   }
   private pasted = "";

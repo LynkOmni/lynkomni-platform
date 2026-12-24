@@ -45,8 +45,8 @@ class Books:
 
 
 class BusinessAssist:
-    def __init__(self, business_id, owner, books=None, emit=None, notifier=None, cloud_public=None):
-        self.business, self.owner = business_id, owner
+    def __init__(self, business_id, owner, books=None, emit=None, notifier=None, cloud_public=None, country=None):
+        self.business, self.owner, self.country = business_id, owner, country
         self.books = books or Books()
         self.emit_fn = emit or (lambda t, p: None)
         self.notifier, self.cloud_public = notifier, cloud_public
@@ -128,7 +128,7 @@ class BusinessAssist:
         st = self.standing.get(action_id)
         standing = [action_id] if st and n < st["per_day"] and (amount_minor is None or st["max_minor"] is None or amount_minor <= st["max_minor"]) else []
         d = AR.decide(action_id, role, done_today=n, amount_minor=amount_minor, confirmed=confirmed, fresh_check=fresh_check,
-                      switched_off=self.switched_off, country=country, ask_owner_first=self.ask_first, standing=standing)
+                      switched_off=self.switched_off, country=country or self.country, ask_owner_first=self.ask_first, standing=standing)
         if online or d["needs"] == "refused" or action_id not in AR.ACTIONS:
             return d
         mode = offline_of(action_id)
@@ -191,6 +191,8 @@ class BusinessAssist:
                 e["state"] = outcome = "expired"
             elif set(item["args"].values()) & set(changed_since):
                 e["state"] = outcome = "conflict"
+            elif AR.is_off(item["action"], self.country, self.switched_off):
+                continue                                      # switched off since: it waits in the queue, and expires there if it stays off
             else:
                 e["result"], e["undo"] = self._run(item["action"], item["args"])
                 e["state"] = outcome = "done"

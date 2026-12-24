@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "8ada4a08a0d5112ed8d5ce9e6ba876c3753c8a4509c17833fa46d69637e10071",
+ "source_sha256": "9d5b8435648d15446dbc6f91ccb088fe3ea4852463053a020a5e3447fa45856b",
  "texts": {
   "mp_a_booking": "بکینګ",
   "mp_a_collection": "د توکو اخیستل",
@@ -370,6 +370,9 @@
   "mp_sea": "خلاصې اوبه",
   "mp_search": "ښار، کوڅه یا مختصات",
   "mp_second": "دویم کس تاییدوي (نمونه)",
+  "mp_see_all": "ټوله لاره",
+  "mp_see_me": "بېرته ماته",
+  "mp_see_turns": "ټول تاوونه",
   "mp_side": "موټر چلول",
   "mp_signs": "د سړک نښې",
   "mp_speed": "سرعت",

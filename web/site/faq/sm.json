@@ -234,6 +234,22 @@
     "@type": "Answer",
     "text": "Lipoti i le itulau o le saogalemu. Afai ua ulu atu se tasi i lau faamatalaga, loka loa."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "E faʻapefea ona ou lipotia se faʻasalalauga?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Filifili le Lipoti lenei faʻasalalauga i lalo o le faʻasalalauga ma taʻu mai pe aiseā."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Aiseā na taofia ai laʻu faʻasalalauga?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Na iloa e se tagata ua solia ai se tulafono. Matou te taʻu atu po o le fea ma le māfuaʻaga."
+   }
   }
  ]
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "84a38a8896e10bed3cb52fcc2ffff23684774bd7f76cfa321d24c79c05196c1d",
+ "source_sha256": "ac3616a554d41c78e4358bb2e0c1c831b8cd10c3ef387d3bcaf9a399078501e0",
  "texts": {
   "sup_active": "{who} može ovo da vidi do {when}.",
   "sup_ask_minutes": "Na {n} minuta. Završava se samo od sebe.",
@@ -113,6 +113,17 @@
   "sck_why": "Zašto bi trebalo da je promenimo?",
   "sck_need": "Prvo napišite zašto.",
   "sck_btn": "To je pogrešno",
-  "sck_also": "„Zaključaj sve” odjavljuje sve vaše uređaje. Javite i svojoj banci i lokalnoj policiji."
+  "sck_also": "„Zaključaj sve” odjavljuje sve vaše uređaje. Javite i svojoj banci i lokalnoj policiji.",
+  "sud_d_general": "Opšta pomoć",
+  "sud_d_account": "Računi",
+  "sud_d_billing": "Planovi i računi",
+  "sud_d_payments": "Plaćanja",
+  "sud_d_technical": "Tehnička pomoć",
+  "sud_d_storefront": "Izlog",
+  "sud_d_ads_report": "Prijavljene reklame",
+  "sud_d_advertisers": "Oglašivači",
+  "sud_d_organisations": "Organizacije",
+  "sud_d_safety": "Bezbednost",
+  "sud_d_security": "Bezbednost"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
+ "source_sha256": "6253de3e28c11365525ed81e02cff65d0e15f437d8fc8a8b658175005f21baba",
  "texts": {
   "stu_affects": "Afeta",
   "stu_all_normal": "Todos os serviços estão a funcionar normalmente.",
@@ -95,6 +95,18 @@
   "stu_x_done": "Renovámos o certificado e verificámos cada região.",
   "stu_x_effect": "Os novos inícios de sessão falharam. Os dispositivos com sessão já iniciada continuaram a funcionar.",
   "title": "Página de estado dos serviços",
-  "stu_mine": "O que segue"
+  "stu_mine": "O que segue",
+  "stu_sc_title": "Como cumprimos as nossas promessas",
+  "stu_sc_note": "Contado pelo sistema, nunca escrito à mão. Só contam as promessas já vencidas, e um mês em que falhámos fica aqui.",
+  "stu_sc_m_support": "Uma pessoa responde a tempo a um pedido de apoio",
+  "stu_sc_m_safety": "Uma pessoa analisa a tempo uma denúncia de segurança",
+  "stu_sc_m_wrong": "Uma resposta errada é verificada a tempo",
+  "stu_sc_m_review": "O que aconteceu é publicado a tempo",
+  "stu_sc_working": "Os nossos serviços funcionavam",
+  "stu_sc_kept": "{kept} de {n} cumpridas ({percent}%)",
+  "stu_sc_few": "Menos de 5, por isso não se mostra um valor",
+  "stu_sc_none": "Nada vencia",
+  "stu_sc_more": "Mostrar meses anteriores",
+  "stu_sc_less": "Mostrar só este mês"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
+ "source_sha256": "6253de3e28c11365525ed81e02cff65d0e15f437d8fc8a8b658175005f21baba",
  "texts": {
   "stu_affects": "Memengaruhi",
   "stu_all_normal": "Semua layanan berjalan normal.",
@@ -95,6 +95,18 @@
   "stu_x_done": "Kami memperbarui sertifikat dan memeriksa setiap wilayah.",
   "stu_x_effect": "Upaya masuk baru gagal. Perangkat yang sudah masuk tetap berfungsi.",
   "title": "Halaman status layanan",
-  "stu_mine": "Yang Anda ikuti"
+  "stu_mine": "Yang Anda ikuti",
+  "stu_sc_title": "Seberapa baik kami menepati janji",
+  "stu_sc_note": "Dihitung oleh sistem, tidak pernah diketik. Hanya janji yang sudah jatuh tempo yang dihitung, dan bulan yang meleset tetap ada di sini.",
+  "stu_sc_m_support": "Seseorang menjawab permintaan bantuan tepat waktu",
+  "stu_sc_m_safety": "Seseorang memeriksa laporan keamanan tepat waktu",
+  "stu_sc_m_wrong": "Jawaban yang salah diperiksa tepat waktu",
+  "stu_sc_m_review": "Apa yang terjadi diterbitkan tepat waktu",
+  "stu_sc_working": "Layanan kami berjalan",
+  "stu_sc_kept": "{kept} dari {n} ditepati ({percent}%)",
+  "stu_sc_few": "Kurang dari 5, jadi angka tidak ditampilkan",
+  "stu_sc_none": "Tidak ada yang jatuh tempo",
+  "stu_sc_more": "Tampilkan bulan sebelumnya",
+  "stu_sc_less": "Tampilkan bulan ini saja"
  }
 }

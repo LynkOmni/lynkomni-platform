@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "876da427710ca68a4c1366124e7159c342851ce443448c5e40a7bcb765fc6a9c",
+ "source_sha256": "e43da23e77ab65818d85adf05733c812548d5d9b05f83e3c4ff9e48af023764a",
  "texts": {
   "lb_add": "Rész hozzáadása",
   "lb_all": "Minden téma",
@@ -212,7 +212,7 @@
   "lb_s1_l3": "Hívd meg a csapatodat, és mindenki a saját PIN kódjával lép be.",
   "lb_s1_p1": "Mostantól minden üzlet egy helyről értékesíthet a pultnál és online. A kasszánál történő eladás és a Storefront felől érkező rendelés ugyanazokat a termékeket, árakat és készletet használja, így semmit sem kell kétszer beírni.",
   "lb_s1_p2": "Ha kiesik az internet, a kassza tovább működik. Az eladások biztonságban várnak az eszközön, és amint visszatér a kapcsolat, elmennek. Semmi sem vész el, és senki sem vár a pultnál.",
-  "lb_s1_p3": "A csomagok ingyen indulnak. A legtöbb üzlet által választott csomag itt látható, élőben olvasva az árlistánkból, így ez a bejegyzés sosem mutat régi árat.",
+  "lb_s1_p3": "A csomagok ingyen indulnak. Egy csomag ára itt látható, élőben olvasva az árlistánkból, így ez a bejegyzés sosem mutat régi árat.",
   "lb_s1_title": "A LynkPOS a pultnál és online is egy helyről értékesít",
   "lb_s2_desc": "Minden eladás, számla és fizetés magától megérkezik a LynkAcc rendszerbe, a megfelelő számlára, így a könyveid készen állnak, amikor te is.",
   "lb_s2_h1": "Miért fontos ez",

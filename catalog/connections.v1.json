@@ -1631,10 +1631,10 @@
    "from": "lynkmotion_land",
    "to": "lynkmap",
    "what": "Vehicles, routes and stops are drawn on LynkMap, and routes keep to the vehicle's size and the road news",
-   "events": [],
-   "planned_events": [
+   "events": [
     "PlaceNameChanged"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "7B"
   },
@@ -1643,10 +1643,10 @@
    "from": "lynkmotion_sea",
    "to": "lynkmap",
    "what": "Voyages and ports are drawn on LynkMap; it is advisory and never a chart",
-   "events": [],
-   "planned_events": [
+   "events": [
     "PlaceNameChanged"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "7B"
   },
@@ -1655,10 +1655,10 @@
    "from": "lynkmotion_air",
    "to": "lynkmap",
    "what": "Flights and airfields are drawn on LynkMap; it is advisory and never a chart",
-   "events": [],
-   "planned_events": [
+   "events": [
     "PlaceNameChanged"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "7B"
   },
@@ -1667,10 +1667,10 @@
    "from": "lynktrace",
    "to": "lynkmap",
    "what": "A parcel's legs, hand-overs and doors use LynkMap's places and addresses; the receiver sees only a share of the trip",
-   "events": [],
-   "planned_events": [
+   "events": [
     "PlaceNameChanged"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "7B"
   },
@@ -1679,10 +1679,10 @@
    "from": "lynkguard",
    "to": "lynkmap",
    "what": "Zones and a recovery are drawn on LynkMap",
-   "events": [],
-   "planned_events": [
+   "events": [
     "PlaceNameChanged"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "7B"
   },
@@ -1691,10 +1691,10 @@
    "from": "lynksentry",
    "to": "lynkmap",
    "what": "The control room and the patrols are drawn on LynkMap",
-   "events": [],
-   "planned_events": [
+   "events": [
     "PlaceNameChanged"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "7B"
   },
@@ -1703,10 +1703,10 @@
    "from": "lynkcrm",
    "to": "lynkmap",
    "what": "Customers near you and sales areas on LynkMap, from the addresses customers agreed to give",
-   "events": [],
-   "planned_events": [
+   "events": [
     "PlaceNameChanged"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "7B"
   },
@@ -1715,10 +1715,10 @@
    "from": "lynkstock",
    "to": "lynkmap",
    "what": "Stock by place and the way between warehouses",
-   "events": [],
-   "planned_events": [
+   "events": [
     "PlaceNameChanged"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "7B"
   },
@@ -1727,10 +1727,10 @@
    "from": "lynkstat",
    "to": "lynkmap",
    "what": "Sales by area as a heat map; an area with fewer than five customers is hidden",
-   "events": [],
-   "planned_events": [
+   "events": [
     "PlaceNameChanged"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "7B"
   },
@@ -1740,11 +1740,10 @@
    "to": "lynkmap",
    "what": "A place, a meeting point or a shared position that ends is sent as a card",
    "events": [
-    "ConversationCardSent"
-   ],
-   "planned_events": [
+    "ConversationCardSent",
     "PlaceNameChanged"
    ],
+   "planned_events": [],
    "consent": "person",
    "build_section": "7B"
   },
@@ -1753,10 +1752,10 @@
    "from": "lynkassist",
    "to": "lynkmap",
    "what": "LynkAssist answers from the map and drafts areas and day plans; a person saves them",
-   "events": [],
-   "planned_events": [
+   "events": [
     "PlaceNameChanged"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "7B"
   },
@@ -1765,10 +1764,10 @@
    "from": "lynksurvey",
    "to": "lynkmap",
    "what": "Answers by branch and area, from five up",
-   "events": [],
-   "planned_events": [
+   "events": [
     "PlaceNameChanged"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "7B"
   },
@@ -1777,10 +1776,10 @@
    "from": "lynkattend",
    "to": "lynkmap",
    "what": "A place of work and its door for signing in; the position itself is never kept",
-   "events": [],
-   "planned_events": [
+   "events": [
     "PlaceNameChanged"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "7B"
   },
@@ -1789,10 +1788,10 @@
    "from": "lynkqueue",
    "to": "lynkmap",
    "what": "Leave now: the travel time beside the waiting time",
-   "events": [],
-   "planned_events": [
+   "events": [
     "PlaceNameChanged"
    ],
+   "planned_events": [],
    "consent": "person",
    "build_section": "7B"
   },
@@ -1801,10 +1800,10 @@
    "from": "lynkbooking",
    "to": "lynkmap",
    "what": "Bookings nearby, the way there and the right entrance",
-   "events": [],
-   "planned_events": [
+   "events": [
     "PlaceNameChanged"
    ],
+   "planned_events": [],
    "consent": "person",
    "build_section": "8"
   },
@@ -1813,10 +1812,10 @@
    "from": "lynkjobs",
    "to": "lynkmap",
    "what": "Jobs near home with the real travel time",
-   "events": [],
-   "planned_events": [
+   "events": [
     "PlaceNameChanged"
    ],
+   "planned_events": [],
    "consent": "person",
    "build_section": "8B"
   },
@@ -1825,10 +1824,10 @@
    "from": "lynkessential",
    "to": "lynkmap",
    "what": "Agent points, bill shops and top-up places nearby, open now",
-   "events": [],
-   "planned_events": [
+   "events": [
     "PlaceNameChanged"
    ],
+   "planned_events": [],
    "consent": "none",
    "build_section": "9"
   },
@@ -1837,10 +1836,10 @@
    "from": "lynkcctv",
    "to": "lynkmap",
    "what": "Cameras of one's own sites on the map, never anyone else's",
-   "events": [],
-   "planned_events": [
+   "events": [
     "PlaceNameChanged"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "9"
   },
@@ -1849,10 +1848,10 @@
    "from": "lynkgate",
    "to": "lynkmap",
    "what": "Gates, tolls and parking on the way and at the door",
-   "events": [],
-   "planned_events": [
+   "events": [
     "PlaceNameChanged"
    ],
+   "planned_events": [],
    "consent": "none",
    "build_section": "9"
   },
@@ -1861,10 +1860,10 @@
    "from": "lynkschool",
    "to": "lynkmap",
    "what": "School buses and the way to school; a child is never followed",
-   "events": [],
-   "planned_events": [
+   "events": [
     "PlaceNameChanged"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "9B"
   },
@@ -1873,10 +1872,10 @@
    "from": "lynkproperty",
    "to": "lynkmap",
    "what": "Homes on the map, the exact door only after the viewing is agreed",
-   "events": [],
-   "planned_events": [
+   "events": [
     "PlaceNameChanged"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "9B"
   },
@@ -1897,10 +1896,10 @@
    "from": "lynkinv",
    "to": "lynkmap",
    "what": "Addresses follow a renamed street on the next invoice; an issued one never changes",
-   "events": [],
-   "planned_events": [
+   "events": [
     "PlaceNameChanged"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "7B"
   },
@@ -1909,10 +1908,10 @@
    "from": "lynkhr",
    "to": "lynkmap",
    "what": "Places of work and travel between them; never where a person is",
-   "events": [],
-   "planned_events": [
+   "events": [
     "PlaceNameChanged"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "7B"
   },
@@ -1921,10 +1920,10 @@
    "from": "lynkproject",
    "to": "lynkmap",
    "what": "Sites and areas of a project on the map",
-   "events": [],
-   "planned_events": [
+   "events": [
     "PlaceNameChanged"
    ],
+   "planned_events": [],
    "consent": "merchant",
    "build_section": "7B"
   },
@@ -1933,10 +1932,10 @@
    "from": "lynkvote",
    "to": "lynkmap",
    "what": "Polling places, their doors and the way there; never who went",
-   "events": [],
-   "planned_events": [
+   "events": [
     "PlaceNameChanged"
    ],
+   "planned_events": [],
    "consent": "none",
    "build_section": "7"
   },

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
+ "source_sha256": "6253de3e28c11365525ed81e02cff65d0e15f437d8fc8a8b658175005f21baba",
  "texts": {
   "stu_affects": "Betreft",
   "stu_all_normal": "Alle diensten werken normaal.",
@@ -95,6 +95,18 @@
   "stu_x_done": "We hebben het certificaat vernieuwd en elke regio gecontroleerd.",
   "stu_x_effect": "Nieuwe aanmeldingen mislukten. Apparaten die al waren ingelogd bleven werken.",
   "title": "Statuspagina van de diensten",
-  "stu_mine": "Wat u volgt"
+  "stu_mine": "Wat u volgt",
+  "stu_sc_title": "Hoe goed we onze beloften nakomen",
+  "stu_sc_note": "Geteld door het systeem, nooit ingetypt. Alleen beloften die al verlopen zijn tellen mee, en een gemiste maand blijft hier staan.",
+  "stu_sc_m_support": "Een mens beantwoordt een hulpvraag op tijd",
+  "stu_sc_m_safety": "Een mens bekijkt een veiligheidsmelding op tijd",
+  "stu_sc_m_wrong": "Een fout antwoord wordt op tijd nagekeken",
+  "stu_sc_m_review": "Wat er gebeurde wordt op tijd gepubliceerd",
+  "stu_sc_working": "Onze diensten werkten",
+  "stu_sc_kept": "{kept} van {n} nagekomen ({percent}%)",
+  "stu_sc_few": "Minder dan 5, dus er wordt geen cijfer getoond",
+  "stu_sc_none": "Er liep niets af",
+  "stu_sc_more": "Eerdere maanden tonen",
+  "stu_sc_less": "Alleen deze maand tonen"
  }
 }
