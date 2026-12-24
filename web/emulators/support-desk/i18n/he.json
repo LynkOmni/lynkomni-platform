@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "84c1ccf6860790fd8c26b4db70ebbc392766e36f5d43f597123af463b66f8b12",
+ "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
  "texts": {
   "role_support_agent": "סוכן",
   "role_support_lead": "ראש צוות",
@@ -45,7 +45,6 @@
   "sud_others": "בקשות אחרות של האדם הזה",
   "sud_resolve": "פתרון עד",
   "sud_solve": "לסמן כנפתרה",
-  "sud_suggested": "הצעה של LynkAssist",
   "sud_t_account": "החשבון שלי או הכניסה",
   "sud_t_ads": "מודעה",
   "sud_t_billing": "התוכנית או החיוב שלי",

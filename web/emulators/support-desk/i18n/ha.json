@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "84c1ccf6860790fd8c26b4db70ebbc392766e36f5d43f597123af463b66f8b12",
+ "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
  "texts": {
   "role_support_agent": "Wakili",
   "role_support_lead": "Shugaban ƙungiya",
@@ -45,7 +45,6 @@
   "sud_others": "Sauran buƙatun wannan mutum",
   "sud_resolve": "A warware kafin",
   "sud_solve": "Yi alama an warware",
-  "sud_suggested": "Shawarar LynkAssist",
   "sud_t_account": "Asusuna ko shiga",
   "sud_t_ads": "Wata talla",
   "sud_t_billing": "Tsarina ko kuɗin da ake bi na",

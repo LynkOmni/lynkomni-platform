@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "Asusu",
   "action_add": "Ƙara na farko",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "Aika zuwa LynkSupport",
   "emk_fx_person": "Mutum zai amsa maka a LynkSupport.",
   "emk_fx_title": "Gyara wannan",
-  "emk_fx_report": "Kai rahoton matsala"
+  "emk_fx_report": "Kai rahoton matsala",
+  "spm_received": "Mun karɓi buƙatarka",
+  "spm_number": "Lambar buƙatarka ita ce {id}. Mutum zai amsa kafin {when}.",
+  "spm_answered": "{name} ya amsa buƙatarka",
+  "spm_solved": "An warware buƙatarka",
+  "spm_again": "Ba a warware ba? Sake rubutawa cikin kwanaki {days} kuma za ta sake buɗewa.",
+  "spm_reason": "Ka sami wannan saboda ka nemi taimako daga LynkSupport.",
+  "msg_assistant": "Mataimaki, ba mutum ba",
+  "spm_open": "Buƙatunka"
  }
 }

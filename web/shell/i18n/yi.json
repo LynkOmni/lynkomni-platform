@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "חשבון",
   "action_add": "לייגט צו דעם ערשטן",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "שיקט צו LynkSupport",
   "emk_fx_person": "אַ מענטש ענטפֿערט אײַך אין LynkSupport.",
   "emk_fx_title": "פֿאַרריכטן דאָס",
-  "emk_fx_report": "מעלדט אַ פּראָבלעם"
+  "emk_fx_report": "מעלדט אַ פּראָבלעם",
+  "spm_received": "מיר האָבן באַקומען אײַער בקשה",
+  "spm_number": "דער נומער פֿון אײַער בקשה איז {id}. אַ מענטש ענטפֿערט ביז {when}.",
+  "spm_answered": "{name} האָט געענטפֿערט אויף אײַער בקשה",
+  "spm_solved": "אײַער בקשה איז געלייזט",
+  "spm_again": "נישט געלייזט? שרײַבט ווידער אין משך פֿון {days} טעג און זי עפֿנט זיך נאָך אַ מאָל.",
+  "spm_reason": "איר באַקומט דאָס ווײַל איר האָט געבעטן הילף בײַ LynkSupport.",
+  "msg_assistant": "געהילף, נישט קיין מענטש",
+  "spm_open": "אײַערע בקשות"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "84c1ccf6860790fd8c26b4db70ebbc392766e36f5d43f597123af463b66f8b12",
+ "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
  "texts": {
   "role_support_agent": "استازی",
   "role_support_lead": "د ټیم مشر",
@@ -45,7 +45,6 @@
   "sud_others": "د دې کس نورې غوښتنې",
   "sud_resolve": "تر دې مخکې حل",
   "sud_solve": "حل شوې نښه کول",
-  "sud_suggested": "د LynkAssist وړاندیز",
   "sud_t_account": "زما حساب یا ننوتل",
   "sud_t_ads": "یو اعلان",
   "sud_t_billing": "زما پلان یا بل",

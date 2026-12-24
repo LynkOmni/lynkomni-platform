@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "Λογαριασμός",
   "action_add": "Προσθήκη του πρώτου",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "Αποστολή στο LynkSupport",
   "emk_fx_person": "Ένας άνθρωπος σας απαντά στο LynkSupport.",
   "emk_fx_title": "Διόρθωση",
-  "emk_fx_report": "Αναφέρετε ένα πρόβλημα"
+  "emk_fx_report": "Αναφέρετε ένα πρόβλημα",
+  "spm_received": "Λάβαμε το αίτημά σας",
+  "spm_number": "Ο αριθμός του αιτήματός σας είναι {id}. Ένας άνθρωπος απαντά έως {when}.",
+  "spm_answered": "Απάντηση στο αίτημά σας από: {name}",
+  "spm_solved": "Το αίτημά σας λύθηκε",
+  "spm_again": "Δεν λύθηκε; Γράψτε ξανά μέσα σε {days} ημέρες και θα ανοίξει πάλι.",
+  "spm_reason": "Το λαμβάνετε επειδή ζητήσατε βοήθεια από το LynkSupport.",
+  "msg_assistant": "Βοηθός, όχι άνθρωπος",
+  "spm_open": "Τα αιτήματά σας"
  }
 }

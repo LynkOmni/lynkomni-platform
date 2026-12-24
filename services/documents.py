@@ -88,12 +88,28 @@ def receipt_html(platform, merchant, invoice_id, payment_index, theme="light", p
     return _page("Receipt", body)
 
 
-def email_html(subject, paragraphs, theme="light"):
-    """A plain notice email: logo on top, wordmark in the footer. Never both marks side by side."""
+SPEAKERS = {"assistant": "LynkAssist", "support": "LynkSupport"}
+
+
+def _speaker(speaker, theme, agent, marked):
+    """Who speaks in an email (CHAT IDENTITY, blueprint 119): the picture from the brand release's email images with the name beside it.
+    LynkAssist always says it is an assistant (marked, the reader's own words for it); a helper shows by display name with LynkSupport."""
+    if speaker not in SPEAKERS: raise ValueError("only LynkAssist and LynkSupport have a picture")
+    if speaker == "assistant" and (not marked or agent): raise ValueError("LynkAssist always says it is an assistant and is never a person")
+    rel = "email/picture-assistant.png" if speaker == "assistant" else f"email/picture-support-{theme}.png"
+    with open(brand.raster(rel), "rb") as f: uri = "data:image/png;base64," + base64.b64encode(f.read()).decode("ascii")
+    name = SPEAKERS[speaker] if not agent else f"{agent} · {SPEAKERS[speaker]}"
+    return f'<p><img src="{uri}" alt="" width="44" height="44" style="border-radius:50%;vertical-align:middle"> <strong>{_esc(name)}</strong>{f" · {_esc(marked)}" if marked else ""}</p>'
+
+
+def email_html(subject, paragraphs, theme="light", speaker=None, agent=None, marked=None, lang="en"):
+    """A plain notice email: logo on top, wordmark in the footer, never both marks side by side. speaker: "assistant" or "support" when
+    LynkAssist or LynkSupport speaks (catalog/messages.v1.json speaker); their picture and name stand under the logo."""
     head = _png_img(brand.choose_asset("email-header"), theme, 32)
     foot = _png_img(brand.choose_asset("email-footer"), theme, 16)
-    body = (f'<header>{head}</header><h1>{_esc(subject)}</h1>' + "".join(f"<p>{_esc(t)}</p>" for t in paragraphs) + f'<footer>{foot}</footer>')
-    return _page(subject, body)
+    who = _speaker(speaker, theme, agent, marked) if speaker else ""
+    body = (f'<header>{head}</header>{who}<h1>{_esc(subject)}</h1>' + "".join(f"<p>{_esc(t)}</p>" for t in paragraphs) + f'<footer>{foot}</footer>')
+    return _page(subject, body, lang)
 
 
 def _qty(milli):

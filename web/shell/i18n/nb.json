@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Legg til den første",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "Send til LynkSupport",
   "emk_fx_person": "Et menneske svarer deg i LynkSupport.",
   "emk_fx_title": "Fiks dette",
-  "emk_fx_report": "Meld fra om et problem"
+  "emk_fx_report": "Meld fra om et problem",
+  "spm_received": "Vi har fått forespørselen din",
+  "spm_number": "Nummeret på forespørselen er {id}. Et menneske svarer innen {when}.",
+  "spm_answered": "{name} har svart på forespørselen din",
+  "spm_solved": "Forespørselen din er løst",
+  "spm_again": "Ikke løst? Skriv igjen innen {days} dager, så åpnes den på nytt.",
+  "spm_reason": "Du får dette fordi du ba LynkSupport om hjelp.",
+  "msg_assistant": "Assistent, ikke et menneske",
+  "spm_open": "Henvendelsene dine"
  }
 }

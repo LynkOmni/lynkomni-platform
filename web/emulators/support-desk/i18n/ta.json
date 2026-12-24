@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "84c1ccf6860790fd8c26b4db70ebbc392766e36f5d43f597123af463b66f8b12",
+ "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
  "texts": {
   "role_support_agent": "முகவர்",
   "role_support_lead": "குழுத் தலைவர்",
@@ -45,7 +45,6 @@
   "sud_others": "இவரின் மற்ற கோரிக்கைகள்",
   "sud_resolve": "தீர்வுக் கெடு",
   "sud_solve": "தீர்க்கப்பட்டதாகக் குறி",
-  "sud_suggested": "LynkAssist பரிந்துரை",
   "sud_t_account": "என் கணக்கு அல்லது உள்நுழைவு",
   "sud_t_ads": "ஒரு விளம்பரம்",
   "sud_t_billing": "என் திட்டம் அல்லது பில்",

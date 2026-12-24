@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "84c1ccf6860790fd8c26b4db70ebbc392766e36f5d43f597123af463b66f8b12",
+ "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
  "texts": {
   "role_support_agent": "ۋاكالەتچى",
   "role_support_lead": "گۇرۇپپا باشلىقى",
@@ -45,7 +45,6 @@
   "sud_others": "بۇ كىشىنىڭ باشقا تەلەپلىرى",
   "sud_resolve": "ھەل قىلىش مۇددىتى",
   "sud_solve": "ھەل بولدى دەپ بەلگە قويۇش",
-  "sud_suggested": "LynkAssist نىڭ تەكلىپى",
   "sud_t_account": "ھېساباتىم ياكى كىرىش",
   "sud_t_ads": "بىر ئېلان",
   "sud_t_billing": "پىلانىم ياكى ھېسابىم",

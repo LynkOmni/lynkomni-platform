@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "Tài khoản",
   "action_add": "Thêm mục đầu tiên",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "Gửi đến LynkSupport",
   "emk_fx_person": "Có người trả lời bạn trong LynkSupport.",
   "emk_fx_title": "Sửa lỗi này",
-  "emk_fx_report": "Báo cáo sự cố"
+  "emk_fx_report": "Báo cáo sự cố",
+  "spm_received": "Chúng tôi đã nhận yêu cầu của bạn",
+  "spm_number": "Số yêu cầu của bạn là {id}. Có người trả lời trước {when}.",
+  "spm_answered": "{name} đã trả lời yêu cầu của bạn",
+  "spm_solved": "Yêu cầu của bạn đã được giải quyết",
+  "spm_again": "Chưa giải quyết xong? Viết lại trong vòng {days} ngày và yêu cầu sẽ mở lại.",
+  "spm_reason": "Bạn nhận được thư này vì đã nhờ LynkSupport trợ giúp.",
+  "msg_assistant": "Trợ lý, không phải người thật",
+  "spm_open": "Yêu cầu của bạn"
  }
 }

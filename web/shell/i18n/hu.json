@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "Fiók",
   "action_add": "Az első hozzáadása",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "Küldés a LynkSupportnak",
   "emk_fx_person": "Egy ember válaszol Önnek a LynkSupportban.",
   "emk_fx_title": "Javítás",
-  "emk_fx_report": "Probléma bejelentése"
+  "emk_fx_report": "Probléma bejelentése",
+  "spm_received": "Megkaptuk a kérését",
+  "spm_number": "A kérése száma: {id}. Egy ember eddig válaszol: {when}.",
+  "spm_answered": "{name} válaszolt a kérésére",
+  "spm_solved": "A kérése megoldódott",
+  "spm_again": "Nem oldódott meg? Írjon újra {days} napon belül, és ismét megnyílik.",
+  "spm_reason": "Azért kapja ezt, mert segítséget kért a LynkSupporttól.",
+  "msg_assistant": "Asszisztens, nem ember",
+  "spm_open": "Az Ön kérései"
  }
 }

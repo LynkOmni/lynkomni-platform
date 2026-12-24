@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "Уліковы запіс",
   "action_add": "Дадаць першы",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "Адправіць у LynkSupport",
   "emk_fx_person": "Чалавек адкажа вам у LynkSupport.",
   "emk_fx_title": "Выправіць гэта",
-  "emk_fx_report": "Паведаміць пра праблему"
+  "emk_fx_report": "Паведаміць пра праблему",
+  "spm_received": "Мы атрымалі ваш запыт",
+  "spm_number": "Нумар вашага запыту: {id}. Чалавек адкажа да {when}.",
+  "spm_answered": "{name}: ёсць адказ на ваш запыт",
+  "spm_solved": "Ваш запыт вырашаны",
+  "spm_again": "Не вырашана? Напішыце зноў на працягу {days} дзён, і ён адкрыецца.",
+  "spm_reason": "Вы атрымалі гэта, бо прасілі дапамогі ў LynkSupport.",
+  "msg_assistant": "Памочнік, не чалавек",
+  "spm_open": "Вашы звароты"
  }
 }

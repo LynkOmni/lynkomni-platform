@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "Account",
   "action_add": "Voeg de eerste toe",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "Naar LynkSupport sturen",
   "emk_fx_person": "Een mens antwoordt u in LynkSupport.",
   "emk_fx_title": "Dit oplossen",
-  "emk_fx_report": "Meld een probleem"
+  "emk_fx_report": "Meld een probleem",
+  "spm_received": "We hebben uw verzoek",
+  "spm_number": "Uw verzoeknummer is {id}. Een mens antwoordt vóór {when}.",
+  "spm_answered": "{name} heeft uw verzoek beantwoord",
+  "spm_solved": "Uw verzoek is opgelost",
+  "spm_again": "Niet opgelost? Schrijf binnen {days} dagen opnieuw en het gaat weer open.",
+  "spm_reason": "U krijgt dit omdat u LynkSupport om hulp vroeg.",
+  "msg_assistant": "Assistent, geen mens",
+  "spm_open": "Uw vragen"
  }
 }

@@ -30,7 +30,7 @@
 .sud-side, .sud-main, .sud-sec { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .sud-main h2, .sud-sec h2 { margin: 0; font: 700 16px var(--font-heading); color: var(--text-primary); overflow-wrap: anywhere; }
 .sud-n { font-weight: 600; color: var(--text-secondary); }
-.sud-main p, .sud-sec p { margin: 0; color: var(--text-primary); overflow-wrap: anywhere; }
+.sud-main p:not(.ch-line), .sud-sec p { margin: 0; color: var(--text-primary); overflow-wrap: anywhere; }
 .sud-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); overflow: hidden; }
 .sud-list li + li { border-block-start: 1px solid var(--border-subtle); }
 .sud-item { inline-size: 100%; min-height: 48px; padding: 10px 12px; border: 0; background: transparent; color: var(--text-primary); font: 400 14px/1.4 var(--font-body); text-align: start; cursor: pointer; display: flex; flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
@@ -47,7 +47,6 @@
 .sud-fill { display: block; block-size: 8px; border-radius: var(--radius-pill); background: var(--brand-primary); }
 .sud-fill.sud-at_risk { background: var(--status-warning-text); } .sud-fill.sud-missed { background: var(--status-danger-text); } .sud-fill.sud-met { background: var(--status-success-text); }
 .sud-block h3 { margin: 0; font: 700 15px var(--font-heading); color: var(--text-primary); }
-.sud-tip { padding: 10px 12px; border-radius: var(--radius-card); background: var(--brand-subtle); display: flex; flex-direction: column; gap: 8px; }
 .sud-acts { display: flex; flex-wrap: wrap; gap: 8px; }
 .sud-only { font-size: 13px; }
 .sud-noted { padding: 8px 10px; border-radius: var(--radius-small); background: var(--bg-subtle); }
@@ -55,8 +54,9 @@
 .sud-log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--text-primary); }
 .sud-log li { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 12px; overflow-wrap: anywhere; }
 .sud-item:focus-visible, .sud-main input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
-.sud-talk .ch-msg.out .ch-meta, .sud-talk .ch-msg.out .ch-more, .sud-talk .ch-help .lpl, .sud-tip .lpl { color: var(--text-primary); }
+.sud-talk .ch-msg.out .ch-meta, .sud-talk .ch-msg.out .ch-more, .sud-talk .ch-help .lpl { color: var(--text-primary); }
 .sud-talk .ch-compose { row-gap: 8px; }
+.sud-talk .ch-thread { flex: none; overflow: visible; } .sud-talk .ch-msgs { min-block-size: 200px; max-block-size: 380px; overflow-y: auto; }   /* the conversation has its own room and opens at its end */
 
 /* Answers people said are wrong (ts/src/wrongview.ts) */
 .aw-desk { display: flex; flex-direction: column; gap: 12px; margin-block-end: 16px; }

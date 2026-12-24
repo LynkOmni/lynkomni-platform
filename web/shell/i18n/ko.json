@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "계정",
   "action_add": "첫 항목 추가",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "LynkSupport에 보내기",
   "emk_fx_person": "LynkSupport에서 사람이 답변해 드립니다.",
   "emk_fx_title": "문제 해결",
-  "emk_fx_report": "문제 신고"
+  "emk_fx_report": "문제 신고",
+  "spm_received": "요청을 접수했습니다",
+  "spm_number": "요청 번호는 {id}입니다. {when}까지 사람이 답변해 드립니다.",
+  "spm_answered": "{name} 님이 요청에 답변했습니다",
+  "spm_solved": "요청이 해결되었습니다",
+  "spm_again": "해결되지 않았나요? {days}일 안에 다시 쓰시면 다시 열립니다.",
+  "spm_reason": "LynkSupport에 도움을 요청하셔서 보내 드리는 메시지입니다.",
+  "msg_assistant": "도우미, 사람이 아닙니다",
+  "spm_open": "내 요청"
  }
 }

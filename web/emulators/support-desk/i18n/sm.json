@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "84c1ccf6860790fd8c26b4db70ebbc392766e36f5d43f597123af463b66f8b12",
+ "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
  "texts": {
   "role_support_agent": "Sui",
   "role_support_lead": "Taʻitaʻi o le ʻau",
@@ -45,7 +45,6 @@
   "sud_others": "Isi talosaga a lenei tagata",
   "sud_resolve": "Foʻia ae leʻi",
   "sud_solve": "Faʻailoga ua foʻia",
-  "sud_suggested": "Fautuaga a LynkAssist",
   "sud_t_account": "Laʻu teugātupe poʻo le saini i totonu",
   "sud_t_ads": "O se faʻasalalauga",
   "sud_t_billing": "Laʻu fuafuaga poʻo le pili",

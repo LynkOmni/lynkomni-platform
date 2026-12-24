@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "መለያ",
   "action_add": "የመጀመሪያውን ያክሉ",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "ወደ LynkSupport ላክ",
   "emk_fx_person": "ሰው በLynkSupport ውስጥ ይመልስልዎታል።",
   "emk_fx_title": "ይህን አስተካክል",
-  "emk_fx_report": "ችግር ሪፖርት ያድርጉ"
+  "emk_fx_report": "ችግር ሪፖርት ያድርጉ",
+  "spm_received": "ጥያቄዎ ደርሶናል",
+  "spm_number": "የጥያቄዎ ቁጥር {id} ነው። ሰው እስከ {when} ድረስ ይመልሳል።",
+  "spm_answered": "{name} ለጥያቄዎ መልስ ሰጥተዋል",
+  "spm_solved": "ጥያቄዎ ተፈትቷል",
+  "spm_again": "አልተፈታም? በ{days} ቀናት ውስጥ እንደገና ይጻፉ፣ እንደገና ይከፈታል።",
+  "spm_reason": "ይህ የደረሰዎት ከLynkSupport እገዛ ስለጠየቁ ነው።",
+  "msg_assistant": "ረዳት፣ ሰው አይደለም",
+  "spm_open": "ጥያቄዎችዎ"
  }
 }

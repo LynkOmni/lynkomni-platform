@@ -121,3 +121,32 @@ export function brandMark(places: BrandPlaces, place: string, dark: boolean, cls
   const m = markFor(places, place, dark, widthPx);
   return `<span class="${cls}" role="img" aria-label="LynkOmni" data-brand-place="${place}" data-brand-asset="${m.asset}">${m.svg}</span>`;
 }
+
+/** The two profile pictures a chat ever shows (CHAT IDENTITY, master blueprint 119; brand places assistant-profile-picture and
+ *  support-profile-picture), as the build hands them over from the vendored release: LynkAssist's picture (the same in both
+ *  themes) with its small-size version, and LynkSupport's (the emblem on a disc, each theme its own) with its small-size
+ *  version. Screens say who and how big; never a file name here. */
+export interface IdentityPictures {
+  assistant: { full: string; small: string; smallAtOrBelowPx: number; name: string };
+  support: { light: { full: string; small: string }; dark: { full: string; small: string }; smallAtOrBelowPx: number; name: string };
+}
+let PIC_SEQ = 0;
+/** One profile picture as inline SVG. A drawing that carries its own gradient gets a fresh id each time, so a copy on a hidden
+ *  screen can never leave a visible one without its fill. */
+export function identityPictureSvg(p: IdentityPictures, who: "assistant" | "support", sizePx: number, dark: boolean): string {
+  const small = sizePx <= p[who].smallAtOrBelowPx;
+  const svg = who === "assistant" ? (small ? p.assistant.small : p.assistant.full) : p.support[dark ? "dark" : "light"][small ? "small" : "full"];
+  if (!svg.includes("lynk-assist-disc")) return svg;
+  const n = ++PIC_SEQ;
+  return svg.replace(/lynk-assist-disc(-small)?/g, (m) => `${m}-${n}`);
+}
+/** The pictures the page was built with, set once (ts/src/chatview.ts setChatPictures does it for a page that has a chat), so a
+ *  notification or an email can carry the same two pictures. */
+let PAGE_PICS: IdentityPictures | null = null;
+export function setIdentityPictures(p: IdentityPictures | null | undefined): void { PAGE_PICS = p ?? null; }
+/** One of the two pictures in both themes, for the page's theme to show its own; empty when the page was built without them. */
+export function identityMark(who: "assistant" | "support", sizePx: number): string {
+  if (!PAGE_PICS) return "";
+  const p = PAGE_PICS, one = (dark: boolean): string => identityPictureSvg(p, who, sizePx, dark);
+  return `<span class="idpic" data-who="${who}" data-brand-place="${who}-profile-picture" data-size="${sizePx}" aria-hidden="true">${who === "assistant" ? one(false) : `<span class="on-light">${one(false)}</span><span class="on-dark">${one(true)}</span>`}</span>`;
+}

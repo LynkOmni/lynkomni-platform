@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "اڪائونٽ",
   "action_add": "پهريون شامل ڪريو",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "LynkSupport ڏانهن موڪليو",
   "emk_fx_person": "هڪ ماڻهو توهان کي LynkSupport ۾ جواب ڏيندو.",
   "emk_fx_title": "هي ٺيڪ ڪريو",
-  "emk_fx_report": "مسئلو ٻڌايو"
+  "emk_fx_report": "مسئلو ٻڌايو",
+  "spm_received": "توهان جي درخواست اسان کي ملي",
+  "spm_number": "توهان جي درخواست نمبر {id} آهي. هڪ ماڻهو {when} تائين جواب ڏيندو.",
+  "spm_answered": "{name} توهان جي درخواست جو جواب ڏنو",
+  "spm_solved": "توهان جي درخواست حل ٿي وئي",
+  "spm_again": "حل نه ٿي؟ {days} ڏينهن اندر ٻيهر لکو، اها ٻيهر کلندي.",
+  "spm_reason": "هي توهان کي ان ڪري مليو جو توهان LynkSupport کان مدد گهري هئي.",
+  "msg_assistant": "مددگار، انسان ناهي",
+  "spm_open": "توهان جون درخواستون"
  }
 }

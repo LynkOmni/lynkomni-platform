@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "অ্যাকাউন্ট",
   "action_add": "প্রথমটি যোগ করুন",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "LynkSupport-এ পাঠান",
   "emk_fx_person": "একজন মানুষ LynkSupport-এ আপনাকে উত্তর দেবেন।",
   "emk_fx_title": "এটি ঠিক করুন",
-  "emk_fx_report": "সমস্যা জানান"
+  "emk_fx_report": "সমস্যা জানান",
+  "spm_received": "আমরা আপনার অনুরোধ পেয়েছি",
+  "spm_number": "আপনার অনুরোধ নম্বর {id}। একজন মানুষ {when}-এর মধ্যে উত্তর দেবেন।",
+  "spm_answered": "{name} আপনার অনুরোধের উত্তর দিয়েছেন",
+  "spm_solved": "আপনার অনুরোধের সমাধান হয়েছে",
+  "spm_again": "সমাধান হয়নি? {days} দিনের মধ্যে আবার লিখুন, এটি আবার খুলবে।",
+  "spm_reason": "আপনি LynkSupport-এর কাছে সাহায্য চেয়েছেন বলে এটি পেয়েছেন।",
+  "msg_assistant": "সহকারী, কোনো মানুষ নয়",
+  "spm_open": "আপনার অনুরোধ"
  }
 }

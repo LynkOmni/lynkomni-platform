@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Ñawpaq kaqta yapay",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "LynkSupportman apachiy",
   "emk_fx_person": "Runam LynkSupportpi kutichisunki.",
   "emk_fx_title": "Kayta allichay",
-  "emk_fx_report": "Sasachakuyta willay"
+  "emk_fx_report": "Sasachakuyta willay",
+  "spm_received": "Mañakuyniykita chaskiyku",
+  "spm_number": "Mañakuyniykipa yupayninqa {id}. Huk runam {when} kama kutichisunki.",
+  "spm_answered": "{name} mañakuyniykita kutichin",
+  "spm_solved": "Mañakuyniyki allichasqaña",
+  "spm_again": "Manaraqchu allichasqa? {days} punchawpi huktawan qillqay, huktawanmi kichakunqa.",
+  "spm_reason": "Kayta chaskinki LynkSupportta yanapayta mañasqaykirayku.",
+  "msg_assistant": "Yanapaq, mana runachu",
+  "spm_open": "Mañakusqaykikuna"
  }
 }

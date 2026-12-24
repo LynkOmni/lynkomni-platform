@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "Compte",
   "action_add": "Ajouter le premier",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "Envoyer à LynkSupport",
   "emk_fx_person": "Une personne vous répond dans LynkSupport.",
   "emk_fx_title": "Corriger ceci",
-  "emk_fx_report": "Signaler un problème"
+  "emk_fx_report": "Signaler un problème",
+  "spm_received": "Nous avons reçu votre demande",
+  "spm_number": "Votre numéro de demande est {id}. Une personne répond avant {when}.",
+  "spm_answered": "{name} a répondu à votre demande",
+  "spm_solved": "Votre demande est résolue",
+  "spm_again": "Pas résolue ? Écrivez de nouveau sous {days} jours et elle se rouvre.",
+  "spm_reason": "Vous recevez ceci parce que vous avez demandé de l'aide à LynkSupport.",
+  "msg_assistant": "Assistant, pas une personne",
+  "spm_open": "Vos demandes"
  }
 }

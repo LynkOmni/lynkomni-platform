@@ -6,7 +6,8 @@
 import type { LiveSupport, SuCase, SuClock, SuDeskId } from "./supportlive.js";
 import type { SupportAutomations } from "./supportauto.js";
 import { threadHtml } from "./chatview.js";
-import type { ChatLook, ChatMsg } from "./chatview.js";
+import type { ChatLook } from "./chatview.js";
+import { supportTalk } from "./supporttalk.js";
 import type { ChatRegister } from "./chat.js";
 import { noticeHtml } from "./errorbox.js";
 import type { Notice } from "./errorbox.js";
@@ -61,15 +62,17 @@ function sudHistory(L: SudLook, c: SuCase): string {
 function sudCase(H: LiveSupport, A: SupportAutomations, L: SudLook, st: SudState): string {
   const c = st.open ? H.forHelper(st.me, st.open) : null; if (!c) return `<div class="sud-main"><p class="sud-none">${L.esc(L.t("sud_none"))}</p></div>`;
   const k = H.clocks(c.id, st.now)!, mine = c.helper === st.me && sudOpen(c), s = mine ? A.suggest(st.me, c.id, st.now) : null, notes = c.messages.filter((m) => m.from === "note");
-  const msgs: ChatMsg[] = c.messages.filter((m) => m.from !== "note").map((m, i) => ({ id: `${c.id}-${i}`, author: m.from === "assist" ? "assistant" : m.from === "person" ? "customer" : "staff", out: m.from === "helper", text: m.text, at: m.at, state: "accepted", times: { written: m.at } }));
-  const draft = sudDraft(s?.answer?.sentences ?? [], c.messages.map((m) => m.text)), tips = draft ? `<div class="sud-tip"><p><strong>${L.esc(L.t("sud_suggested"))}</strong></p><p>${L.esc(draft)}</p>${sudBtn(L, "sud:use", "sud_use", "ghost")}</div>` : "";
+  const { msgs } = supportTalk(H, c, { name: L.name, now: st.now, me: st.me });
+  const draft = sudDraft(s?.answer?.sentences ?? [], c.messages.map((m) => m.text));
+  // LynkAssist's help stands in the conversation for the helper only (CHAT IDENTITY 119): labelled so, never sent by itself, never on the person's page
+  if (draft) msgs.push({ id: `${c.id}-tip`, author: "assistant", out: false, text: draft, at: st.now, state: "accepted", agentOnly: true, noteHtml: `<span class="sud-acts">${sudBtn(L, "sud:use", "sud_use", "ghost")}</span>` });
   const tried = c.tried.length ? `<p class="sud-tried"><strong>${L.esc(L.t("sud_tried"))}</strong> ${L.esc(c.messages.filter((m) => m.from === "assist").map((m) => m.text).join(" "))}</p>` : "";
   const talk = mine ? threadHtml(L.reg, L.chat, { id: c.id, kind: "support", title: L.name(c.account), side: c.side, msgs, online: st.online, teamView: true, draft: st.draft, draftHint: L.t("sud_hint_answer"), warning: st.warn, ...(st.details ? { details: st.details } : {}), readerShowsSeen: true, act: "ch" })
-    : `<ul class="sud-log">${msgs.map((m) => `<li><span>${L.esc(L.when(m.at))}</span><span>${L.esc(m.text)}</span></li>`).join("")}</ul>`;
+    : `<ul class="sud-log">${msgs.filter((m) => !m.line).map((m) => `<li><span>${L.esc(L.when(m.at))}</span><span>${L.esc(m.text)}</span></li>`).join("")}</ul>`;
   const acts = mine ? `<div class="sud-acts">${sudBtn(L, "sud:wait", "sud_wait", "ghost")}${sudBtn(L, "sud:solve", "sud_solve", "", c.answered === null ? L.t("sud_answer_first") : "")}</div>` : "";
   return `<div class="sud-main"><h2>${L.esc(L.name(c.account))} · ${L.esc(L.t(`sud_t_${c.topic}`))}</h2>${c.after ? `<p>${L.esc(L.t("sud_linked", { id: c.after }))}</p>` : ""}
     <div class="sud-clocks">${sudClock(L, "sud_first", k.reply)}${sudClock(L, "sud_resolve", k.resolve)}</div>${tried}
-    <article class="sud-block sud-talk">${talk}${tips}${acts}</article>
+    <article class="sud-block sud-talk">${talk}${acts}</article>
     <article class="sud-block"><h3>${L.esc(L.t("sud_add_note"))}</h3><p class="sud-only">${L.esc(L.t("sud_note_only"))}</p>${notes.map((m) => `<p class="sud-noted"><strong>${L.esc(L.name(m.who))}</strong> ${L.esc(m.text)}</p>`).join("")}
       <label class="field" for="sudNote"><span>${L.esc(L.t("sud_note"))}</span><input id="sudNote" data-in="sud:note" value="${L.esc(st.note)}" placeholder="${L.esc(L.t("sud_note_hint"))}" autocomplete="off"></label>${sudBtn(L, "sud:note", "sud_add_note", "ghost")}</article>
     ${sudOthers(H, L, st, c)}${sudHistory(L, c)}</div>`;

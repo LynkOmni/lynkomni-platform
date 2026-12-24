@@ -13,7 +13,9 @@ import type { ReadAloud } from "./readaloud.js";
 
 export interface HpLook { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; lang: string; today: string;
   /** A day (YYYY-MM-DD) as a date in the reader's language. */
-  date: (day: string) => string }
+  date: (day: string) => string;
+  /** LynkSupport's picture (CHAT IDENTITY 119), handed in by the page: beside what goes with the person to someone who helps. */
+  support?: string }
 export interface HpState { reader: HlpReader; q: string; asked: string; open: string; saying: string; stuck: string; online: boolean; packDay: string; service: string; /** A long topic the reader opened. */ more?: string; aloud?: ReadAloud;
   /** What stands under an answer: That is wrong (ts/src/wrongview.ts), handed in by the page. */
   under?: (a: { id: string; title: string; sentences: string[] }) => string }
@@ -35,7 +37,7 @@ function hpHelpful(H: LiveHelp, L: HpLook, st: HpState, id: string): string {
 function hpStuck(L: HpLook, st: HpState, id: string, title: string): string {
   if (st.stuck !== id) return `<div class="hp-btns">${hpBtn(L, `hp:stuck:${id}`, "hp_stuck")}</div>`;
   const items = [st.asked ? L.t("hp_h_question", { q: st.asked }) : "", L.t("hp_h_article", { title })].filter((x) => x !== "");
-  return `<div class="hp-hand" role="status"><p><strong>${L.esc(L.t("hp_handover"))}</strong></p><ul>${items.map((x) => `<li>${L.esc(x)}</li>`).join("")}</ul><p class="hp-note">${L.esc(L.t("hp_stuck_note"))}</p><div class="hp-btns"><a class="hp-go" href="${HELP_RULES.hand_over.address}?article=${L.esc(id)}" data-act="hp:support:${L.esc(id)}">${L.esc(L.t("hp_support"))}</a></div></div>`;
+  return `<div class="hp-hand" role="status"><p class="hp-who">${L.support ?? ""}<strong>${L.esc(L.t("hp_handover"))}</strong></p><ul>${items.map((x) => `<li>${L.esc(x)}</li>`).join("")}</ul><p class="hp-note">${L.esc(L.t("hp_stuck_note"))}</p><div class="hp-btns"><a class="hp-go" href="${HELP_RULES.hand_over.address}?article=${L.esc(id)}" data-act="hp:support:${L.esc(id)}">${L.esc(L.t("hp_support"))}</a></div></div>`;
 }
 function hpArticle(H: LiveHelp, L: HpLook, st: HpState, id: string): string {
   const a = H.read(id, st.reader, L.today); if (!a) return "";

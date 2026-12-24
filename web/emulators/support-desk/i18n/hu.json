@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "84c1ccf6860790fd8c26b4db70ebbc392766e36f5d43f597123af463b66f8b12",
+ "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
  "texts": {
   "role_support_agent": "Ügynök",
   "role_support_lead": "Csapatvezető",
@@ -45,7 +45,6 @@
   "sud_others": "Ugyanennek a személynek a többi kérése",
   "sud_resolve": "Megoldás határideje",
   "sud_solve": "Megoldottnak jelöl",
-  "sud_suggested": "A LynkAssist javaslata",
   "sud_t_account": "A fiókom vagy a bejelentkezés",
   "sud_t_ads": "Egy hirdetés",
   "sud_t_billing": "A csomagom vagy a számlám",

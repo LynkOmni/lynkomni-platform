@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "I-akhawunti",
   "action_add": "Engeza eyokuqala",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "Thumela ku-LynkSupport",
   "emk_fx_person": "Umuntu uyakuphendula ku-LynkSupport.",
   "emk_fx_title": "Lungisa lokhu",
-  "emk_fx_report": "Bika inkinga"
+  "emk_fx_report": "Bika inkinga",
+  "spm_received": "Sisitholile isicelo sakho",
+  "spm_number": "Inombolo yesicelo sakho ithi {id}. Umuntu uyaphendula ngaphambi kuka-{when}.",
+  "spm_answered": "U-{name} usiphendulile isicelo sakho",
+  "spm_solved": "Isicelo sakho sixazululiwe",
+  "spm_again": "Asixazululwanga? Bhala futhi ezinsukwini ezingu-{days} bese siyavuleka futhi.",
+  "spm_reason": "Uthola lokhu ngoba ucele usizo ku-LynkSupport.",
+  "msg_assistant": "Umsizi, akuyena umuntu",
+  "spm_open": "Izicelo zakho"
  }
 }

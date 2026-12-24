@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "84c1ccf6860790fd8c26b4db70ebbc392766e36f5d43f597123af463b66f8b12",
+ "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
  "texts": {
   "role_support_agent": "Agent",
   "role_support_lead": "Team lead",
@@ -45,7 +45,6 @@
   "sud_others": "Iba pang kahilingan ng taong ito",
   "sud_resolve": "Malutas bago",
   "sud_solve": "Markahang nalutas",
-  "sud_suggested": "Mungkahi ng LynkAssist",
   "sud_t_account": "Ang account ko o pag-sign in",
   "sud_t_ads": "Isang ad",
   "sud_t_billing": "Ang plan o bill ko",

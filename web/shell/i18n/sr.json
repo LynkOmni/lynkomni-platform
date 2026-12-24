@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "Налог",
   "action_add": "Додај први",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "Пошаљи у LynkSupport",
   "emk_fx_person": "Особа вам одговара у LynkSupport.",
   "emk_fx_title": "Поправи ово",
-  "emk_fx_report": "Пријавите проблем"
+  "emk_fx_report": "Пријавите проблем",
+  "spm_received": "Примили смо ваш захтев",
+  "spm_number": "Број вашег захтева је {id}. Особа одговара до {when}.",
+  "spm_answered": "{name}: стигао је одговор на ваш захтев",
+  "spm_solved": "Ваш захтев је решен",
+  "spm_again": "Није решен? Пишите поново у року од {days} дана и опет се отвара.",
+  "spm_reason": "Ово сте добили јер сте од LynkSupport тражили помоћ.",
+  "msg_assistant": "Асистент, није особа",
+  "spm_open": "Ваши захтеви"
  }
 }

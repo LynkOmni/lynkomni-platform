@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "Account",
   "action_add": "Idagdag ang una",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "Ipadala sa LynkSupport",
   "emk_fx_person": "Isang tao ang sasagot sa iyo sa LynkSupport.",
   "emk_fx_title": "Ayusin ito",
-  "emk_fx_report": "Mag-ulat ng problema"
+  "emk_fx_report": "Mag-ulat ng problema",
+  "spm_received": "Natanggap namin ang hiling mo",
+  "spm_number": "Ang numero ng hiling mo ay {id}. May taong sasagot bago ang {when}.",
+  "spm_answered": "Sinagot ni {name} ang hiling mo",
+  "spm_solved": "Nalutas na ang hiling mo",
+  "spm_again": "Hindi pa nalutas? Sumulat muli sa loob ng {days} araw at magbubukas ito ulit.",
+  "spm_reason": "Natanggap mo ito dahil humingi ka ng tulong sa LynkSupport.",
+  "msg_assistant": "Assistant, hindi tao",
+  "spm_open": "Ang mga kahilingan mo"
  }
 }

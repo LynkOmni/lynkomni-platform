@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "84c1ccf6860790fd8c26b4db70ebbc392766e36f5d43f597123af463b66f8b12",
+ "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
  "texts": {
   "role_support_agent": "智慧代理",
   "role_support_lead": "組長",
@@ -45,7 +45,6 @@
   "sud_others": "此人的其他請求",
   "sud_resolve": "解決期限",
   "sud_solve": "標為已解決",
-  "sud_suggested": "LynkAssist 的建議",
   "sud_t_account": "我的帳戶或登入",
   "sud_t_ads": "一則廣告",
   "sud_t_billing": "我的方案或帳單",

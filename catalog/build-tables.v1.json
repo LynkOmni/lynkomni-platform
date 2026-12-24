@@ -3621,6 +3621,57 @@
      "progress": {}
     }
    ]
+  },
+  {
+   "id": "119.10",
+   "update": "CHAT IDENTITY UPDATE",
+   "blueprint_section": 119,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "CHAT IDENTITY groundwork and the shared chat part: the LynkAssist picture (Neural Link) with its small-size version and the LynkSupport pictures in the icons library and vendored; the brand places assistant-profile-picture and support-profile-picture; the identity rules in the chat register with their vectors; the message colour tokens; both pictures at one size per place, the 'Name · LynkSupport' labels, the chat header, and the join, transfer, waiting, shift-end and exit lines on the shared chat part, in every interface language and both themes; the Business app, the account site's Messages and the support page moved onto them. The website's chat button and its first screen open with the LynkAssist picture and 'Assistant, not a person'.",
+     "done": {},
+     "progress": {
+      "5": [
+       "v0.286.0: the pictures in the icons library and vendored, the brand places, the identity rules, the colour tokens, and the shared chat part with the Business app, the account site's Messages and the support page; the website's chat button is still to do"
+      ]
+     }
+    },
+    {
+     "sections": [
+      "6"
+     ],
+     "part": "CHAT IDENTITY: emails and notifications that name LynkAssist or LynkSupport carry their picture (the email images of the brand release); the help centre and the support team's desk show agents as 'Name · LynkSupport' and LynkAssist's suggestions to an agent as agent-only.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "CHAT IDENTITY: a business on LynkChat for its customers (Storefront, LynkMarket and personal chats): staff as 'Name · Business' with the business logo, and the business's own assistant with the LynkAssist badge, 'Assistant' and 'Not a person'; the saved conversation with every name and hand-over in order.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "9"
+     ],
+     "part": "CHAT IDENTITY: the LynkKiosk help chat and customer displays show the two pictures and the lines.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "CHAT IDENTITY: the contact centre and staff desk write the join, transfer, supervisor, shift-end and exit events that draw the lines (cloud only), with the required hand-over note.",
+     "done": {},
+     "progress": {}
+    }
+   ]
   }
  ]
 }

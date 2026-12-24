@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "84c1ccf6860790fd8c26b4db70ebbc392766e36f5d43f597123af463b66f8b12",
+ "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
  "texts": {
   "role_support_agent": "エージェント",
   "role_support_lead": "チームリーダー",
@@ -45,7 +45,6 @@
   "sud_others": "この人のほかの依頼",
   "sud_resolve": "解決期限",
   "sud_solve": "解決済みにする",
-  "sud_suggested": "LynkAssist の提案",
   "sud_t_account": "アカウントまたはサインイン",
   "sud_t_ads": "広告",
   "sud_t_billing": "プランまたは請求",

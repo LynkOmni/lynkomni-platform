@@ -73,8 +73,8 @@ def _packs(base):
 
 # The MASTER UPDATE section 1 parts (the bell, sign-in parts, LynkAssist, breadcrumbs): their words travel only in a file that
 # shows them, so a device that does not import them never carries their words (size budget).
-PART_MODULES = ("explain.ts", "sentme.ts", "devicekit.ts", "signin.ts", "notify.ts", "assist.ts", "breadcrumbs.ts", "attenddesk.ts", "queuedesk.ts", "surveydesk.ts", "peoplehub.ts", "afterpay.ts", "officeview.ts", "workview.ts", "waysview.ts", "ads.ts", "hints.ts", "emkit.ts", "placeholder.ts", "brandview.ts")   # ads and hints: their words travel only with pages that import them
-PART_WORDS = {"explain.ts": ("ex_",), "sentme.ts": ("sme_",), "signin.ts": ("pin_", "match_"), "notify.ts": ("ntf_", "msg_"), "assist.ts": ("as_",), "breadcrumbs.ts": ("crumbs",), "peopleparts.ts": ("ppl_",),
+PART_MODULES = ("explain.ts", "supportmail.ts", "sentme.ts", "devicekit.ts", "signin.ts", "notify.ts", "assist.ts", "breadcrumbs.ts", "attenddesk.ts", "queuedesk.ts", "surveydesk.ts", "peoplehub.ts", "afterpay.ts", "officeview.ts", "workview.ts", "waysview.ts", "ads.ts", "hints.ts", "emkit.ts", "placeholder.ts", "brandview.ts")   # ads and hints: their words travel only with pages that import them
+PART_WORDS = {"explain.ts": ("ex_",), "supportmail.ts": ("spm_",), "sentme.ts": ("sme_",), "signin.ts": ("pin_", "match_"), "notify.ts": ("ntf_", "msg_"), "assist.ts": ("as_",), "breadcrumbs.ts": ("crumbs",), "peopleparts.ts": ("ppl_",),
               "attenddesk.ts": ("ppl_at_",), "queuedesk.ts": ("ppl_qu_",), "surveydesk.ts": ("ppl_sv_",),   # build section 3B: each desk's own words travel only with that desk
               "emkit.ts": ("emk_",), "emulatorpanel.ts": ("emp_",),
               "appshell.ts": ("nv_",), "chatview.ts": ("ch_",), "assistview.ts": ("at_",), "wrongview.ts": ("aw_",), "officeview.ts": ("of_",), "workview.ts": ("wk_",), "waysview.ts": ("wy_",),
@@ -250,6 +250,22 @@ def brand_places():
     return out
 
 
+def identity_pictures():
+    """The two profile pictures a chat shows (CHAT IDENTITY, blueprint 119), from the brand places assistant-profile-picture and
+    support-profile-picture: the full and the small-size drawing of each, LynkSupport's in both themes. The size at which the
+    small one takes over is worked out by the brand module, so the screen never decides it."""
+    def small_until(sid):
+        sizes = sorted(brand.surface(sid)["sizesPx"])
+        return max([z for z in sizes if brand.picture(sid, "light", z).small] or [0])
+    a, sp = "assistant-profile-picture", "support-profile-picture"
+    big = max(brand.surface(a)["sizesPx"])
+    tiny = min(brand.surface(a)["sizesPx"])
+    return {"assistant": {"full": svg(brand.picture(a, "light", big).path), "small": svg(brand.picture(a, "light", tiny).path),
+                          "smallAtOrBelowPx": brand.manifest()["pictures"]["smallAtOrBelowPx"], "name": brand.picture(a, "light", big).accessible_name},
+            "support": {**{th: {"full": svg(brand.picture(sp, th, big).path), "small": svg(brand.picture(sp, th, tiny).path)} for th in ("light", "dark")},
+                        "smallAtOrBelowPx": small_until(sp), "name": brand.picture(sp, "light", big).accessible_name}}
+
+
 def entitlement(family, tier):
     out = {}
     for d in billing.FEATURES[family][: billing.SERVICES[family].index(tier) + 1]:
@@ -333,6 +349,9 @@ def icons_used(emulator):
             if name.endswith((".ts", ".html")) and not name.endswith(".generated.ts"):
                 with open(os.path.join(folder, name), encoding="utf-8") as f:
                     text += f.read()
+    if imports_part(emulator, "chatview.ts"):   # the join, transfer, waiting and exit lines take their icons from the chat register, which no source file names
+        with open(os.path.join(ROOT, "catalog", "chat.v1.json"), encoding="utf-8") as f:
+            text += "".join(f'"{x["icon"]}"' for x in json.load(f)["identity"]["lines"].values())
     all_ids = [i["id"] if isinstance(i, dict) else i for i in brand.manifest()["icons"]]
     return sorted(i for i in all_ids if i.startswith(("status-", "product-")) or re.search(r"[\"'`/:]" + re.escape(i) + r"[\"'`@]", text))
 
@@ -564,7 +583,9 @@ def main(emulator):
                   "receipt": svg(brand.for_surface("receipt-header", "light", printing=True).path),
                   "places": brand_places(),
                   # the browser tab icon (brand surface "favicon"): the light-theme emblem for light browsers, the dark-theme emblem for dark ones
-                  "favicon": {th: svg(brand.for_surface("favicon", th).path) for th in ("light", "dark")}},
+                  "favicon": {th: svg(brand.for_surface("favicon", th).path) for th in ("light", "dark")},
+                  # LynkAssist's and LynkSupport's profile pictures, on the pages that draw a chat (CHAT IDENTITY, blueprint 119)
+                  **({"identity": identity_pictures()} if imports_part(emulator, "chatview.ts") or "setIdentityPictures(DATA" in imported_sources(emulator) else {})},
         "pictures": {"offLight": svg(pic["light"].path), "offDark": svg(pic["dark"].path), "offAlt": pic["light"].alt,
                      # the LynkLetter picture fills the newsletter box of the main footer (no empty space), on pages that draw it
                      **({"newsLight": svg(visuals.get("spot-newsletter", "light").path), "newsDark": svg(visuals.get("spot-newsletter", "dark").path)} if "footer" in imported_modules(emulator) else {})},

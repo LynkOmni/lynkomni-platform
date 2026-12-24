@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "Cont",
   "action_add": "Adăugați primul",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "Trimite la LynkSupport",
   "emk_fx_person": "O persoană vă răspunde în LynkSupport.",
   "emk_fx_title": "Remediați asta",
-  "emk_fx_report": "Raportează o problemă"
+  "emk_fx_report": "Raportează o problemă",
+  "spm_received": "Am primit cererea dumneavoastră",
+  "spm_number": "Numărul cererii este {id}. O persoană răspunde până la {when}.",
+  "spm_answered": "{name} a răspuns la cererea dumneavoastră",
+  "spm_solved": "Cererea dumneavoastră este rezolvată",
+  "spm_again": "Nu este rezolvată? Scrieți din nou în {days} zile și se redeschide.",
+  "spm_reason": "Primiți acest mesaj pentru că ați cerut ajutor de la LynkSupport.",
+  "msg_assistant": "Asistent, nu o persoană",
+  "spm_open": "Solicitările dumneavoastră"
  }
 }

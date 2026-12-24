@@ -1506,5 +1506,13 @@
  "emk_fx_send": "Send to LynkSupport",
  "emk_fx_person": "A person answers you in LynkSupport.",
  "emk_fx_title": "Fix this",
- "emk_fx_report": "Report a problem"
+ "emk_fx_report": "Report a problem",
+ "spm_received": "We have your request",
+ "spm_number": "Your request number is {id}. A person answers by {when}.",
+ "spm_answered": "{name} answered your request",
+ "spm_solved": "Your request is solved",
+ "spm_again": "Not solved? Write again within {days} days and it opens again.",
+ "spm_reason": "You get this because you asked LynkSupport for help.",
+ "msg_assistant": "Assistant, not a person",
+ "spm_open": "Your requests"
 }

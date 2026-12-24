@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "Konti",
   "action_add": "Ongeraho icya mbere",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "Ohereza kuri LynkSupport",
   "emk_fx_person": "Umuntu agusubiza muri LynkSupport.",
   "emk_fx_title": "Kosora ibi",
-  "emk_fx_report": "Menyekanisha ikibazo"
+  "emk_fx_report": "Menyekanisha ikibazo",
+  "spm_received": "Twakiriye ubusabe bwawe",
+  "spm_number": "Nimero y'ubusabe bwawe ni {id}. Umuntu azagusubiza bitarenze {when}.",
+  "spm_answered": "{name} yasubije ubusabe bwawe",
+  "spm_solved": "Ubusabe bwawe bwakemutse",
+  "spm_again": "Ntibwakemutse? Ongera wandike mu minsi {days}, burongera bufungurwe.",
+  "spm_reason": "Wabonye ubu butumwa kuko wasabye LynkSupport ubufasha.",
+  "msg_assistant": "Umufasha, si umuntu",
+  "spm_open": "Ibyo wasabye"
  }
 }

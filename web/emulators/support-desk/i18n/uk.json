@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "84c1ccf6860790fd8c26b4db70ebbc392766e36f5d43f597123af463b66f8b12",
+ "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
  "texts": {
   "role_support_agent": "Агент",
   "role_support_lead": "Керівник групи",
@@ -45,7 +45,6 @@
   "sud_others": "Інші звернення цієї людини",
   "sud_resolve": "Розв'язати до",
   "sud_solve": "Позначити розв'язаною",
-  "sud_suggested": "Запропоновано LynkAssist",
   "sud_t_account": "Мій обліковий запис або вхід",
   "sud_t_ads": "Реклама",
   "sud_t_billing": "Мій тариф або рахунок",

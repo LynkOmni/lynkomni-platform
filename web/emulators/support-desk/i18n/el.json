@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "84c1ccf6860790fd8c26b4db70ebbc392766e36f5d43f597123af463b66f8b12",
+ "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
  "texts": {
   "role_support_agent": "Πράκτορας",
   "role_support_lead": "Επικεφαλής ομάδας",
@@ -45,7 +45,6 @@
   "sud_others": "Άλλα αιτήματα από αυτό το άτομο",
   "sud_resolve": "Επίλυση έως",
   "sud_solve": "Σήμανση ως επιλυμένη",
-  "sud_suggested": "Πρόταση του LynkAssist",
   "sud_t_account": "Ο λογαριασμός μου ή η σύνδεση",
   "sud_t_ads": "Μια διαφήμιση",
   "sud_t_billing": "Το πρόγραμμα ή ο λογαριασμός χρέωσης",

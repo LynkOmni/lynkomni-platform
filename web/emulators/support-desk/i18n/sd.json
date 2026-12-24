@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "84c1ccf6860790fd8c26b4db70ebbc392766e36f5d43f597123af463b66f8b12",
+ "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
  "texts": {
   "role_support_agent": "ايجنٽ",
   "role_support_lead": "ٽيم ليڊر",
@@ -45,7 +45,6 @@
   "sud_others": "هن ماڻهو جون ٻيون درخواستون",
   "sud_resolve": "حل جي مدت",
   "sud_solve": "حل ٿيل جو نشان لڳايو",
-  "sud_suggested": "LynkAssist جي صلاح",
   "sud_t_account": "منهنجو اڪائونٽ يا سائن ان",
   "sud_t_ads": "هڪ اشتهار",
   "sud_t_billing": "منهنجو پلان يا بل",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "खाता",
   "action_add": "पहला जोड़ें",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "LynkSupport को भेजें",
   "emk_fx_person": "एक व्यक्ति आपको LynkSupport में जवाब देता है।",
   "emk_fx_title": "इसे ठीक करें",
-  "emk_fx_report": "समस्या बताएँ"
+  "emk_fx_report": "समस्या बताएँ",
+  "spm_received": "हमें आपका अनुरोध मिल गया",
+  "spm_number": "आपका अनुरोध नंबर {id} है। एक व्यक्ति {when} तक जवाब देगा।",
+  "spm_answered": "{name} ने आपके अनुरोध का जवाब दिया",
+  "spm_solved": "आपका अनुरोध हल हो गया",
+  "spm_again": "हल नहीं हुआ? {days} दिन के भीतर फिर लिखें, यह फिर खुल जाएगा।",
+  "spm_reason": "यह आपको इसलिए मिला क्योंकि आपने LynkSupport से मदद माँगी थी।",
+  "msg_assistant": "सहायक, कोई इंसान नहीं",
+  "spm_open": "आपके अनुरोध"
  }
 }

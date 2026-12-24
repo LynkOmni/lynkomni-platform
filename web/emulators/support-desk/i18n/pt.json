@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "84c1ccf6860790fd8c26b4db70ebbc392766e36f5d43f597123af463b66f8b12",
+ "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
  "texts": {
   "role_support_agent": "Agente",
   "role_support_lead": "Chefe de equipa",
@@ -45,7 +45,6 @@
   "sud_others": "Outros pedidos desta pessoa",
   "sud_resolve": "Resolvido até",
   "sud_solve": "Marcar resolvida",
-  "sud_suggested": "Sugerido pelo LynkAssist",
   "sud_t_account": "A minha conta ou o início de sessão",
   "sud_t_ads": "Um anúncio",
   "sud_t_billing": "O meu plano ou a minha fatura",

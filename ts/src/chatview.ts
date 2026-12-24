@@ -7,11 +7,15 @@
  *    - buttons and small forms (a tap sends the choice as the person's own message), cards from their own service,
  *    - masking before a message is queued, with the warning 'LynkOmni and its staff never ask for this',
  *    - chat sounds and vibration from the design tokens, following the person's switches and the protected screens,
- *    - 'Chat about this', 'Why did I get this chat?' and 'Who is helping me?'.
+ *    - 'Chat about this', 'Why did I get this chat?' and 'Who is helping me?',
+ *    - who is speaking (CHAT IDENTITY, master blueprint 119): LynkAssist's picture and LynkSupport's emblem at one size per place
+ *      (chat list, header, beside a message), 'Ama · LynkSupport' on every agent message, the header with who is on now, and
+ *      the join, transfer, waiting, shift-end and exit lines. Agents never have a photo; only display names are shown.
  *  No DOM here: parts return HTML strings and the host binds data-act. Words come from web/chat (prefix ch_) through the host's
  *  t(). Chat is customer-and-business and support only; it is never called end-to-end encrypted. */
 import type { ChatRegister, ChatState, SoundMoment } from "./chat.js";
-import { liveSign, mask, ownConnection, shownState, chatSoundFor } from "./chat.js";
+import { liveSign, mask, ownConnection, shownState, chatSoundFor, identityPicture, identityLabel, identityHeader, identityLine } from "./chat.js";
+import { identityPictureSvg, setIdentityPictures, type IdentityPictures } from "./brand.js";
 import type { SoundSet, Sound } from "./keytones.js";
 import { playSound } from "./keytones.js";
 import { noticeHtml } from "./errorbox.js";
@@ -29,6 +33,23 @@ export interface ChatLook {
   clock: (at: number) => string;
   reducedMotion?: boolean;
 }
+/** The page's two profile pictures (the build's brand.identity), set once by each page that draws a chat. */
+let CH_PICS: IdentityPictures | null = null;
+export function setChatPictures(p: IdentityPictures | null | undefined): void { CH_PICS = p ?? null; setIdentityPictures(p); }
+/** LynkAssist's or LynkSupport's picture for a place (list, header, message, label): the register gives the size, the brand
+ *  module the drawing; both themes travel and the page's theme shows its own. Nothing for anyone else: agents have no photo. */
+export function chatPictureHtml(reg: ChatRegister, who: "assistant" | "support", place: "list" | "header" | "message" | "label"): string {
+  const pic = identityPicture(reg, who, place);
+  if (!pic || !CH_PICS) return "";
+  const name = chEsc(CH_PICS[who].name);
+  const body = pic.themed
+    ? `<span class="on-light">${identityPictureSvg(CH_PICS, who, pic.size_px, false)}</span><span class="on-dark">${identityPictureSvg(CH_PICS, who, pic.size_px, true)}</span>`
+    : identityPictureSvg(CH_PICS, who, pic.size_px, false);
+  return `<span class="ch-pic" data-who="${who}" data-place="${place}" data-brand-place="${chEsc(pic.place)}" data-size="${pic.size_px}" data-names="off"${place === "label" || place === "message" ? ' aria-hidden="true"' : ` role="img" aria-label="${name}"`}>${body}</span>`;
+}
+/** Who wrote a message, beyond its author: an agent's display name (never the legal name), whether they are a supervisor, the
+ *  business they answer for with its own logo, or a business's own assistant. */
+export interface ChatFrom { name?: string; supervisor?: boolean; business?: string; logoHtml?: string; ownAssistant?: boolean }
 export interface ChatChoice { id: string; label: string }
 export interface ChatField { id: string; kind: "date" | "option" | "place" | "address_confirm" | "number" | "short_text"; label: string; options?: readonly string[];
   /** the host's own example when the field asks for something specific (a sample order number from the id registry) */
@@ -43,6 +64,12 @@ export interface ChatMsg {
   times?: Partial<Record<"written" | "sent" | "accepted" | "confirmed" | "edited", number>>;
   /** the host's own line under the text (the 'Translated from' note with its switch back) */
   noteHtml?: string;
+  /** who is speaking (CHAT IDENTITY 119): an agent's display name, a supervisor, a business and its logo */
+  from?: ChatFrom;
+  /** a line instead of a message: someone joined, passed the chat on, the place in line, a shift ended, someone left */
+  line?: { kind: string; values?: Record<string, string | number> };
+  /** LynkAssist's suggestion to the agent: shown to the team only, labelled, never to the customer */
+  agentOnly?: boolean;
 }
 export interface ThreadView {
   id: string; kind: string; title: string; side: "internal" | "external";
@@ -68,6 +95,8 @@ export interface ThreadView {
   /** the host's own tools just above the composer (a business's card buttons, saved replies) */
   beforeCompose?: string;
   act?: string;
+  /** the chat header (CHAT IDENTITY 119): LynkAssist ('Assistant, not a person') or LynkSupport with who is on now */
+  identity?: { who: "assistant" | "support"; name?: string; supervisor?: boolean };
 }
 
 /** The words a code may hide behind in the reader's language (ch_code_words, comma separated). */
@@ -126,14 +155,57 @@ function chTools(reg: ChatRegister, look: ChatLook, m: ChatMsg, act: string): st
   return out;
 }
 
-/** One message: the assistant always named, a quoted reply, the card from its service, the text, tools, then time, state and details. */
+/** The label on a message: LynkAssist always marked, 'Ama · LynkSupport' with the small emblem (a supervisor says so),
+ *  'Ama · Kivu Fresh Market' for a business's staff, a business's own assistant with the LynkAssist badge and 'Not a person'. */
+function chWho(reg: ChatRegister, look: ChatLook, m: ChatMsg): string {
+  if (m.out) return "";
+  const lab = identityLabel(reg, m.author, { name: m.from?.name, supervisor: m.from?.supervisor, business: m.from?.business, ownAssistant: m.from?.ownAssistant });
+  if (!lab) return "";
+  const mark = lab.picture === "support" ? chatPictureHtml(reg, "support", "label") : lab.badge === "assistant" ? chatPictureHtml(reg, "assistant", "label")
+    : lab.picture === "assistant" && !CH_PICS ? look.icon("product-assist") : "";
+  return `<span class="ch-who" data-who="${chEsc(lab.kind)}" data-names="off">${mark}<span>${chEsc(look.t(lab.words, lab.vars))}</span>${lab.also ? `<span class="ch-tag">${chEsc(look.t(lab.also))}</span>` : ""}</span>`;
+}
+/** The picture beside an incoming message: LynkAssist's, LynkSupport's, or the business's own logo (with the LynkAssist badge
+ *  for its own assistant). Never an agent's photo. */
+function chSide(reg: ChatRegister, m: ChatMsg): string {
+  if (m.out) return "";
+  if (m.from?.logoHtml && (m.author === "business" || (m.author === "assistant" && m.from.ownAssistant))) {
+    return `<span class="ch-pic ch-logo" data-who="business" data-place="message" aria-hidden="true">${m.from.logoHtml}${m.author === "assistant" ? `<span class="ch-badge">${chatPictureHtml(reg, "assistant", "label")}</span>` : ""}</span>`;
+  }
+  return m.author === "assistant" ? chatPictureHtml(reg, "assistant", "message") : m.author === "support" ? chatPictureHtml(reg, "support", "message") : "";
+}
+/** A join, transfer, waiting, shift-end or exit line: no card, centred violet words with a small icon and a fine fading line on
+ *  each side. It sits in the conversation's log, so a screen reader hears it once, like the live signs, and it stays in the
+ *  saved conversation in its place. */
+export function chatLineHtml(reg: ChatRegister, look: ChatLook, kind: string, values: Record<string, string | number> = {}): string {
+  const ln = identityLine(reg, kind, values);
+  if (!ln) return "";
+  return `<p class="ch-line" data-line="${chEsc(ln.kind)}" data-names="off">${look.icon(ln.icon)}<span>${chEsc(look.t(ln.words, ln.vars))}</span></p>`;
+}
+
+/** One message: who is speaking (picture and label), a quoted reply, the card from its service, the text, tools, then time,
+ *  state and details. A line (someone joined, passed on, left) is drawn as a line, never as a bubble. */
 export function messageHtml(reg: ChatRegister, look: ChatLook, m: ChatMsg, v: ThreadView, quoted?: ChatMsg): string {
+  if (m.line) return chatLineHtml(reg, look, m.line.kind, m.line.values);
   const act = v.act ?? "ch";
-  const who = m.author === "assistant" ? `<span class="ch-who">${look.icon("product-assist")}${chEsc(look.t("ch_assist_label"))}</span>` : "";
+  if (m.agentOnly && !v.teamView) return "";                       // LynkAssist's help for the agent never reaches the customer
+  const who = m.agentOnly ? `<span class="ch-who ch-only" data-who="agent_help" data-names="off">${chatPictureHtml(reg, "assistant", "label")}<span>${chEsc(look.t(reg.identity.agent_help.words))}</span></span>` : chWho(reg, look, m);
   const quote = quoted ? `<span class="ch-quote"><span class="ch-note">${chEsc(look.t("ch_reply_to"))}</span>${chEsc(quoted.text.slice(0, 80))}</span>` : "";
   const card = m.card && look.card ? look.card(m.card.kind, m.card.label) : "";
-  return `<div class="ch-msg ${m.out ? "out" : "in"}${m.author === "assistant" ? " assist" : ""}" data-id="${chEsc(m.id)}">${who}${quote}${card}${m.text ? `<span class="ch-text">${chEsc(m.text)}</span>` : ""}${m.noteHtml ?? ""}
+  const bubble = (label: string): string => `<div class="ch-msg ${m.out ? "out" : "in"}${m.author === "assistant" ? " assist" : ""}${m.agentOnly ? " only" : ""}" data-id="${chEsc(m.id)}">${label}${quote}${card}${m.text ? `<span class="ch-text">${chEsc(m.text)}</span>` : ""}${m.noteHtml ?? ""}
     ${chStream(reg, look, m, act)}${chUpload(look, m, act)}${chTools(reg, look, m, act)}${chMeta(reg, look, m, v, act)}</div>`;
+  const side = m.agentOnly ? "" : chSide(reg, m);
+  // with a picture beside it, the name sits above the bubble (the approved boards); without one it stays inside, as before
+  return side ? `<div class="ch-row">${side}<div class="ch-col">${who}${bubble("")}</div></div>` : bubble(who);
+}
+
+/** The chat header: the picture at its header size, the name (LynkSupport carries the verified mark), and under it
+ *  'Assistant, not a person' or who is on now ('Daniel · Live chat', 'Grace · Supervisor · Live chat'). */
+export function chatHeaderHtml(reg: ChatRegister, look: ChatLook, id: NonNullable<ThreadView["identity"]>): string {
+  const h = identityHeader(reg, id.who, id.name, id.supervisor);
+  if (!h) return "";
+  const verified = h.verified ? `<span class="ch-verified" role="img" aria-label="${chEsc(look.t("ch_id_verified"))}">${look.icon("ui-check")}</span>` : "";
+  return `<div class="ch-head" data-who="${id.who}" data-names="off">${chatPictureHtml(reg, id.who, "header")}<span class="ch-head-main"><span class="ch-head-name"><span>${chEsc(h.title)}</span>${verified}</span>${h.under ? `<span class="ch-head-sub">${chEsc(look.t(h.under, h.vars))}</span>` : ""}</span></div>`;
 }
 
 /** Message details: when it was written, sent, reached them, seen and edited. */
@@ -166,7 +238,8 @@ export function threadHtml(reg: ChatRegister, look: ChatLook, v: ThreadView): st
   const act = v.act ?? "ch";
   const byId = new Map(v.msgs.map((m) => [m.id, m]));
   const top = [
-    v.assistFirst ? `<p class="ch-help">${look.icon("product-assist")}<span>${chEsc(look.t("ch_assist_first"))}</span><button data-act="${act}:person">${chEsc(look.t("ch_talk_person"))}</button></p>` : "",
+    v.identity ? chatHeaderHtml(reg, look, v.identity) : "",
+    v.assistFirst ? `<p class="ch-help">${chatPictureHtml(reg, "assistant", "label") || look.icon("product-assist")}<span>${chEsc(look.t("ch_assist_first"))}</span><button data-act="${act}:person">${chEsc(look.t("ch_talk_person"))}</button></p>` : "",
     v.reason ? `<details class="ch-why"><summary>${chEsc(look.t(v.teamView ? "ch_why_got_chat" : "ch_who_helps"))}</summary><p>${chEsc(look.t(`ch_reason_${v.reason}`))}</p></details>` : "",
     v.side === "external" ? `<p class="ch-side">${chEsc(look.t("ch_side_storefront"))}</p>` : "",
   ].join("");
@@ -179,14 +252,20 @@ export function threadHtml(reg: ChatRegister, look: ChatLook, v: ThreadView): st
     <p class="ch-protect">${chEsc(look.t("ch_protected_note"))}</p></div>`;
 }
 
-export interface InboxRow { id: string; name: string; last: string; at: number | null; unread: number; support?: boolean; side?: "internal" | "external"; sign?: { sign: string; author: string }; muted?: boolean }
+export interface InboxRow { id: string; name: string; last: string; at: number | null; unread: number; support?: boolean; /** a chat with LynkAssist */ assistant?: boolean; side?: "internal" | "external"; sign?: { sign: string; author: string }; muted?: boolean }
 /** An inbox row: Support pinned, the live sign replacing the last message for a moment, the unread count, the side in words. */
 export function inboxRowHtml(reg: ChatRegister, look: ChatLook, r: InboxRow, o: { online: boolean; act?: string; pinnedWord?: string }): string {
   const s = r.sign ? liveSign(reg, r.sign.sign, r.sign.author, { onlineBoth: o.online, reducedMotion: look.reducedMotion }) : null;
   const sub = s ? `<span class="sub ch-row-sign">${chEsc(look.t(s.words))}</span>` : `<span class="sub">${chEsc(r.last)}</span>`;
-  return `<li${r.support ? ' data-item="support_pinned"' : ""}><button class="rowbtn" data-act="${o.act ?? "thread"}:${chEsc(r.id)}"><span class="avatar" aria-hidden="true">${r.support ? look.icon("product-chat") : look.icon("ui-user")}</span>
+  return `<li${r.support ? ' data-item="support_pinned"' : ""}><button class="rowbtn" data-act="${o.act ?? "thread"}:${chEsc(r.id)}">${(r.support ? chatPictureHtml(reg, "support", "list") : r.assistant ? chatPictureHtml(reg, "assistant", "list") : "") || `<span class="avatar" aria-hidden="true">${r.support ? look.icon("product-chat") : look.icon("ui-user")}</span>`}
     <span class="main"><span class="nm">${chEsc(r.name)}${r.support && o.pinnedWord ? ` · ${chEsc(o.pinnedWord)}` : ""}${r.side === "external" ? ` · ${chEsc(look.t("ch_side_word"))}` : ""}</span>${sub}</span>
     ${r.muted ? `<span class="ch-muted" aria-label="${chEsc(look.t("ch_muted"))}">${look.icon("ui-bell")}</span>` : ""}${r.unread ? `<span class="pill ok">${r.unread}</span>` : `<span class="sub">${chEsc(r.at !== null ? look.clock(r.at) : "")}</span>`}</button></li>`;
+}
+
+/** After a screen is drawn: the conversation rests on its newest message, so a new line or answer is never out of sight. The one
+ *  place this part touches the page; hosts call it after every draw. */
+export function chatToEnd(root: ParentNode): void {
+  root.querySelectorAll<HTMLElement>(".ch-msgs").forEach((m) => { m.scrollTop = m.scrollHeight; });
 }
 
 /** 'Chat about this' on a record: opens the conversation with the record attached as its card. */

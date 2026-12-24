@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "アカウント",
   "action_add": "最初の 1 件を追加",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "LynkSupport に送る",
   "emk_fx_person": "LynkSupport で担当者がお答えします。",
   "emk_fx_title": "これを修正",
-  "emk_fx_report": "問題を報告する"
+  "emk_fx_report": "問題を報告する",
+  "spm_received": "お問い合わせを受け付けました",
+  "spm_number": "受付番号は {id} です。{when} までに担当者がお答えします。",
+  "spm_answered": "{name} がお問い合わせに回答しました",
+  "spm_solved": "お問い合わせは解決しました",
+  "spm_again": "解決していませんか？{days} 日以内にもう一度書くと再開します。",
+  "spm_reason": "LynkSupport にお問い合わせいただいたためお送りしています。",
+  "msg_assistant": "アシスタント（人ではありません）",
+  "spm_open": "あなたの依頼"
  }
 }

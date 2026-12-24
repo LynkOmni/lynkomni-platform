@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "84c1ccf6860790fd8c26b4db70ebbc392766e36f5d43f597123af463b66f8b12",
+ "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
  "texts": {
   "role_support_agent": "Wakala",
   "role_support_lead": "Kiongozi wa timu",
@@ -45,7 +45,6 @@
   "sud_others": "Maombi mengine ya mtu huyu",
   "sud_resolve": "Kutatuliwa kufikia",
   "sud_solve": "Weka kuwa yametatuliwa",
-  "sud_suggested": "Imependekezwa na LynkAssist",
   "sud_t_account": "Akaunti yangu au kuingia",
   "sud_t_ads": "Tangazo",
   "sud_t_billing": "Mpango wangu au bili",

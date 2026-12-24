@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "84c1ccf6860790fd8c26b4db70ebbc392766e36f5d43f597123af463b66f8b12",
+ "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
  "texts": {
   "role_support_agent": "에이전트",
   "role_support_lead": "팀장",
@@ -45,7 +45,6 @@
   "sud_others": "이 사람의 다른 요청",
   "sud_resolve": "해결 기한",
   "sud_solve": "해결됨으로 표시",
-  "sud_suggested": "LynkAssist의 제안",
   "sud_t_account": "내 계정 또는 로그인",
   "sud_t_ads": "광고",
   "sud_t_billing": "내 요금제 또는 청구서",

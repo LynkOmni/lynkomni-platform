@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "Аккаунт",
   "action_add": "Добавить первый",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "Отправить в LynkSupport",
   "emk_fx_person": "Вам ответит человек в LynkSupport.",
   "emk_fx_title": "Исправить",
-  "emk_fx_report": "Сообщить о проблеме"
+  "emk_fx_report": "Сообщить о проблеме",
+  "spm_received": "Мы получили ваш запрос",
+  "spm_number": "Номер вашего запроса: {id}. Человек ответит до {when}.",
+  "spm_answered": "{name}: есть ответ на ваш запрос",
+  "spm_solved": "Ваш запрос решён",
+  "spm_again": "Не решён? Напишите снова в течение {days} дней, и он откроется.",
+  "spm_reason": "Вы получили это, потому что просили помощи у LynkSupport.",
+  "msg_assistant": "Ассистент, не человек",
+  "spm_open": "Ваши обращения"
  }
 }

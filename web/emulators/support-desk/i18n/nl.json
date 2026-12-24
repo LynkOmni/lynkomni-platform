@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "84c1ccf6860790fd8c26b4db70ebbc392766e36f5d43f597123af463b66f8b12",
+ "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
  "texts": {
   "role_support_agent": "Agent",
   "role_support_lead": "Teamleider",
@@ -45,7 +45,6 @@
   "sud_others": "Andere verzoeken van deze persoon",
   "sud_resolve": "Opgelost uiterlijk",
   "sud_solve": "Als opgelost markeren",
-  "sud_suggested": "Voorgesteld door LynkAssist",
   "sud_t_account": "Mijn account of inloggen",
   "sud_t_ads": "Een advertentie",
   "sud_t_billing": "Mijn abonnement of rekening",

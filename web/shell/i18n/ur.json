@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "اکاؤنٹ",
   "action_add": "پہلا شامل کریں",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "LynkSupport کو بھیجیں",
   "emk_fx_person": "ایک شخص آپ کو LynkSupport میں جواب دیتا ہے۔",
   "emk_fx_title": "اسے ٹھیک کریں",
-  "emk_fx_report": "مسئلہ بتائیں"
+  "emk_fx_report": "مسئلہ بتائیں",
+  "spm_received": "ہمیں آپ کی درخواست مل گئی",
+  "spm_number": "آپ کی درخواست کا نمبر {id} ہے۔ ایک شخص {when} تک جواب دے گا۔",
+  "spm_answered": "{name} نے آپ کی درخواست کا جواب دیا",
+  "spm_solved": "آپ کی درخواست حل ہو گئی",
+  "spm_again": "حل نہیں ہوئی؟ {days} دن کے اندر دوبارہ لکھیں، یہ پھر کھل جائے گی۔",
+  "spm_reason": "یہ آپ کو اس لیے ملا کہ آپ نے LynkSupport سے مدد مانگی تھی۔",
+  "msg_assistant": "معاون، انسان نہیں",
+  "spm_open": "آپ کی درخواستیں"
  }
 }

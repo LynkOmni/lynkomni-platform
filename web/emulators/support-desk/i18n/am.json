@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "84c1ccf6860790fd8c26b4db70ebbc392766e36f5d43f597123af463b66f8b12",
+ "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
  "texts": {
   "role_support_agent": "ወኪል",
   "role_support_lead": "የቡድን መሪ",
@@ -45,7 +45,6 @@
   "sud_others": "የዚህ ሰው ሌሎች ጥያቄዎች",
   "sud_resolve": "የሚፈታበት ጊዜ",
   "sud_solve": "እንደተፈታ ምልክት አድርግ",
-  "sud_suggested": "የLynkAssist ጥቆማ",
   "sud_t_account": "መለያዬ ወይም መግቢያ",
   "sud_t_ads": "ማስታወቂያ",
   "sud_t_billing": "ዕቅዴ ወይም ሂሳቤ",

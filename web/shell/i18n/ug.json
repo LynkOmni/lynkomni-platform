@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "ھېسابات",
   "action_add": "تۇنجىسىنى قوشۇڭ",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "LynkSupport قا ئەۋەت",
   "emk_fx_person": "LynkSupport تا بىر ئادەم جاۋاب بېرىدۇ.",
   "emk_fx_title": "بۇنى تۈزىتىش",
-  "emk_fx_report": "مەسىلە مەلۇم قىلىڭ"
+  "emk_fx_report": "مەسىلە مەلۇم قىلىڭ",
+  "spm_received": "تەلىپىڭىزنى تاپشۇرۇۋالدۇق",
+  "spm_number": "تەلەپ نومۇرىڭىز {id}. بىر ئادەم {when} غىچە جاۋاب بېرىدۇ.",
+  "spm_answered": "{name} تەلىپىڭىزگە جاۋاب بەردى",
+  "spm_solved": "تەلىپىڭىز ھەل بولدى",
+  "spm_again": "ھەل بولمىدىمۇ؟ {days} كۈن ئىچىدە قايتا يېزىڭ، قايتىدىن ئېچىلىدۇ.",
+  "spm_reason": "LynkSupport تىن ياردەم سورىغانلىقىڭىز ئۈچۈن بۇنى تاپشۇرۇۋالدىڭىز.",
+  "msg_assistant": "ياردەمچى، ئادەم ئەمەس",
+  "spm_open": "تەلەپلىرىڭىز"
  }
 }

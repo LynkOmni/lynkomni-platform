@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "Àkáǹtì",
   "action_add": "Ṣàfikún àkọ́kọ́",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "Fi ránṣẹ́ sí LynkSupport",
   "emk_fx_person": "Ènìyàn yóò dá ọ lóhùn nínú LynkSupport.",
   "emk_fx_title": "Tún èyí ṣe",
-  "emk_fx_report": "Jábọ̀ ìṣòro"
+  "emk_fx_report": "Jábọ̀ ìṣòro",
+  "spm_received": "A ti gba ìbéèrè rẹ",
+  "spm_number": "Nọ́mbà ìbéèrè rẹ ni {id}. Ènìyàn yóò dáhùn kí ó tó di {when}.",
+  "spm_answered": "{name} ti dáhùn ìbéèrè rẹ",
+  "spm_solved": "A ti yanjú ìbéèrè rẹ",
+  "spm_again": "Kò tíì yanjú? Kọ̀wé lẹ́ẹ̀kan sí i láàárín ọjọ́ {days}, yóò sì tún ṣí.",
+  "spm_reason": "O gba èyí nítorí pé o béèrè ìrànlọ́wọ́ lọ́wọ́ LynkSupport.",
+  "msg_assistant": "Olùrànlọ́wọ́, kì í ṣe ènìyàn",
+  "spm_open": "Àwọn ìbéèrè rẹ"
  }
 }

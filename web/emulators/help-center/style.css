@@ -69,3 +69,4 @@
 .hp-long .hp-q::after { content: "+" / ""; font-weight: 700; color: var(--brand-ink); }
 .hp-long .hp-q[aria-expanded="true"]::after { content: "\2212" / ""; }
 .hp-count { color: var(--text-secondary); font-weight: 500; }
+.hp-who { display: flex; align-items: center; gap: 10px; }

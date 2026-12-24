@@ -10,7 +10,7 @@ import { applyLayout, turnedShape } from "../../../ts/src/turn.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { Country, EventLog, Words, applyRoot, esc, fitToWidth, pageWaiting, panelChange, panelHtml, stateButtons, appShortFooter } from "../../../ts/src/emulator.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
-import { brandMark } from "../../../ts/src/brand.js";
+import { brandMark, identityMark, setIdentityPictures } from "../../../ts/src/brand.js";
 import { LiveHelp } from "../../../ts/src/helplive.js";
 import type { HlpReader } from "../../../ts/src/helplive.js";
 import { HELP_RULES } from "../../../ts/src/help.generated.js";
@@ -44,7 +44,8 @@ const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`statu
 const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); });
 const WAIT = new PageWait();
 const TODAY = new Date().toISOString().slice(0, 10);
-const look = (): HpLook => ({ t, esc, lang: W.htmlLang(), today: TODAY,
+setIdentityPictures(DATA.brand.identity);   // LynkSupport's picture (CHAT IDENTITY 119)
+const look = (): HpLook => ({ t, esc, support: identityMark("support", 44), lang: W.htmlLang(), today: TODAY,
   date: (d) => { try { return new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(Date.parse(`${d}T12:00:00Z`)); } catch { return d; } } });
 
 /** That is wrong: said under an answer, checked by a person at the support desk. */

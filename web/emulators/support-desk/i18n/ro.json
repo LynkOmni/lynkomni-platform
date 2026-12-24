@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "84c1ccf6860790fd8c26b4db70ebbc392766e36f5d43f597123af463b66f8b12",
+ "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
  "texts": {
   "role_support_agent": "Agent",
   "role_support_lead": "Șef de echipă",
@@ -45,7 +45,6 @@
   "sud_others": "Alte cereri de la această persoană",
   "sud_resolve": "Rezolvat până la",
   "sud_solve": "Marchează rezolvată",
-  "sud_suggested": "Sugerat de LynkAssist",
   "sud_t_account": "Contul meu sau conectarea",
   "sud_t_ads": "O reclamă",
   "sud_t_billing": "Planul sau factura mea",

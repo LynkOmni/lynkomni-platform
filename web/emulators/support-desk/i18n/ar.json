@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "84c1ccf6860790fd8c26b4db70ebbc392766e36f5d43f597123af463b66f8b12",
+ "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
  "texts": {
   "role_support_agent": "الوكيل",
   "role_support_lead": "قائد الفريق",
@@ -45,7 +45,6 @@
   "sud_others": "طلبات أخرى من هذا الشخص",
   "sud_resolve": "الحل قبل",
   "sud_solve": "وضع علامة محلولة",
-  "sud_suggested": "اقتراح من LynkAssist",
   "sud_t_account": "حسابي أو تسجيل الدخول",
   "sud_t_ads": "إعلان",
   "sud_t_billing": "خطتي أو فاتورتي",

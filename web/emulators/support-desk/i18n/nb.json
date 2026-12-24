@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "84c1ccf6860790fd8c26b4db70ebbc392766e36f5d43f597123af463b66f8b12",
+ "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
  "texts": {
   "role_support_agent": "Agent",
   "role_support_lead": "Teamleder",
@@ -45,7 +45,6 @@
   "sud_others": "Andre henvendelser fra denne personen",
   "sud_resolve": "Løst innen",
   "sud_solve": "Merk som løst",
-  "sud_suggested": "Foreslått av LynkAssist",
   "sud_t_account": "Kontoen min eller innlogging",
   "sud_t_ads": "En annonse",
   "sud_t_billing": "Planen eller regningen min",

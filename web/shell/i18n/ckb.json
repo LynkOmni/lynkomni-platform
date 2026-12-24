@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "هەژمار",
   "action_add": "یەکەم زیاد بکە",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "بینێرە بۆ LynkSupport",
   "emk_fx_person": "کەسێک لە LynkSupport وەڵامت دەداتەوە.",
   "emk_fx_title": "ئەمە چاک بکە",
-  "emk_fx_report": "کێشەیەک ڕاپۆرت بکە"
+  "emk_fx_report": "کێشەیەک ڕاپۆرت بکە",
+  "spm_received": "داواکارییەکەت پێگەیشت",
+  "spm_number": "ژمارەی داواکارییەکەت {id}ـە. کەسێک تا {when} وەڵام دەداتەوە.",
+  "spm_answered": "{name} وەڵامی داواکارییەکەتی دایەوە",
+  "spm_solved": "داواکارییەکەت چارەسەر کرا",
+  "spm_again": "چارەسەر نەکرا؟ لە ماوەی {days} ڕۆژدا دووبارە بنووسە و دەکرێتەوە.",
+  "spm_reason": "ئەمەت پێگەیشت چونکە داوای یارمەتیت لە LynkSupport کرد.",
+  "msg_assistant": "یاریدەدەر، کەس نییە",
+  "spm_open": "داواکارییەکانت"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "Teugatupe",
   "action_add": "Faaopoopo le muamua",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "Lafo i LynkSupport",
   "emk_fx_person": "E tali mai se tagata ia te oe i LynkSupport.",
   "emk_fx_title": "Faalelei lenei mea",
-  "emk_fx_report": "Lipoti se faʻafitauli"
+  "emk_fx_report": "Lipoti se faʻafitauli",
+  "spm_received": "Ua matou maua lau talosaga",
+  "spm_number": "O le numera o lau talosaga o le {id}. E tali mai se tagata aʻo leʻi oʻo i le {when}.",
+  "spm_answered": "Ua tali {name} i lau talosaga",
+  "spm_solved": "Ua foʻia lau talosaga",
+  "spm_again": "E leʻi foʻia? Toe tusi mai i totonu o aso e {days} ona toe tatala lea.",
+  "spm_reason": "Ua e maua lenei mea ona sa e talosaga i LynkSupport mo se fesoasoani.",
+  "msg_assistant": "Fesoasoani, e lē o se tagata",
+  "spm_open": "Au talosaga"
  }
 }

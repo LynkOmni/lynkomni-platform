@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
+ "source_sha256": "142f621244e1b710d36ecc7ef8cc9694e3649e220735d62797ea5764d1aae2c3",
  "texts": {
   "account_menu": "帳戶",
   "action_add": "新增第一個",
@@ -1513,6 +1513,14 @@
   "emk_fx_send": "傳送給 LynkSupport",
   "emk_fx_person": "會有人在 LynkSupport 中回覆您。",
   "emk_fx_title": "修正此問題",
-  "emk_fx_report": "回報問題"
+  "emk_fx_report": "回報問題",
+  "spm_received": "我們已收到您的請求",
+  "spm_number": "您的請求編號是 {id}。會有人在 {when} 之前回覆您。",
+  "spm_answered": "{name} 回覆了您的請求",
+  "spm_solved": "您的請求已解決",
+  "spm_again": "還沒解決？在 {days} 天內再次留言，請求會重新開啟。",
+  "spm_reason": "您收到此訊息，是因為您向 LynkSupport 尋求過協助。",
+  "msg_assistant": "助理，不是真人",
+  "spm_open": "您的請求"
  }
 }
