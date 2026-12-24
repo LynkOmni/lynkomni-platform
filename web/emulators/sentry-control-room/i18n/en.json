@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "34329007c2317b600ed8cb3074fdd5c200d6c87750d7e62f06baa3c5a65cb6fd",
+ "source_sha256": "3802f9c71fb54438aa35b68d921160ca98d6d959cae47b30e005f23545200a65",
  "texts": {
   "scr_a_after_hours": "It moved outside its hours",
   "scr_a_crash": "A crash was sensed and nobody answered",
@@ -116,6 +116,8 @@
   "scr_so_phone": "From their phone",
   "scr_so_silent": "This is a quiet call for help.",
   "scr_so_silent_how": "Do not call or write to this person: it could put them in danger.",
-  "scr_so_tracker": "From a tracker"
+  "scr_so_tracker": "From a tracker",
+  "scr_as_check": "Suggested by LynkAssist from the record. Check it before you keep it.",
+  "scr_as_never": "LynkAssist never closes an incident and never calls the police."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
+ "source_sha256": "a1b4bb90be297e19b547b04c3ccbe0182f720dd782dde9c98e9efb68b27e1216",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -8914,6 +8914,24 @@
   "gd_ty_animal": "動物",
   "gd_why_area": "請這樣輸入中心：-1.95, 30.06，距離為 20 到 500000 公尺。",
   "crl_ev_job_done": "到訪已完成",
-  "crl_ev_job_failed": "到訪未完成"
+  "crl_ev_job_failed": "到訪未完成",
+  "la_g_last_place": "可能沒電或沒訊號了。看看您上次放它的地方。",
+  "la_g_look": "去找一找，或打電話給應該持有它的人。",
+  "la_g_mark_stolen": "如果不見了，請標記為遭竊。",
+  "la_g_police_is_yours": "製作證據包。是否交給警方只由您決定。",
+  "la_g_was_you": "如果是您本人，請在清單中說明。",
+  "la_n_documents": "傳送海關要求的文件。",
+  "la_n_new_address": "索取正確的地址。",
+  "la_n_new_time": "約定新的時間。",
+  "la_n_pickup_point": "使用取貨點。",
+  "la_n_retry_payment": "請對方重新付款。",
+  "la_n_return_to_sender": "退回給寄件人。",
+  "la_n_wait": "等一等，稍後再看。",
+  "la_never_guard": "警報不能證明遭竊。LynkAssist 從不把物品標記為遭竊，也從不讓車輛停下。",
+  "la_never_motion": "LynkAssist 只讀取紀錄。它從不說某樣東西是安全的，也從不評判司機。",
+  "la_never_trace": "LynkAssist 只讀取掃描紀錄和計畫。抵達時間始終是估計。",
+  "la_r_left_late": "出發晚了。",
+  "la_r_running_late": "途中延誤了。",
+  "la_r_usual_slower": "這條路線通常比計畫更久。"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
+ "source_sha256": "a1b4bb90be297e19b547b04c3ccbe0182f720dd782dde9c98e9efb68b27e1216",
  "texts": {
   "acl_accounts_added": "Konti {n} zongewemo.",
   "acl_accounts_how": "Ongeramo konti zose ukeneye: andika imwe kuri buri murongo, ongeramo imirongo, cyangwa uzishyiremo uzikuye ku mbonerahamwe.",
@@ -8914,6 +8914,24 @@
   "gd_ty_animal": "Itungo",
   "gd_why_area": "Andika hagati nka -1.95, 30.06 n'intera kuva kuri 20 kugeza kuri 500000 m.",
   "crl_ev_job_done": "Gusura byarangiye",
-  "crl_ev_job_failed": "Gusura ntibyarangiye"
+  "crl_ev_job_failed": "Gusura ntibyarangiye",
+  "la_g_last_place": "Bateri cyangwa ihuzanzira bishobora kuba byabuze. Reba aho wagisize bwa nyuma.",
+  "la_g_look": "Gishakishe, cyangwa uhamagare umuntu wagombye kuba agifite.",
+  "la_g_mark_stolen": "Niba cyabuze, shyiraho ko cyibwe.",
+  "la_g_police_is_yours": "Kora dosiye y'ibimenyetso. Ni wowe wenyine uhitamo niba uyiha polisi.",
+  "la_g_was_you": "Niba ari wowe, bivuge ku rutonde.",
+  "la_n_documents": "Ohereza impapuro gasutamo isaba.",
+  "la_n_new_address": "Saba aderesi nyayo.",
+  "la_n_new_time": "Mwumvikane ku gihe gishya.",
+  "la_n_pickup_point": "Koresha aho bafatira ibintu.",
+  "la_n_retry_payment": "Basabe kongera kwishyura.",
+  "la_n_return_to_sender": "Bisubize uwabyohereje.",
+  "la_n_wait": "Tegereza, hanyuma wongere urebe nyuma.",
+  "la_never_guard": "Impuruza si gihamya y'ubujura. LynkAssist ntijya ishyira ku kintu ikimenyetso cy'uko cyibwe kandi ntijya ihagarika ikinyabiziga.",
+  "la_never_motion": "LynkAssist isoma inyandiko gusa. Ntijya ivuga ko ikintu gitekanye kandi ntijya icira umushoferi urubanza.",
+  "la_never_trace": "LynkAssist isoma ibyasikanwe na gahunda gusa. Igihe cyo kuhagera buri gihe ni ikigereranyo.",
+  "la_r_left_late": "Byahagurutse bitinze.",
+  "la_r_running_late": "Biratinda mu nzira.",
+  "la_r_usual_slower": "Iyi nzira akenshi itwara igihe kirekire kuruta icyateganyijwe."
  }
 }

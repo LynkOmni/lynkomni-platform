@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
+ "source_sha256": "a1b4bb90be297e19b547b04c3ccbe0182f720dd782dde9c98e9efb68b27e1216",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -8914,6 +8914,24 @@
   "gd_ty_animal": "Animal",
   "gd_why_area": "Escreva o centro como -1.95, 30.06 e uma distância de 20 a 500000 m.",
   "crl_ev_job_done": "Visita realizada",
-  "crl_ev_job_failed": "Visita não concluída"
+  "crl_ev_job_failed": "Visita não concluída",
+  "la_g_last_place": "Pode ter ficado sem bateria ou sem sinal. Veja onde o deixou pela última vez.",
+  "la_g_look": "Procure-o ou ligue à pessoa que o devia ter.",
+  "la_g_mark_stolen": "Se desapareceu, marque-o como roubado.",
+  "la_g_police_is_yours": "Prepare o dossiê de provas. Só você decide se o entrega à polícia.",
+  "la_g_was_you": "Se foi você, diga-o na lista.",
+  "la_n_documents": "Envie os papéis que a alfândega pede.",
+  "la_n_new_address": "Peça a morada certa.",
+  "la_n_new_time": "Combine uma nova hora.",
+  "la_n_pickup_point": "Use um ponto de recolha.",
+  "la_n_retry_payment": "Peça que paguem de novo.",
+  "la_n_return_to_sender": "Devolva ao remetente.",
+  "la_n_wait": "Espere e volte a ver mais tarde.",
+  "la_never_guard": "Um alarme não prova um roubo. O LynkAssist nunca marca algo como roubado e nunca para um veículo.",
+  "la_never_motion": "O LynkAssist só lê os registos. Nunca diz que algo é seguro e nunca julga um condutor.",
+  "la_never_trace": "O LynkAssist só lê as leituras e o plano. Uma hora de chegada é sempre uma estimativa.",
+  "la_r_left_late": "Saiu tarde.",
+  "la_r_running_late": "Está a atrasar-se pelo caminho.",
+  "la_r_usual_slower": "Esta rota costuma demorar mais do que o previsto."
  }
 }

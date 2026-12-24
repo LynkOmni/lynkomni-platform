@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
+ "source_sha256": "a1b4bb90be297e19b547b04c3ccbe0182f720dd782dde9c98e9efb68b27e1216",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -8914,6 +8914,24 @@
   "gd_ty_animal": "Animal",
   "gd_why_area": "Type the middle like -1.95, 30.06 and a distance from 20 to 500000 m.",
   "crl_ev_job_done": "Visit done",
-  "crl_ev_job_failed": "Visit not completed"
+  "crl_ev_job_failed": "Visit not completed",
+  "la_g_last_place": "Its battery or signal may be gone. Look where you last left it.",
+  "la_g_look": "Look for it, or call the person who should have it.",
+  "la_g_mark_stolen": "If it is gone, mark it as stolen.",
+  "la_g_police_is_yours": "Make the evidence pack. Only you decide whether to give it to the police.",
+  "la_g_was_you": "If it was you, say so in the list.",
+  "la_n_documents": "Send the papers that customs asks for.",
+  "la_n_new_address": "Ask for the right address.",
+  "la_n_new_time": "Agree on a new time.",
+  "la_n_pickup_point": "Use a pickup point.",
+  "la_n_retry_payment": "Ask them to pay again.",
+  "la_n_return_to_sender": "Send it back to the sender.",
+  "la_n_wait": "Wait, and look again later.",
+  "la_never_guard": "An alarm is not proof of a theft. LynkAssist never marks a thing as stolen and never stops a vehicle.",
+  "la_never_motion": "LynkAssist only reads the records. It never says that something is safe and never judges a driver.",
+  "la_never_trace": "LynkAssist only reads the scans and the plan. An arrival time is always an estimate.",
+  "la_r_left_late": "It left late.",
+  "la_r_running_late": "It is running late on the way.",
+  "la_r_usual_slower": "This route usually takes longer than planned."
  }
 }

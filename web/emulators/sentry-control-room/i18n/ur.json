@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "34329007c2317b600ed8cb3074fdd5c200d6c87750d7e62f06baa3c5a65cb6fd",
+ "source_sha256": "3802f9c71fb54438aa35b68d921160ca98d6d959cae47b30e005f23545200a65",
  "texts": {
   "scr_a_after_hours": "اپنے اوقات کے باہر یہ حرکت میں آیا",
   "scr_a_crash": "ایک حادثہ محسوس ہوا اور کسی نے جواب نہیں دیا",
@@ -116,6 +116,8 @@
   "scr_so_phone": "اس کے اپنے فون سے",
   "scr_so_silent": "یہ مدد کی خاموش پکار ہے۔",
   "scr_so_silent_how": "اس شخص کو نہ کال کریں نہ پیغام لکھیں: اس سے وہ خطرے میں پڑ سکتا ہے۔",
-  "scr_so_tracker": "ایک ٹریکر سے"
+  "scr_so_tracker": "ایک ٹریکر سے",
+  "scr_as_check": "LynkAssist نے ریکارڈ سے تجویز کیا۔ رکھنے سے پہلے جانچ لیں۔",
+  "scr_as_never": "LynkAssist کبھی کوئی واقعہ بند نہیں کرتا اور کبھی پولیس کو فون نہیں کرتا۔"
  }
 }

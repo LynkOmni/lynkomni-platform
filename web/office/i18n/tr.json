@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
+ "source_sha256": "a1b4bb90be297e19b547b04c3ccbe0182f720dd782dde9c98e9efb68b27e1216",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -8914,6 +8914,24 @@
   "gd_ty_animal": "Hayvan",
   "gd_why_area": "Ortayı -1.95, 30.06 gibi ve 20 ile 500000 m arasında bir mesafe yazın.",
   "crl_ev_job_done": "Ziyaret tamamlandı",
-  "crl_ev_job_failed": "Ziyaret tamamlanmadı"
+  "crl_ev_job_failed": "Ziyaret tamamlanmadı",
+  "la_g_last_place": "Pili bitmiş veya sinyali kesilmiş olabilir. En son bıraktığınız yere bakın.",
+  "la_g_look": "Onu arayın veya kimde olması gerekiyorsa ona telefon edin.",
+  "la_g_mark_stolen": "Yoksa, çalıntı olarak işaretleyin.",
+  "la_g_police_is_yours": "Kanıt dosyasını hazırlayın. Polise verip vermemeye yalnızca siz karar verirsiniz.",
+  "la_g_was_you": "Sizdiyseniz, bunu listede belirtin.",
+  "la_n_documents": "Gümrüğün istediği belgeleri gönderin.",
+  "la_n_new_address": "Doğru adresi isteyin.",
+  "la_n_new_time": "Yeni bir saat kararlaştırın.",
+  "la_n_pickup_point": "Bir teslim noktası kullanın.",
+  "la_n_retry_payment": "Yeniden ödemelerini isteyin.",
+  "la_n_return_to_sender": "Gönderene geri yollayın.",
+  "la_n_wait": "Bekleyin ve daha sonra tekrar bakın.",
+  "la_never_guard": "Bir alarm hırsızlığın kanıtı değildir. LynkAssist bir şeyi asla çalıntı olarak işaretlemez ve bir aracı asla durdurmaz.",
+  "la_never_motion": "LynkAssist yalnızca kayıtları okur. Bir şeyin güvenli olduğunu asla söylemez ve bir sürücüyü asla yargılamaz.",
+  "la_never_trace": "LynkAssist yalnızca taramaları ve planı okur. Varış saati her zaman bir tahmindir.",
+  "la_r_left_late": "Geç yola çıktı.",
+  "la_r_running_late": "Yolda gecikiyor.",
+  "la_r_usual_slower": "Bu güzergâh genellikle planlanandan uzun sürer."
  }
 }

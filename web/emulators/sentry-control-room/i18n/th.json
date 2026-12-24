@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "34329007c2317b600ed8cb3074fdd5c200d6c87750d7e62f06baa3c5a65cb6fd",
+ "source_sha256": "3802f9c71fb54438aa35b68d921160ca98d6d959cae47b30e005f23545200a65",
  "texts": {
   "scr_a_after_hours": "เคลื่อนที่นอกเวลาที่กำหนด",
   "scr_a_crash": "ตรวจพบการชนและไม่มีใครตอบ",
@@ -116,6 +116,8 @@
   "scr_so_phone": "จากโทรศัพท์ของเขา",
   "scr_so_silent": "นี่คือคำขอความช่วยเหลือแบบเงียบ",
   "scr_so_silent_how": "อย่าโทรหรือเขียนถึงคนนี้ เพราะอาจทำให้เขาตกอยู่ในอันตราย",
-  "scr_so_tracker": "จากเครื่องติดตาม"
+  "scr_so_tracker": "จากเครื่องติดตาม",
+  "scr_as_check": "LynkAssist แนะนำจากบันทึก ตรวจสอบก่อนเก็บไว้",
+  "scr_as_never": "LynkAssist ไม่เคยปิดเหตุการณ์ และไม่เคยโทรหาตำรวจ"
  }
 }

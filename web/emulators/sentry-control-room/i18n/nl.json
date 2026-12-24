@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "34329007c2317b600ed8cb3074fdd5c200d6c87750d7e62f06baa3c5a65cb6fd",
+ "source_sha256": "3802f9c71fb54438aa35b68d921160ca98d6d959cae47b30e005f23545200a65",
  "texts": {
   "scr_a_after_hours": "Het bewoog buiten zijn uren",
   "scr_a_crash": "Er is een botsing waargenomen en niemand antwoordde",
@@ -116,6 +116,8 @@
   "scr_so_phone": "Vanaf de eigen telefoon",
   "scr_so_silent": "Dit is een stille hulproep.",
   "scr_so_silent_how": "Bel of schrijf deze persoon niet: dat kan gevaar opleveren.",
-  "scr_so_tracker": "Vanaf een tracker"
+  "scr_so_tracker": "Vanaf een tracker",
+  "scr_as_check": "Voorgesteld door LynkAssist op basis van het dossier. Controleer het voordat u het bewaart.",
+  "scr_as_never": "LynkAssist sluit nooit een incident en belt nooit de politie."
  }
 }

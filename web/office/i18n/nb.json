@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
+ "source_sha256": "a1b4bb90be297e19b547b04c3ccbe0182f720dd782dde9c98e9efb68b27e1216",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -8914,6 +8914,24 @@
   "gd_ty_animal": "Dyr",
   "gd_why_area": "Skriv midten som -1.95, 30.06 og en avstand fra 20 til 500000 m.",
   "crl_ev_job_done": "Besøket er utført",
-  "crl_ev_job_failed": "Besøket ble ikke fullført"
+  "crl_ev_job_failed": "Besøket ble ikke fullført",
+  "la_g_last_place": "Batteriet eller signalet kan være borte. Se der du sist la den.",
+  "la_g_look": "Let etter den eller ring den som burde ha den.",
+  "la_g_mark_stolen": "Hvis den er borte, merk den som stjålet.",
+  "la_g_police_is_yours": "Lag bevispakken. Bare du bestemmer om politiet skal få den.",
+  "la_g_was_you": "Hvis det var deg, si det i listen.",
+  "la_n_documents": "Send papirene tollen ber om.",
+  "la_n_new_address": "Spør etter riktig adresse.",
+  "la_n_new_time": "Bli enige om et nytt tidspunkt.",
+  "la_n_pickup_point": "Bruk et hentested.",
+  "la_n_retry_payment": "Be dem betale på nytt.",
+  "la_n_return_to_sender": "Send den tilbake til avsenderen.",
+  "la_n_wait": "Vent og se igjen senere.",
+  "la_never_guard": "En alarm beviser ikke et tyveri. LynkAssist merker aldri noe som stjålet og stopper aldri et kjøretøy.",
+  "la_never_motion": "LynkAssist leser bare opplysningene. Den sier aldri at noe er trygt og bedømmer aldri en sjåfør.",
+  "la_never_trace": "LynkAssist leser bare skanningene og planen. En ankomsttid er alltid et anslag.",
+  "la_r_left_late": "Den dro for sent.",
+  "la_r_running_late": "Den blir forsinket underveis.",
+  "la_r_usual_slower": "Denne ruten tar vanligvis lengre tid enn planlagt."
  }
 }

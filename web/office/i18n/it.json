@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
+ "source_sha256": "a1b4bb90be297e19b547b04c3ccbe0182f720dd782dde9c98e9efb68b27e1216",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiungi tutti i conti che ti servono: scrivine uno per riga, aggiungi righe o incollali da un foglio di calcolo.",
@@ -8914,6 +8914,24 @@
   "gd_ty_animal": "Animale",
   "gd_why_area": "Scriva il centro come -1.95, 30.06 e una distanza da 20 a 500000 m.",
   "crl_ev_job_done": "Visita effettuata",
-  "crl_ev_job_failed": "Visita non completata"
+  "crl_ev_job_failed": "Visita non completata",
+  "la_g_last_place": "La batteria o il segnale possono essere assenti. Guardi dove lo ha lasciato l'ultima volta.",
+  "la_g_look": "Lo cerchi o chiami la persona che dovrebbe averlo.",
+  "la_g_mark_stolen": "Se è sparito, lo segni come rubato.",
+  "la_g_police_is_yours": "Prepari il fascicolo delle prove. Solo lei decide se darlo alla polizia.",
+  "la_g_was_you": "Se è stato lei, lo dica nell'elenco.",
+  "la_n_documents": "Invii i documenti chiesti dalla dogana.",
+  "la_n_new_address": "Chieda l'indirizzo giusto.",
+  "la_n_new_time": "Concordi un nuovo orario.",
+  "la_n_pickup_point": "Usi un punto di ritiro.",
+  "la_n_retry_payment": "Chieda di pagare di nuovo.",
+  "la_n_return_to_sender": "Lo rimandi al mittente.",
+  "la_n_wait": "Aspetti e guardi di nuovo più tardi.",
+  "la_never_guard": "Un allarme non prova un furto. LynkAssist non segna mai qualcosa come rubato e non ferma mai un veicolo.",
+  "la_never_motion": "LynkAssist legge solo i dati registrati. Non dice mai che qualcosa è sicuro e non giudica mai un conducente.",
+  "la_never_trace": "LynkAssist legge solo le scansioni e il piano. Un orario di arrivo è sempre una stima.",
+  "la_r_left_late": "È partito in ritardo.",
+  "la_r_running_late": "Sta accumulando ritardo lungo la strada.",
+  "la_r_usual_slower": "Questo percorso richiede di solito più tempo del previsto."
  }
 }

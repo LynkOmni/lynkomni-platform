@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
+ "source_sha256": "a1b4bb90be297e19b547b04c3ccbe0182f720dd782dde9c98e9efb68b27e1216",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -8914,6 +8914,24 @@
   "gd_ty_animal": "Động vật",
   "gd_why_area": "Nhập điểm giữa như -1.95, 30.06 và khoảng cách từ 20 đến 500000 m.",
   "crl_ev_job_done": "Đã thăm xong",
-  "crl_ev_job_failed": "Chuyến thăm chưa hoàn thành"
+  "crl_ev_job_failed": "Chuyến thăm chưa hoàn thành",
+  "la_g_last_place": "Có thể đã hết pin hoặc mất tín hiệu. Hãy xem nơi bạn để nó lần cuối.",
+  "la_g_look": "Tìm nó hoặc gọi cho người đáng lẽ đang giữ nó.",
+  "la_g_mark_stolen": "Nếu nó đã mất, hãy đánh dấu là bị trộm.",
+  "la_g_police_is_yours": "Lập bộ bằng chứng. Chỉ bạn quyết định có đưa cho cảnh sát hay không.",
+  "la_g_was_you": "Nếu đó là bạn, hãy nói trong danh sách.",
+  "la_n_documents": "Gửi giấy tờ mà hải quan yêu cầu.",
+  "la_n_new_address": "Hỏi địa chỉ đúng.",
+  "la_n_new_time": "Thống nhất giờ mới.",
+  "la_n_pickup_point": "Dùng điểm nhận hàng.",
+  "la_n_retry_payment": "Đề nghị họ thanh toán lại.",
+  "la_n_return_to_sender": "Gửi trả lại người gửi.",
+  "la_n_wait": "Chờ rồi xem lại sau.",
+  "la_never_guard": "Báo động không phải là bằng chứng trộm cắp. LynkAssist không bao giờ đánh dấu thứ gì là bị trộm và không bao giờ dừng xe.",
+  "la_never_motion": "LynkAssist chỉ đọc hồ sơ. Nó không bao giờ nói thứ gì là an toàn và không bao giờ phán xét tài xế.",
+  "la_never_trace": "LynkAssist chỉ đọc các lần quét và kế hoạch. Giờ đến luôn là ước tính.",
+  "la_r_left_late": "Chuyến này khởi hành muộn.",
+  "la_r_running_late": "Chuyến này đang trễ trên đường.",
+  "la_r_usual_slower": "Tuyến này thường mất nhiều thời gian hơn dự kiến."
  }
 }

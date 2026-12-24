@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
+ "source_sha256": "a1b4bb90be297e19b547b04c3ccbe0182f720dd782dde9c98e9efb68b27e1216",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -8914,6 +8914,24 @@
   "gd_ty_animal": "Hayop",
   "gd_why_area": "I-type ang gitna gaya ng -1.95, 30.06 at layong mula 20 hanggang 500000 m.",
   "crl_ev_job_done": "Tapos na ang pagbisita",
-  "crl_ev_job_failed": "Hindi natapos ang pagbisita"
+  "crl_ev_job_failed": "Hindi natapos ang pagbisita",
+  "la_g_last_place": "Maaaring naubos ang baterya o nawala ang signal. Tingnan kung saan mo ito huling iniwan.",
+  "la_g_look": "Hanapin ito, o tawagan ang taong dapat may hawak nito.",
+  "la_g_mark_stolen": "Kung nawawala ito, markahan bilang ninakaw.",
+  "la_g_police_is_yours": "Gawin ang pakete ng ebidensya. Ikaw lang ang magpapasya kung ibibigay ito sa pulis.",
+  "la_g_was_you": "Kung ikaw iyon, sabihin sa listahan.",
+  "la_n_documents": "Ipadala ang mga papel na hinihingi ng customs.",
+  "la_n_new_address": "Hingin ang tamang address.",
+  "la_n_new_time": "Magkasundo sa bagong oras.",
+  "la_n_pickup_point": "Gumamit ng pickup point.",
+  "la_n_retry_payment": "Hilingin na magbayad sila ulit.",
+  "la_n_return_to_sender": "Ibalik ito sa nagpadala.",
+  "la_n_wait": "Maghintay at tingnan ulit mamaya.",
+  "la_never_guard": "Hindi patunay ng pagnanakaw ang alarma. Hindi kailanman minamarkahan ng LynkAssist na ninakaw ang isang bagay at hindi ito nagpapahinto ng sasakyan.",
+  "la_never_motion": "Binabasa lang ng LynkAssist ang mga tala. Hindi nito kailanman sinasabing ligtas ang isang bagay at hindi hinuhusgahan ang driver.",
+  "la_never_trace": "Binabasa lang ng LynkAssist ang mga scan at ang plano. Ang oras ng pagdating ay laging tantiya.",
+  "la_r_left_late": "Huli itong umalis.",
+  "la_r_running_late": "Nahuhuli ito sa daan.",
+  "la_r_usual_slower": "Karaniwang mas matagal ang rutang ito kaysa sa plano."
  }
 }

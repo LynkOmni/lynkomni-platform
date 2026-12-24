@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
+ "source_sha256": "a1b4bb90be297e19b547b04c3ccbe0182f720dd782dde9c98e9efb68b27e1216",
  "texts": {
   "acl_accounts_added": "{n} ሂሳቦች ታክለዋል።",
   "acl_accounts_how": "የሚፈልጉትን ያህል ሂሳቦች ያክሉ፦ በእያንዳንዱ ረድፍ አንድ ይጻፉ፣ ረድፎችን ያክሉ ወይም ከተመን ሉህ ይለጥፏቸው።",
@@ -8914,6 +8914,24 @@
   "gd_ty_animal": "እንስሳ",
   "gd_why_area": "መሃሉን እንደ -1.95, 30.06 እና ከ20 እስከ 500000 ሜትር ርቀት ይጻፉ።",
   "crl_ev_job_done": "ጉብኝቱ ተጠናቋል",
-  "crl_ev_job_failed": "ጉብኝቱ አልተጠናቀቀም"
+  "crl_ev_job_failed": "ጉብኝቱ አልተጠናቀቀም",
+  "la_g_last_place": "ባትሪው ወይም ምልክቱ ጠፍቶ ሊሆን ይችላል። ለመጨረሻ ጊዜ የተዉበትን ቦታ ይመልከቱ።",
+  "la_g_look": "ይፈልጉት፣ ወይም ሊይዘው ለሚገባው ሰው ይደውሉ።",
+  "la_g_mark_stolen": "ከጠፋ እንደተሰረቀ ምልክት ያድርጉበት።",
+  "la_g_police_is_yours": "የማስረጃ ጥቅሉን ያዘጋጁ። ለፖሊስ መስጠት አለመስጠቱን የሚወስኑት እርስዎ ብቻ ነዎት።",
+  "la_g_was_you": "እርስዎ ከነበሩ በዝርዝሩ ውስጥ ይናገሩ።",
+  "la_n_documents": "ጉምሩክ የሚጠይቃቸውን ወረቀቶች ይላኩ።",
+  "la_n_new_address": "ትክክለኛውን አድራሻ ይጠይቁ።",
+  "la_n_new_time": "አዲስ ሰዓት ይስማሙ።",
+  "la_n_pickup_point": "የመረከቢያ ቦታ ይጠቀሙ።",
+  "la_n_retry_payment": "እንደገና እንዲከፍሉ ይጠይቁ።",
+  "la_n_return_to_sender": "ወደ ላኪው ይመልሱት።",
+  "la_n_wait": "ይጠብቁ፣ በኋላም እንደገና ይመልከቱ።",
+  "la_never_guard": "ማንቂያ የስርቆት ማስረጃ አይደለም። LynkAssist ማንኛውንም ዕቃ እንደተሰረቀ በጭራሽ አያመለክትም፣ ተሽከርካሪንም አያቆምም።",
+  "la_never_motion": "LynkAssist መዝገቦችን ብቻ ያነባል። አንድ ነገር ደህና ነው ብሎ በጭራሽ አይናገርም፣ አሽከርካሪንም አይፈርድም።",
+  "la_never_trace": "LynkAssist ቅኝቶችንና ዕቅዱን ብቻ ያነባል። የመድረሻ ሰዓት ሁልጊዜ ግምት ነው።",
+  "la_r_left_late": "ዘግይቶ ተነስቷል።",
+  "la_r_running_late": "በመንገድ ላይ እየዘገየ ነው።",
+  "la_r_usual_slower": "ይህ መስመር ብዙውን ጊዜ ከዕቅዱ በላይ ይወስዳል።"
  }
 }

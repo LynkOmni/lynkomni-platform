@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "34329007c2317b600ed8cb3074fdd5c200d6c87750d7e62f06baa3c5a65cb6fd",
+ "source_sha256": "3802f9c71fb54438aa35b68d921160ca98d6d959cae47b30e005f23545200a65",
  "texts": {
   "scr_a_after_hours": "تحرّك خارج ساعاته",
   "scr_a_crash": "رُصد اصطدام ولم يُجب أحد",
@@ -116,6 +116,8 @@
   "scr_so_phone": "من هاتفه",
   "scr_so_silent": "هذا نداء استغاثة صامت.",
   "scr_so_silent_how": "لا تتصل بهذا الشخص ولا تكتب إليه: قد يعرّضه ذلك للخطر.",
-  "scr_so_tracker": "من جهاز تتبع"
+  "scr_so_tracker": "من جهاز تتبع",
+  "scr_as_check": "اقتراح من LynkAssist بناءً على السجل. راجعه قبل حفظه.",
+  "scr_as_never": "لا يغلق LynkAssist أي حادث أبدًا ولا يتصل بالشرطة."
  }
 }

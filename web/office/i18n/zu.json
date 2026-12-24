@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
+ "source_sha256": "a1b4bb90be297e19b547b04c3ccbe0182f720dd782dde9c98e9efb68b27e1216",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -8914,6 +8914,24 @@
   "gd_ty_animal": "Isilwane",
   "gd_why_area": "Bhala imaphakathi njengo -1.95, 30.06 nebanga elisuka ku-20 liye ku-500000 m.",
   "crl_ev_job_done": "Ukuvakasha kuqediwe",
-  "crl_ev_job_failed": "Ukuvakasha akuqedwanga"
+  "crl_ev_job_failed": "Ukuvakasha akuqedwanga",
+  "la_g_last_place": "Ibhethri noma isignali kungenzeka kuphelile. Bheka lapho uyigcine khona.",
+  "la_g_look": "Yifune, noma ushayele umuntu okufanele abe nayo.",
+  "la_g_mark_stolen": "Uma ingasekho, yiphawule njengentshontshiwe.",
+  "la_g_police_is_yours": "Yenza iphakethe lobufakazi. Nguwe wedwa onquma ukulinika amaphoyisa.",
+  "la_g_was_you": "Uma kunguwe, kusho ohlwini.",
+  "la_n_documents": "Thumela amaphepha acelwa intela yasemngceleni.",
+  "la_n_new_address": "Cela ikheli elifanele.",
+  "la_n_new_time": "Vumelanani ngesikhathi esisha.",
+  "la_n_pickup_point": "Sebenzisa indawo yokulanda.",
+  "la_n_retry_payment": "Bacele bakhokhe futhi.",
+  "la_n_return_to_sender": "Yibuyisele kumthumeli.",
+  "la_n_wait": "Linda, bese ubheka futhi kamuva.",
+  "la_never_guard": "I-alamu ayibona ubufakazi bokweba. I-LynkAssist ayikaze iphawule into njengentshontshiwe futhi ayikaze imise imoto.",
+  "la_never_motion": "I-LynkAssist ifunda amarekhodi kuphela. Ayikaze ithi into iphephile futhi ayikaze yahlulele umshayeli.",
+  "la_never_trace": "I-LynkAssist ifunda ukuskena nohlelo kuphela. Isikhathi sokufika sihlala siyisilinganiso.",
+  "la_r_left_late": "Ihambe sekwephuzile.",
+  "la_r_running_late": "Iyaphuza endleleni.",
+  "la_r_usual_slower": "Lo mzila uvame ukuthatha isikhathi eside kunohlelo."
  }
 }

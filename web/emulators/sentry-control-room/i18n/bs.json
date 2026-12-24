@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "34329007c2317b600ed8cb3074fdd5c200d6c87750d7e62f06baa3c5a65cb6fd",
+ "source_sha256": "3802f9c71fb54438aa35b68d921160ca98d6d959cae47b30e005f23545200a65",
  "texts": {
   "scr_a_after_hours": "Pomjerilo se van svojih sati",
   "scr_a_crash": "Zabilježen je sudar i niko nije odgovorio",
@@ -116,6 +116,8 @@
   "scr_so_phone": "S telefona te osobe",
   "scr_so_silent": "Ovo je tihi poziv u pomoć.",
   "scr_so_silent_how": "Ne zovite i ne pišite ovoj osobi: to je može dovesti u opasnost.",
-  "scr_so_tracker": "S uređaja za praćenje"
+  "scr_so_tracker": "S uređaja za praćenje",
+  "scr_as_check": "Prijedlog LynkAssista iz zapisa. Provjerite prije čuvanja.",
+  "scr_as_never": "LynkAssist nikad ne zatvara incident i nikad ne zove policiju."
  }
 }

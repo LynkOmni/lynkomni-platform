@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "34329007c2317b600ed8cb3074fdd5c200d6c87750d7e62f06baa3c5a65cb6fd",
+ "source_sha256": "3802f9c71fb54438aa35b68d921160ca98d6d959cae47b30e005f23545200a65",
  "texts": {
   "scr_a_after_hours": "הוא זז מחוץ לשעות שלו",
   "scr_a_crash": "זוהתה התנגשות ואיש לא ענה",
@@ -116,6 +116,8 @@
   "scr_so_phone": "מהטלפון שלו",
   "scr_so_silent": "זו קריאה שקטה לעזרה.",
   "scr_so_silent_how": "אל תתקשרו ואל תכתבו לאדם הזה: זה עלול לסכן אותו.",
-  "scr_so_tracker": "ממכשיר מעקב"
+  "scr_so_tracker": "ממכשיר מעקב",
+  "scr_as_check": "הוצע על ידי LynkAssist מתוך הרשומה. בדקו לפני השמירה.",
+  "scr_as_never": "LynkAssist אף פעם לא סוגר אירוע ולא מתקשר למשטרה."
  }
 }

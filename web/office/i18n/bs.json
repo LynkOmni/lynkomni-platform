@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
+ "source_sha256": "a1b4bb90be297e19b547b04c3ccbe0182f720dd782dde9c98e9efb68b27e1216",
  "texts": {
   "acl_accounts_added": "Dodano konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta trebate: upišite svaki u red, dodajte redove ili ih zalijepite iz tabele.",
@@ -8914,6 +8914,24 @@
   "gd_ty_animal": "Životinja",
   "gd_why_area": "Upišite sredinu kao -1.95, 30.06 i udaljenost od 20 do 500000 m.",
   "crl_ev_job_done": "Posjeta obavljena",
-  "crl_ev_job_failed": "Posjeta nije završena"
+  "crl_ev_job_failed": "Posjeta nije završena",
+  "la_g_last_place": "Možda nema baterije ili signala. Pogledajte gdje ste ga zadnji put ostavili.",
+  "la_g_look": "Potražite ga ili nazovite osobu kod koje bi trebao biti.",
+  "la_g_mark_stolen": "Ako je nestao, označite ga kao ukradenog.",
+  "la_g_police_is_yours": "Napravite paket dokaza. Samo vi odlučujete hoćete li ga dati policiji.",
+  "la_g_was_you": "Ako ste to bili vi, recite to na listi.",
+  "la_n_documents": "Pošaljite papire koje traži carina.",
+  "la_n_new_address": "Zatražite tačnu adresu.",
+  "la_n_new_time": "Dogovorite novo vrijeme.",
+  "la_n_pickup_point": "Koristite mjesto preuzimanja.",
+  "la_n_retry_payment": "Zamolite ih da ponovo plate.",
+  "la_n_return_to_sender": "Vratite pošiljaocu.",
+  "la_n_wait": "Sačekajte i pogledajte ponovo kasnije.",
+  "la_never_guard": "Alarm nije dokaz krađe. LynkAssist nikad ne označava stvar kao ukradenu i nikad ne zaustavlja vozilo.",
+  "la_never_motion": "LynkAssist samo čita zapise. Nikad ne kaže da je nešto sigurno i nikad ne ocjenjuje vozača.",
+  "la_never_trace": "LynkAssist čita samo skeniranja i plan. Vrijeme dolaska je uvijek procjena.",
+  "la_r_left_late": "Krenulo je kasno.",
+  "la_r_running_late": "Kasni na putu.",
+  "la_r_usual_slower": "Ova ruta obično traje duže nego što je planirano."
  }
 }

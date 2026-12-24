@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
+ "source_sha256": "a1b4bb90be297e19b547b04c3ccbe0182f720dd782dde9c98e9efb68b27e1216",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -8914,6 +8914,24 @@
   "gd_ty_animal": "動物",
   "gd_why_area": "中心を -1.95, 30.06 のように、距離を 20 から 500000 メートルで入力してください。",
   "crl_ev_job_done": "訪問完了",
-  "crl_ev_job_failed": "訪問は完了しませんでした"
+  "crl_ev_job_failed": "訪問は完了しませんでした",
+  "la_g_last_place": "電池切れか電波が届かない可能性があります。最後に置いた場所を確認してください。",
+  "la_g_look": "探すか、持っているはずの人に電話してください。",
+  "la_g_mark_stolen": "なくなっている場合は、盗難と記録してください。",
+  "la_g_police_is_yours": "証拠一式を作成してください。警察に渡すかどうかはあなただけが決めます。",
+  "la_g_was_you": "ご自身だった場合は、一覧で伝えてください。",
+  "la_n_documents": "税関が求める書類を送ってください。",
+  "la_n_new_address": "正しい住所を確認してください。",
+  "la_n_new_time": "新しい時間を決めてください。",
+  "la_n_pickup_point": "受取場所を利用してください。",
+  "la_n_retry_payment": "もう一度支払うよう依頼してください。",
+  "la_n_return_to_sender": "送り主に返送してください。",
+  "la_n_wait": "しばらく待って、後でまた確認してください。",
+  "la_never_guard": "警報は盗難の証拠ではありません。LynkAssist が物を盗難と記録したり、車両を止めたりすることはありません。",
+  "la_never_motion": "LynkAssist は記録を読むだけです。何かが安全だとは決して言わず、運転者を評価することもありません。",
+  "la_never_trace": "LynkAssist はスキャンと計画だけを読みます。到着時刻は常に目安です。",
+  "la_r_left_late": "出発が遅れました。",
+  "la_r_running_late": "途中で遅れています。",
+  "la_r_usual_slower": "この経路は計画より長くかかることが多いです。"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
+ "source_sha256": "a1b4bb90be297e19b547b04c3ccbe0182f720dd782dde9c98e9efb68b27e1216",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -8914,6 +8914,24 @@
   "gd_ty_animal": "Uywa",
   "gd_why_area": "Chawpinta -1.95, 30.06 hina qillqay, karu kaynintapas 20 manta 500000 m kama.",
   "crl_ev_job_done": "Watukuyqa tukusqañam",
-  "crl_ev_job_failed": "Watukuyqa manam tukusqachu"
+  "crl_ev_job_failed": "Watukuyqa manam tukusqachu",
+  "la_g_last_place": "Bateriankuna utaq señalnin tukusqachá. Qipa saqisqayki kitipi qaway.",
+  "la_g_look": "Maskay, utaq pipim kanan karqa chayta waqyay.",
+  "la_g_mark_stolen": "Chinkasqa kaptinqa, suwasqa nispa churay.",
+  "la_g_police_is_yours": "Prueba paqueteta ruway. Qamllam akllanki policiaman quyta icha manaña.",
+  "la_g_was_you": "Qam karqanki chayqa, listapi niy.",
+  "la_n_documents": "Aduanapa mañasqan papelkunata kachay.",
+  "la_n_new_address": "Allin direccionta mañakuy.",
+  "la_n_new_time": "Musuq horapaq rimanakuychik.",
+  "la_n_pickup_point": "Uqarina kitita llamkachiy.",
+  "la_n_retry_payment": "Kaqmanta pagananpaq mañakuy.",
+  "la_n_return_to_sender": "Kachaqman kutichiy.",
+  "la_n_wait": "Suyay, hinaspa qipaman qaway.",
+  "la_never_guard": "Alarmaqa manam suwasqa kasqanta qawachinchu. LynkAssist manam imatapas suwasqa nispa churanchu, manam carrotapas sayachinchu.",
+  "la_never_motion": "LynkAssist qillqasqallata ñawinchan. Manam haykapipas imapas allinmi ninchu, manam chofertapas huchachanchu.",
+  "la_never_trace": "LynkAssist escaneasqallata plantawan ñawinchan. Chayana horaqa wiñaypaqmi yuyaylla.",
+  "la_r_left_late": "Tardem lluqsirqa.",
+  "la_r_running_late": "Ñanpim qipachkan.",
+  "la_r_usual_slower": "Kay ñanqa planmanta aswan unaytam ruwan."
  }
 }

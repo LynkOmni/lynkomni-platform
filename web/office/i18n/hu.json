@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
+ "source_sha256": "a1b4bb90be297e19b547b04c3ccbe0182f720dd782dde9c98e9efb68b27e1216",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -8914,6 +8914,24 @@
   "gd_ty_animal": "Állat",
   "gd_why_area": "Írja be a közepét így: -1.95, 30.06, és egy távolságot 20 és 500000 m között.",
   "crl_ev_job_done": "A látogatás megtörtént",
-  "crl_ev_job_failed": "A látogatás nem fejeződött be"
+  "crl_ev_job_failed": "A látogatás nem fejeződött be",
+  "la_g_last_place": "Lemerülhetett, vagy megszűnt a jele. Nézze meg ott, ahol utoljára hagyta.",
+  "la_g_look": "Keresse meg, vagy hívja fel azt, akinél lennie kell.",
+  "la_g_mark_stolen": "Ha eltűnt, jelölje lopottnak.",
+  "la_g_police_is_yours": "Készítse el a bizonyítékcsomagot. Csak Ön dönti el, hogy átadja-e a rendőrségnek.",
+  "la_g_was_you": "Ha Ön volt, jelezze a listában.",
+  "la_n_documents": "Küldje el a vám által kért papírokat.",
+  "la_n_new_address": "Kérje el a helyes címet.",
+  "la_n_new_time": "Egyeztessen új időpontot.",
+  "la_n_pickup_point": "Használjon átvételi pontot.",
+  "la_n_retry_payment": "Kérje meg, hogy fizessen újra.",
+  "la_n_return_to_sender": "Küldje vissza a feladónak.",
+  "la_n_wait": "Várjon, és nézze meg később újra.",
+  "la_never_guard": "A riasztás nem bizonyít lopást. A LynkAssist soha nem jelöl semmit lopottnak, és soha nem állít meg járművet.",
+  "la_never_motion": "A LynkAssist csak olvassa az adatokat. Soha nem mondja, hogy valami biztonságos, és soha nem ítél meg sofőrt.",
+  "la_never_trace": "A LynkAssist csak a leolvasásokat és a tervet nézi. Az érkezési idő mindig becslés.",
+  "la_r_left_late": "Késve indult el.",
+  "la_r_running_late": "Útközben késésbe került.",
+  "la_r_usual_slower": "Ez az út általában tovább tart a tervezettnél."
  }
 }

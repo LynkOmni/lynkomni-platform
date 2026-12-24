@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "34329007c2317b600ed8cb3074fdd5c200d6c87750d7e62f06baa3c5a65cb6fd",
+ "source_sha256": "3802f9c71fb54438aa35b68d921160ca98d6d959cae47b30e005f23545200a65",
  "texts": {
   "scr_a_after_hours": "정해진 시간 밖에 움직였습니다",
   "scr_a_crash": "충돌이 감지되었고 아무도 응답하지 않았습니다",
@@ -116,6 +116,8 @@
   "scr_so_phone": "본인 전화에서",
   "scr_so_silent": "조용한 도움 요청입니다.",
   "scr_so_silent_how": "이 사람에게 전화하거나 글을 보내지 마세요: 위험해질 수 있습니다.",
-  "scr_so_tracker": "추적기에서"
+  "scr_so_tracker": "추적기에서",
+  "scr_as_check": "LynkAssist가 기록을 바탕으로 제안했습니다. 저장하기 전에 확인하세요.",
+  "scr_as_never": "LynkAssist는 사건을 종료하지 않으며 경찰에 전화하지 않습니다."
  }
 }

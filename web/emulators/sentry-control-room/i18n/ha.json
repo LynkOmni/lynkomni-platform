@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "34329007c2317b600ed8cb3074fdd5c200d6c87750d7e62f06baa3c5a65cb6fd",
+ "source_sha256": "3802f9c71fb54438aa35b68d921160ca98d6d959cae47b30e005f23545200a65",
  "texts": {
   "scr_a_after_hours": "Ya motsa ba a cikin lokacinsa ba",
   "scr_a_crash": "An ji karo kuma babu wanda ya amsa",
@@ -116,6 +116,8 @@
   "scr_so_phone": "Daga wayarsa",
   "scr_so_silent": "Wannan kiran agaji ne na asirce.",
   "scr_so_silent_how": "Kada ku kira ko ku rubuta wa mutumin nan: hakan zai iya jefa shi cikin haɗari.",
-  "scr_so_tracker": "Daga na'urar bibiya"
+  "scr_so_tracker": "Daga na'urar bibiya",
+  "scr_as_check": "LynkAssist ya ba da shawara daga bayanan. Duba kafin ka ajiye.",
+  "scr_as_never": "LynkAssist ba ya taɓa rufe lamari kuma ba ya kiran ƴan sanda."
  }
 }

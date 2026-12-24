@@ -11,6 +11,7 @@ import type { GcHealth, GcLimits, GcLoan, GcThing } from "./guardcare.js";
 import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
+import { maGuard } from "./moveassist.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export interface GvCtx { t: Tf; icon: (id: string) => string; today: string; /** Minutes between UTC and the business's own time. */ offset?: () => number; /** LynkMotion's own word on a vehicle of this name, when the business uses it: read, never entered again. */ health?: (unit: string) => GcHealth | null }
@@ -120,7 +121,13 @@ export class GuardView {
     const mine = (u: string): string => { const a = this.G.alarms.filter((x) => x.unit === u && !x.ended).at(-1); return a ? `<button class="link" data-act="of:gd:mine:${gvEsc(a.id)}">${gvEsc(this.t("gd_was_me", { name: this.name(this.who) }))}</button>` : ""; };
     const rows = this.G.items.map((i) => [`<strong>${gvEsc(i.unit)}</strong>`, gvEsc(this.t(`gd_ty_${this.types[i.unit] ?? "car"}`)), gvEsc(String(i.kind === "animal" && i.zone?.shape === "circle" ? i.zone.radius_m : i.moved_m)), `<div>${state(i.unit)}</div>${told(i.unit)}${care(i.unit)}`, this.boss() ? mine(i.unit) + this.btn(`theft:${i.theft ? "off" : "on"}:${this.G.items.indexOf(i)}`, i.theft ? "gd_is_back" : "gd_mark_stolen", "link") : ""]);
     const add = this.boss() ? this.section(this.t("gd_add"), `${this.grid().html(this.c.t, gvEsc, "of:gd:grid", this.tgWhy)}<div class="acl-acts">${this.btn("savethings", "acl_save", "primary")}${this.G.items.length ? "" : this.btn("sample", "so_load_sample")}</div>`) + this.section(this.t("gd_herd"), `<div class="acl-form">${this.field("gdHn", "hn", "gd_herd_names", this.t("gd_herd_eg"))}${this.field("gdHm", "hm", "gd_herd_mid", "-1.95, 30.06", ' dir="ltr"')}${this.field("gdHf", "hf", "gd_herd_far", "600", ' inputmode="numeric"')}</div><div class="acl-acts">${this.btn("herd", "acl_save")}</div>`, "gd_herd_rule") : "";
-    return `${this.top("gd_things")}${rows.length ? this.table(["gd_thing", "ex_col_kind", "gd_distance", "of_col_state", "of_col_action"], rows, [2]) : `<div class="of-empty"><p>${gvEsc(this.t("sd_none"))}</p><p class="note">${gvEsc(this.t("gd_first"))}</p></div>`}${add}`;
+    return `${this.top("gd_things")}${rows.length ? this.table(["gd_thing", "ex_col_kind", "gd_distance", "of_col_state", "of_col_action"], rows, [2]) : `<div class="of-empty"><p>${gvEsc(this.t("sd_none"))}</p><p class="note">${gvEsc(this.t("gd_first"))}</p></div>`}${this.help()}${add}`;
+  }
+  /** LynkAssist's skill in LynkGuard: what each open alarm asks of the owner, in order. */
+  private help(): string {
+    const open = this.boss() ? this.G.items.flatMap((i) => { const a = maGuard(this.G, i.unit); return a ? [[i.unit, a] as const] : []; }).slice(0, 5) : [];
+    if (!open.length) return "";
+    return this.section(this.t("of_page_acc_assist"), `${open.map(([u, a]) => `<p><strong>${gvEsc(u)}</strong> · ${gvEsc(this.t(`gd_a_${a.alarm}`))}</p><ol class="rows">${a.steps.map((s) => `<li><span>${gvEsc(this.t(`la_g_${s}`))}</span></li>`).join("")}</ol>`).join("")}<p class="note">${gvEsc(this.t("la_never_guard"))}</p>`);
   }
 
   private loanState(l: GcLoan): string { return l.ended ? "fa_ls_ended" : l.back ? "gd_is_back" : l.out ? "gd_st_out" : l.agreed !== null ? "of_agreed" : "gd_st_waiting"; }

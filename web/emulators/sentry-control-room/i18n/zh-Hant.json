@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "34329007c2317b600ed8cb3074fdd5c200d6c87750d7e62f06baa3c5a65cb6fd",
+ "source_sha256": "3802f9c71fb54438aa35b68d921160ca98d6d959cae47b30e005f23545200a65",
  "texts": {
   "scr_a_after_hours": "在規定時間之外移動了",
   "scr_a_crash": "感應到碰撞且無人應答",
@@ -116,6 +116,8 @@
   "scr_so_phone": "來自本人手機",
   "scr_so_silent": "這是靜默求助。",
   "scr_so_silent_how": "不要給此人打電話或寫信：這可能使其陷入危險。",
-  "scr_so_tracker": "來自追蹤器"
+  "scr_so_tracker": "來自追蹤器",
+  "scr_as_check": "LynkAssist 根據紀錄建議。保存前請檢查。",
+  "scr_as_never": "LynkAssist 從不結束事件，也從不報警。"
  }
 }

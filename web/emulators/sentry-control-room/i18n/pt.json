@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "34329007c2317b600ed8cb3074fdd5c200d6c87750d7e62f06baa3c5a65cb6fd",
+ "source_sha256": "3802f9c71fb54438aa35b68d921160ca98d6d959cae47b30e005f23545200a65",
  "texts": {
   "scr_a_after_hours": "Moveu-se fora do seu horário",
   "scr_a_crash": "Foi detetada uma colisão e ninguém respondeu",
@@ -116,6 +116,8 @@
   "scr_so_phone": "Do telefone da pessoa",
   "scr_so_silent": "Este é um pedido de socorro silencioso.",
   "scr_so_silent_how": "Não ligue nem escreva a esta pessoa: pode pô-la em perigo.",
-  "scr_so_tracker": "De um rastreador"
+  "scr_so_tracker": "De um rastreador",
+  "scr_as_check": "Sugerido pelo LynkAssist a partir do registo. Verifique antes de guardar.",
+  "scr_as_never": "O LynkAssist nunca fecha um incidente e nunca chama a polícia."
  }
 }

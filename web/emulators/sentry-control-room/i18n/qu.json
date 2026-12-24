@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "34329007c2317b600ed8cb3074fdd5c200d6c87750d7e62f06baa3c5a65cb6fd",
+ "source_sha256": "3802f9c71fb54438aa35b68d921160ca98d6d959cae47b30e005f23545200a65",
  "texts": {
   "scr_a_after_hours": "Pachanmanta hawapi kuyurqan",
   "scr_a_crash": "Tupanakuy musyakurqan, manataq pipas kutichirqanchu",
@@ -116,6 +116,8 @@
   "scr_so_phone": "Telefononmanta",
   "scr_so_silent": "Kayqa upallalla yanapay mañakuymi.",
   "scr_so_silent_how": "Ama kay runata waqyaychu nitaq qillqaychu: chayqa sasachakuyman churanmanmi.",
-  "scr_so_tracker": "Qatipaq aparatomanta"
+  "scr_so_tracker": "Qatipaq aparatomanta",
+  "scr_as_check": "LynkAssist qillqasqamanta yuyaychan. Waqaychanaykipaq ñawpaqta qaway.",
+  "scr_as_never": "LynkAssist manam haykapipas incidenteta wichqanchu, manam policiatapas waqyanchu."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "34329007c2317b600ed8cb3074fdd5c200d6c87750d7e62f06baa3c5a65cb6fd",
+ "source_sha256": "3802f9c71fb54438aa35b68d921160ca98d6d959cae47b30e005f23545200a65",
  "texts": {
   "scr_a_after_hours": "Na gaioi i fafo o ona itula",
   "scr_a_crash": "Na lagona se faʻalavelave ae leai se tali",
@@ -116,6 +116,8 @@
   "scr_so_phone": "Mai lana telefoni",
   "scr_so_silent": "O le valaau lemu lenei mo se fesoasoani.",
   "scr_so_silent_how": "Aua le valaau pe tusi i lenei tagata: e ono lamatia ai o ia.",
-  "scr_so_tracker": "Mai se masini siaki"
+  "scr_so_tracker": "Mai se masini siaki",
+  "scr_as_check": "Fautuaina e LynkAssist mai le faamaumauga. Siaki aʻo leʻi teuina.",
+  "scr_as_never": "E lē tapunia lava e LynkAssist se faalavelave ma e lē valaau i leoleo."
  }
 }

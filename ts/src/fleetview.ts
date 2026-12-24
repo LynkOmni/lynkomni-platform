@@ -8,6 +8,7 @@ import { LiveFleet, flMilli } from "./fleetlive.js";
 import type { FlAnswer, FlAsk, FlBooks, FlLine, FlSpan } from "./fleetlive.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
+import { maLand } from "./moveassist.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export const FLEET_PAGES = ["dv_fleet", "dv_costs", "dv_ask"] as const;
@@ -111,7 +112,9 @@ export class FleetView {
     });
     const list = `<ul class="rows">${rows.join("")}</ul>`;
     const u = M.unit(this.pick("unit", this.units())); if (!u || !boss) return list;
-    return `${list}<div class="acl-form">${this.select("unit", "ex_f_vehicle", this.units())}</div>${this.one(u)}`;
+    const need = maLand(M, this.today()).slice(0, 8).map((f) => `<li><span><strong>${fvEsc(fvApart(f.about))}</strong> · ${fvEsc(f.what === "paper" ? `${this.t(FV_DOC[f.detail as keyof typeof FV_DOC])}: ${this.left(f.days!)}` : `${this.t(`dv_${f.what}`)}: ${f.detail}`)}</span></li>`);
+    const say = need.length ? this.section(this.t("of_page_acc_assist"), `<ul class="rows">${need.join("")}</ul><p class="note">${fvEsc(this.t("la_never_motion"))}</p>`) : "";
+    return `${list}${say}<div class="acl-form">${this.select("unit", "ex_f_vehicle", this.units())}</div>${this.one(u)}`;
   }
   private one(u: MoUnit): string {
     const M = this.h.motion(), today = this.today(), has = M.driverAt(u.id, this.h.now());

@@ -11,6 +11,7 @@ import { noticeHtml } from "./errorbox.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
+import { maTrace } from "./moveassist.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export interface TvCtx { t: Tf; icon: (id: string) => string; today: string; /** Minutes between UTC and the business's own time. */ offset?: () => number; currency: () => string; money?: (minor: number, currency: string) => string; minor?: (typed: string, currency: string) => number | null }
@@ -108,6 +109,14 @@ export class TraceView {
     const add = this.section(this.t("tc_add"), `${this.grid().html(this.c.t, tvEsc, "of:tc:grid", this.tgWhy)}<div class="acl-acts">${this.btn("saveships", "acl_save", "primary")}${this.L.shipments.length ? "" : this.btn("sample", "so_load_sample")}</div>`);
     return `${this.top("tc_shipments")}${this.open ? this.onePart(this.open) : ""}${rows.length ? this.table(["tc_shipment", "tc_carrier", "of_col_state", "tc_arrives", "of_col_action"], rows) : `<div class="of-empty"><p>${tvEsc(this.t("sd_none"))}</p><p class="note">${tvEsc(this.t("tc_first"))}</p></div>`}${add}`;
   }
+  /** LynkAssist's skill in LynkTrace: why it is late or stuck, and what fits. */
+  private help(id: string): string {
+    const a = maTrace(this.L, id), li = (x: string): string => `<li><span>${tvEsc(x)}</span></li>`;
+    if (!a || !["owner", "manager"].includes(this.people.find((p) => p.id === this.who)?.role ?? "")) return "";
+    const place = this.L.get(id)!.scans.filter((x) => x.place).at(-1)?.place ?? "–";
+    const why = [...a.why.map((w) => this.t(`la_r_${w}`)), ...(a.problem ? [this.t(`tc_p_${a.problem}`)] : []), ...a.missing.slice(0, 5).map((n) => this.t("tc_fx_scan", { n, place }))];
+    return `<div><h3>${tvEsc(this.t("of_page_acc_assist"))}</h3><ul class="rows">${why.map(li).join("")}</ul>${a.next.length ? `<p><strong>${tvEsc(this.t("of_col_action"))}</strong></p><ul class="rows">${a.next.map((n) => li(this.t(`la_n_${n}`))).join("")}</ul>` : ""}<p class="note">${tvEsc(this.t("la_never_trace"))}</p></div>`;
+  }
   private onePart(id: string): string {
     const s = this.L.get(id);
     if (!s) return "";
@@ -116,7 +125,7 @@ export class TraceView {
     const scan = done ? "" : `<div class="acl-form">${this.select("tcPiece", "piece", "tc_piece", [["all", this.t("tc_all_pieces")] as [string, string], ...s.weights.map((_, i) => [String(i + 1), this.t("tc_piece_n", { n: i + 1 })] as [string, string])])}${this.select("tcStep", "step", "pl_f_step", SHIPPING.steps.map((x) => [x, this.stepWord(x)]))}${this.field("tcPlace", "place", "tc_place", this.t("tc_eg_place"))}</div><div class="acl-acts">${this.btn("scan", "tc_note_step", "primary")}</div>`;
     const prob = done ? "" : p ? `<p><strong>${tvEsc(this.t(`tc_p_${p.problem}`))}</strong></p><div class="acl-acts">${this.btn(`solved:${p.id}`, "sd_state_solved")}</div>`
       : `<div class="acl-form">${this.select("tcProb", "prob", "of_col_problem", (Object.keys(SHIPPING.exceptions) as TrProblem[]).map((x) => [x, this.t(`tc_p_${x}`)]))}</div><div class="acl-acts">${this.btn("problem", "tc_tell_problem")}</div>`;
-    return this.section(`${s.ref} · ${this.way(s)}`, `<p>${this.stateCell(s)}</p>${last ? `<ul class="rows acl-trail">${last}</ul>` : ""}${scan}${prob}<div class="acl-acts">${this.btn("close", "gr_close", "link")}</div>`);
+    return this.section(`${s.ref} · ${this.way(s)}`, `<p>${this.stateCell(s)}</p>${last ? `<ul class="rows acl-trail">${last}</ul>` : ""}${this.help(id)}${scan}${prob}<div class="acl-acts">${this.btn("close", "gr_close", "link")}</div>`);
   }
 
   private windowsPage(): string {

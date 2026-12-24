@@ -21,6 +21,7 @@ import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { LiveSentry } from "../../../ts/src/sentrylive.js";
+import { maHandOver, maReview } from "../../../ts/src/moveassist.js";
 import { LiveHazards, LiveSos } from "../../../ts/src/sentryin.js";
 import type { HzWarning } from "../../../ts/src/sentryin.js";
 import { LiveSentryPlans } from "../../../ts/src/sentryplans.js";
@@ -32,7 +33,7 @@ import { GUARDING } from "../../../ts/src/guarding.generated.js";
 
 declare const DATA: Build & { brand: { body: string } };
 type View = "board" | "incident" | "safe" | "plans" | "write" | "warnings";
-const S: PanelState & { view: View; open: string; typed: string; msg: string; how: string; at: string; ticks: number; kind: SnKind; steps: SpStep[]; stepText: string; stepWho: string; stepMin: string; stepMust: boolean; well: string; better: string; action: string; actWho: string; actDays: string } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "board", open: "", typed: "", msg: "", how: "", at: "", ticks: 0, kind: "theft", steps: [], stepText: "", stepWho: "manager", stepMin: "10", stepMust: true, well: "", better: "", action: "", actWho: "m1", actDays: "14" };
+const S: PanelState & { view: View; open: string; typed: string; drafted: string; msg: string; how: string; at: string; ticks: number; kind: SnKind; steps: SpStep[]; stepText: string; stepWho: string; stepMin: string; stepMust: boolean; well: string; better: string; action: string; actWho: string; actDays: string } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "board", open: "", typed: "", drafted: "", msg: "", how: "", at: "", ticks: 0, kind: "theft", steps: [], stepText: "", stepWho: "manager", stepMin: "10", stepMust: true, well: "", better: "", action: "", actWho: "m1", actDays: "14" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
@@ -163,6 +164,12 @@ function writeView(): string {
       <div class="acts"><button class="secondary" data-act="must" aria-pressed="${S.stepMust}">${esc(t("scr_pl_must"))}</button><button class="secondary" data-act="addstep" data-saves>${esc(t("scr_pl_add"))}</button></div></section>
     ${S.steps.length ? `<div class="acts"><button class="primary" data-act="saveplan" data-saves>${esc(t("scr_pl_save"))}</button></div>` : ""}`;
 }
+/** LynkAssist's skill in LynkSentry: it puts a draft from the record in the box; a person checks and keeps it. */
+const writeForMe = (what: "draftnote" | "draftreview", drafted: boolean): string => `<div class="acts"><button class="link" data-act="${what}">${icon("product-assist")} ${esc(t("ppl_sv_write_it"))}</button></div>${drafted ? `<p class="sub">${esc(t("scr_as_check"))} ${esc(t("scr_as_never"))}</p>` : ""}`;
+function draftNote(i: SnIncident): string {
+  const d = maHandOver(X, i.id); if (!d) return "";
+  return [kindWord(d.kind), ...d.alarms.map(alarmWord), C.clock(d.opened * 1000), whoHas(i), ...(d.last ? [d.last] : [])].join(" · ");
+}
 /** The plan's steps inside an incident: who, by when, done or skipped with a reason. */
 function planPart(i: SnIncident): string {
   const l = P.lines(i.id);
@@ -180,7 +187,7 @@ function reviewPart(i: SnIncident): string {
     <div class="row"><div><span class="sub">${esc(t("scr_rv_well"))}</span><strong>${esc(r.well)}</strong></div></div><div class="row"><div><span class="sub">${esc(t("scr_rv_better"))}</span><strong>${esc(r.better)}</strong></div></div>
     ${r.actions.map((a, n) => `<div class="row"><div><strong>${esc(a.text)}</strong><span class="sub">${esc(NAME[a.who] ?? "")} · ${esc(shownDay(a.day))}${a.done ? ` · ${esc(t("ntf_done_by", { name: NAME[a.done.by] ?? "" }))}` : ""}</span></div>${r.state === "approved" && !a.done ? `<button class="secondary" data-act="actdone:${n}">${esc(t("ppl_sv_mark_done"))}</button>` : ""}</div>`).join("")}
     ${r.state === "draft" ? `<div class="acts"><button class="primary" data-act="okreview">${esc(t("ppl_sv_approve"))}</button></div>` : ""}</section>`;
-  return `<section class="card" aria-labelledby="c_rev">${head}${problem("rvWell")}${box("rvWell", "well", t("scr_rv_well"), t("scr_rv_hint_well"), S.well)}${box("rvBetter", "better", t("scr_rv_better"), t("scr_rv_hint"), S.better)}${box("rvAct", "action", t("kind_action"), t("scr_rv_hint"), S.action)}
+  return `<section class="card" aria-labelledby="c_rev">${head}${maReview(X, i.id) ? writeForMe("draftreview", !!S.well && S.well === S.drafted) : ""}${problem("rvWell")}${box("rvWell", "well", t("scr_rv_well"), t("scr_rv_hint_well"), S.well)}${box("rvBetter", "better", t("scr_rv_better"), t("scr_rv_hint"), S.better)}${box("rvAct", "action", t("kind_action"), t("scr_rv_hint"), S.action)}
     ${choice("rvWho", "actWho", t("scr_pl_who"), [["m1", NAME["m1"]!], ["o1", NAME["o1"]!]], S.actWho)}${choice("rvDay", "actDays", t("scr_rv_day"), ["7", "14", "30"].map((n) => [n, shownDay(day(Number(n)))] as const), S.actDays)}
     <div class="acts"><button class="primary" data-act="savereview" data-saves>${esc(t("scr_rv_save"))}</button></div></section>`;
 }
@@ -198,6 +205,7 @@ function detail(i: SnIncident): string {
   const rv = X.review(i.id), mine = i.has === me(), others = PEOPLE.filter((p) => p.id !== me() && (GUARDING.incidents.manage as readonly string[]).includes(p.role));
   const acts = i.closed ? "" : `${i.has ? "" : `<div class="acts"><button class="primary" data-act="has">${esc(t("scr_i_have"))}</button></div>`}
     <label class="field" for="incNote"><span>${esc(t("scr_note"))}</span><input id="incNote" data-field="note" value="${esc(S.typed)}" placeholder="${esc(t("scr_note_hint"))}" autocomplete="off"></label>
+    ${writeForMe("draftnote", !!S.typed && S.typed === S.drafted)}
     <div class="acts"><button class="secondary" data-act="note" data-saves>${esc(t("scr_add_note"))}</button>${mine ? others.map((p) => `<button class="secondary" data-act="hand:${p.id}" data-saves>${esc(t("scr_hand_to", { name: NAME[p.id] ?? "" }))}</button>`).join("") : ""}</div>
     <section class="card" aria-labelledby="c_close"><h3 id="c_close">${esc(t("scr_close"))}</h3><div class="acts" role="group" aria-labelledby="c_close">${GUARDING.incidents.outcomes.map((o) => `<button class="secondary" data-act="close:${o}" data-saves>${esc(outcomeWord(o))}</button>`).join("")}</div></section>`;
   const review = rv ? [rv.told_s !== null ? t("scr_rv_told", { n: rv.told_s }) : "", rv.had_s !== null ? t("scr_rv_had", { n: rv.had_s }) : "", rv.closed_s !== null ? t("scr_rv_closed", { n: rv.closed_s }) : ""].filter(Boolean).map((x) => `<p class="sub">${esc(x)}</p>`).join("") : "";
@@ -255,7 +263,13 @@ function act(a: string): void {
 function more(k: string, v: string, a: string, i: SnIncident | undefined): void {
   const no = (at: string, text: string, how: string): void => { S.at = at; S.msg = t(text); S.how = t(how); };
   S.msg = ""; S.how = "";
-  if (k === "asksafe") { P.askSafe(v, me(), PLACES[v] ?? []); S.view = "safe"; }
+  if (k === "draftnote" && i) { S.typed = S.drafted = draftNote(i); }
+  else if (k === "draftreview" && i) {
+    const r = maReview(X, i.id); if (!r) return;
+    S.well = S.drafted = r.quick ? [t("scr_rv_told", { n: r.told_s }), t("scr_rv_had", { n: r.had_s! })].join(" · ") : t("scr_rv_told", { n: r.told_s });
+    if (!r.quick && r.had_s !== null) S.better = t("scr_rv_had", { n: r.had_s });
+  }
+  else if (k === "asksafe") { P.askSafe(v, me(), PLACES[v] ?? []); S.view = "safe"; }
   else if (k === "spoke") P.spoke(v, me(), a.split(":")[2] ?? "", "safe");
   else if (k === "endsafe") P.end(v, me());
   else if (k === "okplan") { if (P.approve(v, me()).why === "own_work") no(v, "scr_pl_own", "scr_pl_own_how"); else P.follow(); }

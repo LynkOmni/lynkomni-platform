@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
+ "source_sha256": "a1b4bb90be297e19b547b04c3ccbe0182f720dd782dde9c98e9efb68b27e1216",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -8914,6 +8914,24 @@
   "gd_ty_animal": "Mnyama",
   "gd_why_area": "Andika katikati kama -1.95, 30.06 na umbali kutoka 20 hadi 500000 m.",
   "crl_ev_job_done": "Ziara imekamilika",
-  "crl_ev_job_failed": "Ziara haikukamilika"
+  "crl_ev_job_failed": "Ziara haikukamilika",
+  "la_g_last_place": "Huenda betri au mawimbi yamekwisha. Angalia mahali ulipokiacha mara ya mwisho.",
+  "la_g_look": "Kitafute, au mpigie mtu anayepaswa kuwa nacho.",
+  "la_g_mark_stolen": "Kama kimepotea, weka alama kuwa kimeibiwa.",
+  "la_g_police_is_yours": "Tengeneza kifurushi cha ushahidi. Wewe tu ndiye unayeamua kama utakipa polisi.",
+  "la_g_was_you": "Kama ni wewe, sema kwenye orodha.",
+  "la_n_documents": "Tuma karatasi zinazoombwa na forodha.",
+  "la_n_new_address": "Omba anwani sahihi.",
+  "la_n_new_time": "Kubalianeni muda mpya.",
+  "la_n_pickup_point": "Tumia kituo cha kuchukulia.",
+  "la_n_retry_payment": "Waombe walipe tena.",
+  "la_n_return_to_sender": "Urudishe kwa mtumaji.",
+  "la_n_wait": "Subiri, kisha angalia tena baadaye.",
+  "la_never_guard": "Kengele si uthibitisho wa wizi. LynkAssist haiweki alama ya kuibiwa kwenye kitu na haisimamishi gari.",
+  "la_never_motion": "LynkAssist husoma rekodi tu. Haisemi kamwe kwamba kitu ni salama na haimhukumu dereva.",
+  "la_never_trace": "LynkAssist husoma uchanganuzi na mpango tu. Muda wa kufika ni makadirio siku zote.",
+  "la_r_left_late": "Uliondoka kwa kuchelewa.",
+  "la_r_running_late": "Unachelewa njiani.",
+  "la_r_usual_slower": "Njia hii kwa kawaida huchukua muda mrefu kuliko mpango."
  }
 }

@@ -14,6 +14,8 @@ import { flMilli } from "./fleetlive.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 import { noticeHtml } from "./errorbox.js";
+import { maAir, maSea } from "./moveassist.js";
+import type { MaFact } from "./moveassist.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export interface VfCtx { t: Tf; icon: (id: string) => string; today: string; offset?: () => number }
@@ -75,6 +77,25 @@ abstract class WaterAir {
   protected whole(k: string): number | null { const v = (this.f[k] ?? "").trim(); return /^\d{1,4}$/.test(v) ? Number(v) : null; }
   protected person(name: string): string { const had = this.people.find((p) => p.id.toLowerCase() === name.toLowerCase()); if (had) return had.id; this.people.push({ id: name, role: this.crew }); return name; }
 
+  protected abstract addPaper(person: string, kind: string, ends: string): VfRes;
+  /** The papers of the crew, so that what ends soon is known before it stops a trip. */
+  protected papers(list: readonly { person: string; kind: string; ends: string }[]): string {
+    if (!this.boss()) return "";
+    const rows = [...list].sort((a, b) => (a.ends < b.ends ? -1 : 1)).map((c) => `<li><span>${vfEsc(vfApart(c.person))} · ${vfEsc(vfApart(c.kind))}</span><span class="note">${vfEsc(c.ends)}</span></li>`).join("");
+    return this.section(this.t("dv_papers"), `${rows ? `<ul class="rows">${rows}</ul>` : ""}<div class="acl-form">${this.field("pWho", "crl_f_name", "Rose")}${this.field("pKind", "crl_f_kind", this.t("dv_p_certificate"))}${this.field("pEnds", "sc_f_expires", `${Number(this.c.today.slice(0, 4)) + 1}-01-31`)}</div><div class="acl-acts">${this.btn("paper", "ex_add_line")}</div>`);
+  }
+  private keepPaper(): void {
+    const who = (this.f["pWho"] ?? "").trim(), kind = (this.f["pKind"] ?? "").trim();
+    if (!who || !kind) { this.tell(false, this.t("crl_why_name")); return; }
+    if (this.said(this.addPaper(this.person(who), kind, (this.f["pEnds"] ?? "").trim()), { date: "acl_why_date" })) this.clear("pWho", "pKind", "pEnds");
+  }
+  protected today(): string { return new Date(this.now * 1000).toISOString().slice(0, 10); }
+  /** LynkAssist's skill in LynkMotion: what the records say needs somebody, for the owner and the manager. */
+  protected help(list: readonly MaFact[]): string {
+    if (!list.length || !this.boss()) return "";
+    return this.section(this.t("of_page_acc_assist"), `<ul class="rows">${list.slice(0, 8).map((f) => `<li><span><strong>${vfEsc(vfApart(f.about))}</strong> · ${vfEsc(f.what === "paper" ? `${vfApart(f.detail)}: ${this.t(f.days! < 0 ? "dv_days_over" : "dv_days_left", { n: Math.abs(f.days!) })}` : `${this.t(f.what === "unsafe" ? "vf_b_grounded" : `dv_${f.what}`)} ${vfApart(f.detail)}`)}</span></li>`).join("")}</ul><p class="note">${vfEsc(this.t("la_never_motion"))}</p>`);
+  }
+
   // ---- several boats or aircraft at once ---------------------------------------------------------------------------------------
   protected abstract cols(): GridCol[];
   protected abstract one(r: (k: string) => string): VfRes;
@@ -110,6 +131,7 @@ abstract class WaterAir {
     if (k === "sample") { this.loadSample(); this.sampleOn = true; }
     else if (k === "tick") this.now += Number(v);
     else if (k === "many") this.many();
+    else if (k === "paper") this.keepPaper();
     else if (k === "grid") { const n = this.grid().act(p.slice(1).join(":")); if (n > 0) this.tell(true, this.t("of_grid_added", { n })); }
     else if (k === "look") { if (!vfPlace(this.f["here"] ?? "")) this.tell(false, this.t("vf_why_place")); }
     else if (k === "read") {
@@ -154,7 +176,7 @@ export class SeaView extends WaterAir {
     return out;
   }
   private state(v: VoVoyage): string { return this.t({ planned: "vf_planned", under_way: "vf_under_way", in_port: "vf_in_port", ended: "vf_ended", cancelled: "so_o_cancelled" }[v.state]); }
-  draw(page: string): string { return page === "vf_ships" ? this.aroundPage(page) : page === "vf_voyages" ? this.every(page) : ""; }
+  draw(page: string): string { return page === "vf_ships" ? this.aroundPage(page) : page === "vf_voyages" ? this.every(page) + this.help(maSea(this.S, this.today())) + this.papers(this.S.certificates) : ""; }
   private every(page: string): string {
     const S = this.S, top = this.top(page, "vf_rule_sea"), live = S.voyages.filter((v) => v.state !== "ended" && v.state !== "cancelled"), need = this.needs(), add = this.boss() ? this.addMany("vf_add_boats") : "";
     if (!S.vessels.length) return `${top}${this.empty()}${add}`;
@@ -192,10 +214,12 @@ export class SeaView extends WaterAir {
     } else return false;
     return true;
   }
+  protected addPaper(person: string, kind: string, ends: string): VfRes { return this.S.addCertificate(person, kind, ends, this.who); }
   protected loadSample(): void {
     const day0 = Math.floor(Date.parse(`${this.c.today}T00:00:00Z`) / 1000) - this.off(), at = (h: number): void => { this.now = day0 + Math.round(h * VF_H); };
     this.people = [...this.people.slice(0, 2), { id: "Rose", role: "skipper" }, { id: "Samuel", role: "skipper" }, { id: "Aline", role: "skipper" }]; at(-20);
     const S = this.S = new LiveSea(this.people, () => this.now), boat = (name: string, kn: number, cap: number): string => S.addVessel({ name, usual_mms: tiScaled(String(kn), 4630, 9)!, capacity: cap, wind_mms: 10_000, wave_mm: 1500, by: "grace" }).id!;
+    S.addCertificate("Rose", this.t("dv_p_certificate"), new Date((day0 + 12 * 24 * VF_H) * 1000).toISOString().slice(0, 10), "grace");
     const [a, b, c] = [boat("Malaika", 9, 40), boat("Nuru", 7, 12), boat("Upendo", 6, 6)], P: LocPlace = [-100_000, 34_740_000], Q: LocPlace = [-320_000, 32_600_000], R: LocPlace = [-1_000_000, 33_900_000];
     const plan = (vessel: string, ref: string, skipper: string, line: LocPlace[], from: number, to: number): string => S.plan({ vessel, ref, skipper, line, width_m: 2 * VF_NM, leave: day0 + from * VF_H, deadline: day0 + to * VF_H, by: "grace" }).id!;
     const go = (id: string, vessel: string, line: readonly [LocPlace, LocPlace], h: number, hours: number, kn: number): void => {      // a position every ten minutes along the line
@@ -228,7 +252,7 @@ export class AirView extends WaterAir {
   }
   private craft(f: AvFlight): string { return this.A.craft(f.craft)!.name; }
   private state(f: AvFlight): string { return this.t({ planned: "vf_planned", airborne: "vf_flying", landed: "vf_landed", cancelled: "so_o_cancelled", handed_to_rescue: "vf_handed" }[f.state]); }
-  draw(page: string): string { return page === "vf_planes" ? this.aroundPage(page) : page === "vf_flights" ? this.every(page) : ""; }
+  draw(page: string): string { return page === "vf_planes" ? this.aroundPage(page) : page === "vf_flights" ? this.every(page) + this.help(maAir(this.A, this.today())) + this.papers(this.A.certificates) : ""; }
   private every(page: string): string {
     const A = this.A, top = this.top(page, "vf_rule_air"), add = this.boss() ? this.addMany("vf_add_craft") : "", live = A.flights.filter((f) => f.state === "planned" || f.state === "airborne");
     if (!A.crafts.length) return `${top}${this.empty()}${add}`;
@@ -262,10 +286,12 @@ export class AirView extends WaterAir {
     } else return false;
     return true;
   }
+  protected addPaper(person: string, kind: string, ends: string): VfRes { return this.A.addCertificate(person, kind, ends, this.who); }
   protected loadSample(): void {
     const day0 = Math.floor(Date.parse(`${this.c.today}T00:00:00Z`) / 1000) - this.off(), at = (m: number): void => { this.now = day0 + m * 60; };
     this.people = [...this.people.slice(0, 2), { id: "Paul", role: "pilot" }, { id: "Chantal", role: "pilot" }]; at(-5 * 1440);
     const A = this.A = new LiveAir(this.people, () => this.now), craft = (name: string): string => { const id = A.addCraft({ name, kind: "aircraft", by: "grace" }).id!; A.setLimits(id, { wind_mms: 12_861, visibility_m: 5000, cloud_base_m: 450 }, "grace"); return id; }, a = craft("9XR-AB"), b = craft("9XR-CD");
+    A.addCertificate("Paul", this.t("dv_p_certificate"), new Date((day0 + 12 * 86_400) * 1000).toISOString().slice(0, 10), "grace");
     const plan = (c: string, ref: string, pilot: string, m: number, within: number): string => A.plan({ craft: c, ref, pilot, from: "HRYR", to: "HKNW", leave: day0 + m * 60, deadline: day0 + (m + within) * 60, endurance_s: 300 * 60, souls: 3, by: "grace" }).id!;
     [[-4, 9, 96, 6], [-3, 12, 101, 7], [-2, 10, 98, 5]].forEach(([d, out, up, inn], i) => {                                          // three flights whose pilots confirmed their logs
       const m = d! * 1440 + 480, id = plan(a, `F-20${i + 1}`, "Paul", m, 150); at(m + out!); A.start(id, this.now, "grace"); at(m + out! + up! + inn!); const down = this.now - inn! * 60; A.land(id, down, "grace");

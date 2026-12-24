@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "34329007c2317b600ed8cb3074fdd5c200d6c87750d7e62f06baa3c5a65cb6fd",
+ "source_sha256": "3802f9c71fb54438aa35b68d921160ca98d6d959cae47b30e005f23545200a65",
  "texts": {
   "scr_a_after_hours": "S-a mișcat în afara orelor sale",
   "scr_a_crash": "S-a detectat o coliziune și nu a răspuns nimeni",
@@ -116,6 +116,8 @@
   "scr_so_phone": "De pe telefonul persoanei",
   "scr_so_silent": "Acesta este un apel de ajutor tăcut.",
   "scr_so_silent_how": "Nu sunați și nu scrieți acestei persoane: ar putea fi pusă în pericol.",
-  "scr_so_tracker": "De la un dispozitiv de urmărire"
+  "scr_so_tracker": "De la un dispozitiv de urmărire",
+  "scr_as_check": "Sugerat de LynkAssist din înregistrare. Verificați înainte de a păstra.",
+  "scr_as_never": "LynkAssist nu închide niciodată un incident și nu sună niciodată la poliție."
  }
 }

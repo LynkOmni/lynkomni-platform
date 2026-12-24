@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
+ "source_sha256": "a1b4bb90be297e19b547b04c3ccbe0182f720dd782dde9c98e9efb68b27e1216",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als je nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -8914,6 +8914,24 @@
   "gd_ty_animal": "Dier",
   "gd_why_area": "Typ het midden zoals -1.95, 30.06 en een afstand van 20 tot 500000 m.",
   "crl_ev_job_done": "Bezoek afgerond",
-  "crl_ev_job_failed": "Bezoek niet voltooid"
+  "crl_ev_job_failed": "Bezoek niet voltooid",
+  "la_g_last_place": "De batterij of het signaal kan weg zijn. Kijk op de laatste plek waar u het had.",
+  "la_g_look": "Zoek het of bel de persoon die het zou moeten hebben.",
+  "la_g_mark_stolen": "Is het weg, markeer het dan als gestolen.",
+  "la_g_police_is_yours": "Maak het bewijspakket. Alleen u beslist of de politie het krijgt.",
+  "la_g_was_you": "Was u het zelf, zeg dat dan in de lijst.",
+  "la_n_documents": "Stuur de papieren waar de douane om vraagt.",
+  "la_n_new_address": "Vraag naar het juiste adres.",
+  "la_n_new_time": "Spreek een nieuwe tijd af.",
+  "la_n_pickup_point": "Gebruik een afhaalpunt.",
+  "la_n_retry_payment": "Vraag om opnieuw te betalen.",
+  "la_n_return_to_sender": "Stuur het terug naar de afzender.",
+  "la_n_wait": "Wacht en kijk later nog eens.",
+  "la_never_guard": "Een alarm bewijst geen diefstal. LynkAssist markeert nooit iets als gestolen en stopt nooit een voertuig.",
+  "la_never_motion": "LynkAssist leest alleen de gegevens. Het zegt nooit dat iets veilig is en beoordeelt nooit een bestuurder.",
+  "la_never_trace": "LynkAssist leest alleen de scans en het plan. Een aankomsttijd is altijd een schatting.",
+  "la_r_left_late": "Het is te laat vertrokken.",
+  "la_r_running_late": "Het loopt onderweg vertraging op.",
+  "la_r_usual_slower": "Deze route duurt meestal langer dan gepland."
  }
 }

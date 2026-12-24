@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
+ "source_sha256": "a1b4bb90be297e19b547b04c3ccbe0182f720dd782dde9c98e9efb68b27e1216",
  "texts": {
   "acl_accounts_added": "{n} cuentas añadidas.",
   "acl_accounts_how": "Añade todas las cuentas que necesites: escribe una por fila, añade filas o pégalas desde una hoja de cálculo.",
@@ -8914,6 +8914,24 @@
   "gd_ty_animal": "Animal",
   "gd_why_area": "Escriba el centro así: -1.95, 30.06 y una distancia de 20 a 500000 m.",
   "crl_ev_job_done": "Visita realizada",
-  "crl_ev_job_failed": "Visita no completada"
+  "crl_ev_job_failed": "Visita no completada",
+  "la_g_last_place": "Puede haberse quedado sin batería o sin señal. Mire donde lo dejó por última vez.",
+  "la_g_look": "Búsquelo o llame a la persona que debería tenerlo.",
+  "la_g_mark_stolen": "Si ha desaparecido, márquelo como robado.",
+  "la_g_police_is_yours": "Prepare el dosier de pruebas. Solo usted decide si lo entrega a la policía.",
+  "la_g_was_you": "Si fue usted, dígalo en la lista.",
+  "la_n_documents": "Envíe los papeles que pide la aduana.",
+  "la_n_new_address": "Pida la dirección correcta.",
+  "la_n_new_time": "Acuerde una nueva hora.",
+  "la_n_pickup_point": "Use un punto de recogida.",
+  "la_n_retry_payment": "Pida que paguen de nuevo.",
+  "la_n_return_to_sender": "Devuélvalo al remitente.",
+  "la_n_wait": "Espere y vuelva a mirar más tarde.",
+  "la_never_guard": "Una alarma no prueba un robo. LynkAssist nunca marca algo como robado y nunca detiene un vehículo.",
+  "la_never_motion": "LynkAssist solo lee los registros. Nunca dice que algo es seguro y nunca juzga a un conductor.",
+  "la_never_trace": "LynkAssist solo lee los escaneos y el plan. Una hora de llegada es siempre una estimación.",
+  "la_r_left_late": "Salió tarde.",
+  "la_r_running_late": "Se está retrasando por el camino.",
+  "la_r_usual_slower": "Esta ruta suele tardar más de lo previsto."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "34329007c2317b600ed8cb3074fdd5c200d6c87750d7e62f06baa3c5a65cb6fd",
+ "source_sha256": "3802f9c71fb54438aa35b68d921160ca98d6d959cae47b30e005f23545200a65",
  "texts": {
   "scr_a_after_hours": "Megmozdult a megadott időn kívül",
   "scr_a_crash": "Ütközést érzékeltünk, és senki sem válaszolt",
@@ -116,6 +116,8 @@
   "scr_so_phone": "A saját telefonjáról",
   "scr_so_silent": "Ez egy csendes segélykérés.",
   "scr_so_silent_how": "Ne hívja és ne írjon neki: ezzel veszélybe sodorhatja.",
-  "scr_so_tracker": "Nyomkövetőről"
+  "scr_so_tracker": "Nyomkövetőről",
+  "scr_as_check": "A LynkAssist javaslata a bejegyzés alapján. Ellenőrizze, mielőtt megtartja.",
+  "scr_as_never": "A LynkAssist soha nem zár le esetet, és soha nem hívja a rendőrséget."
  }
 }

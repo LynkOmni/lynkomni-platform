@@ -109,5 +109,7 @@
  "scr_so_tracker": "From a tracker",
  "scr_so_button": "From a help button",
  "scr_so_basic": "From a basic phone",
- "scr_so_other": "{name} asked for them"
+ "scr_so_other": "{name} asked for them",
+ "scr_as_check": "Suggested by LynkAssist from the record. Check it before you keep it.",
+ "scr_as_never": "LynkAssist never closes an incident and never calls the police."
 }

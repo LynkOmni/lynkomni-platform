@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
+ "source_sha256": "a1b4bb90be297e19b547b04c3ccbe0182f720dd782dde9c98e9efb68b27e1216",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -8914,6 +8914,24 @@
   "gd_ty_animal": "Ẹranko",
   "gd_why_area": "Kọ àárín náà bíi -1.95, 30.06 àti ìjìnnà láti 20 sí 500000 m.",
   "crl_ev_job_done": "Ìbẹ̀wò ti parí",
-  "crl_ev_job_failed": "Ìbẹ̀wò kò parí"
+  "crl_ev_job_failed": "Ìbẹ̀wò kò parí",
+  "la_g_last_place": "Bátìrì tàbí àmì rẹ̀ lè ti tán. Wo ibi tí o fi í sí kẹ́yìn.",
+  "la_g_look": "Wá a, tàbí pe ẹni tó yẹ kó wà lọ́wọ́ rẹ̀.",
+  "la_g_mark_stolen": "Bó bá ti sọnù, sàmì sí i pé wọ́n jí i.",
+  "la_g_police_is_yours": "Ṣe àkójọ ẹ̀rí. Ìwọ nìkan ló ń pinnu bóyá wàá fún ọlọ́pàá.",
+  "la_g_was_you": "Bó bá jẹ́ ìwọ ni, sọ ọ́ nínú àtòkọ.",
+  "la_n_documents": "Fi àwọn ìwé tí aṣọ́bodè ń béèrè ránṣẹ́.",
+  "la_n_new_address": "Béèrè fún àdírẹ́sì tó tọ́.",
+  "la_n_new_time": "Ẹ fẹnu kò lórí àkókò tuntun.",
+  "la_n_pickup_point": "Lo ibi ìgbaǹkan.",
+  "la_n_retry_payment": "Sọ fún wọn kí wọ́n tún san owó.",
+  "la_n_return_to_sender": "Dá a padà sọ́dọ̀ olùfiránṣẹ́.",
+  "la_n_wait": "Dúró, kí o tún wò ó nígbà tó bá yá.",
+  "la_never_guard": "Ìkìlọ̀ kì í ṣe ẹ̀rí olè jíjà. LynkAssist kì í sàmì sí ohun kan pé wọ́n jí i, kì í sì í dá ọkọ̀ dúró.",
+  "la_never_motion": "LynkAssist máa ń ka àkọsílẹ̀ nìkan. Kì í sọ pé ohun kan wà láìléwu, kì í sì í ṣe ìdájọ́ awakọ̀.",
+  "la_never_trace": "LynkAssist máa ń ka àwọn àyẹ̀wò àti ètò nìkan. Àkókò ìdé jẹ́ ìfojúsọ́nà nígbà gbogbo.",
+  "la_r_left_late": "Ó pẹ́ kí ó tó lọ.",
+  "la_r_running_late": "Ó ń pẹ́ lójú ọ̀nà.",
+  "la_r_usual_slower": "Ọ̀nà yìí sábà máa ń gba àkókò ju ètò lọ."
  }
 }

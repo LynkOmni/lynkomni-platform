@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
+ "source_sha256": "a1b4bb90be297e19b547b04c3ccbe0182f720dd782dde9c98e9efb68b27e1216",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -8914,6 +8914,24 @@
   "gd_ty_animal": "Djur",
   "gd_why_area": "Skriv mitten som -1.95, 30.06 och ett avstånd från 20 till 500000 m.",
   "crl_ev_job_done": "Besöket är utfört",
-  "crl_ev_job_failed": "Besöket slutfördes inte"
+  "crl_ev_job_failed": "Besöket slutfördes inte",
+  "la_g_last_place": "Batteriet eller signalen kan vara borta. Titta där du senast lämnade den.",
+  "la_g_look": "Leta efter den eller ring den som borde ha den.",
+  "la_g_mark_stolen": "Om den är borta, märk den som stulen.",
+  "la_g_police_is_yours": "Gör bevispaketet. Bara du bestämmer om polisen ska få det.",
+  "la_g_was_you": "Om det var du, säg det i listan.",
+  "la_n_documents": "Skicka de papper som tullen ber om.",
+  "la_n_new_address": "Fråga efter rätt adress.",
+  "la_n_new_time": "Kom överens om en ny tid.",
+  "la_n_pickup_point": "Använd ett utlämningsställe.",
+  "la_n_retry_payment": "Be dem betala igen.",
+  "la_n_return_to_sender": "Skicka tillbaka den till avsändaren.",
+  "la_n_wait": "Vänta och titta igen senare.",
+  "la_never_guard": "Ett larm bevisar inte en stöld. LynkAssist märker aldrig något som stulet och stoppar aldrig ett fordon.",
+  "la_never_motion": "LynkAssist läser bara uppgifterna. Den säger aldrig att något är säkert och bedömer aldrig en förare.",
+  "la_never_trace": "LynkAssist läser bara skanningarna och planen. En ankomsttid är alltid en uppskattning.",
+  "la_r_left_late": "Den avgick för sent.",
+  "la_r_running_late": "Den blir försenad på vägen.",
+  "la_r_usual_slower": "Den här sträckan tar oftast längre tid än planerat."
  }
 }

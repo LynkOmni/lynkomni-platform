@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
+ "source_sha256": "a1b4bb90be297e19b547b04c3ccbe0182f720dd782dde9c98e9efb68b27e1216",
  "texts": {
   "acl_accounts_added": "Ua faaopoopo teugatupe e {n}.",
   "acl_accounts_how": "Faaopoopo teugatupe e tele e te manaʻomia: tusi taitasi i se laina, faaopoopo laina, pe faapipii mai se laupepa fuainumera.",
@@ -8914,6 +8914,24 @@
   "gd_ty_animal": "Manu",
   "gd_why_area": "Lolomi le ogatotonu pei o le -1.95, 30.06 ma se mamao mai le 20 i le 500000 m.",
   "crl_ev_job_done": "Ua maeʻa le asiasiga",
-  "crl_ev_job_failed": "E leʻi maeʻa le asiasiga"
+  "crl_ev_job_failed": "E leʻi maeʻa le asiasiga",
+  "la_g_last_place": "Atonu ua uma le maa poo le faailo. Vaai i le mea na e tuu mulimuli ai.",
+  "la_g_look": "Saili, pe valaau i le tagata e tatau ona i ai.",
+  "la_g_mark_stolen": "Afai ua leiloa, faailoga ua gaoia.",
+  "la_g_police_is_yours": "Fai le afifi o faamaoniga. Na o oe e filifili pe avatu i leoleo.",
+  "la_g_was_you": "Afai o oe lea, taʻu mai i le lisi.",
+  "la_n_documents": "Auina atu pepa o loo manaʻomia e le tiute.",
+  "la_n_new_address": "Talosaga mo le tuatusi saʻo.",
+  "la_n_new_time": "Malilie i se taimi fou.",
+  "la_n_pickup_point": "Faaaoga se nofoaga e piki ai.",
+  "la_n_retry_payment": "Fai atu ia toe totogi.",
+  "la_n_return_to_sender": "Toe auina atu i le na auina mai.",
+  "la_n_wait": "Faatali, ona toe vaai lea mulimuli ane.",
+  "la_never_guard": "E lē o se faamaoniga o le gaoi se faailo. E lē faailogaina lava e LynkAssist se mea ua gaoia, ma e lē taofia se taavale.",
+  "la_never_motion": "E na o le faitau e LynkAssist o faamaumauga. E lē taʻua lava ua saogalemu se mea, ma e lē faamasinoina se avetaʻavale.",
+  "la_never_trace": "E na o le faitau e LynkAssist o faʻailoga ma le fuafuaga. O le taimi taunuu o se faatatau i taimi uma.",
+  "la_r_left_late": "Na tuai ona alu.",
+  "la_r_running_late": "O loo tuai i le ala.",
+  "la_r_usual_slower": "E masani ona umi atu lenei ala nai lo le fuafuaga."
  }
 }

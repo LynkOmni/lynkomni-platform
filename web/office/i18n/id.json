@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
+ "source_sha256": "a1b4bb90be297e19b547b04c3ccbe0182f720dd782dde9c98e9efb68b27e1216",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -8914,6 +8914,24 @@
   "gd_ty_animal": "Hewan",
   "gd_why_area": "Ketik titik tengah seperti -1.95, 30.06 dan jarak dari 20 sampai 500000 m.",
   "crl_ev_job_done": "Kunjungan selesai",
-  "crl_ev_job_failed": "Kunjungan tidak selesai"
+  "crl_ev_job_failed": "Kunjungan tidak selesai",
+  "la_g_last_place": "Baterai atau sinyalnya mungkin hilang. Lihat di tempat terakhir Anda meninggalkannya.",
+  "la_g_look": "Cari, atau telepon orang yang seharusnya memegangnya.",
+  "la_g_mark_stolen": "Jika hilang, tandai sebagai dicuri.",
+  "la_g_police_is_yours": "Buat paket bukti. Hanya Anda yang memutuskan apakah akan memberikannya kepada polisi.",
+  "la_g_was_you": "Jika itu Anda, sampaikan di daftar.",
+  "la_n_documents": "Kirim dokumen yang diminta bea cukai.",
+  "la_n_new_address": "Minta alamat yang benar.",
+  "la_n_new_time": "Sepakati waktu baru.",
+  "la_n_pickup_point": "Gunakan titik pengambilan.",
+  "la_n_retry_payment": "Minta mereka membayar lagi.",
+  "la_n_return_to_sender": "Kirim kembali ke pengirim.",
+  "la_n_wait": "Tunggu dan lihat lagi nanti.",
+  "la_never_guard": "Alarm bukan bukti pencurian. LynkAssist tidak pernah menandai barang sebagai dicuri dan tidak pernah menghentikan kendaraan.",
+  "la_never_motion": "LynkAssist hanya membaca catatan. Ia tidak pernah mengatakan sesuatu aman dan tidak pernah menilai pengemudi.",
+  "la_never_trace": "LynkAssist hanya membaca pindaian dan rencana. Waktu tiba selalu berupa perkiraan.",
+  "la_r_left_late": "Kiriman ini berangkat terlambat.",
+  "la_r_running_late": "Kiriman ini terlambat di jalan.",
+  "la_r_usual_slower": "Rute ini biasanya lebih lama dari rencana."
  }
 }

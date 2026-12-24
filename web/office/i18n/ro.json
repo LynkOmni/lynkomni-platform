@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
+ "source_sha256": "a1b4bb90be297e19b547b04c3ccbe0182f720dd782dde9c98e9efb68b27e1216",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -8914,6 +8914,24 @@
   "gd_ty_animal": "Animal",
   "gd_why_area": "Scrieți mijlocul ca -1.95, 30.06 și o distanță de la 20 la 500000 m.",
   "crl_ev_job_done": "Vizită efectuată",
-  "crl_ev_job_failed": "Vizită nefinalizată"
+  "crl_ev_job_failed": "Vizită nefinalizată",
+  "la_g_last_place": "E posibil să nu mai aibă baterie sau semnal. Uitați-vă unde l-ați lăsat ultima dată.",
+  "la_g_look": "Căutați-l sau sunați persoana care ar trebui să îl aibă.",
+  "la_g_mark_stolen": "Dacă a dispărut, marcați-l ca furat.",
+  "la_g_police_is_yours": "Pregătiți dosarul de dovezi. Numai dumneavoastră decideți dacă îl dați poliției.",
+  "la_g_was_you": "Dacă ați fost dumneavoastră, spuneți în listă.",
+  "la_n_documents": "Trimiteți actele cerute de vamă.",
+  "la_n_new_address": "Cereți adresa corectă.",
+  "la_n_new_time": "Stabiliți o oră nouă.",
+  "la_n_pickup_point": "Folosiți un punct de ridicare.",
+  "la_n_retry_payment": "Cereți-le să plătească din nou.",
+  "la_n_return_to_sender": "Trimiteți-l înapoi expeditorului.",
+  "la_n_wait": "Așteptați și uitați-vă din nou mai târziu.",
+  "la_never_guard": "O alarmă nu dovedește un furt. LynkAssist nu marchează niciodată ceva ca furat și nu oprește niciodată un vehicul.",
+  "la_never_motion": "LynkAssist doar citește înregistrările. Nu spune niciodată că ceva este sigur și nu judecă niciodată un șofer.",
+  "la_never_trace": "LynkAssist citește doar scanările și planul. O oră de sosire este întotdeauna o estimare.",
+  "la_r_left_late": "A plecat târziu.",
+  "la_r_running_late": "Întârzie pe drum.",
+  "la_r_usual_slower": "Acest traseu durează de obicei mai mult decât s-a planificat."
  }
 }

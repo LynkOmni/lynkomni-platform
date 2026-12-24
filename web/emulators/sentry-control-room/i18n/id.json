@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "34329007c2317b600ed8cb3074fdd5c200d6c87750d7e62f06baa3c5a65cb6fd",
+ "source_sha256": "3802f9c71fb54438aa35b68d921160ca98d6d959cae47b30e005f23545200a65",
  "texts": {
   "scr_a_after_hours": "Bergerak di luar jamnya",
   "scr_a_crash": "Tabrakan terdeteksi dan tidak ada yang menjawab",
@@ -116,6 +116,8 @@
   "scr_so_phone": "Dari ponselnya",
   "scr_so_silent": "Ini panggilan minta tolong tanpa suara.",
   "scr_so_silent_how": "Jangan menelepon atau menulis kepada orang ini: itu bisa membahayakannya.",
-  "scr_so_tracker": "Dari pelacak"
+  "scr_so_tracker": "Dari pelacak",
+  "scr_as_check": "Disarankan LynkAssist dari catatan. Periksa sebelum menyimpannya.",
+  "scr_as_never": "LynkAssist tidak pernah menutup insiden dan tidak pernah menelepon polisi."
  }
 }

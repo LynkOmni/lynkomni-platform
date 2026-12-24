@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
+ "source_sha256": "a1b4bb90be297e19b547b04c3ccbe0182f720dd782dde9c98e9efb68b27e1216",
  "texts": {
   "acl_accounts_added": "已添加 {n} 个账户。",
   "acl_accounts_how": "按需添加任意数量的账户：每行输入一个、添加行，或从电子表格粘贴。",
@@ -8914,6 +8914,24 @@
   "gd_ty_animal": "动物",
   "gd_why_area": "请这样输入中心：-1.95, 30.06，距离为 20 到 500000 米。",
   "crl_ev_job_done": "上门已完成",
-  "crl_ev_job_failed": "上门未完成"
+  "crl_ev_job_failed": "上门未完成",
+  "la_g_last_place": "可能没电或没信号了。看看您上次放它的地方。",
+  "la_g_look": "去找一找，或打电话给应该持有它的人。",
+  "la_g_mark_stolen": "如果不见了，请标记为被盗。",
+  "la_g_police_is_yours": "制作证据包。是否交给警方只由您决定。",
+  "la_g_was_you": "如果是您本人，请在列表中说明。",
+  "la_n_documents": "发送海关要求的文件。",
+  "la_n_new_address": "索取正确的地址。",
+  "la_n_new_time": "约定新的时间。",
+  "la_n_pickup_point": "使用自提点。",
+  "la_n_retry_payment": "请对方重新付款。",
+  "la_n_return_to_sender": "退回给寄件人。",
+  "la_n_wait": "等一等，稍后再看。",
+  "la_never_guard": "警报不能证明被盗。LynkAssist 从不把物品标记为被盗，也从不让车辆停下。",
+  "la_never_motion": "LynkAssist 只读取记录。它从不说某样东西是安全的，也从不评判司机。",
+  "la_never_trace": "LynkAssist 只读取扫描记录和计划。到达时间始终是估计。",
+  "la_r_left_late": "出发晚了。",
+  "la_r_running_late": "途中延误了。",
+  "la_r_usual_slower": "这条路线通常比计划更久。"
  }
 }

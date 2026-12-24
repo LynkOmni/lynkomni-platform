@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "fe2f49f0e6637132dba9cbcfe61f37185b845717dbb2cd56a713d2f06ccb0f77",
+ "source_sha256": "a1b4bb90be297e19b547b04c3ccbe0182f720dd782dde9c98e9efb68b27e1216",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -8914,6 +8914,24 @@
   "gd_ty_animal": "Haiwan",
   "gd_why_area": "Taip titik tengah seperti -1.95, 30.06 dan jarak dari 20 hingga 500000 m.",
   "crl_ev_job_done": "Lawatan selesai",
-  "crl_ev_job_failed": "Lawatan tidak selesai"
+  "crl_ev_job_failed": "Lawatan tidak selesai",
+  "la_g_last_place": "Bateri atau isyaratnya mungkin hilang. Lihat di tempat terakhir anda meninggalkannya.",
+  "la_g_look": "Cari, atau telefon orang yang sepatutnya memegangnya.",
+  "la_g_mark_stolen": "Jika ia hilang, tandakan sebagai dicuri.",
+  "la_g_police_is_yours": "Buat pakej bukti. Hanya anda yang memutuskan sama ada memberikannya kepada polis.",
+  "la_g_was_you": "Jika itu anda, nyatakan dalam senarai.",
+  "la_n_documents": "Hantar dokumen yang diminta kastam.",
+  "la_n_new_address": "Minta alamat yang betul.",
+  "la_n_new_time": "Setuju pada masa baharu.",
+  "la_n_pickup_point": "Gunakan tempat ambilan.",
+  "la_n_retry_payment": "Minta mereka bayar sekali lagi.",
+  "la_n_return_to_sender": "Hantar balik kepada penghantar.",
+  "la_n_wait": "Tunggu dan lihat lagi kemudian.",
+  "la_never_guard": "Penggera bukan bukti kecurian. LynkAssist tidak pernah menandakan barang sebagai dicuri dan tidak pernah menghentikan kenderaan.",
+  "la_never_motion": "LynkAssist hanya membaca rekod. Ia tidak pernah mengatakan sesuatu itu selamat dan tidak pernah menilai pemandu.",
+  "la_never_trace": "LynkAssist hanya membaca imbasan dan rancangan. Masa tiba sentiasa satu anggaran.",
+  "la_r_left_late": "Ia bertolak lewat.",
+  "la_r_running_late": "Ia lewat dalam perjalanan.",
+  "la_r_usual_slower": "Laluan ini biasanya lebih lama daripada rancangan."
  }
 }

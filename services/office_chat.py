@@ -1,5 +1,5 @@
 """The office services in a customer conversation (CHAT UPDATE 74.5; section 4 step D4c), on the rules of core/chat.py and the
-links of catalog/connections.v1.json (inv-chat, acc-chat, crm-chat, stat-chat; motion-chat joined in build section 7B).
+links of catalog/connections.v1.json (inv-chat, acc-chat, crm-chat, stat-chat; motion-chat and sentry-chat joined in build section 7B).
 
 Into the chat: LynkInv's invoice, quote and credit-note cards, LynkAcc's statement and reminder cards, and LynkStat's report card
 with the chat figures. From the chat: make a quote or an invoice, note a payment promise, add a new customer, a note or a
@@ -14,7 +14,8 @@ import time, uuid
 from core import chat as CH, track_links as TL
 from services.improvements import Table
 
-OFFICE_CARDS = {k: v for k, v in CH.CARDS.items() if v["service"] in ("lynkinv", "lynkacc", "lynkstat", "lynkfiles", "lynkhr", "lynkproject", "lynktrace")}   # the LynkFiles, LynkHR and LynkProj cards joined in build section 4B, LynkTrace's shipment card in 7B
+OFFICE_CARDS = {k: v for k, v in CH.CARDS.items() if v["service"] in ("lynkinv", "lynkacc", "lynkstat", "lynkfiles", "lynkhr", "lynkproject", "lynktrace", "lynksentry")}   # the LynkFiles, LynkHR and LynkProj cards joined in build section 4B, LynkTrace's shipment card in 7B
+ALERT_KINDS = ("theft", "tamper", "custody")   # an alert card is only ever about a thing: a crash or a call for help is about a person
 SHIPMENT_ASKS = {"reschedule": "new_time", "leave_with": "place"}   # a card's action -> the request the tracker takes (catalog/track-links.v1.json)
 OPEN_CHATS_ROLES = ("owner", "manager")          # who may open the chats behind a figure (74.5: by role)
 
@@ -85,7 +86,26 @@ class OfficeChat:
                 raise ValueError("no delivery with that id")
             v = s.p.tracking.view("delivery", rec, "customer", s.now())
             return {k: v[k] for k in ("state", "step", "steps", "eta", "late", "progress", "ended")}
+        if kind == "alert":                                             # the thing's own customer: what kind and whether it is over, never where or who
+            i = s._incident(m, rec)
+            return {"kind": i["kind"], "opened": i["opened"], "ended": i["ended"]}
         raise ValueError("not an office card")
+
+    def _incident(s, m, rec):
+        """LynkSentry's incident as its own events tell it; only one about a thing can be a card."""
+        got = [e for e in s.p.c.store.since(m) if e["type"] in ("SentryIncidentOpened", "SentryIncidentClosed") and e["payload"].get("incident_id") == rec]
+        first = next((e for e in got if e["type"] == "SentryIncidentOpened"), None)
+        if not first or first["payload"]["kind"] not in ALERT_KINDS:
+            raise ValueError("no incident about a thing with that id")
+        end = next((e for e in got if e["type"] == "SentryIncidentClosed"), None)
+        return {"kind": first["payload"]["kind"], "opened": first["ts"], "ended": end["ts"] if end else None}
+
+    def alert_is_for(s, m, by, incident, customer):
+        """A person says whose thing an incident is about: only that customer's conversation can carry its card."""
+        s._incident(m, incident)
+        if not s.p.crm.recs.get(customer) or s.p.crm.recs[customer]["merchant"] != m:
+            raise PermissionError("not this business's customer")
+        s.p.c.store.append(m, by, "chat.alert_customer_set", {"incident": incident, "customer": customer})
 
     def _asks(s, m, rec):
         """The shipment card's requests that the business takes and that the step still allows."""
@@ -100,6 +120,10 @@ class OfficeChat:
         c = s.convs.get(conv)
         if not c or c["merchant"] != m:
             raise PermissionError("not this business's conversation")
+        if kind == "alert":
+            said = [e["payload"]["customer"] for e in s.p.c.store.of(m, "chat.alert_customer_set") if e["payload"]["incident"] == record]
+            if not c["customer"] or not said or said[-1] != c["customer"]:
+                raise PermissionError("an alert card is only for the customer whose own thing it is")
         body = s._body(m, kind, record)
         actions = [a for a in OFFICE_CARDS[kind]["actions"] if CH.card_action(kind, a, online)]
         if kind == "invoice" and "pay" in actions and body["to_pay_minor"] <= 0:
