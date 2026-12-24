@@ -75,6 +75,15 @@ export function clearMySettings(): number {
   } catch { /* blocked store: nothing kept there */ }
   return n;
 }
+/** Removes every value of one register item from this device (the person deletes their recent searches, ts/src/mydata.ts). Returns how many. */
+export function clearKept(id: string): number {
+  const s = stLocal(), mine = (k: string): boolean => storageItemFor("local_storage", k)?.id === id; let n = 0;
+  for (const k of [...stMemory.keys()]) if (mine(k)) { stMemory.delete(k); stPending.delete(k); n++; }
+  try {
+    if (s) { const keys: string[] = []; for (let i = 0; i < s.length; i++) { const k = s.key(i); if (k && mine(k)) keys.push(k); } for (const k of keys) { s.removeItem(k); n++; } }
+  } catch { /* blocked store: nothing kept there */ }
+  return n;
+}
 /** Keys a part tried to keep that are not in the register (never written; the tests fail on any). */
 export const refusedKeys = (): string[] => [...stRefused];
 

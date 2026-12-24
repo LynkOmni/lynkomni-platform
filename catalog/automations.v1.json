@@ -4423,6 +4423,23 @@
    "implemented_by": "identity/automations.py number_confirm (daily): NumberConfirmDue once a year; Account.confirm_number answers it"
   },
   {
+   "id": "history-auto-delete",
+   "area": "Account and sign-in",
+   "build_section": 7,
+   "family": "platform",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "What LynkOmni keeps about a person deletes itself after the time they chose (LynkAssist's history, messages already read), and sign-ins that ended more than a year ago; a safety message not read yet always stays",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "identity/automations.py history_auto_delete (daily): identity/my_data.py tick"
+  },
+  {
    "area": "Account and sign-in",
    "build_section": "4C",
    "family": "platform",

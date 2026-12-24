@@ -944,6 +944,11 @@
    "position",
    "card-number"
   ],
+  "well_known": {
+   "rule": "Addresses that password managers and passkey managers look for on their own (the web standards A Well-Known URL for Changing Passwords and Passkey Endpoints). Each goes in one step, for now only (302), to the page that does the work; nothing private is in them, and they are never in search.",
+   "account.lynkomni.com": {"/.well-known/change-password": "/security", "/.well-known/passkey-endpoints": {"enroll": "https://account.lynkomni.com/security", "manage": "https://account.lynkomni.com/security"}},
+   "lynkomni.com": {"/.well-known/change-password": "https://account.lynkomni.com/security"}
+  },
   "allowed_files": [
    "/robots.txt",
    "/sitemap.xml",

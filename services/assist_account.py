@@ -23,6 +23,8 @@ class AccountAssist:
     def __init__(self, account, billing=None):
         self.a, self.billing = account, billing
         self.history = {}
+        if hasattr(account, "my_data"):                              # the person sees and deletes this history with everything else kept about them
+            account.my_data.join("assist", lambda p: [{"id": e["id"], "what": e["action"], "at": e["at"]} for e in self.history.get(p, [])], self.forget)
         self.handlers = {
             "change_language": self._language,
             "end_plan_at_period_end": self._end_plan,
@@ -80,6 +82,11 @@ class AccountAssist:
                 e["undone"] = True
                 return True
         return False
+
+    def forget(self, person, entry_id):
+        """The person deletes one line; it can no longer be undone."""
+        was = self.history.get(person, []); self.history[person] = [e for e in was if e["id"] != entry_id]
+        return len(self.history[person]) < len(was)
 
     def everything_done(self, person):
         """The history page: every decision, newest first."""

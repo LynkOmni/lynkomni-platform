@@ -69,6 +69,8 @@ import { SavedShelf, spListHtml, spReadHtml } from "../../../ts/src/savedposts.j
 import type { SpAnswer, SpLook } from "../../../ts/src/savedposts.js";
 import { MyChecks, mcDoc, myChecksHtml } from "../../../ts/src/mychecks.js";
 import type { McLook } from "../../../ts/src/mychecks.js";
+import { MyDataPage, myDataHtml } from "../../../ts/src/mydata.js";
+import { clearKept } from "../../../ts/src/storage.js";
 import { YesAnswer } from "../../../ts/src/yesno.js";
 import { deliverOutput, OUTPUT_KINDS } from "../../../ts/src/outputs.js";
 import { SP_SAMPLE } from "../../../ts/src/savedsample.generated.js";
@@ -407,6 +409,24 @@ const MCK = new MyChecks([
   [{ kind: "check_request", at: mcDay(0), name: "Mama's Kitchen" }, { kind: "check_dispute_open", at: mcDay(-1), day: mcDay(3) }, { kind: "check_not_passed", at: mcDay(-6) }, { kind: "check_paper_ending", at: mcDay(-9), day: mcDay(21) }],
   new YesAnswer((code) => { const q = { ADUT: { question: "adult", can: true }, WXRK: { question: "work", can: true }, QUAL: { question: "qualified", can: false } }[code.slice(0, 4)]; return q ? { name: "Corner Shop", handle: "corner.shop", country: S.country === "sample" ? "" : S.country, ...q } : null; }, () => true, ["ADUT-2345-6789", "WXRK-2345-6789", "QUAL-2345-6789"]));   // sample codes ADUT, WXRK and QUAL; in use the cloud reads the code (services/check_yes.py)
 const mcLook = (): McLook => ({ t, esc, icon, prefix: "mc:", usd: spLook().usd, lang: isTest() ? "en" : S.lang, day: (iso) => dateOf(Date.parse(iso) / 1000) });
+// LynkID: what LynkOmni keeps about this person and the privacy checkup (ts/src/mydata.ts); in use the cloud sends it (identity/my_data.py kept and checkup)
+let MD_MEM = [{ id: "1", what: "pd_eg_shop", at: T_NOW() - 30 * DAY }, { id: "2", what: "pd_eg_short", at: T_NOW() - 90 * DAY }];
+const mdSafe = (m: { id: string }): boolean => { const l = S.lines.find((x) => m.id.startsWith(`${x.nid}-`)); return !!l && !l.read && ["security", "safety"].includes(MESSAGES.kinds[l.kind]?.area ?? ""); };   // a safety message not read yet stays
+const mdDrop = <T,>(list: T[], keep: (x: T) => boolean): boolean => { const n = list.length, left = list.filter(keep); list.splice(0, n, ...left); return left.length < n; };
+const MDP = new MyDataPage({
+  assist: { lines: () => S.history.map((h) => ({ id: String(h.at), what: t(ASSIST_DEMO[h.action] ?? h.action), at: h.at / 1000 })), drop: (id) => mdDrop(S.history, (h) => String(h.at) !== id) },
+  memory: { lines: () => MD_MEM.map((m) => ({ ...m, what: t(m.what) })), drop: (id) => { const n = MD_MEM.length; MD_MEM = MD_MEM.filter((m) => m.id !== id); return MD_MEM.length < n; } },
+  messages: { lines: () => [...S.sent].sort((a, b) => b.at - a.at).map((m) => ({ id: m.id.replace(/:/g, "."), what: t(m.title), at: m.at / 1000, stays: mdSafe(m) })), drop: (id) => mdDrop(S.sent, (m) => m.id.replace(/:/g, ".") !== id || mdSafe(m)) },
+  searches: { clear: () => clearKept("recent_searches") }, checks: { count: () => MCK.list.length }, sign_ins: { count: () => S.sessions.length }, orders: {},
+}, (step, page) => {
+  const live = S.consents.filter((c) => !c.withdrawn && c.expires > T_NOW());
+  if (step === "sharing") return { lines: live.map((c) => t(`role_${c.scope}`)), marks: live.map((c) => `${c.scope}:${c.grantee}`) };
+  if (step === "picture") return { lines: [t("pd_vis_businesses")], marks: ["businesses"] };
+  if (step === "places") return { lines: S.shares.map((x) => `${t("share_with_sample")} · ${t(`share_scope_${x.scope}`)}`), marks: S.shares.map((x) => x.id) };
+  if (step === "memory") return { lines: page.lines("memory").map((l) => l.what), marks: [String(page.memoryOn)] };
+  if (step === "kept") { const a = page.days("assist"), m = page.days("messages"); return { lines: [`${t("pd_k_assist")}: ${a === null ? t("pd_never") : t("pd_days", { n: a })}`, `${t("pd_k_messages")}: ${t("pd_days", { n: m ?? 0 })}`], marks: [`a${a}`, `m${m}`] }; }
+  return { lines: [], marks: [] };
+}, T_NOW);
 const personLook = (): PersonLook => ({ t, icon, lang: isTest() ? "en" : S.lang });
 const turned = (): boolean => S.testSize === "phone_side" && S.size === "phone";      // TURN UPDATE 76.8: the phone turned sideways (844 by 390)
 const pageLayout = () => layoutFor(DEVICES, { interface: S.choice?.interface ?? "universal", ...(turned() ? { width: 844, height: 390 } : { width: { computer: 1280, tablet: 800, phone: 390 }[S.size] ?? 1280, height: { computer: 800, tablet: 1280, phone: 844 }[S.size] ?? 800 }) });
@@ -619,7 +639,7 @@ function page(): string {
       <div class="card"><h2>${esc(t("movement_plans"))}</h2>${rows([kv(esc(t("plan_line", { family: "LynkMotion", tier: "Free" })), esc(t("plan_free_note"))), kv(esc(t("plan_line", { family: "LynkGuard", tier: "Free" })), esc(t("plan_free_note")))])}<p class="muted">${esc(t("movement_plans_note"))}</p><div class="actions"><button class="secondary" data-act="plan:change">${esc(t("change_plan"))}</button></div></div>
       <div class="card"><h2>${esc(t("client_pharmacy"))}</h2><p class="muted">${esc(t("no_plans"))}</p></div></div>`;
     case "memberships": return `${pageTitle("memberships")}<div class="card"><p class="muted">${esc(t("memberships_body"))}</p></div>`;
-    case "privacy": return `${pageTitle("privacy")}<div class="cards">
+    case "privacy": return `${pageTitle("privacy")}<div class="card wide">${myDataHtml(MDP, { t, icon, day: dateOf, prefix: "md:", go: "go:" })}</div><div class="cards">
       <div class="card"><h2>${esc(t("terms_title"))}</h2>${rows([kv(esc(t("terms_doc_terms")), esc(t("terms_line", { date: dateOf(Date.parse(TERMS_IN_FORCE.terms) / 1000) }))), kv(esc(t("terms_doc_privacy")), esc(t("terms_line", { date: dateOf(Date.parse(TERMS_IN_FORCE.privacy) / 1000) })))])}</div>
       <div class="card"><h2>${esc(t("consent_log"))}</h2>${rows(S.consents.map((c) => kv(esc(`${c.scope}: ${c.purpose}`), esc(dateOf(c.expires)))))}</div>
       <div class="card"><h2>${esc(t("download_records"))}</h2><p class="muted">${esc(t("download_hint"))}</p>${heldNote(S.held)}${S.dataRequest ? wait(t("download_requested", { when: dateOf(S.dataRequest.due) })) + tracker("data_request", "data-1") : `<div class="actions"><button class="primary" data-act="data:request" data-wait>${icon("ui-doc")}<span>${esc(t("download_records"))}</span></button></div>`}</div>
@@ -882,6 +902,7 @@ function act(a: string): void {
       if (what === "back") SPV.open = null;
       draw(); return;
     }
+    case "md": MDP.act(v, S.link !== "offline"); draw(); return;   // LynkID: what is kept, deleted by the person
     case "mc": { const [what = "", id = ""] = v.split(":"), out = OUTPUT_KINDS.find((x) => x === id); if (what === "out" && out) { deliverOutput(mcDoc(MCK, mcLook(), t("page_checks"), isTest() ? "en" : S.lang, document.querySelector("#display")?.getAttribute("dir") === "rtl" ? "rtl" : "ltr"), out); return; } MCK.act(what, id, S.link !== "offline"); draw(); return; }   // My checks: every act is the person's own
     case "scan": {
       const [what = "", x = ""] = v.split(":");
@@ -1139,7 +1160,7 @@ function init(): void {
     if (el.dataset["in"] === "pn:code") { S.scan.text = el.value; return; }
     if (el.id === "usernameIn") { act(`username:${el.value}`); const inp = $<HTMLInputElement>("#usernameIn"); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
   });
-  $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (/^(toggle|mc):/.test(el.dataset["act"] ?? "")) act(el.dataset["act"]!); });   // a tick acts once, on change
+  $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (/^(toggle|mc|md):/.test(el.dataset["act"] ?? "")) act(el.dataset["act"]!); else if (el.dataset["in"]?.startsWith("md:time:")) { MDP.keepFor(el.dataset["in"].slice(8), el.value, S.link !== "offline"); draw(); } });   // a tick acts once, on change
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && !(e.target as HTMLElement).matches("input,select,textarea")) { e.preventDefault(); act("shell:search"); }
     if (e.key === "Enter" && (e.target as HTMLElement).dataset?.["in"] === "chat") { e.preventDefault(); S.pcDraft = (e.target as HTMLInputElement).value; pcSend(); return; }

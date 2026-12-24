@@ -340,6 +340,14 @@ class AccountLayout(DarkPass, unittest.TestCase):
         pg.click('[data-act^="sp:open:"] >> nth=1'); check("saved post moved"); pg.click('[data-act="sp:back"]'); check("saved posts with notes")
         pg.click('[data-act^="sp:remove:"] >> nth=0'); pg.click('[data-act^="sp:remove:"] >> nth=0'); check("saved posts emptied")
         # section 7: My checks (LynkCheck 117.6, ts/src/mychecks.ts): agreeing, saying it is wrong, asking twice before deleting
+        # section 7: what is kept and the privacy checkup (LynkID, ts/src/mydata.ts): looking, deleting one and all, the time, a step that comes back
+        pg.click('#stateButtons button[data-state="privacy"]'); check("my data"); pg.click('[data-act="md:looked:sharing"]'); check("my data looked")
+        pg.click('[data-act="md:open:memory"]'); check("my data lines"); pg.click('[data-act="md:drop:memory:1"]'); check("my data one deleted")
+        pg.click('[data-act="md:all:memory"]'); check("my data asked again"); pg.click('[data-act="md:all:memory"]'); check("my data all deleted")
+        pg.click('[data-act="md:looked:kept"]'); pg.evaluate("() => { const e = document.querySelector('#md_messages'); e.value = '30'; e.dispatchEvent(new Event('change', { bubbles: true })); }"); check("my data time")
+        if pg.locator('[data-act="md:looked:kept"]').count() != 1: found["my data step"] = "a changed step did not come back"
+        pg.locator('input[data-act="md:memory"]').click(); check("my data memory off")
+        if pg.locator('input[data-act="md:memory"]').is_checked(): found["my data tick"] = "a tick made by hand does not count"
         pg.click('#stateButtons button[data-state="checks"]'); check("my checks")
         pg.click('[data-act="mc:told:"]'); check("my checks nobody chosen"); pg.click('[data-act="mc:tell:u1"]'); pg.click('[data-act="mc:told:"]'); check("my checks told")
         if pg.locator(".mc-up").count(): found["my checks tick"] = "a tick made by hand does not count"

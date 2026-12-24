@@ -91,6 +91,8 @@ class Account:
         from identity.phone_owner import PhoneOwner
         s.owner = PhoneOwner(s)         # section 4C point 4: the phone owner check, only where deep identity is needed
         from identity.outside import OutsideSignIn
+        from identity.my_data import MyData
+        s.my_data = MyData(s)           # LynkID: what is kept about the person, deleted there, and the privacy checkup
         s.outside = OutsideSignIn(s)    # OUTSIDE SIGN-IN UPDATE: Continue with Google, Microsoft and Apple (blueprint 101)
     # ---- events
     def _lynkid(s, person):
@@ -561,7 +563,7 @@ class Account:
     def close_if_due(s, person, now=None):
         r = s.db.execute("select status,closes_at,lynkid from acct_people where person=?", (person,)).fetchone()
         if r[0] != "closing" or _now(now) < r[1]: return False
-        s.sign_out_everywhere(person, now); s.outside.account_deleted(person, now); s.idp.close_person(person); s.p.vault.delete_subject(person)
+        s.sign_out_everywhere(person, now); s.outside.account_deleted(person, now); s.idp.close_person(person); s.p.vault.delete_subject(person); s.my_data.gone(person)
         s.db.execute("update acct_people set status='closed' where person=?", (person,)); s.db.commit()
         s.emit(person, "AccountClosed", {"lynkid": r[2]}, now); return True                      # the LynkID and the username stay reserved for ever
     # ---- businesses and the accountant's client switcher

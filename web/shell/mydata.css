@@ -1,0 +1,10 @@
+/* What LynkOmni keeps about a person, and the privacy checkup (ts/src/mydata.ts). Tokens only. */
+.md { min-inline-size: 0; } .md h2, .md h3, .md p { overflow-wrap: anywhere; } .md h2 { margin: 0 0 4px; } .md ul + h2 { margin-block-start: 24px; } .md h3 { margin: 0; font-size: 1rem; } .md p { margin: 0; }
+.md-list { list-style: none; margin: 12px 0 0; padding: 0; columns: 300px 3; column-gap: 16px; }
+.md-list > li { break-inside: avoid; display: grid; gap: 8px; margin: 0 0 16px; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); min-inline-size: 0; }
+.md-list > li:last-child { margin-block-end: 0; } .md .actions { margin: 0; }
+.md-state { display: flex; align-items: center; gap: 6px; } .md-state svg { flex: none; inline-size: 18px; block-size: 18px; }
+.md-shows { margin: 0; padding-inline-start: 20px; overflow-wrap: anywhere; }
+.md-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .md-lines li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-block-start: 1px solid var(--border-subtle); padding-block-start: 8px; }
+.md-what { flex: 1 1 9rem; min-inline-size: 0; overflow-wrap: anywhere; } .md-what .note { display: block; }
+.md-time { display: grid; gap: 4px; }

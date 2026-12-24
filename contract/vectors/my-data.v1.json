@@ -1,0 +1,522 @@
+{
+ "$id": "lynkomni/vectors/my-data.v1",
+ "description": "What is kept about a person: the times, the deletions and the privacy checkup's states (core/my_data.py).",
+ "days": [
+  {
+   "kind": "assist",
+   "days": null,
+   "expect": null
+  },
+  {
+   "kind": "assist",
+   "days": 0,
+   "expect": "days"
+  },
+  {
+   "kind": "assist",
+   "days": 30,
+   "expect": "days"
+  },
+  {
+   "kind": "assist",
+   "days": 90,
+   "expect": null
+  },
+  {
+   "kind": "assist",
+   "days": 365,
+   "expect": null
+  },
+  {
+   "kind": "memory",
+   "days": null,
+   "expect": "fixed"
+  },
+  {
+   "kind": "memory",
+   "days": 0,
+   "expect": "fixed"
+  },
+  {
+   "kind": "memory",
+   "days": 30,
+   "expect": "fixed"
+  },
+  {
+   "kind": "memory",
+   "days": 90,
+   "expect": "fixed"
+  },
+  {
+   "kind": "memory",
+   "days": 365,
+   "expect": "fixed"
+  },
+  {
+   "kind": "messages",
+   "days": null,
+   "expect": "days"
+  },
+  {
+   "kind": "messages",
+   "days": 0,
+   "expect": "days"
+  },
+  {
+   "kind": "messages",
+   "days": 30,
+   "expect": null
+  },
+  {
+   "kind": "messages",
+   "days": 90,
+   "expect": null
+  },
+  {
+   "kind": "messages",
+   "days": 365,
+   "expect": "days"
+  },
+  {
+   "kind": "searches",
+   "days": null,
+   "expect": "fixed"
+  },
+  {
+   "kind": "searches",
+   "days": 0,
+   "expect": "fixed"
+  },
+  {
+   "kind": "searches",
+   "days": 30,
+   "expect": "fixed"
+  },
+  {
+   "kind": "searches",
+   "days": 90,
+   "expect": "fixed"
+  },
+  {
+   "kind": "searches",
+   "days": 365,
+   "expect": "fixed"
+  },
+  {
+   "kind": "checks",
+   "days": null,
+   "expect": "fixed"
+  },
+  {
+   "kind": "checks",
+   "days": 0,
+   "expect": "fixed"
+  },
+  {
+   "kind": "checks",
+   "days": 30,
+   "expect": "fixed"
+  },
+  {
+   "kind": "checks",
+   "days": 90,
+   "expect": "fixed"
+  },
+  {
+   "kind": "checks",
+   "days": 365,
+   "expect": "fixed"
+  },
+  {
+   "kind": "sign_ins",
+   "days": null,
+   "expect": "fixed"
+  },
+  {
+   "kind": "sign_ins",
+   "days": 0,
+   "expect": "fixed"
+  },
+  {
+   "kind": "sign_ins",
+   "days": 30,
+   "expect": "fixed"
+  },
+  {
+   "kind": "sign_ins",
+   "days": 90,
+   "expect": "fixed"
+  },
+  {
+   "kind": "sign_ins",
+   "days": 365,
+   "expect": "fixed"
+  },
+  {
+   "kind": "orders",
+   "days": null,
+   "expect": "fixed"
+  },
+  {
+   "kind": "orders",
+   "days": 0,
+   "expect": "fixed"
+  },
+  {
+   "kind": "orders",
+   "days": 30,
+   "expect": "fixed"
+  },
+  {
+   "kind": "orders",
+   "days": 90,
+   "expect": "fixed"
+  },
+  {
+   "kind": "orders",
+   "days": 365,
+   "expect": "fixed"
+  },
+  {
+   "kind": "other",
+   "days": null,
+   "expect": "kind"
+  },
+  {
+   "kind": "other",
+   "days": 0,
+   "expect": "kind"
+  },
+  {
+   "kind": "other",
+   "days": 30,
+   "expect": "kind"
+  },
+  {
+   "kind": "other",
+   "days": 90,
+   "expect": "kind"
+  },
+  {
+   "kind": "other",
+   "days": 365,
+   "expect": "kind"
+  }
+ ],
+ "may": [
+  {
+   "kind": "assist",
+   "one": false,
+   "expect": true
+  },
+  {
+   "kind": "assist",
+   "one": true,
+   "expect": true
+  },
+  {
+   "kind": "memory",
+   "one": false,
+   "expect": true
+  },
+  {
+   "kind": "memory",
+   "one": true,
+   "expect": true
+  },
+  {
+   "kind": "messages",
+   "one": false,
+   "expect": true
+  },
+  {
+   "kind": "messages",
+   "one": true,
+   "expect": true
+  },
+  {
+   "kind": "searches",
+   "one": false,
+   "expect": true
+  },
+  {
+   "kind": "searches",
+   "one": true,
+   "expect": false
+  },
+  {
+   "kind": "checks",
+   "one": false,
+   "expect": false
+  },
+  {
+   "kind": "checks",
+   "one": true,
+   "expect": false
+  },
+  {
+   "kind": "sign_ins",
+   "one": false,
+   "expect": false
+  },
+  {
+   "kind": "sign_ins",
+   "one": true,
+   "expect": false
+  },
+  {
+   "kind": "orders",
+   "one": false,
+   "expect": false
+  },
+  {
+   "kind": "orders",
+   "one": true,
+   "expect": false
+  }
+ ],
+ "steps": [
+  {
+   "seen_at": null,
+   "seen": [
+    "a"
+   ],
+   "value": [
+    "a"
+   ],
+   "now": 1800000000,
+   "expect": "new"
+  },
+  {
+   "seen_at": null,
+   "seen": [
+    "a",
+    "b"
+   ],
+   "value": [
+    "a"
+   ],
+   "now": 1800000000,
+   "expect": "new"
+  },
+  {
+   "seen_at": null,
+   "seen": [
+    "a"
+   ],
+   "value": [
+    "a",
+    "b"
+   ],
+   "now": 1800000000,
+   "expect": "new"
+  },
+  {
+   "seen_at": null,
+   "seen": [],
+   "value": [],
+   "now": 1800000000,
+   "expect": "new"
+  },
+  {
+   "seen_at": null,
+   "seen": [],
+   "value": [
+    "a"
+   ],
+   "now": 1800000000,
+   "expect": "new"
+  },
+  {
+   "seen_at": 1800000000,
+   "seen": [
+    "a"
+   ],
+   "value": [
+    "a"
+   ],
+   "now": 1800000000,
+   "expect": "fine"
+  },
+  {
+   "seen_at": 1800000000,
+   "seen": [
+    "a",
+    "b"
+   ],
+   "value": [
+    "a"
+   ],
+   "now": 1800000000,
+   "expect": "fine"
+  },
+  {
+   "seen_at": 1800000000,
+   "seen": [
+    "a"
+   ],
+   "value": [
+    "a",
+    "b"
+   ],
+   "now": 1800000000,
+   "expect": "changed"
+  },
+  {
+   "seen_at": 1800000000,
+   "seen": [],
+   "value": [],
+   "now": 1800000000,
+   "expect": "fine"
+  },
+  {
+   "seen_at": 1800000000,
+   "seen": [],
+   "value": [
+    "a"
+   ],
+   "now": 1800000000,
+   "expect": "changed"
+  },
+  {
+   "seen_at": 1768464001,
+   "seen": [
+    "a"
+   ],
+   "value": [
+    "a"
+   ],
+   "now": 1800000000,
+   "expect": "fine"
+  },
+  {
+   "seen_at": 1768464001,
+   "seen": [
+    "a",
+    "b"
+   ],
+   "value": [
+    "a"
+   ],
+   "now": 1800000000,
+   "expect": "fine"
+  },
+  {
+   "seen_at": 1768464001,
+   "seen": [
+    "a"
+   ],
+   "value": [
+    "a",
+    "b"
+   ],
+   "now": 1800000000,
+   "expect": "changed"
+  },
+  {
+   "seen_at": 1768464001,
+   "seen": [],
+   "value": [],
+   "now": 1800000000,
+   "expect": "fine"
+  },
+  {
+   "seen_at": 1768464001,
+   "seen": [],
+   "value": [
+    "a"
+   ],
+   "now": 1800000000,
+   "expect": "changed"
+  },
+  {
+   "seen_at": 1768464000,
+   "seen": [
+    "a"
+   ],
+   "value": [
+    "a"
+   ],
+   "now": 1800000000,
+   "expect": "again"
+  },
+  {
+   "seen_at": 1768464000,
+   "seen": [
+    "a",
+    "b"
+   ],
+   "value": [
+    "a"
+   ],
+   "now": 1800000000,
+   "expect": "again"
+  },
+  {
+   "seen_at": 1768464000,
+   "seen": [
+    "a"
+   ],
+   "value": [
+    "a",
+    "b"
+   ],
+   "now": 1800000000,
+   "expect": "changed"
+  },
+  {
+   "seen_at": 1768464000,
+   "seen": [],
+   "value": [],
+   "now": 1800000000,
+   "expect": "again"
+  },
+  {
+   "seen_at": 1768464000,
+   "seen": [],
+   "value": [
+    "a"
+   ],
+   "now": 1800000000,
+   "expect": "changed"
+  }
+ ],
+ "due": [
+  {
+   "at": 1800000000,
+   "days": null,
+   "now": 1800000000,
+   "expect": false
+  },
+  {
+   "at": 1800000000,
+   "days": 90,
+   "now": 1800000000,
+   "expect": false
+  },
+  {
+   "at": 1792224001,
+   "days": null,
+   "now": 1800000000,
+   "expect": false
+  },
+  {
+   "at": 1792224001,
+   "days": 90,
+   "now": 1800000000,
+   "expect": false
+  },
+  {
+   "at": 1792224000,
+   "days": null,
+   "now": 1800000000,
+   "expect": false
+  },
+  {
+   "at": 1792224000,
+   "days": 90,
+   "now": 1800000000,
+   "expect": true
+  }
+ ]
+}

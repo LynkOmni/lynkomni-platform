@@ -2,7 +2,7 @@
 <html lang="en" data-view="site">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-dYMV0RAoCiHwmP8XS/FftEOZB+5On7Fu7G0r+PEKX5U='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-V7g2P4LbGLYfPPeVVd8Qas2a6dK7hgnLYwwQCT6yWGM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Website</title>
 <meta name="description" content="Interactive emulator of the website lynkomni.com on a phone and in a computer's browser: the showcase home page, a page with a walkthrough for every product, pricing and Getting paid, in 38 languages, built only from the registers.">
@@ -1980,6 +1980,32 @@ function clearMySettings() {
     const s = stLocal();
     let n = 0;
     const mine = (k) => storageItemFor("local_storage", k)?.kind === "your_choice";
+    for (const k of [...stMemory.keys()])
+        if (mine(k)) {
+            stMemory.delete(k);
+            stPending.delete(k);
+            n++;
+        }
+    try {
+        if (s) {
+            const keys = [];
+            for (let i = 0; i < s.length; i++) {
+                const k = s.key(i);
+                if (k && mine(k))
+                    keys.push(k);
+            }
+            for (const k of keys) {
+                s.removeItem(k);
+                n++;
+            }
+        }
+    }
+    catch { /* blocked store: nothing kept there */ }
+    return n;
+}
+function clearKept(id) {
+    const s = stLocal(), mine = (k) => storageItemFor("local_storage", k)?.id === id;
+    let n = 0;
     for (const k of [...stMemory.keys()])
         if (mine(k)) {
             stMemory.delete(k);

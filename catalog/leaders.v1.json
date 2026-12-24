@@ -4850,23 +4850,23 @@
     {
      "id": "password_helpers",
      "leader": "A password manager that fills in and changes passwords",
-     "lynkomni": "Not yet: full support for every password manager, with the change-password address they use",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Every password box names itself for password managers (current, new, one-time code, username), accepts pasting and long passwords, and the standard change-password and passkey addresses lead them straight to the right page",
+     "built": true,
+     "where": "ts/src/waysview.ts passwordBoxHtml, core/addresses.py well_known, catalog/addresses.v1.json well_known"
     },
     {
      "id": "privacy_checkup",
      "leader": "A privacy checkup",
-     "lynkomni": "Not yet: one walk through what is kept, who sees what and what can go, each with its switch",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Six steps through who sees what and what is kept, showing the real state now, changed on the spot; a step comes back by itself only when something was added or a year has passed",
+     "built": true,
+     "where": "identity/my_data.py checkup and looked, ts/src/mydata.ts"
     },
     {
      "id": "own_history",
      "leader": "Activity seen and deleted in one place",
-     "lynkomni": "Not yet: what LynkOmni and LynkAssist keep about the person, deleted item by item or by itself after a time",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Everything kept in one place with how many, how long and why; deleted line by line, all at once or by itself after a chosen time; an unread safety message always stays",
+     "built": true,
+     "where": "identity/my_data.py kept, delete and tick, ts/src/mydata.ts, automation history-auto-delete"
     },
     {
      "id": "unused_account",
