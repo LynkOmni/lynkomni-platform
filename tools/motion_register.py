@@ -45,6 +45,12 @@ def problems(r):
             out.append(f"coaching says: {w}")
     if "driver" in h["set"] or any(w not in h["rule"] for w in ("never invents a legal limit", "not a certified logbook", "nothing here stops a vehicle")):
         out.append("driving hours: whose rule it is and what it is not")
+    f = r["fleet"]
+    if f["rows"] < 1 or not 0 < f["min_match_bp"] < 10000 or len(set(f["questions"])) != len(f["questions"]):
+        out.append("fleet questions are listed once each, with a sure line between 0 and 1")
+    for w in ("never converted by guess", "goes to LynkAcc once", "never answers about a driver", "never decides about a person"):
+        if w not in f["rule"]:
+            out.append(f"the fleet says: {w}")
     return out
 
 

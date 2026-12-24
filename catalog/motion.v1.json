@@ -213,5 +213,29 @@
   "soon_s": 1800,
   "week_s": 604800,
   "rule": "LynkOmni never invents a legal limit. The organisation writes its own rule with its source and someone else approves it; a country's rule counts only once it is confirmed, and then the stricter of the two applies to each limit. The hours come from the trips and what the driver adds; a gap counts as a break or a rest only by the rule's own length. Going over is shown to the driver first and is a fact, never an accusation, and nothing here stops a vehicle. A day the driver confirmed never changes: a correction is a new line with its reason. This is the organisation's own record, not a certified logbook; that comes only from a certified partner."
+ },
+ "fleet": {
+  "questions": [
+   "cost_most",
+   "cost_km",
+   "fuel_high",
+   "check_fills",
+   "service",
+   "papers",
+   "unsafe",
+   "stood_still",
+   "drove_most"
+  ],
+  "periods": [
+   "this_month",
+   "last_month"
+  ],
+  "rows": 5,
+  "min_match_bp": 3500,
+  "books": {
+   "debit": "6350",
+   "credit": "2010"
+  },
+  "rule": "Fuel use for a period is worked only between full fills, and only for the part that ends in the period. A cost goes to LynkAcc once: as one journal for a month, for a second person to approve there, or it is marked as already there; a cost in another currency stays apart, never converted by guess. If the books refuse the journal, its costs wait again. LynkAssist answers questions about the fleet only from the fleet's own records, shows the records behind each figure and says when it does not understand; it never answers about a driver and never decides about a person."
  }
 }
