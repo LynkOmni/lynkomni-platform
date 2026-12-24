@@ -4,9 +4,10 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "42430f7fd61c786d12ac9e08e31a31dbfb2e6f1c9441fa79e9887050dd1692dc",
+ "source_sha256": "8b0a0fb4161ef3f6af43be50e598101ddf5b97c15aad2e0a191f2220015e93d3",
  "texts": {
   "th_all": "Alle",
+  "th_answer": "Antworten",
   "th_collect": "Abholen",
   "th_download": "Herunterladen",
   "th_earlier": "Früher",
@@ -145,6 +146,9 @@
   "trk_k_lease": "Gerätemiete",
   "trk_k_leave": "Urlaubsantrag",
   "trk_k_leaving": "Austritt",
+  "trk_k_market_order": "Bestellung im Geschäft",
+  "trk_k_market_problem": "Problem mit einer Bestellung",
+  "trk_k_market_return": "Rücksendung",
   "trk_k_message_delivery": "Nachrichtenzustellung",
   "trk_k_milestone": "Meilenstein",
   "trk_k_order": "Bestellung",
@@ -286,10 +290,6 @@
   "trk_waiting_provider": "Wartet auf den Anbieter",
   "trk_why_clash": "Zwei Enden widersprechen sich",
   "trk_why_stuck": "Hängt fest",
-  "trk_why_waiting_on_customer": "Wartet auf den Kunden",
-  "th_answer": "Antworten",
-  "trk_k_market_order": "Bestellung im Geschäft",
-  "trk_k_market_problem": "Problem mit einer Bestellung",
-  "trk_k_market_return": "Rücksendung"
+  "trk_why_waiting_on_customer": "Wartet auf den Kunden"
  }
 }

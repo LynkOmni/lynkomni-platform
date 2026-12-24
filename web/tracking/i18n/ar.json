@@ -4,9 +4,10 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "42430f7fd61c786d12ac9e08e31a31dbfb2e6f1c9441fa79e9887050dd1692dc",
+ "source_sha256": "8b0a0fb4161ef3f6af43be50e598101ddf5b97c15aad2e0a191f2220015e93d3",
  "texts": {
   "th_all": "الكل",
+  "th_answer": "أجب",
   "th_collect": "استلم طلبك",
   "th_download": "تنزيل",
   "th_earlier": "سابقًا",
@@ -145,6 +146,9 @@
   "trk_k_lease": "تأجير جهاز",
   "trk_k_leave": "طلب إجازة",
   "trk_k_leaving": "المغادرة",
+  "trk_k_market_order": "طلب من متجر",
+  "trk_k_market_problem": "مشكلة في طلب",
+  "trk_k_market_return": "منتج قيد الإعادة",
   "trk_k_message_delivery": "توصيل الرسالة",
   "trk_k_milestone": "مرحلة رئيسية",
   "trk_k_order": "طلب",
@@ -286,10 +290,6 @@
   "trk_waiting_provider": "بانتظار المزوّد",
   "trk_why_clash": "نهايتان متعارضتان",
   "trk_why_stuck": "متوقف",
-  "trk_why_waiting_on_customer": "بانتظار العميل",
-  "th_answer": "أجب",
-  "trk_k_market_order": "طلب من متجر",
-  "trk_k_market_problem": "مشكلة في طلب",
-  "trk_k_market_return": "منتج قيد الإعادة"
+  "trk_why_waiting_on_customer": "بانتظار العميل"
  }
 }

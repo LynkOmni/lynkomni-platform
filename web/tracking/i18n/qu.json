@@ -4,9 +4,10 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "42430f7fd61c786d12ac9e08e31a31dbfb2e6f1c9441fa79e9887050dd1692dc",
+ "source_sha256": "8b0a0fb4161ef3f6af43be50e598101ddf5b97c15aad2e0a191f2220015e93d3",
  "texts": {
   "th_all": "Llapan",
+  "th_answer": "Kutichiy",
   "th_collect": "Rispa huqariy",
   "th_download": "Uraykachiy",
   "th_earlier": "Ñawpaqta",
@@ -145,6 +146,9 @@
   "trk_k_lease": "Aparato alquiler",
   "trk_k_leave": "Samay mañakuy",
   "trk_k_leaving": "Ripuy",
+  "trk_k_market_order": "Qhatumanta mañakuy",
+  "trk_k_market_problem": "Mañakuypi sasachakuy",
+  "trk_k_market_return": "Kutiq ima",
   "trk_k_message_delivery": "Willakuy chayachiy",
   "trk_k_milestone": "Hatun purina",
   "trk_k_order": "Mañakuy",
@@ -286,10 +290,6 @@
   "trk_waiting_provider": "Quq empresata suyachkan",
   "trk_why_clash": "Iskay tukukuy mana tupanchu",
   "trk_why_stuck": "Hark'akusqa",
-  "trk_why_waiting_on_customer": "Rantiqta suyachkan",
-  "th_answer": "Kutichiy",
-  "trk_k_market_order": "Qhatumanta mañakuy",
-  "trk_k_market_problem": "Mañakuypi sasachakuy",
-  "trk_k_market_return": "Kutiq ima"
+  "trk_why_waiting_on_customer": "Rantiqta suyachkan"
  }
 }

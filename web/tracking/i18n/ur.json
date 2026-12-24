@@ -4,9 +4,10 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "42430f7fd61c786d12ac9e08e31a31dbfb2e6f1c9441fa79e9887050dd1692dc",
+ "source_sha256": "8b0a0fb4161ef3f6af43be50e598101ddf5b97c15aad2e0a191f2220015e93d3",
  "texts": {
   "th_all": "سب",
+  "th_answer": "جواب دیں",
   "th_collect": "جا کر لے لیں",
   "th_download": "ڈاؤن لوڈ",
   "th_earlier": "پہلے کے",
@@ -145,6 +146,9 @@
   "trk_k_lease": "ڈیوائس کرایہ",
   "trk_k_leave": "چھٹی کی درخواست",
   "trk_k_leaving": "رخصتی",
+  "trk_k_market_order": "دکان کا آرڈر",
+  "trk_k_market_problem": "آرڈر میں مسئلہ",
+  "trk_k_market_return": "واپس جانے والی چیز",
   "trk_k_message_delivery": "پیغام کی ترسیل",
   "trk_k_milestone": "سنگ میل",
   "trk_k_order": "آرڈر",
@@ -286,10 +290,6 @@
   "trk_waiting_provider": "فراہم کنندہ کا انتظار",
   "trk_why_clash": "دو اختتام آپس میں نہیں ملتے",
   "trk_why_stuck": "رکا ہوا",
-  "trk_why_waiting_on_customer": "گاہک کا انتظار",
-  "th_answer": "جواب دیں",
-  "trk_k_market_order": "دکان کا آرڈر",
-  "trk_k_market_problem": "آرڈر میں مسئلہ",
-  "trk_k_market_return": "واپس جانے والی چیز"
+  "trk_why_waiting_on_customer": "گاہک کا انتظار"
  }
 }

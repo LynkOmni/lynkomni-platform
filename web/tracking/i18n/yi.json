@@ -4,9 +4,10 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "42430f7fd61c786d12ac9e08e31a31dbfb2e6f1c9441fa79e9887050dd1692dc",
+ "source_sha256": "8b0a0fb4161ef3f6af43be50e598101ddf5b97c15aad2e0a191f2220015e93d3",
  "texts": {
   "th_all": "אַלע",
+  "th_answer": "ענטפֿערן",
   "th_collect": "גייט עס אָפּנעמען",
   "th_download": "אַראָפּלאָדן",
   "th_earlier": "פֿריִער",
@@ -145,6 +146,9 @@
   "trk_k_lease": "אויסדינגען אַ מכשיר",
   "trk_k_leave": "בקשה פֿאַר אורלויב",
   "trk_k_leaving": "אַוועקגיין",
+  "trk_k_market_order": "באַשטעלונג אין קראָם",
+  "trk_k_market_problem": "פּראָבלעם מיט אַ באַשטעלונג",
+  "trk_k_market_return": "זאַך וואָס גייט צוריק",
   "trk_k_message_delivery": "מעלדונג־איבערגעבונג",
   "trk_k_milestone": "וויכטיקער שטאַפּל",
   "trk_k_order": "באַשטעלונג",
@@ -286,10 +290,6 @@
   "trk_waiting_provider": "מע וואַרט אויפֿן צושטעלער",
   "trk_why_clash": "צוויי סופֿן שטימען נישט",
   "trk_why_stuck": "פֿאַרשטעקט",
-  "trk_why_waiting_on_customer": "וואַרט אויפֿן קונה",
-  "th_answer": "ענטפֿערן",
-  "trk_k_market_order": "באַשטעלונג אין קראָם",
-  "trk_k_market_problem": "פּראָבלעם מיט אַ באַשטעלונג",
-  "trk_k_market_return": "זאַך וואָס גייט צוריק"
+  "trk_why_waiting_on_customer": "וואַרט אויפֿן קונה"
  }
 }

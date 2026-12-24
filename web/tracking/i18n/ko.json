@@ -4,9 +4,10 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "42430f7fd61c786d12ac9e08e31a31dbfb2e6f1c9441fa79e9887050dd1692dc",
+ "source_sha256": "8b0a0fb4161ef3f6af43be50e598101ddf5b97c15aad2e0a191f2220015e93d3",
  "texts": {
   "th_all": "전체",
+  "th_answer": "답하기",
   "th_collect": "찾으러 가기",
   "th_download": "다운로드",
   "th_earlier": "이전",
@@ -145,6 +146,9 @@
   "trk_k_lease": "기기 임대",
   "trk_k_leave": "휴가 신청",
   "trk_k_leaving": "퇴사",
+  "trk_k_market_order": "가게 주문",
+  "trk_k_market_problem": "주문 문제",
+  "trk_k_market_return": "반품 중인 상품",
   "trk_k_message_delivery": "메시지 전송",
   "trk_k_milestone": "마일스톤",
   "trk_k_order": "주문",
@@ -286,10 +290,6 @@
   "trk_waiting_provider": "제공업체 대기 중",
   "trk_why_clash": "두 종료 상태가 서로 다릅니다",
   "trk_why_stuck": "멈춤",
-  "trk_why_waiting_on_customer": "고객 대기 중",
-  "th_answer": "답하기",
-  "trk_k_market_order": "가게 주문",
-  "trk_k_market_problem": "주문 문제",
-  "trk_k_market_return": "반품 중인 상품"
+  "trk_why_waiting_on_customer": "고객 대기 중"
  }
 }

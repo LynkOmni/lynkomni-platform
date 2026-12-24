@@ -4,9 +4,10 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "42430f7fd61c786d12ac9e08e31a31dbfb2e6f1c9441fa79e9887050dd1692dc",
+ "source_sha256": "8b0a0fb4161ef3f6af43be50e598101ddf5b97c15aad2e0a191f2220015e93d3",
  "texts": {
   "th_all": "هەموو",
+  "th_answer": "وەڵام بدەرەوە",
   "th_collect": "بڕۆ وەریبگرە",
   "th_download": "داگرتن",
   "th_earlier": "پێشووتر",
@@ -145,6 +146,9 @@
   "trk_k_lease": "بەکرێدانی ئامێر",
   "trk_k_leave": "داواکاری مۆڵەت",
   "trk_k_leaving": "جێهێشتن",
+  "trk_k_market_order": "داواکاری فرۆشگا",
+  "trk_k_market_problem": "کێشە لە داواکارییەک",
+  "trk_k_market_return": "کاڵای گەڕاوە",
   "trk_k_message_delivery": "گەیاندنی نامە",
   "trk_k_milestone": "قۆناغی سەرەکی",
   "trk_k_order": "داواکاری",
@@ -286,10 +290,6 @@
   "trk_waiting_provider": "چاوەڕێی دابینکەر",
   "trk_why_clash": "دوو کۆتایی یەک ناگرنەوە",
   "trk_why_stuck": "گیراوە",
-  "trk_why_waiting_on_customer": "چاوەڕوانی کڕیار",
-  "th_answer": "وەڵام بدەرەوە",
-  "trk_k_market_order": "داواکاری فرۆشگا",
-  "trk_k_market_problem": "کێشە لە داواکارییەک",
-  "trk_k_market_return": "کاڵای گەڕاوە"
+  "trk_why_waiting_on_customer": "چاوەڕوانی کڕیار"
  }
 }

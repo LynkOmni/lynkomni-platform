@@ -4,9 +4,10 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "42430f7fd61c786d12ac9e08e31a31dbfb2e6f1c9441fa79e9887050dd1692dc",
+ "source_sha256": "8b0a0fb4161ef3f6af43be50e598101ddf5b97c15aad2e0a191f2220015e93d3",
  "texts": {
   "th_all": "Alle",
+  "th_answer": "Svar",
   "th_collect": "Hent det",
   "th_download": "Last ned",
   "th_earlier": "Tidligere",
@@ -145,6 +146,9 @@
   "trk_k_lease": "Enhetsleie",
   "trk_k_leave": "Søknad om fravær",
   "trk_k_leaving": "Avslutning",
+  "trk_k_market_order": "Butikkbestilling",
+  "trk_k_market_problem": "Problem med en bestilling",
+  "trk_k_market_return": "Vare i retur",
   "trk_k_message_delivery": "Levering av melding",
   "trk_k_milestone": "Milepæl",
   "trk_k_order": "Ordre",
@@ -286,10 +290,6 @@
   "trk_waiting_provider": "Venter på leverandøren",
   "trk_why_clash": "To avslutninger er uenige",
   "trk_why_stuck": "Står fast",
-  "trk_why_waiting_on_customer": "Venter på kunden",
-  "th_answer": "Svar",
-  "trk_k_market_order": "Butikkbestilling",
-  "trk_k_market_problem": "Problem med en bestilling",
-  "trk_k_market_return": "Vare i retur"
+  "trk_why_waiting_on_customer": "Venter på kunden"
  }
 }

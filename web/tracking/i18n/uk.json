@@ -4,9 +4,10 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "42430f7fd61c786d12ac9e08e31a31dbfb2e6f1c9441fa79e9887050dd1692dc",
+ "source_sha256": "8b0a0fb4161ef3f6af43be50e598101ddf5b97c15aad2e0a191f2220015e93d3",
  "texts": {
   "th_all": "Усі",
+  "th_answer": "Відповісти",
   "th_collect": "Забрати",
   "th_download": "Завантажити",
   "th_earlier": "Раніше",
@@ -145,6 +146,9 @@
   "trk_k_lease": "Оренда пристрою",
   "trk_k_leave": "Заява на відпустку",
   "trk_k_leaving": "Звільнення",
+  "trk_k_market_order": "Замовлення в магазині",
+  "trk_k_market_problem": "Проблема із замовленням",
+  "trk_k_market_return": "Повернення товару",
   "trk_k_message_delivery": "Доставлення повідомлення",
   "trk_k_milestone": "Віха",
   "trk_k_order": "Замовлення",
@@ -286,10 +290,6 @@
   "trk_waiting_provider": "Чекаємо постачальника",
   "trk_why_clash": "Два завершення суперечать одне одному",
   "trk_why_stuck": "Застрягло",
-  "trk_why_waiting_on_customer": "Чекає на клієнта",
-  "th_answer": "Відповісти",
-  "trk_k_market_order": "Замовлення в магазині",
-  "trk_k_market_problem": "Проблема із замовленням",
-  "trk_k_market_return": "Повернення товару"
+  "trk_why_waiting_on_customer": "Чекає на клієнта"
  }
 }

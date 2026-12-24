@@ -4,9 +4,10 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "42430f7fd61c786d12ac9e08e31a31dbfb2e6f1c9441fa79e9887050dd1692dc",
+ "source_sha256": "8b0a0fb4161ef3f6af43be50e598101ddf5b97c15aad2e0a191f2220015e93d3",
  "texts": {
   "th_all": "Zote",
+  "th_answer": "Jibu",
   "th_collect": "Nenda uchukue",
   "th_download": "Pakua",
   "th_earlier": "Za awali",
@@ -145,6 +146,9 @@
   "trk_k_lease": "Kukodisha kifaa",
   "trk_k_leave": "Ombi la likizo",
   "trk_k_leaving": "Kuondoka",
+  "trk_k_market_order": "Agizo la duka",
+  "trk_k_market_problem": "Tatizo la agizo",
+  "trk_k_market_return": "Bidhaa inayorudishwa",
   "trk_k_message_delivery": "Kufikishwa kwa ujumbe",
   "trk_k_milestone": "Hatua muhimu",
   "trk_k_order": "Oda",
@@ -286,10 +290,6 @@
   "trk_waiting_provider": "Inasubiri mtoa huduma",
   "trk_why_clash": "Miisho miwili haikubaliani",
   "trk_why_stuck": "Kimekwama",
-  "trk_why_waiting_on_customer": "Kinamsubiri mteja",
-  "th_answer": "Jibu",
-  "trk_k_market_order": "Agizo la duka",
-  "trk_k_market_problem": "Tatizo la agizo",
-  "trk_k_market_return": "Bidhaa inayorudishwa"
+  "trk_why_waiting_on_customer": "Kinamsubiri mteja"
  }
 }
