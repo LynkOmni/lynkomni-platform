@@ -27,7 +27,7 @@ class NameWaits(unittest.TestCase):
         with open(os.path.join(ROOT, "providers", "registry.v1.json"), encoding="utf-8") as f:
             waiting = "medix_name_clearance" in f.read()
         if waiting:
-            for emu in ("health-clinic", "health-my", "health-pharmacy"):
+            for emu in ("health-clinic", "health-my", "health-pharmacy", "health-laboratory"):
                 self.assertNotIn("medix", json.dumps(words(emu)).lower(), emu)
 
 
@@ -82,7 +82,7 @@ class HealthScreens(unittest.TestCase):
         self.assertIn(w["hc_reason"] + ": Tolerated it last year", screen())
         pg.select_option("#f_test", "potassium"); self.tap(pg, "order")
         self.sign(pg, "leo")
-        pg.locator('#screen input[data-field^="r_"]').last.fill("68")
+        pg.locator('#screen input[data-field^="r_"]').last.fill("6.8")
         pg.locator('#screen [data-act^="result:"]').last.click()
         self.assertIn(w["hc_calling"], screen())
         self.sign(pg, "nia")
@@ -165,6 +165,52 @@ class HealthScreens(unittest.TestCase):
         pg.locator("#screen input[id^='f_ma_']").first.fill("The test was negative")
         pg.locator('#screen [data-act^="maqyes:"]').first.click()
         self.assertNotIn("Is this right?", screen())
+        self.assertEqual(self.errors, [])
+
+    def test_the_laboratory_releases_only_what_it_has_checked(self):
+        w, pg = words("health-laboratory"), self.page("health-laboratory")
+        screen = lambda: pg.inner_text("#screen")
+        self.sign(pg, "leo")
+        self.tap(pg, "scan:LAB-900")
+        self.assertIn(w["lb_no_number"], screen())                                 # an unknown number is never guessed
+        pg.locator("#screen .jb", has_text="Jean").click()
+        self.assertIn(w["lb_control_first"], screen())
+        self.assertEqual(pg.locator("#f_value").count(), 0)                        # no result before its control
+        self.tap(pg, "view:control")
+        pg.fill("#f_c_glucose", "150"); self.tap(pg, "control:glucose")
+        self.assertIn(w["lb_control_again"], screen())
+        pg.fill("#f_c_glucose", "100"); self.tap(pg, "control:glucose")
+        self.tap(pg, "view:todo"); pg.locator("#screen .jb", has_text="Jean").click()
+        pg.fill("#f_value", "5000"); self.tap(pg, "enter")
+        self.assertIn(w["lb_not_possible"], screen())
+        pg.fill("#f_value", "95"); self.tap(pg, "enter"); self.tap(pg, "release")
+        self.tap(pg, "view:todo"); pg.locator("#screen .jb", has_text="Alma").click()
+        pg.fill("#f_value", "6,8"); self.tap(pg, "enter")                          # a comma is a decimal sign too
+        self.assertIn("6.8 mmol/L", screen())
+        self.tap(pg, "release")
+        self.assertIn(w["lb_tick_first"], screen())                                # dangerous: read both again first
+        pg.locator('#screen [data-tick="looked"]').check(); self.tap(pg, "release")
+        self.assertIn(w["lb_calling"], screen())
+        pg.locator('#screen [data-act^="openfix:"]').last.click()
+        pg.fill("#f_fixv", "4.5"); pg.locator('#screen [data-act^="fix:"]').click()
+        self.assertIn(w["lb_need"], screen())                                      # a correction needs its reason
+        pg.fill("#f_fixw", "Typed wrong"); pg.locator('#screen [data-act^="fix:"]').click()
+        self.assertIn(w["lb_was"].replace("{n}", "4.1 mmol/L"), screen())
+        self.sign(pg, "nia")
+        self.assertEqual(pg.locator('#screen [data-act^="view:"]').count(), 0)     # a nurse takes samples and sees no results
+        seen = pg.locator('#screen [data-act^="seen:"]')
+        self.assertGreater(seen.count(), 0); seen.first.click()
+        pg.locator("#screen .jb", has_text="Lina").click(); self.tap(pg, "take")
+        self.assertIn(w["lb_tick_first"], screen())                                # the name is asked before the tube
+        self.assertEqual(self.errors, [])
+
+    def test_the_laboratory_duress_pin_shows_nobody(self):
+        pg = self.page("health-laboratory")
+        self.sign(pg, "leo", "8642")
+        for v in ("todo", "control", "machine", "done"):
+            self.tap(pg, f"view:{v}")
+            for n in ("Alma", "Jean", "Omar", "Bea", "Lina", "LAB-2"):
+                self.assertNotIn(n, pg.inner_text("#screen"), v)
         self.assertEqual(self.errors, [])
 
     def test_the_pharmacy_duress_pin_shows_nobody(self):

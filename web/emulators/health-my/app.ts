@@ -18,6 +18,8 @@ import { qrSvg } from "../../../ts/src/qr.js";
 import { LiveMed } from "../../../ts/src/medcare.js";
 import type { MedRole } from "../../../ts/src/medcare.js";
 
+import { MED_SAMPLE_LIMITS, medSampleTest } from "../../../ts/src/medsample.js";
+
 declare const DATA: Build;
 type View = "records" | "card" | "sharing" | "looks";
 const S: PanelState & { view: View; days: number; place: string; said: string } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "records", days: 7, place: "lake", said: "" };
@@ -34,16 +36,18 @@ let M: LiveMed, P = "", BORN = 0;
 const DATES = [{ vaccine: "tetanus", dose: 1, day: 30 }, { vaccine: "measles", dose: 1, day: 270 }] as const;
 function seed(): void {
   const start = now() - 6 * MY_DAY; let at = start; const clock = { on: true };
-  M = new LiveMed("my", CARERS.map((x) => ({ id: x.id, role: x.role })), () => (clock.on ? at : now()), { list: { day: at, of: { Paracetamol: [] }, clash: [] }, limits: { potassium: { low: 30, high: 60 } } });
+  M = new LiveMed("my", CARERS.map((x) => ({ id: x.id, role: x.role })), () => (clock.on ? at : now()), { list: { day: at, of: { Paracetamol: [] }, clash: [] }, limits: MED_SAMPLE_LIMITS });
   const r = M.register("rosa", { ref: "vault-1" }); if (!r.ok) return; P = r.p; BORN = now() - 200 * MY_DAY;
   M.setField("rosa", P, "blood_group", "O+"); M.setField("rosa", P, "contact", "Jean, +237 6 70 00 00 00"); M.allergy("nia", P, "penicillin");
   M.receive("paul", "Paracetamol", "P-220", 500, now() + 90 * MY_DAY); M.receive("paul", "tetanus", "T-1", 5, now() + 90 * MY_DAY); M.vaccinate("nia", P, "tetanus");
   at += 5; M.note("ama", P, "Cough"); const rx = M.prescribe("ama", P, "Paracetamol", 20, undefined, t("mh_take_hint")); at += 5; if (rx.ok) M.dispense("paul", rx.id);
-  const a = M.order("ama", P, "glucose"), b = M.order("ama", P, "potassium"); at += MY_DAY; if (a.ok) { M.result("leo", a.id, 51); M.confirm("ama", a.id); } if (b.ok) M.result("leo", b.id, 68);
+  const a = M.order("ama", P, "glucose"), b = M.order("ama", P, "potassium"); at += MY_DAY; if (a.ok) { M.result("leo", a.id, 92); M.confirm("ama", a.id); } if (b.ok) M.result("leo", b.id, 68);
   at += 60; M.view("ama", P); at += 2 * MY_DAY; M.view("rosa", P);          // nobody treated her that day: an odd look
   clock.on = false; M.share(P, "north", now() + 5 * MY_DAY, `person:${P}`);
 }
 const num = (n: number): string => new Intl.NumberFormat(C.locale()).format(n);
+/** A value with its unit, in the reader's own way of writing numbers. */
+const val = (x: string, v: number): string => { const m = medSampleTest(x), n = new Intl.NumberFormat(C.locale(), { minimumFractionDigits: m.places, maximumFractionDigits: m.places }).format(v / 10 ** m.places); return `${n} ${m.unit}`; };
 const day = (m: number): string => C.date(m * 60_000);
 const placeWord = (p: string): string => t(p === "lake" ? "mh_p_lake" : "mh_p_north");
 const roleWord = (r: MedRole): string => t(r === "doctor" ? "role_doctor" : r === "nurse" ? "role_nurse" : r === "reception" ? "role_reception" : r === "pharmacist" ? "role_pharmacist" : "role_laboratory");
@@ -58,7 +62,7 @@ function records(): string {
   const al = M.allergies(P);
   return `${al.length ? noticeHtml(t, { level: "warning", text: t("mh_allergic", { list: al.join(", ") }), how: t("mh_allergic_how") }) : ""}
     ${card("meds", t("mh_medicines"), ul(M.rx(P).map((x) => row(`${x.item} · ${num(x.qty)}`, x.how ?? "")), t("mh_none")))}
-    ${card("tests", t("mh_tests"), ul(M.orders(P).map((o) => row(testWord(o.test), o.result === null ? t("mh_waiting") : o.critical && !o.confirmed ? t("mh_talk_first") : `${t("mh_result")}: ${num(o.result)}`)), t("mh_none")))}
+    ${card("tests", t("mh_tests"), ul(M.orders(P).map((o) => row(testWord(o.test), o.result === null ? t("mh_waiting") : o.critical && !o.confirmed ? t("mh_talk_first") : `${t("mh_result")}: ${val(o.test, o.result)}`)), t("mh_none")))}
     ${card("vaccines", t("mh_vaccines"), ul(M.vaccineDates(P, BORN, DATES).map((v) => row(vaccineWord(v.vaccine), v.done ? "" : t("mh_due", { day: day(v.due) }), v.done ? `<span class="tag">${esc(t("mh_done"))}</span>` : "")), t("mh_none")))}`;
 }
 function emergency(): string {

@@ -15261,6 +15261,66 @@
   },
   {
    "host": "app.lynkomni.com",
+   "path": "/health/tests/sample",
+   "trail": [
+    "/",
+    "/health/tests",
+    "/health/tests/sample"
+   ],
+   "up": "/health/tests",
+   "siblings": [
+    "/health/tests/quality",
+    "/health/tests/machine",
+    "/health/tests/released"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/tests/quality",
+   "trail": [
+    "/",
+    "/health/tests",
+    "/health/tests/quality"
+   ],
+   "up": "/health/tests",
+   "siblings": [
+    "/health/tests/sample",
+    "/health/tests/machine",
+    "/health/tests/released"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/tests/machine",
+   "trail": [
+    "/",
+    "/health/tests",
+    "/health/tests/machine"
+   ],
+   "up": "/health/tests",
+   "siblings": [
+    "/health/tests/sample",
+    "/health/tests/quality",
+    "/health/tests/released"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/tests/released",
+   "trail": [
+    "/",
+    "/health/tests",
+    "/health/tests/released"
+   ],
+   "up": "/health/tests",
+   "siblings": [
+    "/health/tests/sample",
+    "/health/tests/quality",
+    "/health/tests/machine"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
    "path": "/health/medicines",
    "trail": [
     "/",

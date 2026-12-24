@@ -100,5 +100,7 @@
  "ma_new": "New since the doctor wrote it",
  "ma_ask": "Ask the doctor",
  "ma_stopped": "Stopped by the doctor",
- "hc_days": "For how many days"
+ "hc_days": "For how many days",
+ "hc_t_haemoglobin": "Haemoglobin",
+ "hc_not_possible": "This value is not possible."
 }

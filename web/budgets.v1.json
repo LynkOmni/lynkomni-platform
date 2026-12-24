@@ -233,6 +233,12 @@
    "file_kb": 1950,
    "file_kb_reason": "Set on 23 December 2026 (build section 7B, lane M4): the LynkGuard patrol phone is a staff phone like the driver phone, with the same shared parts and words in all 51 language packs, plus the rounds and incident engines; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
+  "health-laboratory": {
+   "first_tap": "[data-act=\"pin:4\"]",
+   "root": "#screen",
+   "file_kb": 1950,
+   "file_kb_reason": "New (MED, build section 9C), 24 December 2026: the laboratory's staff tablet with the clinic and laboratory engines, the scanner and label printer and the staff PIN, and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
   "health-pharmacy": {
    "first_tap": "[data-act=\"pin:3\"]",
    "root": "#screen",

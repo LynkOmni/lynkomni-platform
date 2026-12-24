@@ -25,6 +25,9 @@ import { medEvent } from "../../../ts/src/medreach.js";
 import { LivePharmacy } from "../../../ts/src/medpharm.js";
 import { medAskAct, medAskHtml } from "../../../ts/src/medask.js";
 
+import { medValueRead } from "../../../ts/src/medlab.js";
+import { MED_SAMPLE_LIMITS, MED_SAMPLE_TESTS, medSampleTest } from "../../../ts/src/medsample.js";
+
 declare const DATA: Build & { brand: { body: string } };
 type View = "waiting" | "patient" | "tests" | "medicines" | "open";
 type Msg = { level: "error" | "warning" | "success" | "info"; text: string; how?: string; field?: string } | null;
@@ -48,13 +51,13 @@ const who = (id: string): string => TEAM.find((x) => x.id === id)?.name ?? "";
 
 // ---- the real engine, with sample people
 const CLINIC_DAY = 1440, now = (): number => Math.floor(Date.now() / 60_000);
-const ITEMS = ["Amoxicillin", "Ibuprofen", "Paracetamol", "Warfarin"], TESTS = ["glucose", "potassium"] as const;
+const ITEMS = ["Amoxicillin", "Ibuprofen", "Paracetamol", "Warfarin"], TESTS = MED_SAMPLE_TESTS.map((x) => x.id);
 /** The list and limits a licensed partner and the laboratory lead hand in; here a sample of them. */
 const LIST = (): MedList => ({ day: now() - 3 * CLINIC_DAY, of: { Amoxicillin: ["penicillin"], Ibuprofen: ["anti-inflammatory"], Paracetamol: ["paracetamol"], Warfarin: ["thinner"] }, clash: [["thinner", "anti-inflammatory"]] });
 let M: LiveMed, P: LivePharmacy, NAMES: Record<string, string> = {}, sent = 0, TRACK: Record<string, string> = {};
 function seed(): void {
   let at = now() - 60; const c = () => at;
-  M = new LiveMed("tab", TEAM.map((x) => ({ id: x.id, role: x.role })), () => (at ? c() : now()), { list: LIST(), limits: { potassium: { low: 30, high: 60 } } }); P = new LivePharmacy(M); NAMES = {}; TRACK = {}; sent = 0;
+  M = new LiveMed("tab", TEAM.map((x) => ({ id: x.id, role: x.role })), () => (at ? c() : now()), { list: LIST(), limits: MED_SAMPLE_LIMITS }); P = new LivePharmacy(M); NAMES = {}; TRACK = {}; sent = 0;
   const add = (name: string, colour: MedColour | null, pulse: number): string => { const r = M.register("rosa", { ref: `vault-${name}` }); if (!r.ok) return ""; NAMES[r.p] = name; M.arrive("rosa", r.p); if (colour) M.signs("nia", r.p, { pulse }, colour); at += 6; return r.p; };
   for (const [item, batch, qty, days] of [["Amoxicillin", "A-114", 300, 200], ["Paracetamol", "P-220", 500, 90], ["Paracetamol", "P-198", 40, 20], ["Ibuprofen", "I-031", 200, 300], ["Warfarin", "W-007", 60, 150]] as const) M.receive("paul", item, batch, qty, now() + days * CLINIC_DAY);
   const alma = add("Alma", "yellow", 96), jean = add("Jean", "red", 128); add("Bea", null, 0); const omar = add("Omar", "green", 74), lina = add("Lina", "green", 80);
@@ -74,7 +77,9 @@ const tabs = (): View[] => CLINIC_TABS[role()] ?? ["waiting"];
 const PATH: Record<View, string> = { waiting: "/health/waiting", patient: "/health/visit", tests: "/health/tests", medicines: "/health/medicines", open: "/health/open" };
 const tabWord = (v: View): string => t(v === "waiting" ? "hc_waiting" : v === "tests" ? "hc_tests" : v === "medicines" ? "hc_medicines" : "hc_open");
 const name = (p: string): string => NAMES[p] ?? NAMES[M.id(p)] ?? "";
-const testWord = (x: string): string => t(x === "potassium" ? "hc_t_potassium" : "hc_t_glucose");
+const testWord = (x: string): string => t(x === "potassium" ? "hc_t_potassium" : x === "haemoglobin" ? "hc_t_haemoglobin" : "hc_t_glucose");
+/** A value with its unit, in the reader's own way of writing numbers. */
+const val = (x: string, v: number): string => { const m = medSampleTest(x), n = new Intl.NumberFormat(C.locale(), { minimumFractionDigits: m.places, maximumFractionDigits: m.places }).format(v / 10 ** m.places); return `${n} ${m.unit}`; };
 const num = (n: number): string => new Intl.NumberFormat(C.locale()).format(n);
 /** Every colour has its word beside it, so nothing hangs on the colour alone. */
 const colourWord = (c: MedColour): string => t(c === "red" ? "hc_c_red" : c === "orange" ? "hc_c_orange" : c === "yellow" ? "hc_c_yellow" : "hc_c_green");
@@ -102,7 +107,7 @@ const list = (rows: string[], none: string): string => (rows.length ? `<ul data-
 const notice = (): string => (S.msg ? noticeHtml(t, { level: S.msg.level, text: S.msg.text, ...(S.msg.how ? { how: S.msg.how } : {}), ...(S.msg.field ? { field: S.msg.field } : {}) } as Parameters<typeof noticeHtml>[1]) : "");
 const allergyBar = (p: string): string => { const a = M.allergies(p); return a.length ? noticeHtml(t, { level: "warning", text: t("hc_allergic", { list: a.join(", ") }), how: t("hc_allergic_how") }) : `<p class="sub">${esc(t("hc_no_allergy"))}</p>`; };
 /** A critical result calls the clinicians, on whatever page they are, until one of them has seen it. */
-const calls = (): string => (["doctor", "nurse"].includes(role()) && !hidden() ? M.chase(["ama", "nia"]).map((x) => { const o = M.orders().find((y) => y.id === x.order)!; return noticeHtml(t, { level: "error", text: t("hc_critical", { name: name(x.p), test: testWord(o.test), n: num(o.result ?? 0) }), how: t("hc_critical_wait", { n: num(x.waited), name: who(x.call) }), fix: { label: t("hc_seen_it"), act: `seen:${x.order}` } }); }).join("") : "");
+const calls = (): string => (["doctor", "nurse"].includes(role()) && !hidden() ? M.chase(["ama", "nia"]).map((x) => { const o = M.orders().find((y) => y.id === x.order)!; return noticeHtml(t, { level: "error", text: t("hc_critical", { name: name(x.p), test: testWord(o.test), n: val(o.test, o.result ?? 0) }), how: t("hc_critical_wait", { n: num(x.waited), name: who(x.call) }), fix: { label: t("hc_seen_it"), act: `seen:${x.order}` } }); }).join("") : "");
 
 function waiting(): string {
   const l = hidden() ? [] : M.line();
@@ -114,7 +119,7 @@ function waiting(): string {
     ${M.can(me(), "register") && !hidden() ? card("new", t("hc_new"), `${field("name", t("hc_name"), t("hc_name_hint"), { max: 60 })}<div class="acts">${btn("register", t("hc_add"), true)}</div>`) : ""}
     ${others.length ? card("seen", t("hc_seen_today"), list(others.map((p) => line(name(p), "", `<button class="secondary" data-act="open:${esc(p)}">${esc(t("hc_open_visit"))}</button>`)), "")) : ""}`;
 }
-const orderLine = (o: MedOrder): string => line(testWord(o.test), o.result === null ? t("hc_no_result") : `${t("hc_result")}: ${num(o.result)}`,
+const orderLine = (o: MedOrder): string => line(testWord(o.test), o.result === null ? t("hc_no_result") : `${t("hc_result")}: ${val(o.test, o.result)}`,
   o.released === null ? "" : o.confirmed ? `<span class="tag">${esc(t("hc_seen_by", { name: who(o.confirmed.by) }))}</span>` : M.can(me(), "confirm") ? `<button class="${o.critical ? "primary" : "secondary"}" data-act="seen:${esc(o.id)}">${esc(t("hc_seen_it"))}</button>` : "");
 function patient(): string {
   const p = S.p, r = role(), can = (a: Parameters<LiveMed["can"]>[1]) => M.can(me(), a), v = SHOWN;
@@ -142,8 +147,8 @@ function medicines(): string {
 }
 function tests(): string {
   const all = hidden() ? [] : M.orders(), todo = all.filter((o) => o.result === null);
-  return `<h2>${esc(t("hc_tests"))}</h2>${notice()}${card("todo", t("hc_to_do"), todo.length ? `<ul data-order="fixed" data-why="time_size">${todo.map((o) => `<li class="row"><div><strong>${esc(name(o.p))} · ${esc(testWord(o.test))}</strong><span class="sub">${esc(t("hc_asked_by", { name: who(o.by) }))}</span></div><div class="inline">${field(`r_${o.id}`, t("hc_result"), num(50), { whole: true, max: 6 })}${btn(`result:${o.id}`, t("hc_release"), true)}</div></li>`).join("")}</ul>` : `<p class="sub">${esc(t("hc_none"))}</p>`)}
-    ${card("done", t("hc_done"), list(all.filter((o) => o.result !== null).map((o) => line(`${name(o.p)} · ${testWord(o.test)}`, `${t("hc_result")}: ${num(o.result ?? 0)}`, `<span class="tag">${esc(o.confirmed ? t("hc_seen_by", { name: who(o.confirmed.by) }) : t(o.critical ? "hc_calling" : "hc_not_seen"))}</span>`)), t("hc_none")))}`;
+  return `<h2>${esc(t("hc_tests"))}</h2>${notice()}${card("todo", t("hc_to_do"), todo.length ? `<ul data-order="fixed" data-why="time_size">${todo.map((o) => `<li class="row"><div><strong>${esc(name(o.p))} · ${esc(testWord(o.test))}</strong><span class="sub">${esc(t("hc_asked_by", { name: who(o.by) }))}</span></div><div class="inline">${field(`r_${o.id}`, `${t("hc_result")} (${medSampleTest(o.test).unit})`, val(o.test, medSampleTest(o.test).usual.low).split(" ")[0]!, { max: 8 })}${btn(`result:${o.id}`, t("hc_release"), true)}</div></li>`).join("")}</ul>` : `<p class="sub">${esc(t("hc_none"))}</p>`)}
+    ${card("done", t("hc_done"), list(all.filter((o) => o.result !== null).map((o) => line(`${name(o.p)} · ${testWord(o.test)}`, `${t("hc_result")}: ${val(o.test, o.result ?? 0)}`, `<span class="tag">${esc(o.confirmed ? t("hc_seen_by", { name: who(o.confirmed.by) }) : t(o.critical ? "hc_calling" : "hc_not_seen"))}</span>`)), t("hc_none")))}`;
 }
 function open(): string {
   const all = hidden() ? [] : M.open();
@@ -191,7 +196,7 @@ function act(a: string): void {
   else if (k === "allergy") { if (!f("allergy")) need("allergy"); else if (M.allergy(u, p, f("allergy").toLowerCase()).ok) done("allergy"); }
   else if (k === "colour") { const s: Record<string, number> = {}; for (const x of ["pulse", "breaths"]) { const n = whole(x); if (n === null && f(x)) { need(x, t("hc_need_whole")); draw(); return; } if (n !== null) s[x] = n; } if (M.signs(u, p, s, v as MedColour).ok) done("pulse", "breaths"); }
   else if (k === "note") { if (!f("note")) need("note"); else if (M.note(u, p, f("note")).ok) done("note"); }
-  else if (k === "order") { if (M.order(u, p, f("test") || TESTS[0]).ok) done(); }
+  else if (k === "order") { if (M.order(u, p, f("test") || "glucose").ok) done(); }
   else if (k === "seen") { if (M.confirm(u, v).ok) done(); }
   else if (k === "prescribe") { const q = whole("qty"), dd = f("days") ? whole("days") : undefined; if (!q) need("qty", t("hc_need_whole")); else if (dd === null || dd === 0) need("days", t("hc_need_whole")); else if (!f("take")) need("take"); else { const r = M.prescribe(u, p, f("item") || ITEMS[0]!, q, f("reason") || undefined, f("take"), dd ?? undefined); if (r.ok) { WARN = null; done("qty", "reason", "take", "days"); } else if (r.why === "warning" && "warnings" in r) { if (WARN) need("reason", t("hc_need")); else S.msg = null; WARN = r.warnings; } } }
   else if (k === "refer") { if (!f("to")) need("to"); else if (M.refer(u, p, f("to")).ok) done("to"); }
@@ -202,7 +207,7 @@ function act(a: string): void {
   else if (k === "dispense") { const r = M.dispense(u, v); if (r.ok) S.msg = { level: "success", text: `${t("hc_given")}: ${r.from.map((x) => `${x.batch} · ${num(x.qty)}`).join(", ")}` }; else S.msg = { level: "error", text: t("hc_not_enough"), how: t("hc_not_enough_how") }; }
   else if (k === "askdoc") { const x = M.rx().find((y) => y.id === v); if (x && P.ask(u, v, warnWords(M.news(x))).ok) done(); }
   else if (k === "hold") { if (M.hold(u, v, "checked_by_hand").ok) done(); }
-  else if (k === "result") { const n = whole(`r_${v}`); if (n === null) need(`r_${v}`, t("hc_need_whole")); else { const r = M.result(u, v, n); if (r.ok) { delete S.f[`r_${v}`]; S.msg = r.critical ? { level: "warning", text: t("hc_calling") } : { level: "success", text: t("hc_saved") }; } } }
+  else if (k === "result") { const x = medSampleTest(M.orders().find((o) => o.id === v)?.test ?? ""), n = medValueRead(plain(S.f[`r_${v}`] ?? ""), x.places); if (n === null || n < x.possible.low || n > x.possible.high) need(`r_${v}`, t("hc_not_possible")); else { const r = M.result(u, v, n); if (r.ok) { delete S.f[`r_${v}`]; S.msg = r.critical ? { level: "warning", text: t("hc_calling") } : { level: "success", text: t("hc_saved") }; } } }
   else { const r = medAskAct(P, u, a, (x) => S.f[x] ?? ""); if (r) { if ("done" in r) done(); else if ("need" in r) need(r.need, t("ma_why")); } }
   refresh(); tell(); draw();
 }

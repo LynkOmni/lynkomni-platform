@@ -1239,6 +1239,22 @@
    "side": "internal"
   },
   {
+   "address": "/health/tests/sample",
+   "side": "internal"
+  },
+  {
+   "address": "/health/tests/quality",
+   "side": "internal"
+  },
+  {
+   "address": "/health/tests/machine",
+   "side": "internal"
+  },
+  {
+   "address": "/health/tests/released",
+   "side": "internal"
+  },
+  {
    "address": "/health/medicines",
    "side": "internal"
   },
@@ -2598,6 +2614,22 @@
   },
   {
    "path": "/health/tests",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/tests/sample",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/tests/quality",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/tests/machine",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/tests/released",
    "kind": "workspace_only"
   },
   {
