@@ -436,49 +436,6 @@
     "flows",
     "campaigns",
     "developers",
-    "cards",
-    "online_shop",
-    "agent_earnings",
-    "pickup_point",
-    "academy",
-    "deliveries",
-    "team",
-    "people",
-    "projects",
-    "documents",
-    "branches_devices",
-    "plans_billing",
-    "driver",
-    "brand_settings"
-   ],
-   "reports": "reports",
-   "automations": "automations",
-   "emulators": "emulators",
-   "settings": "settings",
-   "storefront": [
-    "storefront",
-    "storefront_listings",
-    "storefront_orders",
-    "storefront_pay_links",
-    "storefront_payouts"
-   ]
-  },
-  {
-   "service": "business",
-   "family": null,
-   "overview": "business",
-   "lists": [
-    "daily_close",
-    "money",
-    "invoicing",
-    "customers",
-    "books",
-    "loyalty",
-    "growth",
-    "assistant",
-    "agents",
-    "flows",
-    "campaigns",
     "protect",
     "shipments",
     "driving",
@@ -507,6 +464,7 @@
     "storefront",
     "storefront_listings",
     "storefront_orders",
+    "storefront_pay_links",
     "storefront_payouts"
    ]
   }
