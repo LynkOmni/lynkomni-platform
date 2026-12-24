@@ -286,6 +286,10 @@
   "trk_waiting_provider": "Đang chờ nhà cung cấp",
   "trk_why_clash": "Hai kết thúc mâu thuẫn",
   "trk_why_stuck": "Bị kẹt",
-  "trk_why_waiting_on_customer": "Đang chờ khách"
+  "trk_why_waiting_on_customer": "Đang chờ khách",
+  "th_answer": "Trả lời",
+  "trk_k_market_order": "Đơn hàng ở cửa hàng",
+  "trk_k_market_problem": "Vấn đề với đơn hàng",
+  "trk_k_market_return": "Món đang trả lại"
  }
 }

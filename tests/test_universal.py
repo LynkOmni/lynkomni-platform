@@ -32,6 +32,7 @@ class Universal(unittest.TestCase):
             self.assertIn(rule, u.RULES)
             self.assertTrue(u.RULES[rule]["na_allowed"], f"{rule} has no exceptions")
             for f, why in fams.items():
+                if f in u.REGISTER["platform_services"]: continue
                 self.assertIn(f, FAMILIES, f"{rule}: {f} is not a family")
                 self.assertGreaterEqual(len(why), 15, f"{rule} {f}: give a real reason")
                 self.assertNotEqual(u.status(f, rule)[0], "due", f"{rule} {f}")
@@ -43,6 +44,21 @@ class Universal(unittest.TestCase):
                 self.assertIn(state, ("met", "not_applicable", "due"))
                 if state == "due":
                     self.assertIn(str(where), ORDER, f"{f} {r}")
+
+    def test_services_without_a_price_follow_every_rule_too(self):
+        """Owner, 23 December 2026: a rule already set applies to every service without being asked again. LynkMarket was missed
+        because only billing families were checked; now every service of the leaders register is checked or names the open section
+        in which it joins."""
+        import json
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "leaders.v1.json"), encoding="utf-8") as f: d = json.load(f)
+        named = {x["id"] for x in (d.get("leaders") or d["entries"]) if x["kind"] == "platform_service"}
+        joined, waiting = u.REGISTER["platform_services"], u.REGISTER["platform_waiting"]
+        self.assertEqual({v["leader"] for v in joined.values()} | set(waiting), named, "a service without a price is checked, or says where it joins")
+        self.assertEqual({v["leader"] for v in joined.values()} & set(waiting), set())
+        for s, where in waiting.items():
+            self.assertIn(where, ORDER, s); self.assertNotEqual(b.status(where), "locked", f"{s} may not wait in a locked section")
+        for r in u.REGISTER["platform_rules"]: self.assertIn(r, u.RULES)
+        self.assertEqual([(s, r) for s in joined for r in u.REGISTER["platform_rules"] if u.platform_status(s, r)[0] == "due"], [], "LynkMarket meets every rule")
 
     def test_a_locked_section_has_nothing_due(self):
         for s in b.SECTIONS:

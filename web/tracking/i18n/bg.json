@@ -286,6 +286,10 @@
   "trk_waiting_provider": "Чака се доставчикът",
   "trk_why_clash": "Два края не съвпадат",
   "trk_why_stuck": "Блокирано",
-  "trk_why_waiting_on_customer": "Чака клиента"
+  "trk_why_waiting_on_customer": "Чака клиента",
+  "th_answer": "Отговорете",
+  "trk_k_market_order": "Поръчка от магазин",
+  "trk_k_market_problem": "Проблем с поръчка",
+  "trk_k_market_return": "Връщане на артикул"
  }
 }

@@ -369,47 +369,6 @@
    ]
   },
   {
-   "service": "business",
-   "family": null,
-   "overview": "business",
-   "lists": [
-    "daily_close",
-    "money",
-    "invoicing",
-    "customers",
-    "books",
-    "loyalty",
-    "growth",
-    "assistant",
-    "agents",
-    "flows",
-    "campaigns",
-    "cards",
-    "online_shop",
-    "agent_earnings",
-    "pickup_point",
-    "academy",
-    "deliveries",
-    "team",
-    "people",
-    "projects",
-    "documents",
-    "branches_devices",
-    "plans_billing",
-    "driver",
-    "brand_settings"
-   ],
-   "reports": "reports",
-   "automations": "automations",
-   "emulators": "emulators",
-   "settings": "settings",
-   "storefront": [
-    "storefront",
-    "storefront_listings",
-    "storefront_payouts"
-   ]
-  },
-  {
    "service": "attendance",
    "family": "lynkattend",
    "overview": "attendance",
@@ -459,6 +418,48 @@
    "automations": "automations",
    "emulators": "survey_emulators",
    "settings": "settings"
+  },
+  {
+   "service": "business",
+   "family": null,
+   "overview": "business",
+   "lists": [
+    "daily_close",
+    "money",
+    "invoicing",
+    "customers",
+    "books",
+    "loyalty",
+    "growth",
+    "assistant",
+    "agents",
+    "flows",
+    "campaigns",
+    "cards",
+    "online_shop",
+    "agent_earnings",
+    "pickup_point",
+    "academy",
+    "deliveries",
+    "team",
+    "people",
+    "projects",
+    "documents",
+    "branches_devices",
+    "plans_billing",
+    "driver",
+    "brand_settings"
+   ],
+   "reports": "reports",
+   "automations": "automations",
+   "emulators": "emulators",
+   "settings": "settings",
+   "storefront": [
+    "storefront",
+    "storefront_listings",
+    "storefront_orders",
+    "storefront_payouts"
+   ]
   }
  ],
  "header_ways_in": {
@@ -665,7 +666,8 @@
   "storefront",
   "storefront_listings",
   "deliveries",
-  "delivery"
+  "delivery",
+  "storefront_orders"
  ],
  "history": {
   "agreed": "2026-12-01 (NAVIGATION UPDATE, master blueprint section 102; built from section 5, v0.139.0)",
@@ -832,7 +834,8 @@
     "sentry-control-room",
     "motion-dispatch-desk",
     "support-desk",
-    "guard-patrol-phone"
+    "guard-patrol-phone",
+    "shop-page"
    ],
    "one_place": {
     "track-page": "One public page (shop.lynkomni.com/track/<id>) opened from a link; the phone browser's own Back leaves it.",

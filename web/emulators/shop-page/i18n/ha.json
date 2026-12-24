@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ha",
+ "native": "Hausa",
+ "source_sha256": "21338304ca4fdaf03e50d09c8f3adc44386ec13a4640a8d256e256c27dcb4c37",
+ "texts": {
+  "sh_book": "Littafin dafa abinci",
+  "sh_headphones": "Lasifikar kunne",
+  "sh_lesson": "Darasin gita",
+  "sh_music_shop": "Gidan Sauti",
+  "title": "Shafin shago"
+ }
+}

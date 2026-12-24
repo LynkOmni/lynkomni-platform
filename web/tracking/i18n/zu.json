@@ -286,6 +286,10 @@
   "trk_waiting_provider": "Kulindwe umhlinzeki",
   "trk_why_clash": "Iziphetho ezimbili aziboni ngaso linye",
   "trk_why_stuck": "Kubambekile",
-  "trk_why_waiting_on_customer": "Kulindele ikhasimende"
+  "trk_why_waiting_on_customer": "Kulindele ikhasimende",
+  "th_answer": "Phendula",
+  "trk_k_market_order": "I-oda yesitolo",
+  "trk_k_market_problem": "Inkinga nge-oda",
+  "trk_k_market_return": "Into ebuyiselwayo"
  }
 }

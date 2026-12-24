@@ -1,0 +1,15 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ckb",
+ "native": "کوردی",
+ "source_sha256": "21338304ca4fdaf03e50d09c8f3adc44386ec13a4640a8d256e256c27dcb4c37",
+ "texts": {
+  "sh_book": "کتێبی چێشت",
+  "sh_headphones": "هێدفۆن",
+  "sh_lesson": "وانەی گیتار",
+  "sh_music_shop": "ماڵی دەنگ",
+  "title": "پەڕەی دوکان"
+ }
+}

@@ -286,6 +286,10 @@
   "trk_waiting_provider": "አቅራቢውን በመጠበቅ ላይ",
   "trk_why_clash": "ሁለት መጨረሻዎች አይስማሙም",
   "trk_why_stuck": "ተቀርቅሯል",
-  "trk_why_waiting_on_customer": "ደንበኛውን በመጠበቅ ላይ"
+  "trk_why_waiting_on_customer": "ደንበኛውን በመጠበቅ ላይ",
+  "th_answer": "መልስ ይስጡ",
+  "trk_k_market_order": "የሱቅ ትዕዛዝ",
+  "trk_k_market_problem": "የትዕዛዝ ችግር",
+  "trk_k_market_return": "እየተመለሰ ያለ ዕቃ"
  }
 }

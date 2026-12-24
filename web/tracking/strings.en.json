@@ -279,5 +279,9 @@
  "trk_case_resolved": "Resolved",
  "trk_case_closed": "Closed",
  "trk_report_decided": "Decided",
- "th_message": "Send a message"
+ "th_message": "Send a message",
+ "trk_k_market_order": "Shop order",
+ "trk_k_market_return": "Item going back",
+ "trk_k_market_problem": "Problem with an order",
+ "th_answer": "Answer it"
 }

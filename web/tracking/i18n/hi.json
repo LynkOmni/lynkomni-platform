@@ -286,6 +286,10 @@
   "trk_waiting_provider": "प्रदाता का इंतज़ार",
   "trk_why_clash": "दो अंत आपस में मेल नहीं खाते",
   "trk_why_stuck": "अटका हुआ",
-  "trk_why_waiting_on_customer": "ग्राहक की प्रतीक्षा"
+  "trk_why_waiting_on_customer": "ग्राहक की प्रतीक्षा",
+  "th_answer": "जवाब दें",
+  "trk_k_market_order": "दुकान का ऑर्डर",
+  "trk_k_market_problem": "ऑर्डर में समस्या",
+  "trk_k_market_return": "लौटाई जा रही चीज़"
  }
 }

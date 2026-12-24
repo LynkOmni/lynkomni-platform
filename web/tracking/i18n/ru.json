@@ -286,6 +286,10 @@
   "trk_waiting_provider": "Ждём поставщика",
   "trk_why_clash": "Два исхода противоречат друг другу",
   "trk_why_stuck": "Застряло",
-  "trk_why_waiting_on_customer": "Ждёт клиента"
+  "trk_why_waiting_on_customer": "Ждёт клиента",
+  "th_answer": "Ответить",
+  "trk_k_market_order": "Заказ в магазине",
+  "trk_k_market_problem": "Проблема с заказом",
+  "trk_k_market_return": "Возврат товара"
  }
 }

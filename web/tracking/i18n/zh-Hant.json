@@ -286,6 +286,10 @@
   "trk_waiting_provider": "等待服務商",
   "trk_why_clash": "兩個結束狀態互相矛盾",
   "trk_why_stuck": "停滯",
-  "trk_why_waiting_on_customer": "等待客戶"
+  "trk_why_waiting_on_customer": "等待客戶",
+  "th_answer": "回覆",
+  "trk_k_market_order": "店家訂單",
+  "trk_k_market_problem": "訂單問題",
+  "trk_k_market_return": "退回中的商品"
  }
 }

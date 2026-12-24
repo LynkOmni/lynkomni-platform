@@ -575,7 +575,8 @@
    "support-page": "LynkMobile",
    "safety-page": "LynkMobile",
    "pay-page": "LynkMobile",
-   "support-desk": "LynkPC"
+   "support-desk": "LynkPC",
+   "shop-page": "LynkMobile"
   }
  },
  "shapes": {

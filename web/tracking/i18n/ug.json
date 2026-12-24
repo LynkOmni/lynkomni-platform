@@ -286,6 +286,10 @@
   "trk_waiting_provider": "تەمىنلىگۈچىنى ساقلاۋاتىدۇ",
   "trk_why_clash": "ئىككى ئاخىرلىشىش ماس كەلمەيدۇ",
   "trk_why_stuck": "توختاپ قالغان",
-  "trk_why_waiting_on_customer": "خېرىدارنى كۈتۈۋاتىدۇ"
+  "trk_why_waiting_on_customer": "خېرىدارنى كۈتۈۋاتىدۇ",
+  "th_answer": "جاۋاب بېرىش",
+  "trk_k_market_order": "دۇكان زاكازى",
+  "trk_k_market_problem": "زاكازدىكى مەسىلە",
+  "trk_k_market_return": "قايتۇرۇلۇۋاتقان بۇيۇم"
  }
 }

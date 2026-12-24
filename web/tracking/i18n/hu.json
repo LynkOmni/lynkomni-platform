@@ -286,6 +286,10 @@
   "trk_waiting_provider": "Várakozás a szolgáltatóra",
   "trk_why_clash": "Két lezárás ellentmond egymásnak",
   "trk_why_stuck": "Elakadt",
-  "trk_why_waiting_on_customer": "Az ügyfélre vár"
+  "trk_why_waiting_on_customer": "Az ügyfélre vár",
+  "th_answer": "Válasz",
+  "trk_k_market_order": "Bolti rendelés",
+  "trk_k_market_problem": "Probléma egy rendeléssel",
+  "trk_k_market_return": "Visszaküldött termék"
  }
 }

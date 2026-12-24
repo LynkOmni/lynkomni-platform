@@ -286,6 +286,10 @@
   "trk_waiting_provider": "Sağlayıcı bekleniyor",
   "trk_why_clash": "İki sonuç çelişiyor",
   "trk_why_stuck": "Takıldı",
-  "trk_why_waiting_on_customer": "Müşteriyi bekliyor"
+  "trk_why_waiting_on_customer": "Müşteriyi bekliyor",
+  "th_answer": "Yanıtla",
+  "trk_k_market_order": "Mağaza siparişi",
+  "trk_k_market_problem": "Siparişle ilgili sorun",
+  "trk_k_market_return": "İade edilen ürün"
  }
 }

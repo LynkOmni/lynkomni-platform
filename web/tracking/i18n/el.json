@@ -286,6 +286,10 @@
   "trk_waiting_provider": "Αναμονή για τον πάροχο",
   "trk_why_clash": "Δύο καταλήξεις δεν συμφωνούν",
   "trk_why_stuck": "Κόλλησε",
-  "trk_why_waiting_on_customer": "Αναμονή για τον πελάτη"
+  "trk_why_waiting_on_customer": "Αναμονή για τον πελάτη",
+  "th_answer": "Απαντήστε",
+  "trk_k_market_order": "Παραγγελία σε κατάστημα",
+  "trk_k_market_problem": "Πρόβλημα με παραγγελία",
+  "trk_k_market_return": "Είδος προς επιστροφή"
  }
 }

@@ -286,6 +286,10 @@
   "trk_waiting_provider": "מע וואַרט אויפֿן צושטעלער",
   "trk_why_clash": "צוויי סופֿן שטימען נישט",
   "trk_why_stuck": "פֿאַרשטעקט",
-  "trk_why_waiting_on_customer": "וואַרט אויפֿן קונה"
+  "trk_why_waiting_on_customer": "וואַרט אויפֿן קונה",
+  "th_answer": "ענטפֿערן",
+  "trk_k_market_order": "באַשטעלונג אין קראָם",
+  "trk_k_market_problem": "פּראָבלעם מיט אַ באַשטעלונג",
+  "trk_k_market_return": "זאַך וואָס גייט צוריק"
  }
 }

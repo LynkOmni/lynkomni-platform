@@ -286,6 +286,10 @@
   "trk_waiting_provider": "Dutegereje utanga serivisi",
   "trk_why_clash": "Imperuka ebyiri ntizihura",
   "trk_why_stuck": "Byahagaze",
-  "trk_why_waiting_on_customer": "Bitegereje umukiriya"
+  "trk_why_waiting_on_customer": "Bitegereje umukiriya",
+  "th_answer": "Subiza",
+  "trk_k_market_order": "Ibyatumijwe mu iduka",
+  "trk_k_market_problem": "Ikibazo ku byatumijwe",
+  "trk_k_market_return": "Igicuruzwa gisubizwa"
  }
 }

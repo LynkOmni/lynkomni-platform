@@ -286,6 +286,10 @@
   "trk_waiting_provider": "প্রদানকারীর অপেক্ষা",
   "trk_why_clash": "দুটি সমাপ্তি মিলছে না",
   "trk_why_stuck": "আটকে আছে",
-  "trk_why_waiting_on_customer": "গ্রাহকের অপেক্ষায়"
+  "trk_why_waiting_on_customer": "গ্রাহকের অপেক্ষায়",
+  "th_answer": "উত্তর দিন",
+  "trk_k_market_order": "দোকানের অর্ডার",
+  "trk_k_market_problem": "অর্ডারে সমস্যা",
+  "trk_k_market_return": "ফেরত যাওয়া জিনিস"
  }
 }

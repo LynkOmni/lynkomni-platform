@@ -479,18 +479,28 @@
   },
   {
    "id": "storefront",
-   "family": "platform",
+   "family": "storefront",
    "name": "Storefront API",
-   "can": "Listings (LOLST-), offers, orders and verified reviews (LOREV-); the Storefront share applies to sales",
+   "can": "Listings (LOLST-), offers, orders, returns, problems and verified reviews (LOREV-) of the business's own shop on LynkMarket; the Storefront share applies to sales",
    "usage": "none",
    "build_section": 7,
    "scopes": [
     "listings.read",
     "listings.write",
     "orders.read",
-    "reviews.read"
+    "reviews.read",
+    "returns.read",
+    "problems.read",
+    "tracking.read",
+    "tracking.events"
    ],
-   "own_account": true
+   "own_account": true,
+   "tracks": [
+    "market_order",
+    "refund",
+    "market_return",
+    "market_problem"
+   ]
   },
   {
    "id": "custody",

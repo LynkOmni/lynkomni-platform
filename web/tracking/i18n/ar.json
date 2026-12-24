@@ -286,6 +286,10 @@
   "trk_waiting_provider": "بانتظار المزوّد",
   "trk_why_clash": "نهايتان متعارضتان",
   "trk_why_stuck": "متوقف",
-  "trk_why_waiting_on_customer": "بانتظار العميل"
+  "trk_why_waiting_on_customer": "بانتظار العميل",
+  "th_answer": "أجب",
+  "trk_k_market_order": "طلب من متجر",
+  "trk_k_market_problem": "مشكلة في طلب",
+  "trk_k_market_return": "منتج قيد الإعادة"
  }
 }

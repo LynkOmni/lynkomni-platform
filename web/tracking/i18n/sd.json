@@ -286,6 +286,10 @@
   "trk_waiting_provider": "فراهم ڪندڙ جو انتظار",
   "trk_why_clash": "ٻه پڄاڻيون پاڻ ۾ نٿيون ملن",
   "trk_why_stuck": "ڦاٿل",
-  "trk_why_waiting_on_customer": "گراهڪ جو انتظار"
+  "trk_why_waiting_on_customer": "گراهڪ جو انتظار",
+  "th_answer": "جواب ڏيو",
+  "trk_k_market_order": "دڪان جو آرڊر",
+  "trk_k_market_problem": "آرڊر ۾ مسئلو",
+  "trk_k_market_return": "واپس ٿيندڙ شيءِ"
  }
 }

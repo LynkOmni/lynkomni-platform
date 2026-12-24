@@ -286,6 +286,10 @@
   "trk_waiting_provider": "Чекаємо постачальника",
   "trk_why_clash": "Два завершення суперечать одне одному",
   "trk_why_stuck": "Застрягло",
-  "trk_why_waiting_on_customer": "Чекає на клієнта"
+  "trk_why_waiting_on_customer": "Чекає на клієнта",
+  "th_answer": "Відповісти",
+  "trk_k_market_order": "Замовлення в магазині",
+  "trk_k_market_problem": "Проблема із замовленням",
+  "trk_k_market_return": "Повернення товару"
  }
 }

@@ -286,6 +286,10 @@
   "trk_waiting_provider": "Quq empresata suyachkan",
   "trk_why_clash": "Iskay tukukuy mana tupanchu",
   "trk_why_stuck": "Hark'akusqa",
-  "trk_why_waiting_on_customer": "Rantiqta suyachkan"
+  "trk_why_waiting_on_customer": "Rantiqta suyachkan",
+  "th_answer": "Kutichiy",
+  "trk_k_market_order": "Qhatumanta mañakuy",
+  "trk_k_market_problem": "Mañakuypi sasachakuy",
+  "trk_k_market_return": "Kutiq ima"
  }
 }

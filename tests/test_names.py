@@ -177,6 +177,7 @@ class TestImprovements(unittest.TestCase):
     def test_every_api_belongs_to_a_name(self):
         with open(os.path.join(ROOT, "catalog", "apis.v1.json"), encoding="utf-8") as f:
             for a in json.load(f)["apis"]:
+                if a.get("family") == "storefront": self.assertIn("LynkMarket", N.BY_NAME); continue     # a service with no price of its own
                 if a.get("family") != "platform":   # platform APIs are named in plain words already ("Translation API")
                     self.assertIsNotNone(N.for_family(a["family"]), a["id"])
                     self.assertEqual(N.unknown(a["name"]), [], a["id"])

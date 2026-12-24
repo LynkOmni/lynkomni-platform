@@ -286,6 +286,10 @@
   "trk_waiting_provider": "Hinihintay ang provider",
   "trk_why_clash": "Magkasalungat ang dalawang pagtatapos",
   "trk_why_stuck": "Natigil",
-  "trk_why_waiting_on_customer": "Naghihintay sa customer"
+  "trk_why_waiting_on_customer": "Naghihintay sa customer",
+  "th_answer": "Sagutin ito",
+  "trk_k_market_order": "Order sa tindahan",
+  "trk_k_market_problem": "Problema sa isang order",
+  "trk_k_market_return": "Item na ibinabalik"
  }
 }

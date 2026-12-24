@@ -286,6 +286,10 @@
   "trk_waiting_provider": "O loʻo faʻatali le kamupani",
   "trk_why_clash": "E le tutusa iʻuga e lua",
   "trk_why_stuck": "Ua mau",
-  "trk_why_waiting_on_customer": "O loʻo faʻatali le tagata faʻatau"
+  "trk_why_waiting_on_customer": "O loʻo faʻatali le tagata faʻatau",
+  "th_answer": "Tali",
+  "trk_k_market_order": "Oka i le faleoloa",
+  "trk_k_market_problem": "Faʻafitauli i se oka",
+  "trk_k_market_return": "Mea o loʻo toe faʻafoʻi"
  }
 }

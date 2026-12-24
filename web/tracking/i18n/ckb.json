@@ -286,6 +286,10 @@
   "trk_waiting_provider": "چاوەڕێی دابینکەر",
   "trk_why_clash": "دوو کۆتایی یەک ناگرنەوە",
   "trk_why_stuck": "گیراوە",
-  "trk_why_waiting_on_customer": "چاوەڕوانی کڕیار"
+  "trk_why_waiting_on_customer": "چاوەڕوانی کڕیار",
+  "th_answer": "وەڵام بدەرەوە",
+  "trk_k_market_order": "داواکاری فرۆشگا",
+  "trk_k_market_problem": "کێشە لە داواکارییەک",
+  "trk_k_market_return": "کاڵای گەڕاوە"
  }
 }

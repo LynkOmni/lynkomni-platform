@@ -286,6 +286,10 @@
   "trk_waiting_provider": "Wartet auf den Anbieter",
   "trk_why_clash": "Zwei Enden widersprechen sich",
   "trk_why_stuck": "Hängt fest",
-  "trk_why_waiting_on_customer": "Wartet auf den Kunden"
+  "trk_why_waiting_on_customer": "Wartet auf den Kunden",
+  "th_answer": "Antworten",
+  "trk_k_market_order": "Bestellung im Geschäft",
+  "trk_k_market_problem": "Problem mit einer Bestellung",
+  "trk_k_market_return": "Rücksendung"
  }
 }

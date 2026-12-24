@@ -286,6 +286,10 @@
   "trk_waiting_provider": "در انتظار ارائه‌دهنده",
   "trk_why_clash": "دو پایان با هم نمی‌خوانند",
   "trk_why_stuck": "گیر کرده",
-  "trk_why_waiting_on_customer": "در انتظار مشتری"
+  "trk_why_waiting_on_customer": "در انتظار مشتری",
+  "th_answer": "پاسخ دهید",
+  "trk_k_market_order": "سفارش از فروشگاه",
+  "trk_k_market_problem": "مشکل در سفارش",
+  "trk_k_market_return": "کالای در حال بازگشت"
  }
 }

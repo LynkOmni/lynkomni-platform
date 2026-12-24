@@ -286,6 +286,10 @@
   "trk_waiting_provider": "Väntar på leverantören",
   "trk_why_clash": "Två avslut stämmer inte överens",
   "trk_why_stuck": "Fastnat",
-  "trk_why_waiting_on_customer": "Väntar på kunden"
+  "trk_why_waiting_on_customer": "Väntar på kunden",
+  "th_answer": "Svara",
+  "trk_k_market_order": "Butiksbeställning",
+  "trk_k_market_problem": "Problem med en beställning",
+  "trk_k_market_return": "Vara på retur"
  }
 }

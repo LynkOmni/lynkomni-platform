@@ -4256,6 +4256,16 @@
    "blocks_note": "/about/leadership"
   },
   {
+   "id": "picture_search_real_photos",
+   "name": "Search with a picture tried on real photos",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "No shop has real product photos on LynkOmni yet; the likeness is proven on drawn pictures only (168 of 168 found first).",
+   "done_when": "At least 500 real photos of real items, with the shops' and photographers' yes, find their own item among the first six at least nine times in ten; if not, a stronger likeness that runs on LynkOmni's own servers takes its place behind core/picture_look.py.",
+   "placeholders": [],
+   "blocks_note": "saying anywhere how well search with a picture works"
+  },
+  {
    "id": "position_store_keys",
    "name": "The position store's master key in a key service",
    "blocks": [],

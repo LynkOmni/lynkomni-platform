@@ -286,6 +286,10 @@
   "trk_waiting_provider": "Menunggu penyedia",
   "trk_why_clash": "Dua akhir saling bertentangan",
   "trk_why_stuck": "Macet",
-  "trk_why_waiting_on_customer": "Menunggu pelanggan"
+  "trk_why_waiting_on_customer": "Menunggu pelanggan",
+  "th_answer": "Jawab",
+  "trk_k_market_order": "Pesanan toko",
+  "trk_k_market_problem": "Masalah pada pesanan",
+  "trk_k_market_return": "Barang yang dikembalikan"
  }
 }

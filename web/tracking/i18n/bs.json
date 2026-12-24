@@ -286,6 +286,10 @@
   "trk_waiting_provider": "Čeka se pružalac",
   "trk_why_clash": "Dva završetka se ne slažu",
   "trk_why_stuck": "Zapelo",
-  "trk_why_waiting_on_customer": "Čeka kupca"
+  "trk_why_waiting_on_customer": "Čeka kupca",
+  "th_answer": "Odgovorite",
+  "trk_k_market_order": "Narudžba u prodavnici",
+  "trk_k_market_problem": "Problem s narudžbom",
+  "trk_k_market_return": "Povrat artikla"
  }
 }

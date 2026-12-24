@@ -2799,15 +2799,327 @@
      ]
     }
    ]
-  }
- ],
- "planned": [
+  },
+  {
+   "id": "market_order",
+   "record": "ORD",
+   "key": "order_id",
+   "family": "storefront",
+   "ui_section": 7,
+   "viewers": {
+    "merchant": "app.lynkomni.com/external/business",
+    "customer": "shop.lynkomni.com/track/{LOORD}",
+    "person": "account.lynkomni.com/orders/{LOORD}"
+   },
+   "note": "A LynkMarket order (services/market.py): paid only on the provider's answer, received only on the buyer's own code. 'prepared' is an order somebody brings; 'ready' waits for the buyer to collect it.",
+   "steps": [
+    {
+     "id": "waiting_provider",
+     "optional": true,
+     "state": "sent",
+     "customer": true,
+     "on": [
+      {
+       "state": "waiting_payment"
+      }
+     ]
+    },
+    {
+     "id": "placed",
+     "state": "sent",
+     "customer": true,
+     "on": [
+      {
+       "state": "placed"
+      }
+     ]
+    },
+    {
+     "id": "accepted",
+     "state": "accepted",
+     "customer": true,
+     "on": [
+      {
+       "state": "accepted"
+      }
+     ]
+    },
+    {
+     "id": "prepared",
+     "optional": true,
+     "state": "accepted",
+     "customer": true,
+     "on": [
+      {
+       "state": "prepared"
+      }
+     ]
+    },
+    {
+     "id": "ready",
+     "optional": true,
+     "state": "accepted",
+     "customer": true,
+     "on": [
+      {
+       "state": "ready"
+      }
+     ]
+    },
+    {
+     "id": "on_the_way",
+     "optional": true,
+     "state": "accepted",
+     "customer": true,
+     "on": [
+      {
+       "state": "on_the_way"
+      }
+     ]
+    },
+    {
+     "id": "received",
+     "state": "confirmed",
+     "customer": true,
+     "terminal": true,
+     "on": [
+      {
+       "state": "received"
+      }
+     ]
+    },
+    {
+     "id": "declined",
+     "state": "failed",
+     "customer": true,
+     "terminal": true,
+     "on": [
+      {
+       "state": "refused"
+      }
+     ]
+    },
+    {
+     "id": "cancelled",
+     "state": "failed",
+     "customer": true,
+     "terminal": true,
+     "on": [
+      {
+       "state": "cancelled"
+      }
+     ]
+    },
+    {
+     "id": "failed",
+     "state": "failed",
+     "customer": true,
+     "terminal": true,
+     "on": [
+      {
+       "state": "failed"
+      }
+     ]
+    }
+   ],
+   "promise": {
+    "placed": 60
+   },
+   "waits_on_customer": [
+    "ready"
+   ],
+   "keep_days": 365,
+   "contract_since": "next"
+  },
   {
    "id": "refund",
    "record": "RFD",
+   "key": "refund_id",
+   "family": "storefront",
    "ui_section": 7,
-   "note": "Customer refunds through the licensed provider: requested, sent to provider, refunded or failed. Paid but undelivered purchases become refund_due."
+   "viewers": {
+    "merchant": "app.lynkomni.com/external/business",
+    "person": "account.lynkomni.com/orders/{LOORD}"
+   },
+   "note": "Money owed back to a buyer: refunded only when the licensed provider confirms (cash: when the buyer says it came back). A refund the provider could not make is owed again.",
+   "steps": [
+    {
+     "id": "requested",
+     "state": "sent",
+     "customer": true,
+     "again": true,
+     "on": [
+      {
+       "state": "requested"
+      }
+     ]
+    },
+    {
+     "id": "sent_to_provider",
+     "state": "sent",
+     "customer": true,
+     "again": true,
+     "on": [
+      {
+       "state": "sent"
+      }
+     ]
+    },
+    {
+     "id": "refunded",
+     "state": "confirmed",
+     "customer": true,
+     "terminal": true,
+     "on": [
+      {
+       "state": "returned"
+      }
+     ]
+    }
+   ],
+   "promise": {
+    "requested": 1440
+   },
+   "keep_days": 365,
+   "contract_since": "next"
   },
+  {
+   "id": "market_return",
+   "record": null,
+   "key": "return_id",
+   "family": "storefront",
+   "ui_section": 7,
+   "viewers": {
+    "merchant": "app.lynkomni.com/external/crm/returns",
+    "person": "account.lynkomni.com/orders/{LOORD}"
+   },
+   "note": "An item going back to a shop, by the shop's own rule on the day of the order.",
+   "steps": [
+    {
+     "id": "asked",
+     "state": "sent",
+     "customer": true,
+     "on": [
+      {
+       "state": "asked"
+      }
+     ]
+    },
+    {
+     "id": "accepted",
+     "state": "accepted",
+     "customer": true,
+     "on": [
+      {
+       "state": "accepted"
+      }
+     ]
+    },
+    {
+     "id": "received",
+     "state": "confirmed",
+     "customer": true,
+     "terminal": true,
+     "on": [
+      {
+       "state": "back"
+      }
+     ]
+    },
+    {
+     "id": "declined",
+     "state": "failed",
+     "customer": true,
+     "terminal": true,
+     "on": [
+      {
+       "state": "refused"
+      }
+     ]
+    },
+    {
+     "id": "cancelled",
+     "state": "failed",
+     "customer": true,
+     "terminal": true,
+     "on": [
+      {
+       "state": "cancelled"
+      }
+     ]
+    }
+   ],
+   "promise": {
+    "asked": 2880
+   },
+   "keep_days": 365,
+   "contract_since": "next"
+  },
+  {
+   "id": "market_problem",
+   "record": null,
+   "key": "problem_id",
+   "family": "storefront",
+   "ui_section": 7,
+   "viewers": {
+    "merchant": "app.lynkomni.com/external/business",
+    "person": "account.lynkomni.com/orders/{LOORD}"
+   },
+   "note": "A problem with an order: the shop answers in 48 hours, then a person at LynkSupport decides.",
+   "steps": [
+    {
+     "id": "raised",
+     "state": "sent",
+     "customer": true,
+     "on": [
+      {
+       "state": "open"
+      }
+     ]
+    },
+    {
+     "id": "offered",
+     "state": "accepted",
+     "customer": true,
+     "on": [
+      {
+       "state": "offered"
+      }
+     ]
+    },
+    {
+     "id": "in_progress",
+     "state": "accepted",
+     "customer": true,
+     "on": [
+      {
+       "state": "with_support"
+      }
+     ]
+    },
+    {
+     "id": "completed",
+     "state": "confirmed",
+     "customer": true,
+     "terminal": true,
+     "on": [
+      {
+       "state": "settled"
+      }
+     ]
+    }
+   ],
+   "promise": {
+    "raised": 2880
+   },
+   "waits_on_customer": [
+    "offered"
+   ],
+   "keep_days": 365,
+   "contract_since": "next"
+  }
+ ],
+ "planned": [
   {
    "id": "shipment",
    "record": "SHP",
@@ -3037,6 +3349,66 @@
     "event": "safety.report_state",
     "kind": "safety_report",
     "record": "report_id"
+   },
+   {
+    "event": "MarketPaymentAsked",
+    "kind": "market_order",
+    "record": "order_id"
+   },
+   {
+    "event": "MarketOrderPlaced",
+    "kind": "market_order",
+    "record": "order_id"
+   },
+   {
+    "event": "MarketOrderMoved",
+    "kind": "market_order",
+    "record": "order_id"
+   },
+   {
+    "event": "MarketOrderReceived",
+    "kind": "market_order",
+    "record": "order_id"
+   },
+   {
+    "event": "MarketRefundDue",
+    "kind": "refund",
+    "record": "refund_id"
+   },
+   {
+    "event": "MarketBackDue",
+    "kind": "refund",
+    "record": "refund_id"
+   },
+   {
+    "event": "MarketRefundAsked",
+    "kind": "refund",
+    "record": "refund_id"
+   },
+   {
+    "event": "MarketRefundAnswered",
+    "kind": "refund",
+    "record": "refund_id"
+   },
+   {
+    "event": "MarketCashBackConfirmed",
+    "kind": "refund",
+    "record": "refund_id"
+   },
+   {
+    "event": "MarketReturnMoved",
+    "kind": "market_return",
+    "record": "return_id"
+   },
+   {
+    "event": "MarketProblemReported",
+    "kind": "market_problem",
+    "record": "problem_id"
+   },
+   {
+    "event": "MarketProblemMoved",
+    "kind": "market_problem",
+    "record": "problem_id"
    }
   ]
  },

@@ -286,6 +286,10 @@
   "trk_waiting_provider": "Se așteaptă furnizorul",
   "trk_why_clash": "Două încheieri nu se potrivesc",
   "trk_why_stuck": "Blocat",
-  "trk_why_waiting_on_customer": "Așteaptă clientul"
+  "trk_why_waiting_on_customer": "Așteaptă clientul",
+  "th_answer": "Răspundeți",
+  "trk_k_market_order": "Comandă la magazin",
+  "trk_k_market_problem": "Problemă cu o comandă",
+  "trk_k_market_return": "Articol returnat"
  }
 }

@@ -286,6 +286,10 @@
   "trk_waiting_provider": "Waiting for the provider",
   "trk_why_clash": "Two endings disagree",
   "trk_why_stuck": "Stuck",
-  "trk_why_waiting_on_customer": "Waiting for the customer"
+  "trk_why_waiting_on_customer": "Waiting for the customer",
+  "th_answer": "Answer it",
+  "trk_k_market_order": "Shop order",
+  "trk_k_market_problem": "Problem with an order",
+  "trk_k_market_return": "Item going back"
  }
 }

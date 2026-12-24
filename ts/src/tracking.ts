@@ -11,7 +11,7 @@ export interface ScanRule { event: string; proof?: readonly string[] }
 export interface Kind { contract_since?: number;
   id: string; record: string | null; key: string; note?: string; family: string; ui_section: number | string; live_progress?: boolean;
   promise?: Record<string, number>; working_time?: boolean; waits_on_customer?: readonly string[]; scan?: Record<string, ScanRule>;
-  checks?: Record<string, readonly string[]>; partner_status?: Record<string, Record<string, string>>; keep_days?: number;
+  checks?: Record<string, readonly string[]>; partner_status?: Record<string, Record<string, string>>; keep_days?: number; contract_since?: string;
   parent?: { kind: string; event: string; field: string }; eta?: readonly { event: string; field: string }[];
   aliases?: readonly { event: string; from: string; to: string }[]; viewers: Record<string, string>; steps: readonly Step[];
 }

@@ -286,6 +286,10 @@
   "trk_waiting_provider": "Wacht op de aanbieder",
   "trk_why_clash": "Twee eindes spreken elkaar tegen",
   "trk_why_stuck": "Vastgelopen",
-  "trk_why_waiting_on_customer": "Wacht op de klant"
+  "trk_why_waiting_on_customer": "Wacht op de klant",
+  "th_answer": "Beantwoorden",
+  "trk_k_market_order": "Winkelbestelling",
+  "trk_k_market_problem": "Probleem met een bestelling",
+  "trk_k_market_return": "Artikel gaat terug"
  }
 }

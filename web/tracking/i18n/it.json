@@ -286,6 +286,10 @@
   "trk_waiting_provider": "In attesa del fornitore",
   "trk_why_clash": "Due conclusioni non coincidono",
   "trk_why_stuck": "Bloccato",
-  "trk_why_waiting_on_customer": "In attesa del cliente"
+  "trk_why_waiting_on_customer": "In attesa del cliente",
+  "th_answer": "Rispondi",
+  "trk_k_market_order": "Ordine a un negozio",
+  "trk_k_market_problem": "Problema con un ordine",
+  "trk_k_market_return": "Articolo in reso"
  }
 }

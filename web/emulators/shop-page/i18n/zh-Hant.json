@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zh-Hant",
+ "native": "繁體中文",
+ "source_sha256": "21338304ca4fdaf03e50d09c8f3adc44386ec13a4640a8d256e256c27dcb4c37",
+ "texts": {
+  "sh_book": "食譜書",
+  "sh_headphones": "耳機",
+  "sh_lesson": "吉他課",
+  "sh_music_shop": "聲音之家",
+  "title": "店家頁面"
+ }
+}

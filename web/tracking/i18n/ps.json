@@ -286,6 +286,10 @@
   "trk_waiting_provider": "د وړاندې کوونکي انتظار",
   "trk_why_clash": "دوه پایې سره سمې نه دي",
   "trk_why_stuck": "بند پاتې",
-  "trk_why_waiting_on_customer": "د پېرودونکي په تمه"
+  "trk_why_waiting_on_customer": "د پېرودونکي په تمه",
+  "th_answer": "ځواب ورکړئ",
+  "trk_k_market_order": "د هټۍ امر",
+  "trk_k_market_problem": "د امر ستونزه",
+  "trk_k_market_return": "بېرته تلونکی توکی"
  }
 }

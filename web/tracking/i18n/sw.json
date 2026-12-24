@@ -286,6 +286,10 @@
   "trk_waiting_provider": "Inasubiri mtoa huduma",
   "trk_why_clash": "Miisho miwili haikubaliani",
   "trk_why_stuck": "Kimekwama",
-  "trk_why_waiting_on_customer": "Kinamsubiri mteja"
+  "trk_why_waiting_on_customer": "Kinamsubiri mteja",
+  "th_answer": "Jibu",
+  "trk_k_market_order": "Agizo la duka",
+  "trk_k_market_problem": "Tatizo la agizo",
+  "trk_k_market_return": "Bidhaa inayorudishwa"
  }
 }

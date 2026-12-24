@@ -286,6 +286,10 @@
   "trk_waiting_provider": "Ana jiran mai bayarwa",
   "trk_why_clash": "Ƙarewa biyu sun saɓa",
   "trk_why_stuck": "Ya makale",
-  "trk_why_waiting_on_customer": "Ana jiran abokin ciniki"
+  "trk_why_waiting_on_customer": "Ana jiran abokin ciniki",
+  "th_answer": "Amsa",
+  "trk_k_market_order": "Odar shago",
+  "trk_k_market_problem": "Matsala da oda",
+  "trk_k_market_return": "Kayan da ake mayarwa"
  }
 }

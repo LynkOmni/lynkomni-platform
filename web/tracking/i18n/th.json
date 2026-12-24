@@ -286,6 +286,10 @@
   "trk_waiting_provider": "รอผู้ให้บริการ",
   "trk_why_clash": "การสิ้นสุดสองแบบขัดกัน",
   "trk_why_stuck": "ติดค้าง",
-  "trk_why_waiting_on_customer": "รอลูกค้า"
+  "trk_why_waiting_on_customer": "รอลูกค้า",
+  "th_answer": "ตอบ",
+  "trk_k_market_order": "คำสั่งซื้อจากร้าน",
+  "trk_k_market_problem": "ปัญหาของคำสั่งซื้อ",
+  "trk_k_market_return": "สินค้าที่กำลังคืน"
  }
 }

@@ -286,6 +286,10 @@
   "trk_waiting_provider": "À ń dúró de olùpèsè",
   "trk_why_clash": "Òpin méjì kò bára mu",
   "trk_why_stuck": "Ó há",
-  "trk_why_waiting_on_customer": "Ó ń dúró de oníbàárà"
+  "trk_why_waiting_on_customer": "Ó ń dúró de oníbàárà",
+  "th_answer": "Dáhùn",
+  "trk_k_market_order": "Ìbéèrè láti ṣọ́ọ̀bù",
+  "trk_k_market_problem": "Ìṣòro pẹ̀lú ìbéèrè",
+  "trk_k_market_return": "Ọjà tó ń padà"
  }
 }
