@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "web", "emulators", "dist")
 BOXES = ("input[data-in]:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([disabled]):not([readonly]),"
          " textarea[data-in]:not([disabled])")
-HALF = {"9": 0, "10": 1}.get(os.environ.get("LAYOUT_SHARD", "").split("/")[0])
+HALF = {"9": 0, "12": 1}.get(os.environ.get("LAYOUT_SHARD", "").split("/")[0])
 VISIBLE = "e => e.filter((x) => x.offsetParent && x.id && !x.closest('#panel')).map((x) => x.id)"
 
 
