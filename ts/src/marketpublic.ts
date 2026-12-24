@@ -79,7 +79,7 @@ export class PublicDemo {
     if (x.what === "copy") return { copy: x.text }; if (x.what === "delete") return { ask: "delete" };
     if (x.what === "switch") { d.on[x.choice] = x.on; d.feed = d.on.feed ? `${d.address}/feed.xml` : null; }
     if (x.what === "domain") d.domain = { host: x.host, token: "7c1e94b2d05f4a3886be21fd90c7ae54", on: false, asked: false };
-    if (x.what === "check" && d.domain) { if (d.domain.asked) { d.domain.on = true; d.address = `https://${d.domain.host}`; d.feed = d.on.feed ? `${d.address}/feed.xml` : null; } else d.domain.asked = true; }
+    if (x.what === "check" && d.domain) { if (d.domain.asked) { const u = new URL(d.address); u.host = d.domain.host; d.domain.on = true; d.address = u.origin; d.feed = d.on.feed ? `${d.address}/feed.xml` : null; } else d.domain.asked = true; }
     return {};
   }
   deleted(): void { this.page.d.deleted = true; }

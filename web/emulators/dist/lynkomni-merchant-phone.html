@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-8ngcORXqXx/SalgTYaMR0kcl62ZqEI6EqGlVVgaMof0=' 'sha256-0UO1yx+P0k4k9w4F19gjZF/MUjzR20dJAZSly4HrpLY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-8ngcORXqXx/SalgTYaMR0kcl62ZqEI6EqGlVVgaMof0=' 'sha256-0W1ukSIbRbaapERIabs1tgQfuA2XU1z3E9ADasIMLuQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -75008,8 +75008,10 @@ class PublicDemo {
             d.domain = { host: x.host, token: "7c1e94b2d05f4a3886be21fd90c7ae54", on: false, asked: false };
         if (x.what === "check" && d.domain) {
             if (d.domain.asked) {
+                const u = new URL(d.address);
+                u.host = d.domain.host;
                 d.domain.on = true;
-                d.address = `https://${d.domain.host}`;
+                d.address = u.origin;
                 d.feed = d.on.feed ? `${d.address}/feed.xml` : null;
             }
             else
