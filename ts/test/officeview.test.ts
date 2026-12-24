@@ -41,7 +41,8 @@ const EN: Record<string, string> = JSON.parse(readFileSync(`${root}/web/office/s
 const NV: Record<string, string> = JSON.parse(readFileSync(`${root}/web/navigation/strings.en.json`, "utf8"));
 const FD: Record<string, string> = JSON.parse(readFileSync(`${root}/web/fields/strings.en.json`, "utf8"));   // the notice part's level words
 const WK: Record<string, string> = JSON.parse(readFileSync(`${root}/web/work/strings.en.json`, "utf8"));     // the expenses pages share LynkHR's people and sample words
-const t = (k: string, v: Record<string, string | number> = {}): string => (EN[k] ?? NV[k] ?? FD[k] ?? WK[k] ?? `MISSING:${k}`).replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m));
+const SH: Record<string, string> = JSON.parse(readFileSync(`${root}/web/shell/strings.en.json`, "utf8"));    // the five states' words
+const t = (k: string, v: Record<string, string | number> = {}): string => (EN[k] ?? NV[k] ?? FD[k] ?? WK[k] ?? SH[k] ?? `MISSING:${k}`).replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m));
 const view = (role = "owner", user = "u-owner") => { keepValue(ACC_KEEP, null); keepValue(`${ACC_KEEP}.sample`, null); keepValue(`${ACC_KEEP}.group`, null); return fresh(role, user); };   // each test starts with empty books
 const fresh = (role: string, user: string) => new OfficeView({ t, money: (n) => `$${(n / 100).toFixed(2)}`, icon: () => "", chip: (s) => `[${s}]`, nav: NAV, role, user, today: "2026-11-20", taxBp: () => 1800 });
 
