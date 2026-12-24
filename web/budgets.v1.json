@@ -158,8 +158,8 @@
   "status-page": {
    "first_tap": "[data-act^=\"stu:open:\"]",
    "root": "#screen",
-   "file_kb": 1210,
-   "file_kb_reason": "Raised from 1200 to 1210 KB on 24 December 2026 (build section 6): the help panel now explains the screen in its own words and opens two articles in place, with their few words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are unchanged. New in build section 6 (lane M2): the public status page with the shared menu sorter, names with their plain words, the message part and its 83 words in all 51 languages; a real page downloads one language at a time."
+   "file_kb": 1230,
+   "file_kb_reason": "Raised from 1210 to 1230 KB on 24 December 2026 (build section 6, the public scorecard): how LynkOmni keeps its own promises month by month, with its words in all 51 language packs; first-screen and tap budgets are unchanged. Raised from 1200 to 1210 KB on 24 December 2026 (build section 6): the help panel now explains the screen in its own words and opens two articles in place, with their few words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are unchanged. New in build section 6 (lane M2): the public status page with the shared menu sorter, names with their plain words, the message part and its 83 words in all 51 languages; a real page downloads one language at a time."
   },
   "motion-driver-phone": {
    "first_tap": "[data-act=\"pin:1\"]",

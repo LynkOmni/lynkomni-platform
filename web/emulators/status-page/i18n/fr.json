@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
+ "source_sha256": "6253de3e28c11365525ed81e02cff65d0e15f437d8fc8a8b658175005f21baba",
  "texts": {
   "stu_affects": "Concerne",
   "stu_all_normal": "Tous les services fonctionnent normalement.",
@@ -95,6 +95,18 @@
   "stu_x_done": "Nous avons renouvelé le certificat et vérifié chaque région.",
   "stu_x_effect": "Les nouvelles connexions ont échoué. Les appareils déjà connectés ont continué de fonctionner.",
   "title": "Page d'état des services",
-  "stu_mine": "Ce que vous suivez"
+  "stu_mine": "Ce que vous suivez",
+  "stu_sc_title": "Comment nous tenons nos promesses",
+  "stu_sc_note": "Compté par le système, jamais saisi à la main. Seules les promesses arrivées à échéance comptent, et un mois manqué reste ici.",
+  "stu_sc_m_support": "Une personne répond à temps à une demande d'assistance",
+  "stu_sc_m_safety": "Une personne examine à temps un signalement de sécurité",
+  "stu_sc_m_wrong": "Une réponse erronée est vérifiée à temps",
+  "stu_sc_m_review": "Ce qui s'est passé est publié à temps",
+  "stu_sc_working": "Nos services fonctionnaient",
+  "stu_sc_kept": "{kept} sur {n} tenues ({percent} %)",
+  "stu_sc_few": "Moins de 5, donc aucun chiffre n'est affiché",
+  "stu_sc_none": "Rien n'arrivait à échéance",
+  "stu_sc_more": "Afficher les mois précédents",
+  "stu_sc_less": "Afficher seulement ce mois-ci"
  }
 }

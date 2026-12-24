@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
+ "source_sha256": "6253de3e28c11365525ed81e02cff65d0e15f437d8fc8a8b658175005f21baba",
  "texts": {
   "stu_affects": "影響範圍",
   "stu_all_normal": "所有服務運作正常。",
@@ -95,6 +95,18 @@
   "stu_x_done": "我們續訂了憑證並檢查了每個區域。",
   "stu_x_effect": "新的登入失敗。已登入的裝置繼續正常運作。",
   "title": "服務狀態頁面",
-  "stu_mine": "您關注的內容"
+  "stu_mine": "您關注的內容",
+  "stu_sc_title": "我們信守承諾的情況",
+  "stu_sc_note": "由系統統計，從不手動填寫。只統計已到期的承諾，未做到的月份也會留在這裡。",
+  "stu_sc_m_support": "有人準時回覆支援請求",
+  "stu_sc_m_safety": "有人準時查看安全檢舉",
+  "stu_sc_m_wrong": "錯誤答案準時得到查核",
+  "stu_sc_m_review": "事件經過準時公布",
+  "stu_sc_working": "我們的服務正常運作",
+  "stu_sc_kept": "{n} 項中兌現 {kept} 項（{percent}%）",
+  "stu_sc_few": "少於 5 項，因此不顯示數字",
+  "stu_sc_none": "沒有到期的承諾",
+  "stu_sc_more": "顯示更早的月份",
+  "stu_sc_less": "只顯示本月"
  }
 }
