@@ -7803,6 +7803,17 @@
   },
   {
    "host": "lynkomni.com",
+   "path": "/map/coverage",
+   "trail": [
+    "/",
+    "/map",
+    "/map/coverage"
+   ],
+   "up": "/map",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
    "path": "/verify",
    "trail": [
     "/",
