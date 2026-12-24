@@ -66,9 +66,9 @@ def real_call(url, headers, resolve=socket.getaddrinfo, timeout=15):
     sock = socket.create_connection((public_address(u.hostname, port, resolve), port), timeout)
     c = http.client.HTTPSConnection(u.hostname, port, timeout=timeout)
     try:
-        safe = ssl.create_default_context()
-        safe.minimum_version = ssl.TLSVersion.TLSv1_2          # nothing older is ever accepted
-        c.sock = safe.wrap_socket(sock, server_hostname=u.hostname)
+        tls = ssl.create_default_context()
+        tls.minimum_version = ssl.TLSVersion.TLSv1_2   # older versions are broken and never used
+        c.sock = tls.wrap_socket(sock, server_hostname=u.hostname)
         c.request("GET", (u.path or "/") + (f"?{u.query}" if u.query else ""), headers=headers)
         return c.getresponse().status
     finally:
