@@ -1227,6 +1227,26 @@
    "side": "internal"
   },
   {
+   "address": "/health/waiting",
+   "side": "internal"
+  },
+  {
+   "address": "/health/visit",
+   "side": "internal"
+  },
+  {
+   "address": "/health/tests",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines",
+   "side": "internal"
+  },
+  {
+   "address": "/health/open",
+   "side": "internal"
+  },
+  {
    "address": "/external/business/orders",
    "side": "external"
   },
@@ -2534,6 +2554,26 @@
   },
   {
    "path": "/guard/rounds",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/waiting",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/visit",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/tests",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/open",
    "kind": "workspace_only"
   },
   {

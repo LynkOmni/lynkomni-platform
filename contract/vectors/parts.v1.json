@@ -6433,7 +6433,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -6510,7 +6515,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -6587,7 +6597,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -6638,7 +6653,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -6689,7 +6709,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -6802,7 +6827,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -6896,7 +6926,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -7009,7 +7044,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -7086,7 +7126,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -7414,7 +7459,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -7476,7 +7526,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -7527,7 +7582,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -7704,7 +7764,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -7766,7 +7831,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -7817,7 +7887,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -7894,7 +7969,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -7945,7 +8025,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -8185,7 +8270,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -8236,7 +8326,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -10120,7 +10215,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -10275,7 +10375,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -10536,7 +10641,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -10587,7 +10697,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -11261,7 +11376,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -11592,7 +11712,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -11920,7 +12045,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -12667,7 +12797,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -12822,7 +12957,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -12925,7 +13065,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -13028,7 +13173,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -13131,7 +13281,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -13234,7 +13389,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -13337,7 +13497,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -13440,7 +13605,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -13543,7 +13713,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -14242,7 +14417,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -14293,7 +14473,12 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -14448,7 +14633,12 @@
     "/gate",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -14499,7 +14689,12 @@
     "/gate",
     "/essential",
     "/check",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -14714,7 +14909,12 @@
     "/gate",
     "/essential",
     "/developers",
-    "/map"
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -14817,7 +15017,12 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
    ]
   },
   {
@@ -14884,6 +15089,286 @@
    "siblings": [
     "/guard/assets",
     "/guard/rentals"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/waiting",
+   "trail": [
+    "/",
+    "/health/waiting"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check",
+    "/map",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/visit",
+   "trail": [
+    "/",
+    "/health/visit"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check",
+    "/map",
+    "/health/waiting",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/tests",
+   "trail": [
+    "/",
+    "/health/tests"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check",
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/medicines",
+    "/health/open"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines",
+   "trail": [
+    "/",
+    "/health/medicines"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check",
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/open"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/open",
+   "trail": [
+    "/",
+    "/health/open"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check",
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines"
    ]
   },
   {
@@ -14969,7 +15454,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -15019,7 +15505,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -15069,7 +15556,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -15119,7 +15607,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -15169,7 +15658,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -15219,7 +15709,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -15269,7 +15760,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -15330,7 +15822,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -15380,7 +15873,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -15430,7 +15924,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -15480,7 +15975,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -15530,7 +16026,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -15580,7 +16077,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -15630,7 +16128,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -15680,7 +16179,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -15730,7 +16230,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -15791,7 +16292,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -15841,7 +16343,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -15891,7 +16394,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -15941,7 +16445,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -15991,7 +16496,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -16041,7 +16547,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -16091,7 +16598,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -16141,7 +16649,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -16191,7 +16700,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -16241,7 +16751,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -16291,7 +16802,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -16341,7 +16853,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -16391,7 +16904,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -16441,7 +16955,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -16491,7 +17006,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -16541,7 +17057,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -16591,7 +17108,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -16641,7 +17159,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -16691,7 +17210,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -16741,7 +17261,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -16791,7 +17312,8 @@
     "/bets",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -16841,7 +17363,8 @@
     "/bets",
     "/me",
     "/scan",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -16891,7 +17414,8 @@
     "/bets",
     "/me",
     "/pay",
-    "/checks"
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -16941,7 +17465,101 @@
     "/bets",
     "/me",
     "/pay",
-    "/scan"
+    "/scan",
+    "/health"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/health",
+   "trail": [
+    "/",
+    "/health"
+   ],
+   "up": "/",
+   "siblings": [
+    "/billing",
+    "/businesses",
+    "/buyers",
+    "/invoices",
+    "/memberships",
+    "/notifications",
+    "/orders",
+    "/payments",
+    "/payslips",
+    "/privacy",
+    "/profile",
+    "/recover",
+    "/security",
+    "/sign-in",
+    "/sign-up",
+    "/start",
+    "/storefront",
+    "/support",
+    "/transactions",
+    "/wallet",
+    "/trips",
+    "/collect",
+    "/messages",
+    "/assist",
+    "/attendance",
+    "/tickets",
+    "/answers",
+    "/panel",
+    "/permissions",
+    "/votes",
+    "/documents",
+    "/work",
+    "/saved",
+    "/school",
+    "/home",
+    "/bets",
+    "/me",
+    "/pay",
+    "/scan",
+    "/checks"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/health/card",
+   "trail": [
+    "/",
+    "/health",
+    "/health/card"
+   ],
+   "up": "/health",
+   "siblings": [
+    "/health/sharing",
+    "/health/looks"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/health/sharing",
+   "trail": [
+    "/",
+    "/health",
+    "/health/sharing"
+   ],
+   "up": "/health",
+   "siblings": [
+    "/health/card",
+    "/health/looks"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/health/looks",
+   "trail": [
+    "/",
+    "/health",
+    "/health/looks"
+   ],
+   "up": "/health",
+   "siblings": [
+    "/health/card",
+    "/health/sharing"
    ]
   },
   {
