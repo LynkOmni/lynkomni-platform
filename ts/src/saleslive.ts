@@ -7,7 +7,7 @@
 import { O2C } from "./o2c.generated.js";
 import { mulDiv } from "./books.js";
 import type { LiveBooks } from "./acclive.js";
-import type { LiveStock } from "./stocklive.js";
+import type { LiveStock, Trace } from "./stocklive.js";
 import type { TaxBook, TaxedLine, Party } from "./taxlive.js";
 import type { LiveCPQ } from "./cpqlive.js";
 import type { LiveSign, SignLevel } from "./signlive.js";
@@ -264,7 +264,7 @@ export class LiveSales {
     const value = o.lines.reduce((s, l) => { const n = this.lineNet(l, disc); return s + n + this.taxOf(o.customer, l.sku, n); }, 0);
     const holdWhy = this.creditChecks(o.customer, value);
     // goods are held in LynkStock; a service is not stock: nothing is held, and it is delivered when it is performed
-    const lines: OLine[] = o.lines.map((l) => { const h = this.isGoods(l.sku) ? this.stock.hold({ ref: no, sku: l.sku, wh: this.price(l.sku)!.wh, qty: l.qty }) : { id: "" }; return { ...l, holdId: h.id ?? "", delivered: 0, invoiced: 0 }; });
+    const lines: OLine[] = o.lines.map((l) => { const h = this.isGoods(l.sku) ? this.stock.hold({ ref: no, sku: l.sku, wh: this.price(l.sku)!.wh, qty: l.qty, day: this.today() }) : { id: "" }; return { ...l, holdId: h.id ?? "", delivered: 0, invoiced: 0 }; });
     this.orders.push({ no, quote: o.quote ?? null, customer: o.customer.trim(), lines, orderDiscBp: disc, state: holdWhy.length ? "credit_hold" : "confirmed", by: o.by, day: this.today(), holdWhy, release: null });
     this.note("order", no, o.quote ?? null, o.by);
     return { ok: true, id: no };
@@ -286,24 +286,27 @@ export class LiveSales {
   cancel(no: string): Res {
     const o = this.so(no);
     if (!o || o.lines.some((l) => l.delivered > 0)) return { ok: false, why: "so_why_state" };
-    for (const l of o.lines) if (l.holdId) this.stock.release(l.holdId);
+    for (const l of o.lines) if (l.holdId) this.stock.release(l.holdId, this.today());
     o.state = "cancelled"; return { ok: true, id: no };
   }
   backorders = (o: Order): number => o.lines.reduce((s, l) => { const h = l.holdId ? this.stock.holds.find((x) => x.id === l.holdId) : undefined; return s + (h ? this.stock.backorder(h) : 0); }, 0);
 
   // ---- delivery (SD-003) ----------------------------------------------------------------------------------------------------
   /** Delivers what is held on the named lines (all held units when qty is left out); posts the cost once. */
-  deliver(no: string, by: string, pick?: { line: number; qty: number }[]): Res {
+  deliver(no: string, by: string, pick?: { line: number; qty: number; lot?: string; serials?: string[]; bin?: string }[]): Res {
     const o = this.so(no);
     if (!o || !["confirmed", "released", "partly_delivered", "delivered", "partly_invoiced"].includes(o.state)) return { ok: false, why: o?.state === "credit_hold" ? "so_why_on_hold" : "so_why_state" };
-    const want = pick ?? o.lines.map((l, i) => ({ line: i, qty: this.ready(l) })).filter((x) => x.qty > 0);
+    const want: { line: number; qty: number; lot?: string; serials?: string[]; bin?: string }[] = pick ?? o.lines.map((l, i) => ({ line: i, qty: this.ready(l) })).filter((x) => x.qty > 0);
     if (!want.length) return { ok: false, why: "so_why_nothing_held" };
+    // the whole delivery is checked before anything leaves: half a delivery never goes out without its papers
+    for (const w of want) { const l = o.lines[w.line]; if (!l) return { ok: false, why: "so_why_line" }; if (!l.holdId && (!soWholeQty(w.qty) || w.qty > this.ready(l))) return { ok: false, why: "so_why_qty" }; }
+    if (new Set(want.map((w) => w.line)).size !== want.length) return { ok: false, why: "st_why_twice" };
+    const bad = this.stock.deliverProblem(want.filter((w) => o.lines[w.line]!.holdId).map((w) => ({ ...w, holdId: o.lines[w.line]!.holdId })), "", this.today());
+    if (bad) return { ok: false, why: bad };
     const dn = this.next("DN"), lines: Delivery["lines"] = [];
     for (const w of want) {
-      const l = o.lines[w.line];
-      if (!l) return { ok: false, why: "so_why_line" };
-      if (!l.holdId && (!soWholeQty(w.qty) || w.qty > this.ready(l))) return { ok: false, why: "so_why_qty" };
-      const r = l.holdId ? this.stock.deliver({ holdId: l.holdId, qty: w.qty, ref: dn, day: this.today() }) : { ok: true, cost: 0 };
+      const l = o.lines[w.line]!;
+      const r = l.holdId ? this.stock.deliver({ holdId: l.holdId, qty: w.qty, ref: dn, day: this.today(), ...(w.lot ? { lot: w.lot } : {}), ...(w.serials?.length ? { serials: w.serials } : {}), ...(w.bin ? { bin: w.bin } : {}) }) : { ok: true, cost: 0 };
       if (!r.ok) return { ok: false, why: r.why ?? "so_why_state" };
       l.delivered += w.qty; lines.push({ line: w.line, qty: w.qty, cost: r.cost ?? 0 });
     }
@@ -349,25 +352,48 @@ export class LiveSales {
   // ---- returns and credit notes (SD-003, AR-003) ----------------------------------------------------------------------------
   /** Goods back on an invoice: stock back (good condition at the cost it left at), and a credit note with the invoice's own prices
    *  and tax codes, for no more than was invoiced less earlier returns. */
-  returnGoods(invNo: string, lines: { line: number; qty: number; condition: "good" | "damaged"; reason: string }[], by: string): Res {
+  returnGoods(invNo: string, lines: { line: number; qty: number; condition: "good" | "damaged"; reason: string; serials?: string[]; lot?: string }[], by: string): Res {
     const iv = this.inv(invNo), o = iv ? this.so(iv.order) : undefined;
     if (!iv || !o) return { ok: false, why: "so_why_state" };
     if (!lines.length || lines.some((x) => !(O2C.returns.reasons as readonly string[]).includes(x.reason))) return { ok: false, why: "so_why_reason" };
+    const sum = new Map<number, number>();                                // one line in two conditions counts together
     for (const x of lines) {
-      const il = iv.lines.find((l) => l.line === x.line);
-      if (!il || !soWholeQty(x.qty) || x.qty > il.qty - this.returnedQty(invNo, x.line)) return { ok: false, why: "so_why_more_than_invoiced" };
+      const il = iv.lines.find((l) => l.line === x.line), n = (sum.get(x.line) ?? 0) + x.qty; sum.set(x.line, n);
+      if (!il || !soWholeQty(x.qty) || n > il.qty - this.returnedQty(invNo, x.line)) return { ok: false, why: "so_why_more_than_invoiced" };
+    }
+    // which lots and serials came back: known when only one answer is possible, otherwise they are named (never guessed)
+    const came: ({ serials?: string[]; lot?: string; of?: string } | null)[] = [], left = new Map<number, Trace[]>();
+    for (const x of lines) {
+      const ol = o.lines[x.line]!, track = this.stock.item(ol.sku)?.tracking ?? "none";
+      if (!ol.holdId) { came.push(null); continue; }
+      const of = ol.holdId;
+      if (track === "none") { came.push({ of }); continue; }
+      if (!left.has(x.line)) left.set(x.line, this.stock.outWith(ol.holdId));
+      const out = left.get(x.line)!.filter((p) => p.qty > 0), named = (x.serials ?? []).map((n) => n.trim()).filter(Boolean);
+      if (track === "serial") {
+        const all = out.map((p) => p.serial), pick = named.length ? named : all.length * 1000 === x.qty ? all : [];
+        if (pick.length * 1000 !== x.qty || new Set(pick).size !== pick.length) return { ok: false, why: "wh_why_serials" };
+        if (pick.some((n) => !all.includes(n))) return { ok: false, why: "so_why_not_sent" };
+        out.forEach((p) => { if (pick.includes(p.serial)) p.qty = 0; }); came.push({ serials: pick, of });
+      } else {
+        const lots = [...new Set(out.map((p) => p.lot))], lot = (x.lot ?? "").trim() || (lots.length === 1 ? lots[0]! : "");
+        if (!lot) return { ok: false, why: "wh_why_lot" };
+        const of1 = out.filter((p) => p.lot === lot); if (of1.reduce((s, p) => s + p.qty, 0) < x.qty) return { ok: false, why: "so_why_not_sent" };
+        let n = x.qty; for (const p of of1) { const t = Math.min(n, p.qty); p.qty -= t; n -= t; }
+        came.push({ lot, of });
+      }
     }
     const rma = this.next("RMA"), cn = this.next("CN"), day = this.today();
     let net = 0; const taxes = new Map<string, number>(); let cost = 0;
-    for (const x of lines) {
+    for (const [i, x] of lines.entries()) {
       const il = iv.lines.find((l) => l.line === x.line)!, part = mulDiv(il.net, x.qty, il.qty);
       net += part;
       for (const p of il.parts) if (p.tax) taxes.set(p.account, (taxes.get(p.account) ?? 0) + mulDiv(p.tax, x.qty, il.qty));
       const ol = o.lines[x.line]!, pr = this.price(ol.sku)!;
       if (!ol.holdId) continue;   // a service gives nothing back to stock: the credit note alone
-      const unit = this.stock.deliveredUnitCost(il.delivery, ol.sku) ?? this.stock.avgCost(ol.sku, pr.wh);
-      const back = this.stock.returnIn({ sku: ol.sku, wh: pr.wh, qty: x.qty, unitCost: unit, condition: x.condition, ref: `${rma}:${x.line}`, day });
-      cost += back.cost ?? 0;
+      const unit = this.stock.deliveredUnitCost(il.delivery, ol.sku) ?? this.stock.avgCost(ol.sku, pr.wh), own = this.stock.costBack(ol.holdId, x.qty, came[i] ?? {});
+      const back = this.stock.returnIn({ sku: ol.sku, wh: pr.wh, qty: x.qty, unitCost: unit, ...(own === null ? {} : { cost: own }), condition: x.condition, ref: `${rma}:${i}`, day, ...came[i] });
+      cost += (back.cost ?? 0) - (back.costDiff ?? 0);
     }
     const tax = [...taxes.values()].reduce((s, n) => s + n, 0);
     const r = this.books.creditNoteFromSales({ date: day, customer: this.profile(iv.customer)!.payer, invoice: invNo, income: [["4000", net]], taxes: [...taxes.entries()], reason: lines[0]!.reason, ref: cn, by });

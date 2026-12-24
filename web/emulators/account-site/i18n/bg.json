@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "95db0d31039f8089591ae6895d6980032c56707053adee2eb2364dd1b0e9f733",
+ "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
  "texts": {
   "active_sessions": "Активни сесии",
   "add_passkey": "Добавяне на ключ за достъп",
@@ -203,6 +203,7 @@
   "page_permissions": "Разрешения",
   "page_privacy": "Поверителност и данни",
   "page_profile": "Профил",
+  "page_saved": "Запазени публикации",
   "page_scan": "Сканиране",
   "page_security": "Център за сигурност",
   "page_start": "Стартиране на бизнес",

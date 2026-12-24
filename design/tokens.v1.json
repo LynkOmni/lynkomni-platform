@@ -56,7 +56,13 @@
    }
   }
  },
- "shape": { "description": "One rounding for every part, so fields, choosers, buttons and cards look the same across the ecosystem (owner, 2026-11-26). Small is rows inside a list; controls are fields, choosers and buttons; cards are panels, notices, toasts and pop-ups; pills are chips and round-ended bars.", "radius_small_px": 8, "radius_control_px": 12, "radius_card_px": 16, "radius_pill_px": 999 },
+ "shape": {
+  "description": "One rounding for every part, so fields, choosers, buttons and cards look the same across the ecosystem (owner, 2026-11-26). Small is rows inside a list; controls are fields, choosers and buttons; cards are panels, notices, toasts and pop-ups; pills are chips and round-ended bars.",
+  "radius_small_px": 8,
+  "radius_control_px": 12,
+  "radius_card_px": 16,
+  "radius_pill_px": 999
+ },
  "common": {
   "vcard-hub-bg": [
    "#0C2470",
@@ -404,6 +410,30 @@
    "on-brand-hover": [
     "#FFFFFF",
     "added"
+   ],
+   "chat-own-bg": [
+    "#E6DDFF",
+    "added"
+   ],
+   "chat-own-text": [
+    "#18181B",
+    "added"
+   ],
+   "chat-other-bg": [
+    "#FFFFFF",
+    "added"
+   ],
+   "chat-other-border": [
+    "#E4E4E7",
+    "added"
+   ],
+   "chat-line": [
+    "#5B33D6",
+    "added"
+   ],
+   "chat-line-rule": [
+    "#B9A6FF",
+    "added"
    ]
   },
   "dark": {
@@ -578,6 +608,30 @@
    "on-brand-hover": [
     "#18181B",
     "added"
+   ],
+   "chat-own-bg": [
+    "#352A6B",
+    "added"
+   ],
+   "chat-own-text": [
+    "#FFFFFF",
+    "added"
+   ],
+   "chat-other-bg": [
+    "#27272A",
+    "added"
+   ],
+   "chat-other-border": [
+    "#3F3F46",
+    "added"
+   ],
+   "chat-line": [
+    "#C4B5FD",
+    "added"
+   ],
+   "chat-line-rule": [
+    "#6A5CA8",
+    "added"
    ]
   },
   "contrast-light": {
@@ -627,6 +681,30 @@
    ],
    "on-brand-hover": [
     "#FFFFFF",
+    "added"
+   ],
+   "chat-own-bg": [
+    "#E6DDFF",
+    "added"
+   ],
+   "chat-own-text": [
+    "#000000",
+    "added"
+   ],
+   "chat-other-bg": [
+    "#FFFFFF",
+    "added"
+   ],
+   "chat-other-border": [
+    "#000000",
+    "added"
+   ],
+   "chat-line": [
+    "#4C1D95",
+    "added"
+   ],
+   "chat-line-rule": [
+    "#4C1D95",
     "added"
    ]
   },
@@ -681,6 +759,30 @@
    ],
    "on-brand": [
     "#000000",
+    "added"
+   ],
+   "chat-own-bg": [
+    "#352A6B",
+    "added"
+   ],
+   "chat-own-text": [
+    "#FFFFFF",
+    "added"
+   ],
+   "chat-other-bg": [
+    "#000000",
+    "added"
+   ],
+   "chat-other-border": [
+    "#FFFFFF",
+    "added"
+   ],
+   "chat-line": [
+    "#C4B5FD",
+    "added"
+   ],
+   "chat-line-rule": [
+    "#C4B5FD",
     "added"
    ]
   }
@@ -1089,6 +1191,57 @@
    "fg": "text-primary",
    "bg": [
     "brand-subtle"
+   ],
+   "min": 4.5,
+   "themes": [
+    "light",
+    "dark",
+    "contrast-light",
+    "contrast-dark"
+   ]
+  },
+  {
+   "fg": "chat-own-text",
+   "bg": [
+    "chat-own-bg"
+   ],
+   "min": 7.0,
+   "themes": [
+    "light",
+    "dark",
+    "contrast-light",
+    "contrast-dark"
+   ]
+  },
+  {
+   "fg": "text-primary",
+   "bg": [
+    "chat-other-bg"
+   ],
+   "min": 7.0,
+   "themes": [
+    "light",
+    "dark",
+    "contrast-light",
+    "contrast-dark"
+   ]
+  },
+  {
+   "fg": "text-secondary",
+   "bg": [
+    "chat-other-bg"
+   ],
+   "min": 4.5,
+   "themes": [
+    "light",
+    "dark"
+   ]
+  },
+  {
+   "fg": "chat-line",
+   "bg": [
+    "bg-base",
+    "bg-surface"
    ],
    "min": 4.5,
    "themes": [

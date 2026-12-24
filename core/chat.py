@@ -266,3 +266,85 @@ def tools_ok(choices=0, fields=()):
     """Buttons and small forms stay small: at most six choices and four fields of the agreed kinds."""
     t = CHAT["tools"]
     return choices <= t["choices"]["max"] and len(fields) <= t["form_max_fields"] and all(f in t["form_fields"] for f in fields)
+
+
+# ---- CHAT IDENTITY (master blueprint 119, owner approved 2026-12-24) --------------------------------------------------------
+IDENTITY = CHAT["identity"]
+ID_PLACES = tuple(IDENTITY["sizes_px"])
+ID_LINES = IDENTITY["lines"]
+
+
+def identity_picture(who, place):
+    """Which picture a place shows and at what size: LynkAssist's or LynkSupport's, the same circle size for both in the same
+    place, and the small-size version at or below the size the register names. None for anyone else (agents have no photo)."""
+    p = IDENTITY["pictures"].get(who)
+    size = IDENTITY["sizes_px"].get(place)
+    if not p or size is None:
+        return None
+    return {"who": who, "place": p["place"], "size_px": size, "small": size <= p["small_at_or_below_px"], "themed": not p["same_in_both_themes"]}
+
+
+def identity_label(author, name="", supervisor=False, business="", own_assistant=False):
+    """The label on a message: 'Ama · LynkSupport' (a supervisor says so), 'Ama · Kivu Fresh Market' for a business's staff,
+    LynkAssist always marked, a business's own assistant with its badge. A customer's own message has no label. The name is
+    the display name; nothing is shown without one."""
+    if author == "assistant":
+        kind = "business_assistant" if own_assistant and business else "assistant"
+    elif author == "support":
+        kind = "support_supervisor" if supervisor else "support"
+    elif author == "business":
+        kind = "business"
+    else:
+        return None
+    lab = IDENTITY["labels"][kind]
+    have = {"name": name, "business": business}
+    if any(not str(have.get(v, "")).strip() for v in lab["vars"]):
+        return None
+    out = {"kind": kind, "words": lab["words"], "vars": {v: have[v] for v in lab["vars"]}, "picture": lab["picture"]}
+    if lab.get("badge"):
+        out["badge"] = lab["badge"]
+    if lab.get("also"):
+        out["also"] = lab["also"]
+    return out
+
+
+def identity_header(who, name="", supervisor=False):
+    """The chat header: LynkAssist with 'Assistant, not a person', or LynkSupport with the verified mark and who is on now."""
+    h = IDENTITY["header"].get(who)
+    if not h:
+        return None
+    if who == "assistant":
+        return {"title": h["title"], "under": h["under"], "vars": {}, "verified": False}
+    if not str(name).strip():
+        return {"title": h["title"], "under": None, "vars": {}, "verified": True}
+    return {"title": h["title"], "under": h["under_supervisor"] if supervisor else h["under"], "vars": {"name": name}, "verified": True}
+
+
+def identity_line(kind, values=None):
+    """A join, transfer, waiting, shift-end or exit line: its icon, its words and exactly the values it needs. None when a
+    value is missing, so nobody ever joins or leaves without being named."""
+    ln = ID_LINES.get(kind)
+    values = values or {}
+    if not ln or any(str(values.get(v, "")).strip() == "" for v in ln["vars"]):
+        return None
+    return {"kind": kind, "icon": ln["icon"], "words": ln["words"], "vars": {v: values[v] for v in ln["vars"]},
+            "assistant_returns": bool(ln.get("assistant_returns"))}
+
+
+def identity_problems():
+    """What is wrong with the identity block: empty when it follows blueprint 119."""
+    bad = []
+    sizes = IDENTITY["sizes_px"]
+    if (sizes.get("list"), sizes.get("header"), sizes.get("message")) != (48, 44, 28):
+        bad.append("sizes must be 48 (list), 44 (header) and 28 (beside a message)")
+    if set(IDENTITY["pictures"]) != {"assistant", "support"}:
+        bad.append("only LynkAssist and LynkSupport have a picture")
+    for kind, ln in ID_LINES.items():
+        if not ln.get("icon") or not ln.get("words", "").startswith("ch_line_"):
+            bad.append(f"line {kind}: needs an icon and its words")
+    for kind, lab in IDENTITY["labels"].items():
+        if kind.startswith("support") and "name" not in lab["vars"]:
+            bad.append(f"label {kind}: an agent is always named")
+    if not IDENTITY.get("lines_kept"):
+        bad.append("lines stay in the saved conversation")
+    return bad

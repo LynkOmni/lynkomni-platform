@@ -973,7 +973,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportauto.ts firstLine"
   },
   {
    "id": "case-triage",
@@ -989,7 +990,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportauto.ts triage"
   },
   {
    "id": "agent-suggested-replies",
@@ -1005,7 +1007,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportauto.ts suggest"
   },
   {
    "id": "case-number-reply",
@@ -1022,7 +1025,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "ts/src/supportauto.ts mail"
   },
   {
    "id": "incident-link",
@@ -1038,7 +1042,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportauto.ts incident"
   },
   {
    "id": "sla-timer",
@@ -1054,7 +1059,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportauto.ts timer"
   },
   {
    "id": "help-gap-finder",
@@ -1070,7 +1076,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "ts/src/supportauto.ts gaps"
   },
   {
    "id": "satisfaction-survey",
@@ -1087,7 +1094,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "opt_in"
+   "consent": "opt_in",
+   "implemented_by": "ts/src/supportauto.ts rateAsk"
   },
   {
    "id": "order-updates",
@@ -1901,7 +1909,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "ts/src/supportauto.ts promise"
   },
   {
    "id": "driver-update-reminder",
@@ -2802,7 +2811,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 6 (NEW UPDATE 4, blueprint 63.4) on LynkFlow",
+   "implemented_by": "ts/src/supportauto.ts surveyAsk",
    "consent": "transactional"
   },
   {

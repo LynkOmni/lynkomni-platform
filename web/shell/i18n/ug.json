@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "32670037767702e8033c9e25891846f525c5a32bff3b141fe43a982b220bb4cc",
+ "source_sha256": "869188cfbe695042857daf7fd12af87061cd6777bc9a6bfb86b9de646e3618d6",
  "texts": {
   "account_menu": "ھېسابات",
   "action_add": "تۇنجىسىنى قوشۇڭ",
@@ -1468,6 +1468,8 @@
   "ppl_qa_star_hint": "ئۈلگە سوئال سۆزلەش ئۈچۈن * نى بېسىڭ.",
   "emk_em_motion_driver_phone": "شوپۇر ئەپى",
   "emk_em_motion_dispatch_desk": "ئەۋەتىش ئۈستىلى",
-  "emk_em_sentry_control_room": "كونترول ئۆيى"
+  "emk_em_sentry_control_room": "كونترول ئۆيى",
+  "emk_em_motion_tracker_phone": "ئىزلاش ئەپى",
+  "emk_em_motion_map": "خەرىتە ئەپى"
  }
 }

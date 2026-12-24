@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "95db0d31039f8089591ae6895d6980032c56707053adee2eb2364dd1b0e9f733",
+ "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
  "texts": {
   "active_sessions": "دانیشتنە چالاکەکان",
   "add_passkey": "کلیلی تێپەڕ زیاد بکە",
@@ -203,6 +203,7 @@
   "page_permissions": "مۆڵەتەکان",
   "page_privacy": "تایبەتمەندی و داتا",
   "page_profile": "پرۆفایل",
+  "page_saved": "بابەتە پاشەکەوتکراوەکان",
   "page_scan": "سکان",
   "page_security": "ناوەندی ئاسایش",
   "page_start": "بازرگانییەک دەست پێ بکە",

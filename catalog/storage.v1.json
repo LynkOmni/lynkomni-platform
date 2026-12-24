@@ -301,6 +301,21 @@
     "*"
    ],
    "status": "in_use"
+  },
+  {
+   "id": "saved_posts",
+   "place": "local_storage",
+   "key": "lynkomni.blog.saved.v1",
+   "kind": "your_choice",
+   "owner": "ts/src/savedposts.ts",
+   "keep": "until_cleared",
+   "max_bytes": 40960,
+   "cleared": "clear_my_settings",
+   "synced": false,
+   "hosts": [
+    "account.lynkomni.com"
+   ],
+   "status": "in_use"
   }
  ],
  "keeps": {
