@@ -4,6 +4,8 @@ import type { ChCaller, LiveCheckHelp } from "./checkhelp.js";
 import type { SupLook } from "./supportview.js";
 import { noticeHtml } from "./errorbox.js";
 
+/** Where a person locks everything (the account site). A link, never loaded by this page. */
+const CKH_SECURITY = "https://account.lynkomni.com/security";
 export interface SckState { account: string; now: number; online: boolean; wrong: string; why: string; missing: boolean }
 export const newSckState = (account: string, now: number): SckState => ({ account, now, online: true, wrong: "", why: "", missing: false });
 const sckBtn = (L: SupLook, act: string, label: string, cls = "", off = ""): string => `<button type="button"${cls ? ` class="${cls}"` : ""} data-act="${L.esc(act)}"${off ? ` disabled data-why="${L.esc(off)}"` : ""}>${L.esc(label)}</button>`;
@@ -36,7 +38,7 @@ export function checkHelpHtml(K: LiveCheckHelp, L: SupLook, st: SckState): strin
   const req = K.frozen(st.account), promise = req ? K.promiseOf(req) : null;
   const stolen = !req ? `<div class="sup-btns">${sckBtn(L, "sck:stolen", L.t("sck_stolen"), "", off)}</div>`
     : `<section class="sup-card sup-tint" role="status"><h3>${L.esc(L.t("sck_stolen"))}</h3>${sckP(L, L.t("sck_frozen"))}${promise === null ? "" : sckP(L, L.t("sup_fast", { when: L.when(promise) }))}${sckP(L, L.t("sck_also"))}
-      <div class="sup-btns"><a class="sck-go" href="https://account.lynkomni.com/security" data-act="sck:lock">${L.esc(L.t("sck_lock"))}</a>${sckBtn(L, "sck:allow", L.t("sck_unfreeze"), "", off)}</div></section>`;
+      <div class="sup-btns"><a class="sck-go" href="${CKH_SECURITY}" data-act="sck:lock">${L.esc(L.t("sck_lock"))}</a>${sckBtn(L, "sck:allow", L.t("sck_unfreeze"), "", off)}</div></section>`;
   return `<section class="sup-sec"><h2>${L.esc(L.t("sck_yours"))}</h2>${rows ? `<ul class="sup-list">${rows}</ul>` : ""}${stolen}</section>`;
 }
 /** The page's acts. The host opens the step-up card for "allow" and the account page for "lock". */
