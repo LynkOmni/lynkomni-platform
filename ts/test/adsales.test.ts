@@ -2,6 +2,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { adSalesAct, adSalesHtml, adSalesInput, newAsvView } from "../src/adsalesview.js";
+import type { AsvLook } from "../src/adsalesview.js";
 import { AdSalesDesk, adAlert, adFloor, adMayShow, adOdd, adProblems, adSigns, adSpent } from "../src/adsales.js";
 
 const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/ad-sales.v1.json", import.meta.url), "utf8"));
@@ -18,4 +20,21 @@ test("every step of the desk", () => {
     for (const s of r.steps) assert.deepEqual((d as unknown as Record<string, (...a: unknown[]) => unknown>)[s.do]!(...structuredClone(s.with)), s.out, JSON.stringify(s));
     assert.deepEqual([...d.ads.values()], r.ads); assert.deepEqual(d.docs, r.docs);
   }
+});
+
+const T = (k: string, v?: Record<string, string | number>): string => (v && Object.keys(v).length ? `${k}(${Object.values(v).join(",")})` : k), E = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"), AT = 29_900_000;
+const L: AsvLook = { t: T, esc: E, lang: "en", money: (c) => `$${c / 100}`, day: (d) => `d${d}`, when: (m) => String(m), name: (a) => `<${a}>`, country: (c) => c, language: (l) => l };
+test("the staff page: one advert at a time, a rule and words to refuse, and never the maker's or approver's own", () => {
+  const D = { desk: new AdSalesDesk({ una: "acme", tia: "staff", rafa: "staff" }), odd: [{ ad: "a", sign: "burst", shop: "s", device: "d", clicks: ["1", "2"] }, { ad: "a", sign: "rate", shop: "s", device: "", clicks: ["2", "3"] }] }, v = newAsvView(), log: string[] = [], day = Math.floor(AT / 1440);
+  const act = (who: string, a: string, on = true, role = "ads_reviewer"): boolean => adSalesAct(D, v, T, who, role, on, AT, a, (x) => log.push(x)), html = (who: string, role = "ads_reviewer"): string => adSalesHtml(D, L, v, who, role, AT);
+  const plan = { name: "x", stream: "listings", how: "cpc" as const, places: ["shop_search_sponsored"], countries: ["RW"], category: "food", licensed: [], price: 12, day: 500, total: 5_000, start: day, end: day + 3, words: { en: "BUY <B>NOW</B>" }, managed: false };
+  D.desk.draft("una", "a", plan); D.desk.send("una", "a", { RW: { index: 100, blocked: [], allowed: [], on: true } }, AT);
+  assert.equal(html("x", "check_lead"), ""); assert.equal(act("tia", "asv:look:a", true, "check_lead"), false);
+  const h = html("tia"); assert.match(h, /&lt;B>NOW/); assert.match(h, /asv_g_shout/); assert.match(h, /asv_h_cpc\(1,000,\$0\.12\)/); assert.doesNotMatch(h, /una/);
+  act("tia", "asv:look:a", false); assert.equal(v.msg?.text, "offline"); act("tia", "asv:look:a"); assert.equal(v.msg?.text, "crv_choose");
+  assert.equal(adSalesInput(v, "asv:out", "change"), "chosen"); act("tia", "asv:look:a"); assert.deepEqual(v.msg?.fix, { label: "asv_which", focus: "asv_rule" }); adSalesInput(v, "asv:rule", "untrue"); act("tia", "asv:look:a"); assert.equal(v.msg?.text, "aw_need");
+  v.outcome = "approved"; act("tia", "asv:look:a"); assert.equal(D.desk.ads.get("a")!.state, "approved"); assert.equal(v.outcome, "");
+  act("tia", "asv:take_off:a:0"); assert.equal(v.msg?.text, "aw_second"); assert.doesNotMatch(html("tia"), /asv:take_off/);
+  act("rafa", "asv:take_off:a:0"); assert.equal(v.msg?.text, "aw_need"); adSalesInput(v, "asv:odd", "One phone"); act("rafa", "asv:take_off:a:0"); assert.equal(D.odd.length, 0);
+  assert.deepEqual(log, ["adsale.looked", "ad.invalid"]);
 });
