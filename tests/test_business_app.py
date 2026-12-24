@@ -48,6 +48,9 @@ class Screens(unittest.TestCase):
                 if shown != s["id"]:
                     missing[s["id"]] = [f"shows {shown}"]
                     continue
+                if s["id"] == "storefront_public_page" and pg.locator('[data-act="hub:online_shop"]').count():   # nothing is public before the shop has its handle
+                    pg.click('[data-act="hub:online_shop"]'); pg.fill("#userIn", "mamas.kitchen"); pg.click('[data-act="takeusername"]')
+                    pg.evaluate(f"__go({json.dumps(s['id'])})"); pg.wait_for_selector('[data-item="public_choices"]')
                 gone = [i for i in s["items"] if not pg.locator(f'#display [data-item="{i}"]').count()]
                 if gone:
                     missing[s["id"]] = gone

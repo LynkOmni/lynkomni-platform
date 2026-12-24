@@ -1,4 +1,5 @@
 import { CD_PAGES } from "../src/cdpview.js";
+import { KD_PAGES } from "../src/checkview.js";
 import { CU_PAGES } from "../src/communityview.js";
 import { EI_PAGES } from "../src/einvview.js";
 import { DR_PAGES } from "../src/dealroomview.js";
@@ -41,7 +42,8 @@ const EN: Record<string, string> = JSON.parse(readFileSync(`${root}/web/office/s
 const NV: Record<string, string> = JSON.parse(readFileSync(`${root}/web/navigation/strings.en.json`, "utf8"));
 const FD: Record<string, string> = JSON.parse(readFileSync(`${root}/web/fields/strings.en.json`, "utf8"));   // the notice part's level words
 const WK: Record<string, string> = JSON.parse(readFileSync(`${root}/web/work/strings.en.json`, "utf8"));     // the expenses pages share LynkHR's people and sample words
-const t = (k: string, v: Record<string, string | number> = {}): string => (EN[k] ?? NV[k] ?? FD[k] ?? WK[k] ?? `MISSING:${k}`).replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m));
+const CK: Record<string, string> = JSON.parse(readFileSync(`${root}/web/check/strings.en.json`, "utf8"));     // LynkCheck's own words
+const t = (k: string, v: Record<string, string | number> = {}): string => (EN[k] ?? NV[k] ?? FD[k] ?? WK[k] ?? CK[k] ?? `MISSING:${k}`).replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m));
 const view = (role = "owner", user = "u-owner") => { keepValue(ACC_KEEP, null); keepValue(`${ACC_KEEP}.sample`, null); keepValue(`${ACC_KEEP}.group`, null); return fresh(role, user); };   // each test starts with empty books
 const fresh = (role: string, user: string) => new OfficeView({ t, money: (n) => `$${(n / 100).toFixed(2)}`, icon: () => "", chip: (s) => `[${s}]`, nav: NAV, role, user, today: "2026-11-20", taxBp: () => 1800 });
 
@@ -51,7 +53,7 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(CU_PAGES as readonly string[]).includes(p.id) && !(DR_PAGES as readonly string[]).includes(p.id) && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EI_PAGES as readonly string[]).includes(p.id) && !(CD_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(CU_PAGES as readonly string[]).includes(p.id) && !(KD_PAGES as readonly string[]).includes(p.id) && !(DR_PAGES as readonly string[]).includes(p.id) && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EI_PAGES as readonly string[]).includes(p.id) && !(CD_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
 test("the service desk starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
@@ -794,4 +796,10 @@ test("Customer data: likely matches with their evidence, purposes, an audience, 
   v.act(`of:cd:copy:${X.requests[0]!.id}`); let h = clean("crm_privacy"); assert.ok(h.includes(EN["cd_their_copy"]!) && h.includes("maya.lindqvist@halden.example"));
   const del = X.requests[1]!.id; v.input(`of:cd:f:how${del}`, "Called the number on file"); v.act(`of:cd:know:${del}`); v.act(`of:cd:do:${del}`); v.act(`of:cd:do:${del}`); assert.equal(v.cd.note!.text, EN["so_why_own"]); v.input("of:cd:who", "u-jean"); v.act(`of:cd:do:${del}`); assert.equal(v.gr.X.contacts.has("cd4"), false); assert.ok(clean("crm_privacy").includes(EN["crl_ev_erased"]!));
   v.input("of:cd:f:vcountry", "DE"); v.act("of:cd:review"); assert.equal(v.cd.note!.text, EN["cd_why_review"]); v.input("of:cd:f:vlawyer", "K. Weber"); v.input("of:cd:f:vref", "Letter 14"); v.act("of:cd:review"); assert.equal(X.ruleFor("DE").reviewed, true); h = clean("crm_privacy"); assert.ok(h.includes("K. Weber"));
+});
+test("LynkCheck's review desk starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
+  const v = view();
+  for (const p of KD_PAGES) assert.ok(!v.draw("lynkcheck", p).includes(CK["kd_sample_on"]!), `${p} shows no sample before it is loaded`);
+  v.act("of:kd:sample");
+  for (const p of KD_PAGES) { const h = v.draw("lynkcheck", p); assert.ok(h.includes(CK["kd_sample_on"]!), `${p} is labelled Sample`); assert.ok(!/MISSING:/.test(h), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); }
 });

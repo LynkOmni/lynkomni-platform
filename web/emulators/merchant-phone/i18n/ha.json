@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
  "texts": {
   "account": "Asusu",
   "active": "Mai aiki",
@@ -245,6 +245,7 @@
   "it_cards": "Katuna",
   "it_cash_book": "Littafin kuɗi",
   "it_cash_expected": "Kuɗin da ya kamata ku samu",
+  "it_checks": "Bincike",
   "it_collect_code": "Lambar kunshi ko Collect Pass",
   "it_commissions": "Lada",
   "it_confirmed": "An tabbatar",

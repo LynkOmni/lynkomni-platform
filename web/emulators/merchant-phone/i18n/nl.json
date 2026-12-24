@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
  "texts": {
   "account": "Account",
   "active": "Actief",
@@ -245,6 +245,7 @@
   "it_cards": "Kaarten",
   "it_cash_book": "Kasboek",
   "it_cash_expected": "Contant dat je zou moeten hebben",
+  "it_checks": "Controles",
   "it_collect_code": "Pakketcode of Collect Pass",
   "it_commissions": "Commissies",
   "it_confirmed": "Bevestigd",

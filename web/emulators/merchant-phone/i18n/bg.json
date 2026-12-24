@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
  "texts": {
   "account": "Профил",
   "active": "Активно",
@@ -245,6 +245,7 @@
   "it_cards": "Карти",
   "it_cash_book": "Касова книга",
   "it_cash_expected": "Пари в брой, които трябва да имате",
+  "it_checks": "Проверки",
   "it_collect_code": "Код на пратката или код за получаване",
   "it_commissions": "Комисионни",
   "it_confirmed": "Потвърдено",

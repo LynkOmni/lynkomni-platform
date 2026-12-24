@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
  "texts": {
   "account": "Konto",
   "active": "Aktywne",
@@ -245,6 +245,7 @@
   "it_cards": "Karty",
   "it_cash_book": "Książka kasowa",
   "it_cash_expected": "Gotówka, którą powinieneś mieć",
+  "it_checks": "Sprawdzenia",
   "it_collect_code": "Kod paczki lub Collect Pass",
   "it_commissions": "Prowizje",
   "it_confirmed": "Potwierdzone",

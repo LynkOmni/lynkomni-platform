@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
  "texts": {
   "account": "Cont",
   "active": "Activ",
@@ -245,6 +245,7 @@
   "it_cards": "Carduri",
   "it_cash_book": "Registru de casă",
   "it_cash_expected": "Numerarul pe care ar trebui să-l aveți",
+  "it_checks": "Verificări",
   "it_collect_code": "Codul coletului sau codul de ridicare",
   "it_commissions": "Comisioane",
   "it_confirmed": "Confirmat",

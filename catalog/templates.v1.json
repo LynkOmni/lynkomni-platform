@@ -466,6 +466,9 @@
   "campaigns": {
    "template": "list"
   },
+  "checks": {
+   "template": "list"
+  },
   "suggestions": {
    "template": "settings"
   }

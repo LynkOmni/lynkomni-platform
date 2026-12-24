@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
  "texts": {
   "account": "खाता",
   "active": "सक्रिय",
@@ -245,6 +245,7 @@
   "it_cards": "कार्ड",
   "it_cash_book": "रोकड़ बही",
   "it_cash_expected": "आपके पास होने वाला नकद",
+  "it_checks": "जाँचें",
   "it_collect_code": "पार्सल कोड या पिकअप कोड",
   "it_commissions": "कमीशन",
   "it_confirmed": "पुष्टि हुई",

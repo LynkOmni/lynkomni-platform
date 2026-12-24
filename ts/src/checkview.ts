@@ -1,0 +1,78 @@
+/** LynkCheck in the browser and the Business app (CHECK UPDATE, blueprint 117.5): the review desk and every check, drawn only here from
+ *  ts/src/checklive.ts. Staff see results, never a paper; every doubtful case is decided by a person with a reason. Words live in web/check
+ *  (prefix kd_, with My checks' own mc_). The host binds data-act (of:kd:...) and data-in (of:kd:...). */
+import { KD_FLOWS, KD_REASONS, LiveChecks } from "./checklive.js";
+import type { KdCase, KdSaid, KdSeat } from "./checklive.js";
+import { noticeHtml } from "./errorbox.js";
+
+export interface KdCtx { t: (k: string, v?: Record<string, string | number>) => string; icon: (id: string) => string; now: () => number; day: (seconds: number) => string }
+export const KD_PAGES = ["ck_desk", "ck_all"] as const;
+/** Sample names, never translated. */
+const KD_SEATS: readonly KdSeat[] = [{ id: "u-owner", name: "Marie", role: "owner" }, { id: "jean", name: "Jean", role: "manager" }, { id: "rita", name: "Rita", role: "reviewer" }, { id: "sam", name: "Sam", role: "reviewer" }, { id: "amina", name: "Amina", role: "staff" }];
+const kdEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const KD_ICON: Record<string, string> = { passed: "ui-check", not_passed: "ui-close", please_check: "ui-user", review: "ui-user", waiting: "ui-doc", running: "ui-refresh" };
+
+export class KdView {
+  who = "rita"; open = ""; sampleOn = false; note: KdSaid | null = null; private f: Record<string, string> = {}; private E: LiveChecks | null = null;
+  constructor(private readonly c: KdCtx) {}
+  get X(): LiveChecks { return (this.E ??= new LiveChecks(KD_SEATS, this.c.now)); }
+  reset(): void { this.f = {}; this.note = null; this.open = ""; }
+  private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
+  private btn(act: string, word: string, cls = "secondary", more = ""): string { return `<button class="${cls}" data-act="of:kd:${kdEsc(act)}"${more}>${kdEsc(this.t(word))}</button>`; }
+  private select(id: string, key: string, label: string, opts: readonly [string, string][]): string {
+    const v = this.f[key] ?? opts[0]?.[0] ?? "";
+    return `<label class="of-field" for="${id}"><span>${kdEsc(this.t(label))}</span><select id="${id}" data-in="of:kd:f:${kdEsc(key)}">${opts.map(([a, b]) => `<option value="${kdEsc(a)}"${a === v ? " selected" : ""}>${kdEsc(b)}</option>`).join("")}</select></label>`;
+  }
+  private field(id: string, key: string, label: string, hint: string): string {
+    return `<label class="of-field" for="${id}"><span>${kdEsc(this.t(label))}</span><input id="${id}" data-in="of:kd:f:${kdEsc(key)}" autocomplete="off" data-draft value="${kdEsc(this.f[key] ?? "")}" placeholder="${kdEsc(this.t("of_grid_eg", { x: hint }))}"></label>`;
+  }
+  private name = (id: string): string => KD_SEATS.find((s) => s.id === id)?.name ?? "";
+  private steps(c: KdCase): string { return `<ul class="mc-steps">${c.steps.map((s) => `<li>${this.c.icon(KD_ICON[s.result]!)}<span>${kdEsc(this.t(`mc_s_${s.step}`))}: <strong>${kdEsc(this.t(s.result === "passed" ? "mc_st_passed" : s.result === "not_passed" ? "mc_st_not_passed" : s.result === "please_check" ? "kd_please" : "sd_col_waiting"))}</strong></span></li>`).join("")}</ul>`; }
+  private head(c: KdCase): string { return `<h3><bdi>${kdEsc(c.person)}</bdi></h3><p class="note">${kdEsc(this.t(`kd_fl_${c.flow}`))} · ${kdEsc(this.t("mc_why", { why: /^mc_eg_/.test(c.why) ? this.t(c.why) : c.why }))}</p>`; }
+
+  private card(c: KdCase): string {
+    const X = this.X, open = this.open === c.id, last = c.disputes[c.disputes.length - 1], no = X.cannot(this.who, c), have = X.round(c);
+    const facts = [this.t("kd_by", { day: this.c.day(c.reviewBy) }), this.t("kd_need", { n: X.people(c) }), this.t("kd_have", { n: have.length })];
+    const body = !open ? `<div class="acl-acts">${this.btn(`open:${c.id}`, "kd_open", "primary")}</div>` : `${this.steps(c)}
+      ${c.signs.length ? `<p><strong>${kdEsc(this.t(`kd_lv_${c.level}`))}</strong>: ${c.signs.map((s) => kdEsc(this.t(`kd_sg_${s}`))).join(" · ")}</p>` : ""}
+      ${last ? `<p><strong>${kdEsc(this.t("kd_dispute"))}</strong>: ${kdEsc(/^mc_/.test(last.words) ? this.t(last.words) : last.words)}</p>` : ""}
+      ${have.map((d) => `<p class="note"><bdi>${kdEsc(this.name(d.by))}</bdi>: ${kdEsc(this.t(d.yes ? "kd_yes" : "kd_no"))} · ${kdEsc(this.t(`kd_r_${d.reason}`))}</p>`).join("")}
+      ${no ? `<p class="note">${kdEsc(this.t(no))}</p>` : `<div class="acl-form">${this.select("kdWhy", "why", "acl_f_reason", KD_REASONS.map((r) => [r, this.t(`kd_r_${r}`)] as [string, string]))}</div><div class="acl-acts">${this.btn(`yes:${c.id}`, "kd_yes", "primary")}${this.btn(`no:${c.id}`, "kd_no")}</div>`}`;
+    return `<section class="of-form" data-item="check_case">${this.head(c)}${last && !open ? `<p><strong>${kdEsc(this.t("kd_dispute"))}</strong></p>` : ""}<p class="note">${facts.map(kdEsc).join(" · ")}</p>${body}</section>`;
+  }
+  draw(page: string): string {
+    const X = this.X, n = this.note, told = !n ? "" : n.ok ? noticeHtml(this.t, { level: "success", text: this.t(n.word) }) : noticeHtml(this.t, { level: "error", text: this.t(n.why), how: this.t(n.why === "kd_err_missing" ? "acl_fix_and_save" : "fd_ask_manager") });
+    const top = `<h1>${kdEsc(this.t(`of_page_${page}`))}</h1>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${kdEsc(this.t("kd_sample_on"))}</span></p>` : ""}
+      <label class="of-field acl-who" for="kdWho"><span>${kdEsc(this.t("acl_working_as"))}</span><select id="kdWho" data-in="of:kd:who">${KD_SEATS.map((p) => `<option value="${p.id}"${p.id === this.who ? " selected" : ""}>${kdEsc(`${p.name} · ${this.t(`kd_role_${p.role}`)}`)}</option>`).join("")}</select></label>${told}<p class="note">${kdEsc(this.t("kd_rule"))}</p>`;
+    const empty = `<div class="of-empty"><p>${kdEsc(this.t("kd_empty"))}</p>${X.cases.length ? "" : `<div class="acl-acts">${this.btn("sample", "so_load_sample", "primary")}</div>`}</div>`;
+    if (page === "ck_desk") { const d = X.desk(); return `${top}${d.length ? d.map((c) => this.card(c)).join("") : empty}${X.looks.length ? `<p class="note">${kdEsc(this.t("kd_looks", { n: X.looks.length }))}</p>` : ""}`; }
+    const rows = [...X.cases].reverse().map((c) => [`<bdi>${kdEsc(c.person)}</bdi>`, kdEsc(this.t(`kd_fl_${c.flow}`)), kdEsc(this.c.day(c.at)), `<strong>${kdEsc(this.t(c.state === "asked" ? "kd_st_asked" : `mc_st_${c.state}`))}</strong>`]);
+    const heads = ["of_col_who", "kd_f_flow", "of_col_date", "of_col_state"].map((h) => this.t(h));
+    const table = `<div class="dg-wrap acl-wide"><table class="of-table of-stack"><thead><tr>${heads.map((h) => `<th>${kdEsc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x, i) => `<td data-label="${kdEsc(heads[i]!)}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    const form = `<section class="of-form"><h2>${kdEsc(this.t("kd_ask"))}</h2><div class="acl-form">${this.field("kdPerson", "person", "crl_f_name", "Ana K.")}${this.select("kdFlow", "flow", "kd_f_flow", KD_FLOWS.map((k) => [k, this.t(`kd_fl_${k}`)] as [string, string]))}${this.field("kdReason", "reason", "acl_f_reason", this.t("mc_eg_job"))}</div><p class="note">${kdEsc(this.t("mc_sees"))}</p><div class="acl-acts">${this.btn("ask", "kd_ask", "primary")}</div></section>`;
+    return `${top}${rows.length ? table : empty}${form}`;
+  }
+  /** The sample: one waits for one yes, one sensitive needs two people, one is a dispute, and others are over or under way. */
+  loadSample(): void {
+    this.sampleOn = true; const X = this.X, go = (who: string, name: string, why: string, flow: string, ans: Record<string, "passed" | "failed" | "unclear"> | null, signs: string[] = []): string => {
+      const r = X.ask(who, name, `p-${name}`, why, flow, signs); if (!r.ok) throw new Error(r.why); if (ans) { X.agreed(r.id!); for (const s of X.get(r.id!).steps) if (ans[s.step] !== undefined || Object.keys(ans).length === 0) X.answered(r.id!, s.step, ans[s.step] ?? "passed"); } return r.id!; };
+    go("amina", "Ben O.", "mc_eg_ride", "new_rider", { identity: "unclear", licence: "passed", insurance: "passed" }, ["shared_number"]);
+    const s = go("amina", "Dana K.", "mc_eg_job", "school_staff", { identity: "passed", qualification: "passed", child_clearance: "failed" }, ["shared_device", "many_tries"]); X.decide("sam", s, true, "explained");
+    const d = go("jean", "Riya P.", "mc_eg_home", "new_tenant", { identity: "passed", address: "failed", reference: "passed" }); X.dispute(d, "mc_wrong_eg");
+    go("amina", "Tom W.", "mc_eg_job", "new_staff", {}); go("amina", "Lea M.", "mc_eg_job", "new_staff", { identity: "passed" }); go("jean", "Kofi A.", "mc_eg_home", "new_tenant", null);
+  }
+  act(a: string): boolean {
+    if (!a.startsWith("of:kd:")) return false;
+    const [, , k = "", ...rest] = a.split(":"), v = rest.join(":"), X = this.X; this.note = null;
+    if (k === "sample") { if (!X.cases.length) this.loadSample(); }
+    else if (k === "open") { if (X.see(this.who, v)) this.open = v; else this.note = { ok: false, why: "kd_err_role" }; }
+    else if (k === "yes" || k === "no") { this.note = X.decide(this.who, v, k === "yes", this.f["why"] ?? KD_REASONS[0]!); if (this.note.ok) delete this.f["why"]; }
+    else if (k === "ask") { this.note = X.ask(this.who, this.f["person"] ?? "", `p-${this.f["person"] ?? ""}`, this.f["reason"] ?? "", this.f["flow"] ?? KD_FLOWS[0]!); if (this.note.ok) this.f = {}; }
+    return true;
+  }
+  input(key: string, value: string): boolean {
+    if (!key.startsWith("of:kd:")) return false;
+    const rest = key.slice(6); if (rest === "who") { if (KD_SEATS.some((s) => s.id === value)) { this.who = value; this.open = ""; this.note = null; } } else if (rest.startsWith("f:")) this.f[rest.slice(2)] = value;
+    return true;
+  }
+}

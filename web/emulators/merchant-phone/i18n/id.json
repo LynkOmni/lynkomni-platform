@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
  "texts": {
   "account": "Akun",
   "active": "Aktif",
@@ -245,6 +245,7 @@
   "it_cards": "Kartu",
   "it_cash_book": "Buku kas",
   "it_cash_expected": "Kas yang seharusnya ada",
+  "it_checks": "Pemeriksaan",
   "it_collect_code": "Kode paket atau Collect Pass",
   "it_commissions": "Komisi",
   "it_confirmed": "Dikonfirmasi",

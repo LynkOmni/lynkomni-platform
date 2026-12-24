@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
  "texts": {
   "account": "اڪائونٽ",
   "active": "فعال",
@@ -245,6 +245,7 @@
   "it_cards": "ڪارڊ",
   "it_cash_book": "نقدي ڪتاب",
   "it_cash_expected": "توهان وٽ هئڻ واري نقدي",
+  "it_checks": "چڪاسون",
   "it_collect_code": "پارسل ڪوڊ يا وٺڻ جو ڪوڊ",
   "it_commissions": "ڪميشن",
   "it_confirmed": "تصديق ٿيل",

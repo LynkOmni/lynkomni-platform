@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
  "texts": {
   "account": "계정",
   "active": "활성",
@@ -245,6 +245,7 @@
   "it_cards": "카드",
   "it_cash_book": "현금 출납부",
   "it_cash_expected": "있어야 할 현금",
+  "it_checks": "확인",
   "it_collect_code": "소포 코드 또는 수령 코드",
   "it_commissions": "수수료",
   "it_confirmed": "확인됨",

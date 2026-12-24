@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
  "texts": {
   "account": "கணக்கு",
   "active": "செயலில்",
@@ -245,6 +245,7 @@
   "it_cards": "அட்டைகள்",
   "it_cash_book": "ரொக்கப் புத்தகம்",
   "it_cash_expected": "உங்களிடம் இருக்க வேண்டிய ரொக்கம்",
+  "it_checks": "சரிபார்ப்புகள்",
   "it_collect_code": "பொதிக் குறியீடு அல்லது பெறும் குறியீடு",
   "it_commissions": "தரகுக் கட்டணங்கள்",
   "it_confirmed": "உறுதிசெய்யப்பட்டது",

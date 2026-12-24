@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
  "texts": {
   "account": "บัญชี",
   "active": "ใช้งานอยู่",
@@ -245,6 +245,7 @@
   "it_cards": "บัตร",
   "it_cash_book": "สมุดเงินสด",
   "it_cash_expected": "เงินสดที่ควรมี",
+  "it_checks": "การตรวจสอบ",
   "it_collect_code": "รหัสพัสดุหรือรหัสรับพัสดุ",
   "it_commissions": "ค่าคอมมิชชัน",
   "it_confirmed": "ยืนยันแล้ว",

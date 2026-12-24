@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
  "texts": {
   "account": "حساب",
   "active": "فعال",
@@ -245,6 +245,7 @@
   "it_cards": "کارت‌ها",
   "it_cash_book": "دفتر صندوق",
   "it_cash_expected": "پولی که باید داشته باشید",
+  "it_checks": "بررسی‌ها",
   "it_collect_code": "کد بسته یا کد تحویل",
   "it_commissions": "کمیسیون‌ها",
   "it_confirmed": "تأیید شد",

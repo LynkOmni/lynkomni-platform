@@ -434,6 +434,7 @@
     "agents",
     "flows",
     "campaigns",
+    "checks",
     "cards",
     "online_shop",
     "agent_earnings",

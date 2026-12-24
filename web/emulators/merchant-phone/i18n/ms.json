@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
  "texts": {
   "account": "Akaun",
   "active": "Aktif",
@@ -245,6 +245,7 @@
   "it_cards": "Kad",
   "it_cash_book": "Buku tunai",
   "it_cash_expected": "Tunai yang sepatutnya ada",
+  "it_checks": "Semakan",
   "it_collect_code": "Kod bungkusan atau Collect Pass",
   "it_commissions": "Komisen",
   "it_confirmed": "Disahkan",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
  "texts": {
   "account": "هەژمار",
   "active": "چالاک",
@@ -245,6 +245,7 @@
   "it_cards": "کارتەکان",
   "it_cash_book": "دەفتەری پارە",
   "it_cash_expected": "ئەو پارەیەی دەبێت هەتبێت",
+  "it_checks": "پشکنینەکان",
   "it_collect_code": "کۆدی پاکەت یان کۆدی وەرگرتن",
   "it_commissions": "کۆمیسیۆنەکان",
   "it_confirmed": "پشتڕاستکرایەوە",

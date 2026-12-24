@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
  "texts": {
   "account": "I-akhawunti",
   "active": "Kuyasebenza",
@@ -245,6 +245,7 @@
   "it_cards": "Amakhadi",
   "it_cash_book": "Incwadi kakheshi",
   "it_cash_expected": "Ukheshi okufanele ube nawo",
+  "it_checks": "Ukuhlola",
   "it_collect_code": "Ikhodi yephasela noma i-Collect Pass",
   "it_commissions": "Amakhomishini",
   "it_confirmed": "Kuqinisekisiwe",

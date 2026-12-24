@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
  "texts": {
   "account": "الحساب",
   "active": "نشط",
@@ -245,6 +245,7 @@
   "it_cards": "البطاقات",
   "it_cash_book": "دفتر النقدية",
   "it_cash_expected": "النقد الذي ينبغي أن يكون لديك",
+  "it_checks": "عمليات التحقق",
   "it_collect_code": "رمز الطرد أو رمز الاستلام",
   "it_commissions": "العمولات",
   "it_confirmed": "مؤكَّد",

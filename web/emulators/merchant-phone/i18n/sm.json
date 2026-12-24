@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
  "texts": {
   "account": "Teugatupe",
   "active": "Ola",
@@ -245,6 +245,7 @@
   "it_cards": "Kata",
   "it_cash_book": "Tusi o tupe tinoitupe",
   "it_cash_expected": "Tupe e tatau ona i ai ia te oe",
+  "it_checks": "Siaki",
   "it_collect_code": "Numera o le afifi po o le numera e aumai ai",
   "it_commissions": "Komisi",
   "it_confirmed": "Ua faʻamaonia",

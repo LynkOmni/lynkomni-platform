@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "ab0afa711de6d31e18b394aeba3a6b41f84e78d77d5ba274365dd3c5ada64e31",
  "texts": {
   "account": "Tài khoản",
   "active": "Đang hoạt động",
@@ -245,6 +245,7 @@
   "it_cards": "Thẻ",
   "it_cash_book": "Sổ quỹ",
   "it_cash_expected": "Tiền mặt cần có",
+  "it_checks": "Kiểm tra",
   "it_collect_code": "Mã bưu kiện hoặc Collect Pass",
   "it_commissions": "Hoa hồng",
   "it_confirmed": "Đã xác nhận",
