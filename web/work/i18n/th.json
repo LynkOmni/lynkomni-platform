@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "รายการส่งหลายคน",
   "agr_bulk": "ส่งถึงหลายคน",
@@ -1487,6 +1487,9 @@
   "po_f_units_done": "หน่วยที่เสร็จแล้ว",
   "po_f_units_planned": "หน่วยที่วางแผนไว้",
   "po_f_commitment": "ภาระผูกพันที่บิลนี้ชำระ",
-  "agr_why_field_name": "เขียนชื่อช่องด้วยอักษรอังกฤษตัวเล็กโดยไม่เว้นวรรค เช่น start_day โปรดเปลี่ยน: {list}"
+  "agr_why_field_name": "เขียนชื่อช่องด้วยอักษรอังกฤษตัวเล็กโดยไม่เว้นวรรค เช่น start_day โปรดเปลี่ยน: {list}",
+  "wk_assist_in_office": "คำแนะนำเหล่านี้อยู่ใน LynkAssist เปิด LynkAssist เพื่อดู",
+  "wk_page_hr_assist": "คำแนะนำจาก LynkAssist",
+  "wk_page_pj_assist": "คำแนะนำจาก LynkAssist"
  }
 }

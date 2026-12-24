@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "Massutskick",
   "agr_bulk": "Skicka till många",
@@ -1487,6 +1487,9 @@
   "po_f_units_done": "Klara enheter",
   "po_f_units_planned": "Planerade enheter",
   "po_f_commitment": "Åtagandet som fakturan betalar",
-  "agr_why_field_name": "Skriv fältnamn med små bokstäver utan mellanslag, till exempel start_day. Ändra: {list}"
+  "agr_why_field_name": "Skriv fältnamn med små bokstäver utan mellanslag, till exempel start_day. Ändra: {list}",
+  "wk_assist_in_office": "Dessa förslag finns i LynkAssist. Öppna LynkAssist för att se dem.",
+  "wk_page_hr_assist": "Förslag från LynkAssist",
+  "wk_page_pj_assist": "Förslag från LynkAssist"
  }
 }

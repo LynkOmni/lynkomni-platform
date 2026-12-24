@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
+ "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
  "texts": {
   "account_menu": "Àkáǹtì",
   "action_add": "Ṣàfikún àkọ́kọ́",
@@ -1496,6 +1496,7 @@
   "sme_how_fake": "Má ṣe ṣí àwọn ìjápọ̀ rẹ̀, má sì dáhùn. Fi ẹjọ́ rẹ̀ sùn.",
   "sme_how_person": "Bí kì í bá ṣe ìwọ ló kọ́kọ́ kọ̀wé sí wa, béèrè lọ́wọ́ wa kí o tó dáhùn.",
   "sme_report": "Fi ẹjọ́ sùn",
-  "sme_again": "Tún wá a"
+  "sme_again": "Tún wá a",
+  "emk_em_motion_map": "Áàpù máàpù"
  }
 }

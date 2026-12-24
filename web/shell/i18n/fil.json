@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
+ "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
  "texts": {
   "account_menu": "Account",
   "action_add": "Idagdag ang una",
@@ -1496,6 +1496,7 @@
   "sme_how_fake": "Huwag buksan ang mga link nito at huwag sumagot. I-report ito.",
   "sme_how_person": "Kung hindi ikaw ang unang sumulat sa amin, magtanong muna sa amin bago sumagot.",
   "sme_report": "I-report ito",
-  "sme_again": "Hanapin muli"
+  "sme_again": "Hanapin muli",
+  "emk_em_motion_map": "App ng mapa"
  }
 }

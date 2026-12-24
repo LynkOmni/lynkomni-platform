@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "Auina atu i le toatele ua uma",
   "agr_bulk": "Auina atu i le toatele",
@@ -1487,6 +1487,9 @@
   "po_f_units_done": "Iunite ua maea",
   "po_f_units_planned": "Iunite ua fuafuaina",
   "po_f_commitment": "Le folafolaga e totogi e lenei pili",
-  "agr_why_field_name": "Tusi igoa o avanoa i mataitusi laiti e aunoa ma ni avanoa, e pei o le start_day. Faamolemole sui: {list}"
+  "agr_why_field_name": "Tusi igoa o avanoa i mataitusi laiti e aunoa ma ni avanoa, e pei o le start_day. Faamolemole sui: {list}",
+  "wk_assist_in_office": "O loʻo i totonu o LynkAssist nei fautuaga. Tatala LynkAssist e vaʻai i ai.",
+  "wk_page_hr_assist": "Fautuaga a LynkAssist",
+  "wk_page_pj_assist": "Fautuaga a LynkAssist"
  }
 }

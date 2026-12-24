@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
+ "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
  "texts": {
   "account_menu": "اکاؤنٹ",
   "action_add": "پہلا شامل کریں",
@@ -1496,6 +1496,7 @@
   "sme_how_fake": "اس کے لنک نہ کھولیں اور جواب نہ دیں۔ اس کی اطلاع دیں۔",
   "sme_how_person": "اگر آپ نے پہلے ہمیں نہیں لکھا تھا تو جواب دینے سے پہلے ہم سے پوچھیں۔",
   "sme_report": "اطلاع دیں",
-  "sme_again": "دوبارہ تلاش کریں"
+  "sme_again": "دوبارہ تلاش کریں",
+  "emk_em_motion_map": "نقشہ ایپ"
  }
 }

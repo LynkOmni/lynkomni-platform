@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
+ "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
  "texts": {
   "account_menu": "Account",
   "action_add": "Add the first one",
@@ -1496,6 +1496,7 @@
   "sme_how_fake": "Do not open its links or reply. Report it.",
   "sme_how_person": "If you did not write to us first, ask us before you reply.",
   "sme_report": "Report it",
-  "sme_again": "Look again"
+  "sme_again": "Look again",
+  "emk_em_motion_map": "Map app"
  }
 }

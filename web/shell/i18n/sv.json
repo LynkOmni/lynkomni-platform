@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
+ "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Lägg till den första",
@@ -1496,6 +1496,7 @@
   "sme_how_fake": "Öppna inte länkarna och svara inte. Rapportera det.",
   "sme_how_person": "Om du inte skrev till oss först, fråga oss innan du svarar.",
   "sme_report": "Rapportera",
-  "sme_again": "Sök igen"
+  "sme_again": "Sök igen",
+  "emk_em_motion_map": "Kartapp"
  }
 }

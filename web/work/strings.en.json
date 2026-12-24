@@ -1480,5 +1480,8 @@
  "po_f_units_done": "Units done",
  "po_f_units_planned": "Units planned",
  "po_f_commitment": "Commitment this bill pays",
- "agr_why_field_name": "Write field names in small letters with no spaces, such as start_day. Please change: {list}"
+ "agr_why_field_name": "Write field names in small letters with no spaces, such as start_day. Please change: {list}",
+ "wk_assist_in_office": "These suggestions are kept in LynkAssist. Open LynkAssist to see them.",
+ "wk_page_hr_assist": "LynkAssist suggestions",
+ "wk_page_pj_assist": "LynkAssist suggestions"
 }

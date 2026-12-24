@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
+ "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
  "texts": {
   "account_menu": "Уліковы запіс",
   "action_add": "Дадаць першы",
@@ -1496,6 +1496,7 @@
   "sme_how_fake": "Не адкрывайце спасылкі і не адказвайце. Паведаміце пра гэта.",
   "sme_how_person": "Калі вы не пісалі нам першымі, спытайце нас перад адказам.",
   "sme_report": "Паведаміць",
-  "sme_again": "Шукаць яшчэ раз"
+  "sme_again": "Шукаць яшчэ раз",
+  "emk_em_motion_map": "Праграма карты"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
+ "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
  "texts": {
   "account_menu": "アカウント",
   "action_add": "最初の 1 件を追加",
@@ -1496,6 +1496,7 @@
   "sme_how_fake": "リンクを開いたり返信したりせず、報告してください。",
   "sme_how_person": "先にご連絡いただいていない場合は、返信する前にお問い合わせください。",
   "sme_report": "報告する",
-  "sme_again": "もう一度探す"
+  "sme_again": "もう一度探す",
+  "emk_em_motion_map": "地図アプリ"
  }
 }

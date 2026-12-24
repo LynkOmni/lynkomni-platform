@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
+ "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
  "texts": {
   "account_menu": "Tài khoản",
   "action_add": "Thêm mục đầu tiên",
@@ -1496,6 +1496,7 @@
   "sme_how_fake": "Đừng mở liên kết và đừng trả lời. Hãy báo cáo.",
   "sme_how_person": "Nếu bạn không viết cho chúng tôi trước, hãy hỏi chúng tôi trước khi trả lời.",
   "sme_report": "Báo cáo",
-  "sme_again": "Tìm lại"
+  "sme_again": "Tìm lại",
+  "emk_em_motion_map": "Ứng dụng bản đồ"
  }
 }

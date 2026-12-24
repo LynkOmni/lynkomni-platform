@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "Invii multipli",
   "agr_bulk": "Invia a molti",
@@ -1487,6 +1487,9 @@
   "po_f_units_done": "Unità completate",
   "po_f_units_planned": "Unità previste",
   "po_f_commitment": "Impegno pagato da questa fattura",
-  "agr_why_field_name": "Scrivete i nomi dei campi in minuscolo e senza spazi, come start_day. Da cambiare: {list}"
+  "agr_why_field_name": "Scrivete i nomi dei campi in minuscolo e senza spazi, come start_day. Da cambiare: {list}",
+  "wk_assist_in_office": "Questi suggerimenti sono in LynkAssist. Apra LynkAssist per vederli.",
+  "wk_page_hr_assist": "Suggerimenti di LynkAssist",
+  "wk_page_pj_assist": "Suggerimenti di LynkAssist"
  }
 }

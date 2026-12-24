@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "일괄 전송 기록",
   "agr_bulk": "여러 사람에게 보내기",
@@ -1487,6 +1487,9 @@
   "po_f_units_done": "완료한 단위",
   "po_f_units_planned": "계획한 단위",
   "po_f_commitment": "이 청구서로 지급하는 약정",
-  "agr_why_field_name": "필드 이름은 start_day처럼 영문 소문자로 띄어쓰기 없이 쓰세요. 바꿔 주세요: {list}"
+  "agr_why_field_name": "필드 이름은 start_day처럼 영문 소문자로 띄어쓰기 없이 쓰세요. 바꿔 주세요: {list}",
+  "wk_assist_in_office": "이 제안은 LynkAssist에 있습니다. LynkAssist를 열어 확인하세요.",
+  "wk_page_hr_assist": "LynkAssist 제안",
+  "wk_page_pj_assist": "LynkAssist 제안"
  }
 }

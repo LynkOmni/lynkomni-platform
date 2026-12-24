@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
+ "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
  "texts": {
   "account_menu": "계정",
   "action_add": "첫 항목 추가",
@@ -1496,6 +1496,7 @@
   "sme_how_fake": "링크를 열거나 답장하지 말고 신고하세요.",
   "sme_how_person": "먼저 문의하신 적이 없다면 답장하기 전에 저희에게 물어보세요.",
   "sme_report": "신고하기",
-  "sme_again": "다시 찾기"
+  "sme_again": "다시 찾기",
+  "emk_em_motion_map": "지도 앱"
  }
 }

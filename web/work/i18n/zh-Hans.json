@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "738074063e1a6c4a5e65e42b8dba7d55a0349d31a7714e35a201afd68ce8022c",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "批量发送记录",
   "agr_bulk": "发送给多人",
@@ -1487,6 +1487,9 @@
   "po_f_units_done": "已完成单位",
   "po_f_units_planned": "计划单位",
   "po_f_commitment": "此账单支付的承诺",
-  "agr_why_field_name": "字段名请用小写英文字母，不要有空格，例如 start_day。请修改：{list}"
+  "agr_why_field_name": "字段名请用小写英文字母，不要有空格，例如 start_day。请修改：{list}",
+  "wk_assist_in_office": "这些建议保存在 LynkAssist 中。请打开 LynkAssist 查看。",
+  "wk_page_hr_assist": "LynkAssist 建议",
+  "wk_page_pj_assist": "LynkAssist 建议"
  }
 }

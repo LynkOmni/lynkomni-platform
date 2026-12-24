@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
+ "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
  "texts": {
   "account_menu": "حساب",
   "action_add": "اولین را اضافه کنید",
@@ -1496,6 +1496,7 @@
   "sme_how_fake": "پیوندهایش را باز نکنید و پاسخ ندهید. آن را گزارش کنید.",
   "sme_how_person": "اگر اول شما به ما ننوشته‌اید، پیش از پاسخ دادن از ما بپرسید.",
   "sme_report": "گزارش دهید",
-  "sme_again": "جستجوی دوباره"
+  "sme_again": "جستجوی دوباره",
+  "emk_em_motion_map": "برنامهٔ نقشه"
  }
 }

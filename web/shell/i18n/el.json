@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "23a3c6cc04acb6652fcde09cbc26e52f2633f5c16c1bf1276d85b2e7e07b0384",
+ "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
  "texts": {
   "account_menu": "Λογαριασμός",
   "action_add": "Προσθήκη του πρώτου",
@@ -1496,6 +1496,7 @@
   "sme_how_fake": "Μην ανοίξετε τους συνδέσμους και μην απαντήσετε. Αναφέρετέ το.",
   "sme_how_person": "Αν δεν μας γράψατε πρώτα εσείς, ρωτήστε μας πριν απαντήσετε.",
   "sme_report": "Αναφορά",
-  "sme_again": "Νέα αναζήτηση"
+  "sme_again": "Νέα αναζήτηση",
+  "emk_em_motion_map": "Εφαρμογή χάρτη"
  }
 }
