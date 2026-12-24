@@ -25,9 +25,9 @@ class Codes(Base):
         self.assertEqual(self.look(x["code"])[0]["state"], "withdrawn"); self.assertEqual(self.p.files.verify(x["code"]), {"ok": False, "reason": "withdrawn", "issuer": "@cornershop"}); self.assertEqual(self.ask("check:codes.write", "PATCH", f"/{x['id']}", {"state": "valid"})[0], 422)
     def test_no_handle_no_code_and_the_month_holds_so_many(self):
         s, b = self.ask("check:codes.write", "POST", body={"sha256": SHA("x")}, m="m2"); self.assertEqual((s, "handle" in b["error"]["message"]), (422, True))
-        for i in range(100): self.p.check_codes.seal("m1", SHA(str(i)), now=T)                          # Free holds 100 codes a month
-        with self.assertRaisesRegex(ValueError, "plan_codes"): self.p.check_codes.seal("m1", SHA("one more"), now=T)
-        self.p.check_codes.seal("m1", SHA("next month"), now=T + 40 * 86400); self.p.billing.set_plan("m1", "lynkcheck", "plus"); self.p.check_codes.seal("m1", SHA("one more"), now=T)
+        for i in range(100): self.p.sealed_codes.seal("m1", SHA(str(i)), now=T)                          # Free holds 100 codes a month
+        with self.assertRaisesRegex(ValueError, "plan_codes"): self.p.sealed_codes.seal("m1", SHA("one more"), now=T)
+        self.p.sealed_codes.seal("m1", SHA("next month"), now=T + 40 * 86400); self.p.billing.set_plan("m1", "lynkcheck", "plus"); self.p.sealed_codes.seal("m1", SHA("one more"), now=T)
 
 
 if __name__ == "__main__": unittest.main()

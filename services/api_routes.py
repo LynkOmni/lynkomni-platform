@@ -7,7 +7,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from core import api_fields as F, developers as D
 
 from core.tracking_pass import to_epcis
-from services.check_codes import SAYS as SEAL_SAYS
+from services.sealed_codes import SAYS as SEAL_SAYS
 from services.track_passes import SAYS as PASS_SAYS
 PAGE = D.REG["practice"]["page"]
 def _epoch(ts): return calendar.timegm(time.strptime(ts[:19], "%Y-%m-%dT%H:%M:%S"))
@@ -250,9 +250,9 @@ def register(p):
         try: return fn(*a)
         except ValueError as e: raise ValueError(SEAL_SAYS.get(str(e), str(e)))
     def codes(m, q):
-        if "code" not in q: return p.check_codes.of(m)
-        r = sealed(p.check_codes.check, q["code"]); return [r] if r else []
-    reads("check:codes.read", codes); writes("check:codes.write", lambda m, b: sealed(p.check_codes.seal, m, b["sha256"]), lambda m, i, b: p.check_codes.withdraw(m, i))
+        if "code" not in q: return p.sealed_codes.of(m)
+        r = sealed(p.sealed_codes.check, q["code"]); return [r] if r else []
+    reads("check:codes.read", codes); writes("check:codes.write", lambda m, b: sealed(p.sealed_codes.seal, m, b["sha256"]), lambda m, i, b: p.sealed_codes.withdraw(m, i))
 
     # ---- the trackers of each service: the steps a customer may see, by the public id or the record's own
     def trackers(kinds):

@@ -13,7 +13,7 @@ SAYS = {**SEAL_SAYS, "handle": "choose the business's handle first: a code says 
 FIELDS = ("id", "sha256", "issuer", "state", "made_at")
 
 
-class CheckCodes:
+class SealedCodes:
     def __init__(s, p):
         s.p, s.db = p, p.c.store.db
         s.db.execute("create table if not exists check_code(id text primary key, owner text, sha256 text, issuer text, state text, made_at integer, digest text unique)")
