@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "2f7d135a0f8c90d02b61ded00bf026cb4dab74bd0a043486f9bfb77db11523ac",
+ "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
  "texts": {
   "nma_academy": "Buat dan ikuti kursus, dengan pelajaran dan sertifikat.",
   "nma_acc": "Jaga pembukuan, pengeluaran dan laporan Anda tetap rapi.",
@@ -41,6 +41,7 @@
   "nma_inv": "Buat dan kirim faktur serta lihat kapan dibayar.",
   "nma_jobs": "Pasang lowongan, cari kerja dan rekrut orang.",
   "nma_letter": "Kabar produk, tips, dan berita LynkOmni lewat email, hanya jika Anda minta.",
+  "nma_map": "Temukan tempat, dapatkan petunjuk arah, dan gambar area pengantaran, juga tanpa internet.",
   "nma_market": "Temukan dan beli dari setiap Storefront: toko, penjual, dan pemasok di satu tempat.",
   "nma_mesh": "Meneruskan penjualan antarperangkat terdekat saat tidak ada internet.",
   "nma_motion": "Ikuti pengiriman, perjalanan dan barang Anda sendiri setiap hari.",

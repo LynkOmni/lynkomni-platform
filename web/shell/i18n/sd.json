@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
+ "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
  "texts": {
   "account_menu": "اڪائونٽ",
   "action_add": "پهريون شامل ڪريو",
@@ -1538,6 +1538,7 @@
   "ln_answer_first": "پهرين هڪ جواب چونڊيو.",
   "ln_done": "هاڻي توهان هيءَ اسڪرين ڄاڻو ٿا. توهان سبق ڪنهن به وقت ٻيهر وٺي سگهو ٿا.",
   "ln_again": "ٻيهر وٺو",
-  "ln_finish": "ختم ڪريو"
+  "ln_finish": "ختم ڪريو",
+  "emk_em_guard_patrol_phone": "گشت ايپ"
  }
 }

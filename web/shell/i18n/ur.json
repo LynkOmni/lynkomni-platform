@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
+ "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
  "texts": {
   "account_menu": "اکاؤنٹ",
   "action_add": "پہلا شامل کریں",
@@ -1538,6 +1538,7 @@
   "ln_answer_first": "پہلے ایک جواب چنیں۔",
   "ln_done": "اب آپ یہ اسکرین جانتے ہیں۔ آپ سبق کسی بھی وقت دوبارہ لے سکتے ہیں۔",
   "ln_again": "دوبارہ لیں",
-  "ln_finish": "ختم کریں"
+  "ln_finish": "ختم کریں",
+  "emk_em_guard_patrol_phone": "گشت ایپ"
  }
 }

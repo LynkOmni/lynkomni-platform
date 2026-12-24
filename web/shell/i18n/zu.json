@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
+ "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
  "texts": {
   "account_menu": "I-akhawunti",
   "action_add": "Engeza eyokuqala",
@@ -1538,6 +1538,7 @@
   "ln_answer_first": "Khetha impendulo kuqala.",
   "ln_done": "Manje usiyazi lesi sikrini. Ungaphinda isifundo noma nini.",
   "ln_again": "Phinda",
-  "ln_finish": "Qeda"
+  "ln_finish": "Qeda",
+  "emk_em_guard_patrol_phone": "Uhlelo lokugada"
  }
 }

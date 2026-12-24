@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
+ "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
  "texts": {
   "account_menu": "계정",
   "action_add": "첫 항목 추가",
@@ -1538,6 +1538,7 @@
   "ln_answer_first": "먼저 답을 고르세요.",
   "ln_done": "이제 이 화면을 알게 되었습니다. 언제든지 수업을 다시 들을 수 있습니다.",
   "ln_again": "다시 하기",
-  "ln_finish": "마치기"
+  "ln_finish": "마치기",
+  "emk_em_guard_patrol_phone": "순찰 앱"
  }
 }

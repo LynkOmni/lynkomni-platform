@@ -1,0 +1,92 @@
+/* LynkMap (ts/src/mapview.ts, MAP): the map fills the screen; the panel, tools and words lie on it. Tokens only. */
+.mp { position: relative; flex: 1; min-block-size: 0; overflow: hidden; background: var(--bg-base); color: var(--text-primary); font-family: var(--font-body); font-size: 15px; line-height: 1.45; container-type: size; }
+.mp *, .mp *::before { box-sizing: border-box; min-inline-size: 0; }
+.mp [hidden] { display: none !important; }
+.mp button, .mp input, .mp select { font: inherit; color: inherit; }
+.mp button { min-block-size: 44px; padding: 4px 14px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-base); font-weight: 600; cursor: pointer; overflow-wrap: break-word; word-break: keep-all; }
+.mp button.mp-main { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); }
+.mp button[aria-pressed="true"], .mp button[aria-selected="true"] { background: var(--brand-subtle); color: var(--brand-ink); border-color: var(--brand-ink); }
+.mp :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.mp-map, .mp-marks { position: absolute; inset: 0; direction: ltr; }
+.mp-map canvas { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; touch-action: none; display: block; }
+.mp-map canvas:focus-visible { outline-offset: -4px; }
+.mp-marks { overflow: hidden; pointer-events: none; }
+.mp-marks > * { pointer-events: auto; }
+.mp-cross { position: absolute; inline-size: 18px; block-size: 18px; margin: -9px; pointer-events: none; opacity: .75; background: linear-gradient(var(--brand-ink), var(--brand-ink)) center/2px 100% no-repeat, linear-gradient(var(--brand-ink), var(--brand-ink)) center/100% 2px no-repeat; }
+.mp-top { position: absolute; inset-block-start: 10px; inset-inline: 10px; z-index: 3; max-inline-size: 380px; }
+.mp-find { display: flex; gap: 4px; padding: 4px; border-radius: var(--radius-card); background: var(--bg-base); box-shadow: 0 2px 12px color-mix(in srgb, var(--device-glass) 35%, transparent); }
+.mp-find input { flex: 1; block-size: 48px; padding: 0 12px; border: 0; border-radius: var(--radius-control); background: none; font-size: 16px; outline-offset: -3px !important; text-overflow: ellipsis; }
+.mp-res:not(:empty) { margin-block-start: 6px; border-radius: var(--radius-card); background: var(--bg-base); overflow: auto; max-block-size: 60cqh; box-shadow: 0 2px 12px color-mix(in srgb, var(--device-glass) 35%, transparent); }
+.mp-res button { display: block; inline-size: 100%; padding: 8px 16px; border: 0; border-radius: 0; text-align: start; font-weight: 500; }
+.mp-res p { margin: 0; padding: 12px 16px; }
+.mp small { display: block; color: var(--text-secondary); font-size: 13px; font-weight: 400; }
+.mp-tools { position: absolute; inset-block-start: 76px; inset-inline-end: 10px; z-index: 2; display: grid; grid-template-columns: auto auto; gap: 6px; justify-items: stretch; }
+.mp .mp-tools button { min-inline-size: min-content; padding: 2px 6px; font-size: 13px; line-height: 1.2; hyphens: auto; }
+.mp-tools button, .mp-xy, .mp-credit { box-shadow: 0 1px 6px color-mix(in srgb, var(--device-glass) 30%, transparent); }
+.mp-xy { position: absolute; inset-block-start: 76px; inset-inline-start: 10px; z-index: 2; max-inline-size: calc(100% - 150px); padding: 5px 10px; border-radius: var(--radius-small); background: var(--bg-base); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mp-says { position: absolute; inset-block-start: 112px; inset-inline-start: 10px; z-index: 2; display: grid; grid-template-columns: minmax(0, max-content); overflow-wrap: anywhere; gap: 6px; justify-items: start; max-inline-size: calc(100% - 150px); pointer-events: none; }
+.mp-credit { direction: ltr; padding: 3px 10px; border-radius: var(--radius-small); background: var(--bg-base); font-size: 12px; }
+.mp-net, .mp-word { padding: 6px 12px; border-radius: var(--radius-small); background: var(--text-primary); color: var(--bg-base); font-size: 14px; }
+.mp-panel { position: absolute; inset-inline: 0; inset-block-end: 0; z-index: 3; display: flex; flex-direction: column; max-block-size: 52cqh; border-radius: var(--radius-card) var(--radius-card) 0 0; background: var(--bg-base); box-shadow: 0 -2px 16px color-mix(in srgb, var(--device-glass) 35%, transparent); }
+.mp-panel.tall { max-block-size: calc(100cqh - 76px); }
+.mp-panel.low .mp-body { display: none; }
+.mp .mp-grab { inline-size: 100%; min-block-size: 44px; margin-block: -10px; padding: 0; border: 0; background: none; flex: none; }
+.mp-grab i { display: block; inline-size: 44px; block-size: 5px; margin: auto; border-radius: var(--radius-pill); background: var(--border-input); }
+.mp-body { flex: 1; overflow: auto; padding: 0 16px 12px; position: relative; }
+.mp-tabs { flex: none; display: flex; gap: 4px; padding: 8px; border-block-start: 1px solid var(--border-subtle); }
+.mp .mp-tabs button { flex: 1 1 auto; min-inline-size: min-content; padding: 2px 3px; font-size: 13px; line-height: 1.2; hyphens: auto; }
+.mp h2 { margin: 2px 0 8px; font: 700 20px/1.25 var(--font-heading); overflow-wrap: anywhere; }
+.mp h3 { margin: 10px 0 6px; font: 700 16px/1.3 var(--font-heading); }
+.mp p { margin: 0 0 10px; overflow-wrap: anywhere; }
+.mp button[aria-pressed="true"] small, .mp .mp-plan.best :is(small, .pl-more) { color: var(--text-primary); }
+.mp .mp-sub { color: var(--text-secondary); font-size: 14px; }
+.mp .mp-said { padding: 10px 12px; border-radius: var(--radius-control); background: var(--brand-subtle); color: var(--text-primary); }
+.mp-row { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 10px; }
+.mp-row > * { flex: 1 1 auto; }
+.mp .mp-row > button { min-inline-size: min-content; max-inline-size: 100%; }
+.mp #mpAsk .mp-row > button:not(.mp-main) { flex-basis: 100%; text-align: start; }
+.mp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block-end: 10px; }
+.mp-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-block-end: 12px; }
+.mp label { display: block; margin-block-end: 4px; font-size: 14px; font-weight: 600; }
+.mp-inp, .mp select { inline-size: 100%; block-size: 48px; margin-block-end: 8px; padding: 0 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-base); font-size: 16px; }
+.mp-dl { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 4px 14px; margin: 0 0 10px; }
+.mp-dl dt { color: var(--text-secondary); max-inline-size: 150px; overflow-wrap: anywhere; }
+.mp-dl dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.mp-big { font-size: 24px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.mp .mp-opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; inline-size: 100%; margin-block-end: 6px; padding: 8px 14px; text-align: start; }
+.mp-opt > :last-child:not(:first-child) { flex: none; overflow-wrap: break-word; max-inline-size: 45%; text-align: end; }
+.mp-steps { list-style: none; margin: 0 0 12px; padding: 0; }
+.mp-steps li { display: flex; gap: 12px; padding: 8px 0; border-block-start: 1px solid var(--border-subtle); }
+.mp-steps li span { flex: 1; overflow-wrap: anywhere; } .mp-steps li b { flex: none; font-weight: 500; color: var(--text-secondary); }
+.mp-sign { flex: none; inline-size: 24px; block-size: 24px; }
+.mp-sign path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.mp-turn { position: absolute; inset-block-start: 10px; inset-inline: 10px; z-index: 4; display: flex; align-items: center; gap: 14px; max-inline-size: 420px; padding: 12px 16px; border-radius: var(--radius-card); background: var(--brand-primary); color: var(--on-brand); }
+.mp-turn .mp-sign { inline-size: 44px; block-size: 44px; } .mp-turn b { display: block; min-block-size: 29px; font-size: 26px; line-height: 1.1; } .mp-turn span { font-size: 17px; overflow-wrap: anywhere; }
+.mp.driving > :is(.mp-top, .mp-tools, .mp-xy, .mp-cross) { display: none; }
+.mp-puck { inline-size: 46px; block-size: 46px; pointer-events: none; } .mp-puck circle { fill: var(--on-brand); } .mp-puck path { fill: var(--brand-primary); }
+.mp .mp-unit { inline-size: 44px; block-size: 44px; padding: 7px; border: 4px solid transparent; border-radius: var(--radius-pill); display: grid; place-items: center; background: var(--brand-primary) padding-box; color: var(--on-brand); }
+.mp-unit .mp-sign { inline-size: 22px; block-size: 22px; }
+.mp-looks { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 10px; }
+.mp .mp-look { flex: 1 1 110px; overflow-wrap: anywhere; display: grid; gap: 6px; justify-items: center; align-content: start; padding: 6px 6px 8px; font-size: 13px; }
+.mp-look svg { inline-size: 100%; block-size: 56px; border-radius: var(--radius-small); }
+.mp details { border-block-start: 1px solid var(--border-subtle); } .mp summary { min-block-size: 44px; display: block; padding-block: 11px; line-height: 22px; overflow-wrap: anywhere; font-weight: 600; cursor: pointer; }
+.mp input[type="range"] { inline-size: 100%; block-size: 44px; accent-color: var(--brand-primary); }
+.mp-free { padding: 14px 16px; margin-block-end: 10px; border-radius: var(--radius-card); background: var(--brand-primary); color: var(--on-brand); } .mp-free h3 { margin: 0 0 4px; font-size: 20px; } .mp-free p { margin: 0; }
+.mp-plan { padding: 14px 0; border-block-start: 1px solid var(--border-subtle); } .mp-plan.best { margin-inline: -16px; padding: 14px 16px; border: 0; background: var(--brand-subtle); }
+.mp-plan h3 { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 6px; font-size: 18px; } .mp-plan h3 b { font-size: 28px; font-variant-numeric: tabular-nums; } .mp-plan h3 small { display: inline; font-size: 14px; }
+.mp[data-wide="true"] .mp-panel { inset-inline: 10px auto; inset-block-end: 10px; inline-size: 370px; max-block-size: calc(100cqh - 90px); border-radius: var(--radius-card); }
+.mp[data-wide="true"] .mp-top, .mp[data-wide="true"] .mp-turn { inset-inline: 10px auto; inline-size: 370px; }
+.mp[data-wide="true"] .mp-tools { inset-block-start: 10px; } .mp[data-wide="true"] .mp-xy { inset-block-start: 14px; inset-inline-start: 390px; max-inline-size: calc(100% - 540px); } .mp[data-wide="true"] .mp-says { inset-block-start: 52px; inset-inline-start: 390px; max-inline-size: calc(100% - 600px); }
+@media (prefers-reduced-motion: reduce) { .mp * { animation: none !important; transition: none !important; } }
+.mp .pl-get { font-size: 15px; } .mp .pl-head { margin: 0 0 4px; color: var(--text-primary); font-weight: 600; } .mp-body .pl-more { margin: 6px 0 0; color: var(--text-secondary); font-size: 14px; }
+.mp .pl-get ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; } .mp .pl-get li { display: flex; gap: 8px; align-items: flex-start; } .mp .pl-get li .ic { flex: none; inline-size: 18px; block-size: 18px; margin-block-start: 2px; color: var(--brand-ink); }
+.mp-line { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-block-start: 1px solid var(--border-subtle); } .mp-line > span:first-child { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; } .mp-line small, .mp-steps small { display: block; color: var(--text-secondary); }
+.mp-inp.mp-area { block-size: 112px; padding-block: 10px; }
+.mp label.mp-file { position: relative; display: flex; align-items: center; justify-content: center; min-block-size: 48px; padding: 0 16px; margin-block-end: 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); color: var(--text-primary); font-weight: 600; cursor: pointer; }
+.mp-file input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; cursor: pointer; } .mp-file:focus-within { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+[data-visit="true"] .mp-tabs { display: none; }
+.mp #mpVehicle { margin-block-end: 10px; } .mp .mp-text { white-space: pre-line; }
+.mp .mp-tools [data-act="map:me"] { grid-column: 1 / -1; }
+.mp-body > .lf-msg { margin-block-end: 12px; }
+.mp[data-contrast="true"] :is(button, input, select, textarea, details, .mp-said) { border-color: var(--text-primary); } .mp[data-contrast="true"] :is(.mp-sub, small, dt) { color: var(--text-primary); }
+.mp details > .mp-line:last-child { margin-block-end: 10px; }

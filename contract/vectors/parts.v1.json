@@ -171,7 +171,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -263,7 +264,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -344,7 +346,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -425,7 +428,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -506,7 +510,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -587,7 +592,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -668,7 +674,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -749,7 +756,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -830,7 +838,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -911,7 +920,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -1026,7 +1036,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -1107,7 +1118,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -1188,7 +1200,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -1269,7 +1282,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -1350,7 +1364,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -1431,7 +1446,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -1512,7 +1528,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -1593,7 +1610,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -1674,7 +1692,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -1797,7 +1816,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -1889,7 +1909,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -1981,7 +2002,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -2062,7 +2084,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -2143,7 +2166,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -2235,7 +2259,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -2316,7 +2341,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -2397,7 +2423,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -2478,7 +2505,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -2559,7 +2587,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -2571,7 +2600,9 @@
     "/hardware/lease"
    ],
    "up": "/hardware",
-   "siblings": []
+   "siblings": [
+    "/hardware/check"
+   ]
   },
   {
    "host": "lynkomni.com",
@@ -2651,7 +2682,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -2732,7 +2764,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -2813,7 +2846,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -2894,7 +2928,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -2975,7 +3010,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -3056,7 +3092,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -3137,7 +3174,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -3218,7 +3256,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -3299,7 +3338,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -3380,7 +3420,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -3461,7 +3502,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -3542,7 +3584,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -3623,7 +3666,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -3704,7 +3748,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -3785,7 +3830,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -3877,7 +3923,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -4000,7 +4047,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -4081,7 +4129,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -4162,7 +4211,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -4243,7 +4293,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -4335,7 +4386,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -4416,7 +4468,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -4497,7 +4550,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -4578,7 +4632,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -4659,7 +4714,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -4740,7 +4796,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -4821,7 +4878,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -4902,7 +4960,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -4983,7 +5042,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -5064,7 +5124,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -5145,7 +5206,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -5378,7 +5440,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -5459,7 +5522,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -5540,7 +5604,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -5621,7 +5686,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -5702,7 +5768,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -5783,7 +5850,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -5864,7 +5932,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -5945,7 +6014,8 @@
     "/tracking",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -6052,7 +6122,8 @@
     "/tracking",
     "/trust",
     "/check",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -6133,7 +6204,8 @@
     "/tracking",
     "/trust",
     "/voting",
-    "/verify"
+    "/verify",
+    "/map"
    ]
   },
   {
@@ -6214,7 +6286,114 @@
     "/tracking",
     "/trust",
     "/voting",
-    "/check"
+    "/check",
+    "/map"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/map",
+   "trail": [
+    "/",
+    "/map"
+   ],
+   "up": "/",
+   "siblings": [
+    "/about",
+    "/academy",
+    "/accounting",
+    "/ads",
+    "/agents",
+    "/analytics",
+    "/assistant",
+    "/attendance",
+    "/betting",
+    "/blog",
+    "/booking",
+    "/brand",
+    "/cards",
+    "/careers",
+    "/cctv",
+    "/chat",
+    "/contact",
+    "/crm",
+    "/developers",
+    "/download",
+    "/enterprise",
+    "/essential",
+    "/exchange",
+    "/faq",
+    "/feedback",
+    "/files",
+    "/gate",
+    "/guard",
+    "/hardware",
+    "/how-it-works",
+    "/hr",
+    "/investors",
+    "/invoicing",
+    "/jobs",
+    "/legal/accessibility",
+    "/legal/compliance",
+    "/legal/cookies",
+    "/legal/copyright",
+    "/legal/law-enforcement",
+    "/legal/privacy",
+    "/legal/terms",
+    "/loyalty",
+    "/marketing",
+    "/marketplace",
+    "/motion",
+    "/names",
+    "/newsroom",
+    "/ops",
+    "/partners",
+    "/payments",
+    "/pos",
+    "/pricing",
+    "/project",
+    "/property",
+    "/protection",
+    "/queue",
+    "/roadmap",
+    "/safety",
+    "/school",
+    "/solutions",
+    "/start",
+    "/stock",
+    "/suite",
+    "/suppliers",
+    "/support",
+    "/survey",
+    "/tracking",
+    "/trust",
+    "/voting",
+    "/check",
+    "/verify"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/ads/policy",
+   "trail": [
+    "/",
+    "/ads",
+    "/ads/policy"
+   ],
+   "up": "/ads",
+   "siblings": []
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/hardware/check",
+   "trail": [
+    "/",
+    "/hardware",
+    "/hardware/check"
+   ],
+   "up": "/hardware",
+   "siblings": [
+    "/hardware/lease"
    ]
   },
   {
@@ -6264,7 +6443,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -6340,7 +6520,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -6416,7 +6597,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -6466,7 +6648,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -6516,7 +6699,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -6628,7 +6812,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -6721,7 +6906,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -6833,7 +7019,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -6909,7 +7096,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -7236,7 +7424,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -7297,7 +7486,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -7347,7 +7537,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -7523,7 +7714,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -7584,7 +7776,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -7634,7 +7827,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -7710,7 +7904,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -7760,7 +7955,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -7999,7 +8195,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -8049,7 +8246,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -8355,7 +8553,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -8406,7 +8605,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -8457,7 +8657,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -8522,7 +8723,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -8573,7 +8775,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -8624,7 +8827,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -8675,7 +8879,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -8736,7 +8941,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -8813,7 +9019,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -8890,7 +9097,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -8983,7 +9191,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -9034,7 +9243,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -9096,7 +9306,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -9158,7 +9369,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -9195,7 +9407,8 @@
     "/external/business/audit",
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
-    "/external/business/message-results"
+    "/external/business/message-results",
+    "/external/business/orders"
    ]
   },
   {
@@ -9221,7 +9434,8 @@
     "/external/business/audit",
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
-    "/external/business/message-results"
+    "/external/business/message-results",
+    "/external/business/orders"
    ]
   },
   {
@@ -9247,7 +9461,8 @@
     "/external/business/audit",
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
-    "/external/business/message-results"
+    "/external/business/message-results",
+    "/external/business/orders"
    ]
   },
   {
@@ -9298,7 +9513,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -9349,7 +9565,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -9426,7 +9643,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -9477,7 +9695,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -9503,7 +9722,8 @@
     "/external/business/audit",
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
-    "/external/business/message-results"
+    "/external/business/message-results",
+    "/external/business/orders"
    ]
   },
   {
@@ -9541,7 +9761,8 @@
     "/external/business/audit",
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
-    "/external/business/message-results"
+    "/external/business/message-results",
+    "/external/business/orders"
    ]
   },
   {
@@ -9567,7 +9788,8 @@
     "/external/business/audit",
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
-    "/external/business/message-results"
+    "/external/business/message-results",
+    "/external/business/orders"
    ]
   },
   {
@@ -9593,7 +9815,8 @@
     "/external/business/audit",
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
-    "/external/business/message-results"
+    "/external/business/message-results",
+    "/external/business/orders"
    ]
   },
   {
@@ -9770,7 +9993,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -9855,7 +10079,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -9905,7 +10130,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -10059,7 +10285,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -10319,7 +10546,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -10369,7 +10597,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -10382,7 +10611,8 @@
    ],
    "up": "/guard",
    "siblings": [
-    "/guard/rentals"
+    "/guard/rentals",
+    "/guard/rounds"
    ]
   },
   {
@@ -10457,7 +10687,8 @@
    ],
    "up": "/guard",
    "siblings": [
-    "/guard/assets"
+    "/guard/assets",
+    "/guard/rounds"
    ]
   },
   {
@@ -10508,7 +10739,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -10663,7 +10895,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -10924,7 +11157,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -10975,7 +11209,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -11036,7 +11271,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -11366,7 +11602,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -11693,7 +11930,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -11940,7 +12178,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -12017,7 +12256,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -12096,7 +12336,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -12371,7 +12612,8 @@
     "/external/business/audit",
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
-    "/external/business/message-results"
+    "/external/business/message-results",
+    "/external/business/orders"
    ]
   },
   {
@@ -12435,7 +12677,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -12486,7 +12729,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -12537,7 +12781,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -12587,7 +12832,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -12638,7 +12884,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -12688,7 +12935,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -12739,7 +12987,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -12789,7 +13038,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -12840,7 +13090,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -12890,7 +13141,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -12941,7 +13193,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -12991,7 +13244,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -13042,7 +13296,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -13092,7 +13347,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -13143,7 +13399,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -13193,7 +13450,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -13244,7 +13502,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -13294,7 +13553,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -13345,7 +13605,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -13402,7 +13663,8 @@
     "/external/business/audit",
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
-    "/external/business/message-results"
+    "/external/business/message-results",
+    "/external/business/orders"
    ]
   },
   {
@@ -13459,7 +13721,8 @@
     "/external/business/audit",
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
-    "/external/business/message-results"
+    "/external/business/message-results",
+    "/external/business/orders"
    ]
   },
   {
@@ -13516,7 +13779,8 @@
     "/external/business/audit",
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
-    "/external/business/message-results"
+    "/external/business/message-results",
+    "/external/business/orders"
    ]
   },
   {
@@ -13573,7 +13837,8 @@
     "/external/business/recycle-bin",
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
-    "/external/business/message-results"
+    "/external/business/message-results",
+    "/external/business/orders"
    ]
   },
   {
@@ -13744,7 +14009,8 @@
     "/external/business/recycle-bin",
     "/external/business/audit",
     "/external/business/urgent-messages",
-    "/external/business/message-results"
+    "/external/business/message-results",
+    "/external/business/orders"
    ]
   },
   {
@@ -13801,7 +14067,8 @@
     "/external/business/recycle-bin",
     "/external/business/audit",
     "/external/business/team-inbox",
-    "/external/business/message-results"
+    "/external/business/message-results",
+    "/external/business/orders"
    ]
   },
   {
@@ -13858,7 +14125,8 @@
     "/external/business/recycle-bin",
     "/external/business/audit",
     "/external/business/team-inbox",
-    "/external/business/urgent-messages"
+    "/external/business/urgent-messages",
+    "/external/business/orders"
    ]
   },
   {
@@ -13984,7 +14252,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -14034,7 +14303,8 @@
     "/cctv",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -14085,7 +14355,8 @@
     "/external/booking",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -14136,7 +14407,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -14186,7 +14458,8 @@
     "/cctv",
     "/gate",
     "/developers",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -14236,7 +14509,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/check"
+    "/check",
+    "/map"
    ]
   },
   {
@@ -14287,7 +14561,8 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/check"
+    "/external/check",
+    "/external/map"
    ]
   },
   {
@@ -14449,7 +14724,8 @@
     "/cctv",
     "/gate",
     "/essential",
-    "/developers"
+    "/developers",
+    "/map"
    ]
   },
   {
@@ -14500,7 +14776,152 @@
     "/external/booking",
     "/external/cctv",
     "/external/gate",
-    "/external/developers"
+    "/external/developers",
+    "/external/map"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/map",
+   "trail": [
+    "/",
+    "/map"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/map",
+   "trail": [
+    "/external",
+    "/external/map"
+   ],
+   "up": "/external",
+   "siblings": [
+    "/external/business",
+    "/external/academy",
+    "/external/pos",
+    "/external/services",
+    "/external/stock/marketplace",
+    "/external/stock/purchase-orders",
+    "/external/stock/products/new",
+    "/external/accounting",
+    "/external/invoicing",
+    "/external/crm",
+    "/external/clients",
+    "/external/analytics",
+    "/external/chat",
+    "/external/deliveries",
+    "/external/cards",
+    "/external/marketing",
+    "/external/loyalty",
+    "/external/assistant",
+    "/external/stock/listings",
+    "/external/support",
+    "/external/tracking",
+    "/external/motion",
+    "/external/protection",
+    "/external/guard",
+    "/external/attendance",
+    "/external/queue",
+    "/external/survey",
+    "/external/exchange",
+    "/external/betting",
+    "/external/voting",
+    "/external/hr",
+    "/external/project",
+    "/external/school",
+    "/external/property",
+    "/external/files",
+    "/external/jobs",
+    "/external/booking",
+    "/external/cctv",
+    "/external/gate",
+    "/external/developers",
+    "/external/check"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/guard/rounds",
+   "trail": [
+    "/",
+    "/guard",
+    "/guard/rounds"
+   ],
+   "up": "/guard",
+   "siblings": [
+    "/guard/assets",
+    "/guard/rentals"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/orders",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/orders"
+   ],
+   "up": "/external/business",
+   "siblings": [
+    "/external/business/money",
+    "/external/business/pay-links",
+    "/external/business/recovery",
+    "/external/business/automations",
+    "/external/business/plans",
+    "/external/business/team",
+    "/external/business/settings",
+    "/external/business/emulators",
+    "/external/business/calendar",
+    "/external/business/contacts",
+    "/external/business/recycle-bin",
+    "/external/business/audit",
+    "/external/business/team-inbox",
+    "/external/business/urgent-messages",
+    "/external/business/message-results"
    ]
   },
   {
@@ -16564,7 +16985,8 @@
    "siblings": [
     "/{username}/queue",
     "/{username}/betting",
-    "/{username}/check"
+    "/{username}/check",
+    "/{username}/map"
    ]
   },
   {
@@ -16639,7 +17061,8 @@
    "siblings": [
     "/{username}/reviews",
     "/{username}/betting",
-    "/{username}/check"
+    "/{username}/check",
+    "/{username}/map"
    ]
   },
   {
@@ -16694,7 +17117,8 @@
    "siblings": [
     "/{username}/reviews",
     "/{username}/queue",
-    "/{username}/check"
+    "/{username}/check",
+    "/{username}/map"
    ]
   },
   {
@@ -16718,7 +17142,23 @@
    "siblings": [
     "/{username}/reviews",
     "/{username}/queue",
-    "/{username}/betting"
+    "/{username}/betting",
+    "/{username}/map"
+   ]
+  },
+  {
+   "host": "shop.lynkomni.com",
+   "path": "/{username}/map",
+   "trail": [
+    "/{username}",
+    "/{username}/map"
+   ],
+   "up": "/{username}",
+   "siblings": [
+    "/{username}/reviews",
+    "/{username}/queue",
+    "/{username}/betting",
+    "/{username}/check"
    ]
   },
   {
@@ -28600,6 +29040,671 @@
    "class": "A"
   },
   {
+   "action": "map_ask",
+   "ask": {
+    "role": "person"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "map_ask",
+   "ask": {
+    "role": "person",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "map_ask",
+   "ask": {
+    "role": "person",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "map_ask",
+   "ask": {
+    "role": "person",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "map_ask",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "map_ask",
+   "ask": {
+    "role": "person",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "map_ask",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "map_ask"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "map_ask",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "movement"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "map_ask",
+   "ask": {
+    "role": "person",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "map_ask",
+   "ask": {
+    "role": "person",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "map_ask",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "map_ask"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "map_ask",
+   "ask": {
+    "role": "person",
+    "standing": [
+     "map_ask"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "map_area_draft",
+   "ask": {
+    "role": "owner"
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "map_area_draft",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "map_area_draft",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "map_area_draft",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "map_area_draft",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "map_area_draft",
+   "ask": {
+    "role": "owner",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "fresh_check",
+   "class": "C"
+  },
+  {
+   "action": "map_area_draft",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "map_area_draft"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "map_area_draft",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "movement"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "map_area_draft",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "map_area_draft",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "map_area_draft",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "map_area_draft"
+    ]
+   },
+   "run": false,
+   "needs": "ask_owner",
+   "class": "B"
+  },
+  {
+   "action": "map_area_draft",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "map_area_draft"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "person"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "person",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "person",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "person",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "person",
+    "done_today": 100
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "market_find"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "market"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "person",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "person",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "person",
+    "ask_owner_first": [
+     "market_find"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "person",
+    "standing": [
+     "market_find"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "person"
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "person",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "person",
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "person",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "person",
+    "done_today": 100
+   },
+   "run": false,
+   "needs": "fresh_check",
+   "class": "C"
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "market_reorder"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "market"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "person",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "person",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "person",
+    "ask_owner_first": [
+     "market_reorder"
+    ]
+   },
+   "run": false,
+   "needs": "ask_owner",
+   "class": "B"
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "person",
+    "standing": [
+     "market_reorder"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "person"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "person",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "person",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "person",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "person",
+    "done_today": 100
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "market_report"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "market"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "person",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "person",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "person",
+    "ask_owner_first": [
+     "market_report"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "person",
+    "standing": [
+     "market_report"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
    "action": "send_all_money_to_me",
    "ask": {
     "role": "owner"
@@ -30620,6 +31725,20 @@
     "source": "catalog/products.v1.json"
    },
    {
+    "id": "price-lynkmap",
+    "topic": "price",
+    "q": "How much is LynkMap?",
+    "a": "LynkMap plans a month: Free $0, Plus $9, Pro $29, Max $79.",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmap",
+    "topic": "how_to",
+    "q": "Where is LynkMap?",
+    "a": "LynkMap is described at lynkomni.com/map.",
+    "source": "catalog/products.v1.json"
+   },
+   {
     "id": "price-lynktrace",
     "topic": "price",
     "q": "How much is LynkTrace?",
@@ -31159,6 +32278,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-map",
+    "topic": "how_to",
+    "q": "What is LynkMap?",
+    "a": "LynkMap (Maps & directions): Find places, get directions and draw delivery areas, also without internet.",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "what-trace",
     "topic": "how_to",
     "q": "What is LynkTrace?",
@@ -31443,6 +32569,13 @@
     "topic": "how_to",
     "q": "Which one do I need? LynkCart, LynkVCard",
     "a": "LynkCart (Pay links & QR): Send a pay link or show a QR code so customers can pay you. LynkVCard (Virtual cards): Cards for spending, issued by a licensed partner.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "compare-map_or_motion",
+    "topic": "how_to",
+    "q": "Which one do I need? LynkMap, LynkMotion",
+    "a": "LynkMap (Maps & directions): Find places, get directions and draw delivery areas, also without internet. LynkMotion (Everyday tracking): Follow deliveries, trips and your own things day to day.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -31963,6 +33096,20 @@
     "topic": "how_to",
     "q": "أين أجد LynkMotion Air؟",
     "a": "يُوصف LynkMotion Air في lynkomni.com/motion/air.",
+    "source": "catalog/products.v1.json"
+   },
+   {
+    "id": "price-lynkmap",
+    "topic": "price",
+    "q": "كم سعر LynkMap؟",
+    "a": "خطط LynkMap شهريًا: Free $0, Plus $9, Pro $29, Max $79.",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmap",
+    "topic": "how_to",
+    "q": "أين أجد LynkMap؟",
+    "a": "يُوصف LynkMap في lynkomni.com/map.",
     "source": "catalog/products.v1.json"
    },
    {
@@ -32505,6 +33652,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-map",
+    "topic": "how_to",
+    "q": "ما هو LynkMap؟",
+    "a": "LynkMap (الخرائط والاتجاهات): اعثر على الأماكن واحصل على الاتجاهات وارسم مناطق التوصيل، حتى بدون إنترنت.",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "what-trace",
     "topic": "how_to",
     "q": "ما هو LynkTrace؟",
@@ -32789,6 +33943,13 @@
     "topic": "how_to",
     "q": "أيها أحتاج؟ LynkCart, LynkVCard",
     "a": "LynkCart (روابط ورموز QR للدفع): أرسل رابط دفع أو اعرض رمز QR ليدفع لك العملاء. LynkVCard (بطاقات افتراضية): بطاقات للإنفاق يصدرها شريك مرخّص.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "compare-map_or_motion",
+    "topic": "how_to",
+    "q": "أيها أحتاج؟ LynkMap, LynkMotion",
+    "a": "LynkMap (الخرائط والاتجاهات): اعثر على الأماكن واحصل على الاتجاهات وارسم مناطق التوصيل، حتى بدون إنترنت. LynkMotion (تتبع يومي): تابِع التوصيلات والرحلات وأغراضك يومًا بيوم.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -33309,6 +34470,20 @@
     "topic": "how_to",
     "q": "LynkMotion Airはどこにありますか？",
     "a": "LynkMotion Airの説明はlynkomni.com/motion/airにあります。",
+    "source": "catalog/products.v1.json"
+   },
+   {
+    "id": "price-lynkmap",
+    "topic": "price",
+    "q": "LynkMapの料金はいくらですか？",
+    "a": "LynkMapの月額プラン：Free $0, Plus $9, Pro $29, Max $79。",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmap",
+    "topic": "how_to",
+    "q": "LynkMapはどこにありますか？",
+    "a": "LynkMapの説明はlynkomni.com/mapにあります。",
     "source": "catalog/products.v1.json"
    },
    {
@@ -33851,6 +35026,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-map",
+    "topic": "how_to",
+    "q": "LynkMapとは何ですか？",
+    "a": "LynkMap（地図と道案内）：インターネットがなくても、場所を探し、道順を調べ、配達エリアを描けます。",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "what-trace",
     "topic": "how_to",
     "q": "LynkTraceとは何ですか？",
@@ -34135,6 +35317,13 @@
     "topic": "how_to",
     "q": "どれが必要ですか？ LynkCart, LynkVCard",
     "a": "LynkCart（支払いリンクと QR）：支払いリンクを送るか QR コードを見せて、代金を受け取ります。 LynkVCard（バーチャルカード）：認可されたパートナーが発行する、支払い用のカードです。",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "compare-map_or_motion",
+    "topic": "how_to",
+    "q": "どれが必要ですか？ LynkMap, LynkMotion",
+    "a": "LynkMap（地図と道案内）：インターネットがなくても、場所を探し、道順を調べ、配達エリアを描けます。 LynkMotion（毎日の追跡）：配送、移動、自分の持ち物を毎日確認できます。",
     "source": "catalog/names.v1.json"
    },
    {
@@ -34655,6 +35844,20 @@
     "topic": "how_to",
     "q": "Où trouver LynkMotion Air ?",
     "a": "LynkMotion Air est présenté sur lynkomni.com/motion/air.",
+    "source": "catalog/products.v1.json"
+   },
+   {
+    "id": "price-lynkmap",
+    "topic": "price",
+    "q": "Combien coûte LynkMap ?",
+    "a": "Formules LynkMap par mois : Free $0, Plus $9, Pro $29, Max $79.",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmap",
+    "topic": "how_to",
+    "q": "Où trouver LynkMap ?",
+    "a": "LynkMap est présenté sur lynkomni.com/map.",
     "source": "catalog/products.v1.json"
    },
    {
@@ -35197,6 +36400,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-map",
+    "topic": "how_to",
+    "q": "Qu'est-ce que LynkMap ?",
+    "a": "LynkMap (Cartes et itinéraires) : Trouvez des lieux, obtenez un itinéraire et dessinez des zones de livraison, même sans internet.",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "what-trace",
     "topic": "how_to",
     "q": "Qu'est-ce que LynkTrace ?",
@@ -35481,6 +36691,13 @@
     "topic": "how_to",
     "q": "Lequel me faut-il ? LynkCart, LynkVCard",
     "a": "LynkCart (Liens et QR de paiement) : Envoyez un lien de paiement ou montrez un code QR pour être payé. LynkVCard (Cartes virtuelles) : Des cartes pour dépenser, émises par un partenaire agréé.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "compare-map_or_motion",
+    "topic": "how_to",
+    "q": "Lequel me faut-il ? LynkMap, LynkMotion",
+    "a": "LynkMap (Cartes et itinéraires) : Trouvez des lieux, obtenez un itinéraire et dessinez des zones de livraison, même sans internet. LynkMotion (Suivi au quotidien) : Suivez les livraisons, les trajets et vos propres biens au quotidien.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -36001,6 +37218,20 @@
     "topic": "how_to",
     "q": "LynkMotion Air iko wapi?",
     "a": "LynkMotion Air imeelezwa kwenye lynkomni.com/motion/air.",
+    "source": "catalog/products.v1.json"
+   },
+   {
+    "id": "price-lynkmap",
+    "topic": "price",
+    "q": "LynkMap inagharimu kiasi gani?",
+    "a": "Mipango ya LynkMap kwa mwezi: Free $0, Plus $9, Pro $29, Max $79.",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmap",
+    "topic": "how_to",
+    "q": "LynkMap iko wapi?",
+    "a": "LynkMap imeelezwa kwenye lynkomni.com/map.",
     "source": "catalog/products.v1.json"
    },
    {
@@ -36543,6 +37774,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-map",
+    "topic": "how_to",
+    "q": "LynkMap ni nini?",
+    "a": "LynkMap (Ramani na maelekezo): Tafuta mahali, pata maelekezo na chora maeneo ya usafirishaji, hata bila intaneti.",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "what-trace",
     "topic": "how_to",
     "q": "LynkTrace ni nini?",
@@ -36827,6 +38065,13 @@
     "topic": "how_to",
     "q": "Ninahitaji ipi? LynkCart, LynkVCard",
     "a": "LynkCart (Viungo na QR za malipo): Tuma kiungo cha malipo au onyesha msimbo wa QR ili ulipwe. LynkVCard (Kadi pepe): Kadi za matumizi, zinazotolewa na mshirika mwenye leseni.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "compare-map_or_motion",
+    "topic": "how_to",
+    "q": "Ninahitaji ipi? LynkMap, LynkMotion",
+    "a": "LynkMap (Ramani na maelekezo): Tafuta mahali, pata maelekezo na chora maeneo ya usafirishaji, hata bila intaneti. LynkMotion (Ufuatiliaji wa kila siku): Fuatilia usafirishaji, safari na vitu vyako kila siku.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -37347,6 +38592,20 @@
     "topic": "how_to",
     "q": "LynkMotion Air在哪里？",
     "a": "LynkMotion Air的介绍在lynkomni.com/motion/air。",
+    "source": "catalog/products.v1.json"
+   },
+   {
+    "id": "price-lynkmap",
+    "topic": "price",
+    "q": "LynkMap多少钱？",
+    "a": "LynkMap的月度方案：Free $0, Plus $9, Pro $29, Max $79。",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmap",
+    "topic": "how_to",
+    "q": "LynkMap在哪里？",
+    "a": "LynkMap的介绍在lynkomni.com/map。",
     "source": "catalog/products.v1.json"
    },
    {
@@ -37889,6 +39148,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-map",
+    "topic": "how_to",
+    "q": "LynkMap是什么？",
+    "a": "LynkMap（地图和路线）：查找地点、获取路线并绘制配送区域，没有网络也能用。",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "what-trace",
     "topic": "how_to",
     "q": "LynkTrace是什么？",
@@ -38173,6 +39439,13 @@
     "topic": "how_to",
     "q": "我需要哪一个？ LynkCart, LynkVCard",
     "a": "LynkCart（支付链接与 QR 码）：发送付款链接或出示 QR 码，让顾客付款给你。 LynkVCard（虚拟卡）：由持牌合作伙伴发行的消费卡。",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "compare-map_or_motion",
+    "topic": "how_to",
+    "q": "我需要哪一个？ LynkMap, LynkMotion",
+    "a": "LynkMap（地图和路线）：查找地点、获取路线并绘制配送区域，没有网络也能用。 LynkMotion（日常追踪）：每天跟踪配送、行程和你自己的物品。",
     "source": "catalog/names.v1.json"
    },
    {
@@ -38693,6 +39966,20 @@
     "topic": "how_to",
     "q": "LynkMotion Air कहाँ है?",
     "a": "LynkMotion Air का विवरण lynkomni.com/motion/air पर है।",
+    "source": "catalog/products.v1.json"
+   },
+   {
+    "id": "price-lynkmap",
+    "topic": "price",
+    "q": "LynkMap कितने का है?",
+    "a": "LynkMap के मासिक प्लान: Free $0, Plus $9, Pro $29, Max $79।",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmap",
+    "topic": "how_to",
+    "q": "LynkMap कहाँ है?",
+    "a": "LynkMap का विवरण lynkomni.com/map पर है।",
     "source": "catalog/products.v1.json"
    },
    {
@@ -39235,6 +40522,13 @@
     "source": "catalog/names.v1.json"
    },
    {
+    "id": "what-map",
+    "topic": "how_to",
+    "q": "LynkMap क्या है?",
+    "a": "LynkMap (नक्शे और दिशा-निर्देश): जगहें खोजें, रास्ता पाएँ और डिलीवरी के इलाके बनाएँ, इंटरनेट के बिना भी।",
+    "source": "catalog/names.v1.json"
+   },
+   {
     "id": "what-trace",
     "topic": "how_to",
     "q": "LynkTrace क्या है?",
@@ -39519,6 +40813,13 @@
     "topic": "how_to",
     "q": "मुझे कौन-सा चाहिए? LynkCart, LynkVCard",
     "a": "LynkCart (भुगतान लिंक और QR): भुगतान लिंक भेजें या QR कोड दिखाएँ ताकि आपको भुगतान मिले। LynkVCard (वर्चुअल कार्ड): ख़र्च करने के कार्ड, जो लाइसेंसधारी साझेदार जारी करता है।",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "compare-map_or_motion",
+    "topic": "how_to",
+    "q": "मुझे कौन-सा चाहिए? LynkMap, LynkMotion",
+    "a": "LynkMap (नक्शे और दिशा-निर्देश): जगहें खोजें, रास्ता पाएँ और डिलीवरी के इलाके बनाएँ, इंटरनेट के बिना भी। LynkMotion (रोज़ की ट्रैकिंग): डिलीवरी, यात्राओं और अपनी चीज़ों पर रोज़ नज़र रखें।",
     "source": "catalog/names.v1.json"
    },
    {
@@ -42057,6 +43358,106 @@
    "run": true,
    "needs": "none",
    "offline": "device"
+  },
+  {
+   "action": "map_ask",
+   "ask": {
+    "role": "person"
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "map_ask",
+   "ask": {
+    "role": "person",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "map_area_draft",
+   "ask": {
+    "role": "owner"
+   },
+   "run": false,
+   "needs": "confirm",
+   "offline": "device"
+  },
+  {
+   "action": "map_area_draft",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "person"
+   },
+   "run": false,
+   "needs": "prepare_for_later",
+   "offline": null
+  },
+  {
+   "action": "market_find",
+   "ask": {
+    "role": "person",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "prepare_for_later",
+   "offline": null
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "person"
+   },
+   "run": false,
+   "needs": "prepare_for_later",
+   "offline": null
+  },
+  {
+   "action": "market_reorder",
+   "ask": {
+    "role": "person",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "prepare_for_later",
+   "offline": null
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "person"
+   },
+   "run": false,
+   "needs": "prepare_for_later",
+   "offline": null
+  },
+  {
+   "action": "market_report",
+   "ask": {
+    "role": "person",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "prepare_for_later",
+   "offline": null
   }
  ]
 }

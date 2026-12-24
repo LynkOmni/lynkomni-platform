@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
+ "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
  "texts": {
   "account_menu": "Akun",
   "action_add": "Tambahkan yang pertama",
@@ -1538,6 +1538,7 @@
   "ln_answer_first": "Pilih jawaban dulu.",
   "ln_done": "Sekarang Anda mengenal layar ini. Anda bisa mengulang pelajaran kapan saja.",
   "ln_again": "Ulangi",
-  "ln_finish": "Selesai"
+  "ln_finish": "Selesai",
+  "emk_em_guard_patrol_phone": "Aplikasi patroli"
  }
 }

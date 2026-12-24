@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
+ "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
  "texts": {
   "account_menu": "חשבון",
   "action_add": "הוסיפו את הראשון",
@@ -1538,6 +1538,7 @@
   "ln_answer_first": "יש לבחור תשובה תחילה.",
   "ln_done": "עכשיו המסך הזה מוכר לך. אפשר לעבור על השיעור שוב בכל עת.",
   "ln_again": "שוב מההתחלה",
-  "ln_finish": "סיום"
+  "ln_finish": "סיום",
+  "emk_em_guard_patrol_phone": "אפליקציית הסיור"
  }
 }

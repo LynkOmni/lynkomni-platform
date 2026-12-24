@@ -262,6 +262,36 @@
    "received",
    "in_progress",
    "report_decided"
+  ],
+  "market_order": [
+   "waiting_provider",
+   "placed",
+   "accepted",
+   "prepared",
+   "ready",
+   "on_the_way",
+   "received",
+   "declined",
+   "cancelled",
+   "failed"
+  ],
+  "refund": [
+   "requested",
+   "sent_to_provider",
+   "refunded"
+  ],
+  "market_return": [
+   "asked",
+   "accepted",
+   "received",
+   "declined",
+   "cancelled"
+  ],
+  "market_problem": [
+   "raised",
+   "offered",
+   "in_progress",
+   "completed"
   ]
  }
 }

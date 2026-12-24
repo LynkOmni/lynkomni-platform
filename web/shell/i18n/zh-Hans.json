@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
+ "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
  "texts": {
   "account_menu": "账户",
   "action_add": "添加第一个",
@@ -1538,6 +1538,7 @@
   "ln_answer_first": "请先选择一个答案。",
   "ln_done": "您现在已了解此屏幕。您可以随时重新学习。",
   "ln_again": "再学一次",
-  "ln_finish": "完成"
+  "ln_finish": "完成",
+  "emk_em_guard_patrol_phone": "巡逻应用"
  }
 }

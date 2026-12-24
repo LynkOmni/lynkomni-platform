@@ -968,6 +968,11 @@
    "nfc_reader",
    "label_printer",
    "receipt_printer"
+  ],
+  "lynkmap": [
+   "tag",
+   "barcode_scanner",
+   "receipt_printer"
   ]
  },
  "planned_services": {

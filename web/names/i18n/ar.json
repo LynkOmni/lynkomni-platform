@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "e52d817718f5faa85a3acf30499ed6e1f287cd33ecf110725e5f4fb350cb6856",
+ "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
  "texts": {
   "nm_academy": "الدورات والتدريب",
   "nm_acc": "المحاسبة",
@@ -50,6 +50,7 @@
   "nm_jobs": "الوظائف والتوظيف",
   "nm_kiosk": "كشك خدمة ذاتية",
   "nm_letter": "النشرة الإخبارية",
+  "nm_map": "الخرائط والاتجاهات",
   "nm_market": "السوق",
   "nm_mesh": "ترحيل دون اتصال",
   "nm_mobile": "هاتف",

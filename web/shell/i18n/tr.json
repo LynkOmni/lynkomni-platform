@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
+ "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
  "texts": {
   "account_menu": "Hesap",
   "action_add": "İlkini ekle",
@@ -1538,6 +1538,7 @@
   "ln_answer_first": "Önce bir cevap seçin.",
   "ln_done": "Artık bu ekranı biliyorsunuz. Dersi istediğiniz zaman tekrar alabilirsiniz.",
   "ln_again": "Tekrar al",
-  "ln_finish": "Bitir"
+  "ln_finish": "Bitir",
+  "emk_em_guard_patrol_phone": "Devriye uygulaması"
  }
 }

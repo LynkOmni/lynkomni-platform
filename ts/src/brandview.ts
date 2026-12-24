@@ -6,7 +6,7 @@
 // every problem is said at once with its fix (pictureProblemsHtml); the cloud checks again, removes location and camera data and
 // shows nothing before its own scan (services/images.py). Only the cloud's answer counts.
 import { initials, palette, paletteVars, pictureProblems, cropBox, safeArea, parseColour, hexOf } from "./branding.js";
-import { scanPicture } from "./picturescan.js";
+import { fingerprintDistance, scanPicture } from "./picturescan.js";
 import { BRANDING } from "./branding.generated.js";
 import type { Palette, Mode } from "./branding.js";
 import { noticeHtml } from "./errorbox.js";
@@ -75,7 +75,7 @@ export function sniffPicture(b: Uint8Array): { format: "png" | "jpeg" | "webp" }
 }
 
 // ---- the picture rules and what is wrong ----------------------------------------------------------------------------------------
-type PicKind = "avatar" | "logo" | "cover" | "product_photo";
+export type PicKind = "avatar" | "logo" | "cover" | "product_photo" | "review_photo";
 const KIND_RULES = BRANDING.pictures.kinds as Record<string, { best: readonly number[]; min: readonly number[]; max: readonly number[]; max_bytes: number; ratio: readonly number[]; max_ratio?: number }>;
 const SCAN = BRANDING.pictures.scan;
 const FIXES = BRANDING.pictures.reasons as Record<string, string>;
@@ -109,7 +109,7 @@ export function pictureProblemsHtml(t: T, problems: readonly PicProblem[], act: 
     const fix = way === "crop" ? { label: t("bd_fix_crop"), act: `${act}:fit` } : way === "smaller" ? { label: t("bd_fix_smaller"), act: `${act}:shrink` }
       : way === "trim" ? { label: t("bd_fix_trim"), act: `${act}:trim` } : { label: t("bd_fix_picture"), focus: field };
     const also = askable && i === problems.length - 1 ? [{ label: t("bd_ask_check"), act: `${act}:ask` }] : undefined;
-    return noticeHtml(t, { level: "error", text: problemText(t, p), field, fix, ...(also ? { also, how: t("bd_how_ask") } : {}) });
+    return noticeHtml(t, { level: "error", text: problemText(t, p), ...(i ? {} : { field }), fix, ...(also ? { also, how: t("bd_how_ask") } : {}) });
   }).join("");
 }
 /** The refused picture with the places the scan found marked, so the person sees what to change. */
@@ -127,12 +127,17 @@ export function markedPictureHtml(t: T, src: string, problems: readonly PicProbl
   return `<figure class="bd-marked"><span class="bd-marked-pic">${pictureHtml(src, t("bd_marked"), `${size[0]} / ${size[1]}`)}${marks.join("")}</span><figcaption class="bd-note">${bdEsc(t("bd_marked"))}</figcaption></figure>`;
 }
 /** Check a chosen picture on the device: type from its bytes, every size rule, then LynkOmni's own scan on the small copy the host
- *  made (longest side at most scan.size). Returns every problem; an empty list means it may be sent to the cloud. */
-export function checkPicture(kind: PicKind, bytes: Uint8Array, w: number, h: number, small: { w: number; h: number; rgba: ArrayLike<number> } | null): PicProblem[] {
+ *  made (longest side at most scan.size). Returns every problem; an empty list means it may be sent to the cloud.
+ *  have: the fingerprints already added, so a double is found; its own fingerprint comes back in have.print. */
+export function checkPicture(kind: PicKind, bytes: Uint8Array, w: number, h: number, small: { w: number; h: number; rgba: ArrayLike<number> } | null, have?: { prints: readonly string[]; print?: string }): PicProblem[] {
   const s = sniffPicture(bytes);
   if ("refused" in s) return [{ reason: s.refused }];
   const out: PicProblem[] = pictureProblems(kind, w, h, bytes.length).map((p) => ({ ...p }));
-  if (small) for (const p of scanPicture(kind, small.w, small.h, small.rgba).problems) out.push({ reason: p.reason, boxes: p.boxes, size: [small.w, small.h] });
+  if (small) {
+    const r = scanPicture(kind, small.w, small.h, small.rgba);
+    for (const p of r.problems) out.push({ reason: p.reason, boxes: p.boxes, size: [small.w, small.h] });
+    if (have) { have.print = r.fingerprint; if (have.prints.some((x) => fingerprintDistance(x, r.fingerprint) <= SCAN.duplicate_bits)) out.push({ reason: "duplicate" }); }   // the same picture twice, as the cloud finds it
+  }
   return out;
 }
 /** The size a picture is made to by Make it smaller: the best size's longest side at most, keeping its shape. */

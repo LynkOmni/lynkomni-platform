@@ -571,6 +571,27 @@ def checking(stage):
     return {"plans": _r(plans), "partner_share": _r(share), "month": _r(plans + share), "assumption": True}
 
 
+# ---- MAP: LynkMap (owner approved and locked 2026-12-24) ------------------------------------------------------------------------
+# LynkMap's plans per organisation ($0/$9/$29/$79; free for people) and the map API. Shown as its OWN stream, kept OUTSIDE the agreed
+# totals until real data exists, so no agreed figure moves. EVERY number below is an ASSUMPTION, labelled as such.
+MAP_ASSUMPTIONS = {
+    "tiers": (Decimal("2"), Decimal("0.6"), Decimal("0.1")),            # Plus / Pro / Max LynkMap plans, percent of all merchants
+    "api_calls": (0, 2_000_000, 200_000_000),                           # paid map, search and route calls a month above the free ones, per stage
+    "api_mix": (Decimal("0.8"), Decimal("0.1"), Decimal("0.1")),        # map pieces, searches, routes
+}
+
+
+def mapping(stage):
+    """Monthly USD for one stage (whole dollars): LynkMap plans (price index and conversion applied) and the map API. An
+    ASSUMPTION, outside the ecosystem totals."""
+    a, i = MAP_ASSUMPTIONS, list(MERCHANTS).index(stage)
+    subs = [Decimal(MERCHANTS[stage]) * s * Decimal("0.01") * CONVERSION[stage] for s in a["tiers"]]
+    plans = sum(n * Decimal(str(p)) for n, p in zip(subs, billing.FAMILIES["lynkmap"][3][1:])) * INDEX[stage]
+    P = billing.API_PRICES
+    api = Decimal(a["api_calls"][i]) / 1000 * sum(m * P[k] for m, k in zip(a["api_mix"], ("map_tiles_per_1000_cents", "geocoding_per_1000_cents", "routing_per_1000_cents"))) / 100
+    return {"plans": _r(plans), "api": _r(api), "month": _r(plans + api), "assumption": True}
+
+
 # ---- MARKETPLACE UPDATE: LynkOmni's share of delivery fees (owner 2026-12-01, master blueprint 104.7) ------------
 # 10% of the delivery fee, only on deliveries by companies or riders signed up on LynkOmni (0% on a seller's own riders or outside
 # company), taken by the payment partner. Shown as its OWN stream, kept OUTSIDE the agreed totals until pilot data exists, so no

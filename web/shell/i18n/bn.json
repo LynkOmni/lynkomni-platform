@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
+ "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
  "texts": {
   "account_menu": "অ্যাকাউন্ট",
   "action_add": "প্রথমটি যোগ করুন",
@@ -1538,6 +1538,7 @@
   "ln_answer_first": "আগে একটি উত্তর বেছে নিন।",
   "ln_done": "এখন আপনি এই স্ক্রিনটি জানেন। যেকোনো সময় পাঠটি আবার নিতে পারেন।",
   "ln_again": "আবার নিন",
-  "ln_finish": "শেষ করুন"
+  "ln_finish": "শেষ করুন",
+  "emk_em_guard_patrol_phone": "টহল অ্যাপ"
  }
 }

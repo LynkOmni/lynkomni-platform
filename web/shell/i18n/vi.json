@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "ae5847d88b66fde2afdca6b62b02ca25ee14129e43e01d9603907c9399682b6f",
+ "source_sha256": "53d548fe3b5b5c0db62810a351a7e477b5eede5d77a7c5cdc10109dea2aa26ff",
  "texts": {
   "account_menu": "Tài khoản",
   "action_add": "Thêm mục đầu tiên",
@@ -1538,6 +1538,7 @@
   "ln_answer_first": "Hãy chọn một câu trả lời trước.",
   "ln_done": "Giờ bạn đã biết màn hình này. Bạn có thể học lại bất cứ lúc nào.",
   "ln_again": "Học lại",
-  "ln_finish": "Kết thúc"
+  "ln_finish": "Kết thúc",
+  "emk_em_guard_patrol_phone": "Ứng dụng tuần tra"
  }
 }

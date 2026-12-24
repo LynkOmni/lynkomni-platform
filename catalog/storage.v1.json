@@ -258,6 +258,51 @@
    "status": "in_use"
   },
   {
+   "id": "map",
+   "place": "local_storage",
+   "key": "lynkomni.map.v1",
+   "kind": "your_choice",
+   "owner": "web/emulators/map-app/app.ts",
+   "keep": "until_cleared",
+   "max_bytes": 256,
+   "cleared": "clear_my_settings",
+   "synced": true,
+   "hosts": [
+    "app.lynkomni.com"
+   ],
+   "status": "in_use"
+  },
+  {
+   "id": "map_mine",
+   "place": "local_storage",
+   "key": "lynkomni.map.mine.v1",
+   "kind": "your_choice",
+   "owner": "web/emulators/map-app/app.ts",
+   "keep": "until_cleared",
+   "max_bytes": 8192,
+   "cleared": "clear_my_settings",
+   "synced": false,
+   "hosts": [
+    "app.lynkomni.com"
+   ],
+   "status": "in_use"
+  },
+  {
+   "id": "map_areas",
+   "place": "local_storage",
+   "key": "lynkomni.map.areas.v1",
+   "kind": "your_choice",
+   "owner": "web/emulators/map-app/app.ts",
+   "keep": "until_cleared",
+   "max_bytes": 32768,
+   "cleared": "clear_my_settings",
+   "synced": false,
+   "hosts": [
+    "app.lynkomni.com"
+   ],
+   "status": "in_use"
+  },
+  {
    "id": "books",
    "place": "local_storage",
    "key": "lynkomni.books.v1*",
@@ -303,21 +348,6 @@
    "status": "in_use"
   },
   {
-   "id": "easy_reading",
-   "place": "local_storage",
-   "key": "lynkomni.reading.v1",
-   "kind": "your_choice",
-   "owner": "ts/src/readaloud.ts",
-   "keep": "until_cleared",
-   "max_bytes": 16,
-   "cleared": "clear_my_settings",
-   "synced": false,
-   "hosts": [
-    "*"
-   ],
-   "status": "in_use"
-  },
-  {
    "id": "saved_posts",
    "place": "local_storage",
    "key": "lynkomni.blog.saved.v1",
@@ -329,6 +359,21 @@
    "synced": false,
    "hosts": [
     "account.lynkomni.com"
+   ],
+   "status": "in_use"
+  },
+  {
+   "id": "easy_reading",
+   "place": "local_storage",
+   "key": "lynkomni.reading.v1",
+   "kind": "your_choice",
+   "owner": "ts/src/readaloud.ts",
+   "keep": "until_cleared",
+   "max_bytes": 16,
+   "cleared": "clear_my_settings",
+   "synced": false,
+   "hosts": [
+    "*"
    ],
    "status": "in_use"
   }

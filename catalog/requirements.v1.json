@@ -21,7 +21,8 @@
   "lynksupport",
   "lynksafety",
   "lynkfaq",
-  "lynkstatus"
+  "lynkstatus",
+  "lynkmarket"
  ],
  "steps": [
   {
@@ -954,7 +955,7 @@
    "doors": [],
    "step": 11,
    "text": "Demand forecasts, MRP, safety stock, lead times, lot sizing and planner workbench",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "PLN-002",
@@ -966,7 +967,7 @@
    ],
    "step": 11,
    "text": "Freight cost allocation, landed cost and carrier invoice reconciliation",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "WH-001",
@@ -1000,7 +1001,7 @@
    "doors": [],
    "step": 11,
    "text": "Directed put-away and picking, waves, handling units, labels and dispatch",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "MFG-001",
@@ -1032,7 +1033,7 @@
    "doors": [],
    "step": 11,
    "text": "Engineering revisions, change orders and effectivity",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "EAM-001",
@@ -1044,7 +1045,7 @@
    ],
    "step": 11,
    "text": "Equipment, maintenance plans, work orders, spares and downtime; costs through finance",
-   "status": "due"
+   "status": "accepted"
   },
   {
    "id": "PRJ-001",
@@ -3494,8 +3495,8 @@
     "MFG-003",
     "EAM-001"
    ],
-   "status": "due",
-   "report": null
+   "status": "passed",
+   "report": "ts/test/johnny_stk02.test.ts; project doc claude/lynkomni-stk02-test.md"
   },
   {
    "id": "PLT-01",
@@ -6431,6 +6432,266 @@
    "report": "ts/test/johnny_sen_more.test.ts; project doc claude/lynkomni-location-tasks.md"
   },
   {
+   "id": "MAP-01",
+   "title": "Across a city with no internet, a wrong turn, and the map says how old it is",
+   "does": "Across a city with no internet, a wrong turn, and the map says how old it is",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-02",
+   "title": "A house with no street name",
+   "does": "A house with no street name",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-03",
+   "title": "A 40 ton truck, a low bridge and a weak one",
+   "does": "A 40 ton truck, a low bridge and a weak one",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-04",
+   "title": "A motorbike way that a car cannot take",
+   "does": "A motorbike way that a car cannot take",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-05",
+   "title": "The road floods during the trip",
+   "does": "The road floods during the trip",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-06",
+   "title": "Sixty stops, three vans, time windows",
+   "does": "Sixty stops, three vans, time windows",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-07",
+   "title": "An electric van that must charge once",
+   "does": "An electric van that must charge once",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-08",
+   "title": "A tunnel and a covered car park",
+   "does": "A tunnel and a covered car park",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-09",
+   "title": "A jammed position, and a phone pretending to be elsewhere",
+   "does": "A jammed position, and a phone pretending to be elsewhere",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-10",
+   "title": "Coordinates in four forms agree to one metre",
+   "does": "Coordinates in four forms agree to one metre",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-11",
+   "title": "A road over a border that closes at night",
+   "does": "A road over a border that closes at night",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-12",
+   "title": "A trip over the date line",
+   "does": "A trip over the date line",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-13",
+   "title": "100,000 units on one screen",
+   "does": "100,000 units on one screen",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-14",
+   "title": "Replay of a disputed delivery",
+   "does": "Replay of a disputed delivery",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-15",
+   "title": "Late by twenty minutes, and told before the customer asks",
+   "does": "Late by twenty minutes, and told before the customer asks",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-16",
+   "title": "One parcel by truck, plane and motorbike, with LynkTrace beside it",
+   "does": "One parcel by truck, plane and motorbike, with LynkTrace beside it",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-17",
+   "title": "Fuel gone at a stop nobody knows",
+   "does": "Fuel gone at a stop nobody knows",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-18",
+   "title": "A blind person walks by voice, and a wheelchair is never sent to steps",
+   "does": "A blind person walks by voice, and a wheelchair is never sent to steps",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-19",
+   "title": "A basic phone finds a clinic",
+   "does": "A basic phone finds a clinic",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-20",
+   "title": "A wrong road is reported, checked by someone else, corrected, and can be undone",
+   "does": "A wrong road is reported, checked by someone else, corrected, and can be undone",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
    "id": "SUP-01",
    "title": "Sixty requests waiting on Monday morning are given in the fair order, and no helper gets more than five",
    "does": "Sixty requests waiting on Monday morning are given in the fair order, and no helper gets more than five",
@@ -8721,6 +8982,266 @@
    "proves": [],
    "status": "passed",
    "report": "tests/test_johnny_fil.py; project doc claude/lynkomni-lynkfiles-tasks.md"
+  },
+  {
+   "id": "MRK-01",
+   "title": "Twenty thousand listings in 200 shops, and money never moves one",
+   "does": "Twenty thousand listings in 200 shops, and money never moves one",
+   "products": [
+    "lynkmarket"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMarket alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
+   "id": "MRK-02",
+   "title": "One order, however often the button is tapped",
+   "does": "One order, however often the button is tapped",
+   "products": [
+    "lynkmarket"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMarket alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
+   "id": "MRK-03",
+   "title": "Three left and ten people",
+   "does": "Three left and ten people",
+   "products": [
+    "lynkmarket"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMarket alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
+   "id": "MRK-04",
+   "title": "Money that arrives too late goes back",
+   "does": "Money that arrives too late goes back",
+   "products": [
+    "lynkmarket"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMarket alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
+   "id": "MRK-05",
+   "title": "A week of food from three shops, to the cent",
+   "does": "A week of food from three shops, to the cent",
+   "products": [
+    "lynkmarket"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMarket alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
+   "id": "MRK-06",
+   "title": "A matched rider, and who pays what",
+   "does": "A matched rider, and who pays what",
+   "products": [
+    "lynkmarket"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMarket alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
+   "id": "MRK-07",
+   "title": "Nobody collects a parcel by guessing",
+   "does": "Nobody collects a parcel by guessing",
+   "products": [
+    "lynkmarket"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMarket alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
+   "id": "MRK-08",
+   "title": "A shop asleep costs the buyer nothing",
+   "does": "A shop asleep costs the buyer nothing",
+   "products": [
+    "lynkmarket"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMarket alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
+   "id": "MRK-09",
+   "title": "No item is ever paid back twice",
+   "does": "No item is ever paid back twice",
+   "products": [
+    "lynkmarket"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMarket alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
+   "id": "MRK-10",
+   "title": "A dispute is settled by a person who is neither side",
+   "does": "A dispute is settled by a person who is neither side",
+   "products": [
+    "lynkmarket"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMarket alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
+   "id": "MRK-11",
+   "title": "The return rule of the day it was bought",
+   "does": "The return rule of the day it was bought",
+   "products": [
+    "lynkmarket"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMarket alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
+   "id": "MRK-12",
+   "title": "A parcel that never comes",
+   "does": "A parcel that never comes",
+   "products": [
+    "lynkmarket"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMarket alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
+   "id": "MRK-13",
+   "title": "Reviews that can be believed",
+   "does": "Reviews that can be believed",
+   "products": [
+    "lynkmarket"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMarket alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
+   "id": "MRK-14",
+   "title": "Coffee every month until it costs too much",
+   "does": "Coffee every month until it costs too much",
+   "products": [
+    "lynkmarket"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMarket alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
+   "id": "MRK-15",
+   "title": "Price drops told once, and only to those who asked",
+   "does": "Price drops told once, and only to those who asked",
+   "products": [
+    "lynkmarket"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMarket alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
+   "id": "MRK-16",
+   "title": "A wedding list shared with two hundred guests",
+   "does": "A wedding list shared with two hundred guests",
+   "products": [
+    "lynkmarket"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMarket alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
+   "id": "MRK-17",
+   "title": "What a shop may know about its buyers",
+   "does": "What a shop may know about its buyers",
+   "products": [
+    "lynkmarket"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMarket alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
+   "id": "MRK-18",
+   "title": "Shopping by asking and by picture",
+   "does": "Shopping by asking and by picture",
+   "products": [
+    "lynkmarket"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMarket alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
+   "id": "MRK-19",
+   "title": "Everyone tries what is not theirs",
+   "does": "Everyone tries what is not theirs",
+   "products": [
+    "lynkmarket"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMarket alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
+  },
+  {
+   "id": "MRK-20",
+   "title": "A year of a marketplace with every cent in its place",
+   "does": "A year of a marketplace with every cent in its place",
+   "products": [
+    "lynkmarket"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMarket alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_mrk.py; project doc claude/lynkomni-lynkmarket-tasks.md"
   }
  ]
 }
