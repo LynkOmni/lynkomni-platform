@@ -387,10 +387,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-23",
-   "fingerprint": "960a5231e32fbbe009bb8d104104954f11df9c5ac0c5325693e04b00f7b97b6b",
+   "date": "2026-12-24",
+   "fingerprint": "07eaeb2727b3ba8bab1c92c8638986b4c6bead0cdbe7ccba8c74d42c9fbbb4cf",
    "retranslated": 0,
-   "texts": 218
+   "texts": 220
   },
   "permissions": {
    "checks": [
@@ -429,10 +429,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-22",
-   "fingerprint": "8252b6644ba9f4e59b606d4e100bf597be804fa440b2c26f377cf805bd52b13c",
-   "retranslated": 2,
-   "texts": 307
+   "date": "2026-12-24",
+   "fingerprint": "e9918ae0eb6ca5bfe72c771f9b311486bc24c31b004b0da4273321d69202ce8c",
+   "retranslated": 6,
+   "texts": 406
   },
   "pos": {
    "checks": [
@@ -514,9 +514,9 @@
     "voice"
    ],
    "date": "2026-12-24",
-   "fingerprint": "01d8ac839f2486c259250756084fa11251abf66232fb10a4a9bf2b1086247744",
-   "retranslated": 1,
-   "texts": 1493
+   "fingerprint": "635384797f0ebb51664183c97b7783c6987fb49adfb97ebeaf11c9c9c1da8809",
+   "retranslated": 8,
+   "texts": 1534
   },
   "status-page": {
    "checks": [
@@ -528,9 +528,9 @@
     "voice"
    ],
    "date": "2026-12-24",
-   "fingerprint": "c9fb5c9861f8829e6ecc631acd4f8ab697274944601bc47e66ee2bf51bcc3102",
+   "fingerprint": "4367d1c8d77a38e7866d9a71b3c2e807a77a85bfb6a8ef7a479e075068d2bc36",
    "retranslated": 0,
-   "texts": 90
+   "texts": 102
   },
   "stock-scanner": {
    "checks": [

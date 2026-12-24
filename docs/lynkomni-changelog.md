@@ -8,6 +8,7 @@ Contract version 24 (Lynk Build M): names of places that change, cancelled signa
 - A signature request that ends because the sender stopped it, or its file changed or was deleted, now shows as Cancelled on its tracker. Before, it stayed on Sent.
 - The trackers of support cases, safety reports, LynkMarket orders, refunds, returns and problems are part of the contract.
 - Patrol rounds and LynkCheck's events join the next version, when their sessions hand them over.
+- Found while joining the pieces: LynkAssist's quality desk could not switch off help in LynkMarket or LynkMap; now it can. Fourteen French texts were corrected, and the French records of four word packs are current again.
 
 ## v0.318.0 (2026-12-24)
 A new company or branch goes live (lane M5, PLT-01; enterprise step 11).
