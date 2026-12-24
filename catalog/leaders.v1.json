@@ -2636,6 +2636,20 @@
      "where": "services/check_codes.py batch, item, recall"
     },
     {
+     "id": "papers_and_badges",
+     "leader": "None found on its public pages",
+     "lynkomni": "Papers that end take the mark away that very day, badges with a changing code, access reviews and inspections",
+     "built": true,
+     "where": "services/check_papers.py"
+    },
+    {
+     "id": "sealed_tenders",
+     "leader": "None found on its public pages",
+     "lynkomni": "Sealed bids nobody can open before closing, and draws anyone can work out again",
+     "built": true,
+     "where": "core/checksealed.py, services/check_sealed.py"
+    },
+    {
      "id": "flow_builder",
      "leader": "A flow editor and dynamic flows",
      "lynkomni": "Not yet: flows built from steps without code, for each country, with templates, practice mode and risk levels",
@@ -2729,10 +2743,22 @@
    ],
    "tasks_target": 20,
    "johnny_tasks": [
+    "CHK-01",
+    "CHK-02",
+    "CHK-03",
     "CHK-04",
+    "CHK-05",
+    "CHK-06",
+    "CHK-07",
+    "CHK-08",
     "CHK-09",
     "CHK-10",
-    "CHK-16"
+    "CHK-11",
+    "CHK-12",
+    "CHK-13",
+    "CHK-15",
+    "CHK-16",
+    "CHK-19"
    ],
    "status": "building",
    "compared": "2026-12-24"

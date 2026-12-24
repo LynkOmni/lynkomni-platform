@@ -20,7 +20,8 @@
  },
  "record": {
   "id": "LOVER",
-  "note": "A check that needs a record keeps it as a verification record (LOVER-, core/ids.py VER); a check inside another service keeps that service's own record"
+  "note": "A check that needs a record keeps it as a verification record (LOVER-, core/ids.py VER); a check inside another service keeps that service's own record",
+  "kept": "records_months of the plan, or longer where a country's reviewed rule says so"
  },
  "groups": [
   "people",
@@ -360,6 +361,44 @@
    "billed": "codes_per_month",
    "status": "built",
    "code": "services/check_codes.py CheckCodes, core/checkcodes.py"
+  },
+  {
+   "id": "child.pick_up",
+   "service": "lynkcheck",
+   "group": "people",
+   "what": "A child leaves with someone the parent named and who was checked; anyone else waits while staff ask a parent",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "named": "passed",
+    "ask_parent": "please_check"
+   },
+   "billed": "cases_per_month",
+   "status": "built",
+   "code": "services/check_papers.py CheckPapers.may_take"
+  },
+  {
+   "id": "thing.inspection",
+   "service": "lynkcheck",
+   "group": "things",
+   "what": "An inspection of equipment, a vehicle, premises, food safety, a pump or a scale",
+   "how": "own",
+   "partner": null,
+   "consent": "merchant",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "passed": "passed",
+    "not_passed": "not_passed",
+    "overdue": "not_passed",
+    "waiting": "waiting"
+   },
+   "billed": "cases_per_month",
+   "status": "built",
+   "code": "services/check_papers.py CheckPapers.item_state"
   }
  ],
  "planned": [
@@ -382,12 +421,6 @@
    "build_section": "5"
   },
   {
-   "id": "thing.inspection",
-   "group": "things",
-   "what": "Inspections of equipment, vehicles, premises, food safety, pumps and scales; vehicles and property through partners",
-   "build_section": "7"
-  },
-  {
    "id": "message.origin",
    "group": "things",
    "what": "Is this really from them? for messages, links, QR codes and agents",
@@ -398,6 +431,12 @@
    "group": "things",
    "what": "A software helper's proof of who it acts for, what it may do, its limits and its end date",
    "build_section": "11"
+  },
+  {
+   "id": "thing.register",
+   "group": "things",
+   "what": "Vehicles, property and professional licences through official registers and partners",
+   "build_section": "7B"
   }
  ],
  "emulators": {
@@ -543,7 +582,8 @@
     "how": "partner",
     "good_months": 24,
     "partner": "check_identity",
-    "sensitive": false
+    "sensitive": false,
+    "service": "check_identity"
    },
    {
     "id": "over_age",
@@ -551,14 +591,16 @@
     "how": "partner",
     "good_months": 24,
     "partner": "check_identity",
-    "says": "yes_or_no"
+    "says": "yes_or_no",
+    "service": "check_identity"
    },
    {
     "id": "address",
     "subject": "person",
     "how": "partner",
     "good_months": 12,
-    "partner": "check_identity"
+    "partner": "check_identity",
+    "service": "check_identity"
    },
    {
     "id": "right_to_work",
@@ -566,14 +608,16 @@
     "how": "partner",
     "good_months": 12,
     "partner": "six_background_checks",
-    "sensitive": true
+    "sensitive": true,
+    "service": "hr_checks"
    },
    {
     "id": "qualification",
     "subject": "person",
     "how": "partner",
     "good_months": 60,
-    "partner": "six_background_checks"
+    "partner": "six_background_checks",
+    "service": "hr_checks"
    },
    {
     "id": "reference",
@@ -589,7 +633,8 @@
     "good_months": 12,
     "partner": "six_background_checks",
     "sensitive": true,
-    "law": true
+    "law": true,
+    "service": "hr_checks"
    },
    {
     "id": "child_clearance",
@@ -598,7 +643,8 @@
     "good_months": 12,
     "partner": "six_background_checks",
     "sensitive": true,
-    "law": true
+    "law": true,
+    "service": "hr_checks"
    },
    {
     "id": "vouched",
@@ -613,7 +659,8 @@
     "subject": "business",
     "how": "partner",
     "good_months": 12,
-    "partner": "check_registry"
+    "partner": "check_registry",
+    "service": "check_registry"
    },
    {
     "id": "owners",
@@ -621,7 +668,8 @@
     "how": "partner",
     "good_months": 12,
     "partner": "check_registry",
-    "sensitive": true
+    "sensitive": true,
+    "service": "check_registry"
    },
    {
     "id": "licence",
@@ -642,14 +690,16 @@
     "subject": "business",
     "how": "partner",
     "good_months": 12,
-    "partner": "check_registry"
+    "partner": "check_registry",
+    "service": "check_registry"
    },
    {
     "id": "bank_account",
     "subject": "business",
     "how": "partner",
     "good_months": 12,
-    "partner": "check_bank_account"
+    "partner": "check_bank_account",
+    "service": "check_bank_account"
    },
    {
     "id": "screening",
@@ -657,7 +707,8 @@
     "how": "partner",
     "good_months": 3,
     "partner": "supplier_screening",
-    "sensitive": true
+    "sensitive": true,
+    "service": "supplier_screening"
    }
   ],
   "templates": {
@@ -800,5 +851,79 @@
    "share": "check_partner_share_bps",
    "rule": "The partner's price and LynkOmni's share are shown and agreed before the step, paid by whoever the business set, and taken only when the partner did the check. LynkOmni pays nothing. Above the business's cap a paid step waits for an owner or manager who did not ask."
   }
+ },
+ "papers": {
+  "rule": "A paper counts from the day a person who is not its holder accepted it until the day it ends. The mark goes on that very day, for that holder only, and comes back when a new paper is accepted. Only the paper's digest, its kind and its days are kept here; the file stays in LynkFiles.",
+  "kinds": [
+   "driving_licence",
+   "insurance",
+   "vehicle_papers",
+   "permit",
+   "work_permit",
+   "child_clearance",
+   "professional_licence",
+   "food_hygiene",
+   "tax_paper",
+   "other"
+  ],
+  "remind_days": [
+   30,
+   14,
+   7,
+   1
+  ],
+  "refuse": [
+   "unclear",
+   "expired",
+   "wrong_paper",
+   "not_theirs",
+   "other"
+  ]
+ },
+ "badges": {
+  "rule": "A badge shows a code that changes, so a picture of it is worth nothing after a minute. Anyone can ask whether this person works here today and gets yes or no, never more. It stops at once when the person leaves, their role changes or a paper they need ends.",
+  "change_seconds": 30,
+  "late_steps": 1,
+  "length": 6,
+  "kinds": [
+   "staff",
+   "rider",
+   "agent",
+   "guard",
+   "inspector",
+   "press"
+  ]
+ },
+ "access": {
+  "rule": "Every quarter each manager says who still needs each access. No answer pauses it with a notice, never deletes it, and a person restores it. Nobody confirms their own access.",
+  "answer_days": 14
+ },
+ "inspections": {
+  "rule": "An inspector who does not run the item answers every line, adds a picture where the line asks for it and signs. One line that is not right means not passed until it is looked at again. On the day it is due and not done, the item says Inspection overdue.",
+  "kinds": [
+   "equipment",
+   "vehicle",
+   "premises",
+   "food_safety",
+   "pump",
+   "scale",
+   "fire_safety",
+   "other"
+  ],
+  "remind_days": [
+   14,
+   3
+  ]
+ },
+ "pick_up": {
+  "rule": "A child leaves only with someone the parent named and who was checked. Anyone else waits while staff ask a parent; it is never an accusation, and nothing about the child is in an event."
+ },
+ "sealed": {
+  "rule": "A bid is locked on the bidder's own device and the key is in three parts: two of the named openers and LynkOmni, which gives its part only after closing time. Every bidder gets a signed receipt when the bid arrives. At the opening the whole list and the key are shown, so every bidder can check that no bid was added, changed, lost or opened early.",
+  "openers_least": 2
+ },
+ "draws": {
+  "rule": "Before entries close, the draw's secret is fixed by its digest. After they close, the secret, the entries and the witnesses' own words decide the order together, and anyone can work it out again. Nobody, LynkOmni included, can choose who wins.",
+  "witness_least": 1
  }
 }

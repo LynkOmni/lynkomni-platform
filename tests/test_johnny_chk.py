@@ -3,6 +3,8 @@ import unittest
 
 from core import checkcodes as C
 from core import checkcases as K
+from core import checksealed as Z
+from services import sealing
 from tests.test_check_cases import Desk
 from tests.test_check_codes import D, T0, Shop
 
@@ -128,6 +130,74 @@ class Cases(Desk):
             same = i % 5 < 2; c = self.go(f"u{i}", signs=["recent_sim_change"] if same else [], marks={"device": self.k.mark(self.m, "one phone" if same else f"phone {i}"), "face": self.k.mark(self.m, "one face" if same else f"face {i}")}); self.answer(c); ids.append(c)
         [g] = self.k.together(self.m, "reviewer"); self.assertEqual((len(g["cases"]), g["shared"]), (40, ["device", "face"])); x = self.k.figures(self.m, "owner"); self.assertEqual((x["passed"], x["review"], x["not_passed"]), (62, 38, 0))
         self.assertEqual(self.k.see(self.m, "r", "reviewer", ids[6], now=T0)["signs"], ["recent_sim_change", "shared_device", "shared_face"]); o = self.shop("other.bank", "Other Bank"); self.assertNotEqual(self.k.mark(o, "one phone"), self.k.mark(self.m, "one phone")); self.assertEqual(self.k.together(o, "owner"), [])
+
+
+class Papers(Desk):
+    def setUp(self): super().setUp(); self.r = self.p.check_papers
+
+    def paper(self, who, kind, until): self.r.decide(self.m, "office", "manager", self.r.add(self.m, who, kind, "ab", until, who), True, day=0)
+
+    def test_chk05_800_riders_whose_papers_end(self):
+        """Licences of riders 1 to 40 and insurance of riders 31 to 50 end on day 30: 50 riders stop that day. Licences of 41 to 60 end on day 45: 10 more stop.
+        Reminders in days 0 to 29: 60 papers at 30, 14, 7 and 1 days = 240, and the 20 licences of day 45 at 30 days = 20. Together 260."""
+        R = range(1, 801); self.r.need(self.m, "owner", "rider", ["driving_licence", "insurance", "vehicle_papers"]); badge = {}
+        for i in R:
+            w = f"r{i}"; self.r.join(self.m, w, "rider"); badge[i] = self.r.badge(self.m, "manager", w, "rider"); self.paper(w, "driving_licence", 30 if i <= 40 else 45 if i <= 60 else 400); self.paper(w, "insurance", 30 if 31 <= i <= 50 else 400); self.paper(w, "vehicle_papers", 400)
+        told = 0
+        for d in range(30): x = self.r.day(self.m, d); told += len(x["remind"]); self.assertEqual(x["gone"], [])
+        self.assertEqual(told, 260); self.assertEqual(self.r.day(self.m, 29)["remind"], []); works = lambda d: [i for i in R if self.r.works_here(badge[i], self.r.face(badge[i], T0), d, T0 + 5)["yes"]]
+        self.assertEqual(len(works(29)), 800); x = self.r.day(self.m, 30); self.assertEqual([g["holder"] for g in x["gone"]], sorted(f"r{i}" for i in range(1, 51))); self.assertEqual(works(30), list(range(51, 801)))
+        self.assertEqual(next(g for g in x["gone"] if g["holder"] == "r35")["lacks"], ["driving_licence", "insurance"]); [self.paper(f"r{i}", "driving_licence", 400) for i in range(1, 11)]; self.assertEqual(len(self.r.day(self.m, 31)["back"]), 10)
+        [self.r.day(self.m, d) for d in range(32, 45)]; self.assertEqual(len(self.r.day(self.m, 45)["gone"]), 10); self.assertEqual(len(works(45)), 750); self.assertEqual(len(self.of("CheckMarkRemoved")), 60)      # 800 - 50 + 10 - 10
+
+    def test_chk08_a_school_term(self):
+        """60 staff: one clearance ends on day 40 of the term. Three people come for one child: only the one a parent named and who was checked takes the child."""
+        self.r.need(self.m, "owner", "school_staff", ["child_clearance"])
+        for i in range(60): self.r.join(self.m, f"t{i}", "school_staff"); self.paper(f"t{i}", "child_clearance", 40 if i == 7 else 300)
+        self.assertEqual(self.r.day(self.m, 1)["gone"], []); self.assertEqual([g["holder"] for g in self.r.day(self.m, 40)["gone"]], ["t7"]); self.assertFalse(self.r.marked(self.m, "t7", 40)); self.assertEqual(sum(self.r.marked(self.m, f"t{i}", 40) for i in range(60)), 59)
+        with self.assertRaises(PermissionError): self.r.decide(self.m, "t7", "manager", self.r.add(self.m, "t7", "child_clearance", "cd", 400, "t7"), True)                      # nobody clears themselves
+        c = self.go("gran"); self.answer(c); self.r.named(self.m, "child-1", "mother", ["gran", "neighbour"]); take = lambda who: self.r.may_take(self.m, "child-1", who, T0 + 99)
+        self.assertEqual([(take(w)["result"], take(w)["acts_alone"]) for w in ("gran", "neighbour", "stranger")], [("passed", True), ("please_check", False), ("please_check", False)])
+        self.k.refuse("visitor", self.ask("visitor")["check"], T0); self.assertNotIn("child-1", str([e["payload"] for e in self.p.c.store.since(self.m)]))
+
+    def test_chk11_corrected_results(self):
+        """A survey result of 62% was 58%, and a vote of 1,204 to 1,189 was 1,204 to 1,198: the old links say Replaced, why, and where the new one is."""
+        old = [self.c.issue(self.m, "result", {"title": "Staff survey", "total": "62%"}, now=T0), self.c.issue(self.m, "result", {"title": "Board vote", "total": "1204 / 1189"}, now=T0)]; new = [self.c.replace(self.m, "owner", x["code"], "corrected", {"title": t, "total": v}, now=T0 + D) for x, t, v in zip(old, ("Staff survey", "Board vote"), ("58%", "1204 / 1198"))]
+        for o, n in zip(old, new):
+            r = self.c.check(o["page"], now=T0 + 2 * D); self.assertEqual((r["result"], r["native"], r["reason"], r["to"]), ("not_passed", "replaced", "corrected", n["page"])); self.assertEqual(self.c.check(r["to"], now=T0 + 2 * D)["result"], "passed")
+        self.assertEqual(self.c.check(new[1]["code"], now=T0 + 2 * D)["facts"]["total"], "1204 / 1198")
+
+    def test_chk12_who_sees_what_and_who_still_needs_it(self):
+        """120 accesses: Ada answers for 70 and ends 4 of them; Ben answers 41 of his 50. Kept 66 + 41 = 107, ended 4, paused 9: 120."""
+        north, south = self.go("ana", branch="north"), self.go("ben", branch="south"); [self.answer(c, "unclear") for c in (north, south)]; self.k.add_picture(south, "identity", "vault:pic", T0); see = lambda role, c, b=None: self.k.see(self.m, "x", role, c, b, T0)
+        see("manager", north, "north")
+        with self.assertRaises(PermissionError): see("manager", south, "north")
+        for role in ("support", "staff"):
+            with self.assertRaises(PermissionError): see(role, south)
+            with self.assertRaises(PermissionError): self.k.picture(self.m, "sue", role, south, "identity", T0)
+        self.assertEqual(self.k.picture(self.m, "rita", "reviewer", south, "identity", T0), "vault:pic"); self.k.decide(self.m, "rita", "reviewer", south, True, "matches", T0)
+        with self.assertRaises(PermissionError): self.k.picture(self.m, "sam", "reviewer", south, "identity", T0)                                                            # the case is over: the picture is closed
+        self.assertEqual((len(self.k.looks), sum(l["seen"] for l in self.k.looks)), (8, 2)); self.assertEqual([x["check"] for x in self.k.desk(self.m, "reviewer", "north")], [north]); self.assertEqual(self.k.tick(T0 + 30 * D)["pictures"], 1)
+        a = [self.r.grant(self.m, "owner", f"s{i}", "books", "ada" if i < 70 else "ben") for i in range(120)]; q = self.r.open_round(self.m, "owner", 0); [self.r.answer(q, "ada", x, i >= 4) for i, x in enumerate(a[:70])]; [self.r.answer(q, "ben", x, True) for x in a[70:111]]
+        with self.assertRaises(PermissionError): self.r.answer(q, "ada", a[115], True)
+        with self.assertRaises(ValueError): self.r.close_round(q, 13)
+        self.assertEqual(self.r.close_round(q, 14), {"kept": 107, "ended": 4, "paused": 9})
+        with self.assertRaises(PermissionError): self.r.restore(self.m, "s115", "manager", a[115])
+        self.r.restore(self.m, "ada", "manager", a[115]); self.assertEqual(sum(x["state"] == "on" for x in self.r.access.values()), 108)
+
+    def test_chk19_a_tender_with_35_sealed_bids(self):
+        """35 bidders, one of whom sends a second bid: 36 boxes, 35 that count. The 36th bidder comes one second late. Bid i is 100,000 + 1,000 x i; the least is 101,000."""
+        z = self.p.check_sealed; close = T0 + 10 * D; tid, parts = z.tender(self.m, "owner", "School roof", close, ["ama", "kofi", "esi"], now=T0); lock = lambda words: sealing.seal(words.encode(), bytes.fromhex(z.tenders[tid]["public"]))
+        got = [z.bid(tid, f"b{i}", lock(f"b{i}: {100_000 + 1000 * i}"), T0 + i) for i in range(1, 36)]; again = z.bid(tid, "b9", lock("b9: 108500"), close - 1); self.assertEqual(z.bid(tid, "b36", lock("b36: 1"), close), {"refused": "closed"})
+        self.assertNotIn("CheckCodeIssued", [e["type"] for e in self.p.c.store.since(self.m)])                                                                             # nobody hears that bids came
+        with self.assertRaises(PermissionError): z.give(tid, "ama", parts["ama"]["kofi"], "kofi", close - 1)
+        with self.assertRaises(PermissionError): z.give(tid, "eve", "00" * 32, "kofi", close)
+        z.give(tid, "ama", parts["ama"]["kofi"], "kofi", close)
+        with self.assertRaises(ValueError): z.give(tid, "kofi", parts["kofi"]["esi"], "ama", close)                                                                         # the wrong part opens nothing
+        z.give(tid, "esi", parts["esi"]["ama"], "ama", close); show = z.give(tid, "ama", parts["ama"]["esi"], "esi", close + 60)
+        self.assertEqual((len(show["rows"]), len(show["counts"])), (36, 35)); count = {show["bids"][b].split(":")[0]: int(show["bids"][b].split(": ")[1]) for b in show["counts"]}; self.assertEqual((min(count.values()), count["b9"], sum(count.values())), (101_000, 108_500, 4_129_500))      # 35 x 100,000 + 1,000 x 630 = 4,130,000, less 500
+        self.assertEqual(Z.opening_problems(show, [*got, again]), []); self.assertEqual(self.c.check(got[3]["code"], {"file": Z.digest(got[3]["bid"], got[3]["box"], str(got[3]["at"]))}, now=close + 99)["result"], "passed")
+        lost = {**show, "rows": show["rows"][1:]}; self.assertEqual(Z.opening_problems(lost, got), ["chain", f"receipt:{got[0]['bid']}"]); changed = {**show, "bids": {**show["bids"], got[4]["bid"]: "b5: 1"}}; self.assertEqual(Z.opening_problems(changed), [f"bid:{got[4]['bid']}"])
 
 
 if __name__ == "__main__": unittest.main()

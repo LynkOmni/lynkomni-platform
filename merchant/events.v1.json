@@ -1164,6 +1164,40 @@
     "since_day"
    ],
    "note": "A partner is down: its checks went to the next one or wait. Never the partner's name. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckMarkRemoved": {
+   "written_by": "cloud",
+   "payload": [
+    "group",
+    "kinds",
+    "day"
+   ],
+   "note": "A mark went on the day a paper it needs ended: the group and the kinds of paper, never whose. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckAccessReviewed": {
+   "written_by": "cloud",
+   "payload": [
+    "kept",
+    "ended",
+    "paused"
+   ],
+   "note": "An access review round closed: counts only. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckTenderSet": {
+   "written_by": "cloud",
+   "payload": [
+    "tender",
+    "closes"
+   ],
+   "note": "A tender with sealed bids opened for bids. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckTenderOpened": {
+   "written_by": "cloud",
+   "payload": [
+    "tender",
+    "bids"
+   ],
+   "note": "The bids were opened after closing time: how many counted. Moves into the contract with LynkCheck's contract version."
   }
  }
 }

@@ -51,7 +51,7 @@ class CheckCases:
 
     def _doing(s, several, country, step):
         """Who can do this step here, in order; from the plan that has it, the next one takes over when the first is down."""
-        got = [p for p in s.partners.get(country, []) if step in p["prices"]] if regions.enabled(country, K.STEPS[step]["partner"]) else []
+        got = [p for p in s.partners.get(country, []) if step in p["prices"]] if regions.enabled(country, K.STEPS[step]["service"]) else []
         return got if several else got[:1]
 
     # ---- flows

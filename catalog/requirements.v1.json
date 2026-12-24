@@ -6948,9 +6948,100 @@
    "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
   },
   {
+   "id": "CHK-01",
+   "title": "A bank with 5,000 customers in 12 countries",
+   "does": "Each country's own steps; three countries have no partner yet.",
+   "products": [
+    "lynkcheck"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCheck alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_chk.py; project doc claude/lynkomni-lynkcheck-tasks.md"
+  },
+  {
+   "id": "CHK-02",
+   "title": "A check done for a job is used again for a home",
+   "does": "One identity check, two businesses, one ID that expires.",
+   "products": [
+    "lynkcheck"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCheck alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_chk.py; project doc claude/lynkomni-lynkcheck-tasks.md"
+  },
+  {
+   "id": "CHK-03",
+   "title": "A company with three layers of owners",
+   "does": "Three people in control, one of whom does not pass.",
+   "products": [
+    "lynkcheck"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCheck alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_chk.py; project doc claude/lynkomni-lynkcheck-tasks.md"
+  },
+  {
    "id": "CHK-04",
    "title": "Two thousand receipts checked on a kiosk with no internet",
    "does": "2,000 receipts, one altered by 5,000 and one cancelled after the kiosk lost the internet.",
+   "products": [
+    "lynkcheck"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCheck alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_chk.py; project doc claude/lynkomni-lynkcheck-tasks.md"
+  },
+  {
+   "id": "CHK-05",
+   "title": "800 riders whose papers end",
+   "does": "Licences and insurance ending on two days, with reminders, badges and renewals.",
+   "products": [
+    "lynkcheck"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCheck alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_chk.py; project doc claude/lynkomni-lynkcheck-tasks.md"
+  },
+  {
+   "id": "CHK-06",
+   "title": "200 job candidates in 6 countries",
+   "does": "A record check only where it is lawful; one candidate disputes the result.",
+   "products": [
+    "lynkcheck"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCheck alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_chk.py; project doc claude/lynkomni-lynkcheck-tasks.md"
+  },
+  {
+   "id": "CHK-07",
+   "title": "A tenant withdraws half-way",
+   "does": "One step done, one at the partner, one not done.",
+   "products": [
+    "lynkcheck"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCheck alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_chk.py; project doc claude/lynkomni-lynkcheck-tasks.md"
+  },
+  {
+   "id": "CHK-08",
+   "title": "A school term",
+   "does": "60 staff clearances, one ending mid-term, and three people who come for one child.",
    "products": [
     "lynkcheck"
    ],
@@ -6987,9 +7078,74 @@
    "report": "tests/test_johnny_chk.py; project doc claude/lynkomni-lynkcheck-tasks.md"
   },
   {
+   "id": "CHK-11",
+   "title": "A survey result and a vote are corrected",
+   "does": "The old links lead to the corrected results with the reason.",
+   "products": [
+    "lynkcheck"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCheck alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_chk.py; project doc claude/lynkomni-lynkcheck-tasks.md"
+  },
+  {
+   "id": "CHK-12",
+   "title": "Who sees what, and who still needs it",
+   "does": "Two branches, a closed picture and 120 accesses reviewed.",
+   "products": [
+    "lynkcheck"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCheck alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_chk.py; project doc claude/lynkomni-lynkcheck-tasks.md"
+  },
+  {
+   "id": "CHK-13",
+   "title": "A person deletes their checks",
+   "does": "Three finished checks, one of which the law keeps for a year.",
+   "products": [
+    "lynkcheck"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCheck alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_chk.py; project doc claude/lynkomni-lynkcheck-tasks.md"
+  },
+  {
+   "id": "CHK-15",
+   "title": "One phone and one face across 40 sign-ups",
+   "does": "100 sign-ups, 40 of them connected.",
+   "products": [
+    "lynkcheck"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCheck alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_chk.py; project doc claude/lynkomni-lynkcheck-tasks.md"
+  },
+  {
    "id": "CHK-16",
    "title": "A medicine maker labels half a million packs",
    "does": "40 batches of 12,500, one label copied 3,000 times, one batch recalled.",
+   "products": [
+    "lynkcheck"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCheck alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_chk.py; project doc claude/lynkomni-lynkcheck-tasks.md"
+  },
+  {
+   "id": "CHK-19",
+   "title": "A tender with 35 sealed bids",
+   "does": "36 boxes, one late bid, two openers and a lost row.",
    "products": [
     "lynkcheck"
    ],
