@@ -4,6 +4,7 @@ Every decision the owner made, newest first. Lines are never deleted: a changed 
 
 | Date | Decision | Applied in |
 |---|---|---|
+| 2026-12-24 | Owner, 22:04 ("restructure all properly so everything is channelled to a session if not already and nothing is left out"; as given in pull request #467): the open work is shared out again. LynkJobs goes to M2; LynkCCTV, LynkGate, LynkStation, LynkExchange, LynkPOS and LynkVCard to M5; LynkRewards, LynkMPay and LynkRecover to M3; LynkMesh to M4; LynkDriver to M1; translation testing and the language waves to E. | v0.374.0 |
 | 2026-12-24 | Lynk Build M, following blueprint 93 (owner, 26 November 2026): no advert places in section 7B. LynkTrace's and LynkMotion's staff, riders, drivers, crews and pilots never see adverts; stop boards, a passenger's own page and listings on a planned route stay the platform's places. | v0.371.0 |
 | 2026-12-24 | Lynk Build M, on lane M4's findings: LynkMotion's screens draw their map only on LynkMap's map part; the receiver of a parcel never sees an outside carrier's page, whose address must be https; two different people at LynkOmni approve each delivery company; LynkOmni never calls a rescue service by itself, it tells people that a person must. | v0.366.0 to v0.370.0 |
 | 2026-12-24 | Owner, 15:44 to 15:47 (as given in pull request #461): adding a provider is easy in the Partner Hub, every means of connecting is offered for every kind of provider, across all services, in sections by service with one for general use. | v0.320.0 |

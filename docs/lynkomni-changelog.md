@@ -2,6 +2,18 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.374.0 (2026-12-24)
+Who builds what: one list for all sessions (owner, 22:04; #467).
+- Every piece still to build has its build session, and a check fails when a piece, a section or a service has none.
+
+## v0.373.0 (2026-12-24)
+LynkBlog and LynkFeedback have passed their comparison with the leader (#466).
+- Every gap built and 20 tasks each, with reports.
+
+## v0.372.0 (2026-12-24)
+Two counts on the map read rightly with one, in every language (Lynk Build E, #465).
+- The French map texts were compared with a second, separate translation.
+
 ## v0.371.0 (2026-12-24)
 LynkTrace's rider phone (lane M4).
 - The rider signs in with their own PIN, reads each label while loading, takes the cash that is due, reads the seal and hands over with the receiver's own code, or says what went wrong and what happens next. A recalled parcel is never loaded, and after five wrong codes a person at the shop helps.
