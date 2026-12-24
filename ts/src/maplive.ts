@@ -50,7 +50,7 @@ export class LiveMap {
   private links: { digest: string; place: string; ends: number; by: string; views: number; off: boolean }[] = [];
   private sharing: { id: string; who: string; ends: number; at: LocPlace | null; t: number; off: boolean; meet: string | null }[] = [];
   private meets: { id: string; asked: string[]; yes: Set<string>; ends: number; by: string }[] = [];
-  private hidden = new Set<string>();
+  readonly hidden = new Set<string>();
   readonly log: { t: number; by: string; did: string; what: string }[] = [];
   private n = 0;
   style: { choice: (typeof MAP_REG.styles)[number] | null } = { choice: null };

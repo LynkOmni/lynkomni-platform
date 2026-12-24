@@ -35258,7 +35258,7 @@
     "id": "what-map",
     "topic": "how_to",
     "q": "Qu'est-ce que LynkMap ?",
-    "a": "LynkMap (Cartes et itinéraires) : Trouvez des lieux, obtenez un itinéraire et dessinez des zones de livraison, même sans Internet.",
+    "a": "LynkMap (Cartes et itinéraires) : Trouvez des lieux, obtenez un itinéraire et dessinez des zones de livraison, même sans internet.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -35552,7 +35552,7 @@
     "id": "compare-map_or_motion",
     "topic": "how_to",
     "q": "Lequel me faut-il ? LynkMap, LynkMotion",
-    "a": "LynkMap (Cartes et itinéraires) : Trouvez des lieux, obtenez un itinéraire et dessinez des zones de livraison, même sans Internet. LynkMotion (Suivi au quotidien) : Suivez les livraisons, les trajets et vos propres biens au quotidien.",
+    "a": "LynkMap (Cartes et itinéraires) : Trouvez des lieux, obtenez un itinéraire et dessinez des zones de livraison, même sans internet. LynkMotion (Suivi au quotidien) : Suivez les livraisons, les trajets et vos propres biens au quotidien.",
     "source": "catalog/names.v1.json"
    },
    {

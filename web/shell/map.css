@@ -86,3 +86,7 @@
 .mp-file input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; cursor: pointer; } .mp-file:focus-within { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 [data-visit="true"] .mp-tabs { display: none; }
 .mp #mpVehicle { margin-block-end: 10px; } .mp .mp-text { white-space: pre-line; }
+.mp .mp-tools [data-act="map:me"] { grid-column: 1 / -1; }
+.mp-body > .lf-msg { margin-block-end: 12px; }
+.mp[data-contrast="true"] :is(button, input, select, textarea, details, .mp-said) { border-color: var(--text-primary); } .mp[data-contrast="true"] :is(.mp-sub, small, dt) { color: var(--text-primary); }
+.mp details > .mp-line:last-child { margin-block-end: 10px; }

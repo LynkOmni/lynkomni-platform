@@ -20,7 +20,7 @@ import { loadPrefs } from "../../../ts/src/soundprefs.js";
 import { MapView } from "../../../ts/src/mapview.js";
 
 declare const DATA: Build & { map: { currency: string; tiers: string[]; cents: number[]; features: TierFeatures[] | null; yearMonths: number; best: string; apiFree: number; api: [string, number][] } };
-const STAGES = ["explore", "place", "style", "route", "border", "guide", "lost", "arrived", "track", "unit", "team", "areas", "day", "sales", "files", "shop", "visit", "check", "changes", "plans"] as const;
+const STAGES = ["explore", "place", "style", "route", "border", "located", "noplace", "guide", "lost", "arrived", "track", "unit", "team", "areas", "day", "sales", "files", "shop", "visit", "check", "changes", "plans"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "explore", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -38,7 +38,7 @@ const sayAloud = (text: string): boolean => { if (!("speechSynthesis" in window)
 const V = new MapView({
   t: (k, v) => t(k, v), esc, locale: () => C.locale(), lang: () => `${S.lang}/${S.country}`, dark: () => S.dark, online: () => S.online, now: () => Math.floor(Date.now() / 1000), pictures: MS_PICTURES, font: "Inter, sans-serif",
   still: () => matchMedia("(prefers-reduced-motion: reduce)").matches, home: () => { const p = C.pack(); return { country: p.sample ? "" : p.code, zone: p.tz }; },
-  facts: (cc) => { const p = DATA.packs[cc]; return p ? { currency: p.currency, tz: p.tz, name: p.name, locale: p.locale } : null; }, keep: keepMap, voice: { on: () => KEPT["voice"] !== "0", set: (on) => { keepMap("voice", on ? "1" : "0"); if (!on && "speechSynthesis" in window) window.speechSynthesis.cancel(); }, say: sayAloud }, kept: (k) => KEPT[k] ?? null,
+  facts: (cc) => { const p = DATA.packs[cc]; return p ? { currency: p.currency, tz: p.tz, name: p.name, locale: p.locale } : null; }, keep: keepMap, voice: { on: () => KEPT["voice"] !== "0", set: (on) => { keepMap("voice", on ? "1" : "0"); if (!on && "speechSynthesis" in window) window.speechSynthesis.cancel(); }, say: sayAloud }, kept: (k) => KEPT[k] ?? null, store: (k, v) => keepValue(`lynkomni.map.${k}.v1`, v === "[]" ? null : v), stored: (k) => keptValue(`lynkomni.map.${k}.v1`),
   plans: () => ({ currency: DATA.map.currency, best: DATA.map.best, year_months: DATA.map.yearMonths, list: DATA.map.tiers.map((tier, i) => ({ tier, name: t(`ws_tier_${tier}`), cents: DATA.map.cents[i]!, gives: DATA.map.features ? whatYouGetHtml(DATA.map.features, DATA.map.tiers, i, t, C.locale(), icon) : "" })),
     api: [{ name: t("mp_dev_free"), price: t("mp_dev_calls", { n: num(DATA.map.apiFree) }) }, ...DATA.map.api.map(([k, c]) => ({ name: t(k === "tiles" ? "mp_dev_tiles" : k === "find" ? "mp_dev_find" : "mp_dev_route"), price: t("mp_per", { price: usd(c), n: num(1000) }) }))] }),
 }, { world: MS_WORLD, towns: MS_TOWNS, names: MS_NAMES, roads: MS_ROADS, streets: MS_STREETS, made: "2026-12-24" });

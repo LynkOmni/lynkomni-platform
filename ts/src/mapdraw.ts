@@ -18,7 +18,7 @@ export interface MpAreaIn { c: "land" | "sea" | "park" | "building"; rings: read
 export interface MpLabelIn { at: LocPlace; name: string; kind: "country" | "city" | "area"; size: number }
 export interface MpPin { id: string; at: LocPlace; name?: string; chosen?: boolean; colour?: string; n?: number; turn?: number }
 export interface MpPicture { w: number; h: number; data: Uint8ClampedArray }
-export interface MpOver { route?: readonly LocPlace[]; trail?: readonly LocPlace[]; areas?: readonly { pts: readonly LocPlace[]; colour?: string }[]; pins?: readonly MpPin[]; me?: { at: LocPlace; turn: number | null; acc_m: number; estimated?: boolean } | null; news?: readonly LocPlace[]; grid?: boolean; grid_words?: { equator: string; prime: string }; night_at?: number | null; picture?: MpPicture | null; quick?: boolean; credit?: boolean }
+export interface MpOver { route?: readonly LocPlace[]; trail?: readonly LocPlace[]; areas?: readonly { pts: readonly LocPlace[]; colour?: string }[]; pins?: readonly MpPin[]; me?: { at: LocPlace; turn: number | null; acc_m: number; estimated?: boolean } | null; news?: readonly LocPlace[]; grid?: boolean; grid_words?: { equator: string; prime: string }; night_at?: number | null; picture?: MpPicture | null; quick?: boolean; credit?: boolean; /** Stronger edges and names, for low sight and bright sun. */ bold?: boolean }
 
 const DR = Math.PI / 180, TILE = 512, MX = (lon: number): number => (lon / 1e6 + 180) / 360;
 const MY = (lat: number): number => { const s = Math.sin(Math.max(-85.0511, Math.min(85.0511, lat / 1e6)) * DR); return 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); };
@@ -227,12 +227,12 @@ export function mpDraw(g: CanvasRenderingContext2D, city: MpScene, c: MpCam, sty
   const main = world && z >= 4 ? world.near(box).map((i) => world.lines[i]!).filter((l) => hit(l.box)) : []; let roads = 0;
   for (const edge of [true, false]) for (const cl of [3, 2, 1, 0] as const) {
     const w = edge ? mpRoadWidth(cl, z).edge : mpMainWidth(cl, z); if (w < 0.15 || (o.quick && ball && cl > 0)) continue;
-    g.strokeStyle = edge ? P.case : z < 11 && cl > 1 ? P.edge : cl < 2 ? P.main : P.mid; const n = strokes(main.filter((l) => l.c === cl).map((l) => ({ rings: l.rings, off: turnOf(l.box) })), w); if (!edge) roads += n;
+    g.strokeStyle = edge ? (o.bold ? P.txt : P.case) : z < 11 && cl > 1 ? P.edge : cl < 2 ? P.main : P.mid; const n = strokes(main.filter((l) => l.c === cl).map((l) => ({ rings: l.rings, off: turnOf(l.box) })), w); if (!edge) roads += n;
   }
   const vis = z < 8 ? [] : city.near(box).map((i) => city.lines[i]!).filter((l) => hit(l.box));
   for (const edge of [true, false]) for (const cl of [4, 3, 2, 1, 0] as const) {
     const w = mpRoadWidth(cl, z)[edge ? "edge" : "fill"]; if (w < 0.15) continue;
-    g.strokeStyle = edge ? P.case : cl < 2 ? P.main : cl < 4 ? P.mid : P.min;
+    g.strokeStyle = edge ? (o.bold ? P.txt : P.case) : cl < 2 ? P.main : cl < 4 ? P.mid : P.min;
     const n = strokes(vis.filter((l) => l.c === cl).map((l) => ({ rings: l.rings, off: turnOf(l.box) })), w); if (!edge) roads += n;
   }
   if (z >= 14.5) { g.beginPath(); let n = 0; for (const l of vis) if (l.c === "path" && trace(l.rings, turnOf(l.box), false)) n++; if (n) { g.setLineDash([4, 4]); g.strokeStyle = P.edge; g.lineWidth = 1.6; g.stroke(); g.setLineDash([]); roads += n; } }
@@ -242,7 +242,7 @@ export function mpDraw(g: CanvasRenderingContext2D, city: MpScene, c: MpCam, sty
 
   // ---- names: the most important first, never one over another
   const taken: [number, number, number, number][] = [], free = (b: [number, number, number, number]): boolean => { if (b[0] < 2 || b[1] < 2 || b[2] > c.w - 2 || b[3] > c.h - 2 || taken.some((t) => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1])) return false; taken.push(b); return true; };
-  const ink = (px: number, weight = 500): void => { g.font = `${weight} ${px}px ${font}`; g.textBaseline = "middle"; g.lineWidth = 2.8; g.strokeStyle = P.halo; g.fillStyle = P.txt; };
+  const ink = (px: number, weight = 500): void => { g.font = `${o.bold ? 700 : weight} ${o.bold ? px + 1 : px}px ${font}`; g.textBaseline = "middle"; g.lineWidth = o.bold ? 4 : 2.8; g.strokeStyle = P.halo; g.fillStyle = P.txt; };
   for (const p of o.pins ?? []) { const q = e.at(p.at); if (q) taken.push([q.x - 14, q.y - 36, q.x + 14, q.y + 4]); }
   g.textAlign = "center";
   g.textAlign = "center";

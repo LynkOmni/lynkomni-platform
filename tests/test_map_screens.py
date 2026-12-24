@@ -90,5 +90,37 @@ class TwentyTasksOnTheScreen(unittest.TestCase):
         self.assertEqual(len(set(done)), 20)
 
 
+class WhenLocationIsOff(unittest.TestCase):
+    """MAP-21 on the real screen: with location off everything but guidance works and nothing is asked; each reason has its own words; the
+    real position guides, and a rough one never does. Positions are given to the browser as a phone would."""
+    def page(self, b, geo=None, allow=True):
+        c = b.new_context(viewport={"width": 1100, "height": 900}, permissions=["geolocation"] if allow and geo else [], geolocation=geo); c.set_offline(True)
+        pg = c.new_page(); pg.goto(PAGE.as_uri() if hasattr(PAGE, "as_uri") else "file://" + str(PAGE)); pg.wait_for_selector("#screen .mp-body h2"); pg.wait_for_timeout(600)
+        act = lambda a: (pg.evaluate("a=>document.querySelector(`#screen [data-act=\"${a}\"]`).click()", a), pg.wait_for_timeout(500))
+        txt = lambda q: " ".join(pg.evaluate("q=>[...document.querySelectorAll(q)].map(e=>e.innerText).join(' ')", q).split())
+        return c, pg, act, txt
+
+    def test_the_map_works_without_a_position_and_guides_with_one(self):
+        from playwright.sync_api import sync_playwright
+        me = lambda pg: pg.evaluate("()=>{const s=document.querySelector('#mp-from');s.value='@me';s.dispatchEvent(new Event('change',{bubbles:true}))}")
+        with sync_playwright() as p:
+            b = p.chromium.launch(args=["--no-sandbox"])
+            # location switched off on the device: the browser allows it, the device has none
+            c, pg, act, txt = self.page(b); pg.evaluate("()=>{navigator.permissions.query=async()=>({state:window.on?'granted':'prompt'});navigator.geolocation.getCurrentPosition=(a,e)=>{window.asked=(window.asked||0)+1;window.on=1;e({code:2})}}")
+            pg.fill("#mp-q", "Westlands"); pg.wait_for_timeout(300); act("map:hit:0"); self.assertIn("Westlands", txt(".mp-body h2")); act("map:tab:route"); self.assertIn("Start navigation", txt(".mp-body"))
+            act("map:tab:explore"); act("map:tab:explore"); act("map:fly:-1284100,36821900,14.4"); pg.wait_for_timeout(1800); act("map:x-area"); self.assertRegex(txt("#mpSaved"), r"Roads: \d+"); self.assertIsNone(pg.evaluate("window.asked||null")); self.assertEqual(txt(".pm-ask"), "")
+            act("map:tab:route"); me(pg); pg.wait_for_timeout(300); self.assertIn("To show what is near you", txt(".pm-ask")); pg.evaluate("document.querySelector('[data-pm=not_now]').click()"); pg.wait_for_timeout(300); self.assertIn("was not given your position", txt(".mp-body .lf-msg"))
+            act("map:me"); pg.evaluate("document.querySelector('[data-pm=continue]').click()"); pg.wait_for_timeout(400); self.assertIn("Location is off on this device", txt(".mp-body .lf-msg")); self.assertIn("Start navigation", txt(".mp-body")); c.close()
+            # a rough position finds what is near and never guides; the route stays, and a good one starts it
+            c, pg, act, txt = self.page(b, {"latitude": -1.299, "longitude": 36.816, "accuracy": 900}); act("map:me"); pg.wait_for_timeout(800); self.assertIn("Good for places near you, not for navigation", txt(".mp-body .lf-msg"))
+            act("map:tab:route"); me(pg); pg.wait_for_timeout(800); act("map:nav"); self.assertIn("too rough to guide you", txt(".mp-body .lf-msg")); self.assertFalse(pg.is_visible(".mp-turn"))
+            c.set_geolocation({"latitude": -1.299, "longitude": 36.816, "accuracy": 8}); pg.wait_for_timeout(1500); self.assertTrue(pg.is_visible(".mp-turn"))
+            left = []
+            for la, lo in ((-1.298617, 36.815303), (-1.297643, 36.815077), (-1.297231, 36.816067)): c.set_geolocation({"latitude": la, "longitude": lo, "accuracy": 8}); pg.wait_for_timeout(1300); left.append(txt(".mp-turn"))
+            self.assertIn("Haile Selassie Avenue", left[-1]); self.assertGreaterEqual(len(set(left)), 2, left)
+            c.set_geolocation({"latitude": -1.2972, "longitude": 36.816, "accuracy": 900}); pg.wait_for_timeout(1300); self.assertIn("Your route stays ready", txt(".mp-body")); self.assertTrue(pg.is_visible(".mp-turn")); c.close()
+            c, pg, act, txt = self.page(b); act("map:me"); pg.wait_for_timeout(500); self.assertIn("may not use your location", txt(".mp-body .lf-msg")); c.close(); b.close()
+
+
 if __name__ == "__main__":
     unittest.main()

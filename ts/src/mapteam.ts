@@ -17,6 +17,7 @@ import type { LocPlace } from "./location.js";
 export const MT_PAGES = ["team", "areas", "day", "sales", "files", "shop", "check", "changes", "visit"] as const;
 type Page = (typeof MT_PAGES)[number]; type Tx = (k: string, v?: Record<string, string | number>) => string;
 export interface MtHost {
+  more?: () => string;
   t: Tx; esc: (s: string) => string; locale: () => string; now: () => number; money: (at: LocPlace) => string; live: LiveMap; city: () => MlRoads; km: (m: number) => string; long: (s: number) => string; clock: (p: LocPlace, t: number) => string;
   btn: (act: string, text: string, o?: { main?: boolean; on?: boolean; id?: string }) => string; field: (id: string, label: string, hint: string) => string; select: (id: string, label: string, list: readonly (readonly [string, string])[], value: string) => string; typed: Record<string, string>; warn: () => string; show: (pts: readonly LocPlace[]) => void; offset: (p: LocPlace) => number; view: () => { south: number; west: number; north: number; east: number; w: number; h: number }; read: (text: string) => { m: number | null; s: number | null; numbers: number[]; at: LocPlace | null; name: string };
 }
@@ -61,7 +62,7 @@ export class MapTeam {
   private asked_at: LocPlace | null = null;
   html(): string {
     if (this.page === "visit") return this.visitHtml();
-    const said = this.said ? `<p role="status" class="mp-said">${this.h.esc(this.said)}</p>` : "", body = this.page === "team" ? this.teamHtml() : this.page === "areas" ? this.areasHtml() : this.page === "day" ? this.dayHtml() : this.page === "sales" ? this.salesHtml() : this.page === "files" ? this.filesHtml() : this.page === "shop" ? this.shopHtml() : this.page === "check" ? this.checkHtml() : this.changesHtml();
+    const said = this.said ? `<p role="status" class="mp-said">${this.h.esc(this.said)}</p>` : "", body = this.page === "team" ? this.teamHtml() : this.page === "areas" ? this.areasHtml() : this.page === "day" ? this.dayHtml() : this.page === "sales" ? this.salesHtml() : this.page === "files" ? this.filesHtml() : this.page === "shop" ? this.shopHtml() : this.page === "check" ? this.checkHtml() + (this.h.more?.() ?? "") : this.changesHtml();
     return `<h2>${this.X(`mp_k_${this.page}`)}</h2>${said}${body}<div class="mp-row">${this.h.btn("w-page:", this.h.t("mp_all"))}</div>`;
   }
   // ---- very many vehicles: counted once each and drawn as numbers, never as a hundred thousand signs

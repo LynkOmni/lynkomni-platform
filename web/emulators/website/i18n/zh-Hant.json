@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "7fa6c40b73796ce41894dffb4b62c33adccf7565ad4a3c4555a2d2bcd9f85b34",
+ "source_sha256": "71838fab2420f2d16b923bf26d37857e401520ff56c97f08f44af7fa87af745a",
  "texts": {
   "seo_desc_www-about": "LynkOmni 幫您用一個應用管理生意、資金和生活，無論線上還是離線。由 CruxOmni Group 打造。",
   "seo_desc_www-ads": "這裡的廣告與螢幕的主題相匹配，絕不與正在觀看的人相匹配。",
@@ -216,6 +216,8 @@
   "ws_ck_kind_your_choice_about": "它們記住你做過的選擇，讓你在這台裝置上不必重做。清除我的設定會刪除它們。",
   "ws_ck_lead": "LynkOmni 不追蹤任何人，所以沒有 Cookie 橫幅。以下是 LynkOmni 在你裝置上保存的全部內容及原因。",
   "ws_ck_map": "您的地圖顏色、距離單位和語音選擇",
+  "ws_ck_map_areas": "您為沒有網路時儲存的地圖區域",
+  "ws_ck_map_mine": "您在地圖上的地點和清單",
   "ws_ck_menu_pins": "您在長選單中固定的專案",
   "ws_ck_menu_seen": "您是否已關閉選單按字母順序排列的通知及其圓點",
   "ws_ck_names_brackets": "簡明說法是否一直顯示在產品名稱旁",

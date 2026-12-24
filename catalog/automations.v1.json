@@ -5198,7 +5198,7 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "ts/src/mapnames.ts tick"
+   "implemented_by": "services/map_cloud.py names_follow"
   },
   {
    "id": "map-names-due",
@@ -5215,7 +5215,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "ts/src/mapnames.ts stale"
+   "implemented_by": "services/map_cloud.py names_due"
   },
   {
    "id": "map-address-draft",
@@ -5232,7 +5232,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "ts/src/mapnames.ts follow"
+   "implemented_by": "services/map_cloud.py address_draft"
   },
   {
    "id": "map-road-news-fade",
@@ -5249,7 +5249,7 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "ts/src/mapnet.ts mpNews"
+   "implemented_by": "services/map_cloud.py road_fade"
   },
   {
    "id": "map-new-way",
@@ -5266,7 +5266,7 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "ts/src/mapnet.ts hear"
+   "implemented_by": "services/map_cloud.py new_way"
   },
   {
    "id": "map-share-ends",
@@ -5274,7 +5274,7 @@
    "build_section": "7B",
    "family": "lynkmap",
    "min_tier": "free",
-   "trigger": "schedule:minute",
+   "trigger": "schedule:minutely",
    "action": "End a shared position or a meeting by itself at the time the person chose",
    "level": "auto",
    "assist": null,
@@ -5283,7 +5283,7 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "ts/src/maplive.ts whereIs"
+   "implemented_by": "services/map_cloud.py share_ends"
   },
   {
    "id": "map-corrections-due",
@@ -5300,7 +5300,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "ts/src/maplive.ts correct"
+   "implemented_by": "services/map_cloud.py corrections_due"
   },
   {
    "id": "map-area-refresh",
@@ -5308,7 +5308,7 @@
    "build_section": "7B",
    "family": "lynkmap",
    "min_tier": "free",
-   "trigger": "schedule:monthly",
+   "trigger": "schedule:daily",
    "action": "Refresh the offline areas a person chose, only on Wi-Fi and while charging, and say how old an area is until then",
    "level": "auto",
    "assist": null,
@@ -5317,7 +5317,7 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7B (MAP, with the own street map)"
+   "implemented_by": "services/map_cloud.py area_refresh"
   }
  ],
  "careful": [
