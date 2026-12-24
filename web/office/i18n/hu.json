@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "220fd5eadd360fbd73949f9a4b50450716a2cad201179d13d3a231fadc40ae08",
+ "source_sha256": "4123ac0a9762290adf9174fe06fa9dc26dcad9641660d26fd6cc1491e170b538",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -3235,6 +3235,7 @@
   "dp_si_server": "Az alkalmazásomnak saját szervere van, amely titkot tud őrizni",
   "dp_si_wait": "Amíg a LynkOmni ezt nem ellenőrizte, csak az Ön csapata jelentkezhet be.",
   "dp_si_why": "Miért kéri, olyan szavakkal, amelyeket az emberek olvasnak",
+  "dp_si_work": "Munkahelyi fiók",
   "dp_start": "Bekapcsolás",
   "dp_start_empty": "Üres hely",
   "dp_start_shop": "Mintabolt",

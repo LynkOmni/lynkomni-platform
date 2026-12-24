@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "A máa ti àkántì rẹ",
   "em_account_created": "Àkántì LynkOmni rẹ ti ṣetán",
@@ -36,6 +36,9 @@
   "em_document": "Ìwé rẹ",
   "em_document_requested": "Ẹnì kan béèrè ìwé lọ́wọ́ rẹ",
   "em_duress_alert": "Ẹni tó gbẹ́kẹ̀ lé ọ lè nílò ìrànlọ́wọ́",
+  "em_elsewhere_asked_too_often": "Áàpù mìíràn ń béèrè léraléra pé kí o wọlé",
+  "em_elsewhere_first_yes": "O wọlé sí áàpù mìíràn pẹ̀lú LynkOmni",
+  "em_elsewhere_unused": "Áàpù kan tí o kò lò mọ́",
   "em_email_in_arrived": "Ìwé kan dé nípasẹ̀ ímeèlì",
   "em_everything_locked": "Àkántì rẹ ti wà ní títì lórí gbogbo ẹ̀rọ",
   "em_exchange_completed": "Pàṣípààrọ̀ rẹ ti parí",

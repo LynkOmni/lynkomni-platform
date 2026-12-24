@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "Za a rufe asusunka",
   "em_account_created": "Asusunka na LynkOmni ya shirya",
@@ -36,6 +36,9 @@
   "em_document": "Takardarka",
   "em_document_requested": "Wani ya nemi takarda daga gare ka",
   "em_duress_alert": "Wani da ya amince da kai yana iya buƙatar taimako",
+  "em_elsewhere_asked_too_often": "Wata manhaja na ta neman ka shiga",
+  "em_elsewhere_first_yes": "Ka shiga wata manhaja da LynkOmni",
+  "em_elsewhere_unused": "Manhajar da ba ka ƙara amfani da ita",
   "em_email_in_arrived": "Takarda ta iso ta imel",
   "em_everything_locked": "An kulle asusunka a dukkan na'urori",
   "em_exchange_completed": "Musayar kuɗinka ta kammala",

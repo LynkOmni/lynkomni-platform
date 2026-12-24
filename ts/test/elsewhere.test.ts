@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { EL_FACTS, elLink, elProblem, elRedirectOk } from "../src/elsewhere.js";
-import { elAppsHtml, elYesHtml } from "../src/elsewhereview.js";
+import { elAppsHtml, elCodeHtml, elYesHtml } from "../src/elsewhereview.js";
 
 const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/elsewhere.v1.json", import.meta.url), "utf8")) as { redirects: { url: string; test: boolean; ok: boolean }[] };
 const EN = JSON.parse(readFileSync(new URL("../../../web/waysin/strings.en.json", import.meta.url), "utf8")) as Record<string, string>;
@@ -19,4 +19,15 @@ test("the yes page: every fact by name, nothing picked beforehand, No as easy as
   const h = elYesHtml(look, { app: "<b>X</b>", purpose: "<img src=x>", goesTo: "app.example.com", teamOnly: true, me: { name: "Grace", username: "grace.k" }, facts: [{ fact: "name", needed: true, value: "Grace" }, { fact: "email", needed: false, value: "g@example.com" }] }, new Set());
   const esc = (x: string): string => x.replace(/</g, "&lt;").replace(/>/g, "&gt;"); assert.ok(h.includes(esc("<b>X</b>")) && !h.includes("<b>X") && !h.includes("<img")); assert.ok(!h.includes(" checked>")); assert.equal((h.match(/type="checkbox"/g) ?? []).length, 1); assert.ok(h.includes('data-act="el:no"') && h.includes('data-act="el:yes"') && h.includes(EN["wy_el_never"]!) && h.includes(EN["wy_el_team"]!));
   assert.ok(elAppsHtml(look, [], "Stop").includes(EN["wy_el_none"]!)); assert.ok(elAppsHtml(look, [{ app: "a", name: "A", facts: ["name"], since: "1 Jan" }], "Stop").includes('data-act="el:stop:a"'));
+});
+test("another screen: the code first, then who asks and the numbers; the right number is never pointed out", () => {
+  const ask = { app: "Film Night", screen: "<i>TV", purpose: "So your films carry on", numbers: ["27", "47", "83"], facts: [{ fact: "name", needed: true, value: "Grace" }] };
+  const one = elCodeHtml(look, { typed: "K7M2", bad: false, ask: null }), two = elCodeHtml(look, { typed: "K7M2-QX9D", bad: false, ask });
+  assert.ok(one.includes('data-in="el:code"') && one.includes("data-sensitive") && !one.includes("placeholder") && !one.includes("el:number")); assert.equal((two.match(/data-act="el:number:/g) ?? []).length, 3); assert.ok(!two.includes("<i>TV") && two.includes(EN["wy_el_mine"]!) && !one.includes("wy-sample"));
+  assert.equal(new Set((two.match(/<button[^>]*el:number:[^>]*>/g) ?? []).map((b) => b.replace(/\d+/g, ""))).size, 1);
+});
+test("Hide my email is offered only when the app asks for the address, and the list offers what fits each app", () => {
+  const base = { app: "A", purpose: "Because it is useful", goesTo: "a.example.com", teamOnly: false, me: { name: "Grace", username: "g" }, facts: [{ fact: "email", needed: false, value: "g@example.com" }] };
+  assert.ok(!elYesHtml(look, base, new Set()).includes("el:hide")); assert.ok(elYesHtml(look, { ...base, hide: true }, new Set()).includes('data-act="el:hide" checked')); const w = elYesHtml(look, { ...base, work: [{ org: "o1", name: "Kigali Foods" }], workOf: "o1" }, new Set()); assert.ok(w.includes('aria-pressed="true" data-act="el:work:o1"'));
+  const l = elAppsHtml(look, [{ app: "a", name: "A", facts: ["name"], since: "1 Jan", mail: "on", idle: true }, { app: "b", name: "B", facts: ["work"], since: "1 Jan", reported: true }], "Stop"); assert.ok(l.includes("el:mail:a") && l.includes("el:keep:a") && l.includes("el:report:a") && !l.includes("el:report:b") && !l.includes("el:mail:b"));
 });

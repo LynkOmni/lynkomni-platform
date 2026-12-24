@@ -323,7 +323,7 @@ export class DpView {
   // ---- signing people in to the app with their LynkOmni account
   private si = new Map<string, ElSetup>();
   private signinPage(a: DevApp): string {
-    const had = this.si.get(a.id), word: Record<string, string> = { name: "dp_si_name", username: "dp_username", email: "of_field_email", language: "crl_f_lang", adult: "dp_si_adult" }, link = had ? elLink(a.id, had) : "";
+    const had = this.si.get(a.id), word: Record<string, string> = { name: "dp_si_name", username: "dp_username", email: "of_field_email", language: "crl_f_lang", adult: "dp_si_adult", work: "dp_si_work" }, link = had ? elLink(a.id, had) : "";
     const facts = EL_FACTS.map((f) => this.pick(`dpSi_${f}`, `si_${f}`, word[f]!, [["off", this.t("gw_use_off")], ["wants", this.t("gw_use_optional")], ["needs", this.t("mk_col_needed")]], true)).join("");
     return `${this.top("dev_signin")}${this.proveBox}<section class="of-form"><div class="acl-form">${this.area("dpSiBack", "si_back", "dp_si_back", "https://app.example.com/back")}${this.field("dpSiWhy", "si_why", "dp_si_why", this.t("sc_hint_rec_reason"))}${this.field("dpSiOut", "si_out", "dp_si_out", "https://app.example.com/signed-out", ' dir="ltr" inputmode="url"')}</div>
       <h3>${dpEsc(this.t("dp_si_facts"))}</h3><div class="acl-form">${facts}</div><label class="dp-tick"><input type="checkbox" data-act="of:dp:tick:si|server"${this.ticks.has("si|server") ? " checked" : ""}>${dpEsc(this.t("dp_si_server"))}</label><div class="acl-acts">${this.btn("sisave", "acl_save", "primary")}</div></section>

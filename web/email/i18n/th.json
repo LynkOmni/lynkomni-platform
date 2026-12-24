@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "บัญชีของคุณจะถูกปิด",
   "em_account_created": "บัญชี LynkOmni ของคุณพร้อมแล้ว",
@@ -36,6 +36,9 @@
   "em_document": "เอกสารของคุณ",
   "em_document_requested": "มีคนขอเอกสารจากคุณ",
   "em_duress_alert": "คนที่ไว้ใจคุณอาจต้องการความช่วยเหลือ",
+  "em_elsewhere_asked_too_often": "แอปอื่นขอให้คุณลงชื่อเข้าใช้ซ้ำ ๆ",
+  "em_elsewhere_first_yes": "คุณลงชื่อเข้าใช้แอปอื่นด้วย LynkOmni",
+  "em_elsewhere_unused": "แอปที่คุณไม่ได้ใช้แล้ว",
   "em_email_in_arrived": "มีเอกสารเข้ามาทางอีเมล",
   "em_everything_locked": "บัญชีของคุณถูกล็อกบนทุกอุปกรณ์",
   "em_exchange_completed": "การแลกเงินของคุณเสร็จแล้ว",

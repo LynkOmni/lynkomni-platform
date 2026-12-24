@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "Akun Anda akan ditutup",
   "em_account_created": "Akun LynkOmni Anda siap",
@@ -36,6 +36,9 @@
   "em_document": "Dokumen Anda",
   "em_document_requested": "Seseorang meminta dokumen dari Anda",
   "em_duress_alert": "Orang yang percaya pada Anda mungkin butuh bantuan",
+  "em_elsewhere_asked_too_often": "Aplikasi lain terus meminta Anda masuk",
+  "em_elsewhere_first_yes": "Anda masuk ke aplikasi lain dengan LynkOmni",
+  "em_elsewhere_unused": "Aplikasi yang tidak lagi Anda gunakan",
   "em_email_in_arrived": "Dokumen tiba lewat email",
   "em_everything_locked": "Akun Anda terkunci di semua perangkat",
   "em_exchange_completed": "Penukaran Anda selesai",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "Contul dvs. va fi închis",
   "em_account_created": "Contul dvs. LynkOmni este gata",
@@ -36,6 +36,9 @@
   "em_document": "Documentul dvs.",
   "em_document_requested": "Cineva v-a cerut un document",
   "em_duress_alert": "Cineva care are încredere în dvs. poate avea nevoie de ajutor",
+  "em_elsewhere_asked_too_often": "Altă aplicație îți tot cere să te conectezi",
+  "em_elsewhere_first_yes": "Te-ai conectat la altă aplicație cu LynkOmni",
+  "em_elsewhere_unused": "O aplicație pe care nu o mai folosești",
   "em_email_in_arrived": "A sosit un document prin e-mail",
   "em_everything_locked": "Contul dvs. este blocat pe toate dispozitivele",
   "em_exchange_completed": "Schimbul dvs. este gata",

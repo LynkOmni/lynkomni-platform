@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "Ваш налог ће бити затворен",
   "em_account_created": "Ваш LynkOmni налог је спреман",
@@ -36,6 +36,9 @@
   "em_document": "Ваш документ",
   "em_document_requested": "Неко вас је замолио за документ",
   "em_duress_alert": "Неко ко вам верује можда треба помоћ",
+  "em_elsewhere_asked_too_often": "Друга апликација стално тражи да се пријавите",
+  "em_elsewhere_first_yes": "Пријавили сте се у другу апликацију путем LynkOmni",
+  "em_elsewhere_unused": "Апликација коју више не користите",
   "em_email_in_arrived": "Документ је стигао е-поштом",
   "em_everything_locked": "Ваш налог је закључан на свим уређајима",
   "em_exchange_completed": "Ваша мењачка поруџбина је готова",

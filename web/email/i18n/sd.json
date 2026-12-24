@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "توهان جو کاتو بند ڪيو ويندو",
   "em_account_created": "توهان جو LynkOmni کاتو تيار آهي",
@@ -36,6 +36,9 @@
   "em_document": "توهان جو دستاويز",
   "em_document_requested": "ڪنهن توهان کان دستاويز گهريو",
   "em_duress_alert": "توهان تي ڀروسو ڪندڙ کي مدد گهرجي سگهي ٿي",
+  "em_elsewhere_asked_too_often": "ٻي ايپ توهان کي لڳاتار سائن ان ڪرڻ لاءِ چئي ٿي",
+  "em_elsewhere_first_yes": "توهان LynkOmni سان ٻي ايپ ۾ سائن ان ڪيو",
+  "em_elsewhere_unused": "هڪ ايپ جيڪا توهان هاڻي استعمال نٿا ڪريو",
   "em_email_in_arrived": "اي ميل ذريعي هڪ دستاويز آيو",
   "em_everything_locked": "توهان جو کاتو سڀني اوزارن تي بند آهي",
   "em_exchange_completed": "توهان جي مٽاسٽا مڪمل ٿي",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "هەژمارەکەت دادەخرێت",
   "em_account_created": "هەژماری LynkOmniت ئامادەیە",
@@ -36,6 +36,9 @@
   "em_document": "بەڵگەنامەکەت",
   "em_document_requested": "کەسێک داوای بەڵگەنامەیەکی لێ کردیت",
   "em_duress_alert": "کەسێک کە متمانەت پێ دەکات لەوانەیە یارمەتی بوێت",
+  "em_elsewhere_asked_too_often": "ئەپێکی تر بەردەوام داوات لێدەکات بچیتە ژوورەوە",
+  "em_elsewhere_first_yes": "بە LynkOmni چوویتە ژوورەوەی ئەپێکی تر",
+  "em_elsewhere_unused": "ئەپێک کە چیتر بەکاری ناهێنیت",
   "em_email_in_arrived": "بەڵگەنامەیەک بە ئیمەیل گەیشت",
   "em_everything_locked": "هەژمارەکەت لە هەموو ئامێرەکان قوفڵە",
   "em_exchange_completed": "گۆڕینەوەی پارەکەت تەواو بوو",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "220fd5eadd360fbd73949f9a4b50450716a2cad201179d13d3a231fadc40ae08",
+ "source_sha256": "4123ac0a9762290adf9174fe06fa9dc26dcad9641660d26fd6cc1491e170b538",
  "texts": {
   "acl_accounts_added": "Konti {n} zongewemo.",
   "acl_accounts_how": "Ongeramo konti zose ukeneye: andika imwe kuri buri murongo, ongeramo imirongo, cyangwa uzishyiremo uzikuye ku mbonerahamwe.",
@@ -3235,6 +3235,7 @@
   "dp_si_server": "Porogaramu yanjye ifite seriveri yayo ishobora kubika ibanga",
   "dp_si_wait": "Kugeza igihe LynkOmni ibigenzuye, itsinda ryawe ni ryo ryonyine rishobora kwinjira.",
   "dp_si_why": "Impamvu usaba, mu magambo abantu bazasoma",
+  "dp_si_work": "Konti y'akazi",
   "dp_start": "Fungura",
   "dp_start_empty": "Ahantu harimo ubusa",
   "dp_start_shop": "Iduka ry'icyitegererezo",

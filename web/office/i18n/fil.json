@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "220fd5eadd360fbd73949f9a4b50450716a2cad201179d13d3a231fadc40ae08",
+ "source_sha256": "4123ac0a9762290adf9174fe06fa9dc26dcad9641660d26fd6cc1491e170b538",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -3235,6 +3235,7 @@
   "dp_si_server": "May sariling server ang app ko na kayang magtago ng lihim",
   "dp_si_wait": "Hangga't hindi pa ito nasusuri ng LynkOmni, ang sarili mong team lang ang makakapag-sign in.",
   "dp_si_why": "Bakit mo hinihingi, sa mga salitang babasahin ng mga tao",
+  "dp_si_work": "Account sa trabaho",
   "dp_start": "Buksan",
   "dp_start_empty": "Lugar na walang laman",
   "dp_start_shop": "Halimbawang tindahan",

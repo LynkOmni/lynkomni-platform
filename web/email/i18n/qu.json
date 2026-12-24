@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "Cuentayki wichqasqa kanqa",
   "em_account_created": "LynkOmni cuentayki listoña",
@@ -36,6 +36,9 @@
   "em_document": "Qillqayki",
   "em_document_requested": "Pipas huk qillqata mañasurqanki",
   "em_duress_alert": "Qampi hap'ipakuq runa yanapayta munanman",
+  "em_elsewhere_asked_too_often": "Huk aplicacion mana samaspa yaykunaykita mañasunki",
+  "em_elsewhere_first_yes": "LynkOmniwan huk aplicacionman yaykurqanki",
+  "em_elsewhere_unused": "Manaña llamkachisqayki aplicacion",
   "em_email_in_arrived": "Huk qillqa correonta chayamurqa",
   "em_everything_locked": "Cuentayki llapan aparatopi wichqasqa",
   "em_exchange_completed": "Qullqi tikrayniyki tukusqaña",

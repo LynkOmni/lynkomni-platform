@@ -642,7 +642,8 @@
   "/pay",
   "/scan",
   "/checks",
-  "/authorize"
+  "/authorize",
+  "/code"
  ],
  "pay_paths": [
   "/r/{LORCP}",

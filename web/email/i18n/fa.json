@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "حساب شما بسته خواهد شد",
   "em_account_created": "حساب LynkOmni شما آماده است",
@@ -36,6 +36,9 @@
   "em_document": "سند شما",
   "em_document_requested": "کسی از شما سندی خواست",
   "em_duress_alert": "کسی که به شما اعتماد دارد شاید کمک بخواهد",
+  "em_elsewhere_asked_too_often": "برنامهٔ دیگری پیوسته از شما می‌خواهد وارد شوید",
+  "em_elsewhere_first_yes": "با LynkOmni وارد برنامهٔ دیگری شدید",
+  "em_elsewhere_unused": "برنامه‌ای که دیگر از آن استفاده نمی‌کنید",
   "em_email_in_arrived": "سندی با ایمیل رسید",
   "em_everything_locked": "حساب شما روی همه دستگاه‌ها قفل است",
   "em_exchange_completed": "تبدیل ارز شما انجام شد",

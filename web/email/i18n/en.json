@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "Your account will be closed",
   "em_account_created": "Your LynkOmni account is ready",
@@ -36,6 +36,9 @@
   "em_document": "Your document",
   "em_document_requested": "Someone asked you for a document",
   "em_duress_alert": "Someone who trusts you may need help",
+  "em_elsewhere_asked_too_often": "Another app keeps asking you to sign in",
+  "em_elsewhere_first_yes": "You signed in to another app with LynkOmni",
+  "em_elsewhere_unused": "An app you no longer use",
   "em_email_in_arrived": "A document arrived by email",
   "em_everything_locked": "Your account is locked on every device",
   "em_exchange_completed": "Your exchange is done",

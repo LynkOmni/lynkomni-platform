@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "220fd5eadd360fbd73949f9a4b50450716a2cad201179d13d3a231fadc40ae08",
+ "source_sha256": "4123ac0a9762290adf9174fe06fa9dc26dcad9641660d26fd6cc1491e170b538",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -3235,6 +3235,7 @@
   "dp_si_server": "Áàpù mi ní sáfà tirẹ̀ tó lè pa àṣírí mọ́",
   "dp_si_wait": "Títí LynkOmni yóò fi yẹ èyí wò, ẹgbẹ́ rẹ nìkan ló lè wọlé.",
   "dp_si_why": "Ìdí tí o fi béèrè, ní ọ̀rọ̀ tí àwọn ènìyàn yóò kà",
+  "dp_si_work": "Àkáǹtì iṣẹ́",
   "dp_start": "Tan-án",
   "dp_start_empty": "Ibi tó ṣófo",
   "dp_start_shop": "Ilé ìtajà àpẹẹrẹ",

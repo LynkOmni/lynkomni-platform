@@ -9369,5 +9369,6 @@
  "dp_si_bad_why": "Write the reason in 10 to 200 characters.",
  "dp_si_name": "Display name",
  "dp_si_adult": "Adult or not",
- "dp_si_continue": "Continue with LynkOmni"
+ "dp_si_continue": "Continue with LynkOmni",
+ "dp_si_work": "Work account"
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "Hesabınız kapatılacak",
   "em_account_created": "LynkOmni hesabınız hazır",
@@ -36,6 +36,9 @@
   "em_document": "Belgeniz",
   "em_document_requested": "Biri sizden belge istedi",
   "em_duress_alert": "Size güvenen biri yardıma ihtiyaç duyabilir",
+  "em_elsewhere_asked_too_often": "Başka bir uygulama sürekli oturum açmanızı istiyor",
+  "em_elsewhere_first_yes": "LynkOmni ile başka bir uygulamada oturum açtınız",
+  "em_elsewhere_unused": "Artık kullanmadığınız bir uygulama",
   "em_email_in_arrived": "E-postayla bir belge geldi",
   "em_everything_locked": "Hesabınız tüm cihazlarda kilitli",
   "em_exchange_completed": "Döviz işleminiz tamamlandı",

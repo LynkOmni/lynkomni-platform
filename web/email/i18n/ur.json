@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "آپ کا اکاؤنٹ بند کر دیا جائے گا",
   "em_account_created": "آپ کا LynkOmni اکاؤنٹ تیار ہے",
@@ -36,6 +36,9 @@
   "em_document": "آپ کی دستاویز",
   "em_document_requested": "کسی نے آپ سے دستاویز مانگی",
   "em_duress_alert": "آپ پر بھروسا کرنے والے کو مدد درکار ہو سکتی ہے",
+  "em_elsewhere_asked_too_often": "ایک دوسری ایپ آپ سے مسلسل سائن ان کرنے کو کہہ رہی ہے",
+  "em_elsewhere_first_yes": "آپ نے LynkOmni کے ساتھ دوسری ایپ میں سائن ان کیا",
+  "em_elsewhere_unused": "ایک ایپ جو آپ اب استعمال نہیں کرتے",
   "em_email_in_arrived": "ای میل سے ایک دستاویز آئی",
   "em_everything_locked": "آپ کا اکاؤنٹ تمام آلات پر مقفل ہے",
   "em_exchange_completed": "آپ کا تبادلہ مکمل ہو گیا",

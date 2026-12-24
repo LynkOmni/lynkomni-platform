@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "ھېساباتىڭىز تاقىلىدۇ",
   "em_account_created": "LynkOmni ھېساباتىڭىز تەييار",
@@ -36,6 +36,9 @@
   "em_document": "ھۆججىتىڭىز",
   "em_document_requested": "بىرسى سىزدىن ھۆججەت سورىدى",
   "em_duress_alert": "سىزگە ئىشىنىدىغان كىشى ياردەمگە موھتاج بولۇشى مۇمكىن",
+  "em_elsewhere_asked_too_often": "باشقا بىر ئەپ سىزدىن توختىماي كىرىشنى سوراۋاتىدۇ",
+  "em_elsewhere_first_yes": "سىز LynkOmni ئارقىلىق باشقا ئەپكە كىردىڭىز",
+  "em_elsewhere_unused": "سىز ئەمدى ئىشلەتمەيدىغان ئەپ",
   "em_email_in_arrived": "ئېلخەت ئارقىلىق بىر ھۆججەت كەلدى",
   "em_everything_locked": "ھېساباتىڭىز بارلىق ئۈسكۈنىلەردە قۇلۇپلاندى",
   "em_exchange_completed": "پۇل ئالماشتۇرۇشىڭىز تامام بولدى",

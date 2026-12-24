@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "I-akhawunti yakho izovalwa",
   "em_account_created": "I-akhawunti yakho ye-LynkOmni isilungile",
@@ -36,6 +36,9 @@
   "em_document": "Idokhumenti yakho",
   "em_document_requested": "Othile ucele idokhumenti kuwe",
   "em_duress_alert": "Othile okwethembayo angase adinge usizo",
+  "em_elsewhere_asked_too_often": "Olunye uhlelo lokusebenza luqhubeka nokukucela ukuthi ungene",
+  "em_elsewhere_first_yes": "Ungene kolunye uhlelo lokusebenza nge-LynkOmni",
+  "em_elsewhere_unused": "Uhlelo lokusebenza ongasalusebenzisi",
   "em_email_in_arrived": "Idokhumenti ifike nge-imeyili",
   "em_everything_locked": "I-akhawunti yakho ikhiyiwe kuwo wonke amadivayisi",
   "em_exchange_completed": "Ukushintsha kwakho imali kuqediwe",

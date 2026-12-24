@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "உங்கள் கணக்கு மூடப்படும்",
   "em_account_created": "உங்கள் LynkOmni கணக்கு தயார்",
@@ -36,6 +36,9 @@
   "em_document": "உங்கள் ஆவணம்",
   "em_document_requested": "ஒருவர் உங்களிடம் ஆவணம் கேட்டார்",
   "em_duress_alert": "உங்களை நம்பும் ஒருவருக்கு உதவி தேவைப்படலாம்",
+  "em_elsewhere_asked_too_often": "வேறு ஒரு செயலி உங்களைத் தொடர்ந்து உள்நுழையக் கேட்கிறது",
+  "em_elsewhere_first_yes": "LynkOmni மூலம் வேறு செயலியில் உள்நுழைந்தீர்கள்",
+  "em_elsewhere_unused": "நீங்கள் இனி பயன்படுத்தாத ஒரு செயலி",
   "em_email_in_arrived": "மின்னஞ்சலில் ஒரு ஆவணம் வந்தது",
   "em_everything_locked": "உங்கள் கணக்கு எல்லாச் சாதனங்களிலும் பூட்டப்பட்டுள்ளது",
   "em_exchange_completed": "உங்கள் பணமாற்றம் முடிந்தது",

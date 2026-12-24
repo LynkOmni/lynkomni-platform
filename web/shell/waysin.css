@@ -20,6 +20,11 @@
 .wy-check { display: flex; align-items: center; gap: 8px; min-block-size: 44px; overflow-wrap: anywhere; }
 .wy-rows li > .wy-el { flex: 1 1 100%; }   /* Continue with LynkOmni: the tick, then the fact and what would be given */
 .ebx + .wy-el-head { margin-block-start: 12px; }
+.ebx + .wy-auth-wrap { margin-block-start: 16px; }   /* a message above the box never touches it */
+.wy-el-num { flex-wrap: nowrap; }                    /* the numbers to choose from: one even row, large enough to compare with the other screen */
+.wy-el-num > button { flex: 1 1 0; min-inline-size: 0; font-size: 22px; }
+.wy-rows li > .wy-el-acts { flex: 1 1 100%; }        /* what the person can do with an app, under it */
+.wy-el-more { margin-block-start: 12px; }
 .wy-check input { inline-size: 20px; block-size: 20px; flex: none; margin: 0; }
 .wy-ways, .wy-btns, .wy-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .wy-ways > button, .wy-btns > button, .wy-links > button, .wy > button { white-space: normal; overflow-wrap: break-word; max-inline-size: 100%; }

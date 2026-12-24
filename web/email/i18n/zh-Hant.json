@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "您的賬戶將被關閉",
   "em_account_created": "您的 LynkOmni 賬戶已就緒",
@@ -36,6 +36,9 @@
   "em_document": "您的檔案",
   "em_document_requested": "有人向您索取檔案",
   "em_duress_alert": "信任您的人可能需要幫助",
+  "em_elsewhere_asked_too_often": "另一個應用程式不斷要求你登入",
+  "em_elsewhere_first_yes": "你使用 LynkOmni 登入了其他應用程式",
+  "em_elsewhere_unused": "一個你不再使用的應用程式",
   "em_email_in_arrived": "有檔案透過郵件送達",
   "em_everything_locked": "您的賬戶已在所有裝置上鎖定",
   "em_exchange_completed": "您的兌換已完成",

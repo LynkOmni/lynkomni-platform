@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "220fd5eadd360fbd73949f9a4b50450716a2cad201179d13d3a231fadc40ae08",
+ "source_sha256": "4123ac0a9762290adf9174fe06fa9dc26dcad9641660d26fd6cc1491e170b538",
  "texts": {
   "acl_accounts_added": "{n} ሂሳቦች ታክለዋል።",
   "acl_accounts_how": "የሚፈልጉትን ያህል ሂሳቦች ያክሉ፦ በእያንዳንዱ ረድፍ አንድ ይጻፉ፣ ረድፎችን ያክሉ ወይም ከተመን ሉህ ይለጥፏቸው።",
@@ -3235,6 +3235,7 @@
   "dp_si_server": "መተግበሪያዬ ምስጢር መጠበቅ የሚችል የራሱ ሰርቨር አለው",
   "dp_si_wait": "LynkOmni ይህን እስኪያረጋግጥ ድረስ የራስዎ ቡድን ብቻ መግባት ይችላል።",
   "dp_si_why": "ለምን እንደሚጠይቁ፣ ሰዎች በሚያነቡት ቃላት",
+  "dp_si_work": "የሥራ መለያ",
   "dp_start": "አብራ",
   "dp_start_empty": "ባዶ ቦታ",
   "dp_start_shop": "የናሙና ሱቅ",

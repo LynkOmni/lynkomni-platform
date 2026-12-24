@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "Tài khoản của bạn sẽ bị đóng",
   "em_account_created": "Tài khoản LynkOmni của bạn đã sẵn sàng",
@@ -36,6 +36,9 @@
   "em_document": "Tài liệu của bạn",
   "em_document_requested": "Có người xin bạn một tài liệu",
   "em_duress_alert": "Một người tin tưởng bạn có thể cần giúp đỡ",
+  "em_elsewhere_asked_too_often": "Một ứng dụng khác liên tục yêu cầu bạn đăng nhập",
+  "em_elsewhere_first_yes": "Bạn đã đăng nhập vào ứng dụng khác bằng LynkOmni",
+  "em_elsewhere_unused": "Một ứng dụng bạn không còn dùng",
   "em_email_in_arrived": "Một tài liệu đã đến qua email",
   "em_everything_locked": "Tài khoản của bạn bị khóa trên mọi thiết bị",
   "em_exchange_completed": "Giao dịch đổi tiền của bạn đã xong",

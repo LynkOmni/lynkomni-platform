@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "220fd5eadd360fbd73949f9a4b50450716a2cad201179d13d3a231fadc40ae08",
+ "source_sha256": "4123ac0a9762290adf9174fe06fa9dc26dcad9641660d26fd6cc1491e170b538",
  "texts": {
   "acl_accounts_added": "נוספו {n} חשבונות.",
   "acl_accounts_how": "הוסיפו כמה חשבונות שצריך: הקלידו אחד בכל שורה, הוסיפו שורות או הדביקו אותם מגיליון אלקטרוני.",
@@ -3235,6 +3235,7 @@
   "dp_si_server": "לאפליקציה שלי יש שרת משלה שיכול לשמור סוד",
   "dp_si_wait": "עד ש-LynkOmni תבדוק את זה, רק הצוות שלך יכול להיכנס.",
   "dp_si_why": "למה הפרטים נחוצים, במילים שאנשים יקראו",
+  "dp_si_work": "חשבון עבודה",
   "dp_start": "הפעלה",
   "dp_start_empty": "מקום ריק",
   "dp_start_shop": "חנות לדוגמה",

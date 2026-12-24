@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "220fd5eadd360fbd73949f9a4b50450716a2cad201179d13d3a231fadc40ae08",
+ "source_sha256": "4123ac0a9762290adf9174fe06fa9dc26dcad9641660d26fd6cc1491e170b538",
  "texts": {
   "acl_accounts_added": "Dodano konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta trebate: upišite svaki u red, dodajte redove ili ih zalijepite iz tabele.",
@@ -3235,6 +3235,7 @@
   "dp_si_server": "Moja aplikacija ima vlastiti server koji može čuvati tajnu",
   "dp_si_wait": "Dok LynkOmni ovo ne provjeri, prijaviti se može samo vaš tim.",
   "dp_si_why": "Zašto tražite, riječima koje će ljudi čitati",
+  "dp_si_work": "Poslovni račun",
   "dp_start": "Uključi",
   "dp_start_empty": "Prazno mjesto",
   "dp_start_shop": "Ogledna prodavnica",

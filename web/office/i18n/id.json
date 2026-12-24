@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "220fd5eadd360fbd73949f9a4b50450716a2cad201179d13d3a231fadc40ae08",
+ "source_sha256": "4123ac0a9762290adf9174fe06fa9dc26dcad9641660d26fd6cc1491e170b538",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -3235,6 +3235,7 @@
   "dp_si_server": "Aplikasi saya punya server sendiri yang dapat menyimpan rahasia",
   "dp_si_wait": "Sampai LynkOmni memeriksa ini, hanya tim Anda sendiri yang dapat masuk.",
   "dp_si_why": "Mengapa Anda meminta, dengan kata yang akan dibaca orang",
+  "dp_si_work": "Akun kerja",
   "dp_start": "Nyalakan",
   "dp_start_empty": "Tempat kosong",
   "dp_start_shop": "Toko contoh",

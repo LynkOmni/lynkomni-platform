@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "ستاسو حساب به وتړل شي",
   "em_account_created": "ستاسو د LynkOmni حساب چمتو دی",
@@ -36,6 +36,9 @@
   "em_document": "ستاسو سند",
   "em_document_requested": "چا له تاسو سند وغوښت",
   "em_duress_alert": "پر تاسو باور لرونکی کس ښايي مرستې ته اړتیا ولري",
+  "em_elsewhere_asked_too_often": "بل اپلېکېشن په پرله پسې توګه له تاسو د ننوتلو غوښتنه کوي",
+  "em_elsewhere_first_yes": "تاسو د LynkOmni سره بل اپلېکېشن ته ننوتلئ",
+  "em_elsewhere_unused": "هغه اپلېکېشن چې نور یې نه کاروئ",
   "em_email_in_arrived": "یو سند په برېښنالیک راغی",
   "em_everything_locked": "ستاسو حساب په ټولو وسایلو کې کلپ دی",
   "em_exchange_completed": "ستاسو د پیسو تبادله بشپړه شوه",

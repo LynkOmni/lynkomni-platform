@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "220fd5eadd360fbd73949f9a4b50450716a2cad201179d13d3a231fadc40ae08",
+ "source_sha256": "4123ac0a9762290adf9174fe06fa9dc26dcad9641660d26fd6cc1491e170b538",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -3235,6 +3235,7 @@
   "dp_si_server": "A minha aplicação tem um servidor próprio que pode guardar um segredo",
   "dp_si_wait": "Até o LynkOmni verificar isto, só a sua própria equipa pode iniciar sessão.",
   "dp_si_why": "Porque pede, em palavras que as pessoas vão ler",
+  "dp_si_work": "Conta de trabalho",
   "dp_start": "Ligar",
   "dp_start_empty": "Um espaço vazio",
   "dp_start_shop": "Uma loja de exemplo",

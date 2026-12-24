@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "Isasara ang iyong account",
   "em_account_created": "Handa na ang iyong LynkOmni account",
@@ -36,6 +36,9 @@
   "em_document": "Ang iyong dokumento",
   "em_document_requested": "May humingi sa iyo ng dokumento",
   "em_duress_alert": "Maaaring kailangan ng tulong ang taong nagtitiwala sa iyo",
+  "em_elsewhere_asked_too_often": "Paulit-ulit kang pinapa-sign in ng ibang app",
+  "em_elsewhere_first_yes": "Nag-sign in ka sa ibang app gamit ang LynkOmni",
+  "em_elsewhere_unused": "Isang app na hindi mo na ginagamit",
   "em_email_in_arrived": "May dumating na dokumento sa email",
   "em_everything_locked": "Naka-lock ang iyong account sa lahat ng device",
   "em_exchange_completed": "Tapos na ang iyong palitan",

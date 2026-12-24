@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "আপনার অ্যাকাউন্ট বন্ধ হয়ে যাবে",
   "em_account_created": "আপনার LynkOmni অ্যাকাউন্ট তৈরি",
@@ -36,6 +36,9 @@
   "em_document": "আপনার নথি",
   "em_document_requested": "কেউ আপনার কাছে নথি চেয়েছেন",
   "em_duress_alert": "যিনি আপনাকে বিশ্বাস করেন তাঁর সাহায্য লাগতে পারে",
+  "em_elsewhere_asked_too_often": "অন্য একটি অ্যাপ বারবার আপনাকে সাইন ইন করতে বলছে",
+  "em_elsewhere_first_yes": "আপনি LynkOmni দিয়ে অন্য একটি অ্যাপে সাইন ইন করেছেন",
+  "em_elsewhere_unused": "একটি অ্যাপ যা আপনি আর ব্যবহার করেন না",
   "em_email_in_arrived": "ইমেলে একটি নথি এসেছে",
   "em_everything_locked": "আপনার অ্যাকাউন্ট সব ডিভাইসে লক করা",
   "em_exchange_completed": "আপনার মুদ্রা বিনিময় সম্পূর্ণ",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "220fd5eadd360fbd73949f9a4b50450716a2cad201179d13d3a231fadc40ae08",
+ "source_sha256": "4123ac0a9762290adf9174fe06fa9dc26dcad9641660d26fd6cc1491e170b538",
  "texts": {
   "acl_accounts_added": "أُضيف {n} من الحسابات.",
   "acl_accounts_how": "أضف ما تحتاجه من حسابات: اكتب كل حساب في صف، أو أضف صفوفًا، أو الصقها من جدول بيانات.",
@@ -3235,6 +3235,7 @@
   "dp_si_server": "لتطبيقي خادم خاص يمكنه حفظ سر",
   "dp_si_wait": "إلى أن يفحص LynkOmni هذا، لا يسجّل الدخول إلا فريقك.",
   "dp_si_why": "لماذا تطلب ذلك، بكلمات سيقرؤها الناس",
+  "dp_si_work": "حساب العمل",
   "dp_start": "تشغيل",
   "dp_start_empty": "مكان فارغ",
   "dp_start_shop": "متجر نموذجي",

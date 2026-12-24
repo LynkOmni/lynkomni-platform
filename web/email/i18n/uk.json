@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "Ваш обліковий запис буде закрито",
   "em_account_created": "Ваш обліковий запис LynkOmni готовий",
@@ -36,6 +36,9 @@
   "em_document": "Ваш документ",
   "em_document_requested": "Вас попросили надіслати документ",
   "em_duress_alert": "Людині, яка вам довіряє, може потрібна допомога",
+  "em_elsewhere_asked_too_often": "Інший застосунок знову й знову просить вас увійти",
+  "em_elsewhere_first_yes": "Ви увійшли в інший застосунок через LynkOmni",
+  "em_elsewhere_unused": "Застосунок, яким ви більше не користуєтеся",
   "em_email_in_arrived": "Поштою надійшов документ",
   "em_everything_locked": "Ваш обліковий запис заблоковано на всіх пристроях",
   "em_exchange_completed": "Ваш обмін завершено",

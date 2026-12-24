@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "O le a tapunia lau teugatupe",
   "em_account_created": "Ua sauni lau teugatupe LynkOmni",
@@ -36,6 +36,9 @@
   "em_document": "Lau pepa",
   "em_document_requested": "Ua talosaga atu se tasi mo se pepa",
   "em_duress_alert": "Atonu e manaʻomia e se tagata e faʻatuatua ia te oe le fesoasoani",
+  "em_elsewhere_asked_too_often": "O loʻo talosaga soo mai se isi polokalama ia e saini i totonu",
+  "em_elsewhere_first_yes": "Na e saini i se isi polokalama ma le LynkOmni",
+  "em_elsewhere_unused": "O se polokalama ua e le toe faaaogaina",
   "em_email_in_arrived": "Ua taunuu mai se pepa i le imeli",
   "em_everything_locked": "Ua lokaina lau teugatupe i masini uma",
   "em_exchange_completed": "Ua maeʻa lau faʻafesuiaiga",

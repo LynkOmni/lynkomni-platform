@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "Kontoen din blir stengt",
   "em_account_created": "LynkOmni-kontoen din er klar",
@@ -36,6 +36,9 @@
   "em_document": "Dokumentet ditt",
   "em_document_requested": "Noen ba deg om et dokument",
   "em_duress_alert": "Noen som stoler på deg kan trenge hjelp",
+  "em_elsewhere_asked_too_often": "En annen app ber deg stadig om å logge inn",
+  "em_elsewhere_first_yes": "Du logget inn på en annen app med LynkOmni",
+  "em_elsewhere_unused": "En app du ikke lenger bruker",
   "em_email_in_arrived": "Et dokument kom på e-post",
   "em_everything_locked": "Kontoen din er låst på alle enheter",
   "em_exchange_completed": "Vekslingen din er ferdig",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "سيُغلق حسابك",
   "em_account_created": "حسابك في LynkOmni جاهز",
@@ -36,6 +36,9 @@
   "em_document": "مستندك",
   "em_document_requested": "طلب منك شخص مستندًا",
   "em_duress_alert": "شخص يثق بك قد يحتاج إلى مساعدة",
+  "em_elsewhere_asked_too_often": "تطبيق آخر يطلب منك تسجيل الدخول مرارًا",
+  "em_elsewhere_first_yes": "سجّلت الدخول إلى تطبيق آخر باستخدام LynkOmni",
+  "em_elsewhere_unused": "تطبيق لم تعد تستخدمه",
   "em_email_in_arrived": "وصل مستند بالبريد الإلكتروني",
   "em_everything_locked": "حسابك مقفل على جميع الأجهزة",
   "em_exchange_completed": "اكتمل الصرف الخاص بك",

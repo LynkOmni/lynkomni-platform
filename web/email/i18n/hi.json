@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "आपका खाता बंद कर दिया जाएगा",
   "em_account_created": "आपका LynkOmni खाता तैयार है",
@@ -36,6 +36,9 @@
   "em_document": "आपका दस्तावेज़",
   "em_document_requested": "किसी ने आपसे दस्तावेज़ माँगा",
   "em_duress_alert": "आप पर भरोसा करने वाले को मदद चाहिए हो सकती है",
+  "em_elsewhere_asked_too_often": "कोई दूसरा ऐप आपसे लगातार साइन इन करने को कह रहा है",
+  "em_elsewhere_first_yes": "आपने LynkOmni से किसी दूसरे ऐप में साइन इन किया",
+  "em_elsewhere_unused": "एक ऐप जिसका आप अब उपयोग नहीं करते",
   "em_email_in_arrived": "ईमेल से एक दस्तावेज़ आया",
   "em_everything_locked": "आपका खाता सभी डिवाइस पर लॉक है",
   "em_exchange_completed": "आपका मुद्रा विनिमय पूरा हुआ",

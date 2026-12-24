@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "220fd5eadd360fbd73949f9a4b50450716a2cad201179d13d3a231fadc40ae08",
+ "source_sha256": "4123ac0a9762290adf9174fe06fa9dc26dcad9641660d26fd6cc1491e170b538",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -3235,6 +3235,7 @@
   "dp_si_server": "Aplicația mea are propriul server, care poate păstra un secret",
   "dp_si_wait": "Până când LynkOmni verifică, doar echipa ta se poate conecta.",
   "dp_si_why": "De ce ceri, în cuvinte pe care oamenii le vor citi",
+  "dp_si_work": "Cont de serviciu",
   "dp_start": "Porniți",
   "dp_start_empty": "Un spațiu gol",
   "dp_start_shop": "Un magazin model",

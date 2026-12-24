@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "Akaun anda akan ditutup",
   "em_account_created": "Akaun LynkOmni anda sudah sedia",
@@ -36,6 +36,9 @@
   "em_document": "Dokumen anda",
   "em_document_requested": "Seseorang meminta dokumen daripada anda",
   "em_duress_alert": "Orang yang mempercayai anda mungkin perlukan bantuan",
+  "em_elsewhere_asked_too_often": "Aplikasi lain terus meminta anda log masuk",
+  "em_elsewhere_first_yes": "Anda log masuk ke aplikasi lain dengan LynkOmni",
+  "em_elsewhere_unused": "Aplikasi yang tidak lagi anda gunakan",
   "em_email_in_arrived": "Satu dokumen tiba melalui e-mel",
   "em_everything_locked": "Akaun anda dikunci pada semua peranti",
   "em_exchange_completed": "Pertukaran anda selesai",

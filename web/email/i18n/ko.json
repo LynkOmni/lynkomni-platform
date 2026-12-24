@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "2999facdaf7bdda58ef3bbe7a1751a295486588015ee5cfa73cf927cd385eb46",
  "texts": {
   "em_account_close_requested": "계정이 닫힐 예정입니다",
   "em_account_created": "LynkOmni 계정이 준비되었습니다",
@@ -36,6 +36,9 @@
   "em_document": "내 문서",
   "em_document_requested": "문서를 요청받았습니다",
   "em_duress_alert": "회원님을 믿는 분에게 도움이 필요할 수 있습니다",
+  "em_elsewhere_asked_too_often": "다른 앱이 계속 로그인을 요청하고 있습니다",
+  "em_elsewhere_first_yes": "LynkOmni로 다른 앱에 로그인했습니다",
+  "em_elsewhere_unused": "더 이상 사용하지 않는 앱",
   "em_email_in_arrived": "이메일로 문서가 도착했습니다",
   "em_everything_locked": "모든 기기에서 계정이 잠겼습니다",
   "em_exchange_completed": "환전이 완료되었습니다",
