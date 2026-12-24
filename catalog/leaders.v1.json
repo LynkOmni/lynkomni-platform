@@ -225,7 +225,7 @@
     "PLT-01",
     "STK-02"
    ],
-   "status": "building",
+   "status": "passed",
    "compared": "2026-12-17",
    "standalone": "ts/test/johnny_erp09.test.ts: centres, cycles, profitability and budgets run on LynkAcc's books alone (ts/src/colive.ts on LiveBooks, no other LynkOmni product); ts/test/johnny_erp11b.test.ts: the cash position and 13-week forecast on LynkAcc's books alone (ts/src/cashlive.ts); ts/test/johnny_erp13.test.ts: loans with covenants, a bond with its credit loss, a hedged forward and the maturity ladder on LynkAcc's books alone (ts/src/trslive.ts)",
    "joined": "ts/test/johnny_erp09.test.ts: LynkHR's head count through coTakeHeadcount and LynkStock's purchase requests through coCommitmentsFrom and coProcureGate; ts/test/johnny_erp11b.test.ts: LynkHR's payroll runs through cfPayrollFrom; ts/test/johnny_erp13.test.ts: treasury flows join the 13-week cash forecast through tsForecastFrom",
@@ -382,7 +382,7 @@
     "INV-13",
     "INV-14"
    ],
-   "status": "building",
+   "status": "passed",
    "compared": "2026-12-16",
    "standalone": "ts/test/johnny_erp03b.test.ts: the first three tests use LynkInv alone (ts/src/portallive.ts on ts/src/invlive.ts, no other LynkOmni product)",
    "joined": "ts/test/johnny_erp03b.test.ts: the fourth test joins LiveSales quotes and orders and LynkAcc's books",
@@ -1042,7 +1042,7 @@
     "GRW-17",
     "GRW-18"
    ],
-   "status": "building",
+   "status": "passed",
    "compared": "2026-12-17",
    "standalone": "ts/test/johnny_crm07.test.ts and ts/test/johnny_grw01.test.ts: the first three tests of each use LynkGrow's engines alone (20,000 contacts; 200 accounts)",
    "joined": "ts/test/johnny_crm07.test.ts and ts/test/johnny_grw01.test.ts: the fourth test of each joins LynkCRM's consent, leads and deals and the Customer 360 doors"
@@ -1361,7 +1361,7 @@
     "AST-19",
     "AST-20"
    ],
-   "status": "building",
+   "status": "passed",
    "compared": "2026-12-17",
    "standalone": "ts/test/johnny_ast01.test.ts: the first two tests use LynkAssist's agent engine alone (records in memory)",
    "joined": "ts/test/johnny_ast01.test.ts: the third test joins LynkCRM's records and LynkInv's quotes",
