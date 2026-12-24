@@ -2,6 +2,10 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.404.1 (2026-12-24)
+GitHub's screen checks finish sooner.
+- Each part runs its two big checks side by side. One after the other they took about 22 of the part's 25 minutes, and two parts of pull request #471 were stopped by that limit. No screen had failed.
+
 ## v0.404.0 (2026-12-24)
 Contract version 25: what more services write down.
 - 42 new events: patrol rounds, vehicle passes, loans, "are you safe?", calls for help, a sensor's limit, a job's steps, vehicle checks, voyages and calls in port, shared flights, the hangar, LynkGate, files in conversations, and a business's own hardware.
