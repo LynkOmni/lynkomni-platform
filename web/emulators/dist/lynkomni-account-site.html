@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-14MlKNiqjqQqCtiT96OButDcAhafRZ2FJ/VBKkmwY9w='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-32OpiJH8CbjIcp5I82REsbSZayAUV0zo8PJVcAalH1c='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -11907,13 +11907,16 @@ function chatLineHtml(reg, look, kind, values = {}) {
         return "";
     return `<p class="ch-line" data-line="${chEsc(ln.kind)}" data-names="off">${look.icon(ln.icon)}<span>${chEsc(look.t(ln.words, ln.vars))}</span></p>`;
 }
+function agentHelpHtml(reg, look) {
+    return `<span class="ch-who ch-only" data-who="agent_help" data-names="off">${chatPictureHtml(reg, "assistant", "label")}<span>${chEsc(look.t(reg.identity.agent_help.words))}</span></span>`;
+}
 function messageHtml(reg, look, m, v, quoted) {
     if (m.line)
         return chatLineHtml(reg, look, m.line.kind, m.line.values);
     const act = v.act ?? "ch";
     if (m.agentOnly && !v.teamView)
         return ""; // LynkAssist's help for the agent never reaches the customer
-    const who = m.agentOnly ? `<span class="ch-who ch-only" data-who="agent_help" data-names="off">${chatPictureHtml(reg, "assistant", "label")}<span>${chEsc(look.t(reg.identity.agent_help.words))}</span></span>` : chWho(reg, look, m);
+    const who = m.agentOnly ? agentHelpHtml(reg, look) : chWho(reg, look, m);
     const quote = quoted ? `<span class="ch-quote"><span class="ch-note">${chEsc(look.t("ch_reply_to"))}</span>${chEsc(quoted.text.slice(0, 80))}</span>` : "";
     const card = m.card && look.card ? look.card(m.card.kind, m.card.label) : "";
     const bubble = (label) => `<div class="ch-msg ${m.out ? "out" : "in"}${m.author === "assistant" ? " assist" : ""}${m.agentOnly ? " only" : ""}" data-id="${chEsc(m.id)}">${label}${quote}${card}${m.text ? `<span class="ch-text">${chEsc(m.text)}</span>` : ""}${m.noteHtml ?? ""}
