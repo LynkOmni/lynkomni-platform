@@ -211,7 +211,8 @@
   {
    "id": "lynkdev",
    "slots": [
-    "edge_cdn"
+    "edge_cdn",
+    "cloud_events"
    ]
   },
   {
