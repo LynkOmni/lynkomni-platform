@@ -1,0 +1,18 @@
+/* My checks (ts/src/mychecks.ts; CHECK UPDATE 117.6). Tokens only. */
+.mc, .mc section { display: grid; gap: 12px; min-inline-size: 0; }
+.mc section { margin-block-start: 8px; }
+.mc h2, .mc h3, .mc h4, .mc p { margin: 0; overflow-wrap: anywhere; }
+.mc-list { columns: 340px 2; column-gap: 16px; }
+.mc-list:has(> :only-child) { columns: auto; }
+.mc-list .card { display: grid; gap: 10px; margin: 0 0 16px; break-inside: avoid; min-inline-size: 0; }
+.mc-list .card:last-child { margin-block-end: 0; }
+.mc-steps { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; }
+.mc-steps li, .mc-state { display: inline-flex; align-items: center; gap: 6px; min-inline-size: 0; overflow-wrap: anywhere; }
+.mc .ic, .mc-steps svg, .mc-state svg { flex: none; inline-size: 18px; block-size: 18px; }
+.mc-reuse { display: flex; align-items: center; gap: 10px; min-block-size: 44px; }
+.mc-reuse input { flex: none; inline-size: 22px; block-size: 22px; accent-color: var(--brand-ink); }
+.mc-fix { display: grid; gap: 6px; padding: 10px 12px; border-radius: var(--radius-card); background: var(--brand-subtle); color: var(--text-primary); }
+.mc-fix ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 4px; }
+.mc-write { display: grid; gap: 8px; }
+.mc-write label { font-weight: 600; }
+.mc-write textarea { inline-size: 100%; min-block-size: 88px; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; resize: vertical; }

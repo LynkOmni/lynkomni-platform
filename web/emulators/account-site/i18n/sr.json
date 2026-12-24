@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
+ "source_sha256": "ca251f0ef1a05c3fca1e70fb297ceb6032f40e1e67a4b3362cd89b48b0fca505",
  "texts": {
   "active_sessions": "Активне сесије",
   "add_passkey": "Додај приступни кључ",
@@ -189,6 +189,7 @@
   "page_billing": "Претплате и наплата",
   "page_businesses": "Фирме и организације",
   "page_buyers": "Фирме које снабдевате",
+  "page_checks": "Моје провере",
   "page_collect": "Код за преузимање",
   "page_invoices": "Од ваших добављача",
   "page_me": "Ја",

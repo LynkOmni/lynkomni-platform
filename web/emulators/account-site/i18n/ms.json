@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
+ "source_sha256": "ca251f0ef1a05c3fca1e70fb297ceb6032f40e1e67a4b3362cd89b48b0fca505",
  "texts": {
   "active_sessions": "Sesi aktif",
   "add_passkey": "Tambah kunci laluan",
@@ -189,6 +189,7 @@
   "page_billing": "Langganan dan pengebilan",
   "page_businesses": "Perniagaan dan organisasi",
   "page_buyers": "Syarikat yang anda bekalkan",
+  "page_checks": "Semakan saya",
   "page_collect": "Collect Pass",
   "page_invoices": "Daripada pembekal anda",
   "page_me": "Saya",

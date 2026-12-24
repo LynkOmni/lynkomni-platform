@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
+ "source_sha256": "ca251f0ef1a05c3fca1e70fb297ceb6032f40e1e67a4b3362cd89b48b0fca505",
  "texts": {
   "active_sessions": "הפעלות פעילות",
   "add_passkey": "הוסף מפתח גישה",
@@ -189,6 +189,7 @@
   "page_billing": "מינויים וחיוב",
   "page_businesses": "עסקים וארגונים",
   "page_buyers": "חברות שאתה מספק להן",
+  "page_checks": "הבדיקות שלי",
   "page_collect": "קוד איסוף",
   "page_invoices": "מהספקים שלך",
   "page_me": "אני",

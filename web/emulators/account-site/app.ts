@@ -66,6 +66,7 @@ import type { PcLook } from "../../../ts/src/personchats.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { SavedShelf, spListHtml, spReadHtml } from "../../../ts/src/savedposts.js";
 import type { SpAnswer, SpLook } from "../../../ts/src/savedposts.js";
+import { MyChecks, myChecksHtml } from "../../../ts/src/mychecks.js";
 import { SP_SAMPLE } from "../../../ts/src/savedsample.generated.js";
 import type { BlSaved } from "../../../ts/src/bloglive.js";
 const HEADER_ROOM = { computer: 160, tablet: 160, phone: 160 } as const;   // px the shell header gives its brand place at each size; web-header shows the logo from 96 px (brand/surfaces.v1.json), so every size has room for it
@@ -389,12 +390,21 @@ const spView = () => ({ shelf: SHELF, online: S.link !== "offline", open: SPV.op
 const spLook = (): SpLook => ({ t, esc, icon, tx: (s) => (/^lb_s[12]?_[a-z0-9_]+$/.test(s) ? t(s) : s), btn: { primary: "primary", secondary: "secondary" },
   date: (ms) => dateOf(ms / 1000), num: (n) => { try { return new Intl.NumberFormat(locale()).format(n); } catch { return String(n); } }, tier: (id) => (id ? t(`plan_${id}`) : ""),
   usd: (c) => { try { return new Intl.NumberFormat(locale(), { style: "currency", currency: "USD" }).format(c / 100); } catch { return `USD ${(c / 100).toFixed(2)}`; } } });
+// My checks (LynkCheck, blueprint 117.6): sample checks of this person; in use the cloud sends them (services/check_cases.py mine)
+const mcDay = (days: number): string => new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
+const mcPassed = (...steps: string[]) => steps.map((step) => ({ step, result: "passed" as const }));
+const MCK = new MyChecks([
+  { id: "c1", name: "Mama's Kitchen", handle: "mamas.kitchen", why: "mc_eg_ride", months: 12, fee: 0, steps: [{ step: "identity", result: "waiting" }, { step: "reference", result: "waiting" }], reuse: ["identity"], state: "asked", looked: 0 },
+  { id: "c2", name: "Hillside Homes", handle: "hillside.homes", why: "mc_eg_home", months: 6, fee: 66, steps: [...mcPassed("identity"), { step: "address", result: "not_passed", fix: "recent_paper" }], reuse: [], state: "not_passed", looked: 2 },
+  { id: "c3", name: "City Pharmacy", handle: "city.pharmacy", why: "mc_eg_job", months: 12, fee: 0, steps: mcPassed("identity", "right_to_work", "qualification"), reuse: [], state: "passed", looked: 3, until: mcDay(410) },
+  { id: "c4", name: "Blue Bird School", handle: "bluebird.school", why: "mc_eg_job", months: 12, fee: 0, steps: [...mcPassed("identity"), { step: "child_clearance", result: "please_check" }], reuse: [], state: "review", looked: 1 },
+], () => mcDay(3), (c) => (c.id === "c3" ? mcDay(365) : null));
 const personLook = (): PersonLook => ({ t, icon, lang: isTest() ? "en" : S.lang });
 const turned = (): boolean => S.testSize === "phone_side" && S.size === "phone";      // TURN UPDATE 76.8: the phone turned sideways (844 by 390)
 const pageLayout = () => layoutFor(DEVICES, { interface: S.choice?.interface ?? "universal", ...(turned() ? { width: 844, height: 390 } : { width: { computer: 1280, tablet: 800, phone: 390 }[S.size] ?? 1280, height: { computer: 800, tablet: 1280, phone: 844 }[S.size] ?? 800 }) });
 const placeMenu = (look: "row" | "column" | "list"): string => placeMenuHtml(personLook(), { page: S.screen, look, of: (p) => ({ label: t(`page_${p}`), icon: PAGE_ICON[p as Page] ?? "ui-grid" }) });
 const PAGE_ICON: Record<Page, string> = { overview: "ui-home", profile: "ui-user", security: "ui-lock", businesses: "ui-grid", orders: "ui-cart", transactions: "ui-receipt", wallet: "ui-pay-wallet", billing: "ui-pay-card", memberships: "ui-check", privacy: "ui-doc", permissions: "ui-lock", notifications: "ui-bell", support: "ui-info", payslips: "ui-doc", payments: "ui-pay-instant", start: "ui-bolt", storefront: "ui-cart", trips: "ui-globe", collect: "ui-qr", messages: "product-chat", assist: "product-assist",
-  attendance: "product-attend", tickets: "product-queue", answers: "product-survey", panel: "product-survey", invoices: "product-inv", buyers: "product-stock", scan: "ui-qr", me: "ui-user", saved: "ui-doc" };
+  attendance: "product-attend", tickets: "product-queue", answers: "product-survey", panel: "product-survey", invoices: "product-inv", buyers: "product-stock", scan: "ui-qr", me: "ui-user", saved: "ui-doc", checks: "ui-check" };
 const screenPath = (): string => (S.screen === "signin" ? "/sign-in" : S.screen === "signup" ? "/sign-up" : S.screen === "recover" ? "/recover" : S.screen === "pay" ? "/pay" : pagePath(S.screen));
 const sync = (): SyncInfo => ({ link: S.link, pending: S.pending, lastSync: S.lastSync, dataSaver: false, forcedOffline: false });
 const statePic = (kind: StateKind): Pic | null => {
@@ -553,6 +563,7 @@ function page(): string {
     case "signin": return authSignIn();
     case "signup": return authSignUp();
     case "recover": return authRecover();
+    case "checks": return `${pageTitle("checks")}${myChecksHtml(MCK, { t, esc, icon, prefix: "mc:", usd: spLook().usd, day: (iso) => dateOf(Date.parse(iso) / 1000) })}`;
     case "saved": return `${pageTitle("saved")}<div class="sp">${SPV.open ? spReadHtml(spView(), spLook()) : spListHtml(spView(), spLook())}</div>`;
     case "scan": return `${pageTitle("scan")}${oneScanHtml(personLook(), { ...S.scan, online: S.link !== "offline", samples: SCAN_SAMPLES })}`;
     case "me": return `${pageTitle("me")}<div class="card"><h2>${esc(t("person_name"))}</h2><p class="muted"><span dir="ltr">@${esc(S.signUp.username || "grace.k")}</span></p><div class="lynkid-box"><span>${esc(maskId(LYNKID))}</span></div></div>${S.size === "computer" ? "" : `<div class="card pn-mecard">${placeMenu("list")}</div>`}`;
@@ -863,6 +874,7 @@ function act(a: string): void {
       if (what === "back") SPV.open = null;
       draw(); return;
     }
+    case "mc": { const [what = "", id = ""] = v.split(":"); MCK.act(what, id, S.link !== "offline"); draw(); return; }   // My checks: every act is the person's own
     case "scan": {
       const [what = "", x = ""] = v.split(":");
       if (what === "camera") { void camOn(); return; }
@@ -1113,6 +1125,7 @@ function init(): void {
     if (el.dataset["in"]?.startsWith("wy:")) { waysInput(WY, el.dataset["in"], el.value, el.checked); if (el.type === "checkbox") draw(); else waysTyped(document, WY, el.dataset["in"], t); return; }
     if (el.dataset["in"] === "chat") { S.pcDraft = el.value; return; }
     if (el.dataset["in"]?.startsWith("pt:f:")) { S.ptF[el.dataset["in"].slice(5)] = el.value; return; }
+    if (el.dataset["in"] === "mc:words") { MCK.words = el.value; return; }
     if (el.dataset["in"]?.startsWith("su:f:")) { S.suF[el.dataset["in"].slice(5)] = el.value; return; }
     if (el.dataset["in"] === "pn:code") { S.scan.text = el.value; return; }
     if (el.id === "usernameIn") { act(`username:${el.value}`); const inp = $<HTMLInputElement>("#usernameIn"); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }

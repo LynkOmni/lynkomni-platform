@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
+ "source_sha256": "ca251f0ef1a05c3fca1e70fb297ceb6032f40e1e67a4b3362cd89b48b0fca505",
  "texts": {
   "active_sessions": "Aktivne sesije",
   "add_passkey": "Dodaj pristupni ključ",
@@ -189,6 +189,7 @@
   "page_billing": "Pretplate i naplata",
   "page_businesses": "Tvrtke i organizacije",
   "page_buyers": "Tvrtke koje opskrbljujete",
+  "page_checks": "Moje provjere",
   "page_collect": "Kod za preuzimanje",
   "page_invoices": "Od vaših dobavljača",
   "page_me": "Ja",

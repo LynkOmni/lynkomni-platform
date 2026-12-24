@@ -339,6 +339,10 @@ class AccountLayout(DarkPass, unittest.TestCase):
         pg.click('[data-act^="sp:open:"] >> nth=0'); check("saved post corrected"); pg.click('[data-act="sp:back"]')
         pg.click('[data-act^="sp:open:"] >> nth=1'); check("saved post moved"); pg.click('[data-act="sp:back"]'); check("saved posts with notes")
         pg.click('[data-act^="sp:remove:"] >> nth=0'); pg.click('[data-act^="sp:remove:"] >> nth=0'); check("saved posts emptied")
+        # section 7: My checks (LynkCheck 117.6, ts/src/mychecks.ts): agreeing, saying it is wrong, asking twice before deleting
+        pg.click('#stateButtons button[data-state="checks"]'); check("my checks"); pg.click('[data-act="mc:write:c2"]'); check("my checks say it is wrong"); pg.click('[data-act="mc:wrong:c2"]'); check("my checks nothing typed")
+        pg.fill("#mcw-c2", "This is my own paper"); pg.click('[data-act="mc:wrong:c2"]'); check("my checks sent"); pg.click('[data-act="mc:delete:c3"]'); check("my checks delete asked"); pg.click('[data-act="mc:delete:c3"]'); check("my checks kept by law")
+        pg.click('[data-act="mc:yes:c1"]'); check("my checks agreed")
         # section 4C points 3 and 5: the shared sign-up, sign-in and Can't sign in? part (ts/src/waysview.ts)
         # OUTSIDE SIGN-IN UPDATE 101: the start choice, the provider's page (sample), Check your details
         pg.click('#stateButtons button[data-state="signup"]'); check("signup start")

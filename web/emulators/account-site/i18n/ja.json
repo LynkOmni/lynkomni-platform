@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
+ "source_sha256": "ca251f0ef1a05c3fca1e70fb297ceb6032f40e1e67a4b3362cd89b48b0fca505",
  "texts": {
   "active_sessions": "有効なセッション",
   "add_passkey": "パスキーを追加",
@@ -189,6 +189,7 @@
   "page_billing": "サブスクリプションと請求",
   "page_businesses": "ビジネスと組織",
   "page_buyers": "納品先の会社",
+  "page_checks": "自分の確認",
   "page_collect": "受け取りコード",
   "page_invoices": "仕入先から",
   "page_me": "自分",
