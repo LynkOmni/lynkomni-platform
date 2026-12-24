@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "ecc10659bb2480411ece8850308c75f4ccfbbd765504b4c5345ff817f0209586",
+ "source_sha256": "e52d817718f5faa85a3acf30499ed6e1f287cd33ecf110725e5f4fb350cb6856",
  "texts": {
   "nm_academy": "Курсы і навучанне",
   "nm_acc": "Бухгалтарыя",
@@ -20,6 +20,7 @@
   "nm_cctv": "Камеры назірання",
   "nm_cdisplay": "Малы экран над касай",
   "nm_chat": "Бізнес-чат",
+  "nm_check": "Праверка",
   "nm_checkout": "Спасылкі на аплату і QR",
   "nm_compare_title": "Што мне патрэбна?",
   "nm_crest": "Крэдытная картка",

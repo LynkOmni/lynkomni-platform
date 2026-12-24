@@ -23,8 +23,8 @@ def build():
                         "part_of": N.part_of(n["name"]), "icon": N.icon_of(n["name"]), "spoken": N.spoken(n["name"]),
                         "similar": N.similar(n["name"])} for n in N.NAMES],
             "speakable": [{"text": t, "expect": N.speakable(t)} for t in TEXTS],
-            "explain": [{"text": t, "expect": N.explain_text(t), "plain_first": N.explain_text(t, mode="plain_first")} for t in TEXTS + ["Paid with LynkCheckout. LynkCheckout again."]],
-            "paper": [{"lines": l, "width": w, "expect": N.paper_lines(l, width=w)} for l, w in ((["Paid by LynkCheckout", "LynkMPay"], 24), (["Thank you"], 32), (["LynkPOS LynkPOS"], 42))],
+            "explain": [{"text": t, "expect": N.explain_text(t), "plain_first": N.explain_text(t, mode="plain_first")} for t in TEXTS + ["Paid with LynkCart. LynkCart again."]],
+            "paper": [{"lines": l, "width": w, "expect": N.paper_lines(l, width=w)} for l, w in ((["Paid by LynkCart", "LynkMPay"], 24), (["Thank you"], 32), (["LynkPOS LynkPOS"], 42))],
             "check_plain": [{"word": w, "expect": N.check_plain(w)} for w in ("Pay links & QR", "Customer CRM", "LynkStat numbers", "Assistant IA", "Webhook tools")],
             "now_called": [{"old": o, "expect": N.now_called(o)} for o in list(N.NOW_CALLED) + ["LynkShield"]]}
 

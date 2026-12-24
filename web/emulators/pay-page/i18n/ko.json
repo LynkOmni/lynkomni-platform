@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ko",
+ "native": "한국어",
+ "source_sha256": "4b50047c1409a9d78f36e52eb1b6226eb9400b28cb7552b455fe4b7d1a49558a",
+ "texts": {
+  "pp_book": "요리책",
+  "pp_fund": "학교 지붕 기금",
+  "pp_gift": "동료를 위한 송별 선물",
+  "title": "결제 페이지"
+ }
+}

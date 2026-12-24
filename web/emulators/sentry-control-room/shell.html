@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LynkSentry Control Room on LynkTab</title>
+<meta name="description" content="Interactive emulator of the tablet a control room uses with LynkSentry: every open incident, who has it, notes, hand-over, closing with an outcome, and the review afterwards.">
+<style>/*@TOKENS@*/
+/*@STYLE@*/</style>
+</head>
+<body>
+<header class="pagehead">
+  <h1>LynkSentry Control Room <span class="draft">Draft design</span></h1>
+  <p class="address" aria-live="polite">Address: <code id="address"></code></p>
+  <p>Interactive emulator of the tablet a control room uses with LynkSentry: sign in with your own PIN, see every open incident with its alarms, say I have it, write notes, hand it over to a named person, close it with an outcome and a note, and read how long each step took. An alarm is never an accusation, and LynkOmni never contacts the police by itself. Sample data only. Not reviewed by a designer yet.</p>
+</header>
+<main class="stage">
+  <section class="rig" id="rig" aria-label="LynkSentry control room" data-width="760">
+    <div class="fit"><div class="tab"><div class="tscreen light" id="screen"></div><div class="mark" aria-hidden="true" id="mark"></div></div><div class="tpad" id="pad"></div></div>
+  </section>
+  <aside class="panel" id="panel" aria-label="Emulator controls"></aside>
+</main>
+<script>/*@SCRIPT@*/</script>
+</body>
+</html>

@@ -992,10 +992,9 @@
     {
      "id": "identity",
      "leader": "Identity resolution and audience activation in a customer data platform",
-     "lynkomni": "Step 11 (task CRM-07B: CDP-001, CDP-002)",
-     "built": false,
-     "where": null,
-     "build_in": "step 11"
+     "lynkomni": "Likely matches across LynkCRM, LynkGrow and forms with their evidence, joined only by a person and undone exactly; audiences used only for the purpose people agreed to",
+     "built": true,
+     "where": "ts/src/cdplive.ts, ts/src/cdpview.ts"
     },
     {
      "id": "live_channels",
@@ -1008,10 +1007,9 @@
     {
      "id": "country_rules",
      "leader": "Country marketing rules",
-     "lynkomni": "Step 11 after legal review (task CRM-07B: PRV-001)",
-     "built": false,
-     "where": null,
-     "build_in": "step 11"
+     "lynkomni": "A country rule counts only once its legal review is recorded by a second person; safe defaults until then",
+     "built": true,
+     "where": "ts/src/cdplive.ts"
     }
    ],
    "tasks_target": 20,
@@ -2598,6 +2596,18 @@
    "compared": "2026-12-22"
   },
   {
+   "id": "lynkcheck",
+   "name": "LynkCheck",
+   "kind": "product",
+   "home_section": "7",
+   "leader": null,
+   "sources": [],
+   "gaps": [],
+   "tasks_target": 20,
+   "johnny_tasks": [],
+   "status": "to_find"
+  },
+  {
    "id": "lynkhr",
    "name": "LynkHR",
    "kind": "product",
@@ -3234,7 +3244,7 @@
   },
   {
    "id": "lynkcheckout",
-   "name": "LynkCheckout",
+   "name": "LynkCart",
    "kind": "engine",
    "home_section": "7",
    "leader": "Stripe Checkout (its maker states more than 125 payment methods, 34 languages and more than 135 currencies)",
@@ -3318,9 +3328,9 @@
     {
      "id": "fix_my_payment",
      "leader": "Declines handled on the page",
-     "lynkomni": "Not yet: the Fix my payment page: why it failed in plain words and what to do next",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "The Fix my payment page: why it failed in plain words (never the provider's code), what to do next, and Try again only where it can help; the link ends by itself and is used once",
+     "built": true,
+     "where": "services/checkout.py fix_link, ts/src/checkoutview.ts ckFixHtml, web/emulators/pay-page"
     },
     {
      "id": "own_look",
@@ -3449,8 +3459,8 @@
      "id": "search_close_words",
      "leader": "Semantic search that understands intent, and generative answers above the results",
      "lynkomni": "Search that finds close words in any script, ranks by where the words were found, and shows one answer built only from the article's own sentences with the article named",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/helplive.ts search and answer; ts/src/helpview.ts; web/emulators/help-center"
     },
     {
      "id": "categories_sections",
@@ -3477,22 +3487,22 @@
      "id": "content_blocks",
      "leader": "Content blocks reused across articles",
      "lynkomni": "Facts (prices, limits, counts, addresses) are read from the registers at draw time, never typed into an article, so an article cannot go stale on a number",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/helplive.ts read and publish ({fact:name} filled at draw time; a typed amount is refused); web/emulators/help-center fact languages"
     },
     {
      "id": "audiences",
      "leader": "View permissions by user segment",
      "lynkomni": "Each article names its audience (everyone, signed-in, business staff by role, partners, LynkOmni staff) and its side; a reader never sees a title outside their audience",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/helplive.ts allowed, read and search (audience); web/emulators/help-center reader samples"
     },
     {
      "id": "translations",
      "leader": "Translations per article with a flag when the source changed",
      "lynkomni": "Every article in all 51 languages from one English source through the translation packs; a pack older than its source fails the tests",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "web/emulators/help-center/strings.en.json with its 51 packs; tests/test_translation_packs.py"
     },
     {
      "id": "was_this_helpful",
@@ -3512,8 +3522,8 @@
      "id": "scheduled_publishing",
      "leader": "Scheduling articles to publish and unpublish",
      "lynkomni": "An article can carry a publish day and an end day; nothing shows before or after them",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/helplive.ts publish (from and end day) and read"
     },
     {
      "id": "offline",
@@ -3532,7 +3542,7 @@
    ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "compared"
+   "status": "building"
   },
   {
    "id": "support",
@@ -3574,22 +3584,22 @@
      "id": "assist_first",
      "leader": "AI agents answer first and hand over to a person",
      "lynkomni": "LynkAssist answers first from the help articles, then a warm hand-over with a summary and the steps already tried, so nobody repeats themselves; a person is always one tap away",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/supportlive.ts open, assistSays, person, handover; ts/src/supportview.ts; web/emulators/support-page"
     },
     {
      "id": "place_in_line",
      "leader": "Queue position and estimated wait in messaging",
      "lynkomni": "Place in line with an honest wait range from the last hour's real waits, Message me instead, and a reply-time promise by plan shown before the person writes",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/supportlive.ts place, messageMe, suPromise; ts/src/supportview.ts; web/emulators/support-page"
     },
     {
      "id": "out_of_hours",
      "leader": "Business hours with out-of-office handling",
      "lynkomni": "Out of hours the conversation becomes a case with its promise day in the person's own time zone; nothing is ever dropped",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/supportlive.ts person, suPromise; ts/src/supportview.ts; web/emulators/support-page"
     },
     {
      "id": "entitlement_clocks",
@@ -3602,8 +3612,8 @@
      "id": "incident_mode",
      "leader": "Customer Service Incident Management: link cases to an incident and broadcast updates",
      "lynkomni": "Incident mode: cases about a confirmed incident join it, each person gets the status updates in their language and one closing note, and the fast lane stays open for other matters",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/supportlive.ts incident, looksLike, link, incidentStep; ts/src/supportview.ts; web/emulators/support-page"
     },
     {
      "id": "duplicates_reopen",
@@ -3623,22 +3633,22 @@
      "id": "screen_view",
      "leader": "Screen sharing and co-browse add-ons",
      "lynkomni": "Screen view only with the person's consent each time, never during a payment, count, signature or PIN, ended by either side, and the diagnostics pack the person reads before sending",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/supportlive.ts startView, sees, endView, suPack; ts/src/supportview.ts; web/emulators/support-page"
     },
     {
      "id": "offer_help_first",
      "leader": "Proactive service from detected problems",
      "lynkomni": "Help offered first when a known problem touches the person (a failed payout, a stuck tracker), once, with Why am I seeing this?",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/supportlive.ts offer, answerOffer; ts/src/supportview.ts; web/emulators/support-page"
     },
     {
      "id": "consent_access",
      "leader": "Agents see the customer record",
      "lynkomni": "Support sees customer data only through a time-limited consent record, listed in the person's account and ended by them at any time",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/supportlive.ts askConsent, answerConsent, endConsent, maySee; ts/src/supportview.ts; web/emulators/support-page"
     },
     {
      "id": "quality",
@@ -3651,13 +3661,13 @@
      "id": "desks",
      "leader": "Queues by product and channel",
      "lynkomni": "The desks of 74.9, 79.10 and 91.9 (seller support, ads, advertisers, the four location desks, large organisations) as rows of one register, each with its hours, languages and promise",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "catalog/support.v1.json desks; ts/src/supportlive.ts suDesk"
     }
    ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "compared"
+   "status": "building"
   },
   {
    "id": "status",
@@ -3692,22 +3702,22 @@
      "id": "components",
      "leader": "Components and component groups with five statuses",
      "lynkomni": "Every service of billing.SERVICES in its menu group, with its parts, the five plain states and the worst part setting the service's state; a new service joins by itself",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/status.generated.ts STATUS_SERVICES (every service of billing.SERVICES by name, from tools/status_register.py); ts/src/statuslive.ts stateOf, overall, stWorst; the page's Every service list (ts/src/statusview.ts)"
     },
     {
      "id": "by_country_and_partner",
      "leader": "One page per product, or audience-specific pages by group",
      "lynkomni": "Status per service, per country and per partner slot of the provider ledger, so a person sees what touches them; a partner's name shows only as the ledger allows",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/statuslive.ts StScope (services, countries, partner slot), covers, open, upcoming; the page shows the slot's plain word (stu_p_*), never a partner's name"
     },
     {
      "id": "incident_updates",
      "leader": "Incidents moving through Investigating, Identified, Monitoring and Resolved with updates",
      "lynkomni": "The same four steps, each update dated with what is affected, what still works (offline selling, cash) and what to do meanwhile, in all 51 languages from prepared wordings",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/statuslive.ts confirm, update (catalog/status.v1.json steps, moves); kinds with what still works (works); ts/src/statusview.ts incident card; prepared wordings stu_k_*, stu_step_*, stu_w_* in all 51 languages"
     },
     {
      "id": "templates",
@@ -3720,8 +3730,8 @@
      "id": "maintenance",
      "leader": "Scheduled maintenance with reminders and automatic start and end",
      "lynkomni": "Planned work announced ahead with its window in the reader's own time zone, a reminder before, and start and end written by events, never by the clock alone",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/statuslive.ts plan (48 hours' notice, 8 hours at most, urgent only with its reason), begin and finish by a person, remindDue, plannedState; the page's Planned work in the reader's own time zone (sending the reminder goes with the subscribers gap)"
     },
     {
      "id": "subscribers",
@@ -3734,15 +3744,15 @@
      "id": "history_uptime",
      "leader": "Incident history and the Uptime Showcase of 90 days",
      "lynkomni": "90 days of history per service with each day's state, the share of minutes in whole basis points worked from the incidents themselves, and planned work counted apart",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/statuslive.ts day, history, stPercent (catalog/status.v1.json lost_bp, history); the opened service on the page; ts/test/status_live.test.ts works 9933 basis points by hand"
     },
     {
      "id": "postmortems",
      "leader": "Postmortems published in the incident",
      "lynkomni": "What happened: cause, effect, what was done and what changes, published within the promised days of a major incident and sent to those who followed it",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/statuslive.ts majorMinutes, reviewDue, review (catalog/status.v1.json review: four parts, 5 days) and toldOf for who followed it; What happened on the incident card (sending it goes with the subscribers gap)"
     },
     {
      "id": "from_health_signals",
@@ -3768,7 +3778,7 @@
    ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "compared"
+   "status": "building"
   },
   {
    "id": "feedback",
@@ -4117,10 +4127,9 @@
     {
      "id": "offline_app",
      "leader": "Reading needs the internet",
-     "lynkomni": "The Saved posts screen in the LynkOmni app, opening saved posts offline",
-     "built": false,
-     "where": "build table 114.3, section 7",
-     "build_in": "7"
+     "lynkomni": "The Saved posts screen in the LynkOmni app: saved posts open offline with their facts as saved; online again a corrected post is fetched afresh and a moved one says where it went; kept only on the device",
+     "built": true,
+     "where": "ts/src/savedposts.ts SavedShelf, spListHtml, spReadHtml; account.lynkomni.com/saved"
     }
    ],
    "tasks_target": 20,
@@ -4329,8 +4338,8 @@
      "id": "report_forms",
      "leader": "Custom queues by policy",
      "lynkomni": "The forms of 67.14, 68.14 and 69.14 (marketplaces, a fake voting page, job and property adverts, a fake email, an ad) as rows of one register, each with its questions, urgency and desk",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "catalog/safety.v1.json things and reasons (each with its urgency, desk and first look); ts/src/safetyview.ts reportFormHtml"
     },
     {
      "id": "urgent_first",
@@ -4350,29 +4359,29 @@
      "id": "statement_of_reasons",
      "leader": "Statements of reasons generated for every enforcement",
      "lynkomni": "The person affected is told what was restricted, why (the rule and the facts), whether a person or a tool found it, and how to appeal, in their language",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/safetylive.ts decide, about; ts/src/safetyview.ts Decisions about you"
     },
     {
      "id": "appeals",
      "leader": "An appeal workflow",
      "lynkomni": "Appeal within the window from the statement itself; a different person decides; the answer restores or confirms with its reason; the human-review request path of 69.14 uses the same flow",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/safetylive.ts appeal, answerAppeal (183 days, someone who took no part)"
     },
     {
      "id": "reporter_protection",
      "leader": "Reporter details handled by the platform",
      "lynkomni": "The reporter is never shown to the reported side; reports can be made without an account; a reporter who misuses reports is limited, never punished for one mistake",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/safetylive.ts waits, decide (refuses facts that name the reporter), status"
     },
     {
      "id": "interim_measures",
      "leader": "Automated enforcement actions",
      "lynkomni": "Only reversible measures before a decision (hide from search, pause new orders), each ended by the decision and each one told",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "where": "ts/src/safetylive.ts hold, held; catalog/safety.v1.json interim"
     },
     {
      "id": "transparency",
@@ -4405,7 +4414,7 @@
    ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "compared"
+   "status": "building"
   },
   {
    "id": "flow",

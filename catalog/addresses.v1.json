@@ -209,7 +209,9 @@
   "/trust",
   "/trust/disclosure",
   "/trust/security",
-  "/voting"
+  "/voting",
+  "/check",
+  "/verify"
  ],
  "app_paths": [
   "/accounting",
@@ -512,7 +514,9 @@
   "/motion/checks/new",
   "/external/motion/jobs",
   "/external/motion/checks",
-  "/external/motion/checks/new"
+  "/external/motion/checks/new",
+  "/check",
+  "/external/check"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -527,6 +531,7 @@
   "/stat": "/analytics",
   "/mpay": "/payments",
   "/checkout": "/payments",
+  "/cart": "/payments",
   "/recover": "/payments",
   "/vcard": "/cards",
   "/rewards": "/loyalty",
@@ -571,12 +576,14 @@
   "/votes",
   "/documents",
   "/work",
+  "/saved",
   "/school",
   "/home",
   "/bets",
   "/me",
   "/pay",
-  "/scan"
+  "/scan",
+  "/checks"
  ],
  "pay_paths": [
   "/r/{LORCP}",
@@ -603,7 +610,8 @@
   "/{username}/surveys/{LOSRV}/verified",
   "/{username}/certificates/{LODOC}",
   "/{username}/betting",
-  "/track/shared"
+  "/track/shared",
+  "/{username}/check"
  ],
  "username_rule": {
   "format": "instagram",
@@ -745,7 +753,8 @@
    "/developers",
    "/motion/jobs",
    "/motion/checks",
-   "/motion/checks/new"
+   "/motion/checks/new",
+   "/check"
   ],
   "storefront_only": [
    "/external/academy/listings",
@@ -861,7 +870,8 @@
     "shop.lynkomni.com/{username}/queue",
     "shop.lynkomni.com/track/{LOTKT}",
     "shop.lynkomni.com/{username}/surveys/{LOSRV}",
-    "shop.lynkomni.com/{username}/certificates/{LODOC}"
+    "shop.lynkomni.com/{username}/certificates/{LODOC}",
+    "shop.lynkomni.com/{username}/check"
    ]
   }
  },
@@ -893,7 +903,11 @@
    "track-page",
    "queue-page",
    "survey-page",
-   "status-page"
+   "status-page",
+   "help-center",
+   "pay-page",
+   "support-page",
+   "safety-page"
   ],
   "no_browser": "Every device in catalog/emulators.v1.json (shared staff devices, kiosks, customer displays, stands and boards), the button phone, the mesh relay and the virtual card never open an outside site: they show the address as text and its QR for the person's own phone (outAddressHtml), with the same words.",
   "chat": "Links typed in a chat are never opened by themselves and always go through the notice.",

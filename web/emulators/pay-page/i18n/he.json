@@ -1,0 +1,14 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "he",
+ "native": "עברית",
+ "source_sha256": "4b50047c1409a9d78f36e52eb1b6226eb9400b28cb7552b455fe4b7d1a49558a",
+ "texts": {
+  "pp_book": "ספר מתכונים",
+  "pp_fund": "קרן לגג בית הספר",
+  "pp_gift": "מתנת פרידה לעמיתה",
+  "title": "דף תשלום"
+ }
+}

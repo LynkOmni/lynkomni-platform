@@ -24,6 +24,7 @@ LynkOmni is made by CruxOmni Group. Money is held only by licensed partners, nev
 - [Careers at LynkOmni](https://lynkomni.com/careers)
 - [LynkCCTV: Security cameras](https://lynkomni.com/cctv)
 - [LynkChat: Business chat](https://lynkomni.com/chat)
+- [LynkCheck: Check](https://lynkomni.com/check)
 - [Contact LynkOmni](https://lynkomni.com/contact)
 - [LynkCRM: Customers](https://lynkomni.com/crm)
 - [LynkDev: Developer platform](https://lynkomni.com/developers)
@@ -107,6 +108,7 @@ LynkOmni is made by CruxOmni Group. Money is held only by licensed partners, nev
 - LynkCCTV (Security cameras): Watch, record and search every camera on every site in one place.
 - LynkCDisplay (Small screen above a counter)
 - LynkChat (Business chat): Chat with your customers and your team in one inbox.
+- LynkCheck (Check): Check people, businesses, documents, tickets and products in one place.
 - LynkCrest (Credit card): A credit line from a licensed lender.
 - LynkCRM (Customers): Keep track of your customers, deals and follow-ups.
 - LynkDev (Developer platform): Build apps that work with LynkOmni, with open APIs and tools.

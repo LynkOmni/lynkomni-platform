@@ -1,0 +1,54 @@
+/* The safety page in a phone browser: an original LynkOmni phone body. Every colour is a design token. */
+.phone { width: 380px; height: 780px; border-radius: 52px; padding: 16px; position: relative; background: linear-gradient(160deg, var(--device-shell-edge), var(--device-shell) 30%, var(--device-glass)); box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--device-glass) 60%, transparent); }
+.notch { position: absolute; top: 24px; left: 50%; width: 90px; height: 22px; margin-left: -45px; border-radius: var(--radius-control); background: var(--device-glass); z-index: 2; }
+.homebar { position: absolute; bottom: 24px; left: 50%; width: 120px; height: 5px; margin-left: -60px; border-radius: 3px; background: var(--on-device-key); opacity: .5; }
+.pscreen { height: 100%; border-radius: 38px; overflow: hidden; background: var(--bg-base); color: var(--text-primary); display: flex; flex-direction: column; font-family: var(--font-body); font-size: 14px; }
+.pscreen.dark { color-scheme: dark; }
+.ic { display: inline-block; width: 16px; height: 16px; vertical-align: middle; }
+.ic svg { width: 100%; height: 100%; display: block; }
+.urlbar { display: flex; align-items: center; gap: 6px; margin: 48px 12px 0; padding: 6px 10px; border-radius: var(--radius-pill); background: var(--bg-subtle); color: var(--text-primary); font: 12px var(--font-body); min-width: 0; }
+.urlbar .u { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.tbody { flex: 1; overflow: auto; padding: 14px 16px 40px; display: flex; flex-direction: column; gap: 12px; }
+.thead { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.thead .from { color: var(--text-secondary); overflow-wrap: anywhere; }
+.tlogo { display: inline-flex; inline-size: 96px; } .tlogo svg { inline-size: 100%; block-size: auto; display: block; }
+.tbody h1 { margin: 0; font: 700 22px var(--font-heading); overflow-wrap: anywhere; }
+.card { padding: 12px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 8px; }
+.card h2 { margin: 0; font: 600 15px var(--font-heading); overflow-wrap: anywhere; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.btns button { min-height: 44px; padding: 0 14px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
+.btns button[aria-pressed="true"] { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); }
+.note { margin: 0; color: var(--text-secondary); font-size: 13px; overflow-wrap: anywhere; }
+.banner { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 10px; border-radius: var(--radius-card); background: var(--status-warning-bg); color: var(--status-warning-text); border: 1px solid var(--status-warning-border); overflow-wrap: anywhere; }
+.banner .ic { flex: none; }
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--radius-pill); font: 600 11px var(--font-body); }
+
+/* TURN UPDATE 76.8: the phone turned sideways keeps every screen; only the shape changes */
+.phone[data-turn="sideways"] { width: 780px; height: 380px; }
+.phone[data-turn="sideways"] .notch, .phone[data-turn="sideways"] .homebar { display: none; }
+.twait { display: flex; flex-direction: column; gap: 14px; }
+
+/* LynkSafety (ts/src/safetyview.ts). Text on a tinted box is always the primary text colour. */
+.sfr-card, .sfr-sec { display: flex; flex-direction: column; gap: 10px; }
+.sfr-card { padding: 14px; border-radius: var(--radius-card); background: var(--bg-surface); border: 1px solid var(--border-subtle); }
+.sfr-card h2, .sfr-sec h2 { margin: 0; font: 700 16px var(--font-heading); color: var(--brand-ink); overflow-wrap: anywhere; }
+.sfr-card h3 { margin: 0; font: 700 15px var(--font-heading); color: var(--text-primary); overflow-wrap: anywhere; }
+.sfr-card p, .sfr-sec p { margin: 0; color: var(--text-primary); overflow-wrap: anywhere; }
+.sfr-card .sfr-note, .sfr-sec .sfr-note { font-size: 13px; }
+.sfr-field { display: flex; flex-direction: column; gap: 6px; font: 600 14px var(--font-body); color: var(--text-primary); min-width: 0; }
+.sfr-field textarea, .sfr-field input { padding: 10px 12px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 400 16px/1.4 var(--font-body); inline-size: 100%; box-sizing: border-box; }
+.sfr-field input, .sfr-field select { min-height: 48px; inline-size: 100%; }
+.sfr-field textarea { min-height: 84px; resize: vertical; }
+.sfr-tick { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text-primary); font: 500 14px/1.35 var(--font-body); }
+.sfr-tick input { flex: none; inline-size: 22px; block-size: 22px; margin: 0; accent-color: var(--brand-primary); }
+.sfr-tick span { min-width: 0; overflow-wrap: anywhere; }
+.sfr-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.sfr-btns button { min-height: 44px; padding: 8px 14px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; overflow-wrap: anywhere; text-align: start; }
+.sfr-btns button.sfr-primary { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); }
+.sfr-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); overflow: hidden; }
+.sfr-row { padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--text-primary); overflow-wrap: anywhere; }
+.sfr-row + .sfr-row { border-block-start: 1px solid var(--border-subtle); }
+.sfr-step { font-weight: 600; color: var(--brand-ink); }
+.sfr-id { font-size: 12px; color: var(--text-secondary); text-align: start; }
+[dir="rtl"] .sfr-id { text-align: end; }
+.sfr-btns button:focus-visible, .sfr-field textarea:focus-visible, .sfr-field input:focus-visible, .sfr-tick input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }

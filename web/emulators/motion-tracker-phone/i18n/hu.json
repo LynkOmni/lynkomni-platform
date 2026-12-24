@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "hu",
+ "native": "Magyar",
+ "source_sha256": "fd7a5ac21bf6a73855373d8fd799710035c968a4b87947be50850222539e617e",
+ "texts": {
+  "mtp_agree": "Elfogadom",
+  "mtp_agree_1": "Csak a műszakja alatt.",
+  "mtp_agree_2": "Csak a(z) {shop} tulajdonosa és vezetői láthatják.",
+  "mtp_agree_3": "A csomagban megadott idő után magától törlődik.",
+  "mtp_agree_4": "Bármikor leállíthatja.",
+  "mtp_agree_title": "Helyzete megosztása munka közben",
+  "mtp_batt": "Akkumulátor: {n}%",
+  "mtp_end": "Műszakom befejezése",
+  "mtp_kept": "A telefonon tárolt helyzetek: {n}. Elküldjük őket, amint van kapcsolat.",
+  "mtp_last": "Az akkumulátor majdnem lemerült: elment egy utolsó üzenet.",
+  "mtp_left": "Kihagyva, mert nem voltak hihetők: {n}",
+  "mtp_low": "Alacsony töltöttség: a telefon ritkábban jelent.",
+  "mtp_marked": "Megőrizve, de bizonytalannak jelölve: {n}",
+  "mtp_moving": "Mozgásban",
+  "mtp_off": "A helyzetét nem osztjuk meg",
+  "mtp_on": "A helyzetét megosztjuk vele: {shop}",
+  "mtp_pace": "Jelentési ütem: {n} mp-enként",
+  "mtp_sent": "Elküldött helyzetek: {n}",
+  "mtp_start": "Műszakom indítása",
+  "mtp_still": "Áll",
+  "mtp_stop": "Megosztás leállítása",
+  "mtp_why_shift": "Nincs műszakban. Semmit sem őrzünk meg.",
+  "title": "LynkMotion nyomkövető telefon"
+ }
+}

@@ -28,6 +28,8 @@ LOCKED_PRICES = {
     "lynkacademy": (0, 19, 49, 129),
     # BETTING UPDATE, 2026-11-24 (owner "Apply all improvements", blueprint 86): LynkBet per shop, add-on outside LynkSuite
     "lynkbet": (0, 7, 19, 45),
+    # CHECK UPDATE, owner approved 2026-12-23 (blueprint 117.13): LynkCheck per organisation, outside LynkSuite
+    "lynkcheck": (0, 9, 29, 79),
 }
 # Section 4 part 1b (owner approved 2026-11-18): what each tier includes, every extra, the levels, the fees and the bundles.
 LOCKED_NEW_FAMILIES = {
@@ -223,7 +225,7 @@ class TestPriceLock(unittest.TestCase):
         self.assertEqual(set(LOCKED_PRICES), set(billing.FAMILIES))
 
     def test_payment_engines_have_no_price(self):
-        """PAYMENTS INTERNAL (owner 2026-11-29): LynkMPay, LynkCheckout and LynkRecover are internal engines with no plan or price;
+        """PAYMENTS INTERNAL (owner 2026-11-29): LynkMPay, LynkCart and LynkRecover are internal engines with no plan or price;
         LynkOmni earns only its share of each payment, taken by the licensed partner."""
         self.assertEqual(set(billing.ENGINES), {"lynkmpay", "lynkcheckout", "lynkrecover"})
         self.assertFalse(set(billing.ENGINES) & set(billing.FAMILIES))
@@ -239,6 +241,30 @@ class TestPriceLock(unittest.TestCase):
         self.assertEqual((Deliveries.lynkomni_share_cents(150), Deliveries.lynkomni_share_cents(150, matched=False)), (15, 0))
 
 
+
+# CHECK UPDATE (owner approved 2026-12-23, blueprint 117.13): what each LynkCheck tier includes, its extras and the partner share.
+LOCKED_CHECK = {"cases_per_month": (25, 500, 5000, 50000), "codes_per_month": (100, 5000, 50000, None), "flows": (1, 5, 25, None),
+                "watched": (0, 100, 2500, 25000), "helper_proofs": (1, 5, 50, None), "records_months": (1, 12, 36, 84),
+                "extra_500_cases_cents": (None, 300, 300, 300), "extra_5000_codes_cents": (None, 200, 200, 200),
+                "support": ("help", "priority", "higher", "dedicated"), "partner_share_bps": 1000, "yearly_months": billing.YEARLY_MONTHS}
+
+
+class CheckLock(unittest.TestCase):
+    def test_lynkcheck_tiers_extras_and_the_partner_share_are_locked(self):
+        def col(key):
+            out, cur = [], None
+            for d in billing.FEATURES["lynkcheck"]:
+                cur = d.get(key, cur) if key in d else cur
+                out.append(cur)
+            return tuple(out)
+        got = {k: col(k) for k in ("cases_per_month", "codes_per_month", "flows", "watched", "helper_proofs", "records_months",
+                                   "extra_500_cases_cents", "extra_5000_codes_cents", "support")}
+        got.update({"partner_share_bps": billing.SERVICE_FEES["check_partner_share_bps"], "yearly_months": billing.YEARLY_MONTHS})
+        self.assertEqual(got, LOCKED_CHECK)
+
+    def test_lynkcheck_is_its_own_family_outside_lynksuite_and_never_an_engine(self):
+        self.assertIn("lynkcheck", billing.FAMILIES); self.assertNotIn("lynkcheck", billing.SUITE_MEMBERS); self.assertNotIn("lynkcheck", billing.ENGINES)
+        self.assertEqual(billing.FAMILIES["lynkcheck"][1], "LynkCheck")
 
 # BETTING UPDATE (owner 2026-11-24, blueprint 86): what each LynkBet tier includes, its extras, the bundle and the operator's share.
 LOCKED_BET = {"operators": (1, 3, None, None), "counters": (1, 3, 10, None), "kiosks": (0, 0, 2, 10), "boards": (0, 1, 3, None),

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
+ "source_sha256": "2f7d135a0f8c90d02b61ded00bf026cb4dab74bd0a043486f9bfb77db11523ac",
  "texts": {
   "nma_academy": "Napravite i pohađajte kurseve sa lekcijama i sertifikatima.",
   "nma_acc": "Držite knjige, troškove i izveštaje u redu.",
@@ -17,6 +17,7 @@
   "nma_booking": "Rezervišite putovanja, karte i termine na jednom mestu.",
   "nma_cctv": "Gledajte, snimajte i pretražujte svaku kameru na svakoj lokaciji na jednom mestu.",
   "nma_chat": "Razgovarajte sa kupcima i timom u jednom sandučetu.",
+  "nma_check": "Proverite osobe, firme, dokumente, karte i proizvode na jednom mestu.",
   "nma_checkout": "Pošaljite link za plaćanje ili pokažite QR kod da vam kupci mogu platiti.",
   "nma_crest": "Kreditna linija licenciranog zajmodavca.",
   "nma_crm": "Pratite kupce, poslove i naredne korake.",

@@ -22,7 +22,9 @@ import { CRM } from "./crm.generated.js";
 type Tf = (key: string, vars?: Record<string, string | number>) => string;
 export interface PipeCtx { t: Tf; icon: (id: string) => string; today: string; crm: () => LiveCRM; now?: () => string;
   /** The business's own currency (its books, else its country's): sample deals are in it. */
-  currency: () => string }
+  currency: () => string;
+  /** The deal room of ts/src/dealroomview.ts: notes, tasks, meetings and emails, drawn inside an open deal. */
+  room?: (d: Deal) => string }
 export const PIPE_PAGES = ["crm_leads", "crm_routing", "crm_deals", "crm_pipeline"] as const;
 /** The people of the sample business, each in the one sales team (the owner sees everything). */
 export const PIPE_PEOPLE: readonly DealPerson[] = ACC_PEOPLE.map((p) => ({ id: p.id, role: p.role, team: p.role === "owner" ? "" : "sales" }));
@@ -269,6 +271,7 @@ export class PipeView {
       ${moves.length ? `<div class="acl-acts">${moves.map((to) => `<button class="secondary" data-act="of:pl:move:${to}">${plEsc(this.t("of_move_to", { stage: this.t(`of_stage_${to}`) }))}</button>`).join("")}</div>` : ""}${closing}
       ${d.reviews.length ? `<h2>${plEsc(this.t("pl_reviews"))}</h2><ul class="rows">${d.reviews.map((r) => `<li><span>${plEsc([this.t(`of_stage_${r.outcome}`), this.t(`dl_r_${r.reason}`), r.competitor, r.note].filter(Boolean).join(" · "))}</span><span class="note">${plEsc(`${this.name(r.by)} · ${r.at}`)}</span></li>`).join("")}</ul>` : ""}
       <h2>${plEsc(this.t("pl_team"))}</h2><p class="note">${plEsc(this.t("pl_team_how"))}</p>${team}
+      ${this.c.room?.(d) ?? ""}
       <h2>${plEsc(this.t("pl_committee"))}</h2>${committee}${committeeForm}
       <h2>${plEsc(this.t("pl_plan"))}</h2><p class="note">${plEsc(this.t("pl_plan_how"))}</p>${plan}
       <section class="of-form" aria-label="${plEsc(this.t("pl_add_step"))}">${this.select("plPS", "ps_side", "pl_f_side", this.words("dl_side_", DEAL_RULES.plan_sides))}${this.field("plPT", "ps_text", "pl_f_step", "pl_hint_step")}${this.field("plPD", "ps_due", "pl_f_due", "of_hint_date", "numeric")}
