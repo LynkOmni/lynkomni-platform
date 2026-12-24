@@ -13,7 +13,7 @@
   "mtp_agree_4": "Puteți opri oricând.",
   "mtp_agree_title": "Partajați-vă poziția la lucru",
   "mtp_batt": "Baterie: {n} %",
-  "mtp_end": "Încheie tura mea",
+  "mtp_end": "Încheiați tura mea",
   "mtp_kept": "Poziții păstrate pe acest telefon: {n}. Se trimit când există conexiune.",
   "mtp_last": "Baterie aproape goală: s-a trimis un ultim mesaj.",
   "mtp_left": "Lăsate deoparte pentru că nu aveau sens: {n}",
@@ -24,9 +24,9 @@
   "mtp_on": "Poziția dvs. este partajată cu {shop}",
   "mtp_pace": "Ritm de raportare: la fiecare {n} s",
   "mtp_sent": "Poziții trimise: {n}",
-  "mtp_start": "Începe tura mea",
+  "mtp_start": "Începeți tura mea",
   "mtp_still": "Stă pe loc",
-  "mtp_stop": "Oprește partajarea",
+  "mtp_stop": "Opriți partajarea",
   "mtp_why_shift": "Nu sunteți în tură. Nu se păstrează nimic.",
   "title": "Telefon localizator LynkMotion"
  }

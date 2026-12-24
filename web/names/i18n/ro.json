@@ -9,7 +9,7 @@
   "nm_academy": "Cursuri și formare",
   "nm_acc": "Contabilitate",
   "nm_api": "Interfață de programare",
-  "nm_assist": "Asistent AI",
+  "nm_assist": "Asistent Aveți",
   "nm_attend": "Prezență",
   "nm_audit": "Jurnal de audit",
   "nm_az_note": "Fiecare nume LynkOmni și ce face.",
@@ -33,8 +33,8 @@
   "nm_edge": "Lățime de bandă și contorizare",
   "nm_essential": "Facturi și conectivitate",
   "nm_exchange": "Schimb valutar",
-  "nm_familiar": "Păstrează cuvintele simple în paranteze",
-  "nm_familiar_note": "Când folosești des un serviciu, parantezele lui se retrag. Nota rămâne.",
+  "nm_familiar": "Păstrați cuvintele simple în paranteze",
+  "nm_familiar_note": "Când folosiți des un serviciu, parantezele lui se retrag. Nota rămâne.",
   "nm_faq": "Întrebări și răspunsuri",
   "nm_feedback": "Păreri despre produs",
   "nm_files": "Documente și semnare",
@@ -90,7 +90,7 @@
   "nm_trace": "Urmărirea comenzilor și livrărilor",
   "nm_vcard": "Carduri virtuale",
   "nm_vote": "Vot",
-  "nm_welcome_start": "Începe aici",
+  "nm_welcome_start": "Începeți aici",
   "nm_welcome_title": "Bun venit la {name}"
  }
 }
