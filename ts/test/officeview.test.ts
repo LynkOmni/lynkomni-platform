@@ -43,7 +43,8 @@ const EN: Record<string, string> = JSON.parse(readFileSync(`${root}/web/office/s
 const NV: Record<string, string> = JSON.parse(readFileSync(`${root}/web/navigation/strings.en.json`, "utf8"));
 const FD: Record<string, string> = JSON.parse(readFileSync(`${root}/web/fields/strings.en.json`, "utf8"));   // the notice part's level words
 const WK: Record<string, string> = JSON.parse(readFileSync(`${root}/web/work/strings.en.json`, "utf8"));     // the expenses pages share LynkHR's people and sample words
-const t = (k: string, v: Record<string, string | number> = {}): string => (EN[k] ?? NV[k] ?? FD[k] ?? WK[k] ?? `MISSING:${k}`).replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m));
+const PL: Record<string, string> = JSON.parse(readFileSync(`${root}/web/portal/strings.en.json`, "utf8"));   // the supplier's own words
+const t = (k: string, v: Record<string, string | number> = {}): string => (EN[k] ?? NV[k] ?? FD[k] ?? WK[k] ?? PL[k] ?? `MISSING:${k}`).replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m));
 const view = (role = "owner", user = "u-owner") => { keepValue(ACC_KEEP, null); keepValue(`${ACC_KEEP}.sample`, null); keepValue(`${ACC_KEEP}.group`, null); return fresh(role, user); };   // each test starts with empty books
 const fresh = (role: string, user: string) => new OfficeView({ t, money: (n) => `$${(n / 100).toFixed(2)}`, icon: () => "", chip: (s) => `[${s}]`, nav: NAV, role, user, today: "2026-11-20", taxBp: () => 1800 });
 
@@ -67,6 +68,19 @@ test("LynkChat's contact centre starts empty with a first step, and a loaded sam
   for (const p of CC_PAGES) assert.ok(!v.draw("lynkchat", p).includes(EN["cc_sample_on"]!), `${p} shows no sample before it is loaded`);
   v.act("of:cc:sample");
   for (const p of CC_PAGES) assert.ok(v.draw("lynkchat", p).includes(EN["cc_sample_on"]!), `${p} is labelled Sample`);
+  for (const p of CC_PAGES) assert.ok(!/MISSING:/.test(v.draw("lynkchat", p)), v.draw("lynkchat", p).match(/MISSING:\w+/)?.[0]);
+  // the assistant (CHT-02): two settled, two passed to a person; Ana cannot stop it, Max the lead can; a suggestion only fills the answer box
+  const A = v.cc.assistant.A, pageA = (): string => v.draw("lynkchat", "cht_assistant"); assert.deepEqual([A.report().confirmed, A.report().handed_over, A.on], [2, 2, true]); assert.ok(pageA().includes(EN["ca_stop"]!));
+  v.act("of:cc:ca:stop"); assert.equal(A.on, true); assert.ok(pageA().includes(EN["sd_why_role"]!)); v.input("of:cc:who", "max"); v.act("of:cc:ca:stop"); assert.equal(A.on, false); v.act("of:cc:ca:on"); v.input("of:cc:who", "ana");
+  const passed = [...A.tracks.values()].find((x) => x.reason === "person_topic")!; v.act(`of:cc:open:${passed.conv}`); assert.ok(v.draw("lynkchat", "cht_inbox").includes(EN["ca_suggest"]!)); const sentBefore = v.cc.X.messages.length;
+  v.act(`of:cc:ca:use:${A.live!.cards[1]!.id}`); assert.equal(v.cc.X.messages.length, sentBefore); assert.ok(v.draw("lynkchat", "cht_inbox").includes("choose another day")); v.act("of:cc:close");
+  // CHAT IDENTITY: a colleague shows as 'Name · Business', the business's own assistant as not a person, the reader's own words on their side
+  const byAssistant = v.cc.X.messages.find((m) => m.author === "assistant")!, byPerson = v.cc.X.messages.find((m) => !m.fromCustomer && m.author !== "assistant" && m.kind === "public")!, inbox = (): string => v.draw("lynkchat", "cht_inbox");
+  v.act(`of:cc:open:${byAssistant.conv}`); assert.ok(inbox().includes('data-who="business_assistant"') && inbox().includes("ch-tag"));
+  v.act(`of:cc:open:${byPerson.conv}`); v.input("of:cc:who", byPerson.author === "max" ? "ana" : "max"); assert.ok(inbox().includes('data-who="business"')); assert.ok(!inbox().includes("ch-msg out"));
+  v.input("of:cc:who", byPerson.author); assert.ok(inbox().includes("ch-msg out")); v.act(`of:cc:ch:details:${byPerson.id}`); assert.ok(inbox().includes("ch-details")); v.act("of:cc:ch:closedetails"); assert.ok(!inbox().includes("ch-details")); v.input("of:cc:who", "ana"); v.act("of:cc:close");
+  v.input("of:cc:ca:f:try", "I want a refund"); v.act("of:cc:ca:try"); assert.ok(pageA().includes(EN["ca_do_person"]!.replace("{why}", EN["ca_f_topics"]!)));
+  v.input("of:cc:ca:ans:0:title", "Parking"); v.act("of:cc:ca:saveans"); assert.ok(pageA().includes(EN["sd_why_empty"]!)); assert.equal(A.draft.cards.length, 3);
 });
 test("LynkSurvey's feedback programme starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
   const v = view();
@@ -114,6 +128,12 @@ test("LynkGrow's campaigns start empty with a first step, and a loaded sample is
   for (const p of GR_PAGES) assert.ok(!v.draw(svc(p), p).includes(EN["gr_sample_on"]!), `${p} shows no sample before it is loaded`);
   v.act("of:gr:sample");
   for (const p of GR_PAGES) { const h = v.draw(svc(p), p); assert.ok(h.includes(EN["gr_sample_on"]!), `${p} is labelled Sample`); assert.ok(!/MISSING:/.test(h), p); }
+  // best time, quiet hours, channels and delivery (GRW-02, GRW-03): 160 of 200 agreed to email, one bounced and one asked for no contact
+  assert.ok(v.draw("lynkgrow", "gr_journey").includes(EN["gr_when_now"]!)); assert.ok(v.draw("lynkgrow", "gr_email").includes(EN["gr_chan_test"]!));
+  const news = v.gr.X.campaigns[0]!.id, both = v.gr.T.compare(news); assert.equal(v.gr.X.sentBy(news), 158); assert.equal(both.best.sent + both.now.sent, 158); assert.equal(both.enough, false);
+  v.input("of:gr:f:open", news); const res = v.draw("lynkgrow", "gr_results"); assert.ok(res.includes(EN["gr_compare_few"]!.replace("{n}", "100"))); assert.ok(res.includes(`${EN["bu_run_confirmed"]} 158`)); v.act(`of:gr:open:${v.gr.X.campaigns[1]!.id}`);
+  assert.ok(!v.draw("lynkgrow", "gr_email").includes(EN["sd_why_state"]!));   // a test that worked never shows a reason it did not
+  v.act("of:gr:tired:on"); assert.ok(v.draw("lynkgrow", "gr_audience").includes(EN["gr_tired_off"]!)); v.act("of:gr:tired:off");
   // the launched journey is locked; the subject test waits for someone other than Ana
   v.act("of:gr:add");
   assert.ok(v.draw("lynkgrow", "gr_journey").includes(EN["gr_why_not_draft"]!));
@@ -801,6 +821,20 @@ test("Go live: a pack moved to the business's own settings changes its pipeline,
   assert.deepEqual([v.pipe.deals.pipelines[0]!.chances["qualified"], v.pipe.deals.pipelines[0]!.chances["proposal"]], [3500, 6000]); assert.ok(v.sd.X.categories.some((c) => c.id === "late_delivery"));
   v.input("of:gv:r:vField", "accounts:farm_size"); v.input("of:gv:f:vId", acc); v.input("of:gv:f:vVal", "120"); v.act("of:gv:value"); v.crm.open = acc;
   const h = v.draw("lynkcrm", "crm_orgs"); assert.ok(h.includes(EN["gvf_farm_size"]!) && h.includes("<td>120</td>"));
+});
+
+test("LynkStock's supplier account (step 11): catalogues, invoices from orders and auctions, on both sides", () => {
+  const v = view(), draw = (p: string): string => { const h = v.draw("lynkinv", p); assert.ok(!/MISSING:|NaN|undefined/.test(h), h.match(/MISSING:\w+|NaN|undefined/)?.[0]); return h; };
+  for (const p of ["st_catalogues", "st_supplier_bills", "st_auctions"]) assert.match(draw(p), /of:sk:sample/);
+  v.act("of:sk:sample");
+  const A = v.sa.A, wait = A.catalogues.find((c) => c.state === "waiting")!; assert.ok(wait); assert.match(draw("st_catalogues"), new RegExp(`of:sk:accept:${wait.id}`));
+  v.act(`of:sk:accept:${wait.id}`); assert.equal(wait.state, "live"); assert.match(draw("st_catalogues"), /−10\.00%|so_why_own|of-why/);
+  assert.equal(A.invoices.length, 1); assert.match(draw("st_supplier_bills"), /INV-204/);
+  assert.equal(A.auctions.length, 1); const a = A.auctions[0]!; assert.equal(A.auctionState(a), "live"); assert.equal(A.ranking(a).length, 2);
+  draw("st_auctions"); const sup = draw("st_portal_supplier"); assert.match(sup, new RegExp(`of:sa:s:sk:bid:${a.id}`));
+  v.input(`of:sa:s:sk:f:bid:${a.id}:0`, "100.00"); v.act(`of:sa:s:sk:bid:${a.id}`); assert.equal(A.ranking(a)[0]!.total, 1_000_000); draw("st_portal_supplier");
+  v.act(`of:sk:end:${a.id}`); assert.equal(A.auctionState(a), "ended"); draw("st_auctions"); v.act(`of:sk:close:${a.id}`); assert.equal(A.auctionState(a), "closed"); draw("st_auctions"); draw("st_sourcing");
+  v.act("of:sk:go:ap_bills_in"); assert.equal(v.takeJump(), "ap_bills_in");
 });
 test("Supply plan, import costs, warehouse work, changes and maintenance start empty; the sample keeps its own stock and books", () => {
   const v = view(), clean = (p: string): string => { const h = v.draw("lynkacc", p); assert.ok(!/MISSING:|undefined|NaN/.test(h), `${p}: ${h.match(/MISSING:\w+|.{40}(undefined|NaN)/)?.[0]}`); return h; }, act = (a: string): void => { v.act(`of:sn:${a}`); }, set = (k: string, x: string): void => { v.input(`of:sn:${k}`, x); }, ok = (): void => assert.equal(v.sn.note?.ok, true, v.sn.note?.text);

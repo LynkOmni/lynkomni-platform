@@ -41,12 +41,17 @@ def imported_modules(emulator):
     return set(re.findall(r'^import\s+(?!type\b)[^;]*?from\s+"[./]*(?:ts/src/)?([a-z]+)\.js";', imported_sources(emulator), re.M))
 
 
+# Pages that draw a chat only in their later part (LynkChat's team inbox in the owner's browser; ts/src/later.ts): the chat's words
+# and the two profile pictures travel with them too, although the first part never names the chat.
+LATE_CHAT = ("owner-web",)
+
+
 def shared_folders(emulator):
     with open(os.path.join(ROOT, "web", "emulators", emulator, "app.ts"), encoding="utf-8") as f:
         src = f.read()
     mods = imported_modules(emulator)
     deep = [folder for module, folder in DEEP_WORDS if module in mods]
-    return list(dict.fromkeys([folder for module, folder in SHARED_WORDS if module in src and os.path.isdir(os.path.join(ROOT, folder))] + deep))
+    return list(dict.fromkeys([folder for module, folder in SHARED_WORDS if module in src and os.path.isdir(os.path.join(ROOT, folder))] + deep + ([os.path.join("web", "chat")] if emulator in LATE_CHAT else [])))
 
 
 def _packs(base):
@@ -560,7 +565,7 @@ def main(emulator):
                   # the browser tab icon (brand surface "favicon"): the light-theme emblem for light browsers, the dark-theme emblem for dark ones
                   "favicon": {th: svg(brand.for_surface("favicon", th).path) for th in ("light", "dark")},
                   # LynkAssist's and LynkSupport's profile pictures, on the pages that draw a chat (CHAT IDENTITY, blueprint 119)
-                  **({"identity": identity_pictures()} if imports_part(emulator, "chatview.ts") else {})},
+                  **({"identity": identity_pictures()} if imports_part(emulator, "chatview.ts") or emulator in LATE_CHAT else {})},
         "pictures": {"offLight": svg(pic["light"].path), "offDark": svg(pic["dark"].path), "offAlt": pic["light"].alt,
                      # the LynkLetter picture fills the newsletter box of the main footer (no empty space), on pages that draw it
                      **({"newsLight": svg(visuals.get("spot-newsletter", "light").path), "newsDark": svg(visuals.get("spot-newsletter", "dark").path)} if "footer" in imported_modules(emulator) else {})},

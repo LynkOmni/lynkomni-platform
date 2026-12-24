@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "e0e8fbceb345169314c59b67d1f68bb0d06383badd8ec97516d722588d0b61df",
+ "source_sha256": "66a53456a0647ed98e9ea11f48246bd2d7c43d432d3e23460526359b52f37ec0",
  "texts": {
   "hub_act_add_keys": "Nycklar tillagda",
   "hub_act_approve": "Godkänd",
@@ -223,6 +223,8 @@
   "hub_slot_bank_feeds": "Flöden av kontoutdrag",
   "hub_slot_document_reading": "Dokumentläsning",
   "hub_slot_tax_filing": "Inlämning av skattedeklarationer",
-  "hub_slot_mail_calendar": "Anslutning av e-post och kalender"
+  "hub_slot_mail_calendar": "Anslutning av e-post och kalender",
+  "hub_slot_campaign_email": "E-post för LynkGrow-kampanjer",
+  "hub_slot_campaign_text": "Sms för LynkGrow-kampanjer"
  }
 }

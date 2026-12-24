@@ -668,18 +668,16 @@
     {
      "id": "catalog_upload",
      "leader": "Suppliers upload and maintain catalogues; punch-out",
-     "lynkomni": "Not built; the business keeps the catalogue from agreements",
-     "built": false,
-     "where": "step 8 with LynkStock purchasing",
-     "build_in": "step 11"
+     "lynkomni": "A supplier uploads its whole catalogue for one agreement, typed, pasted or from an Excel or CSV file; every row is checked first and nothing joins while one is wrong, a price above the agreed one is refused, an owner or manager accepts it with every change shown, and a lower price waits for a second person; a basket filled in the supplier's own shop comes back once and only agreed items are ordered at the agreed price (the shop connection itself is ledger later item supplier_shop_connection)",
+     "built": true,
+     "where": "ts/src/supacclive.ts upload, diff, decideCatalogue, startVisit, basketBack"
     },
     {
      "id": "invoice_flip",
      "leader": "Invoices and ship notices from purchase orders in the supplier account; e-invoicing formats",
-     "lynkomni": "Not built; supplier bills arrive in LynkAcc's bills; e-invoices are task INV-01B",
-     "built": false,
-     "where": "step 11",
-     "build_in": "step 11"
+     "lynkomni": "A supplier sends a ship notice and turns what it shipped into an invoice in one step, at the order's own prices, never more than shipped and never one number twice; the invoice is held until the goods are accepted, then arrives in LynkAcc as a draft bill a person confirms and someone else approves; e-invoices are task INV-01B",
+     "built": true,
+     "where": "supacclive.ts shipNotice, invoice, recheck, receive"
     },
     {
      "id": "bank_details_self",
@@ -700,10 +698,9 @@
     {
      "id": "auctions",
      "leader": "Reverse auctions",
-     "lynkomni": "Not built; sealed RFQ, RFP and tender only",
-     "built": false,
-     "where": "step 9",
-     "build_in": "step 11"
+     "lynkomni": "Live reverse auctions with a highest total, a smallest step, a private target and extra time when the lead changes late; suppliers see their own rank and, if chosen, the best total, never a name; the result follows the ordinary recommendation and second person's approval",
+     "built": true,
+     "where": "supacclive.ts createAuction, auctionBid, auctionFor, closeAuction; sourcelive.ts fromAuction"
     }
    ],
    "tasks_target": 20,
@@ -716,6 +713,7 @@
     "STK-01",
     "STK-01B",
     "STK-02",
+    "STK-03",
     "STK-04",
     "STK-05",
     "STK-06",
@@ -995,10 +993,9 @@
     {
      "id": "send_time",
      "leader": "Send-time and frequency optimisation by AI",
-     "lynkomni": "To build with LynkAssist, always labelled a suggestion",
-     "built": false,
-     "where": null,
-     "build_in": "step 11"
+     "lynkomni": "Nothing goes out in a person's quiet hours by their own local time; best time per person as a labelled suggestion (own history, else a group of at least 5, else a default), inside consent and caps and part of what is approved; every tenth person sent at once to compare, never judged on too few; fewer messages to people who stopped opening",
+     "built": true,
+     "where": "growtime.ts GrowTime; growlive.ts advance"
     },
     {
      "id": "identity",
@@ -1010,10 +1007,9 @@
     {
      "id": "live_channels",
      "leader": "Live email, SMS and push providers",
-     "lynkomni": "Sandbox outbox today; live through signed messaging partners in the provider ledger",
-     "built": false,
-     "where": null,
-     "build_in": "step 11"
+     "lynkomni": "Each message handed once to the signed email or text partner under its own number, with a spare; a lost answer is looked up before anything is tried again; only signed notices confirm; an unsigned channel never launches; sandbox until a partner is signed in the country",
+     "built": true,
+     "where": "growsend.ts GrowDelivery; services/campaign_partners.py"
     },
     {
      "id": "country_rules",
@@ -1027,7 +1023,24 @@
    "johnny_tasks": [
     "CRM-02",
     "CRM-07",
-    "GRW-01"
+    "GRW-01",
+    "GRW-02",
+    "GRW-03",
+    "GRW-04",
+    "GRW-05",
+    "GRW-06",
+    "GRW-07",
+    "GRW-08",
+    "GRW-09",
+    "GRW-10",
+    "GRW-11",
+    "GRW-12",
+    "GRW-13",
+    "GRW-14",
+    "GRW-15",
+    "GRW-16",
+    "GRW-17",
+    "GRW-18"
    ],
    "status": "building",
    "compared": "2026-12-17",
@@ -1160,10 +1173,9 @@
     {
      "id": "ai_agents",
      "leader": "AI agents that answer before escalating, and agent copilot",
-     "lynkomni": "Not yet: LynkAssist drafts and suggestions in the inbox (requirement AI-002)",
-     "built": false,
-     "where": "enterprise step 7, AI-002",
-     "build_in": "step 11"
+     "lynkomni": "The assistant answers first only with answers the business wrote and a lead approved after its test questions passed, in the customer's language, saying it is not a person; it passes on at once when asked, unsure, repeated or on person-only topics, never counts in the service levels, and resolved means the customer said so; labelled suggestions for the team that a person sends",
+     "built": true,
+     "where": "ts/src/chatassist.ts LiveChatAssist; ts/src/caview.ts"
     },
     {
      "id": "api_and_automation",
@@ -1185,6 +1197,24 @@
    "tasks_target": 20,
    "johnny_tasks": [
     "CHT-01",
+    "CHT-02",
+    "CHT-03",
+    "CHT-04",
+    "CHT-05",
+    "CHT-06",
+    "CHT-07",
+    "CHT-08",
+    "CHT-09",
+    "CHT-10",
+    "CHT-11",
+    "CHT-12",
+    "CHT-13",
+    "CHT-14",
+    "CHT-15",
+    "CHT-16",
+    "CHT-17",
+    "CHT-18",
+    "CHT-19",
     "CRM-08"
    ],
    "status": "building",

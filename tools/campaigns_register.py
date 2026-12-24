@@ -44,6 +44,19 @@ def problems(r):
         out.append("every suppression is a skip reason")
     if not set(r["journey"]["exit_always"]) <= set(r["suppressions"]):
         out.append("exits are suppressions")
+    tm, fa, de = r["timing"], r["fatigue"], r["delivery"]
+    if tm["choices"] != ["now", "best"] or tm["label"] != "suggestion" or not tm["quiet_end_hour"] <= tm["default_hour"] < tm["quiet_start_hour"]:
+        out.append("best time is a labelled suggestion and its default hour is outside quiet hours")
+    if tm["group_min_people"] < 5:
+        out.append("a group under 5 people is never used for best time")
+    if not set(tm["events"]) <= set(r["journey"]["events"]):
+        out.append("best time learns only from events the journey knows")
+    if not 0 < fa["quiet_cap"] <= fa["low_cap"] <= min(r["caps"]["per_channel"].values()):
+        out.append("fatigue only lowers a cap")
+    if set(de["channels"]) != set(r["channels"]) or set(de["per_minute"]) != set(r["channels"]) or de["channels"]["in_app"] is not None:
+        out.append("every channel has its partner and pace, and in-app needs none")
+    if de["states"] != ["queued", "sent", "accepted", "confirmed", "failed"] or de["retry_minutes"] != sorted(de["retry_minutes"]):
+        out.append("delivery uses the five states and waits longer each time")
     if set(r["caps"]["per_channel"]) != set(r["channels"]):
         out.append("a cap for every channel")
     if r["test"]["max_recipients"] > 25:
