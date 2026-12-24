@@ -585,7 +585,7 @@ def partner_hub():
     every slot which countries each ordered list of providers covers (widest coverage first), else the country's authority,
     else the gap's reason. Countries are packed as two-letter codes run together, values as provider positions; no key or price."""
     import providers
-    from providers import directory as D, connect as K
+    from providers import directory as D, connect as K, ways as WY
     d = D.directory()
     packs = set(d["groups"]["ALL"]) | set(d["groups"]["NO_RESIDENTS"])
     order = {p["id"]: i for i, p in enumerate(d["providers"])}
@@ -608,12 +608,21 @@ def partner_hub():
                 else:
                     v = "G:" + D.gap_reason(sid, c)
             inv.setdefault(v, []).append(c)
-        slots.append({"id": sid, "name": item["name"], "who_pays": item.get("who_pays", "user"), "needs": item.get("needed_from_provider", []),
+        slots.append({"id": sid, "name": item["name"], "who_pays": item.get("who_pays", "user"), "needs": item.get("needed_from_provider", []), "built": bool(item.get("real_adapter")),
                       "cells": {k: "".join(v) for k, v in inv.items()}})
     provs = [{"id": p["id"], "name": p["name"], "slots": p["slots"], "countries": len(D.countries_of(p)), "route": p["route"], "sandbox": p["sandbox"],
               "cost": p["cost"], "signup": _bare(p.get("signup")), "docs": _bare(p["docs"]), "connector": p.get("connect"),
-              "keys": K.key_names(p["connect"]) if p.get("connect") else [], "ask": p["ask_for"]} for p in d["providers"]]
-    return {"partnerHub": {"providers": provs, "slots": slots, "authorities": auths, "tally": D.tally()}}
+              "keys": K.key_names(p["connect"]) if p.get("connect") else [], "ask": p["ask_for"], "ways": WY.ways_of(p["how"]), "auth": p["auth"]} for p in d["providers"]]
+    return {"partnerHub": {"providers": provs, "slots": slots, "authorities": auths, "tally": D.tally(), "sections": hub_sections()}}
+
+
+def hub_sections():
+    """The portal's sections (providers/sections.v1.json): each service under its Lynk name, and general use."""
+    with open(os.path.join(ROOT, "providers", "sections.v1.json"), encoding="utf-8") as f:
+        secs = json.load(f)["sections"]
+    with open(os.path.join(ROOT, "catalog", "names.v1.json"), encoding="utf-8") as f:
+        name = {q: n["name"] + (" " + q.rsplit("_", 1)[1].capitalize() if len(n.get("families", [])) > 1 else "") for n in json.load(f)["names"] for q in (n.get("families") or [n.get("family")]) if q}
+    return [{"id": s["id"], "name": None if s["id"] == "general" else name[s["id"]], "slots": s["slots"]} for s in secs]
 
 def main(emulator):
     with open(os.path.join(ROOT, "design", "tokens.v1.json"), encoding="utf-8") as f:

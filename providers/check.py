@@ -164,6 +164,12 @@ def directory_problems():
     return out
 
 
+def way_problems():
+    """Every kind of provider has a way to connect, with its boxes (providers/ways.v1.json)."""
+    from providers import ways
+    return ways.problems()
+
+
 def connector_problems():
     """Ready-made connectors: test and live addresses are https, every operation has a method and path, and no key value
     is written in the register (only key names)."""
@@ -183,7 +189,7 @@ def connector_problems():
 
 
 def problems(root=ROOT):
-    return entry_problems(root=root) + unregistered_markers(root=root) + country_problems() + coverage_problems() + payer_problems() + directory_problems() + connector_problems()
+    return entry_problems(root=root) + unregistered_markers(root=root) + country_problems() + coverage_problems() + payer_problems() + directory_problems() + connector_problems() + way_problems()
 
 
 if __name__ == "__main__":
