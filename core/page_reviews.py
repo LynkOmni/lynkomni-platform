@@ -3,6 +3,7 @@
 The owners and how often are catalog/site.v1.json reviews; the days a person really read a page are catalog/page-reviews.v1.json.
 A page nobody has read, a page read too long ago and a page whose words changed since are due. Nothing here is shown to visitors."""
 import datetime
+from urllib.parse import urlsplit
 import hashlib
 import json
 import os
@@ -18,7 +19,7 @@ def load(*p):
 def pages():
     """Every built page of the website: its path and its kind (the home page is its own kind)."""
     return {p["breadcrumb"][-1]: "home" if p["breadcrumb"][-1] == "/" else p["kind"] for p in load("catalog", "search.v1.json")["pages"]
-            if p["url"].startswith("https://lynkomni.com") and p.get("status") == "built"}
+            if urlsplit(p["url"]).hostname == "lynkomni.com" and p.get("status") == "built"}
 
 
 def owner(kind, rules=None):

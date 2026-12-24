@@ -17,7 +17,8 @@ class Host(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         p = self.path.split("?")[0].strip("/") or "index"
         if "." not in os.path.basename(p):
-            if os.path.isfile(os.path.join(self.directory, p + ".html")): self.path = f"/{p}.html"
+            made = {os.path.relpath(os.path.join(at, f), self.directory).replace(os.sep, "/") for at, _, names in os.walk(self.directory) for f in names}   # only files the tool wrote are ever looked up
+            if f"{p}.html" in made: self.path = f"/{p}.html"
             else:
                 with open(os.path.join(self.directory, "404.html"), "rb") as f: body = f.read()
                 self.send_response(404); self.send_header("Content-Type", "text/html; charset=utf-8"); self.end_headers(); self.wfile.write(body); return
