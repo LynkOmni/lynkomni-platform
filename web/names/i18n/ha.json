@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "e52d817718f5faa85a3acf30499ed6e1f287cd33ecf110725e5f4fb350cb6856",
+ "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
  "texts": {
   "nm_academy": "Darussa da horo",
   "nm_acc": "Lissafi",
@@ -50,6 +50,7 @@
   "nm_jobs": "Ayyuka da ɗaukar ma'aikata",
   "nm_kiosk": "Kiosk na hidimar kai",
   "nm_letter": "Wasiƙar labarai",
+  "nm_map": "Taswira da kwatance",
   "nm_market": "Kasuwa",
   "nm_mesh": "Isar da bayanai ba tare da intanet ba",
   "nm_mobile": "Waya",

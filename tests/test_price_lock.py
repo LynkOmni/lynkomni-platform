@@ -2,6 +2,8 @@
 change services/billing.py, change LOCKED_PRICES below, re-run finance/revenue_model.py (tests/test_revenue_model.py
 pins its output), then update the blueprint (pricing tables, LynkSuite table, revenue model parts E, F and G), the
 project status doc and CLAUDE.md in the same task."""
+import json
+import os
 import unittest
 
 from services import billing

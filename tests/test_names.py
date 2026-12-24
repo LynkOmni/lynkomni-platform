@@ -142,7 +142,7 @@ class TestImprovements(unittest.TestCase):
             self.assertGreaterEqual(len(g["names"]), 2, g["id"])
             for i in g["names"]:
                 self.assertIn(i, N.BY_ID, g["id"])
-        self.assertEqual(N.similar("LynkMotion"), ["LynkTrace", "LynkGuard", "LynkSentry"])   # LOCATION UPDATE (2026-11-26): the four location products
+        self.assertEqual(N.similar("LynkMotion"), ["LynkTrace", "LynkGuard", "LynkSentry", "LynkMap"])   # LOCATION UPDATE (2026-11-26): the four location products
 
     def test_every_plain_word_is_plain_in_every_language(self):
         for lang in LANGS:

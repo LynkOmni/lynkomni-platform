@@ -1739,12 +1739,13 @@
    "from": "lynkchat",
    "to": "lynkmap",
    "what": "A place, a meeting point or a shared position that ends is sent as a card",
-   "events": [],
-   "planned_events": [
-    "PlaceNameChanged",
+   "events": [
     "ConversationCardSent"
    ],
-   "consent": "customer",
+   "planned_events": [
+    "PlaceNameChanged"
+   ],
+   "consent": "person",
    "build_section": "7B"
   },
   {
@@ -1792,7 +1793,7 @@
    "planned_events": [
     "PlaceNameChanged"
    ],
-   "consent": "customer",
+   "consent": "person",
    "build_section": "7B"
   },
   {
@@ -1804,7 +1805,7 @@
    "planned_events": [
     "PlaceNameChanged"
    ],
-   "consent": "customer",
+   "consent": "person",
    "build_section": "8"
   },
   {
@@ -1816,7 +1817,7 @@
    "planned_events": [
     "PlaceNameChanged"
    ],
-   "consent": "customer",
+   "consent": "person",
    "build_section": "8B"
   },
   {

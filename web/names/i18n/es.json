@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "e52d817718f5faa85a3acf30499ed6e1f287cd33ecf110725e5f4fb350cb6856",
+ "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
  "texts": {
   "nm_academy": "Cursos y formación",
   "nm_acc": "Contabilidad",
@@ -50,6 +50,7 @@
   "nm_jobs": "Empleo y contratación",
   "nm_kiosk": "Quiosco de autoservicio",
   "nm_letter": "Boletín",
+  "nm_map": "Mapas e indicaciones",
   "nm_market": "Mercado en línea",
   "nm_mesh": "Relevo sin conexión",
   "nm_mobile": "Teléfono",
