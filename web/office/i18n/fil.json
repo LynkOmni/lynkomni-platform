@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "2e3b26be4d7bdd554453d59859f41e69a5316613a14635bb3ed2ec5264e8cb61",
+ "source_sha256": "71f07ed800a51e091bc035854e4136532327ca9c6ba32ec2bf3bf0310dba1aea",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -6095,6 +6095,7 @@
   "of_page_ck_owners": "Mga may-ari ng negosyo",
   "of_page_ck_scan": "Mag-scan at magsuri",
   "of_page_ck_trust": "Page ng tiwala",
+  "of_page_ck_yesno": "Mga tanong na oo o hindi",
   "of_page_crm_abm": "Mga target na account",
   "of_page_crm_agents": "Mga AI agent sa mga customer",
   "of_page_crm_cases": "Mga kaso",

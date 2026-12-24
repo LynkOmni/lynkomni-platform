@@ -5,6 +5,7 @@
 import { noticeHtml } from "./errorbox.js";
 import { outputsHtml } from "./outputs.js";
 import type { OutDoc } from "./outputs.js";
+import { YesAnswer, yesAnswerHtml } from "./yesno.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export type McState = "asked" | "running" | "review" | "passed" | "not_passed" | "withdrawn" | "stopped" | "refused" | "closed";
@@ -16,7 +17,7 @@ export interface McUpdate { detail: "identity_paper" | "address" | "name"; who: 
 /** A message the person got about a check: its kind in catalog/messages.v1.json and when. */
 export interface McMessage { kind: string; at: string; name?: string; day?: string }
 export interface McTold { level: "success" | "error"; word: string; day?: string }
-export interface McLook { t: Tf; esc: (s: string) => string; icon: (id: string) => string; day: (iso: string) => string; usd: (cents: number) => string; prefix: string }
+export interface McLook { t: Tf; esc: (s: string) => string; icon: (id: string) => string; day: (iso: string) => string; usd: (cents: number) => string; prefix: string; lang?: string }
 
 const MC_MOVES: Record<string, { from: readonly McState[]; to: McState; word: string }> = {
   yes: { from: ["asked"], to: "running", word: "mc_ok_yes" }, no: { from: ["asked"], to: "refused", word: "mc_ok_no" },
@@ -29,10 +30,11 @@ export const mcMay = (c: McCheck, act: string): boolean => act === "wrong" ? c.s
 /** What the page holds: the checks as the cloud last said, what is being typed and the last answer. */
 export class MyChecks {
   told: McTold | null = null; writing: string | null = null; sure: string | null = null; words = ""; reuse = new Set<string>();
-  constructor(public list: McCheck[], private readonly answerBy: () => string, private readonly lawDay: (c: McCheck) => string | null = () => null, public update: McUpdate | null = null, public messages: readonly McMessage[] = []) {}
+  constructor(public list: McCheck[], private readonly answerBy: () => string, private readonly lawDay: (c: McCheck) => string | null = () => null, public update: McUpdate | null = null, public messages: readonly McMessage[] = [], readonly yes: YesAnswer = new YesAnswer(() => null, () => false)) {}
   /** One act of the person. Offline nothing changes and it says so. */
   act(what: string, id: string, online: boolean): boolean {
     if (what === "tell" || what === "untold" || what === "told") return this.tell(what, id, online);
+    if (/^yn(look\d?|yes|no)$/.test(what)) { this.told = null; this.yes.act(what, online); return !this.yes.told.match(/bad|online/); }
     const c = this.list.find((x) => x.id === id); this.told = null; const sure = this.sure === id; this.sure = null;
     if (!c) return false;
     if (what === "keep") return true;
@@ -64,7 +66,7 @@ export class MyChecks {
   }
 }
 
-const MC_ICON: Record<string, string> = { passed: "ui-check", not_passed: "ui-close", review: "ui-user", running: "ui-refresh" };
+const MC_ICON: Record<string, string> = { passed: "ui-check", not_passed: "ui-close", review: "ui-user", running: "ui-sync" };
 export function myChecksHtml(M: MyChecks, L: McLook): string {
   const { t, esc, icon } = L, p = esc(L.prefix);
   const btn = (act: string, c: McCheck, word: string, cls = "secondary"): string => `<button type="button" class="${cls}" data-act="${p}${act}:${esc(c.id)}" aria-describedby="mc-${esc(c.id)}">${esc(t(word))}</button>`;
@@ -90,7 +92,7 @@ export function myChecksHtml(M: MyChecks, L: McLook): string {
   const news = M.messages.length ? `<section aria-labelledby="mc-m"><h2 id="mc-m">${esc(t("mc_messages"))}</h2><ul class="mc-news">${M.messages.map((m) => `<li><span>${esc(t(`mm_${m.kind}`, { name: m.name ?? "", day: m.day ? L.day(m.day) : "" }))}</span><span class="muted">${esc(L.day(m.at))}</span></li>`).join("")}</ul></section>` : "";
   const said = M.told ? t(M.told.word, M.told.day ? { day: L.day(M.told.day) } : {}) : "";
   const told = !M.told ? "" : M.told.level === "error" ? noticeHtml(t, { level: "error", text: said, how: t(M.told.word === "mc_online" ? "fd_go_online" : M.told.word === "mc_up_pick" ? "mc_up_how" : "mc_wrong_eg") }) : noticeHtml(t, { level: "success", text: said });
-  return `<div class="mc"><p class="muted">${esc(t("mc_intro"))}</p>${told}${offer}${asked.length ? `<section aria-labelledby="mc-w"><h2 id="mc-w">${esc(t("mc_waiting"))}</h2><div class="mc-list">${asked.map(ask).join("")}</div></section>` : ""}`
+  return `<div class="mc"><p class="muted">${esc(t("mc_intro"))}</p>${told}${offer}${yesAnswerHtml(M.yes, { t, icon, prefix: L.prefix, lang: L.lang ?? "en" })}${asked.length ? `<section aria-labelledby="mc-w"><h2 id="mc-w">${esc(t("mc_waiting"))}</h2><div class="mc-list">${asked.map(ask).join("")}</div></section>` : ""}`
     + `<section aria-labelledby="mc-y"><h2 id="mc-y">${esc(t("mc_yours"))}</h2>${rest.length ? `<div class="mc-list">${rest.map(past).join("")}</div>` : `<div class="card"><p><strong>${esc(t("mc_none"))}</strong></p><p class="muted">${esc(t("mc_none_how"))}</p></div>`}</section>${rest.length ? `<section class="mc-out">${outputsHtml(t, esc, `${p}out`)}</section>` : ""}${news}</div>`;
 }
 /** One's checks as a document to keep: who asked, why, the answer and until when; the same words the page shows. */

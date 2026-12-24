@@ -134,7 +134,7 @@ export class TalentView {
       this.acts(c.revoked || !this.boss() ? [] : [this.btn(`revoke:${c.id}`, "tl_revoke", "link")])]);
     const mine = L.cards.find((c) => c.person === me && !c.revoked);
     const pos = E.placed(me) ? this.posTitle(E.placed(me)!.position) : "";
-    const card = mine ? `<div class="tl-card" role="group" aria-label="${tlEsc(this.t("tl_my_card"))}"><span class="tl-card-pic" aria-hidden="true">${this.c.icon("ui-person")}</span><p class="tl-card-name">${tlEsc(this.name(me))}</p><p>${tlEsc(pos)}</p><p class="tl-card-id" dir="ltr">${tlEsc(me)}</p><p class="note">${tlEsc(this.t("tl_valid_until", { day: mine.until }))}</p></div>` : "";
+    const card = mine ? `<div class="tl-card" role="group" aria-label="${tlEsc(this.t("tl_my_card"))}"><span class="tl-card-pic" aria-hidden="true">${this.c.icon("ui-user")}</span><p class="tl-card-name">${tlEsc(this.name(me))}</p><p>${tlEsc(pos)}</p><p class="tl-card-id" dir="ltr">${tlEsc(me)}</p><p class="note">${tlEsc(this.t("tl_valid_until", { day: mine.until }))}</p></div>` : "";
     const code = this.shownCode ? noticeHtml(this.t, { level: "success", text: this.t("tl_card_code_once", { code: this.shownCode.code }) }) : "";
     return `${this.top("hr_handbook", "tl_rule_hr_handbook")}${h ? `<h2>${tlEsc(h.title)}</h2><p class="note">${tlEsc(this.t("tl_version", { n: h.version, day: h.from }))}</p>` : ""}${ack}
       ${this.boss() ? this.section("tl_versions", `${versions.length ? this.table(["tl_col_version", "tl_f_title", "wf_f_day", "tl_col_acked"], versions, [0, 3]) : this.none()}${missing.length ? `<p class="note">${tlEsc(this.t("tl_not_acked", { n: missing.length }))}</p>` : ""}

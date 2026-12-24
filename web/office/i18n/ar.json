@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "2e3b26be4d7bdd554453d59859f41e69a5316613a14635bb3ed2ec5264e8cb61",
+ "source_sha256": "71f07ed800a51e091bc035854e4136532327ca9c6ba32ec2bf3bf0310dba1aea",
  "texts": {
   "acl_accounts_added": "أُضيف {n} من الحسابات.",
   "acl_accounts_how": "أضف ما تحتاجه من حسابات: اكتب كل حساب في صف، أو أضف صفوفًا، أو الصقها من جدول بيانات.",
@@ -6095,6 +6095,7 @@
   "of_page_ck_owners": "مالكو الشركة",
   "of_page_ck_scan": "امسح وتحقق",
   "of_page_ck_trust": "صفحة الثقة",
+  "of_page_ck_yesno": "أسئلة نعم أو لا",
   "of_page_crm_abm": "الحسابات المستهدفة",
   "of_page_crm_agents": "وكلاء الذكاء الاصطناعي على العملاء",
   "of_page_crm_cases": "الحالات",

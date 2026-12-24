@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "2e3b26be4d7bdd554453d59859f41e69a5316613a14635bb3ed2ec5264e8cb61",
+ "source_sha256": "71f07ed800a51e091bc035854e4136532327ca9c6ba32ec2bf3bf0310dba1aea",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -6095,6 +6095,7 @@
   "of_page_ck_owners": "Chủ sở hữu doanh nghiệp",
   "of_page_ck_scan": "Quét và kiểm tra",
   "of_page_ck_trust": "Trang tin cậy",
+  "of_page_ck_yesno": "Câu hỏi có hoặc không",
   "of_page_crm_abm": "Tài khoản mục tiêu",
   "of_page_crm_agents": "Tác tử AI trên khách hàng",
   "of_page_crm_cases": "Trường hợp",

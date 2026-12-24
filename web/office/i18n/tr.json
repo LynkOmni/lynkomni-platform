@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "2e3b26be4d7bdd554453d59859f41e69a5316613a14635bb3ed2ec5264e8cb61",
+ "source_sha256": "71f07ed800a51e091bc035854e4136532327ca9c6ba32ec2bf3bf0310dba1aea",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -6095,6 +6095,7 @@
   "of_page_ck_owners": "İşletmenin sahipleri",
   "of_page_ck_scan": "Tara ve kontrol et",
   "of_page_ck_trust": "Güven sayfası",
+  "of_page_ck_yesno": "Evet hayır soruları",
   "of_page_crm_abm": "Hedef hesaplar",
   "of_page_crm_agents": "Müşterilerdeki yapay zekâ ajanları",
   "of_page_crm_cases": "Vakalar",

@@ -2701,9 +2701,9 @@
     {
      "id": "private_age",
      "leader": "Proof of age without giving the identity away",
-     "lynkomni": "Not yet: yes or no proofs such as over 18, without the date of birth",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Yes or no questions: an adult, lives here, may work here, qualified, a checked person. The business learns only a yes; a no, a name, a paper or a date of birth is never told, and a code works once for 10 minutes",
+     "built": true,
+     "where": "services/check_yes.py, ts/src/yesno.ts"
     },
     {
      "id": "agents",

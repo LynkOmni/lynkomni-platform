@@ -69,6 +69,7 @@ import { SavedShelf, spListHtml, spReadHtml } from "../../../ts/src/savedposts.j
 import type { SpAnswer, SpLook } from "../../../ts/src/savedposts.js";
 import { MyChecks, mcDoc, myChecksHtml } from "../../../ts/src/mychecks.js";
 import type { McLook } from "../../../ts/src/mychecks.js";
+import { YesAnswer } from "../../../ts/src/yesno.js";
 import { deliverOutput, OUTPUT_KINDS } from "../../../ts/src/outputs.js";
 import { SP_SAMPLE } from "../../../ts/src/savedsample.generated.js";
 import type { BlSaved } from "../../../ts/src/bloglive.js";
@@ -403,8 +404,9 @@ const MCK = new MyChecks([
   { id: "c4", name: "Blue Bird School", handle: "bluebird.school", why: "mc_eg_job", months: 12, fee: 0, steps: [...mcPassed("identity"), { step: "child_clearance", result: "please_check" }], reuse: [], state: "review", looked: 1 },
 ], () => mcDay(3), (c) => (c.id === "c3" ? mcDay(365) : null),
   { detail: "address", who: [{ id: "u1", name: "City Pharmacy" }, { id: "u2", name: "Hillside Homes" }], on: [] },
-  [{ kind: "check_request", at: mcDay(0), name: "Mama's Kitchen" }, { kind: "check_dispute_open", at: mcDay(-1), day: mcDay(3) }, { kind: "check_not_passed", at: mcDay(-6) }, { kind: "check_paper_ending", at: mcDay(-9), day: mcDay(21) }]);
-const mcLook = (): McLook => ({ t, esc, icon, prefix: "mc:", usd: spLook().usd, day: (iso) => dateOf(Date.parse(iso) / 1000) });
+  [{ kind: "check_request", at: mcDay(0), name: "Mama's Kitchen" }, { kind: "check_dispute_open", at: mcDay(-1), day: mcDay(3) }, { kind: "check_not_passed", at: mcDay(-6) }, { kind: "check_paper_ending", at: mcDay(-9), day: mcDay(21) }],
+  new YesAnswer((code) => { const q = { ADUT: { question: "adult", can: true }, WXRK: { question: "work", can: true }, QUAL: { question: "qualified", can: false } }[code.slice(0, 4)]; return q ? { name: "Corner Shop", handle: "corner.shop", country: S.country === "sample" ? "" : S.country, ...q } : null; }, () => true, ["ADUT-2345-6789", "WXRK-2345-6789", "QUAL-2345-6789"]));   // sample codes ADUT, WXRK and QUAL; in use the cloud reads the code (services/check_yes.py)
+const mcLook = (): McLook => ({ t, esc, icon, prefix: "mc:", usd: spLook().usd, lang: isTest() ? "en" : S.lang, day: (iso) => dateOf(Date.parse(iso) / 1000) });
 const personLook = (): PersonLook => ({ t, icon, lang: isTest() ? "en" : S.lang });
 const turned = (): boolean => S.testSize === "phone_side" && S.size === "phone";      // TURN UPDATE 76.8: the phone turned sideways (844 by 390)
 const pageLayout = () => layoutFor(DEVICES, { interface: S.choice?.interface ?? "universal", ...(turned() ? { width: 844, height: 390 } : { width: { computer: 1280, tablet: 800, phone: 390 }[S.size] ?? 1280, height: { computer: 800, tablet: 1280, phone: 844 }[S.size] ?? 800 }) });
@@ -1131,6 +1133,7 @@ function init(): void {
     if (el.dataset["in"]?.startsWith("wy:")) { waysInput(WY, el.dataset["in"], el.value, el.checked); if (el.type === "checkbox") draw(); else waysTyped(document, WY, el.dataset["in"], t); return; }
     if (el.dataset["in"] === "chat") { S.pcDraft = el.value; return; }
     if (el.dataset["in"]?.startsWith("pt:f:")) { S.ptF[el.dataset["in"].slice(5)] = el.value; return; }
+    if (el.dataset["in"] === "mc:yncode") { MCK.yes.typed = el.value; return; }
     if (el.dataset["in"] === "mc:words") { MCK.words = el.value; return; }
     if (el.dataset["in"]?.startsWith("su:f:")) { S.suF[el.dataset["in"].slice(5)] = el.value; return; }
     if (el.dataset["in"] === "pn:code") { S.scan.text = el.value; return; }

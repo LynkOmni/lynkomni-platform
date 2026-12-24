@@ -230,7 +230,7 @@ class CheckCases:
     def _answered(s, cid, x, native, t, until):
         st, rule = s.cases[cid]["steps"][x], K.STEPS[x]; res = {"passed": "passed", "unclear": "please_check", "failed": "please_check" if rule.get("sensitive") else "not_passed"}[native]
         st.update(state="done", result=res, native=native, until=min(until or t + rule["good_months"] * K.MONTH, t + rule["good_months"] * K.MONTH))
-        if native == "passed" and st["until"] > t: s.good[(s.cases[cid]["subject"], x)] = {"check": cid, "at": t, "until": st["until"]}                  # only a real answer is a proof; a reviewer's yes counts in their own business only
+        if native == "passed" and st["until"] > t: s.good[(s.cases[cid]["subject"], x)] = {"check": cid, "at": t, "until": st["until"], "country": s.cases[cid]["country"]}                  # only a real answer is a proof; a reviewer's yes counts in their own business only
         s._settle(cid, t)
 
     def _settle(s, cid, t):

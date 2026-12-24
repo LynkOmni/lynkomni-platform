@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "2e3b26be4d7bdd554453d59859f41e69a5316613a14635bb3ed2ec5264e8cb61",
+ "source_sha256": "71f07ed800a51e091bc035854e4136532327ca9c6ba32ec2bf3bf0310dba1aea",
  "texts": {
   "acl_accounts_added": "Dodato konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta vam treba: unesite svako u red, dodajte redove ili ih nalepite iz tabele.",
@@ -6095,6 +6095,7 @@
   "of_page_ck_owners": "Vlasnici firme",
   "of_page_ck_scan": "Skeniraj i proveri",
   "of_page_ck_trust": "Stranica poverenja",
+  "of_page_ck_yesno": "Pitanja sa da ili ne",
   "of_page_crm_abm": "Ciljni nalozi",
   "of_page_crm_agents": "VI agenti kod kupaca",
   "of_page_crm_cases": "Slučajevi",

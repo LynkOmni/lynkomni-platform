@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "2e3b26be4d7bdd554453d59859f41e69a5316613a14635bb3ed2ec5264e8cb61",
+ "source_sha256": "71f07ed800a51e091bc035854e4136532327ca9c6ba32ec2bf3bf0310dba1aea",
  "texts": {
   "acl_accounts_added": "เพิ่ม {n} บัญชีแล้ว",
   "acl_accounts_how": "เพิ่มบัญชีได้มากเท่าที่ต้องการ: พิมพ์บรรทัดละหนึ่งบัญชี เพิ่มแถว หรือวางจากสเปรดชีต",
@@ -6095,6 +6095,7 @@
   "of_page_ck_owners": "เจ้าของธุรกิจ",
   "of_page_ck_scan": "สแกนและตรวจ",
   "of_page_ck_trust": "หน้าความน่าเชื่อถือ",
+  "of_page_ck_yesno": "คำถามใช่หรือไม่",
   "of_page_crm_abm": "บัญชีเป้าหมาย",
   "of_page_crm_agents": "เอเจนต์ AI กับลูกค้า",
   "of_page_crm_cases": "กรณี",

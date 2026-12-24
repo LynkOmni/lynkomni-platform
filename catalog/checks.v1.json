@@ -1083,5 +1083,20 @@
   },
   "page": "shop.lynkomni.com/(username)/check",
   "directory": "shop.lynkomni.com/explore/issuers"
+ },
+ "yes_no": {
+  "rule": "A business asks one question and gets a code; the person types it on My checks, sees who asks and what, and says yes or does not answer. The business learns only a yes, never a no, a name, a paper, a number or a date of birth, and nothing about who did not answer. The yes comes only from a check the person passed and that is still good. A code works once and for a few minutes, so a copy is useless.",
+  "minutes": 10,
+  "questions": {
+   "adult": "over_age",
+   "lives": "address",
+   "work": "right_to_work",
+   "qualified": "qualification",
+   "person": "identity"
+  },
+  "by_country": [
+   "lives",
+   "work"
+  ]
  }
 }

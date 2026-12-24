@@ -8364,5 +8364,6 @@
  "of_page_ck_flows": "Check flows",
  "of_page_ck_owners": "Business owners",
  "of_page_ck_links": "Connected checks",
- "of_page_ck_figures": "Check figures"
+ "of_page_ck_figures": "Check figures",
+ "of_page_ck_yesno": "Yes or no questions"
 }

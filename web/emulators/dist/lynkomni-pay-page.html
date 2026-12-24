@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-boXObb9eh0LXrXwU7DSGP1QWeYonzOJcl6tOwQBsjPk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-O6TcFX6f/7ojXAF3li8+yXzf3er+ls8u6Aq0QeyDAi8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Pay Page</title>
 <meta name="description" content="Interactive emulator of the page a person opens from a pay link, with no account (pay.lynkomni.com/link): a payment request paid in parts, a basket, a group collection, a donation page and digital goods, then the Fix my payment page and the download page. A payment counts only when the provider confirms it. Sample data, sandbox partners, test money only.">
@@ -10166,7 +10166,7 @@ function payWays() {
     const all = ways();
     if (!inBasket())
         return all;
-    const order = caWays(all.map((w) => w.id), all.map((w) => w.id), B.used), w = all.find((x) => x.icon === "ui-card") ?? all[0];
+    const order = caWays(all.map((w) => w.id), all.map((w) => w.id), B.used), w = all.find((x) => x.icon === "ui-pay-card") ?? all[0];
     return [...(B.asked && w ? [{ id: "saved", label: t("ck_c_ending", { way: w.label, last: "4242" }), icon: w.icon }] : []), ...order.map((id) => all.find((x) => x.id === id))];
 }
 function basketAct(v, x) {

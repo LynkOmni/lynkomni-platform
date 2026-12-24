@@ -1231,6 +1231,13 @@
    ],
    "note": "A software helper tried what it may not do; nothing happened. Moves into the contract with LynkCheck's contract version."
   },
+  "CheckYesReceived": {
+   "written_by": "cloud",
+   "payload": [
+    "question"
+   ],
+   "note": "Someone answered a business's yes or no question with a yes: which question, never who. Moves into the contract with LynkCheck's contract version."
+  },
   "CheckTrustChanged": {
    "written_by": "cloud",
    "payload": [

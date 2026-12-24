@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "2e3b26be4d7bdd554453d59859f41e69a5316613a14635bb3ed2ec5264e8cb61",
+ "source_sha256": "71f07ed800a51e091bc035854e4136532327ca9c6ba32ec2bf3bf0310dba1aea",
  "texts": {
   "acl_accounts_added": "계정 {n}개를 추가했습니다.",
   "acl_accounts_how": "필요한 만큼 계정을 추가하세요: 한 행에 하나씩 입력하거나, 행을 추가하거나, 스프레드시트에서 붙여 넣으세요.",
@@ -6095,6 +6095,7 @@
   "of_page_ck_owners": "사업체 소유자",
   "of_page_ck_scan": "스캔하고 확인",
   "of_page_ck_trust": "신뢰 페이지",
+  "of_page_ck_yesno": "예 또는 아니요 질문",
   "of_page_crm_abm": "대상 계정",
   "of_page_crm_agents": "고객 대상 AI 에이전트",
   "of_page_crm_cases": "사례",

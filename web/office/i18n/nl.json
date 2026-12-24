@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "2e3b26be4d7bdd554453d59859f41e69a5316613a14635bb3ed2ec5264e8cb61",
+ "source_sha256": "71f07ed800a51e091bc035854e4136532327ca9c6ba32ec2bf3bf0310dba1aea",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als je nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -6095,6 +6095,7 @@
   "of_page_ck_owners": "Eigenaren van het bedrijf",
   "of_page_ck_scan": "Scannen en controleren",
   "of_page_ck_trust": "Vertrouwenspagina",
+  "of_page_ck_yesno": "Ja-of-neevragen",
   "of_page_crm_abm": "Doelaccounts",
   "of_page_crm_agents": "AI-agenten bij klanten",
   "of_page_crm_cases": "Gevallen",

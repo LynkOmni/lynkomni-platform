@@ -7,25 +7,28 @@ import { CheckFlows, kfStepsFor } from "./checkflows.js";
 import { KfDesk } from "./checkflowview.js";
 import { KwDesk, kwState } from "./checkinsightview.js";
 import { KtDesk } from "./checkpage.js";
+import { randomBelow } from "./emulator.js";
 import { noticeHtml } from "./errorbox.js";
 import { CkInspect } from "./inspectview.js";
 import type { AccessGate } from "./permissions.js";
 import { ScanCam } from "./scancam.js";
 import { CkScan } from "./scanview.js";
 import { LiveTrust } from "./trustlive.js";
+import { YesDesk } from "./yesno.js";
+import { YES_NO } from "./yesno.generated.js";
 
 export interface KdCtx { t: (k: string, v?: Record<string, string | number>) => string; icon: (id: string) => string; now: () => number; day: (seconds: number) => string; online: () => boolean; lang: () => string; redraw: () => void; gate?: () => AccessGate; country?: () => string; tier?: () => string }
-export const KD_PAGES = ["ck_desk", "ck_all", "ck_flows", "ck_owners", "ck_links", "ck_scan", "ck_inspect", "ck_trust", "ck_figures"] as const;
+export const KD_PAGES = ["ck_desk", "ck_all", "ck_yesno", "ck_flows", "ck_owners", "ck_links", "ck_scan", "ck_inspect", "ck_trust", "ck_figures"] as const;
 /** Sample names, never translated. */
 const KD_SEATS: readonly KdSeat[] = [{ id: "u-owner", name: "Marie", role: "owner" }, { id: "jean", name: "Jean", role: "manager" }, { id: "rita", name: "Rita", role: "reviewer" }, { id: "sam", name: "Sam", role: "reviewer" }, { id: "amina", name: "Amina", role: "staff" }];
 const kdEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const KD_ICON: Record<string, string> = { passed: "ui-check", not_passed: "ui-close", please_check: "ui-user", review: "ui-user", waiting: "ui-doc", running: "ui-refresh" };
+const KD_ICON: Record<string, string> = { passed: "ui-check", not_passed: "ui-close", please_check: "ui-user", review: "ui-user", waiting: "ui-doc", running: "ui-sync" };
 
 export class KdView {
   who = "rita"; open = ""; sampleOn = false; note: KdSaid | null = null; private f: Record<string, string> = {}; private E: LiveChecks | null = null; private ago = 0;   // the sample's finished checks lie in the past
  
-  readonly scan: CkScan; readonly ins: CkInspect; trust: KtDesk; readonly flows: KfDesk; readonly insight: KwDesk;
-  constructor(private readonly c: KdCtx) { let cam: ScanCam | null = null; this.scan = new CkScan({ ...c, ...(c.gate ? { camera: () => (cam ??= new ScanCam(c.gate!(), (text) => void this.scan.read(text), c.redraw)).view() } : {}) }); this.ins = new CkInspect(c, KD_SEATS); this.trust = this.trustOf(false); this.flows = new KfDesk(c, new CheckFlows(() => c.tier?.() ?? "free")); this.insight = new KwDesk(c, (person, business) => this.X.ask(this.who, person, `p-${person}`, business, "customer")); }
+  readonly scan: CkScan; readonly ins: CkInspect; trust: KtDesk; readonly flows: KfDesk; readonly insight: KwDesk; readonly yn: YesDesk;
+  constructor(private readonly c: KdCtx) { let cam: ScanCam | null = null; this.scan = new CkScan({ ...c, ...(c.gate ? { camera: () => (cam ??= new ScanCam(c.gate!(), (text) => void this.scan.read(text), c.redraw)).view() } : {}) }); this.ins = new CkInspect(c, KD_SEATS); this.trust = this.trustOf(false); this.flows = new KfDesk(c, new CheckFlows(() => c.tier?.() ?? "free")); this.insight = new KwDesk(c, (person, business) => this.X.ask(this.who, person, `p-${person}`, business, "customer")); this.yn = new YesDesk(c, () => { const abc = YES_NO.alphabet; const w = (): string => Array.from({ length: YES_NO.shape.length }, () => abc[randomBelow(abc.length)]).join(""); return Array.from({ length: YES_NO.shape.groups }, w).join("-"); }); }
   /** The business's own page: empty until a check passed, or with the sample's checks. */
   private trustOf(sample: boolean): KtDesk {
     const c = this.c, on = (days: number): string => c.day(c.now() + days * 86400);
@@ -66,6 +69,7 @@ export class KdView {
       <label class="of-field acl-who" for="kdWho"><span>${kdEsc(this.t("acl_working_as"))}</span><select id="kdWho" data-in="of:kd:who">${KD_SEATS.map((p) => `<option value="${p.id}"${p.id === this.who ? " selected" : ""}>${kdEsc(`${p.name} · ${this.t(`kd_role_${p.role}`)}`)}</option>`).join("")}</select></label>`; if (page === "ck_inspect") return `${top}${this.ins.html(this.who)}`;
     if (page === "ck_flows") return `${top}${this.flows.html()}${this.sampleOn ? "" : `<div class="acl-acts">${this.btn("sample", "so_load_sample")}</div>`}`;
     const state = (c: KdCase): string => this.t(kwState(c.state)), load = X.cases.length ? "" : `<div class="acl-acts">${this.btn("sample", "so_load_sample")}</div>`;
+    if (page === "ck_yesno") return `${top}${this.yn.html()}${load}`;
     if (page === "ck_owners") return `${top}${this.insight.owners()}`;
     if (page === "ck_links") return `${top}${this.insight.links(X.cases, state)}${load}`;
     if (page === "ck_figures") return `${top}${this.insight.figures(X.cases, this.flowName)}${load}`;
@@ -93,7 +97,8 @@ export class KdView {
   act(a: string): boolean {
     if (!a.startsWith("of:kd:")) return false;
     const [, , k = "", ...rest] = a.split(":"), v = rest.join(":"), X = this.X; this.note = null;
-    if (k === "scan") { this.scan.act(v); return true; } if (k === "ins") { this.ins.act(this.who, v); return true; } if (k === "in") { if (v === "sample" || v === "samplebad") this.sampleOn = true; this.insight.act(v); return true; } if (k === "flow") { this.flows.act(this.role(), v); return true; } if (k === "trust") { this.trust.act(this.role(), v); return true; }
+    if (k === "scan") { this.scan.act(v); return true; } if (k === "ins") { this.ins.act(this.who, v); return true; } if (k === "yn") { const code = this.yn.act(this.role(), v); if (code && this.sampleOn) setTimeout(() => { this.yn.yes(code); this.c.redraw(); }, 4000); return true; }   // the sample person answers yes after a moment
+    if (k === "in") { if (v === "sample" || v === "samplebad") this.sampleOn = true; this.insight.act(v); return true; } if (k === "flow") { this.flows.act(this.role(), v); return true; } if (k === "trust") { this.trust.act(this.role(), v); return true; }
     if (k === "sample") { if (!X.cases.length) this.loadSample(); this.trust = this.trustOf(true); this.flows.loadSample(this.c.country?.() ?? ""); }
     else if (k === "open") { if (X.see(this.who, v)) this.open = v; else this.note = { ok: false, why: "kd_err_role" }; }
     else if (k === "yes" || k === "no") { this.note = X.decide(this.who, v, k === "yes", this.f["why"] ?? KD_REASONS[0]!); if (this.note.ok) delete this.f["why"]; }
@@ -105,7 +110,7 @@ export class KdView {
   }
   input(key: string, value: string): boolean {
     if (!key.startsWith("of:kd:")) return false;
-    const rest = key.slice(6); if (rest === "who") { if (KD_SEATS.some((s) => s.id === value)) { this.who = value; this.open = ""; this.note = null; this.ins.reset(); } } else if (rest.startsWith("scan:")) this.scan.input(rest.slice(5), value); else if (rest.startsWith("in:")) this.insight.input(rest.slice(3), value); else if (rest.startsWith("flow:")) this.flows.input(rest.slice(5), value); else if (rest.startsWith("trust:")) this.trust.input(rest.slice(6), value); else if (rest.startsWith("ins:")) this.ins.input(rest.slice(4), value); else if (rest.startsWith("f:")) this.f[rest.slice(2)] = value;
+    const rest = key.slice(6); if (rest === "who") { if (KD_SEATS.some((s) => s.id === value)) { this.who = value; this.open = ""; this.note = null; this.ins.reset(); } } else if (rest.startsWith("scan:")) this.scan.input(rest.slice(5), value); else if (rest.startsWith("yn:")) this.yn.input(rest.slice(3), value); else if (rest.startsWith("in:")) this.insight.input(rest.slice(3), value); else if (rest.startsWith("flow:")) this.flows.input(rest.slice(5), value); else if (rest.startsWith("trust:")) this.trust.input(rest.slice(6), value); else if (rest.startsWith("ins:")) this.ins.input(rest.slice(4), value); else if (rest.startsWith("f:")) this.f[rest.slice(2)] = value;
     return true;
   }
   /** A picture for an inspection (data-file of:kd:ins:pic:<line>). */

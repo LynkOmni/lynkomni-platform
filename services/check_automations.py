@@ -165,7 +165,7 @@ def register(flow, platform):
     def clock(kind, subjects, now):
         """What never waits for a switch: pictures and finished checks go on time, a round that is due closes, and people on a round are reminded."""
         if kind == "daily":
-            K.tick(int(now), what=("pictures", "gone"))
+            K.tick(int(now), what=("pictures", "gone")); platform.check_yes.tick(int(now))
             for m in subjects:
                 if flow.is_on(m, "check-access-review"): close_rounds(m, int(now))
                 if flow.is_on(m, "check-recheck"): chase(flow, m, int(now))

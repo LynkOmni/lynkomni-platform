@@ -907,6 +907,7 @@
     "ck_all",
     "ck_scan",
     "ck_inspect",
+    "ck_yesno",
     "ck_flows",
     "ck_owners",
     "ck_links",

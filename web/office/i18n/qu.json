@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "2e3b26be4d7bdd554453d59859f41e69a5316613a14635bb3ed2ec5264e8cb61",
+ "source_sha256": "71f07ed800a51e091bc035854e4136532327ca9c6ba32ec2bf3bf0310dba1aea",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -6095,6 +6095,7 @@
   "of_page_ck_owners": "Negociopa dueñonkuna",
   "of_page_ck_scan": "Escaneay, qhaway",
   "of_page_ck_trust": "Iñiy pagina",
+  "of_page_ck_yesno": "Arí utaq mana tapukuykuna",
   "of_page_crm_abm": "Munasqa cuentakuna",
   "of_page_crm_agents": "Rantiqkunapi AI llamkaqkuna",
   "of_page_crm_cases": "Sasachakuykuna",

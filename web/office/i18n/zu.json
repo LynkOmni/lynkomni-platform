@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "2e3b26be4d7bdd554453d59859f41e69a5316613a14635bb3ed2ec5264e8cb61",
+ "source_sha256": "71f07ed800a51e091bc035854e4136532327ca9c6ba32ec2bf3bf0310dba1aea",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -6095,6 +6095,7 @@
   "of_page_ck_owners": "Abanikazi bebhizinisi",
   "of_page_ck_scan": "Skena uhlole",
   "of_page_ck_trust": "Ikhasi lokwethembeka",
+  "of_page_ck_yesno": "Imibuzo kayebo noma cha",
   "of_page_crm_abm": "Ama-akhawunti okuhlosiwe",
   "of_page_crm_agents": "Ama-ejenti e-AI kumakhasimende",
   "of_page_crm_cases": "Izimo",

@@ -343,6 +343,8 @@ class AccountLayout(DarkPass, unittest.TestCase):
         pg.click('#stateButtons button[data-state="checks"]'); check("my checks")
         pg.click('[data-act="mc:told:"]'); check("my checks nobody chosen"); pg.click('[data-act="mc:tell:u1"]'); pg.click('[data-act="mc:told:"]'); check("my checks told")
         if pg.locator(".mc-up").count(): found["my checks tick"] = "a tick made by hand does not count"
+        pg.fill("#ynCode", "nope"); pg.click('[data-act="mc:ynlook:"]'); check("yes or no: wrong code"); pg.fill("#ynCode", "adut 2345 6789"); pg.click('[data-act="mc:ynlook:"]'); check("yes or no: the question"); pg.click('[data-act="mc:ynyes:"]'); check("yes or no: said yes")
+        pg.click('[data-act="mc:ynlook2:"]'); check("yes or no: no check for this"); pg.click('[data-act="mc:ynno:"]')
         pg.click('[data-act="mc:write:c2"]'); check("my checks say it is wrong"); pg.click('[data-act="mc:wrong:c2"]'); check("my checks nothing typed")
         pg.fill("#mcw-c2", "This is my own paper"); pg.click('[data-act="mc:wrong:c2"]'); check("my checks sent"); pg.click('[data-act="mc:delete:c3"]'); check("my checks delete asked"); pg.click('[data-act="mc:delete:c3"]'); check("my checks kept by law")
         pg.click('[data-act="mc:yes:c1"]'); check("my checks agreed")

@@ -17,7 +17,7 @@ export interface ScanLook { t: (k: string, v?: Record<string, string | number>) 
 const kcEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** The reader's language for dates and amounts; a test language falls back to English. */
 const kcLang = (l: ScanLook): string => { try { return Intl.getCanonicalLocales(l.lang())[0] ?? "en"; } catch { return "en"; } };
-const KC_ICON: Record<string, string> = { passed: "ui-check", not_passed: "ui-close", please_check: "ui-user", waiting: "ui-refresh" };
+const KC_ICON: Record<string, string> = { passed: "ui-check", not_passed: "ui-close", please_check: "ui-user", waiting: "ui-sync" };
 const KC_WHAT: Record<string, string> = { receipt: "of_doc_receipt", invoice: "of_doc_invoice", quote: "of_doc_quote", credit_note: "of_doc_credit_note", statement: "pa_did_statement", payslip: "kc_w_payslip", certificate: "kc_w_certificate", result: "fa_col_result", lease: "fa_col_lease", contract: "gl_dim_contract", proof_of_exchange: "kc_w_exchange", proof_of_attendance: "kc_w_attendance", file: "of_send_file", ticket: "kc_w_ticket", label: "kc_w_label" };
 const KC_FACT: Record<string, string> = { number: "of_ftype_number", total: "acl_col_total", day: "of_col_date", until: "wf_col_valid_until", title: "sc_f_title", batch: "kc_f_batch", serial: "wh_f_serial", seat: "kc_f_seat", zone: "wh_f_zone" };
 /** Results that say what to do next. The good ones need nothing more. */

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "2e3b26be4d7bdd554453d59859f41e69a5316613a14635bb3ed2ec5264e8cb61",
+ "source_sha256": "71f07ed800a51e091bc035854e4136532327ca9c6ba32ec2bf3bf0310dba1aea",
  "texts": {
   "acl_accounts_added": "{n}টি অ্যাকাউন্ট যোগ হয়েছে।",
   "acl_accounts_how": "যত অ্যাকাউন্ট দরকার যোগ করুন: প্রতিটি এক সারিতে লিখুন, সারি যোগ করুন, বা স্প্রেডশিট থেকে পেস্ট করুন।",
@@ -6095,6 +6095,7 @@
   "of_page_ck_owners": "ব্যবসার মালিক",
   "of_page_ck_scan": "স্ক্যান ও যাচাই",
   "of_page_ck_trust": "আস্থার পাতা",
+  "of_page_ck_yesno": "হ্যাঁ বা না প্রশ্ন",
   "of_page_crm_abm": "লক্ষ্য অ্যাকাউন্ট",
   "of_page_crm_agents": "গ্রাহকদের ওপর এআই এজেন্ট",
   "of_page_crm_cases": "কেস",

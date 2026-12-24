@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "2e3b26be4d7bdd554453d59859f41e69a5316613a14635bb3ed2ec5264e8cb61",
+ "source_sha256": "71f07ed800a51e091bc035854e4136532327ca9c6ba32ec2bf3bf0310dba1aea",
  "texts": {
   "acl_accounts_added": "{n} اکاؤنٹ شامل ہو گئے۔",
   "acl_accounts_how": "جتنے اکاؤنٹ چاہییں شامل کریں: ہر ایک کو ایک قطار میں لکھیں، قطاریں شامل کریں، یا اسپریڈشیٹ سے چسپاں کریں۔",
@@ -6095,6 +6095,7 @@
   "of_page_ck_owners": "کاروبار کے مالکان",
   "of_page_ck_scan": "اسکین کریں اور چیک کریں",
   "of_page_ck_trust": "اعتماد کا صفحہ",
+  "of_page_ck_yesno": "ہاں یا نہیں کے سوال",
   "of_page_crm_abm": "ہدف اکاؤنٹس",
   "of_page_crm_agents": "گاہکوں پر اے آئی ایجنٹ",
   "of_page_crm_cases": "کیس",

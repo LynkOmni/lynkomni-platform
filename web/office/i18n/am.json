@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "2e3b26be4d7bdd554453d59859f41e69a5316613a14635bb3ed2ec5264e8cb61",
+ "source_sha256": "71f07ed800a51e091bc035854e4136532327ca9c6ba32ec2bf3bf0310dba1aea",
  "texts": {
   "acl_accounts_added": "{n} ሂሳቦች ታክለዋል።",
   "acl_accounts_how": "የሚፈልጉትን ያህል ሂሳቦች ያክሉ፦ በእያንዳንዱ ረድፍ አንድ ይጻፉ፣ ረድፎችን ያክሉ ወይም ከተመን ሉህ ይለጥፏቸው።",
@@ -6095,6 +6095,7 @@
   "of_page_ck_owners": "የድርጅቱ ባለቤቶች",
   "of_page_ck_scan": "ቃኝ እና አረጋግጥ",
   "of_page_ck_trust": "የመተማመኛ ገጽ",
+  "of_page_ck_yesno": "የአዎ ወይም አይ ጥያቄዎች",
   "of_page_crm_abm": "ዒላማ ሂሳቦች",
   "of_page_crm_agents": "በደንበኞች ላይ የኤአይ ወኪሎች",
   "of_page_crm_cases": "ጉዳዮች",

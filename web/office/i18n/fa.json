@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "2e3b26be4d7bdd554453d59859f41e69a5316613a14635bb3ed2ec5264e8cb61",
+ "source_sha256": "71f07ed800a51e091bc035854e4136532327ca9c6ba32ec2bf3bf0310dba1aea",
  "texts": {
   "acl_accounts_added": "{n} حساب اضافه شد.",
   "acl_accounts_how": "هر تعداد حساب که لازم دارید اضافه کنید: هر کدام را در یک ردیف بنویسید، ردیف اضافه کنید یا از صفحه‌گسترده بچسبانید.",
@@ -6095,6 +6095,7 @@
   "of_page_ck_owners": "مالکان کسب‌وکار",
   "of_page_ck_scan": "اسکن و بررسی",
   "of_page_ck_trust": "صفحهٔ اعتماد",
+  "of_page_ck_yesno": "پرسش‌های بله یا خیر",
   "of_page_crm_abm": "حساب‌های هدف",
   "of_page_crm_agents": "عامل‌های هوش مصنوعی روی مشتریان",
   "of_page_crm_cases": "موارد",

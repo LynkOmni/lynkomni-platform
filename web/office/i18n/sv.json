@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "2e3b26be4d7bdd554453d59859f41e69a5316613a14635bb3ed2ec5264e8cb61",
+ "source_sha256": "71f07ed800a51e091bc035854e4136532327ca9c6ba32ec2bf3bf0310dba1aea",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -6095,6 +6095,7 @@
   "of_page_ck_owners": "Företagets ägare",
   "of_page_ck_scan": "Skanna och kontrollera",
   "of_page_ck_trust": "Förtroendesida",
+  "of_page_ck_yesno": "Ja- eller nej-frågor",
   "of_page_crm_abm": "Målkonton",
   "of_page_crm_agents": "AI-agenter hos kunder",
   "of_page_crm_cases": "Fall",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "2e3b26be4d7bdd554453d59859f41e69a5316613a14635bb3ed2ec5264e8cb61",
+ "source_sha256": "71f07ed800a51e091bc035854e4136532327ca9c6ba32ec2bf3bf0310dba1aea",
  "texts": {
   "acl_accounts_added": "{n} حسابونه ورزیات شول.",
   "acl_accounts_how": "څومره حسابونه چې اړتیا لرئ ورزیات کړئ: هر یو په یوه کرښه کې ولیکئ، کرښې ورزیاتې کړئ، یا یې له سپریډشیټ څخه پېست کړئ.",
@@ -6095,6 +6095,7 @@
   "of_page_ck_owners": "د سوداګرۍ مالکان",
   "of_page_ck_scan": "سکن او کتنه",
   "of_page_ck_trust": "د باور پاڼه",
+  "of_page_ck_yesno": "د هو یا نه پوښتنې",
   "of_page_crm_abm": "موخه لرونکي حسابونه",
   "of_page_crm_agents": "پر پېرېدونکو د مصنوعي ځيرکتيا استازي",
   "of_page_crm_cases": "قضيې",

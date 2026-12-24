@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "2e3b26be4d7bdd554453d59859f41e69a5316613a14635bb3ed2ec5264e8cb61",
+ "source_sha256": "71f07ed800a51e091bc035854e4136532327ca9c6ba32ec2bf3bf0310dba1aea",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiungi tutti i conti che ti servono: scrivine uno per riga, aggiungi righe o incollali da un foglio di calcolo.",
@@ -6095,6 +6095,7 @@
   "of_page_ck_owners": "Proprietari dell'azienda",
   "of_page_ck_scan": "Scansiona e controlla",
   "of_page_ck_trust": "Pagina di fiducia",
+  "of_page_ck_yesno": "Domande sì o no",
   "of_page_crm_abm": "Account obiettivo",
   "of_page_crm_agents": "Agenti IA sui clienti",
   "of_page_crm_cases": "Casi",

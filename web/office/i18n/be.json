@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "2e3b26be4d7bdd554453d59859f41e69a5316613a14635bb3ed2ec5264e8cb61",
+ "source_sha256": "71f07ed800a51e091bc035854e4136532327ca9c6ba32ec2bf3bf0310dba1aea",
  "texts": {
   "acl_accounts_added": "Дададзена рахункаў: {n}.",
   "acl_accounts_how": "Дадайце колькі трэба рахункаў: увядзіце кожны ў радок, дадайце радкі або ўстаўце іх з электроннай табліцы.",
@@ -6095,6 +6095,7 @@
   "of_page_ck_owners": "Уладальнікі кампаніі",
   "of_page_ck_scan": "Сканаваць і правяраць",
   "of_page_ck_trust": "Старонка даверу",
+  "of_page_ck_yesno": "Пытанні «так ці не»",
   "of_page_crm_abm": "Мэтавыя акаўнты",
   "of_page_crm_agents": "ШІ-агенты на кліентах",
   "of_page_crm_cases": "Выпадкі",

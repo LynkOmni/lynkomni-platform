@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "2e3b26be4d7bdd554453d59859f41e69a5316613a14635bb3ed2ec5264e8cb61",
+ "source_sha256": "71f07ed800a51e091bc035854e4136532327ca9c6ba32ec2bf3bf0310dba1aea",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -6095,6 +6095,7 @@
   "of_page_ck_owners": "Business owners",
   "of_page_ck_scan": "Scan and check",
   "of_page_ck_trust": "Trust page",
+  "of_page_ck_yesno": "Yes or no questions",
   "of_page_crm_abm": "Target accounts",
   "of_page_crm_agents": "AI agents on customers",
   "of_page_crm_cases": "Cases",

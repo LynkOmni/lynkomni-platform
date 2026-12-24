@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "2e3b26be4d7bdd554453d59859f41e69a5316613a14635bb3ed2ec5264e8cb61",
+ "source_sha256": "71f07ed800a51e091bc035854e4136532327ca9c6ba32ec2bf3bf0310dba1aea",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -6095,6 +6095,7 @@
   "of_page_ck_owners": "Masu kasuwancin",
   "of_page_ck_scan": "Ɗauki hoton lamba ka duba",
   "of_page_ck_trust": "Shafin aminci",
+  "of_page_ck_yesno": "Tambayoyin da ake amsawa da i",
   "of_page_crm_abm": "Asusun da ake hari",
   "of_page_crm_agents": "Wakilan AI kan kwastomomi",
   "of_page_crm_cases": "Jarrabawoyi",

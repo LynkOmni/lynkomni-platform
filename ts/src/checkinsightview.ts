@@ -31,7 +31,7 @@ export class KwDesk {
   owners(): string {
     const { t } = this.l, n = this.note, s = this.shown;
     const told = !n ? "" : n.ok ? noticeHtml(t, { level: "success", text: t(n.word) }) : noticeHtml(t, { level: "error", text: t(n.why, { company: this.over }), how: t(n.why === "kd_err_role" ? "fd_ask_manager" : "acl_fix_and_save") });
-    const layer = (c: string, path: readonly string[]): string => `<ul>${(s!.h[c] ?? []).map(([who, bp]) => `<li>${this.l.icon(who in s!.h ? "ui-bag" : "ui-user")}<span><bdi>${kwEsc(who)}</bdi> <strong>${kwEsc(this.pct(bp))}</strong>${path.includes(who) ? ` <span class="note">${kwEsc(t("kw_circle"))}</span>` : ""}</span>${who in s!.h && !path.includes(who) ? layer(who, [...path, who]) : ""}</li>`).join("")}</ul>`;
+    const layer = (c: string, path: readonly string[]): string => `<ul>${(s!.h[c] ?? []).map(([who, bp]) => `<li>${this.l.icon(who in s!.h ? "ui-grid" : "ui-user")}<span><bdi>${kwEsc(who)}</bdi> <strong>${kwEsc(this.pct(bp))}</strong>${path.includes(who) ? ` <span class="note">${kwEsc(t("kw_circle"))}</span>` : ""}</span>${who in s!.h && !path.includes(who) ? layer(who, [...path, who]) : ""}</li>`).join("")}</ul>`;
     let out = "";
     if (s) {
       const got = kwInControl(s.top, s.h);
