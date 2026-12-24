@@ -4,6 +4,7 @@ Every decision the owner made, newest first. Lines are never deleted: a changed 
 
 | Date | Decision | Applied in |
 |---|---|---|
+| 2026-12-24 | Lynk Build M, following blueprint 93 (owner, 26 November 2026): no advert places in section 7B. LynkTrace's and LynkMotion's staff, riders, drivers, crews and pilots never see adverts; stop boards, a passenger's own page and listings on a planned route stay the platform's places. | v0.371.0 |
 | 2026-12-24 | Lynk Build M, on lane M4's findings: LynkMotion's screens draw their map only on LynkMap's map part; the receiver of a parcel never sees an outside carrier's page, whose address must be https; two different people at LynkOmni approve each delivery company; LynkOmni never calls a rescue service by itself, it tells people that a person must. | v0.366.0 to v0.370.0 |
 | 2026-12-24 | Owner, 15:44 to 15:47 (as given in pull request #461): adding a provider is easy in the Partner Hub, every means of connecting is offered for every kind of provider, across all services, in sections by service with one for general use. | v0.320.0 |
 | 2026-12-24 | Lynk Build M, on lane M1's findings: Croatian pages live at /hr-hr; a plan feature's page is not offered to search engines until it has text of its own; no page about an old name exists, an old address redirects; shops and schools stay under Solutions; the website shows no house adverts, because LynkOmni suggests its own services only through the suggestion cards (blueprint 113). | v0.326.0 to v0.343.0 |

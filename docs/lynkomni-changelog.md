@@ -2,6 +2,11 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.371.0 (2026-12-24)
+LynkTrace's rider phone (lane M4).
+- The rider signs in with their own PIN, reads each label while loading, takes the cash that is due, reads the seal and hands over with the receiver's own code, or says what went wrong and what happens next. A recalled parcel is never loaded, and after five wrong codes a person at the shop helps.
+- Found while joining (Lynk Build M): five new advert places for these services were taken out, with the advert on the rider's phone. The approved plan has no adverts in this section, and never one in front of someone at work. Two lanes had also used the same menu entry twice; it stands once.
+
 ## v0.370.0 (2026-12-24)
 Trackers of the location services, and the watch over late flights and voyages (lane M4).
 - LynkOmni's servers watch every deadline and tell the desk, then the contacts, even when the aircraft or vessel is silent. LynkOmni never calls a rescue service by itself.

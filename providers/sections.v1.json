@@ -146,7 +146,8 @@
    "id": "lynkmotion_land",
    "slots": [
     "vehicle_data",
-    "iot_sim"
+    "iot_sim",
+    "vehicle_register"
    ]
   },
   {
@@ -193,7 +194,8 @@
    "slots": [
     "monitoring_centre",
     "satellite_messaging",
-    "svc_call_partner"
+    "svc_call_partner",
+    "official_warnings"
    ]
   },
   {
@@ -311,7 +313,8 @@
     "age_id_check",
     "phone_owner_networks",
     "six_background_checks",
-    "supplier_screening"
+    "supplier_screening",
+    "vehicle_register"
    ]
   },
   {
