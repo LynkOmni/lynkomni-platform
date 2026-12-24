@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "e0e8fbceb345169314c59b67d1f68bb0d06383badd8ec97516d722588d0b61df",
+ "source_sha256": "53836a83bb7b275efa410f4d077e8b24efa5e4f942c7dd693d72b26867cfb062",
  "texts": {
   "hub_act_add_keys": "เพิ่มกุญแจแล้ว",
   "hub_act_approve": "อนุมัติแล้ว",
@@ -223,6 +223,7 @@
   "hub_slot_bank_feeds": "ฟีดรายการเดินบัญชีธนาคาร",
   "hub_slot_document_reading": "การอ่านเอกสาร",
   "hub_slot_tax_filing": "การยื่นแบบแสดงรายการภาษี",
-  "hub_slot_mail_calendar": "การเชื่อมต่ออีเมลและปฏิทิน"
+  "hub_slot_mail_calendar": "การเชื่อมต่ออีเมลและปฏิทิน",
+  "hub_slot_official_warnings": "คำเตือนจากทางการ"
  }
 }

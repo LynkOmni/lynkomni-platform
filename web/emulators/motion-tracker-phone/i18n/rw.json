@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "b1b0e84c84ef71fdd7fd47f9370e559ecc23bec9e4483d19f4aaae39b8fe410f",
+ "source_sha256": "662e01fcacd438a7e9fc1fb1828ee174916d4ff2fb6dbb520b0efa1b5a442b7f",
  "texts": {
   "mtp_agree": "Ndabyemeye",
   "mtp_agree_1": "Gusa igihe uri ku kazi.",
@@ -36,6 +36,16 @@
   "mtp_still": "Irahagaze",
   "mtp_stop": "Hagarika gusangiza",
   "mtp_why_shift": "Nturi ku kazi. Nta kibikwa.",
-  "title": "Telefoni ikurikirana ya LynkMotion"
+  "title": "Telefoni ikurikirana ya LynkMotion",
+  "mtp_so_ask": "Saba ubufasha ubu",
+  "mtp_so_call": "Niba uri mu kaga, hamagara nimero y'ubutabazi y'aho uri.",
+  "mtp_so_count": "Ubusabe bwawe bw'ubufasha buroherezwa mu masegonda {n}",
+  "mtp_so_has": "Hari umuntu ubikurikirana.",
+  "mtp_so_now": "Bwohereze ubu",
+  "mtp_so_pin": "Kugira ngo uvuge ko utekanye, wongera kwandika PIN yawe.",
+  "mtp_so_quiet": "Bwohereze bucece",
+  "mtp_so_quiet_how": "Bucece: nta kintu kigaragara kuri iyi telefone, kandi nta muntu uguhamagara cyangwa ukwandikira.",
+  "mtp_so_sent": "Ubusabe bwawe bw'ubufasha bwoherejwe. Abantu babimenyeshejwe: {n}.",
+  "mtp_so_wait": "Nta interineti: ubusabe bw'ubufasha bwoherezwa ihuzanzira rikiboneka. Niba ubishoboye, hamagara umuntu."
  }
 }

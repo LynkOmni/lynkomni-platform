@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "00d6034ae59f0a6baa3f55cd4a9f3885e4c754c9a849c254a4d2cdf44afe35a0",
+ "source_sha256": "84b1bc0fbcc7d6b597e33b04174854dd9d3e233965c89899e37e94890e57948e",
  "texts": {
   "academy": "Accademia",
   "academy_hint": "Un breve corso si apre accanto alla schermata che spiega.",
@@ -520,6 +520,10 @@
   "why_sync_retry": "La connessione è tornata; prima sono state inviate vendite e pagamenti, per ultime le immagini.",
   "wrong_code": "Codice errato",
   "wrong_pin": "PIN errato",
-  "your_total": "Il tuo totale"
+  "your_total": "Il tuo totale",
+  "ch_menu_sos": "{n}. Chiedi aiuto ora",
+  "ch_sos": "Inviare ora una richiesta di aiuto?",
+  "ch_sos_sent": "Inviata. I responsabili sono avvisati. Se può, chiami il numero di emergenza locale.",
+  "ch_sos_yes": "{n}. Sì, inviala"
  }
 }

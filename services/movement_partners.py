@@ -10,6 +10,7 @@ working sandbox, and each stays "Coming to your country soon." until its partner
 - satellite: satellite messaging for SOS and trackers where there is no network;
 - iot_sim: data plans for trackers, seals and sensors bought on demand.
 - weather_data: wind and wave forecasts for a voyage or a flight (LOCATION UPDATE, section 7B);
+- official_warnings: flood, storm, fire and other warnings from national services, for LynkSentry (section 7B);
 - drone_zones: official no-fly and restricted zones for drones (LOCATION UPDATE, section 7B).
 
 Rules every adapter keeps: no adapter ever returns or stores a customer's position; a partner answer is a fact only when the
@@ -134,3 +135,24 @@ class SandboxDroneZones(DroneZones):
         return {"ok": True, "source": "Sample", "made": 0, "status": "sandbox",
                 "zones": [{"id": "sample-1", "name": "Sample zone", "from_m": 0, "to_m": 120, "starts": None, "ends": None,
                            "zone": {"shape": "circle", "lat": (south + north) // 2, "lon": (west + east) // 2, "radius_m": 500}}]}
+
+
+class OfficialWarnings:
+    """Warnings of national services in the open Common Alerting Protocol. The answer is the messages as they were published;
+    core/hazards.py reads them. Nothing about who asks, or where their places are, is ever sent: a whole country is asked for."""
+    def messages(self, country, since_t):
+        raise NotImplementedError
+
+
+class SandboxWarnings(OfficialWarnings):
+    """SANDBOX: one clearly labelled sample flood warning; real ones come only from the official services."""
+    def messages(self, country, since_t):
+        if not (isinstance(country, str) and len(country) == 2 and isinstance(since_t, int) and since_t >= 0):
+            return {"ok": False, "reason": "country"}
+        import datetime as dt
+        at = lambda s: dt.datetime.fromtimestamp(since_t + s, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+00:00")  # noqa: E731
+        return {"ok": True, "status": "sandbox", "messages": [
+            f'<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2"><identifier>sample-1</identifier><sender>sample@example.org</sender><sent>{at(0)}</sent>'
+            "<status>Actual</status><msgType>Alert</msgType><scope>Public</scope><info><language>en</language><category>Met</category><event>Flood</event>"
+            f"<severity>Severe</severity><effective>{at(0)}</effective><expires>{at(14400)}</expires><senderName>Sample weather service</senderName>"
+            "<headline>Flood warning</headline><instruction>Move to higher ground.</instruction><area><areaDesc>Sample area</areaDesc><circle>0,0 5</circle></area></info></alert>"]}

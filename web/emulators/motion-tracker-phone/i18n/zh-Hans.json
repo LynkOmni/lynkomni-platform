@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "b1b0e84c84ef71fdd7fd47f9370e559ecc23bec9e4483d19f4aaae39b8fe410f",
+ "source_sha256": "662e01fcacd438a7e9fc1fb1828ee174916d4ff2fb6dbb520b0efa1b5a442b7f",
  "texts": {
   "mtp_agree": "我同意",
   "mtp_agree_1": "仅在您的班次期间。",
@@ -36,6 +36,16 @@
   "mtp_still": "静止",
   "mtp_stop": "停止共享",
   "mtp_why_shift": "您不在班次中。不保存任何内容。",
-  "title": "LynkMotion 定位手机"
+  "title": "LynkMotion 定位手机",
+  "mtp_so_ask": "立即求助",
+  "mtp_so_call": "如果您有危险，请拨打当地紧急电话。",
+  "mtp_so_count": "您的求助将在 {n} 秒后发出",
+  "mtp_so_has": "已有人在处理。",
+  "mtp_so_now": "立即发送",
+  "mtp_so_pin": "要表示您安全，请再次输入您的 PIN 码。",
+  "mtp_so_quiet": "静默发送",
+  "mtp_so_quiet_how": "静默：这部手机上不显示任何内容，也没有人给您回电或回信。",
+  "mtp_so_sent": "您的求助已发出。已通知的人数：{n}。",
+  "mtp_so_wait": "没有网络：一有连接就会发出求助。如果可以，请给别人打电话。"
  }
 }

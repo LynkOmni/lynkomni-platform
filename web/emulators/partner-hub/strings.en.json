@@ -216,5 +216,6 @@
  "hub_slot_bank_feeds": "Bank statement feeds",
  "hub_slot_document_reading": "Document reading",
  "hub_slot_tax_filing": "Tax return filing",
- "hub_slot_mail_calendar": "Email and calendar connection"
+ "hub_slot_mail_calendar": "Email and calendar connection",
+ "hub_slot_official_warnings": "Official warnings"
 }

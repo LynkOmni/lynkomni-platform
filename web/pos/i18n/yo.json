@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "00d6034ae59f0a6baa3f55cd4a9f3885e4c754c9a849c254a4d2cdf44afe35a0",
+ "source_sha256": "84b1bc0fbcc7d6b597e33b04174854dd9d3e233965c89899e37e94890e57948e",
  "texts": {
   "academy": "Ilé-ẹ̀kọ́",
   "academy_hint": "Ẹ̀kọ́ kúkúrú kan ṣí lẹ́gbẹ̀ẹ́ ojú-ìwé tí ó ń kọ́ni.",
@@ -520,6 +520,10 @@
   "why_sync_retry": "Ìsopọ̀ padà; a kọ́kọ́ fi títà àti ìsanwó ránṣẹ́, àwòrán ló kẹ́yìn.",
   "wrong_code": "Kóòdù kò tọ̀nà",
   "wrong_pin": "PIN kò tọ̀nà",
-  "your_total": "Àpapọ̀ rẹ"
+  "your_total": "Àpapọ̀ rẹ",
+  "ch_menu_sos": "{n}. Béèrè ìrànlọ́wọ́ báyìí",
+  "ch_sos": "Ṣé kí a fi ìpè ìrànlọ́wọ́ ránṣẹ́ báyìí?",
+  "ch_sos_sent": "A ti fi ránṣẹ́. A ti sọ fún àwọn tó ń bójú tó o. Tí o bá lè ṣe é, pe nọ́mbà pàjáwìrì àdúgbò rẹ.",
+  "ch_sos_yes": "{n}. Bẹ́ẹ̀ ni, fi ránṣẹ́"
  }
 }

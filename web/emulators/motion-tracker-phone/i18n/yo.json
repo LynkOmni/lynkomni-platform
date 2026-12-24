@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "b1b0e84c84ef71fdd7fd47f9370e559ecc23bec9e4483d19f4aaae39b8fe410f",
+ "source_sha256": "662e01fcacd438a7e9fc1fb1828ee174916d4ff2fb6dbb520b0efa1b5a442b7f",
  "texts": {
   "mtp_agree": "Mo gbà",
   "mtp_agree_1": "Nígbà tí o bá wà lẹ́nu iṣẹ́ nìkan.",
@@ -36,6 +36,16 @@
   "mtp_still": "Ó dúró",
   "mtp_stop": "Dáwọ́ pínpín dúró",
   "mtp_why_shift": "O kò sí lẹ́nu iṣẹ́. A kò tọ́jú nǹkan kan.",
-  "title": "Fóònù ìtọpinpin LynkMotion"
+  "title": "Fóònù ìtọpinpin LynkMotion",
+  "mtp_so_ask": "Béèrè ìrànlọ́wọ́ báyìí",
+  "mtp_so_call": "Tí o bá wà nínú ewu, pe nọ́mbà pàjáwìrì àdúgbò rẹ.",
+  "mtp_so_count": "Ìpè ìrànlọ́wọ́ rẹ yóò lọ ní ìṣẹ́jú àáyá {n}",
+  "mtp_so_has": "Ẹnìkan ń bójú tó o.",
+  "mtp_so_now": "Fi ránṣẹ́ báyìí",
+  "mtp_so_pin": "Láti sọ pé o wà láìléwu, tún PIN rẹ kọ.",
+  "mtp_so_quiet": "Fi ránṣẹ́ ní ìdákẹ́jẹ́ẹ́",
+  "mtp_so_quiet_how": "Ní ìdákẹ́jẹ́ẹ́: ohunkóhun kò ní hàn lórí fóònù yìí, ẹnikẹ́ni kò sì ní pè ọ́ tàbí kọ̀wé sí ọ.",
+  "mtp_so_sent": "A ti fi ìpè ìrànlọ́wọ́ rẹ ránṣẹ́. Àwọn ènìyàn tí a sọ fún: {n}.",
+  "mtp_so_wait": "Kò sí íńtánẹ́ẹ̀tì: ìpè ìrànlọ́wọ́ yóò lọ ní kété tí ìsopọ̀ bá wà. Tí o bá lè ṣe é, pe ẹnìkan."
  }
 }

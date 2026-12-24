@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "b1b0e84c84ef71fdd7fd47f9370e559ecc23bec9e4483d19f4aaae39b8fe410f",
+ "source_sha256": "662e01fcacd438a7e9fc1fb1828ee174916d4ff2fb6dbb520b0efa1b5a442b7f",
  "texts": {
   "mtp_agree": "Sunt de acord",
   "mtp_agree_1": "Doar în timpul turei dvs.",
@@ -36,6 +36,16 @@
   "mtp_still": "Stă pe loc",
   "mtp_stop": "Oprește partajarea",
   "mtp_why_shift": "Nu sunteți în tură. Nu se păstrează nimic.",
-  "title": "Telefon localizator LynkMotion"
+  "title": "Telefon localizator LynkMotion",
+  "mtp_so_ask": "Cereți ajutor acum",
+  "mtp_so_call": "Dacă sunteți în pericol, sunați la numărul local de urgență.",
+  "mtp_so_count": "Apelul dumneavoastră de ajutor pleacă în {n} s",
+  "mtp_so_has": "Cineva se ocupă.",
+  "mtp_so_now": "Trimiteți-l acum",
+  "mtp_so_pin": "Ca să spuneți că sunteți în siguranță, scrieți din nou PIN-ul.",
+  "mtp_so_quiet": "Trimiteți-l în tăcere",
+  "mtp_so_quiet_how": "În tăcere: nu apare nimic pe acest telefon și nimeni nu vă sună sau scrie înapoi.",
+  "mtp_so_sent": "Apelul dumneavoastră de ajutor a fost trimis. Persoane anunțate: {n}.",
+  "mtp_so_wait": "Fără internet: apelul de ajutor pleacă imediat ce există o conexiune. Dacă puteți, sunați pe cineva."
  }
 }

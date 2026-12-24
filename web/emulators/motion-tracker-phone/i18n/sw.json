@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "b1b0e84c84ef71fdd7fd47f9370e559ecc23bec9e4483d19f4aaae39b8fe410f",
+ "source_sha256": "662e01fcacd438a7e9fc1fb1828ee174916d4ff2fb6dbb520b0efa1b5a442b7f",
  "texts": {
   "mtp_agree": "Nakubali",
   "mtp_agree_1": "Ukiwa zamuni tu.",
@@ -36,6 +36,16 @@
   "mtp_still": "Imesimama",
   "mtp_stop": "Acha kushiriki",
   "mtp_why_shift": "Hauko zamuni. Hakuna kinachohifadhiwa.",
-  "title": "Simu ya ufuatiliaji ya LynkMotion"
+  "title": "Simu ya ufuatiliaji ya LynkMotion",
+  "mtp_so_ask": "Omba msaada sasa",
+  "mtp_so_call": "Ukiwa hatarini, piga nambari ya dharura ya eneo lako.",
+  "mtp_so_count": "Wito wako wa msaada utatumwa baada ya sekunde {n}",
+  "mtp_so_has": "Kuna mtu anayeshughulikia.",
+  "mtp_so_now": "Tuma sasa",
+  "mtp_so_pin": "Ili kusema uko salama, andika PIN yako tena.",
+  "mtp_so_quiet": "Tuma kimyakimya",
+  "mtp_so_quiet_how": "Kimyakimya: hakuna kinachoonekana kwenye simu hii, na hakuna anayekupigia wala kukuandikia.",
+  "mtp_so_sent": "Wito wako wa msaada umetumwa. Watu walioambiwa: {n}.",
+  "mtp_so_wait": "Hakuna intaneti: wito wa msaada utatumwa mara mtandao utakapopatikana. Ukiweza, mpigie mtu simu."
  }
 }

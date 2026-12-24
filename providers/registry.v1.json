@@ -3568,6 +3568,41 @@
     "Set status to contract_signed, then the country switches on by itself"
    ],
    "who_pays": "none"
+  },
+  {
+   "id": "official_warnings",
+   "name": "Official warnings",
+   "kind": "official_warnings",
+   "used_by": [
+    "official_warnings"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.movement_partners:OfficialWarnings",
+   "sandbox": "services.movement_partners:SandboxWarnings",
+   "needed_from_provider": [
+    "permission to use the warning feeds, with their attribution rules",
+    "the list of official warning services by country",
+    "how often the feeds may be read"
+   ],
+   "placeholders": [
+    {
+     "file": "services/movement_partners.py",
+     "token": "SandboxWarnings"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "LOCATION UPDATE (blueprint 91, section 7B): LynkSentry. The feeds are free and in an open standard (Common Alerting Protocol, ITU X.1303); the terms are agreed first. No warning is never shown as no danger.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "none"
   }
  ],
  "later": [

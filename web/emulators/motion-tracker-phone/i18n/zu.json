@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "b1b0e84c84ef71fdd7fd47f9370e559ecc23bec9e4483d19f4aaae39b8fe410f",
+ "source_sha256": "662e01fcacd438a7e9fc1fb1828ee174916d4ff2fb6dbb520b0efa1b5a442b7f",
  "texts": {
   "mtp_agree": "Ngiyavuma",
   "mtp_agree_1": "Ngesikhathi seshifu yakho kuphela.",
@@ -36,6 +36,16 @@
   "mtp_still": "Imile",
   "mtp_stop": "Yeka ukwabelana",
   "mtp_why_shift": "Awukho emsebenzini. Akukho okugcinwayo.",
-  "title": "Ifoni yokulandelela ye-LynkMotion"
+  "title": "Ifoni yokulandelela ye-LynkMotion",
+  "mtp_so_ask": "Cela usizo manje",
+  "mtp_so_call": "Uma usengozini, shayela inombolo yezimo eziphuthumayo yendawo yakho.",
+  "mtp_so_count": "Isicelo sakho sosizo sihamba emizuzwaneni engu-{n}",
+  "mtp_so_has": "Kukhona osingathayo.",
+  "mtp_so_now": "Sithumele manje",
+  "mtp_so_pin": "Ukuze usho ukuthi uphephile, bhala i-PIN yakho futhi.",
+  "mtp_so_quiet": "Sithumele buthule",
+  "mtp_so_quiet_how": "Buthule: akukho okuvela kule foni, futhi akekho okushayelayo noma okubhalelayo.",
+  "mtp_so_sent": "Isicelo sakho sosizo sithunyelwe. Abantu abatsheliwe: {n}.",
+  "mtp_so_wait": "Ayikho i-inthanethi: isicelo sosizo sihamba lapho nje kuba nokuxhumana. Uma ukwazi, shayela othile."
  }
 }

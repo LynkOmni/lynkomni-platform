@@ -21,6 +21,8 @@ import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { LiveSentry } from "../../../ts/src/sentrylive.js";
+import { LiveHazards, LiveSos } from "../../../ts/src/sentryin.js";
+import type { HzWarning } from "../../../ts/src/sentryin.js";
 import { LiveSentryPlans } from "../../../ts/src/sentryplans.js";
 import type { SpCheck, SpLine, SpPlan, SpStep } from "../../../ts/src/sentryplans.js";
 import type { SnIncident, SnKind, SnOutcome, SnStep } from "../../../ts/src/sentrylive.js";
@@ -29,7 +31,7 @@ import { GUARDING } from "../../../ts/src/guarding.generated.js";
 
 
 declare const DATA: Build & { brand: { body: string } };
-type View = "board" | "incident" | "safe" | "plans" | "write";
+type View = "board" | "incident" | "safe" | "plans" | "write" | "warnings";
 const S: PanelState & { view: View; open: string; typed: string; msg: string; how: string; at: string; ticks: number; kind: SnKind; steps: SpStep[]; stepText: string; stepWho: string; stepMin: string; stepMust: boolean; well: string; better: string; action: string; actWho: string; actDays: string } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "board", open: "", typed: "", msg: "", how: "", at: "", ticks: 0, kind: "theft", steps: [], stepText: "", stepWho: "manager", stepMin: "10", stepMust: true, well: "", better: "", action: "", actWho: "m1", actDays: "14" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
@@ -56,20 +58,26 @@ let ago = 0;                                                                    
 const now = (): number => Math.floor(Date.now() / 1000) - ago;
 const me = (): string => (GATE.role() === "owner" ? "o1" : "m1");
 let X = new LiveSentry(PEOPLE, now);
-let P = new LiveSentryPlans(X);
+let P = new LiveSentryPlans(X), Q = new LiveSos(X), H = new LiveHazards(now);
+/** Where the business's own places are: read only to see which warning touches them, never shown and never kept by LynkSentry. */
+const WHERE = [{ what: "Depot 1", place: [0, 0] as const }, { what: "Depot 2", place: [20_000, 0] as const }];
+const feed = (quietDay = false): void => { H = new LiveHazards(now); const n = now(); if (quietDay) { H.take([], n - 90_000); return; }
+  const w = (id: string, severity: HzWarning["severity"], event: HzWarning["event"], title: string, advice: string, radius_m: number): HzWarning => ({ id, event, severity, title, advice, source: t("scr_hz_eg_source"), made: n - 1800, from: n - 600, until: n + 4 * 3600, area: [{ shape: "circle", lat: 0, lon: 0, radius_m }] });
+  H.take([w("w1", "severe", "flood", t("scr_hz_eg_flood"), t("scr_hz_eg_flood_do"), 1000), w("w2", "moderate", "weather", t("scr_hz_eg_wind"), "", 50_000)]); H.touch(WHERE); };
 function seed(): void {
-  X = new LiveSentry(PEOPLE, now); X.chain = ["m1", "o1"]; P = new LiveSentryPlans(X); ago = 0;
+  X = new LiveSentry(PEOPLE, now); X.chain = ["m1", "o1"]; P = new LiveSentryPlans(X); Q = new LiveSos(X); ago = 0;
   const t0 = now(), lv = (a: GdAlarmName) => GUARDING.alarms[a].level;
   const up = (id: string, about: string, alarm: GdAlarmName, ago: number): string => X.raise({ id, about, alarm, level: lv(alarm), t: t0 - ago }).id ?? "";
   up("a1", "u1", "moved_without_owner", 300); up("a2", "u1", "tamper", 200);     // one incident with two alarms, nobody has it yet
   const van = up("a3", "u2", "zone_breach", 500); X.hasIt(van, "m1");            // a warning Eric already has
-  up("a4", "d1", "sos", 60);                                                     // a call for help: everyone is told at once
+  Q.press({ source: "phone", from: "d1", t: t0 - 60, way: "internet" });         // a call for help: everyone is told at once
   up("a5", "u3", "shock", 900);                                                  // a notice: kept, wakes nobody
   const old = up("a6", "u4", "door_opened", 4000); X.hasIt(old, "o1"); X.close(old, "o1", "false_alarm", t("scr_note_hint"));
   P.approve(P.write("theft", "m1", [{ text: t("scr_pl_hint"), role: "manager", within_s: 300, must: true }, { text: t("scr_rv_hint"), role: "owner", within_s: 3600, must: true }]).id ?? "", "o1");
   P.write("crash", "m1", [{ text: t("scr_pl_hint"), role: "manager", within_s: 120, must: true }]);     // a draft waiting for Grace
   ago = 400; P.follow(); ago = 0;
   const c = P.askSafe("Depot 1", "m1", PLACES["Depot 1"]!).id ?? "";
+  feed();
   P.answer(c, "p2", "safe"); P.answer(c, "p3", "safe"); P.answer(c, "d1", "need_help");
 }
 const inc = (): SnIncident | undefined => X.incident(S.open);
@@ -78,7 +86,7 @@ const alarmWord = (a: string): string => t(a === "moved_without_owner" ? "scr_a_
 const outcomeWord = (o: SnOutcome): string => t(o === "found" ? "scr_o_found" : o === "resolved" ? "scr_o_resolved" : o === "false_alarm" ? "scr_o_false_alarm" : "scr_o_handed_to_police");
 const level = (l: string): string => `<span class="lvl ${l === "urgent" ? "urgent" : "warning"}">${esc(t(l === "urgent" ? "ntf_prio_critical" : "fd_warning"))}</span>`;
 const stepWord = (s: SnStep): string => (s.what === "alarm" ? alarmWord(s.text) : s.what === "told" ? t("scr_s_told", { name: NAME[s.text] ?? "" }) : s.what === "has_it" ? t("scr_s_has_it", { name: NAME[s.by] ?? "" }) : s.what === "handed" ? `${t("scr_s_handed")} · ${NAME[s.text.split(":")[0] ?? ""] ?? ""}${s.text.includes(": ") ? ` · ${s.text.slice(s.text.indexOf(": ") + 2)}` : ""}` : s.what === "safe" ? t("scr_safe") : s.what === "closed" ? `${t("ppl_sv_state_closed")} · ${s.text}` : s.text);
-const PATH: Record<View, string> = { board: "/protection/incidents", incident: "/protection/incidents", safe: "/protection/incidents", plans: "/protection/incidents", write: "/protection/incidents" };
+const PATH: Record<View, string> = { board: "/protection/incidents", incident: "/protection/incidents", safe: "/protection/incidents", plans: "/protection/incidents", write: "/protection/incidents", warnings: "/protection/incidents" };
 const shown = (): SnIncident[] => (GATE.limited ? [] : X.incidents);
 
 // ---- the shell parts on this device (41 B): search, help, account, connection chip, first-run card, the screen's address ----
@@ -88,14 +96,14 @@ const DSH = panelShell({
   native: () => (DATA.i18n[S.lang]?.native ?? S.lang), region: () => (C.pack().sample ? t("sample_country") : C.pack().name), currency: () => C.pack().currency,
   pending: () => LOG.pending().count, lastSync: () => LOG.events.find((e) => e.sync === "accepted")?.at ?? null,
   screen: () => ({ id: S.view, title: shellTitle(), path: PATH[S.view] }),
-  entries: (): Entry[] => [{ id: "board", kind: "action", title: t("scr_board"), act: "view:board" }, { id: "safe", kind: "action", title: t("scr_sf_tab"), act: "view:safe" }, { id: "plans", kind: "action", title: t("scr_pl_tab"), act: "view:plans" },
+  entries: (): Entry[] => [{ id: "board", kind: "action", title: t("scr_board"), act: "view:board" }, { id: "safe", kind: "action", title: t("scr_sf_tab"), act: "view:safe" }, { id: "plans", kind: "action", title: t("scr_pl_tab"), act: "view:plans" }, { id: "warnings", kind: "action", title: t("scr_hz_tab"), act: "view:warnings" },
     ...shown().map((i): Entry => ({ id: i.id, kind: "order", title: THING[i.about] ?? "", subtitle: kindWord(i.kind), act: `open:${i.id}` }))],
   account: () => sampleAccount(t, GATE.role() || "manager", ["manager", "owner"], t("sample_shop"), S.dark ? "dark" : "light", DATA.i18n[S.lang]?.native ?? S.lang, C.pack().sample ? t("sample_country") : C.pack().name),
   run: (a) => { act(a); }, redraw: () => draw(),
 });
 
 const backLink = (): string => `<button class="link" data-act="back">${icon("ui-arrow-left")}${esc(t("back"))}</button>`;
-const tabs = (): string => `<div class="acts" role="group" aria-label="${esc(t("scr_board"))}">${([["board", "scr_board"], ["safe", "scr_sf_tab"], ["plans", "scr_pl_tab"]] as const).map(([v, w]) => `<button class="secondary" data-act="view:${v}" aria-pressed="${S.view === v}">${esc(t(w))}</button>`).join("")}</div>`;
+const tabs = (): string => `<div class="acts" role="group" aria-label="${esc(t("scr_board"))}">${([["board", "scr_board"], ["safe", "scr_sf_tab"], ["plans", "scr_pl_tab"], ["warnings", "scr_hz_tab"]] as const).map(([v, w]) => `<button class="secondary" data-act="view:${v}" aria-pressed="${S.view === v}">${esc(t(w))}</button>`).join("")}</div>`;
 const roleWord = (r: string): string => t(r === "owner" ? "role_owner" : "role_manager");
 const problem = (at: string): string => (S.msg && S.at === at ? noticeHtml(t, { level: "error", text: S.msg, how: S.how, ...(at ? { field: at } : {}) }) : "");
 const box = (id: string, key: string, label: string, hint: string, value: string, extra = ""): string => `<label class="field" for="${id}"><span>${esc(label)}</span><input id="${id}" data-field="${key}" value="${esc(value)}" placeholder="${esc(hint)}" autocomplete="off"${extra}></label>`;
@@ -115,6 +123,25 @@ function safeView(): string {
   const busy = (p: string): boolean => P.checks.some((c) => c.ended === null && c.about === p);
   const ask = Object.keys(PLACES).filter((p) => !busy(p)).map((p) => `<button class="primary" data-act="asksafe:${esc(p)}">${esc(t("scr_sf_ask", { place: p }))}</button>`).join("");
   return `${tabs()}<h2>${esc(t("scr_sf_tab"))}</h2><p class="sub">${esc(t("scr_sf_lead"))}</p>${GATE.limited ? "" : `<div class="acts">${ask}</div>${[...P.checks].reverse().map(safeCard).join("")}`}`;
+}
+
+// ---- official warnings (ts/src/sentryin.ts LiveHazards): shown in their source's own words, never as "no danger" ----
+function warnCard(w: HzWarning): string {
+  const at = (how: "inside" | "near"): string => H.hits.filter((h) => h.warning === w.id && h.how === how).map((h) => h.what).join(", "), inside = at("inside"), near = at("near");
+  const busy = (p: string): boolean => P.checks.some((c) => c.ended === null && c.about === p);
+  const ask = H.tell().filter((h) => h.warning === w.id && PLACES[h.what] && !busy(h.what)).map((h) => `<button class="primary" data-act="asksafe:${esc(h.what)}">${esc(t("scr_sf_ask", { place: h.what }))}</button>`).join("");
+  return `<section class="card" aria-labelledby="w_${esc(w.id)}"><h3 id="w_${esc(w.id)}" dir="auto">${esc(w.title)}</h3><p><span class="lvl ${w.severity === "severe" || w.severity === "extreme" ? "urgent" : "warning"}">${esc(t(w.severity === "extreme" ? "scr_hz_extreme" : w.severity === "severe" ? "scr_hz_severe" : w.severity === "moderate" ? "scr_hz_moderate" : "scr_hz_minor"))}</span></p>
+    ${w.advice ? `<p dir="auto">${esc(w.advice)}</p>` : ""}${inside ? `<p><strong>${esc(t("scr_hz_inside", { list: inside }))}</strong></p>` : ""}${near ? `<p>${esc(t("scr_hz_near", { list: near }))}</p>` : ""}<p class="sub"><bdi>${esc(w.source)}</bdi> · ${esc(C.clock(w.made * 1000))} · ${esc(t("scr_hz_until", { time: C.clock(w.until * 1000) }))}</p>${ask ? `<div class="acts">${ask}</div>` : ""}</section>`;
+}
+function warningsView(): string {
+  const list = H.live();
+  return `${tabs()}<h2>${esc(t("scr_hz_tab"))}</h2><p class="sub">${esc(t("scr_hz_lead"))}</p>${H.stale() ? noticeHtml(t, { level: "warning", text: t("scr_hz_old") }) : ""}${GATE.limited ? "" : list.map(warnCard).join("") || (H.stale() ? "" : `<p class="sub">${esc(t("scr_hz_none"))}</p>`)}`;
+}
+/** What the people helping must know about how the call for help came in. */
+function sosPart(i: SnIncident): string {
+  const c = Q.about(i.id); if (!c) return "";
+  const from = c.source === "phone" ? t("scr_so_phone") : c.source === "tracker" ? t("scr_so_tracker") : c.source === "button" ? t("scr_so_button") : c.source === "basic_phone" ? t("scr_so_basic") : t("scr_so_other", { name: NAME[c.by ?? ""] ?? "" });
+  return `${c.quiet && !i.closed ? noticeHtml(t, { level: "warning", text: t("scr_so_silent"), how: t("scr_so_silent_how") }) : ""}${c.forced ? noticeHtml(t, { level: "warning", text: t("scr_so_forced") }) : ""}<p class="sub">${esc(from)} · ${esc(C.clock(c.pressed * 1000))}${c.late_s ? ` · ${esc(t("scr_so_late", { n: Math.round(c.late_s / 60) }))}` : ""}</p>`;
 }
 
 // ---- response plans ----
@@ -176,7 +203,7 @@ function detail(i: SnIncident): string {
   const review = rv ? [rv.told_s !== null ? t("scr_rv_told", { n: rv.told_s }) : "", rv.had_s !== null ? t("scr_rv_had", { n: rv.had_s }) : "", rv.closed_s !== null ? t("scr_rv_closed", { n: rv.closed_s }) : ""].filter(Boolean).map((x) => `<p class="sub">${esc(x)}</p>`).join("") : "";
   const log = `<section class="card" aria-labelledby="c_log"><h3 id="c_log">${esc(t("ppl_qu_history"))}</h3>${review}${[...i.steps].reverse().map((s) => `<div class="row"><div><strong>${esc(stepWord(s))}</strong><span class="sub">${esc(C.clock(s.t * 1000))}${NAME[s.by] && s.what !== "has_it" ? ` · ${esc(NAME[s.by] ?? "")}` : ""}</span></div></div>`).join("")}</section>`;
   return `${backLink()}<h2>${esc(THING[i.about] ?? "")}</h2><p>${esc(kindWord(i.kind))}</p><p>${i.closed ? `<span class="tag">${esc(outcomeWord(i.closed.outcome))}</span>` : `${level(i.level)} <span class="tag">${esc(whoHas(i))}</span>`}</p>
-    ${i.kind === "sos" && i.person_safe ? noticeHtml(t, { level: "success", text: t("scr_safe") }) : ""}${problem("incNote")}${planPart(i)}${acts}${reviewPart(i)}${log}`;
+    ${i.kind === "sos" && i.person_safe ? noticeHtml(t, { level: "success", text: t("scr_safe") }) : ""}${sosPart(i)}${problem("incNote")}${planPart(i)}${acts}${reviewPart(i)}${log}`;
 }
 
 /** The device side of the Emulator Panel (ts/src/emkit.ts, build section 3A). */
@@ -203,14 +230,14 @@ function drawScreen(): void {
   const top = (bar: string): string => `<header class="rtop"><span class="rmark">${icon("product-sentry")}</span><strong>${esc(t("scr_board"))}</strong>${bar}</header>`;
   if (!GATE.open) el.innerHTML = `${top("")}<div class="rbody">${GATE.view()}</div>${DSH.overlay()}`;
   else { el.classList.toggle("lowlit", DSH.pictures); const i = inc();
-    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${S.view === "incident" && i ? detail(i) : S.view === "safe" ? safeView() : S.view === "plans" ? plansView() : S.view === "write" && !GATE.limited ? writeView() : board()}</div>${DSH.overlay()}`; }
+    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${S.view === "incident" && i ? detail(i) : S.view === "safe" ? safeView() : S.view === "plans" ? plansView() : S.view === "warnings" ? warningsView() : S.view === "write" && !GATE.limited ? writeView() : board()}</div>${DSH.overlay()}`; }
   $("#mark").innerHTML = DATA.brand.body;
   const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
 }
 function act(a: string): void {
   if (GATE.act(a)) return;
   const [k = "", v = ""] = a.split(":"); const i = inc();
-  if (k === "view") { S.view = v === "safe" || v === "plans" ? v : "board"; S.open = ""; S.msg = ""; S.typed = ""; }
+  if (k === "view") { S.view = v === "safe" || v === "plans" || v === "warnings" ? v : "board"; S.open = ""; S.msg = ""; S.typed = ""; }
   else if (k === "open") { const ok = shown().some((y) => y.id === v); S.open = ok ? v : ""; S.view = ok ? "incident" : "board"; S.typed = ""; S.msg = ""; S.well = ""; S.better = ""; S.action = ""; }
   else if (k === "back") { back(); return; }
   else if (i && !GATE.limited && (k === "has" || k === "note" || k === "hand" || k === "close")) {
@@ -228,7 +255,7 @@ function act(a: string): void {
 function more(k: string, v: string, a: string, i: SnIncident | undefined): void {
   const no = (at: string, text: string, how: string): void => { S.at = at; S.msg = t(text); S.how = t(how); };
   S.msg = ""; S.how = "";
-  if (k === "asksafe") P.askSafe(v, me(), PLACES[v] ?? []);
+  if (k === "asksafe") { P.askSafe(v, me(), PLACES[v] ?? []); S.view = "safe"; }
   else if (k === "spoke") P.spoke(v, me(), a.split(":")[2] ?? "", "safe");
   else if (k === "endsafe") P.end(v, me());
   else if (k === "okplan") { if (P.approve(v, me()).why === "own_work") no(v, "scr_pl_own", "scr_pl_own_how"); else P.follow(); }
@@ -249,14 +276,17 @@ function more(k: string, v: string, a: string, i: SnIncident | undefined): void 
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "board", "urgent", "has_it", "sos", "sos_safe", "no_note", "closed", "steps_open", "safe_check", "plans", "write_plan", "own_plan", "review"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "board", "urgent", "has_it", "sos", "sos_safe", "sos_quiet", "sos_late", "warnings", "no_warnings", "no_note", "closed", "steps_open", "safe_check", "plans", "write_plan", "own_plan", "review"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); S.view = "board"; S.open = ""; draw(); return; }   // for duress, type the sample duress PIN shown on the lock
-    GATE.goAfterPin(() => { seed(); S.msg = ""; S.how = ""; S.typed = ""; S.open = ""; S.view = k === "board" ? "board" : k === "safe_check" ? "safe" : k === "plans" || k === "own_plan" ? "plans" : k === "write_plan" ? "write" : "incident";
+    GATE.goAfterPin(() => { seed(); S.msg = ""; S.how = ""; S.typed = ""; S.open = ""; S.view = k === "board" ? "board" : k === "safe_check" ? "safe" : k === "plans" || k === "own_plan" ? "plans" : k === "write_plan" ? "write" : k === "warnings" || k === "no_warnings" ? "warnings" : "incident";
       const [theft, van, sos, old] = X.incidents.map((x) => x.id);
       if (k === "urgent" || k === "no_note") S.open = theft!;
       if (k === "has_it") S.open = van!;
       if (k === "sos" || k === "sos_safe") S.open = sos!;
       if (k === "sos_safe") X.safe(sos!, "d1");
+      if (k === "sos_quiet") { Q.press({ source: "phone", from: "d1", t: now() - 60, way: "text", quiet: true }); Q.safe("d1", "duress"); S.open = sos!; }
+      if (k === "sos_late") { X = new LiveSentry(PEOPLE, now); X.chain = ["m1", "o1"]; P = new LiveSentryPlans(X); Q = new LiveSos(X); Q.press({ source: "basic_phone", from: "d1", t: now() - 2400, way: "text" }); S.open = X.incidents[0]!.id; }
+      if (k === "no_warnings") feed(true);
       if (k === "no_note") { S.at = "incNote"; S.msg = t("scr_need_text"); S.how = t("scr_need_how"); }
       if (k === "closed" || k === "review") S.open = old!;
       if (k === "steps_open") { S.open = theft!; S.at = "incNote"; S.msg = t("scr_pl_open"); S.how = t("scr_pl_open_how"); }

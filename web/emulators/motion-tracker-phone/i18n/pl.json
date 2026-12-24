@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "b1b0e84c84ef71fdd7fd47f9370e559ecc23bec9e4483d19f4aaae39b8fe410f",
+ "source_sha256": "662e01fcacd438a7e9fc1fb1828ee174916d4ff2fb6dbb520b0efa1b5a442b7f",
  "texts": {
   "mtp_agree": "Zgadzam się",
   "mtp_agree_1": "Tylko podczas twojej zmiany.",
@@ -36,6 +36,16 @@
   "mtp_still": "Stoi w miejscu",
   "mtp_stop": "Przestań udostępniać",
   "mtp_why_shift": "Nie jesteś na zmianie. Nic nie jest zapisywane.",
-  "title": "Telefon lokalizujący LynkMotion"
+  "title": "Telefon lokalizujący LynkMotion",
+  "mtp_so_ask": "Poproś teraz o pomoc",
+  "mtp_so_call": "Jeśli grozi ci niebezpieczeństwo, zadzwoń na lokalny numer alarmowy.",
+  "mtp_so_count": "Twoje wezwanie pomocy zostanie wysłane za {n} s",
+  "mtp_so_has": "Ktoś się tym zajmuje.",
+  "mtp_so_now": "Wyślij teraz",
+  "mtp_so_pin": "Aby powiedzieć, że nic ci nie grozi, wpisz ponownie swój PIN.",
+  "mtp_so_quiet": "Wyślij po cichu",
+  "mtp_so_quiet_how": "Po cichu: na tym telefonie nic nie widać i nikt nie oddzwania ani nie odpisuje.",
+  "mtp_so_sent": "Twoje wezwanie pomocy zostało wysłane. Powiadomione osoby: {n}.",
+  "mtp_so_wait": "Brak internetu: wezwanie pomocy zostanie wysłane, gdy tylko pojawi się połączenie. Jeśli możesz, zadzwoń do kogoś."
  }
 }

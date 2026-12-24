@@ -29,5 +29,15 @@
  "mtp_sc_said_safe": "You said you are safe.",
  "mtp_sc_said_help": "You asked for help. The people in charge are told at once.",
  "mtp_sc_wait": "No internet: your answer goes as soon as there is a link. If you need help now, call someone.",
- "mtp_sc_change": "You can change your answer."
+ "mtp_sc_change": "You can change your answer.",
+ "mtp_so_ask": "Ask for help now",
+ "mtp_so_count": "Your call for help goes out in {n} s",
+ "mtp_so_now": "Send it now",
+ "mtp_so_quiet": "Send it quietly",
+ "mtp_so_quiet_how": "Quietly: nothing shows on this phone, and nobody calls or writes back.",
+ "mtp_so_sent": "Your call for help is sent. People told: {n}.",
+ "mtp_so_has": "Someone is dealing with it.",
+ "mtp_so_call": "If you are in danger, call your local emergency number.",
+ "mtp_so_pin": "To say you are safe, you type your PIN again.",
+ "mtp_so_wait": "No internet: your call for help goes as soon as there is a link. If you can, call someone."
 }

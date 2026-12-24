@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "b1b0e84c84ef71fdd7fd47f9370e559ecc23bec9e4483d19f4aaae39b8fe410f",
+ "source_sha256": "662e01fcacd438a7e9fc1fb1828ee174916d4ff2fb6dbb520b0efa1b5a442b7f",
  "texts": {
   "mtp_agree": "Sumasang-ayon ako",
   "mtp_agree_1": "Habang nasa shift ka lang.",
@@ -36,6 +36,16 @@
   "mtp_still": "Nakahinto",
   "mtp_stop": "Ihinto ang pagbabahagi",
   "mtp_why_shift": "Wala ka sa shift. Walang itinatago.",
-  "title": "Tracker na telepono ng LynkMotion"
+  "title": "Tracker na telepono ng LynkMotion",
+  "mtp_so_ask": "Humingi ng tulong ngayon",
+  "mtp_so_call": "Kung nasa panganib ka, tumawag sa lokal na numero ng emergency.",
+  "mtp_so_count": "Aalis ang tawag mo ng saklolo sa loob ng {n} segundo",
+  "mtp_so_has": "May umaasikaso na nito.",
+  "mtp_so_now": "Ipadala na ngayon",
+  "mtp_so_pin": "Para sabihing ligtas ka, i-type muli ang iyong PIN.",
+  "mtp_so_quiet": "Ipadala nang tahimik",
+  "mtp_so_quiet_how": "Tahimik: walang makikita sa teleponong ito, at walang tatawag o susulat pabalik.",
+  "mtp_so_sent": "Naipadala na ang tawag mo ng saklolo. Mga taong nasabihan: {n}.",
+  "mtp_so_wait": "Walang internet: aalis ang tawag ng saklolo kapag may koneksiyon na. Kung kaya mo, tumawag sa isang tao."
  }
 }

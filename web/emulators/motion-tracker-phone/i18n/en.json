@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "b1b0e84c84ef71fdd7fd47f9370e559ecc23bec9e4483d19f4aaae39b8fe410f",
+ "source_sha256": "662e01fcacd438a7e9fc1fb1828ee174916d4ff2fb6dbb520b0efa1b5a442b7f",
  "texts": {
   "mtp_agree": "I agree",
   "mtp_agree_1": "Only while you are on shift.",
@@ -36,6 +36,16 @@
   "mtp_still": "Standing still",
   "mtp_stop": "Stop sharing",
   "mtp_why_shift": "You are off shift. Nothing is kept.",
-  "title": "LynkMotion tracker phone"
+  "title": "LynkMotion tracker phone",
+  "mtp_so_ask": "Ask for help now",
+  "mtp_so_call": "If you are in danger, call your local emergency number.",
+  "mtp_so_count": "Your call for help goes out in {n} s",
+  "mtp_so_has": "Someone is dealing with it.",
+  "mtp_so_now": "Send it now",
+  "mtp_so_pin": "To say you are safe, you type your PIN again.",
+  "mtp_so_quiet": "Send it quietly",
+  "mtp_so_quiet_how": "Quietly: nothing shows on this phone, and nobody calls or writes back.",
+  "mtp_so_sent": "Your call for help is sent. People told: {n}.",
+  "mtp_so_wait": "No internet: your call for help goes as soon as there is a link. If you can, call someone."
  }
 }

@@ -2035,9 +2035,9 @@
     {
      "id": "alarm_desk",
      "leader": "A common operating picture joining cameras, access and alarms",
-     "lynkomni": "Not yet: alarm desk and control room for land, sea and air; cameras and gates join in section 9",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "One desk and one wall for alarms from land, sea and air, people and places, the most urgent first; cameras and gates join it in section 9",
+     "built": true,
+     "where": "web/emulators/sentry-control-room, the monitoring wall (guard.monitoring_wall) and ts/src/movelinks.ts on ts/src/sentrylive.ts"
     },
     {
      "id": "escalation",
@@ -2049,9 +2049,9 @@
     {
      "id": "sos_everywhere",
      "leader": "SOS and safe corridors from the phone",
-     "lynkomni": "Not yet: SOS from a phone, tracker, basic phone or button, online or not, with a silent duress way",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "An SOS from a phone, tracker, button or basic phone, online or not, counted once, late ones still raised, with a quiet way and a duress PIN that looks the same; satellite and text wait for their partners",
+     "built": true,
+     "where": "ts/src/sentryin.ts LiveSos (ts/test/sentryin.test.ts), web/emulators/motion-tracker-phone, core/channels.py and web/emulators/button-phone, shown in web/emulators/sentry-control-room"
     },
     {
      "id": "crash",
@@ -2070,9 +2070,9 @@
     {
      "id": "risk_feeds",
      "leader": "Risk intelligence feeds",
-     "lynkomni": "Not yet: weather, flood and road feeds only through partners",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Official flood, storm, fire and road warnings in their open standard, checked against the business's own places, never called safe; live feeds wait until their use is agreed",
+     "built": true,
+     "where": "core/hazards.py, ts/src/sentryin.ts LiveHazards and web/emulators/sentry-control-room; ledger official_warnings"
     },
     {
      "id": "playbooks",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "e0e8fbceb345169314c59b67d1f68bb0d06383badd8ec97516d722588d0b61df",
+ "source_sha256": "53836a83bb7b275efa410f4d077e8b24efa5e4f942c7dd693d72b26867cfb062",
  "texts": {
   "hub_act_add_keys": "चाबियाँ जोड़ी गईं",
   "hub_act_approve": "स्वीकृत",
@@ -223,6 +223,7 @@
   "hub_slot_bank_feeds": "बैंक विवरण फ़ीड",
   "hub_slot_document_reading": "दस्तावेज़ पढ़ना",
   "hub_slot_tax_filing": "कर विवरणी दाखिल करना",
-  "hub_slot_mail_calendar": "ईमेल और कैलेंडर कनेक्शन"
+  "hub_slot_mail_calendar": "ईमेल और कैलेंडर कनेक्शन",
+  "hub_slot_official_warnings": "आधिकारिक चेतावनियाँ"
  }
 }

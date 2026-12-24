@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "b1b0e84c84ef71fdd7fd47f9370e559ecc23bec9e4483d19f4aaae39b8fe410f",
+ "source_sha256": "662e01fcacd438a7e9fc1fb1828ee174916d4ff2fb6dbb520b0efa1b5a442b7f",
  "texts": {
   "mtp_agree": "Jag godkänner",
   "mtp_agree_1": "Bara under ditt pass.",
@@ -36,6 +36,16 @@
   "mtp_still": "Står still",
   "mtp_stop": "Sluta dela",
   "mtp_why_shift": "Du är inte i tjänst. Ingenting sparas.",
-  "title": "LynkMotion spårartelefon"
+  "title": "LynkMotion spårartelefon",
+  "mtp_so_ask": "Be om hjälp nu",
+  "mtp_so_call": "Ring det lokala nödnumret om du är i fara.",
+  "mtp_so_count": "Ditt nödrop skickas om {n} s",
+  "mtp_so_has": "Någon tar hand om det.",
+  "mtp_so_now": "Skicka det nu",
+  "mtp_so_pin": "För att säga att du är i säkerhet skriver du din PIN-kod igen.",
+  "mtp_so_quiet": "Skicka det tyst",
+  "mtp_so_quiet_how": "Tyst: inget syns på den här telefonen, och ingen ringer eller skriver tillbaka.",
+  "mtp_so_sent": "Ditt nödrop är skickat. Personer som har fått veta: {n}.",
+  "mtp_so_wait": "Inget internet: ditt nödrop skickas så fort det finns en anslutning. Ring någon om du kan."
  }
 }

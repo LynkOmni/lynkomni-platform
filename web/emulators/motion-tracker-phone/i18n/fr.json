@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "b1b0e84c84ef71fdd7fd47f9370e559ecc23bec9e4483d19f4aaae39b8fe410f",
+ "source_sha256": "662e01fcacd438a7e9fc1fb1828ee174916d4ff2fb6dbb520b0efa1b5a442b7f",
  "texts": {
   "mtp_agree": "J'accepte",
   "mtp_agree_1": "Seulement pendant votre service.",
@@ -36,6 +36,16 @@
   "mtp_still": "À l'arrêt",
   "mtp_stop": "Arrêter le partage",
   "mtp_why_shift": "Vous n'êtes pas en service. Rien n'est conservé.",
-  "title": "Téléphone traceur LynkMotion"
+  "title": "Téléphone traceur LynkMotion",
+  "mtp_so_ask": "Demander de l'aide maintenant",
+  "mtp_so_call": "Si vous êtes en danger, appelez votre numéro d'urgence local.",
+  "mtp_so_count": "Votre appel à l'aide part dans {n} s",
+  "mtp_so_has": "Quelqu'un s'en occupe.",
+  "mtp_so_now": "L'envoyer maintenant",
+  "mtp_so_pin": "Pour dire que vous êtes en sécurité, vous tapez votre code PIN à nouveau.",
+  "mtp_so_quiet": "L'envoyer discrètement",
+  "mtp_so_quiet_how": "Discrètement : rien ne s'affiche sur ce téléphone, et personne ne vous rappelle ni ne vous écrit.",
+  "mtp_so_sent": "Votre appel à l'aide est envoyé. Personnes prévenues : {n}.",
+  "mtp_so_wait": "Pas d'Internet : votre appel à l'aide part dès qu'une connexion existe. Si vous le pouvez, appelez quelqu'un."
  }
 }

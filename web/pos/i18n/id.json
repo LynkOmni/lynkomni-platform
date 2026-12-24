@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "00d6034ae59f0a6baa3f55cd4a9f3885e4c754c9a849c254a4d2cdf44afe35a0",
+ "source_sha256": "84b1bc0fbcc7d6b597e33b04174854dd9d3e233965c89899e37e94890e57948e",
  "texts": {
   "academy": "Akademi",
   "academy_hint": "Kursus singkat terbuka di samping layar yang diajarkannya.",
@@ -520,6 +520,10 @@
   "why_sync_retry": "Koneksi kembali; penjualan dan pembayaran dikirim lebih dulu, gambar terakhir.",
   "wrong_code": "Kode salah",
   "wrong_pin": "PIN salah",
-  "your_total": "Total Anda"
+  "your_total": "Total Anda",
+  "ch_menu_sos": "{n}. Minta tolong sekarang",
+  "ch_sos": "Kirim panggilan minta tolong sekarang?",
+  "ch_sos_sent": "Terkirim. Para penanggung jawab sudah diberi tahu. Jika bisa, hubungi nomor darurat setempat.",
+  "ch_sos_yes": "{n}. Ya, kirim"
  }
 }

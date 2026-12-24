@@ -13,7 +13,7 @@ SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "
             "chat_channels", "chat_calls", "pay_in_parts", "listing_sync", "outside_warehouses", "shop_plugins", "transport_bills", "government_fees",
             "betting", "phone_owner_match", "age_id_check", "outside_sign_in",
             "travel_flights", "travel_stays", "travel_cars", "travel_activities", "travel_rail", "travel_esim", "travel_cover",
-            "travel_partner_pay", "supplier_screening", "payroll_engine", "bank_feeds", "weather_data", "drone_zones", "document_reading", "tax_filing", "mail_calendar"]
+            "travel_partner_pay", "supplier_screening", "payroll_engine", "bank_feeds", "weather_data", "drone_zones", "document_reading", "tax_filing", "mail_calendar", "official_warnings"]
 # TAX FILING (enterprise step 11, 2026-12-23): "tax_filing" (the tax authority's own filing connection or a certified filing partner; the
 # business pays its fee, shown first or inside its plan) is off until one is signed in the country (services/tax_filing_partners.py);
 # returns are prepared, agreed with the books, reviewed and printed everywhere meanwhile, and the business files them itself.
@@ -23,6 +23,9 @@ SERVICES = ["pos", "accountant", "invoicing", "crm", "inventory", "dashboard", "
 # BANK FEEDS (enterprise step 11, 2026-12-22): "bank_feeds" (the authorised account information provider that brings statement lines in
 # under the business's own consent at its bank; the business pays its fee, shown first or inside its plan) is off until one is signed
 # in the country (services/bank_feed_partners.py); statement files work everywhere meanwhile.
+# LOCATION UPDATE (section 7B, lane M4): "official_warnings" (flood, storm, fire and other warnings from the national services that
+# publish them in the open Common Alerting Protocol, read by core/hazards.py) is a partner part of "movement" too, off until its
+# connection is agreed; without it LynkSentry says that nothing has come in, never that there is no danger.
 # LOCATION UPDATE (section 7B, lane M4): "weather_data" (wind and wave forecasts for voyages and flights) and "drone_zones" (official
 # no-fly zones for drones) are partner parts of "movement", off until signed (services/movement_partners.py). Without them a
 # skipper or pilot types nothing in: the weather and the zones simply show as unknown.

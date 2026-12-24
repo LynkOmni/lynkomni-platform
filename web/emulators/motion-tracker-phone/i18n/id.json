@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "b1b0e84c84ef71fdd7fd47f9370e559ecc23bec9e4483d19f4aaae39b8fe410f",
+ "source_sha256": "662e01fcacd438a7e9fc1fb1828ee174916d4ff2fb6dbb520b0efa1b5a442b7f",
  "texts": {
   "mtp_agree": "Saya setuju",
   "mtp_agree_1": "Hanya selama giliran Anda.",
@@ -36,6 +36,16 @@
   "mtp_still": "Diam",
   "mtp_stop": "Berhenti membagikan",
   "mtp_why_shift": "Anda sedang tidak bertugas. Tidak ada yang disimpan.",
-  "title": "Ponsel pelacak LynkMotion"
+  "title": "Ponsel pelacak LynkMotion",
+  "mtp_so_ask": "Minta tolong sekarang",
+  "mtp_so_call": "Jika Anda dalam bahaya, hubungi nomor darurat setempat.",
+  "mtp_so_count": "Panggilan minta tolong Anda terkirim dalam {n} detik",
+  "mtp_so_has": "Seseorang sedang menanganinya.",
+  "mtp_so_now": "Kirim sekarang",
+  "mtp_so_pin": "Untuk menyatakan Anda aman, ketik PIN Anda lagi.",
+  "mtp_so_quiet": "Kirim tanpa suara",
+  "mtp_so_quiet_how": "Tanpa suara: tidak ada yang tampil di ponsel ini, dan tidak ada yang menelepon atau membalas.",
+  "mtp_so_sent": "Panggilan minta tolong Anda sudah terkirim. Orang yang diberi tahu: {n}.",
+  "mtp_so_wait": "Tidak ada internet: panggilan minta tolong dikirim begitu ada koneksi. Jika bisa, telepon seseorang."
  }
 }

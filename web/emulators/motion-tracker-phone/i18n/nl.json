@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "b1b0e84c84ef71fdd7fd47f9370e559ecc23bec9e4483d19f4aaae39b8fe410f",
+ "source_sha256": "662e01fcacd438a7e9fc1fb1828ee174916d4ff2fb6dbb520b0efa1b5a442b7f",
  "texts": {
   "mtp_agree": "Ik ga akkoord",
   "mtp_agree_1": "Alleen tijdens je dienst.",
@@ -36,6 +36,16 @@
   "mtp_still": "Staat stil",
   "mtp_stop": "Stoppen met delen",
   "mtp_why_shift": "Je bent niet in dienst. Er wordt niets bewaard.",
-  "title": "LynkMotion-trackertelefoon"
+  "title": "LynkMotion-trackertelefoon",
+  "mtp_so_ask": "Nu om hulp vragen",
+  "mtp_so_call": "Bel het lokale noodnummer als u in gevaar bent.",
+  "mtp_so_count": "Uw hulproep gaat over {n} s weg",
+  "mtp_so_has": "Iemand is ermee bezig.",
+  "mtp_so_now": "Nu versturen",
+  "mtp_so_pin": "Om te zeggen dat u veilig bent, typt u uw pincode opnieuw.",
+  "mtp_so_quiet": "Stil versturen",
+  "mtp_so_quiet_how": "Stil: op deze telefoon is niets te zien en niemand belt of schrijft terug.",
+  "mtp_so_sent": "Uw hulproep is verstuurd. Mensen die het weten: {n}.",
+  "mtp_so_wait": "Geen internet: uw hulproep gaat weg zodra er verbinding is. Bel als het kan iemand."
  }
 }

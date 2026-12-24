@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "b1b0e84c84ef71fdd7fd47f9370e559ecc23bec9e4483d19f4aaae39b8fe410f",
+ "source_sha256": "662e01fcacd438a7e9fc1fb1828ee174916d4ff2fb6dbb520b0efa1b5a442b7f",
  "texts": {
   "mtp_agree": "Tôi đồng ý",
   "mtp_agree_1": "Chỉ trong ca của bạn.",
@@ -36,6 +36,16 @@
   "mtp_still": "Đứng yên",
   "mtp_stop": "Dừng chia sẻ",
   "mtp_why_shift": "Bạn không trong ca. Không có gì được lưu.",
-  "title": "Điện thoại định vị LynkMotion"
+  "title": "Điện thoại định vị LynkMotion",
+  "mtp_so_ask": "Xin giúp đỡ ngay",
+  "mtp_so_call": "Nếu bạn gặp nguy hiểm, hãy gọi số khẩn cấp tại địa phương.",
+  "mtp_so_count": "Lời kêu cứu của bạn sẽ gửi sau {n} giây",
+  "mtp_so_has": "Đã có người xử lý.",
+  "mtp_so_now": "Gửi ngay",
+  "mtp_so_pin": "Để cho biết bạn an toàn, hãy nhập lại mã PIN.",
+  "mtp_so_quiet": "Gửi âm thầm",
+  "mtp_so_quiet_how": "Âm thầm: không có gì hiện trên điện thoại này và không ai gọi hay nhắn lại.",
+  "mtp_so_sent": "Lời kêu cứu của bạn đã được gửi. Số người được báo: {n}.",
+  "mtp_so_wait": "Không có Internet: lời kêu cứu sẽ gửi ngay khi có kết nối. Nếu có thể, hãy gọi cho ai đó."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "e0e8fbceb345169314c59b67d1f68bb0d06383badd8ec97516d722588d0b61df",
+ "source_sha256": "53836a83bb7b275efa410f4d077e8b24efa5e4f942c7dd693d72b26867cfb062",
  "texts": {
   "hub_act_add_keys": "Τα κλειδιά προστέθηκαν",
   "hub_act_approve": "Εγκρίθηκε",
@@ -223,6 +223,7 @@
   "hub_slot_bank_feeds": "Ροές τραπεζικών κινήσεων",
   "hub_slot_document_reading": "Ανάγνωση εγγράφων",
   "hub_slot_tax_filing": "Υποβολή φορολογικών δηλώσεων",
-  "hub_slot_mail_calendar": "Σύνδεση email και ημερολογίου"
+  "hub_slot_mail_calendar": "Σύνδεση email και ημερολογίου",
+  "hub_slot_official_warnings": "Επίσημες προειδοποιήσεις"
  }
 }
