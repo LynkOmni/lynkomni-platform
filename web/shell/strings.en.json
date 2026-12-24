@@ -1462,5 +1462,6 @@
  "emk_em_motion_driver_phone": "Driver app",
  "emk_em_motion_dispatch_desk": "Dispatch desk",
  "emk_em_sentry_control_room": "Control room",
- "emk_em_motion_tracker_phone": "Tracker app"
+ "emk_em_motion_tracker_phone": "Tracker app",
+ "emk_em_motion_map": "Map app"
 }
