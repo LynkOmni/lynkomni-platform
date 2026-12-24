@@ -103,6 +103,8 @@ Every way to connect a provider, in the Partner Hub (pull request #461; owner, 1
 - The providers stand in a section for each service, with one for general use.
 - A provider without LynkOmni's own steps for it can be tested and put under contract, but never switched on.
 - Found while joining (Lynk Build M): calls to a provider now refuse encryption older than TLS 1.2, and LynkAssist's and LynkSupport's pictures reach a page only as a plain drawing. Both came from the code scan.
+- Also found while joining: the Business menu stood in its list twice, so parts of the app disagreed about it. It stands there once now, with both Developers and pay links, and a new test refuses any list that holds the same thing twice.
+- LynkAcc, LynkInv, LynkGrow and LynkAssist have passed their comparison with the leader: every gap built and 20 tasks each (lane M5).
 
 ## v0.319.0 (2026-12-24)
 Contract version 24 (Lynk Build M): names of places that change, cancelled signatures, and six more trackers.
