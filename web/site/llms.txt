@@ -44,9 +44,6 @@ LynkOmni is made by CruxOmni Group. Money is held only by licensed partners, nev
 - [LynkGuard: Vehicle & asset protection](https://lynkomni.com/guard)
 - [Use the hardware you already have](https://lynkomni.com/hardware)
 - [Use the device you already have](https://lynkomni.com/hardware/check)
-- [LynkMedix Care: Health](https://lynkomni.com/health)
-- [LynkMedix Cover: Health](https://lynkomni.com/health/cover)
-- [LynkMedix Supply: Health](https://lynkomni.com/health/supply)
 - [How LynkOmni works](https://lynkomni.com/how-it-works)
 - [LynkHR: Staff management](https://lynkomni.com/hr)
 - [LynkOmni for investors](https://lynkomni.com/investors)
@@ -139,7 +136,6 @@ LynkOmni is made by CruxOmni Group. Money is held only by licensed partners, nev
 - LynkLetter (Newsletter): Product updates, tips and LynkOmni news by email, only when you ask.
 - LynkMap (Maps & directions): Find places, get directions and draw delivery areas, also without internet.
 - LynkMarket (Marketplace): Find and buy from every Storefront: shops, sellers and suppliers in one place.
-- LynkMedix (Health): Patient records for clinics, pharmacies, laboratories and hospitals.
 - LynkMesh (Offline relay): Passes sales between nearby devices when there is no internet.
 - LynkMobile (Phone)
 - LynkMotion (Everyday tracking): Follow deliveries, trips and your own things day to day.
