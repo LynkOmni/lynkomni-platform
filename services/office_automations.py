@@ -314,7 +314,7 @@ class OfficeAutomations:
         def vote_invite_on_open(f, m, pl, now):
             vid = pl["vote_id"]
             if not s._once(f"voteinvite|{vid}"): return None
-            n = sum(1 for k, _ in p.vote.voters.items() if k.startswith(vid + "|"))
+            n = len(p.vote.votes[vid]["roll"])
             p.c.store.append(m, "server", "vote.invitations_sent", {"vote_id": vid, "voters": n, "by_automation": "vote-invite-on-open"})
             return {"vote": vid, "invited": n, "why": "the vote opened; every voter on the locked roll gets the invitation once, in their language"}
 
@@ -355,7 +355,7 @@ class OfficeAutomations:
         def vote_results_notice(f, m, pl, now):
             vid = pl["vote_id"]
             if not s._once(f"voteresults|{vid}"): return None
-            n = sum(1 for k, _ in p.vote.voters.items() if k.startswith(vid + "|"))
+            n = len(p.vote.votes[vid]["roll"])
             p.c.store.append(m, "server", "vote.results_notice_sent", {"vote_id": vid, "voters": n, "by_automation": "vote-results-notice"})
             return {"vote": vid, "told": n, "why": "the result was certified; voters are told it is published, with the link to the proofs"}
 

@@ -2564,9 +2564,9 @@
     {
      "id": "own_sign_in",
      "leader": "Connects to the organisation's own sign-in",
-     "lynkomni": "Not yet: voters sign in through their organisation's directory (ledger staff_directory) before the ballot is given",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "The organisation's own sign-in opens the ballot: each visit gets a fresh code, the earlier one stops, and someone who voted stays voted. It runs on a test version until an organisation's sign-in service is connected",
+     "built": true,
+     "where": "services/vote_voter.py sign_in_with_directory"
     },
     {
      "id": "published_source",

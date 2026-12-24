@@ -1788,7 +1788,8 @@
    "used_by": [
     "accountant",
     "invoicing",
-    "crm"
+    "crm",
+    "voting"
    ],
    "countries": "all",
    "status": "sandbox",
@@ -1802,6 +1803,10 @@
    "placeholders": [
     {
      "file": "services/enterprise.py",
+     "token": "SANDBOX"
+    },
+    {
+     "file": "services/vote_voter.py",
      "token": "SANDBOX"
     }
    ],
