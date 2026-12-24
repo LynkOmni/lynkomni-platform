@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "7469ad389732ecac92c2d309a448fb8eb2f891c0457696abcbff58d4797f6a16",
+ "source_sha256": "1ff7f4f73791d734df42dae02f9929df1b4a2499df11e453709e0dc984cc6a97",
  "texts": {
   "active_sessions": "Phiên đang hoạt động",
   "add_passkey": "Thêm khóa truy cập",
@@ -195,6 +195,7 @@
   "page_checks": "Các lần kiểm tra của tôi",
   "page_collect": "Collect Pass",
   "page_invoices": "Từ nhà cung cấp của bạn",
+  "page_learning": "Việc học của tôi",
   "page_me": "Tôi",
   "page_memberships": "Thành viên",
   "page_messages": "Tin nhắn",

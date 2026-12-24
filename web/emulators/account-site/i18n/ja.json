@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "7469ad389732ecac92c2d309a448fb8eb2f891c0457696abcbff58d4797f6a16",
+ "source_sha256": "1ff7f4f73791d734df42dae02f9929df1b4a2499df11e453709e0dc984cc6a97",
  "texts": {
   "active_sessions": "有効なセッション",
   "add_passkey": "パスキーを追加",
@@ -195,6 +195,7 @@
   "page_checks": "自分の確認",
   "page_collect": "受け取りコード",
   "page_invoices": "仕入先から",
+  "page_learning": "自分の学習",
   "page_me": "自分",
   "page_memberships": "メンバーシップ",
   "page_messages": "メッセージ",

@@ -18,7 +18,7 @@ export interface AlCtx { t: Tf; icon: (id: string) => string; today: () => strin
 export const alEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** A sample's text is a word name and reads in the reader's language; what people typed shows exactly as they typed it. */
 export const alSay = (t: Tf, s: string | undefined): string => (s ? (/^ac_s_\w+$/.test(s) ? t(s) : s) : "");
-export const alList = (t: Tf, w: string): string[] => alSay(t, w).split(/[,،、，]/).map((x) => x.trim()).filter(Boolean);
+export const alList = (t: Tf, w: string): string[] => alSay(t, w).split(/[,،、，፣]/).map((x) => x.trim()).filter(Boolean);
 /** What a refusal says: several reasons share one plain sentence with its fix. */
 const AL_WHY: Record<string, string> = { role: "role", teacher: "role", own: "own", watcher: "own", watcher_teaches: "own", plan: "plan", problems: "problems", question: "question", reason: "reason", points: "points", team: "team", to: "to", course: "to", due: "due", tries: "tries", wait: "wait", online: "online", not_open: "not_open", children: "children", clash: "clash", video: "video", consent: "consent", path_circle: "path", empty: "empty", title: "empty", language: "empty", price: "price", refund: "price", waits_mark: "waits", place: "place", same: "same", skill: "skill", not_done: "skill" };
 export const alWhy = (why: string | undefined): string => `ac_why_${AL_WHY[why ?? ""] ?? "state"}`;

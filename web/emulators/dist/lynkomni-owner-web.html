@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-PPyuKPDGtBq5c+24V8UX7R1EjCkUv37hOQJBRlof48Y=' 'sha256-1EKHwIYBwFOtAbLi5zAJjnNmOhqYqioxdw1/9jWVxWE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-PPyuKPDGtBq5c+24V8UX7R1EjCkUv37hOQJBRlof48Y=' 'sha256-yl7AqC2Xy2UgLD+aT1hQffpdWmNmc4GgU7P6iEgvYaI='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -51687,7 +51687,7 @@ class LiveCourseShop {
 
 const alEsc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const alSay = (t, s) => (s ? (/^ac_s_\w+$/.test(s) ? t(s) : s) : "");
-const alList = (t, w) => alSay(t, w).split(/[,،、，]/).map((x) => x.trim()).filter(Boolean);
+const alList = (t, w) => alSay(t, w).split(/[,،、，፣]/).map((x) => x.trim()).filter(Boolean);
 const AL_WHY = { role: "role", teacher: "role", own: "own", watcher: "own", watcher_teaches: "own", plan: "plan", problems: "problems", question: "question", reason: "reason", points: "points", team: "team", to: "to", course: "to", due: "due", tries: "tries", wait: "wait", online: "online", not_open: "not_open", children: "children", clash: "clash", video: "video", consent: "consent", path_circle: "path", empty: "empty", title: "empty", language: "empty", price: "price", refund: "price", waits_mark: "waits", place: "place", same: "same", skill: "skill", not_done: "skill" };
 const alWhy = (why) => `ac_why_${AL_WHY[why ?? ""] ?? "state"}`;
 const en = (s) => ({ x: s });
@@ -51814,8 +51814,9 @@ class LearnView {
         return `<section class="of-form"><h2>${alEsc(this.t("ac_h_title"))}</h2><p class="note">${alEsc(this.t("ac_h_rule"))}</p>${this.box("alAsk", "ask", "ac_h_label", "ac_h_eg")}<div class="acl-acts">${this.btn("help", "ac_h_find", "primary")}</div><div aria-live="polite">${out}</div></section>`;
     }
     box(id, key, label, eg, big = false, code = false) {
-        const at = `id="${id}" data-in="${this.c.prefix}f:${key}" data-draft placeholder="${alEsc(this.t("ac_eg_is", { x: this.t(eg) }))}"`, v = alEsc(this.f[key] ?? "");
-        return `<label class="of-field al-wide" for="${id}"><span>${alEsc(this.t(label))}</span>${big ? `<textarea class="of-note${code ? " al-code-box" : ""}" rows="${code ? 7 : 4}"${code ? ' dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" data-names="off"' : ""} ${at}>${v}</textarea>` : `<input autocomplete="off" ${at} value="${v}">`}</label>`;
+        const p = this.c.prefix, v = alEsc(this.f[key] ?? ""), ph = alEsc(this.t("ac_eg_is", { x: this.t(eg) }));
+        const inside = !big ? `<input id="${id}" autocomplete="off" data-in="${p}f:${key}" data-draft placeholder="${ph}" value="${v}">` : code ? `<textarea id="${id}" class="of-note al-code-box" rows="7" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" data-names="off" data-in="${p}f:${key}" data-draft placeholder="${ph}">${v}</textarea>` : `<textarea id="${id}" class="of-note" rows="4" data-in="${p}f:${key}" data-draft placeholder="${ph}">${v}</textarea>`;
+        return `<label class="of-field al-wide" for="${id}"><span>${alEsc(this.t(label))}</span>${inside}</label>`;
     }
     lessonPage(e, l) {
         const done = !!e.lessons[l.id], ls = this.A.lessonsOf(e), next = ls[ls.findIndex((x) => x.id === l.id) + 1], body = l.kind === "quiz" || l.kind === "exam" ? this.quiz(e, l) : l.kind === "talk" ? this.talkHtml(l) : l.kind === "code" ? this.codeHtml(l) : l.kind === "assignment" ? this.workHtml(e, l) : this.read(l);
@@ -52416,7 +52417,7 @@ class AcView {
         if (!c)
             return { ok: false, why: "course" };
         const kind = (r["kind"] || "one"), o = (r["options"] ?? "").split(";").map((x) => x.trim()).filter(Boolean), right = (r["right"] ?? "").trim(), all = kind, find = (x) => { const n = Number(x); return Number.isInteger(n) && n >= 1 && n <= o.length ? n - 1 : o.findIndex((y) => y.toLowerCase() === x.trim().toLowerCase()); };
-        const n = acNumber(right), yes = [this.t("ac_yes").toLowerCase(), "1"].includes(right.toLowerCase());
+        const n = acNumber(right), yes = right === "1" || acTidy(right) === acTidy(this.t("ac_yes"));
         return this.X.addQuestion(this.who, c.id, { bank: "main", kind, level: "easy", points: all === "open" ? 10 : 1, text: (r["text"] ?? "").trim(), ...(all === "one" || all === "many" ? { options: o, right: (all === "one" ? [right] : right.split(/[;,]/)).map(find) } : all === "yes_no" ? { right: right ? [yes ? 0 : 1] : [] } : all === "short" ? { words: right.split(";").map((x) => x.trim()).filter(Boolean) } : all === "number" ? { number: { is: n && n[0] % n[1] === 0n ? String(n[0] / n[1]) : right.replace(",", "."), within: "0" } } : {}) });
     }
     input(key, value) {

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "7469ad389732ecac92c2d309a448fb8eb2f891c0457696abcbff58d4797f6a16",
+ "source_sha256": "1ff7f4f73791d734df42dae02f9929df1b4a2499df11e453709e0dc984cc6a97",
  "texts": {
   "active_sessions": "செயலில் உள்ள அமர்வுகள்",
   "add_passkey": "கடவுச்சாவியைச் சேர்க்கவும்",
@@ -195,6 +195,7 @@
   "page_checks": "என் சரிபார்ப்புகள்",
   "page_collect": "பெறும் குறியீடு",
   "page_invoices": "சப்ளையர்கள் அனுப்பியவை",
+  "page_learning": "என் கற்றல்",
   "page_me": "நான்",
   "page_memberships": "உறுப்பினர் சேர்க்கைகள்",
   "page_messages": "செய்திகள்",

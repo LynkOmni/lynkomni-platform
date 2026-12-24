@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "7469ad389732ecac92c2d309a448fb8eb2f891c0457696abcbff58d4797f6a16",
+ "source_sha256": "1ff7f4f73791d734df42dae02f9929df1b4a2499df11e453709e0dc984cc6a97",
  "texts": {
   "active_sessions": "Sesiuni active",
   "add_passkey": "Adaugă o cheie de acces",
@@ -195,6 +195,7 @@
   "page_checks": "Verificările mele",
   "page_collect": "Cod de ridicare",
   "page_invoices": "De la furnizorii dvs.",
+  "page_learning": "Învățarea mea",
   "page_me": "Eu",
   "page_memberships": "Abonamente de membru",
   "page_messages": "Mesaje",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "13833390d71044a331a50b156e74604ef2c974a6148e93ad7ab40a1dc8e8ea16",
+ "source_sha256": "07051e8467c4e60d69724352d257f4b2182bc7d4f30a48cfee1b1535f8660a87",
  "texts": {
   "ac_add_code": "Adicionar prática de código",
   "ac_add_group": "Adicionar o grupo",
@@ -55,7 +55,7 @@
   "ac_cert_valid": "Válido",
   "ac_cert_withdrawn": "Retirado",
   "ac_certs": "Certificados",
-  "ac_code_eg": "print(1 + 1)",
+  "ac_code_eg": "print(\"Olá\")",
   "ac_code_got": "Mostrou:",
   "ac_code_label": "O seu programa",
   "ac_code_line": "Olhe a linha {n}.",
