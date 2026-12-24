@@ -53,7 +53,7 @@ class Automations(unittest.TestCase):
 
     def test_every_one_has_its_code(self):
         from services.flow import REGISTER
-        mine = [a for a in REGISTER.values() if "person_automations.py" in (a.get("implemented_by") or "")]; self.assertEqual(len(mine), 11)
+        mine = [a for a in REGISTER.values() if "person_automations.py" in (a.get("implemented_by") or "")]; self.assertEqual(len(mine), 14)
         for a in mine: self.assertIn(a["id"], self.p.flow.handlers); self.assertEqual(a["build_section"], 7)
 
     def test_a_shop_answers_only_from_its_own_records(self):

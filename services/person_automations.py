@@ -92,7 +92,31 @@ def register(flow, platform):
         f.emit(m, "CardReasonAsked", {"txn": p["txn"], "card": p["card"]}, "card-spending-reason", now)
         return {"asked": 1, "why": "the payment is outside the organisation's own rules; the person who holds the card is asked why. It is a question, not an accusation"}
 
-    for aid, fn in {"shop-assistant": shop_assistant, "closed-hours-reply": closed_hours, "review-request": ask_reviews, "receipt-wallet": wallet,
+    w = platform.rewards
+
+    def points_expiry(f, m, p, now):
+        due = w.expiring(m, now); w.daily_levels(m, now)
+        for d in due:
+            x = w.members[d["member"]]
+            note("points_expiring", x["person"], f"points:{x['id']}:{d['day']}", now, business=m, record=x["id"], lang=x["lang"], facts={"points": d["points"], "day": d["day"]})
+        return {"told": len(due), "why": "points run out within two weeks; each member is told once for that day"} if due else None
+
+    def birthday(f, m, p, now):
+        due = w.birthdays(m, now)
+        for d in due:
+            x = w.members[d["member"]]
+            note("birthday_reward", x["person"], f"birthday:{d['voucher']}", now, business=m, record=d["voucher"], lang=x["lang"], consent=True)
+            f.emit(m, "BirthdayRewardIssued", {"member": x["id"]}, "birthday-reward", now)
+        return {"given": len(due), "why": "members who chose it get their birthday reward, once a year; only the day and month are kept"} if due else None
+
+    def level(f, m, p, now):
+        x = w.members.get(p["member"])
+        if x is None: return None
+        lv = w.programmes[x["m"]].get("levels", [])
+        note("reward_level_changed", x["person"], f"level:{x['id']}:{p['level']}:{int(now // 86400)}", now, business=m, record=x["id"], lang=x["lang"], facts={"level": lv[p["level"]]["name"] if p["level"] >= 0 else None})
+        return {"level": p["level"], "why": "the points earned in the last year reach another level; the member is told what it brings"}
+
+    for aid, fn in {"points-expiry-notice": points_expiry, "birthday-reward": birthday, "level-change": level, "shop-assistant": shop_assistant, "closed-hours-reply": closed_hours, "review-request": ask_reviews, "receipt-wallet": wallet,
                     "chat-translation": translate, "storefront-payout-notice": payout, "survey-after-delivery": after_delivery, "hr-payslip-ready": payslip, "pre-order-arrived": arrived,
                     "card-renewal-alert": renewal, "card-spending-reason": reason}.items():
         if REGISTER[aid]["build_section"] != 7: raise ValueError(aid)

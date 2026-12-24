@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "agreed": "SERVICES UPDATE 67.4 (owner, 18 November 2026); the member's side built in section 7, lane M3, 24 December 2026",
+ "rule": "Every rule of LynkRewards for its members lives here (core/rewards.py, services/rewards.py). Points are whole numbers, the shop sets what they are worth, and they are never money: they are not bought, not cashed out and not used at another shop unless both shops share one programme. No event carries a name, a contact or a birthday.",
+ "points": {"most_per_step": 1000, "expire_months": [6, 12, 18, 24, 36], "expire_months_min": 6, "tell_days": 14, "undo": "a refunded sale takes its points back; what was already spent is taken from the next points, never from money"},
+ "levels": {"most": 5, "window_days": 365, "most_bonus_bp": 20000, "rule": "The level follows the points earned in the last 365 days, bonus points left out. A level that was reached stays for 365 days."},
+ "stamps": {"most_cards": 10, "need": [3, 20], "most_a_day": 3, "reward_days": 90},
+ "rewards": {"most": 50, "voucher_days": 90, "rule": "A reward costs points, gives one voucher and is used once."},
+ "cashback": {"most_bp": 2000, "rule": "Given as store credit of the same shop, rounded down to a whole minor unit"},
+ "birthday": {"change_after_days": 365, "voucher_days": 30, "rule": "Day and month only, never the year, only when the member chose it, once a year, and not in the first 7 days after it was set", "wait_days": 7},
+ "give": {"most_a_day": 3, "rule": "Points given to another member keep the day they run out; nobody gives to themselves"},
+ "family": {"most": 6, "rule": "Each person says yes for themselves and may leave at any time with the points they still hold"},
+ "club": {"periods": ["month", "year"], "rule": "A paid club counts only from the provider's confirmation until its paid day; no payment, no benefits, and what was paid for is never cut short"},
+ "shared": {"most_shops": 50, "rule": "Shops share a programme only when each of them says yes"},
+ "watch": {"sales_a_day": 10, "rule": "Many sales for one member in a day, or a sale served by the member themselves, is a please check for the owner, never an accusation; nothing is taken away by itself"}
+}

@@ -572,7 +572,7 @@ class Account:
     def close_if_due(s, person, now=None):
         r = s.db.execute("select status,closes_at,lynkid from acct_people where person=?", (person,)).fetchone()
         if r[0] != "closing" or _now(now) < r[1]: return False
-        s.sign_out_everywhere(person, now); s.outside.account_deleted(person, now); s.idp.close_person(person); s.p.vault.delete_subject(person); s.my_data.gone(person); s.p.person_side.gone(person); s.follow.gone(person); s.take.gone(person)
+        s.sign_out_everywhere(person, now); s.outside.account_deleted(person, now); s.idp.close_person(person); s.p.vault.delete_subject(person); s.my_data.gone(person); s.p.person_side.gone(person); s.p.rewards.gone(person); s.follow.gone(person); s.take.gone(person)
         s.db.execute("update acct_people set status='closed' where person=?", (person,)); s.db.commit()
         s.emit(person, "AccountClosed", {"lynkid": r[2]}, now); return True                      # the LynkID and the username stay reserved for ever
     # ---- businesses and the accountant's client switcher

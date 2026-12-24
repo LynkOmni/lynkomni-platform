@@ -3572,7 +3572,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/person_automations.py register (services/rewards.py)"
   },
   {
    "id": "birthday-reward",
@@ -3589,7 +3590,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "opt_in"
+   "consent": "opt_in",
+   "implemented_by": "services/person_automations.py register (services/rewards.py)"
   },
   {
    "id": "level-change",
@@ -3606,7 +3608,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/person_automations.py register (services/rewards.py)"
   },
   {
    "id": "rewards-cheating-check",

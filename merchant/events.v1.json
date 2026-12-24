@@ -1351,6 +1351,22 @@
     "card"
    ],
    "note": "The person who holds the card was asked for a reason."
+  },
+  "RewardLevelChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "member",
+    "level",
+    "up"
+   ],
+   "note": "A member's level changed. The member is a number of this programme only, never a person."
+  },
+  "BirthdayRewardIssued": {
+   "written_by": "cloud",
+   "payload": [
+    "member"
+   ],
+   "note": "A member who chose it got this year's birthday reward. Never the birthday or who."
   }
  }
 }
