@@ -13,7 +13,7 @@ META = {"io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontex
 
 class Door(unittest.TestCase):
     def setUp(self):
-        self.p = Platform(); self.d = self.p.developers; self.g = self.d.agents; self.p.billing.set_plan("ana", "lynkdev", "starter")
+        self.p = Platform(); self.d = self.p.developers; self.d.gate = lambda *a: None; self.g = self.d.agents; self.p.billing.set_plan("ana", "lynkdev", "starter")
         self.app = self.d.create_app("ana", "Till Reports", [SALES, CAT, CATW, CRM, INVW], now=T); self.d.set_role(self.app, "ana", "ben", "developer", now=T)
         self.place = self.d.places.make(self.app, "ana", "Shop A", now=T)                        # the shop sample: 7 records, products are sample-1 and sample-2
         self.a = self.g.make(self.app, "ana", "Helper", [CAT, CATW, CRM], place=self.place, now=T)

@@ -1,0 +1,22 @@
+{
+ "version": 1,
+ "agreed": "owner, 23 December 2026 (leaders assigned) and 16 December 2026 (beat the leader, blueprint 112); built by lane M1 in section 11",
+ "rule": "LynkHub is where a business finds, checks, joins and leaves apps made by others. Nobody joins an app before two things are true: LynkOmni looked at exactly this version, and the business said yes to each permission by name. A passed check says what was looked at and when; it is never a promise that an app has no faults. The order of the list is never sold.",
+ "kinds": ["app", "agent", "connection"],
+ "groups_from": "catalog/navigation.v1.json groups",
+ "listing": {"name": [1, 50], "short": [10, 120], "long": [80, 2000], "why": [10, 200], "notes": [10, 500], "most_languages": 60, "never_words": ["official", "certified", "guaranteed", "guarantee", "unhackable", "100% secure", "risk-free", "number one", "no. 1", "best app", "approved by LynkOmni", "endorsed by LynkOmni"]},
+ "states": {"draft": ["sent"], "sent": ["checking", "draft"], "checking": ["listed", "returned"], "returned": ["draft", "sent"], "listed": ["paused", "removed"], "paused": ["listed", "removed"], "removed": ["listed"]},
+ "seen_by": ["everyone", "invited"],
+ "automatic": {"good_calls": 20, "most_bad_percent": 5, "test_days": 30, "note": "Tried in a practice place first: enough requests that worked, few that failed, every asked permission used at least once, the leave notice answered, and the address signed for. Limits are placeholders until tested at scale."},
+ "people": {"reads": 1, "changes_or_personal": 2, "questions": ["does_what_it_says", "asks_only_what_it_needs", "explains_its_use_of_data", "can_be_left", "words_are_honest", "works_for_everyone"], "answer_days": 5, "again_after_days": 365, "grace_days": 30},
+ "personal_apis": ["crm", "hr", "chat", "school", "attendance", "identity", "documents", "jobs", "property", "academy", "bookings", "survey", "queue"],
+ "looks_again": ["kind", "permissions", "rules", "leave_hook", "price"],
+ "trial": {"days": 14, "tell_before_days": 3, "note": "A trial only reads. Its permissions end by themselves unless the business joins."},
+ "leave": {"answer_days": 30, "remind_days": [7, 21, 28], "note": "On leaving, every permission, automation and waiting notice stops at once. The app is told to delete the business's data and has to say when it is done; the business sees the answer. An app that does not answer is closed to new businesses."},
+ "reviews": {"stars": [1, 5], "words": [0, 1000], "after_days": 7, "after_calls": 1, "shown_from": 5, "answer": [1, 1000]},
+ "quality": {"days": 30, "least_calls": 1000, "most_bad_percent": 1, "least_notices_percent": 99, "least_stars_tenths": 40, "least_reviews": 5, "note": "Worked out every day from the app's own figures. It cannot be bought or asked for, and goes when the figures no longer hold."},
+ "offers": {"longest_days": 90, "periods": ["month", "year"], "note": "A price for one business, sent by the developer and accepted by the owner or a manager. Money moves only through the licensed payment partner; until it is signed in the country the price is agreed and nothing is charged."},
+ "staff": {"reasons": ["breaks_the_rules", "unsafe", "misleads", "no_leave_answer", "asked_by_law"], "appeal_days": 30, "note": "Closing an app to new businesses takes one person with a reason. Removing it takes two different people; its permissions stop everywhere at once. The developer is told why and may appeal; somebody else decides."},
+ "reports": ["unsafe", "misleads", "does_not_work", "too_much_data", "other"],
+ "order": ["matches_the_words", "checked_quality", "name"]
+}

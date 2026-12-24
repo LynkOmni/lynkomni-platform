@@ -14,7 +14,7 @@ META = {"io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontex
 
 class Johnny(unittest.TestCase):
     def setUp(self):
-        self.p = Platform(); self.d = self.p.developers; self.made = []; self.p.billing.set_plan("johnny", "lynkdev", "enterprise")
+        self.p = Platform(); self.d = self.p.developers; self.d.gate = lambda *a: None; self.made = []; self.p.billing.set_plan("johnny", "lynkdev", "enterprise")
         self.p.account.ways.step_up_valid = lambda token, action, now=None, person=None: token == "fresh"
         for s in (SALES, CAT, STOCK, INV, CRM): self.d.route(s, lambda b, m, path, body: {"business": b})
         for s in (CATW, INVW): self.d.route(s, lambda b, m, path, body: self.made.append((b, body)) or {"id": f"r-{len(self.made)}"})

@@ -49,7 +49,7 @@ class Rules(unittest.TestCase):
 
 class FrontDoor(unittest.TestCase):
     def setUp(self):
-        self.p = Platform(); self.d = self.p.developers; self.dev, self.shop = "dev-1", "shop-1"
+        self.p = Platform(); self.d = self.p.developers; self.d.gate = lambda *a: None; self.dev, self.shop = "dev-1", "shop-1"
         self.p.account.ways.step_up_valid = lambda token, action, now=None, person=None: (token, action, person) == ("fresh", "developer_key_new", "dev-1")
         self.p.billing.set_plan(self.dev, "lynkdev", "starter"); self.made = []
         self.d.route(SALES, lambda b, m, path, body: {"business": b, "sales": 3})

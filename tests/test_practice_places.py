@@ -12,7 +12,7 @@ URL = "https://hooks.example.com/lynk"
 
 class Places(unittest.TestCase):
     def setUp(self):
-        self.p = Platform(); self.d = self.p.developers; self.pl = self.d.places; self.dev = "dev-1"
+        self.p = Platform(); self.d = self.p.developers; self.d.gate = lambda *a: None; self.pl = self.d.places; self.dev = "dev-1"
         self.p.billing.set_plan(self.dev, "lynkdev", "starter")
         self.app = self.d.create_app(self.dev, "Till Reports", [SALES, CAT, CATW, INV, INVW], now=T)
         self.a = self.pl.make(self.app, self.dev, "Shop A", now=T); self.b = self.pl.make(self.app, self.dev, "Shop B", "empty", now=T)

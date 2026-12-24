@@ -13,7 +13,7 @@ BILL = {"name": "Bill each sale", "when": "SaleRecorded", "do": INV, "how": "mak
 
 class AppAutomations(unittest.TestCase):
     def setUp(self):
-        self.p = Platform(); self.d = self.p.developers; self.r = self.d.rules; self.made = []; self.broken = None
+        self.p = Platform(); self.d = self.p.developers; self.d.gate = lambda *a: None; self.r = self.d.rules; self.made = []; self.broken = None
         self.p.account.ways.step_up_valid = lambda token, action, now=None, person=None: token == "fresh"; self.p.billing.set_plan("dev", "lynkdev", "starter")
         def invoice(b, m, path, body):
             if self.broken: raise self.broken

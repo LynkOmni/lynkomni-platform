@@ -60,6 +60,9 @@ class Developers:
         s.files, s.batches = SettingsFile(s), Batches(s)
         from services.dev_rules import Rules
         s.rules = Rules(s)
+        from services.hub import Hub
+        s.hub = Hub(s)
+        s.gate = s.hub.gate                                                       # no permission is written down for an app nobody looked at
 
     # ---- small helpers
     def _fact(s, type_, now=None, **facts):
@@ -177,6 +180,7 @@ class Developers:
         """The business says yes to each permission by name; never to all at once and never to one the app did not ask for."""
         a = s._app(app)
         if a["own"] and a["own"] != business: raise PermissionError("this app belongs to another business")
+        s.gate(business, app, scopes, now)
         for x in D.check_scopes(scopes):
             if x not in a["scopes"]: raise D.ApiError("scope_missing")
             s.db.execute("insert or ignore into dv_allowed values(?,?,?,?,?)", (app, business, x, by, _now(now)))
@@ -536,6 +540,7 @@ def register(flow, p):
                 y = d.rules.day_of(m, int(now // DAY) - 1)
                 if y: out += flow.on_event(m, {"id": f"dv:rules:{int(now // DAY) - 1}", "type": "any_subscribed", "payload": {"rule_day": y}}, now=now)
             d.tidy(now)
+        if kind == "hourly": d.hub.tick(now)
         if kind != "minutely": return out
         for m in subjects: d.follow(m, now)
         got = d.deliver(now); d.batches.run(now); d.rules.run(now)
