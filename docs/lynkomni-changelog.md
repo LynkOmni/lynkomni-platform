@@ -2,6 +2,64 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.296.1 (2026-12-24)
+Merge train 7's own fixes (by Lynk Build M).
+- A tracker kind that joins the next contract version is marked one way only: `contract_since` with the number (24). Two lanes had marked it in two ways (the number, and the word "next").
+- LynkStatus's task STS-20 no longer depends on how many services LynkOmni has: adding LynkMap made two of its 200 sample incidents fall on the same service and day.
+- The French "Waiting for you" on trackers keeps its checked wording ("En attente de votre action") in both places it is used.
+- A week's attendance hours for the payroll draft are counted on the place's own calendar (LynkAttend week_minutes), so today's shift is never missed in places ahead of UTC (lane M2's ask).
+- Word packs of the shell, the website, the office pages and the trackers were stamped again with the joined English, with no translation changed.
+- French translation testing: the records of the packs the train changed are renewed only where the review was done; the others are listed as due (tools/translation/quality.py report).
+
+## v0.296.0 (2026-12-24)
+LynkMarket, complete for section 7 (lane M3, pull request #439).
+- Find items from every shop, compare, saved lists, messages only when asked (back in stock, price drop), buy again and regular orders under the buyer's own limit; pickup or delivery.
+- The order page with the shared tracker, cancelling and the buyer's own hand-over code; problems, returns and reviews with pictures.
+- The seller's online orders, problems, returns, reviews and shop figures in the Business app.
+- Ask LynkAssist finds items in the person's own words. Search with a picture is read on the person's device and never sent. Readable item addresses in every script.
+- Every service without a price of its own now follows the rules for all services too.
+- Johnny's MRK-01 to MRK-20 passed, every figure worked by hand (project doc claude/lynkomni-lynkmarket-tasks.md). 13 of LynkMarket's 17 leader gaps are built; the other four belong to sections 7B, 9, 11 and 14.
+
+## v0.295.0 (2026-12-24)
+Website: the ad policy page and Will It Work? (lane M1, pull request #447).
+- The ad policy page (/ads/policy): where ads show, where they never show, and what an ad is never chosen from, read from the ads register.
+- Will It Work? (/hardware/check): a business answers what device it has and sees how LynkOmni runs on it, read from the emulator register.
+
+## v0.294.0 (2026-12-24)
+LynkGuard patrol phone (section 7B, lane M4, pull request #444): a guard walks a round point by point, reports a problem, takes an alarm and calls for help, online or offline, in all 51 language packs. A missed point is shown, never made up.
+
+## v0.293.0 (2026-12-24)
+Section 6, help that explains itself (lane M2, pull request #450): 16 more help articles, Staying safe with emergency numbers, That is wrong, Explain this screen, Simple reading, LynkCheck's help and disputes, and Did LynkOmni send me this?
+
+## v0.292.0 (2026-12-24)
+Section 6 (lane M2, pull request #448): the 20 enterprise tasks each of LynkAttend, LynkQueue, LynkHR, LynkProj and LynkFiles pass, with the problems they found fixed.
+
+## v0.291.0 (2026-12-24)
+Section 6 (lane M2, pull request #446): the support team's desk, support and safety trackers, help without internet, help topics, status health signals, and the 20 enterprise tasks each of LynkSupport, LynkSafety, LynkFAQ and LynkStatus.
+
+## v0.290.0 (2026-12-24)
+Supply planning (enterprise step 11, lane M5, pull request #445; Johnny's STK-02 passed).
+- LynkStock plans supply for every item at every warehouse: a supply plan with parts of products, where nothing is ordered until an owner or a manager releases a line.
+- Import costs join the value of the goods they brought. Put-away, picking, packing and dispatch with labels.
+- Engineering changes to a bill of materials are approved by someone else. Machine care by days or by meter, with work orders, parts, working time and hours stopped.
+- Every money effect posts once through LynkAcc (chart of accounts v18, v17 kept).
+
+## v0.289.0 (2026-12-24)
+LynkMap (MAP, owner locked 24 December 2026; master blueprint section 120, build table 120.12; Lynk Build E, pull request #451): LynkOmni's own map as a service of its own.
+- Registered: the billing family lynkmap at $0/$9/$29/$79 per organisation (free for people), the map API prices (map tiles $0.10, address search and routing $0.50 per 1,000 after 100,000 free a month), its name and plain word, addresses, menus, website page, search, links, automations, LynkAssist actions, pictures and the price lock.
+- Screens: the map on a phone, upright and sideways, and the wide layout: Explore, Navigate, Track and Plans. The sample street map is Nairobi; it works anywhere in the world.
+- Team side: team map (only people who agreed, only on shift), delivery areas with prices, the best order of stops, customers and travel time, map files in and out.
+- The customer side: a customer sees only the places the business shows, whether they are open, and what delivery costs at a door.
+- When location is off, the map still works; a position is asked only by a tap, and a rough position never guides.
+- Basic phones and LynkKiosk: Help near you, with no position of a person used.
+- 453 words in every language pack. People, vehicles and shops on the screens are samples; nothing was tested on a real phone or road yet. LynkOmni's own street map for every country waits on the online account.
+
+## v0.288.0 (2026-12-24)
+LynkMap's drawing (Lynk Build E, pull request #443): one light map for every screen, from the globe to a door, turned and tilted, in exactly five styles (Standard, Light, Dark, Satellite, Terrain). Names of places that change are followed by themselves, with old names kept, and what arriving means is one engine for 21 areas of use.
+
+## v0.287.0 (2026-12-24)
+LynkMap's engine (Lynk Build E, pull request #442): coordinates in four forms, routes and spoken guidance with no internet, places with no street name, delivery areas, road news, corrections and map files, with 20 enterprise tasks passed on LynkMap alone (MAP-01 to MAP-20).
+
 ## v0.286.0 (2026-12-24)
 CHAT IDENTITY: the LynkAssist picture, the LynkSupport emblem and agent lines (owner approved 24 December 2026; master blueprint section 119; by Lynk Build M).
 - An update to how LynkChat looks and names who is speaking. Nothing of the chat's rules or functions changed.
