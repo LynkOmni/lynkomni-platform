@@ -125,7 +125,7 @@ function docsWait(el: HTMLElement): string | null {
   if (!docsSince) { docsSince = Date.now(); whenLate(draw); }
   wantLate(); if (!DRAWN && el.childElementCount) return null;
   const left = TIMING.SLOW_AFTER - (Date.now() - docsSince); if (left > 0) window.setTimeout(() => { if (docsDue(S.path)) draw(); }, left + 5);
-  return `<div data-due>${skeletonHtml("text", t("loading"), 6)}${left > 0 ? "" : `<p class="ph-slow" role="status">${esc(t("ph_slow"))} <button type="button" class="ws-secondary" data-act="${PAGE_RETRY}">${esc(t("action_retry"))}</button></p>`}</div>`;
+  return `<div class="ws-sec" data-due><div class="ws-wrap">${skeletonHtml("text", t("loading"), 6)}${left > 0 ? "" : `<p class="ph-slow" role="status">${esc(t("ph_slow"))} <button type="button" class="ws-secondary" data-act="${PAGE_RETRY}">${esc(t("action_retry"))}</button></p>`}</div></div>`;
 }
 const docsHost = (): DocsHost => ({ t: (k, v) => t(k, v), lang: S.lang, act: "dx:", go: (id, label) => link(id.startsWith("api/") ? `/developers/${id}` : `/developers/docs/${id}`, esc(label)) });
 DATA.site.docs = (path, w) => { const id = docsAt(path); if (!id) return null; const p = late<typeof docPageT>("docPage")(id, w); return { title: p.title, about: p.blocks.find((b) => b.kind === "line")?.text ?? w("ws_dc_lead") }; };

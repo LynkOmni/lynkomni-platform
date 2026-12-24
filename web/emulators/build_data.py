@@ -83,6 +83,13 @@ PART_WORDS = {"explain.ts": ("ex_",), "sentme.ts": ("sme_",), "signin.ts": ("pin
               "codefield.ts": ("fd_code",), "history.ts": ("hi_",), "brandview.ts": ("bd_",)}   # section 4C: each field part's words travel only with pages that use it                                                                   # section 4 step B2: the menu words travel only with the app shell                                  # build section 3A: the Emulator Panel's device side and the panel
 
 
+def with_late(src, path):
+    """A page's code with its later part's documentation read as an import: the page reaches it through ts/src/later.ts, so app.ts
+    names only its types, yet every word it shows travels with the page (web/build.mjs LATER_ROOTS)."""
+    import re
+    return re.sub(r'^import type (?=[^;]*/docs(?:live|view)\.js";)', "import ", src, flags=re.M) if path.endswith("app.ts") else src
+
+
 def part_words_left_out(emulator):
     """The word prefixes of the parts this emulator does not import (true for every emulator, the full-shell ones included)."""
     return tuple(p for m, prefixes in PART_WORDS.items() if not imports_part(emulator, m) for p in prefixes)
@@ -98,7 +105,7 @@ def imported_sources(emulator):
             continue
         seen.add(path)
         with open(path, encoding="utf-8") as f:
-            src = f.read()
+            src = with_late(f.read(), path)
         out.append(src)
         todo += [os.path.join(ROOT, "ts", "src", f"{n}.ts") for n in re.findall(r'^import\s+(?!type\b)[^;]*?from\s+"[./]*(?:ts/src/)?([a-z]+)\.js";', src, re.M)]
     return "\n".join(out)
@@ -121,7 +128,7 @@ def imports_part(emulator, module):
             continue
         seen.add(path)
         with open(path, encoding="utf-8") as f:
-            src = f.read()
+            src = with_late(f.read(), path)
         for name in re.findall(r'^import\s+(?!type\b)[^;]*?from\s+"[./]*(?:ts/src/)?([a-z]+)\.js";', src, re.M):
             todo.append(os.path.join(ROOT, "ts", "src", f"{name}.ts"))
     return os.path.join(ROOT, "ts", "src", module) in seen
