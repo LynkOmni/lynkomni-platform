@@ -18,7 +18,8 @@
   "lynkflow",
   "lynkblog",
   "lynkfeedback",
-  "lynkletter"
+  "lynkletter",
+  "lynkid"
  ],
  "steps": [
   {
@@ -7180,6 +7181,266 @@
    "proves": [],
    "status": "passed",
    "report": "tests/test_johnny_chk.py; project doc claude/lynkomni-lynkcheck-tasks.md"
+  },
+  {
+   "id": "LID-01",
+   "title": "Ten thousand messages tidy themselves",
+   "does": "10,000 messages over 2,500 days kept 30 days: 9,831 go and 49 unread safety messages stay.",
+   "products": [
+    "lynkid"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkID alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_lid.py; project doc claude/lynkomni-lynkid-tasks.md"
+  },
+  {
+   "id": "LID-02",
+   "title": "Five devices offline, in any order",
+   "does": "The same 5 changes arrive in all 120 orders and every one ends the same.",
+   "products": [
+    "lynkid"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkID alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_lid.py; project doc claude/lynkomni-lynkid-tasks.md"
+  },
+  {
+   "id": "LID-03",
+   "title": "A shared screen and a laptop kept apart",
+   "does": "30 readers leave nothing behind; 7 kinds of choice reach the new phone.",
+   "products": [
+    "lynkid"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkID alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_lid.py; project doc claude/lynkomni-lynkid-tasks.md"
+  },
+  {
+   "id": "LID-04",
+   "title": "A file with 5,000 orders",
+   "does": "12 files that add up to 13,002,500 outside LynkOmni, with nobody else's record in it.",
+   "products": [
+    "lynkid"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkID alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_lid.py; project doc claude/lynkomni-lynkid-tasks.md"
+  },
+  {
+   "id": "LID-05",
+   "title": "Only an unchanged file gives settings back",
+   "does": "5 broken or changed files refused, the whole one gives back 4 settings.",
+   "products": [
+    "lynkid"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkID alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_lid.py; project doc claude/lynkomni-lynkid-tasks.md"
+  },
+  {
+   "id": "LID-06",
+   "title": "This was not me",
+   "does": "4 sessions end, 2 of 3 changes are undone, and nothing sensitive runs for 48 hours.",
+   "products": [
+    "lynkid"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkID alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_lid.py; project doc claude/lynkomni-lynkid-tasks.md"
+  },
+  {
+   "id": "LID-07",
+   "title": "Friends help a person back in",
+   "does": "2 of 5 friends, 24 hours of waiting, then 24 hours without payouts or downloads.",
+   "products": [
+    "lynkid"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkID alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_lid.py; project doc claude/lynkomni-lynkid-tasks.md"
+  },
+  {
+   "id": "LID-08",
+   "title": "A guesser at the way back",
+   "does": "The 5th wrong try turns on the strongest protection for 7 days; the owner's Cancel holds.",
+   "products": [
+    "lynkid"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkID alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_lid.py; project doc claude/lynkomni-lynkid-tasks.md"
+  },
+  {
+   "id": "LID-09",
+   "title": "Ten codes each work once",
+   "does": "10 uses, 10 repeats refused, and a new set ends the old one.",
+   "products": [
+    "lynkid"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkID alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_lid.py; project doc claude/lynkomni-lynkid-tasks.md"
+  },
+  {
+   "id": "LID-10",
+   "title": "A hundred password guesses",
+   "does": "They take 3 days 18 hours 25 minutes, and the owner still gets in.",
+   "products": [
+    "lynkid"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkID alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_lid.py; project doc claude/lynkomni-lynkid-tasks.md"
+  },
+  {
+   "id": "LID-11",
+   "title": "A traveller and a thief",
+   "does": "A country lock, a journey too fast to be true, and a known device that is asked nothing.",
+   "products": [
+    "lynkid"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkID alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_lid.py; project doc claude/lynkomni-lynkid-tasks.md"
+  },
+  {
+   "id": "LID-12",
+   "title": "Four names in a month",
+   "does": "The fourth change waits; the legal name goes only to 2 receivers the person was told about first.",
+   "products": [
+    "lynkid"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkID alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_lid.py; project doc claude/lynkomni-lynkid-tasks.md"
+  },
+  {
+   "id": "LID-13",
+   "title": "Sixty connected apps",
+   "does": "Each ends on its own day: 30 on, 7 ending within a week, 30 ended.",
+   "products": [
+    "lynkid"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkID alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_lid.py; project doc claude/lynkomni-lynkid-tasks.md"
+  },
+  {
+   "id": "LID-14",
+   "title": "A checkup that stays quiet",
+   "does": "6 steps; something added brings back one, something ending brings back none.",
+   "products": [
+    "lynkid"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkID alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_lid.py; project doc claude/lynkomni-lynkid-tasks.md"
+  },
+  {
+   "id": "LID-15",
+   "title": "Nothing left behind",
+   "does": "An account closes after 30 days and none of its private words is found anywhere.",
+   "products": [
+    "lynkid"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkID alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_lid.py; project doc claude/lynkomni-lynkid-tasks.md"
+  },
+  {
+   "id": "LID-16",
+   "title": "A quiet change of email",
+   "does": "3 days to cancel, 7 with advanced protection, and never while its alert reached nobody.",
+   "products": [
+    "lynkid"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkID alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_lid.py; project doc claude/lynkomni-lynkid-tasks.md"
+  },
+  {
+   "id": "LID-17",
+   "title": "Three providers with the same email",
+   "does": "Used, late and strange answers sign nobody in, and accounts are never joined by themselves.",
+   "products": [
+    "lynkid"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkID alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_lid.py; project doc claude/lynkomni-lynkid-tasks.md"
+  },
+  {
+   "id": "LID-18",
+   "title": "Fifty codes on a wall",
+   "does": "49 screens open once each; a late one and a wrong screen do not.",
+   "products": [
+    "lynkid"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkID alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_lid.py; project doc claude/lynkomni-lynkid-tasks.md"
+  },
+  {
+   "id": "LID-19",
+   "title": "Codes used once and ten addresses",
+   "does": "One of 3 tries passes; 14 typed addresses are 11 different ones, 10 kept.",
+   "products": [
+    "lynkid"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkID alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_lid.py; project doc claude/lynkomni-lynkid-tasks.md"
+  },
+  {
+   "id": "LID-20",
+   "title": "Forty travellers and twelve parcels",
+   "does": "3 late travellers, 6 messages, 1 with a place; one pass collects 12 parcels once each.",
+   "products": [
+    "lynkid"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkID alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_lid.py; project doc claude/lynkomni-lynkid-tasks.md"
   }
  ]
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "810971e62063ec982714df9eb09a63c53e9307c2a32aaa4db1625870d6dcd810",
+ "source_sha256": "5e36d0edaeaf41b5060387e7356d3e2cbeb8eac290451375c1a4f175b419e9a1",
  "texts": {
   "hub_act_add_keys": "שליסלען צוגעגעבן",
   "hub_act_approve": "באַשטעטיקט",
@@ -131,6 +131,7 @@
   "hub_slot_collection_partners": "אײַנזאַמל שותפים",
   "hub_slot_content_safety": "קאָנטראָל פֿון זיכערקייט פֿון אינהאַלט",
   "hub_slot_content_store": "צושטעלן טעקעס פֿון דער ווײַזשויב",
+  "hub_slot_data_copy": "אייגענער וואָלקן־לאַגער",
   "hub_slot_delivery_partners": "צושטעל שותפים",
   "hub_slot_dispute_provider": "באַווײַזן פֿאַר סכסוכים פֿאַר LynkProof",
   "hub_slot_document_reading": "לייענען דאָקומענטן",

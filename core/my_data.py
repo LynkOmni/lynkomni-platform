@@ -37,3 +37,41 @@ def step_state(seen_at, seen, value, now):
     if seen_at is None: return "new"
     if set(value) - set(seen or ()): return "changed"
     return "again" if now - seen_at >= REG["checkup"]["again_days"] * DAY else "fine"
+
+
+# ---- choices that follow the person, and the file they take away
+FOLLOW = {c["id"]: c for c in REG["follow"]["choices"]}
+with open(os.path.join(ROOT, "design", "fonts", "scripts.v1.json"), encoding="utf-8") as _f:
+    LANGUAGES = tuple(sorted(json.load(_f)["languages"]))
+
+
+def choice_problem(key, value):
+    """Why this value cannot follow the person, or None: its kind, its size, and never a card number or code."""
+    from core import chat
+    c = FOLLOW.get(key)
+    if c is None: return "choice"
+    if c["is"] == "language": return None if value in LANGUAGES else "value"
+    if c["is"] == "one_of": return None if isinstance(value, str) and value in c["of"] else "value"
+    if not isinstance(value, dict): return "value"
+    text = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    if len(text.encode()) > REG["follow"]["most_bytes"]: return "size"
+    return "secret" if chat.mask(text)["found"] else None
+
+
+def newer(old, at, device):
+    """Whether a change made at this time on this device takes the place of the one kept: the later one, and on a tie the same one everywhere."""
+    return old is None or (at, device) > (old["at"], old["device"])
+
+
+def address_problem(label, text, held):
+    from core import chat
+    a = REG["follow"]["addresses"]
+    if label not in a["labels"]: return "label"
+    if not str(text).strip(): return "empty"
+    if len(str(text)) > a["most_letters"]: return "long"
+    if held >= a["most"]: return "full"
+    return "secret" if chat.mask(str(text))["found"] else None
+
+
+def parts_problem(parts):
+    return "parts" if not parts or set(parts) - set(REG["download"]["parts"]) or len(set(parts)) != len(parts) else None

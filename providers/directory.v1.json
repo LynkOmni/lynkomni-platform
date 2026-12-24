@@ -11287,6 +11287,81 @@
     "publisher verification for the delegated calendar and mail permissions"
    ],
    "cost": "free"
+  },
+  {
+   "id": "google_drive_copy",
+   "name": "Google Drive API",
+   "slots": [
+    "data_copy"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "oauth2_user",
+   "sandbox": "self_serve",
+   "route": "apply",
+   "signup": "https://console.cloud.google.com/",
+   "docs": "https://developers.google.com/workspace/drive/api/guides/about-sdk",
+   "ask_for": [
+    "OAuth client ID and secret, kept only in the secret store",
+    "consent for files made by this application only (drive.file)"
+   ],
+   "except_": [
+    "CN"
+   ],
+   "cost": "free"
+  },
+  {
+   "id": "microsoft_onedrive_copy",
+   "name": "Microsoft Graph (OneDrive)",
+   "slots": [
+    "data_copy"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "oauth2_user",
+   "sandbox": "self_serve",
+   "route": "self_serve",
+   "signup": "https://entra.microsoft.com/",
+   "docs": "https://learn.microsoft.com/graph/onedrive-concept-overview",
+   "ask_for": [
+    "application (client) ID and secret, kept only in the secret store",
+    "consent for the application's own folder only"
+   ],
+   "cost": "free"
+  },
+  {
+   "id": "dropbox_copy",
+   "name": "Dropbox API",
+   "slots": [
+    "data_copy"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "rest_api"
+   ],
+   "auth": "oauth2_user",
+   "sandbox": "self_serve",
+   "route": "apply",
+   "signup": "https://www.dropbox.com/developers/apps",
+   "docs": "https://www.dropbox.com/developers/documentation/http/documentation",
+   "ask_for": [
+    "app key and secret, kept only in the secret store",
+    "access to the application's own folder only"
+   ],
+   "except_": [
+    "CN"
+   ],
+   "cost": "free"
   }
  ],
  "authorities": {

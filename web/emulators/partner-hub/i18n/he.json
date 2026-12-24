@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "810971e62063ec982714df9eb09a63c53e9307c2a32aaa4db1625870d6dcd810",
+ "source_sha256": "5e36d0edaeaf41b5060387e7356d3e2cbeb8eac290451375c1a4f175b419e9a1",
  "texts": {
   "hub_act_add_keys": "נוספו מפתחות",
   "hub_act_approve": "אושר",
@@ -131,6 +131,7 @@
   "hub_slot_collection_partners": "שותפי גבייה",
   "hub_slot_content_safety": "בדיקת בטיחות תוכן",
   "hub_slot_content_store": "מסירת קבצי חלון הראווה",
+  "hub_slot_data_copy": "אחסון ענן אישי",
   "hub_slot_delivery_partners": "שותפי משלוחים",
   "hub_slot_dispute_provider": "ראיות למחלוקות עבור LynkProof",
   "hub_slot_document_reading": "קריאת מסמכים",

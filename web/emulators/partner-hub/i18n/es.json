@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "810971e62063ec982714df9eb09a63c53e9307c2a32aaa4db1625870d6dcd810",
+ "source_sha256": "5e36d0edaeaf41b5060387e7356d3e2cbeb8eac290451375c1a4f175b419e9a1",
  "texts": {
   "hub_act_add_keys": "Claves añadidas",
   "hub_act_approve": "Aprobado",
@@ -131,6 +131,7 @@
   "hub_slot_collection_partners": "Socios de cobro",
   "hub_slot_content_safety": "Control de seguridad del contenido",
   "hub_slot_content_store": "Entrega de archivos del escaparate",
+  "hub_slot_data_copy": "Almacenamiento propio en la nube",
   "hub_slot_delivery_partners": "Socios de entrega",
   "hub_slot_dispute_provider": "Pruebas de disputas para LynkProof",
   "hub_slot_document_reading": "Lectura de documentos",

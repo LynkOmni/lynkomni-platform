@@ -518,5 +518,298 @@
    "now": 1800000000,
    "expect": true
   }
+ ],
+ "choices": [
+  {
+   "key": "theme",
+   "value": "dark",
+   "expect": null
+  },
+  {
+   "key": "theme",
+   "value": "pink",
+   "expect": "value"
+  },
+  {
+   "key": "theme",
+   "value": 1,
+   "expect": "value"
+  },
+  {
+   "key": "language",
+   "value": "sw",
+   "expect": null
+  },
+  {
+   "key": "language",
+   "value": "xx",
+   "expect": "value"
+  },
+  {
+   "key": "salary",
+   "value": 1,
+   "expect": "choice"
+  },
+  {
+   "key": "menu_pins",
+   "value": {
+    "a": [
+     "b"
+    ]
+   },
+   "expect": null
+  },
+  {
+   "key": "menu_pins",
+   "value": {
+    "a": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "expect": "size"
+  },
+  {
+   "key": "menu_pins",
+   "value": [
+    1
+   ],
+   "expect": "value"
+  },
+  {
+   "key": "menu_pins",
+   "value": {
+    "a": "4111 1111 1111 1111"
+   },
+   "expect": "secret"
+  },
+  {
+   "key": "sounds",
+   "value": null,
+   "expect": "value"
+  },
+  {
+   "key": "names_brackets",
+   "value": "1",
+   "expect": null
+  }
+ ],
+ "newer": [
+  {
+   "old": null,
+   "at": 4,
+   "device": "a",
+   "expect": true
+  },
+  {
+   "old": null,
+   "at": 4,
+   "device": "b",
+   "expect": true
+  },
+  {
+   "old": null,
+   "at": 4,
+   "device": "c",
+   "expect": true
+  },
+  {
+   "old": null,
+   "at": 5,
+   "device": "a",
+   "expect": true
+  },
+  {
+   "old": null,
+   "at": 5,
+   "device": "b",
+   "expect": true
+  },
+  {
+   "old": null,
+   "at": 5,
+   "device": "c",
+   "expect": true
+  },
+  {
+   "old": null,
+   "at": 6,
+   "device": "a",
+   "expect": true
+  },
+  {
+   "old": null,
+   "at": 6,
+   "device": "b",
+   "expect": true
+  },
+  {
+   "old": null,
+   "at": 6,
+   "device": "c",
+   "expect": true
+  },
+  {
+   "old": {
+    "at": 5,
+    "device": "b"
+   },
+   "at": 4,
+   "device": "a",
+   "expect": false
+  },
+  {
+   "old": {
+    "at": 5,
+    "device": "b"
+   },
+   "at": 4,
+   "device": "b",
+   "expect": false
+  },
+  {
+   "old": {
+    "at": 5,
+    "device": "b"
+   },
+   "at": 4,
+   "device": "c",
+   "expect": false
+  },
+  {
+   "old": {
+    "at": 5,
+    "device": "b"
+   },
+   "at": 5,
+   "device": "a",
+   "expect": false
+  },
+  {
+   "old": {
+    "at": 5,
+    "device": "b"
+   },
+   "at": 5,
+   "device": "b",
+   "expect": false
+  },
+  {
+   "old": {
+    "at": 5,
+    "device": "b"
+   },
+   "at": 5,
+   "device": "c",
+   "expect": true
+  },
+  {
+   "old": {
+    "at": 5,
+    "device": "b"
+   },
+   "at": 6,
+   "device": "a",
+   "expect": true
+  },
+  {
+   "old": {
+    "at": 5,
+    "device": "b"
+   },
+   "at": 6,
+   "device": "b",
+   "expect": true
+  },
+  {
+   "old": {
+    "at": 5,
+    "device": "b"
+   },
+   "at": 6,
+   "device": "c",
+   "expect": true
+  }
+ ],
+ "addresses": [
+  {
+   "label": "home",
+   "text": "12 Market Street",
+   "held": 0,
+   "expect": null
+  },
+  {
+   "label": "moon",
+   "text": "x",
+   "held": 0,
+   "expect": "label"
+  },
+  {
+   "label": "home",
+   "text": " ",
+   "held": 0,
+   "expect": "empty"
+  },
+  {
+   "label": "home",
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "held": 0,
+   "expect": "long"
+  },
+  {
+   "label": "home",
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "held": 9,
+   "expect": null
+  },
+  {
+   "label": "home",
+   "text": "x",
+   "held": 10,
+   "expect": "full"
+  },
+  {
+   "label": "work",
+   "text": "4111 1111 1111 1111",
+   "held": 0,
+   "expect": "secret"
+  }
+ ],
+ "parts": [
+  {
+   "parts": [],
+   "expect": "parts"
+  },
+  {
+   "parts": [
+    "profile"
+   ],
+   "expect": null
+  },
+  {
+   "parts": [
+    "profile",
+    "profile"
+   ],
+   "expect": "parts"
+  },
+  {
+   "parts": [
+    "passwords"
+   ],
+   "expect": "parts"
+  },
+  {
+   "parts": [
+    "profile",
+    "settings",
+    "sharing",
+    "assist",
+    "memory",
+    "messages",
+    "checks",
+    "sign_ins",
+    "orders",
+    "addresses"
+   ],
+   "expect": null
+  }
  ]
 }

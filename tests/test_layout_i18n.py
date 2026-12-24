@@ -414,7 +414,7 @@ class AccountLayout(DarkPass, unittest.TestCase):
         for st in ("profile", "registration", "tax_number"):
             pg.click(f'[data-act="start:step:{st}"]')
         pg.click('[data-act="start:submit"]'); check("start submitted"); pg.click('[data-act="start:poll"]'); check("start approved")
-        pg.click('#stateButtons button[data-state="privacy"]'); pg.click('[data-act="data:request"]'); check("data requested")
+        pg.click('#stateButtons button[data-state="privacy"]'); pg.click('[data-act="td:part:orders"]'); pg.click('[data-act="td:make"]'); check("data asked, a fresh check first"); step_ok(pg); pg.wait_for_timeout(300); check("data taken"); pg.click('[data-act="td:connect"]'); check("storage asked"); pg.fill("#tdAddr", "4111 1111 1111 1111"); pg.click('[data-act="td:addradd"]'); check("address refused")
         pg.click('[data-act="stepup:close"]'); step_ok(pg); check("closing")
         # MASTER UPDATE section 2: Lock everything, the slow contact change, notification settings in use, LynkAssist's card and receipt, the cool-off
         pg.click('#stateButtons button[data-state="security"]'); pg.click('#display [data-act="lock:start"]'); step_ok(pg); check("everything locked")

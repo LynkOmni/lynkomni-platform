@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "810971e62063ec982714df9eb09a63c53e9307c2a32aaa4db1625870d6dcd810",
+ "source_sha256": "5e36d0edaeaf41b5060387e7356d3e2cbeb8eac290451375c1a4f175b419e9a1",
  "texts": {
   "hub_act_add_keys": "चाबियाँ जोड़ी गईं",
   "hub_act_approve": "स्वीकृत",
@@ -131,6 +131,7 @@
   "hub_slot_collection_partners": "वसूली साझेदार",
   "hub_slot_content_safety": "सामग्री सुरक्षा जाँच",
   "hub_slot_content_store": "स्टोरफ़्रंट फ़ाइलों की डिलीवरी",
+  "hub_slot_data_copy": "निजी क्लाउड स्टोरेज",
   "hub_slot_delivery_partners": "डिलीवरी साझेदार",
   "hub_slot_dispute_provider": "LynkProof के लिए विवाद के सबूत",
   "hub_slot_document_reading": "दस्तावेज़ पढ़ना",

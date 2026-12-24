@@ -22,5 +22,27 @@
    { "id": "kept", "page": null }
   ],
   "states": ["new", "fine", "changed", "again"]
+ },
+ "download": {
+  "rule": "One file with everything, made at the moment the person fetches it and kept nowhere by LynkOmni. The person ticks the parts and proves it is them. A plain page to read, and one data file for each part that any other service can read; a list with each file's fingerprint shows that nothing was changed. Never in it: a password, a key, a code, a card number, anything about another person beyond the names on the person's own records, or how LynkOmni protects accounts. A copy may go straight to the person's own cloud storage: only the storage's own answer, written by the cloud, says it arrived.",
+  "days": 7,
+  "parts": ["profile", "settings", "sharing", "assist", "memory", "messages", "checks", "sign_ins", "orders", "addresses"],
+  "most_bytes": 52428800,
+  "copy_states": ["sent", "confirmed", "failed"],
+  "bring_back": ["settings"]
+ },
+ "follow": {
+  "rule": "A choice made once follows the person to every device they sign in on: it lives in their account, the last change wins, and a change made offline joins when the device is online again with the time it was made (never later than now). A shared device never takes or gives a person's choices. The person may keep one device apart. A choice holds only what its kind allows, never a card number, code or password. Saved addresses live only in the vault and are used only when the person picks one.",
+  "most_bytes": 2048,
+  "choices": [
+   { "id": "language", "is": "language", "storage": null },
+   { "id": "theme", "is": "one_of", "of": ["auto", "light", "dark"], "storage": null },
+   { "id": "sounds", "is": "map", "storage": "sounds" },
+   { "id": "names_first", "is": "one_of", "of": ["brand_first", "plain_first"], "storage": "names_first" },
+   { "id": "names_brackets", "is": "one_of", "of": ["1", "0"], "storage": "names_brackets" },
+   { "id": "menu_pins", "is": "map", "storage": "menu_pins" },
+   { "id": "menu_seen", "is": "map", "storage": "menu_seen" }
+  ],
+  "addresses": { "labels": ["home", "work", "other"], "most": 10, "most_letters": 200 }
  }
 }

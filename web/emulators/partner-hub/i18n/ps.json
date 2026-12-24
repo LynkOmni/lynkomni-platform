@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "810971e62063ec982714df9eb09a63c53e9307c2a32aaa4db1625870d6dcd810",
+ "source_sha256": "5e36d0edaeaf41b5060387e7356d3e2cbeb8eac290451375c1a4f175b419e9a1",
  "texts": {
   "hub_act_add_keys": "کیلي ورزیاتې شوې",
   "hub_act_approve": "منظور شو",
@@ -131,6 +131,7 @@
   "hub_slot_collection_partners": "د راټولولو شریکان",
   "hub_slot_content_safety": "د منځپانګې د خوندیتوب ازموینه",
   "hub_slot_content_store": "د هټۍ د فایلونو رسول",
+  "hub_slot_data_copy": "شخصي ورېځ زېرمه",
   "hub_slot_delivery_partners": "د رسولو شریکان",
   "hub_slot_dispute_provider": "د LynkProof لپاره د شخړو شواهد",
   "hub_slot_document_reading": "د اسنادو لوستل",

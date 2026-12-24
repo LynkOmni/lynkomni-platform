@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "810971e62063ec982714df9eb09a63c53e9307c2a32aaa4db1625870d6dcd810",
+ "source_sha256": "5e36d0edaeaf41b5060387e7356d3e2cbeb8eac290451375c1a4f175b419e9a1",
  "texts": {
   "hub_act_add_keys": "A ti fi kọ́kọ́rọ́ kún un",
   "hub_act_approve": "A ti fọwọ́ sí i",
@@ -131,6 +131,7 @@
   "hub_slot_collection_partners": "Àwọn alábàáṣiṣẹ́ ìgbowó",
   "hub_slot_content_safety": "Àyẹ̀wò ààbò àkóónú",
   "hub_slot_content_store": "Ìfijíṣẹ́ fáìlì ilé-ìtajà",
+  "hub_slot_data_copy": "Ibi ìpamọ́ kíláòdù ti ara ẹni",
   "hub_slot_delivery_partners": "Àwọn alábàáṣiṣẹ́ ìfijíṣẹ́",
   "hub_slot_dispute_provider": "Ẹ̀rí àríyànjiyàn fún LynkProof",
   "hub_slot_document_reading": "Kíka ìwé",

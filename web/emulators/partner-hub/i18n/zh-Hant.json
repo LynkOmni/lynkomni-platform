@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "810971e62063ec982714df9eb09a63c53e9307c2a32aaa4db1625870d6dcd810",
+ "source_sha256": "5e36d0edaeaf41b5060387e7356d3e2cbeb8eac290451375c1a4f175b419e9a1",
  "texts": {
   "hub_act_add_keys": "已新增金鑰",
   "hub_act_approve": "已核准",
@@ -131,6 +131,7 @@
   "hub_slot_collection_partners": "收款合作夥伴",
   "hub_slot_content_safety": "內容安全檢查",
   "hub_slot_content_store": "店面檔案交付",
+  "hub_slot_data_copy": "個人雲端儲存",
   "hub_slot_delivery_partners": "配送合作夥伴",
   "hub_slot_dispute_provider": "LynkProof 的爭議證據",
   "hub_slot_document_reading": "文件讀取",

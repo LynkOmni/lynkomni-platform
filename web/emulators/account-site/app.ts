@@ -6,7 +6,7 @@ import { PAGE_RETRY, PageWait } from "../../../ts/src/placeholder.js";
 import { hintFor } from "../../../ts/src/hints.js";
 import { STATE_PICTURE, Undo, accountMenu, viewSheet, IFACE_NAME, commandBar, connectionChip, esc, filterRegions, globeSheet, regionName, header, helpPanel, launcher, maskId, search, state, comingSoon, syncSheet, translator, undoToast, usernameField } from "../../../ts/src/shell.js";
 import type { AddressMap, Entry, Icon, Link, Pic, StateKind, SyncInfo, T, UsernameStatus, Viewport } from "../../../ts/src/shell.js";
-import { DAY, PAGES, RECOVERY, REGISTRATION_STEPS, SECURITY_EVENT_KEY, SIGN_UP_STEPS, applicationStatus, canSubmit, closesAt, consentState, dataRequestDue, nextSignUpStep, pagePath, payoutChange, recoveryPath, recoveryReady, recoveryReadyAt, signInAlertNeeded } from "../../../ts/src/account.js";
+import { DAY, PAGES, RECOVERY, REGISTRATION_STEPS, SECURITY_EVENT_KEY, SIGN_UP_STEPS, applicationStatus, canSubmit, closesAt, consentState, nextSignUpStep, pagePath, payoutChange, recoveryPath, recoveryReady, recoveryReadyAt, signInAlertNeeded } from "../../../ts/src/account.js";
 import type { ApplicationStatus, Consent, Page, RecoveryPath, RegistrationStep, SignUpState } from "../../../ts/src/account.js";
 import type { UserState } from "../../../ts/src/pos.js";
 import { brandMark, markFor } from "../../../ts/src/brand.js";
@@ -71,6 +71,7 @@ import { MyChecks, mcDoc, myChecksHtml } from "../../../ts/src/mychecks.js";
 import type { McLook } from "../../../ts/src/mychecks.js";
 import { MyDataPage, myDataHtml } from "../../../ts/src/mydata.js";
 import { clearKept } from "../../../ts/src/storage.js";
+import { TakeData, takeDataHtml, tdFile, tdPartWord, tdSettings } from "../../../ts/src/takedata.js";
 import { YesAnswer } from "../../../ts/src/yesno.js";
 import { deliverOutput, OUTPUT_KINDS } from "../../../ts/src/outputs.js";
 import { SP_SAMPLE } from "../../../ts/src/savedsample.generated.js";
@@ -123,7 +124,7 @@ const S = {
   consents: [{ scope: "accountant", grantee: "LOID-1100-2200-3302", purpose: "monthly books", expires: T_NOW() + 5 * DAY }] as Consent[],
   stepup: null as null | { ok: boolean; then: string },
   payout: null as null | { status: "applied" | "waiting"; readyAt: number },
-  dataRequest: null as null | { due: number }, closing: null as null | number, marketing: { email: false, push: true },
+  closing: null as null | number, marketing: { email: false, push: true },
   standing: [{ losub: "LOSUB-5100-0200-0030", merchant: "Blue Taxi", cap: 300000, active: true }] as Standing[],
   app: null as null | { status: ApplicationStatus; steps: Record<RegistrationStep, boolean>; lynkoid?: string },
   restrictedUntil: 0,
@@ -427,6 +428,31 @@ const MDP = new MyDataPage({
   if (step === "kept") { const a = page.days("assist"), m = page.days("messages"); return { lines: [`${t("pd_k_assist")}: ${a === null ? t("pd_never") : t("pd_days", { n: a })}`, `${t("pd_k_messages")}: ${t("pd_days", { n: m ?? 0 })}`], marks: [`a${a}`, `m${m}`] }; }
   return { lines: [], marks: [] };
 }, T_NOW);
+// LynkID: the file a person takes away, choices that follow them and saved addresses (ts/src/takedata.ts); in use the cloud makes the file (identity/take_data.py)
+const TKD = new TakeData([{ id: "a0", label: "home", text: "KG 7 Ave, Kigali" }]);
+const tkRows = (): Record<string, unknown> => ({ profile: { lynkid: LYNKID, username: S.signUp.username || "grace.k", display_name: t("person_name"), language: S.lang }, settings: { choices: { language: isTest() ? "en" : S.lang, theme: S.theme }, keep_days: { assist: MDP.days("assist"), messages: MDP.days("messages") }, assist_memory: MDP.memoryOn },
+  sharing: S.consents, assist: MDP.lines("assist"), memory: MDP.lines("memory"), messages: MDP.lines("messages"), checks: MCK.list.map((c) => ({ business: c.name, state: c.state })), sign_ins: S.sessions.map((x) => ({ site: x.site, device: t(x.device), at: x.at })), orders: [], addresses: TKD.addresses.map(({ label, text }) => ({ label, text })) });
+async function takeFile(to: "make" | "send"): Promise<void> {
+  const now = T_NOW(); record("DataRequestOpened", "server", { due_at: now }); record("DataRequestReady", "server", { expires_at: now + 7 * DAY });
+  const data = await tdFile(tkRows(), [...TKD.parts], (p) => t(tdPartWord(p)), isTest() ? "en" : S.lang, document.querySelector("#display")?.getAttribute("dir") === "rtl" ? "rtl" : "ltr", new Date().toISOString().slice(0, 19) + "Z");
+  record("DataTaken", "server", { parts: [...TKD.parts], to: to === "make" ? "download" : "own_storage" });
+  if (to === "make") { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data as BlobPart], { type: "application/zip" })); a.download = "lynkomni-my-data.zip"; document.body.appendChild(a); a.click(); a.remove(); TKD.say("pd_ok_made"); }
+  else { TKD.copy = "sent"; setTimeout(() => { TKD.answer("file", true); draw(); }, 4000); }                       // the sample storage answers after a moment
+  draw();
+}
+async function takeBack(bytes: Uint8Array): Promise<void> {
+  const got = await tdSettings(bytes); let n = 0;
+  if (!got) TKD.say("pd_err_file", "pd_how_file");
+  else {
+    const c = (got["choices"] ?? {}) as Record<string, unknown>, k = (got["keep_days"] ?? {}) as Record<string, number | null>;
+    if (typeof c["language"] === "string" && c["language"] in PACKS) { S.lang = c["language"]; $<HTMLSelectElement>("#cLang").value = S.lang; n++; }
+    if (c["theme"] === "dark" || c["theme"] === "light") { S.theme = c["theme"]; $<HTMLInputElement>("#cDark").checked = S.theme === "dark"; n++; }
+    for (const [kind, d] of Object.entries(k)) if (d !== MDP.days(kind) && MDP.keepFor(kind, d === null ? "" : String(d), true)) n++;
+    if (typeof got["assist_memory"] === "boolean" && got["assist_memory"] !== MDP.memoryOn) { MDP.memoryOn = got["assist_memory"]; n++; }
+    MDP.told = null; TKD.say("pd_ok_back", undefined, n); record("SettingsBroughtBack", "server", { count: n });
+  }
+  draw();
+}
 const personLook = (): PersonLook => ({ t, icon, lang: isTest() ? "en" : S.lang });
 const turned = (): boolean => S.testSize === "phone_side" && S.size === "phone";      // TURN UPDATE 76.8: the phone turned sideways (844 by 390)
 const pageLayout = () => layoutFor(DEVICES, { interface: S.choice?.interface ?? "universal", ...(turned() ? { width: 844, height: 390 } : { width: { computer: 1280, tablet: 800, phone: 390 }[S.size] ?? 1280, height: { computer: 800, tablet: 1280, phone: 844 }[S.size] ?? 800 }) });
@@ -639,10 +665,9 @@ function page(): string {
       <div class="card"><h2>${esc(t("movement_plans"))}</h2>${rows([kv(esc(t("plan_line", { family: "LynkMotion", tier: "Free" })), esc(t("plan_free_note"))), kv(esc(t("plan_line", { family: "LynkGuard", tier: "Free" })), esc(t("plan_free_note")))])}<p class="muted">${esc(t("movement_plans_note"))}</p><div class="actions"><button class="secondary" data-act="plan:change">${esc(t("change_plan"))}</button></div></div>
       <div class="card"><h2>${esc(t("client_pharmacy"))}</h2><p class="muted">${esc(t("no_plans"))}</p></div></div>`;
     case "memberships": return `${pageTitle("memberships")}<div class="card"><p class="muted">${esc(t("memberships_body"))}</p></div>`;
-    case "privacy": return `${pageTitle("privacy")}<div class="card wide">${myDataHtml(MDP, { t, icon, day: dateOf, prefix: "md:", go: "go:" })}</div><div class="cards">
+    case "privacy": return `${pageTitle("privacy")}<div class="card wide">${myDataHtml(MDP, { t, icon, day: dateOf, prefix: "md:", go: "go:" })}</div><div class="card wide md-next">${takeDataHtml(TKD, { t, icon, prefix: "td:", soon: S.realUser ? comingSoon(t("pd_copy"), t, statePic("coming_soon"), S.notified.has(t("pd_copy"))) : null, held: heldNote(S.held) })}</div><div class="cards">
       <div class="card"><h2>${esc(t("terms_title"))}</h2>${rows([kv(esc(t("terms_doc_terms")), esc(t("terms_line", { date: dateOf(Date.parse(TERMS_IN_FORCE.terms) / 1000) }))), kv(esc(t("terms_doc_privacy")), esc(t("terms_line", { date: dateOf(Date.parse(TERMS_IN_FORCE.privacy) / 1000) })))])}</div>
       <div class="card"><h2>${esc(t("consent_log"))}</h2>${rows(S.consents.map((c) => kv(esc(`${c.scope}: ${c.purpose}`), esc(dateOf(c.expires)))))}</div>
-      <div class="card"><h2>${esc(t("download_records"))}</h2><p class="muted">${esc(t("download_hint"))}</p>${heldNote(S.held)}${S.dataRequest ? wait(t("download_requested", { when: dateOf(S.dataRequest.due) })) + tracker("data_request", "data-1") : `<div class="actions"><button class="primary" data-act="data:request" data-wait>${icon("ui-doc")}<span>${esc(t("download_records"))}</span></button></div>`}</div>
       <div class="card"><h2>${esc(t("marketing_choices"))}</h2>${rows([`<label class="switch"><input type="checkbox" data-act="toggle:mkemail" ${S.marketing.email ? "checked" : ""}><span>${esc(t("marketing_email"))}</span></label>`, `<label class="switch"><input type="checkbox" data-act="toggle:mkpush" ${S.marketing.push ? "checked" : ""}><span>${esc(t("marketing_push"))}</span></label>`])}</div>
       <div class="card"><h2>${esc(t("close_account"))}</h2><p class="muted">${esc(t("close_hint"))}</p>${S.closing ? `${wait(t("close_requested", { when: dateOf(S.closing) }))}<div class="actions"><button class="primary" data-act="close:cancel">${esc(t("keep_account"))}</button></div>` : `<div class="actions"><button class="secondary" data-act="stepup:close">${esc(t("close_account"))}</button></div>`}</div></div>`;
     case "permissions": pmLoad(); return `<div class="card wide">${permissionsPageHtml(t, PM_STATES)}</div>`;   // PERMISSIONS UPDATE: what this browser lets LynkOmni use
@@ -902,6 +927,14 @@ function act(a: string): void {
       if (what === "back") SPV.open = null;
       draw(); return;
     }
+    case "td": {
+      if (v === "make" || v === "send") {
+        S.held = holds("data_export"); if (S.held) { record("SensitiveActHeld", "server", { act: "data_export", why: S.held }); draw(); return; }
+        const what = TKD.act(v, S.link !== "offline"); if (what && fresh(a)) void takeFile(what); else draw(); return;
+      }
+      TKD.act(v, S.link !== "offline"); if (v === "connect" && TKD.storage === "asked") setTimeout(() => { TKD.answer("consent", true); draw(); }, 3000);   // the person says yes on the sample storage's page
+      draw(); return;
+    }
     case "md": MDP.act(v, S.link !== "offline"); draw(); return;   // LynkID: what is kept, deleted by the person
     case "mc": { const [what = "", id = ""] = v.split(":"), out = OUTPUT_KINDS.find((x) => x === id); if (what === "out" && out) { deliverOutput(mcDoc(MCK, mcLook(), t("page_checks"), isTest() ? "en" : S.lang, document.querySelector("#display")?.getAttribute("dir") === "rtl" ? "rtl" : "ltr"), out); return; } MCK.act(what, id, S.link !== "offline"); draw(); return; }   // My checks: every act is the person's own
     case "scan": {
@@ -1018,12 +1051,10 @@ function act(a: string): void {
     case "consent": { const i = Number(v.replace(/^withdraw:/, "")); const c = S.consents[i]; if (c) { c.withdrawn = now; secEvent("ConsentWithdrawn"); } draw(); return; }
     case "stepup": {
       if (v === "ok") { const then = S.stepup?.then ?? ""; S.stepup = { ok: true, then }; S.overlay = null;
-        if (/^(lock|adv|contact|merge|assistc):/.test(then)) { act(then); return; } if (then.startsWith("passkey:")) act(then); else if (then === "close") { S.closing = closesAt(now); record("AccountCloseRequested", "server", { closes_at: S.closing }); } else if (then === "recovery:newcode") { S.recoveryCode = "2B8N-4KQ7-M1XZ-9RCD"; record("RecoveryCodeRotated", "server", {}); } S.stepup = null; draw(); return; }
+        if (/^(lock|adv|contact|merge|assistc|td):/.test(then)) { act(then); return; } if (then.startsWith("passkey:")) act(then); else if (then === "close") { S.closing = closesAt(now); record("AccountCloseRequested", "server", { closes_at: S.closing }); } else if (then === "recovery:newcode") { S.recoveryCode = "2B8N-4KQ7-M1XZ-9RCD"; record("RecoveryCodeRotated", "server", {}); } S.stepup = null; draw(); return; }
       stepUp(v); return;
     }
     case "ws": if (v === "person" || v === "company" || v === "organisation") { S.workspaces.push({ entity: v }); record("BusinessCreated", "server", { entity: v, kind: v === "person" ? "household" : v === "company" ? "business" : "nonprofit", type: v === "company" ? "shop" : "no_till" }); } draw(); return;
-    case "data": S.held = holds("data_export"); if (S.held) { record("SensitiveActHeld", "server", { act: "data_export", why: S.held }); draw(); return; } S.dataRequest = { due: dataRequestDue(now) }; record("DataRequestOpened", "server", { due_at: S.dataRequest.due }); TRK.apply({ type: "DataRequestOpened", payload: { request_id: "data-1", due_at: new Date(S.dataRequest.due * 1000).toISOString().slice(0, 19) + "Z" }, at: now }, "account");
-       draw(); return;
     case "close": if (v === "cancel") { S.closing = null; record("AccountCloseCancelled", "server", {}); } draw(); return;
     case "toggle":
       if (v.startsWith("payway:")) { S.pay.way = pick(payWays().map((w) => w.id), v.slice(7), S.pay.way); return; }
@@ -1155,12 +1186,13 @@ function init(): void {
     if (el.dataset["in"] === "chat") { S.pcDraft = el.value; return; }
     if (el.dataset["in"]?.startsWith("pt:f:")) { S.ptF[el.dataset["in"].slice(5)] = el.value; return; }
     if (el.dataset["in"] === "mc:yncode") { MCK.yes.typed = el.value; return; }
+    if (el.dataset["in"] === "td:addr") { TKD.typed = el.value; return; }
     if (el.dataset["in"] === "mc:words") { MCK.words = el.value; return; }
     if (el.dataset["in"]?.startsWith("su:f:")) { S.suF[el.dataset["in"].slice(5)] = el.value; return; }
     if (el.dataset["in"] === "pn:code") { S.scan.text = el.value; return; }
     if (el.id === "usernameIn") { act(`username:${el.value}`); const inp = $<HTMLInputElement>("#usernameIn"); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
   });
-  $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (/^(toggle|mc|md):/.test(el.dataset["act"] ?? "")) act(el.dataset["act"]!); else if (el.dataset["in"]?.startsWith("md:time:")) { MDP.keepFor(el.dataset["in"].slice(8), el.value, S.link !== "offline"); draw(); } });   // a tick acts once, on change
+  $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (/^(toggle|mc|md|td):/.test(el.dataset["act"] ?? "")) act(el.dataset["act"]!); else if (el.dataset["in"]?.startsWith("md:time:")) { MDP.keepFor(el.dataset["in"].slice(8), el.value, S.link !== "offline"); draw(); } else if (el.dataset["in"] === "td:label") TKD.label = el.value; else if (el.dataset["file"] === "td:back" && el.files?.[0]) void el.files[0].arrayBuffer().then((b) => takeBack(new Uint8Array(b))); });   // a tick acts once, on change
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && !(e.target as HTMLElement).matches("input,select,textarea")) { e.preventDefault(); act("shell:search"); }
     if (e.key === "Enter" && (e.target as HTMLElement).dataset?.["in"] === "chat") { e.preventDefault(); S.pcDraft = (e.target as HTMLInputElement).value; pcSend(); return; }

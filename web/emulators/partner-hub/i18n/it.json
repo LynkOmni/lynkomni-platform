@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "810971e62063ec982714df9eb09a63c53e9307c2a32aaa4db1625870d6dcd810",
+ "source_sha256": "5e36d0edaeaf41b5060387e7356d3e2cbeb8eac290451375c1a4f175b419e9a1",
  "texts": {
   "hub_act_add_keys": "Chiavi aggiunte",
   "hub_act_approve": "Approvato",
@@ -131,6 +131,7 @@
   "hub_slot_collection_partners": "Partner di incasso",
   "hub_slot_content_safety": "Controllo di sicurezza dei contenuti",
   "hub_slot_content_store": "Consegna dei file della vetrina",
+  "hub_slot_data_copy": "Spazio online personale",
   "hub_slot_delivery_partners": "Partner di consegna",
   "hub_slot_dispute_provider": "Prove per le contestazioni di LynkProof",
   "hub_slot_document_reading": "Lettura dei documenti",

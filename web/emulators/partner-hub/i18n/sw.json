@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "810971e62063ec982714df9eb09a63c53e9307c2a32aaa4db1625870d6dcd810",
+ "source_sha256": "5e36d0edaeaf41b5060387e7356d3e2cbeb8eac290451375c1a4f175b419e9a1",
  "texts": {
   "hub_act_add_keys": "Funguo zimeongezwa",
   "hub_act_approve": "Imeidhinishwa",
@@ -131,6 +131,7 @@
   "hub_slot_collection_partners": "Washirika wa ukusanyaji",
   "hub_slot_content_safety": "Ukaguzi wa usalama wa maudhui",
   "hub_slot_content_store": "Uwasilishaji wa faili za duka",
+  "hub_slot_data_copy": "Hifadhi ya wingu ya mtu mwenyewe",
   "hub_slot_delivery_partners": "Washirika wa usafirishaji",
   "hub_slot_dispute_provider": "Ushahidi wa migogoro kwa LynkProof",
   "hub_slot_document_reading": "Usomaji wa hati",

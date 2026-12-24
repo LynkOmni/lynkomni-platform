@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "810971e62063ec982714df9eb09a63c53e9307c2a32aaa4db1625870d6dcd810",
+ "source_sha256": "5e36d0edaeaf41b5060387e7356d3e2cbeb8eac290451375c1a4f175b419e9a1",
  "texts": {
   "hub_act_add_keys": "An ƙara maɓallai",
   "hub_act_approve": "An amince",
@@ -131,6 +131,7 @@
   "hub_slot_collection_partners": "Abokan hulɗa na karɓar kuɗi",
   "hub_slot_content_safety": "Binciken tsaron abun ciki",
   "hub_slot_content_store": "Isar da fayilolin shago",
+  "hub_slot_data_copy": "Ma’ajiyar gajimare ta kai",
   "hub_slot_delivery_partners": "Abokan hulɗa na isar da kaya",
   "hub_slot_dispute_provider": "Shaidar takaddama don LynkProof",
   "hub_slot_document_reading": "Karanta takardu",

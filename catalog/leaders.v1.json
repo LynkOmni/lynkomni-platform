@@ -4843,9 +4843,9 @@
     {
      "id": "take_data",
      "leader": "Download the data or copy it to another service",
-     "lynkomni": "Not yet: the full download with saved settings, and a copy sent straight to another service the person picks",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "One file with a page to read and data other services can use, made when the person fetches it and kept nowhere; settings come back from it, and a copy goes straight to the person's own storage once a storage service is connected",
+     "built": true,
+     "where": "identity/take_data.py, services/data_copy_partners.py, ts/src/takedata.ts"
     },
     {
      "id": "password_helpers",
@@ -4878,9 +4878,9 @@
     {
      "id": "saved_across_places",
      "leader": "Autofill and choices that follow the person",
-     "lynkomni": "Not yet: settings, pins and saved details follow the person to every device they sign in on",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Language, colours, sounds and pinned menus follow the person to every device, also after offline changes; a shared device never keeps them and one device can stay apart. Saved addresses live only in the vault",
+     "built": true,
+     "where": "identity/follow.py, core/my_data.py, ts/src/takedata.ts"
     },
     {
      "id": "reach",
@@ -4891,9 +4891,30 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "compared",
-   "compared": "2026-12-22"
+   "johnny_tasks": [
+    "LID-01",
+    "LID-02",
+    "LID-03",
+    "LID-04",
+    "LID-05",
+    "LID-06",
+    "LID-07",
+    "LID-08",
+    "LID-09",
+    "LID-10",
+    "LID-11",
+    "LID-12",
+    "LID-13",
+    "LID-14",
+    "LID-15",
+    "LID-16",
+    "LID-17",
+    "LID-18",
+    "LID-19",
+    "LID-20"
+   ],
+   "status": "building",
+   "compared": "2026-12-24"
   }
  ]
 }

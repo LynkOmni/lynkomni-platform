@@ -3676,6 +3676,44 @@
     "Set status to contract_signed, then the country switches on by itself"
    ],
    "who_pays": "none"
+  },
+  {
+   "id": "data_copy",
+   "name": "A person's own cloud storage (a copy of their own data)",
+   "kind": "productivity",
+   "used_by": [
+    "data_copy"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.data_copy_partners:DataCopy",
+   "sandbox": "services.data_copy_partners:SandboxDataCopy",
+   "needed_from_provider": [
+    "a registered application at each storage service, with consent to add one file only and never to read what is there",
+    "an answer from the storage when the file arrived whole, with its size and fingerprint"
+   ],
+   "placeholders": [
+    {
+     "file": "services/data_copy_partners.py",
+     "token": "SandboxDataCopy"
+    },
+    {
+     "file": "identity/take_data.py",
+     "token": "SandboxDataCopy"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "LynkID (section 7): downloading everything as one file works everywhere meanwhile. The person connects only their own storage; LynkOmni never sees a password and keeps only the storage's consent reference.",
+   "integrate": [
+    "Register the application at each provider and pass its review",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "none"
   }
  ],
  "later": [

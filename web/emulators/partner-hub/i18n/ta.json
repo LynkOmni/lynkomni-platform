@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "810971e62063ec982714df9eb09a63c53e9307c2a32aaa4db1625870d6dcd810",
+ "source_sha256": "5e36d0edaeaf41b5060387e7356d3e2cbeb8eac290451375c1a4f175b419e9a1",
  "texts": {
   "hub_act_add_keys": "சாவிகள் சேர்க்கப்பட்டன",
   "hub_act_approve": "ஒப்புதல் அளிக்கப்பட்டது",
@@ -131,6 +131,7 @@
   "hub_slot_collection_partners": "வசூல் கூட்டாளர்கள்",
   "hub_slot_content_safety": "உள்ளடக்கப் பாதுகாப்புச் சரிபார்ப்பு",
   "hub_slot_content_store": "கடைமுகக் கோப்பு விநியோகம்",
+  "hub_slot_data_copy": "சொந்த மேகச் சேமிப்பகம்",
   "hub_slot_delivery_partners": "விநியோகக் கூட்டாளர்கள்",
   "hub_slot_dispute_provider": "LynkProof க்கான தகராறு சான்றுகள்",
   "hub_slot_document_reading": "ஆவண வாசிப்பு",

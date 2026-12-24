@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "810971e62063ec982714df9eb09a63c53e9307c2a32aaa4db1625870d6dcd810",
+ "source_sha256": "5e36d0edaeaf41b5060387e7356d3e2cbeb8eac290451375c1a4f175b419e9a1",
  "texts": {
   "hub_act_add_keys": "鍵を追加",
   "hub_act_approve": "承認済み",
@@ -131,6 +131,7 @@
   "hub_slot_collection_partners": "回収パートナー",
   "hub_slot_content_safety": "コンテンツの安全性チェック",
   "hub_slot_content_store": "ストアフロントのファイル配信",
+  "hub_slot_data_copy": "個人のクラウド保存先",
   "hub_slot_delivery_partners": "配送パートナー",
   "hub_slot_dispute_provider": "LynkProof の紛争証拠",
   "hub_slot_document_reading": "書類の読み取り",

@@ -217,6 +217,7 @@
  "hub_slot_document_reading": "Document reading",
  "hub_slot_tax_filing": "Tax return filing",
  "hub_slot_mail_calendar": "Email and calendar connection",
+ "hub_slot_data_copy": "Own cloud storage",
  "hub_slot_check_identity": "Identity checks",
  "hub_slot_check_registry": "Business registry checks",
  "hub_slot_check_bank_account": "Bank account ownership checks"

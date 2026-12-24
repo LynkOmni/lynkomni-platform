@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "810971e62063ec982714df9eb09a63c53e9307c2a32aaa4db1625870d6dcd810",
+ "source_sha256": "5e36d0edaeaf41b5060387e7356d3e2cbeb8eac290451375c1a4f175b419e9a1",
  "texts": {
   "hub_act_add_keys": "Ключи добавлены",
   "hub_act_approve": "Одобрено",
@@ -131,6 +131,7 @@
   "hub_slot_collection_partners": "Партнёры по сбору платежей",
   "hub_slot_content_safety": "Проверка безопасности содержимого",
   "hub_slot_content_store": "Доставка файлов витрины",
+  "hub_slot_data_copy": "Личное облачное хранилище",
   "hub_slot_delivery_partners": "Партнёры по доставке",
   "hub_slot_dispute_provider": "Доказательства по спорам для LynkProof",
   "hub_slot_document_reading": "Чтение документов",
