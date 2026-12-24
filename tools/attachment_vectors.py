@@ -26,8 +26,10 @@ def build():
     built = ["3", "4", "5", "6"]
     menus = [{"place": p, "role": r, "online": o, "built": b, "has": h} for p in A.REG["places"] for r in A.REG["roles"] for o in (True, False) for b, h in ((built, ["camera", "microphone", "screen"]), (built, []), (built + ["7", "14"], ["camera"]))]
     files = [{}, {"uploading": True, "result": "safe"}, {"result": "held"}, {"result": "safe", "until": 103}, {"result": "safe", "until": 104}, {"result": "safe", "until": 99}, {"result": "warned", "view_only": True, "no_download": True, "signed": True, "sealed": True, "kept_offline": True},
-             {"result": "safe", "version": 2}, {"result": "safe", "version": 2, "replaced": True}]
+             {"result": "safe", "version": 2}, {"result": "safe", "version": 2, "replaced": True}, {"result": "safe", "scan": "not_scanned"}, {"result": "safe", "scan": "clean"}]
     chains = [[{"id": "a"}, {"id": "b", "replaces": "a"}, {"id": "c", "replaces": "b"}, {"id": "x"}], [{"id": "a"}, {"id": "b", "replaces": "a"}, {"id": "c", "replaces": "a"}], [{"id": "a", "replaces": "z"}], [{"id": "a", "replaces": "a"}], [{"id": "a", "replaces": "b"}, {"id": "b", "replaces": "a"}]]
+    ctx = [("device_details", {"app_version": "0.286.0", "connection": "3G", "errors": ["E-104"]}, y) for y in (True, False)] + [("this_screen", {"address": "app.lynkomni.com/invoicing", "step": "2"}, True), ("this_screen", {"address": "app.lynkomni.com/x?token=1"}, True), ("this_screen", {}, True),
+           ("device_details", {"device": "4111 1111 1111 1111", "typed": "hello"}, True), ("device_details", {"errors": ["a b"], "system": "x" * 81}, True), ("device_details", {"errors": "E1", "system": "\U0001d49c" * 80, "language": ""}, True), ("pick_payment", {"payment": "LOPAY-1234567890123", "kind": "card"}, False), ("pick_payment", {"kind": 4}, False), ("other", {}, True)]
     reqs = [{"needs": n, "got": g, "asked": 100, "today": t, "until": u, "cancelled": c} for n in (["front", "back"], ["one"]) for g in ({}, {"front": "safe"}, {"front": "safe", "back": "refused"}, {"front": "warned", "back": "held"}, {"front": "safe", "back": "safe"}, {"one": "safe"})
             for t, u, c in ((100, 107, False), (101, 107, False), (107, 107, False), (103, None, False), (101, 107, True))] + [{"needs": x, "got": {}, "asked": 1, "today": 1, "until": None, "cancelled": False} for x in ([], ["a", "a"], [str(i) for i in range(11)])]
     return {"version": 1, "description": "The attachment engine (ATTACH UPDATE 94). core/attachments.py is the reference.",
@@ -42,6 +44,8 @@ def build():
             "badges": [{"file": f, "today": 100, "expect": A.badges(f, 100)} for f in files],
             "before": [{"sha": x, "sent": s, "expect": A.sent_before(x, s)} for x, s in (("a", []), ("a", [{"sha256": "a", "at": 5}, {"sha256": "b", "at": 9}, {"sha256": "a", "at": 7}]))],
             "versions": [{"files": c, "expect": _try(A.versions, c)} for c in chains],
+            "context": [{"kind": k, "facts": f, "consent": y, "expect": A.context_problems(k, f, y)} for k, f, y in ctx],
+            "secret": [{"name": n, "expect": A.secret_rule(n)} for n in NAMES],
             "requests": [dict(r, expect=_try(A.request_state, r["needs"], r["got"], r["asked"], r["today"], r["until"], r["cancelled"])) for r in reqs]}
 
 

@@ -27,3 +27,7 @@ test("uploads, badges, sent before, versions and requests", () => {
   for (const c of V.versions) assert.deepEqual(tried(() => A.fileVersions(c.files)), c.expect);
   for (const c of V.requests) assert.deepEqual(tried(() => A.fileRequestState(R, c)), c.expect, JSON.stringify(c));
 });
+test("what a person adds for LynkSupport, and card numbers in files", () => {
+  for (const c of V.context) assert.deepEqual(A.contextProblems(R, c.kind, c.facts, c.consent), c.expect, JSON.stringify(c));
+  for (const c of V.secret) assert.equal(A.secretRule(R, c.name), c.expect, c.name);
+});

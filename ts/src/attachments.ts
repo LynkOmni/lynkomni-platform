@@ -14,6 +14,7 @@ export interface AttachmentRegister {
   risky: { macros: string[]; active: string[]; archive: string[] }; policy: { macros: AtPolicyStep; active: AtPolicyStep; archive: AtPolicyStep; rule: string };
   limits_mb: { person: number; staff: Record<string, number> }; upload: { piece_kb: number; parallel: number; tries: number; wait_s: number[]; quality: string[]; wifi_only_over_mb: number };
   album_max: number; badges: Record<string, string>; ends_soon_days: number; requests: { max_items: number; remind_days: number[]; templates: Record<string, string[]>; link_days: number };
+  context: { device_details: string[]; this_screen: string[]; pick_payment: string[]; max_letters: number; max_errors: number }; secrets: { refuse: string[]; ask: string[]; read_mb: number };
 }
 const AT_STRICT: readonly AtPolicyStep[] = ["allow", "warn", "hold", "refuse"];
 const AT_JUDGED: Readonly<Record<AtPolicyStep, AtResult>> = { allow: "safe", warn: "warned", hold: "held", refuse: "refused" };
@@ -78,10 +79,10 @@ export function uploadState(R: AttachmentRegister, size: number, got: readonly n
   return { pieces: n, next: stop ? [] : next, percent: Math.floor((have.size * 100) / n), done: next.length === 0, wait_s: stop ? null : failed ? R.upload.wait_s[failed - 1]! : 0 };
 }
 export const asksWifi = (R: AttachmentRegister, size: number, wifi: boolean, chosen: boolean): boolean => chosen && !wifi && size > R.upload.wifi_only_over_mb * AT_MB;
-export interface AtFile { uploading?: boolean; result?: AtResult; view_only?: boolean; no_download?: boolean; until?: number; signed?: boolean; sealed?: boolean; kept_offline?: boolean; version?: number; replaced?: boolean }
+export interface AtFile { uploading?: boolean; result?: AtResult; scan?: string; view_only?: boolean; no_download?: boolean; until?: number; signed?: boolean; sealed?: boolean; kept_offline?: boolean; version?: number; replaced?: boolean }
 /** The badges a file carries, in the register's order. today and until are whole days since 1970. */
 export function fileBadges(R: AttachmentRegister, f: AtFile, today: number): string[] {
-  const on: Record<string, boolean | undefined> = { uploading: f.uploading, held: f.result === "held", safe: (f.result === "safe" || f.result === "warned") && !f.uploading, view_only: f.view_only, no_download: f.no_download,
+  const on: Record<string, boolean | undefined> = { uploading: f.uploading, held: f.result === "held", safe: (f.result === "safe" || f.result === "warned") && !f.uploading && f.scan !== "not_scanned", view_only: f.view_only, no_download: f.no_download,
     ends_soon: f.until !== undefined && f.until - today >= 0 && f.until - today <= R.ends_soon_days, signed: f.signed, sealed: f.sealed, kept_offline: f.kept_offline, new_version: (f.version ?? 1) > 1 && !f.replaced, replaced: f.replaced };
   return Object.keys(R.badges).filter((b) => on[b]);
 }
@@ -107,3 +108,19 @@ export function fileRequestState(R: AttachmentRegister, r: AtRequest): { state: 
   const state = r.cancelled ? "cancelled" : !left.length ? (r.needs.some((n) => r.got[n] === "held") ? "looking" : "done") : r.until !== undefined && r.until !== null && r.today >= r.until ? "ended" : left.length < r.needs.length ? "partly" : "asked";
   return { state, left, again, remind: (state === "asked" || state === "partly") && R.requests.remind_days.includes(r.today - r.asked) };
 }
+/** Why these facts may not go with a request to LynkSupport, or an empty list. */
+export function contextProblems(R: AttachmentRegister, kind: string, facts: Readonly<Record<string, unknown>>, consent = false): string[] {
+  if (kind !== "device_details" && kind !== "this_screen" && kind !== "pick_payment") return ["kind"];
+  const out: string[] = [], keys = Object.keys(facts).sort();
+  if (!keys.length) out.push("empty");
+  if (R.items.find((i) => i.id === kind)!.consent && !consent) out.push("consent");
+  for (const k of keys) {
+    const v = facts[k];
+    if (!R.context[kind].includes(k)) { out.push(k); continue; }
+    if (k === "errors") { if (!Array.isArray(v) || v.length > R.context.max_errors || !v.every((x) => typeof x === "string" && /^[A-Z0-9_-]{1,24}$/.test(x))) out.push(k); }
+    else if (typeof v !== "string" || !v.length || [...v].length > R.context.max_letters || !/^[^<>{}\\?&=]+$/.test(v) || (v.replace(/[^0-9]/g, "").length >= 13 && k !== "record" && k !== "payment") || (k === "address" && !/^[a-z0-9./_-]{1,80}$/.test(v))) out.push(k);
+  }
+  return out;
+}
+/** What a card number found in this file means: refuse it, ask the sender, or null when the file is not read as text. */
+export const secretRule = (R: AttachmentRegister, name: string): "refuse" | "ask" | null => { const e = fileExt(name); return R.secrets.refuse.includes(e) ? "refuse" : R.secrets.ask.includes(e) ? "ask" : null; };

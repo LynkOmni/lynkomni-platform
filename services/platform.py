@@ -73,6 +73,8 @@ class Platform(_Base):
         s.vote = Voting(s)                                    # LynkVote in the cloud (VOTE UPDATE, section 4 step E2)
         from services.office_chat import OfficeChat
         s.office_chat = OfficeChat(s)                         # the office services in a customer conversation (section 4 step D4c)
+        from services.attachments import Attachments
+        s.attachments = Attachments(s)                        # files in every chat and support request (ATTACH UPDATE 94, build section 6)
         from services.flow import Flow
         from identity.account import Account
         from identity.automations import register as register_section_2

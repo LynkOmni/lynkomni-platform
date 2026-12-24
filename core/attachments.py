@@ -4,7 +4,7 @@ This module is the Python reference; ts/src/attachments.ts must agree on every c
 (python3 tools/attachment_vectors.py after a change). Pure rules only: which + menu items a person sees, what a file is by its bytes,
 whether it may go, how it travels in pieces, which badges it carries, whether it was sent before, and when a request for files is done.
 What a judgement means as a check is asked of core/checks.py (kind attachment.scan)."""
-import json, os
+import json, os, re
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(_ROOT, "catalog", "attachments.v1.json"), encoding="utf-8") as _f:
@@ -125,8 +125,9 @@ def asks_wifi(size, wifi, chosen):
 
 # ---- badges, versions, sent before ----------------------------------------------------------------------------------------------------
 def badges(f, today):
-    """The badges a file carries, in the register's order. today and until are whole days since 1970."""
-    on = {"uploading": f.get("uploading"), "held": f.get("result") == "held", "safe": f.get("result") in ("safe", "warned") and not f.get("uploading"), "view_only": f.get("view_only"),
+    """The badges a file carries, in the register's order. today and until are whole days since 1970. A file the scanner has not looked at
+    yet never says it is safe."""
+    on = {"uploading": f.get("uploading"), "held": f.get("result") == "held", "safe": f.get("result") in ("safe", "warned") and not f.get("uploading") and f.get("scan") != "not_scanned", "view_only": f.get("view_only"),
           "no_download": f.get("no_download"), "ends_soon": f.get("until") is not None and 0 <= f["until"] - today <= REG["ends_soon_days"], "signed": f.get("signed"), "sealed": f.get("sealed"),
           "kept_offline": f.get("kept_offline"), "new_version": f.get("version", 1) > 1 and not f.get("replaced"), "replaced": f.get("replaced")}
     return [b for b in REG["badges"] if on[b]]
@@ -168,6 +169,32 @@ def request_state(needs, got, asked, today, until=None, cancelled=False):
     looking = [n for n in needs if got.get(n) == "held"]
     state = "cancelled" if cancelled else "looking" if not left and looking else "done" if not left else "ended" if until is not None and today >= until else "partly" if len(left) < len(needs) else "asked"
     return {"state": state, "left": left, "again": again, "remind": state in ("asked", "partly") and (today - asked) in REG["requests"]["remind_days"]}
+
+
+# ---- what a person adds for LynkSupport -----------------------------------------------------------------------------------------------
+_ADDRESS, _PLAIN = re.compile(r"[a-z0-9./_-]{1,80}"), re.compile(r"[^<>{}\\?&=]+")
+
+
+def context_problems(kind, facts, consent=False):
+    """Why these facts may not go with a request, or an empty list: only the kind's own facts, short, with nothing secret in them, and the
+    person's yes for what comes from their device."""
+    c, out = REG["context"], []
+    if kind not in ("device_details", "this_screen", "pick_payment"): return ["kind"]
+    if not facts: out.append("empty")
+    if next(i for i in REG["items"] if i["id"] == kind).get("consent") and consent is not True: out.append("consent")
+    for k in sorted(facts):
+        v = facts[k]
+        if k not in c[kind]: out.append(k); continue
+        if k == "errors":
+            if not isinstance(v, list) or len(v) > c["max_errors"] or not all(isinstance(x, str) and re.fullmatch(r"[A-Z0-9_-]{1,24}", x) for x in v): out.append(k)
+        elif not isinstance(v, str) or not 0 < len(v) <= c["max_letters"] or not _PLAIN.fullmatch(v) or len(re.sub(r"[^0-9]", "", v)) >= 13 and k not in ("record", "payment") or k == "address" and not _ADDRESS.fullmatch(v): out.append(k)
+    return out
+
+
+def secret_rule(name):
+    """What a card number found in this file means: "refuse", "ask" the sender, or None when the file is not read as text."""
+    e = ext(name)
+    return "refuse" if e in REG["secrets"]["refuse"] else "ask" if e in REG["secrets"]["ask"] else None
 
 
 # ---- the register itself ----------------------------------------------------------------------------------------------------------------

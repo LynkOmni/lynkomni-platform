@@ -4269,6 +4269,21 @@
    ],
    "done_when": "The master key is made, held and turned over inside the cloud's key service, never leaves it, every use is logged, and tests prove that an old day still opens after a turn-over and that no day opens with a wrong key.",
    "blocks_note": "storing real people's and vehicles' positions"
+  },
+  {
+   "id": "chat_file_storage",
+   "name": "LynkOmni's own storage for files sent in chats, in each data region",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "Production storage is part of LynkOmni's own cloud, set up with the rest of the infrastructure; until then the pieces and files are kept in the platform's database.",
+   "placeholders": [
+    {
+     "file": "services/attachments.py",
+     "token": "PLACEHOLDER"
+    }
+   ],
+   "done_when": "Pieces and files are kept encrypted in the business's data region on LynkOmni's own storage, a large file is never read into memory whole, unfinished pieces are cleared after a week, and a file taken back or refused is gone from every copy.",
+   "blocks_note": "keeping real users' files from chats"
   }
  ],
  "user_actions": [
