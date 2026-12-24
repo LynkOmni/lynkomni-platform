@@ -8,7 +8,7 @@ from services.platform import Platform
 
 T, DAY = 1_800_000_000, 86400
 SALES, INV, CAT, CATW, PAY = "pos:sales.read", "invoicing:invoices.write", "pos:catalog.read", "pos:catalog.write", "payments:payments.request"
-BILL = {"name": "Bill each sale", "when": "SaleRecorded", "do": INV, "how": "make", "fields": {"sale": "{record}", "total_minor": 100}}
+BILL = {"name": "Bill each sale", "when": "SaleRecorded", "do": INV, "how": "make", "fields": {"customer": "{record}", "lines": [{"quantity_thousandths": 1000, "unit_minor": 100}]}}
 
 
 class AppAutomations(unittest.TestCase):
@@ -28,14 +28,14 @@ class AppAutomations(unittest.TestCase):
     def test_nothing_runs_before_the_business_says_yes_to_this_one(self):
         self.sale(1); self.assertEqual((self.tick(), self.made), (0, []))
         self.assertEqual([(x["name"], x["allowed"]) for x in self.r.offered("shop")], [("Bill each sale", False)])
-        self.r.allow("shop", self.rule, "owner", T); self.sale(2); self.assertEqual(self.tick(), 1); self.assertEqual(self.made, [("shop", {"sale": "s2", "total_minor": 100})])   # nothing from before the yes
+        self.r.allow("shop", self.rule, "owner", T); self.sale(2); self.assertEqual(self.tick(), 1); self.assertEqual(self.made, [("shop", {"customer": "s2", "lines": [{"quantity_thousandths": 1000, "unit_minor": 100}]})])   # nothing from before the yes
         self.assertEqual(self.r.offered("shop")[0]["allowed"], True); self.assertEqual(self.r.offered("other"), [])
 
     def test_each_event_does_its_one_thing_once_and_is_counted_and_audited(self):
         self.r.allow("shop", self.rule, "owner", T)
         for n in range(5): self.sale(n)
         for _ in range(3): self.tick()
-        self.assertEqual([b["sale"] for _, b in self.made], [f"s{n}" for n in range(5)]); self.assertEqual(self.d.usage("dev", "2027-01")["days"], {"2027-01-15": 5})
+        self.assertEqual([b["customer"] for _, b in self.made], [f"s{n}" for n in range(5)]); self.assertEqual(self.d.usage("dev", "2027-01")["days"], {"2027-01-15": 5})
         self.assertEqual(len(self.p.c.store.of("shop", "api.access")), 5); self.assertEqual([x["state"] for x in self.r.seen_by("shop")], ["done"] * 5)
         for f in self.p.flow.on_tick: f("daily", ["shop"], T + DAY)
         ran = [x for x in self.p.flow.history("shop") if x["automation"] == "app-automations"]; self.assertEqual([x["did"]["automations"] for x in ran], [[{"app": "Biller", "automation_name": "Bill each sale", "do": INV, "done": 5, "failed": 0}]])   # one line a day, never what was in it

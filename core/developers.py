@@ -14,12 +14,13 @@ KEY_FORM = re.compile(r"^lk_(test|live)_[A-Za-z0-9_-]{32,}$")
 
 class ApiError(Exception):
     """A refusal a developer can act on: its code, the plain reason and the fix. It never carries what was sent."""
-    def __init__(self, code, retry_after=None):
-        self.code, self.retry_after = code, retry_after
+    def __init__(self, code, retry_after=None, detail=()):
+        self.code, self.retry_after, self.detail = code, retry_after, list(detail)
         self.status, self.message, self.fix = REG["errors"][code]
         super().__init__(f"{code}: {self.message}")
     def body(self, request_id):
         out = {"error": {"code": self.code, "message": self.message, "fix": self.fix, "request_id": request_id}}
+        if self.detail: out["error"].update(message=f"{self.message} {'; '.join(self.detail)}.", fields=self.detail)      # names of fields and what they should be, never what was sent
         if self.retry_after is not None: out["error"]["retry_after_s"] = self.retry_after
         return out
 

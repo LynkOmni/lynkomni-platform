@@ -3,7 +3,7 @@ it leaves, and the app has to say the data is gone. Every figure is worked by ha
 import json, os, sys, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from core import developers as D, hub as U
+from core import api_fields as AF, developers as D, hub as U
 from services.platform import Platform
 
 T, DAY = 1_800_000_000, 86400
@@ -23,7 +23,7 @@ class Base(unittest.TestCase):
         app = self.d.create_app(who, name, scopes, now=T); place = self.d.places.make(app, who, "P", "shop", now=T); key = self.d.new_key(app, who, "test", now=T, place=place)["key"]
         self.d.new_key(app, who, "live", token="fresh", now=T); hook = self.d.add_endpoint(app, who, "live", f"https://{app}.example.com/lynk", ["SaleRecorded"] if SALES in scopes else ["ProductCreated"], T)["hook"]
         for i in range(good):
-            s = scopes[i % len(scopes)]; w = D.is_write(s); self.d.call(key, s, "", "POST" if w else "GET", "/v1/" + s.replace(":", "/").rsplit(".", 1)[0], {"total_minor": i + 1} if w else None, f"k{i}" if w else None, now=T + i)
+            s = scopes[i % len(scopes)]; w = D.is_write(s); self.d.call(key, s, "", "POST" if w else "GET", "/v1/" + s.replace(":", "/").rsplit(".", 1)[0], (AF.F["samples"].get(s) or {"total_minor": i + 1}) if w else None, f"k{i}" if w else None, now=T + i)
         page = {"name": name, "short": "Shows each day's sales in one picture.", "long": "It reads the sales of the day and draws them, so the owner sees at once which hours are busy and which are quiet.", "notes": "The first version.", "kind": "app", "group": "sell", "seen_by": "everyone",
                 "privacy": "https://example.com/privacy", "help": "https://example.com/help", "permissions": {s: {"why": "It cannot draw the day without this.", "needed": i == 0} for i, s in enumerate(scopes)}, "price": None, "leave_hook": hook}
         self.h.write(app, who, page, T); leave, told = self.h.test_leave(app, who, T); self.assertTrue(told); self.h.deleted(key, leave, T); return app, page

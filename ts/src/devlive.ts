@@ -8,7 +8,8 @@ import type { DevCode } from "./devrules.js";
 import type { DevAgent } from "./devdoor.js";
 import type { DevJob } from "./devfile.js";
 import type { DevRule } from "./devauto.js";
-import { devAsked, devChange, devFill, devFind, devForward, devKind, devKindRule, devMake, devPage, devPlaceNew, devRelated, devReset, devShown } from "./devplaces.js";
+import { devAsked, devChange, devFieldsProblem, devFill, devFind, devForward, devKind, devKindRule, devMake, devPage, devPlaceNew, devRelated, devReset, devShown } from "./devplaces.js";
+import { devKept, devLike, devRefuses, devReply, devTakes, devWrong } from "./devfields.js";
 import type { DevFields, DevPlace, DevRecord } from "./devplaces.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 
@@ -118,7 +119,7 @@ export class LiveDev {
       this.log.push({ id, at: t, app: app?.id ?? "", env: k?.env ?? null, business: app ? business : "", scope: app ? scope : "", method, status, code, sent: devClean(body), again, place: k?.place ?? null, record });
       return { status, body: out, again, id };
     };
-    const no = (code: DevCode): DevAnswer => done(DEVELOPERS.errors[code], { error: { code, request_id: id } }, code);
+    const no = (code: DevCode, fields: readonly string[] = []): DevAnswer => done(DEVELOPERS.errors[code], { error: { code, ...(fields.length ? { fields } : {}), request_id: id } }, code);
     if (!key && !door) return no("no_key");
     const mark = shaHex(sha256(shaUtf8(key))); app = this.apps.find((a) => (k = a.keys.find((x) => (door ? x.id === door : x.mark === mark))));
     if (!app || !k) return no("bad_key"); if (!door && app.agents.some((g) => g.id === k!.id)) return no("agent_only");
@@ -140,17 +141,22 @@ export class LiveDev {
     if (k.place) {
       const spot = app.places.find((x) => x.id === k!.place), kind = devKind(scope); if (!spot) return no("place_gone");
       if (kind) {
-        k.used = t; let shown: unknown; const q = devAsked(scope, method, path); if (!q.want) return no("wrong_method"); record = q.id;
+        k.used = t; let shown: unknown; const doc = spot.doc, now = t + doc.ahead, look = (r: DevRecord): DevFields => devLike(doc, r, now) ?? devShown(r); // as a real business answers, or as it was kept when no list of fields is published yet
+        const q = devAsked(scope, method, path); if (!q.want) return no("wrong_method"); record = q.id;
         if (!devWrites(scope)) {
-          if (record) { const r = devFind(spot.doc, record); if (r?.kind !== kind) return no("not_found"); shown = devShown(r); }
-          else { const pg = devPage(spot.doc, kind, /[?&]after=([^&]+)/.exec(path)?.[1] ?? null); if (!pg) return no("not_found"); shown = pg; }
+          if (record) { const r = devFind(spot.doc, record); if (r?.kind !== kind) return no("not_found"); shown = look(r); }
+          else { const w = new URLSearchParams(path.split("?")[1] ?? ""), day = (r: DevRecord): string => devDay(r.at), pg = devPage(spot.doc, kind, w.get("after"), look, (r) => ["state", "project"].every((f) => !w.has(f) || !(f in look(r)) || look(r)[f] === w.get(f)) && (kind !== "pos.sales" || (day(r) >= (w.get("from") ?? "") && day(r) <= (w.get("to") ?? "9")))); if (!pg) return no("not_found"); shown = pg; }
         } else {
-          const f = (body ?? {}) as DevFields, w = record ? devChange(spot.doc, record, kind, f, k.id, t) : devMake(spot.doc, kind, f, k.id, t); if (!w.ok) return no(w.why);
-          const did = record ? "changed" : "made"; record = w.record.id; shown = devShown(w.record); if (w.names.length) this.told(app, spot, kind, w.record, did);
+          const bad = devWrong(scope, body, !!record); if (record && bad === null && devTakes(scope)) return no(devKindRule(kind).fixed ? "never_changes" : "wrong_method");
+          let f = (body ?? {}) as DevFields; if (devFieldsProblem(scope === "documents:files.write" ? { ...f, data: "" } : f) === "practice_only") return no("practice_only"); if (bad?.length) return no("wrong_fields", bad);
+          if (bad) { if (record && devFind(doc, record)?.kind !== kind) return no("not_found"); const r = devRefuses(doc, scope, f, record); if (r) { const a = done(r.status, { error: { code: "refused", message: r.why, request_id: id } }, "refused"); if (repeat) this.repeats.set(rk, { mark: rm, answer: a, at: t }); return a; } f = devKept(scope, f); }
+          const w = record ? devChange(spot.doc, record, kind, f, k.id, t) : devMake(spot.doc, kind, f, k.id, t); if (!w.ok) return no(w.why);
+          const did = record ? "changed" : "made"; record = w.record.id; shown = devReply(doc, scope, w.record, now) ?? devShown(w.record); if (w.names.length) this.told(app, spot, kind, w.record, did);
         }
         const a = done(200, shown); if (repeat) this.repeats.set(rk, { mark: rm, answer: a, at: t }); return a;
       }
     }
+    if (devWrites(scope)) { const bad = devWrong(scope, body, method === "PATCH"); if (bad?.length) return no("wrong_fields", bad); }
     k.used = t; const out = { practice: true, api: scope.split(":")[0], ...(devWrites(scope) ? { made: `sample-${++this.made}` } : { records: [{ id: "sample-1" }, { id: "sample-2" }] }) };
     const a = done(200, out); if (repeat) this.repeats.set(rk, { mark: rm, answer: a, at: t }); return a;
   }

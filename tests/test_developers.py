@@ -132,7 +132,7 @@ class FrontDoor(unittest.TestCase):
         k = self.live(); self.call(k); self.call(k); h = self.d.health(self.app, self.dev, now=T + 1)
         self.assertEqual((h["calls"], h["errors"], h["why"][0]["code"], h["why"][0]["times"]), (2, 2, "no_consent", 2)); self.assertIn("approve", h["why"][0]["fix"])
         for code in D.REG["errors"]: self.assertTrue(D.ApiError(code).fix, code)
-        self.d.allow(self.shop, self.app, [INV], "owner", now=T); self.assertEqual(self.code(self.call(k, INV)), "coming_soon"); self.assertEqual(self.d.usage(self.dev, "2027-01")["days"], {})
+        self.d.routes.pop(INV); self.d.allow(self.shop, self.app, [INV], "owner", now=T); self.assertEqual(self.code(self.call(k, INV)), "coming_soon"); self.assertEqual(self.d.usage(self.dev, "2027-01")["days"], {})
 
 
 class Webhooks(unittest.TestCase):

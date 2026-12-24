@@ -34,16 +34,24 @@ curl "https://api.lynkomni.com/v1/stock/stock" \
 {
   "records": [
     {
-      "id": "sample-1",
-      "made_at": 1800000000,
-      "changed_at": 1800000000,
-      "product": "sample-1",
-      "quantity_thousandths": 40000
+      "id": "sample-3",
+      "quantity_thousandths": 40000,
+      "below_nothing": false,
+      "changed_at": 1800000000
     }
   ],
   "next": null
 }
 ```
+
+## stock:stock.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| quantity_thousandths | whole | No |
+| below_nothing | yesno | No |
+| changed_at | time | No |
 
 ## What your server can hear about
 

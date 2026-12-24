@@ -17,12 +17,50 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/accounting/books | accounting:books.read |
 | GET /v1/accounting/books/{record} | accounting:books.read |
 | POST /v1/accounting/journal | accounting:journal.draft |
-| PATCH /v1/accounting/journal/{record} | accounting:journal.draft |
 
 ```
 curl "https://api.lynkomni.com/v1/accounting/books" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/accounting/journal" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"lines":[{"account":"1000","debit_minor":2500,"credit_minor":0},{"account":"4000","debit_minor":0,"credit_minor":2500}]}'
+```
+
+## accounting:books.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| kind | text | No |
+| lines | list | No |
+
+## accounting:books.read lines
+
+| Field | Type | Optional |
+|---|---|---|
+| account | text | No |
+| debit_minor | money | No |
+| credit_minor | money | No |
+
+## accounting:journal.draft
+
+| Field | Type | Optional |
+|---|---|---|
+| lines | list | No |
+| date | day | Yes |
+
+## accounting:journal.draft lines
+
+| Field | Type | Optional |
+|---|---|---|
+| account | text | No |
+| debit_minor | money | No |
+| credit_minor | money | No |
 
 ## What your server can hear about
 

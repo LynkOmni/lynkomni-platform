@@ -27,7 +27,7 @@ class Johnny(Base):
         self.assertEqual((self.calls(new, CRM, "shop"), self.calls(key, SALES, "shop")), ([403], [200])); self.assertEqual(self.h.may_join("two", self.app), "changed")
     def test_hub_04_an_automation_slipped_in_after_the_check(self):
         app, _ = self.make("Biller", [SALES, INV]); self.list_(app); kid = next(k["key_id"] for k in self.d.keys(app, "dev", T) if k["env"] == "live"); self.assertIsNone(self.h.may_join("shop", app))
-        self.d.rules.make(app, "dev", kid, {"name": "Bill", "when": "SaleRecorded", "do": INV, "how": "make", "fields": {"a": 1}}, T); self.assertEqual(self.h.may_join("shop", app), "changed")
+        self.d.rules.make(app, "dev", kid, {"name": "Bill", "when": "SaleRecorded", "do": INV, "how": "make", "fields": {"customer": "{record}", "lines": [{"quantity_thousandths": 1000, "unit_minor": 1}]}}, T); self.assertEqual(self.h.may_join("shop", app), "changed")
         self.h.write(app, "dev", {**_, "notes": "It can now bill by itself."}, T); self.h.send(app, "dev", T); [self.h.look(app, w, YES, now=T) for w in ("staff1", "staff2")]; self.assertIsNone(self.h.may_join("shop", app)); self.assertEqual([a["name"] for a in self.h.page(app, now=T)["automations"]], ["Bill"])
     def test_hub_05_a_reviewer_who_is_also_the_developer(self):
         app, _ = self.make("Biller", [SALES, INV]); self.h.send(app, "dev", T); self.d.set_role(app, "dev", "staff.friend", "developer", now=T)

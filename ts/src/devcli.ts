@@ -10,6 +10,7 @@ import { LiveFiles } from "./devfile.js";
 import type { DevJob, DfStep } from "./devfile.js";
 import { DEV_EVENTS, devApi, devVerify, devWrites } from "./devrules.js";
 import { devKnownKind, devTyped } from "./devplaces.js";
+import { devReason } from "./devfields.js";
 import type { DevFields } from "./devplaces.js";
 import { LiveDev, devOwnComputer } from "./devlive.js";
 import type { DevAnswer, DevApp, DevDone, DevHook, DevSend, DevSpot, DevWhy } from "./devlive.js";
@@ -19,7 +20,7 @@ export interface CliDue { hook: string; send: string; url: string; headers: Reco
 interface Kept { x: string; app: string; place: string; key: string; agent?: string }
 const ME = "me", CLI_WHY: Record<DevWhy, string> = {
   join_first: "The business joins the app on LynkHub first.", rule_name: "Give the automation a name of 1 to 50 characters.", rule_never: "This is never done by itself: a person has to do it.", rule_same: "Only the record that started it can be changed.",
-  rule_fields: "Give it at least one field with a simple value.", rule_loop: "This would start itself again and again.", rule_first: "The business allows the permissions it uses first.",
+  rule_fields: "Give it the fields this permission takes. See the list on its page of the documentation.", rule_loop: "This would start itself again and again.", rule_first: "The business allows the permissions it uses first.",
   name: "A name has 1 to 50 characters.", rights: "Your role in this app does not allow it.", scopes: "There is no such permission. See: lynkdev scopes", many: "You reached the most allowed. Stop or delete one first.", prove: "A live key is made on lynkomni.com, where you prove it is you.",
   gone: "It is not there.", own_role: "Nobody changes their own role.", person: "That is not a username.", days: "Choose 1 to 365 days.", network: "That is not a network address.", events: "The app has no permission for that event. See: lynkdev events", off: "Switch the address on first.", cents: "Write a whole number of cents.", plan: "The plan does not include this.",
   url_https: "The address must start with https.", url_private: "The address is not on the public internet.", url_bad: "The address cannot be used.", place_name: "Give the practice place a name of its own, 1 to 50 characters.", place_many: `An app has at most ${DEVELOPERS.practice.per_app} practice places. Delete one first.`, place_gone: "There is no such practice place. See: lynkdev places",
@@ -83,14 +84,14 @@ export class DevCli {
   private time(t: number): string { return new Date(t * 1000).toISOString().slice(0, 19).replace("T", " ") + " UTC"; }
   private answer(a: DevAnswer): CliOut {
     if (a.status < 400) return this.ok(JSON.stringify(a.body, null, 2) + (a.again ? "\n(The same answer again: nothing was done twice.)" : ""), a.body);
-    const code = (a.body as { error: { code: string } }).error.code, [m, fix] = DEV_SAYS[code] ?? ["Refused.", ""]; return { code: 1, text: `${a.status} ${code}\n${m} ${fix}`, json: { error: { code, message: m, fix, request_id: a.id } } };
+    const e = (a.body as { error: { code: string; message?: string; fields?: string[] } }).error, code = e.code, [m0, fix] = DEV_SAYS[code] ?? ["Refused.", ""], m = devReason(m0, e); return { code: 1, text: `${a.status} ${code}\n${m} ${fix}`, json: { error: { code, message: m, fix, ...(e.fields ? { fields: e.fields } : {}), request_id: a.id } } };
   }
   /** The front door of `serve`: the developer's own code is answered as the real API answers it. */
   front(method: string, url: string, auth: string, repeat: string, body: string): { status: number; body: unknown; id: string } {
     const key = /^Bearer (\S+)$/.exec(auth)?.[1] ?? "", s = cliScope(method, url); let b: unknown = null;
     if (body) { try { b = JSON.parse(body); } catch { return { status: 400, body: { error: { code: "refused", message: "The body is not JSON.", fix: "Send a JSON object." } }, id: "" }; } }
     const a = this.X.call(key, s?.scope ?? "nothing:here", "practice", method, b, repeat, "127.0.0.1", s?.path ?? ""); if (a.status < 400) return { status: a.status, body: a.body, id: a.id };
-    const e = (a.body as { error: { code: string } }).error, [m, fix] = DEV_SAYS[e.code] ?? ["Refused.", ""]; return { status: a.status, body: { error: { code: e.code, message: m, fix, request_id: a.id } }, id: a.id };
+    const e = (a.body as { error: { code: string; message?: string; fields?: string[] } }).error, [m, fix] = DEV_SAYS[e.code] ?? ["Refused.", ""]; return { status: a.status, body: { error: { code: e.code, message: devReason(m, e), fix, ...(e.fields ? { fields: e.fields } : {}), request_id: a.id } }, id: a.id };
   }
   /** The notices that are due for one address on this computer, signed; `settled` says what became of each. */
   due(hook: string, now = this.X.now()): CliDue[] {

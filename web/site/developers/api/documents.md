@@ -20,7 +20,6 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/documents/files | documents:files.read |
 | GET /v1/documents/files/{record} | documents:files.read |
 | POST /v1/documents/files | documents:files.write |
-| PATCH /v1/documents/files/{record} | documents:files.write |
 | GET /v1/documents/documents | documents:documents.read |
 | GET /v1/documents/documents/{record} | documents:documents.read |
 | POST /v1/documents/documents | documents:documents.write |
@@ -32,6 +31,37 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/documents/files" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/documents/files" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"record_kind":"invoice","record":"sample-7","kind":"receipt","data":"U2FtcGxlIHJlY2VpcHQ="}'
+```
+
+## documents:files.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| kind | text | No |
+| type | text | No |
+| record_kind | text | No |
+| record | text | No |
+| version | whole | No |
+| size | whole | No |
+| sha256 | text | No |
+| on_hold | yesno | No |
+
+## documents:files.write
+
+| Field | Type | Optional |
+|---|---|---|
+| record_kind | text | No |
+| record | text | No |
+| kind | text | No |
+| data | text | No |
 
 ## What your server can hear about
 

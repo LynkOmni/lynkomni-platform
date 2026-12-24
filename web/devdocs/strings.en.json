@@ -83,9 +83,12 @@
  "dc_c_url_cloud": "Or the address of a queue, bus, stream or topic in your own cloud. LynkOmni never asks for its key.",
  "dc_c_version_rule": "A version keeps working for at least 12 months after we announce its end.",
  "dc_col_does": "What it does",
+ "dc_col_empty": "Optional",
+ "dc_col_field": "Field",
  "dc_col_permission": "Permission",
  "dc_col_record": "Record",
  "dc_col_request": "Request",
+ "dc_col_type": "Type",
  "dc_eg": "e.g. {x}",
  "dc_g_agents": "AI agents",
  "dc_g_file": "Settings file",
@@ -132,5 +135,7 @@
  "dc_x_version_ended": "This version has ended. Move to the current version.",
  "dc_x_wrong_method": "At this address, GET reads, POST makes and PATCH changes a record.",
  "dc_x_wrong_network": "The key is not allowed from this network. Add the address to the key.",
- "dc_yes": "Yes"
+ "dc_yes": "Yes",
+ "dc_x_wrong_fields": "Some fields are missing, wrong or not known here. Look at the list of fields of this permission.",
+ "dc_x_refused": "The service itself said no. Read its reason and change the request."
 }

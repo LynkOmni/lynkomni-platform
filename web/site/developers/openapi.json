@@ -153,6 +153,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -184,7 +198,75 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "unit": {
+              "type": "string"
+             },
+             "price_minor": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             },
+             "barcode": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "sku": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "tracks_stock": {
+              "type": "boolean"
+             },
+             "archived": {
+              "type": "boolean"
+             },
+             "changed_at": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "name",
+             "unit",
+             "price_minor",
+             "currency",
+             "barcode",
+             "sku",
+             "tracks_stock",
+             "archived",
+             "changed_at"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -295,6 +377,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -318,7 +414,57 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "unit": {
+           "type": "string"
+          },
+          "price_minor": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "barcode": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "sku": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "tracks_stock": {
+           "type": "boolean"
+          },
+          "archived": {
+           "type": "boolean"
+          },
+          "changed_at": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "name",
+          "unit",
+          "price_minor",
+          "currency",
+          "barcode",
+          "sku",
+          "tracks_stock",
+          "archived",
+          "changed_at"
+         ]
         }
        }
       }
@@ -577,6 +723,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -608,7 +768,88 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "made_at": {
+              "type": "integer"
+             },
+             "currency": {
+              "type": "string"
+             },
+             "total_minor": {
+              "type": "integer"
+             },
+             "tax_minor": {
+              "type": "integer"
+             },
+             "discount_minor": {
+              "type": "integer"
+             },
+             "returned_minor": {
+              "type": "integer"
+             },
+             "voided": {
+              "type": "boolean"
+             },
+             "lines": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "properties": {
+                "product": {
+                 "type": "string"
+                },
+                "quantity_thousandths": {
+                 "type": "integer"
+                },
+                "unit_minor": {
+                 "type": "integer"
+                },
+                "total_minor": {
+                 "type": "integer"
+                }
+               },
+               "required": [
+                "product",
+                "quantity_thousandths",
+                "unit_minor",
+                "total_minor"
+               ]
+              }
+             }
+            },
+            "required": [
+             "id",
+             "made_at",
+             "currency",
+             "total_minor",
+             "tax_minor",
+             "discount_minor",
+             "returned_minor",
+             "voided",
+             "lines"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -642,6 +883,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -665,7 +920,70 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "made_at": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "total_minor": {
+           "type": "integer"
+          },
+          "tax_minor": {
+           "type": "integer"
+          },
+          "discount_minor": {
+           "type": "integer"
+          },
+          "returned_minor": {
+           "type": "integer"
+          },
+          "voided": {
+           "type": "boolean"
+          },
+          "lines": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "product": {
+              "type": "string"
+             },
+             "quantity_thousandths": {
+              "type": "integer"
+             },
+             "unit_minor": {
+              "type": "integer"
+             },
+             "total_minor": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "product",
+             "quantity_thousandths",
+             "unit_minor",
+             "total_minor"
+            ]
+           }
+          }
+         },
+         "required": [
+          "id",
+          "made_at",
+          "currency",
+          "total_minor",
+          "tax_minor",
+          "discount_minor",
+          "returned_minor",
+          "voided",
+          "lines"
+         ]
         }
        }
       }
@@ -690,6 +1008,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -722,7 +1054,72 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "currency": {
+              "type": "string"
+             },
+             "opened_at": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "closed_at": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "float_minor": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "counted_minor": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "expected_minor": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "id",
+             "currency",
+             "opened_at",
+             "closed_at",
+             "float_minor",
+             "counted_minor",
+             "expected_minor"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -756,6 +1153,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -779,7 +1190,54 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "opened_at": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "closed_at": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "float_minor": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "counted_minor": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "expected_minor": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "id",
+          "currency",
+          "opened_at",
+          "closed_at",
+          "float_minor",
+          "counted_minor",
+          "expected_minor"
+         ]
         }
        }
       }
@@ -804,6 +1262,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -836,7 +1308,60 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "lines": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "properties": {
+                "account": {
+                 "type": "string"
+                },
+                "debit_minor": {
+                 "type": "integer"
+                },
+                "credit_minor": {
+                 "type": "integer"
+                }
+               },
+               "required": [
+                "account",
+                "debit_minor",
+                "credit_minor"
+               ]
+              }
+             }
+            },
+            "required": [
+             "id",
+             "kind",
+             "lines"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -870,6 +1395,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -893,7 +1432,42 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "lines": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "account": {
+              "type": "string"
+             },
+             "debit_minor": {
+              "type": "integer"
+             },
+             "credit_minor": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "account",
+             "debit_minor",
+             "credit_minor"
+            ]
+           }
+          }
+         },
+         "required": [
+          "id",
+          "kind",
+          "lines"
+         ]
         }
        }
       }
@@ -951,95 +1525,39 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
-       }
-      }
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "OK",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Record"
-        }
-       }
-      }
-     },
-     "default": {
-      "$ref": "#/components/responses/Problem"
-     }
-    }
-   }
-  },
-  "/v1/accounting/journal/{record}": {
-   "patch": {
-    "operationId": "accounting_journal_change",
-    "tags": [
-     "LynkAcc"
-    ],
-    "security": [
-     {
-      "key": [
-       "accounting:journal.draft"
-      ]
-     }
-    ],
-    "parameters": [
-     {
-      "name": "record",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "business",
-      "in": "query",
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "LynkOmni-Version",
-      "in": "header",
-      "schema": {
-       "type": "string",
-       "enum": [
-        "2026-12-23"
-       ]
-      }
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "lines": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "account": {
+             "type": "string"
+            },
+            "debit_minor": {
+             "type": "integer"
+            },
+            "credit_minor": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "account",
+            "debit_minor",
+            "credit_minor"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "date": {
+          "type": "string",
+          "format": "date"
+         }
+        },
+        "required": [
+         "lines"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -1076,6 +1594,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -1107,7 +1639,81 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "number": {
+              "type": "string"
+             },
+             "customer": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "currency": {
+              "type": "string"
+             },
+             "net_minor": {
+              "type": "integer"
+             },
+             "tax_minor": {
+              "type": "integer"
+             },
+             "total_minor": {
+              "type": "integer"
+             },
+             "paid_minor": {
+              "type": "integer"
+             },
+             "credited_minor": {
+              "type": "integer"
+             },
+             "owed_minor": {
+              "type": "integer"
+             },
+             "issued_at": {
+              "type": "integer"
+             },
+             "due_at": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "number",
+             "customer",
+             "state",
+             "currency",
+             "net_minor",
+             "tax_minor",
+             "total_minor",
+             "paid_minor",
+             "credited_minor",
+             "owed_minor",
+             "issued_at",
+             "due_at"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -1163,17 +1769,66 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "customer": {
+          "type": "string"
+         },
+         "lines": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "quantity_thousandths": {
+             "type": "integer"
+            },
+            "unit_minor": {
+             "type": "integer"
+            },
+            "discount_minor": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "quantity_thousandths",
+            "unit_minor"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "due_days": {
+          "type": "integer"
+         },
+         "taxes": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "kind": {
+             "type": "string",
+             "enum": [
+              "sales",
+              "import",
+              "withholding",
+              "reverse_charge"
+             ]
+            },
+            "rate_bp": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "kind",
+            "rate_bp"
+           ],
+           "additionalProperties": false
+          }
+         }
+        },
+        "required": [
+         "customer",
+         "lines"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -1218,6 +1873,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -1241,7 +1910,63 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "number": {
+           "type": "string"
+          },
+          "customer": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "net_minor": {
+           "type": "integer"
+          },
+          "tax_minor": {
+           "type": "integer"
+          },
+          "total_minor": {
+           "type": "integer"
+          },
+          "paid_minor": {
+           "type": "integer"
+          },
+          "credited_minor": {
+           "type": "integer"
+          },
+          "owed_minor": {
+           "type": "integer"
+          },
+          "issued_at": {
+           "type": "integer"
+          },
+          "due_at": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "number",
+          "customer",
+          "state",
+          "currency",
+          "net_minor",
+          "tax_minor",
+          "total_minor",
+          "paid_minor",
+          "credited_minor",
+          "owed_minor",
+          "issued_at",
+          "due_at"
+         ]
         }
        }
       }
@@ -1299,17 +2024,23 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "invoice": {
+          "type": "string"
+         },
+         "amount_minor": {
+          "type": "integer"
+         },
+         "reason": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "invoice",
+         "amount_minor",
+         "reason"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -1346,6 +2077,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -1377,7 +2122,49 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "tags": {
+              "type": "array"
+             },
+             "fields": {
+              "type": "object"
+             },
+             "made_at": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "kind",
+             "tags",
+             "fields",
+             "made_at"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -1433,17 +2220,45 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "kind": {
+          "type": "string",
+          "enum": [
+           "citizen_case",
+           "client",
+           "contact",
+           "customer",
+           "donor",
+           "guardian",
+           "lead",
+           "member",
+           "partner",
+           "payee",
+           "pledge",
+           "student",
+           "supplier"
+          ]
+         },
+         "name": {
+          "type": "string"
+         },
+         "email": {
+          "type": "string"
+         },
+         "phone": {
+          "type": "string"
+         },
+         "tags": {
+          "type": "array"
+         },
+         "fields": {
+          "type": "object"
+         }
+        },
+        "required": [
+         "kind"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -1488,6 +2303,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -1511,7 +2340,31 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "tags": {
+           "type": "array"
+          },
+          "fields": {
+           "type": "object"
+          },
+          "made_at": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "kind",
+          "tags",
+          "fields",
+          "made_at"
+         ]
         }
        }
       }
@@ -1566,17 +2419,15 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "fields": {
+          "type": "object"
+         }
+        },
+        "required": [
+         "fields"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -1770,6 +2621,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -1830,6 +2695,20 @@
       "name": "record",
       "in": "path",
       "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
       "schema": {
        "type": "string"
       }
@@ -2041,6 +2920,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -2072,7 +2965,45 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "quantity_thousandths": {
+              "type": "integer"
+             },
+             "below_nothing": {
+              "type": "boolean"
+             },
+             "changed_at": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "quantity_thousandths",
+             "below_nothing",
+             "changed_at"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -2183,6 +3114,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -2206,7 +3151,27 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "quantity_thousandths": {
+           "type": "integer"
+          },
+          "below_nothing": {
+           "type": "boolean"
+          },
+          "changed_at": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "quantity_thousandths",
+          "below_nothing",
+          "changed_at"
+         ]
         }
        }
       }
@@ -2546,6 +3511,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -2688,6 +3667,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -2813,6 +3806,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -2878,6 +3885,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -2926,6 +3947,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -2992,6 +4027,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -3040,6 +4089,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -3101,6 +4164,20 @@
       "name": "record",
       "in": "path",
       "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
       "schema": {
        "type": "string"
       }
@@ -3311,6 +4388,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -3447,6 +4538,20 @@
       "name": "record",
       "in": "path",
       "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
       "schema": {
        "type": "string"
       }
@@ -3658,6 +4763,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -3795,6 +4914,20 @@
       "name": "record",
       "in": "path",
       "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
       "schema": {
        "type": "string"
       }
@@ -3957,17 +5090,28 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "kind": {
+          "type": "string",
+          "enum": [
+           "pay_link",
+           "donation"
+          ]
+         },
+         "amount_minor": {
+          "type": "integer"
+         },
+         "days": {
+          "type": "integer"
+         },
+         "ref": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "kind"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -4002,6 +5146,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -4033,7 +5191,71 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "currency": {
+              "type": "string"
+             },
+             "total_minor": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "paid_minor": {
+              "type": "integer"
+             },
+             "state": {
+              "type": "string"
+             },
+             "made_at": {
+              "type": "integer"
+             },
+             "ends_at": {
+              "type": "integer"
+             },
+             "ref": {
+              "type": [
+               "string",
+               "null"
+              ]
+             }
+            },
+            "required": [
+             "id",
+             "kind",
+             "currency",
+             "total_minor",
+             "paid_minor",
+             "state",
+             "made_at",
+             "ends_at",
+             "ref"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -4090,17 +5312,18 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "state": {
+          "type": "string",
+          "enum": [
+           "stopped"
+          ]
+         }
+        },
+        "required": [
+         "state"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -4143,6 +5366,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -4166,7 +5403,53 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "total_minor": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "paid_minor": {
+           "type": "integer"
+          },
+          "state": {
+           "type": "string"
+          },
+          "made_at": {
+           "type": "integer"
+          },
+          "ends_at": {
+           "type": "integer"
+          },
+          "ref": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "id",
+          "kind",
+          "currency",
+          "total_minor",
+          "paid_minor",
+          "state",
+          "made_at",
+          "ends_at",
+          "ref"
+         ]
         }
        }
       }
@@ -4663,6 +5946,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -4728,6 +6025,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -4776,6 +6087,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -4919,6 +6244,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -5044,6 +6383,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -5104,6 +6457,20 @@
       "name": "record",
       "in": "path",
       "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
       "schema": {
        "type": "string"
       }
@@ -5392,6 +6759,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -5533,6 +6914,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -5581,6 +6976,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -5647,6 +7056,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -5695,6 +7118,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -5761,6 +7198,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -5809,6 +7260,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -5875,6 +7340,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -5923,6 +7402,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -5989,6 +7482,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -6037,6 +7544,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -6103,6 +7624,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -6151,6 +7686,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -6217,6 +7766,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -6265,6 +7828,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -6331,6 +7908,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -6379,6 +7970,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -6445,6 +8050,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -6493,6 +8112,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -6559,6 +8192,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -6607,6 +8254,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -6673,6 +8334,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -6721,6 +8396,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -6787,6 +8476,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -6835,6 +8538,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -6901,6 +8618,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -6949,6 +8680,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -7015,6 +8760,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -7063,6 +8822,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -7129,6 +8902,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -7177,6 +8964,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -7243,6 +9044,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -7291,6 +9106,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -7357,6 +9186,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -7405,6 +9248,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -7548,6 +9405,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -7673,6 +9544,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -7738,6 +9623,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -7786,6 +9685,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -7852,6 +9765,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -7900,6 +9827,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -7966,6 +9907,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -8014,6 +9969,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -8080,6 +10049,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -8128,6 +10111,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -8194,6 +10191,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -8242,6 +10253,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -8308,6 +10333,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -8356,6 +10395,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -8422,6 +10475,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -8470,6 +10537,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -8536,6 +10617,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -8584,6 +10679,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -8650,6 +10759,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -8698,6 +10821,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -8764,6 +10901,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -8812,6 +10963,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -8873,6 +11038,20 @@
       "name": "record",
       "in": "path",
       "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
       "schema": {
        "type": "string"
       }
@@ -9003,6 +11182,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -9145,6 +11338,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -9193,6 +11400,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -9336,6 +11557,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -9461,6 +11696,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -9526,6 +11775,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -9574,6 +11837,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -9640,6 +11917,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -9688,6 +11979,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -9749,6 +12054,20 @@
       "name": "record",
       "in": "path",
       "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
       "schema": {
        "type": "string"
       }
@@ -9879,6 +12198,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -10021,6 +12354,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -10069,6 +12416,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -10135,6 +12496,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -10183,6 +12558,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -10249,6 +12638,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -10298,6 +12701,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -10329,7 +12746,65 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "type": {
+              "type": "string"
+             },
+             "record_kind": {
+              "type": "string"
+             },
+             "record": {
+              "type": "string"
+             },
+             "version": {
+              "type": "integer"
+             },
+             "size": {
+              "type": "integer"
+             },
+             "sha256": {
+              "type": "string"
+             },
+             "on_hold": {
+              "type": "boolean"
+             }
+            },
+            "required": [
+             "id",
+             "kind",
+             "type",
+             "record_kind",
+             "record",
+             "version",
+             "size",
+             "sha256",
+             "on_hold"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -10385,17 +12860,48 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "record_kind": {
+          "type": "string",
+          "enum": [
+           "customer",
+           "invoice",
+           "bill",
+           "expense",
+           "staff",
+           "project",
+           "property",
+           "school",
+           "deal",
+           "other"
+          ]
+         },
+         "record": {
+          "type": "string"
+         },
+         "kind": {
+          "type": "string",
+          "enum": [
+           "bill",
+           "receipt",
+           "statement",
+           "contract",
+           "minutes",
+           "certificate",
+           "other"
+          ]
+         },
+         "data": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "record_kind",
+         "record",
+         "kind",
+         "data"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -10440,6 +12946,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -10463,83 +12983,47 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
-        }
-       }
-      }
-     },
-     "default": {
-      "$ref": "#/components/responses/Problem"
-     }
-    }
-   },
-   "patch": {
-    "operationId": "documents_files_change",
-    "tags": [
-     "LynkFiles"
-    ],
-    "security": [
-     {
-      "key": [
-       "documents:files.write"
-      ]
-     }
-    ],
-    "parameters": [
-     {
-      "name": "record",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "business",
-      "in": "query",
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "LynkOmni-Version",
-      "in": "header",
-      "schema": {
-       "type": "string",
-       "enum": [
-        "2026-12-23"
-       ]
-      }
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
-       }
-      }
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "OK",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "type": {
+           "type": "string"
+          },
+          "record_kind": {
+           "type": "string"
+          },
+          "record": {
+           "type": "string"
+          },
+          "version": {
+           "type": "integer"
+          },
+          "size": {
+           "type": "integer"
+          },
+          "sha256": {
+           "type": "string"
+          },
+          "on_hold": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "id",
+          "kind",
+          "type",
+          "record_kind",
+          "record",
+          "version",
+          "size",
+          "sha256",
+          "on_hold"
+         ]
         }
        }
       }
@@ -10564,6 +13048,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -10702,6 +13200,20 @@
       "name": "record",
       "in": "path",
       "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
       "schema": {
        "type": "string"
       }
@@ -10989,6 +13501,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -11131,6 +13657,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -11256,6 +13796,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -11321,6 +13875,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -11369,6 +13937,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -11435,6 +14017,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -11483,6 +14079,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -11549,6 +14159,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -11597,6 +14221,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -11663,6 +14301,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -11711,6 +14363,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -11854,6 +14520,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -11979,6 +14659,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -12044,6 +14738,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -12092,6 +14800,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -12235,6 +14957,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -12360,6 +15096,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -12425,6 +15175,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -12473,6 +15237,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -12539,6 +15317,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -12587,6 +15379,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -12648,6 +15454,20 @@
       "name": "record",
       "in": "path",
       "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
       "schema": {
        "type": "string"
       }
@@ -12859,6 +15679,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -13001,6 +15835,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -13126,6 +15974,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -13191,6 +16053,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -13239,6 +16115,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -13305,6 +16195,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -13353,6 +16257,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -13419,6 +16337,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -13467,6 +16399,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -13533,6 +16479,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -13581,6 +16541,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -13647,6 +16621,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -13695,6 +16683,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -13761,6 +16763,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -13809,6 +16825,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -13875,6 +16905,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -13923,6 +16967,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -14061,6 +17119,20 @@
       "name": "record",
       "in": "path",
       "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
       "schema": {
        "type": "string"
       }
@@ -14348,6 +17420,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -14413,6 +17499,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -14461,6 +17561,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -14522,6 +17636,20 @@
       "name": "record",
       "in": "path",
       "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
       "schema": {
        "type": "string"
       }
@@ -14652,6 +17780,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -14794,6 +17936,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -14919,6 +18075,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -15061,6 +18231,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -15110,6 +18294,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -15141,7 +18339,64 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "role": {
+              "type": "string"
+             },
+             "start_date": {
+              "type": "string",
+              "format": "date"
+             },
+             "branch": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "department": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "left": {
+              "type": "boolean"
+             }
+            },
+            "required": [
+             "id",
+             "kind",
+             "role",
+             "start_date",
+             "branch",
+             "department",
+             "left"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -15252,6 +18507,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -15275,7 +18544,46 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "role": {
+           "type": "string"
+          },
+          "start_date": {
+           "type": "string",
+           "format": "date"
+          },
+          "branch": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "department": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "left": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "id",
+          "kind",
+          "role",
+          "start_date",
+          "branch",
+          "department",
+          "left"
+         ]
         }
        }
       }
@@ -15377,6 +18685,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -15408,7 +18730,59 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "staff": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "half_days": {
+              "type": "integer"
+             },
+             "first_day": {
+              "type": "string",
+              "format": "date"
+             },
+             "last_day": {
+              "type": "string",
+              "format": "date"
+             },
+             "state": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "id",
+             "staff",
+             "kind",
+             "half_days",
+             "first_day",
+             "last_day",
+             "state"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -15464,17 +18838,43 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "staff": {
+          "type": "string"
+         },
+         "kind": {
+          "type": "string",
+          "enum": [
+           "annual",
+           "sick",
+           "parental",
+           "study",
+           "unpaid",
+           "public_holiday",
+           "compassionate",
+           "time_off_in_lieu"
+          ]
+         },
+         "half_days": {
+          "type": "integer"
+         },
+         "first_day": {
+          "type": "string",
+          "format": "date"
+         },
+         "last_day": {
+          "type": "string",
+          "format": "date"
+         }
+        },
+        "required": [
+         "staff",
+         "kind",
+         "half_days",
+         "first_day",
+         "last_day"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -15519,6 +18919,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -15542,83 +18956,41 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
-        }
-       }
-      }
-     },
-     "default": {
-      "$ref": "#/components/responses/Problem"
-     }
-    }
-   },
-   "patch": {
-    "operationId": "hr_leave_change",
-    "tags": [
-     "LynkHR"
-    ],
-    "security": [
-     {
-      "key": [
-       "hr:leave.write"
-      ]
-     }
-    ],
-    "parameters": [
-     {
-      "name": "record",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "business",
-      "in": "query",
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "LynkOmni-Version",
-      "in": "header",
-      "schema": {
-       "type": "string",
-       "enum": [
-        "2026-12-23"
-       ]
-      }
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
-       }
-      }
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "OK",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "staff": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "half_days": {
+           "type": "integer"
+          },
+          "first_day": {
+           "type": "string",
+           "format": "date"
+          },
+          "last_day": {
+           "type": "string",
+           "format": "date"
+          },
+          "state": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "id",
+          "staff",
+          "kind",
+          "half_days",
+          "first_day",
+          "last_day",
+          "state"
+         ]
         }
        }
       }
@@ -15643,6 +19015,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -15675,7 +19061,41 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "method": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "id",
+             "name",
+             "method"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -15731,17 +19151,26 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "method": {
+          "type": "string",
+          "enum": [
+           "list",
+           "board",
+           "agile",
+           "phased",
+           "construction",
+           "grant"
+          ]
+         }
+        },
+        "required": [
+         "name"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -15786,6 +19215,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -15809,83 +19252,23 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
-        }
-       }
-      }
-     },
-     "default": {
-      "$ref": "#/components/responses/Problem"
-     }
-    }
-   },
-   "patch": {
-    "operationId": "projects_projects_change",
-    "tags": [
-     "LynkProj"
-    ],
-    "security": [
-     {
-      "key": [
-       "projects:projects.write"
-      ]
-     }
-    ],
-    "parameters": [
-     {
-      "name": "record",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "business",
-      "in": "query",
-      "schema": {
-       "type": "string"
-      }
-     },
-     {
-      "name": "LynkOmni-Version",
-      "in": "header",
-      "schema": {
-       "type": "string",
-       "enum": [
-        "2026-12-23"
-       ]
-      }
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
-       }
-      }
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "OK",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "method": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "id",
+          "name",
+          "method"
+         ]
         }
        }
       }
@@ -15910,6 +19293,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -15942,7 +19339,64 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "project": {
+              "type": "string"
+             },
+             "title": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "priority": {
+              "type": "string"
+             },
+             "due_day": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "days": {
+              "type": "integer"
+             },
+             "waits_on": {
+              "type": "array"
+             }
+            },
+            "required": [
+             "id",
+             "project",
+             "title",
+             "state",
+             "priority",
+             "due_day",
+             "days",
+             "waits_on"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -15998,17 +19452,34 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "project": {
+          "type": "string"
+         },
+         "title": {
+          "type": "string"
+         },
+         "priority": {
+          "type": "string",
+          "enum": [
+           "low",
+           "normal",
+           "high",
+           "urgent"
+          ]
+         },
+         "due_day": {
+          "type": "integer"
+         },
+         "days": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "project",
+         "title"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -16053,6 +19524,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -16076,7 +19561,46 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "project": {
+           "type": "string"
+          },
+          "title": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "priority": {
+           "type": "string"
+          },
+          "due_day": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "days": {
+           "type": "integer"
+          },
+          "waits_on": {
+           "type": "array"
+          }
+         },
+         "required": [
+          "id",
+          "project",
+          "title",
+          "state",
+          "priority",
+          "due_day",
+          "days",
+          "waits_on"
+         ]
         }
        }
       }
@@ -16131,17 +19655,22 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "state": {
+          "type": "string",
+          "enum": [
+           "todo",
+           "doing",
+           "waiting",
+           "done",
+           "cancelled"
+          ]
+         }
+        },
+        "required": [
+         "state"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -16177,6 +19706,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -16243,6 +19786,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -16291,6 +19848,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -16357,6 +19928,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -16405,6 +19990,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -16471,6 +20070,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -16519,6 +20132,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -16585,6 +20212,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -16633,6 +20274,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -16699,6 +20354,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -16747,6 +20416,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -16813,6 +20496,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -16861,6 +20558,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -17004,6 +20715,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -17129,6 +20854,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -17194,6 +20933,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -17242,6 +20995,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -17308,6 +21075,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -17356,6 +21137,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -17422,6 +21217,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -17470,6 +21279,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -17536,6 +21359,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -17584,6 +21421,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -17650,6 +21501,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -17698,6 +21563,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -17841,6 +21720,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -17965,6 +21858,20 @@
      }
     ],
     "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
      {
       "name": "after",
       "in": "query",
@@ -18108,6 +22015,20 @@
       }
      },
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "business",
       "in": "query",
       "schema": {
@@ -18233,6 +22154,20 @@
     ],
     "parameters": [
      {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
       "name": "after",
       "in": "query",
       "schema": {
@@ -18293,6 +22228,20 @@
       "name": "record",
       "in": "path",
       "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
       "schema": {
        "type": "string"
       }
@@ -18584,6 +22533,7 @@
          "place_gone",
          "plan_needed",
          "practice_only",
+         "refused",
          "repeat_key_changed",
          "repeat_key_needed",
          "repeat_running",
@@ -18595,6 +22545,7 @@
          "unknown_scope",
          "unknown_version",
          "version_ended",
+         "wrong_fields",
          "wrong_method",
          "wrong_network"
         ]

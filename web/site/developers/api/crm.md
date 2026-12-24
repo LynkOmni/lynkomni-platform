@@ -38,15 +38,45 @@ curl "https://api.lynkomni.com/v1/crm/contacts" \
 {
   "records": [
     {
-      "id": "sample-1",
-      "made_at": 1800000000,
-      "changed_at": 1800000000,
-      "name": "Sample customer"
+      "id": "sample-4",
+      "kind": "customer",
+      "tags": [],
+      "fields": {},
+      "made_at": 1800000000
     }
   ],
   "next": null
 }
 ```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/crm/contacts" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"kind":"customer","tags":["sample"]}'
+```
+
+## crm:contacts.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| kind | text | No |
+| tags | list | No |
+| fields | object | No |
+| made_at | time | No |
+
+## crm:contacts.write
+
+| Field | Type | Optional |
+|---|---|---|
+| kind | text | No |
+| name | text | Yes |
+| email | text | Yes |
+| phone | text | Yes |
+| tags | list | Yes |
+| fields | object | Yes |
 
 ## What your server can hear about
 

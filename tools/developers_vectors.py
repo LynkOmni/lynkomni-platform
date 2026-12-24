@@ -5,6 +5,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from core import developers as D  # noqa: E402
 from core import practice as P  # noqa: E402
+from core import files as FL  # noqa: E402
+from core import api_fields as AF  # noqa: E402
+from core.money import FALLBACK_CURRENCY  # noqa: E402
 from core import agent_door as G  # noqa: E402
 from core import dev_files as F  # noqa: E402
 from core import dev_rules as U  # noqa: E402
@@ -27,6 +30,21 @@ def scopes(x):
 
 ASKED = [["pos:catalog.read", "GET", "/v1/pos/catalog"], ["pos:catalog.read", "GET", "/v1/catalog/none?x=1"], ["pos:catalog.read", "POST", "/v1/pos/catalog"], ["pos:catalog.write", "POST", "/v1/pos/catalog"], ["pos:catalog.write", "POST", "/v1/pos/catalog/sample-1"], ["pos:catalog.write", "PATCH", "/v1/pos/catalog/sample-1"], ["pos:catalog.write", "PATCH", "/v1/pos/catalog"], ["pos:catalog.write", "DELETE", "/v1/pos/catalog/sample-1"], ["stock:stock.read", "GET", "/v1/stock/stock"], ["stock:stock.read", "GET", "/v1/stock/stock/sample-3"], ["pos:catalog.write", "POST", ""]]
 CARDS = ["4111 1111 1111 1111", "4111-1111-1111-1112", "5555555555554444", "1234 5678 9012 3456", "order 378282246310005 today", "1800000000000", "4111 1111 1111 1111 9", "no number", "42"]
+def fields():
+    """What is refused by name, and what a practice shop answers: the page's copy must say the same words."""
+    W = AF.F["samples"]; inv = "invoicing:invoices.write"; l = {"quantity_thousandths": 1500, "unit_minor": 333, "discount_minor": 9}; tax = [{"kind": "sales", "rate_bp": 1800}, {"kind": "withholding", "rate_bp": 300}]
+    asks = [[k.split(" ")[0], x, k.endswith(" change")] for k, x in W.items()] + [[inv, b, False] for b in (None, [], {}, "x", {"customer": ""}, {"customer": 5, "lines": {}}, {"customer": "c", "lines": []}, {"customer": "c", "lines": [5, {}, l, {**l, "x": 1}]}, {"customer": "c", "lines": [l], "due_days": True}, {"customer": "c", "lines": [l], "taxes": [{"kind": "vat", "rate_bp": 1}]}, {"zz": 1, "a": 2})]
+    asks += [["hr:leave.write", {**W["hr:leave.write"], "first_day": d}, False] for d in ("2027-02-29", "2028-02-29", "1/2/27", "2027-2-1")] + [["pos:catalog.write", {"a": 1}, False], ["projects:tasks.write", {"state": "gone"}, True], ["pos:nothing", {}, False]]
+    pl = P.new("Shop A", T); P.reset(pl, "shop", "sample", T, "KES"); story = []
+    more = [[inv, {"customer": "sample-4", "lines": [l, {"quantity_thousandths": 2500, "unit_minor": 1001}], "taxes": tax, "due_days": 7}, None], ["invoicing:credit_notes.write", {"invoice": "sample-7", "amount_minor": 9000, "reason": "x"}, None], ["invoicing:credit_notes.write", {"invoice": "none", "amount_minor": 1, "reason": "x"}, None],
+            ["accounting:journal.draft", {"lines": [{"account": "1000", "debit_minor": 5, "credit_minor": 0}]}, None], ["documents:files.write", {**W["documents:files.write"], "data": "TVqQAAMAAAA="}, None], ["documents:files.write", {**W["documents:files.write"], "data": "a b"}, None], ["hr:leave.write", {**W["hr:leave.write"], "staff": "sample-1"}, None], ["checkout:paylinks.write", {"kind": "donation"}, None], ["checkout:paylinks.write", {"kind": "pay_link"}, None], ["checkout:paylinks.write", {"kind": "donation", "days": 91}, None]]
+    for scope, body, id_ in [[k, x, None] for k, x in W.items() if not k.endswith(" change")] + more:
+        no = AF.refused(pl, scope, body, id_)
+        if no: story.append({"scope": scope, "body": body, "refused": list(no)}); continue
+        _, r = P.make(pl, P.kind_of(scope), AF.kept(scope, body), "k1", T + 60); story.append({"scope": scope, "body": body, "answer": AF.answer(pl, scope, r, T + 60)})
+    return {"wrong": [{"args": a, "expect": AF.wrong(*a)} for a in asks], "story": story, "looks": [AF.shown(pl, r, T + 40 * 86400) for r in pl["records"]]}
+
+
 def practice():
     """One story, step by step: each step's answer and the place at the end. The page's copy must tell the same story."""
     pl, out = P.new("Shop A", T), []
@@ -116,10 +134,12 @@ def build():
          "signature": {"secrets": ["new", "a longer secret than sixty-four bytes, so that it is shortened first, as the standard says"], "at": T, "body": '{"id":"é"}', "expect": h,
                        "verify": [{"secret": s, "now": n, "header": x, "expect": D.verify_signature(s, x, '{"id":"é"}', n)} for s, n, x in (("new", T, h), ("new", T + 300, h), ("new", T + 301, h), ("old", T, h), ("new", T, ""), ("new", T, "t=x,v1=1"))]},
          "next_try": [D.next_try(T, n) for n in range(13)], "clean": [{"value": x, "expect": D.clean(x)} for x in CLEAN], "cost": [{"args": list(a), "expect": D.cost_cents(*a)} for a in COST],
-         "practice": practice(), "door": door(), "files": files(), "rules": rules(), "hub": hub(), "crossed": [{"args": list(a), "expect": D.crossed(*a)} for a in ((799, 800, 1000), (800, 999, 1000), (0, 1000, 1000), (0, 5, None))]}
+         "practice": practice(), "fields": fields(), "door": door(), "files": files(), "rules": rules(), "hub": hub(), "crossed": [{"args": list(a), "expect": D.crossed(*a)} for a in ((799, 800, 1000), (800, 999, 1000), (0, 1000, 1000), (0, 5, None))]}
     reg = {k: x for k, x in D.REG.items() if k not in ("agreed", "rule", "version")}
     reg["errors"] = {k: x[0] for k, x in D.REG["errors"].items()}                                  # the page has its own words for them, in every language
     reg["apis"] = [{"id": a["id"], "family": a["family"], "name": a["name"].removesuffix(" API"), "scopes": a["scopes"], "own": a["own_account"]} for a in D.APIS.values() if a["scopes"]]
+    c = FL.FILES["content"]
+    reg["fields"] = {**{k: AF.F[k] for k in ("gives", "takes", "changes", "answers", "inside", "samples")}, "choices": AF.CHOICES, "moves": AF.MOVES, "open_leave": AF.OPEN_LEAVE, "added_taxes": AF.ADDED_TAXES, "currency": FALLBACK_CURRENCY, "allowed": c["allowed"], "blocked": c["blocked_starts"]}
     reg["own_ways"] = billing.API_OWN_ACCOUNT
     reg["hub"] = {**{k: x for k, x in B.H.items() if k in ("kinds", "listing", "seen_by", "automatic", "people", "personal_apis", "trial", "leave", "reviews", "offers", "reports", "quality")}, "never": B.NEVER, "groups": B.GROUPS}
     calls = 0; plans = {}

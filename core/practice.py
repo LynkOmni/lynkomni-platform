@@ -40,14 +40,21 @@ def looks_like_card(text):
 
 
 def fields_problem(fields):
-    """Why these fields may not be kept, or None: plain values only, few, short, and made up."""
+    """Why these fields may not be kept, or None: few, short, whole numbers and made up; lists and the fields inside them count too."""
     if fields == {}: return "no_fields"
     if not isinstance(fields, dict) or len(fields) > P["fields"]: return "too_big"
-    for k, v in fields.items():
-        if len(k) > 60 or isinstance(v, (dict, list, float)) or (isinstance(v, str) and len(v) > P["longest_text"]): return "too_big"
-        if isinstance(v, int) and not isinstance(v, bool) and abs(v) > 2**53 - 1: return "too_big"
-        if looks_like_card(k) or (not isinstance(v, bool) and v is not None and looks_like_card(str(v))): return "practice_only"
-    return None
+    left = [P["values"]]
+    def bad(v, deep):
+        left[0] -= 1
+        if left[0] < 0 or isinstance(v, float) or deep > P["deep"]: return "too_big"
+        if isinstance(v, list): return next((w for x in v if (w := bad(x, deep + 1))), None)
+        if isinstance(v, dict): return next((w for k, x in v.items() if (w := "too_big" if len(k) > 60 else "practice_only" if looks_like_card(k) else bad(x, deep + 1))), None)
+        if isinstance(v, str) and len(v) > P["longest_text"] or isinstance(v, int) and not isinstance(v, bool) and abs(v) > 2**53 - 1: return "too_big"
+        return "practice_only" if not isinstance(v, bool) and v is not None and looks_like_card(str(v)) else None
+    return bad(fields, 0)
+def words_in(v):
+    """Every text in a record's fields, also inside its lists."""
+    return [v] if isinstance(v, str) else [w for x in (v if isinstance(v, list) else v.values()) for w in words_in(x)] if isinstance(v, (list, dict)) else []
 
 
 def make(place, kind, fields, by, t):
@@ -72,15 +79,15 @@ def change(place, id_, kind, fields, by, t):
     return None, r, names
 
 
-def page(place, kind, after=None):
+def shown(r): return {"id": r["id"], **{"made_at": r["at"], "changed_at": r["history"][-1]["at"]}, **{k: v for k, v in r["fields"].items() if k not in ("id", "made_at", "changed_at")}}
+def page(place, kind, after=None, look=shown, keep=None):
     """The records of a kind in the order they were made, a page at a time; `next` is where the following page starts."""
-    rows = [r for r in place["records"] if r["kind"] == kind]
+    rows = [r for r in place["records"] if r["kind"] == kind and (keep is None or keep(r))]
     if after is not None:
         i = next((i for i, r in enumerate(rows) if r["id"] == after), None)
         if i is None: return "not_found", None
         rows = rows[i + 1:]
-    cut = rows[:P["page"]]; return None, {"records": [shown(r) for r in cut], "next": cut[-1]["id"] if len(rows) > len(cut) else None}
-def shown(r): return {"id": r["id"], **{"made_at": r["at"], "changed_at": r["history"][-1]["at"]}, **{k: v for k, v in r["fields"].items() if k not in ("id", "made_at", "changed_at")}}
+    cut = rows[:P["page"]]; return None, {"records": [look(r) for r in cut], "next": cut[-1]["id"] if len(rows) > len(cut) else None}
 
 
 def event_of(kind, did):
@@ -116,15 +123,15 @@ def with_currency(fields, currency):
 def reset(place, sample, by, t, currency=None):
     """Empties the place, brings its clock back to today and fills it again with a sample when one is chosen. Numbers start again at 1."""
     if sample not in P["samples"]: return "sample"
-    place.update(ahead=0, n=0, records=[]); fill(place, [[k, with_currency(f, currency)] for k, f in P["samples"][sample]], by, t); return None
+    place.update(ahead=0, n=0, records=[], **({"currency": currency} if currency else {})); fill(place, [[k, with_currency(f, currency)] for k, f in P["samples"][sample]], by, t); return None
 
 
 def related(place, id_):
     """Records this one names, and records that name it: found by their numbers, whatever the field is called."""
     r = find(place, id_)
     if not r: return []
-    mine = {v for v in r["fields"].values() if isinstance(v, str)}
-    return [{"id": x["id"], "kind": x["kind"], "how": "names" if x["id"] in mine else "named_by"} for x in place["records"] if x["id"] != id_ and (x["id"] in mine or id_ in [v for v in x["fields"].values() if isinstance(v, str)])]
+    mine = set(words_in(r["fields"]))
+    return [{"id": x["id"], "kind": x["kind"], "how": "names" if x["id"] in mine else "named_by"} for x in place["records"] if x["id"] != id_ and (x["id"] in mine or id_ in words_in(x["fields"]))]
 
 
 def problems():

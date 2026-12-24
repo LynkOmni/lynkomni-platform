@@ -8636,5 +8636,8 @@
  "dp_why_place_gone": "This practice place is gone. Choose another one.",
  "dp_why_practice_only": "This looks like a real card number. Practice places take made-up data only.",
  "dp_why_too_big": "This is more than a practice place holds. Send fewer or shorter fields.",
- "dp_empty_place": "This place is empty."
+ "dp_empty_place": "This place is empty.",
+ "dp_x_wrong_fields": "Some fields are missing, wrong or not known here. Look at the list of fields of this permission.",
+ "dp_x_refused": "The service itself said no. Read its reason and change the request.",
+ "dp_why_wrong_fields": "Some fields are missing, wrong or not known here. Look at the list of fields of this permission."
 }

@@ -5,7 +5,7 @@ only waits, and is done, with that person's yes, once, by the front door itself.
 limits hold for an agent like for any app, and the key works nowhere else. Every call is logged by tool and outcome, never with what
 was in it; a change that waits keeps its fields only until it is answered or its time is over."""
 import json, time
-from core import agent_door as G, developers as D, practice as P
+from core import agent_door as G, api_fields as F, developers as D, practice as P
 from core.secrethash import lookup_digest
 
 
@@ -68,8 +68,9 @@ class AgentDoor:
         return G.tools(sorted(scopes), a["level"]) if a["state"] == "on" else {}
     def _note(s, a, t, tool, outcome, why="", record=None, hidden=0, signs=0):
         s.db.execute("insert into dv_agent_log values(?,?,?,?,?,?,?,?)", (a["agent"], t, tool, outcome, why, record, hidden, signs)); s.db.commit()
-    def _no(s, a, t, tool, code):
-        s._note(a, t, tool, "refused", code); e = D.REG["errors"][code]; return {"ok": False, "code": code, "message": e[1], "fix": e[2]}
+    def _no(s, a, t, tool, code, detail=()):
+        s._note(a, t, tool, "refused", code); e = D.ApiError(code, detail=detail).body("")["error"]; return {"ok": False, "code": code, "message": e["message"], "fix": e["fix"]}
+    def _scope(s, a, tool): return G.tools(json.loads(s.db.execute("select scopes from dv_keys where key_id=?", (a["agent"],)).fetchone()[0]), a["level"])[tool][1]
     def _send(s, a, tool, args, t, repeat=None):
         _, scope, method = G.tools(json.loads(s.db.execute("select scopes from dv_keys where key_id=?", (a["agent"],)).fetchone()[0]), a["level"])[tool]
         return s.dev.call(None, scope, a["business"], method, G.path_of(scope, args), args.get("fields"), repeat, now=t, door=a["agent"])
@@ -82,7 +83,8 @@ class AgentDoor:
             s._note(a, t, tool, "done"); return {"ok": True, "data": {"number": args["number"], "state": w[0], **({"answer": json.loads(w[1])} if w[1] else {})}}
         if tool.endswith(("_make", "_change")):
             why = P.fields_problem(args["fields"]); why = "never_here" if why == "practice_only" and a["business"] else why       # a card number never comes through an agent
-            if why: return s._no(a, t, tool, why)
+            bad = [] if why else F.wrong(s._scope(a, tool), args["fields"], tool.endswith("_change"))      # the person is never asked about a request that could not work
+            if why or bad: return s._no(a, t, tool, why or "wrong_fields", bad)
             if s.db.execute("select count(*) from dv_agent_waits where agent=? and state='waiting'", (a["agent"],)).fetchone()[0] >= G.A["waiting_at_once"]: return s._no(a, t, tool, "agent_waits")
             n = s.db.execute("select coalesce(max(n),0)+1 from dv_agent_waits where agent=?", (a["agent"],)).fetchone()[0]
             s.db.execute("insert into dv_agent_waits values(?,?,?,?,?,?,?)", (a["agent"], n, tool, json.dumps(args, ensure_ascii=False), "waiting", t, None)); s._note(a, t, tool, "waiting", "", args.get("record"))

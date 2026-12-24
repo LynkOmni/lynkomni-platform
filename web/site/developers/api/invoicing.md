@@ -30,17 +30,75 @@ curl "https://api.lynkomni.com/v1/invoicing/invoices" \
 {
   "records": [
     {
-      "id": "sample-1",
-      "made_at": 1800000000,
-      "changed_at": 1800000000,
+      "id": "sample-7",
+      "number": "P1",
       "customer": "sample-4",
-      "sale": "sample-5",
-      "total_minor": 9000
+      "state": "issued",
+      "currency": "USD",
+      "net_minor": 9000,
+      "tax_minor": 0,
+      "total_minor": 9000,
+      "paid_minor": 0,
+      "credited_minor": 0,
+      "owed_minor": 9000,
+      "issued_at": 1800000000,
+      "due_at": 1801209600
     }
   ],
   "next": null
 }
 ```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/invoicing/invoices" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"customer":"sample-4","lines":[{"quantity_thousandths":2000,"unit_minor":1250}]}'
+```
+
+## invoicing:invoices.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| number | text | No |
+| customer | text | No |
+| state | text | No |
+| currency | text | No |
+| net_minor | money | No |
+| tax_minor | money | No |
+| total_minor | money | No |
+| paid_minor | money | No |
+| credited_minor | money | No |
+| owed_minor | money | No |
+| issued_at | time | No |
+| due_at | time | No |
+
+## invoicing:invoices.write
+
+| Field | Type | Optional |
+|---|---|---|
+| customer | text | No |
+| lines | list | No |
+| due_days | whole | Yes |
+| taxes | list | Yes |
+
+## invoicing:invoices.write lines
+
+| Field | Type | Optional |
+|---|---|---|
+| quantity_thousandths | whole | No |
+| unit_minor | money | No |
+| discount_minor | money | Yes |
+
+## invoicing:credit_notes.write
+
+| Field | Type | Optional |
+|---|---|---|
+| invoice | text | No |
+| amount_minor | money | No |
+| reason | text | No |
 
 ## What your server can hear about
 

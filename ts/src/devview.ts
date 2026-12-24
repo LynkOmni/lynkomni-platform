@@ -16,6 +16,7 @@ import { LiveFiles } from "./devfile.js";
 import { LiveRules, duMayDo } from "./devauto.js";
 import type { DevRule, DevRun } from "./devauto.js";
 import type { DfNotice, DfPlan, DfStep } from "./devfile.js";
+import { devSample } from "./devfields.js";
 import { devKind, devKindRule, devTyped, devTypedBack, devWithCurrency } from "./devplaces.js";
 import type { DevAnswer, DevApp, DevDone, DevEnv, DevHook, DevRole, DevSend, DevSpot } from "./devlive.js";
 import { noticeHtml } from "./errorbox.js";
@@ -50,6 +51,8 @@ export class DpView {
   private get mine(): DevApp[] { return this.X.apps.filter((a) => this.X.role(a, DP_ME) !== null); }
   t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   /** A made-up record of a kind, in the business's own money. */
+  /** A body the permission takes: the register's ready sample, or a few made-up fields where no list is published yet. */
+  private bodyFor(scope: string): Record<string, unknown> { return devSample(scope) ?? this.madeUp(devKind(scope) ?? ""); }
   private madeUp(kind: string): Record<string, unknown> { return devWithCurrency(DP_MADE[kind] ?? { note: "Sample" }, this.c.currency()); }
   get X(): LiveDev { return (this.E ??= new LiveDev(() => Math.floor(Date.parse(`${this.c.today}T09:00:00Z`) / 1000) + this.skip)); }
   get app(): DevApp | undefined { const l = this.mine; return l.find((a) => a.id === this.open) ?? l[0]; }
@@ -121,7 +124,7 @@ export class DpView {
   }
   /** The fields of the request, typed in the shared table; a new permission starts with a made-up record. */
   private fields(scope: string): DataGrid {
-    if (this.tryFor !== scope) { this.tryFor = scope; this.g = new DataGrid("tryf", [{ key: "name", label: "of_col_field", kind: "text", eg: "price_minor" }, { key: "value", label: "of_col_value", kind: "text", eg: "1800" }], 0); this.g.rows = Object.entries(this.madeUp(devKind(scope) ?? "")).map(([name, v]) => ({ name, value: devTypedBack(v) })); }
+    if (this.tryFor !== scope) { this.tryFor = scope; this.g = new DataGrid("tryf", [{ key: "name", label: "of_col_field", kind: "text", eg: "price_minor" }, { key: "value", label: "of_col_value", kind: "text", eg: "1800" }], 0); this.g.rows = Object.entries(this.bodyFor(scope)).map(([name, v]) => ({ name, value: devTypedBack(v) })); }
     return this.g;
   }
   private typed(scope: string): Record<string, unknown> { return Object.fromEntries(this.fields(scope).filled().filter((r) => r["name"]!.trim()).map((r) => [r["name"]!.trim(), devTyped(r["value"]!.trim())])); }
@@ -130,7 +133,7 @@ export class DpView {
     if (lang === "JavaScript") return `const answer = await ${DP_FETCH}(${JSON.stringify(url)}, {\n  method: "${m}",\n  headers: { Authorization: "Bearer ${k}"${once ? `, "Idempotency-Key": "${rep}"` : ""} }${r.write ? `,\n  body: JSON.stringify(${json})` : ""}\n});\nconsole.log(answer.status, await answer.json());`;
     if (lang === "Python") return `import requests\n\nanswer = requests.request(\n    "${m}", ${JSON.stringify(url)},\n    headers={"Authorization": "Bearer ${k}"${once ? `, "Idempotency-Key": "${rep}"` : ""}},${r.write ? `\n    json={${Object.entries(r.body!).map(([n, v]) => `${JSON.stringify(n)}: ${v === true ? "True" : v === false ? "False" : v === null ? "None" : JSON.stringify(v)}`).join(", ")}},` : ""}\n)\nprint(answer.status_code, answer.json())`;
     if (lang === "PHP") return `$c = curl_init('${url}');\ncurl_setopt_array($c, [\n  CURLOPT_CUSTOMREQUEST => "${m}",\n  CURLOPT_RETURNTRANSFER => true,\n  CURLOPT_HTTPHEADER => ["Authorization: Bearer ${k}"${once ? `, "Idempotency-Key: ${rep}"` : ""}],${r.write ? `\n  CURLOPT_POSTFIELDS => '${json.replace(/[\\']/g, "\\$&")}',` : ""}\n]);\necho curl_exec($c);`;
-    if (lang === "lynkdev") return `lynkdev ${m.toLowerCase()} ${dpShell(decodeURIComponent(r.path))}${Object.entries(r.body ?? {}).map(([n, v]) => ` ${dpShell(`${n}=${typeof v === "string" && devTyped(v) !== v ? "=" : ""}${String(v)}`)}`).join("")}`;
+    if (lang === "lynkdev") return `lynkdev ${m.toLowerCase()} ${dpShell(decodeURIComponent(r.path))}${Object.entries(r.body ?? {}).map(([n, v]) => ` ${dpShell(`${n}=${typeof v === "string" && devTyped(v) !== v ? "=" : ""}${typeof v === "string" ? v : devTypedBack(v)}`)}`).join("")}`;
     return `curl -X ${m} "${url}" \\\n  -H "Authorization: Bearer ${k}"${once ? ` \\\n  -H "Idempotency-Key: ${rep}"` : ""}${r.write ? ` \\\n  -d '${json.replace(/'/g, "'\\''")}'` : ""}`;
   }
   private tryPage(a: DevApp): string {
@@ -222,10 +225,10 @@ export class DpView {
     if (k.ok) { X.call(k.key, "pos:sales.read", shop); X.call(k.key, "stock:stock.read", shop); X.call(k.key, "invoicing:invoices.read", shop); X.call(k.key, "pos:sales.read", DP_SHOPS[1]!.id); }
     X.happened(shop, "SaleRecorded", "sample-sale-1", "ev1");
     const p = X.newPlace(a.id, DP_ME, "Corner Shop practice"); X.addHook(a.id, DP_ME, "test", ["https:", "", "practice.tillreports.example.com", "lynkomni"].join("/"), ["InvoiceIssued", "SaleRecorded"]);
-    const pk = X.newKey(a.id, DP_ME, "test", false, { place: p.ok ? p.place.id : null }); if (pk.ok) { this.skip++; X.call(pk.key, "invoicing:invoices.write", "", "POST", devWithCurrency({ customer: "sample-4", sale: "sample-6", total_minor: 6000 }, this.c.currency()), "sample-invoice"); X.call(pk.key, "invoicing:invoices.read", "", "GET", null, "", undefined, "/v1/invoices/sample-8"); }
-    if (p.ok) { const g = this.door.make(a.id, DP_ME, "Sales helper", ["pos:sales.read", "invoicing:invoices.read", "invoicing:invoices.write"], "ask", p.place.id); if (g.ok) { const x = { a, g: g.agent }; this.door.use(x, "pos_sales_list", {}); this.door.use(x, "invoicing_invoices_make", { fields: this.madeUp("invoicing.invoices") }); } }
+    const pk = X.newKey(a.id, DP_ME, "test", false, { place: p.ok ? p.place.id : null }); if (pk.ok) { this.skip++; X.call(pk.key, "invoicing:invoices.write", "", "POST", { customer: "sample-4", lines: [{ quantity_thousandths: 3000, unit_minor: 2000 }] }, "sample-invoice"); X.call(pk.key, "invoicing:invoices.read", "", "GET", null, "", undefined, "/v1/invoices/sample-10"); }
+    if (p.ok) { const g = this.door.make(a.id, DP_ME, "Sales helper", ["pos:sales.read", "invoicing:invoices.read", "invoicing:invoices.write"], "ask", p.place.id); if (g.ok) { const x = { a, g: g.agent }; this.door.use(x, "pos_sales_list", {}); this.door.use(x, "invoicing_invoices_make", { fields: this.bodyFor("invoicing:invoices.write") }); } }
     if (p.ok) {
-      const rk = X.newKey(a.id, DP_ME, "test", false, { place: p.place.id }), doc = { name: "Bill each sale", when: "SaleRecorded", do: "invoicing:invoices.write", how: "make", fields: devWithCurrency({ sale: "{record}", total_minor: 2500 }, this.c.currency()) };
+      const rk = X.newKey(a.id, DP_ME, "test", false, { place: p.place.id }), doc = { name: "Bill each sale", when: "SaleRecorded", do: "invoicing:invoices.write", how: "make", fields: { ...devSample("invoicing:invoices.write")!, customer: "{record}" } };
       if (rk.ok) this.rules.make(a.id, DP_ME, rk.id, doc); if (k.ok) this.rules.make(a.id, DP_ME, k.id, doc);
       this.skip++; X.happenIn(a.id, DP_ME, p.place.id, "pos.sales", this.madeUp("pos.sales")); this.rules.run();
     }
@@ -251,7 +254,7 @@ export class DpView {
   /** What the agent does here is what an AI tool does through its door. */
   private agentDoes(a: DevApp, what: "_list" | "_make"): void {
     const g = this.agentOf(a); if (!g) return; this.skip++; const x = { a, g }, t = [...this.door.tools(x).values()].find((y) => y.tool.name.endsWith(what)); if (!t) return;
-    this.agentSaid = this.door.use(x, t.tool.name, what === "_list" ? {} : { fields: this.madeUp(devKind(t.scope) ?? "") });
+    this.agentSaid = this.door.use(x, t.tool.name, what === "_list" ? {} : { fields: this.bodyFor(t.scope) });
   }
   // ---- the app's own automations
   private L: LiveRules | null = null;
@@ -259,7 +262,7 @@ export class DpView {
   private rg = new DataGrid("rulef", [], 0); private ruleFor = "";
   /** The fields it sends; a new one starts with the number of the record that started it. */
   private ruleGrid(scope: string): DataGrid {
-    if (this.ruleFor !== scope) { this.ruleFor = scope; this.rg = new DataGrid("rulef", [{ key: "name", label: "of_col_field", kind: "text", eg: "price_minor" }, { key: "value", label: "of_col_value", kind: "text", eg: "{record}" }], 0); this.rg.rows = Object.entries({ about: "{record}", ...this.madeUp(devKind(scope) ?? "") }).slice(0, 3).map(([name, v]) => ({ name, value: devTypedBack(v) })); }
+    if (this.ruleFor !== scope) { this.ruleFor = scope; this.rg = new DataGrid("rulef", [{ key: "name", label: "of_col_field", kind: "text", eg: "price_minor" }, { key: "value", label: "of_col_value", kind: "text", eg: "{record}" }], 0); this.rg.rows = Object.entries(devSample(scope) ? { ...this.bodyFor(scope), ...(scope === "invoicing:invoices.write" ? { customer: "{record}" } : {}) } : { about: "{record}", ...this.madeUp(devKind(scope) ?? "") }).slice(0, 5).map(([name, v]) => ({ name, value: devTypedBack(v) })); }
     return this.rg;
   }
   private ruleCode(s: string): string { return `<code dir="ltr" data-names="off">${dpEsc(s)}</code>`; }

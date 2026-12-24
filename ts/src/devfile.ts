@@ -4,6 +4,7 @@
 import { DEVELOPERS } from "./developers.generated.js";
 import { DEV_EVENTS, devApi, devDestination, devEndpointProblem, devMay, devScopes, devWrites } from "./devrules.js";
 import { devFieldsProblem } from "./devplaces.js";
+import { devWrong } from "./devfields.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 import type { DevApp, DevDone, DevEnv, DevWhy, LiveDev } from "./devlive.js";
 
@@ -94,7 +95,7 @@ export function dbLines(text: string): { rows: DbRow[]; problems: [number, strin
     const act = d["do"], m = /^([a-z]+)\/([a-z_]+)$/.exec(typeof d["in"] === "string" ? d["in"] : ""); if (act !== "read" && act !== "make" && act !== "change") { bad.push([line, "do"]); continue; }
     const s = m ? devApi(m[1]!)?.scopes.find((y) => y.slice(0, y.lastIndexOf(".")) === m[2] && devWrites(`${m[1]}:${y}`) === (act !== "read")) : undefined; if (!m || !s) { bad.push([line, "in"]); continue; }
     const rec = d["record"] ?? null; if ((rec === null) !== (act === "make") || (rec !== null && !(typeof rec === "string" && /^[\w.:-]{1,80}$/.test(rec)))) { bad.push([line, "record"]); continue; }
-    const why = act === "read" ? ("fields" in d ? "fields" : null) : devFieldsProblem(d["fields"] ?? {}); if (why) { bad.push([line, why]); continue; }
+    const why = act === "read" ? ("fields" in d ? "fields" : null) : devFieldsProblem(d["fields"] ?? {}) ?? (devWrong(`${m[1]}:${s}`, d["fields"], act === "change")?.length ? "wrong_fields" : null); if (why) { bad.push([line, why]); continue; }
     rows.push({ line, ref, scope: `${m[1]}:${s}`, method: act === "read" ? "GET" : act === "make" ? "POST" : "PATCH", path: `/v1/${m[0]}${rec ? `/${String(rec)}` : ""}`, fields: (d["fields"] as Record<string, unknown> | undefined) ?? null });
   }
   return { rows, problems: bad };

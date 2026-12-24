@@ -2,7 +2,7 @@
 as ts/src/devauto.ts (shared cases: contract/vectors/developers.v1.json rules). An automation starts from one event, does one thing, never
 touches money, cards, votes, identity or a person's work, and can never start itself, also not through another one of the same app."""
 import re
-from core import developers as D, practice as P
+from core import api_fields as F, developers as D, practice as P
 
 R = D.REG["rules"]
 MARK = re.compile(r"\{([^{}]*)\}")
@@ -33,13 +33,15 @@ def problem(rule, scopes, others=()):
     kind = P.kind_of(rule["do"])
     if rule["how"] == "change" and (kind not in kinds_of(rule["when"]) or P.P["kinds"].get(kind, {}).get("fixed")): return "rule_same"
     f = rule.get("fields")
-    if P.fields_problem(f) or any(m not in ("record", "event") for v in f.values() if isinstance(v, str) for m in MARK.findall(v)): return "rule_fields"
+    if P.fields_problem(f) or any(m not in ("record", "event") for v in P.words_in(f) for m in MARK.findall(v)): return "rule_fields"
+    if P.fields_problem(f) or F.wrong(rule["do"], f, rule["how"] == "change"): return "rule_fields"      # an automation whose request would always be refused is never made
     return "rule_loop" if loops(rule, others) else None
 
 
 def body(fields, record, event):
     """The fields it sends: {record} becomes the number of the record that started it, {event} the number of what happened."""
-    return {k: MARK.sub(lambda m: {"record": record, "event": event}[m.group(1)], v) if isinstance(v, str) else v for k, v in fields.items()}
+    put = lambda v: MARK.sub(lambda m: {"record": record, "event": event}[m.group(1)], v) if isinstance(v, str) else [put(x) for x in v] if isinstance(v, list) else {k: put(x) for k, x in v.items()} if isinstance(v, dict) else v
+    return put(fields)
 def path_of(rule, record):
     api, _, name = rule["do"].partition(":"); return f"/v1/{api}/{name.rsplit('.', 1)[0]}" + (f"/{record}" if rule["how"] == "change" else "")
 def next_wait(tries): return R["waits_s"][tries - 1] if tries <= len(R["waits_s"]) else None

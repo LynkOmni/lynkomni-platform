@@ -3,7 +3,8 @@
  *  the front door; a live one only for a business that allowed exactly that one. Money, cards, votes and people's work are never touched. */
 import { DEVELOPERS } from "./developers.generated.js";
 import { DEV_EVENTS, devMay, devWrites } from "./devrules.js";
-import { devFieldsProblem, devKind, devKindRule, devKnownKind } from "./devplaces.js";
+import { devFieldsProblem, devKind, devKindRule, devKnownKind, devWordsIn } from "./devplaces.js";
+import { devWrong } from "./devfields.js";
 import type { DevFields } from "./devplaces.js";
 import type { DevApp, DevDone, LiveDev } from "./devlive.js";
 
@@ -28,10 +29,13 @@ export function duProblem(r: DevRuleDoc, scopes: readonly string[], others: read
   if (!e || !scopes.includes(`${e.api}:${e.scope}`)) return "events"; if (DU_NEVER.includes(r.do)) return "rule_never";
   if (!scopes.includes(r.do) || !duMayDo(r.do)) return "scopes"; if (r.how !== "make" && r.how !== "change") return "rule_same";
   const kind = devKind(r.do)!; if (r.how === "change" && (!duKinds(r.when).includes(kind) || devKindRule(kind).fixed)) return "rule_same";
-  if (devFieldsProblem(r.fields) || Object.values(r.fields).some((v) => typeof v === "string" && [...v.matchAll(/\{([^{}]*)\}/g)].some((m) => m[1] !== "record" && m[1] !== "event"))) return "rule_fields";
+  if (devFieldsProblem(r.fields) || devWordsIn(r.fields).some((v) => [...v.matchAll(/\{([^{}]*)\}/g)].some((m) => m[1] !== "record" && m[1] !== "event")) || devWrong(r.do, r.fields, r.how === "change")?.length) return "rule_fields";
   return duLoops(r, others) ? "rule_loop" : null;
 }
-export const duBody = (f: DevFields, record: string, event: string): DevFields => Object.fromEntries(Object.entries(f).map(([k, v]) => [k, typeof v === "string" ? v.replace(/\{([^{}]*)\}/g, (_, m: string) => (m === "record" ? record : event)) : v]));
+export const duBody = (f: DevFields, record: string, event: string): DevFields => {
+  const put = (v: unknown): unknown => (typeof v === "string" ? v.replace(/\{([^{}]*)\}/g, (_, m: string) => (m === "record" ? record : event)) : Array.isArray(v) ? v.map(put) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, put(x)])) : v);
+  return put(f) as DevFields;
+};
 export const duPath = (r: DevRuleDoc, record: string): string => { const [api = "", n = ""] = r.do.split(":"); return `/v1/${api}/${n.slice(0, n.lastIndexOf("."))}${r.how === "change" ? `/${record}` : ""}`; };
 export const duWait = (tries: number): number | null => DU.waits_s[tries - 1] ?? null;
 

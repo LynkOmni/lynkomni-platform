@@ -242,6 +242,7 @@ Read next: https://lynkomni.com/developers/docs/permissions.md https://lynkomni.
 | place_gone | 404 | The practice place of this key is gone. Make a key for another place. |
 | plan_needed | 402 | The plan does not include this. Move to a plan that includes it. |
 | practice_only | 422 | This looks like a real card number. Practice places take made-up data only. |
+| refused | 422 | The service itself said no. Read its reason and change the request. |
 | repeat_key_changed | 409 | This Idempotency-Key was used for another request. Use a new value. |
 | repeat_key_needed | 400 | A request that makes something needs an Idempotency-Key. Send a new value each time. |
 | repeat_running | 409 | The first request with this Idempotency-Key is still running. Try again in a moment. |
@@ -253,6 +254,7 @@ Read next: https://lynkomni.com/developers/docs/permissions.md https://lynkomni.
 | unknown_scope | 400 | This API has no such permission. Choose one from the list. |
 | unknown_version | 400 | There is no such version. Choose one from the list. |
 | version_ended | 410 | This version has ended. Move to the current version. |
+| wrong_fields | 422 | Some fields are missing, wrong or not known here. Look at the list of fields of this permission. |
 | wrong_method | 405 | At this address, GET reads, POST makes and PATCH changes a record. |
 | wrong_network | 403 | The key is not allowed from this network. Add the address to the key. |
 
@@ -378,15 +380,70 @@ curl "https://api.lynkomni.com/v1/pos/catalog" \
   "records": [
     {
       "id": "sample-1",
-      "made_at": 1800000000,
-      "changed_at": 1800000000,
       "name": "Sample coffee 250 g",
-      "price_minor": 4500
+      "unit": "each",
+      "price_minor": 4500,
+      "currency": "USD",
+      "barcode": null,
+      "sku": null,
+      "tracks_stock": true,
+      "archived": false,
+      "changed_at": 1800000000
     }
   ],
   "next": null
 }
 ```
+
+## pos:catalog.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| unit | text | No |
+| price_minor | money | No |
+| currency | text | No |
+| barcode | text | Yes |
+| sku | text | Yes |
+| tracks_stock | yesno | No |
+| archived | yesno | No |
+| changed_at | time | No |
+
+## pos:sales.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| made_at | time | No |
+| currency | text | No |
+| total_minor | money | No |
+| tax_minor | money | No |
+| discount_minor | money | No |
+| returned_minor | money | No |
+| voided | yesno | No |
+| lines | list | No |
+
+## pos:sales.read lines
+
+| Field | Type | Optional |
+|---|---|---|
+| product | text | No |
+| quantity_thousandths | whole | No |
+| unit_minor | money | No |
+| total_minor | money | No |
+
+## pos:shifts.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| currency | text | No |
+| opened_at | time | Yes |
+| closed_at | time | Yes |
+| float_minor | money | Yes |
+| counted_minor | money | Yes |
+| expected_minor | money | Yes |
 
 ## What your server can hear about
 
@@ -424,12 +481,50 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/accounting/books | accounting:books.read |
 | GET /v1/accounting/books/{record} | accounting:books.read |
 | POST /v1/accounting/journal | accounting:journal.draft |
-| PATCH /v1/accounting/journal/{record} | accounting:journal.draft |
 
 ```
 curl "https://api.lynkomni.com/v1/accounting/books" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/accounting/journal" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"lines":[{"account":"1000","debit_minor":2500,"credit_minor":0},{"account":"4000","debit_minor":0,"credit_minor":2500}]}'
+```
+
+## accounting:books.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| kind | text | No |
+| lines | list | No |
+
+## accounting:books.read lines
+
+| Field | Type | Optional |
+|---|---|---|
+| account | text | No |
+| debit_minor | money | No |
+| credit_minor | money | No |
+
+## accounting:journal.draft
+
+| Field | Type | Optional |
+|---|---|---|
+| lines | list | No |
+| date | day | Yes |
+
+## accounting:journal.draft lines
+
+| Field | Type | Optional |
+|---|---|---|
+| account | text | No |
+| debit_minor | money | No |
+| credit_minor | money | No |
 
 ## What your server can hear about
 
@@ -476,17 +571,75 @@ curl "https://api.lynkomni.com/v1/invoicing/invoices" \
 {
   "records": [
     {
-      "id": "sample-1",
-      "made_at": 1800000000,
-      "changed_at": 1800000000,
+      "id": "sample-7",
+      "number": "P1",
       "customer": "sample-4",
-      "sale": "sample-5",
-      "total_minor": 9000
+      "state": "issued",
+      "currency": "USD",
+      "net_minor": 9000,
+      "tax_minor": 0,
+      "total_minor": 9000,
+      "paid_minor": 0,
+      "credited_minor": 0,
+      "owed_minor": 9000,
+      "issued_at": 1800000000,
+      "due_at": 1801209600
     }
   ],
   "next": null
 }
 ```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/invoicing/invoices" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"customer":"sample-4","lines":[{"quantity_thousandths":2000,"unit_minor":1250}]}'
+```
+
+## invoicing:invoices.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| number | text | No |
+| customer | text | No |
+| state | text | No |
+| currency | text | No |
+| net_minor | money | No |
+| tax_minor | money | No |
+| total_minor | money | No |
+| paid_minor | money | No |
+| credited_minor | money | No |
+| owed_minor | money | No |
+| issued_at | time | No |
+| due_at | time | No |
+
+## invoicing:invoices.write
+
+| Field | Type | Optional |
+|---|---|---|
+| customer | text | No |
+| lines | list | No |
+| due_days | whole | Yes |
+| taxes | list | Yes |
+
+## invoicing:invoices.write lines
+
+| Field | Type | Optional |
+|---|---|---|
+| quantity_thousandths | whole | No |
+| unit_minor | money | No |
+| discount_minor | money | Yes |
+
+## invoicing:credit_notes.write
+
+| Field | Type | Optional |
+|---|---|---|
+| invoice | text | No |
+| amount_minor | money | No |
+| reason | text | No |
 
 ## What your server can hear about
 
@@ -543,15 +696,45 @@ curl "https://api.lynkomni.com/v1/crm/contacts" \
 {
   "records": [
     {
-      "id": "sample-1",
-      "made_at": 1800000000,
-      "changed_at": 1800000000,
-      "name": "Sample customer"
+      "id": "sample-4",
+      "kind": "customer",
+      "tags": [],
+      "fields": {},
+      "made_at": 1800000000
     }
   ],
   "next": null
 }
 ```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/crm/contacts" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"kind":"customer","tags":["sample"]}'
+```
+
+## crm:contacts.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| kind | text | No |
+| tags | list | No |
+| fields | object | No |
+| made_at | time | No |
+
+## crm:contacts.write
+
+| Field | Type | Optional |
+|---|---|---|
+| kind | text | No |
+| name | text | Yes |
+| email | text | Yes |
+| phone | text | Yes |
+| tags | list | Yes |
+| fields | object | Yes |
 
 ## What your server can hear about
 
@@ -603,16 +786,24 @@ curl "https://api.lynkomni.com/v1/stock/stock" \
 {
   "records": [
     {
-      "id": "sample-1",
-      "made_at": 1800000000,
-      "changed_at": 1800000000,
-      "product": "sample-1",
-      "quantity_thousandths": 40000
+      "id": "sample-3",
+      "quantity_thousandths": 40000,
+      "below_nothing": false,
+      "changed_at": 1800000000
     }
   ],
   "next": null
 }
 ```
+
+## stock:stock.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| quantity_thousandths | whole | No |
+| below_nothing | yesno | No |
+| changed_at | time | No |
 
 ## What your server can hear about
 
@@ -819,6 +1010,37 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/checkout/paylinks" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/checkout/paylinks" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"kind":"pay_link","amount_minor":2500}'
+```
+
+## checkout:paylinks.write
+
+| Field | Type | Optional |
+|---|---|---|
+| kind | text | No |
+| amount_minor | money | Yes |
+| days | whole | Yes |
+| ref | text | Yes |
+
+## checkout:paylinks.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| kind | text | No |
+| currency | text | No |
+| total_minor | money | Yes |
+| paid_minor | money | No |
+| state | text | No |
+| made_at | time | No |
+| ends_at | time | No |
+| ref | text | Yes |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
@@ -1386,7 +1608,6 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/documents/files | documents:files.read |
 | GET /v1/documents/files/{record} | documents:files.read |
 | POST /v1/documents/files | documents:files.write |
-| PATCH /v1/documents/files/{record} | documents:files.write |
 | GET /v1/documents/documents | documents:documents.read |
 | GET /v1/documents/documents/{record} | documents:documents.read |
 | POST /v1/documents/documents | documents:documents.write |
@@ -1398,6 +1619,37 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/documents/files" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/documents/files" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"record_kind":"invoice","record":"sample-7","kind":"receipt","data":"U2FtcGxlIHJlY2VpcHQ="}'
+```
+
+## documents:files.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| kind | text | No |
+| type | text | No |
+| record_kind | text | No |
+| record | text | No |
+| version | whole | No |
+| size | whole | No |
+| sha256 | text | No |
+| on_hold | yesno | No |
+
+## documents:files.write
+
+| Field | Type | Optional |
+|---|---|---|
+| record_kind | text | No |
+| record | text | No |
+| kind | text | No |
+| data | text | No |
 
 ## What your server can hear about
 
@@ -1732,12 +1984,72 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/hr/leave | hr:leave.read |
 | GET /v1/hr/leave/{record} | hr:leave.read |
 | POST /v1/hr/leave | hr:leave.write |
-| PATCH /v1/hr/leave/{record} | hr:leave.write |
 
 ```
 curl "https://api.lynkomni.com/v1/hr/staff" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## Answer
+
+```json
+{
+  "records": [
+    {
+      "id": "sample-9",
+      "kind": "permanent",
+      "role": "cashier",
+      "start_date": "2027-01-15",
+      "branch": null,
+      "department": null,
+      "left": false
+    }
+  ],
+  "next": null
+}
+```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/hr/leave" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"staff":"sample-9","kind":"annual","half_days":2,"first_day":"2027-03-01","last_day":"2027-03-01"}'
+```
+
+## hr:staff.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| kind | text | No |
+| role | text | No |
+| start_date | day | No |
+| branch | text | Yes |
+| department | text | Yes |
+| left | yesno | No |
+
+## hr:leave.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| staff | text | No |
+| kind | text | No |
+| half_days | whole | No |
+| first_day | day | No |
+| last_day | day | No |
+| state | text | No |
+
+## hr:leave.write
+
+| Field | Type | Optional |
+|---|---|---|
+| staff | text | No |
+| kind | text | No |
+| half_days | whole | No |
+| first_day | day | No |
+| last_day | day | No |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
@@ -1765,7 +2077,6 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/projects/projects | projects:projects.read |
 | GET /v1/projects/projects/{record} | projects:projects.read |
 | POST /v1/projects/projects | projects:projects.write |
-| PATCH /v1/projects/projects/{record} | projects:projects.write |
 | GET /v1/projects/tasks | projects:tasks.read |
 | GET /v1/projects/tasks/{record} | projects:tasks.read |
 | POST /v1/projects/tasks | projects:tasks.write |
@@ -1777,6 +2088,67 @@ This API answers in practice today. Real businesses follow when the APIs open.
 curl "https://api.lynkomni.com/v1/projects/projects" \
   -H "Authorization: Bearer $LYNKOMNI_KEY"
 ```
+
+## Answer
+
+```json
+{
+  "records": [
+    {
+      "id": "sample-8",
+      "name": "Sample project",
+      "method": "list"
+    }
+  ],
+  "next": null
+}
+```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/projects/projects" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"name":"Sample project"}'
+```
+
+## projects:projects.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| method | text | No |
+
+## projects:projects.write
+
+| Field | Type | Optional |
+|---|---|---|
+| name | text | No |
+| method | text | Yes |
+
+## projects:tasks.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| project | text | No |
+| title | text | No |
+| state | text | No |
+| priority | text | No |
+| due_day | whole | Yes |
+| days | whole | No |
+| waits_on | list | No |
+
+## projects:tasks.write
+
+| Field | Type | Optional |
+|---|---|---|
+| project | text | No |
+| title | text | No |
+| priority | text | Yes |
+| due_day | whole | Yes |
+| days | whole | Yes |
 
 ## What your server can hear about
 

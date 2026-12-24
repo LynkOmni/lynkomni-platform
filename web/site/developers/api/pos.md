@@ -39,15 +39,70 @@ curl "https://api.lynkomni.com/v1/pos/catalog" \
   "records": [
     {
       "id": "sample-1",
-      "made_at": 1800000000,
-      "changed_at": 1800000000,
       "name": "Sample coffee 250 g",
-      "price_minor": 4500
+      "unit": "each",
+      "price_minor": 4500,
+      "currency": "USD",
+      "barcode": null,
+      "sku": null,
+      "tracks_stock": true,
+      "archived": false,
+      "changed_at": 1800000000
     }
   ],
   "next": null
 }
 ```
+
+## pos:catalog.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| name | text | No |
+| unit | text | No |
+| price_minor | money | No |
+| currency | text | No |
+| barcode | text | Yes |
+| sku | text | Yes |
+| tracks_stock | yesno | No |
+| archived | yesno | No |
+| changed_at | time | No |
+
+## pos:sales.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| made_at | time | No |
+| currency | text | No |
+| total_minor | money | No |
+| tax_minor | money | No |
+| discount_minor | money | No |
+| returned_minor | money | No |
+| voided | yesno | No |
+| lines | list | No |
+
+## pos:sales.read lines
+
+| Field | Type | Optional |
+|---|---|---|
+| product | text | No |
+| quantity_thousandths | whole | No |
+| unit_minor | money | No |
+| total_minor | money | No |
+
+## pos:shifts.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| currency | text | No |
+| opened_at | time | Yes |
+| closed_at | time | Yes |
+| float_minor | money | Yes |
+| counted_minor | money | Yes |
+| expected_minor | money | Yes |
 
 ## What your server can hear about
 

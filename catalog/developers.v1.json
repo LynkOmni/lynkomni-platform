@@ -179,6 +179,8 @@
   "records": 1000,
   "fields": 40,
   "longest_text": 500,
+  "values": 400,
+  "deep": 4,
   "page": 50,
   "longest_step_days": 366,
   "unused_days": 90,
@@ -259,7 +261,8 @@
     [
      "crm.contacts",
      {
-      "name": "Sample customer"
+      "name": "Sample customer",
+      "kind": "customer"
      }
     ],
     [
@@ -284,6 +287,19 @@
       "customer": "sample-4",
       "sale": "sample-5",
       "total_minor": 9000
+     }
+    ],
+    [
+     "projects.projects",
+     {
+      "name": "Sample project"
+     }
+    ],
+    [
+     "hr.staff",
+     {
+      "kind": "permanent",
+      "role": "cashier"
      }
     ]
    ]
@@ -426,6 +442,16 @@
   "agent_stopped": [403, "This agent is stopped.", "The person it works for can switch it on again."],
   "agent_waits": [429, "Too many changes wait for a yes.", "The person answers those first."],
   "no_fields": [422, "The request has no fields.", "Send at least one field."],
+  "wrong_fields": [
+   422,
+   "Some fields are missing, wrong or not known here:",
+   "Compare them with the list of fields on the API's page, then send again."
+  ],
+  "refused": [
+   422,
+   "The service itself said no.",
+   "Read its reason, change the request and send it with a new Idempotency-Key."
+  ],
   "wrong_method": [405, "This address cannot be used that way.", "Read with GET, make with POST, and change one record with PATCH."],
   "place_gone": [
    404,

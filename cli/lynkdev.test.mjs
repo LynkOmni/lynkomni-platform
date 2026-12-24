@@ -26,7 +26,7 @@ test("lynkdev listen and serve: a signed notice arrives, the practice API answer
   try {
     const key = JSON.parse((await run(home, "start", "Till", "--json")).out).key, L = start("listen", `http://localhost:${S.address().port}/n`), A = start("serve", "--port", "0");
     assert.ok(await until(() => L.text.includes("Secret:") && A.text.includes("/v1"))); const url = /http:\S+/.exec(A.text)[0], secret = /lkwh_\S+/.exec(L.text)[0];
-    const r = await fetch(`${url}/invoicing/invoices`, { method: "POST", headers: { Authorization: `Bearer ${key}`, "Idempotency-Key": "a1", "Content-Type": "application/json" }, body: '{"total_minor":500}' }); assert.ok(r.ok); assert.ok(r.headers.get("lynkomni-request"));
+    const r = await fetch(`${url}/invoicing/invoices`, { method: "POST", headers: { Authorization: `Bearer ${key}`, "Idempotency-Key": "a1", "Content-Type": "application/json" }, body: '{"customer":"sample-4","lines":[{"quantity_thousandths":1000,"unit_minor":500}]}' }); assert.ok(r.ok); assert.ok(r.headers.get("lynkomni-request"));
     assert.ok(await until(() => got.length === 1 && L.text.includes("confirmed"))); writeFileSync(join(home, "body"), got[0][1]); assert.equal((await run(home, "verify", secret, got[0][0], join(home, "body"))).code, 0);
     assert.equal((await fetch(`${url}/pos/catalog`, { headers: { Authorization: `Bearer ${key}`, Origin: "https://example.com" } })).status, 403);
   } finally { for (const k of kids) k.kill(); S.close(); rmSync(home, { recursive: true, force: true }); }

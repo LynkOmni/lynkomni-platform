@@ -7205,6 +7205,266 @@
    "proves": [],
    "status": "passed",
    "report": "tests/test_johnny_doc.py; project doc claude/lynkomni-lynkdoc-tasks.md"
+  },
+  {
+   "id": "API-01",
+   "title": "A month of sales into the company's own books",
+   "does": "620 sales are read page by page, 20 of them voided",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "620 read; 61,200 in all without the voided ones; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-02",
+   "title": "Stock after everything that can happen",
+   "does": "Received, sold, voided twice, returned broken, damaged and counted",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "70 and -3, the one below nothing shown and never blocked; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-03",
+   "title": "Ninety invoices over a line that breaks",
+   "does": "Every third invoice is sent twice",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "90 invoices, numbered 1 to 90 without a gap; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-04",
+   "title": "The books stay balanced whatever is sent",
+   "does": "5 invoices, 3 credit notes and three wrong journals",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "8 balanced entries; 3 of 3 wrong ones refused; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-05",
+   "title": "What an app drafts a person must approve",
+   "does": "4 journals are sent",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "None in the books until a person says yes; the app itself cannot; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-06",
+   "title": "An auditor reads every answer for people",
+   "does": "A customer and a staff member with name, contact, pay and sick leave; every answer is read",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "0 of 10 private words found; sick leave shows only as other; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-07",
+   "title": "Forty companies never see each other",
+   "does": "One app works for 40 companies",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "60 sales, each only in its own company; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-08",
+   "title": "A slow line",
+   "does": "50 sales with one field only, then asked 20 more times",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Less than a fifth of the size, then 20 answers without any content until something changed; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-09",
+   "title": "Fields nobody knows",
+   "does": "A field that does not exist is sent to each of the 9 permissions that change something",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "9 of 9 refuse and name it; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-10",
+   "title": "Two hundred wrong requests",
+   "does": "Ten kinds of nonsense, 20 times each",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "200 clear refusals, none of them our fault, nothing made; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-11",
+   "title": "A partner that suddenly copies everything",
+   "does": "A key used 300 times a day is used 1,500 times, then refused 1,600 times",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Pointed out at exactly 5 times and again the next day; nothing stopped by itself; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-12",
+   "title": "Files in and out the same",
+   "does": "12 files in, 12 out; three that are not files or are programs",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "12 of 12 the same to the last byte; 3 of 3 refused; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-13",
+   "title": "A project built by another system",
+   "does": "60 tasks, 25 of them started",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "60, 25 and 1,830 days read back; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-14",
+   "title": "Leave beyond the balance",
+   "does": "11 half days of 10, then 10",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Refused, then asked; a person still decides; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-15",
+   "title": "Pay links are paid only when the provider says so",
+   "does": "An app tries to mark a link as paid in two ways",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Both refused; one link open and one stopped; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-16",
+   "title": "A version and the marks on every answer",
+   "does": "Three answers and one version that never was",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Version, request number and mark on all; the made-up version refused; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-17",
+   "title": "A yes taken back in the middle of a long read",
+   "does": "After 50 of 130 sales the business takes its yes back",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The next page is refused at once; the other permission works on; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-18",
+   "title": "The business sees who read what",
+   "does": "8 reads and one that was not open",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "8 lines, each with its permission; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-19",
+   "title": "What is not open yet is never made up",
+   "does": "40 permissions without a real answer",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "40 of 40 say coming soon; nothing counted or charged; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "API-20",
+   "title": "Half a million events and still quick",
+   "does": "500,000 events of 500 other companies in the log",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "50 sales in under half a second; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
   }
  ]
 }

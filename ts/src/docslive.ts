@@ -5,7 +5,8 @@ import { DEVDOCS } from "./devdocs.generated.js";
 import { DEVELOPERS } from "./developers.generated.js";
 import { devWrites } from "./devrules.js";
 import type { DevCode } from "./devrules.js";
-import { DP_R, devKind, devKindRule } from "./devplaces.js";
+import { DP_R, devKind, devKindRule, devPlaceNew, devReset, devShown } from "./devplaces.js";
+import { devChoices, devLike, devSample, devTakes } from "./devfields.js";
 
 export type DocT = (key: string, vars?: Record<string, string | number>) => string;
 export interface DocBlock { kind: "head" | "line" | "step" | "code" | "json" | "table"; text?: string; code?: string; rows?: string[][]; head?: string[] }
@@ -20,7 +21,7 @@ export function docAt(path: string): string | null { const id = path.startsWith(
 
 // ---- code that is run by a test in every language before it is shown
 const HOST = ["https:", "", "api.lynkomni.com"].join("/"), FET = "fet" + "ch";
-export interface DocAsk { method: "GET" | "POST" | "PATCH"; path: string; body?: Record<string, string | number> }
+export interface DocAsk { method: "GET" | "POST" | "PATCH"; path: string; body?: Record<string, unknown> }
 export const DOC_ASKS: Record<string, DocAsk> = {
   list: { method: "GET", path: "/v1/pos/catalog" },
   make: { method: "POST", path: "/v1/pos/catalog", body: { name: "Sample soap", price_minor: 1500 } },
@@ -55,11 +56,13 @@ const DOC_AGENT = `{\n  "mcpServers": {\n    "lynkomni": { "command": "lynkdev",
 export const docCodeOf = (id: string, lang: string): string => (id === "check" ? docCheck(lang) : id === "agent" ? DOC_AGENT : docCode(lang, DOC_ASKS[id]!));
 
 // ---- the pages
+/** The fields a permission gives or takes, and whether each may be left empty; null when they are not decided yet. */
+export function docFields(permission: string): { name: string; type: string; empty: boolean }[] | null { const f = (DEVDOCS.fields as Record<string, Record<string, string>>)[permission]; return f ? Object.entries(f).map(([name, x]) => ({ name, type: x.replace("?", ""), empty: x.endsWith("?") })) : null; }
 export const docKinds = (api: string): string[] => Object.keys(DP_R.kinds).filter((k) => k.startsWith(`${api}.`));
 /** The requests an API answers in practice today: never one that does not work. */
 export function docRequests(api: string): { method: "GET" | "POST" | "PATCH"; path: string; scope: string }[] {
   const a = DEVELOPERS.apis.find((x) => x.id === api)!, out: { method: "GET" | "POST" | "PATCH"; path: string; scope: string }[] = [];
-  for (const s of a.scopes) { const kind = devKind(`${api}:${s}`); if (!kind) continue; const at = `/v1/${api}/${kind.slice(api.length + 1)}`; if (!devWrites(s)) out.push({ method: "GET", path: at, scope: s }, { method: "GET", path: `${at}/{record}`, scope: s }); else { out.push({ method: "POST", path: at, scope: s }); if (!devKindRule(kind).fixed) out.push({ method: "PATCH", path: `${at}/{record}`, scope: s }); } }
+  for (const s of a.scopes) { const kind = devKind(`${api}:${s}`); if (!kind) continue; const at = `/v1/${api}/${kind.slice(api.length + 1)}`; if (!devWrites(s)) out.push({ method: "GET", path: at, scope: s }, { method: "GET", path: `${at}/{record}`, scope: s }); else { out.push({ method: "POST", path: at, scope: s }); if (devTakes(`${api}:${s}`, true) || (!devTakes(`${api}:${s}`) && !devKindRule(kind).fixed)) out.push({ method: "PATCH", path: `${at}/{record}`, scope: s }); } }
   return out;
 }
 export const docError = (code: string, t: DocT): string => t(`dc_x_${code}`);
@@ -84,9 +87,12 @@ export function docPage(id: string, t: DocT, lang = "curl"): DocPage {
   const asks = docRequests(api.id), ev = DEVELOPERS.events.filter((e) => e.api === api.id);
   B.push({ kind: "line", text: t(asks.length ? "dc_works" : "dc_not_open") }, { kind: "table", head: ["dc_col_permission", "dc_col_does"], rows: api.scopes.map((s) => [`${api.id}:${s}`, t(devWrites(s) ? "dc_c_changes" : "dc_c_reads")]) });
   if (asks.length) {
-    B.push({ kind: "head", text: t("dc_requests") }, { kind: "table", head: ["dc_col_request", "dc_col_permission"], rows: asks.map((a) => [`${a.method} ${a.path}`, `${api.id}:${a.scope}`]) }, { kind: "code", code: docCode(lang, asks.some((a) => a.method === "GET") ? { method: "GET", path: asks.find((a) => a.method === "GET")!.path } : { method: "POST", path: asks[0]!.path, body: { note: "Sample" } }) });
-    const first = asks.find((a) => a.method === "GET"), kind = first ? devKind(`${api.id}:${first.scope}`) : null, s = DP_R.samples.shop.find((x) => x[0] === kind); if (s && asks.some((a) => a.method === "GET")) B.push({ kind: "head", text: t("dc_answer") }, { kind: "json", code: JSON.stringify({ records: [{ id: "sample-1", made_at: 1800000000, changed_at: 1800000000, ...(s[1] as object) }], next: null }, null, 2) });
+    B.push({ kind: "head", text: t("dc_requests") }, { kind: "table", head: ["dc_col_request", "dc_col_permission"], rows: asks.map((a) => [`${a.method} ${a.path}`, `${api.id}:${a.scope}`]) }, { kind: "code", code: docCode(lang, asks.some((a) => a.method === "GET") ? { method: "GET", path: asks.find((a) => a.method === "GET")!.path } : { method: "POST", path: asks[0]!.path, body: devSample(`${api.id}:${asks[0]!.scope}`) ?? { note: "Sample" } }) });
+    const first = asks.find((a) => a.method === "GET"), kind = first ? devKind(`${api.id}:${first.scope}`) : null, shop = devPlaceNew("Sample"); devReset(shop, "shop", "sample", 1800000000); const r = shop.records.find((x) => x.kind === kind);
+    if (r) B.push({ kind: "head", text: t("dc_answer") }, { kind: "json", code: JSON.stringify({ records: [devLike(shop, r, 1800000000) ?? devShown(r)], next: null }, null, 2) });
+    const make = asks.find((a) => a.method === "POST" && devSample(`${api.id}:${a.scope}`)); if (make && asks.some((a) => a.method === "GET")) B.push({ kind: "code", code: docCode(lang, { method: "POST", path: make.path, body: devSample(`${api.id}:${make.scope}`)! }) });
   }
+  for (const s of api.scopes.flatMap((x) => [x, `${x} lines`])) { const f = docFields(`${api.id}:${s}`); if (f) B.push({ kind: "head", text: `${api.id}:${s}` }, { kind: "table", head: ["dc_col_field", "dc_col_type", "dc_col_empty"], rows: f.map((x) => [x.name, x.type, t(x.empty ? "dc_yes" : "dc_no")]) }); }
   if (ev.length) B.push({ kind: "head", text: t("dc_events") }, { kind: "table", head: ["dc_col_notice", "dc_col_record"], rows: ev.map((e) => [e.type, e.record]) });
   return page(api.name, "reference", ["start", "errors", ...(ev.length ? ["notices"] : [])]);
 }
@@ -105,12 +111,17 @@ export function docText(p: DocPage, t: DocT, origin = "https://lynkomni.com"): s
 }
 /** One short file that tells an AI coding tool how to build on LynkOmni well: the guides it needs, in the order it needs them. */
 export function docSkill(t: DocT): string { return [`---\nname: lynkomni\ndescription: Build on LynkOmni's APIs. Use it for any code that calls api.lynkomni.com or receives LynkOmni's signed notices.\n---`, ...["start", "keys", "repeat", "numbers", "notices", "limits", "permissions", "errors"].map((id) => docText({ ...docPage(id, t), see: [] }, t)), `${t("dc_reference")}: https://lynkomni.com/developers/openapi.json`, ""].join("\n\n"); }
+const DOC_TYPES: Record<string, object> = { text: { type: "string" }, whole: { type: "integer" }, money: { type: "integer" }, time: { type: "integer" }, yesno: { type: "boolean" }, list: { type: "array" }, object: { type: "object" }, day: { type: "string", format: "date" } };
+function docShape(permission: string, takes: boolean, changing = false): Record<string, unknown> | null {
+  const w = changing ? devTakes(permission, true) : null, f = w ? Object.entries(w).map(([name, x]) => ({ name, type: x.replace("?", ""), empty: x.endsWith("?") })) : changing ? null : docFields(permission); if (!f) return null; const props = Object.fromEntries(f.map((x) => { const y = DOC_TYPES[x.type] as { type: string }; return [x.name, x.type === "list" && docFields(`${permission} ${x.name}`) ? { type: "array", items: docShape(`${permission} ${x.name}`, takes) } : x.empty && !takes ? { ...y, type: [y.type, "null"] } : takes && devChoices(`${permission} ${x.name}`) ? { ...y, enum: devChoices(`${permission} ${x.name}`) } : y]; }));
+  return { type: "object", properties: props, required: f.filter((x) => !takes || !x.empty).map((x) => x.name), additionalProperties: !takes ? undefined : false };
+}
 /** The APIs as one description file that other tools read (OpenAPI 3.1), with only the requests that answer today. */
 export function docOpenApi(t: DocT): Record<string, unknown> {
   const paths: Record<string, Record<string, unknown>> = {}, field = { type: ["string", "integer", "boolean", "null"], description: t("dc_num_1") };
   for (const a of DEVELOPERS.apis) for (const r of docRequests(a.id)) {
-    const one = r.path.includes("{record}"), list = r.method === "GET" && !one, params = [...(one ? [{ name: "record", in: "path", required: true, schema: { type: "string" } }] : []), ...(list ? [{ name: "after", in: "query", schema: { type: "string" }, description: t("dc_lis_1", docVars()) }] : []), { name: "business", in: "query", schema: { type: "string" } }, ...(r.method === "POST" ? [{ name: "Idempotency-Key", in: "header", required: true, schema: { type: "string", maxLength: DEVELOPERS.idempotency.longest } }] : []), { name: "LynkOmni-Version", in: "header", schema: { type: "string", enum: DEVELOPERS.versions.known.map((x) => x.id) } }];
-    (paths[r.path] ??= {})[r.method.toLowerCase()] = { operationId: `${a.id}_${r.path.split("/")[3]}_${list ? "list" : r.method === "GET" ? "get" : r.method === "POST" ? "make" : "change"}`.replaceAll("-", "_"), tags: [a.name], security: [{ key: [`${a.id}:${r.scope}`] }], parameters: params, ...(r.method === "GET" ? {} : { requestBody: { required: true, content: { "application/json": { schema: { type: "object", minProperties: 1, maxProperties: DP_R.fields, additionalProperties: field } } } } }), responses: { 200: { description: "OK", content: { "application/json": { schema: { $ref: list ? "#/components/schemas/Page" : "#/components/schemas/Record" } } } }, default: { $ref: "#/components/responses/Problem" } } };
+    const one = r.path.includes("{record}"), list = r.method === "GET" && !one, gives = r.method === "GET" ? docShape(`${a.id}:${r.scope}`, false) : null, params = [...(one ? [{ name: "record", in: "path", required: true, schema: { type: "string" } }] : []), ...(r.method === "GET" ? [{ name: "only", in: "query", schema: { type: "string" } }, { name: "If-None-Match", in: "header", schema: { type: "string" } }] : []), ...(list ? [{ name: "after", in: "query", schema: { type: "string" }, description: t("dc_lis_1", docVars()) }] : []), { name: "business", in: "query", schema: { type: "string" } }, ...(r.method === "POST" ? [{ name: "Idempotency-Key", in: "header", required: true, schema: { type: "string", maxLength: DEVELOPERS.idempotency.longest } }] : []), { name: "LynkOmni-Version", in: "header", schema: { type: "string", enum: DEVELOPERS.versions.known.map((x) => x.id) } }];
+    (paths[r.path] ??= {})[r.method.toLowerCase()] = { operationId: `${a.id}_${r.path.split("/")[3]}_${list ? "list" : r.method === "GET" ? "get" : r.method === "POST" ? "make" : "change"}`.replaceAll("-", "_"), tags: [a.name], security: [{ key: [`${a.id}:${r.scope}`] }], parameters: params, ...(r.method === "GET" ? {} : { requestBody: { required: true, content: { "application/json": { schema: docShape(`${a.id}:${r.scope}`, true, r.method === "PATCH") ?? { type: "object", minProperties: 1, maxProperties: DP_R.fields, additionalProperties: field } } } } }), responses: { 200: { description: "OK", content: { "application/json": { schema: gives ? (list ? { type: "object", required: ["records", "next"], properties: { records: { type: "array", items: gives }, next: { type: ["string", "null"] } } } : gives) : { $ref: list ? "#/components/schemas/Page" : "#/components/schemas/Record" } } } }, default: { $ref: "#/components/responses/Problem" } } };
   }
   return { openapi: "3.1.0", info: { title: "LynkOmni", version: DEVELOPERS.versions.current }, servers: [{ url: HOST }], tags: DEVELOPERS.apis.filter((a) => docRequests(a.id).length).map((a) => ({ name: a.name })), paths, components: { securitySchemes: { key: { type: "http", scheme: "bearer" } }, schemas: { Record: { type: "object", required: ["id"], properties: { id: { type: "string" }, made_at: { type: "integer" }, changed_at: { type: "integer" } }, additionalProperties: field }, Page: { type: "object", required: ["records", "next"], properties: { records: { type: "array", items: { $ref: "#/components/schemas/Record" } }, next: { type: ["string", "null"] } } }, Problem: { type: "object", required: ["error"], properties: { error: { type: "object", required: ["code", "message", "fix", "request_id"], properties: { code: { type: "string", enum: Object.keys(DEVELOPERS.errors).sort() }, message: { type: "string" }, fix: { type: "string" }, request_id: { type: "string" } } } } } }, responses: { Problem: { description: t("dc_errors"), content: { "application/json": { schema: { $ref: "#/components/schemas/Problem" } } } } } } };
 }

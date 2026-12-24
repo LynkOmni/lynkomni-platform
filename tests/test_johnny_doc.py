@@ -3,7 +3,7 @@ ts/test/johnny_doc.test.ts. Every expected figure is worked by hand and written 
 import json, os, re, sys, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
-from core import agent_door as G, developers as D, devdocs as X, practice as P
+from core import agent_door as G, api_fields as F, developers as D, devdocs as X, practice as P
 from services.platform import Platform
 from tests.test_devdocs import msg
 from tools import devdocs_register as R
@@ -41,7 +41,7 @@ class Johnny(unittest.TestCase):
         for api, scopes in {"pos": ("catalog.read", "catalog.write", "sales.read"), "stock": ("stock.read",), "invoicing": ("invoices.read", "invoices.write"), "crm": ("contacts.read",)}.items():
             for m, path, scope in re.findall(rf"\| (GET|POST) (/v1/\S+) \| {api}:(\S+) \|", X.pages()[f"api/{api}"]["text"]):
                 if scope not in scopes or "{" in path: continue
-                r = d.call(key, f"{api}:{scope}", "", m, path, {"note": "x"} if m == "POST" else None, f"k{n}" if m == "POST" else None, now=T + n); self.assertEqual(r["status"], 200, (path, r["body"])); n += 1
+                r = d.call(key, f"{api}:{scope}", "", m, path, (F.F["samples"].get(f"{api}:{scope}") or {"note": "x"}) if m == "POST" else None, f"k{n}" if m == "POST" else None, now=T + n); self.assertEqual(r["status"], 200, (path, r["body"])); n += 1
         self.assertEqual(n, 7)                                                    # 5 lists and 2 that make a record
         said = "\n".join(p["text"] for p in X.pages().values()); W, I = D.REG["webhooks"], D.REG["idempotency"]
         for fact in (f"for {I['keep_days']} days", f"more than {W['tolerance_s'] // 60} minutes old", f"again for {W['give_up_hours']} hours", f"shows {P.R['page'] if hasattr(P, 'R') else D.REG['practice']['page']} records at a time"): self.assertIn(fact, said)

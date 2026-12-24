@@ -23,6 +23,7 @@
 | place_gone | 404 | The practice place of this key is gone. Make a key for another place. |
 | plan_needed | 402 | The plan does not include this. Move to a plan that includes it. |
 | practice_only | 422 | This looks like a real card number. Practice places take made-up data only. |
+| refused | 422 | The service itself said no. Read its reason and change the request. |
 | repeat_key_changed | 409 | This Idempotency-Key was used for another request. Use a new value. |
 | repeat_key_needed | 400 | A request that makes something needs an Idempotency-Key. Send a new value each time. |
 | repeat_running | 409 | The first request with this Idempotency-Key is still running. Try again in a moment. |
@@ -34,6 +35,7 @@
 | unknown_scope | 400 | This API has no such permission. Choose one from the list. |
 | unknown_version | 400 | There is no such version. Choose one from the list. |
 | version_ended | 410 | This version has ended. Move to the current version. |
+| wrong_fields | 422 | Some fields are missing, wrong or not known here. Look at the list of fields of this permission. |
 | wrong_method | 405 | At this address, GET reads, POST makes and PATCH changes a record. |
 | wrong_network | 403 | The key is not allowed from this network. Add the address to the key. |
 

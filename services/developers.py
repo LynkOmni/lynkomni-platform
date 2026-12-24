@@ -6,6 +6,7 @@ to sign); no key, secret or person's detail is ever in an event, a log or a noti
 app asked for, the business allowed and the plan includes; a repeated request never does its work twice; a notice is thin and is sent
 to every endpoint in order of its own number; stopping an app or taking back a permission works at once, webhooks included."""
 import datetime as dt, json, secrets, time, uuid
+from urllib.parse import parse_qs, urlsplit
 from core import developers as D
 from core.secrethash import lookup_digest
 from services.billing import API_OWN_ACCOUNT
@@ -14,6 +15,11 @@ from services.control import COMPANY
 DAY = 86400
 def _now(n): return time.time() if n is None else n
 def _day(t): return time.strftime("%Y-%m-%d", time.gmtime(t))
+API_FIELDS = D._read("api-fields.v1.json")
+def only_fields(out, names):
+    """A smaller answer for a slow line: only the fields asked for, and always the id."""
+    names = {n.strip() for n in names if n.strip()} | {"id"}; cut = lambda r: {k: v for k, v in r.items() if k in names}
+    return {**out, "records": [cut(r) for r in out["records"]]} if isinstance(out.get("records"), list) else cut(out) if "id" in out else out
 def record_in(path):
     """The record a path names (its last part), or nothing when it names a list."""
     parts = [x for x in (path or "").split("?")[0].split("/") if x]
@@ -250,13 +256,18 @@ class Developers:
         """A service's own function that answers one permission: fn(business, method, path, body) -> a plain answer. The front door never
         reads a service's records itself."""
         D.check_scopes([scope]); s.routes[scope] = fn
-    def call(s, key, scope, business, method="GET", path="", body=None, repeat_key=None, address="", version=None, now=None, door=None):
-        """One request. (door is the key of an AI agent, whose requests come only through its own door.) Always returns {status, body, headers}: a refusal says why and how to fix it."""
+    def call(s, key, scope, business, method="GET", path="", body=None, repeat_key=None, address="", version=None, now=None, door=None, have=None):
+        """One request. have is the mark (ETag) of the answer the app already holds: when nothing changed, 304 comes back without the answer. (door is the key of an AI agent, whose requests come only through its own door.) Always returns {status, body, headers}: a refusal says why and how to fix it."""
         t, rid, began = _now(now), "req_" + secrets.token_hex(12), time.perf_counter()
         seen = {"app": None, "key_id": None, "env": None, "place": None, "record": None}
         try: status, out, headers = s._answer(key, scope, business, method.upper(), path, body, repeat_key, address, version, t, seen, door)
         except D.ApiError as e:
             status, out, headers = e.status, e.body(rid), {"Retry-After": str(e.retry_after)} if e.retry_after is not None else {}
+        if status == 200 and method.upper() == "GET":
+            only = parse_qs(urlsplit(path).query).get("only")
+            if only: out = only_fields(out, only[0].split(","))
+            mark = '"' + D.fingerprint("GET", "", out)[:32] + '"'; headers = {**headers, "ETag": mark}
+            if have and have == mark: status, out = 304, {}
         code = out["error"]["code"] if status >= 400 and "error" in out else None
         s.db.execute("insert into dv_log values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (rid, seen["app"], seen["key_id"], seen["env"], business if seen["app"] else None, scope if seen["app"] else None, method.upper(),
                      path.split("?")[0][:200] if seen["app"] else None, json.dumps(D.clean(sorted(body) if isinstance(body, dict) else None)), status, code, int((time.perf_counter() - began) * 1000), t, seen["place"], seen["record"]))
@@ -330,7 +341,20 @@ class Developers:
         n, bad = s.db.execute("select count(*), coalesce(sum(status>=400),0) from dv_log where app=? and at>?", (app, since)).fetchone()
         why = s.db.execute("select code,count(*) c from dv_log where app=? and at>? and status>=400 group by code order by c desc, code", (app, since)).fetchall()
         hooks = [r[0] for r in s.db.execute("select url from dv_hooks where app=? and (state='stopped' or failing_since is not null)", (app,))]
-        return {"calls": n, "errors": bad, "why": [{"code": c, "times": k, "fix": (D.REG["errors"].get(c) or [0, "", "Read the message of the request."])[2]} for c, k in why], "failing_endpoints": hooks}
+        ms = [r[0] for r in s.db.execute("select ms from dv_log where app=? and at>? order by ms", (app, since)).fetchall()]; at = lambda p: ms[max(0, -(-len(ms) * p // 100) - 1)] if ms else None
+        return {"half_within_ms": at(50), "most_within_ms": at(95), "calls": n, "errors": bad, "why": [{"code": c, "times": k, "fix": (D.REG["errors"].get(c) or [0, "", "Read the message of the request."])[2]} for c, k in why], "failing_endpoints": hooks}
+    def unusual(s, now=None):
+        """Keys used far more than usual, or mostly refused, in the last day: told once a day to the developer and, for a live key, to the
+        businesses it read. Never an accusation; nothing stops by itself."""
+        t, U, out = _now(now), API_FIELDS["unusual"], []
+        for app, kid, env, n, bad in s.db.execute("select app,key_id,env,count(*),sum(status>=400) from dv_log where at>? and at<=? and key_id is not null group by key_id", (t - DAY, t)).fetchall():
+            old = s.db.execute("select count(*), min(at) from dv_log where key_id=? and at<=? and at>?", (kid, t - DAY, t - (U["days"] + 1) * DAY)).fetchone(); days = min(U["days"], int((t - DAY - old[1]) // DAY) + 1) if old[0] else 0
+            why = "much_more" if days and n >= U["least"] and n * days >= U["times"] * old[0] else "mostly_refused" if n >= U["refused_least"] and bad * 100 > U["refused_percent"] * n else None
+            if not why or not s._once(f"odd|{kid}|{_day(t)}"): continue
+            out.append({"key_id": kid, "why": why, "calls": n, "refused": bad, "usual": old[0] // days if days else None}); a = s._app(app); s._tell(a, "dev_unusual_use", kid, {"why": why, "calls": n})
+            if env == "live":
+                for (b,) in s.db.execute("select distinct business from dv_log where key_id=? and at>? and status<400 and business is not null", (kid, t - DAY)).fetchall(): s.c.store.append(b, "server", "AlertSent", {"kind": "dev_unusual_use", "ref": app, "detail": {"app": a["name"], "why": why}, "by_automation": "lynkdev"})
+        return out
     def record(s, app, by, business, api, id_, now=None):
         """One real record as this app may see it: what happened to it (from the business's own log, only what the app is allowed), what it
         belongs with, and this app's own requests and notices about it. Never what the record says: the app reads that through the API."""
@@ -540,7 +564,7 @@ def register(flow, p):
                 y = d.rules.day_of(m, int(now // DAY) - 1)
                 if y: out += flow.on_event(m, {"id": f"dv:rules:{int(now // DAY) - 1}", "type": "any_subscribed", "payload": {"rule_day": y}}, now=now)
             d.tidy(now)
-        if kind == "hourly": d.hub.tick(now)
+        if kind == "hourly": d.hub.tick(now); d.unusual(now)
         if kind != "minutely": return out
         for m in subjects: d.follow(m, now)
         got = d.deliver(now); d.batches.run(now); d.rules.run(now)

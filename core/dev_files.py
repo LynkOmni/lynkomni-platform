@@ -2,7 +2,7 @@
 Pure rules, the same as ts/src/devfile.ts (shared cases: contract/vectors/developers.v1.json files). A file is checked whole, with every
 problem named by its place; nothing is done before the person has seen the steps."""
 import hashlib, json, re
-from core import developers as D, practice as P
+from core import api_fields as AF, developers as D, practice as P
 
 F, B = D.REG["file"], D.REG["batch"]
 PERSON = re.compile(r"(?!\.)(?!.*\.\.)[a-z0-9._]{3,30}(?<!\.)")
@@ -132,6 +132,7 @@ def lines(text):
         rec = d.get("record")
         if (rec is None) != (do == "make") or (rec is not None and not (isinstance(rec, str) and re.fullmatch(r"[\w.:-]{1,80}", rec, re.ASCII))): bad.append([i, "record"]); continue
         why = None if do == "read" and "fields" not in d else "fields" if do == "read" else P.fields_problem(d.get("fields", {}))
+        if not why and do != "read" and AF.wrong(scope, d.get("fields"), do == "change"): why = "wrong_fields"
         if why: bad.append([i, why]); continue
         out.append({"line": i, "ref": ref, "scope": scope, "method": {"read": "GET", "make": "POST", "change": "PATCH"}[do], "path": f"/v1/{at}" + (f"/{rec}" if rec else ""), "fields": d.get("fields")})
     return out, bad
