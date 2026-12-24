@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "bd926229e23a6d39d208c1cc74a064b3edcb8bfca5617137f0b67c2e0bb81ab8",
+ "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
  "texts": {
   "seo_desc_www-about": "LynkOmni hilft Ihnen, Ihr Geschäft, Ihr Geld und Ihr Leben zu führen, alles in einer App, online oder offline. Von CruxOmni Group.",
   "seo_desc_www-about-facts": "Jede Zahl auf dieser Seite stammt aus unseren eigenen Aufzeichnungen. Sie dürfen diese Seite zitieren.",
@@ -1107,6 +1107,9 @@
   "ws_vt_ov_nav": "Aufsichtsgremium",
   "ws_vt_ov_none": "Die Mitglieder sind noch nicht gewählt. Ihre Namen erscheinen hier.",
   "ws_vt_ov_title": "Die Menschen, die über LynkVote wachen",
+  "ws_vt_own": "Prüfen Sie eine echte Abstimmung mit Ihrer eigenen Kopie",
+  "ws_vt_own_get": "Werkzeug herunterladen",
+  "ws_vt_own_text": "Laden Sie das Prüfwerkzeug herunter, holen Sie sich das Protokoll der Abstimmung beim Veranstalter und starten Sie es auf Ihrem Computer. Es geht nie online.",
   "ws_vt_pass": "Bestanden",
   "ws_vt_pick": "Wählen Sie zuerst eine Antwort.",
   "ws_vt_q": "Was soll im Schulgarten zuerst wachsen?",

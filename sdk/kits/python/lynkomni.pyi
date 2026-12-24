@@ -241,7 +241,7 @@ class MapPlacesChange(TypedDict):
     public: NotRequired[bool | None]
 class MapAreasChange(TypedDict):
     name: NotRequired[str | None]
-    points: NotRequired[list[MapAreasPointsChange] | None]
+    points: NotRequired[list[MapAreasPointsNew] | None]
     price_minor: NotRequired[int | None]
     currency: NotRequired[str | None]
     state: NotRequired[str | None]

@@ -52,7 +52,7 @@ def shapes():
         for k, f in F.F[part].items():
             scope, _, inner = k.partition(" "); base = scope.replace(":", "_").rsplit(".", 1)[0]
             if part == "inside": tail = " new" if D.is_write(scope) else ""
-            out.append((camel(base) + camel(inner) + camel(tail.strip()), f, {n: camel(base) + camel(n) + camel(tail.strip()) for n in f if f"{k} {n}" in F.F["inside"]}))
+            out.append((camel(base) + camel(inner) + camel(tail.strip()), f, {n: camel(base) + camel(n) + ("New" if tail else "") for n in f if f"{k} {n}" in F.F["inside"]}))
     return out
 def go():
     out = [f"const {('APIVersion' if k == 'API_VERSION' else 'KitVersion' if k == 'KIT_VERSION' else {'TRIES': 'tries', 'FIRST_WAIT_MS': 'firstWaitMS', 'LONGEST_WAIT_MS': 'longestWaitMS', 'TOLD_WAIT_S': 'toldWaitS', 'TIMEOUT_S': 'timeoutS', 'KEPT': 'keptAnswers', 'TOLERANCE_S': 'toleranceS'}[k])} = {js(v)}" for k, v in N.items()]

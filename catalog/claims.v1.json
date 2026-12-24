@@ -584,6 +584,15 @@
     }
    ]
   },
+  "vote_tool_offline": {
+   "what": "The vote checking tool uses only the file reader, the line reader and the random numbers of Node.js: it has no way to go online",
+   "where": [
+    {
+     "file": "tests/test_vote_checker.py",
+     "marker": "def test_the_tool_never_goes_online"
+    }
+   ]
+  },
   "map_never_guesses": {
    "what": "LynkMap says when a local rule is not confirmed and never invents one",
    "where": [
@@ -880,6 +889,9 @@
    ],
    "ws_mv_unknown": [
     "map_never_guesses"
+   ],
+   "ws_vt_own_text": [
+    "vote_tool_offline"
    ]
   },
   "web/plans": {

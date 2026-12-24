@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "bd926229e23a6d39d208c1cc74a064b3edcb8bfca5617137f0b67c2e0bb81ab8",
+ "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
  "texts": {
   "seo_desc_www-about": "LynkOmniqa yanapasunki qhatuyniykita, qullqiykita, kawsayniykitapas kamachinaykipaq, llapanta huk aplicaciónllamanta, internetwan mana kaptinpas. CruxOmni Groupmi ruwan.",
   "seo_desc_www-about-facts": "Kay p'anqapi llapan yupayqa kikiykup qillqasqaykumantam hamun. Kay p'anqata willakuyta atinki.",
@@ -1107,6 +1107,9 @@
   "ws_vt_ov_nav": "Qawaq Huñu",
   "ws_vt_ov_none": "Miembrokunaqa manaraqmi akllasqachu. Sutinkuna kaypim rikurinqa.",
   "ws_vt_ov_title": "LynkVote nisqata qawaqkuna",
+  "ws_vt_own": "Chiqap akllayta kikiykipa kupiaykiwan qawariy",
+  "ws_vt_own_get": "Llamkanata uraykachiy",
+  "ws_vt_own_text": "Qawana llamkanata uraykachiy, akllaypa qillqasqanta wakichiqmanta chaskiy, hinaspa computadoraykipi purichiy. Manam haykaqpas internetman yaykunchu.",
   "ws_vt_pass": "Allin",
   "ws_vt_pick": "Ñawpaqta huk kutichiyta akllay.",
   "ws_vt_q": "Yachay wasipa huertanpi imatam ñawpaqta tarpuna?",

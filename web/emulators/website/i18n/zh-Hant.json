@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "bd926229e23a6d39d208c1cc74a064b3edcb8bfca5617137f0b67c2e0bb81ab8",
+ "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
  "texts": {
   "seo_desc_www-about": "LynkOmni 幫您用一個應用管理生意、資金和生活，無論線上還是離線。由 CruxOmni Group 打造。",
   "seo_desc_www-about-facts": "本頁的每個數字都來自我們自己的記錄。您可以引用本頁。",
@@ -1107,6 +1107,9 @@
   "ws_vt_ov_nav": "監督委員會",
   "ws_vt_ov_none": "成員尚未選定。他們的姓名將顯示在這裡。",
   "ws_vt_ov_title": "監督 LynkVote 的人",
+  "ws_vt_own": "用您自己的副本檢查真實投票",
+  "ws_vt_own_get": "下載工具",
+  "ws_vt_own_text": "下載檢查工具，向主辦者索取投票紀錄，然後在您自己的電腦上執行。它從不連上網路。",
   "ws_vt_pass": "透過",
   "ws_vt_pick": "請先選擇一個答案。",
   "ws_vt_q": "學校菜園應該先種什麼？",

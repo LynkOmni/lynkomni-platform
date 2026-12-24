@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "bd926229e23a6d39d208c1cc74a064b3edcb8bfca5617137f0b67c2e0bb81ab8",
+ "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
  "texts": {
   "seo_desc_www-about": "A LynkOmni segít vállalkozása, pénze és élete intézésében, mindezt egyetlen alkalmazásban, online vagy offline. A CruxOmni Group terméke.",
   "seo_desc_www-about-facts": "Az oldal minden számadata a saját nyilvántartásainkból származik. Az oldal szabadon idézhető.",
@@ -1107,6 +1107,9 @@
   "ws_vt_ov_nav": "Felügyelő testület",
   "ws_vt_ov_none": "A tagokat még nem választották ki. A nevük itt fog megjelenni.",
   "ws_vt_ov_title": "Akik a LynkVote felett őrködnek",
+  "ws_vt_own": "Ellenőrizz egy valódi szavazást a saját példányoddal",
+  "ws_vt_own_get": "Eszköz letöltése",
+  "ws_vt_own_text": "Töltsd le az ellenőrző eszközt, kérd el a szavazás jegyzőkönyvét a szervezőtől, és futtasd a saját gépeden. Soha nem csatlakozik az internethez.",
   "ws_vt_pass": "Megfelelt",
   "ws_vt_pick": "Előbb válassz egy választ.",
   "ws_vt_q": "Mi nőjön először az iskolakertben?",

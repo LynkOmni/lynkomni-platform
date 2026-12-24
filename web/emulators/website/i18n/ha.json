@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "bd926229e23a6d39d208c1cc74a064b3edcb8bfca5617137f0b67c2e0bb81ab8",
+ "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
  "texts": {
   "seo_desc_www-about": "LynkOmni yana taimaka maka gudanar da kasuwancinka, kuɗinka da rayuwarka, duka daga manhaja ɗaya, a intanet ko babu. CruxOmni Group ne ke ƙera shi.",
   "seo_desc_www-about-facts": "Kowace lamba a wannan shafi ta fito ne daga bayananmu. Za ku iya kawo maganar wannan shafi.",
@@ -1107,6 +1107,9 @@
   "ws_vt_ov_nav": "Kwamitin Sa Ido",
   "ws_vt_ov_none": "Ba a zaɓi mambobin ba tukuna. Sunayensu za su bayyana a nan.",
   "ws_vt_ov_title": "Mutanen da ke sa ido a kan LynkVote",
+  "ws_vt_own": "Ka duba zaɓe na gaske da kwafinka",
+  "ws_vt_own_get": "Sauke kayan aikin",
+  "ws_vt_own_text": "Sauke kayan aikin dubawa, karɓi bayanan zaɓen daga mai shiryawa, sannan ka gudanar da shi a kwamfutarka. Ba ya shiga intanet ko kaɗan.",
   "ws_vt_pass": "Ya ci",
   "ws_vt_pick": "Ka zaɓi amsa tukuna.",
   "ws_vt_q": "Me ya kamata lambun makaranta ya fara nomawa?",

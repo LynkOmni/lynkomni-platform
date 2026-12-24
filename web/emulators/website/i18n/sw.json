@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "bd926229e23a6d39d208c1cc74a064b3edcb8bfca5617137f0b67c2e0bb81ab8",
+ "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
  "texts": {
   "seo_desc_www-about": "LynkOmni inakusaidia kuendesha biashara yako, pesa zako na maisha yako, yote kutoka programu moja, mtandaoni au nje ya mtandao. Imetengenezwa na CruxOmni Group.",
   "seo_desc_www-about-facts": "Kila takwimu kwenye ukurasa huu inatoka katika kumbukumbu zetu wenyewe. Unaweza kunukuu ukurasa huu.",
@@ -1107,6 +1107,9 @@
   "ws_vt_ov_nav": "Bodi ya Usimamizi",
   "ws_vt_ov_none": "Wanachama bado hawajachaguliwa. Majina yao yataonekana hapa.",
   "ws_vt_ov_title": "Watu wanaoilinda LynkVote",
+  "ws_vt_own": "Kagua kura halisi kwa nakala yako mwenyewe",
+  "ws_vt_own_get": "Pakua zana",
+  "ws_vt_own_text": "Pakua zana ya kukagua, chukua rekodi ya kura kutoka kwa mwandaaji, kisha uiendeshe kwenye kompyuta yako. Haiingii mtandaoni kamwe.",
   "ws_vt_pass": "Imepita",
   "ws_vt_pick": "Chagua jibu kwanza.",
   "ws_vt_q": "Bustani ya shule ipande nini kwanza?",

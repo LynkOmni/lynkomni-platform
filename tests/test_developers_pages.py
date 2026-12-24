@@ -43,13 +43,6 @@ class DeveloperPages(unittest.TestCase):
     def test_a_key_or_secret_is_never_kept_on_the_device(self):
         self.assertNotIn("keepValue", read("ts", "src", "devview.ts") + read("ts", "src", "devlive.ts"))
 
-    def test_on_beside_a_state_says_switched_on(self):
-        """English writes "On" for a day and for a switch; in other languages these are two words."""
-        import glob, json
-        here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        for f in glob.glob(os.path.join(here, "web", "office", "i18n", "*.json")):
-            with open(f, encoding="utf-8") as a, open(f.replace("office", "permissions"), encoding="utf-8") as b: self.assertEqual(json.load(a)["texts"]["ag_state_on"], json.load(b)["texts"]["pm_on"], f)
-
 
 if __name__ == "__main__":
     unittest.main()

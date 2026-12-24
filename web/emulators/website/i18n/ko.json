@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "bd926229e23a6d39d208c1cc74a064b3edcb8bfca5617137f0b67c2e0bb81ab8",
+ "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
  "texts": {
   "seo_desc_www-about": "LynkOmni는 하나의 앱으로 사업, 돈, 생활을 온라인이든 오프라인이든 관리하도록 돕습니다. CruxOmni Group이 만듭니다.",
   "seo_desc_www-about-facts": "이 페이지의 모든 숫자는 저희 기록에서 나옵니다. 이 페이지를 인용하셔도 됩니다.",
@@ -1107,6 +1107,9 @@
   "ws_vt_ov_nav": "감독 위원회",
   "ws_vt_ov_none": "위원은 아직 선정되지 않았습니다. 이름은 여기에 표시됩니다.",
   "ws_vt_ov_title": "LynkVote 를 지켜보는 사람들",
+  "ws_vt_own": "내 사본으로 실제 투표를 확인하세요",
+  "ws_vt_own_get": "도구 내려받기",
+  "ws_vt_own_text": "확인 도구를 내려받고 주최자에게서 투표 기록을 받아 내 컴퓨터에서 실행하세요. 인터넷에는 절대 연결하지 않습니다.",
   "ws_vt_pass": "통과",
   "ws_vt_pick": "먼저 답을 고르세요.",
   "ws_vt_q": "학교 텃밭에 무엇을 먼저 심을까요?",

@@ -41,7 +41,7 @@ export interface CrmContactsChange { fields: Record<string, unknown> }
 export interface ProjectsTasksChange { state: string }
 export interface CheckoutPaylinksChange { state: string }
 export interface MapPlacesChange { version: number; kind?: string | null; name?: string | null; latitude_udeg?: number | null; longitude_udeg?: number | null; landmark?: string | null; public?: boolean | null }
-export interface MapAreasChange { name?: string | null; points?: MapAreasPointsChange[] | null; price_minor?: number | null; currency?: string | null; state?: string | null }
+export interface MapAreasChange { name?: string | null; points?: MapAreasPointsNew[] | null; price_minor?: number | null; currency?: string | null; state?: string | null }
 export interface CheckCodesChange { state: string }
 export interface Apis {
   pos: { catalog: { list(query?: Query): Promise<Page<PosCatalog>>; each(query?: Query): AsyncGenerator<PosCatalog>; get(id: string, query?: Query): Promise<PosCatalog>; make(fields: Record<string, unknown>, options?: { repeatKey?: string }): Promise<PosCatalog>; change(id: string, fields: Record<string, unknown>, options?: { repeatKey?: string }): Promise<PosCatalog> }; orders: { make(fields: Record<string, unknown>, options?: { repeatKey?: string }): Promise<Record<string, unknown>>; change(id: string, fields: Record<string, unknown>, options?: { repeatKey?: string }): Promise<Record<string, unknown>> }; sales: { list(query?: Query): Promise<Page<PosSales>>; each(query?: Query): AsyncGenerator<PosSales>; get(id: string, query?: Query): Promise<PosSales> }; shifts: { list(query?: Query): Promise<Page<PosShifts>>; each(query?: Query): AsyncGenerator<PosShifts>; get(id: string, query?: Query): Promise<PosShifts> } };

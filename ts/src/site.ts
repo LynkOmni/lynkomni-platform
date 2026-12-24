@@ -710,7 +710,7 @@ export function votePageHtml(d: SiteData, L: SiteLook, path: string): string {
   const none = (key: string): string => `<p class="ws-soon ws-after" role="status">${L.icon("ui-info")}<span>${esc(t(key))}</span></p>`;
   const more = reveal(moreList(L, `web:vote-${k}`, votePages(L, path)));
   if (k === "demo") return hero + reveal(demoVoteHtml(L)) + more;
-  if (k === "ver") return hero + reveal(verifyVoteHtml(L, f.host)) + more;
+  if (k === "ver") return hero + reveal(verifyVoteHtml(L, f.host)) + reveal(box("ws_vt_own", `<p>${esc(t("ws_vt_own_text"))}</p><p class="ws-ctas"><a class="ws-primary" href="${esc(SITE_ORIGIN)}/developers/vote-check/check-vote.mjs" download data-names="off">${esc(t("ws_vt_own_get"))}</a></p>`)) + more;
   if (k === "sec") return hero + reveal(points("ws_vt_s", 6, { min: n(f.trustees[0]!), max: n(f.trustees[1]!), n: n(f.small) })) + reveal(box("ws_vt_not", `<p>${esc(t("ws_vt_not_text"))}</p>`)) + more;
   if (k === "dir") return hero + reveal(`${none("ws_vt_dir_none")}<p class="ws-solopen">${esc(t("ws_vt_dir_how"))}</p><div class="ws-poboxes">${box("ws_vt_see", `<p>${esc(t("ws_vt_see_text"))}</p>`)}${box("ws_vt_notsee", `<p>${esc(t("ws_vt_notsee_text"))}</p>`)}</div>`) + more;
   if (k === "ov") return hero + reveal(`<div class="ws-poboxes">${box("ws_vt_who", `<ul class="ws-tkhelp" data-order="fixed" data-why="steps">${[1, 2, 3, 4, 5, 6].map((i) => `<li>${esc(t(`ws_vt_w${i}`))}</li>`).join("")}</ul>`)}${box("ws_vt_can", `<ul class="ws-tkhelp">${[1, 2, 3, 4].map((i) => `<li>${esc(t(`ws_vt_o${i}`, board))}</li>`).join("")}</ul>`)}</div>${none("ws_vt_ov_none")}`) + more;

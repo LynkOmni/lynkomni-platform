@@ -613,11 +613,11 @@ type MapPlacesChange struct {
 	Public        *bool   `json:"public,omitempty"`
 }
 type MapAreasChange struct {
-	Name       *string                `json:"name,omitempty"`
-	Points     []MapAreasPointsChange `json:"points,omitempty"`
-	PriceMinor *int64                 `json:"price_minor,omitempty"`
-	Currency   *string                `json:"currency,omitempty"`
-	State      *string                `json:"state,omitempty"`
+	Name       *string             `json:"name,omitempty"`
+	Points     []MapAreasPointsNew `json:"points,omitempty"`
+	PriceMinor *int64              `json:"price_minor,omitempty"`
+	Currency   *string             `json:"currency,omitempty"`
+	State      *string             `json:"state,omitempty"`
 }
 type CheckCodesChange struct {
 	State string `json:"state"`

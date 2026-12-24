@@ -1601,7 +1601,7 @@
     {
      "id": "map_api",
      "leader": "Documented map, search and routing services with kits",
-     "lynkomni": "Not yet: the map API at the approved prices",
+     "lynkomni": "In part: a business's own places and areas, the price at a door and every changed name answer, with kits; map pieces, open search and routes wait for LynkOmni's own map servers (ledger later item map_hosting)",
      "built": false,
      "build_in": "11"
     },
@@ -2878,9 +2878,9 @@
     {
      "id": "published_source",
      "leader": "The election's source code can be published",
-     "lynkomni": "Not yet: the checking tools published with the API, so others can check a result with their own copy",
-     "built": false,
-     "build_in": "11"
+     "lynkomni": "The checking tool is one readable file anyone downloads and runs without internet; a counted vote's whole record, with no voter in it, comes from the organiser or the API, and every step from the trustees' keys to the count is worked out again",
+     "built": true,
+     "where": "sdk/vote-check, ts/src/votecheck.ts, services/vote.py record, tests/test_vote_checker.py"
     },
     {
      "id": "organiser_screens",

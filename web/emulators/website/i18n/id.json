@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "bd926229e23a6d39d208c1cc74a064b3edcb8bfca5617137f0b67c2e0bb81ab8",
+ "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
  "texts": {
   "seo_desc_www-about": "LynkOmni membantu Anda mengelola bisnis, uang, dan hidup Anda dari satu aplikasi, daring maupun luring. Dibuat oleh CruxOmni Group.",
   "seo_desc_www-about-facts": "Setiap angka di halaman ini berasal dari catatan kami sendiri. Anda boleh mengutip halaman ini.",
@@ -1107,6 +1107,9 @@
   "ws_vt_ov_nav": "Dewan Pengawas",
   "ws_vt_ov_none": "Anggotanya belum dipilih. Nama mereka akan muncul di sini.",
   "ws_vt_ov_title": "Mereka yang mengawasi LynkVote",
+  "ws_vt_own": "Periksa pemungutan suara nyata dengan salinan Anda sendiri",
+  "ws_vt_own_get": "Unduh alat",
+  "ws_vt_own_text": "Unduh alat pemeriksanya, minta catatan pemungutan suara dari penyelenggara, lalu jalankan di komputer Anda sendiri. Alat ini tidak pernah terhubung ke internet.",
   "ws_vt_pass": "Lulus",
   "ws_vt_pick": "Pilih jawaban dulu.",
   "ws_vt_q": "Apa yang sebaiknya ditanam lebih dulu di kebun sekolah?",

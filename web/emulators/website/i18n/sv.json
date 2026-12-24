@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "bd926229e23a6d39d208c1cc74a064b3edcb8bfca5617137f0b67c2e0bb81ab8",
+ "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
  "texts": {
   "seo_desc_www-about": "LynkOmni hjälper dig att sköta ditt företag, dina pengar och ditt liv, allt i en app, online eller offline. Från CruxOmni Group.",
   "seo_desc_www-about-facts": "Varje siffra på den här sidan kommer från våra egna register. Du får citera sidan.",
@@ -1107,6 +1107,9 @@
   "ws_vt_ov_nav": "Tillsynsnämnd",
   "ws_vt_ov_none": "Ledamöterna är inte utsedda ännu. Deras namn visas här.",
   "ws_vt_ov_title": "Människorna som vakar över LynkVote",
+  "ws_vt_own": "Kontrollera en riktig omröstning med din egen kopia",
+  "ws_vt_own_get": "Ladda ner verktyget",
+  "ws_vt_own_text": "Ladda ner kontrollverktyget, be arrangören om omröstningens protokoll och kör det på din egen dator. Det går aldrig ut på nätet.",
   "ws_vt_pass": "Godkänt",
   "ws_vt_pick": "Välj ett svar först.",
   "ws_vt_q": "Vad ska skolträdgården odla först?",

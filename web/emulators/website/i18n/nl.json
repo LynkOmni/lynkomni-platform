@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "bd926229e23a6d39d208c1cc74a064b3edcb8bfca5617137f0b67c2e0bb81ab8",
+ "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
  "texts": {
   "seo_desc_www-about": "LynkOmni helpt u uw bedrijf, uw geld en uw leven te regelen, allemaal vanuit één app, online of offline. Gemaakt door CruxOmni Group.",
   "seo_desc_www-about-facts": "Elk cijfer op deze pagina komt uit onze eigen gegevens. Je mag deze pagina citeren.",
@@ -1107,6 +1107,9 @@
   "ws_vt_ov_nav": "Raad van toezicht",
   "ws_vt_ov_none": "De leden zijn nog niet gekozen. Hun namen verschijnen hier.",
   "ws_vt_ov_title": "De mensen die over LynkVote waken",
+  "ws_vt_own": "Controleer een echte stemming met uw eigen kopie",
+  "ws_vt_own_get": "Programma downloaden",
+  "ws_vt_own_text": "Download het controleprogramma, vraag de organisator om het verslag van de stemming en voer het uit op uw eigen computer. Het gaat nooit online.",
   "ws_vt_pass": "Geslaagd",
   "ws_vt_pick": "Kies eerst een antwoord.",
   "ws_vt_q": "Wat moet de schooltuin als eerste kweken?",

@@ -2,7 +2,7 @@
 service's own functions and rules. The front door (services/developers.py) has already checked the key, the business's yes, the plan, the speed and
 the repeat; here nothing is decided again and nothing is copied. An answer never holds a name, a contact, a PIN, a face, pay or a position; money is
 whole minor units with its currency; lists come 50 at a time. A permission without a function here says "coming soon", never a made-up answer."""
-import base64, calendar, time
+import base64, calendar, itertools, time
 from urllib.parse import parse_qs, unquote, urlsplit
 from core import api_fields as F, developers as D
 
@@ -176,7 +176,16 @@ def register(p):
     votes = lambda m: own(p.vote.votes, m)
     reads("voting:votes.read", lambda m, q: [{"id": i, "kind": v["rules"].get("kind") or v.get("kind"), "state": v["state"]} for i, v in votes(m)])
     reads("voting:results.read", lambda m, q: [{"id": i, "state": v["state"], "results": v["results"]} for i, v in votes(m) if v["state"] in ("counted", "certified")])
-    reads("voting:proofs.read", lambda m, q: [{"id": i, **p.vote.public_list(i)} for i, v in votes(m) if v["state"] in ("open", "closed", "counted", "certified")])
+    def proofs(m, method, path, body):
+        """The public list of each vote, or one counted vote's whole record, line by line, for the published checking tool."""
+        if method != "GET": raise D.ApiError("wrong_method")
+        one, q = _ask(path); l = [{"id": i, **p.vote.public_list(i)} for i, v in votes(m) if v["state"] in ("open", "closed", "counted", "certified")]
+        if one is None or q.get("with") != "record": return _show(l, one, q)
+        if not any(x["id"] == one for x in l): raise KeyError("there is no such record")
+        try: after = int(q.get("after") or 0); step = list(itertools.islice(p.vote.record(one), after, after + 21))
+        except (PermissionError, ValueError): raise ValueError("a vote's record is published once it is counted; after is a line's number") from None
+        return {"records": step[:20], "next": str(after + 20) if len(step) > 20 else None}
+    d.route("voting:proofs.read", proofs)
 
     # ---- LynkMap: a business's own places and areas, the price at a door, and every name that changed. Map pieces, open search and routes join with
     # LynkOmni's own map data (ledger later item map_hosting); until then they are not answered, never made up

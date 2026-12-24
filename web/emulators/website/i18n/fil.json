@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "bd926229e23a6d39d208c1cc74a064b3edcb8bfca5617137f0b67c2e0bb81ab8",
+ "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
  "texts": {
   "seo_desc_www-about": "Tinutulungan ka ng LynkOmni na patakbuhin ang iyong negosyo, pera at buhay, lahat sa iisang app, online man o offline. Gawa ng CruxOmni Group.",
   "seo_desc_www-about-facts": "Galing sa sarili naming mga tala ang bawat bilang sa pahinang ito. Maaari mong sipiin ang pahinang ito.",
@@ -1107,6 +1107,9 @@
   "ws_vt_ov_nav": "Lupon ng Pangangasiwa",
   "ws_vt_ov_none": "Hindi pa napipili ang mga miyembro. Lalabas dito ang mga pangalan nila.",
   "ws_vt_ov_title": "Ang mga taong nagbabantay sa LynkVote",
+  "ws_vt_own": "Suriin ang totoong botohan gamit ang sarili mong kopya",
+  "ws_vt_own_get": "I-download ang tool",
+  "ws_vt_own_text": "I-download ang tool sa pagsuri, kunin sa organisador ang talaan ng botohan, at patakbuhin ito sa sarili mong computer. Hindi ito kailanman nag-o-online.",
   "ws_vt_pass": "Pumasa",
   "ws_vt_pick": "Pumili muna ng sagot.",
   "ws_vt_q": "Ano ang dapat unang itanim sa hardin ng paaralan?",

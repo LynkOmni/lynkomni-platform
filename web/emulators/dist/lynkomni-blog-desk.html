@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-tfL6rFlxrVx1NBvllC/jDucyc7xao5Qk11XizJAHD2Y='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-54Za6IUrtBs+nY1d28pSWy2Wrb0VjJDlSqI7AEcwDGM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni LynkBlog Desk on LynkPC</title>
 <meta name="description" content="Interactive emulator of LynkOmni's own LynkBlog desk at staff.lynkomni.com/blog: write a post in parts with live facts, pass every check, get the editor's and the claims reviewer's approval, schedule or publish, correct with a dated note, and see the email subscribers, figures and automations.">
@@ -10479,7 +10479,7 @@ function votePageHtml(d, L, path) {
     if (k === "demo")
         return hero + reveal(demoVoteHtml(L)) + more;
     if (k === "ver")
-        return hero + reveal(verifyVoteHtml(L, f.host)) + more;
+        return hero + reveal(verifyVoteHtml(L, f.host)) + reveal(box("ws_vt_own", `<p>${esc(t("ws_vt_own_text"))}</p><p class="ws-ctas"><a class="ws-primary" href="${esc(SITE_ORIGIN)}/developers/vote-check/check-vote.mjs" download data-names="off">${esc(t("ws_vt_own_get"))}</a></p>`)) + more;
     if (k === "sec")
         return hero + reveal(points("ws_vt_s", 6, { min: n(f.trustees[0]), max: n(f.trustees[1]), n: n(f.small) })) + reveal(box("ws_vt_not", `<p>${esc(t("ws_vt_not_text"))}</p>`)) + more;
     if (k === "dir")
