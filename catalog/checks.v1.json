@@ -289,6 +289,27 @@
    "billed": "inside_own_plan",
    "status": "built",
    "code": "identity/phone_owner.py PhoneOwner.network_answer"
+  },
+  {
+   "id": "support.caller",
+   "service": "support",
+   "group": "people",
+   "what": "Before support changes anything about an account, the person confirms on their own signed-in device that they asked: they choose the number the helper tells them",
+   "how": "own",
+   "partner": null,
+   "consent": "person",
+   "record": "own",
+   "offline": "never",
+   "native": {
+    "match": "passed",
+    "wrong_number": "not_passed",
+    "not_me": "please_check",
+    "asked": "waiting",
+    "ended": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "ts/src/checkhelp.ts LiveCheckHelp"
   }
  ],
  "planned": [
@@ -406,5 +427,31 @@
     "customer_facing": true
    }
   ]
+ },
+ "help": {
+  "rule": "LynkCheck's help in LynkSupport (build section 6, build table 117.16). A caller is confirmed only on their own signed-in device, never by a code read aloud; a wrong number or 'I did not ask' changes nothing, and 'I did not ask' opens a security request. A person may say a result about them is wrong: someone who did not decide it looks again, two different people for the sensitive kinds, and only the partner's own new answer changes a partner's result. When someone uses a person's identity, no new check starts in their name until they allow it again after a fresh check of who they are. The times are working values until the owner approves them.",
+  "caller": {
+   "numbers": 3,
+   "minutes_to_answer": 10,
+   "minutes_valid": 30,
+   "asks_per_case": 2
+  },
+  "dispute": {
+   "days": 90,
+   "hours": 72,
+   "two_people": [
+    "account.identity",
+    "account.phone_owner",
+    "account.age_id"
+   ],
+   "outcomes": [
+    "changed",
+    "stays"
+   ]
+  },
+  "stolen": {
+   "topic": "fraud",
+   "unfreeze_needs": "fresh_check"
+  }
  }
 }

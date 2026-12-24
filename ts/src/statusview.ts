@@ -43,7 +43,7 @@ function stuIncident(S: LiveStatus, L: StuLook, st: StuState, i: StIncident): st
     `<dt>${L.esc(L.t("stu_affects"))}</dt><dd>${stuList(L, i.services.map((s) => stuName(L, s)))}</dd>`,
     `<dt>${L.esc(L.t("stu_where"))}</dt><dd>${L.esc(where)}</dd>`,
     i.partner ? `<dt>${L.esc(L.t("stu_partner"))}</dt><dd>${L.esc(L.t(`stu_p_${i.partner}`))}</dd>` : "",
-    `<dt>${L.esc(L.t("stu_works"))}</dt><dd>${stuList(L, stWorks(i.kind).map((w) => L.esc(L.t(`stu_w_${w}`))))}</dd>`,
+    `<dt>${L.esc(L.t("stu_works"))}</dt><dd>${stuList(L, stWorks(i.kind, i.partner).map((w) => L.esc(L.t(`stu_w_${w}`))))}</dd>`,
   ].join("");
   const ups = i.updates.filter((u) => u.step !== "suggested").map((u) => `<li><span class="stu-when">${L.esc(L.time(u.at))}</span> <strong>${L.esc(L.t(`stu_step_${u.step}`))}</strong> ${stuChip(L, u.step === "resolved" ? "normal" : u.state)}</li>`).reverse().join("");
   const due = S.reviewDue(st.at).find((d) => d.id === i.id);

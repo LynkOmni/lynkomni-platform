@@ -62,6 +62,9 @@ def problems(r):
             out.append(f"signal {m} names a kind, a state and a whole line of the register")
     if r["figures"]["min_readings"] < 5:
         out.append("a public figure needs at least 5 real measurements")
+    for k, w in r["works_partner"].items():
+        if k not in r["partner_names"]["slots"] or not {"offline", "cash"} <= set(w) <= {x for v in r["works"].values() for x in v}:
+            out.append(f"{k}: a partner slot of the register, with selling offline, cash and known words")
     if "confirm" in r["roles"]["signal"] or r["roles"]["signal"] != ["suggest"]:
         out.append("a health signal only ever suggests")
     if not any("confirm" in v for k, v in r["roles"].items() if k != "signal"):
