@@ -415,6 +415,10 @@
    "side": "external"
   },
   {
+   "address": "/external/business/public-page",
+   "side": "external"
+  },
+  {
    "address": "/external/business/recovery",
    "side": "external"
   },
@@ -1711,6 +1715,10 @@
   {
    "path": "/external/business/pay-links",
    "kind": "mirrored"
+  },
+  {
+   "path": "/external/business/public-page",
+   "kind": "storefront_only"
   },
   {
    "path": "/external/business/recovery",

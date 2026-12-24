@@ -98,6 +98,7 @@ import { late, lateReady, madeLater, whenLate } from "../../../ts/src/later.js";
 import type { DdLook, DeskDemo } from "../../../ts/src/deskdemo.js";
 import { paymentOptions } from "../../../ts/src/payments.js";
 import type { CartDemo, CpLook } from "../../../ts/src/cartdemo.js";
+import type { PublicDemo } from "../../../ts/src/marketpublic.js";
 import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
 
 interface BuildData {
@@ -1300,7 +1301,7 @@ const HOLDS = new Reservations((type, payload) => { emit(type, payload, "server"
 const DRV = { installed: "1.4.0" as string | null, days: 0, attached: ["receipt_printer", "barcode_scanner", "cash_drawer"] };
 const drvNow = (): number => DRIVERS.pack.released_at + DRV.days * 86400;
 const drv = () => driverState(DRIVERS, DRV.installed, drvNow());
-const SF_VIEW: Record<string, string> = { storefront: "storefront", storefront_listings: "sflistings", storefront_new_listing: "sfnew", storefront_orders: "sforders", storefront_pay_links: "sfcart", storefront_stock: "sfstock", storefront_chats: "sfchats", storefront_payouts: "sfpayouts", driver: "driver", brand_settings: "brand" };
+const SF_VIEW: Record<string, string> = { storefront: "storefront", storefront_listings: "sflistings", storefront_new_listing: "sfnew", storefront_orders: "sforders", storefront_pay_links: "sfcart", storefront_public_page: "sfpublic", storefront_stock: "sfstock", storefront_chats: "sfchats", storefront_payouts: "sfpayouts", driver: "driver", brand_settings: "brand" };
 const sfBar = (title: string, back: string): string => `${topBar(title, back)}<p class="sidechip sf" data-side="external">${icon("ui-cart")}<span>${esc(t("sf_title"))}</span></p>`;
 const sfPlanLine = (): string => t("sf_plan_line", { plan: t("tier_free"), share: new Intl.NumberFormat(locale(), { style: "percent", maximumFractionDigits: 2 }).format((DATA.storefront?.share_bps.free ?? 0) / 10000) });
 function heldList(): string {
@@ -1334,6 +1335,17 @@ function storefrontCart(): string {
   if (!lateReady()) { whenLate(() => draw()); return `${sfBar(t("it_pay_links"), "view:storefront")}<div class="body">${skeletonHtml("list", t("loading"))}</div>`; }
   return `${sfBar(t("it_pay_links"), "view:storefront")}<div class="body">${cdDesk().html(cdLook())}</div>`;
 }
+/** Who can find the shop, its own web address and deleting the Storefront (ts/src/marketpublic.ts), from the page's later part. */
+let PUBD: { key: string; page: PublicDemo } | null = null;
+function pbDesk(): PublicDemo {
+  const key = `${S.country}|${S.tier}|${S.role}|${S.username}`;
+  if (PUBD?.key !== key) PUBD = { key, page: new (late<typeof PublicDemo>("PublicDemo"))(S.username, CATALOG.map((p) => p.name), 0, S.role, S.tier === "max") };
+  return PUBD.page;
+}
+function storefrontPublic(): string {
+  if (!lateReady()) { whenLate(() => draw()); return `${sfBar(t("mkd_pb_title"), "view:storefront")}<div class="body">${skeletonHtml("list", t("loading"))}</div>`; }
+  return `${sfBar(t("mkd_pb_title"), "view:storefront")}<div class="body">${pbDesk().page.html({ t, esc, num: (n) => mdLook().num(n), online: online(), handle: t(HANDLE_LABEL.shop), step: WY.step?.action === "storefront_delete" ? stepUpHtml(wyLook(), wySync()) : "" })}</div>`;
+}
 function storefrontHome(): string {
   return `${sfBar(t("tab_home"), "side:internal")}<div class="body">
     <div class="card" data-item="side_switch"><p class="sub">${esc(t("sf_side_note"))}</p><button class="ghost inline" data-act="side:internal">${icon("ui-home")}<span>${esc(t("sf_switch_to", { side: t("sf_business") }))}</span></button></div>
@@ -1341,6 +1353,7 @@ function storefrontHome(): string {
     <ul class="list card"><li data-item="offers"><button class="rowbtn" data-act="view:sflistings">${icon("product-pos", "prod")}<span class="main"><span class="nm">${esc(t("sf_offers"))}</span><span class="sub">${esc(t("sf_n_offers", { n: SF.listings.filter((l) => l.published).length }))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button></li>
       <li data-item="market_orders"><button class="rowbtn" data-act="view:sforders">${icon("ui-cart", "prod")}<span class="main"><span class="nm">${esc(t("sf_orders"))}</span></span>${lateReady() && mdDesk().waiting ? `<span class="ms-n">${esc(mdLook().num(mdDesk().waiting))}</span>` : ""}${icon("ui-chevron-right", "ic fwd")}</button></li>
       <li data-item="cart_desk"><button class="rowbtn" data-act="view:sfcart">${icon("product-checkout", "prod")}<span class="main"><span class="nm">${esc(t("it_pay_links"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button></li>
+      <li data-item="public_page"><button class="rowbtn" data-act="view:sfpublic">${icon("ui-search", "prod")}<span class="main"><span class="nm">${esc(t("mkd_pb_title"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button></li>
       <li data-item="orders"><button class="rowbtn" data-act="view:sfstock">${icon("product-stock", "prod")}<span class="main"><span class="nm">${esc(t("sf_stock"))}</span><span class="sub">${esc(t("sf_n_orders", { n: SF.orders.length }))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button></li>
       <li data-item="payouts"><button class="rowbtn" data-act="view:sfpayouts">${icon("product-mpay", "prod")}<span class="main"><span class="nm">${esc(t("sf_payouts"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button></li>
       <li><button class="rowbtn" data-act="view:sfchats">${icon("product-chat", "prod")}<span class="main"><span class="nm">${esc(t("sf_buyer_chats"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button></li>
@@ -1498,7 +1511,7 @@ function bdFix(kind: "logo" | "cover", how: string): void {
   g.drawImage(last.img, box[0], box[1], box[2], box[3], 0, 0, ow, oh);
   c.toBlob((b) => { if (b) void b.arrayBuffer().then((buf) => bdCheck(kind, new Uint8Array(buf), last.name, b.type)); }, "image/webp", 0.9);
 }
-const SF_SCREENS: Record<string, () => string> = { storefront: storefrontHome, sflistings: storefrontListings, sfnew: storefrontNew, sforders: storefrontOrders, sfcart: storefrontCart, sfstock: storefrontStock, sfchats: storefrontChats, sfpayouts: storefrontPayouts, driver: driverScreen, brand: brandScreen };
+const SF_SCREENS: Record<string, () => string> = { storefront: storefrontHome, sflistings: storefrontListings, sfnew: storefrontNew, sforders: storefrontOrders, sfcart: storefrontCart, sfpublic: storefrontPublic, sfstock: storefrontStock, sfchats: storefrontChats, sfpayouts: storefrontPayouts, driver: driverScreen, brand: brandScreen };
 function business(): string {
   if (S.view === "hub" && S.hub) return hubSection(S.hub);
   if (S.view === "setting" && S.setting) return settingScreen(S.setting);
@@ -1953,6 +1966,7 @@ function wyAct(a: string): void {
   for (const e of r.also ?? []) emit(e, {}, "server");
   if (r.go === "signup" || r.go === "recover") { S.screen = r.go; if (r.go === "signup") { WY.su.done = []; if (!WY.out.provider) WY.su.start = null; } }
   if (r.go === "signin") S.screen = "phone";
+  if (r.go === "sfdelete" && lateReady()) pbDesk().deleted();   // the step-up card passed for storefront_delete
   if (r.go === "pmrole") pmRoleDone();   // the step-up card passed for staff_role_change
   // account events are written by the cloud only (identity/events.v1.json), so the log shows them as the cloud's
   if (r.event === "SessionStarted" || r.event === "AccountCreated") { emit(r.event, { site: "merchant" }, "server"); S.screen = "choose"; }
@@ -2020,7 +2034,7 @@ const VIEW_SCREEN: Record<string, string> = { basket: "basket", pay: "pay", cash
   sales: "sales_today", sale: "sales_today", shift: "shift", practice: "practice", item: "product", add: "add_product", received: "stock_received", count: "stock_count", remove: "stock_remove",
   move: "stock_move", suppliers: "suppliers", reorder: "reorder", marketplace: "marketplace", labels: "labels", import: "import_export", thread: "thread", notifications: "notifications",
   account: "account", setting: "settings", cashcheck: "shift", deliveries: "deliveries", delivery: "delivery",
-  storefront: "storefront", sflistings: "storefront_listings", sfnew: "storefront_new_listing", sforders: "storefront_orders", sfcart: "storefront_pay_links", sfstock: "storefront_stock", sfchats: "storefront_chats", sfpayouts: "storefront_payouts", driver: "driver", brand: "brand_settings" };
+  storefront: "storefront", sflistings: "storefront_listings", sfnew: "storefront_new_listing", sforders: "storefront_orders", sfcart: "storefront_pay_links", sfpublic: "storefront_public_page", sfstock: "storefront_stock", sfchats: "storefront_chats", sfpayouts: "storefront_payouts", driver: "driver", brand: "brand_settings" };
 function screenId(): string {
   if (S.view === "hub") return S.hub || "business";
   if (S.view === "svc") return "services";
@@ -2192,6 +2206,7 @@ function act(a: string): void {
   if (k === "page" && S.view === "hub" && WK_HUB[S.hub]) { WKP = v; if (lateReady()) WV.reset(); draw(); return; }   // a LynkHR, LynkProj or LynkFiles page inside its hub
   if (k === "wk" && lateReady() && WV.act(a)) { draw(); return; }
   if ((k === "cd" || a.startsWith("toggle:cd:")) && lateReady()) { const text = cdDesk().act(a.slice(a.indexOf("cd:") + 3), cdLook()); if (text) { void navigator.clipboard?.writeText(text).catch(() => undefined); toast(t("copied")); } draw(); return; }   // LynkCart for the seller
+  if ((k === "pb" || a.startsWith("toggle:pb:")) && lateReady()) { const r = pbDesk().act(a.slice(a.indexOf("pb:") + 3), online()); if (r.copy) { void navigator.clipboard?.writeText(r.copy).catch(() => undefined); toast(t("copied")); } if (r.ask === "delete") stepUpOpen(WY, "storefront_delete", "go:sfdelete"); draw(); return; }   // the Storefront's public page
   if ((k === "ms" || a.startsWith("toggle:ms:")) && lateReady()) { mdDesk().act(a.slice(a.indexOf("ms:") + 3), mdLook()); draw(); return; }   // the shop's side of LynkMarket
   if (k === "page" && S.view === "hub" && OF_HUB[S.hub]) { OFP = v; if (lateReady()) OV.reset(); draw(); return; }   // an office page inside its hub
   if (k === "of" && lateReady() && OV.act(a)) { if (a.startsWith("of:go:")) { OFP = a.slice(6); OV.reset(); } const j = OV.takeJump(); if (j) OFP = j; draw(); return; }
@@ -2397,6 +2412,7 @@ function onInput(el: HTMLInputElement): void {
   if (k.startsWith("bd:")) { brandInput(BS, k, el.value); if (el.type === "color") draw(); return; }
   if (el.id === "ofSearch" && lateReady()) { OV.search(el.value); draw(); keepOf(el.id); return; }
   if (k.startsWith("of:")) { if (el.tagName !== "SELECT" && lateReady() && OV.input(k, el.value)) { draw(); keepOf(el.id); } return; }
+  if (k.startsWith("pb:")) { if (lateReady()) pbDesk().page.input(k.slice(3), el.value); return; }
   if (k.startsWith("cd:")) { if (lateReady()) cdDesk().input(k.slice(3), el.value); return; }
   if (k.startsWith("ms:")) { if (lateReady()) mdDesk().input(k.slice(3), el.value); return; }   // typed and kept, never redrawn
   if (k.startsWith("shv:")) { if (el.tagName !== "SELECT" && sharedInput(SHV, k, el.value)) draw(); return; }   // the message pages (CONNECT UPDATE 71.7)

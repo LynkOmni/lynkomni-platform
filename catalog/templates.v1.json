@@ -206,6 +206,9 @@
   "storefront_pay_links": {
    "template": "list"
   },
+  "storefront_public_page": {
+   "template": "settings"
+  },
   "storefront_stock": {
    "template": "list"
   },

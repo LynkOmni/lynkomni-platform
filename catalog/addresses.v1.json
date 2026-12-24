@@ -310,6 +310,7 @@
   "/external/deliveries/{LODLV}",
   "/external/business/money",
   "/external/business/pay-links",
+  "/external/business/public-page",
   "/external/business/recovery",
   "/external/cards",
   "/external/marketing",
@@ -765,6 +766,7 @@
    "/external/stock/listings/{LOLST}",
    "/external/business/money/payouts",
    "/external/business/orders",
+   "/external/business/public-page",
    "/external/support",
    "/external/survey/panel",
    "/external/queue/public-page"

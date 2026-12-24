@@ -1069,6 +1069,17 @@
    ]
   },
   {
+   "id": "storefront_public_page",
+   "path": "/external/business/public-page",
+   "items": [
+    "public_page",
+    "public_address",
+    "public_choices",
+    "public_items",
+    "public_delete"
+   ]
+  },
+  {
    "id": "storefront_stock",
    "path": "/external/stock/listings",
    "items": [

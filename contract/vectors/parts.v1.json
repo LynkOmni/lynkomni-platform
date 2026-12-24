@@ -8938,6 +8938,7 @@
    "up": "/external/business",
    "siblings": [
     "/external/business/pay-links",
+    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/plans",
@@ -8965,6 +8966,35 @@
    "up": "/external/business",
    "siblings": [
     "/external/business/money",
+    "/external/business/public-page",
+    "/external/business/recovery",
+    "/external/business/automations",
+    "/external/business/plans",
+    "/external/business/team",
+    "/external/business/settings",
+    "/external/business/orders",
+    "/external/business/emulators",
+    "/external/business/calendar",
+    "/external/business/contacts",
+    "/external/business/recycle-bin",
+    "/external/business/audit",
+    "/external/business/team-inbox",
+    "/external/business/urgent-messages",
+    "/external/business/message-results"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/public-page",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/public-page"
+   ],
+   "up": "/external/business",
+   "siblings": [
+    "/external/business/money",
+    "/external/business/pay-links",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/plans",
@@ -8993,6 +9023,7 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
+    "/external/business/public-page",
     "/external/business/automations",
     "/external/business/plans",
     "/external/business/team",
@@ -9250,6 +9281,7 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
+    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/plans",
     "/external/business/team",
@@ -9289,6 +9321,7 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
+    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/team",
@@ -9316,6 +9349,7 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
+    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/plans",
@@ -9343,6 +9377,7 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
+    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/plans",
@@ -9581,6 +9616,7 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
+    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/plans",
@@ -12149,6 +12185,7 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
+    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/plans",
@@ -13181,6 +13218,7 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
+    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/plans",
@@ -13239,6 +13277,7 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
+    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/plans",
@@ -13297,6 +13336,7 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
+    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/plans",
@@ -13355,6 +13395,7 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
+    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/plans",
@@ -13527,6 +13568,7 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
+    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/plans",
@@ -13585,6 +13627,7 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
+    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/plans",
@@ -13643,6 +13686,7 @@
    "siblings": [
     "/external/business/money",
     "/external/business/pay-links",
+    "/external/business/public-page",
     "/external/business/recovery",
     "/external/business/automations",
     "/external/business/plans",

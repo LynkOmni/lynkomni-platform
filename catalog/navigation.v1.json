@@ -458,7 +458,8 @@
     "storefront_listings",
     "storefront_orders",
     "storefront_pay_links",
-    "storefront_payouts"
+    "storefront_payouts",
+    "storefront_public_page"
    ]
   }
  ],

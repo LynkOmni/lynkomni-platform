@@ -347,6 +347,7 @@ button, input, select { font: inherit; color: inherit; }
 .ms-acts > button span { min-inline-size: 0; overflow-wrap: anywhere; }
 .ms-empty { text-align: start; }
 /* LynkCart for the seller (ts/src/cartdesk.ts) */
+.pb-choices { display: flex; flex-direction: column; gap: 16px; } .pb-choice { display: flex; flex-direction: column; gap: 6px; }
 .ck-url { overflow-wrap: anywhere; font-weight: 600; }
 .ck-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; } .ck-bar { display: block; block-size: 8px; border-radius: var(--radius-pill); background: var(--bg-subtle); overflow: hidden; margin-block-start: 4px; } .ck-bar i { display: block; block-size: 100%; background: var(--brand-primary); }
 .ms input[type="date"].text { appearance: none; }
