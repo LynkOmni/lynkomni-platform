@@ -96,6 +96,9 @@
    "atId",
    "atFull"
   ],
+  "web/emulators/trace-rider-phone/app.ts": [
+   "code"
+  ],
   "web/emulators/motion-driver-phone/app.ts": [
    "code"
   ]
