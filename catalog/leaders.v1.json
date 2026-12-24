@@ -4364,7 +4364,7 @@
     "FBK-19",
     "FBK-20"
    ],
-   "status": "building"
+   "status": "passed"
   },
   {
    "id": "letter",
@@ -4624,7 +4624,7 @@
     "BLG-19",
     "BLG-20"
    ],
-   "status": "building"
+   "status": "passed"
   },
   {
    "id": "market",
