@@ -223,6 +223,9 @@ export const IDEAS = {
   "dont_ask_again_everywhere": true,
   "recommend_yearly": {
    "scale_max": 10,
+   "for_min": 9,
+   "against_max": 6,
+   "every_days": 365,
    "counts_in_monthly_limit": true
   }
  },

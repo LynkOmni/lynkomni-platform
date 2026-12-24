@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-MNzDvaEvb4w2uIXOB6aaNaNDoIxcHwI0QLUV0aSWBIY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-hZ0m9kQJu+4Qilz8RntXJdYehJyXnkIzRgHxm5S7uLM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkFiles Signing Tablet</title>
 <meta name="description" content="Interactive emulator of the LynkFiles Signing Tablet: the person reads every page, signs exactly the version they saw with a finger, a stylus or their typed name, and gets the verification code, which never shows who signed.">
@@ -6079,6 +6079,9 @@ const IDEAS = {
         "dont_ask_again_everywhere": true,
         "recommend_yearly": {
             "scale_max": 10,
+            "for_min": 9,
+            "against_max": 6,
+            "every_days": 365,
             "counts_in_monthly_limit": true
         }
     },
@@ -6478,6 +6481,7 @@ class LiveIdeas {
     views = [];
     staff = new Map();
     asked = new Map();
+    recs = new Map();
     tags = new Map();
     seq = 0;
     acts = new Map();
@@ -6594,6 +6598,8 @@ class LiveIdeas {
             return idNo("not_found");
         if (!i.public)
             return idNo("not_public");
+        if (i.mergedInto)
+            return idNo("not_found");
         i.moderated = show ? "shown" : "held";
         this.views.push({ by: staff, what: `moderate:${id}`, at, allowed: true });
         return idOk(undefined);
@@ -6719,10 +6725,10 @@ class LiveIdeas {
         this.asked.set(person, a);
     }
     download(person) {
-        const m = this.mine(person);
-        return { suggestions: m.ideas.map((i) => ({ id: i.id, kind: i.kind, service: i.service, title: i.title, text: i.text, status: i.status })), ratings: m.ratings.map((r) => ({ service: r.service, stars: r.stars, at: r.at })) };
+        const m = this.mine(person), rec = this.recs.get(person);
+        return { suggestions: m.ideas.map((i) => ({ id: i.id, kind: i.kind, service: i.service, title: i.title, text: i.text, status: i.status })), ratings: m.ratings.map((r) => ({ service: r.service, stars: r.stars, at: r.at })), ...(rec ? { recommend: { ...rec } } : {}) };
     }
-    leave(person) { this.ratings = this.ratings.filter((r) => r.person !== person); this.ideas = this.ideas.filter((i) => i.author !== person); this.ideas.forEach((i) => { i.votes.delete(person); i.followers.delete(person); }); }
+    leave(person) { this.ratings = this.ratings.filter((r) => r.person !== person); this.recs.delete(person); this.ideas = this.ideas.filter((i) => i.author !== person); this.ideas.forEach((i) => { i.votes.delete(person); i.followers.delete(person); }); }
     keep(now) {
         const days = IDR.keeping.closed_keep_days * ID_DAY;
         this.ideas = this.ideas.filter((i) => !((i.status === "done" || i.status === "not_planned") && now - (i.notes[i.notes.length - 1]?.at ?? i.createdAt) > days));
@@ -6744,6 +6750,49 @@ class LiveIdeas {
         m.set(tag, ref.trim());
         this.tags.set(id, m);
         return idOk(undefined);
+    }
+    untag(staff, id, tag, at = 0) {
+        const allowed = this.staff.has(staff);
+        this.views.push({ by: staff, what: `untag:${id}`, at, allowed });
+        if (!allowed)
+            return idNo("staff_only");
+        return this.tags.get(id)?.delete(tag) ? idOk(undefined) : idNo("not_found");
+    }
+    labels(staff, id) {
+        if (!this.staff.has(staff))
+            return idNo("staff_only");
+        return idOk([...(this.tags.get(id) ?? [])].map(([tag, ref]) => ({ tag, ref })));
+    }
+    deskList(staff, which, at) {
+        if (!this.staff.has(staff))
+            return idNo("staff_only");
+        const open = this.ideas.filter((i) => !i.mergedInto), due = which === "reply" ? new Set(this.replyDue(at)) : null;
+        const xs = which === "all" ? open : which === "check" ? open.filter((i) => i.public && i.moderated === "waiting") : due ? open.filter((i) => due.has(i.id)) : open.filter((i) => i.status === which);
+        return idOk(xs.sort((a, b) => (which === "check" || which === "reply" ? a.createdAt - b.createdAt : b.votes.size - a.votes.size || a.createdAt - b.createdAt)));
+    }
+    recommend(person, score, at) {
+        const R = IDR.small_questions.recommend_yearly, last = this.recs.get(person);
+        if (!person)
+            return idNo("signed_in_only");
+        if (!Number.isInteger(score) || score < 0 || score > R.scale_max)
+            return idNo("not_a_rating");
+        if (last && at - last.at < R.every_days * ID_DAY)
+            return idNo("too_many");
+        this.recs.set(person, { score, at });
+        this.askAnswered(person, "answered", at);
+        this.asked.get(person).recommendYear = new Date(at).getUTCFullYear();
+        return idOk(undefined);
+    }
+    recommendScore(staff, at) {
+        const allowed = this.staff.has(staff);
+        this.views.push({ by: staff, what: "recommend", at, allowed });
+        if (!allowed)
+            return idNo("staff_only");
+        const R = IDR.small_questions.recommend_yearly, xs = [...this.recs.values()].filter((r) => r.at <= at && at - r.at < R.every_days * ID_DAY), n = xs.length;
+        if (n < IDR.staff.min_group)
+            return idOk(null);
+        const d = xs.filter((r) => r.score >= R.for_min).length - xs.filter((r) => r.score <= R.against_max).length, abs = Math.floor((Math.abs(d) * 200 + n) / (2 * n));
+        return idOk({ n, score: d < 0 ? -abs : abs });
     }
     tagged(staff, tag) {
         if (!this.staff.has(staff))

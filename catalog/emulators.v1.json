@@ -33,6 +33,7 @@
   "partner-hub": "LynkOmni's own staff screen in a staff member's browser (staff.lynkomni.com/partner-hub/connect); never assigned to a business.",
   "blog-desk": "LynkOmni's own LynkBlog desk in a staff member's browser (staff.lynkomni.com/blog); never assigned to a business.",
   "support-desk": "LynkOmni's own support desk in a staff member's browser (staff.lynkomni.com/support); never assigned to a business.",
+  "control-center": "LynkOmni's own Control Center in a staff member's browser (staff.lynkomni.com/control-center); never assigned to a business.",
   "pay-page": "A page a person opens from a pay link on their own phone."
  },
  "no_panel_services": [

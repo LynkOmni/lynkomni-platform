@@ -1,0 +1,140 @@
+/** LynkOmni's Control Center (build section 12): LynkOmni's own staff screen at staff.lynkomni.com/control-center, in a browser on a
+ *  staff laptop. Its first part is the feedback desk (FEEDBACK UPDATE 115). Each person signs in with their own staff PIN. The page
+ *  holds no rule of its own: the work is the engine (ts/src/ideaslive.ts), drawn by ts/src/ideasdesk.ts. */
+import { PageWait } from "../../../ts/src/placeholder.js";
+import { Country, EventLog, Words, applyRoot, esc, fitToWidth, panelChange, panelHtml, stateButtons, pageWaiting } from "../../../ts/src/emulator.js";
+import type { Build, PanelState } from "../../../ts/src/emulator.js";
+import type { UserState } from "../../../ts/src/pos.js";
+import { hardwareNoneHtml, turnFixedHtml } from "../../../ts/src/devicenote.js";
+import { wireNotices } from "../../../ts/src/errorbox.js";
+import { DeviceMode, deviceChoiceHtml } from "../../../ts/src/devicemode.js";
+import { DEVICES } from "../../../ts/src/interfaces.generated.js";
+import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
+import { brandMark } from "../../../ts/src/brand.js";
+import { watchNames } from "../../../ts/src/names.js";
+import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
+import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
+import { ideasService } from "../../../ts/src/ideasview.js";
+import { LiveIdeas } from "../../../ts/src/ideaslive.js";
+import type { IdKind, IdStatus } from "../../../ts/src/ideaslive.js";
+import { ccDeskAct, ccDeskHtml, ccDeskInput, ccLoad, ccMayWeek, newCcView } from "../../../ts/src/ideasdesk.js";
+import type { CcLook } from "../../../ts/src/ideasdesk.js";
+
+declare const DATA: Build;
+const STAGES = ["signed_in", "lock_screen", "duress", "ideas_to_check", "idea_open", "idea_done", "ratings", "rating_drop", "many_reports", "week", "nothing_yet"] as const;
+type Stage = (typeof STAGES)[number];
+const S: PanelState & { stage: Stage } = { online: true, fail: false, type: "shop", tier: "max", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "ideas_to_check" };
+const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
+const C = new Country(DATA, () => S.country, () => S.lang);
+const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
+const icon = (id: string, cls = "ic"): string => `<span class="${cls}" aria-hidden="true">${DATA.icons[id] ?? ""}</span>`;
+const chip = (s: UserState): string => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`;
+const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, chip, t("no_events")); });
+const WAIT = new PageWait();
+/** Sample staff (a real staff laptop keeps a slow salted hash). 1590 is the duress PIN: the screen looks the same while the alert leaves silently. */
+const STAFF = new StaffLock([
+  { person: "noor", name: "Noor", role: "feedback_lead", pin: "2468", duress: "1590" },
+  { person: "ben", name: "Ben", role: "feedback_staff", pin: "1357" },
+]);
+const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "control-center", online: () => S.online, redraw: () => draw(), emit: (type, payload, origin) => { LOG.emit(type, payload, origin); }, onLock: () => TRAIL?.clear("staff_lock") });
+const DM = new DeviceMode(DEVICES, "computer", "non_touch");
+const NOW = Math.floor(Date.now() / 3_600_000) * 3_600_000, HOUR = 3_600_000, DAYMS = 24 * HOUR;
+const team = (): LiveIdeas => { const L = new LiveIdeas(); L.staff.set("noor", "feedback_lead"); L.staff.set("ben", "feedback_staff"); return L; };
+let D = team();
+/** What the duress PIN opens: a quiet desk with nothing in it, while the alert leaves silently. */
+const QUIET = team();
+const V = newCcView("noor");
+/** The average of solved support cases (ts/src/supportauto.ts ratings(); a sample here). */
+let CASES: { n: number; average100: number } | null = null;
+const look = (): CcLook => ({ t, esc, lang: C.locale(), service: (id) => ideasService(id).name, title: (i) => i.title,
+  day: (at) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", timeZone: "UTC" }).format(at),
+  country: (code) => { try { return new Intl.DisplayNames([S.lang], { type: "region" }).of(code) ?? code; } catch { return code; } } });
+
+/** Sample ideas and ratings up to a stage, made by the engine's own steps. */
+function stage(k: Stage): void {
+  S.stage = k; D = team(); Object.assign(V, newCcView(V.me)); CASES = null; if (k === "nothing_yet") return;
+  CASES = { n: 38, average100: 442 };
+  const idea = (key: string, service: string, kind: IdKind, country: string, daysAgo: number, votes: number, path: IdStatus[] = [], check = false): string => {
+    const at = NOW - daysAgo * DAYMS, r = D.suggest(`p-${key}`, { kind, service, title: t(key), text: "", lang: S.lang, country, public: true }, at), id = r.ok && "id" in r.value ? r.value.id : "";
+    if (check) return id;
+    D.moderate("ben", id, true, at + HOUR); for (let n = 1; n < votes; n++) D.get(id)!.votes.add(`v-${key}-${n}`);
+    path.forEach((to, j) => D.setStatus("noor", id, to, { note: t("fk_note_sample"), version: to === "done" ? "0.286.0" : undefined }, at + (j + 2) * HOUR)); return id;
+  };
+  const split = idea("fk_s1", "lynkpos", "idea", "RW", 2, 1, [], true); idea("cc_x_split", "lynkpos", "missing", "KE", 1, 1, [], true);
+  idea("fk_s2", "lynkinv", "missing", "KE", 5, 27); const chats = idea("fk_s3", "lynkchat", "hard_to_use", "NG", 6, 63, ["planned", "in_progress"]); idea("fk_s4", "lynkacc", "idea", "GH", 20, 12, ["planned"]);
+  D.tag("noor", chats, "many_asked");
+  const lands = ["RW", "KE", "GB", "RW", "IN"], drop = k === "rating_drop";
+  for (let w = 0; w < 8; w++) for (let n = 0; n < 10; n++) for (const [service, base] of [["lynkpos", drop && w === 0 ? 3 : 4], ["lynkinv", 4]] as const)
+    D.rate(`r-${service}-${w}-${n}`, service, Math.min(5, base + (n % 3 === 0 ? 1 : 0) - (n % 7 === 6 ? 1 : 0)), { service, country: lands[n % 5], plan: n % 2 ? "plus" : "pro", device_kind: n % 2 ? "phone" : "tablet", language: n % 2 ? "en" : "sw", app_version: w === 0 ? "0.286.0" : "0.285.1" }, NOW - w * 7 * DAYMS - (n + 1) * HOUR);
+  for (let n = 0; n < 20; n++) D.recommend(`y-${n}`, n < 11 ? 9 + (n % 2) : n < 16 ? 8 : 5, NOW - (n + 1) * DAYMS);
+  if (k === "many_reports") for (let n = 0; n < 23; n++) D.rate(`m-${n}`, "lynkpos", 1, { service: "lynkpos" }, NOW - n * 60_000);
+  if (k === "idea_open") V.open = split;
+  if (k === "idea_done") { V.which = "in_progress"; V.open = chats; V.to = "done"; }
+  if (k === "ratings" || k === "rating_drop") { V.tab = "ratings"; V.service = "lynkpos"; }
+  if (k === "week" && ccMayWeek(D, V.me)) V.tab = "week";
+  ccLoad(D, V, NOW);
+}
+function signedIn(): void { const p = GATE.me()?.person ?? "noor"; if (p !== V.me) { V.me = p; stage(S.stage); } }
+
+function act(a: string): void {
+  if (GATE.act(a)) return;
+  const n = D.events.length;
+  if (!ccDeskAct(D, V, t, S.online, NOW, a)) return;
+  for (const e of D.events.slice(n)) LOG.emit(e.type, { idea: e.ref, ...(e.to ? { to: e.to } : {}) }, "server");
+  draw();
+}
+function screen(): string {
+  const head = `<header class="hub-head">${brandMark(DATA.brand.places, "web-header", S.dark, "hub-logo", 110)}<strong>${esc(t("title"))}</strong></header>`;
+  if (!GATE.open) return `${head}<main class="hub-main">${GATE.view("dk-gate dk-scroll")}</main>`;
+  const wrap = (body: string): string => `${head}<main class="hub-main" id="main" tabindex="-1">${GATE.whoRow()}<div data-wait-area data-shape="list" class="cc-desk">${body}</div></main>`;
+  if (GATE.limited) return wrap(ccDeskHtml(QUIET, look(), newCcView("ben"), NOW, null));
+  signedIn(); return wrap(ccDeskHtml(D, look(), V, NOW, CASES));
+}
+function draw(): void {
+  const el = $("#screen"); DM.apply(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
+  const keep = document.querySelector<HTMLElement>("#screen .hub-main")?.scrollTop ?? 0;
+  el.innerHTML = `<div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>${navButtons()}<span class="url">${icon("ui-lock")}<span>staff.lynkomni.com${place()}</span></span></div>${screen()}`;
+  const m = el.querySelector<HTMLElement>(".hub-main"); if (m) m.scrollTop = keep;
+  const ad = document.getElementById("address"); if (ad) ad.textContent = `https://staff.lynkomni.com${place()}`;
+  wireNotices(el); pageWaiting(WAIT, { online: S.online, firstOpen: S.firstOpen }, el, t, draw);
+  TRAIL?.seen(); BAR?.();
+}
+function panel(): void {
+  $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang"], S, W, C) + deviceChoiceHtml(DM, t) + turnFixedHtml(t, "turn_fixed_laptop") + hardwareNoneHtml(t);
+  $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
+  stateButtons($("#stateButtons"), STAGES, (k) => {
+    if (k === "lock_screen" || k === "duress") { GATE.lockNow(); GATE.open = false; draw(); return; }
+    if (k !== "signed_in") stage(k as Stage);
+    GATE.goAfterPin(() => draw()); draw();                                            // the PIN is never skipped
+  });
+}
+/** Back and Forward (NAVIGATION UPDATE 102): the open page or idea is a step of the one address. A staff Lock clears the trail. */
+const place = (): string => "/control-center";
+type Place = { tab: typeof V.tab; open: string };
+let TRAIL: ScreenTrail<Place> | null = null;
+let BAR: (() => void) | null = null;
+const navButtons = (): string => `<span class="navbtns">${(["back", "forward", "reload"] as const).map((w) => `<button type="button" class="navb${w === "forward" ? " fwd" : ""}" id="${w === "back" ? "hBack" : w === "forward" ? "hFwd" : "hReload"}" data-hist="${w}" aria-label="${esc(t(`key_${w}`))}" title="${esc(t(`key_${w}`))}"${w === "back" && !TRAIL?.canBack() ? " disabled" : w === "forward" && !TRAIL?.canForward() ? " disabled" : ""}>${icon(w === "reload" ? "ui-sync" : "ui-arrow-left")}</button>`).join("")}</span>`;
+function startTrail(): void {
+  TRAIL = new ScreenTrail<Place>(HISTORY_RULES, {
+    address: () => (GATE.open && !GATE.limited ? `${place()}?step=${V.tab === "ideas" ? V.open || "ideas" : V.tab}` : ""),
+    snapshot: () => ({ tab: V.tab, open: V.open }),
+    restore: (c) => { V.open = c.open; V.tab = c.tab; V.msg = null; ccLoad(D, V, NOW); draw(); },
+    view: () => ({ scroll: document.querySelector<HTMLElement>("#screen .hub-main")?.scrollTop ?? 0 }),
+  }, { device: "computer", keys: true, guard: new LeaveGuard(HISTORY_RULES, () => document.getElementById("screen"), (k) => t(k)) });
+  BAR = wireBrowserBar(document, { back: () => TRAIL?.back(), forward: () => TRAIL?.forward(), reload: () => draw(), canBack: () => TRAIL?.canBack() ?? false, canForward: () => TRAIL?.canForward() ?? false });
+  BAR();
+}
+function main(): void {
+  S.country = DATA.packOrder[0] ?? ""; stage("ideas_to_check"); panel(); draw(); startTrail();
+  document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
+  // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
+  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k && i.tagName === "INPUT") ccDeskInput(D, V, NOW, k, i.value); });
+  document.addEventListener("keydown", (e) => { GATE.key(e); });
+  document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement, k = i.dataset?.["in"]; if (k && i.tagName === "SELECT" && ccDeskInput(D, V, NOW, k, i.value) === "chosen") draw(); });
+  $("#panel").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["ctl"] === "version") { DM.version = el.value === "touch" ? "touch" : "non_touch"; panel(); draw(); return; } const lang = S.lang; if (panelChange(el as unknown as HTMLSelectElement, S, DATA)) panel(); if (S.lang !== lang) stage(S.stage); draw(); });
+  window.setInterval(() => { if (GATE.tick()) draw(); }, 1000);
+  fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 1180);
+}
+main();
+/** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
+watchNames(document.body, () => t);

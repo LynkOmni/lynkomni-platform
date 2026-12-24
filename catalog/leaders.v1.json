@@ -4031,8 +4031,8 @@
      "id": "staff_desk_screen",
      "leader": "Team dashboard with prioritisation and CRM revenue",
      "lynkomni": "The staff feedback desk screen in the Control Center (staff.lynkomni.com/control-center): rating trends, alerts, leader tags and the weekly summary on one page",
-     "built": false,
-     "where": "build table 115.2 section 12",
+     "built": true,
+     "where": "ts/src/ideasdesk.ts, web/emulators/control-center (lane M2, build section 12)",
      "build_in": "12"
     }
    ],
