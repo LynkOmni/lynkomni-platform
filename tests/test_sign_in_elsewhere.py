@@ -23,7 +23,9 @@ class Base(unittest.TestCase):
         ref = lambda k, v: self.p.vault.put(who, k, v); self.a.finish_sign_up(who, "pk", "Phone", ref("phone", "+250788000001" if name == "jo.doe" else "+250788000002"), ref("email", mail), now=T, password="river stones under moonlight")
         return who, self.a.sign_in(who, "account", "Phone", "Kigali", T)
     def make(self, owner="dev", name="Book Club", needs=("name",), wants=("email", "adult"), kind="server", cb=(CB,)):
-        app = self.e.make_app(owner, name, T); r = self.e.register(app, owner, list(cb), "So your books are there on every device", needs, wants, kind, OUT, "fresh", T); return app, r["client_secret"]
+        app = self.e.make_app(owner, name, T); r = self.e.register(app, owner, list(cb), "So your books are there on every device", needs, wants, kind, OUT, "fresh", T); self.prove(app, owner); return app, r["client_secret"]
+    def prove(self, app, owner="dev"):
+        for x in self.e.plus.prove(app, owner): self.p.developers.web.records.setdefault(x["name"], []).append(x["value"])
     def ask(self, app=None, scope="openid name email", now=T, **k): return self.e.ask(app or self.app, k.pop("cb", CB), scope, "st", E.challenge(V), nonce="n1", now=now, **k)
     def yes(self, facts=("email",), now=T, app=None, who=None, **k): return parse_qs(urlsplit(self.e.answer(who or self.jo, k.pop("tok", self.tok), self.ask(app, now=now, **k), True, facts, now)).query)
     def swap(self, code, now=T + 1, app=None, secret=0, **k): return self.e.token(app or self.app, code, k.get("cb", CB), k.get("v", V), self.secret if secret == 0 else secret, now=now)
@@ -72,7 +74,7 @@ class Flow(Base):
 class Keys(Base):
     """The app's own key, requests sent first from its server, and refresh keys (points 24, 25 and 27)."""
     def stay_app(self, **k):
-        app = self.e.make_app("dev", "Stays", T); sec = self.e.register(app, "dev", [CB], "So your books are there on every device", ("name",), ("email",), "server", OUT, "fresh", T, stay=True, **k)["client_secret"]
+        app = self.e.make_app("dev", "Stays", T); sec = self.e.register(app, "dev", [CB], "So your books are there on every device", ("name",), ("email",), "server", OUT, "fresh", T, stay=True, **k)["client_secret"]; self.prove(app)
         for x in ("staff1", "staff2"): self.e.look(app, x, True, now=T)
         return app, sec
     def test_a_stolen_token_opens_nothing_without_the_apps_own_key(self):

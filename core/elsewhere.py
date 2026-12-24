@@ -26,6 +26,19 @@ def facts(scope):
     return [f for f in FACTS if f in asked]
 
 
+def again(max_age, prompt):
+    """How fresh the person's own proof must be, in seconds, when an app asks to check again (OpenID Connect max_age and prompt); None when it does not ask."""
+    if prompt == "none": raise ValueError("LynkOmni always shows its own page")
+    if prompt not in (None, "login", "consent"): raise ValueError("prompt")
+    if prompt == "login": return 0
+    if max_age is None: return None
+    if not re.fullmatch(r"\d{1,9}", str(max_age)): raise ValueError("max_age")
+    return int(max_age)
+def may_join(signed_in_there, claims, app, now):
+    """What another company's app asks before it joins LynkOmni to an account it already has: the person is signed in there and here, just now. The same email address is never proof."""
+    return bool(signed_in_there) and bool(claims) and claims.get("iss") == ISSUER and claims.get("aud") == app and claims.get("exp", 0) > now and now - claims.get("auth_time", 0) <= LIM["ask_s"]
+
+
 def challenge(verifier): return b64(hashlib.sha256(verifier.encode()).digest())
 def verifier_ok(verifier, kept): return isinstance(verifier, str) and re.fullmatch(r"[A-Za-z0-9._~-]{43,128}", verifier) is not None and hmac.compare_digest(challenge(verifier), kept)
 
@@ -45,6 +58,16 @@ def public(key):
     """The public half as other companies read it (JWK); its name is its own fingerprint (RFC 7638)."""
     n = _private(key).public_key().public_numbers(); j = {"crv": "P-256", "kty": "EC", "x": b64(n.x.to_bytes(32, "big")), "y": b64(n.y.to_bytes(32, "big"))}
     return {**j, "use": "sig", "alg": "ES256", "kid": b64(hashlib.sha256(json.dumps(j, sort_keys=True, separators=(",", ":")).encode()).digest())}
+
+
+def assertion(key, app, now, jti=None):
+    """How an app at the high level proves itself: signed with its own key, for LynkOmni only, used once (private_key_jwt, RFC 7523)."""
+    return _signed(key, {"alg": "ES256", "typ": "JWT"}, {"iss": app, "sub": app, "aud": ISSUER, "iat": int(now), "exp": int(now) + 60, "jti": jti or b64(os.urandom(12))})
+def assertion_of(token, jwk, app, now):
+    """The assertion's own number when it is good, else None. The caller keeps the number, so it works once."""
+    c = _checked(token, jwk)
+    if not c or c.get("iss") != app or c.get("sub") != app or c.get("aud") != ISSUER or not isinstance(c.get("exp"), int) or not now < c["exp"] <= now + 300: return None
+    return c["jti"] if isinstance(c.get("jti"), str) and 8 <= len(c["jti"]) <= 100 else None
 
 
 def _signed(key, head, claims):
@@ -97,6 +120,6 @@ def proof_of(token, method, url, now, access=None):
 
 def discovery():
     """The page every sign-in library reads first: /.well-known/openid-configuration."""
-    return {"issuer": ISSUER, "authorization_endpoint": ISSUER + "/authorize", "token_endpoint": ISSUER + "/token", "userinfo_endpoint": ISSUER + "/userinfo", "jwks_uri": ISSUER + "/keys", "revocation_endpoint": ISSUER + "/revoke", "pushed_authorization_request_endpoint": ISSUER + "/par",
-            "scopes_supported": [*FACTS, STAY], "claims_supported": [c for f in FACTS.values() for c in f["claims"]], "response_types_supported": ["code"], "response_modes_supported": ["query"], "grant_types_supported": ["authorization_code", "refresh_token"], "subject_types_supported": ["pairwise"],
-            "id_token_signing_alg_values_supported": ["ES256"], "token_endpoint_auth_methods_supported": ["client_secret_basic", "none"], "code_challenge_methods_supported": ["S256"], "dpop_signing_alg_values_supported": ["ES256"], "authorization_response_iss_parameter_supported": True, "backchannel_logout_supported": True, "backchannel_logout_session_supported": False}
+    return {"issuer": ISSUER, "authorization_endpoint": ISSUER + "/authorize", "token_endpoint": ISSUER + "/token", "userinfo_endpoint": ISSUER + "/userinfo", "jwks_uri": ISSUER + "/keys", "revocation_endpoint": ISSUER + "/revoke", "device_authorization_endpoint": ISSUER + "/device", "pushed_authorization_request_endpoint": ISSUER + "/par",
+            "scopes_supported": [*FACTS, STAY], "claims_supported": [c for f in FACTS.values() for c in f["claims"]], "response_types_supported": ["code"], "response_modes_supported": ["query"], "grant_types_supported": ["authorization_code", "refresh_token", "urn:ietf:params:oauth:grant-type:device_code"], "subject_types_supported": ["pairwise"],
+            "id_token_signing_alg_values_supported": ["ES256"], "token_endpoint_auth_methods_supported": ["client_secret_basic", "private_key_jwt", "none"], "token_endpoint_auth_signing_alg_values_supported": ["ES256"], "prompt_values_supported": ["login", "consent"], "code_challenge_methods_supported": ["S256"], "dpop_signing_alg_values_supported": ["ES256"], "authorization_response_iss_parameter_supported": True, "backchannel_logout_supported": True, "backchannel_logout_session_supported": False}

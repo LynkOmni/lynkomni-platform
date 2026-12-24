@@ -105,6 +105,7 @@ class Account:
         eid = uuid.uuid4().hex
         s.c.store.append(person, "server", type_, payload, id_=eid)
         if s.flow: s.flow.on_event(person, {"id": eid, "type": type_, "payload": payload}, now=now)
+        if type_ == "PasswordChanged": s.elsewhere.plus.changed(person, now)      # apps signed in to with LynkOmni hear that a way in changed, never which or why
         return eid
     # ---- sign-up: username, contact check, passkey, recovery code shown once
     def username_status(s, value): return s.usernames.status(value)

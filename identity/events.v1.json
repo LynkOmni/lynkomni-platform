@@ -819,6 +819,20 @@
    ],
    "note": "Other apps asked this person to sign in again and again without a finish, so asking is paused for the rest of the hour. The person is told; it is never an accusation against the app."
   },
+  "ElsewhereFirstYes": {
+   "payload": [
+    "lynkid",
+    "app"
+   ],
+   "note": "The person said yes to an app for the first time, so they are told, in case it was not them."
+  },
+  "ElsewhereUnused": {
+   "payload": [
+    "lynkid",
+    "app"
+   ],
+   "note": "An app the person has not signed in to for six months. They keep it or let it end by itself after a year."
+  },
   "SignedInElsewhere": {
    "payload": [
     "lynkid",

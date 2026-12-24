@@ -34,7 +34,11 @@ class SignInElsewhere:
         create table if not exists el_looks(app text, person text, mark text, yes int, note text, at real, primary key(app, person));
         create table if not exists el_wrong(app text, at real);
         create table if not exists el_out(id text primary key, app text, address text, sub text, tries int, next_at real, state text);
-        create table if not exists el_salt(k text primary key, sealed blob);""")
+        create table if not exists el_salt(k text primary key, sealed blob);
+        create table if not exists el_fresh(ask text primary key, max_age int);
+        create table if not exists el_idle(app text, person text, at real, primary key(app, person));""")
+        from identity.elsewhere_more import More
+        s.plus = More(s)      # other devices, danger signals, Hide my email, work accounts and the stop button
 
     # ---- the app's side
     @property
@@ -67,34 +71,39 @@ class SignInElsewhere:
         r = s._reg(app)
         if not r: raise KeyError("there is no such app")
         if not yes and not note.strip(): raise ValueError("say why")
+        if yes and s.plus.alike(app): raise PermissionError("its name is too close to another app or to LynkOmni")
+        if yes and not s.plus.proved(app, _now(now)): raise PermissionError("its web addresses are not proved yet")
         if yes and not s.dev.hub._known(s.dev._app(app)["owner"]): raise PermissionError("the owner's identity check comes first")
         mark = s._mark(app); s.db.execute("insert or replace into el_looks values(?,?,?,?,?,?)", (app, person, mark, int(bool(yes)), note[:300], _now(now))); s.db.commit()
         s.dev._fact("dev.sign_in.looked", now, app_id=app, yes=bool(yes)); return s.looked(app)
     def looked(s, app):
         """Is what is registered now still what was looked at? A changed address, reason or fact is looked at again."""
         r = s._reg(app); rows = s.db.execute("select yes from el_looks where app=? and mark=?", (app, s._mark(app))).fetchall() if r else []
-        return bool(rows) and all(y for (y,) in rows) and len(rows) >= (2 if "email" in r["needs"] + r["wants"] else 1)
+        return bool(rows) and s.plus.still_proved(app) and all(y for (y,) in rows) and len(rows) >= (2 if "email" in r["needs"] + r["wants"] else 1)
     def _open(s, app, person):
         """May this person sign in with this app: an app that runs and was looked at, or the person is on its team."""
-        return s.dev._app(app)["state"] == "on" and (bool(s.dev.role(app, person)) or s.looked(app))
+        return s.dev._app(app)["state"] == "on" and not s.plus.paused(app) and (bool(s.dev.role(app, person)) or s.looked(app))
 
     # ---- the person's side
     def push(s, client_id, client_secret=None, now=None, **asked):
         """The app sends its request from its own server first (RFC 9126), so nobody can change it in the address bar. It gets an address that works once, for a minute."""
         t = _now(now); s._client(client_id, client_secret, t)
-        if set(asked) - {"redirect_uri", "scope", "state", "code_challenge", "response_type", "code_challenge_method", "nonce"}: raise Refused("invalid_request", "this request has something unknown in it")
-        s._look(client_id, **asked); uri = "urn:ietf:params:oauth:request_uri:" + secrets.token_urlsafe(32)
+        if set(asked) - {"redirect_uri", "scope", "state", "code_challenge", "response_type", "code_challenge_method", "nonce", "max_age", "prompt"}: raise Refused("invalid_request", "this request has something unknown in it")
+        s._again_ok(asked.get("max_age"), asked.get("prompt")); s._look(client_id, **{k: v for k, v in asked.items() if k not in ("max_age", "prompt")}); uri = "urn:ietf:params:oauth:request_uri:" + secrets.token_urlsafe(32)
         s.db.execute("insert into el_pushed values(?,?,?,?)", (lookup_digest(uri), client_id, json.dumps(asked), t)); s.db.commit(); return {"request_uri": uri, "expires_in": E.LIM["pushed_s"]}
     def ask_pushed(s, client_id, request_uri, now=None):
         d = lookup_digest(request_uri or ""); r = s.db.execute("select app,asked,at from el_pushed where uri=?", (d,)).fetchone()
         s.db.execute("delete from el_pushed where uri=?", (d,)); s.db.commit()
         if not r or r[0] != client_id or _now(now) >= r[2] + E.LIM["pushed_s"]: raise Refused("invalid_request_uri", "this request is over: start again in the app")
         return s.ask(client_id, **json.loads(r[1]), now=now, pushed=True)
-    def ask(s, client_id, redirect_uri, scope, state, code_challenge, response_type="code", code_challenge_method="S256", nonce=None, now=None, pushed=False):
+    def ask(s, client_id, redirect_uri, scope, state, code_challenge, response_type="code", code_challenge_method="S256", nonce=None, now=None, pushed=False, max_age=None, prompt=None):
         """The app sends the browser here. A wrong app or address is told to the person on LynkOmni's own page and never sends the browser anywhere."""
         r, facts = s._look(client_id, redirect_uri, scope, state, code_challenge, response_type, code_challenge_method, nonce); t = _now(now)
-        if r["pushed"] and not pushed: raise Refused("invalid_request", "this app sends its requests from its own server first")
-        i = secrets.token_urlsafe(24); s.db.execute("insert into el_asks values(?,?,?,?,?,?,?,null,?,0,?)", (i, client_id, redirect_uri, json.dumps(facts), state, nonce, code_challenge, t, int(E.STAY in scope.split()))); s.db.commit(); return i
+        fresh = s._again_ok(max_age, prompt)
+        if (r["pushed"] or s.plus.high(client_id)) and not pushed: raise Refused("invalid_request", "this app sends its requests from its own server first")
+        i = secrets.token_urlsafe(24); s.db.execute("insert into el_asks values(?,?,?,?,?,?,?,null,?,0,?)", (i, client_id, redirect_uri, json.dumps(facts), state, nonce, code_challenge, t, int(E.STAY in scope.split())))
+        if fresh is not None: s.db.execute("insert into el_fresh values(?,?)", (i, fresh))
+        s.db.commit(); s.plus.count(client_id, "started", t); return i
     def _look(s, client_id, redirect_uri=None, scope=None, state=None, code_challenge=None, response_type="code", code_challenge_method="S256", nonce=None):
         """Everything a request must be, looked at before anything is kept."""
         r = s._reg(client_id)
@@ -109,8 +118,12 @@ class SignInElsewhere:
         except ValueError as e: raise no("invalid_scope", f"LynkOmni never gives this here: {e}")
         if set(facts) - set(r["needs"] + r["wants"]) or (E.STAY in scope.split() and not r["stay"]): raise no("invalid_scope", "the app did not register this")
         return r, facts
+    def _again_ok(s, max_age, prompt):
+        try: return E.again(max_age, prompt)
+        except ValueError as x: raise Refused("login_required" if prompt == "none" else "invalid_request", str(x))
     def _asked(s, ask, now):
         r = s.db.execute("select app,redirect,facts,state,nonce,challenge,at,used,stay from el_asks where ask=?", (ask,)).fetchone()
+        if r and s.plus.paused(r[0]): raise Refused("temporarily_unavailable", "LynkOmni has paused sign-in with this app")
         if not r or r[7] or _now(now) >= r[6] + E.LIM["ask_s"]: raise Refused("access_denied", "this request is over: start again in the app")
         return dict(app=r[0], redirect=r[1], facts=json.loads(r[2]), state=r[3], nonce=r[4], challenge=r[5], stay=bool(r[8]))
     def shown(s, person, ask, now=None):
@@ -119,9 +132,9 @@ class SignInElsewhere:
         if not s._open(q["app"], person): raise Refused("access_denied", "LynkOmni has not looked at this app yet, so only its own team can use it")
         if q["redirect"].startswith("http://") and not s.dev.role(q["app"], person): raise Refused("access_denied", "this address is only for the app's own team")
         s._tired(person, q["app"], ask, now)
-        had = s._yes(q["app"], person, now); v = s._values(person, q["facts"], now)
+        had = s._yes(q["app"], person, now); v = s._values(person, q["facts"], now, q["app"])
         return {"app": s.dev._app(q["app"])["name"], "purpose": r["purpose"], "team_only": not s.looked(q["app"]), "goes_to": E.urlsplit(q["redirect"]).hostname,
-                "facts": [{"fact": f, "needed": f in r["needs"], "value": v.get(E.FACTS[f]["claims"][0]), "agreed": f in had} for f in q["facts"] if f != "openid"], "stays": q["stay"], "agreed_before": bool(had) and set(q["facts"]) <= set(had)}
+                "facts": [{"fact": f, "needed": f in r["needs"], "value": v.get(E.FACTS[f]["claims"][0]), "agreed": f in had} for f in q["facts"] if f != "openid"], "stays": q["stay"], "check_again": s.db.execute("select 1 from el_fresh where ask=?", (ask,)).fetchone() is not None, "hide_email": s.plus.hides(q["app"], person), "work": s.plus.places(q["app"], person) if "work" in q["facts"] else [], "agreed_before": bool(had) and set(q["facts"]) <= set(had)}
     def _tired(s, person, app, ask, now):
         """Nobody is worn down into a yes: after ten requests in an hour that were not finished, asking stops for the rest of the hour, whoever sends them."""
         t = _now(now); since = t - E.LIM["asks_window_s"]
@@ -133,35 +146,54 @@ class SignInElsewhere:
     def _yes(s, app, person, now=None):
         r = s.db.execute("select facts,locns from el_yes where app=? and person=?", (app, person)).fetchone()
         return json.loads(r[0]) if r and any(c["locns"] == r[1] for c in s.a.consents(person, now)) else []
-    def answer(s, person, session, ask, yes, facts=(), now=None, token=None):
-        """The person's yes or no, from their own signed-in session. A yes gives a code that works once; the browser goes back to the app's address."""
-        t = _now(now); q = s._asked(ask, now); s.shown(person, ask, now)
+    def _ready(s, person, session, yes, now, token=None, max_age=None):
+        """Signed in here, nothing locked, and a fresh check on a new device or when the app asks to check again. Gives (when they last proved it is them,)."""
         row = s.db.execute("select started,revoked,person from acct_sessions where token=?", (session or "",)).fetchone()
         if not row or row[1] or row[2] != person: raise PermissionError("sign in to LynkOmni first")
         if s.db.execute("select 1 from prot_locks where person=? and unlocked_at is null", (person,)).fetchone(): raise PermissionError("everything is locked: unlock it first")
-        if yes and s.a.protect.held_until(person, now) and not s.a.ways.step_up_valid(token, "elsewhere_sign_in", now=now, person=person): raise PermissionError("this device is new: prove it is you first")
+        good = s.a.ways.step_up_valid(token, "elsewhere_sign_in", now=now, person=person)
+        if yes and s.a.protect.held_until(person, now) and not good: raise PermissionError("this device is new: prove it is you first")
+        if yes and max_age is not None and not good and _now(now) - row[0] >= max_age: raise PermissionError("the app asks to check again: prove it is you first")
+        return (_now(now) if good else row[0],)
+    def _agree(s, person, app, asked, facts, t, now, hide=None, work=None):
+        """What the person said yes to, kept with their consent; the facts given now."""
+        r = s._reg(app); given = [f for f in asked if f in r["needs"] or f in facts]
+        if "work" in given: s.plus.work_as(app, person, work, now)
+        elif s.plus.works_as(app, person): s._end(person, app, now); s.plus.work_off(app, person)
+        if hide is not None: s.plus.hide(person, app, hide, now)
+        had = s._yes(app, person, now); first = not s.db.execute("select 1 from el_yes where app=? and person=?", (app, person)).fetchone()
+        if set(given) - set(had) or not had:
+            old = s.db.execute("select locns from el_yes where app=? and person=?", (app, person)).fetchone()
+            if old and had: s.a.withdraw_consent(person, old[0], "replaced", now)
+            locns = s.a.grant_consent(person, "developer-app", f"app:{app}", "sign_in", E.LIM["consent_days"], now)
+            s.db.execute("insert or replace into el_yes values(?,?,?,?,?,?)", (app, person, json.dumps(sorted(set(given) | set(had), key=list(E.FACTS).index)), locns, t, t))
+        else: s.db.execute("update el_yes set last=? where app=? and person=?", (t, app, person))
+        s.db.execute("delete from el_idle where app=? and person=?", (app, person)); s.db.commit(); s.a.emit(person, "SignedInElsewhere", {"lynkid": s.a._lynkid(person), "app": app}, now)
+        if first: s.a.emit(person, "ElsewhereFirstYes", {"lynkid": s.a._lynkid(person), "app": app}, now)
+        return given
+    def answer(s, person, session, ask, yes, facts=(), now=None, token=None, hide=None, work=None):
+        """The person's yes or no, from their own signed-in session. A yes gives a code that works once; the browser goes back to the app's address."""
+        t = _now(now); q = s._asked(ask, now); s.shown(person, ask, now)
+        f = s.db.execute("select max_age from el_fresh where ask=?", (ask,)).fetchone(); row = s._ready(person, session, yes, now, token, None if f is None else f[0])
         if s.db.execute("update el_asks set used=1, person=? where ask=? and used=0", (person, ask)).rowcount != 1: raise Refused("access_denied", "this request is over: start again in the app")
         s.db.commit()
+        s.plus.count(q["app"], "yes" if yes else "no", t)
         if not yes: return E.back(q["redirect"], error="access_denied", state=q["state"])
-        r = s._reg(q["app"]); given = [f for f in q["facts"] if f in r["needs"] or f in facts]; had = s._yes(q["app"], person, now)
-        if set(given) - set(had) or not had:
-            old = s.db.execute("select locns from el_yes where app=? and person=?", (q["app"], person)).fetchone()
-            if old and had: s.a.withdraw_consent(person, old[0], "replaced", now)
-            locns = s.a.grant_consent(person, "developer-app", f"app:{q['app']}", "sign_in", E.LIM["consent_days"], now)
-            s.db.execute("insert or replace into el_yes values(?,?,?,?,?,?)", (q["app"], person, json.dumps(sorted(set(given) | set(had), key=list(E.FACTS).index)), locns, t, t))
-        else: s.db.execute("update el_yes set last=? where app=? and person=?", (t, q["app"], person))
+        given = s._agree(person, q["app"], q["facts"], facts, t, now, hide, work)
         code = secrets.token_urlsafe(32)
         s.db.execute("insert into el_codes values(?,?,?,?,?,?,?,?,?,0,?)", (lookup_digest(code), q["app"], person, q["redirect"], json.dumps(given), q["nonce"], q["challenge"], t, row[0], int(q["stay"]))); s.db.execute("update el_asks set used=2 where ask=?", (ask,)); s.db.commit()
-        s.a.emit(person, "SignedInElsewhere", {"lynkid": s.a._lynkid(person), "app": q["app"]}, now); return E.back(q["redirect"], code=code, state=q["state"])
+        return E.back(q["redirect"], code=code, state=q["state"])
 
     # ---- tokens
     def _client(s, app, secret, t):
         """A server app proves itself with its secret; a wrong one is counted, and too many wait. An app on a person's device has none: PKCE protects it."""
         r = s._reg(app)
         if not r or s.dev._app(app)["state"] != "on": raise Refused("invalid_client", "LynkOmni does not know this app")
+        if s.plus.paused(app): raise Refused("temporarily_unavailable", "LynkOmni has paused sign-in with this app")
+        if s.plus.high(app): s.plus.own_key(app, secret, t); return r
         if r["kind"] == "device": return r
         if s.db.execute("select count(*) from el_wrong where app=? and at>?", (app, t - E.LIM["wrong_window_s"])).fetchone()[0] >= E.LIM["wrong_secrets"]: raise Refused("slow_down", "too many wrong secrets: wait ten minutes")
-        if not secret or not hmac.compare_digest(lookup_digest(secret), r["secret"]): s.db.execute("insert into el_wrong values(?,?)", (app, t)); s.db.commit(); raise Refused("invalid_client", "this is not the app's secret")
+        if not secret or not (hmac.compare_digest(lookup_digest(secret), r["secret"]) or s.plus.old_secret(app, secret, t)): s.db.execute("insert into el_wrong values(?,?)", (app, t)); s.db.commit(); raise Refused("invalid_client", "this is not the app's secret")
         return r
     def _proof(s, proof, method, path, t, access=None):
         """The fingerprint of the app's own key, or None when no proof came. A proof works once, for this request only."""
@@ -172,7 +204,9 @@ class SignInElsewhere:
     def token(s, client_id, code=None, redirect_uri=None, code_verifier=None, client_secret=None, grant_type="authorization_code", now=None, refresh_token=None, dpop=None):
         """The app's server swaps the code for a signed answer. The same code twice means somebody copied it: everything it gave stops."""
         t = _now(now); reg = s._client(client_id, client_secret, t); key = s._proof(dpop, "POST", "/token", t)
+        if s.plus.high(client_id) and not key: raise Refused("invalid_dpop_proof", "this app proves its own key with every request")
         if grant_type == "refresh_token": return s._again(client_id, reg, refresh_token, key, t, now)
+        if grant_type == "urn:ietf:params:oauth:grant-type:device_code": raise Refused("invalid_request", "a screen asks at device_poll")
         if grant_type != "authorization_code": raise Refused("unsupported_grant_type", "only a code or a refresh token can be swapped")
         d = lookup_digest(code or ""); r = s.db.execute("select app,person,redirect,facts,nonce,challenge,at,signed_in,used,stay from el_codes where digest=?", (d,)).fetchone(); no = Refused("invalid_grant", "this code does not work: start again in the app")
         if not r or r[0] != client_id: raise no
@@ -183,7 +217,7 @@ class SignInElsewhere:
     def _give(s, app, person, facts, key, code, signed_in, t, now, nonce=None, family=None):
         access = "lka_" + secrets.token_urlsafe(32); s.db.execute("insert into el_tokens values(?,?,?,?,?,?,?)", (lookup_digest(access), code, app, person, json.dumps(facts), t + E.LIM["token_s"], key)); out = {}
         if family: out["refresh_token"] = "lkr_" + secrets.token_urlsafe(32); s.db.execute("insert into el_stay values(?,?,?,?,?,?,?,?,?,0)", (lookup_digest(out["refresh_token"]), family, code, app, person, json.dumps(facts), key, t, signed_in))
-        s.db.commit(); claims = {"iss": E.ISSUER, "aud": app, "sub": s._sub(app, person), "iat": int(t), "exp": int(t) + E.LIM["id_token_s"], "auth_time": int(signed_in), **({"nonce": nonce} if nonce else {}), **s._values(person, facts, now)}
+        s.db.commit(); claims = {"iss": E.ISSUER, "aud": app, "sub": s._sub(app, person), "iat": int(t), "exp": int(t) + E.LIM["id_token_s"], "auth_time": int(signed_in), **({"nonce": nonce} if nonce else {}), **s._values(person, facts, now, app)}
         return {"access_token": access, "token_type": "DPoP" if key else "Bearer", "expires_in": E.LIM["token_s"], "scope": " ".join([*facts, *([E.STAY] if family else [])]), "id_token": E.sign(s._key(t), claims), **out}
     def _again(s, app, reg, refresh, key, t, now):
         """A refresh key works once and gives the next one. One used twice was copied: the whole family ends, the app's person included, and the app is told."""
@@ -196,29 +230,30 @@ class SignInElsewhere:
         s.db.execute("update el_yes set last=? where app=? and person=?", (t, app, r[3])); return s._give(app, r[3], facts, r[5], r[1], r[7], t, now, family=r[0])
     def userinfo(s, access, now=None, dpop=None):
         t = _now(now); r = s.db.execute("select app,person,facts,ends,key from el_tokens where digest=?", (lookup_digest(access or ""),)).fetchone()
-        if not r or r[3] <= t or not s._yes(r[0], r[1], now): raise Refused("invalid_token", "this token is over")
+        if not r or r[3] <= t or not s._yes(r[0], r[1], now) or s.plus.paused(r[0]): raise Refused("invalid_token", "this token is over")
         if r[4] and s._proof(dpop, "GET", "/userinfo", t, access) != r[4]: raise Refused("invalid_token", "this token works only with the app's own key")
-        return {"sub": s._sub(r[0], r[1]), **s._values(r[1], json.loads(r[2]), now)}
+        return {"sub": s._sub(r[0], r[1]), **s._values(r[1], json.loads(r[2]), now, r[0])}
     def revoke(s, client_id, value, client_secret=None, now=None):
         """The app gives a key back. A refresh key takes its whole family and their tokens with it."""
         s._client(client_id, client_secret, _now(now)); d = lookup_digest(value or ""); s.db.execute("delete from el_tokens where digest=? and app=?", (d, client_id)); r = s.db.execute("select family,code from el_stay where digest=? and app=?", (d, client_id)).fetchone()
         if r: s.db.execute("delete from el_stay where family=?", (r[0],)); s.db.execute("delete from el_tokens where code=?", (r[1],))
         s.db.commit()
 
-    def _values(s, person, facts, now=None):
+    def _values(s, person, facts, now=None, app=None):
         """The facts as they are now, only the named ones."""
         username, lang = s.db.execute("select username,lang from acct_people where person=?", (person,)).fetchone(); out = {}
         if "name" in facts: out["name"] = (s.a.display_name(person, now) or {}).get("name") or username
         if "username" in facts: out["preferred_username"] = username
-        if "email" in facts: ref = s.a.auth.db.execute("select email from identities where person=?", (person,)).fetchone()[0]; out.update(email=s.p.vault.get(ref), email_verified=True)
+        if "email" in facts: ref = s.a.auth.db.execute("select email from identities where person=?", (person,)).fetchone()[0]; out.update(email=s.plus.shown_email(app, person) or s.p.vault.get(ref), email_verified=True)
         if "language" in facts: out["locale"] = lang
+        if "work" in facts: out.update(s.plus.work_claims(app, person))
         if "adult" in facts: out["adult"] = bool(s.db.execute("select 1 from acct_signup where person=? and age_checked is not null", (person,)).fetchone())
         return out
     def _sub(s, app, person):
         """The app's own number for this person: one for each company (the apps of one owner share it), and never the same for two."""
         r = s.db.execute("select sealed from el_salt where k='sub'").fetchone()
         if not r: s.db.execute("insert or ignore into el_salt values('sub',?)", (secretbox.seal(secrets.token_hex(32)),)); s.db.commit(); r = s.db.execute("select sealed from el_salt where k='sub'").fetchone()
-        a = s.dev._app(app); return E.b64(hmac.new(bytes.fromhex(secretbox.unseal(r[0])), f"{a['own'] or a['owner']}|{person}".encode(), hashlib.sha256).digest())
+        a = s.dev._app(app); return E.b64(hmac.new(bytes.fromhex(secretbox.unseal(r[0])), f"{a['own'] or a['owner']}|{person}{s.plus.works_as(app, person, '|')}".encode(), hashlib.sha256).digest())
     def _key(s, t):
         """The key that signs now. The next one is published a week ahead, so no app meets a key it has not seen."""
         rows = s.db.execute("select kid,sealed,since from el_keys order by since").fetchall()
@@ -237,14 +272,14 @@ class SignInElsewhere:
     def stop(s, person, app, by="self", now=None):
         r = s.db.execute("select locns from el_yes where app=? and person=?", (app, person)).fetchone()
         if not r: raise KeyError("there is no such app")
-        s.a.withdraw_consent(person, r[0], by, now); s.db.execute("delete from el_yes where app=? and person=?", (app, person)); s._end(person, app, now)
+        s.a.withdraw_consent(person, r[0], by, now); s.db.execute("delete from el_yes where app=? and person=?", (app, person)); s._end(person, app, now, "account-purged" if by == "account_closed" else "sharing-stopped"); s.plus.gone(app, person)
     def end_all(s, person, now=None, stop=False):
         """Sign out everywhere, Lock everything and closing the account: every token ends and every app is told. Closing also takes back each yes."""
         for (a,) in s.db.execute("select app from el_yes where person=?", (person,)).fetchall(): s.stop(person, a, "account_closed", now) if stop else s._end(person, a, now)
-    def _end(s, person, app, now):
+    def _end(s, person, app, now, why="session-revoked"):
         s.db.execute("delete from el_tokens where person=? and app=?", (person, app)); s.db.execute("delete from el_stay where person=? and app=?", (person, app)); s.db.execute("update el_codes set used=1 where person=? and app=?", (person, app)); r = s._reg(app)
         if r and r["sign_out"]: s.db.execute("insert into el_out values(?,?,?,?,0,?,'queued')", (secrets.token_hex(12), app, r["sign_out"], s._sub(app, person), _now(now)))
-        s.db.commit()
+        s.plus.signal(app, person, why, now); s.db.commit()
     def tell(s, now=None):
         """Apps that keep their own sign-in are told (OpenID Connect Back-Channel Logout), again after longer waits until they answer."""
         t, done = _now(now), 0
@@ -258,4 +293,4 @@ class SignInElsewhere:
             s.db.execute("update el_out set state=?, tries=tries+1, next_at=? where id=?", ("confirmed" if ok else "queued" if more else "failed", t + (waits[tries + 1] if more else 0), i)); done += ok
         s.db.execute("delete from el_asks where at<?", (t - DAY,)); s.db.execute("delete from el_codes where at<?", (t - DAY,)); s.db.execute("delete from el_tokens where ends<?", (t,)); s.db.execute("delete from el_wrong where at<?", (t - DAY,))
         for table, age in (("el_pushed", 600), ("el_proofs", 600), ("el_tired", DAY), ("el_stay", (E.LIM["stay_days"] + 1) * DAY)): s.db.execute(f"delete from {table} where at<?", (t - age,))
-        s.db.commit(); return done
+        s.db.commit(); return done + s.plus.tick(t)
