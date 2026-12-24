@@ -60,6 +60,7 @@ export class LiveMed {
 
   // ---- who may do what
   private who(id: string): MedStaff | null { const s = this.staff.find((x) => x.id === id); return s && (s.until === undefined || s.until > this.now()) ? s : null; }
+  roleOf(by: string): MedRole | null { return this.who(by)?.role ?? null; }
   can(by: string, act: MedAct): boolean { const s = this.who(by); return !!s && (HEALTH_REG.can[act] as readonly string[]).includes(s.role); }
   private put(by: string, p: string, kind: string, d: Record<string, unknown>): MedOp { this.cache = null; return this.log.add({ at: this.now(), by, p, kind, d }); }
   join(from: Iterable<MedOp>): { added: number; same: number } { this.cache = null; return this.log.join(from); }

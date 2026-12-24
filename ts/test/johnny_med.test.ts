@@ -356,5 +356,5 @@ test("MED-39: a clinic, its supplier, its insurer and a courier are offline at d
   const l = cover({ t: 10 }), claim = { id: "K", insurer: "alpha", member: "M", place: "clinic", code: "C1", day: 10, cents: 1_000 }; ok(l.issue("alma", { insurer: "alpha", member: "M", plan: "std", from: 0, paid_to: 30, grace: 0 })); ok(l.send(claim)); ok(l.send(claim)); ok(l.decide("alma", "K", "approved")); ok(l.decide("alma", "K", "paid")); assert.equal(why(l.decide("alma", "K", "paid")), "move"); assert.equal(ok(l.send(claim)).claim.state, "paid"); assert.equal(l.claims.size, 1);
 });
 
-// Not claimed here: MED-26 (listening) and MED-31 (voice, basic phone) need the speech part; MED-27 (steps and seconds) needs the screens;
-// MED-36, MED-37 and MED-40 need the other services' doors and LynkAssist's register.
+// MED-36, 37 and 40, and the engine parts of MED-26 and 31, are in johnny_med_joined.test.ts. Not claimed yet: MED-27 (steps and seconds) needs
+// the screens; MED-26 and MED-31 still need real speech and a real call.

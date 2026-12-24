@@ -352,25 +352,571 @@
    "refuse_care",
    "refuse_cover",
    "decide_claim",
-   "choose_insurer"
+   "choose_insurer",
+   "result"
   ],
   "draft_needs": [
    "source",
    "person"
+  ],
+  "may_read": {
+   "bookings": [
+    "owner",
+    "clinical_lead",
+    "doctor",
+    "nurse",
+    "reception"
+   ],
+   "queue": [
+    "clinical_lead",
+    "doctor",
+    "nurse",
+    "reception"
+   ],
+   "stock": [
+    "owner",
+    "clinical_lead",
+    "pharmacist",
+    "nurse"
+   ],
+   "bills": [
+    "owner",
+    "clinical_lead",
+    "billing"
+   ],
+   "roster": [
+    "owner",
+    "clinical_lead"
+   ],
+   "counts": [
+    "owner",
+    "clinical_lead"
+   ]
+  }
+ },
+ "journeys": {
+  "clinic_visit": [
+   {
+    "step": "book",
+    "person": "reception",
+    "yes": false,
+    "partner": false,
+    "with": "lynkbooking"
+   },
+   {
+    "step": "travel",
+    "person": "reception",
+    "yes": false,
+    "partner": false,
+    "with": "lynkmap"
+   },
+   {
+    "step": "ticket",
+    "person": "reception",
+    "yes": false,
+    "partner": false,
+    "with": "lynkqueue"
+   },
+   {
+    "step": "visit",
+    "person": "doctor",
+    "yes": false,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "test",
+    "person": "laboratory",
+    "yes": false,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "medicine",
+    "person": "pharmacist",
+    "yes": false,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "bill",
+    "person": "billing",
+    "yes": false,
+    "partner": false,
+    "with": "lynkinv"
+   },
+   {
+    "step": "pay",
+    "person": "billing",
+    "yes": false,
+    "partner": true,
+    "with": "lynkcheckout"
+   },
+   {
+    "step": "follow_up",
+    "person": "reception",
+    "yes": false,
+    "partner": false,
+    "with": "lynkbooking"
+   }
+  ],
+  "medicine_to_door": [
+   {
+    "step": "prescription",
+    "person": "doctor",
+    "yes": false,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "stock_check",
+    "person": "pharmacist",
+    "yes": false,
+    "partner": false,
+    "with": "lynkstock"
+   },
+   {
+    "step": "pay",
+    "person": "billing",
+    "yes": false,
+    "partner": true,
+    "with": "lynkcheckout"
+   },
+   {
+    "step": "hand_to_rider",
+    "person": "pharmacist",
+    "yes": true,
+    "partner": false,
+    "with": "lynktrace"
+   },
+   {
+    "step": "deliver",
+    "person": "pharmacist",
+    "yes": false,
+    "partner": false,
+    "with": "lynktrace"
+   },
+   {
+    "step": "hand_over_code",
+    "person": "pharmacist",
+    "yes": false,
+    "partner": false,
+    "with": "lynktrace"
+   }
+  ],
+  "insurance": [
+   {
+    "step": "choose",
+    "person": "reception",
+    "yes": false,
+    "partner": false,
+    "with": "lynkessential"
+   },
+   {
+    "step": "insurer_accepts",
+    "person": "billing",
+    "yes": false,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "card",
+    "person": "billing",
+    "yes": false,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "cover_check",
+    "person": "reception",
+    "yes": false,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "care",
+    "person": "doctor",
+    "yes": false,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "claim",
+    "person": "billing",
+    "yes": false,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "insurer_pays",
+    "person": "billing",
+    "yes": false,
+    "partner": true,
+    "with": "lynkmpay"
+   }
+  ],
+  "hospital_stay": [
+   {
+    "step": "referral",
+    "person": "doctor",
+    "yes": false,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "bed",
+    "person": "nurse",
+    "yes": false,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "theatre",
+    "person": "clinical_lead",
+    "yes": true,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "ward",
+    "person": "nurse",
+    "yes": false,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "discharge",
+    "person": "doctor",
+    "yes": true,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "home_follow_up",
+    "person": "nurse",
+    "yes": false,
+    "partner": false,
+    "with": "lynkbooking"
+   }
+  ],
+  "mother_and_child": [
+   {
+    "step": "pregnancy_dates",
+    "person": "nurse",
+    "yes": false,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "birth",
+    "person": "doctor",
+    "yes": false,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "newborn_record",
+    "person": "nurse",
+    "yes": false,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "vaccines",
+    "person": "nurse",
+    "yes": false,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "school_record",
+    "person": "nurse",
+    "yes": true,
+    "partner": false,
+    "with": "lynkschool"
+   }
+  ],
+  "care_at_home": [
+   {
+    "step": "roster",
+    "person": "clinical_lead",
+    "yes": false,
+    "partner": false,
+    "with": "lynkhr"
+   },
+   {
+    "step": "route",
+    "person": "nurse",
+    "yes": false,
+    "partner": false,
+    "with": "lynkmotion_land"
+   },
+   {
+    "step": "arrival",
+    "person": "nurse",
+    "yes": false,
+    "partner": false,
+    "with": "lynkattend"
+   },
+   {
+    "step": "notes",
+    "person": "nurse",
+    "yes": false,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "family_update",
+    "person": "nurse",
+    "yes": true,
+    "partner": false,
+    "with": "lynkchat"
+   },
+   {
+    "step": "bill",
+    "person": "billing",
+    "yes": false,
+    "partner": false,
+    "with": "lynkinv"
+   }
+  ],
+  "school_vaccine_day": [
+   {
+    "step": "guardian_yes",
+    "person": "nurse",
+    "yes": true,
+    "partner": false,
+    "with": "lynkschool"
+   },
+   {
+    "step": "list",
+    "person": "nurse",
+    "yes": false,
+    "partner": false,
+    "with": "lynkschool"
+   },
+   {
+    "step": "doses",
+    "person": "nurse",
+    "yes": false,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "stock",
+    "person": "pharmacist",
+    "yes": false,
+    "partner": false,
+    "with": "lynkstock"
+   },
+   {
+    "step": "counts",
+    "person": "clinical_lead",
+    "yes": false,
+    "partner": false,
+    "with": "lynkstat"
+   }
+  ],
+  "new_nurse": [
+   {
+    "step": "vacancy",
+    "person": "owner",
+    "yes": false,
+    "partner": false,
+    "with": "lynkjobs"
+   },
+   {
+    "step": "licence_check",
+    "person": "clinical_lead",
+    "yes": true,
+    "partner": false,
+    "with": "lynkcheck"
+   },
+   {
+    "step": "contract",
+    "person": "owner",
+    "yes": true,
+    "partner": false,
+    "with": "lynkfiles"
+   },
+   {
+    "step": "training",
+    "person": "clinical_lead",
+    "yes": false,
+    "partner": false,
+    "with": "lynkacademy"
+   },
+   {
+    "step": "roster",
+    "person": "clinical_lead",
+    "yes": false,
+    "partner": false,
+    "with": "lynkhr"
+   },
+   {
+    "step": "access",
+    "person": "owner",
+    "yes": true,
+    "partner": false,
+    "with": null
+   }
+  ],
+  "medicine_supply": [
+   {
+    "step": "low_stock",
+    "person": "pharmacist",
+    "yes": false,
+    "partner": false,
+    "with": "lynkstock"
+   },
+   {
+    "step": "order",
+    "person": "pharmacist",
+    "yes": true,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "supplier",
+    "person": "pharmacist",
+    "yes": false,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "delivery",
+    "person": "pharmacist",
+    "yes": false,
+    "partner": false,
+    "with": "lynktrace"
+   },
+   {
+    "step": "batch_received",
+    "person": "pharmacist",
+    "yes": false,
+    "partner": false,
+    "with": "lynkstock"
+   },
+   {
+    "step": "bill",
+    "person": "billing",
+    "yes": false,
+    "partner": false,
+    "with": "lynkacc"
+   }
+  ],
+  "recall": [
+   {
+    "step": "notice",
+    "person": "pharmacist",
+    "yes": false,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "stock_blocked",
+    "person": "pharmacist",
+    "yes": false,
+    "partner": false,
+    "with": "lynkstock"
+   },
+   {
+    "step": "people_found",
+    "person": "pharmacist",
+    "yes": false,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "message",
+    "person": "pharmacist",
+    "yes": true,
+    "partner": false,
+    "with": "lynkchat"
+   }
+  ],
+  "outbreak": [
+   {
+    "step": "warning",
+    "person": "clinical_lead",
+    "yes": false,
+    "partner": false,
+    "with": "lynkstat"
+   },
+   {
+    "step": "room_opened",
+    "person": "clinical_lead",
+    "yes": true,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "contacts_followed",
+    "person": "community",
+    "yes": false,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "counts_to_ministry",
+    "person": "clinical_lead",
+    "yes": true,
+    "partner": false,
+    "with": null
+   }
+  ],
+  "care_abroad": [
+   {
+    "step": "travel_record",
+    "person": "doctor",
+    "yes": true,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "booking",
+    "person": "reception",
+    "yes": false,
+    "partner": false,
+    "with": "lynkbooking"
+   },
+   {
+    "step": "price_first",
+    "person": "reception",
+    "yes": false,
+    "partner": false,
+    "with": null
+   },
+   {
+    "step": "pay",
+    "person": "billing",
+    "yes": false,
+    "partner": true,
+    "with": "lynkexchange"
+   },
+   {
+    "step": "results_home",
+    "person": "doctor",
+    "yes": false,
+    "partner": false,
+    "with": "lynkfiles"
+   }
   ]
  },
- "journeys": [
-  "clinic_visit",
-  "medicine_to_door",
-  "insurance",
-  "hospital_stay",
-  "mother_and_child",
-  "care_at_home",
-  "school_vaccine_day",
-  "new_nurse",
-  "medicine_supply",
-  "recall",
-  "outbreak",
-  "care_abroad"
- ]
+ "journey_may_carry": [
+  "ref",
+  "step",
+  "at",
+  "place",
+  "code",
+  "cents",
+  "qty",
+  "batch",
+  "count"
+ ],
+ "listening": {
+  "needs": "the person's yes before it starts; stops at once when they say stop",
+  "kept": "the recording and its words are deleted when the note is signed, refused or after the hours below; the signed note keeps only which line each fact came from",
+  "hours": 24
+ }
 }
