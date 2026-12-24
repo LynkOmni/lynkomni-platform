@@ -43,3 +43,17 @@ def pass_age(pg, year="1990", month="5", day="14", root=""):
         box.click(); box.press_sequentially(v)
     pg.click(f'{root} [data-act="wy:su:next:age"]'.strip())
     pg.click(f'{root} [data-act="wy:su:age:yes"]'.strip())   # Is this right? once; then the answer is locked
+
+
+def seller_desk(pg, check):
+    """Every view of the seller's desk (LynkMarket orders in the Business app's Storefront, ts/src/marketdesk.ts)."""
+    tap = lambda act: pg.click(f'[data-act="ms:{act}"]')
+    choose = lambda act: pg.click(f'[data-act="toggle:ms:{act}"]')
+    pg.evaluate("__go('storefront_orders')"); pg.wait_for_selector(".ms")
+    tap("open:o1"); check("seller desk, an order"); tap("ask"); tap("do:refused"); check("seller desk, a reason is needed")
+    choose("why:closed"); tap("do:refused"); check("seller desk, refused"); tap("tab:orders")
+    tap("open:o4"); tap("do:hand_over"); check("seller desk, the code is short")
+    tap("tab:orders"); tap("open:o5"); check("seller desk, money to give back"); tap("refund:o5"); check("seller desk, waiting for the partner")
+    tap("tab:problems"); tap("take:p1"); tap("answer:p1"); choose("out:part"); tap("answer:p1"); check("seller desk, answering a problem")
+    tap("tab:returns"); check("seller desk, items coming back"); tap("retask:r1"); check("seller desk, why not take it back")
+    tap("tab:reviews"); tap("take:v2"); tap("say:v2"); check("seller desk, answering a review"); tap("tab:figures"); check("seller desk, figures")

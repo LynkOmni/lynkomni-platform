@@ -8,6 +8,10 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | storefront:listings.write | Makes changes |
 | storefront:orders.read | Reads only |
 | storefront:reviews.read | Reads only |
+| storefront:returns.read | Reads only |
+| storefront:problems.read | Reads only |
+| storefront:tracking.read | Reads only |
+| storefront:tracking.events | Reads only |
 
 ## What you can ask
 
@@ -21,6 +25,10 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | GET /v1/storefront/orders/{record} | storefront:orders.read |
 | GET /v1/storefront/reviews | storefront:reviews.read |
 | GET /v1/storefront/reviews/{record} | storefront:reviews.read |
+| GET /v1/storefront/returns | storefront:returns.read |
+| GET /v1/storefront/returns/{record} | storefront:returns.read |
+| GET /v1/storefront/problems | storefront:problems.read |
+| GET /v1/storefront/problems/{record} | storefront:problems.read |
 
 ```
 curl "https://api.lynkomni.com/v1/storefront/listings" \

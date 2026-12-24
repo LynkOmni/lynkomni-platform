@@ -15,9 +15,13 @@ What happens here, in the order a manager and a person meet it:
 Personal details (the full ID number, the IDCN, the PIN, contacts, names) live only in the PII vault, by reference; no event
 carries one. In production the vault is encrypted (provider ledger: later)."""
 import hashlib, hmac, json, secrets, time
+from datetime import datetime
 
 from contract.tools.validate_contract import uuid4
 from core import attendance as R, regions, checks as CK
+from core import attendance as R, regions
+from people import common
+from people.common import EPOCH_DAY, NO_ZONE  # noqa: F401  (day numbers are counted from here)
 from services import billing
 
 DAY = 86400
@@ -31,7 +35,7 @@ UNUSUAL_HOURS = 4
 CLOCK_TOLERANCE_S = 120
 SEND_CHANNELS = ("email", "lynkchat", "text")
 PARTNER_CHANNELS = ("text",)                     # needs the people_messages partner in that country; email and LynkChat never do
-SIGNS = ("same_pair", "on_leave", "unusual_hours", "checker_often_absent", "often_on_backup", "often_by_hand")
+SIGNS = ("inside_twice", "same_pair", "on_leave", "unusual_hours", "checker_often_absent", "often_on_backup", "often_by_hand")
 
 
 def _now(n): return time.time() if n is None else n
@@ -44,9 +48,9 @@ class Attendance:
         s.cloud, s.p, s.db, s.vault = cloud, platform, platform.c.store.db, platform.vault
         s.n, s.partner = notifier, messages
         s.db.executescript("""
-        create table if not exists at_places(place_id text primary key, merchant text, group_id text, shift_end_min int, country text);
+        create table if not exists at_places(place_id text primary key, merchant text, group_id text, shift_end_min int, country text, tz text);
         create table if not exists at_members(member_id text primary key, merchant text, place text, set_name text, id_document text, role text, group_id text,
-          id_ref text, idcn_ref text, contact_ref text, pin_ref text, pin_state text, covers text, confirmed int, enrolled text, lang text, was_this_you int, created real, deleted real);
+          id_ref text, idcn_ref text, contact_ref text, pin_ref text, pin_state text, covers text, confirmed int, enrolled text, lang text, was_this_you int, created real, deleted real, id_check text);
         create table if not exists at_pins(group_id text, pin_hash text, member text, primary key(group_id, pin_hash));
         create table if not exists at_checkers(place text, member text, primary key(place, member));
         create table if not exists at_managers(merchant text, manager text, email_ref text, primary key(merchant, manager));
@@ -61,6 +65,7 @@ class Attendance:
         create table if not exists at_history(merchant text, at real, by text, what text, member text);
         create table if not exists at_hours(merchant text, place text, day int, minutes int, kept_until real);
         create table if not exists at_names(member text primary key, name_ref text);
+        create table if not exists at_id_keys(merchant text primary key, key_ref text);
         create table if not exists at_seen(event_id text primary key);""")
 
     # ---- small helpers
@@ -85,19 +90,36 @@ class Attendance:
         if limit is not None and len(s._managers(merchant)) >= limit and not s._is_manager(merchant, manager): raise PermissionError("manager_limit_for_tier")
         s.db.execute("insert or replace into at_managers values(?,?,?)", (merchant, manager, s.vault.put(manager, "email", email)))
         s._log(merchant, by or manager, "manager_added", now=now); s.db.commit()
-    def add_place(s, merchant, by, country=None, shift_end_min=None, join_group_of=None, now=None):
-        """A branch or an event. It starts its own PIN group; join_group_of puts it in another place's group (people who check in at both)."""
+    def add_place(s, merchant, by, country=None, shift_end_min=None, join_group_of=None, now=None, tz=None):
+        """A branch or an event. Its days, shifts and nights follow its own clock: tz, or the country pack's time zone. It starts its own PIN group; join_group_of puts it in another place's group (people who check in at both)."""
         s._need_manager(merchant, by)
         limit = s._ent(merchant)["branches"]
         if limit is not None and s.db.execute("select count(*) from at_places where merchant=?", (merchant,)).fetchone()[0] >= limit: raise PermissionError("branch_limit_for_tier")
+        zone = common.zone_of(country, tz)
         group = s.db.execute("select group_id from at_places where place_id=? and merchant=?", (join_group_of, merchant)).fetchone()[0] if join_group_of else uuid4()
         place = uuid4()
-        s.db.execute("insert into at_places values(?,?,?,?,?)", (place, merchant, group, shift_end_min, country)); s._log(merchant, by, "place_added", now=now); s.db.commit()
+        s.db.execute("insert into at_places values(?,?,?,?,?,?)", (place, merchant, group, shift_end_min, country, zone)); s._log(merchant, by, "place_added", now=now); s.db.commit()
         return place
     def _place(s, place):
-        r = s.db.execute("select merchant, group_id, shift_end_min, country from at_places where place_id=?", (place,)).fetchone()
+        r = s.db.execute("select merchant, group_id, shift_end_min, country, tz from at_places where place_id=?", (place,)).fetchone()
         if not r: raise KeyError("no such place")
-        return dict(zip(("merchant", "group", "shift_end_min", "country"), r))
+        return dict(zip(("merchant", "group", "shift_end_min", "country", "tz"), r))
+    def _local(s, tz, at): return common.local(tz, at)
+    def _midnight(s, tz, day, minutes=0): return common.midnight(tz, day, minutes)
+    def _tz(s, member):
+        """The clock of the person's place; a person who is gone or unknown has no hours, on any clock."""
+        r = s.db.execute("select p.tz from at_members m join at_places p on p.place_id=m.place where m.member_id=?", (member,)).fetchone(); return r[0] if r else "UTC"
+    def week_minutes(s, merchant, member, now=None):
+        """The last seven days up to today, on the place's own calendar."""
+        day = s._local(s._tz(member), _now(now))[0]; return s.hours(merchant, member, day - 6, day)
+    def _id_check(s, merchant, full_id_number, id_document="work", country=None):
+        """Tells whether an ID number is already registered without keeping it readable: locked with the business's own key, in the vault.
+        A work ID is the business's own; an official one is unique only in its country."""
+        r = s.db.execute("select key_ref from at_id_keys where merchant=?", (merchant,)).fetchone()
+        if not r:
+            r = (s.vault.put(f"{merchant}:attendance", "id_key", secrets.token_hex(32)),); s.db.execute("insert into at_id_keys values(?,?)", (merchant, r[0]))
+        same = "".join(c for c in str(full_id_number).upper() if c.isalnum())      # A6-F8 73.99 and a6f87399 are one document
+        return hmac.new(s.vault.get(r[0]).encode(), f"id:{id_document}:{country if id_document == 'official' else ''}:{same}".encode(), hashlib.sha256).hexdigest()
     def set_checkers(s, merchant, place, members, by, now=None):
         s._need_manager(merchant, by)
         s.db.execute("delete from at_checkers where place=?", (place,))
@@ -128,12 +150,14 @@ class Attendance:
         if set_name not in s.sets_for(place): raise ValueError("means_not_allowed_in_country")
         code = R.idcn(full_id_number)
         if code is None: raise ValueError("id_document_too_few_digits")           # "Please register another ID document for this person."
+        check = s._id_check(merchant, full_id_number, id_document, pl["country"])
+        if s.db.execute("select 1 from at_members where merchant=? and id_check=? and deleted is null", (merchant, check)).fetchone(): raise ValueError("id_document_already_registered")   # one person, one record: nobody is paid twice
         ent = s._ent(merchant)
         if ent["extra_person_cents"] is None and s.db.execute("select count(*) from at_members where merchant=? and deleted is null", (merchant,)).fetchone()[0] >= ent["people_included"]:
             raise PermissionError("people_limit_for_tier")
         member = uuid4()
         refs = [s.vault.put(member, f, v) for f, v in (("id_number", str(full_id_number)), ("idcn", code), ("contact", contact or ""), ("full_name", name))]
-        s.db.execute("insert into at_members values(?,?,?,?,?,?,?,?,?,?,null,'none','[]',0,'[]',?,1,?,null)", (member, merchant, place, set_name, id_document, role, pl["group"], refs[0], refs[1], refs[2], lang, _now(now)))
+        s.db.execute("insert into at_members values(?,?,?,?,?,?,?,?,?,?,null,'none','[]',0,'[]',?,1,?,null,?)", (member, merchant, place, set_name, id_document, role, pl["group"], refs[0], refs[1], refs[2], lang, _now(now), check))
         s.db.execute("insert into at_names values(?,?)", (member, refs[3]))
         s.cloud.event(merchant, "AttendancePersonRegistered", {"member_id": member, "place_id": place, "set": set_name, "id_document": id_document, "pin_group_id": pl["group"], "role": role}, now)
         s._log(merchant, by, "registered", member, now); s.db.commit()
@@ -223,7 +247,8 @@ class Attendance:
         merchant, place, key, _ = r; pl = s._place(place); people = []
         for (member, set_name, pin_ref, idcn_ref, state, lang) in s.db.execute("select member_id, set_name, pin_ref, idcn_ref, pin_state, lang from at_members where group_id=? and deleted is null and pin_ref is not null", (pl["group"],)):
             people.append({"member_id": member, "set": set_name, "pin_check": pin_check(key, s.vault.get(pin_ref)), "idcn_check": idcn_check(key, member, s.vault.get(idcn_ref)), "blocked": state != "live", "lang": lang,
-                           "open": (lambda o: {"record_id": o[0], "in_at": o[1]} if o else None)(s._open(member))})
+                           "open": (lambda o: {"record_id": o[0], "in_at": o[1]} if o else None)(s._open(member)),
+                           "closed": (s.db.execute("select record_id from at_records where member=? and out_at is not null order by in_at desc limit 1", (member,)).fetchone() or [None])[0]})
         return {"place_id": place, "key": key, "people": people, "checkers": s.checkers(place), "shift_end_min": pl["shift_end_min"]}
 
     # ---- records from the door
@@ -244,16 +269,21 @@ class Attendance:
         if s.db.execute("select 1 from at_seen where event_id=?", (evt["event_id"],)).fetchone(): return {"state": "duplicate"}
         s.db.execute("insert into at_seen values(?)", (evt["event_id"],))
         eid = s.cloud.device_event(merchant, evt, now=n)
+        if p.get("member_id") and s.db.execute("select 1 from at_members where member_id=? and deleted is not null", (p["member_id"],)).fetchone():
+            s._late_for_deleted(merchant, dev[0], t, p, at, n); s.db.commit(); return {"state": "accepted"}
         if t == "CheckedIn":
+            twice = s._was_in(p["member_id"], at)
             flags = list(p.get("flags", []))
             if p.get("checker_id") and "checker_not_checked_in" in flags and s._was_in(p["checker_id"], at): flags.remove("checker_not_checked_in")   # checked again with every device's records
             elif p.get("checker_id") and "checker_not_checked_in" not in flags and not s._was_in(p["checker_id"], at): flags.append("checker_not_checked_in")
             s.db.execute("insert or ignore into at_records values(?,?,?,?,?,?,null,?,?,?,?,null,'[]')", (p["record_id"], merchant, p["member_id"], dev[0], evt["device_id"], at, p["means"], p.get("backup_from"), p.get("checker_id"), json.dumps(flags)))
+            if twice: s._sign(merchant, p["member_id"], "inside_twice", p["record_id"], n)          # already inside through another door that had no link
             if s._on_leave(p["member_id"], at): s._sign(merchant, p["member_id"], "on_leave", p["record_id"], n)
             if flags or p.get("backup_from") or p["means"] == "hand":
                 for mg in s._managers(merchant): s._tell("attend_flag_for_manager", mg, eid, n, record=p["record_id"], business=merchant, role="manager")
         elif t == "CheckedOut":
             s.db.execute("update at_records set out_at=?, minutes=? where record_id=? and out_at is null", (at, p["minutes"], p["record_id"]))
+            if s.db.execute("select 1 from at_records a join at_records b on b.member=a.member and b.record_id<>a.record_id where a.record_id=? and b.in_at<a.out_at and (b.out_at is null or b.out_at>a.in_at)", (p["record_id"],)).fetchone(): s._sign(merchant, p["member_id"], "inside_twice", p["record_id"], n)
             s._was_this_you(merchant, p["member_id"], f"{p['record_id']}:out", p["record_id"], n)
         elif t == "AttendancePinBlocked":
             s.db.execute("update at_members set pin_state='blocked' where member_id=?", (p["member_id"],))
@@ -275,6 +305,12 @@ class Attendance:
             s.db.execute("update at_visitors set state='left', out_at=? where visitor_id=?", (at, p["visitor_id"]))
         s.db.commit()
         return {"state": "accepted"}
+    def _late_for_deleted(s, merchant, place, t, p, at, now):
+        """A door that was offline while the person's details were deleted: nothing about them comes back. Only the hours the law
+        requires are kept, locked, with nobody's name on them."""
+        pl = s._place(place); years = s._hours_years(pl["country"])
+        if t == "CheckedOut" and years: s.db.execute("insert into at_hours values(?,?,?,?,?)", (merchant, place, s._local(pl["tz"], at - p["minutes"] * 60)[0], p["minutes"], now + years * 365 * DAY))
+    def _hours_years(s, country): return ((regions.country(country).get("people") or {}).get("attendance") or {}).get("hours_records_years")
     def _was_this_you(s, merchant, member, key, record, now):
         """Free, by LynkChat or email, after each check-in (LynkFlow, attend-was-this-you) and check-out; the person can turn it off
         on "My details", and the business can switch the automation off."""
@@ -327,13 +363,13 @@ class Attendance:
     def set_leave(s, merchant, member, from_day, to_day, by, now=None):
         s._need_manager(merchant, by); s._m(member)
         s.db.execute("insert into at_leave values(?,?,?)", (member, from_day, to_day)); s._log(merchant, by, "leave_approved", member, now); s.db.commit()
-    def _on_leave(s, member, at): return s.db.execute("select 1 from at_leave where member=? and from_day<=? and to_day>=?", (member, int(at // DAY), int(at // DAY))).fetchone() is not None
+    def _on_leave(s, member, at): return s.db.execute("select 1 from at_leave where member=? and from_day<=? and to_day>=?", (member,) + (s._local(s._tz(member), at)[0],) * 2).fetchone() is not None
     def mark_no_check_out(s, merchant, now=None):
-        """2 hours after the shift ends (at midnight without shifts) an open record is marked "No check-out"; the manager fixes the time."""
+        """2 hours after the shift ends on the place's own clock (at midnight without shifts; a night shift ends the next day) an open record is marked "No check-out"; the manager fixes the time."""
         n, out = _now(now), []
         for (rec, place, in_at) in s.db.execute("select record_id, place, in_at from at_records where merchant=? and out_at is null", (merchant,)).fetchall():
-            due = R.no_check_out_due(int(in_at % DAY // 60), s._place(place)["shift_end_min"])
-            if n >= (in_at // DAY) * DAY + due * 60 and s._flag(merchant, rec, "no_check_out", n): out.append(rec)
+            pl = s._place(place); day, minute = s._local(pl["tz"], in_at)
+            if n >= s._midnight(pl["tz"], day, R.no_check_out_due(minute, pl["shift_end_min"])) and s._flag(merchant, rec, "no_check_out", n): out.append(rec)
         return out
     def _sign(s, merchant, member, sign, record, now):
         if s.db.execute("select 1 from at_signs where member=? and sign=? and record=?", (member, sign, record)).fetchone(): return None
@@ -343,11 +379,12 @@ class Attendance:
         """Patterns that often mean someone checked in for another person, or that a camera or reader needs fixing. Only "Please check"."""
         n = _now(now); since = n - WARN_WINDOW_DAYS * DAY; found = []
         rows = s.db.execute("select record_id, member, device, in_at, means, backup, flags from at_records where merchant=? and in_at>=? order by in_at", (merchant, since)).fetchall()
-        by_member, pairs = {}, {}
+        by_member, pairs, zones = {}, {}, {r[0]: r[1] for r in s.db.execute("select m.member_id, p.tz from at_members m join at_places p on p.place_id=m.place where m.merchant=?", (merchant,))}
+        local = lambda member, at: s._local(zones.get(member) or NO_ZONE, at)
         for i, (rec, member, device, in_at, means, backup, flags) in enumerate(rows):
             by_member.setdefault(member, []).append((rec, in_at, means, backup, json.loads(flags)))
             if i and rows[i - 1][2] == device and rows[i - 1][1] != member and in_at - rows[i - 1][3] <= PAIR_SECONDS:
-                pairs.setdefault(tuple(sorted((member, rows[i - 1][1]))), {})[int(in_at // DAY)] = (member, rec)
+                pairs.setdefault(tuple(sorted((member, rows[i - 1][1]))), {})[local(member, in_at)[0]] = (member, rec)
         for pair, days in pairs.items():
             if len(days) >= WARN_TIMES:
                 member, rec = days[max(days)]
@@ -356,8 +393,8 @@ class Attendance:
             last = recs[-1][0]
             for sign, hit in (("checker_often_absent", lambda r: "checker_not_checked_in" in r[4]), ("often_on_backup", lambda r: r[3] is not None), ("often_by_hand", lambda r: r[2] == "hand")):
                 if sum(1 for r in recs if hit(r)) >= WARN_TIMES and s._sign(merchant, member, sign, last, n): found.append((member, sign))
-            hours = sorted(int(r[1] % DAY // 3600) for r in recs[:-1])
-            if len(hours) >= 10 and abs(int(recs[-1][1] % DAY // 3600) - hours[len(hours) // 2]) >= UNUSUAL_HOURS and s._sign(merchant, member, "unusual_hours", last, n): found.append((member, "unusual_hours"))
+            hours = sorted(local(member, r[1])[1] // 60 for r in recs[:-1])
+            if len(hours) >= 10 and (lambda gap: min(gap, 24 - gap))(abs(local(member, recs[-1][1])[1] // 60 - hours[len(hours) // 2])) >= UNUSUAL_HOURS and s._sign(merchant, member, "unusual_hours", last, n): found.append((member, "unusual_hours"))
         return found
 
     # ---- visitors and the fire list
@@ -442,13 +479,13 @@ class Attendance:
         """Removes every personal detail (name, contacts, ID number, IDCN, PIN, face or finger pattern on the devices). The PIN's
         hash stays in the group so it is never given again. Hours the law requires stay, locked, with nothing personal on them."""
         m = s._m(member); n = _now(now)
-        years = ((regions.country(s._place(m["place"])["country"]).get("people") or {}).get("attendance") or {}).get("hours_records_years")
+        pl = s._place(m["place"]); years = s._hours_years(pl["country"])
         for (in_at, minutes) in s.db.execute("select in_at, minutes from at_records where member=? and minutes is not null", (member,)).fetchall():
-            if years: s.db.execute("insert into at_hours values(?,?,?,?,?)", (merchant, m["place"], int(in_at // DAY), minutes, n + years * 365 * DAY))
+            if years: s.db.execute("insert into at_hours values(?,?,?,?,?)", (merchant, m["place"], s._local(pl["tz"], in_at)[0], minutes, n + years * 365 * DAY))
         s.db.execute("delete from at_records where member=?", (member,)); s.db.execute("delete from at_checkers where member=?", (member,)); s.db.execute("delete from at_leave where member=?", (member,))
         s.db.execute("delete from at_names where member=?", (member,))
         s.vault.delete_subject(member)
-        s.db.execute("update at_members set deleted=?, id_ref=null, idcn_ref=null, contact_ref=null, pin_ref=null, pin_state='none' where member_id=?", (n, member))
+        s.db.execute("update at_members set deleted=?, id_ref=null, idcn_ref=null, contact_ref=null, pin_ref=null, id_check=null, pin_state='none' where member_id=?", (n, member))
         eid = s.cloud.event(merchant, "AttendanceDetailsDeleted", {"member_id": member, "by": by}, n)
         s._tell("attend_details_deleted", member, eid, n, business=merchant)
     def kept_hours_expire(s, now=None):
@@ -456,11 +493,12 @@ class Attendance:
 
     # ---- the manager's views: live, history, hours, what is billed
     def live(s, merchant, place=None, now=None):
-        n = _now(now); day = int(n // DAY)
+        n = _now(now); zones = dict(s.db.execute("select place_id, tz from at_places where merchant=?", (merchant,)))
+        starts = {tz: s._midnight(tz, s._local(tz, n)[0]) for tz in set(zones.values())}              # today began at each place's own midnight
         q = "select member_id, place from at_members where merchant=? and deleted is null" + (" and place=?" if place else "")
         people = []
         for (member, pl) in s.db.execute(q, (merchant, place) if place else (merchant,)).fetchall():
-            r = s.db.execute("select record_id, in_at, out_at, means, backup, checker, flags from at_records where member=? and in_at>=? order by in_at desc limit 1", (member, day * DAY)).fetchone()
+            r = s.db.execute("select record_id, in_at, out_at, means, backup, checker, flags from at_records where member=? and (in_at>=? or out_at is null) order by out_at is null desc, in_at desc limit 1", (member, starts[zones[pl]])).fetchone()
             state = "absent" if not r else "left" if r[2] else "inside"
             if not r and s._on_leave(member, n): state = "on_leave"
             people.append({"member_id": member, "place_id": pl, "state": state, "record_id": r[0] if r else None, "in_at": r[1] if r else None, "means": r[3] if r else None,
@@ -472,7 +510,9 @@ class Attendance:
         """Every manager action (Show PIN, edit, hand check-in, correction, deletion), for the owner of the account."""
         return [dict(zip(("at", "by", "what", "member_id"), r)) for r in s.db.execute("select at, by, what, member from at_history where merchant=? order by rowid desc limit ?", (merchant, limit))]
     def hours(s, merchant, member, from_day, to_day):
-        return s.db.execute("select coalesce(sum(minutes),0) from at_records where merchant=? and member=? and in_at>=? and in_at<?", (merchant, member, from_day * DAY, (to_day + 1) * DAY)).fetchone()[0]
+        """Minutes worked from one day to another, both included, on the place's own calendar. A night shift belongs to the day it began."""
+        tz = s._tz(member)
+        return s.db.execute("select coalesce(sum(minutes),0) from at_records where merchant=? and member=? and in_at>=? and in_at<?", (merchant, member, s._midnight(tz, from_day), s._midnight(tz, to_day + 1))).fetchone()[0]
     def billable(s, merchant, month_start, month_end):
         """Only people who checked in at least once that month are counted; visitors, and managers or checkers who do not check in, are free."""
         ent = s._ent(merchant)
@@ -483,5 +523,4 @@ class Attendance:
 
 def _epoch(ts):
     """Seconds from a contract timestamp (with or without milliseconds)."""
-    from datetime import datetime
     return datetime.fromisoformat(ts.replace("Z", "+00:00")).timestamp()

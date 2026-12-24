@@ -172,6 +172,36 @@
     "per_variant": true,
     "first_is_cover": true,
     "needs_description": true
+   },
+   "review_photo": {
+    "who": "buyer",
+    "shape": "square",
+    "best": [
+     2048,
+     2048
+    ],
+    "min": [
+     600,
+     600
+    ],
+    "max": [
+     6000,
+     6000
+    ],
+    "shape_tolerance_pct": 2,
+    "max_bytes": 8388608,
+    "ratio": [
+     1,
+     1
+    ],
+    "sizes": [
+     256,
+     768,
+     1536
+    ],
+    "default": "none",
+    "count": 4,
+    "note": "Lane M3, LynkMarket (section 7): pictures a buyer adds to their own review. for_id is the review. It is no part of a business's look and writes no brand event: services/market.py signals it. The review never says who wrote it, and location and camera data are removed like every picture's."
    }
   },
   "rules_note": "Owner, 2026-12-01: every picture upload shows its best size, smallest and largest size, file size limit, shape and file types before a file is chosen, and that pictures carry no writing, watermark, frame or code. A picture that breaks any rule is refused and every reason is said at once with its fix. The device checks first so nothing is sent for nothing; the cloud checks again and only its answer counts.",
@@ -260,6 +290,16 @@
      "code"
     ],
     "product_photo": [
+     "blank",
+     "too_dark",
+     "too_bright",
+     "blurry",
+     "text",
+     "watermark",
+     "code",
+     "duplicate"
+    ],
+    "review_photo": [
      "blank",
      "too_dark",
      "too_bright",

@@ -1,0 +1,239 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "vi",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "LynkOmni là gì?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni giúp bạn điều hành việc kinh doanh, tiền bạc và cuộc sống, tất cả từ một ứng dụng, trực tuyến hoặc ngoại tuyến."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Tôi có thể tiếp tục bán hàng khi không có internet không?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Có. Đơn bán được lưu an toàn trên thiết bị và gửi đi ngay khi có kết nối trở lại."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Đang chờ, đã gửi, đã nhận, đã xác nhận và thất bại nghĩa là gì?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Đó là năm trạng thái của bất cứ thứ gì bạn gửi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni có giữ tiền của tôi không?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Không. Đối tác có giấy phép giữ và chuyển tiền, không bao giờ là LynkOmni."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni lưu gì trên thiết bị của tôi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Chỉ những gì giữ cho bạn đăng nhập, các lựa chọn của riêng bạn và công việc bạn chưa gửi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Vì sao LynkOmni hỏi tên pháp lý của tôi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pháp luật và đối tác có giấy phép cần biết ai sở hữu tài khoản. Những người khác chỉ thấy tên hiển thị và tên người dùng của bạn."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Tôi có thể tiếp tục bằng Google, Microsoft hoặc Apple không?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Có. Bạn vẫn xác nhận số điện thoại bằng mã riêng và chọn tên người dùng của riêng mình."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Tôi không đăng nhập được. Tôi có thể làm gì?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Chọn Không đăng nhập được? trên màn hình đăng nhập. Màn hình đó hiện các cách quay lại bạn đã thiết lập, cách mạnh nhất trước."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni Lite là gì?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vẫn là ứng dụng đó, được cung cấp nhẹ hơn cho điện thoại ít dung lượng hoặc kết nối yếu."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Các tên Lynk nghĩa là gì?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mỗi tên Lynk được hiện kèm một từ đơn giản cho biết nó làm gì."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Làm sao để báo cáo một vấn đề hoặc điều gì đó không an toàn?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Dùng Báo cáo trên tin đăng, cửa hàng, tin nhắn hoặc hồ sơ. Báo cáo của bạn có mã tham chiếu riêng và bạn có thể theo dõi trạng thái."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Làm sao biết một dịch vụ đang gặp sự cố?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mở status.lynkomni.com. Trang đó hiện từng dịch vụ cho quốc gia của bạn và những gì vẫn hoạt động."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Làm sao để gặp một người hỗ trợ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mở một câu hỏi tại đây và chọn Vẫn cần trợ giúp. Điều bạn đã hỏi và bài bạn đã đọc sẽ đi cùng bạn."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Làm sao gặp người mua hoặc người bán một cách an toàn?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gặp nhau ban ngày ở nơi công cộng đông người và kiểm tra món hàng trước khi trả tiền."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Làm sao nhận ra việc làm giả?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nhà tuyển dụng thật không bao giờ yêu cầu bạn trả tiền để có việc."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Làm sao thuê nhà an toàn?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hãy xem nhà và kiểm tra ai là chủ trước khi trả bất cứ khoản nào."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Làm sao giữ việc cá cược trong tầm kiểm soát?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Trước khi bắt đầu, hãy quyết định bạn có thể mất bao nhiêu tiền và thời gian, và dừng lại khi đến mức đó."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Tiền của tôi ở đâu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mở mục Theo dõi. Mục này cho thấy khoản thanh toán hoặc đổi tiền của bạn đã đến bước nào."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Tôi có thể mang dữ liệu từ hệ thống khác sang không?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Có. Hãy gửi một tệp, và báo cáo cho biết cần sửa gì trước khi lưu."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Có ai thấy tôi bỏ phiếu thế nào không?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Không. Lựa chọn của bạn được khóa trên chính thiết bị của bạn trước khi gửi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Con người có thể xem lại quyết định về tôi không?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Có. Người không tham gia quyết định đó sẽ trả lời bạn."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Vì sao tôi thấy quảng cáo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Quảng cáo giúp chi trả cho gói miễn phí. Các gói trả phí không có quảng cáo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ai có thể thấy tôi đang ở đâu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Chỉ những người bạn chia sẻ, trong thời gian bạn chọn."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Làm sao giải phóng chỗ trống trên điện thoại?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mở mục Lưu trữ trong ứng dụng và gỡ những dịch vụ bạn không dùng."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Email này có thật là của LynkOmni không?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni không bao giờ hỏi mật khẩu, PIN hay mã của bạn trong tin nhắn."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkAssist hoạt động thế nào?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkAssist trả lời từ phần trợ giúp của LynkOmni và dữ liệu của bạn, và cho biết mức độ chắc chắn."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Một lần kiểm tra về tôi không đạt. Tôi có thể làm gì?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bạn thấy điều gì không đạt, vì sao và cách sửa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Khi nào vé cược thắng được trả tiền?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Khi công ty cá cược xác nhận vé. Sau đó cửa hàng trả tiền cho bạn một lần."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Có người dùng tên hoặc giấy tờ của tôi. Nên làm gì?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hãy báo cáo trên trang an toàn. Nếu ai đó đã vào tài khoản của bạn, hãy khóa lại."
+   }
+  }
+ ]
+}

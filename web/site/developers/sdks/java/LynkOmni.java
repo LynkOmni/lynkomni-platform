@@ -75,6 +75,8 @@ public final class LynkOmni {
   public final MotionSeaApi motionSea = new MotionSeaApi();
   public final class MotionAirApi { public final Records units = new Records("motion-air", "units", "lg"); public final Records flights = new Records("motion-air", "flights", "lg"); public final Records places = new Records("motion-air", "places", "lg"); public final Records maps = new Records("motion-air", "maps", "lg"); }
   public final MotionAirApi motionAir = new MotionAirApi();
+  public final class MapApi { public final Records maps = new Records("map", "maps", "lg"); public final Records places = new Records("map", "places", "lgmc"); public final Records areas = new Records("map", "areas", "lgmc"); }
+  public final MapApi map = new MapApi();
   public final class TraceApi { public final Records shipments = new Records("trace", "shipments", "lgmc"); public final Records proof = new Records("trace", "proof", "lg"); }
   public final TraceApi trace = new TraceApi();
   public final class GuardApi { public final Records assets = new Records("guard", "assets", "lg"); public final Records rules = new Records("guard", "rules", "lg"); }
@@ -85,7 +87,7 @@ public final class LynkOmni {
   public final CctvApi cctv = new CctvApi();
   public final class GateApi { public final Records lanes = new Records("gate", "lanes", "lg"); public final Records passages = new Records("gate", "passages", "lg"); public final Records passes = new Records("gate", "passes", "lgmc"); }
   public final GateApi gate = new GateApi();
-  public final class StorefrontApi { public final Records listings = new Records("storefront", "listings", "lgmc"); public final Records orders = new Records("storefront", "orders", "lg"); public final Records reviews = new Records("storefront", "reviews", "lg"); }
+  public final class StorefrontApi { public final Records listings = new Records("storefront", "listings", "lgmc"); public final Records orders = new Records("storefront", "orders", "lg"); public final Records reviews = new Records("storefront", "reviews", "lg"); public final Records returns = new Records("storefront", "returns", "lg"); public final Records problems = new Records("storefront", "problems", "lg"); }
   public final StorefrontApi storefront = new StorefrontApi();
   public final class IdentityApi { public final Records identity = new Records("identity", "identity", "lgmc"); }
   public final IdentityApi identity = new IdentityApi();

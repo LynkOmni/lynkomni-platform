@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "1693a15f34b31d76bc308ec769faa7f0fb44eb3485b1a080f131cb1a1a775399",
+ "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
  "texts": {
   "stu_affects": "Afectează",
   "stu_all_normal": "Toate serviciile funcționează normal.",
@@ -15,6 +15,11 @@
   "stu_days": "{n} zile",
   "stu_ended": "Încheiat: {time}",
   "stu_everywhere": "Toate țările",
+  "stu_fig_message": "Mesaje",
+  "stu_fig_page_open": "Deschiderea unei pagini",
+  "stu_fig_sign_in": "Conectare",
+  "stu_figures": "Cifre",
+  "stu_figures_note": "Valoarea din mijloc a măsurătorilor reale din ultima oră.",
   "stu_follow": "Anunțați-mă despre aceasta",
   "stu_follow_note": "Alegeți cum doriți să fiți anunțat. Niciodată prin SMS sau apel.",
   "stu_following": "Veți fi anunțat despre aceasta.",
@@ -33,6 +38,7 @@
   "stu_no_share": "Încă nu există evidență.",
   "stu_none_now": "Nicio problemă în acest moment.",
   "stu_none_planned": "Nicio lucrare planificată.",
+  "stu_not_measured": "Încă nemăsurat.",
   "stu_now": "Se întâmplă acum",
   "stu_offline": "Sunteți offline. Aceasta este ultima stare primită de acest dispozitiv.",
   "stu_other_days": "Zile care nu au fost normale",
@@ -88,6 +94,7 @@
   "stu_x_changes": "Datele de reînnoire sunt acum verificate zilnic.",
   "stu_x_done": "Am reînnoit certificatul și am verificat fiecare regiune.",
   "stu_x_effect": "Conectările noi au eșuat. Dispozitivele deja conectate au continuat să funcționeze.",
-  "title": "Pagina de stare a serviciilor"
+  "title": "Pagina de stare a serviciilor",
+  "stu_mine": "Ce urmăriți"
  }
 }

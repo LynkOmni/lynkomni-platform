@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "2f7d135a0f8c90d02b61ded00bf026cb4dab74bd0a043486f9bfb77db11523ac",
+ "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
  "texts": {
   "nma_academy": "Creează și urmează cursuri, cu lecții și certificate.",
   "nma_acc": "Ține în ordine contabilitatea, cheltuielile și rapoartele.",
@@ -41,6 +41,7 @@
   "nma_inv": "Creează și trimite facturi și vezi când sunt plătite.",
   "nma_jobs": "Publică locuri de muncă, găsește de lucru și angajează oameni.",
   "nma_letter": "Noutăți despre produse, sfaturi și știri LynkOmni pe e-mail, doar când ceri.",
+  "nma_map": "Găsiți locuri, obțineți indicații și desenați zone de livrare, chiar și fără internet.",
   "nma_market": "Găsește și cumpără din fiecare vitrină: magazine, vânzători și furnizori într-un singur loc.",
   "nma_mesh": "Transmite vânzările între dispozitive apropiate când nu e internet.",
   "nma_motion": "Urmărește livrări, trasee și lucrurile tale de zi cu zi.",

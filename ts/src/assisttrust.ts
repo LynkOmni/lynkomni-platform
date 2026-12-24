@@ -19,6 +19,7 @@ export interface TrustRegister {
   ask_about: { targets: string[]; max_rows: number; hold_ms: number };
   quality: { metrics: Record<string, "up" | "down">; max_drop_bp: number; language_bar: { min_samples: number; solved_alone_min_bp: number; wrong_max_bp: number };
     new_skill: { starts: string; act_after: { runs: number; accepted_min_bp: number; wrong_max_bp: number } }; first_words_ms: number };
+  wrong: { reasons: string[]; urgent: string[]; hours: { urgent: number; normal: number }; two_people: string[]; outcomes: string[]; max_questions: number };
   [k: string]: unknown;
 }
 export type Sure = "certain" | "likely" | "not_sure" | "dont_know";

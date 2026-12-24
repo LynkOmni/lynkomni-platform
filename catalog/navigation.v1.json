@@ -53,6 +53,7 @@
    "id": "move_and_protect",
    "label_key": "nv_g_move_and_protect",
    "families": [
+    "lynkmap",
     "lynkmotion_land",
     "lynkmotion_sea",
     "lynkmotion_air",
@@ -368,48 +369,6 @@
    ]
   },
   {
-   "service": "business",
-   "family": null,
-   "overview": "business",
-   "lists": [
-    "daily_close",
-    "money",
-    "invoicing",
-    "customers",
-    "books",
-    "loyalty",
-    "growth",
-    "assistant",
-    "agents",
-    "flows",
-    "campaigns",
-    "developers",
-    "cards",
-    "online_shop",
-    "agent_earnings",
-    "pickup_point",
-    "academy",
-    "deliveries",
-    "team",
-    "people",
-    "projects",
-    "documents",
-    "branches_devices",
-    "plans_billing",
-    "driver",
-    "brand_settings"
-   ],
-   "reports": "reports",
-   "automations": "automations",
-   "emulators": "emulators",
-   "settings": "settings",
-   "storefront": [
-    "storefront",
-    "storefront_listings",
-    "storefront_payouts"
-   ]
-  },
-  {
    "service": "attendance",
    "family": "lynkattend",
    "overview": "attendance",
@@ -459,6 +418,49 @@
    "automations": "automations",
    "emulators": "survey_emulators",
    "settings": "settings"
+  },
+  {
+   "service": "business",
+   "family": null,
+   "overview": "business",
+   "lists": [
+    "daily_close",
+    "money",
+    "invoicing",
+    "customers",
+    "books",
+    "loyalty",
+    "growth",
+    "assistant",
+    "agents",
+    "flows",
+    "campaigns",
+    "developers",
+    "cards",
+    "online_shop",
+    "agent_earnings",
+    "pickup_point",
+    "academy",
+    "deliveries",
+    "team",
+    "people",
+    "projects",
+    "documents",
+    "branches_devices",
+    "plans_billing",
+    "driver",
+    "brand_settings"
+   ],
+   "reports": "reports",
+   "automations": "automations",
+   "emulators": "emulators",
+   "settings": "settings",
+   "storefront": [
+    "storefront",
+    "storefront_listings",
+    "storefront_orders",
+    "storefront_payouts"
+   ]
   }
  ],
  "header_ways_in": {
@@ -665,7 +667,8 @@
   "storefront",
   "storefront_listings",
   "deliveries",
-  "delivery"
+  "delivery",
+  "storefront_orders"
  ],
  "history": {
   "agreed": "2026-12-01 (NAVIGATION UPDATE, master blueprint section 102; built from section 5, v0.139.0)",
@@ -826,8 +829,14 @@
     "survey-page",
     "vcard-card",
     "motion-driver-phone",
+    "motion-map",
+    "map-app",
+    "motion-tracker-phone",
     "sentry-control-room",
-    "motion-dispatch-desk"
+    "motion-dispatch-desk",
+    "support-desk",
+    "guard-patrol-phone",
+    "shop-page"
    ],
    "one_place": {
     "track-page": "One public page (shop.lynkomni.com/track/<id>) opened from a link; the phone browser's own Back leaves it.",
@@ -838,6 +847,8 @@
     "mesh-relay": "One status screen of the nearby relay; there are no places to move between.",
     "status-page": "One public page (status.lynkomni.com); a service opens in place, so nothing is behind it but the browser's own Back.",
     "help-center": "One public page (lynkomni.com/faq); a question opens in place and a search shows its results on the same page, so nothing is behind it but the browser's own Back.",
+    "support-page": "One page (lynkomni.com/support); a request opens in place on the same page, so nothing is behind it but the browser's own Back.",
+    "safety-page": "One page (lynkomni.com/safety); the form, the person's reports and decisions stay on the same page, so nothing is behind it but the browser's own Back.",
     "pay-page": "One public page (pay.lynkomni.com/link, /fix, /download) opened from a link; the payment step opens in place with its own Cancel and Close and is never a place to come back to, so Back never repeats a payment; the phone browser's own Back leaves it."
    },
    "own_way": {
@@ -867,6 +878,7 @@
   "reasons": {
    "anchors": "Home or the service's start page first; Settings, Help, Sign out and Lock last.",
    "steps": "Steps of a flow, the stages of a pipeline or tracker, the five states.",
+   "own_order": "The order of the thing itself: what is on a screen from top to bottom, the sentences of a text.",
    "numbered": "Numbered menus people learn by heart (basic-phone USSD, text and voice; 0 Back and 00 Main menu).",
    "time_size": "Plan tiers, dates, ageing buckets, periods and versions.",
    "most_used": "Most used first where speed matters: a phone's bottom bar, quick create and the till's sale keys; the business or person may choose their own order, always with Back to A to Z.",

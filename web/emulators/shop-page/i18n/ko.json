@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ko",
+ "native": "한국어",
+ "source_sha256": "21338304ca4fdaf03e50d09c8f3adc44386ec13a4640a8d256e256c27dcb4c37",
+ "texts": {
+  "sh_book": "요리책",
+  "sh_headphones": "헤드폰",
+  "sh_lesson": "기타 레슨",
+  "sh_music_shop": "소리의 집",
+  "title": "가게 페이지"
+ }
+}

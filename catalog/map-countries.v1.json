@@ -1,0 +1,2917 @@
+{
+ "version": 1,
+ "agreed": "2026-12-24",
+ "rule": "LynkMap's country facts that are not in the country packs. Every part names its source and the day it was read. A country a source does not name has no entry and nothing is shown for it: never a guess. Facts are for a person's help and are shown as not confirmed until the country pack is confirmed.",
+ "confirmed": false,
+ "given_by_the_place": {
+  "school_terms": "the school itself (LynkSchool's school year)",
+  "market_days": "the market's own opening days on its place",
+  "fuel": "the station itself, on its place",
+  "rule": "These differ from town to town and have no worldwide source. They are shown only when the place gives them, and until then the screen says so."
+ },
+ "power": {
+  "source": "Wikipedia, Mains electricity by country (its table names IEC World Plugs)",
+  "read": "2026-12-24",
+  "note": "Plug letters A to O, the voltage of one phase, and the frequency. Where a country has two frequencies both are given.",
+  "countries": {
+   "AD": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "AE": [
+    [
+     "G"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "AF": [
+    [
+     "C",
+     "F"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "AG": [
+    [
+     "A",
+     "B"
+    ],
+    230,
+    [
+     60
+    ]
+   ],
+   "AI": [
+    [
+     "A",
+     "B"
+    ],
+    110,
+    [
+     60
+    ]
+   ],
+   "AL": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "AM": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "AO": [
+    [
+     "C",
+     "F"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "AR": [
+    [
+     "C",
+     "I"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "AS": [
+    [
+     "A",
+     "B",
+     "I"
+    ],
+    120,
+    [
+     60
+    ]
+   ],
+   "AT": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "AU": [
+    [
+     "I"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "AW": [
+    [
+     "A",
+     "B",
+     "F"
+    ],
+    127,
+    [
+     60
+    ]
+   ],
+   "AZ": [
+    [
+     "C",
+     "F"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "BA": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "BB": [
+    [
+     "A",
+     "B"
+    ],
+    115,
+    [
+     50
+    ]
+   ],
+   "BD": [
+    [
+     "A",
+     "C",
+     "D",
+     "G"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "BE": [
+    [
+     "C",
+     "E"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "BF": [
+    [
+     "C",
+     "E"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "BG": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "BH": [
+    [
+     "G"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "BI": [
+    [
+     "C",
+     "E"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "BJ": [
+    [
+     "C",
+     "E"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "BM": [
+    [
+     "A",
+     "B"
+    ],
+    120,
+    [
+     60
+    ]
+   ],
+   "BN": [
+    [
+     "G"
+    ],
+    240,
+    [
+     50
+    ]
+   ],
+   "BO": [
+    [
+     "A",
+     "B",
+     "C"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "BQ": [
+    [
+     "A",
+     "B"
+    ],
+    127,
+    [
+     50
+    ]
+   ],
+   "BR": [
+    [
+     "C",
+     "N"
+    ],
+    127,
+    [
+     60
+    ]
+   ],
+   "BS": [
+    [
+     "A",
+     "B"
+    ],
+    120,
+    [
+     60
+    ]
+   ],
+   "BT": [
+    [
+     "C",
+     "D",
+     "F",
+     "G",
+     "M"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "BW": [
+    [
+     "D",
+     "G",
+     "M"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "BY": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "BZ": [
+    [
+     "A",
+     "B",
+     "G"
+    ],
+    110,
+    [
+     60
+    ]
+   ],
+   "CA": [
+    [
+     "A",
+     "B"
+    ],
+    120,
+    [
+     60
+    ]
+   ],
+   "CD": [
+    [
+     "C",
+     "E"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "CF": [
+    [
+     "C",
+     "E"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "CG": [
+    [
+     "C",
+     "E"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "CH": [
+    [
+     "C",
+     "J"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "CI": [
+    [
+     "C",
+     "E"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "CK": [
+    [
+     "I"
+    ],
+    240,
+    [
+     50
+    ]
+   ],
+   "CL": [
+    [
+     "C",
+     "F",
+     "L"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "CM": [
+    [
+     "C",
+     "E"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "CN": [
+    [
+     "A",
+     "I"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "CO": [
+    [
+     "A",
+     "B"
+    ],
+    120,
+    [
+     60
+    ]
+   ],
+   "CR": [
+    [
+     "A",
+     "B"
+    ],
+    120,
+    [
+     60
+    ]
+   ],
+   "CU": [
+    [
+     "A",
+     "B",
+     "C",
+     "L"
+    ],
+    110,
+    [
+     60
+    ]
+   ],
+   "CV": [
+    [
+     "C",
+     "F"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "CW": [
+    [
+     "A",
+     "B",
+     "F"
+    ],
+    127,
+    [
+     50
+    ]
+   ],
+   "CY": [
+    [
+     "G"
+    ],
+    240,
+    [
+     50
+    ]
+   ],
+   "CZ": [
+    [
+     "C",
+     "E"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "DE": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "DJ": [
+    [
+     "C",
+     "E"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "DK": [
+    [
+     "C",
+     "E",
+     "F",
+     "K"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "DM": [
+    [
+     "D",
+     "G"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "DO": [
+    [
+     "A",
+     "B",
+     "C"
+    ],
+    120,
+    [
+     60
+    ]
+   ],
+   "DZ": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "EC": [
+    [
+     "A",
+     "B"
+    ],
+    120,
+    [
+     60
+    ]
+   ],
+   "EE": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "EG": [
+    [
+     "C",
+     "F"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "ER": [
+    [
+     "C",
+     "L"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "ES": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "ET": [
+    [
+     "C",
+     "E",
+     "F",
+     "L"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "FI": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "FJ": [
+    [
+     "I"
+    ],
+    240,
+    [
+     50
+    ]
+   ],
+   "FK": [
+    [
+     "G"
+    ],
+    240,
+    [
+     50
+    ]
+   ],
+   "FM": [
+    [
+     "A",
+     "B"
+    ],
+    120,
+    [
+     60
+    ]
+   ],
+   "FO": [
+    [
+     "C",
+     "E",
+     "F",
+     "K"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "FR": [
+    [
+     "C",
+     "E"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "GA": [
+    [
+     "C",
+     "E"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "GB": [
+    [
+     "D",
+     "G",
+     "M"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "GD": [
+    [
+     "G"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "GE": [
+    [
+     "C",
+     "F"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "GF": [
+    [
+     "C",
+     "E"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "GG": [
+    [
+     "G"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "GH": [
+    [
+     "D",
+     "G"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "GI": [
+    [
+     "C",
+     "G"
+    ],
+    240,
+    [
+     50
+    ]
+   ],
+   "GL": [
+    [
+     "C",
+     "E",
+     "F",
+     "K"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "GM": [
+    [
+     "G"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "GN": [
+    [
+     "C",
+     "F",
+     "K"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "GP": [
+    [
+     "C",
+     "E"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "GQ": [
+    [
+     "C",
+     "E"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "GR": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "GT": [
+    [
+     "A",
+     "B"
+    ],
+    120,
+    [
+     60
+    ]
+   ],
+   "GU": [
+    [
+     "A",
+     "B"
+    ],
+    110,
+    [
+     60
+    ]
+   ],
+   "GW": [
+    [
+     "C",
+     "E",
+     "F"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "GY": [
+    [
+     "A",
+     "B",
+     "D",
+     "G"
+    ],
+    240,
+    [
+     60
+    ]
+   ],
+   "HK": [
+    [
+     "D",
+     "G",
+     "M"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "HN": [
+    [
+     "A",
+     "B"
+    ],
+    120,
+    [
+     60
+    ]
+   ],
+   "HR": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "HT": [
+    [
+     "A",
+     "B"
+    ],
+    110,
+    [
+     60
+    ]
+   ],
+   "HU": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "ID": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "IE": [
+    [
+     "G"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "IL": [
+    [
+     "C",
+     "H"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "IM": [
+    [
+     "G"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "IN": [
+    [
+     "C",
+     "D",
+     "M"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "IQ": [
+    [
+     "C",
+     "D",
+     "G"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "IR": [
+    [
+     "C",
+     "F"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "IS": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "IT": [
+    [
+     "C",
+     "F",
+     "L"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "JE": [
+    [
+     "G"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "JM": [
+    [
+     "A",
+     "B"
+    ],
+    110,
+    [
+     50
+    ]
+   ],
+   "JO": [
+    [
+     "B",
+     "C",
+     "D",
+     "F",
+     "G",
+     "J"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "JP": [
+    [
+     "A",
+     "B"
+    ],
+    100,
+    [
+     50,
+     60
+    ]
+   ],
+   "KE": [
+    [
+     "G"
+    ],
+    240,
+    [
+     50
+    ]
+   ],
+   "KG": [
+    [
+     "C",
+     "F"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "KH": [
+    [
+     "A",
+     "C",
+     "G"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "KI": [
+    [
+     "I"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "KM": [
+    [
+     "C",
+     "E"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "KN": [
+    [
+     "A",
+     "B",
+     "D",
+     "G"
+    ],
+    230,
+    [
+     60
+    ]
+   ],
+   "KP": [
+    [
+     "C",
+     "F"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "KR": [
+    [
+     "C",
+     "F"
+    ],
+    220,
+    [
+     60
+    ]
+   ],
+   "KW": [
+    [
+     "C",
+     "G"
+    ],
+    240,
+    [
+     50
+    ]
+   ],
+   "KY": [
+    [
+     "A",
+     "B"
+    ],
+    120,
+    [
+     60
+    ]
+   ],
+   "KZ": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "LA": [
+    [
+     "A",
+     "B",
+     "C",
+     "E",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "LB": [
+    [
+     "A",
+     "B",
+     "C",
+     "D",
+     "G"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "LC": [
+    [
+     "A",
+     "B",
+     "G"
+    ],
+    240,
+    [
+     50
+    ]
+   ],
+   "LI": [
+    [
+     "C",
+     "J"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "LK": [
+    [
+     "D",
+     "G",
+     "M"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "LR": [
+    [
+     "A",
+     "B"
+    ],
+    120,
+    [
+     60
+    ]
+   ],
+   "LS": [
+    [
+     "M"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "LT": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "LU": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "LV": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "LY": [
+    [
+     "C",
+     "F",
+     "L"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "MA": [
+    [
+     "C",
+     "E"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "MC": [
+    [
+     "C",
+     "E"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "MD": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "ME": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "MF": [
+    [
+     "C",
+     "E"
+    ],
+    220,
+    [
+     60
+    ]
+   ],
+   "MG": [
+    [
+     "C",
+     "E"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "MK": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "ML": [
+    [
+     "C",
+     "E"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "MM": [
+    [
+     "A",
+     "C",
+     "D",
+     "F",
+     "G",
+     "I"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "MN": [
+    [
+     "C",
+     "E",
+     "F"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "MO": [
+    [
+     "D",
+     "G",
+     "M"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "MQ": [
+    [
+     "C",
+     "E"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "MR": [
+    [
+     "C",
+     "E",
+     "F"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "MS": [
+    [
+     "A",
+     "B"
+    ],
+    230,
+    [
+     60
+    ]
+   ],
+   "MT": [
+    [
+     "G"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "MU": [
+    [
+     "C",
+     "E",
+     "G"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "MV": [
+    [
+     "D",
+     "G",
+     "J",
+     "K",
+     "L"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "MW": [
+    [
+     "G"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "MX": [
+    [
+     "A",
+     "B"
+    ],
+    120,
+    [
+     60
+    ]
+   ],
+   "MY": [
+    [
+     "C",
+     "G",
+     "M"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "MZ": [
+    [
+     "C",
+     "F",
+     "M"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "NA": [
+    [
+     "D",
+     "M"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "NC": [
+    [
+     "C",
+     "F"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "NE": [
+    [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "NG": [
+    [
+     "D",
+     "G"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "NI": [
+    [
+     "A",
+     "B"
+    ],
+    120,
+    [
+     60
+    ]
+   ],
+   "NL": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "NO": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "NP": [
+    [
+     "C",
+     "D",
+     "M"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "NR": [
+    [
+     "I"
+    ],
+    240,
+    [
+     50
+    ]
+   ],
+   "NU": [
+    [
+     "I"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "NZ": [
+    [
+     "I"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "OM": [
+    [
+     "G"
+    ],
+    240,
+    [
+     50
+    ]
+   ],
+   "PA": [
+    [
+     "A",
+     "B"
+    ],
+    110,
+    [
+     60
+    ]
+   ],
+   "PE": [
+    [
+     "A",
+     "B",
+     "C"
+    ],
+    220,
+    [
+     60
+    ]
+   ],
+   "PF": [
+    [
+     "A",
+     "B",
+     "C",
+     "E",
+     "F"
+    ],
+    110,
+    [
+     60
+    ]
+   ],
+   "PG": [
+    [
+     "I"
+    ],
+    240,
+    [
+     50
+    ]
+   ],
+   "PH": [
+    [
+     "A",
+     "B",
+     "C"
+    ],
+    230,
+    [
+     60
+    ]
+   ],
+   "PK": [
+    [
+     "C",
+     "D",
+     "G",
+     "M"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "PL": [
+    [
+     "C",
+     "E"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "PM": [
+    [
+     "C",
+     "E",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "PN": [
+    [
+     "I"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "PR": [
+    [
+     "A",
+     "B"
+    ],
+    120,
+    [
+     60
+    ]
+   ],
+   "PS": [
+    [
+     "C",
+     "H"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "PT": [
+    [
+     "C",
+     "E",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "PW": [
+    [
+     "A",
+     "B"
+    ],
+    120,
+    [
+     60
+    ]
+   ],
+   "PY": [
+    [
+     "A",
+     "B",
+     "C",
+     "N"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "QA": [
+    [
+     "D",
+     "F",
+     "G",
+     "L"
+    ],
+    240,
+    [
+     50
+    ]
+   ],
+   "RE": [
+    [
+     "C",
+     "E"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "RO": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "RS": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "RU": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "RW": [
+    [
+     "C",
+     "E",
+     "G"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "SA": [
+    [
+     "G"
+    ],
+    230,
+    [
+     60
+    ]
+   ],
+   "SB": [
+    [
+     "I"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "SC": [
+    [
+     "G"
+    ],
+    240,
+    [
+     50
+    ]
+   ],
+   "SD": [
+    [
+     "C",
+     "D",
+     "F",
+     "G"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "SE": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "SG": [
+    [
+     "C",
+     "G",
+     "M"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "SH": [
+    [
+     "G"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "SI": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "SK": [
+    [
+     "C",
+     "E",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "SL": [
+    [
+     "D",
+     "G"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "SM": [
+    [
+     "C",
+     "F",
+     "L"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "SN": [
+    [
+     "C",
+     "D",
+     "E",
+     "K"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "SO": [
+    [
+     "C",
+     "G"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "SR": [
+    [
+     "C",
+     "F"
+    ],
+    127,
+    [
+     60
+    ]
+   ],
+   "ST": [
+    [
+     "C",
+     "F"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "SV": [
+    [
+     "A",
+     "B"
+    ],
+    115,
+    [
+     60
+    ]
+   ],
+   "SX": [
+    [
+     "A",
+     "B"
+    ],
+    120,
+    [
+     60
+    ]
+   ],
+   "SY": [
+    [
+     "C",
+     "E",
+     "L"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "SZ": [
+    [
+     "M"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "TD": [
+    [
+     "C",
+     "D",
+     "E",
+     "F"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "TG": [
+    [
+     "C",
+     "E"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "TH": [
+    [
+     "A",
+     "B",
+     "C",
+     "O"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "TJ": [
+    [
+     "C",
+     "F",
+     "I"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "TL": [
+    [
+     "C",
+     "E",
+     "F",
+     "I"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "TM": [
+    [
+     "B",
+     "C",
+     "F"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "TN": [
+    [
+     "C",
+     "E"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "TO": [
+    [
+     "I"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "TR": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "TT": [
+    [
+     "A",
+     "B"
+    ],
+    115,
+    [
+     60
+    ]
+   ],
+   "TV": [
+    [
+     "I"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "TW": [
+    [
+     "A",
+     "B"
+    ],
+    110,
+    [
+     60
+    ]
+   ],
+   "TZ": [
+    [
+     "D",
+     "G"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "UA": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "UG": [
+    [
+     "G"
+    ],
+    240,
+    [
+     50
+    ]
+   ],
+   "US": [
+    [
+     "A",
+     "B"
+    ],
+    120,
+    [
+     60
+    ]
+   ],
+   "UY": [
+    [
+     "C",
+     "F",
+     "I",
+     "L"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "UZ": [
+    [
+     "C",
+     "E",
+     "F"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "VC": [
+    [
+     "A",
+     "B",
+     "G"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "VE": [
+    [
+     "A",
+     "B"
+    ],
+    120,
+    [
+     60
+    ]
+   ],
+   "VG": [
+    [
+     "A",
+     "B"
+    ],
+    110,
+    [
+     60
+    ]
+   ],
+   "VI": [
+    [
+     "A",
+     "B"
+    ],
+    110,
+    [
+     60
+    ]
+   ],
+   "VN": [
+    [
+     "A",
+     "B",
+     "C",
+     "F"
+    ],
+    220,
+    [
+     50
+    ]
+   ],
+   "VU": [
+    [
+     "I"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "WS": [
+    [
+     "I"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "XK": [
+    [
+     "C",
+     "F"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "YE": [
+    [
+     "A",
+     "D",
+     "G"
+    ],
+    240,
+    [
+     50
+    ]
+   ],
+   "ZA": [
+    [
+     "C",
+     "M",
+     "N"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "ZM": [
+    [
+     "C",
+     "D",
+     "G"
+    ],
+    230,
+    [
+     50
+    ]
+   ],
+   "ZW": [
+    [
+     "D",
+     "G"
+    ],
+    220,
+    [
+     50
+    ]
+   ]
+  }
+ },
+ "week": {
+  "source": "Unicode CLDR 49.1, weekData (Unicode-3.0 licence)",
+  "read": "2026-12-24",
+  "first": {
+   "001": "mon",
+   "AD": "mon",
+   "AE": "mon",
+   "AF": "sat",
+   "AG": "sun",
+   "AI": "mon",
+   "AL": "mon",
+   "AM": "mon",
+   "AR": "mon",
+   "AS": "sun",
+   "AT": "mon",
+   "AU": "mon",
+   "AX": "mon",
+   "AZ": "mon",
+   "BA": "mon",
+   "BD": "sun",
+   "BE": "mon",
+   "BG": "mon",
+   "BH": "sat",
+   "BM": "mon",
+   "BN": "mon",
+   "BR": "sun",
+   "BS": "sun",
+   "BT": "sun",
+   "BW": "sun",
+   "BY": "mon",
+   "BZ": "sun",
+   "CA": "sun",
+   "CH": "mon",
+   "CL": "mon",
+   "CM": "mon",
+   "CN": "mon",
+   "CO": "sun",
+   "CR": "mon",
+   "CY": "mon",
+   "CZ": "mon",
+   "DE": "mon",
+   "DJ": "sat",
+   "DK": "mon",
+   "DM": "sun",
+   "DO": "sun",
+   "DZ": "sat",
+   "EC": "mon",
+   "EE": "mon",
+   "EG": "sat",
+   "ES": "mon",
+   "ET": "sun",
+   "FI": "mon",
+   "FJ": "mon",
+   "FO": "mon",
+   "FR": "mon",
+   "GB": "mon",
+   "GE": "mon",
+   "GF": "mon",
+   "GP": "mon",
+   "GR": "mon",
+   "GT": "sun",
+   "GU": "sun",
+   "HK": "sun",
+   "HN": "sun",
+   "HR": "mon",
+   "HU": "mon",
+   "ID": "sun",
+   "IE": "mon",
+   "IL": "sun",
+   "IN": "sun",
+   "IQ": "sat",
+   "IR": "sat",
+   "IS": "sun",
+   "IT": "mon",
+   "JM": "sun",
+   "JO": "sat",
+   "JP": "sun",
+   "KE": "sun",
+   "KG": "mon",
+   "KH": "sun",
+   "KR": "sun",
+   "KW": "sat",
+   "KZ": "mon",
+   "LA": "sun",
+   "LB": "mon",
+   "LI": "mon",
+   "LK": "mon",
+   "LT": "mon",
+   "LU": "mon",
+   "LV": "mon",
+   "LY": "sat",
+   "MC": "mon",
+   "MD": "mon",
+   "ME": "mon",
+   "MH": "sun",
+   "MK": "mon",
+   "MM": "sun",
+   "MN": "mon",
+   "MO": "sun",
+   "MQ": "mon",
+   "MT": "sun",
+   "MV": "fri",
+   "MX": "sun",
+   "MY": "mon",
+   "MZ": "sun",
+   "NI": "sun",
+   "NL": "mon",
+   "NO": "mon",
+   "NP": "sun",
+   "NZ": "mon",
+   "OM": "sat",
+   "PA": "sun",
+   "PE": "sun",
+   "PH": "sun",
+   "PK": "sun",
+   "PL": "mon",
+   "PR": "sun",
+   "PT": "sun",
+   "PY": "sun",
+   "QA": "sat",
+   "RE": "mon",
+   "RO": "mon",
+   "RS": "mon",
+   "RU": "mon",
+   "SA": "sun",
+   "SD": "sat",
+   "SE": "mon",
+   "SG": "sun",
+   "SI": "mon",
+   "SK": "mon",
+   "SM": "mon",
+   "SV": "sun",
+   "SY": "sat",
+   "TH": "sun",
+   "TJ": "mon",
+   "TM": "mon",
+   "TR": "mon",
+   "TT": "sun",
+   "TW": "sun",
+   "UA": "mon",
+   "UM": "sun",
+   "US": "sun",
+   "UY": "mon",
+   "UZ": "mon",
+   "VA": "mon",
+   "VE": "sun",
+   "VI": "sun",
+   "VN": "mon",
+   "WS": "sun",
+   "XK": "mon",
+   "YE": "sun",
+   "ZA": "sun",
+   "ZW": "sun"
+  },
+  "weekend_start": {
+   "001": "sat",
+   "AF": "thu",
+   "BH": "fri",
+   "DZ": "fri",
+   "EG": "fri",
+   "IL": "fri",
+   "IN": "sun",
+   "IQ": "fri",
+   "IR": "fri",
+   "JO": "fri",
+   "KW": "fri",
+   "LY": "fri",
+   "OM": "fri",
+   "QA": "fri",
+   "SA": "fri",
+   "SD": "fri",
+   "SY": "fri",
+   "UG": "sun",
+   "YE": "fri"
+  },
+  "weekend_end": {
+   "001": "sun",
+   "AF": "fri",
+   "BH": "sat",
+   "DZ": "sat",
+   "EG": "sat",
+   "IL": "sat",
+   "IQ": "sat",
+   "IR": "fri",
+   "JO": "sat",
+   "KW": "sat",
+   "LY": "sat",
+   "OM": "sat",
+   "QA": "sat",
+   "SA": "sat",
+   "SD": "sat",
+   "SY": "sat",
+   "YE": "sat"
+  }
+ },
+ "calendars": {
+  "source": "Unicode CLDR 49.1, calendarPreferenceData (Unicode-3.0 licence)",
+  "read": "2026-12-24",
+  "note": "Calendars used beside the Gregorian one, or before it, the most used first.",
+  "countries": {
+   "AE": [
+    "islamic-umalqura",
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "AF": [
+    "persian",
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "AL": [
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "AZ": [
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "BD": [
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "BH": [
+    "islamic-umalqura",
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "CN": [
+    "chinese"
+   ],
+   "CX": [
+    "chinese"
+   ],
+   "DJ": [
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "DZ": [
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "EG": [
+    "coptic",
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "EH": [
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "ER": [
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "ET": [
+    "ethiopic"
+   ],
+   "HK": [
+    "chinese"
+   ],
+   "ID": [
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "IL": [
+    "hebrew",
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "IN": [
+    "indian"
+   ],
+   "IQ": [
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "IR": [
+    "persian",
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "JO": [
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "JP": [
+    "japanese"
+   ],
+   "KM": [
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "KR": [
+    "dangi"
+   ],
+   "KW": [
+    "islamic-umalqura",
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "LB": [
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "LY": [
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "MA": [
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "MO": [
+    "chinese"
+   ],
+   "MR": [
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "MV": [
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "MY": [
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "NE": [
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "OM": [
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "PK": [
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "PS": [
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "QA": [
+    "islamic-umalqura",
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "SA": [
+    "islamic-umalqura",
+    "islamic",
+    "islamic-rgsa"
+   ],
+   "SD": [
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "SG": [
+    "chinese"
+   ],
+   "SY": [
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "TD": [
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "TH": [
+    "buddhist"
+   ],
+   "TJ": [
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "TM": [
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "TN": [
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "TR": [
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "TW": [
+    "roc",
+    "chinese"
+   ],
+   "UZ": [
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "XK": [
+    "islamic-civil",
+    "islamic-tbla"
+   ],
+   "YE": [
+    "islamic",
+    "islamic-civil",
+    "islamic-tbla"
+   ]
+  }
+ },
+ "shared_transport": {
+  "source": "Wikipedia, Share taxi; for AO, MZ, SL and ZW, Pulse Nigeria, What mini-buses are called in every African country (its spelling candonguiero is the Portuguese candongueiro)",
+  "read": "2026-12-24",
+  "note": "What people call the minibus or shared taxi, as they write it. Never translated.",
+  "countries": {
+   "AO": [
+    "candongueiro"
+   ],
+   "AR": [
+    "colectivo"
+   ],
+   "BB": [
+    "ZR"
+   ],
+   "BF": [
+    "taxi brousse"
+   ],
+   "BG": [
+    "marshrutka"
+   ],
+   "CD": [
+    "fula fula"
+   ],
+   "CI": [
+    "gbaka"
+   ],
+   "CL": [
+    "colectivo"
+   ],
+   "DO": [
+    "guagua",
+    "carro público"
+   ],
+   "GH": [
+    "tro tro"
+   ],
+   "HK": [
+    "小巴"
+   ],
+   "HT": [
+    "tap tap"
+   ],
+   "ID": [
+    "angkot",
+    "bemo"
+   ],
+   "IL": [
+    "sherut"
+   ],
+   "KE": [
+    "matatu"
+   ],
+   "LA": [
+    "songthaew"
+   ],
+   "MA": [
+    "grand taxi"
+   ],
+   "MD": [
+    "rutieră"
+   ],
+   "MG": [
+    "taxi brousse"
+   ],
+   "ML": [
+    "sotrama"
+   ],
+   "MZ": [
+    "chapa"
+   ],
+   "NG": [
+    "danfo"
+   ],
+   "PE": [
+    "colectivo"
+   ],
+   "PH": [
+    "jeepney"
+   ],
+   "RO": [
+    "maxi-taxi"
+   ],
+   "RW": [
+    "twegerane"
+   ],
+   "SL": [
+    "poda poda"
+   ],
+   "TH": [
+    "songthaew"
+   ],
+   "TL": [
+    "mikrolet"
+   ],
+   "TN": [
+    "louage"
+   ],
+   "TR": [
+    "dolmuş"
+   ],
+   "TZ": [
+    "dala dala"
+   ],
+   "ZA": [
+    "kombi"
+   ],
+   "ZW": [
+    "kombi"
+   ]
+  }
+ }
+}

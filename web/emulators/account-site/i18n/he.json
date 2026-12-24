@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "95db0d31039f8089591ae6895d6980032c56707053adee2eb2364dd1b0e9f733",
+ "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
  "texts": {
   "active_sessions": "הפעלות פעילות",
   "add_passkey": "הוסף מפתח גישה",
@@ -203,6 +203,7 @@
   "page_permissions": "הרשאות",
   "page_privacy": "פרטיות ונתונים",
   "page_profile": "פרופיל",
+  "page_saved": "פוסטים שמורים",
   "page_scan": "סריקה",
   "page_security": "מרכז האבטחה",
   "page_start": "פתיחת עסק",

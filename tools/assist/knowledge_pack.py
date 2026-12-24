@@ -2,8 +2,8 @@
 """The LynkAssist knowledge pack (MASTER UPDATE, master blueprint section 54, offline layer 1).
 
 The pack holds the open answers (answer class 1) that every device can give with no network: prices, plans, where each product
-lives, what the status words mean. It is built only from the sources of truth (services/billing.py, catalog/products.v1.json,
-the five user states, catalog/names.v1.json), never typed by hand, so offline and online answers cannot disagree. Every pack carries the date it was
+lives, what the status words mean, and every help article anyone may read (LynkFAQ). It is built only from the sources of truth
+(services/billing.py, catalog/products.v1.json, the five user states, catalog/names.v1.json, catalog/help.v1.json), never typed by hand, so offline and online answers cannot disagree. Every pack carries the date it was
 built and a digest, and is signed; a device refuses a pack whose signature does not match, so a fake pack passed through
 LynkMesh is useless. There is one pack per language, written from the same translated shell words as the screens.
 
@@ -36,6 +36,28 @@ def _words(folder, lang):
 
 def _canon(obj):
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+
+
+def articles(lang):
+    """The public help articles in one language (catalog/help.v1.json), facts filled: what a signed-in person, business staff or a
+    partner may read is never in a pack that lies on a device."""
+    reg = _words_json("catalog", "help.v1.json")
+    w = _words(reg["articles_from"][len("web/"):], lang)
+    out = []
+    for a in reg["articles"]:
+        if a["audience"] != "everyone":
+            continue
+        k = f"hp_a_{a['id']}_"
+        said = [w[k + x].replace("{fact:languages}", str(len(LANGS))) for x in ["t", "s"] + [f"b{i + 1}" for i in range(a["body"])]]
+        if any("{fact:" in x for x in said):
+            raise ValueError(f"{a['id']}: a fact the pack does not know")
+        out.append({"id": a["id"], "q": said[0], "short": said[1], "a": " ".join(said[1:])})
+    return out
+
+
+def _words_json(*p):
+    with open(os.path.join(ROOT, *p), encoding="utf-8") as f:
+        return json.load(f)
 
 
 def build(built_on, lang="en"):
@@ -77,6 +99,8 @@ def build(built_on, lang="en"):
     for state in STATES:
         entries.append({"id": f"state-{state}", "topic": "status_word", "q": w["kp_state_q"].format(state=w[f"st_{state}"]),
                         "a": w[f"kp_state_{state}"], "source": "the five user states"})
+    for a in articles(lang):
+        entries.append({"id": f"help-{a['id']}", "topic": "how_to", "q": a["q"], "a": a["a"], "source": "catalog/help.v1.json"})
     body = {"version": 1, "lang": lang, "built_on": built_on, "entries": entries}
     return {**body, "digest": hashlib.sha256(_canon(body)).hexdigest()}
 

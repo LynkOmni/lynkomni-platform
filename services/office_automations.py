@@ -406,8 +406,7 @@ class OfficeAutomations:
         def attend_hours_to_payroll(f, m, pl, now):
             member, minutes = pl.get("member_id"), pl.get("minutes", 0)
             if not member or minutes <= 0: return None
-            day = int(now // DAY)
-            week = p.attendance.hours(m, member, day - 6, day)
+            week = p.attendance.week_minutes(m, member, now)
             return {"member": member, "minutes": minutes, "week_minutes": week, "why": "a shift ended; the hours are a draft for LynkAcc's payroll that the manager confirms, and nobody is paid from a draft"}
 
         def queue_visits_to_crm(f, m, pl, now):

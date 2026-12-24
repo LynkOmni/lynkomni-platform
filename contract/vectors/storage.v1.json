@@ -1,5 +1,9 @@
 {
  "clearable": [
+  "easy_reading",
+  "map",
+  "map_areas",
+  "map_mine",
   "menu_pins",
   "menu_seen",
   "names_brackets",
@@ -9,6 +13,7 @@
   "names_seen",
   "names_welcomed",
   "recent_searches",
+  "saved_posts",
   "site_choices",
   "sounds"
  ],

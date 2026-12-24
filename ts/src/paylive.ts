@@ -18,7 +18,7 @@ const PYR = PAYROLL, PYH = HR as unknown as HrRegister & { workers: string[] };
 type Line = [string, number, number];
 export interface PayRes { ok: boolean; why?: string; id?: string; value?: number }
 export type PayKind = (typeof PYR.pay.kinds)[number];
-export interface PayRecord { id: string; person: string; from: string; yearly: number; currency: string; by: string; reason: string; state: "waiting" | "in_force" | "refused"; approvedBy: string | null; seq: number }
+export interface PayRecord { id: string; person: string; from: string; yearly: number; currency: string; by: string; reason: string; state: "waiting" | "in_force" | "refused"; approvedBy: string | null; seq: number; refusal?: string }
 export interface Allowance { id: string; person: string; kind: "allowance" | "benefit"; name: string; monthly: number; from: string; to: string | null; by: string }
 export interface Shift { id: string; person: string; day: string; start: number; end: number; by: string; agreed: boolean; shortRest: boolean; breakMinutes: number }
 /** A shift nobody has yet (LynkAttend's open shifts): staff on that day claim it, a manager approves the claim. */
@@ -40,8 +40,10 @@ export interface Payslip { person: string; name: string; lines: PayLine[]; gross
 /** Expenses repaid with wages (LynkAcc's expense engine hands them over): untaxed, added to net pay, clearing what LynkAcc owes the person. */
 export interface Reimbursement { person: string; period: string; amount: number; ref: string; by: string }
 export interface PayRun {
-  id: string; period: string; state: (typeof PYR.runs.states)[number]; by: string; approvedBy: string | null; engine: { name: string; version: string; sample: boolean } | null;
+  id: string; period: string; /** One run pays in one currency; people paid in another are in that month's run for it. */ currency: string; state: (typeof PYR.runs.states)[number]; by: string; approvedBy: string | null; engine: { name: string; version: string; sample: boolean } | null;
   slips: Payslip[]; held: string[]; journal: string | null; payRef: string | null; total: { gross: number; net: number; tax: number; social: number; employer: number; benefits: number; reimbursed: number; accrued: number };
+  /** Final pay in this run: the unused leave it pays out. */
+  finals: { person: string; end: string; half: number }[];
 }
 /** The country payroll engine's door (providers/registry.v1.json payroll_engine; the Python reference is services/payroll_partners.py).
  *  Only its answer counts for tax and social contributions; LynkHR never invents a statutory rate. */
@@ -85,14 +87,24 @@ export class LivePay {
   countryTime: Record<string, WorkTime & { confirmed: boolean }> = {};
   engine: PayrollEngine = new SandboxPayrollEngine();
   rail: WageRail = new SandboxWageRail();
-  /** Salary already paid for a person and month (with any arrears paid since), so a back-dated raise pays only the difference. */
-  private paidSalary: Record<string, Record<string, number>> = {};
+  /** What each posted run paid somebody for their time (salary, allowances, overtime, less unpaid leave, with its arrears), by
+   *  person and currency, then month. Anything entered late (a raise, a hire, an end, leave, overtime) is the difference between
+   *  what the posted months come to now and what they paid, paid or taken back in the next run. */
+  private paidFor: Record<string, Record<string, number>> = {};
+  /** Final pay already in a posted run, as person|last day. */
+  private finalDone = new Set<string>();
   private n: Record<string, number> = {}; private seq = 0;
   constructor(public w: LiveWorkforce) {}
   private next(p: string): string { this.n[p] = (this.n[p] ?? 1000) + 1; return `${p}-${this.n[p]}`; }
   private role(id: string): string { return this.w.user(id)?.role ?? "staff"; }
   private boss(id: string): boolean { const r = this.role(id); return r === "owner" || r === "hr"; }
   private today(): string { return this.w.today(); }
+  /** HR sees and sets pay only in the countries they look after. */
+  private scopeOk(by: string, person: string): boolean { return this.w.covers(by, this.standing(person)?.country ?? this.w.lastPlace(person)?.country ?? ""); }
+  /** A payroll run covers everyone, so only the owner or HR for every country works on it. */
+  private whole(by: string): string | null { return !this.boss(by) ? "wf_why_role" : this.role(by) === "hr" && this.w.user(by)?.countries?.length ? "wf_why_scope" : null; }
+  /** Where somebody stands on a day, or stood on their last day when they have left by then. */
+  private standing(person: string, day = this.today()): Placed | null { return this.w.placed(person, day) ?? ((d) => (d ? this.w.placed(person, d) : null))(this.w.leftOn(person, day)); }
 
   // ---- pay records (HCM-005, HCM-001) ---------------------------------------------------------------------------------------
   setPay(o: { person: string; from: string; yearly: number; currency: string; reason?: string }, by: string): PayRes {
@@ -101,28 +113,51 @@ export class LivePay {
     if (!payDayOk(o.from)) return { ok: false, why: "wf_why_day" };
     if (!Number.isInteger(o.yearly) || o.yearly <= 0) return { ok: false, why: "pay_why_amount" };
     if (!/^[A-Z]{3}$/.test(o.currency)) return { ok: false, why: "wf_why_currency" };
+    if (!this.scopeOk(by, e.id)) return { ok: false, why: "wf_why_scope" };
     const reason = (o.reason ?? "").trim();
     if (o.from < this.today() && !reason) return { ok: false, why: "wf_why_reason" };
-    const first = !this.records.some((r) => r.person === e.id && r.state === "in_force");
+    const first = by !== e.id && !this.records.some((r) => r.person === e.id && r.state === "in_force");   // never one's own
     const id = this.next("PAY");
     this.records.push({ id, person: e.id, from: o.from, yearly: o.yearly, currency: o.currency, by, reason, state: first ? "in_force" : "waiting", approvedBy: first ? by : null, seq: ++this.seq });
     return { ok: true, id };
   }
-  /** A change of pay is approved by HR or the owner who did not ask for it, never the person paid. */
+  /** A person's first record counts at once, unless they set it themself; a change of pay is approved by HR or the owner who did not ask for it, never the person paid. */
   approvePay(id: string, yes: boolean, by: string, reason = ""): PayRes {
     const r = this.records.find((x) => x.id === id); if (!r || r.state !== "waiting") return { ok: false, why: "wf_why_state" };
     if (r.by === by || r.person === by) return { ok: false, why: "wf_why_own" };
     if (!this.boss(by)) return { ok: false, why: "wf_why_role" };
+    if (!this.scopeOk(by, r.person)) return { ok: false, why: "wf_why_scope" };
     if (!yes && !reason.trim()) return { ok: false, why: "wf_why_reason" };
-    r.state = yes ? "in_force" : "refused"; r.approvedBy = by; return { ok: true };
+    r.state = yes ? "in_force" : "refused"; r.approvedBy = by; if (!yes) r.refusal = reason.trim(); this.ver++; return { ok: true };
   }
   /** The record in force on a day: the latest one that started on or before it. */
   payOn(person: string, day: string): PayRecord | null {
-    return this.records.filter((r) => r.person === person && r.state === "in_force" && r.from <= day).sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : a.seq - b.seq)).pop() ?? null;
+    let out: PayRecord | null = null; for (const r of this.recordsOf(person)) if (r.from <= day) out = r; return out;
   }
+  private ver = 0; private idx: { key: string; by: Map<string, PayRecord[]> } = { key: "", by: new Map() };
+  /** A person's records in force, oldest first (kept by person, so a run over thousands of people stays quick). */
+  private recordsOf(person: string): PayRecord[] {
+    const key = `${this.records.length}|${this.ver}`;
+    if (this.idx.key !== key) {
+      const by = new Map<string, PayRecord[]>();
+      for (const r of this.records) if (r.state === "in_force") { const l = by.get(r.person); if (l) l.push(r); else by.set(r.person, [r]); }
+      for (const l of by.values()) l.sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : a.seq - b.seq));
+      this.idx = { key, by };
+    }
+    return this.idx.by.get(person) ?? [];
+  }
+  /** The currency most people are paid in ("" before anyone has a pay record). */
+  mainCurrency(): string {
+    const n = new Map<string, number>(); for (const r of this.records) if (r.state === "in_force") n.set(r.currency, (n.get(r.currency) ?? 0) + 1);
+    return [...n.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0]?.[0] ?? "";
+  }
+  /** The currency somebody is paid in on a day. */
+  currencyOn(person: string, day: string): string { return this.payOn(person, day)?.currency ?? this.recordsOf(person)[0]?.currency ?? this.mainCurrency(); }
   addExtra(o: { person: string; kind: "allowance" | "benefit"; name: string; monthly: number; from: string; to?: string | null }, by: string): PayRes {
     if (!this.w.person(o.person)) return { ok: false, why: "wf_why_person" };
     if (!this.boss(by)) return { ok: false, why: "wf_why_role" };
+    if (this.w.person(o.person)!.id === by) return { ok: false, why: "wf_why_own" };
+    if (!this.scopeOk(by, this.w.person(o.person)!.id)) return { ok: false, why: "wf_why_scope" };
     if (!o.name.trim()) return { ok: false, why: "wf_why_name" };
     if (!Number.isInteger(o.monthly) || o.monthly <= 0) return { ok: false, why: "pay_why_amount" };
     if (!payDayOk(o.from) || (o.to && (!payDayOk(o.to) || o.to < o.from))) return { ok: false, why: "wf_why_day" };
@@ -163,6 +198,7 @@ export class LivePay {
     if (!Number.isInteger(s.start) || !Number.isInteger(s.end) || s.start < 0 || s.end <= s.start || s.end > 2880) return { why: "pay_why_times", short: false };
     if (!Number.isInteger(s.breakMinutes) || s.breakMinutes < 0 || s.breakMinutes >= s.end - s.start) return { why: "pay_why_times", short: false };
     if (s.end - s.start > PYR.time.longest_shift_minutes) return { why: "pay_why_long_shift", short: false };
+    if (this.w.awayOn(person, s.day)) return { why: "pay_why_on_leave", short: false };
     const abs = (x: { day: string; start: number; end: number }): [number, number] => [dayNumber(x.day) * 1440 + x.start, dayNumber(x.day) * 1440 + x.end];
     const others = [...this.shifts.filter((x) => x.person === person && x.id !== skip), ...extra.filter((x) => x.person === person)];
     const [a, b] = abs(s), mine = others.map(abs);
@@ -296,6 +332,7 @@ export class LivePay {
     for (const l of o.lines) {
       const k = dayNumber(l.day) - dayNumber(o.week);
       if (!payDayOk(l.day) || k < 0 || k > 6) return { ok: false, why: "pay_why_week" };
+      if (l.day > this.today()) return { ok: false, why: "pay_why_future" };
       if (!Number.isInteger(l.minutes) || l.minutes <= 0) return { ok: false, why: "pay_why_times" };
       if (l.project && !this.projects.some((p) => p.code === l.project)) return { ok: false, why: "pay_why_project" };
       if (!this.w.placed(e.id, l.day)) return { ok: false, why: "wf_why_not_on_staff" };
@@ -309,7 +346,8 @@ export class LivePay {
   decideTimesheet(id: string, yes: boolean, by: string, why = ""): PayRes {
     const s = this.sheets.find((x) => x.id === id); if (!s || s.state !== "submitted") return { ok: false, why: "wf_why_state" };
     if (by === s.person) return { ok: false, why: "wf_why_own" };
-    if (!this.mayManage(by, s.person, s.week)) return { ok: false, why: "wf_why_approver" };
+    // the last day worked, so somebody who joined in the middle of the week has a manager on it
+    if (!this.mayManage(by, s.person, s.lines.map((l) => l.day).sort().pop()!)) return { ok: false, why: "wf_why_approver" };
     if (!yes && !why.trim()) return { ok: false, why: "wf_why_reason" };
     s.state = yes ? "approved" : "returned"; s.decidedBy = by; s.why = why.trim(); return { ok: true };
   }
@@ -326,61 +364,112 @@ export class LivePay {
     if (!(PYH.checklists["leaving"] ?? []).some((i) => i.id === step)) return { ok: false, why: "wf_why_step" };
     if (by === person) return { ok: false, why: "wf_why_own" };
     if (!this.boss(by)) return { ok: false, why: "wf_why_role" };
+    if (!this.scopeOk(by, person)) return { ok: false, why: "wf_why_scope" };
     const l = (this.leaving[person] ??= []); if (!l.includes(step)) l.push(step); return { ok: true };
   }
 
   // ---- payroll runs (HCM-005, PAY-001) ---------------------------------------------------------------------------------------
-  private endDay(person: string): string | null { return this.w.history(person).filter((c) => c.kind === "end" && c.state === "in_force").map((c) => c.day).pop() ?? null; }
   private costCentre(unit: string): string { let u = this.w.unit(unit); while (u && !u.costCentre) u = u.parent ? this.w.unit(u.parent) : undefined; return u?.costCentre ?? ""; }
   /** Salary for a month from the records in force on each day: whole segments of the same pay and full-time share. */
-  private salary(person: string, period: string): { amount: number; days: number } {
+  private salary(person: string, period: string, cur: string): { amount: number; days: number } {
     const D = payMonthDays(period); let amount = 0, days = 0, seg: { yearly: number; fte: number; n: number } | null = null;
     const close = (): void => { if (seg) amount += mulDiv(seg.yearly * seg.fte, seg.n, 12 * 10000 * D); seg = null; };
     for (let d = 1; d <= D; d++) {
       const day = payDay(period, d), p = this.w.placed(person, day), r = this.payOn(person, day);
-      if (!p || p.away || !r) { close(); continue; }
+      if (!p || p.away || !r || r.currency !== cur) { close(); continue; }
       days++;
       if (seg && seg.yearly === r.yearly && seg.fte === p.fte) seg.n++; else { close(); seg = { yearly: r.yearly, fte: p.fte, n: 1 }; }
     }
     close(); return { amount, days };
   }
-  private lastPlace(person: string, period: string): Placed | null { const D = payMonthDays(period); for (let d = D; d >= 1; d--) { const p = this.w.placed(person, payDay(period, d)); if (p) return p; } return null; }
-  /** Works out a month's run for everyone on payroll in it; the country engine gives tax and social contributions. A leaver whose
-   *  leaving checklist is not ready is held out of the run until it is. A run not yet approved may be calculated again. */
+  /** What a month comes to for somebody's time in one currency, from everything known now: salary, allowances (for the days they are
+   *  on staff and not on a leave of absence), unpaid leave on the days that fall in the month (never more than the salary) and the
+   *  approved overtime of the weeks that start in it. */
+  private monthOf(person: string, period: string, cur: string): PayLine[] {
+    const D = payMonthDays(period), first = payDay(period, 1), last = payDay(period, D), at = this.standing(person, last), lines: PayLine[] = [];
+    const gone = this.w.placed(person, last) ? null : this.w.leftOn(person, last); if (!at || (gone && gone < first)) return lines;
+    const sal = this.salary(person, period, cur); if (sal.amount) lines.push({ kind: "salary", amount: sal.amount, note: `${sal.days}/${D}` });
+    for (const x of this.extras.filter((a) => a.person === person && a.from <= last && (!a.to || a.to >= first))) {
+      let n = 0;
+      for (let d = 1; d <= D; d++) { const day = payDay(period, d), p = day >= x.from && (!x.to || day <= x.to) ? this.w.placed(person, day) : null; if (p && !(x.kind === "allowance" && p.away) && this.currencyOn(person, day) === cur) n++; }
+      const amt = mulDiv(x.monthly, n, D); if (amt) lines.push({ kind: x.kind, amount: amt, note: x.name });
+    }
+    const rec = this.payOn(person, gone ?? last); if (!rec || rec.currency !== cur) return lines;
+    const half = this.w.leave.filter((q) => q.person === person && q.kind === "unpaid" && q.state === "approved" && q.from <= (gone ?? last) && q.to >= first).reduce((a, q) => a + this.w.halfIn(q, first, gone ?? last), 0);
+    const off = Math.min(sal.amount, mulDiv(rec.yearly * at.fte, half, (PYR.pay.hours_a_year / 8) * 2 * 10000)); if (off) lines.push({ kind: "unpaid_leave", amount: -off, note: String(half) });
+    const thr = PYH.pay.overtime.weekly_minutes_threshold, ot = this.minutesIn(person, period).weeks.reduce((a, m) => a + Math.max(0, m - thr), 0);
+    if (ot) lines.push({ kind: "overtime", amount: mulDiv(rec.yearly * ot, PYH.pay.overtime.multiplier_bp, PYR.pay.hours_a_year * 60 * 10000), note: String(ot) });
+    return lines;
+  }
+  private static readonly TIME: readonly PayKind[] = ["salary", "allowance", "unpaid_leave", "overtime", "arrears"];
+  private static time(lines: readonly PayLine[]): number { return lines.filter((l) => LivePay.TIME.includes(l.kind)).reduce((a, l) => a + l.amount, 0); }
+  private posted(cur: string): PayRun[] { return this.runs.filter((r) => r.currency === cur && (r.state === "posted" || r.state === "paid")); }
+  /** What the posted months before one come to now, less what they paid: owed to somebody (above zero) or to be taken back. */
+  private behind(person: string, period: string, cur: string): number {
+    const paid = this.paidFor[`${person}|${cur}`] ?? {}; let n = 0;
+    for (const r of this.posted(cur)) if (r.period < period) n += LivePay.time(this.monthOf(person, r.period, cur)) - (paid[r.period] ?? 0);
+    return n;
+  }
+  /** People who have left and were paid more than they were owed, with nothing left to take it from: asked back, never guessed. */
+  owedBack(viewer: string): { person: string; amount: number; currency: string }[] {
+    if (!this.boss(viewer)) return [];
+    const out: { person: string; amount: number; currency: string }[] = [];
+    for (const key of Object.keys(this.paidFor)) {
+      const [person, cur] = key.split("|") as [string, string], end = this.w.leftOn(person, this.today()); if (!end || !this.finalDone.has(`${person}|${end}`) || !this.scopeOk(viewer, person)) continue;
+      const n = this.behind(person, "9999-99", cur); if (n < 0) out.push({ person, amount: -n, currency: cur });
+    }
+    return out;
+  }
+  /** Works out a month's run for everyone on payroll in it, in each currency people are paid in; the country engine gives tax and
+   *  social contributions. A leaver whose leaving checklist is not ready is held out until it is, in this run or a later one. A run
+   *  not yet approved may be calculated again; an earlier month's run is finished first, so nothing is paid twice. */
   calculate(period: string, by: string): PayRes {
-    if (!this.boss(by)) return { ok: false, why: "wf_why_role" };
+    const no = this.whole(by); if (no) return { ok: false, why: no };
     if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(period)) return { ok: false, why: "wf_why_day" };
-    let run = this.runs.find((r) => r.period === period);
-    if (run && run.state !== "draft" && run.state !== "calculated") return { ok: false, why: "wf_why_state" };
-    const D = payMonthDays(period), first = payDay(period, 1), last = payDay(period, D);
-    const slips: Payslip[] = [], held: string[] = [];
+    const main = this.mainCurrency(), all = [main, ...[...new Set(this.records.filter((r) => r.state === "in_force").map((r) => r.currency))].filter((c) => c !== main).sort()];
+    const made: { cur: string; w: Omit<PayRun, "id" | "state" | "by" | "approvedBy" | "journal" | "payRef"> }[] = [];
+    let open = 0;
+    for (const cur of all) {
+      const run = this.runs.find((r) => r.period === period && r.currency === cur);
+      if (run && run.state !== "draft" && run.state !== "calculated") continue;
+      if (this.runs.some((r) => r.currency === cur && r.period < period && r.state !== "posted" && r.state !== "paid")) return { ok: false, why: "pay_why_order" };
+      const w = this.workOut(period, cur); if (typeof w === "string") return { ok: false, why: w };
+      open++; if (cur !== main && !run && !w.slips.length && !w.held.length) continue;
+      made.push({ cur, w });
+    }
+    if (!open) return { ok: false, why: "wf_why_state" };
+    let id = "", n = 0;
+    for (const { w } of made) {
+      let run = this.runs.find((r) => r.period === period && r.currency === w.currency);
+      if (run) Object.assign(run, w, { state: "calculated", by });
+      else { run = { id: this.next("RUN"), state: "calculated", by, approvedBy: null, journal: null, payRef: null, ...w }; this.runs.push(run); }
+      id ||= run.id; n += w.slips.length;
+    }
+    return made.length ? { ok: true, id, value: n } : { ok: false, why: "wf_why_state" };
+  }
+  /** One currency's figures for a month from everything known now (nothing is kept), or the reason they cannot be worked out. */
+  private workOut(period: string, cur: string): Omit<PayRun, "id" | "state" | "by" | "approvedBy" | "journal" | "payRef"> | string {
+    const last = payDay(period, payMonthDays(period)), slips: Payslip[] = [], held: string[] = [], finals: PayRun["finals"] = [];
+    const posted = this.posted(cur).filter((r) => r.period < period);
     for (const e of this.w.staff) {
       if (!PYH.on_payroll.includes(e.kind)) continue;
-      const place = this.lastPlace(e.id, period); if (!place) continue;
-      const end = this.endDay(e.id), leaver = !!end && end >= first && end <= last;
-      if (leaver && !finalPayReady(this.leaving[e.id] ?? [])) { held.push(e.id); continue; }
-      const lines: PayLine[] = [], recNow = this.payOn(e.id, last) ?? this.payOn(e.id, end ?? last);
-      const sal = this.salary(e.id, period); if (sal.amount) lines.push({ kind: "salary", amount: sal.amount, note: `${sal.days}/${D}` });
-      for (const x of this.extras.filter((a) => a.person === e.id && a.from <= last && (!a.to || a.to >= first))) {
-        let n = 0; for (let d = 1; d <= D; d++) { const day = payDay(period, d); if (day >= x.from && (!x.to || day <= x.to) && this.w.placed(e.id, day)) n++; }
-        const amt = mulDiv(x.monthly, n, D); if (amt) lines.push({ kind: x.kind, amount: amt, note: x.name });
+      const place = this.standing(e.id, last); if (!place) continue;
+      const end = this.w.placed(e.id, last) && !(this.w.leftOn(e.id, last) === last) ? null : this.w.leftOn(e.id, last), inMonth = !end || end >= payDay(period, 1);
+      const owes = !!end && !this.finalDone.has(`${e.id}|${end}`) && (inMonth || posted.some((r) => r.period >= end.slice(0, 7))) && this.currencyOn(e.id, end) === cur;
+      const lines = inMonth ? this.monthOf(e.id, period, cur) : [], back = this.behind(e.id, period, cur);
+      if (!inMonth && !owes && back <= 0) continue;
+      if (owes && !finalPayReady(this.leaving[e.id] ?? [])) { held.push(e.id); continue; }
+      const rec = this.payOn(e.id, end ?? last), bal = owes && rec ? Math.max(0, this.w.balance(e.id, "annual", end).available) : 0;
+      const out = bal && rec ? mulDiv(rec.yearly * place.fte, bal, (PYR.pay.hours_a_year / 8) * 2 * 10000) : 0;
+      // what was paid too much is taken back only as far as this month's pay goes; the rest waits for the next run
+      const arrears = Math.max(back, -Math.max(0, LivePay.time(lines) + out));
+      if (arrears) lines.push({ kind: "arrears", amount: arrears, note: "" });
+      if (out) lines.push({ kind: "leave_payout", amount: out, note: String(bal) });
+      if (owes) finals.push({ person: e.id, end, half: bal });
+      if (cur === this.currencyOn(e.id, end ?? last)) {
+        for (const x of this.reimbursements.filter((q) => q.person === e.id && q.period === period)) lines.push({ kind: "reimbursement", amount: x.amount, note: x.ref });
+        for (const x of this.commissions.filter((q) => q.person === e.id && q.period === period)) lines.push({ kind: "commission", amount: x.amount, note: x.ref });
       }
-      if (recNow) {
-        const half = this.w.leave.filter((q) => q.person === e.id && q.kind === "unpaid" && q.state === "approved" && q.from >= first && q.from <= last).reduce((a, q) => a + q.half, 0);
-        if (half) lines.push({ kind: "unpaid_leave", amount: -mulDiv(recNow.yearly * place.fte, half, (PYR.pay.hours_a_year / 8) * 2 * 10000), note: String(half) });
-        const { weeks } = this.minutesIn(e.id, period), thr = PYH.pay.overtime.weekly_minutes_threshold;
-        const ot = weeks.reduce((a, m) => a + Math.max(0, m - thr), 0);
-        if (ot) lines.push({ kind: "overtime", amount: mulDiv(recNow.yearly * ot, PYH.pay.overtime.multiplier_bp, PYR.pay.hours_a_year * 60 * 10000), note: String(ot) });
-        let arrears = 0;
-        for (const [m, paid] of Object.entries(this.paidSalary[e.id] ?? {})) if (m < period) arrears += this.salary(e.id, m).amount - paid;
-        if (arrears) lines.push({ kind: "arrears", amount: arrears, note: "" });
-        if (leaver) {
-          const bal = Math.max(0, this.w.balance(e.id, "annual", end!).available);
-          if (bal) lines.push({ kind: "leave_payout", amount: mulDiv(recNow.yearly * place.fte, bal, (PYR.pay.hours_a_year / 8) * 2 * 10000), note: String(bal) });
-        }
-      }
-      for (const x of this.reimbursements.filter((q) => q.person === e.id && q.period === period)) lines.push({ kind: "reimbursement", amount: x.amount, note: x.ref });
-      for (const x of this.commissions.filter((q) => q.person === e.id && q.period === period)) lines.push({ kind: "commission", amount: x.amount, note: x.ref });
       if (!lines.length) continue;
       const gross = lines.filter((l) => (PYR.pay.taxable as readonly string[]).includes(l.kind)).reduce((a, l) => a + l.amount, 0);
       const benefits = lines.filter((l) => (PYR.pay.employer_only as readonly string[]).includes(l.kind)).reduce((a, l) => a + l.amount, 0);
@@ -390,13 +479,13 @@ export class LivePay {
     }
     // tax and social contributions only from the country engine, one call per country
     const byCountry = new Map<string, Payslip[]>();
-    for (const s of slips) { const c = this.lastPlace(s.person, period)!.country; byCountry.set(c, [...(byCountry.get(c) ?? []), s]); }
+    for (const s of slips) { const c = this.standing(s.person, last)!.country; byCountry.set(c, [...(byCountry.get(c) ?? []), s]); }
     for (const [country, list] of byCountry) {
       const taxed = list.filter((s) => s.gross);
       if (!taxed.length) continue;
       const r = this.engine.calculate(country, period, taxed.map((s) => ({ person: s.person, taxable: s.gross })));
-      if (!r.ok || !r.results) return { ok: false, why: r.why ?? "pay_why_engine" };
-      for (const s of taxed) { const x = r.results.find((y) => y.person === s.person); if (!x) return { ok: false, why: "pay_why_engine" }; s.employeeTax = x.employeeTax; s.employeeSocial = x.employeeSocial; s.employerSocial = x.employerSocial; s.net = s.gross - x.employeeTax - x.employeeSocial + s.reimbursed; }
+      if (!r.ok || !r.results) return r.why ?? "pay_why_engine";
+      for (const s of taxed) { const x = r.results.find((y) => y.person === s.person); if (!x) return "pay_why_engine"; s.employeeTax = x.employeeTax; s.employeeSocial = x.employeeSocial; s.employerSocial = x.employerSocial; s.net = s.gross - x.employeeTax - x.employeeSocial + s.reimbursed; }
     }
     // cost on the cost centre, and on projects by the share of approved hours booked to each
     for (const s of slips) {
@@ -408,17 +497,17 @@ export class LivePay {
     const sum = (f: (s: Payslip) => number): number => slips.reduce((a, s) => a + f(s), 0);
     const total = { gross: sum((s) => s.gross), net: sum((s) => s.net), tax: sum((s) => s.employeeTax), social: sum((s) => s.employeeSocial + s.employerSocial), employer: sum((s) => s.employerSocial), benefits: sum((s) => s.benefits), reimbursed: sum((s) => s.reimbursed), accrued: sum((s) => s.accrued) };
     const engine = { name: this.engine.name, version: this.engine.version, sample: this.engine.sample };
-    if (run) Object.assign(run, { slips, held, total, engine, state: "calculated", by });
-    else { run = { id: this.next("RUN"), period, state: "calculated", by, approvedBy: null, engine, slips, held, journal: null, payRef: null, total }; this.runs.push(run); }
-    return { ok: true, id: run.id, value: slips.length };
+    return { period, currency: cur, engine, slips, held, total, finals };
   }
   run(id: string): PayRun | undefined { return this.runs.find((r) => r.id === id); }
+  /** The month's run that pays somebody: the one in the currency they are paid in at its end. */
+  runFor(person: string, period: string): PayRun | undefined { const id = this.w.person(person)?.id ?? person, cur = this.currencyOn(id, payDay(period, payMonthDays(period))); return this.runs.find((r) => r.period === period && r.currency === cur); }
   /** Expenses LynkAcc owes a person, repaid with the wages of a month that has not been posted yet; each claim joins one run only. */
   addReimbursement(o: { person: string; period: string; amount: number; ref: string }, by: string): PayRes {
     if (!this.boss(by)) return { ok: false, why: "wf_why_role" };
     if (!Number.isSafeInteger(o.amount) || o.amount <= 0) return { ok: false, why: "pay_why_amount" };
     if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(o.period) || !this.w.person(o.person)) return { ok: false, why: "wf_why_person" };
-    const run = this.runs.find((r) => r.period === o.period);
+    const run = this.runFor(o.person, o.period);
     if (run && run.state !== "draft" && run.state !== "calculated") return { ok: false, why: "wf_why_state" };
     if (this.reimbursements.some((x) => x.ref === o.ref)) return { ok: false, why: "wf_why_twice" };
     this.reimbursements.push({ ...o, by }); return { ok: true };
@@ -429,7 +518,7 @@ export class LivePay {
     if (!this.boss(by)) return { ok: false, why: "wf_why_role" };
     if (!Number.isSafeInteger(o.amount) || o.amount <= 0) return { ok: false, why: "pay_why_amount" };
     if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(o.period) || !this.w.person(o.person)) return { ok: false, why: "wf_why_person" };
-    const run = this.runs.find((r) => r.period === o.period);
+    const run = this.runFor(o.person, o.period);
     if (run && run.state !== "draft" && run.state !== "calculated") return { ok: false, why: "wf_why_state" };
     if (this.commissions.some((x) => x.ref === o.ref)) return { ok: false, why: "wf_why_twice" };
     this.commissions.push({ ...o, by }); return { ok: true };
@@ -437,7 +526,10 @@ export class LivePay {
   approveRun(id: string, by: string): PayRes {
     const r = this.run(id); if (!r || r.state !== "calculated") return { ok: false, why: "wf_why_state" };
     if (r.by === by) return { ok: false, why: "wf_why_own" };
-    if (!this.boss(by)) return { ok: false, why: "wf_why_role" };
+    const no = this.whole(by); if (no) return { ok: false, why: no };
+    // what is approved is what is true now: leave, pay, hours or a commission added since means the run is calculated again
+    const now = this.workOut(r.period, r.currency); if (typeof now === "string") return { ok: false, why: now };
+    if (JSON.stringify([now.slips, now.held]) !== JSON.stringify([r.slips, r.held])) return { ok: false, why: "pay_why_changed" };
     r.state = "approved"; r.approvedBy = by; return { ok: true };
   }
   /** The run's journal lines: wages and employer contributions by cost centre and project, benefits by cost centre, then what is owed. */
@@ -458,19 +550,21 @@ export class LivePay {
   /** Sends the approved run to LynkAcc as one journal (key payroll:<run>), which a second person approves there. */
   post(id: string, books: LiveBooks, by: string): PayRes {
     const r = this.run(id); if (!r || r.state !== "approved") return { ok: false, why: "wf_why_state" };
-    if (!this.boss(by)) return { ok: false, why: "wf_why_role" };
+    const no = this.whole(by); if (no) return { ok: false, why: no };
+    if (r.currency && r.currency !== books.gl.entity.currency) return { ok: false, why: "pay_why_books_currency" };
     const { lines, dims } = this.journalLines(r);
     for (const d of dims) for (const [kind, code] of Object.entries(d)) if (!books.gl.dims[kind]?.some((v) => v.code === code)) books.gl.addDimValue(kind, code, kind === "project" ? this.projects.find((p) => p.code === code)?.name ?? code : code, by);
     const res = books.sendKeyed({ date: payDay(r.period, payMonthDays(r.period)), lines, ref: r.id, by, key: `payroll:${r.id}`, src: "payroll", dims });
     if (!res.ok) return { ok: false, why: res.why ?? "wf_why_state" };
     r.journal = res.id ?? null; r.state = "posted";
-    for (const s of r.slips) { const m = (this.paidSalary[s.person] ??= {}); for (const k of [...Object.keys(m).filter((x) => x < r.period), r.period]) m[k] = this.salary(s.person, k).amount; }
+    for (const s of r.slips) (this.paidFor[`${s.person}|${r.currency}`] ??= {})[r.period] = LivePay.time(s.lines);
+    for (const f of r.finals) { this.finalDone.add(`${f.person}|${f.end}`); delete this.leaving[f.person]; if (f.half) this.w.paidOut.push({ person: f.person, kind: "annual", year: +f.end.slice(0, 4), half: f.half }); }
     return { ok: true, id: res.id ?? "" };
   }
   /** The wages file goes to the payment partner; wages count as paid only when the partner confirms (cloud only). */
   sendPayment(id: string, by: string): PayRes {
     const r = this.run(id); if (!r || r.state !== "posted" || r.payRef) return { ok: false, why: "wf_why_state" };
-    if (!this.boss(by)) return { ok: false, why: "wf_why_role" };
+    const no = this.whole(by); if (no) return { ok: false, why: no };
     const s = this.rail.submit(r.id, r.total.net); if (!s.ok) return { ok: false, why: s.why ?? "pay_why_rail" };
     r.payRef = s.ref ?? null; return { ok: true, id: r.payRef ?? "" };
   }
@@ -483,7 +577,7 @@ export class LivePay {
   }
   /** LynkAcc's payroll accounts against the runs: what the books owe must equal what the runs say is still owed. */
   reconcile(books: LiveBooks): { account: string; books: number; runs: number; difference: number }[] {
-    const inBooks = this.runs.filter((r) => (r.state === "posted" || r.state === "paid") && books.gl.posted(`payroll:${r.id}`));
+    const inBooks = this.runs.filter((r) => (r.state === "posted" || r.state === "paid") && (!r.currency || r.currency === books.gl.entity.currency) && books.gl.posted(`payroll:${r.id}`));
     const acc = PYR.accounts, owed = (f: (r: PayRun) => number, paidToo: boolean): number => inBooks.filter((r) => paidToo || r.state !== "paid").reduce((a, r) => a + f(r), 0);
     return [[acc.net_payable, owed((r) => r.total.net, false)], [acc.tax_withheld, owed((r) => r.total.tax, true)], [acc.social_payable, owed((r) => r.total.social, true)], [acc.benefits_payable, owed((r) => r.total.benefits, true)]]
       .map(([account, runs]) => { const b = books.balance(account as string); return { account: account as string, books: b, runs: runs as number, difference: b - (runs as number) }; });
@@ -491,13 +585,13 @@ export class LivePay {
   /** A payslip: the person themself, HR in their scope or the owner; never a manager. */
   payslip(runId: string, person: string, viewer: string): Payslip | null {
     const r = this.run(runId); if (!r) return null;
-    const ok = viewer === person || (this.role(viewer) === "owner") || (this.role(viewer) === "hr" && this.w.inScope(viewer, person, payDay(r.period, 1)));
+    const ok = viewer === person || (this.role(viewer) === "owner") || (this.role(viewer) === "hr" && this.w.covers(viewer, this.standing(person, payDay(r.period, payMonthDays(r.period)))?.country ?? ""));
     return ok ? r.slips.find((s) => s.person === person) ?? null : null;
   }
-  /** What LynkProj may see: approved minutes and the cost posted to each project (frozen copies). */
-  projectCosts(): { project: string; minutes: number; cost: number }[] {
+  /** What LynkProj may see: approved minutes and the cost posted to each project in one currency (frozen copies). */
+  projectCosts(currency = this.mainCurrency()): { project: string; minutes: number; cost: number }[] {
     return this.projects.map((p) => ({ project: p.code,
       minutes: this.sheets.filter((s) => s.state === "approved").reduce((a, s) => a + s.lines.filter((l) => l.project === p.code).reduce((x, l) => x + l.minutes, 0), 0),
-      cost: this.runs.filter((r) => r.state === "posted" || r.state === "paid").reduce((a, r) => a + r.slips.reduce((x, s) => x + s.costs.filter((c) => c.project === p.code).reduce((y, c) => y + c.wages + c.employer, 0), 0), 0) }));
+      cost: this.posted(currency).reduce((a, r) => a + r.slips.reduce((x, s) => x + s.costs.filter((c) => c.project === p.code).reduce((y, c) => y + c.wages + c.employer, 0), 0), 0) }));
   }
 }

@@ -81,6 +81,7 @@ Facts to quote: https://lynkomni.com/about/facts
 - [LynkJobs: Jobs & hiring](https://lynkomni.com/jobs)
 - [LynkOmni: Cookies](https://lynkomni.com/legal/cookies)
 - [LynkRewards: Loyalty](https://lynkomni.com/loyalty)
+- [LynkMap: Maps & directions](https://lynkomni.com/map)
 - [LynkGrow: Marketing](https://lynkomni.com/marketing)
 - [LynkMarket: every shop and seller in one place](https://lynkomni.com/marketplace)
 - [Delivery you can follow to the door](https://lynkomni.com/marketplace/delivery)
@@ -187,6 +188,7 @@ Facts to quote: https://lynkomni.com/about/facts
 - LynkJobs (Jobs & hiring): Post jobs, find work and hire people.
 - LynkKiosk (Self-service kiosk)
 - LynkLetter (Newsletter): Product updates, tips and LynkOmni news by email, only when you ask.
+- LynkMap (Maps & directions): Find places, get directions and draw delivery areas, also without internet.
 - LynkMarket (Marketplace): Find and buy from every Storefront: shops, sellers and suppliers in one place.
 - LynkMesh (Offline relay): Passes sales between nearby devices when there is no internet.
 - LynkMobile (Phone)

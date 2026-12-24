@@ -19,6 +19,9 @@ ALLOWED_ACTIONS = {"view_case", "view_status", "request_diagnostics", "open_reco
 ASSISTANT_TOOLS = {"search_faq", "summarize", "propose", "handoff"}        # read and propose only: the assistant never changes an account
 # Queue priority follows the support level of the account's plans (billing.SUPPORT_LEVELS): help 0, priority 1, higher 2, dedicated 3.
 STATUS_HOSTING = "independent: separate infrastructure and domain, served from a static export so it works when the platform is down"
+# What the person sees of a request (catalog/tracking.v1.json support_case): the desk, the helper and a transfer are never in it.
+TRACK = {"initiated": "received", "queued": "received", "assigned": "in_progress", "in_progress": "in_progress", "transfer_pending": "in_progress",
+         "transferred": "in_progress", "pending_customer": "waiting_for_you", "resolved": "resolved", "closed": "closed"}
 def _now(n): return time.time() if n is None else n
 
 class Support:
@@ -62,7 +65,7 @@ class Support:
         dept = SIDE_DEPT if side == "external" and category not in ("safety", "security") else DEPT.get(category, "general")   # safety and security keep their own desks
         route = "seller_support" if side == "external" else "support"
         s.db.execute("insert into convs values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (conv, route, case_id, customer_ref, account, category, product, language, s.priority_for(account), "initiated", None, None, None, int(authenticated), _now(now), side))
-        s.db.commit(); agent = s._pick(dept, language)
+        s.db.commit(); agent = s._pick(dept, language); s._track(conv, None, "initiated")
         if agent: s._own(conv, "agent", agent, "assigned")
         else: s._own(conv, "queue", f"queue:{dept}", "queued")      # always a responsible agent or a monitored queue
         s._log(conv, "system", "opened", {"category": category, "side": side}); return conv
@@ -74,7 +77,10 @@ class Support:
     def _state(s, conv, to):
         cur = s.db.execute("select state from convs where conv=?", (conv,)).fetchone()[0]
         if to != cur and to not in NEXT[cur]: raise ValueError(f"cannot go from {cur} to {to}")
-        s.db.execute("update convs set prev_state=?, state=? where conv=?", (cur, to, conv)); s.db.commit()
+        s.db.execute("update convs set prev_state=?, state=? where conv=?", (cur, to, conv)); s.db.commit(); s._track(conv, cur, to)
+    def _track(s, conv, cur, to):
+        """Tells the tracker when what the person sees has changed; a move between helpers changes nothing for them."""
+        if cur is None or TRACK[cur] != TRACK[to]: s.c.store.append("_support", "server", "support.case_state", {"conversation_id": conv, "state": TRACK[to]})
     def queue(s, dept):
         """Waiting conversations, priority plans first, then oldest first."""
         return [r[0] for r in s.db.execute("select conv from convs where owner=? and state='queued' order by priority desc, created", (f"queue:{dept}",))]
@@ -204,11 +210,19 @@ class Feedback:
 class Safety:
     def __init__(s, c, ids, support): s.c, s.ids, s.support = c, ids, support
     def report(s, reporter_ref, category, details):
-        rid = s.ids.assign("RPT", uuid.uuid4().hex); s.c.store.append("_safety", "reporter", "safety.report", {"id": rid, "reporter": reporter_ref, "category": category, "details": details, "status": "received"}); return rid
+        rid = s.ids.assign("RPT", uuid.uuid4().hex); s.c.store.append("_safety", "reporter", "safety.report", {"id": rid, "reporter": reporter_ref, "category": category, "details": details, "status": "received"}); s._track(rid, "received"); return rid
+    def _track(s, rid, state): s.c.store.append("_safety", "server", "safety.report_state", {"report_id": rid, "state": state})
+    def _step(s, rid): return [e["payload"]["state"] for e in s.c.store.of("_safety", "safety.report_state") if e["payload"]["report_id"] == rid][-1]
+    def move(s, rid, agent, state):
+        """A person at the desk looks at a report, then decides it. Only forward, only by staff who handle reports."""
+        if not s.support.can(agent, "report.handle"): raise PermissionError("restricted: safety and security staff only")
+        order = ("received", "in_progress", "decided")
+        if state not in order or order.index(state) != order.index(s._step(rid)) + 1: raise ValueError("a report is received, looked at, then decided")
+        s._track(rid, state)
     def view(s, rid, agent):
         if not s.support.can(agent, "report.view"): raise PermissionError("restricted: safety and security staff only")
         return next(e["payload"] for e in s.c.store.of("_safety", "safety.report") if e["payload"]["id"] == rid)
-    def status_for_reporter(s, rid): return {"id": rid, "status": "received"}                       # the reporter sees status, never internal handling
+    def status_for_reporter(s, rid): return {"id": rid, "status": s._step(rid)}                       # the reporter sees status, never internal handling
 
 class Disclosure:
     """Private vulnerability disclosure: a different channel from abuse reports, visible to security staff only."""

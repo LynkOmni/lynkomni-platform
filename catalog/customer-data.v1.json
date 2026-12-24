@@ -1,0 +1,198 @@
+{
+ "version": 1,
+ "service": "lynkcrm",
+ "rule": "One person is often kept in several services. LynkCRM finds records that are likely the same person from what they share, shows the evidence and how sure it is, and joins nothing by itself: an owner or a manager decides every time, and any join can be undone for the undo days, when every record goes back exactly as it was. A join links records; it never copies or changes them, and it never links two records of the same service (LynkCRM merges its own). A shared mailbox such as info@ is no evidence. What a person does is kept only for a purpose they agreed to or that their purchase needs; anything else is refused and only counted. Data collected for one purpose is never used for another. An audience has one purpose, is approved by someone other than its maker, and is handed only to a use with the same purpose; a person with no permission for it, no consent for the channel, a stop in any of their joined records or a country rule against it is left out and counted. The stricter answer always wins across joined records. Withdrawing a purpose removes what was collected for it at once. A country's own marketing and keeping rule counts only after a person named by the business has recorded a legal review of it; until then the safe defaults apply, and no country rule ever loosens the need to be asked. A person's request to see, correct, delete or move their data is answered within the country's days, only after they are recognised; deleting needs a second person and keeps only what the law requires, and says so. Nothing under legal hold is deleted, joined or undone. LynkAssist never joins, activates, reviews a rule or answers a request here.",
+ "roles": [
+  "owner",
+  "manager",
+  "accountant",
+  "staff",
+  "auditor"
+ ],
+ "decide": [
+  "owner",
+  "manager"
+ ],
+ "match": {
+  "evidence": {
+   "email": 60,
+   "phone": 40,
+   "name": 25,
+   "organisation": 15,
+   "other_name": -30,
+   "other_country": -15
+  },
+  "levels": {
+   "sure": 85,
+   "likely": 60,
+   "possible": 40
+  },
+  "reason_below": "sure",
+  "shared_mailboxes": [
+   "info",
+   "sales",
+   "office",
+   "admin",
+   "support",
+   "contact",
+   "hello",
+   "accounts",
+   "billing",
+   "help",
+   "team",
+   "mail"
+  ],
+  "phone_min_digits": 7
+ },
+ "undo_days": 30,
+ "purposes": {
+  "service": {
+   "basis": "contract",
+   "keep_days": 730,
+   "marketing": false
+  },
+  "improve": {
+   "basis": "asked",
+   "keep_days": 180,
+   "marketing": false
+  },
+  "offers": {
+   "basis": "asked",
+   "keep_days": 365,
+   "marketing": true
+  }
+ },
+ "events": {
+  "bought": "service",
+  "asked_help": "service",
+  "page_seen": "improve",
+  "feature_used": "improve",
+  "product_seen": "offers",
+  "basket_left": "offers",
+  "message_opened": "offers"
+ },
+ "about_max": 80,
+ "audience": {
+  "states": [
+   "draft",
+   "in_review",
+   "approved",
+   "ended"
+  ],
+  "moves": {
+   "draft": [
+    "in_review",
+    "ended"
+   ],
+   "in_review": [
+    "approved",
+    "draft",
+    "ended"
+   ],
+   "approved": [
+    "ended"
+   ],
+   "ended": []
+  },
+  "days_max": 365,
+  "min_max": 1000,
+  "uses": {
+   "campaign": "offers",
+   "product_study": "improve",
+   "service_notice": "service"
+  }
+ },
+ "channels": {
+  "email": "email",
+  "text": "sms",
+  "in_app": "push"
+ },
+ "left_out": [
+  "held",
+  "country",
+  "no_permission",
+  "stopped",
+  "no_consent",
+  "no_address"
+ ],
+ "country": {
+  "states": [
+   "proposed",
+   "reviewed",
+   "ended"
+  ],
+  "defaults": {
+   "request_days": 30,
+   "keep_days": null,
+   "channels_off": []
+  },
+  "request_days_max": 90,
+  "review_years": 1
+ },
+ "requests": {
+  "kinds": [
+   "see",
+   "correct",
+   "delete",
+   "move"
+  ],
+  "states": [
+   "open",
+   "recognised",
+   "waiting_second",
+   "done",
+   "refused"
+  ],
+  "moves": {
+   "open": [
+    "recognised",
+    "refused"
+   ],
+   "recognised": [
+    "waiting_second",
+    "done",
+    "refused"
+   ],
+   "waiting_second": [
+    "done",
+    "recognised"
+   ],
+   "done": [],
+   "refused": []
+  },
+  "correct_fields": [
+   "name",
+   "email",
+   "phone"
+  ],
+  "second_person": [
+   "delete"
+  ]
+ },
+ "log": [
+  "joined",
+  "undone",
+  "not_same",
+  "permission",
+  "withdrawn",
+  "refused_event",
+  "expired",
+  "audience_made",
+  "audience_sent",
+  "audience_approved",
+  "audience_back",
+  "audience_ended",
+  "activated",
+  "activation_refused",
+  "country_proposed",
+  "country_reviewed",
+  "country_ended",
+  "held",
+  "hold_lifted",
+  "request_opened",
+  "request_recognised",
+  "request_waiting",
+  "request_done",
+  "request_refused"
+ ]
+}

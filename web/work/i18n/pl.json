@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "Wysyłki zbiorcze",
   "agr_bulk": "Wyślij do wielu",
@@ -1470,6 +1470,26 @@
   "wk_worker_seasonal": "Sezonowy",
   "wk_worker_volunteer": "Wolontariusz",
   "wk_workload": "Obciążenie w tym tygodniu",
-  "wk_works_everywhere": "Działa w każdej zalogowanej przeglądarce i w aplikacji Business, online i offline."
+  "wk_works_everywhere": "Działa w każdej zalogowanej przeglądarce i w aplikacji Business, online i offline.",
+  "pay_why_changed": "Coś się zmieniło od obliczenia tej listy płac. Oblicz ją ponownie.",
+  "pay_why_order": "Najpierw zakończ listę płac za wcześniejszy miesiąc.",
+  "pay_why_on_leave": "Ta osoba ma tego dnia urlop.",
+  "pay_why_future": "Ten dzień jeszcze nie nadszedł.",
+  "pay_why_books_currency": "Te księgi są prowadzone w innej walucie.",
+  "wf_why_circle": "Nowy przełożony podlega tej osobie.",
+  "py_owed_back": "Wypłacono za dużo",
+  "py_owed_back_rule": "Te osoby już odeszły. Poproś je o zwrot tej kwoty.",
+  "po_why_future": "Ten dzień jeszcze nie nadszedł.",
+  "po_why_ended": "Ten projekt jest zamknięty lub anulowany.",
+  "po_why_still_waiting": "Coś jeszcze czeka na zatwierdzenie. Najpierw to zatwierdź lub odrzuć.",
+  "po_why_wbs_in_use": "Ta część ma już zadania, koszty lub budżet.",
+  "po_change_task": "Zmień zadanie",
+  "po_f_units_done": "Wykonane jednostki",
+  "po_f_units_planned": "Zaplanowane jednostki",
+  "po_f_commitment": "Zobowiązanie, które opłaca ta faktura",
+  "agr_why_field_name": "Nazwy pól pisz małymi literami bez spacji, na przykład start_day. Zmień: {list}",
+  "wk_assist_in_office": "Te sugestie są w LynkAssist. Otwórz LynkAssist, aby je zobaczyć.",
+  "wk_page_hr_assist": "Sugestie LynkAssist",
+  "wk_page_pj_assist": "Sugestie LynkAssist"
  }
 }

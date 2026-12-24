@@ -760,6 +760,36 @@
    ],
    "colour": "mono",
    "note": "The placeholder cover a business shows until it adds its own (owner request 2026-12-01): the emblem in one colour as a faint watermark over the designed pattern in the business's colour (or the neutral tint), never the full logo; the owner sees Change on it."
+  },
+  {
+   "id": "assistant-profile-picture",
+   "status": "live",
+   "kind": "app",
+   "offline": true,
+   "picture": "assistant",
+   "colour": "theme",
+   "sizesPx": [
+    48,
+    44,
+    28,
+    16
+   ],
+   "note": "LynkAssist's profile picture, Neural Link (CHAT IDENTITY, master blueprint 119, owner approved 24 December 2026): shown in LynkChat and everywhere LynkAssist speaks, the same picture in the light and dark themes, with the name LynkAssist always written beside it. The small-size version at 24 px and below, the full picture at 28 px and above. Draft until the designer's sign-off."
+  },
+  {
+   "id": "support-profile-picture",
+   "status": "live",
+   "kind": "app",
+   "offline": true,
+   "picture": "support",
+   "colour": "theme",
+   "sizesPx": [
+    48,
+    44,
+    28,
+    16
+   ],
+   "note": "LynkSupport's profile picture (CHAT IDENTITY, master blueprint 119, owner approved 24 December 2026): the LynkOmni emblem on a disc, each theme its own emblem, filling 80% of the circle. Approved exception for this picture only: less clear space than a quarter of the emblem's height. Where the emblem inside would be under its 24 px minimum (beside a message, 28 px), the small-size emblem is used. Always the same circle size as the LynkAssist picture in the same place. Draft until the designer's sign-off."
   }
  ]
 }

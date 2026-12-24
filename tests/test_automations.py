@@ -5,7 +5,7 @@ from services import billing
 from core.build_sections import ORDER, WITH_PEOPLE
 R = json.loads((ROOT / "catalog" / "automations.v1.json").read_text())
 A = R["automations"]
-NON_FAMILY = {"platform", "customer", "staff", "partner"}
+NON_FAMILY = {"platform", "storefront", "customer", "staff", "partner"}
 
 class Automations(unittest.TestCase):
     def test_ids_are_unique_and_kebab_case(self):

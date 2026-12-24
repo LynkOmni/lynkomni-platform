@@ -72,6 +72,7 @@ type Apis struct {
 	MotionLand MotionLandAPI
 	MotionSea  MotionSeaAPI
 	MotionAir  MotionAirAPI
+	Map        MapAPI
 	Trace      TraceAPI
 	Guard      GuardAPI
 	Sentry     SentryAPI
@@ -171,6 +172,11 @@ type MotionAirAPI struct {
 	Places  Records
 	Maps    Records
 }
+type MapAPI struct {
+	Maps   Records
+	Places Records
+	Areas  Records
+}
 type TraceAPI struct {
 	Shipments Records
 	Proof     Records
@@ -197,6 +203,8 @@ type StorefrontAPI struct {
 	Listings Records
 	Orders   Records
 	Reviews  Records
+	Returns  Records
+	Problems Records
 }
 type IdentityAPI struct{ Identity Records }
 type UsernamesAPI struct{ Shops Records }
@@ -301,12 +309,13 @@ func apis(c *Client) Apis {
 		MotionLand: MotionLandAPI{Units: r("motion-land", "units", "lg"), Trips: r("motion-land", "trips", "lg"), Places: r("motion-land", "places", "lg"), Routes: r("motion-land", "routes", "lg"), Maps: r("motion-land", "maps", "lg")},
 		MotionSea:  MotionSeaAPI{Units: r("motion-sea", "units", "lg"), Voyages: r("motion-sea", "voyages", "lg"), Places: r("motion-sea", "places", "lg"), Maps: r("motion-sea", "maps", "lg")},
 		MotionAir:  MotionAirAPI{Units: r("motion-air", "units", "lg"), Flights: r("motion-air", "flights", "lg"), Places: r("motion-air", "places", "lg"), Maps: r("motion-air", "maps", "lg")},
+		Map:        MapAPI{Maps: r("map", "maps", "lg"), Places: r("map", "places", "lgmc"), Areas: r("map", "areas", "lgmc")},
 		Trace:      TraceAPI{Shipments: r("trace", "shipments", "lgmc"), Proof: r("trace", "proof", "lg")},
 		Guard:      GuardAPI{Assets: r("guard", "assets", "lg"), Rules: r("guard", "rules", "lg")},
 		Sentry:     SentryAPI{Alerts: r("sentry", "alerts", "lg"), Incidents: r("sentry", "incidents", "lg")},
 		Cctv:       CctvAPI{Cameras: r("cctv", "cameras", "lg"), Clips: r("cctv", "clips", "lg"), Alarms: r("cctv", "alarms", "lg")},
 		Gate:       GateAPI{Lanes: r("gate", "lanes", "lg"), Passages: r("gate", "passages", "lg"), Passes: r("gate", "passes", "lgmc")},
-		Storefront: StorefrontAPI{Listings: r("storefront", "listings", "lgmc"), Orders: r("storefront", "orders", "lg"), Reviews: r("storefront", "reviews", "lg")},
+		Storefront: StorefrontAPI{Listings: r("storefront", "listings", "lgmc"), Orders: r("storefront", "orders", "lg"), Reviews: r("storefront", "reviews", "lg"), Returns: r("storefront", "returns", "lg"), Problems: r("storefront", "problems", "lg")},
 		Identity:   IdentityAPI{Identity: r("identity", "identity", "lgmc")},
 		Usernames:  UsernamesAPI{Shops: r("usernames", "shops", "lg")},
 		Documents:  DocumentsAPI{Files: r("documents", "files", "lgm"), Documents: r("documents", "documents", "lgmc"), Signatures: r("documents", "signatures", "mc")},

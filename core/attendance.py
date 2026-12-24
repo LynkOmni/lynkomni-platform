@@ -18,6 +18,7 @@ PIN_TRIES_BEFORE_PAUSE = 5   # 5 unknown PINs in a row pause the device
 PIN_PAUSE_SECONDS = 60
 PIN_GROUP_WARN_PERCENT = 90
 NO_CHECK_OUT_AFTER_MINUTES = 120   # after the shift ends (at midnight without shifts)
+LONGEST_SHIFT_MINUTES = 16 * 60      # a shift end further away than this is not the end of the shift just started
 
 
 def idcn(full_id_number):
@@ -113,11 +114,13 @@ def checker_flags(checker_checked_in):
 
 
 def no_check_out_due(check_in_minute, shift_end_minute=None):
-    """The minute of the day (0 to 1440) when a record with no check-out is marked "No check-out": 2 hours after the shift ends,
-    or midnight without shifts."""
+    """When a record with no check-out is marked "No check-out", in minutes from midnight of the check-in's own day: 2 hours after the
+    shift ends, or midnight without shifts. More than 1440 is the next day: a shift that ends after midnight (22:00 to 06:00) is
+    never marked while the person is still working. Someone who comes in after the day's shift ended is marked at midnight."""
     if shift_end_minute is None:
         return 1440
-    return min(shift_end_minute + NO_CHECK_OUT_AFTER_MINUTES, 1440) if shift_end_minute >= check_in_minute else 1440
+    end = shift_end_minute if shift_end_minute >= check_in_minute else shift_end_minute + 1440
+    return end + NO_CHECK_OUT_AFTER_MINUTES if end - check_in_minute <= LONGEST_SHIFT_MINUTES else 1440
 
 
 def sets_for_country(pack):

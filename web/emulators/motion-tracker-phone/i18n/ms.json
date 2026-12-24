@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ms",
+ "native": "Bahasa Melayu",
+ "source_sha256": "fd7a5ac21bf6a73855373d8fd799710035c968a4b87947be50850222539e617e",
+ "texts": {
+  "mtp_agree": "Saya setuju",
+  "mtp_agree_1": "Hanya semasa syif anda.",
+  "mtp_agree_2": "Hanya pemilik dan pengurus {shop} boleh melihatnya.",
+  "mtp_agree_3": "Ia dipadam sendiri selepas tempoh yang ditetapkan pelan.",
+  "mtp_agree_4": "Anda boleh berhenti pada sebarang masa.",
+  "mtp_agree_title": "Kongsi kedudukan anda semasa bekerja",
+  "mtp_batt": "Bateri: {n}%",
+  "mtp_end": "Tamatkan syif saya",
+  "mtp_kept": "Kedudukan disimpan pada telefon ini: {n}. Ia dihantar apabila ada sambungan.",
+  "mtp_last": "Bateri hampir habis: mesej terakhir telah dihantar.",
+  "mtp_left": "Diketepikan kerana tidak masuk akal: {n}",
+  "mtp_low": "Bateri lemah: telefon melapor kurang kerap.",
+  "mtp_marked": "Disimpan tetapi ditanda tidak pasti: {n}",
+  "mtp_moving": "Sedang bergerak",
+  "mtp_off": "Kedudukan anda tidak dikongsi",
+  "mtp_on": "Kedudukan anda dikongsi dengan {shop}",
+  "mtp_pace": "Kadar laporan: setiap {n} saat",
+  "mtp_sent": "Kedudukan dihantar: {n}",
+  "mtp_start": "Mulakan syif saya",
+  "mtp_still": "Tidak bergerak",
+  "mtp_stop": "Henti berkongsi",
+  "mtp_why_shift": "Anda di luar syif. Tiada sebarang data disimpan.",
+  "title": "Telefon penjejak LynkMotion"
+ }
+}

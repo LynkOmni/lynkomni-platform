@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "a8f46e162fc12235e3c9941bdfe9c47c9b2336208e1b3865b962884dbbb6af28",
+ "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
  "texts": {
   "at_across_title": "Uliza kwa huduma zote",
   "at_after": "Baada",
@@ -113,6 +113,24 @@
   "at_w_payment_failing": "Malipo haya yanaendelea kushindwa.",
   "at_w_price_below_cost": "Bei hii iko chini ya gharama yako ({cost}).",
   "at_w_stock_low": "Bidhaa hii iko chini ya kiwango cha kuagiza tena.",
-  "at_what": "Nini"
+  "at_what": "Nini",
+  "aw_btn": "Hiyo si sahihi",
+  "aw_r_unsafe": "Inaweza kumdhuru mtu",
+  "aw_desk": "Majibu ambayo watu walisema si sahihi",
+  "aw_n": "Ripoti: {n}",
+  "aw_fixed": "Jibu limerekebishwa",
+  "aw_right": "Jibu ni sahihi",
+  "aw_second": "Mtu mwingine lazima aamue.",
+  "aw_first": "Chapisha kwanza makala iliyorekebishwa.",
+  "aw_hint": "Kanuni ilibadilika wiki iliyopita",
+  "aw_ask": "Nini hakikuwa sawa?",
+  "aw_r_fact": "Si kweli",
+  "aw_r_old": "Imepitwa na wakati",
+  "aw_r_other": "Haikujibu swali langu",
+  "aw_r_hard": "Ilikuwa vigumu kufuata",
+  "aw_when": "Mtu ataiangalia kabla ya {when}.",
+  "aw_offline": "Uko nje ya mtandao. Unachoandika kinahifadhiwa na kutumwa ukirudi mtandaoni.",
+  "aw_why": "Andika sababu.",
+  "aw_need": "Andika sababu kwanza."
  }
 }
