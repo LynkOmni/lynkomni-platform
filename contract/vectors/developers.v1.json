@@ -974,7 +974,7 @@
      1800000000
     ],
     "expect": [
-     "too_big",
+     "no_fields",
      null
     ]
    },

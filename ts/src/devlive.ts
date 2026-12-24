@@ -19,7 +19,7 @@ export interface DevApp { id: string; name: string; scopes: string[]; on: boolea
 export interface DevSpot { id: string; doc: DevPlace }
 export interface DevReq { id: string; at: number; app: string; env: DevEnv | null; business: string; scope: string; method: string; status: number; code: DevCode | null; sent: unknown; again: boolean; place: string | null; record: string | null }
 export interface DevAnswer { status: number; body: unknown; again: boolean; id: string }
-export type DevWhy = "name" | "rights" | "scopes" | "many" | "prove" | "gone" | "own_role" | "person" | "days" | "network" | "events" | "off" | "cents" | "plan" | "url_https" | "url_private" | "url_bad" | "place_name" | "place_many" | "place_gone" | "time" | "practice_only" | "too_big";
+export type DevWhy = "name" | "rights" | "scopes" | "many" | "prove" | "gone" | "own_role" | "person" | "days" | "network" | "events" | "off" | "cents" | "plan" | "url_https" | "url_private" | "url_bad" | "place_name" | "place_many" | "place_gone" | "time" | "practice_only" | "no_fields" | "too_big";
 export type DevDone<X = object> = ({ ok: true } & X) | { ok: false; why: DevWhy };
 const devNo = (why: DevWhy): { ok: false; why: DevWhy } => ({ ok: false, why });
 const DEV_DAY = 86400;

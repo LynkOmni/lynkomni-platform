@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { CLI_HELP, DevCli, cliFields, cliScope, cliWords } from "../src/devcli.js";
+import { devTyped, devTypedBack } from "../src/devplaces.js";
 import { devVerify } from "../src/devrules.js";
 
 const T = 1_790_000_000;
@@ -9,7 +10,7 @@ function tool(at = { t: T }): { c: DevCli; at: { t: number }; run: (line: string
 test("lynkdev: what is typed becomes words, fields and a permission", () => {
   assert.deepEqual(cliWords(`post a/b name="Long rice" note='x y' e=""`), ["post", "a/b", "name=Long rice", "note=x y", "e="]);
   assert.deepEqual(cliFields(["a=5", "b==5", "c=true", "d=null", "e=007", "f=1=2"]), { a: 5, b: "5", c: true, d: null, e: "007", f: "1=2" });
-  assert.equal(cliFields(["=5"]), "=5");
+  assert.equal(cliFields(["=5"]), "=5"); for (const x of ["5", 5, true, "true", null, "Rice", "007", "a b"]) assert.equal(devTyped(devTypedBack(x)), x);
   assert.deepEqual(cliScope("GET", "/v1/pos/catalog/x1?limit=2"), { scope: "pos:catalog.read", path: "/v1/pos/catalog/x1?limit=2" });
   assert.equal(cliScope("POST", "pos/catalog")?.scope, "pos:catalog.write"); assert.equal(cliScope("GET", "pos/none"), null); assert.equal(cliScope("GET", "pos/catalog/a/b"), null);
 });

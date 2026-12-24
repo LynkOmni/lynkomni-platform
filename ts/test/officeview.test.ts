@@ -62,6 +62,17 @@ test("LynkDev's pages say they are practice, start with a first step, and draw t
   for (const p of DEV_PAGES) { const h = v.draw("lynkdev", p); assert.ok(h.includes(EN["dp_practice"]!) && !h.includes("MISSING:"), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); }
   assert.ok(v.draw("lynkdev", "dev_record").includes("sample-6"), "the record page names the sale the invoice belongs with");
 });
+test("Try a request sends the fields that were typed, reads, makes and changes one record, and its code says the same in every language", () => {
+  const v = view(); v.act("of:dp:sample"); const page = (): string => v.draw("lynkdev", "dev_try"), app = v.dp.app!, place = app.places[0]!; page();
+  v.input("of:dp:f:try_scope", "invoicing:invoices.write"); v.input("of:dp:f:try_shop", place.id); let h = page(); assert.ok(h.includes(EN["dp_try_write"]!) && h.includes('value="total_minor"'), "a made-up record is ready to send");
+  const at = Number(/data-in="of:dp:grid:tryf:(\d+):value"/.exec(h)![1]); v.input(`of:dp:grid:tryf:${at}:name`, "note"); v.input(`of:dp:grid:tryf:${at}:value`, "Ana's \"5\""); v.act("of:dp:grid:tryf:add"); h = page();
+  const rows = [...h.matchAll(/of:dp:grid:tryf:(\d+):name/g)].length, last = rows - 1; v.input(`of:dp:grid:tryf:${last}:value`, "7"); assert.ok(page().includes(EN["of_issue_required_empty"]!), "a value without a name says so"); v.input(`of:dp:grid:tryf:${last}:name`, "copies");
+  v.act("of:dp:run"); assert.equal(v.dp.answer!.status, 200); const made = v.dp.answer!.body as Record<string, unknown>; assert.equal(made["note"], "Ana's \"5\""); assert.equal(made["copies"], 7);
+  for (const [l, want] of [["curl", "'\\''"], ["JavaScript", "JSON.stringify"], ["Python", "json={"], ["PHP", "Ana\\'s"], ["lynkdev", "lynkdev post invoicing/invoices"]] as const) { v.input("of:dp:f:lang", l); const c = page().replace(/&quot;/g, '"').replace(/&gt;/g, ">").replace(/&amp;/g, "&"); assert.ok(c.includes(want), l); assert.ok(!c.includes("MISSING:")); }
+  v.input("of:dp:f:try_scope", "invoicing:invoices.read"); v.input("of:dp:f:try_record", String(made["id"])); page(); v.act("of:dp:run"); assert.equal((v.dp.answer!.body as { id: string }).id, made["id"]);
+  v.input("of:dp:f:try_record", "none"); v.act("of:dp:run"); assert.equal(v.dp.answer!.status, 404); assert.ok(page().includes(EN["dp_x_not_found"]!));
+  v.input("of:dp:f:try_record", ""); v.act("of:dp:run"); assert.ok(Array.isArray((v.dp.answer!.body as { records: unknown[] }).records));
+});
 test("the service desk starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
   const v = view();
   for (const p of SD_PAGES) assert.ok(!v.draw("lynkcrm", p).includes(EN["sd_sample_on"]!), `${p} shows no sample before it is loaded`);

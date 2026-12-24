@@ -5,7 +5,7 @@
 import { DEVELOPERS } from "./developers.generated.js";
 import { DEV_SAYS } from "./devcli.generated.js";
 import { DEV_EVENTS, devApi, devVerify, devWrites } from "./devrules.js";
-import { devKnownKind } from "./devplaces.js";
+import { devKnownKind, devTyped } from "./devplaces.js";
 import type { DevFields } from "./devplaces.js";
 import { LiveDev, devOwnComputer } from "./devlive.js";
 import type { DevAnswer, DevApp, DevDone, DevHook, DevSend, DevSpot, DevWhy } from "./devlive.js";
@@ -17,7 +17,7 @@ const ME = "me", CLI_WHY: Record<DevWhy, string> = {
   name: "A name has 1 to 50 characters.", rights: "Your role in this app does not allow it.", scopes: "There is no such permission. See: lynkdev scopes", many: "You reached the most allowed. Stop or delete one first.", prove: "A live key is made on lynkomni.com, where you prove it is you.",
   gone: "It is not there.", own_role: "Nobody changes their own role.", person: "That is not a username.", days: "Choose 1 to 365 days.", network: "That is not a network address.", events: "The app has no permission for that event. See: lynkdev events", off: "Switch the address on first.", cents: "Write a whole number of cents.", plan: "The plan does not include this.",
   url_https: "The address must start with https.", url_private: "The address is not on the public internet.", url_bad: "The address cannot be used.", place_name: "Give the practice place a name of its own, 1 to 50 characters.", place_many: `An app has at most ${DEVELOPERS.practice.per_app} practice places. Delete one first.`, place_gone: "There is no such practice place. See: lynkdev places",
-  time: `A clock moves 1 second to ${DEVELOPERS.practice.longest_step_days} days at a time, and only forward.`, practice_only: "This looks like a real card number. Use made-up data only.", too_big: "This is more than a practice place holds." };
+  time: `A clock moves 1 second to ${DEVELOPERS.practice.longest_step_days} days at a time, and only forward.`, practice_only: "This looks like a real card number. Use made-up data only.", no_fields: "Write at least one field=value.", too_big: "This is more than a practice place holds." };
 export const CLI_HELP: readonly (readonly [string, string])[] = [
   ["start [name]", "Make an app, a practice shop and a key, ready to use"], ["apps", "Your apps"], ["app <name> [permission...]", "Make an app, or choose one that is there"], ["scopes [api]", "Every permission you can ask for"], ["events", "The events your app may be told about"],
   ["places", "The practice places of this app"], ["place <name> [--sample shop|empty] [--copy <place>]", "Make a practice place, or choose one that is there"], ["reset [--sample shop|empty]", "Start this place again"], ["forward <n>s|m|h|d", "Move this place's clock forward"], ["delete <place>", "Delete a practice place and stop its keys"],
@@ -32,7 +32,7 @@ export function cliFields(words: readonly string[]): DevFields | string {
   const f: DevFields = {};
   for (const w of words) {
     const i = w.indexOf("="); if (i < 1) return w; const text = w[i + 1] === "=", v = w.slice(i + (text ? 2 : 1)), k = w.slice(0, i);
-    f[k] = text ? v : /^-?(0|[1-9]\d*)$/.test(v) && Number.isSafeInteger(Number(v)) ? Number(v) : v === "true" ? true : v === "false" ? false : v === "null" ? null : v;
+    f[k] = text ? v : devTyped(v);
   }
   return f;
 }

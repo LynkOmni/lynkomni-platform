@@ -7,7 +7,8 @@
 import { DEVELOPERS } from "./developers.generated.js";
 import { DEV_EVENTS, devApi, devMay, devWrites } from "./devrules.js";
 import { LiveDev } from "./devlive.js";
-import { devKind, devKindRule, devWithCurrency } from "./devplaces.js";
+import { DataGrid } from "./datagrid.js";
+import { devKind, devKindRule, devTyped, devTypedBack, devWithCurrency } from "./devplaces.js";
 import type { DevAnswer, DevApp, DevDone, DevEnv, DevHook, DevRole, DevSend, DevSpot } from "./devlive.js";
 import { noticeHtml } from "./errorbox.js";
 import { hintFor } from "./hints.js";
@@ -20,12 +21,14 @@ const DP_ME = "ana.codes", DP_SHOPS: readonly { id: string; name: string }[] = [
 /** What a new record of each kind says when it is made here: made-up, and never a person. */
 const DP_MADE: Record<string, Record<string, unknown>> = { "pos.sales": { total_minor: 2500 }, "pos.catalog": { name: "Sample rice 1 kg", price_minor: 1800 }, "stock.stock": { product: "sample-1", quantity_thousandths: 5000 }, "invoicing.invoices": { total_minor: 2500 }, "invoicing.credit_notes": { total_minor: 500 }, "payments.payments": { total_minor: 2500, state: "confirmed" }, "crm.contacts": { name: "Sample customer" } };
 const DP_FETCH = ["fe", "tch"].join("");   // the sample code shown to a developer; the page itself never loads anything
-const DP_CODE = ["curl", "JavaScript", "Python", "PHP"] as const;
+const DP_CODE = ["curl", "JavaScript", "lynkdev", "PHP", "Python"] as const;
+interface DpAsk { scope: string; shop: string; write: boolean; rec: string; path: string; method: string; body: Record<string, unknown> | null }
+const dpShell = (w: string): string => (/^[\w./:=-]+$/.test(w) ? w : `'${w.replace(/'/g, "'\\''")}'`);   // one word on a command line, whatever it holds
 
 export class DpView {
   note: { ok: boolean; text: string } | null = null; f: Record<string, string> = {}; ticks = new Set<string>(); open = "";
   shown: { what: "key" | "secret"; value: string } | null = null; bad = false; answer: DevAnswer | null = null; prove: string | null = null; sure = ""; looking = false; sampleOn = false;
-  private E: LiveDev | null = null; private skip = 0; private last = ""; private records = 0;
+  private g = new DataGrid("tryf", [], 0); private tryFor = ""; private E: LiveDev | null = null; private skip = 0; private last = ""; private records = 0;
   constructor(private c: DpCtx) {}
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   /** A made-up record of a kind, in the business's own money. */
@@ -92,19 +95,35 @@ export class DpView {
     return `${this.top("dev_requests")}${this.box("dp_today", `<p>${dpEsc(this.t("dp_day", { n: h.calls, bad: h.bad }))}</p>${why}`)}
       ${this.box("of_page_dev_requests", `<div class="acl-acts">${this.btn("bad", this.bad ? "dp_all" : "dp_only_bad")}</div>${l.length ? this.table(["dr_f_time", "dp_request", "of_entity_business", "dp_answer"], l.map((r) => [dpEsc(this.when(r.at)), `<code dir="ltr" data-names="off">${dpEsc(`${r.method} ${r.scope}`)}</code>`, dpEsc(a.places.find((p) => p.id === (r.place ?? r.business))?.doc.name ?? DP_SHOPS.find((s) => s.id === r.business)?.name ?? r.business), `<strong>${dpEsc(r.status)}</strong> <span class="of-why">${dpEsc(r.code ? this.why(r.code) : this.t(r.again ? "dp_same" : "dp_fine"))}</span>`])) : `<p class="note">${dpEsc(this.t("dp_no_requests"))}</p>`}`)}`;
   }
-  private request(a: DevApp): { scope: string; shop: string; write: boolean; path: string } { const scope = a.scopes.includes(this.f["try_scope"] ?? "") ? this.f["try_scope"]! : a.scopes[0]!, [api = "", n = ""] = scope.split(":"); return { scope, shop: this.f["try_shop"] || DP_SHOPS[0]!.id, write: devWrites(scope), path: `/v1/${api}/${n.split(".")[0]}` }; }
+  /** What this page sends: read all or one, make one, or change one when a record's number is written. */
+  private request(a: DevApp): DpAsk {
+    const scope = a.scopes.includes(this.f["try_scope"] ?? "") ? this.f["try_scope"]! : a.scopes[0]!, [api = "", n = ""] = scope.split(":"), write = devWrites(scope), rec = (this.f["try_record"] ?? "").trim(), shop = this.f["try_shop"] || DP_SHOPS[0]!.id;
+    const path = `${api}/${n.slice(0, n.lastIndexOf("."))}${rec ? `/${encodeURIComponent(rec)}` : ""}`;
+    return { scope, shop, write, rec, path, method: !write ? "GET" : rec ? "PATCH" : "POST", body: write ? this.typed(scope) : null };
+  }
+  /** The fields of the request, typed in the shared table; a new permission starts with a made-up record. */
+  private fields(scope: string): DataGrid {
+    if (this.tryFor !== scope) { this.tryFor = scope; this.g = new DataGrid("tryf", [{ key: "name", label: "of_col_field", kind: "text", eg: "price_minor" }, { key: "value", label: "of_col_value", kind: "text", eg: "1800" }], 0); this.g.rows = Object.entries(this.madeUp(devKind(scope) ?? "")).map(([name, v]) => ({ name, value: devTypedBack(v) })); }
+    return this.g;
+  }
+  private typed(scope: string): Record<string, unknown> { return Object.fromEntries(this.fields(scope).filled().filter((r) => r["name"]!.trim()).map((r) => [r["name"]!.trim(), devTyped(r["value"]!.trim())])); }
   private code(a: DevApp): string {
-    const r = this.request(a), url = `${["https:", "", DEVELOPERS_HOST].join("/")}${r.path}?business=${r.shop}`, k = `${DEVELOPERS.environments.test.prefix}…`, m = r.write ? "POST" : "GET", lang = this.f["lang"] ?? "curl", rep = "a-new-random-value";
-    if (lang === "JavaScript") return `const answer = await ${DP_FETCH}("${url}", {\n  method: "${m}",\n  headers: { Authorization: "Bearer ${k}"${r.write ? `, "Idempotency-Key": "${rep}"` : ""} }${r.write ? ',\n  body: JSON.stringify({ note: "Sample" })' : ""}\n});\nconsole.log(answer.status, await answer.json());`;
-    if (lang === "Python") return `import requests\n\nanswer = requests.request(\n    "${m}", "${url}",\n    headers={"Authorization": "Bearer ${k}"${r.write ? `, "Idempotency-Key": "${rep}"` : ""}},${r.write ? '\n    json={"note": "Sample"},' : ""}\n)\nprint(answer.status_code, answer.json())`;
-    if (lang === "PHP") return `$c = curl_init("${url}");\ncurl_setopt_array($c, [\n  CURLOPT_CUSTOMREQUEST => "${m}",\n  CURLOPT_RETURNTRANSFER => true,\n  CURLOPT_HTTPHEADER => ["Authorization: Bearer ${k}"${r.write ? `, "Idempotency-Key: ${rep}"` : ""}],${r.write ? "\n  CURLOPT_POSTFIELDS => '{\"note\":\"Sample\"}'," : ""}\n]);\necho curl_exec($c);`;
-    return `curl -X ${m} "${url}" \\\n  -H "Authorization: Bearer ${k}"${r.write ? ` \\\n  -H "Idempotency-Key: ${rep}" \\\n  -d '{"note":"Sample"}'` : ""}`;
+    const r = this.request(a), url = `${["https:", "", DEVELOPERS_HOST].join("/")}/v1/${r.path}${this.X.spot(a, r.shop) ? "" : `?business=${r.shop}`}`, k = `${DEVELOPERS.environments.test.prefix}…`, m = r.method, lang = this.f["lang"] ?? "curl", rep = "a-new-random-value", once = m === "POST", json = JSON.stringify(r.body);
+    if (lang === "JavaScript") return `const answer = await ${DP_FETCH}(${JSON.stringify(url)}, {\n  method: "${m}",\n  headers: { Authorization: "Bearer ${k}"${once ? `, "Idempotency-Key": "${rep}"` : ""} }${r.write ? `,\n  body: JSON.stringify(${json})` : ""}\n});\nconsole.log(answer.status, await answer.json());`;
+    if (lang === "Python") return `import requests\n\nanswer = requests.request(\n    "${m}", ${JSON.stringify(url)},\n    headers={"Authorization": "Bearer ${k}"${once ? `, "Idempotency-Key": "${rep}"` : ""}},${r.write ? `\n    json={${Object.entries(r.body!).map(([n, v]) => `${JSON.stringify(n)}: ${v === true ? "True" : v === false ? "False" : v === null ? "None" : JSON.stringify(v)}`).join(", ")}},` : ""}\n)\nprint(answer.status_code, answer.json())`;
+    if (lang === "PHP") return `$c = curl_init('${url}');\ncurl_setopt_array($c, [\n  CURLOPT_CUSTOMREQUEST => "${m}",\n  CURLOPT_RETURNTRANSFER => true,\n  CURLOPT_HTTPHEADER => ["Authorization: Bearer ${k}"${once ? `, "Idempotency-Key: ${rep}"` : ""}],${r.write ? `\n  CURLOPT_POSTFIELDS => '${json.replace(/[\\']/g, "\\$&")}',` : ""}\n]);\necho curl_exec($c);`;
+    if (lang === "lynkdev") return `lynkdev ${m.toLowerCase()} ${dpShell(decodeURIComponent(r.path))}${Object.entries(r.body ?? {}).map(([n, v]) => ` ${dpShell(`${n}=${typeof v === "string" && devTyped(v) !== v ? "=" : ""}${String(v)}`)}`).join("")}`;
+    return `curl -X ${m} "${url}" \\\n  -H "Authorization: Bearer ${k}"${once ? ` \\\n  -H "Idempotency-Key: ${rep}"` : ""}${r.write ? ` \\\n  -d '${json.replace(/'/g, "'\\''")}'` : ""}`;
   }
   private tryPage(a: DevApp): string {
-    const form = `<div class="acl-form">${this.pick("dpTry", "try_scope", "dp_permission", a.scopes.map((s) => [s, `${devApi(s.split(":")[0]!)?.name ?? ""} · ${s.split(":")[1]}`] as const))}${this.pick("dpShop", "try_shop", "of_entity_business", [...DP_SHOPS.map((s) => [s.id, s.name] as [string, string]), ...a.places.map((p) => [p.id, p.doc.name] as [string, string])])}</div><div class="acl-acts">${this.btn("run", "of_send_open", "primary")}${this.last && this.request(a).write ? this.btn("again", "dp_again") : ""}</div>`;
+    const q = this.request(a), grid = this.fields(q.scope), whys = grid.rows.map((r) => (r["value"]!.trim() && !r["name"]!.trim() ? "of_issue_required_empty" : null));
+    const form = `<div class="acl-form">${this.pick("dpTry", "try_scope", "dp_permission", a.scopes.map((s) => [s, `${devApi(s.split(":")[0]!)?.name ?? ""} · ${s.split(":")[1]}`] as const))}${this.pick("dpShop", "try_shop", "of_entity_business", [...DP_SHOPS.map((s) => [s.id, s.name] as [string, string]), ...a.places.map((p) => [p.id, p.doc.name] as [string, string])])}${this.field("dpTryRecord", "try_record", "of_col_record", this.t("of_grid_eg", { x: "sample-1" }), ' dir="ltr"')}</div><p class="note">${dpEsc(this.t(q.write ? "dp_try_write" : "dp_try_read"))}</p>
+      ${q.write ? `${grid.html(this.t, dpEsc, "of:dp:grid", whys)}<p class="note">${dpEsc(this.t("dp_try_values"))}</p>` : ""}<div class="acl-acts">${this.btn("run", "of_send_open", "primary")}${this.last && q.write ? this.btn("again", "dp_again") : ""}</div>`;
     const r = this.answer, out = r ? this.box("dp_answer", `<p><strong>${dpEsc(r.status)}</strong> ${dpEsc(r.status < 400 ? this.t(r.again ? "dp_same" : "dp_fine") : this.why(((r.body as { error: { code: string } }).error).code))}</p><pre class="dp-code" dir="ltr" data-names="off" tabindex="0">${dpEsc(JSON.stringify(r.body, null, 2))}</pre>`) : "";
-    return `${this.top("dev_try")}${this.box("of_page_dev_try", form)}${out}${this.box("dp_in_code", `<div class="acl-form">${this.pick("dpLang", "lang", "dp_code_language", DP_CODE.map((x) => [x, x] as const))}</div><pre class="dp-code" dir="ltr" data-names="off" tabindex="0">${dpEsc(this.code(a))}</pre><div class="acl-acts">${this.btn("copycode", "dp_copy")}</div>`, "dp_in_code_rule")}`;
+    return `${this.top("dev_try")}${this.box("of_page_dev_try", form)}${out}${this.box("dp_in_code", `<div class="acl-form">${this.pick("dpLang", "lang", "dp_code_language", DP_CODE.map((x) => [x, x] as const))}</div><pre class="dp-code" id="dpCodeOut" dir="ltr" data-names="off" tabindex="0">${dpEsc(this.code(a))}</pre><div class="acl-acts">${this.btn("copycode", "dp_copy")}</div>`, "dp_in_code_rule")}`;
   }
+  /** The code follows the typing without drawing the page again. */
+  private follow(): void { const el = typeof document !== "undefined" ? document.getElementById("dpCodeOut") : null, a = this.app; if (el && a) el.textContent = this.code(a); }
   private kindName(kind: string): string { const i = kind.indexOf("."); return `${devApi(kind.slice(0, i))?.name ?? ""} · ${kind.slice(i + 1)}`; }
   private kinds(a: DevApp): string[] { return [...new Set(a.scopes.map(devKind).filter((k): k is string => k !== null && !!devKindRule(k).new))].sort(); }
   private spotOf(a: DevApp): DevSpot | undefined { const p = this.X.spot(a, this.f["place"] ?? "") ?? a.places[0]; if (p) this.f["place"] = p.id; return p; }
@@ -189,7 +208,7 @@ export class DpView {
   private rollKey(id: string, proved: boolean): void { const r = this.X.rollKey(this.app!.id, DP_ME, id, proved); if (this.said(r, "dp_key_made") && r.ok) this.shown = { what: "key", value: r.key }; }
   private run(repeat: string): void {
     const a = this.app!, r = this.request(a), k = this.X.newKey(a.id, DP_ME, "test", false, { scopes: [r.scope], days: 1, place: this.X.spot(a, r.shop) ? r.shop : null }); if (!k.ok) { this.said(k, "dp_fine"); return; }
-    this.last = repeat; this.answer = this.X.call(k.key, r.scope, r.shop, r.write ? "POST" : "GET", r.write ? this.madeUp(devKind(r.scope) ?? "") : null, r.write ? repeat : ""); a.keys = a.keys.filter((x) => x.id !== k.id);      // the page's own key for one request
+    this.last = repeat; this.answer = this.X.call(k.key, r.scope, r.shop, r.method, r.body, r.write ? repeat : "", undefined, `/v1/${r.path}`); a.keys = a.keys.filter((x) => x.id !== k.id);      // the page's own key for one request
   }
   act(a: string): boolean {
     if (!a.startsWith("of:dp:")) return false;
@@ -214,6 +233,7 @@ export class DpView {
       case "bad": this.bad = !this.bad; break;
       case "run": this.skip++; this.run(`try-${X.now()}`); break;
       case "again": if (v) { const p = this.spotOf(app); this.looking = false; if (p) this.said(X.resetPlace(app.id, DP_ME, p.id, v), "dp_place_again"); } else if (this.last) { this.skip++; this.run(this.last); } break;
+      case "grid": { const n = this.g.act([v, ...more].join(":")); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; break; }
       case "copycode": this.copy(this.code(app)); break;
       case "addhook": { const r = X.addHook(app.id, DP_ME, this.f["hookenv"] === "live" ? "live" : "test", this.f["url"] ?? "", chosen("ev")); if (this.said(r, "dp_hook_made") && r.ok) { this.shown = { what: "secret", value: r.secret }; this.f["url"] = ""; clear("ev"); } break; }
       case "secret": { const r = X.rollSecret(app.id, DP_ME, v); if (this.said(r, "dp_secret_made") && r.ok) this.shown = { what: "secret", value: r.secret }; break; }
@@ -243,7 +263,8 @@ export class DpView {
   input(key: string, value: string): boolean {
     if (!key.startsWith("of:dp:")) return false;
     const k = key.slice(6);
-    if (k.startsWith("f:")) { const n = k.slice(2); this.f[n] = value; if (n === "app") { this.open = value; this.answer = null; } if (n === "try_scope" || n === "try_shop") { this.answer = null; this.last = ""; } return ["app", "shop", "try_scope", "try_shop", "lang", "make_api", "more_api", "role", "place", "kind", "from", "hookenv"].includes(n); }
+    if (k.startsWith("grid:")) { this.g.input(k.slice(5), value); this.follow(); return false; }
+    if (k.startsWith("f:")) { const n = k.slice(2); this.f[n] = value; if (n === "app") { this.open = value; this.answer = null; } if (n === "try_scope" || n === "try_shop") { this.answer = null; this.last = ""; if (n === "try_scope") this.f["try_record"] = ""; } if (n === "try_record") this.follow(); return ["app", "shop", "try_scope", "try_shop", "lang", "make_api", "more_api", "role", "place", "kind", "from", "hookenv"].includes(n); }
     return false;
   }
 }

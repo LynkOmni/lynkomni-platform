@@ -7,7 +7,7 @@ import { devApi, devClean, devWrites } from "./devrules.js";
 export type DevFields = Record<string, unknown>;
 export interface DevRecord { id: string; kind: string; fields: DevFields; at: number; history: { at: number; by: string; did: "made" | "changed"; fields: string[] }[] }
 export interface DevPlace { name: string; ahead: number; n: number; records: DevRecord[] }
-export type DevPlaceWhy = "too_big" | "practice_only" | "not_found" | "never_changes" | "unknown_scope";
+export type DevPlaceWhy = "too_big" | "no_fields" | "practice_only" | "not_found" | "never_changes" | "unknown_scope";
 interface Kind { new?: string; change?: string; fixed?: boolean }
 const DP_R = DEVELOPERS.practice, DP_KINDS = DP_R.kinds as Record<string, Kind>, DP_SAMPLES = DP_R.samples as unknown as Record<string, readonly (readonly [string, DevFields])[]>;
 export const devKindRule = (kind: string): Kind => DP_KINDS[kind] ?? {};
@@ -24,6 +24,13 @@ export function devAsked(scope: string, method: string, path: string): { want: "
   if (!devWrites(scope)) return method === "GET" ? { want: id ? "one" : "list", id } : { want: null, id: null };
   return method === "POST" && !id ? { want: "make", id: null } : method === "PATCH" && id ? { want: "change", id } : { want: null, id: null };
 }
+/** What a typed value is: a whole number, yes or no and nothing are what they say; in double quotes it is always text. */
+export function devTyped(v: string): string | number | boolean | null {
+  if (v.length > 1 && v.startsWith('"') && v.endsWith('"')) return v.slice(1, -1);
+  return /^-?(0|[1-9]\d*)$/.test(v) && Number.isSafeInteger(Number(v)) ? Number(v) : v === "true" ? true : v === "false" ? false : v === "null" ? null : v;
+}
+/** The same value as somebody would type it. */
+export const devTypedBack = (v: unknown): string => (typeof v === "string" && (devTyped(v) !== v) ? `"${v}"` : String(v));
 /** 13 to 19 digits, starting as cards do, that pass the check digit every real card number passes. */
 export function devLooksLikeCard(text: string): boolean {
   let run = "";
@@ -37,7 +44,7 @@ export function devLooksLikeCard(text: string): boolean {
 }
 export function devFieldsProblem(fields: unknown): DevPlaceWhy | null {
   if (!fields || typeof fields !== "object" || Array.isArray(fields)) return "too_big";
-  const e = Object.entries(fields); if (!e.length || e.length > DP_R.fields) return "too_big";
+  const e = Object.entries(fields); if (!e.length) return "no_fields"; if (e.length > DP_R.fields) return "too_big";
   for (const [k, v] of e) {
     if ([...k].length > 60 || (typeof v === "object" && v !== null) || v === undefined || (typeof v === "number" && !Number.isSafeInteger(v)) || (typeof v === "string" && [...v].length > DP_R.longest_text)) return "too_big";
     if (devLooksLikeCard(k) || ((typeof v === "string" || typeof v === "number") && devLooksLikeCard(String(v)))) return "practice_only";

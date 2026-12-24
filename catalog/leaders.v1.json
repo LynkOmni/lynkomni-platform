@@ -1406,8 +1406,8 @@
     {
      "id": "explorer",
      "leader": "An explorer that builds a request and prints its code; a shell",
-     "lynkomni": "In part: Try a request sends it to a practice shop and prints its code in four languages, with an answer for every API; still to build: its own fields for each request, and a shell",
-     "built": false,
+     "lynkomni": "Try a request reads all or one record, makes one or changes one with its own fields, sends it to a practice shop and prints its code in five ways, lynkdev included; the shell is lynkdev shell (cli/lynkdev.mjs), also offline",
+     "built": true,
      "build_in": "11"
     },
     {

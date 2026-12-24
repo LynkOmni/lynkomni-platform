@@ -381,6 +381,7 @@
    "This kind of record never changes once it is made.",
    "Make a new record that corrects it, such as a credit note or a return."
   ],
+  "no_fields": [422, "The request has no fields.", "Send at least one field."],
   "wrong_method": [405, "This address cannot be used that way.", "Read with GET, make with POST, and change one record with PATCH."],
   "place_gone": [
    404,

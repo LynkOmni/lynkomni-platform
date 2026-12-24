@@ -41,7 +41,8 @@ def looks_like_card(text):
 
 def fields_problem(fields):
     """Why these fields may not be kept, or None: plain values only, few, short, and made up."""
-    if not isinstance(fields, dict) or not fields or len(fields) > P["fields"]: return "too_big"
+    if fields == {}: return "no_fields"
+    if not isinstance(fields, dict) or len(fields) > P["fields"]: return "too_big"
     for k, v in fields.items():
         if len(k) > 60 or isinstance(v, (dict, list, float)) or (isinstance(v, str) and len(v) > P["longest_text"]): return "too_big"
         if isinstance(v, int) and not isinstance(v, bool) and abs(v) > 2**53 - 1: return "too_big"
