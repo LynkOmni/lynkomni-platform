@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
+ "source_sha256": "c9eeb4a81ea5fc81c9750ba1bee259fd16015d7e5de078f603a5c48f1f0dd8c1",
  "texts": {
   "account": "Account",
   "active": "Actief",
@@ -235,6 +235,7 @@
   "it_attendance": "Aanwezigheid",
   "it_audit_export": "Auditexport",
   "it_automations": "Automatiseringen",
+  "it_bookings": "Boekingen",
   "it_books": "Boeken",
   "it_branches": "Vestigingen",
   "it_branches_devices": "Vestigingen en apparaten",
@@ -272,6 +273,7 @@
   "it_financing": "Financiering",
   "it_float": "Werksaldo",
   "it_flows": "Automatiseringsbouwer",
+  "it_flying": "Vluchten",
   "it_follow_ups": "Opvolging",
   "it_groups": "Groepen",
   "it_growth": "Groei",
@@ -333,6 +335,7 @@
   "it_revoke": "Intrekken",
   "it_roles": "Rollen",
   "it_running_low": "Raakt op",
+  "it_sailing": "Reizen",
   "it_sales": "Verkoop",
   "it_seats": "Plaatsen",
   "it_settings": "Instellingen",
@@ -799,8 +802,6 @@
   "write_message": "Schrijf een bericht",
   "wrong_code": "Onjuiste code. Probeer opnieuw.",
   "your_data_yours": "Je gegevens zijn van jou. Exporteer ze op elk moment.",
-  "your_phone": "Je telefoonnummer",
-  "it_flying": "Vluchten",
-  "it_sailing": "Reizen"
+  "your_phone": "Je telefoonnummer"
  }
 }

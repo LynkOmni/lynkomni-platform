@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
+ "source_sha256": "c9eeb4a81ea5fc81c9750ba1bee259fd16015d7e5de078f603a5c48f1f0dd8c1",
  "texts": {
   "account": "Аккаунт",
   "active": "Активно",
@@ -235,6 +235,7 @@
   "it_attendance": "Посещаемость",
   "it_audit_export": "Экспорт для аудита",
   "it_automations": "Автоматизации",
+  "it_bookings": "Брони",
   "it_books": "Учёт",
   "it_branches": "Филиалы",
   "it_branches_devices": "Филиалы и устройства",
@@ -272,6 +273,7 @@
   "it_financing": "Финансирование",
   "it_float": "Оборотный остаток",
   "it_flows": "Конструктор автоматизаций",
+  "it_flying": "Полёты",
   "it_follow_ups": "Напоминания о контакте",
   "it_groups": "Группы",
   "it_growth": "Рост",
@@ -333,6 +335,7 @@
   "it_revoke": "Отозвать",
   "it_roles": "Роли",
   "it_running_low": "Заканчивается",
+  "it_sailing": "Рейсы",
   "it_sales": "Продажи",
   "it_seats": "Места",
   "it_settings": "Настройки",
@@ -799,8 +802,6 @@
   "write_message": "Написать сообщение",
   "wrong_code": "Неверный код. Попробуйте ещё раз.",
   "your_data_yours": "Ваши данные принадлежат вам. Экспортируйте их в любое время.",
-  "your_phone": "Ваш номер телефона",
-  "it_flying": "Полёты",
-  "it_sailing": "Рейсы"
+  "your_phone": "Ваш номер телефона"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
+ "source_sha256": "c9eeb4a81ea5fc81c9750ba1bee259fd16015d7e5de078f603a5c48f1f0dd8c1",
  "texts": {
   "account": "கணக்கு",
   "active": "செயலில்",
@@ -235,6 +235,7 @@
   "it_attendance": "வருகைப் பதிவு",
   "it_audit_export": "தணிக்கை ஏற்றுமதி",
   "it_automations": "தானியக்கங்கள்",
+  "it_bookings": "முன்பதிவுகள்",
   "it_books": "கணக்கு",
   "it_branches": "கிளைகள்",
   "it_branches_devices": "கிளைகளும் சாதனங்களும்",
@@ -272,6 +273,7 @@
   "it_financing": "நிதியுதவி",
   "it_float": "இருப்பு நிதி",
   "it_flows": "தானியக்க உருவாக்கி",
+  "it_flying": "பயணங்கள்",
   "it_follow_ups": "பின்தொடர்தல்கள்",
   "it_groups": "குழுக்கள்",
   "it_growth": "வளர்ச்சி",
@@ -333,6 +335,7 @@
   "it_revoke": "நீக்கு",
   "it_roles": "பங்குகள்",
   "it_running_low": "தீர்ந்துவருகிறது",
+  "it_sailing": "பயணங்கள்",
   "it_sales": "விற்பனை",
   "it_seats": "இருக்கைகள்",
   "it_settings": "அமைப்புகள்",
@@ -799,8 +802,6 @@
   "write_message": "செய்தி எழுதவும்",
   "wrong_code": "குறியீடு தவறு. மீண்டும் முயலவும்.",
   "your_data_yours": "உங்கள் தரவு உங்களுடையது. எப்போது வேண்டுமானாலும் ஏற்றுமதி செய்யலாம்.",
-  "your_phone": "உங்கள் தொலைபேசி எண்",
-  "it_flying": "பயணங்கள்",
-  "it_sailing": "பயணங்கள்"
+  "your_phone": "உங்கள் தொலைபேசி எண்"
  }
 }

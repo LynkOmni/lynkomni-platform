@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
+ "source_sha256": "c9eeb4a81ea5fc81c9750ba1bee259fd16015d7e5de078f603a5c48f1f0dd8c1",
  "texts": {
   "account": "Tài khoản",
   "active": "Đang hoạt động",
@@ -235,6 +235,7 @@
   "it_attendance": "Chấm công",
   "it_audit_export": "Xuất dữ liệu kiểm toán",
   "it_automations": "Tự động hóa",
+  "it_bookings": "Các lượt đặt",
   "it_books": "Sổ sách",
   "it_branches": "Chi nhánh",
   "it_branches_devices": "Chi nhánh và thiết bị",
@@ -272,6 +273,7 @@
   "it_financing": "Tài trợ vốn",
   "it_float": "Số dư hoạt động",
   "it_flows": "Trình tạo tự động hóa",
+  "it_flying": "Các chuyến bay",
   "it_follow_ups": "Việc cần theo dõi",
   "it_groups": "Nhóm",
   "it_growth": "Tăng trưởng",
@@ -333,6 +335,7 @@
   "it_revoke": "Thu hồi",
   "it_roles": "Vai trò",
   "it_running_low": "Sắp hết",
+  "it_sailing": "Chuyến đi",
   "it_sales": "Doanh thu",
   "it_seats": "Chỗ",
   "it_settings": "Cài đặt",
@@ -799,8 +802,6 @@
   "write_message": "Viết tin nhắn",
   "wrong_code": "Sai mã. Thử lại.",
   "your_data_yours": "Dữ liệu là của bạn. Hãy xuất bất cứ lúc nào.",
-  "your_phone": "Số điện thoại của bạn",
-  "it_flying": "Các chuyến bay",
-  "it_sailing": "Chuyến đi"
+  "your_phone": "Số điện thoại của bạn"
  }
 }

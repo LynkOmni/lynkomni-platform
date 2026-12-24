@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
+ "source_sha256": "c9eeb4a81ea5fc81c9750ba1bee259fd16015d7e5de078f603a5c48f1f0dd8c1",
  "texts": {
   "account": "الحساب",
   "active": "نشط",
@@ -235,6 +235,7 @@
   "it_attendance": "الحضور",
   "it_audit_export": "تصدير التدقيق",
   "it_automations": "الأتمتة",
+  "it_bookings": "الحجوزات",
   "it_books": "الدفاتر",
   "it_branches": "الفروع",
   "it_branches_devices": "الفروع والأجهزة",
@@ -272,6 +273,7 @@
   "it_financing": "التمويل",
   "it_float": "رصيد العمل",
   "it_flows": "منشئ الأتمتة",
+  "it_flying": "الرحلات",
   "it_follow_ups": "المتابعات",
   "it_groups": "المجموعات",
   "it_growth": "النمو",
@@ -333,6 +335,7 @@
   "it_revoke": "إلغاء",
   "it_roles": "الأدوار",
   "it_running_low": "يوشك على النفاد",
+  "it_sailing": "الرحلات البحرية",
   "it_sales": "مبيعات",
   "it_seats": "المقاعد",
   "it_settings": "الإعدادات",
@@ -799,8 +802,6 @@
   "write_message": "اكتب رسالة",
   "wrong_code": "رمز خاطئ. حاول مرة أخرى.",
   "your_data_yours": "بياناتك ملكك. صدّرها في أي وقت.",
-  "your_phone": "رقم هاتفك",
-  "it_flying": "الرحلات",
-  "it_sailing": "الرحلات البحرية"
+  "your_phone": "رقم هاتفك"
  }
 }

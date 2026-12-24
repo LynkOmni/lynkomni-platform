@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
+ "source_sha256": "c9eeb4a81ea5fc81c9750ba1bee259fd16015d7e5de078f603a5c48f1f0dd8c1",
  "texts": {
   "account": "حساب",
   "active": "فعال",
@@ -235,6 +235,7 @@
   "it_attendance": "حاضري",
   "it_audit_export": "د پلټنې صادرول",
   "it_automations": "اتومات کارونه",
+  "it_bookings": "بکنګونه",
   "it_books": "دفترونه",
   "it_branches": "څانګې",
   "it_branches_devices": "څانګې او وسیلې",
@@ -272,6 +273,7 @@
   "it_financing": "تمویل",
   "it_float": "کاري بیلانس",
   "it_flows": "د اتومات کار جوړوونکی",
+  "it_flying": "الوتنې",
   "it_follow_ups": "تعقیبونه",
   "it_groups": "ډلې",
   "it_growth": "وده",
@@ -333,6 +335,7 @@
   "it_revoke": "لغوه کول",
   "it_roles": "رولونه",
   "it_running_low": "پای ته نږدې",
+  "it_sailing": "سفرونه",
   "it_sales": "پلور",
   "it_seats": "څوکۍ",
   "it_settings": "تنظیمات",
@@ -799,8 +802,6 @@
   "write_message": "پیغام ولیکئ",
   "wrong_code": "کوډ غلط دی. بیا هڅه وکړئ.",
   "your_data_yours": "ستاسو معلومات ستاسو دي. هر وخت یې صادر کړئ.",
-  "your_phone": "ستاسو د تلیفون شمېره",
-  "it_flying": "الوتنې",
-  "it_sailing": "سفرونه"
+  "your_phone": "ستاسو د تلیفون شمېره"
  }
 }

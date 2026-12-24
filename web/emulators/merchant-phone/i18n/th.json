@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
+ "source_sha256": "c9eeb4a81ea5fc81c9750ba1bee259fd16015d7e5de078f603a5c48f1f0dd8c1",
  "texts": {
   "account": "บัญชี",
   "active": "ใช้งานอยู่",
@@ -235,6 +235,7 @@
   "it_attendance": "การลงเวลา",
   "it_audit_export": "ส่งออกเพื่อตรวจสอบ",
   "it_automations": "ระบบอัตโนมัติ",
+  "it_bookings": "รายการจอง",
   "it_books": "บัญชี",
   "it_branches": "สาขา",
   "it_branches_devices": "สาขาและอุปกรณ์",
@@ -272,6 +273,7 @@
   "it_financing": "สินเชื่อ",
   "it_float": "เงินทุนหมุนเวียน",
   "it_flows": "ตัวสร้างระบบอัตโนมัติ",
+  "it_flying": "เที่ยวบิน",
   "it_follow_ups": "การติดตาม",
   "it_groups": "กลุ่ม",
   "it_growth": "การเติบโต",
@@ -333,6 +335,7 @@
   "it_revoke": "เพิกถอน",
   "it_roles": "บทบาท",
   "it_running_low": "ใกล้หมด",
+  "it_sailing": "เที่ยวเรือทั้งหมด",
   "it_sales": "ยอดขาย",
   "it_seats": "ที่นั่งผู้ใช้",
   "it_settings": "การตั้งค่า",
@@ -799,8 +802,6 @@
   "write_message": "เขียนข้อความ",
   "wrong_code": "รหัสไม่ถูกต้อง ลองอีกครั้ง",
   "your_data_yours": "ข้อมูลของคุณเป็นของคุณ ส่งออกได้ทุกเมื่อ",
-  "your_phone": "เบอร์โทรของคุณ",
-  "it_flying": "เที่ยวบิน",
-  "it_sailing": "เที่ยวเรือทั้งหมด"
+  "your_phone": "เบอร์โทรของคุณ"
  }
 }

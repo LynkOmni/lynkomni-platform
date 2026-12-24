@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
+ "source_sha256": "c9eeb4a81ea5fc81c9750ba1bee259fd16015d7e5de078f603a5c48f1f0dd8c1",
  "texts": {
   "account": "חשבון",
   "active": "אַקטיוו",
@@ -235,6 +235,7 @@
   "it_attendance": "אָנוועזנהייט",
   "it_audit_export": "עקספּאָרט פֿאַר רעוויזיע",
   "it_automations": "אויטאָמאַטיזאַציעס",
+  "it_bookings": "באַשטעלונגען",
   "it_books": "ביכער",
   "it_branches": "צווײַגן",
   "it_branches_devices": "צווײַגן און מכשירים",
@@ -272,6 +273,7 @@
   "it_financing": "פֿינאַנצירונג",
   "it_float": "אַרבעט באַלאַנס",
   "it_flows": "אויטאָמאַציע־בויער",
+  "it_flying": "פֿליען",
   "it_follow_ups": "נאָכגיין",
   "it_groups": "גרופּעס",
   "it_growth": "וווּקס",
@@ -333,6 +335,7 @@
   "it_revoke": "אָפּרופֿן",
   "it_roles": "ראָלעס",
   "it_running_low": "גייט אויס",
+  "it_sailing": "נסיעות",
   "it_sales": "פֿאַרקויפֿן",
   "it_seats": "זיצערטער",
   "it_settings": "אײַנשטעלונגען",
@@ -799,8 +802,6 @@
   "write_message": "שרײַבט אַ מעלדונג",
   "wrong_code": "פֿאַלשער קאָד. פּרובירט נאָכאַמאָל.",
   "your_data_yours": "אײַערע דאַטן געהערן צו אײַך. עקספּאָרטירט זיי ווען איר ווילט.",
-  "your_phone": "אײַער טעלעפֿאָן־נומער",
-  "it_flying": "פֿליען",
-  "it_sailing": "נסיעות"
+  "your_phone": "אײַער טעלעפֿאָן־נומער"
  }
 }

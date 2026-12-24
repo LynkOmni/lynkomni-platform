@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
+ "source_sha256": "c9eeb4a81ea5fc81c9750ba1bee259fd16015d7e5de078f603a5c48f1f0dd8c1",
  "texts": {
   "account": "መለያ",
   "active": "ንቁ",
@@ -235,6 +235,7 @@
   "it_attendance": "መገኘት",
   "it_audit_export": "የኦዲት መላኪያ",
   "it_automations": "ራስ-ሰር ሥራዎች",
+  "it_bookings": "ምዝገባዎች",
   "it_books": "መዝገቦች",
   "it_branches": "ቅርንጫፎች",
   "it_branches_devices": "ቅርንጫፎችና መሣሪያዎች",
@@ -272,6 +273,7 @@
   "it_financing": "ፋይናንስ",
   "it_float": "ተዘዋዋሪ ገንዘብ",
   "it_flows": "የራስ-ሰር ሥራ ሠሪ",
+  "it_flying": "በረራዎች",
   "it_follow_ups": "ክትትሎች",
   "it_groups": "ቡድኖች",
   "it_growth": "ዕድገት",
@@ -333,6 +335,7 @@
   "it_revoke": "ሰርዝ",
   "it_roles": "ሚናዎች",
   "it_running_low": "እያለቀ ያለ",
+  "it_sailing": "ጉዞዎች",
   "it_sales": "ሽያጭ",
   "it_seats": "የተጠቃሚ ቦታዎች",
   "it_settings": "ቅንብሮች",
@@ -799,8 +802,6 @@
   "write_message": "መልእክት ይጻፉ",
   "wrong_code": "የተሳሳተ ኮድ። እንደገና ይሞክሩ።",
   "your_data_yours": "ውሂብዎ የእርስዎ ነው። በማንኛውም ጊዜ ወደ ውጭ ይላኩት።",
-  "your_phone": "የእርስዎ ስልክ ቁጥር",
-  "it_flying": "በረራዎች",
-  "it_sailing": "ጉዞዎች"
+  "your_phone": "የእርስዎ ስልክ ቁጥር"
  }
 }

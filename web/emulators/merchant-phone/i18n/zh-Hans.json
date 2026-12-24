@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
+ "source_sha256": "c9eeb4a81ea5fc81c9750ba1bee259fd16015d7e5de078f603a5c48f1f0dd8c1",
  "texts": {
   "account": "账户",
   "active": "使用中",
@@ -235,6 +235,7 @@
   "it_attendance": "考勤",
   "it_audit_export": "审计导出",
   "it_automations": "自动化",
+  "it_bookings": "预订列表",
   "it_books": "账本",
   "it_branches": "门店",
   "it_branches_devices": "门店和设备",
@@ -272,6 +273,7 @@
   "it_financing": "融资",
   "it_float": "营运余额",
   "it_flows": "自动化构建器",
+  "it_flying": "所有航班",
   "it_follow_ups": "跟进",
   "it_groups": "分组",
   "it_growth": "增长",
@@ -333,6 +335,7 @@
   "it_revoke": "撤销",
   "it_roles": "角色",
   "it_running_low": "即将售罄",
+  "it_sailing": "航次列表",
   "it_sales": "销售",
   "it_seats": "席位",
   "it_settings": "设置",
@@ -799,8 +802,6 @@
   "write_message": "写消息",
   "wrong_code": "验证码错误，请重试。",
   "your_data_yours": "你的数据属于你，随时可以导出。",
-  "your_phone": "您的手机号码",
-  "it_flying": "所有航班",
-  "it_sailing": "航次列表"
+  "your_phone": "您的手机号码"
  }
 }

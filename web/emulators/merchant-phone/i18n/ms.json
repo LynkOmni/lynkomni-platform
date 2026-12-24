@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
+ "source_sha256": "c9eeb4a81ea5fc81c9750ba1bee259fd16015d7e5de078f603a5c48f1f0dd8c1",
  "texts": {
   "account": "Akaun",
   "active": "Aktif",
@@ -235,6 +235,7 @@
   "it_attendance": "Kehadiran",
   "it_audit_export": "Eksport audit",
   "it_automations": "Automasi",
+  "it_bookings": "Senarai tempahan",
   "it_books": "Buku akaun",
   "it_branches": "Cawangan",
   "it_branches_devices": "Cawangan dan peranti",
@@ -272,6 +273,7 @@
   "it_financing": "Pembiayaan",
   "it_float": "Apungan",
   "it_flows": "Pembina automasi",
+  "it_flying": "Penerbangan",
   "it_follow_ups": "Susulan",
   "it_groups": "Kumpulan",
   "it_growth": "Pertumbuhan",
@@ -333,6 +335,7 @@
   "it_revoke": "Batalkan akses",
   "it_roles": "Peranan",
   "it_running_low": "Hampir habis",
+  "it_sailing": "Pelayaran",
   "it_sales": "Jualan",
   "it_seats": "Tempat duduk",
   "it_settings": "Tetapan",
@@ -799,8 +802,6 @@
   "write_message": "Tulis mesej",
   "wrong_code": "Kod salah. Cuba lagi.",
   "your_data_yours": "Data anda milik anda. Eksport pada sebarang masa.",
-  "your_phone": "Nombor telefon anda",
-  "it_flying": "Penerbangan",
-  "it_sailing": "Pelayaran"
+  "your_phone": "Nombor telefon anda"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
+ "source_sha256": "c9eeb4a81ea5fc81c9750ba1bee259fd16015d7e5de078f603a5c48f1f0dd8c1",
  "texts": {
   "account": "هەژمار",
   "active": "چالاک",
@@ -235,6 +235,7 @@
   "it_attendance": "ئامادەبوون",
   "it_audit_export": "هەناردەی وردبینی",
   "it_automations": "ئۆتۆماتیکەکان",
+  "it_bookings": "حجزەکان",
   "it_books": "دەفتەرەکان",
   "it_branches": "لقەکان",
   "it_branches_devices": "لقەکان و ئامێرەکان",
@@ -272,6 +273,7 @@
   "it_financing": "دارایی",
   "it_float": "باڵانسی کار",
   "it_flows": "دروستکەری خۆکارکردن",
+  "it_flying": "گەشتەکانی فڕین",
   "it_follow_ups": "بەدواداچوونەکان",
   "it_groups": "گروپەکان",
   "it_growth": "گەشە",
@@ -333,6 +335,7 @@
   "it_revoke": "هەڵوەشاندنەوە",
   "it_roles": "ڕۆڵەکان",
   "it_running_low": "خەریکە تەواو دەبێت",
+  "it_sailing": "گەشتەکان",
   "it_sales": "فرۆشتن",
   "it_seats": "کورسییەکان",
   "it_settings": "ڕێکخستنەکان",
@@ -799,8 +802,6 @@
   "write_message": "نامەیەک بنووسە",
   "wrong_code": "کۆدەکە هەڵەیە. دووبارە هەوڵ بدەوە.",
   "your_data_yours": "داتاکانت هی خۆتن. هەر کاتێک هەناردەیان بکە.",
-  "your_phone": "ژمارەی مۆبایلەکەت",
-  "it_flying": "گەشتەکانی فڕین",
-  "it_sailing": "گەشتەکان"
+  "your_phone": "ژمارەی مۆبایلەکەت"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
+ "source_sha256": "c9eeb4a81ea5fc81c9750ba1bee259fd16015d7e5de078f603a5c48f1f0dd8c1",
  "texts": {
   "account": "Fiók",
   "active": "Aktív",
@@ -235,6 +235,7 @@
   "it_attendance": "Jelenlét",
   "it_audit_export": "Exportálás audithoz",
   "it_automations": "Automatizálások",
+  "it_bookings": "Foglalások",
   "it_books": "Könyvelés",
   "it_branches": "Fióktelepek",
   "it_branches_devices": "Fiókok és eszközök",
@@ -272,6 +273,7 @@
   "it_financing": "Finanszírozás",
   "it_float": "Váltópénz",
   "it_flows": "Automatizálás-szerkesztő",
+  "it_flying": "Járatok",
   "it_follow_ups": "Utókövetések",
   "it_groups": "Csoportok",
   "it_growth": "Növekedés",
@@ -333,6 +335,7 @@
   "it_revoke": "Visszavonás",
   "it_roles": "Szerepkörök",
   "it_running_low": "Fogyóban",
+  "it_sailing": "Utak",
   "it_sales": "Eladások",
   "it_seats": "Helyek",
   "it_settings": "Beállítások",
@@ -799,8 +802,6 @@
   "write_message": "Üzenet írása",
   "wrong_code": "Hibás kód. Próbáld újra.",
   "your_data_yours": "Az adataid a tieid. Bármikor exportálhatod őket.",
-  "your_phone": "Telefonszámod",
-  "it_flying": "Járatok",
-  "it_sailing": "Utak"
+  "your_phone": "Telefonszámod"
  }
 }

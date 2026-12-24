@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
+ "source_sha256": "c9eeb4a81ea5fc81c9750ba1bee259fd16015d7e5de078f603a5c48f1f0dd8c1",
  "texts": {
   "account": "계정",
   "active": "활성",
@@ -235,6 +235,7 @@
   "it_attendance": "출결",
   "it_audit_export": "감사용 내보내기",
   "it_automations": "자동화",
+  "it_bookings": "예약 목록",
   "it_books": "장부",
   "it_branches": "지점",
   "it_branches_devices": "지점 및 기기",
@@ -272,6 +273,7 @@
   "it_financing": "자금 조달",
   "it_float": "운영 잔액",
   "it_flows": "자동화 빌더",
+  "it_flying": "비행 목록",
   "it_follow_ups": "후속 연락",
   "it_groups": "그룹",
   "it_growth": "성장",
@@ -333,6 +335,7 @@
   "it_revoke": "취소",
   "it_roles": "역할",
   "it_running_low": "품절 임박",
+  "it_sailing": "항해 목록",
   "it_sales": "매출",
   "it_seats": "좌석",
   "it_settings": "설정",
@@ -799,8 +802,6 @@
   "write_message": "메시지 쓰기",
   "wrong_code": "코드가 틀렸습니다. 다시 시도하세요.",
   "your_data_yours": "데이터는 사용자의 것입니다. 언제든 내보낼 수 있습니다.",
-  "your_phone": "전화번호",
-  "it_flying": "비행 목록",
-  "it_sailing": "항해 목록"
+  "your_phone": "전화번호"
  }
 }

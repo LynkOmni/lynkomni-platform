@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
+ "source_sha256": "c9eeb4a81ea5fc81c9750ba1bee259fd16015d7e5de078f603a5c48f1f0dd8c1",
  "texts": {
   "account": "اڪائونٽ",
   "active": "فعال",
@@ -235,6 +235,7 @@
   "it_attendance": "حاضري",
   "it_audit_export": "آڊٽ ايڪسپورٽ",
   "it_automations": "خودڪار ڪم",
+  "it_bookings": "بڪنگون",
   "it_books": "کاتا",
   "it_branches": "شاخون",
   "it_branches_devices": "شاخون ۽ ڊوائيسون",
@@ -272,6 +273,7 @@
   "it_financing": "مالي مدد",
   "it_float": "ڪم جو بيلنس",
   "it_flows": "خودڪار ڪم ٺاهيندڙ",
+  "it_flying": "اڏامون",
   "it_follow_ups": "فالو اپ",
   "it_groups": "گروپ",
   "it_growth": "واڌ",
@@ -333,6 +335,7 @@
   "it_revoke": "منسوخ ڪريو",
   "it_roles": "ڪردار",
   "it_running_low": "ختم ٿيڻ وارا",
+  "it_sailing": "سفرن جي فهرست",
   "it_sales": "وڪرو",
   "it_seats": "سيٽون",
   "it_settings": "سيٽنگون",
@@ -799,8 +802,6 @@
   "write_message": "پيغام لکو",
   "wrong_code": "غلط ڪوڊ. ٻيهر ڪوشش ڪريو.",
   "your_data_yours": "توهان جو ڊيٽا توهان جو آهي. ڪنهن به وقت ايڪسپورٽ ڪريو.",
-  "your_phone": "توهان جو فون نمبر",
-  "it_flying": "اڏامون",
-  "it_sailing": "سفرن جي فهرست"
+  "your_phone": "توهان جو فون نمبر"
  }
 }

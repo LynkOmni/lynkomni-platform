@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
+ "source_sha256": "c9eeb4a81ea5fc81c9750ba1bee259fd16015d7e5de078f603a5c48f1f0dd8c1",
  "texts": {
   "account": "Account",
   "active": "Active",
@@ -235,6 +235,7 @@
   "it_attendance": "Attendance",
   "it_audit_export": "Audit export",
   "it_automations": "Automations",
+  "it_bookings": "Bookings",
   "it_books": "Books",
   "it_branches": "Branches",
   "it_branches_devices": "Branches and devices",
@@ -272,6 +273,7 @@
   "it_financing": "Financing",
   "it_float": "Float",
   "it_flows": "Automation builder",
+  "it_flying": "Flights",
   "it_follow_ups": "Follow-ups",
   "it_groups": "Groups",
   "it_growth": "Growth",
@@ -333,6 +335,7 @@
   "it_revoke": "Revoke",
   "it_roles": "Roles",
   "it_running_low": "Running low",
+  "it_sailing": "Voyages",
   "it_sales": "Sales",
   "it_seats": "Seats",
   "it_settings": "Settings",
@@ -799,8 +802,6 @@
   "write_message": "Write a message",
   "wrong_code": "Wrong code. Try again.",
   "your_data_yours": "Your data is yours. Export it at any time.",
-  "your_phone": "Your phone number",
-  "it_flying": "Flights",
-  "it_sailing": "Voyages"
+  "your_phone": "Your phone number"
  }
 }

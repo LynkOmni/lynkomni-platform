@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
+ "source_sha256": "c9eeb4a81ea5fc81c9750ba1bee259fd16015d7e5de078f603a5c48f1f0dd8c1",
  "texts": {
   "account": "Račun",
   "active": "Aktivno",
@@ -235,6 +235,7 @@
   "it_attendance": "Prisustvo",
   "it_audit_export": "Izvoz za reviziju",
   "it_automations": "Automatizacije",
+  "it_bookings": "Rezervacije",
   "it_books": "Knjige",
   "it_branches": "Podružnice",
   "it_branches_devices": "Poslovnice i uređaji",
@@ -272,6 +273,7 @@
   "it_financing": "Finansiranje",
   "it_float": "Sitniš",
   "it_flows": "Graditelj automatizacija",
+  "it_flying": "Letovi",
   "it_follow_ups": "Praćenja",
   "it_groups": "Grupe",
   "it_growth": "Rast",
@@ -333,6 +335,7 @@
   "it_revoke": "Opozovi",
   "it_roles": "Uloge",
   "it_running_low": "Pri kraju",
+  "it_sailing": "Putovanja",
   "it_sales": "Prodaja",
   "it_seats": "Mjesta",
   "it_settings": "Postavke",
@@ -799,8 +802,6 @@
   "write_message": "Napišite poruku",
   "wrong_code": "Pogrešan kod. Pokušajte ponovo.",
   "your_data_yours": "Vaši su podaci vaši. Izvezite ih bilo kada.",
-  "your_phone": "Vaš broj telefona",
-  "it_flying": "Letovi",
-  "it_sailing": "Putovanja"
+  "your_phone": "Vaš broj telefona"
  }
 }

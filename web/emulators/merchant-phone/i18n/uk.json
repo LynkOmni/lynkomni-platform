@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
+ "source_sha256": "c9eeb4a81ea5fc81c9750ba1bee259fd16015d7e5de078f603a5c48f1f0dd8c1",
  "texts": {
   "account": "Обліковий запис",
   "active": "Активний",
@@ -235,6 +235,7 @@
   "it_attendance": "Відвідуваність",
   "it_audit_export": "Експорт для аудиту",
   "it_automations": "Автоматизації",
+  "it_bookings": "Бронювання",
   "it_books": "Облік",
   "it_branches": "Філії",
   "it_branches_devices": "Філії й пристрої",
@@ -272,6 +273,7 @@
   "it_financing": "Фінансування",
   "it_float": "Залишок",
   "it_flows": "Конструктор автоматизацій",
+  "it_flying": "Польоти",
   "it_follow_ups": "Подальші дії",
   "it_groups": "Групи",
   "it_growth": "Зростання",
@@ -333,6 +335,7 @@
   "it_revoke": "Відкликати",
   "it_roles": "Ролі",
   "it_running_low": "Закінчується",
+  "it_sailing": "Рейси",
   "it_sales": "Продажі",
   "it_seats": "Місця",
   "it_settings": "Налаштування",
@@ -799,8 +802,6 @@
   "write_message": "Напишіть повідомлення",
   "wrong_code": "Неправильний код. Спробуйте ще раз.",
   "your_data_yours": "Ваші дані належать вам. Експортуйте їх будь-коли.",
-  "your_phone": "Ваш номер телефону",
-  "it_flying": "Польоти",
-  "it_sailing": "Рейси"
+  "your_phone": "Ваш номер телефону"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
+ "source_sha256": "c9eeb4a81ea5fc81c9750ba1bee259fd16015d7e5de078f603a5c48f1f0dd8c1",
  "texts": {
   "account": "Профил",
   "active": "Активно",
@@ -235,6 +235,7 @@
   "it_attendance": "Присъствие",
   "it_audit_export": "Експорт за одит",
   "it_automations": "Автоматизации",
+  "it_bookings": "Резервации",
   "it_books": "Счетоводство",
   "it_branches": "Клонове",
   "it_branches_devices": "Клонове и устройства",
@@ -272,6 +273,7 @@
   "it_financing": "Финансиране",
   "it_float": "Дребни пари",
   "it_flows": "Конструктор на автоматизации",
+  "it_flying": "Полети",
   "it_follow_ups": "Последващи действия",
   "it_groups": "Групи",
   "it_growth": "Растеж",
@@ -333,6 +335,7 @@
   "it_revoke": "Отнемане",
   "it_roles": "Роли",
   "it_running_low": "На привършване",
+  "it_sailing": "Рейсове",
   "it_sales": "Продажби",
   "it_seats": "Места",
   "it_settings": "Настройки",
@@ -799,8 +802,6 @@
   "write_message": "Напишете съобщение",
   "wrong_code": "Грешен код. Опитайте отново.",
   "your_data_yours": "Данните ви са ваши. Експортирайте ги по всяко време.",
-  "your_phone": "Телефонният ви номер",
-  "it_flying": "Полети",
-  "it_sailing": "Рейсове"
+  "your_phone": "Телефонният ви номер"
  }
 }

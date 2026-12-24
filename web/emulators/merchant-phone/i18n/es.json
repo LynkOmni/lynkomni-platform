@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
+ "source_sha256": "c9eeb4a81ea5fc81c9750ba1bee259fd16015d7e5de078f603a5c48f1f0dd8c1",
  "texts": {
   "account": "Cuenta",
   "active": "Activo",
@@ -235,6 +235,7 @@
   "it_attendance": "Asistencia",
   "it_audit_export": "Exportación de auditoría",
   "it_automations": "Automatizaciones",
+  "it_bookings": "Reservas",
   "it_books": "Cuentas",
   "it_branches": "Sucursales",
   "it_branches_devices": "Sucursales y dispositivos",
@@ -272,6 +273,7 @@
   "it_financing": "Financiación",
   "it_float": "Saldo operativo",
   "it_flows": "Creador de automatizaciones",
+  "it_flying": "Vuelos",
   "it_follow_ups": "Seguimientos",
   "it_groups": "Grupos",
   "it_growth": "Crecimiento",
@@ -333,6 +335,7 @@
   "it_revoke": "Revocar",
   "it_roles": "Roles",
   "it_running_low": "Se está acabando",
+  "it_sailing": "Viajes",
   "it_sales": "Ventas",
   "it_seats": "Puestos",
   "it_settings": "Ajustes",
@@ -799,8 +802,6 @@
   "write_message": "Escribe un mensaje",
   "wrong_code": "Código incorrecto. Inténtalo de nuevo.",
   "your_data_yours": "Tus datos son tuyos. Expórtalos cuando quieras.",
-  "your_phone": "Tu número de teléfono",
-  "it_flying": "Vuelos",
-  "it_sailing": "Viajes"
+  "your_phone": "Tu número de teléfono"
  }
 }

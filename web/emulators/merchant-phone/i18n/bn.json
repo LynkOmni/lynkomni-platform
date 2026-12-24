@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
+ "source_sha256": "c9eeb4a81ea5fc81c9750ba1bee259fd16015d7e5de078f603a5c48f1f0dd8c1",
  "texts": {
   "account": "অ্যাকাউন্ট",
   "active": "সক্রিয়",
@@ -235,6 +235,7 @@
   "it_attendance": "উপস্থিতি",
   "it_audit_export": "নিরীক্ষার জন্য রপ্তানি",
   "it_automations": "অটোমেশন",
+  "it_bookings": "বুকিং তালিকা",
   "it_books": "খাতা",
   "it_branches": "শাখা",
   "it_branches_devices": "শাখা ও ডিভাইস",
@@ -272,6 +273,7 @@
   "it_financing": "অর্থায়ন",
   "it_float": "ফ্লোট",
   "it_flows": "অটোমেশন নির্মাতা",
+  "it_flying": "উড়ানসমূহ",
   "it_follow_ups": "পরবর্তী পদক্ষেপ",
   "it_groups": "দল",
   "it_growth": "প্রবৃদ্ধি",
@@ -333,6 +335,7 @@
   "it_revoke": "প্রত্যাহার",
   "it_roles": "ভূমিকা",
   "it_running_low": "ফুরিয়ে আসছে",
+  "it_sailing": "যাত্রাসমূহ",
   "it_sales": "বিক্রি",
   "it_seats": "আসন",
   "it_settings": "সেটিংস",
@@ -799,8 +802,6 @@
   "write_message": "বার্তা লিখুন",
   "wrong_code": "কোড ভুল। আবার চেষ্টা করুন।",
   "your_data_yours": "আপনার তথ্য আপনার। যেকোনো সময় রপ্তানি করুন।",
-  "your_phone": "আপনার ফোন নম্বর",
-  "it_flying": "উড়ানসমূহ",
-  "it_sailing": "যাত্রাসমূহ"
+  "your_phone": "আপনার ফোন নম্বর"
  }
 }

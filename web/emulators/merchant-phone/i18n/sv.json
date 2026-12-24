@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
+ "source_sha256": "c9eeb4a81ea5fc81c9750ba1bee259fd16015d7e5de078f603a5c48f1f0dd8c1",
  "texts": {
   "account": "Konto",
   "active": "Aktiv",
@@ -235,6 +235,7 @@
   "it_attendance": "Närvaro",
   "it_audit_export": "Revisionsexport",
   "it_automations": "Automatiseringar",
+  "it_bookings": "Bokningar",
   "it_books": "Böcker",
   "it_branches": "Filialer",
   "it_branches_devices": "Filialer och enheter",
@@ -272,6 +273,7 @@
   "it_financing": "Finansiering",
   "it_float": "Växelkassa",
   "it_flows": "Automatiseringsbyggare",
+  "it_flying": "Flygningar",
   "it_follow_ups": "Uppföljningar",
   "it_groups": "Grupper",
   "it_growth": "Tillväxt",
@@ -333,6 +335,7 @@
   "it_revoke": "Återkalla",
   "it_roles": "Roller",
   "it_running_low": "Håller på att ta slut",
+  "it_sailing": "Resor",
   "it_sales": "Försäljning",
   "it_seats": "Platser",
   "it_settings": "Inställningar",
@@ -799,8 +802,6 @@
   "write_message": "Skriv ett meddelande",
   "wrong_code": "Fel kod. Försök igen.",
   "your_data_yours": "Dina data är dina. Exportera dem när som helst.",
-  "your_phone": "Ditt telefonnummer",
-  "it_flying": "Flygningar",
-  "it_sailing": "Resor"
+  "your_phone": "Ditt telefonnummer"
  }
 }

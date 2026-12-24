@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
+ "source_sha256": "c9eeb4a81ea5fc81c9750ba1bee259fd16015d7e5de078f603a5c48f1f0dd8c1",
  "texts": {
   "account": "Konto",
   "active": "Aktywne",
@@ -235,6 +235,7 @@
   "it_attendance": "Obecność",
   "it_audit_export": "Eksport do audytu",
   "it_automations": "Automatyzacje",
+  "it_bookings": "Rezerwacje",
   "it_books": "Księgi",
   "it_branches": "Oddziały",
   "it_branches_devices": "Oddziały i urządzenia",
@@ -272,6 +273,7 @@
   "it_financing": "Finansowanie",
   "it_float": "Saldo",
   "it_flows": "Kreator automatyzacji",
+  "it_flying": "Loty",
   "it_follow_ups": "Działania następcze",
   "it_groups": "Grupy",
   "it_growth": "Rozwój",
@@ -333,6 +335,7 @@
   "it_revoke": "Odwołaj",
   "it_roles": "Role",
   "it_running_low": "Kończy się",
+  "it_sailing": "Rejsy",
   "it_sales": "Sprzedaż",
   "it_seats": "Stanowiska",
   "it_settings": "Ustawienia",
@@ -799,8 +802,6 @@
   "write_message": "Napisz wiadomość",
   "wrong_code": "Błędny kod. Spróbuj ponownie.",
   "your_data_yours": "Twoje dane należą do Ciebie. Eksportuj je w każdej chwili.",
-  "your_phone": "Twój numer telefonu",
-  "it_flying": "Loty",
-  "it_sailing": "Rejsy"
+  "your_phone": "Twój numer telefonu"
  }
 }

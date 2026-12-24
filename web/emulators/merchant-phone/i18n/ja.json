@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
+ "source_sha256": "c9eeb4a81ea5fc81c9750ba1bee259fd16015d7e5de078f603a5c48f1f0dd8c1",
  "texts": {
   "account": "アカウント",
   "active": "有効",
@@ -235,6 +235,7 @@
   "it_attendance": "勤怠",
   "it_audit_export": "監査用エクスポート",
   "it_automations": "自動化",
+  "it_bookings": "予約一覧",
   "it_books": "帳簿",
   "it_branches": "支店",
   "it_branches_devices": "支店と端末",
@@ -272,6 +273,7 @@
   "it_financing": "資金調達",
   "it_float": "運転残高",
   "it_flows": "自動化ビルダー",
+  "it_flying": "フライト一覧",
   "it_follow_ups": "フォローアップ",
   "it_groups": "グループ",
   "it_growth": "成長",
@@ -333,6 +335,7 @@
   "it_revoke": "取り消す",
   "it_roles": "役割",
   "it_running_low": "残りわずか",
+  "it_sailing": "航海一覧",
   "it_sales": "売上",
   "it_seats": "席数",
   "it_settings": "設定",
@@ -799,8 +802,6 @@
   "write_message": "メッセージを書く",
   "wrong_code": "コードが違います。もう一度お試しください。",
   "your_data_yours": "データはあなたのものです。いつでもエクスポートできます。",
-  "your_phone": "あなたの電話番号",
-  "it_flying": "フライト一覧",
-  "it_sailing": "航海一覧"
+  "your_phone": "あなたの電話番号"
  }
 }
