@@ -10176,6 +10176,266 @@
    "proves": [],
    "status": "passed",
    "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "GTE-01",
+   "title": "An office car park lets in only its own, and a person can always go on with a reason",
+   "does": "An office car park lets in only its own, and a person can always go on with a reason",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-02",
+   "title": "Visitor passes are checked without the internet, and a changed or used one never opens",
+   "does": "Visitor passes are checked without the internet, and a changed or used one never opens",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-03",
+   "title": "A car park's stays are priced to the cent: free minutes, steps, a shop's gift, a night and a lost ticket",
+   "does": "A car park's stays are priced to the cent: free minutes, steps, a shop's gift, a night and a lost ticket",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-04",
+   "title": "Cash counts at once, a provider's payment only when it says so, and the drawer and the day agree",
+   "does": "Cash counts at once, a provider's payment only when it says so, and the drawer and the day agree",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-05",
+   "title": "A hotel fills up, one car slips through, and valet cars go back only for their own ticket",
+   "does": "A hotel fills up, one car slips through, and valet cars go back only for their own ticket",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-06",
+   "title": "A toll plaza prices the class, the weight and the rush hour, and an ambulance pays nothing",
+   "does": "A toll plaza prices the class, the weight and the rush hour, and an ambulance pays nothing",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-07",
+   "title": "A prepaid tag keeps working without the internet, but only so far",
+   "does": "A prepaid tag keeps working without the internet, but only so far",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-08",
+   "title": "On a closed road the price follows the distance, and a missing way in is never guessed",
+   "does": "On a closed road the price follows the distance, and a missing way in is never guessed",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-09",
+   "title": "Reads at speed, late, twice and with one missing still make one trip each way",
+   "does": "Reads at speed, late, twice and with one missing still make one trip each way",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-10",
+   "title": "An unclear plate waits for a person, nobody is billed on a guess, and a late fee follows a reminder",
+   "does": "An unclear plate waits for a person, nobody is billed on a guess, and a late fee follows a reminder",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-11",
+   "title": "A child leaves school only with an adult the parent listed for that day",
+   "does": "A child leaves school only with an adult the parent listed for that day",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-12",
+   "title": "A copied tag, a tag on another car and a car the owner looks for are Please check, not accusations",
+   "does": "A copied tag, a tag on another car and a car the owner looks for are Please check, not accusations",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-13",
+   "title": "A city zone charges once a local day, in its hours, by how clean the car is",
+   "does": "A city zone charges once a local day, in its hours, by how clean the car is",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-14",
+   "title": "A lane is never open both ways: closed, empty, a second person, the lights, and only then open",
+   "does": "A lane is never open both ways: closed, empty, a second person, the lights, and only then open",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-15",
+   "title": "In an emergency every lane opens without a PIN, and sealed codes work when nothing else does",
+   "does": "In an emergency every lane opens without a PIN, and sealed codes work when nothing else does",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-16",
+   "title": "Season permits go in the order people asked, and an offer nobody answers moves on",
+   "does": "Season permits go in the order people asked, and an offer nobody answers moves on",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-17",
+   "title": "Tenants manage only their own people, and the income is shared to the last cent",
+   "does": "Tenants manage only their own people, and the income is shared to the last cent",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-18",
+   "title": "A fleet's month is one bill, and a wrong charge is put right by someone else",
+   "does": "A fleet's month is one bill, and a wrong charge is put right by someone else",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-19",
+   "title": "A port's trucks keep their booked times, and two weights say what was left behind",
+   "does": "A port's trucks keep their booked times, and two weights say what was left behind",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "GTE-20",
+   "title": "An airport's busy week: 6 000 cars, every cent accounted for, and no plate kept anywhere",
+   "does": "An airport's busy week: 6 000 cars, every cent accounted for, and no plate kept anywhere",
+   "products": [
+    "lynkgate"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkGate alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
   }
  ]
 }

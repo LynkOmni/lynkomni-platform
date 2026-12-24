@@ -2425,12 +2425,173 @@
    "name": "LynkGate",
    "kind": "product",
    "home_section": "9",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Kapsch TrafficCom for tolling (named among the top companies in MarketsandMarkets' 2025 evaluation of electronic toll collection), with TransCore and Conduent compared, and SKIDATA compared for parking and access",
+   "sources": [
+    "https://www.kapsch.net/en/tolling",
+    "https://www.kapsch.net/en/tolling/congestion-zones",
+    "https://www.marketsandmarkets.com/Market-Reports/electronic-toll-collection-system-market-224492059.html",
+    "https://www.skidata.com/solutions/mobility-parking/mobility-suite-as-a-service-msaas-hybrid-parking-software-platform"
+   ],
+   "gaps": [
+    {
+     "id": "plaza_tolling",
+     "leader": "Plaza lanes with cash, cards, tags and plates",
+     "lynkomni": "One lane takes the ways the site puts in order; class, weight, rush hour and discounts are worked exactly and rounded once; cash counts at once and every other way waits for its provider",
+     "built": true,
+     "where": "ts/src/gatelive.ts, ts/src/gate.ts (GTE-04, GTE-06, GTE-07)"
+    },
+    {
+     "id": "free_flow",
+     "leader": "Free flow at speed, trips built from pictures, unclear pictures looked at by people",
+     "lynkomni": "Reads join in any order, tag and plate become one vehicle, a missed gantry is shown, unclear plates wait for a person and a plate nobody can read is never charged",
+     "built": true,
+     "where": "ts/src/gateflowlive.ts (GTE-09, GTE-10)"
+    },
+    {
+     "id": "distance",
+     "leader": "Charging by distance",
+     "lynkomni": "The way in and the way out give the metres; a missing way in is never guessed",
+     "built": true,
+     "where": "ts/src/gatelive.ts (GTE-08)"
+    },
+    {
+     "id": "zones",
+     "leader": "Congestion and low-emission zones with their own tariffs",
+     "lynkomni": "Once a local day, in the zone's hours, by emission class, with exemptions that say why",
+     "built": true,
+     "where": "ts/src/gatelive.ts (GTE-13)"
+    },
+    {
+     "id": "managed_lanes",
+     "leader": "Managed lanes whose price moves with the traffic",
+     "lynkomni": "The price follows the time and the space left, and is always shown before entry",
+     "built": true,
+     "where": "core/gate.py, ts/src/gate.ts (contract/vectors/gate.v1.json, GTE-06)"
+    },
+    {
+     "id": "lane_turning",
+     "leader": "Lane control and safety",
+     "lynkomni": "A lane turns round only after it is closed, seen empty twice over, confirmed by a second person and lit; any failure keeps it closed",
+     "built": true,
+     "where": "ts/src/gatelive.ts (GTE-14)"
+    },
+    {
+     "id": "interoperability",
+     "leader": "One tag on other operators' roads",
+     "lynkomni": "Trips of another operator's customers are added up for that operator, each trip once",
+     "built": true,
+     "where": "ts/src/gateflowlive.ts (GTE-09)"
+    },
+    {
+     "id": "enforcement",
+     "leader": "Rule-based enforcement",
+     "lynkomni": "A reminder always comes before a late fee; copied tags, a tag on another car and watched plates are Please check, never accusations",
+     "built": true,
+     "where": "ts/src/gateflowlive.ts, ts/src/gatelive.ts (GTE-10, GTE-12)"
+    },
+    {
+     "id": "back_office",
+     "leader": "Operational and commercial back office",
+     "lynkomni": "Every opening is matched with a pass, an account or a payment; one bill for a fleet; disputes settled by someone else; income shared to the last cent",
+     "built": true,
+     "where": "ts/src/gatelive.ts (GTE-04, GTE-17, GTE-18, GTE-20)"
+    },
+    {
+     "id": "parking",
+     "leader": "Parking with tickets, plates, pay later and gifts from shops (SKIDATA)",
+     "lynkomni": "Free minutes, steps, a day's highest price, shop gifts, time to reach the exit, lost tickets, live spaces and signs",
+     "built": true,
+     "where": "ts/src/gatelive.ts (GTE-03, GTE-05)"
+    },
+    {
+     "id": "tenants_permits",
+     "leader": "Companies and tenants run their own fleet and visitor permits (SKIDATA)",
+     "lynkomni": "Tenants manage only their own; season permits go in the order people asked, with offers that move on",
+     "built": true,
+     "where": "ts/src/gateplacelive.ts (GTE-16, GTE-17)"
+    },
+    {
+     "id": "visitors",
+     "leader": "Visitor access by QR, plate or tag",
+     "lynkomni": "Signed passes checked without the internet; a changed, early, ended or used pass never opens",
+     "built": true,
+     "where": "ts/src/gatelive.ts (GTE-02)"
+    },
+    {
+     "id": "weighing",
+     "leader": "Weighing stations",
+     "lynkomni": "Booked truck times, two weights, overweight and dangerous goods shown",
+     "built": true,
+     "where": "ts/src/gateplacelive.ts, ts/src/gatelive.ts (GTE-06, GTE-19)"
+    },
+    {
+     "id": "everyday",
+     "leader": "School pick-up, valet and sealed emergency codes, which toll systems do not offer",
+     "lynkomni": "A child leaves only with a listed adult; a valet car only for its own ticket; sealed codes open once when nothing else works",
+     "built": true,
+     "where": "ts/src/gateplacelive.ts, ts/src/gatelive.ts (GTE-05, GTE-11, GTE-15)"
+    },
+    {
+     "id": "screens",
+     "leader": "Lane, booth, kiosk, sign, control room and customer screens",
+     "lynkomni": "The eight LynkGate screens on the devices that fit them, in every language, online and offline",
+     "built": false,
+     "build_in": "9"
+    },
+    {
+     "id": "cloud",
+     "leader": "A back office in the cloud with recovery",
+     "lynkomni": "LynkGate in the cloud with its events, trackers, messages, automations and API",
+     "built": false,
+     "build_in": "9"
+    },
+    {
+     "id": "satellite_charging",
+     "leader": "Charging by satellite position and a phone as the on-board unit",
+     "lynkomni": "A phone or a tracker drives the distance through LynkMotion's own mileage, with consent and no position in any event",
+     "built": false,
+     "build_in": "9"
+    },
+    {
+     "id": "vehicle_sorting",
+     "leader": "Video and laser classification of vehicles and trailers",
+     "lynkomni": "The class from LynkCCTV's reader or the lane's own sensor, with the booth able to correct it",
+     "built": false,
+     "build_in": "9"
+    },
+    {
+     "id": "guidance_charging",
+     "leader": "Guidance to a free space, reservations and electric charging (SKIDATA)",
+     "lynkomni": "Spaces booked through LynkBooking, charging bays with LynkStation, and where did I park",
+     "built": false,
+     "build_in": "9"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "GTE-01",
+    "GTE-02",
+    "GTE-03",
+    "GTE-04",
+    "GTE-05",
+    "GTE-06",
+    "GTE-07",
+    "GTE-08",
+    "GTE-09",
+    "GTE-10",
+    "GTE-11",
+    "GTE-12",
+    "GTE-13",
+    "GTE-14",
+    "GTE-15",
+    "GTE-16",
+    "GTE-17",
+    "GTE-18",
+    "GTE-19",
+    "GTE-20"
+   ],
+   "status": "building",
+   "compared": "2026-12-24"
   },
   {
    "id": "lynkattend",
