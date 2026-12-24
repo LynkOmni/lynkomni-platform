@@ -2,6 +2,13 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.296.2 (2026-12-24)
+Better wording (Lynk Build M and Lynk Build E, pull request #451's last piece).
+- French office pages: the whole pack was read through once against the English, and about 170 texts were corrected. Among them: a cost was labelled as a payment ("Encaisser"), a paid bill read "A payé", the ledger had the register's name, and a stock pack was called a file.
+- Eleven English labels in the office pages had two meanings behind one word (for example Left, On, Fixed, Pack, Text). Each now uses a clearer text the pages already had in every language, so the other languages are right too.
+- LynkMap speaks to people in one polite voice in Spanish, Italian, Dutch, Romanian and Yoruba, and 305 map texts read better in 31 languages.
+- The French office pack is not recorded as fully tested yet: its second independent pass is still to do.
+
 ## v0.296.1 (2026-12-24)
 Merge train 7's own fixes (by Lynk Build M).
 - A tracker kind that joins the next contract version is marked one way only: `contract_since` with the number (24). Two lanes had marked it in two ways (the number, and the word "next").
