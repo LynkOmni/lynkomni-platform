@@ -184,6 +184,15 @@
    "offline": true,
    "build_section": 9,
    "status": "planned"
+  },
+  {
+   "id": "market_order_on_receipt",
+   "what": "A LynkMarket order paid in cash when the buyer collects it or it is brought; cash taken by a delivery partner is owed to the shop",
+   "service": "storefront",
+   "whose_cash": "held_for_seller",
+   "offline": true,
+   "build_section": 7,
+   "status": "planned"
   }
  ],
  "not_applicable": [

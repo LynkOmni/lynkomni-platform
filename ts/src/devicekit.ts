@@ -250,6 +250,8 @@ export const cardName = (group: string, tier: string): string => `${CARD_GROUP_N
 export const cardWord = (group: string): string => CARD_WORD[group] ?? group.toUpperCase();
 export const cardFormFields = (group: string): string[] => CARD_FORM[group] ?? [];
 
+/** The day a device got its help pack, in the reader's language (a sample page: the day it is opened). */
+export const packDay = (locale: string): string => new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(new Date());
 /** The offline knowledge pack (LynkAssist layer 1) in the device's language, rebuilt only when the language changes. */
 let kcache: { lang: string; entries: KEntry[] } | null = null;
 export function knowledgeFor(i18n: Record<string, { texts: Record<string, string> }>, lang: string): KEntry[] {

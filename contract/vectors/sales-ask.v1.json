@@ -620,6 +620,13 @@
     ]
    },
    {
+    "family": "lynkmap",
+    "words": [
+     "LynkMap",
+     "Maps & directions"
+    ]
+   },
+   {
     "family": "lynktrace",
     "words": [
      "LynkTrace",
@@ -864,6 +871,13 @@
     "words": [
      "LynkJobs",
      "Emplois et recrutement"
+    ]
+   },
+   {
+    "family": "lynkmap",
+    "words": [
+     "LynkMap",
+     "Cartes et itinéraires"
     ]
    },
    {

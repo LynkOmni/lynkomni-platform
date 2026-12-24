@@ -1883,6 +1883,26 @@
     "blog-desk"
    ],
    "budget_kb": 12
+  },
+  {
+   "id": "product-map",
+   "kind": "illustration",
+   "scene": "map",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark",
+    "contrast-light",
+    "contrast-dark"
+   ],
+   "alt": "A map with roads and a river, a violet route from a round start to a pin, and a small compass",
+   "purpose": "Empty state, feature header and onboarding for LynkMap",
+   "used_in": [
+    "empty-state",
+    "feature-header",
+    "onboarding"
+   ],
+   "budget_kb": 12
   }
  ]
 }

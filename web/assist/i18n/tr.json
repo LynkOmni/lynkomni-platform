@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "a8f46e162fc12235e3c9941bdfe9c47c9b2336208e1b3865b962884dbbb6af28",
+ "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
  "texts": {
   "at_across_title": "Tüm hizmetlere sor",
   "at_after": "Sonra",
@@ -113,6 +113,24 @@
   "at_w_payment_failing": "Bu ödeme sürekli başarısız oluyor.",
   "at_w_price_below_cost": "Bu fiyat size maliyetinin ({cost}) altında.",
   "at_w_stock_low": "Bu ürün yeniden sipariş seviyesinin altında.",
-  "at_what": "Ne"
+  "at_what": "Ne",
+  "aw_btn": "Bu yanlış",
+  "aw_r_unsafe": "Birine zarar verebilir",
+  "aw_desk": "Yanlış olduğu bildirilen yanıtlar",
+  "aw_n": "Bildirimler: {n}",
+  "aw_fixed": "Yanıt düzeltildi",
+  "aw_right": "Yanıt doğru",
+  "aw_second": "Başka biri karar vermeli.",
+  "aw_first": "Önce düzeltilmiş yazıyı yayımlayın.",
+  "aw_hint": "Kural geçen hafta değişti",
+  "aw_ask": "Sorun neydi?",
+  "aw_r_fact": "Doğru değil",
+  "aw_r_old": "Güncel değil",
+  "aw_r_other": "Sorumu yanıtlamadı",
+  "aw_r_hard": "Takip etmesi zordu",
+  "aw_when": "Bir kişi en geç şu zamanda bakar: {when}.",
+  "aw_offline": "Çevrimdışısınız. Yazdıklarınız saklanır ve yeniden çevrimiçi olduğunuzda gönderilir.",
+  "aw_why": "Nedenini yazın.",
+  "aw_need": "Önce nedenini yazın."
  }
 }

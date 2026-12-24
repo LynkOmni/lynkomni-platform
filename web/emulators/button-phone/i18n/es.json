@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "93ac77e69fe1f55a89f3870f71cac56af944302a8ea58cf74af233e0d9a315ab",
+ "source_sha256": "6ad37e424bf99faf1faf80019ae139e0a1b526fc90bbb438de52d40830bea7f3",
  "texts": {
   "bp_agree": "{n}. Acepto",
   "bp_alert": "Alerta de seguridad pendiente. Abre Mensajes para leerla.",
@@ -22,6 +22,7 @@
   "bp_enter_pin": "Introduce tu PIN:",
   "bp_handed": "Una persona te llamará o escribirá. Tu número de caso es {case}.",
   "bp_help": "{n}. Ayuda",
+  "bp_help_articles": "{n}. Artículos de ayuda",
   "bp_help_link": "{n}. Envíame un enlace",
   "bp_help_person": "{n}. Hablar con una persona",
   "bp_help_pin_help": "{n}. Olvidé mi PIN",

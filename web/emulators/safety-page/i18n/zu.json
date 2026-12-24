@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "797e800fd120b2db10c76ac4eda4343178ed61e56fa6b9d8e98efd595fee6e34",
+ "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
  "texts": {
   "sfr_about": "Izinqumo ngawe",
   "sfr_again": "Bika okunye",
@@ -96,6 +96,9 @@
   "sfr_x_facts": "Umkhiqizi usitshele ukuthi lesi sikhwama singumgunyathi.",
   "sfr_x_item": "Isikhwama sesikhumba",
   "sfr_x_restored": "Irisidi ikhombisa ukuthi isikhwama singesoqobo.",
-  "title": "Ikhasi Lokuphepha"
+  "title": "Ikhasi Lokuphepha",
+  "sfr_call": "Shayela ku-{number}",
+  "sfr_call_in": "Inombolo yezimo eziphuthumayo e-{country}:",
+  "sfr_stay": "Ukuhlala uphephile"
  }
 }

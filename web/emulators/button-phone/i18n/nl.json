@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "93ac77e69fe1f55a89f3870f71cac56af944302a8ea58cf74af233e0d9a315ab",
+ "source_sha256": "6ad37e424bf99faf1faf80019ae139e0a1b526fc90bbb438de52d40830bea7f3",
  "texts": {
   "bp_agree": "{n}. Ik ga akkoord",
   "bp_alert": "Er wacht een veiligheidsmelding. Open Berichten om die te lezen.",
@@ -22,6 +22,7 @@
   "bp_enter_pin": "Voer uw pincode in:",
   "bp_handed": "Een persoon belt of sms't u. Uw zaaknummer is {case}.",
   "bp_help": "{n}. Hulp",
+  "bp_help_articles": "{n}. Hulpartikelen",
   "bp_help_link": "{n}. Stuur me een link",
   "bp_help_person": "{n}. Met een persoon praten",
   "bp_help_pin_help": "{n}. Ik ben mijn pincode vergeten",

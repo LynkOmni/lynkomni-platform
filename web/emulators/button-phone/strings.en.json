@@ -15,6 +15,7 @@
  "bp_enter_pin": "Enter your PIN:",
  "bp_handed": "A person will call or text you. Your case number is {case}.",
  "bp_help": "{n}. Help",
+ "bp_help_articles": "{n}. Help articles",
  "bp_help_link": "{n}. Send me a link",
  "bp_help_person": "{n}. Talk to a person",
  "bp_help_pin_help": "{n}. I forgot my PIN",

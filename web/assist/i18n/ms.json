@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "a8f46e162fc12235e3c9941bdfe9c47c9b2336208e1b3865b962884dbbb6af28",
+ "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
  "texts": {
   "at_across_title": "Tanya semua perkhidmatan",
   "at_after": "Selepas",
@@ -113,6 +113,24 @@
   "at_w_payment_failing": "Bayaran ini terus gagal.",
   "at_w_price_below_cost": "Harga ini lebih rendah daripada kos anda ({cost}).",
   "at_w_stock_low": "Produk ini di bawah paras pesanan semula.",
-  "at_what": "Apa"
+  "at_what": "Apa",
+  "aw_btn": "Itu salah",
+  "aw_r_unsafe": "Ini boleh membahayakan seseorang",
+  "aw_desk": "Jawapan yang dilaporkan salah",
+  "aw_n": "Laporan: {n}",
+  "aw_fixed": "Jawapan sudah dibetulkan",
+  "aw_right": "Jawapannya betul",
+  "aw_second": "Orang lain mesti membuat keputusan.",
+  "aw_first": "Terbitkan dahulu artikel yang dibetulkan.",
+  "aw_hint": "Peraturan berubah minggu lepas",
+  "aw_ask": "Apa yang tidak kena?",
+  "aw_r_fact": "Ia tidak benar",
+  "aw_r_old": "Ia sudah lapuk",
+  "aw_r_other": "Ia tidak menjawab soalan saya",
+  "aw_r_hard": "Ia sukar diikuti",
+  "aw_when": "Seseorang menyemaknya selewat-lewatnya {when}.",
+  "aw_offline": "Anda di luar talian. Apa yang anda tulis disimpan dan dihantar apabila anda kembali dalam talian.",
+  "aw_why": "Tulis sebabnya.",
+  "aw_need": "Tulis sebabnya dahulu."
  }
 }

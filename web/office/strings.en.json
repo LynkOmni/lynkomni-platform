@@ -8595,5 +8595,13 @@
  "sn_why_every": "Say how often: in days, on the meter, or both.",
  "sn_over": "This bill is {over} above the {agreed} agreed. The owner or a manager decides.",
  "sn_bk_dispatch": "Dispatch",
- "sn_f_units": "Every (on the meter)"
+ "sn_f_units": "Every (on the meter)",
+ "ct_f_order": "How they sign",
+ "ct_o_in_order": "One after another",
+ "ct_o_together": "All at once",
+ "ct_as_signer_refuse": "Refuse as the signer",
+ "ct_waits_sign": "Not signed yet",
+ "ct_old_wording": "Newer wording in the library: {list}",
+ "ct_take_new": "Use the newest wording",
+ "ct_waits_partner": "Waiting for the identity partner"
 }

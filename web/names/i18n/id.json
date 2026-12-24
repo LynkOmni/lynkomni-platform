@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "e52d817718f5faa85a3acf30499ed6e1f287cd33ecf110725e5f4fb350cb6856",
+ "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
  "texts": {
   "nm_academy": "Kursus & pelatihan",
   "nm_acc": "Akuntansi",
@@ -50,6 +50,7 @@
   "nm_jobs": "Lowongan & rekrutmen",
   "nm_kiosk": "Kios swalayan",
   "nm_letter": "Buletin",
+  "nm_map": "Peta & petunjuk arah",
   "nm_market": "Pasar daring",
   "nm_mesh": "Relai luring",
   "nm_mobile": "Ponsel",

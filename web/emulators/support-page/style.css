@@ -59,3 +59,8 @@
 .sup-q:focus-visible, .sup-btns button:focus-visible, .sup-live button:focus-visible, .sup-field textarea:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 /* text on a tinted box is the primary text colour (also inside the shared chat part and beside a Lynk name) */
 .sup-open .ch-msg.out .ch-meta, .sup-open .ch-msg.out .ch-more, .sup-open .ch-help .lpl, .sup-tint .lpl { color: var(--text-primary); }
+
+/* LynkCheck's help (ts/src/checkhelpview.ts) */
+.sck-row { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; }
+.sck-go { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: var(--radius-control); background: var(--brand-primary); color: var(--on-brand); font: 600 14px var(--font-body); text-decoration: none; }
+.sck-go:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }

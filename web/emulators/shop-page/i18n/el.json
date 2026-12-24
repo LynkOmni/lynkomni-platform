@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "el",
+ "native": "Ελληνικά",
+ "source_sha256": "21338304ca4fdaf03e50d09c8f3adc44386ec13a4640a8d256e256c27dcb4c37",
+ "texts": {
+  "sh_book": "Βιβλίο συνταγών",
+  "sh_headphones": "Ακουστικά",
+  "sh_lesson": "Μάθημα κιθάρας",
+  "sh_music_shop": "Σπίτι του ήχου",
+  "title": "Σελίδα καταστήματος"
+ }
+}

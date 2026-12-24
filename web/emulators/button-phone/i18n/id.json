@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "93ac77e69fe1f55a89f3870f71cac56af944302a8ea58cf74af233e0d9a315ab",
+ "source_sha256": "6ad37e424bf99faf1faf80019ae139e0a1b526fc90bbb438de52d40830bea7f3",
  "texts": {
   "bp_agree": "{n}. Saya setuju",
   "bp_alert": "Ada peringatan keamanan. Buka Pesan untuk membacanya.",
@@ -22,6 +22,7 @@
   "bp_enter_pin": "Masukkan PIN Anda:",
   "bp_handed": "Seseorang akan menelepon atau mengirim pesan kepada Anda. Nomor kasus Anda {case}.",
   "bp_help": "{n}. Bantuan",
+  "bp_help_articles": "{n}. Artikel bantuan",
   "bp_help_link": "{n}. Kirimi saya tautan",
   "bp_help_person": "{n}. Bicara dengan orang",
   "bp_help_pin_help": "{n}. Saya lupa PIN",

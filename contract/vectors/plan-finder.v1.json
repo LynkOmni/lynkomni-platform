@@ -10458,6 +10458,21 @@
      "max"
     ]
    },
+   "lynkmap": {
+    "cents": [
+     0,
+     900,
+     2900,
+     7900
+    ],
+    "kind": "movement",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
    "lynkmotion_air": {
     "cents": [
      0,

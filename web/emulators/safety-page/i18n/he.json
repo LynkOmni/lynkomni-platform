@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "797e800fd120b2db10c76ac4eda4343178ed61e56fa6b9d8e98efd595fee6e34",
+ "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
  "texts": {
   "sfr_about": "החלטות לגביך",
   "sfr_again": "דיווח על משהו אחר",
@@ -96,6 +96,9 @@
   "sfr_x_facts": "היצרן אמר לנו שהתיק הזה מזויף.",
   "sfr_x_item": "תיק עור",
   "sfr_x_restored": "הקבלה מראה שהתיק מקורי.",
-  "title": "עמוד הבטיחות"
+  "title": "עמוד הבטיחות",
+  "sfr_call": "חיוג אל {number}",
+  "sfr_call_in": "מספר חירום ב{country}:",
+  "sfr_stay": "נשארים בטוחים"
  }
 }

@@ -102,6 +102,26 @@ class T(unittest.TestCase):
         with self.assertRaises(PermissionError): self.p.disclosure.view(v, "sam")                                            # safety staff cannot read vulnerability reports
         self.assertIn("Contact:", self.p.disclosure.security_txt())
 
+    def test_the_person_follows_a_request_and_a_report_on_the_shared_tracker(self):
+        """catalog/tracking.v1.json support_case and safety_report: the same engine as every other tracker, in the five states."""
+        T, seen = self.p.tracking, lambda kind, rec: (lambda v: (v["step"], v["state"]))(T.view(kind, rec, "person"))
+        self.s.register_agent("tess", "support_agent", "technical")
+        conv = self.s.open_conversation(self.cust, "technical", authenticated=True); self.assertEqual(seen("support_case", conv), ("in_progress", "accepted"))
+        steps = [x["id"] for x in T.view("support_case", conv, "person")["steps"]]; self.assertIn("received", steps); self.assertNotIn("case_closed", steps)    # an optional ending is never shown ahead
+        self.s._state(conv, "pending_customer"); self.assertEqual(seen("support_case", conv), ("case_waiting_for_you", "accepted"))
+        self.s._state(conv, "in_progress"); self.assertEqual(seen("support_case", conv)[0], "in_progress")
+        before = len(self.p.c.store.of("_support", "support.case_state")); self.s._state(conv, "transfer_pending"); self.s._state(conv, "in_progress")
+        self.assertEqual(len(self.p.c.store.of("_support", "support.case_state")), before)                                                             # a hand-over between helpers is not the person's business
+        self.s._state(conv, "resolved"); self.assertEqual(seen("support_case", conv), ("case_resolved", "confirmed")); self.s._state(conv, "in_progress"); self.assertEqual(seen("support_case", conv)[0], "in_progress")   # written again
+        self.s._state(conv, "resolved"); self.s._state(conv, "closed"); self.assertEqual(seen("support_case", conv), ("case_closed", "confirmed"))
+        self.assertNotIn("tess", json.dumps(T.view("support_case", conv, "person")))
+        rid = self.p.safety.report("LOCST-9", "scam", "They asked for money first"); self.assertEqual(seen("safety_report", rid), ("received", "sent"))
+        with self.assertRaises(PermissionError): self.p.safety.move(rid, "ann", "in_progress")
+        with self.assertRaises(ValueError): self.p.safety.move(rid, "sam", "decided")                                                                  # never decided unseen
+        self.p.safety.move(rid, "sam", "in_progress"); self.p.safety.move(rid, "sam", "decided"); self.assertEqual(seen("safety_report", rid), ("report_decided", "confirmed"))
+        self.assertEqual(self.p.safety.status_for_reporter(rid), {"id": rid, "status": "decided"}); text = json.dumps(T.view("safety_report", rid, "person"))
+        for w in ("LOCST-9", "money", "sam", "scam"): self.assertNotIn(w, text)
+
     def test_business_chat_is_separate_and_has_public_ids(self):
         self.p.register("m1", "RW"); t = self.p.chat.open_thread("m1", "cust:1"); pub = self.p.c.store.of("m1", "chat.thread.opened")[0]["payload"]
         self.assertTrue(pub["public_id"].startswith("LOCNV-")); self.assertEqual(pub["route"], "business")

@@ -20,7 +20,7 @@
  },
  "wbs": {
   "max_depth": 6,
-  "rule": "Each project has one work breakdown: elements numbered 1, 1.1, 1.1.1 and so on, at most six levels. Budgets, costs and progress sit on the lowest elements and add up to their parents exactly. An element with costs or time is never deleted; it is closed."
+  "rule": "Each project has one work breakdown: elements numbered 1, 1.1, 1.1.1 and so on, at most six levels. Budgets, costs and progress sit on the lowest elements and add up to their parents exactly. An element with costs or time is never deleted; it is closed. An element with a budget is closed too. Nothing is added below an element that already has tasks, costs, commitments or a budget."
  },
  "calendar": {
   "work_days": [1, 2, 3, 4, 5],
@@ -34,20 +34,20 @@
  },
  "resources": {
   "kinds": ["person", "role", "equipment"],
-  "rule": "One list of people, roles and equipment is shared by every project. Each has a capacity in minutes a working day, a cost rate and a bill rate an hour in whole minor units. Assigned minutes over capacity on a day are shown as an overload for the resource manager, never blocked."
+  "rule": "One list of people, roles and equipment is shared by every project. Each has a capacity in minutes a working day, a cost rate and a bill rate an hour in whole minor units. Assigned minutes over capacity on a day are shown as an overload for the resource manager, never blocked. A cancelled project needs nobody."
  },
  "budgets": {
   "kinds": ["labour", "material", "subcontract", "expense", "other"],
   "versions": ["original", "revised"],
-  "rule": "A budget is prepared by the project manager and approved by a portfolio manager, finance or the owner who did not prepare it. The approved original is the baseline; a change adds a revised version with a reason and is approved the same way. Earned value uses the latest approved version."
+  "rule": "A budget is prepared by the project manager and approved by a portfolio manager, finance or the owner who did not prepare it. The approved original is the baseline; a change adds a revised version with a reason and is approved the same way. Earned value uses the latest approved version. A waiting version may be sent back with a reason, or taken back by whoever prepared it; it is kept."
  },
  "commitments": {
   "kinds": ["purchase_order", "subcontract", "other"],
-  "rule": "A commitment is money promised to a supplier against an element of the breakdown. Supplier bills against it lower what is still committed; it never goes below zero. Without LynkAcc, finance records commitments and bills in LynkProj; with LynkAcc they come from its approved purchase orders and bills."
+  "rule": "A commitment is money promised to a supplier against an element of the breakdown. Supplier bills against it lower what is still committed; it never goes below zero. Without LynkAcc, finance records commitments and bills in LynkProj; with LynkAcc they come from its approved purchase orders and bills. A bill against a commitment may still come after the project has closed."
  },
  "actuals": {
   "sources": ["time", "expense", "supplier_bill", "material"],
-  "rule": "Actual cost is approved time at the person's cost rate, approved expenses and approved supplier bills, each counted once on the element it was booked to. Time is approved by the project manager or someone above, never the person who logged it."
+  "rule": "Actual cost is approved time at the person's cost rate, approved expenses and approved supplier bills, each counted once on the element it was booked to. Time is approved by the project manager or someone above, never the person who logged it. Time is never logged for a day to come, and one person never has more than 24 hours in a day over every project. An entry may be sent back with a reason and then never counts."
  },
  "progress": {
   "methods": ["percent", "milestone_weights", "zero_hundred", "fifty_fifty", "units"],
@@ -56,13 +56,13 @@
  "earned_value": {
   "measures": ["bac", "pv", "ev", "ac", "cv", "sv", "cpi", "spi", "eac", "etc", "vac", "tcpi"],
   "eac_methods": ["cpi", "cpi_spi", "plan", "bottom_up"],
-  "planned_value_rule": "Planned value spreads each element's budget evenly over the working days of its scheduled tasks; at a status date it is the budget times the working days passed over the working days planned, rounded half away from zero.",
+  "planned_value_rule": "Planned value spreads each element's budget evenly over the working days of its scheduled tasks; at a status date it is the budget times the working days passed over the working days planned, rounded half away from zero. The dates are the ones the approved budget was made with, so a plan that slips shows as late until a new version is approved.",
   "rule": "Budget at completion (BAC) is the approved budget. Earned value (EV) is BAC times progress. Planned value (PV) is the budget planned to be done by the status date. Actual cost (AC) is what was spent. Cost variance is EV less AC and schedule variance EV less PV; CPI is EV over AC and SPI EV over PV, as basis points. The estimate at completion is AC plus the work left divided by CPI (cpi), by CPI times SPI (cpi_spi), at plan (plan), or the project manager's own estimate to complete (bottom_up). Every figure is whole minor units, rounded once, half away from zero.",
   "thresholds_bp": { "amber": 9500, "red": 9000 }
  },
  "billing": {
   "kinds": ["time_materials", "fixed", "milestone", "percent_complete"],
-  "rule": "Each project has one billing kind and a contract value in whole minor units. Time and materials bills approved billable time at the person's bill rate and billable costs with their mark-up; fixed price bills its schedule on its dates; milestone bills a milestone once the customer has accepted it; percentage of completion bills the contract value times cost to date over the estimate at completion, less what was already billed. Every item is billed once: an hour, a cost, a schedule line or a milestone never appears on two bills. A bill is prepared by the project manager and approved by finance or the owner who did not prepare it. With LynkInv the approved bill becomes a LynkInv draft invoice; without it LynkProj keeps the bill and the reference of the invoice made elsewhere.",
+  "rule": "Each project has one billing kind and a contract value in whole minor units. Time and materials bills approved billable time at the person's bill rate and billable costs with their mark-up; fixed price bills its schedule on its dates; milestone bills a milestone once the customer has accepted it; percentage of completion bills the contract value times cost to date over the estimate at completion, less what was already billed. Every item is billed once: an hour, a cost, a schedule line or a milestone never appears on two bills. A bill is prepared by the project manager and approved by finance or the owner who did not prepare it. With LynkInv the approved bill becomes a LynkInv draft invoice; without it LynkProj keeps the bill and the reference of the invoice made elsewhere. A contract value on time and materials is a ceiling: nothing is billed above it.",
   "markup_max_bp": 100000
  },
  "capital": {
@@ -77,7 +77,7 @@
   "approve_budget": ["portfolio_manager", "finance", "owner"],
   "approve_time": ["project_manager", "portfolio_manager", "owner"],
   "approve_bill": ["finance", "owner"],
-  "rule": "Nobody approves what they prepared: a budget, a baseline change, a bill or their own time."
+  "rule": "Nobody approves what they prepared: a budget, a baseline change, a bill or their own time. Whoever added or asked for a project never approves it, there is always an owner, and a closed or cancelled project takes no new plan, time or cost."
  },
  "standalone": {
   "rule": "LynkProj works on its own: its own list of people, time, costs, commitments and bills. LynkHR, LynkAcc and LynkInv only add doors when the business has them; nothing is copied twice."
@@ -130,7 +130,7 @@
   "rule": "Anyone with a role asks for a project with its cost and length. People other than the asker score it from 0 to 5 on each criterion; its score is the average of their weighted scores in basis points. Only an owner or portfolio manager who did not ask approves (which opens the project as proposed) or rejects with a reason; the asker may withdraw before a decision."
  },
  "scenarios": {
-  "rule": "A scenario is a set of asked-for projects against a budget and a number of working days of the shared people. Its cost, length and score are added up and it says when it does not fit. The suggestion fills the budget by score for each unit of cost (ties by higher score, then the order asked) and is always labelled a suggestion. Nothing changes the plan until a person applies a scenario, which approves its projects one by one by the same rules."
+  "rule": "A scenario is a set of asked-for projects against a budget and a number of working days of the shared people. Its cost, length and score are added up and it says when it does not fit. The suggestion fills the budget by score for each unit of cost (ties by higher score, then the order asked) and is always labelled a suggestion. Nothing changes the plan until a person applies a scenario, which approves its projects one by one by the same rules. What could not be approved may be applied again."
  },
  "sprints": {
   "points": [
@@ -162,6 +162,6 @@
    "commitments_over": 15,
    "velocity_down": 10
   },
-  "rule": "LynkAssist's risk forecast adds up named signals from the project's own figures (CPI, SPI, late milestones, overloads, budget used, open commitments beyond what is left, falling velocity) into points from 0 to 100, with every reason shown and the finish forecast from SPI. It is always labelled a forecast and a suggestion; the status summary is a draft a person checks and sends. It never changes the plan."
+  "rule": "LynkAssist's risk forecast adds up named signals from the project's own figures (CPI, SPI, late milestones, overloads, budget used, open commitments beyond what is left, falling velocity) into points from 0 to 100, with every reason shown and the finish forecast from SPI. It is always labelled a forecast and a suggestion; the status summary is a draft a person checks and sends. It never changes the plan. Past the planned finish the forecast is the work left at the pace so far; with no work done there is no date."
  }
 }

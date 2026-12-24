@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "93ac77e69fe1f55a89f3870f71cac56af944302a8ea58cf74af233e0d9a315ab",
+ "source_sha256": "6ad37e424bf99faf1faf80019ae139e0a1b526fc90bbb438de52d40830bea7f3",
  "texts": {
   "bp_agree": "{n}. 동의합니다",
   "bp_alert": "보안 알림이 있습니다. 메시지를 열어 확인하세요.",
@@ -22,6 +22,7 @@
   "bp_enter_pin": "PIN을 입력하세요:",
   "bp_handed": "상담원이 전화나 문자를 드립니다. 사례 번호는 {case}입니다.",
   "bp_help": "{n}. 도움말",
+  "bp_help_articles": "{n}. 도움말 문서",
   "bp_help_link": "{n}. 링크 보내 주세요",
   "bp_help_person": "{n}. 상담원과 이야기하기",
   "bp_help_pin_help": "{n}. PIN을 잊었어요",

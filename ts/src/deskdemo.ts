@@ -1,0 +1,66 @@
+/** The Business app's place for LynkMarket orders on sample data: the desk (ts/src/marketdesk.ts) with a sandbox that answers as the
+ *  cloud would, on the same rules (services/market.py). A page's later part: the first screen never waits for it. */
+import { MARKET } from "./market.generated.js";
+import { mkMayMove } from "./market.js";
+import type { MkStep } from "./market.js";
+import { parseAmount } from "./enterprise.js";
+import { MarketDesk } from "./marketdesk.js";
+import type { MsAsk, MsDesk, MsLook, MsOrder } from "./marketdesk.js";
+
+export interface DdGoods { name: string; price: number }
+/** What the page gives: typed amounts are read here, as whole minor units, so the first screen does not carry the reader. */
+export type DdLook = Omit<MsLook, "parse">;
+const ddLook = (o: DdLook): MsLook => ({ ...o, parse: (x) => parseAmount(x, o.decimals) });
+const DD_CODE = "123456";                                       // the sample code the page names as a sample
+
+/** Sample orders, problems, returns, reviews and figures made from the shop's own sample goods, now. */
+export function ddSample(goods: readonly DdGoods[], currency: string, now: number, said: string): MsDesk {
+  const g = (i: number): DdGoods => goods[i % goods.length]!, min = 60, hour = 3600, day = 86400, answer = MARKET.orders.answer_minutes * min, ask = MARKET.problems.answer_hours * hour;
+  const o = (id: string, code: string, step: MkStep, way: string, cash: boolean, ago: number, lines: [number, number][], more: Partial<MsOrder> = {}): MsOrder => {
+    const ls = lines.map(([i, qty]) => ({ name: g(i).name, qty, price: g(i).price }));
+    return { id, code, step, way, cash, total: ls.reduce((a, l) => a + l.price * l.qty, 0), currency, at: now - ago, answerBy: step === "placed" ? now - ago + answer : null, why: null, refund: "none", lines: ls, ...more };
+  };
+  const orders = [o("o1", "LOORD-7215-3380-1149", "placed", "delivery", true, 12 * min, [[0, 2], [3, 1]]), o("o2", "LOORD-4408-9172-6059", "placed", "pickup", false, 25 * min, [[4, 3]]),
+    o("o3", "LOORD-1937-5526-8813", "accepted", "delivery", false, 70 * min, [[5, 1], [6, 4]]), o("o4", "LOORD-6602-1849-3378", "on_the_way", "delivery", true, 2 * hour, [[2, 2]]),
+    o("o5", "LOORD-3051-7794-2268", "failed", "delivery", false, 5 * hour, [[10, 2]], { why: "buyer_away", refund: "due" }), o("o6", "LOORD-9483-0617-5522", "received", "pickup", true, 2 * day, [[1, 2]])];
+  const item = (i: number, seen: number | null, seenChange: number | null, n: number, ordersChange: number | null, reviews: number, stars: number | null, was: number | null = null): MsDesk["items"][number] =>
+    ({ name: g(i).name, seen, seenChange, orders: n, ordersChange, perHundred: seen === null ? null : Math.floor((2000 * n + seen) / (2 * seen)), money: n * g(i).price, currency, reviews, stars, price: g(i).price, priceWas: was });
+  return { orders,
+    problems: [{ id: "p1", order: "LOORD-8126-4470-9931", kind: "damaged", want: "refund", text: said, items: [g(5).name], most: g(5).price, currency, step: "open", answerBy: now - 3 * hour + ask }, { id: "p2", order: "LOORD-2749-6085-1138", kind: "missing_items", want: "replace", text: "", items: [g(6).name], most: 2 * g(6).price, currency, step: "offered", answerBy: null }],
+    returns: [{ id: "r1", order: "LOORD-5530-2918-7745", item: g(10).name, step: "asked", shopPays: false }, { id: "r2", order: "LOORD-1174-8036-4498", item: g(11).name, step: "accepted", shopPays: true }],
+    reviews: [{ id: "v1", item: g(0).name, stars: 5, text: "", answer: null, pictures: 1 }, { id: "v2", item: g(5).name, stars: 2, text: said, answer: null, pictures: 0 }],
+    owed: [], items: [item(0, 180, 20, 27, 8, 14, 46), item(3, 64, -20, 8, 0, 6, 42, g(3).price + Math.round(g(3).price / 10)), item(9, null, null, 1, null, 0, null)],
+    words: [{ word: g(0).name.toLowerCase(), visits: 41 }, { word: g(3).name.toLowerCase(), visits: 17 }] };
+}
+
+export class DeskDemo {
+  readonly desk: MarketDesk; private tries: number = MARKET.orders.code.most_tries; private n = 0;
+  constructor(goods: readonly DdGoods[], currency: string, now: number, said: string, private readonly redraw: () => void) { this.desk = new MarketDesk(ddSample(goods, currency, now, said)); }
+  get waiting(): number { return MarketDesk.waiting(this.desk.d); }
+  html(o: DdLook): string { return this.desk.html(ddLook(o)); }
+  input(field: string, value: string): void { this.desk.input(field, value); }
+  act(act: string, look: DdLook): void { const o = ddLook(look), a = this.desk.act(act, o); if (a) this.answer(a, o); }
+  /** Money owed back for part of an order: cash goes by hand, anything else through the payment partner. */
+  private owe(order: string, amount: number, currency: string, cash: boolean): void { if (amount > 0) this.desk.d.owed.push({ id: `b${++this.n}`, order, amount, currency, byHand: cash, state: "due" }); }
+  /** The sandbox's answer, as the cloud gives it (services/market.py). */
+  answer(a: MsAsk, o: MsLook): void {
+    const d = this.desk.d;
+    if (a.what === "order") {
+      const x = d.orders.find((y) => y.id === a.id)!;
+      if (a.to === "hand_over") {
+        if (this.tries < 1 || a.code !== DD_CODE) { this.tries = Math.max(0, this.tries - 1); this.desk.told = this.tries ? { level: "error", text: o.t("mkd_code_wrong", { n: o.num(this.tries) }), field: "msCode", how: o.t("fd_type_again") } : { level: "error", text: o.t("mkd_code_locked"), field: "msCode", how: o.t("mkd_code_new") }; return; }
+        this.tries = MARKET.orders.code.most_tries;
+      }
+      const to: MkStep = a.to === "hand_over" || a.to === "done_online" ? "received" : a.to;
+      if (mkMayMove(x.step, to, to === "received" ? "cloud" : "shop")) return;
+      x.step = to; x.answerBy = null; if (a.reason) x.why = a.reason; if ((to === "refused" || to === "failed") && !x.cash) x.refund = "due"; return;
+    }
+    if (a.what === "problem") { const p = d.problems.find((y) => y.id === a.id)!, full = (a.outcome === "refund" && a.amount === p.most && p.want === "refund") || (a.outcome === "replace" && p.want === "replace"); p.answerBy = null; p.step = full ? "settled" : "offered"; if (full && a.outcome === "refund") this.owe(p.order, a.amount, p.currency, true); return; }
+    if (a.what === "return") { const r = d.returns.find((y) => y.id === a.id)!, i = d.items.find((y) => y.name === r.item) ?? d.items[0]!; r.step = a.to; if (a.to === "back") this.owe(r.order, i.price, i.currency, false); return; }
+    if (a.what === "review") { d.reviews.find((y) => y.id === a.id)!.answer = a.text; return; }
+    // money through the payment partner: asked now, returned only when the partner says so
+    const done = a.what === "refund" ? d.orders.find((y) => y.id === a.id)! : null, back = a.what === "back" ? d.owed.find((y) => y.id === a.id)! : null;
+    if (done) done.refund = "asked"; if (back) back.state = "asked";
+    setTimeout(() => { if (done) done.refund = "returned"; if (back) d.owed.splice(d.owed.indexOf(back), 1); this.redraw(); }, 1500);
+  }
+}

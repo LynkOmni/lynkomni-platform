@@ -246,6 +246,17 @@ class AttendanceTests(unittest.TestCase):
         self.assertEqual(self.a.pin_group(self.place)["used"], 1, "the deleted PIN is never given again")
         with self.assertRaisesRegex(LocalRejection, "pin_not_recognised"): self.door().who(gpin)
 
+    def test_a_week_of_hours_ends_with_today_on_the_places_own_calendar(self):
+        """03:00 UTC on 2 March is already 16:00 on 2 March in Auckland: the shift of that morning is in the week."""
+        from datetime import datetime as D
+        place = self.a.add_place(self.m, self.boss, tz="Pacific/Auckland", now=T0); dev = uuid4(); self.a.add_door_device(self.m, place, dev, self.boss, now=T0)
+        t = D(2027, 3, 1, 19, tzinfo=timezone.utc).timestamp()                       # 08:00 on 2 March there; still 1 March in UTC
+        m = self.a.register(self.m, place, self.boss, "W77001", "work", "face_idcn", "w@example.org", "W", now=T0); self.a.agree(m, "email_link"); self.a.confirm(self.m, m, self.boss); self.a.create_pin(self.m, m, self.boss)
+        d = Door(LynkDVBox(self.m, place, dev, uuid4(), "manager", now=AT(t)), self.a.door_pack(dev)); pin = self.a.show_pin(self.m, m, self.boss)
+        d.check(pin, "in", ["ok"]); d.box.advance(hours=4); d.check(pin, "out", ["ok"])
+        for e in d.box.log: self.a.ingest(self.m, e, now=t + 4 * 3600)
+        self.assertEqual(self.a.week_minutes(self.m, m, now=t + 4 * 3600), 240); self.assertEqual(self.a.week_minutes(self.m, uuid4(), now=t), 0, "nobody by that name")
+
     def test_no_event_and_no_notice_carries_a_secret(self):
         grace, gpin = self.person("A6F87399"); eric, _ = self.person("R4279", name="Eric")
         self.a.set_checkers(self.m, self.place, [eric], self.boss); self.a.send_pin(self.m, grace, "email", self.boss, now=T0)

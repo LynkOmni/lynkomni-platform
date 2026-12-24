@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "93ac77e69fe1f55a89f3870f71cac56af944302a8ea58cf74af233e0d9a315ab",
+ "source_sha256": "6ad37e424bf99faf1faf80019ae139e0a1b526fc90bbb438de52d40830bea7f3",
  "texts": {
   "bp_agree": "{n}. Mo gbà",
   "bp_alert": "Ìkìlọ̀ ààbò ń dúró. Ṣí Àwọn ìfiránṣẹ́ láti kà á.",
@@ -22,6 +22,7 @@
   "bp_enter_pin": "Tẹ PIN rẹ:",
   "bp_handed": "Ènìyàn kan yóò pè ọ́ tàbí kọ̀wé sí ọ. Nọ́ńbà ẹjọ́ rẹ ni {case}.",
   "bp_help": "{n}. Ìrànlọ́wọ́",
+  "bp_help_articles": "{n}. Àwọn àpilẹ̀kọ ìrànlọ́wọ́",
   "bp_help_link": "{n}. Fi ìjápọ̀ ránṣẹ́ sí mi",
   "bp_help_person": "{n}. Bá ènìyàn sọ̀rọ̀",
   "bp_help_pin_help": "{n}. Mo gbàgbé PIN mi",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "a8f46e162fc12235e3c9941bdfe9c47c9b2336208e1b3865b962884dbbb6af28",
+ "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
  "texts": {
   "at_across_title": "Kérdezz szolgáltatásokon át",
   "at_after": "Utána",
@@ -113,6 +113,24 @@
   "at_w_payment_failing": "Ez a fizetés újra és újra sikertelen.",
   "at_w_price_below_cost": "Ez az ár alacsonyabb, mint amennyibe neked került ({cost}).",
   "at_w_stock_low": "Ez a termék az újrarendelési szint alatt van.",
-  "at_what": "Mi"
+  "at_what": "Mi",
+  "aw_btn": "Ez téves",
+  "aw_r_unsafe": "Árthat valakinek",
+  "aw_desk": "Tévesnek jelentett válaszok",
+  "aw_n": "Bejelentések: {n}",
+  "aw_fixed": "A válasz javítva",
+  "aw_right": "A válasz helyes",
+  "aw_second": "Másik embernek kell döntenie.",
+  "aw_first": "Előbb tegye közzé a javított cikket.",
+  "aw_hint": "A szabály a múlt héten megváltozott",
+  "aw_ask": "Mi volt a gond?",
+  "aw_r_fact": "Nem igaz",
+  "aw_r_old": "Elavult",
+  "aw_r_other": "Nem válaszolt a kérdésemre",
+  "aw_r_hard": "Nehéz volt követni",
+  "aw_when": "Egy munkatárs eddig megnézi: {when}.",
+  "aw_offline": "Ön offline. Amit ír, megőrizzük, és elküldjük, amikor újra online lesz.",
+  "aw_why": "Írja meg, miért.",
+  "aw_need": "Előbb írja le, miért."
  }
 }

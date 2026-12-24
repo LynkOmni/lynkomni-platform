@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "797e800fd120b2db10c76ac4eda4343178ed61e56fa6b9d8e98efd595fee6e34",
+ "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
  "texts": {
   "sfr_about": "Décisions qui vous concernent",
   "sfr_again": "Signaler autre chose",
@@ -96,6 +96,9 @@
   "sfr_x_facts": "Le fabricant nous a dit que ce sac est une copie.",
   "sfr_x_item": "Sac en cuir",
   "sfr_x_restored": "Le reçu montre que le sac est authentique.",
-  "title": "Page Sécurité"
+  "title": "Page Sécurité",
+  "sfr_call": "Appeler le {number}",
+  "sfr_call_in": "Numéro d’urgence ({country}) :",
+  "sfr_stay": "Rester en sécurité"
  }
 }
