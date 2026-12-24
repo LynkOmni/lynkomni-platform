@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "5b7d1cdfa0b283e715465962795fecccfe370e30f090966ad6849b13a282d808",
  "texts": {
   "account": "حساب",
   "active": "فعال",
@@ -317,6 +317,7 @@
   "it_profit": "ګټه",
   "it_profit_loss": "ګټه او زیان",
   "it_projects": "پروژې",
+  "it_protect": "زما شیان وساتئ",
   "it_protection": "ساتنه",
   "it_qr": "د هټۍ QR",
   "it_queue": "کتار",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "5b7d1cdfa0b283e715465962795fecccfe370e30f090966ad6849b13a282d808",
  "texts": {
   "account": "Tài khoản",
   "active": "Đang hoạt động",
@@ -317,6 +317,7 @@
   "it_profit": "Lợi nhuận",
   "it_profit_loss": "Lãi và lỗ",
   "it_projects": "Dự án",
+  "it_protect": "Bảo vệ đồ của tôi",
   "it_protection": "Bảo vệ",
   "it_qr": "Mã QR cửa hàng",
   "it_queue": "Hàng đợi",

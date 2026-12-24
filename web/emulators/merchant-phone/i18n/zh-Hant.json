@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "5b7d1cdfa0b283e715465962795fecccfe370e30f090966ad6849b13a282d808",
  "texts": {
   "account": "帳戶",
   "active": "使用中",
@@ -317,6 +317,7 @@
   "it_profit": "利潤",
   "it_profit_loss": "損益",
   "it_projects": "專案",
+  "it_protect": "保護我的物品",
   "it_protection": "保障",
   "it_qr": "店家 QR 碼",
   "it_queue": "排隊",

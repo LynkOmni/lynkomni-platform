@@ -18,7 +18,7 @@ const gvEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").rep
 const GV_STAFF: readonly (GdPerson & { word: string; role_word: string })[] = [{ id: "grace", role: "owner", word: "of_sample_staff_1", role_word: "of_role_owner" }, { id: "eric", role: "manager", word: "of_sample_staff_2", role_word: "of_role_manager" }];
 /** An animal needs a zone drawn on a map, so it is not offered in this table. */
 const GV_TYPES = (Object.keys(GUARDING.things.types) as GcThing[]).filter((x) => GUARDING.things.types[x].moved_m !== null);
-const GV_WHY = new Set(["adult_only", "lent_then", "not_agreed", "odometer", "tracker", "distance", "too_early", "too_late", "hours", "speed", "driver"]);
+const GV_WHY = new Set(["adult_only", "lent_then", "not_agreed", "odometer", "tracker", "distance", "loan_time", "hours", "number", "driver"]);
 const GV_DAY = 86_400, GV_FIRST_S = 300;                              // the first tracker's usual pace while standing still
 const gvDay = (d: string): number | null => { const t = Date.parse(`${d}T00:00:00Z`); return /^\d{4}-\d\d-\d\d$/.test(d) && !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === d ? t / 1000 : null; };
 const gvInt = (s: string): number => (/^\d{1,9}$/.test(s.trim()) ? Number(s.trim()) : NaN);
@@ -54,7 +54,7 @@ export class GuardView {
   }
   private section(title: string, body: string, rule?: string): string { return `<section class="of-form"><h2>${gvEsc(title)}</h2>${rule ? `<p class="note">${gvEsc(this.t(rule))}</p>` : ""}${body}</section>`; }
   private top(page: string): string {
-    const n = !this.note ? "" : this.note.ok ? noticeHtml(this.t, { level: "success", text: this.note.text }) : noticeHtml(this.t, { level: "error", text: this.note.text, how: this.note.how ?? this.t("gd_how") });
+    const n = !this.note ? "" : this.note.ok ? noticeHtml(this.t, { level: "success", text: this.note.text }) : noticeHtml(this.t, { level: "error", text: this.note.text, how: this.note.how ?? this.t("wf_fix") });
     const seats: [string, string][] = [...GV_STAFF.map((p) => [p.id, `${this.t(p.word)} · ${this.t(p.role_word)}`] as [string, string]), ...[...new Set(this.K.loans.map((l) => l.driver))].map((d) => [d, `${d} · ${this.t("gd_driver")}`] as [string, string])];
     const who = `<label class="of-field acl-who" for="gdWho"><span>${gvEsc(this.t("acl_working_as"))}</span><select id="gdWho" data-in="of:gd:who">${seats.map(([a, b]) => `<option value="${gvEsc(a)}"${a === this.who ? " selected" : ""}>${gvEsc(b)}</option>`).join("")}</select></label>`;
     const clock = this.sampleOn ? `<p class="note">${gvEsc(this.when(this.now))}</p><div class="acl-acts">${this.btn("tick:3600", "sd_hour_later")}${this.btn(`tick:${GV_DAY}`, "sd_day_later")}</div>` : "";
@@ -65,7 +65,8 @@ export class GuardView {
     return r.ok;
   }
   private why(w: string): { text: string; how?: string } {
-    if (w === "not_allowed" || w === "no_loan" || w === "other_side") return { text: this.t("sd_why_state"), how: this.t("gd_how_who") };
+    if (w === "not_allowed" || w === "no_loan" || w === "other_side") return { text: this.t("sd_why_state"), how: this.t("fd_ask_manager") };
+    if (w === "too_early" || w === "too_late") w = "loan_time"; else if (w === "speed") w = "number";
     return { text: this.t(w === "time" ? "cm_why_day" : GV_WHY.has(w) ? `gd_why_${w}` : "sd_why_state") };
   }
   private things(): [string, string][] { return this.G.items.map((i) => [i.unit, i.unit]); }
@@ -78,7 +79,7 @@ export class GuardView {
 
   private tg = new DataGrid("gd", [], 0); private tgWhy: (string | null)[] = []; private types: Record<string, GcThing> = {};
   private grid(): DataGrid {
-    const cols: GridCol[] = [{ key: "name", label: "gd_thing", kind: "text", hint: "gd_hint_thing" }, { key: "type", label: "ex_col_kind", kind: "choice", options: GV_TYPES.map((x) => [x, this.t(`gd_ty_${x}`)]) }, { key: "m", label: "gd_distance", kind: "text" }];
+    const cols: GridCol[] = [{ key: "name", label: "gd_thing", kind: "text", example: "Van 7" }, { key: "type", label: "ex_col_kind", kind: "choice", options: GV_TYPES.map((x) => [x, this.t(`gd_ty_${x}`)]) }, { key: "m", label: "gd_distance", kind: "text" }];
     const g = new DataGrid("gd", cols, 0);
     g.rows = this.tg.rows.length ? this.tg.rows : [{ name: "", type: "", m: "" }, { name: "", type: "", m: "" }];
     (g as unknown as { pasted: string }).pasted = (this.tg as unknown as { pasted: string }).pasted ?? "";
@@ -116,28 +117,28 @@ export class GuardView {
       `${gvEsc(this.t(this.loanState(l)))}${l.breaches.length && !l.ended ? `<br><strong>${gvEsc(this.t(`gd_b_${l.breaches.at(-1)!.what}`))}</strong>` : ""}`, this.btn(`open:${l.id}`, "sd_open", "link")]);
     const lend = this.boss() ? this.section(this.t("gd_lend"), `<div class="acl-form">${this.select("gdUnit", "unit", "gd_thing", this.things())}${this.select("gdKind", "kind", "ex_col_kind", GUARDING.loans.kinds.map((k) => [k, this.t(`gd_k_${k}`)]))}${this.field("gdDriver", "driver", "gd_driver", "Paul")}${this.field("gdFrom", "from", "fa_col_from", this.c.today)}${this.field("gdUntil", "until", "gl_f_until", this.c.today)}${this.field("gdH1", "h1", "gd_from_hour", "06:00")}${this.field("gdH2", "h2", "gd_to_hour", "22:00")}${this.field("gdMax", "max", "gd_max_speed", "90", ' inputmode="numeric"')}</div>
       <label class="of-check"><input type="checkbox" data-act="of:gd:adult"${this.f["adult"] ? " checked" : ""}><span>${gvEsc(this.t("gd_adult"))}</span></label><div class="acl-acts">${this.btn("lend", "gd_ask_driver", "primary")}</div>`) : "";
-    return `${this.top("gd_lending")}${this.open ? this.loanPart(this.open) : ""}${rows.length ? this.table(["gd_thing", "gd_driver", "gd_days", "of_col_state", "of_col_action"], rows) : `<p class="note">${gvEsc(this.t("sd_none"))}</p>`}${lend}`;
+    return `${this.top("gd_lending")}${this.open ? this.loanPart(this.open) : ""}${rows.length ? this.table(["gd_thing", "gd_driver", "fa_col_from", "of_col_state", "of_col_action"], rows) : `<p class="note">${gvEsc(this.t("sd_none"))}</p>`}${lend}`;
   }
   private loanPart(id: string): string {
     const l = this.K.loan(id);
     if (!l || (!this.boss() && l.driver !== this.who)) return "";
     const told = this.K.told(id, l.driver), wrote = (which: "out" | "back"): string => { const x = l[which]; if (!x) return "";
       const mayAgree = !x.agreed && (x.by === l.driver ? this.boss() : this.who === l.driver);
-      return `<p><strong>${gvEsc(this.t(which === "out" ? "gd_st_out" : "gd_is_back"))}</strong> · ${gvEsc(this.when(x.t))} · ${gvEsc(`${x.odo_km} km`)}${x.note ? ` · ${gvEsc(x.note)}` : ""}<br><span class="note">${gvEsc(this.name(x.by))}${x.agreed ? ` · ${gvEsc(this.t("of_agreed"))}: ${gvEsc(this.name(x.agreed))}` : ""}</span></p>${mayAgree ? `<div class="acl-acts">${this.btn(`confirm:${which}`, "gd_is_right")}</div>` : ""}`; };
+      return `<p><strong>${gvEsc(this.t(which === "out" ? "gd_st_out" : "gd_is_back"))}</strong> · ${gvEsc(this.when(x.t))} · ${gvEsc(`${x.odo_km} km`)}${x.note ? ` · ${gvEsc(x.note)}` : ""}<br><span class="note">${gvEsc(this.name(x.by))}${x.agreed ? ` · ${gvEsc(this.t("of_agreed"))}: ${gvEsc(this.name(x.agreed))}` : ""}</span></p>${mayAgree ? `<div class="acl-acts">${this.btn(`confirm:${which}`, "gd_agree")}</div>` : ""}`; };
     const breaches = l.breaches.map((b) => `<p>${gvEsc(this.when(b.t))} · <strong>${gvEsc(this.t(`gd_b_${b.what}`))}</strong></p>`).join("");
     const over = l.ended || l.back, form = over || (l.agreed === null) ? "" : `<div class="acl-form">${this.field("gdOdo", "odo", "gd_odometer", "48200", ' inputmode="numeric"')}${this.field("gdNote", "note", "fa_f_note", this.t("gd_hint_note"))}</div><div class="acl-acts">${this.btn(l.out ? "giveback" : "take", l.out ? "gd_is_back" : "gd_take", "primary")}</div>`;
-    const end = !over && this.boss() ? `<div class="acl-form">${this.field("gdWhy", "why", "acl_f_reason", this.t("gd_hint_end"))}</div><div class="acl-acts">${this.btn("endloan", "gd_end")}</div>` : "";
+    const end = !over && this.boss() ? `<div class="acl-form">${this.field("gdWhy", "why", "acl_f_reason", this.t("ct_hint_reason"))}</div><div class="acl-acts">${this.btn("endloan", "gd_end")}</div>` : "";
     return this.section(`${l.unit} · ${l.driver}`, `<p>${gvEsc(this.t(this.loanState(l)))} · ${gvEsc(this.limits(l.limits))}</p>${told ? `<p class="note">${gvEsc(this.t("gd_told", { n: told.trackers }))}</p>` : ""}${wrote("out")}${wrote("back")}${l.out && l.back ? `<p>${gvEsc(this.t("gd_driven", { n: l.back.odo_km - l.out.odo_km }))}</p>` : ""}${l.ended ? `<p class="note">${gvEsc(l.ended.reason)}</p>` : ""}${breaches}
-      ${!over && l.agreed === null && this.who === l.driver ? `<div class="acl-acts">${this.btn("agree", "gd_agree", "primary")}</div>` : ""}${form}${end}<div class="acl-acts">${this.btn("close", "gd_close", "link")}</div>`);
+      ${!over && l.agreed === null && this.who === l.driver ? `<div class="acl-acts">${this.btn("agree", "gd_agree", "primary")}</div>` : ""}${form}${end}<div class="acl-acts">${this.btn("close", "gr_close", "link")}</div>`);
   }
 
   private trackersPage(): string {
-    if (!this.boss()) return `${this.top("gd_trackers")}<p class="note">${gvEsc(this.t("gd_how_who"))}</p>`;
+    if (!this.boss()) return `${this.top("gd_trackers")}<p class="note">${gvEsc(this.t("fd_ask_manager"))}</p>`;
     const rows = this.K.trackers.map((x) => { const l = this.K.pairLook(x.unit, GV_FIRST_S)!;
       const says = l.main && l.second ? "gd_both" : l.main ? "gd_second_silent" : l.use ? "gd_took_over" : "gd_none_speaks";
       return [`<strong>${gvEsc(x.unit)}</strong>`, gvEsc(x.main), `${gvEsc(x.backup)}<br><span class="note">${gvEsc(this.K.hint(x.unit, this.who) ?? "")}</span>`, `${l.main && l.second ? gvEsc(this.t(says)) : `<strong>${gvEsc(this.t(says))}</strong>`}${x.battery === null ? "" : `<br>${l.low ? "<strong>" : ""}${gvEsc(this.t("gd_battery", { n: x.battery }))}${l.low ? "</strong>" : ""}`}`]; });
-    const add = this.section(this.t("gd_pair"), `<div class="acl-form">${this.select("gdTu", "tu", "gd_thing", this.things())}${this.field("gdTm", "tm", "gd_main", "TRK 1042")}${this.field("gdTb", "tb", "gd_second", "TRK 2217")}${this.field("gdTe", "te", "gd_every", "24", ' inputmode="numeric"')}${this.field("gdTh", "th", "gd_where", this.t("gd_hint_where"))}</div><div class="acl-acts">${this.btn("pair", "acl_save", "primary")}</div>`);
-    return `${this.top("gd_trackers")}${rows.length ? this.table(["gd_thing", "gd_main", "gd_second", "of_col_state"], rows) : `<p class="note">${gvEsc(this.t("sd_none"))}</p>`}${add}`;
+    const add = this.section(this.t("gd_pair"), `<div class="acl-form">${this.select("gdTu", "tu", "gd_thing", this.things())}${this.field("gdTm", "tm", "gd_main", "TRK 1042")}${this.field("gdTb", "tb", "of_page_gd_trackers", "TRK 2217")}${this.field("gdTe", "te", "gd_every", "24", ' inputmode="numeric"')}${this.field("gdTh", "th", "gd_where", this.t("gd_hint_where"))}</div><div class="acl-acts">${this.btn("pair", "acl_save", "primary")}</div>`);
+    return `${this.top("gd_trackers")}${rows.length ? this.table(["gd_thing", "gd_main", "of_page_gd_trackers", "of_col_state"], rows) : `<p class="note">${gvEsc(this.t("sd_none"))}</p>`}${add}`;
   }
 
   private evidencePage(): string {
@@ -185,14 +186,14 @@ export class GuardView {
       if ((h1 || h2) && (m1 === null || m2 === null)) { this.said({ ok: false, why: "hours" }); return true; }
       const r = from === null || until === null ? { ok: false, why: "time" } : K.lend({ unit: f["unit"] || (this.G.items[0]?.unit ?? ""), kind: (f["kind"] || "rental") as GcLoan["kind"], driver: f["driver"]!.trim(), adult: !!f["adult"], from, until: until + GV_DAY, by: this.who,
         limits: { hours: m1 !== null && m2 !== null ? { from_min: m1, to_min: m2, offset_min: this.c.offset?.() ?? 0 } : null, max_mms: max ? Math.floor(gvInt(max) * 2500 / 9) : null } });
-      if (this.said(r, "gd_ok_asked")) { for (const x of ["driver", "from", "until", "h1", "h2", "max", "adult"]) f[x] = ""; this.open = (r as GdRes).id ?? ""; }
+      if (this.said(r, "acl_ok_kept")) { for (const x of ["driver", "from", "until", "h1", "h2", "max", "adult"]) f[x] = ""; this.open = (r as GdRes).id ?? ""; }
     }
     else if (k === "open") { this.open = v; f["odo"] = ""; f["note"] = ""; f["why"] = ""; }
     else if (k === "close") this.open = "";
     else if (k === "agree") this.said(K.agree(this.open, this.who));
     else if ((k === "take" || k === "giveback") && l) { if (this.said(k === "take" ? K.take(l.id, this.who, gvInt(f["odo"] ?? ""), f["note"] ?? "") : K.giveBack(l.id, this.who, gvInt(f["odo"] ?? ""), f["note"] ?? ""))) { f["odo"] = ""; f["note"] = ""; } }
     else if (k === "confirm") this.said(K.confirm(this.open, v === "back" ? "back" : "out", this.who));
-    else if (k === "endloan") { const r = K.endLoan(this.open, this.who, f["why"] ?? ""); if (r.why === "reason_missing") this.note = { ok: false, text: this.t("gd_why_reason") }; else if (this.said(r)) f["why"] = ""; }
+    else if (k === "endloan") { const r = K.endLoan(this.open, this.who, f["why"] ?? ""); if (r.why === "reason_missing") this.note = { ok: false, text: this.t("ct_why_reason") }; else if (this.said(r)) f["why"] = ""; }
     else if (k === "pair") { const e = gvInt(f["te"] ?? ""); if (this.said(e >= 1 && e <= 168 ? K.pair({ unit: f["tu"] || (this.G.items[0]?.unit ?? ""), main: (f["tm"] ?? "").trim(), backup: (f["tb"] ?? "").trim(), every_s: e * 3600, hint: (f["th"] ?? "").trim(), by: this.who }) : { ok: false, why: "tracker" })) for (const x of ["tm", "tb", "te", "th"]) f[x] = ""; }
     else if (k === "evidence") { const from = day("e1"), to = day("e2"); this.pack = from === null || to === null ? null : K.evidence(f["eu"] || (this.G.items[0]?.unit ?? ""), from, to + GV_DAY, this.who); if (!this.pack) this.said({ ok: false, why: "time" }); }
     else return false;

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "5b7d1cdfa0b283e715465962795fecccfe370e30f090966ad6849b13a282d808",
  "texts": {
   "account": "অ্যাকাউন্ট",
   "active": "সক্রিয়",
@@ -317,6 +317,7 @@
   "it_profit": "লাভ",
   "it_profit_loss": "লাভ ও ক্ষতি",
   "it_projects": "প্রকল্প",
+  "it_protect": "আমার জিনিস সুরক্ষা করুন",
   "it_protection": "সুরক্ষা",
   "it_qr": "দোকানের QR",
   "it_queue": "সারি",

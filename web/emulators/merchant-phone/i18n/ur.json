@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "5b7d1cdfa0b283e715465962795fecccfe370e30f090966ad6849b13a282d808",
  "texts": {
   "account": "اکاؤنٹ",
   "active": "فعال",
@@ -317,6 +317,7 @@
   "it_profit": "منافع",
   "it_profit_loss": "نفع و نقصان",
   "it_projects": "منصوبے",
+  "it_protect": "میری چیزوں کی حفاظت",
   "it_protection": "تحفظ",
   "it_qr": "دکان کا QR",
   "it_queue": "قطار",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "5b7d1cdfa0b283e715465962795fecccfe370e30f090966ad6849b13a282d808",
  "texts": {
   "account": "اڪائونٽ",
   "active": "فعال",
@@ -317,6 +317,7 @@
   "it_profit": "نفعو",
   "it_profit_loss": "نفعو ۽ نقصان",
   "it_projects": "منصوبا",
+  "it_protect": "منهنجي شين جي حفاظت",
   "it_protection": "تحفظ",
   "it_qr": "دڪان جو QR",
   "it_queue": "قطار",

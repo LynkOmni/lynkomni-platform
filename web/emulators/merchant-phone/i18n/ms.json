@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "5b7d1cdfa0b283e715465962795fecccfe370e30f090966ad6849b13a282d808",
  "texts": {
   "account": "Akaun",
   "active": "Aktif",
@@ -317,6 +317,7 @@
   "it_profit": "Keuntungan",
   "it_profit_loss": "Untung dan rugi",
   "it_projects": "Projek",
+  "it_protect": "Lindungi barang saya",
   "it_protection": "Perlindungan",
   "it_qr": "QR kedai",
   "it_queue": "Barisan",

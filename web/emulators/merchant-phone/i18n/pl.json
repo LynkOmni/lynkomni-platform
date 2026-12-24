@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "5b7d1cdfa0b283e715465962795fecccfe370e30f090966ad6849b13a282d808",
  "texts": {
   "account": "Konto",
   "active": "Aktywne",
@@ -317,6 +317,7 @@
   "it_profit": "Zysk",
   "it_profit_loss": "Zyski i straty",
   "it_projects": "Projekty",
+  "it_protect": "Chroń moje rzeczy",
   "it_protection": "Ochrona",
   "it_qr": "Kod QR sklepu",
   "it_queue": "Kolejka",

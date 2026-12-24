@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "5b7d1cdfa0b283e715465962795fecccfe370e30f090966ad6849b13a282d808",
  "texts": {
   "account": "Account",
   "active": "Aktibo",
@@ -317,6 +317,7 @@
   "it_profit": "Kita",
   "it_profit_loss": "Kita at lugi",
   "it_projects": "Mga proyekto",
+  "it_protect": "Protektahan ang mga gamit ko",
   "it_protection": "Proteksyon",
   "it_qr": "QR ng tindahan",
   "it_queue": "Pila",

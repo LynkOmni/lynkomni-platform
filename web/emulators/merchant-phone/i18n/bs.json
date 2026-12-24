@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "5b7d1cdfa0b283e715465962795fecccfe370e30f090966ad6849b13a282d808",
  "texts": {
   "account": "Račun",
   "active": "Aktivno",
@@ -317,6 +317,7 @@
   "it_profit": "Dobit",
   "it_profit_loss": "Račun dobiti i gubitka",
   "it_projects": "Projekti",
+  "it_protect": "Zaštiti moje stvari",
   "it_protection": "Zaštita",
   "it_qr": "QR kod prodavnice",
   "it_queue": "Red",

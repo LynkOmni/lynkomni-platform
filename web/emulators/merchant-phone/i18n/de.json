@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "5b7d1cdfa0b283e715465962795fecccfe370e30f090966ad6849b13a282d808",
  "texts": {
   "account": "Konto",
   "active": "Aktiv",
@@ -317,6 +317,7 @@
   "it_profit": "Gewinn",
   "it_profit_loss": "Gewinn und Verlust",
   "it_projects": "Projekte",
+  "it_protect": "Meine Dinge schützen",
   "it_protection": "Schutz",
   "it_qr": "QR-Code des Ladens",
   "it_queue": "Warteschlange",

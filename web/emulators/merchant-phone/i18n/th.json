@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "5b7d1cdfa0b283e715465962795fecccfe370e30f090966ad6849b13a282d808",
  "texts": {
   "account": "บัญชี",
   "active": "ใช้งานอยู่",
@@ -317,6 +317,7 @@
   "it_profit": "กำไร",
   "it_profit_loss": "กำไรขาดทุน",
   "it_projects": "โครงการ",
+  "it_protect": "ปกป้องสิ่งของของฉัน",
   "it_protection": "การป้องกัน",
   "it_qr": "QR ร้าน",
   "it_queue": "คิว",

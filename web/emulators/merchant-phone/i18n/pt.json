@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "5b7d1cdfa0b283e715465962795fecccfe370e30f090966ad6849b13a282d808",
  "texts": {
   "account": "Conta",
   "active": "Ativo",
@@ -317,6 +317,7 @@
   "it_profit": "Lucro",
   "it_profit_loss": "Lucros e perdas",
   "it_projects": "Projetos",
+  "it_protect": "Proteger os meus bens",
   "it_protection": "Proteção",
   "it_qr": "QR da loja",
   "it_queue": "Fila",

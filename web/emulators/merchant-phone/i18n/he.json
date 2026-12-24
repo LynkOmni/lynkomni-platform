@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "5b7d1cdfa0b283e715465962795fecccfe370e30f090966ad6849b13a282d808",
  "texts": {
   "account": "חשבון",
   "active": "פעיל",
@@ -317,6 +317,7 @@
   "it_profit": "רווח",
   "it_profit_loss": "רווח והפסד",
   "it_projects": "פרויקטים",
+  "it_protect": "הגנה על הדברים שלי",
   "it_protection": "הגנה",
   "it_qr": "קוד QR של החנות",
   "it_queue": "תור",

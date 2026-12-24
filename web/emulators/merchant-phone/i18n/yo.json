@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "5b7d1cdfa0b283e715465962795fecccfe370e30f090966ad6849b13a282d808",
  "texts": {
   "account": "Àkọọ́lẹ̀",
   "active": "Ó ń ṣiṣẹ́",
@@ -317,6 +317,7 @@
   "it_profit": "Èrè",
   "it_profit_loss": "Èrè àti àdánù",
   "it_projects": "Àwọn iṣẹ́ àkànṣe",
+  "it_protect": "Dáàbò bo àwọn ohun mi",
   "it_protection": "Ààbò",
   "it_qr": "QR ṣọ́ọ̀bù",
   "it_queue": "Ìlà",

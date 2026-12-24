@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "5b7d1cdfa0b283e715465962795fecccfe370e30f090966ad6849b13a282d808",
  "texts": {
   "account": "Hesap",
   "active": "Etkin",
@@ -317,6 +317,7 @@
   "it_profit": "Kâr",
   "it_profit_loss": "Kâr ve zarar",
   "it_projects": "Projeler",
+  "it_protect": "Eşyalarımı koru",
   "it_protection": "Koruma",
   "it_qr": "Dükkân QR'ı",
   "it_queue": "Sıra",

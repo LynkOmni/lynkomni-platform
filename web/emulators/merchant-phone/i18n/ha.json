@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "5b7d1cdfa0b283e715465962795fecccfe370e30f090966ad6849b13a282d808",
  "texts": {
   "account": "Asusu",
   "active": "Mai aiki",
@@ -317,6 +317,7 @@
   "it_profit": "Riba",
   "it_profit_loss": "Riba da asara",
   "it_projects": "Shirin ayyuka",
+  "it_protect": "Kare kayana",
   "it_protection": "Kariya",
   "it_qr": "QR na shago",
   "it_queue": "Layi",
