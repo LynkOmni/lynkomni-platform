@@ -1,0 +1,67 @@
+/* The phone of a community health worker. An original LynkOmni design; every colour is a design token. */
+.phone { width: 380px; height: 780px; border-radius: 52px; padding: 16px; position: relative; background: linear-gradient(160deg, var(--device-shell-edge), var(--device-shell) 30%, var(--device-glass)); box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--device-glass) 60%, transparent); }
+.notch { position: absolute; top: 24px; left: 50%; width: 90px; height: 22px; margin-left: -45px; border-radius: var(--radius-control); background: var(--device-glass); z-index: 2; }
+.homebar { position: absolute; bottom: 24px; left: 50%; width: 120px; height: 5px; margin-left: -60px; border-radius: 3px; background: var(--on-device-key); opacity: .5; }
+.pscreen { height: 100%; border-radius: 38px; overflow: hidden; background: var(--bg-base); color: var(--text-primary); display: flex; flex-direction: column; font-family: var(--font-body); font-size: 14px; overflow-wrap: anywhere; position: relative; }
+.pscreen.dark { color-scheme: dark; }
+.tscreen .rtop { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-block-end: 1px solid var(--border-subtle); }
+.tscreen .rtop strong { flex: 1; min-inline-size: 0; font: 700 16px/1.3 var(--font-heading); }
+.tscreen .rmark { display: inline-flex; inline-size: 24px; block-size: 24px; color: var(--brand-ink); } .tscreen .rmark .ic { inline-size: 24px; block-size: 24px; }
+.tscreen .rbody { padding: 14px; display: flex; flex-direction: column; gap: 12px; flex: 1; min-block-size: 0; overflow-y: auto; }
+.tscreen h2 { margin: 0; font: 700 20px/1.3 var(--font-heading); } .tscreen h3 { margin: 0; font: 700 15px/1.3 var(--font-heading); } .tscreen p { margin: 0; line-height: 1.5; }
+.tscreen .sub { color: var(--text-secondary); font-size: 14px; }
+.tscreen button { font: inherit; }
+.tscreen .primary { min-block-size: var(--touch-target); padding: 8px 18px; border-radius: var(--radius-control); border: 0; background: var(--brand-primary); color: var(--on-brand); font-weight: 700; cursor: pointer; }
+.tscreen .secondary { min-block-size: var(--touch-target); padding: 8px 16px; border-radius: var(--radius-control); border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-primary); cursor: pointer; }
+.tscreen .primary:disabled, .tscreen .secondary:disabled { opacity: .5; cursor: not-allowed; }
+.tscreen .secondary[aria-pressed="true"] { border: 2px solid var(--brand-primary); background: var(--brand-subtle); }
+.tscreen .link { display: inline-flex; align-items: center; gap: 6px; min-block-size: var(--touch-target); padding: 0 4px; border: 0; background: none; color: var(--brand-ink); font-weight: 600; cursor: pointer; align-self: flex-start; }
+.tscreen :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.tscreen .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.tscreen .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; align-items: start; }
+.tscreen .col { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); padding: 10px; display: flex; flex-direction: column; gap: 8px; min-inline-size: 0; }
+.tscreen .col h3 { display: flex; justify-content: space-between; gap: 8px; } .tscreen .col h3 span { color: var(--text-secondary); font-weight: 600; }
+.tscreen ul, .tscreen ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.tscreen .jb { inline-size: 100%; min-block-size: var(--touch-target); text-align: start; padding: 8px 10px; border-radius: var(--radius-small); border: 1px solid var(--border-strong); background: var(--bg-base); color: var(--text-primary); cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+.tscreen .jb span { color: var(--text-secondary); font-size: 13px; }
+.tscreen .card { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.tscreen .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-block: 6px; border-block-end: 1px solid var(--border-subtle); } .tscreen .row:last-child { border-block-end: 0; }
+.tscreen .row > div { display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; flex: 1 1 180px; }
+.tscreen .field { display: grid; gap: 4px; } .tscreen .field span { font-weight: 600; font-size: 14px; }
+.tscreen .field input, .tscreen .field select { min-block-size: 48px; padding: 8px 10px; border-radius: var(--radius-control); border: 1px solid var(--border-strong); background: var(--bg-base); color: var(--text-primary); font: inherit; }
+.tscreen .tag { display: inline-block; padding: 1px 8px; border-radius: var(--radius-pill); border: 1px solid var(--border-subtle); font-size: 12px; color: var(--text-primary); background: var(--bg-base); align-self: flex-start; }
+.ic { display: inline-flex; inline-size: 20px; block-size: 20px; flex: none; } .ic svg { inline-size: 100%; block-size: 100%; display: block; } .chip .ic { inline-size: 12px; block-size: 12px; }
+.chip { display: inline-flex; gap: 4px; align-items: center; padding: 2px 10px; border-radius: var(--radius-pill); border: 1px solid var(--border-subtle); font-size: 13px; }
+/* Turned sideways from the panel: the same device held the other way; ts/src/turn.ts turnDevice sets data-turn. */
+.tscreen[dir="rtl"] .link .ic svg { transform: scaleX(-1); }   /* Back points the way the language reads */
+.tscreen h2 .count { color: var(--text-secondary); font-weight: 600; }
+.tscreen .inline { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; } .tscreen .inline .field { flex: 1 1 160px; min-inline-size: 0; }
+.tscreen .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+.tscreen .line .jb { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 12px; } .tscreen .line .jb strong { flex: 1 1 120px; }
+/* The colours of danger: always with their word. */
+.tri { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: var(--radius-pill); border: 1px solid var(--border-strong); background: var(--bg-base); color: var(--text-primary); font: 600 13px var(--font-body); }
+.tscreen .jb .tri { color: var(--text-primary); }
+.tri-red, .tscreen .jb .tri-red { background: var(--status-danger-bg); color: var(--status-danger-text); border-color: var(--status-danger-border); }
+.tri-yellow, .tscreen .jb .tri-yellow { background: var(--status-warning-bg); color: var(--status-warning-text); border-color: var(--status-warning-border); }
+.tri-orange, .tscreen .jb .tri-orange { background: var(--status-warning-text); color: var(--status-warning-bg); border-color: var(--status-warning-text); }   /* filled, so orange is never taken for yellow */
+.tri-green, .tscreen .jb .tri-green { background: var(--status-success-bg); color: var(--status-success-text); border-color: var(--status-success-border); }
+.tscreen .trib { min-block-size: var(--touch-target); padding: 8px 16px; border-radius: var(--radius-control); cursor: pointer; }
+.tscreen .row > .inline { flex-direction: row; align-items: flex-end; flex: 1 1 260px; }
+.tscreen .inline .ph-count { display: none; }   /* a box and the button beside it stand on one line */
+.tscreen .tick { display: flex; align-items: center; gap: 10px; min-block-size: var(--touch-target); cursor: pointer; } .tscreen .tick input { inline-size: 22px; block-size: 22px; accent-color: var(--brand-primary); flex: none; }
+.tscreen .ok { display: flex; align-items: center; gap: 6px; color: var(--status-success-text); font-weight: 600; }
+.tscreen .rxlabel { display: grid; gap: 2px; padding: 10px 12px; border: 1px dashed var(--border-strong); border-radius: var(--radius-small); background: var(--bg-base); font-size: 14px; } .tscreen .rxlabel strong { font-size: 16px; }
+.tscreen .tri .ic { inline-size: 16px; block-size: 16px; margin-inline-end: 4px; }
+.tscreen .two { align-items: end; } .tscreen .two .ph-count { display: none; }
+.tscreen .acts > button:has(> .ic) { display: inline-flex; align-items: center; gap: 6px; }
+.tscreen .handrow { display: flex; flex-direction: column; gap: 6px; padding-block: 10px; border-block-start: 1px solid var(--border-subtle); }
+.tscreen p.acts:empty, .tscreen p.sub:empty { display: none; }
+#screen .inline input:not([type="checkbox"]), #screen .inline .lo-selbtn, #screen .inline > button { block-size: auto; min-block-size: 51px; }   /* boxes, choices and the button beside them stand on one line */
+.pscreen .rtop { padding: 52px 16px 10px; background: var(--bg-surface); flex-wrap: wrap; } .pscreen .rtop strong { flex: 1 1 9ch; } .pscreen .rbody { padding: 12px 14px 16px; }
+.pscreen .line .jb { align-items: flex-start; } .pscreen .jb .tags { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 100%; } .pscreen .line .jb > span:not(.tags) { flex: 1 1 100%; }
+.pscreen .jb .tri .ic { color: inherit; }
+.pscreen .ask { display: flex; flex-direction: column; gap: 6px; padding-block: 6px; border-block-end: 1px solid var(--border-subtle); } .pscreen .ask:last-child { border-block-end: 0; } .pscreen .ask .secondary { flex: 1 1 100px; }
+.mtabs { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 2px; padding: 6px 8px 22px; background: var(--bg-surface); border-top: 1px solid var(--border-subtle); }
+.mtabs button { min-height: 52px; min-width: 0; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--text-primary); font: 600 12px/1.2 var(--font-body); cursor: pointer; }
+.mtabs button[aria-current="page"] { background: var(--brand-subtle); color: var(--brand-ink); } .mtabs .ic { width: 20px; height: 20px; }
+.phone[data-turn="sideways"] { width: 780px; height: 380px; } .phone[data-turn="sideways"] .rtop { padding-top: 14px; } .phone[data-turn="sideways"] .notch { display: none; }

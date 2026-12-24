@@ -48,6 +48,7 @@
         "health-clinic",
         "health-pharmacy",
         "health-ward",
+        "health-community",
         "health-laboratory"
       ],
       "switch": "Device settings: Key tones on or off, Vibration on or off, Volume low, medium or high",
@@ -75,6 +76,7 @@
         "health-clinic",
         "health-pharmacy",
         "health-ward",
+        "health-community",
         "health-laboratory"
       ],
       "switch": "Device settings: Key tones; the manager chooses per-key or same tone",

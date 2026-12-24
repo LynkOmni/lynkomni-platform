@@ -27,7 +27,7 @@ class NameWaits(unittest.TestCase):
         with open(os.path.join(ROOT, "providers", "registry.v1.json"), encoding="utf-8") as f:
             waiting = "medix_name_clearance" in f.read()
         if waiting:
-            for emu in ("health-clinic", "health-my", "health-pharmacy", "health-laboratory", "health-ward"):
+            for emu in ("health-clinic", "health-my", "health-pharmacy", "health-laboratory", "health-ward", "health-community"):
                 self.assertNotIn("medix", json.dumps(words(emu)).lower(), emu)
 
 
@@ -208,6 +208,54 @@ class HealthScreens(unittest.TestCase):
         self.assertIn(w["wd_missing"], screen())                                   # nobody leaves before the list is done
         self.tap(pg, "step:medicines"); self.tap(pg, "step:follow_up"); self.tap(pg, "gone")
         self.assertEqual(pg.locator("#screen .jb", has_text="Bea").count(), 0)
+        self.assertEqual(self.errors, [])
+
+    def test_a_home_visit_asks_everything_and_never_leaves_danger_open(self):
+        w, pg = words("health-community"), self.page("health-community")
+        screen = lambda: pg.inner_text("#screen")
+        self.sign(pg, "ada", "1357")
+        self.assertIn(w["hv_r_back"], pg.locator("#screen .jb").first.inner_text())   # who never arrived comes first
+        pg.locator("#screen .jb", has_text="Alma").click()
+        self.tap(pg, "finish:seen")
+        self.assertIn(w["hv_not_finished"], screen())                              # nobody was asked yet
+        pg.locator("#screen .jb", has_text="Alma").click(); self.tap(pg, "away"); self.tap(pg, "back")
+        pg.locator("#screen .jb", has_text="Omar").click()
+        self.assertEqual(pg.locator('#screen [data-act^="vac:"]').count(), 0)       # no vaccine before the check
+        self.tap(pg, "says:wake=0"); self.tap(pg, "check")
+        self.assertIn(w["hv_ask_all"], screen())
+        for x in ("wake", "breath", "feed", "fits"):
+            self.tap(pg, f"says:{x}=0")
+        self.tap(pg, "check"); self.tap(pg, "vac:Measles")
+        self.assertIn(w["hv_given"], screen())
+        self.tap(pg, "again")
+        for x in ("wake", "breath", "feed", "fits"):
+            self.tap(pg, f"says:{x}={int(x == 'feed')}")
+        self.tap(pg, "check")
+        self.assertIn(w["hv_needs_clinic"], screen())
+        self.tap(pg, "back"); self.tap(pg, "finish:seen")
+        self.assertIn(w["hv_not_finished"], screen())                              # danger with no answer holds the visit
+        pg.locator("#screen .jb", has_text="Omar").click(); self.tap(pg, "send")
+        self.assertRegex(screen(), r"R-HV-\d+")
+        self.tap(pg, "back"); self.tap(pg, "finish:seen")
+        self.assertEqual(pg.locator("#screen .jb", has_text="Alma").count(), 0)
+        self.tap(pg, "view:homes"); pg.fill("#f_place", "Green gate"); self.tap(pg, "addhome")
+        pg.fill("#f_name", "omar"); pg.fill("#f_born", "2026-02-31"); self.tap(pg, "addperson")
+        self.assertIn(w["hv_born_how"], screen())                                  # an impossible day is refused
+        pg.fill("#f_name", "jean"); pg.fill("#f_born", "1961"); self.tap(pg, "addperson")
+        self.assertIn(w["hv_alike"].replace("{name}", "Jean"), screen())           # a likely double is shown, never joined
+        self.tap(pg, "addanyway")
+        self.assertEqual(pg.locator("#screen .jb", has_text="jean").count(), 1)
+        self.tap(pg, "view:box"); self.tap(pg, "warm")
+        self.assertIn(w["hv_held"], screen())
+        self.sign(pg, "nia", "3680")
+        n = pg.locator('#screen [data-act^="arrived:"]').count()
+        pg.locator('#screen [data-act^="arrived:"]').first.click()
+        self.assertEqual(pg.locator('#screen [data-act^="arrived:"]').count(), n - 1)
+        self.assertEqual(self.errors, [])
+        pg = self.page("health-community")
+        self.sign(pg, "ada", "8642")
+        self.assertEqual(pg.locator("#screen .jb").count(), 0)                     # the duress PIN shows no home
+        self.assertNotIn("Alma", pg.inner_text("#screen"))
         self.assertEqual(self.errors, [])
 
     def test_the_wards_duress_pin_shows_nobody(self):

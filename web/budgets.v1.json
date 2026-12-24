@@ -239,6 +239,12 @@
    "file_kb": 1950,
    "file_kb_reason": "New (MED, build section 9C), 24 December 2026: the laboratory's staff tablet with the clinic and laboratory engines, the scanner and label printer and the staff PIN, and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
+  "health-community": {
+   "first_tap": "[data-act=\"pin:3\"]",
+   "root": "#screen",
+   "file_kb": 1950,
+   "file_kb_reason": "New (MED, build section 9C), 24 December 2026: the community health worker's phone with the clinic and home-visit engines, the scanner and label printer and the staff PIN, and its words in all 51 language packs; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
   "health-ward": {
    "first_tap": "[data-act=\"pin:3\"]",
    "root": "#screen",

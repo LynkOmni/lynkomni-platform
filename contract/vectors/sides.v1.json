@@ -1319,6 +1319,30 @@
    "side": "internal"
   },
   {
+   "address": "/health/homes",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/today",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/home",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/person",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/box",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/team",
+   "side": "internal"
+  },
+  {
    "address": "/external/business/orders",
    "side": "external"
   },
@@ -2718,6 +2742,30 @@
   },
   {
    "path": "/health/ward/shift",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes/today",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes/home",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes/person",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes/box",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes/team",
    "kind": "workspace_only"
   },
   {
