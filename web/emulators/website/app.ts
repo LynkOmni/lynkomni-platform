@@ -24,6 +24,9 @@ import { LiteApp, PathWindow, deviceFacts, languageReady, lightMode, liteChoice,
 import type { LiteChoice } from "../../../ts/src/lite.js";
 import { TemplateDesk, type TplKind } from "../../../ts/src/doctemplates.js";
 import { deliverOutput, type OutputKind } from "../../../ts/src/outputs.js";
+import { SiteChat, siteChatButton, siteChatPanel } from "../../../ts/src/sitechat.js";
+import { chatToEnd, setChatPictures, type ChatLook } from "../../../ts/src/chatview.js";
+import { CHAT } from "../../../ts/src/chat.generated.js";
 import { wireSiteMotion } from "../../../ts/src/sitemotion.js";
 import { BrowserTrail, HashWindow, MemoryWindow } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
@@ -61,7 +64,7 @@ let DRAWN = "";                                                       // the pag
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <T extends HTMLElement>(sel: string): T => document.querySelector(sel) as T;
-const icon = (id: string): string => `<span class="ic" aria-hidden="true">${DATA.icons[id] ?? ""}</span>`;
+const icon = (id: string, cls = "ic"): string => `<span class="${cls}" aria-hidden="true">${DATA.icons[id] ?? ""}</span>`;
 const WAIT = new PageWait();
 /** The website sends nothing on its own: the log stays empty (Notify me keeps its consent and contact in the account, services/waitlist.py). */
 const LOG = new EventLog(() => { const el = document.getElementById("log"); if (el) el.innerHTML = LOG.html(esc, () => "", t("no_events")); });
@@ -73,10 +76,14 @@ const keepSite = (): void => { keepValue(KEPT, JSON.stringify({ lang: S.lang, co
 /** A new language: its words arrive first (the hosted copy fetches them once); when they cannot, the visitor keeps the one they have. */
 async function speak(code: string): Promise<boolean> {
   const packs = DATA.i18n as Record<string, { native?: string; texts?: Record<string, string> }>, ok = await languageReady(code, packs, (DATA as unknown as { K?: string[] }).K ?? []);
-  SET.missing = ok ? "" : packs[code]?.native ?? code; if (ok) { S.lang = code; if (HOSTED) { FOLDER = folderOf(code); history.replaceState(history.state, "", PATHS.outside(S.path)); } }
+  SET.missing = ok ? "" : packs[code]?.native ?? code; if (ok) { if (S.lang !== code) CB.restart(); S.lang = code; if (HOSTED) { FOLDER = folderOf(code); history.replaceState(history.state, "", PATHS.outside(S.path)); } }
   return ok;
 }
-const look = (): SiteLook => ({ t, set: { open: SET.open, langs: SET.open ? W.options("", "").replace(/<option value="xx(-rtl)?">[^<]*<\/option>/g, "") : "", countries: SET.open ? C.options(t("sample_country")) : "", choice: SET.choice, state: light(), install: APP.canInstall, installed: APP.installed, ready: APP.ready, missing: SET.missing }, lang: S.lang, dark: S.dark, country: C.pack().code, locale: C.locale(), icon, menu: S.menu, notified: S.notified,
+const CB = new SiteChat();                                             // the website's chat: answered on this device, never sent or kept
+setChatPictures(DATA.brand.identity);
+const chatLook = (): ChatLook => ({ t, icon: (id, cls) => icon(id, cls), chip: () => "", clock: (at) => { try { return new Intl.DateTimeFormat(C.locale(), { hour: "numeric", minute: "2-digit" }).format(at); } catch { return ""; } }, reducedMotion: light().on || matchMedia("(prefers-reduced-motion: reduce)").matches });
+const look = (): SiteLook => { const L = lookNow(); L.chat = { button: siteChatButton(CB, L, CHAT), panel: siteChatPanel(CB, L, chatLook(), CHAT, S.online) }; return L; };
+const lookNow = (): SiteLook => ({ t, set: { open: SET.open, langs: SET.open ? W.options("", "").replace(/<option value="xx(-rtl)?">[^<]*<\/option>/g, "") : "", countries: SET.open ? C.options(t("sample_country")) : "", choice: SET.choice, state: light(), install: APP.canInstall, installed: APP.installed, ready: APP.ready, missing: SET.missing }, lang: S.lang, dark: S.dark, country: C.pack().code, locale: C.locale(), icon, menu: S.menu, notified: S.notified,
   logo: brandMark(DATA.brand.places, "web-header", S.dark, "ws-brand", 120), emblem: markFor(DATA.brand.places, "web-showcase", S.dark, 96).svg,
   demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group, need: S.need, ask: S.ask, ad: AD, real: REAL, track: S.track, dev: S.dev, vote: PRACTICE.view, tool: TOOL, tpl: TPLS, currency: C.pack().currency, countryName: C.pack().name, compare: S.compare, yearly: S.yearly, yearlyMonths: DATA.site.yearlyMonths, cleared: S.cleared });
 /** LynkBlog (catalog/blog.v1.json): the blog with its two sample posts, published through the engine from the English words, and the
@@ -159,7 +166,7 @@ function draw(): void {
 let TRAIL: BrowserTrail;
 function open(path: string, scroll: number): void {
   TOOL.v = {}; TOOL.asked = null; TOOL.copied = ""; Object.assign(REAL, { text: "", asked: null, what: "", where: "", state: "" });
-  S.path = path; S.menu = false; SET.open = false; S.trying = false; S.offline = false; S.device = "phone"; S.cleared = null; draw();
+  S.path = path; S.menu = false; SET.open = false; CB.open = false; S.trying = false; S.offline = false; S.device = "phone"; S.cleared = null; draw();
   $("#main")?.focus({ preventScroll: true });
   restoreScroll(scroll);
 }
@@ -172,7 +179,7 @@ function restoreScroll(to: number): void {
   el.addEventListener("wheel", () => { RESTORE += 1; }, { once: true, passive: true });   // the person scrolls: their place wins
 }
 function go(path: string): void {
-  if (path === S.path && !S.menu && !SET.open) { $("#screen").scrollTop = 0; return; }
+  if (path === S.path && !S.menu && !SET.open && !CB.open) { $("#screen").scrollTop = 0; return; }
   if (TRAIL.go("page", path).did === "refused") return;
   open(path, 0);
 }
@@ -190,7 +197,7 @@ function act(a: string): void {
   if (k === "support") { IH.close(); go("/support"); return; }
   if (k === "ad") { if (v === "why") AD.why = !AD.why; else if (v === "report") AD.reported = true; redraw(); return; }   // the sample ad on /ads: nothing is counted or sent
   if (k !== "site") return;
-  if (v === "menu") { if (SET.open) { SET.open = false; TRAIL.closedPopup(); } S.menu = !S.menu; if (S.menu) TRAIL.openPopup("menu"); else TRAIL.closedPopup(); }
+  if (v === "menu") { if (SET.open || CB.open) { SET.open = false; CB.open = false; TRAIL.closedPopup(); } S.menu = !S.menu; if (S.menu) TRAIL.openPopup("menu"); else TRAIL.closedPopup(); }
   else if (v === "try") S.trying = true;
   else if (v === "device" && (x === "phone" || x === "tablet" || x === "computer")) { S.device = x; S.trying = true; }
   else if (v === "offline") S.offline = !S.offline;
@@ -224,11 +231,21 @@ function act(a: string): void {
   else if (v === "clear") S.cleared = clearMySettings();                         // Clear my settings: only the visitor's own choices on this device
   else if (v === "app") return;                                                   // Open LynkOmni leaves the website for the app: its own emulators
   else if (v === "notify" && x && !S.notified.includes(x)) S.notified.push(x);   // told once: consent and contact live in the account (services/waitlist.py)
-  else if (v === "globe") { if (S.menu) { S.menu = false; TRAIL.closedPopup(); } SET.open = !SET.open; SET.missing = ""; if (SET.open) TRAIL.openPopup("settings"); else TRAIL.closedPopup(); redraw(); document.querySelector<HTMLElement>(SET.open ? "#wsSet button" : ".ws-globe")?.focus(); return; }
+  else if (v === "chat") {                                                          // the website's chat: one pop-up at a time
+    if (S.menu || SET.open) { S.menu = false; SET.open = false; TRAIL.closedPopup(); }
+    CB.toggle(lookNow()); if (CB.open) TRAIL.openPopup("chat"); else TRAIL.closedPopup();
+    redraw(); chatEnd(); document.querySelector<HTMLElement>(CB.open ? "#wsChat input" : ".ws-chatbtn")?.focus(); return;
+  }
+  else if (v === "cb") {
+    if (x === "send" || x === "sendmasked") { if (!CB.send(DATA.site, lookNow(), CHAT, x === "sendmasked")) { document.getElementById("chIn")?.focus(); return; } } else if (x === "choice") CB.choose(lookNow(), a.split(":")[4] ?? ""); else if (x === "edit") CB.warning = [];
+    redraw(); chatEnd(); document.getElementById("chIn")?.focus(); return;
+  }
+  else if (v === "globe") { if (S.menu || CB.open) { S.menu = false; CB.open = false; TRAIL.closedPopup(); } SET.open = !SET.open; SET.missing = ""; if (SET.open) TRAIL.openPopup("settings"); else TRAIL.closedPopup(); redraw(); document.querySelector<HTMLElement>(SET.open ? "#wsSet button" : ".ws-globe")?.focus(); return; }
   else if (v === "lite") { SET.choice = liteChoice(x); keepSite(); }
   else if (v === "install") { void APP.install(); return; }
   const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep;       // a choice on the page keeps the place on it
 }
+const chatEnd = (): void => { const el = document.getElementById("wsChat"); if (el) chatToEnd(el); };
 function fit(): void {
   if (SITE_VIEW) { document.documentElement.style.setProperty("--fit", "1"); return; }
   fitToWidth($("#rig"), S.shown === "phone" ? (S.turn === "sideways" ? 860 : 420) : 1280);
@@ -249,7 +266,7 @@ function main(): void {
   TRAIL = new BrowserTrail(HISTORY_RULES, HOSTED ? PATHS : SITE_VIEW ? new HashWindow(window) : new MemoryWindow("/"), {
     show: (path, state) => open(path, typeof state["scroll"] === "number" ? state["scroll"] : 0),
     view: () => ({ scroll: $("#screen").scrollTop }),
-    closePopup: () => { S.menu = false; SET.open = false; const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; },
+    closePopup: () => { S.menu = false; SET.open = false; CB.open = false; const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; },
   }, { device: S.shown === "phone" ? "phone" : "computer", keys: !SITE_VIEW });
   S.path = TRAIL.trail.here.address;
   let kept: { lang?: string; country?: string; light?: string } = {};
@@ -271,12 +288,12 @@ function main(): void {
     if (h && !h.disabled) { const w = h.dataset["hist"]; if (w === "back") TRAIL.back(); else if (w === "forward") TRAIL.forward(); else { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } return; }
     const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? "");
   });
-  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement, k = el.dataset["in"] ?? ""; if (k.startsWith("bl:")) blogInput(blogPage(), S.path, k, el.value); else if (k.startsWith("dx:") && k !== "dx:code") { if (DOCS.input(docsHost(), k.slice(3), el.value) === "found") $("#dxFound").innerHTML = DOCS.found(docsHost()); } else if (k === "site:ask") S.ask.q = el.value; else if (k === "site:real:text") REAL.text = el.value; else if (k === "site:real:where") REAL.where = el.value; else if (k === "site:track") S.track.q = el.value; else if (k.startsWith("site:tpl:v:")) TPLS.v[k.slice(11)] = el.value; else if (k.startsWith("site:tpl:g:")) TPLS.grid(tplHere()).input(k.slice(11), el.value); else if (k.startsWith("site:tool:")) TOOL.v[k.slice(10)] = el.value; else if (k === "fk:q") { FB.q = el.value; ideasBoardTyped(document, IH, FB, t, icon, services()); } else if (k.startsWith("fk:")) { IH.input(k, el.value); ideasTyped(document, IH, k, t, icon, serviceName); } });
+  document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement, k = el.dataset["in"] ?? ""; if (k.startsWith("bl:")) blogInput(blogPage(), S.path, k, el.value); else if (k.startsWith("dx:") && k !== "dx:code") { if (DOCS.input(docsHost(), k.slice(3), el.value) === "found") $("#dxFound").innerHTML = DOCS.found(docsHost()); } else if (k === "site:ask") S.ask.q = el.value; else if (k === "chat") CB.draft = el.value; else if (k === "site:real:text") REAL.text = el.value; else if (k === "site:real:where") REAL.where = el.value; else if (k === "site:track") S.track.q = el.value; else if (k.startsWith("site:tpl:v:")) TPLS.v[k.slice(11)] = el.value; else if (k.startsWith("site:tpl:g:")) TPLS.grid(tplHere()).input(k.slice(11), el.value); else if (k.startsWith("site:tool:")) TOOL.v[k.slice(10)] = el.value; else if (k === "fk:q") { FB.q = el.value; ideasBoardTyped(document, IH, FB, t, icon, services()); } else if (k.startsWith("fk:")) { IH.input(k, el.value); ideasTyped(document, IH, k, t, icon, serviceName); } });
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement, w = el.dataset?.["set"]; if (w === "country") { S.country = el.value; keepSite(); panel(); redraw(); } else if (w === "languages") void speak(el.value).then((ok) => { if (ok) { keepSite(); panel(); } redraw(); document.getElementById("wsSetLang")?.closest("label")?.querySelector("button")?.focus(); }); });
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (el.dataset?.["in"] === "dx:code" && DOCS.input(docsHost(), "code", el.value) === "draw") { const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } });
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement, k = el.dataset?.["in"] ?? ""; if (k === "fk:svc" || k === "fk:st" || k === "fk:sort") { if (k === "fk:svc") FB.service = el.value; else if (k === "fk:st") FB.status = el.value; else FB.sort = el.value as BoardFilters["sort"]; const keep = $("#screen").scrollTop; draw(); $("#screen").scrollTop = keep; } });   // typing on the blog is kept without drawing again
-  document.addEventListener("keydown", (e) => { const el = e.target as HTMLInputElement; if (e.key === "Enter" && (el.dataset?.["in"] === "bl:q" || el.dataset?.["in"] === "bl:ask")) { e.preventDefault(); act(el.dataset["in"] === "bl:q" ? "bl:search" : "bl:ask"); return; } if (e.key === "Enter" && el.dataset?.["in"] === "dx:ask") { e.preventDefault(); act("dx:ask"); return; } if (e.key === "Enter" && (el.dataset?.["in"] === "site:ask" || el.dataset?.["in"] === "site:track")) { e.preventDefault(); act(el.dataset["in"]!); return; } });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && SET.open) { e.preventDefault(); act("site:globe"); } else if (e.key === "Escape" && S.menu) { e.preventDefault(); act("site:menu"); document.querySelector<HTMLElement>(".ws-menubtn")?.focus(); } });   // Escape closes the menu (102.6)
+  document.addEventListener("keydown", (e) => { const el = e.target as HTMLInputElement; if (e.key === "Enter" && (el.dataset?.["in"] === "bl:q" || el.dataset?.["in"] === "bl:ask")) { e.preventDefault(); act(el.dataset["in"] === "bl:q" ? "bl:search" : "bl:ask"); return; } if (e.key === "Enter" && el.dataset?.["in"] === "dx:ask") { e.preventDefault(); act("dx:ask"); return; } if (e.key === "Enter" && el.dataset?.["in"] === "chat") { e.preventDefault(); act("site:cb:send"); return; } if (e.key === "Enter" && (el.dataset?.["in"] === "site:ask" || el.dataset?.["in"] === "site:track")) { e.preventDefault(); act(el.dataset["in"]!); return; } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && SET.open) { e.preventDefault(); act("site:globe"); } else if (e.key === "Escape" && CB.open) { e.preventDefault(); act("site:chat"); } else if (e.key === "Escape" && S.menu) { e.preventDefault(); act("site:menu"); document.querySelector<HTMLElement>(".ws-menubtn")?.focus(); } });   // Escape closes the menu (102.6)
   $("#panel").addEventListener("change", (e) => { if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); draw(); fit(); });
   $("#cShown").addEventListener("change", (e) => { S.shown = (e.target as HTMLSelectElement).value === "phone" ? "phone" : "computer"; if (S.menu) TRAIL.closedPopup(); TRAIL.trail.device = S.shown; S.menu = false; draw(); fit(); });
 }

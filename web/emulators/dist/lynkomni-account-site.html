@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-piRdkPzNKhA1nPrgupV6FByu+QE2VOA9F7jJ3L1jlVc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-wd2ml/ptSFX1egHsV12Qf1rc5zG3CjOWFWUER5Ugmi8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -1430,6 +1430,7 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .ch-warn { margin: 0 12px; }
 .ch-warn .primary, .ch-form .primary { background: var(--brand-primary); color: var(--on-brand); border-color: var(--brand-primary); }
 .ch-compose { position: sticky; inset-block-end: 0; display: grid; grid-template-columns: auto 1fr auto auto; grid-template-areas: "label label label label" "attach input record send"; gap: 4px 6px; align-items: center; padding: 8px 12px; border-block-start: 1px solid var(--border-subtle); background: var(--bg-surface); }
+.ch-compose[data-local] { grid-template-columns: 1fr auto; grid-template-areas: "label label" "input send"; }
 .ch-compose .ch-label { grid-area: label; font: 600 12px/1.3 var(--font-body); color: var(--text-secondary); }
 .ch-compose input { grid-area: input; min-inline-size: 0; min-block-size: 44px; padding: 8px 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-base); color: var(--text-primary); font: 400 15px/1.3 var(--font-body); }
 .ch-compose .iconbtn { inline-size: 44px; block-size: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 0; background: transparent; color: var(--text-secondary); cursor: pointer; }
@@ -11807,6 +11808,8 @@ function signHtml(reg, look, v) {
     return `<p class="ch-sign" role="status" aria-live="polite" data-motion="${chEsc(s.motion)}" data-sign="${chEsc(v.sign.sign)}"><span class="ch-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>${chEsc(look.t(s.words, vars))}</span></p>`;
 }
 function chMeta(reg, look, m, v, act) {
+    if (v.local)
+        return `<span class="ch-meta">${chEsc(look.clock(m.at))}</span>`;
     const st = m.out ? shownState(m.state, v.reader ?? "customer", v.readerShowsSeen !== false) : null;
     return `<span class="ch-meta">${chEsc(look.clock(m.at))}${m.edited ? ` · <span>${chEsc(look.t("ch_edited"))}</span>` : ""}${st ? look.chip(st) : ""}
     <button class="ch-more" data-act="${act}:details:${chEsc(m.id)}" aria-label="${chEsc(look.t("ch_details"))}">${look.icon("ui-info")}</button></span>${st === "failed" ? `<button class="ch-retry" data-act="${act}:retry:${chEsc(m.id)}">${chEsc(look.t("ch_try_again"))}</button>` : ""}`;
@@ -11902,10 +11905,10 @@ function warningHtml(look, found, act = "ch") {
 }
 function composerHtml(look, v) {
     const act = v.act ?? "ch";
-    return `<div class="ch-compose"><label class="ch-label" for="chIn">${chEsc(look.t("ch_write"))}</label>
-    <button class="iconbtn" data-act="${act}:attach" aria-label="${chEsc(look.t("ch_attach"))}">${look.icon("ui-doc")}</button>
+    return `<div class="ch-compose"${v.local ? ' data-local' : ""}><label class="ch-label" for="chIn">${chEsc(look.t("ch_write"))}</label>
+    ${v.local ? "" : `<button class="iconbtn" data-act="${act}:attach" aria-label="${chEsc(look.t("ch_attach"))}">${look.icon("ui-doc")}</button>`}
     <input id="chIn" data-in="chat" data-draft="chat:${chEsc(v.act ?? "thread")}" value="${chEsc(v.draft)}" placeholder="${chEsc(v.draftHint)}" autocomplete="off" enterkeyhint="send">
-    <button class="iconbtn" data-act="${act}:record" aria-label="${chEsc(look.t("ch_record"))}">${look.icon("ui-mic")}</button>
+    ${v.local ? "" : `<button class="iconbtn" data-act="${act}:record" aria-label="${chEsc(look.t("ch_record"))}">${look.icon("ui-mic")}</button>`}
     <button class="iconbtn primary" data-act="${act}:send" aria-label="${chEsc(look.t("ch_send"))}">${look.icon("ui-chevron-right", "ic fwd")}</button></div>`;
 }
 function threadHtml(reg, look, v) {
@@ -11923,7 +11926,7 @@ function threadHtml(reg, look, v) {
     <div class="ch-msgs" role="log" aria-label="${chEsc(v.title)}">${v.msgs.map((m) => `${m.id === v.unreadFrom ? `<p class="ch-unread"><span>${chEsc(look.t("ch_unread_line"))}</span></p>` : ""}${messageHtml(reg, look, m, v, m.replyTo ? byId.get(m.replyTo) : undefined)}`).join("")}</div>
     ${signHtml(reg, look, v)}${conn ? `<p class="ch-conn" role="status">${look.icon(v.online ? "ui-sync" : "ui-offline")}<span>${chEsc(look.t(conn.words, { n: conn.n }))}</span></p>` : ""}
     ${details ? detailsHtml(reg, look, details, act) : ""}${warningHtml(look, v.warning ?? [], act)}${v.beforeCompose ?? ""}${composerHtml(look, v)}
-    <p class="ch-protect">${chEsc(look.t("ch_protected_note"))}</p></div>`;
+    ${v.local ? "" : `<p class="ch-protect">${chEsc(look.t("ch_protected_note"))}</p>`}</div>`;
 }
 function inboxRowHtml(reg, look, r, o) {
     const s = r.sign ? liveSign(reg, r.sign.sign, r.sign.author, { onlineBoth: o.online, reducedMotion: look.reducedMotion }) : null;

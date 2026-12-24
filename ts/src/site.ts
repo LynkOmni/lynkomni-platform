@@ -88,7 +88,9 @@ export interface SiteDevice { size: "small" | "phone" | "tablet" | "large"; touc
 /** What a page needs from its host: words, language, theme, country, the logo, the emblem and icons, and what the visitor has done. */
 /** The Country and language sheet (LITE UPDATE 96): the choosers ready as options, light mode, and what the Lite web app can do now. */
 export interface SiteSettings { open: boolean; langs: string; countries: string; choice: LiteChoice; state: LiteState; install: boolean; installed: boolean; ready: boolean; missing: string }
-export interface SiteLook { set?: SiteSettings; tpl?: TemplateDesk; currency?: string; tool?: { v: Record<string, string>; asked: Record<string, string> | null; copied?: string }; countryName?: string; compare?: string[]; vote?: VoteView; t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
+export interface SiteLook {
+  /** The website's chat (CHAT IDENTITY 119, ts/src/sitechat.ts): its button in the header and, while it is open, the conversation. */
+  chat?: { button: string; panel: string }; set?: SiteSettings; tpl?: TemplateDesk; currency?: string; tool?: { v: Record<string, string>; asked: Record<string, string> | null; copied?: string }; countryName?: string; compare?: string[]; vote?: VoteView; t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
   demo: { device: DemoDevice; offline: boolean; trying: boolean }; calcTier: number; group: string;
   /** Prices for a year (10 months' price, billing YEARLY_MONTHS) instead of a month: the visitor's Monthly or Yearly choice. */
   yearly?: boolean; yearlyMonths?: number;
@@ -120,13 +122,13 @@ export const pathOf = (p: SiteProduct): string | null => (p.page.startsWith("/")
 export const productAt = (d: SiteData, path: string): SiteProduct | undefined => d.products.find((p) => p.page === path);
 export const pageAt = (d: SiteData, path: string): SearchPageLite | undefined => d.pages.find((p) => new URL(p.url).pathname === path);
 /** The Lynk name that carries a product's plain word, description and mark (LynkMotion's three products share one name). */
-export const nameOf = (p: SiteProduct): string => forFamily(p.family) ?? p.name;
+const nameOf = (p: SiteProduct): string => forFamily(p.family) ?? p.name;
 /** True when the product works in this country: every product without a gate, and a regulated one once its partner is signed. */
 export const isOpen = (d: SiteData, p: SiteProduct, country: string): boolean => !p.gate || (d.open[country] ?? []).includes(p.gate);
 const siteGroupOf = (d: SiteData, id: string): SiteProduct[] => (d.groups.find((g) => g.id === id)?.families ?? []).map((f) => d.products.find((p) => p.family === f)).filter((p): p is SiteProduct => Boolean(p));
 /** How tall a group card's heading and padding are, counted in product rows, when the groups are shared out over the columns. */
 const GROUP_HEAD = 1.76;
-const ordered = (d: SiteData): SiteProduct[] => d.groups.flatMap((g) => siteGroupOf(d, g.id));
+const siteOrdered = (d: SiteData): SiteProduct[] => d.groups.flatMap((g) => siteGroupOf(d, g.id));
 
 /** A price from whole cents, in the reader's own number format (US dollars: the person's own currency shows when they pay). */
 /** One number formatter per language and style, kept: building a formatter is slow, and a pricing page shows hundreds of prices. */
@@ -168,11 +170,11 @@ export function siteHeaderHtml(d: SiteData, L: SiteLook): string {
   // reader's language (ts/src/menuorder.ts sorts them before the page is painted); Open LynkOmni stays the call to action.
   const groups = d.groups.map((g) => `<section class="ws-mgroup" data-label="${esc(t(`ws_g_${g.id}`))}"><h3>${esc(t(`ws_g_${g.id}`))}</h3><ul data-order="alpha" data-find="off" data-menu="web:${esc(g.id)}">${siteGroupOf(d, g.id).map((p) => `<li>${link(pathOf(p) ?? p.page, nameBlock(L, p))}</li>`).join("")}</ul></section>`).join("");
   return `<a class="ws-skip" href="#main">${esc(t("ws_skip"))}</a><header class="ws-head"><div class="ws-bar">${link("/", L.logo, "ws-logo", `LynkOmni: ${t("ws_home")}`)}
-    <div class="ws-tools"><button type="button" class="ws-ghost ws-globe" data-act="site:globe" aria-expanded="${L.set?.open ?? false}" aria-controls="wsSet" aria-label="${esc(t("ws_country_lang"))}">${L.icon("ui-globe")}<span>${esc(L.country === "XX" ? L.lang : `${L.country} · ${L.lang}`)}</span></button>
+    <div class="ws-tools">${L.chat?.button ?? ""}<button type="button" class="ws-ghost ws-globe" data-act="site:globe" aria-expanded="${L.set?.open ?? false}" aria-controls="wsSet" aria-label="${esc(t("ws_country_lang"))}">${L.icon("ui-globe")}<span>${esc(L.country === "XX" ? L.lang : `${L.country} · ${L.lang}`)}</span></button>
     <button type="button" class="ws-primary ws-toolopen" data-act="site:app">${esc(t("ws_open"))}</button><button type="button" class="ws-menubtn" data-act="site:menu" aria-expanded="${L.menu}" aria-controls="wsMenu">${L.icon(L.menu ? "ui-close" : "ui-menu")}<span>${esc(t(L.menu ? "ws_close" : "ws_menu"))}</span></button></div>
     <nav class="ws-nav${L.menu ? " open" : ""}" id="wsMenu" aria-label="${esc(t("ws_products"))}"><span class="ws-navitems" data-order="alpha" data-menu="web:header"><details class="ws-products" data-place="first" data-label="${esc(t("ws_products"))}"><summary>${esc(t("ws_products"))}</summary><div class="ws-mega" data-order="alpha" data-find="off" data-menu="web:groups">${groups}</div></details>
     ${link("/solutions", esc(t("ws_solutions")))}${link("/payments", esc(t("ws_pay_nav")))}${link("/pricing", esc(t("ws_pricing")))}${link("/developers", esc(t("ws_developers")))}</span><button type="button" class="ws-primary ws-navopen" data-act="site:app">${esc(t("ws_open"))}</button></nav>
-    ${settingsHtml(L)}
+    ${settingsHtml(L)}${L.chat?.panel ?? ""}
 </div></header>`;
 }
 const liteWhy = (L: SiteLook, s: SiteSettings): string => (s.state.why === "choice" ? "" : `<p class="ws-setnote" role="status">${esc(L.t(`ws_lt_why_${s.state.why}`))}</p>`);
@@ -202,7 +204,7 @@ export function crumbs(L: SiteLook, trail: [string, string][]): string {
 /** "Linking everything": LynkOmni's emblem (brand module) at the centre and every product's mark on two rings around it, each joined
  *  to the centre by a line a light runs along. Every mark is a link to its product; the order is the menu order. */
 export function networkHtml(d: SiteData, L: SiteLook): string {
-  const list = ordered(d), inner = list.slice(0, 12), outer = list.slice(12);
+  const list = siteOrdered(d), inner = list.slice(0, 12), outer = list.slice(12);
   // Every mark starts at its own share of the ring and the two rings turn slowly in opposite directions (web/shell/site.css
   // ws-orbit); they stop while a person points at or focuses the network, so a mark is never moving when it is picked.
   const at = (i: number, n: number): string => `--a:${Math.round((360 * i) / n - 90)}deg;--d:${((i % 7) * 0.4).toFixed(1)}s`;
@@ -1024,6 +1026,18 @@ export function startHtml(d: SiteData, L: SiteLook): string {
  *  says more than LynkOmni has agreed; the page also tells search engines it is a list of questions and answers. */
 export const FAQ: [string, string][] = [["free", "ws_pricing_lead"], ["offline", "ws_profile_never"], ["hardware", "ws_profile_devices"], ["money", "ws_profile_trust"],
   ["alone", "ws_profile_grow"], ["country", "ws_faq_a_country"], ["names", "ws_faq_a_names"]];
+/** What LynkAssist says to a product question, in plain lines, with the one page it points to: the question box and the website's chat share it. */
+export function askAnswer(d: SiteData, L: SiteLook, asked: string): { lines: string[]; path: string; label: string; product?: SiteProduct } {
+  const t = L.t, s = d.sales, contact = { path: "/contact", label: t("ws_ct_nav") };
+  if (!s) return { lines: [t("ws_ask_none")], ...contact };
+  const r = salesAnswer(s, d.products.map((p) => ({ family: p.family, words: [nameOf(p), plainOf(nameOf(p), t)].filter(Boolean) })), asked);
+  const p = r.family ? d.products.find((x) => x.family === r.family) : undefined;
+  if (r.kind === "product" && p) {
+    const paid = p.cents.filter((c) => c > 0);
+    return { lines: [t("ws_ask_product"), ...(paid.length && !p.placeholder ? [t("ws_ask_from", { price: priceText(L, Math.min(...paid)) })] : [])], path: pathOf(p) ?? p.page, label: nameOf(p), product: p };
+  }
+  return r.kind === "hand_over" ? { lines: [t("ws_ask_hand")], path: s.hand_over_page, label: t("ws_ct_ent") } : { lines: [t("ws_ask_none")], ...contact };
+}
 /** The product question box (automation sales-questions): LynkAssist finds the product a question names through ts/src/salesask.ts
  *  and shows its page and where its paid plans start, hands a larger buyer to a person without a price, or says where to ask.
  *  Always labelled a suggestion; the question stays on the page and is never kept. */
@@ -1032,14 +1046,9 @@ function askHtml(d: SiteData, L: SiteLook): string {
   if (!s) return "";
   let out = "";
   if (a.asked) {
-    const r = salesAnswer(s, d.products.map((p) => ({ family: p.family, words: [nameOf(p), plainOf(nameOf(p), t)].filter(Boolean) })), a.asked);
-    const p = r.family ? d.products.find((x) => x.family === r.family) : undefined;
-    if (r.kind === "product" && p) {
-      const paid = p.cents.filter((c) => c > 0), from = paid.length && !p.placeholder ? `<p>${esc(t("ws_ask_from", { price: priceText(L, Math.min(...paid)) }))}</p>` : "";
-      out = `<p>${esc(t("ws_ask_product"))}</p>${from}<ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:ask">${solCard(L, p)}</ul>`;
-    } else if (r.kind === "hand_over") out = `<p>${esc(t("ws_ask_hand"))}</p>${link(s.hand_over_page, esc(t("ws_ct_ent")), "ws-ghost")}`;
-    else out = `<p>${esc(t("ws_ask_none"))}</p>${link("/contact", esc(t("ws_ct_nav")), "ws-ghost")}`;
-    out = `<div class="bl-answer" role="status">${out}</div>`;
+    const r = askAnswer(d, L, a.asked);
+    const more = r.product ? `<ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:ask">${solCard(L, r.product)}</ul>` : link(r.path, esc(r.label), "ws-ghost");
+    out = `<div class="bl-answer" role="status">${r.lines.map((x) => `<p>${esc(x)}</p>`).join("")}${more}</div>`;
   }
   return `<section class="ws-panel ws-ask"><h2>${esc(t("ws_ask_title"))}</h2><div class="bl-askrow"><label class="field" for="wsAsk"><span>${esc(t("lb_question"))}</span><input type="text" id="wsAsk" data-in="site:ask" value="${esc(a.q)}" placeholder="${esc(t("ws_ask_hint"))}" autocomplete="off"></label><button type="button" class="ws-primary" data-act="site:ask">${esc(t("lb_ask_btn"))}</button></div>${out}<p class="ws-pfnote">${esc(t("ws_ask_note"))}</p></section>`;
 }

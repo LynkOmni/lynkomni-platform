@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-7Vv4ITHFHfFd31XmkPz8CL1/YPPUbwHLNENF0takh7s='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-zMyV/xUqi78eqwFsf1zN4diH2NzGCE+ckpjyU0bgs+s='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni LynkBlog Desk on LynkPC</title>
 <meta name="description" content="Interactive emulator of LynkOmni's own LynkBlog desk at staff.lynkomni.com/blog: write a post in parts with live facts, pass every check, get the editor's and the claims reviewer's approval, schedule or publish, correct with a dated note, and see the email subscribers, figures and automations.">
@@ -1860,6 +1860,13 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .ws-guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 24px; } .ws-guide { display: flex; flex-direction: column; gap: 12px; } .ws-guide h2 { margin: 0; font: 700 20px var(--font-heading); } .ws-guidepic svg { display: block; inline-size: 100%; max-inline-size: 320px; block-size: auto; margin-inline: auto; }
 .ws-steps { list-style: decimal; margin: 0; padding-inline-start: 1.5em; color: var(--text-primary); } .ws-steps li { display: list-item; margin-block: 0 10px; } .ws-steps li::marker { font-weight: 700; color: var(--brand-ink); } .ws-askmodel { margin-block-start: 32px; }
 .ws-tool .ws-wkh + .ws-tkhelp { margin-block-start: 0; }
+/* The website's chat (ts/src/sitechat.ts, CHAT IDENTITY 119): LynkAssist's picture in the header and its conversation below it. */
+.ws-chatbtn { display: inline-flex; align-items: center; gap: 8px; padding-inline: 8px 14px; } .ws-chatbtn .ch-pic { flex: none; }
+[data-columns="1"] .ws-chatword { display: none; } [data-columns="1"] .ws-chatbtn { inline-size: 44px; padding: 0; justify-content: center; }
+.ws-chat { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; block-size: min(560px, 72vh); overflow: hidden; }
+.ws-chat .ch-thread { min-block-size: 0; } .ws-cbnote { margin: 0 12px; font: 400 13px/1.4 var(--font-body); color: var(--text-secondary); }
+.ws-cbgo { display: block; margin-block-start: 4px; } .ws-cbgo .ws-textlink { display: inline-flex; align-items: center; min-block-size: 44px; } .ws-cbclose { margin-inline: 12px; }
+@media (max-width: 359px) { .ws-menubtn > span:last-child { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); } .ws-menubtn { inline-size: 44px; padding: 0; justify-content: center; } }
 
 /* The browser bar's Back, Forward and Reload in every emulator that draws a browser (NAVIGATION UPDATE 102.13); included with ts/src/history.ts. */
 .navbtns { display: inline-flex; gap: 2px; flex: none; }
@@ -9951,7 +9958,7 @@ const nameOf = (p) => forFamily(p.family) ?? p.name;
 const isOpen = (d, p, country) => !p.gate || (d.open[country] ?? []).includes(p.gate);
 const siteGroupOf = (d, id) => (d.groups.find((g) => g.id === id)?.families ?? []).map((f) => d.products.find((p) => p.family === f)).filter((p) => Boolean(p));
 const GROUP_HEAD = 1.76;
-const ordered = (d) => d.groups.flatMap((g) => siteGroupOf(d, g.id));
+const siteOrdered = (d) => d.groups.flatMap((g) => siteGroupOf(d, g.id));
 const SITE_FMT = new Map();
 function siteFmt(locale, o) {
     const k = `${locale}|${JSON.stringify(o)}`;
@@ -10000,11 +10007,11 @@ function siteHeaderHtml(d, L) {
     const t = L.t;
     const groups = d.groups.map((g) => `<section class="ws-mgroup" data-label="${esc(t(`ws_g_${g.id}`))}"><h3>${esc(t(`ws_g_${g.id}`))}</h3><ul data-order="alpha" data-find="off" data-menu="web:${esc(g.id)}">${siteGroupOf(d, g.id).map((p) => `<li>${link(pathOf(p) ?? p.page, nameBlock(L, p))}</li>`).join("")}</ul></section>`).join("");
     return `<a class="ws-skip" href="#main">${esc(t("ws_skip"))}</a><header class="ws-head"><div class="ws-bar">${link("/", L.logo, "ws-logo", `LynkOmni: ${t("ws_home")}`)}
-    <div class="ws-tools"><button type="button" class="ws-ghost ws-globe" data-act="site:globe" aria-expanded="${L.set?.open ?? false}" aria-controls="wsSet" aria-label="${esc(t("ws_country_lang"))}">${L.icon("ui-globe")}<span>${esc(L.country === "XX" ? L.lang : `${L.country} · ${L.lang}`)}</span></button>
+    <div class="ws-tools">${L.chat?.button ?? ""}<button type="button" class="ws-ghost ws-globe" data-act="site:globe" aria-expanded="${L.set?.open ?? false}" aria-controls="wsSet" aria-label="${esc(t("ws_country_lang"))}">${L.icon("ui-globe")}<span>${esc(L.country === "XX" ? L.lang : `${L.country} · ${L.lang}`)}</span></button>
     <button type="button" class="ws-primary ws-toolopen" data-act="site:app">${esc(t("ws_open"))}</button><button type="button" class="ws-menubtn" data-act="site:menu" aria-expanded="${L.menu}" aria-controls="wsMenu">${L.icon(L.menu ? "ui-close" : "ui-menu")}<span>${esc(t(L.menu ? "ws_close" : "ws_menu"))}</span></button></div>
     <nav class="ws-nav${L.menu ? " open" : ""}" id="wsMenu" aria-label="${esc(t("ws_products"))}"><span class="ws-navitems" data-order="alpha" data-menu="web:header"><details class="ws-products" data-place="first" data-label="${esc(t("ws_products"))}"><summary>${esc(t("ws_products"))}</summary><div class="ws-mega" data-order="alpha" data-find="off" data-menu="web:groups">${groups}</div></details>
     ${link("/solutions", esc(t("ws_solutions")))}${link("/payments", esc(t("ws_pay_nav")))}${link("/pricing", esc(t("ws_pricing")))}${link("/developers", esc(t("ws_developers")))}</span><button type="button" class="ws-primary ws-navopen" data-act="site:app">${esc(t("ws_open"))}</button></nav>
-    ${settingsHtml(L)}
+    ${settingsHtml(L)}${L.chat?.panel ?? ""}
 </div></header>`;
 }
 const liteWhy = (L, s) => (s.state.why === "choice" ? "" : `<p class="ws-setnote" role="status">${esc(L.t(`ws_lt_why_${s.state.why}`))}</p>`);
@@ -10026,7 +10033,7 @@ function crumbs(L, trail) {
     return `<nav class="ws-crumbs" aria-label="${esc(L.t("ws_crumbs"))}"><ol data-order="fixed" data-why="steps">${trail.map(([path, label], i) => `<li>${i === trail.length - 1 ? `<span aria-current="page">${esc(label)}</span>` : link(path, esc(label))}</li>`).join("")}</ol></nav>`;
 }
 function networkHtml(d, L) {
-    const list = ordered(d), inner = list.slice(0, 12), outer = list.slice(12);
+    const list = siteOrdered(d), inner = list.slice(0, 12), outer = list.slice(12);
     const at = (i, n) => `--a:${Math.round((360 * i) / n - 90)}deg;--d:${((i % 7) * 0.4).toFixed(1)}s`;
     const ring = (ps, cls) => ps.map((p, i) => {
         const plain = plainOf(nameOf(p), L.t), href = pathOf(p) ?? p.page;
@@ -10817,23 +10824,27 @@ function startHtml(d, L) {
 }
 const FAQ = [["free", "ws_pricing_lead"], ["offline", "ws_profile_never"], ["hardware", "ws_profile_devices"], ["money", "ws_profile_trust"],
     ["alone", "ws_profile_grow"], ["country", "ws_faq_a_country"], ["names", "ws_faq_a_names"]];
+function askAnswer(d, L, asked) {
+    const t = L.t, s = d.sales, contact = { path: "/contact", label: t("ws_ct_nav") };
+    if (!s)
+        return { lines: [t("ws_ask_none")], ...contact };
+    const r = salesAnswer(s, d.products.map((p) => ({ family: p.family, words: [nameOf(p), plainOf(nameOf(p), t)].filter(Boolean) })), asked);
+    const p = r.family ? d.products.find((x) => x.family === r.family) : undefined;
+    if (r.kind === "product" && p) {
+        const paid = p.cents.filter((c) => c > 0);
+        return { lines: [t("ws_ask_product"), ...(paid.length && !p.placeholder ? [t("ws_ask_from", { price: priceText(L, Math.min(...paid)) })] : [])], path: pathOf(p) ?? p.page, label: nameOf(p), product: p };
+    }
+    return r.kind === "hand_over" ? { lines: [t("ws_ask_hand")], path: s.hand_over_page, label: t("ws_ct_ent") } : { lines: [t("ws_ask_none")], ...contact };
+}
 function askHtml(d, L) {
     const t = L.t, s = d.sales, a = L.ask ?? { q: "", asked: "" };
     if (!s)
         return "";
     let out = "";
     if (a.asked) {
-        const r = salesAnswer(s, d.products.map((p) => ({ family: p.family, words: [nameOf(p), plainOf(nameOf(p), t)].filter(Boolean) })), a.asked);
-        const p = r.family ? d.products.find((x) => x.family === r.family) : undefined;
-        if (r.kind === "product" && p) {
-            const paid = p.cents.filter((c) => c > 0), from = paid.length && !p.placeholder ? `<p>${esc(t("ws_ask_from", { price: priceText(L, Math.min(...paid)) }))}</p>` : "";
-            out = `<p>${esc(t("ws_ask_product"))}</p>${from}<ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:ask">${solCard(L, p)}</ul>`;
-        }
-        else if (r.kind === "hand_over")
-            out = `<p>${esc(t("ws_ask_hand"))}</p>${link(s.hand_over_page, esc(t("ws_ct_ent")), "ws-ghost")}`;
-        else
-            out = `<p>${esc(t("ws_ask_none"))}</p>${link("/contact", esc(t("ws_ct_nav")), "ws-ghost")}`;
-        out = `<div class="bl-answer" role="status">${out}</div>`;
+        const r = askAnswer(d, L, a.asked);
+        const more = r.product ? `<ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:ask">${solCard(L, r.product)}</ul>` : link(r.path, esc(r.label), "ws-ghost");
+        out = `<div class="bl-answer" role="status">${r.lines.map((x) => `<p>${esc(x)}</p>`).join("")}${more}</div>`;
     }
     return `<section class="ws-panel ws-ask"><h2>${esc(t("ws_ask_title"))}</h2><div class="bl-askrow"><label class="field" for="wsAsk"><span>${esc(t("lb_question"))}</span><input type="text" id="wsAsk" data-in="site:ask" value="${esc(a.q)}" placeholder="${esc(t("ws_ask_hint"))}" autocomplete="off"></label><button type="button" class="ws-primary" data-act="site:ask">${esc(t("lb_ask_btn"))}</button></div>${out}<p class="ws-pfnote">${esc(t("ws_ask_note"))}</p></section>`;
 }
