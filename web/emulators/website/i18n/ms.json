@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "13f9c3b300c1ad265dd8eab86f63d0a01d118c1556d39c4cbfe35a031e9b58b6",
+ "source_sha256": "7fa6c40b73796ce41894dffb4b62c33adccf7565ad4a3c4555a2d2bcd9f85b34",
  "texts": {
   "seo_desc_www-about": "LynkOmni membantu anda mengurus perniagaan, wang dan kehidupan anda dari satu aplikasi, dalam talian atau luar talian. Dibina oleh CruxOmni Group.",
   "seo_desc_www-ads": "Di sini iklan sepadan dengan topik skrin, tidak pernah dengan orang yang melihatnya.",
@@ -215,6 +215,7 @@
   "ws_ck_kind_your_choice": "Pilihan anda sendiri",
   "ws_ck_kind_your_choice_about": "Ia mengingati pilihan yang anda buat, supaya tidak perlu dibuat lagi pada peranti ini. Kosongkan tetapan saya membuangnya.",
   "ws_ck_lead": "LynkOmni tidak menjejak sesiapa, jadi tiada notis kuki. Inilah semua yang disimpan LynkOmni pada peranti anda, dan sebabnya.",
+  "ws_ck_map": "Warna peta, jarak dan pilihan suara anda",
   "ws_ck_menu_pins": "Item yang anda semat dalam menu panjang",
   "ws_ck_menu_seen": "Sama ada anda telah menutup notis menu A hingga Z dan titiknya",
   "ws_ck_names_brackets": "Sama ada perkataan biasa kekal di sebelah nama produk",

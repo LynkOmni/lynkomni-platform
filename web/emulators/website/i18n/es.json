@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "13f9c3b300c1ad265dd8eab86f63d0a01d118c1556d39c4cbfe35a031e9b58b6",
+ "source_sha256": "7fa6c40b73796ce41894dffb4b62c33adccf7565ad4a3c4555a2d2bcd9f85b34",
  "texts": {
   "seo_desc_www-about": "LynkOmni te ayuda a llevar tu negocio, tu dinero y tu vida desde una sola aplicación, con o sin conexión. Creado por CruxOmni Group.",
   "seo_desc_www-ads": "Aquí los anuncios se ajustan al tema de la pantalla, nunca a la persona que la mira.",
@@ -215,6 +215,7 @@
   "ws_ck_kind_your_choice": "Tus propias elecciones",
   "ws_ck_kind_your_choice_about": "Recuerdan las elecciones que hiciste, para no repetirlas en este dispositivo. Borrar mis ajustes las elimina.",
   "ws_ck_lead": "LynkOmni no rastrea a nadie, así que no hay aviso de cookies. Esto es todo lo que LynkOmni guarda en tu dispositivo, y por qué.",
+  "ws_ck_map": "Tus colores del mapa, distancias y elección de voz",
   "ws_ck_menu_pins": "Los elementos que fijó en los menús largos",
   "ws_ck_menu_seen": "Si cerró el aviso de los menús en orden alfabético y sus puntos",
   "ws_ck_names_brackets": "Si las palabras sencillas quedan junto a los nombres de producto",

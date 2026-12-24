@@ -345,10 +345,10 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-23",
-   "fingerprint": "5865c60fb6b7bf4969883d30709d3ea20adada3076cd6bcca1e42ab7b9ffa4e5",
+   "date": "2026-12-24",
+   "fingerprint": "3a27bc32adb810a73f0d66a781d90a3bc7de59c88046cb2fc8d06450cc04f5af",
    "retranslated": 0,
-   "texts": 64
+   "texts": 65
   },
   "names": {
    "checks": [
@@ -360,9 +360,9 @@
     "voice"
    ],
    "date": "2026-12-24",
-   "fingerprint": "83880560221b320f8ccddc4e66d8962726508dd97a8893bf1012c74f883d55c3",
-   "retranslated": 3,
-   "texts": 85
+   "fingerprint": "dc7ffe49b0a2fa12f4c3e5111b59da63820a3aa2fb4f2f7ccbc14c18d764f0c9",
+   "retranslated": 0,
+   "texts": 86
   },
   "navigation": {
    "checks": [
@@ -458,9 +458,9 @@
     "voice"
    ],
    "date": "2026-12-24",
-   "fingerprint": "e7d6b7b39018a2168fb56934723f5ac9f720ff9f425c0a7afb8a9b256eb1fe64",
-   "retranslated": 3,
-   "texts": 720
+   "fingerprint": "ceb503dee38b8a596facee2581b38135b5e952d660fcf451a68bf4d73af3269f",
+   "retranslated": 0,
+   "texts": 735
   },
   "portal": {
    "checks": [
@@ -696,9 +696,9 @@
     "voice"
    ],
    "date": "2026-12-24",
-   "fingerprint": "1115c8f8531f9750abba26360b0448ec1af27eccf0fcb29977b9469dc1ff1d85",
-   "retranslated": 3,
-   "texts": 559
+   "fingerprint": "34da1a65c420038e95a5cafef877c20f5526dc806c76d82714603cd53bcde8b3",
+   "retranslated": 0,
+   "texts": 560
   },
   "work": {
    "checks": [

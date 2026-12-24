@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "13f9c3b300c1ad265dd8eab86f63d0a01d118c1556d39c4cbfe35a031e9b58b6",
+ "source_sha256": "7fa6c40b73796ce41894dffb4b62c33adccf7565ad4a3c4555a2d2bcd9f85b34",
  "texts": {
   "seo_desc_www-about": "A LynkOmni segít vállalkozása, pénze és élete intézésében, mindezt egyetlen alkalmazásban, online vagy offline. A CruxOmni Group terméke.",
   "seo_desc_www-ads": "Itt a hirdetések a képernyő témájához illenek, soha nem ahhoz, aki nézi.",
@@ -215,6 +215,7 @@
   "ws_ck_kind_your_choice": "A saját választásaid",
   "ws_ck_kind_your_choice_about": "Ezek megjegyzik a választásaidat, hogy ezen az eszközön ne kelljen újra megtenned őket. A Beállításaim törlése eltávolítja őket.",
   "ws_ck_lead": "A LynkOmni senkit sem követ, ezért nincs sütisáv. Itt van minden, amit a LynkOmni az eszközödön tárol, és hogy miért.",
+  "ws_ck_map": "Az Ön térképszínei, távolságai és hangválasztása",
   "ws_ck_menu_pins": "Mely elemeket tűzte ki a hosszú menükben",
   "ws_ck_menu_seen": "Bezárta-e az A-tól Z-ig rendezett menükről szóló értesítést és a pontokat",
   "ws_ck_names_brackets": "Hogy az egyszerű szavak a terméknevek mellett maradjanak-e",

@@ -44,10 +44,10 @@ const V = new MapView({
 }, { world: MS_WORLD, towns: MS_TOWNS, names: MS_NAMES, roads: MS_ROADS, streets: MS_STREETS, made: "2026-12-24" });
 
 const WAIT = new PageWait();
-/** Back and Forward (NAVIGATION UPDATE 102): each tab, a chosen place and a followed vehicle are places; being guided is one step of Navigate. */
+/** Back and Forward (NAVIGATION UPDATE 102): each tab, a chosen place and a followed vehicle are places; being guided happens in place on Navigate and is never brought back. */
 const N = { get at(): string { return V.spot(); }, set at(x: string) { V.toSpot(x); } };
 let TRAIL: ScreenTrail<Partial<typeof N>> | null = null;
-const place = (): { id: string; path: string; step?: string } => { const w = V.where(); return { id: w, path: "/map", ...(w === "explore" ? {} : { step: w }) }; };
+const place = (): { id: string; path: string; step?: string } => { const x = V.where(), w = x === "guide" || x === "arrived" ? "route" : x; return { id: w, path: "/map", ...(w === "explore" ? {} : { step: w }) }; };
 const address = (): void => { const a = document.getElementById("address"), p = place(); if (a) a.textContent = `app.lynkomni.com${p.path}${p.step ? `?step=${p.step}` : ""}`; };
 const seen = (): void => { address(); TRAIL?.seen(); };
 

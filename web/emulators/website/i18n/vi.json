@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "13f9c3b300c1ad265dd8eab86f63d0a01d118c1556d39c4cbfe35a031e9b58b6",
+ "source_sha256": "7fa6c40b73796ce41894dffb4b62c33adccf7565ad4a3c4555a2d2bcd9f85b34",
  "texts": {
   "seo_desc_www-about": "LynkOmni giúp bạn điều hành công việc kinh doanh, tiền bạc và cuộc sống, tất cả trong một ứng dụng, trực tuyến hay ngoại tuyến. Do CruxOmni Group phát triển.",
   "seo_desc_www-ads": "Ở đây quảng cáo khớp với chủ đề của màn hình, không bao giờ với người đang xem.",
@@ -215,6 +215,7 @@
   "ws_ck_kind_your_choice": "Lựa chọn của riêng bạn",
   "ws_ck_kind_your_choice_about": "Chúng nhớ các lựa chọn bạn đã làm, để bạn không phải chọn lại trên thiết bị này. Xóa cài đặt của tôi sẽ gỡ chúng.",
   "ws_ck_lead": "LynkOmni không theo dõi ai, nên không có thông báo cookie. Đây là mọi thứ LynkOmni lưu trên thiết bị của bạn, và lý do.",
+  "ws_ck_map": "Màu bản đồ, khoảng cách và lựa chọn giọng nói của bạn",
   "ws_ck_menu_pins": "Những mục bạn đã ghim trong menu dài",
   "ws_ck_menu_seen": "Bạn đã đóng thông báo menu A đến Z và các dấu chấm của nó chưa",
   "ws_ck_names_brackets": "Từ ngữ đơn giản có ở cạnh tên sản phẩm hay không",

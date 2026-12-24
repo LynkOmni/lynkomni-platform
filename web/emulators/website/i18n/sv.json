@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "13f9c3b300c1ad265dd8eab86f63d0a01d118c1556d39c4cbfe35a031e9b58b6",
+ "source_sha256": "7fa6c40b73796ce41894dffb4b62c33adccf7565ad4a3c4555a2d2bcd9f85b34",
  "texts": {
   "seo_desc_www-about": "LynkOmni hjälper dig att sköta ditt företag, dina pengar och ditt liv, allt i en app, online eller offline. Från CruxOmni Group.",
   "seo_desc_www-ads": "Här matchar annonser skärmens ämne, aldrig personen som tittar.",
@@ -215,6 +215,7 @@
   "ws_ck_kind_your_choice": "Dina egna val",
   "ws_ck_kind_your_choice_about": "De kommer ihåg val du har gjort, så att du inte behöver göra dem igen på den här enheten. Rensa mina inställningar tar bort dem.",
   "ws_ck_lead": "LynkOmni spårar ingen, så det finns ingen kakbanner. Här är allt LynkOmni sparar på din enhet, och varför.",
+  "ws_ck_map": "Dina kartfärger, avstånd och röstval",
   "ws_ck_menu_pins": "Vilka objekt du har fäst i långa menyer",
   "ws_ck_menu_seen": "Om du har stängt meddelandet om menyer från A till Ö och dess prickar",
   "ws_ck_names_brackets": "Om vanliga ord står kvar bredvid produktnamn",

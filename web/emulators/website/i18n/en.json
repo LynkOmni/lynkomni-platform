@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "13f9c3b300c1ad265dd8eab86f63d0a01d118c1556d39c4cbfe35a031e9b58b6",
+ "source_sha256": "7fa6c40b73796ce41894dffb4b62c33adccf7565ad4a3c4555a2d2bcd9f85b34",
  "texts": {
   "seo_desc_www-about": "LynkOmni helps you run your business, your money and your life, all from one app, online or offline. Made by CruxOmni Group.",
   "seo_desc_www-ads": "Ads here match the subject of the screen, never the person looking at it.",
@@ -215,6 +215,7 @@
   "ws_ck_kind_your_choice": "Your own choices",
   "ws_ck_kind_your_choice_about": "These remember choices you made, so you do not make them again on this device. Clear my settings removes them.",
   "ws_ck_lead": "LynkOmni tracks nobody, so there is no cookie banner. Here is everything LynkOmni keeps on your device, and why.",
+  "ws_ck_map": "Your map colours, distances and voice choice",
   "ws_ck_menu_pins": "Which items you pinned in long menus",
   "ws_ck_menu_seen": "Whether you have closed the notice about menus in A to Z order and its dots",
   "ws_ck_names_brackets": "Whether plain words stay beside product names",

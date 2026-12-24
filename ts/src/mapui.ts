@@ -48,7 +48,7 @@ export class MapUi {
     const m = { el, at, foot: !!o.foot, turn: o.turn ?? null }; this.marks.set(id, m); this.put(m);
   }
   private put(m: { el: HTMLElement; at: LocPlace; foot: boolean; turn: number | null }): void {
-    const c = this.cam, q = mpProject(c, m.at), s = m.el.style; if (!q || q.x < -80 || q.y < -80 || q.x > c.w + 80 || q.y > c.h + 80) { s.visibility = "hidden"; return; }
+    const c = this.cam, q = mpProject(c, m.at), s = m.el.style; if (!q || q.x < 24 || q.y < 24 || q.x > c.w - 24 || q.y > c.h - 24) { s.visibility = "hidden"; return; }
     s.visibility = "visible"; s.transform = `translate(${q.x}px,${q.y}px) translate(-50%,${m.foot ? "-92%" : "-50%"})${m.turn === null ? "" : ` perspective(900px) rotateX(${c.tilt}deg) rotateZ(${m.turn - c.turn}deg)`}`;
   }
   go(o: MuMove): void {

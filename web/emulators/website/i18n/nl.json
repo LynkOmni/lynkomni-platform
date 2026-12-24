@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "13f9c3b300c1ad265dd8eab86f63d0a01d118c1556d39c4cbfe35a031e9b58b6",
+ "source_sha256": "7fa6c40b73796ce41894dffb4b62c33adccf7565ad4a3c4555a2d2bcd9f85b34",
  "texts": {
   "seo_desc_www-about": "LynkOmni helpt u uw bedrijf, uw geld en uw leven te regelen, allemaal vanuit één app, online of offline. Gemaakt door CruxOmni Group.",
   "seo_desc_www-ads": "Advertenties passen hier bij het onderwerp van het scherm, nooit bij de persoon die kijkt.",
@@ -215,6 +215,7 @@
   "ws_ck_kind_your_choice": "Je eigen keuzes",
   "ws_ck_kind_your_choice_about": "Ze onthouden keuzes die je hebt gemaakt, zodat je ze op dit apparaat niet opnieuw maakt. Mijn instellingen wissen haalt ze weg.",
   "ws_ck_lead": "LynkOmni volgt niemand, dus er is geen cookiemelding. Hier staat alles wat LynkOmni op je apparaat bewaart, en waarom.",
+  "ws_ck_map": "Jouw kaartkleuren, afstanden en stemkeuze",
   "ws_ck_menu_pins": "Welke items u in lange menu’s hebt vastgezet",
   "ws_ck_menu_seen": "Of u de melding over menu’s van A tot Z en de stippen hebt gesloten",
   "ws_ck_names_brackets": "Of gewone woorden naast productnamen blijven",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "13f9c3b300c1ad265dd8eab86f63d0a01d118c1556d39c4cbfe35a031e9b58b6",
+ "source_sha256": "7fa6c40b73796ce41894dffb4b62c33adccf7565ad4a3c4555a2d2bcd9f85b34",
  "texts": {
   "seo_desc_www-about": "LynkOmni는 하나의 앱으로 사업, 돈, 생활을 온라인이든 오프라인이든 관리하도록 돕습니다. CruxOmni Group이 만듭니다.",
   "seo_desc_www-ads": "이곳의 광고는 화면의 주제에 맞춰지며, 보는 사람에게 맞춰지는 일은 절대 없습니다.",
@@ -215,6 +215,7 @@
   "ws_ck_kind_your_choice": "내가 직접 고른 선택",
   "ws_ck_kind_your_choice_about": "내가 고른 선택을 기억해 이 기기에서 다시 고르지 않아도 됩니다. 내 설정 지우기로 삭제됩니다.",
   "ws_ck_lead": "LynkOmni는 아무도 추적하지 않으므로 쿠키 배너가 없습니다. LynkOmni가 기기에 저장하는 모든 것과 그 이유를 알려 드립니다.",
+  "ws_ck_map": "지도 색상, 거리 단위, 음성 선택",
   "ws_ck_menu_pins": "긴 메뉴에서 고정한 항목",
   "ws_ck_menu_seen": "가나다순 메뉴 안내와 점을 닫았는지 여부",
   "ws_ck_names_brackets": "쉬운 말을 제품 이름 옆에 계속 둘지",

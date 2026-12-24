@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "13f9c3b300c1ad265dd8eab86f63d0a01d118c1556d39c4cbfe35a031e9b58b6",
+ "source_sha256": "7fa6c40b73796ce41894dffb4b62c33adccf7565ad4a3c4555a2d2bcd9f85b34",
  "texts": {
   "seo_desc_www-about": "LynkOmni yana taimaka maka gudanar da kasuwancinka, kuɗinka da rayuwarka, duka daga manhaja ɗaya, a intanet ko babu. CruxOmni Group ne ke ƙera shi.",
   "seo_desc_www-ads": "A nan talla tana dacewa da batun allo, ba da mutumin da ke kallo ba.",
@@ -215,6 +215,7 @@
   "ws_ck_kind_your_choice": "Zaɓuɓɓukanka",
   "ws_ck_kind_your_choice_about": "Suna tuna zaɓuɓɓukan da ka yi, don kada ka sake yi a wannan na'urar. Share saitunana yana cire su.",
   "ws_ck_lead": "LynkOmni ba ta bin kowa, don haka babu sanarwar kukis. Ga duk abin da LynkOmni ke ajiyewa a na'urarka, da dalili.",
+  "ws_ck_map": "Launukan taswirarku, nisa da zaɓin murya",
   "ws_ck_menu_pins": "Abubuwan da kuka maƙala a cikin dogayen menu",
   "ws_ck_menu_seen": "Ko kun rufe sanarwar menu daga A zuwa Z da ɗigoginta",
   "ws_ck_names_brackets": "Ko kalmomi masu sauƙi za su zauna kusa da sunayen kaya",
