@@ -8,8 +8,9 @@ import { hintFor } from "./hints.js";
 import type { HintKind } from "./hints.js";
 
 /** A column. hint is a word key (an example in the reader's language); format is a hint that is a format, the same in every
- *  language (an email, a phone number, a country code: example gives the page's own country code). */
-export interface GridCol { key: string; label: string; kind: "text" | "amount" | "date" | "choice"; options?: readonly [string, string][]; hint?: string; format?: HintKind; example?: string }
+ *  language (an email, a phone number, a country code: example gives the page's own country code). rest marks a last
+ *  column whose value may hold a comma (two numbers of a place): a pasted line's remaining cells all go into it. */
+export interface GridCol { key: string; label: string; kind: "text" | "amount" | "date" | "choice"; options?: readonly [string, string][]; hint?: string; format?: HintKind; example?: string; rest?: true }
 export type GridRow = Record<string, string>;
 type Tf = (key: string, vars?: Record<string, string | number>) => string;
 
@@ -33,7 +34,7 @@ export class DataGrid {
       const cells = line.includes("\t") ? line.split("\t") : line.split(",");
       const row = this.blank();
       this.cols.forEach((c, i) => {
-        const v = (cells[i] ?? "").trim();
+        const v = (c.rest ? cells.slice(i).join(",") : cells[i] ?? "").trim();
         if (!v) return;
         row[c.key] = c.kind === "choice" ? (c.options?.find(([val, lab]) => val === v || lab === v || lab.startsWith(`${v} `))?.[0] ?? row[c.key]!) : v;
       });

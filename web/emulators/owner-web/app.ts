@@ -358,8 +358,12 @@ const WAIT = new PageWait();
 const NEWS = { text: "" };
 const newsBox = (label: string): string => emailFieldHtml({ t }, { id: FOOTER_EMAIL_ID, label, text: NEWS.text });
 const newsWire = (root: ParentNode): void => wireEmails(root, { t, onEmail: (_id, v) => { NEWS.text = v.text; } });
+/** A press on a page redraws it: it stays where it was, with the same button in focus, unless it went to another page or has something
+ *  new to say, which stands at the top. */
+let shownAt = "";
+const saidOn = (el: HTMLElement): string => [...el.querySelectorAll(".main .lf-msg")].map((x) => x.textContent ?? "").join("\n");
 function draw(): void {
-  const el = $("#screen"); DM.apply(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); el.classList.toggle("lowlit", DSH.pictures); applyRoot(el, W);
+  const el = $("#screen"), was = el.querySelector<HTMLElement>(".main"), top = was?.scrollTop ?? 0, said = saidOn(el), on = el.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset["act"] ?? "" : ""; DM.apply(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); el.classList.toggle("lowlit", DSH.pictures); applyRoot(el, W);
   el.innerHTML = `<div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>${navButtons()}<span class="url">${icon("ui-lock")}${esc(pageUrl())}</span></div>
     <div class="app">${sideBar()}<main class="main"><div class="mhead">${DSH.bar()}</div>${S.online ? "" : noticeHtml(t, { level: "warning", text: t("state_offline_title"), how: t("fd_go_online") })}${!lateReady() && (office() || work()) ? "" : office() ? OV.browserNote() : work() ? WV.note() : `<p class="viewonly" role="note">${icon("ui-info")}${esc(t("view_only_computer"))}</p>`}${S.page === "today" && !office() && !work() ? menuNoticeHtml(t, true) : ""}<div data-wait-area data-wrap>${page()}</div>${appMainFooter(W, C, DATA, (href, label) => outLinkHtml({ href, label, newTab: t("ol_new_tab") }), newsBox)}</main></div>${launcherOverlay()}${DSH.overlay()}`;
   const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
@@ -368,6 +372,9 @@ function draw(): void {
   wireNotices(el);                                                     // section 4C point 2: the field each message is about
   wireCodes(el, { t, lang: S.lang });
   pageWaiting(WAIT, { online: S.online, firstOpen: S.firstOpen }, el, t, draw);   // PLACEHOLDER UPDATE 83: a browser page is online
+  const here = `${pageUrl()}|${S.office}`, now = saidOn(el);
+  if (here === shownAt && (!now || now === said)) { const m = el.querySelector<HTMLElement>(".main"); if (m && top) m.scrollTop = top; if (on) el.querySelector<HTMLElement>(`[data-act="${CSS.escape(on)}"]`)?.focus({ preventScroll: true }); }
+  shownAt = here;
   TRAIL?.seen(); BAR?.();
 }
 /** Redraws while typing and puts the cursor back where it was, so a field never loses its place. */
@@ -402,7 +409,7 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   const OFFICE_STATES = OFFICE_SERVICES.flatMap((svc) => OFFICE_PAGES[svc].map((p) => p.id));
   const WORK_STATES = WORK_SERVICES.flatMap((svc) => WORK_PAGES[svc].map((p) => p.id));        // every LynkHR, LynkProj and LynkFiles page too        // every office page, so every check visits it
-  stateButtons($("#stateButtons"), [...PAGES, "why", "new-sale", "sg-open", "sg-first", ...OFFICE_STATES, ...WORK_STATES, ...["pj_portfolio", "pj_plan", "pj_resources", "pj_money", "pj_billing", "acc_projects", "crm_projects", "iv_projects", "hr_projects"].map((x) => `po:${x}`), ...["pj_intake", "pj_scenarios", "pj_sprints", "pj_risk"].map((x) => `dm:${x}`), ...["crm_success", "crm_renewals", "iv_subscriptions", "acc_subscriptions", "pj_onboarding"].map((x) => `cs:${x}`), "co:acc_cycles", "co:acc_costing", "gp:ap_group_runs", "mk:mk_orders", "mk:mk_boms", "mk:mk_quality", "mk:mk_costs", "sn:st_plan", "sn:st_landed", "sn:st_floor", "sn:mk_changes", "sn:st_care", "gc:gc_structure", "gc:gc_between", "gc:gc_accounts", "bf:acc_feeds", "cd:crm_same_person", "cd:crm_data_use", "cd:crm_privacy", "cu:crm_community", "vr:acc_returns", "vr1:acc_returns", "dr:crm_mywork", "dr1:crm_deals", "ei:inv_einvoice", "bn:ap_bills_in", "bn1:ap_bills_in", "ts:acc_investments", "rd:ag_suggest", "rd:ag_outlook", "rd:acc_assist", "ag:ag_runs", "inv_record", "crm_record", "crm_lead", "crm_deal", "fl_contract", "acc_send"], function onState(k: string): void {
+  stateButtons($("#stateButtons"), [...PAGES, "why", "new-sale", "sg-open", "sg-first", ...OFFICE_STATES, ...WORK_STATES, ...["pj_portfolio", "pj_plan", "pj_resources", "pj_money", "pj_billing", "acc_projects", "crm_projects", "iv_projects", "hr_projects"].map((x) => `po:${x}`), ...["pj_intake", "pj_scenarios", "pj_sprints", "pj_risk"].map((x) => `dm:${x}`), ...["crm_success", "crm_renewals", "iv_subscriptions", "acc_subscriptions", "pj_onboarding"].map((x) => `cs:${x}`), "co:acc_cycles", "co:acc_costing", "fcm:map", "gp:ap_group_runs", "mk:mk_orders", "mk:mk_boms", "mk:mk_quality", "mk:mk_costs", "sn:st_plan", "sn:st_landed", "sn:st_floor", "sn:mk_changes", "sn:st_care", "gc:gc_structure", "gc:gc_between", "gc:gc_accounts", "bf:acc_feeds", "cd:crm_same_person", "cd:crm_data_use", "cd:crm_privacy", "cu:crm_community", "vr:acc_returns", "vr1:acc_returns", "dr:crm_mywork", "dr1:crm_deals", "ei:inv_einvoice", "bn:ap_bills_in", "bn1:ap_bills_in", "ts:acc_investments", "rd:ag_suggest", "rd:ag_outlook", "rd:acc_assist", "ag:ag_runs", "inv_record", "crm_record", "crm_lead", "crm_deal", "fl_contract", "acc_send"], function onState(k: string): void {
     if (!lateReady()) { whenLate(() => onState(k)); return; }   // the review buttons that open office pages wait for the later part
     OV.reset();
     const svc = OFFICE_SERVICES.find((x) => OFFICE_PAGES[x].some((p) => p.id === k));
@@ -410,6 +417,7 @@ function panel(): void {
     const wsv = WORK_SERVICES.find((x) => WORK_PAGES[x].some((p) => p.id === k));
     if (["fl_review", "fl_search", "fl_templates", "fl_bulk"].includes(k) && !WV.agree.sampleOn) WV.act("wk:ag:sample");   // the agreements sample loaded, so every check visits these pages with data
     if (wsv) { S.place = wsv; S.office = k; draw(); return; }
+    if (k === "fcm:map") { OV.act("of:fc:sample"); if (!OV.fc.X.models.some((m) => m.state === "planning")) OV.fc.X.newModel(t("fc_hint_model"), OV.fc.who); if (!OV.fc.picked.length) OV.fc.picked = [29 - 12]; S.place = "lynkcrm"; S.office = "crm_territories"; draw(); return; }   // the customer map with a model in planning and one square chosen
     if (k.startsWith("gp:")) { if (!OV.gp.sampleOn) OV.act("of:gp:sample"); S.place = "lynkacc"; S.office = k.slice(3); draw(); return; }   // the group payment run sample: Ireland sent, the US part waiting for approval
     if (k.startsWith("sn:")) { if (!OV.sn.sampleOn) OV.act("of:sn:sample"); OV.sn.who = "u-owner"; S.place = "lynkacc"; S.office = k.slice(3); draw(); return; }   // the supply sample, with its own stock and books
     if (k.startsWith("mk:")) { if (!OV.mk.sampleOn) OV.act("of:mk:sample"); S.place = "lynkacc"; S.office = k.slice(3); draw(); return; }   // the manufacturing sample: a closed order, one in work, failed units and variances

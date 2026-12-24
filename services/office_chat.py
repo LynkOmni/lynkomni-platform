@@ -1,5 +1,5 @@
 """The office services in a customer conversation (CHAT UPDATE 74.5; section 4 step D4c), on the rules of core/chat.py and the
-links of catalog/connections.v1.json (inv-chat, acc-chat, crm-chat, stat-chat).
+links of catalog/connections.v1.json (inv-chat, acc-chat, crm-chat, stat-chat; motion-chat joined in build section 7B).
 
 Into the chat: LynkInv's invoice, quote and credit-note cards, LynkAcc's statement and reminder cards, and LynkStat's report card
 with the chat figures. From the chat: make a quote or an invoice, note a payment promise, add a new customer, a note or a
@@ -11,10 +11,11 @@ A card is sent by the cloud alone (chat.card_sent, ConversationCardSent in the c
 event."""
 import time, uuid
 
-from core import chat as CH
+from core import chat as CH, track_links as TL
 from services.improvements import Table
 
-OFFICE_CARDS = {k: v for k, v in CH.CARDS.items() if v["service"] in ("lynkinv", "lynkacc", "lynkstat", "lynkfiles", "lynkhr", "lynkproject")}   # the LynkFiles, LynkHR and LynkProj cards joined in build section 4B
+OFFICE_CARDS = {k: v for k, v in CH.CARDS.items() if v["service"] in ("lynkinv", "lynkacc", "lynkstat", "lynkfiles", "lynkhr", "lynkproject", "lynktrace")}   # the LynkFiles, LynkHR and LynkProj cards joined in build section 4B, LynkTrace's shipment card in 7B
+SHIPMENT_ASKS = {"reschedule": "new_time", "leave_with": "place"}   # a card's action -> the request the tracker takes (catalog/track-links.v1.json)
 OPEN_CHATS_ROLES = ("owner", "manager")          # who may open the chats behind a figure (74.5: by role)
 
 
@@ -78,7 +79,18 @@ class OfficeChat:
             pr = pj._project(m, rec)
             nxt = sorted((v["day"], k) for k, v in pr["milestones"].items() if not v["reached"])
             return {"tasks": len(tasks), "done": sum(1 for t in tasks if t["state"] == "done"), "next_milestone": nxt[0][1] if nxt else None}   # never costs or rates
+        if kind == "shipment":                                          # the customer's own view: steps and times, never who carries it or where
+            r = s.p.tracking.t.recs.get(("delivery", rec))
+            if not r or r["owner"] != m:
+                raise ValueError("no delivery with that id")
+            v = s.p.tracking.view("delivery", rec, "customer", s.now())
+            return {k: v[k] for k in ("state", "step", "steps", "eta", "late", "progress", "ended")}
         raise ValueError("not an office card")
+
+    def _asks(s, m, rec):
+        """The shipment card's requests that the business takes and that the step still allows."""
+        step = s.p.tracking.t._current("delivery", s.p.tracking.t.recs[("delivery", rec)])
+        return [a for a, ask in SHIPMENT_ASKS.items() if not TL.why_not(ask, "delivery", step, "buyer", s.p.track_links.settings(m), True, set())]
 
     def card(s, m, conv, kind, record, online=True):
         """Send a card into a conversation: only an office card, only from its own service, with only the actions its service
@@ -92,6 +104,8 @@ class OfficeChat:
         actions = [a for a in OFFICE_CARDS[kind]["actions"] if CH.card_action(kind, a, online)]
         if kind == "invoice" and "pay" in actions and body["to_pay_minor"] <= 0:
             actions.remove("pay")                                     # nothing to pay: the Pay button is not shown
+        if kind == "shipment":
+            actions = [a for a in actions if online and a in s._asks(m, record)]   # the parcel may have moved on, so never offline
         c["cards"] = c["cards"] + [{"kind": kind, "record": record}]
         s.p.c.store.append(m, "server", "chat.card_sent", {"conversation": conv, "card": kind, "record": record, "side": c["side"]})
         if c["customer"]:
@@ -104,6 +118,16 @@ class OfficeChat:
             raise PermissionError("that action is not offered on this card now")
         if action == "pay":
             return {"opens": "lynkcheckout", "pay_link": s.p.invoicing.pay_link(m, record)}
+        if kind == "shipment":                                          # opens the tracker's own request step on the customer's private link
+            if action not in s._asks(m, record):
+                raise PermissionError("the business does not take that request now")
+            c = s.convs.get(conv)                                         # one link for each card: a new tap ends the one before
+            old = (c.get("links") or {}).get(record)
+            if old:
+                s.p.track_links.stop(m, old, now=s.now())
+            link = s.p.track_links.make(m, "delivery", record, "buyer", now=s.now())
+            c["links"] = {**(c.get("links") or {}), record: link["link_id"]}
+            return {"opens": "lynktrace", "request": SHIPMENT_ASKS[action], "url": link["url"]}
         if action == "accept" and kind == "project_update":
             return {"opens": "lynkproject", "project": record}
         if action == "accept":
