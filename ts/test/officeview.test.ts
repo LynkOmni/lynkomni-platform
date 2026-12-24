@@ -18,6 +18,7 @@ import { COM_PAGES } from "../src/comview.js";
 import { RV_PAGES } from "../src/revview.js";
 import { CS_PAGES } from "../src/successview.js";
 import { SD_PAGES } from "../src/serviceview.js";
+import { GD_PAGES } from "../src/guardview.js";
 import { CC_PAGES } from "../src/ccview.js";
 import { FB_PAGES } from "../src/feedview.js";
 import { RD_PAGES } from "../src/readview.js";
@@ -52,7 +53,7 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(RD_PAGES as readonly string[]).includes(p.id) && !(CU_PAGES as readonly string[]).includes(p.id) && !(DR_PAGES as readonly string[]).includes(p.id) && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EI_PAGES as readonly string[]).includes(p.id) && !(CD_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(GD_PAGES as readonly string[]).includes(p.id) && !(RD_PAGES as readonly string[]).includes(p.id) && !(CU_PAGES as readonly string[]).includes(p.id) && !(DR_PAGES as readonly string[]).includes(p.id) && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EI_PAGES as readonly string[]).includes(p.id) && !(CD_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
 test("the service desk starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
@@ -66,6 +67,29 @@ test("LynkChat's contact centre starts empty with a first step, and a loaded sam
   for (const p of CC_PAGES) assert.ok(!v.draw("lynkchat", p).includes(EN["cc_sample_on"]!), `${p} shows no sample before it is loaded`);
   v.act("of:cc:sample");
   for (const p of CC_PAGES) assert.ok(v.draw("lynkchat", p).includes(EN["cc_sample_on"]!), `${p} is labelled Sample`);
+});
+test("LynkGuard: things, lending with the driver's yes, both sides' notes, the second tracker and the owner's pack", () => {
+  const v = view(), clean = (p: string): string => { const h = v.draw("lynkguard", p); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; };
+  for (const p of GD_PAGES) assert.ok(!clean(p).includes(EN["gd_sample_on"]!), `${p} shows no sample before it is loaded`);
+  v.act("of:gd:sample");
+  for (const p of GD_PAGES) assert.ok(clean(p).includes(EN["gd_sample_on"]!), `${p} is labelled Sample`);
+  assert.ok(clean("gd_trackers").includes(EN["gd_took_over"]!)); assert.ok(clean("gd_things").includes(`${EN["gd_lent"]} · Paul`));
+  // Chantal sees only her own loan, the trackers' number and never where they are; she agrees herself
+  v.input("of:gd:who", "Chantal"); const L = v.gd.X.loans.find((l) => l.driver === "Chantal")!;
+  v.act(`of:gd:open:${L.id}`); const hers = clean("gd_lending");
+  assert.ok(hers.includes(t("gd_told", { n: 2 })) && !hers.includes("Van 7") && !hers.includes(EN["gd_lend"]!)); assert.ok(!clean("gd_trackers").includes(EN["gd_hint_where"]!));
+  assert.ok(clean("gd_evidence").includes(EN["acl_why_owner_only"]!));
+  v.act("of:gd:agree"); assert.notEqual(L.agreed, null);
+  v.input("of:gd:who", "eric"); v.input("of:gd:f:odo", "900"); v.act("of:gd:take"); assert.ok(clean("gd_lending").includes(EN["gd_why_too_early"]!));
+  v.act("of:gd:tick:86400"); v.act("of:gd:take"); assert.ok(L.out); v.input("of:gd:who", "Chantal"); v.act("of:gd:confirm:out"); assert.equal(L.out!.agreed, "Chantal");
+  v.input("of:gd:f:odo", "899"); v.act("of:gd:giveback"); assert.ok(clean("gd_lending").includes(EN["gd_why_odometer"]!));
+  v.input("of:gd:f:odo", "1050"); v.act("of:gd:giveback"); assert.ok(clean("gd_lending").includes(t("gd_driven", { n: 150 })));   // 1050 - 900
+  // a new loan needs an adult; km/h become whole millimetres a second: 90 x 2500 / 9 = 25 000
+  v.input("of:gd:who", "grace"); for (const [k, x] of [["unit", "Trailer 2"], ["driver", "Rose"], ["from", "2026-11-25"], ["until", "2026-11-26"], ["max", "90"]]) v.input(`of:gd:f:${k}`, x!);
+  v.act("of:gd:lend"); assert.ok(clean("gd_lending").includes(EN["gd_why_adult_only"]!)); v.act("of:gd:adult"); v.act("of:gd:lend");
+  const R = v.gd.X.loans.at(-1)!; assert.deepEqual([R.driver, R.limits.max_mms, R.until - R.from], ["Rose", 25_000, 2 * 86_400]);
+  v.input("of:gd:f:eu", "Motorbike 3"); v.input("of:gd:f:e1", "2026-11-20"); v.input("of:gd:f:e2", "2026-11-21"); v.act("of:gd:evidence");
+  assert.match(clean("gd_evidence"), /[0-9a-f]{64}/); assert.ok(clean("gd_evidence").includes(EN["gd_a_tamper"]!));
 });
 test("LynkSurvey's feedback programme starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
   const v = view();

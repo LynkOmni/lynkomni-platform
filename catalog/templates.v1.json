@@ -457,6 +457,9 @@
   "campaigns": {
    "template": "list"
   },
+  "protect": {
+   "template": "list"
+  },
   "suggestions": {
    "template": "settings"
   }
