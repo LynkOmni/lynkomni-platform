@@ -137,5 +137,12 @@
  "dc_x_wrong_network": "The key is not allowed from this network. Add the address to the key.",
  "dc_yes": "Yes",
  "dc_x_wrong_fields": "Some fields are missing, wrong or not known here. Look at the list of fields of this permission.",
- "dc_x_refused": "The service itself said no. Read its reason and change the request."
+ "dc_x_refused": "The service itself said no. Read its reason and change the request.",
+ "dc_g_kits": "Ready-made kits",
+ "dc_kit_1": "There is a kit for each of these languages. It needs no other package.",
+ "dc_kit_2": "The kit tries again when the connection breaks, and never makes the same change twice.",
+ "dc_kit_3": "Without internet, put a change in the outbox. It is sent later, in order and only once.",
+ "dc_kit_4": "Use a kit on a server or a till, never in a page or app your customers have in their hands. The key is a secret.",
+ "dc_col_file": "File",
+ "dc_col_needs": "Needs"
 }

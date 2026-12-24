@@ -33,7 +33,7 @@ export class DocsView {
     if (b.kind === "head") return `<h2${DX_CODE.test(b.text!) || /^\d{4}-/.test(b.text!) ? ' data-names="off"' : ""}>${dxEsc(b.text)}</h2>`;
     if (b.kind === "line") return `<p class="dx-line">${dxEsc(b.text)}</p>`;
     if (b.kind === "step") return `<div class="dx-step"><span class="dx-n">${n}</span><span>${dxEsc(b.text)}</span></div>`;
-    if (b.kind === "table") { const heads = b.head!.map((x) => h.t(x)); return `<div class="dx-wrap"><table class="dx-table"><thead><tr>${heads.map((x) => `<th scope="col">${dxEsc(x)}</th>`).join("")}</tr></thead><tbody>${b.rows!.map((r) => `<tr>${r.map((c, k) => `<td data-label="${dxEsc(heads[k])}">${DX_CODE.test(c) ? `<code dir="ltr" data-names="off">${dxEsc(c)}</code>` : dxEsc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
+    if (b.kind === "table") { const heads = b.head!.map((x) => h.t(x)); return `<div class="dx-wrap"><table class="dx-table"><thead><tr>${heads.map((x) => `<th scope="col">${dxEsc(x)}</th>`).join("")}</tr></thead><tbody>${b.rows!.map((r) => `<tr>${r.map((c, k) => `<td data-label="${dxEsc(heads[k])}">${c.startsWith("/developers/sdks/") ? c.split(" ").map((f) => `<a class="dx-file" href="https://lynkomni.com${dxEsc(f)}" download data-names="off" dir="ltr">${dxEsc(f.slice(f.lastIndexOf("/") + 1))}</a>`).join(" ") : DX_CODE.test(c) ? `<code dir="ltr" data-names="off">${dxEsc(c)}</code>` : dxEsc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
     return `${picker}<pre class="dx-code" dir="ltr" data-names="off" tabindex="0"><code>${dxEsc(b.code)}</code></pre><div class="dx-acts">${this.btn(h, `copy:${i}`, this.copied === String(i) ? "dc_c_copied" : "dc_c_copy")}</div>`;
   }
   page(h: DocsHost, id: string): string {

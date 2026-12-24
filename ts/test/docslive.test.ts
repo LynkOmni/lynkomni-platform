@@ -3,14 +3,19 @@ import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
-import { DOC_ASKS, DOC_LANGS, DocReaders, docAll, docAnswer, docCheck, docCode, docFind, docIds, docIndex, docOpenApi, docPage, docPath, docAt, docRequests, docText } from "../src/docslive.js";
-import { DIR, EN, ROOT, RUN, have, practice, run, t, words } from "./docs_help.js";
+import { DOC_ASKS, DOC_LANGS, DocReaders, docAll, docAnswer, docCheck, docCode, docKit, docFind, docIds, docIndex, docOpenApi, docPage, docPath, docAt, docRequests, docText } from "../src/docslive.js";
+import { DIR, EN, ROOT, RUN, have, practice, run, runKit, t, words } from "./docs_help.js";
 import { devSign, devVerify } from "../src/devrules.js";
 
 test("every sample runs in every language against the practice server and does what its page says", async () => {
   const P = await practice(); assert.ok(P.key, "a practice key"); let ran = 0;
   for (const lang of DOC_LANGS) { if (!have(RUN[lang]!.needs)) continue; ran++; const first = await run(lang, docCode(lang, DOC_ASKS["list"]!, P.url), { LYNKOMNI_KEY: P.key }); assert.match(first, /Sample coffee/, lang); const n = P.seen.length, made = await run(lang, docCode(lang, DOC_ASKS["make"]!, P.url), { LYNKOMNI_KEY: P.key }); assert.match(made, /Sample soap/, lang); assert.match(P.seen[n]!.repeat, /^\S{16,}$/, lang); assert.match(P.seen[n]!.type, /application\/json/, lang); assert.doesNotMatch(await run(lang, docCode(lang, DOC_ASKS["more"]!, P.url), { LYNKOMNI_KEY: P.key }), /"id":"sample-1"/, lang); }
   assert.ok(ran >= 3); assert.equal(new Set(P.seen.filter((x) => x.method === "POST").map((x) => x.repeat)).size, ran); P.close();
+});
+test("the kit's samples run in every language: every product, a new one, and the outbox", async () => {
+  const P = await practice(); let ran = 0;
+  for (const lang of DOC_LANGS) { if (!have(RUN[lang]!.needs) || (lang === "curl" && !have("node"))) continue; ran++; assert.match(await runKit(lang, docKit(lang, "kit", P.url), { LYNKOMNI_KEY: P.key }), /Sample coffee 250 g 4500[^]*sample-\d+/, lang); assert.equal((await runKit(lang, docKit(lang, "box", P.url), { LYNKOMNI_KEY: P.key })).trim(), "1 0 0", lang); assert.doesNotMatch(docKit(lang, "kit") + docKit(lang, "box"), /127\.0|lk_/); }
+  assert.ok(ran >= 3); assert.equal(P.seen.filter((x) => x.method === "POST").length, ran * 2); P.close();
 });
 const TAIL: Record<string, (h: string, b: string) => string> = { Go: (h, b) => `\n\nfunc main() { println(trusted("whsec", ${JSON.stringify(h)}, ${JSON.stringify(b)})) }`, Java: (h, b) => `\nclass Go2 {}`, JavaScript: (h, b) => `\nconsole.error(trusted("whsec", ${JSON.stringify(h)}, ${JSON.stringify(b)})); console.log(trusted("whsec", ${JSON.stringify(h)}, ${JSON.stringify(b)}));`, PHP: (h, b) => `\necho trusted("whsec", '${h}', '${b}') ? "true" : "false";`, Python: (h, b) => `\nprint(str(trusted("whsec", ${JSON.stringify(h)}, ${JSON.stringify(b)})).lower())`, Ruby: (h, b) => `\nputs trusted("whsec", ${JSON.stringify(h)}, '${b}')` };
 test("the signature check on the page agrees with LynkOmni's own in every language, good and forged", async () => {

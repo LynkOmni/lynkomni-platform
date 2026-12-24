@@ -3947,12 +3947,146 @@
    "name": "LynkSDK",
    "kind": "platform_service",
    "home_section": "11",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Stripe's software kits, with Twilio's (owner, 23 December 2026), and the kit makers Speakeasy and Stainless compared",
+   "sources": [
+    "https://docs.stripe.com/sdks/server-side",
+    "https://pypi.org/project/stripe/15.4.0/",
+    "https://github.com/stripe/stripe-node",
+    "https://docs.stripe.com/api/pagination/auto?lang=java",
+    "https://www.stainless.com/docs/compare/speakeasy/",
+    "https://geekflare.com/guides/api-sdk-generators/"
+   ],
+   "gaps": [
+    {
+     "id": "languages",
+     "leader": "Seven server languages: Ruby, PHP, Java, Python, Node, .NET and Go",
+     "lynkomni": "The same seven, one kit each, tested by the same 20 tasks",
+     "built": true,
+     "where": "sdk/kits, tests/test_johnny_sdk.py"
+    },
+    {
+     "id": "retries",
+     "leader": "Tries again when it is safe, with a repeat key made by itself",
+     "lynkomni": "The same, on a broken line, a lost answer, a half answer and a silent server; a wait the API names is kept, and a refusal that will not change is said at once",
+     "built": true,
+     "where": "sdk/kits request"
+    },
+    {
+     "id": "every_page",
+     "leader": "Goes through every page of a list by itself",
+     "lynkomni": "The same in every language",
+     "built": true,
+     "where": "sdk/kits each"
+    },
+    {
+     "id": "typed",
+     "leader": "Typed requests and answers",
+     "lynkomni": "Types for JavaScript, Python and Go made from the same list the service checks with, including the allowed values",
+     "built": true,
+     "where": "tools/sdk_kits.py dts, pyi, go"
+    },
+    {
+     "id": "named_errors",
+     "leader": "A class of error for each kind",
+     "lynkomni": "One error with its code, every wrong field by name, how to fix it and the request number, the same in all seven",
+     "built": true,
+     "where": "sdk/kits LynkOmniError"
+    },
+    {
+     "id": "signed_notices",
+     "leader": "A helper that checks a notice's signature",
+     "lynkomni": "The same, with two secrets at once while one is changed",
+     "built": true,
+     "where": "sdk/kits trusted, notice"
+    },
+    {
+     "id": "versions",
+     "leader": "Each kit fixed to a dated API version",
+     "lynkomni": "The same",
+     "built": true,
+     "where": "sdk/kits API_VERSION"
+    },
+    {
+     "id": "no_other_package",
+     "leader": "Some kits need other packages (the Java kit needs a JSON package)",
+     "lynkomni": "No kit needs any other package",
+     "built": true,
+     "where": "tests/test_sdk.py"
+    },
+    {
+     "id": "works_without_internet",
+     "leader": "Not offered: a change without a connection fails",
+     "lynkomni": "An outbox in one file: changes wait, go out in order and once, also after a power cut and across languages",
+     "built": true,
+     "where": "sdk/kits outbox"
+    },
+    {
+     "id": "less_data",
+     "leader": "Not offered",
+     "lynkomni": "Nothing is sent again when nothing changed, and an app may ask for only the fields it needs",
+     "built": true,
+     "where": "sdk/kits kept answers"
+    },
+    {
+     "id": "whole_money",
+     "leader": "Amounts are the caller's care",
+     "lynkomni": "A part of a unit is refused before anything is sent",
+     "built": true,
+     "where": "sdk/kits whole"
+    },
+    {
+     "id": "key_care",
+     "leader": "The key is the caller's care",
+     "lynkomni": "The key is never shown in an error, a print or the outbox, and never follows a redirect",
+     "built": true,
+     "where": "SDK-12, SDK-13"
+    },
+    {
+     "id": "same_registers",
+     "leader": "Written from the leader's own API description",
+     "lynkomni": "Written from the registers the APIs run on, with a test that stops a kit that is out of date",
+     "built": true,
+     "where": "tools/sdk_kits.py --check"
+    },
+    {
+     "id": "samples_run",
+     "leader": "Samples in each language",
+     "lynkomni": "Every sample on the page is run in every language by a test before it is shown",
+     "built": true,
+     "where": "ts/test/docslive.test.ts"
+    },
+    {
+     "id": "package_stores",
+     "leader": "Installed with one command from each language's package store",
+     "lynkomni": "The files are ready with their marks; putting them in the package stores needs the owner's accounts",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "SDK-01",
+    "SDK-02",
+    "SDK-03",
+    "SDK-04",
+    "SDK-05",
+    "SDK-06",
+    "SDK-07",
+    "SDK-08",
+    "SDK-09",
+    "SDK-10",
+    "SDK-11",
+    "SDK-12",
+    "SDK-13",
+    "SDK-14",
+    "SDK-15",
+    "SDK-16",
+    "SDK-17",
+    "SDK-18",
+    "SDK-19",
+    "SDK-20"
+   ],
+   "status": "building"
   },
   {
    "id": "faq",

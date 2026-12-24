@@ -4,6 +4,7 @@
  "rule": "LynkDoc is LynkOmni's documentation for developers. Everything that can be read from the registers is read from them (every API, permission, notice, error, limit and version), so a page can never disagree with what the APIs do; the words are translated like every screen. What does not answer yet says so. The assistant answers only with lines of these pages and names the page; when they do not answer, it says that. A thing once shown is never taken away without a new version and its 12 months.",
  "code": [
   "curl",
+  "C#",
   "Go",
   "Java",
   "JavaScript",
@@ -105,6 +106,23 @@
    ],
    "see": [
     "start"
+   ]
+  },
+  {
+   "id": "kits",
+   "lines": [
+    {"kind": "line", "id": "dc_kit_1"},
+    {"kind": "table", "id": "kits"},
+    {"kind": "line", "id": "dc_kit_4"},
+    {"kind": "code", "id": "kit"},
+    {"kind": "line", "id": "dc_kit_2"},
+    {"kind": "line", "id": "dc_kit_3"},
+    {"kind": "code", "id": "box"}
+   ],
+   "see": [
+    "keys",
+    "numbers",
+    "repeat"
    ]
   },
   {

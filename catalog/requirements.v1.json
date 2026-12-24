@@ -7465,6 +7465,266 @@
    "proves": [],
    "status": "passed",
    "report": "tests/test_johnny_api.py; project doc claude/lynkomni-lynkapi-tasks.md"
+  },
+  {
+   "id": "SDK-01",
+   "title": "Six hundred and twenty sales in one line of code",
+   "does": "Every sale is read with each",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "620 in the right order from 13 requests; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-02",
+   "title": "Thirty invoices over a line that breaks",
+   "does": "The line breaks before, during and after, up to three times for one invoice",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "30 invoices, none twice, from 66 requests; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-03",
+   "title": "Too fast and used up",
+   "does": "The API says wait 1 second, then wait 10 hours",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Waits 1 second and goes on; says no at once for the 10 hours; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-04",
+   "title": "What is not open is asked once",
+   "does": "A service that is coming soon",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "1 request, no more; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-05",
+   "title": "The same wrong fields everywhere",
+   "does": "A request with five mistakes",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The same five, in the same words, in all seven; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-06",
+   "title": "Half a franc never leaves",
+   "does": "1.5 and a number too large to be exact",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Both refused; 0 requests; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-07",
+   "title": "A day without internet",
+   "does": "25 changes wait in the outbox, one of them wrong",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "24 made in their order, 1 set aside with its reason; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-08",
+   "title": "The power goes in the middle",
+   "does": "The answer to the third of six is lost and the program starts again",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "6 made, none twice; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-09",
+   "title": "One box handed through every language",
+   "does": "Seven languages put one change each into the same file",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "All 7 sent by the last one, every letter right; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-10",
+   "title": "The box belongs to its owner",
+   "does": "The outbox file is opened",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Only its owner can read it; no key in it; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-11",
+   "title": "Fourteen notices, eight of them false",
+   "does": "Changed, old, early, signed by another, half signed",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "6 trusted and 8 refused, as LynkOmni's own check; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-12",
+   "title": "The key is never shown",
+   "does": "Errors, prints and lost connections are searched",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Not once; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-13",
+   "title": "Sent on to another address",
+   "does": "The answer sends the program to a stranger's server",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The stranger receives nothing; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-14",
+   "title": "Nothing changed, nothing sent",
+   "does": "The same list twice, then after a new sale",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The second has no content; the third has the new sale; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-15",
+   "title": "Names that try to leave the address",
+   "does": "../../hr/staff, a/b and an empty name",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "All stay inside their address; an empty name is refused before it becomes the whole list; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-16",
+   "title": "Two shops, two kits",
+   "does": "One key, two businesses",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "3 sales and 620, never mixed; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-17",
+   "title": "A hundred at once",
+   "does": "100 requests at the same time from one program",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "100 answers; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-18",
+   "title": "A cloud that does not answer",
+   "does": "The server is silent for 4 seconds",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "Given up after 1 second, asked again, made once; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-19",
+   "title": "Every kind of record the same everywhere",
+   "does": "All kinds of records of all APIs",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "The same answer in all seven; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
+  },
+  {
+   "id": "SDK-20",
+   "title": "Mistakes found before the program runs",
+   "does": "Ten wrong programs in TypeScript and Python",
+   "products": [
+    "lynkdev"
+   ],
+   "passes": "10 of 10 refused by the language's own checker; the right ones pass; works on LynkDev alone with one LynkOmni service",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_sdk.py; project doc claude/lynkomni-lynksdk-tasks.md"
   }
  ]
 }

@@ -926,9 +926,10 @@ export function devHtml(d: SiteData, L: SiteLook, path: string): string {
   const t = L.t, v = DEV.find((x) => x.path === path)!, name = (id: string): string => nameById(id) ?? t("ws_developers"), dev = name("dev");
   const withApi = menuOrder(d.products.filter((p) => (d.apis ?? []).includes(p.family)).map((p) => ({ id: p.family, label: p.name, p })), L.lang).map((x) => x.p);
   const apis = v.id === "api" && withApi.length ? `<div class="ws-sechead"><h2>${esc(t("ws_da_list"))}</h2></div><ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:apis">${withApi.map((p) => solCard(L, p)).join("")}</ul>` : "";
+  const kit = v.id === "sdk" ? d.docs?.("/developers/docs/kits", t) : null, kits = kit ? link("/developers/docs/kits", esc(kit.title), "ws-primary") : ""; // LynkSDK's kits are given out on their own page of the documentation
   const others: [string, string][] = [["/developers", dev], ...DEV.filter((x) => x.path !== path).map((x) => [x.path, name(x.id)] as [string, string]), ["/enterprise/integrations", t("ws_in_nav")]];
   return plainHero(L, [["/", t("ws_home")], ["/developers", dev], [path, name(v.id)]], name(v.id), t(`${v.pre}_title`), t(`${v.pre}_lead`))
-    + reveal(`${pointList(t, v.pre, 3)}<p class="ws-soon ws-after" role="status">${L.icon("ui-info")}<span>${esc(t("ws_dv_soon"))}</span></p>${apis}${moreList(L, "web:developers", others)}`);
+    + reveal(`${pointList(t, v.pre, 3)}${kits ? `<p class="ws-ctas ws-after">${kits}</p>` : `<p class="ws-soon ws-after" role="status">${L.icon("ui-info")}<span>${esc(t("ws_dv_soon"))}</span></p>`}${apis}${moreList(L, "web:developers", others)}`);
 }
 /** LynkDoc on the website: the hero of the documentation (or a page's own name) around what ts/src/docsview.ts draws. */
 export function docsFrameHtml(d: SiteData, L: SiteLook, path: string, body: string): string {

@@ -1006,7 +1006,9 @@
    "/blog/feed.json",
    "/developers/openapi.json",
    "/developers/docs/llms-full.txt",
-   "/developers/docs/{page}.md"
+   "/developers/docs/{page}.md",
+   "/developers/sdks/sha256.txt",
+   "/developers/sdks/{language}/{file}"
   ],
   "hosts_rule": "One host per kind of site: lynkomni.com (LynkOmni's public site, in search), shop.lynkomni.com (every Storefront, listing and LynkMarket, in search), app.lynkomni.com (the Business app, both sides, never in search), account.lynkomni.com (a person's own account), pay.lynkomni.com (pay links, receipts, quotes and short QR addresses), vote.lynkomni.com (voting, kept apart; published results only in search), api.lynkomni.com (the API under /v1), status.lynkomni.com, the staff and partner doors, and mail and news for sending only. A retired host redirects forever to its forward address.",
   "word_fixes": [

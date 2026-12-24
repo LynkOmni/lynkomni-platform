@@ -8,16 +8,16 @@ import { join } from "node:path";
 import { DOC_ASKS, DOC_LANGS, docAll, docAnswer, docCheck, docCode, docFind, docIds, docIndex, docOpenApi, docPage, docRequests, docSkill, docText } from "../src/docslive.js";
 import { DocsView } from "../src/docsview.js";
 import { devSign } from "../src/devrules.js";
-import { DIR, EN, ROOT, RUN, have, practice, run, t, words } from "./docs_help.js";
+import { DIR, EN, ROOT, RUN, csCheck, have, practice, run, t, words } from "./docs_help.js";
 
 const pack = (at: string, l: string): Record<string, string> => (JSON.parse(readFileSync(join(ROOT, at, l === "en" ? "strings.en.json" : `i18n/${l}.json`), "utf8")) as { texts?: Record<string, string> } & Record<string, string>), texts = (at: string, l: string): Record<string, string> => { const p = pack(at, l); return (l === "en" ? p : p["texts"]) as Record<string, string>; };
 const LANGS = ["en", ...readdirSync(join(ROOT, "web/devdocs/i18n")).map((f) => f.slice(0, -5))];
 const front = (P: { cli: { front: (m: string, u: string, a: string, r: string, b: string) => { status: number; body: unknown } }; key: string }, m: string, u: string, r = "", b = "", key = P.key): { status: number; body: any } => P.cli.front(m, u, `Bearer ${key}`, r, b);
 
-test("DOC-01 From nothing to a product made, with only the first page, in seven languages", async () => {
+test("DOC-01 From nothing to a product made, with only the first page, in eight languages", async () => {
   const P = await practice(), page = docPage("start", t), langs = DOC_LANGS.filter((l) => have(RUN[l]!.needs)); assert.equal(page.blocks.filter((b) => b.kind === "code").length, 2); let made = 0;
   for (const l of langs) { const [a, b] = docPage("start", t, l).blocks.filter((x) => x.kind === "code").map((x) => x.code!.replace("https://api.lynkomni.com", P.url)); assert.match(await run(l, a!, { LYNKOMNI_KEY: P.key }), /200/.test(l) ? /200/ : /Sample coffee/, l); assert.match(await run(l, b!, { LYNKOMNI_KEY: P.key }), /Sample soap/, l); made++; }
-  const l = front(P, "GET", "/v1/pos/catalog").body.records as { name: string }[]; assert.equal(l.length, 2 + made); assert.ok(langs.length < 7 || made === 7); P.close();      // the sample shop has 2 products; one more for each language
+  const l = front(P, "GET", "/v1/pos/catalog").body.records as { name: string }[]; assert.equal(l.length, 2 + made); assert.ok(langs.length < 8 || made === 8); P.close();      // the sample shop has 2 products; one more for each language
 });
 test("DOC-02 The network breaks in the middle, as the page on sending once says", async () => {
   const P = await practice(), body = '{"name":"Sample soap","price_minor":1500}', r = [1, 2, 3].map(() => front(P, "POST", "/v1/pos/catalog", "same-value", body)); assert.equal(new Set(r.map((x) => x.body.id)).size, 1); const no = front(P, "POST", "/v1/pos/catalog", "same-value", body.replace("1500", "1600")); assert.equal(no.body.error.code, "repeat_key_changed"); assert.equal(front(P, "GET", "/v1/pos/catalog").body.records.length, 3); P.close();      // 2 + 1, however often it was sent
@@ -27,6 +27,7 @@ test("DOC-03 Eight forged notices against the page's own check, in every languag
   const at = Math.floor(Date.now() / 1000), body = '{"id":"e1"}', S = "whsec_a", good = devSign([S], at, body), cases: [string, string, boolean][] = [[good, body, true], [devSign(["whsec_old", S], at, body), body, true], [good, '{"id":"e2"}', false], [devSign([S], at - 301, body), body, false], [devSign([S], at + 400, body), body, false], [good.replace(/t=\d+/, `t=${at - 1}`), body, false], [good.split(",")[0]!, body, false], [`t=${at},v1=${"0".repeat(64)}`, body, false], ["", body, false], [good.replace("v1", "v0"), body, false]]; let right = 0, ran = 0;
   const tail: Record<string, (c: [string, string, boolean][]) => string> = { Go: (c) => `\n\nfunc main() {\n${c.map(([h, b]) => `\tprintln(trusted("${S}", ${JSON.stringify(h)}, ${JSON.stringify(b)}))`).join("\n")}\n}`, JavaScript: (c) => c.map(([h, b]) => `\nconsole.log(trusted("${S}", ${JSON.stringify(h)}, ${JSON.stringify(b)}));`).join(""), PHP: (c) => c.map(([h, b]) => `\necho trusted("${S}", '${h}', '${b}') ? "true\\n" : "false\\n";`).join(""), Python: (c) => c.map(([h, b]) => `\nprint(str(trusted("${S}", ${JSON.stringify(h)}, ${JSON.stringify(b)})).lower())`).join(""), Ruby: (c) => c.map(([h, b]) => `\nputs trusted("${S}", ${JSON.stringify(h)}, '${b}')`).join("") };
   for (const l of Object.keys(tail)) { if (!have(RUN[l]!.needs)) continue; ran++; const f = join(DIR, RUN[l]!.file); writeFileSync(f, docCheck(l) + tail[l]!(cases)); const [c, a] = RUN[l]!.cmd(f), r = spawnSync(c, a, { env: { ...process.env, GOTOOLCHAIN: "local" }, encoding: "utf8" }), said = (l === "Go" ? r.stderr : r.stdout).trim().split("\n"); cases.forEach((x, i) => { if (said[i] === String(x[2])) right++; else assert.fail(`${l} case ${i}: ${said[i]} ${r.stderr.slice(0, 200)}`); }); }
+  if (have("dotnet")) { ran++; csCheck(docCheck("C#"), S, cases).forEach((x, i) => { assert.equal(x, String(cases[i]![2]), `C# case ${i}`); right++; }); }
   assert.equal(right, ran * 10); assert.ok(ran >= 2);                     // 2 good and 8 forged or old ones for each language
 });
 test("DOC-04 Read 137 products by the page on long lists", async () => {
