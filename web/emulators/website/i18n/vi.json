@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "d94dfc8a641beeaea289d48dd02314aab4127d8fee08d679d3b5f8cf08abdf5d",
+ "source_sha256": "6b1c8958bb1380168af18bd70ee7f621932415c39b3f3e9c1785e13d8dd62c53",
  "texts": {
   "seo_desc_www-about": "LynkOmni giúp bạn điều hành công việc kinh doanh, tiền bạc và cuộc sống, tất cả trong một ứng dụng, trực tuyến hay ngoại tuyến. Do CruxOmni Group phát triển.",
   "seo_desc_www-ads": "Ở đây quảng cáo khớp với chủ đề của màn hình, không bao giờ với người đang xem.",
@@ -526,6 +526,7 @@
   "ws_val6": "Sự hoàn hảo là tiêu chuẩn.",
   "ws_val6_text": "Chúng tôi giữ mọi chi tiết ở tầm các công ty tốt nhất thế giới. Chúng tôi sửa điều sai trước khi ai phải yêu cầu, và không bao giờ phát hành điều gì mà chúng tôi không tự hào khi giới thiệu.",
   "ws_year": "{price} mỗi năm",
-  "ws_yearly": "Hằng năm"
+  "ws_yearly": "Hằng năm",
+  "ws_ck_easy_reading": "Trợ giúp có hiện từng câu một hay không"
  }
 }

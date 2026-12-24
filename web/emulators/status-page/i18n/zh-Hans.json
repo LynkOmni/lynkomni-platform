@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "da104a7849adccaa1d1f9fa92e9f16e932040ebb20343830ec62681c00840627",
+ "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
  "texts": {
   "stu_affects": "影响范围",
   "stu_all_normal": "所有服务运行正常。",
@@ -94,6 +94,7 @@
   "stu_x_changes": "现在每天都会检查续订日期。",
   "stu_x_done": "我们续订了证书并检查了每个区域。",
   "stu_x_effect": "新的登录失败。已登录的设备继续正常工作。",
-  "title": "服务状态页面"
+  "title": "服务状态页面",
+  "stu_mine": "您关注的内容"
  }
 }

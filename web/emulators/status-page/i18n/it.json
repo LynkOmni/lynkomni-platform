@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "da104a7849adccaa1d1f9fa92e9f16e932040ebb20343830ec62681c00840627",
+ "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
  "texts": {
   "stu_affects": "Riguarda",
   "stu_all_normal": "Tutti i servizi funzionano normalmente.",
@@ -94,6 +94,7 @@
   "stu_x_changes": "Le date di rinnovo ora vengono verificate ogni giorno.",
   "stu_x_done": "Abbiamo rinnovato il certificato e verificato ogni regione.",
   "stu_x_effect": "I nuovi accessi non sono riusciti. I dispositivi che avevano già effettuato l'accesso hanno continuato a funzionare.",
-  "title": "Pagina di stato dei servizi"
+  "title": "Pagina di stato dei servizi",
+  "stu_mine": "Che cosa segue"
  }
 }

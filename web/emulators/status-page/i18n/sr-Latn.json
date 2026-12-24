@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "da104a7849adccaa1d1f9fa92e9f16e932040ebb20343830ec62681c00840627",
+ "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
  "texts": {
   "stu_affects": "Pogađa",
   "stu_all_normal": "Sve usluge rade normalno.",
@@ -94,6 +94,7 @@
   "stu_x_changes": "Datumi obnove se sada proveravaju svakog dana.",
   "stu_x_done": "Obnovili smo sertifikat i proverili svaki region.",
   "stu_x_effect": "Nove prijave nisu uspele. Uređaji koji su već bili prijavljeni nastavili su da rade.",
-  "title": "Stranica stanja usluga"
+  "title": "Stranica stanja usluga",
+  "stu_mine": "Šta pratite"
  }
 }

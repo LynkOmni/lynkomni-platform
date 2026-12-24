@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "da104a7849adccaa1d1f9fa92e9f16e932040ebb20343830ec62681c00840627",
+ "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
  "texts": {
   "stu_affects": "影響範圍",
   "stu_all_normal": "所有服務運作正常。",
@@ -94,6 +94,7 @@
   "stu_x_changes": "現在每天都會檢查續訂日期。",
   "stu_x_done": "我們續訂了憑證並檢查了每個區域。",
   "stu_x_effect": "新的登入失敗。已登入的裝置繼續正常運作。",
-  "title": "服務狀態頁面"
+  "title": "服務狀態頁面",
+  "stu_mine": "您關注的內容"
  }
 }

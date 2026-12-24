@@ -8,7 +8,7 @@ import { buildFooter, mainFooterHtml, newsArt, shortFooterHtml } from "./footer.
 import type { UserState } from "./pos.js";
 import { FIRST_OPEN_WORD, PAGE_RETRY, PageWait } from "./placeholder.js";
 
-export interface CountryPack { code: string; name: string; currency: string; tz: string; locale: string; ui: string; sample: boolean; card_networks: string[]; wallets: string[]; providers: string[];
+export interface CountryPack { code: string; name: string; currency: string; tz: string; locale: string; ui: string; sample: boolean; card_networks: string[]; wallets: string[]; providers: string[]; em?: string[];
   ready: Record<string, { ok: boolean; message: string }>; services: { service: string; id?: string; name: string; icon: string; href?: string; state: "available" | "coming_soon" }[] }
 export interface LanguagePack { native: string; dir: "ltr" | "rtl"; texts: Record<string, string> }
 export interface Build { icons: Record<string, string>; statePictures: Record<string, Record<string, { svg: string; alt: string }>>; brand: { body: string; receipt: string; places: BrandPlaces; favicon?: { light: string; dark: string } }; pictures: { offLight: string; offDark: string; offAlt: string; newsLight?: string; newsDark?: string };

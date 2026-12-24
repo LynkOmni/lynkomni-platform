@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "d94dfc8a641beeaea289d48dd02314aab4127d8fee08d679d3b5f8cf08abdf5d",
+ "source_sha256": "6b1c8958bb1380168af18bd70ee7f621932415c39b3f3e9c1785e13d8dd62c53",
  "texts": {
   "seo_desc_www-about": "LynkOmni inakusaidia kuendesha biashara yako, pesa zako na maisha yako, yote kutoka programu moja, mtandaoni au nje ya mtandao. Imetengenezwa na CruxOmni Group.",
   "seo_desc_www-ads": "Hapa matangazo hulingana na mada ya skrini, kamwe si na mtu anayeitazama.",
@@ -526,6 +526,7 @@
   "ws_val6": "Ukamilifu ndio kiwango.",
   "ws_val6_text": "Tunashikilia kila undani katika kiwango cha makampuni bora zaidi duniani. Tunarekebisha kilicho kibaya kabla mtu hajaomba, na hatutoi kamwe kitu ambacho hatungejivunia kukionyesha.",
   "ws_year": "{price} kwa mwaka",
-  "ws_yearly": "Kila mwaka"
+  "ws_yearly": "Kila mwaka",
+  "ws_ck_easy_reading": "Kama msaada unaonyesha sentensi moja kwa wakati"
  }
 }

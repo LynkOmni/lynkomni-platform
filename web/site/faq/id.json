@@ -106,6 +106,134 @@
     "@type": "Answer",
     "text": "Buka sebuah pertanyaan di sini dan pilih Masih butuh bantuan. Yang Anda tanyakan dan yang Anda baca ikut bersama Anda."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana bertemu pembeli atau penjual dengan aman?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bertemulah siang hari di tempat umum yang ramai, dan periksa barangnya sebelum membayar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana mengenali lowongan kerja palsu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pemberi kerja yang asli tidak pernah meminta Anda membayar untuk mendapat pekerjaan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana menyewa rumah dengan aman?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Lihat rumahnya dan pastikan siapa pemiliknya sebelum membayar apa pun."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana menjaga taruhan tetap terkendali?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tentukan sebelum mulai berapa uang dan waktu yang sanggup Anda relakan, dan berhenti saat mencapainya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Di mana uang saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buka Pelacakan. Di sana terlihat tahap yang dicapai pembayaran atau penukaran Anda."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bisakah saya membawa catatan dari sistem lain?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ya. Kirim sebuah file, lalu laporan menunjukkan apa yang harus diperbaiki sebelum disimpan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bisakah orang lain melihat pilihan suara saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tidak. Pilihan Anda dikunci di perangkat Anda sendiri sebelum dikirim."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bisakah manusia meninjau lagi keputusan tentang saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ya. Anda dijawab oleh orang yang tidak ikut mengambil keputusan itu."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mengapa saya melihat iklan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Iklan membantu membiayai paket gratis. Paket berbayar tidak memilikinya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Siapa yang bisa melihat lokasi saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hanya orang yang Anda bagikan, selama waktu yang Anda pilih."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana mengosongkan ruang di ponsel saya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buka Penyimpanan di aplikasi dan hapus layanan yang tidak Anda gunakan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Apakah email ini benar dari LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni tidak pernah meminta kata sandi, PIN atau kode Anda lewat pesan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana cara kerja LynkAssist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkAssist menjawab dari bantuan LynkOmni dan catatan Anda, serta menyebutkan seberapa yakin jawabannya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Pemeriksaan tentang saya tidak lolos. Apa yang bisa saya lakukan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Anda melihat apa yang tidak lolos, alasannya, dan cara memperbaikinya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kapan taruhan yang menang dibayar?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Saat perusahaan taruhan mengonfirmasi tiketnya. Setelah itu toko membayar Anda satu kali."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Seseorang memakai nama atau identitas saya. Apa yang harus dilakukan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Laporkan di halaman keamanan. Jika ada yang masuk ke akun Anda, kunci akun itu."
+   }
   }
  ]
 }

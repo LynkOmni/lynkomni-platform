@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "da104a7849adccaa1d1f9fa92e9f16e932040ebb20343830ec62681c00840627",
+ "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
  "texts": {
   "stu_affects": "Betreft",
   "stu_all_normal": "Alle diensten werken normaal.",
@@ -94,6 +94,7 @@
   "stu_x_changes": "De vernieuwingsdata worden nu elke dag gecontroleerd.",
   "stu_x_done": "We hebben het certificaat vernieuwd en elke regio gecontroleerd.",
   "stu_x_effect": "Nieuwe aanmeldingen mislukten. Apparaten die al waren ingelogd bleven werken.",
-  "title": "Statuspagina van de diensten"
+  "title": "Statuspagina van de diensten",
+  "stu_mine": "Wat u volgt"
  }
 }

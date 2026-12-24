@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "5b435da1513a4b98e47efa8fac25fc790dee61d7e5b7d63878a4ae8f150df2d6",
+ "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
  "texts": {
   "account_menu": "حساب",
   "action_add": "لومړی زیات کړئ",
@@ -1470,6 +1470,17 @@
   "emk_em_motion_dispatch_desk": "د لېږد مېز",
   "emk_em_sentry_control_room": "د کنټرول خونه",
   "emk_em_motion_tracker_phone": "د څارنې اپلیکېشن",
-  "ppl_at_id_twice": "دا د پېژندنې سند دلته لا دمخه ثبت شوی دی. هر کس یوازې یو ریکارډ لري."
+  "ppl_at_id_twice": "دا د پېژندنې سند دلته لا دمخه ثبت شوی دی. هر کس یوازې یو ریکارډ لري.",
+  "ra_none": "دا وسیله د دې ژبې لپاره غږ نه لري.",
+  "ra_read": "په لوړ غږ یې ولولئ",
+  "ra_stop": "لوستل ودروئ",
+  "ex_title": "په دې پرده کې",
+  "ex_tap": "یوه کرښه وټاکئ چې وګورئ چېرته ده. هېڅ شی نه کېکاږل کېږي.",
+  "ex_press": "تاسو کېکاږلی شئ",
+  "ex_fill": "تاسو ډکولی یا ټاکلی شئ",
+  "ex_more": "او {n} نور",
+  "ex_off": "اوس نشته: {why}",
+  "ex_none": "په دې پرده کې د کېکاږلو څه نشته.",
+  "ra_easy": "ساده لوستل"
  }
 }

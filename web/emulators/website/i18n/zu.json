@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "d94dfc8a641beeaea289d48dd02314aab4127d8fee08d679d3b5f8cf08abdf5d",
+ "source_sha256": "6b1c8958bb1380168af18bd70ee7f621932415c39b3f3e9c1785e13d8dd62c53",
  "texts": {
   "seo_desc_www-about": "I-LynkOmni ikusiza ukuphatha ibhizinisi lakho, imali yakho nempilo yakho, konke ku-app eyodwa, uxhunyiwe noma ungaxhunyiwe. Yenziwe yi-CruxOmni Group.",
   "seo_desc_www-ads": "Lapha izikhangiso zihambisana nesihloko sesikrini, azilokothi zihambisane nomuntu osibukayo.",
@@ -526,6 +526,7 @@
   "ws_val6": "Ukuphelela kuyindinganiso.",
   "ws_val6_text": "Sigcina yonke imininingwane ezingeni lezinkampani ezinhle kakhulu emhlabeni. Silungisa okungalungile ngaphambi kokuthi umuntu acele, futhi asikaze sikhiphe into esingeke siziqhenye ngayo.",
   "ws_year": "{price} ngonyaka",
-  "ws_yearly": "Ngonyaka"
+  "ws_yearly": "Ngonyaka",
+  "ws_ck_easy_reading": "Ukuthi usizo lubonisa umusho owodwa ngesikhathi yini"
  }
 }

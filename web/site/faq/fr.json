@@ -106,6 +106,134 @@
     "@type": "Answer",
     "text": "Ouvrez une question ici et choisissez Toujours bloqué. Ce que vous avez demandé et ce que vous avez lu vous accompagnent."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Comment rencontrer un acheteur ou un vendeur en sécurité ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Donnez rendez-vous de jour dans un lieu public fréquenté et vérifiez l’article avant de payer."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Comment repérer une fausse offre d’emploi ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Un vrai employeur ne vous demande jamais de payer pour obtenir un emploi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Comment louer un logement en sécurité ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Visitez le logement et vérifiez à qui il appartient avant de payer quoi que ce soit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Comment garder le contrôle de mes paris ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Décidez avant de commencer combien d’argent et de temps vous pouvez perdre, et arrêtez-vous à cette limite."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Où est mon argent ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ouvrez le suivi. Il montre l’étape atteinte par votre paiement ou votre échange."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Puis-je importer mes données d’un autre système ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oui. Envoyez un fichier, et un rapport montre ce qu’il faut corriger avant tout enregistrement."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quelqu’un peut-il voir mon vote ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Non. Votre choix est verrouillé sur votre propre appareil avant l’envoi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Une personne peut-elle revoir une décision me concernant ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oui. Quelqu’un qui n’a pas pris part à la décision vous répond."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Pourquoi est-ce que je vois des publicités ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Les publicités aident à financer la formule gratuite. Les formules payantes n’en ont pas."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Qui peut voir où je suis ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Seulement les personnes avec qui vous partagez, pendant la durée que vous choisissez."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Comment libérer de l’espace sur mon téléphone ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ouvrez Stockage dans l’application et retirez les services que vous n’utilisez pas."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Cet e-mail vient-il vraiment de LynkOmni ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni ne demande jamais votre mot de passe, votre PIN ou vos codes dans un message."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Comment fonctionne LynkAssist ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Il répond à partir de l’aide de LynkOmni et de vos propres données, et dit à quel point il est sûr."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Une vérification me concernant n’est pas passée. Que faire ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vous voyez ce qui n’est pas passé, pourquoi, et comment le corriger."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quand un pari gagnant est-il payé ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Quand la société de paris confirme le ticket. La boutique vous paie alors une seule fois."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Quelqu’un utilise mon nom ou ma pièce d’identité. Que faire ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Signalez-le sur la page de sécurité. Si quelqu’un est entré dans votre compte, verrouillez-le."
+   }
   }
  ]
 }

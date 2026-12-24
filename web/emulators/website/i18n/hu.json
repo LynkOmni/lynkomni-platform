@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "d94dfc8a641beeaea289d48dd02314aab4127d8fee08d679d3b5f8cf08abdf5d",
+ "source_sha256": "6b1c8958bb1380168af18bd70ee7f621932415c39b3f3e9c1785e13d8dd62c53",
  "texts": {
   "seo_desc_www-about": "A LynkOmni segít vállalkozása, pénze és élete intézésében, mindezt egyetlen alkalmazásban, online vagy offline. A CruxOmni Group terméke.",
   "seo_desc_www-ads": "Itt a hirdetések a képernyő témájához illenek, soha nem ahhoz, aki nézi.",
@@ -526,6 +526,7 @@
   "ws_val6": "A tökéletesség a mérce.",
   "ws_val6_text": "Minden részletet a világ legjobb cégeinek szintjén tartunk. Kijavítjuk a hibát, mielőtt bárkinek kérnie kellene, és soha nem adunk ki olyat, amire ne lennénk büszkék.",
   "ws_year": "{price} évente",
-  "ws_yearly": "Éves"
+  "ws_yearly": "Éves",
+  "ws_ck_easy_reading": "Mondatonként jelenjen-e meg a súgó"
  }
 }

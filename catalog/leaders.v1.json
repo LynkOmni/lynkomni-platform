@@ -3879,8 +3879,9 @@
      "id": "subscribers",
      "leader": "Subscribers by email, text and webhook, per component",
      "lynkomni": "Tell me about this: per service, country or one incident, by bell, push and email (never text or a call), through the message register with one tap to stop; webhooks for developers through the API",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "build_in": "6",
+     "where": "ts/src/statuslive.ts follow, notices; ts/src/statusview.ts (Tell me about this, What you follow, one tap to stop); catalog/messages.v1.json incident_notice. The developer webhook itself is section 11 (M1)"
     },
     {
      "id": "history_uptime",
@@ -4508,8 +4509,9 @@
      "id": "urgent_first",
      "leader": "Prioritisation by risk scores",
      "lynkomni": "Danger to a person goes first with its own clock and shows local emergency numbers from the country pack at once; LynkOmni never claims to be an emergency service",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "build_in": "6",
+     "where": "ts/src/safetylive.ts queue, late (its own clock); ts/src/safetyview.ts emergencyHtml; tools/country_safety.py (33 countries read from an official source; the others say to contact local emergency services, with no number)"
     },
     {
      "id": "notice_and_action",
@@ -4571,8 +4573,9 @@
      "id": "safer_words",
      "leader": "Policy pages",
      "lynkomni": "Safety help for each service (safer betting 86.12, meeting a buyer, job scams, renting) and the safety response in plain-language and read-aloud modes",
-     "built": false,
-     "build_in": "6"
+     "built": true,
+     "build_in": "6",
+     "where": "catalog/help.v1.json (meet_buyer, fake_job, rent_home, safer_betting, report); ts/src/safetyview.ts Staying safe; ts/src/readaloud.ts (help and safety pages)"
     }
    ],
    "tasks_target": 20,

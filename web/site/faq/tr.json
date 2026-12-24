@@ -106,6 +106,134 @@
     "@type": "Answer",
     "text": "Burada bir soru açın ve Hâlâ takıldım seçeneğini seçin. Sorduğunuz ve okuduğunuz şeyler sizinle birlikte gider."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Bir alıcı veya satıcıyla nasıl güvenle buluşurum?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gündüz, kalabalık bir halka açık yerde buluşun ve ödemeden önce ürünü kontrol edin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Sahte bir işi nasıl anlarım?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gerçek bir işveren, iş vermek için sizden asla para istemez."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bir evi nasıl güvenle kiralarım?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Herhangi bir ödeme yapmadan önce evi görün ve sahibinin kim olduğunu kontrol edin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bahsi nasıl kontrol altında tutarım?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Başlamadan önce ne kadar para ve zaman kaybetmeyi göze alabileceğinize karar verin ve oraya ulaşınca durun."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Param nerede?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Takibi açın. Ödemenizin veya döviz işleminizin hangi adıma ulaştığını gösterir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kayıtlarımı başka bir sistemden getirebilir miyim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Evet. Bir dosya gönderin; rapor, kaydetmeden önce neyi düzeltmeniz gerektiğini gösterir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nasıl oy verdiğimi biri görebilir mi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hayır. Seçiminiz gönderilmeden önce kendi cihazınızda kilitlenir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hakkımdaki bir karara bir insan yeniden bakabilir mi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Evet. Karara katılmamış biri size yanıt verir."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Neden reklam görüyorum?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Reklamlar ücretsiz planın masrafına yardımcı olur. Ücretli planlarda reklam yoktur."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nerede olduğumu kim görebilir?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yalnızca paylaştığınız kişiler, sizin seçtiğiniz süre boyunca."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Telefonumda nasıl yer açarım?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Uygulamada Depolamayı açın ve kullanmadığınız hizmetleri kaldırın."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bu e-posta gerçekten LynkOmni'den mi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni bir mesajda asla parolanızı, PIN veya kodlarınızı istemez."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkAssist nasıl çalışır?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni'nin kendi yardımından ve sizin kayıtlarınızdan yanıt verir, ne kadar emin olduğunu da söyler."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hakkımdaki bir kontrol geçmedi. Ne yapabilirim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Neyin geçmediğini, nedenini ve nasıl düzeltileceğini görürsünüz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kazanan bahis ne zaman ödenir?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bahis şirketi bileti onayladığında. Ardından dükkân size bir kez ödeme yapar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Biri adımı veya kimliğimi kullanıyor. Ne yapmalıyım?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Güvenlik sayfasında bildirin. Biri hesabınıza girdiyse hesabı kilitleyin."
+   }
   }
  ]
 }

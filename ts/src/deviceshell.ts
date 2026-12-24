@@ -3,6 +3,8 @@
  *  voice, hand-over to LynkAssist), the help panel (?) for the screen in view, the account menu, the connection chip with its sync
  *  sheet, the first-run language and region card with one-tap English, and the screen's own address (deep link). The device
  *  supplies what only it knows (its screens, search entries, articles, account and sync state) through DsHost. */
+import { explainHtml, explainRead, explainShow } from "./explain.js";
+import type { ExLine } from "./explain.js";
 import * as SH from "./shell.js";
 import { bell, count, badge, whySheet } from "./notify.js";
 import type { Line } from "./notify.js";
@@ -13,7 +15,7 @@ import { nameEntries } from "./names.js";
 import { menuWhereIs } from "./menuorder.js";
 import { IdeasHost, ideasLinksHtml, ideasService, ideasSheetHtml, ideasTyped } from "./ideasview.js";
 
-export type DsPanel = "" | "search" | "help" | "account" | "sync" | "locale" | "bell" | "why" | "ideas";
+export type DsPanel = "" | "search" | "help" | "account" | "sync" | "locale" | "bell" | "why" | "ideas" | "explain" | "article";
 /** The screen in view: its register id, its title and its address on app.lynkomni.com (catalog/addresses.v1.json). */
 export interface DsScreen { id: string; title: string; path: string }
 export interface DsLocale { language: string; region: string; currency: string; english: boolean }
@@ -54,13 +56,16 @@ export class DeviceShell {
   filter = "all"; lastOpened = 0; whyNid = ""; ask = "";
   /** LynkFeedback's Suggest an improvement and Rate this service, the same in every device app (the shared part ideasview.ts). */
   ideas: IdeasHost;
+  /** Explain this screen (build section 6): what the screen in view offers, read from the screen itself; article: the help article open. */
+  private lines_: ExLine[] = [];
+  private article = "";
   constructor(private h: DsHost, opts: { firstRun?: boolean } = {}) {
     this.firstRun = opts.firstRun ?? true;
     this.ideas = new IdeasHost("you", () => ({ service: this.ideasFor()?.service ?? "", language: this.h.locale().language }));
     (globalThis as unknown as { __dsh?: DeviceShell }).__dsh = this;   // lets the layout test open each panel in every language
   }
   /** Opens a panel (or the first-run card) from outside: the layout and accessibility tests walk every shell part. */
-  show(p: DsPanel | "first"): void { if (p === "first") { this.firstRun = true; this.panel = ""; } else { this.firstRun = false; this.panel = p; this.q = p === "search" ? "a" : ""; } this.note = ""; this.h.redraw(); }
+  show(p: DsPanel | "first"): void { if (p === "explain") this.lines_ = explainRead(this.under()); if (p === "article") this.article = "fake-payment"; if (p === "first") { this.firstRun = true; this.panel = ""; } else { this.firstRun = false; this.panel = p; this.q = p === "search" ? "a" : ""; } this.note = ""; this.h.redraw(); }
 
   /** The service this screen's suggestions and ratings are about, or null where none is offered. */
   ideasFor(): { service: string; name: string } | null {
@@ -103,6 +108,8 @@ export class DeviceShell {
     else if (p === "bell" && this.h.lines) body = bell(this.h.lines(), { filter: this.filter, lastOpened: this.lastOpened, areas: [] }, t, icon, this.h.clock);
     else if (p === "why" && this.h.lines) { const l = this.h.lines().find((x) => x.nid === this.whyNid); body = l ? whySheet(l, t, icon) : ""; }
     else if (p === "account") { const a = this.h.account(); body = a ? SH.accountMenu(a, t, icon) + this.picturesToggle() + this.ideasLinks() : ""; }
+    else if (p === "explain") body = explainHtml(this.lines_, t, SH.esc);
+    else if (p === "article") body = this.articleHtml();
     else if (p === "ideas") { body = ideasSheetHtml(this.ideas, t, icon, (s) => ideasService(s).name); }
     else if (p === "sync") body = SH.syncSheet(this.h.sync(), t, icon, this.h.clock);
     const note = this.note ? `<p class="dsh-note" role="status">${SH.esc(this.note)}</p>` : "";
@@ -110,6 +117,14 @@ export class DeviceShell {
     return `<div class="dsh-scrim" data-act="${p === "locale" ? "" : "dsh:close"}"><div class="dsh-panel dsh-${p}" data-stop="1">${close}${body}${note}</div></div>`;
   }
 
+  /** The general help articles, opened in place: selling without internet, and what makes a payment real (only Confirmed is final). */
+  private articleHtml(): string {
+    const { t } = this.h, fake = this.article === "fake-payment", title = t(fake ? "article_fake_payment" : "article_offline");
+    const lines = fake ? ["queued", "sent", "accepted", "confirmed", "failed"].map((s) => `<p><strong>${SH.esc(t(`st_${s}`))}</strong>: ${SH.esc(t(`kp_state_${s}`))}</p>`) : [t("hp_a_offline_s"), t("hp_a_offline_b1")].map((x) => `<p>${SH.esc(x)}</p>`);
+    return `<aside class="help-panel" role="dialog" aria-label="${SH.esc(title)}"><h2>${SH.esc(title)}</h2>${lines.join("")}</aside>`;
+  }
+  /** The screen in view, under the shell's own panel. */
+  private under(): ParentNode { return document.querySelector(".dsh-scrim")?.parentElement ?? document; }
   /** LynkAssist's Ask box (layer 1 offline): answers from the saved help in the device's language, with its date. */
   askPart(): string {
     const k = this.h.knowledge ? this.h.knowledge() : [];
@@ -160,7 +175,16 @@ export class DeviceShell {
       case "toggle:datasaver": case "toggle:forced": case "sync:now": this.h.run(a); this.h.redraw(); return true;
       case "shell:theme": case "shell:signout": this.panel = ""; this.h.run(a); this.h.redraw(); return true;
     }
-    if (k === "help" && v.startsWith("article:")) return say("article_opening");
+    if (k === "help" && v.startsWith("article:")) {
+      const id = v.slice(8);
+      if (id.startsWith("screen-")) { this.lines_ = explainRead(this.under()); return open("explain"); }
+      if (id === "offline" || id === "fake-payment") { this.article = id; return open("article"); }
+      return say("article_opening");
+    }
+    if (k === "dsh" && v.startsWith("show:")) {
+      const root = this.under() as Element; this.panel = ""; this.h.redraw();
+      explainShow(root.isConnected ? root : document, Number(v.slice(5))); return true;
+    }
     if (k === "ntf") {                                    // the bell's own controls; acting on a line is the device's (run)
       const [what = "", nid = ""] = v.split(":");
       if (what === "filter") { this.filter = nid; this.h.redraw(); return true; }

@@ -106,6 +106,134 @@
     "@type": "Answer",
     "text": "Magbukas ng tanong dito at piliin ang Kailangan ko pa ng tulong. Kasama mong mapupunta ang itinanong mo at ang binasa mo."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano ako makikipagkita nang ligtas sa bumibili o nagbebenta?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Magkita sa mataong pampublikong lugar habang maliwanag, at suriin ang gamit bago magbayad."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano ko makikilala ang pekeng trabaho?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hindi ka kailanman hihingan ng bayad ng tunay na employer para matanggap sa trabaho."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano ako ligtas na uupa ng bahay?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tingnan ang bahay at alamin kung sino ang may-ari bago magbayad ng anuman."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano ko makokontrol ang pagtaya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bago magsimula, magpasya kung gaano karaming pera at oras ang kaya mong mawala, at tumigil kapag naabot mo ito."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nasaan ang pera ko?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buksan ang Pagsubaybay. Ipinapakita nito kung anong hakbang na ang bayad o palitan mo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Madadala ko ba ang mga rekord ko mula sa ibang sistema?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oo. Magpadala ng file, at ipapakita ng ulat kung ano ang aayusin bago may ma-save."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "May makakakita ba kung paano ako bumoto?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Wala. Ikinakandado ang pinili mo sa sarili mong device bago ito ipadala."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Maaari bang muling tingnan ng isang tao ang desisyon tungkol sa akin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oo. Sasagutin ka ng taong walang bahagi sa desisyon."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bakit ako nakakakita ng mga ad?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tumutulong ang mga ad na bayaran ang libreng plan. Walang ad sa mga bayad na plan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Sino ang makakakita kung nasaan ako?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ang mga taong binabahaginan mo lang, sa tagal na pinili mo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano ako maglilibre ng espasyo sa telepono?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buksan ang Storage sa app at alisin ang mga serbisyong hindi mo ginagamit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Galing ba talaga sa LynkOmni ang email na ito?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hindi kailanman hinihingi ng LynkOmni ang password, PIN o mga code mo sa mensahe."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano gumagana ang LynkAssist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sumasagot ito mula sa sariling tulong ng LynkOmni at sa mga rekord mo, at sinasabi kung gaano ito katiyak."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hindi pumasa ang isang pagsusuri tungkol sa akin. Ano ang magagawa ko?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Makikita mo kung ano ang hindi pumasa, bakit, at paano ito aayusin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kailan binabayaran ang panalong taya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kapag kinumpirma ng kompanya ng pustahan ang tiket. Babayaran ka ng tindahan nang isang beses."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "May gumagamit ng pangalan o ID ko. Ano ang gagawin ko?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Iulat ito sa pahina ng kaligtasan. Kung may nakapasok sa account mo, i-lock ito."
+   }
   }
  ]
 }

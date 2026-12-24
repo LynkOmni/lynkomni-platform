@@ -106,6 +106,134 @@
     "@type": "Answer",
     "text": "Fungura ikibazo hano uhitemo Ndacyakeneye ubufasha. Ibyo wabajije n'ibyo wasomye bijyana nawe."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Nahura nte n’umuguzi cyangwa umugurisha mu mutekano?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Muhurire ahantu hahurira abantu benshi ku manywa, kandi urebe ikintu mbere yo kwishyura."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Namenya nte akazi k’ikinyoma?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Umukoresha nyakuri ntajya agusaba kwishyura kugira ngo ubone akazi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nakodesha inzu nte mu mutekano?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Banza urebe inzu kandi umenye nyirayo mbere yo kwishyura ikintu icyo ari cyo cyose."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nagenzura nte gutega?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hitamo mbere yo gutangira amafaranga n’igihe ushobora gutakaza, kandi uhagarare nubigeraho."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Amafaranga yanjye ari he?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fungura Gukurikirana. Bikwereka intambwe ubwishyu cyangwa ivunjisha ryawe bigezeho."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nshobora kuzana inyandiko zanjye ziva mu bundi buryo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yego. Ohereza dosiye, maze raporo yerekane icyo gukosora mbere yo kubika ikintu."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hari ushobora kubona uko natoye?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oya. Amahitamo yawe afungirwa ku gikoresho cyawe mbere yo koherezwa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Umuntu ashobora kongera gusuzuma icyemezo cyamfatiwe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yego. Usubizwa n’umuntu utaragize uruhare muri icyo cyemezo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kuki mbona amatangazo yamamaza?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Amatangazo afasha kwishyura gahunda y’ubuntu. Gahunda zishyurwa nta zo zigira."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ni nde ushobora kubona aho ndi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Abantu ubisangiza gusa, mu gihe wahisemo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nabona nte umwanya kuri telefone yanjye?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fungura Ububiko muri porogaramu ukuremo serivisi udakoresha."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Iyi imeli yaturutse kuri LynkOmni koko?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni ntiyigera isaba ijambo ry’ibanga, PIN cyangwa kode byawe mu butumwa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkAssist ikora ite?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Isubiza ikoresheje ubufasha bwa LynkOmni n’inyandiko zawe, ikavuga uko ibyizeye."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Igenzura ryankorewe ntiryatsinze. Nakora iki?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ubona icyatsinzwe, impamvu, n’uko gikosorwa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ni ryari umukino watsinze wishyurwa?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Iyo isosiyete y’imikino yemeje itike. Icyo gihe iduka rikwishyura rimwe."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hari umuntu ukoresha izina cyangwa indangamuntu yanjye. Nkore iki?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bimenyeshe ku rupapuro rw’umutekano. Niba hari uwinjiye muri konti yawe, yifunge."
+   }
   }
  ]
 }

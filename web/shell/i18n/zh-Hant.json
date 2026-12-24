@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "5b435da1513a4b98e47efa8fac25fc790dee61d7e5b7d63878a4ae8f150df2d6",
+ "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
  "texts": {
   "account_menu": "帳戶",
   "action_add": "新增第一個",
@@ -1470,6 +1470,17 @@
   "emk_em_motion_dispatch_desk": "調度台",
   "emk_em_sentry_control_room": "控制室",
   "emk_em_motion_tracker_phone": "定位應用程式",
-  "ppl_at_id_twice": "此身分證件已在這裡登記。每個人只有一份記錄。"
+  "ppl_at_id_twice": "此身分證件已在這裡登記。每個人只有一份記錄。",
+  "ra_none": "此裝置沒有這種語言的語音。",
+  "ra_read": "朗讀",
+  "ra_stop": "停止朗讀",
+  "ex_title": "在此畫面上",
+  "ex_tap": "選擇一行即可查看它的位置。不會按下任何東西。",
+  "ex_press": "您可以按",
+  "ex_fill": "您可以填寫或選擇",
+  "ex_more": "以及另外 {n} 項",
+  "ex_off": "現在無法使用：{why}",
+  "ex_none": "此畫面上沒有可按的內容。",
+  "ra_easy": "簡易閱讀"
  }
 }

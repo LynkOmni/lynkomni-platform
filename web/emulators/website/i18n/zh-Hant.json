@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "d94dfc8a641beeaea289d48dd02314aab4127d8fee08d679d3b5f8cf08abdf5d",
+ "source_sha256": "6b1c8958bb1380168af18bd70ee7f621932415c39b3f3e9c1785e13d8dd62c53",
  "texts": {
   "seo_desc_www-about": "LynkOmni 幫您用一個應用管理生意、資金和生活，無論線上還是離線。由 CruxOmni Group 打造。",
   "seo_desc_www-ads": "這裡的廣告與螢幕的主題相匹配，絕不與正在觀看的人相匹配。",
@@ -526,6 +526,7 @@
   "ws_val6": "完美就是標準。",
   "ws_val6_text": "我們讓每個細節都達到全球最佳企業的水平。我們在任何人開口之前就修正錯誤，也從不釋出我們不會引以為傲的東西。",
   "ws_year": "每年 {price}",
-  "ws_yearly": "按年"
+  "ws_yearly": "按年",
+  "ws_ck_easy_reading": "說明是否一次顯示一句話"
  }
 }

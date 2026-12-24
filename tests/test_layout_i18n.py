@@ -59,7 +59,7 @@ SIZE = "() => { const r = document.querySelector('#device').getBoundingClientRec
 
 
 VIEW_OF = {"computer": "computer.pointer", "tablet": "tablet.touch", "phone": "phone.touch"}   # browser-frame test views (DEVICE 48.17)
-SHELL_PANELS = ("first", "search", "help", "account", "sync")
+SHELL_PANELS = ("first", "search", "help", "explain", "article", "account", "sync")
 
 
 def shell_parts(pg, check):
@@ -273,7 +273,7 @@ class ShellLayout(DarkPass, unittest.TestCase):
         for st in self.STATES:
             pg.click(f'#stateButtons button[data-state="{st}"]'); check(st)
         pg.click('#stateButtons button[data-state="home"]')
-        for ov in ("launcher", "account", "globe", "search", "help", "bell", "sync"):
+        for ov in ("launcher", "account", "globe", "search", "help", "explain", "article", "bell", "sync"):
             if pg.locator(f'[data-act="shell:{ov}"]').count() == 0:      # on a phone the globe and help live in the account menu
                 pg.click('[data-act="shell:account"]')
             pg.locator(f'[data-act="shell:{ov}"]').first.click(); check(ov)
@@ -405,7 +405,7 @@ class AccountLayout(DarkPass, unittest.TestCase):
         pg.click('#display [data-act="assist:check"]'); step_ok(pg); pg.click('#display [data-act="assist:confirm"]'); check("assist receipt")
         pg.click('#stateButtons button[data-state="signin"]'); choose_and_type_who(pg); pg.click('[data-act="wy:si:who"]'); pg.click('[data-act="wy:si:way:email_code"]'); check("signin extra check"); pg.click('[data-act="wy:si:extra"]'); pg.click('#stateButtons button[data-state="security"]'); check("cool-off")
         pg.click('#stateButtons button[data-state="overview"]')
-        for ov in ("launcher", "account", "globe", "search", "help", "bell", "sync"):
+        for ov in ("launcher", "account", "globe", "search", "help", "explain", "article", "bell", "sync"):
             if pg.locator(f'[data-act="shell:{ov}"]').count() == 0:
                 pg.click('[data-act="shell:account"]')
             pg.locator(f'[data-act="shell:{ov}"]').first.click(); check(ov)

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "d94dfc8a641beeaea289d48dd02314aab4127d8fee08d679d3b5f8cf08abdf5d",
+ "source_sha256": "6b1c8958bb1380168af18bd70ee7f621932415c39b3f3e9c1785e13d8dd62c53",
  "texts": {
   "seo_desc_www-about": "LynkOmni ń ràn ọ́ lọ́wọ́ láti ṣàkóso iṣẹ́ òwò rẹ, owó rẹ àti ìgbésí ayé rẹ, gbogbo rẹ̀ láti inú áàpù kan, lórí ayélujára tàbí láìsí. CruxOmni Group ló ṣe é.",
   "seo_desc_www-ads": "Níbí, ìpolówó bá kókó ojú-ìwé mu, kì í ṣe ẹni tó ń wò ó láé.",
@@ -526,6 +526,7 @@
   "ws_val6": "Pípé ni ìlànà.",
   "ws_val6_text": "A ń mú gbogbo kékeré dé ìpele àwọn ilé-iṣẹ́ tó dára jù lágbàáyé. A ń ṣàtúnṣe ohun tí kò tọ́ kí ẹnikẹ́ni tó béèrè, a kì í sì í gbé ohun tí a kò ní fi yangàn jáde.",
   "ws_year": "{price} lọ́dún",
-  "ws_yearly": "Ọdọọdún"
+  "ws_yearly": "Ọdọọdún",
+  "ws_ck_easy_reading": "Bóyá ìrànlọ́wọ́ ń fi gbólóhùn kan hàn lẹ́ẹ̀kan"
  }
 }

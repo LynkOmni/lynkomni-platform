@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "d94dfc8a641beeaea289d48dd02314aab4127d8fee08d679d3b5f8cf08abdf5d",
+ "source_sha256": "6b1c8958bb1380168af18bd70ee7f621932415c39b3f3e9c1785e13d8dd62c53",
  "texts": {
   "seo_desc_www-about": "LynkOmni igufasha gucunga ubucuruzi bwawe, amafaranga yawe n’ubuzima bwawe, byose muri porogaramu imwe, ufite murandasi cyangwa utayifite. Ikorwa na CruxOmni Group.",
   "seo_desc_www-ads": "Hano amatangazo ahuzwa n'ingingo ya ekara, ntahuzwa na rimwe n'umuntu uyireba.",
@@ -526,6 +526,7 @@
   "ws_val6": "Kuba indashyikirwa ni cyo gipimo.",
   "ws_val6_text": "Buri kantu tukagira ku rwego rw’ibigo byiza ku isi. Dukosora ibitagenda mbere y’uko hagira ubisaba, kandi ntidushyira ahagaragara ikintu tutakwishimira kwerekana.",
   "ws_year": "{price} ku mwaka",
-  "ws_yearly": "Buri mwaka"
+  "ws_yearly": "Buri mwaka",
+  "ws_ck_easy_reading": "Niba ubufasha bwerekana interuro imwe icyarimwe"
  }
 }

@@ -106,6 +106,134 @@
     "@type": "Answer",
     "text": "Open hier een vraag en kies Nog niet opgelost. Wat u vroeg en wat u las, gaat met u mee."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Hoe ontmoet ik een koper of verkoper veilig?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Spreek overdag af op een drukke openbare plek en controleer het artikel voordat u betaalt."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hoe herken ik een nepbaan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Een echte werkgever vraagt u nooit te betalen om een baan te krijgen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hoe huur ik veilig een woning?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bekijk de woning en controleer wie de eigenaar is voordat u iets betaalt."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hoe houd ik gokken onder controle?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bepaal vooraf hoeveel geld en tijd u kunt missen en stop wanneer u dat bereikt."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Waar is mijn geld?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open Volgen. Daar ziet u welke stap uw betaling of wissel heeft bereikt."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan ik mijn gegevens uit een ander systeem meenemen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Stuur een bestand, en een rapport laat zien wat u moet verbeteren voordat er iets wordt bewaard."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan iemand zien wat ik heb gestemd?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nee. Uw keuze wordt op uw eigen apparaat vergrendeld voordat die wordt verzonden."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan een mens opnieuw kijken naar een besluit over mij?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. U krijgt antwoord van iemand die niet bij het besluit betrokken was."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Waarom zie ik advertenties?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Advertenties helpen het gratis abonnement te betalen. Betaalde abonnementen hebben er geen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wie kan zien waar ik ben?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Alleen de mensen met wie u deelt, zo lang als u kiest."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hoe maak ik ruimte vrij op mijn telefoon?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open Opslag in de app en verwijder diensten die u niet gebruikt."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Komt deze e-mail echt van LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni vraagt in een bericht nooit om uw wachtwoord, PIN of codes."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hoe werkt LynkAssist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkAssist antwoordt uit de hulp van LynkOmni en uw eigen gegevens, en zegt hoe zeker het antwoord is."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Een controle over mij is niet geslaagd. Wat kan ik doen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "U ziet wat niet is geslaagd, waarom, en hoe u het oplost."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wanneer wordt een gewonnen weddenschap uitbetaald?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Zodra het gokbedrijf het ticket bevestigt. De winkel betaalt u dan één keer."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Iemand gebruikt mijn naam of mijn identiteitsbewijs. Wat doe ik?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Meld het op de veiligheidspagina. Is iemand in uw account gekomen, vergrendel het dan."
+   }
   }
  ]
 }

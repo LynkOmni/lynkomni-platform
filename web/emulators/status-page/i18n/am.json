@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "da104a7849adccaa1d1f9fa92e9f16e932040ebb20343830ec62681c00840627",
+ "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
  "texts": {
   "stu_affects": "የሚነካው",
   "stu_all_normal": "ሁሉም አገልግሎቶች በመደበኛነት እየሠሩ ነው።",
@@ -94,6 +94,7 @@
   "stu_x_changes": "የእድሳት ቀናት አሁን በየቀኑ ይረጋገጣሉ።",
   "stu_x_done": "ሰርቲፊኬቱን አድሰን እያንዳንዱን ክልል አረጋግጠናል።",
   "stu_x_effect": "አዳዲስ መግቢያዎች አልተሳኩም። አስቀድመው የገቡ መሣሪያዎች መሥራታቸውን ቀጥለዋል።",
-  "title": "የአገልግሎቶች ሁኔታ ገጽ"
+  "title": "የአገልግሎቶች ሁኔታ ገጽ",
+  "stu_mine": "የሚከታተሏቸው"
  }
 }

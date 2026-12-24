@@ -106,6 +106,134 @@
     "@type": "Answer",
     "text": "Öppna en fråga här och välj Fortfarande fast. Det du frågade och det du läste följer med dig."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur träffar jag en köpare eller säljare säkert?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Träffas i dagsljus på en livlig offentlig plats och kontrollera varan innan du betalar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur känner jag igen ett falskt jobb?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "En riktig arbetsgivare ber dig aldrig betala för att få ett jobb."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur hyr jag en bostad säkert?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Se bostaden och kontrollera vem som äger den innan du betalar något."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur håller jag spelandet under kontroll?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bestäm hur mycket pengar och tid du har råd att förlora innan du börjar, och sluta när du når dit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Var är mina pengar?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Öppna Spårning. Där syns vilket steg din betalning eller växling har nått."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan jag ta med mina uppgifter från ett annat system?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Skicka en fil, så visar en rapport vad som ska rättas innan något sparas."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan någon se hur jag röstade?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nej. Ditt val låses på din egen enhet innan det skickas."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kan en människa titta igen på ett beslut om mig?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ja. Du får svar av någon som inte deltog i beslutet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Varför ser jag annonser?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Annonser hjälper till att betala gratisplanen. Betalda planer har inga."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Vem kan se var jag är?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bara de du delar med, så länge du väljer."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur frigör jag utrymme på telefonen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Öppna Lagring i appen och ta bort tjänster du inte använder."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Är det här mejlet verkligen från LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni ber aldrig om ditt lösenord, din PIN eller dina koder i ett meddelande."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hur fungerar LynkAssist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Den svarar utifrån LynkOmnis egen hjälp och dina egna uppgifter, och säger hur säker den är."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "En kontroll om mig godkändes inte. Vad kan jag göra?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Du ser vad som inte godkändes, varför, och hur du rättar det."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "När betalas ett vinnande spel ut?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "När spelbolaget bekräftar kupongen. Då betalar butiken dig en gång."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Någon använder mitt namn eller min legitimation. Vad gör jag?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Rapportera det på säkerhetssidan. Om någon har kommit in på ditt konto, lås det."
+   }
   }
  ]
 }

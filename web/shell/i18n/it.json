@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "5b435da1513a4b98e47efa8fac25fc790dee61d7e5b7d63878a4ae8f150df2d6",
+ "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
  "texts": {
   "account_menu": "Account",
   "action_add": "Aggiungi il primo",
@@ -1470,6 +1470,17 @@
   "emk_em_motion_dispatch_desk": "Postazione di smistamento",
   "emk_em_sentry_control_room": "Sala di controllo",
   "emk_em_motion_tracker_phone": "App localizzatore",
-  "ppl_at_id_twice": "Questo documento d'identità è già registrato qui. Ogni persona ha una sola scheda."
+  "ppl_at_id_twice": "Questo documento d'identità è già registrato qui. Ogni persona ha una sola scheda.",
+  "ra_none": "Questo dispositivo non ha una voce per questa lingua.",
+  "ra_read": "Leggi ad alta voce",
+  "ra_stop": "Interrompi la lettura",
+  "ex_title": "In questa schermata",
+  "ex_tap": "Scegliete una riga per vedere dove si trova. Non viene premuto nulla.",
+  "ex_press": "Potete premere",
+  "ex_fill": "Potete compilare o scegliere",
+  "ex_more": "e altri {n}",
+  "ex_off": "Non disponibile ora: {why}",
+  "ex_none": "In questa schermata non c'è nulla da premere.",
+  "ra_easy": "Lettura semplice"
  }
 }

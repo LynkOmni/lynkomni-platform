@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "5b435da1513a4b98e47efa8fac25fc790dee61d7e5b7d63878a4ae8f150df2d6",
+ "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
  "texts": {
   "account_menu": "Cont",
   "action_add": "Adăugați primul",
@@ -1470,6 +1470,17 @@
   "emk_em_motion_dispatch_desk": "Pupitru de dispecerat",
   "emk_em_sentry_control_room": "Cameră de control",
   "emk_em_motion_tracker_phone": "Aplicație localizator",
-  "ppl_at_id_twice": "Acest act de identitate este deja înregistrat aici. Fiecare persoană are o singură fișă."
+  "ppl_at_id_twice": "Acest act de identitate este deja înregistrat aici. Fiecare persoană are o singură fișă.",
+  "ra_none": "Acest dispozitiv nu are voce pentru această limbă.",
+  "ra_read": "Citește cu voce tare",
+  "ra_stop": "Oprește citirea",
+  "ex_title": "Pe acest ecran",
+  "ex_tap": "Alegeți un rând ca să vedeți unde se află. Nu se apasă nimic.",
+  "ex_press": "Puteți apăsa",
+  "ex_fill": "Puteți completa sau alege",
+  "ex_more": "și încă {n}",
+  "ex_off": "Indisponibil acum: {why}",
+  "ex_none": "Nu este nimic de apăsat pe acest ecran.",
+  "ra_easy": "Citire simplă"
  }
 }

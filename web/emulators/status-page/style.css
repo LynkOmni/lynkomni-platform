@@ -57,13 +57,15 @@
 .stu-review { padding: 10px; border-radius: var(--radius-card); background: var(--bg-subtle); display: flex; flex-direction: column; gap: 8px; }
 .stu-sample { font: 600 11px var(--font-body); color: var(--text-primary); border: 1px dashed var(--border-strong); border-radius: var(--radius-pill); padding: 1px 6px; }
 .stu-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-.stu-btns button { min-height: 44px; padding: 0 14px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; overflow-wrap: anywhere; }
+.stu-btns button, .stu-mine button { min-height: 44px; padding: 0 14px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; overflow-wrap: anywhere; }
 .stu-btns button[disabled] { opacity: .6; cursor: not-allowed; }
 .stu-list { gap: 0; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); overflow: hidden; }
 .stu-row + .stu-row { border-block-start: 1px solid var(--border-subtle); }
+.stu-mine .stu-nm .stu-note { display: block; }
+.stu-mine { padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .stu-svc { inline-size: 100%; min-height: 48px; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; border: 0; background: transparent; color: var(--text-primary); font: 500 14px var(--font-body); text-align: start; cursor: pointer; }
 .stu-svc[aria-expanded="true"] { background: var(--bg-subtle); }
 .stu-nm { min-inline-size: 0; overflow-wrap: anywhere; }
 .stu-detail { padding: 10px 12px 14px; display: flex; flex-direction: column; gap: 8px; background: var(--bg-subtle); }
 .stu-share { margin: 0; font: 600 14px var(--font-body); overflow-wrap: anywhere; }
-.stu-svc:focus-visible, .stu-btns button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.stu-svc:focus-visible, .stu-btns button:focus-visible, .stu-mine button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }

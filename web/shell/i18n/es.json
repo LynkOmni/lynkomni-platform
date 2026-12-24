@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "5b435da1513a4b98e47efa8fac25fc790dee61d7e5b7d63878a4ae8f150df2d6",
+ "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Añadir el primero",
@@ -1470,6 +1470,17 @@
   "emk_em_motion_dispatch_desk": "Mesa de despacho",
   "emk_em_sentry_control_room": "Sala de control",
   "emk_em_motion_tracker_phone": "App rastreadora",
-  "ppl_at_id_twice": "Este documento de identidad ya está registrado aquí. Cada persona tiene un solo registro."
+  "ppl_at_id_twice": "Este documento de identidad ya está registrado aquí. Cada persona tiene un solo registro.",
+  "ra_none": "Este dispositivo no tiene voz para este idioma.",
+  "ra_read": "Leer en voz alta",
+  "ra_stop": "Dejar de leer",
+  "ex_title": "En esta pantalla",
+  "ex_tap": "Elija una línea para ver dónde está. No se pulsa nada.",
+  "ex_press": "Puede pulsar",
+  "ex_fill": "Puede rellenar o elegir",
+  "ex_more": "y {n} más",
+  "ex_off": "No disponible ahora: {why}",
+  "ex_none": "No hay nada que pulsar en esta pantalla.",
+  "ra_easy": "Lectura sencilla"
  }
 }

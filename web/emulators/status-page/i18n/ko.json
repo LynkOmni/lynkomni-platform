@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "da104a7849adccaa1d1f9fa92e9f16e932040ebb20343830ec62681c00840627",
+ "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
  "texts": {
   "stu_affects": "영향 범위",
   "stu_all_normal": "모든 서비스가 정상적으로 운영되고 있습니다.",
@@ -94,6 +94,7 @@
   "stu_x_changes": "이제 갱신 날짜를 매일 확인합니다.",
   "stu_x_done": "인증서를 갱신하고 모든 지역을 점검했습니다.",
   "stu_x_effect": "새 로그인이 실패했습니다. 이미 로그인된 기기는 계속 작동했습니다.",
-  "title": "서비스 상태 페이지"
+  "title": "서비스 상태 페이지",
+  "stu_mine": "내가 받아보는 소식"
  }
 }

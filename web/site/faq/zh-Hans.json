@@ -106,6 +106,134 @@
     "@type": "Answer",
     "text": "在这里打开一个问题并选择仍需帮助。您问过和读过的内容会随您一起转交。"
    }
+  },
+  {
+   "@type": "Question",
+   "name": "如何安全地与买家或卖家见面？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "白天在人多的公共场所见面，付款前先检查物品。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "如何识别虚假工作？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "真正的雇主绝不会要求您付钱才能得到工作。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "如何安全地租房？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "付任何钱之前，先看房并核实房主是谁。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "如何控制投注？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "开始前先决定您能承受损失多少钱和时间，达到后就停下。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "我的钱在哪里？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "打开“跟踪”，即可看到您的付款或兑换进行到哪一步。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "我可以把记录从其他系统带过来吗？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "可以。发送一个文件，保存之前会有一份报告说明需要修正什么。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "有人能看到我投了什么吗？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "不能。您的选择在发送前就已在您自己的设备上锁定。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "可以由真人重新审视关于我的决定吗？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "可以。由没有参与该决定的人答复您。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "我为什么会看到广告？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "广告帮助支付免费套餐的费用。付费套餐没有广告。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "谁能看到我在哪里？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "只有您与之共享的人，并且只在您选择的时间内。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "如何释放手机空间？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "在应用中打开“存储”，移除您不使用的服务。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "这封邮件真的来自 LynkOmni 吗？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni 绝不会在消息中索要您的密码、PIN 或验证码。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkAssist 是如何工作的？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "它根据 LynkOmni 自己的帮助和您自己的记录回答，并说明有多大把握。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "关于我的一项检查没有通过。我该怎么办？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "您会看到什么没有通过、为什么，以及如何解决。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "赢了的投注什么时候付款？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "投注公司确认票据之后。然后店铺会向您付款一次。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "有人在使用我的姓名或证件。我该怎么办？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "请在安全页面上举报。如果有人进入了您的账户，请将其锁定。"
+   }
   }
  ]
 }

@@ -519,5 +519,6 @@
  "ws_tk_open": "Open the tracking page",
  "ws_tk_1": "Your number is on your receipt and in the message the seller sent you.",
  "ws_tk_2": "The page shows each step as it happens. An arrival time is always an estimate.",
- "ws_tk_3": "It never shows who is carrying your order or where they are."
+ "ws_tk_3": "It never shows who is carrying your order or where they are.",
+ "ws_ck_easy_reading": "Whether help shows one sentence at a time"
 }

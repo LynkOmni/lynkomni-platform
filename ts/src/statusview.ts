@@ -74,6 +74,12 @@ function stuService(S: LiveStatus, L: StuLook, st: StuState, id: string): string
     <p class="stu-note">${L.esc(L.t("stu_history_note"))}</p>${stuFollow(S, L, st, "service", id)}</div>`;
 }
 
+/** Everything the reader follows, in one place, each with one tap to stop. Nothing is shown before they follow something. */
+function stuMine(S: LiveStatus, L: StuLook, st: StuState): string {
+  const mine = S.follows.filter((f) => f.account === st.account); if (mine.length === 0) return "";
+  const label = (f: (typeof mine)[number]): string => { const i = f.scope === "incident" ? S.incidents.find((x) => x.id === f.id) : undefined; return f.scope === "service" ? stuName(L, f.id) : L.esc(i ? L.t(`stu_k_${i.kind}`) : L.countryOf(f.id)); };
+  return `<section class="stu-sec"><h2>${L.esc(L.t("stu_mine"))}</h2><ul class="stu-list">${mine.map((f) => `<li class="stu-row stu-mine"><span class="stu-nm"><strong>${label(f)}</strong> <span class="stu-note">${L.esc(L.t(`stu_by_${f.channel}`))}</span></span><button type="button" data-act="stu:stop:${L.esc(`${f.scope}:${f.id}`)}">${L.esc(L.t("stu_stop"))}</button></li>`).join("")}</ul></section>`;
+}
 /** The whole public page. Offline, the host hands in the last engine it received and st.online false. */
 export function statusPageHtml(S: LiveStatus, L: StuLook, st: StuState): string {
   const overall = S.overall(L.country, st.at), now = S.open(L.country, st.at), planned = S.upcoming(L.country, st.at);
@@ -86,6 +92,7 @@ export function statusPageHtml(S: LiveStatus, L: StuLook, st: StuState): string 
     <section class="stu-over stu-${overall}" role="status"><p class="stu-big">${L.esc(L.t(overall === "normal" ? "stu_all_normal" : "stu_some"))}</p>
       <p class="stu-note">${L.esc(L.t("stu_for", { country: L.countryName }))} · ${L.esc(L.t("stu_checked", { time: L.time(st.at) }))}</p>${stuFollow(S, L, st, "country", L.country)}</section>
     <section class="stu-sec"><h2>${L.esc(L.t("stu_now"))}</h2>${now.length ? now.map((i) => stuIncident(S, L, st, i)).join("") : `<p class="stu-empty">${L.esc(L.t("stu_none_now"))}</p>`}</section>
+    ${stuMine(S, L, st)}
     <section class="stu-sec"><h2>${L.esc(L.t("stu_planned"))}</h2>${planned.length ? planned.map((p) => stuPlanned(S, L, p, st.at)).join("") : `<p class="stu-empty">${L.esc(L.t("stu_none_planned"))}</p>`}</section>
     <section class="stu-sec"><h2>${L.esc(L.t("stu_services"))}</h2><p class="stu-note">${L.esc(L.t("stu_services_note"))}</p><ul class="stu-list">${list}</ul></section>
     <section class="stu-sec"><h2>${L.esc(L.t("stu_figures"))}</h2><p class="stu-note">${L.esc(L.t("stu_figures_note"))}</p><div class="stu-card"><dl class="stu-dl">${st.figures.map((f) => `<dt>${L.esc(L.t(`stu_fig_${f.figure}`))}</dt><dd>${L.esc(f.ms === null ? L.t("stu_not_measured") : `${L.ms(f.ms)} · ${L.t("stu_checked", { time: L.time(f.at!) })}`)}</dd>`).join("")}</dl></div></section>`;
@@ -96,7 +103,7 @@ export function statusAct(S: LiveStatus, st: StuState, act: string): boolean {
   const [, what = "", a = "", b = "", c = ""] = act.split(":");
   if (what === "open") { st.open = st.open === a ? "" : a; st.asking = ""; return true; }
   if (what === "ask") { st.asking = `${a}:${b}`; return true; }
-  if (what === "by" && (b === "service" || b === "country" || b === "incident")) { S.follow(st.account, b, c, a); st.asking = ""; return true; }
+  if (what === "by" && (b === "service" || b === "country" || b === "incident")) { S.follow(st.account, b, c, a, st.at); st.asking = ""; return true; }
   if (what === "stop" && (a === "service" || a === "country" || a === "incident")) { S.unfollow(st.account, a, b); return true; }
   return false;
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "5b435da1513a4b98e47efa8fac25fc790dee61d7e5b7d63878a4ae8f150df2d6",
+ "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
  "texts": {
   "account_menu": "Account",
   "action_add": "Idagdag ang una",
@@ -1470,6 +1470,17 @@
   "emk_em_motion_dispatch_desk": "Dispatch desk",
   "emk_em_sentry_control_room": "Control room",
   "emk_em_motion_tracker_phone": "Tracker app",
-  "ppl_at_id_twice": "Nakarehistro na rito ang ID na ito. Isang tala lang ang bawat tao."
+  "ppl_at_id_twice": "Nakarehistro na rito ang ID na ito. Isang tala lang ang bawat tao.",
+  "ra_none": "Walang boses ang device na ito para sa wikang ito.",
+  "ra_read": "Basahin nang malakas",
+  "ra_stop": "Ihinto ang pagbasa",
+  "ex_title": "Sa screen na ito",
+  "ex_tap": "Pumili ng linya para makita kung nasaan ito. Walang pipindutin.",
+  "ex_press": "Maaari mong pindutin",
+  "ex_fill": "Maaari mong punan o piliin",
+  "ex_more": "at {n} pa",
+  "ex_off": "Hindi available ngayon: {why}",
+  "ex_none": "Walang mapipindot sa screen na ito.",
+  "ra_easy": "Simpleng pagbasa"
  }
 }

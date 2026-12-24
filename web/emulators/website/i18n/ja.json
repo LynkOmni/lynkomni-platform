@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "d94dfc8a641beeaea289d48dd02314aab4127d8fee08d679d3b5f8cf08abdf5d",
+ "source_sha256": "6b1c8958bb1380168af18bd70ee7f621932415c39b3f3e9c1785e13d8dd62c53",
  "texts": {
   "seo_desc_www-about": "LynkOmni は、ビジネス、お金、暮らしを 1 つのアプリで管理できるよう支えます。オンラインでもオフラインでも使えます。CruxOmni Group が開発。",
   "seo_desc_www-ads": "ここでは、広告は画面の内容に合わせて表示され、見ている人に合わせることはありません。",
@@ -526,6 +526,7 @@
   "ws_val6": "完璧こそが基準。",
   "ws_val6_text": "私たちはあらゆる細部を世界最高の企業の水準に保ちます。誰かに言われる前に誤りを直し、誇りを持って見せられないものは決して出しません。",
   "ws_year": "年 {price}",
-  "ws_yearly": "年払い"
+  "ws_yearly": "年払い",
+  "ws_ck_easy_reading": "ヘルプを一文ずつ表示するかどうか"
  }
 }

@@ -161,6 +161,16 @@
       "area": "safety",
       "status": "planned",
       "build_section": "7B"
+    },
+    {
+      "id": "read_aloud",
+      "what": "Read this aloud: help and safety articles read by the device's own voice",
+      "emulators": ["help-center", "safety-page"],
+      "switch": "Silent until the person presses Read this aloud; the same button stops it, at the volume of Sounds and vibration",
+      "controls": "the person",
+      "can_turn_off": true,
+      "status": "built",
+      "build_section": "6"
     }
   ]
 }

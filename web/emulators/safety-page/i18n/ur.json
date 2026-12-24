@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "797e800fd120b2db10c76ac4eda4343178ed61e56fa6b9d8e98efd595fee6e34",
+ "source_sha256": "7ec783ed23014ea6c366da6b96c7daa5f110b1db14f7151d50738413d0430b78",
  "texts": {
   "sfr_about": "آپ کے بارے میں فیصلے",
   "sfr_again": "کسی اور چیز کی اطلاع دیں",
@@ -96,6 +96,9 @@
   "sfr_x_facts": "بنانے والے نے ہمیں بتایا کہ یہ بیگ نقلی ہے۔",
   "sfr_x_item": "چمڑے کا بیگ",
   "sfr_x_restored": "رسید سے پتہ چلتا ہے کہ بیگ اصلی ہے۔",
-  "title": "حفاظت کا صفحہ"
+  "title": "حفاظت کا صفحہ",
+  "sfr_call": "{number} پر کال کریں",
+  "sfr_call_in": "{country} میں ہنگامی نمبر:",
+  "sfr_stay": "محفوظ رہنا"
  }
 }

@@ -106,6 +106,134 @@
     "@type": "Answer",
     "text": "Otwórz tutaj pytanie i wybierz Nadal potrzebuję pomocy. Twoje pytanie i przeczytany artykuł trafią razem z tobą."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Jak bezpiecznie spotkać się z kupującym lub sprzedającym?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Spotkaj się za dnia w ruchliwym miejscu publicznym i sprawdź rzecz, zanim zapłacisz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Jak rozpoznać fałszywą ofertę pracy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Prawdziwy pracodawca nigdy nie żąda opłaty za przyjęcie do pracy."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Jak bezpiecznie wynająć mieszkanie?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Obejrzyj mieszkanie i sprawdź, kto jest właścicielem, zanim cokolwiek zapłacisz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Jak zachować kontrolę nad zakładami?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Zanim zaczniesz, ustal, ile pieniędzy i czasu możesz stracić, i przestań, gdy to osiągniesz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Gdzie są moje pieniądze?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Otwórz Śledzenie. Pokazuje, na jakim etapie jest twoja płatność lub wymiana."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy mogę przenieść swoje dane z innego systemu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tak. Wyślij plik, a raport pokaże, co poprawić, zanim cokolwiek zostanie zapisane."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy ktoś może zobaczyć, jak głosuję?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nie. Twój wybór jest zamykany na twoim urządzeniu przed wysłaniem."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy człowiek może ponownie rozpatrzyć decyzję w mojej sprawie?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tak. Odpowie ktoś, kto nie brał udziału w tej decyzji."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Dlaczego widzę reklamy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Reklamy pomagają opłacić darmowy plan. Płatne plany ich nie mają."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kto może zobaczyć, gdzie jestem?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tylko osoby, którym to udostępniasz, i tylko przez wybrany czas."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Jak zwolnić miejsce w telefonie?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Otwórz Pamięć w aplikacji i usuń usługi, których nie używasz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy ten e-mail naprawdę jest od LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni nigdy nie prosi w wiadomości o hasło, PIN ani kody."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Jak działa LynkAssist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Odpowiada na podstawie pomocy LynkOmni i twoich danych i mówi, na ile jest pewny."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kontrola dotycząca mnie nie powiodła się. Co mogę zrobić?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Widzisz, co się nie powiodło, dlaczego i jak to naprawić."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kiedy wypłacany jest wygrany zakład?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gdy firma bukmacherska potwierdzi kupon. Wtedy sklep wypłaca ci pieniądze jeden raz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ktoś używa mojego nazwiska lub dokumentu. Co robić?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Zgłoś to na stronie bezpieczeństwa. Jeśli ktoś wszedł na twoje konto, zablokuj je."
+   }
   }
  ]
 }

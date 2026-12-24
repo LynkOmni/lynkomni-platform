@@ -106,6 +106,134 @@
     "@type": "Answer",
     "text": "Abre una pregunta aquí y elige Sigo con dudas. Lo que preguntaste y lo que leíste van contigo."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo quedo con un comprador o vendedor de forma segura?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Quede de día en un lugar público concurrido y revise el artículo antes de pagar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo detecto una oferta de trabajo falsa?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Un empleador de verdad nunca pide dinero para darle un trabajo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo alquilo una vivienda de forma segura?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Visite la vivienda y compruebe quién es el dueño antes de pagar nada."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo mantengo las apuestas bajo control?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Decida antes de empezar cuánto dinero y tiempo puede permitirse perder, y pare al llegar a ese límite."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Dónde está mi dinero?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Abra Seguimiento. Muestra en qué paso está su pago o su cambio."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Puedo traer mis registros de otro sistema?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sí. Envíe un archivo y un informe muestra qué corregir antes de guardar nada."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Puede alguien ver qué he votado?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Su elección se cierra con llave en su propio dispositivo antes de enviarse."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Puede una persona volver a mirar una decisión sobre mí?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sí. Le responde alguien que no participó en la decisión."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Por qué veo anuncios?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Los anuncios ayudan a pagar el plan gratuito. Los planes de pago no tienen."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Quién puede ver dónde estoy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Solo las personas con quienes comparte, durante el tiempo que usted elija."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo libero espacio en mi teléfono?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Abra Almacenamiento en la aplicación y quite los servicios que no usa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Este correo es realmente de LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni nunca pide su contraseña, PIN o códigos en un mensaje."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo funciona LynkAssist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Responde con la ayuda de LynkOmni y con sus propios registros, y dice lo seguro que está."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Una comprobación sobre mí no se superó. ¿Qué puedo hacer?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usted ve qué no se superó, por qué y cómo arreglarlo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cuándo se paga una apuesta ganadora?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cuando la casa de apuestas confirma el boleto. Entonces la tienda le paga una vez."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Alguien usa mi nombre o mi documento. ¿Qué hago?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Denúncielo en la página de seguridad. Si alguien entró en su cuenta, bloquéela."
+   }
   }
  ]
 }

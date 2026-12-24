@@ -106,6 +106,134 @@
     "@type": "Answer",
     "text": "Vula umbuzo lapha bese ukhetha Ngisadinga usizo. Okubuzile nokufundile kuhamba nawe."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Ngihlangana kanjani nomthengi noma umthengisi ngokuphepha?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hlanganani emini endaweni yomphakathi enabantu abaningi, uhlole into ngaphambi kokukhokha."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ngiwubona kanjani umsebenzi mbumbulu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Umqashi wangempela akalokothi akucele ukuthi ukhokhe ukuze uthole umsebenzi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ngiyiqasha kanjani indlu ngokuphepha?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bona indlu uqinisekise ukuthi ngeyabani ngaphambi kokukhokha noma yini."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ngikulawula kanjani ukubheja?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nquma ngaphambi kokuqala ukuthi yimalini nesikhathi esingakanani ongakwazi ukulahlekelwa yikho, ume uma ufika lapho."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Iphi imali yami?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vula Ukulandelela. Kubonisa isinyathelo inkokhelo noma ukushintshana kwakho okufike kuso."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ngingawaletha amarekhodi ami avela kolunye uhlelo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yebo. Thumela ifayela, bese umbiko ubonisa okufanele kulungiswe ngaphambi kokugcina noma yini."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ukhona ongabona ukuthi ngivote kanjani?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cha. Ukukhetha kwakho kuyakhiywa kudivayisi yakho ngaphambi kokuthunyelwa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Umuntu angaphinde asibheke isinqumo esimayelana nami?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yebo. Uphendulwa umuntu ongazange abambe iqhaza kuleso sinqumo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kungani ngibona izikhangiso?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Izikhangiso zisiza ukukhokhela uhlelo lwamahhala. Izinhlelo ezikhokhelwayo azinazo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ubani ongabona ukuthi ngikuphi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Abantu owabelana nabo kuphela, isikhathi osikhethayo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ngisikhulula kanjani isikhala efonini yami?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Vula Isitoreji kuhlelo lokusebenza ususe amasevisi ongawasebenzisi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ingabe le imeyili ivela ku-LynkOmni ngempela?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "I-LynkOmni ayilokothi icele iphasiwedi, i-PIN noma amakhodi akho emlayezweni."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I-LynkAssist isebenza kanjani?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Iphendula ngosizo lwe-LynkOmni nangamarekhodi akho, futhi isho ukuthi iqiniseka kangakanani."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ukuhlolwa okungami akuphumelelanga. Ngingenzani?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ubona okungaphumelelanga, isizathu, nendlela yokukulungisa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ukubheja okuwinile kukhokhwa nini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Lapho inkampani yokubheja iqinisekisa ithikithi. Isitolo sibe sesikukhokhela kanye."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Othile usebenzisa igama noma umazisi wami. Ngenzeni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kubike ekhasini lokuphepha. Uma othile engene ku-akhawunti yakho, yikhiye."
+   }
   }
  ]
 }

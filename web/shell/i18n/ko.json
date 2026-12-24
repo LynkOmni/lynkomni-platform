@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "5b435da1513a4b98e47efa8fac25fc790dee61d7e5b7d63878a4ae8f150df2d6",
+ "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
  "texts": {
   "account_menu": "계정",
   "action_add": "첫 항목 추가",
@@ -1470,6 +1470,17 @@
   "emk_em_motion_dispatch_desk": "배차 데스크",
   "emk_em_sentry_control_room": "관제실",
   "emk_em_motion_tracker_phone": "추적 앱",
-  "ppl_at_id_twice": "이 신분증은 이미 여기에 등록되어 있습니다. 한 사람에게는 기록이 하나만 있습니다."
+  "ppl_at_id_twice": "이 신분증은 이미 여기에 등록되어 있습니다. 한 사람에게는 기록이 하나만 있습니다.",
+  "ra_none": "이 기기에는 이 언어의 음성이 없습니다.",
+  "ra_read": "소리 내어 읽기",
+  "ra_stop": "읽기 멈추기",
+  "ex_title": "이 화면에서",
+  "ex_tap": "줄을 고르면 어디에 있는지 보여 줍니다. 아무것도 눌리지 않습니다.",
+  "ex_press": "누를 수 있는 것",
+  "ex_fill": "입력하거나 고를 수 있는 것",
+  "ex_more": "외 {n}개",
+  "ex_off": "지금은 쓸 수 없음: {why}",
+  "ex_none": "이 화면에는 누를 것이 없습니다.",
+  "ra_easy": "쉬운 읽기"
  }
 }

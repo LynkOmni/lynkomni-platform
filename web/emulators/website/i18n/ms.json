@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "d94dfc8a641beeaea289d48dd02314aab4127d8fee08d679d3b5f8cf08abdf5d",
+ "source_sha256": "6b1c8958bb1380168af18bd70ee7f621932415c39b3f3e9c1785e13d8dd62c53",
  "texts": {
   "seo_desc_www-about": "LynkOmni membantu anda mengurus perniagaan, wang dan kehidupan anda dari satu aplikasi, dalam talian atau luar talian. Dibina oleh CruxOmni Group.",
   "seo_desc_www-ads": "Di sini iklan sepadan dengan topik skrin, tidak pernah dengan orang yang melihatnya.",
@@ -526,6 +526,7 @@
   "ws_val6": "Kesempurnaan ialah piawaian.",
   "ws_val6_text": "Kami menjaga setiap butiran pada tahap syarikat terbaik dunia. Kami membetulkan yang salah sebelum sesiapa perlu meminta, dan kami tidak pernah melancarkan sesuatu yang tidak akan kami banggakan.",
   "ws_year": "{price} setahun",
-  "ws_yearly": "Tahunan"
+  "ws_yearly": "Tahunan",
+  "ws_ck_easy_reading": "Sama ada bantuan dipaparkan satu ayat pada satu masa"
  }
 }

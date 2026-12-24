@@ -106,6 +106,134 @@
     "@type": "Answer",
     "text": "여기에서 질문을 열고 아직 해결되지 않음을 선택하세요. 질문한 내용과 읽은 글이 함께 전달됩니다."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "구매자나 판매자를 안전하게 만나려면?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "낮에 사람이 많은 공공장소에서 만나고, 돈을 내기 전에 물건을 확인하세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "가짜 일자리를 알아보려면?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "진짜 고용주는 일자리를 주는 대가로 돈을 요구하지 않습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "집을 안전하게 빌리려면?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "무엇이든 돈을 내기 전에 집을 보고 주인이 누구인지 확인하세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "베팅을 통제하려면?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "시작하기 전에 잃어도 되는 돈과 시간을 정하고, 거기에 이르면 멈추세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "내 돈은 어디에 있나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "추적을 여세요. 결제나 환전이 어느 단계까지 왔는지 보여 줍니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "다른 시스템의 기록을 가져올 수 있나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "네. 파일을 보내면 저장하기 전에 무엇을 고쳐야 하는지 보고서가 보여 줍니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "내가 어떻게 투표했는지 누가 볼 수 있나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "아니요. 선택한 내용은 보내기 전에 내 기기에서 잠깁니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "나에 대한 결정을 사람이 다시 볼 수 있나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "네. 그 결정에 참여하지 않은 사람이 답합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "왜 광고가 보이나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "광고는 무료 요금제의 비용을 돕습니다. 유료 요금제에는 광고가 없습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "내 위치를 누가 볼 수 있나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "내가 공유한 사람만, 내가 고른 시간 동안 볼 수 있습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "휴대폰 공간을 어떻게 비우나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "앱에서 저장 공간을 열고 쓰지 않는 서비스를 지우세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "이 이메일이 정말 LynkOmni에서 온 건가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni는 메시지로 비밀번호, PIN, 코드를 절대 묻지 않습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkAssist는 어떻게 작동하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni의 도움말과 내 기록에서 답하고, 얼마나 확실한지 알려 줍니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "나에 대한 확인이 통과되지 않았습니다. 어떻게 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "무엇이 통과되지 않았는지, 이유와 고치는 방법을 볼 수 있습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "당첨된 베팅은 언제 지급되나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "베팅 회사가 티켓을 확인하면 지급됩니다. 그러면 매장이 한 번 지급합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "누군가 내 이름이나 신분증을 쓰고 있습니다. 어떻게 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "안전 페이지에서 신고하세요. 누군가 내 계정에 들어왔다면 계정을 잠그세요."
+   }
   }
  ]
 }

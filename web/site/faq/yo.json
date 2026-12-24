@@ -106,6 +106,134 @@
     "@type": "Answer",
     "text": "Ṣí ìbéèrè kan níbí kí o sì yan Mo ṣì nílò ìrànlọ́wọ́. Ohun tí o béèrè àti ohun tí o kà máa bá ọ lọ."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Báwo ni mo ṣe lè pàdé olùrà tàbí olùtà láìléwu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ẹ pàdé ní ọ̀sán ní ibi gbangba tí èrò pọ̀ sí, kí ẹ sì yẹ ọjà wò kí ẹ tó sanwó."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Báwo ni mo ṣe lè dá iṣẹ́ èké mọ̀?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Agbanisíṣẹ́ tòótọ́ kì í ní kí ẹ sanwó kí ẹ tó rí iṣẹ́."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Báwo ni mo ṣe lè yá ilé láìléwu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ẹ wo ilé náà kí ẹ sì mọ ẹni tó ni ín kí ẹ tó san ohunkóhun."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Báwo ni mo ṣe lè ṣàkóso títa tẹ́tẹ́?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ẹ pinnu iye owó àti àkókò tí ẹ lè pàdánù kí ẹ tó bẹ̀rẹ̀, kí ẹ sì dúró nígbà tí ẹ bá dé ibẹ̀."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Níbo ni owó mi wà?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ẹ ṣí Ìtọpinpin. Ó ń fi ìgbésẹ̀ tí ìsanwó tàbí pàṣípààrọ̀ yín dé hàn."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ṣé mo lè mú àkọsílẹ̀ mi wá láti inú ètò mìíràn?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bẹ́ẹ̀ ni. Ẹ fi fáìlì ránṣẹ́, ìròyìn yóò sì fi ohun tí ẹ máa ṣàtúnṣe hàn kí a tó tọ́jú ohunkóhun."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ṣé ẹnikẹ́ni lè rí bí mo ṣe dìbò?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Rárá. A máa ń ti ohun tí ẹ yàn pa lórí ẹ̀rọ yín fúnra yín kí a tó fi ránṣẹ́."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ṣé ènìyàn lè tún wo ìpinnu nípa mi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bẹ́ẹ̀ ni. Ẹni tí kò kópa nínú ìpinnu náà ni yóò dá yín lóhùn."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kí ló dé tí mo fi ń rí ìpolówó?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ìpolówó ń ràn wá lọ́wọ́ láti san owó ètò ọ̀fẹ́. Àwọn ètò tí a ń sanwó fún kò ní ìpolówó."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ta ló lè rí ibi tí mo wà?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Àwọn ènìyàn tí ẹ pín in fún nìkan, fún àkókò tí ẹ yàn."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Báwo ni mo ṣe lè ní àyè lórí fóònù mi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ẹ ṣí Ibi ìpamọ́ nínú áàpù kí ẹ sì yọ àwọn iṣẹ́ tí ẹ kò lò kúrò."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ṣé láti LynkOmni ni ímeèlì yìí ti wá lóòótọ́?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni kì í béèrè ọ̀rọ̀ ìgbaniwọlé, PIN tàbí kóòdù yín nínú ìfiránṣẹ́ láé."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Báwo ni LynkAssist ṣe ń ṣiṣẹ́?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ó ń dáhùn láti inú ìrànlọ́wọ́ LynkOmni àti àkọsílẹ̀ yín, ó sì ń sọ bí ó ṣe dá a lójú tó."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Àyẹ̀wò kan nípa mi kò yege. Kí ni mo lè ṣe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ẹ ó rí ohun tí kò yege, ìdí rẹ̀, àti bí ẹ ṣe lè ṣàtúnṣe rẹ̀."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ìgbà wo ni a ń san owó tẹ́tẹ́ tó jẹ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nígbà tí ilé iṣẹ́ tẹ́tẹ́ bá fìdí tíkẹ́ẹ̀tì múlẹ̀. Lẹ́yìn náà ṣọ́ọ̀bù yóò san owó fún yín lẹ́ẹ̀kan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ẹnì kan ń lo orúkọ tàbí ìdánimọ̀ mi. Kí ni kí n ṣe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ẹ fi tó wa létí lórí ojú ìwé ààbò. Bí ẹnì kan bá ti wọ àkáǹtì yín, ẹ tì í pa."
+   }
   }
  ]
 }

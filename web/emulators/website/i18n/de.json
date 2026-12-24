@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "d94dfc8a641beeaea289d48dd02314aab4127d8fee08d679d3b5f8cf08abdf5d",
+ "source_sha256": "6b1c8958bb1380168af18bd70ee7f621932415c39b3f3e9c1785e13d8dd62c53",
  "texts": {
   "seo_desc_www-about": "LynkOmni hilft Ihnen, Ihr Geschäft, Ihr Geld und Ihr Leben zu führen, alles in einer App, online oder offline. Von CruxOmni Group.",
   "seo_desc_www-ads": "Anzeigen passen hier zum Thema des Bildschirms, niemals zur Person davor.",
@@ -526,6 +526,7 @@
   "ws_val6": "Perfektion ist der Maßstab.",
   "ws_val6_text": "Wir messen jedes Detail am Niveau der besten Unternehmen der Welt. Wir beheben Fehler, bevor jemand danach fragen muss, und liefern nie etwas aus, das wir nicht stolz zeigen würden.",
   "ws_year": "{price} pro Jahr",
-  "ws_yearly": "Jährlich"
+  "ws_yearly": "Jährlich",
+  "ws_ck_easy_reading": "Ob die Hilfe Satz für Satz angezeigt wird"
  }
 }

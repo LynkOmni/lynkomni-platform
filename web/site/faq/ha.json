@@ -106,6 +106,134 @@
     "@type": "Answer",
     "text": "Buɗe tambaya a nan ka zaɓi Har yanzu ina bukatar taimako. Abin da ka tambaya da abin da ka karanta suna tafiya tare da kai."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Yaya zan haɗu da mai saye ko mai sayarwa lafiya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ku haɗu da rana a wurin jama’a mai cunkoso, kuma ku duba kayan kafin ku biya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Yaya zan gane aikin bogi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mai ɗaukar aiki na gaske ba ya taɓa neman ka biya kafin ka sami aiki."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Yaya zan yi hayar gida lafiya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Duba gidan kuma tabbatar da mai shi kafin ka biya komai."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Yaya zan riƙe caca cikin iko?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yanke shawara kafin ka fara nawa ne kuɗi da lokacin da za ka iya rasawa, kuma ka tsaya idan ka kai can."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ina kuɗina yake?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buɗe Bibiya. Tana nuna matakin da biyanka ko musayarka ta kai."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Zan iya kawo bayanaina daga wani tsari?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "I. Aika fayil, kuma rahoto zai nuna abin da za a gyara kafin a adana komai."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wani zai iya ganin yadda na kaɗa ƙuri’a?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Babu wanda zai gani. An kulle zaɓinka a na’urarka tun kafin a tura shi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mutum zai iya sake duba hukunci game da ni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "I. Wanda bai shiga cikin hukuncin ba zai amsa maka."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Me ya sa nake ganin talla?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Talla tana taimakawa wajen biyan shirin kyauta. Shirin da ake biya ba shi da talla."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wa zai iya ganin inda nake?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mutanen da ka raba da su kawai, na tsawon lokacin da ka zaɓa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Yaya zan samu sarari a wayata?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buɗe Ma’ajiya a manhajar ka cire ayyukan da ba ka amfani da su."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Shin wannan imel daga LynkOmni ne da gaske?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni ba ya taɓa neman kalmar sirri, PIN ko lambobinka a cikin saƙo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Yaya LynkAssist yake aiki?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yana amsawa daga taimakon LynkOmni da bayanan da kake da su, kuma yana faɗin yadda ya tabbata."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wani bincike game da ni bai yi nasara ba. Me zan yi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Za ka ga abin da bai yi nasara ba, dalili, da yadda za a gyara."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Yaushe ake biyan caca da ta ci?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Idan kamfanin caca ya tabbatar da tikiti. Sai shagon ya biya ka sau ɗaya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Wani yana amfani da sunana ko katin shaidata. Me zan yi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kai rahoto a shafin tsaro. Idan wani ya shiga asusunka, kulle shi."
+   }
   }
  ]
 }

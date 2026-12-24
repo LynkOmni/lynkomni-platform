@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "d94dfc8a641beeaea289d48dd02314aab4127d8fee08d679d3b5f8cf08abdf5d",
+ "source_sha256": "6b1c8958bb1380168af18bd70ee7f621932415c39b3f3e9c1785e13d8dd62c53",
  "texts": {
   "seo_desc_www-about": "LynkOmni vous aide à gérer votre entreprise, votre argent et votre vie, depuis une seule application, en ligne ou hors ligne. Créé par CruxOmni Group.",
   "seo_desc_www-ads": "Ici, les publicités correspondent au sujet de l'écran, jamais à la personne qui le regarde.",
@@ -526,6 +526,7 @@
   "ws_val6": "La perfection est la norme.",
   "ws_val6_text": "Nous tenons chaque détail au niveau des meilleures entreprises du monde. Nous corrigeons ce qui ne va pas avant que quiconque ait à le demander, et nous ne livrons jamais ce que nous ne serions pas fiers de montrer.",
   "ws_year": "{price} par an",
-  "ws_yearly": "Annuel"
+  "ws_yearly": "Annuel",
+  "ws_ck_easy_reading": "Si l'aide s'affiche une phrase à la fois"
  }
 }

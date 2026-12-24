@@ -36,8 +36,8 @@ except ImportError:          # pragma: no cover
 
 SETTLE = "() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))"
 SIZE_CONTROLS = ("#cSize", "#cView")                 # the emulator panel's size or view choice, where an emulator has one
-PANELS = ("first", "search", "help", "account", "sync", "bell")
-SHELL_OVERLAYS = ("launcher", "account", "globe", "search", "help", "bell", "sync")
+PANELS = ("first", "search", "help", "explain", "article", "account", "sync", "bell")
+SHELL_OVERLAYS = ("launcher", "account", "globe", "search", "help", "explain", "article", "bell", "sync")
 
 VISIBLE = """const shown = (e) => { if (!e || !e.getClientRects().length) return false; const cs = getComputedStyle(e);
   return cs.display !== 'none' && cs.visibility !== 'hidden'; };

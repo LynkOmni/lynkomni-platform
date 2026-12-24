@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "5b435da1513a4b98e47efa8fac25fc790dee61d7e5b7d63878a4ae8f150df2d6",
+ "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
  "texts": {
   "account_menu": "Asusu",
   "action_add": "Ƙara na farko",
@@ -1470,6 +1470,17 @@
   "emk_em_motion_dispatch_desk": "Teburin tura aiki",
   "emk_em_sentry_control_room": "Ɗakin kula",
   "emk_em_motion_tracker_phone": "Manhajar bibiya",
-  "ppl_at_id_twice": "An riga an yi rajistar wannan takardar shaida a nan. Kowane mutum yana da rikodi ɗaya kawai."
+  "ppl_at_id_twice": "An riga an yi rajistar wannan takardar shaida a nan. Kowane mutum yana da rikodi ɗaya kawai.",
+  "ra_none": "Wannan na’ura ba ta da murya ga wannan harshe.",
+  "ra_read": "Karanta da ƙarfi",
+  "ra_stop": "Dakatar da karatu",
+  "ex_title": "A wannan allon",
+  "ex_tap": "Zaɓi layi don ganin inda yake. Ba a danna komai ba.",
+  "ex_press": "Za ka iya danna",
+  "ex_fill": "Za ka iya cikawa ko zaɓa",
+  "ex_more": "da ƙarin {n}",
+  "ex_off": "Babu shi yanzu: {why}",
+  "ex_none": "Babu abin dannawa a wannan allon.",
+  "ra_easy": "Karatu mai sauƙi"
  }
 }

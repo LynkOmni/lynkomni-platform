@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "5b435da1513a4b98e47efa8fac25fc790dee61d7e5b7d63878a4ae8f150df2d6",
+ "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
  "texts": {
   "account_menu": "Àkáǹtì",
   "action_add": "Ṣàfikún àkọ́kọ́",
@@ -1470,6 +1470,17 @@
   "emk_em_motion_dispatch_desk": "Tábìlì ìfiránṣẹ́",
   "emk_em_sentry_control_room": "Yàrá ìṣàkóso",
   "emk_em_motion_tracker_phone": "Áàpù ìtọpinpin",
-  "ppl_at_id_twice": "A ti forúkọ ìwé ìdánimọ̀ yìí sílẹ̀ níbí tẹ́lẹ̀. Ẹnì kọ̀ọ̀kan ní àkọsílẹ̀ kan ṣoṣo."
+  "ppl_at_id_twice": "A ti forúkọ ìwé ìdánimọ̀ yìí sílẹ̀ níbí tẹ́lẹ̀. Ẹnì kọ̀ọ̀kan ní àkọsílẹ̀ kan ṣoṣo.",
+  "ra_none": "Ẹ̀rọ yìí kò ní ohùn fún èdè yìí.",
+  "ra_read": "Kà á sókè",
+  "ra_stop": "Dá kíkà dúró",
+  "ex_title": "Lórí ojú ìwòye yìí",
+  "ex_tap": "Ẹ yan ìlà kan láti rí ibi tí ó wà. A kò ní tẹ ohunkóhun.",
+  "ex_press": "Ẹ lè tẹ",
+  "ex_fill": "Ẹ lè kún tàbí yan",
+  "ex_more": "àti {n} míràn",
+  "ex_off": "Kò sí báyìí: {why}",
+  "ex_none": "Kò sí ohun tí ẹ máa tẹ̀ lórí ojú ìwòye yìí.",
+  "ra_easy": "Kíkà tó rọrùn"
  }
 }

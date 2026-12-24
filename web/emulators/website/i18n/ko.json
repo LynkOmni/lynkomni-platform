@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "d94dfc8a641beeaea289d48dd02314aab4127d8fee08d679d3b5f8cf08abdf5d",
+ "source_sha256": "6b1c8958bb1380168af18bd70ee7f621932415c39b3f3e9c1785e13d8dd62c53",
  "texts": {
   "seo_desc_www-about": "LynkOmni는 하나의 앱으로 사업, 돈, 생활을 온라인이든 오프라인이든 관리하도록 돕습니다. CruxOmni Group이 만듭니다.",
   "seo_desc_www-ads": "이곳의 광고는 화면의 주제에 맞춰지며, 보는 사람에게 맞춰지는 일은 절대 없습니다.",
@@ -526,6 +526,7 @@
   "ws_val6": "완벽이 기준입니다.",
   "ws_val6_text": "우리는 모든 세부 사항을 세계 최고 기업의 수준으로 유지합니다. 누가 요청하기 전에 잘못을 바로잡고, 자랑스럽게 보여 줄 수 없는 것은 절대 내놓지 않습니다.",
   "ws_year": "연 {price}",
-  "ws_yearly": "연간"
+  "ws_yearly": "연간",
+  "ws_ck_easy_reading": "도움말을 한 문장씩 표시할지 여부"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "5b435da1513a4b98e47efa8fac25fc790dee61d7e5b7d63878a4ae8f150df2d6",
+ "source_sha256": "8e7a993f50e9698fd02b98d64dca1f4a0fce2a6eff1257c13713fb5b09a2b7d7",
  "texts": {
   "account_menu": "መለያ",
   "action_add": "የመጀመሪያውን ያክሉ",
@@ -1470,6 +1470,17 @@
   "emk_em_motion_dispatch_desk": "የስምሪት ዴስክ",
   "emk_em_sentry_control_room": "መቆጣጠሪያ ክፍል",
   "emk_em_motion_tracker_phone": "የመከታተያ መተግበሪያ",
-  "ppl_at_id_twice": "ይህ መታወቂያ እዚህ አስቀድሞ ተመዝግቧል። እያንዳንዱ ሰው አንድ መዝገብ ብቻ አለው።"
+  "ppl_at_id_twice": "ይህ መታወቂያ እዚህ አስቀድሞ ተመዝግቧል። እያንዳንዱ ሰው አንድ መዝገብ ብቻ አለው።",
+  "ra_none": "ይህ መሣሪያ ለዚህ ቋንቋ ድምፅ የለውም።",
+  "ra_read": "ጮክ ብለህ አንብብ",
+  "ra_stop": "ማንበብ አቁም",
+  "ex_title": "በዚህ ማያ ገጽ ላይ",
+  "ex_tap": "የት እንዳለ ለማየት መስመር ይምረጡ። ምንም አይጫንም።",
+  "ex_press": "መጫን የሚችሉት",
+  "ex_fill": "መሙላት ወይም መምረጥ የሚችሉት",
+  "ex_more": "እና ሌሎች {n}",
+  "ex_off": "አሁን አይገኝም፦ {why}",
+  "ex_none": "በዚህ ማያ ገጽ ላይ የሚጫን ነገር የለም።",
+  "ra_easy": "ቀላል ንባብ"
  }
 }
