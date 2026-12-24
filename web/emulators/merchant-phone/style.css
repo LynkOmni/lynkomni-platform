@@ -351,3 +351,4 @@ button, input, select { font: inherit; color: inherit; }
 .ms input[type="date"].text { appearance: none; }
 .ol-qr { display: block; inline-size: min(220px, 70%); padding: 8px; background: var(--bg-surface); color: var(--text-primary); border-radius: var(--radius-small); } .ol-qr .qr-code { display: block; inline-size: 100%; block-size: auto; } .ol-qr .qr-bg { fill: var(--bg-surface); }
 .ms .ck-r { flex-wrap: wrap; } .ms .ck-r .main { flex: 1 1 11rem; } .ms .ck-r button { flex: 0 1 auto; inline-size: auto; white-space: normal; }
+.ms-lines .kv { flex-wrap: wrap; } .ms-lines .kv > strong { min-inline-size: 0; overflow-wrap: anywhere; }
