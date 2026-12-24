@@ -242,8 +242,8 @@
   "control-center": {
    "first_tap": "[data-act=\"pin:2\"]",
    "root": "#screen",
-   "file_kb": 1800,
-   "file_kb_reason": "New in build section 12 (lane M2): LynkOmni's own Control Center with the feedback engine and desk, the staff PIN and Back and Forward, in all 51 languages; a real page downloads one language at a time."
+   "file_kb": 1830,
+   "file_kb_reason": "Raised from 1800 to 1830 KB on 24 December 2026 (build section 12, tables 103.9 and 106.9): the review of display names and pictures, with its 38 words in all 51 language packs. A real page downloads one language at a time. First-screen and tap budgets are unchanged. New in build section 12 (lane M2): LynkOmni's own Control Center with the feedback engine and desk, the staff PIN and Back and Forward, in all 51 languages; a real page downloads one language at a time."
   },
   "guard-gate-post": {
    "first_tap": "[data-act=\"pin:1\"]",

@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "agreed": "2026-12-24 (build section 12, lane M2; REAL NAME UPDATE, master blueprint 103 and table 103.9; PROFILE AND BRAND UPDATE 106 and table 106.9)",
+ "rule": "A person at LynkOmni looks at every picture and display name that was reported, that a scan or a word check could not decide, or whose owner asked for a check. A computer never decides and nobody is ever banned by a word list. The desk gives the one due first; nobody looks at one about themselves, one they decided before or someone they know. The reviewer sees the picture or the name with its @username, why it is here and, for a name, its earlier names; never the legal name and never who reported it. A report is never an accusation. The owner is told what was decided and why, and may ask once for another look, which a different person answers; a refused picture stays hidden and is kept only until then. A name that may not stay gives way to the earlier one that was fine, or to the @username, until its owner chooses another; that change never counts toward the limit. A sign that a child or a person is in danger goes to LynkSafety at once and the picture stays hidden and kept. The same reason, once answered, does not open the case again until enough other people report it. The numbers are working values.",
+ "roles": {"look": ["check_lead", "check_reviewer"], "lead": ["check_lead", "owner"]},
+ "kinds": ["picture", "name"],
+ "why": {
+  "asked": {"for": ["picture"], "hours": 24, "hide": true, "what": "The owner asked for a check"},
+  "held": {"for": ["picture"], "hours": 24, "hide": true, "what": "The safety scan could not decide"},
+  "harmful": {"for": ["picture", "name"], "hours": 24, "hide": true, "what": "Reported as harmful"},
+  "adult": {"for": ["picture"], "hours": 24, "hide": true, "what": "Reported as not for everyone to see"},
+  "copies": {"for": ["picture", "name"], "hours": 24, "hide": true, "what": "Reported as copying a brand or someone else"},
+  "not_theirs": {"for": ["picture"], "hours": 72, "hide": false, "what": "Reported as someone else's picture"},
+  "doubtful": {"for": ["name"], "hours": 24, "hide": false, "what": "The word check was not sure"},
+  "other": {"for": ["picture", "name"], "hours": 72, "hide": false, "what": "Reported for another reason"}
+ },
+ "hide_note": "Only a picture is ever hidden before a person has looked. A name keeps showing until then, because an account always needs a name.",
+ "hide_after_people": 3,
+ "reopen_after_people": 5,
+ "outcomes": {
+  "fine": {"picture": ["allowed", "own"], "name": ["allowed", "own"]},
+  "not_fine": {"picture": ["harmful", "adult", "copies", "not_theirs", "rules"], "name": ["harmful", "copies"]}
+ },
+ "danger": ["child", "danger"],
+ "hold_minutes": 30,
+ "day_limit": 60,
+ "again_days": 183,
+ "again_note": "The same time as LynkSafety's own appeals (catalog/safety.v1.json appeal.days)."
+}

@@ -35,8 +35,13 @@ import type { CtCase, CtRow, CtYear } from "../../../ts/src/checktrust.js";
 import { checkTrustAct, checkTrustHtml, checkTrustInput, newCtvView } from "../../../ts/src/checktrustview.js";
 import type { CtvData, CtvLook } from "../../../ts/src/checktrustview.js";
 
+import { LookDesk } from "../../../ts/src/lookreview.js";
+import { lookReviewAct, lookReviewHtml, lookReviewInput, newLrvView } from "../../../ts/src/lookreviewview.js";
+import type { LrvLook, LrvSeen } from "../../../ts/src/lookreviewview.js";
+import { tokens } from "../../../ts/src/tokens.js";
+
 declare const DATA: Build;
-const STAGES = ["signed_in", "lock_screen", "duress", "ideas_to_check", "idea_open", "idea_done", "ratings", "rating_drop", "many_reports", "week", "nothing_yet", "names", "searches", "all_is_fine", "something_fell", "answers_to_read", "answer_could_harm", "scores_got_worse", "switched_off", "next_check", "check_open", "check_training", "checks_board", "fairness", "regulator_view", "report_draft", "report_public"] as const;
+const STAGES = ["signed_in", "lock_screen", "duress", "ideas_to_check", "idea_open", "idea_done", "ratings", "rating_drop", "many_reports", "week", "nothing_yet", "names", "searches", "all_is_fine", "something_fell", "answers_to_read", "answer_could_harm", "scores_got_worse", "switched_off", "next_check", "check_open", "check_training", "checks_board", "fairness", "regulator_view", "report_draft", "report_public", "picture_reported", "name_reported", "another_look", "looks_waiting"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage } = { online: true, fail: false, type: "shop", tier: "max", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "ideas_to_check" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -130,10 +135,28 @@ function trust(k: Stage): CtvData {
   if (k === "report_public") d.reports.public.push({ report: ctReport(2026, x), edition: 1, reason: "", day: Math.floor(AT / 1440) }); else d.reports.drafts[2026] = { report: ctReport(2026, x), edition: 1, reason: "", yes: [] };
   return d;
 }
+/** Names and pictures people reported (samples; services/look_review.py in real use). The picture is drawn here from the design tokens. */
+const LOOK_STAGE: Partial<Record<Stage, string>> = { picture_reported: "sami", name_reported: "sami", another_look: "eva", looks_waiting: "ada" };
+let LK = new LookDesk({}), LKV = newLrvView();
+function samplePicture(): string {
+  const c = document.createElement("canvas"); c.width = c.height = 480; const g = c.getContext("2d"); if (!g) return "";
+  const k = tokens.light; g.fillStyle = k["accent-booking"]; g.fillRect(0, 0, 480, 480); g.fillStyle = k["accent-exchange"]; g.beginPath(); g.arc(240, 210, 130, 0, Math.PI * 2); g.fill();
+  g.fillStyle = k["bg-surface"]; g.fillRect(60, 372, 360, 60); g.fillStyle = k["text-primary"]; g.font = "700 40px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("-50%", 240, 404); return c.toDataURL("image/png");
+}
+const seen = (id: string): LrvSeen => (id.startsWith("name:") ? { name: "Kivu Bank", username: "kivu.bank.help", earlier: ["Eric K", "Kivu Bank Team"] } : { of: "product_photo", src: samplePicture(), found: ["text"] });
+const lklook = (): LrvLook => ({ t, esc, lang: C.locale(), when: clook().when, seen });
+function looks(k: Stage): LookDesk {
+  const d = new LookDesk({ ada: "check_lead", sami: "check_reviewer", lin: "check_reviewer", eva: "check_reviewer", ola: "owner" });
+  if (k !== "name_reported") d.tell("P-3301", "picture", "asked", AT - 700, "", "m1"), d.tell("P-3301", "picture", "copies", AT - 600, "z", "m1");
+  d.tell("name:p7", "name", "copies", AT - 300, "a", "p7"); d.tell("name:p7", "name", "copies", AT - 200, "b", "p7"); d.tell("P-3318", "picture", "not_theirs", AT - 100, "c", "m2");
+  if (k === "another_look") { d.next("sami", AT - 60); d.decide("sami", "P-3301", "not_fine", "rules", "ok", AT - 50); d.again("P-3301", "m1", AT - 3_000); }
+  if (k === "another_look") for (const id of ["name:p7", "P-3318"]) d.drop(id);
+  const who = LOOK_STAGE[k]; if (who && who !== "ada") d.next(who, AT); return d;
+}
 const ASSIST_STAGE: Partial<Record<Stage, true>> = { answers_to_read: true, answer_could_harm: true, scores_got_worse: true, switched_off: true };
 /** Sample ideas and ratings up to a stage, made by the engine's own steps. */
 function stage(k: Stage): void {
-  S.stage = k; D = team(); Object.assign(V, newCcView(V.me)); CASES = null; DATA2 = totals(k); PART = k === "names" ? "names" : k === "searches" ? "finds" : k === "all_is_fine" || k === "something_fell" ? "health" : k in ASSIST_STAGE ? "assist" : k in CHECK_STAGE ? "checks" : k in TRUST_STAGE ? "trust" : "feedback"; AQ = quality(k); CD = checks(k); CDV = newCrView(); TR = trust(k); TRV = newCtvView(); AQV = newAqView(DATA.packOrder); if (k === "nothing_yet") { DATA2 = { names: [], finds: [], rows: [], min: 5 }; return; }
+  S.stage = k; D = team(); Object.assign(V, newCcView(V.me)); CASES = null; DATA2 = totals(k); PART = k === "names" ? "names" : k === "searches" ? "finds" : k === "all_is_fine" || k === "something_fell" ? "health" : k in ASSIST_STAGE ? "assist" : k in CHECK_STAGE ? "checks" : k in LOOK_STAGE ? "looks" : k in TRUST_STAGE ? "trust" : "feedback"; AQ = quality(k); CD = checks(k); CDV = newCrView(); LK = looks(k); LKV = newLrvView(); TR = trust(k); TRV = newCtvView(); AQV = newAqView(DATA.packOrder); if (k === "nothing_yet") { DATA2 = { names: [], finds: [], rows: [], min: 5 }; return; }
   CASES = { n: 38, average100: 442 };
   const idea = (key: string, service: string, kind: IdKind, country: string, daysAgo: number, votes: number, path: IdStatus[] = [], check = false): string => {
     const at = NOW - daysAgo * DAYMS, r = D.suggest(`p-${key}`, { kind, service, title: t(key), text: "", lang: S.lang, country, public: true }, at), id = r.ok && "id" in r.value ? r.value.id : "";
@@ -162,6 +185,7 @@ function act(a: string): void {
   const p = cpAct(role(), a); if (p) { PART = p; V.msg = null; draw(); return; }
   if (PART === "assist" && !GATE.limited && qualityAct(AQ, AQV, qlook(), GATE.me()?.person ?? "", role(), S.online, NOW, a, (answer, reason) => { TOLD.push({ answer, reason }); LOG.emit("assist.answer_read", { answer, verdict: reason }, "server"); })) { if (/^aq:o/.test(a) && AQV.msg?.level === "success") LOG.emit("assist.switched", { on: a.startsWith("aq:on") }, "server"); draw(); return; }
   if (PART === "checks" && !GATE.limited && checkDeskAct(CD, CDV, t, GATE.me()?.person ?? "", S.online, AT, LESSONS, a)) { if (a === "crv:decide" && CDV.msg?.level === "success") LOG.emit("check.desk_decided", {}, "server"); draw(); return; }
+  if (PART === "looks" && !GATE.limited && lookReviewAct(LK, LKV, t, GATE.me()?.person ?? "", S.online, AT, a, (type, payload) => LOG.emit(type, payload, "server"))) { draw(); return; }
   if (PART === "trust" && !GATE.limited && checkTrustAct(TR, TRV, t, { person: GATE.me()?.person ?? "", role: role() }, S.online, AT, a, (type, payload) => LOG.emit(type, payload, "server"))) { draw(); return; }
   const n = D.events.length;
   if (!ccDeskAct(D, V, t, S.online, NOW, a)) return;
@@ -174,7 +198,7 @@ function screen(): string {
   const wrap = (body: string): string => `${head}<main class="hub-main" id="main" tabindex="-1">${GATE.whoRow()}<div data-wait-area data-shape="list" class="cc-desk">${body}</div></main>`;
   if (GATE.limited) return wrap(ccDeskHtml(QUIET, look(), newCcView("ben"), NOW, null));
   signedIn(); { const mine = cpParts(role()); if (!mine.includes(PART)) PART = mine[0] ?? "feedback"; }
-  const L = plook(); return wrap(`${cpBarHtml(L, role(), PART)}${PART === "names" ? cpNamesHtml(L, DATA2) : PART === "finds" ? cpFindsHtml(L, DATA2) : PART === "health" ? cpHealthHtml(L, DATA2) : PART === "checks" ? checkDeskHtml(CD, clook(), CDV, GATE.me()?.person ?? "", role(), AT, LESSONS) : PART === "trust" ? checkTrustHtml(trlook(), TR, TRV, role(), AT) : PART === "assist" ? qualityDeskHtml(AQ, qlook(), AQV, GATE.me()?.person ?? "", role()) : ccDeskHtml(D, look(), V, NOW, CASES)}`);
+  const L = plook(); return wrap(`${cpBarHtml(L, role(), PART)}${PART === "names" ? cpNamesHtml(L, DATA2) : PART === "finds" ? cpFindsHtml(L, DATA2) : PART === "health" ? cpHealthHtml(L, DATA2) : PART === "checks" ? checkDeskHtml(CD, clook(), CDV, GATE.me()?.person ?? "", role(), AT, LESSONS) : PART === "looks" ? lookReviewHtml(LK, lklook(), LKV, GATE.me()?.person ?? "", role(), AT) : PART === "trust" ? checkTrustHtml(trlook(), TR, TRV, role(), AT) : PART === "assist" ? qualityDeskHtml(AQ, qlook(), AQV, GATE.me()?.person ?? "", role()) : ccDeskHtml(D, look(), V, NOW, CASES)}`);
 }
 function draw(): void {
   const el = $("#screen"); DM.apply(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
@@ -191,7 +215,7 @@ function panel(): void {
   stateButtons($("#stateButtons"), STAGES, (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); GATE.open = false; draw(); return; }
     // a part that belongs to one role asks for that person's PIN; any other page asks for Noor's again
-    const whose = (x: string): string => (x === "all_is_fine" || x === "something_fell" ? "ola" : x in ASSIST_STAGE ? "mina" : CHECK_STAGE[x as Stage] ?? TRUST_STAGE[x as Stage] ?? "noor"), swap = k !== "signed_in" && whose(k) !== (GATE.me()?.person ?? GATE.who) && (whose(k) !== "noor" || whose(S.stage) !== "noor"); if (swap) GATE.lockNow();
+    const whose = (x: string): string => (x === "all_is_fine" || x === "something_fell" ? "ola" : x in ASSIST_STAGE ? "mina" : CHECK_STAGE[x as Stage] ?? TRUST_STAGE[x as Stage] ?? LOOK_STAGE[x as Stage] ?? "noor"), swap = k !== "signed_in" && whose(k) !== (GATE.me()?.person ?? GATE.who) && (whose(k) !== "noor" || whose(S.stage) !== "noor"); if (swap) GATE.lockNow();
     if (k !== "signed_in") stage(k as Stage);
     if (swap) { GATE.open = false; GATE.who = whose(k); }
     GATE.goAfterPin(() => draw()); draw();                                            // the PIN is never skipped
@@ -217,9 +241,9 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? ""; stage("ideas_to_check"); panel(); draw(); startTrail();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
-  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k && i.tagName === "INPUT" && !qualityInput(AQV, k, i.value) && !checkDeskInput(CDV, k, i.value, i.checked) && !checkTrustInput(TRV, k, i.value)) ccDeskInput(D, V, NOW, k, i.value); });
+  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k && i.tagName === "INPUT" && !qualityInput(AQV, k, i.value) && !lookReviewInput(LKV, k, i.value) && !checkDeskInput(CDV, k, i.value, i.checked) && !checkTrustInput(TRV, k, i.value)) ccDeskInput(D, V, NOW, k, i.value); });
   document.addEventListener("keydown", (e) => { GATE.key(e); });
-  document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement, k = i.dataset?.["in"]; if (k && i.tagName === "SELECT" && !checkTrustInput(TRV, k, i.value) && (qualityInput(AQV, k, i.value) || checkDeskInput(CDV, k, i.value) || ccDeskInput(D, V, NOW, k, i.value)) === "chosen") draw(); });
+  document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement, k = i.dataset?.["in"]; if (k && i.tagName === "SELECT" && !checkTrustInput(TRV, k, i.value) && (lookReviewInput(LKV, k, i.value) || qualityInput(AQV, k, i.value) || checkDeskInput(CDV, k, i.value) || ccDeskInput(D, V, NOW, k, i.value)) === "chosen") draw(); });
   $("#panel").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["ctl"] === "version") { DM.version = el.value === "touch" ? "touch" : "non_touch"; panel(); draw(); return; } const lang = S.lang; if (panelChange(el as unknown as HTMLSelectElement, S, DATA)) panel(); if (S.lang !== lang) stage(S.stage); draw(); });
   window.setInterval(() => { if (GATE.tick()) draw(); }, 1000);
   fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 1180);

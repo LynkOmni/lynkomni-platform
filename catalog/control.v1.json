@@ -8,6 +8,7 @@
   "feedback": ["owner", "feedback_lead", "feedback_staff"],
   "finds": ["owner", "feedback_lead", "feedback_staff"],
   "health": ["owner"],
+  "looks": ["owner", "check_lead", "check_reviewer"],
   "names": ["owner", "feedback_lead", "feedback_staff"],
   "trust": ["owner", "check_lead", "legal_reviewer", "fairness_reviewer"]
  },

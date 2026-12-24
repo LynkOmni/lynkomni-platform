@@ -108,6 +108,8 @@ class Platform(_Base):
         s.notifier = Notifier()                               # the one message engine (catalog/messages.v1.json)
         s.notifier.on_state = lambda line, state, channel: s.c.store.append(line["business"] or line["person"], "server", "notification.state",
                                                                             {"nid": line["nid"], "kind": line["kind"], "state": state, "channel": channel})
+        from services.look_review import LookReview
+        s.look_review = LookReview(s)                         # the staff review of display names and pictures (build section 12, tables 103.9 and 106.9)
         s.attendance = Attendance(s.cloud, s, s.notifier, SandboxPeopleMessages())   # LynkAttend in full (build section 3B)
         from people.queue import Queue
         s.queue = Queue(s.cloud, s, s.notifier, SandboxPeopleMessages())             # LynkQueue in full (build section 3B)

@@ -3636,6 +3636,82 @@
    "actions": [],
    "build_section": 7,
    "note": "LynkCart: a subscription's next payment, a few days before, or why it is held"
+  },
+  {
+   "id": "picture_may_show",
+   "area": "account",
+   "trigger": "look.decided",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "A person at LynkOmni looked: the picture shows. Sent only when its owner was waiting (asked for a check, a scan held it, or another look)."
+  },
+  {
+   "id": "picture_hidden",
+   "area": "account",
+   "trigger": "look.decided",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "A person at LynkOmni decided the picture may not show, with the reason in words and how to ask once for another look (catalog/look-review.v1.json again_days)."
+  },
+  {
+   "id": "name_not_used",
+   "area": "account",
+   "trigger": "look.decided",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "A person at LynkOmni decided the display name may not stay, with the reason, what shows meanwhile, and how to choose another or ask once for another look."
+  },
+  {
+   "id": "name_may_stay",
+   "area": "account",
+   "trigger": "look.decided",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 12,
+   "note": "Another person looked again and the display name may stay after all."
   }
  ],
  "system": {
