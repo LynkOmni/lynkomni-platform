@@ -1,0 +1,29 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ar",
+ "native": "العربية",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "الإنذارات",
+  "gwl_k_crash": "اصطدام",
+  "gwl_k_custody": "ختم مكسور",
+  "gwl_k_other": "إنذار",
+  "gwl_k_tamper": "عبث",
+  "gwl_k_theft": "سرقة محتملة",
+  "gwl_k_urgent": "عاجل: مطلوب من غرفة المراقبة التدخل",
+  "gwl_more": "إنذارات أخرى: {n}",
+  "gwl_n_taken": "قيد المعالجة: {n}",
+  "gwl_n_waiting": "في الانتظار: {n}",
+  "gwl_nobody": "لم يتولّها أحد بعد",
+  "gwl_old": "غير محدَّث. آخر الأخبار عند {time}.",
+  "gwl_quiet": "لا توجد إنذارات مفتوحة",
+  "gwl_rule": "الإنذار ليس اتهامًا أبدًا.",
+  "gwl_since": "منذ {time}",
+  "gwl_taken": "قيد المعالجة",
+  "gwl_truck": "الشاحنة {n}",
+  "gwl_van": "الشاحنة الصغيرة {n}",
+  "title": "جدار مراقبة LynkSentry"
+ }
+}

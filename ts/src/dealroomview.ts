@@ -107,8 +107,10 @@ export class DrView {
   // ---- the sample: entered through the same actions, on a sandbox provider ---------------------------------------------------------
   private loadSample(): void {
     const P = this.P, me = "u-amina"; P.loadSample(); this.sampleOn = true; P.who = me;
-    const X = this.X, D = P.deals, a = D.deal(1)!, crm = D.crm, c = crm.contactsAt(a.account)[0]!, day = (n: number): string => new Date(Date.parse(`${this.c.today}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
-    D.open({ name: `${crm.account(a.account)?.name ?? ""} devices`, account: a.account, pipeline: "P1", amount: 9_600_000, currency: a.currency, close: a.close, owner: me }, me);
+    // Deals may be there already (another sample, or the business's own): the room is shown on one whose customer has a contact.
+    const X = this.X, D = P.deals, crm = D.crm, a = D.deals.find((d) => crm.contactsAt(d.account).length) ?? D.deals[0], c = a && crm.contactsAt(a.account)[0]; if (!a || !c) return;
+    const day = (n: number): string => new Date(Date.parse(`${this.c.today}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+    D.open({ name: `${crm.account(a.account)?.name ?? ""} devices`, account: a.account, pipeline: a.pipeline, amount: 9_600_000, currency: a.currency, close: a.close, owner: me }, me);
     X.note(a.id, this.t("dr_hint_note"), [me], "u-jean"); X.task(a.id, { text: this.t("pl_hint_step"), owner: me, due: day(3) }, "u-jean"); X.task(a.id, { text: this.t("dr_hint_meeting"), owner: "u-jean", due: day(5) }, me);
     X.plan(a.id, { title: this.t("dr_hint_meeting"), at: `${day(2)}T09:00Z`, minutes: 45, contacts: [c.id] }, me);
     const q = X.ask(me, "calendar", me); if (q.ok) this.sampleYes(q.id!);

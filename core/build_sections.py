@@ -43,3 +43,11 @@ def tally(n):
     """(parts done, parts with work) for section n."""
     work = [r for _, _, r in parts(n) if not r.get("nothing")]
     return sum(1 for r in work if str(n) in r.get("done", {})), len(work)
+
+
+def built(family):
+    """True when a product can really be used: its home section in the one build order (catalog/universal.v1.json home_sections) is locked. The
+    last section only takes finished services into the app stores, so a product whose home it is was built in the sections before it."""
+    with open(os.path.join(_ROOT, "catalog", "universal.v1.json"), encoding="utf-8") as f:
+        home = json.load(f)["home_sections"].get(family)
+    return home is not None and (home == str(ORDER[-1]) or status(home) == "locked")

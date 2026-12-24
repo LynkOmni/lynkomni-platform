@@ -2,9 +2,11 @@
 time, or their own staff rider. Proof of delivery is a code or a photo of the parcel, never of a person. LynkOmni never employs
 riders. The partner's price is shown before booking and paid to the partner through the licensed provider; the partner pays
 LynkOmni 10% of the delivery fee on deliveries it matched (billing SERVICE_FEES delivery_share_bps; blueprint 104.7). Partners are SANDBOX adapters behind
-DeliveryPartner (provider ledger: delivery_partners). Pickup uses the same codes as the LynkPOS collection point."""
+DeliveryPartner (provider ledger: delivery_partners), and only a company or rider checked in full gets an order (services/deliverers.py,
+blueprint 104.8); a partner's delivery is Delivered only on the customer's own hand-over code, with five tries. Pickup uses the same codes as the LynkPOS collection point."""
 import hashlib, secrets, time
 
+from core.secrethash import code_hash, code_matches
 from contract.tools.validate_contract import uuid7
 from services import billing
 
@@ -33,7 +35,8 @@ class Deliveries:
         s.cloud, s.p, s.db, s.partners = cloud, platform, platform.c.store.db, {}
         s.db.executescript("""
         create table if not exists dl(delivery_id text primary key, merchant text, order_id text, partner text, own_rider int, price int, currency text, state text, reference text, code_hash text, month text, created real);
-        create table if not exists dl_riders(merchant text, rider text, primary key(merchant, rider));""")
+        create table if not exists dl_riders(merchant text, rider text, primary key(merchant, rider));
+        create table if not exists dl_ride(delivery_id text primary key, rider text, wrong int not null default 0);""")
     def add_partner(s, partner_id, gateway): s.partners[partner_id] = gateway
     def _ent(s, merchant):
         b = billing.Billing(s.p.c)
@@ -50,8 +53,8 @@ class Deliveries:
         s.db.execute("insert or ignore into dl_riders(merchant, rider) values(?,?)", (merchant, rider))
     def riders(s, merchant): return [r[0] for r in s.db.execute("select rider from dl_riders where merchant=?", (merchant,))]
     # ---- quotes: several partners, cheapest or fastest, on Pro and Max (per outlet on Max)
-    def quotes(s, merchant, order, prefer="cheapest"):
-        qs = [{"partner_id": pid, **gw.quote(order)} for pid, gw in s.partners.items()]
+    def quotes(s, merchant, order, prefer="cheapest", now=None):
+        qs = [{"partner_id": pid, **gw.quote(order)} for pid, gw in s.partners.items() if s.p.deliverers.may_deliver(pid, now)]
         if not s._ent(merchant)["delivery_routing"]: return qs[:1]
         return sorted(qs, key=lambda q: q["price"] if prefer == "cheapest" else q["eta_s"])
     # ---- the request (the device's DeliveryRequested, online only) and the partner's answer
@@ -60,7 +63,7 @@ class Deliveries:
         s.cloud.device_event(merchant, evt, now=now)          # the device's request joins the log (idempotent), so tracking starts at "requested"
         code = f"{secrets.randbelow(10**6):06d}"            # the customer's pickup or delivery code; only its hash is kept
         s.db.execute("insert or ignore into dl(delivery_id, merchant, order_id, partner, own_rider, price, currency, state, code_hash, month, created) values(?,?,?,?,?,?,?,'sent',?,?,?)",
-                     (did, merchant, p["order_id"], p.get("partner_id"), int(p["own_rider"]), p["price"], p["currency"], hashlib.sha256(code.encode()).hexdigest(), month, now))
+                     (did, merchant, p["order_id"], p.get("partner_id"), int(p["own_rider"]), p["price"], p["currency"], code_hash(code), month, now))
         def fail(reason):
             s.db.execute("update dl set state='failed' where delivery_id=?", (did,))
             s.cloud.event(merchant, "DeliveryFailed", {"delivery_id": did, "reason_code": reason}, now=now, causes=[evt["event_id"]])
@@ -74,7 +77,7 @@ class Deliveries:
         limit = s._ent(merchant)["partner_deliveries_per_month"]
         if limit is not None and used >= limit: return fail("limit_exceeded")
         gw = s.partners.get(p.get("partner_id"))
-        if gw is None: return fail("partner_declined")
+        if gw is None or not s.p.deliverers.may_deliver(p["partner_id"], now): return fail("partner_declined")
         ans = gw.book({"delivery_id": did, "order_id": p["order_id"], "price": p["price"]})
         if not ans.get("ok"): return fail(ans.get("reason", "provider_error"))
         eta = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now + ans.get("eta_s", 0)))
@@ -82,11 +85,36 @@ class Deliveries:
         s.cloud.event(merchant, "DeliveryAccepted", {"delivery_id": did, "partner_reference": ans["reference"], "eta": eta}, now=now, causes=[evt["event_id"]])
         return {"state": "accepted", "code": code, "eta": eta}
     # ---- steps: a partner reports them; own riders record them on the staff device (DeliveryPickedUp / DeliveryDelivered from the device)
-    def partner_step(s, merchant, delivery_id, step, now=None):
+    CODE_TRIES = 5
+    def assign_rider(s, delivery_id, rider, now=None):
+        """The company names the rider who carries this parcel: only one of its own who is checked in full."""
+        r = s.db.execute("select partner, state from dl where delivery_id=? and own_rider=0", (delivery_id,)).fetchone()
+        if not r or r[1] != "accepted": raise ValueError("no delivery waits for a rider")
+        if not s.p.deliverers.may_ride(r[0], rider, now): raise PermissionError("this rider is not checked")
+        s.db.execute("insert into dl_ride(delivery_id, rider) values(?,?) on conflict(delivery_id) do update set rider=excluded.rider", (delivery_id, rider))
+    def _rider(s, delivery_id, now):
+        """Who carries it: the rider the company named, or a rider who signed up alone. None when nobody checked does."""
+        r = s.db.execute("select d.partner, x.rider from dl d left join dl_ride x on x.delivery_id=d.delivery_id where d.delivery_id=?", (delivery_id,)).fetchone()
+        return next((x for x in (r[1], r[0]) if x and s.p.deliverers.may_ride(r[0], x, now)), None) if r else None
+    def _their_code(s, delivery_id, code):
+        """The customer's own code, five tries; then a person at the shop gives a new one (new_code)."""
+        s.db.execute("insert or ignore into dl_ride(delivery_id) values(?)", (delivery_id,))
+        if s.db.execute("select wrong from dl_ride where delivery_id=?", (delivery_id,)).fetchone()[0] >= s.CODE_TRIES: raise PermissionError("code_locked")
+        if s.code_matches(delivery_id, code): return
+        s.db.execute("update dl_ride set wrong=wrong+1 where delivery_id=?", (delivery_id,)); raise PermissionError("code_wrong")
+    def new_code(s, merchant, delivery_id):
+        r = s.db.execute("select merchant, state from dl where delivery_id=?", (delivery_id,)).fetchone()
+        if not r or r[0] != merchant or r[1] in ("delivered", "failed"): raise ValueError("no such delivery")
+        code = f"{secrets.randbelow(10**6):06d}"
+        s.db.execute("update dl set code_hash=? where delivery_id=?", (code_hash(code), delivery_id)); s.db.execute("update dl_ride set wrong=0 where delivery_id=?", (delivery_id,))
+        return code
+    def partner_step(s, merchant, delivery_id, step, now=None, code=None):
         if step == "picked_up":
+            if not s._rider(delivery_id, now): raise PermissionError("name a checked rider first")
             s.db.execute("update dl set state='picked_up' where delivery_id=?", (delivery_id,))
             s.cloud.event(merchant, "DeliveryPickedUp", {"delivery_id": delivery_id}, now=now)
         elif step == "delivered":
+            s._their_code(delivery_id, code)
             s.db.execute("update dl set state='delivered' where delivery_id=?", (delivery_id,))
             s.cloud.event(merchant, "DeliveryDelivered", {"delivery_id": delivery_id, "proof": "code"}, now=now)
         else: raise ValueError("unknown step")
@@ -96,7 +124,7 @@ class Deliveries:
         s.db.execute("update dl set state=? where delivery_id=?", (st, evt["payload"]["delivery_id"]))
     def code_matches(s, delivery_id, code):
         r = s.db.execute("select code_hash from dl where delivery_id=?", (delivery_id,)).fetchone()
-        return bool(r) and r[0] == hashlib.sha256(code.encode()).hexdigest()
+        return bool(r) and code_matches(code, r[0])
     # ---- what the customer sees (shop.lynkomni.com/track/(LODLV-), no account needed): the shared tracking engine
     def track(s, delivery_id, audience="customer", now=None):
         """The delivery's tracker from services/tracking.py: steps, the state chip, the promised time, lateness and live progress.

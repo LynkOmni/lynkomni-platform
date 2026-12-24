@@ -1,0 +1,34 @@
+{
+ "version": 1,
+ "agreed": "2026-12-01",
+ "blueprint": "104.8 MARKETPLACE UPDATE and 117 CHECK UPDATE",
+ "rule": "Nobody receives a delivery order until every check is done and two different people at LynkOmni have said yes: an individual rider, a company, and each rider of a company. Only the licensed partner's own answer passes a partner check, written by the cloud. A partner's no or doubt is looked at by a person and is never an accusation. The mark Verified by LynkOmni shows only while every check is current; when one ends, no new order comes in until it is renewed, and a delivery already on its way is finished. A person is checked only after saying yes to it. Names, numbers and papers stay in the vault; here are only their references, and an event carries none.",
+ "kinds": {
+  "rider": ["identity", "phone", "address", "vehicle_papers", "training", "record"],
+  "company": ["registration", "owners", "licence", "tax_number", "insurance", "payout_account"],
+  "company_rider": ["identity", "phone", "address", "vehicle_papers", "training", "record"]
+ },
+ "checks": {
+  "identity": {"how": "partner", "what": "An ID document and a live face that match"},
+  "phone": {"how": "code", "what": "A code sent to the phone"},
+  "address": {"how": "partner", "what": "Where they live"},
+  "vehicle_papers": {"how": "paper", "what": "The papers of the vehicle, or a note that there is none to register, with their last day"},
+  "training": {"how": "own", "what": "LynkOmni's course on safe deliveries and hand-over codes"},
+  "record": {"how": "partner", "only_where": "record_check", "what": "A record check, only where the country's law allows it"},
+  "registration": {"how": "partner", "what": "The company in its country's register"},
+  "owners": {"how": "partner", "what": "Who owns and controls the company"},
+  "licence": {"how": "paper", "what": "The licence to deliver, with its last day"},
+  "tax_number": {"how": "partner", "what": "The company's tax number"},
+  "insurance": {"how": "paper", "what": "The insurance, with its last day"},
+  "payout_account": {"how": "partner", "what": "A payout account in the company's own name"}
+ },
+ "answers": {"partner": ["yes", "no", "not_sure"], "code": ["yes"], "own": ["yes"], "paper": ["yes", "no"]},
+ "approvals": 2,
+ "approvers": ["verifier", "verifier_lead"],
+ "recheck_days": 365,
+ "warn_days": [30, 14, 7, 1],
+ "recheck_why": ["owners_changed", "serious_report", "papers_changed", "asked_by_partner"],
+ "owners_changed": ["registration", "owners", "payout_account"],
+ "countries_note": "What the lawyer confirmed for each country: individuals (may a person deliver for pay) and record_check (may a record be checked). A country that is not here is not confirmed, so only companies may sign up and no record is checked (providers/registry.v1.json later item delivery_law).",
+ "countries": {}
+}

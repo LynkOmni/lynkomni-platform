@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "source",
+ "kept_in_english": [],
+ "lang": "en",
+ "native": "English",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Alarms",
+  "gwl_k_crash": "Crash",
+  "gwl_k_custody": "Broken seal",
+  "gwl_k_other": "Alarm",
+  "gwl_k_tamper": "Tampering",
+  "gwl_k_theft": "Possible theft",
+  "gwl_k_urgent": "Urgent: control room needed",
+  "gwl_more": "More alarms: {n}",
+  "gwl_n_taken": "Being handled: {n}",
+  "gwl_n_waiting": "Waiting: {n}",
+  "gwl_nobody": "Nobody has it yet",
+  "gwl_old": "Not up to date. Last news at {time}.",
+  "gwl_quiet": "No open alarms",
+  "gwl_rule": "An alarm is never an accusation.",
+  "gwl_since": "Since {time}",
+  "gwl_taken": "Being handled",
+  "gwl_truck": "Truck {n}",
+  "gwl_van": "Van {n}",
+  "title": "LynkSentry monitoring wall"
+ }
+}

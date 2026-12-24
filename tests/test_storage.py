@@ -26,7 +26,7 @@ class Register(unittest.TestCase):
         keys = set()
         for f in CODE:
             src = open(f, encoding="utf-8").read()
-            keys |= set(re.findall(r'"(lynkomni\.[a-z0-9_.]+)"', src)) - {"lynkomni.com"}
+            keys |= set(re.findall(r'"(lynkomni\.[a-z0-9_.]+)"', src)) - {"lynkomni.com", "lynkomni.php"}
             keys |= {k + "x" for k in re.findall(r'`(lynk\.[a-z]+\.)\$\{', src)}
         self.assertTrue(keys)
         unlisted = sorted(k for k in keys if not ST.item_for("local_storage", k))

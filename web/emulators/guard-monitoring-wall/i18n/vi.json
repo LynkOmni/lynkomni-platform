@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "vi",
+ "native": "Tiếng Việt",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Báo động",
+  "gwl_k_crash": "Va chạm",
+  "gwl_k_custody": "Niêm phong bị phá",
+  "gwl_k_other": "Báo động",
+  "gwl_k_tamper": "Bị can thiệp",
+  "gwl_k_theft": "Có thể bị trộm",
+  "gwl_k_urgent": "Khẩn: cần phòng điều khiển",
+  "gwl_more": "Báo động khác: {n}",
+  "gwl_n_taken": "Đang xử lý: {n}",
+  "gwl_n_waiting": "Đang chờ: {n}",
+  "gwl_nobody": "Chưa ai nhận",
+  "gwl_old": "Chưa cập nhật. Tin cuối lúc {time}.",
+  "gwl_quiet": "Không có báo động nào đang mở",
+  "gwl_rule": "Báo động không bao giờ là lời buộc tội.",
+  "gwl_since": "Từ {time}",
+  "gwl_taken": "Đang xử lý",
+  "gwl_truck": "Xe tải {n}",
+  "gwl_van": "Xe van {n}",
+  "title": "Màn hình giám sát LynkSentry"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "pl",
+ "native": "Polski",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Alarmy",
+  "gwl_k_crash": "Kolizja",
+  "gwl_k_custody": "Zerwana plomba",
+  "gwl_k_other": "Alarm",
+  "gwl_k_tamper": "Ingerencja",
+  "gwl_k_theft": "Możliwa kradzież",
+  "gwl_k_urgent": "Pilne: potrzebne centrum kontroli",
+  "gwl_more": "Więcej alarmów: {n}",
+  "gwl_n_taken": "W trakcie obsługi: {n}",
+  "gwl_n_waiting": "Czeka: {n}",
+  "gwl_nobody": "Nikt się tym jeszcze nie zajął",
+  "gwl_old": "Nieaktualne. Ostatnie wieści o {time}.",
+  "gwl_quiet": "Brak otwartych alarmów",
+  "gwl_rule": "Alarm nigdy nie jest oskarżeniem.",
+  "gwl_since": "Od {time}",
+  "gwl_taken": "W trakcie obsługi",
+  "gwl_truck": "Ciężarówka {n}",
+  "gwl_van": "Furgonetka {n}",
+  "title": "Ściana monitoringu LynkSentry"
+ }
+}

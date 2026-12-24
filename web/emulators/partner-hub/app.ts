@@ -19,11 +19,15 @@ import { watchNames } from "../../../ts/src/names.js";
 import { HubConnections, PARTS, find, partsOf, requestMessage, slotCountries } from "../../../ts/src/partnerhub.js";
 import type { Env, HubBox, HubData, HubProvider, HubResult, HubSection, HubWay } from "../../../ts/src/partnerhub.js";
 import { HUB_RULES } from "../../../ts/src/partnerhub.generated.js";
+import { PartnerRoutes, pwLacking, pwMay } from "../../../ts/src/partnerwatch.js";
+import { hwAct, hwInput, hwPapersHtml, hwRoutesHtml, hwScoresHtml, newHwView } from "../../../ts/src/partnerwatchview.js";
+import type { HwData, HwLook, HwTab } from "../../../ts/src/partnerwatchview.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 
 declare const DATA: Build & { partnerHub: HubData };
-type Tab = "connect" | "coverage" | "services";
+type Tab = "connect" | "coverage" | "services" | HwTab;
+const HUB_TABS: readonly Tab[] = ["services", "connect", "coverage", "papers", "routes", "scores"];
 const S: PanelState & { tab: Tab; slot: string; place: string; conn: number; env: Env; msg: Notice | null; typed: Record<string, string>; contract: string; reason: string; copied: boolean; section: string; again: string[]; own: { name: string; docs: string } } =
   { online: true, fail: false, type: "shop", tier: "max", country: "", realUser: false, practice: false, dark: false, lang: "en",
     tab: "services", section: "general", again: [], own: { name: "", docs: "" }, slot: "momo_mtn", place: "RW", conn: 0, env: "test", msg: null, typed: {}, contract: "", reason: "", copied: false };
@@ -44,12 +48,37 @@ const STAFF = new StaffLock([
   { person: "s2", name: "Ben", role: "security_reviewer", pin: "1357" },
   { person: "s3", name: "Grace", role: "owner", pin: "4719" },
   { person: "s4", name: "Cleo", role: "support", pin: "8024" },
+  { person: "s5", name: "Lea", role: "legal_reviewer", pin: "6350" },
 ]);
 const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "partner-hub", online: () => S.online, redraw: () => draw(),
   emit: (type, payload, origin) => { LOG.emit(type, payload, origin); }, onLock: () => TRAIL?.clear("staff_lock") });
 const DM = new DeviceMode(DEVICES, "computer", "non_touch");   // a staff laptop: mouse and keyboard, or a touch screen
 const CONNS = new HubConnections(HUB_RULES, (id) => HD.providers.find((p) => p.id === id), undefined, (sl) => slotOf(sl)?.built === true,
   (sl, c) => { const f = find(HD, sl, c); return f.kind === "none" ? "not_covered" : f.kind === "gap" && (f.reason === "sanctions" || f.reason === "no_residents") ? "sanctions" : null; });
+/** Partners already connected (samples: a number instead of a company, made-up figures): papers, who takes the next request, scorecards. */
+const minute = (): number => Math.floor(Date.now() / 60_000), today = (): number => Math.floor(minute() / 1440);
+const paper = (inDays: number, signed: string, by = "s1") => ({ ends: inDays ? today() + inDays : 0, by, signed, document: SAMPLE_DOC });
+const fig = (requests: number, answered: number, in_time: number, money_right: number, troubles: number, promises_kept: number, sudden_changes: number) => ({ requests, answered, in_time, money_rows: 900, money_right, troubles, promises: 12, promises_kept, sudden_changes });
+const AGE = "age_id_check|RW", BACK = "six_background_checks|KE";
+const HW: HwData = { month: { [AGE]: 2400, [BACK]: 1800 }, routes: new PartnerRoutes({ p1: AGE, p2: AGE, p3: BACK, p4: BACK }), partners: [
+  { id: "p1", n: 1, live: true, papers: { licence: paper(400, "s5"), contract: paper(640, "s5"), data_terms: paper(0, "s2"), insurance: paper(-3, "s5") }, figures: fig(2100, 2016, 1890, 893, 12, 9, 2), before: 92, decided: "" },
+  { id: "p2", n: 2, live: true, papers: { licence: paper(20, "s5"), contract: paper(210, "s5"), data_terms: paper(0, "s2") }, figures: fig(300, 299, 295, 900, 1, 12, 0), before: 88, decided: "" },
+  { id: "p3", n: 3, live: true, papers: { licence: paper(150, "s5"), contract: paper(45, "s5"), data_terms: paper(0, "s2") }, figures: fig(1790, 1779, 1722, 900, 6, 12, 1), before: null, decided: "" },
+  { id: "p4", n: 4, live: true, papers: { licence: paper(330, ""), contract: paper(330, "s5"), data_terms: paper(0, "", "s3") }, figures: { ...fig(12, 12, 12, 0, 0, 0, 0), money_rows: 0, promises: 0 }, before: null, decided: "" }] };
+HW.routes.facts = { p1: { price: 110, speed: 2400, finished_bp: 9300 }, p2: { price: 95, speed: 1800, finished_bp: 9500 } };
+HW.routes.propose(AGE, ["p1", "p2"], "order", "s1"); HW.routes.approve(AGE, "s2");
+for (let n = 0; n < 5; n++) HW.routes.answer("p1", minute() - 6, "silent");       // partner 1 stopped answering a moment ago: partner 2 took over
+const HV = newHwView("p1");
+const HL: HwLook = { t, esc, get lang() { return W.htmlLang(); }, icon: (id) => icon(id), service: (slot) => t(`hub_slot_${slot}`), country: (code) => regionName(code), person: (id) => STAFF.find(id)?.name ?? id };
+/** A connection made here joins the others: its contract is its first paper, and it takes requests once it is live. */
+function joinWatch(id: number): void {
+  const c = CONNS.get(id); if (!c) return;
+  const key = `c${id}`, p = HW.partners.find((x) => x.id === key) ?? { id: key, n: HW.partners.length + 1, name: CONNS.provider(c.provider)?.name ?? c.provider, live: false, papers: {}, figures: { ...fig(0, 0, 0, 0, 0, 0, 0), money_rows: 0, promises: 0 }, before: null, decided: "" as const };
+  if (!HW.partners.includes(p)) { HW.partners.push(p); (HW.routes.conns as Record<string, string>)[key] = `${c.slot}|${c.country}`; HV.on = key; }
+  p.live = c.step === "live";
+  if (c.contractRef && !p.papers.contract) p.papers.contract = { ends: 0, by: me().staff, signed: "", document: c.contractRef };
+}
+CONNS.lacking = (id) => pwLacking(HW.partners.find((p) => p.id === `c${id}`)?.papers ?? {}, today()).length > 0;
 const me = (): { staff: string; role: string } => ({ staff: GATE.me()?.person ?? "", role: GATE.role() });
 const slotOf = (id: string) => HD.slots.find((s) => s.id === id);
 const regionName = (code: string): string => { try { return new Intl.DisplayNames([W.htmlLang()], { type: "region" }).of(code) ?? code; } catch { return code; } };
@@ -61,7 +90,7 @@ const FIX: Record<string, { label: string; act?: string; focus?: string }> = {
   unknown_key: { label: "hub_save_key", focus: "hubKeys" }, empty_key: { label: "hub_save_key", focus: "hubKeys" }, keys_missing: { label: "hub_env_test", act: "hub:env:test" },
   test_first: { label: "hub_test_sandbox", act: "hub:test:test" }, contract_ref_missing: { label: "hub_contract_label", focus: "hubContract" }, contract_first: { label: "hub_contract_label", focus: "hubContract" },
   live_test_first: { label: "hub_env_live", act: "hub:env:live" }, same_person: { label: "dk_lock", act: "gate:lock" }, reason_missing: { label: "hub_reason", focus: "hubReason" },
-  unplugged: { label: "hub_find", act: "hub:new" }, not_staff: { label: "dk_lock", act: "gate:lock" },
+  papers_first: { label: "hub_papers", act: "tab:papers" }, unplugged: { label: "hub_find", act: "hub:new" }, not_staff: { label: "dk_lock", act: "gate:lock" },
 };
 /** Turns a step's answer into the one message the screen shows (errorbox: where, why and how to fix). */
 function hubAnswer(r: HubResult, ok?: string): void {
@@ -78,9 +107,10 @@ function hubAnswer(r: HubResult, ok?: string): void {
 
 function act(a: string): void {
   if (GATE.act(a)) return;
+  if (hwAct(HW, HV, t, me(), minute(), a, (type, payload) => LOG.emit(type, payload, "server"), S.fail ? "silent" : "ok")) { draw(); return; }
   const [k = "", v = ""] = a.split(":").slice(1);
   const u = me();
-  if (a.startsWith("tab:")) { S.tab = (["coverage", "services"] as const).find((x) => a === `tab:${x}`) ?? "connect"; S.msg = null; }
+  if (a.startsWith("tab:")) { S.tab = HUB_TABS.find((x) => a === `tab:${x}`) ?? "connect"; S.msg = HV.msg = null; }
   else if (k === "section") { S.section = v; TOP = true; }
   else if (k === "slot") { S.slot = v; S.tab = "connect"; S.conn = 0; S.msg = null; TOP = true; }
   else if (k === "again") { S.again = [...S.again, v]; }
@@ -103,9 +133,9 @@ function act(a: string): void {
     else hubAnswer(bad ?? good, "hub_added");
   }
   else if (k === "test") { const r = CONNS.test(u.staff, u.role, S.conn, v === "live" ? "live" : "test", { ok: !S.fail, detail: S.fail ? "provider_said_no" : wayOf(conn())?.test && !(wayOf(conn())!.test === "call") ? "partly" : "ok" }); hubAnswer(r, "hub_test_ok"); }
-  else if (k === "contract") { const r = CONNS.contract(u.staff, u.role, S.conn, S.contract.trim()); hubAnswer(r); }
-  else if (k === "approve") { const r = CONNS.approve(u.staff, u.role, S.conn); hubAnswer(r, r["step"] === "live" ? "hub_live_now" : undefined); }
-  else if (k === "unplug") { const r = CONNS.unplug(u.staff, u.role, S.conn, S.reason.trim()); hubAnswer(r, "hub_unplugged"); }
+  else if (k === "contract") { const r = CONNS.contract(u.staff, u.role, S.conn, S.contract.trim()); joinWatch(S.conn); hubAnswer(r); }
+  else if (k === "approve") { const r = CONNS.approve(u.staff, u.role, S.conn); joinWatch(S.conn); hubAnswer(r, r["step"] === "live" ? "hub_live_now" : undefined); }
+  else if (k === "unplug") { const r = CONNS.unplug(u.staff, u.role, S.conn, S.reason.trim()); joinWatch(S.conn); hubAnswer(r, "hub_unplugged"); }
   else if (k === "new") { S.conn = 0; S.msg = null; }
   else if (k === "copy") { const c = conn(), p = c && CONNS.provider(c.provider), sl = c && slotOf(c.slot); if (p && sl) void navigator.clipboard?.writeText(requestMessage(p, sl, c.country).message).catch(() => undefined); S.copied = true; }
   else return;
@@ -205,14 +235,16 @@ function coverageHtml(): string {
     return `<li><span class="hub-track"><span class="hub-bar" style="inline-size:${total ? Math.max(1, Math.round((n * 100) / total)) : 0}%"></span></span><strong>${esc(fmt.format(n))}</strong><span>${esc(label)}</span></li>`;
   }).join("")}</ul></section>`;
 }
+const mayTab = (x: Tab, role: string): boolean => (x === "papers" || x === "routes" || x === "scores" ? pwMay(role, "see") : HUB_RULES.roles.includes(role));
 function screen(): string {
+  const mine = GATE.open ? HUB_TABS.filter((x) => mayTab(x, GATE.role())) : [], tab = mine.includes(S.tab) ? S.tab : mine[0], watch = tab === "papers" || tab === "routes" || tab === "scores";
   const head = `<header class="hub-head">${brandMark(DATA.brand.places, "web-header", S.dark, "hub-logo", 110)}<strong>${esc(t("hub_title"))}</strong>
-    <nav class="hub-tabs" aria-label="${esc(t("hub_title"))}" data-order="alpha" data-menu="hub">${(["connect", "coverage", "services"] as const).map((x) => `<button type="button" class="tab${S.tab === x ? " on" : ""}" aria-current="${S.tab === x ? "page" : "false"}" data-act="tab:${x}">${esc(t(`hub_${x}`))}</button>`).join("")}</nav></header>`;
+    <nav class="hub-tabs" aria-label="${esc(t("hub_title"))}" data-order="alpha" data-menu="hub">${mine.map((x) => `<button type="button" class="tab${tab === x ? " on" : ""}" aria-current="${tab === x ? "page" : "false"}" data-act="tab:${x}">${esc(t(`hub_${x}`))}</button>`).join("")}</nav></header>`;
   if (!GATE.open) return `${head}<main class="hub-main">${GATE.view("dk-gate dk-scroll")}</main>`;
-  const allowed = HUB_RULES.roles.includes(GATE.role());
-  const msg = S.msg ? `<div class="hub-msgbox">${noticeHtml(t, S.msg)}</div>` : "";   // stays in view while the page scrolls
+  const allowed = !!tab, note = watch ? HV.msg : S.msg;
+  const msg = note ? `<div class="hub-msgbox">${noticeHtml(t, note)}</div>` : "";   // stays in view while the page scrolls
   const body = !allowed ? noticeHtml(t, { level: "warning", text: t("hub_err_not_staff"), fix: { label: t("dk_lock"), act: "gate:lock" } })
-    : S.tab === "coverage" ? coverageHtml() : S.tab === "services" ? servicesHtml() : `<div class="hub-grid">${findHtml()}${connHtml()}</div>`;
+    : tab === "coverage" ? coverageHtml() : tab === "services" ? servicesHtml() : tab === "papers" ? hwPapersHtml(HL, HW, HV, GATE.role(), today()) : tab === "routes" ? hwRoutesHtml(HL, HW, HV, GATE.role(), today()) : tab === "scores" ? hwScoresHtml(HL, HW, HV, GATE.role(), today()) : `<div class="hub-grid">${findHtml()}${connHtml()}</div>`;
   return `${head}<main class="hub-main" id="main" tabindex="-1">${GATE.whoRow()}${allowed ? msg : ""}${body}</main>`;
 }
 function draw(): void {
@@ -229,10 +261,10 @@ function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang"], S, W, C) + deviceChoiceHtml(DM, t) + turnFixedHtml(t, "turn_fixed_laptop") + hardwareNoneHtml(t)
     + `<label class="row"><input type="checkbox" data-ctl="fail"${S.fail ? " checked" : ""}> <span>${esc(t("hub_test_failed"))}</span></label>`;
   $("#log").innerHTML = LOG.html(esc, () => "", t("no_events"));
-  stateButtons($("#stateButtons"), ["signed_in", "lock_screen", "duress", "services", "connect", "coverage", "gap", "authority"], (k) => {
+  stateButtons($("#stateButtons"), ["signed_in", "lock_screen", "duress", "services", "connect", "coverage", "papers", "routes", "scores", "gap", "authority"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); GATE.open = false; draw(); return; }
     if (k === "signed_in") { GATE.goAfterPin(() => draw()); draw(); return; }   // the PIN is never skipped
-    if (k === "coverage") S.tab = "coverage"; else S.tab = k === "services" ? "services" : "connect";
+    S.tab = HUB_TABS.find((x) => x === k) ?? "connect";
     if (k === "gap") { S.slot = "card_acquirer"; S.place = "KP"; }
     if (k === "authority") { const s = HD.slots.find((x) => Object.keys(x.cells).some((v) => v.startsWith("A"))); if (s) { S.slot = s.id; const v = Object.entries(s.cells).find(([x]) => x.startsWith("A")); S.place = v?.[1].slice(0, 2) ?? S.place; } }
     if (k === "connect") { S.slot = "momo_mtn"; S.place = "RW"; }
@@ -250,7 +282,7 @@ function startTrail(): void {
   TRAIL = new ScreenTrail<Place>(HISTORY_RULES, {
     address: () => (GATE.open ? place() : ""),
     snapshot: () => ({ tab: S.tab, section: S.section, slot: S.slot, place: S.place, conn: S.conn }),
-    restore: (c) => { Object.assign(S, c); S.msg = null; draw(); },
+    restore: (c) => { Object.assign(S, c); S.msg = HV.msg = null; draw(); },
     view: () => ({ scroll: document.querySelector<HTMLElement>("#screen .hub-main")?.scrollTop ?? 0 }),
   }, { device: "computer", keys: true, guard: new LeaveGuard(HISTORY_RULES, () => document.getElementById("screen"), (k) => t(k)) });
   BAR = wireBrowserBar(document, { back: () => TRAIL?.back(), forward: () => TRAIL?.forward(), reload: () => draw(), canBack: () => TRAIL?.canBack() ?? false, canForward: () => TRAIL?.canForward() ?? false });
@@ -261,6 +293,7 @@ function main(): void {
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   document.addEventListener("input", (e) => {
     const el = e.target as HTMLInputElement, k = el.dataset["in"] ?? "";
+    if (hwInput(HV, k, el.value)) return;
     if (k.startsWith("hub:key:")) S.typed[k.slice(8)] = el.value;              // kept only until Save, then dropped
     else if (k === "hub:ownname") S.own.name = el.value;
     else if (k === "hub:owndocs") S.own.docs = el.value;
@@ -269,6 +302,7 @@ function main(): void {
   });
   document.addEventListener("change", (e) => {
     const el = e.target as HTMLSelectElement, k = el.dataset["in"] ?? "";
+    if (hwInput(HV, k, el.value)) return;
     if (k === "hub:slot") { S.slot = el.value; const sl = slotOf(S.slot); if (sl && !slotCountries(sl).includes(S.place)) S.place = slotCountries(sl)[0] ?? S.place; S.msg = null; draw(); }
     else if (k === "hub:way" || k === "hub:auth") { const u = me(), c = conn(), r = CONNS.chooseWay(u.staff, u.role, S.conn, k === "hub:way" ? el.value : c?.way ?? "", k === "hub:auth" ? el.value : undefined); cleared(); hubAnswer(r); draw(); }
     else if (k === "hub:place") { S.place = el.value; S.msg = null; draw(); }

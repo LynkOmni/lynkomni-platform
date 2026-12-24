@@ -1,0 +1,16 @@
+{
+ "version": 1,
+ "agreed": "2026-12-24 (build section 12, lane M2; REAL NAME UPDATE, master blueprint 103.3 and 103.6 and table 103.9)",
+ "rule": "The desk for requests from courts, police and other authorities, and the only two ways a member of staff ever sees a legal name. An authority is first confirmed through its own official contact, never through the one in its letter. Only what the paper asks for and the law allows is given, field by field; two different people decide, one prepares and another approves. What LynkOmni does not have or cannot open is never promised. The person is told what was asked, by whom and what was given, unless the law forbids it, and then on the day that ban ends. Each request counts in the yearly report as a number, never a name. A legal name is otherwise seen only when the person said yes for that one case, by the one who asked, for one day. Every step and every look is logged. LynkAssist never works here. Which requests must be answered in a country is the lawyer's to say; nothing here is legal advice. The numbers are working values.",
+ "roles": {"work": ["legal_reviewer", "owner"], "name": ["legal_reviewer", "check_lead", "owner"]},
+ "bases": {"court_order": {"hours": 240}, "written_law": {"hours": 240}, "life_in_danger": {"hours": 4}},
+ "confirmed_by": ["official_number", "official_address", "in_person"],
+ "fields": {"username": "record", "opened": "record", "country": "record", "display_names": "record", "contact": "record", "legal_name": "vault", "activity": "by_hand"},
+ "fields_note": "record: read from the account when the answer is opened. vault: only through identity/account.py's gate for legal_request. by_hand: gathered by a person from the service that holds it and filed in LynkFiles under the request's number.",
+ "never": ["password", "pin", "codes", "keys", "votes"],
+ "never_note": "Passwords, PINs, sign-in codes, private keys and how anyone voted: LynkOmni does not have them or cannot open them, so no request can be answered with them.",
+ "refuse": ["not_real", "not_allowed", "too_wide", "no_account"],
+ "quiet_max_days": 365,
+ "open_days": 7,
+ "name": {"why": ["papers_differ", "payout_name", "business_papers"], "answer_days": 7, "hours": 24}
+}

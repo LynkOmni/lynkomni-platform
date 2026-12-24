@@ -1,0 +1,69 @@
+{
+ "version": 1,
+ "agreed": "Owner, 10 and 26 November 2026: NEW UPDATE 1 and the LOCATION UPDATE (master blueprint 49 D and 91.3), section 7B",
+ "rule": "When LynkMotion, LynkTrace, LynkGuard, LynkSentry and LynkAttend act by themselves. Everything only tells, or waits as a draft; an undoable step is marked so. A receiver is told only by the way they chose, never who carries the parcel or where it is. No event here carries a position, a name, a contact, a code or a plate. An alarm is never an accusation, nobody is judged by it, and LynkOmni never contacts the police.",
+ "window": {
+  "min_change_s": 900,
+  "min_gap_s": 1800,
+  "max_per_shipment": 4,
+  "rule": "A new arrival window is told when it moves by at least a quarter of an hour, never as a flood, and always as an estimate with how sure it is."
+ },
+ "offers": [
+  "new_time",
+  "pickup_point"
+ ],
+ "still": {
+  "min_seen": 5,
+  "times_usual": 2,
+  "unit_floor_s": 14400,
+  "parcel_floor_s": 86400,
+  "rule": "Usual is the middle value of this unit's own earlier rests, or of the business's own earlier gaps between scans. With fewer than five of them only the floor counts."
+ },
+ "promise": {
+  "warn_before_s": 3600
+ },
+ "theft": [
+  "moved_without_owner",
+  "towed",
+  "after_hours",
+  "tamper",
+  "jamming",
+  "power_cut",
+  "seal_broken",
+  "door_opened"
+ ],
+ "rental": {
+  "remind_before_s": [
+   86400,
+   7200
+  ]
+ },
+ "share": {
+  "remind_before_s": 7200
+ },
+ "tag": {
+  "min_s": 1800,
+  "min_places": 3,
+  "min_apart_m": 500,
+  "rule": "A tag that is not the person's own is worth a word when it was near them at three places at least 500 metres apart over at least half an hour. The person's own phone works this out: only a scrambled number of the tag leaves it, never a place."
+ },
+ "service": {
+  "soon_bp": 9000
+ },
+ "hours": {
+  "near_bp": 9000,
+  "rule": "Only against the organisation's own limit with its source; without one nothing is said. It names the driver's record to the fleet manager so the driver can rest, never as a score."
+ },
+ "summary": {
+  "smallest_group": 1,
+  "rule": "Costs stay in their own currency and are never added together. Carbon is shown only with the organisation's own figure per kilometre and its source."
+ },
+ "assign": {
+  "order": [
+   "fewest_items",
+   "nearest",
+   "longest_waiting"
+  ],
+  "rule": "Only somebody free, with room and with every skill asked for. The owner may change the order; the choice can be undone until the item is picked up."
+ }
+}

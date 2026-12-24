@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ko",
+ "native": "한국어",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "경보",
+  "gwl_k_crash": "충돌",
+  "gwl_k_custody": "봉인 파손",
+  "gwl_k_other": "경보",
+  "gwl_k_tamper": "조작 시도",
+  "gwl_k_theft": "도난 가능성",
+  "gwl_k_urgent": "긴급: 관제실 필요",
+  "gwl_more": "다른 경보: {n}",
+  "gwl_n_taken": "처리 중: {n}",
+  "gwl_n_waiting": "대기 중: {n}",
+  "gwl_nobody": "아직 맡은 사람이 없습니다",
+  "gwl_old": "최신 상태가 아닙니다. 마지막 소식은 {time}입니다.",
+  "gwl_quiet": "열린 경보 없음",
+  "gwl_rule": "경보는 결코 고발이 아닙니다.",
+  "gwl_since": "{time}부터",
+  "gwl_taken": "처리 중",
+  "gwl_truck": "트럭 {n}",
+  "gwl_van": "밴 {n}",
+  "title": "LynkSentry 감시 월"
+ }
+}

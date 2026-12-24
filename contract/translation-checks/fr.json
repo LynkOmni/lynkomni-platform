@@ -318,9 +318,9 @@
     "voice"
    ],
    "date": "2026-12-24",
-   "fingerprint": "75a935f047decdb32584441a14e27394145e2b06fee0314aa37635ad089f6267",
-   "retranslated": 2,
-   "texts": 794
+   "fingerprint": "e1735a3945e624f683d5ae12ade772522405a3c129de16377b1674ed667cd943",
+   "retranslated": 5,
+   "texts": 799
   },
   "mesh-relay": {
    "checks": [
@@ -430,9 +430,9 @@
     "voice"
    ],
    "date": "2026-12-24",
-   "fingerprint": "1309a1dce93b0349c1bae532ffda6b8a788a9de136510bf80f9d7c9ab018c1d9",
-   "retranslated": 0,
-   "texts": 233
+   "fingerprint": "decf6492391a24aa1b560b622edfacea82f9568c8e42e3457aed980fc665cd81",
+   "retranslated": 63,
+   "texts": 298
   },
   "permissions": {
    "checks": [
@@ -500,9 +500,9 @@
     "voice"
    ],
    "date": "2026-12-24",
-   "fingerprint": "6e9299d24b1e2dacc42d6dcd35ca4660659c846d686a07b854ea7d97d1c4c1be",
-   "retranslated": 2,
-   "texts": 517
+   "fingerprint": "480dedb409023a7538bc9adddb523169a49c78e1a67a509fac2ee1a4154c927e",
+   "retranslated": 4,
+   "texts": 521
   },
   "pos-terminal": {
    "checks": [
@@ -570,9 +570,9 @@
     "voice"
    ],
    "date": "2026-12-24",
-   "fingerprint": "80e00c5fad892f4f59271284dec8f5ce8ed76f49912dd88a170407785051ef0a",
-   "retranslated": 0,
-   "texts": 1535
+   "fingerprint": "be274087c87ea173f3bc7020abf3dfadaeeabb3226b84b4fd19386f26fc91cef",
+   "retranslated": 28,
+   "texts": 1571
   },
   "status-page": {
    "checks": [
@@ -654,9 +654,9 @@
     "voice"
    ],
    "date": "2026-12-24",
-   "fingerprint": "caa402f5121d7dfa4ba729dadef411d81d4441a4e688e0887ed82b3b0052e1a2",
-   "retranslated": 1,
-   "texts": 285
+   "fingerprint": "32c791c2a69ca65e739c7d4c15afa7cff241b97bcb5d1816d8915f029fec8b96",
+   "retranslated": 21,
+   "texts": 306
   },
   "vcard-card": {
    "checks": [
