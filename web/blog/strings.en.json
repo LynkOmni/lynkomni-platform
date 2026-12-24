@@ -308,6 +308,6 @@
  "lb_sv_e_full": "This device already keeps the most saved posts it can.",
  "lb_sv_e_full_how": "Remove a saved post, then save this one.",
  "lb_sv_e_room": "There is no room left on this device for this post.",
- "lb_sv_e_gone": "This post is not available to save.",
+ "lb_sv_e_gone": "This post cannot be saved.",
  "lb_sv_e_gone_how": "Go back to your saved posts and choose another."
 }

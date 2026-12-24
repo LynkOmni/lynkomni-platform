@@ -565,6 +565,24 @@
      "marker": "a button for a business's own website is a plain link"
     }
    ]
+  },
+  "map_stop_order": {
+   "what": "LynkMap puts many stops into the shortest order it can find; its task shows the least distance there can be",
+   "where": [
+    {
+     "file": "ts/test/johnny_map.test.ts",
+     "marker": "test(\"MAP-06: sixty stops, three vans, time windows\""
+    }
+   ]
+  },
+  "saved_posts": {
+   "what": "A device keeps at most the number of saved posts in the blog's register",
+   "where": [
+    {
+     "file": "ts/test/savedposts.test.ts",
+     "marker": "test(\"a full shelf, no room and an unpublished post are refused with the reason\""
+    }
+   ]
   }
  },
  "claims": {
@@ -894,6 +912,9 @@
    ],
    "pf_extra_5000_codes_cents": [
     "price_list"
+   ],
+   "pf_map_many_stops": [
+    "map_stop_order"
    ]
   },
   "web/nameinfo": {
@@ -923,6 +944,12 @@
    ],
    "lb_fig_rule": [
     "blog_rules"
+   ],
+   "lb_sv_e_full": [
+    "saved_posts"
+   ],
+   "lb_sv_e_gone": [
+    "saved_posts"
    ]
   }
  }
