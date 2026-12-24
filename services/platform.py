@@ -24,6 +24,8 @@ class Platform(_Base):
         s.assistant = Assistant(s.c, s.accountant, s.inventory, s.credit, s.rights, ai)
         s.control = ControlCenter(s.c)
         from services.assist_quality import AssistQuality
+        from services.check_desk import CheckDesk
+        s.check_desk = s.control.check_desk = CheckDesk(s)     # LynkCheck's staff review desk (build section 12, table 117.16)
         s.assist_quality = AssistQuality(s)                    # LynkAssist's quality desk and safety switches (build section 12, table 75.9)
         s.services = ServiceCatalog(s.c, s.payments, s.rights, s.control)
         s.ads = Ads(s.c, s.control)

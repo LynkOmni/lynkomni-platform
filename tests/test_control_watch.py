@@ -41,7 +41,7 @@ class Watching(unittest.TestCase):
         self.put("m1", "server", "notification.state", {"nid": "b", "kind": "k", "state": "failed", "channel": "push"}, ts=t)
         for i in range(20): self.put("m1", "server", "payment.attempt", {"provider": "a", "attempt": 1, "ok": i < 18}, ts=t)
         got = {(r["kind"], r["id"]): (r["state"], r["now"]) for r in self.cc.view("founder", "health", now=NOW)}
-        self.assertEqual(got, {("revenue", "all"): ("few", None), ("delivery", "all"): ("look", 9000), ("email", "all"): ("fine", 9600), ("partner", "a"): ("fine", 9000)})
+        self.assertEqual(got, {("revenue", "all"): ("few", None), ("delivery", "all"): ("look", 9000), ("email", "all"): ("fine", 9600), ("review", "all"): ("few", None), ("partner", "a"): ("fine", 9000)})
 
     def test_a_fall_is_told_once_and_its_end_once_and_nobody_is_named(self):
         self.income(10, [1000, 1000, 1000]); self.income(20, [100, 100, 100])

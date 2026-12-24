@@ -2,7 +2,7 @@
  *  core/control_watch.py, held to contract/vectors/control-watch.v1.json. Whole numbers only; a share is rounded down. */
 import { CONTROL } from "./control.generated.js";
 
-export type CwKind = "revenue" | "delivery" | "email" | "partner";
+export type CwKind = "revenue" | "delivery" | "email" | "review" | "partner";
 export type CwPart = keyof typeof CONTROL.parts;
 export interface CwRow { kind: CwKind; id: string; now: { cents?: number; businesses?: number; good?: number; all?: number }; before: { cents?: number; businesses?: number; good?: number; all?: number } }
 export interface CwJudged { kind: CwKind; id: string; state: "fine" | "look" | "few"; now: number | null; before: number | null; drop: number }

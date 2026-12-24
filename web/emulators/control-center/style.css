@@ -69,3 +69,4 @@
 .cc-list-gap { display: flex; flex-direction: column; gap: 8px; }
 .aq-offs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; } .aq-off { display: flex; flex-direction: column; gap: 8px; padding-block-end: 12px; border-block-end: 1px solid var(--border-subtle); }
 .cc-form > .btn { min-height: 48px; justify-self: start; align-self: end; }
+.crv-ticks { margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; color: var(--text-primary); } .crv-ticks legend { padding: 0; font: 700 15px var(--font-heading); } .crv-tick { min-height: 44px; display: flex; align-items: center; gap: 8px; cursor: pointer; } .crv-tick input { inline-size: 20px; block-size: 20px; margin: 0; flex: none; accent-color: var(--brand-primary); }

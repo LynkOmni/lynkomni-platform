@@ -15,7 +15,7 @@ REPORT_CURRENCY = control_watch.RULES["report_currency"]
 
 class ControlCenter:
     MIN_GROUP = 3  # smaller country groups are hidden to protect merchant privacy
-    def __init__(s, c): s.c, s.watching = c, control_watch.Watch()
+    def __init__(s, c): s.c, s.watching, s.check_desk = c, control_watch.Watch(), None
     def record_revenue(s, merchant, stream, amount_minor, currency, country_code, ts=None):
         s.c.store.append(COMPANY, "server", "revenue.earned", {"merchant": merchant, "stream": stream, "amount_minor": amount_minor,
                          "currency": currency, "country": country_code, "usd_minor": s.c.fx.try_convert(amount_minor, currency, REPORT_CURRENCY)}, ts=ts)
@@ -107,6 +107,10 @@ class ControlCenter:
         rows.append(row("delivery", "all", orders, lambda es: rate(es, lambda e: e["type"] == "service.fulfilled")))
         mail = [e for e in s.c.store.all_of("notification.state") if e["payload"]["channel"] == "email" and e["payload"]["state"] in ("sent", "failed")]
         rows.append(row("email", "all", mail, lambda es: rate(es, lambda e: e["payload"]["state"] == "sent")))
+        if s.check_desk:                                                   # LynkCheck's review desk: checks people decided by their day
+            t = int(end.replace(tzinfo=dt.timezone.utc).timestamp()) // 60 + 1
+            w = control_watch.W["days"] * 1440
+            rows.append({"kind": "review", "id": "all", "now": s.check_desk.in_time(t - w, t), "before": s.check_desk.in_time(t - 2 * w, t - w)})
         tries = s.c.store.all_of("payment.attempt")
         for name in sorted({e["payload"]["provider"] for e in tries}):
             rows.append(row("partner", name, [e for e in tries if e["payload"]["provider"] == name], lambda es: rate(es, lambda e: e["payload"]["ok"])))
