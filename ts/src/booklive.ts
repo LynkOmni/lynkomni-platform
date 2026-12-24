@@ -1,0 +1,505 @@
+/** LynkBooking's engine (section 8; BOOKING UPDATE, master blueprint 64): places, units, services and sessions, what is free, the full
+ *  price, holding, booking, paying or paying at the place, cancelling, no-shows, the waiting list, the door, passing a ticket on and
+ *  bookings made without a network, on catalog/bookings.v1.json. It brings in no other service. Times are whole seconds (UTC) and a
+ *  place keeps its own time zone, so a day with a clock change is worked out right. Money is whole minor units. Customers are only
+ *  references, and a ticket's code is kept only as a digest. */
+import { BOOKINGS } from "./bookings.generated.js";
+
+const R = BOOKINGS, D = 86400;
+export type BkWay = (typeof R.ways)[number];
+export type BkKind = (typeof R.way_kinds)[BkWay][number];
+export type BkState = (typeof R.states)[number];
+export type BkSource = (typeof R.sources)[number];
+export type BkGroup = (typeof R.groups.kinds)[number];
+export type BkRule = "flexible" | "standard" | "fixed";
+export type BkDoor = (typeof R.door.answers)[number];
+export interface BkRes { ok: boolean; why?: string; id?: string }
+export interface BkPlace { id: string; name: string; zone: string }
+/** hours: for each weekday (0 is Monday) the open stretches in minutes of the place's own day; an empty list is a day off. */
+export interface BkUnit { id: string; place: string; name: string; kind: (typeof R.unit_kinds)[number]; fits: number; hours: readonly (readonly (readonly [number, number])[])[] | null; stopped: boolean }
+export interface BkSeason { from: string; to: string; days: readonly number[] | null; minutes: readonly [number, number] | null; bp: number }
+export interface BkService {
+  id: string; place: string; name: string; way: BkWay; kind: BkKind; per: (typeof R.per)[number]; price: number; currency: string;
+  /** Length in minutes, and the time kept free before and after it. */ minutes: number; before: number; after: number; step: number;
+  /** Each need takes one unit of its list, all of them or none (a person, a room and a machine). */ needs: readonly (readonly string[])[];
+  /** Units that can be put together, such as two tables. */ joins: readonly (readonly string[])[];
+  rule: BkRule; /** Shares of the price, shown before booking. */ late_bp: number; no_show_bp: number; deposit_bp: number;
+  cash: boolean; approve: boolean; long_hold_s: number; per_person: number | null; groups: Partial<Record<BkGroup, number>>; seasons: readonly BkSeason[]; codes: Readonly<Record<string, number>>;
+  /** For nights: when a room can be entered and must be left, in minutes of the day. */ enter: number; leave: number;
+}
+export interface BkSession { id: string; service: string; from: number; to: number; room: number; seats: readonly string[] | null; stopped: boolean }
+export interface BkAsk { start?: number; date?: string; nights?: number; minutes?: number; session?: string; seats?: readonly string[]; guests: number; groups?: Partial<Record<BkGroup, number>>; prefer?: string; code?: string }
+export interface BkQuote { lines: { what: "price" | "night" | "guest" | "code"; n: number; each: number; amount: number; tag: string }[]; total: number; currency: string; deposit: number; late_fee: number; no_show_fee: number; rule: BkRule; free_until: number | null; start: number }
+export interface Bk {
+  id: string; service: string; units: string[]; session: string | null; seats: string[]; from: number; to: number; guests: number; customer: string; source: BkSource; quote: BkQuote; state: BkState;
+  until: number | null; made: number; digest: string | null; paid: { amount: number; ref: string; t: number }[]; back: { amount: number; ref: string; t: number }[]; owed_back: number; cash: boolean;
+  asked: number | null; coming: boolean; fee: number; first: boolean; log: { t: number; what: string; by: string }[]; dispute: { t: number; settled: null | "kept" | "given_back"; by: string | null } | null; clash: string | null; ask: BkAsk;
+}
+export interface BkWait { id: string; service: string; ask: BkAsk; customer: string; t: number; offer: { booking: string; until: number } | null; ended: "booked" | "left" | null }
+export interface BkBusy { unit: string; from: number; to: number; why: string; outside: string | null }
+export interface BkDoors { /** A new ticket code, made where codes are made. */ code: () => string; digest: (code: string) => string }
+
+const bkNo = (why: string): BkRes => ({ ok: false, why });
+const bkWhole = (n: number): boolean => Number.isSafeInteger(n) && n >= 0;
+/** A share of an amount in basis points, rounded half up once. */
+export const bkShare = (amount: number, bp: number): number => Math.floor((amount * bp + 5000) / 10000);
+
+// ---- a place's own clock
+const FMT = new Map<string, Intl.DateTimeFormat>();
+/** The offset of a zone from UTC in seconds at a moment. */
+export function bkOffset(t: number, zone: string): number {
+  let f = FMT.get(zone);
+  if (!f) FMT.set(zone, f = new Intl.DateTimeFormat("en-US-u-nu-latn", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" }));
+  const p = Object.fromEntries(f.formatToParts(new Date(t * 1000)).map((x) => [x.type, Number(x.value)])) as Record<string, number>;
+  return Date.UTC(p["year"]!, p["month"]! - 1, p["day"]!, p["hour"]!, p["minute"]!, p["second"]!) / 1000 - t;
+}
+export const bkDate = (t: number, zone: string): string => new Date((t + bkOffset(t, zone)) * 1000).toISOString().slice(0, 10);
+export const bkMinute = (t: number, zone: string): number => { const l = t + bkOffset(t, zone); return Math.floor((((l % D) + D) % D) / 60); };
+export const bkDay = (date: string, plus: number): string => new Date(Date.parse(`${date}T00:00:00Z`) + plus * D * 1000).toISOString().slice(0, 10);
+/** 0 is Monday. */
+export const bkWeekday = (date: string): number => (Math.floor(Date.parse(`${date}T00:00:00Z`) / 86_400_000) + 3) % 7;
+/** The moment of a minute of a day in a zone. A minute the clock jumps over is moved on by the jump; one that comes twice is the first. */
+export function bkAt(date: string, minute: number, zone: string): number {
+  const l = Date.parse(`${date}T00:00:00Z`) / 1000 + minute * 60, a = l - bkOffset(l - D, zone), b = l - bkOffset(l + D, zone);
+  const good = [a, b].filter((t) => t + bkOffset(t, zone) === l);
+  return good.length ? Math.min(...good) : l - bkOffset(l - D, zone);
+}
+const goodDate = (d: string): boolean => /^\d{4}-\d\d-\d\d$/.test(d) && bkDay(d, 0) === d;
+
+export class LiveBooking {
+  places: BkPlace[] = []; units: BkUnit[] = []; services: BkService[] = []; sessions: BkSession[] = []; busy: BkBusy[] = []; bookings: Bk[] = []; waits: BkWait[] = [];
+  /** Tickets passed on or replaced: their codes stop at once. */
+  private old = new Set<string>(); private n = 0;
+  constructor(public people: readonly { id: string; role: string }[], public now: () => number, private doors: BkDoors) {}
+
+  private may(who: string, what: keyof typeof R.roles): boolean { const r = this.people.find((p) => p.id === who)?.role; return !!r && (R.roles[what] as readonly string[]).includes(r); }
+  private id(p: string): string { return `${p}${++this.n}`; }
+  place(id: string): BkPlace | undefined { return this.places.find((x) => x.id === id); }
+  unit(id: string): BkUnit | undefined { return this.units.find((x) => x.id === id); }
+  service(id: string): BkService | undefined { return this.services.find((x) => x.id === id); }
+  session(id: string): BkSession | undefined { return this.sessions.find((x) => x.id === id); }
+  get(id: string): Bk | undefined { return this.bookings.find((x) => x.id === id); }
+  zone(s: BkService): string { return this.place(s.place)!.zone; }
+
+  // ---- setting up
+  addPlace(name: string, zone: string, by: string): BkRes {
+    if (!this.may(by, "set_up")) return bkNo("not_allowed");
+    if (!name.trim()) return bkNo("name");
+    try { bkOffset(0, zone); } catch { return bkNo("zone"); }
+    const id = this.id("pl"); this.places.push({ id, name: name.trim(), zone }); return { ok: true, id };
+  }
+  addUnit(x: { place: string; name: string; kind: BkUnit["kind"]; fits?: number; hours?: BkUnit["hours"]; by: string }): BkRes {
+    if (!this.may(x.by, "set_up")) return bkNo("not_allowed");
+    if (!this.place(x.place)) return bkNo("no_place");
+    const fits = x.fits ?? 1, hours = x.hours ?? null;
+    if (!x.name.trim()) return bkNo("name");
+    if (!bkWhole(fits) || fits < 1) return bkNo("fits");
+    if (hours && (hours.length !== 7 || hours.some((d) => d.some(([a, b], i) => !bkWhole(a) || !bkWhole(b) || a >= b || b > 2880 || (i > 0 && a < d[i - 1]![1]))))) return bkNo("hours");
+    const id = this.id("un"); this.units.push({ id, place: x.place, name: x.name.trim(), kind: x.kind, fits, hours, stopped: false }); return { ok: true, id };
+  }
+  addService(x: Partial<Omit<BkService, "id">> & Pick<BkService, "place" | "name" | "way" | "kind" | "price" | "currency"> & { by: string }): BkRes {
+    if (!this.may(x.by, "set_up")) return bkNo("not_allowed");
+    if (!this.place(x.place)) return bkNo("no_place");
+    if (!(R.way_kinds[x.way] as readonly string[]).includes(x.kind)) return bkNo("kind");
+    if (!x.name.trim()) return bkNo("name");
+    const s: BkService = { id: "", place: x.place, name: x.name.trim(), way: x.way, kind: x.kind, per: x.per ?? (x.way === "nights" ? "night" : x.way === "seats" || x.way === "tickets" || x.way === "class" ? "guest" : "booking"), price: x.price, currency: x.currency,
+      minutes: x.minutes ?? 60, before: x.before ?? 0, after: x.after ?? 0, step: x.step ?? 15, needs: x.needs ?? [], joins: x.joins ?? [], rule: x.rule ?? "flexible", late_bp: x.late_bp ?? 0, no_show_bp: x.no_show_bp ?? 0, deposit_bp: x.deposit_bp ?? 0,
+      cash: x.cash ?? true, approve: x.approve ?? false, long_hold_s: x.long_hold_s ?? 0, per_person: x.per_person ?? null, groups: x.groups ?? {}, seasons: x.seasons ?? [], codes: x.codes ?? {}, enter: x.enter ?? 900, leave: x.leave ?? 660 };
+    if (![s.price, s.minutes, s.before, s.after, s.step].every(bkWhole) || s.step < 5 || s.minutes < 5) return bkNo("not_whole");
+    const bps = [s.late_bp, s.no_show_bp, s.deposit_bp, ...Object.values(s.codes)];
+    if (bps.some((b) => !bkWhole(b) || b > 10000) || [...Object.values(s.groups), ...s.seasons.map((y) => y.bp)].some((b) => !bkWhole(b!) || b! > 100000)) return bkNo("share");
+    if (s.seasons.some((y) => !goodDate(y.from) || !goodDate(y.to) || y.to < y.from)) return bkNo("season");
+    if (s.long_hold_s > R.hold.ask_max_s || (s.per_person !== null && (s.per_person < 1 || s.per_person > R.fair.per_person_max))) return bkNo("limit");
+    if (s.needs.some((n) => !n.length || n.some((u) => this.unit(u)?.place !== s.place)) || s.joins.some((j) => j.length < 2 || j.some((u) => !s.needs.some((n) => n.includes(u))))) return bkNo("units");
+    if (["time", "nights", "table", "thing"].includes(s.way) && !s.needs.length) return bkNo("units");
+    s.id = this.id("sv"); this.services.push(s); return { ok: true, id: s.id };
+  }
+  /** One departure, showing or class: a set number of places, or named seats. */
+  addSession(x: { service: string; from: number; minutes?: number; room?: number; seats?: readonly string[]; by: string }): BkRes {
+    const s = this.service(x.service);
+    if (!this.may(x.by, "set_up")) return bkNo("not_allowed");
+    if (!s || !["seats", "tickets", "class"].includes(s.way)) return bkNo("no_service");
+    const seats = x.seats ? [...x.seats] : null, room = seats ? seats.length : x.room ?? 0;
+    if (s.way === "seats" && !seats || seats && new Set(seats).size !== seats.length || !bkWhole(room) || room < 1) return bkNo("seats");
+    if (!bkWhole(x.from) || x.from <= this.now()) return bkNo("time");
+    const id = this.id("ss"); this.sessions.push({ id, service: s.id, from: x.from, to: x.from + (x.minutes ?? s.minutes) * 60, room, seats, stopped: false }); return { ok: true, id };
+  }
+  /** Time a unit is not free: a break, a day off, or a time taken in another calendar (`outside` names it, once). */
+  block(x: { unit: string; from: number; to: number; why: string; outside?: string; by: string }): BkRes & { clash?: string[] } {
+    if (!this.may(x.by, "desk")) return bkNo("not_allowed");
+    if (!this.unit(x.unit)) return bkNo("no_unit");
+    if (!bkWhole(x.from) || !bkWhole(x.to) || x.to <= x.from) return bkNo("time");
+    if (x.outside && this.busy.some((b) => b.outside === x.outside)) return { ok: true };
+    this.busy.push({ unit: x.unit, from: x.from, to: x.to, why: x.why, outside: x.outside ?? null });
+    return { ok: true, clash: this.bookings.filter((b) => this.live(b) && b.units.includes(x.unit) && b.from < x.to && b.to > x.from).map((b) => b.id) };   // a booking already made is never dropped: a person moves it
+  }
+
+  // ---- what is free
+  private live(b: Bk): boolean { return b.state === "confirmed" || b.state === "checked_in" || b.state === "asked" || (b.state === "held" && b.until! > this.now()); }
+  private kept(b: Bk): [number, number] { const s = this.service(b.service)!; return [b.from - s.before * 60, b.to + s.after * 60]; }
+  /** Whether the unit is open for the whole stretch and nothing else has it. */
+  unitFree(u: BkUnit, from: number, to: number, but = ""): boolean {
+    if (u.stopped) return false;
+    if (this.busy.some((b) => b.unit === u.id && b.from < to && b.to > from)) return false;
+    return !this.bookings.some((b) => { if (b.id === but || b.clash || !b.units.includes(u.id) || !this.live(b)) return false; const [a, z] = this.kept(b); return a < to && z > from; });
+  }
+  private openFor(u: BkUnit, from: number, to: number): boolean {
+    if (!u.hours) return true;
+    const zone = this.place(u.place)!.zone, day = bkDate(from, zone);
+    return [bkDay(day, -1), day].some((d) => u.hours![bkWeekday(d)]!.some(([a, b]) => bkAt(d, a, zone) <= from && bkAt(d, b, zone) >= to));
+  }
+  /** One unit for every need, or units put together for one, all of them or none. The smallest that fits is taken first. */
+  private give(s: BkService, from: number, to: number, guests: number, prefer = "", but = ""): string[] | null {
+    const a = from - s.before * 60, z = to + s.after * 60;
+    const ok = (id: string): boolean => { const u = this.unit(id)!; return (s.way === "nights" || this.openFor(u, from, to)) && this.unitFree(u, a, z, but); };
+    const wants = s.way === "table" || s.way === "nights" || s.way === "thing";
+    const choices = s.needs.map((need, i) => {
+      const big = i === 0 && wants, singles = need.filter((id) => (!big || this.unit(id)!.fits >= guests) && ok(id)).map((id) => [id]);
+      const pairs = big && !singles.length ? s.joins.filter((j) => j.every((id) => need.includes(id)) && j.reduce((n, id) => n + this.unit(id)!.fits, 0) >= guests && j.every(ok)).map((j) => [...j]) : [];
+      const size = (g: string[]): number => g.reduce((n, id) => n + this.unit(id)!.fits, 0);
+      return [...singles, ...pairs].sort((p, q) => Number(q.includes(prefer)) - Number(p.includes(prefer)) || (big ? size(p) - size(q) : 0) || p.length - q.length);
+    });
+    if (prefer && s.needs.some((n) => n.includes(prefer)) && !choices.some((c) => c[0]?.includes(prefer))) return null;      // "my person" means that person
+    const pick = (i: number, taken: string[]): string[] | null => {
+      if (i === choices.length) return taken;
+      for (const c of choices[i]!) if (!c.some((id) => taken.includes(id))) { const r = pick(i + 1, [...taken, ...c]); if (r) return r; }
+      return null;
+    };
+    return pick(0, []);
+  }
+  /** The start times of a day that are free now, for a time, a table or a thing. Past times are never offered. */
+  free(service: string, date: string, guests: number, x: { minutes?: number; prefer?: string } = {}): number[] {
+    const s = this.service(service);
+    if (!s || !["time", "table", "thing"].includes(s.way) || !goodDate(date) || !bkWhole(guests) || guests < 1) return [];
+    const zone = this.zone(s), len = (x.minutes ?? s.minutes) * 60, out: number[] = [];
+    let last = -1;
+    for (let m = 0; m < 1440; m += s.step) { const t = bkAt(date, m, zone); if (t > last && t > this.now() && this.give(s, t, t + len, guests, x.prefer)) out.push(t); last = Math.max(last, t); }
+    return out;
+  }
+  /** Seats or places left in a session. */
+  left(session: string, but = ""): { room: number; seats: string[] } {
+    const x = this.session(session);
+    if (!x) return { room: 0, seats: [] };
+    const on = this.bookings.filter((b) => b.session === session && b.id !== but && !b.clash && this.live(b)), taken = new Set(on.flatMap((b) => b.seats));
+    return { room: x.stopped ? 0 : x.room - on.reduce((n, b) => n + b.guests, 0), seats: x.stopped ? [] : (x.seats ?? []).filter((y) => !taken.has(y)) };
+  }
+
+  // ---- the full price, before anything is held
+  private rate(s: BkService, date: string, minute: number): number {
+    const y = s.seasons.find((q) => q.from <= date && date <= q.to && (!q.days || q.days.includes(bkWeekday(date))) && (!q.minutes || (q.minutes[0] <= minute && minute < q.minutes[1])));
+    return y ? bkShare(s.price, y.bp) : s.price;
+  }
+  private when(s: BkService, a: BkAsk): [number, number] | string {
+    if (s.way === "nights") {
+      if (!a.date || !goodDate(a.date) || !a.nights || !bkWhole(a.nights) || a.nights < 1 || a.nights > 365) return "nights";
+      return [bkAt(a.date, s.enter, this.zone(s)), bkAt(bkDay(a.date, a.nights), s.leave, this.zone(s))];
+    }
+    if (["seats", "tickets", "class"].includes(s.way)) { const x = this.session(a.session ?? ""); return x && x.service === s.id ? [x.from, x.to] : "no_session"; }
+    const len = a.minutes ?? s.minutes;
+    if (!a.start || !bkWhole(a.start) || !bkWhole(len) || len < 5 || (a.minutes !== undefined && s.per !== "hour" && a.minutes !== s.minutes)) return "time";
+    return [a.start, a.start + len * 60];
+  }
+  quote(service: string, a: BkAsk): BkQuote | string {
+    const s = this.service(service);
+    if (!s) return "no_service";
+    if (!bkWhole(a.guests) || a.guests < 1) return "guests";
+    const w = this.when(s, a);
+    if (typeof w === "string") return w;
+    const zone = this.zone(s), date = bkDate(w[0], zone), minute = bkMinute(w[0], zone), lines: BkQuote["lines"] = [];
+    const grouped = Object.entries(a.groups ?? {}) as [BkGroup, number][];
+    if (grouped.some(([g, n]) => !bkWhole(n) || s.groups[g] === undefined) || grouped.reduce((n, [, k]) => n + k, 0) > a.guests) return "groups";
+    const add = (what: BkQuote["lines"][number]["what"], n: number, each: number, tag: string): void => { if (n) lines.push({ what, n, each, amount: n * each, tag }); };
+    if (s.per === "night") for (let i = 0; i < (a.nights ?? 0); i++) { const d = bkDay(a.date!, i); add("night", 1, this.rate(s, d, s.enter), d); }
+    else {
+      const r = this.rate(s, date, minute);
+      if (s.per === "guest") { add("guest", a.guests - grouped.reduce((n, [, k]) => n + k, 0), r, ""); for (const [g, n] of grouped) add("guest", n, bkShare(r, s.groups[g]!), g); }
+      else if (s.per === "hour") { const m = a.minutes ?? s.minutes; lines.push({ what: "price", n: m, each: r, amount: Math.floor((r * m + 30) / 60), tag: "" }); }
+      else add("price", 1, r, "");
+    }
+    let total = lines.reduce((n, l) => n + l.amount, 0);
+    if (a.code) { const bp = s.codes[a.code]; if (bp === undefined) return "code"; const off = bkShare(total, bp); lines.push({ what: "code", n: 1, each: -off, amount: -off, tag: a.code }); total -= off; }
+    if (!Number.isSafeInteger(total)) return "not_whole";
+    const until = R.cancel[s.rule].free_until_s;
+    return { lines, total, currency: s.currency, deposit: bkShare(total, s.deposit_bp), late_fee: s.rule === "fixed" ? total : bkShare(total, s.late_bp), no_show_fee: s.rule === "fixed" ? total : bkShare(total, s.no_show_bp), rule: s.rule, free_until: until === null ? null : w[0] - until, start: w[0] };
+  }
+
+  // ---- booking
+  private fit(s: BkService, a: BkAsk, customer: string, but = ""): { from: number; to: number; units: string[]; seats: string[] } | string {
+    const w = this.when(s, a);
+    if (typeof w === "string") return w;
+    const [from, to] = w;
+    if (from <= this.now()) return "past";
+    if (s.per_person !== null) { const had = this.bookings.filter((b) => b.service === s.id && b.session === (a.session ?? null) && b.customer === customer && b.id !== but && this.live(b)).reduce((n, b) => n + b.guests, 0); if (had + a.guests > s.per_person) return "per_person"; }
+    if (a.session) {
+      const l = this.left(a.session, but), seats = [...(a.seats ?? [])];
+      if (l.room < a.guests) return "full";
+      if (this.session(a.session)!.seats && (seats.length !== a.guests || new Set(seats).size !== seats.length)) return "choose_seats";
+      if (seats.some((x) => !l.seats.includes(x))) return "seat_taken";
+      return { from, to, units: [], seats };
+    }
+    const units = this.give(s, from, to, a.guests, a.prefer, but);
+    return units ? { from, to, units, seats: [] } : "full";
+  }
+  /** Holds the place while the customer pays: ten minutes, or longer where the business allows it. */
+  hold(service: string, a: BkAsk, x: { customer: string; source: BkSource; first?: boolean; for_s?: number }): BkRes & { quote?: BkQuote } { this.sweep(); return this.take(service, a, x); }
+  private take(service: string, a: BkAsk, x: { customer: string; source: BkSource; first?: boolean; for_s?: number }): BkRes & { quote?: BkQuote } {
+    const s = this.service(service);
+    if (!s) return bkNo("no_service");
+    if (!x.customer.trim()) return bkNo("customer");
+    const secs = x.for_s ?? R.hold.pay_s;
+    if (!bkWhole(secs) || secs < 1 || secs > Math.max(R.hold.pay_s, s.long_hold_s)) return bkNo("hold_too_long");
+    const q = this.quote(service, a);
+    if (typeof q === "string") return bkNo(q);
+    const f = this.fit(s, a, x.customer);
+    if (typeof f === "string") return bkNo(f);
+    const id = this.id("bk"), t = this.now();
+    this.bookings.push({ id, service, units: f.units, session: a.session ?? null, seats: f.seats, from: f.from, to: f.to, guests: a.guests, customer: x.customer, source: x.source, quote: q, state: "held", until: t + secs, made: t, digest: null, paid: [], back: [], owed_back: 0, cash: false, asked: null, coming: false, fee: 0, first: x.first ?? false, log: [{ t, what: "held", by: x.customer }], dispute: null, clash: null, ask: { ...a } });
+    return { ok: true, id, quote: q };
+  }
+  private set(b: Bk, state: BkState, by: string): boolean {
+    if (!(R.moves[b.state] as readonly string[]).includes(state)) return false;
+    b.state = state; if (state !== "held") b.until = null;
+    b.log.push({ t: this.now(), what: state, by }); return true;
+  }
+  /** The ticket's code is given once, to the customer; only its digest stays here. */
+  private ticket(b: Bk): string { if (b.digest) this.old.add(b.digest); const c = this.doors.code(); b.digest = this.doors.digest(c); return c; }
+  private isHeld(b: Bk): boolean { return b.state === "held" && b.until! > this.now(); }
+  /** Paying at the place, or nothing to pay. A deposit or a business that says yes itself comes first. */
+  book(id: string): BkRes & { code?: string; waits?: "deposit" | "business" } {
+    const b = this.get(id);
+    if (!b) return bkNo("no_booking");
+    if (!this.isHeld(b)) return bkNo("hold_over");
+    const s = this.service(b.service)!, need = b.quote.rule === "fixed" ? b.quote.total : b.quote.deposit;
+    if (b.quote.total && !s.cash) return bkNo("pay_first");
+    if (need > this.paidIn(b)) return { ok: false, why: "pay_first", waits: "deposit" };
+    b.cash = b.quote.total > this.paidIn(b);
+    if (s.approve) { this.set(b, "asked", b.customer); return { ok: true, id, waits: "business" }; }
+    this.set(b, "confirmed", b.customer);
+    return { ok: true, id, code: this.ticket(b) };
+  }
+  paidIn(b: Bk): number { return b.paid.reduce((n, p) => n + p.amount, 0); }
+  /** Only the provider's own answer, written by the cloud, counts as paid; the same answer twice changes nothing. A payment that comes
+   *  after the hold ended keeps the place if it is still free, otherwise all of it is owed back. */
+  paid(id: string, amount: number, ref: string): BkRes & { code?: string; owed_back?: number } {
+    const b = this.get(id);
+    if (!b) return bkNo("no_booking");
+    if (b.paid.some((p) => p.ref === ref)) return { ok: true, id };
+    if (!bkWhole(amount) || amount < 1 || !ref.trim()) return bkNo("not_whole");
+    const s = this.service(b.service)!;
+    b.paid.push({ amount, ref, t: this.now() });
+    const over = this.paidIn(b) - b.quote.total;
+    if (b.state === "held" || b.state === "released") {
+      if (!this.isHeld(b)) {
+        const f = this.fit(s, b.ask, b.customer, b.id);
+        if (typeof f === "string") { if (b.state === "held") this.set(b, "released", "clock"); b.owed_back = this.paidIn(b) - this.givenBack(b); return { ok: false, why: "place_gone", owed_back: b.owed_back }; }
+        b.units = f.units; b.state = "held"; b.until = this.now() + R.hold.pay_s;
+      }
+      if (this.paidIn(b) < (b.quote.deposit && s.cash ? b.quote.deposit : b.quote.total)) return { ok: true, id };
+      if (s.approve) { this.set(b, "asked", b.customer); return { ok: true, id }; }
+      this.set(b, "confirmed", "provider"); if (over > 0) b.owed_back = over;
+      return { ok: true, id, code: this.ticket(b) };
+    }
+    if (["cancelled", "no_show"].includes(b.state)) { b.owed_back = this.paidIn(b) - this.givenBack(b) - b.fee; return { ok: true, id, owed_back: b.owed_back }; }
+    if (over > 0) b.owed_back = over - this.givenBack(b);
+    if (this.paidIn(b) >= b.quote.total) b.cash = false;
+    return { ok: true, id };
+  }
+  private givenBack(b: Bk): number { return b.back.reduce((n, p) => n + p.amount, 0); }
+  /** The provider confirmed that money went back. */
+  refunded(id: string, amount: number, ref: string): BkRes {
+    const b = this.get(id);
+    if (!b) return bkNo("no_booking");
+    if (b.back.some((p) => p.ref === ref)) return { ok: true };
+    if (!bkWhole(amount) || amount < 1 || amount > b.owed_back) return bkNo("too_much");
+    b.back.push({ amount, ref, t: this.now() }); b.owed_back -= amount; return { ok: true };
+  }
+  /** The business answers a request. */
+  answer(id: string, yes: boolean, by: string): BkRes & { code?: string } {
+    const b = this.get(id);
+    if (!this.may(by, "desk")) return bkNo("not_allowed");
+    if (!b || b.state !== "asked") return bkNo("no_booking");
+    if (yes) { this.set(b, "confirmed", by); return { ok: true, id, code: this.ticket(b) }; }
+    this.set(b, "cancelled", by); b.owed_back = this.paidIn(b); this.freed(); return { ok: true, id };
+  }
+
+  // ---- changing and cancelling
+  /** What a customer pays to cancel now: exactly what was shown at booking, and never after the business changed the rule. */
+  feeNow(b: Bk): number { return b.quote.free_until !== null && this.now() <= b.quote.free_until ? 0 : b.quote.late_fee; }
+  cancel(id: string, by: "customer" | "business", who: string): BkRes & { fee?: number; owed_back?: number } {
+    const b = this.get(id);
+    if (!b) return bkNo("no_booking");
+    if (by === "business" ? !this.may(who, "desk") : who !== b.customer) return bkNo("not_allowed");
+    if (b.state === "held") { this.set(b, "released", who); this.freed(); return { ok: true, fee: 0, owed_back: b.owed_back }; }
+    if (b.state !== "confirmed" && b.state !== "asked") return bkNo("state");
+    if (by === "customer" && b.from <= this.now()) return bkNo("past");
+    const fee = by === "business" || b.state === "asked" ? 0 : this.feeNow(b);
+    this.set(b, "cancelled", who); b.fee = Math.min(fee, b.quote.total);
+    b.owed_back = Math.max(0, this.paidIn(b) - this.givenBack(b) - b.fee);
+    this.freed();
+    return { ok: true, fee: b.fee, owed_back: b.owed_back };
+  }
+  /** Another time for the same booking, while cancelling is still free or by the desk. The old place is given up only once the new one is there. */
+  change(id: string, a: Partial<BkAsk>, who: string): BkRes & { more?: number; code?: string } {
+    const b = this.get(id);
+    if (!b || b.state !== "confirmed") return bkNo(b ? "state" : "no_booking");
+    const desk = this.may(who, "desk");
+    if (!desk && who !== b.customer) return bkNo("not_allowed");
+    if (!desk && this.feeNow(b) > 0) return bkNo("too_late");
+    const ask = { ...b.ask, ...a }, s = this.service(b.service)!, q = this.quote(b.service, ask);
+    if (typeof q === "string") return bkNo(q);
+    const f = this.fit(s, ask, b.customer, b.id);
+    if (typeof f === "string") return bkNo(f);
+    const was = b.quote.total; Object.assign(b, { ask, from: f.from, to: f.to, units: f.units, seats: f.seats, session: ask.session ?? null, guests: ask.guests, quote: q, asked: null, coming: false });
+    b.log.push({ t: this.now(), what: "changed", by: who });
+    b.owed_back = Math.max(0, this.paidIn(b) - this.givenBack(b) - q.total);
+    this.freed();
+    return { ok: true, id, more: q.total - was, code: this.ticket(b) };
+  }
+  noShow(id: string, by: string): BkRes & { fee?: number } {
+    const b = this.get(id);
+    if (!this.may(by, "desk")) return bkNo("not_allowed");
+    if (!b || b.state !== "confirmed") return bkNo("state");
+    if (this.now() < b.from + R.no_show.grace_s) return bkNo("too_early");
+    this.set(b, "no_show", by); b.fee = b.quote.no_show_fee; b.owed_back = Math.max(0, this.paidIn(b) - this.givenBack(b) - b.fee);
+    return { ok: true, fee: b.fee };
+  }
+  dispute(id: string, who: string): BkRes {
+    const b = this.get(id);
+    if (!b || b.state !== "no_show" || b.dispute) return bkNo("state");
+    if (who !== b.customer) return bkNo("not_allowed");
+    if (this.now() > b.log.at(-1)!.t + R.no_show.dispute_s) return bkNo("too_late");
+    b.dispute = { t: this.now(), settled: null, by: null }; b.log.push({ t: this.now(), what: "disputed", by: who }); return { ok: true };
+  }
+  /** Settled by an owner or a manager who did not mark the no-show. */
+  settle(id: string, keep: boolean, by: string): BkRes {
+    const b = this.get(id);
+    if (!b?.dispute || b.dispute.settled) return bkNo("state");
+    if (!this.may(by, "set_up")) return bkNo("not_allowed");
+    if (b.log.find((l) => l.what === "no_show")?.by === by) return bkNo("someone_else");
+    b.dispute.settled = keep ? "kept" : "given_back"; b.dispute.by = by; b.log.push({ t: this.now(), what: b.dispute.settled, by });
+    if (!keep) { b.fee = 0; b.owed_back = this.paidIn(b) - this.givenBack(b); }
+    return { ok: true };
+  }
+
+  // ---- the clock
+  /** Ends holds, asks those who pay at the place to confirm, frees places nobody answered for, and moves the waiting list on. */
+  tick(): { ask: string[]; released: string[]; offers: { wait: string; booking: string; customer: string; until: number }[] } {
+    const t = this.now(), ask: string[] = [], released = this.sweep();
+    for (const b of this.bookings) if (b.state === "confirmed" && b.cash && !this.paidIn(b) && !b.coming && !b.clash) {
+      if (b.asked === null) { if (t >= b.from - R.cash.ask_before_s && b.made <= b.from - R.cash.ask_before_s && t < b.from) { b.asked = t; b.log.push({ t, what: "asked_coming", by: "clock" }); ask.push(b.id); } }
+      else if (t >= b.asked + R.cash.answer_s && t < b.from) { this.set(b, "released", "clock"); if (b.digest) this.old.add(b.digest); released.push(b.id); }
+    }
+    this.freed();
+    return { ask, released, offers: this.offers() };
+  }
+  /** Holds and offers whose time is over end here, so someone waiting always comes before someone new. */
+  private sweep(): string[] {
+    const t = this.now(), out: string[] = [];
+    for (const b of this.bookings) if (b.state === "held" && b.until! <= t) { this.set(b, "released", "clock"); b.owed_back = this.paidIn(b) - this.givenBack(b); out.push(b.id); }
+    for (const w of this.waits) if (w.offer && !w.ended && this.get(w.offer.booking)!.state === "released") { w.offer = null; w.t = t; }
+    this.freed(); return out;
+  }
+  /** "Yes, I am coming." */
+  coming(id: string, who: string): BkRes {
+    const b = this.get(id);
+    if (!b || b.state !== "confirmed" || who !== b.customer) return bkNo(b ? "not_allowed" : "no_booking");
+    b.coming = true; b.log.push({ t: this.now(), what: "coming", by: who }); return { ok: true };
+  }
+
+  // ---- the waiting list
+  wait(service: string, a: BkAsk, customer: string): BkRes {
+    const s = this.service(service);
+    if (!s) return bkNo("no_service");
+    const q = this.quote(service, a);
+    if (typeof q === "string") return bkNo(q);
+    if (typeof this.fit(s, a, customer) !== "string") return bkNo("free_now");
+    if (this.waits.some((w) => !w.ended && w.customer === customer && w.service === service && w.ask.session === a.session && w.ask.start === a.start && w.ask.date === a.date)) return bkNo("waiting_already");
+    const id = this.id("wt"); this.waits.push({ id, service, ask: { ...a }, customer, t: this.now(), offer: null, ended: null }); return { ok: true, id };
+  }
+  leaveWait(id: string, who: string): BkRes {
+    const w = this.waits.find((x) => x.id === id);
+    if (!w || w.ended || w.customer !== who) return bkNo("not_allowed");
+    w.ended = "left"; if (w.offer) { const b = this.get(w.offer.booking)!; if (b.state === "held") this.set(b, "released", who); }
+    this.freed(); return { ok: true };
+  }
+  private news: { wait: string; booking: string; customer: string; until: number }[] = [];
+  /** Offers what came free to the first person it suits, one offer each, and tells who was offered since the last time it was asked. */
+  private freed(): void {
+    for (const w of [...this.waits].sort((a, b) => a.t - b.t || Number(a.id.slice(2)) - Number(b.id.slice(2)))) {
+      if (w.ended) continue;
+      if (w.offer) { const b = this.get(w.offer.booking); if (b && ["confirmed", "asked", "checked_in"].includes(b.state)) w.ended = "booked"; continue; }
+      const r = this.take(w.service, w.ask, { customer: w.customer, source: "own_link" });
+      if (!r.ok) { if (r.why === "past") w.ended = "left"; continue; }
+      const b = this.get(r.id!)!; b.until = Math.min(this.now() + R.waiting.offer_s, b.from); w.offer = { booking: b.id, until: b.until };
+      this.news.push({ wait: w.id, booking: b.id, customer: w.customer, until: b.until });
+    }
+  }
+  /** The offers made since the last time, for the messages to send. */
+  offers(): { wait: string; booking: string; customer: string; until: number }[] { const o = this.news; this.news = []; return o; }
+
+  // ---- the door
+  /** One look at a ticket. Only "ok" lets someone in, once. */
+  door(code: string, place: string, by: string): { answer: BkDoor; booking?: string; guests?: number; to_pay?: number } {
+    if (!this.may(by, "desk")) return { answer: "not_valid" };
+    const d = this.doors.digest(code), b = this.old.has(d) ? undefined : this.bookings.find((x) => x.digest === d);
+    if (!b) return { answer: "not_valid" };
+    if (this.service(b.service)!.place !== place) return { answer: "elsewhere" };
+    if (b.state === "checked_in") return { answer: "used", booking: b.id };
+    if (b.state !== "confirmed" || b.clash) return { answer: "not_valid" };
+    if (this.now() < b.from - R.door.early_s) return { answer: "early", booking: b.id };
+    if (this.now() >= b.to) return { answer: "over", booking: b.id };
+    this.set(b, "checked_in", by);
+    return { answer: "ok", booking: b.id, guests: b.guests, to_pay: Math.max(0, b.quote.total - this.paidIn(b)) };
+  }
+  /** Passing a ticket on to someone else, never above the price paid. The old code stops at once. */
+  passOn(id: string, from: string, to: string, price: number): BkRes & { code?: string } {
+    const b = this.get(id);
+    if (!b || b.state !== "confirmed") return bkNo(b ? "state" : "no_booking");
+    if (b.customer !== from) return bkNo("not_allowed");
+    const s = this.service(b.service)!;
+    if (!(R.passing_on.ways as readonly string[]).includes(s.way)) return bkNo("not_passed_on");
+    if (!to.trim() || to === from) return bkNo("customer");
+    if (!bkWhole(price) || price > this.paidIn(b)) return bkNo("too_much");
+    if (s.per_person !== null && this.bookings.filter((x) => x.id !== b.id && x.service === s.id && x.session === b.session && x.customer === to && this.live(x)).reduce((n, x) => n + x.guests, 0) + b.guests > s.per_person) return bkNo("per_person");
+    b.customer = to; b.log.push({ t: this.now(), what: "passed_on", by: from }); return { ok: true, id, code: this.ticket(b) };
+  }
+
+  // ---- without a network
+  /** Bookings another device made while it was offline, in the order they were made. A clash is kept and waits for a manager. */
+  join(list: readonly { key: string; service: string; ask: BkAsk; customer: string; source: BkSource; t: number; digest: string }[]): { added: string[]; clashes: string[]; again: number; refused: string[] } {
+    const out = { added: [] as string[], clashes: [] as string[], again: 0, refused: [] as string[] };
+    for (const x of [...list].sort((a, b) => a.t - b.t || (a.key < b.key ? -1 : 1))) {
+      if (this.bookings.some((b) => b.log[0]!.what === `offline:${x.key}`)) { out.again++; continue; }
+      const s = this.service(x.service), q = s ? this.quote(x.service, x.ask) : "no_service", w = s ? this.when(s, x.ask) : "no_service";
+      if (!s || typeof q === "string" || typeof w === "string") { out.refused.push(x.key); continue; }
+      const f = this.fit(s, x.ask, x.customer), ok = typeof f !== "string", id = this.id("bk");
+      this.bookings.push({ id, service: s.id, units: ok ? f.units : [], session: x.ask.session ?? null, seats: ok ? f.seats : [...(x.ask.seats ?? [])], from: w[0], to: w[1], guests: x.ask.guests, customer: x.customer, source: x.source, quote: q, state: "confirmed", until: null, made: x.t, digest: x.digest, paid: [], back: [], owed_back: 0, cash: q.total > 0, asked: null, coming: false, fee: 0, first: false,
+        log: [{ t: x.t, what: `offline:${x.key}`, by: x.customer }], dispute: null, clash: ok ? null : f, ask: { ...x.ask } });
+      (ok ? out.added : out.clashes).push(id);
+    }
+    return out;
+  }
+  /** A manager settles a clash: another time for that booking, or it is cancelled by the business with everything back. */
+  settleClash(id: string, how: { move: Partial<BkAsk> } | "cancel", by: string): BkRes & { code?: string } {
+    const b = this.get(id);
+    if (!this.may(by, "set_up")) return bkNo("not_allowed");
+    if (!b?.clash) return bkNo("state");
+    if (how === "cancel") { b.clash = null; return this.cancel(id, "business", by); }
+    const r = this.change(id, how.move, by); if (r.ok) b.clash = null; return r;
+  }
+
+  // ---- what the business sees
+  day(place: string, date: string, who: string): { booking: string; service: string; units: string[]; from: number; to: number; guests: number; state: BkState; to_pay: number; clash: boolean }[] | null {
+    const p = this.place(place);
+    if (!p || !this.may(who, "see")) return null;
+    const a = bkAt(date, 0, p.zone), z = bkAt(bkDay(date, 1), 0, p.zone);
+    return this.bookings.filter((b) => this.service(b.service)!.place === place && b.from < z && b.to > a && b.state !== "released" && (b.state !== "held" || b.until! > this.now()))
+      .sort((x, y) => x.from - y.from || Number(x.id.slice(2)) - Number(y.id.slice(2)))
+      .map((b) => ({ booking: b.id, service: b.service, units: b.units, from: b.from, to: b.to, guests: b.guests, state: b.state, to_pay: Math.max(0, b.quote.total - this.paidIn(b)), clash: !!b.clash }));
+  }
+  /** What other services may know of a booking: never who it is for. */
+  statusFor(id: string): Readonly<{ booking: string; kind: BkKind; from: number; to: number; guests: number; state: BkState; total: number; paid: number; fee: number; currency: string }> | null {
+    const b = this.get(id); if (!b) return null;
+    return Object.freeze({ booking: b.id, kind: this.service(b.service)!.kind, from: b.from, to: b.to, guests: b.guests, state: b.state, total: b.quote.total, paid: this.paidIn(b) - this.givenBack(b), fee: b.fee, currency: b.quote.currency });
+  }
+}
