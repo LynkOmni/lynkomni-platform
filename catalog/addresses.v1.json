@@ -526,7 +526,8 @@
   "/motion/sea/bridge",
   "/motion/sea/crew",
   "/motion/sea/shore",
-  "/motion/air/cockpit"
+  "/motion/air/cockpit",
+  "/motion/air/operations"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -868,7 +869,8 @@
    "/motion/sea/bridge",
    "/motion/sea/crew",
    "/motion/sea/shore",
-   "/motion/air/cockpit"
+   "/motion/air/cockpit",
+   "/motion/air/operations"
   ],
   "public": {
    "lists": [

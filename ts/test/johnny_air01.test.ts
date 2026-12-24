@@ -53,6 +53,10 @@ test("AIR-01: an overdue flight is raised from its deadline even when it is sile
   to(4 * H + 1);
   assert.deepEqual(a.overdue(pos).map((x) => [x.tell, x.late_s, x.fuel_out]), [["ops", 3_601, true], ["contacts", 3_601, true], ["call_rescue", 3_601, true]]);
   assert.equal(a.handToRescue(id, "pia").why, "not_allowed");
+  assert.equal(a.called(id, "Tower", "pia").why, "not_allowed", "the desk keeps who was called");
+  assert.equal(a.called(id, "  ", "ops").why, "note_missing");
+  assert.ok(a.called(id, " Tower: looking ", "ops").ok);
+  assert.deepEqual(a.calls.map((c) => [c.flight, c.by, c.note]), [[id, "ops", "Tower: looking"]]);
   assert.ok(a.handToRescue(id, "ops").ok);
   // The landing message had only been waiting for a network: it counts at its own time, ten minutes before the deadline.
   assert.deepEqual(a.land(id, T + 3 * H - 600, "pia"), { ok: true, was_late_s: 0 });
@@ -166,4 +170,17 @@ test("AIR-01: the arrival time says where it comes from, and a shared flight nev
   to(32 * H); assert.equal(a.sharedView(s, "client")!.progress, 95, "never whole before it has landed");
   a.land(f, T + 32 * H, "pia");
   assert.equal(a.sharedView(s, "client"), null);
+});
+
+test("AIR-01: a flight that leaves early is raised no later than its fuel lasts", () => {
+  const { a, c, to } = world(), id = a.plan(plan(c, "E1", 5 * H)).id!;
+  // Planned from 5 h to 7 h; it leaves at 1 h with 4 h of fuel, so the fuel lasts until 5 h, before the old deadline.
+  to(H); assert.ok(a.start(id, T + H, "pia").ok);
+  assert.equal(a.flight(id)!.deadline, T + 5 * H);
+  to(5 * H - 1); assert.deepEqual(a.overdue(), []);
+  to(5 * H); assert.deepEqual(a.overdue().map((x) => x.tell), ["ops"]);
+  // Leaving late moves nothing: planned from 6 h to 8 h, off at 7 h, still due at 8 h.
+  const w = world(), late = w.a.plan(plan(w.c, "E2", 6 * H)).id!;
+  w.to(7 * H); assert.ok(w.a.start(late, T + 7 * H, "pia").ok);
+  assert.equal(w.a.flight(late)!.deadline, T + 8 * H);
 });

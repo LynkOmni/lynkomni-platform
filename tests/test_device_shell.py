@@ -18,7 +18,7 @@ except ImportError:          # pragma: no cover
     sync_playwright = None
 
 # Devices with the full shell bar (search, help, account, chip), and the state that shows a signed-in screen.
-NAVIGATED = {"pos-terminal": "pin", "counter-tablet": "sell", "kitchen-screen": None, "bet-counter": "home", "rider-phone": "list", "motion-driver-phone": "home", "motion-crew-phone": "home", "motion-bridge": "under_way", "guard-gate-post": "board", "guard-patrol-phone": "round", "motion-map": "map", "motion-tracker-phone": "sharing", "sentry-control-room": "board", "motion-dispatch-desk": "board", "motion-cockpit": "ready", "motion-shore-office": "all_well", "stock-scanner": "list", "owner-web": None}
+NAVIGATED = {"pos-terminal": "pin", "counter-tablet": "sell", "kitchen-screen": None, "bet-counter": "home", "rider-phone": "list", "motion-driver-phone": "home", "motion-crew-phone": "home", "motion-bridge": "under_way", "guard-gate-post": "board", "guard-patrol-phone": "round", "motion-map": "map", "motion-tracker-phone": "sharing", "sentry-control-room": "board", "motion-dispatch-desk": "board", "motion-flight-ops": "all_well", "motion-cockpit": "ready", "motion-shore-office": "all_well", "stock-scanner": "list", "owner-web": None}
 NOT_NAVIGATED = ("customer-display", "vcard-card", "mesh-relay", "track-page", "lynk-kiosk", "lynk-dscreen", "guard-monitoring-wall", "lynk-cdisplay", "queue-page", "survey-page", "files-signing", "status-page", "help-center", "map-app", "support-page", "safety-page", "pay-page", "shop-page")
 PROMO = re.compile(r"powered by|sponsored|promot", re.I)
 
