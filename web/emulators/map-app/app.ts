@@ -64,7 +64,8 @@ function panel(): void {
 }
 function main(): void {
   S.country = DATA.packOrder[0] ?? ""; panel(); draw();
-  document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) { V.act(b.dataset["act"] ?? ""); seen(); } });
+  document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) { V.act(b.dataset["act"] ?? ""); seen(); if (!document.activeElement?.matches("input, textarea")) KEYS.hide(); } });
+  document.addEventListener("keydown", (e) => { const k = e.key === "Enter" ? { "map:ask": "map:asked", "map:w-draft": "map:w-drafted" }[(e.target as HTMLElement).dataset?.["in"] ?? ""] : undefined; if (k) { e.preventDefault(); V.act(k); seen(); } });
   document.addEventListener("submit", (e) => { if ((e.target as HTMLElement).matches("[data-map-find]")) { e.preventDefault(); V.act("map:find"); } });
   document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement; if (i.matches("[data-in]:not(select)")) V.input(i.dataset["in"] ?? "", i.value); });
   document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement; if (i.matches("select[data-in]")) V.input(i.dataset["in"] ?? "", i.value); else if (i.matches("[data-map-file]")) { const f = (e.target as HTMLInputElement).files?.[0]; if (f) void f.text().then((x) => V.file(x, f.name)); } });
@@ -77,4 +78,4 @@ TRAIL = deviceTrail(HISTORY_RULES, { where: place, state: N, keys: ["at"], draw:
 /** Every Lynk name on this page carries its plain word (catalog/names.v1.json, ts/src/names.ts). */
 watchNames(document.body, () => t);
 /** The device's own on-screen keyboard: typing opens the keyboard drawn inside the device screen, never the tester's own. */
-new DeviceKeyboard(() => document.getElementById("screen"), (k) => t(k));
+const KEYS = new DeviceKeyboard(() => document.getElementById("screen"), (k) => t(k));

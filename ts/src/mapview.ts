@@ -19,6 +19,7 @@ import { mpArrive } from "./mapwork.js";
 import { MapUi } from "./mapui.js";
 import type { MuPad } from "./mapui.js";
 import { MapLand, mlNear } from "./mapplace.js";
+import { mqRead } from "./mapask.js";
 import { MapTeam, MT_PAGES } from "./mapteam.js";
 import type { MlRoads, MlSource } from "./mapplace.js";
 import { locDistanceM } from "./location.js";
@@ -57,7 +58,7 @@ export class MapView {
   constructor(private h: MvHost, src: MlSource, private born = h.now()) {
     this.land = new MapLand(src, (cc) => h.facts(cc)?.tz ?? null); this.city = new MpScene({});
     this.live = new LiveMap([{ id: "me", role: "owner" }], "pro", h.now, { digest: (s) => s, code: () => String(this.born) }); this.names = new LiveNames(h.now, (x) => { let k = 2166136261; for (const c of x) k = Math.imul(k ^ c.codePointAt(0)!, 16777619) >>> 0; return k.toString(36); });
-    this.team = new MapTeam({ t: h.t, esc: h.esc, locale: h.locale, now: h.now, money: (p) => h.facts(this.land.country(p) ?? h.home().country)?.currency ?? "", live: this.live, city: () => this.land.city(), km: this.km, long: this.long, clock: (p, t) => this.clock(p, t), btn: (a, x, o) => this.btn(a, x, o), field: (i, l, e) => this.field(i, l, e), select: (i, l, o, x) => this.select(i, l, o, x), typed: this.typed, warn: () => MAP_STYLES[this.look()].trail, show: (pts) => this.around(pts) }, INNER);
+    this.team = new MapTeam({ t: h.t, esc: h.esc, locale: h.locale, now: h.now, money: (p) => h.facts(this.land.country(p) ?? h.home().country)?.currency ?? "", live: this.live, city: () => this.land.city(), km: this.km, long: this.long, clock: (p, t) => this.clock(p, t), btn: (a, x, o) => this.btn(a, x, o), field: (i, l, e) => this.field(i, l, e), select: (i, l, o, x) => this.select(i, l, o, x), typed: this.typed, warn: () => MAP_STYLES[this.look()].trail, show: (pts) => this.around(pts), read: (x) => { const { r, ends } = this.read(x); return { m: r.m, s: r.s, numbers: r.numbers, at: ends[0]?.at ?? null, name: ends[0]?.name ?? "" }; } }, INNER);
     const s = h.kept("style"); this.style = s && s in MAP_STYLES ? (s as MpStyle) : null; const m = h.kept("miles"); this.miles = m === null ? null : m === "1";
     const old = JSON.parse(src.names) as { c: [string, OldName[]][]; t: [string, OldName[]][] }, was = new Map(old.t); this.before = new Map(old.c);
     this.land.towns.forEach((x, i) => { const id = `t${i}`, o = was.get(`${x.name}|${x.cc}`) ?? [...was].find(([k, n]) => k.endsWith(`|${x.cc}`) && n.some((y) => y[0] === x.name))?.[1]; this.names.add({ id, kind: "town", local: "en", names: o ? o.map(named) : [{ lang: "en", text: x.name }] }); this.town.set(id, { at: x.at, zoom: 9 }); });
@@ -136,7 +137,7 @@ export class MapView {
   // ---- looking around
   private exploreHtml(): string {
     const go: readonly [string, LocPlace, number][] = [[this.T("mp_world"), [8_000_000, 24_000_000], this.large ? 1.8 : 0.9], [this.T("mp_africa"), [3_000_000, 18_000_000], 2.8], ["Kigali", [-1_950_000, 30_060_000], 8], ["Douala", [4_050_000, 9_700_000], 8], ["Nairobi", CITY, 14.4]];
-    return `<h2>${this.X("mp_world_h")}</h2><p class="mp-sub">${this.X("mp_world_s")}</p><div class="mp-row">${go.map(([n, p, z]) => this.btn(`fly:${p[0]},${p[1]},${z}`, n)).join("")}</div>${this.live.places.length ? `<h2>${this.X("mp_places")}</h2>${this.live.places.map((p) => `<button type="button" class="mp-opt" data-act="map:mine:${p.id}"><span>${this.h.esc(p.name)}<small>${this.h.esc(p.landmark ?? "")}</small></span></button>`).join("")}` : ""}<h3>${this.X("mp_units")}</h3><div class="mp-seg">${this.btn("miles:0", this.T("mp_km"), { on: !this.mi })}${this.btn("miles:1", this.T("mp_mi"), { on: this.mi })}</div><p class="mp-sub">${this.X("mp_sample")}</p>`;
+    return `<h2>${this.X("mp_world_h")}</h2><p class="mp-sub">${this.X("mp_world_s")}</p><div class="mp-row">${go.map(([n, p, z]) => this.btn(`fly:${p[0]},${p[1]},${z}`, n)).join("")}</div>${this.assistHtml(null)}${this.live.places.length ? `<h2>${this.X("mp_places")}</h2>${this.live.places.map((p) => `<button type="button" class="mp-opt" data-act="map:mine:${p.id}"><span>${this.h.esc(p.name)}<small>${this.h.esc(p.landmark ?? "")}</small></span></button>`).join("")}` : ""}<h3>${this.X("mp_units")}</h3><div class="mp-seg">${this.btn("miles:0", this.T("mp_km"), { on: !this.mi })}${this.btn("miles:1", this.T("mp_mi"), { on: this.mi })}</div><p class="mp-sub">${this.X("mp_sample")}</p>`;
   }
   private facts(p: LocPlace): string {
     const now = this.h.now(), h = this.here(p, now), mine = h.offset_min - mpOffsetMin(this.h.home().zone, now), sun = mpSun(p, now), town = this.land.town(p, 60_000);
@@ -184,13 +185,36 @@ export class MapView {
   }
 
   // ---- LynkAssist on the map: it answers from the map and says how it knows; it never moves, stops or follows anyone
-  private assistHtml(c: End): string { const Q = ["far", "change", "leave"] as const, mine = this.from.name; if (!this.land.country(c.at)) return ""; return `<details id="mpAsk"${this.answer ? " open" : ""}><summary>${this.X("mp_ask")}</summary><div class="mp-row">${Q.map((q) => this.btn(`ask:${q}`, this.T(`mp_q_${q}`, { place: mine }), { on: this.answer?.q === q })).join("")}</div>${this.answer ? `<div class="mp-said" role="status"><p>${this.h.esc(this.answer.text)}</p><small>${this.X("mp_ask_how")}</small></div>` : ""}</details>`; }
+  private assistHtml(c: End | null): string {
+    const Q = ["far", "change", "leave"] as const, mine = this.from.name, ready = c && this.land.country(c.at) ? `<div class="mp-row">${Q.map((q) => this.btn(`ask:${q}`, this.T(`mp_q_${q}`, { place: mine }), { on: this.answer?.q === q })).join("")}</div>` : "";
+    return `<details id="mpAsk"${this.answer ? " open" : ""}><summary>${this.X(c ? "mp_ask" : "mp_ask_map")}</summary>${ready}${this.field("ask", this.T("mp_ask_yours"), this.T("mp_ask_hint"))}<div class="mp-row">${this.btn("asked", this.T("mp_ask_go"), { main: true })}</div>${this.answer ? `<div class="mp-said" role="status">${this.answer.text.split("\n").map((x) => `<p>${this.h.esc(x)}</p>`).join("")}${this.answer.q === "none" ? "" : `<small>${this.X("mp_ask_how")}</small>`}</div>` : ""}</details>`;
+  }
+  private wayTo(a: End, c: End, mode: MpMode): MpRoute | null { const R = this.land.inCity(a.at) && this.land.inCity(c.at) ? this.land.city() : this.land.wide(), x = mlNear(R, a.at), y = mlNear(R, c.at, R.part.get(x.node) ?? null), r = x.m < 60_000 && y.m < 60_000 && x.node !== y.node ? R.net.route({ from: x.node, to: y.node, mode, at: this.h.now(), news: this.live.news() }) : null; return r?.ok ? r : null; }
+  private noWay(a: End, c: End): string { return this.T("mp_ans_none", { km: this.km(locDistanceM(a.at, c.at)) }); }
+  private changes(a: End, c: End): string { const d = mpBorder(this.here(a.at), this.here(c.at)), says = d ? [d.to && d.from !== d.to ? this.T("mp_now_in", { country: this.land_name(d.to) }) : "", d.side ? this.T(d.side === "left" ? "mp_keep_left" : "mp_keep_right") : "", d.clock_min ? this.T("mp_clock", { n: `${d.clock_min > 0 ? "+" : "−"}${this.apart(d.clock_min)}` }) : "", d.money ? this.T("mp_pay", { money: this.cash(d.money) }) : ""].filter(Boolean) : []; return says.join(" "); }
+  /** When to go, to be there at a time of the day by the clock of the place itself. */
+  private leaveAt(a: End, c: End, s: number, min: number): string { const now = this.h.now(), z = this.land.zones(c.at, now)[0]!, off = mpOffsetMin(z, now) * 60; let there = Math.floor((now + off) / 86_400) * 86_400 + min * 60 - off; while (there - s < now) there += 86_400; const f = (p: LocPlace, t: number): string => new Intl.DateTimeFormat(this.h.locale(), { timeZone: this.land.zones(p, t)[0]!, weekday: "long", hour: "2-digit", minute: "2-digit" }).format(new Date(t * 1000)); return this.T("mp_ans_leave", { place: a.name, a: f(a.at, there - s), b: f(c.at, there) }); }
   private ask(q: string, c: End): void {
-    const a = this.from, R = this.land.inCity(a.at) && this.land.inCity(c.at) ? this.land.city() : this.land.wide(), x = mlNear(R, a.at), y = mlNear(R, c.at, R.part.get(x.node) ?? null), r = x.m < 60_000 && y.m < 60_000 && x.node !== y.node ? R.net.route({ from: x.node, to: y.node, mode: "car", at: this.h.now() }) : null, by = this.T("mp_ans_none", { km: this.km(locDistanceM(a.at, c.at)) }); let text = by;
-    if (q === "far" && r?.ok) text = this.T("mp_ans_far", { km: this.km(r.m), time: this.long(r.s), place: a.name });
-    if (q === "change") { const d = mpBorder(this.here(a.at), this.here(c.at)), says = d ? [d.to && d.from !== d.to ? this.T("mp_now_in", { country: this.land_name(d.to) }) : "", d.side ? this.T(d.side === "left" ? "mp_keep_left" : "mp_keep_right") : "", d.clock_min ? this.T("mp_clock", { n: `${d.clock_min > 0 ? "+" : "−"}${this.apart(d.clock_min)}` }) : "", d.money ? this.T("mp_pay", { money: this.cash(d.money) }) : ""].filter(Boolean) : []; text = says.length ? says.join(" ") : this.T("mp_ans_same"); }
-    if (q === "leave" && r?.ok) { const now = this.h.now(), z = this.land.zones(c.at, now)[0]!, off = mpOffsetMin(z, now) * 60; let nine = Math.floor((now + off) / 86_400) * 86_400 + 32_400 - off; while (nine - r.s < now) nine += 86_400; const f = (p: LocPlace, t: number): string => new Intl.DateTimeFormat(this.h.locale(), { timeZone: this.land.zones(p, t)[0]!, weekday: "long", hour: "2-digit", minute: "2-digit" }).format(new Date(t * 1000)); text = this.T("mp_ans_leave", { place: a.name, a: f(a.at, nine - r.s), b: f(c.at, nine) }); }
+    const a = this.from, r = this.wayTo(a, c, "car"); let text = this.noWay(a, c);
+    if (q === "far" && r) text = this.T("mp_ans_far", { km: this.km(r.m), time: this.long(r.s), place: a.name });
+    if (q === "change") text = this.changes(a, c) || this.T("mp_ans_same"); if (q === "leave" && r) text = this.leaveAt(a, c, r.s, 540);
     this.answer = { q, text }; this.panel();
+  }
+  /** A place as the person wrote it: their own, a part of the city, a town or country by any name it has or had, or a street. */
+  private named(text: string): (End & { by: string }) | null {
+    const k = mpFold(text); if (k.length < 2) return null; const own = this.live.places.find((p) => mpFold(p.name) === k); if (own) return { name: own.name, at: own.at, by: "" }; const inner = INNER.find((x) => mpFold(x.name) === k); if (inner) return { ...inner, by: "" };
+    const l = this.land.lands.find((x) => x.cc && mpFold(this.land_name(x.cc)) === k), at = l ? this.town.get(l.cc) : undefined; if (l && at) return { name: this.land_name(l.cc), at: at.at, by: "" };
+    const hit = this.names.find(text, "en", 5).filter((x) => mpFold(x.old ? x.by : x.now) === k || mpFold(x.by) === k).map((x) => ({ x, s: this.town.get(x.id) })).find((x) => x.s); if (hit) { const c = this.names.places.get(hit.x.id)!.kind === "country"; return { name: c ? this.land_name(hit.x.id) : hit.x.now, at: hit.s!.at, by: hit.x.old ? hit.x.by : "" }; }
+    if (k.length < 5) return null; const r = [...this.land.city().net.roads.values()].find((x) => x.name && mpFold(x.name) === k); return r ? { name: r.name!, at: this.middleOf(r.id)!, by: "" } : null;
+  }
+  private read(text: string): { r: ReturnType<typeof mqRead>; ends: (End & { by: string })[] } { const seen = new Map<string, End & { by: string }>(), r = mqRead(text, { locale: this.h.locale(), modes: (["motorbike", "bicycle", "truck", "bus", "walk", "car"] as const).map((m) => [m, this.T(`mp_m_${m}`)] as const), name: (x) => { const e = this.named(x); if (e) seen.set(e.name, e); return e?.name ?? null; } }); return { r, ends: r.places.map((n) => seen.get(n)!) }; }
+  private toAnswer(): void { (document.activeElement as HTMLElement | null)?.blur(); this.el.querySelector("#mpAsk .mp-said")?.scrollIntoView({ block: "nearest" }); }
+  /** A typed question (catalog/assist.v1.json map_ask): answered from the map on the device, with the places it used named first. */
+  private asked(text: string): void {
+    this.answer = null; if (!text.trim()) return; const { r, ends } = this.read(text), c = ends.length > 1 ? ends[1]! : ends[0] ?? this.chosen, a = ends.length > 1 ? ends[0]! : this.from; if (!c || (c.at[0] === a.at[0] && c.at[1] === a.at[1])) { this.answer = { q: "none", text: this.T("mp_ask_none") }; this.panel(); this.toAnswer(); return; }
+    const mode = (r.mode ?? "car") as MpMode, w = this.wayTo(a, c, mode), old = ends.map((e) => (e.by ? `${e.name}: ${this.T("mp_once", { name: e.by })}` : "")).filter(Boolean);
+    const says = [`${a.name} → ${c.name || mpDecimal(c.at, 4)}`, w ? this.T("mp_ask_by", { mode: this.T(`mp_m_${mode}`), km: this.km(w.m), time: this.long(w.s) }) : this.noWay(a, c), ...(w && r.clock_min !== null ? [this.leaveAt(a, c, w.s, r.clock_min)] : []), this.changes(a, c), ...old].filter(Boolean);
+    this.answer = { q: "typed", text: says.join("\n") }; this.panel(); this.toAnswer(); this.around([a.at, c.at]);
   }
 
   // ---- finding a way
@@ -311,12 +335,12 @@ export class MapView {
     else if (k === "forget" && c) { this.live.remove(v, "me"); this.blank(); this.said = ""; this.chosen = { name: "", at: c.at }; this.panel(true); }
     else if (k === "report" && c) { this.road = `${this.roadAt(c.at)}:${v}`; this.live.report({ road: this.road.split(":")[0]!, kind: v as MpReportKind, by: "me" }); this.said = this.T("mp_reported", { what: this.T(`mp_r_${v}`), road: this.streetAt(c.at) }); this.ways = []; this.panel(true); }
     else if (k === "second" && this.road) { const [road = "", kind = ""] = this.road.split(":"); this.live.report({ road, kind: kind as MpReportKind, by: `sample-${this.who++}` }); this.road = ""; this.said = this.T("mp_agreed"); this.panel(true); }
-    else if (k === "ask" && c) this.ask(v, c);
+    else if (k === "ask" && c) this.ask(v, c); else if (k === "asked") this.asked(this.typed["ask"] ?? "");
     else if (k === "rename" && c) this.rename(c);
     else if (k === "mode") { this.mode = v as MpMode; this.route(true); } else if (k === "way") { this.pick = +v; this.panel(); this.frameWay(); } else if (k === "nav") this.begin(); else if (k === "stop") this.end();
     else if (k === "faster" && T) { const s = T.way.far ? [60, 300, 1200] : [1, 4, 12]; T.x = s[(s.indexOf(T.x) + 1) % 3]!; this.panel(); } else if (k === "voice") { const y = !this.h.voice.on(); this.h.voice.set(y); if (y && !this.h.voice.say(this.T("mp_voice_on"))) this.tell(this.T("mp_no_voice")); this.panel(); } else if (k === "cut") { this.cut = !this.cut; this.panel(); this.says(); } else if (k === "flood" && T) this.flood(); else if (k === "wrong" && T) this.wrong(); else if (k === "dark" && T) { T.dark = !T.dark; this.tell(this.T(T.dark ? "mp_s_sat" : "mp_s_back")); this.panel(); }
     else if (k === "finish" && T) { const r = T.arr.rule, q = T.arr.finish(r.done_by, Math.floor(T.t), r.proof ? { kind: r.proof, ref: r.proof === "handover_code" ? this.typed["code"] ?? "" : "sample" } : null); this.said = this.T(q.ok ? (r.proof === "handover_code" ? "mp_handed" : "mp_finished") : q.why === "proof" ? "mp_ask_code" : "mp_not_there"); this.panel(true); }
-    else if (k.startsWith("w-")) { const was = this.team.page; this.team.act(k.slice(2), v); if (this.team.page && !was) { this.follow = null; for (const id of this.marks.keys()) this.ui.mark(id, null); if (!this.city_open) this.streets(); } else if (!this.team.page && was) for (const u of this.units) this.mark(u); this.open(true); this.panel(this.team.page !== was); }
+    else if (k.startsWith("w-")) { const was = this.team.page; this.team.act(k.slice(2), v); if (this.team.page && !was) { this.follow = null; for (const id of this.marks.keys()) this.ui.mark(id, null); if (!this.city_open) this.streets(); } else if (!this.team.page && was) for (const u of this.units) this.mark(u); this.open(true); this.panel(this.team.page !== was || k === "w-drafted" || k === "w-save"); }
     else if (k === "unit") { const u = this.units.find((x) => x.id === v); if (u) { this.go("track"); this.follow = u; for (const x of this.units) this.mark(x); this.open(true); this.panel(true); this.ui.go({ at: this.along(u.line, u.at_m), zoom: u.fast > 9 ? 4 : 14.5, tilt: u.fast > 9 ? 0 : 45, fly: true, pad: this.room() }); if (u.fast < 9 && !this.city_open) this.streets(); } } else if (k === "units") { if (this.follow) this.follow.held = false; this.follow = null; this.panel(true); } else if (k === "live" && this.follow) { this.follow.held = false; this.panel(); }
     else if (k === "year") { this.yearly = v === "1"; this.panel(); } else return false; this.ui.paint(); return true;
   }

@@ -319,5 +319,16 @@
  "mp_k_did_other": "Changed",
  "mp_k_full": "Plan full",
  "mp_k_there": "That is already there.",
- "mp_k_saved_area": "Saved"
+ "mp_k_saved_area": "Saved",
+ "mp_ask_map": "Ask LynkAssist about the map",
+ "mp_ask_hint": "How long to Kigali by bus?",
+ "mp_ask_none": "No place was found in your question. Write its name as it is on the map.",
+ "mp_ask_by": "{mode}: {km} by road, about {time}.",
+ "mp_draft": "Let LynkAssist draft an area",
+ "mp_draft_hint": "Westlands, 2 km, 300",
+ "mp_draft_ok": "This is a draft. Look at it on the map, then save it.",
+ "mp_draft_none": "Name a place, and a distance or a time.",
+ "mp_ask_yours": "Your question",
+ "mp_ask_go": "Ask",
+ "mp_draft_go": "Draft"
 }

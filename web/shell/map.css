@@ -44,7 +44,7 @@
 .mp-row { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 10px; }
 .mp-row > * { flex: 1 1 auto; }
 .mp .mp-row > button { min-inline-size: min-content; max-inline-size: 100%; }
-.mp #mpAsk .mp-row > button { flex-basis: 100%; text-align: start; }
+.mp #mpAsk .mp-row > button:not(.mp-main) { flex-basis: 100%; text-align: start; }
 .mp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-block-end: 10px; }
 .mp-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-block-end: 12px; }
 .mp label { display: block; margin-block-end: 4px; font-size: 14px; font-weight: 600; }
