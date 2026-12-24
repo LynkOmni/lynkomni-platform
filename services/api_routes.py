@@ -3,14 +3,14 @@ service's own functions and rules. The front door (services/developers.py) has a
 the repeat; here nothing is decided again and nothing is copied. An answer never holds a name, a contact, a PIN, a face, pay or a position; money is
 whole minor units with its currency; lists come 50 at a time. A permission without a function here says "coming soon", never a made-up answer."""
 import base64, calendar, time
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 from core import api_fields as F, developers as D
 
 PAGE = D.REG["practice"]["page"]
 def _epoch(ts): return calendar.timegm(time.strptime(ts[:19], "%Y-%m-%dT%H:%M:%S"))
 def _ask(path):
     """What an address asks for: the record, if one is named, and the words after the question mark."""
-    u = urlsplit(path); parts = [x for x in u.path.split("/") if x]; return (parts[3] if len(parts) > 3 else None), {k: v[0] for k, v in parse_qs(u.query).items()}
+    u = urlsplit(path); parts = [x for x in u.path.split("/") if x]; return (unquote(parts[3]) if len(parts) > 3 else None), {k: v[0] for k, v in parse_qs(u.query).items()}
 def _page(rows, q):
     after = q.get("after")
     if after is not None:

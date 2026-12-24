@@ -8,6 +8,7 @@ const EN = JSON.parse(readFileSync(join(ROOT, "web", "devdocs", "strings.en.json
 const pages = docAll(t), out = Object.fromEntries(pages.map((p) => [`${docPath(p.id).slice(1)}.md`, docText(p, t)]));
 out["developers/docs/llms-full.txt"] = pages.map((p) => docText(p, t)).join("\n---\n\n"); out["developers/docs/skill.md"] = docSkill(t); out["developers/openapi.json"] = JSON.stringify(docOpenApi(t), null, 1) + "\n";
 const SITE = join(ROOT, "web", "site"), have = (d) => { try { return readdirSync(join(SITE, d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? have(join(d, e.name)) : [join(d, e.name)])); } catch { return []; } };
-const read = (f) => { try { return readFileSync(join(SITE, f), "utf8"); } catch { return null; } }, stale = [...Object.keys(out).filter((f) => read(f) !== out[f]), ...have("developers").filter((f) => !(f in out))];
+const KITS = join("developers", "sdks"); // LynkSDK's kits are written by tools/sdk_kits.py
+const read = (f) => { try { return readFileSync(join(SITE, f), "utf8"); } catch { return null; } }, stale = [...Object.keys(out).filter((f) => read(f) !== out[f]), ...have("developers").filter((f) => !(f in out) && !f.startsWith(KITS))];
 if (process.argv.includes("--check")) { if (stale.length) console.log(`out of date: ${stale.slice(0, 5).join(", ")} (run node tools/devdocs_files.mjs)`); process.exit(stale.length ? 1 : 0); }
-rmSync(join(SITE, "developers"), { recursive: true, force: true }); for (const [f, s] of Object.entries(out)) { mkdirSync(dirname(join(SITE, f)), { recursive: true }); writeFileSync(join(SITE, f), s); } console.log(`wrote ${Object.keys(out).length} files`);
+for (const f of have("developers")) if (!f.startsWith(KITS)) rmSync(join(SITE, f)); for (const [f, s] of Object.entries(out)) { mkdirSync(dirname(join(SITE, f)), { recursive: true }); writeFileSync(join(SITE, f), s); } console.log(`wrote ${Object.keys(out).length} files`);

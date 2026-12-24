@@ -6,7 +6,7 @@ to sign); no key, secret or person's detail is ever in an event, a log or a noti
 app asked for, the business allowed and the plan includes; a repeated request never does its work twice; a notice is thin and is sent
 to every endpoint in order of its own number; stopping an app or taking back a permission works at once, webhooks included."""
 import datetime as dt, json, secrets, time, uuid
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, parse_qsl, unquote, urlencode, urlsplit
 from core import developers as D
 from core.secrethash import lookup_digest
 from services.billing import API_OWN_ACCOUNT
@@ -273,6 +273,20 @@ class Developers:
                      path.split("?")[0][:200] if seen["app"] else None, json.dumps(D.clean(sorted(body) if isinstance(body, dict) else None)), status, code, int((time.perf_counter() - began) * 1000), t, seen["place"], seen["record"]))
         s.db.commit()
         return {"status": status, "body": out, "headers": {**headers, "Request-Id": rid}}
+    def http(s, method, url, headers, raw=b"", address="", now=None):
+        """One request as it comes over the web (api.lynkomni.com/v1/...): the address and the method say which permission it needs, everything else is
+        call()'s. Gives the status, the headers and the body to send back."""
+        h = {k.lower(): v for k, v in headers.items()}; u = urlsplit(url); q = parse_qsl(u.query); business = next((v for k, v in q if k == "business"), ""); path = u.path + ("?" + urlencode([x for x in q if x[0] != "business"]) if [x for x in q if x[0] != "business"] else "")
+        key = h.get("authorization", ""); key = key[7:] if key.startswith("Bearer ") else ""
+        parts = [unquote(x) for x in u.path.split("/") if x]; api = D.APIS.get(parts[1]) if len(parts) > 2 and parts[0] == "v1" else None
+        fits = [f"{api['id']}:{x}" for x in api["scopes"] if x.rsplit(".", 1)[0] == parts[2] and D.is_write(f"{api['id']}:{x}") == (method != "GET")] if api else []
+        held = set(json.loads((s.db.execute("select scopes from dv_keys where digest=?", (lookup_digest(key),)).fetchone() or ["[]"])[0])) if key else set()
+        scope = next((x for x in fits if x in held), fits[0] if fits else "")
+        try: body = json.loads(raw, parse_float=lambda x: float(x)) if raw else None
+        except ValueError: body = "not JSON"
+        if len(parts) > 4: scope = ""
+        r = s.call(key, scope, business, method, path, body, h.get("idempotency-key"), address, h.get("lynkomni-version"), now, None, h.get("if-none-match"))
+        return r["status"], {"Content-Type": "application/json", "Cache-Control": "private, no-store", **r["headers"]}, b"" if r["status"] == 304 else json.dumps(r["body"], ensure_ascii=False).encode()
     def _answer(s, key, scope, business, method, path, body, repeat_key, address, version, t, seen, door=None):
         if not key and not door: raise D.ApiError("no_key")
         q = "select key_id,app,env,scopes,networks,ends,stopped,place from dv_keys where "

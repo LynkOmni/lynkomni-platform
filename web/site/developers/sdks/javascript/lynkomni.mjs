@@ -1,0 +1,150 @@
+/** LynkOmni's kit for JavaScript (LynkSDK). For a server or a till, never for a page in a customer's browser: the key is a secret.
+ *  Money is a whole number in the smallest unit of its currency; quantities are thousandths; time is seconds since 1970. */
+import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
+import { closeSync, existsSync, fsyncSync, openSync, readFileSync, renameSync, writeSync } from "node:fs";
+
+// <register>
+// Written by tools/sdk_kits.py from LynkOmni's registers: do not edit by hand.
+export const API_VERSION = "2026-12-23";
+export const KIT_VERSION = "1.0.0";
+const TRIES = 4;
+const FIRST_WAIT_MS = 500;
+const LONGEST_WAIT_MS = 8000;
+const TOLD_WAIT_S = 60;
+const TIMEOUT_S = 30;
+const KEPT = 100;
+const TOLERANCE_S = 300;
+const RETRY = [429, 500, 502, 503, 504];
+const RETRY_CODES = ["repeat_running"];
+const NEVER = ["coming_soon", "day_used_up", "agent_day", "rule_day"];
+const SAYS = {"no_connection": ["LynkOmni could not be reached.", "Check the connection. A change can be put in the outbox and sent later."], "not_whole": ["Only whole numbers are sent.", "Write money in its smallest unit and quantities in thousandths."], "no_key": ["There is no key.", "Put the key in LYNKOMNI_KEY."], "bad_notice": ["This notice was not signed by LynkOmni, or it is too old.", "Refuse it. Check that the secret and the untouched body are used."], "not_this_way": ["These records cannot be used that way.", "Look at the permission's page in the documentation."], "bad_answer": ["The answer could not be read.", "Try again. A change is safe to send again."]};
+const APIS = {
+  "pos": {"catalog": "lgmc", "orders": "mc", "sales": "lg", "shifts": "lg"},
+  "accounting": {"books": "lg", "journal": "m", "reports": "r"},
+  "invoicing": {"invoices": "lgm", "credit_notes": "m"},
+  "crm": {"contacts": "lgmc", "partners.registrations": "mc", "partners.updates": "lg", "tasks": "mc"},
+  "stock": {"stock": "lgm", "transfers": "mc", "reorders": "mc"},
+  "rewards": {"points": "lgmc"},
+  "analytics": {"reports": "r", "exports": "r"},
+  "growth": {"campaigns": "lg", "audiences": "lg"},
+  "chat": {"conversations": "lg", "messages": "m"},
+  "payments": {"payments": "lgmc", "refunds": "mc"},
+  "recovery": {"retries": "lgmc"},
+  "checkout": {"paylinks": "lgmc"},
+  "assistant": {"assist": "mc"},
+  "cards": {"cards": "mc", "limits": "mc", "statements": "lg"},
+  "developer": {"apps": "lgmc"},
+  "bookings": {"availability": "lg", "bookings": "mc"},
+  "essentials": {"purchases": "lgmc"},
+  "motion-land": {"units": "lg", "trips": "lg", "places": "lg", "routes": "lg", "maps": "lg"},
+  "motion-sea": {"units": "lg", "voyages": "lg", "places": "lg", "maps": "lg"},
+  "motion-air": {"units": "lg", "flights": "lg", "places": "lg", "maps": "lg"},
+  "trace": {"shipments": "lgmc", "proof": "lg"},
+  "guard": {"assets": "lg", "rules": "lg"},
+  "sentry": {"alerts": "lg", "incidents": "lg"},
+  "cctv": {"cameras": "lg", "clips": "lg", "alarms": "lg"},
+  "gate": {"lanes": "lg", "passages": "lg", "passes": "lgmc"},
+  "storefront": {"listings": "lgmc", "orders": "lg", "reviews": "lg"},
+  "identity": {"identity": "lgmc"},
+  "usernames": {"shops": "lg"},
+  "documents": {"files": "lgm", "documents": "lgmc", "signatures": "mc"},
+  "attendance": {"people": "lgmc", "checkins": "lg", "visitors": "lg", "hours": "lg"},
+  "queue": {"places": "lg", "tickets": "lgmc", "waits": "lg"},
+  "survey": {"surveys": "lgmc", "answers": "lg", "results": "lg"},
+  "exchange": {"rates": "lg", "quotes": "mc", "transfers": "lgmc", "recipients": "lg"},
+  "bet": {"shops": "lg", "bets": "lg", "tickets": "lg", "payouts": "lg", "referrals": "lg", "settlements": "lg"},
+  "voting": {"votes": "lgmc", "rolls": "mc", "results": "lg", "proofs": "lg"},
+  "check": {"checks": "lgmc", "codes": "lgmc"},
+  "hr": {"staff": "lgmc", "leave": "lgm"},
+  "projects": {"projects": "lgm", "tasks": "lgmc", "time": "lg"},
+  "school": {"classes": "lg", "timetable": "lg", "attendance": "lg", "marks": "lg", "fees": "lg"},
+  "academy": {"courses": "lgmc", "learners": "lg", "results": "lg"},
+  "property": {"properties": "lg", "units": "lg", "leases": "lg", "repairs": "lgmc"},
+  "jobs": {"jobs": "lgmc", "applications": "lg", "offers": "mc"},
+};
+// </register>
+
+export class LynkOmniError extends Error {
+  constructor(status, code, message, fix, fields = [], requestId = "") { super(`${message} ${fix}`.trim()); this.name = "LynkOmniError"; Object.assign(this, { status, code, reason: message, fix, fields, requestId }); }
+}
+const own = (code) => new LynkOmniError(0, code, ...SAYS[code]);
+const whole = (v) => { if (typeof v === "number" ? !Number.isSafeInteger(v) : typeof v === "bigint") throw own("not_whole"); if (v && typeof v === "object") Object.values(v).forEach(whole); };
+
+class Records {
+  #kit; #api; #name; #ways;
+  constructor(kit, api, name, ways) { this.#kit = kit; this.#api = api; this.#name = name; this.#ways = ways; }
+  #ask(way, method, id, query, fields, repeatKey) {
+    if (!this.#ways.includes(way) || (id !== undefined && ["", ".", "..", "undefined", "null"].includes(String(id)))) throw own("not_this_way");
+    return this.#kit.request(method, `/v1/${this.#api}/${this.#name}${id === undefined ? "" : `/${encodeURIComponent(id)}`}`, { query, fields, repeatKey });
+  }
+  /** One page: { records, next }. Ask for fewer fields with { only: "id,total_minor" }. */
+  async list(query = {}) { return this.#ask("l", "GET", undefined, query); }
+  async get(id, query = {}) { return this.#ask("g", "GET", id, query); }
+  /** A report has no list: it is read as one answer. */
+  async read(query = {}) { return this.#ask("r", "GET", undefined, query); }
+  async make(fields, { repeatKey } = {}) { return this.#ask("m", "POST", undefined, {}, fields, repeatKey); }
+  async change(id, fields, { repeatKey } = {}) { return this.#ask("c", "PATCH", id, {}, fields, repeatKey); }
+  /** Every record, page after page. */
+  async *each(query = {}) {
+    for (let after = query.after, seen; ; seen = after) { const page = await this.list(after === undefined ? query : { ...query, after }); yield* page.records; after = page.next; if (after === null || after === undefined || after === seen) return; }
+  }
+}
+
+export class LynkOmni {
+  #key; #kept = new Map();
+  constructor({ key = process.env.LYNKOMNI_KEY, base = "https://api.lynkomni.com", business = "", version = API_VERSION, tries = TRIES, timeoutMs = TIMEOUT_S * 1000, firstWaitMs = FIRST_WAIT_MS } = {}) {
+    if (!key) throw own("no_key"); this.#key = key; Object.assign(this, { base: base.replace(/\/+$/, ""), business, version, tries, timeoutMs, firstWaitMs });
+    for (const [api, records] of Object.entries(APIS)) this[api.replaceAll("-", "_")] = Object.fromEntries(Object.entries(records).map(([n, ways]) => [n.replaceAll(".", "_"), new Records(this, api, n, ways)]));
+  }
+  /** One request, tried again when that is safe: a change always carries one repeat key, so it is never done twice. */
+  async request(method, path, { query = {}, fields, repeatKey } = {}) {
+    if (fields !== undefined) whole(fields); if (/[\r\n]/.test(repeatKey ?? "")) throw own("not_this_way");
+    const q = new URLSearchParams(Object.entries({ ...(this.business ? { business: this.business } : {}), ...query }).filter(([, v]) => v !== undefined && v !== null).map(([k, v]) => [k, String(v)])).toString(), url = `${this.base}${path}${q ? `?${q}` : ""}`, kept = method === "GET" ? this.#kept.get(url) : undefined;
+    const headers = { Authorization: `Bearer ${this.#key}`, "LynkOmni-Version": this.version, "User-Agent": `lynkomni-javascript/${KIT_VERSION}`, ...(fields === undefined ? {} : { "Content-Type": "application/json" }), ...(method === "GET" ? {} : { "Idempotency-Key": repeatKey ?? randomUUID() }), ...(kept ? { "If-None-Match": kept.mark } : {}) };
+    for (let n = 1; ; n++) {
+      let problem, told = null;
+      try {
+        const r = await fetch(url, { method, headers, body: fields === undefined ? undefined : JSON.stringify(fields), signal: AbortSignal.timeout(this.timeoutMs), redirect: "error" }), text = await r.text(); told = r.headers.get("retry-after");
+        if (r.status === 304 && kept) return JSON.parse(kept.text);
+        let out = null; try { out = JSON.parse(text); } catch { /* said below */ }
+        if (r.status < 300 && out !== null) { const mark = r.headers.get("etag"); if (method === "GET" && mark) { this.#kept.delete(url); this.#kept.set(url, { mark, text }); if (this.#kept.size > KEPT) this.#kept.delete(this.#kept.keys().next().value); } return out; }
+        const e = out?.error; problem = r.status < 300 ? own("bad_answer") : new LynkOmniError(r.status, e?.code ?? "refused", e?.message ?? `The answer was ${r.status}.`, e?.fix ?? "", e?.fields ?? [], e?.request_id ?? r.headers.get("request-id") ?? "");
+      } catch { problem = own("no_connection"); }
+      const again = !NEVER.includes(problem.code) && (problem.status === 0 || RETRY.includes(problem.status) || RETRY_CODES.includes(problem.code)), wait = /^\d+$/.test(told ?? "") ? Number(told) : null;
+      if (!again || n >= this.tries || (wait !== null && wait > TOLD_WAIT_S)) throw problem;
+      await new Promise((go) => setTimeout(go, wait !== null ? wait * 1000 : Math.min(LONGEST_WAIT_MS, this.firstWaitMs * 2 ** (n - 1)) * (0.5 + Math.random() / 2)));
+    }
+  }
+  /** Changes made without a connection, kept in one file and sent later in their order, each only once. */
+  outbox(file) { return new Outbox(this, file); }
+}
+
+class Outbox {
+  #kit; #file;
+  constructor(kit, file) { this.#kit = kit; this.#file = file; }
+  #read() { return existsSync(this.#file) ? JSON.parse(readFileSync(this.#file, "utf8")) : { waiting: [], refused: [] }; }
+  #keep(d) { const f = `${this.#file}.new`, h = openSync(f, "w", 0o600); writeSync(h, JSON.stringify(d)); fsyncSync(h); closeSync(h); renameSync(f, this.#file); }
+  /** Keeps a change to send later and gives back its repeat key. The state is queued until the cloud has answered. */
+  put(method, path, fields) { whole(fields); const d = this.#read(), repeat = randomUUID(); d.waiting.push({ method, path, fields, repeat }); this.#keep(d); return repeat; }
+  get waiting() { return this.#read().waiting; }
+  get refused() { return this.#read().refused; }
+  /** Sends what waits. It stops at the first one that finds no connection; one that is refused is set aside with its reason. */
+  async send() {
+    const accepted = [];
+    for (let d = this.#read(); d.waiting.length; d = this.#read()) {
+      const x = d.waiting[0]; let answer, no = null;
+      try { answer = await this.#kit.request(x.method, x.path, { fields: x.fields, repeatKey: x.repeat }); } catch (e) { if (!(e instanceof LynkOmniError)) throw e; no = e; }
+      if (no && (no.status === 0 || [401, 402, 429].includes(no.status) || no.status >= 500)) break; d.waiting.shift(); if (no) d.refused.push({ ...x, code: no.code, why: no.message }); else accepted.push({ repeat: x.repeat, answer }); this.#keep(d);
+    }
+    const d = this.#read(); return { accepted, waiting: d.waiting.length, refused: d.refused.length };
+  }
+}
+
+/** Whether a notice was signed by LynkOmni in the last five minutes. Give the body exactly as it came, before it is read as JSON. */
+export function trusted(secret, header, body, now = Date.now() / 1000) {
+  const parts = String(header ?? "").split(",").map((p) => { const i = p.indexOf("="); return [p.slice(0, Math.max(0, i)), p.slice(i + 1)]; }), t = parts.find(([k]) => k === "t")?.[1] ?? "";
+  if (!/^[0-9]{1,15}$/.test(t) || Math.abs(Math.trunc(now) - Number(t)) > TOLERANCE_S) return false;
+  const want = Buffer.from(createHmac("sha256", secret).update(`${Number(t)}.${body}`).digest("hex")); return parts.some(([k, v]) => k === "v1" && Buffer.byteLength(v) === want.length && timingSafeEqual(Buffer.from(v), want));
+}
+/** The notice itself, once its signature is right. */
+export function notice(secret, header, body, now) { if (!trusted(secret, header, body, now)) throw own("bad_notice"); return JSON.parse(body); }
