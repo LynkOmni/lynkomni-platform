@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "Envíos masivos",
   "agr_bulk": "Enviar a muchos",
@@ -1470,6 +1470,26 @@
   "wk_worker_seasonal": "Temporero",
   "wk_worker_volunteer": "Voluntario",
   "wk_workload": "Carga de trabajo esta semana",
-  "wk_works_everywhere": "Funciona en cualquier navegador con sesión iniciada y en la app Business, con y sin conexión."
+  "wk_works_everywhere": "Funciona en cualquier navegador con sesión iniciada y en la app Business, con y sin conexión.",
+  "pay_why_changed": "Algo cambió desde que se calculó esta nómina. Calcúlela de nuevo.",
+  "pay_why_order": "Termine primero la nómina del mes anterior.",
+  "pay_why_on_leave": "Esa persona está de permiso ese día.",
+  "pay_why_future": "Ese día todavía no ha llegado.",
+  "pay_why_books_currency": "Esta contabilidad se lleva en otra moneda.",
+  "wf_why_circle": "El nuevo responsable depende de esta persona.",
+  "py_owed_back": "Pagado de más",
+  "py_owed_back_rule": "Estas personas ya no trabajan aquí. Pídales que devuelvan este importe.",
+  "po_why_future": "Ese día todavía no ha llegado.",
+  "po_why_ended": "Este proyecto está cerrado o cancelado.",
+  "po_why_still_waiting": "Algo sigue esperando aprobación. Apruébelo o rechácelo primero.",
+  "po_why_wbs_in_use": "Esa parte ya tiene tareas, costes o un presupuesto.",
+  "po_change_task": "Cambiar una tarea",
+  "po_f_units_done": "Unidades hechas",
+  "po_f_units_planned": "Unidades previstas",
+  "po_f_commitment": "Compromiso que paga esta factura",
+  "agr_why_field_name": "Escriba los nombres de los campos en minúsculas y sin espacios, como start_day. Cambie: {list}",
+  "wk_assist_in_office": "Estas sugerencias están en LynkAssist. Abra LynkAssist para verlas.",
+  "wk_page_hr_assist": "Sugerencias de LynkAssist",
+  "wk_page_pj_assist": "Sugerencias de LynkAssist"
  }
 }

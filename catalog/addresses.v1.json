@@ -167,6 +167,8 @@
   "/legal/terms",
   "/loyalty",
   "/marketing",
+  "/marketplace",
+  "/marketplace/delivery",
   "/motion",
   "/motion/air",
   "/motion/land",
@@ -189,8 +191,11 @@
   "/solutions",
   "/solutions/companies",
   "/solutions/individuals",
+  "/solutions/large-organisations",
   "/solutions/merchants",
   "/solutions/organisations",
+  "/solutions/public-bodies",
+  "/solutions/schools",
   "/solutions/suppliers",
   "/start",
   "/stock",
@@ -204,7 +209,10 @@
   "/trust/security",
   "/voting",
   "/check",
-  "/verify"
+  "/verify",
+  "/map",
+  "/ads/policy",
+  "/hardware/check"
  ],
  "app_paths": [
   "/accounting",
@@ -336,7 +344,6 @@
   "/external/stock/listings/new",
   "/external/stock/listings/{LOLST}",
   "/external/business/money/payouts",
-  "/external/business/orders",
   "/external/support",
   "/tracking",
   "/tracking/shipments",
@@ -510,7 +517,11 @@
   "/external/motion/checks",
   "/external/motion/checks/new",
   "/check",
-  "/external/check"
+  "/external/check",
+  "/map",
+  "/external/map",
+  "/guard/rounds",
+  "/external/business/orders"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -605,7 +616,8 @@
   "/{username}/certificates/{LODOC}",
   "/{username}/betting",
   "/track/shared",
-  "/{username}/check"
+  "/{username}/check",
+  "/{username}/map"
  ],
  "username_rule": {
   "format": "instagram",
@@ -748,7 +760,8 @@
    "/motion/jobs",
    "/motion/checks",
    "/motion/checks/new",
-   "/check"
+   "/check",
+   "/map"
   ],
   "storefront_only": [
    "/external/academy/listings",
@@ -820,6 +833,7 @@
    "/guard/assets",
    "/guard/assets/new",
    "/guard/assets/{LOAST}",
+   "/guard/rounds",
    "/protection/alerts",
    "/protection/incidents",
    "/protection/incidents/{LOSNT}",

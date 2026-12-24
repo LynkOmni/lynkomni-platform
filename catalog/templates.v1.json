@@ -490,15 +490,18 @@
   "survey-page": "page",
   "status-page": "page",
   "help-center": "page",
+  "map-app": "page",
   "browser-frame": "page",
   "website": "page",
   "motion-driver-phone": "device",
+  "motion-map": "device",
   "motion-tracker-phone": "device",
   "sentry-control-room": "device",
   "motion-dispatch-desk": "device",
   "pay-page": "page",
   "support-page": "page",
   "safety-page": "page",
+  "guard-patrol-phone": "device",
   "shop-page": "page"
  },
  "frames": {

@@ -36,8 +36,8 @@ OVERFLOW = """() => {
     const scrolls = /(auto|scroll)/.test(cs.overflowX) || cs.textOverflow === 'ellipsis';
     if (!scrolls && el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0) bad.push((el.className || el.tagName) + ': ' + (el.textContent || '').trim().slice(0, 40));
     const r = el.getBoundingClientRect(), b = d.getBoundingClientRect();
-    // .tabs and LynkAcc's wide registers (.acl-scroll) scroll sideways inside their own box, which is itself checked here
-    if (r.width && (r.left < b.left - 1 || r.right > b.right + 1) && !el.closest('.tabs') && !(el.parentElement && el.parentElement.closest('.acl-scroll'))) bad.push('outside screen: ' + (el.className || el.tagName));
+    // .tabs, LynkAcc's wide registers (.acl-scroll) and a chat's action row (.tactions, v0.286.0) scroll sideways inside their own box, which is itself checked here
+    if (r.width && (r.left < b.left - 1 || r.right > b.right + 1) && !el.closest('.tabs') && !(el.parentElement && el.parentElement.closest('.acl-scroll')) && !(el.parentElement && el.parentElement.closest('.tactions'))) bad.push('outside screen: ' + (el.className || el.tagName));
   }
   return [...new Set(bad)];
 }"""
@@ -59,7 +59,7 @@ SIZE = "() => { const r = document.querySelector('#device').getBoundingClientRec
 
 
 VIEW_OF = {"computer": "computer.pointer", "tablet": "tablet.touch", "phone": "phone.touch"}   # browser-frame test views (DEVICE 48.17)
-SHELL_PANELS = ("first", "search", "help", "account", "sync")
+SHELL_PANELS = ("first", "search", "help", "explain", "article", "account", "sync")
 
 
 def shell_parts(pg, check):
@@ -449,6 +449,8 @@ DEVICES = {
     "customer-display": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "rider-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-driver-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "guard-patrol-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "motion-map": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-tracker-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "sentry-control-room": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-dispatch-desk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
@@ -462,8 +464,10 @@ DEVICES = {
     "status-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 6
     "shop-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),            # build section 7 (blueprint 104)
     "help-center": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 6
+    "map-app": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),              # MAP
     "support-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),         # build section 6
     "safety-page":  (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),         # build section 6
+    "support-desk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),       # build section 6: the support team's desk
     "lynk-kiosk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 3B
     "lynk-dscreen": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "lynk-cdisplay": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),

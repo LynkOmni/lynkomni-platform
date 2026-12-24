@@ -52,7 +52,7 @@ def build():
             "door": [{"set": s, "attempts": a, "broken": b, "out": A.door(s, a, b)} for s, a, b in DOORS],
             "checkers": {"list": ["ama", "ben", "chi"], "me": "ben", "choices": A.checker_choices(["ama", "ben", "chi"], "ben")},
             "warning": [{"used": u, "warn": A.pin_group_warning(u)} for u in (0, 899_009, 899_010, A.PIN_GROUP_SIZE)],
-            "no_check_out": [{"in": i, "end": e, "due": A.no_check_out_due(i, e)} for i, e in ((480, 1020), (480, None), (1200, 1380), (1320, 300))],
+            "no_check_out": [{"in": i, "end": e, "due": A.no_check_out_due(i, e)} for i, e in ((480, 1020), (480, None), (1200, 1380), (1320, 300), (1320, 360), (1080, 1020), (30, 360), (1170, 210))],
         },
         "queue": {
             "alphabet": Q.ALPHABET, "capacity": Q.CAPACITY,
@@ -64,6 +64,11 @@ def build():
             "wait": [{"place": p, "avg": a, "open": o, "minutes": Q.wait_minutes(p, a, o)} for p, a, o in ((8, 6, 2), (1, 4, 3), (5, 5, 0))],
             "put_back": [{"order": ["a", "b", "c", "d", "e"], "ticket": "a", "missed": 100, "now": n, "out": Q.put_back(["a", "b", "c", "d", "e"], "a", 100, n)} for n in (110, 116)],
             "running_late": {"order": ["a", "b", "c", "d"], "ticket": "b", "out": Q.running_late(["a", "b", "c", "d"], "b")},
+            "line": [{"served_since_priority": s, "now": n, "order": Q.line_order(WAITING, s, n)} for s, n in PICKS],
+            "minutes_left": [{"opens": o, "closes": c, "minute": m, "left": Q.minutes_left(o, c, m)} for o, c in ((480, 1020), (1200, 360), (0, 1440), (420, 420)) for m in (0, 359, 360, 480, 1019, 1020, 1200, 1439)],
+            "learned": [{"h": h, "seconds": x, "out": Q.learned(h, x), "minutes": Q.usual_minutes(Q.learned(h, x))} for h in (100, 400, 449) for x in (0, 1, 480, 1230, 14400, 14401)],
+            "seq_between": [{"order": list(o), "ticket": "x", "seqs": q, "special": list(sp), "out": Q.seq_between(list(o), "x", q, set(sp))}
+                            for o, q, sp in (("abcxpd", {"a": 1, "b": 2, "c": 3, "p": 10, "d": 4}, "p"), ("xab", {"a": 5, "b": 6}, ""), ("abx", {"a": 5, "b": 6}, ""), ("px", {"p": 3}, "p"), ("x", {}, ""))],
             "journeys": {"in": JOURNEY_IN, "out": Q.journeys(JOURNEY_IN)},
             "ask_intent": [{"text": x, "phrasings": ASK_PHRASINGS, "intent": Q.ask_intent(x, ASK_PHRASINGS)} for x in ASK_TEXTS],
             "ask": [{"intent": i, "ticket": tk, "out": list(Q.ask_answer(i, tk))} for i in Q.ASK_INTENTS + ("weather",) for tk in ASK_TICKETS],

@@ -213,5 +213,19 @@
   "safety",
   "security",
   "legal"
+ ],
+ "emergency": "When a report is about danger, a child or a threat, the form shows the country's emergency numbers at once from its pack (tools/country_safety.py), one tap to call. A number shows only after an official source of that country was read; otherwise the words say to contact the local emergency services. LynkOmni never makes the call and says plainly that it is not an emergency service.",
+ "places_rule": "Every place that shows something from someone else carries Report on it, through ts/src/safetyview.ts reportFormHtml with the thing attached by its number. The lane that builds a place adds its line here with the file that carries it; built is false until then.",
+ "places": [
+  {"thing": "email", "where": "the safety page", "section": "6", "file": "web/emulators/safety-page/app.ts", "built": true},
+  {"thing": "page", "where": "the safety page", "section": "6", "file": "web/emulators/safety-page/app.ts", "built": true},
+  {"thing": "advert", "where": "every advert (the shared slot's Report this ad)", "section": "7", "file": "", "built": false},
+  {"thing": "message", "where": "a conversation with a business", "section": "7", "file": "", "built": false},
+  {"thing": "offer", "where": "a shop's offer and LynkMarket", "section": "7", "file": "", "built": false},
+  {"thing": "shop", "where": "a shop's page", "section": "7", "file": "", "built": false},
+  {"thing": "review", "where": "reviews on a shop, offer or booking page", "section": "7", "file": "", "built": false},
+  {"thing": "profile", "where": "a person's or business's public profile", "section": "7", "file": "", "built": false},
+  {"thing": "job", "where": "a job advert", "section": "8B", "file": "", "built": false},
+  {"thing": "property", "where": "a property advert", "section": "9B", "file": "", "built": false}
  ]
 }

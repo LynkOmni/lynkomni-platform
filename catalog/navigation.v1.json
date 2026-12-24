@@ -53,6 +53,7 @@
    "id": "move_and_protect",
    "label_key": "nv_g_move_and_protect",
    "families": [
+    "lynkmap",
     "lynkmotion_land",
     "lynkmotion_sea",
     "lynkmotion_air",
@@ -828,9 +829,13 @@
     "survey-page",
     "vcard-card",
     "motion-driver-phone",
+    "motion-map",
+    "map-app",
     "motion-tracker-phone",
     "sentry-control-room",
     "motion-dispatch-desk",
+    "support-desk",
+    "guard-patrol-phone",
     "shop-page"
    ],
    "one_place": {
@@ -873,6 +878,7 @@
   "reasons": {
    "anchors": "Home or the service's start page first; Settings, Help, Sign out and Lock last.",
    "steps": "Steps of a flow, the stages of a pipeline or tracker, the five states.",
+   "own_order": "The order of the thing itself: what is on a screen from top to bottom, the sentences of a text.",
    "numbered": "Numbered menus people learn by heart (basic-phone USSD, text and voice; 0 Back and 00 Main menu).",
    "time_size": "Plan tiers, dates, ageing buckets, periods and versions.",
    "most_used": "Most used first where speed matters: a phone's bottom bar, quick create and the till's sale keys; the business or person may choose their own order, always with Back to A to Z.",

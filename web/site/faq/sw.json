@@ -1,0 +1,239 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "sw",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "LynkOmni ni nini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni inakusaidia kuendesha biashara yako, pesa zako na maisha yako, yote kutoka programu moja, mtandaoni au nje ya mtandao."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Je, naweza kuendelea kuuza bila intaneti?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ndiyo. Mauzo huhifadhiwa salama kwenye kifaa na kutumwa mara muunganisho unaporudi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kwenye foleni, imetumwa, imepokelewa, imethibitishwa na imeshindwa zinamaanisha nini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ni hali tano za chochote unachotuma."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Je, LynkOmni inashikilia pesa zangu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hapana. Washirika wenye leseni ndio hushikilia na kuhamisha pesa, kamwe si LynkOmni."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni inahifadhi nini kwenye kifaa changu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ni kile tu kinachokuweka umeingia, chaguo zako mwenyewe na kazi ambayo bado hujatuma."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kwa nini LynkOmni inaomba jina langu la kisheria?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sheria na washirika wenye leseni wanahitaji kujua akaunti ni ya nani. Wengine wote huona tu jina lako la kuonyesha na jina la mtumiaji."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Je, naweza kuendelea kwa Google, Microsoft au Apple?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ndiyo. Bado unathibitisha namba yako ya simu kwa msimbo wake na kuchagua jina lako la mtumiaji."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Siwezi kuingia. Nifanye nini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Chagua Huwezi kuingia? kwenye skrini ya kuingia. Inaonyesha njia za kurudi ulizoweka, iliyo imara zaidi kwanza."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkOmni Lite ni nini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Programu ileile, inayotolewa kwa wepesi zaidi kwa simu zenye nafasi ndogo au muunganisho dhaifu."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Majina ya Lynk yanamaanisha nini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kila jina la Lynk huonyeshwa pamoja na neno rahisi linalosema linafanya nini."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ninaripotije tatizo au kitu kisicho salama?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tumia Ripoti kwenye tangazo, duka, ujumbe au wasifu. Ripoti yako hupata kumbukumbu yake na unaweza kufuatilia hali yake."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nitajuaje kama huduma ina tatizo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fungua status.lynkomni.com. Inaonyesha kila huduma kwa nchi yako na kile kinachoendelea kufanya kazi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nitampataje mtu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fungua swali hapa na uchague Bado nahitaji msaada. Ulichouliza na ulichosoma vinaenda pamoja nawe."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nitakutanaje na mnunuzi au muuzaji kwa usalama?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kutaneni mchana mahali pa umma penye watu wengi, na ukague bidhaa kabla ya kulipa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nitatambuaje kazi ya uongo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mwajiri wa kweli hakuombi ulipe ili upate kazi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nitapangaje nyumba kwa usalama?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Iona nyumba na uthibitishe mmiliki wake kabla ya kulipa chochote."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nitadhibitije kubeti?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Amua kabla ya kuanza ni pesa na muda kiasi gani unaweza kupoteza, na uache ukifikia hapo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Pesa yangu iko wapi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fungua Ufuatiliaji. Unaonyesha hatua ambayo malipo au ubadilishaji wako umefikia."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Naweza kuleta kumbukumbu zangu kutoka mfumo mwingine?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ndiyo. Tuma faili, na ripoti itaonyesha cha kurekebisha kabla ya kuhifadhi chochote."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kuna anayeweza kuona nilivyopiga kura?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hapana. Chaguo lako hufungwa kwenye kifaa chako mwenyewe kabla ya kutumwa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Je, mtu anaweza kuangalia tena uamuzi kunihusu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ndiyo. Unajibiwa na mtu ambaye hakushiriki katika uamuzi huo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kwa nini ninaona matangazo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Matangazo husaidia kulipia mpango wa bure. Mipango ya kulipia haina matangazo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nani anaweza kuona nilipo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Watu unaoshiriki nao tu, kwa muda unaochagua."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nitapataje nafasi kwenye simu yangu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Fungua Hifadhi kwenye programu na uondoe huduma usizotumia."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Je, barua pepe hii imetoka LynkOmni kweli?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "LynkOmni haiombi kamwe nenosiri, PIN au misimbo yako kwenye ujumbe."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "LynkAssist hufanyaje kazi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hujibu kutokana na usaidizi wa LynkOmni na kumbukumbu zako, na husema ina uhakika kiasi gani."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ukaguzi kunihusu haukupita. Nifanye nini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Unaona kisichopita, sababu, na jinsi ya kukirekebisha."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Dau lililoshinda hulipwa lini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kampuni ya kamari inapothibitisha tiketi. Kisha duka hukulipa mara moja."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mtu anatumia jina au kitambulisho changu. Nifanye nini?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Iripoti kwenye ukurasa wa usalama. Mtu akiwa ameingia kwenye akaunti yako, ifunge."
+   }
+  }
+ ]
+}

@@ -17,6 +17,8 @@ RUNNING_LATE_PLACES = 3       # running late moves a ticket back 3 places, once
 PRIORITY_BALANCE = 3          # default: 1 priority after every 3 others
 APPOINTMENT_GRACE_MINUTES = 10
 PLEASE_COME_AT = 5            # "Please come now" when 5 people are left
+LONGEST_SERVICE_MINUTES = 240
+MESSAGE_FRESH_MINUTES = 15    # "It is your turn" is never sent later than this: an old one would send someone running for nothing
 BLOCK_SIZE = 1000             # codes set aside for each device for when it is cut off
 # Words never spelled in a ticket code or a section code (checked after the code is made). Written in the Lynk Alphabet, so words
 # that need O, I, 0 or 1 cannot appear anyway. Country packs may add words for their languages.
@@ -103,6 +105,24 @@ def pick_next(waiting, served_since_priority, now_minute, balance=PRIORITY_BALAN
     return later[0]["id"]
 
 
+def line_order(waiting, served_since_priority, now_minute, balance=PRIORITY_BALANCE):
+    """The whole line, exactly as pick_next would call it one by one, in a single pass (a full hall is a thousand people)."""
+    live, since, out = [t for t in waiting if not t.get("held")], served_since_priority, []
+    appts = sorted((t for t in live if t.get("appointment") is not None), key=lambda t: (t["appointment"], t["seq"]))
+    due = [t for t in appts if t["appointment"] <= now_minute + APPOINTMENT_GRACE_MINUTES]
+    normal = sorted((t for t in live if not t.get("priority") and t.get("appointment") is None), key=lambda t: t["seq"])
+    prio = sorted((t for t in live if t.get("priority") and t.get("appointment") is None), key=lambda t: t["seq"])
+    for t in due:
+        out.append(t["id"]); since = 0 if t.get("priority") else since + 1
+    n = p = 0
+    while n < len(normal) or p < len(prio):
+        if p < len(prio) and (since >= balance or n >= len(normal)):
+            out.append(prio[p]["id"]); p, since = p + 1, 0
+        else:
+            out.append(normal[n]["id"]); n, since = n + 1, since + 1
+    return out + [t["id"] for t in appts[len(due):]]
+
+
 def place_of(ticket_id, order):
     """The person's place as a plain number (1 = next)."""
     return order.index(ticket_id) + 1
@@ -113,6 +133,38 @@ def wait_minutes(place, average_service_minutes, open_counters):
     if open_counters < 1:
         return None
     return -(-(place * average_service_minutes) // open_counters)
+
+
+def minutes_left(opens, closes, minute):
+    """Minutes until a section closes, or None when it is closed now. A section may stay open past midnight (20:00 to 06:00). Opening and
+    closing at the same time, or 00:00 to 24:00, is open all day and night: always a whole day left."""
+    if opens % 1440 == closes % 1440:
+        return 1440
+    if opens < closes:
+        return closes - minute if opens <= minute < closes else None
+    return 1440 - minute + closes if minute >= opens else closes - minute if minute < closes else None
+
+
+def learned(hundredths, seconds):
+    """The usual serving time after one more person, in hundredths of a minute, so small steps are never rounded away. A counter left
+    "serving" for hours (someone forgot to finish) teaches nothing."""
+    if not 0 < seconds <= LONGEST_SERVICE_MINUTES * 60:
+        return hundredths
+    return max(50, (hundredths * 9 + seconds * 100 // 60 + 5) // 10)
+
+
+def usual_minutes(hundredths):
+    return max(1, (hundredths + 50) // 100)
+
+
+def seq_between(order, ticket_id, seqs, special=()):
+    """The arrival number that puts a ticket where the new order has it. Only ordinary tickets count: a priority or appointment ticket
+    (special) stands in the line by its own rule, so its arrival number says nothing about the people beside it."""
+    i = order.index(ticket_id)
+    before = [seqs[t] for t in order[:i] if t not in special]
+    after = [seqs[t] for t in order[i + 1:] if t not in special]
+    low = before[-1] if before else (after[0] - 1 if after else 0)
+    return (low + after[0]) / 2 if after else low + 0.5
 
 
 def put_back(order, ticket_id, missed_minute, now_minute):

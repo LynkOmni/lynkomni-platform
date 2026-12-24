@@ -1504,26 +1504,26 @@
     {
      "theme": "light",
      "file": "charts/chart-pricing-ladder.light.svg",
-     "sha256": "782ad2aecef8e423b52c64e3e16690b47ee72184fa4552754fdcdfcff3b25a05",
-     "bytes": 43513
+     "sha256": "2e721aee03308a1162c5c0ee94315769f1b237d03aa27fc2e81e715784dda0ef",
+     "bytes": 44631
     },
     {
      "theme": "dark",
      "file": "charts/chart-pricing-ladder.dark.svg",
-     "sha256": "258b1132614ad6db1b244b628e4a9ab84aeea8bdd6551d389413153312dd8de0",
-     "bytes": 43513
+     "sha256": "25c69902fdc58b53f4d8469fc02f1ddc66ab2de5f28d8dd99f7ae524f2bda89e",
+     "bytes": 44631
     },
     {
      "theme": "contrast-light",
      "file": "charts/chart-pricing-ladder.contrast-light.svg",
-     "sha256": "cb2c3e73bd707d2b5507160743b6485ca272c60651140d18baa67c3e857b9f6c",
-     "bytes": 43513
+     "sha256": "9597880a79957274f7cb0813f0333cad76d89fc44062c0d668b8225781fecf27",
+     "bytes": 44631
     },
     {
      "theme": "contrast-dark",
      "file": "charts/chart-pricing-ladder.contrast-dark.svg",
-     "sha256": "e88dbc3446f174a922acc93ed2ec34c7101649ec94268fcedd3beaa787c76c62",
-     "bytes": 43513
+     "sha256": "27897806cb803999bf629314956078f2d7653377fb8b6a5c28ecf1aeee8c7f23",
+     "bytes": 44631
     }
    ]
   },
@@ -2984,6 +2984,43 @@
      "file": "illustrations/spot-blog.contrast-dark.svg",
      "sha256": "58b954f499e9fdb51a225cf9a86e67a8c891c4c6c34daba421d074df4c1dd403",
      "bytes": 1759
+    }
+   ]
+  },
+  "product-map": {
+   "kind": "illustration",
+   "alt": "A map with roads and a river, a violet route from a round start to a pin, and a small compass",
+   "purpose": "Empty state, feature header and onboarding for LynkMap",
+   "used_in": [
+    "empty-state",
+    "feature-header",
+    "onboarding"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "illustrations/product-map.light.svg",
+     "sha256": "553ea4e58457be934f7b9aa5fb61828df53ff1a17ffc46176978f8150c627597",
+     "bytes": 1549
+    },
+    {
+     "theme": "dark",
+     "file": "illustrations/product-map.dark.svg",
+     "sha256": "029270196f2c1044995d477f6012663c82bac5c07bbb7504b479b6a7c8b4d983",
+     "bytes": 1549
+    },
+    {
+     "theme": "contrast-light",
+     "file": "illustrations/product-map.contrast-light.svg",
+     "sha256": "f2deb5b014dcdcc01b3ac56a38e628648a82e7d37189c5b7e3895cb6d9935953",
+     "bytes": 1549
+    },
+    {
+     "theme": "contrast-dark",
+     "file": "illustrations/product-map.contrast-dark.svg",
+     "sha256": "464ad1393c1fe265ad024c6a603fb6c5b0e658677f401876b94c7270db65abbe",
+     "bytes": 1549
     }
    ]
   }

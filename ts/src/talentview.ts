@@ -3,6 +3,7 @@
  *  cards (hr_handbook). Drawn only here from LynkHR's talent engine (ts/src/talentlive.ts) on LynkHR's working records and pay, with
  *  the Working as and sample of ts/src/workforceview.ts. Succession, plans and pay equity are shown only to HR and the owner. Words
  *  live in web/work (prefix tl_). The host binds data-act (wk:tl:...) and data-in (wk:tl:...). */
+import { moneyIn } from "./payview.js";
 import { LiveTalent } from "./talentlive.js";
 import type { Readiness } from "./talentlive.js";
 import type { WorkforceView } from "./workforceview.js";
@@ -118,7 +119,7 @@ export class TalentView {
 
   // ---- pay equity ----------------------------------------------------------------------------------------------------------------
   private equityPage(): string {
-    const rows = (this.L.equity(this.who) ?? []).flatMap((r) => [...r.groups.map((g) => [tlEsc(r.job), tlEsc(g.group), tlEsc(String(g.people)), g.median === null ? "—" : tlEsc(this.c.money(g.median)), g.gapBp === null ? "—" : `<span dir="ltr">${tlEsc((g.gapBp / 100).toFixed(2))}%</span>`]),
+    const rows = (this.L.equity(this.who) ?? []).flatMap((r) => [...r.groups.map((g) => [tlEsc(r.job), tlEsc(g.group), tlEsc(String(g.people)), g.median === null ? "—" : tlEsc(moneyIn(this.c.money, g.median, r.currency, this.c.wf.currency())), g.gapBp === null ? "—" : `<span dir="ltr">${tlEsc((g.gapBp / 100).toFixed(2))}%</span>`]),
       ...(r.hidden ? [[tlEsc(r.job), tlEsc(this.t("tl_hidden_groups")), tlEsc(String(r.hidden)), "—", "—"]] : [])]);
     return `${this.top("hr_equity", "tl_rule_hr_equity")}${this.section("tl_equity", rows.length ? this.table(["tl_col_job", "of_group", "of_people", "tl_col_median", "tl_col_gap_pay"], rows, [2, 3, 4]) : this.none(), "tl_equity_rule")}
       ${this.section("tl_set_group", `<div class="acl-form">${this.select("tlEG", "eg", "wf_f_name", this.people())}${this.field("tlEN", "en", "of_group", "tl_hint_group")}</div><div class="acl-acts">${this.btn("group", "acl_save", "primary")}</div>`, "tl_group_rule")}`;

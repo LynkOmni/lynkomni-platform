@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "Ibyoherejwe kuri benshi",
   "agr_bulk": "Ohereza kuri benshi",
@@ -1470,6 +1470,26 @@
   "wk_worker_seasonal": "Uw'igihembwe",
   "wk_worker_volunteer": "Umukorerabushake",
   "wk_workload": "Akazi k'iki cyumweru",
-  "wk_works_everywhere": "Ikora muri mudasobwa iyo ari yo yose yinjiyemo konti no muri porogaramu ya Business, kuri murandasi no hanze yayo."
+  "wk_works_everywhere": "Ikora muri mudasobwa iyo ari yo yose yinjiyemo konti no muri porogaramu ya Business, kuri murandasi no hanze yayo.",
+  "pay_why_changed": "Hari icyahindutse kuva iyi mishahara ibarwa. Ongera uyibare.",
+  "pay_why_order": "Banza urangize imishahara y'ukwezi kwabanje.",
+  "pay_why_on_leave": "Uwo munsi ari mu kiruhuko.",
+  "pay_why_future": "Uwo munsi nturagera.",
+  "pay_why_books_currency": "Ibi bitabo by'ibaruramari biri mu rindi faranga.",
+  "wf_why_circle": "Umuyobozi mushya ayoborwa n'uyu muntu.",
+  "py_owed_back": "Bishyuwe birenze",
+  "py_owed_back_rule": "Aba bantu bavuye ku kazi. Basabe gusubiza aya mafaranga.",
+  "po_why_future": "Uwo munsi nturagera.",
+  "po_why_ended": "Uyu mushinga warafunzwe cyangwa warahagaritswe.",
+  "po_why_still_waiting": "Hari ikigitegereje kwemezwa. Banza ucyemeze cyangwa ucyange.",
+  "po_why_wbs_in_use": "Icyo gice gisanzwe gifite imirimo, ikiguzi cyangwa ingengo y'imari.",
+  "po_change_task": "Hindura umurimo",
+  "po_f_units_done": "Ibice byarangiye",
+  "po_f_units_planned": "Ibice byateganyijwe",
+  "po_f_commitment": "Icyemejwe iyi fagitire yishyura",
+  "agr_why_field_name": "Andika amazina y’imyanya mu nyuguti nto nta mwanya urimo, nka start_day. Hindura: {list}",
+  "wk_assist_in_office": "Ibi bitekerezo biri muri LynkAssist. Fungura LynkAssist ubirebe.",
+  "wk_page_hr_assist": "Ibitekerezo bya LynkAssist",
+  "wk_page_pj_assist": "Ibitekerezo bya LynkAssist"
  }
 }

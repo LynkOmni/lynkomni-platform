@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "a8f46e162fc12235e3c9941bdfe9c47c9b2336208e1b3865b962884dbbb6af28",
+ "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
  "texts": {
   "at_across_title": "Spør på tvers av tjenester",
   "at_after": "Etter",
@@ -113,6 +113,24 @@
   "at_w_payment_failing": "Denne betalingen mislykkes hele tiden.",
   "at_w_price_below_cost": "Denne prisen er lavere enn det den kostet deg ({cost}).",
   "at_w_stock_low": "Dette produktet er under bestillingsnivået sitt.",
-  "at_what": "Hva"
+  "at_what": "Hva",
+  "aw_btn": "Det er feil",
+  "aw_r_unsafe": "Det kan skade noen",
+  "aw_desk": "Svar som er meldt som feil",
+  "aw_n": "Meldinger: {n}",
+  "aw_fixed": "Svaret er rettet",
+  "aw_right": "Svaret er riktig",
+  "aw_second": "En annen person må avgjøre.",
+  "aw_first": "Publiser den rettede artikkelen først.",
+  "aw_hint": "Regelen ble endret forrige uke",
+  "aw_ask": "Hva var galt?",
+  "aw_r_fact": "Det er ikke sant",
+  "aw_r_old": "Det er utdatert",
+  "aw_r_other": "Det svarte ikke på spørsmålet mitt",
+  "aw_r_hard": "Det var vanskelig å følge",
+  "aw_when": "En person ser på det innen {when}.",
+  "aw_offline": "Du er frakoblet. Det du skriver, blir lagret og sendt når du er på nett igjen.",
+  "aw_why": "Skriv hvorfor.",
+  "aw_need": "Skriv hvorfor først."
  }
 }

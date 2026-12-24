@@ -89,5 +89,8 @@
  "sfr_check_no": "Report number",
  "sfr_check_hint": "The number we gave you",
  "sfr_check_go": "Show",
- "sfr_check_none": "We cannot find this number. Check each letter and digit."
+ "sfr_check_none": "We cannot find this number. Check each letter and digit.",
+ "sfr_call": "Call {number}",
+ "sfr_call_in": "Emergency number in {country}:",
+ "sfr_stay": "Staying safe"
 }

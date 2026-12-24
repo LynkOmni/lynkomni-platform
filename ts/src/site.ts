@@ -15,6 +15,7 @@ import { whatYouGetHtml, planCompareHtml, type TierFeatures } from "./plans.js";
 import { esc } from "./shell.js";
 import { planFinder, type PfData } from "./planfinder.js";
 import { salesAnswer, type SaSales } from "./salesask.js";
+import { canRun, type EmulatorRegister } from "./emulators.js";
 import { format, luhnOk } from "./idformat.js";
 import { noticeHtml } from "./errorbox.js";
 import { menuOrder } from "./navigation.js";
@@ -53,8 +54,15 @@ export interface SiteData { products: SiteProduct[]; groups: SiteGroup[]; pages:
   /** The API price list (billing API_PRICES in whole US cents, API_FREE_MONTHLY, the Business discount in basis points, the developer family). */
   api?: { prices: Record<string, number>; free: Record<string, number>; discount_bps: number; family: string; discount_tier: string };
   /** Where a tracking number opens (catalog/addresses.v1.json shop_paths /track/{id}): the host and the kinds of number it takes. */
-  track?: { base: string; kinds: string[] } }
+  track?: { base: string; kinds: string[] };
+  /** LynkOmni's share of a delivery fee in basis points (billing SERVICE_FEES delivery_share_bps), only on deliveries it matched. */
+  deliveryShareBps?: number;
+  /** The ad rules (catalog/ads.v1.json): the kinds of ad by rule, and how many businesses' reports pause one. */
+  adPolicy?: { categories: Record<"blocked" | "age_sensitive" | "regulated", string[]>; reports: number };
+  /** What each built emulator needs to run (catalog/emulators.v1.json), for Will It Work?. */
+  runs?: EmulatorRegister["emulators"] }
 export type DemoDevice = "phone" | "tablet" | "computer";
+export interface SiteDevice { size: "small" | "phone" | "tablet" | "large"; touch: boolean; keys: boolean; camera: boolean; sound: boolean }
 /** What a page needs from its host: words, language, theme, country, the logo, the emblem and icons, and what the visitor has done. */
 export interface SiteLook { t: T; lang: string; dark: boolean; country: string; locale: string; logo: string; emblem: string; icon: (id: string) => string; menu: boolean; notified: string[];
   demo: { device: DemoDevice; offline: boolean; trying: boolean }; calcTier: number; group: string;
@@ -66,6 +74,8 @@ export interface SiteLook { t: T; lang: string; dark: boolean; country: string; 
   ask?: { q: string; asked: string };
   /** The Track box: what is typed and what was last looked for (kept on the page only). */
   track?: { q: string; asked: string };
+  /** Will It Work?: what the visitor says the device has. It starts from what this browser reports and stays on the page. */
+  dev?: SiteDevice;
   /** How many settings Clear my settings just removed on this device (the Cookies page says so), or null before. */
   cleared?: number | null }
 
@@ -101,6 +111,7 @@ export function usd(cents: number, locale: string): string {
   try { return siteFmt(locale, { style: "currency", currency: "USD", minimumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100); }
   catch { return `$${(cents / 100).toFixed(cents % 100 ? 2 : 0)}`; }
 }
+const percentText = (share: number, locale: string): string => { try { return siteFmt(locale, { style: "percent", maximumFractionDigits: 0 }).format(share); } catch { return `${Math.round(share * 100)}%`; } };
 const num = (n: number, locale: string): string => { try { return siteFmt(locale, {}).format(n); } catch { return String(n); } };
 /** A plan's price as the visitor chose to see it: a month, or a year at 10 months' price (billing yearly_cents). */
 const periodCents = (L: SiteLook, cents: number): number => (L.yearly ? cents * (L.yearlyMonths ?? 10) : cents);
@@ -310,7 +321,7 @@ function apiPricesHtml(d: SiteData, L: SiteLook): string {
     return unit === "each" ? t("ws_ap_each", { price: p }) : unit === "month" ? t("ws_month", { price: p }) : unit === "m" ? t("ws_ap_chars", { price: p, n: num(1000000, L.locale) }) : t("ws_ap_per", { price: p, n: num(1000, L.locale) }); };
   const rows = API_ROWS.filter(([k]) => k in a.prices).map(([k, label, unit, free]) => `<tr><th scope="row">${esc(t(label, { n: num(25, L.locale) }))}</th><td data-tier="${esc(t("ws_ap_price"))}">${esc(price(a.prices[k]!, unit))}</td><td data-tier="${esc(t("ws_ap_free"))}">${free && a.free[free] ? esc(num(a.free[free]!, L.locale)) : ""}</td></tr>`).join("");
   const dev = d.products.find((p) => p.family === a.family);
-  const pct = ((): string => { try { return siteFmt(L.locale, { style: "percent", maximumFractionDigits: 0 }).format(a.discount_bps / 10000); } catch { return `${a.discount_bps / 100}%`; } })();
+  const pct = percentText(a.discount_bps / 10000, L.locale);
   return `<div class="ws-pgroup ws-apiprices"><h2>${esc(t("ws_ap_title"))}</h2><p class="ws-lead">${esc(t("ws_ap_lead"))}</p><table class="ws-ptable"><thead><tr><th scope="col">${esc(t("ws_ap_use"))}</th><th scope="col">${esc(t("ws_ap_price"))}</th><th scope="col">${esc(t("ws_ap_free"))}</th></tr></thead><tbody>${rows}</tbody></table>
     <p class="ws-pfnote">${esc(t("ws_ap_free_note"))}</p><p class="ws-pfnote">${esc(t("ws_ap_discount", { plan: t(`ws_tier_${a.discount_tier}`), percent: pct }))}</p>${dev ? `<p>${link(pathOf(dev) ?? dev.page, esc(dev.name), "ws-textlink")}</p>` : ""}</div>`;
 }
@@ -462,7 +473,60 @@ export function contactHtml(d: SiteData, L: SiteLook): string {
 }
 function nameHero(L: SiteLook, path: string, id: string, lead: string): string {
   const nm = nameById(id) ?? "";
-  return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", L.t("ws_home")], [path, nm]])}${eyebrow(L.icon(iconOf(nm) ?? "ui-info"), plainOf(nm, L.t))}<h1 class="ws-display">${nameLabel(nm, L.t, "header")}</h1><p class="ws-lead">${esc(lead)}</p></div></div></section>`;
+  return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", L.t("ws_home")], [path, nm]])}${eyebrow(iconOf(nm) ? L.icon(iconOf(nm)!) : L.emblem, plainOf(nm, L.t))}<h1 class="ws-display">${nameLabel(nm, L.t, "header")}</h1><p class="ws-lead">${esc(lead)}</p></div></div></section>`;
+}
+/** LynkMarket, the public marketplace (MARKETPLACE UPDATE, blueprint 104), and its Delivery page: information only until build
+ *  section 7 opens it. They say what the agreed rules promise: every category, pickup or delivery, one tracking code from LynkOmni,
+ *  delivered only on the hand-over code, and full checks before anyone carries an order. LynkOmni's share comes from billing. */
+export function marketHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t;
+  return nameHero(L, "/marketplace", "market", t("ws_mk_lead"))
+    + reveal(`${pointList(t, "ws_mk", 4)}<p class="ws-solopen">${esc(t("ws_mk_law"))}</p><p class="ws-soon ws-after" role="status">${L.icon("ui-info")}<span>${esc(t("ws_coming"))}</span></p>`)
+    + reveal(`<div class="ws-split ws-cards2"><article class="ws-panel"><h2>${esc(t("ws_mk_sell"))}</h2><p>${esc(t("ws_mk_sell_text"))}</p><p>${link("/start", esc(t("ws_start")), "ws-ghost")}</p></article>
+      <article class="ws-panel"><h2>${esc(t("ws_dv_nav"))}</h2><p>${esc(t("ws_dv_lead"))}</p><p>${link("/marketplace/delivery", esc(t("ws_dv_title")), "ws-textlink")}</p></article></div>`)
+    + reveal(moreList(L, "web:market", [["/solutions/merchants", t("ws_sol_merchants")], ["/solutions/suppliers", t("ws_sol_suppliers")], ["/payments", t("ws_pay_nav")]]));
+}
+export function deliveryHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, market = nameById("market") ?? "", pct = percentText((d.deliveryShareBps ?? 0) / 10000, L.locale);
+  const join = [1, 2, 3].map((i) => `<li>${esc(t(`ws_dv_j${i}`))}</li>`).join("") + (d.deliveryShareBps ? `<li>${esc(t("ws_dv_j4", { percent: pct }))}</li>` : "");
+  return plainHero(L, [["/", t("ws_home")], ["/marketplace", market], ["/marketplace/delivery", t("ws_dv_nav")]], t("ws_dv_nav"), t("ws_dv_title"), t("ws_dv_lead"))
+    + reveal(`${pointList(t, "ws_dv", 3)}<p class="ws-soon ws-after" role="status">${L.icon("ui-info")}<span>${esc(t("ws_coming"))}</span></p>`)
+    + reveal(`<article class="ws-panel"><h2>${esc(t("ws_dv_join"))}</h2><ul class="ws-tkhelp">${join}</ul></article>${trackBoxHtml(d, L)}`, "ws-stack")
+    + reveal(moreList(L, "web:delivery", [["/marketplace", market], ["/partners", t("ws_ct_partner")], ["/safety", nameById("safety") ?? ""]]));
+}
+/** The ad policy (ADS UPDATE, blueprint 79): every kind of ad by its rule, read from catalog/ads.v1.json; a kind added there needs
+ *  its words (ws_po_cat_<id>) in the same change, or the tests fail. */
+export function adPolicyHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, p = d.adPolicy, kinds = ["blocked", "age_sensitive", "regulated"] as const;
+  const group = (k: typeof kinds[number]): string => `<article class="ws-panel"><h2>${esc(t(`ws_po_${k}`))}</h2><ul class="ws-tkhelp" data-order="alpha" data-find="off" data-menu="web:ads-${k}">${menuOrder((p?.categories[k] ?? []).map((c) => ({ id: c, label: t(`ws_po_cat_${c}`) })), L.lang).map((c) => `<li data-label="${esc(c.label)}">${esc(c.label)}</li>`).join("")}</ul></article>`;
+  return plainHero(L, [["/", t("ws_home")], ["/ads", t("ws_ad_nav")], ["/ads/policy", t("ws_po_nav")]], t("ws_po_nav"), t("ws_po_title"), t("ws_po_lead"))
+    + reveal(`<div class="ws-pocols">${kinds.map(group).join("")}</div>`)
+    + reveal(`<div class="ws-poboxes"><article class="ws-panel"><h2>${esc(t("ws_po_where"))}</h2><p>${esc(t("ws_po_never"))}</p></article>
+      <article class="ws-panel"><h2>${esc(t("ws_po_do"))}</h2><ul class="ws-tkhelp"><li>${esc(t("ws_po_person"))}</li><li>${esc(t("ws_po_business"))}</li><li>${esc(t("ws_po_reports", { n: num(p?.reports ?? 0, L.locale) }))}</li></ul></article></div>${moreList(L, "web:policy", [["/ads", t("ws_ad_nav")], ["/safety", nameById("safety") ?? ""]])}`);
+}
+/** The shortest side of each screen size a visitor can choose, in px: the sizes the emulator register asks for (240, 320, 480, 540). */
+const DEV_SIDE: Record<SiteDevice["size"], number> = { small: 240, phone: 360, tablet: 720, large: 1080 };
+/** What this browser reports about its own device; asks for no permission and sends nothing. */
+export function deviceHere(win: { screen?: { width: number; height: number }; innerWidth: number; innerHeight: number; matchMedia(q: string): { matches: boolean }; navigator: { maxTouchPoints?: number } }): SiteDevice {
+  const side = Math.min(win.screen?.width || win.innerWidth, win.screen?.height || win.innerHeight), touch = (win.navigator.maxTouchPoints ?? 0) > 0, fine = win.matchMedia("(any-pointer: fine)").matches;
+  return { size: side < 320 ? "small" : side < 540 ? "phone" : !fine || touch ? "tablet" : "large", touch, keys: fine || !touch, camera: touch, sound: true };
+}
+/** Will It Work? (EMULATOR UPDATE, blueprint 70.16): the same check the Emulator Panel makes before it gives a screen to a device
+ *  (ts/src/emulators.ts canRun), for every service with screens of its own. */
+export function deviceCheckHtml(d: SiteData, L: SiteLook): string {
+  const t = L.t, v = L.dev ?? { size: "phone", touch: true, keys: false, camera: true, sound: true }, list = d.runs ?? [];
+  const chip = (act: string, on: boolean, word: string): string => `<button type="button" class="ws-chipbtn" data-act="site:dev:${act}" aria-pressed="${on}">${esc(t(word))}</button>`;
+  const sizes = (["small", "phone", "tablet", "large"] as const).map((s) => chip(s, v.size === s, `ws_wk_size_${s}`)).join("");
+  const has = (["touch", "keys", "camera", "sound"] as const).map((h) => chip(h, v[h], `ws_wk_${h}`)).join("");
+  const caps = { short_side: DEV_SIDE[v.size], touch: v.touch, keys: v.keys, camera: v.camera, speaker: v.sound, hardware: [] };
+  const rows = menuOrder(d.products.filter((p) => list.some((e) => e.service === p.family)).map((p) => ({ id: p.family, label: p.name, p })), L.lang).map(({ p }) => {
+    const all = list.filter((e) => e.service === p.family).map((e) => canRun({ emulators: list } as unknown as EmulatorRegister, e.id, caps)), ok = all.filter((r) => r.ok), full = ok.filter((r) => !r.missing.length);
+    const needs = full.length ? [] : ok.length ? [...new Set(ok.flatMap((r) => r.missing.map((m) => m.need)))].map((n) => t(`ws_wk_need_${n}`)) : [t("ws_wk_need_screen")];
+    const say = full.length ? [t("ws_wk_works"), ...(all.length > ok.length ? [t("ws_wk_some")] : [])] : needs;
+    return `<li class="ws-panel ws-contact ws-wkrow" data-label="${esc(p.name)}"><h3>${link(pathOf(p) ?? p.page, esc(p.name))}</h3><p class="${full.length ? "ws-wkok" : "ws-wkno"}">${L.icon(full.length ? "ui-check" : "ui-info")}<span>${esc(say[0]!)}</span></p>${say.slice(1).map((x) => `<p>${esc(x)}</p>`).join("")}</li>`; }).join("");
+  const out = v.touch || v.keys ? `<ul class="ws-dlcards ws-trlist ws-wklist" data-order="alpha" data-find="off" data-menu="web:check" role="status">${rows}</ul>` : `<p class="ws-soon" role="status">${L.icon("ui-info")}<span>${esc(t("ws_wk_pick"))}</span></p>`;
+  return plainHero(L, [["/", t("ws_home")], ["/hardware", t("ws_hw_nav")], ["/hardware/check", t("ws_wk_nav")]], t("ws_wk_nav"), t("ws_wk_title"), t("ws_wk_lead"))
+    + reveal(`<h2 class="ws-wkh">${esc(t("ws_wk_size"))}</h2><div class="ws-chips" role="group" aria-label="${esc(t("ws_wk_size"))}">${sizes}</div><h2 class="ws-wkh">${esc(t("ws_wk_has"))}</h2><div class="ws-chips" role="group" aria-label="${esc(t("ws_wk_has"))}">${has}</div>${out}<p class="ws-solopen">${esc(t("ws_wk_note"))}</p>${moreList(L, "web:check-more", [["/hardware", t("ws_hw_nav")], ["/download", t("ws_dl_nav")]])}`);
 }
 export function supportHtml(d: SiteData, L: SiteLook): string {
   const t = L.t, assist = d.products.find((p) => p.family === "lynkassist");
@@ -489,7 +553,7 @@ const plainHero = (L: SiteLook, trail: [string, string][], label: string, title:
 export function hardwareHtml(_d: SiteData, L: SiteLook): string {
   const t = L.t, driver = nameById("driver") ?? t("ws_dl_nav");
   return plainHero(L, [["/", t("ws_home")], ["/hardware", t("ws_hw_nav")]], t("ws_hw_nav"), t("ws_hw_title"), t("ws_profile_devices"))
-    + reveal(`${pointList(t, "ws_hw", 4)}${moreList(L, "web:hardware", [["/download/driver", driver], ["/download", t("ws_dl_nav")]])}`);
+    + reveal(`${pointList(t, "ws_hw", 4)}${moreList(L, "web:hardware", [["/hardware/check", t("ws_wk_nav")], ["/download/driver", driver], ["/download", t("ws_dl_nav")]])}`);
 }
 export function driverHtml(_d: SiteData, L: SiteLook): string {
   const t = L.t, label = nameById("driver") ?? t("ws_dl_nav");
@@ -535,7 +599,7 @@ const BIZ: BizPage[] = [
   { path: "/partners/accountants", up: "/partners", nav: (L) => L.t("ws_pc_nav"), pre: "ws_pc", points: 3 },
   { path: "/agents", nav: (L) => L.t("ws_ag_nav"), pre: "ws_ag", points: 4, soon: true },
   { path: "/suppliers", nav: (L) => L.t("ws_su_nav"), pre: "ws_su", points: 3 },
-  { path: "/ads", nav: (L) => L.t("ws_ad_nav"), pre: "ws_ad", points: 5 },
+  { path: "/ads", nav: (L) => L.t("ws_ad_nav"), pre: "ws_ad", points: 5, more: ["/ads/policy"] },
 ];
 export function bizHtml(d: SiteData, L: SiteLook, path: string): string {
   const t = L.t, b = BIZ.find((x) => x.path === path)!;
@@ -543,7 +607,7 @@ export function bizHtml(d: SiteData, L: SiteLook, path: string): string {
   const up = b.up ? of(b.up) : undefined;
   const trail: [string, string][] = [["/", t("ws_home")], ...(up ? [[up.path, up.nav(L)] as [string, string]] : []), [b.path, b.nav(L)]];
   const points = Array.from({ length: b.points }, (_, i) => `<p class="ws-panel">${esc(t(`${b.pre}_${i + 1}`))}</p>`).join("");
-  const label = (p: string): string => of(p)?.nav(L) ?? t("ws_developers");
+  const label = (p: string): string => of(p)?.nav(L) ?? t(p === "/ads/policy" ? "ws_po_nav" : "ws_developers");
   const more = b.more?.length ? `<ul class="ws-dlcards ws-trlist" data-order="alpha" data-find="off" data-menu="web:biz">${menuOrder(b.more.map((p) => ({ id: p, label: label(p), path: p })), L.lang).map((r) => `<li class="ws-panel ws-contact" data-label="${esc(r.label)}"><h2>${link(r.path, esc(r.label))}</h2></li>`).join("")}</ul>` : "";
   const addr = contactOf(d, b.write ?? b.path);
   const write = b.write ? `<article class="ws-panel ws-contact ws-bzwrite"><h2>${link(b.write, esc(of(b.write)!.nav(L)))}</h2><p>${esc(t("ws_bz_person"))}</p></article>` : `<article class="ws-panel ws-contact ws-bzwrite"><h2>${esc(t("ws_co_write"))}</h2><p class="ws-addr" translate="no">${esc(addr)}</p><p>${esc(t("ws_bz_person"))}</p></article>`;
@@ -658,11 +722,14 @@ export function solutionsHtml(d: SiteData, L: SiteLook): string {
   return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/solutions", t("ws_solutions")]])}${eyebrow(L.emblem, t("ws_sol_eyebrow"))}<h1 class="ws-display">${esc(t("ws_sol_title"))}</h1>
     <p class="ws-lead">${esc(t("ws_sol_lead"))}</p></div></div></section>${reveal(`<ul class="ws-cards ws-solcards ws-solhub" data-order="alpha" data-find="off" data-menu="web:solutions">${cards}</ul><p class="ws-solopen">${esc(t("ws_sol_open"))}</p>`)}`;
 }
+/** Where each kind of customer goes next, beside every solution. */
+const SOL_MORE: Record<string, [string, string][]> = { large_organisations: [["/enterprise", "ws_ct_ent"], ["/enterprise/integrations", "ws_in_nav"]], suppliers: [["/marketplace", "@market"], ["/suppliers", "ws_su_nav"]],
+  merchants: [["/marketplace", "@market"], ["/hardware", "ws_hw_nav"]], public_bodies: [["/enterprise", "ws_ct_ent"]] };
 export function solutionHtml(d: SiteData, L: SiteLook, sol: SiteSolution): string {
   const t = L.t, list = solProducts(d, sol, L.lang);
   return `<section class="ws-hero ws-show"><div class="ws-glow" aria-hidden="true"></div><div class="ws-wrap"><div class="ws-herotext">${crumbs(L, [["/", t("ws_home")], ["/solutions", t("ws_solutions")], [sol.path, t(`ws_sol_${sol.id}`)]])}${eyebrow(L.emblem, t(`ws_sol_${sol.id}`))}<h1 class="ws-display">${esc(t(`ws_sol_${sol.id}_title`))}</h1>
     <p class="ws-lead">${esc(t(`ws_sol_${sol.id}_lead`))}</p><p class="ws-ctas">${link("/start", esc(t("ws_start")), "ws-primary ws-big")}${link("/pricing", esc(t("ws_see_pricing")), "ws-ghost ws-big")}</p></div></div></section>
-    ${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_sol_fit"))}</h2></div><ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:solution-${esc(sol.id)}">${list.map((p) => solCard(L, p)).join("")}</ul><p class="ws-solopen">${esc(t("ws_sol_open"))}</p><p>${link("/solutions", esc(t("ws_sol_all")), "ws-textlink")}</p>`)}`;
+    ${reveal(`<div class="ws-sechead"><h2>${esc(t("ws_sol_fit"))}</h2></div><ul class="ws-cards ws-solcards" data-order="alpha" data-find="off" data-menu="web:solution-${esc(sol.id)}">${list.map((p) => solCard(L, p)).join("")}</ul><p class="ws-solopen">${esc(t("ws_sol_open"))}</p>${moreList(L, "web:solution-more", [["/solutions", t("ws_sol_all")], ...(SOL_MORE[sol.id] ?? []).map(([p, k]) => [p, k.startsWith("@") ? nameById(k.slice(1)) ?? "" : t(k)] as [string, string])])}`)}`;
 }
 /** The page for an address. */
 export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
@@ -687,6 +754,10 @@ export function sitePageHtml(d: SiteData, L: SiteLook, path: string): string {
   if (path === "/trust") return trustHtml(d, L);
   if (path === "/trust/security") return trustSecurityHtml(d, L);
   if (path === "/trust/disclosure") return trustDisclosureHtml(d, L);
+  if (path === "/ads/policy") return adPolicyHtml(d, L);
+  if (path === "/hardware/check") return deviceCheckHtml(d, L);
+  if (path === "/marketplace") return marketHtml(d, L);
+  if (path === "/marketplace/delivery") return deliveryHtml(d, L);
   if (path === "/contact") return contactHtml(d, L);
   if (path === "/support") return supportHtml(d, L);
   if (path === "/safety") return safetyHtml(d, L);

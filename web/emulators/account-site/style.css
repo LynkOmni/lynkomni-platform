@@ -125,6 +125,7 @@ button, input, select { font: inherit; color: inherit; }
 .pc .rowbtn .nm { font-weight: 600; overflow-wrap: anywhere; }
 .pc .rowbtn .sub { color: var(--text-secondary); font-size: var(--text-12); overflow-wrap: anywhere; }
 .pc .rowbtn > .sub { flex: none; max-inline-size: 40%; text-align: end; }
+.pc .rowbtn:hover .sub { color: var(--text-primary); }
 .pc .pill { flex: none; padding: 1px 8px; border-radius: var(--radius-pill); font-size: var(--text-12); font-weight: 700; border: 1px solid var(--border-subtle); }
 .pc-note { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0 0; color: var(--text-secondary); font-size: var(--text-12); }
 .pc-note > span:last-child { flex: 1; min-inline-size: 0; }
@@ -197,3 +198,11 @@ button, input, select { font: inherit; color: inherit; }
 .sp-callout .lpl, .sp-fact .lpl, .sp-product .lpl { color: inherit; }   /* on the tinted box the plain word keeps the text colour, so it keeps its contrast */
 .sp-alt, .sp-asof { color: var(--text-secondary); font-size: var(--text-14); }
 .sp-code { margin: 0; padding: 10px 12px; border-radius: var(--radius-card); background: var(--bg-subtle); overflow-x: auto; }
+.sme { margin-block-start: 14px; display: flex; flex-direction: column; gap: 10px; }
+.sme-list button { min-height: 44px; height: auto; white-space: normal; overflow-wrap: anywhere; text-align: start; }
+.sme button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }
+.sme .sme-go { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); text-decoration: none; font-weight: 600; }
+.sme .field, .sme .ef { max-width: 480px; }
+/* Cards still below the screen are laid out when they come near it, so a tap answers sooner (time budget, web/budgets.v1.json). A card in
+   use is always whole: its focus ring and an open list may reach past its edge. */
+.wy-sec > .wy-card:not(:focus-within), .cards > .card:not(:focus-within) { content-visibility: auto; contain-intrinsic-size: auto 320px; }

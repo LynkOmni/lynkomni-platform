@@ -872,6 +872,33 @@
    "old_names": []
   },
   {
+   "url": "https://lynkomni.com/marketplace",
+   "kind": "page",
+   "title_key": "seo_title_www-marketplace",
+   "description_key": "seo_desc_www-marketplace",
+   "breadcrumb": [
+    "/",
+    "/marketplace"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/marketplace/delivery",
+   "kind": "page",
+   "title_key": "seo_title_www-marketplace-delivery",
+   "description_key": "seo_desc_www-marketplace-delivery",
+   "breadcrumb": [
+    "/",
+    "/marketplace",
+    "/marketplace/delivery"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
    "url": "https://lynkomni.com/motion",
    "kind": "page",
    "title_key": "seo_title_www-motion",
@@ -1196,6 +1223,20 @@
    "status": "built"
   },
   {
+   "url": "https://lynkomni.com/solutions/large-organisations",
+   "kind": "solutions",
+   "title_key": "seo_title_www-solutions-large-organisations",
+   "description_key": "seo_desc_www-solutions-large-organisations",
+   "breadcrumb": [
+    "/",
+    "/solutions",
+    "/solutions/large-organisations"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
    "url": "https://lynkomni.com/solutions/merchants",
    "kind": "solutions",
    "title_key": "seo_title_www-solutions-merchants",
@@ -1218,6 +1259,34 @@
     "/",
     "/solutions",
     "/solutions/organisations"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/solutions/public-bodies",
+   "kind": "solutions",
+   "title_key": "seo_title_www-solutions-public-bodies",
+   "description_key": "seo_desc_www-solutions-public-bodies",
+   "breadcrumb": [
+    "/",
+    "/solutions",
+    "/solutions/public-bodies"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/solutions/schools",
+   "kind": "solutions",
+   "title_key": "seo_title_www-solutions-schools",
+   "description_key": "seo_desc_www-solutions-schools",
+   "breadcrumb": [
+    "/",
+    "/solutions",
+    "/solutions/schools"
    ],
    "langs": "all",
    "build_section": 5,
@@ -1427,6 +1496,50 @@
    "status": "planned"
   },
   {
+   "url": "https://lynkomni.com/map",
+   "kind": "product",
+   "title_key": "seo_title_www-map",
+   "description_key": "seo_desc_www-map",
+   "breadcrumb": [
+    "/",
+    "/map"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built",
+   "name": "LynkMap",
+   "plain_key": "nm_map",
+   "old_names": []
+  },
+  {
+   "url": "https://lynkomni.com/ads/policy",
+   "kind": "page",
+   "title_key": "seo_title_www-ads-policy",
+   "description_key": "seo_desc_www-ads-policy",
+   "breadcrumb": [
+    "/",
+    "/ads",
+    "/ads/policy"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
+   "url": "https://lynkomni.com/hardware/check",
+   "kind": "page",
+   "title_key": "seo_title_www-hardware-check",
+   "description_key": "seo_desc_www-hardware-check",
+   "breadcrumb": [
+    "/",
+    "/hardware",
+    "/hardware/check"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built"
+  },
+  {
    "url": "https://shop.lynkomni.com/{username}",
    "kind": "site",
    "title_key": "seo_title_shop-username",
@@ -1511,6 +1624,19 @@
    "breadcrumb": [
     "/{username}",
     "/{username}/check"
+   ],
+   "langs": "all",
+   "build_section": 7,
+   "status": "planned"
+  },
+  {
+   "url": "https://shop.lynkomni.com/{username}/map",
+   "kind": "site",
+   "title_key": "seo_title_shop-username-map",
+   "description_key": "seo_desc_shop-username-map",
+   "breadcrumb": [
+    "/{username}",
+    "/{username}/map"
    ],
    "langs": "all",
    "build_section": 7,

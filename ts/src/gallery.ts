@@ -7,7 +7,8 @@ import { listToolbarHtml, recordHeaderHtml, saveBarHtml } from "./pagekit.js";
 import type { DeviceRegister } from "./interfaces.js";
 import { layoutFor } from "./interfaces.js";
 import { CHAT } from "./chat.generated.js";
-import { inboxRowHtml, threadHtml, warningHtml } from "./chatview.js";
+import { inboxRowHtml, setChatPictures, threadHtml, warningHtml } from "./chatview.js";
+import type { IdentityPictures } from "./brand.js";
 import type { ChatLook } from "./chatview.js";
 import { TRUST } from "./assisttrust.generated.js";
 import { guard, work } from "./assisttrust.js";
@@ -17,7 +18,8 @@ import type { LaLook } from "./assistview.js";
 /** Icons are written as build markers, filled by the page build from the brand module. */
 const mark = (id: string): string => `<span class="ic" aria-hidden="true">/*@I:${id}@*/</span>`;
 
-export function galleryHtml(nav: NavRegister, devices: DeviceRegister, words: Record<string, string>, names: Record<string, string>): string {
+export function galleryHtml(nav: NavRegister, devices: DeviceRegister, words: Record<string, string>, names: Record<string, string>, pictures?: IdentityPictures): string {
+  setChatPictures(pictures);   // LynkAssist's and LynkSupport's profile pictures, from the brand module (CHAT IDENTITY 119)
   const t = (k: string): string => words[k] ?? k;
   const look = { t, icon: (id: string) => mark(id) };
   const shape = (w: number, h: number, i = "phone.touch") => layoutFor(devices, { interface: i, width: w, height: h });
@@ -44,7 +46,7 @@ export function galleryHtml(nav: NavRegister, devices: DeviceRegister, words: Re
 
 /** The shared chat part (CHAT UPDATE 74, section 4 step C2), drawn by the real part from the chat register, still (motion off). */
 function chatTiles(t: (k: string) => string, tile: (title: string, note: string, html: string) => string): string[] {
-  const words = (k: string, v?: Record<string, string | number>): string => Object.entries(v ?? {}).reduce((s, [a, b]) => s.replace(`{${a}}`, String(b)), t(k));
+  const words = (k: string, v?: Record<string, string | number>): string => Object.entries(v ?? {}).reduce((s, [a, b]) => s.split(`{${a}}`).join(String(b)), t(k));
   const look: ChatLook = { t: words, icon: (id) => mark(id), clock: () => "10:42", reducedMotion: true,
     chip: (s) => `<span class="chip st-${s}">${mark(`status-${s}`)}<span>${s}</span></span>` };
   const base = { id: "g", kind: "support", title: "Support", side: "internal" as const, online: true, draft: "", draftHint: t("ch_hint_message"), act: "gal" };
@@ -57,6 +59,21 @@ function chatTiles(t: (k: string) => string, tile: (title: string, note: string,
       threadHtml(CHAT, look, { ...base, kind: "customer_business", sign: { sign: "typing", author: "customer" }, msgs: [
         { id: "c", author: "customer", out: false, text: "Do you have cooking oil today?", at: 0, state: "accepted" },
         { id: "d", author: "business", out: true, text: "Yes, 1 L and 5 L", at: 0, state: "accepted" }] })),
+    tile("Chat: who is speaking", "LynkAssist's picture and the LynkSupport emblem at one size; every agent named; joining, passing on and leaving shown as lines",
+      threadHtml(CHAT, look, { ...base, identity: { who: "support", name: "Daniel" }, msgs: [
+        { id: "i1", author: "assistant", out: false, text: "I can help with that. Which order is it about?", at: 0, state: "accepted" },
+        { id: "i2", author: "business", out: true, text: "Talk to a person", at: 0, state: "confirmed" },
+        { id: "i3", author: "system", out: false, text: "", at: 0, state: "accepted", line: { kind: "waiting", values: { place: 1, minutes: 2 } } },
+        { id: "i4", author: "system", out: false, text: "", at: 0, state: "accepted", line: { kind: "joined", values: { name: "Ama" } } },
+        { id: "i5", author: "support", out: false, text: "Hello, I have read your conversation. How can I help?", at: 0, state: "accepted", from: { name: "Ama" } },
+        { id: "i6", author: "system", out: false, text: "", at: 0, state: "accepted", line: { kind: "passed", values: { from: "Ama", to: "Daniel", team: "Payments" } } },
+        { id: "i7", author: "support", out: false, text: "I can see the payment. One moment.", at: 0, state: "accepted", from: { name: "Daniel" } },
+        { id: "i8", author: "system", out: false, text: "", at: 0, state: "accepted", line: { kind: "supervisor_joined", values: { name: "Grace" } } },
+        { id: "i9", author: "support", out: false, text: "It is fixed now.", at: 0, state: "accepted", from: { name: "Grace", supervisor: true } },
+        { id: "i10", author: "system", out: false, text: "", at: 0, state: "accepted", line: { kind: "shift_end", values: { name: "Daniel", next: "Grace" } } },
+        { id: "i11", author: "system", out: false, text: "", at: 0, state: "accepted", line: { kind: "left", values: { name: "Grace" } } }] })),
+    tile("Chat: the two pictures in the list", "LynkSupport and LynkAssist are always the same circle size in the same place",
+      `<ul class="list card">${inboxRowHtml(CHAT, look, { id: "s", name: "LynkSupport", last: "It is fixed now.", at: 0, unread: 0, support: true }, { online: true, act: "gal" })}${inboxRowHtml(CHAT, look, { id: "la", name: "LynkAssist", last: "I can help with that.", at: 0, unread: 1, assistant: true }, { online: true, act: "gal" })}</ul>`),
     tile("Chat: a card number is never sent", "Masked before it is queued, with the warning", warningHtml(look, ["card"], "gal")),
     tile("Chat: inbox row", "The live sign replaces the last message for a moment",
       `<ul class="list card">${inboxRowHtml(CHAT, look, { id: "x", name: "Sample customer", last: "Thank you!", at: 0, unread: 2, sign: { sign: "typing", author: "customer" } }, { online: true, act: "gal" })}</ul>`),
@@ -65,7 +82,7 @@ function chatTiles(t: (k: string) => string, tile: (title: string, note: string,
 
 /** LynkAssist's trust part (ASSIST UPDATE 75, section 4 step C3b), drawn by the real part from the trust register. */
 function assistTiles(t: (k: string) => string, tile: (title: string, note: string, html: string) => string): string[] {
-  const words = (k: string, v?: Record<string, string | number>): string => Object.entries(v ?? {}).reduce((s, [a, b]) => s.replace(`{${a}}`, String(b)), t(k));
+  const words = (k: string, v?: Record<string, string | number>): string => Object.entries(v ?? {}).reduce((s, [a, b]) => s.split(`{${a}}`).join(String(b)), t(k));
   const look: LaLook = { t: words, icon: (id) => mark(id), money: (m) => (m / 100).toFixed(2) };
   const parts = [{ label: "Sample receipt 1", minor: 1500 }, { label: "Sample receipt 2", minor: 250 }];
   const w = work(parts.map((p) => ({ minor: p.minor, currency: "USD" })));

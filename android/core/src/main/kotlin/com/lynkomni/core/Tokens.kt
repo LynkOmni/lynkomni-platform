@@ -89,7 +89,13 @@ object Tokens {
         "status-neutral-text" to 0xFF3F3F46L,
         "ad-label-bg" to 0xFFF4F4F5L,
         "ad-label-text" to 0xFF3F3F46L,
-        "on-brand-hover" to 0xFFFFFFFFL
+        "on-brand-hover" to 0xFFFFFFFFL,
+        "chat-own-bg" to 0xFFE6DDFFL,
+        "chat-own-text" to 0xFF18181BL,
+        "chat-other-bg" to 0xFFFFFFFFL,
+        "chat-other-border" to 0xFFE4E4E7L,
+        "chat-line" to 0xFF5B33D6L,
+        "chat-line-rule" to 0xFFB9A6FFL
     )
     val dark: Map<String, Long> = mapOf(
         "vcard-hub-bg" to 0xFF0C2470L,
@@ -177,7 +183,13 @@ object Tokens {
         "status-neutral-text" to 0xFFD4D4D8L,
         "ad-label-bg" to 0xFF27272AL,
         "ad-label-text" to 0xFFD4D4D8L,
-        "on-brand-hover" to 0xFF18181BL
+        "on-brand-hover" to 0xFF18181BL,
+        "chat-own-bg" to 0xFF352A6BL,
+        "chat-own-text" to 0xFFFFFFFFL,
+        "chat-other-bg" to 0xFF27272AL,
+        "chat-other-border" to 0xFF3F3F46L,
+        "chat-line" to 0xFFC4B5FDL,
+        "chat-line-rule" to 0xFF6A5CA8L
     )
     val contrastLight: Map<String, Long> = mapOf(
         "vcard-hub-bg" to 0xFF0C2470L,
@@ -265,7 +277,13 @@ object Tokens {
         "status-neutral-text" to 0xFF3F3F46L,
         "ad-label-bg" to 0xFFF4F4F5L,
         "ad-label-text" to 0xFF3F3F46L,
-        "on-brand-hover" to 0xFFFFFFFFL
+        "on-brand-hover" to 0xFFFFFFFFL,
+        "chat-own-bg" to 0xFFE6DDFFL,
+        "chat-own-text" to 0xFF000000L,
+        "chat-other-bg" to 0xFFFFFFFFL,
+        "chat-other-border" to 0xFF000000L,
+        "chat-line" to 0xFF4C1D95L,
+        "chat-line-rule" to 0xFF4C1D95L
     )
     val contrastDark: Map<String, Long> = mapOf(
         "vcard-hub-bg" to 0xFF0C2470L,
@@ -353,7 +371,13 @@ object Tokens {
         "status-neutral-text" to 0xFFD4D4D8L,
         "ad-label-bg" to 0xFF27272AL,
         "ad-label-text" to 0xFFD4D4D8L,
-        "on-brand-hover" to 0xFF000000L
+        "on-brand-hover" to 0xFF000000L,
+        "chat-own-bg" to 0xFF352A6BL,
+        "chat-own-text" to 0xFFFFFFFFL,
+        "chat-other-bg" to 0xFF000000L,
+        "chat-other-border" to 0xFFFFFFFFL,
+        "chat-line" to 0xFFC4B5FDL,
+        "chat-line-rule" to 0xFFC4B5FDL
     )
     val states: Map<String, Triple<String, String, String>> = mapOf(
         "queued" to Triple("Queued", "clock", "neutral"),

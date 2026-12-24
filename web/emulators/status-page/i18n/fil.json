@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "1693a15f34b31d76bc308ec769faa7f0fb44eb3485b1a080f131cb1a1a775399",
+ "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
  "texts": {
   "stu_affects": "Apektado",
   "stu_all_normal": "Normal na tumatakbo ang lahat ng serbisyo.",
@@ -15,6 +15,11 @@
   "stu_days": "{n} araw",
   "stu_ended": "Natapos: {time}",
   "stu_everywhere": "Lahat ng bansa",
+  "stu_fig_message": "Mga mensahe",
+  "stu_fig_page_open": "Pagbukas ng pahina",
+  "stu_fig_sign_in": "Pag-sign in",
+  "stu_figures": "Mga numero",
+  "stu_figures_note": "Ang gitnang halaga ng mga totoong sukat sa nakaraang oras.",
   "stu_follow": "Sabihan ako tungkol dito",
   "stu_follow_note": "Piliin kung paano ka sasabihan. Hindi kailanman sa SMS o tawag.",
   "stu_following": "Sasabihan ka tungkol dito.",
@@ -33,6 +38,7 @@
   "stu_no_share": "Wala pang tala.",
   "stu_none_now": "Walang problema sa ngayon.",
   "stu_none_planned": "Walang nakaplanong gawain.",
+  "stu_not_measured": "Hindi pa nasusukat.",
   "stu_now": "Nangyayari ngayon",
   "stu_offline": "Offline ka. Ito ang huling status na natanggap ng device na ito.",
   "stu_other_days": "Mga araw na hindi normal",
@@ -88,6 +94,7 @@
   "stu_x_changes": "Sinusuri na ngayon ang mga petsa ng pag-renew bawat araw.",
   "stu_x_done": "Ni-renew namin ang certificate at sinuri ang bawat rehiyon.",
   "stu_x_effect": "Pumalya ang mga bagong pag-sign in. Patuloy na gumana ang mga device na naka-sign in na.",
-  "title": "Pahina ng status ng mga serbisyo"
+  "title": "Pahina ng status ng mga serbisyo",
+  "stu_mine": "Mga sinusubaybayan mo"
  }
 }

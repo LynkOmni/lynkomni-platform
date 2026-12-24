@@ -198,6 +198,19 @@
    }
   },
   {
+   "family": "lynkmap",
+   "page": "/map",
+   "app": "app.lynkomni.com/map",
+   "menu": "Move and Protect",
+   "illustration": "product-map",
+   "footer_id": "map",
+   "sides": {
+    "internal": "app.lynkomni.com/map",
+    "external": "app.lynkomni.com/external/map",
+    "external_section": 7
+   }
+  },
+  {
    "family": "lynktrace",
    "page": "/tracking",
    "app": "app.lynkomni.com/tracking",

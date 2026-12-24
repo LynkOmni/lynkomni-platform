@@ -20,6 +20,9 @@ def load(*p):
         return json.load(f)
 
 
+EVERYDAY = ("here",)   # a company's first word that is also an everyday word: only its full name counts
+
+
 def leaders():
     """Every leader recorded in catalog/leaders.v1.json, as the short names a post might use (kept internal, never shown)."""
     out = set()
@@ -32,7 +35,7 @@ def leaders():
         first = re.split(r"[(,;]", str(name))[0].strip()
         if first:
             out.add(first)
-            if len(first.split(" ")[0]) >= 4:
+            if len(first.split(" ")[0]) >= 4 and first.split(" ")[0].lower() not in EVERYDAY:
                 out.add(first.split(" ")[0])
     return sorted(out - set(load("catalog", "blog.v1.json")["partners_named_ok"]), key=str.lower)
 

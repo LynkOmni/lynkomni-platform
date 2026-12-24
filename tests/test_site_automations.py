@@ -116,6 +116,41 @@ class ApiPriceList(unittest.TestCase):
         self.assertTrue(all(type(v) is int for v in api["prices"].values()))
 
 
+class MarketPages(unittest.TestCase):
+    def test_the_share_of_a_delivery_fee_is_billing_s_and_never_typed(self):
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, "web", "emulators"))
+        import build_data
+        site = build_data.site()["site"]
+        self.assertEqual(site["deliveryShareBps"], billing.SERVICE_FEES["delivery_share_bps"])
+        with open(os.path.join(ROOT, "ts", "src", "site.ts"), encoding="utf-8") as f: src = f.read()
+        self.assertNotRegex(src[src.index("export function marketHtml"):src.index("export function supportHtml")], r"\d\s*%")
+        self.assertIn("{percent}", load("web", "emulators", "website", "strings.en.json")["ws_dv_j4"])
+
+    def test_every_kind_of_customer_has_its_own_page(self):
+        pages = {p["path"] for p in load("catalog", "site.v1.json")["solutions"]["pages"]}
+        for path in ("individuals", "companies", "organisations", "schools", "public-bodies", "large-organisations"): self.assertIn(f"/solutions/{path}", pages)
+
+
+class PolicyAndDevicePages(unittest.TestCase):
+    def test_every_kind_of_ad_in_the_register_has_its_words(self):
+        words = load("web", "emulators", "website", "strings.en.json"); cats = load("catalog", "ads.v1.json")["categories"]
+        for k in ("blocked", "age_sensitive", "regulated"):
+            self.assertIn(f"ws_po_{k}", words)
+            for c in cats[k]: self.assertIn(f"ws_po_cat_{c}", words, "a new kind of ad needs its words on the ad policy page")
+
+    def test_the_device_page_checks_what_the_emulator_register_asks_for(self):
+        import re, sys
+        sys.path.insert(0, os.path.join(ROOT, "web", "emulators"))
+        import build_data
+        runs = build_data.site()["site"]["runs"]; words = load("web", "emulators", "website", "strings.en.json")
+        self.assertEqual({r["id"] for r in runs}, {e["id"] for e in load("catalog", "emulators.v1.json")["emulators"] if not e["planned"]})
+        for need in {o for r in runs for o in r["outputs"]} | {"remote_or_keys", "screen"}: self.assertIn(f"ws_wk_need_{need}", words)
+        with open(os.path.join(ROOT, "ts", "src", "site.ts"), encoding="utf-8") as f: src = f.read()
+        sides = [int(x) for x in re.findall(r"\w+: (\d+)", src[src.index("const DEV_SIDE"):].split("};")[0])]
+        self.assertGreaterEqual(max(sides), max(r["min_short_side_px"] for r in runs)); self.assertEqual(sides, sorted(sides))
+
+
 class OnLynkFlow(unittest.TestCase):
     def setUp(self):
         os.environ.pop("LYNK_MODE", None); self.p = Platform(); self.v = str(uuid.uuid4())

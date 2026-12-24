@@ -253,6 +253,49 @@ def survey_step(state, text, ctx):
     return s, True, None
 
 
+# ---- LynkMap for a person with a basic phone (MAP 20 and 49): no device location is ever used or asked for. The person types where they are
+# (a town, a street or a place code), picks what they need, and gets the nearest ones, the open ones first.
+MAP_NEEDS = ("clinic", "pharmacy", "fuel")
+MAP_PAGE = 3
+
+
+def map_start():
+    return {"screen": "where", "place": "", "need": "", "off": 0}
+
+
+def map_page(state, ctx):
+    """ctx: place(text) -> the place's name or None; find(place, need) -> the lines already written in the person's language."""
+    s = state["screen"]
+    if s in ("where", "lost"):
+        return ([("mp_nothing", {})] if s == "lost" else []) + [("mp_f_where", {}), ("ch_end", {"n": 0})]
+    if s == "need":
+        return [("mp_f_need", {"place": state["place"]})] + [("ch_s_choice", {"n": i + 1, "name": ctx["names"][k]}) for i, k in enumerate(MAP_NEEDS)] + [("ch_back", {"n": 0})]
+    if s == "near":
+        rows = ctx["find"](state["place"], state["need"]); shown = rows[state["off"]:state["off"] + MAP_PAGE]
+        return ([("ch_s_choice", {"n": state["off"] + i + 1, "name": x}) for i, x in enumerate(shown)] or [("mp_nothing", {})]) + ([("ch_more", {"n": MORE})] if state["off"] + MAP_PAGE < len(rows) else []) + [("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
+    return [("ch_bye", {})]
+
+
+def map_step(state, text, ctx):
+    """One reply. Returns (new state, ends). Nothing is kept: not the place, not the number."""
+    s, t = dict(state), (text or "").strip()
+    if s["screen"] in ("where", "lost"):
+        if t == "0": s["screen"] = "bye"; return s, True
+        name = ctx["place"](t) if t else None
+        s.update(screen="need", place=name) if name else s.update(screen="lost")
+        return s, False
+    if s["screen"] == "need":
+        if t == "0": return map_start(), False
+        if t.isdigit() and 1 <= int(t) <= len(MAP_NEEDS): s.update(screen="near", need=MAP_NEEDS[int(t) - 1], off=0)
+        return s, False
+    if s["screen"] == "near":
+        if t == MAIN_MENU: return map_start(), False
+        if t == "0": s["screen"] = "need"
+        elif t == str(MORE) and s["off"] + MAP_PAGE < len(ctx["find"](s["place"], s["need"])): s["off"] += MAP_PAGE
+        return s, False
+    return s, True
+
+
 def render(lines, words):
     """English (or any language) text of a page; words maps keys to templates with {name} values."""
     out = []

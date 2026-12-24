@@ -18,8 +18,8 @@ except ImportError:          # pragma: no cover
     sync_playwright = None
 
 # Devices with the full shell bar (search, help, account, chip), and the state that shows a signed-in screen.
-NAVIGATED = {"pos-terminal": "pin", "counter-tablet": "sell", "kitchen-screen": None, "bet-counter": "home", "rider-phone": "list", "motion-driver-phone": "home", "motion-tracker-phone": "sharing", "sentry-control-room": "board", "motion-dispatch-desk": "board", "stock-scanner": "list", "owner-web": None}
-NOT_NAVIGATED = ("customer-display", "vcard-card", "mesh-relay", "track-page", "lynk-kiosk", "lynk-dscreen", "lynk-cdisplay", "queue-page", "survey-page", "files-signing", "status-page", "help-center", "support-page", "safety-page", "pay-page", "shop-page")
+NAVIGATED = {"pos-terminal": "pin", "counter-tablet": "sell", "kitchen-screen": None, "bet-counter": "home", "rider-phone": "list", "motion-driver-phone": "home", "guard-patrol-phone": "round", "motion-map": "map", "motion-tracker-phone": "sharing", "sentry-control-room": "board", "motion-dispatch-desk": "board", "stock-scanner": "list", "owner-web": None}
+NOT_NAVIGATED = ("customer-display", "vcard-card", "mesh-relay", "track-page", "lynk-kiosk", "lynk-dscreen", "lynk-cdisplay", "queue-page", "survey-page", "files-signing", "status-page", "help-center", "map-app", "support-page", "safety-page", "pay-page", "shop-page")
 PROMO = re.compile(r"powered by|sponsored|promot", re.I)
 
 
@@ -95,6 +95,38 @@ class ShellParts(unittest.TestCase):
                     self.assertTrue(path_ok(pg.text_content("#address")), pg.text_content("#address"))
                     self.assertEqual(errors, [])
                     b.close()
+
+    def test_explain_this_screen_shows_the_real_thing_and_presses_nothing(self):
+        """Build section 6: help reads the screen itself; a line leads to the real button or box, which is outlined and never pressed."""
+        with sync_playwright() as p:
+            for emu, state in {**NAVIGATED, "merchant-phone": "stock"}.items():
+                with self.subTest(emu):
+                    b, pg, errors = open_page(p, emu)
+                    if emu == "merchant-phone":
+                        pg.wait_for_selector("html[data-ready]"); pg.evaluate(f"__go({json.dumps(state)})")
+                    else:
+                        pg.click('[data-act="dsh:localeok"]')
+                        if state == "pin":
+                            for k in ("d1", "d2", "d3", "d4", "enter"): pg.click(f'.keypad [data-act="{k}"]')
+                        elif state: jump(pg, emu, state)
+                    before = pg.text_content("#address") if pg.locator("#address").count() else ""
+                    def explain():
+                        pg.click('[data-act="dsh:help"]'); pg.click('.dsh-panel [data-act^="help:article:screen-"]')
+                    explain()
+                    lines = pg.locator('.dsh-panel [data-act^="dsh:show:"]'); n = lines.count()
+                    self.assertGreaterEqual(n, 1, "a screen with something to press says so")
+                    for i in sorted({0, n // 2, n - 1}):
+                        word = lines.nth(i).inner_text().split("\n")[0][:12]
+                        lines.nth(i).click()
+                        self.assertEqual(pg.locator(".dsh-panel").count(), 0, "the panel makes room for the real thing")
+                        self.assertEqual(pg.locator(".mo-found").count(), 1, f"{word}: outlined once")
+                        self.assertTrue(pg.locator(".mo-found").is_visible(), word)
+                        if before: self.assertEqual(pg.text_content("#address"), before, f"{word}: nothing was pressed")
+                        pg.evaluate("document.querySelector('.mo-found').classList.remove('mo-found')"); explain()
+                    pg.click(".dsh-x"); pg.click('[data-act="dsh:help"]')
+                    for a in ("offline", "fake-payment"):   # the general articles open in place, never a line that leads nowhere
+                        pg.click(f'.dsh-panel [data-act="help:article:{a}"]'); self.assertGreater(len(pg.inner_text(".dsh-panel .help-panel")), 80); pg.click(".dsh-x"); pg.click('[data-act="dsh:help"]')
+                    self.assertEqual(errors, []); b.close()
 
     def test_targets_are_44_px_at_full_size(self):
         css = open(os.path.join(ROOT, "web", "device", "deviceshell.css"), encoding="utf-8").read()

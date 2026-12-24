@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "a8f46e162fc12235e3c9941bdfe9c47c9b2336208e1b3865b962884dbbb6af28",
+ "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
  "texts": {
   "at_across_title": "Fråga över tjänster",
   "at_after": "Efter",
@@ -113,6 +113,24 @@
   "at_w_payment_failing": "Den här betalningen misslyckas hela tiden.",
   "at_w_price_below_cost": "Det här priset är lägre än vad det kostade dig ({cost}).",
   "at_w_stock_low": "Den här produkten ligger under sin beställningsnivå.",
-  "at_what": "Vad"
+  "at_what": "Vad",
+  "aw_btn": "Det är fel",
+  "aw_r_unsafe": "Det kan skada någon",
+  "aw_desk": "Svar som har rapporterats som fel",
+  "aw_n": "Rapporter: {n}",
+  "aw_fixed": "Svaret är rättat",
+  "aw_right": "Svaret är rätt",
+  "aw_second": "En annan person måste avgöra.",
+  "aw_first": "Publicera den rättade artikeln först.",
+  "aw_hint": "Regeln ändrades förra veckan",
+  "aw_ask": "Vad var fel?",
+  "aw_r_fact": "Det är inte sant",
+  "aw_r_old": "Det är inaktuellt",
+  "aw_r_other": "Det svarade inte på min fråga",
+  "aw_r_hard": "Det var svårt att följa",
+  "aw_when": "En person granskar det senast {when}.",
+  "aw_offline": "Du är offline. Det du skriver sparas och skickas när du är online igen.",
+  "aw_why": "Skriv varför.",
+  "aw_need": "Skriv först varför."
  }
 }

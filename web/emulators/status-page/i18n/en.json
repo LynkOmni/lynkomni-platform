@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "1693a15f34b31d76bc308ec769faa7f0fb44eb3485b1a080f131cb1a1a775399",
+ "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
  "texts": {
   "stu_affects": "Affects",
   "stu_all_normal": "Every service is running normally.",
@@ -15,6 +15,11 @@
   "stu_days": "{n} days",
   "stu_ended": "Ended {time}",
   "stu_everywhere": "Every country",
+  "stu_fig_message": "Messages",
+  "stu_fig_page_open": "Opening a page",
+  "stu_fig_sign_in": "Signing in",
+  "stu_figures": "Figures",
+  "stu_figures_note": "The middle of the real measurements of the last hour.",
   "stu_follow": "Tell me about this",
   "stu_follow_note": "Choose how to be told. Never by text message or call.",
   "stu_following": "You will be told about this.",
@@ -33,6 +38,7 @@
   "stu_no_share": "No record yet.",
   "stu_none_now": "No problems right now.",
   "stu_none_planned": "No planned work.",
+  "stu_not_measured": "Not measured yet.",
   "stu_now": "Happening now",
   "stu_offline": "You are offline. This is the last status this device received.",
   "stu_other_days": "Days that were not normal",
@@ -88,6 +94,7 @@
   "stu_x_changes": "Renewal dates are now checked every day.",
   "stu_x_done": "We renewed the certificate and checked every region.",
   "stu_x_effect": "New sign-ins failed. Devices that were already signed in kept working.",
-  "title": "Service status page"
+  "title": "Service status page",
+  "stu_mine": "What you follow"
  }
 }

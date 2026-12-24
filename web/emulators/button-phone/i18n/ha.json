@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "93ac77e69fe1f55a89f3870f71cac56af944302a8ea58cf74af233e0d9a315ab",
+ "source_sha256": "6ad37e424bf99faf1faf80019ae139e0a1b526fc90bbb438de52d40830bea7f3",
  "texts": {
   "bp_agree": "{n}. Na yarda",
   "bp_alert": "Akwai faɗakarwar tsaro. Buɗe Saƙonni ka karanta.",
@@ -22,6 +22,7 @@
   "bp_enter_pin": "Shigar da PIN ɗinka:",
   "bp_handed": "Wani mutum zai kira ka ko ya aiko maka da saƙo. Lambar ƙararka ita ce {case}.",
   "bp_help": "{n}. Taimako",
+  "bp_help_articles": "{n}. Maƙalolin taimako",
   "bp_help_link": "{n}. Aiko mini da hanyar haɗi",
   "bp_help_person": "{n}. Yi magana da mutum",
   "bp_help_pin_help": "{n}. Na manta PIN ɗina",

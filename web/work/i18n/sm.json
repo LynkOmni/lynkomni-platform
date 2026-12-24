@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "Auina atu i le toatele ua uma",
   "agr_bulk": "Auina atu i le toatele",
@@ -1470,6 +1470,26 @@
   "wk_worker_seasonal": "Taimi o le tau",
   "wk_worker_volunteer": "Volenitia",
   "wk_workload": "Galuega i lenei vaiaso",
-  "wk_works_everywhere": "E galue i soʻo se suʻesuʻega ua ulufale ma i le polokalame pisinisi, i luga o le initaneti ma e aunoa ma le initaneti."
+  "wk_works_everywhere": "E galue i soʻo se suʻesuʻega ua ulufale ma i le polokalame pisinisi, i luga o le initaneti ma e aunoa ma le initaneti.",
+  "pay_why_changed": "Ua i ai se mea ua suia talu ona fuafua lenei totogi. Toe fuafua.",
+  "pay_why_order": "Faauma muamua le totogi o le masina na muamua atu.",
+  "pay_why_on_leave": "O loo malolo lea tagata i lena aso.",
+  "pay_why_future": "E leʻi oo mai lena aso.",
+  "pay_why_books_currency": "O nei tusi tau tupe o loo i se isi tupe.",
+  "wf_why_circle": "O le pule fou e pulea e lenei tagata.",
+  "py_owed_back": "Ua sili atu le totogi",
+  "py_owed_back_rule": "Ua tuua e nei tagata le galuega. Talosaga ia latou e toe totogi mai lenei tupe.",
+  "po_why_future": "E leʻi oo mai lena aso.",
+  "po_why_ended": "Ua tapunia pe ua soloia lenei poloketi.",
+  "po_why_still_waiting": "O loo i ai pea se mea o loo faatali mo le faamaoniga. Faamaonia pe teena muamua.",
+  "po_why_wbs_in_use": "O lena vaega ua iai ni galuega, ni tau po o se paketi.",
+  "po_change_task": "Suia se galuega",
+  "po_f_units_done": "Iunite ua maea",
+  "po_f_units_planned": "Iunite ua fuafuaina",
+  "po_f_commitment": "Le folafolaga e totogi e lenei pili",
+  "agr_why_field_name": "Tusi igoa o avanoa i mataitusi laiti e aunoa ma ni avanoa, e pei o le start_day. Faamolemole sui: {list}",
+  "wk_assist_in_office": "O loʻo i totonu o LynkAssist nei fautuaga. Tatala LynkAssist e vaʻai i ai.",
+  "wk_page_hr_assist": "Fautuaga a LynkAssist",
+  "wk_page_pj_assist": "Fautuaga a LynkAssist"
  }
 }

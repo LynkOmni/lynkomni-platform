@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "a8f46e162fc12235e3c9941bdfe9c47c9b2336208e1b3865b962884dbbb6af28",
+ "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
  "texts": {
   "at_across_title": "Pitaj kroz usluge",
   "at_after": "Nakon",
@@ -113,6 +113,24 @@
   "at_w_payment_failing": "Ovo plaćanje stalno ne uspijeva.",
   "at_w_price_below_cost": "Ova cijena je niža od onoga što vas je koštalo ({cost}).",
   "at_w_stock_low": "Ovaj proizvod je ispod razine za ponovnu narudžbu.",
-  "at_what": "Što"
+  "at_what": "Što",
+  "aw_btn": "To je pogrešno",
+  "aw_r_unsafe": "Moglo bi nekome nauditi",
+  "aw_desk": "Odgovori za koje su ljudi rekli da su pogrešni",
+  "aw_n": "Prijava: {n}",
+  "aw_fixed": "Odgovor je ispravljen",
+  "aw_right": "Odgovor je točan",
+  "aw_second": "Mora odlučiti druga osoba.",
+  "aw_first": "Prvo objavite ispravljeni članak.",
+  "aw_hint": "Pravilo se promijenilo prošli tjedan",
+  "aw_ask": "Što nije bilo u redu?",
+  "aw_r_fact": "Nije istina",
+  "aw_r_old": "Zastarjelo je",
+  "aw_r_other": "Nije odgovorilo na moje pitanje",
+  "aw_r_hard": "Bilo je teško pratiti",
+  "aw_when": "Osoba to pregledava najkasnije: {when}.",
+  "aw_offline": "Niste na mreži. Ono što napišete čuva se i šalje kad ponovno budete na mreži.",
+  "aw_why": "Napišite zašto.",
+  "aw_need": "Prvo napišite zašto."
  }
 }

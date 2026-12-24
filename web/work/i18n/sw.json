@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "Zilizotumwa kwa wengi",
   "agr_bulk": "Tuma kwa wengi",
@@ -1470,6 +1470,26 @@
   "wk_worker_seasonal": "Wa msimu",
   "wk_worker_volunteer": "Anayejitolea",
   "wk_workload": "Mzigo wa kazi wiki hii",
-  "wk_works_everywhere": "Inafanya kazi katika kivinjari chochote kilichoingia na katika programu ya Business, mtandaoni na nje ya mtandao."
+  "wk_works_everywhere": "Inafanya kazi katika kivinjari chochote kilichoingia na katika programu ya Business, mtandaoni na nje ya mtandao.",
+  "pay_why_changed": "Kuna kitu kimebadilika tangu mishahara hii ihesabiwe. Ihesabu tena.",
+  "pay_why_order": "Maliza kwanza mishahara ya mwezi uliotangulia.",
+  "pay_why_on_leave": "Mtu huyu yuko likizo siku hiyo.",
+  "pay_why_future": "Siku hiyo bado haijafika.",
+  "pay_why_books_currency": "Vitabu hivi vya hesabu viko katika sarafu nyingine.",
+  "wf_why_circle": "Meneja mpya yuko chini ya mtu huyu.",
+  "py_owed_back": "Amelipwa zaidi",
+  "py_owed_back_rule": "Watu hawa wameacha kazi. Waombe warudishe pesa hizi.",
+  "po_why_future": "Siku hiyo bado haijafika.",
+  "po_why_ended": "Mradi huu umefungwa au umeghairiwa.",
+  "po_why_still_waiting": "Kuna kitu bado kinasubiri idhini. Kwanza kiidhinishe au kikatae.",
+  "po_why_wbs_in_use": "Sehemu hiyo tayari ina kazi, gharama au bajeti.",
+  "po_change_task": "Badilisha kazi",
+  "po_f_units_done": "Vipande vilivyokamilika",
+  "po_f_units_planned": "Vipande vilivyopangwa",
+  "po_f_commitment": "Ahadi ambayo bili hii inalipa",
+  "agr_why_field_name": "Andika majina ya sehemu kwa herufi ndogo bila nafasi, kama start_day. Tafadhali badilisha: {list}",
+  "wk_assist_in_office": "Mapendekezo haya yako kwenye LynkAssist. Fungua LynkAssist kuyaona.",
+  "wk_page_hr_assist": "Mapendekezo ya LynkAssist",
+  "wk_page_pj_assist": "Mapendekezo ya LynkAssist"
  }
 }

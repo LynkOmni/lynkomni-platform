@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "agr_batches": "รายการส่งหลายคน",
   "agr_bulk": "ส่งถึงหลายคน",
@@ -1470,6 +1470,26 @@
   "wk_worker_seasonal": "ตามฤดูกาล",
   "wk_worker_volunteer": "อาสาสมัคร",
   "wk_workload": "ภาระงานสัปดาห์นี้",
-  "wk_works_everywhere": "ใช้ได้ในทุกเบราว์เซอร์ที่ลงชื่อเข้าใช้และในแอป Business ทั้งออนไลน์และออฟไลน์"
+  "wk_works_everywhere": "ใช้ได้ในทุกเบราว์เซอร์ที่ลงชื่อเข้าใช้และในแอป Business ทั้งออนไลน์และออฟไลน์",
+  "pay_why_changed": "มีบางอย่างเปลี่ยนไปหลังคำนวณเงินเดือนรอบนี้ โปรดคำนวณใหม่",
+  "pay_why_order": "ทำเงินเดือนของเดือนก่อนให้เสร็จก่อน",
+  "pay_why_on_leave": "วันนั้นคนนี้ลาอยู่",
+  "pay_why_future": "วันนั้นยังมาไม่ถึง",
+  "pay_why_books_currency": "สมุดบัญชีนี้ใช้สกุลเงินอื่น",
+  "wf_why_circle": "ผู้จัดการคนใหม่เป็นลูกน้องของคนนี้",
+  "py_owed_back": "จ่ายเกิน",
+  "py_owed_back_rule": "คนเหล่านี้ออกจากงานแล้ว ขอให้พวกเขาคืนเงินจำนวนนี้",
+  "po_why_future": "วันนั้นยังมาไม่ถึง",
+  "po_why_ended": "โครงการนี้ปิดหรือยกเลิกแล้ว",
+  "po_why_still_waiting": "ยังมีรายการรออนุมัติ โปรดอนุมัติหรือปฏิเสธก่อน",
+  "po_why_wbs_in_use": "ส่วนนั้นมีงาน ค่าใช้จ่าย หรืองบประมาณอยู่แล้ว",
+  "po_change_task": "เปลี่ยนงาน",
+  "po_f_units_done": "หน่วยที่เสร็จแล้ว",
+  "po_f_units_planned": "หน่วยที่วางแผนไว้",
+  "po_f_commitment": "ภาระผูกพันที่บิลนี้ชำระ",
+  "agr_why_field_name": "เขียนชื่อช่องด้วยอักษรอังกฤษตัวเล็กโดยไม่เว้นวรรค เช่น start_day โปรดเปลี่ยน: {list}",
+  "wk_assist_in_office": "คำแนะนำเหล่านี้อยู่ใน LynkAssist เปิด LynkAssist เพื่อดู",
+  "wk_page_hr_assist": "คำแนะนำจาก LynkAssist",
+  "wk_page_pj_assist": "คำแนะนำจาก LynkAssist"
  }
 }
