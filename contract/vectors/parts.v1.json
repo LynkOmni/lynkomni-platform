@@ -17380,6 +17380,66 @@
    ],
    "up": "/blog",
    "siblings": []
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/guard/assets",
+   "trail": [
+    "/",
+    "/guard",
+    "/guard/assets"
+   ],
+   "up": "/guard",
+   "siblings": [
+    "/guard/rentals",
+    "/guard/gate",
+    "/guard/rounds"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/guard/rentals",
+   "trail": [
+    "/",
+    "/guard",
+    "/guard/rentals"
+   ],
+   "up": "/guard",
+   "siblings": [
+    "/guard/assets",
+    "/guard/gate",
+    "/guard/rounds"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/guard/gate",
+   "trail": [
+    "/",
+    "/guard",
+    "/guard/gate"
+   ],
+   "up": "/guard",
+   "siblings": [
+    "/guard/assets",
+    "/guard/rentals",
+    "/guard/rounds"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/guard/rounds",
+   "trail": [
+    "/",
+    "/guard",
+    "/guard/rounds"
+   ],
+   "up": "/guard",
+   "siblings": [
+    "/guard/assets",
+    "/guard/rentals",
+    "/guard/gate"
+   ]
   }
  ],
  "wording": [

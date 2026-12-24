@@ -1532,5 +1532,6 @@
  "ln_answer_first": "Choose an answer first.",
  "ln_done": "You know this screen now. You can take the lesson again at any time.",
  "ln_again": "Take it again",
- "ln_finish": "Finish"
+ "ln_finish": "Finish",
+ "emk_em_guard_gate_post": "Gate post app"
 }
