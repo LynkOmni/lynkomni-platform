@@ -78,5 +78,5 @@ def public_page(pg, check):
     if pg.locator('[data-act="hub:online_shop"]').count():
         check("public page, no handle yet"); tap("hub:online_shop"); pg.fill("#userIn", "mamas.kitchen"); tap("takeusername"); go()
     check("public page, all off"); [tap(f"toggle:pb:{x}") for x in ("search", "feed", "ai")]; check("public page, all on")
-    pg.fill("#pb_host", "lynkomni.com"); tap("pb:domain"); check("public page, not a web address"); pg.fill("#pb_host", "www.mamas.example"); tap("pb:domain"); tap("pb:check"); check("public page, the record is not there yet"); tap("pb:check"); check("public page, own address")
+    pg.fill("#pb_host", "lynkomni.com"); tap("pb:domain"); pg.click('[data-item="public_address"] p.sub'); pg.wait_for_selector("#display .lkb-k", state="hidden"); check("public page, not a web address"); pg.fill("#pb_host", "www.mamas.example"); tap("pb:domain"); tap("pb:check"); check("public page, the record is not there yet"); tap("pb:check"); check("public page, own address")
     tap("pb:delete"); check("public page, delete asks again"); pg.select_option("#cTier", "free"); check("public page, a higher plan")

@@ -1063,6 +1063,41 @@
     "role"
    ],
    "note": "The owner deleted the Storefront after the step-up card; its addresses answer gone from then on."
+  },
+  "CheckCodeIssued": {
+   "written_by": "cloud",
+   "payload": [
+    "ref",
+    "what",
+    "items"
+   ],
+   "note": "A check code was made for a document, a ticket, a file or a batch of labels. Never the code itself, a name or a figure. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckCodeReplaced": {
+   "written_by": "cloud",
+   "payload": [
+    "ref",
+    "state",
+    "reason"
+   ],
+   "note": "A paper was replaced or cancelled, or a batch recalled, and why. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckCodeUsed": {
+   "written_by": "cloud",
+   "payload": [
+    "ref",
+    "again",
+    "where"
+   ],
+   "note": "A ticket or pass was used; again: it had been used before. Never who holds it. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckFlagRaised": {
+   "written_by": "cloud",
+   "payload": [
+    "ref",
+    "sign"
+   ],
+   "note": "A sign for a person to look at. Never an accusation and never acts by itself. Moves into the contract with LynkCheck's contract version."
   }
  }
 }

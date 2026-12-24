@@ -289,21 +289,77 @@
    "billed": "inside_own_plan",
    "status": "built",
    "code": "identity/phone_owner.py PhoneOwner.network_answer"
-  }
- ],
- "planned": [
+  },
   {
    "id": "document.code",
+   "service": "lynkcheck",
    "group": "documents",
-   "what": "A check code and QR on every document LynkOmni issues, checked online and offline",
-   "build_section": "7"
+   "what": "A check code on a document LynkOmni issues or on any file a business seals: real or not, who issued it, when, and whether it was changed, replaced or cancelled",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "real": "passed",
+    "altered": "not_passed",
+    "replaced": "not_passed",
+    "cancelled": "not_passed",
+    "expired": "not_passed",
+    "not_real": "not_passed",
+    "not_found": "not_passed"
+   },
+   "billed": "codes_per_month",
+   "status": "built",
+   "code": "services/check_codes.py CheckCodes, core/checkcodes.py"
   },
   {
    "id": "ticket.used_once",
+   "service": "lynkcheck",
    "group": "tickets",
-   "what": "Tickets and passes used once across LynkBooking, LynkBet, LynkGate and LynkMarket hand-over codes",
-   "build_section": "7"
+   "what": "A ticket or pass is used once: a second use says where and when it was first used",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "first_use": "passed",
+    "used": "not_passed",
+    "wrong_place": "not_passed",
+    "wrong_day": "not_passed",
+    "cancelled": "not_passed",
+    "not_real": "not_passed",
+    "not_found": "not_passed"
+   },
+   "billed": "codes_per_month",
+   "status": "built",
+   "code": "services/check_codes.py CheckCodes, core/checkcodes.py"
   },
+  {
+   "id": "thing.label",
+   "service": "lynkcheck",
+   "group": "things",
+   "what": "A label on one item of a product: genuine, the maker, the batch, the last day and any recall; an item scanned far too often is looked at by a person",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "works",
+   "native": {
+    "genuine": "passed",
+    "scanned_too_often": "please_check",
+    "recalled": "not_passed",
+    "expired": "not_passed",
+    "not_real": "not_passed",
+    "not_found": "not_passed"
+   },
+   "billed": "codes_per_month",
+   "status": "built",
+   "code": "services/check_codes.py CheckCodes, core/checkcodes.py"
+  }
+ ],
+ "planned": [
   {
    "id": "business.registry",
    "group": "businesses",
@@ -323,9 +379,9 @@
    "build_section": "5"
   },
   {
-   "id": "thing.label",
+   "id": "thing.inspection",
    "group": "things",
-   "what": "Genuine-product labels, vehicles, property and inspections",
+   "what": "Inspections of equipment, vehicles, premises, food safety, pumps and scales; vehicles and property through partners",
    "build_section": "7"
   },
   {
@@ -405,6 +461,60 @@
     "build_section": "7",
     "customer_facing": true
    }
+  ]
+ },
+ "codes": {
+  "rule": "A code is signed when it is issued, so any device can check it with no internet. It says who issued it, when and the figures on the paper; a cancelled or replaced one is caught as soon as the device has heard of it, and a check made offline says how old its news is. A person's name is never in a code or on the page: whoever holds the paper types the name on it and is told whether it matches. Opening a check page is always free.",
+  "shape": {
+   "groups": 3,
+   "length": 4
+  },
+  "page": "https://lynkomni.com/verify",
+  "news_days": 7,
+  "documents": [
+   "receipt",
+   "invoice",
+   "quote",
+   "credit_note",
+   "statement",
+   "payslip",
+   "certificate",
+   "result",
+   "lease",
+   "contract",
+   "proof_of_exchange",
+   "proof_of_attendance",
+   "file"
+  ],
+  "own_documents": "Codes on documents LynkOmni itself issues are inside the issuing service's own plan; sealed files, badges and product labels count against codes_per_month",
+  "facts": [
+   "number",
+   "total",
+   "currency",
+   "day",
+   "until",
+   "title",
+   "batch",
+   "serial",
+   "seat",
+   "zone"
+  ],
+  "most_facts": 8,
+  "ticket": {
+   "rule": "First use wins. When two sites were offline, the earlier use stands and the later one is told as a clash; nobody is accused."
+  },
+  "label": {
+   "most_scans": 30,
+   "places_least": 5,
+   "rule": "One item is looked at by a person when it was scanned more than most_scans times from at least places_least different devices; it is never a verdict and buyers keep being told what the label says"
+  },
+  "reasons": [
+   "corrected",
+   "lost",
+   "wrong",
+   "withdrawn",
+   "recalled",
+   "other"
   ]
  }
 }
