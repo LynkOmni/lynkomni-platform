@@ -226,8 +226,8 @@ test("MED-20: the main device fails in the day: another carries on and nothing i
   for (let i = 0; i < 20; i++) { c.t += 3; ok(next.result("lab", next.orders()[i]!.id, 50)); }
   assert.deepEqual([next.orders().length, next.orders().filter((o) => o.result !== null).length], [30, 20]);
   meet(main, next); assert.deepEqual(main.log.all(), next.log.all()); assert.equal(next.orders().length, 31); assert.ok(next.orders().some((o) => o.id === lastOnMain)); assert.equal(next.open().length, 31, "a result stays open until a clinician confirms it");
-  // Twelve notes written in the same minute keep their order on every device.
-  for (let i = 1; i <= 12; i++) ok(next.note("ama", old, `n${i}`)); main.join(next.log.all()); assert.deepEqual(main.of(old, "note").map((o) => o.d.text), Array.from({ length: 12 }, (_, i) => `n${i + 1}`)); assert.deepEqual(main.log.all(), next.log.all());
+  // A hundred and twenty notes written in the same minute keep their order on every device.
+  for (let i = 1; i <= 120; i++) ok(next.note("ama", old, `n${i}`)); main.join(next.log.all()); assert.deepEqual(main.of(old, "note").map((o) => o.d.text), Array.from({ length: 120 }, (_, i) => `n${i + 1}`)); assert.deepEqual(main.log.all(), next.log.all());
   const back = new LiveMed("main", TEAM, c.now); back.join(next.log.all()); ok(back.order("ama", old, "sugar")); assert.equal(back.orders().length, 32, "a replaced device never uses an old number again");
 });
 
