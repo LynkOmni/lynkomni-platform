@@ -235,10 +235,10 @@ def language_packs(emulator):
                     with open(os.path.join(ROOT, "ts", "src", m), encoding="utf-8") as f: named |= set(re.findall(r'"([a-z]+_[a-z0-9_]+)"', f.read()))
                 begins = (("mc_", "mm_", "of_out_", "yn_q_") if mine else ()) + (("kc_r_", "kc_h_", "kt_k_", "mc_s_") if page else ())
                 shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in named or k.startswith(begins)}} for lang, v in shared.items()}
-        if folder.endswith("academy") and "officeview" not in imported_modules(emulator):   # My learning carries only the learner's words (size budget)
+        if folder.endswith("academy") and emulator == "account-site":   # My learning carries only the learner's words (size budget)
             import re
-            with open(os.path.join(ROOT, "ts", "src", "academylearn.ts"), encoding="utf-8") as f: own = f.read()
-            named, begins = set(re.findall(r'"(ac_[a-z0-9_]+)"', own)) | imported_literals(emulator), tuple(re.findall(r"`(ac_[a-z]+_)\$\{", own)) + ("ac_s_",)
+            with open(os.path.join(ROOT, "ts", "src", "academylearn.ts"), encoding="utf-8") as f: src = f.read()
+            named, begins = set(re.findall(r'"(ac_[a-z0-9_]+)"', src)) | imported_literals(emulator), tuple(re.findall(r"`(ac_[a-z]+_)\$\{", src)) + ("ac_s_",)
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in named or k.startswith(begins)}} for lang, v in shared.items()}
         if folder.endswith("vote") and "voteview" not in imported_modules(emulator):   # My votes carries only its own words (size budget)
             import re
