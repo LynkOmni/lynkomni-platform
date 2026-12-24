@@ -226,6 +226,12 @@
    "root": "#screen",
    "file_kb": 1800,
    "file_kb_reason": "New in build section 6 (lane M2): LynkOmni's own support desk with the support, help and status engines, the shared chat part, the staff PIN and Back and Forward, in all 51 languages; a real page downloads one language at a time."
+  },
+  "guard-patrol-phone": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 1950,
+   "file_kb_reason": "Set on 23 December 2026 (build section 7B, lane M4): the LynkGuard patrol phone is a staff phone like the driver phone, with the same shared parts and words in all 51 language packs, plus the rounds and incident engines; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   }
  }
 }

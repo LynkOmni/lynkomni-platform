@@ -517,7 +517,8 @@
   "/check",
   "/external/check",
   "/map",
-  "/external/map"
+  "/external/map",
+  "/guard/rounds"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -828,6 +829,7 @@
    "/guard/assets",
    "/guard/assets/new",
    "/guard/assets/{LOAST}",
+   "/guard/rounds",
    "/protection/alerts",
    "/protection/incidents",
    "/protection/incidents/{LOSNT}",

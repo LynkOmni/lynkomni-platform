@@ -1301,6 +1301,10 @@
   {
    "address": "app.lynkomni.com/business",
    "side": "internal"
+  },
+  {
+   "address": "/guard/rounds",
+   "side": "internal"
   }
  ],
  "kinds": [
@@ -2523,6 +2527,10 @@
   {
    "path": "/external/map",
    "kind": "mirrored"
+  },
+  {
+   "path": "/guard/rounds",
+   "kind": "workspace_only"
   }
  ],
  "twins": [
