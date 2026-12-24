@@ -20,7 +20,7 @@ import { loadPrefs } from "../../../ts/src/soundprefs.js";
 import { MapView } from "../../../ts/src/mapview.js";
 
 declare const DATA: Build & { map: { currency: string; tiers: string[]; cents: number[]; features: TierFeatures[] | null; yearMonths: number; best: string; apiFree: number; api: [string, number][] } };
-const STAGES = ["explore", "place", "style", "route", "border", "guide", "lost", "arrived", "track", "unit", "team", "areas", "day", "sales", "files", "changes", "plans"] as const;
+const STAGES = ["explore", "place", "style", "route", "border", "guide", "lost", "arrived", "track", "unit", "team", "areas", "day", "sales", "files", "shop", "visit", "changes", "plans"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "explore", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -47,8 +47,8 @@ const WAIT = new PageWait();
 /** Back and Forward (NAVIGATION UPDATE 102): each tab, a chosen place and a followed vehicle are places; being guided happens in place on Navigate and is never brought back. */
 const N = { get at(): string { return V.spot(); }, set at(x: string) { V.toSpot(x); } };
 let TRAIL: ScreenTrail<Partial<typeof N>> | null = null;
-const place = (): { id: string; path: string; step?: string } => { const x = V.where(), w = x === "guide" || x === "arrived" ? "route" : x; return { id: w, path: "/map", ...(w === "explore" ? {} : { step: w }) }; };
-const address = (): void => { const a = document.getElementById("address"), p = place(); if (a) a.textContent = `app.lynkomni.com${p.path}${p.step ? `?step=${p.step}` : ""}`; };
+const place = (): { id: string; path: string; step?: string } => { const x = V.where(), w = x === "guide" || x === "arrived" ? "route" : x; return { id: w, path: w === "visit" ? "/safi.shop/map" : w === "shop" ? "/external/map" : "/map", ...(["explore", "visit", "shop"].includes(w) ? {} : { step: w }) }; };
+const address = (): void => { const a = document.getElementById("address"), p = place(); if (a) a.textContent = `${p.id === "visit" ? "shop" : "app"}.lynkomni.com${p.path}${p.step ? `?step=${p.step}` : ""}`; };
 const seen = (): void => { address(); TRAIL?.seen(); };
 
 function draw(): void {

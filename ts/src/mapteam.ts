@@ -1,7 +1,8 @@
 /** The organisation's side of LynkMap (MAP): its team, its areas with their delivery prices, a day of stops for several vans, where its
  *  customers are and who can be reached in time, its files and every change. All rules are the engine's (maplive, mapwork, mapnet); this
  *  only draws them. A person is on the map only after agreeing and only on shift. Nothing from a file joins before a person has looked. */
-import type { LiveMap, MpArea, MpRole } from "./maplive.js";
+import { mpOpen } from "./maplive.js";
+import type { LiveMap, MpArea, MpRole, MpSpot } from "./maplive.js";
 import type { MpOver, MpPin } from "./mapdraw.js";
 import { MAP_REG } from "./map.generated.js";
 import { mpBearing } from "./mapgeo.js";
@@ -13,13 +14,13 @@ import { locDistanceM } from "./location.js";
 import { uploadHtml } from "./placeholder.js";
 import type { LocPlace } from "./location.js";
 
-export const MT_PAGES = ["team", "areas", "day", "sales", "files", "changes"] as const;
+export const MT_PAGES = ["team", "areas", "day", "sales", "files", "shop", "changes", "visit"] as const;
 type Page = (typeof MT_PAGES)[number]; type Tx = (k: string, v?: Record<string, string | number>) => string;
 export interface MtHost {
   t: Tx; esc: (s: string) => string; locale: () => string; now: () => number; money: (at: LocPlace) => string; live: LiveMap; city: () => MlRoads; km: (m: number) => string; long: (s: number) => string; clock: (p: LocPlace, t: number) => string;
-  btn: (act: string, text: string, o?: { main?: boolean; on?: boolean; id?: string }) => string; field: (id: string, label: string, hint: string) => string; select: (id: string, label: string, list: readonly (readonly [string, string])[], value: string) => string; typed: Record<string, string>; warn: () => string; show: (pts: readonly LocPlace[]) => void; read: (text: string) => { m: number | null; s: number | null; numbers: number[]; at: LocPlace | null; name: string };
+  btn: (act: string, text: string, o?: { main?: boolean; on?: boolean; id?: string }) => string; field: (id: string, label: string, hint: string) => string; select: (id: string, label: string, list: readonly (readonly [string, string])[], value: string) => string; typed: Record<string, string>; warn: () => string; show: (pts: readonly LocPlace[]) => void; offset: (p: LocPlace) => number; read: (text: string) => { m: number | null; s: number | null; numbers: number[]; at: LocPlace | null; name: string };
 }
-const MT_ROLES: readonly MpRole[] = ["manager", "accountant", "staff", "driver", "viewer"], MT_KINDS: readonly MpArea["kind"][] = ["delivery", "sales", "field", "site", "no_go"], MT_MINUTES = [5, 10, 15] as const, MT_CELL = 4_000;
+const MT_ROLES: readonly MpRole[] = ["manager", "accountant", "staff", "driver", "viewer"], MT_KINDS: readonly MpArea["kind"][] = ["delivery", "sales", "field", "site", "no_go"], MT_MINUTES = [5, 10, 15] as const, MT_CELL = 4_000, SHOP = "Safi Shop";
 
 /** A price a person typed, in whole smallest units of its currency; null when it is not a plain amount. Never a guess. */
 export function mtAmount(text: string, currency: string): number | null {
@@ -37,9 +38,20 @@ export class MapTeam {
   private X = (k: string, v?: Record<string, string | number>): string => this.h.esc(this.h.t(k, v)); private num = (n: number): string => new Intl.NumberFormat(this.h.locale()).format(n);
   private cash(minor: number, c: string): string { const f = new Intl.NumberFormat(this.h.locale(), { style: "currency", currency: c }), d = f.resolvedOptions().maximumFractionDigits ?? 2; return f.format(minor / 10 ** d); }
 
-  menu(): string { return `<h2>${this.X("mp_k_work")}</h2><div class="mp-row">${MT_PAGES.map((p) => this.h.btn(`w-page:${p}`, this.h.t(`mp_k_${p}`))).join("")}</div>`; }
+  menu(): string { return `<h2>${this.X("mp_k_work")}</h2><div class="mp-row">${MT_PAGES.filter((p) => p !== "visit").map((p) => this.h.btn(`w-page:${p}`, this.h.t(`mp_k_${p}`))).join("")}</div>`; }
+  /** What a customer sees at shop.lynkomni.com/{username}/map: the places the business shows, whether they are open by their own clock, and
+   *  what delivery costs at a door. Never staff, vans, customers, hidden places or who changed what. */
+  private visitHtml(): string {
+    const now = this.h.now(), row = (p: MpSpot): string => { const open = mpOpen(p.hours, now, this.h.offset(p.at)); return `<div class="mp-line"><span><b>${this.h.esc(p.name)}</b><small>${[p.landmark, open === null ? "" : this.h.t(open ? "mp_v_open" : "mp_v_closed")].filter(Boolean).map((x) => this.h.esc(x!)).join(" · ")}</small></span>${this.h.btn(`goto:${p.id}`, this.h.t("mp_go_here"))}</div>`; };
+    return `<h2>${this.h.esc(SHOP)}</h2>${this.said ? `<p role="status" class="mp-said">${this.h.esc(this.said)}</p>` : ""}${this.h.live.areas.some((a) => a.kind === "delivery") ? `<p>${this.X("mp_v_door")}</p>` : ""}${this.h.live.places.filter((p) => p.public).map(row).join("")}<div class="mp-row">${this.h.btn("w-page:shop", this.h.t("mp_v_back"))}</div>`;
+  }
+  private shopHtml(): string { return `<p class="mp-sub">${this.X("mp_k_shop_s")}</p>${this.h.live.places.map((p) => `<div class="mp-line"><span><b>${this.h.esc(p.name)}</b><small>${this.X(p.public ? "mp_v_shown" : "mp_v_hidden")}</small></span>${this.h.btn(`w-public:${p.id}`, this.h.t(p.public ? "mp_v_hide" : "mp_v_show"))}</div>`).join("")}<div class="mp-row">${this.h.btn("w-page:visit", this.h.t("mp_k_visit"), { main: true })}</div>`; }
+  /** The answer at a customer's door. */
+  door_at(p: LocPlace): void { const d = this.h.live.deliverTo(p, this.h.money(p)); this.asked_at = p; this.said = d.ok ? this.h.t("mp_k_costs", { name: d.name, price: this.cash(d.minor, d.currency) }) : this.h.t(d.why === "no_go" || this.page === "visit" ? "mp_k_kind_no_go" : "mp_k_outside"); }
+  private asked_at: LocPlace | null = null;
   html(): string {
-    const said = this.said ? `<p role="status" class="mp-said">${this.h.esc(this.said)}</p>` : "", body = this.page === "team" ? this.teamHtml() : this.page === "areas" ? this.areasHtml() : this.page === "day" ? this.dayHtml() : this.page === "sales" ? this.salesHtml() : this.page === "files" ? this.filesHtml() : this.changesHtml();
+    if (this.page === "visit") return this.visitHtml();
+    const said = this.said ? `<p role="status" class="mp-said">${this.h.esc(this.said)}</p>` : "", body = this.page === "team" ? this.teamHtml() : this.page === "areas" ? this.areasHtml() : this.page === "day" ? this.dayHtml() : this.page === "sales" ? this.salesHtml() : this.page === "files" ? this.filesHtml() : this.page === "shop" ? this.shopHtml() : this.changesHtml();
     return `<h2>${this.X(`mp_k_${this.page}`)}</h2>${said}${body}<div class="mp-row">${this.h.btn("w-page:", this.h.t("mp_all"))}</div>`;
   }
   private teamHtml(): string {
@@ -85,23 +97,24 @@ export class MapTeam {
   // ---- on the map
   areas(): NonNullable<MpOver["areas"]> {
     if (this.page === "sales") { const R = this.reached(); return [...mtHeat(this.customers).flatMap((c) => Array.from({ length: Math.min(5, c.n) }, () => ({ pts: c.pts, colour: this.h.warn() }))), ...(R.shape.length > 2 ? [{ pts: R.shape }] : [])]; }
-    if (this.page !== "areas") return []; return [...this.h.live.areas.map((a) => ({ pts: a.points, ...(a.kind === "no_go" ? { colour: this.h.warn() } : {}) })), ...(this.drawing && this.drawing.length > 2 ? [{ pts: this.drawing }] : [])];
+    if (this.page === "visit" || this.page === "shop") return this.h.live.areas.filter((a) => a.kind === "delivery").map((a) => ({ pts: a.points })); if (this.page !== "areas") return []; return [...this.h.live.areas.map((a) => ({ pts: a.points, ...(a.kind === "no_go" ? { colour: this.h.warn() } : {}) })), ...(this.drawing && this.drawing.length > 2 ? [{ pts: this.drawing }] : [])];
   }
   lines(): Partial<MpOver> { if (this.page !== "day" || !this.days) return {}; const R = this.h.city(), depot = mlNear(R, this.known[0]!.at).node, line = (d: MpDay | undefined): LocPlace[] => { if (!d) return []; const n = [depot, ...d.stops.map((s) => this.stops.find((x) => x.id === s.id)!.at), depot], out: LocPlace[] = []; for (let i = 1; i < n.length; i++) { const r = R.net.route({ from: n[i - 1]!, to: n[i]!, mode: "truck", at: this.day0 }); if (r.ok) for (const l of r.legs) out.push(...R.net.line(l)); } return out; }, k = `${this.vans}`; if (this.drawn.k !== k) this.drawn = { k, a: line(this.days.days[0]), b: line(this.days.days[1]) }; return { ...(this.drawn.a.length ? { route: this.drawn.a } : {}), ...(this.drawn.b.length ? { trail: this.drawn.b } : {}) }; }
   private drawn: { k: string; a: LocPlace[]; b: LocPlace[] } = { k: "", a: [], b: [] };
   pins(): MpPin[] {
+    if (this.page === "visit" || this.page === "shop") return [...this.h.live.places.filter((p) => p.public).map((p) => ({ id: p.id, at: p.at, name: p.name })), ...(this.asked_at && this.page === "visit" ? [{ id: "door", at: this.asked_at, chosen: true }] : [])];
     if (this.page === "team") return this.who.filter((w) => w.on && w.agreed && w.at && this.h.live.people.some((p) => p.id === w.id)).map((w) => ({ id: w.id, at: w.at!, name: w.id, chosen: true }));
     if (this.page === "areas") return (this.drafted ? [] : this.drawing ?? []).map((p, i) => ({ id: `c${i}`, at: p, n: 2, name: this.num(i + 1) })); if (this.page === "day") return this.stops.map((s) => ({ id: s.id, at: s.p, n: 2, name: this.num(Number(s.id)) })); return this.page === "sales" ? [{ id: "from", at: this.from, chosen: true }] : this.page === "files" ? this.h.live.places.map((p) => ({ id: p.id, at: p.at, name: p.name })) : [];
   }
   /** A tap on the map while one of these pages is open; false when it means nothing there. */
   tap(p: LocPlace): boolean {
     if (this.page === "areas" && this.drawing && this.drafted) return false; if (this.page === "areas" && this.drawing) { if (this.drawing.length < MAP_REG.areas.points[1]!) this.drawing.push(p); this.said = ""; return true; }
-    if (this.page === "areas" && this.door) { const d = this.h.live.deliverTo(p, this.h.money(p)); this.said = d.ok ? this.h.t("mp_k_costs", { name: d.name, price: this.cash(d.minor, d.currency) }) : this.h.t(d.why === "no_go" ? "mp_k_kind_no_go" : "mp_k_outside"); return true; }
+    if (this.page === "visit" || (this.page === "areas" && this.door)) { this.door_at(p); return true; }
     if (this.page === "sales") { this.from = p; return true; } return false;
   }
   act(k: string, v: string): void {
     const L = this.h.live, T = this.h.typed, t = this.h.t; if (k !== "page") this.said = "";
-    if (k === "page") { this.page = (MT_PAGES as readonly string[]).includes(v) ? (v as Page) : ""; this.said = ""; this.drawing = null; this.door = false; this.report = null; if (this.page) { this.samples(); if (this.page === "areas" && !L.areas.length) this.first(); if (this.page === "day") this.plan(); else this.h.show(this.page === "sales" ? this.customers : [...this.known.map((x) => x.at)]); } }
+    if (k === "public") { const p = L.place(v); if (p) L.change(v, { public: !p.public }, "me", p.v); } else if (k === "page") { this.page = (MT_PAGES as readonly string[]).includes(v) ? (v as Page) : ""; this.said = ""; this.drawing = null; this.door = false; this.report = null; if (this.page) { this.samples(); if (["areas", "shop", "visit"].includes(this.page) && !L.areas.length) this.first(); if (this.page === "shop" || this.page === "visit") this.stores(); this.asked_at = null; if (this.page === "day") this.plan(); else this.h.show(this.page === "sales" ? this.customers : this.page === "shop" || this.page === "visit" ? L.places.filter((p) => p.public).map((p) => p.at) : [...this.known.map((x) => x.at)]); } }
     else if (k === "person") { const name = (T["w-person"] ?? "").trim(), r = name ? L.addPerson(name, (T["w-role"] ?? "staff") as MpRole, "me") : { ok: false, why: "name" }; this.said = r.ok ? t("mp_k_did_add") : t(r.why === "plan_people" ? "mp_k_full" : r.why === "already_there" ? "mp_k_there" : "mp_k_e_person"); if (r.ok) delete T["w-person"]; }
     else if (k === "drafted") this.draft(T["w-draft"] ?? ""); else if (k === "draw") { this.drafted = false; this.drawing = []; this.door = false; } else if (k === "cancel") this.drawing = null; else if (k === "undo") this.drawing?.pop(); else if (k === "door") { this.door = !this.door; }
     else if (k === "save" && this.drawing) { const kind = (T["w-kind"] ?? "delivery") as MpArea["kind"], c = this.h.money(this.drawing[0] ?? this.known[0]!.at), minor = kind === "delivery" ? mtAmount(T["w-price"] ?? "", c) : null; if (kind === "delivery" && minor === null) { this.said = t("mp_k_e_price"); return; } const r = L.addArea({ name: T["w-area"] ?? "", kind, points: this.drawing, ...(minor === null ? {} : { price: { minor, currency: c } }), by: "me" }); this.said = t(r.ok ? "mp_k_saved_area" : r.why === "name" ? "mp_k_e_person" : r.why === "price" ? "mp_k_e_price" : r.why === "plan_areas" ? "mp_k_full" : "mp_k_e_corners"); if (r.ok) { this.drawing = null; delete T["w-area"]; delete T["w-price"]; } }
@@ -115,6 +128,8 @@ export class MapTeam {
   private look(): void { const x = (this.h.typed["w-text"] ?? "").trim(); this.kind = x.startsWith("{") ? "geojson" : /<gpx[\s>]/i.test(x) ? "gpx" : /<kml[\s>]/i.test(x) ? "kml" : "csv"; const r = mpIn(this.kind, x); this.report = r.why ? null : { rows: r.rows, bad: r.bad }; if (r.why) this.said = this.h.t(`mp_k_e_${r.why}`); }
   private doc = "";
   private give(k: MpFileKind): void { const text = mpOut(k, this.h.live.places.map((p) => ({ name: p.name, at: p.at, note: p.note ?? p.landmark ?? "" }))), a = document.createElement("a"), url = URL.createObjectURL(new Blob([text], { type: k === "csv" ? "text/csv" : k === "geojson" ? "application/geo+json" : "application/xml" })); a.href = url; a.download = `lynkmap.${k}`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 10_000); }
+  /** Sample places of the shop: two that customers see, with their hours, and one that stays inside the business. */
+  private stores(): void { const L = this.h.live; if (L.places.some((p) => p.name === SHOP)) return; const week = (o: number, c: number, days: readonly number[]) => days.map((day) => ({ day, open: o * 60, close: c * 60 })); L.add({ kind: "shop", name: SHOP, at: [-1_267_600, 36_810_800], landmark: "Waiyaki Way", hours: week(8, 20, [1, 2, 3, 4, 5, 6]), public: true, by: "me" }); L.add({ kind: "shop", name: `${SHOP} 2`, at: [-1_275_000, 36_850_000], landmark: "Eastleigh", hours: week(6, 23, [0, 1, 2, 3, 4, 5, 6]), public: true, by: "me" }); L.add({ kind: "warehouse", name: "Depot", at: [-1_299_000, 36_816_000], by: "me" }); }
   /** The sample organisation starts with two areas, so the page is never empty at first. */
   private first(): void { const c = this.h.money(this.known[0]!.at), L = this.h.live; if (c) L.addArea({ name: "Westlands", kind: "delivery", points: [[-1_258_000, 36_797_000], [-1_258_000, 36_820_000], [-1_276_000, 36_822_000], [-1_279_000, 36_798_000]], price: { minor: mtAmount("500", c) ?? 0, currency: c }, by: "me" }); L.addArea({ name: "Eastleigh", kind: "sales", points: [[-1_268_000, 36_838_000], [-1_268_000, 36_858_000], [-1_286_000, 36_858_000], [-1_286_000, 36_838_000]], by: "me" }); }
 }

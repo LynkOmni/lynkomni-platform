@@ -4,6 +4,7 @@ import copy
 import io
 import unittest
 
+from tools import map_country as C
 from tools import map_register as M
 
 
@@ -22,6 +23,16 @@ class MapRegister(unittest.TestCase):
             r = copy.deepcopy(good)
             change(r)
             self.assertTrue(M.problems(r))
+
+    def test_country_facts_name_their_source_and_the_file_is_current(self):
+        reg, packs = C.load(), C.packs()
+        self.assertEqual(C.problems(reg, packs), [])
+        with open(C.OUT, encoding="utf-8") as f:
+            self.assertEqual(f.read(), C.text(), "run python3 tools/map_country.py")
+        for change in (lambda r: r["power"].update(source=""), lambda r: r["power"]["countries"].update(KE=[["Z"], 240, [50]]), lambda r: r["shared_transport"]["countries"].update(QQ=["bus"])):
+            r = copy.deepcopy(reg)
+            change(r)
+            self.assertTrue(C.problems(r, packs))
 
 
 if __name__ == "__main__":

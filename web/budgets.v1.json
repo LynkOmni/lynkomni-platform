@@ -218,8 +218,8 @@
   "map-app": {
    "first_tap": "[data-act=\"map:tab:plans\"]",
    "root": "#screen",
-   "file_kb": 2850,
-   "file_kb_reason": "New (MAP): LynkMap with its whole engine and a sample map inside the page (the world's countries and towns, main roads between Douala and Nairobi, central Nairobi's streets and two pictures of the earth, about 660 KB) and about 260 words in all 51 languages; a real app downloads one language and its own areas at a time."
+   "file_kb": 2950,
+   "file_kb_reason": "Raised to 2950 KB on 24 December 2026 (MAP): the sourced facts of every country (plugs, weekend, holidays) and the words of the team side, the customer map and typed questions in every language. First-screen and tap budgets are unchanged. New (MAP): LynkMap with its whole engine and a sample map inside the page (the world's countries and towns, main roads between Douala and Nairobi, central Nairobi's streets and two pictures of the earth, about 660 KB) and about 260 words in all 51 languages; a real app downloads one language and its own areas at a time."
   }
  }
 }
