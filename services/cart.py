@@ -26,7 +26,7 @@ class Cart:
     def __init__(s, platform, signed=None):
         s.p, s.co = platform, platform.checkout
         s.signed = signed or (lambda m, country: s._country_ways(country))      # the ways the seller's signed provider offers; the sandbox offers all of the country's
-        s.promos, s.uses, s.shops = {}, {}, {}      # (merchant, code digest) -> rule; digest -> {buyer: times}; merchant -> its settings
+        s.promos, s.uses = {}, {}      # (merchant, code digest) -> rule; the same -> {buyer: times}
         s.saved, s.plans, s.rates, s.sold = {}, {}, {}, {}
         s.counts, s.today, s.tests, s.tries = {}, {}, {}, {}
         s.holds, s.on_hand, s._at = {}, {}, None      # stock held while the provider decides; (merchant, ref) -> what is there
@@ -337,22 +337,11 @@ class Cart:
             if p["day"] == day and p["state"] == "asked": p["state"] = "confirmed" if confirmed else "failed"
 
     # ---- the seller's own domain (the pay step stays on LynkOmni's address)
-    def ask_domain(s, m, text):
-        """The record the seller adds at their domain's own settings; nothing changes until it is found."""
-        h = K.domain(text)
-        if not s._has(m, K.CART["domain"]["tier_feature"]): raise PermissionError("a higher plan has your own web address")
-        if not h: raise ValueError("write a domain such as pay.yourshop.example")
-        if any(x.get("domain") == h and x.get("domain_ok") and k != m for k, x in s.shops.items()): raise ValueError("this domain is already used by another business")
-        token = secrets.token_hex(16); s.shops.setdefault(m, {}).update(domain=h, token=token, domain_ok=False)
-        return {"name": f"{K.CART['domain']['record']}.{h}", "value": token}
-
-    def check_domain(s, m, records):
-        """`records` are the texts found at that name now. Losing the record later switches the domain off again."""
-        x = s.shops.get(m) or {}; x["domain_ok"] = bool(x.get("token")) and x["token"] in records; return x["domain_ok"]
+    def ask_domain(s, m, text): return s.p.domains.ask(m, "pay", text)
+    def check_domain(s, m, records): return s.p.domains.check(m, "pay", records)
 
     def address(s, m, code):
-        x = s.shops.get(m) or {}
-        return f"https://{x['domain'] if x.get('domain_ok') else 'pay.lynkomni.com'}{C.RULES['link']['path']}#{code}"
+        return f"https://{s.p.domains.host(m, 'pay') or 'pay.lynkomni.com'}{C.RULES['link']['path']}#{code}"
 
     # ---- figures and the fair test
     def _once(s, day, *what):

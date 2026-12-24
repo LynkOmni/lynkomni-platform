@@ -114,23 +114,23 @@ class InTheCloud(unittest.TestCase):
         with self.assertRaises(ValueError): self.c.pay(code, 5689, now=T0)
 
     def test_the_country_s_ways_come_first_as_this_buyer_used_them(self):
-        code = self.basket(); all_ = self.c.ways(code, "b1", T0)["ways"]; self.assertIn("mpesa", all_); self.assertNotEqual(all_[0], "mpesa")
-        self.co.provider_answer(self.c.pay(code, 5689, "mpesa", "b1", now=T0)["payment"], True, now=T0 + 1)
-        self.assertEqual(self.c.ways(self.basket(), "b1", T0)["ways"][0], "mpesa"); self.assertEqual(self.c.ways(self.basket(), "b2", T0)["ways"], all_)
+        code = self.basket(); all_ = self.c.ways(code, "buyer-one", T0)["ways"]; self.assertIn("mpesa", all_); self.assertNotEqual(all_[0], "mpesa")
+        self.co.provider_answer(self.c.pay(code, 5689, "mpesa", "buyer-one", now=T0)["payment"], True, now=T0 + 1)
+        self.assertEqual(self.c.ways(self.basket(), "buyer-one", T0)["ways"][0], "mpesa"); self.assertEqual(self.c.ways(self.basket(), "b2", T0)["ways"], all_)
         self.c.signed = lambda m, country: ["mpesa"]; self.assertEqual(self.c.ways(self.basket(), None, T0)["ways"], ["mpesa"])
         self.assertEqual(self.c.pay(self.basket(), 5689, "visa", now=T0), {"refused": "way"})
 
     def test_a_saved_way_only_on_a_yes_and_proves_it_is_them_first(self):
-        self.assertIsNone(self.c.keep_way("b1", "visa", "prv_x1", "4242", False, T0))
-        with self.assertRaises(ValueError): self.c.keep_way("b1", "visa", "4242424242424242", "4242", True, T0)      # never a card number
-        i = self.c.keep_way("b1", "visa", "prv_x1", "4242", True, T0); code = self.basket()
-        self.assertEqual(self.c.pay(code, 5689, buyer="b1", saved=i, now=T0), {"refused": "step_up"})
-        with mock.patch.object(self.p.account.ways, "step_up_valid", lambda tok, act, now=None, person=None: (tok, act, person) == ("ok", "large_payment", "b1")):
-            pid = self.c.pay(code, 5689, buyer="b1", saved=i, stepup_token="ok", now=T0)["payment"]
-        self.co.provider_answer(pid, True, now=T0 + 1); self.assertIn("payment", self.c.pay(self.basket(), 5689, buyer="b1", saved=i, now=T0 + 2))      # next time one tap
+        self.assertIsNone(self.c.keep_way("buyer-one", "visa", "prv_x1", "4242", False, T0))
+        with self.assertRaises(ValueError): self.c.keep_way("buyer-one", "visa", "4242424242424242", "4242", True, T0)      # never a card number
+        i = self.c.keep_way("buyer-one", "visa", "prv_x1", "4242", True, T0); code = self.basket()
+        self.assertEqual(self.c.pay(code, 5689, buyer="buyer-one", saved=i, now=T0), {"refused": "step_up"})
+        with mock.patch.object(self.p.account.ways, "step_up_valid", lambda tok, act, now=None, person=None: (tok, act, person) == ("ok", "large_payment", "buyer-one")):
+            pid = self.c.pay(code, 5689, buyer="buyer-one", saved=i, stepup_token="ok", now=T0)["payment"]
+        self.co.provider_answer(pid, True, now=T0 + 1); self.assertIn("payment", self.c.pay(self.basket(), 5689, buyer="buyer-one", saved=i, now=T0 + 2))      # next time one tap
         with self.assertRaises(ValueError): self.c.pay(self.basket(), 5689, buyer="b2", saved=i, now=T0)
         with self.assertRaises(ValueError): self.c.forget_way("b2", i)
-        self.c.forget_way("b1", i); self.assertEqual(self.c.ways(self.basket(), "b1", T0)["saved"], [])
+        self.c.forget_way("buyer-one", i); self.assertEqual(self.c.ways(self.basket(), "buyer-one", T0)["saved"], [])
 
     def test_the_buyer_s_currency_only_from_a_known_rate_and_for_a_short_time(self):
         code = self.basket(); self.assertIsNone(self.c.in_currency(code, "USD", T0))
@@ -140,8 +140,8 @@ class InTheCloud(unittest.TestCase):
         self.assertEqual(self.c.pay(code, 5689, "visa", quoted="USD", now=T0 + 899)["charged"], {"amount": 44, "currency": "USD"})
 
     def test_a_subscription_tells_first_and_never_takes_more_than_agreed(self):
-        self.assertEqual(self.c.start_plan(self.m, "b1", 1000, "month", 14, 1200, "tea-box", T0), {"refused": "plan"}); self.plan(2)
-        r = self.c.start_plan(self.m, "b1", 1000, "month", 14, 1200, "tea-box", T0); i, first = r["plan"], r["first"]
+        self.assertEqual(self.c.start_plan(self.m, "buyer-one", 1000, "month", 14, 1200, "tea-box", T0), {"refused": "plan"}); self.plan(2)
+        r = self.c.start_plan(self.m, "buyer-one", 1000, "month", 14, 1200, "tea-box", T0); i, first = r["plan"], r["first"]
         self.assertEqual(first, int(T0 // D) + 14); day = lambda n: n * D + 3600                                          # 14 days free
         self.assertEqual(self.c.plans_day(self.m, day(first)), []); self.c.instruction_answer(i, True, T0)                # nothing before the instruction is held
         self.assertEqual(self.c.plans_day(self.m, day(first - 4)), []); self.assertEqual(self.c.plans_day(self.m, day(first - 3))[0]["what"], "tell")
@@ -152,26 +152,26 @@ class InTheCloud(unittest.TestCase):
         third = K.plan_day(int(T0 // D), 14, "month", 2); self.c.set_plan_price(self.m, i, 1300)
         self.assertEqual(self.c.plans_day(self.m, day(third - 3))[0]["why"], "over_most"); self.assertEqual(self.c.plans_day(self.m, day(third))[0]["what"], "hold")
         with self.assertRaises(ValueError): self.c.stop_plan("b2", i, T0)
-        self.c.stop_plan("b1", i, T0); self.assertEqual(self.c.plans_day(self.m, day(third + 30)), [])
+        self.c.stop_plan("buyer-one", i, T0); self.assertEqual(self.c.plans_day(self.m, day(third + 30)), [])
 
     def test_a_seller_offers_a_subscription_and_a_rise_waits_for_the_buyer(self):
         self.assertEqual(self.c.make_plan(self.m, "owner", "Tea box", 1000, "month", 0, 1200, T0), {"refused": "plan"}); self.plan(2)
         made = self.c.make_plan(self.m, "owner", "Tea box", 1000, "month", 0, 1200, T0); code = made["code"]; self.assertEqual(self.c.plan_page(code)["most"], 1200)
-        self.assertEqual(self.c.join_plan(code, "b1", False, T0), {"refused": "not_agreed"}); a = self.c.join_plan(code, "b1", True, T0)["plan"]; self.c.instruction_answer(a, True, T0)
-        self.assertEqual(self.c.join_plan(code, "b1", True, T0), {"refused": "already_on"})
-        x = self.c.sold_plans(self.m, T0)[0]; self.assertEqual((x["buyers"], x["next"], x["over"]), (1, int(T0 // D), 0)); self.assertNotIn("b1", json.dumps(x))
+        self.assertEqual(self.c.join_plan(code, "buyer-one", False, T0), {"refused": "not_agreed"}); a = self.c.join_plan(code, "buyer-one", True, T0)["plan"]; self.c.instruction_answer(a, True, T0)
+        self.assertEqual(self.c.join_plan(code, "buyer-one", True, T0), {"refused": "already_on"})
+        x = self.c.sold_plans(self.m, T0)[0]; self.assertEqual((x["buyers"], x["next"], x["over"]), (1, int(T0 // D), 0)); self.assertNotIn("buyer-one", json.dumps(x))
         self.c.price_plan(self.m, x["id"], 1300); self.assertEqual(self.c.sold_plans(self.m, T0)[0]["over"], 1)              # 1300 is above the 1200 agreed: held until they agree again
         with self.assertRaises(ValueError): self.c.agree_more("b2", a, 1300)
-        self.c.agree_more("b1", a, 1300); self.assertEqual(self.c.sold_plans(self.m, T0)[0]["over"], 0)
+        self.c.agree_more("buyer-one", a, 1300); self.assertEqual(self.c.sold_plans(self.m, T0)[0]["over"], 0)
         self.c.close_plan(self.m, x["id"]); self.assertIsNone(self.c.plan_page(code)); self.assertEqual(self.c.join_plan(code, "b2", True, T0), {"refused": "ended"})
 
     def test_the_subscription_automation_tells_then_asks_the_provider(self):
-        self.plan(2); r = self.c.start_plan(self.m, "b1", 1000, "week", 0, 1000, "tea-box", T0 - D); self.c.instruction_answer(r["plan"], True, T0 - D)
+        self.plan(2); r = self.c.start_plan(self.m, "buyer-one", 1000, "week", 0, 1000, "tea-box", T0 - D); self.c.instruction_answer(r["plan"], True, T0 - D)
         run = self.p.flow.handlers["subscription-payment"] if hasattr(self.p.flow, "handlers") else None
         self.assertIsNotNone(run); nxt = r["first"] + 7
         run(self.p.flow, self.m, {}, (nxt - 3) * D); run(self.p.flow, self.m, {}, nxt * D)
         self.assertEqual([x["amount"] for x in self.of("CartPlanTold")], [1000]); self.assertEqual([(x["day"], x["amount"]) for x in self.of("CartPlanAsked")], [(nxt, 1000)])
-        self.assertNotIn("b1", json.dumps(self.of("CartPlanTold") + self.of("CartPlanAsked")))
+        self.assertNotIn("buyer-one", json.dumps(self.of("CartPlanTold") + self.of("CartPlanAsked")))
 
     def test_a_domain_counts_only_while_its_record_is_found(self):
         with self.assertRaises(PermissionError): self.c.ask_domain(self.m, "pay.shop.example")
