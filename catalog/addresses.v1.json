@@ -523,7 +523,8 @@
   "/external/map",
   "/guard/rounds",
   "/external/business/orders",
-  "/motion/sea/bridge"
+  "/motion/sea/bridge",
+  "/motion/sea/crew"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -862,7 +863,8 @@
    "/survey/panel",
    "/survey/kiosk",
    "/essential",
-   "/motion/sea/bridge"
+   "/motion/sea/bridge",
+   "/motion/sea/crew"
   ],
   "public": {
    "lists": [

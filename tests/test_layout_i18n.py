@@ -448,6 +448,7 @@ DEVICES = {
     "customer-display": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "rider-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-driver-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "motion-crew-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-bridge": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "guard-monitoring-wall": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "guard-gate-post": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),

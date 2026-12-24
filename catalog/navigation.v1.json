@@ -837,7 +837,8 @@
     "support-desk",
     "guard-patrol-phone",
     "shop-page",
-    "motion-bridge"
+    "motion-bridge",
+    "motion-crew-phone"
    ],
    "one_place": {
     "track-page": "One public page (shop.lynkomni.com/track/<id>) opened from a link; the phone browser's own Back leaves it.",
