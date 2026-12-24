@@ -3705,7 +3705,7 @@
     {
      "id": "embedded",
      "leader": "A form or parts placed inside the seller's own site",
-     "lynkomni": "Not yet: the checkout inside other sites through LynkDev",
+     "lynkomni": "In part: the pay page opens in its own window over the seller's own page with one line of code (sdk/window), so the customer always sees whose page it is; card fields inside the seller's page wait for the licensed payment partner's own parts",
      "built": false,
      "build_in": "11"
     },
