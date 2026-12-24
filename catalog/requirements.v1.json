@@ -7702,6 +7702,266 @@
    "proves": [],
    "status": "passed",
    "report": "tests/test_johnny_vot.py; project doc claude/lynkomni-lynkvote-tasks.md"
+  },
+  {
+   "id": "ACA-01",
+   "title": "Safety training for 3,000 workers on 40 sites",
+   "does": "Joiners, leavers, reminders and managers told once. due 3 February 40 sites of 75, all 30 days ahead 14 days left: nothing new to say 7 days left: 40 × 5 = 200, less the one who left, plus the newcomer's first reminder (due 24 February, 28 days) 3,000 - 1 left + 1 new; 2,800 of 3,000 = 93.33% a manager sees their own site only",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_aca.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-02",
+   "title": "Renewals early, in time and late, and who was trained on the day of the accident",
+   "does": "counts until 10 January 2028 learning afterwards never rewrites the day",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_aca.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-03",
+   "title": "The law changes",
+   "does": "Versions stay as they were, people finish theirs, and those who must learn again are told. 1 April and 30 days",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_aca.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-04",
+   "title": "An exam from question banks",
+   "does": "Equal papers, extra time, a cut line, late answers and a wrong clock. 5 × 1 + 5 × 4 for everybody Ann's line was cut for 40 minutes; every answer was written inside the hour and arrives at 10:20 Ben writes 8 right in time and 2 more after his 75 minutes: 5 × 1 + 3 × 4 = 17 of 25 = 68%, under 70% Cat's phone runs 30 minutes ahead: her answers are read on the cloud's time, and a person is asked to look before she passes 10 other questions",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_aca.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-05",
+   "title": "A supervised exam",
+   "does": "The right place, someone who does not teach it, a flag that never fails anyone. the only try was not lost",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_aca.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-06",
+   "title": "Written work",
+   "does": "LynkAssist suggests, a teacher marks, another teacher looks again. a suggestion moves nothing 11 of 20 = 55% 12 of 20 = 60% exactly the better mark stays",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_aca.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-07",
+   "title": "Three weeks without internet on two phones",
+   "does": "Joined once, two notes kept, nothing goes backwards. never the exam; 30 days the device draws the same paper by itself",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_aca.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-08",
+   "title": "A lesson and its quiz on a basic phone, in English and Arabic",
+   "does": "492 letters with 154 on a page",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_aca.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-09",
+   "title": "The study helper is tested with tricks",
+   "does": "It never leaves the course and never gives an answer away.",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_aca.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-10",
+   "title": "A hard talk with an angry customer",
+   "does": "What was missed is said, and no mark is ever kept.",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_aca.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-11",
+   "title": "Coding",
+   "does": "200 learners' programs run on their own devices, wrong, endless and hostile ones included. (10 + 20 + 33) / 3 = 21; programs that try the network, files or the page are refused with the line named",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_aca.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-12",
+   "title": "Customers and partners train beside the staff, and nobody sees another group",
+   "does": "customers and partners train beside the staff, and nobody sees another group",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_aca.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-13",
+   "title": "Certificates",
+   "does": "Made only by finishing, checked by anyone, withdrawn only by two people.",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_aca.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-14",
+   "title": "Selling a course",
+   "does": "Looked at first, paid only on the provider's word, money back while it is mostly unseen. 5% of 49.99 = 2.4995, half up paid but it could not open: owed back in full",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_aca.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-15",
+   "title": "Seats, gifts and sponsored places",
+   "does": "One person each, once, and only unused ones go back. 1.5% of 4,999.00 is 74.99, never above the cap of 50.00 365 days after 1 February 2027 is 1 February 2028",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_aca.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-16",
+   "title": "A wrong answer key in an exam 300 people sat, small groups hidden, and where learners stop",
+   "does": "question 5 is really A, but its key says B the 100 best had 4 of 5, passed; the next 100 had 3 of 5, failed; the last 100 had 1 + the wrong key = 2 of 5 nobody loses a mark",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_aca.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-17",
+   "title": "Live classes",
+   "does": "A waiting list, a line that drops, and a child who is never alone with one adult. a: 20 + 35 = 55 of 60; x: 47 of 60 = 78%, under 80%",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_aca.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-18",
+   "title": "Training becomes a skill in the staff record only with the person's yes, and what runs out is seen ahead",
+   "does": "by 30 July only the 3 of 10 July run out; 2 never learned",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_aca.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-19",
+   "title": "The plan's limits",
+   "does": "Extra learners are counted right and nobody is cut off in the middle. the eleventh was already learning 201 over is three hundreds at $5",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_aca.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
+  },
+  {
+   "id": "ACA-20",
+   "title": "A university",
+   "does": "10,000 students, a path with choices, and everything handed over when someone leaves. 7 days before the thesis is due, once each",
+   "products": [
+    "lynkacademy"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkAcademy alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_aca.test.ts; project doc claude/lynkomni-lynkacademy-tasks.md"
   }
  ]
 }

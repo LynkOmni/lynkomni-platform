@@ -3018,93 +3018,93 @@
     {
      "id": "course_builder",
      "leader": "Content creation for led and self-led courses",
-     "lynkomni": "Not yet: the course builder with lessons, quizzes, assignments, exams, question banks and scheduled release",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "The course builder makes ten kinds of lesson with question banks, quizzes, exams, scheduled release and versions that never change once published, in every interface language; somebody who did not make a course publishes it",
+     "built": true,
+     "where": "ts/src/academylive.ts, ts/src/academyview.ts ac_build, catalog/academy.v1.json"
     },
     {
      "id": "learning_paths",
      "leader": "Learning paths by role",
-     "lynkomni": "Not yet: learning paths by role with dates, and what is next for each learner",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Paths by place, job or person with choices and dates, and each learner always sees what is next",
+     "built": true,
+     "where": "ts/src/academylive.ts assign, duties; ts/src/academylearn.ts"
     },
     {
      "id": "compliance",
      "leader": "Assignments, certifications, renewals and proof made automatically",
-     "lynkomni": "Not yet: assigned training with deadlines, expiring certificates, renewals and a record ready for an audit",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Training is given to a place, a job or a person, people who join later get it too, reminders and renewals run by themselves, and the proof shows how everyone stood on any day, past days included",
+     "built": true,
+     "where": "ts/src/academylive.ts assign, tick, proof; ts/src/academyview.ts ac_give"
     },
     {
      "id": "assessments",
      "leader": "Assessments, practice tests and manual grading",
-     "lynkomni": "Not yet: practice tests with explained answers, marked assignments, and marks the teacher confirms",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Equal papers from question banks, exact marking, explained practice, written work marked only by a person with LynkAssist's labelled suggestion, a second look, and a wrong answer key put right for everyone who sat it",
+     "built": true,
+     "where": "ts/src/academy.ts, ts/src/academylive.ts fixKey; ts/src/academyview.ts ac_mark"
     },
     {
      "id": "offline_learning",
      "leader": "The mobile app gives courses offline",
-     "lynkomni": "Not yet: lessons, notes and quizzes work offline and join once, and lessons by basic phone",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Lessons, notes, cards and quizzes work offline and join once with nothing lost, and a lesson with its quiz is taken by basic phone",
+     "built": true,
+     "where": "ts/src/academylive.ts pack, join; ts/src/academy.ts acPhonePages"
     },
     {
      "id": "skills_records",
      "leader": "A skills graph that ties training to the workforce",
-     "lynkomni": "Not yet: finished training becomes a skill in LynkHR with the person's consent",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Finished training becomes a skill in LynkHR only with the person's yes",
+     "built": true,
+     "where": "ts/src/academylive.ts (the hr door), ts/src/academylearn.ts"
     },
     {
      "id": "course_market",
      "leader": "A marketplace of courses with quality review before publishing",
-     "lynkomni": "Not yet: selling on the Storefront with a quality check, free previews and a refund period",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Courses are sold on the Storefront after a person at LynkOmni looked at them, with a free first lesson, 14 days to have the money back, gifts, seats and sponsored places. It runs on a test version until a payment partner is signed",
+     "built": true,
+     "where": "ts/src/academyshop.ts, ts/src/academyview.ts ac_sell"
     },
     {
      "id": "study_helper",
      "leader": "An assistant that answers from the course, in 12 languages",
-     "lynkomni": "Not yet: a study helper that answers only from the course, in every interface language, and says when the course does not cover it",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "The study helper answers only from the course, in every interface language, names the lesson, says when the course does not cover it and never gives a quiz answer away",
+     "built": true,
+     "where": "ts/src/academy.ts acHelp"
     },
     {
      "id": "practice_talks",
      "leader": "Role plays with a character and feedback",
-     "lynkomni": "Not yet: practice conversations written by the teacher, with feedback labelled a suggestion and never a mark",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Practice talks written by the teacher, with tips on what was missed, never a mark and never kept",
+     "built": true,
+     "where": "ts/src/academy.ts acTalkStart, acTalkSay"
     },
     {
      "id": "coding_practice",
      "leader": "Coding exercises",
-     "lynkomni": "Not yet: coding exercises run in a closed sandbox on the learner's own device",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Coding exercises run only on the learner's own device in a closed runner checked against what real Python prints, endless and hostile programs included",
+     "built": true,
+     "where": "ts/src/academycode.ts, contract/vectors/academy-code.v1.json"
     },
     {
      "id": "training_figures",
      "leader": "Dashboards, custom reports and training needs ahead",
-     "lynkomni": "Not yet: who has finished, who is late, where learners stop, and exports; small groups hidden",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Who has finished, who is late, what runs out in 90 days, where learners stop and which questions need a check, with small groups hidden",
+     "built": true,
+     "where": "ts/src/academylive.ts figures; ts/src/academyview.ts ac_figures"
     },
     {
      "id": "live_classes",
      "leader": "Led training and virtual classrooms",
-     "lynkomni": "Not yet: live classes through the licensed video partner, with attendance; in-person sessions follow with LynkBooking in section 8",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Live classes with a waiting list, attendance, and a child never alone with one adult; planning works now, and the video runs on a test version until a video partner is signed. In-person sessions follow with LynkBooking in section 8",
+     "built": true,
+     "where": "ts/src/academylive.ts (the video door), ts/src/academyview.ts ac_live"
     },
     {
      "id": "outside_learners",
      "leader": "Training for customers and partners",
-     "lynkomni": "Not yet: learners outside the organisation, each group seeing only its own courses",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Customers and partners learn beside the staff, and each group sees only its own courses",
+     "built": true,
+     "where": "ts/src/academylive.ts, ts/src/academyview.ts ac_people"
     },
     {
      "id": "connected_tools",
@@ -3122,7 +3122,28 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
+   "johnny_tasks": [
+    "ACA-01",
+    "ACA-02",
+    "ACA-03",
+    "ACA-04",
+    "ACA-05",
+    "ACA-06",
+    "ACA-07",
+    "ACA-08",
+    "ACA-09",
+    "ACA-10",
+    "ACA-11",
+    "ACA-12",
+    "ACA-13",
+    "ACA-14",
+    "ACA-15",
+    "ACA-16",
+    "ACA-17",
+    "ACA-18",
+    "ACA-19",
+    "ACA-20"
+   ],
    "status": "compared",
    "compared": "2026-12-22"
   },
