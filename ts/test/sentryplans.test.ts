@@ -60,7 +60,9 @@ test("everyone in a place is asked; no answer is never safe; needing help is an 
   c.t = 1299; assert.equal(p.tick(), 0);
   c.t = 1300; assert.equal(p.tick(), 2);                           // 300 s later, cleo and dan only
   c.t = 1600; assert.equal(p.tick(), 2); c.t = 1900; assert.equal(p.tick(), 0);  // three rounds in all
-  p.answer(id, "ben", "safe");
+  assert.equal(p.spoke(id, "dora", "cleo", "safe").why, "not_allowed");
+  p.spoke(id, "omar", "ben", "safe"); assert.equal(desk.incident("i1")!.person_safe, false);   // only the person's own word goes on the SOS
+  p.answer(id, "ben", "need_help"); p.answer(id, "ben", "safe");
   assert.equal(desk.incident("i1")!.person_safe, true); assert.equal(desk.incident("i1")!.closed, null);
   assert.equal(p.end(id, "omar").why, "no_answer_left"); assert.ok(p.end(id, "marc").ok);
   c.t = 1900 + 30 * 86400 - 1; p.tick(); assert.equal(p.checks[0]!.asked.length, 4);

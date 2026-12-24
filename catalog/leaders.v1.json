@@ -2063,7 +2063,7 @@
     {
      "id": "mass_messages",
      "leader": "25 or more ways to reach people",
-     "lynkomni": "Not yet: everyone in a zone asked if they are safe, answers counted live, on LynkOmni's own channels",
+     "lynkomni": "Partly: everyone in a place is asked if they are safe and the answers are counted live, needing help becomes an SOS at once and no answer is never shown as safe (ts/src/sentryplans.ts); still to come: the question sent to each person's phone through the message register, with its answer page",
      "built": false,
      "build_in": "7B"
     },
@@ -2077,15 +2077,15 @@
     {
      "id": "playbooks",
      "leader": "Automated workflows",
-     "lynkomni": "Not yet: a checked list of steps for each kind of incident, each step with its person and time",
-     "built": false,
+     "lynkomni": "Response plans in LynkSentry: a checked list of steps for each kind of incident, each with its person and its time; approved by someone other than the writer, started by themselves, late steps shown, and the incident cannot close while a step that must be done is open (ts/src/sentryplans.ts)",
+     "built": true,
      "build_in": "7B"
     },
     {
      "id": "after_review",
      "leader": "Reports to improve afterwards",
-     "lynkomni": "Not yet: an after-action report from the record, drafted by LynkAssist and approved by a person",
-     "built": false,
+     "lynkomni": "A review after closing, with its figures from the record, actions with a person and a day, and a second person's approval (ts/src/sentryplans.ts)",
+     "built": true,
      "build_in": "7B"
     },
     {

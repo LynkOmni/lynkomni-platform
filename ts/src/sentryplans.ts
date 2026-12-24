@@ -12,7 +12,7 @@ export interface SpDone { t: number; by: string; how: "done" | "skipped"; reason
 export interface SpRun { incident: string; plan: string; started: number; done: (SpDone | null)[] }
 export interface SpLine extends SpStep { n: number; due: number; done: SpDone | null; late: boolean }
 export type SpAnswer = (typeof SC.answers)[number];
-export interface SpCheck { id: string; about: string; by: string; opened: number; asked: string[]; rounds: number; last: number; answers: Record<string, { answer: SpAnswer; t: number }>; ended: number | null; kept: SpCount | null }
+export interface SpCheck { id: string; about: string; by: string; opened: number; asked: string[]; rounds: number; last: number; answers: Record<string, { answer: SpAnswer; t: number; by: string }>; ended: number | null; kept: SpCount | null }
 export interface SpCount { asked: number; safe: number; need_help: number; no_answer: number }
 export interface SpAction { text: string; who: string; day: string; done: { t: number; by: string } | null }
 export interface SpReview { incident: string; by: string; well: string; better: string; actions: SpAction[]; figures: NonNullable<ReturnType<LiveSentry["review"]>> & { steps: number; late: number; skipped: number }; state: "draft" | "approved"; approved_by: string | null; fingerprint: string | null }
@@ -120,15 +120,18 @@ export class LiveSentryPlans {
   }
 
   /** The person's own answer. Needing help becomes an SOS at once; an answer may change, and a later "safe" is written on that SOS. */
-  answer(id: string, who: string, answer: SpAnswer): SnRes {
+  answer(id: string, who: string, answer: SpAnswer): SnRes { return this.put(id, who, answer, who); }
+  /** Someone at the desk spoke to a person who did not answer: kept under the name of who spoke to them. */
+  spoke(id: string, by: string, who: string, answer: SpAnswer): SnRes { return this.may(by, SC.ask) ? this.put(id, who, answer, by) : spNo("not_allowed"); }
+  private put(id: string, who: string, answer: SpAnswer, by: string): SnRes {
     const c = this.checks.find((x) => x.id === id);
     if (!c || c.kept || !c.asked.includes(who)) return spNo("not_asked");
     if (!(SC.answers as readonly string[]).includes(answer)) return spNo("answer");
     const before = c.answers[who]?.answer, t = this.desk.now();
     if (before === answer) return { ok: true };
-    c.answers[who] = { answer, t };
+    c.answers[who] = { answer, t, by };
     if (answer === "need_help") return this.desk.raise({ id: `safe:${id}:${who}:${t}`, about: who, alarm: "sos", level: "urgent", t });
-    if (before === "need_help") { const i = this.desk.incidents.find((x) => !x.closed && x.kind === "sos" && x.about === who); if (i) this.desk.safe(i.id, who); }
+    if (before === "need_help") { const i = this.desk.incidents.find((x) => !x.closed && x.kind === "sos" && x.about === who); if (i && by === who) this.desk.safe(i.id, who); }
     return { ok: true };
   }
 
