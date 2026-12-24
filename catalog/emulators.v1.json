@@ -861,9 +861,9 @@
     "LynkTab",
     "LynkPC"
    ],
-   "built_in": null,
+   "built_in": "booking-front-desk",
    "build_section": 8,
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",
@@ -877,7 +877,9 @@
      "external"
     ]
    },
-   "hardware": [],
+   "hardware": [
+    "scanner"
+   ],
    "needs": {
     "min_short_side_px": 320,
     "outputs": []
@@ -890,9 +892,9 @@
     "LynkKiosk",
     "LynkTab"
    ],
-   "built_in": null,
+   "built_in": "booking-check-in-kiosk",
    "build_section": 8,
-   "planned": true,
+   "planned": false,
    "counted": false,
    "customer_facing": true,
    "user": "none",
@@ -906,7 +908,9 @@
      "external"
     ]
    },
-   "hardware": [],
+   "hardware": [
+    "scanner"
+   ],
    "needs": {
     "min_short_side_px": 320,
     "outputs": []
@@ -918,9 +922,9 @@
    "devices": [
     "LynkMobile"
    ],
-   "built_in": null,
+   "built_in": "booking-ticket-checker",
    "build_section": 8,
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",
@@ -934,7 +938,9 @@
      "external"
     ]
    },
-   "hardware": [],
+   "hardware": [
+    "scanner"
+   ],
    "needs": {
     "min_short_side_px": 320,
     "outputs": [
@@ -948,9 +954,9 @@
    "devices": [
     "LynkDScreen"
    ],
-   "built_in": null,
+   "built_in": "booking-arrivals-board",
    "build_section": 8,
-   "planned": true,
+   "planned": false,
    "counted": false,
    "customer_facing": true,
    "user": "none",

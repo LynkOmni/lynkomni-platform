@@ -293,6 +293,30 @@
    "file_kb": 2060,
    "file_kb_reason": "New in build section 7 (lane M3): LynkMarket and the shop page, the order service with the shared tracker, the shopping helper and search with a picture (read on the device, so its barcode and likeness readers travel with the page), with Back and Forward, the one shared pay step (and the parts it brings), pictures and logos, names with their plain words and its words in all 51 languages."
   },
+  "booking-front-desk": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 2150,
+   "file_kb_reason": "Set on 24 December 2026 (build section 8, lane M4): the front desk is a staff tablet with the same shared parts and words in all 51 language packs as the other devices, plus the booking engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "booking-ticket-checker": {
+   "first_tap": "[data-act=\"pin:1\"]",
+   "root": "#screen",
+   "file_kb": 2150,
+   "file_kb_reason": "Set on 24 December 2026 (build section 8, lane M4): the ticket checker is a staff phone with the same shared parts and words in all 51 language packs as the other devices, plus the booking engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "booking-check-in-kiosk": {
+   "first_tap": "[data-act=\"scan\"]",
+   "root": "#screen",
+   "file_kb": 2150,
+   "file_kb_reason": "Set on 24 December 2026 (build section 8, lane M4): the check-in kiosk is a customer kiosk with the same shared parts and words in all 51 language packs as the other devices, plus the booking engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
+  "booking-arrivals-board": {
+   "first_tap": "[data-state=\"nothing_more\"]",
+   "root": "#screen",
+   "file_kb": 2150,
+   "file_kb_reason": "Set on 24 December 2026 (build section 8, lane M4): the arrivals board is a wall screen with the same shared parts and words in all 51 language packs as the other devices, plus the booking engine; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+  },
   "guard-gate-post": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
