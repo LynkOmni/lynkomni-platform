@@ -27,6 +27,7 @@ class PartnerConnections:
         self.secrets = secrets or connect.MemorySecrets()
         self.transport = transport
         self.clock = clock or time.time
+        self.watch = None                                        # services/partner_watch.py: papers, routes and scorecards
         self.db = db or sqlite3.connect(":memory:")
         self.db.executescript(
             "create table if not exists pc_conn(id integer primary key, provider text, slot text, country text, step text, refs text,"
@@ -129,6 +130,8 @@ class PartnerConnections:
             raise ValueError("record the signed contract first")
         if not c["live_ok"]:
             raise ValueError("the live keys must pass their test first")
+        if self.watch and self.watch.lacking(cid, int(self.clock()) // 86400):
+            raise ValueError("every needed paper must be filed and checked first")
         if staff in c["approvals"]:
             raise PermissionError("the second approval must come from a different person")
         approvals = c["approvals"] + [staff]
@@ -149,8 +152,13 @@ class PartnerConnections:
         return {"connection": cid, "step": "unplugged", "revoke": sorted(r for env in c["refs"].values() for r in env.values())}
 
     def is_live(self, slot, country):
+        if self.watch: return self.watch.is_ready(slot, country, int(self.clock()) // 86400)
         r = self.db.execute("select 1 from pc_conn where slot=? and country=? and step='live'", (slot, country)).fetchone()
         return bool(r)
+
+    def live(self):
+        """Every live connection: its number, service and country."""
+        return [{"id": i, "slot": s, "country": c} for i, s, c in self.db.execute("select id,slot,country from pc_conn where step='live' order by id")]
 
     def view(self, cid):
         """What the Partner Hub shows: never a key, only which keys are added."""

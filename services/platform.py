@@ -25,7 +25,9 @@ class Platform(_Base):
         s.control = ControlCenter(s.c)
         from services.assist_quality import AssistQuality
         from services.check_desk import CheckDesk
+        from services.partner_watch import PartnerWatch
         s.check_desk = s.control.check_desk = CheckDesk(s)     # LynkCheck's staff review desk (build section 12, table 117.16)
+        s.partner_watch = PartnerWatch(s)                      # partners' papers, scorecards and backups (build section 12, blueprint 44 G)
         s.assist_quality = AssistQuality(s)                    # LynkAssist's quality desk and safety switches (build section 12, table 75.9)
         s.services = ServiceCatalog(s.c, s.payments, s.rights, s.control)
         s.ads = Ads(s.c, s.control)

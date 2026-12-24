@@ -19,7 +19,7 @@ TS = os.path.join(ROOT, "ts", "src", "partnerhub.generated.ts")
 CODES = [("only Partner Hub staff", "not_staff"), ("was unplugged", "unplugged"), ("is not a key this connector uses", "unknown_key"),
          ("is empty", "empty_key"), ("must pass before the contract", "test_first"), ("filed in LynkFiles", "contract_ref_missing"),
          ("record the signed contract first", "contract_first"), ("live keys must pass", "live_test_first"),
-         ("different person", "same_person"), ("say why", "reason_missing"), ("does not provide", "not_provided"), ("does not cover", "not_covered")]
+         ("every needed paper", "papers_first"), ("different person", "same_person"), ("say why", "reason_missing"), ("does not provide", "not_provided"), ("does not cover", "not_covered")]
 
 
 def code_of(exc):

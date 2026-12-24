@@ -353,6 +353,27 @@
    "billed": "inside_own_plan",
    "status": "built",
    "code": "ts/src/sentme.ts smeOutcome"
+  },
+  {
+   "id": "partner.paper",
+   "service": "partner_hub",
+   "group": "businesses",
+   "what": "A partner's own licence, contract, data terms or insurance, filed in the Partner Hub and checked by a second person",
+   "how": "own",
+   "partner": null,
+   "consent": "none",
+   "record": "own",
+   "offline": "needs_internet",
+   "native": {
+    "fine": "passed",
+    "ending": "please_check",
+    "waiting": "waiting",
+    "ended": "not_passed",
+    "missing": "not_passed"
+   },
+   "billed": "inside_own_plan",
+   "status": "built",
+   "code": "services/partner_watch.py PartnerWatch.check"
   }
  ],
  "planned": [

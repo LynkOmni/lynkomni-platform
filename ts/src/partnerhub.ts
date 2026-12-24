@@ -71,6 +71,8 @@ export class HubConnections {
   conns: Conn[] = [];
   log: AuditLine[] = [];
   private next = 1;
+  /** Is a needed paper of this connection still missing? The page sets it from ts/src/partnerwatch.ts. */
+  lacking: ((id: number) => boolean) | null = null;
   constructor(readonly R: HubRules, readonly providers: (id: string) => HubProvider | undefined, readonly clock: () => number = () => Date.now()) {}
 
   private audit(conn: number, staff: string, action: string, detail = ""): void { this.log.push({ conn, staff, action, detail, at: this.clock() }); }
@@ -138,6 +140,7 @@ export class HubConnections {
     const c = this.get(id); if (!c) return { error: "no_connection" };
     if (c.step !== "contract_signed") return { error: "contract_first" };
     if (!c.liveOk) return { error: "live_test_first" };
+    if (this.lacking?.(id)) return { error: "papers_first" };
     if (c.approvals.includes(staff)) return { error: "same_person" };
     c.approvals = [...c.approvals, staff];
     c.step = c.approvals.length >= 2 ? "live" : "contract_signed";
