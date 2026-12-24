@@ -181,6 +181,16 @@
    "clinical_lead",
    "community",
    "laboratory"
+  ],
+  "ward": [
+   "nurse",
+   "doctor",
+   "clinical_lead"
+  ],
+  "clean": [
+   "nurse",
+   "clinical_lead",
+   "reception"
   ]
  },
  "always_together": [
@@ -999,5 +1009,35 @@
    "test",
    "reason"
   ]
+ },
+ "ward": {
+  "note": "Everything the ward decides (section 121.12). How early and late a dose may be, and how often signs are taken, are the clinical lead's and the doctor's own, never written here.",
+  "bed_states": [
+   "free",
+   "taken",
+   "to_clean",
+   "closed"
+  ],
+  "flags": [
+   "no_food",
+   "isolate",
+   "may_fall"
+  ],
+  "missed_whys": [
+   "refused",
+   "asleep",
+   "not_here",
+   "no_stock"
+  ],
+  "leave_steps": [
+   "medicines",
+   "papers",
+   "follow_up",
+   "bill"
+  ],
+  "wristband_before_a_dose": true,
+  "fluid_most_ml": 5000,
+  "shift_ends_when_taken_over": true,
+  "doctor_before_leaving": true
  }
 }

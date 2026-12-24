@@ -27,7 +27,7 @@ class NameWaits(unittest.TestCase):
         with open(os.path.join(ROOT, "providers", "registry.v1.json"), encoding="utf-8") as f:
             waiting = "medix_name_clearance" in f.read()
         if waiting:
-            for emu in ("health-clinic", "health-my", "health-pharmacy", "health-laboratory"):
+            for emu in ("health-clinic", "health-my", "health-pharmacy", "health-laboratory", "health-ward"):
                 self.assertNotIn("medix", json.dumps(words(emu)).lower(), emu)
 
 
@@ -165,6 +165,56 @@ class HealthScreens(unittest.TestCase):
         pg.locator("#screen input[id^='f_ma_']").first.fill("The test was negative")
         pg.locator('#screen [data-act^="maqyes:"]').first.click()
         self.assertNotIn("Is this right?", screen())
+        self.assertEqual(self.errors, [])
+
+    def test_the_ward_gives_only_to_the_right_person_and_hands_over(self):
+        w, pg = words("health-ward"), self.page("health-ward")
+        screen = lambda: pg.inner_text("#screen")
+        self.sign(pg, "nia", "1357")
+        self.assertIn(w["wd_calling"], screen())                                   # danger calls on every page
+        pg.locator('#screen [data-act^="looked:"]').first.click()
+        self.assertNotIn(w["wd_calling"], screen())
+        self.tap(pg, "view:round")
+        self.assertIn("Omar", pg.locator("#screen .jb").first.inner_text())        # late ones first
+        pg.locator("#screen .jb", has_text="Alma").click()
+        self.assertEqual(pg.locator('#screen [data-act="give"]').count(), 0)       # nothing before the wristband
+        codes = [x.get_attribute("data-act") for x in pg.locator('#screen [data-act^="scan:"]').all()]
+        pg.fill("#f_band", "W-WD-99"); self.tap(pg, "readband")
+        self.assertIn(w["wd_wrong_band"], screen())
+        for c in codes:
+            if pg.locator('#screen [data-act="give"]').count() == 0:
+                self.tap(pg, c)
+        self.assertIn(w["wd_right_person"], screen())
+        self.tap(pg, "give")
+        self.assertEqual(pg.locator("#screen .jb", has_text="Alma").count(), 0)
+        pg.locator("#screen .jb", has_text="Jean").click()
+        for c in [x.get_attribute("data-act") for x in pg.locator('#screen [data-act^="scan:"]').all()]:
+            if pg.locator('#screen [data-act="give"]').count() == 0:
+                self.tap(pg, c)
+        self.tap(pg, "give")
+        self.assertIn(w["wd_second_how"], screen())                                # a controlled medicine waits for a second person
+        self.tap(pg, "two:noa")
+        for d in "2469":
+            self.tap(pg, f"pin:{d}")
+        self.tap(pg, "give")
+        self.assertEqual(pg.locator("#screen .jb", has_text="Jean").count(), 0)
+        self.tap(pg, "view:shift"); self.tap(pg, "offer")
+        self.assertIn(w["wd_waits_for"].replace("{name}", "Noa"), screen())
+        self.sign(pg, "noa", "2469"); self.tap(pg, "view:shift")
+        first = pg.locator('#screen [data-act^="take:"]').count()
+        pg.locator('#screen [data-act^="take:"]').first.click()
+        self.assertEqual(pg.locator('#screen [data-act^="take:"]').count(), first - 1)
+        self.tap(pg, "view:beds"); pg.locator("#screen .jb", has_text="Bea").click(); self.tap(pg, "gone")
+        self.assertIn(w["wd_missing"], screen())                                   # nobody leaves before the list is done
+        self.tap(pg, "step:medicines"); self.tap(pg, "step:follow_up"); self.tap(pg, "gone")
+        self.assertEqual(pg.locator("#screen .jb", has_text="Bea").count(), 0)
+        self.assertEqual(self.errors, [])
+
+    def test_the_wards_duress_pin_shows_nobody(self):
+        pg = self.page("health-ward")
+        self.sign(pg, "nia", "8642")
+        self.assertEqual(pg.locator("#screen .jb").count(), 0)
+        self.assertNotIn("Alma", pg.inner_text("#screen"))
         self.assertEqual(self.errors, [])
 
     def test_the_laboratory_releases_only_what_it_has_checked(self):

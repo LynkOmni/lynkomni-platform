@@ -62,6 +62,8 @@ def problems(r):
     lb = r["laboratory"]
     if not all(lb[k] is True for k in ("control_before_a_result", "never_guess_a_sample", "correction_needs_a_reason")) or not {"patient", "test"} <= set(lb["parcel_never_says"]):
         out.append("laboratory: a control before a result, never a guessed sample, a reason for every correction, and no parcel says whose or what")
+    if not all(r["ward"][k] is True for k in ("wristband_before_a_dose", "shift_ends_when_taken_over", "doctor_before_leaving")):
+        out.append("ward: the wristband before a dose, a shift that ends when it is taken over, and a doctor before anybody leaves")
     if not {"diagnose", "prescribe", "sign", "decide_claim"} <= set(r["assist"]["never"]):
         out.append("LynkAssist never diagnoses, prescribes, signs or decides a claim")
     from core import connections  # the services a journey may name are the real ones

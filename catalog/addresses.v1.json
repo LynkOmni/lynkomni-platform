@@ -588,6 +588,11 @@
   "/health/medicines/recalls",
   "/health/medicines/questions",
   "/health/open",
+  "/health/ward",
+  "/health/ward/patient",
+  "/health/ward/round",
+  "/health/ward/dose",
+  "/health/ward/shift",
   "/external/business/orders"
  ],
  "redirects": {
@@ -924,6 +929,11 @@
    "/health/medicines/recalls",
    "/health/medicines/questions",
    "/health/open",
+   "/health/ward",
+   "/health/ward/patient",
+   "/health/ward/round",
+   "/health/ward/dose",
+   "/health/ward/shift",
    "/protection/alerts",
    "/protection/incidents",
    "/protection/incidents/{LOSNT}",
