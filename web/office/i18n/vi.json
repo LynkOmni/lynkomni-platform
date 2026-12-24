@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "530a7e64604e5ccf211043d12b7f171aa6eb1402bc0a60c8ac53a87dfb007a15",
+ "source_sha256": "56110a1fc3b4e93c4cb24396ce5346e9b7459eeb5a9a7e5aaaa4a020d6b13dd1",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",

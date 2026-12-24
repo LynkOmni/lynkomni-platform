@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "530a7e64604e5ccf211043d12b7f171aa6eb1402bc0a60c8ac53a87dfb007a15",
+ "source_sha256": "56110a1fc3b4e93c4cb24396ce5346e9b7459eeb5a9a7e5aaaa4a020d6b13dd1",
  "texts": {
   "acl_accounts_added": "Добавлено счетов: {n}.",
   "acl_accounts_how": "Добавьте столько счетов, сколько нужно: вводите по одному в строку, добавляйте строки или вставляйте их из таблицы.",

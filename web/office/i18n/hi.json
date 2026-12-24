@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "530a7e64604e5ccf211043d12b7f171aa6eb1402bc0a60c8ac53a87dfb007a15",
+ "source_sha256": "56110a1fc3b4e93c4cb24396ce5346e9b7459eeb5a9a7e5aaaa4a020d6b13dd1",
  "texts": {
   "acl_accounts_added": "{n} खाते जोड़े गए।",
   "acl_accounts_how": "जितने खाते चाहिए जोड़ें: हर एक को एक पंक्ति में लिखें, पंक्तियाँ जोड़ें, या स्प्रेडशीट से चिपकाएँ।",
