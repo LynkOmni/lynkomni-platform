@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "cfe8a6448a4a829774dfad88549a90ea8ac9beb0a9d4bf9bec725145d9323b17",
+ "source_sha256": "70e95745590a092c01186e416b97fef590a4cd16cdf387fb95a58e4182757b47",
  "texts": {
   "acl_accounts_added": "{n} حساب اضافه شد.",
   "acl_accounts_how": "هر تعداد حساب که لازم دارید اضافه کنید: هر کدام را در یک ردیف بنویسید، ردیف اضافه کنید یا از صفحه‌گسترده بچسبانید.",
@@ -6088,6 +6088,7 @@
   "of_page_cht_queues": "صف‌ها",
   "of_page_ck_all": "همه بررسی‌ها",
   "of_page_ck_desk": "میز بازبینی",
+  "of_page_ck_flows": "روندهای بررسی",
   "of_page_ck_inspect": "بازرسی‌ها",
   "of_page_ck_scan": "اسکن و بررسی",
   "of_page_ck_trust": "صفحهٔ اعتماد",

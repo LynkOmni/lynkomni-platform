@@ -63,6 +63,13 @@ class Cases(Desk):
         f = next(iter(x for x, v in self.k.flows.items() if v["merchant"] == o)); [self.ask(f"p{i}", f, m=o) for i in range(25)]
         with self.assertRaises(PermissionError): self.ask("p26", f, m=o)
 
+    def test_a_flow_put_away_leaves_its_checks_alone(self):
+        c = self.go()
+        with self.assertRaises(PermissionError): self.k.drop_flow(self.m, "staff", self.f)
+        with self.assertRaises(ValueError): self.k.drop_flow("other", "owner", self.f)
+        self.k.drop_flow(self.m, "owner", self.f); self.answer(c); self.assertEqual(self.state(c), "passed")
+        with self.assertRaises(ValueError): self.ask("ben")
+
     def test_a_higher_level_asks_more_and_decides_nothing(self):
         f = self.flow(["identity"], more={"medium": ["address"], "high": ["over_age"]}); n = lambda *s: list(self.ask(f=f, signs=s)["steps"]); self.assertEqual((n(), n("many_tries"), n("many_tries", "recent_sim_change")), (["identity"], ["identity", "address"], ["identity", "address", "over_age"]))
         with self.assertRaises(ValueError): self.ask(f=f, signs=["looks_odd"])
@@ -73,6 +80,13 @@ class Cases(Desk):
 
 class Rules(unittest.TestCase):
     def test_fee_rounds_half_up(self): self.assertEqual([K.fee(x, 1000) for x in (0, 4, 5, 125, 999)], [(0, 0, 0), (4, 0, 4), (5, 1, 6), (125, 13, 138), (999, 100, 1099)])
+    def test_practice_asks_nobody(self):
+        f = {"name": "Staff", "steps": ["identity", "reference"], "more": {"medium": ["address"], "high": ["background"]}, "countries": {"KE": ["background"]}, "keep_months": 12, "payer": "business"}
+        go = lambda c, signs, who: (lambda r: (r["level"], [x["step"] for x in r["steps"]], r["law"], r["result"]))(K.practice(f, c, signs, who))
+        self.assertEqual(go("RW", [], "clear"), ("low", ["identity", "reference"], [], "passed")); self.assertEqual(go("RW", ["shared_device"], "wrong"), ("medium", ["identity", "reference", "address"], [], "not_passed"))
+        self.assertEqual(go("KE", ["shared_device", "many_tries"], "wrong"), ("high", ["background", "address"], ["background"], "please_check"))   # a sensitive step never fails anyone by itself
+        with self.assertRaises(ValueError): K.practice({**f, "keep_months": 0}, "RW", [], "clear")
+
     def test_control(self):
         h = {"top": [("a", 6000), ("x", 4000)], "x": [("y", 5000), ("b", 5000)], "y": [("c", 9000), ("a", 1000)], "z": []}
         # a: 60% + 40% x 50% x 10% = 62%; b: 20%; c: 40% x 50% x 90% = 18%

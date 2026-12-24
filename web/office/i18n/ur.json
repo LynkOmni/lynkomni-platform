@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "cfe8a6448a4a829774dfad88549a90ea8ac9beb0a9d4bf9bec725145d9323b17",
+ "source_sha256": "70e95745590a092c01186e416b97fef590a4cd16cdf387fb95a58e4182757b47",
  "texts": {
   "acl_accounts_added": "{n} اکاؤنٹ شامل ہو گئے۔",
   "acl_accounts_how": "جتنے اکاؤنٹ چاہییں شامل کریں: ہر ایک کو ایک قطار میں لکھیں، قطاریں شامل کریں، یا اسپریڈشیٹ سے چسپاں کریں۔",
@@ -6088,6 +6088,7 @@
   "of_page_cht_queues": "قطاریں",
   "of_page_ck_all": "تمام جانچیں",
   "of_page_ck_desk": "جائزہ میز",
+  "of_page_ck_flows": "چیک کے مراحل",
   "of_page_ck_inspect": "معائنے",
   "of_page_ck_scan": "اسکین کریں اور چیک کریں",
   "of_page_ck_trust": "اعتماد کا صفحہ",

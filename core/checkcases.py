@@ -49,6 +49,19 @@ def result_of(results):
     return "not_passed" if any(r == "not_passed" for r in results) else "passed"
 
 
+PRACTICE = ("clear", "unclear", "wrong")
+
+
+def practice(flow, country, signs, person):
+    """What a sample person would meet: the steps asked here and the answer, with nobody asked and nothing paid. An unclear or wrong paper is
+    the first step's; a sensitive one always goes to a person, never straight to not passed."""
+    if flow_problem(flow): raise ValueError(flow_problem(flow))
+    if person not in PRACTICE: raise ValueError("unknown sample person")
+    lvl = level(signs); out = [{"step": x, "result": "passed"} for x in steps_for(flow, country, lvl)]
+    if person != "clear": out[0]["result"] = "please_check" if person == "unclear" or STEPS[out[0]["step"]].get("sensitive") else "not_passed"
+    return {"level": lvl, "steps": out, "law": [x["step"] for x in out if STEPS[x["step"]].get("law")], "result": result_of([x["result"] for x in out])}
+
+
 def fee(price_cents, share_bps):
     """(the partner's price, LynkOmni's share rounded half up, what the payer pays)."""
     if not isinstance(price_cents, int) or isinstance(price_cents, bool) or price_cents < 0: raise ValueError("a price is whole cents")

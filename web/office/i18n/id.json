@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "cfe8a6448a4a829774dfad88549a90ea8ac9beb0a9d4bf9bec725145d9323b17",
+ "source_sha256": "70e95745590a092c01186e416b97fef590a4cd16cdf387fb95a58e4182757b47",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -6088,6 +6088,7 @@
   "of_page_cht_queues": "Antrean",
   "of_page_ck_all": "Semua pemeriksaan",
   "of_page_ck_desk": "Meja tinjauan",
+  "of_page_ck_flows": "Alur pemeriksaan",
   "of_page_ck_inspect": "Inspeksi",
   "of_page_ck_scan": "Pindai dan periksa",
   "of_page_ck_trust": "Halaman kepercayaan",

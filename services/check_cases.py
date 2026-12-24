@@ -71,6 +71,12 @@ class CheckCases:
 
     def from_template(s, m, role, name, payer="business", keep_months=12): return s.set_flow(m, role, {"name": name, "steps": list(C["templates"][name]), "keep_months": keep_months, "payer": payer})
 
+    def drop_flow(s, m, role, flow_id):
+        """A flow the business no longer uses; checks already asked keep their own steps to the end."""
+        s._role(role, "set")
+        if (s.flows.get(flow_id) or {}).get("merchant") != m: raise ValueError("unknown flow")
+        del s.flows[flow_id]
+
     def set_cap(s, m, role, cents):
         s._role(role, "set")
         if not s.p.billing.entitlement(m, "lynkcheck")["spending_cap"]: raise PermissionError("a higher plan has a spending cap")

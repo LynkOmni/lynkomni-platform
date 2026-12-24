@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "cfe8a6448a4a829774dfad88549a90ea8ac9beb0a9d4bf9bec725145d9323b17",
+ "source_sha256": "70e95745590a092c01186e416b97fef590a4cd16cdf387fb95a58e4182757b47",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -6088,6 +6088,7 @@
   "of_page_cht_queues": "Barisan",
   "of_page_ck_all": "Semua semakan",
   "of_page_ck_desk": "Meja semakan",
+  "of_page_ck_flows": "Aliran semakan",
   "of_page_ck_inspect": "Pemeriksaan",
   "of_page_ck_scan": "Imbas dan semak",
   "of_page_ck_trust": "Halaman kepercayaan",

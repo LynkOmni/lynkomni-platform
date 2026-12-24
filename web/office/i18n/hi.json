@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "cfe8a6448a4a829774dfad88549a90ea8ac9beb0a9d4bf9bec725145d9323b17",
+ "source_sha256": "70e95745590a092c01186e416b97fef590a4cd16cdf387fb95a58e4182757b47",
  "texts": {
   "acl_accounts_added": "{n} खाते जोड़े गए।",
   "acl_accounts_how": "जितने खाते चाहिए जोड़ें: हर एक को एक पंक्ति में लिखें, पंक्तियाँ जोड़ें, या स्प्रेडशीट से चिपकाएँ।",
@@ -6088,6 +6088,7 @@
   "of_page_cht_queues": "कतारें",
   "of_page_ck_all": "सभी जाँचें",
   "of_page_ck_desk": "समीक्षा डेस्क",
+  "of_page_ck_flows": "जाँच के क्रम",
   "of_page_ck_inspect": "निरीक्षण",
   "of_page_ck_scan": "स्कैन करें और जाँचें",
   "of_page_ck_trust": "भरोसे का पेज",

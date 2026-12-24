@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "cfe8a6448a4a829774dfad88549a90ea8ac9beb0a9d4bf9bec725145d9323b17",
+ "source_sha256": "70e95745590a092c01186e416b97fef590a4cd16cdf387fb95a58e4182757b47",
  "texts": {
   "acl_accounts_added": "Dodano konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta trebate: upišite svaki u redak, dodajte retke ili ih zalijepite iz proračunske tablice.",
@@ -6088,6 +6088,7 @@
   "of_page_cht_queues": "Redovi",
   "of_page_ck_all": "Sve provjere",
   "of_page_ck_desk": "Stol za pregled",
+  "of_page_ck_flows": "Tokovi provjere",
   "of_page_ck_inspect": "Pregledi",
   "of_page_ck_scan": "Skeniraj i provjeri",
   "of_page_ck_trust": "Stranica povjerenja",

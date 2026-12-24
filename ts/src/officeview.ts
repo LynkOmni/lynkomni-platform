@@ -84,6 +84,8 @@ export interface OfficeCtx {
   country?: () => string;
   /** The reader's language, a redraw once a later answer is in, and the host's own question before the camera opens (LynkCheck's scanner, ts/src/scanview.ts). */
   lang?: () => string; redraw?: () => void; gate?: () => AccessGate;
+  /** The business's plan (LynkCheck shows how many flows it has); the cloud checks it again. */
+  tier?: () => string;
   /** Is the page in the dark theme? (a business's own look picks its dark palette; presentation only) */
   dark?: () => boolean;
   /** ADS UPDATE 79: the host's labelled ad slot for LynkStat Free (ts/src/ads.ts), or "" (no gap); drawn last on the overview. */
@@ -216,7 +218,7 @@ export class OfficeView {
     this.cs = new CsView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books, revenue: () => this.rev.X, inv: () => this.inv.L, ...(c.portfolio ? { portfolio: c.portfolio } : {}) });
     this.sd = new SdView({ t: c.t, icon: c.icon, today: c.today });
     this.cu = new CuView({ t: c.t, icon: c.icon, today: c.today, service: () => this.sd.X });
-    this.kd = new KdView({ t: c.t, icon: c.icon, now: () => Math.floor(Date.now() / 1000), day: (s) => new Date(s * 1000).toISOString().slice(0, 10), online: () => c.online?.() ?? true, lang: () => c.lang?.() ?? "en", redraw: () => c.redraw?.(), ...(c.gate ? { gate: c.gate } : {}) });
+    this.kd = new KdView({ t: c.t, icon: c.icon, now: () => Math.floor(Date.now() / 1000), day: (s) => new Date(s * 1000).toISOString().slice(0, 10), online: () => c.online?.() ?? true, lang: () => c.lang?.() ?? "en", redraw: () => c.redraw?.(), ...(c.gate ? { gate: c.gate } : {}), ...(c.country ? { country: c.country } : {}), ...(c.tier ? { tier: c.tier } : {}) });
     this.cc = new CcView({ t: c.t, icon: c.icon, today: c.today });
     this.fb = new FbView({ t: c.t, icon: c.icon, today: c.today });
     this.ag = new AgView({ t: c.t, icon: c.icon, today: c.today });

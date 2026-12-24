@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "cfe8a6448a4a829774dfad88549a90ea8ac9beb0a9d4bf9bec725145d9323b17",
+ "source_sha256": "70e95745590a092c01186e416b97fef590a4cd16cdf387fb95a58e4182757b47",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -6088,6 +6088,7 @@
   "of_page_cht_queues": "Hàng chờ",
   "of_page_ck_all": "Tất cả lần kiểm tra",
   "of_page_ck_desk": "Bàn xét duyệt",
+  "of_page_ck_flows": "Quy trình kiểm tra",
   "of_page_ck_inspect": "Kiểm định",
   "of_page_ck_scan": "Quét và kiểm tra",
   "of_page_ck_trust": "Trang tin cậy",

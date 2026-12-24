@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "cfe8a6448a4a829774dfad88549a90ea8ac9beb0a9d4bf9bec725145d9323b17",
+ "source_sha256": "70e95745590a092c01186e416b97fef590a4cd16cdf387fb95a58e4182757b47",
  "texts": {
   "acl_accounts_added": "Добавлено счетов: {n}.",
   "acl_accounts_how": "Добавьте столько счетов, сколько нужно: вводите по одному в строку, добавляйте строки или вставляйте их из таблицы.",
@@ -6088,6 +6088,7 @@
   "of_page_cht_queues": "Очереди",
   "of_page_ck_all": "Все проверки",
   "of_page_ck_desk": "Стол проверки",
+  "of_page_ck_flows": "Сценарии проверки",
   "of_page_ck_inspect": "Осмотры",
   "of_page_ck_scan": "Сканировать и проверять",
   "of_page_ck_trust": "Страница доверия",

@@ -68,3 +68,7 @@
 .mc-news { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .mc-news li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding-block-end: 10px; border-block-end: 1px solid var(--border-subtle); overflow-wrap: anywhere; }
 .mc-out .acl-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+/* LynkCheck's flow builder (ts/src/checkflowview.ts) */
+.kf-scopes { display: grid; gap: 12px; margin-block: 12px; } .kf-scope { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); padding: 12px; } .kf-scope h3 { margin: 0 0 8px; }
+.kf-steps { margin: 0 0 8px; padding: 0; list-style: none; counter-reset: kf; display: grid; gap: 8px; } .kf-steps li { counter-increment: kf; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; border-block-end: 1px solid var(--border-subtle); padding-block-end: 8px; } .kf-steps li:last-child { border: 0; }
+.kf-name { flex: 1 1 10rem; min-inline-size: 0; } .kf-name::before { content: counter(kf) ". "; } .kf-name .note { display: block; margin: 0; } .kf-steps .acl-acts { margin: 0; } .kf-try { margin-block-start: 12px; }

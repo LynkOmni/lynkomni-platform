@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "cfe8a6448a4a829774dfad88549a90ea8ac9beb0a9d4bf9bec725145d9323b17",
+ "source_sha256": "70e95745590a092c01186e416b97fef590a4cd16cdf387fb95a58e4182757b47",
  "texts": {
   "acl_accounts_added": "{n} cuentas añadidas.",
   "acl_accounts_how": "Añade todas las cuentas que necesites: escribe una por fila, añade filas o pégalas desde una hoja de cálculo.",
@@ -6088,6 +6088,7 @@
   "of_page_cht_queues": "Colas",
   "of_page_ck_all": "Todas las verificaciones",
   "of_page_ck_desk": "Escritorio de revisión",
+  "of_page_ck_flows": "Flujos de comprobación",
   "of_page_ck_inspect": "Inspecciones",
   "of_page_ck_scan": "Escanear y comprobar",
   "of_page_ck_trust": "Página de confianza",

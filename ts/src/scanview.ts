@@ -29,7 +29,7 @@ const kcDate = (l: ScanLook, v: string): string => (/^\d{4}-\d{2}-\d{2}$/.test(v
 export function ckAnswerHtml(l: ScanLook, a: CcAnswer): string {
   const { t } = l, p = a.code, who = p?.name ?? "", isName = a.native === "altered" && a.differs.includes("name");
   const how = KC_HOW.has(a.native) ? t(`kc_h_${a.native}`, { name: who, place: p?.place ?? "", day: kcDate(l, p?.day ?? "") }) : "";
-  const facts = p ? Object.entries(p.facts ?? {}).filter(([k]) => KC_FACT[k]).map(([k, v]) => [t(KC_FACT[k]!), k === "total" ? formatMoney(Number(v), String(p.facts?.["currency"] ?? "USD"), kcLang(l)) : kcDate(l, String(v))] as const) : [];
+  const facts = p ? Object.entries(p.facts ?? {}).filter(([k]) => KC_FACT[k] && (k !== "total" || typeof p.facts?.["currency"] === "string")).map(([k, v]) => [t(KC_FACT[k]!), k === "total" ? formatMoney(Number(v), String(p.facts!["currency"]), kcLang(l)) : kcDate(l, String(v))] as const) : [];
   const used = a.native === "used" && a.news.used ? `<p>${kcEsc(t("kc_first", { place: a.news.used.where ?? a.news.used.device, time: new Intl.DateTimeFormat(kcLang(l), { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(a.news.used.at * 1000) }))}</p>` : "";
   const news = a.news_days !== null && a.native !== "needs_internet" ? `<p class="note">${kcEsc(t("kc_news", { n: a.news_days }))}${a.stale ? ` ${kcEsc(t("kc_stale"))}` : ""}</p>` : "";
   return `<div class="kc-answer" data-result="${a.result}" role="status">${l.icon(KC_ICON[a.result]!)}<strong>${kcEsc(t(isName ? "kc_other" : `kc_r_${a.native}`))}</strong>${how ? `<p>${kcEsc(how)}</p>` : ""}${used}</div>

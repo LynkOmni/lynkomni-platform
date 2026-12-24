@@ -11,7 +11,7 @@ export type KdResult = "waiting" | "passed" | "not_passed" | "please_check";
 export interface KdSeat { id: string; name: string; role: KdRole }
 export interface KdStep { step: string; result: KdResult }
 export interface KdDecision { by: string; yes: boolean; reason: string; at: number; round: number }
-export interface KdCase { id: string; person: string; subject: string; why: string; flow: string; asker: string; level: string; signs: string[]; steps: KdStep[]; state: KdState; at: number; reviewBy: number; up: number; decisions: KdDecision[]; disputes: { words: string; at: number; answer: string | null }[] }
+export interface KdCase { id: string; person: string; subject: string; why: string; flow: string; flowName?: string; asker: string; level: string; signs: string[]; steps: KdStep[]; state: KdState; at: number; reviewBy: number; up: number; decisions: KdDecision[]; disputes: { words: string; at: number; answer: string | null }[] }
 export type KdSaid = { ok: true; id?: string; word: string } | { ok: false; why: string };
 const KD_STEP = new Map(KD.steps.map((s) => [s.id as string, s as { id: string; sensitive?: boolean; partner: string | null }]));
 export const KD_REASONS = KD.review.reasons as readonly string[];
@@ -29,11 +29,11 @@ export class LiveChecks {
     if (!(KD.states[c.state] as readonly string[]).includes(to)) throw new Error("not now");
     c.state = to; if (to === "review") { c.reviewBy = this.now() + hours * 3600; c.up = 0; }
   }
-  ask(who: string, person: string, subject: string, why: string, flow: string, signs: readonly string[] = []): KdSaid {
+  ask(who: string, person: string, subject: string, why: string, flow: string, signs: readonly string[] = [], own: { name: string; steps: readonly string[] } | null = null): KdSaid {
     if (!kdMay(this.role(who), "ask")) return { ok: false, why: "kd_err_role" };
-    if (!person.trim() || !why.trim() || !(flow in KD.templates)) return { ok: false, why: "kd_err_missing" };
-    const steps = (KD.templates as Record<string, readonly string[]>)[flow]!.map((step): KdStep => ({ step, result: "waiting" }));
-    const id = `k${++this.n}`; this.cases.push({ id, person: person.trim(), subject, why: why.trim(), flow, asker: who, level: kdLevel(signs), signs: [...new Set(signs)], steps, state: "asked", at: this.now(), reviewBy: 0, up: 0, decisions: [], disputes: [] });
+    if (!person.trim() || !why.trim() || (!own && !(flow in KD.templates))) return { ok: false, why: "kd_err_missing" };
+    const steps = (own?.steps ?? (KD.templates as Record<string, readonly string[]>)[flow]!).map((step): KdStep => ({ step, result: "waiting" }));
+    const id = `k${++this.n}`; this.cases.push({ id, person: person.trim(), subject, why: why.trim(), flow, ...(own ? { flowName: own.name } : {}), asker: who, level: kdLevel(signs), signs: [...new Set(signs)], steps, state: "asked", at: this.now(), reviewBy: 0, up: 0, decisions: [], disputes: [] });
     return { ok: true, id, word: "kd_asked" };
   }
   /** The person's own yes, as the cloud reports it. */

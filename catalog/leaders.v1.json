@@ -2652,9 +2652,9 @@
     {
      "id": "flow_builder",
      "leader": "A flow editor and dynamic flows",
-     "lynkomni": "Not yet: flows built from steps without code, for each country, with templates, practice mode and risk levels",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Flows built from steps without code: for everywhere, for one country or added at a higher risk, from eight templates, tried on sample people, with versions",
+     "built": true,
+     "where": "core/checkcases.py, services/check_cases.py, ts/src/checkflows.ts, ts/src/checkflowview.ts"
     },
     {
      "id": "cases",

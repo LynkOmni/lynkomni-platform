@@ -1,8 +1,10 @@
 /** LynkCheck in the browser and the Business app (CHECK UPDATE, blueprint 117.5): the review desk and every check, drawn only here from
  *  ts/src/checklive.ts. Staff see results, never a paper; every doubtful case is decided by a person with a reason. Words live in web/check
  *  (prefix kd_, with My checks' own mc_). The host binds data-act (of:kd:...) and data-in (of:kd:...). */
-import { KD_FLOWS, KD_REASONS, LiveChecks } from "./checklive.js";
+import { KD_FLOWS, kdLevel, KD_REASONS, LiveChecks } from "./checklive.js";
 import type { KdCase, KdSaid, KdSeat } from "./checklive.js";
+import { CheckFlows, kfStepsFor } from "./checkflows.js";
+import { KfDesk } from "./checkflowview.js";
 import { KtDesk } from "./checkpage.js";
 import { noticeHtml } from "./errorbox.js";
 import { CkInspect } from "./inspectview.js";
@@ -11,8 +13,8 @@ import { ScanCam } from "./scancam.js";
 import { CkScan } from "./scanview.js";
 import { LiveTrust } from "./trustlive.js";
 
-export interface KdCtx { t: (k: string, v?: Record<string, string | number>) => string; icon: (id: string) => string; now: () => number; day: (seconds: number) => string; online: () => boolean; lang: () => string; redraw: () => void; gate?: () => AccessGate }
-export const KD_PAGES = ["ck_desk", "ck_all", "ck_scan", "ck_inspect", "ck_trust"] as const;
+export interface KdCtx { t: (k: string, v?: Record<string, string | number>) => string; icon: (id: string) => string; now: () => number; day: (seconds: number) => string; online: () => boolean; lang: () => string; redraw: () => void; gate?: () => AccessGate; country?: () => string; tier?: () => string }
+export const KD_PAGES = ["ck_desk", "ck_all", "ck_flows", "ck_scan", "ck_inspect", "ck_trust"] as const;
 /** Sample names, never translated. */
 const KD_SEATS: readonly KdSeat[] = [{ id: "u-owner", name: "Marie", role: "owner" }, { id: "jean", name: "Jean", role: "manager" }, { id: "rita", name: "Rita", role: "reviewer" }, { id: "sam", name: "Sam", role: "reviewer" }, { id: "amina", name: "Amina", role: "staff" }];
 const kdEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -20,15 +22,17 @@ const KD_ICON: Record<string, string> = { passed: "ui-check", not_passed: "ui-cl
 
 export class KdView {
   who = "rita"; open = ""; sampleOn = false; note: KdSaid | null = null; private f: Record<string, string> = {}; private E: LiveChecks | null = null;
-  readonly scan: CkScan; readonly ins: CkInspect; trust: KtDesk;
-  constructor(private readonly c: KdCtx) { let cam: ScanCam | null = null; this.scan = new CkScan({ ...c, ...(c.gate ? { camera: () => (cam ??= new ScanCam(c.gate!(), (text) => void this.scan.read(text), c.redraw)).view() } : {}) }); this.ins = new CkInspect(c, KD_SEATS); this.trust = this.trustOf(false); }
+  readonly scan: CkScan; readonly ins: CkInspect; trust: KtDesk; readonly flows: KfDesk;
+  constructor(private readonly c: KdCtx) { let cam: ScanCam | null = null; this.scan = new CkScan({ ...c, ...(c.gate ? { camera: () => (cam ??= new ScanCam(c.gate!(), (text) => void this.scan.read(text), c.redraw)).view() } : {}) }); this.ins = new CkInspect(c, KD_SEATS); this.trust = this.trustOf(false); this.flows = new KfDesk(c, new CheckFlows(() => c.tier?.() ?? "free")); }
   /** The business's own page: empty until a check passed, or with the sample's checks. */
   private trustOf(sample: boolean): KtDesk {
     const c = this.c, on = (days: number): string => c.day(c.now() + days * 86400);
     return new KtDesk(new LiveTrust("Mama's Kitchen", "mamas.kitchen", sample ? [{ what: "registry", checked: on(-40), until: on(325) }, { what: "insurance", checked: on(-200), until: on(165) }, { what: "tax_number", checked: on(-400), until: on(-35) }] : [], () => on(0)));
   }
   get X(): LiveChecks { return (this.E ??= new LiveChecks(KD_SEATS, this.c.now)); }
-  reset(): void { this.f = {}; this.note = null; this.open = ""; this.scan.reset(); this.ins.reset(); }
+  reset(): void { this.f = {}; this.note = null; this.open = ""; this.scan.reset(); this.ins.reset(); this.flows.reset(); }
+  /** A template's name in the reader's words, or the business's own flow by its name. */
+  private flowName = (c: KdCase): string => c.flowName ?? this.t(`kd_fl_${c.flow}`);
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   private btn(act: string, word: string, cls = "secondary", more = ""): string { return `<button class="${cls}" data-act="of:kd:${kdEsc(act)}"${more}>${kdEsc(this.t(word))}</button>`; }
   private select(id: string, key: string, label: string, opts: readonly [string, string][]): string {
@@ -41,7 +45,7 @@ export class KdView {
   private role = (): KdSeat["role"] => KD_SEATS.find((s) => s.id === this.who)?.role ?? "staff";
   private name = (id: string): string => KD_SEATS.find((s) => s.id === id)?.name ?? "";
   private steps(c: KdCase): string { return `<ul class="mc-steps">${c.steps.map((s) => `<li>${this.c.icon(KD_ICON[s.result]!)}<span>${kdEsc(this.t(`mc_s_${s.step}`))}: <strong>${kdEsc(this.t(s.result === "passed" ? "mc_st_passed" : s.result === "not_passed" ? "mc_st_not_passed" : s.result === "please_check" ? "kd_please" : "sd_col_waiting"))}</strong></span></li>`).join("")}</ul>`; }
-  private head(c: KdCase): string { return `<h3><bdi>${kdEsc(c.person)}</bdi></h3><p class="note">${kdEsc(this.t(`kd_fl_${c.flow}`))} · ${kdEsc(this.t("mc_why", { why: /^mc_eg_/.test(c.why) ? this.t(c.why) : c.why }))}</p>`; }
+  private head(c: KdCase): string { return `<h3><bdi>${kdEsc(c.person)}</bdi></h3><p class="note">${kdEsc(this.flowName(c))} · ${kdEsc(this.t("mc_why", { why: /^mc_eg_/.test(c.why) ? this.t(c.why) : c.why }))}</p>`; }
 
   private card(c: KdCase): string {
     const X = this.X, open = this.open === c.id, last = c.disputes[c.disputes.length - 1], no = X.cannot(this.who, c), have = X.round(c);
@@ -58,14 +62,15 @@ export class KdView {
     if (page === "ck_scan") return `<h1>${kdEsc(this.t("of_page_ck_scan"))}</h1>${this.scan.html()}`;   // a scan needs nobody's role
     const top = `<h1>${kdEsc(this.t(`of_page_${page}`))}</h1>${(page === "ck_inspect" ? this.ins.sampleOn : this.sampleOn) ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${kdEsc(this.t("kd_sample_on"))}</span></p>` : ""}
       <label class="of-field acl-who" for="kdWho"><span>${kdEsc(this.t("acl_working_as"))}</span><select id="kdWho" data-in="of:kd:who">${KD_SEATS.map((p) => `<option value="${p.id}"${p.id === this.who ? " selected" : ""}>${kdEsc(`${p.name} · ${this.t(`kd_role_${p.role}`)}`)}</option>`).join("")}</select></label>`; if (page === "ck_inspect") return `${top}${this.ins.html(this.who)}`;
+    if (page === "ck_flows") return `${top}${this.flows.html()}${this.sampleOn ? "" : `<div class="acl-acts">${this.btn("sample", "so_load_sample")}</div>`}`;
     if (page === "ck_trust") return `${top}${this.trust.html({ t: this.t, icon: this.c.icon, date: (d) => new Intl.DateTimeFormat(/^[a-z]{2,3}(-|$)/.test(this.c.lang()) && !this.c.lang().startsWith("xx") ? this.c.lang() : "en", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`)), prefix: "of:kd:trust:", btn: { primary: "primary", secondary: "secondary" } }, this.role())}${this.sampleOn ? "" : `<div class="acl-acts">${this.btn("sample", "so_load_sample")}</div>`}`;
     const said = `${told}<p class="note">${kdEsc(this.t("kd_rule"))}</p>`;
     const empty = `<div class="of-empty"><p>${kdEsc(this.t("kd_empty"))}</p>${X.cases.length ? "" : `<div class="acl-acts">${this.btn("sample", "so_load_sample", "primary")}</div>`}</div>`;
     if (page === "ck_desk") { const d = X.desk(); return `${top}${said}${d.length ? d.map((c) => this.card(c)).join("") : empty}${X.looks.length ? `<p class="note">${kdEsc(this.t("kd_looks", { n: X.looks.length }))}</p>` : ""}`; }
-    const rows = [...X.cases].reverse().map((c) => [`<bdi>${kdEsc(c.person)}</bdi>`, kdEsc(this.t(`kd_fl_${c.flow}`)), kdEsc(this.c.day(c.at)), `<strong>${kdEsc(this.t(c.state === "asked" ? "kd_st_asked" : `mc_st_${c.state}`))}</strong>`]);
+    const rows = [...X.cases].reverse().map((c) => [`<bdi>${kdEsc(c.person)}</bdi>`, kdEsc(this.flowName(c)), kdEsc(this.c.day(c.at)), `<strong>${kdEsc(this.t(c.state === "asked" ? "kd_st_asked" : `mc_st_${c.state}`))}</strong>`]);
     const heads = ["of_col_who", "kd_f_flow", "of_col_date", "of_col_state"].map((h) => this.t(h));
     const table = `<div class="dg-wrap acl-wide"><table class="of-table of-stack"><thead><tr>${heads.map((h) => `<th>${kdEsc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x, i) => `<td data-label="${kdEsc(heads[i]!)}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-    const form = `<section class="of-form"><h2>${kdEsc(this.t("kd_ask"))}</h2><div class="acl-form">${this.field("kdPerson", "person", "crl_f_name", "Ana K.")}${this.select("kdFlow", "flow", "kd_f_flow", KD_FLOWS.map((k) => [k, this.t(`kd_fl_${k}`)] as [string, string]))}${this.field("kdReason", "reason", "acl_f_reason", this.t("mc_eg_job"))}</div><p class="note">${kdEsc(this.t("mc_sees"))}</p><div class="acl-acts">${this.btn("ask", "kd_ask", "primary")}</div></section>`;
+    const form = `<section class="of-form"><h2>${kdEsc(this.t("kd_ask"))}</h2><div class="acl-form">${this.field("kdPerson", "person", "crl_f_name", "Ana K.")}${this.select("kdFlow", "flow", "kd_f_flow", [...this.flows.F.list.map((f): [string, string] => [`own:${f.id}`, f.name]), ...KD_FLOWS.map((k): [string, string] => [k, this.t(`kd_fl_${k}`)])])}${this.field("kdReason", "reason", "acl_f_reason", this.t("mc_eg_job"))}</div><p class="note">${kdEsc(this.t("mc_sees"))}</p><div class="acl-acts">${this.btn("ask", "kd_ask", "primary")}</div></section>`;
     return `${top}${said}${rows.length ? table : empty}${form}`;
   }
   /** The sample: one waits for one yes, one sensitive needs two people, one is a dispute, and others are over or under way. */
@@ -80,16 +85,19 @@ export class KdView {
   act(a: string): boolean {
     if (!a.startsWith("of:kd:")) return false;
     const [, , k = "", ...rest] = a.split(":"), v = rest.join(":"), X = this.X; this.note = null;
-    if (k === "scan") { this.scan.act(v); return true; } if (k === "ins") { this.ins.act(this.who, v); return true; } if (k === "trust") { this.trust.act(this.role(), v); return true; }
-    if (k === "sample") { if (!X.cases.length) this.loadSample(); this.trust = this.trustOf(true); }
+    if (k === "scan") { this.scan.act(v); return true; } if (k === "ins") { this.ins.act(this.who, v); return true; } if (k === "flow") { this.flows.act(this.role(), v); return true; } if (k === "trust") { this.trust.act(this.role(), v); return true; }
+    if (k === "sample") { if (!X.cases.length) this.loadSample(); this.trust = this.trustOf(true); this.flows.loadSample(this.c.country?.() ?? ""); }
     else if (k === "open") { if (X.see(this.who, v)) this.open = v; else this.note = { ok: false, why: "kd_err_role" }; }
     else if (k === "yes" || k === "no") { this.note = X.decide(this.who, v, k === "yes", this.f["why"] ?? KD_REASONS[0]!); if (this.note.ok) delete this.f["why"]; }
-    else if (k === "ask") { this.note = X.ask(this.who, this.f["person"] ?? "", `p-${this.f["person"] ?? ""}`, this.f["reason"] ?? "", this.f["flow"] ?? KD_FLOWS[0]!); if (this.note.ok) this.f = {}; }
+    else if (k === "ask") {
+      const flow = this.f["flow"] ?? this.flows.F.list.map((f) => `own:${f.id}`)[0] ?? KD_FLOWS[0]!, own = flow.startsWith("own:") ? this.flows.F.get(flow.slice(4)) : undefined;
+      this.note = X.ask(this.who, this.f["person"] ?? "", `p-${this.f["person"] ?? ""}`, this.f["reason"] ?? "", flow, [], own ? { name: own.name, steps: kfStepsFor(own, this.c.country?.() ?? "", kdLevel([])) } : null); if (this.note.ok) this.f = {};
+    }
     return true;
   }
   input(key: string, value: string): boolean {
     if (!key.startsWith("of:kd:")) return false;
-    const rest = key.slice(6); if (rest === "who") { if (KD_SEATS.some((s) => s.id === value)) { this.who = value; this.open = ""; this.note = null; this.ins.reset(); } } else if (rest.startsWith("scan:")) this.scan.input(rest.slice(5), value); else if (rest.startsWith("trust:")) this.trust.input(rest.slice(6), value); else if (rest.startsWith("ins:")) this.ins.input(rest.slice(4), value); else if (rest.startsWith("f:")) this.f[rest.slice(2)] = value;
+    const rest = key.slice(6); if (rest === "who") { if (KD_SEATS.some((s) => s.id === value)) { this.who = value; this.open = ""; this.note = null; this.ins.reset(); } } else if (rest.startsWith("scan:")) this.scan.input(rest.slice(5), value); else if (rest.startsWith("flow:")) this.flows.input(rest.slice(5), value); else if (rest.startsWith("trust:")) this.trust.input(rest.slice(6), value); else if (rest.startsWith("ins:")) this.ins.input(rest.slice(4), value); else if (rest.startsWith("f:")) this.f[rest.slice(2)] = value;
     return true;
   }
   /** A picture for an inspection (data-file of:kd:ins:pic:<line>). */

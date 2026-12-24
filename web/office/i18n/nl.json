@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "cfe8a6448a4a829774dfad88549a90ea8ac9beb0a9d4bf9bec725145d9323b17",
+ "source_sha256": "70e95745590a092c01186e416b97fef590a4cd16cdf387fb95a58e4182757b47",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als je nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -6088,6 +6088,7 @@
   "of_page_cht_queues": "Wachtrijen",
   "of_page_ck_all": "Alle controles",
   "of_page_ck_desk": "Beoordeeltafel",
+  "of_page_ck_flows": "Controlestromen",
   "of_page_ck_inspect": "Inspecties",
   "of_page_ck_scan": "Scannen en controleren",
   "of_page_ck_trust": "Vertrouwenspagina",
