@@ -3,6 +3,8 @@
  *  statements, the automation control panel and history at app.lynkomni.com/business/automations ("Why did this happen?" and an
  *  off switch for each), and data sharing with suppliers (one consent each, withdrawable). Selling is not here: the till needs a
  *  registered device, so "New sale" explains that instead of opening a till in the browser. */
+import { countryNamer } from "../../../ts/src/fields.js";
+import type { FieldPack } from "../../../ts/src/fields.js";
 import { sampleAdverts } from "../../../ts/src/adpagesview.js";
 import type { AdPages, AdpHost, AdpLook } from "../../../ts/src/adpagesview.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
@@ -116,7 +118,7 @@ const adpHost: AdpHost = { me: "u-owner", org: "sample-shop", at: () => Math.flo
 let ADP: AdPages | null = null;
 const adp = (): AdPages => (ADP ??= sampleAdverts(adpHost, S.lang, { bread: t("adp_x_bread"), beds: t("adp_x_beds"), why: t("adp_x_why") }));
 const adpLook = (): AdpLook => ({ t, esc, icon, lang: S.lang, locale: C.locale(), btn: { primary: "primary", secondary: "secondary" }, money: (c) => usd(c), day: (d) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", timeZone: "UTC" }).format(d * 86_400_000),
-  country: (c) => new Intl.DisplayNames([C.locale()], { type: "region" }).of(c) ?? c, language: DATA.i18n[S.lang]?.native ?? S.lang });
+  country: countryNamer(C.locale(), DATA.packs as unknown as Record<string, FieldPack>, t("sample_country")), language: DATA.i18n[S.lang]?.native ?? S.lang });
 function advertsPage(): string { return `<h1>${esc(t("adp_title"))}</h1>${adp().html(adpLook())}`; }
 function sgPage(): string { return `<h1>${esc(t("cx_title"))}</h1>${sgCentreHtml(SG, MINE_ON(), sgLook())}`; }
 function sales(): string {

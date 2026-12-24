@@ -825,6 +825,7 @@ const DSH = new DeviceShell({
     { id: "new_sale", kind: "action", title: t("new_sale"), act: "newsale" },
     ...(TABS[S.btype] as readonly Tab[]).map((k): Entry => ({ id: `tab-${k}`, kind: "action", title: t(`tab_${k}`), act: `tab:${k}` })),
     ...HUB.map((h): Entry => ({ id: `hub-${h.id}`, kind: h.id === "reports" ? "report" : "setting", title: t("it_" + h.id), act: `hub:${h.id}` })),
+    { id: "adverts", kind: "setting", title: t("adp_title"), act: "hub:adverts" },
     { id: "sf-home", kind: "action", title: t("sf_switch_to", { side: t("sf_title") }), act: "side:external" }, { id: "sf-offers", kind: "setting", title: t("sf_offers"), act: "view:sflistings" },
     { id: "sf-stock", kind: "setting", title: t("sf_stock"), act: "view:sfstock" }, { id: "sf-plans", kind: "setting", title: t("sf_plan"), act: "hub:plans_billing" }, { id: "drv", kind: "setting", title: "LynkDriver", act: "view:driver" },
     ...CATALOG.map((p): Entry => ({ id: p.id, kind: "product", title: t(p.name), subtitle: money(p.price), act: `product:${p.id}` })),
@@ -1650,12 +1651,12 @@ const shvLook = (): SharedLook => ({ t, esc, icon: (id) => icon(id), name: (f) =
   date: (secs) => new Intl.DateTimeFormat(locale(), { timeZone: pack().tz, day: "numeric", month: "short" }).format(secs * 1000), btn: { primary: "primary inline", secondary: "ghost inline" },
   toggle: (on, act, label, why) => `<label class="switch mini"><span class="sr">${esc(label)}</span><input type="checkbox" data-act="${esc(act)}"${on ? " checked" : ""}${why ? ` disabled data-why="${esc(why)}"` : ""}></label>` });
 /** The business's own adverts (build section 12, blueprint 93.6): samples here, services/ad_sales.py in real use. */
-const adpHost: AdpHost = { me: "u-owner", org: "sample-shop", at: () => Math.floor(Date.now() / 60_000), online: () => online(), home: () => S.country, sample: true, countries: () => Object.fromEntries(DATA.packOrder.map((c) => [c, { index: 100, blocked: [], allowed: [], on: true }])), log: (type, payload) => { emit(type, payload, "server"); } };
+const adpHost: AdpHost = { me: "u-owner", org: "sample-shop", at: () => Math.floor(Date.now() / 60_000), online: () => online(), home: () => pack().code, sample: true, countries: () => Object.fromEntries(DATA.packOrder.map((c) => [c, { index: 100, blocked: [], allowed: [], on: true }])), log: (type, payload) => { emit(type, payload, "server"); } };
 let ADP: AdPages | null = null;
 const adp = (): AdPages => (ADP ??= sampleAdverts(adpHost, S.lang, { bread: t("adp_x_bread"), beds: t("adp_x_beds"), why: t("adp_x_why") }));
 const adpMoney = (c: number): string => new Intl.NumberFormat(locale(), { style: "currency", currency: "USD" }).format(c / 100);
 const adpLook = (): AdpLook => ({ t, esc, icon: (id) => icon(id), lang: S.lang, locale: locale(), btn: { primary: "primary inline", secondary: "ghost inline" }, money: adpMoney, day: (d) => new Intl.DateTimeFormat(locale(), { day: "numeric", month: "short", timeZone: "UTC" }).format(d * 86_400_000),
-  country: (c) => new Intl.DisplayNames([locale()], { type: "region" }).of(c) ?? c, language: DATA.i18n[S.lang]?.native ?? S.lang });
+  country: countryNamer(locale(), DATA.packs as unknown as FieldCtx["packs"], t("sample_country")), language: DATA.i18n[S.lang]?.native ?? S.lang });
 const SHV_BACK: Record<SharedPage, string> = { calendar: "view:main", contacts: "view:main", recycle_bin: "hub:settings", audit: "hub:settings", consents: "hub:settings", test_copy: "hub:settings",
   role_inbox: "view:main", broadcast: "view:main", message_results: "view:main", email_in: "hub:settings", message_wording: "hub:settings" };
 const shvBuilt = (section: string): boolean => section === "4" || ["1", "2", "3", "3A", "3B"].includes(section);
@@ -1694,7 +1695,7 @@ function hubBody(id: string): string {
   const reg = DATA.screens.find((s) => s.id === id); if (!reg) return "";
   if ((SHARED_PAGES as readonly string[]).includes(id)) { SHV.role = S.role === "owner" ? "owner" : S.role === "manager" ? "manager" : "staff";
     return `${topBar(t(sharedTitle(id as SharedPage)), SHV_BACK[id as SharedPage])}<div class="body">${webNote()}${sharedPage(id as SharedPage, SHV, shvLook(), { links: DATA.consentLinks, built: shvBuilt })}${flash()}</div>`; }
-  if (id === "adverts") return `${topBar(t("adp_title"), "view:main")}<div class="body">${webNote()}${adp().html(adpLook())}${flash()}</div>`;   // the business's own adverts (build section 12)
+  if (id === "adverts") return `${topBar(t("adp_title"), "hub:growth")}<div class="body">${webNote()}${adp().html(adpLook())}${flash()}</div>`;   // the business's own adverts (build section 12)
   if (id === "suggestions") return `${topBar(t("cx_title"), "hub:settings")}<div class="body">${webNote()}${sgCentreHtml(SGP, [...SGP.on], sgpLook())}${flash()}</div>`;   // the owner's control centre (suggested connections)
   const page = AT_PAGES[id];
   if (page) return `${topBar(t(page.title), "hub:attendance")}<div class="body">${webNote()}${page.draw()}${flash()}</div>`;
@@ -1731,7 +1732,7 @@ function hubBody(id: string): string {
     case "attendance": extra = setupCard(PH, "attendance", t) + doorWhere(DEVICES, t); break;
     case "queue": extra = `<p class="sub">${esc(t("ppl_qu_where", { devices: "LynkMobile, LynkTab, LynkPC, LynkPOS, LynkKiosk, LynkDScreen, LynkCDisplay" }))}</p>`; break;
     case "survey": extra = setupCard(PH, "survey", t) + surveyCard(PH, t, mayAddDevice()) + devicesCard(PH, "survey", DEVICES, t, icon, mayAddDevice()); break;
-    case "growth": extra = `<label class="switch"><span>${esc(t("passport_share"))}</span><input type="checkbox" data-in="passport" ${S.passport ? "checked" : ""}></label><p class="sub">${esc(t("passport_help"))}</p>`; break;
+    case "growth": extra = `<label class="switch"><span>${esc(t("passport_share"))}</span><input type="checkbox" data-in="passport" ${S.passport ? "checked" : ""}></label><p class="sub">${esc(t("passport_help"))}</p><button class="rowbtn card" data-item="adverts_link" data-act="hub:adverts">${icon("product-grow", "prod")}<span class="main"><span class="nm">${esc(t("adp_title"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`; break;
   }
   if (id === "settings") extra += m3Settings();
   if (id === "settings") extra += `<button class="rowbtn card" data-item="brand_link" data-act="view:brand">${avatarHtml({ name: shop(), src: BS.logo?.src ?? null, size: "s", shape: "square", label: t("bd_title") })}<span class="main"><span class="nm">${esc(t("bd_title"))}</span><span class="sub">${esc(t("bd_link_sub"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`;
