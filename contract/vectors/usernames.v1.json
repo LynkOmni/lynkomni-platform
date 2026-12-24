@@ -45,6 +45,7 @@
   "calendar",
   "call",
   "callpartner",
+  "campaigns",
   "cardpaymentsacquirer",
   "cardperkspartnerloungeaccesstravelinsurancepurchaseprotection",
   "cards",
@@ -104,6 +105,7 @@
   "efris",
   "einvoice",
   "emailandcalendarconnectionapersonsownmailboxandcalendar",
+  "emailpartnerforlynkgrowcampaigns",
   "emoney",
   "employerofrecord",
   "employerofrecordpartners",
@@ -403,6 +405,7 @@
   "text",
   "textandussdpartnerforlynkattendlynkqueueandlynksurvey",
   "textmessage",
+  "textpartnerforlynkgrowcampaigns",
   "toll",
   "tra",
   "trace",
@@ -444,10 +447,7 @@
   "witness",
   "witnessmirrorsoflynkvotespubliclist",
   "www",
-  "zones",
-  "campaigns",
-  "emailpartnerforlynkgrowcampaigns",
-  "textpartnerforlynkgrowcampaigns"
+  "zones"
  ],
  "cases": [
   {

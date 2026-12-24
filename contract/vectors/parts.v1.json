@@ -6386,6 +6386,17 @@
    ]
   },
   {
+   "host": "lynkomni.com",
+   "path": "/faq/how-lynkassist-works",
+   "trail": [
+    "/",
+    "/faq",
+    "/faq/how-lynkassist-works"
+   ],
+   "up": "/faq",
+   "siblings": []
+  },
+  {
    "host": "app.lynkomni.com",
    "path": "/accounting",
    "trail": [
@@ -17368,17 +17379,6 @@
     "/blog/{post}"
    ],
    "up": "/blog",
-   "siblings": []
-  },
-  {
-   "host": "lynkomni.com",
-   "path": "/faq/how-lynkassist-works",
-   "trail": [
-    "/",
-    "/faq",
-    "/faq/how-lynkassist-works"
-   ],
-   "up": "/faq",
    "siblings": []
   }
  ],

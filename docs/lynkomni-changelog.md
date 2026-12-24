@@ -2,6 +2,98 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.318.0 (2026-12-24)
+A new company or branch goes live (lane M5, PLT-01; enterprise step 11).
+- Records move in only after a rehearsal whose totals agree with the old system's, a country is switched on only once every area is reviewed, and nobody approves their own work.
+
+## v0.317.0 (2026-12-24)
+LynkChat's hard days (lane M5, CHT-03 to CHT-19).
+- Seventeen more tasks passed: no question lost, no card number kept, nobody forgotten. The faults they showed are fixed.
+
+## v0.316.0 (2026-12-24)
+LynkGrow's hard days (lane M5, GRW-04 to GRW-18).
+- Fifteen more tasks passed: one person gets one message, campaigns that pause themselves, and honest test results. The faults they showed are fixed.
+
+## v0.315.0 (2026-12-24)
+LynkChat's assistant answers first (lane M5, CHT-02).
+- It answers only from answers the business approved, says it is an assistant, and passes the chat to a person when it should.
+
+## v0.314.0 (2026-12-24)
+LynkGrow sends at the right time (lane M5, GRW-02 and GRW-03).
+- Each customer's own best time, quiet hours in their own place, and live channels.
+
+## v0.313.0 (2026-12-24)
+The supplier account (lane M5, STK-03).
+- A supplier uploads its catalogue, sends ship notices, makes invoices from orders and takes part in reverse auctions, from its own account page.
+
+## v0.312.0 (2026-12-24)
+LynkStock's hard days (lane M5, STK-04 to STK-14).
+- Recalls, exact returns, whole deliveries and eleven more tasks passed, so LynkStock is nearer its 20.
+- The page builder ignores the practice setting some tests leave on.
+
+## v0.311.0 (2026-12-24)
+LynkCheck's staff review desk (lane M2, section 12).
+- For the checks a computer must never decide: one case at a time, two people for sensitive ones, a hidden second look and training first.
+
+## v0.310.0 (2026-12-24)
+LynkAssist's quality desk (lane M2, section 12).
+- People read a sample of answers picked by chance. No new version goes out while its score is worse, and anyone on the team can switch something off at once.
+
+## v0.309.0 (2026-12-24)
+Control Center: names, words not found, and How things stand (lane M2, section 12).
+- Which names people ask about, which searches found nothing, and an hourly look at LynkOmni's own figures that tells a person once when one falls and once when it is back.
+
+## v0.308.0 (2026-12-24)
+The support team's desk in full (lane M2, section 12).
+- Passing on with a note, shift hand-over, training, limits, fair shares, overflow, the lead's board and an estimate of how many people are needed.
+
+## v0.307.0 (2026-12-24)
+LynkOmni's Control Center, with the feedback desk (lane M2, section 12).
+- The first staff page of LynkOmni's own team: ideas, ratings, alerts, labels, the recommend score and the week.
+
+## v0.306.0 (2026-12-24)
+How LynkAssist works, the public page (lane M2, ASSIST UPDATE 75.7).
+- What LynkAssist may do, what it never does and what changed, read from its own rules. For the owner to look at (REMINDER item 21).
+
+## v0.305.0 (2026-12-24)
+Reported adverts, and support for advertisers (lane M2, ADS UPDATE 79.10).
+- Reports from several shops pause an advert until a person decides. The advertiser learns the rule, and a different person takes any second look.
+
+## v0.304.0 (2026-12-24)
+Learn this screen (lane M2, ACADEMY UPDATE 78.10).
+- A short lesson made from the screen itself on every staff device, without internet: it points at each part, presses nothing and ends with two quick questions.
+
+## v0.303.0 (2026-12-24)
+Attachments: one + menu for every chat (lane M2, ATTACH UPDATE, blueprint 94).
+- One engine for what may be attached, judged by what a file really is and never by its name.
+- Files travel in pieces, are checked before anyone sees them, and a held file is never lost: a person decides, and the sender is told why.
+- The new message bar on screen follows once its icons are released.
+
+## v0.302.0 (2026-12-24)
+CHAT IDENTITY in messages, help and the support desk (lane M2, blueprint 119.10).
+- Emails and notifications in which LynkAssist or LynkSupport speaks carry the right picture.
+- The support desk and the person's own page read one conversation, and LynkAssist's help shows only to the helper.
+
+## v0.301.0 (2026-12-24)
+A help page for each kind of hardware (lane M2, DRIVER UPDATE D77).
+- 45 pages: how it connects, what takes over when it fails, what can be sent instead, the paper form and the guide.
+
+## v0.300.0 (2026-12-24)
+Fix this, on every hardware warning (lane M2, DRIVER UPDATE D25, D30, D76).
+- A warning about a printer, scanner or other device opens plain steps to tick, and Check again reads the device itself.
+- If it still fails, Report a problem shows its facts in full before they go to LynkSupport. Never the device's own name or personal data.
+
+## v0.299.0 (2026-12-24)
+The public scorecard (lane M2, section 6).
+- The status page shows how LynkOmni keeps its own promises, month by month, with figures that are never rounded to look better.
+
+## v0.298.0 (2026-12-24)
+LynkMedix's engine, piece 1 (the MED session, pull request #454; blueprint 121).
+- One patient record that works for days with no internet and joins again without losing anything: triage, tests followed until someone confirms them, medicines, batches, recalls, wards, theatres, sharing and the emergency card.
+- LynkMedix Cover as only the middle link to insurers, and LynkMedix Supply for medicine suppliers.
+- Home visits, vaccine drives, outbreaks, moving records in and out, a traveller's summary and working through a computer attack.
+- 34 of its 40 hard tasks pass. Nothing is on screen yet, and no price, name or page was added.
+
 ## v0.297.0 (2026-12-24)
 LynkMedix joins the build (Lynk Build M; owner's lock MED; blueprint section 121).
 - LynkMedix, LynkOmni's health service, now has its place in the build order: its own section 9C, after LynkSchool and LynkProperty (9B) and before Exchange (10).
