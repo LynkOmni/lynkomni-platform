@@ -26,7 +26,7 @@ export function elYesHtml(look: ElLook, x: ElShown, picked: ReadonlySet<string>)
   return `<div class="wy-auth-wrap"><div class="wy wy-auth"><h1>${elEsc(t("wy_el_title", { app: x.app }))}</h1>
     <p class="wy-sub"><span data-names="off">${elEsc(t("wy_el_run", { name: x.company }))}</span> · <bdi dir="ltr">${elEsc(x.goesTo)}</bdi>${x.teamOnly ? "" : ` · ${elEsc(t("wy_el_looked"))}`}</p>
     <p class="wy-preview"><span data-names="off"><bdi>${elEsc(x.me.name)}</bdi></span> <span class="wy-handle" dir="ltr">@${elEsc(x.me.username)}</span></p>${as}
-    ${x.again ? `<p class="wy-note">${elEsc(t("wy_el_before"))}</p>` : `<h2>${elEsc(t("wy_el_why"))}</h2><p class="wy-note" data-names="off">${elEsc(x.purpose)}</p>`}
+    ${x.again ? `<p class="wy-note">${elEsc(t("wy_el_before"))}</p>` : `<h2>${elEsc(t("wy_el_why"))}</h2><p class="wy-note" data-names="off" dir="auto">${elEsc(x.purpose)}</p>`}
     <h2>${elEsc(t("wy_el_gets", { app: x.app }))}</h2><ul class="wy-rows">${x.facts.map(fact).join("")}</ul>
     <p class="wy-note">${elEsc(t("wy_el_never"))}</p>${x.stays ? `<p class="wy-note">${elEsc(t("wy_el_stays"))}</p>` : ""}${x.teamOnly ? `<p class="wy-note"><strong>${elEsc(t("wy_el_team"))}</strong></p>` : ""}
     <div class="wy-btns">${elBtn(look, "no", t("wy_not_now"))}${elBtn(look, "yes", x.again ? t("wy_el_again", { name: x.me.name }) : t("wy_el_yes"), "primary", " data-wait")}</div>

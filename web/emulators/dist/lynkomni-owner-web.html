@@ -1883,6 +1883,7 @@ ol.wy-list[dir="ltr"] { font-family: var(--font-mono, monospace); }
 .wy-outside { display: flex; flex-direction: column; gap: 12px; }
 .wy-out-btn { inline-size: 100%; justify-content: center; }
 .wy-rows li.wy-ask { flex-direction: column; align-items: stretch; gap: 8px; }
+.wy-ask > .wy-main { flex: 0 0 auto; }   /* a column: the text takes only its own height */
 /* Sign-up, sign-in and getting back in: one balanced column in the middle (owner, 2 December 2026). Full width on a phone; a
    centred card with its own surface wherever the host gives it more room (container query, not the window). */
 .wy-auth-wrap { container-type: inline-size; inline-size: 100%; display: flex; flex-direction: column; align-items: center; }

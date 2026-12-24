@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-2nL96im3At8IsfloBQt5yweSUw5zfNsxy3KQZIDkBOo='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-qRfvdMRkNjjl4uRUPw9SOLe7uO/S0HHbMAon7t3Mpds='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -1763,6 +1763,7 @@ ol.wy-list[dir="ltr"] { font-family: var(--font-mono, monospace); }
 .wy-outside { display: flex; flex-direction: column; gap: 12px; }
 .wy-out-btn { inline-size: 100%; justify-content: center; }
 .wy-rows li.wy-ask { flex-direction: column; align-items: stretch; gap: 8px; }
+.wy-ask > .wy-main { flex: 0 0 auto; }   /* a column: the text takes only its own height */
 /* Sign-up, sign-in and getting back in: one balanced column in the middle (owner, 2 December 2026). Full width on a phone; a
    centred card with its own surface wherever the host gives it more room (container query, not the window). */
 .wy-auth-wrap { container-type: inline-size; inline-size: 100%; display: flex; flex-direction: column; align-items: center; }
@@ -12266,7 +12267,7 @@ function elYesHtml(look, x, picked) {
     return `<div class="wy-auth-wrap"><div class="wy wy-auth"><h1>${elEsc(t("wy_el_title", { app: x.app }))}</h1>
     <p class="wy-sub"><span data-names="off">${elEsc(t("wy_el_run", { name: x.company }))}</span> · <bdi dir="ltr">${elEsc(x.goesTo)}</bdi>${x.teamOnly ? "" : ` · ${elEsc(t("wy_el_looked"))}`}</p>
     <p class="wy-preview"><span data-names="off"><bdi>${elEsc(x.me.name)}</bdi></span> <span class="wy-handle" dir="ltr">@${elEsc(x.me.username)}</span></p>${as}
-    ${x.again ? `<p class="wy-note">${elEsc(t("wy_el_before"))}</p>` : `<h2>${elEsc(t("wy_el_why"))}</h2><p class="wy-note" data-names="off">${elEsc(x.purpose)}</p>`}
+    ${x.again ? `<p class="wy-note">${elEsc(t("wy_el_before"))}</p>` : `<h2>${elEsc(t("wy_el_why"))}</h2><p class="wy-note" data-names="off" dir="auto">${elEsc(x.purpose)}</p>`}
     <h2>${elEsc(t("wy_el_gets", { app: x.app }))}</h2><ul class="wy-rows">${x.facts.map(fact).join("")}</ul>
     <p class="wy-note">${elEsc(t("wy_el_never"))}</p>${x.stays ? `<p class="wy-note">${elEsc(t("wy_el_stays"))}</p>` : ""}${x.teamOnly ? `<p class="wy-note"><strong>${elEsc(t("wy_el_team"))}</strong></p>` : ""}
     <div class="wy-btns">${elBtn(look, "no", t("wy_not_now"))}${elBtn(look, "yes", x.again ? t("wy_el_again", { name: x.me.name }) : t("wy_el_yes"), "primary", " data-wait")}</div>
