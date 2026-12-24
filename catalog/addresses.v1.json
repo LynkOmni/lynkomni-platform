@@ -571,6 +571,8 @@
   "/map",
   "/external/map",
   "/guard/rounds",
+  "/gate/booth",
+  "/gate/guard",
   "/external/business/orders"
  ],
  "redirects": {
@@ -886,6 +888,8 @@
    "/guard/assets/{LOAST}",
    "/guard/gate",
    "/guard/rounds",
+   "/gate/booth",
+   "/gate/guard",
    "/protection/alerts",
    "/protection/incidents",
    "/protection/incidents/{LOSNT}",

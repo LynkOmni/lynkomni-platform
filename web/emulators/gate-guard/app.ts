@@ -109,6 +109,8 @@ function pickupView(): string {
 }
 /** Only an adult the parents listed for today. The guard compares the face with the person in front of them; LynkOmni recognises nobody. */
 function childView(): string {
+  const gone = H.collected.find((x) => x.child === CHILDREN[S.child]);
+  if (gone) return `${top2(t("ga_child", { n: S.child + 1 }))}${noticeHtml(t, { level: "success", text: t("ga_left_with", { name: ADULTS[gone.adult] ?? "", time: clock(gone.t) }) })}`;
   const c = CHILDREN[S.child]!, ok = H.pickup.some((p) => p.child === c && p.adult === F.adult);
   return `${top2(t("ga_child", { n: S.child + 1 }))}<p><strong>${esc(t("ga_who_came"))}</strong></p><div class="stack" role="group" aria-label="${esc(t("ga_who_came"))}">${Object.entries(ADULTS).map(([id, n]) => `<button class="secondary" data-act="adult:${id}" aria-pressed="${F.adult === id}">${esc(n)}</button>`).join("")}<button class="secondary" data-act="adult:none" aria-pressed="${F.adult === "none"}">${esc(t("ga_other"))}</button></div>
     ${!F.adult ? "" : ok ? `${noticeHtml(t, { level: "success", text: t("ga_listed") })}<div class="stack"><button class="primary" data-act="leave">${esc(t("ga_child_go"))}</button></div>` : noticeHtml(t, { level: "warning", text: t("ga_not_listed") })}`;
@@ -143,8 +145,9 @@ function drawScreen(): void {
   const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
 }
 function body(): string {
-  if (GATE.limited || (S.view === "result" && !AT) || (S.view === "child" && H.collected.some((c) => c.child === CHILDREN[S.child]))) S.view = "home";
-  return S.view === "scan" ? scanView() : S.view === "result" ? resultView() : S.view === "pickup" ? pickupView() : S.view === "child" ? childView() : home();
+  if (GATE.limited) S.view = "home";
+  // Back to a scan already answered asks for the pass again: never an answer that was already used
+  return S.view === "scan" || (S.view === "result" && !AT) ? scanView() : S.view === "result" ? resultView() : S.view === "pickup" ? pickupView() : S.view === "child" ? childView() : home();
 }
 function go(v: View): void { clear(); S.view = v; }
 function act(a: string): void {
