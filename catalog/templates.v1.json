@@ -512,6 +512,7 @@
   "browser-frame": "page",
   "website": "page",
   "motion-driver-phone": "device",
+  "trace-rider-phone": "device",
   "motion-drone-pilot": "device",
   "motion-crew-phone": "device",
   "motion-bridge": "device",

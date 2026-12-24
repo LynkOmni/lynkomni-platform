@@ -851,7 +851,8 @@
     "motion-cockpit",
     "motion-flight-ops",
     "motion-drone-pilot",
-    "motion-hangar"
+    "motion-hangar",
+    "trace-rider-phone"
    ],
    "one_place": {
     "track-page": "One public page (shop.lynkomni.com/track/<id>) opened from a link; the phone browser's own Back leaves it.",

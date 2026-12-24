@@ -6,6 +6,7 @@ follows a parcel, whose zone it is, when a rental ends) is told to it by the ser
 they chose. No event here carries a position, a name, a contact, a code or a plate; none moves money, starts theft mode, stops a
 vehicle or calls the police."""
 import time
+import uuid
 
 from contract.tools.validate_contract import uuid7
 from core import move_automations as R
@@ -71,6 +72,10 @@ class MoveAutomations:
     def follow(s, m, sid, channel, lang="en"):
         """The receiver chose to hear about this parcel."""
         s._ship(m, sid)["sub"] = s._way(channel, lang)
+
+    def follows(s, sid):
+        x = s.ships.get(sid)
+        return x is not None and bool(x["sub"])
 
     def promise(s, m, sid, at):
         s._ship(m, sid)["promised"] = int(at)
@@ -402,6 +407,7 @@ class MoveAutomations:
             st = R.near_limit(u["since_m"], u["every_m"], RULES["service"]["soon_bp"])
             if st and s._once("service", k, u["every_m"], st, ""):
                 s._alert(m, "service_due", u["id"], {"state": st, "driven_m": u["since_m"], "every_m": u["every_m"]}, aid, now); out["service"] += 1
+                s.p.move_watch.state(m, "unit_service", s.service_id(m, u["id"]), "due", now=now)
         rule = s.own.get(f"{m}|drive_day_s")
         for _, j in s.jobs.items() if rule else []:
             if j["m"] == m and j["day"] >= int(now) // DAY - 1:
@@ -410,8 +416,15 @@ class MoveAutomations:
                     s._alert(m, "driving_hours", j["who"], {"state": st, "driven_s": j["s"], "limit_s": rule["value"], "source": rule["source"]}, aid, now); out["drivers"] += 1
         return {**out, "why": "worked out from the distance driven and from the organisation's own driving limit, so that a service and a rest come in time"} if any(out.values()) else None
 
+    def service_id(s, m, unit):
+        """The service a unit is waiting for: a new one after each service done."""
+        return str(uuid.uuid5(uuid.NAMESPACE_URL, f"{m}|{unit}|{(s.own.get(f'{m}|services|{unit}') or {'v': 0})['v']}"))
+
     def serviced(s, m, unit):
         u = s._unit(m, unit); u["since_m"] = 0
+        n = s.own.get(f"{m}|services|{unit}") or {"v": 0}
+        s.p.move_watch.state(m, "unit_service", s.service_id(m, unit), "done")
+        s.own.put(f"{m}|services|{unit}", {"v": n["v"] + 1})
         for st in ("near", "over"):
             s.told.pop(f"service|{m}|{unit}|{u['every_m']}|{st}|")
 

@@ -160,6 +160,8 @@ class Platform(_Base):
         s.flow.on_tick.append(lambda kind, subjects, now: (s.safe_checks.tick(now), [])[1] if kind == "minutely" else [])
         from services.move_automations import register as register_moves_7b
         register_moves_7b(s.flow, s)                          # the automations of the location services (section 7B)
+        from services.move_watch import register as register_watch_7b
+        register_watch_7b(s.flow, s)                          # late flights and voyages, and the state LynkMotion reports (section 7B)
         from services.location_send import LocationSending
         s.sending = LocationSending(s)                        # how records reach it when there is no network (blueprint section 49)
         from services.map_cloud import MapCloud, register as register_map_7b

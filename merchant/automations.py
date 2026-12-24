@@ -101,6 +101,7 @@ def register(flow, biz, agent, deliveries, restaurant, devices, platform):
         tr = platform.tracking
         sub = tr.t.subs.get((p["kind"], p["record"]))
         if not p.get("customer") or not sub: return None                 # only customer steps, only to a customer who chose a way to hear
+        if p["step"] in tr.t.kinds[p["kind"]].get("told_by", {}) and platform.move_auto.follows(p["record"]): return None   # that step's own automation tells the same person, with what they can do next
         held = None
         if p["step"] not in tr_act_now():
             held = tr.quiet_until(now, _tz(biz, m))
