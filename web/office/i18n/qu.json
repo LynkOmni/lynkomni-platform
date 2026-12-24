@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "ef231fdd65bc381385bf1c4aaa079134a7c28bea2a0b7f6a6cefd2220bc7a892",
+ "source_sha256": "dee859df079dd2df398a32f1919270d2c479d1a10d2c3e9c660e492676b600a1",
  "texts": {
   "of_act_cash": "Qullqi chaskisqa: {amount}",
   "of_act_created": "{date} nisqapi yapasqa",
@@ -8427,6 +8427,16 @@
   "ca_words": "Haykaqmi huk runa hap'in",
   "ca_words_rule": "Rantiq kay simikunamanta hukninta nispaqa, huk runam hap'in. Sapa simim kikinpa rimayninkunata munan, puntuwan comawan t'aqasqa.",
   "cc_rule_cht_assistant": "Yanapaqqa qutuykip qillqasqan, kamachiqpa allin nisqan kutichiykunallawanmi kutichin. Mana segurochu kaspaqa, huk runaman quykun.",
-  "of_page_cht_assistant": "Ñawpaqta kutichin"
+  "of_page_cht_assistant": "Ñawpaqta kutichin",
+  "cc_follows": "Ñawpaq rimanakuyta qatiq",
+  "cc_leave": "Huñumanta lluqsirqaña",
+  "cc_masked": "Tarjeta yupay utaq pakasqa yupay pakasqaña.",
+  "cc_nobody": "Kaypiqa manaraqmi pipas kaykunata hapiyta atinchu",
+  "cc_nobody_group": "Kay huñupiqa manam pipas kanchu",
+  "cc_nobody_language": "Kaypiqa manam pipas kay simita rimanchu",
+  "cc_nobody_rule": "Chay simiyuq utaq yachayniyuq runata yapay, utaq huk huñuman quy.",
+  "cc_nobody_skill": "Kaypiqa manam pipapas munasqa yachaynin kanchu",
+  "cc_ok_left": "Tukusqaña. Fila nisqaman kutiq rimanakuykuna: {n}.",
+  "cc_ok_newer": "Kachasqaña. Chaykamaqa rantiqqa yapamanta qillqamurqa. Kutichinapaqraq: {n}."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "ef231fdd65bc381385bf1c4aaa079134a7c28bea2a0b7f6a6cefd2220bc7a892",
+ "source_sha256": "dee859df079dd2df398a32f1919270d2c479d1a10d2c3e9c660e492676b600a1",
  "texts": {
   "of_act_cash": "Pesa taslimu zilizopokelewa: {amount}",
   "of_act_created": "Imeongezwa {date}",
@@ -8427,6 +8427,16 @@
   "ca_words": "Wakati mtu anachukua nafasi",
   "ca_words_rule": "Mteja anapotumia mojawapo ya maneno haya, mtu huchukua nafasi. Kila lugha inahitaji maneno yake, yakitenganishwa kwa nukta mkato.",
   "cc_rule_cht_assistant": "Msaidizi hujibu tu kwa majibu yaliyoandikwa na timu yako na kuidhinishwa na kiongozi. Asipokuwa na uhakika, hupitisha kwa mtu.",
-  "of_page_cht_assistant": "Hujibu kwanza"
+  "of_page_cht_assistant": "Hujibu kwanza",
+  "cc_follows": "Inaendeleza mazungumzo ya awali",
+  "cc_leave": "Ameondoka kwenye timu",
+  "cc_masked": "Nambari ya kadi au msimbo umefichwa.",
+  "cc_nobody": "Hakuna mtu hapa anayeweza kuyachukua haya bado",
+  "cc_nobody_group": "Hakuna mtu katika timu hii",
+  "cc_nobody_language": "Hakuna mtu hapa anayezungumza lugha hii",
+  "cc_nobody_rule": "Ongeza mtu mwenye lugha au ujuzi huo, au yakabidhi kwa timu nyingine.",
+  "cc_nobody_skill": "Hakuna mtu hapa mwenye ujuzi unaohitajika",
+  "cc_ok_left": "Imekamilika. Mazungumzo yaliyorudi kwenye foleni: {n}.",
+  "cc_ok_newer": "Imetumwa. Mteja ameandika tena wakati huo. Bado kujibiwa: {n}."
  }
 }

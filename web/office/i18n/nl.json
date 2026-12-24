@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "ef231fdd65bc381385bf1c4aaa079134a7c28bea2a0b7f6a6cefd2220bc7a892",
+ "source_sha256": "dee859df079dd2df398a32f1919270d2c479d1a10d2c3e9c660e492676b600a1",
  "texts": {
   "of_act_cash": "Contant ontvangen: {amount}",
   "of_act_created": "Toegevoegd op {date}",
@@ -8427,6 +8427,16 @@
   "ca_words": "Wanneer een persoon overneemt",
   "ca_words_rule": "Als een klant een van deze woorden gebruikt, neemt een persoon over. Elke taal heeft eigen woorden nodig, met een puntkomma ertussen.",
   "cc_rule_cht_assistant": "De assistent antwoordt alleen met antwoorden die uw team schreef en een leidinggevende goedkeurde. Als hij het niet zeker weet, geeft hij het door aan een persoon.",
-  "of_page_cht_assistant": "Antwoordt eerst"
+  "of_page_cht_assistant": "Antwoordt eerst",
+  "cc_follows": "Vervolg van een eerder gesprek",
+  "cc_leave": "Heeft het team verlaten",
+  "cc_masked": "Een kaartnummer of code is verborgen.",
+  "cc_nobody": "Niemand hier kan deze nog oppakken",
+  "cc_nobody_group": "Er zit niemand in dit team",
+  "cc_nobody_language": "Niemand hier spreekt deze taal",
+  "cc_nobody_rule": "Voeg iemand toe met de taal of vaardigheid, of geef ze aan een ander team.",
+  "cc_nobody_skill": "Niemand hier heeft de nodige vaardigheid",
+  "cc_ok_left": "Klaar. Gesprekken terug in de wachtrij: {n}.",
+  "cc_ok_newer": "Verzonden. De klant schreef intussen opnieuw. Nog te beantwoorden: {n}."
  }
 }

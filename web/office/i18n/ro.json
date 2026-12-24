@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "ef231fdd65bc381385bf1c4aaa079134a7c28bea2a0b7f6a6cefd2220bc7a892",
+ "source_sha256": "dee859df079dd2df398a32f1919270d2c479d1a10d2c3e9c660e492676b600a1",
  "texts": {
   "of_act_cash": "Numerar primit: {amount}",
   "of_act_created": "Adăugat pe {date}",
@@ -8427,6 +8427,16 @@
   "ca_words": "Când preia o persoană",
   "ca_words_rule": "Când un client folosește unul dintre aceste cuvinte, preia o persoană. Fiecare limbă are nevoie de propriile cuvinte, cu punct și virgulă între ele.",
   "cc_rule_cht_assistant": "Asistentul răspunde doar cu răspunsuri scrise de echipa dumneavoastră și aprobate de un responsabil. Când nu este sigur, trece la o persoană.",
-  "of_page_cht_assistant": "Răspunde primul"
+  "of_page_cht_assistant": "Răspunde primul",
+  "cc_follows": "Continuă o conversație anterioară",
+  "cc_leave": "A părăsit echipa",
+  "cc_masked": "Un număr de card sau un cod a fost ascuns.",
+  "cc_nobody": "Nimeni de aici nu le poate prelua încă",
+  "cc_nobody_group": "Nu este nimeni în această echipă",
+  "cc_nobody_language": "Nimeni de aici nu vorbește această limbă",
+  "cc_nobody_rule": "Adăugați pe cineva cu limba sau abilitatea respectivă ori predați-le altei echipe.",
+  "cc_nobody_skill": "Nimeni de aici nu are abilitatea necesară",
+  "cc_ok_left": "Gata. Conversații revenite la rând: {n}.",
+  "cc_ok_newer": "Trimis. Între timp clientul a scris din nou. Mai sunt de răspuns: {n}."
  }
 }

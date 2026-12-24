@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "ef231fdd65bc381385bf1c4aaa079134a7c28bea2a0b7f6a6cefd2220bc7a892",
+ "source_sha256": "dee859df079dd2df398a32f1919270d2c479d1a10d2c3e9c660e492676b600a1",
  "texts": {
   "of_act_cash": "Natanggap na cash: {amount}",
   "of_act_created": "Idinagdag noong {date}",
@@ -8427,6 +8427,16 @@
   "ca_words": "Kapag tao na ang hahawak",
   "ca_words_rule": "Kapag ginamit ng customer ang isa sa mga salitang ito, tao na ang hahawak. Kailangan ng bawat wika ng sarili nitong mga salita, na may tuldok-kuwit sa pagitan.",
   "cc_rule_cht_assistant": "Sumasagot lang ang katulong gamit ang mga sagot na isinulat ng team mo at inaprubahan ng isang lead. Kapag hindi ito sigurado, ipinapasa nito sa isang tao.",
-  "of_page_cht_assistant": "Unang sumasagot"
+  "of_page_cht_assistant": "Unang sumasagot",
+  "cc_follows": "Karugtong ng naunang usapan",
+  "cc_leave": "Umalis na sa team",
+  "cc_masked": "May itinagong numero ng card o code.",
+  "cc_nobody": "Wala pang makakakuha ng mga ito rito",
+  "cc_nobody_group": "Walang tao sa team na ito",
+  "cc_nobody_language": "Walang nagsasalita ng wikang ito rito",
+  "cc_nobody_rule": "Magdagdag ng taong may ganitong wika o kasanayan, o ipasa ang mga ito sa ibang team.",
+  "cc_nobody_skill": "Walang may kailangang kasanayan dito",
+  "cc_ok_left": "Tapos na. Mga usapang bumalik sa pila: {n}.",
+  "cc_ok_newer": "Naipadala na. Sumulat muli ang customer habang tumatagal. Sasagutin pa: {n}."
  }
 }

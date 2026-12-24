@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "ef231fdd65bc381385bf1c4aaa079134a7c28bea2a0b7f6a6cefd2220bc7a892",
+ "source_sha256": "dee859df079dd2df398a32f1919270d2c479d1a10d2c3e9c660e492676b600a1",
  "texts": {
   "of_act_cash": "Efectivo recibido: {amount}",
   "of_act_created": "Añadido el {date}",
@@ -8427,6 +8427,16 @@
   "ca_words": "Cuándo entra una persona",
   "ca_words_rule": "Cuando un cliente usa una de estas palabras, entra una persona. Cada idioma necesita sus propias palabras, separadas por punto y coma.",
   "cc_rule_cht_assistant": "El asistente responde solo con respuestas que su equipo escribió y un responsable aprobó. Cuando no está seguro, pasa a una persona.",
-  "of_page_cht_assistant": "Responde primero"
+  "of_page_cht_assistant": "Responde primero",
+  "cc_follows": "Continúa una conversación anterior",
+  "cc_leave": "Ha dejado el equipo",
+  "cc_masked": "Se ocultó un número de tarjeta o un código.",
+  "cc_nobody": "Nadie aquí puede atender estas todavía",
+  "cc_nobody_group": "No hay nadie en este equipo",
+  "cc_nobody_language": "Nadie aquí habla este idioma",
+  "cc_nobody_rule": "Añada a alguien con el idioma o la habilidad, o páselas a otro equipo.",
+  "cc_nobody_skill": "Nadie aquí tiene la habilidad necesaria",
+  "cc_ok_left": "Hecho. Conversaciones de vuelta en la cola: {n}.",
+  "cc_ok_newer": "Enviado. El cliente volvió a escribir mientras tanto. Quedan por responder: {n}."
  }
 }

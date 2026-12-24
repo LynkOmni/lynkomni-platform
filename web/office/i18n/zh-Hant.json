@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "ef231fdd65bc381385bf1c4aaa079134a7c28bea2a0b7f6a6cefd2220bc7a892",
+ "source_sha256": "dee859df079dd2df398a32f1919270d2c479d1a10d2c3e9c660e492676b600a1",
  "texts": {
   "of_act_cash": "已收現金：{amount}",
   "of_act_created": "{date} 新增",
@@ -8427,6 +8427,16 @@
   "ca_words": "何時由真人接手",
   "ca_words_rule": "客戶使用其中一個詞時，由真人接手。每種語言都需要自己的詞，用分號隔開。",
   "cc_rule_cht_assistant": "助理只使用由您的團隊撰寫並經負責人核准的答案回答。不確定時，會轉交給真人。",
-  "of_page_cht_assistant": "先行回答"
+  "of_page_cht_assistant": "先行回答",
+  "cc_follows": "延續先前的對話",
+  "cc_leave": "已離開團隊",
+  "cc_masked": "已隱藏一個卡號或代碼。",
+  "cc_nobody": "目前這裡沒有人能接手這些對話",
+  "cc_nobody_group": "這個團隊裡沒有人",
+  "cc_nobody_language": "這裡沒有人會說這種語言",
+  "cc_nobody_rule": "請加入會該語言或技能的人，或轉交給其他團隊。",
+  "cc_nobody_skill": "這裡沒有人具備所需技能",
+  "cc_ok_left": "已完成。回到佇列的對話：{n}。",
+  "cc_ok_newer": "已傳送。在此期間客戶又寫了訊息。仍待回覆：{n}。"
  }
 }

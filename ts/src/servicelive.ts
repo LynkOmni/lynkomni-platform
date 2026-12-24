@@ -175,7 +175,7 @@ export class LiveService {
       if (n.ok) this.case(n.id!)!.linkedTo = c.id;
       return n;
     }
-    this.inbox.fromCustomer(c.conv, text, at);
+    const w = this.inbox.fromCustomer(c.conv, text, at); if (w.ok && w.conv) c.conv = w.conv;   // a closed conversation goes on in a new one
     if (c.state === "solved") { c.state = "open"; c.solvedAt = null; c.reopened += 1; c.segments.push({ from: at, to: null }); c.history.push({ at, what: "reopened", by: "customer" }); }
     else if ((SV.case.pauses as readonly string[]).includes(c.state)) this.setState(c.id, "open", "customer", at);
     return { ok: true, id: c.id };

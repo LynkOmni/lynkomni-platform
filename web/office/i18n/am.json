@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "ef231fdd65bc381385bf1c4aaa079134a7c28bea2a0b7f6a6cefd2220bc7a892",
+ "source_sha256": "dee859df079dd2df398a32f1919270d2c479d1a10d2c3e9c660e492676b600a1",
  "texts": {
   "of_act_cash": "የተቀበለ ጥሬ ገንዘብ: {amount}",
   "of_act_created": "{date} ላይ ታክሏል",
@@ -8427,6 +8427,16 @@
   "ca_words": "ሰው መቼ ይረከባል",
   "ca_words_rule": "ደንበኛ ከእነዚህ ቃላት አንዱን ሲጠቀም ሰው ይረከባል። እያንዳንዱ ቋንቋ የራሱ ቃላት ያስፈልጉታል፣ በመካከላቸው መለያ ያለው።",
   "cc_rule_cht_assistant": "ረዳቱ ቡድንዎ በጻፋቸውና ኃላፊ ባጸደቃቸው መልሶች ብቻ ይመልሳል። እርግጠኛ ካልሆነ ለሰው ያስተላልፋል።",
-  "of_page_cht_assistant": "መጀመሪያ ይመልሳል"
+  "of_page_cht_assistant": "መጀመሪያ ይመልሳል",
+  "cc_follows": "ቀደም ያለ ውይይት ይቀጥላል",
+  "cc_leave": "ከቡድኑ ለቋል",
+  "cc_masked": "የካርድ ቁጥር ወይም ኮድ ተደብቋል።",
+  "cc_nobody": "እዚህ ማንም እነዚህን ገና ሊወስድ አይችልም",
+  "cc_nobody_group": "በዚህ ቡድን ውስጥ ማንም የለም",
+  "cc_nobody_language": "እዚህ ማንም ይህን ቋንቋ አይናገርም",
+  "cc_nobody_rule": "ቋንቋውን ወይም ክህሎቱን የሚያውቅ ሰው ያክሉ፣ ወይም ለሌላ ቡድን ያስተላልፉ።",
+  "cc_nobody_skill": "እዚህ ማንም የሚያስፈልገው ክህሎት የለውም",
+  "cc_ok_left": "ተከናውኗል። ወደ ሰልፍ የተመለሱ ውይይቶች፦ {n}።",
+  "cc_ok_newer": "ተልኳል። ደንበኛው በመካከሉ እንደገና ጽፏል። ገና የሚመለሱ፦ {n}።"
  }
 }

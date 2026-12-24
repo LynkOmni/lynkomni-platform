@@ -2553,6 +2553,227 @@
    "report": "ts/test/johnny_cht02.test.ts; project doc claude/lynkomni-cht02-test.md"
   },
   {
+   "id": "CHT-03",
+   "title": "Monday, nine o'clock",
+   "does": "10,000 conversations on four channels in three languages for 500 people",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "7,000 are placed at once, nobody is over their limit, and the rest wait in order",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-04",
+   "title": "The customer writes again",
+   "does": "A second question arrives while the answer is being typed",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "It stays to be answered, its clock runs from its own minute, and the agent is told",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-05",
+   "title": "A missed offer in a small team",
+   "does": "One person misses and declines offers; then a team where the other person is full",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "The customer is offered again and never forgotten",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-06",
+   "title": "Handed to another team",
+   "does": "A French conversation goes to billing and back, and to a team that has nobody",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "It stays with the team it was handed to; a team with nobody is refused",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-07",
+   "title": "A 45-minute phone call",
+   "does": "A long call beside a second caller and a quiet colleague",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "The caller's agent stays online and gets no second call",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-08",
+   "title": "Back after three weeks",
+   "does": "A customer writes on a conversation solved long ago",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Their words open a new conversation that names the old one",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-09",
+   "title": "Card numbers, PINs and passwords",
+   "does": "Customers and agents type them in English, French and German",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "None is ever kept; order numbers stay readable",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-10",
+   "title": "Someone leaves the company",
+   "does": "Two chats and eight emails on the last day",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "All ten go back in line and reach a colleague",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-11",
+   "title": "Nobody can take it",
+   "does": "A language, a skill and a team that nobody has, and British English",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "The lead sees each one with its reason",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-12",
+   "title": "Fair turns",
+   "does": "40 emails while one of four people steps out and returns",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Everyone present gets the same share",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-13",
+   "title": "Three cities, one hour to answer",
+   "does": "Kigali, Tokyo with a holiday and New York on a Friday",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Every due time and elapsed minute matches the hand figures",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-14",
+   "title": "Delivered three times",
+   "does": "3,000 deliveries of 1,000 texts out of order, and a late email",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Each message is kept once and the late one is still answered",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-15",
+   "title": "The assistant when its answers change",
+   "does": "Arabic digits, British English, two hands on an answer, an answer removed in the middle",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "It answers right or passes to a person; nobody approves their own words",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-16",
+   "title": "A supervisor looks on",
+   "does": "An observer watches 200 conversations",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "Nobody is held up; a colleague's look still does",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-17",
+   "title": "A saved reply that closes",
+   "does": "A reply that solves the conversation while a new question arrives",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "It is sent in French and the conversation stays open",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-18",
+   "title": "An outage",
+   "does": "3,000 chats in a minute, 100 urgent, half the team drops off",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "The urgent ones are always first",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
+   "id": "CHT-19",
+   "title": "30,000 random moves",
+   "does": "Every step checked by a second, separate count",
+   "products": [
+    "lynkchat"
+   ],
+   "passes": "No customer waits while someone is free, and no message has two answers",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cht_more.test.ts; project doc claude/lynkomni-lynkchat-tasks.md"
+  },
+  {
    "id": "SRV-01",
    "title": "Global feedback programme",
    "does": "NPS and satisfaction surveys in 10 languages across regions, closing the loop into cases",

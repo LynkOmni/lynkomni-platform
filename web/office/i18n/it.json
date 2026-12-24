@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "ef231fdd65bc381385bf1c4aaa079134a7c28bea2a0b7f6a6cefd2220bc7a892",
+ "source_sha256": "dee859df079dd2df398a32f1919270d2c479d1a10d2c3e9c660e492676b600a1",
  "texts": {
   "of_act_cash": "Contanti ricevuti: {amount}",
   "of_act_created": "Aggiunto il {date}",
@@ -8427,6 +8427,16 @@
   "ca_words": "Quando interviene una persona",
   "ca_words_rule": "Quando un cliente usa una di queste parole, interviene una persona. Ogni lingua ha bisogno delle sue parole, separate da un punto e virgola.",
   "cc_rule_cht_assistant": "L'assistente risponde solo con risposte scritte dalla tua squadra e approvate da un responsabile. Quando non è sicuro, passa a una persona.",
-  "of_page_cht_assistant": "Risponde per primo"
+  "of_page_cht_assistant": "Risponde per primo",
+  "cc_follows": "Continua una conversazione precedente",
+  "cc_leave": "Ha lasciato il team",
+  "cc_masked": "Un numero di carta o un codice è stato nascosto.",
+  "cc_nobody": "Nessuno qui può ancora occuparsi di queste",
+  "cc_nobody_group": "Non c’è nessuno in questo team",
+  "cc_nobody_language": "Nessuno qui parla questa lingua",
+  "cc_nobody_rule": "Aggiunga qualcuno con la lingua o la competenza, oppure le passi a un altro team.",
+  "cc_nobody_skill": "Nessuno qui ha la competenza necessaria",
+  "cc_ok_left": "Fatto. Conversazioni tornate in coda: {n}.",
+  "cc_ok_newer": "Inviato. Nel frattempo il cliente ha scritto di nuovo. Ancora da rispondere: {n}."
  }
 }

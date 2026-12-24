@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "ef231fdd65bc381385bf1c4aaa079134a7c28bea2a0b7f6a6cefd2220bc7a892",
+ "source_sha256": "dee859df079dd2df398a32f1919270d2c479d1a10d2c3e9c660e492676b600a1",
  "texts": {
   "of_act_cash": "Otrzymana gotówka: {amount}",
   "of_act_created": "Dodano {date}",
@@ -8427,6 +8427,16 @@
   "ca_words": "Kiedy przejmuje osoba",
   "ca_words_rule": "Gdy klient użyje jednego z tych słów, przejmuje osoba. Każdy język potrzebuje własnych słów, oddzielonych średnikiem.",
   "cc_rule_cht_assistant": "Asystent odpowiada tylko odpowiedziami, które napisał Twój zespół i zatwierdził kierownik. Gdy nie ma pewności, przekazuje rozmowę osobie.",
-  "of_page_cht_assistant": "Odpowiada pierwszy"
+  "of_page_cht_assistant": "Odpowiada pierwszy",
+  "cc_follows": "Kontynuacja wcześniejszej rozmowy",
+  "cc_leave": "Nie jest już w zespole",
+  "cc_masked": "Ukryto numer karty lub kod.",
+  "cc_nobody": "Nikt tutaj nie może ich jeszcze przejąć",
+  "cc_nobody_group": "W tym zespole nikogo nie ma",
+  "cc_nobody_language": "Nikt tutaj nie mówi w tym języku",
+  "cc_nobody_rule": "Dodaj osobę z tym językiem lub umiejętnością albo przekaż je innemu zespołowi.",
+  "cc_nobody_skill": "Nikt tutaj nie ma potrzebnej umiejętności",
+  "cc_ok_left": "Gotowe. Rozmowy z powrotem w kolejce: {n}.",
+  "cc_ok_newer": "Wysłano. Klient w międzyczasie napisał ponownie. Do odpowiedzi zostało: {n}."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "ef231fdd65bc381385bf1c4aaa079134a7c28bea2a0b7f6a6cefd2220bc7a892",
+ "source_sha256": "dee859df079dd2df398a32f1919270d2c479d1a10d2c3e9c660e492676b600a1",
  "texts": {
   "of_act_cash": "Uang tunai diterima: {amount}",
   "of_act_created": "Ditambahkan pada {date}",
@@ -8427,6 +8427,16 @@
   "ca_words": "Kapan seseorang mengambil alih",
   "ca_words_rule": "Saat pelanggan memakai salah satu kata ini, seseorang mengambil alih. Setiap bahasa perlu katanya sendiri, dengan titik koma di antaranya.",
   "cc_rule_cht_assistant": "Asisten hanya menjawab dengan jawaban yang ditulis tim Anda dan disetujui seorang pimpinan. Saat tidak yakin, ia meneruskan ke seseorang.",
-  "of_page_cht_assistant": "Menjawab lebih dulu"
+  "of_page_cht_assistant": "Menjawab lebih dulu",
+  "cc_follows": "Lanjutan percakapan sebelumnya",
+  "cc_leave": "Sudah keluar dari tim",
+  "cc_masked": "Nomor kartu atau kode disembunyikan.",
+  "cc_nobody": "Belum ada yang bisa menangani ini di sini",
+  "cc_nobody_group": "Tidak ada orang di tim ini",
+  "cc_nobody_language": "Tidak ada yang berbicara bahasa ini di sini",
+  "cc_nobody_rule": "Tambahkan orang dengan bahasa atau keahlian itu, atau serahkan ke tim lain.",
+  "cc_nobody_skill": "Tidak ada yang punya keahlian yang diperlukan di sini",
+  "cc_ok_left": "Selesai. Percakapan yang kembali ke antrean: {n}.",
+  "cc_ok_newer": "Terkirim. Pelanggan menulis lagi sementara itu. Masih harus dijawab: {n}."
  }
 }

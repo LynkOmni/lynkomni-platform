@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "ef231fdd65bc381385bf1c4aaa079134a7c28bea2a0b7f6a6cefd2220bc7a892",
+ "source_sha256": "dee859df079dd2df398a32f1919270d2c479d1a10d2c3e9c660e492676b600a1",
  "texts": {
   "of_act_cash": "받은 현금: {amount}",
   "of_act_created": "{date}에 추가됨",
@@ -8427,6 +8427,16 @@
   "ca_words": "사람이 맡을 때",
   "ca_words_rule": "고객이 이 말 중 하나를 쓰면 사람이 맡습니다. 언어마다 세미콜론으로 나눈 고유한 말이 필요합니다.",
   "cc_rule_cht_assistant": "도우미는 팀이 쓰고 책임자가 승인한 답변으로만 답합니다. 확실하지 않으면 사람에게 넘깁니다.",
-  "of_page_cht_assistant": "먼저 답하기"
+  "of_page_cht_assistant": "먼저 답하기",
+  "cc_follows": "이전 대화에서 이어짐",
+  "cc_leave": "팀을 떠남",
+  "cc_masked": "카드 번호 또는 코드를 숨겼습니다.",
+  "cc_nobody": "아직 맡을 수 있는 사람이 없는 대화",
+  "cc_nobody_group": "이 팀에는 아무도 없습니다",
+  "cc_nobody_language": "이 언어를 하는 사람이 없습니다",
+  "cc_nobody_rule": "이 언어나 기술을 가진 사람을 추가하거나 다른 팀에 넘기세요.",
+  "cc_nobody_skill": "필요한 기술을 가진 사람이 없습니다",
+  "cc_ok_left": "완료했습니다. 대기열로 돌아간 대화: {n}.",
+  "cc_ok_newer": "보냈습니다. 그사이 고객이 다시 메시지를 보냈습니다. 아직 답할 메시지: {n}."
  }
 }

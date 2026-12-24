@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "ef231fdd65bc381385bf1c4aaa079134a7c28bea2a0b7f6a6cefd2220bc7a892",
+ "source_sha256": "dee859df079dd2df398a32f1919270d2c479d1a10d2c3e9c660e492676b600a1",
  "texts": {
   "of_act_cash": "受け取った現金: {amount}",
   "of_act_created": "{date} に追加",
@@ -8427,6 +8427,16 @@
   "ca_words": "人が引き継ぐとき",
   "ca_words_rule": "お客様がこれらの言葉のどれかを使うと、人が引き継ぎます。言語ごとに専用の言葉が必要で、セミコロンで区切ります。",
   "cc_rule_cht_assistant": "アシスタントは、チームが書き、責任者が承認した回答だけで答えます。確信がないときは、人に引き継ぎます。",
-  "of_page_cht_assistant": "最初に答える"
+  "of_page_cht_assistant": "最初に答える",
+  "cc_follows": "以前の会話の続き",
+  "cc_leave": "チームを離れた",
+  "cc_masked": "カード番号またはコードを隠しました。",
+  "cc_nobody": "対応できる人がまだいない会話",
+  "cc_nobody_group": "このチームには誰もいません",
+  "cc_nobody_language": "この言語を話せる人がいません",
+  "cc_nobody_rule": "この言語やスキルを持つ人を追加するか、別のチームに引き継いでください。",
+  "cc_nobody_skill": "必要なスキルを持つ人がいません",
+  "cc_ok_left": "完了しました。待ち列に戻った会話：{n}。",
+  "cc_ok_newer": "送信しました。その間にお客様から新しいメッセージが届きました。未回答：{n}。"
  }
 }

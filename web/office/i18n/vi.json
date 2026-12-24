@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "ef231fdd65bc381385bf1c4aaa079134a7c28bea2a0b7f6a6cefd2220bc7a892",
+ "source_sha256": "dee859df079dd2df398a32f1919270d2c479d1a10d2c3e9c660e492676b600a1",
  "texts": {
   "of_act_cash": "Tiền mặt đã nhận: {amount}",
   "of_act_created": "Đã thêm ngày {date}",
@@ -8427,6 +8427,16 @@
   "ca_words": "Khi nào một người tiếp nhận",
   "ca_words_rule": "Khi khách hàng dùng một trong những từ này, một người sẽ tiếp nhận. Mỗi ngôn ngữ cần những từ riêng, cách nhau bằng dấu chấm phẩy.",
   "cc_rule_cht_assistant": "Trợ lý chỉ trả lời bằng những câu trả lời do nhóm của bạn viết và một trưởng nhóm đã duyệt. Khi không chắc, nó chuyển cho một người.",
-  "of_page_cht_assistant": "Trả lời trước"
+  "of_page_cht_assistant": "Trả lời trước",
+  "cc_follows": "Tiếp nối một cuộc trò chuyện trước",
+  "cc_leave": "Đã rời nhóm",
+  "cc_masked": "Đã ẩn một số thẻ hoặc mã.",
+  "cc_nobody": "Chưa ai ở đây có thể nhận những cuộc này",
+  "cc_nobody_group": "Không có ai trong nhóm này",
+  "cc_nobody_language": "Không ai ở đây nói ngôn ngữ này",
+  "cc_nobody_rule": "Hãy thêm người biết ngôn ngữ hoặc có kỹ năng đó, hoặc chuyển cho nhóm khác.",
+  "cc_nobody_skill": "Không ai ở đây có kỹ năng cần thiết",
+  "cc_ok_left": "Xong. Cuộc trò chuyện quay lại hàng chờ: {n}.",
+  "cc_ok_newer": "Đã gửi. Trong lúc đó khách hàng lại viết. Còn phải trả lời: {n}."
  }
 }

@@ -45,7 +45,9 @@ export const caArticles = (desk: LiveService, base: string): CaArticles => ({ cu
 } });
 
 const CA_PAIRS = /^(ja|zh|th|lo|km|my)/;   // written without spaces: compared by pairs of letters
-const caPlain = (s: string): string => s.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim();
+/** Digits of every script as 0 to 9, so "2" typed in Arabic, Bengali or Hindi digits is still 2. */
+const caDigits = (s: string): string => s.replace(/\p{Nd}/gu, (ch) => { const p = ch.codePointAt(0)!, low = p & 15; return String(/\p{Nd}/u.test(String.fromCodePoint(p - low)) ? low : low - 6); });
+const caPlain = (s: string): string => caDigits(s.normalize("NFKC")).toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim();
 export function caTokens(s: string, lang: string): Set<string> {
   const p = caPlain(s); if (!CA_PAIRS.test(lang)) return new Set(p.split(" ").filter(Boolean));
   const c = [...p.replace(/ /g, "")]; return new Set(c.length < 2 ? c : c.slice(1).map((x, i) => c[i]! + x));
@@ -79,12 +81,14 @@ const caStale = (c: CaCard, lang: string, a: CaArticles | null): boolean => !!c.
 
 export class LiveChatAssist {
   draft: CaPack = { cards: [], words: {}, tests: [] }; live: CaLive | null = null; on = false; result: CaResult | null = null;
-  tracks = new Map<string, CaTrack>(); log: CaLog[] = []; private n = 0;
+  tracks = new Map<string, CaTrack>(); log: CaLog[] = []; private n = 0; /** Everyone who changed the draft since the last approval: none of them approves it. */ private hands = new Set<string>();
   constructor(private I: LiveInbox, private articles: CaArticles | null = null) {}
+  /** The language it answers in: the customer's own, or the same language without its region (en-GB is served by en). */
+  private L(c: { lang: string }): string { const w = this.live?.words, base = c.lang.split("-")[0]!; return w && !w[c.lang] && w[base] ? base : c.lang; }
   private role(who: string): string { return this.I.agent(who)?.role ?? ""; }
   private writes(who: string): boolean { return (AF.write as readonly string[]).includes(this.role(who)); }
   private leads(who: string): boolean { return (AF.approve as readonly string[]).includes(this.role(who)); }
-  private note(at: number, kind: CaLogKind, who: string, conv = "", card = "", why = ""): void { this.log.push({ at, kind, who, conv, card, why }); }
+  private note(at: number, kind: CaLogKind, who: string, conv = "", card = "", why = ""): void { if (kind === "answer_changed") this.hands.add(who); this.log.push({ at, kind, who, conv, card, why }); }
 
   // ---- what it may say -----------------------------------------------------------------------------------------------------------
   /** Writes or changes an answer in the draft; the version that is live does not change until the next approval. */
@@ -140,9 +144,9 @@ export class LiveChatAssist {
   approve(who: string, at: number): CaRes {
     if (!this.leads(who)) return { ok: false, why: "role" };
     if (!this.result?.passed || this.result.print !== caPrint(this.draft)) return { ok: false, why: "test_first" };
-    if (this.draft.cards.some((c) => c.by === who) || Object.values(this.draft.words).some((w) => w.by === who)) return { ok: false, why: "own" };
+    if (this.hands.has(who) || this.draft.cards.some((c) => c.by === who) || Object.values(this.draft.words).some((w) => w.by === who)) return { ok: false, why: "own" };
     this.live = { ...(JSON.parse(JSON.stringify(this.draft)) as CaPack), n: (this.live?.n ?? 0) + 1, print: this.result.print, approvedBy: who, at };
-    this.note(at, "approved", who, "", "", String(this.live.n)); return { ok: true };
+    this.hands.clear(); this.note(at, "approved", who, "", "", String(this.live.n)); return { ok: true };
   }
   /** Any lead stops it at once; it starts only with an approved version. Conversations it had go to people. */
   switchOn(on: boolean, who: string, at: number): CaRes {
@@ -165,7 +169,7 @@ export class LiveChatAssist {
     if (this.I.withPerson(conv, at) || this.tracks.get(conv)?.outcome === "handed_over") return { ok: false, why: "person_has_it" };
     const text = this.I.unanswered(conv).map((m) => m.text).join("\n"); if (!text.trim()) return { ok: false, why: "nothing" };
     const t = this.track(c, at); t.outcome = "open"; t.at = at;
-    const d = t.asked.length ? this.meant(c, t) : caDecide(this.live, text, c.lang, this.articles);
+    const d = t.asked.length ? this.meant(c, t) : caDecide(this.live, text, this.L(c), this.articles);
     if (d.do === "thanks") { if (t.answers) return this.helped(conv, true, at); return this.person(c, t, at, "unsure", false); }
     if (d.do === "person") return this.person(c, t, at, d.reason, d.urgent);
     if (t.answers >= AF.max_answers) return this.person(c, t, at, "limit", false);
@@ -177,27 +181,29 @@ export class LiveChatAssist {
   }
   /** The reply to "which one do you mean?": a number, or words that fit one of the answers it named better than the rest. It asks once, never twice. */
   private meant(c: Conversation, t: CaTrack): CaDecision {
-    const names = t.asked.map((id) => this.card(id)!), all = this.I.messages.filter((m) => m.conv === c.id), i = all.map((m) => m.author).lastIndexOf(IN_ASSISTANT);
-    const reply = all.slice(i + 1).filter((m) => m.fromCustomer).map((m) => m.text).join("\n"), asked = caTokens(reply, c.lang), first = caDecide({ cards: names, words: this.live!.words }, reply, c.lang, this.articles);
+    const names = t.asked.map((id) => this.card(id)).filter((x): x is CaCard => !!x?.texts[this.L(c)]), all = this.I.of(c.id), i = all.map((m) => m.author).lastIndexOf(IN_ASSISTANT);
+    const reply = all.slice(i + 1).filter((m) => m.fromCustomer).map((m) => m.text).join("\n"), asked = caTokens(reply, this.L(c)), first = caDecide({ cards: names, words: this.live!.words }, reply, this.L(c), this.articles);
     if (first.do === "person" && first.reason !== "unsure") return first;
+    if (names.length < t.asked.length) return { do: "person", reason: "unsure", urgent: false };   // an answer it named is gone since the last approval
     const k = Number(caPlain(reply)), one = Number.isInteger(k) && k >= 1 ? names[k - 1] : undefined;
-    const fit = names.map((x) => ({ x, n: Math.max(...[x.title, ...x.texts[c.lang]!.ask].map((a) => caMatch(reply, caTokens(a, c.lang), c.lang) + caMatch(a, asked, c.lang))) })).sort((a, b) => b.n - a.n);
+    const fit = names.map((x) => ({ x, n: Math.max(...[x.title, ...x.texts[this.L(c)]!.ask].map((a) => caMatch(reply, caTokens(a, this.L(c)), this.L(c)) + caMatch(a, asked, this.L(c)))) })).sort((a, b) => b.n - a.n);
     const pick = one ?? (fit[0]!.n >= AF.sure_bp && fit[0]!.n > (fit[1]?.n ?? 0) ? fit[0]!.x : undefined);
     if (!pick) return { do: "person", reason: "unsure", urgent: false };
-    return caStale(pick, c.lang, this.articles) ? { do: "person", reason: "out_of_date", urgent: false } : { do: "answer", card: pick.id, sure: 10000 };
+    return caStale(pick, this.L(c), this.articles) ? { do: "person", reason: "out_of_date", urgent: false } : { do: "answer", card: pick.id, sure: 10000 };
   }
   /** The customer taps one of the answers it asked about. */
   pick(conv: string, card: string, at: number): CaRes {
     const c = this.I.conv(conv), t = this.tracks.get(conv); if (!c || !t?.asked.includes(card)) return { ok: false, why: "missing" };
     if (!this.on || this.I.withPerson(conv, at) || t.outcome === "handed_over") return { ok: false, why: "person_has_it" };
-    return caStale(this.card(card)!, c.lang, this.articles) ? this.person(c, t, at, "out_of_date", false) : this.say(c, t, card, at, { do: "answer", card, sure: 10000 });
+    if (!this.card(card)?.texts[this.L(c)]) return this.person(c, t, at, "unsure", false);
+    return caStale(this.card(card)!, this.L(c), this.articles) ? this.person(c, t, at, "out_of_date", false) : this.say(c, t, card, at, { do: "answer", card, sure: 10000 });
   }
   private card(id: string): CaCard | undefined { return this.live?.cards.find((x) => x.id === id); }
-  private words(c: Conversation): CaWords | undefined { return this.live?.words[c.lang]; }
-  private greet(t: CaTrack): string { return t.answers || t.asked.length ? "" : `${this.live!.words[t.lang]!.hello}\n`; }
+  private words(c: Conversation): CaWords | undefined { return this.live?.words[this.L(c)]; }
+  private greet(t: CaTrack): string { return t.answers || t.asked.length ? "" : `${this.live!.words[this.L(t)]!.hello}\n`; }
   private say(c: Conversation, t: CaTrack, card: string, at: number, d: CaDecision): CaRes & { did?: CaDecision } {
     if (t.cards.includes(card)) return this.person(c, t, at, "repeated", false);
-    const r = this.I.assist(c.id, `${this.greet(t)}${this.card(card)!.texts[c.lang]!.answer}`, at, true); if (!r.ok) return r;
+    const r = this.I.assist(c.id, `${this.greet(t)}${this.card(card)!.texts[this.L(c)]!.answer}`, at, true); if (!r.ok) return r;
     t.cards.push(card); t.asked = []; t.answers++; t.at = at; this.note(at, "answered", IN_ASSISTANT, c.id, card); return { ok: true, id: r.id!, did: d };
   }
   private person(c: Conversation, t: CaTrack, at: number, reason: CaReason, urgent: boolean): CaRes & { did: CaDecision } {
@@ -229,10 +235,10 @@ export class LiveChatAssist {
   /** For a person on a conversation: the closest approved answers and what already happened. Only a suggestion: the person sends. */
   suggest(conv: string, who: string, at: number): CaSuggestion | null {
     const c = this.I.conv(conv), role = this.role(who); if (!c || !role || role === "observer") return null;
-    const p = this.live ?? this.draft, t = this.tracks.get(conv), open = this.I.unanswered(conv), last = this.I.messages.filter((m) => m.conv === conv && m.fromCustomer).at(-1);
-    const asked = caTokens(open.length ? open.map((m) => m.text).join("\n") : last?.text ?? "", c.lang);
-    const cards = p === this.live ? p.cards.filter((x) => x.texts[c.lang] && !caStale(x, c.lang, this.articles)).map((x) => ({ id: x.id, title: x.title, text: x.texts[c.lang]!.answer, sure: Math.max(0, ...x.texts[c.lang]!.ask.map((a) => caMatch(a, asked, c.lang))) })).filter((x) => x.sure * 2 >= AF.sure_bp).sort((a, b) => b.sure - a.sure || (a.id < b.id ? -1 : 1)).slice(0, 2) : [];
-    return { label: "suggestion", cards, waited: open.length ? at - open[0]!.at : 0, messages: this.I.messages.filter((m) => m.conv === conv && m.kind === "public").length, tried: (t?.cards ?? []).map((x) => this.card(x)?.title ?? "").filter(Boolean), reason: t?.reason ?? null };
+    const p = this.live ?? this.draft, t = this.tracks.get(conv), open = this.I.unanswered(conv), last = this.I.of(conv).filter((m) => m.fromCustomer).at(-1);
+    const asked = caTokens(open.length ? open.map((m) => m.text).join("\n") : last?.text ?? "", this.L(c));
+    const cards = p === this.live ? p.cards.filter((x) => x.texts[this.L(c)] && !caStale(x, this.L(c), this.articles)).map((x) => ({ id: x.id, title: x.title, text: x.texts[this.L(c)]!.answer, sure: Math.max(0, ...x.texts[this.L(c)]!.ask.map((a) => caMatch(a, asked, this.L(c)))) })).filter((x) => x.sure * 2 >= AF.sure_bp).sort((a, b) => b.sure - a.sure || (a.id < b.id ? -1 : 1)).slice(0, 2) : [];
+    return { label: "suggestion", cards, waited: open.length ? at - open[0]!.at : 0, messages: this.I.customerView(conv).length, tried: (t?.cards ?? []).map((x) => this.card(x)?.title ?? "").filter(Boolean), reason: t?.reason ?? null };
   }
   /** The person took a suggestion into their answer; sending stays the ordinary step. */
   use(conv: string, card: string, who: string, at: number): string | null {

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "ef231fdd65bc381385bf1c4aaa079134a7c28bea2a0b7f6a6cefd2220bc7a892",
+ "source_sha256": "dee859df079dd2df398a32f1919270d2c479d1a10d2c3e9c660e492676b600a1",
  "texts": {
   "of_act_cash": "Cash received: {amount}",
   "of_act_created": "Added on {date}",
@@ -8427,6 +8427,16 @@
   "ca_words": "When a person takes over",
   "ca_words_rule": "When a customer uses one of these words, a person takes over. Each language needs its own words, with a semicolon between them.",
   "cc_rule_cht_assistant": "The assistant answers only with answers your team wrote and a lead approved. When it is not sure, it passes to a person.",
-  "of_page_cht_assistant": "Answers first"
+  "of_page_cht_assistant": "Answers first",
+  "cc_follows": "Continues an earlier conversation",
+  "cc_leave": "Has left the team",
+  "cc_masked": "A card number or code was hidden.",
+  "cc_nobody": "Nobody here can take these yet",
+  "cc_nobody_group": "No one is in this team",
+  "cc_nobody_language": "No one here speaks this language",
+  "cc_nobody_rule": "Add someone with the language or skill, or hand them to another team.",
+  "cc_nobody_skill": "No one here has the skill it needs",
+  "cc_ok_left": "Done. Conversations back in line: {n}.",
+  "cc_ok_newer": "Sent. The customer wrote again meanwhile. Still to answer: {n}."
  }
 }
