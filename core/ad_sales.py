@@ -34,7 +34,7 @@ def problems(ad, countries, today):
     on = [countries[c] for c in ad["countries"] if c in countries]
     if not ad["countries"] or len(on) < len(ad["countries"]) or not all(c["on"] for c in on): out.append(["countries", "countries"])
     k = ad["category"]
-    if not k: out.append(["category", "category"])
+    if k not in R["about"] + CATS["blocked"] + CATS["age_sensitive"] + CATS["regulated"]: out.append(["category", "category"])
     elif k in CATS["blocked"] or any(k in c["blocked"] for c in on): out.append(["category", "never"])
     elif k in CATS["age_sensitive"] and not all(k in c["allowed"] for c in on): out.append(["category", "age"])
     elif k in CATS["regulated"] and any(c not in ad["licensed"] for c in ad["countries"]): out.append(["category", "licence"])

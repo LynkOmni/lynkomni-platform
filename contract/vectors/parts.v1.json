@@ -8549,7 +8549,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/adverts"
    ]
   },
   {
@@ -8580,7 +8581,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/adverts"
    ]
   },
   {
@@ -8662,7 +8664,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/adverts"
    ]
   },
   {
@@ -8756,7 +8759,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/adverts"
    ]
   },
   {
@@ -8787,7 +8791,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/adverts"
    ]
   },
   {
@@ -8946,7 +8951,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/adverts"
    ]
   },
   {
@@ -8977,7 +8983,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/adverts"
    ]
   },
   {
@@ -9008,7 +9015,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/adverts"
    ]
   },
   {
@@ -9039,7 +9047,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/adverts"
    ]
   },
   {
@@ -9070,7 +9079,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/adverts"
    ]
   },
   {
@@ -9101,7 +9111,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/adverts"
    ]
   },
   {
@@ -9192,7 +9203,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/adverts"
    ]
   },
   {
@@ -11226,6 +11238,7 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
+    "/external/business/adverts",
     "/external/business/orders"
    ]
   },
@@ -11253,6 +11266,7 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
+    "/external/business/adverts",
     "/external/business/orders"
    ]
   },
@@ -11280,6 +11294,7 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
+    "/external/business/adverts",
     "/external/business/orders"
    ]
   },
@@ -11541,6 +11556,7 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
+    "/external/business/adverts",
     "/external/business/orders"
    ]
   },
@@ -11580,6 +11596,7 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
+    "/external/business/adverts",
     "/external/business/orders"
    ]
   },
@@ -11607,6 +11624,7 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
+    "/external/business/adverts",
     "/external/business/orders"
    ]
   },
@@ -11634,6 +11652,7 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
+    "/external/business/adverts",
     "/external/business/orders"
    ]
   },
@@ -14313,7 +14332,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/adverts"
    ]
   },
   {
@@ -14448,6 +14468,7 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
+    "/external/business/adverts",
     "/external/business/orders"
    ]
   },
@@ -15472,7 +15493,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/adverts"
    ]
   },
   {
@@ -15499,6 +15521,7 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
+    "/external/business/adverts",
     "/external/business/orders"
    ]
   },
@@ -15530,7 +15553,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/adverts"
    ]
   },
   {
@@ -15557,6 +15581,7 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
+    "/external/business/adverts",
     "/external/business/orders"
    ]
   },
@@ -15588,7 +15613,8 @@
     "/business/audit",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/adverts"
    ]
   },
   {
@@ -15615,6 +15641,7 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
+    "/external/business/adverts",
     "/external/business/orders"
    ]
   },
@@ -15646,7 +15673,8 @@
     "/business/recycle-bin",
     "/business/team-inbox",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/adverts"
    ]
   },
   {
@@ -15673,6 +15701,7 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
+    "/external/business/adverts",
     "/external/business/orders"
    ]
   },
@@ -15818,7 +15847,8 @@
     "/business/recycle-bin",
     "/business/audit",
     "/business/urgent-messages",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/adverts"
    ]
   },
   {
@@ -15845,6 +15875,7 @@
     "/external/business/audit",
     "/external/business/urgent-messages",
     "/external/business/message-results",
+    "/external/business/adverts",
     "/external/business/orders"
    ]
   },
@@ -15876,7 +15907,8 @@
     "/business/recycle-bin",
     "/business/audit",
     "/business/team-inbox",
-    "/business/message-results"
+    "/business/message-results",
+    "/business/adverts"
    ]
   },
   {
@@ -15903,6 +15935,7 @@
     "/external/business/audit",
     "/external/business/team-inbox",
     "/external/business/message-results",
+    "/external/business/adverts",
     "/external/business/orders"
    ]
   },
@@ -15934,7 +15967,8 @@
     "/business/recycle-bin",
     "/business/audit",
     "/business/team-inbox",
-    "/business/urgent-messages"
+    "/business/urgent-messages",
+    "/business/adverts"
    ]
   },
   {
@@ -15961,6 +15995,67 @@
     "/external/business/audit",
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
+    "/external/business/adverts",
+    "/external/business/orders"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/business/adverts",
+   "trail": [
+    "/",
+    "/business",
+    "/business/adverts"
+   ],
+   "up": "/business",
+   "siblings": [
+    "/business/agent-earnings",
+    "/business/pickup-point",
+    "/business/automations",
+    "/business/daily-close",
+    "/business/devices",
+    "/business/money",
+    "/business/online-shop",
+    "/business/pay-links",
+    "/business/plans",
+    "/business/recovery",
+    "/business/settings",
+    "/business/team",
+    "/business/emulators",
+    "/business/calendar",
+    "/business/contacts",
+    "/business/recycle-bin",
+    "/business/audit",
+    "/business/team-inbox",
+    "/business/urgent-messages",
+    "/business/message-results"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/adverts",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/adverts"
+   ],
+   "up": "/external/business",
+   "siblings": [
+    "/external/business/money",
+    "/external/business/pay-links",
+    "/external/business/recovery",
+    "/external/business/automations",
+    "/external/business/plans",
+    "/external/business/team",
+    "/external/business/settings",
+    "/external/business/emulators",
+    "/external/business/calendar",
+    "/external/business/contacts",
+    "/external/business/recycle-bin",
+    "/external/business/audit",
+    "/external/business/team-inbox",
+    "/external/business/urgent-messages",
+    "/external/business/message-results",
     "/external/business/orders"
    ]
   },
@@ -16757,7 +16852,8 @@
     "/external/business/audit",
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
-    "/external/business/message-results"
+    "/external/business/message-results",
+    "/external/business/adverts"
    ]
   },
   {

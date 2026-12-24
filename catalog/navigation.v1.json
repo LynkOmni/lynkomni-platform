@@ -602,6 +602,10 @@
    {
     "screen": "message_results",
     "via": "tap"
+   },
+   {
+    "screen": "adverts",
+    "via": "tap"
    }
   ],
   "settings": [

@@ -433,6 +433,9 @@
   "message_wording": {
    "template": "settings"
   },
+  "adverts": {
+   "template": "list"
+  },
   "message_results": {
    "template": "report"
   },

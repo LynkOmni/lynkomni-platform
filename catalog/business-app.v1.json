@@ -1365,6 +1365,17 @@
    "path": "/business/message-results"
   },
   {
+   "id": "adverts",
+   "blueprint": "79.10 and 93.6 (build section 12)",
+   "items": [
+    "write",
+    "budget",
+    "results",
+    "invoices"
+   ],
+   "path": "/business/adverts"
+  },
+  {
    "id": "email_in",
    "blueprint": "71.7",
    "items": [

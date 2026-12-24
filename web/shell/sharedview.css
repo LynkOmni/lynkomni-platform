@@ -27,3 +27,5 @@
 .sv-field textarea { resize: vertical; }
 .sv-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
 .sv-addr { font-family: var(--font-mono, monospace); direction: ltr; unicode-bidi: isolate; text-align: start; }
+/* A business's own adverts (ts/src/adpagesview.ts): its boxes look like every other field. */
+.adp .sv-field input { min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: 400 15px var(--font-body); box-sizing: border-box; inline-size: 100%; min-inline-size: 0; }

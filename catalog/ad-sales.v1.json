@@ -14,6 +14,8 @@
   "sponsor": {"how": ["month"], "places": ["category_sponsor"]},
   "bookings": {"how": ["share"], "places": ["booking_listing"]}
  },
+ "about": ["food", "goods", "services", "travel", "other"],
+ "about_note": "What an advertiser can pick itself. Any other kind (money, health, alcohol, dating, diet) needs a licence or the country's own yes first, so LynkOmni's people set it up with the advertiser.",
  "not_sold": ["services_promoted"],
  "words": {"max": 90, "promises": ["guaranteed", "risk free", "risk-free", "100%", "no risk", "miracle"], "min_shout": 5, "phone_digits": 8},
  "days": {"longest": 365, "month": 30},

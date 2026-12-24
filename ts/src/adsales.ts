@@ -32,7 +32,7 @@ export function adProblems(a: AdPlan, countries: Record<string, AdCountry>, toda
   if (!a.places.length || a.places.some((p) => !asHas(st.places, p))) out.push(["places", "places"]);
   const on = a.countries.map((c) => countries[c]).filter((c): c is AdCountry => Boolean(c));
   if (!a.countries.length || on.length < a.countries.length || on.some((c) => !c.on)) out.push(["countries", "countries"]);
-  if (!k) out.push(["category", "category"]);
+  if (![AS_R.about, K.blocked, K.age_sensitive, K.regulated].some((l) => asHas(l, k))) out.push(["category", "category"]);
   else if (asHas(K.blocked, k) || on.some((c) => asHas(c.blocked, k))) out.push(["category", "never"]);
   else if (asHas(K.age_sensitive, k) && !on.every((c) => asHas(c.allowed, k))) out.push(["category", "age"]);
   else if (asHas(K.regulated, k) && a.countries.some((c) => !asHas(a.licensed, c))) out.push(["category", "licence"]);
