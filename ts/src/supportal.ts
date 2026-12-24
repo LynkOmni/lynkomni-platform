@@ -63,7 +63,7 @@ export class LiveSupplierPortal {
     return why ? { ok: false, why } : { ok: true };
   }
 
-  /** The same check for the supplier account (ts/src/supacclive.ts: catalogues, ship notices, invoices, auctions); logged like any other. */
+  /** The same check for the supplier account (catalogues, ship notices, invoices, auctions); logged like any other. */
   allowed(person: string, reg: string, right: SuRight, what: string, ref: string): SuRes { return this.may(person, reg, right, what, ref); }
   /** May this person of the business decide on what suppliers send? A refusal is logged. */
   staffMay(by: string, reg: string, what: string, ref: string): boolean { const ok = this.staff(by); this.note(by, reg, what, ref, ok); return ok; }
