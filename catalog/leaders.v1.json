@@ -1910,9 +1910,9 @@
     {
      "id": "hidden_backup",
      "leader": "Battery-powered hidden units",
-     "lynkomni": "Not yet: a second hidden tracker beside the first, with its battery watched",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "A second hidden tracker beside the first, with its battery watched",
+     "built": true,
+     "where": "ts/src/guardcare.ts and ts/src/guardview.ts (ts/test/guardcare.test.ts)"
     },
     {
      "id": "jamming",
@@ -1932,15 +1932,15 @@
      "id": "police_partnership",
      "leader": "A formal agreement with every UK police force and trained agents",
      "lynkomni": "An evidence pack the owner sends; agreements only through signed recovery and monitoring partners (ledger monitoring)",
-     "built": false,
-     "build_in": "7B"
+     "built": true,
+     "where": "ts/src/guardcare.ts evidence and ts/src/guardview.ts; the agreements themselves wait for a signed recovery or monitoring partner (ledger monitoring)"
     },
     {
      "id": "certification",
      "leader": "Insurer-approved product classes",
      "lynkomni": "Certified trackers come from their makers through LynkDriver; an insurer pack from the record",
-     "built": false,
-     "build_in": "7B"
+     "built": true,
+     "where": "ts/src/guardcare.ts evidence and ts/src/guardview.ts; the certificate itself comes with the maker's tracker"
     },
     {
      "id": "safe_stop",
@@ -1952,9 +1952,9 @@
     {
      "id": "rentals_keys",
      "leader": "Dealer and fleet products",
-     "lynkomni": "Not yet: rentals, driver sharing, curfews and driver identity",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Rentals, driver sharing, curfews and driver identity: the driver sees the trackers and limits first and agrees",
+     "built": true,
+     "where": "ts/src/guardcare.ts and ts/src/guardview.ts (ts/test/guardcare.test.ts): one named adult driver who agrees first, hours, area and speed limits"
     },
     {
      "id": "health",
@@ -1966,7 +1966,7 @@
     {
      "id": "anything_owned",
      "leader": "Cars, motorcycles, leisure vehicles, vans and farm machines",
-     "lynkomni": "Not yet: also tools, containers, cargo, boats and animals",
+     "lynkomni": "Tools, containers, cargo, boats and farm machines are built; animals need their area drawn on the map (LynkMap)",
      "built": false,
      "build_in": "7B"
     }

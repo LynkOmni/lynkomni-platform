@@ -253,8 +253,24 @@
    "rest_with": "its remaining ways (file import with column matching, remembered choices, copy, templates, many at once, quick create, keys, scanning, LynkAssist drafts) arrive in its home build section's real-use change"
   },
   "lynkguard": {
-   "built": [],
-   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+   "built": [
+    {
+     "way": "several_at_once",
+     "file": "ts/src/guardview.ts",
+     "marker": "new DataGrid(\"gd\""
+    },
+    {
+     "way": "paste",
+     "file": "ts/src/guardview.ts",
+     "marker": "new DataGrid(\"gd\""
+    },
+    {
+     "way": "send_and_export",
+     "file": "ts/src/officeview.ts",
+     "marker": "this.outRow(page, this.gd.draw(page))"
+    }
+   ],
+   "rest_with": "its remaining ways (file import with column matching, remembered choices, copy, templates, many at once, quick create, keys, scanning, LynkAssist drafts) arrive in its home build section's real-use change"
   },
   "lynkhr": {
    "built": [
