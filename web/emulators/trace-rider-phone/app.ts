@@ -109,7 +109,7 @@ function load(): string {
   const list = GATE.limited ? [] : round(), wait = list.flatMap((s) => s.weights.flatMap((_, i) => (LOADED(s, i + 1) || BOXES.where(s.id, i + 1).delivered ? [] : [label(s, i + 1)])));
   const samples = list.length ? [...wait, "LT-9000 1/1"] : [];
   return `${backLink()}<h2>${esc(t("trr_load"))}</h2>${note()}${S.msg ? noticeHtml(t, { level: "error", text: S.msg, field: "tLabel", how: t(S.msg === t("trr_held") ? "fd_ask_manager" : "fd_type_again") }) : ""}
-    <label class="codebox">${esc(t("trr_label"))}<input id="tLabel" class="tlabel" data-field="label" value="${esc(S.label)}" placeholder="LT-2041 1/2" autocomplete="off" autocapitalize="characters"></label>
+    <label class="codebox">${esc(t("trr_label"))}<input id="tLabel" class="tlabel" aria-label="${esc(t("trr_label"))}" data-field="label" value="${esc(S.label)}" placeholder="LT-2041 1/2" autocomplete="off" autocapitalize="characters"></label>
     <button class="primary" data-act="read" ${S.label.trim() ? "" : "disabled"}>${icon("ui-receipt")}${esc(t("trr_check"))}</button>
     ${samples.length ? `<p class="hint">${esc(t("ad_sample"))}:</p><div class="tsamples" role="group" aria-label="${esc(t("ad_sample"))}">${samples.map((x) => `<button class="secondary" data-act="sample:${esc(x)}">${esc(x)}</button>`).join("")}</div>` : ""}
     ${list.length ? `<ul class="tlist" data-order="fixed" data-why="steps">${list.map((s) => `<li><strong>${esc(s.ref)}</strong><span>${s.weights.map((_, i) => `${LOADED(s, i + 1) ? icon("ui-check") : ""}${esc(t("trr_piece", { n: i + 1 }))}: ${esc(t(LOADED(s, i + 1) ? "trr_loaded" : "trr_not_loaded"))}`).join("<br>")}</span></li>`).join("")}</ul>` : `<p class="note">${esc(t("trr_empty"))}</p>`}`;
@@ -130,7 +130,7 @@ function detail(s: TrShipment): string {
   const ready = S.typed.length === 6 && !(x.cash && !x.paid) && (!sealed || Boolean(S.seal.trim()));
   if (locked) S.msg = t("trr_why_locked");
   return `${head}${S.msg ? noticeHtml(t, { level: "error", text: S.msg, field: "tCode", how: t(locked ? "fd_ask_manager" : "fd_type_again") }) : ""}${due}
-    ${sealed ? `<label class="codebox">${esc(t("trr_seal", { n: 1 }))}<input id="tSeal" class="tlabel" data-field="seal" value="${esc(S.seal)}" placeholder="SL-1234" autocomplete="off"></label><p class="hint">${esc(t("ad_sample"))}: ${esc(sealed)}</p>` : ""}
+    ${sealed ? `<label class="codebox">${esc(t("trr_seal", { n: 1 }))}<input id="tSeal" class="tlabel" aria-label="${esc(t("trr_seal", { n: 1 }))}" data-field="seal" value="${esc(S.seal)}" placeholder="SL-1234" autocomplete="off"></label><p class="hint">${esc(t("ad_sample"))}: ${esc(sealed)}</p>` : ""}
     <label class="codebox">${esc(t("trr_code"))}<input id="tCode" inputmode="numeric" maxlength="6" data-sensitive data-field="code" value="${esc(S.typed)}" autocomplete="off"></label>
     ${x.cash && !x.paid ? `<p class="note">${esc(t("trr_pay_first"))}</p>` : ""}<button class="primary" data-act="hand" ${ready && !locked ? "" : `disabled data-why="${esc(t(x.cash && !x.paid ? "trr_pay_first" : "trr_code"))}"`}>${esc(t("trr_hand"))}</button><p class="hint">${esc(t("ad_sample"))}: ${esc(x.code)}</p>
     <button class="secondary" data-act="failing">${esc(t("trr_fail"))}</button>`;
