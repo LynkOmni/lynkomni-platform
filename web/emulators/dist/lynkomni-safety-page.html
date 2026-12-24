@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-TM8UzYBsLSonMF98BQM0E4GmiRGDXOxN5xmNUF+aDPQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-elZOVdEWX8YXp5pq5HnvZ7/OB3hZn/DzlMgMFSY+QH8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Safety Page</title>
 <meta name="description" content="Interactive emulator of the safety page: one report form for everything, danger first, and decisions explained with a way to ask for another look.">
@@ -6095,8 +6095,9 @@ function lnHtml(l, t, esc) {
     <div class="ln-nav" data-order="fixed" data-why="steps">${last ? `<button type="button" class="dsh-secondary" data-act="dsh:learn:again">${esc(t("ln_again"))}</button><button type="button" class="dsh-primary" data-act="dsh:close">${esc(t("ln_finish"))}</button>`
         : `${l.at === 0 ? "" : `<button type="button" class="dsh-secondary" data-act="dsh:learn:back">${esc(t("ln_back"))}</button>`}<button type="button" class="dsh-primary" data-act="dsh:learn:next"${asks && l.picked === null ? ` disabled data-why="${esc(t("ln_answer_first"))}"` : ""}>${esc(t("ln_next"))}</button>`}</div></aside>`;
 }
-let marked;
-function lnClear() { marked?.classList.remove("mo-found"); marked = undefined; }
+const marked = [];
+function lnClear() { for (const e of marked.splice(0))
+    e.classList.remove("mo-found"); }
 function lnShow(root, el) {
     lnClear();
     const scrim = root.querySelector(".dsh-scrim");
@@ -6107,7 +6108,7 @@ function lnShow(root, el) {
         return;
     el.scrollIntoView({ block: "center", inline: "nearest" });
     el.classList.add("mo-found");
-    marked = el;
+    marked.push(el);
     const r = root.getBoundingClientRect(), e = el.getBoundingClientRect();
     scrim.classList.toggle("ln-top", e.top + e.height / 2 > r.top + r.height / 2);
 }
