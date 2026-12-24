@@ -87,7 +87,13 @@ public enum Tokens {
         "status-neutral-text": 0xFF3F3F46,
         "ad-label-bg": 0xFFF4F4F5,
         "ad-label-text": 0xFF3F3F46,
-        "on-brand-hover": 0xFFFFFFFF
+        "on-brand-hover": 0xFFFFFFFF,
+        "chat-own-bg": 0xFFE6DDFF,
+        "chat-own-text": 0xFF18181B,
+        "chat-other-bg": 0xFFFFFFFF,
+        "chat-other-border": 0xFFE4E4E7,
+        "chat-line": 0xFF5B33D6,
+        "chat-line-rule": 0xFFB9A6FF
     ]
     public static let dark: [String: UInt32] = [
         "vcard-hub-bg": 0xFF0C2470,
@@ -175,7 +181,13 @@ public enum Tokens {
         "status-neutral-text": 0xFFD4D4D8,
         "ad-label-bg": 0xFF27272A,
         "ad-label-text": 0xFFD4D4D8,
-        "on-brand-hover": 0xFF18181B
+        "on-brand-hover": 0xFF18181B,
+        "chat-own-bg": 0xFF352A6B,
+        "chat-own-text": 0xFFFFFFFF,
+        "chat-other-bg": 0xFF27272A,
+        "chat-other-border": 0xFF3F3F46,
+        "chat-line": 0xFFC4B5FD,
+        "chat-line-rule": 0xFF6A5CA8
     ]
     public static let contrastLight: [String: UInt32] = [
         "vcard-hub-bg": 0xFF0C2470,
@@ -263,7 +275,13 @@ public enum Tokens {
         "status-neutral-text": 0xFF3F3F46,
         "ad-label-bg": 0xFFF4F4F5,
         "ad-label-text": 0xFF3F3F46,
-        "on-brand-hover": 0xFFFFFFFF
+        "on-brand-hover": 0xFFFFFFFF,
+        "chat-own-bg": 0xFFE6DDFF,
+        "chat-own-text": 0xFF000000,
+        "chat-other-bg": 0xFFFFFFFF,
+        "chat-other-border": 0xFF000000,
+        "chat-line": 0xFF4C1D95,
+        "chat-line-rule": 0xFF4C1D95
     ]
     public static let contrastDark: [String: UInt32] = [
         "vcard-hub-bg": 0xFF0C2470,
@@ -351,7 +369,13 @@ public enum Tokens {
         "status-neutral-text": 0xFFD4D4D8,
         "ad-label-bg": 0xFF27272A,
         "ad-label-text": 0xFFD4D4D8,
-        "on-brand-hover": 0xFF000000
+        "on-brand-hover": 0xFF000000,
+        "chat-own-bg": 0xFF352A6B,
+        "chat-own-text": 0xFFFFFFFF,
+        "chat-other-bg": 0xFF000000,
+        "chat-other-border": 0xFFFFFFFF,
+        "chat-line": 0xFFC4B5FD,
+        "chat-line-rule": 0xFFC4B5FD
     ]
     public static let states: [String: (label: String, icon: String, tone: String)] = [
         "queued": ("Queued", "clock", "neutral"),

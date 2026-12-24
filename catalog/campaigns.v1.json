@@ -22,7 +22,7 @@
   "closed": []
  },
  "suppressions": ["unsubscribed", "hard_bounce", "soft_bounces", "complaint", "do_not_contact"],
- "skip_reasons": ["no_consent", "unsubscribed", "hard_bounce", "soft_bounces", "complaint", "do_not_contact", "cap", "no_address", "goal_met", "exited"],
+ "skip_reasons": ["no_consent", "unsubscribed", "hard_bounce", "soft_bounces", "complaint", "do_not_contact", "cap", "no_address", "goal_met", "exited", "same_person"],
  "bounces": {"soft_limit": 3, "soft_days": 30},
  "caps": {"days": 7, "per_channel": {"email": 3, "text": 2, "in_app": 5}, "all_channels": 6},
  "test": {"max_recipients": 10},
@@ -39,9 +39,77 @@
   "max_paths": 20,
   "exit_always": ["unsubscribed", "hard_bounce", "complaint", "do_not_contact"]
  },
- "experiment": {"min_share_bp": 500, "holdout_max_bp": 5000},
+ "experiment": {"min_share_bp": 500, "holdout_max_bp": 5000, "min_people": 100},
+ "guard": {"min_sent": 100, "hard_bounce_bp": 500, "complaint_bp": 30, "rule": "A live campaign pauses itself when its sending domain loses a record, or once at least min_sent messages went and more than the hard bounce or complaint share came back. A person looks into it and resumes it; the count then starts again."},
  "domains": {"states": ["pending", "verified", "failed"], "records": ["spf", "dkim", "dmarc"]},
  "attribution": {"models": ["first_touch", "last_touch", "linear"], "window_days": 30, "label": "view"},
- "log": ["built", "tested", "sent_for_review", "approved", "sent_back", "launched", "paused", "resumed", "closed", "sent", "skipped", "opened", "clicked", "bounced", "complained", "unsubscribed", "goal", "exited", "lead", "domain"],
- "limits": {"max_audience": 1000000}
+ "log": ["built", "tested", "sent_for_review", "approved", "sent_back", "launched", "paused", "resumed", "closed", "sent", "skipped", "opened", "clicked", "bounced", "complained", "unsubscribed", "goal", "exited", "lead", "domain", "resubscribed"],
+ "limits": {"max_audience": 1000000},
+ "timing": {
+  "choices": [
+   "now",
+   "best"
+  ],
+  "quiet_start_hour": 21,
+  "quiet_end_hour": 8,
+  "default_hour": 10,
+  "own_min_events": 5,
+  "group_min_events": 30,
+  "group_min_people": 5,
+  "history_days": 90,
+  "events": [
+   "opened",
+   "clicked",
+   "replied"
+  ],
+  "compare_every": 10,
+  "compare_min": 100,
+  "label": "suggestion",
+  "rule": "No marketing message goes out in a person's quiet hours, by their own local time; it waits for their morning. Best time is a suggestion the builder may choose for a draft: each person's own usual hour once they have enough history, otherwise their country and language group's (never a group under its smallest number of people), otherwise the default hour. It never waits more than a day. Every tenth person is sent at once, so the result can be compared; too few people is said, never judged. Consent, suppressions and caps are checked again at the moment of sending."
+ },
+ "fatigue": {
+  "days": 28,
+  "min_sent": 4,
+  "quiet_cap": 1,
+  "low_bp": 2500,
+  "low_cap": 2,
+  "rule": "A person who opened nothing of the last messages gets at most one a week on that channel, and one who rarely opens at most two. It is a suggestion an owner or manager switches on, and it only ever lowers the business's own cap."
+ },
+ "delivery": {
+  "channels": {
+   "email": "campaign_email",
+   "text": "campaign_text",
+   "in_app": null
+  },
+  "states": [
+   "queued",
+   "sent",
+   "accepted",
+   "confirmed",
+   "failed"
+  ],
+  "retry_minutes": [
+   5,
+   30,
+   120,
+   720
+  ],
+  "lookup_minutes": 10,
+  "per_minute": {
+   "email": 600,
+   "text": 60,
+   "in_app": 600
+  },
+  "notices": [
+   "delivered",
+   "hard_bounce",
+   "soft_bounce",
+   "complaint",
+   "unsubscribed",
+   "opened",
+   "clicked",
+   "replied"
+  ],
+  "rule": "A campaign is launched only when every channel it uses is signed in the business's country; in-app messages need no partner. Each message goes to the main partner once, under its own number. If the partner refuses it for now, the spare takes it; if its answer never came, the message is looked up first and never handed to the spare, so nobody is messaged twice. Only the partner's signed notice makes it confirmed or failed, once, whatever order notices arrive in. A person who withdraws while a message waits never gets it. An address is kept here only until the partner has the message. The business pays the partner's price."
+ }
 }

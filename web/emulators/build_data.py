@@ -41,12 +41,17 @@ def imported_modules(emulator):
     return set(re.findall(r'^import\s+(?!type\b)[^;]*?from\s+"[./]*(?:ts/src/)?([a-z]+)\.js";', imported_sources(emulator), re.M))
 
 
+# Pages that draw a chat only in their later part (LynkChat's team inbox in the owner's browser; ts/src/later.ts): the chat's words
+# and the two profile pictures travel with them too, although the first part never names the chat.
+LATE_CHAT = ("owner-web",)
+
+
 def shared_folders(emulator):
     with open(os.path.join(ROOT, "web", "emulators", emulator, "app.ts"), encoding="utf-8") as f:
         src = f.read()
     mods = imported_modules(emulator)
     deep = [folder for module, folder in DEEP_WORDS if module in mods]
-    return list(dict.fromkeys([folder for module, folder in SHARED_WORDS if module in src and os.path.isdir(os.path.join(ROOT, folder))] + deep))
+    return list(dict.fromkeys([folder for module, folder in SHARED_WORDS if module in src and os.path.isdir(os.path.join(ROOT, folder))] + deep + ([os.path.join("web", "chat")] if emulator in LATE_CHAT else [])))
 
 
 def _packs(base):
@@ -229,6 +234,22 @@ def brand_places():
         out[sid] = [{"asset": c["asset"], "minWidthPx": c.get("minWidthPx", 0),
                      **{th: svg(brand.asset(c["asset"], "mono" if s.get("colour") == "mono" else th).path) for th in ("light", "dark")}} for c in s["choose"]]
     return out
+
+
+def identity_pictures():
+    """The two profile pictures a chat shows (CHAT IDENTITY, blueprint 119), from the brand places assistant-profile-picture and
+    support-profile-picture: the full and the small-size drawing of each, LynkSupport's in both themes. The size at which the
+    small one takes over is worked out by the brand module, so the screen never decides it."""
+    def small_until(sid):
+        sizes = sorted(brand.surface(sid)["sizesPx"])
+        return max([z for z in sizes if brand.picture(sid, "light", z).small] or [0])
+    a, sp = "assistant-profile-picture", "support-profile-picture"
+    big = max(brand.surface(a)["sizesPx"])
+    tiny = min(brand.surface(a)["sizesPx"])
+    return {"assistant": {"full": svg(brand.picture(a, "light", big).path), "small": svg(brand.picture(a, "light", tiny).path),
+                          "smallAtOrBelowPx": brand.manifest()["pictures"]["smallAtOrBelowPx"], "name": brand.picture(a, "light", big).accessible_name},
+            "support": {**{th: {"full": svg(brand.picture(sp, th, big).path), "small": svg(brand.picture(sp, th, tiny).path)} for th in ("light", "dark")},
+                        "smallAtOrBelowPx": small_until(sp), "name": brand.picture(sp, "light", big).accessible_name}}
 
 
 def entitlement(family, tier):
@@ -466,7 +487,7 @@ def site():
     return {"site": {"open": open_, "counts": counts, "recommended": reg["recommended_tier"]["tier"], "yearlyMonths": billing.YEARLY_MONTHS, "suite": suite, "chart": chart, "products": out, "groups": [{"id": g["id"], "label": g["label_key"], "families": g["families"]} for g in groups],
                      "pages": [{k: v for k, v in p.items() if k in ("url", "kind", "title_key", "description_key", "breadcrumb", "langs")} for p in pages if p["breadcrumb"][-1] in built],
                      "planned": sorted(p["breadcrumb"][-1] for p in pages if p["breadcrumb"][-1] not in built),
-                     "gone": _gone_paths(), "solutions": reg["solutions"]["pages"], "contacts": _site_contacts(), "apis": _api_families(), "finder": _plan_finder(), "track": _track_numbers(), "api": {"prices": dict(billing.API_PRICES), "free": dict(billing.API_FREE_MONTHLY), "discount_bps": billing.API_BUSINESS_DISCOUNT_BPS, "family": "lynkdev", "discount_tier": "business"}, "sales": {k: reg["sales"][k] for k in ("larger_buyer", "hand_over_page", "next_pages")},
+                     "gone": _gone_paths(), "solutions": reg["solutions"]["pages"], "contacts": _site_contacts(), "apis": _api_families(), "finder": _plan_finder(), "track": _track_numbers(), "deliveryShareBps": billing.SERVICE_FEES["delivery_share_bps"], "api": {"prices": dict(billing.API_PRICES), "free": dict(billing.API_FREE_MONTHLY), "discount_bps": billing.API_BUSINESS_DISCOUNT_BPS, "family": "lynkdev", "discount_tier": "business"}, "sales": {k: reg["sales"][k] for k in ("larger_buyer", "hand_over_page", "next_pages")},
                      "storage": _storage_lite()}}
 
 
@@ -542,7 +563,9 @@ def main(emulator):
                   "receipt": svg(brand.for_surface("receipt-header", "light", printing=True).path),
                   "places": brand_places(),
                   # the browser tab icon (brand surface "favicon"): the light-theme emblem for light browsers, the dark-theme emblem for dark ones
-                  "favicon": {th: svg(brand.for_surface("favicon", th).path) for th in ("light", "dark")}},
+                  "favicon": {th: svg(brand.for_surface("favicon", th).path) for th in ("light", "dark")},
+                  # LynkAssist's and LynkSupport's profile pictures, on the pages that draw a chat (CHAT IDENTITY, blueprint 119)
+                  **({"identity": identity_pictures()} if imports_part(emulator, "chatview.ts") or emulator in LATE_CHAT else {})},
         "pictures": {"offLight": svg(pic["light"].path), "offDark": svg(pic["dark"].path), "offAlt": pic["light"].alt,
                      # the LynkLetter picture fills the newsletter box of the main footer (no empty space), on pages that draw it
                      **({"newsLight": svg(visuals.get("spot-newsletter", "light").path), "newsDark": svg(visuals.get("spot-newsletter", "dark").path)} if "footer" in imported_modules(emulator) else {})},

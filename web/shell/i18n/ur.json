@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "9d7b6da162078c654a188c97e5e02a98ba369171cdf4e89fc265b9c0632f092a",
+ "source_sha256": "869188cfbe695042857daf7fd12af87061cd6777bc9a6bfb86b9de646e3618d6",
  "texts": {
   "account_menu": "اکاؤنٹ",
   "action_add": "پہلا شامل کریں",
@@ -1469,6 +1469,7 @@
   "emk_em_motion_driver_phone": "ڈرائیور ایپ",
   "emk_em_motion_dispatch_desk": "ڈسپیچ ڈیسک",
   "emk_em_sentry_control_room": "کنٹرول روم",
-  "emk_em_motion_tracker_phone": "ٹریکر ایپ"
+  "emk_em_motion_tracker_phone": "ٹریکر ایپ",
+  "emk_em_motion_map": "نقشہ ایپ"
  }
 }

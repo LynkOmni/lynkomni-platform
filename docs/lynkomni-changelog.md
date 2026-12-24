@@ -2,6 +2,43 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.286.0 (2026-12-24)
+CHAT IDENTITY: the LynkAssist picture, the LynkSupport emblem and agent lines (owner approved 24 December 2026; master blueprint section 119; by Lynk Build M).
+- An update to how LynkChat looks and names who is speaking. Nothing of the chat's rules or functions changed.
+- LynkAssist has its own profile picture, Neural Link, with a small-size version for 24 px and below. Live chat with a person is LynkSupport, with the LynkOmni emblem (each theme its own) and the verified mark. Both come from @lynkomni/icons 1.16.0, built there from the locked emblem, and are asked for by place: `assistant-profile-picture` and `support-profile-picture`.
+- One size for both pictures in each place: 48 px in the chat list, 44 px in the chat header, 28 px beside a message.
+- Every agent message says who wrote it: "Ama · LynkSupport", and "Grace · LynkSupport · Supervisor" for a supervisor. Display names only, and never a photo. The header says who is on now.
+- Joining, passing on, the place in line, a shift ending and leaving show as centred violet lines with a small icon, with no card, and stay in the conversation.
+- Message colours are balanced in both themes: the person's own message is soft violet, everyone else's is the plain surface with a border, and Send is the only solid violet. They are six new design tokens.
+- 18 new words in all 51 language packs. LynkSupport joins the list of names that are never translated.
+- On screen now: the Business app, the account site's Messages and the support page. The website's chat button, emails, LynkKiosk and the staff desk follow in their sections (build table 119.10).
+- Fixed on the way: on a phone the chat's action buttons took three rows and left the conversation almost no room; they are now one row that scrolls sideways, the conversation always keeps room of its own, and it rests on the newest message. The support page's "typing" sign for a helper now shows.
+- Also vendored with icons 1.16.0: LynkMap's product mark and the map and navigation icons (icons 1.15.0, Lynk Build E), and three new icons for the lines (joined, passed on, waiting).
+- Everything is a draft design until the designer signs off.
+
+## v0.285.1 (2026-12-24)
+French wording (Lynk Build M, translation testing).
+- 18 French texts brought to the glossary across eight packs: a plan is "formule", a manager is "responsable", chat is "discussion", and Internet takes a capital.
+
+## v0.285.0 (2026-12-24)
+LynkMotion map (pull request #440, lane M4, section 7B; merged in train 6 of 24 December).
+- The vehicles and the workers on shift on a map to scale, with trips to replay, zones, and a list of who looked, in all 51 languages.
+
+## v0.284.0 (2026-12-24)
+LynkAssist reads documents and suggests (pull request #438, lane M5, enterprise step 11; merged in train 6 of 24 December).
+- LynkAssist suggests the account for a bill, the invoice a payment settles, the terms in a contract, a forecast with its range, and unusual figures. Nothing changes until a person confirms. Johnny's AST-01B passed.
+- Fixed on the way: LynkAcc's dashboard broke an amount over two lines in Arabic.
+
+## v0.283.0 (2026-12-24)
+LynkMarket, Delivery and three Solutions pages on the website (pull request #436, lane M1, section 5; merged in train 6 of 24 December).
+- The website has LynkMarket (/marketplace) and Delivery (/marketplace/delivery), which says who delivers, how the hand-over code works and who pays what. Both say "Coming to your country soon." until they open.
+- New Solutions pages: schools, public bodies and large organisations.
+
+## v0.282.1 (2026-12-24)
+Account page speed and French wording (train 5; lane M2's fix from pull requests #427 to #429, and Lynk Build M).
+- The account page lays out the cards below the screen only when they come near it, so the first tap answers sooner. The speed check had measured 135 ms against its 120 ms limit on one run.
+- Three French office texts corrected in the translation testing.
+
 ## v0.282.0 (2026-12-23)
 LynkMotion tracker phone (pull request #434, lane M4, section 7B; merged in train 4 of 23 December).
 - A worker's own phone can be the tracker, only after they agree and only during their shift, with sharing stopped in one tap, in all 51 languages.

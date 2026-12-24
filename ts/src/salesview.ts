@@ -28,6 +28,7 @@ export const SALES_PAGES = ["so_orders", "so_credit", "acc_taxcodes", "so_cpq"] 
 const soEsc = (s: unknown): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const soFrac = (n: number, per: number, digits: number): string => { const w = Math.trunc(n / per), f = Math.abs(n % per); return f === 0 ? String(w) : `${n < 0 && w === 0 ? "-" : ""}${w}.${String(f).padStart(digits, "0").replace(/0+$/, "")}`; };
 const soQtyText = (q: number): string => soFrac(q, 1000, 3);
+const soWords = (v: string): string[] => v.split(/[,\s]+/).map((x) => x.trim()).filter(Boolean);
 const soPct = (bp: number): string => soFrac(bp, 100, 2);
 
 export class SalesView {
@@ -39,7 +40,7 @@ export class SalesView {
   cpq: LiveCPQ; signer: LiveSign;
   book = { name: "", from: "", to: "" }; bund = { name: "", disc: "" }; giveTo = { customer: "", book: "" };
   bq = { bundle: "", count: "1", opts: [] as string[] }; sg = { signers: "", level: "identity_checked" };
-  qCustomer = ""; ret = { line: "0", qty: "1", condition: "good", reason: "not_needed" };
+  qCustomer = ""; ret = { line: "0", qty: "1", condition: "good", reason: "not_needed", ids: "" }; private sending: Record<string, string> = {};
   constructor(private c: SalesCtx) {
     this.sales = new LiveSales(ACC_PEOPLE, c.books(), this.stock, this.tax, () => this.c.today);
     this.cpq = new LiveCPQ((sku) => this.stock.items.some((i) => i.sku === sku), (sku) => this.sales.price(sku)?.price);
@@ -130,10 +131,11 @@ export class SalesView {
     const orders = S.orders.slice().reverse().map((o) => [`<span class="of-nowrap">${soEsc(o.no)}</span>`, soEsc(o.customer), soEsc(this.t(`so_o_${o.state}`)) + (o.holdWhy.length && o.state === "credit_hold" ? ` · ${soEsc(o.holdWhy.map((h) => this.t(`so_hold_${h}`)).join(", "))}` : ""), soEsc(String(soQtyText(S.backorders(o)))), this.orderActs(o)]);
     const invoices = S.invoices.slice().reverse().map((iv) => { const it = this.c.books().findItem("1100", S.profile(iv.customer)?.payer ?? iv.customer, iv.no); return [`<span class="of-nowrap">${soEsc(iv.no)}</span>`, soEsc(iv.customer), soEsc(this.money(iv.total)), soEsc(iv.due), soEsc(this.money(it?.open ?? 0)), `<span class="acl-acts">${this.btn(`retopen:${iv.no}`, "so_return", "link")}${this.btn(`trail:${iv.no}`, "so_trail", "link")}</span>`]; });
     const release = this.open.startsWith("release:") ? `<section class="of-form"><h2>${soEsc(this.t("so_release_title", { no: this.open.slice(8) }))}</h2><label class="of-field" for="soRelWhy"><span>${soEsc(this.t("so_f_reason"))}</span><input id="soRelWhy" data-in="of:so:releasewhy" autocomplete="off" value="${soEsc(this.releaseWhy)}" placeholder="${soEsc(this.t("of_grid_eg", { x: this.t("so_hint_release") }))}"></label><p class="note">${soEsc(this.t("so_release_rule"))}</p><div class="acl-acts">${this.btn(`release:${this.open.slice(8)}`, "so_release", "primary")}${this.btn("close", "crl_cancel")}</div></section>` : "";
+    const sendForm = this.open.startsWith("send:") ? this.sendForm(this.open.slice(5)) : "";
     const retForm = this.open.startsWith("return:") ? this.returnForm(this.open.slice(7)) : "";
     const trail = this.open.startsWith("trail:") ? this.trailHtml(this.open.slice(6)) : "";
     const signForm = this.open.startsWith("sign:") ? this.signForm(this.open.slice(5)) : "";
-    return `${this.top("so_orders")}${release}${retForm}${trail}${signForm}${form}${this.bundleQuoteForm(customers)}
+    return `${this.top("so_orders")}${release}${sendForm}${retForm}${trail}${signForm}${form}${this.bundleQuoteForm(customers)}
       <h2>${soEsc(this.t("so_quotes"))}</h2>${quotes.length ? this.table(["so_col_no", "so_f_customer", "of_net", "so_f_disc", "of_col_state", "of_col_action"], quotes) : `<p class="note">${soEsc(this.t("so_none"))}</p>`}
       <h2>${soEsc(this.t("so_orders_h"))}</h2>${orders.length ? this.table(["so_col_no", "so_f_customer", "of_col_state", "so_col_backorder", "of_col_action"], orders) : `<p class="note">${soEsc(this.t("so_none"))}</p>`}
       <h2>${soEsc(this.t("so_invoices_h"))}</h2>${invoices.length ? `${this.table(["so_col_no", "so_f_customer", "of_total", "acl_f_due", "so_col_open", "of_col_action"], invoices)}${outputsHtml((k) => this.t(k), soEsc, "of:so:out:so_orders")}` : `<p class="note">${soEsc(this.t("so_none"))}</p>`}`;
@@ -168,14 +170,28 @@ export class SalesView {
       <div class="acl-acts">${this.btn("savebundlequote", "so_save_quote", "primary")}</div></section>`;
   }
   private itemName(sku: string): string { const n = this.stock.items.find((i) => i.sku === sku)?.name; return n ? `${sku} ${n}` : sku; }
+  /** Lines held for an order whose units carry their own number (or are costed by lot): which ones leave is named, never guessed. */
+  private toName(no: string): { line: number; sku: string; qty: number; kind: "serial" | "lot" }[] {
+    const o = this.sales.so(no); if (!o) return [];
+    return o.lines.flatMap((l, line) => { const it = this.stock.item(l.sku), qty = this.sales.ready(l); return l.holdId && qty > 0 && it && (it.tracking === "serial" || it.costing === "specific") ? [{ line, sku: l.sku, qty, kind: it.tracking === "serial" ? "serial" as const : "lot" as const }] : []; });
+  }
+  private sendForm(no: string): string {
+    return `<section class="of-form"><h2>${soEsc(this.t("so_deliver"))} · ${soEsc(no)}</h2>${this.toName(no).map((x) => `<p class="note">${soEsc(`${this.itemName(x.sku)} · ${soQtyText(x.qty)}`)}</p>${this.nameField(`soSend${x.line}`, `of:so:send:${x.line}`, x.kind, this.sending[String(x.line)] ?? "")}`).join("")}
+      <div class="acl-acts">${this.btn(`deliver:${no}`, "so_deliver", "primary")}${this.btn("close", "crl_cancel")}</div></section>`;
+  }
+  private nameField(id: string, input: string, kind: "serial" | "lot", v: string): string {
+    return `<label class="of-field" for="${id}"><span>${soEsc(this.t(kind === "serial" ? "wh_f_serials" : "wh_f_lot"))}</span><input id="${id}" data-in="${input}" autocomplete="off" dir="auto" value="${soEsc(v)}" placeholder="${soEsc(this.t("of_grid_eg", { x: this.t(kind === "serial" ? "wh_hint_serials" : "wh_hint_lot") }))}"></label>`;
+  }
   private returnForm(invNo: string): string {
     const iv = this.sales.inv(invNo);
     if (!iv) return "";
+    const track = this.stock.item(iv.lines.find((l) => String(l.line) === this.ret.line)?.sku ?? "")?.tracking ?? "none";
     const lineOpts = iv.lines.map((l) => [String(l.line), `${l.sku} · ${soQtyText(l.qty - this.sales.returnedQty(invNo, l.line))}`] as [string, string]);
     const sel = (id: string, key: string, label: string, opts: [string, string][], v: string): string => `<label class="of-field" for="${id}"><span>${soEsc(this.t(label))}</span><select id="${id}" data-in="of:so:ret:${key}">${opts.map(([a, b]) => `<option value="${soEsc(a)}"${a === v ? " selected" : ""}>${soEsc(b)}</option>`).join("")}</select></label>`;
     return `<section class="of-form"><h2>${soEsc(this.t("so_return_title", { no: invNo }))}</h2>
       ${sel("soRetLine", "line", "so_f_item", lineOpts, this.ret.line)}
       <label class="of-field" for="soRetQty"><span>${soEsc(this.t("so_f_qty"))}</span><input id="soRetQty" data-in="of:so:ret:qty" inputmode="decimal" autocomplete="off" value="${soEsc(this.ret.qty)}" placeholder="${soEsc(this.t("of_grid_eg", { x: this.t("of_hint_qty") }))}"></label>
+      ${track === "none" ? "" : this.nameField("soRetIds", "of:so:ret:ids", track, this.ret.ids)}
       ${sel("soRetCond", "condition", "so_f_condition", O2C.stock.conditions.map((c) => [c, this.t(`so_cond_${c}`)] as [string, string]), this.ret.condition)}
       ${sel("soRetWhy", "reason", "so_f_reason", O2C.returns.reasons.map((r) => [r, this.t(`so_ret_${r}`)] as [string, string]), this.ret.reason)}
       <p class="note">${soEsc(this.t("so_return_rule"))}</p><div class="acl-acts">${this.btn(`return:${invNo}`, "so_give_credit", "primary")}${this.btn("close", "crl_cancel")}</div></section>`;
@@ -409,13 +425,18 @@ export class SalesView {
     else if (k === "convert") { const r = S.convert(v, who); this.said(r, S.so(r.id ?? "")?.state === "credit_hold" ? "so_ok_order_held" : "so_ok_order", { no: r.id ?? "" }); }
     else if (k === "releaseopen") { if (!S.so(v)) return true; this.open = `release:${v}`; this.releaseWhy = ""; }
     else if (k === "release") { const r = S.releaseHold(v, who, this.releaseWhy); this.said(r, "so_ok_released", { no: v }); if (r.ok) this.open = ""; }
-    else if (k === "deliver") { const r = S.deliver(v, who); this.said(r, "so_ok_delivered", { no: r.id ?? "" }); }
+    else if (k === "deliver") {
+      const name = this.toName(v), o = S.so(v);
+      if (name.length && this.open !== `send:${v}`) { this.open = `send:${v}`; this.sending = {}; return true; }
+      const pick = name.length && o ? o.lines.map((l, line) => ({ line, qty: S.ready(l) })).filter((x) => x.qty > 0).map((x) => { const n = name.find((y) => y.line === x.line), said = (this.sending[String(x.line)] ?? "").trim(); return !n || !said ? x : n.kind === "serial" ? { ...x, serials: soWords(said) } : { ...x, lot: said }; }) : undefined;
+      const r = S.deliver(v, who, pick); this.said(r, "so_ok_delivered", { no: r.id ?? "" }); if (r.ok && name.length) this.open = "";
+    }
     else if (k === "invoice") { const r = S.invoice(v, who); this.said(r, "so_ok_invoiced", { no: r.id ?? "" }); }
     else if (k === "cancel") this.said(S.cancel(v), "so_ok_cancelled", { no: v });
-    else if (k === "retopen") { if (!S.inv(v)) return true; this.open = `return:${v}`; this.ret = { line: "0", qty: "1", condition: "good", reason: "not_needed" }; }
+    else if (k === "retopen") { if (!S.inv(v)) return true; this.open = `return:${v}`; this.ret = { line: String(S.inv(v)!.lines[0]?.line ?? 0), qty: "1", condition: "good", reason: "not_needed", ids: "" }; }
     else if (k === "return") {
-      const qty = parseAmount(this.ret.qty, 3) ?? -1;
-      const r = S.returnGoods(v, [{ line: Number(this.ret.line), qty, condition: this.ret.condition === "damaged" ? "damaged" : "good", reason: this.ret.reason }], who);
+      const qty = parseAmount(this.ret.qty, 3) ?? -1, ids = this.ret.ids.trim();
+      const r = S.returnGoods(v, [{ line: Number(this.ret.line), qty, condition: this.ret.condition === "damaged" ? "damaged" : "good", reason: this.ret.reason, ...(!ids ? {} : this.stock.item(S.inv(v)?.lines.find((l) => String(l.line) === this.ret.line)?.sku ?? "")?.tracking === "serial" ? { serials: soWords(ids) } : { lot: ids }) }], who);
       this.said(r, "so_ok_credit", { no: r.id ?? "" }); if (r.ok) this.open = "";
     }
     else if (k === "trail") { if (S.trail.some((x) => x.no === v)) this.open = `trail:${v}`; }
@@ -433,6 +454,7 @@ export class SalesView {
     else if (rest === "qcustomer") this.qCustomer = value;
     else if (rest === "orderdisc") this.orderDisc = value;
     else if (rest === "releasewhy") this.releaseWhy = value;
+    else if (rest.startsWith("send:")) this.sending[rest.slice(5)] = value;
     else if (rest.startsWith("ret:")) (this.ret as Record<string, string>)[rest.slice(4)] = value;
     else if (rest.startsWith("book:")) (this.book as Record<string, string>)[rest.slice(5)] = value;
     else if (rest.startsWith("bund:")) (this.bund as Record<string, string>)[rest.slice(5)] = value;

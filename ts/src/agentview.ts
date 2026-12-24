@@ -31,7 +31,7 @@ const AG_TASKS: { name: string; call: AgCall; expect: "do" | "refused" | "confir
 const AG_WHY = new Set(["stopped", "budget_steps", "budget_calls", "budget_sends", "tool", "never", "approve", "content", "not_granted", "level", "rights", "scope", "other_business", "bulk", "confirm",
   "own", "role", "not_yours", "pending", "reason", "request", "not_evaluated", "cannot_grant", "person", "name", "too_few", "failed", "not_found", "signs",
   "channel", "confirm_channel", "harmful", "self_harm", "retention", "plan_too_long", "no_plan", "not_approved", "plan", "held_back", "not_grounded"]);
-const AG_BUSINESS = "sample";
+export const AG_BUSINESS = "sample";
 /** Words that already exist elsewhere in LynkOmni with the same meaning are reused, never written twice. */
 const AG_SAME: Record<string, string> = {
   ag_col_source: "fa_col_source",
@@ -64,7 +64,7 @@ export class AgView {
   reset(): void { this.note = null; }
 
   // ---- parts -------------------------------------------------------------------------------------------------------------------
-  private name(id: string): string { return AG_SEATS.find((s) => s.id === id)?.name ?? id; }
+  private name(id: string): string { return AG_SEATS.find((s) => s.id === id)?.name ?? this.X.person(id)?.name ?? id; }
   private top(page: string): string {
     const n = this.note ? (this.note.ok ? noticeHtml(this.t, { level: "success", text: this.note.text }) : noticeHtml(this.t, { level: "error", text: this.note.text, how: this.t("wf_fix") })) : "";
     const who = `<label class="of-field acl-who" for="agWho"><span>${agEsc(this.t("acl_working_as"))}</span><select id="agWho" data-in="of:ag:who">${AG_SEATS.map((p) => `<option value="${p.id}"${p.id === this.who ? " selected" : ""}>${agEsc(`${p.name} · ${this.t(`ag_role_${p.role}`)}`)}</option>`).join("")}</select></label>`;

@@ -749,5 +749,153 @@
  "streaming": {
   "rule": "LynkAssist's answer appears as it is written, word by word, after its stages, with a Stop button; a stopped answer keeps what was written and is marked stopped; the answer counts as sent only when complete or stopped.",
   "stop": true
+ },
+ "identity": {
+  "agreed": "2026-12-24",
+  "blueprint": "119",
+  "rule": "CHAT IDENTITY (owner approved 2026-12-24). A customer sees only two pictures in a chat: LynkAssist's own picture and, for live chat with a person, LynkSupport with the LynkOmni emblem. Agents never have their own photo and are shown by display name only, never the legal name. Both pictures are the same circle size in the same place. Nobody joins silently: joining, passing on, waiting, a shift ending and leaving each show as a line in the conversation and stay in the saved conversation, in order. This updates the look and the names; every rule of this register stays.",
+  "pictures": {
+   "assistant": {
+    "place": "assistant-profile-picture",
+    "name": "LynkAssist",
+    "marked": "ch_id_assistant",
+    "header": "ch_id_not_person",
+    "small_at_or_below_px": 24,
+    "same_in_both_themes": true
+   },
+   "support": {
+    "place": "support-profile-picture",
+    "name": "LynkSupport",
+    "verified": "ch_id_verified",
+    "small_at_or_below_px": 28,
+    "same_in_both_themes": false
+   }
+  },
+  "sizes_px": {
+   "list": 48,
+   "header": 44,
+   "message": 28,
+   "label": 16
+  },
+  "labels": {
+   "support": {
+    "words": "ch_id_support",
+    "vars": [
+     "name"
+    ],
+    "picture": "support"
+   },
+   "support_supervisor": {
+    "words": "ch_id_supervisor",
+    "vars": [
+     "name"
+    ],
+    "picture": "support"
+   },
+   "business": {
+    "words": "ch_id_business",
+    "vars": [
+     "name",
+     "business"
+    ],
+    "picture": "business_logo"
+   },
+   "assistant": {
+    "words": "ch_assist_label",
+    "vars": [],
+    "picture": "assistant"
+   },
+   "business_assistant": {
+    "words": "ch_id_business_assistant",
+    "vars": [
+     "business"
+    ],
+    "picture": "business_logo",
+    "badge": "assistant",
+    "also": "ch_id_not_person_short"
+   }
+  },
+  "header": {
+   "assistant": {
+    "title": "LynkAssist",
+    "under": "ch_id_not_person"
+   },
+   "support": {
+    "title": "LynkSupport",
+    "under": "ch_id_live",
+    "under_supervisor": "ch_id_live_supervisor",
+    "vars": [
+     "name"
+    ],
+    "verified": true
+   }
+  },
+  "lines": {
+   "joined": {
+    "icon": "ui-user-plus",
+    "words": "ch_line_joined",
+    "vars": [
+     "name"
+    ]
+   },
+   "supervisor_joined": {
+    "icon": "ui-user-plus",
+    "words": "ch_line_supervisor",
+    "vars": [
+     "name"
+    ]
+   },
+   "passed": {
+    "icon": "ui-transfer",
+    "words": "ch_line_passed",
+    "vars": [
+     "from",
+     "to",
+     "team"
+    ],
+    "needs": "hand_over_note"
+   },
+   "waiting": {
+    "icon": "ui-clock",
+    "words": "ch_line_waiting",
+    "vars": [
+     "place",
+     "minutes"
+    ]
+   },
+   "shift_end": {
+    "icon": "ui-signout",
+    "words": "ch_line_shift_end",
+    "vars": [
+     "name",
+     "next"
+    ]
+   },
+   "left": {
+    "icon": "ui-signout",
+    "words": "ch_line_left",
+    "vars": [
+     "name"
+    ],
+    "assistant_returns": true
+   }
+  },
+  "lines_kept": true,
+  "agent_help": {
+   "words": "ch_id_suggest_only",
+   "seen_by": [
+    "support",
+    "business"
+   ],
+   "rule": "LynkAssist's suggestions to an agent show to the agent only, labelled; the customer sees only what the agent sends."
+  },
+  "never": [
+   "an agent's own photo",
+   "an agent's legal name",
+   "a silent join",
+   "a name drawn inside a picture",
+   "a face or human figure in the LynkAssist picture",
+   "two picture sizes in one place"
+  ]
  }
 }

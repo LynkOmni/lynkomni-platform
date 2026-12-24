@@ -84,7 +84,7 @@ test("CRM-07 on its own: 20,000 contacts, consent, a lowered cap, a branch on op
   assert.equal(G.verifyDomain("mail.fabrikam.example", "ana").why, "domain_records", "records not added yet");
   added.add("mail.fabrikam.example");
   assert.ok(G.verifyDomain("mail.fabrikam.example", "ana").ok);
-  assert.ok(G.setSeeds([{ name: "Ana test", email: "ana.test@fabrikam.example" }, { name: "Grace test", email: "grace.test@fabrikam.example" }], "ana").ok);
+  assert.ok(G.setSeeds([{ name: "Ana test", email: "ana.test@fabrikam.example", phone: "+250700000001" }, { name: "Grace test", email: "grace.test@fabrikam.example", phone: "+250700000002" }], "ana").ok);
 
   // Day -1: the newsletter to every 8th contact from 1 (1, 9, 17 ... 19,993) = 2,500 people.
   day(-1);
@@ -222,7 +222,7 @@ test("CRM-07 on its own: the lifecycle, rights, tests, sending domains, soft bou
   assert.equal(G.test(C, "ana").why, "test_list");
   assert.equal(G.setSeeds([{ name: "x", email: "s5@sample.example" }], "ana").why, "test_customer", "a customer is never a test address");
   assert.equal(G.setSeeds(Array.from({ length: 11 }, (_, j) => ({ name: `t${j}`, email: `t${j}@fabrikam.example` })), "ana").why, "test_many");
-  G.setSeeds([{ name: "Ana test", email: "ana.test@fabrikam.example" }], "ana");
+  G.setSeeds([{ name: "Ana test", email: "ana.test@fabrikam.example", phone: "+250700000001" }], "ana");
   assert.equal(G.test(C, "ana").why, "domain", "email from an unchecked domain is refused");
   G.addDomain("news.fabrikam.example", "ana"); added.add("news.fabrikam.example"); G.verifyDomain("news.fabrikam.example", "ana");
   assert.equal(G.test(C, "ana").value, 2, "1 test address × 2 send steps");
@@ -266,7 +266,7 @@ test("CRM-07 on its own: unsubscribing stops at once in every running journey; a
   G.addContacts([{ key: "a", name: "A", email: "a@sample.example", language: "en", consent: { email: "asked" } }], "ana");
   G.addDomain("m.fabrikam.example", "ana");
   const seg = G.addSegment("A", "static", { keys: ["a"] }, "ana").id!;
-  G.setSeeds([{ name: "t", email: "t@fabrikam.example" }], "ana");
+  G.setSeeds([{ name: "t", email: "t@fabrikam.example", phone: "+250700000001" }], "ana");
   const mk = (name: string) => G.create({ name, segment: seg, steps: [{ kind: "wait", days: 1 }, { kind: "send", channel: "email", message: name }], domain: "m.fabrikam.example" }, "ana").id!;
   added.add("m.fabrikam.example");
   G.verifyDomain("m.fabrikam.example", "ana");
@@ -303,7 +303,7 @@ test("CRM-07 joined with LynkCRM: consent kept there wins, forms become leads, a
   // An unsubscribe in LynkGrow is written to LynkCRM's consent too.
   G.addDomain("m.fabrikam.example", "ana"); G.verifyDomain("m.fabrikam.example", "ana");
   const seg = G.addSegment("Both", "static", { keys: ["amina", "ben"] }, "ana").id!;
-  G.setSeeds([{ name: "t", email: "t@fabrikam.example" }], "ana");
+  G.setSeeds([{ name: "t", email: "t@fabrikam.example", phone: "+250700000001" }], "ana");
   const C = G.create({ name: "Spring demo days", segment: seg, steps: [{ kind: "send", channel: "email", message: "Join us (sample)" }], domain: "m.fabrikam.example" }, "ana").id!;
   ship(G, C);
   assert.equal(G.sentBy(C), 2);
