@@ -157,12 +157,14 @@ export class LiveMed {
 
   // ---- tests: every one is followed until somebody closes it
   order(by: string, p: string, test: string): MedR<{ id: string }> { if (!this.can(by, "order")) return mcNo("role"); return { ok: true, id: this.put(by, p, "order", { test }).id }; }
+  /** Past the limits the laboratory lead handed in. */
+  danger(test: string, value: number): boolean { const l = this.opt.limits?.[test]; return !!l && ((l.low !== undefined && value < l.low) || (l.high !== undefined && value > l.high)); }
   result(by: string, order: string, value: number): MedR<{ critical: boolean }> {
     if (!this.can(by, "result")) return mcNo("role");
     const o = this.log.all().find((x) => x.id === order && x.kind === "order");
     if (!o) return mcNo("unknown");
     if (!Number.isSafeInteger(value)) return mcNo("whole_number");
-    const l = this.opt.limits?.[mcS(o.d.test)], critical = !!l && ((l.low !== undefined && value < l.low) || (l.high !== undefined && value > l.high));
+    const critical = this.danger(mcS(o.d.test), value);
     this.put(by, o.p, "result", { order, value, critical });
     return { ok: true, critical };
   }
