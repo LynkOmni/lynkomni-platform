@@ -7117,6 +7117,19 @@
    "report": "tests/test_johnny_chk.py; project doc claude/lynkomni-lynkcheck-tasks.md"
   },
   {
+   "id": "CHK-14",
+   "title": "Partner fees for 10,000 checks with a cap",
+   "does": "10,000 paid checks, 300 the partner never did, a $10,000.00 monthly cap, a second person's yes and one draft bill in LynkAcc.",
+   "products": [
+    "lynkcheck"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCheck alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_chk.py; project doc claude/lynkomni-lynkcheck-tasks.md"
+  },
+  {
    "id": "CHK-15",
    "title": "One phone and one face across 40 sign-ups",
    "does": "100 sign-ups, 40 of them connected.",
@@ -7146,6 +7159,19 @@
    "id": "CHK-19",
    "title": "A tender with 35 sealed bids",
    "does": "36 boxes, one late bid, two openers and a lost row.",
+   "products": [
+    "lynkcheck"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCheck alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_chk.py; project doc claude/lynkomni-lynkcheck-tasks.md"
+  },
+  {
+   "id": "CHK-20",
+   "title": "The identity partner goes down at midday",
+   "does": "1,000 checks under way, the second partner takes 600, then it goes down too, late answers arrive, and LynkStatus says so.",
    "products": [
     "lynkcheck"
    ],

@@ -21,8 +21,9 @@ class CheckPapers:
     def __init__(s, platform):
         s.p = platform
         s.papers, s.needs, s.told, s.had = {}, {}, set(), {}          # had: (merchant, group, holder) -> the mark as last told
+        s.langs = {}                                                    # (merchant, holder) -> the language they read
         s.members, s.badges = {}, {}                                    # (merchant, holder) -> group; badge id -> row
-        s.access, s.rounds, s.items, s.pick = {}, {}, {}, {}
+        s.access, s.rounds, s.items, s.pick, s.leaving = {}, {}, {}, {}, {}                # leaving: (merchant, holder) -> their last day
 
     def _signal(s, m, type_, payload): s.p.cloud.signal(m, type_, payload)
     @staticmethod
@@ -39,9 +40,9 @@ class CheckPapers:
         if not kinds or set(kinds) - set(R["papers"]["kinds"]): raise ValueError("unknown paper")
         s.needs[(m, group)] = list(dict.fromkeys(kinds))
 
-    def join(s, m, holder, group):
+    def join(s, m, holder, group, lang="en"):
         if (m, group) not in s.needs: raise ValueError("unknown group")
-        s.members[(m, holder)] = group
+        s.members[(m, holder)] = group; s.langs[(m, holder)] = lang
 
     def add(s, m, holder, kind, file_digest, until_day, by):
         if kind not in R["papers"]["kinds"]: raise ValueError("unknown paper")
@@ -65,6 +66,8 @@ class CheckPapers:
 
     def day(s, m, day):
         """Once a day: whom to remind and whose mark went or came back. Asked twice, it tells nothing twice."""
+        for (mm, h), last in list(s.leaving.items()):
+            if mm == m and last < day: s.left(m, h)
         latest, have = {}, {}
         for i, x in s.papers.items():
             if x["merchant"] == m and x["state"] == "accepted":
@@ -102,18 +105,23 @@ class CheckPapers:
     def works_here(s, badge, code, day, now=None):
         """Does this person work here today? Yes or no, and for whom; never a name or why not."""
         b, step = s.badges.get(badge), int(time.time() if now is None else now) // R["badges"]["change_seconds"]
-        ok = bool(b) and b["on"] and any(hmac.compare_digest(s._face(b, step - i), str(code).upper()) for i in range(R["badges"]["late_steps"] + 1)) and ((b["merchant"], b["holder"]) not in s.members or s.marked(b["merchant"], b["holder"], day))
+        ok = bool(b) and b["on"] and s.leaving.get((b["merchant"], b["holder"]), day) >= day and any(hmac.compare_digest(s._face(b, step - i), str(code).upper()) for i in range(R["badges"]["late_steps"] + 1)) and ((b["merchant"], b["holder"]) not in s.members or s.marked(b["merchant"], b["holder"], day))
         return {"yes": ok, "business": s.p.market.shop_name(b["merchant"]) if ok else None, "kind": b["kind"] if ok else None}
 
     def left(s, m, holder):
         """Someone left or changed role: badge, membership and accesses stop at once."""
-        n = 0
+        n = 0; s.leaving.pop((m, holder), None)
         for b in s.badges.values():
             if b["merchant"] == m and b["holder"] == holder and b["on"]: b["on"] = False; n += 1
         s.members.pop((m, holder), None)
         for a in s.access.values():
             if a["merchant"] == m and a["holder"] == holder and a["state"] == "on": a["state"] = "ended"; n += 1
         return n
+
+    def leaves(s, m, holder, last_day, day):
+        """The last day is still a working day; the day after, everything has stopped."""
+        if last_day < day: return s.left(m, holder)
+        s.leaving[(m, holder)] = last_day; return 0
 
     # ---- who still needs which access
     def grant(s, m, role, holder, what, manager):
@@ -137,6 +145,7 @@ class CheckPapers:
         if day < r["due"] and len(r["said"]) < len(r["ask"]): raise ValueError("not_now")
         quiet = [a for a in r["ask"] if a not in r["said"] and s.access[a]["state"] == "on"]
         for a in quiet: s.access[a]["state"] = "paused"
+        r["paused"] = quiet
         r["open"] = False; out = {"kept": sum(r["said"].values()), "ended": sum(not v for v in r["said"].values()), "paused": len(quiet)}; s._signal(r["merchant"], "CheckAccessReviewed", out); return out
 
     def restore(s, m, actor, role, access):
@@ -166,6 +175,14 @@ class CheckPapers:
         x = s.items[item]
         if x["last"] and not x["last"]["passed"]: return "not_passed"
         return "overdue" if day >= x["due"] and (not x["last"] or x["last"]["day"] != day) else "waiting" if not x["last"] else "passed"
+
+    def remind_inspections(s, m, day):
+        """What to tell today: due soon at each mark, and overdue once. Asked twice, it tells nothing twice."""
+        out = []
+        for r in s.due(m, day):
+            x = s.items[r["item"]]; mark = "overdue" if r["state"] == "overdue" else next((d for d in sorted(R["inspections"]["remind_days"]) if 0 < r["days"] <= d), None)
+            if mark and ("item", r["item"], x["due"], mark) not in s.told: s.told.add(("item", r["item"], x["due"], mark)); out.append({**r, "due_day": x["due"], "mark": mark})
+        return out
 
     def due(s, m, day): return sorted(({"item": i, "name": x["name"], "days": x["due"] - day, "state": s.item_state(i, day)} for i, x in s.items.items() if x["merchant"] == m and x["due"] - day <= max(R["inspections"]["remind_days"])), key=lambda r: (r["days"], r["name"]))
 

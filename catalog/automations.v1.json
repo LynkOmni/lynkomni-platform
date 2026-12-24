@@ -4753,7 +4753,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/check_automations.py paper_expiry"
   },
   {
    "id": "check-passed-next-step",
@@ -4769,7 +4770,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py passed_next"
   },
   {
    "id": "check-failed-how-to-fix",
@@ -4786,7 +4788,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/check_automations.py failed_fix"
   },
   {
    "id": "check-please-check-escalate",
@@ -4802,7 +4805,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py escalate"
   },
   {
    "id": "check-recheck",
@@ -4820,7 +4824,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py recheck"
   },
   {
    "id": "check-partner-down",
@@ -4838,7 +4843,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py partner_down"
   },
   {
    "id": "check-document-changed",
@@ -4854,7 +4860,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py changed"
   },
   {
    "id": "check-ticket-used-twice",
@@ -4870,7 +4877,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py used_twice"
   },
   {
    "id": "check-consent-withdrawn",
@@ -4888,7 +4896,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py withdrawn"
   },
   {
    "id": "check-dispute-opened",
@@ -4905,7 +4914,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/check_automations.py dispute"
   },
   {
    "id": "check-unusual-pattern",
@@ -4921,7 +4931,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py unusual"
   },
   {
    "id": "check-partner-fee",
@@ -4929,8 +4940,8 @@
    "build_section": 7,
    "family": "lynkcheck",
    "min_tier": "plus",
-   "trigger": "event:CheckFeeRecorded",
-   "action": "A partner check's fee is shown and agreed before the check, then drafted into LynkAcc with LynkOmni's share; nothing is drafted for a check the partner does not charge",
+   "trigger": "schedule:daily",
+   "action": "The partners' fees that were shown, agreed and really charged are drafted into LynkAcc once a day with LynkOmni's share; a person approves the bill, and nothing is drafted for a check the partner does not charge",
    "level": "draft",
    "assist": null,
    "touches": [
@@ -4939,7 +4950,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py fees"
   },
   {
    "id": "check-plan-limit",
@@ -4955,7 +4967,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py plan_limit"
   },
   {
    "id": "check-weekly-summary",
@@ -4971,7 +4984,8 @@
    "customer_message": false,
    "offline": false,
    "default": "off",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py weekly"
   },
   {
    "id": "check-inactive-close",
@@ -4987,7 +5001,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py quiet"
   },
   {
    "id": "check-registry-change",
@@ -5005,7 +5020,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py registry"
   },
   {
    "id": "check-update-once",
@@ -5024,7 +5040,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py update_once"
   },
   {
    "id": "check-spending-cap",
@@ -5040,7 +5057,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py cap"
   },
   {
    "id": "check-id-pictures-deleted",
@@ -5056,7 +5074,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py pictures"
   },
   {
    "id": "check-not-me",
@@ -5074,7 +5093,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py not_me"
   },
   {
    "id": "check-label-scanned-too-often",
@@ -5090,7 +5110,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py label"
   },
   {
    "id": "check-yearly-round",
@@ -5108,7 +5129,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py yearly"
   },
   {
    "id": "check-inspection-due",
@@ -5126,7 +5148,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py inspection_due"
   },
   {
    "id": "check-staff-leaves",
@@ -5142,7 +5165,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py staff_leaves"
   },
   {
    "id": "check-access-review",
@@ -5158,7 +5182,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py access_review"
   },
   {
    "id": "check-helper-past-permission",
@@ -5174,7 +5199,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/check_automations.py helper"
   },
   {
    "id": "check-report-fake",

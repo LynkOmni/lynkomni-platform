@@ -1198,6 +1198,38 @@
     "bids"
    ],
    "note": "The bids were opened after closing time: how many counted. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckRegistryChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "watch",
+    "what"
+   ],
+   "note": "A registry partner says something changed at a business that is watched: which watch and what kind of change, never the business. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckDetailUpdated": {
+   "written_by": "cloud",
+   "payload": [
+    "update",
+    "detail"
+   ],
+   "note": "A person changed one of their own details: which kind, never the detail. On the person's own stream. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckDetailShared": {
+   "written_by": "cloud",
+   "payload": [
+    "check",
+    "detail"
+   ],
+   "note": "The person told this business that a detail a check used has changed; never the detail. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckHelperRefused": {
+   "written_by": "cloud",
+   "payload": [
+    "helper",
+    "why"
+   ],
+   "note": "A software helper tried what it may not do; nothing happened. Moves into the contract with LynkCheck's contract version."
   }
  }
 }

@@ -200,4 +200,30 @@ class Papers(Desk):
         lost = {**show, "rows": show["rows"][1:]}; self.assertEqual(Z.opening_problems(lost, got), ["chain", f"receipt:{got[0]['bid']}"]); changed = {**show, "bids": {**show["bids"], got[4]["bid"]: "b5: 1"}}; self.assertEqual(Z.opening_problems(changed), [f"bid:{got[4]['bid']}"])
 
 
+class Fees(Desk):
+    def test_chk14_partner_fees_for_10000_checks_with_a_cap(self):
+        """$1.20 + 10% = $1.32 a check. The cap of $10,000.00 lets 7,575 start (7,575 x 132 = 999,900; one more is 1,000,032); 2,425 wait for a yes.
+        300 are never done by the partner and cost nothing: 9,700 x 120 = 1,164,000 + 9,700 x 12 = 116,400 = 1,280,400 cents."""
+        self.p.billing.set_plan(self.m, "lynkcheck", "max"); self.k.set_cap(self.m, "owner", 1_000_000); self.p.shared.set_link(self.m, "check-acc", True, "boss")
+        ids = [self.go(f"p{i}") for i in range(10_000)]; st = lambda c: self.k.cases[c]["steps"]["identity"]["state"]; self.assertEqual([st(c) for c in ids].count("needs_yes"), 2_425); self.assertEqual({st(c) for c in ids[:7_575]}, {"sent"})
+        for i, c in enumerate(ids[:7_575]): self.answer(c, "not_done" if i % 25 == 0 and i < 7_500 else "passed")                                      # every 25th of 7,500 = 300
+        self.assertEqual(self.k.spent(self.m, T0), 7_275 * 132); self.assertEqual([a["detail"]["cap_cents"] for a in self.of("AlertSent") if a["kind"] == "check_cap"], [1_000_000])                    # told once: 960,300 spent
+        with self.assertRaises(PermissionError): self.k.approve_spend(self.m, "hr", "owner", ids[-1], T0)                                            # who asked does not approve the cost
+        for c in ids[7_575:]: self.k.approve_spend(self.m, "mia", "manager", c, T0 + 90); self.answer(c)
+        n = self.k.figures(self.m, "owner"); self.assertEqual((n["paid_checks"], n["partner_cents"], n["share_cents"], n["passed"], n["review"]), (9_700, 1_164_000, 116_400, 9_700, 300))
+        run = lambda t: [r for r in self.p.flow.tick("daily", [self.m], now=t) if r["automation"] == "check-partner-fee"]; [r] = run(T0 + D); [b] = r["bills"]; self.assertEqual((r["checks"], r["price_cents"], r["share_cents"]), (9_700, 1_164_000, 116_400))
+        self.assertEqual({k: self.p.books.bills[b][k] for k in ("total", "account", "state")}, {"total": 1_280_400, "account": "6100", "state": "draft"}); self.assertEqual(run(T0 + 2 * D), []); self.assertEqual({f["payer"] for f in self.k.fees}, {"business"})      # LynkOmni pays nothing
+
+    def test_chk20_the_identity_partner_goes_down_at_midday(self):
+        """1,000 checks under way, 400 answered by the first partner: 400 x 132 = 52,800. The other 600 move to the second at $1.10 + $0.11 = $1.21: 600 x 121 = 72,600. Together 125,400."""
+        self.k.add_partner("second", "RW", {"identity": 110}); ids = [self.go(f"p{i}") for i in range(1_000)]; [self.answer(c) for c in ids[:400]]; old = {c: self.request(c) for c in ids[400:]}
+        board = lambda: [(x["service"], x["state"]) for x in self.p.status.public_view()]; self.assertEqual(board(), []); self.assertEqual(self.k.partner_down("first", "RW", T0 + 100), 600); self.assertEqual(board(), [("LynkCheck", "monitoring")])
+        self.assertEqual({self.k.partner_answer(r, "passed", now=T0 + 110) for r in old.values()}, {"late"}); self.assertEqual(len(self.k.fees), 400)                    # the first partner wakes up too late: nothing counts twice
+        mid = {c: self.request(c) for c in ids[400:]}; self.k.partner_down("second", "RW", T0 + 200); self.assertEqual(board(), [("LynkCheck", "confirmed")]); self.assertEqual({self.k.cases[c]["steps"]["identity"]["state"] for c in ids[400:]}, {"queued"})
+        self.assertEqual(self.k.partner_up("second", "RW", T0 + 300), 600); self.assertEqual({self.k.partner_answer(r, "passed", now=T0 + 310) for r in mid.values()}, {"late"}); [self.answer(c, now=T0 + 400) for c in ids[400:]]
+        self.assertEqual((sum(self.state(c) == "passed" for c in ids), len(self.k.fees), sum(f["price"] + f["share"] for f in self.k.fees)), (1_000, 1_000, 125_400)); self.assertEqual(len({f["check"] for f in self.k.fees}), 1_000)
+        self.assertEqual(board(), [("LynkCheck", "monitoring")]); self.k.partner_up("first", "RW", T0 + 500); self.assertEqual(board(), [("LynkCheck", "resolved")]); self.assertNotIn("first", self.p.status.public_view()[0]["title"])
+        [a, b] = [x for x in self.of("AlertSent") if x["kind"] == "check_partner_slow"]; self.assertEqual((a["detail"], b["detail"]), ({"waiting": 0, "with_another": 600}, {"waiting": 600, "with_another": 0}))
+
+
 if __name__ == "__main__": unittest.main()

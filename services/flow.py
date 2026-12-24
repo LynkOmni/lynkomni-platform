@@ -64,7 +64,7 @@ class Flow:
         return ran
     def tick(s, kind, subjects, now=None):
         """Scheduled runs: kind is 'minutely', 'hourly', 'daily', 'weekly' or a daily moment such as 'closing_time' or 'shift_start'. Each (automation, subject) runs at most once per period."""
-        period = {"minutely": 60, "hourly": 3600, "weekly": 7 * 86400}.get(kind, 86400)
+        period = {"minutely": 60, "hourly": 3600, "weekly": 7 * 86400, "quarterly": 90 * 86400, "yearly": 365 * 86400}.get(kind, 86400)
         ran = []
         for a in s.by_trigger(f"schedule:{kind}"):
             for subject in subjects:

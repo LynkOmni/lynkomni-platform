@@ -21,6 +21,8 @@ def flow_problem(flow):
     if any(len(c) != 2 or not c.isupper() for c in flow.get("countries") or {}): return "country"
     k = flow.get("keep_months")
     if not isinstance(k, int) or isinstance(k, bool) or k < 1: return "keep"
+    q, lim = flow.get("quiet_days"), CASES["quiet_days"]
+    if q is not None and (not isinstance(q, int) or isinstance(q, bool) or not lim["least"] <= q <= lim["most"]): return "quiet"
     return None if flow.get("payer") in ("business", "person") else "payer"
 
 

@@ -13,6 +13,7 @@ import time
 
 from core import checkcodes as C
 from core import checks as CK
+from services.check_cases import plan_told
 
 MAY = ("owner", "manager")
 KEY_DAYS, LEAD_DAYS, DEVICE_DAYS = 400, 60, 30
@@ -32,6 +33,7 @@ class CheckCodes:
         s.p = platform; s.keys = []                 # [{key, since}], newest last; an old one still checks what it signed
         s.codes, s.batches, s.by_head, s.counted = {}, {}, {}, {}
         s.news_log = []                             # [(seq, merchant, code, news)]
+        s.ears = {}                                 # devices online now
         s.asked = {}                                # (merchant, key) -> code: a request sent twice makes one code
 
     # ---- keys: a new one is announced LEAD_DAYS before it signs, so a device that was offline already knows it
@@ -58,7 +60,7 @@ class CheckCodes:
     def _count(s, m, n, t):
         most = s.p.billing.entitlement(m, "lynkcheck")["codes_per_month"]; k = (m, _month(t))
         if most is not None and s.counted.get(k, 0) + n > most: raise PermissionError("plan_limit")
-        s.counted[k] = s.counted.get(k, 0) + n
+        s.counted[k] = s.counted.get(k, 0) + n; plan_told(s.p, m, "codes", s.counted[k] - n, s.counted[k], most, t)
 
     def used_of_plan(s, m, now=None): return s.counted.get((m, _month(_now(now))), 0), s.p.billing.entitlement(m, "lynkcheck")["codes_per_month"]
 
@@ -134,6 +136,18 @@ class CheckCodes:
         """What a device has not heard yet: (the number to ask from next time, the changes)."""
         rows = [x for x in s.news_log[after:] if m is None or x[1] == m]; return len(s.news_log), [{"code": c, "news": n} for _, _, c, n in rows]
 
+    def listen(s, device, m=None):
+        """A till, gate or kiosk that is online now hears each change at once; one that was away asks for the news it missed."""
+        s.ears[device] = {"m": m, "after": len(s.news_log), "inbox": []}
+
+    def push(s, m):
+        """The changes since each listening device last heard, once each: how many devices heard something."""
+        n = 0
+        for e in s.ears.values():
+            if e["m"] not in (None, m): continue
+            e["after"], rows = s.news(e["after"], e["m"]); e["inbox"] += rows; n += bool(rows)
+        return n
+
     # ---- a series: the labels of one batch or the tickets of one event, one row however many items; an item gets its own row when something happens to it
     def series(s, m, what, facts, items, until=None, place=None, day=None, own=False, now=None):
         """`own`: tickets another LynkOmni service sells are inside that service's plan; labels and a business's own tickets count here."""
@@ -202,7 +216,7 @@ class CheckCodes:
             if device: r["devices"].add(hashlib.sha256(b["secret"] + str(device).encode()).digest()[:6])
             news["too_often"] = C.too_often(r["seen"], len(r["devices"]))
             if b["recalled"]: news["recalled"] = b["recalled"]["reason"]
-            if news["too_often"] and n not in b["flags"]: b["flags"].add(n); s._signal(b["merchant"], "CheckFlagRaised", {"ref": s._ref(x["code"]), "sign": "scanned_too_often"}, t)
+            if news["too_often"] and n not in b["flags"]: b["flags"].add(n); s._signal(b["merchant"], "CheckFlagRaised", {"ref": s._ref(x["code"]), "sign": "scanned_too_often"}, t); s.p.flow.metric("check_label_scans", b["merchant"], {"ref": s._ref(x["code"]), "scans": r["seen"]}, s._ref(x["code"]), now=t)
         if r["uses"]: news["used"] = C.first_use(r["uses"])
         return s._say(C.state(x, news, t, seen, here, today), x, news, C.altered(x, seen) if seen else [])
 

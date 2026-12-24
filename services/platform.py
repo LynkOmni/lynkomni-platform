@@ -112,6 +112,10 @@ class Platform(_Base):
         from services.check_papers import CheckPapers
         from services.check_sealed import CheckSealed
         s.check_papers, s.check_sealed = CheckPapers(s), CheckSealed(s)      # LynkCheck's papers, badges, access reviews and inspections; sealed bids and fair draws
+        from services.check_watch import CheckWatch
+        from services.check_automations import register as register_check_7
+        s.check_watch = CheckWatch(s)                         # LynkCheck's re-checks, registry changes, updates told once and software helpers
+        register_check_7(s.flow, s)                           # LynkCheck's automations (blueprint 117.11)
         s.checks = Checks(s)                                  # LynkCheck's one check engine in the cloud (CHECK UPDATE, blueprint 117; the catch-up of v0.275.0)
         s.panel = EmulatorPanel(s.cloud, s, s.notifier)                                 # the Emulator Panel (build section 3A)
         register_section_3b(s.flow, s)

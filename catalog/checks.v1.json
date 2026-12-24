@@ -399,6 +399,28 @@
    "billed": "cases_per_month",
    "status": "built",
    "code": "services/check_papers.py CheckPapers.item_state"
+  },
+  {
+   "id": "helper.permission",
+   "service": "lynkcheck",
+   "group": "things",
+   "what": "Before a software helper acts: whose it is, what it may do, until when and how many times a day",
+   "how": "own",
+   "partner": null,
+   "consent": "merchant",
+   "record": "own",
+   "offline": "never",
+   "native": {
+    "allowed": "passed",
+    "unknown": "not_passed",
+    "stopped": "not_passed",
+    "ended": "not_passed",
+    "not_allowed": "not_passed",
+    "over_limit": "not_passed"
+   },
+   "billed": "helper_proofs",
+   "status": "built",
+   "code": "services/check_watch.py CheckWatch.helper_may"
   }
  ],
  "planned": [
@@ -821,7 +843,12 @@
     "other"
    ],
    "sensitive_people": 2,
-   "dispute_hours": 72
+   "dispute_hours": 72,
+   "up": [
+    "reviewer",
+    "manager",
+    "owner"
+   ]
   },
   "picture_days": 30,
   "inactive_days": 30,
@@ -850,6 +877,34 @@
   "fee": {
    "share": "check_partner_share_bps",
    "rule": "The partner's price and LynkOmni's share are shown and agreed before the step, paid by whoever the business set, and taken only when the partner did the check. LynkOmni pays nothing. Above the business's cap a paid step waits for an owner or manager who did not ask."
+  },
+  "fix": {
+   "rule": "A person whose check did not pass is told which step, why in plain words and what to do next. A sensitive step never says what a partner found: the person asks the partner for the record and may dispute it.",
+   "steps": {
+    "email_code": "new_code",
+    "phone_code": "new_code",
+    "identity": "clear_paper",
+    "over_age": "clear_paper",
+    "address": "recent_paper",
+    "right_to_work": "ask_record",
+    "qualification": "ask_school",
+    "reference": "other_reference",
+    "background": "ask_record",
+    "child_clearance": "ask_record",
+    "vouched": "other_voucher",
+    "registry": "registry_name",
+    "owners": "ask_record",
+    "licence": "recent_paper",
+    "insurance": "recent_paper",
+    "tax_number": "registry_name",
+    "bank_account": "own_account",
+    "screening": "ask_record"
+   }
+  },
+  "quiet_days": {
+   "least": 7,
+   "most": 180,
+   "rule": "A business may set after how many quiet days a check is closed; without it the usual time counts. The person and the asker are told first."
   }
  },
  "papers": {
@@ -925,5 +980,74 @@
  "draws": {
   "rule": "Before entries close, the draw's secret is fixed by its digest. After they close, the secret, the entries and the witnesses' own words decide the order together, and anyone can work it out again. Nobody, LynkOmni included, can choose who wins.",
   "witness_least": 1
- }
+ },
+ "watch": {
+  "rule": "A re-check is prepared on the business's schedule, when owners or a registry entry change, after a serious report and once a year for everyone watched. A person of the business starts it and each person gives their own yes again. A registry change is only the registry partner's word and decides nothing.",
+  "every_months": [
+   3,
+   6,
+   12,
+   24
+  ],
+  "month_days": 30,
+  "reasons": [
+   "schedule",
+   "registry_change",
+   "serious_report",
+   "yearly"
+  ],
+  "chase_days": [
+   7,
+   14
+  ],
+  "registry": [
+   "struck_off",
+   "new_director",
+   "owners_changed",
+   "licence_ended",
+   "name_changed"
+  ],
+  "details": {
+   "identity_paper": [
+    "identity",
+    "over_age"
+   ],
+   "address": [
+    "address"
+   ],
+   "name": [
+    "identity"
+   ]
+  },
+  "next": {
+   "badge": [
+    "kind"
+   ],
+   "group": [
+    "group"
+   ],
+   "access": [
+    "what",
+    "manager"
+   ],
+   "door": [
+    "door",
+    "with"
+   ]
+  },
+  "helper": {
+   "may": [
+    "ask_check",
+    "read_result",
+    "issue_code",
+    "read_figures"
+   ],
+   "most_days": 365,
+   "rule": "A helper acts only for the business that named it, does only what was written down, until its day and up to its number a day. It never decides a check, never sees a paper or a picture and never changes a rule."
+  }
+ },
+ "plan_told_percent": [
+  80,
+  100
+ ]
 }

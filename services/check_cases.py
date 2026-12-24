@@ -21,6 +21,11 @@ NATIVE = ("passed", "failed", "unclear")
 
 def _now(n): return int(time.time() if n is None else n)
 def _month(t): return time.strftime("%Y-%m", time.gmtime(t))
+def plan_told(p, m, what, before, after, most, t):
+    """The owner hears once when each line of the plan is crossed; nothing already started stops."""
+    if not most: return
+    for line in CK.REGISTER["plan_told_percent"]:
+        if before * 100 < line * most <= after * 100: p.flow.metric("check_plan_use", m, {"what": what, "percent": line, "used": after, "most": most}, f"{_month(t)}:{what}:{line}:{most}", now=t)
 
 
 class CheckCases:
@@ -30,7 +35,7 @@ class CheckCases:
         s.partners, s.down = {}, set()               # country -> [{name, prices: {step: cents}}], in the order they are tried
         s.rules = {}                                 # (country, step) -> {allowed, keep_months, source, lawyer, at}: only what a lawyer reviewed
         s.good = {}                                  # (person, step) -> {check, at, until}: the person's own passed checks, reused only with their yes
-        s.caps, s.fees, s.counted, s.asked, s.looks = {}, [], {}, {}, []; s.open, s.month, s.marked = {}, {}, {}          # what is set aside for open requests, and what a business paid in a month
+        s.caps, s.fees, s.counted, s.asked, s.looks = {}, [], {}, {}, []; s.open, s.month, s.marked, s.untold, s.board = {}, {}, {}, {}, {}          # what is set aside for open requests, and what a business paid in a month
 
     def _signal(s, m, type_, payload, t): s.p.cloud.signal(m, type_, payload, now=t)
     @staticmethod
@@ -72,7 +77,7 @@ class CheckCases:
         s.caps[m] = K.fee(cents, 0)[0]
 
     # ---- asking
-    def ask(s, m, actor, role, flow_id, subject, country, purpose, branch=None, signs=(), marks=None, key=None, now=None):
+    def ask(s, m, actor, role, flow_id, subject, country, purpose, branch=None, signs=(), marks=None, key=None, now=None, lang="en"):
         """A new case that waits for the person's yes, or why not. `marks`: digests of the device, number or face, kept only inside this business."""
         s._role(role, "ask"); t = _now(now); f = s.flows.get(flow_id)
         if not f or f["merchant"] != m: raise ValueError("unknown flow")
@@ -89,14 +94,14 @@ class CheckCases:
         if not steps: return {"refused": "not_allowed_here", "steps": left}
         most = plan["cases_per_month"]; k = (m, _month(t))
         if most is not None and s.counted.get(k, 0) >= most: raise PermissionError("plan_limit")
-        s.counted[k] = s.counted.get(k, 0) + 1; cid = s.p.ids.assign("VER", uuid.uuid4().hex)
+        s.counted[k] = s.counted.get(k, 0) + 1; plan_told(s.p, m, "cases", s.counted[k] - 1, s.counted[k], most, t); cid = s.p.ids.assign("VER", uuid.uuid4().hex)
         s.cases[cid] = {"merchant": m, "flow": flow_id, "flow_name": f["name"], "version": f["version"], "payer": f["payer"], "keep_months": f["keep_months"], "subject": subject, "country": country, "purpose": str(purpose).strip(), "asker": actor, "branch": branch,
-                        "level": lvl, "several": several, "signs": sorted(set(signs)), "marks": dict(marks or {}), "steps": steps, "left_out": left, "state": "asked", "at": t, "moved": t, "consent": None, "decisions": [], "disputes": [], "delete_at": None, "told_quiet": False, "review_by": None}
+                        "level": lvl, "several": several, "signs": sorted(set(signs)), "marks": dict(marks or {}), "steps": steps, "left_out": left, "state": "asked", "at": t, "moved": t, "consent": None, "decisions": [], "disputes": [], "delete_at": None, "told_quiet": False, "review_by": None, "up": 0, "lang": lang, "quiet_days": f.get("quiet_days") or C["inactive_days"]}
         for k2, v in (marks or {}).items():
             if f"shared_{k2}" not in C["signs"]: raise ValueError("unknown mark")
             s.marked.setdefault((m, k2, v), set()).add(cid)
         if key is not None: s.asked[(m, key)] = cid
-        s._signal(m, "CheckRequested", {"check": cid, "steps": list(steps)}, t); return s._told(cid)
+        s._signal(m, "CheckRequested", {"check": cid, "steps": list(steps)}, t); s.tell(cid, "check_request", "asked", t, {"asks": s.p.market.shop_name(m), "purpose": str(purpose).strip()}); return s._told(cid)
 
     def _told(s, cid):
         """What the person is shown before they say yes."""
@@ -113,7 +118,7 @@ class CheckCases:
         c = s.cases[cid]
         if not K.may_move(c["state"], to): raise ValueError("not_now")
         c["state"], c["moved"], c["told_quiet"] = to, t, False
-        if to == "review": c["review_by"] = t + C["review"]["answer_hours"] * 3600
+        if to == "review": c["review_by"], c["up"] = t + C["review"]["answer_hours"] * 3600, 0
         elif c.get("parent"): s._child(cid, t)
 
     # ---- the person's side
@@ -137,7 +142,7 @@ class CheckCases:
 
     def not_me(s, person, cid, now=None):
         """I did not start this check: it stops at once and goes to the safety desk; what a partner still sends back is dropped."""
-        c, t = s._case(cid, person=person), _now(now); s._move(cid, "stopped", t); s._end(cid, t); s._signal(c["merchant"], "CheckStoppedByPerson", {"check": cid}, t)
+        c, t = s._case(cid, person=person), _now(now); s._move(cid, "stopped", t); s._end(cid, t); s._signal(c["merchant"], "CheckStoppedByPerson", {"check": cid}, t); s.p.flow.user_action(c["merchant"], "not_my_check", {"check": cid}, now=t)
 
     def withdraw(s, person, cid, now=None):
         """The business sees nothing more from now on; the data goes now, or when the law's time ends where it must be kept."""
@@ -178,7 +183,8 @@ class CheckCases:
         up = [p for p in s._doing(c["several"], c["country"], x) if (p["name"], c["country"]) not in s.down and K.fee(p["prices"][x], SHARE)[2] <= st["most"]]
         if not up: st["state"] = "queued"; return
         price, share, whole = K.fee(up[0]["prices"][x], SHARE)
-        if c["payer"] == "business" and m in s.caps and not approved and s.spent(m, t) + s.open.get(m, 0) + whole > s.caps[m]: st["state"] = "needs_yes"; return
+        if c["payer"] == "business" and m in s.caps and not approved and s.spent(m, t) + s.open.get(m, 0) + whole > s.caps[m]:
+            st["state"] = "needs_yes"; s.p.flow.metric("check_partner_spend", m, {"check": cid, "cap": s.caps[m], "spent": s.spent(m, t)}, f"{_month(t)}:{s.caps[m]}", now=t); return
         r = uuid.uuid4().hex; s.requests[r] = {"check": cid, "step": x, "partner": up[0]["name"], "country": c["country"], "merchant": m, "payer": c["payer"], "price": price, "share": share, "live": True}
         if c["payer"] == "business": s.open[m] = s.open.get(m, 0) + whole
         st.update(state="sent", partner=up[0]["name"], request=r, price=price, share=share)
@@ -205,7 +211,7 @@ class CheckCases:
         if charged and native != "not_done" and whole:                                                                  # kept even when the person withdrew: the work was done and is paid by whoever agreed to
             s.fees.append({k: r[k] for k in ("merchant", "check", "step", "partner", "price", "share", "payer")} | {"month": _month(t)})
             if r["payer"] == "business": s.month[(r["merchant"], _month(t))] = s.spent(r["merchant"], t) + whole
-            s._signal(r["merchant"], "CheckFeeRecorded", {"check": r["check"], "price": r["price"], "share": r["share"], "payer": r["payer"]}, t)
+            s._signal(r["merchant"], "CheckFeeRecorded", {"check": r["check"], "price": r["price"], "share": r["share"], "payer": r["payer"]}, t); s.fees[-1]["booked"] = False
         if not c or c["state"] != "running": return "dropped"                                                                   # stopped or withdrawn meanwhile: the answer is not kept
         s._answered(r["check"], x, "unclear" if native == "not_done" else native, t, until); return "taken"
 
@@ -227,12 +233,29 @@ class CheckCases:
         r = K.result_of([v["result"] for v in c["steps"].values()])
         if r == "passed":
             shared = sorted(k for k, v in c["marks"].items() if len(s.marked.get((c["merchant"], k, v), ())) >= C["pattern"]["least"])
-            if shared: r = "please_check"; c["signs"] = sorted({*c["signs"], *(f"shared_{k}" for k in shared)})                          # a person looks; nobody is refused by it
+            if shared: r = "please_check"; c["signs"] = sorted({*c["signs"], *(f"shared_{k}" for k in shared)}); s.p.flow.metric("check_shared_device_or_number", c["merchant"], {"check": cid, "signs": [f"shared_{k}" for k in shared]}, cid, now=t)      # a person looks; nobody is refused by it
         if r != "waiting": s._move(cid, "review" if r == "please_check" else r, t); s._result(cid, r, t)
 
     def _result(s, cid, r, t):
         c = s.cases[cid]
+        if c["disputes"] and c["disputes"][-1]["answer"]: s.tell(cid, "check_dispute_answer", f"dispute{len(c['disputes'])}", t, {"result": r, "reason": c["disputes"][-1]["answer"]})          # always told: no switch stops it
+        elif r != "please_check": s.untold.setdefault((c["merchant"], r), []).append(cid)
         s._signal(c["merchant"], "CheckResultRecorded", {"check": cid, "result": r, "acts_alone": CK.acts_alone(r)}, t)
+
+    def tell(s, cid, kind, what, t, facts=None, person=None):
+        """One message about one check, in the person's language, once for each happening."""
+        c = s.cases[cid]; return s.p.notifier.notify(kind, person or c["subject"], f"{cid}:{what}", t, facts=facts, record=cid, lang=c["lang"], country=c["country"], business=c["merchant"], contacts=("bell", "push", "email"))
+
+    def fixes(s, cid):
+        """Where it did not pass and what to do next; a sensitive step names no finding."""
+        return [{"step": x, "fix": C["fix"]["steps"][x]} for x, v in s.cases[cid]["steps"].items() if v["result"] == "not_passed"]
+
+    def overdue(s, m, now=None):
+        """Doubtful cases past their promised time go up one level: reviewer, manager, owner. Waiting never decides them."""
+        t, up = _now(now), C["review"]["up"]; out = []
+        for i, c in s.cases.items():
+            if c["merchant"] == m and c["state"] == "review" and c["review_by"] <= t: c["up"] = min(c["up"] + 1, len(up) - 1); c["review_by"] = t + C["review"]["answer_hours"] * 3600; out.append({"check": i, "to": up[c["up"]]})
+        return out
 
     # ---- the people behind a business
     def owners(s, cid, actor, top, holdings, flow_id, country_of, now=None):
@@ -263,18 +286,41 @@ class CheckCases:
             s._shut(r); c = s.cases.get(r["check"])
             if not c or c["state"] != "running": continue
             c["steps"][r["step"]]["state"] = "queued"; s._begin(r["check"], r["step"], t); n += 1
+        s._status(country)
         for m in {c["merchant"] for c in s.cases.values() if c["country"] == country and c["state"] == "running"}: s._signal(m, "CheckPartnerUnavailable", {"country": country, "since_day": t // 86400}, t)
         return n
 
     def partner_up(s, name, country, now=None):
         s.down.discard((name, country)); t = _now(now); before = [(i, x) for i, c in s.cases.items() if c["country"] == country and c["state"] == "running" for x, v in c["steps"].items() if v["state"] == "queued"]
         for i, x in before: s._begin(i, x, t)
-        return sum(s.cases[i]["steps"][x]["state"] == "sent" for i, x in before)
+        s._status(country); return sum(s.cases[i]["steps"][x]["state"] == "sent" for i, x in before)
+
+    def _status(s, country):
+        """LynkStatus says so in plain words and never names the partner: confirmed while checks wait, watched while another partner does them all, resolved when it is back."""
+        out = any(c == country for _, c in s.down); waits = any(v["state"] == "queued" for c in s.cases.values() if c["country"] == country and c["state"] == "running" for v in c["steps"].values()); b, inc = s.p.status, s.board.get(country)
+        if out and not inc: inc = s.board[country] = b.report("LynkCheck", f"Some checks are slower than usual in {regions.country(country)['name']}"); b.confirm(inc, "the partner connection")
+        if inc: b.set_state(inc, "resolved" if not out else "confirmed" if waits else "monitoring")
+        if inc and not out: del s.board[country]
+
+    # ---- the partners' fees in the books
+    def unbooked(s, m): return [f for f in s.fees if f["merchant"] == m and f["payer"] == "business" and not f["booked"]]
+
+    def draft_fees(s, m, now=None):
+        """One draft bill for each partner and month since the last time: its price and LynkOmni's share, in the business's own currency. A person approves it. No rate: it waits, never a guess."""
+        t, cur, groups, out = _now(now), s.p.c.profile(m)["currency"], {}, []
+        for f in s.unbooked(m): groups.setdefault((f["month"], f["partner"]), []).append(f)
+        for (month, partner), rows in sorted(groups.items()):
+            price, share = sum(f["price"] for f in rows), sum(f["share"] for f in rows); total = s.p.c.fx.try_convert(price + share, billing.PRICE_CURRENCY, cur)
+            if total is None: out.append({"month": month, "waits": "no_rate", "cents": price + share}); continue
+            b = s.p.books.record_bill(m, "lynkcheck", total, account="6100", supplier=partner)["bill"]
+            for f in rows: f["booked"] = b
+            out.append({"month": month, "bill": b, "checks": len(rows), "price_cents": price, "share_cents": share, "total": total, "currency": cur})
+        return out
 
     # ---- the review desk
     def desk(s, m, role, branch=None):
         """What waits for a person, the longest wait first. A branch's reviewer sees that branch only."""
-        s._role(role, "decide"); return sorted(({"check": i, "flow": c["flow_name"], "by": c["review_by"], "level": c["level"], "dispute": bool(c["disputes"] and not c["disputes"][-1]["answer"]), "needs": s._people(c), "have": len(s._round(c)), "steps": [x for x, v in c["steps"].items() if v["result"] == "please_check"]}
+        s._role(role, "decide"); return sorted(({"check": i, "flow": c["flow_name"], "by": c["review_by"], "with": C["review"]["up"][c["up"]], "level": c["level"], "dispute": bool(c["disputes"] and not c["disputes"][-1]["answer"]), "needs": s._people(c), "have": len(s._round(c)), "steps": [x for x, v in c["steps"].items() if v["result"] == "please_check"]}
                                                  for i, c in s.cases.items() if c["merchant"] == m and c["state"] == "review" and branch in (None, c["branch"])), key=lambda x: (x["by"], x["check"]))
 
     @staticmethod
@@ -327,18 +373,19 @@ class CheckCases:
     def please_check(s, m): return [{"check_id": i, "sign": "review", "check": "please_check"} for i, c in s.cases.items() if c["merchant"] == m and c["state"] == "review"]
 
     # ---- time
-    def tick(s, now=None):
+    def tick(s, now=None, m=None, what=("pictures", "quiet", "gone")):
         """Pictures go when their time ends; what was promised to be deleted is deleted; a check nobody moved is told first, then closed."""
         t = _now(now); out = {"pictures": 0, "deleted": 0, "told": [], "closed": []}
         for i, c in list(s.cases.items()):
+            if m not in (None, c["merchant"]): continue
             for v in c["steps"].values():
-                if v.get("picture") and v["picture_until"] <= t: v["picture"] = None; out["pictures"] += 1
-            if c["state"] in ("asked", "running"):
+                if "pictures" in what and v.get("picture") and v["picture_until"] <= t: v["picture"] = None; out["pictures"] += 1
+            if "quiet" in what and c["state"] in ("asked", "running"):
                 quiet = t - c["moved"]
-                if quiet >= (C["inactive_days"] + C["notice_days"]) * 86400 and c["told_quiet"]: s._move(i, "closed", t); out["closed"].append(i)
-                elif quiet >= C["inactive_days"] * 86400 and not c["told_quiet"]: c["told_quiet"] = True; out["told"].append(i)
+                if quiet >= (c["quiet_days"] + C["notice_days"]) * 86400 and c["told_quiet"]: s._move(i, "closed", t); out["closed"].append(i)
+                elif quiet >= c["quiet_days"] * 86400 and not c["told_quiet"]: c["told_quiet"] = True; out["told"].append(i)
             if c["delete_at"] is None and c["state"] in ("passed", "not_passed", "refused", "closed"): c["delete_at"] = c["moved"] + c["keep_months"] * K.MONTH
-            if c["delete_at"] is not None and c["delete_at"] <= t:
+            if "gone" in what and c["delete_at"] is not None and c["delete_at"] <= t:
                 s._unmark(i); del s.cases[i]; s.looks = [l for l in s.looks if l["check"] != i]; out["deleted"] += 1
         return out
 

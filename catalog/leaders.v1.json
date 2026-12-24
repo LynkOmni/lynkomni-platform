@@ -2673,9 +2673,9 @@
     {
      "id": "workflows",
      "leader": "Workflows that act on results",
-     "lynkomni": "Not yet: the 26 automations of section 7 on LynkFlow",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "26 automations that tell, remind, prepare and tidy up; none decides, starts a check without a person or moves money, and each can be switched off",
+     "built": true,
+     "where": "services/check_automations.py, services/check_watch.py"
     },
     {
      "id": "businesses",
@@ -2756,9 +2756,11 @@
     "CHK-11",
     "CHK-12",
     "CHK-13",
+    "CHK-14",
     "CHK-15",
     "CHK-16",
-    "CHK-19"
+    "CHK-19",
+    "CHK-20"
    ],
    "status": "building",
    "compared": "2026-12-24"
