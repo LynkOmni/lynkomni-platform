@@ -530,7 +530,11 @@
   "support-page": "page",
   "safety-page": "page",
   "guard-patrol-phone": "device",
-  "shop-page": "page"
+  "shop-page": "page",
+  "health-clinic": "device",
+  "health-pharmacy": "device",
+  "health-laboratory": "device",
+  "health-my": "page"
  },
  "frames": {
   "app": "header, two-level side bar on a computer, rail on a tablet, bottom bar on a phone, helper panel, footer of the app",

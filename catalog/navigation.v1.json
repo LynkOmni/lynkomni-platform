@@ -852,7 +852,11 @@
     "motion-flight-ops",
     "motion-drone-pilot",
     "motion-hangar",
-    "trace-rider-phone"
+    "trace-rider-phone",
+    "health-clinic",
+    "health-pharmacy",
+    "health-laboratory",
+    "health-my"
    ],
    "one_place": {
     "track-page": "One public page (shop.lynkomni.com/track/<id>) opened from a link; the phone browser's own Back leaves it.",
