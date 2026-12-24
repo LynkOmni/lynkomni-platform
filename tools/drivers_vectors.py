@@ -25,6 +25,7 @@ def build():
             "ladder": {st: D.ladder_next(st) for st in D.REGISTER["ladder"]},
             "status": [D.role_status(r, c) for r in D.REGISTER["roles"] for c in D.REGISTER["conditions"]],
             "conditions_for": {r: D.conditions_for(r) for r in D.REGISTER["roles"]},
+            "fix": [{"role": r, "condition": c, "steps": D.fix_steps(r, c)} for r in D.REGISTER["roles"] for c in D.conditions_for(r)],
             "ladder_walk": ladder_cases(), "by_hand": by_hand_cases(), "sniff": sniff_cases(), "intake": intake_cases(), "memory": memory_cases()}
 
 
@@ -71,6 +72,7 @@ def ts():
                                    "came_in", "ladder_came_in", "by_hand", "no_shortcut", "touches", "files", "paper_forms", "memory")}
     r["by_hand"] = {x: r["by_hand"][x] for x in ("reasons", "pin_kinds", "pin_roles", "never")}
     r["files"] = {x: r["files"][x] for x in ("max_bytes", "types", "photo_types", "refused", "states")}
+    r["fix"] = {x: D.REGISTER["fix"][x] for x in ("steps", "extra")}
     r["memory"] = {"kinds": r["memory"]["kinds"]}
     for x in ("no_shortcut", "touches", "paper_forms"): r[x] = {k: v for k, v in r[x].items() if k != "rule"}
     # devices need only what they act on: each kind's id, connections, stand-in and what may be sent instead (pages stay small)

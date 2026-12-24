@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
+ "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Ñawpaq kaqta yapay",
@@ -1497,6 +1497,22 @@
   "sme_how_person": "Mana qam ñawpaqta qillqamuwaptiykikuqa, manaraq kutichispa tapuwayku.",
   "sme_report": "Willakuy",
   "sme_again": "Watiqmanta maskay",
-  "emk_em_motion_map": "Mapa aplicación"
+  "emk_em_motion_map": "Mapa aplicación",
+  "emk_fx_s_power": "Qaway hapichisqachus kachkan.",
+  "emk_fx_s_cable": "Cablenta qaway, mana cablenniyuq kaptinqa kayllaman apamuy.",
+  "emk_fx_s_restart": "Wañuchiy, chunka segundota suyay, chaymanta hapichiy.",
+  "emk_fx_s_pair": "Kay aparatupa ajustesninpi huktawan tinkichiy.",
+  "emk_fx_s_paper": "Tapanta kichariy, musuq rollota churay hinaspa wichqay.",
+  "emk_fx_s_charge": "Cargay utaq pilanta tikray.",
+  "emk_fx_s_update": "Mana llamkaysapa kaspayki suyachkaq musuqyachiyta churay.",
+  "emk_fx_s_clean": "Qispinta chaki llampu tilawan pichay.",
+  "emk_fx_check": "Huktawan qaway",
+  "emk_fx_still": "Manaraqmi llamkanchu. Llamkayniykiqa hinallam purichkan.",
+  "emk_fx_facts": "LynkSupportqa kayllatam chaskin, manam imatapas rantiqniykikunamanta utaq rantikusqaykimanta.",
+  "emk_fx_tried": "Imakunata ruwarqanki",
+  "emk_fx_send": "LynkSupportman apachiy",
+  "emk_fx_person": "Runam LynkSupportpi kutichisunki.",
+  "emk_fx_title": "Kayta allichay",
+  "emk_fx_report": "Sasachakuyta willay"
  }
 }

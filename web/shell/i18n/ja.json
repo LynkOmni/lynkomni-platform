@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
+ "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
  "texts": {
   "account_menu": "アカウント",
   "action_add": "最初の 1 件を追加",
@@ -1497,6 +1497,22 @@
   "sme_how_person": "先にご連絡いただいていない場合は、返信する前にお問い合わせください。",
   "sme_report": "報告する",
   "sme_again": "もう一度探す",
-  "emk_em_motion_map": "地図アプリ"
+  "emk_em_motion_map": "地図アプリ",
+  "emk_fx_s_power": "電源が入っているか確認してください。",
+  "emk_fx_s_cable": "ケーブルを確認し、ない場合は近づけてください。",
+  "emk_fx_s_restart": "電源を切り、10 秒待ってから入れ直してください。",
+  "emk_fx_s_pair": "この端末の設定でもう一度接続してください。",
+  "emk_fx_s_paper": "ふたを開け、新しいロールを入れて閉じてください。",
+  "emk_fx_s_charge": "充電するか、電池を交換してください。",
+  "emk_fx_s_update": "忙しくないときに、待機中の更新を入れてください。",
+  "emk_fx_s_clean": "乾いた柔らかい布でガラスを拭いてください。",
+  "emk_fx_check": "もう一度確認",
+  "emk_fx_still": "まだ動いていません。その間も仕事は続けられます。",
+  "emk_fx_facts": "LynkSupport に届くのはこの内容だけで、お客様や売上の情報は含まれません。",
+  "emk_fx_tried": "試したこと",
+  "emk_fx_send": "LynkSupport に送る",
+  "emk_fx_person": "LynkSupport で担当者がお答えします。",
+  "emk_fx_title": "これを修正",
+  "emk_fx_report": "問題を報告する"
  }
 }

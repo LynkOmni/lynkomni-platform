@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
+ "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
  "texts": {
   "account_menu": "Account",
   "action_add": "Idagdag ang una",
@@ -1497,6 +1497,22 @@
   "sme_how_person": "Kung hindi ikaw ang unang sumulat sa amin, magtanong muna sa amin bago sumagot.",
   "sme_report": "I-report ito",
   "sme_again": "Hanapin muli",
-  "emk_em_motion_map": "App ng mapa"
+  "emk_em_motion_map": "App ng mapa",
+  "emk_fx_s_power": "Tiyaking naka-on ito.",
+  "emk_fx_s_cable": "Suriin ang kable, o ilapit ito kung wala nito.",
+  "emk_fx_s_restart": "Patayin, maghintay ng sampung segundo, saka buksan.",
+  "emk_fx_s_pair": "Ikonekta itong muli sa mga setting ng device na ito.",
+  "emk_fx_s_paper": "Buksan ang takip, maglagay ng bagong rolyo at isara.",
+  "emk_fx_s_charge": "I-charge ito, o palitan ang baterya.",
+  "emk_fx_s_update": "I-install ang naghihintay na update kapag hindi ka abala.",
+  "emk_fx_s_clean": "Punasan ang salamin ng tuyo at malambot na tela.",
+  "emk_fx_check": "Suriin muli",
+  "emk_fx_still": "Hindi pa rin ito gumagana. Tuloy pa rin ang trabaho mo.",
+  "emk_fx_facts": "Ito lang ang natatanggap ng LynkSupport, wala tungkol sa mga customer o benta mo.",
+  "emk_fx_tried": "Ang sinubukan mo",
+  "emk_fx_send": "Ipadala sa LynkSupport",
+  "emk_fx_person": "Isang tao ang sasagot sa iyo sa LynkSupport.",
+  "emk_fx_title": "Ayusin ito",
+  "emk_fx_report": "Mag-ulat ng problema"
  }
 }

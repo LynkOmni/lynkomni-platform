@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
+ "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
  "texts": {
   "account_menu": "Conta",
   "action_add": "Adicionar o primeiro",
@@ -1497,6 +1497,22 @@
   "sme_how_person": "Se não nos escreveu primeiro, pergunte-nos antes de responder.",
   "sme_report": "Denunciar",
   "sme_again": "Procurar de novo",
-  "emk_em_motion_map": "App de mapa"
+  "emk_em_motion_map": "App de mapa",
+  "emk_fx_s_power": "Verifique se está ligado.",
+  "emk_fx_s_cable": "Verifique o cabo, ou aproxime-o se não tiver.",
+  "emk_fx_s_restart": "Desligue-o, espere dez segundos e volte a ligar.",
+  "emk_fx_s_pair": "Ligue-o de novo nas definições deste dispositivo.",
+  "emk_fx_s_paper": "Abra a tampa, ponha um rolo novo e feche.",
+  "emk_fx_s_charge": "Carregue-o ou troque a bateria.",
+  "emk_fx_s_update": "Instale a atualização pendente quando não estiver ocupado.",
+  "emk_fx_s_clean": "Limpe o vidro com um pano seco e macio.",
+  "emk_fx_check": "Verificar de novo",
+  "emk_fx_still": "Ainda não funciona. O seu trabalho continua entretanto.",
+  "emk_fx_facts": "O LynkSupport recebe só estes dados, nada sobre os seus clientes ou vendas.",
+  "emk_fx_tried": "O que experimentou",
+  "emk_fx_send": "Enviar ao LynkSupport",
+  "emk_fx_person": "Uma pessoa responde-lhe no LynkSupport.",
+  "emk_fx_title": "Resolver isto",
+  "emk_fx_report": "Relatar um problema"
  }
 }

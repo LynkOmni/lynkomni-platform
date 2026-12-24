@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
+ "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
  "texts": {
   "account_menu": "الحساب",
   "action_add": "أضف الأول",
@@ -1497,6 +1497,22 @@
   "sme_how_person": "إذا لم تكتب إلينا أولًا، فاسألنا قبل أن ترد.",
   "sme_report": "أبلغ عنها",
   "sme_again": "ابحث مرة أخرى",
-  "emk_em_motion_map": "تطبيق الخريطة"
+  "emk_em_motion_map": "تطبيق الخريطة",
+  "emk_fx_s_power": "تأكد من أنه مشغّل.",
+  "emk_fx_s_cable": "افحص الكابل، أو قرّبه إن لم يكن له كابل.",
+  "emk_fx_s_restart": "أطفئه وانتظر عشر ثوانٍ ثم شغّله.",
+  "emk_fx_s_pair": "صِله من جديد من إعدادات هذا الجهاز.",
+  "emk_fx_s_paper": "افتح الغطاء وضع لفافة جديدة ثم أغلقه.",
+  "emk_fx_s_charge": "اشحنه أو بدّل بطاريته.",
+  "emk_fx_s_update": "ثبّت التحديث المنتظر حين لا تكون مشغولًا.",
+  "emk_fx_s_clean": "امسح زجاجه بقطعة قماش ناعمة وجافة.",
+  "emk_fx_check": "افحص مرة أخرى",
+  "emk_fx_still": "ما زال لا يعمل. عملك مستمر في هذه الأثناء.",
+  "emk_fx_facts": "لا يصل إلى LynkSupport سوى هذه الحقائق، ولا شيء عن عملائك أو مبيعاتك.",
+  "emk_fx_tried": "ما جرّبته",
+  "emk_fx_send": "أرسل إلى LynkSupport",
+  "emk_fx_person": "يرد عليك شخص في LynkSupport.",
+  "emk_fx_title": "إصلاح هذا",
+  "emk_fx_report": "أبلغ عن مشكلة"
  }
 }

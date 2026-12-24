@@ -1490,5 +1490,21 @@
  "sme_how_person": "If you did not write to us first, ask us before you reply.",
  "sme_report": "Report it",
  "sme_again": "Look again",
- "emk_em_motion_map": "Map app"
+ "emk_em_motion_map": "Map app",
+ "emk_fx_s_power": "Check that it is switched on.",
+ "emk_fx_s_cable": "Check its cable, or bring it closer if it has none.",
+ "emk_fx_s_restart": "Switch it off, wait ten seconds, then switch it on.",
+ "emk_fx_s_pair": "Connect it again in this device's settings.",
+ "emk_fx_s_paper": "Open the cover, put in a new roll and close it.",
+ "emk_fx_s_charge": "Charge it, or change its battery.",
+ "emk_fx_s_update": "Install the waiting update when you are not busy.",
+ "emk_fx_s_clean": "Wipe its glass with a dry, soft cloth.",
+ "emk_fx_check": "Check again",
+ "emk_fx_still": "It is still not working. Your work goes on meanwhile.",
+ "emk_fx_facts": "LynkSupport gets only these facts, nothing about your customers or sales.",
+ "emk_fx_tried": "What you tried",
+ "emk_fx_send": "Send to LynkSupport",
+ "emk_fx_person": "A person answers you in LynkSupport.",
+ "emk_fx_title": "Fix this",
+ "emk_fx_report": "Report a problem"
 }

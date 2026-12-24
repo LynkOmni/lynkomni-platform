@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
+ "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
  "texts": {
   "account_menu": "Àkáǹtì",
   "action_add": "Ṣàfikún àkọ́kọ́",
@@ -1497,6 +1497,22 @@
   "sme_how_person": "Bí kì í bá ṣe ìwọ ló kọ́kọ́ kọ̀wé sí wa, béèrè lọ́wọ́ wa kí o tó dáhùn.",
   "sme_report": "Fi ẹjọ́ sùn",
   "sme_again": "Tún wá a",
-  "emk_em_motion_map": "Áàpù máàpù"
+  "emk_em_motion_map": "Áàpù máàpù",
+  "emk_fx_s_power": "Wò ó bóyá ó ti tàn.",
+  "emk_fx_s_cable": "Yẹ okùn rẹ̀ wò, tàbí kí o gbé e súnmọ́ bí kò bá ní okùn.",
+  "emk_fx_s_restart": "Pa á, dúró fún ìṣẹ́jú àáyá mẹ́wàá, kí o sì tan án.",
+  "emk_fx_s_pair": "So ó pọ̀ lẹ́ẹ̀kan sí i nínú ètò ẹ̀rọ yìí.",
+  "emk_fx_s_paper": "Ṣí ìdérí, fi róólù tuntun sí i kí o sì pa á dé.",
+  "emk_fx_s_charge": "Gba iná sí i, tàbí kí o pààrọ̀ bátìrì rẹ̀.",
+  "emk_fx_s_update": "Fi ìmúdójúìwọ̀n tó ń dúró sí i nígbà tí ọwọ́ rẹ bá dilẹ̀.",
+  "emk_fx_s_clean": "Fi aṣọ gbígbẹ tó rọ̀ nu gíláàsì rẹ̀.",
+  "emk_fx_check": "Yẹ̀ ẹ́ wò lẹ́ẹ̀kan sí i",
+  "emk_fx_still": "Kò tíì ṣiṣẹ́. Iṣẹ́ rẹ ń lọ síwájú ní báyìí.",
+  "emk_fx_facts": "Àwọn òkodoro yìí nìkan ni LynkSupport ń gbà, kò sí nǹkan kan nípa àwọn oníbàárà tàbí títà rẹ.",
+  "emk_fx_tried": "Ohun tí o ti gbìyànjú",
+  "emk_fx_send": "Fi ránṣẹ́ sí LynkSupport",
+  "emk_fx_person": "Ènìyàn yóò dá ọ lóhùn nínú LynkSupport.",
+  "emk_fx_title": "Tún èyí ṣe",
+  "emk_fx_report": "Jábọ̀ ìṣòro"
  }
 }

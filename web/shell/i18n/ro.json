@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
+ "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
  "texts": {
   "account_menu": "Cont",
   "action_add": "Adăugați primul",
@@ -1497,6 +1497,22 @@
   "sme_how_person": "Dacă nu ne-ați scris primul, întrebați-ne înainte de a răspunde.",
   "sme_report": "Raportează",
   "sme_again": "Caută din nou",
-  "emk_em_motion_map": "Aplicația hărții"
+  "emk_em_motion_map": "Aplicația hărții",
+  "emk_fx_s_power": "Verificați dacă este pornit.",
+  "emk_fx_s_cable": "Verificați cablul sau apropiați-l dacă nu are.",
+  "emk_fx_s_restart": "Opriți-l, așteptați zece secunde, apoi porniți-l.",
+  "emk_fx_s_pair": "Conectați-l din nou în setările acestui dispozitiv.",
+  "emk_fx_s_paper": "Deschideți capacul, puneți o rolă nouă și închideți.",
+  "emk_fx_s_charge": "Încărcați-l sau schimbați-i bateria.",
+  "emk_fx_s_update": "Instalați actualizarea în așteptare când nu sunteți ocupat.",
+  "emk_fx_s_clean": "Ștergeți geamul cu o cârpă uscată și moale.",
+  "emk_fx_check": "Verifică din nou",
+  "emk_fx_still": "Încă nu funcționează. Munca dumneavoastră continuă între timp.",
+  "emk_fx_facts": "LynkSupport primește doar aceste date, nimic despre clienții sau vânzările dumneavoastră.",
+  "emk_fx_tried": "Ce ați încercat",
+  "emk_fx_send": "Trimite la LynkSupport",
+  "emk_fx_person": "O persoană vă răspunde în LynkSupport.",
+  "emk_fx_title": "Remediați asta",
+  "emk_fx_report": "Raportează o problemă"
  }
 }

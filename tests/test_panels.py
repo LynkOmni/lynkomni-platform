@@ -9,6 +9,8 @@ import glob
 import os
 import unittest
 
+from tests.staff_pin import sign_in
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "web", "emulators", "dist")
 try:
@@ -84,6 +86,41 @@ class Panels(unittest.TestCase):
                 pg.close()
             self.assertGreaterEqual(tried, 6)
             b.close()
+
+    def test_fix_this_walks_through_and_reports_what_still_fails(self):
+        """DRIVER UPDATE D25, D30, D76: every hardware warning on a staff screen has Fix this; ticking steps never says fixed; when it
+        still fails the report shows its facts before it is sent; and the sheet fits its screen in every kind of script."""
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            for name, width, lang in (("counter-tablet", 1280, "en"), ("counter-tablet", 390, "ar"), ("kitchen-screen", 1280, "uk"), ("kitchen-screen", 390, "ta")):
+                with self.subTest(page=name, width=width, lang=lang):
+                    pg, errors = open_page(b, name, width)
+                    press = lambda act: (pg.locator(f'[data-act^="{act}"]').first.click(), pg.wait_for_timeout(120))
+                    if pg.locator('[data-act="dsh:localeok"]').count(): press("dsh:localeok")     # the first-run language card
+                    sign_in(pg, name)
+                    pg.locator('[data-ctl="lang"], #cLang').first.evaluate("(e, v) => { const s = e.matches('select') ? e : e.querySelector('select'); s.value = v; s.dispatchEvent(new Event('change', { bubbles: true })); }", lang)
+                    pg.locator('[data-ctl="hardware"] select').first.evaluate("(s) => { s.value = 'unplugged'; s.dispatchEvent(new Event('change', { bubbles: true })); }")
+                    pg.wait_for_timeout(200)
+                    if pg.locator('[data-act="dsh:localeok"]').count(): press("dsh:localeok")     # the first-run language card
+                    press("emk:fix:"); self.fits(pg)
+                    press("emk:fxtick:power"); self.assertEqual(pg.locator('.emk-steps [aria-pressed="true"]').count(), 1)
+                    press("emk:fxcheck"); self.assertEqual(pg.locator(".emk-sheet .emk-steps").count(), 1, "still unplugged, so the sheet stays"); self.fits(pg)
+                    press("emk:fxreport"); self.fits(pg)
+                    self.assertNotRegex(pg.locator(".emk-sheet").inner_text(), r"\b[a-z]+_[a-z_]+\b", "words, never raw word names")
+                    self.assertEqual(pg.locator(".emk-sheet .st-sent").count(), 0, "nothing is sent before the person has seen it")
+                    press("emk:fxreport"); self.assertEqual(pg.locator(".emk-sheet .st-sent").count(), 1); self.fits(pg)
+                    press("emk:ficlose"); self.assertEqual(pg.locator(".emk-sheet").count(), 0)
+                    self.assertEqual(errors, [])
+                    if os.environ.get("SHOT"): press("emk:fix:"); press("emk:fxcheck"); pg.screenshot(path=f"/tmp/fx-{name}-{lang}.png")
+                    pg.close()
+            b.close()
+
+    def fits(self, pg):
+        bad = pg.evaluate("""() => { const s = document.querySelector('.emk-sheet'), r = s.getBoundingClientRect(), out = [];
+          if (s.scrollWidth > s.clientWidth + 1) out.push('sideways scroll');
+          for (const e of s.querySelectorAll('button, p, h2, li')) { const q = e.getBoundingClientRect(); if (q.left < r.left - 1 || q.right > r.right + 1) out.push(e.textContent); if (e.matches('button') && e.offsetHeight < 43.5) out.push('small ' + e.offsetHeight + ': ' + e.textContent); }
+          return out; }""")
+        self.assertEqual(bad, [])
 
     def test_a_device_turned_sideways_takes_its_other_shape(self):
         with sync_playwright() as p:

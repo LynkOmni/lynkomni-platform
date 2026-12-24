@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
+ "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
  "texts": {
   "account_menu": "账户",
   "action_add": "添加第一个",
@@ -1497,6 +1497,22 @@
   "sme_how_person": "如果不是您先联系我们，请在回复前先问我们。",
   "sme_report": "举报",
   "sme_again": "重新查找",
-  "emk_em_motion_map": "地图应用"
+  "emk_em_motion_map": "地图应用",
+  "emk_fx_s_power": "检查它是否已开机。",
+  "emk_fx_s_cable": "检查连接线；没有线的话，把它拿近一些。",
+  "emk_fx_s_restart": "关机，等十秒，再开机。",
+  "emk_fx_s_pair": "在本设备的设置中重新连接它。",
+  "emk_fx_s_paper": "打开盖子，放入新纸卷，然后合上。",
+  "emk_fx_s_charge": "给它充电，或更换电池。",
+  "emk_fx_s_update": "不忙的时候安装等待中的更新。",
+  "emk_fx_s_clean": "用干燥的软布擦拭它的玻璃。",
+  "emk_fx_check": "再检查一次",
+  "emk_fx_still": "它仍然不能用。这期间您的工作照常进行。",
+  "emk_fx_facts": "LynkSupport 只会收到这些信息，不含您的顾客或销售内容。",
+  "emk_fx_tried": "您试过的方法",
+  "emk_fx_send": "发送给 LynkSupport",
+  "emk_fx_person": "会有人在 LynkSupport 中答复您。",
+  "emk_fx_title": "修复此问题",
+  "emk_fx_report": "报告问题"
  }
 }

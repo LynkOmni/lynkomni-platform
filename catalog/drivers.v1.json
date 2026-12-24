@@ -1232,5 +1232,10 @@
    "message",
    "email"
   ]
- }
+ },
+ "fix": {"rule": "D25, D30, D76: every hardware warning carries its own plain steps, and Report a problem when they do not help. A step is something a person does with their own hands; nothing here opens a gate, a door, a drawer or a pump, or changes a setting that touches money. The problem goes to LynkSupport as a case with only the facts named here, shown in full before the person sends them.",
+  "steps": {"unplugged": ["power", "cable", "pair"], "paper_out": ["paper"], "battery_low": ["charge"], "needs_update": ["update"], "overdue": ["update"], "broken": ["power", "cable", "restart", "pair"]},
+  "extra": {"clean": {"after": "cable", "conditions": ["broken"], "kinds": ["barcode_scanner", "camera", "fingerprint_reader"]}},
+  "never_steps": ["open_gate", "open_door", "open_drawer", "start_pump", "payment_setting"],
+  "report_fields": ["role", "condition", "driver", "device", "tried"], "topic": "technical"}
 }

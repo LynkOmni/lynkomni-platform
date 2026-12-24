@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
+ "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
  "texts": {
   "account_menu": "Hesap",
   "action_add": "İlkini ekle",
@@ -1497,6 +1497,22 @@
   "sme_how_person": "Bize ilk siz yazmadıysanız, yanıtlamadan önce bize sorun.",
   "sme_report": "Bildir",
   "sme_again": "Yeniden ara",
-  "emk_em_motion_map": "Harita uygulaması"
+  "emk_em_motion_map": "Harita uygulaması",
+  "emk_fx_s_power": "Açık olduğunu kontrol edin.",
+  "emk_fx_s_cable": "Kablosunu kontrol edin, kablosu yoksa yaklaştırın.",
+  "emk_fx_s_restart": "Kapatın, on saniye bekleyin, sonra açın.",
+  "emk_fx_s_pair": "Bu cihazın ayarlarından yeniden bağlayın.",
+  "emk_fx_s_paper": "Kapağı açın, yeni rulo takın ve kapatın.",
+  "emk_fx_s_charge": "Şarj edin ya da pilini değiştirin.",
+  "emk_fx_s_update": "Meşgul değilken bekleyen güncellemeyi yükleyin.",
+  "emk_fx_s_clean": "Camını kuru, yumuşak bir bezle silin.",
+  "emk_fx_check": "Yeniden kontrol et",
+  "emk_fx_still": "Hâlâ çalışmıyor. Bu arada işiniz sürüyor.",
+  "emk_fx_facts": "LynkSupport yalnızca bu bilgileri alır, müşterileriniz ya da satışlarınız hakkında hiçbir şey almaz.",
+  "emk_fx_tried": "Denedikleriniz",
+  "emk_fx_send": "LynkSupport'a gönder",
+  "emk_fx_person": "LynkSupport'ta size bir kişi yanıt verir.",
+  "emk_fx_title": "Bunu düzelt",
+  "emk_fx_report": "Sorun bildir"
  }
 }

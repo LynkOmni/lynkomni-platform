@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
+ "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
  "texts": {
   "account_menu": "Akaunti",
   "action_add": "Ongeza ya kwanza",
@@ -1497,6 +1497,22 @@
   "sme_how_person": "Ikiwa hukutuandikia kwanza, tuulize kabla ya kujibu.",
   "sme_report": "Iripoti",
   "sme_again": "Tafuta tena",
-  "emk_em_motion_map": "Programu ya ramani"
+  "emk_em_motion_map": "Programu ya ramani",
+  "emk_fx_s_power": "Hakikisha kimewashwa.",
+  "emk_fx_s_cable": "Angalia waya wake, au kisogeze karibu kama hakina waya.",
+  "emk_fx_s_restart": "Kizime, subiri sekunde kumi, kisha ukiwashe.",
+  "emk_fx_s_pair": "Kiunganishe tena katika mipangilio ya kifaa hiki.",
+  "emk_fx_s_paper": "Fungua kifuniko, weka roli mpya na ufunge.",
+  "emk_fx_s_charge": "Kichaji, au ubadilishe betri yake.",
+  "emk_fx_s_update": "Sakinisha sasisho linalosubiri wakati huna shughuli nyingi.",
+  "emk_fx_s_clean": "Futa kioo chake kwa kitambaa kikavu na laini.",
+  "emk_fx_check": "Angalia tena",
+  "emk_fx_still": "Bado kina hitilafu. Kazi yako inaendelea kwa sasa.",
+  "emk_fx_facts": "LynkSupport hupata taarifa hizi tu, hakuna chochote kuhusu wateja au mauzo yako.",
+  "emk_fx_tried": "Ulichojaribu",
+  "emk_fx_send": "Tuma kwa LynkSupport",
+  "emk_fx_person": "Mtu atakujibu katika LynkSupport.",
+  "emk_fx_title": "Rekebisha hili",
+  "emk_fx_report": "Ripoti tatizo"
  }
 }

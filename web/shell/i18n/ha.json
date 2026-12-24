@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
+ "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
  "texts": {
   "account_menu": "Asusu",
   "action_add": "Ƙara na farko",
@@ -1497,6 +1497,22 @@
   "sme_how_person": "Idan ba kai ka fara rubuta mana ba, tambaye mu kafin ka amsa.",
   "sme_report": "Kai rahotonsa",
   "sme_again": "Sake dubawa",
-  "emk_em_motion_map": "Manhajar taswira"
+  "emk_em_motion_map": "Manhajar taswira",
+  "emk_fx_s_power": "Duba ko an kunna shi.",
+  "emk_fx_s_cable": "Duba wayarsa, ko ka matso da shi idan ba shi da waya.",
+  "emk_fx_s_restart": "Kashe shi, jira daƙiƙa goma, sannan ka kunna.",
+  "emk_fx_s_pair": "Sake haɗa shi a saitunan wannan na'urar.",
+  "emk_fx_s_paper": "Buɗe murfin, saka sabon nadi ka rufe.",
+  "emk_fx_s_charge": "Yi masa caji, ko ka canza batirinsa.",
+  "emk_fx_s_update": "Shigar da sabuntawar da ke jira idan ba ka cikin aiki.",
+  "emk_fx_s_clean": "Goge gilashinsa da busasshen zane mai laushi.",
+  "emk_fx_check": "Sake dubawa",
+  "emk_fx_still": "Har yanzu ba ya aiki. Aikinka yana ci gaba a halin yanzu.",
+  "emk_fx_facts": "LynkSupport yana samun waɗannan bayanan kawai, babu komai game da abokan cinikinka ko tallace-tallacenka.",
+  "emk_fx_tried": "Abin da ka gwada",
+  "emk_fx_send": "Aika zuwa LynkSupport",
+  "emk_fx_person": "Mutum zai amsa maka a LynkSupport.",
+  "emk_fx_title": "Gyara wannan",
+  "emk_fx_report": "Kai rahoton matsala"
  }
 }

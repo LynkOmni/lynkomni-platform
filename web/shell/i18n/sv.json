@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
+ "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Lägg till den första",
@@ -1497,6 +1497,22 @@
   "sme_how_person": "Om du inte skrev till oss först, fråga oss innan du svarar.",
   "sme_report": "Rapportera",
   "sme_again": "Sök igen",
-  "emk_em_motion_map": "Kartapp"
+  "emk_em_motion_map": "Kartapp",
+  "emk_fx_s_power": "Kontrollera att den är på.",
+  "emk_fx_s_cable": "Kontrollera kabeln, eller flytta den närmare om den saknar kabel.",
+  "emk_fx_s_restart": "Stäng av den, vänta tio sekunder och slå på den.",
+  "emk_fx_s_pair": "Anslut den igen i den här enhetens inställningar.",
+  "emk_fx_s_paper": "Öppna locket, sätt i en ny rulle och stäng.",
+  "emk_fx_s_charge": "Ladda den eller byt batteri.",
+  "emk_fx_s_update": "Installera uppdateringen som väntar när du inte har bråttom.",
+  "emk_fx_s_clean": "Torka glaset med en torr, mjuk trasa.",
+  "emk_fx_check": "Kontrollera igen",
+  "emk_fx_still": "Den fungerar fortfarande inte. Ditt arbete fortsätter under tiden.",
+  "emk_fx_facts": "LynkSupport får bara de här uppgifterna, inget om dina kunder eller din försäljning.",
+  "emk_fx_tried": "Det du har provat",
+  "emk_fx_send": "Skicka till LynkSupport",
+  "emk_fx_person": "En människa svarar dig i LynkSupport.",
+  "emk_fx_title": "Åtgärda detta",
+  "emk_fx_report": "Rapportera ett problem"
  }
 }

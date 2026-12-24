@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
+ "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
  "texts": {
   "account_menu": "Račun",
   "action_add": "Dodaj prvi",
@@ -1497,6 +1497,22 @@
   "sme_how_person": "Ako nam niste prvi pisali, pitajte nas prije nego što odgovorite.",
   "sme_report": "Prijavi",
   "sme_again": "Traži ponovno",
-  "emk_em_motion_map": "Aplikacija karte"
+  "emk_em_motion_map": "Aplikacija karte",
+  "emk_fx_s_power": "Provjerite je li uključen.",
+  "emk_fx_s_cable": "Provjerite kabel ili ga približite ako ga nema.",
+  "emk_fx_s_restart": "Isključite ga, pričekajte deset sekundi pa ga uključite.",
+  "emk_fx_s_pair": "Ponovno ga povežite u postavkama ovog uređaja.",
+  "emk_fx_s_paper": "Otvorite poklopac, stavite novu rolu i zatvorite.",
+  "emk_fx_s_charge": "Napunite ga ili mu zamijenite bateriju.",
+  "emk_fx_s_update": "Instalirajte ažuriranje koje čeka kad niste zauzeti.",
+  "emk_fx_s_clean": "Obrišite staklo suhom mekom krpom.",
+  "emk_fx_check": "Provjeri ponovno",
+  "emk_fx_still": "Još ne radi. Vaš se posao u međuvremenu nastavlja.",
+  "emk_fx_facts": "LynkSupport dobiva samo ove činjenice, ništa o vašim kupcima ili prodaji.",
+  "emk_fx_tried": "Što ste pokušali",
+  "emk_fx_send": "Pošalji u LynkSupport",
+  "emk_fx_person": "Osoba vam odgovara u LynkSupportu.",
+  "emk_fx_title": "Popravi ovo",
+  "emk_fx_report": "Prijavite problem"
  }
 }

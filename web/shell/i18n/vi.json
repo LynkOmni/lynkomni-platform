@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
+ "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
  "texts": {
   "account_menu": "Tài khoản",
   "action_add": "Thêm mục đầu tiên",
@@ -1497,6 +1497,22 @@
   "sme_how_person": "Nếu bạn không viết cho chúng tôi trước, hãy hỏi chúng tôi trước khi trả lời.",
   "sme_report": "Báo cáo",
   "sme_again": "Tìm lại",
-  "emk_em_motion_map": "Ứng dụng bản đồ"
+  "emk_em_motion_map": "Ứng dụng bản đồ",
+  "emk_fx_s_power": "Kiểm tra xem máy đã bật chưa.",
+  "emk_fx_s_cable": "Kiểm tra dây cáp, hoặc đưa lại gần nếu không có dây.",
+  "emk_fx_s_restart": "Tắt máy, chờ mười giây rồi bật lại.",
+  "emk_fx_s_pair": "Kết nối lại trong phần cài đặt của thiết bị này.",
+  "emk_fx_s_paper": "Mở nắp, lắp cuộn mới rồi đóng lại.",
+  "emk_fx_s_charge": "Sạc máy hoặc thay pin.",
+  "emk_fx_s_update": "Cài bản cập nhật đang chờ khi bạn không bận.",
+  "emk_fx_s_clean": "Lau mặt kính bằng khăn khô và mềm.",
+  "emk_fx_check": "Kiểm tra lại",
+  "emk_fx_still": "Máy vẫn chưa hoạt động. Công việc của bạn vẫn tiếp tục.",
+  "emk_fx_facts": "LynkSupport chỉ nhận những thông tin này, không có gì về khách hàng hay doanh số của bạn.",
+  "emk_fx_tried": "Những gì bạn đã thử",
+  "emk_fx_send": "Gửi đến LynkSupport",
+  "emk_fx_person": "Có người trả lời bạn trong LynkSupport.",
+  "emk_fx_title": "Sửa lỗi này",
+  "emk_fx_report": "Báo cáo sự cố"
  }
 }

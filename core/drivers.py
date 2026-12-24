@@ -78,6 +78,42 @@ def conditions_for(role):
     return out
 
 
+FIX = REGISTER["fix"]
+
+
+def fix_steps(role, condition):
+    """The plain steps behind Fix this for one piece in one condition (D30, D76), in order. Every step is done by the person's own hands;
+    none opens anything or changes a setting that touches money."""
+    out, kind = [], role_kind(role)
+    for step in FIX["steps"].get(condition, []):
+        out.append(step)
+        for x, e in FIX["extra"].items():
+            if e["after"] == step and condition in e["conditions"] and kind in e["kinds"]: out.append(x)
+    return out
+
+
+def problem_report(role, condition, device, tried):
+    """The facts of Report a problem (D25): the piece, its condition, the driver version, the kind of device (never the name its owner gave it) and the steps tried, never personal data."""
+    steps = fix_steps(role, condition) if role in REGISTER["roles"] else []
+    if not steps: raise ValueError("no such hardware problem")
+    return {"role": role, "condition": condition, "driver": REGISTER["pack"]["version"], "device": device, "tried": [x for x in steps if x in set(tried)]}
+
+
+def _device_kinds():
+    with open(os.path.join(ROOT, "catalog", "emulators.v1.json"), encoding="utf-8") as f: return {e["id"] for e in json.load(f)["emulators"]}
+
+
+def report_problems(report):
+    """Why a problem report is refused by the cloud: a fact that is not on the list, a missing one, or one that is not real."""
+    if set(report) != set(FIX["report_fields"]): return ["fields"]
+    out = []
+    if report["role"] not in REGISTER["roles"] or not fix_steps(report["role"], report["condition"]): return ["hardware"]
+    if report["driver"] not in [REGISTER["pack"]["version"]] + [p["version"] for p in REGISTER["previous"]]: out.append("driver")
+    if report["device"] not in _device_kinds(): out.append("device")
+    if [x for x in fix_steps(report["role"], report["condition"]) if x in report["tried"]] != report["tried"]: out.append("tried")
+    return out
+
+
 # ---- DRIVER UPDATE part C: the ladder moving work, files, paper forms, memory (D18 to D24, D59) ------------------------------------------
 LADDER_CAME_IN, BY_HAND, NO_SHORTCUT = REGISTER["ladder_came_in"], REGISTER["by_hand"], REGISTER["no_shortcut"]
 FILES, PAPER, TOUCHES = REGISTER["files"], REGISTER["paper_forms"], REGISTER["touches"]
@@ -229,6 +265,11 @@ def validate():
     so = REGISTER.get("software_only") or {}
     if so.get("supplied_by") != "user" or so.get("lynkomni_hardware") != "only_when_ordered":
         problems.append("software only: hardware comes from the user and LynkOmni hardware only when ordered")
+    for r in REGISTER["roles"]:                                   # every warning carries its own steps (D76), and no step opens anything or touches money (D30)
+        for c in conditions_for(r) if role_kind(r) in KINDS else ():
+            if REGISTER["conditions"][c]["warning"] and not fix_steps(r, c): problems.append(f"{r} {c}: a warning without its Fix this steps")
+    used = {x for v in FIX["steps"].values() for x in v} | set(FIX["extra"])
+    if used & set(FIX["never_steps"]): problems.append("Fix this never opens anything or changes a setting that touches money")
     for k in REGISTER["kinds"]:                                   # a stand-in on a phone or screen, or the written reason why not
         if not k.get("virtual") and not k.get("no_stand_in"): problems.append(f"{k['id']}: needs a stand-in or a reason why it has none")
         if not k.get("standards"): problems.append(f"{k['id']}: needs its open standards (D2)")

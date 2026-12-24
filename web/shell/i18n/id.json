@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
+ "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
  "texts": {
   "account_menu": "Akun",
   "action_add": "Tambahkan yang pertama",
@@ -1497,6 +1497,22 @@
   "sme_how_person": "Jika Anda tidak menulis lebih dulu kepada kami, tanyakan kepada kami sebelum membalas.",
   "sme_report": "Laporkan",
   "sme_again": "Cari lagi",
-  "emk_em_motion_map": "Aplikasi peta"
+  "emk_em_motion_map": "Aplikasi peta",
+  "emk_fx_s_power": "Pastikan alat ini menyala.",
+  "emk_fx_s_cable": "Periksa kabelnya, atau dekatkan jika tidak berkabel.",
+  "emk_fx_s_restart": "Matikan, tunggu sepuluh detik, lalu nyalakan.",
+  "emk_fx_s_pair": "Hubungkan lagi di pengaturan perangkat ini.",
+  "emk_fx_s_paper": "Buka penutupnya, pasang gulungan baru, lalu tutup.",
+  "emk_fx_s_charge": "Isi dayanya atau ganti baterainya.",
+  "emk_fx_s_update": "Pasang pembaruan yang menunggu saat Anda tidak sibuk.",
+  "emk_fx_s_clean": "Lap kacanya dengan kain kering yang lembut.",
+  "emk_fx_check": "Periksa lagi",
+  "emk_fx_still": "Alat ini masih belum berfungsi. Pekerjaan Anda tetap berjalan.",
+  "emk_fx_facts": "LynkSupport hanya menerima fakta ini, tidak ada tentang pelanggan atau penjualan Anda.",
+  "emk_fx_tried": "Yang sudah Anda coba",
+  "emk_fx_send": "Kirim ke LynkSupport",
+  "emk_fx_person": "Seseorang menjawab Anda di LynkSupport.",
+  "emk_fx_title": "Perbaiki ini",
+  "emk_fx_report": "Laporkan masalah"
  }
 }

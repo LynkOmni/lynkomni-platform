@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
+ "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Dodaj pierwszy",
@@ -1497,6 +1497,22 @@
   "sme_how_person": "Jeśli to nie Ty napisałeś do nas pierwszy, zapytaj nas, zanim odpowiesz.",
   "sme_report": "Zgłoś",
   "sme_again": "Szukaj ponownie",
-  "emk_em_motion_map": "Aplikacja mapy"
+  "emk_em_motion_map": "Aplikacja mapy",
+  "emk_fx_s_power": "Sprawdź, czy jest włączone.",
+  "emk_fx_s_cable": "Sprawdź kabel albo zbliż urządzenie, jeśli go nie ma.",
+  "emk_fx_s_restart": "Wyłącz, odczekaj dziesięć sekund i włącz.",
+  "emk_fx_s_pair": "Połącz je ponownie w ustawieniach tego urządzenia.",
+  "emk_fx_s_paper": "Otwórz pokrywę, włóż nową rolkę i zamknij.",
+  "emk_fx_s_charge": "Naładuj je lub wymień baterię.",
+  "emk_fx_s_update": "Zainstaluj oczekującą aktualizację, gdy nie masz ruchu.",
+  "emk_fx_s_clean": "Przetrzyj szybkę suchą, miękką ściereczką.",
+  "emk_fx_check": "Sprawdź ponownie",
+  "emk_fx_still": "Nadal nie działa. Twoja praca trwa w tym czasie dalej.",
+  "emk_fx_facts": "LynkSupport otrzymuje tylko te informacje, nic o Twoich klientach ani sprzedaży.",
+  "emk_fx_tried": "Co udało się wypróbować",
+  "emk_fx_send": "Wyślij do LynkSupport",
+  "emk_fx_person": "Człowiek odpowie Ci w LynkSupport.",
+  "emk_fx_title": "Napraw to",
+  "emk_fx_report": "Zgłoś problem"
  }
 }

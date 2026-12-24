@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
+ "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
  "texts": {
   "account_menu": "Teugatupe",
   "action_add": "Faaopoopo le muamua",
@@ -1497,6 +1497,22 @@
   "sme_how_person": "Afai e te lei muamua tusi mai ia i matou, fesili mai ae e te lei tali atu.",
   "sme_report": "Lipoti",
   "sme_again": "Toe saʻili",
-  "emk_em_motion_map": "Polokalame faʻafanua"
+  "emk_em_motion_map": "Polokalame faʻafanua",
+  "emk_fx_s_power": "Siaki po o ola.",
+  "emk_fx_s_cable": "Siaki lona uaea, pe faʻalatalata mai pe afai e leai sona uaea.",
+  "emk_fx_s_restart": "Tape, faʻatali sefulu sekone, ona toe ola lea.",
+  "emk_fx_s_pair": "Toe faʻafesoʻotaʻi i tulaga o lenei masini.",
+  "emk_fx_s_paper": "Tatala le ufiufi, tuʻu i ai se vili fou ma tapuni.",
+  "emk_fx_s_charge": "Faʻaʻave i ai le eletise, pe sui lana maa.",
+  "emk_fx_s_update": "Faʻapipiʻi le faʻafouga o loʻo faʻatali pe a e le pisi.",
+  "emk_fx_s_clean": "Solo lona tioata i se ie mago ma malu.",
+  "emk_fx_check": "Toe siaki",
+  "emk_fx_still": "E lei galue lava. O loʻo faʻaauau pea lau galuega.",
+  "emk_fx_facts": "E na o mea moni nei e maua e LynkSupport, e leai se mea e uiga i au tagata faʻatau poʻo au faʻatauga.",
+  "emk_fx_tried": "Mea na e taumafai i ai",
+  "emk_fx_send": "Lafo i LynkSupport",
+  "emk_fx_person": "E tali mai se tagata ia te oe i LynkSupport.",
+  "emk_fx_title": "Faalelei lenei mea",
+  "emk_fx_report": "Lipoti se faʻafitauli"
  }
 }

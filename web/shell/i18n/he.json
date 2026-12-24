@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "87a761b1369314ff4267fa4b7c714b1b67bbe6e234f18f0862d7bb6a6f044938",
+ "source_sha256": "85ff97e3e6b8cfe9ff2d31cb6e881e2bda715473b0d0ac71d2ce881c89562b1e",
  "texts": {
   "account_menu": "חשבון",
   "action_add": "הוסיפו את הראשון",
@@ -1497,6 +1497,22 @@
   "sme_how_person": "אם לא כתבתם לנו קודם, שאלו אותנו לפני שתשיבו.",
   "sme_report": "דיווח",
   "sme_again": "חיפוש חוזר",
-  "emk_em_motion_map": "אפליקציית המפה"
+  "emk_em_motion_map": "אפליקציית המפה",
+  "emk_fx_s_power": "בדקו שהוא דלוק.",
+  "emk_fx_s_cable": "בדקו את הכבל, או קרבו אותו אם אין לו כבל.",
+  "emk_fx_s_restart": "כבו אותו, חכו עשר שניות והדליקו.",
+  "emk_fx_s_pair": "חברו אותו מחדש בהגדרות המכשיר הזה.",
+  "emk_fx_s_paper": "פתחו את המכסה, הכניסו גליל חדש וסגרו.",
+  "emk_fx_s_charge": "הטעינו אותו או החליפו סוללה.",
+  "emk_fx_s_update": "התקינו את העדכון הממתין כשאינכם עסוקים.",
+  "emk_fx_s_clean": "נגבו את הזכוכית במטלית יבשה ורכה.",
+  "emk_fx_check": "בדיקה חוזרת",
+  "emk_fx_still": "זה עדיין לא עובד. בינתיים העבודה ממשיכה.",
+  "emk_fx_facts": "LynkSupport מקבל רק את הפרטים האלה, שום דבר על הלקוחות או המכירות שלכם.",
+  "emk_fx_tried": "מה ניסיתם",
+  "emk_fx_send": "שליחה אל LynkSupport",
+  "emk_fx_person": "אדם עונה לכם ב-LynkSupport.",
+  "emk_fx_title": "תיקון",
+  "emk_fx_report": "לדווח על בעיה"
  }
 }
