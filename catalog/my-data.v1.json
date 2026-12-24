@@ -42,7 +42,8 @@
    { "id": "names_first", "is": "one_of", "of": ["brand_first", "plain_first"], "storage": "names_first" },
    { "id": "names_brackets", "is": "one_of", "of": ["1", "0"], "storage": "names_brackets" },
    { "id": "menu_pins", "is": "map", "storage": "menu_pins" },
-   { "id": "menu_seen", "is": "map", "storage": "menu_seen" }
+   { "id": "menu_seen", "is": "map", "storage": "menu_seen" },
+   { "id": "map", "is": "map", "storage": "map" }
   ],
   "addresses": { "labels": ["home", "work", "other"], "most": 10, "most_letters": 200 }
  }

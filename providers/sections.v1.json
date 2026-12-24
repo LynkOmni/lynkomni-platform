@@ -38,7 +38,8 @@
     "delivery_partners",
     "tap_to_pay",
     "svc_listing_connectors",
-    "svc_pay_in_parts"
+    "svc_pay_in_parts",
+    "data_copy"
    ]
   },
   {
@@ -311,7 +312,10 @@
     "age_id_check",
     "phone_owner_networks",
     "six_background_checks",
-    "supplier_screening"
+    "supplier_screening",
+    "check_identity",
+    "check_registry",
+    "check_bank_account"
    ]
   },
   {
