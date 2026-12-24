@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "56fb3d5a13f32b0fe3aabdd181db53104894bdef832933de4082b2b7e849b28b",
+ "source_sha256": "71e4f35d2ba59928aeb8206b602b0b7344479254885b90a4f13002a252761aff",
  "texts": {
   "of_act_cash": "Otrzymana gotówka: {amount}",
   "of_act_created": "Dodano {date}",
@@ -8292,6 +8292,17 @@
   "gr_when_rule": "W nocy, od {from} do {to} tam, gdzie mieszka osoba, nic nie wychodzi: wiadomość czeka do rana. Najlepszy czas nigdy nie czeka dłużej niż dzień.",
   "gr_when_use_best": "Użyj najlepszego czasu",
   "gr_when_use_now": "Wyślij od razu",
-  "gr_why_channel_off": "E-mail i SMS wkrótce pojawią się w Twoim kraju. Do tego czasu używaj wiadomości w aplikacji."
+  "gr_why_channel_off": "E-mail i SMS wkrótce pojawią się w Twoim kraju. Do tego czasu używaj wiadomości w aplikacji.",
+  "gr_exp_few": "Na razie za mało osób, aby ocenić: każda grupa potrzebuje co najmniej {n}.",
+  "gr_exp_lift": "Powyżej grupy kontrolnej",
+  "gr_exp_rate": "Odsetek, który go osiągnął",
+  "gr_exp_rule": "Ile osób w każdej grupie osiągnęło cel. To tylko obraz, nigdy dowód.",
+  "gr_exp_title": "Co pokazuje test",
+  "gr_guard_bounces": "Kampania wstrzymała się sama: wróciło zbyt wiele wiadomości. Sprawdź listę, a potem wznów.",
+  "gr_guard_complaints": "Kampania wstrzymała się sama: zbyt wiele osób się poskarżyło. Zbadaj przyczynę, a potem wznów.",
+  "gr_guard_domain": "Kampania wstrzymała się sama: domena wysyłkowa straciła wpis. Sprawdź domenę, a potem wznów.",
+  "gr_log_resubscribed": "Zapisany ponownie",
+  "gr_skip_same_person": "Ta sama osoba, już wysłano",
+  "gr_why_test_phone": "Aby przetestować SMS, dodaj numer telefonu do listy testowej."
  }
 }

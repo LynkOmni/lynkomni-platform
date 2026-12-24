@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "56fb3d5a13f32b0fe3aabdd181db53104894bdef832933de4082b2b7e849b28b",
+ "source_sha256": "71e4f35d2ba59928aeb8206b602b0b7344479254885b90a4f13002a252761aff",
  "texts": {
   "of_act_cash": "Efectivo recibido: {amount}",
   "of_act_created": "Añadido el {date}",
@@ -8292,6 +8292,17 @@
   "gr_when_rule": "De noche, de {from} a {to} donde vive la persona, no sale nada: el mensaje espera a la mañana. La mejor hora nunca espera más de un día.",
   "gr_when_use_best": "Usar la mejor hora",
   "gr_when_use_now": "Enviar ahora",
-  "gr_why_channel_off": "El correo y los SMS llegarán pronto a su país. Mientras tanto, use los mensajes en la aplicación."
+  "gr_why_channel_off": "El correo y los SMS llegarán pronto a su país. Mientras tanto, use los mensajes en la aplicación.",
+  "gr_exp_few": "Aún hay muy pocas personas para juzgar: cada grupo necesita al menos {n}.",
+  "gr_exp_lift": "Por encima del grupo de control",
+  "gr_exp_rate": "Proporción que lo alcanzó",
+  "gr_exp_rule": "Cuántas personas de cada grupo alcanzaron el objetivo. Es una vista, nunca una prueba concluyente.",
+  "gr_exp_title": "Lo que muestra la prueba",
+  "gr_guard_bounces": "Se pausó sola: rebotaron demasiados mensajes. Revise la lista y luego reanude.",
+  "gr_guard_complaints": "Se pausó sola: se quejaron demasiadas personas. Investigue el motivo y luego reanude.",
+  "gr_guard_domain": "Se pausó sola: el dominio de envío perdió un registro. Revise el dominio y luego reanude.",
+  "gr_log_resubscribed": "Suscrito de nuevo",
+  "gr_skip_same_person": "La misma persona, ya enviado",
+  "gr_why_test_phone": "Añada un número de teléfono a su lista de prueba para probar un SMS."
  }
 }

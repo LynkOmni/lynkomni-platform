@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "56fb3d5a13f32b0fe3aabdd181db53104894bdef832933de4082b2b7e849b28b",
+ "source_sha256": "71e4f35d2ba59928aeb8206b602b0b7344479254885b90a4f13002a252761aff",
  "texts": {
   "of_act_cash": "Numerar primit: {amount}",
   "of_act_created": "Adăugat pe {date}",
@@ -8292,6 +8292,17 @@
   "gr_when_rule": "Noaptea, de la {from} la {to} acolo unde locuiește persoana, nu pleacă nimic: mesajul așteaptă dimineața. Cea mai bună oră nu așteaptă niciodată mai mult de o zi.",
   "gr_when_use_best": "Folosește cea mai bună oră",
   "gr_when_use_now": "Trimite imediat",
-  "gr_why_channel_off": "E-mailul și SMS-ul vin în curând în țara dvs. Până atunci, folosiți mesajele din aplicație."
+  "gr_why_channel_off": "E-mailul și SMS-ul vin în curând în țara dvs. Până atunci, folosiți mesajele din aplicație.",
+  "gr_exp_few": "Încă sunt prea puține persoane pentru a judeca: fiecare grup are nevoie de cel puțin {n}.",
+  "gr_exp_lift": "Peste grupul de control",
+  "gr_exp_rate": "Ponderea celor care l-au atins",
+  "gr_exp_rule": "Câte persoane din fiecare grup au atins obiectivul. Este o imagine, niciodată o dovadă.",
+  "gr_exp_title": "Ce arată testul",
+  "gr_guard_bounces": "S-a oprit singură: prea multe mesaje au fost returnate. Verificați lista, apoi reluați.",
+  "gr_guard_complaints": "S-a oprit singură: prea multe persoane s-au plâns. Aflați motivul, apoi reluați.",
+  "gr_guard_domain": "S-a oprit singură: domeniul de trimitere a pierdut o înregistrare. Verificați domeniul, apoi reluați.",
+  "gr_log_resubscribed": "Abonat din nou",
+  "gr_skip_same_person": "Aceeași persoană, deja trimis",
+  "gr_why_test_phone": "Adăugați un număr de telefon în lista de test pentru a testa un SMS."
  }
 }

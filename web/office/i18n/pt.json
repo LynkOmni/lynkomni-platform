@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "56fb3d5a13f32b0fe3aabdd181db53104894bdef832933de4082b2b7e849b28b",
+ "source_sha256": "71e4f35d2ba59928aeb8206b602b0b7344479254885b90a4f13002a252761aff",
  "texts": {
   "of_act_cash": "Dinheiro recebido: {amount}",
   "of_act_created": "Adicionado em {date}",
@@ -8292,6 +8292,17 @@
   "gr_when_rule": "À noite, das {from} às {to} onde a pessoa vive, nada sai: a mensagem espera pela manhã. A melhor hora nunca espera mais de um dia.",
   "gr_when_use_best": "Usar a melhor hora",
   "gr_when_use_now": "Enviar já",
-  "gr_why_channel_off": "O e-mail e o SMS chegam em breve ao seu país. Até lá, use as mensagens na aplicação."
+  "gr_why_channel_off": "O e-mail e o SMS chegam em breve ao seu país. Até lá, use as mensagens na aplicação.",
+  "gr_exp_few": "Ainda há poucas pessoas para julgar: cada grupo precisa de pelo menos {n}.",
+  "gr_exp_lift": "Acima do grupo de controle",
+  "gr_exp_rate": "Parcela que a atingiu",
+  "gr_exp_rule": "Quantas pessoas em cada grupo atingiram a meta. É uma visão, nunca uma prova.",
+  "gr_exp_title": "O que o teste mostra",
+  "gr_guard_bounces": "Ela pausou sozinha: mensagens demais voltaram. Verifique a lista e depois retome.",
+  "gr_guard_complaints": "Ela pausou sozinha: pessoas demais reclamaram. Investigue o motivo e depois retome.",
+  "gr_guard_domain": "Ela pausou sozinha: o domínio de envio perdeu um registro. Verifique o domínio e depois retome.",
+  "gr_log_resubscribed": "Inscrito de novo",
+  "gr_skip_same_person": "Mesma pessoa, já enviado",
+  "gr_why_test_phone": "Adicione um número de telefone à sua lista de teste para testar um SMS."
  }
 }

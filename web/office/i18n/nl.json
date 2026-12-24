@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "56fb3d5a13f32b0fe3aabdd181db53104894bdef832933de4082b2b7e849b28b",
+ "source_sha256": "71e4f35d2ba59928aeb8206b602b0b7344479254885b90a4f13002a252761aff",
  "texts": {
   "of_act_cash": "Contant ontvangen: {amount}",
   "of_act_created": "Toegevoegd op {date}",
@@ -8292,6 +8292,17 @@
   "gr_when_rule": "'s Nachts, van {from} tot {to} waar de persoon woont, gaat er niets uit: het bericht wacht op de ochtend. Het beste moment wacht nooit langer dan een dag.",
   "gr_when_use_best": "Beste moment gebruiken",
   "gr_when_use_now": "Meteen versturen",
-  "gr_why_channel_off": "E-mail en sms komen binnenkort naar uw land. Gebruik tot dan berichten in de app."
+  "gr_why_channel_off": "E-mail en sms komen binnenkort naar uw land. Gebruik tot dan berichten in de app.",
+  "gr_exp_few": "Nog te weinig mensen om te oordelen: elke groep heeft er minstens {n} nodig.",
+  "gr_exp_lift": "Boven de controlegroep",
+  "gr_exp_rate": "Aandeel dat het bereikte",
+  "gr_exp_rule": "Hoeveel mensen in elke groep het doel hebben bereikt. Een beeld, nooit een bewijs.",
+  "gr_exp_title": "Wat de test laat zien",
+  "gr_guard_bounces": "De campagne heeft zichzelf gepauzeerd: te veel berichten kwamen terug. Controleer de lijst en hervat daarna.",
+  "gr_guard_complaints": "De campagne heeft zichzelf gepauzeerd: te veel mensen klaagden. Zoek de reden uit en hervat daarna.",
+  "gr_guard_domain": "De campagne heeft zichzelf gepauzeerd: het verzenddomein mist een record. Controleer het domein en hervat daarna.",
+  "gr_log_resubscribed": "Opnieuw aangemeld",
+  "gr_skip_same_person": "Zelfde persoon, al verzonden",
+  "gr_why_test_phone": "Voeg een telefoonnummer toe aan uw testlijst om een sms te testen."
  }
 }

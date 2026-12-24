@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "56fb3d5a13f32b0fe3aabdd181db53104894bdef832933de4082b2b7e849b28b",
+ "source_sha256": "71e4f35d2ba59928aeb8206b602b0b7344479254885b90a4f13002a252761aff",
  "texts": {
   "of_act_cash": "Cash received: {amount}",
   "of_act_created": "Added on {date}",
@@ -8292,6 +8292,17 @@
   "gr_when_rule": "At night, from {from} to {to} where the person lives, nothing goes out: the message waits for their morning. Best time never waits more than a day.",
   "gr_when_use_best": "Use best time",
   "gr_when_use_now": "Send at once",
-  "gr_why_channel_off": "Email and text are coming to your country soon. Until then, use messages in the app."
+  "gr_why_channel_off": "Email and text are coming to your country soon. Until then, use messages in the app.",
+  "gr_exp_few": "Too few people to judge yet: each group needs at least {n}.",
+  "gr_exp_lift": "Above the holdout",
+  "gr_exp_rate": "Share that reached it",
+  "gr_exp_rule": "How many people in each group reached the goal. A view, never proof.",
+  "gr_exp_title": "What the test shows",
+  "gr_guard_bounces": "It paused by itself: too many messages bounced. Check the list, then resume.",
+  "gr_guard_complaints": "It paused by itself: too many people complained. Look into it, then resume.",
+  "gr_guard_domain": "It paused by itself: the sending domain lost a record. Check the domain, then resume.",
+  "gr_log_resubscribed": "Subscribed again",
+  "gr_skip_same_person": "Same person, already sent",
+  "gr_why_test_phone": "Add a phone number to your test list to test a text."
  }
 }

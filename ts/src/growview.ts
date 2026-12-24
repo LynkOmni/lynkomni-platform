@@ -32,7 +32,7 @@ const GR_KITS: Record<string, { steps: GrStep[]; goal: GrCampaign["goal"] }> = {
   journey: { goal: "purchased", steps: [{ kind: "send", channel: "email", message: "gr_msg_intro" }, { kind: "wait", days: 2 }, { kind: "split", event: "opened", yes: 3, no: 4 },
     { kind: "send", channel: "in_app", message: "gr_msg_offer", to: 5 }, { kind: "send", channel: "text", message: "gr_msg_offer" }, { kind: "wait", days: 3 }, { kind: "send", channel: "email", message: "gr_msg_last" }] },
   newsletter: { goal: null, steps: [{ kind: "send", channel: "email", message: "gr_msg_news" }] },
-  subject_test: { goal: null, steps: [{ kind: "experiment", variants: [{ name: "A", bp: 4500, to: 1 }, { name: "B", bp: 4500, to: 2 }], holdout_bp: 1000 },
+  subject_test: { goal: "opened", steps: [{ kind: "experiment", variants: [{ name: "A", bp: 4500, to: 1 }, { name: "B", bp: 4500, to: 2 }], holdout_bp: 1000 },
     { kind: "send", channel: "email", message: "gr_msg_subject_a", to: 3 }, { kind: "send", channel: "email", message: "gr_msg_subject_b" }] },
 };
 /** A step added from the palette starts with these settings, then the person changes them. */
@@ -41,7 +41,7 @@ const GR_NEW: Record<string, GrStep> = {
   split: { kind: "split", event: "opened" }, goal_check: { kind: "goal_check" },
 };
 const GR_WHY = new Set(["rights", "name", "segment", "steps", "step_kind", "step_target", "send", "wait", "split", "experiment", "experiment_shares", "goal", "paths",
-  "not_draft", "simulate_first", "test_list", "test_first", "test_many", "test_customer", "domain", "domain_name", "domain_records", "own", "reason", "not_in_review",
+  "not_draft", "simulate_first", "test_list", "test_first", "test_many", "test_phone", "test_customer", "domain", "domain_name", "domain_records", "own", "reason", "not_in_review",
   "not_approved", "channel_off", "not_live", "not_paused", "cap_raise", "audience", "missing"]);
 
 export class GrView {
@@ -140,10 +140,19 @@ export class GrView {
     if (c.state === "live" || c.state === "paused") out.push(this.btn(`close:${id}`, "gr_close"));
     return out.join("");
   }
+  /** Why a live campaign stopped by itself, beside its state. */
+  private guardNote(c: GrCampaign): string { return c.state === "paused" && c.why.startsWith("guard_") ? `<p class="note">${grEsc(this.t(`gr_${c.why}`))}</p>` : ""; }
+  private pct(bp: number): string { return `${(bp / 100).toFixed(1)}%`; }
+  /** What each experiment shows about the goal, a view and never proof. */
+  private experimentSection(c: GrCampaign): string {
+    return this.X.experiments(c.id).filter(() => c.launched !== null).map((x) => this.section("gr_exp_title", this.table(["of_group", "gr_col_people", "gr_log_goal", "gr_exp_rate", "gr_exp_lift"],
+      x.groups.map((g) => [grEsc(g.group === "holdout" ? this.t("gr_holdout") : g.group), String(g.people), String(g.goal), this.pct(g.rate), g.lift === null ? "—" : `${g.lift > 0 ? "+" : ""}${this.pct(g.lift)}`]), [1, 2, 3, 4])
+      + (x.enough ? "" : `<p class="note">${grEsc(this.t("gr_exp_few", { n: GRV.experiment.min_people }))}</p>`), "gr_exp_rule")).join("");
+  }
   private campaignsPage(): string {
     const X = this.X;
     const rows = X.campaigns.map((c) => [`<button class="secondary" data-act="of:gr:open:${c.id}">${grEsc(c.name)}</button>`, grEsc(X.segments.find((s) => s.id === c.segment)?.name ?? ""),
-      grEsc(this.t(`gr_state_${c.state}`)), String(X.sentBy(c.id)), grEsc(this.name(c.builder)), `<div class="acl-acts">${this.nextActs(c)}</div>`]);
+      grEsc(this.t(`gr_state_${c.state}`)) + this.guardNote(c), String(X.sentBy(c.id)), grEsc(this.name(c.builder)), `<div class="acl-acts">${this.nextActs(c)}</div>`]);
     const kits: [string, string][] = Object.keys(GR_KITS).map((k) => [k, this.t(`gr_kit_${k}`)]);
     const segs: [string, string][] = X.segments.map((s) => [s.id, s.name]);
     const make = `${this.field("grName", "name", "gr_name", "gr_hint_name")}${this.select("grKit", "kit", "fw_start_from", kits)}${segs.length ? this.select("grSeg", "segment", "gr_segment", segs) : ""}${this.select("grWhen", "when", "gr_when", [["now", this.t("gr_when_now")], ["best", this.t("gr_when_best")]])}<div class="acl-acts">${this.btn("create", "gr_create", "primary")}</div>`;
@@ -208,19 +217,19 @@ export class GrView {
    *  since the engine replaces the list as a whole (at most the register's number, never a customer). */
   private tl = new DataGrid("tl", [], 0); tlWhy: (string | null)[] = [];
   private tlGrid(): DataGrid {
-    const cols: GridCol[] = [{ key: "name", label: "crl_f_name", kind: "text", hint: "gw_hint_fld_name" }, { key: "email", label: "crl_f_email", kind: "text", format: "email" }];
+    const cols: GridCol[] = [{ key: "name", label: "crl_f_name", kind: "text", hint: "gw_hint_fld_name" }, { key: "email", label: "crl_f_email", kind: "text", format: "email" }, { key: "phone", label: "crl_f_phone", kind: "text", format: "phone" }];
     const g = new DataGrid("tl", cols, 0);
-    g.rows = this.tl.rows.length ? this.tl.rows : [{ name: "", email: "" }, { name: "", email: "" }];
+    g.rows = this.tl.rows.length ? this.tl.rows : [{ name: "", email: "", phone: "" }, { name: "", email: "", phone: "" }];
     (g as unknown as { pasted: string }).pasted = (this.tl as unknown as { pasted: string }).pasted ?? "";
     this.tl = g; return g;
   }
   private saveTestList(): void {
     const g = this.tlGrid(), rows = g.filled();
-    const why = rows.map((r) => !(r["name"] ?? "").trim() ? "gr_why_name" : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((r["email"] ?? "").trim()) ? "gw_why_bad_email" : null);
+    const why = rows.map((r) => !(r["name"] ?? "").trim() ? "gr_why_name" : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((r["email"] ?? "").trim()) ? "gw_why_bad_email" : (r["phone"] ?? "").trim() && !/^\+?[0-9][0-9 ()-]{5,18}$/.test((r["phone"] ?? "").trim()) ? "gw_why_bad_phone" : null);
     this.tlWhy = why;
     if (!rows.length) { this.said({ ok: false, why: "name" }, ""); return; }
     if (why.some((x) => x)) { g.rows = rows; this.note = { ok: false, text: this.t("crl_rows_to_fix", { n: why.filter((x) => x).length }) }; return; }
-    const r = this.X.setSeeds(rows.map((x) => ({ name: (x["name"] ?? "").trim(), email: (x["email"] ?? "").trim() })), this.who);
+    const r = this.X.setSeeds(rows.map((x) => ({ name: (x["name"] ?? "").trim(), email: (x["email"] ?? "").trim(), phone: (x["phone"] ?? "").trim() })), this.who);
     if (this.said(r, "acl_rows_saved", { n: rows.length })) { g.reset(2); this.tlWhy = []; }
   }
   private emailPage(): string {
@@ -228,7 +237,7 @@ export class GrView {
     const doms = [...X.domains.values()].map((d) => [grEsc(d.name), grEsc(this.t(`gr_dom_${d.state}`)), grEsc(GRV.domains.records.map((r) => `${r.toUpperCase()} ${this.t(d.records[r] ? "gr_found" : "gr_missing")}`).join(" · ")),
       d.state === "verified" ? "" : this.btn(`verify:${d.name}`, "gr_check")]);
     const add = `${this.field("grDom", "domain", "gr_domain", "=mail.yourshop.example")}<div class="acl-acts">${this.btn("domain", "gr_add_domain")}</div>`;
-    const seeds = `${X.seeds.length ? `<ul class="rows">${X.seeds.map((s) => `<li class="crl-row"><span>${grEsc(s.name)}</span><span class="note">${grEsc(s.email)}</span></li>`).join("")}</ul>` : this.none()}
+    const seeds = `${X.seeds.length ? `<ul class="rows">${X.seeds.map((s) => `<li class="crl-row"><span>${grEsc(s.name)}</span><span class="note">${grEsc([s.email, s.phone].filter(Boolean).join(" · "))}</span></li>`).join("")}</ul>` : this.none()}
       ${this.tlGrid().html(this.c.t, grEsc, "of:gr:grid", this.tlWhy)}<div class="acl-acts">${this.btn("testlist", "acl_save", "primary")}</div>`;   // the whole test list at once, typed or pasted
     const log = X.log.slice(-30).reverse().map((l) => [grEsc(this.when(l.at)), grEsc(l.who === "system" ? this.t("fw_system") : this.name(l.who)), grEsc(this.t(`gr_log_${l.kind}`)), grEsc(X.campaign(l.campaign)?.name ?? ""), grEsc(l.channel ? (l.channel in GRV.channels ? this.t(`gr_ch_${l.channel}`) : l.channel) : ""), grEsc(this.logWhy(l.kind, l.why))]);
     return `${this.top("gr_email")}<!--channels-->${this.section("gr_domains", (doms.length ? this.table(["gr_domain", "of_col_state", "gr_col_records", "of_col_action"], doms) : this.none()) + add, "gr_domains_rule")}${this.section("gr_test_list", seeds, "gr_test_rule")}${this.section("gr_log", log.length ? this.table(["of_col_date", "fw_col_by", "fw_col_what", "gr_col_campaign", "gr_col_channel", "fw_col_why"], log) : this.none(), "gr_log_rule")}`.replace("<!--channels-->", this.channelsSection());
@@ -240,13 +249,13 @@ export class GrView {
     const rep = X.reports.get(c.id) ?? [];
     const steps = rep.map((s) => [grEsc(this.stepText(c.steps[s.pc]!)), String(s.reached), String(s.sent), grEsc(s.kind === "split" ? this.t("gr_yes_no", { yes: s.yes, no: s.no }) : s.kind === "experiment" ? Object.entries(s.variants).map(([k, n]) => `${k === "holdout" ? this.t("gr_holdout") : k} ${n}`).join(" · ") : this.skips(s.skipped))]);
     const states = (["active", "waiting", "done", "goal", "exited"] as const).map((s) => `${this.t(`gr_entry_${s}`)} ${X.count(c.id, s)}`).join(" · ");
-    const buys = X.entries.filter((e) => e.state === "goal").map((e) => ({ key: e.key, at: e.at, amount: 10_000 }));
+    const buys = X.purchases();   // only sales whose worth is known
     const money = this.c.money ?? ((m: number) => String(m));
     const views = (GRV.attribution.models as readonly GrModel[]).map((m) => {
       const a = X.attribution(m, buys);
       return [grEsc(this.t(`gr_model_${m}`)), grEsc(a.rows.map((r) => `${X.campaign(r.campaign)?.name ?? ""} ${money(r.credit)}`).join(" · ") || "—"), grEsc(money(a.untouched))];
     });
-    return `${this.top("gr_results")}<div class="acl-form">${pick}</div><p class="note">${grEsc(states)}</p>${this.section("gr_steps", steps.length ? this.table(["gr_col_step", "gr_col_reached", "gr_col_sent", "gr_col_skipped"], steps, [1, 2]) : this.none())}<!--delivery-->${this.section("gr_attribution", this.table(["gr_col_model", "gr_col_credit", "gr_col_untouched"], views), "gr_attribution_rule")}`.replace("<!--delivery-->", this.deliverySection(c));
+    return `${this.top("gr_results")}<div class="acl-form">${pick}</div><p class="note">${grEsc(states)}</p>${this.guardNote(c)}${this.experimentSection(c)}${this.section("gr_steps", steps.length ? this.table(["gr_col_step", "gr_col_reached", "gr_col_sent", "gr_col_skipped"], steps, [1, 2]) : this.none())}<!--delivery-->${this.section("gr_attribution", this.table(["gr_col_model", "gr_col_credit", "gr_col_untouched"], views), "gr_attribution_rule")}`.replace("<!--delivery-->", this.deliverySection(c));
   }
   private crmPage(): string {
     const X = this.X;
@@ -273,7 +282,7 @@ export class GrView {
     X.suppress("s199", "do_not_contact", "all", "ana"); X.suppress("s51", "hard_bounce", "email", "ana");
     X.setCap("email", 2, "ana");
     X.addDomain(GR_DOMAIN, "ana"); this.added.add(GR_DOMAIN); X.verifyDomain(GR_DOMAIN, "ana");
-    X.setSeeds([{ name: "Ana (test)", email: "ana.test@sample.example" }], "ana");
+    X.setSeeds([{ name: "Ana (test)", email: "ana.test@sample.example", phone: "+250780009999" }], "ana");
     const everyone = X.addSegment(this.t("gr_seg_everyone"), "dynamic", { rules: [{ field: "language", op: "in", value: ["en", "fr", "sw"] }] }, "ana").id!;
     X.addSegment(this.t("gr_seg_country", { code: "RW" }), "dynamic", { rules: [{ field: "country", op: "eq", value: "RW" }] }, "ana");
     const ship = (name: string, kit: string, timing: "now" | "best" = "now"): string => {
@@ -289,10 +298,13 @@ export class GrView {
     this.pass(1440);
     for (const s of X.sends.filter((x) => x.campaign === j && !x.test)) if (Number(s.key.slice(1)) % 3 === 0) X.event(s.key, "opened", j);
     this.pass(1440);
-    this.pass(2 * 1440); for (let i = 21; i <= 200; i += 21) X.event(`s${i}`, "purchased", "");
+    this.pass(2 * 1440); for (let i = 21; i <= 200; i += 21) X.event(`s${i}`, "purchased", "", "system", 10_000);
     this.pass(1440);
     const st = X.create({ name: this.t("gr_kit_subject_test"), segment: everyone, ...GR_KITS["subject_test"]!, domain: GR_DOMAIN }, "ana").id!;
     X.simulate(st, "ana"); X.test(st, "ana"); X.submit(st, "ana");
+    this.pass(8 * 1440); const tried = ship(`${this.t("gr_kit_subject_test")} 1`, "subject_test");   // one that ran, so its result can be seen
+    const got = new Set(X.sends.filter((s) => s.campaign === tried && !s.test).map((s) => s.key));
+    for (const e of X.entries.filter((x) => x.campaign === tried && got.has(x.key))) if (Number(e.key.slice(1)) % (e.groups?.[0] === "A" ? 6 : 4) === 0) X.event(e.key, "opened", tried);
     this.open = j; this.sampleOn = true;
   }
 

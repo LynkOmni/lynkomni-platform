@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "56fb3d5a13f32b0fe3aabdd181db53104894bdef832933de4082b2b7e849b28b",
+ "source_sha256": "71e4f35d2ba59928aeb8206b602b0b7344479254885b90a4f13002a252761aff",
  "texts": {
   "of_act_cash": "Amafaranga mu ntoki yakiriwe: {amount}",
   "of_act_created": "Yongeweho ku wa {date}",
@@ -8292,6 +8292,17 @@
   "gr_when_rule": "Nijoro, kuva {from} kugeza {to} aho umuntu atuye, nta kintu cyoherezwa: ubutumwa butegereza igitondo. Igihe cyiza ntikigera gitegereza kurenza umunsi umwe.",
   "gr_when_use_best": "Koresha igihe cyiza",
   "gr_when_use_now": "Ohereza ako kanya",
-  "gr_why_channel_off": "Imeyili n'ubutumwa bugufi biraza vuba mu gihugu cyawe. Kugeza icyo gihe, koresha ubutumwa bwo muri porogaramu."
+  "gr_why_channel_off": "Imeyili n'ubutumwa bugufi biraza vuba mu gihugu cyawe. Kugeza icyo gihe, koresha ubutumwa bwo muri porogaramu.",
+  "gr_exp_few": "Abantu baracyari bake ku buryo utafata umwanzuro: buri tsinda rikeneye nibura {n}.",
+  "gr_exp_lift": "Hejuru y'itsinda ry'igenzura",
+  "gr_exp_rate": "Igice cy'abayigezeho",
+  "gr_exp_rule": "Abantu bangahe muri buri tsinda bageze ku ntego. Ni ishusho gusa, si gihamya.",
+  "gr_exp_title": "Ibyo igerageza ryerekana",
+  "gr_guard_bounces": "Byihagaritse: ubutumwa bwinshi cyane bwagarutse. Genzura urutonde, hanyuma ukomeze.",
+  "gr_guard_complaints": "Byihagaritse: abantu benshi cyane binubye. Shaka impamvu, hanyuma ukomeze.",
+  "gr_guard_domain": "Byihagaritse: izina ry'urubuga ryohereza ryatakaje inyandiko. Genzura izina ry'urubuga, hanyuma ukomeze.",
+  "gr_log_resubscribed": "Yongeye kwiyandikisha",
+  "gr_skip_same_person": "Ni umuntu umwe, byamaze koherezwa",
+  "gr_why_test_phone": "Ongeraho nimero ya telefone ku rutonde rw'igerageza kugira ngo ugerageze ubutumwa bugufi."
  }
 }

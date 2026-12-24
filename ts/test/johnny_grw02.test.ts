@@ -21,7 +21,7 @@ function team(n = 2000) {
   clock = 0;
   const box = grOutbox(), added = new Set(["mail.fabrikam.example"]), G = new LiveGrow(PEOPLE, "fabrikam", () => clock, box, grDomainCheck(added)), T = new GrowTime(G, off);
   G.addContacts(Array.from({ length: n }, (_, j) => { const i = j + 1; return { key: `c${i}`, name: `Sample ${i}`, email: `p${i}@sample.example`, country: land(i), language: "en", consent: (i % 10 ? { email: "asked" } : {}) as Record<string, string> }; }), "ana");
-  G.addDomain("mail.fabrikam.example", "ana"); G.verifyDomain("mail.fabrikam.example", "ana"); G.setSeeds([{ name: "Test", email: "test@fabrikam.example" }], "ana");
+  G.addDomain("mail.fabrikam.example", "ana"); G.verifyDomain("mail.fabrikam.example", "ana"); G.setSeeds([{ name: "Test", email: "test@fabrikam.example", phone: "+250700000001" }], "ana");
   const seg = G.addSegment("Everyone", "dynamic", { rules: [{ field: "language", op: "eq", value: "en" }] }, "ana").id!;
   return { G, T, seg, box };
 }

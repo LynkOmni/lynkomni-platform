@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "56fb3d5a13f32b0fe3aabdd181db53104894bdef832933de4082b2b7e849b28b",
+ "source_sha256": "71e4f35d2ba59928aeb8206b602b0b7344479254885b90a4f13002a252761aff",
  "texts": {
   "of_act_cash": "Alınan nakit: {amount}",
   "of_act_created": "{date} tarihinde eklendi",
@@ -8292,6 +8292,17 @@
   "gr_when_rule": "Geceleri, kişinin yaşadığı yerde {from} ile {to} arasında hiçbir şey gönderilmez: mesaj sabahı bekler. En iyi zaman asla bir günden fazla beklemez.",
   "gr_when_use_best": "En iyi zamanı kullan",
   "gr_when_use_now": "Hemen gönder",
-  "gr_why_channel_off": "E-posta ve SMS yakında ülkenize geliyor. O zamana kadar uygulama içi mesajları kullanın."
+  "gr_why_channel_off": "E-posta ve SMS yakında ülkenize geliyor. O zamana kadar uygulama içi mesajları kullanın.",
+  "gr_exp_few": "Karar vermek için henüz çok az kişi var: her grupta en az {n} kişi gerekir.",
+  "gr_exp_lift": "Kontrol grubunun üzerinde",
+  "gr_exp_rate": "Hedefe ulaşanların payı",
+  "gr_exp_rule": "Her grupta kaç kişinin hedefe ulaştığı. Bu bir görünümdür, asla kanıt değildir.",
+  "gr_exp_title": "Testin gösterdiği",
+  "gr_guard_bounces": "Kendiliğinden duraklatıldı: çok fazla mesaj geri döndü. Listeyi kontrol edin, sonra sürdürün.",
+  "gr_guard_complaints": "Kendiliğinden duraklatıldı: çok fazla kişi şikâyet etti. Nedenini araştırın, sonra sürdürün.",
+  "gr_guard_domain": "Kendiliğinden duraklatıldı: gönderim alan adı bir kaydını kaybetti. Alan adını kontrol edin, sonra sürdürün.",
+  "gr_log_resubscribed": "Yeniden abone oldu",
+  "gr_skip_same_person": "Aynı kişi, zaten gönderildi",
+  "gr_why_test_phone": "Kısa mesajı denemek için test listenize bir telefon numarası ekleyin."
  }
 }

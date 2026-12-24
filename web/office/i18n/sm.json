@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "56fb3d5a13f32b0fe3aabdd181db53104894bdef832933de4082b2b7e849b28b",
+ "source_sha256": "71e4f35d2ba59928aeb8206b602b0b7344479254885b90a4f13002a252761aff",
  "texts": {
   "of_act_cash": "Tupe ua maua: {amount}",
   "of_act_created": "Faaopoopo i le {date}",
@@ -8292,6 +8292,17 @@
   "gr_when_rule": "I le pō, mai le {from} i le {to} i le mea o loʻo nofo ai le tagata, e leai se mea e alu: e faʻatali le feʻau i le taeao. E lē faʻatali lava le taimi sili i le sili atu ma le aso e tasi.",
   "gr_when_use_best": "Faʻaaogā le taimi sili",
   "gr_when_use_now": "Lafo loa",
-  "gr_why_channel_off": "O loʻo sau vave le imeli ma le tusitusiga i lou atunuʻu. Seʻia oʻo i lena taimi, faʻaaogā feʻau i totonu o le polokalama."
+  "gr_why_channel_off": "O loʻo sau vave le imeli ma le tusitusiga i lou atunuʻu. Seʻia oʻo i lena taimi, faʻaaogā feʻau i totonu o le polokalama.",
+  "gr_exp_few": "E toʻaitiiti tele tagata e faʻamasino ai i le taimi nei: e manaʻomia i vaega taʻitasi le itiiti ifo i le {n}.",
+  "gr_exp_lift": "I luga aʻe o le vaega pulea",
+  "gr_exp_rate": "Vaega na ausia",
+  "gr_exp_rule": "E toʻafia tagata i vaega taʻitasi na ausia le sini. O se vaaiga lea, e lē o se faʻamaoniga.",
+  "gr_exp_title": "O le mea o loʻo faʻaalia i le faʻataʻitaʻiga",
+  "gr_guard_bounces": "Na taofi e ia lava: ua tele naua feʻau na toe foʻi mai. Siaki le lisi, ona toe faʻaauau lea.",
+  "gr_guard_complaints": "Na taofi e ia lava: ua toʻatele naua tagata na faitio. Suʻe le mafuaʻaga, ona toe faʻaauau lea.",
+  "gr_guard_domain": "Na taofi e ia lava: ua leiloa se faʻamaumauga a le vaega tuatusi e lafo ai. Siaki le vaega tuatusi, ona toe faʻaauau lea.",
+  "gr_log_resubscribed": "Ua toe lesitala",
+  "gr_skip_same_person": "O le tagata lava e tasi, ua uma ona lafo",
+  "gr_why_test_phone": "Faʻaopoopo se numera telefoni i lau lisi faʻataʻitaʻi e faʻataʻitaʻi ai se feʻau tusia."
  }
 }

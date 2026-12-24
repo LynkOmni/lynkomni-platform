@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "56fb3d5a13f32b0fe3aabdd181db53104894bdef832933de4082b2b7e849b28b",
+ "source_sha256": "71e4f35d2ba59928aeb8206b602b0b7344479254885b90a4f13002a252761aff",
  "texts": {
   "of_act_cash": "Qullqi chaskisqa: {amount}",
   "of_act_created": "{date} nisqapi yapasqa",
@@ -8292,6 +8292,17 @@
   "gr_when_rule": "Tutapi, {from} manta {to} kama runap tiyasqanpi, mana imapas lluqsinchu: willakuyqa paqarinta suyan. Aswan allin pachaqa manam hayk'aqpas huk p'unchawmanta aswanta suyanchu.",
   "gr_when_use_best": "Aswan allin pachata llamk'achiy",
   "gr_when_use_now": "Kunallan apachiy",
-  "gr_why_channel_off": "Correopas qillqa willakuypas pisi p'unchawllapi suyuykiman chayamunqa. Chaykama aplicación ukhupi willakuykunata llamk'achiy."
+  "gr_why_channel_off": "Correopas qillqa willakuypas pisi p'unchawllapi suyuykiman chayamunqa. Chaykama aplicación ukhupi willakuykunata llamk'achiy.",
+  "gr_exp_few": "Runakunaqa pisillaraqmi yachanapaq: sapa huñum munan {n} runallatapas.",
+  "gr_exp_lift": "Qhawaq huñumanta aswan hanaq",
+  "gr_exp_rate": "Chayaqkunapa rakin",
+  "gr_exp_rule": "Sapa huñupi haykam runakuna munasqanman chayarqanku. Qawayllam, manam pruebachu.",
+  "gr_exp_title": "Prueba imatam qawachin",
+  "gr_guard_bounces": "Kikillanmanta sayarun: achka willakuykunam kutimurun. Listata qaway, chaymanta hinallataq ruray.",
+  "gr_guard_complaints": "Kikillanmanta sayarun: achka runakunam quejakurunku. Imaraykutaq chayta qaway, chaymanta hinallataq ruray.",
+  "gr_guard_domain": "Kikillanmanta sayarun: apachiq dominiom huk qillqata chinkachirun. Dominiota qaway, chaymanta hinallataq ruray.",
+  "gr_log_resubscribed": "Wakmanta qillqakusqa",
+  "gr_skip_same_person": "Kikin runa, ñam apachisqaña",
+  "gr_why_test_phone": "Willakuyta pruebanaykipaq, pruebana listaykiman telefono yupayta yapay."
  }
 }

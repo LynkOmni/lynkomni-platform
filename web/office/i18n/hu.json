@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "56fb3d5a13f32b0fe3aabdd181db53104894bdef832933de4082b2b7e849b28b",
+ "source_sha256": "71e4f35d2ba59928aeb8206b602b0b7344479254885b90a4f13002a252761aff",
  "texts": {
   "of_act_cash": "Átvett készpénz: {amount}",
   "of_act_created": "Hozzáadva: {date}",
@@ -8292,6 +8292,17 @@
   "gr_when_rule": "Éjjel, {from} és {to} között az illető lakóhelyén, semmi nem megy ki: az üzenet megvárja a reggelt. A legjobb idő soha nem vár egy napnál tovább.",
   "gr_when_use_best": "Legjobb idő használata",
   "gr_when_use_now": "Küldés azonnal",
-  "gr_why_channel_off": "Az e-mail és az SMS hamarosan elérhető az országában. Addig használja az alkalmazáson belüli üzeneteket."
+  "gr_why_channel_off": "Az e-mail és az SMS hamarosan elérhető az országában. Addig használja az alkalmazáson belüli üzeneteket.",
+  "gr_exp_few": "Még túl kevesen vannak az értékeléshez: minden csoportban legalább {n} fő kell.",
+  "gr_exp_lift": "A kontrollcsoport felett",
+  "gr_exp_rate": "Akik elérték, arányuk",
+  "gr_exp_rule": "Hányan érték el a célt az egyes csoportokban. Ez csak áttekintés, sosem bizonyíték.",
+  "gr_exp_title": "Mit mutat a teszt",
+  "gr_guard_bounces": "Magától szünetel: túl sok üzenet pattant vissza. Ellenőrizze a listát, majd folytassa.",
+  "gr_guard_complaints": "Magától szünetel: túl sokan panaszkodtak. Nézzen utána az okának, majd folytassa.",
+  "gr_guard_domain": "Magától szünetel: a küldő tartomány elvesztett egy rekordot. Ellenőrizze a tartományt, majd folytassa.",
+  "gr_log_resubscribed": "Újra feliratkozott",
+  "gr_skip_same_person": "Ugyanaz a személy, már elküldve",
+  "gr_why_test_phone": "SMS teszteléséhez adjon telefonszámot a tesztlistájához."
  }
 }

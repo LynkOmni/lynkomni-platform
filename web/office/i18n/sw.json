@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "56fb3d5a13f32b0fe3aabdd181db53104894bdef832933de4082b2b7e849b28b",
+ "source_sha256": "71e4f35d2ba59928aeb8206b602b0b7344479254885b90a4f13002a252761aff",
  "texts": {
   "of_act_cash": "Pesa taslimu zilizopokelewa: {amount}",
   "of_act_created": "Imeongezwa {date}",
@@ -8292,6 +8292,17 @@
   "gr_when_rule": "Usiku, kuanzia {from} hadi {to} mahali mtu anapoishi, hakuna kinachotoka: ujumbe husubiri asubuhi. Wakati bora hausubiri kamwe zaidi ya siku moja.",
   "gr_when_use_best": "Tumia wakati bora",
   "gr_when_use_now": "Tuma mara moja",
-  "gr_why_channel_off": "Barua pepe na SMS zinakuja nchini kwako hivi karibuni. Hadi hapo, tumia ujumbe ndani ya programu."
+  "gr_why_channel_off": "Barua pepe na SMS zinakuja nchini kwako hivi karibuni. Hadi hapo, tumia ujumbe ndani ya programu.",
+  "gr_exp_few": "Watu bado ni wachache mno kuamua: kila kikundi kinahitaji angalau {n}.",
+  "gr_exp_lift": "Juu ya kikundi cha udhibiti",
+  "gr_exp_rate": "Sehemu waliolifikia",
+  "gr_exp_rule": "Ni watu wangapi katika kila kikundi walifikia lengo. Ni mtazamo tu, si uthibitisho.",
+  "gr_exp_title": "Jaribio linaonyesha nini",
+  "gr_guard_bounces": "Imejisimamisha yenyewe: ujumbe mwingi mno umerudi. Kagua orodha, kisha endelea.",
+  "gr_guard_complaints": "Imejisimamisha yenyewe: watu wengi mno wamelalamika. Tafuta sababu, kisha endelea.",
+  "gr_guard_domain": "Imejisimamisha yenyewe: kikoa cha kutuma kimepoteza rekodi. Kagua kikoa, kisha endelea.",
+  "gr_log_resubscribed": "Amejiandikisha tena",
+  "gr_skip_same_person": "Mtu huyohuyo, tayari imetumwa",
+  "gr_why_test_phone": "Ongeza nambari ya simu kwenye orodha yako ya majaribio ili kujaribu ujumbe mfupi."
  }
 }

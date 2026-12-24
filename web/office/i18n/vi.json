@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "56fb3d5a13f32b0fe3aabdd181db53104894bdef832933de4082b2b7e849b28b",
+ "source_sha256": "71e4f35d2ba59928aeb8206b602b0b7344479254885b90a4f13002a252761aff",
  "texts": {
   "of_act_cash": "Tiền mặt đã nhận: {amount}",
   "of_act_created": "Đã thêm ngày {date}",
@@ -8292,6 +8292,17 @@
   "gr_when_rule": "Ban đêm, từ {from} đến {to} tại nơi người đó sống, không gửi gì: tin nhắn chờ đến sáng. Lúc tốt nhất không bao giờ chờ quá một ngày.",
   "gr_when_use_best": "Dùng lúc tốt nhất",
   "gr_when_use_now": "Gửi ngay",
-  "gr_why_channel_off": "Email và SMS sắp có tại quốc gia của bạn. Cho đến lúc đó, hãy dùng tin nhắn trong ứng dụng."
+  "gr_why_channel_off": "Email và SMS sắp có tại quốc gia của bạn. Cho đến lúc đó, hãy dùng tin nhắn trong ứng dụng.",
+  "gr_exp_few": "Còn quá ít người để đánh giá: mỗi nhóm cần ít nhất {n}.",
+  "gr_exp_lift": "Cao hơn nhóm đối chứng",
+  "gr_exp_rate": "Tỷ lệ đạt mục tiêu",
+  "gr_exp_rule": "Bao nhiêu người trong mỗi nhóm đạt mục tiêu. Đây chỉ là góc nhìn, không phải bằng chứng.",
+  "gr_exp_title": "Kết quả thử nghiệm cho thấy",
+  "gr_guard_bounces": "Chiến dịch tự tạm dừng: quá nhiều tin bị trả lại. Hãy kiểm tra danh sách rồi tiếp tục.",
+  "gr_guard_complaints": "Chiến dịch tự tạm dừng: quá nhiều người phàn nàn. Hãy tìm hiểu lý do rồi tiếp tục.",
+  "gr_guard_domain": "Chiến dịch tự tạm dừng: tên miền gửi bị mất một bản ghi. Hãy kiểm tra tên miền rồi tiếp tục.",
+  "gr_log_resubscribed": "Đã đăng ký lại",
+  "gr_skip_same_person": "Cùng một người, đã gửi rồi",
+  "gr_why_test_phone": "Thêm số điện thoại vào danh sách thử để thử tin nhắn SMS."
  }
 }

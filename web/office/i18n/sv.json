@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "56fb3d5a13f32b0fe3aabdd181db53104894bdef832933de4082b2b7e849b28b",
+ "source_sha256": "71e4f35d2ba59928aeb8206b602b0b7344479254885b90a4f13002a252761aff",
  "texts": {
   "of_act_cash": "Kontanter mottagna: {amount}",
   "of_act_created": "Tillagd {date}",
@@ -8292,6 +8292,17 @@
   "gr_when_rule": "På natten, från {from} till {to} där personen bor, går inget ut: meddelandet väntar till morgonen. Bästa tiden väntar aldrig mer än en dag.",
   "gr_when_use_best": "Använd bästa tiden",
   "gr_when_use_now": "Skicka direkt",
-  "gr_why_channel_off": "E-post och sms kommer snart till ditt land. Använd meddelanden i appen tills dess."
+  "gr_why_channel_off": "E-post och sms kommer snart till ditt land. Använd meddelanden i appen tills dess.",
+  "gr_exp_few": "Ännu för få personer för att bedöma: varje grupp behöver minst {n}.",
+  "gr_exp_lift": "Över kontrollgruppen",
+  "gr_exp_rate": "Andel som nådde det",
+  "gr_exp_rule": "Hur många i varje grupp som nådde målet. En överblick, aldrig ett bevis.",
+  "gr_exp_title": "Vad testet visar",
+  "gr_guard_bounces": "Den pausade sig själv: för många meddelanden studsade. Kontrollera listan och återuppta sedan.",
+  "gr_guard_complaints": "Den pausade sig själv: för många klagade. Ta reda på orsaken och återuppta sedan.",
+  "gr_guard_domain": "Den pausade sig själv: avsändardomänen har förlorat en post. Kontrollera domänen och återuppta sedan.",
+  "gr_log_resubscribed": "Prenumererar igen",
+  "gr_skip_same_person": "Samma person, redan skickat",
+  "gr_why_test_phone": "Lägg till ett telefonnummer i testlistan för att testa ett sms."
  }
 }

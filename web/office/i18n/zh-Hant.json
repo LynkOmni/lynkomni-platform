@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "56fb3d5a13f32b0fe3aabdd181db53104894bdef832933de4082b2b7e849b28b",
+ "source_sha256": "71e4f35d2ba59928aeb8206b602b0b7344479254885b90a4f13002a252761aff",
  "texts": {
   "of_act_cash": "已收現金：{amount}",
   "of_act_created": "{date} 新增",
@@ -8292,6 +8292,17 @@
   "gr_when_rule": "夜間，在對方所在地的 {from} 至 {to}，不會送出任何內容：訊息會等到早晨。最佳時間絕不會等待超過一天。",
   "gr_when_use_best": "使用最佳時間",
   "gr_when_use_now": "立即傳送",
-  "gr_why_channel_off": "電子郵件和簡訊即將在您的國家推出。在此之前，請使用應用程式內訊息。"
+  "gr_why_channel_off": "電子郵件和簡訊即將在您的國家推出。在此之前，請使用應用程式內訊息。",
+  "gr_exp_few": "目前人數太少，無法判斷：每組至少需要 {n} 人。",
+  "gr_exp_lift": "高於對照組",
+  "gr_exp_rate": "達到目標的比例",
+  "gr_exp_rule": "每組有多少人達到目標。這只是一種觀察，絕不是證明。",
+  "gr_exp_title": "測試結果說明",
+  "gr_guard_bounces": "活動已自動暫停：退回的訊息太多。請檢查名單，然後繼續。",
+  "gr_guard_complaints": "活動已自動暫停：投訴的人太多。請查明原因，然後繼續。",
+  "gr_guard_domain": "活動已自動暫停：傳送網域缺少一筆記錄。請檢查網域，然後繼續。",
+  "gr_log_resubscribed": "重新訂閱",
+  "gr_skip_same_person": "同一個人，已傳送",
+  "gr_why_test_phone": "若要測試簡訊，請在測試名單中加入電話號碼。"
  }
 }

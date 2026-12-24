@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "56fb3d5a13f32b0fe3aabdd181db53104894bdef832933de4082b2b7e849b28b",
+ "source_sha256": "71e4f35d2ba59928aeb8206b602b0b7344479254885b90a4f13002a252761aff",
  "texts": {
   "of_act_cash": "Imali ekhokhwe ngokheshi: {amount}",
   "of_act_created": "Kungezwe ngo-{date}",
@@ -8292,6 +8292,17 @@
   "gr_when_rule": "Ebusuku, kusuka ngo-{from} kuya ku-{to} lapho umuntu ehlala khona, akukho okuphumayo: umlayezo ulinda ekuseni. Isikhathi esingcono asilindi ngaphezu kosuku olulodwa.",
   "gr_when_use_best": "Sebenzisa isikhathi esingcono",
   "gr_when_use_now": "Thumela khona manje",
-  "gr_why_channel_off": "I-imeyili nemiyalezo yombhalo kuyeza maduze ezweni lakho. Kuze kube yileso sikhathi, sebenzisa imilayezo engaphakathi kohlelo lokusebenza."
+  "gr_why_channel_off": "I-imeyili nemiyalezo yombhalo kuyeza maduze ezweni lakho. Kuze kube yileso sikhathi, sebenzisa imilayezo engaphakathi kohlelo lokusebenza.",
+  "gr_exp_few": "Abantu basebancane kakhulu ukuthi kunganqunywa: iqembu ngalinye lidinga okungenani {n}.",
+  "gr_exp_lift": "Ngaphezu kweqembu lokulawula",
+  "gr_exp_rate": "Ingxenye efinyelele",
+  "gr_exp_rule": "Bangaki abantu eqenjini ngalinye abafinyelele umgomo. Lokhu kuwumbono nje, akusona isiqiniseko.",
+  "gr_exp_title": "Okuboniswa ukuhlola",
+  "gr_guard_bounces": "Uzimise ngokwawo: imilayezo eminingi kakhulu ibuyile. Hlola uhlu, bese uqhubeka.",
+  "gr_guard_complaints": "Uzimise ngokwawo: abantu abaningi kakhulu bakhalazile. Thola isizathu, bese uqhubeka.",
+  "gr_guard_domain": "Uzimise ngokwawo: isizinda sokuthumela silahlekelwe irekhodi. Hlola isizinda, bese uqhubeka.",
+  "gr_log_resubscribed": "Ubhalise futhi",
+  "gr_skip_same_person": "Umuntu ofanayo, sekuthunyelwe",
+  "gr_why_test_phone": "Engeza inombolo yocingo ohlwini lwakho lokuhlola ukuze uhlole umlayezo obhaliwe."
  }
 }

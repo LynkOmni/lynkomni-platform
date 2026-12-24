@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "56fb3d5a13f32b0fe3aabdd181db53104894bdef832933de4082b2b7e849b28b",
+ "source_sha256": "71e4f35d2ba59928aeb8206b602b0b7344479254885b90a4f13002a252761aff",
  "texts": {
   "of_act_cash": "已收现金：{amount}",
   "of_act_created": "{date} 添加",
@@ -8292,6 +8292,17 @@
   "gr_when_rule": "夜间，在对方所在地的 {from} 至 {to}，不会发出任何内容：消息会等到早晨。最佳时间绝不会等待超过一天。",
   "gr_when_use_best": "使用最佳时间",
   "gr_when_use_now": "立即发送",
-  "gr_why_channel_off": "电子邮件和短信即将在您的国家推出。在此之前，请使用应用内消息。"
+  "gr_why_channel_off": "电子邮件和短信即将在您的国家推出。在此之前，请使用应用内消息。",
+  "gr_exp_few": "目前人数太少，无法判断：每组至少需要 {n} 人。",
+  "gr_exp_lift": "高于对照组",
+  "gr_exp_rate": "达到目标的比例",
+  "gr_exp_rule": "每组有多少人达到目标。这只是一种观察，绝不是证明。",
+  "gr_exp_title": "测试结果说明",
+  "gr_guard_bounces": "活动已自动暂停：退回的消息太多。请检查名单，然后恢复。",
+  "gr_guard_complaints": "活动已自动暂停：投诉的人太多。请查明原因，然后恢复。",
+  "gr_guard_domain": "活动已自动暂停：发送域名缺少一条记录。请检查域名，然后恢复。",
+  "gr_log_resubscribed": "重新订阅",
+  "gr_skip_same_person": "同一个人，已发送",
+  "gr_why_test_phone": "要测试短信，请在测试名单中添加电话号码。"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "56fb3d5a13f32b0fe3aabdd181db53104894bdef832933de4082b2b7e849b28b",
+ "source_sha256": "71e4f35d2ba59928aeb8206b602b0b7344479254885b90a4f13002a252761aff",
  "texts": {
   "of_act_cash": "Tunai diterima: {amount}",
   "of_act_created": "Ditambah pada {date}",
@@ -8292,6 +8292,17 @@
   "gr_when_rule": "Pada waktu malam, dari {from} hingga {to} di tempat orang itu tinggal, tiada apa yang keluar: mesej menunggu pagi. Masa terbaik tidak pernah menunggu lebih daripada sehari.",
   "gr_when_use_best": "Guna masa terbaik",
   "gr_when_use_now": "Hantar serta-merta",
-  "gr_why_channel_off": "E-mel dan SMS akan tiba di negara anda tidak lama lagi. Sehingga itu, gunakan mesej dalam aplikasi."
+  "gr_why_channel_off": "E-mel dan SMS akan tiba di negara anda tidak lama lagi. Sehingga itu, gunakan mesej dalam aplikasi.",
+  "gr_exp_few": "Orangnya masih terlalu sedikit untuk dinilai: setiap kumpulan memerlukan sekurang-kurangnya {n}.",
+  "gr_exp_lift": "Melebihi kumpulan kawalan",
+  "gr_exp_rate": "Bahagian yang mencapainya",
+  "gr_exp_rule": "Berapa orang dalam setiap kumpulan mencapai matlamat. Ini satu paparan, bukan bukti.",
+  "gr_exp_title": "Apa yang ujian tunjukkan",
+  "gr_guard_bounces": "Kempen terhenti sendiri: terlalu banyak mesej melantun. Semak senarai, kemudian sambung.",
+  "gr_guard_complaints": "Kempen terhenti sendiri: terlalu ramai orang mengadu. Siasat puncanya, kemudian sambung.",
+  "gr_guard_domain": "Kempen terhenti sendiri: domain penghantaran kehilangan satu rekod. Semak domain, kemudian sambung.",
+  "gr_log_resubscribed": "Melanggan semula",
+  "gr_skip_same_person": "Orang yang sama, sudah dihantar",
+  "gr_why_test_phone": "Tambah nombor telefon pada senarai ujian anda untuk menguji SMS."
  }
 }

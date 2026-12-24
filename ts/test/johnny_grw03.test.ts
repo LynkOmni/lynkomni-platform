@@ -18,7 +18,7 @@ function team(n: number, on: GrChannel[] = ["email", "text"]) {
   const D = new GrowDelivery({ email: [main, spare], text: [text], in_app: [app] }, () => clock, (c) => signed.has(c));
   const G = new LiveGrow(PEOPLE, "fabrikam", () => clock, D, grDomainCheck(new Set(["mail.fabrikam.example"]))); D.G = G;
   G.addContacts(Array.from({ length: n }, (_, j) => ({ key: `c${j + 1}`, name: `Sample ${j + 1}`, email: `p${j + 1}@sample.example`, phone: `+25078${String(j + 1).padStart(7, "0")}`, app: true, language: "en", consent: { email: "asked", sms: "asked", push: "asked" } })), "ana");
-  G.addDomain("mail.fabrikam.example", "ana"); G.verifyDomain("mail.fabrikam.example", "ana"); G.setSeeds([{ name: "Test", email: "test@fabrikam.example" }], "ana");
+  G.addDomain("mail.fabrikam.example", "ana"); G.verifyDomain("mail.fabrikam.example", "ana"); G.setSeeds([{ name: "Test", email: "test@fabrikam.example", phone: "+250700000001" }], "ana");
   const seg = G.addSegment("Everyone", "dynamic", { rules: [{ field: "language", op: "eq", value: "en" }] }, "ana").id!;
   const ready = (steps: GrStep[]): string => { const id = G.create({ name: "Launch", segment: seg, steps, domain: "mail.fabrikam.example" }, "ana").id!; G.simulate(id, "ana"); G.test(id, "ana"); G.submit(id, "ana"); G.approve(id, "grace"); return id; };
   return { G, D, main, spare, text, app, signed, ready };

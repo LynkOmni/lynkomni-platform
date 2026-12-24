@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "56fb3d5a13f32b0fe3aabdd181db53104894bdef832933de4082b2b7e849b28b",
+ "source_sha256": "71e4f35d2ba59928aeb8206b602b0b7344479254885b90a4f13002a252761aff",
  "texts": {
   "of_act_cash": "Natanggap na cash: {amount}",
   "of_act_created": "Idinagdag noong {date}",
@@ -8292,6 +8292,17 @@
   "gr_when_rule": "Sa gabi, mula {from} hanggang {to} kung saan nakatira ang tao, walang lumalabas: naghihintay ang mensahe sa umaga. Hindi kailanman naghihintay nang higit sa isang araw ang pinakamagandang oras.",
   "gr_when_use_best": "Gamitin ang pinakamagandang oras",
   "gr_when_use_now": "Ipadala agad",
-  "gr_why_channel_off": "Malapit nang dumating sa bansa mo ang email at text. Hanggang doon, gamitin ang mga mensahe sa app."
+  "gr_why_channel_off": "Malapit nang dumating sa bansa mo ang email at text. Hanggang doon, gamitin ang mga mensahe sa app.",
+  "gr_exp_few": "Kakaunti pa ang mga tao para humusga: kailangan ng bawat grupo ng hindi bababa sa {n}.",
+  "gr_exp_lift": "Higit sa control group",
+  "gr_exp_rate": "Bahaging nakaabot",
+  "gr_exp_rule": "Ilang tao sa bawat grupo ang nakaabot sa layunin. Isa itong pagtingin, hindi kailanman patunay.",
+  "gr_exp_title": "Ang ipinapakita ng pagsubok",
+  "gr_guard_bounces": "Kusa itong huminto: masyadong maraming mensahe ang bumalik. Suriin ang listahan, saka ituloy.",
+  "gr_guard_complaints": "Kusa itong huminto: masyadong maraming tao ang nagreklamo. Alamin ang dahilan, saka ituloy.",
+  "gr_guard_domain": "Kusa itong huminto: nawalan ng record ang domain na pinagpapadalhan. Suriin ang domain, saka ituloy.",
+  "gr_log_resubscribed": "Nag-subscribe muli",
+  "gr_skip_same_person": "Iisang tao, naipadala na",
+  "gr_why_test_phone": "Magdagdag ng numero ng telepono sa listahan ng pagsubok para masubukan ang text."
  }
 }

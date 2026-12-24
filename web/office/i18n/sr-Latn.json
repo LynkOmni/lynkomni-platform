@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "56fb3d5a13f32b0fe3aabdd181db53104894bdef832933de4082b2b7e849b28b",
+ "source_sha256": "71e4f35d2ba59928aeb8206b602b0b7344479254885b90a4f13002a252761aff",
  "texts": {
   "of_act_cash": "Primljena gotovina: {amount}",
   "of_act_created": "Dodato {date}",
@@ -8292,6 +8292,17 @@
   "gr_when_rule": "Noću, od {from} do {to} tamo gde osoba živi, ništa ne izlazi: poruka čeka jutro. Najbolje vreme nikada ne čeka duže od jednog dana.",
   "gr_when_use_best": "Koristi najbolje vreme",
   "gr_when_use_now": "Pošalji odmah",
-  "gr_why_channel_off": "Imejl i SMS uskoro stižu u vašu zemlju. Do tada koristite poruke u aplikaciji."
+  "gr_why_channel_off": "Imejl i SMS uskoro stižu u vašu zemlju. Do tada koristite poruke u aplikaciji.",
+  "gr_exp_few": "Još je premalo osoba za ocenu: svaka grupa treba najmanje {n}.",
+  "gr_exp_lift": "Iznad kontrolne grupe",
+  "gr_exp_rate": "Udeo onih koji su ga dostigli",
+  "gr_exp_rule": "Koliko je osoba u svakoj grupi dostiglo cilj. To je samo prikaz, nikad dokaz.",
+  "gr_exp_title": "Šta test pokazuje",
+  "gr_guard_bounces": "Kampanja se sama pauzirala: previše poruka se vratilo. Proverite listu, pa nastavite.",
+  "gr_guard_complaints": "Kampanja se sama pauzirala: previše se osoba žalilo. Istražite razlog, pa nastavite.",
+  "gr_guard_domain": "Kampanja se sama pauzirala: domen za slanje je izgubio zapis. Proverite domen, pa nastavite.",
+  "gr_log_resubscribed": "Ponovo prijavljen",
+  "gr_skip_same_person": "Ista osoba, već poslato",
+  "gr_why_test_phone": "Dodajte broj telefona na listu za testiranje da biste isprobali SMS."
  }
 }

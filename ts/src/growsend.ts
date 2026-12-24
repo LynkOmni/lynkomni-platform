@@ -39,7 +39,7 @@ export class GrowDelivery implements GrOutbox {
     this.count++; this.items.push(i); this.byId.set(m.id, i);
   }
   item = (id: string): GdItem | undefined => this.byId.get(id);
-  private settle(i: GdItem, state: "confirmed" | "failed", why = ""): void { i.state = state; i.why = why; i.to = ""; i.at = this.now(); }
+  private settle(i: GdItem, state: "confirmed" | "failed", why = ""): void { if (state === "failed" && !i.test) this.G?.undelivered(i.id); i.state = state; i.why = why; i.to = ""; i.at = this.now(); }
   private room(ch: GrChannel): boolean {
     const m = this.now(), p = this.pace.get(ch); if (!p || p.minute !== m) { this.pace.set(ch, { minute: m, n: 1 }); return true; }
     if (p.n >= GD.per_minute[ch]) return false; p.n++; return true;
@@ -50,6 +50,10 @@ export class GrowDelivery implements GrOutbox {
     for (const i of this.items) {
       if ((i.state !== "queued" && i.state !== "sent") || i.due > this.now()) continue;
       if (!this.ready(i.channel)) continue;
+      // a paused campaign holds what has not gone yet; a closed one takes it back
+      const camp = i.test ? undefined : this.G?.campaign(this.G.sendOf(i.id)?.campaign ?? "");
+      if (camp?.state === "paused" && i.state === "queued") continue;
+      if (camp?.state === "closed" && i.state === "queued") { this.settle(i, "failed", "closed"); continue; }
       const list = this.partners[i.channel];
       if (i.state === "sent") {   // no answer came: look it up at the same partner, never at the spare
         const p = list.find((x) => x.name === i.partner);
@@ -77,7 +81,7 @@ export class GrowDelivery implements GrOutbox {
     const i = this.byId.get(id), once = `${partner}|${noticeId}`;
     if (!i || i.partner !== partner || i.state === "queued") return { ok: false, why: "unknown" };
     if (this.seen.has(once)) return { ok: true, why: "again" }; this.seen.add(once);
-    const G = i.test ? null : this.G, camp = G?.sends.find((s) => s.id === id)?.campaign ?? "";
+    const G = i.test ? null : this.G, camp = G?.sendOf(id)?.campaign ?? "";
     if (kind === "delivered") { if (i.state !== "failed" && i.state !== "confirmed") this.settle(i, "confirmed"); }
     else if (kind === "hard_bounce") { this.settle(i, "failed", "hard_bounce"); G?.bounce(id, true); }
     else if (kind === "soft_bounce") { this.settle(i, "failed", "soft_bounces"); G?.bounce(id, false); }

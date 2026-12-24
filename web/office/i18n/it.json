@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "56fb3d5a13f32b0fe3aabdd181db53104894bdef832933de4082b2b7e849b28b",
+ "source_sha256": "71e4f35d2ba59928aeb8206b602b0b7344479254885b90a4f13002a252761aff",
  "texts": {
   "of_act_cash": "Contanti ricevuti: {amount}",
   "of_act_created": "Aggiunto il {date}",
@@ -8292,6 +8292,17 @@
   "gr_when_rule": "Di notte, dalle {from} alle {to} dove vive la persona, non parte nulla: il messaggio aspetta il mattino. L'ora migliore non aspetta mai più di un giorno.",
   "gr_when_use_best": "Usa l'ora migliore",
   "gr_when_use_now": "Invia subito",
-  "gr_why_channel_off": "E-mail e SMS arriveranno presto nel tuo paese. Fino ad allora usa i messaggi nell'app."
+  "gr_why_channel_off": "E-mail e SMS arriveranno presto nel tuo paese. Fino ad allora usa i messaggi nell'app.",
+  "gr_exp_few": "Ancora troppe poche persone per giudicare: ogni gruppo ne richiede almeno {n}.",
+  "gr_exp_lift": "Sopra il gruppo di controllo",
+  "gr_exp_rate": "Quota che l’ha raggiunto",
+  "gr_exp_rule": "Quante persone in ogni gruppo hanno raggiunto l’obiettivo. È una visione, mai una dimostrazione.",
+  "gr_exp_title": "Che cosa mostra la prova",
+  "gr_guard_bounces": "Si è messa in pausa da sola: troppi messaggi sono tornati indietro. Controlli la lista, poi riprenda.",
+  "gr_guard_complaints": "Si è messa in pausa da sola: troppe persone si sono lamentate. Cerchi il motivo, poi riprenda.",
+  "gr_guard_domain": "Si è messa in pausa da sola: il dominio di invio ha perso un record. Controlli il dominio, poi riprenda.",
+  "gr_log_resubscribed": "Iscritto di nuovo",
+  "gr_skip_same_person": "Stessa persona, già inviato",
+  "gr_why_test_phone": "Aggiunga un numero di telefono alla lista di prova per provare un SMS."
  }
 }

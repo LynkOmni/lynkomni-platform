@@ -32,7 +32,7 @@ export interface GwBlock { kind: GwBlockKind; text?: string; image?: string; for
 export interface GwPage { slug: string; lang: string; kit: string; privacy: string; blocks: GwBlock[] }
 export interface GwForm { fields: { name: GwField; required: boolean }[]; consents: { channel: GwConsentChannel; text: string }[]; thanks: string }
 export type GwBody = GwKit | GwPage | GwForm;
-export interface GwVersion<T> { n: number; body: T; state: GwState; maker: string; approver: string | null; at: number; print: string; why: string; views: number }
+export interface GwVersion<T> { n: number; body: T; state: GwState; maker: string; /** Everyone who changed this version: none of them approves it. */ makers: string[]; approver: string | null; at: number; print: string; why: string; views: number }
 export interface GwThing<T> { id: string; kind: GwKind; name: string; versions: GwVersion<T>[]; live: number | null }
 export interface GwConsent { channel: GwConsentChannel; state: "given" | "pending" | "withdrawn"; wording: string; form: string; formVersion: number; page: string; pageVersion: number; at: number; confirmed: number | null }
 export interface GwSubmission { id: string; form: string; formVersion: number; page: string; pageVersion: number; at: number; values: Record<string, string>; email: string; consents: GwConsent[]; merged: number }
@@ -43,7 +43,7 @@ export interface GwLog { at: number; kind: GwLogKind; who: string; ref: string; 
 export interface GwAccountView { domain: string; name: string; tier: number; owner: string; score: number; roles: GwRole[]; contacts: number; engaged: number; stage: GwStage; last: number | null }
 
 /** LynkGrow's audience: a form's person joins with only the consents given now; a confirmed email consent follows later. */
-export interface GwAudience { needs: readonly GwField[]; take(row: { email: string; phone: string; name: string; country: string; language: string }, consents: readonly string[], source: string): string; confirm(email: string, channel: string): void }
+export interface GwAudience { needs: readonly GwField[]; take(row: { email: string; phone: string; name: string; country: string; language: string }, consents: readonly string[], source: string): string; confirm(email: string, channel: string): void; /** The person took a consent back. */ withdraw?(email: string, channel: string): void; /** They said no elsewhere, for example from a message. */ refused?(email: string, channel: string): boolean }
 /** Signals from LynkGrow's journeys (opens, clicks, replies, forms) for the account scores. */
 export type GwSignals = () => readonly GwSignal[];
 /** Makes a static segment in LynkGrow from a list of emails, for a tier's play. */
@@ -56,6 +56,8 @@ export const gwGrowDoor = (grow: LiveGrow): GwAudience => ({
   needs: grow.leads ? ["country"] : [],
   take: (row, consents, source) => { const key = grow.takeForm(row, consents); grow.event(key, "form_sent", source); return key; },
   confirm: (email, channel) => { const k = grow.keyFor(email); if (k) grow.takeForm({ email, phone: "", name: "", country: "", language: "" }, [channel]); },
+  withdraw: (email, channel) => { const k = grow.keyFor(email); if (k) grow.unsubscribe(k, channel === "sms" ? "text" : channel === "push" ? "in_app" : "email"); },
+  refused: (email, channel) => grow.refused(email, channel),
 });
 export const gwGrowSignals = (grow: LiveGrow): GwSignals => () => {
   const out: GwSignal[] = [];
@@ -125,10 +127,11 @@ export class LiveGrowth {
   pageProblem(p: GwPage, self: string): string | null {
     if (!GW_SLUG.test(p.slug) || p.slug.length > GW.pages.slug_max) return "page_slug";
     if (!/^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(p.lang)) return "page_lang";
-    if (this.pages.some((x) => x.id !== self && x.versions.some((v) => v.body.slug === p.slug))) return "page_slug_taken";
+    if (this.pages.some((x) => x.id !== self && x.versions.some((v) => v.state !== "retired" && v.body.slug === p.slug))) return "page_slug_taken";
     const kit = this.kit(p.kit), kv = kit ? this.liveOf(kit) : null;
     if (!kv) return "page_kit";
     if (!p.blocks.length || p.blocks.length > GW.pages.max_blocks) return "page_blocks";
+    if (p.blocks.filter((b) => b.kind === "form").length > 1) return "page_blocks";   // one form a page: a second would never be read
     const text = this.words(p);
     if (GW.pages.banned_claims.some((w) => text.includes(w))) return "page_claim";
     if (kv.body.avoid.some((w) => w.trim() && text.includes(w.trim().toLowerCase()))) return "page_avoid";
@@ -160,7 +163,7 @@ export class LiveGrowth {
     if (!this.may(who, "prepare")) return { ok: false, why: "rights" };
     if (!name.trim()) return { ok: false, why: "name" };
     const id = this.id(kind === "kit" ? "KIT" : kind === "page" ? "PG" : "FM");
-    this.list(kind).push({ id, kind, name: name.trim(), versions: [{ n: 1, body: JSON.parse(JSON.stringify(body)) as GwBody, state: "draft", maker: who, approver: null, at: this.now(), print: gwPrint(body), why: "", views: 0 }], live: null });
+    this.list(kind).push({ id, kind, name: name.trim(), versions: [{ n: 1, body: JSON.parse(JSON.stringify(body)) as GwBody, state: "draft", maker: who, makers: [who], approver: null, at: this.now(), print: gwPrint(body), why: "", views: 0 }], live: null });
     this.note("made", who, id, "1");
     return { ok: true, id };
   }
@@ -171,10 +174,10 @@ export class LiveGrowth {
     if (!this.may(who, "prepare")) return { ok: false, why: "rights" };
     const last = this.latest(t);
     if (last.state === "in_review") return { ok: false, why: "in_review" };
-    if (last.state === "draft") { last.body = JSON.parse(JSON.stringify(body)) as GwBody; last.maker = who; last.print = gwPrint(body); last.at = this.now(); last.why = ""; }
+    if (last.state === "draft") { last.body = JSON.parse(JSON.stringify(body)) as GwBody; last.maker = who; if (!last.makers.includes(who)) last.makers.push(who); last.print = gwPrint(body); last.at = this.now(); last.why = ""; }
     else {
       if (t.versions.length >= GW.pages.max_versions) return { ok: false, why: "versions" };
-      t.versions.push({ n: last.n + 1, body: JSON.parse(JSON.stringify(body)) as GwBody, state: "draft", maker: who, approver: null, at: this.now(), print: gwPrint(body), why: "", views: 0 });
+      t.versions.push({ n: last.n + 1, body: JSON.parse(JSON.stringify(body)) as GwBody, state: "draft", maker: who, makers: [who], approver: null, at: this.now(), print: gwPrint(body), why: "", views: 0 });
     }
     this.note("made", who, id, String(this.latest(t).n));
     return { ok: true, id, value: this.latest(t).n };
@@ -198,7 +201,7 @@ export class LiveGrowth {
     if (!this.may(who, "approve")) return { ok: false, why: "rights" };
     const v = this.latest(t);
     if (v.state !== "in_review") return { ok: false, why: "not_in_review" };
-    if (v.maker === who) return { ok: false, why: "own" };
+    if (v.makers.includes(who)) return { ok: false, why: "own" };
     const bad = this.problem(kind, id, v.body);
     if (bad) return { ok: false, why: bad };
     v.state = "approved"; v.approver = who; t.live = v.n;
@@ -301,13 +304,15 @@ export class LiveGrowth {
   withdraw(email: string, channel: GwConsentChannel): GwRes {
     const e = email.toLowerCase(); let n = 0;
     for (const s of this.subs) if (s.email === e) for (const c of s.consents) if (c.channel === channel && c.state !== "withdrawn") { c.state = "withdrawn"; n++; }
+    this.audience?.withdraw?.(e, channel);
     this.note("consent", "visitor", e, `${channel}:withdrawn`);
     return { ok: true, value: n };
   }
   /** The person's consent for a channel now, from the latest record. */
   consentOf(email: string, channel: GwConsentChannel): GwConsent["state"] | "none" {
     const e = email.toLowerCase(), all = this.subs.filter((s) => s.email === e).flatMap((s) => s.consents).filter((c) => c.channel === channel);
-    return all.length ? all[all.length - 1]!.state : "none";
+    const now = all.length ? all[all.length - 1]!.state : "none";
+    return now === "given" && this.audience?.refused?.(e, channel) ? "withdrawn" : now;
   }
 
   // ---- account-based programmes ----------------------------------------------------------------------------------------------------
@@ -317,7 +322,7 @@ export class LiveGrowth {
     const problems: { row: number; why: string }[] = []; let added = 0;
     rows.forEach((r, i) => {
       const d = r.domain.trim().toLowerCase();
-      const why = !r.name.trim() ? "name" : !GW_DOMAIN.test(d) ? "account_domain" : (GW.abm.free_mail as readonly string[]).includes(d) ? "account_free_mail"
+      const why = !r.name.trim() ? "name" : !GW_DOMAIN.test(d) || (GW.abm.shared_endings as readonly string[]).includes(d) ? "account_domain" : (GW.abm.free_mail as readonly string[]).includes(d) ? "account_free_mail"
         : this.accounts.has(d) ? "account_twice" : !(GW.abm.tiers as readonly number[]).includes(r.tier) ? "account_tier" : !this.person(r.owner) ? "account_owner"
         : this.accounts.size >= GW.abm.max_accounts ? "account_many" : null;
       if (why) { problems.push({ row: i + 1, why }); return; }
@@ -435,7 +440,7 @@ export class LiveGrowth {
     if (p.state !== "approved") return { ok: false, why: "not_approved" };
     let handed = 0;
     if (this.segments) for (const tier of p.plays) {
-      const emails = [...this.roles.keys(), ...this.signals().map((s) => s.email)].filter((e, i, all) => all.indexOf(e) === i)
+      const emails = [...new Set([...this.roles.keys(), ...this.signals().map((s) => s.email)])]
         .filter((e) => { const a = this.accountOf(e); return !!a && a.tier === tier && p.accounts.includes(a.domain); }).sort();
       const r = this.segments.make(`${p.name} · ${tier}`, emails, who);
       if (r.ok) { p.segments[String(tier)] = r.id!; handed += r.value ?? 0; }

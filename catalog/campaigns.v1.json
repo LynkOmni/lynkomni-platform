@@ -22,7 +22,7 @@
   "closed": []
  },
  "suppressions": ["unsubscribed", "hard_bounce", "soft_bounces", "complaint", "do_not_contact"],
- "skip_reasons": ["no_consent", "unsubscribed", "hard_bounce", "soft_bounces", "complaint", "do_not_contact", "cap", "no_address", "goal_met", "exited"],
+ "skip_reasons": ["no_consent", "unsubscribed", "hard_bounce", "soft_bounces", "complaint", "do_not_contact", "cap", "no_address", "goal_met", "exited", "same_person"],
  "bounces": {"soft_limit": 3, "soft_days": 30},
  "caps": {"days": 7, "per_channel": {"email": 3, "text": 2, "in_app": 5}, "all_channels": 6},
  "test": {"max_recipients": 10},
@@ -39,10 +39,11 @@
   "max_paths": 20,
   "exit_always": ["unsubscribed", "hard_bounce", "complaint", "do_not_contact"]
  },
- "experiment": {"min_share_bp": 500, "holdout_max_bp": 5000},
+ "experiment": {"min_share_bp": 500, "holdout_max_bp": 5000, "min_people": 100},
+ "guard": {"min_sent": 100, "hard_bounce_bp": 500, "complaint_bp": 30, "rule": "A live campaign pauses itself when its sending domain loses a record, or once at least min_sent messages went and more than the hard bounce or complaint share came back. A person looks into it and resumes it; the count then starts again."},
  "domains": {"states": ["pending", "verified", "failed"], "records": ["spf", "dkim", "dmarc"]},
  "attribution": {"models": ["first_touch", "last_touch", "linear"], "window_days": 30, "label": "view"},
- "log": ["built", "tested", "sent_for_review", "approved", "sent_back", "launched", "paused", "resumed", "closed", "sent", "skipped", "opened", "clicked", "bounced", "complained", "unsubscribed", "goal", "exited", "lead", "domain"],
+ "log": ["built", "tested", "sent_for_review", "approved", "sent_back", "launched", "paused", "resumed", "closed", "sent", "skipped", "opened", "clicked", "bounced", "complained", "unsubscribed", "goal", "exited", "lead", "domain", "resubscribed"],
  "limits": {"max_audience": 1000000},
  "timing": {
   "choices": [

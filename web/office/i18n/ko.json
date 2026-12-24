@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "56fb3d5a13f32b0fe3aabdd181db53104894bdef832933de4082b2b7e849b28b",
+ "source_sha256": "71e4f35d2ba59928aeb8206b602b0b7344479254885b90a4f13002a252761aff",
  "texts": {
   "of_act_cash": "받은 현금: {amount}",
   "of_act_created": "{date}에 추가됨",
@@ -8292,6 +8292,17 @@
   "gr_when_rule": "밤에는, 그 사람이 사는 곳의 {from}부터 {to}까지 아무것도 보내지 않고, 메시지는 아침까지 기다립니다. 가장 좋은 시간도 하루를 넘겨 기다리지 않습니다.",
   "gr_when_use_best": "가장 좋은 시간 사용",
   "gr_when_use_now": "바로 보내기",
-  "gr_why_channel_off": "이메일과 문자가 곧 귀하의 국가에 제공됩니다. 그때까지는 앱 내 메시지를 사용하세요."
+  "gr_why_channel_off": "이메일과 문자가 곧 귀하의 국가에 제공됩니다. 그때까지는 앱 내 메시지를 사용하세요.",
+  "gr_exp_few": "아직 판단하기에는 사람이 너무 적습니다: 그룹마다 최소 {n}명이 필요합니다.",
+  "gr_exp_lift": "대조군 대비",
+  "gr_exp_rate": "도달한 비율",
+  "gr_exp_rule": "각 그룹에서 목표에 도달한 사람 수입니다. 참고용이며 증거가 아닙니다.",
+  "gr_exp_title": "테스트 결과",
+  "gr_guard_bounces": "반송된 메시지가 너무 많아 스스로 일시 중지되었습니다. 목록을 확인한 다음 재개하세요.",
+  "gr_guard_complaints": "불만을 제기한 사람이 너무 많아 스스로 일시 중지되었습니다. 원인을 살펴본 다음 재개하세요.",
+  "gr_guard_domain": "발신 도메인의 레코드가 사라져 스스로 일시 중지되었습니다. 도메인을 확인한 다음 재개하세요.",
+  "gr_log_resubscribed": "다시 구독함",
+  "gr_skip_same_person": "같은 사람, 이미 보냄",
+  "gr_why_test_phone": "문자를 테스트하려면 테스트 목록에 전화번호를 추가하세요."
  }
 }

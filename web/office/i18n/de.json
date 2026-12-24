@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "56fb3d5a13f32b0fe3aabdd181db53104894bdef832933de4082b2b7e849b28b",
+ "source_sha256": "71e4f35d2ba59928aeb8206b602b0b7344479254885b90a4f13002a252761aff",
  "texts": {
   "of_act_cash": "Bargeld erhalten: {amount}",
   "of_act_created": "Hinzugefügt am {date}",
@@ -8292,6 +8292,17 @@
   "gr_when_rule": "Nachts, von {from} bis {to} am Ort der Person, geht nichts hinaus: Die Nachricht wartet auf den Morgen. Die beste Zeit wartet nie länger als einen Tag.",
   "gr_when_use_best": "Beste Zeit nutzen",
   "gr_when_use_now": "Sofort senden",
-  "gr_why_channel_off": "E-Mail und SMS kommen bald in Ihr Land. Nutzen Sie bis dahin Nachrichten in der App."
+  "gr_why_channel_off": "E-Mail und SMS kommen bald in Ihr Land. Nutzen Sie bis dahin Nachrichten in der App.",
+  "gr_exp_few": "Noch zu wenige Personen für ein Urteil: Jede Gruppe braucht mindestens {n}.",
+  "gr_exp_lift": "Über der Kontrollgruppe",
+  "gr_exp_rate": "Anteil, der es erreicht hat",
+  "gr_exp_rule": "Wie viele Personen in jeder Gruppe das Ziel erreicht haben. Eine Ansicht, nie ein Beweis.",
+  "gr_exp_title": "Was der Test zeigt",
+  "gr_guard_bounces": "Die Kampagne hat sich selbst pausiert: Zu viele Nachrichten kamen zurück. Prüfen Sie die Liste und setzen Sie dann fort.",
+  "gr_guard_complaints": "Die Kampagne hat sich selbst pausiert: Zu viele Personen haben sich beschwert. Klären Sie den Grund und setzen Sie dann fort.",
+  "gr_guard_domain": "Die Kampagne hat sich selbst pausiert: Der Sendedomain fehlt ein Eintrag. Prüfen Sie die Domain und setzen Sie dann fort.",
+  "gr_log_resubscribed": "Wieder angemeldet",
+  "gr_skip_same_person": "Gleiche Person, bereits gesendet",
+  "gr_why_test_phone": "Fügen Sie Ihrer Testliste eine Telefonnummer hinzu, um eine SMS zu testen."
  }
 }

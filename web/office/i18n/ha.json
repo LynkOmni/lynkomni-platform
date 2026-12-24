@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "56fb3d5a13f32b0fe3aabdd181db53104894bdef832933de4082b2b7e849b28b",
+ "source_sha256": "71e4f35d2ba59928aeb8206b602b0b7344479254885b90a4f13002a252761aff",
  "texts": {
   "of_act_cash": "Kuɗin hannu da aka karɓa: {amount}",
   "of_act_created": "An ƙara a {date}",
@@ -8292,6 +8292,17 @@
   "gr_when_rule": "Da dare, daga {from} zuwa {to} inda mutumin yake zaune, ba abin da ke fita: saƙon yana jiran safiya. Mafi kyawun lokaci ba ya taɓa jira fiye da kwana ɗaya.",
   "gr_when_use_best": "Yi amfani da mafi kyawun lokaci",
   "gr_when_use_now": "Aika nan take",
-  "gr_why_channel_off": "Imel da saƙon rubutu na zuwa ƙasarka nan ba da daɗewa ba. Har zuwa lokacin, yi amfani da saƙonni a cikin manhaja."
+  "gr_why_channel_off": "Imel da saƙon rubutu na zuwa ƙasarka nan ba da daɗewa ba. Har zuwa lokacin, yi amfani da saƙonni a cikin manhaja.",
+  "gr_exp_few": "Mutanen sun yi kaɗan don yanke hukunci tukuna: kowace ƙungiya tana buƙatar aƙalla {n}.",
+  "gr_exp_lift": "Sama da ƙungiyar kwatanci",
+  "gr_exp_rate": "Kason waɗanda suka kai",
+  "gr_exp_rule": "Mutane nawa a kowace ƙungiya suka kai ga burin. Kallo ne kawai, ba hujja ba.",
+  "gr_exp_title": "Abin da gwajin ya nuna",
+  "gr_guard_bounces": "Ya dakata da kansa: saƙonni da yawa sun dawo. Duba jerin, sannan ka ci gaba.",
+  "gr_guard_complaints": "Ya dakata da kansa: mutane da yawa sun yi ƙorafi. Bincika dalilin, sannan ka ci gaba.",
+  "gr_guard_domain": "Ya dakata da kansa: yankin aikawa ya rasa wani bayani. Duba yankin, sannan ka ci gaba.",
+  "gr_log_resubscribed": "Ya sake yin rajista",
+  "gr_skip_same_person": "Mutum ɗaya ne, an riga an aika",
+  "gr_why_test_phone": "Ƙara lambar waya a jerin gwajinka don gwada saƙon tes."
  }
 }

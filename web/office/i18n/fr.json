@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "56fb3d5a13f32b0fe3aabdd181db53104894bdef832933de4082b2b7e849b28b",
+ "source_sha256": "71e4f35d2ba59928aeb8206b602b0b7344479254885b90a4f13002a252761aff",
  "texts": {
   "of_act_cash": "Espèces reçues : {amount}",
   "of_act_created": "Ajouté le {date}",
@@ -8292,6 +8292,17 @@
   "gr_when_rule": "La nuit, de {from} à {to} là où vit la personne, rien ne part : le message attend le matin. La meilleure heure n'attend jamais plus d'un jour.",
   "gr_when_use_best": "Utiliser la meilleure heure",
   "gr_when_use_now": "Envoyer tout de suite",
-  "gr_why_channel_off": "L'e-mail et le SMS arrivent bientôt dans votre pays. D'ici là, utilisez les messages dans l'application."
+  "gr_why_channel_off": "L'e-mail et le SMS arrivent bientôt dans votre pays. D'ici là, utilisez les messages dans l'application.",
+  "gr_exp_few": "Encore trop peu de personnes pour juger : chaque groupe doit en compter au moins {n}.",
+  "gr_exp_lift": "Au-dessus du groupe témoin",
+  "gr_exp_rate": "Part qui l’a atteint",
+  "gr_exp_rule": "Combien de personnes de chaque groupe ont atteint l’objectif. C’est une vue, jamais une preuve.",
+  "gr_exp_title": "Ce que montre le test",
+  "gr_guard_bounces": "Elle s’est mise en pause d’elle-même : trop de messages sont revenus. Vérifiez la liste, puis reprenez.",
+  "gr_guard_complaints": "Elle s’est mise en pause d’elle-même : trop de personnes se sont plaintes. Cherchez la raison, puis reprenez.",
+  "gr_guard_domain": "Elle s’est mise en pause d’elle-même : le domaine d’envoi a perdu un enregistrement. Vérifiez le domaine, puis reprenez.",
+  "gr_log_resubscribed": "Réinscrit",
+  "gr_skip_same_person": "Même personne, déjà envoyé",
+  "gr_why_test_phone": "Ajoutez un numéro de téléphone à votre liste de test pour tester un SMS."
  }
 }
