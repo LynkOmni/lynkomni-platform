@@ -86,5 +86,19 @@
  "hc_unchecked_how": "A nurse checks them now, so nobody in danger waits.",
  "hc_allergies": "Allergies",
  "hc_none": "Nothing written down.",
- "hc_done": "Done"
+ "hc_done": "Done",
+ "ma_answer": "Your answer",
+ "ma_answer_hint": "The test was negative",
+ "ma_go": "Go on",
+ "ma_stop": "Stop",
+ "ma_why": "Write why.",
+ "ma_ending": "Running low",
+ "ma_again": "Prescribe again",
+ "ma_not_again": "Do not prescribe again",
+ "ma_question_hint": "Is this right with the new allergy?",
+ "ma_waits": "Waiting for the doctor's answer",
+ "ma_new": "New since the doctor wrote it",
+ "ma_ask": "Ask the doctor",
+ "ma_stopped": "Stopped by the doctor",
+ "hc_days": "For how many days"
 }

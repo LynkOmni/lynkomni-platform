@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pharmacy on LynkTab</title>
+<meta name="description" content="Interactive emulator of a pharmacy's tablet: packing with every pack scanned, two people for controlled medicines, the shelf, orders and recalls.">
+<style>/*@TOKENS@*/
+/*@STYLE@*/</style>
+</head>
+<body>
+<header class="pagehead">
+  <h1>Pharmacy <span class="draft">Draft design</span></h1>
+  <p class="address" aria-live="polite">Address: <code id="address"></code></p>
+  <p>Interactive emulator of a pharmacy's tablet. Everyone signs in with their own PIN. Every pack is scanned before it leaves, something new about the patient stops it until the doctor answers, a controlled medicine needs a second person, a recall stops even a packed bag, and everyone who received it is listed. It works with no internet. Sample people, medicines and amounts only, not medical advice. Not reviewed by a designer or a pharmacist yet.</p>
+</header>
+<main class="stage">
+  <section class="rig" id="rig" aria-label="Pharmacy tablet" data-width="760">
+    <div class="fit"><div class="tab"><div class="tscreen light" id="screen"></div><div class="mark" aria-hidden="true" id="mark"></div></div><div class="tpad" id="pad"></div></div>
+  </section>
+  <aside class="panel" id="panel" aria-label="Emulator controls"></aside>
+</main>
+<script>/*@SCRIPT@*/</script>
+</body>
+</html>

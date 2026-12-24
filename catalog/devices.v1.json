@@ -578,7 +578,8 @@
    "support-desk": "LynkPC",
    "shop-page": "LynkMobile",
    "health-my": "LynkMobile",
-   "health-clinic": "LynkTab"
+   "health-clinic": "LynkTab",
+   "health-pharmacy": "LynkTab"
   }
  },
  "shapes": {

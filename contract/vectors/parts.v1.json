@@ -15317,6 +15317,158 @@
   },
   {
    "host": "app.lynkomni.com",
+   "path": "/health/medicines/pack",
+   "trail": [
+    "/",
+    "/health/medicines",
+    "/health/medicines/pack"
+   ],
+   "up": "/health/medicines",
+   "siblings": [
+    "/health/medicines/packed",
+    "/health/medicines/stock",
+    "/health/medicines/batch",
+    "/health/medicines/controlled",
+    "/health/medicines/orders",
+    "/health/medicines/recalls",
+    "/health/medicines/questions"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines/packed",
+   "trail": [
+    "/",
+    "/health/medicines",
+    "/health/medicines/packed"
+   ],
+   "up": "/health/medicines",
+   "siblings": [
+    "/health/medicines/pack",
+    "/health/medicines/stock",
+    "/health/medicines/batch",
+    "/health/medicines/controlled",
+    "/health/medicines/orders",
+    "/health/medicines/recalls",
+    "/health/medicines/questions"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines/stock",
+   "trail": [
+    "/",
+    "/health/medicines",
+    "/health/medicines/stock"
+   ],
+   "up": "/health/medicines",
+   "siblings": [
+    "/health/medicines/pack",
+    "/health/medicines/packed",
+    "/health/medicines/batch",
+    "/health/medicines/controlled",
+    "/health/medicines/orders",
+    "/health/medicines/recalls",
+    "/health/medicines/questions"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines/batch",
+   "trail": [
+    "/",
+    "/health/medicines",
+    "/health/medicines/batch"
+   ],
+   "up": "/health/medicines",
+   "siblings": [
+    "/health/medicines/pack",
+    "/health/medicines/packed",
+    "/health/medicines/stock",
+    "/health/medicines/controlled",
+    "/health/medicines/orders",
+    "/health/medicines/recalls",
+    "/health/medicines/questions"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines/controlled",
+   "trail": [
+    "/",
+    "/health/medicines",
+    "/health/medicines/controlled"
+   ],
+   "up": "/health/medicines",
+   "siblings": [
+    "/health/medicines/pack",
+    "/health/medicines/packed",
+    "/health/medicines/stock",
+    "/health/medicines/batch",
+    "/health/medicines/orders",
+    "/health/medicines/recalls",
+    "/health/medicines/questions"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines/orders",
+   "trail": [
+    "/",
+    "/health/medicines",
+    "/health/medicines/orders"
+   ],
+   "up": "/health/medicines",
+   "siblings": [
+    "/health/medicines/pack",
+    "/health/medicines/packed",
+    "/health/medicines/stock",
+    "/health/medicines/batch",
+    "/health/medicines/controlled",
+    "/health/medicines/recalls",
+    "/health/medicines/questions"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines/recalls",
+   "trail": [
+    "/",
+    "/health/medicines",
+    "/health/medicines/recalls"
+   ],
+   "up": "/health/medicines",
+   "siblings": [
+    "/health/medicines/pack",
+    "/health/medicines/packed",
+    "/health/medicines/stock",
+    "/health/medicines/batch",
+    "/health/medicines/controlled",
+    "/health/medicines/orders",
+    "/health/medicines/questions"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/medicines/questions",
+   "trail": [
+    "/",
+    "/health/medicines",
+    "/health/medicines/questions"
+   ],
+   "up": "/health/medicines",
+   "siblings": [
+    "/health/medicines/pack",
+    "/health/medicines/packed",
+    "/health/medicines/stock",
+    "/health/medicines/batch",
+    "/health/medicines/controlled",
+    "/health/medicines/orders",
+    "/health/medicines/recalls"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
    "path": "/health/open",
    "trail": [
     "/",

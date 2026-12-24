@@ -450,6 +450,7 @@ DEVICES = {
     "motion-driver-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "guard-patrol-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-clinic": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),       # MED (blueprint 121)
+    "health-pharmacy": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "health-my": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-map": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-tracker-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),

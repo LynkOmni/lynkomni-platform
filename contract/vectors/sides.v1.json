@@ -1243,6 +1243,38 @@
    "side": "internal"
   },
   {
+   "address": "/health/medicines/pack",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/packed",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/stock",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/batch",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/controlled",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/orders",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/recalls",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/questions",
+   "side": "internal"
+  },
+  {
    "address": "/health/open",
    "side": "internal"
   },
@@ -2570,6 +2602,38 @@
   },
   {
    "path": "/health/medicines",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/pack",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/packed",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/stock",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/batch",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/controlled",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/orders",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/recalls",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/questions",
    "kind": "workspace_only"
   },
   {

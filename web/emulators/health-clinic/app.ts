@@ -22,6 +22,8 @@ import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { LiveMed } from "../../../ts/src/medcare.js";
 import type { MedColour, MedList, MedOp, MedOrder, MedRole, MedRx } from "../../../ts/src/medcare.js";
 import { medEvent } from "../../../ts/src/medreach.js";
+import { LivePharmacy } from "../../../ts/src/medpharm.js";
+import { medAskAct, medAskHtml } from "../../../ts/src/medask.js";
 
 declare const DATA: Build & { brand: { body: string } };
 type View = "waiting" | "patient" | "tests" | "medicines" | "open";
@@ -49,13 +51,14 @@ const CLINIC_DAY = 1440, now = (): number => Math.floor(Date.now() / 60_000);
 const ITEMS = ["Amoxicillin", "Ibuprofen", "Paracetamol", "Warfarin"], TESTS = ["glucose", "potassium"] as const;
 /** The list and limits a licensed partner and the laboratory lead hand in; here a sample of them. */
 const LIST = (): MedList => ({ day: now() - 3 * CLINIC_DAY, of: { Amoxicillin: ["penicillin"], Ibuprofen: ["anti-inflammatory"], Paracetamol: ["paracetamol"], Warfarin: ["thinner"] }, clash: [["thinner", "anti-inflammatory"]] });
-let M: LiveMed, NAMES: Record<string, string> = {}, sent = 0, TRACK: Record<string, string> = {};
+let M: LiveMed, P: LivePharmacy, NAMES: Record<string, string> = {}, sent = 0, TRACK: Record<string, string> = {};
 function seed(): void {
   let at = now() - 60; const c = () => at;
-  M = new LiveMed("tab", TEAM.map((x) => ({ id: x.id, role: x.role })), () => (at ? c() : now()), { list: LIST(), limits: { potassium: { low: 30, high: 60 } } }); NAMES = {}; TRACK = {}; sent = 0;
+  M = new LiveMed("tab", TEAM.map((x) => ({ id: x.id, role: x.role })), () => (at ? c() : now()), { list: LIST(), limits: { potassium: { low: 30, high: 60 } } }); P = new LivePharmacy(M); NAMES = {}; TRACK = {}; sent = 0;
   const add = (name: string, colour: MedColour | null, pulse: number): string => { const r = M.register("rosa", { ref: `vault-${name}` }); if (!r.ok) return ""; NAMES[r.p] = name; M.arrive("rosa", r.p); if (colour) M.signs("nia", r.p, { pulse }, colour); at += 6; return r.p; };
   for (const [item, batch, qty, days] of [["Amoxicillin", "A-114", 300, 200], ["Paracetamol", "P-220", 500, 90], ["Paracetamol", "P-198", 40, 20], ["Ibuprofen", "I-031", 200, 300], ["Warfarin", "W-007", 60, 150]] as const) M.receive("paul", item, batch, qty, now() + days * CLINIC_DAY);
   const alma = add("Alma", "yellow", 96), jean = add("Jean", "red", 128); add("Bea", null, 0); const omar = add("Omar", "green", 74), lina = add("Lina", "green", 80);
+  { const old = M.prescribe("ama", omar, "Amoxicillin", 21, undefined, t("hc_take_hint")); if (old.ok) { M.allergy("nia", omar, "penicillin"); P.ask("paul", old.id, t("ma_question_hint")); } }
   M.allergy("nia", alma, "penicillin"); M.prescribe("ama", jean, "Warfarin", 10, undefined, t("hc_take_hint")); M.order("ama", omar, "glucose"); M.seen("ama", omar); M.seen("ama", lina); M.prescribe("ama", lina, "Paracetamol", 20, undefined, t("hc_take_hint")); M.bill("rosa", lina, [{ code: "C1", cents: VISIT }, { code: "M1", cents: 1_500 }]); M.refer("ama", omar, "eye_clinic");
   at = 0; sent = M.log.size;
 }
@@ -122,8 +125,8 @@ function patient(): string {
     <div class="two">${field("pulse", t("hc_pulse"), num(80), { whole: true, max: 3 })}${field("breaths", t("hc_breaths"), num(16), { whole: true, max: 3 })}</div><p class="sub">${esc(t("hc_choose_colour"))}</p><div class="acts">${(["red", "orange", "yellow", "green"] as const).map((c) => `<button class="tri tri-${c} trib" data-act="colour:${c}" data-saves>${esc(colourWord(c))}</button>`).join("")}</div>`));
   if (can("note")) parts.push(card("notes", t("hc_notes"), `${list(((v.notes as string[] | undefined) ?? []).map((x) => line(x, "")), t("hc_none"))}${field("note", t("hc_notes"), t("hc_note_hint"))}<div class="acts">${btn("note", t("hc_sign"))}</div>`));
   if (v.tests) parts.push(card("tests", t("hc_tests"), `${list(M.orders(p).map(orderLine), t("hc_none"))}${can("order") ? `<div class="inline">${choice("test", t("hc_tests"), TESTS, testWord)}${btn("order", t("hc_order"))}</div>` : ""}`));
-  if (v.medicines) parts.push(card("meds", t("hc_medicines"), `${list(M.rx(p).map((x) => line(`${x.item} · ${num(x.qty)}`, [x.how ?? "", x.reason ? `${t("hc_reason")}: ${x.reason}` : ""].filter(Boolean).join(" · "), `<span class="tag">${esc(t(x.given.length ? "hc_given" : "hc_to_do"))}</span>`)), t("hc_none"))}
-    ${can("prescribe") ? `${WARN ? `${noticeHtml(t, { level: "warning", text: warnWords(WARN), how: t("hc_warn_how") })}${field("reason", t("hc_reason"), t("hc_reason_hint"))}` : ""}<div class="inline">${choice("item", t("hc_medicines"), ITEMS, (x) => x)}${field("qty", t("hc_how_many"), num(20), { whole: true, max: 4 })}</div><div class="inline">${field("take", t("hc_take"), t("hc_take_hint"), { max: 120 })}${btn("prescribe", t("hc_prescribe"), !WARN)}</div>` : ""}`));
+  if (v.medicines) parts.push(card("meds", t("hc_medicines"), `${list(M.rx(p).map((x) => line(`${x.item} · ${num(x.qty)}`, [x.how ?? "", x.reason ? `${t("hc_reason")}: ${x.reason}` : ""].filter(Boolean).join(" · "), `<span class="tag">${esc(t(x.left < 1 ? "hc_given" : x.stopped ? "ma_stopped" : "hc_to_do"))}</span>`)), t("hc_none"))}
+    ${can("prescribe") ? `${WARN ? `${noticeHtml(t, { level: "warning", text: warnWords(WARN), how: t("hc_warn_how") })}${field("reason", t("hc_reason"), t("hc_reason_hint"))}` : ""}<div class="inline">${choice("item", t("hc_medicines"), ITEMS, (x) => x)}${field("qty", t("hc_how_many"), num(20), { whole: true, max: 4 })}${field("days", t("hc_days"), num(7), { whole: true, max: 3 })}</div><div class="inline">${field("take", t("hc_take"), t("hc_take_hint"), { max: 120 })}${btn("prescribe", t("hc_prescribe"), !WARN)}</div>` : ""}`));
   if (can("refer")) parts.push(card("refer", t("hc_refer"), `<div class="inline">${field("to", t("hc_refer_to"), t("hc_refer_hint"), { max: 80 })}${btn("refer", t("hc_send"))}</div>`));
   if (can("bill")) { const bills = M.of(p, "bill"), owed = bills.reduce((n, b) => n + M.owed(b.id), 0);
     parts.push(card("bill", t("hc_bill"), `<p><strong>${esc(t("hc_owed", { amount: C.money(owed) }))}</strong></p><div class="acts">${owed ? btn("cash", t("hc_cash_all"), true) : ""}${btn("bill", t("hc_add_visit", { amount: C.money(VISIT) }))}</div>`)); }
@@ -133,8 +136,8 @@ const VISIT = 5_000;
 let WARN: string[] | null = null, SHOWN: Record<string, unknown> = {};
 const warnWords = (w: string[]): string => w.map((x) => (x.startsWith("allergy:") ? `${t("hc_allergic", { list: x.slice(8) })}.` : x.startsWith("clash:") ? t("hc_w_clash", { what: x.slice(6) }) : t("hc_w_list"))).join(" ");
 function medicines(): string {
-  const all: MedRx[] = hidden() ? [] : M.rx(), todo = all.filter((x) => !x.given.length);
-  return `<h2>${esc(t("hc_medicines"))}</h2>${notice()}${card("give", t("hc_to_do"), list(todo.map((x) => line(`${name(x.p)} · ${x.item} · ${num(x.qty)}`, [x.how ?? "", M.allergies(x.p).length ? t("hc_allergic", { list: M.allergies(x.p).join(", ") }) : "", x.reason ? `${t("hc_reason")}: ${x.reason}` : ""].filter(Boolean).join(" · "), `<button class="primary" data-act="dispense:${esc(x.id)}">${esc(t("hc_give"))}</button>`)), t("hc_nobody")))}
+  const all: MedRx[] = hidden() ? [] : M.rx(), todo = all.filter((x) => x.left > 0 && !x.stopped);
+  return `<h2>${esc(t("hc_medicines"))}</h2>${notice()}${card("give", t("hc_to_do"), list(todo.map((x) => line(`${name(x.p)} · ${x.item} · ${num(x.qty)}`, [x.how ?? "", M.allergies(x.p).length ? t("hc_allergic", { list: M.allergies(x.p).join(", ") }) : "", x.reason ? `${t("hc_reason")}: ${x.reason}` : ""].filter(Boolean).join(" · "), x.asked ? `<span class="tag">${esc(t("ma_waits"))}</span>` : M.news(x).length ? `<span class="tri tri-red">${esc(t("ma_new"))}</span><button class="secondary" data-act="askdoc:${esc(x.id)}">${esc(t("ma_ask"))}</button>` : `<button class="primary" data-act="dispense:${esc(x.id)}">${esc(t("hc_give"))}</button>`)), t("hc_nobody")))}
     ${card("stock", t("hc_stock"), hidden() ? "" : list([...M.stock()].sort((a, b) => a.expiry - b.expiry).map((b) => line(`${b.item} · ${b.batch}`, `${t("hc_left", { n: num(b.left) })} · ${t("hc_until", { day: C.date(b.expiry * 60_000) })}`, b.hold ? `<span class="tag">${esc(t("hc_held"))}</span>` : `<button class="secondary" data-act="hold:${esc(b.batch)}">${esc(t("hc_hold"))}</button>`)), ""))}`;
 }
 function tests(): string {
@@ -144,7 +147,7 @@ function tests(): string {
 }
 function open(): string {
   const all = hidden() ? [] : M.open();
-  return `<h2>${esc(t("hc_open"))}</h2><p class="sub">${esc(t("hc_open_note"))}</p>${notice()}${card("open", t("hc_open"), list(all.map((x) => line(`${name(x.p)} · ${x.kind === "test" ? testWord(M.orders().find((o) => o.id === x.id)?.test ?? "") : t("hc_refer")}`, who(x.owner), x.kind === "referral" ? `<button class="secondary" data-act="closeref:${esc(x.id)}">${esc(t("hc_patient_back"))}</button>` : `<button class="secondary" data-act="open:${esc(x.p)}">${esc(t("hc_open_visit"))}</button>`)), t("hc_done")))}`;
+  return `<h2>${esc(t("hc_open"))}</h2><p class="sub">${esc(t("hc_open_note"))}</p>${notice()}${role() === "doctor" && !hidden() ? medAskHtml(P, { t, esc, name, who, num, warn: warnWords, typed: (k) => S.f[k] ?? "" }) : ""}${card("open", t("hc_open"), list(all.map((x) => line(`${name(x.p)} · ${x.kind === "test" ? testWord(M.orders().find((o) => o.id === x.id)?.test ?? "") : t("hc_refer")}`, who(x.owner), x.kind === "referral" ? `<button class="secondary" data-act="closeref:${esc(x.id)}">${esc(t("hc_patient_back"))}</button>` : `<button class="secondary" data-act="open:${esc(x.p)}">${esc(t("hc_open_visit"))}</button>`)), t("hc_done")))}`;
 }
 
 const DM = new DeviceMode(DEVICES, "tablet");
@@ -190,15 +193,17 @@ function act(a: string): void {
   else if (k === "note") { if (!f("note")) need("note"); else if (M.note(u, p, f("note")).ok) done("note"); }
   else if (k === "order") { if (M.order(u, p, f("test") || TESTS[0]).ok) done(); }
   else if (k === "seen") { if (M.confirm(u, v).ok) done(); }
-  else if (k === "prescribe") { const q = whole("qty"); if (!q) need("qty", t("hc_need_whole")); else if (!f("take")) need("take"); else { const r = M.prescribe(u, p, f("item") || ITEMS[0]!, q, f("reason") || undefined, f("take")); if (r.ok) { WARN = null; done("qty", "reason", "take"); } else if (r.why === "warning" && "warnings" in r) { if (WARN) need("reason", t("hc_need")); else S.msg = null; WARN = r.warnings; } } }
+  else if (k === "prescribe") { const q = whole("qty"), dd = f("days") ? whole("days") : undefined; if (!q) need("qty", t("hc_need_whole")); else if (dd === null || dd === 0) need("days", t("hc_need_whole")); else if (!f("take")) need("take"); else { const r = M.prescribe(u, p, f("item") || ITEMS[0]!, q, f("reason") || undefined, f("take"), dd ?? undefined); if (r.ok) { WARN = null; done("qty", "reason", "take", "days"); } else if (r.why === "warning" && "warnings" in r) { if (WARN) need("reason", t("hc_need")); else S.msg = null; WARN = r.warnings; } } }
   else if (k === "refer") { if (!f("to")) need("to"); else if (M.refer(u, p, f("to")).ok) done("to"); }
   else if (k === "closeref") { if (M.closeReferral(u, v, "came_back").ok) done(); }
   else if (k === "finish") { M.seen(u, p); S.view = "waiting"; S.p = ""; S.f = {}; done(); }
   else if (k === "bill") { if (M.bill(u, p, [{ code: "C1", cents: VISIT }]).ok) done(); }
   else if (k === "cash") { for (const b of M.of(p, "bill")) { const o = M.owed(b.id); if (o > 0) M.cash(u, b.id, o); } done(); }
   else if (k === "dispense") { const r = M.dispense(u, v); if (r.ok) S.msg = { level: "success", text: `${t("hc_given")}: ${r.from.map((x) => `${x.batch} · ${num(x.qty)}`).join(", ")}` }; else S.msg = { level: "error", text: t("hc_not_enough"), how: t("hc_not_enough_how") }; }
+  else if (k === "askdoc") { const x = M.rx().find((y) => y.id === v); if (x && P.ask(u, v, warnWords(M.news(x))).ok) done(); }
   else if (k === "hold") { if (M.hold(u, v, "checked_by_hand").ok) done(); }
   else if (k === "result") { const n = whole(`r_${v}`); if (n === null) need(`r_${v}`, t("hc_need_whole")); else { const r = M.result(u, v, n); if (r.ok) { delete S.f[`r_${v}`]; S.msg = r.critical ? { level: "warning", text: t("hc_calling") } : { level: "success", text: t("hc_saved") }; } } }
+  else { const r = medAskAct(P, u, a, (x) => S.f[x] ?? ""); if (r) { if ("done" in r) done(); else if ("need" in r) need(r.need, t("ma_why")); } }
   refresh(); tell(); draw();
 }
 function panel(): void {

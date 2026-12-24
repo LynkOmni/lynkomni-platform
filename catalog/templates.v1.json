@@ -500,6 +500,7 @@
   "safety-page": "page",
   "guard-patrol-phone": "device",
   "health-clinic": "device",
+  "health-pharmacy": "device",
   "health-my": "page",
   "shop-page": "page"
  },

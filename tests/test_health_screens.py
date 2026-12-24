@@ -12,7 +12,7 @@ except ImportError:  # pragma: no cover
     sync_playwright = None
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PINS = {"ama": "2580", "nia": "1357", "rosa": "2468", "paul": "3691", "leo": "4719"}
+PINS = {"ama": "2580", "nia": "1357", "rosa": "2468", "paul": "3691", "leo": "4719", "sara": "5937"}
 
 
 def words(emu, lang="en"):
@@ -27,7 +27,7 @@ class NameWaits(unittest.TestCase):
         with open(os.path.join(ROOT, "providers", "registry.v1.json"), encoding="utf-8") as f:
             waiting = "medix_name_clearance" in f.read()
         if waiting:
-            for emu in ("health-clinic", "health-my"):
+            for emu in ("health-clinic", "health-my", "health-pharmacy"):
                 self.assertNotIn("medix", json.dumps(words(emu)).lower(), emu)
 
 
@@ -121,6 +121,59 @@ class HealthScreens(unittest.TestCase):
         self.sign(pg, "ama", "8642")
         self.assertEqual(pg.locator("#screen .jb").count(), 0)
         self.assertNotIn("Alma", pg.inner_text("#screen"))
+        self.assertEqual(self.errors, [])
+
+    def test_the_pharmacy_stops_what_must_stop(self):
+        w, pg = words("health-pharmacy"), self.page("health-pharmacy")
+        screen = lambda: pg.inner_text("#screen")
+        self.sign(pg, "paul")
+        pg.locator("#screen .jb", has_text="Omar").click()
+        pg.fill("#f_code", "a-114"); self.tap(pg, "read")
+        self.assertIn(w["rx_wrong_pack"], screen())                                # another pack never counts
+        self.assertEqual(pg.locator('#screen [data-act="packit"]').count(), 0)
+        self.tap(pg, "scan:P-220"); self.tap(pg, "packit")
+        self.tap(pg, "view:todo"); pg.locator("#screen .jb", has_text="Jean").click()
+        self.tap(pg, "scan:M-009"); self.tap(pg, "packit")
+        self.assertIn(w["rx_second_how"], screen())                                # a controlled medicine waits for a second person
+        self.tap(pg, "two:sara")
+        for d in "1111":
+            self.tap(pg, f"pin:{d}")
+        self.assertNotIn(w["rx_approved_by"].split(" {")[0], screen())             # a wrong PIN never signs
+        for d in PINS["sara"]:
+            self.tap(pg, f"pin:{d}")
+        self.assertIn(w["rx_approved_by"].replace("{name}", "Sara"), screen())
+        self.tap(pg, "packit"); self.tap(pg, "view:todo")
+        pg.locator("#screen .jb", has_text="Alma").click()
+        self.assertIn(w["rx_new_warning"], screen())                               # an allergy written down later stops it
+        pg.fill("#f_ask", "Is this right?"); self.tap(pg, "ask")
+        self.tap(pg, "view:packed")
+        jean = pg.locator("#screen .card", has_text="Jean")
+        jean.locator('[data-act^="hand:"]').click()
+        self.assertIn(w["rx_tick_first"], screen())                                # the name is asked first
+        pg.locator("#screen .card", has_text="Jean").locator('[data-tick^="name:"]').check()
+        pg.locator("#screen .card", has_text="Jean").locator('[data-act^="hand:"]').click()
+        self.assertNotIn("Jean", screen())
+        self.tap(pg, "view:recalls"); pg.fill("#f_rbatch", "P-220"); pg.fill("#f_rnote", "Notice 12"); self.tap(pg, "recall")
+        self.assertIn(w["rx_in_a_bag"], screen())                                  # Omar's bag is still here
+        self.tap(pg, "view:packed")
+        self.assertIn(w["rx_bad"], screen())
+        self.assertEqual(pg.locator("#screen .card", has_text="Omar").locator('[data-act^="hand:"]').count(), 0)
+        self.sign(pg, "ama")
+        self.assertIn("Is this right?", screen())
+        pg.locator('#screen [data-act^="maqyes:"]').first.click()
+        self.assertIn(w["ma_why"], screen())                                       # the doctor writes why
+        pg.locator("#screen input[id^='f_ma_']").first.fill("The test was negative")
+        pg.locator('#screen [data-act^="maqyes:"]').first.click()
+        self.assertNotIn("Is this right?", screen())
+        self.assertEqual(self.errors, [])
+
+    def test_the_pharmacy_duress_pin_shows_nobody(self):
+        pg = self.page("health-pharmacy")
+        self.sign(pg, "paul", "8642")
+        for v in ("todo", "packed", "shelf", "orders", "recalls"):
+            self.tap(pg, f"view:{v}")
+            for n in ("Alma", "Jean", "Omar", "Bea", "Lina", "Morphine"):
+                self.assertNotIn(n, pg.inner_text("#screen"), v)
         self.assertEqual(self.errors, [])
 
     def test_my_health_is_the_persons_own(self):
