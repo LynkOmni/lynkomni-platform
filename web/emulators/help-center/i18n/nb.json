@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "70d8991900e0f177550b942e29db25b7fcbfa3a36de0b6ad337b06db4ef3952a",
+ "source_sha256": "60b66bb935abe7d64c603c2bcec50337d1c111d2410eaaf132282962d29fd969",
  "texts": {
   "hp_a_cant_sign_in_b1": "Kundestøtte og LynkAssist kan aldri fullføre en gjenoppretting eller endre innloggingsopplysningene dine for deg. Etter en gjenoppretting venter noen handlinger 24 timer for å beskytte kontoen din.",
   "hp_a_cant_sign_in_s": "Velg Får du ikke logget inn? på innloggingsskjermen. Den viser veiene tilbake som du har satt opp, den sterkeste først.",
@@ -196,6 +196,12 @@
   "hp_hw_security_key": "Sikkerhetsnøkkel",
   "hp_hw_cash_acceptor": "Kontantmottaker",
   "hp_hk_installer": "Spør den som installerte den. Ikke åpne den eller slå den av selv.",
-  "hp_t_hardware": "Maskinvare"
+  "hp_t_hardware": "Maskinvare",
+  "hp_a_ad_report_t": "Hvordan melder jeg en annonse?",
+  "hp_a_ad_report_s": "Velg Meld denne annonsen under annonsen, og si hvorfor.",
+  "hp_a_ad_report_b1": "Når flere ulike butikker melder den samme annonsen, stopper den til en person bestemmer. Annonsøren får aldri vite hvem som meldte den.",
+  "hp_a_ad_stopped_t": "Hvorfor ble annonsen min stoppet?",
+  "hp_a_ad_stopped_s": "En person fant at den brøt en regel. Vi sier hvilken og hvorfor.",
+  "hp_a_ad_stopped_b1": "Du kan be om en ny vurdering én gang, og en annen person svarer. Hvis vi ba om en endring, sender du den nye teksten, så ser vi på den igjen."
  }
 }

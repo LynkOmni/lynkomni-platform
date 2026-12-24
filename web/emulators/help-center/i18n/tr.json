@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "70d8991900e0f177550b942e29db25b7fcbfa3a36de0b6ad337b06db4ef3952a",
+ "source_sha256": "60b66bb935abe7d64c603c2bcec50337d1c111d2410eaaf132282962d29fd969",
  "texts": {
   "hp_a_cant_sign_in_b1": "Destek personeli ve LynkAssist asla bir kurtarmayı tamamlayamaz veya kimlik bilgilerinizi sizin yerinize değiştiremez. Kurtarmadan sonra bazı işlemler hesabınızı korumak için 24 saat bekler.",
   "hp_a_cant_sign_in_s": "Oturum açma ekranında Oturum açamıyor musunuz? seçeneğini seçin. Ayarladığınız geri dönüş yollarını, en güçlüsü önce olacak şekilde gösterir.",
@@ -196,6 +196,12 @@
   "hp_hw_security_key": "Güvenlik anahtarı",
   "hp_hw_cash_acceptor": "Nakit kabul cihazı",
   "hp_hk_installer": "Onu kuran kişiye sorun. Kendiniz açmayın ve kapatmayın.",
-  "hp_t_hardware": "Donanım"
+  "hp_t_hardware": "Donanım",
+  "hp_a_ad_report_t": "Bir reklamı nasıl bildiririm?",
+  "hp_a_ad_report_s": "Reklamın altında Bu reklamı bildir seçeneğini seçin ve nedenini söyleyin.",
+  "hp_a_ad_report_b1": "Birkaç farklı dükkân aynı reklamı bildirirse, bir kişi karar verene kadar durur. Reklam veren, kimin bildirdiğini asla öğrenmez.",
+  "hp_a_ad_stopped_t": "Reklamım neden durduruldu?",
+  "hp_a_ad_stopped_s": "Bir kişi, reklamın bir kuralı çiğnediğini gördü. Hangisi olduğunu ve nedenini size söyleriz.",
+  "hp_a_ad_stopped_b1": "Bir kez yeniden bakılmasını isteyebilirsiniz; başka bir kişi yanıtlar. Değişiklik istediysek yeni metni gönderin, yeniden bakarız."
  }
 }

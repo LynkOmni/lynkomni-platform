@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "70d8991900e0f177550b942e29db25b7fcbfa3a36de0b6ad337b06db4ef3952a",
+ "source_sha256": "60b66bb935abe7d64c603c2bcec50337d1c111d2410eaaf132282962d29fd969",
  "texts": {
   "hp_a_cant_sign_in_b1": "Az ügyfélszolgálat munkatársai és a LynkAssist soha nem fejezhetnek be helyreállítást, és nem módosíthatják Ön helyett a belépési adatait. Helyreállítás után egyes műveletek 24 órát várnak a fiókja védelmében.",
   "hp_a_cant_sign_in_s": "Válassza a Nem tud bejelentkezni? lehetőséget a bejelentkezési képernyőn. Megmutatja az Ön által beállított visszajutási módokat, a legerősebbel kezdve.",
@@ -196,6 +196,12 @@
   "hp_hw_security_key": "Biztonsági kulcs",
   "hp_hw_cash_acceptor": "Készpénzelfogadó",
   "hp_hk_installer": "Kérdezze meg, aki beszerelte. Ne nyissa ki, és ne kapcsolja ki saját maga.",
-  "hp_t_hardware": "Hardver"
+  "hp_t_hardware": "Hardver",
+  "hp_a_ad_report_t": "Hogyan jelenthetek be egy hirdetést?",
+  "hp_a_ad_report_s": "Válassza a hirdetés alatt a Hirdetés bejelentése gombot, és írja meg, miért.",
+  "hp_a_ad_report_b1": "Ha több különböző üzlet jelenti be ugyanazt a hirdetést, szünetel, amíg egy ember dönt. A hirdető soha nem tudja meg, ki jelentette be.",
+  "hp_a_ad_stopped_t": "Miért állították le a hirdetésemet?",
+  "hp_a_ad_stopped_s": "Egy ember megállapította, hogy szabályt sért. Megmondjuk, melyiket és miért.",
+  "hp_a_ad_stopped_b1": "Egyszer kérhet új vizsgálatot, és egy másik ember válaszol. Ha módosítást kértünk, küldje el az új szöveget, és újra megnézzük."
  }
 }

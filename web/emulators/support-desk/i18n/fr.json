@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "Agent",
   "role_support_lead": "Chef d'équipe",
@@ -69,6 +69,28 @@
   "sud_x_same": "L'imprimante s'est encore arrêtée",
   "sud_x_voice": "Un message vocal sur l'imprimante",
   "sud_yours": "Les vôtres",
-  "title": "Assistance"
+  "title": "Assistance",
+  "adk_title": "Publicités signalées",
+  "adk_by": "De {name}",
+  "adk_r_scam": "Une arnaque",
+  "adk_r_unsuitable": "Inadapté ici",
+  "adk_s_showing": "Affichée",
+  "adk_s_paused": "En pause jusqu’à la décision d’une personne",
+  "adk_s_change": "Modification demandée",
+  "adk_s_stopped": "Arrêtée",
+  "adk_rule": "Règle non respectée",
+  "adk_hint": "Le prix affiché n’est pas le vrai prix",
+  "adk_back": "L’afficher à nouveau",
+  "adk_change": "Demander une modification",
+  "adk_stop": "L’arrêter",
+  "adk_keep": "La laisser arrêtée",
+  "adk_asks": "L’annonceur demande un nouvel examen",
+  "adk_stops": "Publicités arrêtées en un an : {n}. Examinez cet annonceur.",
+  "adk_mine": "Publicités de {name}",
+  "adk_need_rule": "Choisissez d’abord la règle.",
+  "adk_x_money": "Doublez votre argent en 30 jours",
+  "adk_x_bread": "Du pain frais chaque matin",
+  "adk_x_beds": "Lits neufs, à moitié prix aujourd’hui",
+  "adk_x_ask": "Pourquoi ma publicité a-t-elle été arrêtée ?"
  }
 }

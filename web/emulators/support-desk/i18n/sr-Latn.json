@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "Agent",
   "role_support_lead": "Vođa tima",
@@ -69,6 +69,28 @@
   "sud_x_same": "Štampač je opet stao",
   "sud_x_voice": "Glasovna poruka o štampaču",
   "sud_yours": "Vaše",
-  "title": "Podrška"
+  "title": "Podrška",
+  "adk_title": "Prijavljeni oglasi",
+  "adk_by": "Od: {name}",
+  "adk_r_scam": "Prevara",
+  "adk_r_unsuitable": "Nije prikladno ovde",
+  "adk_s_showing": "Prikazuje se",
+  "adk_s_paused": "Zaustavljen dok osoba ne odluči",
+  "adk_s_change": "Zatražena izmena",
+  "adk_s_stopped": "Zaustavljen",
+  "adk_rule": "Prekršeno pravilo",
+  "adk_hint": "Prikazana cena nije prava cena",
+  "adk_back": "Prikaži ponovo",
+  "adk_change": "Zatraži izmenu",
+  "adk_stop": "Zaustavi",
+  "adk_keep": "Ostavi zaustavljen",
+  "adk_asks": "Oglašivač traži novi pregled",
+  "adk_stops": "Zaustavljeni oglasi za godinu: {n}. Pogledajte ovog oglašivača.",
+  "adk_mine": "Oglasi: {name}",
+  "adk_need_rule": "Prvo izaberite pravilo.",
+  "adk_x_money": "Udvostručite novac za 30 dana",
+  "adk_x_bread": "Svež hleb svako jutro",
+  "adk_x_beds": "Novi kreveti, danas upola cene",
+  "adk_x_ask": "Zašto je moj oglas zaustavljen?"
  }
 }

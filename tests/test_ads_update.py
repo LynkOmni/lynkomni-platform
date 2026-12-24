@@ -105,9 +105,9 @@ class Rules(unittest.TestCase):
 
     def test_reports_from_three_shops_pause_the_campaign(self):
         cid = self.camp()
-        self.assertFalse(self.a.report_ad("m1", cid, "misleading")["paused"])
-        self.a.report_ad("m2", cid, "misleading")
-        self.assertTrue(self.a.report_ad("m3", cid, "misleading")["paused"])
+        self.assertFalse(self.a.report_ad("m1", cid, "untrue")["paused"])
+        self.a.report_ad("m2", cid, "untrue")
+        self.assertTrue(self.a.report_ad("m3", cid, "untrue")["paused"])
         self.assertIsNone(self.a.select("m1", "pos_idle"))
 
     def test_merchant_earnings_add_up(self):

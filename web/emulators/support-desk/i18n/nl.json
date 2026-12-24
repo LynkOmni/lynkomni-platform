@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "Agent",
   "role_support_lead": "Teamleider",
@@ -69,6 +69,28 @@
   "sud_x_same": "De printer is weer gestopt",
   "sud_x_voice": "Een spraakbericht over de printer",
   "sud_yours": "Van u",
-  "title": "Ondersteuning"
+  "title": "Ondersteuning",
+  "adk_title": "Gemelde advertenties",
+  "adk_by": "Van {name}",
+  "adk_r_scam": "Oplichting",
+  "adk_r_unsuitable": "Niet geschikt hier",
+  "adk_s_showing": "Wordt getoond",
+  "adk_s_paused": "Gepauzeerd tot een mens beslist",
+  "adk_s_change": "Wijziging gevraagd",
+  "adk_s_stopped": "Gestopt",
+  "adk_rule": "Overtreden regel",
+  "adk_hint": "De getoonde prijs is niet de echte prijs",
+  "adk_back": "Weer tonen",
+  "adk_change": "Vraag om een wijziging",
+  "adk_stop": "Stoppen",
+  "adk_keep": "Gestopt laten",
+  "adk_asks": "De adverteerder vraagt om een nieuwe beoordeling",
+  "adk_stops": "Gestopte advertenties in een jaar: {n}. Bekijk deze adverteerder.",
+  "adk_mine": "Advertenties van {name}",
+  "adk_need_rule": "Kies eerst de regel.",
+  "adk_x_money": "Verdubbel uw geld in 30 dagen",
+  "adk_x_bread": "Elke ochtend vers brood",
+  "adk_x_beds": "Nieuwe bedden, vandaag voor de halve prijs",
+  "adk_x_ask": "Waarom is mijn advertentie gestopt?"
  }
 }

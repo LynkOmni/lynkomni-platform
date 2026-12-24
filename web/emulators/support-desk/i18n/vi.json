@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "Tác tử",
   "role_support_lead": "Trưởng nhóm",
@@ -69,6 +69,28 @@
   "sud_x_same": "Máy in lại dừng",
   "sud_x_voice": "Tin nhắn thoại về máy in",
   "sud_yours": "Của bạn",
-  "title": "Hỗ trợ"
+  "title": "Hỗ trợ",
+  "adk_title": "Quảng cáo bị báo cáo",
+  "adk_by": "Từ {name}",
+  "adk_r_scam": "Lừa đảo",
+  "adk_r_unsuitable": "Không phù hợp ở đây",
+  "adk_s_showing": "Đang hiển thị",
+  "adk_s_paused": "Tạm dừng cho đến khi có người quyết định",
+  "adk_s_change": "Đã yêu cầu thay đổi",
+  "adk_s_stopped": "Đã dừng",
+  "adk_rule": "Quy tắc bị vi phạm",
+  "adk_hint": "Giá hiển thị không phải giá thật",
+  "adk_back": "Hiển thị lại",
+  "adk_change": "Yêu cầu thay đổi",
+  "adk_stop": "Dừng quảng cáo",
+  "adk_keep": "Giữ nguyên trạng thái dừng",
+  "adk_asks": "Nhà quảng cáo yêu cầu xem xét lại",
+  "adk_stops": "Quảng cáo bị dừng trong một năm: {n}. Hãy xem xét nhà quảng cáo này.",
+  "adk_mine": "Quảng cáo của {name}",
+  "adk_need_rule": "Hãy chọn quy tắc trước.",
+  "adk_x_money": "Nhân đôi tiền của bạn trong 30 ngày",
+  "adk_x_bread": "Bánh mì tươi mỗi sáng",
+  "adk_x_beds": "Giường mới, hôm nay giảm nửa giá",
+  "adk_x_ask": "Vì sao quảng cáo của tôi bị dừng?"
  }
 }

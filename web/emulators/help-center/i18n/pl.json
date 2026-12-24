@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "70d8991900e0f177550b942e29db25b7fcbfa3a36de0b6ad337b06db4ef3952a",
+ "source_sha256": "60b66bb935abe7d64c603c2bcec50337d1c111d2410eaaf132282962d29fd969",
  "texts": {
   "hp_a_cant_sign_in_b1": "Pracownicy pomocy i LynkAssist nigdy nie mogą dokończyć odzyskiwania ani zmienić za ciebie danych logowania. Po odzyskaniu niektóre działania czekają 24 godziny, aby chronić konto.",
   "hp_a_cant_sign_in_s": "Wybierz Nie możesz się zalogować? na ekranie logowania. Pokazuje ustawione przez ciebie sposoby powrotu, od najsilniejszego.",
@@ -196,6 +196,12 @@
   "hp_hw_security_key": "Klucz bezpieczeństwa",
   "hp_hw_cash_acceptor": "Przyjmowanie gotówki",
   "hp_hk_installer": "Zapytaj osobę, która je zainstalowała. Nie otwieraj go ani nie wyłączaj samodzielnie.",
-  "hp_t_hardware": "Sprzęt"
+  "hp_t_hardware": "Sprzęt",
+  "hp_a_ad_report_t": "Jak zgłosić reklamę?",
+  "hp_a_ad_report_s": "Wybierz „Zgłoś tę reklamę” pod reklamą i powiedz dlaczego.",
+  "hp_a_ad_report_b1": "Gdy kilka różnych sklepów zgłosi tę samą reklamę, zostaje ona wstrzymana, aż zdecyduje człowiek. Reklamodawca nigdy nie dowie się, kto ją zgłosił.",
+  "hp_a_ad_stopped_t": "Dlaczego zatrzymano moją reklamę?",
+  "hp_a_ad_stopped_s": "Człowiek stwierdził, że łamie zasadę. Mówimy, którą i dlaczego.",
+  "hp_a_ad_stopped_b1": "Możesz raz poprosić o ponowne sprawdzenie, a odpowiada inna osoba. Jeśli poprosiliśmy o zmianę, wyślij nową treść, a sprawdzimy ją jeszcze raz."
  }
 }

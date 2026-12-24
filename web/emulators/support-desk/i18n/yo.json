@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "Aṣojú",
   "role_support_lead": "Olórí ẹgbẹ́",
@@ -69,6 +69,28 @@
   "sud_x_same": "Ẹ̀rọ ìtẹ̀wé tún ti dúró",
   "sud_x_voice": "Ìfiránṣẹ́ ohùn nípa ẹ̀rọ ìtẹ̀wé",
   "sud_yours": "Tìrẹ",
-  "title": "Ìrànlọ́wọ́"
+  "title": "Ìrànlọ́wọ́",
+  "adk_title": "Àwọn ìpolówó tí àwọn ènìyàn fi sùn",
+  "adk_by": "Láti ọ̀dọ̀ {name}",
+  "adk_r_scam": "Jìbìtì",
+  "adk_r_unsuitable": "Kò yẹ níbí",
+  "adk_s_showing": "Ó ń hàn",
+  "adk_s_paused": "A dá a dúró títí ènìyàn yóò fi pinnu",
+  "adk_s_change": "A béèrè àyípadà",
+  "adk_s_stopped": "A ti dá a dúró",
+  "adk_rule": "Òfin tí a rú",
+  "adk_hint": "Iye owó tí a fi hàn kì í ṣe iye gidi",
+  "adk_back": "Fi hàn lẹ́ẹ̀kan sí i",
+  "adk_change": "Béèrè àyípadà",
+  "adk_stop": "Dá a dúró",
+  "adk_keep": "Jẹ́ kó wà ní dídúró",
+  "adk_asks": "Olùpolówó ń béèrè àyẹ̀wò mìíràn",
+  "adk_stops": "Ìpolówó tí a dá dúró ní ọdún kan: {n}. Wo olùpolówó yìí.",
+  "adk_mine": "Àwọn ìpolówó {name}",
+  "adk_need_rule": "Kọ́kọ́ yan òfin náà.",
+  "adk_x_money": "Sọ owó rẹ di méjì ní ọjọ́ 30",
+  "adk_x_bread": "Búrẹ́dì tuntun láràárọ̀",
+  "adk_x_beds": "Ibùsùn tuntun, ìdajì owó lónìí",
+  "adk_x_ask": "Kí ló dé tí a fi dá ìpolówó mi dúró?"
  }
 }

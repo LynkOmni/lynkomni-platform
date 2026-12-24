@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "Agent",
   "role_support_lead": "Teamleitung",
@@ -69,6 +69,28 @@
   "sud_x_same": "Der Drucker ist wieder stehen geblieben",
   "sud_x_voice": "Eine Sprachnachricht zum Drucker",
   "sud_yours": "Ihre",
-  "title": "Support"
+  "title": "Support",
+  "adk_title": "Gemeldete Anzeigen",
+  "adk_by": "Von {name}",
+  "adk_r_scam": "Betrug",
+  "adk_r_unsuitable": "Hier nicht passend",
+  "adk_s_showing": "Wird gezeigt",
+  "adk_s_paused": "Angehalten, bis ein Mensch entscheidet",
+  "adk_s_change": "Änderung verlangt",
+  "adk_s_stopped": "Gestoppt",
+  "adk_rule": "Verletzte Regel",
+  "adk_hint": "Der gezeigte Preis ist nicht der echte Preis",
+  "adk_back": "Wieder zeigen",
+  "adk_change": "Änderung verlangen",
+  "adk_stop": "Stoppen",
+  "adk_keep": "Gestoppt lassen",
+  "adk_asks": "Der Werbende bittet um eine neue Prüfung",
+  "adk_stops": "Gestoppte Anzeigen in einem Jahr: {n}. Sehen Sie sich diesen Werbenden an.",
+  "adk_mine": "Anzeigen von {name}",
+  "adk_need_rule": "Wählen Sie zuerst die Regel.",
+  "adk_x_money": "Verdoppeln Sie Ihr Geld in 30 Tagen",
+  "adk_x_bread": "Jeden Morgen frisches Brot",
+  "adk_x_beds": "Neue Betten, heute zum halben Preis",
+  "adk_x_ask": "Warum wurde meine Anzeige gestoppt?"
  }
 }

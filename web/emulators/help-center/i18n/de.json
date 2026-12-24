@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "70d8991900e0f177550b942e29db25b7fcbfa3a36de0b6ad337b06db4ef3952a",
+ "source_sha256": "60b66bb935abe7d64c603c2bcec50337d1c111d2410eaaf132282962d29fd969",
  "texts": {
   "hp_a_cant_sign_in_b1": "Support-Mitarbeitende und LynkAssist können niemals eine Wiederherstellung abschließen oder Ihre Anmeldedaten für Sie ändern. Nach einer Wiederherstellung warten manche Aktionen 24 Stunden, um Ihr Konto zu schützen.",
   "hp_a_cant_sign_in_s": "Wählen Sie Anmeldung nicht möglich? auf dem Anmeldebildschirm. Dort stehen die Wege zurück, die Sie eingerichtet haben, der sicherste zuerst.",
@@ -196,6 +196,12 @@
   "hp_hw_security_key": "Sicherheitsschlüssel",
   "hp_hw_cash_acceptor": "Bargeldannahme",
   "hp_hk_installer": "Fragen Sie die Person, die es eingebaut hat. Öffnen Sie es nicht und schalten Sie es nicht selbst aus.",
-  "hp_t_hardware": "Hardware"
+  "hp_t_hardware": "Hardware",
+  "hp_a_ad_report_t": "Wie melde ich eine Anzeige?",
+  "hp_a_ad_report_s": "Wählen Sie unter der Anzeige „Diese Anzeige melden“ und sagen Sie, warum.",
+  "hp_a_ad_report_b1": "Wenn mehrere verschiedene Geschäfte dieselbe Anzeige melden, wird sie angehalten, bis ein Mensch entscheidet. Der Werbende erfährt nie, wer sie gemeldet hat.",
+  "hp_a_ad_stopped_t": "Warum wurde meine Anzeige gestoppt?",
+  "hp_a_ad_stopped_s": "Ein Mensch hat festgestellt, dass sie eine Regel verletzt. Wir sagen Ihnen, welche und warum.",
+  "hp_a_ad_stopped_b1": "Sie können einmal um eine neue Prüfung bitten; ein anderer Mensch antwortet. Wenn wir eine Änderung verlangt haben, senden Sie den neuen Text, und wir sehen ihn erneut an."
  }
 }

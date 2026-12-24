@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "Agent",
   "role_support_lead": "Teamledare",
@@ -69,6 +69,28 @@
   "sud_x_same": "Skrivaren har stannat igen",
   "sud_x_voice": "Ett röstmeddelande om skrivaren",
   "sud_yours": "Dina",
-  "title": "Support"
+  "title": "Support",
+  "adk_title": "Anmälda annonser",
+  "adk_by": "Från {name}",
+  "adk_r_scam": "Bedrägeri",
+  "adk_r_unsuitable": "Passar inte här",
+  "adk_s_showing": "Visas",
+  "adk_s_paused": "Pausad tills en person bestämmer",
+  "adk_s_change": "Ändring begärd",
+  "adk_s_stopped": "Stoppad",
+  "adk_rule": "Regel som brutits",
+  "adk_hint": "Priset som visas är inte det verkliga",
+  "adk_back": "Visa den igen",
+  "adk_change": "Be om en ändring",
+  "adk_stop": "Stoppa den",
+  "adk_keep": "Låt den vara stoppad",
+  "adk_asks": "Annonsören ber om en ny bedömning",
+  "adk_stops": "Annonser stoppade på ett år: {n}. Titta på den här annonsören.",
+  "adk_mine": "Annonser från {name}",
+  "adk_need_rule": "Välj regeln först.",
+  "adk_x_money": "Dubbla dina pengar på 30 dagar",
+  "adk_x_bread": "Färskt bröd varje morgon",
+  "adk_x_beds": "Nya sängar, halva priset i dag",
+  "adk_x_ask": "Varför stoppades min annons?"
  }
 }

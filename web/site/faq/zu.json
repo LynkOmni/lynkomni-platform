@@ -234,6 +234,22 @@
     "@type": "Answer",
     "text": "Kubike ekhasini lokuphepha. Uma othile engene ku-akhawunti yakho, yikhiye."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Ngisibika kanjani isikhangiso?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Khetha Bika lesi sikhangiso ngaphansi kwesikhangiso bese usho ukuthi kungani."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kungani isikhangiso sami simisiwe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Umuntu uthole ukuthi sephule umthetho. Sikutshela ukuthi yimuphi nokuthi kungani."
+   }
   }
  ]
 }

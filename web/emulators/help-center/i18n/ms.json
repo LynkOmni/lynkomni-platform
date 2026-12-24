@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "70d8991900e0f177550b942e29db25b7fcbfa3a36de0b6ad337b06db4ef3952a",
+ "source_sha256": "60b66bb935abe7d64c603c2bcec50337d1c111d2410eaaf132282962d29fd969",
  "texts": {
   "hp_a_cant_sign_in_b1": "Kakitangan sokongan dan LynkAssist tidak sekali-kali boleh menyelesaikan pemulihan atau menukar kelayakan anda bagi pihak anda. Selepas pemulihan, sesetengah tindakan menunggu 24 jam untuk melindungi akaun anda.",
   "hp_a_cant_sign_in_s": "Pilih Tidak boleh log masuk? pada skrin log masuk. Ia menunjukkan cara kembali yang telah anda sediakan, yang paling kukuh dahulu.",
@@ -196,6 +196,12 @@
   "hp_hw_security_key": "Kunci keselamatan",
   "hp_hw_cash_acceptor": "Penerima wang tunai",
   "hp_hk_installer": "Tanya orang yang memasangnya. Jangan buka atau matikannya sendiri.",
-  "hp_t_hardware": "Perkakasan"
+  "hp_t_hardware": "Perkakasan",
+  "hp_a_ad_report_t": "Bagaimana saya melaporkan iklan?",
+  "hp_a_ad_report_s": "Pilih Laporkan iklan ini di bawah iklan dan nyatakan sebabnya.",
+  "hp_a_ad_report_b1": "Apabila beberapa kedai berlainan melaporkan iklan yang sama, iklan itu dijeda sehingga seseorang memutuskan. Pengiklan tidak akan tahu siapa yang melaporkannya.",
+  "hp_a_ad_stopped_t": "Mengapa iklan saya dihentikan?",
+  "hp_a_ad_stopped_s": "Seseorang mendapati iklan itu melanggar peraturan. Kami memberitahu anda yang mana dan sebabnya.",
+  "hp_a_ad_stopped_b1": "Anda boleh meminta semakan semula sekali, dan orang lain akan menjawab. Jika kami meminta perubahan, hantar teks baharu dan kami akan semak lagi."
  }
 }

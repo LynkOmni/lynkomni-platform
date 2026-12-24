@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "Umukozi",
   "role_support_lead": "Umuyobozi w'itsinda",
@@ -69,6 +69,28 @@
   "sud_x_same": "Icapiro ryongeye guhagarara",
   "sud_x_voice": "Ubutumwa bw'ijwi ku icapiro",
   "sud_yours": "Ibyawe",
-  "title": "Ubufasha"
+  "title": "Ubufasha",
+  "adk_title": "Amatangazo abantu batanze raporo",
+  "adk_by": "Bya {name}",
+  "adk_r_scam": "Uburiganya",
+  "adk_r_unsuitable": "Ntibikwiye hano",
+  "adk_s_showing": "Riragaragara",
+  "adk_s_paused": "Ryahagaze kugeza umuntu afashe icyemezo",
+  "adk_s_change": "Hasabwe impinduka",
+  "adk_s_stopped": "Ryahagaritswe",
+  "adk_rule": "Itegeko ryarenzweho",
+  "adk_hint": "Igiciro cyerekanwa si cyo giciro nyacyo",
+  "adk_back": "Ongera uryerekane",
+  "adk_change": "Saba impinduka",
+  "adk_stop": "Rihagarike",
+  "adk_keep": "Rigume rihagaze",
+  "adk_asks": "Uwamamaza arasaba ko rirebwa bundi bushya",
+  "adk_stops": "Amatangazo yahagaritswe mu mwaka: {n}. Reba uyu wamamaza.",
+  "adk_mine": "Amatangazo ya {name}",
+  "adk_need_rule": "Banza uhitemo itegeko.",
+  "adk_x_money": "Kuba kabiri amafaranga yawe mu minsi 30",
+  "adk_x_bread": "Umugati mushya buri gitondo",
+  "adk_x_beds": "Ibitanda bishya, uyu munsi ku gice cy’igiciro",
+  "adk_x_ask": "Kuki itangazo ryanjye ryahagaritswe?"
  }
 }

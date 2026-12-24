@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "70d8991900e0f177550b942e29db25b7fcbfa3a36de0b6ad337b06db4ef3952a",
+ "source_sha256": "60b66bb935abe7d64c603c2bcec50337d1c111d2410eaaf132282962d29fd969",
  "texts": {
   "hp_a_cant_sign_in_b1": "Support staff and LynkAssist can never finish a recovery or change your sign-in details for you. After a recovery, some actions wait 24 hours to keep your account safe.",
   "hp_a_cant_sign_in_s": "Choose Can't sign in? on the sign-in screen. It shows the ways back that you set up, strongest first.",
@@ -196,6 +196,12 @@
   "hp_hw_security_key": "Security key",
   "hp_hw_cash_acceptor": "Cash acceptor",
   "hp_hk_installer": "Ask whoever installed it. Do not open it or switch it off yourself.",
-  "hp_t_hardware": "Hardware"
+  "hp_t_hardware": "Hardware",
+  "hp_a_ad_report_t": "How do I report an advert?",
+  "hp_a_ad_report_s": "Choose Report this ad under the advert and say why.",
+  "hp_a_ad_report_b1": "When several different shops report the same advert, it stops until a person decides. The advertiser never learns who reported it.",
+  "hp_a_ad_stopped_t": "Why was my advert stopped?",
+  "hp_a_ad_stopped_s": "A person found that it broke a rule. We tell you which one and why.",
+  "hp_a_ad_stopped_b1": "You can ask once for another look, and a different person answers. If we asked for a change, send the new words and we look again."
  }
 }

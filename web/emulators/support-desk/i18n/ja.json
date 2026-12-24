@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "エージェント",
   "role_support_lead": "チームリーダー",
@@ -69,6 +69,28 @@
   "sud_x_same": "プリンターがまた止まりました",
   "sud_x_voice": "プリンターについての音声メッセージ",
   "sud_yours": "あなたの項目",
-  "title": "サポート"
+  "title": "サポート",
+  "adk_title": "報告された広告",
+  "adk_by": "{name}より",
+  "adk_r_scam": "詐欺",
+  "adk_r_unsuitable": "ここにはふさわしくない",
+  "adk_s_showing": "表示中",
+  "adk_s_paused": "人が決めるまで一時停止",
+  "adk_s_change": "変更を依頼済み",
+  "adk_s_stopped": "停止済み",
+  "adk_rule": "違反したルール",
+  "adk_hint": "表示価格が本当の価格ではありません",
+  "adk_back": "もう一度表示する",
+  "adk_change": "変更を依頼する",
+  "adk_stop": "停止する",
+  "adk_keep": "停止のままにする",
+  "adk_asks": "広告主が再確認を求めています",
+  "adk_stops": "1年間に停止した広告：{n}。この広告主を確認してください。",
+  "adk_mine": "{name}の広告",
+  "adk_need_rule": "先にルールを選んでください。",
+  "adk_x_money": "30日でお金を2倍に",
+  "adk_x_bread": "毎朝焼きたてのパン",
+  "adk_x_beds": "新しいベッド、本日半額",
+  "adk_x_ask": "私の広告はなぜ停止されたのですか？"
  }
 }

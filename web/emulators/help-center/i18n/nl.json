@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "70d8991900e0f177550b942e29db25b7fcbfa3a36de0b6ad337b06db4ef3952a",
+ "source_sha256": "60b66bb935abe7d64c603c2bcec50337d1c111d2410eaaf132282962d29fd969",
  "texts": {
   "hp_a_cant_sign_in_b1": "Supportmedewerkers en LynkAssist kunnen nooit een herstel afronden of uw inloggegevens voor u wijzigen. Na een herstel wachten sommige acties 24 uur om uw account te beschermen.",
   "hp_a_cant_sign_in_s": "Kies Kunt u niet inloggen? op het inlogscherm. Het toont de manieren om terug te komen die u hebt ingesteld, de sterkste eerst.",
@@ -196,6 +196,12 @@
   "hp_hw_security_key": "Beveiligingssleutel",
   "hp_hw_cash_acceptor": "Contantgeldinnemer",
   "hp_hk_installer": "Vraag het aan wie het heeft geïnstalleerd. Open het niet en zet het niet zelf uit.",
-  "hp_t_hardware": "Hardware"
+  "hp_t_hardware": "Hardware",
+  "hp_a_ad_report_t": "Hoe meld ik een advertentie?",
+  "hp_a_ad_report_s": "Kies Deze advertentie melden onder de advertentie en zeg waarom.",
+  "hp_a_ad_report_b1": "Als meerdere verschillende winkels dezelfde advertentie melden, stopt die tot een mens beslist. De adverteerder komt nooit te weten wie de melding deed.",
+  "hp_a_ad_stopped_t": "Waarom is mijn advertentie gestopt?",
+  "hp_a_ad_stopped_s": "Een mens stelde vast dat er een regel is overtreden. Wij zeggen welke en waarom.",
+  "hp_a_ad_stopped_b1": "U kunt één keer om een nieuwe beoordeling vragen, en iemand anders antwoordt. Vroegen wij om een wijziging, stuur dan de nieuwe tekst en wij kijken opnieuw."
  }
 }

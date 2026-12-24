@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "70d8991900e0f177550b942e29db25b7fcbfa3a36de0b6ad337b06db4ef3952a",
+ "source_sha256": "60b66bb935abe7d64c603c2bcec50337d1c111d2410eaaf132282962d29fd969",
  "texts": {
   "hp_a_cant_sign_in_b1": "Àwọn òṣìṣẹ́ àtìlẹ́yìn àti LynkAssist kò lè parí ìgbàpadà láé, wọn kò sì lè yí àwọn ẹ̀rí ìwọlé rẹ padà fún ọ. Lẹ́yìn ìgbàpadà, àwọn ìgbésẹ̀ kan máa dúró fún wákàtí 24 láti dáàbò bo àkáǹtì rẹ.",
   "hp_a_cant_sign_in_s": "Yan O kò lè wọlé? lórí ojú-ìbòjú ìwọlé. Ó ń fi àwọn ọ̀nà ìpadà tí o ti ṣètò hàn, èyí tó lágbára jù lọ ṣáájú.",
@@ -196,6 +196,12 @@
   "hp_hw_security_key": "Kọ́kọ́rọ́ ààbò",
   "hp_hw_cash_acceptor": "Agbowó ẹ̀rọ",
   "hp_hk_installer": "Béèrè lọ́wọ́ ẹni tó fi í sí. Má ṣe ṣí i tàbí pa á fúnra rẹ.",
-  "hp_t_hardware": "Ohun èlò"
+  "hp_t_hardware": "Ohun èlò",
+  "hp_a_ad_report_t": "Báwo ni mo ṣe lè fi ìpolówó sùn?",
+  "hp_a_ad_report_s": "Yan Fi ìpolówó yìí sùn lábẹ́ ìpolówó náà kí o sì sọ ìdí.",
+  "hp_a_ad_report_b1": "Nígbà tí ọ̀pọ̀ ilé ìtajà ọ̀tọ̀ọ̀tọ̀ bá fi ìpolówó kan náà sùn, yóò dúró títí ènìyàn yóò fi pinnu. Olùpolówó kò ní mọ ẹni tó fi sùn láé.",
+  "hp_a_ad_stopped_t": "Kí ló dé tí a fi dá ìpolówó mi dúró?",
+  "hp_a_ad_stopped_s": "Ènìyàn kan rí i pé ó rú òfin. A máa ń sọ èyí tó jẹ́ àti ìdí rẹ̀.",
+  "hp_a_ad_stopped_b1": "O lè béèrè àyẹ̀wò mìíràn lẹ́ẹ̀kan, ẹlòmíràn ni yóò sì dáhùn. Bí a bá béèrè àyípadà, fi ọ̀rọ̀ tuntun ránṣẹ́, a ó sì tún un wò."
  }
 }

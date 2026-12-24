@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "Agent",
   "role_support_lead": "Team lead",
@@ -69,6 +69,28 @@
   "sud_x_same": "Tumigil na naman ang printer",
   "sud_x_voice": "Voice message tungkol sa printer",
   "sud_yours": "Sa iyo",
-  "title": "Suporta"
+  "title": "Suporta",
+  "adk_title": "Mga ad na iniulat ng mga tao",
+  "adk_by": "Mula sa {name}",
+  "adk_r_scam": "Panloloko",
+  "adk_r_unsuitable": "Hindi angkop dito",
+  "adk_s_showing": "Ipinapakita",
+  "adk_s_paused": "Nakahinto hanggang magpasya ang isang tao",
+  "adk_s_change": "Humiling ng pagbabago",
+  "adk_s_stopped": "Itinigil",
+  "adk_rule": "Nilabag na patakaran",
+  "adk_hint": "Hindi totoo ang ipinapakitang presyo",
+  "adk_back": "Ipakita muli",
+  "adk_change": "Humiling ng pagbabago",
+  "adk_stop": "Itigil ito",
+  "adk_keep": "Panatilihing nakatigil",
+  "adk_asks": "Humihiling ang advertiser ng isa pang pagsusuri",
+  "adk_stops": "Mga ad na itinigil sa isang taon: {n}. Tingnan ang advertiser na ito.",
+  "adk_mine": "Mga ad ng {name}",
+  "adk_need_rule": "Piliin muna ang patakaran.",
+  "adk_x_money": "Doblehin ang pera mo sa loob ng 30 araw",
+  "adk_x_bread": "Sariwang tinapay tuwing umaga",
+  "adk_x_beds": "Mga bagong kama, kalahati ang presyo ngayon",
+  "adk_x_ask": "Bakit itinigil ang ad ko?"
  }
 }

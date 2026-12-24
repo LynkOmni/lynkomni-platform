@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "70d8991900e0f177550b942e29db25b7fcbfa3a36de0b6ad337b06db4ef3952a",
+ "source_sha256": "60b66bb935abe7d64c603c2bcec50337d1c111d2410eaaf132282962d29fd969",
  "texts": {
   "hp_a_cant_sign_in_b1": "Il personale di assistenza e LynkAssist non possono mai completare un recupero né cambiare i tuoi dati di accesso al posto tuo. Dopo un recupero, alcune azioni attendono 24 ore per proteggere il tuo account.",
   "hp_a_cant_sign_in_s": "Scegli Non riesci ad accedere? nella schermata di accesso. Mostra i modi per rientrare che hai impostato, il più sicuro per primo.",
@@ -196,6 +196,12 @@
   "hp_hw_security_key": "Chiave di sicurezza",
   "hp_hw_cash_acceptor": "Accettatore di contanti",
   "hp_hk_installer": "Chieda a chi l'ha installato. Non lo apra e non lo spenga da solo.",
-  "hp_t_hardware": "Hardware"
+  "hp_t_hardware": "Hardware",
+  "hp_a_ad_report_t": "Come segnalo un annuncio?",
+  "hp_a_ad_report_s": "Scegli Segnala questo annuncio sotto l’annuncio e di’ perché.",
+  "hp_a_ad_report_b1": "Quando più negozi diversi segnalano lo stesso annuncio, si ferma finché una persona non decide. L’inserzionista non sa mai chi lo ha segnalato.",
+  "hp_a_ad_stopped_t": "Perché il mio annuncio è stato fermato?",
+  "hp_a_ad_stopped_s": "Una persona ha accertato che violava una regola. Ti diciamo quale e perché.",
+  "hp_a_ad_stopped_b1": "Puoi chiedere una volta un nuovo esame e risponde una persona diversa. Se abbiamo chiesto una modifica, invia il nuovo testo e lo guardiamo di nuovo."
  }
 }

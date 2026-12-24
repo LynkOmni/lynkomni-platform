@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "ወኪል",
   "role_support_lead": "የቡድን መሪ",
@@ -69,6 +69,28 @@
   "sud_x_same": "ማተሚያው እንደገና ቆሟል",
   "sud_x_voice": "ስለ ማተሚያው የድምፅ መልእክት",
   "sud_yours": "የእርስዎ",
-  "title": "ድጋፍ"
+  "title": "ድጋፍ",
+  "adk_title": "ሰዎች ሪፖርት ያደረጓቸው ማስታወቂያዎች",
+  "adk_by": "ከ{name}",
+  "adk_r_scam": "ማጭበርበር",
+  "adk_r_unsuitable": "እዚህ ተስማሚ አይደለም",
+  "adk_s_showing": "እየታየ ነው",
+  "adk_s_paused": "ሰው እስኪወስን ቆሟል",
+  "adk_s_change": "ለውጥ ተጠይቋል",
+  "adk_s_stopped": "ቆሟል",
+  "adk_rule": "የተጣሰ ደንብ",
+  "adk_hint": "የሚታየው ዋጋ ትክክለኛው ዋጋ አይደለም",
+  "adk_back": "እንደገና አሳይ",
+  "adk_change": "ለውጥ ጠይቅ",
+  "adk_stop": "አቁመው",
+  "adk_keep": "እንደቆመ ይቆይ",
+  "adk_asks": "አስተዋዋቂው እንደገና እንዲታይ ይጠይቃል",
+  "adk_stops": "በዓመት ውስጥ የቆሙ ማስታወቂያዎች፦ {n}። ይህን አስተዋዋቂ ይመልከቱ።",
+  "adk_mine": "የ{name} ማስታወቂያዎች",
+  "adk_need_rule": "መጀመሪያ ደንቡን ይምረጡ።",
+  "adk_x_money": "ገንዘብዎን በ30 ቀናት ውስጥ እጥፍ ያድርጉ",
+  "adk_x_bread": "በየጠዋቱ ትኩስ ዳቦ",
+  "adk_x_beds": "አዲስ አልጋዎች፣ ዛሬ በግማሽ ዋጋ",
+  "adk_x_ask": "ማስታወቂያዬ ለምን ቆመ?"
  }
 }

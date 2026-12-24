@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "70d8991900e0f177550b942e29db25b7fcbfa3a36de0b6ad337b06db4ef3952a",
+ "source_sha256": "60b66bb935abe7d64c603c2bcec50337d1c111d2410eaaf132282962d29fd969",
  "texts": {
   "hp_a_cant_sign_in_b1": "Ma'aikatan tallafi da LynkAssist ba za su taɓa iya kammala dawo da asusu ko canza bayanan shigarka a madadinka ba. Bayan dawo da asusu, wasu ayyuka suna jiran awa 24 don kare asusunka.",
   "hp_a_cant_sign_in_s": "Zaɓi Ba za ka iya shiga ba? a allon shiga. Yana nuna hanyoyin dawowa da ka saita, mafi ƙarfi da farko.",
@@ -196,6 +196,12 @@
   "hp_hw_security_key": "Maɓallin tsaro",
   "hp_hw_cash_acceptor": "Mai karɓar kuɗi",
   "hp_hk_installer": "Tambayi wanda ya girka shi. Kada ka buɗe shi ko ka kashe shi da kanka.",
-  "hp_t_hardware": "Kayan aiki"
+  "hp_t_hardware": "Kayan aiki",
+  "hp_a_ad_report_t": "Yaya zan kai rahoton talla?",
+  "hp_a_ad_report_s": "Zaɓi Kai rahoton wannan talla a ƙarƙashinsa ka faɗi dalili.",
+  "hp_a_ad_report_b1": "Idan shaguna mabambanta masu yawa suka kai rahoton talla ɗaya, za a dakatar da shi har sai mutum ya yanke shawara. Mai talla ba zai taɓa sanin wanda ya kai rahoton ba.",
+  "hp_a_ad_stopped_t": "Me ya sa aka tsayar da tallata?",
+  "hp_a_ad_stopped_s": "Wani mutum ya gano ya karya doka. Muna gaya maka wacce da dalili.",
+  "hp_a_ad_stopped_b1": "Za ka iya neman a sake dubawa sau ɗaya, wani mutum dabam zai amsa. Idan mun nemi gyara, aika sabon rubutun mu sake dubawa."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "智能体",
   "role_support_lead": "组长",
@@ -69,6 +69,28 @@
   "sud_x_same": "打印机又停了",
   "sud_x_voice": "关于打印机的语音消息",
   "sud_yours": "您的",
-  "title": "支持"
+  "title": "支持",
+  "adk_title": "被举报的广告",
+  "adk_by": "来自 {name}",
+  "adk_r_scam": "诈骗",
+  "adk_r_unsuitable": "不适合出现在这里",
+  "adk_s_showing": "正在展示",
+  "adk_s_paused": "已暂停，等待工作人员决定",
+  "adk_s_change": "已要求修改",
+  "adk_s_stopped": "已停止",
+  "adk_rule": "违反的规则",
+  "adk_hint": "显示的价格不是真实价格",
+  "adk_back": "重新展示",
+  "adk_change": "要求修改",
+  "adk_stop": "停止广告",
+  "adk_keep": "保持停止",
+  "adk_asks": "广告主请求再次审核",
+  "adk_stops": "一年内被停止的广告：{n}。请查看该广告主。",
+  "adk_mine": "{name} 的广告",
+  "adk_need_rule": "请先选择规则。",
+  "adk_x_money": "30 天让您的钱翻倍",
+  "adk_x_bread": "每天早晨新鲜面包",
+  "adk_x_beds": "全新床具，今日半价",
+  "adk_x_ask": "我的广告为什么被停止？"
  }
 }

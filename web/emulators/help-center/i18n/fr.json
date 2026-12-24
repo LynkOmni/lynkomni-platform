@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "70d8991900e0f177550b942e29db25b7fcbfa3a36de0b6ad337b06db4ef3952a",
+ "source_sha256": "60b66bb935abe7d64c603c2bcec50337d1c111d2410eaaf132282962d29fd969",
  "texts": {
   "hp_a_cant_sign_in_b1": "Le personnel d'assistance et LynkAssist ne peuvent jamais terminer une récupération ni modifier vos informations de connexion à votre place. Après une récupération, certaines actions attendent 24 heures pour protéger votre compte.",
   "hp_a_cant_sign_in_s": "Choisissez Impossible de se connecter ? sur l'écran de connexion. Il montre les moyens de revenir que vous avez configurés, le plus sûr en premier.",
@@ -196,6 +196,12 @@
   "hp_hw_security_key": "Clé de sécurité",
   "hp_hw_cash_acceptor": "Accepteur d'espèces",
   "hp_hk_installer": "Demandez à la personne qui l'a installé. Ne l'ouvrez pas et ne l'éteignez pas vous-même.",
-  "hp_t_hardware": "Matériel"
+  "hp_t_hardware": "Matériel",
+  "hp_a_ad_report_t": "Comment signaler une publicité ?",
+  "hp_a_ad_report_s": "Choisissez « Signaler cette publicité » sous la publicité et dites pourquoi.",
+  "hp_a_ad_report_b1": "Quand plusieurs boutiques différentes signalent la même publicité, elle s’arrête jusqu’à la décision d’une personne. L’annonceur ne sait jamais qui l’a signalée.",
+  "hp_a_ad_stopped_t": "Pourquoi ma publicité a-t-elle été arrêtée ?",
+  "hp_a_ad_stopped_s": "Une personne a constaté qu’elle ne respectait pas une règle. Nous vous disons laquelle et pourquoi.",
+  "hp_a_ad_stopped_b1": "Vous pouvez demander une fois un nouvel examen, et une autre personne répond. Si nous avons demandé une modification, envoyez le nouveau texte et nous l’examinons à nouveau."
  }
 }

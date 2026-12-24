@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "סוכן",
   "role_support_lead": "ראש צוות",
@@ -69,6 +69,28 @@
   "sud_x_same": "המדפסת נעצרה שוב",
   "sud_x_voice": "הודעה קולית על המדפסת",
   "sud_yours": "שלכם",
-  "title": "תמיכה"
+  "title": "תמיכה",
+  "adk_title": "מודעות שאנשים דיווחו עליהן",
+  "adk_by": "מאת {name}",
+  "adk_r_scam": "הונאה",
+  "adk_r_unsuitable": "לא מתאימה כאן",
+  "adk_s_showing": "מוצגת",
+  "adk_s_paused": "מושהית עד שאדם יחליט",
+  "adk_s_change": "התבקש שינוי",
+  "adk_s_stopped": "הופסקה",
+  "adk_rule": "הכלל שהופר",
+  "adk_hint": "המחיר המוצג אינו המחיר האמיתי",
+  "adk_back": "להציג שוב",
+  "adk_change": "לבקש שינוי",
+  "adk_stop": "להפסיק אותה",
+  "adk_keep": "להשאיר מופסקת",
+  "adk_asks": "המפרסם מבקש בדיקה נוספת",
+  "adk_stops": "מודעות שהופסקו בשנה: {n}. יש לבדוק את המפרסם הזה.",
+  "adk_mine": "המודעות של {name}",
+  "adk_need_rule": "יש לבחור תחילה את הכלל.",
+  "adk_x_money": "הכפילו את הכסף תוך 30 יום",
+  "adk_x_bread": "לחם טרי בכל בוקר",
+  "adk_x_beds": "מיטות חדשות, היום בחצי מחיר",
+  "adk_x_ask": "למה הופסקה המודעה שלי?"
  }
 }

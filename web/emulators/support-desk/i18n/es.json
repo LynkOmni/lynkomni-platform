@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "Agente",
   "role_support_lead": "Jefe de equipo",
@@ -69,6 +69,28 @@
   "sud_x_same": "La impresora se ha parado otra vez",
   "sud_x_voice": "Un mensaje de voz sobre la impresora",
   "sud_yours": "Los tuyos",
-  "title": "Soporte"
+  "title": "Soporte",
+  "adk_title": "Anuncios denunciados",
+  "adk_by": "De {name}",
+  "adk_r_scam": "Una estafa",
+  "adk_r_unsuitable": "No es adecuado aquí",
+  "adk_s_showing": "Se muestra",
+  "adk_s_paused": "En pausa hasta que decida una persona",
+  "adk_s_change": "Cambio pedido",
+  "adk_s_stopped": "Detenido",
+  "adk_rule": "Regla incumplida",
+  "adk_hint": "El precio mostrado no es el real",
+  "adk_back": "Mostrarlo de nuevo",
+  "adk_change": "Pedir un cambio",
+  "adk_stop": "Detenerlo",
+  "adk_keep": "Mantenerlo detenido",
+  "adk_asks": "El anunciante pide otra revisión",
+  "adk_stops": "Anuncios detenidos en un año: {n}. Revise a este anunciante.",
+  "adk_mine": "Anuncios de {name}",
+  "adk_need_rule": "Elija primero la regla.",
+  "adk_x_money": "Duplique su dinero en 30 días",
+  "adk_x_bread": "Pan fresco cada mañana",
+  "adk_x_beds": "Camas nuevas, hoy a mitad de precio",
+  "adk_x_ask": "¿Por qué se detuvo mi anuncio?"
  }
 }

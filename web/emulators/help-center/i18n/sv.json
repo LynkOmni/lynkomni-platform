@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "70d8991900e0f177550b942e29db25b7fcbfa3a36de0b6ad337b06db4ef3952a",
+ "source_sha256": "60b66bb935abe7d64c603c2bcec50337d1c111d2410eaaf132282962d29fd969",
  "texts": {
   "hp_a_cant_sign_in_b1": "Supportpersonal och LynkAssist kan aldrig slutföra en återställning eller ändra dina inloggningsuppgifter åt dig. Efter en återställning väntar vissa åtgärder 24 timmar för att skydda ditt konto.",
   "hp_a_cant_sign_in_s": "Välj Kan du inte logga in? på inloggningsskärmen. Den visar vägarna tillbaka som du har ställt in, den starkaste först.",
@@ -196,6 +196,12 @@
   "hp_hw_security_key": "Säkerhetsnyckel",
   "hp_hw_cash_acceptor": "Kontantmottagare",
   "hp_hk_installer": "Fråga den som installerade den. Öppna den inte och stäng inte av den själv.",
-  "hp_t_hardware": "Hårdvara"
+  "hp_t_hardware": "Hårdvara",
+  "hp_a_ad_report_t": "Hur anmäler jag en annons?",
+  "hp_a_ad_report_s": "Välj Anmäl den här annonsen under annonsen och säg varför.",
+  "hp_a_ad_report_b1": "När flera olika butiker anmäler samma annons stoppas den tills en person bestämmer. Annonsören får aldrig veta vem som anmälde den.",
+  "hp_a_ad_stopped_t": "Varför stoppades min annons?",
+  "hp_a_ad_stopped_s": "En person fann att den bröt mot en regel. Vi berättar vilken och varför.",
+  "hp_a_ad_stopped_b1": "Du kan be om en ny bedömning en gång, och en annan person svarar. Om vi bad om en ändring skickar du den nya texten så tittar vi igen."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "70d8991900e0f177550b942e29db25b7fcbfa3a36de0b6ad337b06db4ef3952a",
+ "source_sha256": "60b66bb935abe7d64c603c2bcec50337d1c111d2410eaaf132282962d29fd969",
  "texts": {
   "hp_a_cant_sign_in_b1": "A equipa de apoio e o LynkAssist nunca podem concluir uma recuperação nem alterar os seus dados de acesso por si. Após uma recuperação, algumas ações esperam 24 horas para proteger a sua conta.",
   "hp_a_cant_sign_in_s": "Escolha Não consegue iniciar sessão? no ecrã de início de sessão. Mostra as formas de voltar que configurou, a mais segura primeiro.",
@@ -196,6 +196,12 @@
   "hp_hw_security_key": "Chave de segurança",
   "hp_hw_cash_acceptor": "Recetor de dinheiro",
   "hp_hk_installer": "Pergunte a quem o instalou. Não o abra nem o desligue sozinho.",
-  "hp_t_hardware": "Hardware"
+  "hp_t_hardware": "Hardware",
+  "hp_a_ad_report_t": "Como denuncio um anúncio?",
+  "hp_a_ad_report_s": "Escolha Denunciar este anúncio por baixo do anúncio e diga porquê.",
+  "hp_a_ad_report_b1": "Quando várias lojas diferentes denunciam o mesmo anúncio, ele para até uma pessoa decidir. O anunciante nunca sabe quem o denunciou.",
+  "hp_a_ad_stopped_t": "Porque foi parado o meu anúncio?",
+  "hp_a_ad_stopped_s": "Uma pessoa verificou que violava uma regra. Dizemos-lhe qual e porquê.",
+  "hp_a_ad_stopped_b1": "Pode pedir uma vez nova análise, e responde uma pessoa diferente. Se pedimos uma alteração, envie o novo texto e voltamos a ver."
  }
 }

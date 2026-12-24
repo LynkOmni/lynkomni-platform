@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "70d8991900e0f177550b942e29db25b7fcbfa3a36de0b6ad337b06db4ef3952a",
+ "source_sha256": "60b66bb935abe7d64c603c2bcec50337d1c111d2410eaaf132282962d29fd969",
  "texts": {
   "hp_a_cant_sign_in_b1": "Abasebenzi bosizo ne-LynkAssist abasoze baqeda ukubuyisela noma bashintshe imininingwane yakho yokungena esikhundleni sakho. Ngemva kokubuyisela, ezinye izenzo zilinda amahora angu-24 ukuze kuvikelwe i-akhawunti yakho.",
   "hp_a_cant_sign_in_s": "Khetha Awukwazi ukungena? esikrinini sokungena. Sibonisa izindlela zokubuyela ozimisile, eqine kakhulu kuqala.",
@@ -196,6 +196,12 @@
   "hp_hw_security_key": "Ukhiye wokuphepha",
   "hp_hw_cash_acceptor": "Isamukeli semali",
   "hp_hk_installer": "Buza umuntu osifakile. Ungasivuli noma usicime wena.",
-  "hp_t_hardware": "Ihadiwe"
+  "hp_t_hardware": "Ihadiwe",
+  "hp_a_ad_report_t": "Ngisibika kanjani isikhangiso?",
+  "hp_a_ad_report_s": "Khetha Bika lesi sikhangiso ngaphansi kwesikhangiso bese usho ukuthi kungani.",
+  "hp_a_ad_report_b1": "Uma izitolo eziningana ezahlukene zibika isikhangiso esifanayo, siyama kuze kunqume umuntu. Umkhangisi akasoze azi ukuthi ubani osibikile.",
+  "hp_a_ad_stopped_t": "Kungani isikhangiso sami simisiwe?",
+  "hp_a_ad_stopped_s": "Umuntu uthole ukuthi sephule umthetho. Sikutshela ukuthi yimuphi nokuthi kungani.",
+  "hp_a_ad_stopped_b1": "Ungacela ukubukwa okusha kanye, kuphendule omunye umuntu. Uma sicele ushintsho, thumela amazwi amasha sibheke futhi."
  }
 }

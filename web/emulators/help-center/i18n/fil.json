@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "70d8991900e0f177550b942e29db25b7fcbfa3a36de0b6ad337b06db4ef3952a",
+ "source_sha256": "60b66bb935abe7d64c603c2bcec50337d1c111d2410eaaf132282962d29fd969",
  "texts": {
   "hp_a_cant_sign_in_b1": "Hindi kailanman makukumpleto ng support staff at ng LynkAssist ang recovery o mababago ang mga kredensyal mo para sa iyo. Pagkatapos ng recovery, naghihintay ng 24 oras ang ilang aksyon para protektahan ang account mo.",
   "hp_a_cant_sign_in_s": "Piliin ang Hindi makapag-sign in? sa screen ng pagpasok. Ipinapakita nito ang mga paraan ng pagbalik na itinakda mo, pinakamatibay muna.",
@@ -196,6 +196,12 @@
   "hp_hw_security_key": "Susi ng seguridad",
   "hp_hw_cash_acceptor": "Tagatanggap ng cash",
   "hp_hk_installer": "Tanungin ang nagkabit nito. Huwag itong buksan o patayin nang mag-isa.",
-  "hp_t_hardware": "Hardware"
+  "hp_t_hardware": "Hardware",
+  "hp_a_ad_report_t": "Paano ako mag-uulat ng ad?",
+  "hp_a_ad_report_s": "Piliin ang Iulat ang ad na ito sa ilalim ng ad at sabihin kung bakit.",
+  "hp_a_ad_report_b1": "Kapag ilang magkakaibang tindahan ang nag-ulat sa iisang ad, hihinto ito hanggang magpasya ang isang tao. Hindi kailanman malalaman ng advertiser kung sino ang nag-ulat.",
+  "hp_a_ad_stopped_t": "Bakit itinigil ang ad ko?",
+  "hp_a_ad_stopped_s": "May taong nakakita na lumabag ito sa patakaran. Sinasabi namin kung alin at bakit.",
+  "hp_a_ad_stopped_b1": "Maaari kang humiling ng isa pang pagsusuri nang isang beses, at ibang tao ang sasagot. Kung humingi kami ng pagbabago, ipadala ang bagong teksto at titingnan namin muli."
  }
 }

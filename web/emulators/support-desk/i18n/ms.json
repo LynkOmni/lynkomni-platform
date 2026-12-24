@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "Ejen",
   "role_support_lead": "Ketua pasukan",
@@ -69,6 +69,28 @@
   "sud_x_same": "Pencetak berhenti lagi",
   "sud_x_voice": "Mesej suara tentang pencetak",
   "sud_yours": "Milik anda",
-  "title": "Sokongan"
+  "title": "Sokongan",
+  "adk_title": "Iklan yang dilaporkan orang",
+  "adk_by": "Daripada {name}",
+  "adk_r_scam": "Penipuan",
+  "adk_r_unsuitable": "Tidak sesuai di sini",
+  "adk_s_showing": "Sedang dipaparkan",
+  "adk_s_paused": "Dijeda sehingga seseorang memutuskan",
+  "adk_s_change": "Perubahan diminta",
+  "adk_s_stopped": "Dihentikan",
+  "adk_rule": "Peraturan yang dilanggar",
+  "adk_hint": "Harga yang dipaparkan bukan harga sebenar",
+  "adk_back": "Paparkan semula",
+  "adk_change": "Minta perubahan",
+  "adk_stop": "Hentikan",
+  "adk_keep": "Kekal dihentikan",
+  "adk_asks": "Pengiklan meminta semakan semula",
+  "adk_stops": "Iklan yang dihentikan dalam setahun: {n}. Semak pengiklan ini.",
+  "adk_mine": "Iklan {name}",
+  "adk_need_rule": "Pilih peraturan dahulu.",
+  "adk_x_money": "Gandakan wang anda dalam 30 hari",
+  "adk_x_bread": "Roti segar setiap pagi",
+  "adk_x_beds": "Katil baharu, separuh harga hari ini",
+  "adk_x_ask": "Mengapa iklan saya dihentikan?"
  }
 }

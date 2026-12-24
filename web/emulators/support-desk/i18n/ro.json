@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "Agent",
   "role_support_lead": "Șef de echipă",
@@ -69,6 +69,28 @@
   "sud_x_same": "Imprimanta s-a oprit din nou",
   "sud_x_voice": "Un mesaj vocal despre imprimantă",
   "sud_yours": "Ale tale",
-  "title": "Asistență"
+  "title": "Asistență",
+  "adk_title": "Reclame raportate",
+  "adk_by": "De la {name}",
+  "adk_r_scam": "O înșelătorie",
+  "adk_r_unsuitable": "Nepotrivită aici",
+  "adk_s_showing": "Se afișează",
+  "adk_s_paused": "În pauză până decide o persoană",
+  "adk_s_change": "Modificare cerută",
+  "adk_s_stopped": "Oprită",
+  "adk_rule": "Regula încălcată",
+  "adk_hint": "Prețul afișat nu este prețul real",
+  "adk_back": "Afișeaz-o din nou",
+  "adk_change": "Cere o modificare",
+  "adk_stop": "Oprește-o",
+  "adk_keep": "Las-o oprită",
+  "adk_asks": "Agentul de publicitate cere o nouă verificare",
+  "adk_stops": "Reclame oprite într-un an: {n}. Verifică acest agent de publicitate.",
+  "adk_mine": "Reclamele {name}",
+  "adk_need_rule": "Alege mai întâi regula.",
+  "adk_x_money": "Dublează-ți banii în 30 de zile",
+  "adk_x_bread": "Pâine proaspătă în fiecare dimineață",
+  "adk_x_beds": "Paturi noi, azi la jumătate de preț",
+  "adk_x_ask": "De ce a fost oprită reclama mea?"
  }
 }

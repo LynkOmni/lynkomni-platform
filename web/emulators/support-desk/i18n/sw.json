@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "Wakala",
   "role_support_lead": "Kiongozi wa timu",
@@ -69,6 +69,28 @@
   "sud_x_same": "Printa imesimama tena",
   "sud_x_voice": "Ujumbe wa sauti kuhusu printa",
   "sud_yours": "Vyako",
-  "title": "Msaada"
+  "title": "Msaada",
+  "adk_title": "Matangazo yaliyoripotiwa na watu",
+  "adk_by": "Kutoka {name}",
+  "adk_r_scam": "Ulaghai",
+  "adk_r_unsuitable": "Halifai hapa",
+  "adk_s_showing": "Linaonyeshwa",
+  "adk_s_paused": "Limesitishwa hadi mtu aamue",
+  "adk_s_change": "Mabadiliko yameombwa",
+  "adk_s_stopped": "Limesimamishwa",
+  "adk_rule": "Kanuni iliyovunjwa",
+  "adk_hint": "Bei iliyoonyeshwa si bei halisi",
+  "adk_back": "Lionyeshe tena",
+  "adk_change": "Omba mabadiliko",
+  "adk_stop": "Lisimamishe",
+  "adk_keep": "Libaki limesimamishwa",
+  "adk_asks": "Mtangazaji anaomba liangaliwe tena",
+  "adk_stops": "Matangazo yaliyosimamishwa kwa mwaka: {n}. Mwangalie mtangazaji huyu.",
+  "adk_mine": "Matangazo ya {name}",
+  "adk_need_rule": "Chagua kanuni kwanza.",
+  "adk_x_money": "Zidisha pesa zako mara mbili kwa siku 30",
+  "adk_x_bread": "Mkate mpya kila asubuhi",
+  "adk_x_beds": "Vitanda vipya, nusu bei leo",
+  "adk_x_ask": "Kwa nini tangazo langu lilisimamishwa?"
  }
 }

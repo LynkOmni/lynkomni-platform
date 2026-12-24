@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "70d8991900e0f177550b942e29db25b7fcbfa3a36de0b6ad337b06db4ef3952a",
+ "source_sha256": "60b66bb935abe7d64c603c2bcec50337d1c111d2410eaaf132282962d29fd969",
  "texts": {
   "hp_a_cant_sign_in_b1": "Yanapaq llamk'aqkunapas LynkAssistpas manam hayk'appas kutichipuyta tukuyta atinkuchu, nitaq yaykuna willayniykikunata qanpa rantiyki tikrayta. Kutichipuy qhipata, wakin ruwaykuna 24 horata suyanku cuentaykita amachanapaq.",
   "hp_a_cant_sign_in_s": "Yaykuna pantallapi ¿Manachu yaykuyta atinki? nisqata akllay. Churasqayki kutimuna ñankunata rikuchin, aswan sinchi kaq ñawpaqta.",
@@ -196,6 +196,12 @@
   "hp_hw_security_key": "Harkana llavi",
   "hp_hw_cash_acceptor": "Qullqi chaskiq",
   "hp_hk_installer": "Churaqninta tapuy. Ama sapallayki kichaychu nitaq wañuchiychu.",
-  "hp_t_hardware": "Antachakuna"
+  "hp_t_hardware": "Antachakuna",
+  "hp_a_ad_report_t": "¿Imaynatataq huk willakuymanta willasaq?",
+  "hp_a_ad_report_s": "Willakuypa uranpi Kay willakuymanta willay nisqata akllay, imarayku kasqantapas niy.",
+  "hp_a_ad_report_b1": "Achka hukniray qhatukuna kikin willakuymanta willaptinku, runa akllanankama sayan. Willakuqqa manan haykaqpas yachanchu pi willasqanta.",
+  "hp_a_ad_stopped_t": "¿Imaraykutaq willakuyniy sayachisqa karqan?",
+  "hp_a_ad_stopped_s": "Huk runa kamachiyta p’akisqanta tarirqan. Mayqin kasqanta, imarayku kasqantapas niykiku.",
+  "hp_a_ad_stopped_b1": "Huk kutillata hukmanta qhawanata mañayta atinki, huk runataq kutichin. Tikrayta mañaptiykuqa musuq qillqata apachimuy, hukmantataq qhawasaqku."
  }
 }

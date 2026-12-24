@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "Sui",
   "role_support_lead": "Taʻitaʻi o le ʻau",
@@ -69,6 +69,28 @@
   "sud_x_same": "Ua toe tū le lomitusi",
   "sud_x_voice": "O se feʻau leo e uiga i le lomitusi",
   "sud_yours": "Mea a oe",
-  "title": "Lagolago"
+  "title": "Lagolago",
+  "adk_title": "Faʻasalalauga na lipotia e tagata",
+  "adk_by": "Mai iā {name}",
+  "adk_r_scam": "O se taufaʻaʻole",
+  "adk_r_unsuitable": "E lē talafeagai iinei",
+  "adk_s_showing": "O loʻo faʻaali",
+  "adk_s_paused": "Ua taofi seʻia filifili se tagata",
+  "adk_s_change": "Ua talosagaina se suiga",
+  "adk_s_stopped": "Ua taofia",
+  "adk_rule": "Tulafono na solia",
+  "adk_hint": "O le tau o loʻo faʻaali e lē o le tau moni",
+  "adk_back": "Toe faʻaali",
+  "adk_change": "Talosaga se suiga",
+  "adk_stop": "Taofi",
+  "adk_keep": "Ia tumau ona taofi",
+  "adk_asks": "Ua talosaga le faʻasalalau mo se isi iloiloga",
+  "adk_stops": "Faʻasalalauga na taofia i le tausaga: {n}. Vaʻai i lenei faʻasalalau.",
+  "adk_mine": "Faʻasalalauga a {name}",
+  "adk_need_rule": "Filifili muamua le tulafono.",
+  "adk_x_money": "Faʻaluaina lau tupe i aso e 30",
+  "adk_x_bread": "Falaoa fou i taeao uma",
+  "adk_x_beds": "Moega fou, afa le tau i le aso",
+  "adk_x_ask": "Aiseā na taofia ai laʻu faʻasalalauga?"
  }
 }

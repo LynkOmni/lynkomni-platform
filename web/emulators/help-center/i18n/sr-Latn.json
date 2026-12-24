@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "70d8991900e0f177550b942e29db25b7fcbfa3a36de0b6ad337b06db4ef3952a",
+ "source_sha256": "60b66bb935abe7d64c603c2bcec50337d1c111d2410eaaf132282962d29fd969",
  "texts": {
   "hp_a_cant_sign_in_b1": "Osoblje podrške i LynkAssist nikad ne mogu da dovrše oporavak niti da umesto vas promene vaše podatke za prijavu. Posle oporavka neke radnje čekaju 24 sata radi zaštite vašeg naloga.",
   "hp_a_cant_sign_in_s": "Izaberite Ne možete da se prijavite? na ekranu za prijavu. Prikazuje načine povratka koje ste podesili, najjači prvi.",
@@ -196,6 +196,12 @@
   "hp_hw_security_key": "Bezbednosni ključ",
   "hp_hw_cash_acceptor": "Prihvatnik gotovine",
   "hp_hk_installer": "Pitajte onoga ko ga je ugradio. Ne otvarajte ga i ne isključujte sami.",
-  "hp_t_hardware": "Hardver"
+  "hp_t_hardware": "Hardver",
+  "hp_a_ad_report_t": "Kako da prijavim oglas?",
+  "hp_a_ad_report_s": "Izaberite „Prijavi ovaj oglas“ ispod oglasa i recite zašto.",
+  "hp_a_ad_report_b1": "Kada više različitih prodavnica prijavi isti oglas, on se zaustavlja dok osoba ne odluči. Oglašivač nikada ne sazna ko ga je prijavio.",
+  "hp_a_ad_stopped_t": "Zašto je moj oglas zaustavljen?",
+  "hp_a_ad_stopped_s": "Osoba je utvrdila da krši pravilo. Kažemo vam koje i zašto.",
+  "hp_a_ad_stopped_b1": "Možete jednom zatražiti novi pregled, a odgovara druga osoba. Ako smo tražili izmenu, pošaljite novi tekst i pogledaćemo ponovo."
  }
 }

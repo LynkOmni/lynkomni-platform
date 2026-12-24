@@ -189,5 +189,11 @@
  "hp_hw_security_key": "Security key",
  "hp_hw_cash_acceptor": "Cash acceptor",
  "hp_hk_installer": "Ask whoever installed it. Do not open it or switch it off yourself.",
- "hp_t_hardware": "Hardware"
+ "hp_t_hardware": "Hardware",
+ "hp_a_ad_report_t": "How do I report an advert?",
+ "hp_a_ad_report_s": "Choose Report this ad under the advert and say why.",
+ "hp_a_ad_report_b1": "When several different shops report the same advert, it stops until a person decides. The advertiser never learns who reported it.",
+ "hp_a_ad_stopped_t": "Why was my advert stopped?",
+ "hp_a_ad_stopped_s": "A person found that it broke a rule. We tell you which one and why.",
+ "hp_a_ad_stopped_b1": "You can ask once for another look, and a different person answers. If we asked for a change, send the new words and we look again."
 }

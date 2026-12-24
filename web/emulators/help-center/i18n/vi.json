@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "70d8991900e0f177550b942e29db25b7fcbfa3a36de0b6ad337b06db4ef3952a",
+ "source_sha256": "60b66bb935abe7d64c603c2bcec50337d1c111d2410eaaf132282962d29fd969",
  "texts": {
   "hp_a_cant_sign_in_b1": "Nhân viên hỗ trợ và LynkAssist không bao giờ có thể hoàn tất việc khôi phục hay đổi thông tin đăng nhập thay bạn. Sau khi khôi phục, một số thao tác chờ 24 giờ để bảo vệ tài khoản của bạn.",
   "hp_a_cant_sign_in_s": "Chọn Không đăng nhập được? trên màn hình đăng nhập. Màn hình đó hiện các cách quay lại bạn đã thiết lập, cách mạnh nhất trước.",
@@ -196,6 +196,12 @@
   "hp_hw_security_key": "Khóa bảo mật",
   "hp_hw_cash_acceptor": "Máy nhận tiền mặt",
   "hp_hk_installer": "Hãy hỏi người đã lắp đặt. Đừng tự mở hoặc tự tắt máy.",
-  "hp_t_hardware": "Phần cứng"
+  "hp_t_hardware": "Phần cứng",
+  "hp_a_ad_report_t": "Làm sao để báo cáo một quảng cáo?",
+  "hp_a_ad_report_s": "Chọn Báo cáo quảng cáo này bên dưới quảng cáo và cho biết lý do.",
+  "hp_a_ad_report_b1": "Khi nhiều cửa hàng khác nhau báo cáo cùng một quảng cáo, nó tạm dừng cho đến khi có người quyết định. Nhà quảng cáo không bao giờ biết ai đã báo cáo.",
+  "hp_a_ad_stopped_t": "Vì sao quảng cáo của tôi bị dừng?",
+  "hp_a_ad_stopped_s": "Có người xác định quảng cáo đã vi phạm một quy tắc. Chúng tôi cho bạn biết quy tắc nào và vì sao.",
+  "hp_a_ad_stopped_b1": "Bạn có thể yêu cầu xem xét lại một lần, và một người khác sẽ trả lời. Nếu chúng tôi yêu cầu thay đổi, hãy gửi nội dung mới và chúng tôi sẽ xem lại."
  }
 }

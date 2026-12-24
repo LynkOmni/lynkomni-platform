@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "智慧代理",
   "role_support_lead": "組長",
@@ -69,6 +69,28 @@
   "sud_x_same": "印表機又停了",
   "sud_x_voice": "關於印表機的語音訊息",
   "sud_yours": "您的",
-  "title": "支援"
+  "title": "支援",
+  "adk_title": "被檢舉的廣告",
+  "adk_by": "來自 {name}",
+  "adk_r_scam": "詐騙",
+  "adk_r_unsuitable": "不適合出現在這裡",
+  "adk_s_showing": "正在顯示",
+  "adk_s_paused": "已暫停，等待人員決定",
+  "adk_s_change": "已要求修改",
+  "adk_s_stopped": "已停止",
+  "adk_rule": "違反的規則",
+  "adk_hint": "顯示的價格不是真實價格",
+  "adk_back": "重新顯示",
+  "adk_change": "要求修改",
+  "adk_stop": "停止廣告",
+  "adk_keep": "維持停止",
+  "adk_asks": "廣告主要求再次審查",
+  "adk_stops": "一年內被停止的廣告：{n}。請查看此廣告主。",
+  "adk_mine": "{name} 的廣告",
+  "adk_need_rule": "請先選擇規則。",
+  "adk_x_money": "30 天讓您的錢翻倍",
+  "adk_x_bread": "每天早晨新鮮麵包",
+  "adk_x_beds": "全新床具，今日半價",
+  "adk_x_ask": "我的廣告為什麼被停止？"
  }
 }

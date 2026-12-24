@@ -234,6 +234,22 @@
     "@type": "Answer",
     "text": "Laporkan di halaman keamanan. Jika ada yang masuk ke akun Anda, kunci akun itu."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Bagaimana cara melaporkan iklan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pilih Laporkan iklan ini di bawah iklan dan sebutkan alasannya."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mengapa iklan saya dihentikan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Seseorang menemukan iklan itu melanggar aturan. Kami memberi tahu Anda aturan mana dan alasannya."
+   }
   }
  ]
 }

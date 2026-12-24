@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "70d8991900e0f177550b942e29db25b7fcbfa3a36de0b6ad337b06db4ef3952a",
+ "source_sha256": "60b66bb935abe7d64c603c2bcec50337d1c111d2410eaaf132282962d29fd969",
  "texts": {
   "hp_a_cant_sign_in_b1": "Personalul de asistență și LynkAssist nu pot niciodată încheia o recuperare sau schimba datele de conectare în locul dumneavoastră. După o recuperare, unele acțiuni așteaptă 24 de ore pentru a proteja contul.",
   "hp_a_cant_sign_in_s": "Alegeți Nu vă puteți conecta? pe ecranul de conectare. Arată căile de revenire configurate, cea mai sigură mai întâi.",
@@ -196,6 +196,12 @@
   "hp_hw_security_key": "Cheie de securitate",
   "hp_hw_cash_acceptor": "Acceptor de numerar",
   "hp_hk_installer": "Întrebați persoana care l-a instalat. Nu îl deschideți și nu îl opriți singur.",
-  "hp_t_hardware": "Echipamente"
+  "hp_t_hardware": "Echipamente",
+  "hp_a_ad_report_t": "Cum raportez o reclamă?",
+  "hp_a_ad_report_s": "Alege „Raportează această reclamă” sub reclamă și spune de ce.",
+  "hp_a_ad_report_b1": "Când mai multe magazine diferite raportează aceeași reclamă, ea se oprește până decide o persoană. Cel care a publicat-o nu află niciodată cine a raportat-o.",
+  "hp_a_ad_stopped_t": "De ce a fost oprită reclama mea?",
+  "hp_a_ad_stopped_s": "O persoană a constatat că încalcă o regulă. Îți spunem care și de ce.",
+  "hp_a_ad_stopped_b1": "Poți cere o singură dată o nouă verificare și răspunde altă persoană. Dacă am cerut o modificare, trimite noul text și ne uităm din nou."
  }
 }

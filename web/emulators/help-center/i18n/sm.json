@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "70d8991900e0f177550b942e29db25b7fcbfa3a36de0b6ad337b06db4ef3952a",
+ "source_sha256": "60b66bb935abe7d64c603c2bcec50337d1c111d2410eaaf132282962d29fd969",
  "texts": {
   "hp_a_cant_sign_in_b1": "E lē mafai lava e le aufaigaluega fesoasoani ma LynkAssist ona faʻamaeʻa se toe faʻafoʻisia pe sui au faʻamatalaga saini mo oe. A maeʻa se toe faʻafoʻisia, e faʻatali nisi gaioiga mo le 24 itula e puipui ai lau teugātupe.",
   "hp_a_cant_sign_in_s": "Filifili E lē mafai ona saini i totonu? i le lau e saini ai. E faʻaali mai ai auala e toe foʻi ai na e faʻatulagaina, e muamua le aupito mālosi.",
@@ -196,6 +196,12 @@
   "hp_hw_security_key": "Ki puipuiga",
   "hp_hw_cash_acceptor": "Mea talia tupe",
   "hp_hk_installer": "Fesili i le tagata na faʻapipiʻiina. Aua e te tatalaina pe tapeina na o oe.",
-  "hp_t_hardware": "Meafaigaluega"
+  "hp_t_hardware": "Meafaigaluega",
+  "hp_a_ad_report_t": "E faʻapefea ona ou lipotia se faʻasalalauga?",
+  "hp_a_ad_report_s": "Filifili le Lipoti lenei faʻasalalauga i lalo o le faʻasalalauga ma taʻu mai pe aiseā.",
+  "hp_a_ad_report_b1": "A lipotia e le tele o faleoloa eseese le faʻasalalauga lava e tasi, ona taofi lea seʻia filifili se tagata. E lē iloa lava e le faʻasalalau po o ai na lipotia.",
+  "hp_a_ad_stopped_t": "Aiseā na taofia ai laʻu faʻasalalauga?",
+  "hp_a_ad_stopped_s": "Na iloa e se tagata ua solia ai se tulafono. Matou te taʻu atu po o le fea ma le māfuaʻaga.",
+  "hp_a_ad_stopped_b1": "E mafai ona e talosaga faʻatasi mo se isi iloiloga, ma e tali mai se isi tagata. Afai na matou talosagaina se suiga, lafo mai upu fou ona matou toe vaʻai lea."
  }
 }

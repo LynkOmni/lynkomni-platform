@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "Agente",
   "role_support_lead": "Capo team",
@@ -69,6 +69,28 @@
   "sud_x_same": "La stampante si è fermata di nuovo",
   "sud_x_voice": "Un messaggio vocale sulla stampante",
   "sud_yours": "I tuoi",
-  "title": "Assistenza"
+  "title": "Assistenza",
+  "adk_title": "Annunci segnalati",
+  "adk_by": "Da {name}",
+  "adk_r_scam": "Una truffa",
+  "adk_r_unsuitable": "Non adatto qui",
+  "adk_s_showing": "In mostra",
+  "adk_s_paused": "In pausa finché una persona non decide",
+  "adk_s_change": "Modifica richiesta",
+  "adk_s_stopped": "Fermato",
+  "adk_rule": "Regola violata",
+  "adk_hint": "Il prezzo mostrato non è quello vero",
+  "adk_back": "Mostralo di nuovo",
+  "adk_change": "Chiedi una modifica",
+  "adk_stop": "Fermalo",
+  "adk_keep": "Lascialo fermo",
+  "adk_asks": "L’inserzionista chiede un nuovo esame",
+  "adk_stops": "Annunci fermati in un anno: {n}. Controlla questo inserzionista.",
+  "adk_mine": "Annunci di {name}",
+  "adk_need_rule": "Scegli prima la regola.",
+  "adk_x_money": "Raddoppia i tuoi soldi in 30 giorni",
+  "adk_x_bread": "Pane fresco ogni mattina",
+  "adk_x_beds": "Letti nuovi, oggi a metà prezzo",
+  "adk_x_ask": "Perché il mio annuncio è stato fermato?"
  }
 }

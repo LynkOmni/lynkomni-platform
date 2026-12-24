@@ -234,6 +234,22 @@
     "@type": "Answer",
     "text": "Raportați pe pagina de siguranță. Dacă cineva a intrat în contul dumneavoastră, blocați-l."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Cum raportez o reclamă?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Alege „Raportează această reclamă” sub reclamă și spune de ce."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "De ce a fost oprită reclama mea?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "O persoană a constatat că încalcă o regulă. Îți spunem care și de ce."
+   }
   }
  ]
 }

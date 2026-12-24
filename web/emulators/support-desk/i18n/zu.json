@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "I-ejenti",
   "role_support_lead": "Umholi weqembu",
@@ -69,6 +69,28 @@
   "sud_x_same": "Iphrinta iphinde yama",
   "sud_x_voice": "Umlayezo wezwi ngephrinta",
   "sud_yours": "Okwakho",
-  "title": "Usizo"
+  "title": "Usizo",
+  "adk_title": "Izikhangiso abantu ababikile",
+  "adk_by": "Kusuka ku-{name}",
+  "adk_r_scam": "Umkhonyovu",
+  "adk_r_unsuitable": "Asifanele lapha",
+  "adk_s_showing": "Siyaboniswa",
+  "adk_s_paused": "Simisiwe kuze kunqume umuntu",
+  "adk_s_change": "Kucelwe ushintsho",
+  "adk_s_stopped": "Simisiwe",
+  "adk_rule": "Umthetho owephuliwe",
+  "adk_hint": "Intengo eboniswayo akuyona eyiqiniso",
+  "adk_back": "Sibonise futhi",
+  "adk_change": "Cela ushintsho",
+  "adk_stop": "Simise",
+  "adk_keep": "Sigcine simisiwe",
+  "adk_asks": "Umkhangisi ucela ukubukwa okusha",
+  "adk_stops": "Izikhangiso ezimiswe ngonyaka: {n}. Bheka lo mkhangisi.",
+  "adk_mine": "Izikhangiso ze-{name}",
+  "adk_need_rule": "Khetha umthetho kuqala.",
+  "adk_x_money": "Phinda kabili imali yakho ezinsukwini ezingu-30",
+  "adk_x_bread": "Isinkwa esisha njalo ekuseni",
+  "adk_x_beds": "Imibhede emisha, uhhafu wentengo namuhla",
+  "adk_x_ask": "Kungani isikhangiso sami simisiwe?"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "70d8991900e0f177550b942e29db25b7fcbfa3a36de0b6ad337b06db4ef3952a",
+ "source_sha256": "60b66bb935abe7d64c603c2bcec50337d1c111d2410eaaf132282962d29fd969",
  "texts": {
   "hp_a_cant_sign_in_b1": "支持人员和 LynkAssist 绝不能替您完成恢复或更改您的登录凭据。恢复之后，部分操作会等待 24 小时以保护您的账户。",
   "hp_a_cant_sign_in_s": "在登录界面选择无法登录？。它会显示您已设置的找回方式，最安全的排在最前。",
@@ -196,6 +196,12 @@
   "hp_hw_security_key": "安全密钥",
   "hp_hw_cash_acceptor": "现金接收机",
   "hp_hk_installer": "请询问安装它的人。不要自行打开或关闭它。",
-  "hp_t_hardware": "硬件"
+  "hp_t_hardware": "硬件",
+  "hp_a_ad_report_t": "如何举报广告？",
+  "hp_a_ad_report_s": "在广告下方选择“举报此广告”，并说明原因。",
+  "hp_a_ad_report_b1": "当多家不同的店铺举报同一条广告时，它会暂停，直到工作人员作出决定。广告主永远不会知道是谁举报的。",
+  "hp_a_ad_stopped_t": "我的广告为什么被停止？",
+  "hp_a_ad_stopped_s": "工作人员发现它违反了规则。我们会告诉您是哪一条以及原因。",
+  "hp_a_ad_stopped_b1": "您可以请求再次审核一次，由另一位工作人员答复。如果我们要求修改，请发送新文案，我们会再看一次。"
  }
 }

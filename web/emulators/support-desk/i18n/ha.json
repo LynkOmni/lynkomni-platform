@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "Wakili",
   "role_support_lead": "Shugaban ƙungiya",
@@ -69,6 +69,28 @@
   "sud_x_same": "Firinta ya sake tsayawa",
   "sud_x_voice": "Saƙon murya game da firintar",
   "sud_yours": "Naku",
-  "title": "Taimako"
+  "title": "Taimako",
+  "adk_title": "Tallace-tallacen da mutane suka kai rahoto",
+  "adk_by": "Daga {name}",
+  "adk_r_scam": "Zamba",
+  "adk_r_unsuitable": "Bai dace a nan ba",
+  "adk_s_showing": "Ana nunawa",
+  "adk_s_paused": "An dakatar har sai mutum ya yanke shawara",
+  "adk_s_change": "An nemi gyara",
+  "adk_s_stopped": "An tsayar",
+  "adk_rule": "Dokar da aka karya",
+  "adk_hint": "Farashin da aka nuna ba na gaskiya ba ne",
+  "adk_back": "Sake nunawa",
+  "adk_change": "Nemi gyara",
+  "adk_stop": "Tsayar da shi",
+  "adk_keep": "Bar shi a tsaye",
+  "adk_asks": "Mai talla yana neman a sake dubawa",
+  "adk_stops": "Tallace-tallacen da aka tsayar a shekara: {n}. Duba wannan mai talla.",
+  "adk_mine": "Tallace-tallacen {name}",
+  "adk_need_rule": "Zaɓi dokar tukuna.",
+  "adk_x_money": "Ninka kuɗinka cikin kwana 30",
+  "adk_x_bread": "Sabon burodi kowace safiya",
+  "adk_x_beds": "Sababbin gadaje, rabin farashi yau",
+  "adk_x_ask": "Me ya sa aka tsayar da tallata?"
  }
 }

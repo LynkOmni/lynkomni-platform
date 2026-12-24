@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "الوكيل",
   "role_support_lead": "قائد الفريق",
@@ -69,6 +69,28 @@
   "sud_x_same": "توقفت الطابعة مرة أخرى",
   "sud_x_voice": "رسالة صوتية عن الطابعة",
   "sud_yours": "الخاصة بك",
-  "title": "الدعم"
+  "title": "الدعم",
+  "adk_title": "إعلانات أبلغ عنها الناس",
+  "adk_by": "من {name}",
+  "adk_r_scam": "احتيال",
+  "adk_r_unsuitable": "غير مناسب هنا",
+  "adk_s_showing": "معروض",
+  "adk_s_paused": "متوقف حتى يقرر شخص",
+  "adk_s_change": "طُلب تغيير",
+  "adk_s_stopped": "أُوقف",
+  "adk_rule": "القاعدة المخالَفة",
+  "adk_hint": "السعر المعروض ليس السعر الحقيقي",
+  "adk_back": "اعرضه من جديد",
+  "adk_change": "اطلب تغييرًا",
+  "adk_stop": "أوقفه",
+  "adk_keep": "أبقه متوقفًا",
+  "adk_asks": "المعلن يطلب نظرة أخرى",
+  "adk_stops": "إعلانات أُوقفت خلال سنة: {n}. راجع هذا المعلن.",
+  "adk_mine": "إعلانات {name}",
+  "adk_need_rule": "اختر القاعدة أولًا.",
+  "adk_x_money": "ضاعف أموالك خلال 30 يومًا",
+  "adk_x_bread": "خبز طازج كل صباح",
+  "adk_x_beds": "أسرّة جديدة بنصف السعر اليوم",
+  "adk_x_ask": "لماذا أُوقف إعلاني؟"
  }
 }

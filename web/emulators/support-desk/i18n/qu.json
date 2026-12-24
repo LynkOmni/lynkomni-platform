@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "Llamkaq",
   "role_support_lead": "Huñu umalliq",
@@ -69,6 +69,28 @@
   "sud_x_same": "Ñit'ina hukmanta sayarqun",
   "sud_x_voice": "Maquinamanta rimasqa willay",
   "sud_yours": "Qampa",
-  "title": "Yanapay"
+  "title": "Yanapay",
+  "adk_title": "Runakuna willasqan qhatuy willakuykuna",
+  "adk_by": "{name}manta",
+  "adk_r_scam": "Q’utuy",
+  "adk_r_unsuitable": "Kaypi mana allinchu",
+  "adk_s_showing": "Rikuchisqa kachkan",
+  "adk_s_paused": "Runa akllanankama sayachisqa",
+  "adk_s_change": "Tikray mañasqa",
+  "adk_s_stopped": "Sayachisqa",
+  "adk_rule": "P’akisqa kamachiy",
+  "adk_hint": "Rikuchisqa chanin mana chiqap chaninchu",
+  "adk_back": "Musuqmanta rikuchiy",
+  "adk_change": "Tikrayta mañay",
+  "adk_stop": "Sayachiy",
+  "adk_keep": "Sayachisqa kachun",
+  "adk_asks": "Willakuq hukmanta qhawanata mañan",
+  "adk_stops": "Huk watapi sayachisqa willakuykuna: {n}. Kay willakuqta qhaway.",
+  "adk_mine": "{name}pa willakuyninkuna",
+  "adk_need_rule": "Ñawpaqta kamachiyta akllay.",
+  "adk_x_money": "30 p’unchawpi qullqiykita iskay kutichay",
+  "adk_x_bread": "Sapa paqarin musuq t’anta",
+  "adk_x_beds": "Musuq puñunakuna, kunan p’unchaw kuskan chaninpi",
+  "adk_x_ask": "¿Imaraykutaq willakuyniy sayachisqa karqan?"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "title": "Support",
   "sud_title": "Support",
@@ -69,6 +69,28 @@
   "sud_x_drawer": "The cash drawer does not open",
   "sud_x_same": "The printer has stopped again",
   "sud_h_back": "Back in line",
-  "sud_h_joined": "Request joined"
+  "sud_h_joined": "Request joined",
+  "adk_title": "Adverts people reported",
+  "adk_by": "From {name}",
+  "adk_r_scam": "A scam",
+  "adk_r_unsuitable": "Not suitable here",
+  "adk_s_showing": "Showing",
+  "adk_s_paused": "Paused until a person decides",
+  "adk_s_change": "Change asked",
+  "adk_s_stopped": "Stopped",
+  "adk_rule": "Rule broken",
+  "adk_hint": "The price shown is not the real price",
+  "adk_back": "Show it again",
+  "adk_change": "Ask for a change",
+  "adk_stop": "Stop it",
+  "adk_keep": "Keep it stopped",
+  "adk_asks": "The advertiser asks for another look",
+  "adk_stops": "Adverts stopped in a year: {n}. Look at this advertiser.",
+  "adk_mine": "Adverts of {name}",
+  "adk_need_rule": "Choose the rule first.",
+  "adk_x_money": "Double your money in 30 days",
+  "adk_x_bread": "Fresh bread every morning",
+  "adk_x_beds": "New beds, half price today",
+  "adk_x_ask": "Why was my advert stopped?"
  }
 }

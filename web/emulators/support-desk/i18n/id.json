@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "Agen",
   "role_support_lead": "Ketua tim",
@@ -69,6 +69,28 @@
   "sud_x_same": "Printer berhenti lagi",
   "sud_x_voice": "Pesan suara tentang printer",
   "sud_yours": "Milik Anda",
-  "title": "Dukungan"
+  "title": "Dukungan",
+  "adk_title": "Iklan yang dilaporkan orang",
+  "adk_by": "Dari {name}",
+  "adk_r_scam": "Penipuan",
+  "adk_r_unsuitable": "Tidak cocok di sini",
+  "adk_s_showing": "Sedang tampil",
+  "adk_s_paused": "Dijeda sampai seseorang memutuskan",
+  "adk_s_change": "Perubahan diminta",
+  "adk_s_stopped": "Dihentikan",
+  "adk_rule": "Aturan yang dilanggar",
+  "adk_hint": "Harga yang ditampilkan bukan harga sebenarnya",
+  "adk_back": "Tampilkan lagi",
+  "adk_change": "Minta perubahan",
+  "adk_stop": "Hentikan",
+  "adk_keep": "Tetap hentikan",
+  "adk_asks": "Pengiklan meminta peninjauan ulang",
+  "adk_stops": "Iklan yang dihentikan dalam setahun: {n}. Periksa pengiklan ini.",
+  "adk_mine": "Iklan {name}",
+  "adk_need_rule": "Pilih aturannya dulu.",
+  "adk_x_money": "Gandakan uang Anda dalam 30 hari",
+  "adk_x_bread": "Roti segar setiap pagi",
+  "adk_x_beds": "Ranjang baru, hari ini setengah harga",
+  "adk_x_ask": "Mengapa iklan saya dihentikan?"
  }
 }

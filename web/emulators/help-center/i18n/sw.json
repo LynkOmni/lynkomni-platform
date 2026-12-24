@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "70d8991900e0f177550b942e29db25b7fcbfa3a36de0b6ad337b06db4ef3952a",
+ "source_sha256": "60b66bb935abe7d64c603c2bcec50337d1c111d2410eaaf132282962d29fd969",
  "texts": {
   "hp_a_cant_sign_in_b1": "Wafanyakazi wa msaada na LynkAssist hawawezi kamwe kukamilisha urejeshaji wala kubadilisha vitambulisho vyako kwa niaba yako. Baada ya urejeshaji, baadhi ya vitendo husubiri saa 24 ili kulinda akaunti yako.",
   "hp_a_cant_sign_in_s": "Chagua Huwezi kuingia? kwenye skrini ya kuingia. Inaonyesha njia za kurudi ulizoweka, iliyo imara zaidi kwanza.",
@@ -196,6 +196,12 @@
   "hp_hw_security_key": "Ufunguo wa usalama",
   "hp_hw_cash_acceptor": "Kipokea pesa taslimu",
   "hp_hk_installer": "Muulize aliyekiweka. Usikifungue wala kukizima mwenyewe.",
-  "hp_t_hardware": "Vifaa"
+  "hp_t_hardware": "Vifaa",
+  "hp_a_ad_report_t": "Ninaripotije tangazo?",
+  "hp_a_ad_report_s": "Chagua Ripoti tangazo hili chini ya tangazo na useme sababu.",
+  "hp_a_ad_report_b1": "Maduka kadhaa tofauti yakiripoti tangazo moja, linasitishwa hadi mtu aamue. Mtangazaji hajui kamwe aliyeripoti.",
+  "hp_a_ad_stopped_t": "Kwa nini tangazo langu lilisimamishwa?",
+  "hp_a_ad_stopped_s": "Mtu aligundua kwamba lilivunja kanuni. Tunakuambia ni ipi na kwa nini.",
+  "hp_a_ad_stopped_b1": "Unaweza kuomba mara moja liangaliwe tena, na mtu mwingine atajibu. Kama tuliomba mabadiliko, tuma maneno mapya nasi tutaangalia tena."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "Ügynök",
   "role_support_lead": "Csapatvezető",
@@ -69,6 +69,28 @@
   "sud_x_same": "A nyomtató megint leállt",
   "sud_x_voice": "Hangüzenet a nyomtatóról",
   "sud_yours": "Az Öné",
-  "title": "Ügyfélszolgálat"
+  "title": "Ügyfélszolgálat",
+  "adk_title": "Bejelentett hirdetések",
+  "adk_by": "Hirdető: {name}",
+  "adk_r_scam": "Csalás",
+  "adk_r_unsuitable": "Ide nem való",
+  "adk_s_showing": "Látható",
+  "adk_s_paused": "Szünetel, amíg egy ember dönt",
+  "adk_s_change": "Módosítást kértünk",
+  "adk_s_stopped": "Leállítva",
+  "adk_rule": "Megsértett szabály",
+  "adk_hint": "A feltüntetett ár nem a valódi ár",
+  "adk_back": "Újra megjelenik",
+  "adk_change": "Módosítás kérése",
+  "adk_stop": "Leállítás",
+  "adk_keep": "Maradjon leállítva",
+  "adk_asks": "A hirdető új vizsgálatot kér",
+  "adk_stops": "Egy év alatt leállított hirdetések: {n}. Nézze meg ezt a hirdetőt.",
+  "adk_mine": "{name} hirdetései",
+  "adk_need_rule": "Előbb válassza ki a szabályt.",
+  "adk_x_money": "Duplázza meg a pénzét 30 nap alatt",
+  "adk_x_bread": "Minden reggel friss kenyér",
+  "adk_x_beds": "Új ágyak, ma fél áron",
+  "adk_x_ask": "Miért állították le a hirdetésemet?"
  }
 }

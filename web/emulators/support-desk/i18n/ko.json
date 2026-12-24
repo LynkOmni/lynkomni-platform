@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "에이전트",
   "role_support_lead": "팀장",
@@ -69,6 +69,28 @@
   "sud_x_same": "프린터가 또 멈췄어요",
   "sud_x_voice": "프린터에 관한 음성 메시지",
   "sud_yours": "내 항목",
-  "title": "지원"
+  "title": "지원",
+  "adk_title": "사람들이 신고한 광고",
+  "adk_by": "{name}의 광고",
+  "adk_r_scam": "사기",
+  "adk_r_unsuitable": "여기에 맞지 않음",
+  "adk_s_showing": "표시 중",
+  "adk_s_paused": "사람이 결정할 때까지 일시 중지",
+  "adk_s_change": "변경 요청됨",
+  "adk_s_stopped": "중단됨",
+  "adk_rule": "어긴 규칙",
+  "adk_hint": "표시된 가격이 실제 가격이 아닙니다",
+  "adk_back": "다시 표시",
+  "adk_change": "변경 요청",
+  "adk_stop": "중단하기",
+  "adk_keep": "계속 중단",
+  "adk_asks": "광고주가 다시 검토해 달라고 합니다",
+  "adk_stops": "1년 동안 중단된 광고: {n}. 이 광고주를 살펴보세요.",
+  "adk_mine": "{name}의 광고 목록",
+  "adk_need_rule": "먼저 규칙을 고르세요.",
+  "adk_x_money": "30일 만에 돈을 두 배로",
+  "adk_x_bread": "매일 아침 갓 구운 빵",
+  "adk_x_beds": "새 침대, 오늘 반값",
+  "adk_x_ask": "제 광고가 왜 중단되었나요?"
  }
 }

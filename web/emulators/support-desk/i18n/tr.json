@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "Ajan",
   "role_support_lead": "Ekip lideri",
@@ -69,6 +69,28 @@
   "sud_x_same": "Yazıcı yine durdu",
   "sud_x_voice": "Yazıcı hakkında bir sesli mesaj",
   "sud_yours": "Sizinkiler",
-  "title": "Destek"
+  "title": "Destek",
+  "adk_title": "Bildirilen reklamlar",
+  "adk_by": "Reklam veren: {name}",
+  "adk_r_scam": "Dolandırıcılık",
+  "adk_r_unsuitable": "Buraya uygun değil",
+  "adk_s_showing": "Gösteriliyor",
+  "adk_s_paused": "Bir kişi karar verene kadar durdu",
+  "adk_s_change": "Değişiklik istendi",
+  "adk_s_stopped": "Durduruldu",
+  "adk_rule": "Çiğnenen kural",
+  "adk_hint": "Gösterilen fiyat gerçek fiyat değil",
+  "adk_back": "Yeniden göster",
+  "adk_change": "Değişiklik iste",
+  "adk_stop": "Durdur",
+  "adk_keep": "Durdurulmuş kalsın",
+  "adk_asks": "Reklam veren yeniden bakılmasını istiyor",
+  "adk_stops": "Bir yılda durdurulan reklamlar: {n}. Bu reklam verene bakın.",
+  "adk_mine": "{name} reklamları",
+  "adk_need_rule": "Önce kuralı seçin.",
+  "adk_x_money": "Paranızı 30 günde ikiye katlayın",
+  "adk_x_bread": "Her sabah taze ekmek",
+  "adk_x_beds": "Yeni yataklar, bugün yarı fiyatına",
+  "adk_x_ask": "Reklamım neden durduruldu?"
  }
 }

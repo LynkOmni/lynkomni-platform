@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "Agent",
   "role_support_lead": "Teamleder",
@@ -69,6 +69,28 @@
   "sud_x_same": "Skriveren har stoppet igjen",
   "sud_x_voice": "En talemelding om skriveren",
   "sud_yours": "Dine",
-  "title": "Brukerstøtte"
+  "title": "Brukerstøtte",
+  "adk_title": "Annonser folk har meldt",
+  "adk_by": "Fra {name}",
+  "adk_r_scam": "Svindel",
+  "adk_r_unsuitable": "Passer ikke her",
+  "adk_s_showing": "Vises",
+  "adk_s_paused": "Satt på pause til en person bestemmer",
+  "adk_s_change": "Endring er bedt om",
+  "adk_s_stopped": "Stoppet",
+  "adk_rule": "Brutt regel",
+  "adk_hint": "Prisen som vises, er ikke den virkelige",
+  "adk_back": "Vis den igjen",
+  "adk_change": "Be om en endring",
+  "adk_stop": "Stopp den",
+  "adk_keep": "La den være stoppet",
+  "adk_asks": "Annonsøren ber om en ny vurdering",
+  "adk_stops": "Annonser stoppet på et år: {n}. Se på denne annonsøren.",
+  "adk_mine": "Annonser fra {name}",
+  "adk_need_rule": "Velg regelen først.",
+  "adk_x_money": "Doble pengene dine på 30 dager",
+  "adk_x_bread": "Ferskt brød hver morgen",
+  "adk_x_beds": "Nye senger, halv pris i dag",
+  "adk_x_ask": "Hvorfor ble annonsen min stoppet?"
  }
 }

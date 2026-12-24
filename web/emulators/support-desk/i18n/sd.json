@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "ايجنٽ",
   "role_support_lead": "ٽيم ليڊر",
@@ -69,6 +69,28 @@
   "sud_x_same": "پرنٽر وري بيهي ويو",
   "sud_x_voice": "پرنٽر بابت هڪ آواز وارو پيغام",
   "sud_yours": "توهان جا",
-  "title": "مدد"
+  "title": "مدد",
+  "adk_title": "اهي اشتهار جن جي ماڻهن رپورٽ ڪئي",
+  "adk_by": "{name} کان",
+  "adk_r_scam": "ٺڳي",
+  "adk_r_unsuitable": "هتي مناسب ناهي",
+  "adk_s_showing": "ڏيکارجي پيو",
+  "adk_s_paused": "ڪنهن ماڻهو جي فيصلي تائين روڪيل",
+  "adk_s_change": "تبديلي گهري وئي",
+  "adk_s_stopped": "بند ڪيو ويو",
+  "adk_rule": "ٽوڙيل قاعدو",
+  "adk_hint": "ڏيکاريل قيمت اصل قيمت ناهي",
+  "adk_back": "ٻيهر ڏيکاريو",
+  "adk_change": "تبديلي گهرو",
+  "adk_stop": "بند ڪريو",
+  "adk_keep": "بند ئي رکو",
+  "adk_asks": "اشتهار ڏيندڙ ٻيهر جاچ گهري ٿو",
+  "adk_stops": "هڪ سال ۾ بند ڪيل اشتهار: {n}. هن اشتهار ڏيندڙ کي ڏسو.",
+  "adk_mine": "{name} جا اشتهار",
+  "adk_need_rule": "پهرين قاعدو چونڊيو.",
+  "adk_x_money": "30 ڏينهن ۾ پنهنجا پئسا ٻيڻا ڪريو",
+  "adk_x_bread": "هر صبح تازي ڊبل روٽي",
+  "adk_x_beds": "نوان پلنگ، اڄ اڌ قيمت تي",
+  "adk_x_ask": "منهنجو اشتهار ڇو بند ٿيو؟"
  }
 }

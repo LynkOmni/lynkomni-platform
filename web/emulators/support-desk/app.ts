@@ -25,9 +25,12 @@ import { newSudState, sudMine, sudSay, supportDeskAct, supportDeskHtml } from ".
 import { LiveWrongs } from "../../../ts/src/wronglive.js";
 import { newWrDesk, wrongDeskAct, wrongDeskHtml } from "../../../ts/src/wrongview.js";
 import type { SudLook } from "../../../ts/src/supportdesk.js";
+import { AdDesk } from "../../../ts/src/addesk.js";
+import { adDeskAct, adDeskHtml, adDeskInput, adkMineHtml, newAdkView } from "../../../ts/src/addeskview.js";
+import type { AdkLook } from "../../../ts/src/addeskview.js";
 
 declare const DATA: Build;
-const STAGES = ["signed_in", "lock_screen", "duress", "morning", "at_risk", "waiting_for_person", "same_person", "opened_again", "evening", "wrong_answers"] as const;
+const STAGES = ["signed_in", "lock_screen", "duress", "morning", "at_risk", "waiting_for_person", "same_person", "opened_again", "evening", "wrong_answers", "adverts"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage } = { online: true, fail: false, type: "shop", tier: "max", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "morning" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -43,7 +46,7 @@ const STAFF = new StaffLock([
   { person: "lea", name: "Lea", role: "support_lead", pin: "1357" },
   { person: "sam", name: "Sam", role: "support_safety", pin: "8024" },
 ]);
-const NAMES: Readonly<Record<string, string>> = { ana: "Ana", lea: "Lea", sam: "Sam", ama: "Ama", kofi: "Kofi", grace: "Grace", juma: "Juma" };
+const NAMES: Readonly<Record<string, string>> = { ana: "Ana", lea: "Lea", sam: "Sam", ama: "Ama", kofi: "Kofi", grace: "Grace", juma: "Juma", dora: "Dora Beds" };
 const GATE = new StaffGate(STAFF, { t, icon: (id) => icon(id), device: "support-desk", online: () => S.online, redraw: () => draw(), emit: (type, payload, origin) => { LOG.emit(type, payload, origin); }, onLock: () => TRAIL?.clear("staff_lock") });
 const DM = new DeviceMode(DEVICES, "computer", "non_touch");
 const DAY = ((): number => { let d = Math.floor(Date.now() / 86_400_000); while (new Date(d * 86_400_000).getUTCDay() !== 1) d -= 1; return d * 1440; })();      // the Monday of this week, 00:00 UTC
@@ -54,6 +57,10 @@ const V = newSudState("ana", DAY + 600);
 /** Answers people said are wrong, and the version of each source readers have now (from LynkFAQ in real use). */
 let WR = new LiveWrongs([]), WD = newWrDesk("ana");
 let NEWEST: Record<string, number> = {};
+/** Reported adverts and advertisers' own adverts (samples; services/ads.py in real use). */
+let AD = new AdDesk(), AV = newAdkView("ana");
+const AD_TEXT: Readonly<Record<string, string>> = { money: "adk_x_money", bread: "adk_x_bread", beds: "adk_x_beds" }, ADVERTISER: Readonly<Record<string, string>> = { quick: "QuickGain", mama: "Mama's Kitchen", dora: "Dora Beds" };
+const alook = (): AdkLook => ({ t, esc, when: wlook().when, name: (id) => ADVERTISER[id] ?? id, text: (id) => t(AD_TEXT[id] ?? id) });
 const wlook = () => ({ t, esc, when: (at: number): string => fmt(at, { weekday: "short", hour: "numeric", minute: "2-digit" }) });
 const fmt = (at: number, o: Intl.DateTimeFormatOptions): string => new Intl.DateTimeFormat(C.locale(), { ...o, timeZone: "UTC" }).format(at * 60_000);
 setChatPictures(DATA.brand.identity);   // the two pictures (CHAT IDENTITY 119)
@@ -83,6 +90,13 @@ function stage(k: Stage): void {
     WR.report("kofi", said("printer", "sud_x_printer"), "old", t("sud_x_printer"), m(8)); WR.report("grace", said("printer", "sud_x_printer"), "hard", "", m(8, 20));
     WR.report("juma", said("drawer", "sud_x_drawer"), "unsafe", t("sud_x_drawer"), m(9));
   }
+  AD = new AdDesk(); AV = newAdkView(V.me);
+  if (k === "adverts") {
+    AD.add("money", "quick", "sam"); AD.add("bread", "mama", V.me); AD.add("beds", "dora", "sam");
+    for (const [ad, shop, reason, at] of [["money", "s1", "scam", m(7)], ["money", "s2", "scam", m(8)], ["money", "s3", "untrue", m(9)], ["bread", "s1", "untrue", m(8, 30)], ["beds", "s4", "untrue", m(6)]] as const) AD.report(ad, shop, reason, at);
+    AD.decide("lea", "beds", "stop", "untrue", t("adk_hint"), m(7)); if (V.me !== "lea") AD.appeal("beds", m(9, 10));
+    H.helpers[0]!.desk = "advertisers"; V.open = ask("dora", "adk_x_ask", m(9, 15), { topic: "general", asks: "advertiser" }); H.assign(m(9, 16));
+  }
   if (k === "evening") V.now = m(19, 50);
   if (GATE.open && V.me === "sam") V.open = sudMine(H, "sam")[0]?.id ?? "";
 }
@@ -104,7 +118,9 @@ function act(a: string): void {
     return;
   }
   if (area === "aw") { WD.me = V.me; if (wrongDeskAct(WR, WD, t, S.online, (s) => NEWEST[s] ?? 0, V.now, a)) draw(); return; }
+  if (area === "adk") { AV.me = V.me; if (adDeskAct(AD, AV, t, S.online, V.now, a)) draw(); return; }
   if (area !== "sud") return;
+  AV.msg = null;
   WD.msg = null;
   if (what === "wait") { send(V.draft, false, true); return; }
   if (supportDeskAct(H, A, V, t, a)) draw();
@@ -114,7 +130,7 @@ function screen(): string {
   if (!GATE.open) return `${head}<main class="hub-main">${GATE.view("dk-gate dk-scroll")}</main>`;
   if (GATE.limited) return `${head}<main class="hub-main" id="main" tabindex="-1">${GATE.whoRow()}<div data-wait-area data-shape="list">${supportDeskHtml(QUIET, A, look(), newSudState("ana", V.now))}</div></main>`;
   signedIn(); V.online = S.online;
-  return `${head}<main class="hub-main" id="main" tabindex="-1">${GATE.whoRow()}<div data-wait-area data-shape="list">${wrongDeskHtml(WR, wlook(), { ...WD, me: V.me })}${supportDeskHtml(H, A, look(), V)}</div></main>`;
+  return `${head}<main class="hub-main" id="main" tabindex="-1">${GATE.whoRow()}<div data-wait-area data-shape="list">${wrongDeskHtml(WR, wlook(), { ...WD, me: V.me })}${adDeskHtml(AD, alook(), { ...AV, me: V.me }, V.now)}${adkMineHtml(AD, alook(), H.find(V.open)?.asks === "advertiser" ? H.find(V.open)!.account : "")}${supportDeskHtml(H, A, look(), V)}</div></main>`;
 }
 function draw(): void {
   const el = $("#screen"); DM.apply(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
@@ -155,8 +171,9 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? ""; stage("morning"); panel(); draw(); startTrail();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
-  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k === "chat") V.draft = i.value; else if (k === "sud:note") V.note = i.value; else if (k === "sud:why") V.why = i.value; else if (k?.startsWith("aw:why:")) WD.whys[k.slice(7)] = i.value; });
+  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k === "chat") V.draft = i.value; else if (k === "sud:note") V.note = i.value; else if (k === "sud:why") V.why = i.value; else if (k && adDeskInput(AV, k, i.value)) return; else if (k?.startsWith("aw:why:")) WD.whys[k.slice(7)] = i.value; });
   document.addEventListener("keydown", (e) => { const i = e.target as HTMLInputElement; if (e.key === "Enter" && i.dataset?.["in"] === "chat") { e.preventDefault(); V.draft = i.value; send(V.draft); return; } GATE.key(e); });
+  document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement, k = i.dataset?.["in"]; if (k) adDeskInput(AV, k, i.value); });
   $("#panel").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["ctl"] === "version") { DM.version = el.value === "touch" ? "touch" : "non_touch"; panel(); draw(); return; } const lang = S.lang; if (panelChange(el as unknown as HTMLSelectElement, S, DATA)) panel(); if (S.lang !== lang) stage(S.stage); draw(); });
   window.setInterval(() => { if (GATE.tick()) draw(); }, 1000);
   fitToWidth($("#rig"), Number($("#rig").dataset["width"]) || 1180);

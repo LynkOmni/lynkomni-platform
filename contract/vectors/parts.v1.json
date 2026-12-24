@@ -31699,6 +31699,20 @@
     "q": "Someone is using my name or my ID. What do I do?",
     "a": "Report it on the safety page. If someone got into your account, lock it. Lock everything signs out all your devices. Tell your bank and the local police too.",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-ad_report",
+    "topic": "how_to",
+    "q": "How do I report an advert?",
+    "a": "Choose Report this ad under the advert and say why. When several different shops report the same advert, it stops until a person decides. The advertiser never learns who reported it.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-ad_stopped",
+    "topic": "how_to",
+    "q": "Why was my advert stopped?",
+    "a": "A person found that it broke a rule. We tell you which one and why. You can ask once for another look, and a different person answers. If we asked for a change, send the new words and we look again.",
+    "source": "catalog/help.v1.json"
    }
   ],
   "ar": [
@@ -33030,6 +33044,20 @@
     "topic": "how_to",
     "q": "شخص يستخدم اسمي أو هويتي. ماذا أفعل؟",
     "a": "أبلغوا عن ذلك في صفحة الأمان. وإذا دخل أحد إلى حسابكم فاقفلوه. يسجّل «قفل كل شيء» الخروج من جميع أجهزتكم. وأخبروا أيضًا مصرفكم والشرطة المحلية.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-ad_report",
+    "topic": "how_to",
+    "q": "كيف أبلغ عن إعلان؟",
+    "a": "اختر «الإبلاغ عن هذا الإعلان» تحت الإعلان واذكر السبب. عندما تبلغ عدة متاجر مختلفة عن الإعلان نفسه، يتوقف حتى يقرر شخص. لا يعرف المعلن أبدًا من أبلغ عنه.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-ad_stopped",
+    "topic": "how_to",
+    "q": "لماذا أُوقف إعلاني؟",
+    "a": "وجد شخص أنه خالف قاعدة. نخبرك بأي قاعدة ولماذا. يمكنك أن تطلب نظرة أخرى مرة واحدة، ويجيبك شخص مختلف. إذا طلبنا تغييرًا، فأرسل النص الجديد وسننظر فيه من جديد.",
     "source": "catalog/help.v1.json"
    }
   ],
@@ -34363,6 +34391,20 @@
     "q": "誰かが私の名前や身分証を使っています。どうすればよいですか?",
     "a": "安全のページで報告してください。誰かがアカウントに入った場合は、ロックしてください。 「すべてロック」で、すべての端末からサインアウトします。銀行と地元の警察にも知らせてください。",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-ad_report",
+    "topic": "how_to",
+    "q": "広告を報告するには？",
+    "a": "広告の下にある「この広告を報告」を選び、理由を伝えてください。 複数の別々の店が同じ広告を報告すると、人が決めるまで停止します。誰が報告したかが広告主に知らされることはありません。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-ad_stopped",
+    "topic": "how_to",
+    "q": "私の広告はなぜ停止されたのですか？",
+    "a": "担当者がルール違反を確認しました。どのルールか、なぜかをお伝えします。 再確認は1回求めることができ、別の担当者が答えます。変更をお願いした場合は、新しい文面を送ってください。もう一度確認します。",
+    "source": "catalog/help.v1.json"
    }
   ],
   "fr": [
@@ -35694,6 +35736,20 @@
     "topic": "how_to",
     "q": "Quelqu’un utilise mon nom ou ma pièce d’identité. Que faire ?",
     "a": "Signalez-le sur la page de sécurité. Si quelqu’un est entré dans votre compte, verrouillez-le. « Tout verrouiller » déconnecte tous vos appareils. Prévenez aussi votre banque et la police locale.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-ad_report",
+    "topic": "how_to",
+    "q": "Comment signaler une publicité ?",
+    "a": "Choisissez « Signaler cette publicité » sous la publicité et dites pourquoi. Quand plusieurs boutiques différentes signalent la même publicité, elle s’arrête jusqu’à la décision d’une personne. L’annonceur ne sait jamais qui l’a signalée.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-ad_stopped",
+    "topic": "how_to",
+    "q": "Pourquoi ma publicité a-t-elle été arrêtée ?",
+    "a": "Une personne a constaté qu’elle ne respectait pas une règle. Nous vous disons laquelle et pourquoi. Vous pouvez demander une fois un nouvel examen, et une autre personne répond. Si nous avons demandé une modification, envoyez le nouveau texte et nous l’examinons à nouveau.",
     "source": "catalog/help.v1.json"
    }
   ],
@@ -37027,6 +37083,20 @@
     "q": "Mtu anatumia jina au kitambulisho changu. Nifanye nini?",
     "a": "Iripoti kwenye ukurasa wa usalama. Mtu akiwa ameingia kwenye akaunti yako, ifunge. \"Funga kila kitu\" huondoa vifaa vyako vyote. Iambie pia benki yako na polisi wa eneo lako.",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-ad_report",
+    "topic": "how_to",
+    "q": "Ninaripotije tangazo?",
+    "a": "Chagua Ripoti tangazo hili chini ya tangazo na useme sababu. Maduka kadhaa tofauti yakiripoti tangazo moja, linasitishwa hadi mtu aamue. Mtangazaji hajui kamwe aliyeripoti.",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-ad_stopped",
+    "topic": "how_to",
+    "q": "Kwa nini tangazo langu lilisimamishwa?",
+    "a": "Mtu aligundua kwamba lilivunja kanuni. Tunakuambia ni ipi na kwa nini. Unaweza kuomba mara moja liangaliwe tena, na mtu mwingine atajibu. Kama tuliomba mabadiliko, tuma maneno mapya nasi tutaangalia tena.",
+    "source": "catalog/help.v1.json"
    }
   ],
   "zh-Hans": [
@@ -38359,6 +38429,20 @@
     "q": "有人在使用我的姓名或证件。我该怎么办？",
     "a": "请在安全页面上举报。如果有人进入了您的账户，请将其锁定。 “全部锁定”会退出您的所有设备。也请告知您的银行和当地警方。",
     "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-ad_report",
+    "topic": "how_to",
+    "q": "如何举报广告？",
+    "a": "在广告下方选择“举报此广告”，并说明原因。 当多家不同的店铺举报同一条广告时，它会暂停，直到工作人员作出决定。广告主永远不会知道是谁举报的。",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-ad_stopped",
+    "topic": "how_to",
+    "q": "我的广告为什么被停止？",
+    "a": "工作人员发现它违反了规则。我们会告诉您是哪一条以及原因。 您可以请求再次审核一次，由另一位工作人员答复。如果我们要求修改，请发送新文案，我们会再看一次。",
+    "source": "catalog/help.v1.json"
    }
   ],
   "hi": [
@@ -39690,6 +39774,20 @@
     "topic": "how_to",
     "q": "कोई मेरे नाम या पहचान पत्र का इस्तेमाल कर रहा है। मैं क्या करूँ?",
     "a": "सुरक्षा पेज पर इसकी रिपोर्ट करें। कोई आपके खाते में घुस गया हो तो उसे लॉक करें। \"सब कुछ लॉक करें\" आपके सभी उपकरणों से साइन आउट कर देता है। अपने बैंक और स्थानीय पुलिस को भी बताएँ।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-ad_report",
+    "topic": "how_to",
+    "q": "मैं किसी विज्ञापन की शिकायत कैसे करूँ?",
+    "a": "विज्ञापन के नीचे इस विज्ञापन की शिकायत करें चुनें और कारण बताएँ। जब कई अलग दुकानें एक ही विज्ञापन की शिकायत करती हैं, तो वह किसी व्यक्ति के फ़ैसले तक रुक जाता है। विज्ञापनदाता को कभी पता नहीं चलता कि शिकायत किसने की।",
+    "source": "catalog/help.v1.json"
+   },
+   {
+    "id": "help-ad_stopped",
+    "topic": "how_to",
+    "q": "मेरा विज्ञापन क्यों बंद हुआ?",
+    "a": "एक व्यक्ति ने पाया कि इसने एक नियम तोड़ा। हम बताते हैं कि कौन सा और क्यों। आप एक बार दोबारा जाँच माँग सकते हैं, और कोई दूसरा व्यक्ति जवाब देता है। अगर हमने बदलाव माँगा हो, तो नया पाठ भेजें और हम फिर से देखेंगे।",
     "source": "catalog/help.v1.json"
    }
   ]

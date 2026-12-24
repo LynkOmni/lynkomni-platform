@@ -234,6 +234,22 @@
     "@type": "Answer",
     "text": "Bimenyeshe ku rupapuro rw’umutekano. Niba hari uwinjiye muri konti yawe, yifunge."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "Natanga raporo ku itangazo nte?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hitamo Tanga raporo kuri iri tangazo munsi yaryo maze uvuge impamvu."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kuki itangazo ryanjye ryahagaritswe?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Umuntu yasanze ryarenze ku itegeko. Tukubwira iryo ari ryo n’impamvu."
+   }
   }
  ]
 }

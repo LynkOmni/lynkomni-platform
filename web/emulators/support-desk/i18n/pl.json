@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "fad8b78bf0c7293f68d49655cfb454bf232019c6f028b7f28f1c87f1ab7fb43a",
+ "source_sha256": "31a250a2262164511e9c6820d75c5128b6d6548f81806de499ab23444940b13a",
  "texts": {
   "role_support_agent": "Agent",
   "role_support_lead": "Lider zespołu",
@@ -69,6 +69,28 @@
   "sud_x_same": "Drukarka znowu przestała działać",
   "sud_x_voice": "Wiadomość głosowa o drukarce",
   "sud_yours": "Twoje",
-  "title": "Wsparcie"
+  "title": "Wsparcie",
+  "adk_title": "Zgłoszone reklamy",
+  "adk_by": "Od: {name}",
+  "adk_r_scam": "Oszustwo",
+  "adk_r_unsuitable": "Nie pasuje tutaj",
+  "adk_s_showing": "Wyświetlana",
+  "adk_s_paused": "Wstrzymana, aż zdecyduje człowiek",
+  "adk_s_change": "Poproszono o zmianę",
+  "adk_s_stopped": "Zatrzymana",
+  "adk_rule": "Złamana zasada",
+  "adk_hint": "Pokazana cena nie jest prawdziwa",
+  "adk_back": "Pokaż ponownie",
+  "adk_change": "Poproś o zmianę",
+  "adk_stop": "Zatrzymaj",
+  "adk_keep": "Pozostaw zatrzymaną",
+  "adk_asks": "Reklamodawca prosi o ponowne sprawdzenie",
+  "adk_stops": "Reklamy zatrzymane w ciągu roku: {n}. Sprawdź tego reklamodawcę.",
+  "adk_mine": "Reklamy: {name}",
+  "adk_need_rule": "Najpierw wybierz zasadę.",
+  "adk_x_money": "Podwój swoje pieniądze w 30 dni",
+  "adk_x_bread": "Świeży chleb każdego ranka",
+  "adk_x_beds": "Nowe łóżka, dziś za pół ceny",
+  "adk_x_ask": "Dlaczego zatrzymano moją reklamę?"
  }
 }
