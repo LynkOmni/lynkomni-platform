@@ -64,6 +64,13 @@ class OwnScan(unittest.TestCase):
 
 
 class ScriptBlocks(unittest.TestCase):
+    def test_the_code_scan_reads_the_kotlin_cache_the_tests_save(self):
+        """The scan once looked for gradle-tests- while ci saved gradle-test-: it never found the files and Maven answered 429 (v0.296.2)."""
+        read = lambda n: (ROOT / ".github" / "workflows" / n).read_text(encoding="utf-8")
+        saved = re.search(r'path: ~/\.gradle/caches, key: "([^"]+)"', read("ci.yml")).group(1)
+        asked = re.search(r'path: ~/\.gradle/caches, key: "([^"]+)"', read("codeql.yml")).group(1)
+        self.assertEqual(asked, saved)
+
     def test_every_form_of_a_closing_script_tag_is_found(self):
         from core import pagesafety
         for html in ("<script>a()</script>", "<script>a()</script >", "<SCRIPT>a()</SCRIPT foo>"):
