@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "0b9951a7e8389d29e95a0ea42c1d702e0b3eb8df3f783832d0ba1d72a099348c",
  "texts": {
   "nm_academy": "पाठ्यक्रम और प्रशिक्षण",
   "nm_acc": "लेखा",
@@ -52,6 +52,7 @@
   "nm_letter": "न्यूज़लेटर",
   "nm_map": "नक्शे और दिशा-निर्देश",
   "nm_market": "मार्केटप्लेस",
+  "nm_medix": "स्वास्थ्य",
   "nm_mesh": "ऑफ़लाइन रिले",
   "nm_mobile": "फ़ोन",
   "nm_motion": "रोज़ की ट्रैकिंग",

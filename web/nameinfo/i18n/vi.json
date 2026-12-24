@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "7b4854ca68f32d1fe2980500106ac4066ba6bee427c36b6d323e6b398880758a",
  "texts": {
   "nma_academy": "Tạo và học khóa học, với bài học và chứng chỉ.",
   "nma_acc": "Giữ sổ sách, chi phí và báo cáo luôn ngăn nắp.",
@@ -43,6 +43,7 @@
   "nma_letter": "Cập nhật sản phẩm, mẹo và tin tức LynkOmni qua email, chỉ khi bạn yêu cầu.",
   "nma_map": "Tìm địa điểm, xem đường đi và vẽ khu vực giao hàng, cả khi không có internet.",
   "nma_market": "Tìm và mua từ mọi Storefront: cửa hàng, người bán và nhà cung cấp ở cùng một nơi.",
+  "nma_medix": "Hồ sơ bệnh nhân cho phòng khám, nhà thuốc, phòng xét nghiệm và bệnh viện.",
   "nma_mesh": "Chuyển giao dịch bán giữa các thiết bị gần nhau khi không có internet.",
   "nma_motion": "Theo dõi giao hàng, chuyến đi và đồ đạc của bạn hằng ngày.",
   "nma_mpay": "Nhận thẻ, ví di động và các khoản thanh toán khác qua đối tác được cấp phép.",

@@ -510,6 +510,45 @@
     "external": "app.lynkomni.com/external/jobs",
     "external_section": "8B"
    }
+  },
+  {
+   "family": "lynkmedix_care",
+   "page": "/health",
+   "app": "app.lynkomni.com/health",
+   "menu": "People and Service",
+   "illustration": "product-medix-care",
+   "footer_id": "medix",
+   "sides": {
+    "internal": "app.lynkomni.com/health",
+    "external": "app.lynkomni.com/external/health",
+    "external_section": "9C"
+   }
+  },
+  {
+   "family": "lynkmedix_cover",
+   "page": "/health/cover",
+   "app": "app.lynkomni.com/health/cover",
+   "menu": "People and Service",
+   "illustration": "product-medix-cover",
+   "footer_id": "medix",
+   "sides": {
+    "internal": "app.lynkomni.com/health/cover",
+    "external": "app.lynkomni.com/external/health",
+    "external_section": "9C"
+   }
+  },
+  {
+   "family": "lynkmedix_supply",
+   "page": "/health/supply",
+   "app": "app.lynkomni.com/health/supply",
+   "menu": "People and Service",
+   "illustration": "product-medix-supply",
+   "footer_id": "medix",
+   "sides": {
+    "internal": "app.lynkomni.com/health/supply",
+    "external": "app.lynkomni.com/external/health",
+    "external_section": "9C"
+   }
   }
  ],
  "engines": [

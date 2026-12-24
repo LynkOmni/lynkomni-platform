@@ -211,6 +211,9 @@
   "/check",
   "/verify",
   "/map",
+  "/health",
+  "/health/cover",
+  "/health/supply",
   "/ads/policy",
   "/hardware/check"
  ],
@@ -520,6 +523,12 @@
   "/external/check",
   "/map",
   "/external/map",
+  "/health",
+  "/health/cover",
+  "/health/supply",
+  "/external/health",
+  "/external/health/cover",
+  "/external/health/supply",
   "/guard/rounds",
   "/external/business/orders"
  ],
@@ -617,7 +626,8 @@
   "/{username}/betting",
   "/track/shared",
   "/{username}/check",
-  "/{username}/map"
+  "/{username}/map",
+  "/{username}/health"
  ],
  "username_rule": {
   "format": "instagram",
@@ -761,7 +771,10 @@
    "/motion/checks",
    "/motion/checks/new",
    "/check",
-   "/map"
+   "/map",
+   "/health",
+   "/health/cover",
+   "/health/supply"
   ],
   "storefront_only": [
    "/external/academy/listings",

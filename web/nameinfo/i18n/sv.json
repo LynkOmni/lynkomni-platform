@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "7b4854ca68f32d1fe2980500106ac4066ba6bee427c36b6d323e6b398880758a",
  "texts": {
   "nma_academy": "Skapa och gå kurser med lektioner och intyg.",
   "nma_acc": "Håll ordning på bokföring, utgifter och rapporter.",
@@ -43,6 +43,7 @@
   "nma_letter": "Produktnyheter, tips och nyheter från LynkOmni via e-post, bara när du ber om det.",
   "nma_map": "Hitta platser, få vägbeskrivningar och rita leveransområden, även utan internet.",
   "nma_market": "Hitta och köp från varje skyltfönster: butiker, säljare och leverantörer på ett ställe.",
+  "nma_medix": "Patientjournaler för kliniker, apotek, laboratorier och sjukhus.",
   "nma_mesh": "För över försäljning mellan enheter i närheten när internet saknas.",
   "nma_motion": "Följ leveranser, resor och dina egna saker i vardagen.",
   "nma_mpay": "Ta emot kort, mobilpengar och andra betalningar via licensierade partner.",

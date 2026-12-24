@@ -36,6 +36,9 @@ FAMILIES = {
  "lynkmotion_sea":  ("LynkOmni Motion Sea", "LynkMotion Sea", MT, (0, 19, 69, 199), "movement", False),     # vessels
  "lynkmotion_air":  ("LynkOmni Motion Air", "LynkMotion Air", MT, (0, 29, 99, 299), "movement", False),     # aircraft and drones
  "lynkmap":      ("LynkOmni Maps", "LynkMap", MT, (0, 9, 29, 79), "movement", False),            # MAP (owner approved and locked 2026-12-24): per organisation, free for people, outside LynkSuite
+ "lynkmedix_care": ("LynkOmni Medix Care", "LynkMedix Care", MT, (0, 19, 59, 149), "people", False),            # MED (owner approved and locked 2026-12-24): per organisation, outside LynkSuite; patients and members never pay
+ "lynkmedix_cover": ("LynkOmni Medix Cover", "LynkMedix Cover", MT, (0, 19, 59, 149), "people", False),            # MED (owner approved and locked 2026-12-24): per organisation, outside LynkSuite; patients and members never pay
+ "lynkmedix_supply": ("LynkOmni Medix Supply", "LynkMedix Supply", MT, (0, 19, 59, 149), "people", False),            # MED (owner approved and locked 2026-12-24): per organisation, outside LynkSuite; patients and members never pay
  "lynktrace":    ("LynkOmni Trace", "LynkTrace", MT, (0, 9, 29, 79), "movement", False),         # order and delivery tracking
  "lynkguard":    ("LynkOmni Guard", "LynkGuard", MT, (0, 15, 49, 149), "movement", False),    # NEW UPDATE 1 (2026-11-10): vehicle and asset protection
  "lynksentry":   ("LynkOmni Sentry", "LynkSentry", MT, (0, 9, 29, 79), "movement", False),       # theft and incident alerts; safety alerts free for everyone
@@ -186,6 +189,16 @@ FEATURES = {
                 dict(alarm_desk_seats=25, monitoring_partner=True, control_room_wall=True)],
  # MAP (owner approved and locked 2026-12-24): agrees with catalog/map.v1.json plans; LOCKED by tests/test_price_lock.py. Maps, search, navigation, offline areas
  # and sharing are free for people, always; the map inside every other service costs nothing extra. None = unlimited.
+ # MED (owner approved and locked 2026-12-24): agrees with catalog/health.v1.json tiers; LOCKED by tests/test_price_lock.py. Warnings, offline work, history, cover checks,
+ # claims and appeals are on every tier; at a limit care goes on. None = not possible on Free.
+ "lynkmedix_care": [dict(visits_per_month=100, extra_1000_visits_cents=None, health_places=1, health_beds=0, extra_10_beds_cents=None, health_devices=1, listening_minutes=60, extra_1000_listening_minutes_cents=None),
+                    dict(visits_per_month=2000, extra_1000_visits_cents=300, health_places=2, health_beds=10, extra_10_beds_cents=500, health_devices=5, listening_minutes=600, extra_1000_listening_minutes_cents=500),
+                    dict(visits_per_month=10000, health_places=10, health_beds=60, health_devices=25, listening_minutes=3000),
+                    dict(visits_per_month=50000, health_places=None, health_beds=500, health_devices=None, listening_minutes=10000)],
+ "lynkmedix_cover": [dict(members=100, extra_1000_members_cents=None, claims_per_month=100, extra_claim_cents=None, deeper_reports=False),
+                     dict(members=1000, extra_1000_members_cents=1000, claims_per_month=1000, extra_claim_cents=5),
+                     dict(members=10000, claims_per_month=5000, deeper_reports=True), dict(members=50000, claims_per_month=20000)],
+ "lynkmedix_supply": [dict(orders_per_month=20, agreed_prices=False, own_system_connection=False), dict(orders_per_month=500, agreed_prices=True), dict(orders_per_month=5000, own_system_connection="read"), dict(orders_per_month=50000, own_system_connection="full")],
  "lynkmap": [dict(map_people=3, map_places=250, delivery_areas=1, offline_countries=0, map_own_place=True, map_sharing=True, map_team_routes=False, map_area_prices=False, map_sales_heat_reach=False, map_many_stops=False, map_on_website=False, map_pin_colour=False, map_inside_buildings=False, map_files_api=False, map_roles_records=False),
              dict(map_people=10, map_places=2500, delivery_areas=25, offline_countries=1, map_team_routes=True, map_area_prices=True),
              dict(map_people=50, map_places=25000, delivery_areas=500, offline_countries=5, map_sales_heat_reach=True, map_many_stops=True, map_on_website=True, map_pin_colour=True),

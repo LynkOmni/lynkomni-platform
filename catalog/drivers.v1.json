@@ -973,6 +973,19 @@
    "tag",
    "barcode_scanner",
    "receipt_printer"
+  ],
+  "lynkmedix_care": [
+   "barcode_scanner",
+   "label_printer",
+   "receipt_printer",
+   "camera"
+  ],
+  "lynkmedix_cover": [
+   "barcode_scanner"
+  ],
+  "lynkmedix_supply": [
+   "barcode_scanner",
+   "label_printer"
   ]
  },
  "planned_services": {

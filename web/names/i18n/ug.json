@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "0b9951a7e8389d29e95a0ea42c1d702e0b3eb8df3f783832d0ba1d72a099348c",
  "texts": {
   "nm_academy": "دەرسلەر ۋە تەربىيىلەش",
   "nm_acc": "بوغالتىرىيە",
@@ -52,6 +52,7 @@
   "nm_letter": "خەۋەرنامە",
   "nm_map": "خەرىتە ۋە يول كۆرسىتىش",
   "nm_market": "بازار",
+  "nm_medix": "ساغلاملىق",
   "nm_mesh": "تورسىز يەتكۈزگۈچ",
   "nm_mobile": "تېلېفون",
   "nm_motion": "كۈندىلىك ئىز قوغلاش",

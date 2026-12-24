@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "0b9951a7e8389d29e95a0ea42c1d702e0b3eb8df3f783832d0ba1d72a099348c",
  "texts": {
   "nm_academy": "படிப்புகள் மற்றும் பயிற்சி",
   "nm_acc": "கணக்கியல்",
@@ -52,6 +52,7 @@
   "nm_letter": "செய்திமடல்",
   "nm_map": "வரைபடங்களும் வழிகளும்",
   "nm_market": "சந்தை",
+  "nm_medix": "சுகாதாரம்",
   "nm_mesh": "ஆஃப்லைன் ரிலே",
   "nm_mobile": "தொலைபேசி",
   "nm_motion": "தினசரி கண்காணிப்பு",

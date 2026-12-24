@@ -1223,6 +1223,30 @@
    "side": "external"
   },
   {
+   "address": "/health",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply",
+   "side": "internal"
+  },
+  {
+   "address": "/external/health",
+   "side": "external"
+  },
+  {
+   "address": "/external/health/cover",
+   "side": "external"
+  },
+  {
+   "address": "/external/health/supply",
+   "side": "external"
+  },
+  {
    "address": "/guard/rounds",
    "side": "internal"
   },
@@ -2533,6 +2557,30 @@
    "kind": "mirrored"
   },
   {
+   "path": "/health",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/health/cover",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/health/supply",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/health",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/health/cover",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/health/supply",
+   "kind": "mirrored"
+  },
+  {
    "path": "/guard/rounds",
    "kind": "workspace_only"
   },
@@ -2973,6 +3021,18 @@
   {
    "workspace": "/map",
    "storefront": "/external/map"
+  },
+  {
+   "workspace": "/health",
+   "storefront": "/external/health"
+  },
+  {
+   "workspace": "/health/cover",
+   "storefront": "/external/health/cover"
+  },
+  {
+   "workspace": "/health/supply",
+   "storefront": "/external/health/supply"
   }
  ]
 }

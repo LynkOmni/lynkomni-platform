@@ -1903,6 +1903,66 @@
     "onboarding"
    ],
    "budget_kb": 12
+  },
+  {
+   "id": "product-medix-care",
+   "kind": "illustration",
+   "scene": "medix_care",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark",
+    "contrast-light",
+    "contrast-dark"
+   ],
+   "alt": "A clipboard with a pulse line beside a round cross",
+   "purpose": "Empty state, feature header and onboarding for LynkMedix Care",
+   "used_in": [
+    "empty-state",
+    "feature-header",
+    "onboarding"
+   ],
+   "budget_kb": 12
+  },
+  {
+   "id": "product-medix-cover",
+   "kind": "illustration",
+   "scene": "medix_cover",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark",
+    "contrast-light",
+    "contrast-dark"
+   ],
+   "alt": "An umbrella over a member card, with an arrow coming in from each side",
+   "purpose": "Empty state, feature header and onboarding for LynkMedix Cover",
+   "used_in": [
+    "empty-state",
+    "feature-header",
+    "onboarding"
+   ],
+   "budget_kb": 12
+  },
+  {
+   "id": "product-medix-supply",
+   "kind": "illustration",
+   "scene": "medix_supply",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark",
+    "contrast-light",
+    "contrast-dark"
+   ],
+   "alt": "A box with a tick on its label, and a medicine bottle and a capsule above it",
+   "purpose": "Empty state, feature header and onboarding for LynkMedix Supply",
+   "used_in": [
+    "empty-state",
+    "feature-header",
+    "onboarding"
+   ],
+   "budget_kb": 12
   }
  ]
 }

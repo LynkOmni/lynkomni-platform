@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "0b9951a7e8389d29e95a0ea42c1d702e0b3eb8df3f783832d0ba1d72a099348c",
  "texts": {
   "nm_academy": "コースと研修",
   "nm_acc": "会計",
@@ -52,6 +52,7 @@
   "nm_letter": "ニュースレター",
   "nm_map": "地図と道案内",
   "nm_market": "マーケットプレイス",
+  "nm_medix": "医療",
   "nm_mesh": "オフライン中継",
   "nm_mobile": "電話",
   "nm_motion": "毎日の追跡",

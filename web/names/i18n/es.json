@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "0b9951a7e8389d29e95a0ea42c1d702e0b3eb8df3f783832d0ba1d72a099348c",
  "texts": {
   "nm_academy": "Cursos y formación",
   "nm_acc": "Contabilidad",
@@ -52,6 +52,7 @@
   "nm_letter": "Boletín",
   "nm_map": "Mapas e indicaciones",
   "nm_market": "Mercado en línea",
+  "nm_medix": "Salud",
   "nm_mesh": "Relevo sin conexión",
   "nm_mobile": "Teléfono",
   "nm_motion": "Seguimiento diario",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "0b9951a7e8389d29e95a0ea42c1d702e0b3eb8df3f783832d0ba1d72a099348c",
  "texts": {
   "nm_academy": "Курсеви и обука",
   "nm_acc": "Рачуноводство",
@@ -52,6 +52,7 @@
   "nm_letter": "Билтен",
   "nm_map": "Мапе и путање",
   "nm_market": "Пијаца",
+  "nm_medix": "Здравље",
   "nm_mesh": "Релеј без интернета",
   "nm_mobile": "Телефон",
   "nm_motion": "Свакодневно праћење",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "7b4854ca68f32d1fe2980500106ac4066ba6bee427c36b6d323e6b398880758a",
  "texts": {
   "nma_academy": "Ṣẹ̀dá kí o sì kọ́ ẹ̀kọ́, pẹ̀lú àwọn ìdánilẹ́kọ̀ọ́ àti ìwé ẹ̀rí.",
   "nma_acc": "Jẹ́ kí ìwé owó, ìnáwó àti ìjábọ̀ rẹ wà létòlétò.",
@@ -43,6 +43,7 @@
   "nma_letter": "Ìròyìn tuntun nípa ọjà, ìmọ̀ràn àti ìròyìn LynkOmni nípasẹ̀ ímeèlì, nígbà tí o bá béèrè nìkan.",
   "nma_map": "Wá ibi, gba ìtọ́sọ́nà kí o sì ya agbègbè ìfijíṣẹ́, kódà láìsí íńtánẹ́ẹ̀tì.",
   "nma_market": "Wá kí o sì rà láti gbogbo Storefront: àwọn ṣọ́ọ̀bù, olùtajà àti olùpèsè ní ibì kan.",
+  "nma_medix": "Àkọsílẹ̀ àwọn aláìsàn fún àwọn ilé ìwòsàn kékeré, ilé ìtajà oògùn, yàrá àyẹ̀wò àti ilé ìwòsàn ńlá.",
   "nma_mesh": "Ń gbé títà láàrin àwọn ẹ̀rọ tó wà nítòsí nígbà tí kò sí íńtánẹ́ẹ̀tì.",
   "nma_motion": "Tẹ̀lé ìfijíṣẹ́, ìrìn-àjò àti àwọn nǹkan tìrẹ lójoojúmọ́.",
   "nma_mpay": "Gba káàdì, owó alágbèéká àti ìsanwó mìíràn nípasẹ̀ àwọn alábàáṣiṣẹ́pọ̀ tó ní ìwé àṣẹ.",

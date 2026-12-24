@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "7b4854ca68f32d1fe2980500106ac4066ba6bee427c36b6d323e6b398880758a",
  "texts": {
   "nma_academy": "Erstellen und belegen Sie Kurse mit Lektionen und Zertifikaten.",
   "nma_acc": "Halten Sie Bücher, Ausgaben und Berichte in Ordnung.",
@@ -43,6 +43,7 @@
   "nma_letter": "Produktneuheiten, Tipps und LynkOmni-Neuigkeiten per E-Mail, nur wenn Sie es wünschen.",
   "nma_map": "Orte finden, Wege anzeigen und Liefergebiete zeichnen, auch ohne Internet.",
   "nma_market": "Finden und kaufen Sie bei jedem Storefront: Shops, Verkäufer und Lieferanten an einem Ort.",
+  "nma_medix": "Patientenakten für Praxen, Apotheken, Labore und Krankenhäuser.",
   "nma_mesh": "Gibt Verkäufe an Geräte in der Nähe weiter, wenn es kein Internet gibt.",
   "nma_motion": "Verfolgen Sie Lieferungen, Fahrten und Ihre eigenen Dinge im Alltag.",
   "nma_mpay": "Nehmen Sie Karten, Mobile Money und andere Zahlungen über lizenzierte Partner an.",

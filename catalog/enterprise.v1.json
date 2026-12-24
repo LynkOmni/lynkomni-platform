@@ -37,7 +37,8 @@
   "ops",
   "suite",
   "check",
-  "map"
+  "map",
+  "health"
  ],
  "permissions": [
   "view",
@@ -367,6 +368,14 @@
      "post",
      "export",
      "admin"
+    ],
+    "health": [
+     "view",
+     "prepare",
+     "approve",
+     "post",
+     "export",
+     "admin"
     ]
    },
    "manager": {
@@ -540,6 +549,11 @@
      "approve"
     ],
     "map": [
+     "view",
+     "prepare",
+     "approve"
+    ],
+    "health": [
      "view",
      "prepare",
      "approve"
@@ -1065,6 +1079,9 @@
   "lynkops": "ops",
   "lynksuite": "suite",
   "lynkcheck": "check",
-  "lynkmap": "map"
+  "lynkmap": "map",
+  "lynkmedix_care": "health",
+  "lynkmedix_cover": "health",
+  "lynkmedix_supply": "health"
  }
 }

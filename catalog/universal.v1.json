@@ -44,7 +44,10 @@
   "lynkcctv": "9",
   "lynkgate": "9",
   "lynkcheck": "7",
-  "lynkmap": "7B"
+  "lynkmap": "7B",
+  "lynkmedix_care": "9C",
+  "lynkmedix_cover": "9C",
+  "lynkmedix_supply": "9C"
  },
  "home_sections_note": "The section where the family is finished; a rule not yet met is due there (or in the section being built now, if that is later). LynkAttend, LynkQueue and LynkSurvey were finished in the locked section 3B, so anything still missing for them is a section 4 leftover.",
  "bundles": [
@@ -391,7 +394,10 @@
    "lynkacademy": "Learning places used by children never carry ads",
    "lynkgrow": "Growth tools sell the merchant's own offers; no third-party ad places",
    "lynkbet": "Betting is never advertised and LynkBet screens never carry ads (catalog/ads.v1.json blocks gambling)",
-   "lynkcheck": "Checks and their results: no ad places; check data is never used for advertising (blueprint 117.20)"
+   "lynkcheck": "Checks and their results: no ad places; check data is never used for advertising (blueprint 117.20)",
+   "lynkmedix_care": "Health: no ad places, ever; health data is never used for advertising (owner, 24 December 2026)",
+   "lynkmedix_cover": "Health: no ad places, ever; health data is never used for advertising (owner, 24 December 2026)",
+   "lynkmedix_supply": "Health: no ad places, ever; health data is never used for advertising (owner, 24 December 2026)"
   },
   "cash": {
    "lynkacc": "Records money; it does not take it in person",
@@ -548,6 +554,15 @@
   "storefront": [
    "market",
    "orders"
+  ],
+  "lynkmedix_care": [
+   "health"
+  ],
+  "lynkmedix_cover": [
+   "health"
+  ],
+  "lynkmedix_supply": [
+   "health"
   ]
  },
  "areas_note": "Which areas of the LynkAssist register (catalog/assist.v1.json) and the message register (catalog/messages.v1.json) belong to each family. A family with no area here has its LynkAssist skills and messages due in its home section; its build adds the area here and its entries there.",

@@ -1512,6 +1512,56 @@
    "old_names": []
   },
   {
+   "url": "https://lynkomni.com/health",
+   "kind": "product",
+   "title_key": "seo_title_www-health",
+   "description_key": "seo_desc_www-health",
+   "breadcrumb": [
+    "/",
+    "/health"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built",
+   "name": "LynkMedix",
+   "plain_key": "nm_medix",
+   "old_names": []
+  },
+  {
+   "url": "https://lynkomni.com/health/cover",
+   "kind": "product",
+   "title_key": "seo_title_www-health-cover",
+   "description_key": "seo_desc_www-health-cover",
+   "breadcrumb": [
+    "/",
+    "/health",
+    "/health/cover"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built",
+   "name": "LynkMedix",
+   "plain_key": "nm_medix",
+   "old_names": []
+  },
+  {
+   "url": "https://lynkomni.com/health/supply",
+   "kind": "product",
+   "title_key": "seo_title_www-health-supply",
+   "description_key": "seo_desc_www-health-supply",
+   "breadcrumb": [
+    "/",
+    "/health",
+    "/health/supply"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built",
+   "name": "LynkMedix",
+   "plain_key": "nm_medix",
+   "old_names": []
+  },
+  {
    "url": "https://lynkomni.com/ads/policy",
    "kind": "page",
    "title_key": "seo_title_www-ads-policy",
@@ -1637,6 +1687,19 @@
    "breadcrumb": [
     "/{username}",
     "/{username}/map"
+   ],
+   "langs": "all",
+   "build_section": 7,
+   "status": "planned"
+  },
+  {
+   "url": "https://shop.lynkomni.com/{username}/health",
+   "kind": "site",
+   "title_key": "seo_title_shop-username-health",
+   "description_key": "seo_desc_shop-username-health",
+   "breadcrumb": [
+    "/{username}",
+    "/{username}/health"
    ],
    "langs": "all",
    "build_section": 7,

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "7b4854ca68f32d1fe2980500106ac4066ba6bee427c36b6d323e6b398880758a",
  "texts": {
   "nma_academy": "Gumawa at kumuha ng kurso, may aralin at sertipiko.",
   "nma_acc": "Panatilihing maayos ang iyong libro, gastos at ulat.",
@@ -43,6 +43,7 @@
   "nma_letter": "Mga update sa produkto, tip at balita ng LynkOmni sa email, kapag hiniling mo lang.",
   "nma_map": "Maghanap ng lugar, kumuha ng direksyon at gumuhit ng mga lugar ng paghahatid, kahit walang internet.",
   "nma_market": "Maghanap at bumili mula sa bawat Storefront: mga tindahan, nagbebenta at supplier sa iisang lugar.",
+  "nma_medix": "Mga rekord ng pasyente para sa mga klinika, botika, laboratoryo at ospital.",
   "nma_mesh": "Ipinapasa ang benta sa mga kalapit na device kapag walang internet.",
   "nma_motion": "Sundan ang delivery, biyahe at sarili mong gamit bawat araw.",
   "nma_mpay": "Tumanggap ng card, mobile money at iba pang bayad sa mga lisensyadong partner.",

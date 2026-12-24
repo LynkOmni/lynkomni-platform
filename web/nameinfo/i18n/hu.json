@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "7b4854ca68f32d1fe2980500106ac4066ba6bee427c36b6d323e6b398880758a",
  "texts": {
   "nma_academy": "Hozz létre és végezz el tanfolyamokat leckékkel és tanúsítványokkal.",
   "nma_acc": "Tartsd rendben a könyvelést, a kiadásokat és a jelentéseket.",
@@ -43,6 +43,7 @@
   "nma_letter": "Termékhírek, tippek és LynkOmni hírek e-mailben, csak ha kéred.",
   "nma_map": "Találjon helyeket, kérjen útvonalat, és rajzoljon kiszállítási területeket, internet nélkül is.",
   "nma_market": "Találj és vásárolj minden kirakatból: üzletek, eladók és beszállítók egy helyen.",
+  "nma_medix": "Betegkartonok rendelőknek, gyógyszertáraknak, laboroknak és kórházaknak.",
   "nma_mesh": "Internet nélkül továbbítja az eladásokat a közeli eszközök között.",
   "nma_motion": "Kövesd a szállításokat, utakat és a saját dolgaidat nap mint nap.",
   "nma_mpay": "Fogadj kártyás, mobilpénzes és más fizetéseket engedélyes partnereken keresztül.",

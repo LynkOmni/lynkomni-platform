@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "7b4854ca68f32d1fe2980500106ac4066ba6bee427c36b6d323e6b398880758a",
  "texts": {
   "nma_academy": "Twórz kursy i ucz się z lekcjami i certyfikatami.",
   "nma_acc": "Utrzymuj porządek w księgach, wydatkach i raportach.",
@@ -43,6 +43,7 @@
   "nma_letter": "Nowości o produktach, porady i wiadomości LynkOmni e-mailem, tylko na Twoją prośbę.",
   "nma_map": "Znajduj miejsca, sprawdzaj trasy i rysuj strefy dostaw, także bez internetu.",
   "nma_market": "Znajdź i kupuj w każdym Storefront: sklepy, sprzedawcy i dostawcy w jednym miejscu.",
+  "nma_medix": "Kartoteki pacjentów dla przychodni, aptek, laboratoriów i szpitali.",
   "nma_mesh": "Przekazuje sprzedaż między pobliskimi urządzeniami, gdy nie ma internetu.",
   "nma_motion": "Śledź dostawy, podróże i własne rzeczy na co dzień.",
   "nma_mpay": "Przyjmuj karty, pieniądze mobilne i inne płatności przez licencjonowanych partnerów.",

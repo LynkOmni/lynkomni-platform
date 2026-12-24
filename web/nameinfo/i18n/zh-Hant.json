@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "7b4854ca68f32d1fe2980500106ac4066ba6bee427c36b6d323e6b398880758a",
  "texts": {
   "nma_academy": "建立和學習課程，含課堂和證書。",
   "nma_acc": "把帳本、開支和報表整理得井井有條。",
@@ -43,6 +43,7 @@
   "nma_letter": "產品更新、實用技巧和 LynkOmni 新聞，透過電子郵件寄送，僅在您訂閱時。",
   "nma_map": "尋找地點、取得路線並繪製配送區域，沒有網路也能用。",
   "nma_market": "在每個 Storefront 查找和購買：商店、賣家和供應商匯聚一處。",
+  "nma_medix": "為診所、藥局、檢驗室和醫院提供的病患紀錄。",
   "nma_mesh": "沒有網路時，在附近裝置之間傳遞銷售紀錄。",
   "nma_motion": "每天追蹤配送、行程和你自己的物品。",
   "nma_mpay": "透過持牌合作夥伴收取信用卡、行動支付和其他付款。",

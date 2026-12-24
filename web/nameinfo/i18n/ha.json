@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "7b4854ca68f32d1fe2980500106ac4066ba6bee427c36b6d323e6b398880758a",
  "texts": {
   "nma_academy": "Ƙirƙira ka ɗauki kwasa-kwasai, da darussa da takardun shaida.",
   "nma_acc": "Ka riƙe littattafanka, kuɗaɗen da ka kashe da rahotanni cikin tsari.",
@@ -43,6 +43,7 @@
   "nma_letter": "Sabbin bayanan kayayyaki, shawarwari da labaran LynkOmni ta imel, sai lokacin da ka nema.",
   "nma_map": "Nemo wurare, sami kwatancen hanya kuma zana yankunan kai kaya, ko babu intanet.",
   "nma_market": "Nemo kuma saya daga kowane Storefront: shaguna, masu sayarwa da masu kawo kaya a wuri ɗaya.",
+  "nma_medix": "Bayanan marasa lafiya na asibitoci, kantunan magani, dakunan gwaji da manyan asibitoci.",
   "nma_mesh": "Yana isar da ciniki tsakanin na'urori na kusa idan babu intanet.",
   "nma_motion": "Bibiyi isarwa, tafiyoyi da kayanka kowace rana.",
   "nma_mpay": "Karɓi kati, kuɗin waya da sauran biya ta hannun abokan hulɗa masu lasisi.",

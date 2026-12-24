@@ -34,6 +34,10 @@ LOCKED_PRICES = {
     "lynkcheck": (0, 9, 29, 79),
     # MAP, owner approved and locked 2026-12-24: LynkMap per organisation, free for people, outside LynkSuite
     "lynkmap": (0, 9, 29, 79),
+    # MED, owner approved and locked 2026-12-24: LynkMedix per organisation; patients and insurance members never pay
+    "lynkmedix_care": (0, 19, 59, 149),
+    "lynkmedix_cover": (0, 19, 59, 149),
+    "lynkmedix_supply": (0, 19, 59, 149),
 }
 # Section 4 part 1b (owner approved 2026-11-18): what each tier includes, every extra, the levels, the fees and the bundles.
 LOCKED_NEW_FAMILIES = {
@@ -269,6 +273,19 @@ class CheckLock(unittest.TestCase):
     def test_lynkcheck_is_its_own_family_outside_lynksuite_and_never_an_engine(self):
         self.assertIn("lynkcheck", billing.FAMILIES); self.assertNotIn("lynkcheck", billing.SUITE_MEMBERS); self.assertNotIn("lynkcheck", billing.ENGINES)
         self.assertEqual(billing.FAMILIES["lynkcheck"][1], "LynkCheck")
+
+# MED (owner approved and locked 2026-12-24): what each LynkMedix tier includes, the same numbers as its register.
+class MedLock(unittest.TestCase):
+    def test_lynkmedix_tiers_are_locked_and_agree_with_the_register(self):
+        reg = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "health.v1.json"), encoding="utf-8"))["tiers"]
+        for fam, key, want in (("care", "visits_per_month", (100, 2000, 10000, 50000)), ("cover", "members", (100, 1000, 10000, 50000)), ("cover", "claims_per_month", (100, 1000, 5000, 20000)), ("supply", "orders_per_month", (20, 500, 5000, 50000))):
+            self.assertEqual(tuple(t[key] for t in billing.FEATURES["lynkmedix_" + fam]), want)
+            r = reg["cover"]["claims"] if key == "claims_per_month" else reg[fam]
+            self.assertEqual(tuple(r[t] for t in billing.MT), want)
+            self.assertNotIn("lynkmedix_" + fam, billing.SUITE_MEMBERS)
+        C, V = billing.FEATURES["lynkmedix_care"], billing.FEATURES["lynkmedix_cover"]
+        self.assertEqual((C[1]["extra_1000_visits_cents"], C[1]["extra_10_beds_cents"], C[1]["extra_1000_listening_minutes_cents"], V[1]["extra_1000_members_cents"], V[1]["extra_claim_cents"]), (300, 500, 500, 1000, 5))
+
 
 # MAP (owner approved and locked 2026-12-24): what each LynkMap tier includes. None = unlimited.
 LOCKED_MAP = {"map_people": (3, 10, 50, 250), "map_places": (250, 2500, 25000, 250000), "delivery_areas": (1, 25, 500, None), "offline_countries": (0, 1, 5, None)}

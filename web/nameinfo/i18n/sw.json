@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "7b4854ca68f32d1fe2980500106ac4066ba6bee427c36b6d323e6b398880758a",
  "texts": {
   "nma_academy": "Unda na soma kozi, zenye masomo na vyeti.",
   "nma_acc": "Weka hesabu, matumizi na ripoti zako katika mpangilio.",
@@ -43,6 +43,7 @@
   "nma_letter": "Habari mpya za bidhaa, vidokezo na habari za LynkOmni kwa barua pepe, ukiomba tu.",
   "nma_map": "Tafuta mahali, pata maelekezo na chora maeneo ya usafirishaji, hata bila intaneti.",
   "nma_market": "Tafuta na ununue kutoka kila Storefront: maduka, wauzaji na wasambazaji mahali pamoja.",
+  "nma_medix": "Rekodi za wagonjwa kwa kliniki, maduka ya dawa, maabara na hospitali.",
   "nma_mesh": "Hupitisha mauzo kati ya vifaa vilivyo karibu wakati hakuna intaneti.",
   "nma_motion": "Fuatilia usafirishaji, safari na vitu vyako kila siku.",
   "nma_mpay": "Pokea kadi, pesa za simu na malipo mengine kupitia washirika wenye leseni.",

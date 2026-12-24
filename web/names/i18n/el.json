@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "0b9951a7e8389d29e95a0ea42c1d702e0b3eb8df3f783832d0ba1d72a099348c",
  "texts": {
   "nm_academy": "Μαθήματα και εκπαίδευση",
   "nm_acc": "Λογιστική",
@@ -52,6 +52,7 @@
   "nm_letter": "Ενημερωτικό δελτίο",
   "nm_map": "Χάρτες και οδηγίες",
   "nm_market": "Αγορά",
+  "nm_medix": "Υγεία",
   "nm_mesh": "Αναμεταδότης χωρίς internet",
   "nm_mobile": "Τηλέφωνο",
   "nm_motion": "Καθημερινή παρακολούθηση",

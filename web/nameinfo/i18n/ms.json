@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "7b4854ca68f32d1fe2980500106ac4066ba6bee427c36b6d323e6b398880758a",
  "texts": {
   "nma_academy": "Cipta dan ikuti kursus, dengan pelajaran dan sijil.",
   "nma_acc": "Pastikan akaun, perbelanjaan dan laporan anda teratur.",
@@ -43,6 +43,7 @@
   "nma_letter": "Kemas kini produk, petua dan berita LynkOmni melalui e-mel, hanya jika anda minta.",
   "nma_map": "Cari tempat, dapatkan arah dan lukis kawasan penghantaran, walaupun tanpa internet.",
   "nma_market": "Cari dan beli daripada setiap Storefront: kedai, penjual dan pembekal di satu tempat.",
+  "nma_medix": "Rekod pesakit untuk klinik, farmasi, makmal dan hospital.",
   "nma_mesh": "Menyalurkan jualan antara peranti berdekatan apabila tiada internet.",
   "nma_motion": "Ikuti penghantaran, perjalanan dan barang anda sendiri setiap hari.",
   "nma_mpay": "Terima kad, wang mudah alih dan bayaran lain melalui rakan kongsi berlesen.",

@@ -172,7 +172,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -265,7 +266,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -347,7 +349,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -429,7 +432,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -511,7 +515,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -593,7 +598,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -675,7 +681,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -757,7 +764,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -839,7 +847,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -921,7 +930,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -1037,7 +1047,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -1119,7 +1130,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -1201,7 +1213,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -1283,7 +1296,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -1365,7 +1379,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -1447,7 +1462,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -1529,7 +1545,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -1611,7 +1628,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -1693,7 +1711,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -1817,7 +1836,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -1910,7 +1930,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -2003,7 +2024,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -2085,7 +2107,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -2167,7 +2190,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -2249,7 +2273,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -2331,7 +2356,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -2413,7 +2439,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -2495,7 +2522,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -2577,7 +2605,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -2672,7 +2701,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -2754,7 +2784,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -2836,7 +2867,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -2918,7 +2950,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -3000,7 +3033,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -3082,7 +3116,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -3164,7 +3199,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -3246,7 +3282,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -3328,7 +3365,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -3410,7 +3448,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -3492,7 +3531,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -3574,7 +3614,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -3656,7 +3697,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -3738,7 +3780,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -3820,7 +3863,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -3913,7 +3957,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -4037,7 +4082,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -4119,7 +4165,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -4201,7 +4248,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -4283,7 +4331,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -4376,7 +4425,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -4458,7 +4508,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -4540,7 +4591,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -4622,7 +4674,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -4704,7 +4757,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -4786,7 +4840,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -4868,7 +4923,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -4950,7 +5006,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -5032,7 +5089,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -5114,7 +5172,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -5196,7 +5255,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -5430,7 +5490,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -5512,7 +5573,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -5594,7 +5656,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -5676,7 +5739,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -5758,7 +5822,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -5840,7 +5905,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -5922,7 +5988,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -6004,7 +6071,8 @@
     "/voting",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -6112,7 +6180,8 @@
     "/trust",
     "/check",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -6194,7 +6263,8 @@
     "/trust",
     "/voting",
     "/verify",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -6276,7 +6346,8 @@
     "/trust",
     "/voting",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -6358,7 +6429,117 @@
     "/trust",
     "/voting",
     "/check",
-    "/verify"
+    "/verify",
+    "/health"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/health",
+   "trail": [
+    "/",
+    "/health"
+   ],
+   "up": "/",
+   "siblings": [
+    "/about",
+    "/academy",
+    "/accounting",
+    "/ads",
+    "/agents",
+    "/analytics",
+    "/assistant",
+    "/attendance",
+    "/betting",
+    "/blog",
+    "/booking",
+    "/brand",
+    "/cards",
+    "/careers",
+    "/cctv",
+    "/chat",
+    "/contact",
+    "/crm",
+    "/developers",
+    "/download",
+    "/enterprise",
+    "/essential",
+    "/exchange",
+    "/faq",
+    "/feedback",
+    "/files",
+    "/gate",
+    "/guard",
+    "/hardware",
+    "/how-it-works",
+    "/hr",
+    "/investors",
+    "/invoicing",
+    "/jobs",
+    "/legal/accessibility",
+    "/legal/compliance",
+    "/legal/cookies",
+    "/legal/copyright",
+    "/legal/law-enforcement",
+    "/legal/privacy",
+    "/legal/terms",
+    "/loyalty",
+    "/marketing",
+    "/marketplace",
+    "/motion",
+    "/names",
+    "/newsroom",
+    "/ops",
+    "/partners",
+    "/payments",
+    "/pos",
+    "/pricing",
+    "/project",
+    "/property",
+    "/protection",
+    "/queue",
+    "/roadmap",
+    "/safety",
+    "/school",
+    "/solutions",
+    "/start",
+    "/stock",
+    "/suite",
+    "/suppliers",
+    "/support",
+    "/survey",
+    "/tracking",
+    "/trust",
+    "/voting",
+    "/check",
+    "/verify",
+    "/map"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/health/cover",
+   "trail": [
+    "/",
+    "/health",
+    "/health/cover"
+   ],
+   "up": "/health",
+   "siblings": [
+    "/health/supply"
+   ]
+  },
+  {
+   "host": "lynkomni.com",
+   "path": "/health/supply",
+   "trail": [
+    "/",
+    "/health",
+    "/health/supply"
+   ],
+   "up": "/health",
+   "siblings": [
+    "/health/cover"
    ]
   },
   {
@@ -6433,7 +6614,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -6510,7 +6692,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -6587,7 +6770,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -6638,7 +6822,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -6689,7 +6874,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -6802,7 +6988,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -6896,7 +7083,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -7009,7 +7197,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -7086,7 +7275,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -7414,7 +7604,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -7476,7 +7667,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -7527,7 +7719,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -7704,7 +7897,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -7766,7 +7960,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -7817,7 +8012,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -7894,7 +8090,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -7945,7 +8142,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -8185,7 +8383,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -8236,7 +8435,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -8543,7 +8743,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -8595,7 +8796,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -8647,7 +8849,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -8713,7 +8916,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -8765,7 +8969,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -8817,7 +9022,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -8869,7 +9075,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -8931,7 +9138,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -9009,7 +9217,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -9087,7 +9296,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -9181,7 +9391,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -9233,7 +9444,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -9296,7 +9508,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -9359,7 +9572,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -9503,7 +9717,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -9555,7 +9770,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -9633,7 +9849,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -9685,7 +9902,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -9983,7 +10201,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -10069,7 +10288,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -10120,7 +10340,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -10275,7 +10496,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -10536,7 +10758,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -10587,7 +10810,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -10729,7 +10953,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -10885,7 +11110,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -11147,7 +11373,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -11199,7 +11426,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -11261,7 +11489,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -11592,7 +11821,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -11920,7 +12150,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -12168,7 +12399,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -12246,7 +12478,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -12326,7 +12559,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -12667,7 +12901,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -12719,7 +12954,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -12771,7 +13007,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -12822,7 +13059,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -12874,7 +13112,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -12925,7 +13164,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -12977,7 +13217,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -13028,7 +13269,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -13080,7 +13322,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -13131,7 +13374,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -13183,7 +13427,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -13234,7 +13479,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -13286,7 +13532,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -13337,7 +13584,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -13389,7 +13637,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -13440,7 +13689,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -13492,7 +13742,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -13543,7 +13794,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -13595,7 +13847,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -14242,7 +14495,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -14293,7 +14547,8 @@
     "/essential",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -14345,7 +14600,8 @@
     "/external/gate",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -14397,7 +14653,8 @@
     "/external/cctv",
     "/external/developers",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -14448,7 +14705,8 @@
     "/gate",
     "/developers",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -14499,7 +14757,8 @@
     "/gate",
     "/essential",
     "/check",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -14551,7 +14810,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/check",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -14714,7 +14974,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/map"
+    "/map",
+    "/health"
    ]
   },
   {
@@ -14766,7 +15027,8 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/map"
+    "/external/map",
+    "/external/health"
    ]
   },
   {
@@ -14817,7 +15079,8 @@
     "/gate",
     "/essential",
     "/developers",
-    "/check"
+    "/check",
+    "/health"
    ]
   },
   {
@@ -14869,7 +15132,165 @@
     "/external/cctv",
     "/external/gate",
     "/external/developers",
-    "/external/check"
+    "/external/check",
+    "/external/health"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health",
+   "trail": [
+    "/",
+    "/health"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check",
+    "/map"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/cover",
+   "trail": [
+    "/",
+    "/health",
+    "/health/cover"
+   ],
+   "up": "/health",
+   "siblings": [
+    "/health/supply"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/supply",
+   "trail": [
+    "/",
+    "/health",
+    "/health/supply"
+   ],
+   "up": "/health",
+   "siblings": [
+    "/health/cover"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/health",
+   "trail": [
+    "/external",
+    "/external/health"
+   ],
+   "up": "/external",
+   "siblings": [
+    "/external/business",
+    "/external/academy",
+    "/external/pos",
+    "/external/services",
+    "/external/stock/marketplace",
+    "/external/stock/purchase-orders",
+    "/external/stock/products/new",
+    "/external/accounting",
+    "/external/invoicing",
+    "/external/crm",
+    "/external/clients",
+    "/external/analytics",
+    "/external/chat",
+    "/external/deliveries",
+    "/external/cards",
+    "/external/marketing",
+    "/external/loyalty",
+    "/external/assistant",
+    "/external/stock/listings",
+    "/external/support",
+    "/external/tracking",
+    "/external/motion",
+    "/external/protection",
+    "/external/guard",
+    "/external/attendance",
+    "/external/queue",
+    "/external/survey",
+    "/external/exchange",
+    "/external/betting",
+    "/external/voting",
+    "/external/hr",
+    "/external/project",
+    "/external/school",
+    "/external/property",
+    "/external/files",
+    "/external/jobs",
+    "/external/booking",
+    "/external/cctv",
+    "/external/gate",
+    "/external/developers",
+    "/external/check",
+    "/external/map"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/health/cover",
+   "trail": [
+    "/external",
+    "/external/health",
+    "/external/health/cover"
+   ],
+   "up": "/external/health",
+   "siblings": [
+    "/external/health/supply"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/health/supply",
+   "trail": [
+    "/external",
+    "/external/health",
+    "/external/health/supply"
+   ],
+   "up": "/external/health",
+   "siblings": [
+    "/external/health/cover"
    ]
   },
   {
@@ -16975,7 +17396,8 @@
     "/{username}/queue",
     "/{username}/betting",
     "/{username}/check",
-    "/{username}/map"
+    "/{username}/map",
+    "/{username}/health"
    ]
   },
   {
@@ -17051,7 +17473,8 @@
     "/{username}/reviews",
     "/{username}/betting",
     "/{username}/check",
-    "/{username}/map"
+    "/{username}/map",
+    "/{username}/health"
    ]
   },
   {
@@ -17107,7 +17530,8 @@
     "/{username}/reviews",
     "/{username}/queue",
     "/{username}/check",
-    "/{username}/map"
+    "/{username}/map",
+    "/{username}/health"
    ]
   },
   {
@@ -17132,7 +17556,8 @@
     "/{username}/reviews",
     "/{username}/queue",
     "/{username}/betting",
-    "/{username}/map"
+    "/{username}/map",
+    "/{username}/health"
    ]
   },
   {
@@ -17147,7 +17572,24 @@
     "/{username}/reviews",
     "/{username}/queue",
     "/{username}/betting",
-    "/{username}/check"
+    "/{username}/check",
+    "/{username}/health"
+   ]
+  },
+  {
+   "host": "shop.lynkomni.com",
+   "path": "/{username}/health",
+   "trail": [
+    "/{username}",
+    "/{username}/health"
+   ],
+   "up": "/{username}",
+   "siblings": [
+    "/{username}/reviews",
+    "/{username}/queue",
+    "/{username}/betting",
+    "/{username}/check",
+    "/{username}/map"
    ]
   },
   {
@@ -31728,6 +32170,48 @@
     "source": "catalog/products.v1.json"
    },
    {
+    "id": "price-lynkmedix_care",
+    "topic": "price",
+    "q": "How much is LynkMedix Care?",
+    "a": "LynkMedix Care plans a month: Free $0, Plus $19, Pro $59, Max $149.",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmedix_care",
+    "topic": "how_to",
+    "q": "Where is LynkMedix Care?",
+    "a": "LynkMedix Care is described at lynkomni.com/health.",
+    "source": "catalog/products.v1.json"
+   },
+   {
+    "id": "price-lynkmedix_cover",
+    "topic": "price",
+    "q": "How much is LynkMedix Cover?",
+    "a": "LynkMedix Cover plans a month: Free $0, Plus $19, Pro $59, Max $149.",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmedix_cover",
+    "topic": "how_to",
+    "q": "Where is LynkMedix Cover?",
+    "a": "LynkMedix Cover is described at lynkomni.com/health/cover.",
+    "source": "catalog/products.v1.json"
+   },
+   {
+    "id": "price-lynkmedix_supply",
+    "topic": "price",
+    "q": "How much is LynkMedix Supply?",
+    "a": "LynkMedix Supply plans a month: Free $0, Plus $19, Pro $59, Max $149.",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmedix_supply",
+    "topic": "how_to",
+    "q": "Where is LynkMedix Supply?",
+    "a": "LynkMedix Supply is described at lynkomni.com/health/supply.",
+    "source": "catalog/products.v1.json"
+   },
+   {
     "id": "price-lynktrace",
     "topic": "price",
     "q": "How much is LynkTrace?",
@@ -32215,6 +32699,13 @@
     "topic": "how_to",
     "q": "What is LynkCheck?",
     "a": "LynkCheck (Check): Check people, businesses, documents, tickets and products in one place.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-medix",
+    "topic": "how_to",
+    "q": "What is LynkMedix?",
+    "a": "LynkMedix (Health): Patient records for clinics, pharmacies, laboratories and hospitals.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -33088,6 +33579,48 @@
     "source": "catalog/products.v1.json"
    },
    {
+    "id": "price-lynkmedix_care",
+    "topic": "price",
+    "q": "كم سعر LynkMedix Care؟",
+    "a": "خطط LynkMedix Care شهريًا: Free $0, Plus $19, Pro $59, Max $149.",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmedix_care",
+    "topic": "how_to",
+    "q": "أين أجد LynkMedix Care؟",
+    "a": "يُوصف LynkMedix Care في lynkomni.com/health.",
+    "source": "catalog/products.v1.json"
+   },
+   {
+    "id": "price-lynkmedix_cover",
+    "topic": "price",
+    "q": "كم سعر LynkMedix Cover؟",
+    "a": "خطط LynkMedix Cover شهريًا: Free $0, Plus $19, Pro $59, Max $149.",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmedix_cover",
+    "topic": "how_to",
+    "q": "أين أجد LynkMedix Cover؟",
+    "a": "يُوصف LynkMedix Cover في lynkomni.com/health/cover.",
+    "source": "catalog/products.v1.json"
+   },
+   {
+    "id": "price-lynkmedix_supply",
+    "topic": "price",
+    "q": "كم سعر LynkMedix Supply؟",
+    "a": "خطط LynkMedix Supply شهريًا: Free $0, Plus $19, Pro $59, Max $149.",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmedix_supply",
+    "topic": "how_to",
+    "q": "أين أجد LynkMedix Supply؟",
+    "a": "يُوصف LynkMedix Supply في lynkomni.com/health/supply.",
+    "source": "catalog/products.v1.json"
+   },
+   {
     "id": "price-lynktrace",
     "topic": "price",
     "q": "كم سعر LynkTrace؟",
@@ -33575,6 +34108,13 @@
     "topic": "how_to",
     "q": "ما هو LynkCheck؟",
     "a": "LynkCheck (التحقق): تحقَّق من الأشخاص والشركات والمستندات والتذاكر والمنتجات في مكان واحد.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-medix",
+    "topic": "how_to",
+    "q": "ما هو LynkMedix؟",
+    "a": "LynkMedix (الصحة): سجلات المرضى للعيادات والصيدليات والمختبرات والمستشفيات.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -34448,6 +34988,48 @@
     "source": "catalog/products.v1.json"
    },
    {
+    "id": "price-lynkmedix_care",
+    "topic": "price",
+    "q": "LynkMedix Careの料金はいくらですか？",
+    "a": "LynkMedix Careの月額プラン：Free $0, Plus $19, Pro $59, Max $149。",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmedix_care",
+    "topic": "how_to",
+    "q": "LynkMedix Careはどこにありますか？",
+    "a": "LynkMedix Careの説明はlynkomni.com/healthにあります。",
+    "source": "catalog/products.v1.json"
+   },
+   {
+    "id": "price-lynkmedix_cover",
+    "topic": "price",
+    "q": "LynkMedix Coverの料金はいくらですか？",
+    "a": "LynkMedix Coverの月額プラン：Free $0, Plus $19, Pro $59, Max $149。",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmedix_cover",
+    "topic": "how_to",
+    "q": "LynkMedix Coverはどこにありますか？",
+    "a": "LynkMedix Coverの説明はlynkomni.com/health/coverにあります。",
+    "source": "catalog/products.v1.json"
+   },
+   {
+    "id": "price-lynkmedix_supply",
+    "topic": "price",
+    "q": "LynkMedix Supplyの料金はいくらですか？",
+    "a": "LynkMedix Supplyの月額プラン：Free $0, Plus $19, Pro $59, Max $149。",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmedix_supply",
+    "topic": "how_to",
+    "q": "LynkMedix Supplyはどこにありますか？",
+    "a": "LynkMedix Supplyの説明はlynkomni.com/health/supplyにあります。",
+    "source": "catalog/products.v1.json"
+   },
+   {
     "id": "price-lynktrace",
     "topic": "price",
     "q": "LynkTraceの料金はいくらですか？",
@@ -34935,6 +35517,13 @@
     "topic": "how_to",
     "q": "LynkCheckとは何ですか？",
     "a": "LynkCheck（確認）：人、事業者、書類、チケット、商品を一か所で確認できます。",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-medix",
+    "topic": "how_to",
+    "q": "LynkMedixとは何ですか？",
+    "a": "LynkMedix（医療）：診療所、薬局、検査室、病院のための患者記録。",
     "source": "catalog/names.v1.json"
    },
    {
@@ -35808,6 +36397,48 @@
     "source": "catalog/products.v1.json"
    },
    {
+    "id": "price-lynkmedix_care",
+    "topic": "price",
+    "q": "Combien coûte LynkMedix Care ?",
+    "a": "Formules LynkMedix Care par mois : Free $0, Plus $19, Pro $59, Max $149.",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmedix_care",
+    "topic": "how_to",
+    "q": "Où trouver LynkMedix Care ?",
+    "a": "LynkMedix Care est présenté sur lynkomni.com/health.",
+    "source": "catalog/products.v1.json"
+   },
+   {
+    "id": "price-lynkmedix_cover",
+    "topic": "price",
+    "q": "Combien coûte LynkMedix Cover ?",
+    "a": "Formules LynkMedix Cover par mois : Free $0, Plus $19, Pro $59, Max $149.",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmedix_cover",
+    "topic": "how_to",
+    "q": "Où trouver LynkMedix Cover ?",
+    "a": "LynkMedix Cover est présenté sur lynkomni.com/health/cover.",
+    "source": "catalog/products.v1.json"
+   },
+   {
+    "id": "price-lynkmedix_supply",
+    "topic": "price",
+    "q": "Combien coûte LynkMedix Supply ?",
+    "a": "Formules LynkMedix Supply par mois : Free $0, Plus $19, Pro $59, Max $149.",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmedix_supply",
+    "topic": "how_to",
+    "q": "Où trouver LynkMedix Supply ?",
+    "a": "LynkMedix Supply est présenté sur lynkomni.com/health/supply.",
+    "source": "catalog/products.v1.json"
+   },
+   {
     "id": "price-lynktrace",
     "topic": "price",
     "q": "Combien coûte LynkTrace ?",
@@ -36295,6 +36926,13 @@
     "topic": "how_to",
     "q": "Qu'est-ce que LynkCheck ?",
     "a": "LynkCheck (Vérification) : Vérifiez des personnes, des entreprises, des documents, des billets et des produits au même endroit.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-medix",
+    "topic": "how_to",
+    "q": "Qu'est-ce que LynkMedix ?",
+    "a": "LynkMedix (Santé) : Dossiers des patients pour les cliniques, pharmacies, laboratoires et hôpitaux.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -37168,6 +37806,48 @@
     "source": "catalog/products.v1.json"
    },
    {
+    "id": "price-lynkmedix_care",
+    "topic": "price",
+    "q": "LynkMedix Care inagharimu kiasi gani?",
+    "a": "Mipango ya LynkMedix Care kwa mwezi: Free $0, Plus $19, Pro $59, Max $149.",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmedix_care",
+    "topic": "how_to",
+    "q": "LynkMedix Care iko wapi?",
+    "a": "LynkMedix Care imeelezwa kwenye lynkomni.com/health.",
+    "source": "catalog/products.v1.json"
+   },
+   {
+    "id": "price-lynkmedix_cover",
+    "topic": "price",
+    "q": "LynkMedix Cover inagharimu kiasi gani?",
+    "a": "Mipango ya LynkMedix Cover kwa mwezi: Free $0, Plus $19, Pro $59, Max $149.",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmedix_cover",
+    "topic": "how_to",
+    "q": "LynkMedix Cover iko wapi?",
+    "a": "LynkMedix Cover imeelezwa kwenye lynkomni.com/health/cover.",
+    "source": "catalog/products.v1.json"
+   },
+   {
+    "id": "price-lynkmedix_supply",
+    "topic": "price",
+    "q": "LynkMedix Supply inagharimu kiasi gani?",
+    "a": "Mipango ya LynkMedix Supply kwa mwezi: Free $0, Plus $19, Pro $59, Max $149.",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmedix_supply",
+    "topic": "how_to",
+    "q": "LynkMedix Supply iko wapi?",
+    "a": "LynkMedix Supply imeelezwa kwenye lynkomni.com/health/supply.",
+    "source": "catalog/products.v1.json"
+   },
+   {
     "id": "price-lynktrace",
     "topic": "price",
     "q": "LynkTrace inagharimu kiasi gani?",
@@ -37655,6 +38335,13 @@
     "topic": "how_to",
     "q": "LynkCheck ni nini?",
     "a": "LynkCheck (Uhakiki): Hakiki watu, biashara, hati, tiketi na bidhaa mahali pamoja.",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-medix",
+    "topic": "how_to",
+    "q": "LynkMedix ni nini?",
+    "a": "LynkMedix (Afya): Rekodi za wagonjwa kwa kliniki, maduka ya dawa, maabara na hospitali.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -38528,6 +39215,48 @@
     "source": "catalog/products.v1.json"
    },
    {
+    "id": "price-lynkmedix_care",
+    "topic": "price",
+    "q": "LynkMedix Care多少钱？",
+    "a": "LynkMedix Care的月度方案：Free $0, Plus $19, Pro $59, Max $149。",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmedix_care",
+    "topic": "how_to",
+    "q": "LynkMedix Care在哪里？",
+    "a": "LynkMedix Care的介绍在lynkomni.com/health。",
+    "source": "catalog/products.v1.json"
+   },
+   {
+    "id": "price-lynkmedix_cover",
+    "topic": "price",
+    "q": "LynkMedix Cover多少钱？",
+    "a": "LynkMedix Cover的月度方案：Free $0, Plus $19, Pro $59, Max $149。",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmedix_cover",
+    "topic": "how_to",
+    "q": "LynkMedix Cover在哪里？",
+    "a": "LynkMedix Cover的介绍在lynkomni.com/health/cover。",
+    "source": "catalog/products.v1.json"
+   },
+   {
+    "id": "price-lynkmedix_supply",
+    "topic": "price",
+    "q": "LynkMedix Supply多少钱？",
+    "a": "LynkMedix Supply的月度方案：Free $0, Plus $19, Pro $59, Max $149。",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmedix_supply",
+    "topic": "how_to",
+    "q": "LynkMedix Supply在哪里？",
+    "a": "LynkMedix Supply的介绍在lynkomni.com/health/supply。",
+    "source": "catalog/products.v1.json"
+   },
+   {
     "id": "price-lynktrace",
     "topic": "price",
     "q": "LynkTrace多少钱？",
@@ -39015,6 +39744,13 @@
     "topic": "how_to",
     "q": "LynkCheck是什么？",
     "a": "LynkCheck（核验）：在一处核验个人、企业、文件、票券和商品。",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-medix",
+    "topic": "how_to",
+    "q": "LynkMedix是什么？",
+    "a": "LynkMedix（医疗健康）：为诊所、药房、化验室和医院提供的患者记录。",
     "source": "catalog/names.v1.json"
    },
    {
@@ -39888,6 +40624,48 @@
     "source": "catalog/products.v1.json"
    },
    {
+    "id": "price-lynkmedix_care",
+    "topic": "price",
+    "q": "LynkMedix Care कितने का है?",
+    "a": "LynkMedix Care के मासिक प्लान: Free $0, Plus $19, Pro $59, Max $149।",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmedix_care",
+    "topic": "how_to",
+    "q": "LynkMedix Care कहाँ है?",
+    "a": "LynkMedix Care का विवरण lynkomni.com/health पर है।",
+    "source": "catalog/products.v1.json"
+   },
+   {
+    "id": "price-lynkmedix_cover",
+    "topic": "price",
+    "q": "LynkMedix Cover कितने का है?",
+    "a": "LynkMedix Cover के मासिक प्लान: Free $0, Plus $19, Pro $59, Max $149।",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmedix_cover",
+    "topic": "how_to",
+    "q": "LynkMedix Cover कहाँ है?",
+    "a": "LynkMedix Cover का विवरण lynkomni.com/health/cover पर है।",
+    "source": "catalog/products.v1.json"
+   },
+   {
+    "id": "price-lynkmedix_supply",
+    "topic": "price",
+    "q": "LynkMedix Supply कितने का है?",
+    "a": "LynkMedix Supply के मासिक प्लान: Free $0, Plus $19, Pro $59, Max $149।",
+    "source": "services/billing.py"
+   },
+   {
+    "id": "where-lynkmedix_supply",
+    "topic": "how_to",
+    "q": "LynkMedix Supply कहाँ है?",
+    "a": "LynkMedix Supply का विवरण lynkomni.com/health/supply पर है।",
+    "source": "catalog/products.v1.json"
+   },
+   {
     "id": "price-lynktrace",
     "topic": "price",
     "q": "LynkTrace कितने का है?",
@@ -40375,6 +41153,13 @@
     "topic": "how_to",
     "q": "LynkCheck क्या है?",
     "a": "LynkCheck (जाँच): लोगों, कारोबारों, दस्तावेज़ों, टिकटों और उत्पादों की जाँच एक ही जगह करें।",
+    "source": "catalog/names.v1.json"
+   },
+   {
+    "id": "what-medix",
+    "topic": "how_to",
+    "q": "LynkMedix क्या है?",
+    "a": "LynkMedix (स्वास्थ्य): क्लिनिक, फ़ार्मेसी, प्रयोगशाला और अस्पतालों के लिए मरीज़ों के रिकॉर्ड।",
     "source": "catalog/names.v1.json"
    },
    {

@@ -436,6 +436,15 @@
    "similar": []
   },
   {
+   "name": "LynkMedix",
+   "brand_first": "LynkMedix (Health)",
+   "plain_first": "Health (LynkMedix)",
+   "part_of": null,
+   "icon": "product-medix",
+   "spoken": "Link Medix",
+   "similar": []
+  },
+  {
    "name": "LynkHR",
    "brand_first": "LynkHR (Staff management)",
    "plain_first": "Staff management (LynkHR)",

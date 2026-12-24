@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "7b4854ca68f32d1fe2980500106ac4066ba6bee427c36b6d323e6b398880758a",
  "texts": {
   "nma_academy": "Izradite i pohađajte tečajeve s lekcijama i potvrdama.",
   "nma_acc": "Držite knjige, troškove i izvješća u redu.",
@@ -43,6 +43,7 @@
   "nma_letter": "Novosti o proizvodima, savjeti i vijesti iz LynkOmni e-poštom, samo kad zatražite.",
   "nma_map": "Pronađite mjesta, dobijte upute za put i nacrtajte zone dostave, i bez interneta.",
   "nma_market": "Pronađite i kupujte iz svakog izloga: trgovine, prodavači i dobavljači na jednom mjestu.",
+  "nma_medix": "Kartoni pacijenata za klinike, ljekarne, laboratorije i bolnice.",
   "nma_mesh": "Prenosi prodaju između obližnjih uređaja kad nema interneta.",
   "nma_motion": "Pratite dostave, putovanja i svoje stvari iz dana u dan.",
   "nma_mpay": "Primajte kartice, mobilni novac i druga plaćanja preko licenciranih partnera.",

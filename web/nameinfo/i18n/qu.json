@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "7b4854ca68f32d1fe2980500106ac4066ba6bee427c36b6d323e6b398880758a",
  "texts": {
   "nma_academy": "Yachachiykunata ruway, chaykunapi yachakuytaq, yachachikuykunawan certificadokunawanpas.",
   "nma_acc": "Libroykikunata, gastoykikunata, willakuy qillqaykikunatapas allinpi waqaychay.",
@@ -43,6 +43,7 @@
   "nma_letter": "Imakunamanta musuqkuna, yuyaychaykuna, LynkOmnimanta willakuykunapas correowan, mañakuptiykilla.",
   "nma_map": "Kitikunata tariy, ñanta qhaway, apachinapaq suyukunatapas siqʼiy, mana internetniyuqpas.",
   "nma_market": "Sapa qhawarichinapi maskay rantiypas: tiendakuna, rantikuqkuna, quqkunapas huk kitillapi.",
+  "nma_medix": "Unquqkunap qillqankuna klinikakunapaq, hampi qhatukunapaq, laboratoriokunapaq, hampina wasikunapaqpas.",
   "nma_mesh": "Mana internet kaptin qayllapi aparatokuna chawpipi rantikuykunata pasachin.",
   "nma_motion": "Apachiykunata, puriykunata, kikin kaqniykikunatapas sapa p'unchaw qatiy.",
   "nma_mpay": "Licenciayuq yanapaqkunawan tarjetata, celular qullqita, huk qullqi qaykunatapas chaskiy.",

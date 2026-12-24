@@ -270,6 +270,18 @@
    "spoken": "Link Check"
   },
   {
+   "id": "medix",
+   "name": "LynkMedix",
+   "kind": "product",
+   "icon": "product-medix",
+   "spoken": "Link Medix",
+   "families": [
+    "lynkmedix_care",
+    "lynkmedix_cover",
+    "lynkmedix_supply"
+   ]
+  },
+  {
    "id": "hr",
    "name": "LynkHR",
    "kind": "product",
