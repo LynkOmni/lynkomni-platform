@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "ac9a04feb94cbb569d52cdb79e4e17e5d6ec41f5ed53ff7de860c31d3992ba78",
  "texts": {
   "nma_academy": "Twórz kursy i ucz się z lekcjami i certyfikatami.",
   "nma_acc": "Utrzymuj porządek w księgach, wydatkach i raportach.",
@@ -61,6 +61,7 @@
   "nma_sentry": "Otrzymuj alerty o kradzieży, ingerencji i zdarzeniach.",
   "nma_split": "Dzieli jedną płatność między kilka osób lub firm.",
   "nma_stat": "Zobacz sprzedaż, zysk i trendy w jednym widoku.",
+  "nma_station": "Prowadź dystrybutory, ładowarki, zbiorniki, sklep i klientów flotowych w jednym miejscu.",
   "nma_status": "Sprawdź, czy każda usługa działa normalnie.",
   "nma_stock": "Wiesz, co masz, co się sprzedaje i co zamówić ponownie.",
   "nma_suite": "Wszystkie podstawowe usługi w jednym planie i jednej cenie.",

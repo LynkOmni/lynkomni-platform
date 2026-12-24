@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "b520aa5b6f7a5e05d0c432227fd75620337ccb519e4e2964f92dad2cb74fabe1",
  "texts": {
   "nm_academy": "หลักสูตรและการฝึกอบรม",
   "nm_acc": "บัญชี",
@@ -81,6 +81,7 @@
   "nm_sentry": "แจ้งเตือนการโจรกรรมและเหตุการณ์",
   "nm_split": "การชำระเงินแบบแบ่ง",
   "nm_stat": "วิเคราะห์",
+  "nm_station": "สถานีเติมน้ำมันและชาร์จไฟ",
   "nm_status": "สถานะบริการ",
   "nm_stock": "สต็อก",
   "nm_suite": "ครบในที่เดียว",

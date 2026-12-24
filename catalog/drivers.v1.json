@@ -973,26 +973,22 @@
    "tag",
    "barcode_scanner",
    "receipt_printer"
+  ],
+  "lynkstation": [
+   "pump_controller",
+   "tank_gauge",
+   "ev_charger",
+   "led_sign",
+   "receipt_printer",
+   "barcode_scanner",
+   "card_reader",
+   "cash_drawer",
+   "camera",
+   "plate_camera",
+   "weighbridge"
   ]
  },
- "planned_services": {
-  "lynkstation": {
-   "build_section": "9",
-   "kinds": [
-    "pump_controller",
-    "tank_gauge",
-    "ev_charger",
-    "led_sign",
-    "receipt_printer",
-    "barcode_scanner",
-    "card_reader",
-    "cash_drawer",
-    "camera",
-    "plate_camera",
-    "weighbridge"
-   ]
-  }
- },
+ "planned_services": {},
  "services_rule": "Every billing family lists here the hardware kinds it uses, or has a written reason in catalog/universal.v1.json not_applicable.hardware; a new family fails tests/test_universal.py until it does (DRIVER UPDATE D58). Every hardware kind is used by a service or a planned one.",
  "conditions": {
   "connected": {

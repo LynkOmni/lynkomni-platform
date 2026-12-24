@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "ac9a04feb94cbb569d52cdb79e4e17e5d6ec41f5ed53ff7de860c31d3992ba78",
  "texts": {
   "nma_academy": "Creează și urmează cursuri, cu lecții și certificate.",
   "nma_acc": "Ține în ordine contabilitatea, cheltuielile și rapoartele.",
@@ -61,6 +61,7 @@
   "nma_sentry": "Primește alerte despre furt, manipulare și incidente.",
   "nma_split": "Împarte o plată între mai multe persoane sau afaceri.",
   "nma_stat": "Vezi vânzările, profitul și tendințele într-o singură privire.",
+  "nma_station": "Administrează pompele, încărcătoarele, rezervoarele, magazinul și clienții cu flote într-un singur loc.",
   "nma_status": "Vezi dacă fiecare serviciu funcționează normal.",
   "nma_stock": "Știi ce ai, ce se vinde și ce să recomanzi.",
   "nma_suite": "Fiecare serviciu de bază într-un singur plan, la un singur preț.",

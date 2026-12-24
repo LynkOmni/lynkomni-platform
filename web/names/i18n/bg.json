@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "b520aa5b6f7a5e05d0c432227fd75620337ccb519e4e2964f92dad2cb74fabe1",
  "texts": {
   "nm_academy": "Курсове и обучение",
   "nm_acc": "Счетоводство",
@@ -81,6 +81,7 @@
   "nm_sentry": "Сигнали за кражби и инциденти",
   "nm_split": "Разделени плащания",
   "nm_stat": "Анализи",
+  "nm_station": "Бензиностанция и зарядна станция",
   "nm_status": "Състояние на услугите",
   "nm_stock": "Складова наличност",
   "nm_suite": "Всичко в едно",

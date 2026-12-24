@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "b520aa5b6f7a5e05d0c432227fd75620337ccb519e4e2964f92dad2cb74fabe1",
  "texts": {
   "nm_academy": "Izifundo nokuqeqeshwa",
   "nm_acc": "Ukubalwa kwezimali",
@@ -81,6 +81,7 @@
   "nm_sentry": "Izexwayiso zokwebiwa nezehlakalo",
   "nm_split": "Izinkokhelo ezihlukaniswe",
   "nm_stat": "Ukuhlaziya",
+  "nm_station": "Isiteshi sikaphethiloli nokushaja",
   "nm_status": "Isimo sesevisi",
   "nm_stock": "Isitoko",
   "nm_suite": "Konke kokukodwa",

@@ -9,6 +9,13 @@
   "messages"
  ],
  "links": [
+  {"id": "station-acc", "from": "lynkstation", "to": "lynkacc", "what": "Fuel, charging, gas and shop sales, cylinder deposits, deliveries and each shift's cash in the books, posted once; own fuel and consignment fuel kept apart", "events": [], "planned_events": ["FuelSalePaid", "FuelDelivered", "CylinderExchanged"], "consent": "none", "build_section": 9},
+  {"id": "station-stock", "from": "lynkstation", "to": "lynkstock", "what": "The station's shop and cylinders use the same stock; tank levels stay with LynkStation", "events": [], "planned_events": ["CylinderExchanged"], "consent": "none", "build_section": 9},
+  {"id": "station-inv", "from": "lynkstation", "to": "lynkinv", "what": "A fleet customer's month of fills becomes one invoice that matches every fill", "events": [], "planned_events": ["FleetStatementIssued"], "consent": "none", "build_section": 9},
+  {"id": "station-crm", "from": "lynkstation", "to": "lynkcrm", "what": "Fleet customers and their accounts on the customer's own timeline", "events": [], "planned_events": ["FleetStatementIssued"], "consent": "none", "build_section": 9},
+  {"id": "station-stat", "from": "lynkstation", "to": "lynkstat", "what": "Sales by grade, pump, charger and shift, tank differences and margins; totals only for a network", "events": [], "planned_events": ["FuelSalePaid", "TankReadingRecorded"], "consent": "none", "build_section": 9},
+  {"id": "station-motion", "from": "lynkmotion_land", "to": "lynkstation", "what": "A fleet vehicle's fuel type, tank and mileage help to stop the wrong fuel and to spot an odd fill, as Please check", "events": [], "planned_events": ["FuelDispensed"], "consent": "merchant", "build_section": 9},
+  {"id": "station-cctv", "from": "lynkstation", "to": "lynkcctv", "what": "A drive-off or an emergency stop marks its moment on the forecourt cameras; never an accusation and no plate in any event", "events": [], "planned_events": ["DriveOffFlagged", "EmergencyStopUsed"], "consent": "merchant", "build_section": 9},
   {
    "id": "pos-stock",
    "from": "lynkpos",

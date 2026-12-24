@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "ac9a04feb94cbb569d52cdb79e4e17e5d6ec41f5ed53ff7de860c31d3992ba78",
  "texts": {
   "nma_academy": "Cipta dan ikuti kursus, dengan pelajaran dan sijil.",
   "nma_acc": "Pastikan akaun, perbelanjaan dan laporan anda teratur.",
@@ -61,6 +61,7 @@
   "nma_sentry": "Terima amaran tentang kecurian, gangguan dan insiden.",
   "nma_split": "Membahagikan satu bayaran antara beberapa orang atau perniagaan.",
   "nma_stat": "Lihat jualan, keuntungan dan trend dalam satu paparan.",
+  "nma_station": "Urus pam, pengecas, tangki, kedai dan pelanggan armada anda di satu tempat.",
   "nma_status": "Lihat sama ada setiap perkhidmatan berjalan seperti biasa.",
   "nma_stock": "Ketahui apa yang anda ada, apa yang laku dan apa yang perlu dipesan semula.",
   "nma_suite": "Semua perkhidmatan teras dalam satu pelan pada satu harga.",

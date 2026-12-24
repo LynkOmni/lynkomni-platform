@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "b520aa5b6f7a5e05d0c432227fd75620337ccb519e4e2964f92dad2cb74fabe1",
  "texts": {
   "nm_academy": "Vasega ma aʻoaʻoga",
   "nm_acc": "Tausitusi",
@@ -81,6 +81,7 @@
   "nm_sentry": "Lapataʻiga o gaoi ma mea na tutupu",
   "nm_split": "Totogi vaevae",
   "nm_stat": "Iloiloga",
+  "nm_station": "Nofoaga penisini ma faʻatumu uila",
   "nm_status": "Tulaga o auaunaga",
   "nm_stock": "Oloa o loʻo teu",
   "nm_suite": "Mea uma i le tasi",

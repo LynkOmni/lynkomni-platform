@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "ac9a04feb94cbb569d52cdb79e4e17e5d6ec41f5ed53ff7de860c31d3992ba78",
  "texts": {
   "nma_academy": "Hozz létre és végezz el tanfolyamokat leckékkel és tanúsítványokkal.",
   "nma_acc": "Tartsd rendben a könyvelést, a kiadásokat és a jelentéseket.",
@@ -61,6 +61,7 @@
   "nma_sentry": "Kapj riasztást lopásról, manipulálásról és eseményekről.",
   "nma_split": "Egy fizetést oszt meg több személy vagy vállalkozás között.",
   "nma_stat": "Lásd az eladásokat, a nyereséget és a trendeket egy nézetben.",
+  "nma_station": "Kutak, töltők, tartályok, bolt és flottás ügyfelek kezelése egy helyen.",
   "nma_status": "Nézd meg, hogy minden szolgáltatás rendben működik-e.",
   "nma_stock": "Tudd, mi van, mi fogy, és mit rendelj újra.",
   "nma_suite": "Minden alapszolgáltatás egy csomagban, egy áron.",

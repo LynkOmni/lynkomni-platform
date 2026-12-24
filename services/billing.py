@@ -41,6 +41,7 @@ FAMILIES = {
  "lynksentry":   ("LynkOmni Sentry", "LynkSentry", MT, (0, 9, 29, 79), "movement", False),       # theft and incident alerts; safety alerts free for everyone
  "lynkcctv":     ("LynkOmni CCTV", "LynkCCTV", MT, (0, 19, 59, 149), "security", False),         # CCTV UPDATE (owner approved 2026-11-26, blueprint 89)
  "lynkgate":     ("LynkOmni Gate", "LynkGate", MT, (0, 29, 89, 249), "security", False),         # GATE UPDATE (owner approved 2026-11-26, blueprint 90)
+ "lynkstation":  ("LynkOmni Station", "LynkStation", MT, (0, 29, 69, 149), "merchant", False),     # STATION UPDATE (owner approved 2026-11-26, blueprint 88): per station, outside LynkSuite, the same LynkPOS tier inside
  "lynkattend":   ("LynkOmni Attendance", "LynkAttend", MT, (0, 49.5, 95, 179), "people", False),   # NEW UPDATE 4 (LynkA, 2026-11-11)
  "lynkqueue":    ("LynkOmni Queue", "LynkQueue", MT, (0, 55, 115, 249), "people", False),           # NEW UPDATE 4 (LynkQ, 2026-11-11)
  "lynksurvey":   ("LynkOmni Survey", "LynkSurvey", MT, (0, 59, 155, 249), "people", False),         # NEW UPDATE 4 (LynkS, 2026-11-11)
@@ -73,7 +74,7 @@ ENGINES = {
 SERVICES = {**{k: v[2] for k, v in FAMILIES.items()}, **{k: v[2] for k, v in ENGINES.items()}}   # every service id and its tiers
 _ALL_ENGINES = ("lynkmpay", "lynkcheckout", "lynkrecover")
 PAYMENT_SERVICES = {          # service: the engines it uses; the engines' features follow this service's own tier
-    "lynkpos": _ALL_ENGINES, "lynkinv": _ALL_ENGINES, "lynkschool": _ALL_ENGINES, "lynkacademy": _ALL_ENGINES,
+    "lynkpos": _ALL_ENGINES, "lynkstation": _ALL_ENGINES, "lynkinv": _ALL_ENGINES, "lynkschool": _ALL_ENGINES, "lynkacademy": _ALL_ENGINES,
     "lynkproperty": _ALL_ENGINES, "lynkjobs": _ALL_ENGINES, "lynkbooking": ("lynkmpay", "lynkcheckout"),
     "lynkbet": ("lynkmpay",), "lynkessential": ("lynkmpay", "lynkrecover"),
 }
@@ -86,7 +87,9 @@ BUNDLES = {"lynkops": OPS_MEMBERS, "lynksuite": SUITE_MEMBERS + ["lynkops"]}    
 # each LynkSchool tier includes the same LynkAcademy tier for that school's own enrolled learners and staff (blueprint 78.17).
 INCLUDES = {("lynkpos", "pro"): {"lynkrewards": "plus"}, ("lynkpos", "max"): {"lynkrewards": "pro"},
             ("lynkschool", "plus"): {"lynkacademy": "plus"}, ("lynkschool", "pro"): {"lynkacademy": "pro"},
-            ("lynkschool", "max"): {"lynkacademy": "max"}}
+            ("lynkschool", "max"): {"lynkacademy": "max"},
+            # STATION UPDATE (blueprint 88): each LynkStation tier includes the same LynkPOS tier for the station's own selling.
+            ("lynkstation", "plus"): {"lynkpos": "plus"}, ("lynkstation", "pro"): {"lynkpos": "pro"}, ("lynkstation", "max"): {"lynkpos": "max"}}
 
 
 def bundle_price(bundle, tier):
@@ -211,6 +214,20 @@ FEATURES = {
               dict(lanes=4, extra_lane_cents=500, sites=2, history_months=12, tags_plates_contactless=True),
               dict(lanes=12, extra_lane_cents=600, sites=10, history_months=36, weight_distance_fleet_dynamic=True, api=True),
               dict(lanes=None, extra_lane_cents=None, sites=None, history_months=84, free_flow_and_zones=True)],
+ # STATION UPDATE (owner approved 2026-11-26, blueprint 88; LOCKED by tests/test_price_lock.py): per station. One fuelling point is one
+ # side of a pump. Prepay, post-pay, cash and the emergency stop are on every tier and never listed as something to buy; LynkOmni
+ # takes no fee per litre, per kWh or per sale. None = no limit for a limit and "not offered" for an extra price.
+ "lynkstation": [dict(pos_included="free", fuelling_points=2, extra_fuelling_point_cents=None, charging_points=1, extra_charging_point_cents=None, fuel_tanks=2,
+                      extra_fuel_tank_cents=None, shifts_a_day=1, connected_pumps=False, pay_at_pump=False, cafe_car_wash=False, leak_watch_forecast=False,
+                      cylinder_serials=False, charger_reservations=False, charging_power_sharing=False, charge_roaming=False, fleet_customers=0,
+                      station_online="station_page", plate_recognition=False, head_office=False, history_months=3, api=False),
+                 dict(pos_included="plus", fuelling_points=8, extra_fuelling_point_cents=300, charging_points=4, extra_charging_point_cents=400, fuel_tanks=6,
+                      extra_fuel_tank_cents=100, shifts_a_day=None, connected_pumps=True, pay_at_pump=True, cafe_car_wash=True, charger_reservations=True,
+                      fleet_customers=10, station_online="find_and_pay", history_months=12, api="read"),
+                 dict(pos_included="pro", fuelling_points=20, charging_points=8, fuel_tanks=16, leak_watch_forecast=True, cylinder_serials=True,
+                      charging_power_sharing=True, fleet_customers=None, station_online="orders_delivered", plate_recognition=True, history_months=36, api=True),
+                 dict(pos_included="max", fuelling_points=None, extra_fuelling_point_cents=None, charging_points=None, extra_charging_point_cents=None, fuel_tanks=None,
+                      extra_fuel_tank_cents=None, charge_roaming=True, station_online="bulk_sales", head_office=True, history_months=None)],
  # NEW UPDATE 4 (owner locked 2026-11-11, blueprint section 63): LynkA, LynkQ and LynkS. Safety is never a paid extra: every tier has
  # the full check-in protections, the fair queue and one person one answer. Only active units are counted (people who checked in,
  # places that gave a ticket, creators who built or sent a survey). Pro and Max carry the ecosystem links (blueprint 63.4).
@@ -480,6 +497,8 @@ LOCATION_MANY_DISCOUNT_BPS = 2000       # three or four: off all but the dearest
 # CCTV and Gate (blueprint 89.6 and 90.5): 20% off LynkCCTV with LynkGate; 15% off LynkCCTV with LynkStation, LynkProperty or
 # LynkSchool; 15% off LynkGuard with LynkCCTV or LynkGate; 30% off for schools, hospitals, charities and rescue services. The bigger
 # discount applies. LOCKED with the prices; applied in billing when each service's screens are built (section 9).
+# STATION UPDATE (blueprint 88): 20% off LynkStation held on a paid tier with a paid LynkMotion Land plan. LOCKED with the prices.
+STATION_BUNDLE_DISCOUNT_BPS = 2000
 SECURITY_DISCOUNTS_BPS = {"cctv_with_gate": 2000, "cctv_with_station_property_school": 1500, "guard_with_cctv_or_gate": 1500, "sector": 3000}
 
 
@@ -595,6 +614,12 @@ def bet_operator_share_cents(monthly_ggr_cents):
     r = BET_OPERATOR_SHARE
     low = min(monthly_ggr_cents, r["above_monthly_cents"])
     return low * r["bps"] // 10_000 + max(0, monthly_ggr_cents - r["above_monthly_cents"]) * r["above_bps"] // 10_000
+
+
+def station_bundle_discount_cents(tiers):
+    """20% off a paid LynkStation plan held with a paid LynkMotion Land plan, in US cents a month."""
+    station, land = tiers.get("lynkstation", "free"), tiers.get("lynkmotion_land", "free")
+    return 0 if "free" in (station, land) else _price_cents("lynkstation", station) * STATION_BUNDLE_DISCOUNT_BPS // 10_000
 
 
 def bet_bundle_discount_cents(tiers):

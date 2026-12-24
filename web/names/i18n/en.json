@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "b520aa5b6f7a5e05d0c432227fd75620337ccb519e4e2964f92dad2cb74fabe1",
  "texts": {
   "nm_academy": "Courses & training",
   "nm_acc": "Accounting",
@@ -81,6 +81,7 @@
   "nm_sentry": "Theft & incident alerts",
   "nm_split": "Split payments",
   "nm_stat": "Analytics",
+  "nm_station": "Fuel and charging station",
   "nm_status": "Service status",
   "nm_stock": "Inventory",
   "nm_suite": "All-in-one",

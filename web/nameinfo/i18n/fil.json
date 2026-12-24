@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "ac9a04feb94cbb569d52cdb79e4e17e5d6ec41f5ed53ff7de860c31d3992ba78",
  "texts": {
   "nma_academy": "Gumawa at kumuha ng kurso, may aralin at sertipiko.",
   "nma_acc": "Panatilihing maayos ang iyong libro, gastos at ulat.",
@@ -61,6 +61,7 @@
   "nma_sentry": "Makatanggap ng alerto sa pagnanakaw, pakikialam at insidente.",
   "nma_split": "Hinahati ang isang bayad sa ilang tao o negosyo.",
   "nma_stat": "Tingnan ang iyong benta, kita at takbo sa iisang tingin.",
+  "nma_station": "Patakbuhin ang mga bomba, charger, tangke, tindahan at mga customer na may fleet sa iisang lugar.",
   "nma_status": "Tingnan kung normal na tumatakbo ang bawat serbisyo.",
   "nma_stock": "Alamin kung ano ang mayroon ka, ano ang mabenta at ano ang kailangang i-order.",
   "nma_suite": "Lahat ng pangunahing serbisyo sa iisang plano at presyo.",

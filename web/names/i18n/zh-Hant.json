@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "b520aa5b6f7a5e05d0c432227fd75620337ccb519e4e2964f92dad2cb74fabe1",
  "texts": {
   "nm_academy": "課程與培訓",
   "nm_acc": "記帳",
@@ -81,6 +81,7 @@
   "nm_sentry": "竊盜和事件提醒",
   "nm_split": "分帳付款",
   "nm_stat": "分析",
+  "nm_station": "加油充電站",
   "nm_status": "服務狀態",
   "nm_stock": "庫存",
   "nm_suite": "一站式",

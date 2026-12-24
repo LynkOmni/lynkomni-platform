@@ -84,5 +84,6 @@
  "nm_market": "Marketplace",
  "nm_blog": "Blog",
  "nm_check": "Check",
- "nm_map": "Maps & directions"
+ "nm_map": "Maps & directions",
+ "nm_station": "Fuel and charging station"
 }

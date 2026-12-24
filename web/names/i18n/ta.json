@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "b520aa5b6f7a5e05d0c432227fd75620337ccb519e4e2964f92dad2cb74fabe1",
  "texts": {
   "nm_academy": "படிப்புகள் மற்றும் பயிற்சி",
   "nm_acc": "கணக்கியல்",
@@ -81,6 +81,7 @@
   "nm_sentry": "திருட்டு மற்றும் சம்பவ எச்சரிக்கைகள்",
   "nm_split": "பிரிக்கப்பட்ட கட்டணங்கள்",
   "nm_stat": "பகுப்பாய்வு",
+  "nm_station": "எரிபொருள் மற்றும் சார்ஜிங் நிலையம்",
   "nm_status": "சேவை நிலை",
   "nm_stock": "சரக்கு",
   "nm_suite": "அனைத்தும் ஒன்றில்",

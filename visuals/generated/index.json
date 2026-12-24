@@ -927,6 +927,43 @@
     }
    ]
   },
+  "product-station": {
+   "kind": "illustration",
+   "alt": "A fuel pump with its hose beside a car charger, under a station roof, with a price sign",
+   "purpose": "Empty state, feature header and onboarding for LynkStation",
+   "used_in": [
+    "empty-state",
+    "feature-header",
+    "onboarding"
+   ],
+   "status": "draft",
+   "files": [
+    {
+     "theme": "light",
+     "file": "illustrations/product-station.light.svg",
+     "sha256": "009651ea6c51290a848635ca60a2d3c3f0b9daba8f17fb1738d1f57952026916",
+     "bytes": 1922
+    },
+    {
+     "theme": "dark",
+     "file": "illustrations/product-station.dark.svg",
+     "sha256": "356e65e694a005cb7cea074a4ee06403a7037f19bafd67327dace8edf9483bc5",
+     "bytes": 1922
+    },
+    {
+     "theme": "contrast-light",
+     "file": "illustrations/product-station.contrast-light.svg",
+     "sha256": "129fee2f51be442858a39252632b81f37c108f4bc13dabf36518e9486440ed94",
+     "bytes": 1922
+    },
+    {
+     "theme": "contrast-dark",
+     "file": "illustrations/product-station.contrast-dark.svg",
+     "sha256": "0fbd0c2b21c69ec791e5c1e84aa7ff12fed3dbcd75fb9dab27d809d7c89b72ce",
+     "bytes": 1922
+    }
+   ]
+  },
   "product-guard": {
    "kind": "illustration",
    "alt": "A parked car inside a dashed protection ring, with a padlock badge and a signal",
@@ -1504,26 +1541,26 @@
     {
      "theme": "light",
      "file": "charts/chart-pricing-ladder.light.svg",
-     "sha256": "2e721aee03308a1162c5c0ee94315769f1b237d03aa27fc2e81e715784dda0ef",
-     "bytes": 44631
+     "sha256": "96b41c9d5f3c7594a0e1989e4ad5feb6b713f1998a3e125526d7905fb88a17d8",
+     "bytes": 45755
     },
     {
      "theme": "dark",
      "file": "charts/chart-pricing-ladder.dark.svg",
-     "sha256": "25c69902fdc58b53f4d8469fc02f1ddc66ab2de5f28d8dd99f7ae524f2bda89e",
-     "bytes": 44631
+     "sha256": "fa69e15da761f73328d33dd48f6a77b0b81b505e4acf5bed3e606e502a854a53",
+     "bytes": 45755
     },
     {
      "theme": "contrast-light",
      "file": "charts/chart-pricing-ladder.contrast-light.svg",
-     "sha256": "9597880a79957274f7cb0813f0333cad76d89fc44062c0d668b8225781fecf27",
-     "bytes": 44631
+     "sha256": "2ce6cac6c3830ca0643b0ecfab2105649a02a969ec20301e9df8c59331ee1bbd",
+     "bytes": 45755
     },
     {
      "theme": "contrast-dark",
      "file": "charts/chart-pricing-ladder.contrast-dark.svg",
-     "sha256": "27897806cb803999bf629314956078f2d7653377fb8b6a5c28ecf1aeee8c7f23",
-     "bytes": 44631
+     "sha256": "eb74730dde983ca48b1ce450342c8b4b735e869d5d90e81b8cc7b654c33c0a04",
+     "bytes": 45755
     }
    ]
   },

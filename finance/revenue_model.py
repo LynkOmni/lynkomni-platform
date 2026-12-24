@@ -548,6 +548,22 @@ def betting(stage):
     return {"plans": _r(shops), "operator_share": _r(share), "month": _r(shops + share), "assumption": True}
 
 
+# ---- STATION UPDATE: LynkStation (owner 2026-11-26, master blueprint section 88) -------------------------------------------------
+# LynkStation's plans per station ($0/$29/$69/$149); no fee per litre, per kWh or per sale. Its OWN stream, kept OUTSIDE the agreed
+# totals until real data exists. EVERY number below is an ASSUMPTION, labelled as such.
+STATION_ASSUMPTIONS = {
+    "tiers": (Decimal("0.4"), Decimal("0.2"), Decimal("0.05")),         # Plus / Pro / Max LynkStation plans, percent of all merchants
+}
+
+
+def stations(stage):
+    """Monthly USD for one stage (whole dollars): LynkStation plans (price index and conversion applied). An ASSUMPTION, outside the
+    ecosystem totals."""
+    m, idx, conv = Decimal(MERCHANTS[stage]), INDEX[stage], CONVERSION[stage]
+    subs = [m * s * Decimal("0.01") * conv for s in STATION_ASSUMPTIONS["tiers"]]
+    return {"plans": _r(sum(n * Decimal(str(p)) for n, p in zip(subs, billing.FAMILIES["lynkstation"][3][1:])) * idx), "assumption": True}
+
+
 # ---- CHECK UPDATE: LynkCheck (owner 2026-12-23, master blueprint section 117) -----------------------------------------------------
 # LynkCheck's plans per organisation ($0/$9/$29/$79) and LynkOmni's 10% on top of partner checks (the partner's price is carried by
 # whoever needs the check and never LynkOmni's money). Shown as its OWN stream, kept OUTSIDE the agreed totals until real data

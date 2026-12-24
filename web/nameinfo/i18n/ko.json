@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "ac9a04feb94cbb569d52cdb79e4e17e5d6ec41f5ed53ff7de860c31d3992ba78",
  "texts": {
   "nma_academy": "수업과 수료증이 있는 강좌를 만들고 수강하세요.",
   "nma_acc": "장부, 지출, 보고서를 깔끔하게 관리하세요.",
@@ -61,6 +61,7 @@
   "nma_sentry": "도난, 조작, 사고에 대한 알림을 받으세요.",
   "nma_split": "하나의 결제를 여러 사람이나 사업체에 나눕니다.",
   "nma_stat": "매출, 이익, 추세를 한눈에 보세요.",
+  "nma_station": "주유기, 충전기, 탱크, 매장, 법인 차량 고객을 한곳에서 관리하세요.",
   "nma_status": "모든 서비스가 정상적으로 작동하는지 확인하세요.",
   "nma_stock": "무엇이 있고, 무엇이 팔리고, 무엇을 다시 주문할지 알 수 있습니다.",
   "nma_suite": "모든 핵심 서비스를 하나의 요금제와 하나의 가격으로.",

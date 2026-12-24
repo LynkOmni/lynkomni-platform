@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "b520aa5b6f7a5e05d0c432227fd75620337ccb519e4e2964f92dad2cb74fabe1",
  "texts": {
   "nm_academy": "Kurser och utbildning",
   "nm_acc": "Bokföring",
@@ -81,6 +81,7 @@
   "nm_sentry": "Larm vid stöld och incidenter",
   "nm_split": "Delade betalningar",
   "nm_stat": "Analys",
+  "nm_station": "Bränsle- och laddstation",
   "nm_status": "Tjänstestatus",
   "nm_stock": "Lager",
   "nm_suite": "Allt i ett",

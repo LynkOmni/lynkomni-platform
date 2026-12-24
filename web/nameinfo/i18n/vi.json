@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "ac9a04feb94cbb569d52cdb79e4e17e5d6ec41f5ed53ff7de860c31d3992ba78",
  "texts": {
   "nma_academy": "Tạo và học khóa học, với bài học và chứng chỉ.",
   "nma_acc": "Giữ sổ sách, chi phí và báo cáo luôn ngăn nắp.",
@@ -61,6 +61,7 @@
   "nma_sentry": "Nhận cảnh báo về trộm cắp, can thiệp và sự cố.",
   "nma_split": "Chia một khoản thanh toán cho nhiều người hoặc doanh nghiệp.",
   "nma_stat": "Xem doanh số, lợi nhuận và xu hướng trong một màn hình.",
+  "nma_station": "Quản lý trụ bơm, trụ sạc, bồn chứa, cửa hàng và khách hàng có đội xe ở một nơi.",
   "nma_status": "Xem mọi dịch vụ có đang hoạt động bình thường không.",
   "nma_stock": "Biết mình có gì, cái gì bán chạy và cần đặt thêm gì.",
   "nma_suite": "Mọi dịch vụ cốt lõi trong một gói với một mức giá.",

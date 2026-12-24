@@ -855,6 +855,23 @@
    "section": 9
   },
   {
+   "id": "lynkstation",
+   "kind": "product",
+   "places": [
+    "app_nav",
+    "footer",
+    "help",
+    "launcher",
+    "pricing_page",
+    "product_page",
+    "search",
+    "showcase",
+    "sitemap",
+    "website_header"
+   ],
+   "section": 9
+  },
+  {
    "id": "lynkmap",
    "kind": "product",
    "places": [

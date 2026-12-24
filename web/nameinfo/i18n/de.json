@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "ac9a04feb94cbb569d52cdb79e4e17e5d6ec41f5ed53ff7de860c31d3992ba78",
  "texts": {
   "nma_academy": "Erstellen und belegen Sie Kurse mit Lektionen und Zertifikaten.",
   "nma_acc": "Halten Sie Bücher, Ausgaben und Berichte in Ordnung.",
@@ -61,6 +61,7 @@
   "nma_sentry": "Erhalten Sie Warnungen bei Diebstahl, Manipulation und Vorfällen.",
   "nma_split": "Teilt eine Zahlung zwischen mehreren Personen oder Firmen auf.",
   "nma_stat": "Sehen Sie Umsatz, Gewinn und Trends auf einen Blick.",
+  "nma_station": "Zapfsäulen, Ladepunkte, Tanks, Shop und Flottenkunden an einem Ort führen.",
   "nma_status": "Prüfen Sie, ob jeder Dienst normal läuft.",
   "nma_stock": "Wissen Sie, was Sie haben, was sich verkauft und was nachzubestellen ist.",
   "nma_suite": "Alle Kerndienste in einem Tarif zu einem Preis.",

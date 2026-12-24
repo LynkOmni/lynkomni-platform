@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "b520aa5b6f7a5e05d0c432227fd75620337ccb519e4e2964f92dad2cb74fabe1",
  "texts": {
   "nm_academy": "Darussa da horo",
   "nm_acc": "Lissafi",
@@ -81,6 +81,7 @@
   "nm_sentry": "Faɗakarwar sata da abubuwan da suka faru",
   "nm_split": "Raba biya",
   "nm_stat": "Nazari",
+  "nm_station": "Gidan mai da cajin mota",
   "nm_status": "Matsayin sabis",
   "nm_stock": "Kaya",
   "nm_suite": "Duk a ɗaya",

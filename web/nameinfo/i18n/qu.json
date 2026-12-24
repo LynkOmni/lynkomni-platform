@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "ac9a04feb94cbb569d52cdb79e4e17e5d6ec41f5ed53ff7de860c31d3992ba78",
  "texts": {
   "nma_academy": "Yachachiykunata ruway, chaykunapi yachakuytaq, yachachikuykunawan certificadokunawanpas.",
   "nma_acc": "Libroykikunata, gastoykikunata, willakuy qillqaykikunatapas allinpi waqaychay.",
@@ -61,6 +61,7 @@
   "nma_sentry": "Suwakuymanta, llamiykachaymanta, imapas pasakusqanmantapas willapaykunata chaskiy.",
   "nma_split": "Huk qullqi qayta achkha runakunapura utaq negociokunapura rak'in.",
   "nma_stat": "Rantikuykunata, gananciata, imayna purisqantapas huk qhawaypi rikuy.",
+  "nma_station": "Bumbakunata, kargaqkunata, tankikunata, qhatuta chaymanta flutayuq rantiqkunata huk ukhullapi kamachiy.",
   "nma_status": "Sapa yanapakuy allinchu llamk'achkan rikuy.",
   "nma_stock": "Ima kapusunki, ima rantikuchkan, imata hukmanta mañakunayki yachay.",
   "nma_suite": "Sapa hatun yanapakuy huk planllapi huk chanillapi.",

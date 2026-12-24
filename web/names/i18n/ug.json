@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "b520aa5b6f7a5e05d0c432227fd75620337ccb519e4e2964f92dad2cb74fabe1",
  "texts": {
   "nm_academy": "دەرسلەر ۋە تەربىيىلەش",
   "nm_acc": "بوغالتىرىيە",
@@ -81,6 +81,7 @@
   "nm_sentry": "ئوغرىلىق ۋە ۋەقە ئاگاھلاندۇرۇشى",
   "nm_split": "بۆلۈنگەن پۇل تۆلەش",
   "nm_stat": "ئانالىز",
+  "nm_station": "يېقىلغۇ ۋە توك قاچىلاش پونكىتى",
   "nm_status": "مۇلازىمەت ھالىتى",
   "nm_stock": "ئامبار",
   "nm_suite": "ھەممىسى بىردە",

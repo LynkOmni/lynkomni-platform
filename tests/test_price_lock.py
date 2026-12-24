@@ -21,6 +21,8 @@ LOCKED_PRICES = {
     "lynktrace": (0, 9, 29, 79), "lynksentry": (0, 9, 29, 79),
     # CCTV UPDATE and GATE UPDATE, owner approved 2026-11-26 (blueprint 89.6 and 90.5)
     "lynkcctv": (0, 19, 59, 149), "lynkgate": (0, 29, 89, 249),
+    # STATION UPDATE, owner approved 2026-11-26 (blueprint 88): LynkStation per station, outside LynkSuite, with the same LynkPOS tier inside
+    "lynkstation": (0, 29, 69, 149),
     "lynkattend": (0, 49.5, 95, 179), "lynkqueue": (0, 55, 115, 249), "lynksurvey": (0, 59, 155, 249),   # NEW UPDATE 4, 2026-11-11
     # Section 4 part 1b, 2026-11-19 (owner approved 2026-11-18; blueprint 65.6, 68.11 and 69.11)
     "lynkexchange": (0, 9, 29, 79), "lynkvote": (0, 9, 29, 99), "lynkhr": (0, 9, 29, 79), "lynkproject": (0, 5, 15, 39),
@@ -251,6 +253,26 @@ LOCKED_CHECK = {"cases_per_month": (25, 500, 5000, 50000), "codes_per_month": (1
                 "watched": (0, 100, 2500, 25000), "helper_proofs": (1, 5, 50, None), "records_months": (1, 12, 36, 84),
                 "extra_500_cases_cents": (None, 300, 300, 300), "extra_5000_codes_cents": (None, 200, 200, 200),
                 "support": ("help", "priority", "higher", "dedicated"), "partner_share_bps": 1000, "yearly_months": billing.YEARLY_MONTHS}
+
+
+class StationLock(unittest.TestCase):
+    """STATION UPDATE (owner approved 2026-11-26, blueprint 88): what each LynkStation tier includes, its extras and its bundle."""
+    LOCKED = {"fuelling_points": (2, 8, 20, None), "charging_points": (1, 4, 8, None), "fuel_tanks": (2, 6, 16, None), "history_months": (3, 12, 36, None),
+              "extra_fuelling_point_cents": (None, 300, 300, None), "extra_charging_point_cents": (None, 400, 400, None), "extra_fuel_tank_cents": (None, 100, 100, None),
+              "fleet_customers": (0, 10, None, None), "pos_included": ("free", "plus", "pro", "max"), "support": ("help", "priority", "higher", "dedicated")}
+
+    def test_tiers_extras_and_the_bundle_are_locked(self):
+        for key, want in self.LOCKED.items():
+            got, cur = [], None
+            for d in billing.FEATURES["lynkstation"]:
+                cur = d.get(key, cur); got.append(cur)
+            self.assertEqual(tuple(got), want, key)
+        self.assertEqual([billing.station_bundle_discount_cents({"lynkstation": t, "lynkmotion_land": "plus"}) for t in ("free", "plus", "pro", "max")], [0, 580, 1380, 2980])
+        self.assertEqual(billing.station_bundle_discount_cents({"lynkstation": "max"}), 0)
+
+    def test_a_station_never_pays_for_lynkpos_as_well_and_lynkomni_takes_nothing_per_litre(self):
+        self.assertEqual([billing.INCLUDES[("lynkstation", t)] for t in ("plus", "pro", "max")], [{"lynkpos": t} for t in ("plus", "pro", "max")])
+        self.assertNotIn("lynkstation", billing.SUITE_MEMBERS); self.assertFalse([k for k in billing.SERVICE_FEES if "station" in k or "litre" in k or "kwh" in k])
 
 
 class CheckLock(unittest.TestCase):

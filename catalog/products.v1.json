@@ -276,6 +276,19 @@
    }
   },
   {
+   "family": "lynkstation",
+   "page": "/station",
+   "app": "app.lynkomni.com/station",
+   "menu": "Sell and Get Paid",
+   "illustration": "product-station",
+   "footer_id": "station",
+   "sides": {
+    "internal": "app.lynkomni.com/station",
+    "external": "app.lynkomni.com/external/station",
+    "external_section": 9
+   }
+  },
+  {
    "family": "lynksuite",
    "page": "/suite",
    "app": "app.lynkomni.com/business/plans",

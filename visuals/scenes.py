@@ -247,6 +247,17 @@ def _gate(p):
     return wrap(p, post + arm + car + ticket, 3)
 
 
+@scene("station")
+def _station(p):
+    """LynkStation: a fuel pump with its hose and a car charger under a station roof, and a price sign."""
+    roof = rr(58, 52, 168, 20, 7, p.accent) + rr(72, 72, 10, 122, 3, p.ink2, stroke="none") + rr(202, 72, 10, 122, 3, p.ink2, stroke="none")
+    pump = rr(98, 104, 44, 90, 7, p.surface) + rr(106, 114, 28, 20, 4, p.accent_soft) + path("M108 146h24M108 156h16", stroke=p.ink2, stroke_width=4, stroke_linecap="round")
+    hose = path("M142 124h6q8 0 8 8v34q0 8 6 8t6-8v-30l-8-10", stroke=p.ink, stroke_width=4, stroke_linecap="round", stroke_linejoin="round")
+    charger = rr(176, 118, 22, 76, 7, p.surface) + path("M189 130l-7 14h8l-4 13", stroke=p.accent_ink, stroke_width=4, stroke_linecap="round", stroke_linejoin="round")
+    sign = rr(238, 80, 44, 66, 7, p.surface) + rr(246, 90, 28, 10, 3, p.accent, stroke="none") + path("M246 114h28M246 128h20", stroke=p.ink2, stroke_width=4, stroke_linecap="round") + rr(256, 146, 8, 48, 2, p.ink2, stroke="none")
+    return wrap(p, roof + pump + hose + charger + sign, 3)
+
+
 @scene("map")
 def _map(p):
     """LynkMap: a map with roads and a river, a route from a round start to a pin, and a small compass."""

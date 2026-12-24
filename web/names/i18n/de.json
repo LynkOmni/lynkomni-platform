@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "b520aa5b6f7a5e05d0c432227fd75620337ccb519e4e2964f92dad2cb74fabe1",
  "texts": {
   "nm_academy": "Kurse & Schulungen",
   "nm_acc": "Buchhaltung",
@@ -81,6 +81,7 @@
   "nm_sentry": "Diebstahl- und Vorfallwarnungen",
   "nm_split": "Geteilte Zahlungen",
   "nm_stat": "Analysen",
+  "nm_station": "Tank- und Ladestation",
   "nm_status": "Dienststatus",
   "nm_stock": "Lager",
   "nm_suite": "Alles in einem",

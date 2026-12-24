@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "b520aa5b6f7a5e05d0c432227fd75620337ccb519e4e2964f92dad2cb74fabe1",
  "texts": {
   "nm_academy": "কোর্স ও প্রশিক্ষণ",
   "nm_acc": "হিসাব",
@@ -81,6 +81,7 @@
   "nm_sentry": "চুরি ও ঘটনার সতর্কতা",
   "nm_split": "ভাগ করা পেমেন্ট",
   "nm_stat": "বিশ্লেষণ",
+  "nm_station": "জ্বালানি ও চার্জিং স্টেশন",
   "nm_status": "সেবার অবস্থা",
   "nm_stock": "স্টক",
   "nm_suite": "সব এক জায়গায়",

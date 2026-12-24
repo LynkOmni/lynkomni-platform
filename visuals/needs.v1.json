@@ -510,6 +510,26 @@
    "budget_kb": 12
   },
   {
+   "id": "product-station",
+   "kind": "illustration",
+   "scene": "station",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark",
+    "contrast-light",
+    "contrast-dark"
+   ],
+   "alt": "A fuel pump with its hose beside a car charger, under a station roof, with a price sign",
+   "purpose": "Empty state, feature header and onboarding for LynkStation",
+   "used_in": [
+    "empty-state",
+    "feature-header",
+    "onboarding"
+   ],
+   "budget_kb": 12
+  },
+  {
    "id": "product-guard",
    "kind": "illustration",
    "scene": "guard",

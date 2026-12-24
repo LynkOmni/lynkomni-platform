@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "b520aa5b6f7a5e05d0c432227fd75620337ccb519e4e2964f92dad2cb74fabe1",
  "texts": {
   "nm_academy": "Cours et formation",
   "nm_acc": "Comptabilité",
@@ -81,6 +81,7 @@
   "nm_sentry": "Alertes vol et incidents",
   "nm_split": "Paiements partagés",
   "nm_stat": "Analyses",
+  "nm_station": "Station de carburant et de recharge",
   "nm_status": "État du service",
   "nm_stock": "Stocks",
   "nm_suite": "Tout-en-un",

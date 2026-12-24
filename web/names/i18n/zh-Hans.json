@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "b520aa5b6f7a5e05d0c432227fd75620337ccb519e4e2964f92dad2cb74fabe1",
  "texts": {
   "nm_academy": "课程与培训",
   "nm_acc": "记账",
@@ -81,6 +81,7 @@
   "nm_sentry": "盗窃和事件提醒",
   "nm_split": "分账付款",
   "nm_stat": "分析",
+  "nm_station": "加油充电站",
   "nm_status": "服务状态",
   "nm_stock": "库存",
   "nm_suite": "一站式",

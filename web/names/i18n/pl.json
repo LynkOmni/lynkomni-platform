@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "b520aa5b6f7a5e05d0c432227fd75620337ccb519e4e2964f92dad2cb74fabe1",
  "texts": {
   "nm_academy": "Kursy i szkolenia",
   "nm_acc": "Księgowość",
@@ -81,6 +81,7 @@
   "nm_sentry": "Alerty o kradzieży i zdarzeniach",
   "nm_split": "Podzielone płatności",
   "nm_stat": "Analityka",
+  "nm_station": "Stacja paliw i ładowania",
   "nm_status": "Stan usług",
   "nm_stock": "Magazyn",
   "nm_suite": "Wszystko w jednym",

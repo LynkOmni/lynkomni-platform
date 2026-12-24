@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "ac9a04feb94cbb569d52cdb79e4e17e5d6ec41f5ed53ff7de860c31d3992ba78",
  "texts": {
   "nma_academy": "Skapa och gå kurser med lektioner och intyg.",
   "nma_acc": "Håll ordning på bokföring, utgifter och rapporter.",
@@ -61,6 +61,7 @@
   "nma_sentry": "Få larm om stöld, manipulering och incidenter.",
   "nma_split": "Delar en betalning mellan flera personer eller företag.",
   "nma_stat": "Se försäljning, vinst och trender i en vy.",
+  "nma_station": "Sköt pumpar, laddare, tankar, butik och flottkunder på ett ställe.",
   "nma_status": "Se om varje tjänst fungerar som den ska.",
   "nma_stock": "Vet vad du har, vad som säljer och vad du ska beställa.",
   "nma_suite": "Varje kärntjänst i en plan till ett pris.",

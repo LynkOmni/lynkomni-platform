@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "ac9a04feb94cbb569d52cdb79e4e17e5d6ec41f5ed53ff7de860c31d3992ba78",
  "texts": {
   "nma_academy": "Create and take courses, with lessons and certificates.",
   "nma_acc": "Keep your books, expenses and reports in order.",
@@ -61,6 +61,7 @@
   "nma_sentry": "Get alerts about theft, tampering and incidents.",
   "nma_split": "Shares one payment between several people or businesses.",
   "nma_stat": "See your sales, profit and trends in one view.",
+  "nma_station": "Run your pumps, chargers, tanks, shop and fleet customers in one place.",
   "nma_status": "See whether every service is running normally.",
   "nma_stock": "Know what you have, what is selling and what to reorder.",
   "nma_suite": "Every core service in one plan at one price.",

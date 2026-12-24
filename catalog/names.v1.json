@@ -366,6 +366,14 @@
    "spoken": "Link Gate"
   },
   {
+   "id": "station",
+   "name": "LynkStation",
+   "kind": "product",
+   "family": "lynkstation",
+   "icon": "product-station",
+   "spoken": "Link Station"
+  },
+  {
    "id": "hub",
    "name": "LynkHub",
    "kind": "service",

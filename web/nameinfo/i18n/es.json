@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "ac9a04feb94cbb569d52cdb79e4e17e5d6ec41f5ed53ff7de860c31d3992ba78",
  "texts": {
   "nma_academy": "Crea y sigue cursos, con lecciones y certificados.",
   "nma_acc": "Mantén en orden tus cuentas, gastos e informes.",
@@ -61,6 +61,7 @@
   "nma_sentry": "Recibe alertas de robo, manipulación e incidentes.",
   "nma_split": "Reparte un pago entre varias personas o empresas.",
   "nma_stat": "Mira tus ventas, ganancias y tendencias en una sola vista.",
+  "nma_station": "Gestiona tus surtidores, cargadores, tanques, tienda y clientes con flotas en un solo lugar.",
   "nma_status": "Comprueba que cada servicio funciona con normalidad.",
   "nma_stock": "Sabe qué tienes, qué se vende y qué volver a pedir.",
   "nma_suite": "Todos los servicios principales en un plan y a un precio.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "b520aa5b6f7a5e05d0c432227fd75620337ccb519e4e2964f92dad2cb74fabe1",
  "texts": {
   "nm_academy": "Cursussen & training",
   "nm_acc": "Boekhouding",
@@ -81,6 +81,7 @@
   "nm_sentry": "Meldingen van diefstal en incidenten",
   "nm_split": "Gedeelde betalingen",
   "nm_stat": "Analyses",
+  "nm_station": "Tank- en laadstation",
   "nm_status": "Dienststatus",
   "nm_stock": "Voorraad",
   "nm_suite": "Alles-in-één",

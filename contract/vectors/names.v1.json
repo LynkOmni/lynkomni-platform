@@ -566,6 +566,15 @@
    ]
   },
   {
+   "name": "LynkStation",
+   "brand_first": "LynkStation (Fuel and charging station)",
+   "plain_first": "Fuel and charging station (LynkStation)",
+   "part_of": null,
+   "icon": "product-station",
+   "spoken": "Link Station",
+   "similar": []
+  },
+  {
    "name": "LynkHub",
    "brand_first": "LynkHub (Developer portal)",
    "plain_first": "Developer portal (LynkHub)",

@@ -83,7 +83,7 @@ export function columns(lang: string, words?: Words): Column[] {
       brand("school", "LynkSchool", "/school"), brand("academy", "LynkAcademy", "/academy"), brand("jobs", "LynkJobs", "/jobs")] },
     { id: "solutions", title: tt("solutions"), items: [txt(lang, "merchants", "merchants", "/solutions/merchants"), txt(lang, "suppliers", "suppliers", "/solutions/suppliers"),
       txt(lang, "individuals", "individuals", "/solutions/individuals"), txt(lang, "companies", "companies", "/solutions/companies"), txt(lang, "organisations", "organisations", "/solutions/organisations"),
-      brand("booking", "LynkBooking", "/booking"), brand("essential", "LynkEssential", "/essential"), brand("bet", "LynkBet", "/betting"), txt(lang, "currency", "currency", "/exchange"),
+      brand("booking", "LynkBooking", "/booking"), brand("essential", "LynkEssential", "/essential"), brand("bet", "LynkBet", "/betting"), brand("station", "LynkStation", "/station"), txt(lang, "currency", "currency", "/exchange"),
       txt(lang, "cards", "cards", "/cards")] },
     { id: "developers", title: tt("developers"), items: [brand("dev", "LynkDev", "/developers"), brand("hub", "LynkHub", "https://app.lynkomni.com/developers"), brand("doc", "LynkDoc", "/developers/docs"), brand("api", "LynkAPI", "/developers/api"),
       brand("sdk", "LynkSDK", "/developers/sdks")] },

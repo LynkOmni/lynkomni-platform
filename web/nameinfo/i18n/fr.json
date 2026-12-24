@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "ac9a04feb94cbb569d52cdb79e4e17e5d6ec41f5ed53ff7de860c31d3992ba78",
  "texts": {
   "nma_academy": "Créez et suivez des cours, avec leçons et certificats.",
   "nma_acc": "Tenez vos comptes, dépenses et rapports en ordre.",
@@ -61,6 +61,7 @@
   "nma_sentry": "Recevez des alertes en cas de vol, de manipulation ou d'incident.",
   "nma_split": "Partage un paiement entre plusieurs personnes ou entreprises.",
   "nma_stat": "Voyez vos ventes, vos bénéfices et vos tendances d'un coup d'œil.",
+  "nma_station": "Gérez vos pompes, bornes, cuves, boutique et clients avec flotte au même endroit.",
   "nma_status": "Voyez si chaque service fonctionne normalement.",
   "nma_stock": "Sachez ce que vous avez, ce qui se vend et quoi recommander.",
   "nma_suite": "Tous les services essentiels dans une seule formule, à un seul prix.",

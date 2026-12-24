@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "ac9a04feb94cbb569d52cdb79e4e17e5d6ec41f5ed53ff7de860c31d3992ba78",
  "texts": {
   "nma_academy": "Napravite i pohađajte kurseve s lekcijama i potvrdama.",
   "nma_acc": "Držite knjige, troškove i izvještaja u redu.",
@@ -61,6 +61,7 @@
   "nma_sentry": "Primajte upozorenja o krađi, neovlaštenom diranju i incidentima.",
   "nma_split": "Dijeli jedno plaćanje između više osoba ili kompaniji.",
   "nma_stat": "Pogledajte prodaju, dobit i trendove u jednom prikazu.",
+  "nma_station": "Vodite pumpe, punjače, rezervoare, prodavnicu i klijente s voznim parkom na jednom mjestu.",
   "nma_status": "Provjerite radi li svaka usluga normalno.",
   "nma_stock": "Znajte šta imate, šta se prodaje i šta treba naručiti.",
   "nma_suite": "Svaka osnovna usluga u jednom planu po jednoj cijeni.",

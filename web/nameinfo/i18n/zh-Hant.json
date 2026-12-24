@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "ac9a04feb94cbb569d52cdb79e4e17e5d6ec41f5ed53ff7de860c31d3992ba78",
  "texts": {
   "nma_academy": "建立和學習課程，含課堂和證書。",
   "nma_acc": "把帳本、開支和報表整理得井井有條。",
@@ -61,6 +61,7 @@
   "nma_sentry": "接收竊盜、竄改和事件提醒。",
   "nma_split": "把一筆付款分給多個人或多家企業。",
   "nma_stat": "在一個頁面看到銷售、利潤和趨勢。",
+  "nma_station": "在一處管理加油機、充電樁、油槽、商店和車隊客戶。",
   "nma_status": "查看每項服務是否正常運作。",
   "nma_stock": "知道你有什麼、什麼好賣、該補什麼貨。",
   "nma_suite": "所有核心服務，一個方案，一個價格。",

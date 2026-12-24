@@ -868,6 +868,22 @@
    "own_account": true
   },
   {
+   "id": "station",
+   "family": "lynkstation",
+   "name": "LynkStation API",
+   "can": "Pumps, chargers, prices, tanks, sales, orders and fleet accounts of the account's own stations, with webhooks; never starts or stops a pump or a charger; no name, card or plate in any event",
+   "usage": "plan_limits",
+   "build_section": 9,
+   "scopes": [
+    "pumps.read",
+    "fuel_prices.read",
+    "tanks.read",
+    "station_sales.read",
+    "station_orders.read"
+   ],
+   "own_account": true
+  },
+  {
    "id": "ops",
    "family": "lynkops",
    "name": "LynkOps",

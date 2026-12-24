@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "ac9a04feb94cbb569d52cdb79e4e17e5d6ec41f5ed53ff7de860c31d3992ba78",
  "texts": {
   "nma_academy": "Crea e segui corsi, con lezioni e certificati.",
   "nma_acc": "Tieni in ordine contabilità, spese e report.",
@@ -61,6 +61,7 @@
   "nma_sentry": "Ricevi avvisi di furto, manomissione e incidenti.",
   "nma_split": "Divide un pagamento tra più persone o aziende.",
   "nma_stat": "Vedi vendite, profitti e andamenti in un'unica vista.",
+  "nma_station": "Gestisci pompe, colonnine, serbatoi, negozio e clienti con flotte in un unico posto.",
   "nma_status": "Controlla che ogni servizio funzioni normalmente.",
   "nma_stock": "Sai cosa hai, cosa si vende e cosa riordinare.",
   "nma_suite": "Tutti i servizi principali in un piano a un solo prezzo.",

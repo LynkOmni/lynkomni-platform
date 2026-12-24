@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "b520aa5b6f7a5e05d0c432227fd75620337ccb519e4e2964f92dad2cb74fabe1",
  "texts": {
   "nm_academy": "Khóa học & đào tạo",
   "nm_acc": "Kế toán",
@@ -81,6 +81,7 @@
   "nm_sentry": "Cảnh báo trộm cắp và sự cố",
   "nm_split": "Chia thanh toán",
   "nm_stat": "Phân tích",
+  "nm_station": "Trạm nhiên liệu và sạc điện",
   "nm_status": "Trạng thái dịch vụ",
   "nm_stock": "Kho hàng",
   "nm_suite": "Tất cả trong một",

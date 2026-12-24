@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "b520aa5b6f7a5e05d0c432227fd75620337ccb519e4e2964f92dad2cb74fabe1",
  "texts": {
   "nm_academy": "강좌 및 교육",
   "nm_acc": "회계",
@@ -81,6 +81,7 @@
   "nm_sentry": "도난 및 사고 알림",
   "nm_split": "분할 결제",
   "nm_stat": "분석",
+  "nm_station": "주유 및 충전소",
   "nm_status": "서비스 상태",
   "nm_stock": "재고",
   "nm_suite": "올인원",

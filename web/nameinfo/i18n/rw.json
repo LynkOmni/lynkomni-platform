@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "ac9a04feb94cbb569d52cdb79e4e17e5d6ec41f5ed53ff7de860c31d3992ba78",
  "texts": {
   "nma_academy": "Kora kandi wige amasomo, afite amasomo arambuye n'impamyabumenyi.",
   "nma_acc": "Gumana ibitabo, amafaranga wakoresheje na raporo bifite gahunda.",
@@ -61,6 +61,7 @@
   "nma_sentry": "Bona imenyesha ry'ubujura, kwangiza n'ibibazo.",
   "nma_split": "Igabanya ubwishyu bumwe ku bantu cyangwa ibigo byinshi.",
   "nma_stat": "Reba ibyo wagurishije, inyungu n'uko ibintu bigenda ahantu hamwe.",
+  "nma_station": "Yobora pompe, ibikoresho byongera umuriro, ibigega, iduka n'abakiriya bafite imodoka nyinshi ahantu hamwe.",
   "nma_status": "Reba niba buri serivisi ikora neza.",
   "nma_stock": "Menya ibyo ufite, ibigurwa n'ibyo ugomba kongera gutumiza.",
   "nma_suite": "Serivisi zose z'ingenzi muri gahunda imwe ku giciro kimwe.",

@@ -174,7 +174,8 @@
   "lynkexchange": "M5",
   "lynkpos": "M5",
   "lynkvcard": "M5",
-  "lynkmap": "E"
+  "lynkmap": "E",
+  "lynkstation": "M5"
  },
  "across": {
   "language_waves": "E",
@@ -184,14 +185,6 @@
   "merging": "M"
  },
  "waiting": [
-  {
-   "name": "LynkStation",
-   "session": "M5",
-   "section": "9",
-   "tasks": "STN-01 to STN-20",
-   "leader_recorded_in": "claude/lynkomni-lynkstation-tasks.md",
-   "waits_for": "Lynk Build M registers its family, prices and name (build table 88.6)"
-  },
   {
    "name": "LynkMedix",
    "session": "MED",

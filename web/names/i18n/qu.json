@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "b520aa5b6f7a5e05d0c432227fd75620337ccb519e4e2964f92dad2cb74fabe1",
  "texts": {
   "nm_academy": "Yachachiykuna yachaypas",
   "nm_acc": "Contabilidad",
@@ -81,6 +81,7 @@
   "nm_sentry": "Suwakuy, imapas pasakuy willapaykuna",
   "nm_split": "Rak'isqa qullqi qaykuna",
   "nm_stat": "Analisis",
+  "nm_station": "Kumbustibli chaymanta kargana istasyun",
   "nm_status": "Yanapakuykunapa kaynin",
   "nm_stock": "Waqaychasqa imakuna",
   "nm_suite": "Llapan hukllapi",

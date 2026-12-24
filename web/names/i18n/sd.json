@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "b520aa5b6f7a5e05d0c432227fd75620337ccb519e4e2964f92dad2cb74fabe1",
  "texts": {
   "nm_academy": "ڪورس ۽ تربيت",
   "nm_acc": "حساب ڪتاب",
@@ -81,6 +81,7 @@
   "nm_sentry": "چوري ۽ واقعن جا الرٽ",
   "nm_split": "ورهايل ادائگيون",
   "nm_stat": "تجزيو",
+  "nm_station": "ٻارڻ ۽ چارجنگ اسٽيشن",
   "nm_status": "خدمت جي حالت",
   "nm_stock": "اسٽاڪ",
   "nm_suite": "سڀ هڪ ۾",

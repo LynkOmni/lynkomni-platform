@@ -1167,11 +1167,19 @@
    "side": "internal"
   },
   {
+   "address": "/station",
+   "side": "internal"
+  },
+  {
    "address": "/external/cctv",
    "side": "external"
   },
   {
    "address": "/external/gate",
+   "side": "external"
+  },
+  {
+   "address": "/external/station",
    "side": "external"
   },
   {
@@ -2577,11 +2585,19 @@
    "kind": "mirrored"
   },
   {
+   "path": "/station",
+   "kind": "mirrored"
+  },
+  {
    "path": "/external/cctv",
    "kind": "mirrored"
   },
   {
    "path": "/external/gate",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/station",
    "kind": "mirrored"
   },
   {
@@ -3149,6 +3165,10 @@
   {
    "workspace": "/gate",
    "storefront": "/external/gate"
+  },
+  {
+   "workspace": "/station",
+   "storefront": "/external/station"
   },
   {
    "workspace": "/developers",

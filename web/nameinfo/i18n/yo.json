@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "ac9a04feb94cbb569d52cdb79e4e17e5d6ec41f5ed53ff7de860c31d3992ba78",
  "texts": {
   "nma_academy": "Ṣẹ̀dá kí o sì kọ́ ẹ̀kọ́, pẹ̀lú àwọn ìdánilẹ́kọ̀ọ́ àti ìwé ẹ̀rí.",
   "nma_acc": "Jẹ́ kí ìwé owó, ìnáwó àti ìjábọ̀ rẹ wà létòlétò.",
@@ -61,6 +61,7 @@
   "nma_sentry": "Gba ìkìlọ̀ nípa olè, ìdàrúdàpọ̀ àti ìṣẹ̀lẹ̀.",
   "nma_split": "Ń pín ìsanwó kan láàrin ènìyàn tàbí ilé iṣẹ́ púpọ̀.",
   "nma_stat": "Wo títà, èrè àti ìtẹ̀sí rẹ ní ojú kan.",
+  "nma_station": "Ṣàkóso àwọn ẹ̀rọ epo, ẹ̀rọ iná, táǹkì epo, ilé ìtajà àti àwọn oníbàárà tó ní ọkọ̀ púpọ̀ níbi kan.",
   "nma_status": "Wò bóyá gbogbo iṣẹ́ ń ṣiṣẹ́ déédéé.",
   "nma_stock": "Mọ ohun tí o ní, ohun tó ń tà àti ohun tí o máa tún pè.",
   "nma_suite": "Gbogbo iṣẹ́ pàtàkì nínú ètò kan ní iye owó kan.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "ac9a04feb94cbb569d52cdb79e4e17e5d6ec41f5ed53ff7de860c31d3992ba78",
  "texts": {
   "nma_academy": "Ƙirƙira ka ɗauki kwasa-kwasai, da darussa da takardun shaida.",
   "nma_acc": "Ka riƙe littattafanka, kuɗaɗen da ka kashe da rahotanni cikin tsari.",
@@ -61,6 +61,7 @@
   "nma_sentry": "Sami faɗakarwa game da sata, ɓarna da abubuwan da suka faru.",
   "nma_split": "Yana raba biya ɗaya tsakanin mutane ko kasuwanci da yawa.",
   "nma_stat": "Duba cinikinka, riba da yanayi a wuri ɗaya.",
+  "nma_station": "Gudanar da famfuna, caja, tankuna, shago da abokan ciniki masu ayarin motoci a wuri ɗaya.",
   "nma_status": "Duba ko kowane sabis yana aiki daidai.",
   "nma_stock": "San abin da kake da shi, abin da ke sayuwa da abin da za a sake oda.",
   "nma_suite": "Duk muhimman ayyuka a shiri ɗaya da farashi ɗaya.",

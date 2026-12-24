@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
+ "source_sha256": "b520aa5b6f7a5e05d0c432227fd75620337ccb519e4e2964f92dad2cb74fabe1",
  "texts": {
   "nm_academy": "Kurs og opplæring",
   "nm_acc": "Regnskap",
@@ -81,6 +81,7 @@
   "nm_sentry": "Varsler om tyveri og hendelser",
   "nm_split": "Delte betalinger",
   "nm_stat": "Analyse",
+  "nm_station": "Bensin- og ladestasjon",
   "nm_status": "Tjenestestatus",
   "nm_stock": "Lager",
   "nm_suite": "Alt i ett",
