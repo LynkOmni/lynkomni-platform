@@ -234,6 +234,22 @@
     "@type": "Answer",
     "text": "Report it on the safety page. If someone got into your account, lock it."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I report an advert?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Choose Report this ad under the advert and say why."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why was my advert stopped?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A person found that it broke a rule. We tell you which one and why."
+   }
   }
  ]
 }

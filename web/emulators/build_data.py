@@ -21,7 +21,7 @@ def svg(path):
 
 
 # Shared word packs: an emulator that imports the module carries the folder's words too (one translation, used everywhere).
-SHARED_WORDS = (("ts/src/shell.js", os.path.join("web", "shell")), ("ts/src/deviceshell.js", os.path.join("web", "shell")), ("ts/src/queuedesk.js", os.path.join("web", "shell")), ("ts/src/surveydesk.js", os.path.join("web", "shell")), ("ts/src/trackview.js", os.path.join("web", "tracking")), ("ts/src/emulator.js", os.path.join("web", "pos")), ("ts/src/ads.js", os.path.join("web", "pos")), ("ts/src/placeholder.js", os.path.join("web", "wait")), ("ts/src/sharedview.js", os.path.join("web", "shared")), ("ts/src/hints.js", os.path.join("web", "shell")), ("ts/src/footer.js", os.path.join("web", "footer")), ("ts/src/appshell.js", os.path.join("web", "navigation")), ("ts/src/chatview.js", os.path.join("web", "chat")), ("ts/src/assistview.js", os.path.join("web", "assist")), ("ts/src/wrongview.js", os.path.join("web", "assist")), ("ts/src/officeview.js", os.path.join("web", "office")), ("ts/src/deskdemo.js", os.path.join("web", "market")), ("ts/src/officeview.js", os.path.join("web", "portal")), ("ts/src/workview.js", os.path.join("web", "work")), ("ts/src/waysview.js", os.path.join("web", "waysin")), ("ts/src/fields.js", os.path.join("web", "fields")), ("ts/src/emailfield.js", os.path.join("web", "fields")), ("ts/src/surveydesk.js", os.path.join("web", "fields")), ("ts/src/partnerhub.js", os.path.join("web", "shell")), ("ts/src/history.js", os.path.join("web", "shell")), ("ts/src/emkit.js", os.path.join("web", "shell")))   # the device kit's settings words (emk_) live in the shell words   # Partner Hub Connect shows the shell's staff PIN pad
+SHARED_WORDS = (("ts/src/shell.js", os.path.join("web", "shell")), ("ts/src/deviceshell.js", os.path.join("web", "shell")), ("ts/src/queuedesk.js", os.path.join("web", "shell")), ("ts/src/surveydesk.js", os.path.join("web", "shell")), ("ts/src/trackview.js", os.path.join("web", "tracking")), ("ts/src/emulator.js", os.path.join("web", "pos")), ("ts/src/ads.js", os.path.join("web", "pos")), ("ts/src/placeholder.js", os.path.join("web", "wait")), ("ts/src/sharedview.js", os.path.join("web", "shared")), ("ts/src/hints.js", os.path.join("web", "shell")), ("ts/src/footer.js", os.path.join("web", "footer")), ("ts/src/appshell.js", os.path.join("web", "navigation")), ("ts/src/chatview.js", os.path.join("web", "chat")), ("ts/src/assistview.js", os.path.join("web", "assist")), ("ts/src/wrongview.js", os.path.join("web", "assist")), ("ts/src/qualityview.js", os.path.join("web", "assist")), ("ts/src/checkdeskview.js", os.path.join("web", "assist")), ("ts/src/officeview.js", os.path.join("web", "office")), ("ts/src/deskdemo.js", os.path.join("web", "market")), ("ts/src/officeview.js", os.path.join("web", "portal")), ("ts/src/workview.js", os.path.join("web", "work")), ("ts/src/waysview.js", os.path.join("web", "waysin")), ("ts/src/fields.js", os.path.join("web", "fields")), ("ts/src/emailfield.js", os.path.join("web", "fields")), ("ts/src/surveydesk.js", os.path.join("web", "fields")), ("ts/src/partnerhub.js", os.path.join("web", "shell")), ("ts/src/history.js", os.path.join("web", "shell")), ("ts/src/emkit.js", os.path.join("web", "shell")))   # the device kit's settings words (emk_) live in the shell words   # Partner Hub Connect shows the shell's staff PIN pad
 
 
 def uses_shell(emulator):
@@ -73,8 +73,8 @@ def _packs(base):
 
 # The MASTER UPDATE section 1 parts (the bell, sign-in parts, LynkAssist, breadcrumbs): their words travel only in a file that
 # shows them, so a device that does not import them never carries their words (size budget).
-PART_MODULES = ("explain.ts", "sentme.ts", "devicekit.ts", "signin.ts", "notify.ts", "assist.ts", "breadcrumbs.ts", "attenddesk.ts", "queuedesk.ts", "surveydesk.ts", "peoplehub.ts", "afterpay.ts", "officeview.ts", "workview.ts", "waysview.ts", "ads.ts", "hints.ts", "emkit.ts", "placeholder.ts", "brandview.ts")   # ads and hints: their words travel only with pages that import them
-PART_WORDS = {"explain.ts": ("ex_",), "sentme.ts": ("sme_",), "signin.ts": ("pin_", "match_"), "notify.ts": ("ntf_", "msg_"), "assist.ts": ("as_",), "breadcrumbs.ts": ("crumbs",), "peopleparts.ts": ("ppl_",),
+PART_MODULES = ("explain.ts", "supportmail.ts", "sentme.ts", "devicekit.ts", "signin.ts", "notify.ts", "assist.ts", "breadcrumbs.ts", "attenddesk.ts", "queuedesk.ts", "surveydesk.ts", "peoplehub.ts", "afterpay.ts", "officeview.ts", "workview.ts", "waysview.ts", "ads.ts", "hints.ts", "emkit.ts", "placeholder.ts", "brandview.ts")   # ads and hints: their words travel only with pages that import them
+PART_WORDS = {"explain.ts": ("ex_",), "learn.ts": ("ln_",), "supportmail.ts": ("spm_",), "sentme.ts": ("sme_",), "signin.ts": ("pin_", "match_"), "notify.ts": ("ntf_", "msg_"), "assist.ts": ("as_",), "breadcrumbs.ts": ("crumbs",), "peopleparts.ts": ("ppl_",),
               "attenddesk.ts": ("ppl_at_",), "queuedesk.ts": ("ppl_qu_",), "surveydesk.ts": ("ppl_sv_",),   # build section 3B: each desk's own words travel only with that desk
               "emkit.ts": ("emk_",), "emulatorpanel.ts": ("emp_",),
               "appshell.ts": ("nv_",), "chatview.ts": ("ch_",), "assistview.ts": ("at_",), "wrongview.ts": ("aw_",), "officeview.ts": ("of_",), "workview.ts": ("wk_",), "waysview.ts": ("wy_",),
@@ -242,6 +242,12 @@ def language_packs(emulator):
     if imports_part(emulator, "readaloud.ts"):                        # Read this aloud travels with every page that has it (build section 6)
         shell = _packs(os.path.join(ROOT, "web", "shell"))
         own = {lang: {**own[lang], "texts": {**{k: x for k, x in shell[lang]["texts"].items() if k.startswith("ra_")}, **own[lang]["texts"]}} for lang in own}
+    if imports_part(emulator, "hardwarehelp.ts"):                     # the hardware pages' own shared words, exactly those they name (DRIVER UPDATE D77)
+        import re
+        with open(os.path.join(ROOT, "ts", "src", "hardwarehelp.ts"), encoding="utf-8") as f:
+            named = set(re.findall(r'"([a-z][a-z0-9_]*)"', f.read()))
+        shell = _packs(os.path.join(ROOT, "web", "shell"))
+        own = {lang: {**own[lang], "texts": {**{k: x for k, x in shell[lang]["texts"].items() if k in named}, **own[lang]["texts"]}} for lang in own}
     carried = [m for m in ("devicenote.ts", "keyboard.ts") if imports_part(emulator, m)]
     if carried:                                                      # the panel's plain lines and the drawn keyboard travel with every page that shows them
         import re
@@ -383,6 +389,9 @@ def icons_used(emulator):
             if name.endswith((".ts", ".html")) and not name.endswith(".generated.ts"):
                 with open(os.path.join(folder, name), encoding="utf-8") as f:
                     text += f.read()
+    if imports_part(emulator, "chatview.ts"):   # the join, transfer, waiting and exit lines take their icons from the chat register, which no source file names
+        with open(os.path.join(ROOT, "catalog", "chat.v1.json"), encoding="utf-8") as f:
+            text += "".join(f'"{x["icon"]}"' for x in json.load(f)["identity"]["lines"].values())
     all_ids = [i["id"] if isinstance(i, dict) else i for i in brand.manifest()["icons"]]
     return sorted(i for i in all_ids if i.startswith(("status-", "product-")) or re.search(r"[\"'`/:]" + re.escape(i) + r"[\"'`@]", text))
 
@@ -642,7 +651,7 @@ def main(emulator):
                   # the browser tab icon (brand surface "favicon"): the light-theme emblem for light browsers, the dark-theme emblem for dark ones
                   "favicon": {th: svg(brand.for_surface("favicon", th).path) for th in ("light", "dark")},
                   # LynkAssist's and LynkSupport's profile pictures, on the pages that draw a chat (CHAT IDENTITY, blueprint 119)
-                  **({"identity": identity_pictures()} if imports_part(emulator, "chatview.ts") else {})},
+                  **({"identity": identity_pictures()} if imports_part(emulator, "chatview.ts") or "setIdentityPictures(DATA" in imported_sources(emulator) else {})},
         "pictures": {"offLight": svg(pic["light"].path), "offDark": svg(pic["dark"].path), "offAlt": pic["light"].alt,
                      # the LynkLetter picture fills the newsletter box of the main footer (no empty space), on pages that draw it
                      **({"newsLight": svg(visuals.get("spot-newsletter", "light").path), "newsDark": svg(visuals.get("spot-newsletter", "dark").path)} if "footer" in imported_modules(emulator) else {})},

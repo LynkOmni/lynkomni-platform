@@ -234,6 +234,22 @@
     "@type": "Answer",
     "text": "Denúncielo en la página de seguridad. Si alguien entró en su cuenta, bloquéela."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo denuncio un anuncio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Elija «Denunciar este anuncio» debajo del anuncio y diga por qué."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Por qué se detuvo mi anuncio?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Una persona comprobó que incumplía una regla. Le decimos cuál y por qué."
+   }
   }
  ]
 }

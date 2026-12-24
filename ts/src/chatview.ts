@@ -15,7 +15,7 @@
  *  t(). Chat is customer-and-business and support only; it is never called end-to-end encrypted. */
 import type { ChatRegister, ChatState, SoundMoment } from "./chat.js";
 import { liveSign, mask, ownConnection, shownState, chatSoundFor, identityPicture, identityLabel, identityHeader, identityLine } from "./chat.js";
-import { identityPictureSvg, type IdentityPictures } from "./brand.js";
+import { identityPictureSvg, setIdentityPictures, type IdentityPictures } from "./brand.js";
 import type { SoundSet, Sound } from "./keytones.js";
 import { playSound } from "./keytones.js";
 import { noticeHtml } from "./errorbox.js";
@@ -35,7 +35,7 @@ export interface ChatLook {
 }
 /** The page's two profile pictures (the build's brand.identity), set once by each page that draws a chat. */
 let CH_PICS: IdentityPictures | null = null;
-export function setChatPictures(p: IdentityPictures | null | undefined): void { CH_PICS = p ?? null; }
+export function setChatPictures(p: IdentityPictures | null | undefined): void { CH_PICS = p ?? null; setIdentityPictures(p); }
 /** LynkAssist's or LynkSupport's picture for a place (list, header, message, label): the register gives the size, the brand
  *  module the drawing; both themes travel and the page's theme shows its own. Nothing for anyone else: agents have no photo. */
 export function chatPictureHtml(reg: ChatRegister, who: "assistant" | "support", place: "list" | "header" | "message" | "label"): string {

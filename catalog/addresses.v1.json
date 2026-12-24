@@ -212,7 +212,8 @@
   "/verify",
   "/map",
   "/ads/policy",
-  "/hardware/check"
+  "/hardware/check",
+  "/faq/how-lynkassist-works"
  ],
  "app_paths": [
   "/accounting",

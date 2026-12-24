@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
+ "source_sha256": "6253de3e28c11365525ed81e02cff65d0e15f437d8fc8a8b658175005f21baba",
  "texts": {
   "stu_affects": "E aafia ai",
   "stu_all_normal": "O loo galulue lelei auaunaga uma.",
@@ -95,6 +95,18 @@
   "stu_x_done": "Na matou faafouina le tusi faamaonia ma siaki itulagi taitasi.",
   "stu_x_effect": "Na le manuia saini fou i totonu. Sa galulue pea masini ua uma ona saini i totonu.",
   "title": "Itulau o le tulaga o auaunaga",
-  "stu_mine": "Mea o loʻo e mulimuli ai"
+  "stu_mine": "Mea o loʻo e mulimuli ai",
+  "stu_sc_title": "Le lelei o le tausia o a matou folafolaga",
+  "stu_sc_note": "E faitau e le faiga, e le tusia lava i lima. E na o folafolaga ua oo i le taimi e faitau, ma e tumau iinei le masina na matou le ausia.",
+  "stu_sc_m_support": "E tali e se tagata se talosaga fesoasoani i le taimi tonu",
+  "stu_sc_m_safety": "E vaai e se tagata se lipoti saogalemu i le taimi tonu",
+  "stu_sc_m_wrong": "E siaki se tali sese i le taimi tonu",
+  "stu_sc_m_review": "E faʻasalalau le mea na tupu i le taimi tonu",
+  "stu_sc_working": "Sa galue a matou auaunaga",
+  "stu_sc_kept": "{kept} o le {n} na tausia ({percent}%)",
+  "stu_sc_few": "E itiiti ifo i le 5, o lea e le faʻaalia ai se numera",
+  "stu_sc_none": "E leai se mea na oo i le taimi",
+  "stu_sc_more": "Faʻaali masina ua mavae",
+  "stu_sc_less": "Faʻaali na o lenei masina"
  }
 }

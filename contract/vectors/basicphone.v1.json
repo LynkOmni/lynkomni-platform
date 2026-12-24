@@ -170,6 +170,16 @@
     "identity_stolen",
     "Someone is using my name or my ID. What do I do?",
     "Report it on the safety page. If someone got into your account, lock it."
+   ],
+   [
+    "ad_report",
+    "How do I report an advert?",
+    "Choose Report this ad under the advert and say why."
+   ],
+   [
+    "ad_stopped",
+    "Why was my advert stopped?",
+    "A person found that it broke a rule. We tell you which one and why."
    ]
   ]
  },

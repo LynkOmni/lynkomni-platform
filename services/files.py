@@ -100,7 +100,9 @@ class Files:
         return s.p.billing.entitlement(m, "lynkfiles")
 
     def used(s, m):
-        return sum(v["size"] for _, d in s.docs.items() if d["merchant"] == m and not d.get("deleted") for v in d["versions"])
+        """Every version kept, and the files of the business's conversations (ATTACH UPDATE 94: they count toward the same storage)."""
+        chats = getattr(s.p, "attachments", None)
+        return sum(v["size"] for _, d in s.docs.items() if d["merchant"] == m and not d.get("deleted") for v in d["versions"]) + (chats.used(m) if chats else 0)
 
     def _check_bytes(s, m, data):
         kind = F.sniff(data)

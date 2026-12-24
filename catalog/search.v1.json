@@ -1665,6 +1665,20 @@
    "langs": "all",
    "build_section": 14,
    "status": "planned"
+  },
+  {
+   "url": "https://lynkomni.com/faq/how-lynkassist-works",
+   "kind": "help",
+   "title_key": "seo_title_www-faq-how-lynkassist-works",
+   "description_key": "seo_desc_www-faq-how-lynkassist-works",
+   "breadcrumb": [
+    "/",
+    "/faq",
+    "/faq/how-lynkassist-works"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "planned"
   }
  ]
 }

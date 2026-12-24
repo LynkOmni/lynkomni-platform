@@ -88,5 +88,17 @@
  "stu_figures_note": "The middle of the real measurements of the last hour.",
  "stu_figures": "Figures",
  "stu_fig_message": "Messages",
- "stu_mine": "What you follow"
+ "stu_mine": "What you follow",
+ "stu_sc_title": "How well we keep our promises",
+ "stu_sc_note": "Counted by the system, never typed. Only promises already due count, and a month we missed stays here.",
+ "stu_sc_m_support": "A person answers a support request in time",
+ "stu_sc_m_safety": "A person looks at a safety report in time",
+ "stu_sc_m_wrong": "A wrong answer is checked in time",
+ "stu_sc_m_review": "What happened is published in time",
+ "stu_sc_working": "Our services were running",
+ "stu_sc_kept": "{kept} of {n} kept ({percent}%)",
+ "stu_sc_few": "Fewer than 5, so no figure is shown",
+ "stu_sc_none": "Nothing was due",
+ "stu_sc_more": "Show earlier months",
+ "stu_sc_less": "Show only this month"
 }

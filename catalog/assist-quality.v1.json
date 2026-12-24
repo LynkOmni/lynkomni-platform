@@ -1,0 +1,13 @@
+{
+ "version": 1,
+ "agreed": "2026-12-24 (build section 12, lane M2; ASSIST UPDATE, master blueprint 75.7 and table 75.9)",
+ "rule": "LynkAssist's quality desk in the Control Center. People read a sample of answers, picked by chance and never by who asked: only answers from public help (answer class 1), never anyone's own records, with emails and long numbers hidden. Scores are totals for each service and each language, against the week before, and a figure is never rounded to look better. No new version goes out while a score is worse by more than catalog/assist-trust.v1.json quality allows. Any of the team may switch something off at once, with a reason; only a lead or the owner may switch it back on, never the person who switched it off, and a language comes back only when it passes its bar. A switch works everywhere at the next decision, and an off switch never takes away a person's own buttons. The sizes are working values.",
+ "sample": {"share_bp": 200, "least": 20, "most": 200, "classes": [1]},
+ "counts_wrong": ["fact", "old", "unsafe"],
+ "harm": ["unsafe"],
+ "min_answers": 50,
+ "min_read": 20,
+ "min_rated": 20,
+ "roles": {"read": ["assist_lead", "assist_staff", "owner"], "off": ["assist_lead", "assist_staff", "owner"], "on": ["assist_lead", "owner"]},
+ "kinds": ["all", "action", "area", "country", "language", "topic"]
+}

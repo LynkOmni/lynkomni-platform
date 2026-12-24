@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "84a38a8896e10bed3cb52fcc2ffff23684774bd7f76cfa321d24c79c05196c1d",
+ "source_sha256": "ac3616a554d41c78e4358bb2e0c1c831b8cd10c3ef387d3bcaf9a399078501e0",
  "texts": {
   "sup_active": "{who} 님이 {when}까지 볼 수 있습니다.",
   "sup_ask_minutes": "{n}분 동안입니다. 저절로 끝납니다.",
@@ -113,6 +113,17 @@
   "sck_why": "왜 바꿔야 합니까?",
   "sck_need": "먼저 이유를 쓰세요.",
   "sck_btn": "틀렸어요",
-  "sck_also": "\"모두 잠그기\"는 모든 기기에서 로그아웃합니다. 은행과 지역 경찰에도 알리세요."
+  "sck_also": "\"모두 잠그기\"는 모든 기기에서 로그아웃합니다. 은행과 지역 경찰에도 알리세요.",
+  "sud_d_general": "일반 도움",
+  "sud_d_account": "계정",
+  "sud_d_billing": "요금제와 청구",
+  "sud_d_payments": "결제",
+  "sud_d_technical": "기술 도움",
+  "sud_d_storefront": "스토어프런트",
+  "sud_d_ads_report": "신고된 광고",
+  "sud_d_advertisers": "광고주",
+  "sud_d_organisations": "조직",
+  "sud_d_safety": "안전",
+  "sud_d_security": "보안"
  }
 }

@@ -234,6 +234,22 @@
     "@type": "Answer",
     "text": "안전 페이지에서 신고하세요. 누군가 내 계정에 들어왔다면 계정을 잠그세요."
    }
+  },
+  {
+   "@type": "Question",
+   "name": "광고를 어떻게 신고하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "광고 아래에서 이 광고 신고를 선택하고 이유를 알려 주세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "제 광고가 왜 중단되었나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "담당자가 규칙 위반을 확인했습니다. 어떤 규칙인지, 왜인지 알려 드립니다."
+   }
   }
  ]
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
+ "source_sha256": "6253de3e28c11365525ed81e02cff65d0e15f437d8fc8a8b658175005f21baba",
  "texts": {
   "stu_affects": "Inaathiri",
   "stu_all_normal": "Huduma zote zinafanya kazi kawaida.",
@@ -95,6 +95,18 @@
   "stu_x_done": "Tulisasisha cheti na kukagua kila eneo.",
   "stu_x_effect": "Majaribio mapya ya kuingia yalishindwa. Vifaa vilivyokuwa vimeingia tayari viliendelea kufanya kazi.",
   "title": "Ukurasa wa hali ya huduma",
-  "stu_mine": "Unayofuatilia"
+  "stu_mine": "Unayofuatilia",
+  "stu_sc_title": "Jinsi tunavyotimiza ahadi zetu",
+  "stu_sc_note": "Huhesabiwa na mfumo, haziandikwi kwa mkono. Ni ahadi zilizofika wakati tu zinazohesabiwa, na mwezi tulioshindwa hubaki hapa.",
+  "stu_sc_m_support": "Mtu hujibu ombi la msaada kwa wakati",
+  "stu_sc_m_safety": "Mtu huangalia ripoti ya usalama kwa wakati",
+  "stu_sc_m_wrong": "Jibu lisilo sahihi hukaguliwa kwa wakati",
+  "stu_sc_m_review": "Kilichotokea huchapishwa kwa wakati",
+  "stu_sc_working": "Huduma zetu zilikuwa zikifanya kazi",
+  "stu_sc_kept": "{kept} kati ya {n} zimetimizwa ({percent}%)",
+  "stu_sc_few": "Chini ya 5, kwa hiyo hakuna takwimu inayoonyeshwa",
+  "stu_sc_none": "Hakuna kilichofika wakati",
+  "stu_sc_more": "Onyesha miezi iliyopita",
+  "stu_sc_less": "Onyesha mwezi huu tu"
  }
 }

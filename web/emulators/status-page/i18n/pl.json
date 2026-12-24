@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
+ "source_sha256": "6253de3e28c11365525ed81e02cff65d0e15f437d8fc8a8b658175005f21baba",
  "texts": {
   "stu_affects": "Dotyczy",
   "stu_all_normal": "Wszystkie usługi działają normalnie.",
@@ -95,6 +95,18 @@
   "stu_x_done": "Odnowiliśmy certyfikat i sprawdziliśmy każdy region.",
   "stu_x_effect": "Nowe logowania nie powiodły się. Urządzenia już zalogowane działały dalej.",
   "title": "Strona stanu usług",
-  "stu_mine": "Co śledzisz"
+  "stu_mine": "Co śledzisz",
+  "stu_sc_title": "Jak dotrzymujemy obietnic",
+  "stu_sc_note": "Liczy system, nikt tego nie wpisuje. Liczą się tylko obietnice, których termin minął, a nieudany miesiąc zostaje tutaj.",
+  "stu_sc_m_support": "Człowiek odpowiada na czas na prośbę o pomoc",
+  "stu_sc_m_safety": "Człowiek na czas ogląda zgłoszenie bezpieczeństwa",
+  "stu_sc_m_wrong": "Błędna odpowiedź jest sprawdzana na czas",
+  "stu_sc_m_review": "Informacja o tym, co się stało, ukazuje się na czas",
+  "stu_sc_working": "Nasze usługi działały",
+  "stu_sc_kept": "Dotrzymano {kept} z {n} ({percent}%)",
+  "stu_sc_few": "Mniej niż 5, więc nie pokazujemy liczby",
+  "stu_sc_none": "Nic nie miało terminu",
+  "stu_sc_more": "Pokaż wcześniejsze miesiące",
+  "stu_sc_less": "Pokaż tylko ten miesiąc"
  }
 }

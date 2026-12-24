@@ -5,17 +5,18 @@ import { PAGE_RETRY, PageWait } from "../../../ts/src/placeholder.js";
 import { STATE_PICTURE, Undo, accountMenu, viewSheet, IFACE_NAME, chart, comingSoon, commandBar, connectionChip, deliverNow, esc, filterRegions, globeSheet, regionName, header, helpPanel, launcher, messageNote, messageText, navigation, notificationsPanel, route, search, state, syncSheet, translationBanner, translator, undoToast, usernameField } from "../../../ts/src/shell.js";
 import type { AddressMap, ChatLang, ChatMessage, Entry, Icon, Link, NavItem, Notice, Pic, StateKind, SyncInfo, T, UsernameStatus, Viewport } from "../../../ts/src/shell.js";
 import type { UserState } from "../../../ts/src/pos.js";
-import { brandMark, markFor } from "../../../ts/src/brand.js";
+import { brandMark, markFor, setIdentityPictures } from "../../../ts/src/brand.js";
 import { buildFooter, mainFooterHtml, newsArt, FOOTER_EMAIL_ID } from "../../../ts/src/footer.js";
 import { emailFieldHtml, wireEmails } from "../../../ts/src/emailfield.js";
 import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
-import type { BrandPlaces } from "../../../ts/src/brand.js";
+import type { BrandPlaces, IdentityPictures } from "../../../ts/src/brand.js";
 import { browserFacts, chooseInterface, safeToSwitch } from "../../../ts/src/interfaces.js";
 import type { Choice } from "../../../ts/src/interfaces.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { arrowNav, gestures } from "../../../ts/src/gestures.js";
 import { afterWrong, numberChoices, numberMatch, numberShown, pinPad, KEY_TONE } from "../../../ts/src/signin.js";
 import { alertSounds, loadPrefs, savePrefs } from "../../../ts/src/soundprefs.js";
+import { supportMail } from "../../../ts/src/supportmail.js";
 import { banner, bell, count, feelFor, mailPart, messagesList, priorityOf, textPart, whySheet } from "../../../ts/src/notify.js";
 import type { Line, Priority, Sent } from "../../../ts/src/notify.js";
 import { askBox, buildPack, confirmCard, decide, fixThis, lookup, receipt } from "../../../ts/src/assist.js";
@@ -31,7 +32,7 @@ const HEADER_ROOM = { computer: 160, tablet: 160, phone: 160 } as const;   // px
 interface CountryPack { code: string; name: string; currency: string; tz: string; locale: string; sample: boolean; card_networks: string[]; wallets: string[]; providers: string[]; ready: Record<string, { ok: boolean; message: string }>; services: { service: string; id?: string; name: string; icon: string; plain: string; href?: string; state: "available" | "coming_soon" }[] }
 interface BuildData {
   icons: Record<string, string>;
-  brand: { body: string; receipt: string; places: BrandPlaces };
+  brand: { body: string; receipt: string; places: BrandPlaces; identity?: IdentityPictures };
   pictures: { offLight: string; offDark: string; offAlt: string; newsLight?: string; newsDark?: string };
   statePictures: Record<string, Record<"light" | "dark", { svg: string; alt: string; contrast?: string }>>;
   states: Record<string, { label: string; meaning: string }>;
@@ -117,6 +118,8 @@ function record(type: string, origin: "device" | "server", payload: unknown): vo
 const T0 = Date.now();
 S.lines = [
   { nid: "n1", kind: "new_sign_in", title: "notice_signin", at: T0 - 60_000, record: "LONTF-2201-4410-8838" },
+  { nid: "n6", kind: "support_solved", title: "spm_solved", at: T0 - 200_000, record: "LOCASE-4402-1187-3052" },
+  { nid: "n7", kind: "assist_fix_done", title: "state_success_title", at: T0 - 250_000 },
   { nid: "n5", kind: "staff_request", title: "demo_ntf_staff", at: T0 - 300_000 },
   { nid: "n4", kind: "stock_low", title: "demo_ntf_stock", at: T0 - 1_200_000, count: 12 },
   { nid: "n2", kind: "receipt", title: "notice_payment", at: T0 - 3_600_000, record: "LORCP-7731-0042-9911", read: true, seen: true },
@@ -179,11 +182,12 @@ function peopleCard(): string {
   const call = `<div class="actions"><button type="button" class="secondary" data-act="ppl:call">${esc(t(S.called ? "demo_back_waiting" : "demo_call_next"))}</button></div>`;
   return `<div class="card" style="grid-column:1/-1"><h2>${esc(t("demo_people_card"))}</h2><div class="pstack"><div>${tk}${call}</div>${idcnEntry({ typed: 6, checkers: ["Ama", "Ben", "Grace"], me: "Grace", chosen: S.checker, triesLeft: null }, t)}${quickRating(t("demo_rate_title"), S.rate, t)}${scoreScale(t("demo_score_title"), S.score, t)}${rateUs(icon, t)}</div></div>`;
 }
+setIdentityPictures(DATA.brand.identity);   // a notification or an email in which LynkAssist or LynkSupport speaks carries their picture (CHAT IDENTITY 119)
 function messagesCard(): string {
   const p = pack();
   const sent: Sent[] = [{ id: "m1", channel: "email", sender: "receipts@mail.lynkomni.com", title: t("demo_mail_title"), at: T0 - 600_000, state: "confirmed" }, { id: "m2", channel: "text", sender: "LynkOmni", title: t("demo_text"), at: T0 - 590_000, state: S.link === "offline" ? "queued" : "sent" }];
   const logo = markFor(DATA.brand.places, "email-header", S.theme === "dark", 160).svg;
-  return `<div class="card" style="grid-column:1/-1"><h2>${esc(t("demo_messages_card"))}</h2><div class="pstack">${mailPart({ title: t("demo_mail_title"), lines: [t("demo_mail_line"), money(1500)], record: "LORCP-7731-0042-9911", button: { label: t("demo_mail_title"), href: "https://pay.lynkomni.com/r/LORCP-7731-0042-9911" }, reason: t("demo_mail_reason"), optIn: false, lang: d0().lang, dir: d0().dir === "rtl" ? "rtl" : "ltr" }, logo, t)}${textPart(t("demo_text"), t)}${messagesList(sent, t, icon, when)}</div><p class="note">${esc(p.sample ? t("sample_country") : p.name)}</p></div>`;
+  return `<div class="card" style="grid-column:1/-1"><h2>${esc(t("demo_messages_card"))}</h2><div class="pstack">${mailPart({ title: t("demo_mail_title"), lines: [t("demo_mail_line"), money(1500)], record: "LORCP-7731-0042-9911", button: { label: t("demo_mail_title"), href: "https://pay.lynkomni.com/r/LORCP-7731-0042-9911" }, reason: t("demo_mail_reason"), optIn: false, lang: d0().lang, dir: d0().dir === "rtl" ? "rtl" : "ltr" }, logo, t)}${mailPart(supportMail("answered", { id: "LOCASE-4402-1187-3052", when: "", helper: "Ana", days: 14, lang: d0().lang, dir: d0().dir === "rtl" ? "rtl" : "ltr" }, t).mail, logo, t)}${textPart(t("demo_text"), t)}${messagesList(sent, t, icon, when)}</div><p class="note">${esc(p.sample ? t("sample_country") : p.name)}</p></div>`;
 }
 const d0 = (): HTMLElement => $("#display");
 /** The breadcrumb trail of the current address, from the address map (core/breadcrumbs.py rules); labels from the menu words. */

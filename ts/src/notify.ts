@@ -4,6 +4,7 @@
  *  state, banners, "Why am I seeing this?", the sound, vibration and light for each priority, the lock-screen wording, and the
  *  message parts (an email, a text and the Messages list). Words come through t(); the kinds and priorities from the register. */
 import { explainText, namesMode } from "./names.js";
+import { identityMark } from "./brand.js";
 import { MESSAGES, MESSAGE_SYSTEM } from "./parts.generated.js";
 import { esc } from "./shell.js";
 import type { Icon, T } from "./shell.js";
@@ -50,6 +51,9 @@ export function ranked(lines: Line[]): Line[] {
 
 export type Filter = "all" | "unread" | string;     // or an area of the register (security, sales, stock ...)
 export const AREA_ICON: Record<string, string> = { security: "ui-lock", account: "ui-user", safety: "product-guard", selling: "ui-receipt", money: "ui-pay-wallet", stock: "product-stock", devices: "ui-settings", staff: "ui-user", support: "product-chat", assist: "product-assist", orders: "ui-cart", marketing: "ui-bell", agent: "ui-float", billing: "ui-receipt", bookings: "product-booking", developers: "product-dev", movement: "product-motion", office: "product-ops", proof: "ui-doc", storefront: "ui-cart" };
+/** The picture of who speaks (CHAT IDENTITY 119): LynkAssist or LynkSupport where the register says so, else the area's icon. */
+const NTF_PIC = 28;
+const faceFor = (kind: string, icon: Icon): string => { const who = kindOf(kind)?.speaker; return (who && identityMark(who, NTF_PIC)) || icon(iconFor(kind)); };
 const iconFor = (kind: string) => AREA_ICON[kindOf(kind)?.area ?? ""] ?? "ui-bell";
 
 function lineHtml(l: Line, t: T, icon: Icon, when: (ms: number) => string): string {
@@ -57,7 +61,7 @@ function lineHtml(l: Line, t: T, icon: Icon, when: (ms: number) => string): stri
   const acts = l.doneBy ? `<p class="ndone">${icon("ui-check")}<span>${esc(t("ntf_done_by", { name: l.doneBy }))}</span></p>`
     : (l.actions ?? []).length ? `<div class="nacts">${(l.actions ?? []).map((a) => `<button type="button" class="chipbtn" data-act="ntf:act:${esc(l.nid)}:${esc(a.id)}">${esc(a.label)}</button>`).join("")}</div>` : "";
   const ack = p === "critical" && !l.acknowledged ? `<button type="button" class="primary small" data-act="ntf:ack:${esc(l.nid)}">${esc(t("ntf_acknowledge"))}</button>` : "";
-  return `<li class="nline p-${p}${l.read ? "" : " unread"}"><div class="nicon">${icon(iconFor(l.kind))}</div><div class="ntext"><a href="#" data-act="ntf:open:${esc(l.nid)}"><span class="nt">${esc(l.title)}</span>${l.count && l.count > 1 ? `<span class="ncount">${esc(t("ntf_times", { n: l.count }))}</span>` : ""}${l.body ? `<span class="nb">${esc(l.body)}</span>` : ""}</a><span class="nmeta">${p === "critical" || p === "high" ? `<span class="nprio">${esc(t(`ntf_prio_${p}`))}</span>` : ""}<time>${esc(when(l.at))}</time>${l.record ? `<code class="rec">${esc(l.record)}</code>` : ""}</span>${acts}${ack}</div><div class="nmenu"><button type="button" class="hbtn" data-act="ntf:read:${esc(l.nid)}" aria-label="${esc(l.read ? t("ntf_mark_unread") : t("ntf_mark_read"))}">${icon(l.read ? "ui-bell" : "ui-check")}</button><button type="button" class="hbtn" data-act="ntf:why:${esc(l.nid)}" aria-label="${esc(t("ntf_why"))}">${icon("ui-info")}</button></div></li>`;
+  return `<li class="nline p-${p}${l.read ? "" : " unread"}"><div class="nicon">${faceFor(l.kind, icon)}</div><div class="ntext"><a href="#" data-act="ntf:open:${esc(l.nid)}"><span class="nt">${esc(l.title)}</span>${l.count && l.count > 1 ? `<span class="ncount">${esc(t("ntf_times", { n: l.count }))}</span>` : ""}${l.body ? `<span class="nb">${esc(l.body)}</span>` : ""}</a><span class="nmeta">${p === "critical" || p === "high" ? `<span class="nprio">${esc(t(`ntf_prio_${p}`))}</span>` : ""}<time>${esc(when(l.at))}</time>${l.record ? `<code class="rec">${esc(l.record)}</code>` : ""}</span>${acts}${ack}</div><div class="nmenu"><button type="button" class="hbtn" data-act="ntf:read:${esc(l.nid)}" aria-label="${esc(l.read ? t("ntf_mark_unread") : t("ntf_mark_read"))}">${icon(l.read ? "ui-bell" : "ui-check")}</button><button type="button" class="hbtn" data-act="ntf:why:${esc(l.nid)}" aria-label="${esc(t("ntf_why"))}">${icon("ui-info")}</button></div></li>`;
 }
 
 /** The bell's list: filters, then New (since the bell was last opened) and Earlier; folded lines show how many times. */
@@ -82,7 +86,7 @@ export function whySheet(l: Line, t: T, icon: Icon): string {
 export function banner(l: Line, t: T, icon: Icon): string {
   const p = priorityOf(l.kind);
   if (p !== "critical" && p !== "high") return "";
-  return `<div class="nbanner p-${p}" role="${p === "critical" ? "alert" : "status"}">${icon(iconFor(l.kind))}<span class="nt">${esc(l.title)}</span>${p === "critical" ? `<button type="button" class="primary small" data-act="ntf:ack:${esc(l.nid)}">${esc(t("ntf_acknowledge"))}</button>` : `<button type="button" class="hbtn" data-act="ntf:dismiss:${esc(l.nid)}" aria-label="${esc(t("close"))}">${icon("ui-close")}</button>`}</div>`;
+  return `<div class="nbanner p-${p}" role="${p === "critical" ? "alert" : "status"}">${faceFor(l.kind, icon)}<span class="nt">${esc(l.title)}</span>${p === "critical" ? `<button type="button" class="primary small" data-act="ntf:ack:${esc(l.nid)}">${esc(t("ntf_acknowledge"))}</button>` : `<button type="button" class="hbtn" data-act="ntf:dismiss:${esc(l.nid)}" aria-label="${esc(t("close"))}">${icon("ui-close")}</button>`}</div>`;
 }
 
 /** How each priority is felt: never by colour, sound or vibration alone (there is always the line and its word). In quiet hours,
@@ -114,24 +118,30 @@ export function textParts(text: string): { encoding: "gsm7" | "unicode"; units: 
   const [one, many] = gsm ? [160, 153] : [70, 67];
   return { encoding: gsm ? "gsm7" : "unicode", units, parts: units === 0 ? 0 : units <= one ? 1 : Math.ceil(units / many) };
 }
-export interface Mail { title: string; lines: string[]; record?: string; button?: { label: string; href: string }; reason: string; optIn: boolean; lang: string; dir: "ltr" | "rtl" }
+export interface Mail { title: string; lines: string[]; record?: string; button?: { label: string; href: string }; reason: string; optIn: boolean; lang: string; dir: "ltr" | "rtl";
+  /** Who speaks (CHAT IDENTITY 119): their picture and name under the logo; agent is a helper's display name, never their legal name. */
+  from?: { who: "assistant" | "support"; agent?: string } }
 /** The email part: the logo (brand place email-header, passed in), one title, short lines, the record number, at most one
  *  button to a lynkomni.com address, then why the person got it, and a one-tap stop only for messages they opted into. */
+function mailFrom(f: NonNullable<Mail["from"]>, t: T): string {
+  const name = f.who === "assistant" ? "LynkAssist" : f.agent ? `${f.agent} · LynkSupport` : "LynkSupport";
+  return `<p class="mfrom">${identityMark(f.who, 44)}<span><strong>${esc(name)}</strong>${f.who === "assistant" ? `<span>${esc(t("msg_assistant"))}</span>` : ""}</span></p>`;
+}
 export function mailPart(m: Mail, logo: string, t: T): string {
   // Every Lynk name is explained once in the whole message, at its first mention (catalog/names.v1.json outside: messages)
   const seen = new Set<string>(), x = (s: string): string => explainText(s, t, namesMode(), seen);
   m = { ...m, title: x(m.title), lines: m.lines.map(x) };
   const btn = m.button && /^https:\/\/([a-z0-9-]+\.)?lynkomni\.com(\/|$)/.test(m.button.href) ? `<p><a class="mbtn" href="${esc(m.button.href)}">${esc(m.button.label)}</a></p>` : "";
-  return `<article class="mail" data-names="off" lang="${esc(m.lang)}" dir="${m.dir}"><header class="mhead">${logo}</header><h3>${esc(m.title)}</h3>${m.lines.map((l) => `<p>${esc(l)}</p>`).join("")}${m.record ? `<p class="mrec">${esc(t("msg_record"))} <code>${esc(m.record)}</code></p>` : ""}${btn}<footer class="mfoot"><p>${esc(m.reason)}</p>${m.optIn ? `<p><a href="#" data-act="msg:stop">${esc(t("msg_stop"))}</a></p>` : ""}<p>${esc(t("msg_never_ask"))}</p></footer></article>`;
+  return `<article class="mail" data-names="off" lang="${esc(m.lang)}" dir="${m.dir}"><header class="mhead">${logo}</header>${m.from ? mailFrom(m.from, t) : ""}<h3>${esc(m.title)}</h3>${m.lines.map((l) => `<p>${esc(l)}</p>`).join("")}${m.record ? `<p class="mrec">${esc(t("msg_record"))} <code>${esc(m.record)}</code></p>` : ""}${btn}<footer class="mfoot"><p>${esc(m.reason)}</p>${m.optIn ? `<p><a href="#" data-act="msg:stop">${esc(t("msg_stop"))}</a></p>` : ""}<p>${esc(t("msg_never_ask"))}</p></footer></article>`;
 }
 export function textPart(text: string, t: T): string {
   text = explainText(text, t, namesMode());
   const p = textParts(text);
   return `<div class="smsbubble" data-names="off"><p>${esc(text)}</p><p class="note">${esc(t("msg_text_parts", { n: p.parts }))}</p></div>`;
 }
-export interface Sent { id: string; channel: "email" | "text" | "push" | "bell"; sender: string; title: string; at: number; state: "queued" | "sent" | "accepted" | "confirmed" | "failed" }
+export interface Sent { id: string; channel: "email" | "text" | "push" | "bell"; sender: string; title: string; at: number; state: "queued" | "sent" | "accepted" | "confirmed" | "failed"; /** LynkAssist or LynkSupport, when one of them speaks. */ who?: "assistant" | "support" }
 /** The Messages part: what LynkOmni sent this person, on which channel and from which address, with its state word. */
 export function messagesList(items: Sent[], t: T, icon: Icon, when: (ms: number) => string): string {
   const ch: Record<Sent["channel"], string> = { email: "ui-doc", text: "product-chat", push: "ui-bell", bell: "ui-bell" };
-  return `<div class="messages"><h2>${esc(t("msg_title"))}</h2><ul class="mlist2">${items.map((m) => `<li>${icon(ch[m.channel])}<div><strong>${esc(m.title)}</strong><span class="muted">${esc(t(`msg_ch_${m.channel}`))} · ${esc(m.sender)} · <time>${esc(when(m.at))}</time></span></div><span class="chip st-${m.state}">${icon(`status-${m.state}`)}<span>${esc(t(`st_${m.state}`))}</span></span></li>`).join("") || `<li class="none">${esc(t("msg_none"))}</li>`}</ul><p class="note">${esc(t("msg_no_tracking"))}</p></div>`;
+  return `<div class="messages"><h2>${esc(t("msg_title"))}</h2><ul class="mlist2">${items.map((m) => `<li>${(m.who && identityMark(m.who, 28)) || icon(ch[m.channel])}<div><strong>${esc(m.title)}</strong><span class="muted">${esc(t(`msg_ch_${m.channel}`))} · ${esc(m.sender)} · <time>${esc(when(m.at))}</time></span></div><span class="chip st-${m.state}">${icon(`status-${m.state}`)}<span>${esc(t(`st_${m.state}`))}</span></span></li>`).join("") || `<li class="none">${esc(t("msg_none"))}</li>`}</ul><p class="note">${esc(t("msg_no_tracking"))}</p></div>`;
 }

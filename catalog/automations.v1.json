@@ -1608,7 +1608,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/control.py ControlCenter.watch"
   },
   {
    "id": "message-orchestrator",

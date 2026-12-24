@@ -836,6 +836,7 @@
   {
    "id": "assist_fix_done",
    "area": "assist",
+   "speaker": "assistant",
    "trigger": "AutomationApplied",
    "audience": "person",
    "basis": "transaction",
@@ -855,6 +856,7 @@
   {
    "id": "assist_needs_confirm",
    "area": "assist",
+   "speaker": "assistant",
    "trigger": "AutomationDrafted",
    "audience": "person",
    "basis": "transaction",
@@ -2769,6 +2771,7 @@
   {
    "id": "assist_morning_brief",
    "area": "assist",
+   "speaker": "assistant",
    "trigger": "AssistBriefSent",
    "audience": "owner",
    "basis": "opt_in",
@@ -2788,6 +2791,7 @@
   {
    "id": "assist_saved_answer",
    "area": "assist",
+   "speaker": "assistant",
    "trigger": "AssistSavedAnswered",
    "audience": "person",
    "basis": "opt_in",
@@ -3555,6 +3559,64 @@
    "actions": [],
    "build_section": 7,
    "note": "LynkMarket: a regular order was not placed, and why (104)"
+  },
+  {
+   "id": "support_request_received",
+   "area": "support",
+   "speaker": "support",
+   "trigger": "CaseOpened",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 6
+  },
+  {
+   "id": "support_answered",
+   "area": "support",
+   "speaker": "support",
+   "trigger": "MessagePosted",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 6
+  },
+  {
+   "id": "support_solved",
+   "area": "support",
+   "speaker": "support",
+   "trigger": "CaseStateChanged",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 6
   }
  ],
  "system": {
@@ -3767,5 +3829,10 @@
     "failed": "failed"
    }
   }
+ },
+ "speakers": {
+  "assistant": "LynkAssist speaks: its picture, its name and 'Assistant, not a person'.",
+  "support": "LynkSupport speaks: its emblem picture and its name, or the helper's display name and LynkSupport; never a photo of the helper.",
+  "rule": "CHAT IDENTITY (blueprint 119): a notification or email in which LynkAssist or LynkSupport speaks carries that picture, from the brand places assistant-profile-picture and support-profile-picture and, in an email, the release's email images. Every other message is from LynkOmni itself and carries neither."
  }
 }

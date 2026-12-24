@@ -58,6 +58,8 @@ export class LiveIdeas {
   staff = new Map<string, IdStaffRole>();
   asked = new Map<string, { last: number; never: boolean; recommendYear: number }>();
   /** Staff-only labels on ideas (catalog/ideas.v1.json staff.tags), kept apart from the idea so they never reach the board. */
+  /** The yearly "Would you recommend LynkOmni?": each person's latest answer, seen by staff only as one score. */
+  private recs = new Map<string, { score: number; at: number }>();
   private tags = new Map<string, Map<string, string>>();
   private seq = 0;
   private acts = new Map<string, number[]>();
@@ -137,6 +139,7 @@ export class LiveIdeas {
     if (!this.role(staff)) return idNo("staff_only");
     const i = this.get(id); if (!i) return idNo("not_found");
     if (!i.public) return idNo("not_public");
+    if (i.mergedInto) return idNo("not_found");
     i.moderated = show ? "shown" : "held"; this.views.push({ by: staff, what: `moderate:${id}`, at, allowed: true }); return idOk(undefined);
   }
   /** A status move with its dated note; Done needs its version and Not planned its reason. Everyone who suggested, voted or follows is told. */
@@ -234,18 +237,18 @@ export class LiveIdeas {
     a.last = at; if (choice === "dont_ask_again") a.never = true; this.asked.set(person, a);
   }
   /** The person's data download carries their own suggestions and ratings; closing the account takes them away. */
-  download(person: string): { suggestions: { id: string; kind: IdKind; service: string; title: string; text: string; status: IdStatus }[]; ratings: { service: string; stars: number; at: number }[] } {
-    const m = this.mine(person);
-    return { suggestions: m.ideas.map((i) => ({ id: i.id, kind: i.kind, service: i.service, title: i.title, text: i.text, status: i.status })), ratings: m.ratings.map((r) => ({ service: r.service, stars: r.stars, at: r.at })) };
+  download(person: string): { suggestions: { id: string; kind: IdKind; service: string; title: string; text: string; status: IdStatus }[]; ratings: { service: string; stars: number; at: number }[]; recommend?: { score: number; at: number } } {
+    const m = this.mine(person), rec = this.recs.get(person);
+    return { suggestions: m.ideas.map((i) => ({ id: i.id, kind: i.kind, service: i.service, title: i.title, text: i.text, status: i.status })), ratings: m.ratings.map((r) => ({ service: r.service, stars: r.stars, at: r.at })), ...(rec ? { recommend: { ...rec } } : {}) };
   }
-  leave(person: string): void { this.ratings = this.ratings.filter((r) => r.person !== person); this.ideas = this.ideas.filter((i) => i.author !== person); this.ideas.forEach((i) => { i.votes.delete(person); i.followers.delete(person); }); }
+  leave(person: string): void { this.ratings = this.ratings.filter((r) => r.person !== person); this.recs.delete(person); this.ideas = this.ideas.filter((i) => i.author !== person); this.ideas.forEach((i) => { i.votes.delete(person); i.followers.delete(person); }); }
   /** Keeping: closed ideas leave two years after closing; ratings older than two years stay only in the totals already worked out. */
   keep(now: number): void {
     const days = IDR.keeping.closed_keep_days * ID_DAY;
     this.ideas = this.ideas.filter((i) => !((i.status === "done" || i.status === "not_planned") && now - (i.notes[i.notes.length - 1]?.at ?? i.createdAt) > days));
     this.ratings = this.ratings.filter((r) => now - r.at <= IDR.keeping.ratings_raw_days * ID_DAY);
   }
-  // ---- the staff feedback desk (engine; its Control Center screen is built in section 12) ------------------------------------
+  // ---- the staff feedback desk (engine; its Control Center screen is ts/src/ideasdesk.ts) ------------------------------------
   /** A staff-only label on an idea (a leader gap names the gap it answers). Logged; never on the board or in an event. */
   tag(staff: string, id: string, tag: (typeof IDEAS.staff.tags)[number], ref = "", at = 0): IdResult {
     const allowed = this.staff.has(staff); this.views.push({ by: staff, what: `tag:${id}`, at, allowed });
@@ -255,6 +258,44 @@ export class LiveIdeas {
     const i = this.get(id); if (!i) return idNo("not_found");
     const m = this.tags.get(id) ?? new Map<string, string>(); m.set(tag, ref.trim()); this.tags.set(id, m);
     return idOk(undefined);
+  }
+  /** Takes a label off again (logged like putting it on). */
+  untag(staff: string, id: string, tag: string, at = 0): IdResult {
+    const allowed = this.staff.has(staff); this.views.push({ by: staff, what: `untag:${id}`, at, allowed });
+    if (!allowed) return idNo("staff_only");
+    return this.tags.get(id)?.delete(tag) ? idOk(undefined) : idNo("not_found");
+  }
+  /** The labels on one idea, for staff only. */
+  labels(staff: string, id: string): IdResult<{ tag: string; ref: string }[]> {
+    if (!this.staff.has(staff)) return idNo("staff_only");
+    return idOk([...(this.tags.get(id) ?? [])].map(([tag, ref]) => ({ tag, ref })));
+  }
+  /** The staff desk's list: ideas waiting for the check before they are public, those still without a reply, a status, or all;
+   *  oldest first where someone waits, otherwise most voted. A copy that was merged is never listed. */
+  deskList(staff: string, which: "check" | "reply" | "all" | IdStatus, at: number): IdResult<Idea[]> {
+    if (!this.staff.has(staff)) return idNo("staff_only");
+    const open = this.ideas.filter((i) => !i.mergedInto), due = which === "reply" ? new Set(this.replyDue(at)) : null;
+    const xs = which === "all" ? open : which === "check" ? open.filter((i) => i.public && i.moderated === "waiting") : due ? open.filter((i) => due.has(i.id)) : open.filter((i) => i.status === which);
+    return idOk(xs.sort((a, b) => (which === "check" || which === "reply" ? a.createdAt - b.createdAt : b.votes.size - a.votes.size || a.createdAt - b.createdAt)));
+  }
+  /** The yearly question, 0 to scale_max: one answer a year for each person (the answer also counts as the month's one question). */
+  recommend(person: string, score: number, at: number): IdResult {
+    const R = IDR.small_questions.recommend_yearly, last = this.recs.get(person);
+    if (!person) return idNo("signed_in_only");
+    if (!Number.isInteger(score) || score < 0 || score > R.scale_max) return idNo("not_a_rating");
+    if (last && at - last.at < R.every_days * ID_DAY) return idNo("too_many");
+    this.recs.set(person, { score, at }); this.askAnswered(person, "answered", at); this.asked.get(person)!.recommendYear = new Date(at).getUTCFullYear();
+    return idOk(undefined);
+  }
+  /** The recommend score over the last year: people at for_min or more less people at against_max or fewer, for every 100 who answered
+   *  (rounded to the nearest whole number, halves away from zero). Nothing under min_group; every look logged. */
+  recommendScore(staff: string, at: number): IdResult<{ n: number; score: number } | null> {
+    const allowed = this.staff.has(staff); this.views.push({ by: staff, what: "recommend", at, allowed });
+    if (!allowed) return idNo("staff_only");
+    const R = IDR.small_questions.recommend_yearly, xs = [...this.recs.values()].filter((r) => r.at <= at && at - r.at < R.every_days * ID_DAY), n = xs.length;
+    if (n < IDR.staff.min_group) return idOk(null);
+    const d = xs.filter((r) => r.score >= R.for_min).length - xs.filter((r) => r.score <= R.against_max).length, abs = Math.floor((Math.abs(d) * 200 + n) / (2 * n));
+    return idOk({ n, score: d < 0 ? -abs : abs });
   }
   tagged(staff: string, tag: string): IdResult<{ id: string; ref: string }[]> {
     if (!this.staff.has(staff)) return idNo("staff_only");
