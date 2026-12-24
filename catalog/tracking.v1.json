@@ -1643,7 +1643,7 @@
     "merchant": "app.lynkomni.com/files",
     "person": "account.lynkomni.com/documents"
    },
-   "note": "A signature request in LynkFiles (contract version 13): sent, signed by each signer in turn, completed or declined. Signers see it through their own signing link; no signer's name is shown to another.",
+   "note": "A signature request in LynkFiles (contract version 13): sent, signed by each signer in turn, completed, declined, or cancelled when the sender stops it or its file changes (version 24). Signers see it through their own signing link; no signer's name is shown to another.",
    "steps": [
     {
      "id": "sent_for_signing",
@@ -1686,6 +1686,18 @@
      "on": [
       {
        "event": "SignatureDeclined"
+      }
+     ]
+    },
+    {
+     "id": "cancelled",
+     "state": "failed",
+     "customer": true,
+     "terminal": true,
+     "optional": true,
+     "on": [
+      {
+       "event": "SignatureRequestCancelled"
       }
      ]
     }

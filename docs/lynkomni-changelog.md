@@ -2,6 +2,13 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.319.0 (2026-12-24)
+Contract version 24 (Lynk Build M): names of places that change, cancelled signatures, and six more trackers.
+- When a street, town or country gets a new name, every business with a record there is told by an event, never with the name itself. A wrong name can now be taken back by a second person, and a place that was joined, split or removed points to what it became.
+- A signature request that ends because the sender stopped it, or its file changed or was deleted, now shows as Cancelled on its tracker. Before, it stayed on Sent.
+- The trackers of support cases, safety reports, LynkMarket orders, refunds, returns and problems are part of the contract.
+- Patrol rounds and LynkCheck's events join the next version, when their sessions hand them over.
+
 ## v0.318.0 (2026-12-24)
 A new company or branch goes live (lane M5, PLT-01; enterprise step 11).
 - Records move in only after a rehearsal whose totals agree with the old system's, a country is switched on only once every area is reviewed, and nobody approves their own work.

@@ -787,15 +787,6 @@
    ],
    "note": "A correction to LynkMap waits for a person who did not send it. Never the words or who sent it."
   },
-  "PlaceNameChanged": {
-   "written_by": "cloud",
-   "payload": [
-    "change_id",
-    "place_ref",
-    "kind"
-   ],
-   "note": "A checked new name of a place reached its day (catalog/map.v1.json names). Never the name itself; the map gives it."
-  },
   "MarketPaymentAsked": {
    "written_by": "cloud",
    "payload": [
