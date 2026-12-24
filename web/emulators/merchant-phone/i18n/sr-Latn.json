@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "Nalog",
   "active": "Aktivno",
@@ -261,6 +261,7 @@
   "it_directory": "Spisak kupaca",
   "it_documents": "Dokumenti i potpisivanje",
   "it_drafts": "Nacrti",
+  "it_driving": "Vozila",
   "it_evidence_packs": "Paketi dokaza",
   "it_expenses": "Troškovi",
   "it_export": "Izvoz",
@@ -317,6 +318,7 @@
   "it_profit": "Dobit",
   "it_profit_loss": "Bilans uspeha",
   "it_projects": "Projekti",
+  "it_protect": "Zaštiti moje stvari",
   "it_protection": "Zaštita",
   "it_qr": "QR kod prodavnice",
   "it_queue": "Red",
@@ -334,6 +336,7 @@
   "it_sales": "Prodaja",
   "it_seats": "Mesta",
   "it_settings": "Podešavanja",
+  "it_shipments": "Pošiljke",
   "it_shop_page": "Stranica prodavnice",
   "it_shop_qr": "QR kod prodavnice",
   "it_spend": "Potrošnja",
@@ -796,6 +799,8 @@
   "write_message": "Napišite poruku",
   "wrong_code": "Pogrešan kod. Pokušajte ponovo.",
   "your_data_yours": "Vaši podaci su vaši. Izvezite ih bilo kada.",
-  "your_phone": "Vaš broj telefona"
+  "your_phone": "Vaš broj telefona",
+  "it_flying": "Letovi",
+  "it_sailing": "Putovanja"
  }
 }

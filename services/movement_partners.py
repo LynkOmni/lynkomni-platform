@@ -10,6 +10,7 @@ working sandbox, and each stays "Coming to your country soon." until its partner
 - satellite: satellite messaging for SOS and trackers where there is no network;
 - iot_sim: data plans for trackers, seals and sensors bought on demand.
 - weather_data: wind and wave forecasts for a voyage or a flight (LOCATION UPDATE, section 7B);
+- official_warnings: flood, storm, fire and other warnings from national services, for LynkSentry (section 7B);
 - drone_zones: official no-fly and restricted zones for drones (LOCATION UPDATE, section 7B).
 - vehicle_register: is a vehicle in the business's name and not reported stolen (CHECK UPDATE, section 7B; services/vehicle_checks.py).
 
@@ -26,16 +27,31 @@ class VehicleDataProvider:
     def unlink(self, link_id):
         raise NotImplementedError
 
+    def readings(self, link_id):
+        """The vehicle's own positions as the maker's JSON, and how its fields are named (core/tracker_in.py source "fields")."""
+        raise NotImplementedError
+
 
 class SandboxVehicleData(VehicleDataProvider):
     """SANDBOX: no carmaker is connected yet; a link is refused without consent and answered "sandbox" otherwise."""
+    def __init__(self):
+        self.links = set()
+
     def link(self, vehicle_ref, owner_consent_id):
         if not owner_consent_id:
             return {"ok": False, "reason": "consent_missing"}
+        self.links.add(f"sandbox-{vehicle_ref}")
         return {"ok": True, "link_id": f"sandbox-{vehicle_ref}", "status": "sandbox"}
 
     def unlink(self, link_id):
+        self.links.discard(link_id)
         return {"ok": True, "link_id": link_id, "status": "sandbox"}
+
+    def readings(self, link_id):
+        if link_id not in self.links:
+            raise PermissionError("the owner's link has ended")
+        return ('[{"at":"2026-12-24T08:15:30Z","pos":{"lat":-1.944,"lon":30.0619},"kmh":42.5,"ignition":true}]',
+                {"names": {"lat": "pos.lat", "lon": "pos.lon", "t": "at", "speed": "kmh", "engine_on": "ignition"}, "speed": "kmh", "time": "iso"})
 
 
 class MonitoringCentre:
@@ -57,6 +73,11 @@ class TransportData:
     def leg_status(self, mode, carrier_ref):
         raise NotImplementedError
 
+    def around(self, kind, south, west, north, east):
+        """What ships ("vessel") or aircraft ("aircraft") broadcast about themselves inside a box, satellites included, as
+        (source, text) for core/broadcasts.py. It is shown live and never kept."""
+        raise NotImplementedError
+
 
 class SandboxTransportData(TransportData):
     """SANDBOX: a fixed, clearly labelled sample status for road, rail, sea or air."""
@@ -66,6 +87,14 @@ class SandboxTransportData(TransportData):
         if mode not in self.MODES:
             raise ValueError(f"unknown mode {mode}")
         return {"mode": mode, "carrier_ref": carrier_ref, "step": "on_the_way", "status": "sandbox"}
+
+    def around(self, kind, south, west, north, east):
+        if kind not in ("vessel", "aircraft") or not all(isinstance(x, int) for x in (south, west, north, east)) or south >= north or west >= east:
+            raise ValueError("a kind and a box in whole micro-degrees")
+        lat, lon = (south + north) // 2, (west + east) // 2
+        if kind == "aircraft":
+            return "aircraft_json", '{"aircraft":[{"hex":"000001","flight":"SAMPLE","alt_baro":10000,"gs":250,"track":90,"lat":%d.%06d,"lon":%d.%06d}]}' % (*divmod(abs(lat), 10**6), *divmod(abs(lon), 10**6)) if lat >= 0 and lon >= 0 else '{"aircraft":[]}'
+        return "ais", "!AIVDM,1,1,,B,177KQJ5000G?tO`K>RA1wUbN0TKH,0*5C"
 
 
 class SatelliteMessaging:
@@ -135,6 +164,27 @@ class SandboxDroneZones(DroneZones):
         return {"ok": True, "source": "Sample", "made": 0, "status": "sandbox",
                 "zones": [{"id": "sample-1", "name": "Sample zone", "from_m": 0, "to_m": 120, "starts": None, "ends": None,
                            "zone": {"shape": "circle", "lat": (south + north) // 2, "lon": (west + east) // 2, "radius_m": 500}}]}
+
+
+class OfficialWarnings:
+    """Warnings of national services in the open Common Alerting Protocol. The answer is the messages as they were published;
+    core/hazards.py reads them. Nothing about who asks, or where their places are, is ever sent: a whole country is asked for."""
+    def messages(self, country, since_t):
+        raise NotImplementedError
+
+
+class SandboxWarnings(OfficialWarnings):
+    """SANDBOX: one clearly labelled sample flood warning; real ones come only from the official services."""
+    def messages(self, country, since_t):
+        if not (isinstance(country, str) and len(country) == 2 and isinstance(since_t, int) and since_t >= 0):
+            return {"ok": False, "reason": "country"}
+        import datetime as dt
+        at = lambda s: dt.datetime.fromtimestamp(since_t + s, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+00:00")  # noqa: E731
+        return {"ok": True, "status": "sandbox", "messages": [
+            f'<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2"><identifier>sample-1</identifier><sender>sample@example.org</sender><sent>{at(0)}</sent>'
+            "<status>Actual</status><msgType>Alert</msgType><scope>Public</scope><info><language>en</language><category>Met</category><event>Flood</event>"
+            f"<severity>Severe</severity><effective>{at(0)}</effective><expires>{at(14400)}</expires><senderName>Sample weather service</senderName>"
+            "<headline>Flood warning</headline><instruction>Move to higher ground.</instruction><area><areaDesc>Sample area</areaDesc><circle>0,0 5</circle></area></info></alert>"]}
 
 
 class VehicleRegister:

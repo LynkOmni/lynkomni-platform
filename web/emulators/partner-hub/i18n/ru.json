@@ -224,6 +224,7 @@
   "hub_slot_document_reading": "Чтение документов",
   "hub_slot_tax_filing": "Подача налоговых деклараций",
   "hub_slot_mail_calendar": "Подключение почты и календаря",
+  "hub_slot_official_warnings": "Официальные предупреждения",
   "hub_slot_vehicle_register": "Реестры транспортных средств"
  }
 }

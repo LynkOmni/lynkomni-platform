@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "00d6034ae59f0a6baa3f55cd4a9f3885e4c754c9a849c254a4d2cdf44afe35a0",
+ "source_sha256": "84b1bc0fbcc7d6b597e33b04174854dd9d3e233965c89899e37e94890e57948e",
  "texts": {
   "academy": "Akademi",
   "academy_hint": "En kort kurs öppnas bredvid skärmen den lär ut.",
@@ -520,6 +520,10 @@
   "why_sync_retry": "Anslutningen kom tillbaka; försäljning och betalningar skickades först, bilder sist.",
   "wrong_code": "Fel kod",
   "wrong_pin": "Fel PIN-kod",
-  "your_total": "Din summa"
+  "your_total": "Din summa",
+  "ch_menu_sos": "{n}. Be om hjälp nu",
+  "ch_sos": "Skicka ett nödrop nu?",
+  "ch_sos_sent": "Skickat. De ansvariga har fått veta. Ring det lokala nödnumret om du kan.",
+  "ch_sos_yes": "{n}. Ja, skicka det"
  }
 }

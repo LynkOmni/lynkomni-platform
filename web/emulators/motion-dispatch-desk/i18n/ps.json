@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "c584d083b085db1484eb71517391cab6d7275002f58a7c9f6f5668d7d48169ab",
+ "source_sha256": "e847ecc1ba094d6ed6b6accf1dd30e8ec466df2c916481799dec2b0824f628fb",
  "texts": {
   "mdd_away": "{n} کیلومتره لرې، پرانیستې دندې: {m}",
   "mdd_board": "د لېږد تخته",
@@ -22,6 +22,8 @@
   "mdd_left_hours": "په ساعتونو کې نه ځایېږي",
   "mdd_left_load": "په بار کې نه ځایېږي",
   "mdd_left_out": "پاتې شوې",
+  "mdd_left_road": "داسې سړک نشته چې دا موټر پرې تللی شي",
+  "mdd_left_size": "موټر د دې ځای لپاره ډېر لوی دی",
   "mdd_none": "دلته هېڅ دنده نشته.",
   "mdd_offer_to": "{name} ته یې وړاندیز کړئ",
   "mdd_offered_wait": "{name} ته وړاندیز شوې. که څوک ځواب ورنه کړي، پخپله بېرته راځي.",

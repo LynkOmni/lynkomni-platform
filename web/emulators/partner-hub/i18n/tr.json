@@ -224,6 +224,7 @@
   "hub_slot_document_reading": "Belge okuma",
   "hub_slot_tax_filing": "Vergi beyannamesi verme",
   "hub_slot_mail_calendar": "E-posta ve takvim bağlantısı",
+  "hub_slot_official_warnings": "Resmi uyarılar",
   "hub_slot_vehicle_register": "Araç sicilleri"
  }
 }

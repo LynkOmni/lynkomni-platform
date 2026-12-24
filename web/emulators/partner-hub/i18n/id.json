@@ -224,6 +224,7 @@
   "hub_slot_document_reading": "Pembacaan dokumen",
   "hub_slot_tax_filing": "Penyampaian laporan pajak",
   "hub_slot_mail_calendar": "Koneksi email dan kalender",
+  "hub_slot_official_warnings": "Peringatan resmi",
   "hub_slot_vehicle_register": "Daftar registrasi kendaraan"
  }
 }

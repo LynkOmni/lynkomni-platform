@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "Conta",
   "active": "Ativo",
@@ -261,6 +261,7 @@
   "it_directory": "Lista de clientes",
   "it_documents": "Documentos e assinatura",
   "it_drafts": "Rascunhos",
+  "it_driving": "Veículos",
   "it_evidence_packs": "Pacotes de provas",
   "it_expenses": "Despesas",
   "it_export": "Exportar",
@@ -317,6 +318,7 @@
   "it_profit": "Lucro",
   "it_profit_loss": "Lucros e perdas",
   "it_projects": "Projetos",
+  "it_protect": "Proteger os meus bens",
   "it_protection": "Proteção",
   "it_qr": "QR da loja",
   "it_queue": "Fila",
@@ -334,6 +336,7 @@
   "it_sales": "Vendas",
   "it_seats": "Lugares",
   "it_settings": "Definições",
+  "it_shipments": "Envios",
   "it_shop_page": "Página da loja",
   "it_shop_qr": "QR da loja",
   "it_spend": "Gastos",
@@ -796,6 +799,8 @@
   "write_message": "Escrever uma mensagem",
   "wrong_code": "Código errado. Tente novamente.",
   "your_data_yours": "Os seus dados são seus. Exporte-os a qualquer momento.",
-  "your_phone": "O seu número de telefone"
+  "your_phone": "O seu número de telefone",
+  "it_flying": "Voos",
+  "it_sailing": "Viagens"
  }
 }

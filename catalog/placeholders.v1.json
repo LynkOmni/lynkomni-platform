@@ -155,6 +155,7 @@
   },
   "no_draft": {
    "sv:${who === \"k\" ? \"ktext\" : \"ptext\"}": "A customer's own answer, typed on a kiosk or a shared screen: a draft could reach the next person, so none is kept (and an anonymous answer carries nobody).",
+   "of:vf:${this.hand}:f:heard": "What a receiver heard about other people's ships and aircraft: it is shown live and never kept, so no draft is kept either.",
    "data-in=\"mk:${key}\"": "What a person asks LynkAssist while shopping is kept nowhere, not even as a draft on their own device (catalog/market.v1.json helper)."
   }
  }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "Account",
   "active": "Aktibo",
@@ -261,6 +261,7 @@
   "it_directory": "Listahan ng customer",
   "it_documents": "Mga dokumento at pirma",
   "it_drafts": "Mga draft",
+  "it_driving": "Mga sasakyan",
   "it_evidence_packs": "Mga evidence pack",
   "it_expenses": "Mga gastos",
   "it_export": "Export",
@@ -317,6 +318,7 @@
   "it_profit": "Kita",
   "it_profit_loss": "Kita at lugi",
   "it_projects": "Mga proyekto",
+  "it_protect": "Protektahan ang mga gamit ko",
   "it_protection": "Proteksyon",
   "it_qr": "QR ng tindahan",
   "it_queue": "Pila",
@@ -334,6 +336,7 @@
   "it_sales": "Benta",
   "it_seats": "Mga upuan",
   "it_settings": "Mga setting",
+  "it_shipments": "Mga padala",
   "it_shop_page": "Pahina ng tindahan",
   "it_shop_qr": "QR ng tindahan",
   "it_spend": "Gastos",
@@ -796,6 +799,8 @@
   "write_message": "Sumulat ng mensahe",
   "wrong_code": "Maling code. Subukang muli.",
   "your_data_yours": "Sa iyo ang iyong datos. I-export ito anumang oras.",
-  "your_phone": "Numero ng iyong telepono"
+  "your_phone": "Numero ng iyong telepono",
+  "it_flying": "Mga lipad",
+  "it_sailing": "Mga biyahe"
  }
 }

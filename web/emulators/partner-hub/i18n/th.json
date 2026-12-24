@@ -224,6 +224,7 @@
   "hub_slot_document_reading": "การอ่านเอกสาร",
   "hub_slot_tax_filing": "การยื่นแบบแสดงรายการภาษี",
   "hub_slot_mail_calendar": "การเชื่อมต่ออีเมลและปฏิทิน",
+  "hub_slot_official_warnings": "คำเตือนจากทางการ",
   "hub_slot_vehicle_register": "ทะเบียนยานพาหนะ"
  }
 }

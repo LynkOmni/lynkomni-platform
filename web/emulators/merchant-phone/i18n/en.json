@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "Account",
   "active": "Active",
@@ -261,6 +261,7 @@
   "it_directory": "Customer list",
   "it_documents": "Documents & signing",
   "it_drafts": "Drafts",
+  "it_driving": "Vehicles",
   "it_evidence_packs": "Evidence packs",
   "it_expenses": "Expenses",
   "it_export": "Export",
@@ -317,6 +318,7 @@
   "it_profit": "Profit",
   "it_profit_loss": "Profit and loss",
   "it_projects": "Projects",
+  "it_protect": "Protect my things",
   "it_protection": "Protection",
   "it_qr": "Shop QR",
   "it_queue": "Queue",
@@ -334,6 +336,7 @@
   "it_sales": "Sales",
   "it_seats": "Seats",
   "it_settings": "Settings",
+  "it_shipments": "Shipments",
   "it_shop_page": "Shop page",
   "it_shop_qr": "Shop QR",
   "it_spend": "Spending",
@@ -796,6 +799,8 @@
   "write_message": "Write a message",
   "wrong_code": "Wrong code. Try again.",
   "your_data_yours": "Your data is yours. Export it at any time.",
-  "your_phone": "Your phone number"
+  "your_phone": "Your phone number",
+  "it_flying": "Flights",
+  "it_sailing": "Voyages"
  }
 }

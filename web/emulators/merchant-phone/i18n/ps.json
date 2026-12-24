@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "حساب",
   "active": "فعال",
@@ -261,6 +261,7 @@
   "it_directory": "د پیرودونکو لېست",
   "it_documents": "اسناد او لاسلیک",
   "it_drafts": "مسودې",
+  "it_driving": "موټرونه",
   "it_evidence_packs": "د شواهدو بستې",
   "it_expenses": "لګښتونه",
   "it_export": "صادرول",
@@ -317,6 +318,7 @@
   "it_profit": "ګټه",
   "it_profit_loss": "ګټه او زیان",
   "it_projects": "پروژې",
+  "it_protect": "زما شیان وساتئ",
   "it_protection": "ساتنه",
   "it_qr": "د هټۍ QR",
   "it_queue": "کتار",
@@ -334,6 +336,7 @@
   "it_sales": "پلور",
   "it_seats": "څوکۍ",
   "it_settings": "تنظیمات",
+  "it_shipments": "لېږدونې",
   "it_shop_page": "د هټۍ پاڼه",
   "it_shop_qr": "د هټۍ QR",
   "it_spend": "لګښت",
@@ -796,6 +799,8 @@
   "write_message": "پیغام ولیکئ",
   "wrong_code": "کوډ غلط دی. بیا هڅه وکړئ.",
   "your_data_yours": "ستاسو معلومات ستاسو دي. هر وخت یې صادر کړئ.",
-  "your_phone": "ستاسو د تلیفون شمېره"
+  "your_phone": "ستاسو د تلیفون شمېره",
+  "it_flying": "الوتنې",
+  "it_sailing": "سفرونه"
  }
 }

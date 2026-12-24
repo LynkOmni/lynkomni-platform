@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "اکاؤنٹ",
   "active": "فعال",
@@ -261,6 +261,7 @@
   "it_directory": "گاہکوں کی فہرست",
   "it_documents": "دستاویزات اور دستخط",
   "it_drafts": "مسودے",
+  "it_driving": "گاڑیاں",
   "it_evidence_packs": "ثبوت کے پیکٹ",
   "it_expenses": "اخراجات",
   "it_export": "ایکسپورٹ",
@@ -317,6 +318,7 @@
   "it_profit": "منافع",
   "it_profit_loss": "نفع و نقصان",
   "it_projects": "منصوبے",
+  "it_protect": "میری چیزوں کی حفاظت",
   "it_protection": "تحفظ",
   "it_qr": "دکان کا QR",
   "it_queue": "قطار",
@@ -334,6 +336,7 @@
   "it_sales": "فروخت",
   "it_seats": "نشستیں",
   "it_settings": "ترتیبات",
+  "it_shipments": "کھیپیں",
   "it_shop_page": "دکان کا صفحہ",
   "it_shop_qr": "دکان کا QR",
   "it_spend": "خرچ",
@@ -796,6 +799,8 @@
   "write_message": "پیغام لکھیں",
   "wrong_code": "غلط کوڈ۔ دوبارہ کوشش کریں۔",
   "your_data_yours": "آپ کا ڈیٹا آپ کا ہے۔ اسے کبھی بھی ایکسپورٹ کریں۔",
-  "your_phone": "آپ کا فون نمبر"
+  "your_phone": "آپ کا فون نمبر",
+  "it_flying": "پروازیں",
+  "it_sailing": "سفر"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "c584d083b085db1484eb71517391cab6d7275002f58a7c9f6f5668d7d48169ab",
+ "source_sha256": "e847ecc1ba094d6ed6b6accf1dd30e8ec466df2c916481799dec2b0824f628fb",
  "texts": {
   "mdd_away": "E {n} km le mamao, galuega o loʻo tatala: {m}",
   "mdd_board": "Laupapa faʻasoa galuega",
@@ -22,6 +22,8 @@
   "mdd_left_hours": "E lē ofi i itula",
   "mdd_left_load": "E lē ofi i le uta",
   "mdd_left_out": "Ua tuʻua i fafo",
+  "mdd_left_road": "E leai se auala e mafai ona ui ai lenei taʻavale",
+  "mdd_left_size": "Ua tele naua le taʻavale mo lenei nofoaga",
   "mdd_none": "E leai ni galuega iinei.",
   "mdd_offer_to": "Ofo iā {name}",
   "mdd_offered_wait": "Ua ofoina iā {name}. E toe foʻi mai lava pe a leai se tali.",

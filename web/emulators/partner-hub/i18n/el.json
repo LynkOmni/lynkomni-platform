@@ -224,6 +224,7 @@
   "hub_slot_document_reading": "Ανάγνωση εγγράφων",
   "hub_slot_tax_filing": "Υποβολή φορολογικών δηλώσεων",
   "hub_slot_mail_calendar": "Σύνδεση email και ημερολογίου",
+  "hub_slot_official_warnings": "Επίσημες προειδοποιήσεις",
   "hub_slot_vehicle_register": "Μητρώα οχημάτων"
  }
 }

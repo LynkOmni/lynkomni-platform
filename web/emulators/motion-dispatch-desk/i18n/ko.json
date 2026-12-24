@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "c584d083b085db1484eb71517391cab6d7275002f58a7c9f6f5668d7d48169ab",
+ "source_sha256": "e847ecc1ba094d6ed6b6accf1dd30e8ec466df2c916481799dec2b0824f628fb",
  "texts": {
   "mdd_away": "{n} km 거리, 진행 중인 작업: {m}",
   "mdd_board": "배차 보드",
@@ -22,6 +22,8 @@
   "mdd_left_hours": "근무 시간에 맞지 않음",
   "mdd_left_load": "적재량에 맞지 않음",
   "mdd_left_out": "제외됨",
+  "mdd_left_road": "이 차량이 다닐 수 있는 도로 없음",
+  "mdd_left_size": "이 장소에 비해 차량이 너무 큼",
   "mdd_none": "여기에는 작업이 없습니다.",
   "mdd_offer_to": "{name} 님에게 제안",
   "mdd_offered_wait": "{name} 님에게 제안했습니다. 아무도 응답하지 않으면 저절로 돌아옵니다.",

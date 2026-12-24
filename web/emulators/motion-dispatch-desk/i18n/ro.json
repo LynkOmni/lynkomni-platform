@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "c584d083b085db1484eb71517391cab6d7275002f58a7c9f6f5668d7d48169ab",
+ "source_sha256": "e847ecc1ba094d6ed6b6accf1dd30e8ec466df2c916481799dec2b0824f628fb",
  "texts": {
   "mdd_away": "La {n} km, lucrări deschise: {m}",
   "mdd_board": "Panou de dispecerat",
@@ -22,6 +22,8 @@
   "mdd_left_hours": "Nu încape în ore",
   "mdd_left_load": "Nu încape în încărcătură",
   "mdd_left_out": "Rămase pe dinafară",
+  "mdd_left_road": "Niciun drum pe care îl poate folosi vehiculul",
+  "mdd_left_size": "Vehiculul este prea mare pentru acest loc",
   "mdd_none": "Nu sunt lucrări aici.",
   "mdd_offer_to": "Oferă-i lui {name}",
   "mdd_offered_wait": "Oferită lui {name}. Se întoarce singură dacă nu răspunde nimeni.",

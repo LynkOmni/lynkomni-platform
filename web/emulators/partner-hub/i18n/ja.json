@@ -224,6 +224,7 @@
   "hub_slot_document_reading": "書類の読み取り",
   "hub_slot_tax_filing": "税務申告書の提出",
   "hub_slot_mail_calendar": "メールとカレンダーの接続",
+  "hub_slot_official_warnings": "公式の警報",
   "hub_slot_vehicle_register": "車両登録簿"
  }
 }

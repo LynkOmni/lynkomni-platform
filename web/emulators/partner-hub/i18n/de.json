@@ -224,6 +224,7 @@
   "hub_slot_document_reading": "Dokumentenerkennung",
   "hub_slot_tax_filing": "Einreichen von Steuererklärungen",
   "hub_slot_mail_calendar": "E-Mail- und Kalenderverbindung",
+  "hub_slot_official_warnings": "Amtliche Warnungen",
   "hub_slot_vehicle_register": "Fahrzeugregister"
  }
 }

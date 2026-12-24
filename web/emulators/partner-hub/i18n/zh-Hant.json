@@ -224,6 +224,7 @@
   "hub_slot_document_reading": "文件讀取",
   "hub_slot_tax_filing": "報稅表提交",
   "hub_slot_mail_calendar": "信箱和行事曆連接",
+  "hub_slot_official_warnings": "官方警報",
   "hub_slot_vehicle_register": "車輛登記庫"
  }
 }

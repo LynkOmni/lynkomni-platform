@@ -11257,6 +11257,60 @@
     "written confirmation that no owner's name is sent"
    ],
    "cost": "paid"
+  },
+  {
+   "id": "wmo_swic",
+   "name": "WMO Severe Weather Information Centre",
+   "slots": [
+    "official_warnings"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "xml_feed",
+    "open_standard"
+   ],
+   "auth": "none",
+   "sandbox": "self_serve",
+   "route": "apply",
+   "cost": "free",
+   "except_": [
+    "@SANCTIONED"
+   ],
+   "signup": "https://severeweather.wmo.int/note.html",
+   "docs": "https://severeweather.wmo.int/feeds.html",
+   "ask_for": [
+    "permission to show the national services' warnings in LynkOmni, and the attribution text",
+    "how often the feeds may be read"
+   ]
+  },
+  {
+   "id": "ifrc_alert_hub",
+   "name": "IFRC Alert Hub",
+   "slots": [
+    "official_warnings"
+   ],
+   "covers": [
+    "@ALL"
+   ],
+   "how": [
+    "xml_feed",
+    "open_standard"
+   ],
+   "auth": "none",
+   "sandbox": "self_serve",
+   "route": "apply",
+   "cost": "free",
+   "except_": [
+    "@SANCTIONED"
+   ],
+   "signup": "https://alerthub.ifrc.org/",
+   "docs": "https://alerthub.ifrc.org/",
+   "ask_for": [
+    "permission to use the aggregated warnings, and the attribution text",
+    "how often the feeds may be read"
+   ]
   }
  ],
  "authorities": {

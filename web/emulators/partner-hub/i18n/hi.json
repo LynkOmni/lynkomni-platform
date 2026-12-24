@@ -224,6 +224,7 @@
   "hub_slot_document_reading": "दस्तावेज़ पढ़ना",
   "hub_slot_tax_filing": "कर विवरणी दाखिल करना",
   "hub_slot_mail_calendar": "ईमेल और कैलेंडर कनेक्शन",
+  "hub_slot_official_warnings": "आधिकारिक चेतावनियाँ",
   "hub_slot_vehicle_register": "वाहन पंजीकरण रजिस्टर"
  }
 }

@@ -224,6 +224,7 @@
   "hub_slot_document_reading": "Đọc tài liệu",
   "hub_slot_tax_filing": "Nộp tờ khai thuế",
   "hub_slot_mail_calendar": "Kết nối email và lịch",
+  "hub_slot_official_warnings": "Cảnh báo chính thức",
   "hub_slot_vehicle_register": "Sổ đăng ký phương tiện"
  }
 }

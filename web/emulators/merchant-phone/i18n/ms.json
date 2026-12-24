@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "Akaun",
   "active": "Aktif",
@@ -261,6 +261,7 @@
   "it_directory": "Senarai pelanggan",
   "it_documents": "Dokumen & tandatangan",
   "it_drafts": "Draf",
+  "it_driving": "Kenderaan",
   "it_evidence_packs": "Pek bukti",
   "it_expenses": "Perbelanjaan",
   "it_export": "Eksport",
@@ -317,6 +318,7 @@
   "it_profit": "Keuntungan",
   "it_profit_loss": "Untung dan rugi",
   "it_projects": "Projek",
+  "it_protect": "Lindungi barang saya",
   "it_protection": "Perlindungan",
   "it_qr": "QR kedai",
   "it_queue": "Barisan",
@@ -334,6 +336,7 @@
   "it_sales": "Jualan",
   "it_seats": "Tempat duduk",
   "it_settings": "Tetapan",
+  "it_shipments": "Penghantaran",
   "it_shop_page": "Halaman kedai",
   "it_shop_qr": "QR kedai",
   "it_spend": "Perbelanjaan",
@@ -796,6 +799,8 @@
   "write_message": "Tulis mesej",
   "wrong_code": "Kod salah. Cuba lagi.",
   "your_data_yours": "Data anda milik anda. Eksport pada sebarang masa.",
-  "your_phone": "Nombor telefon anda"
+  "your_phone": "Nombor telefon anda",
+  "it_flying": "Penerbangan",
+  "it_sailing": "Pelayaran"
  }
 }

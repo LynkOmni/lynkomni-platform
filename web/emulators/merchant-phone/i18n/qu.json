@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "Cuenta",
   "active": "Kawsachkan",
@@ -261,6 +261,7 @@
   "it_directory": "Rantiqkunapa sutinkuna",
   "it_documents": "Qillqakuna firmaykunapas",
   "it_drafts": "Qallariy qillqakuna",
+  "it_driving": "Awtukuna",
   "it_evidence_packs": "Sut'inchaykunapa q'ipinkuna",
   "it_expenses": "Qullqi tukusqakuna",
   "it_export": "Hawaman apay",
@@ -317,6 +318,7 @@
   "it_profit": "Mirayninnin",
   "it_profit_loss": "Ganancia, chinkasqapas",
   "it_projects": "Proyectokuna",
+  "it_protect": "Kaqniykunata waqaychay",
   "it_protection": "Harkay",
   "it_qr": "Tiendapa QR",
   "it_queue": "Suyay siq'i",
@@ -334,6 +336,7 @@
   "it_sales": "Rantikuykuna",
   "it_seats": "Tiyanakuna",
   "it_settings": "Churapakuykuna",
+  "it_shipments": "Apachikuykuna",
   "it_shop_page": "Tiendapa p'anqan",
   "it_shop_qr": "Tiendapa QR",
   "it_spend": "Qullqi tukuy",
@@ -796,6 +799,8 @@
   "write_message": "Huk willakuyta qillqay",
   "wrong_code": "Pantasqa unancha. Wakmanta ruway.",
   "your_data_yours": "Willakuyniykikunaqa qampam. Ima pachapas hawaman apay.",
-  "your_phone": "Telefono yupayniyki"
+  "your_phone": "Telefono yupayniyki",
+  "it_flying": "Phawaykuna",
+  "it_sailing": "Illaykuna"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "00d6034ae59f0a6baa3f55cd4a9f3885e4c754c9a849c254a4d2cdf44afe35a0",
+ "source_sha256": "84b1bc0fbcc7d6b597e33b04174854dd9d3e233965c89899e37e94890e57948e",
  "texts": {
   "academy": "아카데미",
   "academy_hint": "짧은 강의가 설명하는 화면 옆에 열립니다.",
@@ -520,6 +520,10 @@
   "why_sync_retry": "연결이 돌아와 판매와 결제를 먼저 보내고 이미지는 마지막에 보냈습니다.",
   "wrong_code": "잘못된 코드",
   "wrong_pin": "비밀번호가 틀렸습니다",
-  "your_total": "결제 금액"
+  "your_total": "결제 금액",
+  "ch_menu_sos": "{n}. 지금 도움 요청하기",
+  "ch_sos": "지금 도움 요청을 보낼까요?",
+  "ch_sos_sent": "보냈습니다. 담당자에게 알렸습니다. 가능하면 지역 긴급 번호로 전화하세요.",
+  "ch_sos_yes": "{n}. 네, 보내기"
  }
 }

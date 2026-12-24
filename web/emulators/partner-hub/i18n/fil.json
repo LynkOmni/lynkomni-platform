@@ -224,6 +224,7 @@
   "hub_slot_document_reading": "Pagbasa ng dokumento",
   "hub_slot_tax_filing": "Paghahain ng tax return",
   "hub_slot_mail_calendar": "Koneksyon ng email at kalendaryo",
+  "hub_slot_official_warnings": "Mga opisyal na babala",
   "hub_slot_vehicle_register": "Mga rehistro ng sasakyan"
  }
 }

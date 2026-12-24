@@ -224,6 +224,7 @@
   "hub_slot_document_reading": "নথি পড়া",
   "hub_slot_tax_filing": "কর রিটার্ন দাখিল",
   "hub_slot_mail_calendar": "ইমেল ও ক্যালেন্ডার সংযোগ",
+  "hub_slot_official_warnings": "সরকারি সতর্কতা",
   "hub_slot_vehicle_register": "যানবাহন নিবন্ধন তালিকা"
  }
 }

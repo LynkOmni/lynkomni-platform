@@ -224,6 +224,7 @@
   "hub_slot_document_reading": "Čitanje dokumenata",
   "hub_slot_tax_filing": "Podnošenje poreskih prijava",
   "hub_slot_mail_calendar": "Veza sa e-poštom i kalendarom",
+  "hub_slot_official_warnings": "Zvanična upozorenja",
   "hub_slot_vehicle_register": "Registri vozila"
  }
 }

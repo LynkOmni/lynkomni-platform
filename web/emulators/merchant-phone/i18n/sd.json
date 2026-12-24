@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "اڪائونٽ",
   "active": "فعال",
@@ -261,6 +261,7 @@
   "it_directory": "گراهڪن جي فهرست",
   "it_documents": "دستاويز ۽ صحيح",
   "it_drafts": "مسودا",
+  "it_driving": "گاڏيون",
   "it_evidence_packs": "ثبوت جا پيڪٽ",
   "it_expenses": "خرچ",
   "it_export": "ايڪسپورٽ",
@@ -317,6 +318,7 @@
   "it_profit": "نفعو",
   "it_profit_loss": "نفعو ۽ نقصان",
   "it_projects": "منصوبا",
+  "it_protect": "منهنجي شين جي حفاظت",
   "it_protection": "تحفظ",
   "it_qr": "دڪان جو QR",
   "it_queue": "قطار",
@@ -334,6 +336,7 @@
   "it_sales": "وڪرو",
   "it_seats": "سيٽون",
   "it_settings": "سيٽنگون",
+  "it_shipments": "موڪلون",
   "it_shop_page": "دڪان جو صفحو",
   "it_shop_qr": "دڪان جو QR",
   "it_spend": "خرچ ڪارڊ",
@@ -796,6 +799,8 @@
   "write_message": "پيغام لکو",
   "wrong_code": "غلط ڪوڊ. ٻيهر ڪوشش ڪريو.",
   "your_data_yours": "توهان جو ڊيٽا توهان جو آهي. ڪنهن به وقت ايڪسپورٽ ڪريو.",
-  "your_phone": "توهان جو فون نمبر"
+  "your_phone": "توهان جو فون نمبر",
+  "it_flying": "اڏامون",
+  "it_sailing": "سفرن جي فهرست"
  }
 }

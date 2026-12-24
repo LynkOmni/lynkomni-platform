@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "Cuenta",
   "active": "Activo",
@@ -261,6 +261,7 @@
   "it_directory": "Lista de clientes",
   "it_documents": "Documentos y firma",
   "it_drafts": "Borradores",
+  "it_driving": "Vehículos",
   "it_evidence_packs": "Paquetes de pruebas",
   "it_expenses": "Gastos",
   "it_export": "Exportar",
@@ -317,6 +318,7 @@
   "it_profit": "Beneficio",
   "it_profit_loss": "Pérdidas y ganancias",
   "it_projects": "Proyectos",
+  "it_protect": "Proteger mis bienes",
   "it_protection": "Protección",
   "it_qr": "QR de la tienda",
   "it_queue": "Turnos",
@@ -334,6 +336,7 @@
   "it_sales": "Ventas",
   "it_seats": "Puestos",
   "it_settings": "Ajustes",
+  "it_shipments": "Envíos",
   "it_shop_page": "Página de la tienda",
   "it_shop_qr": "QR de la tienda",
   "it_spend": "Gasto",
@@ -796,6 +799,8 @@
   "write_message": "Escribe un mensaje",
   "wrong_code": "Código incorrecto. Inténtalo de nuevo.",
   "your_data_yours": "Tus datos son tuyos. Expórtalos cuando quieras.",
-  "your_phone": "Tu número de teléfono"
+  "your_phone": "Tu número de teléfono",
+  "it_flying": "Vuelos",
+  "it_sailing": "Viajes"
  }
 }

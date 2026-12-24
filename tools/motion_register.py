@@ -37,6 +37,20 @@ def problems(r):
         out.append("the job and route rules say what is never done")
     if r["routes"]["road_bp"] < 10000:
         out.append("a road is never shorter than the straight line")
+    c, h = r["coaching"], r["hours"]
+    if c["team_min"] < 5 or c["min_m"] <= 0 or c["first_look_s"] <= 0 or any(w <= 0 for w in c["events"].values()):
+        out.append("a team figure needs five drivers, a week needs distance and the driver always looks first")
+    for w in ("sees the week first", "never an accusation", "never decides pay or work"):
+        if w not in c["rule"]:
+            out.append(f"coaching says: {w}")
+    if "driver" in h["set"] or any(w not in h["rule"] for w in ("never invents a legal limit", "not a certified logbook", "nothing here stops a vehicle")):
+        out.append("driving hours: whose rule it is and what it is not")
+    f = r["fleet"]
+    if f["rows"] < 1 or not 0 < f["min_match_bp"] < 10000 or len(set(f["questions"])) != len(f["questions"]):
+        out.append("fleet questions are listed once each, with a sure line between 0 and 1")
+    for w in ("never converted by guess", "goes to LynkAcc once", "never answers about a driver", "never decides about a person"):
+        if w not in f["rule"]:
+            out.append(f"the fleet says: {w}")
     return out
 
 

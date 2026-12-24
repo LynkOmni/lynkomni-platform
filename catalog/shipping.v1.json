@@ -14,7 +14,8 @@
    "manager",
    "dispatcher",
    "driver",
-   "hub"
+   "hub",
+   "carrier"
   ],
   "read_costs": [
    "owner",
@@ -106,5 +107,58 @@
  "carriers": {
   "min_shipments": 5,
   "rule": "Carriers are compared only on finished shipments of this business, from five up, with the numbers beside each share. The business chooses; nothing is switched by itself."
+ },
+ "network": {
+  "join": [
+   "owner",
+   "manager"
+  ],
+  "rule": "A carrier joined through the Partner Hub reports its own steps into LynkOmni's code, only for legs it carries and only in the words agreed when it joined. A word nobody agreed on waits for a person and moves nothing. The same report twice changes nothing."
+ },
+ "share": {
+  "give": [
+   "owner",
+   "manager",
+   "dispatcher"
+  ],
+  "days_max": 30,
+  "what": [
+   "shipment",
+   "lane"
+  ],
+  "rule": "One shipment or one lane is shown to someone outside for a set time. They see the reference, the pieces, the step, the arrival estimate and whether a problem is open: never a price, a carrier, a place on the way or the receiver. Every opening is written down, it can be stopped at once and it ends by itself. The code of the link is kept only as a digest."
+ },
+ "last_mile": {
+  "cutoff_s": 7200,
+  "moves_max": 3,
+  "tries_max": 3,
+  "code_tries": 5,
+  "rule": "The receiver picks a delivery window the business offers, while there is room and until two hours before it starts, and may move it three times. A delivery counts only with the receiver's own hand-over code, checked where the codes are kept; after five wrong codes a person at the business decides. After three visits with nobody home only the pickup point or the way back is left."
+ },
+ "fixes": {
+  "confirm": [
+   "owner",
+   "manager",
+   "dispatcher"
+  ],
+  "quiet_s": 86400,
+  "what": [
+   "number",
+   "scan_missing",
+   "no_word"
+  ],
+  "rule": "Missing or wrong details are found and a correction is drafted; nothing changes until a person confirms. A number is suggested only when exactly one number of this business is one slip away. A missing scan is asked for, never made up."
+ },
+ "tender": {
+  "ask": [
+   "owner",
+   "manager",
+   "dispatcher"
+  ],
+  "book": [
+   "owner",
+   "manager"
+  ],
+  "rule": "Carriers are asked for a price until a set time. Offers stand side by side with the carrier's own on-time share from five finished legs up; prices in different currencies are never compared or converted. A person books, and it is booked only once the carrier says yes."
  }
 }

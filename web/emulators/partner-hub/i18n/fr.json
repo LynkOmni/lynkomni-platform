@@ -224,6 +224,7 @@
   "hub_slot_document_reading": "Lecture de documents",
   "hub_slot_tax_filing": "Dépôt des déclarations fiscales",
   "hub_slot_mail_calendar": "Connexion des e-mails et de l'agenda",
+  "hub_slot_official_warnings": "Alertes officielles",
   "hub_slot_vehicle_register": "Registres des véhicules"
  }
 }

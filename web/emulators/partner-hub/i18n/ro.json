@@ -224,6 +224,7 @@
   "hub_slot_document_reading": "Citirea documentelor",
   "hub_slot_tax_filing": "Depunerea declarațiilor fiscale",
   "hub_slot_mail_calendar": "Conexiune email și calendar",
+  "hub_slot_official_warnings": "Avertizări oficiale",
   "hub_slot_vehicle_register": "Registre de vehicule"
  }
 }

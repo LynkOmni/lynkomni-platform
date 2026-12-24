@@ -513,5 +513,9 @@
  "wrong_code": "Wrong code",
  "wrong_pin": "Wrong PIN",
  "your_total": "Your total",
- "ch_more": "{n}. More"
+ "ch_more": "{n}. More",
+ "ch_menu_sos": "{n}. Ask for help now",
+ "ch_sos": "Send a call for help now?",
+ "ch_sos_yes": "{n}. Yes, send it",
+ "ch_sos_sent": "Sent. The people in charge are told. If you can, call your local emergency number."
 }

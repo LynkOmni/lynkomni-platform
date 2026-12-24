@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "Akaunti",
   "active": "Inatumika",
@@ -261,6 +261,7 @@
   "it_directory": "Orodha ya wateja",
   "it_documents": "Nyaraka na kusaini",
   "it_drafts": "Rasimu",
+  "it_driving": "Magari",
   "it_evidence_packs": "Vifurushi vya ushahidi",
   "it_expenses": "Matumizi",
   "it_export": "Hamisha",
@@ -317,6 +318,7 @@
   "it_profit": "Faida",
   "it_profit_loss": "Faida na hasara",
   "it_projects": "Miradi",
+  "it_protect": "Linda vitu vyangu",
   "it_protection": "Ulinzi",
   "it_qr": "QR ya duka",
   "it_queue": "Foleni",
@@ -334,6 +336,7 @@
   "it_sales": "Mauzo",
   "it_seats": "Nafasi",
   "it_settings": "Mipangilio",
+  "it_shipments": "Mizigo",
   "it_shop_page": "Ukurasa wa duka",
   "it_shop_qr": "QR ya duka",
   "it_spend": "Matumizi ya kadi",
@@ -796,6 +799,8 @@
   "write_message": "Andika ujumbe",
   "wrong_code": "Msimbo si sahihi. Jaribu tena.",
   "your_data_yours": "Data yako ni yako. Ihamishe wakati wowote.",
-  "your_phone": "Namba yako ya simu"
+  "your_phone": "Namba yako ya simu",
+  "it_flying": "Safari za ndege",
+  "it_sailing": "Safari"
  }
 }

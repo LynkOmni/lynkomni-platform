@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "Λογαριασμός",
   "active": "Ενεργό",
@@ -261,6 +261,7 @@
   "it_directory": "Λίστα πελατών",
   "it_documents": "Έγγραφα και υπογραφές",
   "it_drafts": "Πρόχειρα",
+  "it_driving": "Οχήματα",
   "it_evidence_packs": "Πακέτα αποδεικτικών",
   "it_expenses": "Έξοδα",
   "it_export": "Εξαγωγή",
@@ -317,6 +318,7 @@
   "it_profit": "Κέρδος",
   "it_profit_loss": "Αποτελέσματα χρήσης",
   "it_projects": "Έργα",
+  "it_protect": "Προστασία των πραγμάτων μου",
   "it_protection": "Προστασία",
   "it_qr": "Κωδικός QR καταστήματος",
   "it_queue": "Ουρά",
@@ -334,6 +336,7 @@
   "it_sales": "Πωλήσεις",
   "it_seats": "Θέσεις",
   "it_settings": "Ρυθμίσεις",
+  "it_shipments": "Αποστολές",
   "it_shop_page": "Σελίδα καταστήματος",
   "it_shop_qr": "Κωδικός QR καταστήματος",
   "it_spend": "Δαπάνες",
@@ -796,6 +799,8 @@
   "write_message": "Γράψτε ένα μήνυμα",
   "wrong_code": "Λάθος κωδικός. Δοκιμάστε ξανά.",
   "your_data_yours": "Τα δεδομένα σας είναι δικά σας. Εξαγάγετέ τα οποτεδήποτε.",
-  "your_phone": "Ο αριθμός τηλεφώνου σας"
+  "your_phone": "Ο αριθμός τηλεφώνου σας",
+  "it_flying": "Πτήσεις",
+  "it_sailing": "Ταξίδια"
  }
 }

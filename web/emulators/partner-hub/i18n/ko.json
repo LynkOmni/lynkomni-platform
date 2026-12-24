@@ -224,6 +224,7 @@
   "hub_slot_document_reading": "문서 읽기",
   "hub_slot_tax_filing": "세금 신고서 제출",
   "hub_slot_mail_calendar": "이메일과 캘린더 연결",
+  "hub_slot_official_warnings": "공식 경보",
   "hub_slot_vehicle_register": "차량 등록부"
  }
 }

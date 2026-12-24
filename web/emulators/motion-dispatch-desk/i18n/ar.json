@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "c584d083b085db1484eb71517391cab6d7275002f58a7c9f6f5668d7d48169ab",
+ "source_sha256": "e847ecc1ba094d6ed6b6accf1dd30e8ec466df2c916481799dec2b0824f628fb",
  "texts": {
   "mdd_away": "على بعد {n} كم، المهام المفتوحة: {m}",
   "mdd_board": "لوحة التوزيع",
@@ -22,6 +22,8 @@
   "mdd_left_hours": "لا تتسع لها الساعات",
   "mdd_left_load": "لا تتسع لها الحمولة",
   "mdd_left_out": "مستبعدة",
+  "mdd_left_road": "لا طريق يمكن لهذه المركبة استخدامه",
+  "mdd_left_size": "المركبة أكبر من هذا المكان",
   "mdd_none": "لا توجد مهام هنا.",
   "mdd_offer_to": "اعرضها على {name}",
   "mdd_offered_wait": "معروضة على {name}. تعود من تلقاء نفسها إذا لم يُجب أحد.",

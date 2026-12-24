@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "الحساب",
   "active": "نشط",
@@ -261,6 +261,7 @@
   "it_directory": "قائمة العملاء",
   "it_documents": "المستندات والتوقيع",
   "it_drafts": "المسودات",
+  "it_driving": "المركبات",
   "it_evidence_packs": "حزم الأدلة",
   "it_expenses": "المصروفات",
   "it_export": "تصدير",
@@ -317,6 +318,7 @@
   "it_profit": "الربح",
   "it_profit_loss": "الأرباح والخسائر",
   "it_projects": "المشاريع",
+  "it_protect": "حماية أشيائي",
   "it_protection": "الحماية",
   "it_qr": "رمز QR للمتجر",
   "it_queue": "الطابور",
@@ -334,6 +336,7 @@
   "it_sales": "مبيعات",
   "it_seats": "المقاعد",
   "it_settings": "الإعدادات",
+  "it_shipments": "الشحنات",
   "it_shop_page": "صفحة المتجر",
   "it_shop_qr": "رمز QR للمتجر",
   "it_spend": "الإنفاق",
@@ -796,6 +799,8 @@
   "write_message": "اكتب رسالة",
   "wrong_code": "رمز خاطئ. حاول مرة أخرى.",
   "your_data_yours": "بياناتك ملكك. صدّرها في أي وقت.",
-  "your_phone": "رقم هاتفك"
+  "your_phone": "رقم هاتفك",
+  "it_flying": "الرحلات",
+  "it_sailing": "الرحلات البحرية"
  }
 }

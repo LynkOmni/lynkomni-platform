@@ -224,6 +224,7 @@
   "hub_slot_document_reading": "Dokumentläsning",
   "hub_slot_tax_filing": "Inlämning av skattedeklarationer",
   "hub_slot_mail_calendar": "Anslutning av e-post och kalender",
+  "hub_slot_official_warnings": "Officiella varningar",
   "hub_slot_vehicle_register": "Fordonsregister"
  }
 }

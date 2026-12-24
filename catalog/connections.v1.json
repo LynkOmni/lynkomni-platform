@@ -1137,6 +1137,19 @@
    "build_section": "7B"
   },
   {
+   "id": "attend-sentry",
+   "from": "lynkattend",
+   "to": "lynksentry",
+   "what": "Everyone checked in at a place is asked at once if they are safe",
+   "events": [
+    "CheckedIn",
+    "CheckedOut"
+   ],
+   "planned_events": [],
+   "consent": "none",
+   "build_section": "7B"
+  },
+  {
    "id": "guard-sentry",
    "from": "lynkguard",
    "to": "lynksentry",
@@ -1161,6 +1174,20 @@
    ],
    "planned_events": [],
    "consent": "person",
+   "build_section": "7B"
+  },
+  {
+   "id": "sentry-chat",
+   "from": "lynksentry",
+   "to": "lynkchat",
+   "what": "An alert card in the conversation with the customer whose own thing it is: what kind of incident and whether it is over; never a place, a person or a call for help",
+   "events": [
+    "SentryIncidentOpened",
+    "SentryIncidentClosed",
+    "ConversationCardSent"
+   ],
+   "planned_events": [],
+   "consent": "merchant",
    "build_section": "7B"
   },
   {

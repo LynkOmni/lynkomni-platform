@@ -224,6 +224,7 @@
   "hub_slot_document_reading": "文档读取",
   "hub_slot_tax_filing": "纳税申报表提交",
   "hub_slot_mail_calendar": "邮箱和日历连接",
+  "hub_slot_official_warnings": "官方预警",
   "hub_slot_vehicle_register": "车辆登记库"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "a4932ce44426996bd730601234735e6519b9befda2a2db008dcefb7653e551fe",
+ "source_sha256": "9a8cacc1bf0614617b869d38b47cde7d4f0bac969018ac7badc00a106a739d17",
  "texts": {
   "account": "חשבון",
   "active": "פעיל",
@@ -261,6 +261,7 @@
   "it_directory": "רשימת לקוחות",
   "it_documents": "מסמכים וחתימה",
   "it_drafts": "טיוטות",
+  "it_driving": "כלי רכב",
   "it_evidence_packs": "חבילות ראיות",
   "it_expenses": "הוצאות",
   "it_export": "ייצוא",
@@ -317,6 +318,7 @@
   "it_profit": "רווח",
   "it_profit_loss": "רווח והפסד",
   "it_projects": "פרויקטים",
+  "it_protect": "הגנה על הדברים שלי",
   "it_protection": "הגנה",
   "it_qr": "קוד QR של החנות",
   "it_queue": "תור",
@@ -334,6 +336,7 @@
   "it_sales": "מכירות",
   "it_seats": "מושבים",
   "it_settings": "הגדרות",
+  "it_shipments": "משלוחים",
   "it_shop_page": "דף החנות",
   "it_shop_qr": "קוד QR של החנות",
   "it_spend": "הוצאה",
@@ -796,6 +799,8 @@
   "write_message": "כתיבת הודעה",
   "wrong_code": "קוד שגוי. נסו שוב.",
   "your_data_yours": "הנתונים שלכם שייכים לכם. אפשר לייצא אותם בכל עת.",
-  "your_phone": "מספר הטלפון שלך"
+  "your_phone": "מספר הטלפון שלך",
+  "it_flying": "טיסות",
+  "it_sailing": "הפלגות"
  }
 }

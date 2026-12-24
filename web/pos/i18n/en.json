@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "00d6034ae59f0a6baa3f55cd4a9f3885e4c754c9a849c254a4d2cdf44afe35a0",
+ "source_sha256": "84b1bc0fbcc7d6b597e33b04174854dd9d3e233965c89899e37e94890e57948e",
  "texts": {
   "academy": "Academy",
   "academy_hint": "A short course opens beside the screen it teaches.",
@@ -520,6 +520,10 @@
   "why_sync_retry": "The link came back; sales and payments were sent first, pictures last.",
   "wrong_code": "Wrong code",
   "wrong_pin": "Wrong PIN",
-  "your_total": "Your total"
+  "your_total": "Your total",
+  "ch_menu_sos": "{n}. Ask for help now",
+  "ch_sos": "Send a call for help now?",
+  "ch_sos_sent": "Sent. The people in charge are told. If you can, call your local emergency number.",
+  "ch_sos_yes": "{n}. Yes, send it"
  }
 }
