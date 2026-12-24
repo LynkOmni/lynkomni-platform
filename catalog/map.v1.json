@@ -663,5 +663,123 @@
   "confirmed": false,
   "note": "Road side and speed unit are general knowledge, checked against each country's law before it opens (ledger item map_country_rules). Emergency numbers, truck limits and tolls come only from the country pack once confirmed; until then the screen says not confirmed for this country."
  },
+ "names": {
+  "kinds": [
+   "country",
+   "region",
+   "town",
+   "area",
+   "street",
+   "road",
+   "station",
+   "water",
+   "place"
+  ],
+  "sources": [
+   "official",
+   "open_map",
+   "owner",
+   "person"
+  ],
+  "rules": {
+   "country": {
+    "official": 2,
+    "open_map": null,
+    "owner": null,
+    "person": null
+   },
+   "region": {
+    "official": 2,
+    "open_map": null,
+    "owner": null,
+    "person": null
+   },
+   "town": {
+    "official": 1,
+    "open_map": 1,
+    "owner": null,
+    "person": 1
+   },
+   "area": {
+    "official": 0,
+    "open_map": 0,
+    "owner": null,
+    "person": 0
+   },
+   "street": {
+    "official": 0,
+    "open_map": 0,
+    "owner": null,
+    "person": 0
+   },
+   "road": {
+    "official": 0,
+    "open_map": 0,
+    "owner": null,
+    "person": 1
+   },
+   "station": {
+    "official": 0,
+    "open_map": 0,
+    "owner": 0,
+    "person": 1
+   },
+   "water": {
+    "official": 1,
+    "open_map": 1,
+    "owner": null,
+    "person": 1
+   },
+   "place": {
+    "official": 0,
+    "open_map": 0,
+    "owner": 0,
+    "person": 1
+   }
+  },
+  "rules_note": "How many people must check a change before it shows; None: this source can never change this kind of name. 0 for the open map means after it stood unchanged for settle_s; 0 for people means after agree_people different people said the same.",
+  "agree_people": 5,
+  "agree_window_s": 7776000,
+  "settle_s": 259200,
+  "states": [
+   "said",
+   "checking",
+   "held",
+   "waiting",
+   "live",
+   "refused",
+   "undone"
+  ],
+  "reasons_refused": [
+   "not_true",
+   "not_official",
+   "already_right",
+   "harmful"
+  ],
+  "check_every_s": 86400,
+  "stale_days": {
+   "country": 7,
+   "region": 30,
+   "town": 90,
+   "area": 180,
+   "street": 180,
+   "road": 180,
+   "station": 90,
+   "water": 365,
+   "place": 180
+  },
+  "tell_days": 365,
+  "text_max": 120,
+  "never_changed": [
+   "invoice",
+   "credit_note",
+   "receipt",
+   "contract",
+   "ballot",
+   "tax_return",
+   "journal"
+  ],
+  "rule": "A place is known by its own identifier, never by its name. Names have days on which they start and end, old names are kept for good and still find the place, a paper already issued keeps the name of its day, and what is not sure is said, never shown as true."
+ },
  "trackers_stay": "LynkMotion, LynkTrace, LynkGuard and LynkSentry keep their own jobs and prices and draw on LynkMap."
 }

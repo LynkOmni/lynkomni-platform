@@ -36,6 +36,14 @@ def problems(r):
     for m in r["modes"]:
         if not any(v[m] for v in r["kinds"].values()):
             out.append(f"{m}: can go nowhere")
+    n = r["names"]
+    if set(n["rules"]) != set(n["kinds"]) or any(set(v) != set(n["sources"]) for v in n["rules"].values()) or set(n["stale_days"]) != set(n["kinds"]):
+        out.append("names: every kind of place says who may change its name and when it is checked again")
+    for k in ("country", "region"):
+        if n["rules"][k]["official"] < 2 or any(n["rules"][k][s] is not None for s in ("open_map", "owner", "person")):
+            out.append(f"names: a {k} changes only from an official source that two people checked")
+    if n["agree_people"] < 5 or not {"invoice", "receipt", "contract", "ballot"} <= set(n["never_changed"]):
+        out.append("names: five people at least, and an issued paper never changes")
     if r["learn"]["min_vehicles"] < 5 or r["transport"]["min_trips"] < 5 or r["arrival"]["min_history"] < 5:
         out.append("nothing is learned or shown from fewer than five")
     if any(v["does"] not in ("blocks", "slows", "waits") for v in r["reports"]["kinds"].values()):
