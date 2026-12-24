@@ -11,6 +11,7 @@ working sandbox, and each stays "Coming to your country soon." until its partner
 - iot_sim: data plans for trackers, seals and sensors bought on demand.
 - weather_data: wind and wave forecasts for a voyage or a flight (LOCATION UPDATE, section 7B);
 - drone_zones: official no-fly and restricted zones for drones (LOCATION UPDATE, section 7B).
+- vehicle_register: is a vehicle in the business's name and not reported stolen (CHECK UPDATE, section 7B; services/vehicle_checks.py).
 
 Rules every adapter keeps: no adapter ever returns or stores a customer's position; a partner answer is a fact only when the
 partner confirms it; nothing here moves money; and LynkSentry never contacts police by itself (the owner sends the report pack).
@@ -134,3 +135,19 @@ class SandboxDroneZones(DroneZones):
         return {"ok": True, "source": "Sample", "made": 0, "status": "sandbox",
                 "zones": [{"id": "sample-1", "name": "Sample zone", "from_m": 0, "to_m": 120, "starts": None, "ends": None,
                            "zone": {"shape": "circle", "lat": (south + north) // 2, "lon": (west + east) // 2, "radius_m": 500}}]}
+
+
+class VehicleRegister:
+    """An official vehicle register, or a licensed partner of it (CHECK UPDATE, blueprint 117): is this vehicle in this business's
+    name, and is it reported stolen. The answer is yes, no or not known, never the owner's name, address or number. The vehicle's
+    and the business's own numbers go only as vault references."""
+    def ask(self, lover, country, vehicle_ref, holder_ref):
+        raise NotImplementedError
+
+
+class SandboxVehicleRegister(VehicleRegister):
+    """SANDBOX: accepts the question and answers "pending"; the register's answer is written by the cloud alone, never claimed here."""
+    def ask(self, lover, country, vehicle_ref, holder_ref):
+        if not (lover and vehicle_ref and holder_ref):
+            return {"ok": False, "reason": "nothing_asked"}
+        return {"ok": True, "lover": lover, "state": "pending", "status": "sandbox"}

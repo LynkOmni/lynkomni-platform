@@ -3448,6 +3448,42 @@
    "who_pays": "user"
   },
   {
+   "id": "vehicle_register",
+   "name": "Vehicle registers",
+   "kind": "vehicle_register",
+   "used_by": [
+    "vehicle_register"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.movement_partners:VehicleRegister",
+   "sandbox": "services.movement_partners:SandboxVehicleRegister",
+   "needed_from_provider": [
+    "access to the official vehicle register, or a licensed partner of it, per country",
+    "an answer of yes, no or not known only: is the vehicle in this business's name, and is it reported stolen",
+    "never the owner's name, address or number",
+    "the price per check, shown before it starts"
+   ],
+   "placeholders": [
+    {
+     "file": "services/movement_partners.py",
+     "token": "SandboxVehicleRegister"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "CHECK UPDATE (blueprint 117, section 7B): LynkCheck's vehicle ownership check for LynkMotion. Papers typed in by the business, the look round and the custody checks need no partner. A register that differs is Please check for a person, never an accusation.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
    "id": "document_reading",
    "name": "Document reading (bills, receipts and paper forms)",
    "kind": "document_reading",

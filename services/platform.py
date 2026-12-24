@@ -104,6 +104,8 @@ class Platform(_Base):
         from people.survey import Survey
         from services.people_partners import SandboxSurveyRewards, SandboxSurveyVoice
         s.survey = Survey(s.cloud, s, s.notifier, SandboxPeopleMessages(), SandboxSurveyVoice(), SandboxSurveyRewards())   # LynkSurvey in full (build section 3B)
+        from services.vehicle_checks import VehicleChecks
+        s.vehicle_checks = VehicleChecks(s)                   # LynkCheck's vehicle ownership check for LynkMotion, through a register partner (blueprint 117; section 7B)
         from services.checks import Checks
         s.checks = Checks(s)                                  # LynkCheck's one check engine in the cloud (CHECK UPDATE, blueprint 117; the catch-up of v0.275.0)
         s.panel = EmulatorPanel(s.cloud, s, s.notifier)                                 # the Emulator Panel (build section 3A)

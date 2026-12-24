@@ -213,6 +213,7 @@
  "hub_slot_content_safety": "Content safety check",
  "hub_slot_weather_data": "Weather forecasts",
  "hub_slot_drone_zones": "Official drone zones",
+ "hub_slot_vehicle_register": "Vehicle registers",
  "hub_slot_bank_feeds": "Bank statement feeds",
  "hub_slot_document_reading": "Document reading",
  "hub_slot_tax_filing": "Tax return filing",
