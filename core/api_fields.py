@@ -75,7 +75,8 @@ def _project(place, r, now): return {"method": r["fields"].get("method") or "lis
 def _product(place, r, now): return {"unit": r["fields"].get("unit") or "each", "tracks_stock": r["fields"].get("tracks_stock", True)}
 def _spot(place, r, now): return {"version": len(r["history"])}
 def _area(place, r, now): f = r["fields"]; return {"state": f.get("state") or "on", "version": len(r["history"]), "currency": f.get("currency")}
-WORKS = {"map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
+def _seal(place, r, now): return {"issuer": "@practice", "state": r["fields"].get("state") or "valid"}
+WORKS = {"check.codes": _seal, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
 EMPTY = {"text": "", "money": 0, "whole": 0, "yesno": False, "list": [], "object": {}}
 
 
@@ -103,6 +104,7 @@ def refused(place, scope, body, id_=None):
         except Exception: return 422, "data is the file in base64"
         if FL.sniff(raw) in (None, "blocked"): return 422, "this type of file is not kept"
     if scope == "checkout:paylinks.write" and id_ is None and ((body["kind"] == "pay_link" and not (body.get("amount_minor") or 0) > 0) or not 1 <= (30 if body.get("days") is None else body["days"]) <= 90): return 422, "a link needs an amount above nothing and lasts 1 to 90 days"
+    if scope == "check:codes.write" and id_ is None and (len(body["sha256"]) != 64 or set(body["sha256"]) - set("0123456789abcdef")): return 422, SEAL_SAYS["sha256"]
     if scope in ("map:places.write", "map:areas.write"):
         was = r(scope.split(":")[1].replace("places.write", "map.places").replace("areas.write", "map.areas"), id_) if id_ else None; f = {**(was["fields"] if was else {}), **{k: v for k, v in body.items() if v is not None}}
         if scope == "map:places.write":
@@ -110,6 +112,9 @@ def refused(place, scope, body, id_=None):
         else: why = next(iter(MR.area_problems({**f, "points": [[x["latitude_udeg"], x["longitude_udeg"]] for x in f["points"]]})), None)
         if why: return 422, MAP_SAYS[why]
     return None
+
+
+SEAL_SAYS = {"sha256": "sha256 is the file's fingerprint: 64 characters, 0 to 9 and a to f"}
 
 
 # What LynkMap says when a place or an area cannot be kept, for real and practice alike.
@@ -128,6 +133,7 @@ def answer(place, scope, r, now):
     want = F["answers"].get(scope)
     if want is None: return shown(place, r, now)
     if scope == "checkout:paylinks.write": x = shown(place, r, now); return {**x, "url": f"https://pay.lynkomni.com/link#practice-{r['id']}"} if len(r["history"]) == 1 else x
+    if scope == "check:codes.write": return {**shown(place, r, now), "code": f"PRACTICE-{r['id']}" if len(r["history"]) == 1 else None}
     have = {**r["fields"], "id": r["id"], "state": "awaiting_approval"}
     if scope == "invoicing:credit_notes.write": have["owed_minor"] = shown(place, next(x for x in place["records"] if x["id"] == r["fields"]["invoice"]), r["at"])["owed_minor"]
     return {k: have[k] for k in want}

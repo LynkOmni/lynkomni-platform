@@ -9297,7 +9297,54 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "place": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "lang": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "from_day": {
+              "type": "string",
+              "format": "date"
+             }
+            },
+            "required": [
+             "id",
+             "place",
+             "kind",
+             "lang",
+             "name",
+             "from_day"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -9368,7 +9415,36 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "place": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "lang": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "from_day": {
+           "type": "string",
+           "format": "date"
+          }
+         },
+         "required": [
+          "id",
+          "place",
+          "kind",
+          "lang",
+          "name",
+          "from_day"
+         ]
         }
        }
       }
@@ -9439,7 +9515,64 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "latitude_udeg": {
+              "type": "integer"
+             },
+             "longitude_udeg": {
+              "type": "integer"
+             },
+             "landmark": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "public": {
+              "type": "boolean"
+             },
+             "version": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "kind",
+             "name",
+             "latitude_udeg",
+             "longitude_udeg",
+             "landmark",
+             "public",
+             "version"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -9495,17 +9628,56 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "kind": {
+          "type": "string",
+          "enum": [
+           "home",
+           "work",
+           "shop",
+           "branch",
+           "gate",
+           "warehouse",
+           "clinic",
+           "hospital",
+           "pharmacy",
+           "police",
+           "fire",
+           "safe_place",
+           "repair",
+           "fuel",
+           "charger",
+           "school",
+           "market",
+           "landmark",
+           "site",
+           "customer",
+           "other"
+          ]
+         },
+         "name": {
+          "type": "string"
+         },
+         "latitude_udeg": {
+          "type": "integer"
+         },
+         "longitude_udeg": {
+          "type": "integer"
+         },
+         "landmark": {
+          "type": "string"
+         },
+         "public": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "kind",
+         "name",
+         "latitude_udeg",
+         "longitude_udeg"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -9587,7 +9759,46 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "latitude_udeg": {
+           "type": "integer"
+          },
+          "longitude_udeg": {
+           "type": "integer"
+          },
+          "landmark": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "public": {
+           "type": "boolean"
+          },
+          "version": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "kind",
+          "name",
+          "latitude_udeg",
+          "longitude_udeg",
+          "landmark",
+          "public",
+          "version"
+         ]
         }
        }
       }
@@ -9773,7 +9984,82 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Page"
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "kind": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "points": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "properties": {
+                "latitude_udeg": {
+                 "type": "integer"
+                },
+                "longitude_udeg": {
+                 "type": "integer"
+                }
+               },
+               "required": [
+                "latitude_udeg",
+                "longitude_udeg"
+               ]
+              }
+             },
+             "price_minor": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "currency": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "state": {
+              "type": "string"
+             },
+             "version": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "kind",
+             "name",
+             "points",
+             "price_minor",
+             "currency",
+             "state",
+             "version"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
         }
        }
       }
@@ -9829,17 +10115,52 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "kind": {
+          "type": "string",
+          "enum": [
+           "delivery",
+           "sales",
+           "field",
+           "site",
+           "no_go"
+          ]
+         },
+         "name": {
+          "type": "string"
+         },
+         "points": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "latitude_udeg": {
+             "type": "integer"
+            },
+            "longitude_udeg": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "latitude_udeg",
+            "longitude_udeg"
+           ],
+           "additionalProperties": false
+          }
+         },
+         "price_minor": {
+          "type": "integer"
+         },
+         "currency": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "kind",
+         "name",
+         "points"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -9921,7 +10242,64 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Record"
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "kind": {
+           "type": "string"
+          },
+          "name": {
+           "type": "string"
+          },
+          "points": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "latitude_udeg": {
+              "type": "integer"
+             },
+             "longitude_udeg": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "latitude_udeg",
+             "longitude_udeg"
+            ]
+           }
+          },
+          "price_minor": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "currency": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "state": {
+           "type": "string"
+          },
+          "version": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "kind",
+          "name",
+          "points",
+          "price_minor",
+          "currency",
+          "state",
+          "version"
+         ]
         }
        }
       }
@@ -9981,7 +10359,23 @@
           "type": "string"
          },
          "points": {
-          "type": "array"
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "latitude_udeg": {
+             "type": "integer"
+            },
+            "longitude_udeg": {
+             "type": "integer"
+            }
+           },
+           "required": [
+            "latitude_udeg",
+            "longitude_udeg"
+           ],
+           "additionalProperties": false
+          }
          },
          "price_minor": {
           "type": "integer"

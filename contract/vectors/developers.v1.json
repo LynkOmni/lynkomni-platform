@@ -3580,6 +3580,26 @@
    },
    {
     "args": [
+     "check:codes.write",
+     {
+      "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+     },
+     false
+    ],
+    "expect": []
+   },
+   {
+    "args": [
+     "check:codes.write",
+     {
+      "state": "withdrawn"
+     },
+     true
+    ],
+    "expect": []
+   },
+   {
+    "args": [
      "invoicing:invoices.write",
      null,
      false
@@ -4084,6 +4104,20 @@
     }
    },
    {
+    "scope": "check:codes.write",
+    "body": {
+     "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+    },
+    "answer": {
+     "id": "sample-21",
+     "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+     "issuer": "@practice",
+     "state": "valid",
+     "made_at": 1800000060,
+     "code": "PRACTICE-sample-21"
+    }
+   },
+   {
     "scope": "invoicing:invoices.write",
     "body": {
      "customer": "sample-4",
@@ -4111,7 +4145,7 @@
      "due_days": 7
     },
     "answer": {
-     "id": "sample-21",
+     "id": "sample-22",
      "number": "P3",
      "customer": "sample-4",
      "state": "issued",
@@ -4212,7 +4246,7 @@
      "kind": "donation"
     },
     "answer": {
-     "id": "sample-22",
+     "id": "sample-23",
      "kind": "donation",
      "currency": "KES",
      "total_minor": null,
@@ -4221,7 +4255,7 @@
      "made_at": 1800000060,
      "ends_at": 1802592060,
      "ref": null,
-     "url": "https://pay.lynkomni.com/link#practice-sample-22"
+     "url": "https://pay.lynkomni.com/link#practice-sample-23"
     }
    },
    {
@@ -4272,7 +4306,7 @@
      "currency": "KES"
     },
     "answer": {
-     "id": "sample-23",
+     "id": "sample-24",
      "kind": "delivery",
      "name": "Town centre",
      "points": [
@@ -4434,7 +4468,7 @@
      "currency": "KES"
     },
     "answer": {
-     "id": "sample-24",
+     "id": "sample-25",
      "kind": "delivery",
      "name": "Town centre",
      "points": [
@@ -4612,7 +4646,7 @@
      "currency": null
     },
     "answer": {
-     "id": "sample-25",
+     "id": "sample-26",
      "kind": "no_go",
      "name": "Town centre",
      "points": [
@@ -4728,7 +4762,7 @@
      "currency": "KES"
     },
     "answer": {
-     "id": "sample-26",
+     "id": "sample-27",
      "kind": "delivery",
      "name": "Town centre",
      "points": [
@@ -4781,7 +4815,7 @@
      "public": true
     },
     "answer": {
-     "id": "sample-27",
+     "id": "sample-28",
      "kind": "shop",
      "name": "Corner shop",
      "latitude_udeg": -1286389,
@@ -4817,7 +4851,7 @@
      "public": true
     },
     "answer": {
-     "id": "sample-28",
+     "id": "sample-29",
      "kind": "shop",
      "name": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
      "latitude_udeg": -1286389,
@@ -4826,6 +4860,40 @@
      "public": true,
      "version": 1
     }
+   },
+   {
+    "scope": "check:codes.write",
+    "body": {
+     "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "answer": {
+     "id": "sample-30",
+     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+     "issuer": "@practice",
+     "state": "valid",
+     "made_at": 1800000060,
+     "code": "PRACTICE-sample-30"
+    }
+   },
+   {
+    "scope": "check:codes.write",
+    "body": {
+     "sha256": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "refused": [
+     422,
+     "sha256 is the file's fingerprint: 64 characters, 0 to 9 and a to f"
+    ]
+   },
+   {
+    "scope": "check:codes.write",
+    "body": {
+     "sha256": "000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "refused": [
+     422,
+     "sha256 is the file's fingerprint: 64 characters, 0 to 9 and a to f"
+    ]
    }
   ],
   "looks": [
@@ -5042,6 +5110,13 @@
    },
    {
     "id": "sample-21",
+    "sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "issuer": "@practice",
+    "state": "valid",
+    "made_at": 1800000060
+   },
+   {
+    "id": "sample-22",
     "number": "P3",
     "customer": "sample-4",
     "state": "overdue",
@@ -5056,7 +5131,7 @@
     "due_at": 1800604860
    },
    {
-    "id": "sample-22",
+    "id": "sample-23",
     "kind": "donation",
     "currency": "KES",
     "total_minor": null,
@@ -5067,52 +5142,25 @@
     "ref": null
    },
    {
-    "id": "sample-23",
-    "kind": "delivery",
-    "name": "Town centre",
-    "points": [
-     {
-      "latitude_udeg": 0,
-      "longitude_udeg": 0
-     },
-     {
-      "latitude_udeg": 0,
-      "longitude_udeg": 10
-     },
-     {
-      "latitude_udeg": 10,
-      "longitude_udeg": 10
-     },
-     {
-      "latitude_udeg": 10,
-      "longitude_udeg": 0
-     }
-    ],
-    "price_minor": 20000,
-    "currency": "KES",
-    "state": "on",
-    "version": 1
-   },
-   {
     "id": "sample-24",
     "kind": "delivery",
     "name": "Town centre",
     "points": [
      {
       "latitude_udeg": 0,
-      "longitude_udeg": 179999990
+      "longitude_udeg": 0
      },
      {
       "latitude_udeg": 0,
-      "longitude_udeg": -179999990
+      "longitude_udeg": 10
      },
      {
       "latitude_udeg": 10,
-      "longitude_udeg": -179999990
+      "longitude_udeg": 10
      },
      {
       "latitude_udeg": 10,
-      "longitude_udeg": 179999990
+      "longitude_udeg": 0
      }
     ],
     "price_minor": 20000,
@@ -5122,6 +5170,33 @@
    },
    {
     "id": "sample-25",
+    "kind": "delivery",
+    "name": "Town centre",
+    "points": [
+     {
+      "latitude_udeg": 0,
+      "longitude_udeg": 179999990
+     },
+     {
+      "latitude_udeg": 0,
+      "longitude_udeg": -179999990
+     },
+     {
+      "latitude_udeg": 10,
+      "longitude_udeg": -179999990
+     },
+     {
+      "latitude_udeg": 10,
+      "longitude_udeg": 179999990
+     }
+    ],
+    "price_minor": 20000,
+    "currency": "KES",
+    "state": "on",
+    "version": 1
+   },
+   {
+    "id": "sample-26",
     "kind": "no_go",
     "name": "Town centre",
     "points": [
@@ -5148,7 +5223,7 @@
     "version": 1
    },
    {
-    "id": "sample-26",
+    "id": "sample-27",
     "kind": "delivery",
     "name": "Town centre",
     "points": [
@@ -5175,7 +5250,7 @@
     "version": 1
    },
    {
-    "id": "sample-27",
+    "id": "sample-28",
     "kind": "shop",
     "name": "Corner shop",
     "latitude_udeg": -1286389,
@@ -5185,7 +5260,7 @@
     "version": 1
    },
    {
-    "id": "sample-28",
+    "id": "sample-29",
     "kind": "shop",
     "name": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
     "latitude_udeg": -1286389,
@@ -5193,6 +5268,13 @@
     "landmark": "Behind the blue church",
     "public": true,
     "version": 1
+   },
+   {
+    "id": "sample-30",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "issuer": "@practice",
+    "state": "valid",
+    "made_at": 1800000060
    }
   ]
  },

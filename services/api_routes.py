@@ -6,6 +6,7 @@ import base64, calendar, time
 from urllib.parse import parse_qs, unquote, urlsplit
 from core import api_fields as F, developers as D
 
+from services.check_codes import SAYS as SEAL_SAYS
 PAGE = D.REG["practice"]["page"]
 def _epoch(ts): return calendar.timegm(time.strptime(ts[:19], "%Y-%m-%dT%H:%M:%S"))
 def _ask(path):
@@ -211,6 +212,13 @@ def register(p):
 
     # ---- LynkCheck: the results a business may act on, each with its reasons, never as an accusation
     reads("check:checks.read", lambda m, q: [{"id": x["record"], "service": x["service"], "kind": x["kind"], "result": x["check"]["result"] if isinstance(x["check"], dict) else x["check"], "reasons": x["reasons"]} for x in p.checks.please_check(m)])
+    def sealed(fn, *a):
+        try: return fn(*a)
+        except ValueError as e: raise ValueError(SEAL_SAYS.get(str(e), str(e)))
+    def codes(m, q):
+        if "code" not in q: return p.check_codes.of(m)
+        r = sealed(p.check_codes.check, q["code"]); return [r] if r else []
+    reads("check:codes.read", codes); writes("check:codes.write", lambda m, b: sealed(p.check_codes.seal, m, b["sha256"]), lambda m, i, b: p.check_codes.withdraw(m, i))
 
     # ---- the trackers of each service: the steps a customer may see, by the public id or the record's own
     def trackers(kinds):

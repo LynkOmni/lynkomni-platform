@@ -470,4 +470,13 @@ class Files:
         c = s.codes.get(_sha(code.upper().encode()))
         if not c:
             return {"ok": False, "reason": "unknown"}
+        if c.get("withdrawn"):
+            return {"ok": False, "reason": "withdrawn", "issuer": c["issuer"]}
         return {"ok": True, "sha256": c["sha256"], "signers": c["signers"], "level": c["level"], "state": "completed", **({"issuer": c["issuer"]} if c.get("issuer") else {})}
+
+    def issue_seal(s, sha256, issuer):
+        """A code for a document that stays with its owner (services/check_codes.py): only its fingerprint is kept. Returns the code and its digest."""
+        code = F.format_code(secrets.randbits(60)); digest = _sha(code.encode())
+        s.codes.put(digest, {"request": None, "sha256": sha256, "signers": 0, "level": "issued", "issuer": issuer}); return code, digest
+
+    def withdraw_seal(s, digest): s.codes.put(digest, {**s.codes.get(digest), "withdrawn": True})

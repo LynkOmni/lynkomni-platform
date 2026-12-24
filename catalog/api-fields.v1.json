@@ -18,7 +18,8 @@
   "checkout:paylinks.read": {"id": "text", "kind": "text", "currency": "text", "total_minor": "money?", "paid_minor": "money", "state": "text", "made_at": "time", "ends_at": "time", "ref": "text?"},
   "map:places.read": {"id": "text", "kind": "text", "name": "text", "latitude_udeg": "whole", "longitude_udeg": "whole", "landmark": "text?", "public": "yesno", "version": "whole"},
   "map:areas.read": {"id": "text", "kind": "text", "name": "text", "points": "list", "price_minor": "money?", "currency": "text?", "state": "text", "version": "whole"},
-  "map:maps.read": {"id": "text", "place": "text", "kind": "text", "lang": "text", "name": "text", "from_day": "day"}
+  "map:maps.read": {"id": "text", "place": "text", "kind": "text", "lang": "text", "name": "text", "from_day": "day"},
+  "check:codes.read": {"id": "text", "sha256": "text", "issuer": "text", "state": "text", "made_at": "time"}
  },
  "takes": {
   "invoicing:invoices.write": {"customer": "text", "lines": "list", "due_days": "whole?", "taxes": "list?"},
@@ -31,19 +32,22 @@
   "projects:tasks.write": {"project": "text", "title": "text", "priority": "text?", "due_day": "whole?", "days": "whole?"},
   "checkout:paylinks.write": {"kind": "text", "amount_minor": "money?", "days": "whole?", "ref": "text?"},
   "map:places.write": {"kind": "text", "name": "text", "latitude_udeg": "whole", "longitude_udeg": "whole", "landmark": "text?", "public": "yesno?"},
-  "map:areas.write": {"kind": "text", "name": "text", "points": "list", "price_minor": "money?", "currency": "text?"}
+  "map:areas.write": {"kind": "text", "name": "text", "points": "list", "price_minor": "money?", "currency": "text?"},
+  "check:codes.write": {"sha256": "text"}
  },
  "changes": {
   "crm:contacts.write": {"fields": "object"},
   "projects:tasks.write": {"state": "text"},
   "checkout:paylinks.write": {"state": "text"},
   "map:places.write": {"version": "whole", "kind": "text?", "name": "text?", "latitude_udeg": "whole?", "longitude_udeg": "whole?", "landmark": "text?", "public": "yesno?"},
-  "map:areas.write": {"name": "text?", "points": "list?", "price_minor": "money?", "currency": "text?", "state": "text?"}
+  "map:areas.write": {"name": "text?", "points": "list?", "price_minor": "money?", "currency": "text?", "state": "text?"},
+  "check:codes.write": {"state": "text"}
  },
  "answers": {
   "invoicing:credit_notes.write": {"id": "text", "invoice": "text", "owed_minor": "money"},
   "accounting:journal.draft": {"id": "text", "state": "text"},
-  "checkout:paylinks.write": {"id": "text", "kind": "text", "currency": "text", "total_minor": "money?", "paid_minor": "money", "state": "text", "made_at": "time", "ends_at": "time", "ref": "text?", "url": "text?"}
+  "checkout:paylinks.write": {"id": "text", "kind": "text", "currency": "text", "total_minor": "money?", "paid_minor": "money", "state": "text", "made_at": "time", "ends_at": "time", "ref": "text?", "url": "text?"},
+  "check:codes.write": {"id": "text", "sha256": "text", "issuer": "text", "state": "text", "made_at": "time", "code": "text?"}
  },
  "choices": {
   "crm:contacts.write kind": "crm.v1.json kinds",
@@ -58,7 +62,8 @@
   "invoicing:invoices.write taxes kind": ["sales", "import", "withholding", "reverse_charge"],
   "map:places.write kind": "map.v1.json places kinds",
   "map:areas.write kind": "map.v1.json areas kinds",
-  "map:areas.write state": ["on", "off"]
+  "map:areas.write state": ["on", "off"],
+  "check:codes.write state": ["withdrawn"]
  },
  "samples": {
   "invoicing:invoices.write": {"customer": "sample-4", "lines": [{"quantity_thousandths": 2000, "unit_minor": 1250}]},
@@ -76,7 +81,9 @@
   "map:places.write": {"kind": "shop", "name": "Corner shop", "latitude_udeg": -1286389, "longitude_udeg": 36817223, "landmark": "Behind the blue church", "public": true},
   "map:places.write change": {"version": 1, "landmark": "Next to the pharmacy"},
   "map:areas.write": {"kind": "delivery", "name": "Town centre", "points": [{"latitude_udeg": -1290000, "longitude_udeg": 36810000}, {"latitude_udeg": -1290000, "longitude_udeg": 36830000}, {"latitude_udeg": -1275000, "longitude_udeg": 36830000}, {"latitude_udeg": -1275000, "longitude_udeg": 36810000}], "price_minor": 20000, "currency": "KES"},
-  "map:areas.write change": {"price_minor": 25000}
+  "map:areas.write change": {"price_minor": 25000},
+  "check:codes.write": {"sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"},
+  "check:codes.write change": {"state": "withdrawn"}
  },
  "inside": {
   "invoicing:invoices.write taxes": {"kind": "text", "rate_bp": "whole"},

@@ -160,6 +160,12 @@ class MapMaps(TypedDict):
     lang: str
     name: str
     from_day: str
+class CheckCodes(TypedDict):
+    id: str
+    sha256: str
+    issuer: str
+    state: str
+    made_at: int
 class InvoicingInvoicesNew(TypedDict):
     customer: str
     lines: list[InvoicingInvoicesLinesNew]
@@ -217,6 +223,8 @@ class MapAreasNew(TypedDict):
     points: list[MapAreasPointsNew]
     price_minor: NotRequired[int | None]
     currency: NotRequired[str | None]
+class CheckCodesNew(TypedDict):
+    sha256: str
 class CrmContactsChange(TypedDict):
     fields: dict[str, Any]
 class ProjectsTasksChange(TypedDict):
@@ -237,6 +245,8 @@ class MapAreasChange(TypedDict):
     price_minor: NotRequired[int | None]
     currency: NotRequired[str | None]
     state: NotRequired[str | None]
+class CheckCodesChange(TypedDict):
+    state: str
 
 G = TypeVar("G")
 class Page(TypedDict, Generic[G]):
@@ -789,11 +799,11 @@ class _CheckChecks:
     def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
     def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
 class _CheckCodes:
-    def list(self, **query: Any) -> Page[dict[str, Any]]: ...
-    def each(self, **query: Any) -> Iterator[dict[str, Any]]: ...
-    def get(self, id: str, **query: Any) -> dict[str, Any]: ...
-    def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
-    def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
+    def list(self, **query: Any) -> Page[CheckCodes]: ...
+    def each(self, **query: Any) -> Iterator[CheckCodes]: ...
+    def get(self, id: str, **query: Any) -> CheckCodes: ...
+    def make(self, fields: CheckCodesNew, repeat_key: str | None = None) -> CheckCodes: ...
+    def change(self, id: str, fields: CheckCodesChange, repeat_key: str | None = None) -> CheckCodes: ...
 class _Check:
     checks: _CheckChecks
     codes: _CheckCodes

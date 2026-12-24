@@ -516,6 +516,13 @@ type MapMaps struct {
 	Name    string `json:"name"`
 	FromDay string `json:"from_day"`
 }
+type CheckCodes struct {
+	Id     string `json:"id"`
+	Sha256 string `json:"sha256"`
+	Issuer string `json:"issuer"`
+	State  string `json:"state"`
+	MadeAt int64  `json:"made_at"`
+}
 type InvoicingInvoicesNew struct {
 	Customer string                      `json:"customer"`
 	Lines    []InvoicingInvoicesLinesNew `json:"lines"`
@@ -584,6 +591,9 @@ type MapAreasNew struct {
 	PriceMinor *int64              `json:"price_minor,omitempty"`
 	Currency   *string             `json:"currency,omitempty"`
 }
+type CheckCodesNew struct {
+	Sha256 string `json:"sha256"`
+}
 type CrmContactsChange struct {
 	Fields map[string]any `json:"fields"`
 }
@@ -608,6 +618,9 @@ type MapAreasChange struct {
 	PriceMinor *int64                 `json:"price_minor,omitempty"`
 	Currency   *string                `json:"currency,omitempty"`
 	State      *string                `json:"state,omitempty"`
+}
+type CheckCodesChange struct {
+	State string `json:"state"`
 }
 
 // </register>

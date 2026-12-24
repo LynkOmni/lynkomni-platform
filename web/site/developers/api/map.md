@@ -38,4 +38,62 @@ curl -X POST "https://api.lynkomni.com/v1/map/places" \
   -d '{"kind":"shop","name":"Corner shop","latitude_udeg":-1286389,"longitude_udeg":36817223,"landmark":"Behind the blue church","public":true}'
 ```
 
+## map:maps.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| place | text | No |
+| kind | text | No |
+| lang | text | No |
+| name | text | No |
+| from_day | day | No |
+
+## map:places.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| kind | text | No |
+| name | text | No |
+| latitude_udeg | whole | No |
+| longitude_udeg | whole | No |
+| landmark | text | Yes |
+| public | yesno | No |
+| version | whole | No |
+
+## map:places.write
+
+| Field | Type | Optional |
+|---|---|---|
+| kind | text | No |
+| name | text | No |
+| latitude_udeg | whole | No |
+| longitude_udeg | whole | No |
+| landmark | text | Yes |
+| public | yesno | Yes |
+
+## map:areas.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| kind | text | No |
+| name | text | No |
+| points | list | No |
+| price_minor | money | Yes |
+| currency | text | Yes |
+| state | text | No |
+| version | whole | No |
+
+## map:areas.write
+
+| Field | Type | Optional |
+|---|---|---|
+| kind | text | No |
+| name | text | No |
+| points | list | No |
+| price_minor | money | Yes |
+| currency | text | Yes |
+
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
