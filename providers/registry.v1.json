@@ -4285,6 +4285,26 @@
    "blocks_note": "storing real people's and vehicles' positions"
   },
   {
+   "id": "medix_name_clearance",
+   "name": "The lawyer clears the LynkMedix names",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "The owner's locked rule (24 December 2026): no logo, domain or advert until the lawyer clears the names LynkMedix Care, Cover, Supply, Bundle, Sponsor, Enterprise and Study, and Works with LynkMedix.",
+   "placeholders": [],
+   "done_when": "The lawyer's written yes for each name is kept; then the product mark and picture are made, the billing families join the registers and the product page may be built.",
+   "blocks_note": "LynkMedix's product mark, picture, billing families, product page, domain and adverts"
+  },
+  {
+   "id": "medix_first_patient",
+   "name": "What LynkMedix needs before its first real patient",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "LynkMedix is built in section 9C; these people and yeses are needed only before real patients (blueprint 121.8).",
+   "placeholders": [],
+   "done_when": "Named and signed: a clinical safety officer who can stop a release, a pharmacist, a laboratory lead, a health lawyer for each country, the data protection officer, outside security testers, and pilot sites that agreed in writing; and MED-01 to MED-40 have passed.",
+   "blocks_note": "any real patient's record in LynkMedix"
+  },
+  {
    "id": "webhook_secret_key",
    "name": "The key that locks webhook signing secrets, in a key service",
    "blocks": [],
