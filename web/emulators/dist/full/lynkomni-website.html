@@ -624,7 +624,7 @@ body { margin: 0; min-height: 100vh; }
 .of-phone button.link { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--brand-ink); font-weight: 600; cursor: pointer; }
 /* LynkAcc's tables measure their own space: a table with many columns turns into cards below 720 px, any other below 520 px. */
 .acl-wrap { container-type: inline-size; }
-.acl-wrap th { white-space: normal; overflow-wrap: normal; vertical-align: bottom; }
+.acl-wrap th, .acl-wrap th.of-num { white-space: normal; overflow-wrap: normal; vertical-align: bottom; }
 .acl-wrap td:first-child { min-inline-size: 9em; overflow-wrap: break-word; }
 @container (max-width: 760px) {
   .acl-wide .of-stack, .acl-wide .of-stack tbody, .acl-wide .of-stack tr, .acl-wide .of-stack td { display: block; inline-size: 100%; }
@@ -643,6 +643,7 @@ body { margin: 0; min-height: 100vh; }
 .acl-card:hover { border-color: var(--border-strong); }
 .acl-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px; align-items: end; }
 .acl-form .of-field { max-inline-size: none; }
+.acl-form .of-field > span { overflow-wrap: anywhere; }   /* a word longer than its column turns instead of leaving it (found on Auctions with a wider system font) */
 .acl-form > :not(.of-field) { grid-column: 1 / -1; }   /* notes, tables, lists and the paste box take the whole width; only single fields sit side by side */
 .acl-form > .of-field:only-child { grid-column: 1 / -1; }   /* a field alone in its row takes the whole row, so its hint is never cut */
 .acl-jl { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: end; grid-column: 1 / -1; }
