@@ -6,6 +6,8 @@ import { DEVELOPERS } from "./developers.generated.js";
 import { DEV_SAYS } from "./devcli.generated.js";
 import { LiveDoor, doorHeaders, doorOld } from "./devdoor.js";
 import type { DevAgent, DoorLevel } from "./devdoor.js";
+import { LiveFiles } from "./devfile.js";
+import type { DevJob, DfStep } from "./devfile.js";
 import { DEV_EVENTS, devApi, devVerify, devWrites } from "./devrules.js";
 import { devKnownKind, devTyped } from "./devplaces.js";
 import type { DevFields } from "./devplaces.js";
@@ -19,13 +21,14 @@ const ME = "me", CLI_WHY: Record<DevWhy, string> = {
   name: "A name has 1 to 50 characters.", rights: "Your role in this app does not allow it.", scopes: "There is no such permission. See: lynkdev scopes", many: "You reached the most allowed. Stop or delete one first.", prove: "A live key is made on lynkomni.com, where you prove it is you.",
   gone: "It is not there.", own_role: "Nobody changes their own role.", person: "That is not a username.", days: "Choose 1 to 365 days.", network: "That is not a network address.", events: "The app has no permission for that event. See: lynkdev events", off: "Switch the address on first.", cents: "Write a whole number of cents.", plan: "The plan does not include this.",
   url_https: "The address must start with https.", url_private: "The address is not on the public internet.", url_bad: "The address cannot be used.", place_name: "Give the practice place a name of its own, 1 to 50 characters.", place_many: `An app has at most ${DEVELOPERS.practice.per_app} practice places. Delete one first.`, place_gone: "There is no such practice place. See: lynkdev places",
-  time: `A clock moves 1 second to ${DEVELOPERS.practice.longest_step_days} days at a time, and only forward.`, practice_only: "This looks like a real card number. Use made-up data only.", calls: `Choose 1 to ${DEVELOPERS.door.most_calls_a_day} calls a day.`, no_fields: "Write at least one field=value.", too_big: "This is more than a practice place holds." };
+  time: `A clock moves 1 second to ${DEVELOPERS.practice.longest_step_days} days at a time, and only forward.`, practice_only: "This looks like a real card number. Use made-up data only.", calls: `Choose 1 to ${DEVELOPERS.door.most_calls_a_day} calls a day.`, cloud_soon: "Real notices into your cloud are coming soon. Practice works now.", file: "The file has problems. Nothing was changed.", moved: "The app changed since the steps were shown. Look at them again.", last_scope: "An app keeps at least one permission.", no_fields: "Write at least one field=value.", too_big: "This is more than a practice place holds." };
 export const CLI_HELP: readonly (readonly [string, string])[] = [
   ["start [name]", "Make an app, a practice shop and a key, ready to use"], ["apps", "Your apps"], ["app <name> [permission...]", "Make an app, or choose one that is there"], ["scopes [api]", "Every permission you can ask for"], ["events", "The events your app may be told about"],
   ["places", "The practice places of this app"], ["place <name> [--sample shop|empty] [--copy <place>]", "Make a practice place, or choose one that is there"], ["reset [--sample shop|empty]", "Start this place again"], ["forward <n>s|m|h|d", "Move this place's clock forward"], ["delete <place>", "Delete a practice place and stop its keys"],
   ["key", "Make a key for this place and remember it"], ["get <api>/<records>[/<record>]", "Read records, or one record"], ["post <api>/<records> field=value...", "Make a record"], ["patch <api>/<records>/<record> field=value...", "Change a record"], ["fill <file.json>", "Add many records at once, all or none"],
   ["happen <api>.<records> [field=value...]", "Something happens in the shop itself"], ["record <record>", "Everything about one record"], ["log [--errors]", "Your requests, and how to fix those that failed"],
   ["listen <http://localhost:...> [event...]", "Send this app's notices to your own computer"], ["agent <name> [look|ask] [permission...]", "Let an AI tool work in this practice place, for you only"], ["agents", "Your agents, what they did and what waits for your yes"], ["yes <number>", "Say yes to a change an agent asked for"], ["no <number>", "Say no to it"], ["remove <agent>", "Take an agent away"], ["door", "The agents' door on this computer, for an AI tool to start by itself"],
+  ["settings", "This app's settings as a file: lynkdev settings > lynkdev.json"], ["preview <file> [--remove]", "The steps from the app as it is to what the file says; nothing changes"], ["apply <file> [--remove]", "Do those steps. --remove also takes away what the file does not name"], ["batch <file>|results", "Many requests from one file, one a line, checked whole first"],
   ["resend", "Send the failed notices again"], ["verify <secret> <signature> <file>", "Is this notice really signed by LynkOmni?"], ["serve [--port 8787]", "Answer your own code at http://localhost, like the real API"], ["shell", "Type commands one after another"], ["help [command]", "This list"]];
 
 /** Splits what was typed in the shell, with quotes kept together. */
@@ -63,6 +66,11 @@ export class DevCli {
   }
   /** What waits for a yes, from every agent, oldest first. */
   private asks(a: DevApp): { g: DevAgent; n: number }[] { return this.door.list(a).flatMap((g) => g.waits.filter((w) => w.state === "waiting" && w.at > this.X.now() - DEVELOPERS.door.waits_hours * 3600).map((w) => ({ g, n: w.n, at: w.at }))).sort((x, y) => x.at - y.at); }
+  private files = (): LiveFiles => new LiveFiles(this.X);
+  private step(x: DfStep): string[] { return [x.do, x.what, x.name, x.to === null ? "" : typeof x.to === "string" ? x.to : JSON.stringify(x.to)]; }
+  private jobSaid(j: DevJob): CliOut { const n = (f: (s: number | null) => boolean): number => j.rows.filter((r) => f(r.status)).length, d = { state: j.state, lines: j.rows.length, done: n((s) => s !== null && s < 400), refused: n((s) => s !== null && s >= 400), waiting: n((s) => s === null) }; return { code: d.refused ? 1 : 0, text: `${d.done} done, ${d.refused} refused, ${d.waiting} waiting.${d.waiting ? "" : " See each answer: lynkdev batch results"}`, json: d }; }
+  /** The next lines of a batch that waits for the speed limit; the tool asks again each second. */
+  batchGo(): CliOut | null { const a = this.app, j = a?.jobs.at(-1); if (!a || !j) return null; this.files().run(a.id, ME); return this.jobSaid(j); }
   private get app(): DevApp | undefined { return this.X.app(this.at.app); }
   private spot(a: DevApp, id = this.at.place): DevSpot | undefined { return a.places.find((p) => p.id === id || p.doc.name.toLowerCase() === id.toLowerCase()); }
   private ok(text: string, json: unknown = { ok: true }): CliOut { return { code: 0, text, json }; }
@@ -94,7 +102,7 @@ export class DevCli {
 
   run(argv: readonly string[]): CliOut {
     const flags: Record<string, string> = {}, w: string[] = [];
-    for (let i = 0; i < argv.length; i++) { const x = argv[i]!; if (!x.startsWith("--")) { w.push(x); continue; } const [k = "", v] = [x.slice(2).split("=")[0]!, x.includes("=") ? x.slice(x.indexOf("=") + 1) : undefined]; if (!CLI_NAMED[k] && !["errors", "json"].includes(k)) return { code: 2, text: `There is no --${k}. See: lynkdev help`, json: { error: { code: "usage", message: k } } }; if (CLI_NAMED[k] && v === undefined && argv[i + 1] === undefined) return this.how(w[0] ?? ""); flags[k] = CLI_NAMED[k] ? v ?? argv[++i]! : "yes"; }
+    for (let i = 0; i < argv.length; i++) { const x = argv[i]!; if (!x.startsWith("--")) { w.push(x); continue; } const [k = "", v] = [x.slice(2).split("=")[0]!, x.includes("=") ? x.slice(x.indexOf("=") + 1) : undefined]; if (!CLI_NAMED[k] && !["errors", "json", "remove"].includes(k)) return { code: 2, text: `There is no --${k}. See: lynkdev help`, json: { error: { code: "usage", message: k } } }; if (CLI_NAMED[k] && v === undefined && argv[i + 1] === undefined) return this.how(w[0] ?? ""); flags[k] = CLI_NAMED[k] ? v ?? argv[++i]! : "yes"; }
     const [cmd = "help", one = "", ...rest] = w, X = this.X;
     if (cmd === "help") { const l = one ? CLI_HELP.filter(([c]) => c.split(" ")[0] === one) : CLI_HELP; return l.length ? this.ok(`${one ? "" : "LynkDev on this computer. Everything here is practice: no real business is reached, and it works offline.\n\n"}${this.table(l.map(([c, d]) => [`lynkdev ${c}`, d]))}${one ? "" : "\n\nAdd --json for an answer a script can read."}`, l.map(([c, d]) => ({ command: c, does: d }))) : this.how(one); }
     if (cmd === "scopes") { const l = DEVELOPERS.apis.filter((a) => !one || a.id === one); return l.length ? this.ok(this.table(l.map((a) => [a.name, a.scopes.map((s) => `${a.id}:${s}`).join(" ")])), l.flatMap((a) => a.scopes.map((s) => `${a.id}:${s}`))) : this.no("There is no such API.", "unknown_api"); }
@@ -156,6 +164,18 @@ export class DevCli {
       }
       case "yes": case "no": { if (!/^[1-9]\d*$/.test(one)) return this.how(cmd); const x = this.asks(a)[Number(one) - 1]; if (!x) return this.no("Nothing waits with that number. See: lynkdev agents", "gone"); const r = this.door.decide(a.id, ME, x.g.id, x.n, cmd === "yes"); if (!r.ok) return this.no(CLI_WHY[r.why], r.why); return r.state === "refused" ? this.ok("It was not done.", { state: r.state }) : this.answer({ status: r.state === "done" ? 200 : 422, body: r.answer, again: false, id: "" }); }
       case "remove": { if (!one) return this.how(cmd); const g = this.door.list(a).find((x) => x.name.toLowerCase() === one.toLowerCase()); return g ? this.said(this.door.remove(a.id, ME, g.id), `"${g.name}" is gone and its key no longer works.`) : this.no("There is no such agent. See: lynkdev agents", "gone"); }
+      case "settings": { const t = this.files().write(a); return this.ok(t.trimEnd(), JSON.parse(t)); }
+      case "preview": case "apply": {
+        if (!one) return this.how(cmd); const gone = flags["remove"] === "yes", v = this.files().preview(a, one, gone);
+        if (v.problems.length) return { code: 1, text: `Nothing was changed.\n${this.table(v.problems.map(([at, why]) => [at || "file", why]))}`, json: { problems: v.problems } };
+        const l = v.steps.length ? this.table(v.steps.map((x) => this.step(x))) : "The app already matches the file.", stay = v.left.length ? `\n\nNot in the file, so it stays (--remove takes it away)\n${this.table(v.left.map((x) => [x.what, x.name]))}` : "";
+        if (cmd === "preview") return this.ok(l + stay, { steps: v.steps, left: v.left }); const r = this.files().apply(a.id, ME, one, v.mark, gone); if (!r.ok) return this.no(CLI_WHY[r.why], r.why);
+        return this.ok(`${l}${stay}\n\n${r.done} steps done.${Object.entries(r.secrets).map(([u, x]) => `\nSecret for ${u}: ${x}`).join("")}`, { done: r.done, secrets: r.secrets });
+      }
+      case "batch": {
+        if (!one) return this.how(cmd); if (one === "results") { const j = a.jobs.at(-1); return j ? this.ok(LiveFiles.results(j).trimEnd(), j.rows.map((x) => ({ ref: x.ref, status: x.status, answer: x.answer }))) : this.no("No file was sent yet.", "gone"); } if (!p) return noPlace();
+        const r = this.files().start(a.id, ME, p.id, one); if (!r.ok) return this.no(CLI_WHY[r.why], r.why); if (!r.job) return { code: 1, text: `Nothing was sent.\n${this.table(r.problems.map(([n, why]) => [n ? `line ${n}` : "file", why]))}`, json: { problems: r.problems } }; return this.batchGo()!;
+      }
       case "resend": { let n = 0; for (const h of a.hooks) { const r = X.resend(a.id, ME, h.id); if (r.ok) n += r.n; } return this.ok(n ? `${n} notices are sent again.` : "No notice failed.", { again: n }); }
       default: return this.how(cmd);
     }

@@ -134,6 +134,29 @@
   80,
   100
  ],
+ "destinations": {
+  "note": "Notices may go to a queue, bus, stream or topic of the developer's own cloud, beside web addresses. The address is written the way that cloud writes it. LynkOmni never takes a password or a key of a cloud: the developer allows LynkOmni's own sending identity there. Real notices wait for the cloud account (providers/registry.v1.json cloud_events); practice works now.",
+  "kinds": [
+   {"id": "queue", "form": "^arn:aws(-cn|-us-gov)?:sqs:[a-z]{2}(-[a-z]+)+-\\d:\\d{12}:[A-Za-z0-9_-]{1,75}(\\.fifo)?$", "example": "arn:aws:sqs:eu-west-1:123456789012:lynkomni"},
+   {"id": "bus", "form": "^arn:aws(-cn|-us-gov)?:events:[a-z]{2}(-[a-z]+)+-\\d:\\d{12}:event-bus/[A-Za-z0-9._-]{1,256}$", "example": "arn:aws:events:eu-west-1:123456789012:event-bus/lynkomni"},
+   {"id": "stream", "form": "^arn:aws(-cn|-us-gov)?:kinesis:[a-z]{2}(-[a-z]+)+-\\d:\\d{12}:stream/[A-Za-z0-9_.-]{1,128}$", "example": "arn:aws:kinesis:eu-west-1:123456789012:stream/lynkomni"},
+   {"id": "topic", "form": "^projects/[a-z][a-z0-9-]{4,28}[a-z0-9]/topics/[A-Za-z][A-Za-z0-9._~+-]{2,254}$", "example": "projects/my-project/topics/lynkomni"},
+   {"id": "hub", "form": "^sb://[A-Za-z][A-Za-z0-9-]{4,48}[A-Za-z0-9]\\.servicebus\\.windows\\.net/[A-Za-z0-9][A-Za-z0-9._/-]{0,249}$", "example": "sb://my-company.servicebus.windows.net/lynkomni"}
+  ]
+ },
+ "file": {
+  "note": "An app's settings as one file, kept beside the developer's own code. It is shown as steps before anything changes; what the file does not name stays, unless the person asks for it to be removed. A key or a signing secret is never in it.",
+  "sections": ["permissions", "team", "places", "notices", "monthly_limit_cents"],
+  "longest": 200000
+ },
+ "batch": {
+  "note": "Many requests from one file, one a line. The whole file is checked first and nothing runs while a line is wrong; then every line goes through the same front door once. Limits are placeholders until tested at scale.",
+  "lines": 10000,
+  "longest": 5000000,
+  "keep_days": 30,
+  "waiting_at_once": 5,
+  "problems_shown": 50
+ },
  "door": {
   "note": "The agents' door: an outside AI agent works for one person, with its own key and the permissions that person gave it, on LynkAssist's rules (catalog/agents.v1.json). It reads; every change waits for the person's yes, and nothing changes that. The limits are placeholders until tested at scale.",
   "versions": ["2026-07-28", "2025-11-25", "2025-06-18"],

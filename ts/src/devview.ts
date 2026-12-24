@@ -10,6 +10,8 @@ import { LiveDev } from "./devlive.js";
 import { DataGrid } from "./datagrid.js";
 import { DOOR, LiveDoor, doorTools } from "./devdoor.js";
 import type { DevAgent, DoorLevel, DoorSaid } from "./devdoor.js";
+import { LiveFiles } from "./devfile.js";
+import type { DfNotice, DfPlan, DfStep } from "./devfile.js";
 import { devKind, devKindRule, devTyped, devTypedBack, devWithCurrency } from "./devplaces.js";
 import type { DevAnswer, DevApp, DevDone, DevEnv, DevHook, DevRole, DevSend, DevSpot } from "./devlive.js";
 import { noticeHtml } from "./errorbox.js";
@@ -17,7 +19,7 @@ import { hintFor } from "./hints.js";
 
 type Td = (k: string, v?: Record<string, string | number>) => string;
 export interface DpCtx { t: Td; icon: (id: string) => string; today: string; money: (cents: number, currency: string) => string; currency: () => string }
-export const DEV_PAGES = ["dev_apps", "dev_keys", "dev_requests", "dev_try", "dev_places", "dev_record", "dev_agents", "dev_notices", "dev_usage", "dev_connected"] as const;
+export const DEV_PAGES = ["dev_apps", "dev_keys", "dev_requests", "dev_try", "dev_places", "dev_record", "dev_agents", "dev_file", "dev_notices", "dev_usage", "dev_connected"] as const;
 const dpEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const DP_ME = "ana.codes", DP_SHOPS: readonly { id: string; name: string }[] = [{ id: "corner-shop", name: "Corner Shop" }, { id: "blue-hill-cafe", name: "Blue Hill Café" }];   // sample names, never translated
 /** What a new record of each kind says when it is made here: made-up, and never a person. */
@@ -169,7 +171,7 @@ export class DpView {
   private noticesPage(a: DevApp): string {
     const can = this.X.eventsFor(a), ev = `<fieldset class="dp-ticks"><legend>${dpEsc(this.t("dp_events"))}</legend>${can.map((e) => `<label class="dp-tick"><input type="checkbox" data-act="of:dp:tick:ev|${dpEsc(e)}"${this.ticks.has(`ev|${e}`) ? " checked" : ""}><code dir="ltr" data-names="off">${dpEsc(e)}</code></label>`).join("") || `<p class="note">${dpEsc(this.t("dp_no_events"))}</p>`}</fieldset>`;
     const play = a.hooks.length ? this.box("dp_play", `<div class="acl-acts">${this.btn("happen", "dp_happen", "primary")}${this.btn("server", this.X.server === 200 ? "dp_break" : "dp_repair")}${this.btn("later", "dp_later")}</div>`, "dp_play_rule") : "";
-    return `${this.top("dev_notices")}${a.hooks.map((h) => this.hookBox(h)).join("")}${play}${this.box("dp_add_hook", `<div class="acl-form">${this.field("dpUrl", "url", "dp_url", ["https:", "", "example.com", "lynkomni"].join("/"), ' dir="ltr" inputmode="url"')}${this.pick("dpHookEnv", "hookenv", "dp_notices_for", [["test", this.t("of_page_dev_places")], ["live", this.t("dp_env_live")]])}</div>${ev}<div class="acl-acts">${this.btn("addhook", "ex_add_line", a.hooks.length ? "secondary" : "primary")}</div>`)}`;
+    return `${this.top("dev_notices")}${a.hooks.map((h) => this.hookBox(h)).join("")}${play}${this.box("dp_add_hook", `<div class="acl-form">${this.field("dpUrl", "url", "dp_url", ["https:", "", "example.com", "lynkomni"].join("/"), ' dir="ltr" inputmode="url"')}${this.pick("dpHookEnv", "hookenv", "dp_notices_for", [["test", this.t("of_page_dev_places")], ["live", this.t("dp_env_live")]])}</div><p class="note">${dpEsc(this.t("dp_url_cloud"))}</p><p>${DEVELOPERS.destinations.kinds.map((k) => `<code dir="ltr" data-names="off">${dpEsc(k.example)}</code>`).join("<br>")}</p>${ev}<div class="acl-acts">${this.btn("addhook", "ex_add_line", a.hooks.length ? "secondary" : "primary")}</div>`)}`;
   }
   private usagePage(a: DevApp): string {
     const X = this.X, today = new Date(X.now() * 1000).toISOString().slice(0, 10), n = X.days.get(today) ?? 0, limit = DEVELOPERS.plans[X.plan], price = (c: number): string => this.c.money(c, "USD"), pct = limit ? Math.min(100, Math.floor((n * 100) / limit)) : 0;
@@ -186,7 +188,7 @@ export class DpView {
   draw(page: string): string {
     const a = this.app; if (page === "dev_apps") return this.appsPage();
     if (!a) return `${this.top(page, false)}<div class="of-empty"><p>${dpEsc(this.t("dp_none"))}</p><div class="acl-acts">${this.btn("sample", "wf_load_sample", "primary")}</div></div>`;
-    return page === "dev_keys" ? this.keysPage(a) : page === "dev_requests" ? this.requestsPage(a) : page === "dev_try" ? this.tryPage(a) : page === "dev_places" ? this.placesPage(a) : page === "dev_record" ? this.recordPage(a) : page === "dev_agents" ? this.agentsPage(a) : page === "dev_notices" ? this.noticesPage(a) : page === "dev_usage" ? this.usagePage(a) : this.connectedPage();
+    return page === "dev_keys" ? this.keysPage(a) : page === "dev_requests" ? this.requestsPage(a) : page === "dev_try" ? this.tryPage(a) : page === "dev_places" ? this.placesPage(a) : page === "dev_record" ? this.recordPage(a) : page === "dev_agents" ? this.agentsPage(a) : page === "dev_file" ? this.filePage(a) : page === "dev_notices" ? this.noticesPage(a) : page === "dev_usage" ? this.usagePage(a) : this.connectedPage();
   }
 
   // ---- what a person does
@@ -225,6 +227,27 @@ export class DpView {
     const g = this.agentOf(a); if (!g) return; this.skip++; const x = { a, g }, t = [...this.door.tools(x).values()].find((y) => y.tool.name.endsWith(what)); if (!t) return;
     this.agentSaid = this.door.use(x, t.tool.name, what === "_list" ? {} : { fields: this.madeUp(devKind(t.scope) ?? "") });
   }
+  // ---- the settings file, and many requests from one file
+  private get files(): LiveFiles { return new LiveFiles(this.X); }
+  private plan: DfPlan | null = null;
+  private wrong: [number, string][] = [];
+  private area(id: string, key: string, label: string, eg: string): string { return `<label class="of-field" for="${id}"><span>${dpEsc(this.t(label))}</span><textarea id="${id}" class="of-note" rows="6" dir="ltr" spellcheck="false" autocomplete="off" data-draft data-in="of:dp:f:${key}" placeholder="${dpEsc(eg)}">${dpEsc(this.f[key] ?? "")}</textarea></label>`; }
+  /** A problem of a file in the reader's words where there are some, else that it is not written as the file needs it. */
+  private fileWhy(code: string): string { const k: Record<string, string> = { permission: "dp_why_scopes", person: "dp_why_person", name: "dp_why_place_name", events: "dp_why_events", cents: "dp_why_cents", many: "dp_why_many", address: "dp_why_url_bad", twice: "of_issue_duplicate_ref", cloud_soon: "dp_why_cloud_soon", nothing: "of_issue_required_empty" }; return this.t(k[code] ?? (code in DEVELOPERS.errors ? `dp_x_${code}` : "dp_file_wrong")); }
+  private stepRow(x: DfStep, stays = false): string[] {
+    const code = (v: string): string => `<code dir="ltr" data-names="off">${dpEsc(v)}</code>`, what = { permission: "dp_permission", person: "dp_username", place: "dp_place", notice: "dp_url", limit: "dp_cap" }[x.what], n = x.what === "notice" && x.to && typeof x.to === "object" ? (x.to as DfNotice) : null;
+    const to = n ? `${n.events.map(code).join(" ")} ${dpEsc(this.t(n.on ? "ag_state_on" : "ag_state_stopped"))}` : x.what === "limit" ? dpEsc(x.to === null ? this.t("dp_no_cap") : this.c.money(Number(x.to), "USD")) : x.what === "person" && x.to ? dpEsc(this.t(`dp_role_${String(x.to)}`)) : "";
+    return [dpEsc(this.t(stays ? "dp_file_left" : { add: "ex_add_line", change: "bu_change", remove: "of_grid_remove_short" }[x.do])), dpEsc(this.t(what)), x.name ? code(x.name) : "", to];
+  }
+  private filePage(a: DevApp): string {
+    const p = this.plan, head = ["bu_change", "of_col_what", "crl_f_name", "ex_col_detail"], jobs = [...a.jobs].reverse(), last = jobs[0], bad = p?.problems.length ? this.table(["of_col_what", "of_col_problem"], p.problems.map(([at, why]) => [`<code dir="ltr" data-names="off">${dpEsc(at || "{ }")}</code>`, dpEsc(this.fileWhy(why))])) : "";
+    const steps = p && !p.problems.length ? `${p.steps.length ? this.table(head, p.steps.map((x) => this.stepRow(x))) : `<p>${dpEsc(this.t("dp_file_same"))}</p>`}${p.left.length ? this.table(head, p.left.map((x) => this.stepRow(x, true))) : ""}${p.steps.length ? `<div class="acl-acts">${this.btn("filedo", "dp_file_do", "primary")}</div>` : ""}` : "";
+    const wrong = this.wrong.length ? this.table(["of_col_line", "of_col_problem"], this.wrong.map(([n, why]) => [n ? dpEsc(this.num(n)) : "", dpEsc(this.fileWhy(why))])) : "", count = (f: (s: number | null) => boolean): string => dpEsc(this.num(last!.rows.filter((r) => f(r.status)).length));
+    const results = last ? `${this.table(["dp_place", "ag_out_done", "ag_out_refused", "ag_out_waiting"], [[`<span data-names="off">${dpEsc(this.X.spot(a, last.place)?.doc.name ?? "")}</span>`, count((s) => s !== null && s < 400), count((s) => s !== null && s >= 400), count((s) => s === null)]])}<pre class="dp-code" dir="ltr" data-names="off" tabindex="0">${dpEsc(LiveFiles.results(last).split("\n").slice(0, 20).join("\n"))}</pre><div class="acl-acts">${this.btn("batchcopy", "dp_copy")}</div>` : ""; this.spotOf(a);
+    return `${this.top("dev_file")}${this.box("dp_file_now", `<pre class="dp-code" dir="ltr" data-names="off" tabindex="0">${dpEsc(this.files.write(a))}</pre><div class="acl-acts">${this.btn("filecopy", "dp_copy")}</div>`)}
+      ${this.box("dp_file_show", `<div class="acl-form">${this.area("dpFile", "filetext", "dp_file_put", `{"lynkdev": 1, "app": "${a.name}", "team": {}}`)}</div><label class="dp-tick"><input type="checkbox" data-act="of:dp:tick:file|gone"${this.ticks.has("file|gone") ? " checked" : ""}>${dpEsc(this.t("dp_file_remove"))}</label><div class="acl-acts">${this.btn("fileshow", "dp_file_show", p?.steps.length ? "secondary" : "primary")}</div>${bad}${steps}`)}
+      ${this.box("dp_batch", a.places.length ? `<div class="acl-form">${this.pickPlace(a)}</div><div class="acl-form">${this.area("dpBatch", "batchtext", "dp_file_put", '{"ref": "r1", "do": "make", "in": "invoicing/invoices", "fields": {"total_minor": 2500}}')}</div><div class="acl-acts">${this.btn("batch", "dp_batch_send", "primary")}</div>${wrong}${results}` : `<p class="note">${dpEsc(this.t("dp_no_places"))}</p><div class="acl-acts">${this.btn("sampleplace", "dp_make_place", "primary")}</div>`, "dp_batch_rule")}`;
+  }
   private copy(text: string): void { try { void navigator.clipboard?.writeText(text).catch(() => undefined); } catch { /* the text stays on screen to be copied by hand */ } this.note = { ok: true, text: this.t("dp_copied") }; }
   private makeKey(env: DevEnv, proved: boolean): void {
     const nets = (this.f["net"] ?? "").split(/[\s,;]+/).filter(Boolean), r = this.X.newKey(this.app!.id, DP_ME, env, proved, { networks: nets });
@@ -259,6 +282,11 @@ export class DpView {
       case "run": this.skip++; this.run(`try-${X.now()}`); break;
       case "again": if (v) { const p = this.spotOf(app); this.looking = false; if (p) this.said(X.resetPlace(app.id, DP_ME, p.id, v), "dp_place_again"); } else if (this.last) { this.skip++; this.run(this.last); } break;
       case "grid": { const n = this.g.act([v, ...more].join(":")); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; break; }
+      case "filecopy": this.copy(this.files.write(app)); break;
+      case "fileshow": this.plan = this.files.preview(app, this.f["filetext"] ?? "", this.ticks.has("file|gone")); break;
+      case "filedo": { const r = this.plan ? this.files.apply(app.id, DP_ME, this.f["filetext"] ?? "", this.plan.mark, this.ticks.has("file|gone")) : null; if (r && this.said(r, "dp_file_same") && r.ok) { const s = Object.values(r.secrets); if (s.length) this.shown = { what: "secret", value: s.join("\n") }; this.plan = null; this.f["filetext"] = ""; clear("file"); } else this.plan = this.files.preview(app, this.f["filetext"] ?? "", this.ticks.has("file|gone")); break; }
+      case "batch": { this.skip++; const r = this.files.start(app.id, DP_ME, this.spotOf(app)?.id ?? "", this.f["batchtext"] ?? ""); this.wrong = r.ok ? r.problems : []; if (!r.ok) this.said(r, "ag_ok_done"); else if (r.job) { for (let i = 0; i < 500 && r.job.state === "waiting"; i++) { this.files.run(app.id, DP_ME); if (r.job.state === "waiting") this.skip++; } this.f["batchtext"] = ""; X.deliver(); } break; }
+      case "batchcopy": { const j = app.jobs.at(-1); if (j) this.copy(LiveFiles.results(j)); break; }
       case "copycode": this.copy(this.code(app)); break;
       case "addhook": { const r = X.addHook(app.id, DP_ME, this.f["hookenv"] === "live" ? "live" : "test", this.f["url"] ?? "", chosen("ev")); if (this.said(r, "dp_hook_made") && r.ok) { this.shown = { what: "secret", value: r.secret }; this.f["url"] = ""; clear("ev"); } break; }
       case "secret": { const r = X.rollSecret(app.id, DP_ME, v); if (this.said(r, "dp_secret_made") && r.ok) this.shown = { what: "secret", value: r.secret }; break; }

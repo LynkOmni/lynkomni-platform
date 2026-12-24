@@ -54,6 +54,10 @@ class Developers:
         create table if not exists dv_places(place text primary key, app text, name text, doc text, at real, used real);
         create table if not exists dv_seen(business text primary key, seq integer);""")
         s.agents = AgentDoor(s)
+        from services.cloud_events import SandboxCloudEvents
+        s.clouds = SandboxCloudEvents()
+        from services.dev_files import SettingsFile, Batches
+        s.files, s.batches = SettingsFile(s), Batches(s)
 
     # ---- small helpers
     def _fact(s, type_, now=None, **facts):
@@ -100,6 +104,19 @@ class Developers:
         a = s._need(app, by, "build"); new = sorted(set(a["scopes"]) | set(D.check_scopes(scopes)))
         s.db.execute("update dv_apps set scopes=? where app=?", (json.dumps(new), app)); s.db.commit()
         s._fact("dev.app.asks", now, app_id=app, scopes=new); return new
+    def ask_less(s, app, by, scopes, now=None):
+        """The app gives permissions up: gone from every business and every key at once. A key left with nothing stops."""
+        a = s._need(app, by, "team"); gone = set(scopes) & set(a["scopes"])
+        if gone == set(a["scopes"]): raise ValueError("an app keeps at least one permission: switch the app off instead")
+        s.db.execute("update dv_apps set scopes=? where app=?", (json.dumps(sorted(set(a["scopes"]) - gone)), app))
+        for (b,) in s.db.execute("select distinct business from dv_allowed where app=?", (app,)).fetchall(): s.take_back(b, app, gone, now)
+        for kid, sc in s.db.execute("select key_id,scopes from dv_keys where app=? and stopped is null", (app,)).fetchall():
+            left = sorted(set(json.loads(sc)) - gone)
+            if left != sorted(json.loads(sc)): s.db.execute("update dv_keys set scopes=?, stopped=? where key_id=?", (json.dumps(left), None if left else _now(now), kid))
+        for h in [s._hook(x[0]) for x in s.db.execute("select hook from dv_hooks where app=? and state!='removed'", (app,)).fetchall()]:
+            ev = [e for e in h["events"] if D.full(D.EVENTS[e]["api"], D.EVENTS[e]["scope"]) not in gone]
+            if ev != h["events"]: s.db.execute("update dv_hooks set events=?, state=? where hook=?", (json.dumps(ev), h["state"] if ev else "removed", h["hook"]))
+        s.db.commit(); s._fact("dev.app.asks", now, app_id=app, scopes=sorted(set(a["scopes"]) - gone)); return sorted(set(a["scopes"]) - gone)
     def set_app(s, app, by, on, now=None):
         s._need(app, by, "team"); s.db.execute("update dv_apps set state=? where app=?", ("on" if on else "stopped", app)); s.db.commit()
         s._fact("dev.app.state", now, app_id=app, on=bool(on))
@@ -335,7 +352,9 @@ class Developers:
     def add_endpoint(s, app, by, env, url, events, now=None):
         a = s._need(app, by, "build"); W = D.REG["webhooks"]
         if env not in D.REG["environments"]: raise ValueError("test or live")
-        bad = D.endpoint_problem(url) or D.endpoint_problem(url, s.web.addresses(D.urlsplit(url).hostname))
+        cloud = D.destination(url)
+        if cloud and env == "live" and not s.clouds.signed: raise ValueError("cloud_soon")
+        bad = None if cloud else D.endpoint_problem(url) or D.endpoint_problem(url, s.web.addresses(D.urlsplit(url).hostname))
         if bad: raise ValueError(bad)
         if not events: raise ValueError("choose the events")
         for e in events:
@@ -364,6 +383,14 @@ class Developers:
         secret = "lkwh_" + secrets.token_urlsafe(32)
         keep = [[r, min(e or 9e15, t + overlap_h * 3600)] for r, e in h["secrets"] if e is None or e > t] if overlap_h else []
         s.db.execute("update dv_hooks set secrets=? where hook=?", (json.dumps([[s._keep(secret), None]] + keep[:1]), hook)); s.db.commit(); return secret
+    def remove_endpoint(s, hook, by, now=None):
+        """Gone for good, with what still waited for it."""
+        h = s._hook(hook); s._need(h["app"], by, "build"); s.db.execute("update dv_hooks set state='removed' where hook=?", (hook,))
+        s.db.execute("update dv_sends set state='failed', last_code='endpoint_removed' where hook=? and state in ('queued','sent')", (hook,)); s.db.commit(); s._fact("dev.endpoint.removed", now, app_id=h["app"], hook=hook)
+    def set_events(s, hook, by, events, now=None):
+        h = s._hook(hook); a = s._need(h["app"], by, "build")
+        if not events or any(e not in D.EVENTS or D.full(D.EVENTS[e]["api"], D.EVENTS[e]["scope"]) not in a["scopes"] for e in events): raise ValueError("choose events the app has permission for")
+        s.db.execute("update dv_hooks set events=? where hook=?", (json.dumps(sorted(set(events))), hook)); s.db.commit()
     def set_endpoint(s, hook, by, on, now=None):
         h = s._hook(hook); s._need(h["app"], by, "build")
         s.db.execute("update dv_hooks set state=?, failing_since=null where hook=?", ("on" if on else "off", hook)); s.db.commit()
@@ -396,9 +423,13 @@ class Developers:
         body = json.dumps({**D.notice(made, "sample", 0, False), "test": True}, separators=(",", ":"))
         return s._post(h, made["id"], body, t)
     def _post(s, h, send, body, t):
+        marks, cloud = [s._open(r) for r, e in h["secrets"] if e is None or e > t], D.destination(h["url"])
+        if cloud:                                                                # the cloud's own answer counts, like a web server's 200
+            try: got = s.clouds.put(cloud, h["url"], {"id": send, "order": h["hook"], "signature": D.signature_header(marks, t, body), "body": body})
+            except Exception: return "no_answer"
+            return 200 if got == "taken" else got
         bad = D.endpoint_problem(h["url"], s.web.addresses(D.urlsplit(h["url"]).hostname))      # looked up again at every send
         if bad: return bad
-        marks = [s._open(r) for r, e in h["secrets"] if e is None or e > t]
         try: got = s.web.post(h["url"], {"Content-Type": "application/json", "LynkOmni-Delivery": send, "LynkOmni-Signature": D.signature_header(marks, t, body)}, body, D.REG["webhooks"]["timeout_s"])
         except Exception: return "no_answer"
         return got
@@ -448,7 +479,7 @@ class Developers:
     def tidy(s, now=None):
         t = _now(now)
         s.db.execute("delete from dv_log where at<?", (t - D.REG["logs"]["keep_days"] * DAY,)); s.db.execute("delete from dv_repeat where at<?", (t - D.REG["idempotency"]["keep_days"] * DAY,))
-        s.db.execute("delete from dv_sends where state in ('confirmed','failed') and first_at<?", (t - D.REG["webhooks"]["resend_days"] * DAY,)); s.places.tidy(t); s.db.commit()
+        s.db.execute("delete from dv_sends where state in ('confirmed','failed') and first_at<?", (t - D.REG["webhooks"]["resend_days"] * DAY,)); s.places.tidy(t); s.batches.tidy(t); s.db.commit()
 
 
 def register(flow, p):
@@ -495,7 +526,7 @@ def register(flow, p):
         if kind != "minutely": return []
         out = []
         for m in subjects: d.follow(m, now)
-        got = d.deliver(now)
+        got = d.deliver(now); d.batches.run(now)
         if got["confirmed"]: out += flow.on_event("lynkdev", {"id": f"dv:sent:{int(now // 3600)}", "type": "any_subscribed", "payload": got}, now=now)
         return out
     flow.on_tick.append(watch)

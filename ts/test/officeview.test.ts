@@ -80,6 +80,14 @@ test("the AI agents page: an agent reads, asks, and the person's yes makes the r
   v.input("of:dp:f:agname", "Reader"); v.input("of:dp:f:aglevel", "look"); v.act("of:dp:tick:agent|pos:sales.read"); v.act("of:dp:agentmake"); assert.ok(page().includes(EN["dp_once"]!)); assert.equal(v.dp.app!.agents.length, 2);
   v.act(`of:dp:agentstop:${v.dp.app!.agents[1]!.id}`); assert.ok(page().includes(EN["ag_state_stopped"]!)); v.act(`of:dp:agentgone:${v.dp.app!.agents[1]!.id}`); assert.equal(v.dp.app!.agents.length, 1); assert.ok(!/MISSING:/.test(page()));
 });
+test("the settings file page shows every step first, names each problem, and sends a batch once it is right", () => {
+  const v = view(); v.act("of:dp:sample"); const page = (): string => v.draw("lynkdev", "dev_file"), app = v.dp.app!; let h = page(); assert.ok(h.includes("&quot;lynkdev&quot;: 1") && !h.includes("lkwh_"));
+  v.input("of:dp:f:filetext", "{"); v.act("of:dp:fileshow"); assert.ok(page().includes(EN["dp_x_not_json"] ?? EN["dp_file_wrong"]!)); const text = JSON.stringify({ lynkdev: 1, app: app.name, team: { "lin.w": "developer" }, places: [{ name: "Second" }] });
+  v.input("of:dp:f:filetext", text); v.act("of:dp:fileshow"); h = page(); assert.ok(h.includes(EN["dp_file_left"]!) && h.includes("Second")); assert.equal(app.places.length, 1); v.act("of:dp:filedo"); assert.equal(app.places.length, 2); assert.ok(page().includes(EN["dp_file_same"]!));
+  v.act("of:dp:tick:file|gone"); v.input("of:dp:f:filetext", text); v.act("of:dp:fileshow"); v.act("of:dp:filedo"); assert.equal(app.places.length, 1); assert.equal(app.team.length, 2);
+  const n = app.places[0]!.doc.records.length, row = (r: string, more = ""): string => `{"ref": "${r}", "do": "make", "in": "invoicing/invoices", "fields": {"total_minor": 5}${more}}`; v.input("of:dp:f:batchtext", `${row("a")}\nno`); v.act("of:dp:batch"); assert.equal(app.places[0]!.doc.records.length, n); assert.ok(page().includes(EN["of_col_problem"]!));
+  v.input("of:dp:f:batchtext", `${row("a")}\n${row("b")}`); v.act("of:dp:batch"); assert.equal(app.places[0]!.doc.records.length, n + 2); h = page(); assert.ok(h.includes("&quot;ref&quot;:&quot;b&quot;") && !/MISSING:/.test(h));
+});
 test("the service desk starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
   const v = view();
   for (const p of SD_PAGES) assert.ok(!v.draw("lynkcrm", p).includes(EN["sd_sample_on"]!), `${p} shows no sample before it is loaded`);

@@ -9,7 +9,7 @@ def read(*p):
     with open(os.path.join(ROOT, *p), encoding="utf-8") as f: return f.read()
 
 
-PAGES = ["dev_apps", "dev_keys", "dev_requests", "dev_try", "dev_places", "dev_record", "dev_agents", "dev_notices", "dev_usage", "dev_connected"]
+PAGES = ["dev_apps", "dev_keys", "dev_requests", "dev_try", "dev_places", "dev_record", "dev_agents", "dev_file", "dev_notices", "dev_usage", "dev_connected"]
 
 
 class DeveloperPages(unittest.TestCase):

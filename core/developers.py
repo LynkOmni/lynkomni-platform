@@ -28,6 +28,8 @@ def may(role, what): return what in REG["roles"].get(role, ())
 def full(api, scope): return f"{api}:{scope}"
 
 
+def known_scope(s):
+    api, _, name = s.partition(":"); return api in APIS and name in APIS[api]["scopes"]
 def check_scopes(scopes):
     """Every permission by its API and its own name; a wildcard is never accepted."""
     if not scopes: raise ApiError("unknown_scope")
@@ -71,6 +73,11 @@ def end_date_ok(told_on, ends_on):
 
 
 # ---- webhooks
+def destination(url):
+    """The kind of the developer's own cloud place this address names (queue, bus, stream, topic, hub), or None for a web address."""
+    return next((k["id"] for k in REG["destinations"]["kinds"] if re.fullmatch(k["form"], url or "")), None)
+
+
 def endpoint_problem(url, addresses=()):
     """Why an address may not receive notices, or None. `addresses` are what its name points to at that moment: checked when it is
     saved and again before every send, so a name can never be turned towards a private network later."""

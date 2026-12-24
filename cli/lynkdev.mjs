@@ -31,7 +31,7 @@ async function withFile(work) {
 const show = (r, json) => { (r.code ? process.stderr : process.stdout).write(`${json ? JSON.stringify(r.json) : r.text}\n`); return r.code; };
 /** Commands that name a file get what the file holds. */
 function opened(argv) {
-  const w = argv.filter((x) => !x.startsWith("--")), at = w[0] === "fill" ? 1 : w[0] === "verify" ? 3 : 0, f = at && w[at]; if (!f) return argv;
+  const w = argv.filter((x) => !x.startsWith("--")), at = ["fill", "preview", "apply"].includes(w[0]) || (w[0] === "batch" && w[1] !== "results") ? 1 : w[0] === "verify" ? 3 : 0, f = at && w[at]; if (!f) return argv;
   let text; try { text = readFileSync(f, "utf8"); } catch { throw new Error(`There is no file ${f}`); }
   return argv.map((x, i) => (x === f && i === argv.lastIndexOf(f) ? text : x));
 }
@@ -83,7 +83,11 @@ async function shell() {
   for await (const line of R) { const w = cliWords(line); if (w[0] === "lynkdev") w.shift(); if (["exit", "quit"].includes(w[0])) break; if (["shell", "listen", "serve", "door"].includes(w[0])) process.stdout.write("Use another window for that.\n"); else if (w.length) await one(w, w.includes("--json")).catch((e) => process.stderr.write(`${e.message}\n`)); R.prompt(); }
   R.close(); return 0;
 }
-const one = async (argv, json) => { const w = opened(argv); return show(await withFile((c) => c.run(w)), json); };
+const one = async (argv, json) => {
+  const w = opened(argv); let r = await withFile((c) => c.run(w));
+  while (w[0] === "batch" && r.json?.waiting) { await sleep(1000); r = (await withFile((c) => c.batchGo())) ?? r; }   // the speed limit counts by the second
+  return show(r, json);
+};
 const argv = process.argv.slice(2), json = argv.includes("--json");
 try { const cmd = argv.find((x) => !x.startsWith("--")); process.exitCode = await (cmd === "listen" ? listen(argv, json) : cmd === "serve" ? serve(argv, json) : cmd === "door" ? door() : cmd === "shell" ? shell() : one(argv, json)); }
 catch (e) { process.stderr.write(`${e.message}\n`); process.exitCode = 1; }

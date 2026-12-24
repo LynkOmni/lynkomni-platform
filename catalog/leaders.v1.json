@@ -1434,15 +1434,15 @@
     {
      "id": "infrastructure_as_code",
      "leader": "Resources managed as code; batch jobs from one file",
-     "lynkomni": "Not yet: settings as a file with a preview, and batch jobs with a check report",
-     "built": false,
+     "lynkomni": "An app's settings as one file, shown as steps first and done only as shown, nothing removed unless asked; and up to 10,000 requests from one file, checked whole first, each sent once with its own answer; in the pages, the cloud and lynkdev, also offline",
+     "built": true,
      "build_in": "11"
     },
     {
      "id": "cloud_destinations",
      "leader": "Notices to cloud event services",
-     "lynkomni": "Not yet: queues of the large clouds and a stream, beside web addresses",
-     "built": false,
+     "lynkomni": "Signed notices into a queue, bus, stream or topic of the developer's own cloud, without any key of it; confirmed only when that cloud took it. Practice works; real notices wait for LynkOmni's cloud account (provider ledger cloud_events)",
+     "built": true,
      "build_in": "11"
     },
     {

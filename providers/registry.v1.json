@@ -3572,6 +3572,41 @@
     "Set status to contract_signed, then the country switches on by itself"
    ],
    "who_pays": "none"
+  },
+  {
+   "id": "cloud_events",
+   "name": "Notices into a developer's own cloud (queue, bus, stream or topic)",
+   "kind": "infrastructure",
+   "used_by": [
+    "cloud_events"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.cloud_events:CloudEvents",
+   "sandbox": "services.cloud_events:SandboxCloudEvents",
+   "needed_from_provider": [
+    "LynkOmni's own cloud account with one sending identity that a developer can allow on a queue, bus, stream or topic of theirs",
+    "sending into each cloud's queues, buses, streams and topics with the notice's number for doubles",
+    "the cloud's own answer for every message, so a notice is confirmed only when the cloud took it"
+   ],
+   "placeholders": [
+    {
+     "file": "services/cloud_events.py",
+     "token": "SandboxCloudEvents"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "Build section 11 (LynkDev): practice notices go to the sandbox; real notices to a web address work without it. LynkOmni never takes a password or a key of the developer's cloud, and that cloud bills the developer itself.",
+   "integrate": [
+    "Open LynkOmni's cloud account (REMINDER item 13) and make the sending identity",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
   }
  ],
  "later": [

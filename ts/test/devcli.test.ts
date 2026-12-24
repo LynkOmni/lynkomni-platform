@@ -59,5 +59,11 @@ test("lynkdev: an AI tool asks and the developer says yes or no", () => {
   const id = (run("yes 1").json as { id: string }).id; assert.ok(id); assert.equal(run("no 1").code, 0); assert.equal(run("yes 1").code, 1); assert.equal(use("waiting", { number: 1 })["state"], "done"); assert.equal(use("waiting", { number: 2 })["state"], "refused");
   assert.equal(new DevCli(c.keep(), () => T).agentSays({ jsonrpc: "2.0", id: 1, method: "ping" }, true).status, 200); assert.equal(run("remove helper").code, 0); assert.equal(c.agentSays({ jsonrpc: "2.0", id: 1, method: "ping" }, true).status, 401);
 });
+test("lynkdev: settings as a file and many requests from one", () => {
+  const { c, run } = tool(); run("start Till"); const file = run("settings").text; assert.equal((c.run(["preview", file]).json as { steps: unknown[] }).steps.length, 0);
+  const d = JSON.parse(file) as Record<string, unknown>, want = JSON.stringify({ ...d, places: [{ name: "Other", sample: "empty" }] }); assert.equal((c.run(["preview", want, "--remove"]).json as { steps: unknown[] }).steps.length, 2); assert.equal((run("places").json as unknown[]).length, 1);
+  assert.equal(c.run(["apply", want]).code, 0); assert.equal((run("places").json as unknown[]).length, 2); assert.equal(c.run(["apply", "{"]).code, 1);
+  const rows = Array.from({ length: 60 }, (_, i) => JSON.stringify({ ref: `r${i}`, do: "make", in: "pos/catalog", fields: { n: i } })).join("\n"); assert.equal(c.run(["batch", `${rows}\nno`]).code, 1); const r = c.run(["batch", rows]).json as { done: number; waiting: number }; assert.equal(r.done + r.waiting, 60); assert.ok(r.done > 0); assert.ok(run("batch results").text.includes('"r0"'));
+});
 // The tool itself, as a developer runs it: its file, its lock, a real server on this computer.
 const file = "../../../cli/lynkdev.test.mjs"; await import(file);

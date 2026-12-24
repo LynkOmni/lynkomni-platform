@@ -6082,7 +6082,8 @@
     "content_store",
     "logo_storage",
     "files_scanning",
-    "document_reading"
+    "document_reading",
+    "cloud_events"
    ],
    "covers": [
     "@ALL"

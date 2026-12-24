@@ -4863,6 +4863,681 @@
    }
   ]
  },
+ "files": {
+  "now": {
+   "permissions": [
+    "pos:catalog.read",
+    "pos:sales.read"
+   ],
+   "team": {
+    "ben": "developer"
+   },
+   "places": [
+    "Shop A"
+   ],
+   "notices": [
+    {
+     "for": "test",
+     "to": "https://till.example.com/notices",
+     "events": [
+      "SaleRecorded"
+     ],
+     "on": true
+    }
+   ],
+   "monthly_limit_cents": null
+  },
+  "cases": [
+   {
+    "text": "{\"lynkdev\": 1, \"app\": \"Till\"}",
+    "doc": {},
+    "problems": [],
+    "plans": [
+     {
+      "steps": [],
+      "left": [],
+      "problems": [],
+      "mark": "1c3248a818ce75a513255228951509e6e55d162e47155da59506ff068015260e"
+     },
+     {
+      "steps": [],
+      "left": [],
+      "problems": [],
+      "mark": "1c3248a818ce75a513255228951509e6e55d162e47155da59506ff068015260e"
+     }
+    ]
+   },
+   {
+    "text": "{\"lynkdev\": 1, \"app\": \"Till\", \"permissions\": [\"pos:sales.read\", \"invoicing:invoices.read\"], \"team\": {\"ben\": \"viewer\", \"lin\": \"developer\"}, \"places\": [{\"name\": \"shop a\"}, {\"name\": \"Café B\", \"sample\": \"empty\"}], \"notices\": [{\"to\": \"arn:aws:sqs:eu-west-1:123456789012:till\", \"events\": [\"SaleRecorded\", \"InvoiceIssued\"], \"on\": false}], \"monthly_limit_cents\": 500}",
+    "doc": {
+     "permissions": [
+      "invoicing:invoices.read",
+      "pos:sales.read"
+     ],
+     "team": {
+      "ben": "viewer",
+      "lin": "developer"
+     },
+     "places": [
+      {
+       "name": "shop a",
+       "sample": "shop"
+      },
+      {
+       "name": "Café B",
+       "sample": "empty"
+      }
+     ],
+     "notices": [
+      {
+       "for": "test",
+       "to": "arn:aws:sqs:eu-west-1:123456789012:till",
+       "events": [
+        "InvoiceIssued",
+        "SaleRecorded"
+       ],
+       "on": false
+      }
+     ],
+     "monthly_limit_cents": 500
+    },
+    "problems": [],
+    "plans": [
+     {
+      "steps": [
+       {
+        "do": "add",
+        "what": "permission",
+        "name": "invoicing:invoices.read",
+        "to": null
+       },
+       {
+        "do": "change",
+        "what": "person",
+        "name": "ben",
+        "to": "viewer"
+       },
+       {
+        "do": "add",
+        "what": "person",
+        "name": "lin",
+        "to": "developer"
+       },
+       {
+        "do": "add",
+        "what": "place",
+        "name": "Café B",
+        "to": "empty"
+       },
+       {
+        "do": "add",
+        "what": "notice",
+        "name": "arn:aws:sqs:eu-west-1:123456789012:till",
+        "to": {
+         "for": "test",
+         "to": "arn:aws:sqs:eu-west-1:123456789012:till",
+         "events": [
+          "InvoiceIssued",
+          "SaleRecorded"
+         ],
+         "on": false
+        }
+       },
+       {
+        "do": "change",
+        "what": "limit",
+        "name": "",
+        "to": 500
+       }
+      ],
+      "left": [
+       {
+        "do": "remove",
+        "what": "notice",
+        "name": "https://till.example.com/notices",
+        "to": "test"
+       },
+       {
+        "do": "remove",
+        "what": "permission",
+        "name": "pos:catalog.read",
+        "to": null
+       }
+      ],
+      "problems": [],
+      "mark": "98216e49211b7b5c2f268c5fd298cdecbcfeaabbdec4e718b9b175bdc428cc06"
+     },
+     {
+      "steps": [
+       {
+        "do": "add",
+        "what": "permission",
+        "name": "invoicing:invoices.read",
+        "to": null
+       },
+       {
+        "do": "change",
+        "what": "person",
+        "name": "ben",
+        "to": "viewer"
+       },
+       {
+        "do": "add",
+        "what": "person",
+        "name": "lin",
+        "to": "developer"
+       },
+       {
+        "do": "add",
+        "what": "place",
+        "name": "Café B",
+        "to": "empty"
+       },
+       {
+        "do": "add",
+        "what": "notice",
+        "name": "arn:aws:sqs:eu-west-1:123456789012:till",
+        "to": {
+         "for": "test",
+         "to": "arn:aws:sqs:eu-west-1:123456789012:till",
+         "events": [
+          "InvoiceIssued",
+          "SaleRecorded"
+         ],
+         "on": false
+        }
+       },
+       {
+        "do": "change",
+        "what": "limit",
+        "name": "",
+        "to": 500
+       },
+       {
+        "do": "remove",
+        "what": "notice",
+        "name": "https://till.example.com/notices",
+        "to": "test"
+       },
+       {
+        "do": "remove",
+        "what": "permission",
+        "name": "pos:catalog.read",
+        "to": null
+       }
+      ],
+      "left": [],
+      "problems": [],
+      "mark": "32bb5de2d5e6ef04e2b207ba84c20b68fe635946c62e06a7e09d7b4dacbf3025"
+     }
+    ]
+   },
+   {
+    "text": "{\"lynkdev\": 1, \"app\": \"Till\", \"permissions\": [], \"team\": [], \"places\": {}, \"notices\": 5, \"monthly_limit_cents\": \"5\", \"color\": 1}",
+    "doc": {
+     "monthly_limit_cents": "5"
+    },
+    "problems": [
+     [
+      "color",
+      "unknown"
+     ],
+     [
+      "permissions",
+      "list"
+     ],
+     [
+      "team",
+      "list"
+     ],
+     [
+      "places",
+      "list"
+     ],
+     [
+      "notices",
+      "list"
+     ],
+     [
+      "monthly_limit_cents",
+      "cents"
+     ]
+    ],
+    "plans": null
+   },
+   {
+    "text": "{\"lynkdev\": 1, \"app\": \"Till\", \"permissions\": [\"pos:all\", \"pos:sales.read\", \"pos:sales.read\", 5], \"team\": {\"Ben!\": \"viewer\", \"lin\": \"owner\"}, \"places\": [{\"name\": \"\"}, {\"name\": \"A\", \"sample\": \"moon\"}, {\"name\": \"a\"}, 5]}",
+    "doc": {
+     "permissions": [
+      "pos:all",
+      "pos:sales.read"
+     ],
+     "team": {
+      "Ben!": "viewer",
+      "lin": "owner"
+     },
+     "places": [
+      {
+       "name": "A",
+       "sample": "moon"
+      },
+      {
+       "name": "a",
+       "sample": "shop"
+      }
+     ]
+    },
+    "problems": [
+     [
+      "permissions[0]",
+      "permission"
+     ],
+     [
+      "permissions[2]",
+      "twice"
+     ],
+     [
+      "permissions[3]",
+      "permission"
+     ],
+     [
+      "team.Ben!",
+      "person"
+     ],
+     [
+      "team.lin",
+      "role"
+     ],
+     [
+      "places[0]",
+      "name"
+     ],
+     [
+      "places[1]",
+      "sample"
+     ],
+     [
+      "places[2]",
+      "twice"
+     ],
+     [
+      "places[3]",
+      "name"
+     ]
+    ],
+    "plans": null
+   },
+   {
+    "text": "{\"lynkdev\": 1, \"app\": \"Till\", \"notices\": [{\"to\": \"http://x.example.com\", \"events\": [\"SaleRecorded\"]}, {\"to\": \"https://till.example.com/notices\", \"events\": []}, {\"to\": \"https://till.example.com/notices\", \"for\": \"moon\", \"events\": [\"SaleRecorded\"], \"on\": 1}, {\"to\": \"https://till.example.com/notices\", \"for\": \"live\", \"events\": [\"Nothing\"]}, \"x\"]}",
+    "doc": {
+     "notices": [
+      {
+       "for": "test",
+       "to": "http://x.example.com",
+       "events": [
+        "SaleRecorded"
+       ],
+       "on": true
+      },
+      {
+       "for": "test",
+       "to": "https://till.example.com/notices",
+       "events": [],
+       "on": true
+      },
+      {
+       "for": null,
+       "to": "https://till.example.com/notices",
+       "events": [
+        "SaleRecorded"
+       ],
+       "on": 1
+      },
+      {
+       "for": "live",
+       "to": "https://till.example.com/notices",
+       "events": [],
+       "on": true
+      }
+     ]
+    },
+    "problems": [
+     [
+      "notices[0]",
+      "address"
+     ],
+     [
+      "notices[1]",
+      "events"
+     ],
+     [
+      "notices[2]",
+      "for"
+     ],
+     [
+      "notices[2]",
+      "on"
+     ],
+     [
+      "notices[3]",
+      "events"
+     ],
+     [
+      "notices[4]",
+      "address"
+     ]
+    ],
+    "plans": null
+   },
+   {
+    "text": "{\"lynkdev\": 1, \"app\": \"Till\", \"notices\": [{\"to\": \"https://till.example.com/notices\", \"events\": [\"InvoiceIssued\"]}]}",
+    "doc": {
+     "notices": [
+      {
+       "for": "test",
+       "to": "https://till.example.com/notices",
+       "events": [
+        "InvoiceIssued"
+       ],
+       "on": true
+      }
+     ]
+    },
+    "problems": [],
+    "plans": [
+     {
+      "steps": [
+       {
+        "do": "change",
+        "what": "notice",
+        "name": "https://till.example.com/notices",
+        "to": {
+         "for": "test",
+         "to": "https://till.example.com/notices",
+         "events": [
+          "InvoiceIssued"
+         ],
+         "on": true
+        }
+       }
+      ],
+      "left": [],
+      "problems": [
+       [
+        "notices[0]",
+        "events"
+       ]
+      ],
+      "mark": "b0fce7ca78dd2cd17848f61fe91963e6d96f4ab80edb3e98bf08a4f4f8f93ede"
+     },
+     {
+      "steps": [
+       {
+        "do": "change",
+        "what": "notice",
+        "name": "https://till.example.com/notices",
+        "to": {
+         "for": "test",
+         "to": "https://till.example.com/notices",
+         "events": [
+          "InvoiceIssued"
+         ],
+         "on": true
+        }
+       }
+      ],
+      "left": [],
+      "problems": [
+       [
+        "notices[0]",
+        "events"
+       ]
+      ],
+      "mark": "b0fce7ca78dd2cd17848f61fe91963e6d96f4ab80edb3e98bf08a4f4f8f93ede"
+     }
+    ]
+   },
+   {
+    "text": "{\"lynkdev\": 1, \"app\": \"Till\", \"permissions\": [\"pos:catalog.read\"]}",
+    "doc": {
+     "permissions": [
+      "pos:catalog.read"
+     ]
+    },
+    "problems": [],
+    "plans": [
+     {
+      "steps": [],
+      "left": [
+       {
+        "do": "remove",
+        "what": "permission",
+        "name": "pos:sales.read",
+        "to": null
+       }
+      ],
+      "problems": [],
+      "mark": "1c3248a818ce75a513255228951509e6e55d162e47155da59506ff068015260e"
+     },
+     {
+      "steps": [
+       {
+        "do": "remove",
+        "what": "permission",
+        "name": "pos:sales.read",
+        "to": null
+       }
+      ],
+      "left": [],
+      "problems": [],
+      "mark": "c3b9b7c27e4b7eebca3bb465e310a47b95bf21685cd85aeb12cd4ac52f42aaff"
+     }
+    ]
+   },
+   {
+    "text": "{",
+    "doc": null,
+    "problems": [
+     [
+      "",
+      "not_json"
+     ]
+    ],
+    "plans": null
+   },
+   {
+    "text": "[]",
+    "doc": null,
+    "problems": [
+     [
+      "lynkdev",
+      "not_settings"
+     ]
+    ],
+    "plans": null
+   },
+   {
+    "text": "{\"lynkdev\": 2}",
+    "doc": null,
+    "problems": [
+     [
+      "lynkdev",
+      "not_settings"
+     ]
+    ],
+    "plans": null
+   },
+   {
+    "text": "{\"lynkdev\": 1, \"app\": \"Other\"}",
+    "doc": {},
+    "problems": [
+     [
+      "app",
+      "other_app"
+     ]
+    ],
+    "plans": null
+   }
+  ],
+  "written": "{\n \"lynkdev\": 1,\n \"app\": \"Till\",\n \"permissions\": [\n  \"pos:catalog.read\",\n  \"pos:sales.read\"\n ],\n \"team\": {\n  \"ben\": \"developer\"\n },\n \"places\": [\n  {\n   \"name\": \"Shop A\"\n  }\n ],\n \"notices\": [\n  {\n   \"to\": \"https://till.example.com/notices\",\n   \"for\": \"practice\",\n   \"events\": [\n    \"SaleRecorded\"\n   ],\n   \"on\": true\n  }\n ],\n \"monthly_limit_cents\": null\n}\n",
+  "batches": [
+   {
+    "text": "{\"ref\": \"a\", \"do\": \"make\", \"in\": \"pos/catalog\", \"fields\": {\"name\": \"Rice\"}}\n\n{\"ref\": \"a\", \"do\": \"read\", \"in\": \"pos/catalog\", \"record\": \"x\"}\n{\"ref\": \"b\", \"do\": \"read\", \"in\": \"pos/catalog\", \"record\": \"sample-1\"}\n{\"ref\": \"c\", \"do\": \"change\", \"in\": \"pos/catalog\", \"record\": \"sample-1\", \"fields\": {\"n\": 1}}\n{\"ref\": \"d\", \"do\": \"make\", \"in\": \"pos/moon\", \"fields\": {\"n\": 1}}\n{\"ref\": \"e e\", \"do\": \"make\", \"in\": \"pos/catalog\"}\n{\"ref\": \"f\", \"do\": \"drop\", \"in\": \"pos/catalog\"}\n{\"ref\": \"g\", \"do\": \"make\", \"in\": \"pos/catalog\", \"record\": \"x\", \"fields\": {\"n\": 1}}\n{\"ref\": \"h\", \"do\": \"read\", \"in\": \"pos/catalog\", \"record\": \"a/b\"}\n{\"ref\": \"i\", \"do\": \"make\", \"in\": \"pos/catalog\", \"fields\": {}}\n{\"ref\": \"j\", \"do\": \"read\", \"in\": \"pos/catalog\", \"record\": \"x\", \"fields\": {\"a\": 1}}\n{\"ref\": \"k\", \"more\": 1}\nno\n[]\n{\"ref\": \"l\", \"do\": \"make\", \"in\": \"pos/catalog\", \"fields\": {\"card\": \"4111 1111 1111 1111\"}}",
+    "expect": [
+     [
+      {
+       "line": 1,
+       "ref": "a",
+       "scope": "pos:catalog.write",
+       "method": "POST",
+       "path": "/v1/pos/catalog",
+       "fields": {
+        "name": "Rice"
+       }
+      },
+      {
+       "line": 4,
+       "ref": "b",
+       "scope": "pos:catalog.read",
+       "method": "GET",
+       "path": "/v1/pos/catalog/sample-1",
+       "fields": null
+      },
+      {
+       "line": 5,
+       "ref": "c",
+       "scope": "pos:catalog.write",
+       "method": "PATCH",
+       "path": "/v1/pos/catalog/sample-1",
+       "fields": {
+        "n": 1
+       }
+      }
+     ],
+     [
+      [
+       3,
+       "twice"
+      ],
+      [
+       6,
+       "in"
+      ],
+      [
+       7,
+       "ref"
+      ],
+      [
+       8,
+       "do"
+      ],
+      [
+       9,
+       "record"
+      ],
+      [
+       10,
+       "record"
+      ],
+      [
+       11,
+       "no_fields"
+      ],
+      [
+       12,
+       "fields"
+      ],
+      [
+       13,
+       "unknown"
+      ],
+      [
+       14,
+       "not_json"
+      ],
+      [
+       15,
+       "unknown"
+      ],
+      [
+       16,
+       "practice_only"
+      ]
+     ]
+    ]
+   },
+   {
+    "text": "",
+    "expect": [
+     [],
+     [
+      [
+       0,
+       "nothing"
+      ]
+     ]
+    ]
+   },
+   {
+    "text": "\n\n",
+    "expect": [
+     [],
+     [
+      [
+       0,
+       "nothing"
+      ]
+     ]
+    ]
+   }
+  ],
+  "where": [
+   [
+    "arn:aws:sqs:eu-west-1:123456789012:lynkomni",
+    "queue"
+   ],
+   [
+    "arn:aws:events:eu-west-1:123456789012:event-bus/lynkomni",
+    "bus"
+   ],
+   [
+    "arn:aws:kinesis:eu-west-1:123456789012:stream/lynkomni",
+    "stream"
+   ],
+   [
+    "projects/my-project/topics/lynkomni",
+    "topic"
+   ],
+   [
+    "sb://my-company.servicebus.windows.net/lynkomni",
+    "hub"
+   ],
+   [
+    "arn:aws:sqs:eu-west-1:123456789012:till.fifo",
+    "queue"
+   ],
+   [
+    "https://till.example.com/notices",
+    null
+   ],
+   [
+    "arn:aws:sqs:eu:1:x",
+    null
+   ],
+   [
+    "projects/x/topics/till",
+    null
+   ],
+   [
+    "sb://a.example.com/x",
+    null
+   ],
+   [
+    "",
+    null
+   ]
+  ]
+ },
  "crossed": [
   {
    "args": [
