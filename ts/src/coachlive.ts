@@ -6,12 +6,12 @@ import { MOTION } from "./motion.generated.js";
 import type { LocKept } from "./location.js";
 import type { LiveMotion, MoRes, MoTrip } from "./motionlive.js";
 
-const COACH = MOTION.coaching, HOURS = MOTION.hours, WEEK_S = HOURS.week_s;
-export type CoEvent = keyof typeof COACH.events;
-export type CoTip = (typeof COACH.tips)[number];
-export type HoLimit = (typeof HOURS.limits)[number];
+const COACH_REG = MOTION.coaching, HOURS_REG = MOTION.hours, COACH_WEEK_S = HOURS_REG.week_s;
+export type CoEvent = keyof typeof COACH_REG.events;
+export type CoTip = (typeof COACH_REG.tips)[number];
+export type HoLimit = (typeof HOURS_REG.limits)[number];
 export type HoLimits = Record<HoLimit, number>;
-export interface CoSeen { id: string; unit: string; driver: string; kind: CoEvent; t: number; source: (typeof COACH.sources)[number]; said: string | null; answer: { by: string; accepted: boolean; why: string } | null }
+export interface CoSeen { id: string; unit: string; driver: string; kind: CoEvent; t: number; source: (typeof COACH_REG.sources)[number]; said: string | null; answer: { by: string; accepted: boolean; why: string } | null }
 export interface CoWeek { driver: string; from: number; metres: number; score: number | null; counts: Record<CoEvent, number>; left_out: number }
 export interface CoPlan { id: string; driver: string; tip: CoTip; by: string; t: number; agreed: number | null }
 export interface HoRule { id: string; limits: HoLimits; source: string; by: string; t: number; ok: { by: string; t: number } | null }
@@ -20,9 +20,9 @@ export interface HoOver { limit: HoLimit; t: number; by_s: number }
 export interface HoDay { id: string; driver: string; day: string; drive_s: number; other_s: number; t: number; corrects: string | null; reason: string }
 export interface HoExtra { driver: string; from: number; to: number; note: string }
 
-const coNo = (why: string): MoRes => ({ ok: false, why });
-const coWhole = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n > 0;
-const coDay = (t: number): string => new Date(t * 1000).toISOString().slice(0, 10);
+const coachNo = (why: string): MoRes => ({ ok: false, why });
+const coachWhole = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n > 0;
+const coachDay = (t: number): string => new Date(t * 1000).toISOString().slice(0, 10);
 
 export class LiveCoach {
   seen: CoSeen[] = [];
@@ -37,15 +37,15 @@ export class LiveCoach {
 
   private id(p: string): string { return `${p}${++this.n}`; }
   private now(): number { return this.motion.now(); }
-  private boss(who: string): boolean { const r = this.motion.people.find((p) => p.id === who)?.role; return !!r && (HOURS.set as readonly string[]).includes(r); }
+  private boss(who: string): boolean { const r = this.motion.people.find((p) => p.id === who)?.role; return !!r && (HOURS_REG.set as readonly string[]).includes(r); }
 
   // ---- coaching
   private tripAt(unit: string, t: number): MoTrip | undefined { return this.motion.trips.find((x) => x.unit === unit && x.start <= t && t <= x.end); }
   /** Something a tracker or phone felt. It counts only on a business trip with a known driver; anything else is not kept. */
   felt(x: { unit: string; kind: Exclude<CoEvent, "too_fast">; t: number; source: CoSeen["source"] }): MoRes {
     const trip = this.tripAt(x.unit, x.t);
-    if (!Object.hasOwn(COACH.events, x.kind) || (x.kind as CoEvent) === "too_fast" || !(COACH.sources as readonly string[]).includes(x.source)) return coNo("kind");
-    if (!trip?.driver || trip.purpose !== "business") return coNo("not_on_business");
+    if (!Object.hasOwn(COACH_REG.events, x.kind) || (x.kind as CoEvent) === "too_fast" || !(COACH_REG.sources as readonly string[]).includes(x.source)) return coachNo("kind");
+    if (!trip?.driver || trip.purpose !== "business") return coachNo("not_on_business");
     const was = this.seen.find((s) => s.unit === x.unit && s.kind === x.kind && s.t === x.t);
     if (was) return { ok: true, id: was.id };                                                     // told by both the tracker and the phone
     const id = this.id("e");
@@ -70,58 +70,58 @@ export class LiveCoach {
   weekOf(t: number): number { const o = this.offset_s(), days = Math.floor((t + o) / 86_400), monday = days - ((days + 3) % 7); return monday * 86_400 - o; }
 
   private figure(driver: string, from: number): CoWeek {
-    const to = from + WEEK_S, metres = this.motion.trips.filter((t) => t.driver === driver && t.purpose === "business" && t.start >= from && t.start < to).reduce((s, t) => s + t.distance_m, 0);
+    const to = from + COACH_WEEK_S, metres = this.motion.trips.filter((t) => t.driver === driver && t.purpose === "business" && t.start >= from && t.start < to).reduce((s, t) => s + t.distance_m, 0);
     const mine = this.seen.filter((s) => s.driver === driver && s.t >= from && s.t < to), counted = mine.filter((s) => !s.answer?.accepted);
-    const counts = Object.fromEntries((Object.keys(COACH.events) as CoEvent[]).map((k) => [k, counted.filter((s) => s.kind === k).length])) as Record<CoEvent, number>;
-    const points = counted.reduce((s, e) => s + COACH.events[e.kind], 0);
+    const counts = Object.fromEntries((Object.keys(COACH_REG.events) as CoEvent[]).map((k) => [k, counted.filter((s) => s.kind === k).length])) as Record<CoEvent, number>;
+    const points = counted.reduce((s, e) => s + COACH_REG.events[e.kind], 0);
     // 100 less the points for every 100 km, rounded once, never below 0
-    const score = metres < COACH.min_m ? null : Math.max(0, 100 - Math.floor((2 * points * 100_000 + metres) / (2 * metres)));
+    const score = metres < COACH_REG.min_m ? null : Math.max(0, 100 - Math.floor((2 * points * 100_000 + metres) / (2 * metres)));
     return { driver, from, metres, score, counts, left_out: mine.length - counted.length };
   }
   /** A driver's week, for the driver at any time and for a manager only after the driver's own look or three days after the week. */
   week(driver: string, from: number, who: string): CoWeek | "driver_first" | null {
     if (who === driver) {
-      if (!this.looked.some((l) => l.driver === driver && l.from === from) && this.now() >= from + WEEK_S) this.looked.push({ driver, from, t: this.now() });
+      if (!this.looked.some((l) => l.driver === driver && l.from === from) && this.now() >= from + COACH_WEEK_S) this.looked.push({ driver, from, t: this.now() });
       return this.figure(driver, from);
     }
     if (!this.boss(who)) return null;
-    const open = this.looked.some((l) => l.driver === driver && l.from === from) || this.now() >= from + WEEK_S + COACH.first_look_s;
+    const open = this.looked.some((l) => l.driver === driver && l.from === from) || this.now() >= from + COACH_WEEK_S + COACH_REG.first_look_s;
     return open ? this.figure(driver, from) : "driver_first";
   }
   /** What happened in a week, under the same rule. */
   events(driver: string, from: number, who: string): readonly CoSeen[] | null {
     const w = this.week(driver, from, who);
-    return w === null || w === "driver_first" ? null : this.seen.filter((s) => s.driver === driver && s.t >= from && s.t < from + WEEK_S).sort((a, b) => a.t - b.t);
+    return w === null || w === "driver_first" ? null : this.seen.filter((s) => s.driver === driver && s.t >= from && s.t < from + COACH_WEEK_S).sort((a, b) => a.t - b.t);
   }
   /** The driver says why: a child ran out, the road was closed. */
   say(id: string, who: string, why: string): MoRes {
     const e = this.seen.find((s) => s.id === id);
-    if (!e || e.driver !== who) return coNo("not_yours");
-    if (!why.trim()) return coNo("reason_missing");
-    if (e.answer) return coNo("answered");
+    if (!e || e.driver !== who) return coachNo("not_yours");
+    if (!why.trim()) return coachNo("reason_missing");
+    if (e.answer) return coachNo("answered");
     e.said = why.trim();
     return { ok: true };
   }
   /** A manager who is not the driver answers what the driver said; an answer of no needs its reason. */
   answer(id: string, who: string, accepted: boolean, why = ""): MoRes {
     const e = this.seen.find((s) => s.id === id);
-    if (!e?.said || e.answer) return coNo("nothing_said");
-    if (!this.boss(who) || who === e.driver) return coNo("not_allowed");
-    if (!accepted && !why.trim()) return coNo("reason_missing");
+    if (!e?.said || e.answer) return coachNo("nothing_said");
+    if (!this.boss(who) || who === e.driver) return coachNo("not_allowed");
+    if (!accepted && !why.trim()) return coachNo("reason_missing");
     e.answer = { by: who, accepted, why: why.trim() };
     return { ok: true };
   }
   tip(driver: string, tip: CoTip, by: string): MoRes {
-    if (!this.boss(by) && by !== driver) return coNo("not_allowed");
-    if (!(COACH.tips as readonly string[]).includes(tip) || !this.motion.people.some((p) => p.id === driver)) return coNo("tip");
-    if (this.tips.some((x) => x.driver === driver && x.tip === tip && x.t > this.now() - 4 * WEEK_S)) return coNo("already_given");
+    if (!this.boss(by) && by !== driver) return coachNo("not_allowed");
+    if (!(COACH_REG.tips as readonly string[]).includes(tip) || !this.motion.people.some((p) => p.id === driver)) return coachNo("tip");
+    if (this.tips.some((x) => x.driver === driver && x.tip === tip && x.t > this.now() - 4 * COACH_WEEK_S)) return coachNo("already_given");
     const id = this.id("c");
     this.tips.push({ id, driver, tip, by, t: this.now(), agreed: by === driver ? this.now() : null });
     return { ok: true, id };
   }
   agreeTip(id: string, who: string): MoRes {
     const x = this.tips.find((y) => y.id === id);
-    if (!x || x.driver !== who) return coNo("not_yours");
+    if (!x || x.driver !== who) return coachNo("not_yours");
     x.agreed ??= this.now();
     return { ok: true };
   }
@@ -129,7 +129,7 @@ export class LiveCoach {
   since(id: string, who: string): { before: number | null; now: number | null } | null {
     const x = this.tips.find((y) => y.id === id);
     if (!x || x.agreed === null) return null;
-    const a = this.week(x.driver, this.weekOf(x.agreed) - WEEK_S, who), b = this.weekOf(this.now()) - WEEK_S, c = b > this.weekOf(x.agreed) - WEEK_S ? this.week(x.driver, b, who) : null;
+    const a = this.week(x.driver, this.weekOf(x.agreed) - COACH_WEEK_S, who), b = this.weekOf(this.now()) - COACH_WEEK_S, c = b > this.weekOf(x.agreed) - COACH_WEEK_S ? this.week(x.driver, b, who) : null;
     if (a === null || a === "driver_first" || c === "driver_first") return null;
     return { before: a.score, now: c?.score ?? null };
   }
@@ -137,33 +137,33 @@ export class LiveCoach {
   team(from: number, who: string): { drivers: number; score: number } | null {
     if (!this.boss(who)) return null;
     const s = [...new Set(this.motion.trips.map((t) => t.driver).filter((d): d is string => d !== null))].map((d) => this.figure(d, from).score).filter((x): x is number => x !== null);
-    return s.length < COACH.team_min ? null : { drivers: s.length, score: Math.floor((2 * s.reduce((a, b) => a + b, 0) + s.length) / (2 * s.length)) };
+    return s.length < COACH_REG.team_min ? null : { drivers: s.length, score: Math.floor((2 * s.reduce((a, b) => a + b, 0) + s.length) / (2 * s.length)) };
   }
 
   // ---- driving hours
   /** The organisation's own rule, with where it comes from. It counts once someone else approves it. */
   setRule(limits: HoLimits, source: string, by: string): MoRes {
-    if (!this.boss(by)) return coNo("not_allowed");
-    if (!source.trim()) return coNo("source_missing");
-    if (!HOURS.limits.every((k) => coWhole(limits[k]))) return coNo("limits");
-    if (limits.drive_unbroken_s > limits.drive_day_s || limits.drive_day_s > 86_400 || limits.break_s >= limits.rest_s || limits.rest_s >= 86_400 || limits.drive_day_s > limits.drive_week_s || limits.drive_week_s > WEEK_S) return coNo("limits");
+    if (!this.boss(by)) return coachNo("not_allowed");
+    if (!source.trim()) return coachNo("source_missing");
+    if (!HOURS_REG.limits.every((k) => coachWhole(limits[k]))) return coachNo("limits");
+    if (limits.drive_unbroken_s > limits.drive_day_s || limits.drive_day_s > 86_400 || limits.break_s >= limits.rest_s || limits.rest_s >= 86_400 || limits.drive_day_s > limits.drive_week_s || limits.drive_week_s > COACH_WEEK_S) return coachNo("limits");
     const id = this.id("r");
     this.rules.push({ id, limits: { ...limits }, source: source.trim(), by, t: this.now(), ok: null });
     return { ok: true, id };
   }
   approveRule(id: string, by: string): MoRes {
     const r = this.rules.find((x) => x.id === id);
-    if (!r || r.ok) return coNo("nothing_waiting");
-    if (!this.boss(by) || by === r.by) return coNo("someone_else");
+    if (!r || r.ok) return coachNo("nothing_waiting");
+    if (!this.boss(by) || by === r.by) return coachNo("someone_else");
     r.ok = { by, t: this.now() };
     return { ok: true };
   }
   /** The limits in force: the organisation's last approved rule, made stricter by the country's confirmed one. */
   limits(): HoLimits | null {
     const own = this.rules.filter((r) => r.ok).at(-1)?.limits ?? null, c = this.country();
-    if (!own) return c && HOURS.limits.every((k) => coWhole(c[k])) ? { ...(c as HoLimits) } : null;
+    if (!own) return c && HOURS_REG.limits.every((k) => coachWhole(c[k])) ? { ...(c as HoLimits) } : null;
     if (!c) return { ...own };
-    return Object.fromEntries(HOURS.limits.map((k) => { const x = c[k]; return [k, !coWhole(x) ? own[k] : k === "break_s" || k === "rest_s" ? Math.max(own[k], x) : Math.min(own[k], x)]; })) as HoLimits;
+    return Object.fromEntries(HOURS_REG.limits.map((k) => { const x = c[k]; return [k, !coachWhole(x) ? own[k] : k === "break_s" || k === "rest_s" ? Math.max(own[k], x) : Math.min(own[k], x)]; })) as HoLimits;
   }
 
   /** Driving of a driver in order, touching or overlapping stretches joined, with what is being driven now. */
@@ -178,10 +178,10 @@ export class LiveCoach {
   /** Other work of the driver between two times, in seconds: loading is no break and no rest. */
   private otherIn(driver: string, a: number, b: number): number { return this.extra.filter((e) => e.driver === driver && e.from < b && e.to > a).reduce((s, e) => s + Math.min(e.to, b) - Math.max(e.from, a), 0); }
   addWork(driver: string, from: number, to: number, note: string, who: string): MoRes {
-    if (who !== driver) return coNo("not_yours");
-    if (!coWhole(from) || !coWhole(to) || to <= from || to > this.now()) return coNo("time");
-    if (!note.trim()) return coNo("reason_missing");
-    if (this.extra.some((e) => e.driver === driver && e.from < to && e.to > from)) return coNo("time");
+    if (who !== driver) return coachNo("not_yours");
+    if (!coachWhole(from) || !coachWhole(to) || to <= from || to > this.now()) return coachNo("time");
+    if (!note.trim()) return coachNo("reason_missing");
+    if (this.extra.some((e) => e.driver === driver && e.from < to && e.to > from)) return coachNo("time");
     this.extra.push({ driver, from, to, note: note.trim() });
     return { ok: true };
   }
@@ -201,7 +201,7 @@ export class LiveCoach {
       if (free >= L.rest_s) { day = 0; oDay = null; }
       if (free >= L.break_s) { unbroken = 0; oUnbroken = null; }
       oDay = pass(oDay, "drive_day_s", day, a, b); oUnbroken = pass(oUnbroken, "drive_unbroken_s", unbroken, a, b);
-      const week = b - a + done.reduce((s, [x, y]) => s + Math.max(0, y - Math.max(x, b - WEEK_S)), 0), by_s = week - L.drive_week_s;
+      const week = b - a + done.reduce((s, [x, y]) => s + Math.max(0, y - Math.max(x, b - COACH_WEEK_S)), 0), by_s = week - L.drive_week_s;
       if (by_s <= 0) oWeek = null; else if (oWeek) oWeek.by_s = Math.max(oWeek.by_s, by_s); else over.push(oWeek = { limit: "drive_week_s", t: b, by_s });
       day += b - a; unbroken += b - a; last = b; done.push([a, b]);
     }
@@ -219,10 +219,10 @@ export class LiveCoach {
   hoursNow(driver: string, who: string, open_since: number | null = null): HoNow | null {
     const L = this.limits(), at = this.now();
     if (!L || (who !== driver && !this.boss(who))) return null;
-    const w = this.walk(driver, open_since, at, L), week = this.drives(driver, open_since, at).reduce((s, [a, b]) => s + Math.max(0, b - Math.max(a, at - WEEK_S)), 0);
+    const w = this.walk(driver, open_since, at, L), week = this.drives(driver, open_since, at).reduce((s, [a, b]) => s + Math.max(0, b - Math.max(a, at - COACH_WEEK_S)), 0);
     const left: [HoLimit, number][] = [["drive_unbroken_s", L.drive_unbroken_s - w.unbroken], ["drive_day_s", L.drive_day_s - w.day], ["drive_week_s", L.drive_week_s - week]];
     const [first, left_s] = left.reduce((x, y) => (y[1] < x[1] ? y : x));
-    return { drive_day_s: w.day, drive_unbroken_s: w.unbroken, drive_week_s: week, left_s, first, state: left_s < 0 ? "over" : left_s <= HOURS.soon_s ? "soon" : "ok", since: open_since };
+    return { drive_day_s: w.day, drive_unbroken_s: w.unbroken, drive_week_s: week, left_s, first, state: left_s < 0 ? "over" : left_s <= HOURS_REG.soon_s ? "soon" : "ok", since: open_since };
   }
   /** Each time a limit was passed between two days, for the driver and a manager: a fact with how long, never an accusation. */
   overs(driver: string, from: number, to: number, who: string): HoOver[] | null {
@@ -232,7 +232,7 @@ export class LiveCoach {
   }
 
   // ---- the driver's own days
-  private dayStart(day: string): number | null { const t = Date.parse(`${day}T00:00:00Z`) / 1000; return /^\d{4}-\d\d-\d\d$/.test(day) && Number.isSafeInteger(t) && coDay(t) === day ? t - this.offset_s() : null; }
+  private dayStart(day: string): number | null { const t = Date.parse(`${day}T00:00:00Z`) / 1000; return /^\d{4}-\d\d-\d\d$/.test(day) && Number.isSafeInteger(t) && coachDay(t) === day ? t - this.offset_s() : null; }
   dayFigure(driver: string, day: string): { drive_s: number; other_s: number } | null {
     const a = this.dayStart(day);
     if (a === null) return null;
@@ -242,11 +242,11 @@ export class LiveCoach {
   /** The driver confirms a finished day. A confirmed day never changes; a later difference needs a correction with its reason. */
   confirmDay(driver: string, day: string, who: string, reason = ""): MoRes {
     const f = this.dayFigure(driver, day), a = this.dayStart(day), was = this.days.filter((d) => d.driver === driver && d.day === day).at(-1);
-    if (who !== driver) return coNo("not_yours");
-    if (!f || a === null) return coNo("time");
-    if (this.now() < a + 86_400) return coNo("day_not_over");
-    if (was && was.drive_s === f.drive_s && was.other_s === f.other_s) return coNo("already_confirmed");
-    if (was && !reason.trim()) return coNo("reason_missing");
+    if (who !== driver) return coachNo("not_yours");
+    if (!f || a === null) return coachNo("time");
+    if (this.now() < a + 86_400) return coachNo("day_not_over");
+    if (was && was.drive_s === f.drive_s && was.other_s === f.other_s) return coachNo("already_confirmed");
+    if (was && !reason.trim()) return coachNo("reason_missing");
     const id = this.id("d");
     this.days.push({ id, driver, day, ...f, t: this.now(), corrects: was?.id ?? null, reason: reason.trim() });
     return { ok: true, id };

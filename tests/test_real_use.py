@@ -24,7 +24,8 @@ WORKING = {"lynkacc": ("ts/src/acclive.ts", "ts/src/accview.ts", "ACC_PAGES", "L
            "lynkassist": ("ts/src/agentlive.ts", "ts/src/agentview.ts", "AG_PAGES", "LiveAgents"),
            "lynkstat": ("ts/src/boardlive.ts", "ts/src/boardview.ts", "BD_PAGES", "LiveBoard"),
            "lynkguard": ("ts/src/guardcare.ts", "ts/src/guardview.ts", "GD_PAGES", "LiveGuardCare"),
-           "lynktrace": ("ts/src/tracewide.ts", "ts/src/traceview.ts", "TC_PAGES", "LiveTraceWide")}
+           "lynktrace": ("ts/src/tracewide.ts", "ts/src/traceview.ts", "TC_PAGES", "LiveTraceWide"),
+           "lynkmotion_land": ("ts/src/coachlive.ts", "ts/src/coachview.ts", "DV_PAGES", "LiveCoach")}
 
 
 def read(rel):

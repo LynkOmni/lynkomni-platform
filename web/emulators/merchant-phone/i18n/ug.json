@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "a86e80e6e2c8e44726102cd744f04fea6a2638bf885c75ad7f9b16a475d2fc10",
+ "source_sha256": "6b0853ade71b4ad12c3fd5c45f9c573f057461ea9b6b65a3d050b0cec6c804b4",
  "texts": {
   "account": "ھېسابات",
   "active": "ئاكتىپ",
@@ -261,6 +261,7 @@
   "it_directory": "خېرىدارلار تىزىملىكى",
   "it_documents": "ھۆججەت ۋە ئىمزا",
   "it_drafts": "لايىھەلەر",
+  "it_driving": "بىخەتەر ھەيدەش",
   "it_evidence_packs": "ئىسپات بوغچىلىرى",
   "it_expenses": "چىقىملار",
   "it_export": "چىقىرىش",

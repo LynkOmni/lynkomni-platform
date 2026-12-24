@@ -20,6 +20,7 @@ import { CS_PAGES } from "../src/successview.js";
 import { SD_PAGES } from "../src/serviceview.js";
 import { GD_PAGES } from "../src/guardview.js";
 import { TC_PAGES } from "../src/traceview.js";
+import { DV_PAGES } from "../src/coachview.js";
 import { CC_PAGES } from "../src/ccview.js";
 import { FB_PAGES } from "../src/feedview.js";
 import { RD_PAGES } from "../src/readview.js";
@@ -54,7 +55,7 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(TC_PAGES as readonly string[]).includes(p.id) && !(GD_PAGES as readonly string[]).includes(p.id) && !(RD_PAGES as readonly string[]).includes(p.id) && !(CU_PAGES as readonly string[]).includes(p.id) && !(DR_PAGES as readonly string[]).includes(p.id) && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EI_PAGES as readonly string[]).includes(p.id) && !(CD_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(TC_PAGES as readonly string[]).includes(p.id) && !(DV_PAGES as readonly string[]).includes(p.id) && !(GD_PAGES as readonly string[]).includes(p.id) && !(RD_PAGES as readonly string[]).includes(p.id) && !(CU_PAGES as readonly string[]).includes(p.id) && !(DR_PAGES as readonly string[]).includes(p.id) && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EI_PAGES as readonly string[]).includes(p.id) && !(CD_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
 test("the service desk starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
@@ -860,4 +861,21 @@ test("LynkTrace: shipments, delivery times with the receiver's code, details to 
   // shared: the code is shown once, and what they see has no carrier
   v.input("of:tc:f:st", "Clinic"); v.input("of:tc:f:sd", "7"); v.act("of:tc:share"); assert.match(clean("tc_shared"), /[0-9a-f]{48}/); v.act(`of:tc:see:${W.shares[1]!.id}`); assert.doesNotMatch(clean("tc_shared"), /[0-9a-f]{48}/);
   assert.equal(W.shares[1]!.opened.length, 0, "the business's own look is no opening"); v.act(`of:tc:stop:${W.shares[1]!.id}`); assert.notEqual(W.shares[1]!.stopped, null);
+});
+
+test("LynkMotion: a week seen by the driver first, why it happened, tips, the hours rule and confirmed days", () => {
+  const v = view(), clean = (p: string): string => { const h = v.draw("lynkmotion_land", p); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; }, act = (a: string) => v.act(`of:dv:${a}`), put = (k: string, x: string) => v.input(`of:dv:f:${k}`, x), who = (x: string) => v.input("of:dv:who", x);
+  for (const p of DV_PAGES) assert.ok(!clean(p).includes(EN["dv_sample_on"]!), `${p} shows no sample before it is loaded`);
+  act("sample"); for (const p of DV_PAGES) assert.ok(clean(p).includes(EN["dv_sample_on"]!), `${p} is labelled Sample`);
+  // Paul's last week: 4 days of 25 + 20 km = 180 km; 3 + 2 + 1 = 6 points is 3.33 for 100 km: 97. He has looked, so the owner sees it
+  let h = clean("dv_drive"); assert.ok(h.includes(t("gl_score", { n: 97 })) && h.includes(t("gd_driven", { n: 180 })) && h.includes(EN["dv_eg_say"]!));
+  put("driver", "Chantal"); h = clean("dv_drive"); assert.ok(h.includes(EN["dv_driver_first"]!) && !h.includes(EN["dv_e_hard_brake"]!) || !h.includes(EN["dv_driver_first"]!), "a week she has not looked at stays hers");
+  put("driver", "Paul"); act("answer:yes:0"); assert.ok(clean("dv_drive").includes(t("gl_score", { n: 98 })), "3 points on 180 km is 1.67: 98");
+  who("Paul"); act(`agree:${v.dv.X.tips[0]!.id}`); assert.notEqual(v.dv.X.tips[0]!.agreed, null);
+  // today 3 h 45 without a break against 4 h: a quarter of an hour left
+  h = clean("dv_hours"); assert.ok(h.includes(t("dv_left", { time: "0:15", limit: EN["dv_l_drive_unbroken_s"]! })) && h.includes(EN["dv_break_soon"]!) && h.includes(t("dv_longer", { time: "0:30" })), "yesterday 4 h 30 without a break");
+  act("confirm"); assert.deepEqual(v.dv.X.days.map((d) => [d.day, d.drive_s]), [["2026-11-19", 4.5 * 3600]]);
+  put("wd", "2026-11-19"); put("wa", "13:00"); put("wb", "13:30"); put("wn", "Loading"); act("work"); act("confirm"); assert.ok(clean("dv_hours").includes(EN["ct_why_reason"]!)); put("dreason", "Loading"); act("confirm"); assert.equal(v.dv.X.days.length, 2);
+  // the rule: one writes it, another approves it
+  who("eric"); for (const [k, x] of [["drive_day_s", "9:00"], ["drive_unbroken_s", "4:30"], ["break_s", "0:45"], ["rest_s", "11:00"], ["drive_week_s", "48:00"], ["src", "Policy 2"]]) put(k!, x!); act("rule"); const r = v.dv.X.rules.at(-1)!; act(`approve:${r.id}`); assert.ok(clean("dv_hours").includes(EN["dv_why_someone"]!)); assert.equal(r.ok, null); who("grace"); act(`approve:${r.id}`); assert.equal(v.dv.X.limits()!.drive_unbroken_s, 4.5 * 3600);
 });

@@ -924,6 +924,15 @@
    "path": "/tracking"
   },
   {
+   "id": "driving",
+   "blueprint": "91 (LOCATION UPDATE)",
+   "service_section": "7B",
+   "items": [
+    "dv_hours"
+   ],
+   "path": "/motion/drivers"
+  },
+  {
    "id": "contact_centre",
    "blueprint": "74",
    "service_section": 7,

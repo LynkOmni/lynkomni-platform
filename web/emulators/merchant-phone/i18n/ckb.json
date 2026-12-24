@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "a86e80e6e2c8e44726102cd744f04fea6a2638bf885c75ad7f9b16a475d2fc10",
+ "source_sha256": "6b0853ade71b4ad12c3fd5c45f9c573f057461ea9b6b65a3d050b0cec6c804b4",
  "texts": {
   "account": "هەژمار",
   "active": "چالاک",
@@ -261,6 +261,7 @@
   "it_directory": "لیستی کڕیاران",
   "it_documents": "بەڵگەنامە و واژۆ",
   "it_drafts": "ڕەشنووسەکان",
+  "it_driving": "لێخوڕینی سەلامەت",
   "it_evidence_packs": "پاکێجەکانی بەڵگە",
   "it_expenses": "خەرجییەکان",
   "it_export": "هەناردە",

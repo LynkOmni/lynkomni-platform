@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "a86e80e6e2c8e44726102cd744f04fea6a2638bf885c75ad7f9b16a475d2fc10",
+ "source_sha256": "6b0853ade71b4ad12c3fd5c45f9c573f057461ea9b6b65a3d050b0cec6c804b4",
  "texts": {
   "account": "账户",
   "active": "使用中",
@@ -261,6 +261,7 @@
   "it_directory": "顾客名单",
   "it_documents": "文件与签署",
   "it_drafts": "草稿",
+  "it_driving": "安全驾驶",
   "it_evidence_packs": "证据包",
   "it_expenses": "支出",
   "it_export": "导出",

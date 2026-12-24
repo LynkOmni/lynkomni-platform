@@ -1434,9 +1434,9 @@
     {
      "id": "safety_coaching",
      "leader": "Driver safety and AI-based video coaching",
-     "lynkomni": "Not yet: coaching scores the driver sees first, never an accusation; dashcam video joins with LynkCCTV",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Coaching the driver sees first, may explain and agrees to, never an accusation; dashcam video joins with LynkCCTV (section 9)",
+     "built": true,
+     "where": "ts/src/coachlive.ts and ts/src/coachview.ts (ts/test/coachlive.test.ts)"
     },
     {
      "id": "dashcam_video",
@@ -1462,9 +1462,9 @@
     {
      "id": "driving_hours",
      "leader": "Compliance reports",
-     "lynkomni": "Not yet: driving hours and rest for each country's pack, certified logbooks only through a certified partner",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Driving, breaks and rest against the organisation's own approved rule, made stricter by a country's confirmed one; never an invented legal limit",
+     "built": true,
+     "where": "ts/src/coachlive.ts and ts/src/coachview.ts (ts/test/coachlive.test.ts); a certified logbook waits for a certified partner"
     },
     {
      "id": "open_platform",

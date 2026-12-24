@@ -331,8 +331,14 @@
    "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
   },
   "lynkmotion_land": {
-   "built": [],
-   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+   "built": [
+    {
+     "way": "send_and_export",
+     "file": "ts/src/officeview.ts",
+     "marker": "this.outRow(page, this.dv.draw(page))"
+    }
+   ],
+   "rest_with": "its remaining ways (several at once, paste, file import with column matching, remembered choices, copy, templates, many at once, quick create, keys, scanning, LynkAssist drafts) arrive in its home build section's real-use change"
   },
   "lynkmotion_sea": {
    "built": [],

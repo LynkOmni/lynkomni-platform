@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "a86e80e6e2c8e44726102cd744f04fea6a2638bf885c75ad7f9b16a475d2fc10",
+ "source_sha256": "6b0853ade71b4ad12c3fd5c45f9c573f057461ea9b6b65a3d050b0cec6c804b4",
  "texts": {
   "account": "Налог",
   "active": "Активно",
@@ -261,6 +261,7 @@
   "it_directory": "Списак купаца",
   "it_documents": "Документи и потписивање",
   "it_drafts": "Нацрти",
+  "it_driving": "Безбедна вожња",
   "it_evidence_packs": "Пакети доказа",
   "it_expenses": "Трошкови",
   "it_export": "Извоз",
