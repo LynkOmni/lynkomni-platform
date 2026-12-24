@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "bn",
+ "native": "বাংলা",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "অ্যালার্ম",
+  "gwl_k_crash": "সংঘর্ষ",
+  "gwl_k_custody": "ভাঙা সিল",
+  "gwl_k_other": "অ্যালার্ম",
+  "gwl_k_tamper": "কারসাজি",
+  "gwl_k_theft": "সম্ভাব্য চুরি",
+  "gwl_k_urgent": "জরুরি: নিয়ন্ত্রণ কক্ষ দরকার",
+  "gwl_more": "আরও অ্যালার্ম: {n}",
+  "gwl_n_taken": "দেখা হচ্ছে: {n}",
+  "gwl_n_waiting": "অপেক্ষায়: {n}",
+  "gwl_nobody": "এখনও কেউ নেয়নি",
+  "gwl_old": "হালনাগাদ নয়। শেষ খবর {time}-এ।",
+  "gwl_quiet": "কোনো খোলা অ্যালার্ম নেই",
+  "gwl_rule": "অ্যালার্ম কখনও অভিযোগ নয়।",
+  "gwl_since": "{time} থেকে",
+  "gwl_taken": "দেখা হচ্ছে",
+  "gwl_truck": "ট্রাক {n}",
+  "gwl_van": "ভ্যান {n}",
+  "title": "LynkSentry নজরদারি দেয়াল"
+ }
+}

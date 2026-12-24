@@ -491,6 +491,7 @@
   "browser-frame": "page",
   "website": "page",
   "motion-driver-phone": "device",
+  "guard-monitoring-wall": "device",
   "guard-gate-post": "device",
   "motion-map": "device",
   "motion-tracker-phone": "device",

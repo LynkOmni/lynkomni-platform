@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "qu",
+ "native": "Runasimi",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Alarmakuna",
+  "gwl_k_crash": "Tupanakuy",
+  "gwl_k_custody": "P'akisqa sillu",
+  "gwl_k_other": "Alarma",
+  "gwl_k_tamper": "Llamiykusqa",
+  "gwl_k_theft": "Suwakuychá",
+  "gwl_k_urgent": "Utqaylla: control wasi necesitakun",
+  "gwl_more": "Aswan alarmakuna: {n}",
+  "gwl_n_taken": "Ruwakuchkanña: {n}",
+  "gwl_n_waiting": "Suyachkan: {n}",
+  "gwl_nobody": "Manaraqmi pipas hapinchu",
+  "gwl_old": "Manam kunan pachamantachu. Qhipa willakuy {time} pachapi.",
+  "gwl_quiet": "Mana kichasqa alarma kanchu",
+  "gwl_rule": "Alarmaqa manam hayk'appas tumpaychu.",
+  "gwl_since": "{time} pachamanta",
+  "gwl_taken": "Ruwakuchkanña",
+  "gwl_truck": "Hatun carro {n}",
+  "gwl_van": "Huch'uy carro {n}",
+  "title": "LynkSentry qhawana pirqa"
+ }
+}

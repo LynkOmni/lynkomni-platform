@@ -34,6 +34,11 @@ def problems(r):
     s = r["safe_stop"]
     if s["ask"] != ["owner"] or not {"vessel", "aircraft", "drone"}.isdisjoint(s["kinds"]):
         out.append("only the owner asks for a safe stop, and never for anything on water or in the air")
+    if "sos" not in r["wall"]["private"]:
+        out.append("the wall never shows that someone called for help")
+    for w in ("never a person's name, a place or a note", "duress alert is never on it", "must never look calm", "never silenced"):
+        if w not in r["wall"]["rule"]:
+            out.append(f"the wall rule says: {w}")
     ga = r["gate"]
     if not set(ga["plan"]) | set(ga["allow"]) <= {"owner", "manager"} or not set(ga["never"]) <= set(ga["problems"]) or "theft_mode" not in ga["never"]:
         out.append("only the owner or a manager gives or overrides a pass, and nobody overrides theft mode at the gate")

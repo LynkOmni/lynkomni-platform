@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "bg",
+ "native": "Български",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Аларми",
+  "gwl_k_crash": "Сблъсък",
+  "gwl_k_custody": "Счупена пломба",
+  "gwl_k_other": "Аларма",
+  "gwl_k_tamper": "Намеса",
+  "gwl_k_theft": "Възможна кражба",
+  "gwl_k_urgent": "Спешно: нужна е контролната зала",
+  "gwl_more": "Още аларми: {n}",
+  "gwl_n_taken": "В обработка: {n}",
+  "gwl_n_waiting": "Чакащи: {n}",
+  "gwl_nobody": "Все още никой не го е поел",
+  "gwl_old": "Не е актуално. Последни новини в {time}.",
+  "gwl_quiet": "Няма отворени аларми",
+  "gwl_rule": "Алармата никога не е обвинение.",
+  "gwl_since": "От {time}",
+  "gwl_taken": "В обработка",
+  "gwl_truck": "Камион {n}",
+  "gwl_van": "Бус {n}",
+  "title": "Стена за наблюдение LynkSentry"
+ }
+}

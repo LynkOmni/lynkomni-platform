@@ -1,0 +1,29 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ckb",
+ "native": "کوردی",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "ئاگادارکردنەوەکان",
+  "gwl_k_crash": "پێکدادان",
+  "gwl_k_custody": "مۆری شکاو",
+  "gwl_k_other": "ئاگادارکردنەوە",
+  "gwl_k_tamper": "دەستکاریکردن",
+  "gwl_k_theft": "لەوانەیە دزی بێت",
+  "gwl_k_urgent": "بەپەلە: ژووری کۆنترۆڵ پێویستە",
+  "gwl_more": "ئاگادارکردنەوەی تر: {n}",
+  "gwl_n_taken": "لە چارەسەردایە: {n}",
+  "gwl_n_waiting": "لە چاوەڕوانیدا: {n}",
+  "gwl_nobody": "هێشتا کەس وەری نەگرتووە",
+  "gwl_old": "نوێ نییە. دوا هەواڵ لە {time}.",
+  "gwl_quiet": "هیچ ئاگادارکردنەوەیەکی کراوە نییە",
+  "gwl_rule": "ئاگادارکردنەوە هەرگیز تۆمەت نییە.",
+  "gwl_since": "لە {time} ـەوە",
+  "gwl_taken": "لە چارەسەردایە",
+  "gwl_truck": "بارهەڵگر {n}",
+  "gwl_van": "ڤان {n}",
+  "title": "دیواری چاودێری LynkSentry"
+ }
+}

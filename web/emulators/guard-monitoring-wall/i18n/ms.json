@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ms",
+ "native": "Bahasa Melayu",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Penggera",
+  "gwl_k_crash": "Perlanggaran",
+  "gwl_k_custody": "Meterai pecah",
+  "gwl_k_other": "Penggera",
+  "gwl_k_tamper": "Diusik",
+  "gwl_k_theft": "Kemungkinan kecurian",
+  "gwl_k_urgent": "Segera: bilik kawalan diperlukan",
+  "gwl_more": "Penggera lain: {n}",
+  "gwl_n_taken": "Sedang diuruskan: {n}",
+  "gwl_n_waiting": "Menunggu: {n}",
+  "gwl_nobody": "Belum ada sesiapa mengambilnya",
+  "gwl_old": "Tidak terkini. Berita terakhir pada {time}.",
+  "gwl_quiet": "Tiada penggera terbuka",
+  "gwl_rule": "Penggera tidak sekali-kali satu tuduhan.",
+  "gwl_since": "Sejak {time}",
+  "gwl_taken": "Sedang diuruskan",
+  "gwl_truck": "Lori {n}",
+  "gwl_van": "Van {n}",
+  "title": "Dinding pemantauan LynkSentry"
+ }
+}

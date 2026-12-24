@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "th",
+ "native": "ไทย",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "สัญญาณเตือน",
+  "gwl_k_crash": "การชน",
+  "gwl_k_custody": "ซีลถูกทำลาย",
+  "gwl_k_other": "สัญญาณเตือน",
+  "gwl_k_tamper": "ถูกงัดแงะ",
+  "gwl_k_theft": "อาจถูกขโมย",
+  "gwl_k_urgent": "ด่วน: ต้องการห้องควบคุม",
+  "gwl_more": "สัญญาณเตือนอื่น: {n}",
+  "gwl_n_taken": "กำลังดูแล: {n}",
+  "gwl_n_waiting": "รออยู่: {n}",
+  "gwl_nobody": "ยังไม่มีใครรับเรื่อง",
+  "gwl_old": "ข้อมูลไม่เป็นปัจจุบัน ข่าวล่าสุดเมื่อ {time}",
+  "gwl_quiet": "ไม่มีสัญญาณเตือนค้างอยู่",
+  "gwl_rule": "สัญญาณเตือนไม่ใช่การกล่าวหา",
+  "gwl_since": "ตั้งแต่ {time}",
+  "gwl_taken": "กำลังดูแล",
+  "gwl_truck": "รถบรรทุก {n}",
+  "gwl_van": "รถตู้ {n}",
+  "title": "ผนังเฝ้าระวัง LynkSentry"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nl",
+ "native": "Nederlands",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Alarmen",
+  "gwl_k_crash": "Botsing",
+  "gwl_k_custody": "Verbroken zegel",
+  "gwl_k_other": "Alarm",
+  "gwl_k_tamper": "Sabotage",
+  "gwl_k_theft": "Mogelijke diefstal",
+  "gwl_k_urgent": "Dringend: meldkamer nodig",
+  "gwl_more": "Meer alarmen: {n}",
+  "gwl_n_taken": "In behandeling: {n}",
+  "gwl_n_waiting": "Wachtend: {n}",
+  "gwl_nobody": "Nog niemand heeft het",
+  "gwl_old": "Niet actueel. Laatste nieuws om {time}.",
+  "gwl_quiet": "Geen open alarmen",
+  "gwl_rule": "Een alarm is nooit een beschuldiging.",
+  "gwl_since": "Sinds {time}",
+  "gwl_taken": "In behandeling",
+  "gwl_truck": "Vrachtwagen {n}",
+  "gwl_van": "Bestelwagen {n}",
+  "title": "LynkSentry-bewakingswand"
+ }
+}

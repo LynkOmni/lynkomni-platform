@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ta",
+ "native": "தமிழ்",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "எச்சரிக்கைகள்",
+  "gwl_k_crash": "மோதல்",
+  "gwl_k_custody": "உடைந்த முத்திரை",
+  "gwl_k_other": "எச்சரிக்கை",
+  "gwl_k_tamper": "தலையீடு",
+  "gwl_k_theft": "திருட்டாக இருக்கலாம்",
+  "gwl_k_urgent": "அவசரம்: கட்டுப்பாட்டு அறை தேவை",
+  "gwl_more": "மேலும் எச்சரிக்கைகள்: {n}",
+  "gwl_n_taken": "கவனிக்கப்படுகிறது: {n}",
+  "gwl_n_waiting": "காத்திருப்பவை: {n}",
+  "gwl_nobody": "இன்னும் யாரும் எடுக்கவில்லை",
+  "gwl_old": "புதுப்பிக்கப்படவில்லை. கடைசித் தகவல் {time}.",
+  "gwl_quiet": "திறந்த எச்சரிக்கைகள் இல்லை",
+  "gwl_rule": "எச்சரிக்கை ஒருபோதும் குற்றச்சாட்டு அல்ல.",
+  "gwl_since": "{time} முதல்",
+  "gwl_taken": "கவனிக்கப்படுகிறது",
+  "gwl_truck": "லாரி {n}",
+  "gwl_van": "வேன் {n}",
+  "title": "LynkSentry கண்காணிப்புச் சுவர்"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ur",
+ "native": "اردو",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "الارم",
+  "gwl_k_crash": "حادثہ",
+  "gwl_k_custody": "ٹوٹی ہوئی مہر",
+  "gwl_k_other": "الارم",
+  "gwl_k_tamper": "چھیڑ چھاڑ",
+  "gwl_k_theft": "ممکنہ چوری",
+  "gwl_k_urgent": "فوری: کنٹرول روم درکار ہے",
+  "gwl_more": "مزید الارم: {n}",
+  "gwl_n_taken": "زیرِ کارروائی: {n}",
+  "gwl_n_waiting": "منتظر: {n}",
+  "gwl_nobody": "ابھی تک کسی نے نہیں سنبھالا",
+  "gwl_old": "تازہ نہیں۔ آخری خبر {time} پر۔",
+  "gwl_quiet": "کوئی کھلا الارم نہیں",
+  "gwl_rule": "الارم کبھی الزام نہیں ہوتا۔",
+  "gwl_since": "{time} سے",
+  "gwl_taken": "زیرِ کارروائی",
+  "gwl_truck": "ٹرک {n}",
+  "gwl_van": "وین {n}",
+  "title": "LynkSentry نگرانی دیوار"
+ }
+}
