@@ -30,6 +30,8 @@ LOCKED_PRICES = {
     "lynkbet": (0, 7, 19, 45),
     # CHECK UPDATE, owner approved 2026-12-23 (blueprint 117.13): LynkCheck per organisation, outside LynkSuite
     "lynkcheck": (0, 9, 29, 79),
+    # MAP, owner approved and locked 2026-12-24: LynkMap per organisation, free for people, outside LynkSuite
+    "lynkmap": (0, 9, 29, 79),
 }
 # Section 4 part 1b (owner approved 2026-11-18): what each tier includes, every extra, the levels, the fees and the bundles.
 LOCKED_NEW_FAMILIES = {
@@ -69,11 +71,11 @@ LOCKED_SECURITY = {"cctv": ((4, 16, 64, 256), (None, 100, 100, 100), (1, 3, 10, 
                    "fees": {"cctv_all_day_7_days_cents": 200, "cctv_all_day_30_days_cents": 400, "cctv_all_day_90_days_cents": 900,
                             "gate_toll_share_bps": 50, "gate_toll_share_above_bps": 30, "gate_toll_above_usd_per_month": 1_000_000},
                    "discounts": {"cctv_with_gate": 2000, "cctv_with_station_property_school": 1500, "guard_with_cctv_or_gate": 1500, "sector": 3000}}
-LOCKED_API = {"prices": {"tracking_shipment_cents": 1, "geocoding_per_1000_cents": 100, "routing_per_1000_cents": 100,
-                         "routing_25_stops_per_1000_cents": 200, "map_tiles_per_1000_cents": 50, "offline_region_month_cents": 1000,
+LOCKED_API = {"prices": {"tracking_shipment_cents": 1, "geocoding_per_1000_cents": 50, "routing_per_1000_cents": 50,   # MAP, owner approved 2026-12-24
+                         "routing_25_stops_per_1000_cents": 200, "map_tiles_per_1000_cents": 10, "offline_region_month_cents": 1000,
                          "zone_events_per_1000_cents": 100, "lynkstat_queries_per_1000_cents": 100, "lynkassist_requests_per_1000_cents": 200,
                          "translation_per_million_chars_cents": 500},
-              "free_monthly": {"tracked_shipments": 100, "geocoding": 10000, "routing": 10000, "map_tiles": 50000}, "business_discount_bps": 2000}
+              "free_monthly": {"tracked_shipments": 100, "geocoding": 100000, "routing": 100000, "map_tiles": 100000}, "business_discount_bps": 2000}
 
 
 # EMULATOR UPDATE (owner accepted 2026-11-18, blueprint 70.12; pinned in build section 3A): staff emulator slots per tier and the one
@@ -265,6 +267,23 @@ class CheckLock(unittest.TestCase):
     def test_lynkcheck_is_its_own_family_outside_lynksuite_and_never_an_engine(self):
         self.assertIn("lynkcheck", billing.FAMILIES); self.assertNotIn("lynkcheck", billing.SUITE_MEMBERS); self.assertNotIn("lynkcheck", billing.ENGINES)
         self.assertEqual(billing.FAMILIES["lynkcheck"][1], "LynkCheck")
+
+# MAP (owner approved and locked 2026-12-24): what each LynkMap tier includes. None = unlimited.
+LOCKED_MAP = {"map_people": (3, 10, 50, 250), "map_places": (250, 2500, 25000, 250000), "delivery_areas": (1, 25, 500, None), "offline_countries": (0, 1, 5, None)}
+
+
+class MapLock(unittest.TestCase):
+    def test_lynkmap_tiers_are_locked_and_agree_with_the_register(self):
+        F, cur, got = billing.FEATURES["lynkmap"], {}, {k: [] for k in LOCKED_MAP}
+        for d in F:
+            cur.update(d)
+            for k in got:
+                got[k].append(cur[k])
+        self.assertEqual({k: tuple(v) for k, v in got.items()}, LOCKED_MAP)
+        reg = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "map.v1.json"), encoding="utf-8"))
+        self.assertEqual({t: (v["people"], v["places"], v["areas"]) for t, v in reg["plans"].items()}, {t: (LOCKED_MAP["map_people"][i], LOCKED_MAP["map_places"][i], LOCKED_MAP["delivery_areas"][i]) for i, t in enumerate(billing.MT)})
+        self.assertNotIn("lynkmap", billing.SUITE_MEMBERS)
+
 
 # BETTING UPDATE (owner 2026-11-24, blueprint 86): what each LynkBet tier includes, its extras, the bundle and the operator's share.
 LOCKED_BET = {"operators": (1, 3, None, None), "counters": (1, 3, 10, None), "kiosks": (0, 0, 2, 10), "boards": (0, 1, 3, None),

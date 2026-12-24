@@ -326,6 +326,14 @@
    "spoken": "Link Jobs"
   },
   {
+   "id": "map",
+   "name": "LynkMap",
+   "kind": "product",
+   "family": "lynkmap",
+   "icon": "product-map",
+   "spoken": "Link Map"
+  },
+  {
    "id": "trace",
    "name": "LynkTrace",
    "kind": "product",
@@ -610,6 +618,7 @@
   {
    "id": "move",
    "names": [
+    "map",
     "motion",
     "trace",
     "guard",

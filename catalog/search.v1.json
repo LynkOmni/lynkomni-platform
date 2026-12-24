@@ -1608,6 +1608,22 @@
    "langs": "all",
    "build_section": 14,
    "status": "planned"
+  },
+  {
+   "url": "https://lynkomni.com/map",
+   "kind": "product",
+   "title_key": "seo_title_www-map",
+   "description_key": "seo_desc_www-map",
+   "breadcrumb": [
+    "/",
+    "/map"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built",
+   "name": "LynkMap",
+   "plain_key": "nm_map",
+   "old_names": []
   }
  ]
 }
