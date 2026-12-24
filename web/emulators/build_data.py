@@ -9,6 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 import brand, providers, visuals  # noqa: E402
 from services import billing, translation  # noqa: E402
+from core import build_sections  # noqa: E402
 from core.money import CURRENCIES, USD_RATES  # noqa: E402
 
 SAMPLE = "XX"                                     # the neutral sample pack: the emulator opens on it, never on a real country (Step 0, blueprint 42 A)
@@ -583,7 +584,7 @@ def site():
         fam = p["family"]
         full, short, tiers, prices = billing.FAMILIES[fam][:4]
         out.append({"family": fam, "name": short, "page": p["page"], "group": group_of.get(fam, ""), "tiers": list(tiers),
-                    "cents": [int(Decimal(str(x)) * 100) for x in prices], "gate": reg["gates"].get(fam),
+                    "cents": [int(Decimal(str(x)) * 100) for x in prices], "gate": reg["gates"].get(fam), **({} if build_sections.built(fam) else {"soon": True}),
                     "picture": {th: svg(visuals.get(p["illustration"], th).path) for th in ("light", "dark")}})
         if fam in reg.get("placeholder_prices", {}).get("families", []):
             out[-1]["placeholder"] = True

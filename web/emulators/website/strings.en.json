@@ -451,7 +451,7 @@
  "ws_br_v4": "Honest: we never promise what we can't prove, and we always say what we cannot do.",
  "ws_br_v5": "Global: every word works in every country and translates cleanly into every language LynkOmni offers.",
  "ws_rm_title": "What works today and what is coming",
- "ws_rm_lead": "Many services work in every country today. Others open in each country when their licensed partner is signed there.",
+ "ws_rm_lead": "Many services work in every country today. Others open in each country as soon as they are ready there.",
  "ws_rm_now": "Works in your country",
  "ws_rm_idea": "Have an idea? Tell us on the ideas board.",
  "ws_br_nav": "Brand Kit",
@@ -730,7 +730,7 @@
  "ws_av_title": "Where LynkOmni Works",
  "ws_av_here": "{n} of {total} products work in {country} today",
  "ws_av_every": "Works in every country",
- "ws_av_note": "The rest switch on by themselves when their partner is signed.",
+ "ws_av_note": "The rest open by themselves as soon as they are ready.",
  "ws_pp_title": "{name}: Plans and Prices",
  "ws_pp_lead": "What each plan of {name} costs and what it gives you.",
  "ws_ft_lead": "In {name} ({plain}), plan by plan.",
@@ -1211,10 +1211,10 @@
  "ws_mv_street": "Street",
  "ws_mv_unknown": "Not confirmed for this country yet: emergency numbers, speed limits, tolls and tracking rules. LynkMap shows them only after they are checked, and never guesses.",
  "ws_mv_drawn": "Maps inside buildings",
- "ws_mv_lead": "Some parts of the map work everywhere. Others open country by country.",
+ "ws_mv_lead": "See what is ready in your country.",
  "ws_mv_nav": "What the map covers",
  "ws_mv_roads": "Main roads and large towns",
  "ws_mv_traffic": "Live traffic",
  "seo_title_www-map-coverage": "What the map covers",
- "seo_desc_www-map-coverage": "Some parts of the map work everywhere. Others open country by country."
+ "seo_desc_www-map-coverage": "See what is ready in your country."
 }

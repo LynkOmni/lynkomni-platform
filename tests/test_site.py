@@ -71,5 +71,14 @@ class Site(unittest.TestCase):
         self.assertNotIn("parseFloat", SRC)
 
 
+    def test_a_product_still_being_built_is_never_shown_as_working(self):
+        """Lynk Build M, 24 December 2026: the Availability page said LynkCCTV and others worked in every country before they were built."""
+        from core import build_sections as B
+        homes = json.load(open(os.path.join(ROOT, "catalog", "universal.v1.json"), encoding="utf-8"))["home_sections"]
+        soon = {p["family"] for p in build_data.site()["site"]["products"] if p.get("soon")}
+        self.assertEqual(soon, {f for f in homes if f not in ("lynkcheckout", "lynkmpay", "lynkrecover") and homes[f] != "14" and B.status(homes[f]) != "locked"})
+        self.assertFalse(soon & {"lynkpos", "lynkacc", "lynkcrm", "lynkfiles"}); self.assertIn("lynkcctv", soon)
+
+
 if __name__ == "__main__":
     unittest.main()

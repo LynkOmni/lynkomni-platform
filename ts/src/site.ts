@@ -40,7 +40,7 @@ export const SITE_NAME_INFO = NAME_INFO_KEYS;
 
 type T = (k: string, vars?: Record<string, string | number>) => string;
 export interface SearchPageLite { url: string; kind: string; title_key: string; description_key: string; breadcrumb: string[]; langs: "all" | string[] }
-export interface SiteProduct { family: string; name: string; page: string; group: string; tiers: string[]; cents: number[]; gate: string | null; picture: { light: string; dark: string };
+export interface SiteProduct { /** still being built (core/build_sections.py built): never shown as working */ soon?: boolean; family: string; name: string; page: string; group: string; tiers: string[]; cents: number[]; gate: string | null; picture: { light: string; dark: string };
   /** What each plan gives (billing FEATURES, each tier its own additions); present only once every feature of the product has words. */
   features?: TierFeatures[];
   /** Prices and limits are placeholders until the licensed partner is signed (catalog/site.v1.json placeholder_prices); said in the
@@ -126,7 +126,7 @@ export const pageAt = (d: SiteData, path: string): SearchPageLite | undefined =>
 /** The Lynk name that carries a product's plain word, description and mark (LynkMotion's three products share one name). */
 const nameOf = (p: SiteProduct): string => forFamily(p.family) ?? p.name;
 /** True when the product works in this country: every product without a gate, and a regulated one once its partner is signed. */
-export const isOpen = (d: SiteData, p: SiteProduct, country: string): boolean => !p.gate || (d.open[country] ?? []).includes(p.gate);
+export const isOpen = (d: SiteData, p: SiteProduct, country: string): boolean => !p.soon && (!p.gate || (d.open[country] ?? []).includes(p.gate));
 const siteGroupOf = (d: SiteData, id: string): SiteProduct[] => (d.groups.find((g) => g.id === id)?.families ?? []).map((f) => d.products.find((p) => p.family === f)).filter((p): p is SiteProduct => Boolean(p));
 /** How tall a group card's heading and padding are, counted in product rows, when the groups are shared out over the columns. */
 const GROUP_HEAD = 1.76;
@@ -656,12 +656,12 @@ export function checkCoverageHtml(d: SiteData, L: SiteLook): string {
 const MV_NOW: readonly string[] = ["coords", "places"];
 const MV_LATER: readonly string[] = ["roads", "street", "offline", "traffic", "satellite", "drawn"];
 export function mapCoverageHtml(d: SiteData, L: SiteLook): string {
-  const t = L.t, m = d.map, c = L.country;
+  const t = L.t, m = d.map, c = L.country, lynkmap = d.products.find((p) => p.family === "lynkmap"), ready = lynkmap ? isOpen(d, lynkmap, c) : false;
   const row = (id: string, ok: boolean): string => `<li class="ws-panel ws-contact ws-wkrow" data-label="${esc(t(`ws_mv_${id}`))}"><h3>${esc(t(`ws_mv_${id}`))}</h3><p class="${ok ? "ws-wkok" : "ws-wkno"}">${L.icon(ok ? "ui-check" : "ui-info")}<span>${esc(t(ok ? "ws_av_every" : "ws_coming"))}</span></p></li>`;
-  const list = menuOrder([...MV_NOW.map((id) => ({ id, label: t(`ws_mv_${id}`), ok: true })), ...MV_LATER.map((id) => ({ id, label: t(`ws_mv_${id}`), ok: false }))], L.lang).map((x) => row(x.id, x.ok)).join("");
+  const list = menuOrder([...MV_NOW.map((id) => ({ id, label: t(`ws_mv_${id}`), ok: ready })), ...MV_LATER.map((id) => ({ id, label: t(`ws_mv_${id}`), ok: false }))], L.lang).map((x) => row(x.id, x.ok)).join("");
   const power = m?.power[c], ride = m?.shared[c], fact = (k: string, v: string): string => `<div><dt>${esc(t(k))}</dt><dd>${v}</dd></div>`;
   const facts = m && c !== "XX" ? `<article class="ws-panel ws-vt ws-mvfacts"><h2>${esc(L.countryName ?? c)}</h2><dl>${fact("ws_mv_side", esc(t(m.left.includes(c) ? "ws_mv_left" : "ws_mv_right")))}${fact("ws_mv_signs", esc(t(m.mph.includes(c) ? "ws_mv_mi" : "ws_mv_km")))}${power ? fact("ws_mv_power", `<bdi>${esc(`${power[0].join(", ")} · ${power[1]} V · ${power[2].join(" / ")} Hz`)}</bdi>`) : ""}${ride?.length ? fact("ws_mv_ride", `<bdi>${esc(ride.join(", "))}</bdi>`) : ""}</dl><p class="ws-soon">${L.icon("ui-info")}<span>${esc(t("ws_mv_unknown"))}</span></p></article>` : "";
-  return plainHero(L, [["/", t("ws_home")], ["/map", d.products.find((p) => p.family === "lynkmap")?.name ?? ""], ["/map/coverage", t("ws_mv_nav")]], t("ws_mv_nav"), t("ws_mv_nav"), t("ws_mv_lead"))
+  return plainHero(L, [["/", t("ws_home")], ["/map", lynkmap?.name ?? ""], ["/map/coverage", t("ws_mv_nav")]], t("ws_mv_nav"), t("ws_mv_nav"), t("ws_mv_lead"))
     + reveal(`${facts}<ul class="ws-dlcards ws-trlist ws-wklist" data-order="alpha" data-find="off" data-menu="web:map-coverage">${list}</ul>${m ? `<p class="ws-pfnote"><bdi>${esc(m.credit)}</bdi></p>` : ""}`)
     + reveal(moreList(L, "web:map-more", [["/availability", t("ws_av_nav")], ["/check/coverage", t("ws_cv_nav")]]));
 }
@@ -783,7 +783,7 @@ export function availabilityHtml(d: SiteData, L: SiteLook): string {
   const rows = menuOrder(d.products.map((p) => ({ id: p.family, label: p.name, p })), L.lang).map(({ p }) => { const ok = isOpen(d, p, L.country);
     return `<li class="ws-panel ws-contact ws-wkrow" data-label="${esc(p.name)}"><h3>${link(p.page, esc(p.name))}</h3><p class="${ok ? "ws-wkok" : "ws-wkno"}">${L.icon(ok ? "ui-check" : "ui-info")}<span>${esc(t(ok ? (p.gate ? "ws_rm_now" : "ws_av_every") : "ws_coming"))}</span></p></li>`; }).join("");
   return plainHero(L, [["/", t("ws_home")], ["/availability", t("ws_av_nav")]], t("ws_av_nav"), t("ws_av_title"), t("ws_rm_lead"))
-    + reveal(`<h2 class="ws-wkh">${esc(L.country === "XX" ? t("ws_av_here_all", { n: num(d.products.filter((p) => !p.gate).length, L.locale), total: num(d.products.length, L.locale) }) : t("ws_av_here", { n: num(on, L.locale), total: num(d.products.length, L.locale), country: L.countryName ?? L.country }))}</h2><ul class="ws-dlcards ws-trlist ws-wklist" data-order="alpha" data-find="off" data-menu="web:availability">${rows}</ul><p class="ws-solopen">${esc(t("ws_av_note"))}</p>${moreList(L, "web:availability-more", [["/roadmap", t("ws_rm_nav")], ["/pricing", t("ws_pricing")]])}`);
+    + reveal(`<h2 class="ws-wkh">${esc(L.country === "XX" ? t("ws_av_here_all", { n: num(d.products.filter((p) => !p.gate && !p.soon).length, L.locale), total: num(d.products.length, L.locale) }) : t("ws_av_here", { n: num(on, L.locale), total: num(d.products.length, L.locale), country: L.countryName ?? L.country }))}</h2><ul class="ws-dlcards ws-trlist ws-wklist" data-order="alpha" data-find="off" data-menu="web:availability">${rows}</ul><p class="ws-solopen">${esc(t("ws_av_note"))}</p>${moreList(L, "web:availability-more", [["/roadmap", t("ws_rm_nav")], ["/pricing", t("ws_pricing")]])}`);
 }
 /** The free tools (110.9, LynkReach): the QR code maker, the margin calculator and the loan calculator. Each works on the visitor's
  *  own device from what they typed when they pressed the button; nothing is kept or sent. */
