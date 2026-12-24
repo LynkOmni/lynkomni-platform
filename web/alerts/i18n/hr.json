@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "Prihvaćam",
   "al_again": "Nema vijesti: {name}. Pozivamo ponovno.",
@@ -22,6 +22,8 @@
   "al_help": "{name}: potrebna pomoć",
   "al_help_act": "Trebam pomoć",
   "al_need_note": "Prvo napišite što je učinjeno.",
+  "al_needs_now": "{name}: netko je potreban sada",
+  "al_needs_soon": "{name}: netko je potreban vrlo brzo",
   "al_note": "Napomena",
   "al_often": "Često bez odgovora na prvi poziv",
   "al_overdue": "Kasni",

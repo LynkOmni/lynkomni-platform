@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "引き受けます",
   "al_again": "{name}さんから連絡がありません。もう一度呼び出しています。",
@@ -22,6 +22,8 @@
   "al_help": "{name}さんが助けを求めています",
   "al_help_act": "助けが必要です",
   "al_need_note": "先に何をしたかを書いてください。",
+  "al_needs_now": "{name}：今すぐ誰かが必要です",
+  "al_needs_soon": "{name}：もうすぐ誰かが必要です",
   "al_note": "注記",
   "al_often": "最初の呼び出しで応答がないことが多いもの",
   "al_overdue": "期限切れ",

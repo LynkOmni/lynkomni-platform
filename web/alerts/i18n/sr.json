@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "Прихватам",
   "al_again": "Нема вести: {name}. Позивамо поново.",
@@ -22,6 +22,8 @@
   "al_help": "{name}: потребна помоћ",
   "al_help_act": "Треба ми помоћ",
   "al_need_note": "Прво напишите шта је урађено.",
+  "al_needs_now": "{name}: неко је потребан сада",
+  "al_needs_soon": "{name}: неко је потребан врло брзо",
   "al_note": "Напомена",
   "al_often": "Често без одговора на први позив",
   "al_overdue": "Касни",

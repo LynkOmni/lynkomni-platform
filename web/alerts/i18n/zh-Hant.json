@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "我接受",
   "al_again": "沒有{name}的消息。正在再次呼叫。",
@@ -22,6 +22,8 @@
   "al_help": "{name}需要協助",
   "al_help_act": "我需要協助",
   "al_need_note": "請先寫下做了什麼。",
+  "al_needs_now": "{name}現在需要有人",
+  "al_needs_soon": "{name}很快需要有人",
   "al_note": "提示",
   "al_often": "首次呼叫常無人回應",
   "al_overdue": "已逾期",

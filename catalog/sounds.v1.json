@@ -56,6 +56,7 @@
         "motion-hangar",
         "health-clinic",
         "health-pharmacy",
+        "health-ward",
         "health-laboratory"
       ],
       "switch": "Device settings: Key tones on or off, Vibration on or off, Volume low, medium or high",
@@ -90,6 +91,7 @@
         "motion-hangar",
         "health-clinic",
         "health-pharmacy",
+        "health-ward",
         "health-laboratory"
       ],
       "switch": "Device settings: Key tones; the manager chooses per-key or same tone",
@@ -248,7 +250,8 @@
       "what": "LIVE ALERTS on the health tablets: a patient who needs someone now, when it comes and again at each call until somebody is on the way; never in the quiet duress view",
       "emulators": [
         "health-clinic",
-        "health-laboratory"
+        "health-laboratory",
+        "health-ward"
       ],
       "switch": "Volume only (Sounds and vibration: low, medium or high); a safety alert always sounds",
       "controls": "manager",

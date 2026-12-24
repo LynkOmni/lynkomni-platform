@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "אני מקבל",
   "al_again": "אין חדש: {name}. קוראים שוב.",
@@ -22,6 +22,8 @@
   "al_help": "נדרשת עזרה: {name}",
   "al_help_act": "אני צריך עזרה",
   "al_need_note": "כתבו קודם מה נעשה.",
+  "al_needs_now": "נדרש מישהו עכשיו: {name}",
+  "al_needs_soon": "נדרש מישהו בקרוב מאוד: {name}",
   "al_note": "הערה",
   "al_often": "לעיתים קרובות אין מענה בקריאה הראשונה",
   "al_overdue": "באיחור",

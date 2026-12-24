@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "እቀበላለሁ",
   "al_again": "ከ{name} ምንም ዜና የለም። እንደገና እየተጠሩ ነው።",
@@ -22,6 +22,8 @@
   "al_help": "{name} እርዳታ ይፈልጋሉ",
   "al_help_act": "እርዳታ እፈልጋለሁ",
   "al_need_note": "መጀመሪያ ምን እንደተደረገ ይጻፉ።",
+  "al_needs_now": "{name} አሁን ሰው ያስፈልጋቸዋል",
+  "al_needs_soon": "{name} በጣም በቅርቡ ሰው ያስፈልጋቸዋል",
   "al_note": "ማስታወሻ",
   "al_often": "ብዙ ጊዜ በመጀመሪያው ጥሪ መልስ አያገኝም",
   "al_overdue": "ዘግይቷል",

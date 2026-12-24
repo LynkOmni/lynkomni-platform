@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "Ngiyamukela",
   "al_again": "Azikho izindaba ezivela ku-{name}. Kubizwa futhi.",
@@ -22,6 +22,8 @@
   "al_help": "U-{name} udinga usizo",
   "al_help_act": "Ngidinga usizo",
   "al_need_note": "Qala ubhale okwenziwe.",
+  "al_needs_now": "U-{name} udinga umuntu manje",
+  "al_needs_soon": "U-{name} udinga umuntu maduze",
   "al_note": "Inothi",
   "al_often": "Kaningi akuphendulwa ocingweni lokuqala",
   "al_overdue": "Kudlulelwe isikhathi",

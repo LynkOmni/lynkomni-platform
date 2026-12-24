@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "Принимаю",
   "al_again": "Нет вестей: {name}. Вызываем снова.",
@@ -22,6 +22,8 @@
   "al_help": "{name}: нужна помощь",
   "al_help_act": "Мне нужна помощь",
   "al_need_note": "Сначала напишите, что сделано.",
+  "al_needs_now": "{name}: нужен кто-то сейчас",
+  "al_needs_soon": "{name}: нужен кто-то очень скоро",
   "al_note": "Примечание",
   "al_often": "Часто без ответа на первый вызов",
   "al_overdue": "Просрочено",

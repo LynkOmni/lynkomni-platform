@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "Δέχομαι",
   "al_again": "Κανένα νέο: {name}. Νέα κλήση.",
@@ -22,6 +22,8 @@
   "al_help": "Χρειάζεται βοήθεια: {name}",
   "al_help_act": "Χρειάζομαι βοήθεια",
   "al_need_note": "Γράψτε πρώτα τι έγινε.",
+  "al_needs_now": "{name}: χρειάζεται κάποιον τώρα",
+  "al_needs_soon": "{name}: χρειάζεται κάποιον πολύ σύντομα",
   "al_note": "Σημείωση",
   "al_often": "Συχνά χωρίς απάντηση στην πρώτη κλήση",
   "al_overdue": "Εκπρόθεσμη",

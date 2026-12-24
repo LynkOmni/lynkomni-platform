@@ -2,7 +2,7 @@
  *  clinicians and only told to the others. The rules are LiveMed.dangerous and LiveMed.answer (ts/src/medcare.ts). */
 import { alertListHtml, alertRead } from "./alertcard.js";
 import type { AlertCard } from "./alertcard.js";
-import type { LiveMed, MedOrder } from "./medcare.js";
+import type { LiveMed, MedOrder, MedR } from "./medcare.js";
 import type { AlertDo } from "./alerts.js";
 
 /** What the person is doing on a card now: writing what was done, or choosing who takes over. */
@@ -14,7 +14,9 @@ export function medAlertCards(m: LiveMed, h: MedAlertHost): AlertCard[] {
 }
 export const medAlertsHtml = (m: LiveMed, h: MedAlertHost): string => alertListHtml(h.t, medAlertCards(m, h), h.num);
 /** Handles a card's button. null: it was not an alert's. Otherwise the box to show next, and whether something was written down. */
-export function medAlertAct(m: LiveMed, me: string, act: string, typed: string): { box: MedAlertBox | null; wrote: boolean } | null {
+/** Whatever keeps the alert: a result (LiveMed) or a patient on the ward (LiveWard). */
+export interface MedAnswers { answer(by: string, id: string, what: AlertDo, o?: { to?: string; text?: string }): MedR }
+export function medAlertAct(m: MedAnswers, me: string, act: string, typed: string): { box: MedAlertBox | null; wrote: boolean } | null {
   const a = alertRead(act); if (!a) return null;
   if (a.what === "done" || a.what === "pass") { if (a.what === "done") m.answer(me, a.id, "seen"); return { box: { id: a.id, what: a.what, missing: false }, wrote: false }; }
   if (a.what === "shut") return { box: null, wrote: false };

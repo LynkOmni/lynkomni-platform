@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "Tôi nhận",
   "al_again": "Chưa có tin từ {name}. Đang gọi lại.",
@@ -22,6 +22,8 @@
   "al_help": "{name} cần giúp đỡ",
   "al_help_act": "Tôi cần giúp đỡ",
   "al_need_note": "Hãy viết đã làm gì trước.",
+  "al_needs_now": "{name} cần có người ngay bây giờ",
+  "al_needs_soon": "{name} cần có người rất sớm",
   "al_note": "Ghi chú",
   "al_often": "Thường không có ai trả lời ở lần gọi đầu",
   "al_overdue": "Quá hạn",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "Ou te talia",
   "al_again": "Leai se tala mai ia {name}. Ua toe valaʻau.",
@@ -22,6 +22,8 @@
   "al_help": "E manaʻomia e {name} se fesoasoani",
   "al_help_act": "Ou te manaʻomia se fesoasoani",
   "al_need_note": "Tusi muamua le mea na fai.",
+  "al_needs_now": "E manaʻomia e {name} se tagata nei",
+  "al_needs_soon": "E manaʻomia vave e {name} se tagata",
   "al_note": "Faʻamatalaga taua",
   "al_often": "E masani ona lē talia i le uluaʻi valaʻau",
   "al_overdue": "Ua tuai",

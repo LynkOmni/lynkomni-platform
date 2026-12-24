@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "Ninakubali",
   "al_again": "Hakuna habari kutoka kwa {name}. Tunaita tena.",
@@ -22,6 +22,8 @@
   "al_help": "{name} anahitaji msaada",
   "al_help_act": "Nahitaji msaada",
   "al_need_note": "Andika kwanza kilichofanyika.",
+  "al_needs_now": "{name} anahitaji mtu sasa",
+  "al_needs_soon": "{name} anahitaji mtu hivi karibuni sana",
   "al_note": "Dokezo",
   "al_often": "Mara nyingi haijibiwi mwito wa kwanza",
   "al_overdue": "Imechelewa",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "Accept",
   "al_again": "Nicio veste de la {name}. Se apelează din nou.",
@@ -22,6 +22,8 @@
   "al_help": "{name} are nevoie de ajutor",
   "al_help_act": "Am nevoie de ajutor",
   "al_need_note": "Scrieți mai întâi ce s-a făcut.",
+  "al_needs_now": "{name} are nevoie de cineva acum",
+  "al_needs_soon": "{name} are nevoie de cineva foarte curând",
   "al_note": "Notă",
   "al_often": "Adesea fără răspuns la primul apel",
   "al_overdue": "Întârziat",

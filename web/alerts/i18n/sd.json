@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "مان قبول ڪريان ٿو",
   "al_again": "{name} کان ڪا خبر ناهي. ٻيهر سڏيو پيو وڃي.",
@@ -22,6 +22,8 @@
   "al_help": "{name} کي مدد گهرجي",
   "al_help_act": "مون کي مدد گهرجي",
   "al_need_note": "پهرين لکو ته ڇا ڪيو ويو.",
+  "al_needs_now": "{name} کي هاڻي ڪنهن جي ضرورت آهي",
+  "al_needs_soon": "{name} کي تمام جلد ڪنهن جي ضرورت آهي",
   "al_note": "نوٽ",
   "al_often": "اڪثر پهرين سڏ تي جواب نٿو ملي",
   "al_overdue": "دير ۾",

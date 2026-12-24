@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "Chaskini",
   "al_again": "{name} mana willakunchu. Yapamanta waqyachkanku.",
@@ -22,6 +22,8 @@
   "al_help": "{name} yanapayta munan",
   "al_help_act": "Yanapayta munani",
   "al_need_note": "Ñawpaqta qillqay ima ruwasqata.",
+  "al_needs_now": "{name} kunan pillatapas munan",
+  "al_needs_soon": "{name} ancha utqaylla pillatapas munan",
   "al_note": "Yuyarina",
   "al_often": "Sapa kuti ñawpaq waqyaypi mana kutichisqachu",
   "al_overdue": "Qhipa pacha",

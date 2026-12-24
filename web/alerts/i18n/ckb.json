@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "قبووڵی دەکەم",
   "al_again": "هیچ هەواڵێک لە {name} نییە. دووبارە بانگ دەکرێت.",
@@ -22,6 +22,8 @@
   "al_help": "{name} پێویستی بە یارمەتییە",
   "al_help_act": "پێویستم بە یارمەتییە",
   "al_need_note": "سەرەتا بنووسە چی کرا.",
+  "al_needs_now": "{name} ئێستا پێویستی بە کەسێکە",
+  "al_needs_soon": "{name} زۆر بەم زووانە پێویستی بە کەسێکە",
   "al_note": "تێبینی",
   "al_often": "زۆرجار لە یەکەم بانگدا وەڵام نادرێتەوە",
   "al_overdue": "دواکەوتوو",

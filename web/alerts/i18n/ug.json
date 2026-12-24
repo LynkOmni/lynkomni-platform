@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "قوبۇل قىلىمەن",
   "al_again": "{name} دىن خەۋەر يوق. قايتا چاقىرىلىۋاتىدۇ.",
@@ -22,6 +22,8 @@
   "al_help": "{name} غا ياردەم كېرەك",
   "al_help_act": "ماڭا ياردەم كېرەك",
   "al_need_note": "ئالدى بىلەن نېمە قىلىنغانلىقىنى يېزىڭ.",
+  "al_needs_now": "{name} غا ھازىر ئادەم كېرەك",
+  "al_needs_soon": "{name} غا ناھايىتى تېزلا ئادەم كېرەك",
   "al_note": "ئەسكەرتىش",
   "al_often": "كۆپىنچە بىرىنچى چاقىرىقتا جاۋاب يوق",
   "al_overdue": "ۋاقتى ئۆتكەن",

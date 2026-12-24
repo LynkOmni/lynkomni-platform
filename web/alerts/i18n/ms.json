@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "Saya terima",
   "al_again": "Tiada berita daripada {name}. Memanggil lagi.",
@@ -22,6 +22,8 @@
   "al_help": "{name} perlukan bantuan",
   "al_help_act": "Saya perlukan bantuan",
   "al_need_note": "Tulis dahulu apa yang telah dilakukan.",
+  "al_needs_now": "{name} perlukan seseorang sekarang",
+  "al_needs_soon": "{name} perlukan seseorang tidak lama lagi",
   "al_note": "Nota",
   "al_often": "Selalu tidak dijawab pada panggilan pertama",
   "al_overdue": "Lewat",

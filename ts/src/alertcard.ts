@@ -15,8 +15,8 @@ const AL_MARK: Record<AlertLevel, string> = {
   note: '<svg class="al-mark" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.4" y="1.4" width="13.2" height="13.2" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="4.9" r="0.9" fill="currentColor"/></svg>',
 };
 export const alertWord = (t: T, w: AlertWord): string => t(w === "sos" ? "al_sos" : w === "urgent" ? "al_urgent" : w === "overdue" ? "al_overdue" : w === "check_due" ? "al_check_due" : w === "please_check" ? "al_please_check" : w === "allergy" ? "al_allergy" : w === "take_care" ? "al_take_care" : "al_note");
-/** The label alone, for a row in a list. */
-export const alertTagHtml = (t: T, w: AlertWord): string => `<span class="al-tag al-${alertLevel(w)}">${AL_MARK[alertLevel(w)]}<span>${alEsc(alertWord(t, w))}</span></span>`;
+/** The label alone, for a row in a list; `own`: the exact thing, where a plain word for it exists ("Late doses: 2", "May fall"). */
+export const alertTagHtml = (t: T, w: AlertWord, own?: string): string => `<span class="al-tag al-${alertLevel(w)}">${AL_MARK[alertLevel(w)]}<span>${alEsc(own ?? alertWord(t, w))}</span></span>`;
 
 export interface AlertAct { label: string; act: string; main?: boolean }
 const alBtn = (a: AlertAct): string => `<button type="button" class="${a.main ? "primary" : "secondary"} al-act" data-act="${alEsc(a.act)}">${alEsc(a.label)}</button>`;

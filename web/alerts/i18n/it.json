@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "Accetto",
   "al_again": "Nessuna notizia da {name}. Nuova chiamata.",
@@ -22,6 +22,8 @@
   "al_help": "{name} ha bisogno di aiuto",
   "al_help_act": "Ho bisogno di aiuto",
   "al_need_note": "Scrivi prima che cosa è stato fatto.",
+  "al_needs_now": "{name} ha bisogno di qualcuno adesso",
+  "al_needs_soon": "{name} ha bisogno di qualcuno molto presto",
   "al_note": "Nota",
   "al_often": "Spesso senza risposta alla prima chiamata",
   "al_overdue": "In ritardo",

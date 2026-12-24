@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "Прымаю",
   "al_again": "Няма вестак: {name}. Выклікаем зноў.",
@@ -22,6 +22,8 @@
   "al_help": "{name}: патрэбна дапамога",
   "al_help_act": "Мне патрэбна дапамога",
   "al_need_note": "Спачатку напішыце, што зроблена.",
+  "al_needs_now": "{name}: патрэбен нехта зараз",
+  "al_needs_soon": "{name}: патрэбен нехта вельмі хутка",
   "al_note": "Заўвага",
   "al_often": "Часта без адказу на першы выклік",
   "al_overdue": "Пратэрмінавана",

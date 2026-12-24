@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "Elfogadom",
   "al_again": "Nincs hír: {name}. Újra hívjuk.",
@@ -22,6 +22,8 @@
   "al_help": "{name} segítséget kér",
   "al_help_act": "Segítségre van szükségem",
   "al_need_note": "Előbb írja le, mi történt meg.",
+  "al_needs_now": "{name}: most kell valaki",
+  "al_needs_soon": "{name}: nagyon hamar kell valaki",
   "al_note": "Megjegyzés",
   "al_often": "Gyakran nincs válasz az első hívásra",
   "al_overdue": "Késésben",

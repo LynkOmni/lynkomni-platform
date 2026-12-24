@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "Mo gbà",
   "al_again": "Kò sí ìròyìn láti ọ̀dọ̀ {name}. A tún ń pè.",
@@ -22,6 +22,8 @@
   "al_help": "{name} nílò ìrànlọ́wọ́",
   "al_help_act": "Mo nílò ìrànlọ́wọ́",
   "al_need_note": "Kọ́kọ́ kọ ohun tí a ṣe.",
+  "al_needs_now": "{name} nílò ẹnìkan báyìí",
+  "al_needs_soon": "{name} nílò ẹnìkan láìpẹ́",
   "al_note": "Àkíyèsí",
   "al_often": "Wọn kì í sábà dáhùn ìpè àkọ́kọ́",
   "al_overdue": "Ó ti pẹ́ jù",

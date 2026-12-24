@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "Na karɓa",
   "al_again": "Babu labari daga {name}. Ana sake kira.",
@@ -22,6 +22,8 @@
   "al_help": "{name} yana buƙatar taimako",
   "al_help_act": "Ina buƙatar taimako",
   "al_need_note": "Fara rubuta abin da aka yi.",
+  "al_needs_now": "{name} yana buƙatar wani yanzu",
+  "al_needs_soon": "{name} yana buƙatar wani nan ba da daɗewa ba",
   "al_note": "Sanarwa",
   "al_often": "Sau da yawa ba a amsa kiran farko",
   "al_overdue": "Ya makara",

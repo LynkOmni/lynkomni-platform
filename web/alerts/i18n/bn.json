@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "আমি গ্রহণ করছি",
   "al_again": "{name}-এর কোনো খবর নেই। আবার ডাকা হচ্ছে।",
@@ -22,6 +22,8 @@
   "al_help": "{name}-এর সাহায্য দরকার",
   "al_help_act": "আমার সাহায্য দরকার",
   "al_need_note": "আগে লিখুন কী করা হয়েছে।",
+  "al_needs_now": "{name}-এর এখনই কাউকে দরকার",
+  "al_needs_soon": "{name}-এর খুব শীঘ্রই কাউকে দরকার",
   "al_note": "নোট",
   "al_often": "প্রায়ই প্রথম ডাকে সাড়া মেলে না",
   "al_overdue": "দেরি হয়েছে",

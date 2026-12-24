@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ward on LynkTab</title>
+<meta name="description" content="Interactive emulator of a hospital ward's tablet: beds, medicine rounds with the wristband read first, signs that are due, shift handover and leaving.">
+<style>/*@TOKENS@*/
+/*@STYLE@*/</style>
+</head>
+<body>
+<header class="pagehead">
+  <h1>Ward <span class="draft">Draft design</span></h1>
+  <p class="address" aria-live="polite">Address: <code id="address"></code></p>
+  <p>Interactive emulator of a hospital ward's tablet. Everyone signs in with their own PIN. The wristband is read before every dose, danger calls until somebody has looked, a shift ends only when the next nurse has taken over, and nobody leaves with a result left unseen. It works with no internet. Sample people, medicines and times only, not medical advice. Not reviewed by a designer or a clinician yet.</p>
+</header>
+<main class="stage">
+  <section class="rig" id="rig" aria-label="Ward tablet" data-width="760">
+    <div class="fit"><div class="tab"><div class="tscreen light" id="screen"></div><div class="mark" aria-hidden="true" id="mark"></div></div><div class="tpad" id="pad"></div></div>
+  </section>
+  <aside class="panel" id="panel" aria-label="Emulator controls"></aside>
+</main>
+<script>/*@SCRIPT@*/</script>
+</body>
+</html>

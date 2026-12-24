@@ -27,5 +27,7 @@
  "al_need_note": "Write what was done first.",
  "al_count": "Urgent now: {n}",
  "al_practice": "Practice",
- "al_often": "Often not answered at the first call"
+ "al_often": "Often not answered at the first call",
+ "al_needs_now": "{name} needs someone now",
+ "al_needs_soon": "{name} needs someone very soon"
 }

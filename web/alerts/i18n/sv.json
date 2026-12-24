@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "Jag tar över",
   "al_again": "Inget nytt från {name}. Ringer igen.",
@@ -22,6 +22,8 @@
   "al_help": "{name} behöver hjälp",
   "al_help_act": "Jag behöver hjälp",
   "al_need_note": "Skriv först vad som gjordes.",
+  "al_needs_now": "{name} behöver någon nu",
+  "al_needs_soon": "{name} behöver någon mycket snart",
   "al_note": "Notis",
   "al_often": "Ofta obesvarat vid första uppringningen",
   "al_overdue": "Försenad",

@@ -90,7 +90,9 @@
    "what": "A patient needs someone now",
    "word": "urgent",
    "private": true,
-   "shown_in": [],
+   "shown_in": [
+    "health-ward"
+   ],
    "section": "9C",
    "session": "MED"
   },
@@ -113,17 +115,21 @@
    "what": "A medicine was not given in time",
    "word": "overdue",
    "private": true,
-   "shown_in": [],
+   "shown_in": [
+    "health-ward"
+   ],
    "section": "9C",
    "session": "MED"
   },
   {
    "id": "signs_due",
    "service": "lynkmedix",
-   "what": "A patient's signs are due",
+   "what": "A patient's signs or care are due",
    "word": "check_due",
    "private": true,
-   "shown_in": [],
+   "shown_in": [
+    "health-ward"
+   ],
    "section": "9C",
    "session": "MED"
   },
@@ -170,6 +176,7 @@
    "word": "allergy",
    "private": true,
    "shown_in": [
+    "health-ward",
     "health-clinic",
     "health-pharmacy",
     "health-my"
@@ -184,8 +191,45 @@
    "word": "please_check",
    "private": true,
    "shown_in": [
+    "health-ward",
     "health-clinic",
     "health-pharmacy"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "patient_soon",
+   "service": "lynkmedix",
+   "what": "A patient needs someone very soon",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-ward"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "result_unseen",
+   "service": "lynkmedix",
+   "what": "A result nobody has seen",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-ward"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "ward_care",
+   "service": "lynkmedix",
+   "what": "Everyone must know: no food or drink, keep apart, may fall",
+   "word": "take_care",
+   "private": true,
+   "shown_in": [
+    "health-ward"
    ],
    "section": "9C",
    "session": "MED"

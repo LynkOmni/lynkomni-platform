@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "수락합니다",
   "al_again": "{name} 님에게서 소식이 없습니다. 다시 호출합니다.",
@@ -22,6 +22,8 @@
   "al_help": "{name} 님에게 도움이 필요합니다",
   "al_help_act": "도움이 필요합니다",
   "al_need_note": "먼저 무엇을 했는지 쓰세요.",
+  "al_needs_now": "{name}: 지금 누군가가 필요합니다",
+  "al_needs_soon": "{name}: 곧 누군가가 필요합니다",
   "al_note": "안내",
   "al_often": "첫 호출에 자주 응답이 없음",
   "al_overdue": "기한 지남",

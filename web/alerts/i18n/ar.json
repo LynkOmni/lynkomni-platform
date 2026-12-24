@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "أقبل",
   "al_again": "لا خبر من {name}. نستدعي مرة أخرى.",
@@ -22,6 +22,8 @@
   "al_help": "{name} بحاجة إلى مساعدة",
   "al_help_act": "أحتاج إلى مساعدة",
   "al_need_note": "اكتب أولاً ما تم فعله.",
+  "al_needs_now": "{name} بحاجة إلى شخص الآن",
+  "al_needs_soon": "{name} بحاجة إلى شخص قريباً جداً",
   "al_note": "تنبيه",
   "al_often": "كثيراً ما لا يُجاب من النداء الأول",
   "al_overdue": "متأخر",

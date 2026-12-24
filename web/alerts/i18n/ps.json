@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "زه یې منم",
   "al_again": "له {name} څخه خبر نشته. بیا زنګ وهل کیږي.",
@@ -22,6 +22,8 @@
   "al_help": "{name} مرستې ته اړتیا لري",
   "al_help_act": "زه مرستې ته اړتیا لرم",
   "al_need_note": "لومړی ولیکئ چې څه وشول.",
+  "al_needs_now": "{name} همدا اوس چا ته اړتیا لري",
+  "al_needs_soon": "{name} ډېر ژر چا ته اړتیا لري",
   "al_note": "یادونه",
   "al_often": "ډېری وخت لومړي زنګ ته ځواب نه ورکول کیږي",
   "al_overdue": "ځنډېدلې",

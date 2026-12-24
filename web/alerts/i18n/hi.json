@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "0b267e08d1e9d6d0ed596d39181bad256ee1bdbbb24864767629ce5266129844",
+ "source_sha256": "677fd70dd890ed845a9d07df90d99222bf7fdb3f4b935d2a7b673a87282f464c",
  "texts": {
   "al_accept_act": "मैं स्वीकार करता हूँ",
   "al_again": "{name} की कोई खबर नहीं। फिर से बुलाया जा रहा है।",
@@ -22,6 +22,8 @@
   "al_help": "{name} को मदद चाहिए",
   "al_help_act": "मुझे मदद चाहिए",
   "al_need_note": "पहले लिखें कि क्या किया गया।",
+  "al_needs_now": "{name} को अभी किसी की ज़रूरत है",
+  "al_needs_soon": "{name} को बहुत जल्द किसी की ज़रूरत है",
   "al_note": "नोट",
   "al_often": "अक्सर पहली बार बुलाने पर जवाब नहीं मिलता",
   "al_overdue": "देर से",
