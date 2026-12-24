@@ -247,6 +247,18 @@ def _gate(p):
     return wrap(p, post + arm + car + ticket, 3)
 
 
+@scene("map")
+def _map(p):
+    """LynkMap: a map with roads and a river, a route from a round start to a pin, and a small compass."""
+    sheet = rr(56, 56, 208, 136, 14, p.surface)
+    river = path("M66 156C98 146 110 176 146 166S206 178 240 166", stroke=p.accent_soft, stroke_width=12, stroke_linecap="round")
+    roads = path("M58 96h204M110 58v132M196 58v132", stroke=p.ink2, stroke_width=2.5)
+    route = path("M86 172V132h62V96h70", stroke=p.accent, stroke_width=6, stroke_linecap="round", stroke_linejoin="round")
+    pin = path("M218 98c-14-16-21-26-21-37a21 21 0 0 1 42 0c0 11-7 21-21 37z", p.accent) + circ(218, 61, 7, p.surface)
+    compass = circ(262, 180, 22, p.surface) + path("M262 165l6 15h-12z", p.accent_ink, stroke_width=1.5) + path("M262 195l6-15h-12z", p.accent_soft, stroke_width=1.5)
+    return wrap(p, sheet + river + roads + route + circ(86, 172, 7, p.surface) + pin + compass, 2)
+
+
 @scene("check")
 def _check(p):
     """LynkCheck: a document with a square code and a round seal with a tick, and a phone scanning it."""

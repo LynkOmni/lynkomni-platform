@@ -76,3 +76,8 @@ test("MENU ORDER: a long numbered list keeps its numbers and continues on 9 More
   }
   for (const c of V.said) assert.equal(heardNames(c.text, c.names), c.digits, c.text);
 });
+
+test("LynkMap on a basic phone gives the same pages as the Python reference, and never needs a position", async () => {
+  const { mfStart, mfPage, mfStep } = await import("../src/mapphone.js"), M = V.map, ctx = { names: M.names, place: (t: string) => M.places[t.toLowerCase()] ?? null, find: (_p: string, n: string) => M.found[n] };
+  for (const steps of M.sessions) { let s = mfStart(); assert.deepEqual(mfPage(s, ctx), steps[0].page); for (const w of steps.slice(1)) { const [n, ends] = mfStep(s, w.input, ctx); s = n; assert.deepEqual(mfPage(s, ctx), w.page, w.input); assert.equal(ends, w.ends); } }
+});

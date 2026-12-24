@@ -43,7 +43,8 @@
   "lynkbet": "9",
   "lynkcctv": "9",
   "lynkgate": "9",
-  "lynkcheck": "7"
+  "lynkcheck": "7",
+  "lynkmap": "7B"
  },
  "home_sections_note": "The section where the family is finished; a rule not yet met is due there (or in the section being built now, if that is later). LynkAttend, LynkQueue and LynkSurvey were finished in the locked section 3B, so anything still missing for them is a section 4 leftover.",
  "bundles": [
@@ -540,6 +541,9 @@
   ],
   "lynkcheck": [
    "checks"
+  ],
+  "lynkmap": [
+   "movement"
   ]
  },
  "areas_note": "Which areas of the LynkAssist register (catalog/assist.v1.json) and the message register (catalog/messages.v1.json) belong to each family. A family with no area here has its LynkAssist skills and messages due in its home section; its build adds the area here and its entries there."

@@ -1377,6 +1377,146 @@
    "status": "to_find"
   },
   {
+   "id": "lynkmap",
+   "name": "LynkMap",
+   "kind": "product",
+   "home_section": "7B",
+   "leader": "HERE Technologies (first in Counterpoint's 2026 location platform index, ninth year running, and in Omdia's 2026 index), with Google Maps, the map people use every day, and TomTom compared",
+   "sources": [
+    "https://counterpointresearch.com",
+    "https://marketminute.com",
+    "https://blog.google",
+    "https://docs.here.com"
+   ],
+   "gaps": [
+    {
+     "id": "offline",
+     "leader": "Offline areas with routes; some search and live parts need a network",
+     "lynkomni": "Search, routes, new ways after a wrong turn and guidance on the device alone; an old map says its age",
+     "built": true,
+     "where": "ts/src/mapnet.ts MpNet, MpGuide; ts/src/maplive.ts search"
+    },
+    {
+     "id": "no_street_names",
+     "leader": "Plus Codes and pins; search leans on street addresses",
+     "lynkomni": "A door found by landmark, also misspelt, by its short spoken code, or by its old name",
+     "built": true,
+     "where": "ts/src/maplive.ts add, search, doorway; ts/src/mapnames.ts find"
+    },
+    {
+     "id": "names_change",
+     "leader": "Names updated by the provider; old names often still find the place",
+     "lynkomni": "Names with start and end days, who may change each kind and who checks it, old names kept, issued papers unchanged, phones taking only what changed",
+     "built": true,
+     "where": "ts/src/mapnames.ts LiveNames"
+    },
+    {
+     "id": "vehicle_routes",
+     "leader": "Truck routing by size, weight and dangerous goods; electric routing with charging stops",
+     "lynkomni": "The same for eight ways of travelling, with paths for motorbikes and no steps for a wheelchair",
+     "built": true,
+     "where": "ts/src/mapnet.ts route, electric"
+    },
+    {
+     "id": "road_news",
+     "leader": "Reports from very many drivers",
+     "lynkomni": "One person warns, two close a road, each report fades by its age, also from phone to phone with no internet; proven on samples only",
+     "built": true,
+     "where": "ts/src/mapnet.ts mpNews; ts/src/mapwork.ts mpPass"
+    },
+    {
+     "id": "informal_transport",
+     "leader": "Bus and rail timetables; informal lines in few cities",
+     "lynkomni": "Shared taxi lines, usual fares and waits learned from at least five rides",
+     "built": true,
+     "where": "ts/src/mapwork.ts mpUsual, mpRideTo"
+    },
+    {
+     "id": "drawing",
+     "leader": "Globe to street in one move, tilt, 3D buildings, several styles",
+     "lynkomni": "The same with LynkOmni's own drawing in five styles",
+     "built": true,
+     "where": "ts/src/mapdraw.ts"
+    },
+    {
+     "id": "screens",
+     "leader": "Finished apps on phones, cars, watches and the web",
+     "lynkomni": "Not yet: the approved design on every device, in every language, on both sides",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "street_data",
+     "leader": "Own street maps of nearly every country, updated daily",
+     "lynkomni": "Not yet: LynkOmni's own street map from open data, updated every day",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "satellite",
+     "leader": "Close satellite and street pictures",
+     "lynkomni": "Not yet: open satellite pictures of about 10 m, closer ones by partner",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "live_traffic",
+     "leader": "Live traffic from very many devices",
+     "lynkomni": "Not yet: speeds from LynkOmni's own vehicles from five up, a traffic partner per country",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "places",
+     "leader": "Hundreds of millions of places with hours, photos and reviews",
+     "lynkomni": "Not yet: open place data joined with LynkMarket, Storefront and LynkPOS businesses, and reviews only from real customers",
+     "built": false,
+     "build_in": "7B"
+    },
+    {
+     "id": "map_api",
+     "leader": "Documented map, search and routing services with kits",
+     "lynkomni": "Not yet: the map API at the approved prices",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "sensors_car_watch",
+     "leader": "Lane guidance, camera view, car screens and watch",
+     "lynkomni": "Not yet: phone sensors, camera view, car screens and watch",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
+   "tasks_target": 20,
+   "johnny_tasks": [
+    "MAP-01",
+    "MAP-02",
+    "MAP-03",
+    "MAP-04",
+    "MAP-05",
+    "MAP-06",
+    "MAP-07",
+    "MAP-08",
+    "MAP-09",
+    "MAP-10",
+    "MAP-11",
+    "MAP-12",
+    "MAP-13",
+    "MAP-14",
+    "MAP-15",
+    "MAP-16",
+    "MAP-17",
+    "MAP-18",
+    "MAP-19",
+    "MAP-20"
+   ],
+   "status": "building",
+   "compared": "2026-12-24",
+   "standalone": "ts/test/johnny_map.test.ts: all twenty tasks run on LynkMap's engine alone, no other LynkOmni product",
+   "joined": "ts/test/johnny_map.test.ts MAP-16: one parcel by truck, plane and motorbike with LynkTrace beside it"
+  },
+  {
    "id": "lynkmotion_land",
    "name": "LynkMotion",
    "kind": "product",

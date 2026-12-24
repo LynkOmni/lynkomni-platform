@@ -53,6 +53,7 @@
    "id": "move_and_protect",
    "label_key": "nv_g_move_and_protect",
    "families": [
+    "lynkmap",
     "lynkmotion_land",
     "lynkmotion_sea",
     "lynkmotion_air",
@@ -826,6 +827,7 @@
     "vcard-card",
     "motion-driver-phone",
     "motion-map",
+    "map-app",
     "motion-tracker-phone",
     "sentry-control-room",
     "motion-dispatch-desk"

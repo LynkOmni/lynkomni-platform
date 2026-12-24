@@ -1,0 +1,123 @@
+"""LynkMap in the cloud (MAP, section 7B): places on every device, links and shares that end, road news, corrections, changed names, and
+the eight automations. Every expected figure is worked by hand."""
+import json
+import os
+import unittest
+import uuid
+
+from core import map_rules as R
+from core.permissions import REG, place_says
+
+T0 = 1_798_102_800          # 24 December 2026, 09:00 UTC
+DAY = 86400
+AT = [-1_284_100, 36_821_900]
+
+
+class Rules(unittest.TestCase):
+    def test_road_news_warns_stands_fades_and_ends(self):
+        r = lambda by, t, **k: {"road": "r1", "kind": "flood", "t": t, "by": by, **k}
+        self.assertEqual(R.road_news([r("a", 100)], 700), [{"road": "r1", "kind": "flood", "t": 100, "state": "warns", "age_s": 600}])
+        self.assertEqual(R.road_news([r("a", 100), r("a", 200)], 700)[0]["state"], "warns")           # one person twice is still one
+        self.assertEqual(R.road_news([r("a", 100), r("b", 200)], 700)[0]["state"], "stands")
+        self.assertEqual(R.road_news([r("a", 100), r("b", 200)], 200 + 21_600), [])                   # a flood lives six hours
+        gone = [r("c", 300, gone=1), r("d", 310, gone=1)]
+        self.assertEqual(R.road_news([r("a", 100), r("b", 200)] + gone[:1], 700)[0]["state"], "stands")
+        self.assertEqual(R.road_news([r("a", 100), r("b", 200)] + gone, 700), [])
+
+    def test_who_may_change_a_name(self):
+        q = 3 * DAY
+        self.assertEqual(R.name_step("country", "person", 99, [], 0, 9 * DAY), "refused")
+        self.assertEqual(R.name_step("country", "official", 1, ["a"], 0, 0), "checking"); self.assertEqual(R.name_step("country", "official", 1, ["a", "b"], 0, 0), "live")
+        self.assertEqual(R.name_step("street", "official", 1, [], 0, 0), "live")
+        self.assertEqual(R.name_step("street", "open_map", 1, [], 0, q - 1), "waiting"); self.assertEqual(R.name_step("street", "open_map", 1, [], 0, q), "live")
+        self.assertEqual(R.name_step("street", "person", 4, [], 0, 0), "waiting"); self.assertEqual(R.name_step("street", "person", 5, [], 0, 0), "live")
+        self.assertEqual(R.name_step("town", "person", 5, [], 0, 0), "checking")
+
+    def test_every_reason_a_position_is_missing_is_told_apart(self):
+        self.assertEqual([place_says("allowed", 0, a) for a in (8, 60, 61)], ["here", "here", "rough"])
+        self.assertEqual(place_says("allowed", 0, 8, precise=False), "approximate_only")
+        self.assertEqual(place_says("allowed", 0, 8, background=True, scope="while_using"), "only_while_open")
+        self.assertEqual([place_says("ask", 1), place_says("blocked"), place_says("allowed", 2), place_says("allowed", 3), place_says("not_on_device")], ["refused", "blocked", "switched_off", "not_found", "not_on_device"])
+        self.assertTrue(set(REG["place"]["guides"]) < set(REG["place"]["finds_near"]) < set(REG["place"]["says"]))
+
+
+class OnThePlatform(unittest.TestCase):
+    def setUp(self):
+        os.environ.pop("LYNK_MODE", None)
+        from services.platform import Platform
+        self.p = Platform(); self.m = str(uuid.uuid4()); self.p.business.create(self.m, "Shop", "shop", "XX", "USD", now=T0); self.c = self.p.map_cloud
+
+    def ran(self, subject, aid): return [x["did"] for x in self.p.flow.history(subject, 500) if x["automation"] == aid]
+
+    def test_places_lists_and_a_clash(self):
+        a = self.c.put("ama", "home", "Home", AT, "Blue gate", now=T0); self.assertEqual((a["version"], a["at"], a["landmark"]), (1, AT, "Blue gate"))
+        b = self.c.put("ama", "home", "Home", AT, "Green gate", place_id=a["place_id"], version=1, now=T0 + 5); self.assertEqual(b["version"], 2)
+        late = self.c.put("ama", "home", "Old phone", AT, place_id=a["place_id"], version=1, now=T0 + 9); self.assertTrue(late["clash"]); self.assertEqual(late["landmark"], "Green gate")
+        self.assertIsNone(self.c.get("kofi", a["place_id"]))                                             # nobody else reads it
+        self.c.in_list("ama", "Weekend", a["place_id"]); self.assertEqual(self.c.lists("ama"), {"Weekend": [a["place_id"]]})
+        raw = " ".join(str(r) for t in ("map_place", "map_list", "map_link") for r in self.c.db.execute(f"select * from {t}")); self.assertNotIn("36821900", raw); self.assertNotIn("Green", raw)
+        self.assertTrue(self.c.remove("ama", a["place_id"])); self.assertEqual((self.c.places("ama"), self.c.lists("ama")), ([], {}))
+        self.assertEqual(self.c.db.execute("select count(*) from pii_vault where subject='ama'").fetchone()[0], 0)
+        self.c.put(self.m, "shop", "Safi", AT, "Market", public=True, now=T0); self.c.put(self.m, "warehouse", "Depot", AT, now=T0); self.assertEqual([x["name"] for x in self.c.shown(self.m)], ["Safi"])
+        for bad in (("", AT), ("x", [91_000_000, 0]), ("x", [1.5, 2])):
+            with self.assertRaises(ValueError): self.c.put("ama", "home", *bad, now=T0)
+
+    def test_a_link_ends_by_itself_and_its_code_is_never_kept(self):
+        a = self.c.put("ama", "home", "Home", AT, "Blue gate", now=T0); l = self.c.link("ama", a["place_id"], 2, now=T0); code = l["url"].split("#")[1]
+        self.assertEqual(l["ends"], T0 + 172_800); self.assertEqual(self.c.open_link(code, now=T0 + 172_799), {"name": "Home", "at": AT, "landmark": "Blue gate"}); self.assertIsNone(self.c.open_link(code, now=T0 + 172_800))
+        self.assertNotIn(code, str(self.c.db.execute("select * from map_link").fetchall())); again = self.c.link("ama", a["place_id"], now=T0)["url"].split("#")[1]; self.assertEqual(self.c.stop_links("ama", a["place_id"]), 2); self.assertIsNone(self.c.open_link(again, now=T0 + 1))
+
+    def test_a_shared_position_is_seen_by_those_named_only_and_is_gone_at_the_end(self):
+        x = self.c.share_me("ama", ["kofi"], 900, now=T0); s = x["share_id"]; self.assertTrue(self.c.i_am("ama", s, AT, now=T0 + 10)); self.assertFalse(self.c.i_am("kofi", s, AT, now=T0 + 10))
+        self.assertEqual(self.c.where_is("kofi", s, now=T0 + 40), {"at": AT, "age_s": 30, "ends": T0 + 900}); self.assertIsNone(self.c.where_is("eve", s, now=T0 + 40))
+        self.p.flow.tick("minutely", ["lynkmap"], now=T0 + 899); self.assertEqual(self.ran("lynkmap", "map-share-ends"), [])
+        self.p.flow.tick("minutely", ["lynkmap"], now=T0 + 960); self.assertEqual(self.ran("lynkmap", "map-share-ends"), [{"ended": 1}]); self.assertEqual(self.c.last, {}); self.assertIsNone(self.c.where_is("kofi", s, now=T0 + 960))
+        y = self.c.share_me("ama", ["kofi"], 900, now=T0)["share_id"]; self.c.i_am("ama", y, AT, now=T0); self.assertTrue(self.c.stop_me("ama", y)); self.assertIsNone(self.c.where_is("kofi", y, now=T0 + 1))
+        for bad in ((["ama"], 900), (["kofi"], 30), (["kofi"], 86_401)):
+            with self.assertRaises(ValueError): self.c.share_me("ama", *bad, now=T0)
+
+    def test_a_closed_road_finds_the_planned_routes_that_use_it_and_fades(self):
+        self.c.plan(self.m, "van-1", ["r1", "r2"]); self.c.plan(self.m, "van-2", ["r3"])
+        self.assertEqual(self.c.report("ama", "r2", "flood", now=T0), "warns"); self.assertEqual(self.ran("lynkmap", "map-new-way"), [])
+        self.assertEqual(self.c.report("kofi", "r2", "flood", now=T0 + 60), "stands"); self.assertEqual(self.ran("lynkmap", "map-new-way"), [{"road": "r2", "routes": [{"owner": self.m, "route": "van-1"}]}])
+        self.c.report("eve", "r2", "flood", now=T0 + 90); self.assertEqual(len(self.ran("lynkmap", "map-new-way")), 1)      # told once
+        self.p.flow.tick("hourly", ["lynkmap"], now=T0 + 21_660); self.assertEqual(self.ran("lynkmap", "map-road-news-fade"), [{"faded": 2}]); self.assertEqual(self.c.news(T0 + 21_660)[0]["state"], "warns")
+
+    def test_a_correction_is_checked_by_someone_else_and_a_burst_is_held(self):
+        f = self.c.correct("ama", "place-1", "hours", "Closed on Sunday", now=T0); self.assertFalse(f["held"]); self.assertEqual(self.ran("lynkmap", "map-corrections-due")[0]["waiting"], 1)
+        with self.assertRaises(PermissionError): self.c.decide(f["fix_id"], True, "ama", "owner")
+        with self.assertRaises(PermissionError): self.c.decide(f["fix_id"], True, "kofi", "driver")
+        self.assertEqual(self.c.decide(f["fix_id"], True, "kofi", "manager"), "accepted"); held = [self.c.correct("eve", f"p{i}", "hours", "x", now=T0 + i)["held"] for i in range(21)]; self.assertEqual(held.count(True), 1)      # twenty an hour are taken, the next is held
+        self.assertNotIn("Sunday", json.dumps([e["payload"] for e in self.p.c.store.since("lynkmap", 0)]) if hasattr(self.p.c.store, "since") else "")
+
+    def test_a_street_gets_its_new_name_on_its_day_and_open_records_get_a_draft(self):
+        self.c.know("street-1", "street", now=T0); self.c.uses(self.m, "lynkcrm", "customer-1", "customer", "street-1"); self.c.uses(self.m, "lynkinv", "inv-1", "invoice", "street-1")
+        said = [self.c.say_name("street-1", "en", "Independence Avenue", "person", w, now=T0 + i)["state"] for i, w in enumerate("abcde")]; self.assertEqual(said, ["waiting"] * 4 + ["live"])
+        self.assertEqual(self.c.name("street-1"), "Independence Avenue"); d = self.ran(self.m, "map-address-draft"); self.assertEqual(len(d), 1); self.assertEqual((d[0]["records"], d[0]["kept"]), ([{"service": "lynkcrm", "record": "customer-1"}], 1))
+        self.c.say_name("street-1", "en", "Unity Road", "official", "council", from_day="2027-01-01", now=T0 + 99); self.assertEqual(self.c.name("street-1"), "Independence Avenue")
+        self.p.flow.tick("daily", ["lynkmap"], now=T0 + 7 * DAY); self.assertEqual(self.c.name("street-1"), "Independence Avenue")        # 31 December
+        self.p.flow.tick("daily", ["lynkmap"], now=T0 + 8 * DAY); self.assertEqual(self.c.name("street-1"), "Unity Road"); self.assertEqual(len(self.ran("lynkmap", "map-names-follow")), 1)
+        for bad in ("http://x.y", "Call 0788123456", ""):
+            with self.assertRaises(ValueError): self.c.say_name("street-1", "en", bad, "person", "z", now=T0)
+        with self.assertRaises(ValueError): self.c.say_name("street-1", "en", "Independence Avenue", "person", "a", now=T0 + 50)
+
+    def test_a_country_needs_an_official_source_and_two_people(self):
+        self.c.know("XX", "country", now=T0)
+        with self.assertRaises(PermissionError): self.c.say_name("XX", "en", "New", "person", "a", now=T0)
+        x = self.c.say_name("XX", "en", "New", "official", "a", now=T0)["change_id"]
+        with self.assertRaises(PermissionError): self.c.check_name(x, "a", now=T0)
+        self.assertEqual([self.c.check_name(x, "b", now=T0), self.c.check_name(x, "b", now=T0), self.c.check_name(x, "c", now=T0)], ["checking", "checking", "live"])
+
+    def test_old_names_and_old_areas_are_listed(self):
+        self.c.know("XX", "country", now=T0); self.c.know("street-1", "street", now=T0); self.p.flow.tick("weekly", ["lynkmap"], now=T0 + 8 * DAY); self.assertEqual(self.ran("lynkmap", "map-names-due"), [{"places": ["XX"], "count": 1}])      # a country every 7 days, a street every 180
+        self.c.saved_area(self.m, "centre", now=T0); self.assertEqual(self.c.due_areas(self.m, True, False, now=T0 + 40 * DAY), []); self.p.flow.tick("daily", [self.m], now=T0 + 29 * DAY); self.assertEqual(self.ran(self.m, "map-area-refresh"), [])
+        self.p.flow.tick("daily", [self.m], now=T0 + 30 * DAY); self.assertEqual(self.ran(self.m, "map-area-refresh"), [{"areas": ["centre"], "only_on": ["wifi", "charging"]}])
+
+    def test_no_record_carries_a_name_a_position_or_anyones_words(self):
+        self.c.put("ama", "home", "Secret home", AT, "Blue gate", now=T0); s = self.c.share_me("ama", ["kofi"], 900, now=T0)["share_id"]; self.c.i_am("ama", s, AT, now=T0); self.c.correct("ama", "p", "hours", "my own words", now=T0)
+        everything = " ".join(str(r) for (n,) in self.c.db.execute("select name from sqlite_master where type='table' and name!='pii_vault'").fetchall() for r in self.c.db.execute(f"select * from {n}").fetchall())
+        for x in ("Secret home", "Blue gate", "36821900", "my own words"): self.assertNotIn(x, everything)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -32,7 +32,7 @@ def uses_shell(emulator):
 
 # Word folders a page carries when it uses the module anywhere, even through another shared part (the footer and the
 # shell use ts/src/names.ts): every Lynk name a page shows must carry its plain word (catalog/names.v1.json).
-DEEP_WORDS = (("errorbox", os.path.join("web", "fields")), ("names", os.path.join("web", "names")), ("nameinfo", os.path.join("web", "nameinfo")), ("plans", os.path.join("web", "plans")), ("outlink", os.path.join("web", "outlink")), ("permissions", os.path.join("web", "permissions")), ("portalbuyer", os.path.join("web", "portal")), ("supplierpage", os.path.join("web", "portal")), ("suggestview", os.path.join("web", "suggest")), ("blogview", os.path.join("web", "blog")), ("ideasview", os.path.join("web", "ideas")), ("menuorder", os.path.join("web", "menuorder")), ("personframe", os.path.join("web", "person")), ("personframe", os.path.join("web", "navigation")), ("checkoutview", os.path.join("web", "checkout")), ("savedposts", os.path.join("web", "blog")))
+DEEP_WORDS = (("errorbox", os.path.join("web", "fields")), ("names", os.path.join("web", "names")), ("nameinfo", os.path.join("web", "nameinfo")), ("plans", os.path.join("web", "plans")), ("outlink", os.path.join("web", "outlink")), ("permissions", os.path.join("web", "permissions")), ("portalbuyer", os.path.join("web", "portal")), ("supplierpage", os.path.join("web", "portal")), ("suggestview", os.path.join("web", "suggest")), ("blogview", os.path.join("web", "blog")), ("ideasview", os.path.join("web", "ideas")), ("menuorder", os.path.join("web", "menuorder")), ("personframe", os.path.join("web", "person")), ("personframe", os.path.join("web", "navigation")), ("checkoutview", os.path.join("web", "checkout")), ("savedposts", os.path.join("web", "blog")), ("mapview", os.path.join("web", "map")), ("mapphone", os.path.join("web", "map")))
 
 
 def imported_modules(emulator):
@@ -171,6 +171,9 @@ def language_packs(emulator):
         shared = _packs(os.path.join(ROOT, folder))
         if folder.endswith("pos") or (folder.endswith("shell") and emulator not in ("browser-frame", "account-site")):   # devices carry only the shell words they can show
             keep = used_keys(emulator, shared.get("en", {}).get("texts", {}).keys())
+            shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
+        if folder.endswith(os.path.join("web", "map")) and not imports_part(emulator, "mapview.ts"):   # a page with only LynkMap's help near you carries only those words
+            keep = imported_literals(emulator)
             shared = {lang: {**v, "texts": {k: x for k, x in v["texts"].items() if k in keep}} for lang, v in shared.items()}
         if folder.endswith("blog"):   # LynkBlog's pages carry the blog's words, Saved posts (ts/src/savedposts.ts) only its own: neither carries the other's (size budget)
             texts = shared.get("en", {}).get("texts", {})
@@ -426,6 +429,17 @@ def _plan_finder():
     return plan_finder.data()
 
 
+def map_page():
+    """LynkMap's page (MAP): its plans and API prices from billing, never typed in the page."""
+    full, short, tiers, prices = billing.FAMILIES["lynkmap"][:4]
+    feats = plan_features("lynkmap")
+    p, free = billing.API_PRICES, billing.API_FREE_MONTHLY["map_tiles"]
+    with open(os.path.join(ROOT, "catalog", "site.v1.json"), encoding="utf-8") as f:
+        best = json.load(f)["recommended_tier"]["tier"]
+    return {"map": {"currency": billing.PRICE_CURRENCY, "tiers": list(tiers), "cents": [int(x * 100) for x in prices], "features": feats, "yearMonths": billing.YEARLY_MONTHS, "best": best,
+                    "apiFree": free, "api": [["tiles", p["map_tiles_per_1000_cents"]], ["find", p["geocoding_per_1000_cents"]], ["route", p["routing_per_1000_cents"]]]}}
+
+
 def _api_families():
     """The families that have an API (catalog/apis.v1.json), for the website's developer pages."""
     with open(os.path.join(ROOT, "catalog", "apis.v1.json"), encoding="utf-8") as f:
@@ -575,6 +589,7 @@ def main(emulator):
         # LynkBlog's picture (visuals spot-blog) in both themes, on the pages that draw the blog
         **({"blogArt": {th: svg(visuals.get("spot-blog", th).path) for th in ("light", "dark")}} if imports_part(emulator, "blogview.ts") else {}),
         **(partner_hub() if emulator == "partner-hub" else {}),
+        **(map_page() if emulator == "map-app" else {}),
         **({"automations": automations(3), "taxBp": tax_rates(), "autoSystem": auto_system()} if emulator == "owner-web" else {}),
         **({"planLimits": plan_limits(), "consentLinks": consent_links()} if emulator in ("owner-web", "merchant-phone") else {}),
         **({"assistLimits": assist_limits(), "taxBp": tax_rates()} if emulator == "merchant-phone" else {}),

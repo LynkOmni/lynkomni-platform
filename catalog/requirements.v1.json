@@ -6425,6 +6425,266 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_sen_more.test.ts; project doc claude/lynkomni-location-tasks.md"
+  },
+  {
+   "id": "MAP-01",
+   "title": "Across a city with no internet, a wrong turn, and the map says how old it is",
+   "does": "Across a city with no internet, a wrong turn, and the map says how old it is",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-02",
+   "title": "A house with no street name",
+   "does": "A house with no street name",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-03",
+   "title": "A 40 ton truck, a low bridge and a weak one",
+   "does": "A 40 ton truck, a low bridge and a weak one",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-04",
+   "title": "A motorbike way that a car cannot take",
+   "does": "A motorbike way that a car cannot take",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-05",
+   "title": "The road floods during the trip",
+   "does": "The road floods during the trip",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-06",
+   "title": "Sixty stops, three vans, time windows",
+   "does": "Sixty stops, three vans, time windows",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-07",
+   "title": "An electric van that must charge once",
+   "does": "An electric van that must charge once",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-08",
+   "title": "A tunnel and a covered car park",
+   "does": "A tunnel and a covered car park",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-09",
+   "title": "A jammed position, and a phone pretending to be elsewhere",
+   "does": "A jammed position, and a phone pretending to be elsewhere",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-10",
+   "title": "Coordinates in four forms agree to one metre",
+   "does": "Coordinates in four forms agree to one metre",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-11",
+   "title": "A road over a border that closes at night",
+   "does": "A road over a border that closes at night",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-12",
+   "title": "A trip over the date line",
+   "does": "A trip over the date line",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-13",
+   "title": "100,000 units on one screen",
+   "does": "100,000 units on one screen",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-14",
+   "title": "Replay of a disputed delivery",
+   "does": "Replay of a disputed delivery",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-15",
+   "title": "Late by twenty minutes, and told before the customer asks",
+   "does": "Late by twenty minutes, and told before the customer asks",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-16",
+   "title": "One parcel by truck, plane and motorbike, with LynkTrace beside it",
+   "does": "One parcel by truck, plane and motorbike, with LynkTrace beside it",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-17",
+   "title": "Fuel gone at a stop nobody knows",
+   "does": "Fuel gone at a stop nobody knows",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-18",
+   "title": "A blind person walks by voice, and a wheelchair is never sent to steps",
+   "does": "A blind person walks by voice, and a wheelchair is never sent to steps",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-19",
+   "title": "A basic phone finds a clinic",
+   "does": "A basic phone finds a clinic",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
+  },
+  {
+   "id": "MAP-20",
+   "title": "A wrong road is reported, checked by someone else, corrected, and can be undone",
+   "does": "A wrong road is reported, checked by someone else, corrected, and can be undone",
+   "products": [
+    "lynkmap"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkMap alone, with no internet",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_map.test.ts and tests/test_map_screens.py; project doc claude/lynkomni-lynkmap-tasks.md"
   }
  ]
 }

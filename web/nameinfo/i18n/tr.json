@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "2f7d135a0f8c90d02b61ded00bf026cb4dab74bd0a043486f9bfb77db11523ac",
+ "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
  "texts": {
   "nma_academy": "Dersler ve sertifikalarla kurs oluşturun ve alın.",
   "nma_acc": "Defterlerinizi, giderlerinizi ve raporlarınızı düzenli tutun.",
@@ -41,6 +41,7 @@
   "nma_inv": "Fatura oluşturup gönderin ve ne zaman ödendiğini görün.",
   "nma_jobs": "İş ilanı verin, iş bulun ve eleman alın.",
   "nma_letter": "Ürün güncellemeleri, ipuçları ve LynkOmni haberleri e-postayla, yalnızca siz isterseniz.",
+  "nma_map": "Yer bulun, yol tarifi alın ve teslimat bölgeleri çizin, internetsiz de çalışır.",
   "nma_market": "Her Storefront'tan bulun ve satın alın: mağazalar, satıcılar ve tedarikçiler tek yerde.",
   "nma_mesh": "İnternet yokken satışları yakındaki cihazlar arasında aktarır.",
   "nma_motion": "Teslimatları, yolculukları ve kendi eşyalarınızı her gün izleyin.",

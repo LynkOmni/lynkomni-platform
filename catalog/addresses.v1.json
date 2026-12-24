@@ -209,7 +209,8 @@
   "/trust/security",
   "/voting",
   "/check",
-  "/verify"
+  "/verify",
+  "/map"
  ],
  "app_paths": [
   "/accounting",
@@ -514,7 +515,9 @@
   "/external/motion/checks",
   "/external/motion/checks/new",
   "/check",
-  "/external/check"
+  "/external/check",
+  "/map",
+  "/external/map"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -609,7 +612,8 @@
   "/{username}/certificates/{LODOC}",
   "/{username}/betting",
   "/track/shared",
-  "/{username}/check"
+  "/{username}/check",
+  "/{username}/map"
  ],
  "username_rule": {
   "format": "instagram",
@@ -752,7 +756,8 @@
    "/motion/jobs",
    "/motion/checks",
    "/motion/checks/new",
-   "/check"
+   "/check",
+   "/map"
   ],
   "storefront_only": [
    "/external/academy/listings",

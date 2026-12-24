@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "e52d817718f5faa85a3acf30499ed6e1f287cd33ecf110725e5f4fb350cb6856",
+ "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
  "texts": {
   "nm_academy": "Khóa học & đào tạo",
   "nm_acc": "Kế toán",
@@ -50,6 +50,7 @@
   "nm_jobs": "Việc làm & tuyển dụng",
   "nm_kiosk": "Ki-ốt tự phục vụ",
   "nm_letter": "Bản tin",
+  "nm_map": "Bản đồ & chỉ đường",
   "nm_market": "Chợ trực tuyến",
   "nm_mesh": "Chuyển tiếp ngoại tuyến",
   "nm_mobile": "Điện thoại",

@@ -120,7 +120,8 @@
      "lynkstat",
      "lynkstock",
      "lynktrace",
-     "lynkcheck"
+     "lynkcheck",
+     "lynkmap"
     ]
    },
    {
@@ -138,7 +139,8 @@
      "lynkstat",
      "lynkstock",
      "lynktrace",
-     "lynkcheck"
+     "lynkcheck",
+     "lynkmap"
     ]
    },
    {

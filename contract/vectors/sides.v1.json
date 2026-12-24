@@ -1215,6 +1215,14 @@
    "side": "external"
   },
   {
+   "address": "/map",
+   "side": "internal"
+  },
+  {
+   "address": "/external/map",
+   "side": "external"
+  },
+  {
    "address": "/",
    "side": "internal"
   },
@@ -2507,6 +2515,14 @@
   {
    "path": "/external/check",
    "kind": "mirrored"
+  },
+  {
+   "path": "/map",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/map",
+   "kind": "mirrored"
   }
  ],
  "twins": [
@@ -2937,6 +2953,10 @@
   {
    "workspace": "/check",
    "storefront": "/external/check"
+  },
+  {
+   "workspace": "/map",
+   "storefront": "/external/map"
   }
  ]
 }

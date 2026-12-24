@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "e52d817718f5faa85a3acf30499ed6e1f287cd33ecf110725e5f4fb350cb6856",
+ "source_sha256": "f891affe0d8e43d533eed1a60ca430fbfaf9de332166603df8863ae66f592b5f",
  "texts": {
   "nm_academy": "کورسونه او روزنه",
   "nm_acc": "محاسبه",
@@ -50,6 +50,7 @@
   "nm_jobs": "دندې او ګمارنه",
   "nm_kiosk": "د ځان خدمت کیوسک",
   "nm_letter": "خبرپاڼه",
+  "nm_map": "نقشې او لارښوونې",
   "nm_market": "بازار",
   "nm_mesh": "بې انټرنېټه رله",
   "nm_mobile": "تلیفون",

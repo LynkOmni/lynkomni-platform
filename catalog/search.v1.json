@@ -1496,6 +1496,22 @@
    "status": "planned"
   },
   {
+   "url": "https://lynkomni.com/map",
+   "kind": "product",
+   "title_key": "seo_title_www-map",
+   "description_key": "seo_desc_www-map",
+   "breadcrumb": [
+    "/",
+    "/map"
+   ],
+   "langs": "all",
+   "build_section": 5,
+   "status": "built",
+   "name": "LynkMap",
+   "plain_key": "nm_map",
+   "old_names": []
+  },
+  {
    "url": "https://shop.lynkomni.com/{username}",
    "kind": "site",
    "title_key": "seo_title_shop-username",
@@ -1580,6 +1596,19 @@
    "breadcrumb": [
     "/{username}",
     "/{username}/check"
+   ],
+   "langs": "all",
+   "build_section": 7,
+   "status": "planned"
+  },
+  {
+   "url": "https://shop.lynkomni.com/{username}/map",
+   "kind": "site",
+   "title_key": "seo_title_shop-username-map",
+   "description_key": "seo_desc_shop-username-map",
+   "breadcrumb": [
+    "/{username}",
+    "/{username}/map"
    ],
    "langs": "all",
    "build_section": 7,

@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "pt",
+ "native": "Português",
+ "source_sha256": "b8b439f6f0fffe818cf1e60d02c0dad4e449ad2f00ba6df6711b0d9644dcfc67",
+ "texts": {
+  "title": "LynkMap",
+  "ws_tier_free": "Grátis",
+  "ws_tier_max": "Max",
+  "ws_tier_plus": "Plus",
+  "ws_tier_pro": "Pro"
+ }
+}

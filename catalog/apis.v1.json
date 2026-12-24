@@ -370,6 +370,22 @@
    "own_account": true
   },
   {
+   "id": "map",
+   "family": "lynkmap",
+   "name": "LynkMap API",
+   "can": "Map pieces, search by name, landmark, old name or coordinates, routes for every way of travelling, travel-time areas, many places at once, delivery areas and their prices, offline areas, names of a day and everything that changed since a number; never anyone's position",
+   "usage": "tracking_and_maps",
+   "build_section": 11,
+   "scopes": [
+    "maps.read",
+    "places.read",
+    "places.write",
+    "areas.read",
+    "areas.write"
+   ],
+   "own_account": true
+  },
+  {
    "id": "trace",
    "family": "lynktrace",
    "name": "LynkTrace API",

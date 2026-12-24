@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "13f9c3b300c1ad265dd8eab86f63d0a01d118c1556d39c4cbfe35a031e9b58b6",
+ "source_sha256": "71838fab2420f2d16b923bf26d37857e401520ff56c97f08f44af7fa87af745a",
  "texts": {
   "seo_desc_www-about": "LynkOmni membantu Anda mengelola bisnis, uang, dan hidup Anda dari satu aplikasi, daring maupun luring. Dibuat oleh CruxOmni Group.",
   "seo_desc_www-ads": "Di sini iklan sesuai dengan topik layar, tidak pernah dengan orang yang melihatnya.",
@@ -215,6 +215,9 @@
   "ws_ck_kind_your_choice": "Pilihan Anda sendiri",
   "ws_ck_kind_your_choice_about": "Mengingat pilihan yang Anda buat, agar tidak perlu memilih lagi di perangkat ini. Hapus pengaturan saya menghapusnya.",
   "ws_ck_lead": "LynkOmni tidak melacak siapa pun, jadi tidak ada pemberitahuan cookie. Inilah semua yang disimpan LynkOmni di perangkat Anda, dan alasannya.",
+  "ws_ck_map": "Warna peta, jarak, dan pilihan suara Anda",
+  "ws_ck_map_areas": "Area peta yang Anda simpan untuk saat tanpa internet",
+  "ws_ck_map_mine": "Tempat dan daftar Anda sendiri di peta",
   "ws_ck_menu_pins": "Item yang Anda sematkan di menu panjang",
   "ws_ck_menu_seen": "Apakah Anda sudah menutup pemberitahuan menu A sampai Z dan titiknya",
   "ws_ck_names_brackets": "Apakah kata sederhana tetap di samping nama produk",
