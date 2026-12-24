@@ -53,9 +53,9 @@ class Tasks(Lid):
         got = f.pull(self.me, "new phone"); self.assertEqual((len(got), got), (7, mine)); f.keep_apart(self.me, "laptop", False, T0); self.assertEqual(f.pull(self.me, "laptop"), mine)
 
     def test_lid04_a_file_with_5000_orders_adds_up_outside_lynkomni(self):
-        """Order i is for 100 + i: 5,000 x 100 + 5,000 x 5,001 / 2 = 500,000 + 12,502,500 = 13,002,500. 10 parts + the page + the list = 12 files."""
+        """Order i is for 100 + i: 5,000 x 100 + 5,000 x 5,001 / 2 = 500,000 + 12,502,500 = 13,002,500. 11 parts + the page + the list = 13 files."""
         self.a.take.join("orders", lambda person: [{"order": f"O-{i}", "total": 100 + i, "currency": "USD"} for i in range(1, 5001)] if person == self.me else [])
-        su = self.ok(); r = self.a.take.ask(self.me, su, now=T0); raw = self.a.take.fetch(self.me, r, su, now=T0); f = self.files(raw); self.assertEqual(len(f), 12)
+        su = self.ok(); r = self.a.take.ask(self.me, su, now=T0); raw = self.a.take.fetch(self.me, r, su, now=T0); f = self.files(raw); self.assertEqual(len(f), 13)
         self.assertEqual(sum(o["total"] for o in json.loads(f["data/orders.json"])["data"]), 13_002_500); self.assertEqual(f["read-me.html"].decode().count("O-"), 5000)
         text = b"".join(f.values()).decode(); self.assertNotIn(self.other, text); self.assertNotIn(PW, text); self.assertNotIn(str(sorted(self.a.sessions(self.me), key=lambda x: x["started"])[0]["token_tail"]), json.loads(f["data/sign_ins.json"])["data"][0])
         su2 = self.ok(self.other); r2 = self.a.take.ask(self.other, su2, now=T0); self.assertEqual(json.loads(self.files(self.a.take.fetch(self.other, r2, su2, ["orders"], now=T0))["data/orders.json"])["data"], [])

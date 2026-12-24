@@ -3476,6 +3476,66 @@
    "note": "LynkCRM: someone on the deal's team mentioned you in a note; the message names the deal and never repeats the note's words."
   },
   {
+   "id": "review_request",
+   "area": "orders",
+   "trigger": "ReviewAsked",
+   "audience": "customer",
+   "basis": "opt_in",
+   "priority": "low",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "updates@news.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "A shop you said yes to asks how it was, once for a purchase"
+  },
+  {
+   "id": "storefront_payout",
+   "area": "money",
+   "trigger": "StorefrontPayoutSent",
+   "audience": "owner",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "The provider paid out your Storefront sales: price, charges, LynkOmni's share and what you received"
+  },
+  {
+   "id": "card_spending_reason",
+   "area": "money",
+   "trigger": "CardReasonAsked",
+   "audience": "staff",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 7,
+   "note": "LynkVCard: your organisation asks the reason for a card payment outside its rules (67.11)"
+  },
+  {
    "id": "item_back",
    "area": "orders",
    "trigger": "MarketItemBack",

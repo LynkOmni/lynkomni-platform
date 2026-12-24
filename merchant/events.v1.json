@@ -1244,6 +1244,113 @@
     "shown"
    ],
    "note": "A business chose which of its own passed checks its trust page shows: how many, never which. Moves into the contract with LynkCheck's contract version."
+  },
+  "ShopChatOpened": {
+   "written_by": "cloud",
+   "payload": [
+    "thread_id",
+    "topic",
+    "lang"
+   ],
+   "note": "A person asked a shop something before anyone answered. Never what they wrote."
+  },
+  "ShopQuestionAnswered": {
+   "written_by": "cloud",
+   "payload": [
+    "thread_id",
+    "topic",
+    "answer",
+    "listings"
+   ],
+   "note": "LynkAssist answered from the shop's own records, or handed the question to its staff."
+  },
+  "ChatAwaySent": {
+   "written_by": "cloud",
+   "payload": [
+    "thread_id",
+    "opens_day",
+    "opens_minute",
+    "lang"
+   ],
+   "note": "The shop is closed: the person was told once, with the time it opens when that is known."
+  },
+  "ReviewAsked": {
+   "written_by": "cloud",
+   "payload": [
+    "sale_id",
+    "lang"
+   ],
+   "note": "A person who said yes was asked once for a review. Never who."
+  },
+  "WalletFiled": {
+   "written_by": "cloud",
+   "payload": [
+    "sale_id",
+    "filed"
+   ],
+   "note": "A receipt and its warranties joined the buyer's own wallet. Never whose."
+  },
+  "MessageSent": {
+   "written_by": "cloud",
+   "payload": [
+    "thread_id",
+    "message_id",
+    "from_lang",
+    "to_lang"
+   ],
+   "note": "A chat message was accepted; its two readers' languages decide whether it is translated. Never the words."
+  },
+  "StorefrontPayoutSent": {
+   "written_by": "cloud",
+   "payload": [
+    "payout",
+    "sales",
+    "paid",
+    "currency"
+   ],
+   "note": "The provider paid a seller out; the figures add up to the sales in it."
+  },
+  "PayslipIssued": {
+   "written_by": "cloud",
+   "payload": [
+    "payslip",
+    "period"
+   ],
+   "note": "LynkAcc's payroll made a payslip. Never whose, and never a figure."
+  },
+  "PreOrderArrived": {
+   "written_by": "cloud",
+   "payload": [
+    "pre_order",
+    "product_id"
+   ],
+   "note": "All the goods of a waiting order are here. Never who waits."
+  },
+  "CardRenewalSoon": {
+   "written_by": "cloud",
+   "payload": [
+    "card",
+    "day",
+    "period"
+   ],
+   "note": "A subscription on a card is likely to take money soon (an estimate)."
+  },
+  "CardSpendOutsideRules": {
+   "written_by": "cloud",
+   "payload": [
+    "txn",
+    "card",
+    "rules"
+   ],
+   "note": "A card payment is outside the organisation's own rules: a reason is asked. The payment is not stopped."
+  },
+  "CardReasonAsked": {
+   "written_by": "cloud",
+   "payload": [
+    "txn",
+    "card"
+   ],
+   "note": "The person who holds the card was asked for a reason."
   }
  }
 }

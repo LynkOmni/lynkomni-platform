@@ -1147,7 +1147,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/person_automations.py register (services/person_side.py)"
   },
   {
    "id": "closed-hours-reply",
@@ -1164,7 +1165,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/person_automations.py register (services/person_side.py)"
   },
   {
    "id": "back-in-stock",
@@ -1213,8 +1215,8 @@
    "build_section": 7,
    "family": "lynkgrow",
    "min_tier": "plus",
-   "trigger": "event:SaleRecorded",
-   "action": "Ask for a verified review once after a sale, with consent",
+   "trigger": "schedule:daily",
+   "action": "Ask for a verified review once, the day after a sale, with consent",
    "level": "auto",
    "assist": null,
    "touches": [],
@@ -1222,7 +1224,9 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "opt_in"
+   "consent": "opt_in",
+   "implemented_by": "services/person_automations.py register (services/person_side.py)",
+   "note": "Moved from event:SaleRecorded to the daily clock on 24 December 2026, so a buyer never gets the receipt and the question at the same moment."
   },
   {
    "id": "receipt-wallet",
@@ -1238,7 +1242,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/person_automations.py register (services/person_side.py)"
   },
   {
    "id": "chat-translation",
@@ -1254,7 +1259,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/person_automations.py register (services/person_side.py)"
   },
   {
    "id": "chat-suggested-replies",
@@ -1948,7 +1954,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/person_automations.py register (services/person_side.py)"
   },
   {
    "id": "storefront-first-paid-listing",
@@ -2671,7 +2678,7 @@
    "offline": false,
    "default": "off",
    "standing_instruction": false,
-   "implemented_by": "planned: section 7 (NEW UPDATE 4, blueprint 63.4) on LynkFlow",
+   "implemented_by": "services/person_automations.py register (services/person_side.py)",
    "consent": "transactional"
   },
   {
@@ -3342,7 +3349,8 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "note": "Moved from 4B to 7 on 2026-11-25 with the person's own side (account.lynkomni.com/work), where payslips are shown; LynkHR in 4B sends payroll figures only."
+   "note": "Moved from 4B to 7 on 2026-11-25 with the person's own side (account.lynkomni.com/work), where payslips are shown; LynkHR in 4B sends payroll figures only.",
+   "implemented_by": "services/person_automations.py register (services/person_side.py)"
   },
   {
    "id": "settlement-match",
@@ -3430,7 +3438,11 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "implemented_by": "services/person_automations.py register (services/person_side.py)",
+   "never_doubles_with": [
+    "back-in-stock"
+   ]
   },
   {
    "id": "hold-balance-reminder",
@@ -3958,7 +3970,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/person_automations.py register (services/person_side.py)"
   },
   {
    "id": "card-spending-reason",
@@ -3974,7 +3987,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/person_automations.py register (services/person_side.py)"
   },
   {
    "id": "webhook-resend",
