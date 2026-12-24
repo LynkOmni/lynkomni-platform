@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "nl",
+ "native": "Nederlands",
+ "source_sha256": "fd7a5ac21bf6a73855373d8fd799710035c968a4b87947be50850222539e617e",
+ "texts": {
+  "mtp_agree": "Ik ga akkoord",
+  "mtp_agree_1": "Alleen tijdens je dienst.",
+  "mtp_agree_2": "Alleen de eigenaar en de managers van {shop} kunnen die zien.",
+  "mtp_agree_3": "Ze wordt vanzelf gewist na de tijd die het abonnement bepaalt.",
+  "mtp_agree_4": "Je kunt op elk moment stoppen.",
+  "mtp_agree_title": "Je positie delen op het werk",
+  "mtp_batt": "Batterij: {n}%",
+  "mtp_end": "Mijn dienst beëindigen",
+  "mtp_kept": "Posities bewaard op deze telefoon: {n}. Ze worden verstuurd zodra er verbinding is.",
+  "mtp_last": "Batterij vrijwel leeg: er is een laatste bericht verstuurd.",
+  "mtp_left": "Weggelaten omdat ze niet klopten: {n}",
+  "mtp_low": "Batterij bijna leeg: de telefoon meldt minder vaak.",
+  "mtp_marked": "Bewaard maar als onzeker gemarkeerd: {n}",
+  "mtp_moving": "In beweging",
+  "mtp_off": "Je positie wordt niet gedeeld",
+  "mtp_on": "Je positie wordt gedeeld met {shop}",
+  "mtp_pace": "Meldtempo: elke {n} s",
+  "mtp_sent": "Verstuurde posities: {n}",
+  "mtp_start": "Mijn dienst starten",
+  "mtp_still": "Staat stil",
+  "mtp_stop": "Stoppen met delen",
+  "mtp_why_shift": "Je bent niet in dienst. Er wordt niets bewaard.",
+  "title": "LynkMotion-trackertelefoon"
+ }
+}

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "95db0d31039f8089591ae6895d6980032c56707053adee2eb2364dd1b0e9f733",
+ "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
  "texts": {
   "active_sessions": "使用中的工作階段",
   "add_passkey": "新增密碼金鑰",
@@ -203,6 +203,7 @@
   "page_permissions": "權限",
   "page_privacy": "隱私與資料",
   "page_profile": "個人資料",
+  "page_saved": "已儲存的文章",
   "page_scan": "掃描",
   "page_security": "安全中心",
   "page_start": "創立企業",

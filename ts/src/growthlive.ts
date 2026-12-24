@@ -34,8 +34,8 @@ export interface GwForm { fields: { name: GwField; required: boolean }[]; consen
 export type GwBody = GwKit | GwPage | GwForm;
 export interface GwVersion<T> { n: number; body: T; state: GwState; maker: string; /** Everyone who changed this version: none of them approves it. */ makers: string[]; approver: string | null; at: number; print: string; why: string; views: number }
 export interface GwThing<T> { id: string; kind: GwKind; name: string; versions: GwVersion<T>[]; live: number | null }
-export interface GwConsent { channel: GwConsentChannel; state: "given" | "pending" | "withdrawn"; wording: string; form: string; formVersion: number; page: string; pageVersion: number; at: number; confirmed: number | null }
-export interface GwSubmission { id: string; form: string; formVersion: number; page: string; pageVersion: number; at: number; values: Record<string, string>; email: string; consents: GwConsent[]; merged: number }
+export interface GwConsent { channel: GwConsentChannel; state: "given" | "pending" | "withdrawn"; wording: string; form: string; formVersion: number; page: string; pageVersion: number; at: number; confirmed: number | null; /** When it was withdrawn. */ ended?: number }
+export interface GwSubmission { id: string; form: string; formVersion: number; page: string; pageVersion: number; at: number; values: Record<string, string>; email: string; consents: GwConsent[]; merged: number; /** Deleted at the person's own request: only that an answer was given stays. */ erased?: boolean }
 export interface GwAccount { domain: string; name: string; tier: number; industry: string; country: string; owner: string; opportunity: string | null }
 export interface GwSignal { email: string; kind: GwSignalKind; at: number; source: "lynkgrow" | "page" | "form" | "person" }
 export interface GwProgramme { id: string; name: string; maker: string; state: GwPState; approver: string | null; accounts: string[]; plays: number[]; segments: Record<string, string>; launched: number | null; closed: number | null; why: string }
@@ -303,10 +303,16 @@ export class LiveGrowth {
   }
   withdraw(email: string, channel: GwConsentChannel): GwRes {
     const e = email.toLowerCase(); let n = 0;
-    for (const s of this.subs) if (s.email === e) for (const c of s.consents) if (c.channel === channel && c.state !== "withdrawn") { c.state = "withdrawn"; n++; }
+    for (const s of this.subs) if (s.email === e) for (const c of s.consents) if (c.channel === channel && c.state !== "withdrawn") { c.state = "withdrawn"; c.ended = this.now(); n++; }
     this.audience?.withdraw?.(e, channel);
     this.note("consent", "visitor", e, `${channel}:withdrawn`);
     return { ok: true, value: n };
+  }
+  /** Deletes what a person typed into a form, at their own request. */
+  eraseSub(id: string): boolean {
+    const s = this.subs.find((x) => x.id === id && !x.erased); if (!s) return false;
+    if (s.email) for (const l of this.log) if (l.ref === s.email) l.ref = s.id;
+    s.values = {}; s.email = ""; s.consents = []; s.erased = true; return true;
   }
   /** The person's consent for a channel now, from the latest record. */
   consentOf(email: string, channel: GwConsentChannel): GwConsent["state"] | "none" {

@@ -8,6 +8,9 @@
 import { glCountryDefaults } from "./glcore.js";
 import { LiveSupplierPortal } from "./supportal.js";
 import type { SuRole, SuView } from "./supportal.js";
+import { LiveSupplierAccount, acAddMinutes } from "./supacclive.js";
+import type { AcSupplierView } from "./supacclive.js";
+import { SkSupplierPart } from "./supacctpart.js";
 import type { CertKind, LiveSourcing, RegCheck } from "./sourcelive.js";
 import { suSupplierHtml } from "./supplierpage.js";
 import { SOURCING } from "./sourcing.generated.js";
@@ -28,11 +31,22 @@ const saMinor = (s: string): number => { const m = /^(\d+)(?:[.,](\d{1,2}))?$/.e
 export class SaView {
   who = "u-owner"; supplier = ""; note: { ok: boolean; text: string } | null = null; sampleOn = false;
   f: Record<string, string> = {}; sf: Record<string, string> = {};
-  private E: LiveSupplierPortal | null = null; private S: LiveSourcing | null = null;
+  private E: LiveSupplierPortal | null = null; private S: LiveSourcing | null = null; private AC: LiveSupplierAccount | null = null;
+  /** Minutes the labelled sample moved its own clock on, so a sample auction can be tried from start to end. */
+  shift = 0;
+  private part = new SkSupplierPart();
   constructor(private c: SaCtx) {}
   private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   /** The portal over LynkStock's sourcing engine as it is now (a new portal only when the engine itself was replaced). */
   get X(): LiveSupplierPortal { const S = this.c.src(); if (!this.E || this.S !== S) { this.E = new LiveSupplierPortal(S); this.S = S; } return this.E; }
+  now = (): string => acAddMinutes(`${this.c.today}T${new Date().toISOString().slice(11, 16)}`, this.shift);
+  /** The supplier account (catalogues, ship notices, invoices, auctions) over the same portal and sourcing engine. */
+  get A(): LiveSupplierAccount { const X = this.X; if (!this.AC || this.AC.portal !== X) { this.AC = new LiveSupplierAccount(X.src, X, this.now); this.shift = 0; } return this.AC; }
+  /** Loads the suppliers' sample once, for the pages that build on it. */
+  sample(): void { if (!this.X.people.length) this.loadSample(); }
+  /** A file a supplier chose on the preview (its catalogue). */
+  async fileIn(key: string, bytes: Uint8Array, name: string): Promise<boolean> { if (!key.startsWith("of:sa:s:catfile:")) return false; const me = this.X.person(this.supplier); this.note = null; if (me) this.part.note = await this.part.file(this.A, key.slice(16), bytes, name, this.cur(me.reg)); return true; }
+  private cur(reg: string): string { return this.c.src().reg(reg)?.currency ?? ""; }
   title(page: string): string { return this.t(`of_page_${page}`); }
   reset(): void { this.note = null; }
   private say(r: { ok: boolean; why?: string }, okWord: string, vars: Record<string, string | number> = {}): boolean {
@@ -41,7 +55,7 @@ export class SaView {
   private top(page: string, rule: string): string {
     const n = this.note ? (this.note.ok ? noticeHtml(this.t, { level: "success", text: this.note.text }) : noticeHtml(this.t, { level: "error", text: this.note.text, how: this.t("wf_fix") })) : "";
     const who = `<label class="of-field acl-who" for="saWho"><span>${saEsc(this.t("acl_working_as"))}</span><select id="saWho" data-in="of:sa:who">${SA_STAFF.map((p) => `<option value="${p.id}"${p.id === this.who ? " selected" : ""}>${saEsc(this.t(p.name))}</option>`).join("")}</select></label>`;
-    return `<h1>${saEsc(this.title(page))}</h1>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${saEsc(this.t("sa_sample_on"))}</span></p>` : ""}${page === "st_portal" ? who : ""}${n}<p class="note">${saEsc(this.t(rule))}</p>`;
+    return `<h1>${saEsc(this.title(page))}</h1>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${saEsc(this.t("sa_sample_on"))}</span></p>` : ""}${page === "st_portal" ? who : ""}${n}<p class="note">${saEsc(this.t(rule))}</p>`;   // the note stays under the title, whichever part of the page made it
   }
   private btn(act: string, word: string, cls = "secondary"): string { return `<button class="${cls}" data-act="of:sa:${saEsc(act)}">${saEsc(this.t(word))}</button>`; }
   private field(id: string, key: string, label: string, eg: string, mode = "text"): string {
@@ -96,7 +110,12 @@ export class SaView {
     if (!me) return `${this.top("st_portal_supplier", "sa_rule_st_portal_supplier")}${pick}${this.none()}`;
     this.supplier = me.id;
     const v = X.view(me.id, me.reg);
-    return `${this.top("st_portal_supplier", "sa_rule_st_portal_supplier")}${pick}${suSupplierHtml("invitations" in v ? (v as SuView) : null, { t: this.t, money: (n) => this.c.money(n), icon: this.c.icon, prefix: "of:sa:s:", role: me.role }, this.sf)}`;
+    return `${this.top("st_portal_supplier", "sa_rule_st_portal_supplier")}${pick}<div class="of-col">${suSupplierHtml("invitations" in v ? (v as SuView) : null, { t: this.t, money: (n) => this.c.money(n), icon: this.c.icon, prefix: "of:sa:s:", role: me.role }, this.sf)}${this.partHtml(me.id, me.reg, me.role)}</div>`;
+  }
+
+  private partHtml(person: string, reg: string, role: SuRole): string {
+    const v = this.A.viewFor(person, reg);
+    return "auctions" in v ? this.part.html(v as AcSupplierView, { t: this.t, money: (n) => this.c.money(n), icon: this.c.icon, prefix: "of:sa:s:", role }, this.cur(reg)) : "";
   }
 
   // ---- the sample: LynkStock's sourcing sample with its suppliers' people, and a supplier that registers itself ----------------------
@@ -146,7 +165,7 @@ export class SaView {
       else this.say(X.bid(me.id, me.reg, v, prices, b[`bidnote:${v}`] ?? ""), "su_ok_bid");
     } else if (k === "confirm") this.say(X.confirmRelease(me.id, me.reg, v, (b[`ship:${v}`] ?? "").trim()), "su_ok_confirmed");
     else if (k === "invite") { if (this.say(X.invite(me.id, (b["acct"] ?? "").trim(), me.reg, (b["role"] || "bidder") as SuRole), "sa_ok_invited")) b["acct"] = ""; }
-    else return false;
+    else { const r = this.part.act(p, this.A, me.id, me.reg, this.cur(me.reg)); if (!r) return false; this.note = r.text ? { ok: r.ok, text: this.t(r.text, r.vars) } : null; }
     return true;
   }
   input(key: string, value: string): boolean {
@@ -154,6 +173,7 @@ export class SaView {
     const k = key.slice(6);
     if (k === "who") { this.who = value; this.note = null; return true; }
     if (k === "supplier") { this.supplier = value; this.note = null; return true; }
+    if (k.startsWith("s:sk:")) return this.part.input(k.slice(5), value);
     if (k.startsWith("s:f:")) { this.sf[k.slice(4)] = value; return ["s:f:check", "s:f:ckind", "s:f:role"].includes(k); }
     if (k.startsWith("f:")) { this.f[k.slice(2)] = value; return k === "f:reg" || k === "f:role"; }
     return false;

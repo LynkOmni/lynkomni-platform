@@ -53,6 +53,13 @@ def problems(r):
         out.append("message kinds public and note")
 
     cc = r["contact_centre"]
+    af = r["answers_first"]
+    if not set(af["channels"]) <= set(r["channels"]) or "phone" in af["channels"]:
+        out.append("answers_first: only written channels the service desk carries")
+    if not 0 < af["margin_bp"] < af["sure_bp"] <= 10000 or af["min_person_tests"] >= af["min_tests"] or af["right_bp"] < 5000:
+        out.append("answers_first: how sure, the margin and the tests")
+    if not set(af["approve"]) <= set(cc["agent_roles"]) - {"agent", "observer"} or "observer" in af["write"]:
+        out.append("answers_first: only a lead or an admin approves, and an observer never writes")
     if set(cc["capacity"]) != set(r["channels"]) or not set(cc["live_channels"]) <= set(r["channels"]):
         out.append("contact centre: a capacity for every channel, live channels among them")
     if set(cc["targets"]) != set(cc["priorities"]) or any(set(t) != set(cc["metrics"]) or min(t.values()) <= 0 for t in cc["targets"].values()):

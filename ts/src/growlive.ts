@@ -84,6 +84,7 @@ export const grLeadsDoor = (leads: LiveLeads): GrLeads => ({
 });
 
 const GR_DAY = 1440;
+const grMailPrint = (email: string): string => shaHex(sha256(shaUtf8(email.trim().toLowerCase())));
 export function grPrint(c: Pick<GrCampaign, "segment" | "steps" | "goal" | "domain" | "timing">): string {
   return shaHex(sha256(shaUtf8(JSON.stringify({ segment: c.segment, steps: c.steps, goal: c.goal, domain: c.domain, ...(c.timing ? { timing: c.timing } : {}) }))));
 }
@@ -106,6 +107,8 @@ export class LiveGrow {
   leadsMade = new Set<string>();
   /** Quiet hours, best time and tired people (ts/src/growtime.ts), set by the host. */
   timing: GrTiming | null = null;
+  /** Fingerprints of the emails of people deleted at their own request: a later list never brings them back into messages. */
+  forgotten = new Set<string>();
   private n = 0; private recent = new Map<string, GrSend[]>();
   constructor(public people: readonly GrPerson[], public business: string, public now: () => number, public outbox: GrOutbox = grOutbox(),
     public domainCheck: GrDomainCheck = grDomainCheck(new Set()), public crm: GrCrmConsent | null = null, public leads: GrLeads | null = null) {}
@@ -156,8 +159,17 @@ export class LiveGrow {
         list.push({ given: true, basis, at: this.now() });
       }
       n++;
+      if (!old && r.email && this.forgotten.has(grMailPrint(r.email))) this.suppress(r.key, "do_not_contact", "all", "system");
     }
     return { ok: true, value: n };
+  }
+  /** Deletes a person at their own request: details, consents, what they opened and their place in every segment and journey. */
+  erase(key: string): boolean {
+    const c = this.contacts.get(key); if (!c) return false;
+    if (c.email) this.forgotten.add(grMailPrint(c.email));
+    this.exitAll(key, "do_not_contact"); this.contacts.delete(key); this.softs.delete(key); this.recent.delete(key); this.suppressed.delete(key);
+    for (const s of this.segments) s.keys = s.keys.filter((k) => k !== key);
+    return true;
   }
   private suppressions(key: string, ch: GrChannel): Set<GrSuppression> {
     const out = new Set<GrSuppression>();

@@ -227,7 +227,7 @@ export class LiveFixed {
       uninsured: this.books.assets.filter((a) => !a.disposed && !live.some((p) => p.assets.includes(a.id))) };
   }
   linkMaintenance(assetId: string, o: { date: string; kind: FxMaint; ref: string; cost: number; next: string; note: string }, by: string): FxRes {
-    if (!this.is(by, ["asset_manager", "accountant", "owner"])) return { ok: false, why: "fa_why_role" };
+    if (!this.is(by, ["asset_manager", "accountant", "finance", "owner"])) return { ok: false, why: "fa_why_role" };
     const a = this.asset(assetId);
     if (!a) return { ok: false, why: "fa_why_state" };
     if (!(FX.maintenance.kinds as readonly string[]).includes(o.kind)) return { ok: false, why: "fa_why_kind" };

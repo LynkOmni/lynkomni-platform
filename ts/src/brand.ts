@@ -121,3 +121,22 @@ export function brandMark(places: BrandPlaces, place: string, dark: boolean, cls
   const m = markFor(places, place, dark, widthPx);
   return `<span class="${cls}" role="img" aria-label="LynkOmni" data-brand-place="${place}" data-brand-asset="${m.asset}">${m.svg}</span>`;
 }
+
+/** The two profile pictures a chat ever shows (CHAT IDENTITY, master blueprint 119; brand places assistant-profile-picture and
+ *  support-profile-picture), as the build hands them over from the vendored release: LynkAssist's picture (the same in both
+ *  themes) with its small-size version, and LynkSupport's (the emblem on a disc, each theme its own) with its small-size
+ *  version. Screens say who and how big; never a file name here. */
+export interface IdentityPictures {
+  assistant: { full: string; small: string; smallAtOrBelowPx: number; name: string };
+  support: { light: { full: string; small: string }; dark: { full: string; small: string }; smallAtOrBelowPx: number; name: string };
+}
+let PIC_SEQ = 0;
+/** One profile picture as inline SVG. A drawing that carries its own gradient gets a fresh id each time, so a copy on a hidden
+ *  screen can never leave a visible one without its fill. */
+export function identityPictureSvg(p: IdentityPictures, who: "assistant" | "support", sizePx: number, dark: boolean): string {
+  const small = sizePx <= p[who].smallAtOrBelowPx;
+  const svg = who === "assistant" ? (small ? p.assistant.small : p.assistant.full) : p.support[dark ? "dark" : "light"][small ? "small" : "full"];
+  if (!svg.includes("lynk-assist-disc")) return svg;
+  const n = ++PIC_SEQ;
+  return svg.replace(/lynk-assist-disc(-small)?/g, (m) => `${m}-${n}`);
+}

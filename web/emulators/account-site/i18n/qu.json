@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "95db0d31039f8089591ae6895d6980032c56707053adee2eb2364dd1b0e9f733",
+ "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
  "texts": {
   "active_sessions": "Llamk'aq yaykusqakuna",
   "add_passkey": "Yaykuna llaveta yapay",
@@ -203,6 +203,7 @@
   "page_permissions": "Saqiykuna",
   "page_privacy": "Pakasqa kay willakuykunapas",
   "page_profile": "Perfil",
+  "page_saved": "Waqaychasqa qillqakuna",
   "page_scan": "Qhawarichiy",
   "page_security": "Amachay chawpi",
   "page_start": "Negociota qallariy",

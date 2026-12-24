@@ -118,7 +118,7 @@ export class StockView {
     const S = this.S, today = this.c.today, soon = fromDayNumber(dayNumber(today) + 30);
     const whs = S.warehouses.map((w) => [`<strong>${whEsc(w.code)}</strong>`, whEsc(w.name), whEsc(this.t(`wh_k_${w.kind}`)), whEsc(w.bins.length ? w.bins.map((b) => `${b.zone} · ${b.bin}`).join(", ") : this.t("wh_no_bins"))]);
     const layers = S.layers.filter((x) => x.qty > 0).sort((a, b) => a.sku.localeCompare(b.sku) || a.wh.localeCompare(b.wh) || a.seq - b.seq).map((x) => {
-      const state = x.expiry && x.expiry < today ? this.t("wh_expired") : x.expiry && x.expiry <= soon ? this.t("wh_expires_soon") : "";
+      const state = S.isBlocked(x.sku, x.wh, x.lot) ? this.t("wh_on_hold") : x.expiry && x.expiry < today ? this.t("wh_expired") : x.expiry && x.expiry <= soon ? this.t("wh_expires_soon") : "";
       return [whEsc(x.sku), whEsc(x.wh), whEsc(x.bin || "—"), whEsc(x.lot || "—"), whEsc(x.serial || "—"), `${whEsc(x.expiry || "—")}${state ? `<br><span class="of-why">${whEsc(state)}</span>` : ""}`, whEsc(whQty(x.qty)), this.m(x.value)];
     });
     const binsOf = (wh: string): [string, string][] => (S.warehouses.find((w) => w.code === wh)?.bins ?? []).map((b) => [b.bin, `${b.zone} · ${b.bin}`]);
@@ -173,7 +173,7 @@ export class StockView {
     const reject = this.open.startsWith("countno:") ? `<section class="of-form"><h2>${whEsc(this.t("wh_reject_count"))}</h2>${this.field("whCnWhy", "cnwhy", "acl_f_reason", "of_hint_reason")}<div class="acl-acts">${this.btn(`docountno:${this.open.slice(8)}`, "acl_reject", "primary")}${this.btn("close", "crl_cancel")}</div></section>` : "";
     const wos = S.writeOffs.slice().reverse().map((w) => [whEsc(w.no), whEsc(w.sku), whEsc([w.wh, w.lot, w.serial].filter(Boolean).join(" · ")), whEsc(whQty(w.qty)), whEsc(this.t(`wh_r_${w.reason}`)), whEsc(this.t(`bu_p_${w.state === "waiting" ? "waiting" : w.state === "approved" ? "approved" : "failed"}`)), w.state === "approved" ? this.m(w.value) : "—",
       this.acts(w.state === "waiting" ? (w.by === this.who ? [this.why("so_why_own")] : [this.btn(`wook:${w.no}`, "of_do_approve", "primary"), this.btn(`wono:${w.no}`, "acl_reject", "link")]) : [])]);
-    const flags = S.flags.filter((f) => f.open).map((f) => [whEsc(f.sku), whEsc(f.wh), whEsc(whQty(-S.onHand(f.sku, f.wh))), whEsc(f.ref), whEsc(f.day)]);
+    const flags = S.flags.filter((f) => f.open).map((f) => [whEsc(f.sku), whEsc(f.wh), whEsc(whQty(f.qty)), whEsc(f.ref), whEsc(f.day)]);
     const expired = S.expired(this.c.today);
     return `${this.top("st_counts")}<p class="note">${whEsc(this.t("wh_counts_rule"))}</p>${countBox}${reject}
       <section class="of-form"><h2>${whEsc(this.t("wh_start_count"))}</h2><div class="acl-form">${this.select("whCnWh", "cnwh", "wh_f_warehouse", this.whOpts())}${this.select("whCnBlind", "cnblind", "wh_f_blind", [["yes", this.t("wh_blind")], ["no", this.t("wh_open")]])}</div><div class="acl-acts">${this.btn("startcount", "wh_start_count", "primary")}</div></section>
@@ -195,7 +195,15 @@ export class StockView {
     const trace = code ? (moves.length ? `<ol class="rows">${moves.map((mv) => `<li><span>${whEsc(mv.day)}</span><span>${whEsc(this.t(`wh_mv_${mv.kind}`))}</span><span>${whEsc(mv.sku)} · ${whEsc(mv.wh)}</span><span class="of-num">${whEsc(whQty(mv.picks?.filter((p) => p.lot === code || p.serial === code).reduce((s, p) => s + p.qty, 0) ?? mv.qty))}</span><span class="of-nowrap">${whEsc(mv.ref)}</span></li>`).join("")}</ol>` : `<p class="note">${whEsc(this.t("wh_trace_none"))}</p>`) : "";
     return `${this.top("st_value")}<p class="note">${whEsc(this.t("wh_value_rule"))}</p>${rec}<p class="note">${whEsc(this.t(r.layersAgree ? "wh_layers_agree" : "wh_layers_differ"))}</p>
       <h2>${whEsc(this.t("wh_valuation"))}</h2>${val.length ? this.table(["so_f_item", "wh_f_warehouse", "wh_f_costing", "wh_col_on_hand", "wh_col_unit_cost", "of_col_amount"], val, [3, 4, 5]) : `<p class="note">${whEsc(this.t("so_none"))}</p>`}
-      <h2>${whEsc(this.t("wh_trace"))}</h2><div class="acl-form">${this.field("whTrace", "trace", "wh_f_trace", "wh_hint_trace")}</div>${trace}`;
+      <h2>${whEsc(this.t("wh_trace"))}</h2><div class="acl-form">${this.field("whTrace", "trace", "wh_f_trace", "wh_hint_trace")}</div>${trace}${code ? S.items.filter((i) => i.tracking === "lot" && S.moves.some((m) => m.sku === i.sku && m.picks?.some((p) => p.lot === code))).map((i) => this.lotCard(i.sku, code)).join("") : ""}`;
+  }
+  /** Where every unit of a lot is, and holding it everywhere at once (a recall) or letting it go again. */
+  private lotCard(sku: string, lot: string): string {
+    const S = this.S, w = S.whereLot(sku, lot), on = S.recalled(sku, lot), n = (q: number): string => whEsc(whQty(q)), id = `whRc${S.items.findIndex((i) => i.sku === sku)}`;
+    const rows = [...w.here.map((x) => [`<strong>${whEsc(x.wh)}</strong>`, n(x.qty)]), ...(w.road ? [[whEsc(this.t("wh_in_transit")), n(w.road)]] : []), ...w.out.map((x) => [whEsc(this.t(x.kind === "transfer_out" ? "wh_r_lost" : `wh_mv_${x.kind}`)), n(x.qty)])];
+    return `<section class="of-form"><h3>${whEsc(this.t("wh_lot_where", { code: lot }))} · ${whEsc(sku)}</h3>${this.table(["wh_col_what", "so_f_qty"], rows, [1])}
+      <p class="note">${whEsc(w.balance ? this.t("wh_lot_missing", { n: whQty(w.balance) }) : this.t("wh_lot_all", { n: whQty(w.came) }))}</p>${on ? `<p>${whEsc(this.t("wh_recall_on", { day: on.day, why: on.why }))}</p>` : ""}<p class="note">${whEsc(this.t("wh_recall_rule"))}</p>
+      <div class="acl-form">${this.field(id, `rcwhy:${sku}`, "acl_f_reason", "of_hint_reason")}</div><div class="acl-acts">${this.btn(`${on ? "recallend" : "recall"}:${sku}`, on ? "wh_recall_end" : "wh_recall")}</div></section>`;
   }
 
   // ---- the sample ------------------------------------------------------------------------------------------------------------
@@ -250,7 +258,7 @@ export class StockView {
       this.said(r, "wh_ok_shipped", { no: r.id ?? "" });
     }
     else if (k === "recvopen") { this.open = `recvopen:${v}`; this.f["rcline"] = "0"; this.f["rcqty"] = ""; }
-    else if (k === "receivetr") { const q = this.qty(this.f["rcqty"]); const r = q === null ? { ok: false, why: "st_why_qty" } : S.receiveTransfer(v, [{ line: Number(this.f["rcline"] ?? "0"), qty: q }], day); if (r.ok && "value" in r && r.value) B.stockTransfer({ date: day, ref: r.id!, amount: r.value, dir: "in", by: who }); this.said(r, "bu_ok_received", { no: r.id ?? "" }); if (r.ok) this.open = ""; }
+    else if (k === "receivetr") { const q = this.qty(this.f["rcqty"]); const r = q === null ? { ok: false, why: "st_why_qty" } : S.receiveTransfer(v, [{ line: Number(this.f["rcline"] ?? "0"), qty: q }], day); if (r.ok && "value" in r && r.value) { B.stockTransfer({ date: day, ref: r.id!, amount: r.value, dir: "in", by: who }); if (r.costDiff) B.stockCost({ date: day, ref: `${r.id}:diff`, amount: r.costDiff, by: who }); } this.said(r, "bu_ok_received", { no: r.id ?? "" }); if (r.ok) this.open = ""; }
     else if (k === "closetr") { const t = S.transfer(v), r = S.closeTransfer(v, who); if (r.ok && r.value) B.stockDifference({ date: day, ref: v, amount: -r.value, by: t?.by ?? who, approvedBy: who, transit: true }); this.said(r, "wh_ok_closed", { amount: this.c.money(r.value ?? 0) }); }
     else if (k === "startcount") { const r = S.startCount({ wh: this.f["cnwh"] ?? S.warehouses[0]?.code ?? "", blind: (this.f["cnblind"] ?? "yes") === "yes", day }, who); this.said(r, "wh_ok_count", { no: r.id ?? "" }); if (r.ok) this.open = `countopen:${r.id}`; }
     else if (k === "countopen") { this.open = this.open === `countopen:${v}` ? "" : `countopen:${v}`; }
@@ -268,6 +276,10 @@ export class StockView {
     else if (k === "askwo") { const q = this.qty(this.f["woqty"]); const r = q === null ? { ok: false, why: "st_why_qty" } : S.askWriteOff({ sku: this.f["wosku"] ?? this.itemOpts()[0]?.[0] ?? "", wh: this.f["wowh"] ?? S.warehouses[0]?.code ?? "", qty: q, reason: (this.f["woreason"] ?? "expired") as never, ...((this.f["wolot"] ?? "").trim() ? { lot: this.f["wolot"]!.trim() } : {}), ...((this.f["woserial"] ?? "").trim() ? { serial: this.f["woserial"]!.trim() } : {}), day }, who); this.said(r, "bu_ok_note"); if (r.ok) this.f["woqty"] = ""; }
     else if (k === "wook") { const w = S.writeOffs.find((x) => x.no === v), r = S.approveWriteOff(v, who); if (r.ok && r.value) B.stockDifference({ date: day, ref: v, amount: -r.value, by: w!.by, approvedBy: who }); this.said(r, "wh_ok_written_off", { amount: this.c.money(r.value ?? 0) }); }
     else if (k === "wono") this.said(S.rejectWriteOff(v, who), "bu_ok_rejected");
+    else if (k === "recall" || k === "recallend") {
+      const lot = (this.f["trace"] ?? "").trim(), o = { sku: v, lot, why: this.f[`rcwhy:${v}`] ?? "", day }, r = k === "recall" ? S.recallLot(o, who) : S.endRecall(o, who);
+      this.said(r, k === "recall" ? "wh_ok_recall" : "wh_ok_recall_end", { code: lot }); if (r.ok) this.f[`rcwhy:${v}`] = "";
+    }
     else if (k === "setneg") { const p = this.f["negative"] ?? "refuse"; if ((STOCK.negative.policies as readonly string[]).includes(p)) { S.negative = p as never; this.note = { ok: true, text: this.t("acl_ok_kept") }; } }
     return true;
   }

@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "id",
+ "native": "Bahasa Indonesia",
+ "source_sha256": "fd7a5ac21bf6a73855373d8fd799710035c968a4b87947be50850222539e617e",
+ "texts": {
+  "mtp_agree": "Saya setuju",
+  "mtp_agree_1": "Hanya selama giliran Anda.",
+  "mtp_agree_2": "Hanya pemilik dan manajer {shop} yang dapat melihatnya.",
+  "mtp_agree_3": "Terhapus sendiri setelah waktu yang ditetapkan paket.",
+  "mtp_agree_4": "Anda dapat berhenti kapan saja.",
+  "mtp_agree_title": "Bagikan posisi Anda saat bekerja",
+  "mtp_batt": "Baterai: {n}%",
+  "mtp_end": "Akhiri giliran saya",
+  "mtp_kept": "Posisi yang disimpan di ponsel ini: {n}. Dikirim saat ada sambungan.",
+  "mtp_last": "Baterai hampir habis: pesan terakhir telah dikirim.",
+  "mtp_left": "Dikeluarkan karena tidak masuk akal: {n}",
+  "mtp_low": "Baterai lemah: ponsel melapor lebih jarang.",
+  "mtp_marked": "Disimpan tetapi ditandai tidak pasti: {n}",
+  "mtp_moving": "Bergerak",
+  "mtp_off": "Posisi Anda tidak dibagikan",
+  "mtp_on": "Posisi Anda dibagikan kepada {shop}",
+  "mtp_pace": "Laju laporan: setiap {n} dtk",
+  "mtp_sent": "Posisi terkirim: {n}",
+  "mtp_start": "Mulai giliran saya",
+  "mtp_still": "Diam",
+  "mtp_stop": "Berhenti membagikan",
+  "mtp_why_shift": "Anda sedang tidak bertugas. Tidak ada yang disimpan.",
+  "title": "Ponsel pelacak LynkMotion"
+ }
+}
