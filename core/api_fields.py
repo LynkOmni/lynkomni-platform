@@ -2,7 +2,7 @@
 the same answer from a practice place as from a real business. Pure rules, the same as ts/src/devfields.ts (shared cases:
 contract/vectors/developers.v1.json fields). Whole numbers only. A field or value is refused by name, and every wrong one is named at once."""
 import base64, datetime as dt, hashlib
-from core import developers as D, files as FL, map_rules as MR
+from core import developers as D, files as FL, map_rules as MR, tracking_pass as TP
 from core.books import ADDED_TAXES, round_div
 from core.money import FALLBACK_CURRENCY
 
@@ -76,7 +76,8 @@ def _product(place, r, now): return {"unit": r["fields"].get("unit") or "each", 
 def _spot(place, r, now): return {"version": len(r["history"])}
 def _area(place, r, now): f = r["fields"]; return {"state": f.get("state") or "on", "version": len(r["history"]), "currency": f.get("currency")}
 def _seal(place, r, now): return {"issuer": "@practice", "state": r["fields"].get("state") or "valid"}
-WORKS = {"check.codes": _seal, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
+def _pass(place, r, now): return {"goods": f"https://shop.lynkomni.com/track/practice-{r['id']}", "state": r["fields"].get("step") or "created", "check": "passed", "lines": len(r["history"]), "holder": "@practice"}
+WORKS = {"trace.passes": _pass, "check.codes": _seal, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
 EMPTY = {"text": "", "money": 0, "whole": 0, "yesno": False, "list": [], "object": {}}
 
 
@@ -104,6 +105,13 @@ def refused(place, scope, body, id_=None):
         except Exception: return 422, "data is the file in base64"
         if FL.sniff(raw) in (None, "blocked"): return 422, "this type of file is not kept"
     if scope == "checkout:paylinks.write" and id_ is None and ((body["kind"] == "pay_link" and not (body.get("amount_minor") or 0) > 0) or not 1 <= (30 if body.get("days") is None else body["days"]) <= 90): return 422, "a link needs an amount above nothing and lasts 1 to 90 days"
+    if scope == "trace:passes.write":
+        if body.get("pass") is not None or body.get("epcis") is not None: return 422, PASS_PRACTICE
+        if id_ is None: return None if TP.goods_ok({k: v for k, v in body.items() if v is not None}) else (422, TP.REG["says"]["shape"])
+        was = r("trace.passes", id_)["fields"].get("step")
+        if not body.get("step"): return 422, "step is needed"
+        if was and TP.STEPS[was]["ends"]: return 422, TP.REG["says"]["after_end"]
+        if (body.get("to") is not None) != (body["step"] == "handed_over"): return 422, TP.REG["says"]["line"]
     if scope == "check:codes.write" and id_ is None and (len(body["sha256"]) != 64 or set(body["sha256"]) - set("0123456789abcdef")): return 422, SEAL_SAYS["sha256"]
     if scope in ("map:places.write", "map:areas.write"):
         was = r(scope.split(":")[1].replace("places.write", "map.places").replace("areas.write", "map.areas"), id_) if id_ else None; f = {**(was["fields"] if was else {}), **{k: v for k, v in body.items() if v is not None}}
@@ -114,6 +122,7 @@ def refused(place, scope, body, id_=None):
     return None
 
 
+PASS_PRACTICE = "a practice place makes its own passes: send the goods, then one step after another"
 SEAL_SAYS = {"sha256": "sha256 is the file's fingerprint: 64 characters, 0 to 9 and a to f"}
 
 

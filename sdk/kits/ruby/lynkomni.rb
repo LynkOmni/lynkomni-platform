@@ -43,7 +43,7 @@ module LynkOmni
     "motion-sea" => { "units" => "lg", "voyages" => "lg", "places" => "lg", "maps" => "lg" }.freeze,
     "motion-air" => { "units" => "lg", "flights" => "lg", "places" => "lg", "maps" => "lg" }.freeze,
     "map" => { "maps" => "lg", "places" => "lgmc", "areas" => "lgmc" }.freeze,
-    "trace" => { "shipments" => "lgmc", "proof" => "lg" }.freeze,
+    "trace" => { "shipments" => "lgmc", "proof" => "lg", "passes" => "lgmc" }.freeze,
     "guard" => { "assets" => "lg", "rules" => "lg" }.freeze,
     "sentry" => { "alerts" => "lg", "incidents" => "lg" }.freeze,
     "cctv" => { "cameras" => "lg", "clips" => "lg", "alarms" => "lg" }.freeze,

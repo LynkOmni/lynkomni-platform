@@ -180,6 +180,7 @@ type MapAPI struct {
 type TraceAPI struct {
 	Shipments Records
 	Proof     Records
+	Passes    Records
 }
 type GuardAPI struct {
 	Assets Records
@@ -310,7 +311,7 @@ func apis(c *Client) Apis {
 		MotionSea:  MotionSeaAPI{Units: r("motion-sea", "units", "lg"), Voyages: r("motion-sea", "voyages", "lg"), Places: r("motion-sea", "places", "lg"), Maps: r("motion-sea", "maps", "lg")},
 		MotionAir:  MotionAirAPI{Units: r("motion-air", "units", "lg"), Flights: r("motion-air", "flights", "lg"), Places: r("motion-air", "places", "lg"), Maps: r("motion-air", "maps", "lg")},
 		Map:        MapAPI{Maps: r("map", "maps", "lg"), Places: r("map", "places", "lgmc"), Areas: r("map", "areas", "lgmc")},
-		Trace:      TraceAPI{Shipments: r("trace", "shipments", "lgmc"), Proof: r("trace", "proof", "lg")},
+		Trace:      TraceAPI{Shipments: r("trace", "shipments", "lgmc"), Proof: r("trace", "proof", "lg"), Passes: r("trace", "passes", "lgmc")},
 		Guard:      GuardAPI{Assets: r("guard", "assets", "lg"), Rules: r("guard", "rules", "lg")},
 		Sentry:     SentryAPI{Alerts: r("sentry", "alerts", "lg"), Incidents: r("sentry", "incidents", "lg")},
 		Cctv:       CctvAPI{Cameras: r("cctv", "cameras", "lg"), Clips: r("cctv", "clips", "lg"), Alarms: r("cctv", "alarms", "lg")},
@@ -523,6 +524,18 @@ type CheckCodes struct {
 	State  string `json:"state"`
 	MadeAt int64  `json:"made_at"`
 }
+type TracePasses struct {
+	Id        string         `json:"id"`
+	Goods     string         `json:"goods"`
+	State     string         `json:"state"`
+	Check     string         `json:"check"`
+	Why       []any          `json:"why"`
+	Lines     int64          `json:"lines"`
+	Holder    *string        `json:"holder,omitempty"`
+	Known     []any          `json:"known"`
+	Pass      map[string]any `json:"pass"`
+	ChangedAt int64          `json:"changed_at"`
+}
 type InvoicingInvoicesNew struct {
 	Customer string                      `json:"customer"`
 	Lines    []InvoicingInvoicesLinesNew `json:"lines"`
@@ -594,6 +607,13 @@ type MapAreasNew struct {
 type CheckCodesNew struct {
 	Sha256 string `json:"sha256"`
 }
+type TracePassesNew struct {
+	Pieces         *int64         `json:"pieces,omitempty"`
+	WeightG        *int64         `json:"weight_g,omitempty"`
+	ColdLowTenths  *int64         `json:"cold_low_tenths,omitempty"`
+	ColdHighTenths *int64         `json:"cold_high_tenths,omitempty"`
+	Pass           map[string]any `json:"pass,omitempty"`
+}
 type CrmContactsChange struct {
 	Fields map[string]any `json:"fields"`
 }
@@ -621,6 +641,14 @@ type MapAreasChange struct {
 }
 type CheckCodesChange struct {
 	State string `json:"state"`
+}
+type TracePassesChange struct {
+	Step    *string        `json:"step,omitempty"`
+	At      *string        `json:"at,omitempty"`
+	Country *string        `json:"country,omitempty"`
+	Place   *string        `json:"place,omitempty"`
+	To      *string        `json:"to,omitempty"`
+	Epcis   map[string]any `json:"epcis,omitempty"`
 }
 
 // </register>

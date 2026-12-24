@@ -5,7 +5,7 @@ import { shaHex, sha256 } from "./sha256.js";
 import type { DevFields, DevPlace, DevRecord } from "./devplaces.js";
 
 type Dict = Record<string, Record<string, string>>;
-const RFX = DEVELOPERS.fields as unknown as { gives: Dict; takes: Dict; changes: Dict; answers: Dict; inside: Dict; choices: Record<string, readonly string[]>; moves: Record<string, readonly string[]>; samples: Record<string, DevFields>; open_leave: readonly string[]; added_taxes: readonly string[]; map_says: Record<string, string>; seal_says: Record<string, string>; currency: string; allowed: Record<string, string | null>; blocked: readonly string[] };
+const RFX = DEVELOPERS.fields as unknown as { gives: Dict; takes: Dict; changes: Dict; answers: Dict; inside: Dict; choices: Record<string, readonly string[]>; moves: Record<string, readonly string[]>; samples: Record<string, DevFields>; open_leave: readonly string[]; added_taxes: readonly string[]; map_says: Record<string, string>; seal_says: Record<string, string>; pass_says: Record<string, string>; pass_ends: readonly string[]; currency: string; allowed: Record<string, string | null>; blocked: readonly string[] };
 const RFX_DAY = 86400, rfxObj = (v: unknown): v is DevFields => !!v && typeof v === "object" && !Array.isArray(v), rfxWhole = (v: unknown): v is number => Number.isSafeInteger(v), rfxOwn = <T>(d: Record<string, T>, k: string): T | undefined => (Object.hasOwn(d, k) ? d[k] : undefined);
 const rfxDay = (v: unknown): boolean => typeof v === "string" && /^\d{4}-\d\d-\d\d$/.test(v) && !Number.isNaN(Date.parse(v)) && new Date(Date.parse(v)).toISOString().slice(0, 10) === v;
 const RFX_IS: Record<string, (v: unknown) => boolean> = { text: (v) => typeof v === "string", day: rfxDay, whole: rfxWhole, money: rfxWhole, yesno: (v) => typeof v === "boolean", list: Array.isArray, object: rfxObj }, RFX_A: Record<string, string> = { text: "text", day: "a day such as 2027-01-31", whole: "a whole number", money: "a whole number", yesno: "true or false", list: "a list", object: "an object" };
@@ -40,6 +40,7 @@ function rfxInvoice(p: DevPlace, r: DevRecord, now: number): DevFields {
   return { number: `P${1 + p.records.filter((x) => x.kind === r.kind && rfxNo(x.id) < rfxNo(r.id)).length}`, state: owed === 0 && credited ? "credited" : now > due ? "overdue" : "issued", net_minor: net, tax_minor: tax, total_minor: net + tax, paid_minor: 0, credited_minor: credited, owed_minor: owed, issued_at: r.at, due_at: due };
 }
 const RFX_WORKS: Record<string, (p: DevPlace, r: DevRecord, now: number) => DevFields> = {
+  "trace.passes": (_, r) => ({ goods: `https://shop.lynkomni.com/track/practice-${r.id}`, state: r.fields["step"] || "created", check: "passed", lines: r.history.length, holder: "@practice" }),
   "check.codes": (_, r) => ({ issuer: "@practice", state: r.fields["state"] || "valid" }), "map.places": (_, r) => ({ version: r.history.length }), "map.areas": (_, r) => ({ state: r.fields["state"] || "on", version: r.history.length, currency: r.fields["currency"] ?? null }),
   "invoicing.invoices": rfxInvoice, "documents.files": () => ({ version: 1 }), "stock.stock": (_, r) => ({ below_nothing: rfxInt(r.fields["quantity_thousandths"]) < 0 }), "projects.projects": (_, r) => ({ method: r.fields["method"] || "list" }), "pos.catalog": (_, r) => ({ unit: r.fields["unit"] || "each", tracks_stock: r.fields["tracks_stock"] ?? true }),
   "checkout.paylinks": (_, r, now) => { const ends = r.at + (rfxInt(r.fields["days"]) || 30) * RFX_DAY; return { total_minor: r.fields["amount_minor"] ?? null, made_at: r.at, ends_at: ends, state: r.fields["state"] || (now >= ends ? "ended" : "open") }; },
@@ -85,6 +86,11 @@ export function devRefuses(p: DevPlace, scope: string, body: DevFields, id: stri
   if (scope === "hr:leave.write" && !find("hr.staff", body["staff"])) return no(404, "there is no such person");
   if (scope === "documents:files.write") { const b = rfxBytes(body["data"]); if (!b) return no(422, "data is the file in base64"); if (!rfxType(b)) return no(422, "this type of file is not kept"); }
   if (scope === "checkout:paylinks.write" && !id) { const d = (body["days"] ?? 30) as number; if ((body["kind"] === "pay_link" && rfxInt(body["amount_minor"]) <= 0) || d < 1 || d > 90) return no(422, "a link needs an amount above nothing and lasts 1 to 90 days"); }
+  if (scope === "trace:passes.write") {
+    const says = RFX.pass_says, given = (k: string): boolean => (body[k] ?? null) !== null, step = body["step"] as string | undefined; if (given("pass") || given("epcis")) return no(422, says["practice"]!);
+    if (!id) { const g = (k: string): number | null => (body[k] ?? null) as number | null, lo = g("cold_low_tenths"), hi = g("cold_high_tenths"), most = (n: number | null, m: number): boolean => n === null || (n >= 1 && n <= m); if (!most(g("pieces"), 1_000_000) || !most(g("weight_g"), 1_000_000_000) || (lo === null) !== (hi === null) || (lo !== null && hi !== null && (lo < -2000 || hi > 2000 || lo > hi))) return no(422, says["shape"]!); }
+    else { if (!step) return no(422, "step is needed"); const was = find("trace.passes", id)?.fields["step"] as string | undefined; if (was && RFX.pass_ends.includes(was)) return no(422, says["after_end"]!); if (given("to") !== (step === "handed_over")) return no(422, says["line"]!); }
+  }
   if (scope === "check:codes.write" && !id && !/^[0-9a-f]{64}$/.test(body["sha256"] as string)) return no(422, RFX.seal_says["sha256"]!);
   if (scope === "map:places.write" || scope === "map:areas.write") { const w = rfxMap(scope, body, id ? find(scope === "map:places.write" ? "map.places" : "map.areas", id) : undefined); if (w) return no(422, RFX.map_says[w]!); }
   return null;

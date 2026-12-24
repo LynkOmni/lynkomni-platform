@@ -77,7 +77,7 @@ public final class LynkOmni {
   public final MotionAirApi motionAir = new MotionAirApi();
   public final class MapApi { public final Records maps = new Records("map", "maps", "lg"); public final Records places = new Records("map", "places", "lgmc"); public final Records areas = new Records("map", "areas", "lgmc"); }
   public final MapApi map = new MapApi();
-  public final class TraceApi { public final Records shipments = new Records("trace", "shipments", "lgmc"); public final Records proof = new Records("trace", "proof", "lg"); }
+  public final class TraceApi { public final Records shipments = new Records("trace", "shipments", "lgmc"); public final Records proof = new Records("trace", "proof", "lg"); public final Records passes = new Records("trace", "passes", "lgmc"); }
   public final TraceApi trace = new TraceApi();
   public final class GuardApi { public final Records assets = new Records("guard", "assets", "lg"); public final Records rules = new Records("guard", "rules", "lg"); }
   public final GuardApi guard = new GuardApi();

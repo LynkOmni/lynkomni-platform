@@ -230,6 +230,8 @@
   "trace:shipments.read": false,
   "trace:shipments.write": true,
   "trace:proof.read": false,
+  "trace:passes.read": false,
+  "trace:passes.write": true,
   "guard:assets.read": false,
   "guard:rules.read": false,
   "guard:zones.events": false,
@@ -619,6 +621,8 @@
    "trace:shipments.read": "trace.shipments",
    "trace:shipments.write": "trace.shipments",
    "trace:proof.read": "trace.proof",
+   "trace:passes.read": "trace.passes",
+   "trace:passes.write": "trace.passes",
    "guard:assets.read": "guard.assets",
    "guard:rules.read": "guard.rules",
    "guard:zones.events": "guard.zones",
@@ -3600,6 +3604,29 @@
    },
    {
     "args": [
+     "trace:passes.write",
+     {
+      "pieces": 3,
+      "weight_g": 12500
+     },
+     false
+    ],
+    "expect": []
+   },
+   {
+    "args": [
+     "trace:passes.write",
+     {
+      "step": "picked_up",
+      "country": "KE",
+      "place": "Nairobi"
+     },
+     true
+    ],
+    "expect": []
+   },
+   {
+    "args": [
      "invoicing:invoices.write",
      null,
      false
@@ -4118,6 +4145,25 @@
     }
    },
    {
+    "scope": "trace:passes.write",
+    "body": {
+     "pieces": 3,
+     "weight_g": 12500
+    },
+    "answer": {
+     "id": "sample-22",
+     "goods": "https://shop.lynkomni.com/track/practice-sample-22",
+     "state": "created",
+     "check": "passed",
+     "why": [],
+     "lines": 1,
+     "holder": "@practice",
+     "known": [],
+     "pass": {},
+     "changed_at": 1800000060
+    }
+   },
+   {
     "scope": "invoicing:invoices.write",
     "body": {
      "customer": "sample-4",
@@ -4145,7 +4191,7 @@
      "due_days": 7
     },
     "answer": {
-     "id": "sample-22",
+     "id": "sample-23",
      "number": "P3",
      "customer": "sample-4",
      "state": "issued",
@@ -4246,7 +4292,7 @@
      "kind": "donation"
     },
     "answer": {
-     "id": "sample-23",
+     "id": "sample-24",
      "kind": "donation",
      "currency": "KES",
      "total_minor": null,
@@ -4255,7 +4301,7 @@
      "made_at": 1800000060,
      "ends_at": 1802592060,
      "ref": null,
-     "url": "https://pay.lynkomni.com/link#practice-sample-23"
+     "url": "https://pay.lynkomni.com/link#practice-sample-24"
     }
    },
    {
@@ -4306,7 +4352,7 @@
      "currency": "KES"
     },
     "answer": {
-     "id": "sample-24",
+     "id": "sample-25",
      "kind": "delivery",
      "name": "Town centre",
      "points": [
@@ -4468,7 +4514,7 @@
      "currency": "KES"
     },
     "answer": {
-     "id": "sample-25",
+     "id": "sample-26",
      "kind": "delivery",
      "name": "Town centre",
      "points": [
@@ -4646,7 +4692,7 @@
      "currency": null
     },
     "answer": {
-     "id": "sample-26",
+     "id": "sample-27",
      "kind": "no_go",
      "name": "Town centre",
      "points": [
@@ -4762,7 +4808,7 @@
      "currency": "KES"
     },
     "answer": {
-     "id": "sample-27",
+     "id": "sample-28",
      "kind": "delivery",
      "name": "Town centre",
      "points": [
@@ -4815,7 +4861,7 @@
      "public": true
     },
     "answer": {
-     "id": "sample-28",
+     "id": "sample-29",
      "kind": "shop",
      "name": "Corner shop",
      "latitude_udeg": -1286389,
@@ -4851,7 +4897,7 @@
      "public": true
     },
     "answer": {
-     "id": "sample-29",
+     "id": "sample-30",
      "kind": "shop",
      "name": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
      "latitude_udeg": -1286389,
@@ -4867,12 +4913,12 @@
      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
     },
     "answer": {
-     "id": "sample-30",
+     "id": "sample-31",
      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
      "issuer": "@practice",
      "state": "valid",
      "made_at": 1800000060,
-     "code": "PRACTICE-sample-30"
+     "code": "PRACTICE-sample-31"
     }
    },
    {
@@ -4893,6 +4939,97 @@
     "refused": [
      422,
      "sha256 is the file's fingerprint: 64 characters, 0 to 9 and a to f"
+    ]
+   },
+   {
+    "scope": "trace:passes.write",
+    "body": {
+     "pieces": 0
+    },
+    "refused": [
+     422,
+     "this is not a tracking pass, or a part of it is missing"
+    ]
+   },
+   {
+    "scope": "trace:passes.write",
+    "body": {
+     "weight_g": 5
+    },
+    "answer": {
+     "id": "sample-32",
+     "goods": "https://shop.lynkomni.com/track/practice-sample-32",
+     "state": "created",
+     "check": "passed",
+     "why": [],
+     "lines": 1,
+     "holder": "@practice",
+     "known": [],
+     "pass": {},
+     "changed_at": 1800000060
+    }
+   },
+   {
+    "scope": "trace:passes.write",
+    "body": {
+     "cold_low_tenths": 5
+    },
+    "refused": [
+     422,
+     "this is not a tracking pass, or a part of it is missing"
+    ]
+   },
+   {
+    "scope": "trace:passes.write",
+    "body": {
+     "cold_low_tenths": 5,
+     "cold_high_tenths": 4
+    },
+    "refused": [
+     422,
+     "this is not a tracking pass, or a part of it is missing"
+    ]
+   },
+   {
+    "scope": "trace:passes.write",
+    "body": {
+     "cold_low_tenths": -20,
+     "cold_high_tenths": 80
+    },
+    "answer": {
+     "id": "sample-33",
+     "goods": "https://shop.lynkomni.com/track/practice-sample-33",
+     "state": "created",
+     "check": "passed",
+     "why": [],
+     "lines": 1,
+     "holder": "@practice",
+     "known": [],
+     "pass": {},
+     "changed_at": 1800000060
+    }
+   },
+   {
+    "scope": "trace:passes.write",
+    "body": {
+     "cold_low_tenths": -2001,
+     "cold_high_tenths": 80
+    },
+    "refused": [
+     422,
+     "this is not a tracking pass, or a part of it is missing"
+    ]
+   },
+   {
+    "scope": "trace:passes.write",
+    "body": {
+     "pass": {
+      "id": "x"
+     }
+    },
+    "refused": [
+     422,
+     "a practice place makes its own passes: send the goods, then one step after another"
     ]
    }
   ],
@@ -5117,6 +5254,18 @@
    },
    {
     "id": "sample-22",
+    "goods": "https://shop.lynkomni.com/track/practice-sample-22",
+    "state": "created",
+    "check": "passed",
+    "why": [],
+    "lines": 1,
+    "holder": "@practice",
+    "known": [],
+    "pass": {},
+    "changed_at": 1800000060
+   },
+   {
+    "id": "sample-23",
     "number": "P3",
     "customer": "sample-4",
     "state": "overdue",
@@ -5131,7 +5280,7 @@
     "due_at": 1800604860
    },
    {
-    "id": "sample-23",
+    "id": "sample-24",
     "kind": "donation",
     "currency": "KES",
     "total_minor": null,
@@ -5142,52 +5291,25 @@
     "ref": null
    },
    {
-    "id": "sample-24",
-    "kind": "delivery",
-    "name": "Town centre",
-    "points": [
-     {
-      "latitude_udeg": 0,
-      "longitude_udeg": 0
-     },
-     {
-      "latitude_udeg": 0,
-      "longitude_udeg": 10
-     },
-     {
-      "latitude_udeg": 10,
-      "longitude_udeg": 10
-     },
-     {
-      "latitude_udeg": 10,
-      "longitude_udeg": 0
-     }
-    ],
-    "price_minor": 20000,
-    "currency": "KES",
-    "state": "on",
-    "version": 1
-   },
-   {
     "id": "sample-25",
     "kind": "delivery",
     "name": "Town centre",
     "points": [
      {
       "latitude_udeg": 0,
-      "longitude_udeg": 179999990
+      "longitude_udeg": 0
      },
      {
       "latitude_udeg": 0,
-      "longitude_udeg": -179999990
+      "longitude_udeg": 10
      },
      {
       "latitude_udeg": 10,
-      "longitude_udeg": -179999990
+      "longitude_udeg": 10
      },
      {
       "latitude_udeg": 10,
-      "longitude_udeg": 179999990
+      "longitude_udeg": 0
      }
     ],
     "price_minor": 20000,
@@ -5197,6 +5319,33 @@
    },
    {
     "id": "sample-26",
+    "kind": "delivery",
+    "name": "Town centre",
+    "points": [
+     {
+      "latitude_udeg": 0,
+      "longitude_udeg": 179999990
+     },
+     {
+      "latitude_udeg": 0,
+      "longitude_udeg": -179999990
+     },
+     {
+      "latitude_udeg": 10,
+      "longitude_udeg": -179999990
+     },
+     {
+      "latitude_udeg": 10,
+      "longitude_udeg": 179999990
+     }
+    ],
+    "price_minor": 20000,
+    "currency": "KES",
+    "state": "on",
+    "version": 1
+   },
+   {
+    "id": "sample-27",
     "kind": "no_go",
     "name": "Town centre",
     "points": [
@@ -5223,7 +5372,7 @@
     "version": 1
    },
    {
-    "id": "sample-27",
+    "id": "sample-28",
     "kind": "delivery",
     "name": "Town centre",
     "points": [
@@ -5250,7 +5399,7 @@
     "version": 1
    },
    {
-    "id": "sample-28",
+    "id": "sample-29",
     "kind": "shop",
     "name": "Corner shop",
     "latitude_udeg": -1286389,
@@ -5260,7 +5409,7 @@
     "version": 1
    },
    {
-    "id": "sample-29",
+    "id": "sample-30",
     "kind": "shop",
     "name": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
     "latitude_udeg": -1286389,
@@ -5270,11 +5419,35 @@
     "version": 1
    },
    {
-    "id": "sample-30",
+    "id": "sample-31",
     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
     "issuer": "@practice",
     "state": "valid",
     "made_at": 1800000060
+   },
+   {
+    "id": "sample-32",
+    "goods": "https://shop.lynkomni.com/track/practice-sample-32",
+    "state": "created",
+    "check": "passed",
+    "why": [],
+    "lines": 1,
+    "holder": "@practice",
+    "known": [],
+    "pass": {},
+    "changed_at": 1800000060
+   },
+   {
+    "id": "sample-33",
+    "goods": "https://shop.lynkomni.com/track/practice-sample-33",
+    "state": "created",
+    "check": "passed",
+    "why": [],
+    "lines": 1,
+    "holder": "@practice",
+    "known": [],
+    "pass": {},
+    "changed_at": 1800000060
    }
   ]
  },

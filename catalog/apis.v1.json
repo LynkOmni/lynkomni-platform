@@ -395,7 +395,9 @@
    "scopes": [
     "shipments.read",
     "shipments.write",
-    "proof.read"
+    "proof.read",
+    "passes.read",
+    "passes.write"
    ],
    "own_account": true
   },

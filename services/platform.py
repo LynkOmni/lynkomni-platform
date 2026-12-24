@@ -106,6 +106,8 @@ class Platform(_Base):
         s.survey = Survey(s.cloud, s, s.notifier, SandboxPeopleMessages(), SandboxSurveyVoice(), SandboxSurveyRewards())   # LynkSurvey in full (build section 3B)
         from services.checks import Checks
         from services.check_codes import CheckCodes
+        from services.track_passes import TrackPasses
+        s.track_passes = TrackPasses(s)                       # one record of goods from company to company, signed line by line
         s.check_codes = CheckCodes(s)                         # the codes a business seals its own documents with
         s.checks = Checks(s)                                  # LynkCheck's one check engine in the cloud (CHECK UPDATE, blueprint 117; the catch-up of v0.275.0)
         s.panel = EmulatorPanel(s.cloud, s, s.notifier)                                 # the Emulator Panel (build section 3A)

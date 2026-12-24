@@ -10851,6 +10851,447 @@
     }
    }
   },
+  "/v1/trace/passes": {
+   "get": {
+    "operationId": "trace_passes_list",
+    "tags": [
+     "LynkTrace"
+    ],
+    "security": [
+     {
+      "key": [
+       "trace:passes.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "A list shows 50 records at a time. To get the next ones, send the last record's number as after."
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "required": [
+          "records",
+          "next"
+         ],
+         "properties": {
+          "records": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "goods": {
+              "type": "string"
+             },
+             "state": {
+              "type": "string"
+             },
+             "check": {
+              "type": "string"
+             },
+             "why": {
+              "type": "array"
+             },
+             "lines": {
+              "type": "integer"
+             },
+             "holder": {
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "known": {
+              "type": "array"
+             },
+             "pass": {
+              "type": "object"
+             },
+             "changed_at": {
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "goods",
+             "state",
+             "check",
+             "why",
+             "lines",
+             "holder",
+             "known",
+             "pass",
+             "changed_at"
+            ]
+           }
+          },
+          "next": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "operationId": "trace_passes_make",
+    "tags": [
+     "LynkTrace"
+    ],
+    "security": [
+     {
+      "key": [
+       "trace:passes.write"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "maxLength": 200
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "pieces": {
+          "type": "integer"
+         },
+         "weight_g": {
+          "type": "integer"
+         },
+         "cold_low_tenths": {
+          "type": "integer"
+         },
+         "cold_high_tenths": {
+          "type": "integer"
+         },
+         "pass": {
+          "type": "object"
+         }
+        },
+        "required": [],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/trace/passes/{record}": {
+   "get": {
+    "operationId": "trace_passes_get",
+    "tags": [
+     "LynkTrace"
+    ],
+    "security": [
+     {
+      "key": [
+       "trace:passes.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string"
+          },
+          "goods": {
+           "type": "string"
+          },
+          "state": {
+           "type": "string"
+          },
+          "check": {
+           "type": "string"
+          },
+          "why": {
+           "type": "array"
+          },
+          "lines": {
+           "type": "integer"
+          },
+          "holder": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "known": {
+           "type": "array"
+          },
+          "pass": {
+           "type": "object"
+          },
+          "changed_at": {
+           "type": "integer"
+          }
+         },
+         "required": [
+          "id",
+          "goods",
+          "state",
+          "check",
+          "why",
+          "lines",
+          "holder",
+          "known",
+          "pass",
+          "changed_at"
+         ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "patch": {
+    "operationId": "trace_passes_change",
+    "tags": [
+     "LynkTrace"
+    ],
+    "security": [
+     {
+      "key": [
+       "trace:passes.write"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "step": {
+          "type": "string",
+          "enum": [
+           "created",
+           "picked_up",
+           "at_hub",
+           "on_the_way",
+           "out_for_delivery",
+           "at_pickup_point",
+           "customs",
+           "held",
+           "handed_over",
+           "damaged",
+           "delivered",
+           "returned",
+           "lost"
+          ]
+         },
+         "at": {
+          "type": "string"
+         },
+         "country": {
+          "type": "string"
+         },
+         "place": {
+          "type": "string"
+         },
+         "to": {
+          "type": "string"
+         },
+         "epcis": {
+          "type": "object"
+         }
+        },
+        "required": [],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
   "/v1/guard/assets": {
    "get": {
     "operationId": "guard_assets_list",

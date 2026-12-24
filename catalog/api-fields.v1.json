@@ -19,7 +19,8 @@
   "map:places.read": {"id": "text", "kind": "text", "name": "text", "latitude_udeg": "whole", "longitude_udeg": "whole", "landmark": "text?", "public": "yesno", "version": "whole"},
   "map:areas.read": {"id": "text", "kind": "text", "name": "text", "points": "list", "price_minor": "money?", "currency": "text?", "state": "text", "version": "whole"},
   "map:maps.read": {"id": "text", "place": "text", "kind": "text", "lang": "text", "name": "text", "from_day": "day"},
-  "check:codes.read": {"id": "text", "sha256": "text", "issuer": "text", "state": "text", "made_at": "time"}
+  "check:codes.read": {"id": "text", "sha256": "text", "issuer": "text", "state": "text", "made_at": "time"},
+  "trace:passes.read": {"id": "text", "goods": "text", "state": "text", "check": "text", "why": "list", "lines": "whole", "holder": "text?", "known": "list", "pass": "object", "changed_at": "time"}
  },
  "takes": {
   "invoicing:invoices.write": {"customer": "text", "lines": "list", "due_days": "whole?", "taxes": "list?"},
@@ -33,7 +34,8 @@
   "checkout:paylinks.write": {"kind": "text", "amount_minor": "money?", "days": "whole?", "ref": "text?"},
   "map:places.write": {"kind": "text", "name": "text", "latitude_udeg": "whole", "longitude_udeg": "whole", "landmark": "text?", "public": "yesno?"},
   "map:areas.write": {"kind": "text", "name": "text", "points": "list", "price_minor": "money?", "currency": "text?"},
-  "check:codes.write": {"sha256": "text"}
+  "check:codes.write": {"sha256": "text"},
+  "trace:passes.write": {"pieces": "whole?", "weight_g": "whole?", "cold_low_tenths": "whole?", "cold_high_tenths": "whole?", "pass": "object?"}
  },
  "changes": {
   "crm:contacts.write": {"fields": "object"},
@@ -41,7 +43,8 @@
   "checkout:paylinks.write": {"state": "text"},
   "map:places.write": {"version": "whole", "kind": "text?", "name": "text?", "latitude_udeg": "whole?", "longitude_udeg": "whole?", "landmark": "text?", "public": "yesno?"},
   "map:areas.write": {"name": "text?", "points": "list?", "price_minor": "money?", "currency": "text?", "state": "text?"},
-  "check:codes.write": {"state": "text"}
+  "check:codes.write": {"state": "text"},
+  "trace:passes.write": {"step": "text?", "at": "text?", "country": "text?", "place": "text?", "to": "text?", "epcis": "object?"}
  },
  "answers": {
   "invoicing:credit_notes.write": {"id": "text", "invoice": "text", "owed_minor": "money"},
@@ -63,7 +66,8 @@
   "map:places.write kind": "map.v1.json places kinds",
   "map:areas.write kind": "map.v1.json areas kinds",
   "map:areas.write state": ["on", "off"],
-  "check:codes.write state": ["withdrawn"]
+  "check:codes.write state": ["withdrawn"],
+  "trace:passes.write step": "tracking-pass.v1.json steps"
  },
  "samples": {
   "invoicing:invoices.write": {"customer": "sample-4", "lines": [{"quantity_thousandths": 2000, "unit_minor": 1250}]},
@@ -83,7 +87,9 @@
   "map:areas.write": {"kind": "delivery", "name": "Town centre", "points": [{"latitude_udeg": -1290000, "longitude_udeg": 36810000}, {"latitude_udeg": -1290000, "longitude_udeg": 36830000}, {"latitude_udeg": -1275000, "longitude_udeg": 36830000}, {"latitude_udeg": -1275000, "longitude_udeg": 36810000}], "price_minor": 20000, "currency": "KES"},
   "map:areas.write change": {"price_minor": 25000},
   "check:codes.write": {"sha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"},
-  "check:codes.write change": {"state": "withdrawn"}
+  "check:codes.write change": {"state": "withdrawn"},
+  "trace:passes.write": {"pieces": 3, "weight_g": 12500},
+  "trace:passes.write change": {"step": "picked_up", "country": "KE", "place": "Nairobi"}
  },
  "inside": {
   "invoicing:invoices.write taxes": {"kind": "text", "rate_bp": "whole"},

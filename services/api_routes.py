@@ -6,7 +6,9 @@ import base64, calendar, itertools, time
 from urllib.parse import parse_qs, unquote, urlsplit
 from core import api_fields as F, developers as D
 
+from core.tracking_pass import to_epcis
 from services.check_codes import SAYS as SEAL_SAYS
+from services.track_passes import SAYS as PASS_SAYS
 PAGE = D.REG["practice"]["page"]
 def _epoch(ts): return calendar.timegm(time.strptime(ts[:19], "%Y-%m-%dT%H:%M:%S"))
 def _ask(path):
@@ -218,6 +220,22 @@ def register(p):
         return [show(r) for r in p.map_cloud.changes(0, q.get("place"), q.get("lang"), -1)]
     reads("map:places.read", lambda m, q: [spot(v) for v in p.map_cloud.places(m)]); writes("map:places.write", make_spot, move_spot)
     reads("map:areas.read", areas); writes("map:areas.write", keep_area, lambda m, i, b: keep_area(m, b, i)); reads("map:maps.read", names)
+
+    # ---- LynkTrace: the open tracking pass, one record of goods from company to company
+    def passing(fn, *a, **k):
+        try: return fn(*a, **k)
+        except ValueError as e: raise ValueError(PASS_SAYS.get(e.args[0], str(e.args[0])))
+    def passes(m, method, path, body):
+        if method != "GET": raise D.ApiError("wrong_method")
+        one, q = _ask(path); r = _show(p.track_passes.of(m), one, q); return {"id": one, "epcis": to_epcis(r["pass"])} if one and q.get("as") == "epcis" else r
+    def make_pass(m, b):
+        if b.get("pass") is not None: return passing(p.track_passes.take, m, b["pass"])
+        return passing(p.track_passes.start, m, {k: v for k, v in b.items() if v is not None})
+    def grow_pass(m, i, b):
+        if b.get("epcis") is not None: return passing(p.track_passes.bring_in, m, i, b["epcis"])
+        if not b.get("step"): raise D.ApiError("wrong_fields", detail=["step is needed"])
+        return passing(p.track_passes.add, m, i, b["step"], at=b.get("at"), **{k: b.get(k) for k in ("country", "place", "to")})
+    d.route("trace:passes.read", passes); writes("trace:passes.write", make_pass, grow_pass)
 
     # ---- LynkCheck: the results a business may act on, each with its reasons, never as an accusation
     reads("check:checks.read", lambda m, q: [{"id": x["record"], "service": x["service"], "kind": x["kind"], "result": x["check"]["result"] if isinstance(x["check"], dict) else x["check"], "reasons": x["reasons"]} for x in p.checks.please_check(m)])

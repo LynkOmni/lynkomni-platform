@@ -42,7 +42,7 @@ const APIS = [
   "motion-sea" => ["units" => "lg", "voyages" => "lg", "places" => "lg", "maps" => "lg"],
   "motion-air" => ["units" => "lg", "flights" => "lg", "places" => "lg", "maps" => "lg"],
   "map" => ["maps" => "lg", "places" => "lgmc", "areas" => "lgmc"],
-  "trace" => ["shipments" => "lgmc", "proof" => "lg"],
+  "trace" => ["shipments" => "lgmc", "proof" => "lg", "passes" => "lgmc"],
   "guard" => ["assets" => "lg", "rules" => "lg"],
   "sentry" => ["alerts" => "lg", "incidents" => "lg"],
   "cctv" => ["cameras" => "lg", "clips" => "lg", "alarms" => "lg"],

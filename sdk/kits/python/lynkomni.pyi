@@ -166,6 +166,17 @@ class CheckCodes(TypedDict):
     issuer: str
     state: str
     made_at: int
+class TracePasses(TypedDict):
+    id: str
+    goods: str
+    state: str
+    check: str
+    why: list[Any]
+    lines: int
+    holder: str | None
+    known: list[Any]
+    pass: dict[str, Any]
+    changed_at: int
 class InvoicingInvoicesNew(TypedDict):
     customer: str
     lines: list[InvoicingInvoicesLinesNew]
@@ -225,6 +236,12 @@ class MapAreasNew(TypedDict):
     currency: NotRequired[str | None]
 class CheckCodesNew(TypedDict):
     sha256: str
+class TracePassesNew(TypedDict):
+    pieces: NotRequired[int | None]
+    weight_g: NotRequired[int | None]
+    cold_low_tenths: NotRequired[int | None]
+    cold_high_tenths: NotRequired[int | None]
+    pass: NotRequired[dict[str, Any] | None]
 class CrmContactsChange(TypedDict):
     fields: dict[str, Any]
 class ProjectsTasksChange(TypedDict):
@@ -247,6 +264,13 @@ class MapAreasChange(TypedDict):
     state: NotRequired[str | None]
 class CheckCodesChange(TypedDict):
     state: str
+class TracePassesChange(TypedDict):
+    step: NotRequired[str | None]
+    at: NotRequired[str | None]
+    country: NotRequired[str | None]
+    place: NotRequired[str | None]
+    to: NotRequired[str | None]
+    epcis: NotRequired[dict[str, Any] | None]
 
 G = TypeVar("G")
 class Page(TypedDict, Generic[G]):
@@ -539,9 +563,16 @@ class _TraceProof:
     def list(self, **query: Any) -> Page[dict[str, Any]]: ...
     def each(self, **query: Any) -> Iterator[dict[str, Any]]: ...
     def get(self, id: str, **query: Any) -> dict[str, Any]: ...
+class _TracePasses:
+    def list(self, **query: Any) -> Page[TracePasses]: ...
+    def each(self, **query: Any) -> Iterator[TracePasses]: ...
+    def get(self, id: str, **query: Any) -> TracePasses: ...
+    def make(self, fields: TracePassesNew, repeat_key: str | None = None) -> TracePasses: ...
+    def change(self, id: str, fields: TracePassesChange, repeat_key: str | None = None) -> TracePasses: ...
 class _Trace:
     shipments: _TraceShipments
     proof: _TraceProof
+    passes: _TracePasses
 class _GuardAssets:
     def list(self, **query: Any) -> Page[dict[str, Any]]: ...
     def each(self, **query: Any) -> Iterator[dict[str, Any]]: ...
