@@ -183,16 +183,21 @@ export function chatLineHtml(reg: ChatRegister, look: ChatLook, kind: string, va
   return `<p class="ch-line" data-line="${chEsc(ln.kind)}" data-names="off">${look.icon(ln.icon)}<span>${chEsc(look.t(ln.words, ln.vars))}</span></p>`;
 }
 
+/** The label on LynkAssist's help for an agent: only the team sees it (also above a suggestion that is not a message yet). */
+export function agentHelpHtml(reg: ChatRegister, look: Pick<ChatLook, "t">): string {
+  return `<span class="ch-who ch-only" data-who="agent_help" data-names="off">${chatPictureHtml(reg, "assistant", "label")}<span>${chEsc(look.t(reg.identity.agent_help.words))}</span></span>`;
+}
+
 /** One message: who is speaking (picture and label), a quoted reply, the card from its service, the text, tools, then time,
  *  state and details. A line (someone joined, passed on, left) is drawn as a line, never as a bubble. */
 export function messageHtml(reg: ChatRegister, look: ChatLook, m: ChatMsg, v: ThreadView, quoted?: ChatMsg): string {
   if (m.line) return chatLineHtml(reg, look, m.line.kind, m.line.values);
   const act = v.act ?? "ch";
   if (m.agentOnly && !v.teamView) return "";                       // LynkAssist's help for the agent never reaches the customer
-  const who = m.agentOnly ? `<span class="ch-who ch-only" data-who="agent_help" data-names="off">${chatPictureHtml(reg, "assistant", "label")}<span>${chEsc(look.t(reg.identity.agent_help.words))}</span></span>` : chWho(reg, look, m);
+  const who = m.agentOnly ? agentHelpHtml(reg, look) : chWho(reg, look, m);
   const quote = quoted ? `<span class="ch-quote"><span class="ch-note">${chEsc(look.t("ch_reply_to"))}</span>${chEsc(quoted.text.slice(0, 80))}</span>` : "";
   const card = m.card && look.card ? look.card(m.card.kind, m.card.label) : "";
-  const bubble = (label: string): string => `<div class="ch-msg ${m.out ? "out" : "in"}${m.author === "assistant" ? " assist" : ""}${m.agentOnly ? " only" : ""}" data-id="${chEsc(m.id)}">${label}${quote}${card}${m.text ? `<span class="ch-text">${chEsc(m.text)}</span>` : ""}${m.noteHtml ?? ""}
+  const bubble = (label: string): string => `<div class="ch-msg ${m.out ? "out" : "in"}${m.author === "assistant" ? " assist" : ""}${m.agentOnly ? " only" : ""}" data-id="${chEsc(m.id)}">${label}${quote}${card}${m.text ? `<span class="ch-text" dir="auto">${chEsc(m.text)}</span>` : ""}${m.noteHtml ?? ""}
     ${chStream(reg, look, m, act)}${chUpload(look, m, act)}${chTools(reg, look, m, act)}${chMeta(reg, look, m, v, act)}</div>`;
   const side = m.agentOnly ? "" : chSide(reg, m);
   // with a picture beside it, the name sits above the bubble (the approved boards); without one it stays inside, as before

@@ -35,7 +35,7 @@ export interface SuView {
   people: readonly { id: string; account: string; role: SuRole; state: string }[];
 }
 
-const suDayOk = (d: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(d) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
+const suDayOk = (d: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
 const suGap = (a: string, b: string): number => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400000);
 
 export class LiveSupplierPortal {
@@ -62,6 +62,11 @@ export class LiveSupplierPortal {
     this.note(person, reg, what, ref, !why);
     return why ? { ok: false, why } : { ok: true };
   }
+
+  /** The same check for the supplier account (catalogues, ship notices, invoices, auctions); logged like any other. */
+  allowed(person: string, reg: string, right: SuRight, what: string, ref: string): SuRes { return this.may(person, reg, right, what, ref); }
+  /** May this person of the business decide on what suppliers send? A refusal is logged. */
+  staffMay(by: string, reg: string, what: string, ref: string): boolean { const ok = this.staff(by); this.note(by, reg, what, ref, ok); return ok; }
 
   // ---- people --------------------------------------------------------------------------------------------------------------------
   /** Walk-up registration: a person signs in with their account and registers their company through the engine's own checks; they

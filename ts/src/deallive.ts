@@ -100,6 +100,12 @@ export class LiveDeals {
     this.deals.push(d); this.step(d, who, "opened", { to: "new" });
     return { ok: true, id: String(d.n) };
   }
+  /** A deal brought in from an earlier system at the stage it had there (enterprise step 11, MIG-002). */
+  bringIn(o: { name: string; account: string; pipeline: string; amount: number; currency: string; close: string; stage: string }, who: string): Result {
+    if (!["new", "qualified", "proposal", "won", "lost"].includes(o.stage)) return { ok: false, why: "dl_why_pipeline" };
+    const r = this.open({ ...o, source: "import" }, who); if (!r.ok) return r;
+    const d = this.deals[this.deals.length - 1]!; if (o.stage !== "new") { d.stage = o.stage; this.step(d, who, "stage", { from: "new", to: o.stage }); } return r;
+  }
   /** Adds a person to the deal team with a role; only someone who sees the deal adds people. */
   addMember(n: number, member: string, role: string, who: string): Result {
     const d = this.mine(n, who);

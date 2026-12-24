@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "e0e8fbceb345169314c59b67d1f68bb0d06383badd8ec97516d722588d0b61df",
+ "source_sha256": "66a53456a0647ed98e9ea11f48246bd2d7c43d432d3e23460526359b52f37ec0",
  "texts": {
   "hub_act_add_keys": "Claves añadidas",
   "hub_act_approve": "Aprobado",
@@ -223,6 +223,8 @@
   "hub_slot_bank_feeds": "Conexiones de extractos bancarios",
   "hub_slot_document_reading": "Lectura de documentos",
   "hub_slot_tax_filing": "Presentación de declaraciones de impuestos",
-  "hub_slot_mail_calendar": "Conexión de correo y calendario"
+  "hub_slot_mail_calendar": "Conexión de correo y calendario",
+  "hub_slot_campaign_email": "Correos de las campañas de LynkGrow",
+  "hub_slot_campaign_text": "SMS de las campañas de LynkGrow"
  }
 }

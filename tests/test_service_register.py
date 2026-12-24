@@ -52,12 +52,15 @@ class ServiceRegister(unittest.TestCase):
     def test_every_word_exists(self):
         for p in PAGES:
             self.assertIn(f"of_page_{p}", OFFICE)
-        for f in ("serviceview.ts", "ccview.ts"):
+        for f in ("serviceview.ts", "ccview.ts", "caview.ts"):
             text = open(os.path.join(SRC, f), encoding="utf-8").read()
-            for k in set(re.findall(r'"((?:sd|cc)_[a-z0-9_]+)"', text)):
+            for k in set(re.findall(r'"((?:sd|cc|ca)_[a-z0-9_]+)"', text)):
                 self.assertIn(k, OFFICE, k)
-        for p in ("cht_board", "cht_inbox", "cht_people", "cht_queues", "cht_levels"):
+        for p in ("cht_board", "cht_inbox", "cht_people", "cht_queues", "cht_levels", "cht_assistant"):
             self.assertIn(f"of_page_{p}", OFFICE)
+        same = {"asked_person": "ca_f_person", "not_helped": "ca_col_not_helped", "person_topic": "ca_f_topics"}
+        for r in REG["answers_first"]["reasons"]:
+            self.assertIn(same.get(r, f"ca_r_{r}"), OFFICE, r)
         for fam, items in (("cc_state_", REG["contact_centre"]["conversation_states"]), ("cc_status_", REG["contact_centre"]["statuses"]), ("cc_role_", ["agent", "lead", "observer"]),
                            ("cc_metric_", REG["contact_centre"]["metrics"]), ("cc_mode_", REG["contact_centre"]["assignment"])):
             for i in items:
@@ -68,9 +71,12 @@ class ServiceRegister(unittest.TestCase):
         self.assertFalse(imports("servicelive.ts") & (money | {"inboxlive"}), "the inbox is handed in, never brought in")
         self.assertFalse(imports("inboxlive.ts") & (money | {"servicelive"}))
         # LynkChat works on its own (Beat the leader, standalone first): its engine brings in only its register and the shared calendar
-        self.assertEqual(imports("inboxlive.ts", True), {"service.generated", "bizcal"})
+        self.assertEqual(imports("inboxlive.ts", True), {"service.generated", "bizcal", "chat.generated", "chat"})   # and LynkChat's own masking of card numbers and codes
         # the shared parts a view may use beside its own engine: the error box and the editable table (v0.209.2, work-faster basics)
-        self.assertEqual(imports("ccview.ts"), {"inboxlive", "service.generated", "errorbox", "datagrid"})
+        self.assertEqual(imports("ccview.ts"), {"inboxlive", "service.generated", "errorbox", "datagrid", "caview", "chatview", "chat.generated"})
+        # the assistant that answers first (CHT-02) needs LynkChat's inbox, the registers and the shared fingerprint, and no other product
+        self.assertEqual(imports("chatassist.ts"), {"inboxlive", "service.generated", "agents.generated", "bizcal", "sha256"})
+        self.assertEqual(imports("caview.ts"), {"chatassist", "service.generated", "datagrid", "chatview", "chat.generated"})
 
     def test_contact_centre_rules(self):
         cc = REG["contact_centre"]

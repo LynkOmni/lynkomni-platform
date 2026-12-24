@@ -444,7 +444,10 @@
   "witness",
   "witnessmirrorsoflynkvotespubliclist",
   "www",
-  "zones"
+  "zones",
+  "campaigns",
+  "emailpartnerforlynkgrowcampaigns",
+  "textpartnerforlynkgrowcampaigns"
  ],
  "cases": [
   {
