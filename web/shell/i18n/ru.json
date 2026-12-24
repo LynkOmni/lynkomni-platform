@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "ba59e542cdaccc7a1650644d6fa93be6d21dc6de4824d633b853f8cd82bd9896",
+ "source_sha256": "f75821da4b8b78c77beafabccb543a5422b82af9b511a3e45c5a0867642370fb",
  "texts": {
   "account_menu": "Аккаунт",
   "action_add": "Добавить первый",
@@ -1467,6 +1467,10 @@
   "ppl_qu_j_hidden": "Талонов в небольших группах, не показанных отдельно: {n}.",
   "ppl_qa_star_hint": "Нажмите *, чтобы произнести пример вопроса.",
   "emk_em_motion_driver_phone": "Приложение водителя",
+  "emk_em_motion_dispatch_desk": "Диспетчерский пульт",
+  "emk_em_sentry_control_room": "Пульт охраны",
+  "emk_em_motion_tracker_phone": "Приложение-трекер",
+  "emk_em_motion_map": "Приложение карты",
   "emk_em_guard_patrol_phone": "Приложение обхода"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "ba59e542cdaccc7a1650644d6fa93be6d21dc6de4824d633b853f8cd82bd9896",
+ "source_sha256": "f75821da4b8b78c77beafabccb543a5422b82af9b511a3e45c5a0867642370fb",
  "texts": {
   "account_menu": "アカウント",
   "action_add": "最初の 1 件を追加",
@@ -1467,6 +1467,10 @@
   "ppl_qu_j_hidden": "{n} 枚は小さなグループにあり、単独では表示しません。",
   "ppl_qa_star_hint": "* を押すと質問の例を話します。",
   "emk_em_motion_driver_phone": "ドライバーアプリ",
+  "emk_em_motion_dispatch_desk": "配車デスク",
+  "emk_em_sentry_control_room": "管制室",
+  "emk_em_motion_tracker_phone": "トラッカーアプリ",
+  "emk_em_motion_map": "地図アプリ",
   "emk_em_guard_patrol_phone": "巡回アプリ"
  }
 }

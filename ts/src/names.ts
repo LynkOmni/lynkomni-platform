@@ -418,7 +418,7 @@ export function checkPlain(word: string): string[] {
 export function explainText(text: string, say?: Say, mode: NamesMode = "brand_first", seen: Set<string> = new Set()): string {
   return text.replace(nmPattern(), (_m, n: string) => { if (seen.has(n)) return n; seen.add(n); return labelText(n, say, mode); });
 }
-/** The lines printed paper ends with: one "LynkCheckout: Pay links & QR" line for each name it shows, wrapped to the width. */
+/** The lines printed paper ends with: one "LynkCart: Pay links & QR" line for each name it shows, wrapped to the width. */
 export function paperLines(lines: readonly string[], say?: Say, width = 32): string[] {
   const out: string[] = [];
   const names = [...new Set(lines.flatMap((l) => findNames(l).map((f) => f.name)))];

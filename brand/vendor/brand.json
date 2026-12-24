@@ -833,6 +833,14 @@
       "android": "lynkomni_icon_product_bet",
       "ios": "lynkomni-icon-product-bet"
     },
+    "product-check": {
+      "group": "products",
+      "accessibleName": "Check",
+      "svg": "icons/lynkomni-icon-product-check.svg",
+      "react": "ProductCheckIcon",
+      "android": "lynkomni_icon_product_check",
+      "ios": "lynkomni-icon-product-check"
+    },
     "ui-pay-card": {
       "group": "ui",
       "accessibleName": "Card payment",
@@ -1182,6 +1190,10 @@
     "android/res/drawable/lynkomni_icon_product_chat.xml": {
       "sha256": "40ab33d84e69a4b6f57b81127512f31a7a5706446d442d1f26c4d580b67ba75e",
       "bytes": 518
+    },
+    "android/res/drawable/lynkomni_icon_product_check.xml": {
+      "sha256": "034b937b38cf9802e5bfef7f4a3408cf159968705cb8408a5766fe213fd0d81d",
+      "bytes": 658
     },
     "android/res/drawable/lynkomni_icon_product_checkout.xml": {
       "sha256": "ed04f5f8bb009391e0ccfd0f5f0b2cf73fe9539f46339bd8c8d675b34c09361d",
@@ -1666,6 +1678,10 @@
     "icons/lynkomni-icon-product-chat.svg": {
       "sha256": "7934293bc064e9a7b53422467ab0f60eb21eecbc184124b0928ac3e4ae1905bb",
       "bytes": 195
+    },
+    "icons/lynkomni-icon-product-check.svg": {
+      "sha256": "e0a2d854f993bf54f0b5d35848c4acd64fc9ed4967262ee6668c8999b453c336",
+      "bytes": 335
     },
     "icons/lynkomni-icon-product-checkout.svg": {
       "sha256": "4c9c457fb5075d82587ce5cb9e5fd00f551353bf39be86127fbaf75a0b058f46",
@@ -2182,6 +2198,14 @@
     "icons/react/ProductChatIcon.js": {
       "sha256": "cfce02b73bb7cd267f0b5df1a460507d0eb6fac2c621816c16642a3df626c546",
       "bytes": 612
+    },
+    "icons/react/ProductCheckIcon.d.ts": {
+      "sha256": "c6d285c03f03cc1b37892cde8b6ae9a7beaac789fdb60e7c14176c5ebb78b114",
+      "bytes": 76
+    },
+    "icons/react/ProductCheckIcon.js": {
+      "sha256": "3f0a6e72f07a4b0a2569689df3a3e8937031ea4579e6da062b5b9a6b202f664c",
+      "bytes": 754
     },
     "icons/react/ProductCheckoutIcon.d.ts": {
       "sha256": "81b7dc55dcac46cea356d54b9c9b9f360472de9c11a21264b696759298803d7a",
@@ -2896,12 +2920,12 @@
       "bytes": 628
     },
     "icons/react/index.d.ts": {
-      "sha256": "4cc94f84b625021b3cb10570350268966866ddcc278c3250a4ef5747fcace4a1",
-      "bytes": 8943
+      "sha256": "57584f5693b7d64fedd7419ddd43a70b77293ed87ac35bec409d0c9554e58a36",
+      "bytes": 9025
     },
     "icons/react/index.js": {
-      "sha256": "f4dce89b11d4adead8f26a7c7f3dc03474bf6f086c694dfbcae9cb94b58e2b8e",
-      "bytes": 6034
+      "sha256": "9e2aabd4d70b1764ba916b1f7279e75909e9dd113fc8afff28472aee09962646",
+      "bytes": 6092
     },
     "ios/LynkOmniBrand.xcassets/Contents.json": {
       "sha256": "f5fb0e1f3a8142892ed092efb5955c1c2cc537003a89ad7bbdb9dade7fe8985f",
@@ -3190,6 +3214,14 @@
     "ios/LynkOmniIcons.xcassets/lynkomni-icon-product-chat.imageset/lynkomni-icon-product-chat.svg": {
       "sha256": "7934293bc064e9a7b53422467ab0f60eb21eecbc184124b0928ac3e4ae1905bb",
       "bytes": 195
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-product-check.imageset/Contents.json": {
+      "sha256": "f748ff8e8182073941b4ded9ec5d0a3a7e676983cd9ce23845fedd142bd859ec",
+      "bytes": 283
+    },
+    "ios/LynkOmniIcons.xcassets/lynkomni-icon-product-check.imageset/lynkomni-icon-product-check.svg": {
+      "sha256": "e0a2d854f993bf54f0b5d35848c4acd64fc9ed4967262ee6668c8999b453c336",
+      "bytes": 335
     },
     "ios/LynkOmniIcons.xcassets/lynkomni-icon-product-checkout.imageset/Contents.json": {
       "sha256": "c77d4c359da6be8f88c468755ae7d394eefc1d7de10000fd81f6407d8e56ed45",

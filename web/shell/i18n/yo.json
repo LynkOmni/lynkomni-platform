@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "ba59e542cdaccc7a1650644d6fa93be6d21dc6de4824d633b853f8cd82bd9896",
+ "source_sha256": "f75821da4b8b78c77beafabccb543a5422b82af9b511a3e45c5a0867642370fb",
  "texts": {
   "account_menu": "Àkáǹtì",
   "action_add": "Ṣàfikún àkọ́kọ́",
@@ -1467,6 +1467,10 @@
   "ppl_qu_j_hidden": "Tíkẹ́ẹ̀tì {n} wà nínú àwọn ẹgbẹ́ kékeré, a kò sì fi wọ́n hàn lọ́tọ̀.",
   "ppl_qa_star_hint": "Tẹ * láti sọ ìbéèrè àpẹẹrẹ.",
   "emk_em_motion_driver_phone": "Ohun èlò awakọ̀",
+  "emk_em_motion_dispatch_desk": "Tábìlì ìfiránṣẹ́",
+  "emk_em_sentry_control_room": "Yàrá ìṣàkóso",
+  "emk_em_motion_tracker_phone": "Áàpù ìtọpinpin",
+  "emk_em_motion_map": "Áàpù máàpù",
   "emk_em_guard_patrol_phone": "Áàpù ìṣọ́"
  }
 }

@@ -1625,7 +1625,7 @@ function officeHub(id: string, svc: OfficeService): string {
 }
 // ---- LynkHR, LynkProj and LynkFiles in the Business app (build section 4B step 4): the same pages as the browser, drawn by ts/src/workview.ts ----
 const WK_HUB: Record<string, WorkService> = { people: "lynkhr", projects: "lynkproject", documents: "lynkfiles" };
-const WV: WorkView = madeLater<WorkView>((): WorkView => new (late<typeof WorkView>("WorkView"))({ country: () => S.country, invoicer: () => late<typeof pfInvoicerFor>("pfInvoicerFor")(OV.inv.L), t, money, icon, chip, nav: NAV, today: "2026-11-25", dealPlans: () => OV.pipe.deals.plans(OV.pipe.who), contracts: () => OV.ct.draw("fl_contracts"), contractBook: () => OV.ct, books: () => OV.acc.books, expenses: (page) => OV.exp.draw(page), commission: (page) => OV.com.draw(page), success: (page) => OV.cs.draw(page), revenue: (page) => OV.rev.draw(page), capital: (page) => OV.fa.draw(page), controlling: (page) => OV.co.draw(page), forecast: (page) => OV.fc.draw(page) }));
+const WV: WorkView = madeLater<WorkView>((): WorkView => new (late<typeof WorkView>("WorkView"))({ country: () => S.country, invoicer: () => late<typeof pfInvoicerFor>("pfInvoicerFor")(OV.inv.L), t, money, icon, chip, nav: NAV, today: "2026-11-25", dealPlans: () => OV.pipe.deals.plans(OV.pipe.who), contracts: () => OV.ct.draw("fl_contracts"), contractBook: () => OV.ct, books: () => OV.acc.books, expenses: (page) => OV.exp.draw(page), commission: (page) => OV.com.draw(page), success: (page) => OV.cs.draw(page), revenue: (page) => OV.rev.draw(page), capital: (page) => OV.fa.draw(page), controlling: (page) => OV.co.draw(page), assist: (page) => OV.rd.draw(page), forecast: (page) => OV.fc.draw(page) }));
 let WKP = "";                                       // the page open inside its hub
 const WK_IDS = new Set(Object.values(WORK_PAGES).flatMap((ps) => ps.map((p) => p.id)));
 const wkCurrent = (svc: WorkService): string => (WORK_PAGES[svc].some((p) => p.id === WKP) ? WKP : WORK_PAGES[svc][0]!.id);
@@ -1833,7 +1833,7 @@ function agentSend(): void {
 
 // ---- a business without a till (41 E: Home, Invoices, Customers, Chats, Business) -----------------------------------------
 /** Invoicing is LynkInv (services/invoicing.py, a cloud service): issued invoices never change (a credit note instead), every
- *  invoice is paid through a LynkCheckout pay link, and an electronic payment counts only when the provider confirms it. */
+ *  invoice is paid through a LynkCart pay link, and an electronic payment counts only when the provider confirms it. */
 function invoices(): string {
   return `${topBar(t("tab_invoices"))}<div class="body"><button class="big" data-act="newinvoice">${icon("ui-plus")}<span>${esc(t("new_invoice"))}</span></button>
     <ul class="list card">${S.invoices.map((v) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(v.number)} · ${esc(v.customer)}</span><span class="sub">${esc(v.id)} · ${esc(money(v.amount))}</span></span>${chip(v.state)}</div></li>`).join("") || `<li><p class="info">${esc(t("no_invoices"))}</p></li>`}</ul>

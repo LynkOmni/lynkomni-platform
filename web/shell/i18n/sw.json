@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "ba59e542cdaccc7a1650644d6fa93be6d21dc6de4824d633b853f8cd82bd9896",
+ "source_sha256": "f75821da4b8b78c77beafabccb543a5422b82af9b511a3e45c5a0867642370fb",
  "texts": {
   "account_menu": "Akaunti",
   "action_add": "Ongeza ya kwanza",
@@ -1467,6 +1467,10 @@
   "ppl_qu_j_hidden": "Tiketi {n} ziko kwenye vikundi vidogo na hazionyeshwi peke yake.",
   "ppl_qa_star_hint": "Bonyeza * kusema swali la mfano.",
   "emk_em_motion_driver_phone": "Programu ya dereva",
+  "emk_em_motion_dispatch_desk": "Dawati la usambazaji",
+  "emk_em_sentry_control_room": "Chumba cha udhibiti",
+  "emk_em_motion_tracker_phone": "Programu ya ufuatiliaji",
+  "emk_em_motion_map": "Programu ya ramani",
   "emk_em_guard_patrol_phone": "Programu ya doria"
  }
 }

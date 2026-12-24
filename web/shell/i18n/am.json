@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "ba59e542cdaccc7a1650644d6fa93be6d21dc6de4824d633b853f8cd82bd9896",
+ "source_sha256": "f75821da4b8b78c77beafabccb543a5422b82af9b511a3e45c5a0867642370fb",
  "texts": {
   "account_menu": "መለያ",
   "action_add": "የመጀመሪያውን ያክሉ",
@@ -1467,6 +1467,10 @@
   "ppl_qu_j_hidden": "{n} ቲኬቶች በትናንሽ ቡድኖች ውስጥ ናቸው፤ ለብቻቸው አይታዩም።",
   "ppl_qa_star_hint": "የምሳሌ ጥያቄ ለመናገር * ይጫኑ።",
   "emk_em_motion_driver_phone": "የአሽከርካሪ መተግበሪያ",
+  "emk_em_motion_dispatch_desk": "የስምሪት ዴስክ",
+  "emk_em_sentry_control_room": "መቆጣጠሪያ ክፍል",
+  "emk_em_motion_tracker_phone": "የመከታተያ መተግበሪያ",
+  "emk_em_motion_map": "የካርታ መተግበሪያ",
   "emk_em_guard_patrol_phone": "የጥበቃ መተግበሪያ"
  }
 }

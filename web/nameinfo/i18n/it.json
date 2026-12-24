@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "c4bfd13f56484746c930cb9153af1245f9f7cb71b90d5ad96298ba10c5872d33",
+ "source_sha256": "2f7d135a0f8c90d02b61ded00bf026cb4dab74bd0a043486f9bfb77db11523ac",
  "texts": {
   "nma_academy": "Crea e segui corsi, con lezioni e certificati.",
   "nma_acc": "Tieni in ordine contabilità, spese e report.",
@@ -17,6 +17,7 @@
   "nma_booking": "Prenota viaggi, biglietti e appuntamenti in un solo posto.",
   "nma_cctv": "Guarda, registra e cerca ogni telecamera di ogni sede in un unico posto.",
   "nma_chat": "Chatta con clienti e squadra in un'unica casella.",
+  "nma_check": "Verifica persone, aziende, documenti, biglietti e prodotti in un unico posto.",
   "nma_checkout": "Invia un link di pagamento o mostra un codice QR per farti pagare.",
   "nma_crest": "Una linea di credito da un finanziatore autorizzato.",
   "nma_crm": "Segui i tuoi clienti, le trattative e i solleciti.",

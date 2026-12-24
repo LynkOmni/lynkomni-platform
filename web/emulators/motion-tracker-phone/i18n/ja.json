@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ja",
+ "native": "日本語",
+ "source_sha256": "fd7a5ac21bf6a73855373d8fd799710035c968a4b87947be50850222539e617e",
+ "texts": {
+  "mtp_agree": "同意します",
+  "mtp_agree_1": "勤務中のみ。",
+  "mtp_agree_2": "見られるのは{shop}のオーナーとマネージャーだけです。",
+  "mtp_agree_3": "プランで決められた期間が過ぎると自動的に消去されます。",
+  "mtp_agree_4": "いつでも止められます。",
+  "mtp_agree_title": "仕事中の位置を共有",
+  "mtp_batt": "バッテリー：{n}%",
+  "mtp_end": "勤務を終了",
+  "mtp_kept": "この電話に保存した位置：{n}。接続でき次第送信します。",
+  "mtp_last": "バッテリーがほぼ空です。最後のメッセージを送信しました。",
+  "mtp_left": "不自然なため除外：{n}",
+  "mtp_low": "バッテリー残量が少ないため、報告の回数を減らしています。",
+  "mtp_marked": "保存したが不確かと記録：{n}",
+  "mtp_moving": "移動中",
+  "mtp_off": "あなたの位置は共有されていません",
+  "mtp_on": "あなたの位置は{shop}と共有されています",
+  "mtp_pace": "報告の間隔：{n} 秒ごと",
+  "mtp_sent": "送信した位置：{n}",
+  "mtp_start": "勤務を開始",
+  "mtp_still": "停止中",
+  "mtp_stop": "共有を止める",
+  "mtp_why_shift": "勤務時間外です。何も保存されません。",
+  "title": "LynkMotion トラッカー電話"
+ }
+}

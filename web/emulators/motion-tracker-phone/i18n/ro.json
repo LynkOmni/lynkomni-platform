@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ro",
+ "native": "Română",
+ "source_sha256": "fd7a5ac21bf6a73855373d8fd799710035c968a4b87947be50850222539e617e",
+ "texts": {
+  "mtp_agree": "Sunt de acord",
+  "mtp_agree_1": "Doar în timpul turei dvs.",
+  "mtp_agree_2": "Doar proprietarul și managerii {shop} o pot vedea.",
+  "mtp_agree_3": "Se șterge singură după timpul stabilit de plan.",
+  "mtp_agree_4": "Puteți opri oricând.",
+  "mtp_agree_title": "Partajați-vă poziția la lucru",
+  "mtp_batt": "Baterie: {n} %",
+  "mtp_end": "Încheie tura mea",
+  "mtp_kept": "Poziții păstrate pe acest telefon: {n}. Se trimit când există conexiune.",
+  "mtp_last": "Baterie aproape goală: s-a trimis un ultim mesaj.",
+  "mtp_left": "Lăsate deoparte pentru că nu aveau sens: {n}",
+  "mtp_low": "Baterie scăzută: telefonul raportează mai rar.",
+  "mtp_marked": "Păstrate, dar marcate ca nesigure: {n}",
+  "mtp_moving": "În mișcare",
+  "mtp_off": "Poziția dvs. nu este partajată",
+  "mtp_on": "Poziția dvs. este partajată cu {shop}",
+  "mtp_pace": "Ritm de raportare: la fiecare {n} s",
+  "mtp_sent": "Poziții trimise: {n}",
+  "mtp_start": "Începe tura mea",
+  "mtp_still": "Stă pe loc",
+  "mtp_stop": "Oprește partajarea",
+  "mtp_why_shift": "Nu sunteți în tură. Nu se păstrează nimic.",
+  "title": "Telefon localizator LynkMotion"
+ }
+}

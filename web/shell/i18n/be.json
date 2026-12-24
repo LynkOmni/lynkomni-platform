@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "ba59e542cdaccc7a1650644d6fa93be6d21dc6de4824d633b853f8cd82bd9896",
+ "source_sha256": "f75821da4b8b78c77beafabccb543a5422b82af9b511a3e45c5a0867642370fb",
  "texts": {
   "account_menu": "Уліковы запіс",
   "action_add": "Дадаць першы",
@@ -1467,6 +1467,10 @@
   "ppl_qu_j_hidden": "Талонаў у меншых групах, не паказаных асобна: {n}.",
   "ppl_qa_star_hint": "Націсніце *, каб вымавіць прыклад пытання.",
   "emk_em_motion_driver_phone": "Праграма кіроўцы",
+  "emk_em_motion_dispatch_desk": "Дыспетчарскі пульт",
+  "emk_em_sentry_control_room": "Пульт аховы",
+  "emk_em_motion_tracker_phone": "Праграма-трэкер",
+  "emk_em_motion_map": "Праграма карты",
   "emk_em_guard_patrol_phone": "Праграма абходу"
  }
 }

@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "yo",
+ "native": "Yorùbá",
+ "source_sha256": "fd7a5ac21bf6a73855373d8fd799710035c968a4b87947be50850222539e617e",
+ "texts": {
+  "mtp_agree": "Mo gbà",
+  "mtp_agree_1": "Nígbà tí o bá wà lẹ́nu iṣẹ́ nìkan.",
+  "mtp_agree_2": "Olówó àti àwọn alábòójútó {shop} nìkan ló lè rí i.",
+  "mtp_agree_3": "Yóò pa ara rẹ̀ rẹ́ lẹ́yìn àkókò tí ètò náà yàn.",
+  "mtp_agree_4": "O lè dáwọ́ dúró nígbàkigbà.",
+  "mtp_agree_title": "Pín ipò rẹ níbi iṣẹ́",
+  "mtp_batt": "Bátìrì: {n}%",
+  "mtp_end": "Parí iṣẹ́ mi",
+  "mtp_kept": "Àwọn ipò tí a tọ́jú sórí fóònù yìí: {n}. A ó fi wọ́n ránṣẹ́ nígbà tí ìsopọ̀ bá wà.",
+  "mtp_last": "Bátìrì ti fẹ́rẹ̀ẹ́ tán: a ti fi ìfiránṣẹ́ ìkẹyìn ránṣẹ́.",
+  "mtp_left": "A fi wọ́n sílẹ̀ nítorí wọn kò bọ́gbọ́n mu: {n}",
+  "mtp_low": "Bátìrì ti lọ sílẹ̀: fóònù kò jábọ̀ lemọ́lemọ́ mọ́.",
+  "mtp_marked": "A tọ́jú wọn ṣùgbọ́n a sàmì sí wọn pé wọn kò dájú: {n}",
+  "mtp_moving": "Ó ń lọ",
+  "mtp_off": "A kò pín ipò rẹ",
+  "mtp_on": "A ń pín ipò rẹ pẹ̀lú {shop}",
+  "mtp_pace": "Ìyára ìjábọ̀: ní gbogbo ìṣẹ́jú-àáyá {n}",
+  "mtp_sent": "Àwọn ipò tí a fi ránṣẹ́: {n}",
+  "mtp_start": "Bẹ̀rẹ̀ iṣẹ́ mi",
+  "mtp_still": "Ó dúró",
+  "mtp_stop": "Dáwọ́ pínpín dúró",
+  "mtp_why_shift": "O kò sí lẹ́nu iṣẹ́. A kò tọ́jú nǹkan kan.",
+  "title": "Fóònù ìtọpinpin LynkMotion"
+ }
+}

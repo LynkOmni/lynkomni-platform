@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zh-Hans",
+ "native": "简体中文",
+ "source_sha256": "fd7a5ac21bf6a73855373d8fd799710035c968a4b87947be50850222539e617e",
+ "texts": {
+  "mtp_agree": "我同意",
+  "mtp_agree_1": "仅在您的班次期间。",
+  "mtp_agree_2": "只有{shop}的所有者和经理可以看到。",
+  "mtp_agree_3": "到达套餐设定的期限后会自动删除。",
+  "mtp_agree_4": "您可以随时停止。",
+  "mtp_agree_title": "在工作时共享您的位置",
+  "mtp_batt": "电量：{n}%",
+  "mtp_end": "结束我的班次",
+  "mtp_kept": "保存在此手机上的位置：{n}。有连接时会发送。",
+  "mtp_last": "电量即将耗尽：已发送最后一条消息。",
+  "mtp_left": "因不合理而被排除：{n}",
+  "mtp_low": "电量低：手机上报次数减少。",
+  "mtp_marked": "已保存但标记为不确定：{n}",
+  "mtp_moving": "移动中",
+  "mtp_off": "您的位置未共享",
+  "mtp_on": "您的位置正在与{shop}共享",
+  "mtp_pace": "上报节奏：每 {n} 秒",
+  "mtp_sent": "已发送的位置：{n}",
+  "mtp_start": "开始我的班次",
+  "mtp_still": "静止",
+  "mtp_stop": "停止共享",
+  "mtp_why_shift": "您不在班次中。不保存任何内容。",
+  "title": "LynkMotion 定位手机"
+ }
+}
