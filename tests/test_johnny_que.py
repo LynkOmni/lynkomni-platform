@@ -220,7 +220,7 @@ class JohnnyQueue(unittest.TestCase):
         for who, n in zip(team, (4, 3, 5, 4, 13)):
             for _ in range(n): k.mark_priority(k.issue("GEN")["ticket_id"], who)
         # the others average 4: 3 x 4 = 12, and 13 is more. For the one with 5 the others average 6: far from three times
-        self.ok(s.sync(k)); self.assertEqual(s.q.please_check(s.m, now=t), [{"staff": team[4], "sign": "priority", "times": 13}]); self.assertEqual(s.q.please_check(s.m, now=t + 31 * DAY), [])
+        self.ok(s.sync(k)); self.assertEqual(s.q.please_check(s.m, now=t), [{"staff": team[4], "sign": "priority", "times": 13, "check": "please_check"}]); self.assertEqual(s.q.please_check(s.m, now=t + 31 * DAY), [])
         self.assertFalse([n for n in dir(k) if n in ("call", "call_ticket", "move", "jump", "move_up")], "no button calls a chosen person"); self.assertEqual(sum(h["what"] == "priority" and h["by"] == team[4] for h in s.q.history(s.m)), 13)
 
     def test_que_18_two_hundred_phone_numbers_are_used_for_one_visit_and_forgotten_after_thirty_days(self):
