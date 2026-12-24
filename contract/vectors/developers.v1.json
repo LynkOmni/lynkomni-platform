@@ -750,6 +750,16 @@
    {
     "do": "reset",
     "args": [
+     "shop",
+     "sample",
+     1800000000,
+     "KES"
+    ],
+    "expect": null
+   },
+   {
+    "do": "reset",
+    "args": [
      "nothing",
      "sample",
      1800000000
@@ -892,6 +902,7 @@
     "expect": [
      null,
      [
+      "currency",
       "price_minor"
      ]
     ]
@@ -1005,7 +1016,7 @@
         "changed_at": 1800000000,
         "name": "Sample tea 100 g",
         "price_minor": 2000,
-        "currency": "RWF"
+        "currency": "KES"
        }
       ],
       "next": null
@@ -1028,7 +1039,7 @@
         "changed_at": 1800000000,
         "name": "Sample tea 100 g",
         "price_minor": 2000,
-        "currency": "RWF"
+        "currency": "KES"
        }
       ],
       "next": null
@@ -1880,6 +1891,7 @@
        "by": "k1",
        "did": "changed",
        "fields": [
+        "currency",
         "price_minor"
        ]
       }
@@ -1891,7 +1903,7 @@
      "fields": {
       "name": "Sample tea 100 g",
       "price_minor": 2000,
-      "currency": "RWF"
+      "currency": "KES"
      },
      "at": 1800000000,
      "history": [
@@ -1952,7 +1964,7 @@
       "product": "sample-1",
       "quantity_thousandths": 2000,
       "total_minor": 9000,
-      "currency": "RWF"
+      "currency": "KES"
      },
      "at": 1800000000,
      "history": [
@@ -1976,7 +1988,7 @@
       "product": "sample-2",
       "quantity_thousandths": 3000,
       "total_minor": 6000,
-      "currency": "RWF"
+      "currency": "KES"
      },
      "at": 1800000000,
      "history": [
@@ -2000,7 +2012,7 @@
       "customer": "sample-4",
       "sale": "sample-5",
       "total_minor": 9000,
-      "currency": "RWF"
+      "currency": "KES"
      },
      "at": 1800000000,
      "history": [

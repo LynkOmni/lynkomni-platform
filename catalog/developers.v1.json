@@ -200,16 +200,14 @@
      "pos.catalog",
      {
       "name": "Sample coffee 250 g",
-      "price_minor": 4500,
-      "currency": "RWF"
+      "price_minor": 4500
      }
     ],
     [
      "pos.catalog",
      {
       "name": "Sample tea 100 g",
-      "price_minor": 2000,
-      "currency": "RWF"
+      "price_minor": 2000
      }
     ],
     [
@@ -230,8 +228,7 @@
      {
       "product": "sample-1",
       "quantity_thousandths": 2000,
-      "total_minor": 9000,
-      "currency": "RWF"
+      "total_minor": 9000
      }
     ],
     [
@@ -239,8 +236,7 @@
      {
       "product": "sample-2",
       "quantity_thousandths": 3000,
-      "total_minor": 6000,
-      "currency": "RWF"
+      "total_minor": 6000
      }
     ],
     [
@@ -248,8 +244,7 @@
      {
       "customer": "sample-4",
       "sale": "sample-5",
-      "total_minor": 9000,
-      "currency": "RWF"
+      "total_minor": 9000
      }
     ]
    ]

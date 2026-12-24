@@ -34,7 +34,7 @@ def practice():
         elif what == "fill": r = list(P.fill(pl, *a))
         else: r = P.related(pl, *a)
         out.append({"do": what, "args": list(a), "expect": json.loads(json.dumps(r))})
-    do("reset", "shop", "sample", T); do("reset", "nothing", "sample", T); do("related", "sample-1"); do("related", "sample-7"); do("related", "sample-99")
+    do("reset", "shop", "sample", T); do("reset", "shop", "sample", T, "KES"); do("reset", "nothing", "sample", T); do("related", "sample-1"); do("related", "sample-7"); do("related", "sample-99")
     do("make", "invoicing.invoices", {"customer": "sample-4", "total_minor": 2500, "note": "my key is lk_live_abc", "pin": 1234}, "k1", T + 5)
     do("make", "crm.contacts", {"card": "4111 1111 1111 1111"}, "k1", T); do("make", "crm.contacts", {}, "k1", T); do("make", "crm.contacts", {"a": [1]}, "k1", T); do("make", "crm.contacts", {"a": "x" * 501}, "k1", T)
     do("change", "sample-1", "pos.catalog", {"price_minor": 4600, "currency": "RWF"}, "k1", T + 9); do("change", "sample-1", "pos.catalog", {"price_minor": 4600}, "k1", T + 10); do("change", "sample-1", "crm.contacts", {"a": 1}, "k1", T)

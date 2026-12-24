@@ -63,7 +63,9 @@ export function devFill(p: DevPlace, rows: readonly unknown[], by: string, t: nu
   if (bad.length) return { bad, added: 0 };
   for (const [k, f] of rows as [string, DevFields][]) devMake(p, k, f, by, t); return { bad: [], added: rows.length };
 }
-export function devReset(p: DevPlace, sample: string, by: string, t: number): boolean { const s = DP_SAMPLES[sample]; if (!s) return false; p.ahead = 0; p.n = 0; p.records = []; devFill(p, s, by, t); return true; }
+/** An amount in a sample is in the money the caller names. */
+export const devWithCurrency = (f: DevFields, currency: string | null): DevFields => (currency && Object.keys(f).some((k) => k.endsWith("_minor")) ? { ...f, currency } : { ...f });
+export function devReset(p: DevPlace, sample: string, by: string, t: number, currency: string | null = null): boolean { const s = DP_SAMPLES[sample]; if (!s) return false; p.ahead = 0; p.n = 0; p.records = []; devFill(p, s.map(([k, f]) => [k, devWithCurrency(f, currency)]), by, t); return true; }
 /** Records this one names, and records that name it. */
 export function devRelated(p: DevPlace, id: string): { id: string; kind: string; how: "names" | "named_by" }[] {
   const r = devFind(p, id); if (!r) return []; const mine = new Set(Object.values(r.fields).filter((v) => typeof v === "string"));

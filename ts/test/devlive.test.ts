@@ -55,7 +55,7 @@ test("a practice place tells the same story as the reference", () => {
   for (const [k, v] of Object.entries(P.cards)) assert.equal(devLooksLikeCard(k), v, k);
   for (const x of P.story) {
     const a = x.args; let r: unknown;
-    if (x.do === "reset") r = devReset(pl, a[0], a[1], a[2]) ? null : "sample";
+    if (x.do === "reset") r = devReset(pl, a[0], a[1], a[2], a[3] ?? null) ? null : "sample";
     else if (x.do === "make") { const w = devMake(pl, a[0], a[1] as DevFields, a[2], a[3]); r = w.ok ? [null, w.record.id] : [w.why, null]; }
     else if (x.do === "change") { const w = devChange(pl, a[0], a[1], a[2] as DevFields, a[3], a[4]); r = w.ok ? [null, w.names] : [w.why, []]; }
     else if (x.do === "page") { const w = devPage(pl, a[0], a[1]); r = w ? [null, w] : ["not_found", null]; }

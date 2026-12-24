@@ -98,10 +98,15 @@ def known_kind(kind):
     api, _, base = kind.partition("."); return api in D.APIS and any(kind_of(f"{api}:{s}") == kind for s in D.APIS[api]["scopes"])
 
 
-def reset(place, sample, by, t):
+def with_currency(fields, currency):
+    """An amount in a sample is in the money the caller names; with none named, the sample gives only the figure."""
+    return {**fields, "currency": currency} if currency and any(k.endswith("_minor") for k in fields) else dict(fields)
+
+
+def reset(place, sample, by, t, currency=None):
     """Empties the place, brings its clock back to today and fills it again with a sample when one is chosen. Numbers start again at 1."""
     if sample not in P["samples"]: return "sample"
-    place.update(ahead=0, n=0, records=[]); fill(place, P["samples"][sample], by, t); return None
+    place.update(ahead=0, n=0, records=[]); fill(place, [[k, with_currency(f, currency)] for k, f in P["samples"][sample]], by, t); return None
 
 
 def related(place, id_):

@@ -32,6 +32,8 @@ export class LiveDev {
   /** What the practice server of the developer answers. */
   server = 200;
   private repeats = new Map<string, { mark: string; answer: DevAnswer; at: number }>(); private second = new Map<string, { at: number; n: number }>(); private made = 0;
+  /** The money of the samples: the business's own, handed in by the page. */
+  currency: string | null = null;
   constructor(public now: () => number, private random: (n: number) => string = devRandom) {}
 
   app(id: string): DevApp | undefined { return this.apps.find((a) => a.id === id); }
@@ -141,12 +143,12 @@ export class LiveDev {
   newPlace(id: string, who: string, name: string, sample = "shop", copy: string | null = null): DevDone<{ place: DevSpot }> {
     const a = this.app(id), n = name.trim(); if (!this.may(a, who, "build")) return devNo("rights");
     if (!n || [...n].length > 50 || a.places.some((x) => x.doc.name.toLowerCase() === n.toLowerCase())) return devNo("place_name"); if (a.places.length >= DEVELOPERS.practice.per_app) return devNo("place_many");
-    let doc = devPlaceNew(n); if (copy) { const o = this.spot(a, copy); if (!o) return devNo("place_gone"); doc = { ...(JSON.parse(JSON.stringify(o.doc)) as DevPlace), name: n }; } else devReset(doc, sample, "sample", this.now());
+    let doc = devPlaceNew(n); if (copy) { const o = this.spot(a, copy); if (!o) return devNo("place_gone"); doc = { ...(JSON.parse(JSON.stringify(o.doc)) as DevPlace), name: n }; } else devReset(doc, sample, "sample", this.now(), this.currency);
     const place = { id: `pp${++this.made}`, doc }; a.places.push(place); return { ok: true, place };
   }
   private build(id: string, who: string, pid: string): { a: DevApp; p: DevSpot } | DevWhy { const a = this.app(id); if (!this.may(a, who, "build")) return "rights"; const p = this.spot(a, pid); return p ? { a, p } : "place_gone"; }
   private forget(a: DevApp, pid: string): void { for (const k of [...this.repeats.keys()]) if (k.startsWith(`${a.id}|test|${pid}|`)) this.repeats.delete(k); for (const h of a.hooks) h.sends = h.sends.filter((s) => s.from !== pid); }
-  resetPlace(id: string, who: string, pid: string, sample: string): DevDone { const x = this.build(id, who, pid); if (typeof x === "string") return devNo(x); devReset(x.p.doc, sample, "sample", this.now()); this.forget(x.a, pid); return { ok: true }; }
+  resetPlace(id: string, who: string, pid: string, sample: string): DevDone { const x = this.build(id, who, pid); if (typeof x === "string") return devNo(x); devReset(x.p.doc, sample, "sample", this.now(), this.currency); this.forget(x.a, pid); return { ok: true }; }
   deletePlace(id: string, who: string, pid: string): DevDone { const x = this.build(id, who, pid); if (typeof x === "string") return devNo(x); this.forget(x.a, pid); x.a.places = x.a.places.filter((p) => p.id !== pid); for (const k of x.a.keys) if (k.place === pid) k.stopped = true; return { ok: true }; }
   /** The place's clock and the next turn of its waiting notices go forward together. */
   forwardPlace(id: string, who: string, pid: string, seconds: number): DevDone { const x = this.build(id, who, pid); if (typeof x === "string") return devNo(x); if (!devForward(x.p.doc, seconds)) return devNo("time"); for (const h of x.a.hooks) for (const s of h.sends) if (s.from === pid && s.next !== null) { s.next -= seconds; s.first -= seconds; } return { ok: true }; }

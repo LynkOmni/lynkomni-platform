@@ -216,7 +216,7 @@ export class OfficeView {
     this.fw = new FwView({ t: c.t, icon: c.icon, today: c.today, money: c.money });
     this.gr = new GrView({ t: c.t, icon: c.icon, today: c.today, money: c.money });
     this.gw = new GwView({ t: c.t, icon: c.icon, today: c.today, grow: () => this.gr.X });
-    this.dp = new DpView({ t: c.t, icon: c.icon, today: c.today, money: c.money });
+    this.dp = new DpView({ t: c.t, icon: c.icon, today: c.today, money: c.money, currency: () => this.acc.books.gl.entity.currency });
     this.co = new CoView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books, procure: () => this.buy.proc, ...(c.workforce ? { workforce: c.workforce } : {}) });
     this.fc = new FcView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, crm: () => this.crm.crm, deals: () => this.pipe.deals, base: () => this.acc.books.gl.entity.currency, ...(c.country ? { country: c.country } : {}), commission: () => this.com.X, partners: () => this.pt.X, ...(c.workforce ? { workforce: c.workforce } : {}) });
     this.bd = new BdView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books, deals: () => this.pipe.deals, service: () => this.sd.X, success: () => this.cs.X, ...(c.workforce ? { workforce: c.workforce } : {}) });

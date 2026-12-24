@@ -20,7 +20,7 @@ class PracticePlaces:
     def _keep(s, place, doc, t):
         s.db.execute("update dv_places set doc=?, name=?, used=? where place=?", (json.dumps(doc, ensure_ascii=False), doc["name"], t, place)); s.db.commit()
 
-    def make(s, app, by, name, sample="shop", copy_of=None, now=None):
+    def make(s, app, by, name, sample="shop", copy_of=None, now=None, currency=None):
         """A new place, empty, filled with a sample, or a copy of another place of the same app."""
         s.dev._need(app, by, "build"); t = time.time() if now is None else now; name = (name or "").strip()
         if not 1 <= len(name) <= 50: raise ValueError("a practice place's name has 1 to 50 characters")
@@ -33,7 +33,7 @@ class PracticePlaces:
             doc = {**old["doc"], "name": name}
         else:
             doc = P.new(name, t)
-            if P.reset(doc, sample, "sample", int(t)): raise ValueError("no such sample")
+            if P.reset(doc, sample, "sample", int(t), currency): raise ValueError("no such sample")
         place = "pp_" + secrets.token_hex(6)
         s.db.execute("insert into dv_places values(?,?,?,?,?,?)", (place, app, name, json.dumps(doc, ensure_ascii=False), t, t)); s.db.commit()
         s.dev._fact("dev.place.made", now, app_id=app, place=place); return place
@@ -45,10 +45,10 @@ class PracticePlaces:
         x = s._mine(place, by); t = time.time() if now is None else now; bad, n = P.fill(x["doc"], rows, "person", int(t))
         if not bad: s._keep(place, x["doc"], t)
         return {"added": n, "problems": bad}
-    def reset(s, place, by, sample="empty", now=None):
+    def reset(s, place, by, sample="empty", now=None, currency=None):
         """Back to the start: records, clock, waiting notices and used repeat keys of this place alone."""
         x = s._mine(place, by); t = time.time() if now is None else now
-        if P.reset(x["doc"], sample, "sample", int(t)): raise ValueError("no such sample")
+        if P.reset(x["doc"], sample, "sample", int(t), currency): raise ValueError("no such sample")
         s._forget(place, x["app"]); s._keep(place, x["doc"], t)
     def _forget(s, place, app):
         s.db.execute("delete from dv_repeat where app=? and env=?", (app, f"test|{place}")); s.db.execute("delete from dv_sends where business=?", (place,))
