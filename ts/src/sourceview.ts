@@ -54,7 +54,7 @@ export class SourceView {
   private table(head: string[], rows: string[][], num: number[] = []): string { return this.tableWords(head.map((h) => this.t(h)), rows, num); }
   /** A table whose headings are already words (a criterion's own name, say). */
   private tableWords(head: string[], rows: string[][], num: number[] = []): string {
-    return `<div class="dg-wrap"><table class="of-table of-stack"><thead><tr>${head.map((h, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${scEsc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${scEsc(head[i] ?? "")}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    return `<div class="dg-wrap${head.length >= 5 ? " acl-wrap acl-wide" : ""}"><table class="of-table of-stack"><thead><tr>${head.map((h, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${scEsc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${scEsc(head[i] ?? "")}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
   private acts(list: string[]): string { return list.length ? `<span class="acl-acts">${list.join("")}</span>` : ""; }
   private why(word: string): string { return `<span class="of-why">${scEsc(this.t(word))}</span>`; }
