@@ -908,6 +908,9 @@
     "ck_scan",
     "ck_inspect",
     "ck_flows",
+    "ck_owners",
+    "ck_links",
+    "ck_figures",
     "ck_trust"
    ],
    "path": "/check"

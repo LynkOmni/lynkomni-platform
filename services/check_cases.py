@@ -369,12 +369,25 @@ class CheckCases:
     # ---- seen together, counted and paid
     def together(s, m, role):
         """This business's own cases that share a device, number or face. A sign for a person, never a refusal."""
-        s._role(role, "see"); return K.together({i: c["marks"] for i, c in s.cases.items() if c["merchant"] == m and c["marks"]})
+        s._role(role, "see")
+        if not s.p.billing.entitlement(m, "lynkcheck")["sealed_bids_fair_draws"]: raise PermissionError("a higher plan shows connected cases")
+        return s.shared(m)
+
+    def shared(s, m):
+        """The same groups for LynkOmni's own warning, which every plan has."""
+        return K.together({i: c["marks"] for i, c in s.cases.items() if c["merchant"] == m and c["marks"]})
 
     def figures(s, m, role):
         """Counts only: never a person."""
         s._role(role, "see"); mine = [c for c in s.cases.values() if c["merchant"] == m]; n = lambda st: sum(c["state"] == st for c in mine); paid = [f for f in s.fees if f["merchant"] == m]
         return {"cases": len(mine), **{st: n(st) for st in C["states"]}, "reused": sum(v["reused"] for c in mine for v in c["steps"].values()), "partner_cents": sum(f["price"] for f in paid), "share_cents": sum(f["share"] for f in paid), "paid_checks": len(paid)}
+
+    def report(s, m, role):
+        """The figures page: how many pass, how long it takes, where people stop and each flow beside the others, as counts only."""
+        s._role(role, "see"); paid = {}
+        for f in s.fees:
+            if f["merchant"] == m: paid[f["check"]] = paid.get(f["check"], 0) + f["price"] + f["share"]
+        return K.figures([{"flow": c["flow_name"], "state": c["state"], "at": c["at"], "moved": c["moved"], "agreed": c["consent"] is not None, "waiting": [x for x, v in c["steps"].items() if v["result"] == "waiting"], "fee": paid.get(i, 0)} for i, c in s.cases.items() if c["merchant"] == m])
 
     def please_check(s, m): return [{"check_id": i, "sign": "review", "check": "please_check"} for i, c in s.cases.items() if c["merchant"] == m and c["state"] == "review"]
 

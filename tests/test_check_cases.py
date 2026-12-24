@@ -78,6 +78,17 @@ class Cases(Desk):
         c = self.ask()["check"]; self.assertEqual(self.k.tick(T0 + 29 * D)["told"], []); self.assertEqual(self.k.tick(T0 + 30 * D)["told"], [c]); self.assertEqual(self.k.tick(T0 + 36 * D)["closed"], []); self.assertEqual(self.k.tick(T0 + 37 * D)["closed"], [c])
 
 
+class Report(Desk):
+    def test_the_report_counts_and_never_names(self):
+        for i in range(5): self.answer(self.go(f"p{i}"), now=T0 + 60 * (i + 1))                                                  # passes after 1, 2, 3, 4 and 5 minutes: the middle is 3
+        x = self.go("left"); self.k.withdraw("left", x, T0 + 9); n = self.ask("no")["check"]; self.k.refuse("no", n, T0); r = self.k.report(self.m, "owner")
+        self.assertEqual((r["cases"], r["passed_bp"], r["minutes"], r["before_yes"], r["stops"], r["fee_cents"]), (7, 10_000, 3, 1, {"identity": 1}, 660))   # 5 x (120 + 12)
+        self.assertEqual(r["flows"], [{"flow": "New staff", "cases": 7, "passed_bp": 10_000, "minutes": 3, "shown": True}]); self.assertNotIn("p1", json.dumps(r))
+        with self.assertRaises(PermissionError): self.k.report(self.m, "staff")
+        self.p.billing.set_plan(self.m, "lynkcheck", "plus")
+        with self.assertRaises(PermissionError): self.k.together(self.m, "owner")
+
+
 class Rules(unittest.TestCase):
     def test_fee_rounds_half_up(self): self.assertEqual([K.fee(x, 1000) for x in (0, 4, 5, 125, 999)], [(0, 0, 0), (4, 0, 4), (5, 1, 6), (125, 13, 138), (999, 100, 1099)])
     def test_practice_asks_nobody(self):

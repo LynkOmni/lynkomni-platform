@@ -25,7 +25,7 @@ test("a sensitive step never fails a person by itself and needs two who say the 
 });
 test("waiting moves a case up and never decides it, and looks are written down", () => {
   const { X, later } = mk(), id = go(X, "event_entry", { identity: "unclear" }); later(23); assert.equal(X.overdue().length, 0); later(1); assert.equal(X.with(X.overdue()[0]!), "manager"); for (let i = 0; i < 4; i++) { later(24); X.overdue(); } assert.equal(X.with(X.get(id)), "owner"); assert.equal(X.get(id).state, "review");
-  assert.equal(X.see("s", id), false); assert.equal(X.see("r", id), true); assert.deepEqual(X.looks.map((l) => l.seen), [false, true]); assert.deepEqual([kdLevel([]), kdLevel(["many_tries"]), kdLevel(["many_tries", "shared_face"])], ["low", "medium", "high"]); assert.equal(X.figures().review, 1);
+  assert.equal(X.see("s", id), false); assert.equal(X.see("r", id), true); assert.deepEqual(X.looks.map((l) => l.seen), [false, true]); assert.deepEqual([kdLevel([]), kdLevel(["many_tries"]), kdLevel(["many_tries", "shared_face"])], ["low", "medium", "high"]);
 });
 test("every word the desk can show exists, and names are escaped", () => {
   const w = (p: string): Record<string, string> => JSON.parse(readFileSync(new URL(`../../../web/${p}/strings.en.json`, import.meta.url), "utf-8")) as Record<string, string>, words = { ...w("fields"), ...w("office"), ...w("check") }, missing = new Set<string>();

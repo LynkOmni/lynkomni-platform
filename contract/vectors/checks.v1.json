@@ -1779,6 +1779,376 @@
    }
   ]
  },
+ "insight": {
+  "figures": [
+   {
+    "expect": {
+     "before_yes": 0,
+     "cases": 0,
+     "fee_cents": 0,
+     "flows": [],
+     "minutes": null,
+     "passed_bp": null,
+     "states": {
+      "asked": 0,
+      "closed": 0,
+      "not_passed": 0,
+      "passed": 0,
+      "refused": 0,
+      "review": 0,
+      "running": 0,
+      "stopped": 0,
+      "withdrawn": 0
+     },
+     "stops": {}
+    },
+    "rows": []
+   },
+   {
+    "expect": {
+     "before_yes": 2,
+     "cases": 10,
+     "fee_cents": 528,
+     "flows": [
+      {
+       "cases": 6,
+       "flow": "A",
+       "minutes": 4,
+       "passed_bp": 8000,
+       "shown": true
+      },
+      {
+       "cases": 4,
+       "flow": "B",
+       "minutes": null,
+       "passed_bp": null,
+       "shown": false
+      }
+     ],
+     "minutes": 7,
+     "passed_bp": 8333,
+     "states": {
+      "asked": 0,
+      "closed": 1,
+      "not_passed": 1,
+      "passed": 5,
+      "refused": 1,
+      "review": 1,
+      "running": 0,
+      "stopped": 0,
+      "withdrawn": 1
+     },
+     "stops": {
+      "address": 1
+     }
+    },
+    "rows": [
+     {
+      "agreed": true,
+      "at": 1000,
+      "fee": 132,
+      "flow": "A",
+      "moved": 1240,
+      "state": "passed",
+      "waiting": []
+     },
+     {
+      "agreed": true,
+      "at": 1000,
+      "fee": 132,
+      "flow": "A",
+      "moved": 1540,
+      "state": "passed",
+      "waiting": []
+     },
+     {
+      "agreed": true,
+      "at": 1000,
+      "fee": 132,
+      "flow": "A",
+      "moved": 1120,
+      "state": "passed",
+      "waiting": []
+     },
+     {
+      "agreed": true,
+      "at": 1000,
+      "fee": 132,
+      "flow": "A",
+      "moved": 2800,
+      "state": "passed",
+      "waiting": []
+     },
+     {
+      "agreed": true,
+      "at": 1000,
+      "fee": 0,
+      "flow": "A",
+      "moved": 1300,
+      "state": "not_passed",
+      "waiting": []
+     },
+     {
+      "agreed": true,
+      "at": 1000,
+      "fee": 0,
+      "flow": "B",
+      "moved": 1420,
+      "state": "passed",
+      "waiting": []
+     },
+     {
+      "agreed": true,
+      "at": 1000,
+      "fee": 0,
+      "flow": "B",
+      "moved": 1180,
+      "state": "withdrawn",
+      "waiting": [
+       "address",
+       "reference"
+      ]
+     },
+     {
+      "agreed": false,
+      "at": 1000,
+      "fee": 0,
+      "flow": "B",
+      "moved": 1540,
+      "state": "closed",
+      "waiting": [
+       "identity"
+      ]
+     },
+     {
+      "agreed": false,
+      "at": 1000,
+      "fee": 0,
+      "flow": "A",
+      "moved": 1060,
+      "state": "refused",
+      "waiting": [
+       "identity"
+      ]
+     },
+     {
+      "agreed": true,
+      "at": 1000,
+      "fee": 0,
+      "flow": "B",
+      "moved": 1120,
+      "state": "review",
+      "waiting": []
+     }
+    ]
+   }
+  ],
+  "owners": [
+   {
+    "expect": [
+     {
+      "share_bp": 4200,
+      "who": "Ben",
+      "why": "share"
+     },
+     {
+      "share_bp": 4000,
+      "who": "Ana",
+      "why": "share"
+     }
+    ],
+    "holdings": {
+     "Hill Ltd": [
+      [
+       "Ben",
+       7000
+      ],
+      [
+       "Cat",
+       3000
+      ]
+     ],
+     "top": [
+      [
+       "Hill Ltd",
+       6000
+      ],
+      [
+       "Ana",
+       4000
+      ]
+     ]
+    },
+    "top": "top"
+   },
+   {
+    "expect": [
+     {
+      "share_bp": 1326,
+      "who": "p",
+      "why": "control"
+     }
+    ],
+    "holdings": {
+     "t": [
+      [
+       "u",
+       5100
+      ]
+     ],
+     "u": [
+      [
+       "v",
+       5100
+      ]
+     ],
+     "v": [
+      [
+       "p",
+       5100
+      ],
+      [
+       "q",
+       4900
+      ]
+     ]
+    },
+    "top": "t"
+   },
+   {
+    "expect": [],
+    "holdings": {
+     "t": [
+      [
+       "u",
+       9000
+      ],
+      [
+       "p",
+       1000
+      ]
+     ],
+     "u": [
+      [
+       "t",
+       9000
+      ],
+      [
+       "q",
+       1000
+      ]
+     ]
+    },
+    "top": "t"
+   },
+   {
+    "expect": [
+     {
+      "share_bp": 4444,
+      "who": "a",
+      "why": "share"
+     },
+     {
+      "share_bp": 3333,
+      "who": "b",
+      "why": "share"
+     }
+    ],
+    "holdings": {
+     "t": [
+      [
+       "a",
+       3333
+      ],
+      [
+       "b",
+       3333
+      ],
+      [
+       "u",
+       3334
+      ]
+     ],
+     "u": [
+      [
+       "a",
+       3333
+      ],
+      [
+       "c",
+       6667
+      ]
+     ]
+    },
+    "top": "t"
+   },
+   {
+    "expect": null,
+    "holdings": {
+     "t": [
+      [
+       "a",
+       6000
+      ],
+      [
+       "b",
+       5000
+      ]
+     ]
+    },
+    "top": "t"
+   },
+   {
+    "expect": [],
+    "holdings": {
+     "t": [
+      [
+       "a",
+       6000
+      ]
+     ]
+    },
+    "top": "none"
+   }
+  ],
+  "together": {
+   "expect": [
+    {
+     "cases": [
+      "1",
+      "2",
+      "3"
+     ],
+     "shared": [
+      "device",
+      "face"
+     ]
+    }
+   ],
+   "marks": {
+    "1": {
+     "device": "d"
+    },
+    "2": {
+     "device": "d",
+     "face": "f"
+    },
+    "3": {
+     "face": "f"
+    },
+    "4": {
+     "device": "e"
+    },
+    "5": {
+     "device": "e"
+    },
+    "6": {},
+    "7": {
+     "number": "n"
+    }
+   }
+  }
+ },
  "results": [
   "passed",
   "not_passed",

@@ -102,3 +102,24 @@ def together(cases):
     groups = {}
     for c in cases: groups.setdefault(top(c), []).append(c)
     return sorted(({"cases": sorted(g), "shared": sorted({k for (k, _), ids in by.items() if len(ids) > 1 and ids[0] in g})} for g in groups.values() if len(g) >= CASES["pattern"]["least"]), key=lambda x: (-len(x["cases"]), x["cases"][0]))
+
+
+FIGURES_LEAST = 5                                  # a flow's own figures show only from this many finished checks
+
+
+def figures(rows, least=FIGURES_LEAST):
+    """Counts only, never a person. `rows`: [{flow, state, at, moved, agreed, waiting: [steps with no answer yet], fee}]. Where people stop is before
+    their yes, or the first step still open when they left. The usual time is the middle one (the lower of two), in whole minutes."""
+    def part(xs):
+        ok = [x for x in xs if x["state"] == "passed"]; done = len(ok) + sum(x["state"] == "not_passed" for x in xs); mins = sorted((x["moved"] - x["at"]) // 60 for x in ok)
+        return done, {"passed_bp": len(ok) * 10_000 // done if done else None, "minutes": mins[(len(mins) - 1) // 2] if mins else None}
+    states = {st: sum(x["state"] == st for x in rows) for st in CASES["states"]}; before, steps, flows = 0, {}, {}
+    for x in rows:
+        if x["state"] in ("refused", "stopped", "withdrawn", "closed"):
+            if not x["agreed"]: before += 1
+            elif x["waiting"]: steps[x["waiting"][0]] = steps.get(x["waiting"][0], 0) + 1
+        flows.setdefault(x["flow"], []).append(x)
+    by = []
+    for f, xs in flows.items():
+        done, got = part(xs); by.append({"flow": f, "cases": len(xs), **(got if done >= least else {"passed_bp": None, "minutes": None}), "shown": done >= least})
+    return {"cases": len(rows), "states": states, **part(rows)[1], "before_yes": before, "stops": dict(sorted(steps.items(), key=lambda x: (-x[1], x[0]))), "fee_cents": sum(x["fee"] for x in rows), "flows": sorted(by, key=lambda x: (-x["cases"], x["flow"]))}

@@ -129,7 +129,7 @@ class Cases(Desk):
         for i in range(100):
             same = i % 5 < 2; c = self.go(f"u{i}", signs=["recent_sim_change"] if same else [], marks={"device": self.k.mark(self.m, "one phone" if same else f"phone {i}"), "face": self.k.mark(self.m, "one face" if same else f"face {i}")}); self.answer(c); ids.append(c)
         [g] = self.k.together(self.m, "reviewer"); self.assertEqual((len(g["cases"]), g["shared"]), (40, ["device", "face"])); x = self.k.figures(self.m, "owner"); self.assertEqual((x["passed"], x["review"], x["not_passed"]), (62, 38, 0))
-        self.assertEqual(self.k.see(self.m, "r", "reviewer", ids[6], now=T0)["signs"], ["recent_sim_change", "shared_device", "shared_face"]); o = self.shop("other.bank", "Other Bank"); self.assertNotEqual(self.k.mark(o, "one phone"), self.k.mark(self.m, "one phone")); self.assertEqual(self.k.together(o, "owner"), [])
+        self.assertEqual(self.k.see(self.m, "r", "reviewer", ids[6], now=T0)["signs"], ["recent_sim_change", "shared_device", "shared_face"]); o = self.shop("other.bank", "Other Bank"); self.p.billing.set_plan(o, "lynkcheck", "pro"); self.assertNotEqual(self.k.mark(o, "one phone"), self.k.mark(self.m, "one phone")); self.assertEqual(self.k.together(o, "owner"), [])
 
 
 class Papers(Desk):

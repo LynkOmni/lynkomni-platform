@@ -95,7 +95,7 @@ def register(flow, platform):
         return {"check": p["check"], "report": r, "why": "the person did not start this check: it stopped at once and the safety desk looks at it"}
 
     def unusual(f, m, p, now):
-        alert(f, m, "check-unusual-pattern", "check_shared", p["check"], {"signs": p["signs"], "together": sum(len(g["cases"]) if isinstance(g, dict) else len(g) for g in K.together(m, "owner"))}, now)
+        alert(f, m, "check-unusual-pattern", "check_shared", p["check"], {"signs": p["signs"], "together": sum(len(g["cases"]) if isinstance(g, dict) else len(g) for g in K.shared(m))}, now)
         return {"check": p["check"], "signs": p["signs"], "why": "several checks of this business share a device, number or face; a person looks, nobody is refused and nobody is accused"}
 
     # ---- papers of other people: codes, tickets, labels

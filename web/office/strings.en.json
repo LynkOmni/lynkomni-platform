@@ -8361,5 +8361,8 @@
  "of_page_ck_scan": "Scan and check",
  "of_page_ck_inspect": "Inspections",
  "of_page_ck_trust": "Trust page",
- "of_page_ck_flows": "Check flows"
+ "of_page_ck_flows": "Check flows",
+ "of_page_ck_owners": "Business owners",
+ "of_page_ck_links": "Connected checks",
+ "of_page_ck_figures": "Check figures"
 }

@@ -11,7 +11,7 @@ export type KdResult = "waiting" | "passed" | "not_passed" | "please_check";
 export interface KdSeat { id: string; name: string; role: KdRole }
 export interface KdStep { step: string; result: KdResult }
 export interface KdDecision { by: string; yes: boolean; reason: string; at: number; round: number }
-export interface KdCase { id: string; person: string; subject: string; why: string; flow: string; flowName?: string; asker: string; level: string; signs: string[]; steps: KdStep[]; state: KdState; at: number; reviewBy: number; up: number; decisions: KdDecision[]; disputes: { words: string; at: number; answer: string | null }[] }
+export interface KdCase { id: string; person: string; subject: string; why: string; flow: string; flowName?: string; asker: string; level: string; signs: string[]; steps: KdStep[]; state: KdState; at: number; moved: number; agreed: boolean; fee: number; marks: Record<string, string>; reviewBy: number; up: number; decisions: KdDecision[]; disputes: { words: string; at: number; answer: string | null }[] }
 export type KdSaid = { ok: true; id?: string; word: string } | { ok: false; why: string };
 const KD_STEP = new Map(KD.steps.map((s) => [s.id as string, s as { id: string; sensitive?: boolean; partner: string | null }]));
 export const KD_REASONS = KD.review.reasons as readonly string[];
@@ -27,21 +27,23 @@ export class LiveChecks {
   get(id: string): KdCase { const c = this.cases.find((x) => x.id === id); if (!c) throw new Error("unknown check"); return c; }
   private move(c: KdCase, to: KdState, hours: number = KD.review.answer_hours): void {
     if (!(KD.states[c.state] as readonly string[]).includes(to)) throw new Error("not now");
-    c.state = to; if (to === "review") { c.reviewBy = this.now() + hours * 3600; c.up = 0; }
+    c.state = to; c.moved = this.now(); if (to === "review") { c.reviewBy = this.now() + hours * 3600; c.up = 0; }
   }
-  ask(who: string, person: string, subject: string, why: string, flow: string, signs: readonly string[] = [], own: { name: string; steps: readonly string[] } | null = null): KdSaid {
+  ask(who: string, person: string, subject: string, why: string, flow: string, signs: readonly string[] = [], own: { name: string; steps: readonly string[] } | null = null, marks: Record<string, string> = {}): KdSaid {
     if (!kdMay(this.role(who), "ask")) return { ok: false, why: "kd_err_role" };
     if (!person.trim() || !why.trim() || (!own && !(flow in KD.templates))) return { ok: false, why: "kd_err_missing" };
     const steps = (own?.steps ?? (KD.templates as Record<string, readonly string[]>)[flow]!).map((step): KdStep => ({ step, result: "waiting" }));
-    const id = `k${++this.n}`; this.cases.push({ id, person: person.trim(), subject, why: why.trim(), flow, ...(own ? { flowName: own.name } : {}), asker: who, level: kdLevel(signs), signs: [...new Set(signs)], steps, state: "asked", at: this.now(), reviewBy: 0, up: 0, decisions: [], disputes: [] });
+    const id = `k${++this.n}`; this.cases.push({ id, person: person.trim(), subject, why: why.trim(), flow, ...(own ? { flowName: own.name } : {}), asker: who, level: kdLevel(signs), signs: [...new Set(signs)], steps, state: "asked", at: this.now(), moved: this.now(), agreed: false, fee: 0, marks: { ...marks }, reviewBy: 0, up: 0, decisions: [], disputes: [] });
     return { ok: true, id, word: "kd_asked" };
   }
   /** The person's own yes, as the cloud reports it. */
-  agreed(id: string): void { this.move(this.get(id), "running"); }
-  /** One step's answer, as the cloud reports it: a sensitive step never fails a person by itself. */
-  answered(id: string, step: string, native: "passed" | "failed" | "unclear"): void {
+  agreed(id: string): void { const c = this.get(id); this.move(c, "running"); c.agreed = true; }
+  /** The person said no, stopped or withdrew, or a quiet check was closed, as the cloud reports it. */
+  left(id: string, how: "refused" | "stopped" | "withdrawn" | "closed"): void { this.move(this.get(id), how); }
+  /** One step's answer and what it cost in whole cents, as the cloud reports it: a sensitive step never fails a person by itself. */
+  answered(id: string, step: string, native: "passed" | "failed" | "unclear", fee = 0): void {
     const c = this.get(id), s = c.steps.find((x) => x.step === step); if (c.state !== "running" || !s || s.result !== "waiting") return;
-    s.result = native === "passed" ? "passed" : native === "unclear" || KD_STEP.get(step)?.sensitive ? "please_check" : "not_passed";
+    c.fee += fee; s.result = native === "passed" ? "passed" : native === "unclear" || KD_STEP.get(step)?.sensitive ? "please_check" : "not_passed";
     const r = c.steps.map((x) => x.result); if (r.includes("waiting")) return;
     this.move(c, r.includes("not_passed") ? "not_passed" : r.includes("please_check") ? "review" : "passed");
   }
@@ -70,6 +72,4 @@ export class LiveChecks {
     const last = c.disputes[c.disputes.length - 1]; if (last) last.answer = reason;
     this.move(c, yes ? "passed" : "not_passed"); return { ok: true, id, word: "kd_decided" };
   }
-  /** Counts only, never a person. */
-  figures(): Record<KdState, number> { return Object.fromEntries(Object.keys(KD.states).map((s) => [s, this.cases.filter((c) => c.state === s).length])) as Record<KdState, number>; }
 }

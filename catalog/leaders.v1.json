@@ -2666,9 +2666,9 @@
     {
      "id": "link_analysis",
      "leader": "A graph that links cases by shared details",
-     "lynkomni": "Not yet: connected cases inside one business only, never shared between businesses",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Checks of one business that share a device, number or face are shown together, never between businesses and never as a refusal",
+     "built": true,
+     "where": "core/checkcases.py, services/check_cases.py, ts/src/checkinsight.ts, ts/src/checkinsightview.ts"
     },
     {
      "id": "workflows",
@@ -2680,9 +2680,9 @@
     {
      "id": "businesses",
      "leader": "Business checks with owners and people in control",
-     "lynkomni": "Not yet: registry, owners shown as a tree, licence and payout account, through licensed partners",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "Registry, tax number, licence, insurance and payout account as steps, and the owners as a tree: everyone in control found through every layer with exact fractions, each asked for their own check. The answers come from licensed partners in each country",
+     "built": true,
+     "where": "core/checkcases.py, services/check_cases.py, ts/src/checkinsight.ts, ts/src/checkinsightview.ts"
     },
     {
      "id": "reuse",
@@ -2694,9 +2694,9 @@
     {
      "id": "reports",
      "leader": "Data explorer and reports",
-     "lynkomni": "Not yet: time to pass, where people stop and the cost of each check, as counts only",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "How many pass, the usual time, where people stop, the cost and each flow beside the others, as counts only; a flow shows from 5 finished checks",
+     "built": true,
+     "where": "core/checkcases.py, services/check_cases.py, ts/src/checkinsight.ts, ts/src/checkinsightview.ts"
     },
     {
      "id": "private_age",
