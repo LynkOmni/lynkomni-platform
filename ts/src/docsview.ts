@@ -7,6 +7,8 @@ import { menuOrder } from "./navigation.js";
 export interface DocsHost { t: DocT; lang: string; go: (id: string, label: string) => string; act: string; title?: boolean; /** Where the reader can send a request in practice, when the page has that. */ tryIt?: (api: string) => string }
 const dxEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const DX_CODE = /^(?:(?:GET|POST|PATCH) \/|[a-z-]+:[a-z_.]+$|[A-Z][A-Za-z]+$|[a-z]+_[a-z_]+$|\d{3}$)/;
+/** The columns that hold something to type exactly; every other one is read as words. */
+const DX_CELLS = new Set(["dc_col_error", "dc_col_status", "dc_col_notice", "dc_col_permission", "dc_col_record", "dc_col_request", "dc_col_field"]);
 
 export class DocsView {
   q = ""; ask = ""; code = DOC_LANGS[0]!; copied = ""; answers: { page: string; title: string; line: string }[] | null = null; voted: Record<string, boolean> = {}; readonly readers = new DocReaders();
@@ -33,12 +35,14 @@ export class DocsView {
     if (b.kind === "head") return `<h2${DX_CODE.test(b.text!) || /^\d{4}-/.test(b.text!) ? ' data-names="off"' : ""}>${dxEsc(b.text)}</h2>`;
     if (b.kind === "line") return `<p class="dx-line">${dxEsc(b.text)}</p>`;
     if (b.kind === "step") return `<div class="dx-step"><span class="dx-n">${n}</span><span>${dxEsc(b.text)}</span></div>`;
-    if (b.kind === "table") { const heads = b.head!.map((x) => h.t(x)); return `<div class="dx-wrap"><table class="dx-table"><thead><tr>${heads.map((x) => `<th scope="col">${dxEsc(x)}</th>`).join("")}</tr></thead><tbody>${b.rows!.map((r) => `<tr>${r.map((c, k) => `<td data-label="${dxEsc(heads[k])}">${c.startsWith("/developers/sdks/") ? c.split(" ").map((f) => `<a class="dx-file" href="https://lynkomni.com${dxEsc(f)}" download data-names="off" dir="ltr">${dxEsc(f.slice(f.lastIndexOf("/") + 1))}</a>`).join(" ") : DX_CODE.test(c) ? `<code dir="ltr" data-names="off">${dxEsc(c)}</code>` : dxEsc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
+    if (b.kind === "table") { const heads = b.head!.map((x) => h.t(x)); return `<div class="dx-wrap"><table class="dx-table"><thead><tr>${heads.map((x) => `<th scope="col">${dxEsc(x)}</th>`).join("")}</tr></thead><tbody>${b.rows!.map((r) => `<tr>${r.map((c, k) => `<td data-label="${dxEsc(heads[k])}">${c.startsWith("/developers/sdks/") ? c.split(" ").map((f) => `<a class="dx-file" href="https://lynkomni.com${dxEsc(f)}" download data-names="off" dir="ltr">${dxEsc(f.slice(f.lastIndexOf("/") + 1))}</a>`).join(" ") : DX_CELLS.has(b.head![k]!) || /^(?:GET|POST|PATCH) \//.test(c) ? `<code dir="ltr" data-names="off">${dxEsc(c)}</code>` : dxEsc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
     return `${picker}<pre class="dx-code" dir="ltr" data-names="off" tabindex="0"><code>${dxEsc(b.code)}</code></pre><div class="dx-acts">${this.btn(h, `copy:${i}`, this.copied === String(i) ? "dc_c_copied" : "dc_c_copy")}</div>`;
   }
+  /** The language a page shows its code in: there is no kit for curl, so the page on kits starts with JavaScript. */
+  private on(id: string): string { return id === "kits" && this.code === "curl" ? "JavaScript" : this.code; }
   page(h: DocsHost, id: string): string {
-    const p = docPage(id, h.t, this.code); let n = 0, picked = false;
-    const chooser = `<label class="dx-lang" for="dxLang"><span>${dxEsc(h.t("dc_c_code_language"))}</span><select id="dxLang" data-in="${h.act}code">${menuOrder(DOC_LANGS.map((x) => ({ id: x, label: x })), h.lang).map((x) => `<option value="${dxEsc(x.id)}"${x.id === this.code ? " selected" : ""}>${dxEsc(x.id)}</option>`).join("")}</select></label>`;
+    const p = docPage(id, h.t, this.on(id)); let n = 0, picked = false;
+    const chooser = `<label class="dx-lang" for="dxLang"><span>${dxEsc(h.t("dc_c_code_language"))}</span><select id="dxLang" data-in="${h.act}code">${menuOrder(DOC_LANGS.filter((x) => id !== "kits" || x !== "curl").map((x) => ({ id: x, label: x })), h.lang).map((x) => `<option value="${dxEsc(x.id)}"${x.id === this.on(id) ? " selected" : ""}>${dxEsc(x.id)}</option>`).join("")}</select></label>`;
     const body = p.blocks.map((b, i) => { if (i === 0 && !h.title && b.kind === "line") return ""; const first = b.kind === "code" && !picked && b.code !== docCodeOf("agent", ""); if (first) picked = true; if (b.kind === "step") n++; return this.block(h, b, n, i, first ? chooser : ""); }).join("");
     const see = p.see.length ? this.box(h, "dc_see", this.list(h, "see", p.see)) : "", v = this.voted[id];
     return `<div class="dx">${h.title ? `<h1 data-names="off">${dxEsc(p.title)}</h1>` : ""}<section class="dx-box">${body}<div class="dx-acts">${id.startsWith("api/") && h.tryIt ? h.tryIt(id.slice(4)) : ""}${this.btn(h, "copy:page", this.copied === "page" ? "dc_c_copied" : "dc_md")}</div></section>${see}
@@ -49,7 +53,7 @@ export class DocsView {
     const [k = "", x = ""] = a.split(":");
     if (k === "ask") { const q = this.ask.trim(); if (!q) return {}; const l = docAnswer(this.X(h), q); this.answers = l.map((y) => ({ page: y.page.id, title: y.page.title, line: y.line })); if (!l.length) this.readers.missed(q, "me"); return {}; }
     if (k === "vote" && id) { this.voted[id] = x === "yes"; this.readers.vote(id, x === "yes", "me"); return {}; }
-    if (k === "copy" && id) { const p = docPage(id, h.t, this.code); this.copied = x; return { copy: x === "page" ? docText(p, h.t) : p.blocks[Number(x)]?.code ?? "" }; }
+    if (k === "copy" && id) { const p = docPage(id, h.t, this.on(id)); this.copied = x; return { copy: x === "page" ? docText(p, h.t) : p.blocks[Number(x)]?.code ?? "" }; }
     if (k === "file") return { file: x === "openapi" ? { name: "lynkomni-openapi.json", type: "application/json", text: JSON.stringify(docOpenApi(h.t), null, 1) } : { name: "lynkomni-docs.md", type: "text/markdown", text: docAll(h.t).map((p) => docText(p, h.t)).join("\n---\n\n") } };
     return null;
   }

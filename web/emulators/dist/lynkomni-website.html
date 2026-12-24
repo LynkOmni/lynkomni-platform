@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-gRvT1oKdj8FA8PgBTEFXEMqFjsDY325z2oFEVn1AoO0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-LHFH80ccljZQZgd7kb4RYEJXa2lOE9sIpXdl3qv6ET4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Website</title>
 <meta name="description" content="Interactive emulator of the website lynkomni.com on a phone and in a computer's browser: the showcase home page, a page with a walkthrough for every product, pricing and Getting paid, in 38 languages, built only from the registers.">
@@ -1022,6 +1022,7 @@ body { margin: 0; min-height: 100vh; }
 .dx-table { inline-size: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
 .dx-table th, .dx-table td { padding: 10px 12px 10px 0; border-block-end: 1px solid var(--border-subtle); text-align: start; vertical-align: top; overflow-wrap: anywhere; }
 .dx-table th { white-space: nowrap; font-weight: 600; color: var(--text-secondary); font-size: 14px; } .dx-table code { overflow-wrap: normal; word-break: normal; font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.dx-file { display: inline-block; margin-inline-end: 14px; color: var(--brand-ink); font-weight: 600; }
 .dx-table tr:last-child td { border-block-end: 0; }
 @container (max-width: 560px) {
   .dx-table thead { display: none; } .dx-table, .dx-table tbody, .dx-table tr, .dx-table td { display: block; } .dx-table tr { padding-block: 10px; border-block-end: 1px solid var(--border-subtle); } .dx-table tr:last-child { border: 0; } .dx-table td { padding: 2px 0; border: 0; } .dx-table code { overflow-wrap: anywhere; }
@@ -13734,6 +13735,7 @@ class DocReaders {
 
 const dxEsc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const DX_CODE = /^(?:(?:GET|POST|PATCH) \/|[a-z-]+:[a-z_.]+$|[A-Z][A-Za-z]+$|[a-z]+_[a-z_]+$|\d{3}$)/;
+const DX_CELLS = new Set(["dc_col_error", "dc_col_status", "dc_col_notice", "dc_col_permission", "dc_col_record", "dc_col_request", "dc_col_field"]);
 class DocsView {
     q = "";
     ask = "";
@@ -13773,14 +13775,15 @@ class DocsView {
             return `<div class="dx-step"><span class="dx-n">${n}</span><span>${dxEsc(b.text)}</span></div>`;
         if (b.kind === "table") {
             const heads = b.head.map((x) => h.t(x));
-            return `<div class="dx-wrap"><table class="dx-table"><thead><tr>${heads.map((x) => `<th scope="col">${dxEsc(x)}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c, k) => `<td data-label="${dxEsc(heads[k])}">${c.startsWith("/developers/sdks/") ? c.split(" ").map((f) => `<a class="dx-file" href="https://lynkomni.com${dxEsc(f)}" download data-names="off" dir="ltr">${dxEsc(f.slice(f.lastIndexOf("/") + 1))}</a>`).join(" ") : DX_CODE.test(c) ? `<code dir="ltr" data-names="off">${dxEsc(c)}</code>` : dxEsc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+            return `<div class="dx-wrap"><table class="dx-table"><thead><tr>${heads.map((x) => `<th scope="col">${dxEsc(x)}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c, k) => `<td data-label="${dxEsc(heads[k])}">${c.startsWith("/developers/sdks/") ? c.split(" ").map((f) => `<a class="dx-file" href="https://lynkomni.com${dxEsc(f)}" download data-names="off" dir="ltr">${dxEsc(f.slice(f.lastIndexOf("/") + 1))}</a>`).join(" ") : DX_CELLS.has(b.head[k]) || /^(?:GET|POST|PATCH) \//.test(c) ? `<code dir="ltr" data-names="off">${dxEsc(c)}</code>` : dxEsc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
         }
         return `${picker}<pre class="dx-code" dir="ltr" data-names="off" tabindex="0"><code>${dxEsc(b.code)}</code></pre><div class="dx-acts">${this.btn(h, `copy:${i}`, this.copied === String(i) ? "dc_c_copied" : "dc_c_copy")}</div>`;
     }
+    on(id) { return id === "kits" && this.code === "curl" ? "JavaScript" : this.code; }
     page(h, id) {
-        const p = docPage(id, h.t, this.code);
+        const p = docPage(id, h.t, this.on(id));
         let n = 0, picked = false;
-        const chooser = `<label class="dx-lang" for="dxLang"><span>${dxEsc(h.t("dc_c_code_language"))}</span><select id="dxLang" data-in="${h.act}code">${menuOrder(DOC_LANGS.map((x) => ({ id: x, label: x })), h.lang).map((x) => `<option value="${dxEsc(x.id)}"${x.id === this.code ? " selected" : ""}>${dxEsc(x.id)}</option>`).join("")}</select></label>`;
+        const chooser = `<label class="dx-lang" for="dxLang"><span>${dxEsc(h.t("dc_c_code_language"))}</span><select id="dxLang" data-in="${h.act}code">${menuOrder(DOC_LANGS.filter((x) => id !== "kits" || x !== "curl").map((x) => ({ id: x, label: x })), h.lang).map((x) => `<option value="${dxEsc(x.id)}"${x.id === this.on(id) ? " selected" : ""}>${dxEsc(x.id)}</option>`).join("")}</select></label>`;
         const body = p.blocks.map((b, i) => { if (i === 0 && !h.title && b.kind === "line")
             return ""; const first = b.kind === "code" && !picked && b.code !== docCodeOf("agent", ""); if (first)
             picked = true; if (b.kind === "step")
@@ -13807,7 +13810,7 @@ class DocsView {
             return {};
         }
         if (k === "copy" && id) {
-            const p = docPage(id, h.t, this.code);
+            const p = docPage(id, h.t, this.on(id));
             this.copied = x;
             return { copy: x === "page" ? docText(p, h.t) : p.blocks[Number(x)]?.code ?? "" };
         }
