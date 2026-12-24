@@ -27,6 +27,7 @@ WORKING = {"lynkacc": ("ts/src/acclive.ts", "ts/src/accview.ts", "ACC_PAGES", "L
            "lynktrace": ("ts/src/tracewide.ts", "ts/src/traceview.ts", "TC_PAGES", "LiveTraceWide"),
            "lynkmotion_land": ("ts/src/coachlive.ts", "ts/src/coachview.ts", "DV_PAGES", "LiveCoach"),
            "lynkmotion_sea": ("ts/src/sealive.ts", "ts/src/seaairview.ts", "SEA_PAGES", "LiveSea"),
+           "lynkbooking": ("ts/src/booklive.ts", "ts/src/bookview.ts", "BO_PAGES", "LiveBooking"),
            "lynkmotion_air": ("ts/src/airlive.ts", "ts/src/seaairview.ts", "AIR_PAGES", "LiveAir")}
 
 
