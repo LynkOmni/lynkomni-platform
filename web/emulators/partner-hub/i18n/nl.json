@@ -44,7 +44,7 @@
   "hub_err_live_test_first": "Voeg eerst de echte sleutels toe en test ze.",
   "hub_err_mapping_first": "Alles is hier klaar. Hierna worden de eigen stappen van de dienst gebouwd en dan kunt u goedkeuren.",
   "hub_err_not_staff": "Alleen partnerbeheerders, beveiligingscontroleurs en de eigenaar kunnen aanbieders koppelen.",
-  "hub_err_not_yours": "Jouw rol kan dit niet.",
+  "hub_err_not_yours": "Uw rol kan dit niet.",
   "hub_err_papers_first": "Elk nodig document moet eerst toegevoegd en gecontroleerd zijn.",
   "hub_err_reason_missing": "Zeg waarom de aanbieder wordt losgekoppeld.",
   "hub_err_same_person": "De tweede goedkeuring moet van een ander komen.",

@@ -32,11 +32,6 @@
   "mtp_sc_title": "¿Está a salvo?",
   "mtp_sc_wait": "Sin internet: su respuesta saldrá en cuanto haya conexión. Si necesita ayuda ahora, llame a alguien.",
   "mtp_sent": "Posiciones enviadas: {n}",
-  "mtp_start": "Empezar mi turno",
-  "mtp_still": "Detenido",
-  "mtp_stop": "Dejar de compartir",
-  "mtp_why_shift": "Está fuera de turno. No se guarda nada.",
-  "title": "Teléfono rastreador de LynkMotion",
   "mtp_so_ask": "Pedir ayuda ahora",
   "mtp_so_call": "Si está en peligro, llame al número de emergencias local.",
   "mtp_so_count": "Su llamada de auxilio sale en {n} s",
@@ -46,6 +41,11 @@
   "mtp_so_quiet": "Enviarla en silencio",
   "mtp_so_quiet_how": "En silencio: no se ve nada en este teléfono y nadie le llama ni le escribe.",
   "mtp_so_sent": "Su llamada de auxilio está enviada. Personas avisadas: {n}.",
-  "mtp_so_wait": "Sin internet: su llamada de auxilio sale en cuanto haya conexión. Si puede, llame a alguien."
+  "mtp_so_wait": "Sin internet: su llamada de auxilio sale en cuanto haya conexión. Si puede, llame a alguien.",
+  "mtp_start": "Empezar mi turno",
+  "mtp_still": "Detenido",
+  "mtp_stop": "Dejar de compartir",
+  "mtp_why_shift": "Está fuera de turno. No se guarda nada.",
+  "title": "Teléfono rastreador de LynkMotion"
  }
 }

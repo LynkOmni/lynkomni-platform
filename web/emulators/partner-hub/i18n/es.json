@@ -44,7 +44,7 @@
   "hub_err_live_test_first": "Añada primero las claves reales y pruébelas.",
   "hub_err_mapping_first": "Aquí todo está listo. Después se crean los pasos propios del servicio y luego podrá aprobar.",
   "hub_err_not_staff": "Solo los gestores de socios, los revisores de seguridad y el propietario pueden conectar proveedores.",
-  "hub_err_not_yours": "Tu papel no puede hacer esto.",
+  "hub_err_not_yours": "Su papel no puede hacer esto.",
   "hub_err_papers_first": "Primero hay que añadir y revisar cada documento exigido.",
   "hub_err_reason_missing": "Diga por qué se desconecta el proveedor.",
   "hub_err_same_person": "La segunda aprobación debe venir de otra persona.",

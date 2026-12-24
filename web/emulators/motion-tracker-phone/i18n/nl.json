@@ -32,11 +32,6 @@
   "mtp_sc_title": "Bent u veilig?",
   "mtp_sc_wait": "Geen internet: uw antwoord gaat weg zodra er verbinding is. Hebt u nu hulp nodig, bel dan iemand.",
   "mtp_sent": "Verstuurde posities: {n}",
-  "mtp_start": "Mijn dienst starten",
-  "mtp_still": "Staat stil",
-  "mtp_stop": "Stoppen met delen",
-  "mtp_why_shift": "U bent niet in dienst. Er wordt niets bewaard.",
-  "title": "LynkMotion-trackertelefoon",
   "mtp_so_ask": "Nu om hulp vragen",
   "mtp_so_call": "Bel het lokale noodnummer als u in gevaar bent.",
   "mtp_so_count": "Uw hulproep gaat over {n} s weg",
@@ -46,6 +41,11 @@
   "mtp_so_quiet": "Stil versturen",
   "mtp_so_quiet_how": "Stil: op deze telefoon is niets te zien en niemand belt of schrijft terug.",
   "mtp_so_sent": "Uw hulproep is verstuurd. Mensen die het weten: {n}.",
-  "mtp_so_wait": "Geen internet: uw hulproep gaat weg zodra er verbinding is. Bel als het kan iemand."
+  "mtp_so_wait": "Geen internet: uw hulproep gaat weg zodra er verbinding is. Bel als het kan iemand.",
+  "mtp_start": "Mijn dienst starten",
+  "mtp_still": "Staat stil",
+  "mtp_stop": "Stoppen met delen",
+  "mtp_why_shift": "U bent niet in dienst. Er wordt niets bewaard.",
+  "title": "LynkMotion-trackertelefoon"
  }
 }
