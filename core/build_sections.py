@@ -1,6 +1,6 @@
 """The build sections, in build order (web/showcase/showcase.v1.json is the one list). Section "7B" (LynkMotion and LynkGuard,
 NEW UPDATE 1, owner approved 2026-11-10) is built right after section 7 and before section 8; "3A" (the Emulator Panel), "4B",
-"8B" and "9B" (SIX SERVICES UPDATE) joined the same way. Every register that names a build section (automations, placements,
+"8B" and "9B" (SIX SERVICES UPDATE) and "9C" (LynkMedix, MED UPDATE) joined the same way. Every register that names a build section (automations, placements,
 APIs, tracking kinds) takes its value from this list.
 
 The "where every part is built" tables of the master blueprint (64.11 onward) live in catalog/build-tables.v1.json.
@@ -11,7 +11,10 @@ _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 with open(os.path.join(_ROOT, "web", "showcase", "showcase.v1.json"), encoding="utf-8") as _f:
     SECTIONS = json.load(_f)["sections"]
 ORDER = [s["n"] for s in SECTIONS]
-WITH_PEOPLE = [n for n in ORDER if n != 0]          # every section after Step 0 has screens people use
+WITH_PEOPLE = [s["n"] for s in SECTIONS if s["n"] != 0 and not s.get("waits_for")]   # every section after Step 0 has screens people use
+# A section with "waits_for" names the ledger item (providers/registry.v1.json, later) it waits for before its service may be registered:
+# 9C cannot name LynkMedix's billing families, automations or pages until the lawyer clears the names. When that item is done, "waits_for"
+# goes (tests/test_build_tables.py) and the section owes everything the others do.
 with open(os.path.join(_ROOT, "catalog", "build-tables.v1.json"), encoding="utf-8") as _f:
     TABLES = json.load(_f)["tables"]
 
