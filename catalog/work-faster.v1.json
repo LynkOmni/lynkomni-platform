@@ -333,12 +333,22 @@
   "lynkmotion_land": {
    "built": [
     {
+     "way": "several_at_once",
+     "file": "ts/src/coachview.ts",
+     "marker": "new DataGrid(\"dv\""
+    },
+    {
+     "way": "paste",
+     "file": "ts/src/coachview.ts",
+     "marker": "new DataGrid(\"dv\""
+    },
+    {
      "way": "send_and_export",
      "file": "ts/src/officeview.ts",
      "marker": "this.outRow(page, this.dv.draw(page))"
     }
    ],
-   "rest_with": "its remaining ways (several at once, paste, file import with column matching, remembered choices, copy, templates, many at once, quick create, keys, scanning, LynkAssist drafts) arrive in its home build section's real-use change"
+   "rest_with": "its remaining ways (file import with column matching, remembered choices, copy, templates, many at once, quick create, keys, scanning, LynkAssist drafts) arrive in its home build section's real-use change"
   },
   "lynkmotion_sea": {
    "built": [],

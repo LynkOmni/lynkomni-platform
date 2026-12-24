@@ -875,7 +875,8 @@ test("LynkMotion: a week seen by the driver first, why it happened, tips, the ho
   // today 3 h 45 without a break against 4 h: a quarter of an hour left
   h = clean("dv_hours"); assert.ok(h.includes(t("dv_left", { time: "0:15", limit: EN["dv_l_drive_unbroken_s"]! })) && h.includes(EN["dv_break_soon"]!) && h.includes(t("dv_longer", { time: "0:30" })), "yesterday 4 h 30 without a break");
   act("confirm"); assert.deepEqual(v.dv.X.days.map((d) => [d.day, d.drive_s]), [["2026-11-19", 4.5 * 3600]]);
-  put("wd", "2026-11-19"); put("wa", "13:00"); put("wb", "13:30"); put("wn", "Loading"); act("work"); act("confirm"); assert.ok(clean("dv_hours").includes(EN["ct_why_reason"]!)); put("dreason", "Loading"); act("confirm"); assert.equal(v.dv.X.days.length, 2);
+  { const g = (v.dv as unknown as { grid(): { rows: Record<string, string>[] } }).grid(); g.rows = [{ day: "2026-11-19", from: "13:00", to: "13:30", note: "Loading" }, { day: "2026-11-19", from: "15:00", to: "14:00", note: "Washing" }]; act("work"); h = clean("dv_hours"); assert.ok(h.includes(t("crl_rows_to_fix", { n: 1 })) && h.includes("Washing") && !h.includes('value="Loading"'), "the good row is kept, the other stays with its reason"); }
+  act("confirm"); assert.ok(clean("dv_hours").includes(EN["ct_why_reason"]!)); put("dreason", "Loading"); act("confirm"); assert.equal(v.dv.X.days.length, 2);
   // the rule: one writes it, another approves it
   who("eric"); for (const [k, x] of [["drive_day_s", "9:00"], ["drive_unbroken_s", "4:30"], ["break_s", "0:45"], ["rest_s", "11:00"], ["drive_week_s", "48:00"], ["src", "Policy 2"]]) put(k!, x!); act("rule"); const r = v.dv.X.rules.at(-1)!; act(`approve:${r.id}`); assert.ok(clean("dv_hours").includes(EN["dv_why_someone"]!)); assert.equal(r.ok, null); who("grace"); act(`approve:${r.id}`); assert.equal(v.dv.X.limits()!.drive_unbroken_s, 4.5 * 3600);
 });

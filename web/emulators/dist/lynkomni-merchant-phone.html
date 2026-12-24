@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-+hehaw07f3P48zcdI7XfA2emAah8r8Pg0qgcVK5Mz/A=' 'sha256-YUW/ZfZyPa+LyRLW372n72tTQ/yzOGAlp6p9qdi/YVQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-+hehaw07f3P48zcdI7XfA2emAah8r8Pg0qgcVK5Mz/A=' 'sha256-/L+GfCfv54JmyZjkB5M3Gp4JUZRmwMdfEG7kSiMcHqU='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -64784,6 +64784,7 @@ class LiveCoach {
 
 
 
+
 const DV_PAGES = ["dv_drive", "dv_hours"];
 const mvEsc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const MV_STAFF = [{ id: "grace", role: "owner", word: "of_sample_staff_1", role_word: "of_role_owner" }, { id: "eric", role: "manager", word: "of_sample_staff_2", role_word: "of_role_manager" }];
@@ -64863,13 +64864,42 @@ class DriveView {
     }
     lim(k) { return this.t(`dv_l_${k}`); }
     hoursPart() {
-        const C = this.C, d = this.about(), n = C.hoursNow(d, this.who), L = C.limits(), today = this.when(this.now).slice(0, 10), yesterday = this.when(this.now - MV_DAY).slice(0, 10), day = (this.f["day"] ?? "").trim() || yesterday;
+        const C = this.C, d = this.about(), n = C.hoursNow(d, this.who), L = C.limits(), yesterday = this.when(this.now - MV_DAY).slice(0, 10), day = (this.f["day"] ?? "").trim() || yesterday;
         const now = !n || !L ? `<p class="note">${mvEsc(this.t("dv_no_rule"))}</p>` : `<p><strong>${mvEsc(n.state === "over" ? this.t("dv_over_by", { time: mvShow(n.left_s), limit: this.lim(n.first) }) : this.t("dv_left", { time: mvShow(n.left_s), limit: this.lim(n.first) }))}</strong></p>${n.state === "soon" ? `<p>${mvEsc(this.t("dv_break_soon"))}</p>` : ""}${this.table(["cpq_f_rule", "fc_col_now", "ex_f_limit"], ["drive_unbroken_s", "drive_day_s", "drive_week_s"].map((k) => [mvEsc(this.lim(k)), mvEsc(mvShow(n[k])), mvEsc(mvShow(L[k]))]))}`;
         const overs = C.overs(d, this.now - MV_WEEK, this.now + 1, this.who) ?? [], past = overs.length ? this.section(this.t("dv_overs"), `<ul class="rows">${overs.map((o) => `<li><span>${mvEsc(this.lim(o.limit))} · ${mvEsc(this.t("dv_longer", { time: mvShow(o.by_s) }))}</span><span class="note">${mvEsc(this.when(o.t))}</span></li>`).join("")}</ul>`) : "";
         const fig = C.dayFigure(d, day), kept = C.days.filter((x) => x.driver === d).slice(-7).reverse();
         const days = this.section(this.t("dv_days"), `${kept.length ? this.table(["sc_f_day", "dv_driving", "dv_other", "acl_f_reason"], kept.map((x) => [mvEsc(x.day), mvEsc(mvShow(x.drive_s)), mvEsc(mvShow(x.other_s)), mvEsc(x.reason || "–")])) : `<p class="note">${mvEsc(this.t("sd_none"))}</p>`}${this.who === d ? `<div class="acl-form">${this.field("moDay", "day", "sc_f_day", yesterday)}${this.field("moDr", "dreason", "dv_correct_why", this.t("dv_eg_work"))}</div>${fig ? `<p>${mvEsc(`${day} · ${this.t("dv_driving")} ${mvShow(fig.drive_s)} · ${this.t("dv_other")} ${mvShow(fig.other_s)}`)}</p>` : ""}<div class="acl-acts">${this.btn("confirm", "dv_confirm_day", "primary")}</div>` : ""}`, "dv_days_rule");
-        const add = this.who === d ? this.section(this.t("dv_add_other"), `<div class="acl-form">${this.field("moWd", "wd", "sc_f_day", today)}${this.field("moWa", "wa", "wh_f_from", "13:00")}${this.field("moWb", "wb", "wh_f_to", "13:30")}${this.field("moWn", "wn", "fa_f_note", this.t("dv_eg_work"))}</div><div class="acl-acts">${this.btn("work", "acl_save")}</div>`) : "";
+        const add = this.who === d ? this.section(this.t("dv_add_other"), `${this.grid().html(this.c.t, mvEsc, "of:dv:grid", this.tgWhy)}<div class="acl-acts">${this.btn("work", "acl_save")}</div>`) : "";
         return `${this.section(d, now)}${past}${days}${add}`;
+    }
+    tg = new DataGrid("dv", [], 0);
+    tgWhy = [];
+    grid() {
+        const cols = [{ key: "day", label: "sc_f_day", kind: "date" }, { key: "from", label: "wh_f_from", kind: "text", example: "13:00" }, { key: "to", label: "wh_f_to", kind: "text", example: "13:30" }, { key: "note", label: "fa_f_note", kind: "text", example: this.t("dv_eg_work") }];
+        const g = new DataGrid("dv", cols, 0), blank = Object.fromEntries(cols.map((c) => [c.key, ""]));
+        g.rows = this.tg.rows.length ? this.tg.rows : [{ ...blank }, { ...blank }];
+        g.pasted = this.tg.pasted ?? "";
+        this.tg = g;
+        return g;
+    }
+    saveWork() {
+        const g = this.grid(), rows = g.filled(), keep = [], why = [];
+        let good = 0;
+        for (const r of rows) {
+            const v = (k) => (r[k] ?? "").trim(), d = Date.parse(`${v("day")}T00:00:00Z`) / 1000, a = mvClock(v("from")), b = mvClock(v("to"));
+            const res = a === null || b === null || Number.isNaN(d) ? { ok: false, why: "time" } : this.C.addWork(this.who, d + a - this.off(), d + b - this.off(), v("note"), this.who);
+            if (res.ok)
+                good++;
+            else {
+                keep.push(r);
+                why.push(MV_WHY[res.why ?? ""] ?? "sd_why_state");
+            }
+        }
+        g.rows = keep;
+        if (!keep.length)
+            g.reset(2);
+        this.tgWhy = why;
+        this.note = !rows.length ? { ok: false, text: this.t("dv_why_time") } : why.length ? { ok: false, text: `${good ? `${this.t("acl_rows_saved", { n: good })} ` : ""}${this.t("crl_rows_to_fix", { n: why.length })}` } : { ok: true, text: this.t("acl_rows_saved", { n: good }) };
     }
     rulePart() {
         const C = this.C, L = C.limits(), wait = C.rules.filter((r) => !r.ok).at(-1), eg = { drive_day_s: "8:00", drive_unbroken_s: "4:00", break_s: "0:30", rest_s: "11:00", drive_week_s: "40:00" };
@@ -64939,10 +64969,12 @@ class DriveView {
             if (this.said(C.confirmDay(this.who, d, this.who, f["dreason"] ?? "")))
                 clear("dreason");
         }
-        else if (k === "work") {
-            const d = Date.parse(`${(f["wd"] ?? "").trim()}T00:00:00Z`) / 1000, x = mvClock(f["wa"] ?? ""), y = mvClock(f["wb"] ?? "");
-            if (this.said(x === null || y === null || Number.isNaN(d) ? { ok: false, why: "time" } : C.addWork(this.who, d + x - this.off(), d + y - this.off(), f["wn"] ?? "", this.who)))
-                clear("wa", "wb", "wn");
+        else if (k === "work")
+            this.saveWork();
+        else if (k === "grid") {
+            const n = this.grid().act(p.slice(3).join(":"));
+            if (n > 0)
+                this.note = { ok: true, text: this.t("of_grid_added", { n }) };
         }
         else if (k === "rule") {
             const x = Object.fromEntries(MOTION.hours.limits.map((q) => [q, mvClock(f[q] ?? "") ?? NaN]));
@@ -64962,7 +64994,13 @@ class DriveView {
         if (k === "who") {
             this.who = value;
             this.note = null;
+            this.grid().reset(2);
+            this.tgWhy = [];
             return true;
+        }
+        if (k.startsWith("grid:")) {
+            this.grid().input(k.slice(5), value);
+            return false;
         }
         if (k.startsWith("f:")) {
             this.f[k.slice(2)] = value;
