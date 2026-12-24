@@ -13,6 +13,11 @@
    "attend.was_this_you",
    "attend.visitor"
   ],
+  "lynkcheck": [
+   "document.code",
+   "ticket.used_once",
+   "thing.label"
+  ],
   "lynkqueue": [
    "queue.ticket",
    "queue.staff_pattern"
@@ -456,6 +461,328 @@
    },
    "kind": "account.phone_owner",
    "native": "sent"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "document.code",
+    "native": "real",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkcheck"
+   },
+   "kind": "document.code",
+   "native": "real"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "document.code",
+    "native": "altered",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "document.code",
+   "native": "altered"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "document.code",
+    "native": "replaced",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "document.code",
+   "native": "replaced"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "document.code",
+    "native": "cancelled",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "document.code",
+   "native": "cancelled"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "document.code",
+    "native": "expired",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "document.code",
+   "native": "expired"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "document.code",
+    "native": "not_real",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "document.code",
+   "native": "not_real"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "document.code",
+    "native": "not_found",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "document.code",
+   "native": "not_found"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": true,
+    "kind": "document.code",
+    "native": "needs_internet",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "lynkcheck"
+   },
+   "kind": "document.code",
+   "native": "needs_internet"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "ticket.used_once",
+    "native": "first_use",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkcheck"
+   },
+   "kind": "ticket.used_once",
+   "native": "first_use"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "ticket.used_once",
+    "native": "used",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "ticket.used_once",
+   "native": "used"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "ticket.used_once",
+    "native": "wrong_place",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "ticket.used_once",
+   "native": "wrong_place"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "ticket.used_once",
+    "native": "wrong_day",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "ticket.used_once",
+   "native": "wrong_day"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "ticket.used_once",
+    "native": "cancelled",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "ticket.used_once",
+   "native": "cancelled"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "ticket.used_once",
+    "native": "not_real",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "ticket.used_once",
+   "native": "not_real"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "ticket.used_once",
+    "native": "not_found",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "ticket.used_once",
+   "native": "not_found"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": true,
+    "kind": "ticket.used_once",
+    "native": "needs_internet",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "lynkcheck"
+   },
+   "kind": "ticket.used_once",
+   "native": "needs_internet"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "thing.label",
+    "native": "genuine",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkcheck"
+   },
+   "kind": "thing.label",
+   "native": "genuine"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": true,
+    "kind": "thing.label",
+    "native": "scanned_too_often",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynkcheck"
+   },
+   "kind": "thing.label",
+   "native": "scanned_too_often"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "thing.label",
+    "native": "recalled",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "thing.label",
+   "native": "recalled"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "thing.label",
+    "native": "expired",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "thing.label",
+   "native": "expired"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "thing.label",
+    "native": "not_real",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "thing.label",
+   "native": "not_real"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": true,
+    "kind": "thing.label",
+    "native": "not_found",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkcheck"
+   },
+   "kind": "thing.label",
+   "native": "not_found"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": true,
+    "kind": "thing.label",
+    "native": "needs_internet",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "lynkcheck"
+   },
+   "kind": "thing.label",
+   "native": "needs_internet"
   }
  ],
  "description": "Shared cases for LynkCheck's one check engine (catalog/checks.v1.json): every built kind with each of its own outcomes and the result the Python reference gives. Generated by tools/checks_vectors.py.",

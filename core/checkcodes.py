@@ -21,7 +21,7 @@ from core.queue_tickets import ALPHABET
 CODES = CK.REGISTER["codes"]
 KIND = {**{d: "document.code" for d in CODES["documents"]}, "ticket": "ticket.used_once", "label": "thing.label"}
 VERSION = 1
-FIELDS = ("v", "code", "what", "by", "name", "at", "facts", "file", "holder", "until", "place", "day")
+FIELDS = ("v", "code", "what", "by", "name", "at", "facts", "file", "holder", "until", "place", "day", "k")
 SIGN = ec.ECDSA(hashes.SHA256(), deterministic_signing=True)
 
 
@@ -51,7 +51,7 @@ def tidy(text):
 
 def holder(code, name):
     """The name on a paper, bound to this one code: the same person on two papers cannot be joined by it."""
-    s = " ".join(unicodedata.normalize("NFKC", str(name or "")).casefold().split())
+    s = " ".join(unicodedata.normalize("NFKC", str(name or "")).lower().split())
     return hashlib.sha256(f"lynkcheck-holder|{code}|{s}".encode()).hexdigest()[:32] if s else None
 
 
@@ -75,6 +75,11 @@ def new_key(): return ec.generate_private_key(ec.SECP256R1())
 def public(key): return b64(key.public_key().public_bytes(serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint))
 
 
+def hint(pub):
+    """The short name of a key, written in what it signs, so a device can tell a false code from a key it has not heard of yet."""
+    return hashlib.sha256(pub.encode()).hexdigest()[:8]
+
+
 def _sign(key, body):
     r, s = decode_dss_signature(key.sign(body, SIGN)); return b64(r.to_bytes(32, "big") + s.to_bytes(32, "big"))
 
@@ -90,13 +95,13 @@ def _good(pub, body, sig):
 
 def device_paper(root, pub, by, since, until):
     """LynkOmni's word that this device may sign for this business for a time."""
-    body = canonical({"pub": pub, "by": by, "since": since, "until": until}); return f"{b64(body)}.{_sign(root, b'lynkcheck-device|' + body)}"
+    body = canonical({"pub": pub, "by": by, "since": since, "until": until, "k": hint(public(root))}); return f"{b64(body)}.{_sign(root, b'lynkcheck-device|' + body)}"
 
 
 def token(key, payload, paper=None):
     why = payload_problem(payload)
     if why: raise ValueError(why)
-    body = canonical({k: v for k, v in payload.items() if v not in (None, {}, "")}); return f"{b64(body)}.{_sign(key, b'lynkcheck|' + body)}" + (f".{paper}" if paper else "")
+    body = canonical({k: v for k, v in {**payload, "k": hint(public(key))}.items() if v not in (None, {}, "")}); return f"{b64(body)}.{_sign(key, b'lynkcheck|' + body)}" + (f".{paper}" if paper else "")
 
 
 def read(text, roots):
@@ -112,6 +117,14 @@ def read(text, roots):
         if not any(_good(k, b"lynkcheck|" + body, parts[1]) for k in keys): return None
         return None if canonical(p) != body or payload_problem(p) else p
     except (ValueError, KeyError, TypeError, UnicodeDecodeError): return None
+
+
+def unknown_key(text, roots):
+    """True when a well written code was signed with a key this device has not heard of: it needs the internet, and is not called false."""
+    parts = str(text or "").rsplit("#", 1)[-1].strip().split(".")
+    try: k = json.loads(unb64(parts[2] if len(parts) == 4 else parts[0])).get("k")
+    except (ValueError, AttributeError, UnicodeDecodeError): return False
+    return len(parts) in (2, 4) and isinstance(k, str) and k not in {hint(r) for r in roots}
 
 
 # ---- what a code says

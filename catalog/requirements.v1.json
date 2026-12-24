@@ -6946,6 +6946,58 @@
    "proves": [],
    "status": "passed",
    "report": "tests/test_johnny_crt.py; project doc claude/lynkomni-lynkcart-tasks.md"
+  },
+  {
+   "id": "CHK-04",
+   "title": "Two thousand receipts checked on a kiosk with no internet",
+   "does": "2,000 receipts, one altered by 5,000 and one cancelled after the kiosk lost the internet.",
+   "products": [
+    "lynkcheck"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCheck alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_chk.py; project doc claude/lynkomni-lynkcheck-tasks.md"
+  },
+  {
+   "id": "CHK-09",
+   "title": "Sixty thousand tickets at forty gates with no internet",
+   "does": "60,001 scans of 60,000 tickets, one of them copied.",
+   "products": [
+    "lynkcheck"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCheck alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_chk.py; project doc claude/lynkomni-lynkcheck-tasks.md"
+  },
+  {
+   "id": "CHK-10",
+   "title": "A university seals thirty thousand certificates",
+   "does": "30,000 sealed, 1,200 checked from a file, 14 false, one cancelled later.",
+   "products": [
+    "lynkcheck"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCheck alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_chk.py; project doc claude/lynkomni-lynkcheck-tasks.md"
+  },
+  {
+   "id": "CHK-16",
+   "title": "A medicine maker labels half a million packs",
+   "does": "40 batches of 12,500, one label copied 3,000 times, one batch recalled.",
+   "products": [
+    "lynkcheck"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkCheck alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_johnny_chk.py; project doc claude/lynkomni-lynkcheck-tasks.md"
   }
  ]
 }

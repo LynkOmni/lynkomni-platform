@@ -70,6 +70,11 @@ class Codes(Shop):
         self.assertEqual((u("gate-2")["native"], u(day="2027-01-16")["native"]), ("wrong_place", "wrong_day")); self.assertEqual((u()["native"], u()["native"]), ("first_use", "first_use"))    # sent twice is one scan
         r = u(dev="d2", at=T0 + 60); self.assertEqual((r["native"], r["used"]), ("used", {"at": T0, "where": "gate-1"})); self.assertEqual(self.c.use(self.shop("o", "O"), x["code"], "gate-1", "d", T0, T0)["native"], "not_found")
 
+    def test_a_new_key_is_known_before_it_signs_and_old_papers_stay_checkable(self):
+        a = self.c.issue(self.m, "receipt", {"total": 1}, now=T0); heard = self.c.public_keys(T0 + 341 * D); self.assertEqual(len(heard), 2)            # the next key, 59 days ahead
+        b = self.c.issue(self.m, "receipt", {"total": 2}, now=T0 + 402 * D); self.assertIsNotNone(C.read(b["token"], heard)); self.assertIsNone(C.read(b["token"], heard[:1])); self.assertTrue(C.unknown_key(b["token"], heard[:1]))
+        self.assertEqual(self.c.check(a["token"], now=T0 + 2000 * D)["native"], "real")
+
     def test_codes_of_the_plan(self):
         for i in range(100): self.c.seal_file(self.m, b"%d" % i, now=T0)
         with self.assertRaises(PermissionError): self.c.seal_file(self.m, b"one more", now=T0)
@@ -83,13 +88,13 @@ class Codes(Shop):
         self.assertEqual(self.c.check(x["code"], {"file": C.file_digest(b"the plan!")}, now=T0)["differs"], ["file"])
 
     def test_a_label_scanned_too_often_waits_for_a_person_and_buyers_still_read_it(self):
-        b = self.c.batch(self.m, "Tea", "B1", 50, until=T0 + 90 * D, now=T0); x = self.c.label(b, 7)
+        b = self.c.batch(self.m, "Tea", "B1", 50, until=T0 + 90 * D, now=T0); x = self.c.item(b, 7)
         for i in range(30): self.assertEqual(self.c.check(x["token"], device=f"d{i % 5}", now=T0)["result"], "passed")
         r = self.c.check(x["code"], device="d1", now=T0); self.assertEqual((r["result"], r["person_decides"], r["facts"]["serial"]), ("please_check", True, 7))
-        for _ in range(40): self.c.check(self.c.label(b, 8)["code"], device="one phone", now=T0)                                         # one curious buyer is no sign
+        for _ in range(40): self.c.check(self.c.item(b, 8)["code"], device="one phone", now=T0)                                         # one curious buyer is no sign
         self.assertEqual([(q["code"], q["sign"]) for q in self.c.please_check(self.m)], [(x["code"], "scanned_too_often")]); self.assertEqual(len(self.of("CheckFlagRaised")), 1)
-        self.assertEqual(self.p.checks.counts(self.m, T0), {"lynkcheck": 1}); self.assertEqual(self.c.check(self.c.label(b, 9)["code"], now=T0 + 90 * D)["native"], "expired")
-        self.assertEqual(len({self.c.label(b, n)["code"] for n in range(1, 51)}), 50)
+        self.assertEqual(self.p.checks.counts(self.m, T0), {"lynkcheck": 1}); self.assertEqual(self.c.check(self.c.item(b, 9)["code"], now=T0 + 90 * D)["native"], "expired")
+        self.assertEqual(len({self.c.item(b, n)["code"] for n in range(1, 51)}), 50)
 
     def test_no_event_carries_a_code_or_a_figure(self):
         x = self.c.issue(self.m, "receipt", {"total": 987654321}, now=T0); self.c.cancel(self.m, "owner", x["code"], "wrong", T0); log = json.dumps([e["payload"] for e in self.p.c.store.since(self.m)])

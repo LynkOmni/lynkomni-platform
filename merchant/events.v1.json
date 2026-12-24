@@ -1089,7 +1089,7 @@
     "again",
     "where"
    ],
-   "note": "A ticket or pass was used; again: it had been used before. Never who holds it. Moves into the contract with LynkCheck's contract version."
+   "note": "A ticket or pass had been used before; the earlier use stands. Never who holds it. Moves into the contract with LynkCheck's contract version."
   },
   "CheckFlagRaised": {
    "written_by": "cloud",
@@ -1098,6 +1098,15 @@
     "sign"
    ],
    "note": "A sign for a person to look at. Never an accusation and never acts by itself. Moves into the contract with LynkCheck's contract version."
+  },
+  "CheckCodesArrived": {
+   "written_by": "cloud",
+   "payload": [
+    "scans",
+    "first",
+    "again"
+   ],
+   "note": "The scans a gate made with no internet reached the cloud: counts only."
   }
  }
 }

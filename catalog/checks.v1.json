@@ -307,7 +307,8 @@
     "cancelled": "not_passed",
     "expired": "not_passed",
     "not_real": "not_passed",
-    "not_found": "not_passed"
+    "not_found": "not_passed",
+    "needs_internet": "waiting"
    },
    "billed": "codes_per_month",
    "status": "built",
@@ -330,7 +331,8 @@
     "wrong_day": "not_passed",
     "cancelled": "not_passed",
     "not_real": "not_passed",
-    "not_found": "not_passed"
+    "not_found": "not_passed",
+    "needs_internet": "waiting"
    },
    "billed": "codes_per_month",
    "status": "built",
@@ -352,7 +354,8 @@
     "recalled": "not_passed",
     "expired": "not_passed",
     "not_real": "not_passed",
-    "not_found": "not_passed"
+    "not_found": "not_passed",
+    "needs_internet": "waiting"
    },
    "billed": "codes_per_month",
    "status": "built",
@@ -464,7 +467,7 @@
   ]
  },
  "codes": {
-  "rule": "A code is signed when it is issued, so any device can check it with no internet. It says who issued it, when and the figures on the paper; a cancelled or replaced one is caught as soon as the device has heard of it, and a check made offline says how old its news is. A person's name is never in a code or on the page: whoever holds the paper types the name on it and is told whether it matches. Opening a check page is always free.",
+  "rule": "A code is signed when it is issued, so any device can check it with no internet. It says who issued it, when and the figures on the paper; a cancelled or replaced one is caught as soon as the device has heard of it, and a check made offline says how old its news is. A person's name is never in a code or on the page: whoever holds the paper types the name on it and is told whether it matches. Opening a check page is always free. A code signed with a key the device has not heard of yet is never called false: it needs the internet.",
   "shape": {
    "groups": 3,
    "length": 4

@@ -2600,12 +2600,142 @@
    "name": "LynkCheck",
    "kind": "product",
    "home_section": "7",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Persona (named a Leader in the 2026 Gartner Magic Quadrant for Identity Verification, highest for Ability to Execute)",
+   "sources": [
+    "https://withpersona.com/",
+    "https://withpersona.com/industry-recognition",
+    "https://withpersona.com/blog/persona-named-leader-2026-gartner-magic-quadrant-identity-verification/"
+   ],
+   "gaps": [
+    {
+     "id": "one_engine",
+     "leader": "Verification of people and businesses",
+     "lynkomni": "One engine for people, businesses, papers, tickets, results, devices and things, with three answers and a person for every doubtful one",
+     "built": true,
+     "where": "core/checks.py, services/checks.py"
+    },
+    {
+     "id": "document_codes",
+     "leader": "None found on its public pages",
+     "lynkomni": "Any paper checked by its code, with no internet: real or not, who issued it, when, its figures, replaced or cancelled and why; a name on it is compared and never shown",
+     "built": true,
+     "where": "core/checkcodes.py, services/check_codes.py, ts/src/checkcode.ts"
+    },
+    {
+     "id": "tickets_once",
+     "leader": "None found on its public pages",
+     "lynkomni": "Tickets used once at gates with no internet; the earliest use stands and each clash is told",
+     "built": true,
+     "where": "services/check_codes.py series, use, arrive, clashes"
+    },
+    {
+     "id": "product_labels",
+     "leader": "None found on its public pages",
+     "lynkomni": "A code on every item, a recall told in one line of news, and a copied label looked at by a person",
+     "built": true,
+     "where": "services/check_codes.py batch, item, recall"
+    },
+    {
+     "id": "flow_builder",
+     "leader": "A flow editor and dynamic flows",
+     "lynkomni": "Not yet: flows built from steps without code, for each country, with templates, practice mode and risk levels",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "cases",
+     "leader": "Case management and a review panel",
+     "lynkomni": "Not yet: cases, a review desk, two people for hard ones, reasons and timers",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "link_analysis",
+     "leader": "A graph that links cases by shared details",
+     "lynkomni": "Not yet: connected cases inside one business only, never shared between businesses",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "workflows",
+     "leader": "Workflows that act on results",
+     "lynkomni": "Not yet: the 26 automations of section 7 on LynkFlow",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "businesses",
+     "leader": "Business checks with owners and people in control",
+     "lynkomni": "Not yet: registry, owners shown as a tree, licence and payout account, through licensed partners",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "reuse",
+     "leader": "Identity shared again with the person's yes",
+     "lynkomni": "Not yet: My checks: one check used again everywhere with the person's yes each time, withdrawn at any time",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "reports",
+     "leader": "Data explorer and reports",
+     "lynkomni": "Not yet: time to pass, where people stop and the cost of each check, as counts only",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "private_age",
+     "leader": "Proof of age without giving the identity away",
+     "lynkomni": "Not yet: yes or no proofs such as over 18, without the date of birth",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "agents",
+     "leader": "Know Your Agent: checks for software helpers",
+     "lynkomni": "Not yet: a helper's proof of who it acts for, its limits and its end",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "assistant",
+     "leader": "An assistant that helps reviewers",
+     "lynkomni": "Not yet: LynkAssist explains a result and drafts a flow; it never decides about a person",
+     "built": false,
+     "build_in": "7"
+    },
+    {
+     "id": "developer",
+     "leader": "An API, SDKs and webhooks",
+     "lynkomni": "Not yet: the check API, signed webhooks, the Check button and test people",
+     "built": false,
+     "build_in": "11"
+    },
+    {
+     "id": "document_and_face",
+     "leader": "ID documents and live faces checked by its own models",
+     "lynkomni": "Not yet: through licensed partners in each country, several for each check",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "certificates",
+     "leader": "Security certificates and government authorisation",
+     "lynkomni": "Not yet: outside reviews and certificates before large customers",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "CHK-04",
+    "CHK-09",
+    "CHK-10",
+    "CHK-16"
+   ],
+   "status": "building",
+   "compared": "2026-12-24"
   },
   {
    "id": "lynkhr",
