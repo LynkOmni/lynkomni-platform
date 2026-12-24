@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "7b18633427a13353d86a790b5ac19f5a7c1d6bc3eb068b6f885ed42f1e9197ab",
+ "source_sha256": "384059621c15951b33a1e794fcb986eae9eac6617d0207a98d7271efecbd0625",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -6088,6 +6088,8 @@
   "of_page_cht_queues": "Warteschlangen",
   "of_page_ck_all": "Alle Prüfungen",
   "of_page_ck_desk": "Prüftisch",
+  "of_page_ck_inspect": "Kontrollen",
+  "of_page_ck_scan": "Scannen und prüfen",
   "of_page_crm_abm": "Zielaccounts",
   "of_page_crm_agents": "KI-Agenten bei Kunden",
   "of_page_crm_cases": "Fälle",

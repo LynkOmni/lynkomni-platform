@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "7b18633427a13353d86a790b5ac19f5a7c1d6bc3eb068b6f885ed42f1e9197ab",
+ "source_sha256": "384059621c15951b33a1e794fcb986eae9eac6617d0207a98d7271efecbd0625",
  "texts": {
   "acl_accounts_added": "Dodano kont: {n}.",
   "acl_accounts_how": "Dodaj tyle kont, ile potrzebujesz: wpisz po jednym w wierszu, dodaj wiersze lub wklej je z arkusza kalkulacyjnego.",
@@ -6088,6 +6088,8 @@
   "of_page_cht_queues": "Kolejki",
   "of_page_ck_all": "Wszystkie sprawdzenia",
   "of_page_ck_desk": "Biurko weryfikacji",
+  "of_page_ck_inspect": "Kontrole",
+  "of_page_ck_scan": "Skanuj i sprawdzaj",
   "of_page_crm_abm": "Konta docelowe",
   "of_page_crm_agents": "Agenci AI przy klientach",
   "of_page_crm_cases": "Przypadki",

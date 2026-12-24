@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "7b18633427a13353d86a790b5ac19f5a7c1d6bc3eb068b6f885ed42f1e9197ab",
+ "source_sha256": "384059621c15951b33a1e794fcb986eae9eac6617d0207a98d7271efecbd0625",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als je nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -6088,6 +6088,8 @@
   "of_page_cht_queues": "Wachtrijen",
   "of_page_ck_all": "Alle controles",
   "of_page_ck_desk": "Beoordeeltafel",
+  "of_page_ck_inspect": "Inspecties",
+  "of_page_ck_scan": "Scannen en controleren",
   "of_page_crm_abm": "Doelaccounts",
   "of_page_crm_agents": "AI-agenten bij klanten",
   "of_page_crm_cases": "Gevallen",

@@ -43,7 +43,8 @@ const NV: Record<string, string> = JSON.parse(readFileSync(`${root}/web/navigati
 const FD: Record<string, string> = JSON.parse(readFileSync(`${root}/web/fields/strings.en.json`, "utf8"));   // the notice part's level words
 const WK: Record<string, string> = JSON.parse(readFileSync(`${root}/web/work/strings.en.json`, "utf8"));     // the expenses pages share LynkHR's people and sample words
 const CK: Record<string, string> = JSON.parse(readFileSync(`${root}/web/check/strings.en.json`, "utf8"));     // LynkCheck's own words
-const t = (k: string, v: Record<string, string | number> = {}): string => (EN[k] ?? NV[k] ?? FD[k] ?? WK[k] ?? CK[k] ?? `MISSING:${k}`).replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m));
+const SH: Record<string, string> = JSON.parse(readFileSync(`${root}/web/shell/strings.en.json`, "utf8"));
+const t = (k: string, v: Record<string, string | number> = {}): string => (EN[k] ?? NV[k] ?? FD[k] ?? WK[k] ?? CK[k] ?? SH[k] ?? `MISSING:${k}`).replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m));
 const view = (role = "owner", user = "u-owner") => { keepValue(ACC_KEEP, null); keepValue(`${ACC_KEEP}.sample`, null); keepValue(`${ACC_KEEP}.group`, null); return fresh(role, user); };   // each test starts with empty books
 const fresh = (role: string, user: string) => new OfficeView({ t, money: (n) => `$${(n / 100).toFixed(2)}`, icon: () => "", chip: (s) => `[${s}]`, nav: NAV, role, user, today: "2026-11-20", taxBp: () => 1800 });
 
@@ -801,5 +802,6 @@ test("LynkCheck's review desk starts empty with a first step, and a loaded sampl
   const v = view();
   for (const p of KD_PAGES) assert.ok(!v.draw("lynkcheck", p).includes(CK["kd_sample_on"]!), `${p} shows no sample before it is loaded`);
   v.act("of:kd:sample");
-  for (const p of KD_PAGES) { const h = v.draw("lynkcheck", p); assert.ok(h.includes(CK["kd_sample_on"]!), `${p} is labelled Sample`); assert.ok(!/MISSING:/.test(h), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); }
+  v.act("of:kd:ins:sample");
+  for (const p of KD_PAGES) { const h = v.draw("lynkcheck", p); assert.ok(h.includes(CK[p === "ck_scan" ? "kc_sample" : "kd_sample_on"]!), `${p} is labelled Sample`); assert.ok(!/MISSING:/.test(h), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); }
 });

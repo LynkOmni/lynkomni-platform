@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "7b18633427a13353d86a790b5ac19f5a7c1d6bc3eb068b6f885ed42f1e9197ab",
+ "source_sha256": "384059621c15951b33a1e794fcb986eae9eac6617d0207a98d7271efecbd0625",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -6088,6 +6088,8 @@
   "of_page_cht_queues": "佇列",
   "of_page_ck_all": "全部查核",
   "of_page_ck_desk": "審核台",
+  "of_page_ck_inspect": "檢查",
+  "of_page_ck_scan": "掃描核對",
   "of_page_crm_abm": "目標客戶",
   "of_page_crm_agents": "客戶上的 AI 智慧代理",
   "of_page_crm_cases": "案例",

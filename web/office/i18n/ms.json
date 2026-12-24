@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "7b18633427a13353d86a790b5ac19f5a7c1d6bc3eb068b6f885ed42f1e9197ab",
+ "source_sha256": "384059621c15951b33a1e794fcb986eae9eac6617d0207a98d7271efecbd0625",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -6088,6 +6088,8 @@
   "of_page_cht_queues": "Barisan",
   "of_page_ck_all": "Semua semakan",
   "of_page_ck_desk": "Meja semakan",
+  "of_page_ck_inspect": "Pemeriksaan",
+  "of_page_ck_scan": "Imbas dan semak",
   "of_page_crm_abm": "Akaun sasaran",
   "of_page_crm_agents": "Ejen AI pada pelanggan",
   "of_page_crm_cases": "Kes",

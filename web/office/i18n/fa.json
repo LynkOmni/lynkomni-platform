@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "7b18633427a13353d86a790b5ac19f5a7c1d6bc3eb068b6f885ed42f1e9197ab",
+ "source_sha256": "384059621c15951b33a1e794fcb986eae9eac6617d0207a98d7271efecbd0625",
  "texts": {
   "acl_accounts_added": "{n} حساب اضافه شد.",
   "acl_accounts_how": "هر تعداد حساب که لازم دارید اضافه کنید: هر کدام را در یک ردیف بنویسید، ردیف اضافه کنید یا از صفحه‌گسترده بچسبانید.",
@@ -6088,6 +6088,8 @@
   "of_page_cht_queues": "صف‌ها",
   "of_page_ck_all": "همه بررسی‌ها",
   "of_page_ck_desk": "میز بازبینی",
+  "of_page_ck_inspect": "بازرسی‌ها",
+  "of_page_ck_scan": "اسکن و بررسی",
   "of_page_crm_abm": "حساب‌های هدف",
   "of_page_crm_agents": "عامل‌های هوش مصنوعی روی مشتریان",
   "of_page_crm_cases": "موارد",

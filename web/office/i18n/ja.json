@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "7b18633427a13353d86a790b5ac19f5a7c1d6bc3eb068b6f885ed42f1e9197ab",
+ "source_sha256": "384059621c15951b33a1e794fcb986eae9eac6617d0207a98d7271efecbd0625",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -6088,6 +6088,8 @@
   "of_page_cht_queues": "キュー",
   "of_page_ck_all": "すべての確認",
   "of_page_ck_desk": "審査デスク",
+  "of_page_ck_inspect": "点検",
+  "of_page_ck_scan": "読み取りと確認",
   "of_page_crm_abm": "ターゲットアカウント",
   "of_page_crm_agents": "顧客に関わる AI エージェント",
   "of_page_crm_cases": "ケース",

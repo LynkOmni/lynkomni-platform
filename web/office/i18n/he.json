@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "7b18633427a13353d86a790b5ac19f5a7c1d6bc3eb068b6f885ed42f1e9197ab",
+ "source_sha256": "384059621c15951b33a1e794fcb986eae9eac6617d0207a98d7271efecbd0625",
  "texts": {
   "acl_accounts_added": "נוספו {n} חשבונות.",
   "acl_accounts_how": "הוסיפו כמה חשבונות שצריך: הקלידו אחד בכל שורה, הוסיפו שורות או הדביקו אותם מגיליון אלקטרוני.",
@@ -6088,6 +6088,8 @@
   "of_page_cht_queues": "תורים",
   "of_page_ck_all": "כל הבדיקות",
   "of_page_ck_desk": "שולחן בדיקה",
+  "of_page_ck_inspect": "ביקורות",
+  "of_page_ck_scan": "סריקה ובדיקה",
   "of_page_crm_abm": "חשבונות יעד",
   "of_page_crm_agents": "סוכני בינה מלאכותית אצל לקוחות",
   "of_page_crm_cases": "מקרים",

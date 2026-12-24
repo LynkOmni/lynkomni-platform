@@ -904,7 +904,9 @@
    "service_section": 7,
    "items": [
     "ck_desk",
-    "ck_all"
+    "ck_all",
+    "ck_scan",
+    "ck_inspect"
    ],
    "path": "/check"
   },

@@ -16,3 +16,33 @@
 .mc-write { display: grid; gap: 8px; }
 .mc-write label { font-weight: 600; }
 .mc-write textarea { inline-size: 100%; min-block-size: 88px; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; resize: vertical; }
+/* The scanner's answer, the samples and an inspection's lines (ts/src/scanview.ts, ts/src/inspectview.ts; CHECK UPDATE 117.8). The answer is
+   large words with a shape beside them, never colour alone. */
+.kc-answer { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: center; padding: 14px; border: 1px solid; border-radius: var(--radius-card); }
+.kc-answer svg { inline-size: 40px; block-size: 40px; grid-row: span 2; }
+.kc-answer strong { font: 700 22px/1.25 var(--font-heading); overflow-wrap: anywhere; }
+.kc-answer p { grid-column: 2; margin: 0; overflow-wrap: anywhere; }
+.kc-answer[data-result="passed"] { background: var(--status-success-bg); color: var(--status-success-text); border-color: var(--status-success-border); }
+.kc-answer[data-result="not_passed"] { background: var(--status-danger-bg); color: var(--status-danger-text); border-color: var(--status-danger-border); }
+.kc-answer[data-result="please_check"] { background: var(--status-warning-bg); color: var(--status-warning-text); border-color: var(--status-warning-border); }
+.kc-answer[data-result="waiting"] { background: var(--status-info-bg); color: var(--status-info-text); border-color: var(--status-info-border); }
+.kc-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 10px 16px; margin: 0; }
+.kc-facts dt { font: 600 13px var(--font-body); color: var(--text-secondary); overflow-wrap: anywhere; }
+.kc-facts dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.kc-cam { inline-size: min(100%, 320px); aspect-ratio: 1; margin-inline: auto; overflow: hidden; border-radius: var(--radius-card); background: var(--bg-subtle); }
+.kc-cam video { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.kc-try > summary { min-block-size: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+.kc-samples { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 8px; }
+.kc-samples > button { min-inline-size: 0; block-size: auto; white-space: normal; justify-content: flex-start; text-align: start; }
+.kc-one { display: grid; gap: 2px; justify-items: start; min-inline-size: 0; overflow-wrap: break-word; }
+.kc-samples bdi { white-space: nowrap; font-weight: 400; }
+.ki-lines { display: grid; gap: 10px; }
+.ki-line { margin: 0; padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); min-inline-size: 0; }
+.ki-line legend { padding-inline: 4px; font-weight: 600; overflow-wrap: anywhere; }
+.ki-pic { position: relative; display: inline-flex; align-items: center; min-block-size: 44px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); font-weight: 600; cursor: pointer; overflow-wrap: anywhere; }
+.ki-line .ph-upload { margin-block-start: 8px; }
+.ki-pic input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; cursor: pointer; }
+.ki-pic:focus-within { outline: 2px solid var(--focus-ring, var(--brand-ink)); outline-offset: 2px; }
+.ki-sign { display: flex; align-items: center; gap: 10px; min-block-size: 44px; overflow-wrap: anywhere; }
+.ki-sign input { flex: none; inline-size: 22px; block-size: 22px; accent-color: var(--brand-ink); }
+.of-field.ki-wide { max-inline-size: none; }

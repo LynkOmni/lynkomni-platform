@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "7b18633427a13353d86a790b5ac19f5a7c1d6bc3eb068b6f885ed42f1e9197ab",
+ "source_sha256": "384059621c15951b33a1e794fcb986eae9eac6617d0207a98d7271efecbd0625",
  "texts": {
   "acl_accounts_added": "Добавени сметки: {n}.",
   "acl_accounts_how": "Добавете колкото сметки са ви нужни: напишете всяка на ред, добавете редове или ги поставете от електронна таблица.",
@@ -6088,6 +6088,8 @@
   "of_page_cht_queues": "Опашки",
   "of_page_ck_all": "Всички проверки",
   "of_page_ck_desk": "Бюро за преглед",
+  "of_page_ck_inspect": "Инспекции",
+  "of_page_ck_scan": "Сканирай и провери",
   "of_page_crm_abm": "Целеви акаунти",
   "of_page_crm_agents": "ИИ агенти при клиентите",
   "of_page_crm_cases": "Случаи",

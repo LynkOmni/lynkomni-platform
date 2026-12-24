@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-SDfPsNNsmwCvYML1TWcFpsobnu/Xp1WM0Oxh7r+QSnY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-bE+2CXGq48eG4t2QG/FRmbFn7klGZIRD30VbWUg9GIg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMarket Shop Page</title>
 <meta name="description" content="Interactive emulator of LynkMarket and a shop page on a person's own phone (shop.lynkomni.com): every category a shop offers, search and filters, one item, comparing up to four items with the price for their size, a basket for each shop, pickup or delivery with the full amount before paying, then the payment. A payment counts only when the provider confirms it. Sample data, sandbox partners, test money only.">
@@ -9381,8 +9381,52 @@ function readQr(p) {
     return null;
 }
 
-// ---- ts/src/personframe.js
+// ---- ts/src/qrwatch.js
 
+function watchCode(video, found) {
+    const R = globalThis.BarcodeDetector;
+    let on = true, reader = null;
+    try {
+        reader = R ? new R({ formats: ["qr_code"] }) : null;
+    }
+    catch {
+        reader = null;
+    }
+    const canvas = document.createElement("canvas"), pen = canvas.getContext("2d", { willReadFrequently: true });
+    const own = (v) => {
+        const side = Math.min(v.videoWidth, v.videoHeight), px = Math.min(480, side);
+        if (!side || !pen)
+            return null;
+        canvas.width = canvas.height = px;
+        pen.drawImage(v, (v.videoWidth - side) / 2, (v.videoHeight - side) / 2, side, side, 0, 0, px, px);
+        return readQr(pen.getImageData(0, 0, px, px));
+    };
+    const look = async () => {
+        if (!on)
+            return;
+        const v = video();
+        let hit = null;
+        if (v) {
+            try {
+                hit = reader ? (await reader.detect(v))[0]?.rawValue : own(v);
+            }
+            catch {
+                reader = null;
+            }
+        } // the browser's reader failed: LynkOmni's takes over
+        if (hit && on) {
+            on = false;
+            found(hit);
+            return;
+        }
+        if (on)
+            window.setTimeout(() => void look(), 250);
+    };
+    void look();
+    return () => { on = false; };
+}
+
+// ---- ts/src/personframe.js
 
 
 
@@ -9437,48 +9481,6 @@ function payHtml(look, v) {
             : v.step === "done" ? `${noticeHtml(t, { level: "success", text: t("pn_pay_done"), ...(v.when ? { how: v.when } : {}) })}<div class="actions">${back}</div>`
                 : `${noticeHtml(t, { level: "error", text: t("pn_pay_failed"), fix: { label: t("fd_try_again"), act: "pay:again" } })}<div class="actions">${back}</div>`;
     return `<div class="card pn-pay">${who}${step}</div>`;
-}
-function watchCode(video, found) {
-    const R = globalThis.BarcodeDetector;
-    let on = true, reader = null;
-    try {
-        reader = R ? new R({ formats: ["qr_code"] }) : null;
-    }
-    catch {
-        reader = null;
-    }
-    const canvas = document.createElement("canvas"), pen = canvas.getContext("2d", { willReadFrequently: true });
-    const own = (v) => {
-        const side = Math.min(v.videoWidth, v.videoHeight), px = Math.min(480, side);
-        if (!side || !pen)
-            return null;
-        canvas.width = canvas.height = px;
-        pen.drawImage(v, (v.videoWidth - side) / 2, (v.videoHeight - side) / 2, side, side, 0, 0, px, px);
-        return readQr(pen.getImageData(0, 0, px, px));
-    };
-    const look = async () => {
-        if (!on)
-            return;
-        const v = video();
-        let hit = null;
-        if (v) {
-            try {
-                hit = reader ? (await reader.detect(v))[0]?.rawValue : own(v);
-            }
-            catch {
-                reader = null;
-            }
-        } // the browser's reader failed: LynkOmni's takes over
-        if (hit && on) {
-            on = false;
-            found(hit);
-            return;
-        }
-        if (on)
-            window.setTimeout(() => void look(), 250);
-    };
-    void look();
-    return () => { on = false; };
 }
 
 // ---- ts/src/tokens.js

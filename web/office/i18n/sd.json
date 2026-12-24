@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "7b18633427a13353d86a790b5ac19f5a7c1d6bc3eb068b6f885ed42f1e9197ab",
+ "source_sha256": "384059621c15951b33a1e794fcb986eae9eac6617d0207a98d7271efecbd0625",
  "texts": {
   "acl_accounts_added": "{n} کاتا شامل ٿيا.",
   "acl_accounts_how": "جيترا کاتا گهرجن شامل ڪريو: هر هڪ کي هڪ قطار ۾ لکو، قطارون شامل ڪريو، يا اسپريڊشيٽ مان پيسٽ ڪريو.",
@@ -6088,6 +6088,8 @@
   "of_page_cht_queues": "قطارون",
   "of_page_ck_all": "سڀ چڪاسون",
   "of_page_ck_desk": "جائزي جي ميز",
+  "of_page_ck_inspect": "معائنا",
+  "of_page_ck_scan": "اسڪين ۽ چيڪ",
   "of_page_crm_abm": "هدف وارا اڪائونٽ",
   "of_page_crm_agents": "گراهڪن تي اي آءِ ايجنٽ",
   "of_page_crm_cases": "ڪيس",

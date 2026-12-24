@@ -31,6 +31,6 @@ test("every word the desk can show exists, and names are escaped", () => {
   const w = (p: string): Record<string, string> => JSON.parse(readFileSync(new URL(`../../../web/${p}/strings.en.json`, import.meta.url), "utf-8")) as Record<string, string>, words = { ...w("fields"), ...w("office"), ...w("check") }, missing = new Set<string>();
   const t = (k: string): string => { if (!(k in words)) missing.add(k); return words[k] ?? k; };
   for (const x of [...KD_FLOWS.map((k) => `kd_fl_${k}`), ...KD_REASONS.map((r) => `kd_r_${r}`), ...CHECKS_REG.cases.signs.map((s) => `kd_sg_${s}`), ...CHECKS_REG.cases.levels.slice(1).map((l) => `kd_lv_${l}`), ...CHECKS_REG.cases.steps.map((s) => `mc_s_${s.id}`)]) t(x);
-  const V = new KdView({ t, icon: () => "", now: () => 1000, day: String }); V.draw("ck_desk"); V.act("of:kd:sample"); for (const c of V.X.desk()) { V.act(`of:kd:open:${c.id}`); V.draw("ck_desk"); } V.act("of:kd:yes:k1"); V.draw("ck_desk"); V.input("of:kd:who", "amina"); V.act("of:kd:open:k2"); V.draw("ck_desk");
+  const V = new KdView({ t, icon: () => "", now: () => 1000, day: String, online: () => true, lang: () => "en", redraw: () => undefined }); V.draw("ck_desk"); V.act("of:kd:sample"); for (const c of V.X.desk()) { V.act(`of:kd:open:${c.id}`); V.draw("ck_desk"); } V.act("of:kd:yes:k1"); V.draw("ck_desk"); V.input("of:kd:who", "amina"); V.act("of:kd:open:k2"); V.draw("ck_desk");
   V.input("of:kd:f:person", "<b>"); V.input("of:kd:f:reason", "x"); V.act("of:kd:ask"); assert.ok(!V.draw("ck_all").includes("<b>")); assert.deepEqual([...missing], []);
 });

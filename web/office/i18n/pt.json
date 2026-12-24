@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "7b18633427a13353d86a790b5ac19f5a7c1d6bc3eb068b6f885ed42f1e9197ab",
+ "source_sha256": "384059621c15951b33a1e794fcb986eae9eac6617d0207a98d7271efecbd0625",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -6088,6 +6088,8 @@
   "of_page_cht_queues": "Filas",
   "of_page_ck_all": "Todas as verificações",
   "of_page_ck_desk": "Mesa de revisão",
+  "of_page_ck_inspect": "Inspeções",
+  "of_page_ck_scan": "Ler e verificar",
   "of_page_crm_abm": "Contas-alvo",
   "of_page_crm_agents": "Agentes de IA nos clientes",
   "of_page_crm_cases": "Casos",

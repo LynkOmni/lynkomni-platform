@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "7b18633427a13353d86a790b5ac19f5a7c1d6bc3eb068b6f885ed42f1e9197ab",
+ "source_sha256": "384059621c15951b33a1e794fcb986eae9eac6617d0207a98d7271efecbd0625",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -6088,6 +6088,8 @@
   "of_page_cht_queues": "Foleni",
   "of_page_ck_all": "Ukaguzi wote",
   "of_page_ck_desk": "Dawati la uhakiki",
+  "of_page_ck_inspect": "Ukaguzi",
+  "of_page_ck_scan": "Changanua na uangalie",
   "of_page_crm_abm": "Akaunti lengwa",
   "of_page_crm_agents": "Mawakala wa AI kwa wateja",
   "of_page_crm_cases": "Kesi",
