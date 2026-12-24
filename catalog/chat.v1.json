@@ -655,7 +655,7 @@
     "build_section": "7B",
     "offline": "opens",
     "note": "Only for a customer's own thing: what kind of incident it is and whether it is over. Never a place, a person, who has it, or a call for help",
-     "contract_since": 24
+     "contract_since": 25
    },
    "exchange": {
     "service": "lynkexchange",
