@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "ec8e93e32b0f7d3ae15d9f7314e48748bac49960b5777d4783ee81f3a793a2e4",
+ "source_sha256": "c2b99b5332d97d9be10ba3dd18d37caa4a353b0826508549749aaafbb4b8e3aa",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -8587,6 +8587,21 @@
   "sn_why_unit": "この注文の開いている箱かパレットを選んでください。",
   "sn_ws_picked": "ピッキング済み",
   "wh_mv_landed": "輸入費用を加算",
-  "wh_mv_maintenance": "保守に使用"
+  "wh_mv_maintenance": "保守に使用",
+  "so_why_not_sent": "そのロットまたはシリアル番号はこの納品に含まれていませんでした。",
+  "sr_why_conflict_award": "この仕入先との利益相反を申告した人は、推薦も承認もできません。",
+  "st_why_short": "ここで使える在庫はそれより少ないです。",
+  "wh_lot_all": "入荷したものはすべて所在が分かっています: {n}。",
+  "wh_lot_missing": "所在が不明: {n}。上の場所を数えてください。",
+  "wh_lot_where": "ロット {code} のすべての所在",
+  "wh_mv_to_production": "生産に使用",
+  "wh_ok_recall": "ロット {code} はすべての場所で保留になりました。",
+  "wh_ok_recall_end": "ロット {code} をまた使えます。",
+  "wh_on_hold": "保留中",
+  "wh_recall": "このロットをすべての場所で保留",
+  "wh_recall_end": "このロットの保留を解除",
+  "wh_recall_on": "{day} からすべての場所で保留中: {why}",
+  "wh_recall_rule": "保留中のロットは使用も移動も納品もされません。解除は別の人が行います。",
+  "wh_why_count_again": "この棚卸のあとに在庫が動きました。却下して数え直してください。"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "ec8e93e32b0f7d3ae15d9f7314e48748bac49960b5777d4783ee81f3a793a2e4",
+ "source_sha256": "c2b99b5332d97d9be10ba3dd18d37caa4a353b0826508549749aaafbb4b8e3aa",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -8587,6 +8587,21 @@
   "sn_why_unit": "Wählen Sie einen offenen Karton oder eine offene Palette dieses Auftrags.",
   "sn_ws_picked": "Entnommen",
   "wh_mv_landed": "Importkosten hinzugefügt",
-  "wh_mv_maintenance": "Für Instandhaltung verbraucht"
+  "wh_mv_maintenance": "Für Instandhaltung verbraucht",
+  "so_why_not_sent": "Diese Charge oder Seriennummer war nicht in dieser Lieferung.",
+  "sr_why_conflict_award": "Wer einen Konflikt mit diesem Lieferanten angegeben hat, kann ihn weder empfehlen noch genehmigen.",
+  "st_why_short": "Hier ist weniger als das frei.",
+  "wh_lot_all": "Alles, was hereinkam, ist nachgewiesen: {n}.",
+  "wh_lot_missing": "Nicht nachgewiesen: {n}. Zählen Sie die Orte oben.",
+  "wh_lot_where": "Wo die ganze Charge {code} ist",
+  "wh_mv_to_production": "In der Produktion verbraucht",
+  "wh_ok_recall": "Charge {code} ist jetzt überall gesperrt.",
+  "wh_ok_recall_end": "Charge {code} kann wieder verwendet werden.",
+  "wh_on_hold": "Gesperrt",
+  "wh_recall": "Diese Charge überall sperren",
+  "wh_recall_end": "Diese Charge freigeben",
+  "wh_recall_on": "Überall gesperrt seit {day}: {why}",
+  "wh_recall_rule": "Eine gesperrte Charge wird nicht verwendet, bewegt oder geliefert. Eine andere Person muss sie wieder freigeben.",
+  "wh_why_count_again": "Der Bestand hat sich seit dieser Inventur bewegt. Lehnen Sie die Inventur ab und zählen Sie neu."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "ec8e93e32b0f7d3ae15d9f7314e48748bac49960b5777d4783ee81f3a793a2e4",
+ "source_sha256": "c2b99b5332d97d9be10ba3dd18d37caa4a353b0826508549749aaafbb4b8e3aa",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -8587,6 +8587,21 @@
   "sn_why_unit": "Choose an open carton or pallet of this order.",
   "sn_ws_picked": "Picked",
   "wh_mv_landed": "Import cost added",
-  "wh_mv_maintenance": "Used for maintenance"
+  "wh_mv_maintenance": "Used for maintenance",
+  "so_why_not_sent": "That lot or serial number was not in this delivery.",
+  "sr_why_conflict_award": "Someone who declared a conflict with this supplier cannot recommend or approve it.",
+  "st_why_short": "There is less than that free here.",
+  "wh_lot_all": "Everything that came in is accounted for: {n}.",
+  "wh_lot_missing": "Not accounted for: {n}. Count the places above.",
+  "wh_lot_where": "Where all of lot {code} is",
+  "wh_mv_to_production": "Used in production",
+  "wh_ok_recall": "Lot {code} is now held everywhere.",
+  "wh_ok_recall_end": "Lot {code} can be used again.",
+  "wh_on_hold": "On hold",
+  "wh_recall": "Hold this lot everywhere",
+  "wh_recall_end": "Let this lot go again",
+  "wh_recall_on": "Held everywhere since {day}: {why}",
+  "wh_recall_rule": "Nothing uses, moves or delivers a held lot. Someone else must let it go again.",
+  "wh_why_count_again": "Stock moved since this count. Reject it and count again."
  }
 }

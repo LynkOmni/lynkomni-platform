@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "ec8e93e32b0f7d3ae15d9f7314e48748bac49960b5777d4783ee81f3a793a2e4",
+ "source_sha256": "c2b99b5332d97d9be10ba3dd18d37caa4a353b0826508549749aaafbb4b8e3aa",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als je nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -8587,6 +8587,21 @@
   "sn_why_unit": "Kies een open doos of pallet van deze order.",
   "sn_ws_picked": "Verzameld",
   "wh_mv_landed": "Importkosten toegevoegd",
-  "wh_mv_maintenance": "Gebruikt voor onderhoud"
+  "wh_mv_maintenance": "Gebruikt voor onderhoud",
+  "so_why_not_sent": "Die partij of dat serienummer zat niet in deze levering.",
+  "sr_why_conflict_award": "Wie een conflict met deze leverancier heeft gemeld, kan hem niet aanbevelen of goedkeuren.",
+  "st_why_short": "Er is hier minder vrij dan dat.",
+  "wh_lot_all": "Alles wat binnenkwam is verantwoord: {n}.",
+  "wh_lot_missing": "Niet verantwoord: {n}. Tel de plaatsen hierboven.",
+  "wh_lot_where": "Waar de hele partij {code} is",
+  "wh_mv_to_production": "Gebruikt in productie",
+  "wh_ok_recall": "Partij {code} is nu overal geblokkeerd.",
+  "wh_ok_recall_end": "Partij {code} kan weer worden gebruikt.",
+  "wh_on_hold": "Geblokkeerd",
+  "wh_recall": "Deze partij overal blokkeren",
+  "wh_recall_end": "Deze partij vrijgeven",
+  "wh_recall_on": "Overal geblokkeerd sinds {day}: {why}",
+  "wh_recall_rule": "Een geblokkeerde partij wordt niet gebruikt, verplaatst of geleverd. Iemand anders moet haar weer vrijgeven.",
+  "wh_why_count_again": "De voorraad is sinds deze telling veranderd. Wijs haar af en tel opnieuw."
  }
 }

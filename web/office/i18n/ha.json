@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "ec8e93e32b0f7d3ae15d9f7314e48748bac49960b5777d4783ee81f3a793a2e4",
+ "source_sha256": "c2b99b5332d97d9be10ba3dd18d37caa4a353b0826508549749aaafbb4b8e3aa",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -7766,7 +7766,7 @@
   "so_hint_taxno": "123456789",
   "so_hint_terms": "30",
   "so_hold_limit": "Ya wuce iyakar bashi",
-  "so_hold_manual_hold": "An dakatar",
+  "so_hold_manual_hold": "An riƙe",
   "so_hold_overdue": "Akwai abin da ya makara",
   "so_invoice": "Rubuta takardar kuɗin abin da aka kai",
   "so_invoices_h": "Takardun kuɗi daga oda",
@@ -8587,6 +8587,21 @@
   "sn_why_unit": "Zaɓi akwati ko faleti a buɗe na wannan oda.",
   "sn_ws_picked": "An ɗauka",
   "wh_mv_landed": "An ƙara kuɗin shigo da kaya",
-  "wh_mv_maintenance": "An yi amfani da shi wajen kulawa"
+  "wh_mv_maintenance": "An yi amfani da shi wajen kulawa",
+  "so_why_not_sent": "Wannan rukuni ko lambar jeri ba ya cikin wannan isarwa.",
+  "sr_why_conflict_award": "Wanda ya bayyana rikici da wannan mai samarwa ba zai iya ba da shawararsa ko amince da shi ba.",
+  "st_why_short": "Abin da yake a sake a nan bai kai haka ba.",
+  "wh_lot_all": "An gano duk abin da ya shigo: {n}.",
+  "wh_lot_missing": "Ba a gano ba: {n}. Ka ƙidaya wuraren da ke sama.",
+  "wh_lot_where": "Inda duk rukunin {code} yake",
+  "wh_mv_to_production": "An yi amfani da shi wajen samarwa",
+  "wh_ok_recall": "Yanzu an riƙe rukunin {code} a ko'ina.",
+  "wh_ok_recall_end": "Ana iya sake amfani da rukunin {code}.",
+  "wh_on_hold": "An riƙe",
+  "wh_recall": "Riƙe wannan rukuni a ko'ina",
+  "wh_recall_end": "Saki wannan rukuni",
+  "wh_recall_on": "An riƙe a ko'ina tun {day}: {why}",
+  "wh_recall_rule": "Ba a amfani da rukunin da aka riƙe, ba a motsa shi, ba a isar da shi. Dole wani dabam ya sake shi.",
+  "wh_why_count_again": "Kaya sun motsa tun wannan ƙidaya. Ka ƙi ta ka sake ƙidayawa."
  }
 }

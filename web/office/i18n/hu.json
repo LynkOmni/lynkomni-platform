@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "ec8e93e32b0f7d3ae15d9f7314e48748bac49960b5777d4783ee81f3a793a2e4",
+ "source_sha256": "c2b99b5332d97d9be10ba3dd18d37caa4a353b0826508549749aaafbb4b8e3aa",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -7766,7 +7766,7 @@
   "so_hint_taxno": "123456789",
   "so_hint_terms": "30",
   "so_hold_limit": "A hitelkereten felül",
-  "so_hold_manual_hold": "Zárolva",
+  "so_hold_manual_hold": "Visszatartva",
   "so_hold_overdue": "Valami késik",
   "so_invoice": "A leszállított tételek számlázása",
   "so_invoices_h": "Rendelésekből készült számlák",
@@ -8587,6 +8587,21 @@
   "sn_why_unit": "Válassza ki a rendelés egyik nyitott dobozát vagy raklapját.",
   "sn_ws_picked": "Kiszedve",
   "wh_mv_landed": "Importköltség hozzáadva",
-  "wh_mv_maintenance": "Karbantartáshoz felhasználva"
+  "wh_mv_maintenance": "Karbantartáshoz felhasználva",
+  "so_why_not_sent": "Ez a gyártási tétel vagy sorozatszám nem volt ebben a szállításban.",
+  "sr_why_conflict_award": "Aki összeférhetetlenséget jelzett ezzel a szállítóval, nem ajánlhatja és nem hagyhatja jóvá.",
+  "st_why_short": "Itt ennél kevesebb szabad.",
+  "wh_lot_all": "Minden megvan, ami beérkezett: {n}.",
+  "wh_lot_missing": "Nem találjuk: {n}. Számolja meg a fenti helyeket.",
+  "wh_lot_where": "Hol van a teljes {code} tétel",
+  "wh_mv_to_production": "Gyártásban felhasználva",
+  "wh_ok_recall": "A(z) {code} tétel most mindenhol vissza van tartva.",
+  "wh_ok_recall_end": "A(z) {code} tétel újra használható.",
+  "wh_on_hold": "Visszatartva",
+  "wh_recall": "A tétel visszatartása mindenhol",
+  "wh_recall_end": "A tétel feloldása",
+  "wh_recall_on": "Mindenhol visszatartva {day} óta: {why}",
+  "wh_recall_rule": "Visszatartott tételt senki nem használ, mozgat vagy szállít. Másnak kell feloldania.",
+  "wh_why_count_again": "A készlet megváltozott a leltár óta. Utasítsa el, és számolja meg újra."
  }
 }

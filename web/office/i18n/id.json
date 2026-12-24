@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "ec8e93e32b0f7d3ae15d9f7314e48748bac49960b5777d4783ee81f3a793a2e4",
+ "source_sha256": "c2b99b5332d97d9be10ba3dd18d37caa4a353b0826508549749aaafbb4b8e3aa",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -8587,6 +8587,21 @@
   "sn_why_unit": "Pilih kotak atau palet terbuka milik pesanan ini.",
   "sn_ws_picked": "Sudah diambil",
   "wh_mv_landed": "Biaya impor ditambahkan",
-  "wh_mv_maintenance": "Dipakai untuk pemeliharaan"
+  "wh_mv_maintenance": "Dipakai untuk pemeliharaan",
+  "so_why_not_sent": "Lot atau nomor seri itu tidak ada dalam pengiriman ini.",
+  "sr_why_conflict_award": "Orang yang menyatakan konflik dengan pemasok ini tidak dapat merekomendasikan atau menyetujuinya.",
+  "st_why_short": "Stok bebas di sini kurang dari itu.",
+  "wh_lot_all": "Semua yang masuk sudah ditemukan: {n}.",
+  "wh_lot_missing": "Belum ditemukan: {n}. Hitung tempat di atas.",
+  "wh_lot_where": "Di mana seluruh lot {code} berada",
+  "wh_mv_to_production": "Dipakai dalam produksi",
+  "wh_ok_recall": "Lot {code} sekarang ditahan di semua tempat.",
+  "wh_ok_recall_end": "Lot {code} dapat dipakai lagi.",
+  "wh_on_hold": "Ditahan",
+  "wh_recall": "Tahan lot ini di semua tempat",
+  "wh_recall_end": "Lepaskan lot ini",
+  "wh_recall_on": "Ditahan di semua tempat sejak {day}: {why}",
+  "wh_recall_rule": "Lot yang ditahan tidak dipakai, dipindahkan, atau dikirim. Orang lain yang harus melepasnya lagi.",
+  "wh_why_count_again": "Stok berubah sejak opname ini. Tolak lalu hitung lagi."
  }
 }

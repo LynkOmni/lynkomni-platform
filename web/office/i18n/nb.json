@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "ec8e93e32b0f7d3ae15d9f7314e48748bac49960b5777d4783ee81f3a793a2e4",
+ "source_sha256": "c2b99b5332d97d9be10ba3dd18d37caa4a353b0826508549749aaafbb4b8e3aa",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -8587,6 +8587,21 @@
   "sn_why_unit": "Velg en åpen eske eller pall for denne ordren.",
   "sn_ws_picked": "Plukket",
   "wh_mv_landed": "Importkostnad lagt til",
-  "wh_mv_maintenance": "Brukt til vedlikehold"
+  "wh_mv_maintenance": "Brukt til vedlikehold",
+  "so_why_not_sent": "Det partiet eller serienummeret var ikke i denne leveringen.",
+  "sr_why_conflict_award": "Den som har oppgitt inhabilitet overfor denne leverandøren, kan ikke anbefale eller godkjenne den.",
+  "st_why_short": "Det er mindre enn det ledig her.",
+  "wh_lot_all": "Alt som kom inn, er gjort rede for: {n}.",
+  "wh_lot_missing": "Ikke gjort rede for: {n}. Tell stedene ovenfor.",
+  "wh_lot_where": "Hvor hele partiet {code} er",
+  "wh_mv_to_production": "Brukt i produksjon",
+  "wh_ok_recall": "Parti {code} er nå sperret overalt.",
+  "wh_ok_recall_end": "Parti {code} kan brukes igjen.",
+  "wh_on_hold": "Sperret",
+  "wh_recall": "Sperr dette partiet overalt",
+  "wh_recall_end": "Frigi dette partiet",
+  "wh_recall_on": "Sperret overalt siden {day}: {why}",
+  "wh_recall_rule": "Et sperret parti blir ikke brukt, flyttet eller levert. En annen person må frigi det.",
+  "wh_why_count_again": "Lageret har endret seg siden denne tellingen. Avvis den og tell på nytt."
  }
 }

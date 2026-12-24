@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "ec8e93e32b0f7d3ae15d9f7314e48748bac49960b5777d4783ee81f3a793a2e4",
+ "source_sha256": "c2b99b5332d97d9be10ba3dd18d37caa4a353b0826508549749aaafbb4b8e3aa",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -7766,7 +7766,7 @@
   "so_hint_taxno": "123456789",
   "so_hint_terms": "30",
   "so_hold_limit": "Vượt hạn mức tín dụng",
-  "so_hold_manual_hold": "Đang tạm giữ",
+  "so_hold_manual_hold": "Đang bị giữ",
   "so_hold_overdue": "Có khoản trễ hạn",
   "so_invoice": "Lập hóa đơn phần đã giao",
   "so_invoices_h": "Hóa đơn từ đơn hàng",
@@ -8587,6 +8587,21 @@
   "sn_why_unit": "Chọn thùng hoặc pa-lét đang mở của đơn này.",
   "sn_ws_picked": "Đã lấy",
   "wh_mv_landed": "Đã cộng chi phí nhập khẩu",
-  "wh_mv_maintenance": "Dùng cho bảo trì"
+  "wh_mv_maintenance": "Dùng cho bảo trì",
+  "so_why_not_sent": "Lô hoặc số sê-ri đó không có trong lần giao này.",
+  "sr_why_conflict_award": "Người đã khai có xung đột với nhà cung cấp này không thể đề xuất hoặc phê duyệt họ.",
+  "st_why_short": "Ở đây còn trống ít hơn số đó.",
+  "wh_lot_all": "Mọi thứ nhập vào đều đã tìm thấy: {n}.",
+  "wh_lot_missing": "Chưa tìm thấy: {n}. Hãy đếm các nơi ở trên.",
+  "wh_lot_where": "Toàn bộ lô {code} đang ở đâu",
+  "wh_mv_to_production": "Dùng trong sản xuất",
+  "wh_ok_recall": "Lô {code} hiện bị giữ ở mọi nơi.",
+  "wh_ok_recall_end": "Lô {code} có thể dùng lại.",
+  "wh_on_hold": "Đang bị giữ",
+  "wh_recall": "Giữ lô này ở mọi nơi",
+  "wh_recall_end": "Cho dùng lại lô này",
+  "wh_recall_on": "Bị giữ ở mọi nơi từ {day}: {why}",
+  "wh_recall_rule": "Lô bị giữ không được dùng, di chuyển hay giao. Người khác phải cho dùng lại.",
+  "wh_why_count_again": "Hàng đã thay đổi sau lần kiểm kê này. Hãy từ chối và đếm lại."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "ec8e93e32b0f7d3ae15d9f7314e48748bac49960b5777d4783ee81f3a793a2e4",
+ "source_sha256": "c2b99b5332d97d9be10ba3dd18d37caa4a353b0826508549749aaafbb4b8e3aa",
  "texts": {
   "acl_accounts_added": "Dodano kont: {n}.",
   "acl_accounts_how": "Dodaj tyle kont, ile potrzebujesz: wpisz po jednym w wierszu, dodaj wiersze lub wklej je z arkusza kalkulacyjnego.",
@@ -7766,7 +7766,7 @@
   "so_hint_taxno": "123456789",
   "so_hint_terms": "30",
   "so_hold_limit": "Ponad limit kredytowy",
-  "so_hold_manual_hold": "Zablokowany",
+  "so_hold_manual_hold": "Wstrzymana",
   "so_hold_overdue": "Coś jest po terminie",
   "so_invoice": "Zafakturuj wydane",
   "so_invoices_h": "Faktury z zamówień",
@@ -8587,6 +8587,21 @@
   "sn_why_unit": "Wybierz otwarty karton lub paletę tego zamówienia.",
   "sn_ws_picked": "Pobrane",
   "wh_mv_landed": "Doliczono koszt importu",
-  "wh_mv_maintenance": "Zużyto do konserwacji"
+  "wh_mv_maintenance": "Zużyto do konserwacji",
+  "so_why_not_sent": "Tej partii lub numeru seryjnego nie było w tej dostawie.",
+  "sr_why_conflict_award": "Osoba, która zgłosiła konflikt z tym dostawcą, nie może go polecić ani zatwierdzić.",
+  "st_why_short": "Wolnego towaru jest tu mniej.",
+  "wh_lot_all": "Wszystko, co przyszło, jest rozliczone: {n}.",
+  "wh_lot_missing": "Nierozliczone: {n}. Policz miejsca powyżej.",
+  "wh_lot_where": "Gdzie jest cała partia {code}",
+  "wh_mv_to_production": "Zużyto w produkcji",
+  "wh_ok_recall": "Partia {code} jest teraz wstrzymana wszędzie.",
+  "wh_ok_recall_end": "Partii {code} można znowu używać.",
+  "wh_on_hold": "Wstrzymana",
+  "wh_recall": "Wstrzymaj tę partię wszędzie",
+  "wh_recall_end": "Zwolnij tę partię",
+  "wh_recall_on": "Wstrzymana wszędzie od {day}: {why}",
+  "wh_recall_rule": "Wstrzymanej partii nikt nie używa, nie przenosi ani nie dostarcza. Zwolnić ją musi inna osoba.",
+  "wh_why_count_again": "Zapas zmienił się od tej inwentaryzacji. Odrzuć ją i policz ponownie."
  }
 }

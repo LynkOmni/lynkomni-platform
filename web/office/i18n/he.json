@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "ec8e93e32b0f7d3ae15d9f7314e48748bac49960b5777d4783ee81f3a793a2e4",
+ "source_sha256": "c2b99b5332d97d9be10ba3dd18d37caa4a353b0826508549749aaafbb4b8e3aa",
  "texts": {
   "acl_accounts_added": "נוספו {n} חשבונות.",
   "acl_accounts_how": "הוסיפו כמה חשבונות שצריך: הקלידו אחד בכל שורה, הוסיפו שורות או הדביקו אותם מגיליון אלקטרוני.",
@@ -7766,7 +7766,7 @@
   "so_hint_taxno": "123456789",
   "so_hint_terms": "30",
   "so_hold_limit": "מעל מסגרת האשראי",
-  "so_hold_manual_hold": "מעוכב",
+  "so_hold_manual_hold": "מעוכבת",
   "so_hold_overdue": "משהו באיחור",
   "so_invoice": "חשבונית על מה שנמסר",
   "so_invoices_h": "חשבוניות מהזמנות",
@@ -8587,6 +8587,21 @@
   "sn_why_unit": "בחרו קרטון או משטח פתוח של ההזמנה הזאת.",
   "sn_ws_picked": "לוקט",
   "wh_mv_landed": "נוספה עלות יבוא",
-  "wh_mv_maintenance": "שימש לתחזוקה"
+  "wh_mv_maintenance": "שימש לתחזוקה",
+  "so_why_not_sent": "האצווה או המספר הסידורי הזה לא היו במשלוח הזה.",
+  "sr_why_conflict_award": "מי שהצהיר על ניגוד עם ספק זה לא יכול להמליץ עליו או לאשר אותו.",
+  "st_why_short": "יש כאן פחות מזה פנוי.",
+  "wh_lot_all": "כל מה שנכנס נמצא: {n}.",
+  "wh_lot_missing": "לא נמצא: {n}. ספרו את המקומות שלמעלה.",
+  "wh_lot_where": "איפה נמצאת כל אצווה {code}",
+  "wh_mv_to_production": "שימש בייצור",
+  "wh_ok_recall": "אצווה {code} מעוכבת עכשיו בכל מקום.",
+  "wh_ok_recall_end": "אפשר להשתמש שוב באצווה {code}.",
+  "wh_on_hold": "מעוכבת",
+  "wh_recall": "עיכוב אצווה זו בכל מקום",
+  "wh_recall_end": "שחרור אצווה זו",
+  "wh_recall_on": "מעוכבת בכל מקום מאז {day}: {why}",
+  "wh_recall_rule": "אצווה מעוכבת לא נמצאת בשימוש, לא מועברת ולא נמסרת. אדם אחר צריך לשחרר אותה.",
+  "wh_why_count_again": "המלאי השתנה מאז הספירה הזו. דחו אותה וספרו שוב."
  }
 }

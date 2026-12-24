@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "ec8e93e32b0f7d3ae15d9f7314e48748bac49960b5777d4783ee81f3a793a2e4",
+ "source_sha256": "c2b99b5332d97d9be10ba3dd18d37caa4a353b0826508549749aaafbb4b8e3aa",
  "texts": {
   "acl_accounts_added": "Dodano konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta trebate: upišite svaki u redak, dodajte retke ili ih zalijepite iz proračunske tablice.",
@@ -7766,7 +7766,7 @@
   "so_hint_taxno": "123456789",
   "so_hint_terms": "30",
   "so_hold_limit": "Iznad kreditnog limita",
-  "so_hold_manual_hold": "Blokirano",
+  "so_hold_manual_hold": "Zadržana",
   "so_hold_overdue": "Nešto kasni",
   "so_invoice": "Fakturiraj isporučeno",
   "so_invoices_h": "Računi iz narudžbi",
@@ -8587,6 +8587,21 @@
   "sn_why_unit": "Odaberite otvorenu kutiju ili paletu ove narudžbe.",
   "sn_ws_picked": "Prikupljeno",
   "wh_mv_landed": "Dodan trošak uvoza",
-  "wh_mv_maintenance": "Potrošeno za održavanje"
+  "wh_mv_maintenance": "Potrošeno za održavanje",
+  "so_why_not_sent": "Ta serija ili serijski broj nije bio u ovoj isporuci.",
+  "sr_why_conflict_award": "Tko je prijavio sukob s ovim dobavljačem, ne može ga preporučiti ni odobriti.",
+  "st_why_short": "Ovdje je slobodno manje od toga.",
+  "wh_lot_all": "Sve što je stiglo je pronađeno: {n}.",
+  "wh_lot_missing": "Nije pronađeno: {n}. Prebrojite mjesta iznad.",
+  "wh_lot_where": "Gdje je cijela serija {code}",
+  "wh_mv_to_production": "Potrošeno u proizvodnji",
+  "wh_ok_recall": "Serija {code} sada je zadržana svugdje.",
+  "wh_ok_recall_end": "Serija {code} može se ponovno koristiti.",
+  "wh_on_hold": "Zadržana",
+  "wh_recall": "Zadrži ovu seriju svugdje",
+  "wh_recall_end": "Pusti ovu seriju",
+  "wh_recall_on": "Zadržana svugdje od {day}: {why}",
+  "wh_recall_rule": "Zadržana serija se ne koristi, ne premješta i ne isporučuje. Netko drugi mora je ponovno pustiti.",
+  "wh_why_count_again": "Zalihe su se promijenile nakon ove inventure. Odbijte je i prebrojite ponovno."
  }
 }

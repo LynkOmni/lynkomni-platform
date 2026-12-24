@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "ec8e93e32b0f7d3ae15d9f7314e48748bac49960b5777d4783ee81f3a793a2e4",
+ "source_sha256": "c2b99b5332d97d9be10ba3dd18d37caa4a353b0826508549749aaafbb4b8e3aa",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -8587,6 +8587,21 @@
   "sn_why_unit": "Choisissez un carton ou une palette ouverts de cette commande.",
   "sn_ws_picked": "Prélevé",
   "wh_mv_landed": "Frais d'importation ajoutés",
-  "wh_mv_maintenance": "Utilisé pour la maintenance"
+  "wh_mv_maintenance": "Utilisé pour la maintenance",
+  "so_why_not_sent": "Ce lot ou ce numéro de série n'était pas dans cette livraison.",
+  "sr_why_conflict_award": "Une personne qui a déclaré un conflit avec ce fournisseur ne peut ni le recommander ni l'approuver.",
+  "st_why_short": "Il y a moins que cela de disponible ici.",
+  "wh_lot_all": "Tout ce qui est entré est retrouvé : {n}.",
+  "wh_lot_missing": "Non retrouvé : {n}. Comptez les emplacements ci-dessus.",
+  "wh_lot_where": "Où se trouve tout le lot {code}",
+  "wh_mv_to_production": "Utilisé en production",
+  "wh_ok_recall": "Le lot {code} est maintenant bloqué partout.",
+  "wh_ok_recall_end": "Le lot {code} peut de nouveau être utilisé.",
+  "wh_on_hold": "Bloqué",
+  "wh_recall": "Bloquer ce lot partout",
+  "wh_recall_end": "Débloquer ce lot",
+  "wh_recall_on": "Bloqué partout depuis le {day} : {why}",
+  "wh_recall_rule": "Rien n'utilise, ne déplace ni ne livre un lot bloqué. Une autre personne doit le débloquer.",
+  "wh_why_count_again": "Le stock a bougé depuis cet inventaire. Refusez-le et comptez à nouveau."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "ec8e93e32b0f7d3ae15d9f7314e48748bac49960b5777d4783ee81f3a793a2e4",
+ "source_sha256": "c2b99b5332d97d9be10ba3dd18d37caa4a353b0826508549749aaafbb4b8e3aa",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -8587,6 +8587,21 @@
   "sn_why_unit": "Yan àpótí tàbí pálẹ́ẹ̀tì tó ṣí ti àṣẹ yìí.",
   "sn_ws_picked": "A ti kó o",
   "wh_mv_landed": "A fi owó ìkówọlé kún un",
-  "wh_mv_maintenance": "A lò ó fún ìtọ́jú"
+  "wh_mv_maintenance": "A lò ó fún ìtọ́jú",
+  "so_why_not_sent": "Ẹ̀ka tàbí nọ́mbà ìtẹ̀léra yẹn kò sí nínú ìfijíṣẹ́ yìí.",
+  "sr_why_conflict_award": "Ẹni tó sọ pé òun ní ìforígbárí pẹ̀lú olùpèsè yìí kò lè dámọ̀ràn rẹ̀ tàbí fọwọ́ sí i.",
+  "st_why_short": "Èyí tó wà lófìfo níbí kò tó bẹ́ẹ̀.",
+  "wh_lot_all": "A ti rí gbogbo ohun tó wọlé: {n}.",
+  "wh_lot_missing": "A kò tíì rí: {n}. Ka àwọn ibi tó wà lókè.",
+  "wh_lot_where": "Ibi tí gbogbo ẹ̀ka {code} wà",
+  "wh_mv_to_production": "A lò ó nínú ìṣelọ́pọ̀",
+  "wh_ok_recall": "A ti dá ẹ̀ka {code} dúró níbi gbogbo báyìí.",
+  "wh_ok_recall_end": "A lè tún lo ẹ̀ka {code}.",
+  "wh_on_hold": "Ó wà ní ìdádúró",
+  "wh_recall": "Dá ẹ̀ka yìí dúró níbi gbogbo",
+  "wh_recall_end": "Tú ẹ̀ka yìí sílẹ̀",
+  "wh_recall_on": "A dá a dúró níbi gbogbo láti {day}: {why}",
+  "wh_recall_rule": "A kì í lo, gbé tàbí fi ẹ̀ka tí a dá dúró jíṣẹ́. Ẹlòmíràn ló gbọ́dọ̀ tú u sílẹ̀.",
+  "wh_why_count_again": "Ọjà ti yí padà láti ìgbà ìkà yìí. Kọ̀ ọ́ kí o sì kà á lẹ́ẹ̀kan sí i."
  }
 }

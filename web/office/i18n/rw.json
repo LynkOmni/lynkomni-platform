@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "ec8e93e32b0f7d3ae15d9f7314e48748bac49960b5777d4783ee81f3a793a2e4",
+ "source_sha256": "c2b99b5332d97d9be10ba3dd18d37caa4a353b0826508549749aaafbb4b8e3aa",
  "texts": {
   "acl_accounts_added": "Konti {n} zongewemo.",
   "acl_accounts_how": "Ongeramo konti zose ukeneye: andika imwe kuri buri murongo, ongeramo imirongo, cyangwa uzishyiremo uzikuye ku mbonerahamwe.",
@@ -7766,7 +7766,7 @@
   "so_hint_taxno": "123456789",
   "so_hint_terms": "30",
   "so_hold_limit": "Birenze urugero rw'inguzanyo",
-  "so_hold_manual_hold": "Byahagaritswe",
+  "so_hold_manual_hold": "Cyahagaritswe",
   "so_hold_overdue": "Hari ibyatinze",
   "so_invoice": "Shyira kuri fagitire ibyoherejwe",
   "so_invoices_h": "Fagitire z'amatumiza",
@@ -8587,6 +8587,21 @@
   "sn_why_unit": "Hitamo ikarito cyangwa palete ifunguye y'iri tumizwa.",
   "sn_ws_picked": "Byatoranyijwe",
   "wh_mv_landed": "Ikiguzi cyo gutumiza hanze cyongeweho",
-  "wh_mv_maintenance": "Byakoreshejwe mu kubungabunga"
+  "wh_mv_maintenance": "Byakoreshejwe mu kubungabunga",
+  "so_why_not_sent": "Icyo cyiciro cyangwa iyo nimero ntibyari muri uku kugemura.",
+  "sr_why_conflict_award": "Uwatangaje ivuguruzanya n'uyu utanga ibicuruzwa ntashobora kumusaba cyangwa kumwemeza.",
+  "st_why_short": "Ibihari hano ni bike kurusha ibyo.",
+  "wh_lot_all": "Ibyinjiye byose byabonetse: {n}.",
+  "wh_lot_missing": "Ibitarabonetse: {n}. Bara ahantu hari hejuru.",
+  "wh_lot_where": "Aho icyiciro {code} cyose kiri",
+  "wh_mv_to_production": "Byakoreshejwe mu gukora ibicuruzwa",
+  "wh_ok_recall": "Icyiciro {code} ubu cyahagaritswe ahantu hose.",
+  "wh_ok_recall_end": "Icyiciro {code} gishobora kongera gukoreshwa.",
+  "wh_on_hold": "Cyahagaritswe",
+  "wh_recall": "Hagarika iki cyiciro ahantu hose",
+  "wh_recall_end": "Rekura iki cyiciro",
+  "wh_recall_on": "Cyahagaritswe ahantu hose kuva {day}: {why}",
+  "wh_recall_rule": "Icyiciro cyahagaritswe ntigikoreshwa, ntikimurwa kandi ntikigemurwa. Undi muntu ni we ugomba kukirekura.",
+  "wh_why_count_again": "Ububiko bwahindutse nyuma y'iri barura. Ryange wongere ubare."
  }
 }
