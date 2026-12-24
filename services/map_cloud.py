@@ -34,6 +34,8 @@ class MapCloud:
         create table if not exists map_name(change_id text primary key, place text, kind text, lang text, text text, from_day text, source text, by_digest text, said integer, checks text, state text, live_at integer);
         create table if not exists map_known(place text primary key, kind text, seen_at integer);
         create table if not exists map_use(owner text, service text, record text, paper text, place text, primary key(owner, service, record));
+        create table if not exists map_shape(area_id text primary key, owner text, kind text, ref text, minor integer, currency text, state text, version integer, made integer);
+        create table if not exists map_told(n integer primary key autoincrement, change_id text unique);
         create table if not exists map_area(owner text, area_id text, saved integer, primary key(owner, area_id));""")
 
     # ---- places and lists, on every device of their owner
@@ -88,6 +90,40 @@ class MapCloud:
         out = {}
         for n, p in s.db.execute("select name, place_id from map_list where owner=? order by name, place_id", (owner,)): out.setdefault(n, []).append(p)
         return out
+
+    # ---- a business's own areas: where it delivers and for how much, where it sells, where it never goes
+    AREA = ("area_id", "kind", "ref", "price_minor", "currency", "state", "version")
+
+    def put_area(s, owner, x, area_id=None, now=None):
+        """A new area, or a change to one: only the fields given change. The name and the corners are kept in the vault."""
+        was = s.area(owner, area_id) if area_id else None
+        if area_id and not was: raise LookupError("no such area")
+        y = {k: x[k] if k in x else (was or {}).get(k) for k in ("name", "kind", "points", "price_minor", "currency")}; state = x.get("state") or (was or {}).get("state") or "on"
+        bad = R.area_problems(y)
+        if bad: raise ValueError(bad[0])
+        if state not in ("on", "off"): raise ValueError("state")
+        most = R.MAP["plans"][s._tier(owner)]["areas"]
+        if state == "on" and most is not None and sum(a["state"] == "on" and a["area_id"] != area_id for a in s.areas(owner)) >= most: raise ValueError("plan_areas")
+        t, i, old = _now(now), area_id or str(uuid.uuid4()), s.db.execute("select ref, made from map_shape where area_id=?", (area_id,)).fetchone() if was else None
+        ref = s.vault.put(owner, "map_area", json.dumps({"name": y["name"].strip(), "points": [list(p) for p in y["points"]]}))
+        if old: s.db.execute("delete from pii_vault where ref=?", (old[0],))
+        s.db.execute("insert or replace into map_shape values(?,?,?,?,?,?,?,?,?)", (i, owner, y["kind"], ref, y["price_minor"], y["currency"], state, (was["version"] + 1) if was else 1, old[1] if old else t)); s.db.commit()
+        return s.area(owner, i)
+
+    def areas(s, owner):
+        return [s._area(r) for r in s.db.execute("select area_id, kind, ref, minor, currency, state, version from map_shape where owner=? order by made, area_id", (owner,)).fetchall()]
+
+    def area(s, owner, area_id):
+        r = s.db.execute("select area_id, kind, ref, minor, currency, state, version from map_shape where owner=? and area_id=?", (owner, area_id)).fetchone()
+        return s._area(r) if r else None
+
+    def _area(s, r):
+        x = dict(zip(s.AREA, r)); ref = x.pop("ref"); return {**x, **json.loads(s.vault.get(ref))}
+
+    def deliver_to(s, owner, at, currency=None):
+        """The area that counts for a door (R.area_for): its price, or that nobody goes there. The door itself is never kept."""
+        if not R.place_ok(at): raise ValueError("place")
+        a = R.area_for([{**x, "id": x["area_id"]} for x in s.areas(owner)], at, currency); return s.area(owner, a["area_id"]) if a else None
 
     # ---- links that end
     def link(s, owner, place_id, days=None, now=None):
@@ -213,7 +249,7 @@ class MapCloud:
             if st == "live" and from_day and from_day > day: st = "waiting"
             if st == "live" and s.name(place, lang) == text: s.db.execute("update map_name set state='live', live_at=? where change_id=?", (t, cid)); continue      # five people said the same: one change, told once
             s.db.execute("update map_name set state=?, live_at=? where change_id=?", (st, t if st == "live" else None, cid))
-            if st == "live": s.db.execute("update map_known set seen_at=? where place=?", (t, place)); live.append((cid, place, kind))
+            if st == "live": s.db.execute("insert or ignore into map_told(change_id) values(?)", (cid,)); s.db.execute("update map_known set seen_at=? where place=?", (t, place)); live.append((cid, place, kind))
         s.db.commit()
         for cid, place, kind in live:
             s.p.cloud.signal(DESK, "PlaceNameChanged", {"change_id": cid, "place_ref": place, "kind": kind}, now=t)
@@ -223,6 +259,18 @@ class MapCloud:
     def name(s, place, lang="en"):
         r = s.db.execute("select text from map_name where place=? and lang=? and state='live' order by live_at desc, change_id limit 1", (place, lang)).fetchone()
         return r[0] if r else None
+
+    def changes(s, after=0, place=None, lang=None, limit=50):
+        """Every name that changed, in order, after a number: what a program or a phone without internet takes next. Never who said it."""
+        q, v = "select t.n, m.place, m.kind, m.lang, m.text, coalesce(m.from_day, date(m.live_at,'unixepoch')) from map_told t join map_name m using(change_id) where t.n>?", [after]
+        for col, x in (("place", place), ("lang", lang)):
+            if x is not None: q += f" and m.{col}=?"; v.append(x)
+        return [dict(zip(("n", "place", "kind", "lang", "name", "from_day"), r)) for r in s.db.execute(q + " order by t.n limit ?", (*v, limit)).fetchall()]
+
+    def name_on(s, place, lang, day):
+        """The name that counted on a day, or None when none is known that far back."""
+        r = [x for x in s.changes(0, place, lang, -1) if x["from_day"] <= day]
+        return max(r, key=lambda x: (x["from_day"], x["n"])) if r else None
 
     def uses(s, owner, service, record, paper, place):
         """A record that stands at a place. paper: what kind it is, so an issued one keeps the name of its day."""

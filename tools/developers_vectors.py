@@ -30,6 +30,12 @@ def scopes(x):
 
 ASKED = [["pos:catalog.read", "GET", "/v1/pos/catalog"], ["pos:catalog.read", "GET", "/v1/catalog/none?x=1"], ["pos:catalog.read", "POST", "/v1/pos/catalog"], ["pos:catalog.write", "POST", "/v1/pos/catalog"], ["pos:catalog.write", "POST", "/v1/pos/catalog/sample-1"], ["pos:catalog.write", "PATCH", "/v1/pos/catalog/sample-1"], ["pos:catalog.write", "PATCH", "/v1/pos/catalog"], ["pos:catalog.write", "DELETE", "/v1/pos/catalog/sample-1"], ["stock:stock.read", "GET", "/v1/stock/stock"], ["stock:stock.read", "GET", "/v1/stock/stock/sample-3"], ["pos:catalog.write", "POST", ""]]
 CARDS = ["4111 1111 1111 1111", "4111-1111-1111-1112", "5555555555554444", "1234 5678 9012 3456", "order 378282246310005 today", "1800000000000", "4111 1111 1111 1111 9", "no number", "42"]
+def maps(W):
+    """LynkMap's areas and places: what is kept and what is refused, and in which words."""
+    a, s, c = W["map:areas.write"], W["map:places.write"], lambda *l: [{"latitude_udeg": y, "longitude_udeg": x} for y, x in l]
+    box = c((0, 0), (0, 10), (10, 10), (10, 0)); area = lambda **k: ["map:areas.write", {**a, **k}, None]; spot = lambda **k: ["map:places.write", {**s, **k}, None]
+    return [area(points=box), area(points=c((0, 0), (10, 10), (0, 10), (10, 0))), area(points=c((0, 0), (0, 5), (0, 9))), area(points=c((0, 0), (0, 1))), area(points=c((0, 0), (0, 10), (91_000_000, 0))), area(points=c((0, 179_999_990), (0, -179_999_990), (10, -179_999_990), (10, 179_999_990))),
+            area(price_minor=None), area(price_minor=-1), area(currency="kes"), area(kind="no_go"), area(kind="no_go", price_minor=None, currency=None), area(name="   "), area(name="x" * 81), area(price_minor=0), spot(latitude_udeg=90_000_001), spot(longitude_udeg=-180_000_000), spot(name=" "), spot(name="\u00e9" * 80)]
 def fields():
     """What is refused by name, and what a practice shop answers: the page's copy must say the same words."""
     W = AF.F["samples"]; inv = "invoicing:invoices.write"; l = {"quantity_thousandths": 1500, "unit_minor": 333, "discount_minor": 9}; tax = [{"kind": "sales", "rate_bp": 1800}, {"kind": "withholding", "rate_bp": 300}]
@@ -37,7 +43,7 @@ def fields():
     asks += [["hr:leave.write", {**W["hr:leave.write"], "first_day": d}, False] for d in ("2027-02-29", "2028-02-29", "1/2/27", "2027-2-1")] + [["pos:catalog.write", {"a": 1}, False], ["projects:tasks.write", {"state": "gone"}, True], ["pos:nothing", {}, False]]
     pl = P.new("Shop A", T); P.reset(pl, "shop", "sample", T, "KES"); story = []
     more = [[inv, {"customer": "sample-4", "lines": [l, {"quantity_thousandths": 2500, "unit_minor": 1001}], "taxes": tax, "due_days": 7}, None], ["invoicing:credit_notes.write", {"invoice": "sample-7", "amount_minor": 9000, "reason": "x"}, None], ["invoicing:credit_notes.write", {"invoice": "none", "amount_minor": 1, "reason": "x"}, None],
-            ["accounting:journal.draft", {"lines": [{"account": "1000", "debit_minor": 5, "credit_minor": 0}]}, None], ["documents:files.write", {**W["documents:files.write"], "data": "TVqQAAMAAAA="}, None], ["documents:files.write", {**W["documents:files.write"], "data": "a b"}, None], ["hr:leave.write", {**W["hr:leave.write"], "staff": "sample-1"}, None], ["checkout:paylinks.write", {"kind": "donation"}, None], ["checkout:paylinks.write", {"kind": "pay_link"}, None], ["checkout:paylinks.write", {"kind": "donation", "days": 91}, None]]
+            ["accounting:journal.draft", {"lines": [{"account": "1000", "debit_minor": 5, "credit_minor": 0}]}, None], ["documents:files.write", {**W["documents:files.write"], "data": "TVqQAAMAAAA="}, None], ["documents:files.write", {**W["documents:files.write"], "data": "a b"}, None], ["hr:leave.write", {**W["hr:leave.write"], "staff": "sample-1"}, None], ["checkout:paylinks.write", {"kind": "donation"}, None], ["checkout:paylinks.write", {"kind": "pay_link"}, None], ["checkout:paylinks.write", {"kind": "donation", "days": 91}, None]] + maps(W)
     for scope, body, id_ in [[k, x, None] for k, x in W.items() if not k.endswith(" change")] + more:
         no = AF.refused(pl, scope, body, id_)
         if no: story.append({"scope": scope, "body": body, "refused": list(no)}); continue
@@ -139,7 +145,7 @@ def build():
     reg["errors"] = {k: x[0] for k, x in D.REG["errors"].items()}                                  # the page has its own words for them, in every language
     reg["apis"] = [{"id": a["id"], "family": a["family"], "name": a["name"].removesuffix(" API"), "scopes": a["scopes"], "own": a["own_account"]} for a in D.APIS.values() if a["scopes"]]
     c = FL.FILES["content"]
-    reg["fields"] = {**{k: AF.F[k] for k in ("gives", "takes", "changes", "answers", "inside", "samples")}, "choices": AF.CHOICES, "moves": AF.MOVES, "open_leave": AF.OPEN_LEAVE, "added_taxes": AF.ADDED_TAXES, "currency": FALLBACK_CURRENCY, "allowed": c["allowed"], "blocked": c["blocked_starts"]}
+    reg["fields"] = {**{k: AF.F[k] for k in ("gives", "takes", "changes", "answers", "inside", "samples")}, "choices": AF.CHOICES, "moves": AF.MOVES, "open_leave": AF.OPEN_LEAVE, "added_taxes": AF.ADDED_TAXES, "map_says": AF.MAP_SAYS, "currency": FALLBACK_CURRENCY, "allowed": c["allowed"], "blocked": c["blocked_starts"]}
     reg["own_ways"] = billing.API_OWN_ACCOUNT
     reg["hub"] = {**{k: x for k, x in B.H.items() if k in ("kinds", "listing", "seen_by", "automatic", "people", "personal_apis", "trial", "leave", "reviews", "offers", "reports", "quality")}, "never": B.NEVER, "groups": B.GROUPS}
     calls = 0; plans = {}

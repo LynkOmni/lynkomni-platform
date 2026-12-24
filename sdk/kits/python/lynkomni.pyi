@@ -22,6 +22,12 @@ class AccountingJournalLinesNew(TypedDict):
     account: str
     debit_minor: int
     credit_minor: int
+class MapAreasPointsNew(TypedDict):
+    latitude_udeg: int
+    longitude_udeg: int
+class MapAreasPoints(TypedDict):
+    latitude_udeg: int
+    longitude_udeg: int
 class PosSales(TypedDict):
     id: str
     made_at: int
@@ -129,6 +135,31 @@ class CheckoutPaylinks(TypedDict):
     made_at: int
     ends_at: int
     ref: str | None
+class MapPlaces(TypedDict):
+    id: str
+    kind: str
+    name: str
+    latitude_udeg: int
+    longitude_udeg: int
+    landmark: str | None
+    public: bool
+    version: int
+class MapAreas(TypedDict):
+    id: str
+    kind: str
+    name: str
+    points: list[MapAreasPoints]
+    price_minor: int | None
+    currency: str | None
+    state: str
+    version: int
+class MapMaps(TypedDict):
+    id: str
+    place: str
+    kind: str
+    lang: str
+    name: str
+    from_day: str
 class InvoicingInvoicesNew(TypedDict):
     customer: str
     lines: list[InvoicingInvoicesLinesNew]
@@ -173,12 +204,39 @@ class CheckoutPaylinksNew(TypedDict):
     amount_minor: NotRequired[int | None]
     days: NotRequired[int | None]
     ref: NotRequired[str | None]
+class MapPlacesNew(TypedDict):
+    kind: Literal["home", "work", "shop", "branch", "gate", "warehouse", "clinic", "hospital", "pharmacy", "police", "fire", "safe_place", "repair", "fuel", "charger", "school", "market", "landmark", "site", "customer", "other"]
+    name: str
+    latitude_udeg: int
+    longitude_udeg: int
+    landmark: NotRequired[str | None]
+    public: NotRequired[bool | None]
+class MapAreasNew(TypedDict):
+    kind: Literal["delivery", "sales", "field", "site", "no_go"]
+    name: str
+    points: list[MapAreasPointsNew]
+    price_minor: NotRequired[int | None]
+    currency: NotRequired[str | None]
 class CrmContactsChange(TypedDict):
     fields: dict[str, Any]
 class ProjectsTasksChange(TypedDict):
     state: str
 class CheckoutPaylinksChange(TypedDict):
     state: str
+class MapPlacesChange(TypedDict):
+    version: int
+    kind: NotRequired[str | None]
+    name: NotRequired[str | None]
+    latitude_udeg: NotRequired[int | None]
+    longitude_udeg: NotRequired[int | None]
+    landmark: NotRequired[str | None]
+    public: NotRequired[bool | None]
+class MapAreasChange(TypedDict):
+    name: NotRequired[str | None]
+    points: NotRequired[list[MapAreasPointsChange] | None]
+    price_minor: NotRequired[int | None]
+    currency: NotRequired[str | None]
+    state: NotRequired[str | None]
 
 G = TypeVar("G")
 class Page(TypedDict, Generic[G]):
@@ -442,21 +500,21 @@ class _MotionAir:
     places: _MotionAirPlaces
     maps: _MotionAirMaps
 class _MapMaps:
-    def list(self, **query: Any) -> Page[dict[str, Any]]: ...
-    def each(self, **query: Any) -> Iterator[dict[str, Any]]: ...
-    def get(self, id: str, **query: Any) -> dict[str, Any]: ...
+    def list(self, **query: Any) -> Page[MapMaps]: ...
+    def each(self, **query: Any) -> Iterator[MapMaps]: ...
+    def get(self, id: str, **query: Any) -> MapMaps: ...
 class _MapPlaces:
-    def list(self, **query: Any) -> Page[dict[str, Any]]: ...
-    def each(self, **query: Any) -> Iterator[dict[str, Any]]: ...
-    def get(self, id: str, **query: Any) -> dict[str, Any]: ...
-    def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
-    def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
+    def list(self, **query: Any) -> Page[MapPlaces]: ...
+    def each(self, **query: Any) -> Iterator[MapPlaces]: ...
+    def get(self, id: str, **query: Any) -> MapPlaces: ...
+    def make(self, fields: MapPlacesNew, repeat_key: str | None = None) -> MapPlaces: ...
+    def change(self, id: str, fields: MapPlacesChange, repeat_key: str | None = None) -> MapPlaces: ...
 class _MapAreas:
-    def list(self, **query: Any) -> Page[dict[str, Any]]: ...
-    def each(self, **query: Any) -> Iterator[dict[str, Any]]: ...
-    def get(self, id: str, **query: Any) -> dict[str, Any]: ...
-    def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
-    def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
+    def list(self, **query: Any) -> Page[MapAreas]: ...
+    def each(self, **query: Any) -> Iterator[MapAreas]: ...
+    def get(self, id: str, **query: Any) -> MapAreas: ...
+    def make(self, fields: MapAreasNew, repeat_key: str | None = None) -> MapAreas: ...
+    def change(self, id: str, fields: MapAreasChange, repeat_key: str | None = None) -> MapAreas: ...
 class _Map:
     maps: _MapMaps
     places: _MapPlaces

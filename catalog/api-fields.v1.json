@@ -1,7 +1,7 @@
 {
  "version": 1,
  "agreed": "owner, 23 December 2026 (leaders assigned) and 16 December 2026 (beat the leader, blueprint 112); built by lane M1 in section 11",
- "rule": "What each built permission gives and takes, so the documentation, the API description and the software kits say exactly what the service does. A test compares every real answer with this list: a field that is not here fails, and so does one that is missing. Types: text, whole (a whole number), money (whole, in the smallest unit), yesno, time (seconds, UTC), day (YYYY-MM-DD), list, object. A question mark means it can be empty. Nothing here is ever a name of a person, a contact, a PIN, pay, health or a position.",
+ "rule": "What each built permission gives and takes, so the documentation, the API description and the software kits say exactly what the service does. A test compares every real answer with this list: a field that is not here fails, and so does one that is missing. Types: text, whole (a whole number), money (whole, in the smallest unit), yesno, time (seconds, UTC), day (YYYY-MM-DD), list, object. A question mark means it can be empty. Nothing here is ever a name of a person, a contact, a PIN, pay, health or anyone's position; the places and corners of LynkMap are the business's own shop, gate or area, put there by it.",
  "gives": {
   "pos:sales.read": {"id": "text", "made_at": "time", "currency": "text", "total_minor": "money", "tax_minor": "money", "discount_minor": "money", "returned_minor": "money", "voided": "yesno", "lines": "list"},
   "pos:catalog.read": {"id": "text", "name": "text", "unit": "text", "price_minor": "money", "currency": "text", "barcode": "text?", "sku": "text?", "tracks_stock": "yesno", "archived": "yesno", "changed_at": "time"},
@@ -15,7 +15,10 @@
   "hr:leave.read": {"id": "text", "staff": "text", "kind": "text", "half_days": "whole", "first_day": "day", "last_day": "day", "state": "text"},
   "projects:projects.read": {"id": "text", "name": "text", "method": "text"},
   "projects:tasks.read": {"id": "text", "project": "text", "title": "text", "state": "text", "priority": "text", "due_day": "whole?", "days": "whole", "waits_on": "list"},
-  "checkout:paylinks.read": {"id": "text", "kind": "text", "currency": "text", "total_minor": "money?", "paid_minor": "money", "state": "text", "made_at": "time", "ends_at": "time", "ref": "text?"}
+  "checkout:paylinks.read": {"id": "text", "kind": "text", "currency": "text", "total_minor": "money?", "paid_minor": "money", "state": "text", "made_at": "time", "ends_at": "time", "ref": "text?"},
+  "map:places.read": {"id": "text", "kind": "text", "name": "text", "latitude_udeg": "whole", "longitude_udeg": "whole", "landmark": "text?", "public": "yesno", "version": "whole"},
+  "map:areas.read": {"id": "text", "kind": "text", "name": "text", "points": "list", "price_minor": "money?", "currency": "text?", "state": "text", "version": "whole"},
+  "map:maps.read": {"id": "text", "place": "text", "kind": "text", "lang": "text", "name": "text", "from_day": "day"}
  },
  "takes": {
   "invoicing:invoices.write": {"customer": "text", "lines": "list", "due_days": "whole?", "taxes": "list?"},
@@ -26,12 +29,16 @@
   "hr:leave.write": {"staff": "text", "kind": "text", "half_days": "whole", "first_day": "day", "last_day": "day"},
   "projects:projects.write": {"name": "text", "method": "text?"},
   "projects:tasks.write": {"project": "text", "title": "text", "priority": "text?", "due_day": "whole?", "days": "whole?"},
-  "checkout:paylinks.write": {"kind": "text", "amount_minor": "money?", "days": "whole?", "ref": "text?"}
+  "checkout:paylinks.write": {"kind": "text", "amount_minor": "money?", "days": "whole?", "ref": "text?"},
+  "map:places.write": {"kind": "text", "name": "text", "latitude_udeg": "whole", "longitude_udeg": "whole", "landmark": "text?", "public": "yesno?"},
+  "map:areas.write": {"kind": "text", "name": "text", "points": "list", "price_minor": "money?", "currency": "text?"}
  },
  "changes": {
   "crm:contacts.write": {"fields": "object"},
   "projects:tasks.write": {"state": "text"},
-  "checkout:paylinks.write": {"state": "text"}
+  "checkout:paylinks.write": {"state": "text"},
+  "map:places.write": {"version": "whole", "kind": "text?", "name": "text?", "latitude_udeg": "whole?", "longitude_udeg": "whole?", "landmark": "text?", "public": "yesno?"},
+  "map:areas.write": {"name": "text?", "points": "list?", "price_minor": "money?", "currency": "text?", "state": "text?"}
  },
  "answers": {
   "invoicing:credit_notes.write": {"id": "text", "invoice": "text", "owed_minor": "money"},
@@ -48,7 +55,10 @@
   "projects:tasks.write state": "project.v1.json states",
   "checkout:paylinks.write kind": ["pay_link", "donation"],
   "checkout:paylinks.write state": ["stopped"],
-  "invoicing:invoices.write taxes kind": ["sales", "import", "withholding", "reverse_charge"]
+  "invoicing:invoices.write taxes kind": ["sales", "import", "withholding", "reverse_charge"],
+  "map:places.write kind": "map.v1.json places kinds",
+  "map:areas.write kind": "map.v1.json areas kinds",
+  "map:areas.write state": ["on", "off"]
  },
  "samples": {
   "invoicing:invoices.write": {"customer": "sample-4", "lines": [{"quantity_thousandths": 2000, "unit_minor": 1250}]},
@@ -62,14 +72,20 @@
   "projects:tasks.write change": {"state": "doing"},
   "checkout:paylinks.write": {"kind": "pay_link", "amount_minor": 2500},
   "checkout:paylinks.write change": {"state": "stopped"},
-  "crm:contacts.write change": {"fields": {"note": "Sample"}}
+  "crm:contacts.write change": {"fields": {"note": "Sample"}},
+  "map:places.write": {"kind": "shop", "name": "Corner shop", "latitude_udeg": -1286389, "longitude_udeg": 36817223, "landmark": "Behind the blue church", "public": true},
+  "map:places.write change": {"version": 1, "landmark": "Next to the pharmacy"},
+  "map:areas.write": {"kind": "delivery", "name": "Town centre", "points": [{"latitude_udeg": -1290000, "longitude_udeg": 36810000}, {"latitude_udeg": -1290000, "longitude_udeg": 36830000}, {"latitude_udeg": -1275000, "longitude_udeg": 36830000}, {"latitude_udeg": -1275000, "longitude_udeg": 36810000}], "price_minor": 20000, "currency": "KES"},
+  "map:areas.write change": {"price_minor": 25000}
  },
  "inside": {
   "invoicing:invoices.write taxes": {"kind": "text", "rate_bp": "whole"},
   "pos:sales.read lines": {"product": "text", "quantity_thousandths": "whole", "unit_minor": "money", "total_minor": "money"},
   "invoicing:invoices.write lines": {"quantity_thousandths": "whole", "unit_minor": "money", "discount_minor": "money?"},
   "accounting:books.read lines": {"account": "text", "debit_minor": "money", "credit_minor": "money"},
-  "accounting:journal.draft lines": {"account": "text", "debit_minor": "money", "credit_minor": "money"}
+  "accounting:journal.draft lines": {"account": "text", "debit_minor": "money", "credit_minor": "money"},
+  "map:areas.write points": {"latitude_udeg": "whole", "longitude_udeg": "whole"},
+  "map:areas.read points": {"latitude_udeg": "whole", "longitude_udeg": "whole"}
  },
  "unusual": {"times": 5, "least": 1000, "days": 7, "refused_percent": 50, "refused_least": 200, "note": "A key that asks at least 5 times as much as its usual day, or is refused more than half the time, is pointed out once a day to the developer and, for a live key, to the business. Never an accusation, and nothing stops by itself. Placeholders until tested at scale."}
 }

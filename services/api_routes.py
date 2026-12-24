@@ -177,6 +177,38 @@ def register(p):
     reads("voting:results.read", lambda m, q: [{"id": i, "state": v["state"], "results": v["results"]} for i, v in votes(m) if v["state"] in ("counted", "certified")])
     reads("voting:proofs.read", lambda m, q: [{"id": i, **p.vote.public_list(i)} for i, v in votes(m) if v["state"] in ("open", "closed", "counted", "certified")])
 
+    # ---- LynkMap: a business's own places and areas, the price at a door, and every name that changed. Map pieces, open search and routes join with
+    # LynkOmni's own map data (ledger later item map_hosting); until then they are not answered, never made up
+    def spot(v): return {"id": v["place_id"], "kind": v["kind"], "name": v["name"], "latitude_udeg": v["at"][0], "longitude_udeg": v["at"][1], "landmark": v["landmark"] or None, "public": v["public"], "version": v["version"]}
+    def put_spot(*a):
+        try: return p.map_cloud.put(*a)
+        except ValueError as e: raise ValueError(F.MAP_SAYS.get(str(e), str(e)))
+    def make_spot(m, b): return spot(put_spot(m, b["kind"], b["name"], [b["latitude_udeg"], b["longitude_udeg"]], b.get("landmark") or "", b.get("public") or False))
+    def move_spot(m, i, b):
+        v = p.map_cloud.get(m, i)
+        if v is None: raise KeyError("there is no such record")
+        r = put_spot(m, b.get("kind") or v["kind"], b.get("name") or v["name"], [v["at"][0] if b.get("latitude_udeg") is None else b["latitude_udeg"], v["at"][1] if b.get("longitude_udeg") is None else b["longitude_udeg"]],
+                            v["landmark"] if b.get("landmark") is None else b["landmark"], v["public"] if b.get("public") is None else b["public"], i, b["version"])
+        if r.get("clash"): raise ValueError(F.MAP_SAYS["changed"])
+        return spot(r)
+    corners = lambda l: [[x["latitude_udeg"], x["longitude_udeg"]] for x in l]
+    def area(v): return {"id": v["area_id"], "kind": v["kind"], "name": v["name"], "points": [{"latitude_udeg": a, "longitude_udeg": b} for a, b in v["points"]], "price_minor": v["price_minor"], "currency": v["currency"], "state": v["state"], "version": v["version"]}
+    def keep_area(m, b, i=None):
+        try: return area(p.map_cloud.put_area(m, {k: corners(v) if k == "points" else v for k, v in b.items() if v is not None}, i))
+        except LookupError: raise KeyError("there is no such record")
+        except ValueError as e: raise ValueError(F.MAP_SAYS.get(str(e), str(e)))
+    def areas(m, q):
+        if "at" not in q: return [area(v) for v in p.map_cloud.areas(m)]
+        try: at = [int(x) for x in q["at"].split(",")]; v = p.map_cloud.deliver_to(m, at, q.get("currency"))
+        except ValueError: raise ValueError("at is a latitude and a longitude in millionths of a degree, such as -1286389,36817223")
+        return [area(v)] if v else []
+    def names(m, q):
+        show = lambda r: {"id": str(r["n"]), "place": r["place"], "kind": r["kind"], "lang": r["lang"], "name": r["name"], "from_day": r["from_day"]}
+        if q.get("place") and q.get("day"): r = p.map_cloud.name_on(q["place"], q.get("lang") or "en", q["day"]); return [show(r)] if r else []
+        return [show(r) for r in p.map_cloud.changes(0, q.get("place"), q.get("lang"), -1)]
+    reads("map:places.read", lambda m, q: [spot(v) for v in p.map_cloud.places(m)]); writes("map:places.write", make_spot, move_spot)
+    reads("map:areas.read", areas); writes("map:areas.write", keep_area, lambda m, i, b: keep_area(m, b, i)); reads("map:maps.read", names)
+
     # ---- LynkCheck: the results a business may act on, each with its reasons, never as an accusation
     reads("check:checks.read", lambda m, q: [{"id": x["record"], "service": x["service"], "kind": x["kind"], "result": x["check"]["result"] if isinstance(x["check"], dict) else x["check"], "reasons": x["reasons"]} for x in p.checks.please_check(m)])
 

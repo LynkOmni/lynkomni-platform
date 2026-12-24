@@ -5,10 +5,10 @@ import { shaHex, sha256 } from "./sha256.js";
 import type { DevFields, DevPlace, DevRecord } from "./devplaces.js";
 
 type Dict = Record<string, Record<string, string>>;
-const RFX = DEVELOPERS.fields as unknown as { gives: Dict; takes: Dict; changes: Dict; answers: Dict; inside: Dict; choices: Record<string, readonly string[]>; moves: Record<string, readonly string[]>; samples: Record<string, DevFields>; open_leave: readonly string[]; added_taxes: readonly string[]; currency: string; allowed: Record<string, string | null>; blocked: readonly string[] };
+const RFX = DEVELOPERS.fields as unknown as { gives: Dict; takes: Dict; changes: Dict; answers: Dict; inside: Dict; choices: Record<string, readonly string[]>; moves: Record<string, readonly string[]>; samples: Record<string, DevFields>; open_leave: readonly string[]; added_taxes: readonly string[]; map_says: Record<string, string>; currency: string; allowed: Record<string, string | null>; blocked: readonly string[] };
 const RFX_DAY = 86400, rfxObj = (v: unknown): v is DevFields => !!v && typeof v === "object" && !Array.isArray(v), rfxWhole = (v: unknown): v is number => Number.isSafeInteger(v), rfxOwn = <T>(d: Record<string, T>, k: string): T | undefined => (Object.hasOwn(d, k) ? d[k] : undefined);
 const rfxDay = (v: unknown): boolean => typeof v === "string" && /^\d{4}-\d\d-\d\d$/.test(v) && !Number.isNaN(Date.parse(v)) && new Date(Date.parse(v)).toISOString().slice(0, 10) === v;
-const RFX_IS: Record<string, (v: unknown) => boolean> = { text: (v) => typeof v === "string", day: rfxDay, whole: rfxWhole, money: rfxWhole, list: Array.isArray, object: rfxObj }, RFX_A: Record<string, string> = { text: "text", day: "a day such as 2027-01-31", whole: "a whole number", money: "a whole number", list: "a list", object: "an object" };
+const RFX_IS: Record<string, (v: unknown) => boolean> = { text: (v) => typeof v === "string", day: rfxDay, whole: rfxWhole, money: rfxWhole, yesno: (v) => typeof v === "boolean", list: Array.isArray, object: rfxObj }, RFX_A: Record<string, string> = { text: "text", day: "a day such as 2027-01-31", whole: "a whole number", money: "a whole number", yesno: "true or false", list: "a list", object: "an object" };
 /** A ready request body for a permission: what the documentation, the try page and the tools send, and what every practice shop accepts. */
 export const devSample = (scope: string, changing = false): DevFields | null => rfxOwn(RFX.samples, changing ? `${scope} change` : scope) ?? null;
 export const devTakes = (scope: string, changing = false): Record<string, string> | null => rfxOwn(changing ? RFX.changes : RFX.takes, scope) ?? null;
@@ -40,6 +40,7 @@ function rfxInvoice(p: DevPlace, r: DevRecord, now: number): DevFields {
   return { number: `P${1 + p.records.filter((x) => x.kind === r.kind && rfxNo(x.id) < rfxNo(r.id)).length}`, state: owed === 0 && credited ? "credited" : now > due ? "overdue" : "issued", net_minor: net, tax_minor: tax, total_minor: net + tax, paid_minor: 0, credited_minor: credited, owed_minor: owed, issued_at: r.at, due_at: due };
 }
 const RFX_WORKS: Record<string, (p: DevPlace, r: DevRecord, now: number) => DevFields> = {
+  "map.places": (_, r) => ({ version: r.history.length }), "map.areas": (_, r) => ({ state: r.fields["state"] || "on", version: r.history.length, currency: r.fields["currency"] ?? null }),
   "invoicing.invoices": rfxInvoice, "documents.files": () => ({ version: 1 }), "stock.stock": (_, r) => ({ below_nothing: rfxInt(r.fields["quantity_thousandths"]) < 0 }), "projects.projects": (_, r) => ({ method: r.fields["method"] || "list" }), "pos.catalog": (_, r) => ({ unit: r.fields["unit"] || "each", tracks_stock: r.fields["tracks_stock"] ?? true }),
   "checkout.paylinks": (_, r, now) => { const ends = r.at + (rfxInt(r.fields["days"]) || 30) * RFX_DAY; return { total_minor: r.fields["amount_minor"] ?? null, made_at: r.at, ends_at: ends, state: r.fields["state"] || (now >= ends ? "ended" : "open") }; },
   "pos.sales": (_, r) => { const f = r.fields, q = f["quantity_thousandths"], total = rfxInt(f["total_minor"]); return Array.isArray(f["lines"]) && f["lines"].length ? {} : { lines: f["product"] && rfxWhole(q) && q > 0 ? [{ product: f["product"], quantity_thousandths: q, unit_minor: rfxRound(total, 1000, q), total_minor: total }] : [] }; },
@@ -57,6 +58,24 @@ function rfxType(b: Uint8Array): string | null {
   const head = shaHex(b.slice(0, 16)); if (RFX.blocked.some((x) => head.startsWith(x))) return null; for (const [n, m] of Object.entries(RFX.allowed)) if (m && head.startsWith(m)) return n;
   try { return [...new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(b)].every((c) => "\t\n\r".includes(c) || (c >= " " && c !== "\x7f")) ? "text" : null; } catch { return null; }
 }
+type RfxCorner = { latitude_udeg: number; longitude_udeg: number };
+const rfxSpot = (x: RfxCorner): boolean => Math.abs(x.latitude_udeg) <= 90_000_000 && Math.abs(x.longitude_udeg) <= 180_000_000;
+/** True when an area's edge crosses itself or it has no size (core/map_rules.py area_crosses): exact, on whole numbers. */
+function rfxCrosses(pts: readonly RfxCorner[]): boolean {
+  if (pts.length < 3 || !pts.every(rfxSpot)) return true;
+  const o = pts[0]!, turnOver = (d: number): number => ((((d + 180_000_000) % 360_000_000) + 360_000_000) % 360_000_000) - 180_000_000;
+  const rel = pts.map((p): [bigint, bigint] => [BigInt(p.latitude_udeg - o.latitude_udeg), BigInt(turnOver(p.longitude_udeg - o.longitude_udeg))]), n = rel.length;
+  const turn = (a: [bigint, bigint], b: [bigint, bigint], c: [bigint, bigint]): number => { const x = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); return x > 0n ? 1 : x < 0n ? -1 : 0; };
+  if (rel.reduce((s, a, i) => { const b = rel[(i + 1) % n]!; return s + a[0] * b[1] - b[0] * a[1]; }, 0n) === 0n) return true;
+  for (let i = 0; i < n; i++) for (let j = i + 2; j < n; j++) { if (i === 0 && j === n - 1) continue; const a = rel[i]!, b = rel[i + 1]!, c = rel[j]!, d = rel[(j + 1) % n]!; if (turn(a, b, c) * turn(a, b, d) <= 0 && turn(c, d, a) * turn(c, d, b) <= 0) return true; }
+  return false;
+}
+function rfxMap(scope: string, body: DevFields, was: DevRecord | undefined): string | null {
+  const f: DevFields = { ...was?.fields, ...Object.fromEntries(Object.entries(body).filter(([, v]) => v !== null)) }, named = [...(f["name"] as string).trim()].length, name = named > 0 && named <= 80;
+  if (scope === "map:places.write") return !rfxSpot(f as unknown as RfxCorner) ? "place" : !name ? "name" : was && body["version"] !== was.history.length ? "changed" : null;
+  const pts = f["points"] as RfxCorner[], cur = f["currency"], minor = f["price_minor"], priced = rfxWhole(minor) && minor >= 0 && typeof cur === "string" && /^[A-Z]{3}$/.test(cur);
+  return !name ? "name" : pts.length < 3 || pts.length > 200 || rfxCrosses(pts) ? "points" : (f["kind"] === "delivery") !== priced || (!priced && ((minor ?? null) !== null || (cur ?? null) !== null)) ? "price" : null;
+}
 /** What a real service would refuse although every field is right, in its own words. */
 export function devRefuses(p: DevPlace, scope: string, body: DevFields, id: string | null): { status: 404 | 422; why: string } | null {
   const find = (kind: string, i: unknown): DevRecord | undefined => p.records.find((x) => x.kind === kind && x.id === i), no = (status: 404 | 422, why: string): { status: 404 | 422; why: string } => ({ status, why });
@@ -66,6 +85,7 @@ export function devRefuses(p: DevPlace, scope: string, body: DevFields, id: stri
   if (scope === "hr:leave.write" && !find("hr.staff", body["staff"])) return no(404, "there is no such person");
   if (scope === "documents:files.write") { const b = rfxBytes(body["data"]); if (!b) return no(422, "data is the file in base64"); if (!rfxType(b)) return no(422, "this type of file is not kept"); }
   if (scope === "checkout:paylinks.write" && !id) { const d = (body["days"] ?? 30) as number; if ((body["kind"] === "pay_link" && rfxInt(body["amount_minor"]) <= 0) || d < 1 || d > 90) return no(422, "a link needs an amount above nothing and lasts 1 to 90 days"); }
+  if (scope === "map:places.write" || scope === "map:areas.write") { const w = rfxMap(scope, body, id ? find(scope === "map:places.write" ? "map.places" : "map.areas", id) : undefined); if (w) return no(422, RFX.map_says[w]!); }
   return null;
 }
 /** An answer's plain reason with what is wrong in it: the named fields, or the service's own words. The same sentence as the cloud's. */

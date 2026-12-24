@@ -9642,17 +9642,56 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "version": {
+          "type": "integer"
+         },
+         "kind": {
+          "type": "string",
+          "enum": [
+           "home",
+           "work",
+           "shop",
+           "branch",
+           "gate",
+           "warehouse",
+           "clinic",
+           "hospital",
+           "pharmacy",
+           "police",
+           "fire",
+           "safe_place",
+           "repair",
+           "fuel",
+           "charger",
+           "school",
+           "market",
+           "landmark",
+           "site",
+           "customer",
+           "other"
+          ]
+         },
+         "name": {
+          "type": "string"
+         },
+         "latitude_udeg": {
+          "type": "integer"
+         },
+         "longitude_udeg": {
+          "type": "integer"
+         },
+         "landmark": {
+          "type": "string"
+         },
+         "public": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "version"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -9937,17 +9976,29 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "points": {
+          "type": "array"
+         },
+         "price_minor": {
+          "type": "integer"
+         },
+         "currency": {
+          "type": "string"
+         },
+         "state": {
+          "type": "string",
+          "enum": [
+           "on",
+           "off"
+          ]
+         }
+        },
+        "required": [],
+        "additionalProperties": false
        }
       }
      }

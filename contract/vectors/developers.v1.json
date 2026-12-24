@@ -3513,6 +3513,73 @@
    },
    {
     "args": [
+     "map:places.write",
+     {
+      "kind": "shop",
+      "name": "Corner shop",
+      "latitude_udeg": -1286389,
+      "longitude_udeg": 36817223,
+      "landmark": "Behind the blue church",
+      "public": true
+     },
+     false
+    ],
+    "expect": []
+   },
+   {
+    "args": [
+     "map:places.write",
+     {
+      "version": 1,
+      "landmark": "Next to the pharmacy"
+     },
+     true
+    ],
+    "expect": []
+   },
+   {
+    "args": [
+     "map:areas.write",
+     {
+      "kind": "delivery",
+      "name": "Town centre",
+      "points": [
+       {
+        "latitude_udeg": -1290000,
+        "longitude_udeg": 36810000
+       },
+       {
+        "latitude_udeg": -1290000,
+        "longitude_udeg": 36830000
+       },
+       {
+        "latitude_udeg": -1275000,
+        "longitude_udeg": 36830000
+       },
+       {
+        "latitude_udeg": -1275000,
+        "longitude_udeg": 36810000
+       }
+      ],
+      "price_minor": 20000,
+      "currency": "KES"
+     },
+     false
+    ],
+    "expect": []
+   },
+   {
+    "args": [
+     "map:areas.write",
+     {
+      "price_minor": 25000
+     },
+     true
+    ],
+    "expect": []
+   },
+   {
+    "args": [
      "invoicing:invoices.write",
      null,
      false
@@ -3942,6 +4009,81 @@
     }
    },
    {
+    "scope": "map:places.write",
+    "body": {
+     "kind": "shop",
+     "name": "Corner shop",
+     "latitude_udeg": -1286389,
+     "longitude_udeg": 36817223,
+     "landmark": "Behind the blue church",
+     "public": true
+    },
+    "answer": {
+     "id": "sample-19",
+     "kind": "shop",
+     "name": "Corner shop",
+     "latitude_udeg": -1286389,
+     "longitude_udeg": 36817223,
+     "landmark": "Behind the blue church",
+     "public": true,
+     "version": 1
+    }
+   },
+   {
+    "scope": "map:areas.write",
+    "body": {
+     "kind": "delivery",
+     "name": "Town centre",
+     "points": [
+      {
+       "latitude_udeg": -1290000,
+       "longitude_udeg": 36810000
+      },
+      {
+       "latitude_udeg": -1290000,
+       "longitude_udeg": 36830000
+      },
+      {
+       "latitude_udeg": -1275000,
+       "longitude_udeg": 36830000
+      },
+      {
+       "latitude_udeg": -1275000,
+       "longitude_udeg": 36810000
+      }
+     ],
+     "price_minor": 20000,
+     "currency": "KES"
+    },
+    "answer": {
+     "id": "sample-20",
+     "kind": "delivery",
+     "name": "Town centre",
+     "points": [
+      {
+       "latitude_udeg": -1290000,
+       "longitude_udeg": 36810000
+      },
+      {
+       "latitude_udeg": -1290000,
+       "longitude_udeg": 36830000
+      },
+      {
+       "latitude_udeg": -1275000,
+       "longitude_udeg": 36830000
+      },
+      {
+       "latitude_udeg": -1275000,
+       "longitude_udeg": 36810000
+      }
+     ],
+     "price_minor": 20000,
+     "currency": "KES",
+     "state": "on",
+     "version": 1
+    }
+   },
+   {
     "scope": "invoicing:invoices.write",
     "body": {
      "customer": "sample-4",
@@ -3969,7 +4111,7 @@
      "due_days": 7
     },
     "answer": {
-     "id": "sample-19",
+     "id": "sample-21",
      "number": "P3",
      "customer": "sample-4",
      "state": "issued",
@@ -4070,7 +4212,7 @@
      "kind": "donation"
     },
     "answer": {
-     "id": "sample-20",
+     "id": "sample-22",
      "kind": "donation",
      "currency": "KES",
      "total_minor": null,
@@ -4079,7 +4221,7 @@
      "made_at": 1800000060,
      "ends_at": 1802592060,
      "ref": null,
-     "url": "https://pay.lynkomni.com/link#practice-sample-20"
+     "url": "https://pay.lynkomni.com/link#practice-sample-22"
     }
    },
    {
@@ -4102,6 +4244,588 @@
      422,
      "a link needs an amount above nothing and lasts 1 to 90 days"
     ]
+   },
+   {
+    "scope": "map:areas.write",
+    "body": {
+     "kind": "delivery",
+     "name": "Town centre",
+     "points": [
+      {
+       "latitude_udeg": 0,
+       "longitude_udeg": 0
+      },
+      {
+       "latitude_udeg": 0,
+       "longitude_udeg": 10
+      },
+      {
+       "latitude_udeg": 10,
+       "longitude_udeg": 10
+      },
+      {
+       "latitude_udeg": 10,
+       "longitude_udeg": 0
+      }
+     ],
+     "price_minor": 20000,
+     "currency": "KES"
+    },
+    "answer": {
+     "id": "sample-23",
+     "kind": "delivery",
+     "name": "Town centre",
+     "points": [
+      {
+       "latitude_udeg": 0,
+       "longitude_udeg": 0
+      },
+      {
+       "latitude_udeg": 0,
+       "longitude_udeg": 10
+      },
+      {
+       "latitude_udeg": 10,
+       "longitude_udeg": 10
+      },
+      {
+       "latitude_udeg": 10,
+       "longitude_udeg": 0
+      }
+     ],
+     "price_minor": 20000,
+     "currency": "KES",
+     "state": "on",
+     "version": 1
+    }
+   },
+   {
+    "scope": "map:areas.write",
+    "body": {
+     "kind": "delivery",
+     "name": "Town centre",
+     "points": [
+      {
+       "latitude_udeg": 0,
+       "longitude_udeg": 0
+      },
+      {
+       "latitude_udeg": 10,
+       "longitude_udeg": 10
+      },
+      {
+       "latitude_udeg": 0,
+       "longitude_udeg": 10
+      },
+      {
+       "latitude_udeg": 10,
+       "longitude_udeg": 0
+      }
+     ],
+     "price_minor": 20000,
+     "currency": "KES"
+    },
+    "refused": [
+     422,
+     "an area has 3 to 200 corners and its edge never crosses itself"
+    ]
+   },
+   {
+    "scope": "map:areas.write",
+    "body": {
+     "kind": "delivery",
+     "name": "Town centre",
+     "points": [
+      {
+       "latitude_udeg": 0,
+       "longitude_udeg": 0
+      },
+      {
+       "latitude_udeg": 0,
+       "longitude_udeg": 5
+      },
+      {
+       "latitude_udeg": 0,
+       "longitude_udeg": 9
+      }
+     ],
+     "price_minor": 20000,
+     "currency": "KES"
+    },
+    "refused": [
+     422,
+     "an area has 3 to 200 corners and its edge never crosses itself"
+    ]
+   },
+   {
+    "scope": "map:areas.write",
+    "body": {
+     "kind": "delivery",
+     "name": "Town centre",
+     "points": [
+      {
+       "latitude_udeg": 0,
+       "longitude_udeg": 0
+      },
+      {
+       "latitude_udeg": 0,
+       "longitude_udeg": 1
+      }
+     ],
+     "price_minor": 20000,
+     "currency": "KES"
+    },
+    "refused": [
+     422,
+     "an area has 3 to 200 corners and its edge never crosses itself"
+    ]
+   },
+   {
+    "scope": "map:areas.write",
+    "body": {
+     "kind": "delivery",
+     "name": "Town centre",
+     "points": [
+      {
+       "latitude_udeg": 0,
+       "longitude_udeg": 0
+      },
+      {
+       "latitude_udeg": 0,
+       "longitude_udeg": 10
+      },
+      {
+       "latitude_udeg": 91000000,
+       "longitude_udeg": 0
+      }
+     ],
+     "price_minor": 20000,
+     "currency": "KES"
+    },
+    "refused": [
+     422,
+     "an area has 3 to 200 corners and its edge never crosses itself"
+    ]
+   },
+   {
+    "scope": "map:areas.write",
+    "body": {
+     "kind": "delivery",
+     "name": "Town centre",
+     "points": [
+      {
+       "latitude_udeg": 0,
+       "longitude_udeg": 179999990
+      },
+      {
+       "latitude_udeg": 0,
+       "longitude_udeg": -179999990
+      },
+      {
+       "latitude_udeg": 10,
+       "longitude_udeg": -179999990
+      },
+      {
+       "latitude_udeg": 10,
+       "longitude_udeg": 179999990
+      }
+     ],
+     "price_minor": 20000,
+     "currency": "KES"
+    },
+    "answer": {
+     "id": "sample-24",
+     "kind": "delivery",
+     "name": "Town centre",
+     "points": [
+      {
+       "latitude_udeg": 0,
+       "longitude_udeg": 179999990
+      },
+      {
+       "latitude_udeg": 0,
+       "longitude_udeg": -179999990
+      },
+      {
+       "latitude_udeg": 10,
+       "longitude_udeg": -179999990
+      },
+      {
+       "latitude_udeg": 10,
+       "longitude_udeg": 179999990
+      }
+     ],
+     "price_minor": 20000,
+     "currency": "KES",
+     "state": "on",
+     "version": 1
+    }
+   },
+   {
+    "scope": "map:areas.write",
+    "body": {
+     "kind": "delivery",
+     "name": "Town centre",
+     "points": [
+      {
+       "latitude_udeg": -1290000,
+       "longitude_udeg": 36810000
+      },
+      {
+       "latitude_udeg": -1290000,
+       "longitude_udeg": 36830000
+      },
+      {
+       "latitude_udeg": -1275000,
+       "longitude_udeg": 36830000
+      },
+      {
+       "latitude_udeg": -1275000,
+       "longitude_udeg": 36810000
+      }
+     ],
+     "price_minor": null,
+     "currency": "KES"
+    },
+    "refused": [
+     422,
+     "a delivery area has a price and its currency, and no other area has one"
+    ]
+   },
+   {
+    "scope": "map:areas.write",
+    "body": {
+     "kind": "delivery",
+     "name": "Town centre",
+     "points": [
+      {
+       "latitude_udeg": -1290000,
+       "longitude_udeg": 36810000
+      },
+      {
+       "latitude_udeg": -1290000,
+       "longitude_udeg": 36830000
+      },
+      {
+       "latitude_udeg": -1275000,
+       "longitude_udeg": 36830000
+      },
+      {
+       "latitude_udeg": -1275000,
+       "longitude_udeg": 36810000
+      }
+     ],
+     "price_minor": -1,
+     "currency": "KES"
+    },
+    "refused": [
+     422,
+     "a delivery area has a price and its currency, and no other area has one"
+    ]
+   },
+   {
+    "scope": "map:areas.write",
+    "body": {
+     "kind": "delivery",
+     "name": "Town centre",
+     "points": [
+      {
+       "latitude_udeg": -1290000,
+       "longitude_udeg": 36810000
+      },
+      {
+       "latitude_udeg": -1290000,
+       "longitude_udeg": 36830000
+      },
+      {
+       "latitude_udeg": -1275000,
+       "longitude_udeg": 36830000
+      },
+      {
+       "latitude_udeg": -1275000,
+       "longitude_udeg": 36810000
+      }
+     ],
+     "price_minor": 20000,
+     "currency": "kes"
+    },
+    "refused": [
+     422,
+     "a delivery area has a price and its currency, and no other area has one"
+    ]
+   },
+   {
+    "scope": "map:areas.write",
+    "body": {
+     "kind": "no_go",
+     "name": "Town centre",
+     "points": [
+      {
+       "latitude_udeg": -1290000,
+       "longitude_udeg": 36810000
+      },
+      {
+       "latitude_udeg": -1290000,
+       "longitude_udeg": 36830000
+      },
+      {
+       "latitude_udeg": -1275000,
+       "longitude_udeg": 36830000
+      },
+      {
+       "latitude_udeg": -1275000,
+       "longitude_udeg": 36810000
+      }
+     ],
+     "price_minor": 20000,
+     "currency": "KES"
+    },
+    "refused": [
+     422,
+     "a delivery area has a price and its currency, and no other area has one"
+    ]
+   },
+   {
+    "scope": "map:areas.write",
+    "body": {
+     "kind": "no_go",
+     "name": "Town centre",
+     "points": [
+      {
+       "latitude_udeg": -1290000,
+       "longitude_udeg": 36810000
+      },
+      {
+       "latitude_udeg": -1290000,
+       "longitude_udeg": 36830000
+      },
+      {
+       "latitude_udeg": -1275000,
+       "longitude_udeg": 36830000
+      },
+      {
+       "latitude_udeg": -1275000,
+       "longitude_udeg": 36810000
+      }
+     ],
+     "price_minor": null,
+     "currency": null
+    },
+    "answer": {
+     "id": "sample-25",
+     "kind": "no_go",
+     "name": "Town centre",
+     "points": [
+      {
+       "latitude_udeg": -1290000,
+       "longitude_udeg": 36810000
+      },
+      {
+       "latitude_udeg": -1290000,
+       "longitude_udeg": 36830000
+      },
+      {
+       "latitude_udeg": -1275000,
+       "longitude_udeg": 36830000
+      },
+      {
+       "latitude_udeg": -1275000,
+       "longitude_udeg": 36810000
+      }
+     ],
+     "price_minor": null,
+     "currency": null,
+     "state": "on",
+     "version": 1
+    }
+   },
+   {
+    "scope": "map:areas.write",
+    "body": {
+     "kind": "delivery",
+     "name": "   ",
+     "points": [
+      {
+       "latitude_udeg": -1290000,
+       "longitude_udeg": 36810000
+      },
+      {
+       "latitude_udeg": -1290000,
+       "longitude_udeg": 36830000
+      },
+      {
+       "latitude_udeg": -1275000,
+       "longitude_udeg": 36830000
+      },
+      {
+       "latitude_udeg": -1275000,
+       "longitude_udeg": 36810000
+      }
+     ],
+     "price_minor": 20000,
+     "currency": "KES"
+    },
+    "refused": [
+     422,
+     "a name has 1 to 80 characters"
+    ]
+   },
+   {
+    "scope": "map:areas.write",
+    "body": {
+     "kind": "delivery",
+     "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "points": [
+      {
+       "latitude_udeg": -1290000,
+       "longitude_udeg": 36810000
+      },
+      {
+       "latitude_udeg": -1290000,
+       "longitude_udeg": 36830000
+      },
+      {
+       "latitude_udeg": -1275000,
+       "longitude_udeg": 36830000
+      },
+      {
+       "latitude_udeg": -1275000,
+       "longitude_udeg": 36810000
+      }
+     ],
+     "price_minor": 20000,
+     "currency": "KES"
+    },
+    "refused": [
+     422,
+     "a name has 1 to 80 characters"
+    ]
+   },
+   {
+    "scope": "map:areas.write",
+    "body": {
+     "kind": "delivery",
+     "name": "Town centre",
+     "points": [
+      {
+       "latitude_udeg": -1290000,
+       "longitude_udeg": 36810000
+      },
+      {
+       "latitude_udeg": -1290000,
+       "longitude_udeg": 36830000
+      },
+      {
+       "latitude_udeg": -1275000,
+       "longitude_udeg": 36830000
+      },
+      {
+       "latitude_udeg": -1275000,
+       "longitude_udeg": 36810000
+      }
+     ],
+     "price_minor": 0,
+     "currency": "KES"
+    },
+    "answer": {
+     "id": "sample-26",
+     "kind": "delivery",
+     "name": "Town centre",
+     "points": [
+      {
+       "latitude_udeg": -1290000,
+       "longitude_udeg": 36810000
+      },
+      {
+       "latitude_udeg": -1290000,
+       "longitude_udeg": 36830000
+      },
+      {
+       "latitude_udeg": -1275000,
+       "longitude_udeg": 36830000
+      },
+      {
+       "latitude_udeg": -1275000,
+       "longitude_udeg": 36810000
+      }
+     ],
+     "price_minor": 0,
+     "currency": "KES",
+     "state": "on",
+     "version": 1
+    }
+   },
+   {
+    "scope": "map:places.write",
+    "body": {
+     "kind": "shop",
+     "name": "Corner shop",
+     "latitude_udeg": 90000001,
+     "longitude_udeg": 36817223,
+     "landmark": "Behind the blue church",
+     "public": true
+    },
+    "refused": [
+     422,
+     "a latitude goes to 90 degrees and a longitude to 180, in millionths of a degree"
+    ]
+   },
+   {
+    "scope": "map:places.write",
+    "body": {
+     "kind": "shop",
+     "name": "Corner shop",
+     "latitude_udeg": -1286389,
+     "longitude_udeg": -180000000,
+     "landmark": "Behind the blue church",
+     "public": true
+    },
+    "answer": {
+     "id": "sample-27",
+     "kind": "shop",
+     "name": "Corner shop",
+     "latitude_udeg": -1286389,
+     "longitude_udeg": -180000000,
+     "landmark": "Behind the blue church",
+     "public": true,
+     "version": 1
+    }
+   },
+   {
+    "scope": "map:places.write",
+    "body": {
+     "kind": "shop",
+     "name": " ",
+     "latitude_udeg": -1286389,
+     "longitude_udeg": 36817223,
+     "landmark": "Behind the blue church",
+     "public": true
+    },
+    "refused": [
+     422,
+     "a name has 1 to 80 characters"
+    ]
+   },
+   {
+    "scope": "map:places.write",
+    "body": {
+     "kind": "shop",
+     "name": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+     "latitude_udeg": -1286389,
+     "longitude_udeg": 36817223,
+     "landmark": "Behind the blue church",
+     "public": true
+    },
+    "answer": {
+     "id": "sample-28",
+     "kind": "shop",
+     "name": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+     "latitude_udeg": -1286389,
+     "longitude_udeg": 36817223,
+     "landmark": "Behind the blue church",
+     "public": true,
+     "version": 1
+    }
    }
   ],
   "looks": [
@@ -4281,6 +5005,43 @@
    },
    {
     "id": "sample-19",
+    "kind": "shop",
+    "name": "Corner shop",
+    "latitude_udeg": -1286389,
+    "longitude_udeg": 36817223,
+    "landmark": "Behind the blue church",
+    "public": true,
+    "version": 1
+   },
+   {
+    "id": "sample-20",
+    "kind": "delivery",
+    "name": "Town centre",
+    "points": [
+     {
+      "latitude_udeg": -1290000,
+      "longitude_udeg": 36810000
+     },
+     {
+      "latitude_udeg": -1290000,
+      "longitude_udeg": 36830000
+     },
+     {
+      "latitude_udeg": -1275000,
+      "longitude_udeg": 36830000
+     },
+     {
+      "latitude_udeg": -1275000,
+      "longitude_udeg": 36810000
+     }
+    ],
+    "price_minor": 20000,
+    "currency": "KES",
+    "state": "on",
+    "version": 1
+   },
+   {
+    "id": "sample-21",
     "number": "P3",
     "customer": "sample-4",
     "state": "overdue",
@@ -4295,7 +5056,7 @@
     "due_at": 1800604860
    },
    {
-    "id": "sample-20",
+    "id": "sample-22",
     "kind": "donation",
     "currency": "KES",
     "total_minor": null,
@@ -4304,6 +5065,134 @@
     "made_at": 1800000060,
     "ends_at": 1802592060,
     "ref": null
+   },
+   {
+    "id": "sample-23",
+    "kind": "delivery",
+    "name": "Town centre",
+    "points": [
+     {
+      "latitude_udeg": 0,
+      "longitude_udeg": 0
+     },
+     {
+      "latitude_udeg": 0,
+      "longitude_udeg": 10
+     },
+     {
+      "latitude_udeg": 10,
+      "longitude_udeg": 10
+     },
+     {
+      "latitude_udeg": 10,
+      "longitude_udeg": 0
+     }
+    ],
+    "price_minor": 20000,
+    "currency": "KES",
+    "state": "on",
+    "version": 1
+   },
+   {
+    "id": "sample-24",
+    "kind": "delivery",
+    "name": "Town centre",
+    "points": [
+     {
+      "latitude_udeg": 0,
+      "longitude_udeg": 179999990
+     },
+     {
+      "latitude_udeg": 0,
+      "longitude_udeg": -179999990
+     },
+     {
+      "latitude_udeg": 10,
+      "longitude_udeg": -179999990
+     },
+     {
+      "latitude_udeg": 10,
+      "longitude_udeg": 179999990
+     }
+    ],
+    "price_minor": 20000,
+    "currency": "KES",
+    "state": "on",
+    "version": 1
+   },
+   {
+    "id": "sample-25",
+    "kind": "no_go",
+    "name": "Town centre",
+    "points": [
+     {
+      "latitude_udeg": -1290000,
+      "longitude_udeg": 36810000
+     },
+     {
+      "latitude_udeg": -1290000,
+      "longitude_udeg": 36830000
+     },
+     {
+      "latitude_udeg": -1275000,
+      "longitude_udeg": 36830000
+     },
+     {
+      "latitude_udeg": -1275000,
+      "longitude_udeg": 36810000
+     }
+    ],
+    "price_minor": null,
+    "currency": null,
+    "state": "on",
+    "version": 1
+   },
+   {
+    "id": "sample-26",
+    "kind": "delivery",
+    "name": "Town centre",
+    "points": [
+     {
+      "latitude_udeg": -1290000,
+      "longitude_udeg": 36810000
+     },
+     {
+      "latitude_udeg": -1290000,
+      "longitude_udeg": 36830000
+     },
+     {
+      "latitude_udeg": -1275000,
+      "longitude_udeg": 36830000
+     },
+     {
+      "latitude_udeg": -1275000,
+      "longitude_udeg": 36810000
+     }
+    ],
+    "price_minor": 0,
+    "currency": "KES",
+    "state": "on",
+    "version": 1
+   },
+   {
+    "id": "sample-27",
+    "kind": "shop",
+    "name": "Corner shop",
+    "latitude_udeg": -1286389,
+    "longitude_udeg": -180000000,
+    "landmark": "Behind the blue church",
+    "public": true,
+    "version": 1
+   },
+   {
+    "id": "sample-28",
+    "kind": "shop",
+    "name": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+    "latitude_udeg": -1286389,
+    "longitude_udeg": 36817223,
+    "landmark": "Behind the blue church",
+    "public": true,
+    "version": 1
    }
   ]
  },

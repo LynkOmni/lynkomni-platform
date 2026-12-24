@@ -2,7 +2,7 @@
 the same answer from a practice place as from a real business. Pure rules, the same as ts/src/devfields.ts (shared cases:
 contract/vectors/developers.v1.json fields). Whole numbers only. A field or value is refused by name, and every wrong one is named at once."""
 import base64, datetime as dt, hashlib
-from core import developers as D, files as FL
+from core import developers as D, files as FL, map_rules as MR
 from core.books import ADDED_TAXES, round_div
 from core.money import FALLBACK_CURRENCY
 
@@ -24,8 +24,8 @@ def _day(v):
     try: return isinstance(v, str) and len(v) == 10 and dt.date.fromisoformat(v).isoformat() == v
     except ValueError: return False
 _whole = lambda v: isinstance(v, int) and not isinstance(v, bool) and abs(v) <= 2**53 - 1
-IS = {"text": lambda v: isinstance(v, str), "day": _day, "whole": _whole, "money": _whole, "list": lambda v: isinstance(v, list), "object": lambda v: isinstance(v, dict)}
-A = {"text": "text", "day": "a day such as 2027-01-31", "whole": "a whole number", "money": "a whole number", "list": "a list", "object": "an object"}
+IS = {"text": lambda v: isinstance(v, str), "day": _day, "whole": _whole, "money": _whole, "yesno": lambda v: isinstance(v, bool), "list": lambda v: isinstance(v, list), "object": lambda v: isinstance(v, dict)}
+A = {"text": "text", "day": "a day such as 2027-01-31", "whole": "a whole number", "money": "a whole number", "yesno": "true or false", "list": "a list", "object": "an object"}
 
 
 def wrong(scope, body, changing=False):
@@ -73,7 +73,9 @@ def _leave(place, r, now): k = r["fields"].get("kind"); return {"kind": k if k i
 def _task(place, r, now): f = r["fields"]; return {"state": f.get("state") or "todo", "priority": f.get("priority") or "normal", "days": 1 if f.get("days") is None else f["days"]}
 def _project(place, r, now): return {"method": r["fields"].get("method") or "list"}
 def _product(place, r, now): return {"unit": r["fields"].get("unit") or "each", "tracks_stock": r["fields"].get("tracks_stock", True)}
-WORKS = {"invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
+def _spot(place, r, now): return {"version": len(r["history"])}
+def _area(place, r, now): f = r["fields"]; return {"state": f.get("state") or "on", "version": len(r["history"]), "currency": f.get("currency")}
+WORKS = {"map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
 EMPTY = {"text": "", "money": 0, "whole": 0, "yesno": False, "list": [], "object": {}}
 
 
@@ -101,7 +103,18 @@ def refused(place, scope, body, id_=None):
         except Exception: return 422, "data is the file in base64"
         if FL.sniff(raw) in (None, "blocked"): return 422, "this type of file is not kept"
     if scope == "checkout:paylinks.write" and id_ is None and ((body["kind"] == "pay_link" and not (body.get("amount_minor") or 0) > 0) or not 1 <= (30 if body.get("days") is None else body["days"]) <= 90): return 422, "a link needs an amount above nothing and lasts 1 to 90 days"
+    if scope in ("map:places.write", "map:areas.write"):
+        was = r(scope.split(":")[1].replace("places.write", "map.places").replace("areas.write", "map.areas"), id_) if id_ else None; f = {**(was["fields"] if was else {}), **{k: v for k, v in body.items() if v is not None}}
+        if scope == "map:places.write":
+            why = "place" if not MR.place_ok([f["latitude_udeg"], f["longitude_udeg"]]) else "name" if not 0 < len(f["name"].strip()) <= MR.MAP["places"]["name_max"] else "changed" if was and body["version"] != len(was["history"]) else None
+        else: why = next(iter(MR.area_problems({**f, "points": [[x["latitude_udeg"], x["longitude_udeg"]] for x in f["points"]]})), None)
+        if why: return 422, MAP_SAYS[why]
     return None
+
+
+# What LynkMap says when a place or an area cannot be kept, for real and practice alike.
+MAP_SAYS = {"name": "a name has 1 to 80 characters", "points": "an area has 3 to 200 corners and its edge never crosses itself", "price": "a delivery area has a price and its currency, and no other area has one", "plan_areas": "the plan holds no more areas",
+            "plan_places": "the plan holds no more places", "place": "a latitude goes to 90 degrees and a longitude to 180, in millionths of a degree", "changed": "it changed since you last read it"}
 
 
 def kept(scope, body):
@@ -122,5 +135,5 @@ def answer(place, scope, r, now):
 
 def problems():
     out = [f"sample {k}: {w}" for k, x in F["samples"].items() for w in wrong(k.split(" ")[0], x, k.endswith(" change")) or ()] + [f"{k}: no sample" for p, more in (("takes", ""), ("changes", " change")) for k in F[p] if k + more not in F["samples"]] + [f"{k}: no such permission" for part in ("gives", "takes", "changes", "answers") for k in F[part] if not D.known_scope(k)]
-    out += [f"{k}: {t} is no type" for part in ("gives", "takes", "changes", "answers", "inside") for k, f in F[part].items() for t in f.values() if t.rstrip("?") not in {**IS, "time": 1, "yesno": 1}]
+    out += [f"{k}: {t} is no type" for part in ("gives", "takes", "changes", "answers", "inside") for k, f in F[part].items() for t in f.values() if t.rstrip("?") not in {**IS, "time": 1}]
     return out + [f"{k}: nothing to choose from" for k, v in CHOICES.items() if not v or not any(k.rsplit(" ", 1)[1] in F[p].get(k.rsplit(" ", 1)[0], {}) for p in ("takes", "changes", "inside"))]

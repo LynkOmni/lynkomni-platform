@@ -3977,7 +3977,7 @@
    "name": "LynkOmni's own map tiles, geocoding and offline region packs",
    "blocks": [],
    "status": "pending",
-   "why_not_now": "Self-hosted open map data needs the cloud hosting of build section 14; emulators use labelled sample maps until then.",
+   "why_not_now": "Self-hosted open map data needs the cloud hosting of build section 14; emulators use labelled sample maps until then; the map API gives a business's own places, areas and changed names now, and map pieces, open address search and routes join it here.",
    "placeholders": [],
    "done_when": "Map tiles, geocoding and offline packs are served from LynkOmni's own servers in every region cell."
   },

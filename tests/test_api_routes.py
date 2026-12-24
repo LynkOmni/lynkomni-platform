@@ -75,6 +75,8 @@ class Shape(Base):
         i = t.ok("invoicing:invoices.write", "POST", body={"customer": "c", "lines": t.lines()}); t.ok("crm:contacts.write", "POST", body={"kind": "customer"}); pr = t.ok("projects:projects.write", "POST", body={"name": "x"}); t.ok("projects:tasks.write", "POST", body={"project": pr["id"], "title": "y"})
         R = json.load(open(os.path.join(ROOT, "catalog", "files.v1.json"), encoding="utf-8")); t.ok("documents:files.write", "POST", body={"record_kind": sorted(R["record_kinds"])[0], "record": "r", "kind": sorted(R["kinds"])[0], "data": base64.b64encode(b"%PDF-1.4\n%%EOF\n").decode()})
         sid = t.p.hr.add("m1", "boss", "permanent", "2026-01-01", "x"); t.p.hr.set_entitlement("m1", sid, "annual", 40); t.ok("hr:leave.write", "POST", body={"staff": sid, "kind": "annual", "half_days": 2, "first_day": "2027-02-01", "last_day": "2027-02-01"}); t.p.business.db.execute("insert or ignore into biz(lynkoid,country,currency) values('m1','RW','RWF')"); t.ok("checkout:paylinks.write", "POST", body={"kind": "pay_link", "amount_minor": 500})
+        for scope in ("map:places.write", "map:areas.write"): t.ok(scope, "POST", body=F["samples"][scope])
+        t.p.map_cloud.know("st1", "street", now=1_800_000_000); t.p.map_cloud.say_name("st1", "en", "Old Road", "official", "council", now=1_800_000_000)
         for scope, want in F["gives"].items():
             l = t.ok(scope)["records"]; t.assertTrue(l, scope)
             for r in l:

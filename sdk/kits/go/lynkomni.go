@@ -360,6 +360,14 @@ type AccountingJournalLinesNew struct {
 	DebitMinor  int64  `json:"debit_minor"`
 	CreditMinor int64  `json:"credit_minor"`
 }
+type MapAreasPointsNew struct {
+	LatitudeUdeg  int64 `json:"latitude_udeg"`
+	LongitudeUdeg int64 `json:"longitude_udeg"`
+}
+type MapAreasPoints struct {
+	LatitudeUdeg  int64 `json:"latitude_udeg"`
+	LongitudeUdeg int64 `json:"longitude_udeg"`
+}
 type PosSales struct {
 	Id            string          `json:"id"`
 	MadeAt        int64           `json:"made_at"`
@@ -480,6 +488,34 @@ type CheckoutPaylinks struct {
 	EndsAt     int64   `json:"ends_at"`
 	Ref        *string `json:"ref,omitempty"`
 }
+type MapPlaces struct {
+	Id            string  `json:"id"`
+	Kind          string  `json:"kind"`
+	Name          string  `json:"name"`
+	LatitudeUdeg  int64   `json:"latitude_udeg"`
+	LongitudeUdeg int64   `json:"longitude_udeg"`
+	Landmark      *string `json:"landmark,omitempty"`
+	Public        bool    `json:"public"`
+	Version       int64   `json:"version"`
+}
+type MapAreas struct {
+	Id         string           `json:"id"`
+	Kind       string           `json:"kind"`
+	Name       string           `json:"name"`
+	Points     []MapAreasPoints `json:"points"`
+	PriceMinor *int64           `json:"price_minor,omitempty"`
+	Currency   *string          `json:"currency,omitempty"`
+	State      string           `json:"state"`
+	Version    int64            `json:"version"`
+}
+type MapMaps struct {
+	Id      string `json:"id"`
+	Place   string `json:"place"`
+	Kind    string `json:"kind"`
+	Lang    string `json:"lang"`
+	Name    string `json:"name"`
+	FromDay string `json:"from_day"`
+}
 type InvoicingInvoicesNew struct {
 	Customer string                      `json:"customer"`
 	Lines    []InvoicingInvoicesLinesNew `json:"lines"`
@@ -533,6 +569,21 @@ type CheckoutPaylinksNew struct {
 	Days        *int64  `json:"days,omitempty"`
 	Ref         *string `json:"ref,omitempty"`
 }
+type MapPlacesNew struct {
+	Kind          string  `json:"kind"`
+	Name          string  `json:"name"`
+	LatitudeUdeg  int64   `json:"latitude_udeg"`
+	LongitudeUdeg int64   `json:"longitude_udeg"`
+	Landmark      *string `json:"landmark,omitempty"`
+	Public        *bool   `json:"public,omitempty"`
+}
+type MapAreasNew struct {
+	Kind       string              `json:"kind"`
+	Name       string              `json:"name"`
+	Points     []MapAreasPointsNew `json:"points"`
+	PriceMinor *int64              `json:"price_minor,omitempty"`
+	Currency   *string             `json:"currency,omitempty"`
+}
 type CrmContactsChange struct {
 	Fields map[string]any `json:"fields"`
 }
@@ -541,6 +592,22 @@ type ProjectsTasksChange struct {
 }
 type CheckoutPaylinksChange struct {
 	State string `json:"state"`
+}
+type MapPlacesChange struct {
+	Version       int64   `json:"version"`
+	Kind          *string `json:"kind,omitempty"`
+	Name          *string `json:"name,omitempty"`
+	LatitudeUdeg  *int64  `json:"latitude_udeg,omitempty"`
+	LongitudeUdeg *int64  `json:"longitude_udeg,omitempty"`
+	Landmark      *string `json:"landmark,omitempty"`
+	Public        *bool   `json:"public,omitempty"`
+}
+type MapAreasChange struct {
+	Name       *string                `json:"name,omitempty"`
+	Points     []MapAreasPointsChange `json:"points,omitempty"`
+	PriceMinor *int64                 `json:"price_minor,omitempty"`
+	Currency   *string                `json:"currency,omitempty"`
+	State      *string                `json:"state,omitempty"`
 }
 
 // </register>
