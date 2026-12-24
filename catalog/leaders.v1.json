@@ -1356,12 +1356,175 @@
    "name": "LynkBooking",
    "kind": "product",
    "home_section": "8",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Booking.com (Booking Holdings, the largest online travel agency in the world), with Expedia and Trip.com compared for travel, Fresha for appointments and SevenRooms for restaurant tables",
+   "sources": [
+    "https://www.statista.com/topics/9469/booking-holdings-inc/",
+    "https://www.pymnts.com/dashboard-post/earnings/2026/ai-can-plan-the-trip-but-booking-holdings-wants-the-transaction/",
+    "https://www.hospitalitynet.org/news/4129287.html",
+    "https://www.phocuswire.com/Booking-com",
+    "https://www.fresha.com/for-business/salon/best-salon-software",
+    "https://sevenrooms.com/blog/restaurant-reservation-system-comparison-guide/"
+   ],
+   "gaps": [
+    {
+     "id": "one_engine",
+     "leader": "Separate products for stays, flights, cars, attractions and tables",
+     "lynkomni": "One engine for times, nights, seats, tables, tickets, things and classes, with a place's own clock and clock changes",
+     "built": true,
+     "where": "ts/src/booklive.ts (ts/test/booklive.test.ts)"
+    },
+    {
+     "id": "no_double",
+     "leader": "Availability kept in a central calendar",
+     "lynkomni": "A person, a room and a thing are booked all together or not at all, never twice, also when two devices worked without a network",
+     "built": true,
+     "where": "ts/src/booklive.ts (ts/test/booklive.test.ts)"
+    },
+    {
+     "id": "honest_price",
+     "leader": "Price shown with taxes at the end in some countries",
+     "lynkomni": "The full price, the deposit, the last free day and both fees are shown before booking and never change after it",
+     "built": true,
+     "where": "ts/src/booklive.ts (ts/test/booklive.test.ts)"
+    },
+    {
+     "id": "cancel_no_show",
+     "leader": "Free cancellation, late and no-show fees",
+     "lynkomni": "The fee shown is the only fee; a no-show is disputed by the customer and settled by someone who did not mark it",
+     "built": true,
+     "where": "ts/src/booklive.ts (ts/test/booklive.test.ts)"
+    },
+    {
+     "id": "waiting_list",
+     "leader": "Waiting lists in salon and restaurant systems",
+     "lynkomni": "A freed place is offered to the next person for a short time, in order",
+     "built": true,
+     "where": "ts/src/booklive.ts (ts/test/booklive.test.ts)"
+    },
+    {
+     "id": "table_plan",
+     "leader": "Table management that joins tables and limits arrivals",
+     "lynkomni": "The smallest table that fits, tables put together, and a limit on guests arriving at one time",
+     "built": true,
+     "where": "ts/src/booklive.ts (ts/test/booklive.test.ts), ts/src/bookplus.ts (ts/test/bookplus.test.ts)"
+    },
+    {
+     "id": "stay_rules",
+     "leader": "Shortest stay, closed to arrival and seasons",
+     "lynkomni": "Shortest and longest stay, days without arrival, notice, how far ahead, seasons and last-minute prices",
+     "built": true,
+     "where": "ts/src/bookplus.ts (ts/test/bookplus.test.ts)"
+    },
+    {
+     "id": "price_calendar",
+     "leader": "Calendar of prices and flexible dates",
+     "lynkomni": "The full price for each first day with the cheapest marked, only for days that can really be booked",
+     "built": true,
+     "where": "ts/src/bookplus.ts (ts/test/bookplus.test.ts)"
+    },
+    {
+     "id": "passes_gifts",
+     "leader": "Memberships, packages and gift cards",
+     "lynkomni": "Passes that give a use back when a booking is cancelled for free, gifts, and sharing the cost to the last minor unit",
+     "built": true,
+     "where": "ts/src/bookplus.ts (ts/test/bookplus.test.ts)"
+    },
+    {
+     "id": "connected_trip",
+     "leader": "The connected trip across stays, flights, cars and attractions",
+     "lynkomni": "Several bookings made as one or none, one timeline, and warnings when two parts are too close or the part before is gone",
+     "built": true,
+     "where": "ts/src/bookplus.ts (ts/test/bookplus.test.ts)"
+    },
+    {
+     "id": "work_travel",
+     "leader": "Booking for business",
+     "lynkomni": "A company's own rules, someone else's yes above them, and one list for the month's invoice",
+     "built": true,
+     "where": "ts/src/bookplus.ts (ts/test/bookplus.test.ts)"
+    },
+    {
+     "id": "channel_calendars",
+     "leader": "Channel managers and calendar links",
+     "lynkomni": "Calendars of other sites read once and freed when gone; other sites see only that the time is taken",
+     "built": true,
+     "where": "ts/src/bookplus.ts (ts/test/bookplus.test.ts)"
+    },
+    {
+     "id": "forms_reviews",
+     "leader": "Forms, and reviews from guests who stayed",
+     "lynkomni": "Forms before the visit, reviews only from a ticket that was checked in, an answer from the business",
+     "built": true,
+     "where": "ts/src/bookplus.ts (ts/test/bookplus.test.ts)"
+    },
+    {
+     "id": "fees",
+     "leader": "About 15% commission on average for stays",
+     "lynkomni": "No commission on a business's own link, QR, front desk or returning customers",
+     "built": true,
+     "where": "services/billing.py BOOKING_*, ts/src/booking.ts"
+    },
+    {
+     "id": "business_screens",
+     "leader": "The partner extranet: calendar, rates, guests",
+     "lynkomni": "Setup, calendar, front desk, ticket check and waiting list in every language, on every device, working offline",
+     "built": false,
+     "build_in": "8"
+    },
+    {
+     "id": "customer_search",
+     "leader": "One search with filters, photos and a map",
+     "lynkomni": "One search for every kind of service with the real free places and the full price first, and a map",
+     "built": false,
+     "build_in": "8"
+    },
+    {
+     "id": "ai_help",
+     "leader": "AI trip planning, Smart Messenger and Auto-Reply",
+     "lynkomni": "LynkAssist suggests a trip or a reply from the business's own records; a person confirms before anything is booked or sent",
+     "built": false,
+     "build_in": "8"
+    },
+    {
+     "id": "disruption",
+     "leader": "Trip support when a flight is late or cancelled",
+     "lynkomni": "A late or cancelled part finds the bookings it breaks, tells the traveller and offers other times",
+     "built": false,
+     "build_in": "8"
+    },
+    {
+     "id": "price_alert",
+     "leader": "Price alerts",
+     "lynkomni": "A person is told when a price they follow falls, within the limits they set",
+     "built": false,
+     "build_in": "8"
+    },
+    {
+     "id": "partner_supply",
+     "leader": "Millions of places and flights",
+     "lynkomni": "Flights, stays, cars, rail and activities through licensed suppliers, shown as Coming to your country soon until signed",
+     "built": false,
+     "build_in": "8"
+    },
+    {
+     "id": "self_check_in",
+     "leader": "Online check-in and door access",
+     "lynkomni": "Check-in at a kiosk or on the person's phone, and door locks through LynkDriver",
+     "built": false,
+     "build_in": "8"
+    },
+    {
+     "id": "safe_messages",
+     "leader": "Scams through messages to guests",
+     "lynkomni": "Messages about a booking come only inside LynkChat with the business's checked name; a payment is never asked for outside the pay step",
+     "built": false,
+     "build_in": "8"
+    }
+   ],
    "tasks_target": 20,
    "johnny_tasks": [],
-   "status": "to_find"
+   "status": "building",
+   "compared": "2026-12-24"
   },
   {
    "id": "lynkessential",
