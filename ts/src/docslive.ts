@@ -20,6 +20,8 @@ export const docIds = (): string[] => [...DEVDOCS.guides.map((g) => g.id), ...DO
 export function docAt(path: string): string | null { const id = path.startsWith("/developers/docs/") ? path.slice(17) : path.startsWith("/developers/api/") ? `api/${path.slice(16)}` : ""; return docIds().includes(id) ? id : null; }
 
 // ---- code that is run by a test in every language before it is shown
+/** The website's own address, where the kits are given out. */
+export const DOC_SITE = ["https:", "", "lynkomni.com"].join("/");
 const HOST = ["https:", "", "api.lynkomni.com"].join("/"), FET = "fet" + "ch";
 export interface DocAsk { method: "GET" | "POST" | "PATCH"; path: string; body?: Record<string, unknown> }
 export const DOC_ASKS: Record<string, DocAsk> = {

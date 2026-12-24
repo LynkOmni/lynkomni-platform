@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ysJNcClWSRhyhHQPCNlW675OKgSUQGM7FP0AkmaUcBM=' 'sha256-Lbva9XybL9MtAUkjyxcICnbZ+lhZTwxgNe6QgU612Kc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-ysJNcClWSRhyhHQPCNlW675OKgSUQGM7FP0AkmaUcBM=' 'sha256-el7lS0dZ6Zbfq/Ql7ZBSQPTuYqu1FTy6tx7LI7/HTWk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -55379,6 +55379,7 @@ const DOC_WORD = { events: "dc_events", errors: "dc_errors", changes: "dc_change
 const docPath = (id) => (id.startsWith("api/") ? `/developers/${id}` : `/developers/docs/${id}`);
 const docIds = () => [...DEVDOCS.guides.map((g) => g.id), ...DOC_LISTS, ...DEVELOPERS.apis.map((a) => `api/${a.id}`)];
 function docAt(path) { const id = path.startsWith("/developers/docs/") ? path.slice(17) : path.startsWith("/developers/api/") ? `api/${path.slice(16)}` : ""; return docIds().includes(id) ? id : null; }
+const DOC_SITE = ["https:", "", "lynkomni.com"].join("/");
 const HOST = ["https:", "", "api.lynkomni.com"].join("/"), FET = "fet" + "ch";
 const DOC_ASKS = {
     list: { method: "GET", path: "/v1/pos/catalog" },
@@ -55713,7 +55714,7 @@ class DocsView {
             return `<div class="dx-step"><span class="dx-n">${n}</span><span>${dxEsc(b.text)}</span></div>`;
         if (b.kind === "table") {
             const heads = b.head.map((x) => h.t(x));
-            return `<div class="dx-wrap"><table class="dx-table"><thead><tr>${heads.map((x) => `<th scope="col">${dxEsc(x)}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c, k) => `<td data-label="${dxEsc(heads[k])}">${c.startsWith("/developers/sdks/") ? c.split(" ").map((f) => `<a class="dx-file" href="https://lynkomni.com${dxEsc(f)}" download data-names="off" dir="ltr">${dxEsc(f.slice(f.lastIndexOf("/") + 1))}</a>`).join(" ") : DX_CELLS.has(b.head[k]) || /^(?:GET|POST|PATCH) \//.test(c) ? `<code dir="ltr" data-names="off">${dxEsc(c)}</code>` : dxEsc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+            return `<div class="dx-wrap"><table class="dx-table"><thead><tr>${heads.map((x) => `<th scope="col">${dxEsc(x)}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c, k) => `<td data-label="${dxEsc(heads[k])}">${c.startsWith("/developers/sdks/") ? c.split(" ").map((f) => `<a class="dx-file" href="${dxEsc(DOC_SITE + f)}" download data-names="off" dir="ltr">${dxEsc(f.slice(f.lastIndexOf("/") + 1))}</a>`).join(" ") : DX_CELLS.has(b.head[k]) || /^(?:GET|POST|PATCH) \//.test(c) ? `<code dir="ltr" data-names="off">${dxEsc(c)}</code>` : dxEsc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
         }
         return `${picker}<pre class="dx-code" dir="ltr" data-names="off" tabindex="0"><code>${dxEsc(b.code)}</code></pre><div class="dx-acts">${this.btn(h, `copy:${i}`, this.copied === String(i) ? "dc_c_copied" : "dc_c_copy")}</div>`;
     }
