@@ -16,7 +16,7 @@ COVERED = ("lynkpos", "lynkstock", "lynkrewards", "lynkgrow", "lynkbooking", "ly
            "lynkvcard", "lynkexchange", "lynkchat", "lynkattend", "lynkqueue", "lynkhr", "lynkdev",   # Cards and Exchange, People, Build (v0.136.0)
            "lynkacc", "lynkinv", "lynkcrm", "lynkstat", "lynkops", "lynkproperty", "lynkfiles",   # Run the Office and the rest (v0.138.4)
            "lynkassist", "lynkmotion_land", "lynkmotion_sea", "lynkmotion_air", "lynktrace", "lynkguard", "lynksentry", "lynkcctv", "lynkgate",
-           "lynksurvey", "lynkvote", "lynkproject", "lynkschool", "lynkacademy", "lynkjobs")   # every product with features (v0.138.8)
+           "lynksurvey", "lynkvote", "lynkproject", "lynkschool", "lynkacademy", "lynkjobs", "lynkcheck", "lynkmap")   # every product with features (v0.138.8)
 
 
 class PlanFeatures(unittest.TestCase):

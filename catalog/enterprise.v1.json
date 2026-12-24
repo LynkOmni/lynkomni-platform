@@ -35,7 +35,9 @@
   "files",
   "jobs",
   "ops",
-  "suite"
+  "suite",
+  "check",
+  "map"
  ],
  "permissions": [
   "view",
@@ -349,6 +351,22 @@
      "post",
      "export",
      "admin"
+    ],
+    "check": [
+     "view",
+     "prepare",
+     "approve",
+     "post",
+     "export",
+     "admin"
+    ],
+    "map": [
+     "view",
+     "prepare",
+     "approve",
+     "post",
+     "export",
+     "admin"
     ]
    },
    "manager": {
@@ -512,6 +530,16 @@
      "approve"
     ],
     "suite": [
+     "view",
+     "prepare",
+     "approve"
+    ],
+    "check": [
+     "view",
+     "prepare",
+     "approve"
+    ],
+    "map": [
      "view",
      "prepare",
      "approve"
@@ -1035,6 +1063,8 @@
   "lynkfiles": "files",
   "lynkjobs": "jobs",
   "lynkops": "ops",
-  "lynksuite": "suite"
+  "lynksuite": "suite",
+  "lynkcheck": "check",
+  "lynkmap": "map"
  }
 }

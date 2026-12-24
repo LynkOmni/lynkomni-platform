@@ -82,5 +82,7 @@
  "nm_welcome_start": "Start here",
  "nm_welcome_title": "Welcome to {name}",
  "nm_market": "Marketplace",
- "nm_blog": "Blog"
+ "nm_blog": "Blog",
+ "nm_check": "Check",
+ "nm_map": "Maps & directions"
 }

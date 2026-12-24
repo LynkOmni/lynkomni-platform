@@ -32,7 +32,7 @@ PRODUCTS = {                                        # of all merchants (not alre
 ADDONS = {                                          # of merchants using payments; only for the old totals (see ENGINE_LINES)
     "lynkmpay": (8, 5, 2), "lynkrecover": (10, 5, 1), "lynkcheckout": (15, 6, 2),
 }
-# PAYMENTS INTERNAL (owner 2026-11-29): LynkMPay, LynkCheckout and LynkRecover are internal engines with no subscription. Their old
+# PAYMENTS INTERNAL (owner 2026-11-29): LynkMPay, LynkCart and LynkRecover are internal engines with no subscription. Their old
 # subscription lines leave the table; LynkOmni's share of each payment stays in the "payments" group below (an assumption).
 ENGINE_LINES = ("lynkmpay", "lynkrecover", "lynkcheckout")
 ASSIST = (4, Decimal("1.5"), Decimal("0.3"))        # LynkAssist, of all merchants
@@ -546,6 +546,50 @@ def betting(stage):
     shops = (plans + extras) * idx
     share = Decimal(a["operators"][stage] * billing.bet_operator_share_cents(a["ggr_per_operator_usd"][stage] * 100)) / 100
     return {"plans": _r(shops), "operator_share": _r(share), "month": _r(shops + share), "assumption": True}
+
+
+# ---- CHECK UPDATE: LynkCheck (owner 2026-12-23, master blueprint section 117) -----------------------------------------------------
+# LynkCheck's plans per organisation ($0/$9/$29/$79) and LynkOmni's 10% on top of partner checks (the partner's price is carried by
+# whoever needs the check and never LynkOmni's money). Shown as its OWN stream, kept OUTSIDE the agreed totals until real data
+# exists, so no agreed figure moves. EVERY number below is an ASSUMPTION, labelled as such.
+CHECK_ASSUMPTIONS = {
+    "tiers": (Decimal("2"), Decimal("0.6"), Decimal("0.1")),            # Plus / Pro / Max LynkCheck plans, percent of all merchants
+    "partner_checks": (20, 150, 1500),                                  # paid partner checks a month per Plus / Pro / Max plan
+    "partner_price_usd": Decimal("1.00"),                               # average partner price of a check before the price index
+}
+
+
+def checking(stage):
+    """Monthly USD for one stage (whole dollars): LynkCheck plans (price index and conversion applied) and LynkOmni's share on
+    partner checks. An ASSUMPTION, outside the ecosystem totals."""
+    a, pct = CHECK_ASSUMPTIONS, Decimal("0.01")
+    m, idx, conv = Decimal(MERCHANTS[stage]), INDEX[stage], CONVERSION[stage]
+    subs = [m * s * pct * conv for s in a["tiers"]]
+    plans = sum(n * Decimal(str(p)) for n, p in zip(subs, billing.FAMILIES["lynkcheck"][3][1:])) * idx
+    fees = sum(n * c for n, c in zip(subs, a["partner_checks"])) * a["partner_price_usd"] * idx
+    share = fees * Decimal(billing.SERVICE_FEES["check_partner_share_bps"]) / 10_000
+    return {"plans": _r(plans), "partner_share": _r(share), "month": _r(plans + share), "assumption": True}
+
+
+# ---- MAP: LynkMap (owner approved and locked 2026-12-24) ------------------------------------------------------------------------
+# LynkMap's plans per organisation ($0/$9/$29/$79; free for people) and the map API. Shown as its OWN stream, kept OUTSIDE the agreed
+# totals until real data exists, so no agreed figure moves. EVERY number below is an ASSUMPTION, labelled as such.
+MAP_ASSUMPTIONS = {
+    "tiers": (Decimal("2"), Decimal("0.6"), Decimal("0.1")),            # Plus / Pro / Max LynkMap plans, percent of all merchants
+    "api_calls": (0, 2_000_000, 200_000_000),                           # paid map, search and route calls a month above the free ones, per stage
+    "api_mix": (Decimal("0.8"), Decimal("0.1"), Decimal("0.1")),        # map pieces, searches, routes
+}
+
+
+def mapping(stage):
+    """Monthly USD for one stage (whole dollars): LynkMap plans (price index and conversion applied) and the map API. An
+    ASSUMPTION, outside the ecosystem totals."""
+    a, i = MAP_ASSUMPTIONS, list(MERCHANTS).index(stage)
+    subs = [Decimal(MERCHANTS[stage]) * s * Decimal("0.01") * CONVERSION[stage] for s in a["tiers"]]
+    plans = sum(n * Decimal(str(p)) for n, p in zip(subs, billing.FAMILIES["lynkmap"][3][1:])) * INDEX[stage]
+    P = billing.API_PRICES
+    api = Decimal(a["api_calls"][i]) / 1000 * sum(m * P[k] for m, k in zip(a["api_mix"], ("map_tiles_per_1000_cents", "geocoding_per_1000_cents", "routing_per_1000_cents"))) / 100
+    return {"plans": _r(plans), "api": _r(api), "month": _r(plans + api), "assumption": True}
 
 
 # ---- MARKETPLACE UPDATE: LynkOmni's share of delivery fees (owner 2026-12-01, master blueprint 104.7) ------------

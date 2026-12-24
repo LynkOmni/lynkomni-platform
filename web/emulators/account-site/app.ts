@@ -34,6 +34,7 @@ import type { Choice } from "../../../ts/src/interfaces.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { arrowNav, gestures } from "../../../ts/src/gestures.js";
 import { bell, messagesList, whySheet } from "../../../ts/src/notify.js";
+import { newSme, sentMeHtml, smeAct } from "../../../ts/src/sentme.js";
 import type { Line, Sent } from "../../../ts/src/notify.js";
 import { MESSAGES } from "../../../ts/src/parts.generated.js";
 import { askBox, buildPack, confirmCard, decide, lookup, receipt } from "../../../ts/src/assist.js";
@@ -59,17 +60,21 @@ import { paymentOptions } from "../../../ts/src/payments.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 import { LeaveGuard, ScreenTrail, wireBrowserBar } from "../../../ts/src/history.js";
 import { CHAT } from "../../../ts/src/chat.generated.js";
-import { chatDigest, prepareSend, threadHtml } from "../../../ts/src/chatview.js";
+import { chatDigest, chatToEnd, prepareSend, setChatPictures, threadHtml } from "../../../ts/src/chatview.js";
 import type { ChatLook, ChatMsg } from "../../../ts/src/chatview.js";
 import { pcControlsHtml, pcDesk, pcFirstContact, pcHeadHtml, pcInboxHtml, pcLookAlike, pcMay } from "../../../ts/src/personchats.js";
 import type { PcLook } from "../../../ts/src/personchats.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
+import { SavedShelf, spListHtml, spReadHtml } from "../../../ts/src/savedposts.js";
+import type { SpAnswer, SpLook } from "../../../ts/src/savedposts.js";
+import { SP_SAMPLE } from "../../../ts/src/savedsample.generated.js";
+import type { BlSaved } from "../../../ts/src/bloglive.js";
 const HEADER_ROOM = { computer: 160, tablet: 160, phone: 160 } as const;   // px the shell header gives its brand place at each size; web-header shows the logo from 96 px (brand/surfaces.v1.json), so every size has room for it
 
 interface CountryPack { code: string; name: string; currency: string; tz: string; locale: string; sample: boolean; card_networks: string[]; wallets: string[]; providers: string[]; ready: Record<string, { ok: boolean; message: string }>; services: { service: string; id?: string; name: string; icon: string; plain: string; href?: string; state: "available" | "coming_soon" }[] }
 interface BuildData {
   icons: Record<string, string>;
-  brand: { body: string; receipt: string; places: BrandPlaces };
+  brand: { body: string; receipt: string; places: BrandPlaces; identity?: import("../../../ts/src/brand.js").IdentityPictures };
   pictures: { offLight: string; offDark: string; offAlt: string; newsLight?: string; newsDark?: string };
   statePictures: Record<string, Record<"light" | "dark", { svg: string; alt: string; contrast?: string }>>;
   packs: Record<string, CountryPack>; packOrder: string[];
@@ -152,7 +157,7 @@ const pack = (): CountryPack => DATA.packs[S.country] ?? (DATA.packs[DATA.packOr
 /** The footer's newsletter email (section 4C point 1): drawn by the shared email part, its text kept across redraws. */
 const NEWS = { text: "" };
 const newsBox = (label: string): string => emailFieldHtml({ t }, { id: FOOTER_EMAIL_ID, label, text: NEWS.text });
-const newsWire = (root: ParentNode): void => wireEmails(root, { t, onEmail: (_id, v) => { NEWS.text = v.text; } });
+const newsWire = (root: ParentNode): void => wireEmails(root, { t, onEmail: (id, v) => { if (id === "smeFrom") WY_FIELDS[id] = v.text; else NEWS.text = v.text; } });
 const appFooter = (): string => {
   const p = pack();
   return mainFooterHtml(buildFooter({ now: new Date(), lang: S.lang, words: (k) => (k in EN ? t(k) : undefined),
@@ -224,6 +229,11 @@ let WY_SEED = 20261126;
 const wySample = (k: number): number => { WY_SEED = (WY_SEED * 1103515245 + 12345) % 2147483648; return Math.floor((WY_SEED / 2147483648) * k); };
 const WY = waysStart(T_NOW(), wySample);
 const WY_FIELDS: Record<string, string> = {};
+/** Did LynkOmni send me this? (build section 6): a doubtful email or text beside the list of what was really sent. Nothing typed is kept. */
+const SME = newSme();
+function sentMe(): string {
+  return sentMeHtml(S.sent.map((m) => ({ ...m, title: t(m.title) })), SME, { t, esc, when: (ms) => whenOf(ms / 1000), emailField: (id, label) => emailFieldHtml({ t }, { id, label, text: WY_FIELDS[id] ?? "" }) }, Date.now(), S.link !== "offline");
+}
 let WY_FIELD_CTX: { key: string; ctx: FieldCtx } | null = null;
 function wyFieldCtx(): FieldCtx {
   const key = `${locale()}|${S.lang}`;
@@ -375,12 +385,22 @@ function doLock(by: "in_person" | "not_me" | "assist"): void {
 const signedIn = (): boolean => !["signin", "signup", "recover"].includes(S.screen);
 /** The personal account frame (INTERFACE UPDATE 73.9): the five places, the pages of the open one, the one Scan and the pay focus
  *  frame are drawn only by ts/src/personframe.ts on catalog/person-app.v1.json. */
+// Saved posts (section 7): LynkBlog posts kept on this device (ts/src/savedposts.ts); the sample's packs and the cloud's later
+// answers are made by the real LynkBlog engine (tools/saved_sample.mjs), each text as its word name in web/blog.
+const SHELF = new SavedShelf();
+const SPV = { open: null as string | null, told: null as null | { level: "success" | "error"; word: string } };
+const SP_OFFERED = SP_SAMPLE.offered as unknown as readonly BlSaved[];
+const spAnswer = (p: BlSaved): SpAnswer => ((SP_SAMPLE.later as unknown as Record<string, SpAnswer>)[p.key] ?? { state: "current" });
+const spView = () => ({ shelf: SHELF, online: S.link !== "offline", open: SPV.open, offered: SP_OFFERED, told: SPV.told });
+const spLook = (): SpLook => ({ t, esc, icon, tx: (s) => (/^lb_s[12]?_[a-z0-9_]+$/.test(s) ? t(s) : s), btn: { primary: "primary", secondary: "secondary" },
+  date: (ms) => dateOf(ms / 1000), num: (n) => { try { return new Intl.NumberFormat(locale()).format(n); } catch { return String(n); } }, tier: (id) => (id ? t(`plan_${id}`) : ""),
+  usd: (c) => { try { return new Intl.NumberFormat(locale(), { style: "currency", currency: "USD" }).format(c / 100); } catch { return `USD ${(c / 100).toFixed(2)}`; } } });
 const personLook = (): PersonLook => ({ t, icon, lang: isTest() ? "en" : S.lang });
 const turned = (): boolean => S.testSize === "phone_side" && S.size === "phone";      // TURN UPDATE 76.8: the phone turned sideways (844 by 390)
 const pageLayout = () => layoutFor(DEVICES, { interface: S.choice?.interface ?? "universal", ...(turned() ? { width: 844, height: 390 } : { width: { computer: 1280, tablet: 800, phone: 390 }[S.size] ?? 1280, height: { computer: 800, tablet: 1280, phone: 844 }[S.size] ?? 800 }) });
 const placeMenu = (look: "row" | "column" | "list"): string => placeMenuHtml(personLook(), { page: S.screen, look, of: (p) => ({ label: t(`page_${p}`), icon: PAGE_ICON[p as Page] ?? "ui-grid" }) });
 const PAGE_ICON: Record<Page, string> = { overview: "ui-home", profile: "ui-user", security: "ui-lock", businesses: "ui-grid", orders: "ui-cart", transactions: "ui-receipt", wallet: "ui-pay-wallet", billing: "ui-pay-card", memberships: "ui-check", privacy: "ui-doc", permissions: "ui-lock", notifications: "ui-bell", support: "ui-info", payslips: "ui-doc", payments: "ui-pay-instant", start: "ui-bolt", storefront: "ui-cart", trips: "ui-globe", collect: "ui-qr", messages: "product-chat", assist: "product-assist",
-  attendance: "product-attend", tickets: "product-queue", answers: "product-survey", panel: "product-survey", invoices: "product-inv", buyers: "product-stock", scan: "ui-qr", me: "ui-user" };
+  attendance: "product-attend", tickets: "product-queue", answers: "product-survey", panel: "product-survey", invoices: "product-inv", buyers: "product-stock", scan: "ui-qr", me: "ui-user", saved: "ui-doc" };
 const screenPath = (): string => (S.screen === "signin" ? "/sign-in" : S.screen === "signup" ? "/sign-up" : S.screen === "recover" ? "/recover" : S.screen === "pay" ? "/pay" : pagePath(S.screen));
 const sync = (): SyncInfo => ({ link: S.link, pending: S.pending, lastSync: S.lastSync, dataSaver: false, forcedOffline: false });
 const statePic = (kind: StateKind): Pic | null => {
@@ -397,6 +417,7 @@ const pcSample = (id: string, out: boolean, author: string, text: string, minute
   return { id, out, author, text, at, state: out ? "confirmed" : "accepted", times: out ? { written: at, sent: at, accepted: at, confirmed: at + 60_000 } : { written: at, accepted: at } }; };
 /** In the inbox a time today shows as a time and an older one as its day, so a row stays short. */
 const pcShort = (at: number): string => { try { return dtf(Date.now() - at < 20 * 3600_000 ? "pc_time" : "pc_day", Date.now() - at < 20 * 3600_000 ? { timeStyle: "short" } : { dateStyle: "medium" }).format(at); } catch { return whenOf(at / 1000); } };
+setChatPictures(DATA.brand.identity);   // LynkAssist's and LynkSupport's profile pictures (CHAT IDENTITY 119)
 const PC = {
   threads: [
     { id: "support", business: "lynksupport", name: "LynkSupport", support: true, startedBy: "me", orders: 0, unread: 0, msgs: [pcSample("s1", true, "customer", "ch_c_order", 4320), pcSample("s2", false, "assistant", "ch_assist_order", 4319)] },
@@ -468,7 +489,7 @@ function pcPage(): string {
   const head = pcHeadHtml(me, look, { lookAlike: like ? known.find((x) => x.username === like) ?? null : null, firstContact: !th.support && pcFirstContact(th.startedBy, th.msgs.filter((m) => m.out).length, th.orders) });
   const talk = blocked ? "" : threadHtml(CHAT, look, { id: th.id, kind: th.support ? "support" : "customer_business", title: th.name, side: "internal", msgs: th.msgs.map((m) => ({ ...m, text: pcText(m.text) })),
     online: pcOnline(), queued: th.msgs.filter((m) => m.out && m.state === "queued").length, reader: th.support ? "support" : "business", draft: S.pcDraft, draftHint: t("ch_hint_message"),
-    warning: S.pcWarn, muted: PC.muted[th.id], details: S.pcDetails, act: "pc" });
+    warning: S.pcWarn, muted: PC.muted[th.id], details: S.pcDetails, act: "pc", ...(th.support ? { identity: { who: "assistant" as const } } : {}) });
   const controls = pcControlsHtml(CHAT, { muted: PC.muted[th.id] ?? null, stopped: PC.stopped.has(th.business), blocked, reportOpen: S.pcReport, reported: PC.reported.has(th.business) }, look, !!th.support);
   return `<section class="card pc pc-thread" aria-label="${esc(th.name)}"><button type="button" class="linkbtn pc-back" data-act="pc:back">${icon("ui-chevron-right", "ic pc-bk")}<span>${esc(t("pc_all"))}</span></button>${head}${talk}</section><div class="card pc">${controls}</div>`;
 }
@@ -539,6 +560,7 @@ function page(): string {
     case "signin": return authSignIn();
     case "signup": return authSignUp();
     case "recover": return authRecover();
+    case "saved": return `${pageTitle("saved")}<div class="sp">${SPV.open ? spReadHtml(spView(), spLook()) : spListHtml(spView(), spLook())}</div>`;
     case "scan": return `${pageTitle("scan")}${oneScanHtml(personLook(), { ...S.scan, online: S.link !== "offline", samples: SCAN_SAMPLES })}`;
     case "me": return `${pageTitle("me")}<div class="card"><h2>${esc(t("person_name"))}</h2><p class="muted"><span dir="ltr">@${esc(S.signUp.username || "grace.k")}</span></p><div class="lynkid-box"><span>${esc(maskId(LYNKID))}</span></div></div>${S.size === "computer" ? "" : `<div class="card pn-mecard">${placeMenu("list")}</div>`}`;
     case "pay": {
@@ -593,7 +615,7 @@ function page(): string {
       <div class="card"><h2>${esc(t("close_account"))}</h2><p class="muted">${esc(t("close_hint"))}</p>${S.closing ? `${wait(t("close_requested", { when: dateOf(S.closing) }))}<div class="actions"><button class="primary" data-act="close:cancel">${esc(t("keep_account"))}</button></div>` : `<div class="actions"><button class="secondary" data-act="stepup:close">${esc(t("close_account"))}</button></div>`}</div></div>`;
     case "permissions": pmLoad(); return `<div class="card wide">${permissionsPageHtml(t, PM_STATES)}</div>`;   // PERMISSIONS UPDATE: what this browser lets LynkOmni use
     case "notifications": return notificationSettings();
-    case "messages": return `${pageTitle("messages")}${pcPage()}${S.pcThread ? "" : `<div class="card">${messagesList([...S.sent].sort((x, y) => y.at - x.at).map((m) => ({ ...m, title: t(m.title) })), t, icon, (ms) => whenOf(ms / 1000))}</div>`}`;
+    case "messages": return `${pageTitle("messages")}${pcPage()}${S.pcThread ? "" : `<div class="card">${messagesList([...S.sent].sort((x, y) => y.at - x.at).map((m) => ({ ...m, title: t(m.title) })), t, icon, (ms) => whenOf(ms / 1000))}</div>${sentMe()}`}`;
     case "assist": return assistPage();
     case "support": {
       const desk = (side: "internal" | "external") => t(side === "external" ? "support_seller" : "support_workspace");
@@ -677,7 +699,7 @@ function page(): string {
     }
     case "payslips": return `${pageTitle("payslips")}<div class="card">${rows([kv(esc(t("payslip_line", { period: "2026-10", employer: t("client_pharmacy") })), "LODOC-9001-0044-2814", `<button class="secondary" data-act="open:payslip">${esc(t("switch_to"))}</button>`)])}<p class="muted">${esc(t("payslips_empty"))}</p></div>`;
     case "payments": {
-      if (!ready("paylinks")) return `${pageTitle("payments")}<div class="card">${comingSoon("LynkCheckout", t, statePic("coming_soon"), S.notified.has("paylinks"))}</div>`;
+      if (!ready("paylinks")) return `${pageTitle("payments")}<div class="card">${comingSoon("LynkCart", t, statePic("coming_soon"), S.notified.has("paylinks"))}</div>`;
       return `${pageTitle("payments")}<div class="card"><p class="muted">${esc(t("standing_intro"))}</p>${S.standing.length ? rows(S.standing.map((s, i) => kv(esc(t("standing_line", { merchant: s.merchant, cap: money(s.cap) })), s.active ? ok(t("standing_told")) : off(t("ev_consent_withdrawn")), s.active ? `<button class="secondary" data-act="standing:revoke:${i}">${esc(t("revoke"))}</button>` : ""))) : `<p class="muted">${esc(t("standing_empty"))}</p>`}</div>`;
     }
     case "start": {
@@ -755,7 +777,7 @@ function draw(): void { const dv = document.getElementById("cDevice"); if (dv) d
   document.querySelectorAll<HTMLElement>("#stateButtons button").forEach((b) => b.classList.toggle("on", b.dataset["state"] === S.screen));
   if (WAIT.firstOpen !== FIRST.on) WAIT.setFirstOpen(FIRST.on);      // PLACEHOLDER UPDATE 83: the page waits well on a first open
   wireOutLinks(d, { t: () => t, icon: (id) => DATA.icons[id] ?? "" });   // every link that leaves LynkOmni asks first (EXTERNAL LINKS)
-  newsWire(d); wireFields(d, wyFieldCtx()); wireCodes(d, { t, lang: locale() }); wireNotices(d);
+  newsWire(d); wireFields(d, wyFieldCtx()); wireCodes(d, { t, lang: locale() }); wireNotices(d); chatToEnd(d);
   WAIT.apply(d, { t, online: () => S.link !== "offline", redraw: draw, retryAct: PAGE_RETRY, retryClass: "ph-retry" });
   camSeen();
   TRAIL?.seen(); BAR?.();
@@ -794,6 +816,8 @@ function act(a: string): void {
   if (renameAct(plain(a), "nmr")) { draw(); return; }             // a one-time "has a new name" notice, closed
   const nf = namesFocusOf(plain(a));                              // Names A to Z and "Which one do I need?" from search and help
   if (nf !== null) { S.namesFocus = nf; S.overlay = "names"; draw(); focusName(document, nf); return; }
+  SME.from = WY_FIELDS["smeFrom"] ?? "";
+  if (smeAct(SME, plain(a))) { if (a === "sme:again") delete WY_FIELDS["smeFrom"]; draw(); return; }
   const [k, v = ""] = plain(a).split(/:(.*)/s);
   const now = T_NOW();
   switch (k) {
@@ -840,6 +864,14 @@ function act(a: string): void {
     }
     case "nav": { if (v === "more") { S.overlay = S.overlay === "pages" ? null : "pages"; draw(); return; } S.screen = pick(SCREENS, v, S.screen); S.overlay = null; draw(); return; }
     case "ptab": { const to = PLACE_START[v]; if (to) S.screen = pick(SCREENS, to, S.screen); S.overlay = null; draw(); return; }
+    case "sp": {   // Saved posts: save (online only), read, remove; online again, the cloud's answer settles each copy
+      const [what = "", key = ""] = v.split(":"); SPV.told = null;
+      if (what === "save" && S.link !== "offline") { const r = SHELF.save(SP_OFFERED.find((x) => x.key === key) ?? null); SPV.told = r.ok ? { level: "success", word: "lb_sv_ok_saved" } : { level: "error", word: r.why }; }
+      if (what === "open" && SHELF.has(key)) { if (S.link !== "offline") SHELF.settle(spAnswer); SPV.open = key; }
+      if (what === "remove" && SHELF.remove(key)) { SPV.open = null; SPV.told = { level: "success", word: "lb_sv_ok_removed" }; }
+      if (what === "back") SPV.open = null;
+      draw(); return;
+    }
     case "scan": {
       const [what = "", x = ""] = v.split(":");
       if (what === "camera") { void camOn(); return; }

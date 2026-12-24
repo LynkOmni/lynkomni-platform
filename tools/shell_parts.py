@@ -147,6 +147,7 @@ def ts_text():
             f"export const FAMILIES: [string, string, string[], number[]][] = {j(fams)};\n"
             f"export const PRODUCT_PAGES: Record<string, string> = {j(pages)};\n"
             f"export const KP_STATES = {j(list(KP.STATES))};\n"
+            f"export const KP_HELP: [string, number][] = {j([[a['id'], a['body']] for a in KP._words_json('catalog', 'help.v1.json')['articles'] if a['audience'] == 'everyone'])};\n"
             f"export const LANGS: string[] = {j(KP.LANGS)};\n"
             f"export const NEVER_INDEXED: string[] = {j(SEARCH['never_indexed_hosts'])};\n"
             f"export const PROTECTION = {j({'cool_off_s': PR.COOL_OFF_S, 'advanced_cool_off_s': PR.ADVANCED_COOL_OFF_S, 'contact_wait_s': PR.CONTACT_WAIT_S, 'advanced_contact_wait_s': PR.ADVANCED_CONTACT_WAIT_S, 'held_acts': list(PR.HELD_ACTS), 'successor_inactive_days': list(PR.SUCCESSOR_INACTIVE_DAYS), 'successor_wait_s': PR.SUCCESSOR_WAIT_S, 'terms': PR.TERMS})};\n"

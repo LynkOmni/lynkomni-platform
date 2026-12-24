@@ -22,7 +22,7 @@ import type { DsScreen, StatePictures } from "../../../ts/src/deviceshell.js";
 import type { Entry } from "../../../ts/src/shell.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
-import { StaffLock, deviceBanners, needsManager, raiseLocal, staffPicker, staffWhoRow, lockWhoButton } from "../../../ts/src/devicekit.js";
+import { StaffLock, deviceBanners, needsManager, raiseLocal, staffPicker, staffWhoRow, lockWhoButton, packDay } from "../../../ts/src/devicekit.js";
 import type { Line } from "../../../ts/src/notify.js";
 import { buildPack } from "../../../ts/src/assist.js";
 import { PeopleHub } from "../../../ts/src/peoplehub.js";
@@ -411,7 +411,7 @@ const DSH = new DeviceShell({
   },
   redraw: () => draw(),
   lines: () => S.lines.map((l) => ({ ...l })),
-  knowledge: () => KP(),
+  knowledge: () => KP(), packMade: () => packDay(locale()),
   crumbLabel: (p) => t(CRUMB[p] ?? "sample_shop"),
 });
 const CRUMB: Record<string, string> = { "/": "sample_shop", "/pos": "sell", "/pos/basket": "basket", "/pos/payment": "pay", "/pos/receipt": "receipt", "/pos/sales": "sales", "/pos/shifts": "count", "/business": "menu", "/business/team": "staff_title", "/business/online-shop": "shop_qr", "/services": "menu", "/crm": "menu", "/attendance/door": "ppl_door_title", "/queue/reception": "ppl_reception_title", "/queue/counter": "ppl_counter_title" };
@@ -518,7 +518,7 @@ function view(): string {
     case "off":
       return `${top(t("unavailable"))}<div class="offbox"><span class="pic" role="img" aria-label="${esc(DATA.pictures.offAlt)}">${S.theme === "dark" ? DATA.pictures.offDark : DATA.pictures.offLight}</span>
         <p>${esc(pack().ready[S.method]?.message ?? "")}</p></div><div class="foot"><button class="primary" data-act="go:pay">${esc(t("other_method"))}</button></div>`;
-    case "shopqr":   // 38 C: the shop QR customers scan to open the shop page and pay (LynkCheckout)
+    case "shopqr":   // 38 C: the shop QR customers scan to open the shop page and pay (LynkCart)
       return `${top(t("shop_qr"))}<div class="offbox"><span class="qrbig" role="img" aria-label="${esc(t("shop_qr"))}">${icon("ui-qr")}</span><p>${esc(t("shop_qr_help"))}</p></div>`;
     case "staff": return staffScreen();
     // NEW UPDATE 4 (section 3): the door (LynkAttend), reception and counter (LynkQueue) on LynkPOS, offline like the till

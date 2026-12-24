@@ -46,7 +46,7 @@
  "usage": {"modes": ["per_unit", "graduated", "volume"], "rule": "Billing by use from a meter: per unit, graduated (each band at its own price) or volume (all units at the band reached). Quantities are whole thousandths."},
  "stages": {"rule": "A project billed in stages (shares in basis points that add up to the whole) or as a retainer drawn down; time and costs come from project records."},
  "approval": {"default_over_minor": 500000, "rule": "An invoice above the owner's amount, or prepared by someone the owner names, waits for approval before it is sent; the preparer never approves their own."},
- "currency": {"rule": "An invoice in the customer's currency with the rate (an integer fraction) and its source shown and recorded; the books keep the base amount; paid through LynkCheckout and settled through LynkExchange where it is on."},
+ "currency": {"rule": "An invoice in the customer's currency with the rate (an integer fraction) and its source shown and recorded; the books keep the base amount; paid through LynkCart and settled through LynkExchange where it is on."},
  "languages": {"max_on_one": 2, "rule": "Templates per language; at most two languages on one invoice; names and numbers are never translated."},
  "rounding": {"rule": "Each currency's minor unit from contract/currencies.v1.json; a cash rounding step only where the country uses one, shown as its own line."},
  "e_invoice": {

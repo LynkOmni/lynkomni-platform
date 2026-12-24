@@ -45,6 +45,7 @@ class WordsGuard(unittest.TestCase):
         missing = {}
         for emu in EMULATORS:
             used = set(B.imported_literals(emu)) & word_names(emu)
+            if emu in B.ONE_TRACKER: used -= {w for w in used if w.startswith(("trk_", "tl_", "tw_")) and w not in B.tracker_words(B.ONE_TRACKER[emu])}          # the tower's words: this page never draws it
             packs = B.language_packs(emu)
             for lang, pack in packs.items():
                 gone = sorted(used - set(pack["texts"]))

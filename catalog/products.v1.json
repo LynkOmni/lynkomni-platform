@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "One product catalog (review P1, 2026-11-07). Billing, footer, website menus, app launcher and visuals must agree with it; tests/test_catalog.py checks. Every product has two sides (BIZZ & DEVICE, 2026-11-09): internal (the workspace, its app place) and external (the Storefront, /external + the place, or a stated reason); tests/test_catalog.py checks both. Internal payment engines (owner 2026-11-29): LynkMPay, LynkCheckout and LynkRecover are listed under engines, never products: no product page, no footer or menu place, no price; their features follow the account's highest plan, and the public page about getting paid is /payments.",
+ "note": "One product catalog (review P1, 2026-11-07). Billing, footer, website menus, app launcher and visuals must agree with it; tests/test_catalog.py checks. Every product has two sides (BIZZ & DEVICE, 2026-11-09): internal (the workspace, its app place) and external (the Storefront, /external + the place, or a stated reason); tests/test_catalog.py checks both. Internal payment engines (owner 2026-11-29): LynkMPay, LynkCart and LynkRecover are listed under engines, never products: no product page, no footer or menu place, no price; their features follow the account's highest plan, and the public page about getting paid is /payments.",
  "products": [
   {
    "family": "lynkpos",
@@ -198,6 +198,19 @@
    }
   },
   {
+   "family": "lynkmap",
+   "page": "/map",
+   "app": "app.lynkomni.com/map",
+   "menu": "Move and Protect",
+   "illustration": "product-map",
+   "footer_id": "map",
+   "sides": {
+    "internal": "app.lynkomni.com/map",
+    "external": "app.lynkomni.com/external/map",
+    "external_section": 7
+   }
+  },
+  {
    "family": "lynktrace",
    "page": "/tracking",
    "app": "app.lynkomni.com/tracking",
@@ -392,6 +405,19 @@
     "internal": "app.lynkomni.com/voting",
     "external": "app.lynkomni.com/external/voting",
     "external_section": 14
+   }
+  },
+  {
+   "family": "lynkcheck",
+   "page": "/check",
+   "app": "app.lynkomni.com/check",
+   "menu": "People and Service",
+   "illustration": "product-check",
+   "footer_id": "check",
+   "sides": {
+    "internal": "app.lynkomni.com/check",
+    "external": "app.lynkomni.com/external/check",
+    "external_section": 7
    }
   },
   {

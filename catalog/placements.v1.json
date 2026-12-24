@@ -855,6 +855,23 @@
    "section": 9
   },
   {
+   "id": "lynkmap",
+   "kind": "product",
+   "places": [
+    "app_nav",
+    "footer",
+    "help",
+    "launcher",
+    "pricing_page",
+    "product_page",
+    "search",
+    "showcase",
+    "sitemap",
+    "website_header"
+   ],
+   "section": "7B"
+  },
+  {
    "id": "lynktrace",
    "kind": "product",
    "places": [
@@ -1384,6 +1401,24 @@
     "website_header"
    ],
    "section": 14
+  },
+  {
+   "id": "lynkcheck",
+   "kind": "product",
+   "places": [
+    "account_menu",
+    "app_nav",
+    "footer",
+    "help",
+    "launcher",
+    "pricing_page",
+    "product_page",
+    "search",
+    "showcase",
+    "sitemap",
+    "website_header"
+   ],
+   "section": 7
   },
   {
    "id": "lynkhr",
@@ -3533,6 +3568,255 @@
     "sitemap"
    ],
    "section": 5
+  },
+  {
+   "id": "check_public_page",
+   "kind": "service",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 5,
+   "what": "The free public page lynkomni.com/verify: check any LynkOmni document, ticket, pass, badge, product label, message, link or agent by code or QR, no account needed"
+  },
+  {
+   "id": "check_my_checks",
+   "kind": "service",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 7,
+   "what": "My checks at account.lynkomni.com/checks: every check about a person, who asked, what they saw, sharing, withdrawing, disputing, downloading and deleting"
+  },
+  {
+   "id": "check_flows_cases",
+   "kind": "service",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 7,
+   "what": "Check flows without code, cases with timers and the review desk with two-person approval"
+  },
+  {
+   "id": "check_codes",
+   "kind": "service",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 7,
+   "what": "Check codes and QR on documents, files, badges and product labels, checked online and offline"
+  },
+  {
+   "id": "check_papers_expiry",
+   "kind": "service",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 7,
+   "what": "Papers collected with expiry dates, reminders and the mark removed on the day"
+  },
+  {
+   "id": "check_inspections",
+   "kind": "service",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 7,
+   "what": "Inspections with check lists, photos, sign-off and the next due date"
+  },
+  {
+   "id": "check_report_fake",
+   "kind": "service",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 5,
+   "what": "Report a fake on every check page"
+  },
+  {
+   "id": "lynkmarket",
+   "kind": "service",
+   "what": "LynkMarket, the public marketplace of every Storefront, and its Delivery page (lynkomni.com/marketplace; it opens in build section 7)",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 5
+  },
+  {
+   "id": "map_people_free",
+   "kind": "service",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": "7B",
+   "what": "LynkMap for people, free always: maps, search by name, landmark, old name or any coordinates, navigation, offline areas and sharing"
+  },
+  {
+   "id": "map_addresses",
+   "kind": "service",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": "7B",
+   "what": "A LynkOmni address for every door: pin, short code, landmark and note, shared by a link that ends"
+  },
+  {
+   "id": "map_offline",
+   "kind": "service",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": "7B",
+   "what": "Maps, search, routes and guidance with no internet"
+  },
+  {
+   "id": "map_road_news",
+   "kind": "service",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": "7B",
+   "what": "Road news from people on the road: floods, closures, potholes, each with its age"
+  },
+  {
+   "id": "map_delivery_areas",
+   "kind": "service",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": "7B",
+   "what": "Delivery areas with their own prices, drawn on the map"
+  },
+  {
+   "id": "map_business_place",
+   "kind": "service",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 7,
+   "what": "A business places its shop, gate and opening hours on the map, after LynkCheck passed the claim"
+  },
+  {
+   "id": "map_names",
+   "kind": "service",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": "7B",
+   "what": "Names that change: countries, towns, streets and places follow by themselves and old names still find them"
+  },
+  {
+   "id": "market_compare",
+   "kind": "feature",
+   "service": "storefront",
+   "what": "Compare two to four items side by side, with the price for each kilogram, litre, metre or piece",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 7
+  },
+  {
+   "id": "market_lists",
+   "kind": "feature",
+   "service": "storefront",
+   "what": "Saved lists on LynkMarket that can be shared, and price or back-in-stock messages only when asked",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 7
+  },
+  {
+   "id": "market_buy_again",
+   "kind": "feature",
+   "service": "storefront",
+   "what": "Buy again from an earlier order, with today's price shown first",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 7
+  },
+  {
+   "id": "market_problem",
+   "kind": "feature",
+   "service": "storefront",
+   "what": "Report a problem with an order; a person decides when the shop and the buyer do not agree",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 7
+  },
+  {
+   "id": "market_returns",
+   "kind": "feature",
+   "service": "storefront",
+   "what": "Return an item by the shop's own rule, followed step by step",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 7
+  },
+  {
+   "id": "market_reviews",
+   "kind": "feature",
+   "service": "storefront",
+   "what": "Reviews only from people who received the item",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 7
+  },
+  {
+   "id": "market_regular",
+   "kind": "feature",
+   "service": "storefront",
+   "what": "Regular orders on LynkMarket at the shop's own discount: told before each one, skipped or stopped in one tap",
+   "places": [
+    "help",
+    "search",
+    "sitemap"
+   ],
+   "section": 7
   }
  ]
 }

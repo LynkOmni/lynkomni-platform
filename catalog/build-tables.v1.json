@@ -283,7 +283,9 @@
       "5"
      ],
      "part": "Product and pricing pages updated; pages for each kind of entity (households and freelancers, businesses, non-profits, schools, public bodies, large organisations)",
-     "done": {}
+     "done": {
+      "5": "v0.283.0"
+     }
     },
     {
      "sections": [
@@ -399,7 +401,7 @@
      "sections": [
       "7"
      ],
-     "part": "LynkCheckout additions in full (67.10). The customer side of LynkRewards (levels, stamp cards, wallet card, family pooling, paid clubs; 67.4), gift cards and store credit, scan and pay yourself, pre-orders (67.2). The \"Fix my payment\" page (67.9). Saved ways to pay and pay in parts (67.8). LynkVCard additions on the account site (67.11)",
+     "part": "LynkCart additions in full (67.10). The customer side of LynkRewards (levels, stamp cards, wallet card, family pooling, paid clubs; 67.4), gift cards and store credit, scan and pay yourself, pre-orders (67.2). The \"Fix my payment\" page (67.9). Saved ways to pay and pay in parts (67.8). LynkVCard additions on the account site (67.11)",
      "done": {}
     },
     {
@@ -740,7 +742,12 @@
       "6"
      ],
      "part": "The \"will it work?\" public page; help and LynkAssist answers for the panel in 38 languages",
-     "done": {}
+     "done": {},
+     "progress": {
+      "5": [
+       "v0.295.0: the Will It Work? public page (/hardware/check), read from the emulator register"
+      ]
+     }
     },
     {
      "sections": [
@@ -864,7 +871,8 @@
       "6"
      ],
      "part": "Help and guides as full search pages; the moderated community; the public scorecard; \"Explain this screen\" and \"Show me how\"; plain-language mode, read-aloud and the safety response; \"report a fake email\"; \"What LynkOmni sent me\"; status from the health signals",
-     "done": {}
+     "done": {},
+     "progress": {}
     },
     {
      "sections": [
@@ -959,14 +967,17 @@
       "5"
      ],
      "part": "The \"Track\" box on the website; public help on tracking",
-     "done": {}
+     "done": {
+      "5": "v0.281.0"
+     }
     },
     {
      "sections": [
       "6"
      ],
      "part": "Support case, safety report, feedback and waiting-list trackers; LynkAssist's \"where is my...\" answers",
-     "done": {}
+     "done": {},
+     "progress": {}
     },
     {
      "sections": [
@@ -1072,7 +1083,9 @@
       "5"
      ],
      "part": "The website: header menu, folding footer, phone menu, sticky button, product and pricing pages",
-     "done": {},
+     "done": {
+      "5": "v0.281.0"
+     },
      "progress": {
       "5": [
        "v0.134.0: step 1, the website header (every product in its group, Solutions, Pricing, Developers, country and language, Open LynkOmni, the folding phone menu), a page for every product and the pricing page, from the registers"
@@ -1160,7 +1173,7 @@
       "4": [
        "v0.64.0: the conversation engine and its registers: catalog/chat.v1.json (kinds, the five states, live signs, presence, sounds, routing, masking, offline rules and the card method) read by core/chat.py and ts/src/chat.ts with shared vectors; contract version 10 with the conversation events; every chat card linked in catalog/connections.v1.json; the chat tones and vibrations in the design tokens",
        "v0.65.0: the shared chat part (ts/src/chatview.ts) with live signs, the five states, sounds and vibration, streaming answers with Stop, upload progress, masking with its warning, buttons and small forms, message details, Chat about this and the routing answers; the Business app's chats moved onto it, with its words in 38 languages",
-       "v0.74.0: the LynkAcc, LynkInv, LynkCRM and LynkStat cards working in the cloud (services/office_chat.py): invoice, quote, credit-note, statement, reminder and report cards from their own services; Pay opens LynkCheckout and is never offered offline or on a paid invoice; a quote or invoice made from the chat, a payment promise, a new customer, a note and a follow-up from a message; every conversation on the customer's timeline and the record it is about; the chat figures and the chats behind them by role"
+       "v0.74.0: the LynkAcc, LynkInv, LynkCRM and LynkStat cards working in the cloud (services/office_chat.py): invoice, quote, credit-note, statement, reminder and report cards from their own services; Pay opens LynkCart and is never offered offline or on a paid invoice; a quote or invoice made from the chat, a payment promise, a new customer, a note and a follow-up from a message; every conversation on the customer's timeline and the record it is about; the chat figures and the chats behind them by role"
       ]
      }
     },
@@ -1183,7 +1196,8 @@
       "6"
      ],
      "part": "Support: LynkAssist first, warm hand-over, place in line, \"Message me instead\", reply-time promises, out-of-hours cases, first-message understanding, the fast lane, incident mode, offering help first, reopening, joining duplicates, screen view with consent, diagnostics",
-     "done": {}
+     "done": {},
+     "progress": {}
     },
     {
      "sections": [
@@ -1300,7 +1314,8 @@
       "6"
      ],
      "part": "\"That is wrong\" and its review; the public \"How LynkAssist works\" page; sensitive moments",
-     "done": {}
+     "done": {},
+     "progress": {}
     },
     {
      "sections": [
@@ -1567,7 +1582,12 @@
       "5"
      ],
      "part": "The Advertise with LynkOmni page, the ad policy page, house ads for LynkOmni's own services on Free, the Sponsored label and Why am I seeing this? on the website",
-     "done": {}
+     "done": {},
+     "progress": {
+      "5": [
+       "v0.295.0: the ad policy page (/ads/policy), read from the ads register; the Advertise page, house ads and the Sponsored label on the website are still to do"
+      ]
+     }
     },
     {
      "sections": [
@@ -2253,7 +2273,9 @@
       "5"
      ],
      "part": "Pricing page Developers tab with the API price list in 38 languages (updated in section 11)",
-     "done": {}
+     "done": {
+      "5": "v0.281.0"
+     }
     },
     {
      "sections": [
@@ -2819,14 +2841,17 @@
       "5"
      ],
      "part": "The website's LynkMarket and delivery pages, information only: every category, the ways to receive an order, the firm tracking rule and how delivery companies and riders sign up and are verified, in every language, with their search register entries.",
-     "done": {}
+     "done": {
+      "5": "v0.283.0"
+     }
     },
     {
      "sections": [
       "7"
      ],
      "part": "LynkMarket for buyers in the customer app, shop and pay pages: every category a shop offers (food and drink, groceries, goods, services, digital products and the rest), search and filters by category, pickup or delivery at checkout, the LynkOmni tracking code on every order and the Track page for buyers Delivery fees (104.7): the seller sets its own delivery fee (fixed, by distance or area, free above an amount, or free); the buyer may pick a signed-up option with its fee, time and rating; the seller chooses what the buyer sees and may pay part of a fee; the full fee before paying; cash on delivery in catalog/cash.v1.json, owed to the seller.",
-     "done": {}
+     "done": {},
+     "progress": {}
     },
     {
      "sections": [
@@ -3154,7 +3179,8 @@
       "7"
      ],
      "part": "shop.lynkomni.com: LynkMarket at /, /explore with categories and local pages in search only from 5 live listings, one item as /(username)/(list)/(readable-name)-(id) with names in any script turned into plain Latin letters (at most 60 characters, the id decides), the seller's language folders only for translated pages, the seller's own domain as the main address, the product feed the seller switches on, AI readers switchable per Storefront, a deleted Storefront answering gone; the account site's own areas. The app shell: the business in the address (app.lynkomni.com/(business-handle)/...) with service words reserved as usernames, a changed handle redirecting forever for its owner, and the external mirror /(handle)/external/... for every mirrored path",
-     "done": {}
+     "done": {},
+     "progress": {}
     },
     {
      "sections": [
@@ -3503,6 +3529,264 @@
       "12"
      ],
      "part": "MENU ORDER: The staff view of finds that returned nothing (totals by word and language from 5 up, never who searched) in the Control Center, and every new screen of the section drawn through the shared sorter.",
+     "done": {},
+     "progress": {}
+    }
+   ]
+  },
+  {
+   "id": "117.16",
+   "update": "CHECK UPDATE",
+   "blueprint_section": 117,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "LynkCheck groundwork: the billing family lynkcheck with its tiers, extras and price lock, the names register, addresses, placements and menus, the leader entry, connections, the 28 automations and the planned emulators (done by M as step 0); the product, pricing and feature pages; the public check page lynkomni.com/verify with the message, link and agent checks and Report a fake; the country coverage page; Will It Work? moved onto the engine.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "6"
+     ],
+     "part": "LynkCheck: help articles; disputes and appeals; stolen-identity help; the caller check before support changes anything; partner outage on the status page; LynkAssist answers.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "LynkCheck in full: the engine and register (catalog/checks.v1.json; the already built checks of LynkAttend, LynkQueue, LynkSurvey, sign-up and the phone owner check moved onto it by M as a catch-up), flows with templates, law rule packs, practice mode and risk levels, cases and connected cases, the review desk, papers and expiry, check codes for documents, files, badges and product labels, sealed bids and fair draws, inspections, vouching, scanning, My checks and the trust page, marks, the issuer directory, the Storefront check page, all emulators, the 20 Johnny tasks CHK-01 to CHK-20.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "7B"
+     ],
+     "part": "LynkCheck: rider, driver, vehicle paper, vehicle ownership and custody checks; a checked hand-over at every delivery step.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "8",
+      "8B"
+     ],
+     "part": "LynkCheck: verified LynkBooking businesses and tickets, changing passes, ticket transfers, event staff and press passes; LynkJobs checks and professional licences.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "9"
+     ],
+     "part": "LynkCheck: Pay a provider detail checks, Is this agent real?, LynkGate passes, LynkBet tickets, age checks, yearly presence confirmation.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "9B"
+     ],
+     "part": "LynkCheck: LynkSchool and LynkProperty checks, property title checks.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "10"
+     ],
+     "part": "LynkCheck: LynkExchange partner checks and proof of exchange.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "11"
+     ],
+     "part": "LynkCheck: the check API, webhooks, test people for developers, the Check button and SDK, connectors, open proof standards, software helper proofs, developer apps checked before they act.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "LynkCheck: the staff review desk and its quality sampling, Partner Hub licence checks, several partners per check, fairness review files, the regulator view, the yearly transparency report, the Control Center row.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "13"
+     ],
+     "part": "LynkCheck: LynkKiosk, LynkDScreen and outside screens; assisted checks at agent points.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "14"
+     ],
+     "part": "LynkCheck: native parts (camera guidance, reading the chip in a passport or ID, government digital IDs and phone wallet IDs, fake-face defence tested by the attack testers, checked caller on calls), outside reviews and certificates, final price check, partners switched on.",
+     "done": {},
+     "progress": {}
+    }
+   ]
+  },
+  {
+   "id": "119.10",
+   "update": "CHAT IDENTITY UPDATE",
+   "blueprint_section": 119,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "CHAT IDENTITY groundwork and the shared chat part: the LynkAssist picture (Neural Link) with its small-size version and the LynkSupport pictures in the icons library and vendored; the brand places assistant-profile-picture and support-profile-picture; the identity rules in the chat register with their vectors; the message colour tokens; both pictures at one size per place, the 'Name · LynkSupport' labels, the chat header, and the join, transfer, waiting, shift-end and exit lines on the shared chat part, in every interface language and both themes; the Business app, the account site's Messages and the support page moved onto them. The website's chat button and its first screen open with the LynkAssist picture and 'Assistant, not a person'.",
+     "done": {},
+     "progress": {
+      "5": [
+       "v0.286.0: the pictures in the icons library and vendored, the brand places, the identity rules, the colour tokens, and the shared chat part with the Business app, the account site's Messages and the support page; the website's chat button is still to do"
+      ]
+     }
+    },
+    {
+     "sections": [
+      "6"
+     ],
+     "part": "CHAT IDENTITY: emails and notifications that name LynkAssist or LynkSupport carry their picture (the email images of the brand release); the help centre and the support team's desk show agents as 'Name · LynkSupport' and LynkAssist's suggestions to an agent as agent-only.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "CHAT IDENTITY: a business on LynkChat for its customers (Storefront, LynkMarket and personal chats): staff as 'Name · Business' with the business logo, and the business's own assistant with the LynkAssist badge, 'Assistant' and 'Not a person'; the saved conversation with every name and hand-over in order.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "9"
+     ],
+     "part": "CHAT IDENTITY: the LynkKiosk help chat and customer displays show the two pictures and the lines.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "CHAT IDENTITY: the contact centre and staff desk write the join, transfer, supervisor, shift-end and exit events that draw the lines (cloud only), with the required hand-over note.",
+     "done": {},
+     "progress": {}
+    }
+   ]
+  },
+  {
+   "id": "120.12",
+   "update": "MAP UPDATE",
+   "blueprint_section": 120,
+   "rows": [
+    {
+     "sections": [
+      "5"
+     ],
+     "part": "MAP: LynkMap's product page, pricing place and the coverage page on the website.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "6"
+     ],
+     "part": "MAP: Help for LynkMap and 'Report a map mistake'; the honest line on LynkStatus when a map source or route engine is out (66).",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "7"
+     ],
+     "part": "MAP: The customer's live page and saved addresses; a business claims its place through LynkCheck (61); the promise with a remedy (55).",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "7B"
+     ],
+     "part": "MAP: The map engine, the drawing in five styles, names that change, arriving, LynkMap's own screens and team side, the online part, when location is off, its 20 Johnny tasks and task 21; then LynkOmni's own street map, navigation in full, tracking improvements 26 to 38 and the tracking products' maps moved onto the one map part.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "8"
+     ],
+     "part": "MAP: Bookings on the map; informal transport with bookings and fares (44).",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "8B"
+     ],
+     "part": "MAP: Jobs near home on the map.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "9"
+     ],
+     "part": "MAP: Fuel, chargers, cameras and gates on the map; inside maps with LynkStock (51).",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "9B"
+     ],
+     "part": "MAP: School buses and properties on the map.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "11"
+     ],
+     "part": "MAP: The map API at the new prices, names by day and changes since a number (84), and the open tracking pass (54).",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "12"
+     ],
+     "part": "MAP: Checking map corrections and name changes on the staff side; map safety (62); protected places and homes (63).",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "13"
+     ],
+     "part": "MAP: Wall screens and boards.",
+     "done": {},
+     "progress": {}
+    },
+    {
+     "sections": [
+      "14"
+     ],
+     "part": "MAP: Phone sensors and background use, car screens and the watch; safe while driving (59); street photos (40), road news from phone to phone (42), say where you are (48), camera view (50) and fake position detection (53) finished on real phones; the button to the device's location setting.",
      "done": {},
      "progress": {}
     }

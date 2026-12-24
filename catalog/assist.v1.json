@@ -1917,6 +1917,119 @@
    "status": "built",
    "note": "Where is …?: LynkAssist opens the menu at the item asked for (by its name, plain word or description in the reader's language) and highlights it once (ts/src/menuorder.ts menuWhereIs through ts/src/deviceshell.ts); it only shows the way and never opens or changes anything by itself (MENU ORDER part 6 point 4)",
    "offline": "device"
+  },
+  {
+   "id": "check_explain",
+   "area": "checks",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person",
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 7,
+   "status": "planned",
+   "note": "LynkAssist's LynkCheck skill (CHECK UPDATE 117.10): explains a result, lists what is missing, guides a person through a check and drafts a flow; it never decides about a person, never opens an ID picture, and its own actions carry a helper proof",
+   "offline": "device"
+  },
+  {
+   "id": "map_ask",
+   "area": "movement",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person",
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": "7B",
+   "status": "built",
+   "note": "LynkMap: answers about places, routes and areas in plain words with the map and the reason (Which vans can reach Remera before four?), says what a street was called before and what changed near a branch; it never moves, stops or follows anyone, never shows a person's position and never changes a name",
+   "offline": "device"
+  },
+  {
+   "id": "map_area_draft",
+   "area": "movement",
+   "class": "B",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": "7B",
+   "status": "built",
+   "note": "LynkMap: drafts a delivery area, a day plan or a changed address after a street was renamed; the person looks at it and saves it",
+   "offline": "device"
+  },
+  {
+   "id": "market_find",
+   "area": "market",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 100
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 7,
+   "status": "built",
+   "note": "Finds and compares items only from the shops' own listings, with the shop named; money never moves a result",
+   "offline": "never"
+  },
+  {
+   "id": "market_reorder",
+   "area": "market",
+   "class": "B",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 100
+   },
+   "verify": "read_back",
+   "undo": "empty_from_basket",
+   "build_section": 7,
+   "status": "built",
+   "note": "Puts an earlier order in the basket at today's price; the person pays",
+   "offline": "never"
+  },
+  {
+   "id": "market_report",
+   "area": "market",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 100
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 7,
+   "status": "built",
+   "note": "Fills in Report a problem from the person's own words, on their page; nothing is sent until the person sends it",
+   "offline": "never"
   }
  ],
  "offline_rule": "Offline layer 2 (MASTER UPDATE 1.11; build section 3): every action says what it does without a network. device: changes only this device, done at once and recorded, synced later. queue: the person confirms now, it is sealed on the device and shown as queued, carried out when the network returns, then verified and told; never shown as done before that, and it expires if the device stays offline too long. cloud_check: needs the cloud's fresh identity check, so it waits. never: needs a provider, a partner or a person, so it is not offered offline (LynkAssist prepares the case to send later; the one exception, a card freeze, is queued and shown frozen only when the issuer confirms).",

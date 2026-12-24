@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "0581045e10787efc38b5d88dbfbdf7a8d90cc6440b0f7855bd0f439056f02df7",
+ "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
  "texts": {
   "wk_accept": "Accept",
   "wk_answers": "{n} answers",
@@ -1470,6 +1470,26 @@
   "agr_s_t2_body": "{name} has read and accepts the staff policy of {year}.",
   "agr_s_form": "Policy confirmation",
   "agr_f_change": "Template to change",
-  "agr_new_template": "A new template"
+  "agr_new_template": "A new template",
+  "pay_why_changed": "Something changed since this run was calculated. Calculate it again.",
+  "pay_why_order": "Finish the earlier month's run first.",
+  "pay_why_on_leave": "They are on leave that day.",
+  "pay_why_future": "That day has not come yet.",
+  "pay_why_books_currency": "These books are in another currency.",
+  "wf_why_circle": "The new manager reports to this person.",
+  "py_owed_back": "Paid too much",
+  "py_owed_back_rule": "These people have left. Ask them to pay this back.",
+  "po_why_future": "That day has not come yet.",
+  "po_why_ended": "This project is closed or cancelled.",
+  "po_why_still_waiting": "Something still waits for approval. Approve or refuse it first.",
+  "po_why_wbs_in_use": "That part already has tasks, costs or a budget.",
+  "po_change_task": "Change a task",
+  "po_f_units_done": "Units done",
+  "po_f_units_planned": "Units planned",
+  "po_f_commitment": "Commitment this bill pays",
+  "agr_why_field_name": "Write field names in small letters with no spaces, such as start_day. Please change: {list}",
+  "wk_assist_in_office": "These suggestions are kept in LynkAssist. Open LynkAssist to see them.",
+  "wk_page_hr_assist": "LynkAssist suggestions",
+  "wk_page_pj_assist": "LynkAssist suggestions"
  }
 }

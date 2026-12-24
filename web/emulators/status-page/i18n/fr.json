@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "1693a15f34b31d76bc308ec769faa7f0fb44eb3485b1a080f131cb1a1a775399",
+ "source_sha256": "cbf777b9839fba9d124cc8beed942f7b0f26a85c87d0eed33f838ea19b4b9eb8",
  "texts": {
   "stu_affects": "Concerne",
   "stu_all_normal": "Tous les services fonctionnent normalement.",
@@ -15,6 +15,11 @@
   "stu_days": "{n} jours",
   "stu_ended": "Fin : {time}",
   "stu_everywhere": "Tous les pays",
+  "stu_fig_message": "Messages",
+  "stu_fig_page_open": "Ouverture d'une page",
+  "stu_fig_sign_in": "Connexion",
+  "stu_figures": "Chiffres",
+  "stu_figures_note": "La valeur du milieu des mesures réelles de la dernière heure.",
   "stu_follow": "Me tenir informé",
   "stu_follow_note": "Choisissez comment être informé. Jamais par SMS ni par appel.",
   "stu_following": "Vous serez informé à ce sujet.",
@@ -33,6 +38,7 @@
   "stu_no_share": "Pas encore de relevé.",
   "stu_none_now": "Aucun problème pour l'instant.",
   "stu_none_planned": "Aucuns travaux prévus.",
+  "stu_not_measured": "Pas encore mesuré.",
   "stu_now": "En ce moment",
   "stu_offline": "Vous êtes hors ligne. Voici le dernier état reçu par cet appareil.",
   "stu_other_days": "Jours qui n'étaient pas normaux",
@@ -53,7 +59,7 @@
   "stu_r_done": "Ce que nous avons fait",
   "stu_r_effect": "Effet",
   "stu_review": "Ce qui s'est passé",
-  "stu_review_due": "Ce qui s'est passé sera publié avant le {day}.",
+  "stu_review_due": "Ce qui s'est passé sera publié au plus tard le {day}.",
   "stu_s_down": "En panne",
   "stu_s_none": "Aucune donnée",
   "stu_s_normal": "Normal",
@@ -88,6 +94,7 @@
   "stu_x_changes": "Les dates de renouvellement sont désormais vérifiées chaque jour.",
   "stu_x_done": "Nous avons renouvelé le certificat et vérifié chaque région.",
   "stu_x_effect": "Les nouvelles connexions ont échoué. Les appareils déjà connectés ont continué de fonctionner.",
-  "title": "Page d'état des services"
+  "title": "Page d'état des services",
+  "stu_mine": "Ce que vous suivez"
  }
 }

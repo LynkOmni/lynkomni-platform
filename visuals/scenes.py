@@ -247,6 +247,28 @@ def _gate(p):
     return wrap(p, post + arm + car + ticket, 3)
 
 
+@scene("map")
+def _map(p):
+    """LynkMap: a map with roads and a river, a route from a round start to a pin, and a small compass."""
+    sheet = rr(56, 56, 208, 136, 14, p.surface)
+    river = path("M66 156C98 146 110 176 146 166S206 178 240 166", stroke=p.accent_soft, stroke_width=12, stroke_linecap="round")
+    roads = path("M58 96h204M110 58v132M196 58v132", stroke=p.ink2, stroke_width=2.5)
+    route = path("M86 172V132h62V96h70", stroke=p.accent, stroke_width=6, stroke_linecap="round", stroke_linejoin="round")
+    pin = path("M218 98c-14-16-21-26-21-37a21 21 0 0 1 42 0c0 11-7 21-21 37z", p.accent) + circ(218, 61, 7, p.surface)
+    compass = circ(262, 180, 22, p.surface) + path("M262 165l6 15h-12z", p.accent_ink, stroke_width=1.5) + path("M262 195l6-15h-12z", p.accent_soft, stroke_width=1.5)
+    return wrap(p, sheet + river + roads + route + circ(86, 172, 7, p.surface) + pin + compass, 2)
+
+
+@scene("check")
+def _check(p):
+    """LynkCheck: a document with a square code and a round seal with a tick, and a phone scanning it."""
+    doc = (rr(74, 50, 112, 150, 10, p.surface) + path("M92 76h76M92 94h60M92 112h44", stroke=p.ink2, stroke_width=4, stroke_linecap="round") +
+           "".join(rr(92 + 12 * i, 140 + 12 * j, 9, 9, 2, p.ink if (i + j) % 2 == 0 else p.accent, stroke="none") for i in range(3) for j in range(3)))
+    seal = circ(176, 170, 26, p.accent) + check(176, 172, 22, p.on_accent)
+    phone = rr(222, 84, 58, 106, 10, p.surface) + rr(232, 98, 38, 38, 6, p.accent_soft) + path("M238 117h26", stroke=p.accent_ink, stroke_width=3, stroke_linecap="round") + circ(251, 172, 5, p.ink2, stroke="none")
+    return wrap(p, doc + seal + phone, 2)
+
+
 @scene("attendance")
 def _attendance(p):
     """LynkAttend: a door device with a PIN keypad and a fingerprint, a clock for the time in, and a check mark."""

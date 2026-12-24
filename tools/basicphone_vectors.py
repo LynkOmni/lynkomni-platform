@@ -9,9 +9,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from identity import basic_phone as B  # noqa: E402
 from core import usernames as U  # noqa: E402
+from tools.assist import knowledge_pack as KP  # noqa: E402
 
 OUT = os.path.join(ROOT, "contract", "vectors", "basicphone.v1.json")
 CTX = {"age": 18, "today": [2026, 11, 26], "age_blocked": False, "lines": [["n1", "New sign-in on your account"], ["n2", "Low stock: Rice 1 kg"], ["n3", "Your day is closed"]], "recovery": "7F3K-9Q2M-X81B-4TZC", "case": "LOCASE-2101-7710-0042", "security_unread": True}
+CTX["articles"] = [[a["id"], a["q"], a["short"]] for a in KP.articles("en")]   # the real public help articles
 PIN = "4719"
 DURESS = "8642"
 TAKEN = ["mamas.kitchen"]
@@ -28,6 +30,9 @@ SESSIONS = [
     ["3", "3", "1"],
     ["3", "3", "2"],
     ["3", "3", "0", "5"],
+    ["3", "6", "1", "0", "9", "2", "5", "1"],
+    ["3", "6", "9", "9", "9", "9", "9", "9", "9", "3", "1", "00"],
+    ["1", "8642", "2", "6", "2", "0", "0", "0"],
     ["9", "x", "0"],
     ["1", "4719", "2", "1", "00", "2", "3", "00", "1", "00", "0"],
     ["3", "00", "3", "1", "00", "0"],

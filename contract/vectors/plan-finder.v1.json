@@ -10278,6 +10278,21 @@
      "max"
     ]
    },
+   "lynkcheck": {
+    "cents": [
+     0,
+     900,
+     2900,
+     7900
+    ],
+    "kind": "people",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
    "lynkcrm": {
     "cents": [
      0,
@@ -10436,6 +10451,21 @@
      12900
     ],
     "kind": "office",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
+   "lynkmap": {
+    "cents": [
+     0,
+     900,
+     2900,
+     7900
+    ],
+    "kind": "movement",
     "tiers": [
      "free",
      "plus",

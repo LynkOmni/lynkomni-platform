@@ -92,7 +92,7 @@
    "id": "invoicing",
    "family": "lynkinv",
    "name": "LynkInv API",
-   "can": "Create and issue invoices and credit notes, read their status, pay links through LynkCheckout",
+   "can": "Create and issue invoices and credit notes, read their status, pay links through LynkCart",
    "usage": "plan_limits",
    "build_section": 4,
    "scopes": [
@@ -237,7 +237,7 @@
   {
    "id": "checkout",
    "family": "lynkcheckout",
-   "name": "LynkCheckout API",
+   "name": "LynkCart API",
    "can": "Create pay links and QR codes; payment status after the provider confirms",
    "usage": "existing_tier_fees",
    "build_section": 7,
@@ -370,6 +370,22 @@
    "own_account": true
   },
   {
+   "id": "map",
+   "family": "lynkmap",
+   "name": "LynkMap API",
+   "can": "Map pieces, search by name, landmark, old name or coordinates, routes for every way of travelling, travel-time areas, many places at once, delivery areas and their prices, offline areas, names of a day and everything that changed since a number; never anyone's position",
+   "usage": "tracking_and_maps",
+   "build_section": 11,
+   "scopes": [
+    "maps.read",
+    "places.read",
+    "places.write",
+    "areas.read",
+    "areas.write"
+   ],
+   "own_account": true
+  },
+  {
    "id": "trace",
    "family": "lynktrace",
    "name": "LynkTrace API",
@@ -463,18 +479,28 @@
   },
   {
    "id": "storefront",
-   "family": "platform",
+   "family": "storefront",
    "name": "Storefront API",
-   "can": "Listings (LOLST-), offers, orders and verified reviews (LOREV-); the Storefront share applies to sales",
+   "can": "Listings (LOLST-), offers, orders, returns, problems and verified reviews (LOREV-) of the business's own shop on LynkMarket; the Storefront share applies to sales",
    "usage": "none",
    "build_section": 7,
    "scopes": [
     "listings.read",
     "listings.write",
     "orders.read",
-    "reviews.read"
+    "reviews.read",
+    "returns.read",
+    "problems.read",
+    "tracking.read",
+    "tracking.events"
    ],
-   "own_account": true
+   "own_account": true,
+   "tracks": [
+    "market_order",
+    "refund",
+    "market_return",
+    "market_problem"
+   ]
   },
   {
    "id": "custody",
@@ -681,6 +707,21 @@
    "tracks": [
     "vote"
    ]
+  },
+  {
+   "id": "check",
+   "family": "lynkcheck",
+   "name": "LynkCheck API",
+   "can": "Start a check with the person's agreement, read its result (passed, not passed or please check) and the fields the asker may see, seal a document with a check code and check a code, with signed webhooks; never an ID picture, a name or a number in any event; a request sent twice is never charged twice",
+   "usage": "plan_limits",
+   "build_section": 11,
+   "scopes": [
+    "checks.write",
+    "checks.read",
+    "codes.write",
+    "codes.read"
+   ],
+   "own_account": true
   },
   {
    "id": "hr",

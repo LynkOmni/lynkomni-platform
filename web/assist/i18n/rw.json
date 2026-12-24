@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "a8f46e162fc12235e3c9941bdfe9c47c9b2336208e1b3865b962884dbbb6af28",
+ "source_sha256": "156254f90ae583fff1a9513d0d67d50d9f3875b86c14f8203dd1378c00e2b992",
  "texts": {
   "at_across_title": "Baza serivisi zose",
   "at_after": "Nyuma",
@@ -113,6 +113,24 @@
   "at_w_payment_failing": "Ubu bwishyu bukomeza kunanirana.",
   "at_w_price_below_cost": "Iki giciro kiri munsi y'icyo cyagutwaye ({cost}).",
   "at_w_stock_low": "Iki gicuruzwa kiri munsi y'urwego rwo kongera gutumiza.",
-  "at_what": "Iki"
+  "at_what": "Iki",
+  "aw_btn": "Ibi si byo",
+  "aw_r_unsafe": "Bishobora kugirira nabi umuntu",
+  "aw_desk": "Ibisubizo abantu bavuze ko atari byo",
+  "aw_n": "Raporo: {n}",
+  "aw_fixed": "Igisubizo cyakosowe",
+  "aw_right": "Igisubizo ni cyo",
+  "aw_second": "Undi muntu ni we ugomba kwemeza.",
+  "aw_first": "Banza utangaze inyandiko yakosowe.",
+  "aw_hint": "Itegeko ryahindutse mu cyumweru gishize",
+  "aw_ask": "Ni iki kitari kimeze neza?",
+  "aw_r_fact": "Si ukuri",
+  "aw_r_old": "Byarashaje",
+  "aw_r_other": "Ntibyashubije ikibazo cyanjye",
+  "aw_r_hard": "Byari bigoye kubikurikira",
+  "aw_when": "Umuntu azabireba bitarenze {when}.",
+  "aw_offline": "Nta murandasi ufite. Ibyo wandika birabikwa bikoherezwa ugarutse kuri interineti.",
+  "aw_why": "Andika impamvu.",
+  "aw_need": "Banza wandike impamvu."
  }
 }

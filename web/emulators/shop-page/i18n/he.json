@@ -1,0 +1,15 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "he",
+ "native": "עברית",
+ "source_sha256": "21338304ca4fdaf03e50d09c8f3adc44386ec13a4640a8d256e256c27dcb4c37",
+ "texts": {
+  "sh_book": "ספר מתכונים",
+  "sh_headphones": "אוזניות",
+  "sh_lesson": "שיעור גיטרה",
+  "sh_music_shop": "בית הצליל",
+  "title": "דף החנות"
+ }
+}

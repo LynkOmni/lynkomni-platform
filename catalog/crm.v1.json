@@ -354,5 +354,53 @@
    "other"
   ],
   "rule": "A deal moves to a later stage only when every exit question of its current stage is answered (the stage gate); the playbook shows the next steps for the stage. Only its team, a manager and the owner see a deal. A buying committee names each person's role, influence and stance and who they report to; the mutual action plan has steps for both sides with dates. A close date moved later is a slip, kept with its reason; a won or lost deal gets a review with its reason and competitor, and competitors keep their record of wins and losses. A deal's mutual action plan is shown in LynkProj as a read-only copy from this engine; a document is attached only as a LynkFiles reference."
+ },
+ "deal_room": {
+  "rule": "A deal's team works in one room: notes, tasks, meetings and emails about the deal, beside its plan and documents. Only those who may see the deal open its room. A note may mention people of the deal team and nobody else; each person mentioned is told once, the message names the deal and never repeats the note's words, and nobody is told of their own note. A note is never edited: its writer may take it back, and a mention nobody has read yet goes with it. A task always has an owner on the deal team and a real due day; a person leaves the team only once their open tasks have another owner, and loses the room and its mentions at once. Each person connects their own email and their own calendar, each with its own consent, on the provider's own page; nobody connects another person's, not even the owner. LynkOmni never sees the password and keeps only the provider's consent reference. Only the provider's answer, written by the cloud, makes a connection live; the person ends it at any time and nothing more comes in or goes out from that moment. Only a meeting or an email with a contact of the deal's account comes in, dated from the day of consent; anything marked private, internal or with nobody LynkCRM knows is left where it is and only counted. LynkOmni keeps the subject, the time and which contacts took part, never the message itself, an attachment or a stranger's address. When one open deal fits it joins that room; when several fit the person chooses, and nobody else sees it before that. The same meeting or email joins once, however many of the team have it and however often it is read; a changed or cancelled meeting updates its one line. The person who brought an item in may take it out again, and it never comes back. A meeting planned in the room and a person's own tasks go to that person's calendar only while their calendar is connected, and LynkOmni invites nobody by itself.",
+  "partner": "mail_calendar",
+  "scopes": [
+   "calendar",
+   "email"
+  ],
+  "connection_states": [
+   "asked",
+   "live",
+   "refused",
+   "ended"
+  ],
+  "item_kinds": [
+   "meeting",
+   "email"
+  ],
+  "note_max": 4000,
+  "task_max": 300,
+  "title_max": 200,
+  "meeting_minutes_max": 1440,
+  "messages": {
+   "mention": "deal_mention",
+   "task": "task_assigned"
+  },
+  "log": [
+   "note",
+   "note_back",
+   "mention_read",
+   "task",
+   "task_given",
+   "task_done",
+   "task_open",
+   "member_out",
+   "asked",
+   "granted",
+   "refused",
+   "ended",
+   "pulled",
+   "pull_refused",
+   "joined",
+   "updated",
+   "chosen",
+   "left_out",
+   "taken_out",
+   "planned"
+  ]
  }
 }

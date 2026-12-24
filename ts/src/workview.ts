@@ -64,6 +64,8 @@ export interface WorkCtx {
   controlling?: (page: string) => string;
   /** LynkCRM's quotas as a door (hr_quotas: each person's ramp and quota), drawn by ts/src/forecastview.ts. */
   forecast?: (page: string) => string;
+  /** LynkAssist's suggestions as doors (hr_assist, pj_assist), drawn by ts/src/readview.ts on the same engine. */
+  assist?: (page: string) => string;
   /** LynkInv as LynkProj's billing door: an approved project bill becomes a LynkInv draft when its customer is kept there. */
   invoicer?: () => PfInvoicer | null;
 }
@@ -146,6 +148,7 @@ export class WorkView {
     if (page === "pj_capital") return this.c.capital ? this.c.capital(page) : `<h1>${wkEsc(this.title(page))}</h1><p class="note">${wkEsc(this.t("wk_capital_in_acc"))}</p>`;
     if (page === "hr_quotas") return this.c.forecast ? this.c.forecast(page) : `<h1>${wkEsc(this.title(page))}</h1><p class="note">${wkEsc(this.t("wk_quotas_in_crm"))}</p>`;
     if (page === "pj_orders" || page === "hr_centres") return this.c.controlling ? this.c.controlling(page) : `<h1>${wkEsc(this.title(page))}</h1><p class="note">${wkEsc(this.t("wk_controlling_in_acc"))}</p>`;
+    if (page === "hr_assist" || page === "pj_assist") return this.c.assist ? this.c.assist(page) : `<h1>${wkEsc(this.title(page))}</h1><p class="note">${wkEsc(this.t("wk_assist_in_office"))}</p>`;
     if (page === "pj_revenue") return this.c.revenue ? this.c.revenue(page) : `<h1>${wkEsc(this.title(page))}</h1><p class="note">${wkEsc(this.t("wk_revenue_in_acc"))}</p>`;
     if (page === "pj_onboarding") return this.c.success ? this.c.success(page) : `<h1>${wkEsc(this.title(page))}</h1><p class="note">${wkEsc(this.t("wk_success_in_crm"))}</p>`;
     if (page === "hr_commission") return this.c.commission ? this.c.commission(page) : `<h1>${wkEsc(this.title(page))}</h1><p class="note">${wkEsc(this.t("wk_commission_in_crm"))}</p>`;

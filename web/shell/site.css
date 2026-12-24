@@ -394,3 +394,28 @@
 .ws-brcard p { margin: 0; }
 .ws-brmark { display: flex; align-items: center; justify-content: center; min-block-size: 120px; padding: 1rem; border-radius: var(--radius-card); background: var(--bg-subtle); color: var(--text-primary); }
 .ws-brmark svg, .ws-brmark img { max-inline-size: 220px; max-block-size: 88px; inline-size: auto; block-size: auto; }
+/* The plan finder on the Pricing page: ticks, plan level, the lowest price with its parts, always labelled a suggestion. */
+.ws-pfout h3 { margin: 0; font: 700 18px var(--font-heading); color: var(--text-primary); }
+.ws-pfrow { grid-template-columns: 1fr auto auto; }
+.ws-pfrow a { display: inline-block; padding-block: 11px; min-block-size: 44px; color: var(--brand-ink); font-weight: 600; }
+[data-columns="1"] .ws-pfrow { grid-template-columns: 1fr auto auto; }
+.ws-pfnone, .ws-pfnote, .ws-pfextra { margin: 0; color: var(--text-secondary); font-size: 14px; }
+/* The product question box on the questions page. */
+.ws-ask { margin-block-start: 24px; } .ws-ask h2 { margin: 0 0 12px; font: 700 20px var(--font-heading); color: var(--text-primary); }
+.ws-ask .ws-pfnote { margin-block-start: 12px; } .ws-ask .bl-answer > p { color: var(--text-primary); } .ws-ask .ws-solcards { margin-block-start: 8px; }
+[data-columns="1"] .ws-apiprices td:empty { display: none; }
+.ws-apiprices .ws-ptable + .ws-pfnote { margin-block-start: 14px; } .ws-apiprices .ws-lead { margin-block: 4px 14px; }
+/* The Track box, and the main action that stays at the bottom of a phone once the first section is scrolled past. */
+.ws-track { margin-block-start: 0; } .ws-track > p { margin: 0 0 12px; color: var(--text-secondary); } .ws-track h2 { margin-block-end: 4px; }
+.ws-track .lf-msg { margin-block-start: 12px; } .ws-panel .lf-msg p { color: var(--text-primary); } .ws-track .bl-answer .ws-addr { margin: 0 0 12px; }
+.ws-tkhelp { margin: 16px 0 8px; padding-inline-start: 20px; display: grid; gap: 8px; color: var(--text-primary); }
+.ws-stick { display: none; }
+[data-columns="1"] .ws-stick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; position: sticky; inset-block-end: 0; z-index: 4; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--bg-surface); border-block-start: 1px solid var(--border-subtle); }
+[data-columns="1"] .ws-stick > a, [data-columns="1"] .ws-stick > button { flex: 1 1 auto; }
+.ws-stack > .ws-wrap { display: grid; gap: 24px; }
+/* The ad policy's three lists, and Will It Work?: what the device has, then each service with its answer. */
+.ws-pocols { columns: 3 280px; column-gap: 24px; } .ws-pocols > .ws-panel { break-inside: avoid; margin-block-end: 24px; } .ws-pocols h2 { margin: 0; font: 700 20px var(--font-heading); }
+.ws-wrap > h2.ws-wkh { margin: 0 0 10px; font: 700 18px var(--font-heading); color: var(--text-primary); }
+.ws-wkrow h3 { margin: 0; font: 700 18px var(--font-heading); } .ws-wkrow h3 > a { display: inline-block; padding-block: 11px; min-block-size: 44px; color: var(--brand-ink); } .ws-wkrow p { margin: 0; }
+.ws-panel p.ws-wkok, .ws-panel p.ws-wkno { display: flex; gap: 8px; align-items: center; color: var(--text-primary); font-weight: 600; } .ws-wkrow .ic { display: inline-flex; flex: none; inline-size: 20px; block-size: 20px; } .ws-wkrow .ic svg { inline-size: 100%; block-size: 100%; } .ws-wkok .ic { color: var(--brand-ink); }
+.ws-poboxes > .ws-panel { margin-block-end: 24px; break-inside: avoid; } .ws-poboxes { columns: 2 320px; column-gap: 24px; } .ws-poboxes h2 { margin: 0 0 8px; font: 700 20px var(--font-heading); }

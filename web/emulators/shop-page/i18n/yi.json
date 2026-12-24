@@ -1,0 +1,15 @@
+{
+ "dir": "rtl",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "yi",
+ "native": "ייִדיש",
+ "source_sha256": "21338304ca4fdaf03e50d09c8f3adc44386ec13a4640a8d256e256c27dcb4c37",
+ "texts": {
+  "sh_book": "רעצעפּטן בוך",
+  "sh_headphones": "קאָפּהערער",
+  "sh_lesson": "גיטאַר לעקציע",
+  "sh_music_shop": "הויז פֿון קלאַנג",
+  "title": "קראָם זייַטל"
+ }
+}

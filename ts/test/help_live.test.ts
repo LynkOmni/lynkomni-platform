@@ -20,6 +20,15 @@ function ready(): LiveHelp {
 
 test("words, close words and scores", () => {
   assert.deepEqual(hlpWords("Can I sell if Wi-Fi is OFF?"), ["can", "sell", "off"]);      // "i", "if", "wi", "fi", "is" are under 3 letters
+  // vowel signs stay inside their word (Tamil, Bengali, Devanagari, Thai), so these languages can be searched
+  assert.deepEqual(hlpWords("இணையமின்றி விற்பனை"), ["இணையமின்றி", "விற்பனை"]);
+  assert.deepEqual(hlpWords("ইন্টারনেট ছাড়া বিক্রি"), ["ইন্টারনেট", "ছাড়া", "বিক্রি"]);
+  assert.equal(hlpClose("விற்பனை", "விற்பனைகள்"), 2);
+  // writing without spaces is split into its words, which count from 2 letters
+  assert.ok(hlpWords("ขายโดยไม่มีอินเทอร์เน็ต").includes("อินเทอร์เน็ต"));
+  assert.ok(hlpScore(hlpWords("ขายโดยไม่มีอินเทอร์เน็ต"), "ฉันขายต่อได้ไหมถ้าไม่มีอินเทอร์เน็ต") >= 3);
+  assert.ok(hlpScore(hlpWords("没有网络时销售"), "没有网络时还能继续销售吗？") >= 3);
+  assert.ok(hlpScore(hlpWords("インターネットなしで販売"), "インターネットがなくても販売を続けられますか？") >= 3);
   assert.equal(hlpClose("refund", "refund"), 3);
   assert.equal(hlpClose("refund", "refunding"), 2);
   assert.equal(hlpClose("selling", "sells"), 1);                                          // same first four letters
@@ -93,6 +102,8 @@ test("search scores and the answer, by hand", () => {
   // "offline" -> sell_offline: title 0 ("off" begins "offline": 2!) -> words: selling, when, the, internet, off: offline~off 2, times 3 = 6;
   //   summary "... selling offline ...": offline 3, times 2 = 6; body: no close word ("queued", "cash"...): 0. Total 12.
   assert.deepEqual(h.search(anyone, "offline", D, "en").map((x) => [x.id, x.score]), [["sell_offline", 12]]);
+  // "internet": only the title has the word (3, times 3 = 9), no sentence does: the summary is the answer.
+  assert.deepEqual(h.answer(anyone, "internet", D, "en"), { id: "sell_offline", title: "Selling when the internet is off", sentences: ["You can keep selling offline.", "Sales are saved on the device and sent later."] });
   assert.equal(h.answer(anyone, "printer paper", D, "en"), null);
 });
 
@@ -128,5 +139,8 @@ test("review days by kind; a new version starts in draft and a new count", () =>
   assert.equal(h.get("sell_offline")!.version, 2);
   assert.equal(h.get("sell_offline")!.state, "draft");
   assert.equal(h.answered("u1", "sell_offline"), false);
-  assert.equal(h.read("sell_offline", anyone, "2026-03-01"), null);                       // a draft is not shown
+  // the draft is not shown: readers keep version 1 until version 2 is published (Johnny's HLP-02), and it still comes up for review
+  assert.equal(h.read("sell_offline", anyone, "2026-03-01")!.version, 1);
+  assert.equal(h.answered("u1", "sell_offline", "2026-03-01"), true);
+  assert.deepEqual(h.reviewDue("2027-01-02").map((x) => x.id), ["refund_card", "sell_offline"]);
 });

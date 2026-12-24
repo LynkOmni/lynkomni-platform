@@ -569,7 +569,14 @@
    "survey-page": "LynkMobile",
    "partner-hub": "LynkPC",
    "blog-desk": "LynkPC",
-   "status-page": "LynkMobile"
+   "status-page": "LynkMobile",
+   "help-center": "LynkMobile",
+   "map-app": "LynkMobile",
+   "support-page": "LynkMobile",
+   "safety-page": "LynkMobile",
+   "pay-page": "LynkMobile",
+   "support-desk": "LynkPC",
+   "shop-page": "LynkMobile"
   }
  },
  "shapes": {

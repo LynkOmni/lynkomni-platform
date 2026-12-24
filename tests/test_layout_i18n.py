@@ -7,7 +7,7 @@ import json
 from tests.staff_pin import sign_in
 import re, os, unittest
 from services import translation
-from tests.phone_sample import choose_and_type_who, fill_phone, pass_age, sign_in_business
+from tests.phone_sample import choose_and_type_who, fill_phone, pass_age, sign_in_business, seller_desk
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALL_LANGS = list(translation.languages()) + ["xx", "xx-rtl"]
@@ -36,8 +36,8 @@ OVERFLOW = """() => {
     const scrolls = /(auto|scroll)/.test(cs.overflowX) || cs.textOverflow === 'ellipsis';
     if (!scrolls && el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0) bad.push((el.className || el.tagName) + ': ' + (el.textContent || '').trim().slice(0, 40));
     const r = el.getBoundingClientRect(), b = d.getBoundingClientRect();
-    // .tabs and LynkAcc's wide registers (.acl-scroll) scroll sideways inside their own box, which is itself checked here
-    if (r.width && (r.left < b.left - 1 || r.right > b.right + 1) && !el.closest('.tabs') && !(el.parentElement && el.parentElement.closest('.acl-scroll'))) bad.push('outside screen: ' + (el.className || el.tagName));
+    // .tabs, LynkAcc's wide registers (.acl-scroll) and a chat's action row (.tactions, v0.286.0) scroll sideways inside their own box, which is itself checked here
+    if (r.width && (r.left < b.left - 1 || r.right > b.right + 1) && !el.closest('.tabs') && !(el.parentElement && el.parentElement.closest('.acl-scroll')) && !(el.parentElement && el.parentElement.closest('.tactions'))) bad.push('outside screen: ' + (el.className || el.tagName));
   }
   return [...new Set(bad)];
 }"""
@@ -59,7 +59,7 @@ SIZE = "() => { const r = document.querySelector('#device').getBoundingClientRec
 
 
 VIEW_OF = {"computer": "computer.pointer", "tablet": "tablet.touch", "phone": "phone.touch"}   # browser-frame test views (DEVICE 48.17)
-SHELL_PANELS = ("first", "search", "help", "account", "sync")
+SHELL_PANELS = ("first", "search", "help", "explain", "article", "account", "sync")
 
 
 def shell_parts(pg, check):
@@ -210,6 +210,7 @@ class PhoneLayout(DarkPass, unittest.TestCase):
                 pg.evaluate(f"__go('{sid}')"); check(f"office {sid}")
             for sid in WORK_PAGE_IDS:
                 pg.evaluate(f"__go('{sid}')"); check(f"work {sid}")
+        seller_desk(pg, check)
         pg.evaluate("__go('pay')"); pg.click('[data-act="way:mobile_money"]'); fill_phone(pg, "#momoIn"); check("mobile money")
         pg.click('.top [data-act="view:pay"]'); pg.click('[data-act="view:split"]'); check("split payment")
         pg.click('.top [data-act="view:pay"]'); pg.click('[data-act="way:credit"]'); check("credit")
@@ -313,7 +314,7 @@ class ShellLayout(DarkPass, unittest.TestCase):
 class AccountLayout(DarkPass, unittest.TestCase):
     """LynkOmni Account (build section 2): sign-in, the ten sign-up steps, the Can't sign in? hub, every account page, the
     step-up sheet and the shell's overlays, at computer, tablet and phone size, in every language."""
-    PAGES = ["overview", "profile", "security", "businesses", "orders", "transactions", "wallet", "billing", "memberships", "privacy", "notifications", "messages", "support", "assist", "payslips", "invoices", "buyers", "payments", "start", "me", "scan", "pay"]
+    PAGES = ["overview", "profile", "security", "businesses", "orders", "transactions", "wallet", "billing", "memberships", "privacy", "notifications", "messages", "support", "assist", "payslips", "invoices", "buyers", "payments", "start", "me", "scan", "pay", "saved"]
 
     def walk(self, pg, lang="en"):
         found = {}
@@ -331,6 +332,11 @@ class AccountLayout(DarkPass, unittest.TestCase):
         pg.click('[data-act="pc:sendmasked"]'); pg.click('[data-act="pc:stop"]'); pg.click('[data-act="pc:mute:hour"]'); check("chat sent hidden")
         pg.click('.ch-more >> nth=0'); check("chat message details"); pg.click('[data-act="pc:closedetails"]')
         pg.click('[data-act="pc:back"]'); pg.click('[data-act="pc:open:support"]'); check("chat with LynkSupport")
+        # section 7: Saved posts (ts/src/savedposts.ts): save two, read a corrected and a moved copy, then the list offline
+        pg.click('#stateButtons button[data-state="saved"]'); pg.click('[data-act^="sp:save:"] >> nth=0'); pg.click('[data-act^="sp:save:"] >> nth=0'); check("saved posts two")
+        pg.click('[data-act^="sp:open:"] >> nth=0'); check("saved post corrected"); pg.click('[data-act="sp:back"]')
+        pg.click('[data-act^="sp:open:"] >> nth=1'); check("saved post moved"); pg.click('[data-act="sp:back"]'); check("saved posts with notes")
+        pg.click('[data-act^="sp:remove:"] >> nth=0'); pg.click('[data-act^="sp:remove:"] >> nth=0'); check("saved posts emptied")
         # section 4C points 3 and 5: the shared sign-up, sign-in and Can't sign in? part (ts/src/waysview.ts)
         # OUTSIDE SIGN-IN UPDATE 101: the start choice, the provider's page (sample), Check your details
         pg.click('#stateButtons button[data-state="signup"]'); check("signup start")
@@ -443,13 +449,25 @@ DEVICES = {
     "rider-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "motion-driver-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "guard-gate-post": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "guard-patrol-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "motion-map": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "motion-tracker-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "sentry-control-room": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "motion-dispatch-desk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "stock-scanner": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "button-phone": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "vcard-card": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "mesh-relay": (["#screenA", "#screenB"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "owner-web": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "track-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
+    "pay-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),            # build section 7 (blueprint 67.9, 67.10)
     "status-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 6
+    "shop-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),            # build section 7 (blueprint 104)
+    "help-center": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 6
+    "map-app": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),              # MAP
+    "support-page": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),         # build section 6
+    "safety-page":  (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),         # build section 6
+    "support-desk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),       # build section 6: the support team's desk
     "lynk-kiosk": (["#screen"], '[data-ctl="lang"]', '[data-ctl="dark"]'),          # build section 3B
     "lynk-dscreen": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),
     "lynk-cdisplay": (["#screen", "#till"], '[data-ctl="lang"]', '[data-ctl="dark"]'),

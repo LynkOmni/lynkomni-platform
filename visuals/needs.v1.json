@@ -261,7 +261,7 @@
     "contrast-dark"
    ],
    "alt": "An invoice page with lines of text and a round tick badge",
-   "purpose": "Empty state, feature header and onboarding for LynkCheckout",
+   "purpose": "Empty state, feature header and onboarding for LynkCart",
    "used_in": [
     "empty-state",
     "feature-header",
@@ -1688,6 +1688,26 @@
    "budget_kb": 12
   },
   {
+   "id": "product-check",
+   "kind": "illustration",
+   "scene": "check",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark",
+    "contrast-light",
+    "contrast-dark"
+   ],
+   "alt": "A document with a square code and a round seal with a tick, beside a phone scanning it",
+   "purpose": "Empty state, feature header and onboarding for LynkCheck",
+   "used_in": [
+    "empty-state",
+    "feature-header",
+    "onboarding"
+   ],
+   "budget_kb": 12
+  },
+  {
    "id": "product-hr",
    "kind": "illustration",
    "scene": "hr",
@@ -1861,6 +1881,26 @@
    "used_in": [
     "website",
     "blog-desk"
+   ],
+   "budget_kb": 12
+  },
+  {
+   "id": "product-map",
+   "kind": "illustration",
+   "scene": "map",
+   "accent": "brand",
+   "themes": [
+    "light",
+    "dark",
+    "contrast-light",
+    "contrast-dark"
+   ],
+   "alt": "A map with roads and a river, a violet route from a round start to a pin, and a small compass",
+   "purpose": "Empty state, feature header and onboarding for LynkMap",
+   "used_in": [
+    "empty-state",
+    "feature-header",
+    "onboarding"
    ],
    "budget_kb": 12
   }

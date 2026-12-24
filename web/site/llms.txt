@@ -11,6 +11,7 @@ LynkOmni is made by CruxOmni Group. Money is held only by licensed partners, nev
 - [LynkAcademy: Courses & training](https://lynkomni.com/academy)
 - [LynkAcc: Accounting](https://lynkomni.com/accounting)
 - [Advertise on LynkOmni](https://lynkomni.com/ads)
+- [What may be advertised here](https://lynkomni.com/ads/policy)
 - [Become a LynkOmni agent](https://lynkomni.com/agents)
 - [LynkStat: Analytics](https://lynkomni.com/analytics)
 - [LynkAssist: AI assistant](https://lynkomni.com/assistant)
@@ -23,6 +24,7 @@ LynkOmni is made by CruxOmni Group. Money is held only by licensed partners, nev
 - [Careers at LynkOmni](https://lynkomni.com/careers)
 - [LynkCCTV: Security cameras](https://lynkomni.com/cctv)
 - [LynkChat: Business chat](https://lynkomni.com/chat)
+- [LynkCheck: Check](https://lynkomni.com/check)
 - [Contact LynkOmni](https://lynkomni.com/contact)
 - [LynkCRM: Customers](https://lynkomni.com/crm)
 - [LynkDev: Developer platform](https://lynkomni.com/developers)
@@ -41,6 +43,7 @@ LynkOmni is made by CruxOmni Group. Money is held only by licensed partners, nev
 - [LynkGate: Gate](https://lynkomni.com/gate)
 - [LynkGuard: Vehicle & asset protection](https://lynkomni.com/guard)
 - [Use the hardware you already have](https://lynkomni.com/hardware)
+- [Use the device you already have](https://lynkomni.com/hardware/check)
 - [How LynkOmni works](https://lynkomni.com/how-it-works)
 - [LynkHR: Staff management](https://lynkomni.com/hr)
 - [LynkOmni for investors](https://lynkomni.com/investors)
@@ -48,7 +51,10 @@ LynkOmni is made by CruxOmni Group. Money is held only by licensed partners, nev
 - [LynkJobs: Jobs & hiring](https://lynkomni.com/jobs)
 - [LynkOmni: Cookies](https://lynkomni.com/legal/cookies)
 - [LynkRewards: Loyalty](https://lynkomni.com/loyalty)
+- [LynkMap: Maps & directions](https://lynkomni.com/map)
 - [LynkGrow: Marketing](https://lynkomni.com/marketing)
+- [LynkMarket: every shop and seller in one place](https://lynkomni.com/marketplace)
+- [Delivery you can follow to the door](https://lynkomni.com/marketplace/delivery)
 - [LynkMotion: Everyday tracking](https://lynkomni.com/motion)
 - [LynkMotion Air: Everyday tracking](https://lynkomni.com/motion/air)
 - [LynkMotion Land: Everyday tracking](https://lynkomni.com/motion/land)
@@ -71,8 +77,11 @@ LynkOmni is made by CruxOmni Group. Money is held only by licensed partners, nev
 - [LynkOmni solutions for every kind of customer](https://lynkomni.com/solutions)
 - [LynkOmni for companies](https://lynkomni.com/solutions/companies)
 - [LynkOmni for individuals and freelancers](https://lynkomni.com/solutions/individuals)
+- [LynkOmni for large organisations](https://lynkomni.com/solutions/large-organisations)
 - [LynkOmni for merchants and retail](https://lynkomni.com/solutions/merchants)
 - [LynkOmni for organisations and non-profits](https://lynkomni.com/solutions/organisations)
+- [LynkOmni for public bodies](https://lynkomni.com/solutions/public-bodies)
+- [LynkOmni for schools and colleges](https://lynkomni.com/solutions/schools)
 - [LynkOmni for suppliers](https://lynkomni.com/solutions/suppliers)
 - [Start with LynkOmni for free](https://lynkomni.com/start)
 - [LynkStock: Inventory](https://lynkomni.com/stock)
@@ -100,6 +109,7 @@ LynkOmni is made by CruxOmni Group. Money is held only by licensed partners, nev
 - LynkCCTV (Security cameras): Watch, record and search every camera on every site in one place.
 - LynkCDisplay (Small screen above a counter)
 - LynkChat (Business chat): Chat with your customers and your team in one inbox.
+- LynkCheck (Check): Check people, businesses, documents, tickets and products in one place.
 - LynkCrest (Credit card): A credit line from a licensed lender.
 - LynkCRM (Customers): Keep track of your customers, deals and follow-ups.
 - LynkDev (Developer platform): Build apps that work with LynkOmni, with open APIs and tools.
@@ -124,6 +134,7 @@ LynkOmni is made by CruxOmni Group. Money is held only by licensed partners, nev
 - LynkJobs (Jobs & hiring): Post jobs, find work and hire people.
 - LynkKiosk (Self-service kiosk)
 - LynkLetter (Newsletter): Product updates, tips and LynkOmni news by email, only when you ask.
+- LynkMap (Maps & directions): Find places, get directions and draw delivery areas, also without internet.
 - LynkMarket (Marketplace): Find and buy from every Storefront: shops, sellers and suppliers in one place.
 - LynkMesh (Offline relay): Passes sales between nearby devices when there is no internet.
 - LynkMobile (Phone)

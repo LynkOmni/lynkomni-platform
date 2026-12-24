@@ -1211,6 +1211,30 @@
    "side": "external"
   },
   {
+   "address": "/check",
+   "side": "internal"
+  },
+  {
+   "address": "/external/check",
+   "side": "external"
+  },
+  {
+   "address": "/map",
+   "side": "internal"
+  },
+  {
+   "address": "/external/map",
+   "side": "external"
+  },
+  {
+   "address": "/guard/rounds",
+   "side": "internal"
+  },
+  {
+   "address": "/external/business/orders",
+   "side": "external"
+  },
+  {
    "address": "/",
    "side": "internal"
   },
@@ -2499,6 +2523,30 @@
   {
    "path": "/external/motion/checks/new",
    "kind": "mirrored"
+  },
+  {
+   "path": "/check",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/check",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/map",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/external/map",
+   "kind": "mirrored"
+  },
+  {
+   "path": "/guard/rounds",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/external/business/orders",
+   "kind": "storefront_only"
   }
  ],
  "twins": [
@@ -2925,6 +2973,14 @@
   {
    "workspace": "/motion/checks/new",
    "storefront": "/external/motion/checks/new"
+  },
+  {
+   "workspace": "/check",
+   "storefront": "/external/check"
+  },
+  {
+   "workspace": "/map",
+   "storefront": "/external/map"
   }
  ]
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "93ac77e69fe1f55a89f3870f71cac56af944302a8ea58cf74af233e0d9a315ab",
+ "source_sha256": "6ad37e424bf99faf1faf80019ae139e0a1b526fc90bbb438de52d40830bea7f3",
  "texts": {
   "bp_agree": "{n}. मैं सहमत हूँ",
   "bp_alert": "सुरक्षा अलर्ट इंतज़ार में है। पढ़ने के लिए संदेश खोलें।",
@@ -22,6 +22,7 @@
   "bp_enter_pin": "अपना PIN डालें:",
   "bp_handed": "कोई व्यक्ति आपको कॉल या संदेश करेगा। आपका केस नंबर {case} है।",
   "bp_help": "{n}. मदद",
+  "bp_help_articles": "{n}. सहायता लेख",
   "bp_help_link": "{n}. मुझे लिंक भेजें",
   "bp_help_person": "{n}. किसी व्यक्ति से बात करें",
   "bp_help_pin_help": "{n}. मैं अपना PIN भूल गया",

@@ -2628,7 +2628,7 @@
     "visual": "state-coming-soon",
     "message": "Coming to your country soon."
    },
-   "notes": "SERVICES UPDATE 67.8 and 67.18: LynkMPay and LynkCheckout; the lender alone decides; LynkOmni never lends or holds money.",
+   "notes": "SERVICES UPDATE 67.8 and 67.18: LynkMPay and LynkCart; the lender alone decides; LynkOmni never lends or holds money.",
    "integrate": [
     "Sign the agreement through the Partner Hub and get sandbox credentials",
     "Write the real adapter next to the sandbox one behind the same interface",
@@ -3486,6 +3486,88 @@
     "Set status to contract_signed, then the country switches on by itself"
    ],
    "who_pays": "user"
+  },
+  {
+   "id": "tax_filing",
+   "name": "Tax return filing (tax authority connection)",
+   "kind": "tax_filing",
+   "used_by": [
+    "tax_filing"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.tax_filing_partners:TaxFiling",
+   "sandbox": "services.tax_filing_partners:SandboxTaxFiling",
+   "needed_from_provider": [
+    "the tax authority's own filing connection per country, or a certified filing partner that covers it",
+    "the return's format and box list for each tax, confirmed in writing with the local accountant",
+    "test and live credentials, and the taxpayer's own authorisation where the authority asks for one",
+    "signed notices when a return is accepted, confirmed with its receipt, or refused with the reason",
+    "the fee per filed return, shown to the business first or inside its plan"
+   ],
+   "placeholders": [
+    {
+     "file": "services/tax_filing_partners.py",
+     "token": "SandboxTaxFiling"
+    },
+    {
+     "file": "ts/src/taxreturnlive.ts",
+     "token": "SandboxTaxFiling"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "Enterprise step 11 (ERP-12B, TAX-003): returns are prepared, agreed with the books, reviewed and printed everywhere meanwhile; the business files them itself and may record the authority's reference, always shown as recorded by the business. Only a person files, and only the authority's answer, written by the cloud, moves a filed return on. LynkOmni never claims a return was accepted before the authority answers.",
+   "integrate": [
+    "Sign the agreement through the Partner Hub and get sandbox credentials",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "user"
+  },
+  {
+   "id": "mail_calendar",
+   "name": "Email and calendar connection (a person's own mailbox and calendar)",
+   "kind": "productivity",
+   "used_by": [
+    "mail_calendar"
+   ],
+   "countries": "all",
+   "status": "sandbox",
+   "interface": "services.mail_calendar_partners:MailCalendar",
+   "sandbox": "services.mail_calendar_partners:SandboxMailCalendar",
+   "needed_from_provider": [
+    "a registered application at each email and calendar provider, with separate consent for email and for calendar",
+    "the provider's own review for reading email (security assessment where it asks for one)",
+    "read access to meetings and email headers only: id, change number, subject, time and who took part, never the message or attachments",
+    "write access to the person's own calendar for their tasks and planned meetings",
+    "signed notices when consent is given, refused or withdrawn at the provider"
+   ],
+   "placeholders": [
+    {
+     "file": "services/mail_calendar_partners.py",
+     "token": "SandboxMailCalendar"
+    },
+    {
+     "file": "ts/src/dealroomlive.ts",
+     "token": "SandboxMailCalendar"
+    }
+   ],
+   "when_off": {
+    "visual": "state-coming-soon",
+    "message": "Coming to your country soon."
+   },
+   "notes": "Enterprise step 11 (CRM-03B, COL-001): notes, mentions, tasks and meetings planned in the deal room work everywhere meanwhile. Each person connects only their own mailbox and calendar; LynkOmni never sees a password and keeps only the provider's consent reference.",
+   "integrate": [
+    "Register the application at each provider and pass its review",
+    "Write the real adapter next to the sandbox one behind the same interface",
+    "Run the shared tests against both adapters",
+    "Set status to contract_signed, then the country switches on by itself"
+   ],
+   "who_pays": "none"
   }
  ],
  "later": [
@@ -4172,6 +4254,16 @@
    "placeholders": [],
    "done_when": "Checked at every language wave and every section lock until the whole LynkOmni build is finished (section 14): the profile doc and the assembled profile state the count from tools/blueprint_numbers.py, and once CruxOmni Group is registered the founding year, founder and the leadership page are added (owner, 22 December 2026).",
    "blocks_note": "/about/leadership"
+  },
+  {
+   "id": "picture_search_real_photos",
+   "name": "Search with a picture tried on real photos",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "No shop has real product photos on LynkOmni yet; the likeness is proven on drawn pictures only (168 of 168 found first).",
+   "done_when": "At least 500 real photos of real items, with the shops' and photographers' yes, find their own item among the first six at least nine times in ten; if not, a stronger likeness that runs on LynkOmni's own servers takes its place behind core/picture_look.py.",
+   "placeholders": [],
+   "blocks_note": "saying anywhere how well search with a picture works"
   },
   {
    "id": "position_store_keys",

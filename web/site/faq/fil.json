@@ -1,0 +1,239 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "fil",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Ano ang LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tinutulungan ka ng LynkOmni na patakbuhin ang negosyo, pera at buhay mo, lahat mula sa iisang app, online o offline."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Puwede ba akong patuloy na magbenta nang walang internet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oo. Ligtas na sine-save ang mga benta sa device at ipinapadala agad pagbalik ng koneksyon."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ano ang ibig sabihin ng nakapila, naipadala, natanggap, nakumpirma at nabigo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Iyon ang limang estado ng anumang ipinapadala mo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hawak ba ng LynkOmni ang pera ko?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hindi. Mga lisensyadong partner ang humahawak at naglilipat ng pera, hindi kailanman ang LynkOmni."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ano ang itinatago ng LynkOmni sa device ko?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Iyon lang nagpapanatili sa iyong naka-sign in, ang sarili mong mga pinili at ang gawaing hindi mo pa naipapadala."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bakit hinihingi ng LynkOmni ang legal kong pangalan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kailangang malaman ng batas at ng mga lisensyadong partner kung kanino ang isang account. Ang display name at username mo lang ang nakikita ng iba."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Puwede ba akong magpatuloy gamit ang Google, Microsoft o Apple?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oo. Kinukumpirma mo pa rin ang numero ng telepono mo gamit ang sarili nitong code at pumipili ka ng sarili mong username."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hindi ako makapag-sign in. Ano ang magagawa ko?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Piliin ang Hindi makapag-sign in? sa screen ng pagpasok. Ipinapakita nito ang mga paraan ng pagbalik na itinakda mo, pinakamatibay muna."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ano ang LynkOmni Lite?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ang parehong app, inihahatid nang mas magaan para sa mga teleponong maliit ang espasyo o mahina ang koneksyon."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ano ang ibig sabihin ng mga pangalang Lynk?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ipinapakita ang bawat pangalang Lynk kasama ang simpleng salitang nagsasabi kung ano ang ginagawa nito."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano ako mag-uulat ng problema o ng bagay na hindi ligtas?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Gamitin ang I-report sa listing, tindahan, mensahe o profile. May sariling reference ang ulat mo at masusundan mo ang estado nito."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano ko malalaman kung may problema ang isang serbisyo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buksan ang status.lynkomni.com. Ipinapakita nito ang bawat serbisyo para sa bansa mo at kung ano ang gumagana pa."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano ako makakausap ng tao?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Magbukas ng tanong dito at piliin ang Kailangan ko pa ng tulong. Kasama mong mapupunta ang itinanong mo at ang binasa mo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano ako makikipagkita nang ligtas sa bumibili o nagbebenta?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Magkita sa mataong pampublikong lugar habang maliwanag, at suriin ang gamit bago magbayad."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano ko makikilala ang pekeng trabaho?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hindi ka kailanman hihingan ng bayad ng tunay na employer para matanggap sa trabaho."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano ako ligtas na uupa ng bahay?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tingnan ang bahay at alamin kung sino ang may-ari bago magbayad ng anuman."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano ko makokontrol ang pagtaya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Bago magsimula, magpasya kung gaano karaming pera at oras ang kaya mong mawala, at tumigil kapag naabot mo ito."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nasaan ang pera ko?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buksan ang Pagsubaybay. Ipinapakita nito kung anong hakbang na ang bayad o palitan mo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Madadala ko ba ang mga rekord ko mula sa ibang sistema?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oo. Magpadala ng file, at ipapakita ng ulat kung ano ang aayusin bago may ma-save."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "May makakakita ba kung paano ako bumoto?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Wala. Ikinakandado ang pinili mo sa sarili mong device bago ito ipadala."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Maaari bang muling tingnan ng isang tao ang desisyon tungkol sa akin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oo. Sasagutin ka ng taong walang bahagi sa desisyon."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Bakit ako nakakakita ng mga ad?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tumutulong ang mga ad na bayaran ang libreng plan. Walang ad sa mga bayad na plan."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Sino ang makakakita kung nasaan ako?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ang mga taong binabahaginan mo lang, sa tagal na pinili mo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano ako maglilibre ng espasyo sa telepono?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Buksan ang Storage sa app at alisin ang mga serbisyong hindi mo ginagamit."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Galing ba talaga sa LynkOmni ang email na ito?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hindi kailanman hinihingi ng LynkOmni ang password, PIN o mga code mo sa mensahe."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Paano gumagana ang LynkAssist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sumasagot ito mula sa sariling tulong ng LynkOmni at sa mga rekord mo, at sinasabi kung gaano ito katiyak."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hindi pumasa ang isang pagsusuri tungkol sa akin. Ano ang magagawa ko?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Makikita mo kung ano ang hindi pumasa, bakit, at paano ito aayusin."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kailan binabayaran ang panalong taya?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kapag kinumpirma ng kompanya ng pustahan ang tiket. Babayaran ka ng tindahan nang isang beses."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "May gumagamit ng pangalan o ID ko. Ano ang gagawin ko?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Iulat ito sa pahina ng kaligtasan. Kung may nakapasok sa account mo, i-lock ito."
+   }
+  }
+ ]
+}

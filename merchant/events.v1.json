@@ -759,6 +759,280 @@
     "by_automation"
    ],
    "note": "A donor's receipt was sent: donor_receipt only where the country's rule is confirmed, otherwise payment_receipt; never a tax receipt."
+  },
+  "DealMentioned": {
+   "written_by": "cloud",
+   "payload": [
+    "deal",
+    "note",
+    "mentioned"
+   ],
+   "note": "A note in a deal's room mentions people of the deal team: each is told once. References only, never the note's words, a name or a contact."
+  },
+  "RoadReported": {
+   "written_by": "cloud",
+   "payload": [
+    "road",
+    "kind",
+    "state"
+   ],
+   "note": "Two people or a checker say a road on LynkMap is closed or slow (catalog/map.v1.json reports). Never who said it."
+  },
+  "MapCorrectionSent": {
+   "written_by": "cloud",
+   "payload": [
+    "fix_id",
+    "kind",
+    "held"
+   ],
+   "note": "A correction to LynkMap waits for a person who did not send it. Never the words or who sent it."
+  },
+  "PlaceNameChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "change_id",
+    "place_ref",
+    "kind"
+   ],
+   "note": "A checked new name of a place reached its day (catalog/map.v1.json names). Never the name itself; the map gives it."
+  },
+  "MarketPaymentAsked": {
+   "written_by": "cloud",
+   "payload": [
+    "regular_id",
+    "state",
+    "order_id",
+    "payment_id",
+    "amount",
+    "currency"
+   ],
+   "note": "A LynkMarket buyer's payment was sent to the provider; nothing is paid until its answer."
+  },
+  "MarketOrderPlaced": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "order_id",
+    "way",
+    "pay",
+    "total",
+    "currency",
+    "lines"
+   ],
+   "note": "An order reached the shop: paid (the provider confirmed) or to be paid in cash. Never the buyer, a contact or an address."
+  },
+  "MarketOrderMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "order_id",
+    "to",
+    "reason"
+   ],
+   "note": "An order took its next step or ended, with the shop's reason where it gave one."
+  },
+  "MarketOrderReceived": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "order_id",
+    "currency",
+    "cash",
+    "cash_owed_to_shop",
+    "delivery_share"
+   ],
+   "note": "The order was handed over on the buyer's own code. Cash taken by a matched rider is owed to the shop; the delivery share is part of the delivery fee."
+  },
+  "MarketRefundDue": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "refund_id",
+    "order_id",
+    "amount",
+    "currency",
+    "reason"
+   ],
+   "note": "A paid order ended without being handed over: all of it is owed back."
+  },
+  "MarketRefundAsked": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "refund_id",
+    "order_id",
+    "payment_id",
+    "amount",
+    "currency"
+   ],
+   "note": "The provider was asked to return what is owed."
+  },
+  "MarketRefundAnswered": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "refund_id",
+    "order_id",
+    "payment_id",
+    "returned"
+   ],
+   "note": "The provider's answer on a refund; one that failed is still owed."
+  },
+  "MarketItemBack": {
+   "written_by": "cloud",
+   "payload": [
+    "listing",
+    "price",
+    "currency"
+   ],
+   "note": "An item people asked about is back in stock and each was told once. Never who asked."
+  },
+  "MarketPriceDropped": {
+   "written_by": "cloud",
+   "payload": [
+    "listing",
+    "price",
+    "currency"
+   ],
+   "note": "The price of an item people asked about is lower and each was told once for it. Never who asked."
+  },
+  "MarketProblemReported": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "problem_id",
+    "order_id",
+    "kind",
+    "want"
+   ],
+   "note": "A buyer said something is wrong with an order. The words stay with the problem, never here."
+  },
+  "MarketProblemMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "problem_id",
+    "order_id",
+    "to",
+    "by",
+    "outcome"
+   ],
+   "note": "The shop answered, LynkSupport took it over, or it was settled."
+  },
+  "MarketBackDue": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "refund_id",
+    "order_id",
+    "back_id",
+    "amount",
+    "currency",
+    "why",
+    "by_hand",
+    "delivery_share"
+   ],
+   "note": "Money is owed back on an order the buyer received; delivery_share is what LynkOmni still keeps of its delivery."
+  },
+  "MarketCashBackConfirmed": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "refund_id",
+    "order_id",
+    "back_id"
+   ],
+   "note": "The buyer says the cash came back."
+  },
+  "MarketReturnMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "return_id",
+    "order_id",
+    "to",
+    "reason"
+   ],
+   "note": "An item going back took its next step."
+  },
+  "MarketReviewPublished": {
+   "written_by": "cloud",
+   "payload": [
+    "review_id",
+    "listing",
+    "stars"
+   ],
+   "note": "A review by a person who received the item. Never who wrote it."
+  },
+  "MarketReviewAnswered": {
+   "written_by": "cloud",
+   "payload": [
+    "review_id",
+    "listing"
+   ],
+   "note": "The shop answered a review, once."
+  },
+  "MarketReviewPictureAdded": {
+   "written_by": "cloud",
+   "payload": [
+    "review_id",
+    "picture_id",
+    "result"
+   ],
+   "note": "A buyer added a picture to their own review; result is shown or held. Never the picture or who added it."
+  },
+  "MarketReviewPictureRemoved": {
+   "written_by": "cloud",
+   "payload": [
+    "review_id",
+    "picture_id"
+   ],
+   "note": "A buyer took a picture out of their own review."
+  },
+  "MarketReviewPictureReported": {
+   "written_by": "cloud",
+   "payload": [
+    "review_id",
+    "picture_id",
+    "reason"
+   ],
+   "note": "Someone reported a picture in a review. Never who reported it."
+  },
+  "MarketReviewRemoved": {
+   "written_by": "cloud",
+   "payload": [
+    "review_id",
+    "listing",
+    "reason"
+   ],
+   "note": "A person at LynkOmni removed a review for a stated reason, never for being low."
+  },
+  "MarketRegularChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "regular_id",
+    "state"
+   ],
+   "note": "A regular order started, waits for the payment partner, or stopped. Never whose it is."
+  },
+  "MarketInstructionAsked": {
+   "written_by": "cloud",
+   "payload": [
+    "regular_id",
+    "payment_id",
+    "most",
+    "currency",
+    "every"
+   ],
+   "note": "The payment partner is asked to hold the buyer's own instruction, capped at the most they agreed to."
+  },
+  "MarketInstructionEnded": {
+   "written_by": "cloud",
+   "payload": [
+    "regular_id",
+    "payment_id"
+   ],
+   "note": "The buyer stopped it: the payment partner ends the instruction."
   }
  }
 }

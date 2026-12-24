@@ -8,7 +8,7 @@ export type Audience = "merchant" | "customer" | "person" | "staff";
 export interface Rule { event?: string; state?: string; child?: string; step?: string; when?: Record<string, readonly unknown[]>; all_of?: { list: string; from: string; unique: string } }
 export interface Step { id: string; state: TrackState; customer: boolean; terminal?: boolean; optional?: boolean; again?: boolean; on: readonly Rule[] }
 export interface ScanRule { event: string; proof?: readonly string[] }
-export interface Kind {
+export interface Kind { contract_since?: number;
   id: string; record: string | null; key: string; note?: string; family: string; ui_section: number | string; live_progress?: boolean;
   promise?: Record<string, number>; working_time?: boolean; waits_on_customer?: readonly string[]; scan?: Record<string, ScanRule>;
   checks?: Record<string, readonly string[]>; partner_status?: Record<string, Record<string, string>>; keep_days?: number;

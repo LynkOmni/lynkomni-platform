@@ -137,7 +137,7 @@ def explain_text(text, texts=None, mode="brand_first", seen=None):
 
 
 def paper_lines(lines, texts=None, width=32):
-    """The lines a printed receipt or a document sent to a customer ends with: one "LynkCheckout: Pay links & QR" line for each
+    """The lines a printed receipt or a document sent to a customer ends with: one "LynkCart: Pay links & QR" line for each
     name it shows, wrapped to the paper's width. Nothing when it shows none."""
     out = []
     for n in dict.fromkeys(f["name"] for line in lines for f in find(line)):

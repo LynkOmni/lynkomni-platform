@@ -427,5 +427,79 @@
    "pulled",
    "pull_refused"
   ]
+ },
+ "tax_returns": {
+  "rule": "A tax return is prepared from the books, never typed. The business registers for a tax in a country with its own tax number, how often it files, the tax accounts of that registration and the boxes of its return, each box taking the net or the tax of the tax codes it names; its accountant sets these, and LynkOmni writes no country, rate, box or authority of its own. Every journal that touches a registration's tax accounts gets tax lines: by itself from the selling document or from the registration's usual code when the tax fits it exactly, otherwise by a person who names the code; lines must add up to the journal's tax on every account, to the minor unit, or they are refused. A sale without tax is coded too (exempt, zero, reverse charge or outside the tax) or marked as outside every return with a reason. A return covers one period after the other with no gap, only once the period has ended; a document dated in a period already closed joins the next return and is shown as from an earlier period. It goes for review only when every journal is coded and the tax in its lines agrees with the tax accounts account by account. A person who did not prepare it reviews it; if the books changed since, it goes back to draft. It is filed only by a person, only through the country's signed tax filing connection (ledger item tax_filing); where none is signed the business files it itself and may record the authority's reference, always shown as recorded by the business and never as filed by LynkOmni. Only the authority's answer, written by the cloud, moves a filed return on; the state only moves forward, a repeat changes nothing, and a refused return is prepared again as a new version. A closed return never changes. Settling moves the period's tax to the account owed to the authority as one journal a second person approves, once.",
+  "partner": "tax_filing",
+  "periods": [
+   "month",
+   "quarter",
+   "year"
+  ],
+  "states": [
+   "draft",
+   "in_review",
+   "approved",
+   "sent",
+   "accepted",
+   "confirmed",
+   "failed",
+   "outside"
+  ],
+  "closed": [
+   "confirmed",
+   "outside"
+  ],
+  "answers": [
+   "accepted",
+   "confirmed",
+   "failed"
+  ],
+  "takes": [
+   "net",
+   "tax"
+  ],
+  "sides": [
+   "sale",
+   "purchase"
+  ],
+  "sale_kinds": [
+   "sale",
+   "sales_invoice",
+   "credit_note"
+  ],
+  "prepare_roles": [
+   "owner",
+   "manager",
+   "accountant"
+  ],
+  "review_roles": [
+   "owner",
+   "manager",
+   "accountant"
+  ],
+  "file_roles": [
+   "owner",
+   "manager",
+   "accountant"
+  ],
+  "max_boxes": 60,
+  "log": [
+   "registered",
+   "layout",
+   "coded",
+   "uncoded",
+   "outside_tax",
+   "prepared",
+   "sent_for_review",
+   "approved",
+   "sent_back",
+   "filed",
+   "file_refused",
+   "answered",
+   "recorded_outside",
+   "prepared_again",
+   "settled"
+  ]
  }
 }

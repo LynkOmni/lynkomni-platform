@@ -1,0 +1,15 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sm",
+ "native": "Gagana Sāmoa",
+ "source_sha256": "21338304ca4fdaf03e50d09c8f3adc44386ec13a4640a8d256e256c27dcb4c37",
+ "texts": {
+  "sh_book": "Tusi o fua o meaʻai",
+  "sh_headphones": "Faʻalogo taliga",
+  "sh_lesson": "Lesona kitara",
+  "sh_music_shop": "Fale o Leo",
+  "title": "Itulau o le faleoloa"
+ }
+}

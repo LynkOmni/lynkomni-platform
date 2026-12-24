@@ -142,7 +142,7 @@ class TestImprovements(unittest.TestCase):
             self.assertGreaterEqual(len(g["names"]), 2, g["id"])
             for i in g["names"]:
                 self.assertIn(i, N.BY_ID, g["id"])
-        self.assertEqual(N.similar("LynkMotion"), ["LynkTrace", "LynkGuard", "LynkSentry"])   # LOCATION UPDATE (2026-11-26): the four location products
+        self.assertEqual(N.similar("LynkMotion"), ["LynkTrace", "LynkGuard", "LynkSentry", "LynkMap"])   # LOCATION UPDATE (2026-11-26): the four location products
 
     def test_every_plain_word_is_plain_in_every_language(self):
         for lang in LANGS:
@@ -162,9 +162,9 @@ class TestImprovements(unittest.TestCase):
                     self.assertIn(x, p[k], f"{lang}: {k}")
 
     def test_messages_and_paper_explain_each_name_once(self):
-        self.assertEqual(N.explain_text("Paid with LynkCheckout. LynkCheckout again."), "Paid with LynkCheckout (Pay links & QR). LynkCheckout again.")
-        lines = N.paper_lines(["Paid by LynkCheckout", "LynkCheckout"], width=24)
-        self.assertEqual(lines, ["LynkCheckout: Pay links", "  & QR"])
+        self.assertEqual(N.explain_text("Paid with LynkCart. LynkCart again."), "Paid with LynkCart (Pay links & QR). LynkCart again.")
+        lines = N.paper_lines(["Paid by LynkCart", "LynkCart"], width=24)
+        self.assertEqual(lines, ["LynkCart: Pay links & QR"])
         self.assertTrue(all(len(l) <= 24 for l in lines))
         self.assertEqual(N.paper_lines(["Thank you"]), [])
 
@@ -177,6 +177,7 @@ class TestImprovements(unittest.TestCase):
     def test_every_api_belongs_to_a_name(self):
         with open(os.path.join(ROOT, "catalog", "apis.v1.json"), encoding="utf-8") as f:
             for a in json.load(f)["apis"]:
+                if a.get("family") == "storefront": self.assertIn("LynkMarket", N.BY_NAME); continue     # a service with no price of its own
                 if a.get("family") != "platform":   # platform APIs are named in plain words already ("Translation API")
                     self.assertIsNotNone(N.for_family(a["family"]), a["id"])
                     self.assertEqual(N.unknown(a["name"]), [], a["id"])

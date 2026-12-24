@@ -960,6 +960,19 @@
    "receipt_printer",
    "barcode_scanner",
    "backup_power"
+  ],
+  "lynkcheck": [
+   "camera",
+   "barcode_scanner",
+   "fingerprint_reader",
+   "nfc_reader",
+   "label_printer",
+   "receipt_printer"
+  ],
+  "lynkmap": [
+   "tag",
+   "barcode_scanner",
+   "receipt_printer"
   ]
  },
  "planned_services": {

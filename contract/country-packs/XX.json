@@ -182,5 +182,11 @@
   "regulator": null,
   "confirmed": false,
   "note": "Set per country after the lawyer's check (REMINDER item 9); unknown until then, and the strict default of catalog/storage.v1.json applies."
+ },
+ "safety": {
+  "emergency": [],
+  "confirmed": false,
+  "source": "",
+  "read": ""
  }
 }

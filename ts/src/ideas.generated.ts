@@ -351,6 +351,10 @@ export const IDEA_SERVICES: Record<string, { family: string; name: string }> = {
   "family": "lynkchat",
   "name": "LynkChat"
  },
+ "check": {
+  "family": "lynkcheck",
+  "name": "LynkCheck"
+ },
  "crm": {
   "family": "lynkcrm",
   "name": "LynkCRM"
@@ -427,6 +431,10 @@ export const IDEA_SERVICES: Record<string, { family: string; name: string }> = {
   "family": "lynkchat",
   "name": "LynkChat"
  },
+ "lynkcheck": {
+  "family": "lynkcheck",
+  "name": "LynkCheck"
+ },
  "lynkcrm": {
   "family": "lynkcrm",
   "name": "LynkCRM"
@@ -470,6 +478,10 @@ export const IDEA_SERVICES: Record<string, { family: string; name: string }> = {
  "lynkjobs": {
   "family": "lynkjobs",
   "name": "LynkJobs"
+ },
+ "lynkmap": {
+  "family": "lynkmap",
+  "name": "LynkMap"
  },
  "lynkops": {
   "family": "lynkops",
@@ -530,6 +542,10 @@ export const IDEA_SERVICES: Record<string, { family: string; name: string }> = {
  "lynkvote": {
   "family": "lynkvote",
   "name": "LynkVote"
+ },
+ "map": {
+  "family": "lynkmap",
+  "name": "LynkMap"
  },
  "marketing": {
   "family": "lynkgrow",

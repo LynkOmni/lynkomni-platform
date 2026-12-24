@@ -1,0 +1,239 @@
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "hu",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Mi a LynkOmni?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A LynkOmni segít vinni a vállalkozását, a pénzét és az életét, mindezt egyetlen alkalmazásból, online vagy offline."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Tudok tovább árulni internet nélkül?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Igen. Az eladások biztonságosan az eszközre mentődnek, és elküldésre kerülnek, amint a kapcsolat visszatér."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mit jelent a sorban áll, elküldve, elfogadva, megerősítve és sikertelen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ez az öt állapota mindennek, amit elküld."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "A LynkOmni tartja a pénzemet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nem. A pénzt engedéllyel rendelkező partnerek tartják és mozgatják, soha nem a LynkOmni."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mit tárol a LynkOmni az eszközömön?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Csak azt, ami bejelentkezve tartja, a saját beállításait és a még el nem küldött munkáját."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Miért kéri a LynkOmni a hivatalos nevemet?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A jognak és az engedéllyel rendelkező partnereknek tudniuk kell, kié egy fiók. Mindenki más csak a megjelenített nevét és a felhasználónevét látja."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Folytathatom Google-, Microsoft- vagy Apple-fiókkal?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Igen. A telefonszámát így is saját kóddal erősíti meg, és saját felhasználónevet választ."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nem tudok bejelentkezni. Mit tehetek?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Válassza a Nem tud bejelentkezni? lehetőséget a bejelentkezési képernyőn. Megmutatja az Ön által beállított visszajutási módokat, a legerősebbel kezdve."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mi a LynkOmni Lite?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ugyanaz az alkalmazás, könnyebb formában a kevés tárhellyel vagy gyenge kapcsolattal rendelkező telefonokra."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mit jelentenek a Lynk nevek?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Minden Lynk név mellett egy egyszerű szó áll, amely megmondja, mire való."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hogyan jelenthetek problémát vagy valami nem biztonságosat?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Használja a Jelentés lehetőséget a hirdetésnél, a boltnál, az üzenetnél vagy a profilnál. A bejelentése saját hivatkozási számot kap, és követheti az állapotát."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Honnan tudom, hogy egy szolgáltatásnak gondja van?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nyissa meg a status.lynkomni.com oldalt. Megmutat minden szolgáltatást az Ön országára, és azt, ami továbbra is működik."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hogyan érek el egy embert?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nyisson meg itt egy kérdést, és válassza a Még mindig elakadtam lehetőséget. Amit kérdezett és amit olvasott, Önnel együtt továbbítjuk."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hogyan találkozzam biztonságosan vevővel vagy eladóval?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nappal, forgalmas nyilvános helyen találkozzanak, és fizetés előtt nézze meg az árut."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hogyan ismerem fel az álláscsalást?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Az igazi munkáltató soha nem kér pénzt azért, hogy állást adjon."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hogyan béreljek biztonságosan lakást?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nézze meg a lakást, és ellenőrizze, kié, mielőtt bármit fizet."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hogyan tartsam kézben a fogadást?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kezdés előtt döntse el, mennyi pénzt és időt engedhet meg magának elveszíteni, és álljon meg, ha eléri."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hol a pénzem?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nyissa meg a követést. Megmutatja, hol tart a fizetése vagy a váltása."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Áthozhatom az adataimat egy másik rendszerből?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Igen. Küldjön egy fájlt, és egy jelentés mentés előtt megmutatja, mit kell javítani."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Láthatja valaki, hogyan szavaztam?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nem. A választását a saját eszköze lezárja, mielőtt elküldi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Átnézheti újra egy ember a rólam hozott döntést?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Igen. Olyan valaki válaszol, aki nem vett részt a döntésben."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Miért látok hirdetéseket?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A hirdetések segítenek fizetni az ingyenes csomagot. A fizetős csomagokban nincsenek."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Ki láthatja, hol vagyok?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Csak azok, akikkel megosztja, és csak annyi ideig, ameddig Ön választja."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hogyan szabadítsak fel helyet a telefonomon?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nyissa meg a Tárhelyet az alkalmazásban, és távolítsa el a nem használt szolgáltatásokat."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Tényleg a LynkOmni küldte ezt az e-mailt?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A LynkOmni soha nem kéri üzenetben a jelszavát, PIN-jét vagy kódjait."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Hogyan működik a LynkAssist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A LynkOmni saját súgójából és az Ön adataiból válaszol, és megmondja, mennyire biztos."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Egy rólam szóló ellenőrzés nem sikerült. Mit tehetek?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Látja, mi nem sikerült, miért, és hogyan javítható."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Mikor fizetik ki a nyertes fogadást?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Amikor a fogadócég megerősíti a szelvényt. Ekkor az üzlet egyszer fizet Önnek."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Valaki a nevemet vagy az igazolványomat használja. Mit tegyek?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Jelentse a biztonsági oldalon. Ha valaki bejutott a fiókjába, zárolja."
+   }
+  }
+ ]
+}

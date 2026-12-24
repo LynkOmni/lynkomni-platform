@@ -18,7 +18,7 @@ MT = ("free", "plus", "pro", "max")
 FAMILIES = {
  "lynkpos":      ("LynkOmni Point of Sale", "LynkPOS", MT, (0, 15, 35, 89), "merchant", True),      # PAYMENTS INTERNAL top-up 2026-11-29 (was 12, 29, 79): carries payments
  "lynkacc":      ("LynkOmni Accounting", "LynkAcc", MT, (0, 6, 19, 49), "merchant", True),       # took over LynkLedger (2026-11-07); OFFICE UPDATE top-up 2026-11-18 (was 15, 40)
- "lynkinv":      ("LynkOmni Invoicing", "LynkInv", MT, (0, 7, 19, 48), "merchant", True),        # PAYMENTS INTERNAL top-up 2026-11-29 (was 5, 15, 39);        # moved out of LynkCheckout (2026-11-07); OFFICE UPDATE top-up (was 12, 32)
+ "lynkinv":      ("LynkOmni Invoicing", "LynkInv", MT, (0, 7, 19, 48), "merchant", True),        # PAYMENTS INTERNAL top-up 2026-11-29 (was 5, 15, 39);        # moved out of LynkCart (2026-11-07); OFFICE UPDATE top-up (was 12, 32)
  "lynkcrm":      ("LynkOmni CRM", "LynkCRM", MT, (0, 6, 19, 49), "merchant", True),             # OFFICE UPDATE top-up 2026-11-18 (was 15, 40)
  "lynkstock":    ("LynkOmni Inventory and Reordering", "LynkStock", MT, (0, 3, 9, 22), "merchant", True),
  "lynkrewards":  ("LynkOmni Loyalty", "LynkRewards", MT, (0, 3, 9, 22), "merchant", True),
@@ -35,6 +35,7 @@ FAMILIES = {
  "lynkmotion_land": ("LynkOmni Motion Land", "LynkMotion Land", MT, (0, 15, 49, 149), "movement", False),   # everyday tracking: vehicles, things, workers on shift
  "lynkmotion_sea":  ("LynkOmni Motion Sea", "LynkMotion Sea", MT, (0, 19, 69, 199), "movement", False),     # vessels
  "lynkmotion_air":  ("LynkOmni Motion Air", "LynkMotion Air", MT, (0, 29, 99, 299), "movement", False),     # aircraft and drones
+ "lynkmap":      ("LynkOmni Maps", "LynkMap", MT, (0, 9, 29, 79), "movement", False),            # MAP (owner approved and locked 2026-12-24): per organisation, free for people, outside LynkSuite
  "lynktrace":    ("LynkOmni Trace", "LynkTrace", MT, (0, 9, 29, 79), "movement", False),         # order and delivery tracking
  "lynkguard":    ("LynkOmni Guard", "LynkGuard", MT, (0, 15, 49, 149), "movement", False),    # NEW UPDATE 1 (2026-11-10): vehicle and asset protection
  "lynksentry":   ("LynkOmni Sentry", "LynkSentry", MT, (0, 9, 29, 79), "movement", False),       # theft and incident alerts; safety alerts free for everyone
@@ -47,6 +48,7 @@ FAMILIES = {
  # priced per organisation (never per user); the full services are built in their own build sections (4B, 8B, 9B, 10, 14).
  "lynkexchange": ("LynkOmni Exchange", "LynkExchange", MT, (0, 9, 29, 79), "money", False),         # EXCHANGE UPDATE (blueprint 65.6): business tiers
  "lynkvote":     ("LynkOmni Voting", "LynkVote", MT, (0, 9, 29, 99), "people", False),              # VOTE UPDATE (blueprint 68.11)
+ "lynkcheck":    ("LynkOmni Check", "LynkCheck", MT, (0, 9, 29, 79), "people", False),             # CHECK UPDATE (owner approved 2026-12-23, blueprint 117.13): per organisation, outside LynkSuite
  "lynkhr":       ("LynkOmni People and HR", "LynkHR", MT, (0, 9, 29, 79), "office", False),        # SIX SERVICES UPDATE (blueprint 69.11)
  "lynkproject":  ("LynkOmni Projects", "LynkProj", MT, (0, 5, 15, 39), "office", False),
  "lynkschool":   ("LynkOmni School", "LynkSchool", MT, (0, 19, 55, 139), "office", False),   # Pro and Max topped up 2026-11-19 (blueprint 78.18)
@@ -58,14 +60,14 @@ FAMILIES = {
  "lynkops":      ("LynkOmni Operations", "LynkOps", MT, (0, 21, 51, 133), "bundle", True),       # PAYMENTS INTERNAL top-up 2026-11-29 (was 20, 49, 129);       # a tier: LynkAcc, LynkInv, LynkCRM and LynkStat together
  "lynksuite":    ("LynkOmni Suite", "LynkSuite", MT, (0, 32, 81, 205), "suite", False),   # PAYMENTS INTERNAL top-up 2026-11-29 (was 29, 75, 195)
 }
-# PAYMENTS INTERNAL (owner 2026-11-29): LynkMPay, LynkCheckout and LynkRecover are LynkOmni's internal payment engines, never products:
+# PAYMENTS INTERNAL (owner 2026-11-29): LynkMPay, LynkCart and LynkRecover are LynkOmni's internal payment engines, never products:
 # no plan, no price, no product page, no place in the website menus, footer or pricing. Each service that takes money uses them
 # (PAYMENT_SERVICES) and gets their features at its OWN tier (owner: "assigned to the other services based on the tier of the
 # services"); the services that carry payments were topped up to make up for the retired tiers. LynkOmni earns only its share of
 # each payment, taken by the licensed partner (SERVICE_FEES payment_partner_share_bps, an assumption until contracts).
 ENGINES = {
  "lynkmpay":     ("LynkOmni Merchant Payments", "LynkMPay", MT, "engine"),
- "lynkcheckout": ("LynkOmni Pay-by-Link and QR", "LynkCheckout", MT, "engine"),
+ "lynkcheckout": ("LynkOmni Pay-by-Link and QR", "LynkCart", MT, "engine"),
  "lynkrecover":  ("LynkOmni Payment Failure Recovery", "LynkRecover", MT, "engine"),
 }
 SERVICES = {**{k: v[2] for k, v in FAMILIES.items()}, **{k: v[2] for k, v in ENGINES.items()}}   # every service id and its tiers
@@ -182,6 +184,12 @@ FEATURES = {
                 dict(alarm_desk_seats=1, incident_files=True, escalation_chain=True),
                 dict(alarm_desk_seats=5, control_room=True, disaster_mode=True, api=True, webhooks=True),
                 dict(alarm_desk_seats=25, monitoring_partner=True, control_room_wall=True)],
+ # MAP (owner approved and locked 2026-12-24): agrees with catalog/map.v1.json plans; LOCKED by tests/test_price_lock.py. Maps, search, navigation, offline areas
+ # and sharing are free for people, always; the map inside every other service costs nothing extra. None = unlimited.
+ "lynkmap": [dict(map_people=3, map_places=250, delivery_areas=1, offline_countries=0, map_own_place=True, map_sharing=True, map_team_routes=False, map_area_prices=False, map_sales_heat_reach=False, map_many_stops=False, map_on_website=False, map_pin_colour=False, map_inside_buildings=False, map_files_api=False, map_roles_records=False),
+             dict(map_people=10, map_places=2500, delivery_areas=25, offline_countries=1, map_team_routes=True, map_area_prices=True),
+             dict(map_people=50, map_places=25000, delivery_areas=500, offline_countries=5, map_sales_heat_reach=True, map_many_stops=True, map_on_website=True, map_pin_colour=True),
+             dict(map_people=250, map_places=250000, delivery_areas=None, offline_countries=None, map_inside_buildings=True, map_files_api=True, map_roles_records=True)],
  "lynkguard": [dict(assets=1, extra_asset_cents=None, tracker="phone", history_days=7, zones=1, crash_detection=True, sos=True, moved_without_you=True,
                     trusted_contacts=True, trip_plan=True, store_and_forward=True, mesh_relay=True, text_tracking=True, gone_silent=False, api=False),
                dict(assets=3, connected_car=True, history_days=90, zones=10, theft_and_tow_alerts=True, after_hours_alerts=True, police_report_pack=True,
@@ -255,6 +263,20 @@ FEATURES = {
               dict(voters_per_vote=1000, extra_1000_voters_cents=300),
               dict(voters_per_vote=10000, extra_1000_voters_cents=200),
               dict(voters_per_vote=100000, extra_1000_voters_cents=100)],
+ # CHECK UPDATE (owner approved 2026-12-23, blueprint 117.13; LOCKED by tests/test_price_lock.py; agrees with catalog/checks.v1.json tiers).
+ # None = unlimited for a limit and "not offered" for an extra price. Opening a check page, scanning a code, checking a message,
+ # Report a fake and a person's My checks are free on every tier and never counted (catalog/checks.v1.json always_free).
+ "lynkcheck": [dict(cases_per_month=25, extra_500_cases_cents=None, codes_per_month=100, extra_5000_codes_cents=None, flows=1, watched=0, helper_proofs=1,
+                    records_months=1, templates_rules_practice=True, bulk_from_file=False, review_desk_two_person=False, spending_cap=False,
+                    check_button=False, inspections_badges_access_rounds=False, risk_levels_compare_partners=False, sealed_bids_fair_draws=False,
+                    check_page_look="lynkcheck", large_org_keys_regulator=False),
+               dict(cases_per_month=500, extra_500_cases_cents=300, codes_per_month=5000, extra_5000_codes_cents=200, flows=5, watched=100, helper_proofs=5,
+                    records_months=12, bulk_from_file=True, review_desk_two_person=True, spending_cap=True, check_button=True,
+                    inspections_badges_access_rounds=True, check_page_look="logo"),
+               dict(cases_per_month=5000, codes_per_month=50000, flows=25, watched=2500, helper_proofs=50, records_months=36,
+                    risk_levels_compare_partners=True, sealed_bids_fair_draws=True),
+               dict(cases_per_month=50000, codes_per_month=None, flows=None, watched=25000, helper_proofs=None, records_months=84,
+                    check_page_look="logo_and_address", large_org_keys_regulator=True)],
  "lynkhr": [dict(staff_included=5, extra_100_staff_cents=None,   # SIX SERVICES UPDATE 8.2, agrees with catalog/hr.v1.json tiers (build section 4B)
                  records=True, org_chart=True, self_service=True, leave_basic=True, expiry_reminders=True, handbook=True, help_desk=True, leave_rules=False, joining_leaving=False, documents_signing=False, overtime_rules=False, recognition=False, staff_id_cards=False, reviews=False, goals=False, pay_reviews=False, cases=False, surveys=False, branches=False, internal_jobs=False, referrals=False, contractors_volunteers=False, pay_guide=False, entities_countries=False, workforce_plans=False, succession=False, audit_files=False, own_roles=False, pay_equity_reports=False),
             dict(staff_included=50, extra_100_staff_cents=400, leave_rules=True, joining_leaving=True, documents_signing=True, overtime_rules=True, recognition=True, staff_id_cards=True),
@@ -407,6 +429,7 @@ for _f in EMULATOR_FAMILIES:
 SERVICE_FEES = {
     # MARKETPLACE UPDATE (owner 2026-12-01, blueprint 104.7): delivery_share_bps is LynkOmni's share of the delivery fee, only on
     # deliveries by companies or riders signed up on LynkOmni (0% on a seller's own or outside delivery), taken by the payment partner.
+    "check_partner_share_bps": 1000,   # CHECK UPDATE (blueprint 117.13): LynkOmni's 10% on top of a partner check's price, taken by the payment partner, shown before the check starts (an assumption per country until a partner is signed)
     "payment_partner_share_bps": 30,   # LynkOmni's share of each electronic payment, taken by the licensed partner (an assumption)
     "standing_payment_share_bps": 30, "get_paid_early_referral_bps": 50, "delivery_share_bps": 1000, "extended_warranty_referral_cents": 100,
     "lease_margin_cents_per_month": 100, "registration_referral_cents": 500, "academy_certificate_cents": 1000,
@@ -501,13 +524,14 @@ def location_discount_cents(tiers):
 # charged only where a service has a real running cost; LOCKED with the prices. Money services add no fee beyond their tiers.
 API_PRICES = {
     "tracking_shipment_cents": 1,                 # each tracked shipment
-    "geocoding_per_1000_cents": 100, "routing_per_1000_cents": 100, "routing_25_stops_per_1000_cents": 200,
-    "map_tiles_per_1000_cents": 50, "offline_region_month_cents": 1000, "zone_events_per_1000_cents": 100,
+    "geocoding_per_1000_cents": 50, "routing_per_1000_cents": 50, "routing_25_stops_per_1000_cents": 200,
+    "map_tiles_per_1000_cents": 10,   # MAP, owner approved 2026-12-24 (map, search and routes were 50, 100 and 100)
+    "offline_region_month_cents": 1000, "zone_events_per_1000_cents": 100,
     "lynkstat_queries_per_1000_cents": 100,       # above the plan
     "lynkassist_requests_per_1000_cents": 200,    # above the plan
     "translation_per_million_chars_cents": 500,
 }
-API_FREE_MONTHLY = {"tracked_shipments": 100, "geocoding": 10000, "routing": 10000, "map_tiles": 50000}   # on a LynkDev production plan
+API_FREE_MONTHLY = {"tracked_shipments": 100, "geocoding": 100000, "routing": 100000, "map_tiles": 100000}   # on a LynkDev production plan
 API_BUSINESS_DISCOUNT_BPS = 2000                  # LynkDev Business; Enterprise is by contract
 API_OWN_ACCOUNT = {"pro": ("read", "webhooks"), "max": ("read", "write", "webhooks")}   # a business's own apps on its own data
 

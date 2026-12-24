@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "93ac77e69fe1f55a89f3870f71cac56af944302a8ea58cf74af233e0d9a315ab",
+ "source_sha256": "6ad37e424bf99faf1faf80019ae139e0a1b526fc90bbb438de52d40830bea7f3",
  "texts": {
   "bp_agree": "{n}. Arí nini",
   "bp_alert": "Amachay willapay suyachkan. Willakuykunata kichay ñawinchanaykipaq.",
@@ -22,6 +22,7 @@
   "bp_enter_pin": "PIN nisqaykita qillqay:",
   "bp_handed": "Huk runa waqyasunki utaq qillqamusunki. Casoykipa yupaynin {case}.",
   "bp_help": "{n}. Yanapay",
+  "bp_help_articles": "{n}. Yanapaq qillqakuna",
   "bp_help_link": "{n}. Huk tinkita kachamuway",
   "bp_help_person": "{n}. Huk runawan rimay",
   "bp_help_pin_help": "{n}. PIN nisqayta qunqarqani",

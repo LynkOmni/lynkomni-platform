@@ -6,7 +6,7 @@ export type AttendSet = (typeof ATTEND_SETS)[number];
 export type Means = "face" | "finger" | "idcn";
 const ORDER: readonly Means[] = ["face", "finger", "idcn"];
 export const PIN_LENGTH = 6, IDCN_LENGTH = 6, IDCN_MIN_DIGITS = 4, BIOMETRIC_TRIES = 3, IDCN_TRIES = 5;
-export const PIN_TRIES_BEFORE_PAUSE = 5, PIN_PAUSE_SECONDS = 60, PIN_GROUP_WARN_PERCENT = 90, NO_CHECK_OUT_AFTER_MINUTES = 120;
+export const PIN_TRIES_BEFORE_PAUSE = 5, PIN_PAUSE_SECONDS = 60, PIN_GROUP_WARN_PERCENT = 90, NO_CHECK_OUT_AFTER_MINUTES = 120, LONGEST_SHIFT_MINUTES = 16 * 60;
 
 /** The IDCN from a full ID number, or null when it has too few digits (register another ID document). */
 export function idcn(fullIdNumber: string): string | null {
@@ -62,7 +62,9 @@ export function door(set: string, attempts: readonly ("ok" | "fail")[], broken: 
 }
 export const checkerChoices = (checkers: readonly string[], me: string): string[] => checkers.filter((c) => c !== me);
 export const checkerFlags = (checkerCheckedIn: boolean): string[] => (checkerCheckedIn ? [] : ["checker_not_checked_in"]);
+/** When an open record is marked, in minutes from midnight of the check-in's own day (more than 1440: the next day). */
 export function noCheckOutDue(checkInMinute: number, shiftEndMinute: number | null): number {
   if (shiftEndMinute === null) return 1440;
-  return shiftEndMinute >= checkInMinute ? Math.min(shiftEndMinute + NO_CHECK_OUT_AFTER_MINUTES, 1440) : 1440;
+  const end = shiftEndMinute >= checkInMinute ? shiftEndMinute : shiftEndMinute + 1440;       // a shift that ends after midnight ends the next day
+  return end - checkInMinute <= LONGEST_SHIFT_MINUTES ? end + NO_CHECK_OUT_AFTER_MINUTES : 1440;
 }
