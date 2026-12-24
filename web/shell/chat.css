@@ -7,6 +7,8 @@
 /* Message colours (CHAT IDENTITY 119.7): the person's own message soft violet, everyone else's the plain surface with a border;
    the Send button is the only solid violet. No black bubble in the light theme, no white bubble in the dark theme. */
 .ch-msg.out { align-self: flex-end; background: var(--chat-own-bg); border-color: var(--chat-own-bg); color: var(--chat-own-text); }
+/* the time and notes inside the person's own bubble take its own text colour: the grey fell under 4.5:1 on the soft violet */
+.ch-msg.out .ch-meta, .ch-msg.out .ch-note, .ch-msg.out .ch-more { color: var(--chat-own-text); }
 .ch-msg.only { border-style: dashed; }
 .ch-who { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font: 700 12px/1.3 var(--font-body); color: var(--brand-ink); }
 .ch-who .ic { inline-size: 16px; block-size: 16px; }

@@ -1229,7 +1229,6 @@
   {
    "fg": "text-secondary",
    "bg": [
-    "chat-own-bg",
     "chat-other-bg"
    ],
    "min": 4.5,
