@@ -1014,7 +1014,7 @@
   "ag_set_level": "Stufe festlegen",
   "ag_signs": "Versteckte Befehle gefunden: {n}",
   "ag_start": "Beginn",
-  "ag_state_on": "Am",
+  "ag_state_on": "Ein",
   "ag_state_stopped": "Gestoppt",
   "ag_stop": "Stoppen",
   "ag_stop_all": "Alle Agenten stoppen",

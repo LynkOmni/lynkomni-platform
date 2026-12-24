@@ -1014,7 +1014,7 @@
   "ag_set_level": "Seviyeyi belirle",
   "ag_signs": "Gizli emirler bulundu: {n}",
   "ag_start": "Başlangıç",
-  "ag_state_on": "Gün",
+  "ag_state_on": "Açık",
   "ag_state_stopped": "Durduruldu",
   "ag_stop": "Durdur",
   "ag_stop_all": "Tüm ajanları durdur",

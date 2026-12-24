@@ -1014,7 +1014,7 @@
   "ag_set_level": "レベルを設定",
   "ag_signs": "隠れた命令を検出：{n}",
   "ag_start": "開始",
-  "ag_state_on": "日",
+  "ag_state_on": "オン",
   "ag_state_stopped": "停止",
   "ag_stop": "停止",
   "ag_stop_all": "すべてのエージェントを停止",

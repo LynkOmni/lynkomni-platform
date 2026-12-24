@@ -1014,7 +1014,7 @@
   "ag_set_level": "수준 지정",
   "ag_signs": "숨겨진 명령 발견: {n}",
   "ag_start": "시작",
-  "ag_state_on": "날짜",
+  "ag_state_on": "켜짐",
   "ag_state_stopped": "중지됨",
   "ag_stop": "중지",
   "ag_stop_all": "모든 에이전트 중지",

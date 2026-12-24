@@ -1014,7 +1014,7 @@
   "ag_set_level": "Fijar nivel",
   "ag_signs": "Órdenes ocultas encontradas: {n}",
   "ag_start": "Inicio",
-  "ag_state_on": "El",
+  "ag_state_on": "Activado",
   "ag_state_stopped": "Detenida",
   "ag_stop": "Detener",
   "ag_stop_all": "Detener todos los agentes",
