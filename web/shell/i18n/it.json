@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "Account",
   "action_add": "Aggiungi il primo",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "Chiosco visitatori",
   "emk_em_essential_agent_counter": "Sportello agente",
   "emk_em_guard_gate_post": "App posto di ingresso",
+  "emk_em_guard_monitoring_wall": "Parete di sorveglianza",
   "emk_em_guard_patrol_phone": "App ronda",
+  "emk_em_motion_bridge": "App della plancia",
+  "emk_em_motion_cockpit": "Cabina di pilotaggio",
+  "emk_em_motion_crew_phone": "App dell'equipaggio",
   "emk_em_motion_dispatch_desk": "Postazione di smistamento",
   "emk_em_motion_driver_phone": "App dell'autista",
+  "emk_em_motion_drone_pilot": "Pilota di droni",
+  "emk_em_motion_flight_ops": "Operazioni di volo",
+  "emk_em_motion_hangar": "Hangar",
   "emk_em_motion_map": "App mappa",
+  "emk_em_motion_shore_office": "Ufficio a terra",
   "emk_em_motion_tracker_phone": "App localizzatore",
   "emk_em_pay_till": "Pagamenti alla cassa",
   "emk_em_pos_counter_tablet": "Tablet da banco",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "L'handle della tua attività",
   "your_handle_partner": "Il tuo handle da partner",
   "your_handle_shop": "L'handle del tuo negozio",
-  "your_handle_user": "Il tuo nome utente",
-  "emk_em_motion_flight_ops": "Operazioni di volo",
-  "emk_em_motion_cockpit": "Cabina di pilotaggio",
-  "emk_em_motion_shore_office": "Ufficio a terra",
-  "emk_em_motion_bridge": "App della plancia",
-  "emk_em_guard_monitoring_wall": "Parete di sorveglianza",
-  "emk_em_motion_hangar": "Hangar",
-  "emk_em_motion_drone_pilot": "Pilota di droni",
-  "emk_em_motion_crew_phone": "App dell'equipaggio"
+  "your_handle_user": "Il tuo nome utente"
  }
 }

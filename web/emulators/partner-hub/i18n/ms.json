@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "2572aa53bcff210bb5e78a81dac288019836e499c000d489b37e20a75c35aade",
+ "source_sha256": "24dc26e60eb9ef92ced33f57242f6d1a9757730bc5e2ff6e25187397b6aaf76c",
  "texts": {
   "hub_act_add_keys": "Kunci ditambah",
   "hub_act_add_provider": "Pembekal ditambah",
@@ -164,6 +164,7 @@
   "hub_slot_momo_mtn": "Dompet MTN Mobile Money",
   "hub_slot_monitoring_centre": "Pusat pemantauan, siang dan malam",
   "hub_slot_mpesa": "Dompet M-Pesa",
+  "hub_slot_official_warnings": "Amaran rasmi",
   "hub_slot_outside_sign_in": "Log masuk dengan akaun luar",
   "hub_slot_payroll_engine": "Enjin gaji negara",
   "hub_slot_people_messaging": "SMS untuk LynkAttend, LynkQueue dan LynkSurvey",
@@ -215,6 +216,7 @@
   "hub_slot_vcard_physical": "Pembuat kad fizikal",
   "hub_slot_vcard_wallet_tokens": "Kad dalam Apple Pay dan Google Pay",
   "hub_slot_vehicle_data": "Data kereta berhubung",
+  "hub_slot_vehicle_register": "Daftar pendaftaran kenderaan",
   "hub_slot_vote_identity_connectors": "Penyambung identiti untuk LynkVote",
   "hub_slot_vote_mirror_witnesses_sandbox": "Cermin saksi untuk LynkVote",
   "hub_slot_vote_print_post": "Cetakan dan pos untuk LynkVote",
@@ -238,8 +240,6 @@
   "hub_widest": "Liputan terluas",
   "role_partner_manager": "Pengurus rakan",
   "role_security_reviewer": "Penyemak keselamatan",
-  "role_support": "Sokongan",
-  "hub_slot_official_warnings": "Amaran rasmi",
-  "hub_slot_vehicle_register": "Daftar pendaftaran kenderaan"
+  "role_support": "Sokongan"
  }
 }

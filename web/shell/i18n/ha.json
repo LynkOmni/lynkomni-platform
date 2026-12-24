@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "Asusu",
   "action_add": "Ƙara na farko",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "Kiosk na baƙi",
   "emk_em_essential_agent_counter": "Teburin wakili",
   "emk_em_guard_gate_post": "Manhajar ƙofa",
+  "emk_em_guard_monitoring_wall": "Bangon sa ido",
   "emk_em_guard_patrol_phone": "Manhajar sintiri",
+  "emk_em_motion_bridge": "Manhajar gadar jirgi",
+  "emk_em_motion_cockpit": "Ɗakin matuƙi",
+  "emk_em_motion_crew_phone": "Manhajar ma'aikatan jirgi",
   "emk_em_motion_dispatch_desk": "Teburin tura aiki",
   "emk_em_motion_driver_phone": "Manhajar direba",
+  "emk_em_motion_drone_pilot": "Matukin jirgi mara matuki",
+  "emk_em_motion_flight_ops": "Ayyukan tashin jirgi",
+  "emk_em_motion_hangar": "Rumfar jirgi",
   "emk_em_motion_map": "Manhajar taswira",
+  "emk_em_motion_shore_office": "Ofishin bakin teku",
   "emk_em_motion_tracker_phone": "Manhajar bibiya",
   "emk_em_pay_till": "Biyan kuɗi a wurin biya",
   "emk_em_pos_counter_tablet": "Kwamfutar hannu ta kanta",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "Sunan kasuwancinka",
   "your_handle_partner": "Sunanka na abokin hulɗa",
   "your_handle_shop": "Sunan shagonka",
-  "your_handle_user": "Sunan mai amfani naka",
-  "emk_em_motion_flight_ops": "Ayyukan tashin jirgi",
-  "emk_em_motion_cockpit": "Ɗakin matuƙi",
-  "emk_em_motion_shore_office": "Ofishin bakin teku",
-  "emk_em_motion_bridge": "Manhajar gadar jirgi",
-  "emk_em_guard_monitoring_wall": "Bangon sa ido",
-  "emk_em_motion_hangar": "Rumfar jirgi",
-  "emk_em_motion_drone_pilot": "Matukin jirgi mara matuki",
-  "emk_em_motion_crew_phone": "Manhajar ma'aikatan jirgi"
+  "your_handle_user": "Sunan mai amfani naka"
  }
 }

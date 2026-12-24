@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
  "texts": {
   "account": "Konto",
   "active": "Aktiv",
@@ -263,6 +263,7 @@
   "it_directory": "Kundenliste",
   "it_documents": "Dokumente & Unterschrift",
   "it_drafts": "Entwürfe",
+  "it_driving": "Fahrzeuge",
   "it_evidence_packs": "Beweispakete",
   "it_expenses": "Ausgaben",
   "it_export": "Exportieren",
@@ -273,6 +274,7 @@
   "it_financing": "Finanzierung",
   "it_float": "Betriebsguthaben",
   "it_flows": "Automatisierungs-Baukasten",
+  "it_flying": "Flüge",
   "it_follow_ups": "Nachfassen",
   "it_groups": "Gruppen",
   "it_growth": "Wachstum",
@@ -319,6 +321,7 @@
   "it_profit": "Gewinn",
   "it_profit_loss": "Gewinn und Verlust",
   "it_projects": "Projekte",
+  "it_protect": "Meine Dinge schützen",
   "it_protection": "Schutz",
   "it_qr": "QR-Code des Ladens",
   "it_queue": "Warteschlange",
@@ -333,9 +336,11 @@
   "it_revoke": "Widerrufen",
   "it_roles": "Rollen",
   "it_running_low": "Geht zur Neige",
+  "it_sailing": "Fahrten",
   "it_sales": "Umsatz",
   "it_seats": "Plätze",
   "it_settings": "Einstellungen",
+  "it_shipments": "Sendungen",
   "it_shop_page": "Ladenseite",
   "it_shop_qr": "QR-Code des Ladens",
   "it_spend": "Ausgaben",
@@ -799,11 +804,6 @@
   "write_message": "Nachricht schreiben",
   "wrong_code": "Falscher Code. Bitte erneut versuchen.",
   "your_data_yours": "Ihre Daten gehören Ihnen. Sie können sie jederzeit exportieren.",
-  "your_phone": "Ihre Telefonnummer",
-  "it_driving": "Fahrzeuge",
-  "it_protect": "Meine Dinge schützen",
-  "it_shipments": "Sendungen",
-  "it_flying": "Flüge",
-  "it_sailing": "Fahrten"
+  "your_phone": "Ihre Telefonnummer"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Den ersten Eintrag hinzufügen",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "Besucherkiosk",
   "emk_em_essential_agent_counter": "Agentenschalter",
   "emk_em_guard_gate_post": "Torposten-App",
+  "emk_em_guard_monitoring_wall": "Überwachungswand",
   "emk_em_guard_patrol_phone": "Rundgang-App",
+  "emk_em_motion_bridge": "Bootsbrücken-App",
+  "emk_em_motion_cockpit": "Cockpit",
+  "emk_em_motion_crew_phone": "Besatzungs-App",
   "emk_em_motion_dispatch_desk": "Dispositionsplatz",
   "emk_em_motion_driver_phone": "Fahrer-App",
+  "emk_em_motion_drone_pilot": "Drohnenpilot",
+  "emk_em_motion_flight_ops": "Flugbetrieb",
+  "emk_em_motion_hangar": "Hangar",
   "emk_em_motion_map": "Karten-App",
+  "emk_em_motion_shore_office": "Büro an Land",
   "emk_em_motion_tracker_phone": "Tracker-App",
   "emk_em_pay_till": "Zahlungen an der Kasse",
   "emk_em_pos_counter_tablet": "Thekentablet",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "Das Handle deines Unternehmens",
   "your_handle_partner": "Dein Partner-Handle",
   "your_handle_shop": "Das Handle deines Geschäfts",
-  "your_handle_user": "Dein Benutzername",
-  "emk_em_motion_flight_ops": "Flugbetrieb",
-  "emk_em_motion_cockpit": "Cockpit",
-  "emk_em_motion_shore_office": "Büro an Land",
-  "emk_em_motion_bridge": "Bootsbrücken-App",
-  "emk_em_guard_monitoring_wall": "Überwachungswand",
-  "emk_em_motion_hangar": "Hangar",
-  "emk_em_motion_drone_pilot": "Drohnenpilot",
-  "emk_em_motion_crew_phone": "Besatzungs-App"
+  "your_handle_user": "Dein Benutzername"
  }
 }

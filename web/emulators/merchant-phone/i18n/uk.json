@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
  "texts": {
   "account": "Обліковий запис",
   "active": "Активний",
@@ -263,6 +263,7 @@
   "it_directory": "Список клієнтів",
   "it_documents": "Документи та підпис",
   "it_drafts": "Чернетки",
+  "it_driving": "Транспорт",
   "it_evidence_packs": "Пакети доказів",
   "it_expenses": "Витрати",
   "it_export": "Експорт",
@@ -273,6 +274,7 @@
   "it_financing": "Фінансування",
   "it_float": "Залишок",
   "it_flows": "Конструктор автоматизацій",
+  "it_flying": "Польоти",
   "it_follow_ups": "Подальші дії",
   "it_groups": "Групи",
   "it_growth": "Зростання",
@@ -319,6 +321,7 @@
   "it_profit": "Прибуток",
   "it_profit_loss": "Прибутки й збитки",
   "it_projects": "Проєкти",
+  "it_protect": "Захистити мої речі",
   "it_protection": "Захист",
   "it_qr": "QR магазину",
   "it_queue": "Черга",
@@ -333,9 +336,11 @@
   "it_revoke": "Відкликати",
   "it_roles": "Ролі",
   "it_running_low": "Закінчується",
+  "it_sailing": "Рейси",
   "it_sales": "Продажі",
   "it_seats": "Місця",
   "it_settings": "Налаштування",
+  "it_shipments": "Відправлення",
   "it_shop_page": "Сторінка магазину",
   "it_shop_qr": "QR магазину",
   "it_spend": "Витрати",
@@ -799,11 +804,6 @@
   "write_message": "Напишіть повідомлення",
   "wrong_code": "Неправильний код. Спробуйте ще раз.",
   "your_data_yours": "Ваші дані належать вам. Експортуйте їх будь-коли.",
-  "your_phone": "Ваш номер телефону",
-  "it_driving": "Транспорт",
-  "it_protect": "Захистити мої речі",
-  "it_shipments": "Відправлення",
-  "it_flying": "Польоти",
-  "it_sailing": "Рейси"
+  "your_phone": "Ваш номер телефону"
  }
 }

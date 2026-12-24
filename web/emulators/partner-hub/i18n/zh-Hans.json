@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "2572aa53bcff210bb5e78a81dac288019836e499c000d489b37e20a75c35aade",
+ "source_sha256": "24dc26e60eb9ef92ced33f57242f6d1a9757730bc5e2ff6e25187397b6aaf76c",
  "texts": {
   "hub_act_add_keys": "已添加密钥",
   "hub_act_add_provider": "已添加服务商",
@@ -164,6 +164,7 @@
   "hub_slot_momo_mtn": "MTN Mobile Money 钱包",
   "hub_slot_monitoring_centre": "监控中心，全天候",
   "hub_slot_mpesa": "M-Pesa 钱包",
+  "hub_slot_official_warnings": "官方预警",
   "hub_slot_outside_sign_in": "使用外部账号登录",
   "hub_slot_payroll_engine": "国家薪资引擎",
   "hub_slot_people_messaging": "LynkAttend、LynkQueue 和 LynkSurvey 的短信",
@@ -215,6 +216,7 @@
   "hub_slot_vcard_physical": "实体卡制作方",
   "hub_slot_vcard_wallet_tokens": "Apple Pay 和 Google Pay 中的卡",
   "hub_slot_vehicle_data": "联网汽车数据",
+  "hub_slot_vehicle_register": "车辆登记库",
   "hub_slot_vote_identity_connectors": "LynkVote 的身份连接器",
   "hub_slot_vote_mirror_witnesses_sandbox": "LynkVote 的见证镜像",
   "hub_slot_vote_print_post": "LynkVote 的印刷与邮寄",
@@ -238,8 +240,6 @@
   "hub_widest": "覆盖最广",
   "role_partner_manager": "合作伙伴经理",
   "role_security_reviewer": "安全审核员",
-  "role_support": "支持",
-  "hub_slot_official_warnings": "官方预警",
-  "hub_slot_vehicle_register": "车辆登记库"
+  "role_support": "支持"
  }
 }

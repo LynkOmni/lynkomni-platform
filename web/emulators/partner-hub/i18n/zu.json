@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "2572aa53bcff210bb5e78a81dac288019836e499c000d489b37e20a75c35aade",
+ "source_sha256": "24dc26e60eb9ef92ced33f57242f6d1a9757730bc5e2ff6e25187397b6aaf76c",
  "texts": {
   "hub_act_add_keys": "Okhiye bangeziwe",
   "hub_act_add_provider": "Umhlinzeki wengeziwe",
@@ -164,6 +164,7 @@
   "hub_slot_momo_mtn": "Isikhwama se-MTN Mobile Money",
   "hub_slot_monitoring_centre": "Isikhungo sokuqapha, emini nasebusuku",
   "hub_slot_mpesa": "Isikhwama se-M-Pesa",
+  "hub_slot_official_warnings": "Izexwayiso ezisemthethweni",
   "hub_slot_outside_sign_in": "Ukungena ngama-akhawunti angaphandle",
   "hub_slot_payroll_engine": "Injini yamaholo yezwe",
   "hub_slot_people_messaging": "Ama-SMS e-LynkAttend, i-LynkQueue ne-LynkSurvey",
@@ -215,6 +216,7 @@
   "hub_slot_vcard_physical": "Umenzi wamakhadi abambekayo",
   "hub_slot_vcard_wallet_tokens": "Amakhadi ku-Apple Pay naku-Google Pay",
   "hub_slot_vehicle_data": "Idatha yezimoto ezixhumekile",
+  "hub_slot_vehicle_register": "Amarejista ezimoto",
   "hub_slot_vote_identity_connectors": "Izixhumi zobunikazi ze-LynkVote",
   "hub_slot_vote_mirror_witnesses_sandbox": "Amakhophi ofakazi e-LynkVote",
   "hub_slot_vote_print_post": "Ukuphrinta neposi kwe-LynkVote",
@@ -238,8 +240,6 @@
   "hub_widest": "Ububanzi obukhulu kakhulu",
   "role_partner_manager": "Umphathi wabalingani",
   "role_security_reviewer": "Umhloli wezokuphepha",
-  "role_support": "Usizo",
-  "hub_slot_official_warnings": "Izexwayiso ezisemthethweni",
-  "hub_slot_vehicle_register": "Amarejista ezimoto"
+  "role_support": "Usizo"
  }
 }

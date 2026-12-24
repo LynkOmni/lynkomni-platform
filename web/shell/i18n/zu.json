@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "I-akhawunti",
   "action_add": "Engeza eyokuqala",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "Ikhiyoski yezivakashi",
   "emk_em_essential_agent_counter": "Ikhawunta yommeleli",
   "emk_em_guard_gate_post": "Uhlelo lwasesangweni",
+  "emk_em_guard_monitoring_wall": "Udonga lokuqapha",
   "emk_em_guard_patrol_phone": "Uhlelo lokugada",
+  "emk_em_motion_bridge": "Uhlelo lwebhuloho lesikebhe",
+  "emk_em_motion_cockpit": "Igumbi lomshayeli",
+  "emk_em_motion_crew_phone": "Uhlelo lwethimba lesikebhe",
   "emk_em_motion_dispatch_desk": "Ideski lokuthumela",
   "emk_em_motion_driver_phone": "Uhlelo lomshayeli",
+  "emk_em_motion_drone_pilot": "Umshayeli wedroni",
+  "emk_em_motion_flight_ops": "Ukusebenza kwezindiza",
+  "emk_em_motion_hangar": "Ihengali",
   "emk_em_motion_map": "Uhlelo lokusebenza lwemephu",
+  "emk_em_motion_shore_office": "Ihhovisi lasogwini",
   "emk_em_motion_tracker_phone": "Uhlelo lokulandelela",
   "emk_em_pay_till": "Izinkokhelo endaweni yokukhokha",
   "emk_em_pos_counter_tablet": "Ithebhulethi yekhawunta",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "Igama lebhizinisi lakho",
   "your_handle_partner": "Igama lakho lozakwethu",
   "your_handle_shop": "Igama lesitolo sakho",
-  "your_handle_user": "Igama lakho lomsebenzisi",
-  "emk_em_motion_flight_ops": "Ukusebenza kwezindiza",
-  "emk_em_motion_cockpit": "Igumbi lomshayeli",
-  "emk_em_motion_shore_office": "Ihhovisi lasogwini",
-  "emk_em_motion_bridge": "Uhlelo lwebhuloho lesikebhe",
-  "emk_em_guard_monitoring_wall": "Udonga lokuqapha",
-  "emk_em_motion_hangar": "Ihengali",
-  "emk_em_motion_drone_pilot": "Umshayeli wedroni",
-  "emk_em_motion_crew_phone": "Uhlelo lwethimba lesikebhe"
+  "your_handle_user": "Igama lakho lomsebenzisi"
  }
 }

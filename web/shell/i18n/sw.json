@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "Akaunti",
   "action_add": "Ongeza ya kwanza",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "Kioski ya wageni",
   "emk_em_essential_agent_counter": "Kaunta ya wakala",
   "emk_em_guard_gate_post": "Programu ya lango",
+  "emk_em_guard_monitoring_wall": "Ukuta wa ufuatiliaji",
   "emk_em_guard_patrol_phone": "Programu ya doria",
+  "emk_em_motion_bridge": "Programu ya daraja la boti",
+  "emk_em_motion_cockpit": "Chumba cha rubani",
+  "emk_em_motion_crew_phone": "Programu ya wahudumu",
   "emk_em_motion_dispatch_desk": "Dawati la usambazaji",
   "emk_em_motion_driver_phone": "Programu ya dereva",
+  "emk_em_motion_drone_pilot": "Rubani wa droni",
+  "emk_em_motion_flight_ops": "Uendeshaji wa safari",
+  "emk_em_motion_hangar": "Karakana ya ndege",
   "emk_em_motion_map": "Programu ya ramani",
+  "emk_em_motion_shore_office": "Ofisi ya nchi kavu",
   "emk_em_motion_tracker_phone": "Programu ya ufuatiliaji",
   "emk_em_pay_till": "Malipo kwenye kaunta",
   "emk_em_pos_counter_tablet": "Kompyuta kibao ya kaunta",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "Utambulisho wa biashara yako",
   "your_handle_partner": "Utambulisho wako wa mshirika",
   "your_handle_shop": "Utambulisho wa duka lako",
-  "your_handle_user": "Jina lako la mtumiaji",
-  "emk_em_motion_flight_ops": "Uendeshaji wa safari",
-  "emk_em_motion_cockpit": "Chumba cha rubani",
-  "emk_em_motion_shore_office": "Ofisi ya nchi kavu",
-  "emk_em_motion_bridge": "Programu ya daraja la boti",
-  "emk_em_guard_monitoring_wall": "Ukuta wa ufuatiliaji",
-  "emk_em_motion_hangar": "Karakana ya ndege",
-  "emk_em_motion_drone_pilot": "Rubani wa droni",
-  "emk_em_motion_crew_phone": "Programu ya wahudumu"
+  "your_handle_user": "Jina lako la mtumiaji"
  }
 }

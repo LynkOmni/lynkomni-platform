@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "2572aa53bcff210bb5e78a81dac288019836e499c000d489b37e20a75c35aade",
+ "source_sha256": "24dc26e60eb9ef92ced33f57242f6d1a9757730bc5e2ff6e25187397b6aaf76c",
  "texts": {
   "hub_act_add_keys": "کلیدها افزوده شد",
   "hub_act_add_provider": "ارائه‌دهنده افزوده شد",
@@ -164,6 +164,7 @@
   "hub_slot_momo_mtn": "کیف پول MTN Mobile Money",
   "hub_slot_monitoring_centre": "مرکز پایش، شب و روز",
   "hub_slot_mpesa": "کیف پول M-Pesa",
+  "hub_slot_official_warnings": "هشدارهای رسمی",
   "hub_slot_outside_sign_in": "ورود با حساب‌های بیرونی",
   "hub_slot_payroll_engine": "موتور حقوق کشور",
   "hub_slot_people_messaging": "پیامک برای LynkAttend، LynkQueue و LynkSurvey",
@@ -215,6 +216,7 @@
   "hub_slot_vcard_physical": "سازنده کارت فیزیکی",
   "hub_slot_vcard_wallet_tokens": "کارت‌ها در Apple Pay و Google Pay",
   "hub_slot_vehicle_data": "داده خودروهای متصل",
+  "hub_slot_vehicle_register": "سامانه‌های ثبت خودرو",
   "hub_slot_vote_identity_connectors": "اتصال‌های هویتی برای LynkVote",
   "hub_slot_vote_mirror_witnesses_sandbox": "نسخه‌های شاهد برای LynkVote",
   "hub_slot_vote_print_post": "چاپ و پست برای LynkVote",
@@ -238,8 +240,6 @@
   "hub_widest": "گسترده‌ترین پوشش",
   "role_partner_manager": "مدیر شرکا",
   "role_security_reviewer": "بازبین امنیت",
-  "role_support": "پشتیبانی",
-  "hub_slot_official_warnings": "هشدارهای رسمی",
-  "hub_slot_vehicle_register": "سامانه‌های ثبت خودرو"
+  "role_support": "پشتیبانی"
  }
 }

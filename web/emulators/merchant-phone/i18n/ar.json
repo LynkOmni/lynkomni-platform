@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
  "texts": {
   "account": "الحساب",
   "active": "نشط",
@@ -263,6 +263,7 @@
   "it_directory": "قائمة العملاء",
   "it_documents": "المستندات والتوقيع",
   "it_drafts": "المسودات",
+  "it_driving": "المركبات",
   "it_evidence_packs": "حزم الأدلة",
   "it_expenses": "المصروفات",
   "it_export": "تصدير",
@@ -273,6 +274,7 @@
   "it_financing": "التمويل",
   "it_float": "رصيد العمل",
   "it_flows": "منشئ الأتمتة",
+  "it_flying": "الرحلات",
   "it_follow_ups": "المتابعات",
   "it_groups": "المجموعات",
   "it_growth": "النمو",
@@ -319,6 +321,7 @@
   "it_profit": "الربح",
   "it_profit_loss": "الأرباح والخسائر",
   "it_projects": "المشاريع",
+  "it_protect": "حماية أشيائي",
   "it_protection": "الحماية",
   "it_qr": "رمز QR للمتجر",
   "it_queue": "الطابور",
@@ -333,9 +336,11 @@
   "it_revoke": "إلغاء",
   "it_roles": "الأدوار",
   "it_running_low": "يوشك على النفاد",
+  "it_sailing": "الرحلات البحرية",
   "it_sales": "مبيعات",
   "it_seats": "المقاعد",
   "it_settings": "الإعدادات",
+  "it_shipments": "الشحنات",
   "it_shop_page": "صفحة المتجر",
   "it_shop_qr": "رمز QR للمتجر",
   "it_spend": "الإنفاق",
@@ -799,11 +804,6 @@
   "write_message": "اكتب رسالة",
   "wrong_code": "رمز خاطئ. حاول مرة أخرى.",
   "your_data_yours": "بياناتك ملكك. صدّرها في أي وقت.",
-  "your_phone": "رقم هاتفك",
-  "it_driving": "المركبات",
-  "it_protect": "حماية أشيائي",
-  "it_shipments": "الشحنات",
-  "it_flying": "الرحلات",
-  "it_sailing": "الرحلات البحرية"
+  "your_phone": "رقم هاتفك"
  }
 }

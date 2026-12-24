@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "2572aa53bcff210bb5e78a81dac288019836e499c000d489b37e20a75c35aade",
+ "source_sha256": "24dc26e60eb9ef92ced33f57242f6d1a9757730bc5e2ff6e25187397b6aaf76c",
  "texts": {
   "hub_act_add_keys": "ئاچقۇچلار قوشۇلدى",
   "hub_act_add_provider": "تەمىنلىگۈچى قوشۇلدى",
@@ -164,6 +164,7 @@
   "hub_slot_momo_mtn": "MTN Mobile Money ھەميان",
   "hub_slot_monitoring_centre": "نازارەت مەركىزى، كېچە-كۈندۈز",
   "hub_slot_mpesa": "M-Pesa ھەميان",
+  "hub_slot_official_warnings": "رەسمىي ئاگاھلاندۇرۇشلار",
   "hub_slot_outside_sign_in": "سىرتقى ھېسابات بىلەن كىرىش",
   "hub_slot_payroll_engine": "دۆلەت مائاش ماتورى",
   "hub_slot_people_messaging": "LynkAttend، LynkQueue ۋە LynkSurvey ئۈچۈن SMS",
@@ -215,6 +216,7 @@
   "hub_slot_vcard_physical": "ماددىي كارتا ياسىغۇچى",
   "hub_slot_vcard_wallet_tokens": "Apple Pay ۋە Google Pay دىكى كارتىلار",
   "hub_slot_vehicle_data": "ئۇلانغان ماشىنا سانلىق مەلۇماتى",
+  "hub_slot_vehicle_register": "قاتناش ۋاسىتىلىرى تىزىملىكى",
   "hub_slot_vote_identity_connectors": "LynkVote ئۈچۈن كىملىك ئۇلىغۇچلار",
   "hub_slot_vote_mirror_witnesses_sandbox": "LynkVote ئۈچۈن گۇۋاھچى نۇسخىلار",
   "hub_slot_vote_print_post": "LynkVote ئۈچۈن بېسىش ۋە پوچتا",
@@ -238,8 +240,6 @@
   "hub_widest": "ئەڭ كەڭ قاپلىنىش",
   "role_partner_manager": "ھەمكار باشقۇرغۇچى",
   "role_security_reviewer": "بىخەتەرلىك تەكشۈرگۈچى",
-  "role_support": "ياردەم",
-  "hub_slot_official_warnings": "رەسمىي ئاگاھلاندۇرۇشلار",
-  "hub_slot_vehicle_register": "قاتناش ۋاسىتىلىرى تىزىملىكى"
+  "role_support": "ياردەم"
  }
 }

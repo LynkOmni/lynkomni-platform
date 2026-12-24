@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
  "texts": {
   "account": "Cuenta",
   "active": "Kawsachkan",
@@ -263,6 +263,7 @@
   "it_directory": "Rantiqkunapa sutinkuna",
   "it_documents": "Qillqakuna firmaykunapas",
   "it_drafts": "Qallariy qillqakuna",
+  "it_driving": "Awtukuna",
   "it_evidence_packs": "Sut'inchaykunapa q'ipinkuna",
   "it_expenses": "Qullqi tukusqakuna",
   "it_export": "Hawaman apay",
@@ -273,6 +274,7 @@
   "it_financing": "Qullqi quy",
   "it_float": "Sencillo qullqi",
   "it_flows": "Kikinmanta llamkaykunata ruraq",
+  "it_flying": "Phawaykuna",
   "it_follow_ups": "Qatipaykuna",
   "it_groups": "Huñukuna",
   "it_growth": "Wiñay",
@@ -319,6 +321,7 @@
   "it_profit": "Mirayninnin",
   "it_profit_loss": "Ganancia, chinkasqapas",
   "it_projects": "Proyectokuna",
+  "it_protect": "Kaqniykunata waqaychay",
   "it_protection": "Harkay",
   "it_qr": "Tiendapa QR",
   "it_queue": "Suyay siq'i",
@@ -333,9 +336,11 @@
   "it_revoke": "Qichuy",
   "it_roles": "Ruwanakuna llamk'aypi",
   "it_running_low": "Tukukuchkan",
+  "it_sailing": "Illaykuna",
   "it_sales": "Rantikuykuna",
   "it_seats": "Tiyanakuna",
   "it_settings": "Churapakuykuna",
+  "it_shipments": "Apachikuykuna",
   "it_shop_page": "Tiendapa p'anqan",
   "it_shop_qr": "Tiendapa QR",
   "it_spend": "Qullqi tukuy",
@@ -799,11 +804,6 @@
   "write_message": "Huk willakuyta qillqay",
   "wrong_code": "Pantasqa unancha. Wakmanta ruway.",
   "your_data_yours": "Willakuyniykikunaqa qampam. Ima pachapas hawaman apay.",
-  "your_phone": "Telefono yupayniyki",
-  "it_driving": "Awtukuna",
-  "it_protect": "Kaqniykunata waqaychay",
-  "it_shipments": "Apachikuykuna",
-  "it_flying": "Phawaykuna",
-  "it_sailing": "Illaykuna"
+  "your_phone": "Telefono yupayniyki"
  }
 }

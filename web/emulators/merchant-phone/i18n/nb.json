@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
  "texts": {
   "account": "Konto",
   "active": "Aktiv",
@@ -263,6 +263,7 @@
   "it_directory": "Kundeliste",
   "it_documents": "Dokumenter og signering",
   "it_drafts": "Utkast",
+  "it_driving": "Kjøretøy",
   "it_evidence_packs": "Bevispakker",
   "it_expenses": "Utgifter",
   "it_export": "Eksportere",
@@ -273,6 +274,7 @@
   "it_financing": "Finansiering",
   "it_float": "Vekselkasse",
   "it_flows": "Automatiseringsbygger",
+  "it_flying": "Flyginger",
   "it_follow_ups": "Oppfølginger",
   "it_groups": "Grupper",
   "it_growth": "Vekst",
@@ -319,6 +321,7 @@
   "it_profit": "Fortjeneste",
   "it_profit_loss": "Resultatregnskap",
   "it_projects": "Prosjekter",
+  "it_protect": "Beskytt tingene mine",
   "it_protection": "Beskyttelse",
   "it_qr": "Butikkens QR-kode",
   "it_queue": "Kø",
@@ -333,9 +336,11 @@
   "it_revoke": "Tilbakekall",
   "it_roles": "Roller",
   "it_running_low": "Holder på å gå tom",
+  "it_sailing": "Turer",
   "it_sales": "Salg",
   "it_seats": "Plasser",
   "it_settings": "Innstillinger",
+  "it_shipments": "Forsendelser",
   "it_shop_page": "Butikkside",
   "it_shop_qr": "Butikkens QR-kode",
   "it_spend": "Utgifter",
@@ -799,11 +804,6 @@
   "write_message": "Skriv en melding",
   "wrong_code": "Feil kode. Prøv igjen.",
   "your_data_yours": "Dataene dine er dine. Eksporter dem når som helst.",
-  "your_phone": "Telefonnummeret ditt",
-  "it_driving": "Kjøretøy",
-  "it_protect": "Beskytt tingene mine",
-  "it_shipments": "Forsendelser",
-  "it_flying": "Flyginger",
-  "it_sailing": "Turer"
+  "your_phone": "Telefonnummeret ditt"
  }
 }

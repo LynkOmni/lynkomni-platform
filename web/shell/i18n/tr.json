@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "Hesap",
   "action_add": "İlkini ekle",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "Ziyaretçi kiosku",
   "emk_em_essential_agent_counter": "Temsilci tezgâhı",
   "emk_em_guard_gate_post": "Kapı noktası uygulaması",
+  "emk_em_guard_monitoring_wall": "İzleme duvarı",
   "emk_em_guard_patrol_phone": "Devriye uygulaması",
+  "emk_em_motion_bridge": "Tekne köprüüstü uygulaması",
+  "emk_em_motion_cockpit": "Kokpit",
+  "emk_em_motion_crew_phone": "Mürettebat uygulaması",
   "emk_em_motion_dispatch_desk": "Sevk masası",
   "emk_em_motion_driver_phone": "Sürücü uygulaması",
+  "emk_em_motion_drone_pilot": "Dron pilotu",
+  "emk_em_motion_flight_ops": "Uçuş operasyonları",
+  "emk_em_motion_hangar": "Hangar",
   "emk_em_motion_map": "Harita uygulaması",
+  "emk_em_motion_shore_office": "Kara ofisi",
   "emk_em_motion_tracker_phone": "Takip uygulaması",
   "emk_em_pay_till": "Kasada ödemeler",
   "emk_em_pos_counter_tablet": "Tezgâh tableti",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "İşletmenizin kullanıcı adı",
   "your_handle_partner": "Ortak kullanıcı adınız",
   "your_handle_shop": "Mağazanızın kullanıcı adı",
-  "your_handle_user": "Kullanıcı adınız",
-  "emk_em_motion_flight_ops": "Uçuş operasyonları",
-  "emk_em_motion_cockpit": "Kokpit",
-  "emk_em_motion_shore_office": "Kara ofisi",
-  "emk_em_motion_bridge": "Tekne köprüüstü uygulaması",
-  "emk_em_guard_monitoring_wall": "İzleme duvarı",
-  "emk_em_motion_hangar": "Hangar",
-  "emk_em_motion_drone_pilot": "Dron pilotu",
-  "emk_em_motion_crew_phone": "Mürettebat uygulaması"
+  "your_handle_user": "Kullanıcı adınız"
  }
 }

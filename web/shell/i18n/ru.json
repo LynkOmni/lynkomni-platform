@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "Аккаунт",
   "action_add": "Добавить первый",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "Киоск для посетителей",
   "emk_em_essential_agent_counter": "Стойка агента",
   "emk_em_guard_gate_post": "Приложение поста",
+  "emk_em_guard_monitoring_wall": "Стена наблюдения",
   "emk_em_guard_patrol_phone": "Приложение обхода",
+  "emk_em_motion_bridge": "Приложение мостика лодки",
+  "emk_em_motion_cockpit": "Кабина пилота",
+  "emk_em_motion_crew_phone": "Приложение экипажа",
   "emk_em_motion_dispatch_desk": "Диспетчерский пульт",
   "emk_em_motion_driver_phone": "Приложение водителя",
+  "emk_em_motion_drone_pilot": "Пилот дрона",
+  "emk_em_motion_flight_ops": "Управление полётами",
+  "emk_em_motion_hangar": "Ангар",
   "emk_em_motion_map": "Приложение карты",
+  "emk_em_motion_shore_office": "Береговой офис",
   "emk_em_motion_tracker_phone": "Приложение-трекер",
   "emk_em_pay_till": "Платежи на кассе",
   "emk_em_pos_counter_tablet": "Планшет у прилавка",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "Имя вашего бизнеса",
   "your_handle_partner": "Ваше имя партнёра",
   "your_handle_shop": "Имя вашего магазина",
-  "your_handle_user": "Ваше имя пользователя",
-  "emk_em_motion_flight_ops": "Управление полётами",
-  "emk_em_motion_cockpit": "Кабина пилота",
-  "emk_em_motion_shore_office": "Береговой офис",
-  "emk_em_motion_bridge": "Приложение мостика лодки",
-  "emk_em_guard_monitoring_wall": "Стена наблюдения",
-  "emk_em_motion_hangar": "Ангар",
-  "emk_em_motion_drone_pilot": "Пилот дрона",
-  "emk_em_motion_crew_phone": "Приложение экипажа"
+  "your_handle_user": "Ваше имя пользователя"
  }
 }

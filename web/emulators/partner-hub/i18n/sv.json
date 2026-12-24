@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "2572aa53bcff210bb5e78a81dac288019836e499c000d489b37e20a75c35aade",
+ "source_sha256": "24dc26e60eb9ef92ced33f57242f6d1a9757730bc5e2ff6e25187397b6aaf76c",
  "texts": {
   "hub_act_add_keys": "Nycklar tillagda",
   "hub_act_add_provider": "Leverantör tillagd",
@@ -164,6 +164,7 @@
   "hub_slot_momo_mtn": "MTN Mobile Money plånbok",
   "hub_slot_monitoring_centre": "Larmcentral, dag och natt",
   "hub_slot_mpesa": "M-Pesa plånbok",
+  "hub_slot_official_warnings": "Officiella varningar",
   "hub_slot_outside_sign_in": "Inloggning med externa konton",
   "hub_slot_payroll_engine": "Lönemotor för landet",
   "hub_slot_people_messaging": "Sms för LynkAttend, LynkQueue och LynkSurvey",
@@ -215,6 +216,7 @@
   "hub_slot_vcard_physical": "Tillverkare av fysiska kort",
   "hub_slot_vcard_wallet_tokens": "Kort i Apple Pay och Google Pay",
   "hub_slot_vehicle_data": "Data från uppkopplade bilar",
+  "hub_slot_vehicle_register": "Fordonsregister",
   "hub_slot_vote_identity_connectors": "Identitetskopplingar för LynkVote",
   "hub_slot_vote_mirror_witnesses_sandbox": "Vittnesspeglar för LynkVote",
   "hub_slot_vote_print_post": "Tryck och post för LynkVote",
@@ -238,8 +240,6 @@
   "hub_widest": "Bredast täckning",
   "role_partner_manager": "Partneransvarig",
   "role_security_reviewer": "Säkerhetsgranskare",
-  "role_support": "Support",
-  "hub_slot_official_warnings": "Officiella varningar",
-  "hub_slot_vehicle_register": "Fordonsregister"
+  "role_support": "Support"
  }
 }

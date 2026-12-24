@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "खाता",
   "action_add": "पहला जोड़ें",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "आगंतुक कियोस्क",
   "emk_em_essential_agent_counter": "एजेंट काउंटर",
   "emk_em_guard_gate_post": "गेट चौकी ऐप",
+  "emk_em_guard_monitoring_wall": "निगरानी दीवार",
   "emk_em_guard_patrol_phone": "गश्त ऐप",
+  "emk_em_motion_bridge": "नाव ब्रिज ऐप",
+  "emk_em_motion_cockpit": "कॉकपिट",
+  "emk_em_motion_crew_phone": "चालक दल ऐप",
   "emk_em_motion_dispatch_desk": "डिस्पैच डेस्क",
   "emk_em_motion_driver_phone": "ड्राइवर ऐप",
+  "emk_em_motion_drone_pilot": "ड्रोन पायलट",
+  "emk_em_motion_flight_ops": "उड़ान संचालन",
+  "emk_em_motion_hangar": "हैंगर",
   "emk_em_motion_map": "नक्शा ऐप",
+  "emk_em_motion_shore_office": "तट कार्यालय",
   "emk_em_motion_tracker_phone": "ट्रैकर ऐप",
   "emk_em_pay_till": "काउंटर पर भुगतान",
   "emk_em_pos_counter_tablet": "काउंटर टैबलेट",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "आपके व्यवसाय का हैंडल",
   "your_handle_partner": "आपका पार्टनर हैंडल",
   "your_handle_shop": "आपकी दुकान का हैंडल",
-  "your_handle_user": "आपका यूज़रनेम",
-  "emk_em_motion_flight_ops": "उड़ान संचालन",
-  "emk_em_motion_cockpit": "कॉकपिट",
-  "emk_em_motion_shore_office": "तट कार्यालय",
-  "emk_em_motion_bridge": "नाव ब्रिज ऐप",
-  "emk_em_guard_monitoring_wall": "निगरानी दीवार",
-  "emk_em_motion_hangar": "हैंगर",
-  "emk_em_motion_drone_pilot": "ड्रोन पायलट",
-  "emk_em_motion_crew_phone": "चालक दल ऐप"
+  "your_handle_user": "आपका यूज़रनेम"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "f3024b4b37025eea4a9c236028cf7a662b73a47ec3bfad685757b00066d6d30c",
+ "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
  "texts": {
   "academy": "Chuo",
   "academy_hint": "Somo fupi hufunguka kando ya skrini linayofundisha.",
@@ -94,6 +94,7 @@
   "ch_main_menu": "{n}. Menyu kuu",
   "ch_menu_help": "{n}. Msaada",
   "ch_menu_sell": "{n}. Uza",
+  "ch_menu_sos": "{n}. Omba msaada sasa",
   "ch_menu_stock": "{n}. Hisa",
   "ch_menu_today": "{n}. Mauzo ya leo",
   "ch_more": "{n}. Zaidi",
@@ -130,6 +131,9 @@
   "ch_s_start": "{n}. Anza",
   "ch_s_yes": "{n}. Ndiyo",
   "ch_sale_saved": "Mauzo yamehifadhiwa. Risiti {receipt}.",
+  "ch_sos": "Tuma wito wa msaada sasa?",
+  "ch_sos_sent": "Imetumwa. Wahusika wameambiwa. Ukiweza, piga nambari ya dharura ya eneo lako.",
+  "ch_sos_yes": "{n}. Ndiyo, tuma",
   "ch_stock_line": "{name}: {level}",
   "ch_title": "Mauzo dukani (LynkPOS)",
   "ch_today": "Leo: mauzo {count}, {total}",
@@ -522,10 +526,6 @@
   "why_sync_retry": "Muunganisho umerudi; mauzo na malipo yametumwa kwanza, picha mwisho.",
   "wrong_code": "Msimbo si sahihi",
   "wrong_pin": "PIN si sahihi",
-  "your_total": "Jumla yako",
-  "ch_menu_sos": "{n}. Omba msaada sasa",
-  "ch_sos": "Tuma wito wa msaada sasa?",
-  "ch_sos_sent": "Imetumwa. Wahusika wameambiwa. Ukiweza, piga nambari ya dharura ya eneo lako.",
-  "ch_sos_yes": "{n}. Ndiyo, tuma"
+  "your_total": "Jumla yako"
  }
 }

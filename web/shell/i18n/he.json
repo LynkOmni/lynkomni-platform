@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "חשבון",
   "action_add": "הוסיפו את הראשון",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "קיוסק מבקרים",
   "emk_em_essential_agent_counter": "דלפק סוכן",
   "emk_em_guard_gate_post": "אפליקציית השער",
+  "emk_em_guard_monitoring_wall": "קיר ניטור",
   "emk_em_guard_patrol_phone": "אפליקציית הסיור",
+  "emk_em_motion_bridge": "אפליקציית גשר הסירה",
+  "emk_em_motion_cockpit": "תא הטייס",
+  "emk_em_motion_crew_phone": "אפליקציית הצוות",
   "emk_em_motion_dispatch_desk": "עמדת שיבוץ",
   "emk_em_motion_driver_phone": "אפליקציית הנהג",
+  "emk_em_motion_drone_pilot": "טייס רחפן",
+  "emk_em_motion_flight_ops": "מבצעי טיסה",
+  "emk_em_motion_hangar": "האנגר",
   "emk_em_motion_map": "אפליקציית המפה",
+  "emk_em_motion_shore_office": "משרד החוף",
   "emk_em_motion_tracker_phone": "אפליקציית מעקב",
   "emk_em_pay_till": "תשלומים בקופה",
   "emk_em_pos_counter_tablet": "טאבלט דלפק",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "מזהה העסק שלך",
   "your_handle_partner": "מזהה השותף שלך",
   "your_handle_shop": "מזהה החנות שלך",
-  "your_handle_user": "שם המשתמש שלך",
-  "emk_em_motion_flight_ops": "מבצעי טיסה",
-  "emk_em_motion_cockpit": "תא הטייס",
-  "emk_em_motion_shore_office": "משרד החוף",
-  "emk_em_motion_bridge": "אפליקציית גשר הסירה",
-  "emk_em_guard_monitoring_wall": "קיר ניטור",
-  "emk_em_motion_hangar": "האנגר",
-  "emk_em_motion_drone_pilot": "טייס רחפן",
-  "emk_em_motion_crew_phone": "אפליקציית הצוות"
+  "your_handle_user": "שם המשתמש שלך"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "2572aa53bcff210bb5e78a81dac288019836e499c000d489b37e20a75c35aade",
+ "source_sha256": "24dc26e60eb9ef92ced33f57242f6d1a9757730bc5e2ff6e25187397b6aaf76c",
  "texts": {
   "hub_act_add_keys": "کلیلەکان زیاد کران",
   "hub_act_add_provider": "دابینکەر زیادکرا",
@@ -164,6 +164,7 @@
   "hub_slot_momo_mtn": "جزدانی MTN Mobile Money",
   "hub_slot_monitoring_centre": "ناوەندی چاودێری، شەو و ڕۆژ",
   "hub_slot_mpesa": "جزدانی M-Pesa",
+  "hub_slot_official_warnings": "ئاگادارکردنەوە فەرمییەکان",
   "hub_slot_outside_sign_in": "چوونەژوورەوە بە هەژماری دەرەکی",
   "hub_slot_payroll_engine": "بزوێنەری مووچەی وڵات",
   "hub_slot_people_messaging": "SMS بۆ LynkAttend، LynkQueue و LynkSurvey",
@@ -215,6 +216,7 @@
   "hub_slot_vcard_physical": "دروستکەری کارتی بەرجەستە",
   "hub_slot_vcard_wallet_tokens": "کارتەکان لە Apple Pay و Google Pay",
   "hub_slot_vehicle_data": "داتای ئۆتۆمبێلی بەستراو",
+  "hub_slot_vehicle_register": "تۆماری ئۆتۆمبێلەکان",
   "hub_slot_vote_identity_connectors": "بەستەرەکانی ناسنامە بۆ LynkVote",
   "hub_slot_vote_mirror_witnesses_sandbox": "وێنەی شایەت بۆ LynkVote",
   "hub_slot_vote_print_post": "چاپ و پۆست بۆ LynkVote",
@@ -238,8 +240,6 @@
   "hub_widest": "فراوانترین ڕووپێو",
   "role_partner_manager": "بەڕێوەبەری هاوبەشان",
   "role_security_reviewer": "پشکنەری ئاسایش",
-  "role_support": "پشتگیری",
-  "hub_slot_official_warnings": "ئاگادارکردنەوە فەرمییەکان",
-  "hub_slot_vehicle_register": "تۆماری ئۆتۆمبێلەکان"
+  "role_support": "پشتگیری"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Legg til den første",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "Besøkskiosk",
   "emk_em_essential_agent_counter": "Agentdisk",
   "emk_em_guard_gate_post": "Portpostapp",
+  "emk_em_guard_monitoring_wall": "Overvåkingsvegg",
   "emk_em_guard_patrol_phone": "Rundeapp",
+  "emk_em_motion_bridge": "Båtens broapp",
+  "emk_em_motion_cockpit": "Cockpit",
+  "emk_em_motion_crew_phone": "Mannskapsapp",
   "emk_em_motion_dispatch_desk": "Trafikkledelse",
   "emk_em_motion_driver_phone": "Sjåførapp",
+  "emk_em_motion_drone_pilot": "Dronepilot",
+  "emk_em_motion_flight_ops": "Flyoperasjoner",
+  "emk_em_motion_hangar": "Hangar",
   "emk_em_motion_map": "Kartapp",
+  "emk_em_motion_shore_office": "Landkontor",
   "emk_em_motion_tracker_phone": "Sporingsapp",
   "emk_em_pay_till": "Betalinger ved kassen",
   "emk_em_pos_counter_tablet": "Disknettbrett",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "Bedriftens identifikator",
   "your_handle_partner": "Partnerens identifikator",
   "your_handle_shop": "Butikkens identifikator",
-  "your_handle_user": "Brukernavnet ditt",
-  "emk_em_motion_flight_ops": "Flyoperasjoner",
-  "emk_em_motion_cockpit": "Cockpit",
-  "emk_em_motion_shore_office": "Landkontor",
-  "emk_em_motion_bridge": "Båtens broapp",
-  "emk_em_guard_monitoring_wall": "Overvåkingsvegg",
-  "emk_em_motion_hangar": "Hangar",
-  "emk_em_motion_drone_pilot": "Dronepilot",
-  "emk_em_motion_crew_phone": "Mannskapsapp"
+  "your_handle_user": "Brukernavnet ditt"
  }
 }

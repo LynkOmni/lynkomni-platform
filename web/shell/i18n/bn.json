@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "অ্যাকাউন্ট",
   "action_add": "প্রথমটি যোগ করুন",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "অতিথি কিয়স্ক",
   "emk_em_essential_agent_counter": "এজেন্ট কাউন্টার",
   "emk_em_guard_gate_post": "গেট পোস্ট অ্যাপ",
+  "emk_em_guard_monitoring_wall": "নজরদারি দেয়াল",
   "emk_em_guard_patrol_phone": "টহল অ্যাপ",
+  "emk_em_motion_bridge": "নৌকার ব্রিজ অ্যাপ",
+  "emk_em_motion_cockpit": "ককপিট",
+  "emk_em_motion_crew_phone": "নাবিক অ্যাপ",
   "emk_em_motion_dispatch_desk": "ডিসপ্যাচ ডেস্ক",
   "emk_em_motion_driver_phone": "চালকের অ্যাপ",
+  "emk_em_motion_drone_pilot": "ড্রোন পাইলট",
+  "emk_em_motion_flight_ops": "উড়ান পরিচালনা",
+  "emk_em_motion_hangar": "হ্যাঙ্গার",
   "emk_em_motion_map": "মানচিত্র অ্যাপ",
+  "emk_em_motion_shore_office": "তীরের অফিস",
   "emk_em_motion_tracker_phone": "ট্র্যাকার অ্যাপ",
   "emk_em_pay_till": "কাউন্টারে পেমেন্ট",
   "emk_em_pos_counter_tablet": "কাউন্টার ট্যাবলেট",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "আপনার ব্যবসার হ্যান্ডেল",
   "your_handle_partner": "আপনার অংশীদার হ্যান্ডেল",
   "your_handle_shop": "আপনার দোকানের হ্যান্ডেল",
-  "your_handle_user": "আপনার ইউজারনেম",
-  "emk_em_motion_flight_ops": "উড়ান পরিচালনা",
-  "emk_em_motion_cockpit": "ককপিট",
-  "emk_em_motion_shore_office": "তীরের অফিস",
-  "emk_em_motion_bridge": "নৌকার ব্রিজ অ্যাপ",
-  "emk_em_guard_monitoring_wall": "নজরদারি দেয়াল",
-  "emk_em_motion_hangar": "হ্যাঙ্গার",
-  "emk_em_motion_drone_pilot": "ড্রোন পাইলট",
-  "emk_em_motion_crew_phone": "নাবিক অ্যাপ"
+  "your_handle_user": "আপনার ইউজারনেম"
  }
 }

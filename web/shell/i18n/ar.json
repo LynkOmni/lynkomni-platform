@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "الحساب",
   "action_add": "أضف الأول",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "كشك الزوار",
   "emk_em_essential_agent_counter": "مكتب الوكيل",
   "emk_em_guard_gate_post": "تطبيق البوابة",
+  "emk_em_guard_monitoring_wall": "جدار المراقبة",
   "emk_em_guard_patrol_phone": "تطبيق الدورية",
+  "emk_em_motion_bridge": "تطبيق جسر القارب",
+  "emk_em_motion_cockpit": "قمرة القيادة",
+  "emk_em_motion_crew_phone": "تطبيق الطاقم",
   "emk_em_motion_dispatch_desk": "مكتب التوزيع",
   "emk_em_motion_driver_phone": "تطبيق السائق",
+  "emk_em_motion_drone_pilot": "طيار المسيّرة",
+  "emk_em_motion_flight_ops": "عمليات الطيران",
+  "emk_em_motion_hangar": "الحظيرة",
   "emk_em_motion_map": "تطبيق الخريطة",
+  "emk_em_motion_shore_office": "المكتب البري",
   "emk_em_motion_tracker_phone": "تطبيق التتبع",
   "emk_em_pay_till": "المدفوعات عند الدفع",
   "emk_em_pos_counter_tablet": "جهاز لوحي للمنضدة",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "معرّف نشاطك التجاري",
   "your_handle_partner": "معرّفك كشريك",
   "your_handle_shop": "معرّف متجرك",
-  "your_handle_user": "اسم المستخدم الخاص بك",
-  "emk_em_motion_flight_ops": "عمليات الطيران",
-  "emk_em_motion_cockpit": "قمرة القيادة",
-  "emk_em_motion_shore_office": "المكتب البري",
-  "emk_em_motion_bridge": "تطبيق جسر القارب",
-  "emk_em_guard_monitoring_wall": "جدار المراقبة",
-  "emk_em_motion_hangar": "الحظيرة",
-  "emk_em_motion_drone_pilot": "طيار المسيّرة",
-  "emk_em_motion_crew_phone": "تطبيق الطاقم"
+  "your_handle_user": "اسم المستخدم الخاص بك"
  }
 }

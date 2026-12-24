@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Dodaj pierwszy",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "Kiosk dla gości",
   "emk_em_essential_agent_counter": "Stanowisko agenta",
   "emk_em_guard_gate_post": "Aplikacja posterunku",
+  "emk_em_guard_monitoring_wall": "Ściana monitoringu",
   "emk_em_guard_patrol_phone": "Aplikacja obchodu",
+  "emk_em_motion_bridge": "Aplikacja mostka łodzi",
+  "emk_em_motion_cockpit": "Kokpit",
+  "emk_em_motion_crew_phone": "Aplikacja załogi",
   "emk_em_motion_dispatch_desk": "Stanowisko dyspozytora",
   "emk_em_motion_driver_phone": "Aplikacja kierowcy",
+  "emk_em_motion_drone_pilot": "Pilot drona",
+  "emk_em_motion_flight_ops": "Operacje lotnicze",
+  "emk_em_motion_hangar": "Hangar",
   "emk_em_motion_map": "Aplikacja mapy",
+  "emk_em_motion_shore_office": "Biuro na lądzie",
   "emk_em_motion_tracker_phone": "Aplikacja lokalizująca",
   "emk_em_pay_till": "Płatności przy kasie",
   "emk_em_pos_counter_tablet": "Tablet przy ladzie",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "Nazwa Twojej firmy",
   "your_handle_partner": "Twoja nazwa partnera",
   "your_handle_shop": "Nazwa Twojego sklepu",
-  "your_handle_user": "Twoja nazwa użytkownika",
-  "emk_em_motion_flight_ops": "Operacje lotnicze",
-  "emk_em_motion_cockpit": "Kokpit",
-  "emk_em_motion_shore_office": "Biuro na lądzie",
-  "emk_em_motion_bridge": "Aplikacja mostka łodzi",
-  "emk_em_guard_monitoring_wall": "Ściana monitoringu",
-  "emk_em_motion_hangar": "Hangar",
-  "emk_em_motion_drone_pilot": "Pilot drona",
-  "emk_em_motion_crew_phone": "Aplikacja załogi"
+  "your_handle_user": "Twoja nazwa użytkownika"
  }
 }

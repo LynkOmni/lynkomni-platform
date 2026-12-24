@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "2572aa53bcff210bb5e78a81dac288019836e499c000d489b37e20a75c35aade",
+ "source_sha256": "24dc26e60eb9ef92ced33f57242f6d1a9757730bc5e2ff6e25187397b6aaf76c",
  "texts": {
   "hub_act_add_keys": "Kulcsok hozzáadva",
   "hub_act_add_provider": "Szolgáltató hozzáadva",
@@ -164,6 +164,7 @@
   "hub_slot_momo_mtn": "MTN Mobile Money pénztárca",
   "hub_slot_monitoring_centre": "Felügyeleti központ, éjjel-nappal",
   "hub_slot_mpesa": "M-Pesa pénztárca",
+  "hub_slot_official_warnings": "Hivatalos riasztások",
   "hub_slot_outside_sign_in": "Bejelentkezés külső fiókokkal",
   "hub_slot_payroll_engine": "Az ország bérszámfejtő motorja",
   "hub_slot_people_messaging": "SMS-ek a LynkAttendhez, LynkQueue-hoz és LynkSurveyhez",
@@ -215,6 +216,7 @@
   "hub_slot_vcard_physical": "Fizikai kártyák gyártója",
   "hub_slot_vcard_wallet_tokens": "Kártyák az Apple Payben és a Google Payben",
   "hub_slot_vehicle_data": "Csatlakoztatott autók adatai",
+  "hub_slot_vehicle_register": "Járműnyilvántartások",
   "hub_slot_vote_identity_connectors": "Személyazonossági csatlakozók a LynkVote-hoz",
   "hub_slot_vote_mirror_witnesses_sandbox": "Tanúi tükrök a LynkVote-hoz",
   "hub_slot_vote_print_post": "Nyomtatás és posta a LynkVote-hoz",
@@ -238,8 +240,6 @@
   "hub_widest": "Legszélesebb lefedettség",
   "role_partner_manager": "Partnerkapcsolati vezető",
   "role_security_reviewer": "Biztonsági ellenőr",
-  "role_support": "Ügyfélszolgálat",
-  "hub_slot_official_warnings": "Hivatalos riasztások",
-  "hub_slot_vehicle_register": "Járműnyilvántartások"
+  "role_support": "Ügyfélszolgálat"
  }
 }

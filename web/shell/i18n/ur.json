@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "اکاؤنٹ",
   "action_add": "پہلا شامل کریں",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "مہمانوں کا کیوسک",
   "emk_em_essential_agent_counter": "ایجنٹ کاؤنٹر",
   "emk_em_guard_gate_post": "گیٹ پوسٹ ایپ",
+  "emk_em_guard_monitoring_wall": "نگرانی دیوار",
   "emk_em_guard_patrol_phone": "گشت ایپ",
+  "emk_em_motion_bridge": "کشتی کے برج کی ایپ",
+  "emk_em_motion_cockpit": "کاک پٹ",
+  "emk_em_motion_crew_phone": "عملے کی ایپ",
   "emk_em_motion_dispatch_desk": "ڈسپیچ ڈیسک",
   "emk_em_motion_driver_phone": "ڈرائیور ایپ",
+  "emk_em_motion_drone_pilot": "ڈرون پائلٹ",
+  "emk_em_motion_flight_ops": "پرواز آپریشنز",
+  "emk_em_motion_hangar": "ہینگر",
   "emk_em_motion_map": "نقشہ ایپ",
+  "emk_em_motion_shore_office": "ساحلی دفتر",
   "emk_em_motion_tracker_phone": "ٹریکر ایپ",
   "emk_em_pay_till": "کاؤنٹر پر ادائیگیاں",
   "emk_em_pos_counter_tablet": "کاؤنٹر ٹیبلیٹ",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "آپ کے کاروبار کا ہینڈل",
   "your_handle_partner": "آپ کا پارٹنر ہینڈل",
   "your_handle_shop": "آپ کی دکان کا ہینڈل",
-  "your_handle_user": "آپ کا صارف نام",
-  "emk_em_motion_flight_ops": "پرواز آپریشنز",
-  "emk_em_motion_cockpit": "کاک پٹ",
-  "emk_em_motion_shore_office": "ساحلی دفتر",
-  "emk_em_motion_bridge": "کشتی کے برج کی ایپ",
-  "emk_em_guard_monitoring_wall": "نگرانی دیوار",
-  "emk_em_motion_hangar": "ہینگر",
-  "emk_em_motion_drone_pilot": "ڈرون پائلٹ",
-  "emk_em_motion_crew_phone": "عملے کی ایپ"
+  "your_handle_user": "آپ کا صارف نام"
  }
 }

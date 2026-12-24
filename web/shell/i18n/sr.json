@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "Налог",
   "action_add": "Додај први",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "Киоск за посетиоце",
   "emk_em_essential_agent_counter": "Шалтер агента",
   "emk_em_guard_gate_post": "Апликација за капију",
+  "emk_em_guard_monitoring_wall": "Зид за надзор",
   "emk_em_guard_patrol_phone": "Апликација за обилазак",
+  "emk_em_motion_bridge": "Апликација за мост чамца",
+  "emk_em_motion_cockpit": "Пилотска кабина",
+  "emk_em_motion_crew_phone": "Апликација за посаду",
   "emk_em_motion_dispatch_desk": "Диспечерски пулт",
   "emk_em_motion_driver_phone": "Апликација за возаче",
+  "emk_em_motion_drone_pilot": "Пилот дрона",
+  "emk_em_motion_flight_ops": "Летачке операције",
+  "emk_em_motion_hangar": "Хангар",
   "emk_em_motion_map": "Апликација мапе",
+  "emk_em_motion_shore_office": "Канцеларија на копну",
   "emk_em_motion_tracker_phone": "Апликација за праћење",
   "emk_em_pay_till": "Плаћања на каси",
   "emk_em_pos_counter_tablet": "Таблет за пулт",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "Идентификатор ваше фирме",
   "your_handle_partner": "Ваш партнерски идентификатор",
   "your_handle_shop": "Идентификатор ваше продавнице",
-  "your_handle_user": "Ваше корисничко име",
-  "emk_em_motion_flight_ops": "Летачке операције",
-  "emk_em_motion_cockpit": "Пилотска кабина",
-  "emk_em_motion_shore_office": "Канцеларија на копну",
-  "emk_em_motion_bridge": "Апликација за мост чамца",
-  "emk_em_guard_monitoring_wall": "Зид за надзор",
-  "emk_em_motion_hangar": "Хангар",
-  "emk_em_motion_drone_pilot": "Пилот дрона",
-  "emk_em_motion_crew_phone": "Апликација за посаду"
+  "your_handle_user": "Ваше корисничко име"
  }
 }

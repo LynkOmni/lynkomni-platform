@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "2572aa53bcff210bb5e78a81dac288019836e499c000d489b37e20a75c35aade",
+ "source_sha256": "24dc26e60eb9ef92ced33f57242f6d1a9757730bc5e2ff6e25187397b6aaf76c",
  "texts": {
   "hub_act_add_keys": "ቁልፎች ታክለዋል",
   "hub_act_add_provider": "አቅራቢ ተጨምሯል",
@@ -164,6 +164,7 @@
   "hub_slot_momo_mtn": "የMTN Mobile Money ቦርሳ",
   "hub_slot_monitoring_centre": "የክትትል ማዕከል፣ ቀን እና ሌሊት",
   "hub_slot_mpesa": "የM-Pesa ቦርሳ",
+  "hub_slot_official_warnings": "ይፋዊ ማስጠንቀቂያዎች",
   "hub_slot_outside_sign_in": "በውጭ መለያዎች መግባት",
   "hub_slot_payroll_engine": "የአገሪቱ የደመወዝ ሞተር",
   "hub_slot_people_messaging": "SMS ለLynkAttend፣ LynkQueue እና LynkSurvey",
@@ -215,6 +216,7 @@
   "hub_slot_vcard_physical": "አካላዊ ካርድ አምራች",
   "hub_slot_vcard_wallet_tokens": "ካርዶች በApple Pay እና Google Pay",
   "hub_slot_vehicle_data": "የተገናኙ መኪኖች መረጃ",
+  "hub_slot_vehicle_register": "የተሽከርካሪ መዝገቦች",
   "hub_slot_vote_identity_connectors": "ለLynkVote የማንነት አገናኞች",
   "hub_slot_vote_mirror_witnesses_sandbox": "ለLynkVote የምስክር ቅጂዎች",
   "hub_slot_vote_print_post": "ለLynkVote ህትመት እና ፖስታ",
@@ -238,8 +240,6 @@
   "hub_widest": "ሰፊው ሽፋን",
   "role_partner_manager": "የአጋር አስተዳዳሪ",
   "role_security_reviewer": "የደኅንነት ገምጋሚ",
-  "role_support": "ድጋፍ",
-  "hub_slot_official_warnings": "ይፋዊ ማስጠንቀቂያዎች",
-  "hub_slot_vehicle_register": "የተሽከርካሪ መዝገቦች"
+  "role_support": "ድጋፍ"
  }
 }

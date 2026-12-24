@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
  "texts": {
   "account": "Asusu",
   "active": "Mai aiki",
@@ -263,6 +263,7 @@
   "it_directory": "Jerin abokan ciniki",
   "it_documents": "Takardu da sa hannu",
   "it_drafts": "Daftari",
+  "it_driving": "Motoci",
   "it_evidence_packs": "Fakitin shaida",
   "it_expenses": "Kashe kuɗi",
   "it_export": "Fitarwa",
@@ -273,6 +274,7 @@
   "it_financing": "Tallafin kuɗi",
   "it_float": "Jari",
   "it_flows": "Mai gina aiki ta atomatik",
+  "it_flying": "Tashe-tashen jirgi",
   "it_follow_ups": "Bibiya",
   "it_groups": "Ƙungiyoyi",
   "it_growth": "Haɓaka",
@@ -319,6 +321,7 @@
   "it_profit": "Riba",
   "it_profit_loss": "Riba da asara",
   "it_projects": "Shirin ayyuka",
+  "it_protect": "Kare kayana",
   "it_protection": "Kariya",
   "it_qr": "QR na shago",
   "it_queue": "Layi",
@@ -333,9 +336,11 @@
   "it_revoke": "Janye",
   "it_roles": "Matsayi",
   "it_running_low": "Yana ƙarewa",
+  "it_sailing": "Duk tafiyar ruwa",
   "it_sales": "Tallace",
   "it_seats": "Kujeru",
   "it_settings": "Saituna",
+  "it_shipments": "Kayan da aka aika",
   "it_shop_page": "Shafin shago",
   "it_shop_qr": "QR na shago",
   "it_spend": "Kashe kuɗi",
@@ -799,11 +804,6 @@
   "write_message": "Rubuta saƙo",
   "wrong_code": "Lamba ba daidai ba. Sake gwadawa.",
   "your_data_yours": "Bayananku naku ne. Fitar da su kowane lokaci.",
-  "your_phone": "Lambar wayarku",
-  "it_driving": "Motoci",
-  "it_protect": "Kare kayana",
-  "it_shipments": "Kayan da aka aika",
-  "it_flying": "Tashe-tashen jirgi",
-  "it_sailing": "Duk tafiyar ruwa"
+  "your_phone": "Lambar wayarku"
  }
 }

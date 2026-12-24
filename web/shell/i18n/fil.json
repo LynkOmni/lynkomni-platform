@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "Account",
   "action_add": "Idagdag ang una",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "Kiosk ng bisita",
   "emk_em_essential_agent_counter": "Counter ng ahente",
   "emk_em_guard_gate_post": "App ng tarangkahan",
+  "emk_em_guard_monitoring_wall": "Pader ng pagbabantay",
   "emk_em_guard_patrol_phone": "App ng ronda",
+  "emk_em_motion_bridge": "App ng tulay ng bangka",
+  "emk_em_motion_cockpit": "Kabina ng piloto",
+  "emk_em_motion_crew_phone": "App ng tripulante",
   "emk_em_motion_dispatch_desk": "Dispatch desk",
   "emk_em_motion_driver_phone": "App ng driver",
+  "emk_em_motion_drone_pilot": "Piloto ng drone",
+  "emk_em_motion_flight_ops": "Operasyon ng lipad",
+  "emk_em_motion_hangar": "Hangar",
   "emk_em_motion_map": "App ng mapa",
+  "emk_em_motion_shore_office": "Opisina sa pampang",
   "emk_em_motion_tracker_phone": "Tracker app",
   "emk_em_pay_till": "Bayad sa kahera",
   "emk_em_pos_counter_tablet": "Counter tablet",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "Ang handle ng negosyo mo",
   "your_handle_partner": "Ang partner handle mo",
   "your_handle_shop": "Ang handle ng tindahan mo",
-  "your_handle_user": "Ang username mo",
-  "emk_em_motion_flight_ops": "Operasyon ng lipad",
-  "emk_em_motion_cockpit": "Kabina ng piloto",
-  "emk_em_motion_shore_office": "Opisina sa pampang",
-  "emk_em_motion_bridge": "App ng tulay ng bangka",
-  "emk_em_guard_monitoring_wall": "Pader ng pagbabantay",
-  "emk_em_motion_hangar": "Hangar",
-  "emk_em_motion_drone_pilot": "Piloto ng drone",
-  "emk_em_motion_crew_phone": "App ng tripulante"
+  "your_handle_user": "Ang username mo"
  }
 }

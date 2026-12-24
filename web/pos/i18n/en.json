@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "f3024b4b37025eea4a9c236028cf7a662b73a47ec3bfad685757b00066d6d30c",
+ "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
  "texts": {
   "academy": "Academy",
   "academy_hint": "A short course opens beside the screen it teaches.",
@@ -94,6 +94,7 @@
   "ch_main_menu": "{n}. Main menu",
   "ch_menu_help": "{n}. Help",
   "ch_menu_sell": "{n}. Sell",
+  "ch_menu_sos": "{n}. Ask for help now",
   "ch_menu_stock": "{n}. Stock",
   "ch_menu_today": "{n}. Today's sales",
   "ch_more": "{n}. More",
@@ -130,6 +131,9 @@
   "ch_s_start": "{n}. Start",
   "ch_s_yes": "{n}. Yes",
   "ch_sale_saved": "Sale saved. Receipt {receipt}.",
+  "ch_sos": "Send a call for help now?",
+  "ch_sos_sent": "Sent. The people in charge are told. If you can, call your local emergency number.",
+  "ch_sos_yes": "{n}. Yes, send it",
   "ch_stock_line": "{name}: {level}",
   "ch_title": "Point of sale (LynkPOS)",
   "ch_today": "Today: {count} sales, {total}",
@@ -522,10 +526,6 @@
   "why_sync_retry": "The link came back; sales and payments were sent first, pictures last.",
   "wrong_code": "Wrong code",
   "wrong_pin": "Wrong PIN",
-  "your_total": "Your total",
-  "ch_menu_sos": "{n}. Ask for help now",
-  "ch_sos": "Send a call for help now?",
-  "ch_sos_sent": "Sent. The people in charge are told. If you can, call your local emergency number.",
-  "ch_sos_yes": "{n}. Yes, send it"
+  "your_total": "Your total"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
  "texts": {
   "account": "Račun",
   "active": "Aktivno",
@@ -263,6 +263,7 @@
   "it_directory": "Spisak kupaca",
   "it_documents": "Dokumenti i potpisivanje",
   "it_drafts": "Nacrti",
+  "it_driving": "Vozila",
   "it_evidence_packs": "Paketi dokaza",
   "it_expenses": "Troškovi",
   "it_export": "Izvoz",
@@ -273,6 +274,7 @@
   "it_financing": "Finansiranje",
   "it_float": "Sitniš",
   "it_flows": "Graditelj automatizacija",
+  "it_flying": "Letovi",
   "it_follow_ups": "Praćenja",
   "it_groups": "Grupe",
   "it_growth": "Rast",
@@ -319,6 +321,7 @@
   "it_profit": "Dobit",
   "it_profit_loss": "Račun dobiti i gubitka",
   "it_projects": "Projekti",
+  "it_protect": "Zaštiti moje stvari",
   "it_protection": "Zaštita",
   "it_qr": "QR kod prodavnice",
   "it_queue": "Red",
@@ -333,9 +336,11 @@
   "it_revoke": "Opozovi",
   "it_roles": "Uloge",
   "it_running_low": "Pri kraju",
+  "it_sailing": "Putovanja",
   "it_sales": "Prodaja",
   "it_seats": "Mjesta",
   "it_settings": "Postavke",
+  "it_shipments": "Pošiljke",
   "it_shop_page": "Stranica prodavnice",
   "it_shop_qr": "QR kod prodavnice",
   "it_spend": "Potrošnja",
@@ -799,11 +804,6 @@
   "write_message": "Napišite poruku",
   "wrong_code": "Pogrešan kod. Pokušajte ponovo.",
   "your_data_yours": "Vaši su podaci vaši. Izvezite ih bilo kada.",
-  "your_phone": "Vaš broj telefona",
-  "it_driving": "Vozila",
-  "it_protect": "Zaštiti moje stvari",
-  "it_shipments": "Pošiljke",
-  "it_flying": "Letovi",
-  "it_sailing": "Putovanja"
+  "your_phone": "Vaš broj telefona"
  }
 }

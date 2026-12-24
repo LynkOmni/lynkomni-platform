@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "2572aa53bcff210bb5e78a81dac288019836e499c000d489b37e20a75c35aade",
+ "source_sha256": "24dc26e60eb9ef92ced33f57242f6d1a9757730bc5e2ff6e25187397b6aaf76c",
  "texts": {
   "hub_act_add_keys": "চাবি যোগ হয়েছে",
   "hub_act_add_provider": "সরবরাহকারী যোগ হয়েছে",
@@ -164,6 +164,7 @@
   "hub_slot_momo_mtn": "MTN Mobile Money ওয়ালেট",
   "hub_slot_monitoring_centre": "নজরদারি কেন্দ্র, দিনরাত",
   "hub_slot_mpesa": "M-Pesa ওয়ালেট",
+  "hub_slot_official_warnings": "সরকারি সতর্কতা",
   "hub_slot_outside_sign_in": "বাইরের অ্যাকাউন্ট দিয়ে সাইন ইন",
   "hub_slot_payroll_engine": "দেশের বেতন ইঞ্জিন",
   "hub_slot_people_messaging": "LynkAttend, LynkQueue ও LynkSurvey এর জন্য SMS",
@@ -215,6 +216,7 @@
   "hub_slot_vcard_physical": "বাস্তব কার্ড প্রস্তুতকারক",
   "hub_slot_vcard_wallet_tokens": "Apple Pay ও Google Pay তে কার্ড",
   "hub_slot_vehicle_data": "সংযুক্ত গাড়ির তথ্য",
+  "hub_slot_vehicle_register": "যানবাহন নিবন্ধন তালিকা",
   "hub_slot_vote_identity_connectors": "LynkVote এর জন্য পরিচয় সংযোগকারী",
   "hub_slot_vote_mirror_witnesses_sandbox": "LynkVote এর জন্য সাক্ষী প্রতিলিপি",
   "hub_slot_vote_print_post": "LynkVote এর জন্য ছাপা ও ডাক",
@@ -238,8 +240,6 @@
   "hub_widest": "সবচেয়ে বড় বিস্তার",
   "role_partner_manager": "অংশীদার ব্যবস্থাপক",
   "role_security_reviewer": "নিরাপত্তা পর্যালোচক",
-  "role_support": "সহায়তা",
-  "hub_slot_official_warnings": "সরকারি সতর্কতা",
-  "hub_slot_vehicle_register": "যানবাহন নিবন্ধন তালিকা"
+  "role_support": "সহায়তা"
  }
 }

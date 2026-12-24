@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "2572aa53bcff210bb5e78a81dac288019836e499c000d489b37e20a75c35aade",
+ "source_sha256": "24dc26e60eb9ef92ced33f57242f6d1a9757730bc5e2ff6e25187397b6aaf76c",
  "texts": {
   "hub_act_add_keys": "Funguo zimeongezwa",
   "hub_act_add_provider": "Mtoa huduma ameongezwa",
@@ -164,6 +164,7 @@
   "hub_slot_momo_mtn": "Pochi ya MTN Mobile Money",
   "hub_slot_monitoring_centre": "Kituo cha ufuatiliaji, mchana na usiku",
   "hub_slot_mpesa": "Pochi ya M-Pesa",
+  "hub_slot_official_warnings": "Maonyo rasmi",
   "hub_slot_outside_sign_in": "Kuingia kwa akaunti za nje",
   "hub_slot_payroll_engine": "Injini ya mishahara ya nchi",
   "hub_slot_people_messaging": "SMS kwa LynkAttend, LynkQueue na LynkSurvey",
@@ -215,6 +216,7 @@
   "hub_slot_vcard_physical": "Mtengenezaji wa kadi halisi",
   "hub_slot_vcard_wallet_tokens": "Kadi kwenye Apple Pay na Google Pay",
   "hub_slot_vehicle_data": "Data ya magari yaliyounganishwa",
+  "hub_slot_vehicle_register": "Rejista za magari",
   "hub_slot_vote_identity_connectors": "Viunganishi vya utambulisho kwa LynkVote",
   "hub_slot_vote_mirror_witnesses_sandbox": "Nakala za mashahidi kwa LynkVote",
   "hub_slot_vote_print_post": "Uchapishaji na posta kwa LynkVote",
@@ -238,8 +240,6 @@
   "hub_widest": "Ueneaji mpana zaidi",
   "role_partner_manager": "Msimamizi wa washirika",
   "role_security_reviewer": "Mkaguzi wa usalama",
-  "role_support": "Msaada",
-  "hub_slot_official_warnings": "Maonyo rasmi",
-  "hub_slot_vehicle_register": "Rejista za magari"
+  "role_support": "Msaada"
  }
 }

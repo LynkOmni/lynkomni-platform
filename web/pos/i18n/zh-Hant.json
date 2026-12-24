@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "f3024b4b37025eea4a9c236028cf7a662b73a47ec3bfad685757b00066d6d30c",
+ "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
  "texts": {
   "academy": "學院",
   "academy_hint": "簡短課程會在它所講解的畫面旁邊開啟。",
@@ -94,6 +94,7 @@
   "ch_main_menu": "{n}. 主選單",
   "ch_menu_help": "{n}. 說明",
   "ch_menu_sell": "{n}. 銷售",
+  "ch_menu_sos": "{n}. 立即求助",
   "ch_menu_stock": "{n}. 庫存",
   "ch_menu_today": "{n}. 今日銷售",
   "ch_more": "{n}. 更多",
@@ -130,6 +131,9 @@
   "ch_s_start": "{n}. 開始",
   "ch_s_yes": "{n}. 是",
   "ch_sale_saved": "銷售已儲存。收據 {receipt}。",
+  "ch_sos": "現在發送求助嗎？",
+  "ch_sos_sent": "已發送。負責人已收到通知。如果可以，請撥打當地緊急電話。",
+  "ch_sos_yes": "{n}. 是，發送",
   "ch_stock_line": "{name}：{level}",
   "ch_title": "收銀（LynkPOS）",
   "ch_today": "今天：{count} 筆銷售，{total}",
@@ -522,10 +526,6 @@
   "why_sync_retry": "連線已恢復；先傳送了銷售和付款，圖片最後傳送。",
   "wrong_code": "代碼錯誤",
   "wrong_pin": "密碼錯誤",
-  "your_total": "您的合計",
-  "ch_menu_sos": "{n}. 立即求助",
-  "ch_sos": "現在發送求助嗎？",
-  "ch_sos_sent": "已發送。負責人已收到通知。如果可以，請撥打當地緊急電話。",
-  "ch_sos_yes": "{n}. 是，發送"
+  "your_total": "您的合計"
  }
 }

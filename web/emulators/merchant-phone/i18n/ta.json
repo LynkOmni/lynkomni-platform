@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
  "texts": {
   "account": "கணக்கு",
   "active": "செயலில்",
@@ -263,6 +263,7 @@
   "it_directory": "வாடிக்கையாளர் பட்டியல்",
   "it_documents": "ஆவணங்கள் மற்றும் கையொப்பம்",
   "it_drafts": "வரைவுகள்",
+  "it_driving": "வாகனங்கள்",
   "it_evidence_packs": "சான்றுத் தொகுப்புகள்",
   "it_expenses": "செலவுகள்",
   "it_export": "ஏற்றுமதி",
@@ -273,6 +274,7 @@
   "it_financing": "நிதியுதவி",
   "it_float": "இருப்பு நிதி",
   "it_flows": "தானியக்க உருவாக்கி",
+  "it_flying": "பயணங்கள்",
   "it_follow_ups": "பின்தொடர்தல்கள்",
   "it_groups": "குழுக்கள்",
   "it_growth": "வளர்ச்சி",
@@ -319,6 +321,7 @@
   "it_profit": "லாபம்",
   "it_profit_loss": "லாப நட்டம்",
   "it_projects": "திட்டங்கள்",
+  "it_protect": "என் பொருட்களைப் பாதுகா",
   "it_protection": "பாதுகாப்பு",
   "it_qr": "கடை QR",
   "it_queue": "வரிசை",
@@ -333,9 +336,11 @@
   "it_revoke": "நீக்கு",
   "it_roles": "பங்குகள்",
   "it_running_low": "தீர்ந்துவருகிறது",
+  "it_sailing": "பயணங்கள்",
   "it_sales": "விற்பனை",
   "it_seats": "இருக்கைகள்",
   "it_settings": "அமைப்புகள்",
+  "it_shipments": "அனுப்புதல்கள்",
   "it_shop_page": "கடைப் பக்கம்",
   "it_shop_qr": "கடை QR",
   "it_spend": "செலவு",
@@ -799,11 +804,6 @@
   "write_message": "செய்தி எழுதவும்",
   "wrong_code": "குறியீடு தவறு. மீண்டும் முயலவும்.",
   "your_data_yours": "உங்கள் தரவு உங்களுடையது. எப்போது வேண்டுமானாலும் ஏற்றுமதி செய்யலாம்.",
-  "your_phone": "உங்கள் தொலைபேசி எண்",
-  "it_driving": "வாகனங்கள்",
-  "it_protect": "என் பொருட்களைப் பாதுகா",
-  "it_shipments": "அனுப்புதல்கள்",
-  "it_flying": "பயணங்கள்",
-  "it_sailing": "பயணங்கள்"
+  "your_phone": "உங்கள் தொலைபேசி எண்"
  }
 }

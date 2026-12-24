@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
  "texts": {
   "account": "Akaunti",
   "active": "Inatumika",
@@ -263,6 +263,7 @@
   "it_directory": "Orodha ya wateja",
   "it_documents": "Nyaraka na kusaini",
   "it_drafts": "Rasimu",
+  "it_driving": "Magari",
   "it_evidence_packs": "Vifurushi vya ushahidi",
   "it_expenses": "Matumizi",
   "it_export": "Hamisha",
@@ -273,6 +274,7 @@
   "it_financing": "Ufadhili",
   "it_float": "Salio la kazi",
   "it_flows": "Kijenzi cha mitambo",
+  "it_flying": "Safari za ndege",
   "it_follow_ups": "Ufuatiliaji",
   "it_groups": "Vikundi",
   "it_growth": "Ukuaji",
@@ -319,6 +321,7 @@
   "it_profit": "Faida",
   "it_profit_loss": "Faida na hasara",
   "it_projects": "Miradi",
+  "it_protect": "Linda vitu vyangu",
   "it_protection": "Ulinzi",
   "it_qr": "QR ya duka",
   "it_queue": "Foleni",
@@ -333,9 +336,11 @@
   "it_revoke": "Batilisha",
   "it_roles": "Majukumu",
   "it_running_low": "Zinakaribia kuisha",
+  "it_sailing": "Safari",
   "it_sales": "Mauzo",
   "it_seats": "Nafasi",
   "it_settings": "Mipangilio",
+  "it_shipments": "Mizigo",
   "it_shop_page": "Ukurasa wa duka",
   "it_shop_qr": "QR ya duka",
   "it_spend": "Matumizi ya kadi",
@@ -799,11 +804,6 @@
   "write_message": "Andika ujumbe",
   "wrong_code": "Msimbo si sahihi. Jaribu tena.",
   "your_data_yours": "Data yako ni yako. Ihamishe wakati wowote.",
-  "your_phone": "Namba yako ya simu",
-  "it_driving": "Magari",
-  "it_protect": "Linda vitu vyangu",
-  "it_shipments": "Mizigo",
-  "it_flying": "Safari za ndege",
-  "it_sailing": "Safari"
+  "your_phone": "Namba yako ya simu"
  }
 }

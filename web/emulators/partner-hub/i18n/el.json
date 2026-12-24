@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "2572aa53bcff210bb5e78a81dac288019836e499c000d489b37e20a75c35aade",
+ "source_sha256": "24dc26e60eb9ef92ced33f57242f6d1a9757730bc5e2ff6e25187397b6aaf76c",
  "texts": {
   "hub_act_add_keys": "Τα κλειδιά προστέθηκαν",
   "hub_act_add_provider": "Ο πάροχος προστέθηκε",
@@ -164,6 +164,7 @@
   "hub_slot_momo_mtn": "Πορτοφόλι MTN Mobile Money",
   "hub_slot_monitoring_centre": "Κέντρο παρακολούθησης, μέρα και νύχτα",
   "hub_slot_mpesa": "Πορτοφόλι M-Pesa",
+  "hub_slot_official_warnings": "Επίσημες προειδοποιήσεις",
   "hub_slot_outside_sign_in": "Σύνδεση με εξωτερικούς λογαριασμούς",
   "hub_slot_payroll_engine": "Σύστημα μισθοδοσίας της χώρας",
   "hub_slot_people_messaging": "SMS για τα LynkAttend, LynkQueue και LynkSurvey",
@@ -215,6 +216,7 @@
   "hub_slot_vcard_physical": "Κατασκευαστής φυσικών καρτών",
   "hub_slot_vcard_wallet_tokens": "Κάρτες στο Apple Pay και το Google Pay",
   "hub_slot_vehicle_data": "Δεδομένα συνδεδεμένων αυτοκινήτων",
+  "hub_slot_vehicle_register": "Μητρώα οχημάτων",
   "hub_slot_vote_identity_connectors": "Συνδέσεις ταυτότητας για το LynkVote",
   "hub_slot_vote_mirror_witnesses_sandbox": "Καθρέφτες μαρτύρων για το LynkVote",
   "hub_slot_vote_print_post": "Εκτύπωση και ταχυδρομείο για το LynkVote",
@@ -238,8 +240,6 @@
   "hub_widest": "Ευρύτερη κάλυψη",
   "role_partner_manager": "Υπεύθυνος συνεργατών",
   "role_security_reviewer": "Ελεγκτής ασφαλείας",
-  "role_support": "Υποστήριξη",
-  "hub_slot_official_warnings": "Επίσημες προειδοποιήσεις",
-  "hub_slot_vehicle_register": "Μητρώα οχημάτων"
+  "role_support": "Υποστήριξη"
  }
 }

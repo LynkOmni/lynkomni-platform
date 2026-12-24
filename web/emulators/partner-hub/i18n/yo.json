@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "2572aa53bcff210bb5e78a81dac288019836e499c000d489b37e20a75c35aade",
+ "source_sha256": "24dc26e60eb9ef92ced33f57242f6d1a9757730bc5e2ff6e25187397b6aaf76c",
  "texts": {
   "hub_act_add_keys": "A ti fi kọ́kọ́rọ́ kún un",
   "hub_act_add_provider": "A ti fi olùpèsè kún un",
@@ -164,6 +164,7 @@
   "hub_slot_momo_mtn": "Àpò MTN Mobile Money",
   "hub_slot_monitoring_centre": "Ibùdó ìṣọ́, ọ̀sán àti òru",
   "hub_slot_mpesa": "Àpò M-Pesa",
+  "hub_slot_official_warnings": "Àwọn ìkìlọ̀ ìjọba",
   "hub_slot_outside_sign_in": "Wíwọlé pẹ̀lú àkáǹtì ìta",
   "hub_slot_payroll_engine": "Ẹ̀rọ owó oṣù orílẹ̀-èdè",
   "hub_slot_people_messaging": "SMS fún LynkAttend, LynkQueue àti LynkSurvey",
@@ -215,6 +216,7 @@
   "hub_slot_vcard_physical": "Olùṣe káàdì gidi",
   "hub_slot_vcard_wallet_tokens": "Káàdì nínú Apple Pay àti Google Pay",
   "hub_slot_vehicle_data": "Dátà ọkọ̀ tó so pọ̀",
+  "hub_slot_vehicle_register": "Ìwé ìforúkọsílẹ̀ ọkọ̀",
   "hub_slot_vote_identity_connectors": "Àwọn asopọ̀ ìdánimọ̀ fún LynkVote",
   "hub_slot_vote_mirror_witnesses_sandbox": "Ẹ̀dà ẹlẹ́rìí fún LynkVote",
   "hub_slot_vote_print_post": "Ìtẹ̀wé àti ìfìwéránṣẹ́ fún LynkVote",
@@ -238,8 +240,6 @@
   "hub_widest": "Ìbòrí tó gbòòrò jù",
   "role_partner_manager": "Alákòóso alábàáṣiṣẹ́",
   "role_security_reviewer": "Olùyẹ̀wò ààbò",
-  "role_support": "Ìrànlọ́wọ́",
-  "hub_slot_official_warnings": "Àwọn ìkìlọ̀ ìjọba",
-  "hub_slot_vehicle_register": "Ìwé ìforúkọsílẹ̀ ọkọ̀"
+  "role_support": "Ìrànlọ́wọ́"
  }
 }

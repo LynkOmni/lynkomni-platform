@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "f3024b4b37025eea4a9c236028cf7a662b73a47ec3bfad685757b00066d6d30c",
+ "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
  "texts": {
   "academy": "Akademija",
   "academy_hint": "Kratak kurs se otvara pored ekrana koji objašnjava.",
@@ -94,6 +94,7 @@
   "ch_main_menu": "{n}. Glavni meni",
   "ch_menu_help": "{n}. Pomoć",
   "ch_menu_sell": "{n}. Prodaj",
+  "ch_menu_sos": "{n}. Zatraži pomoć sada",
   "ch_menu_stock": "{n}. Zalihe",
   "ch_menu_today": "{n}. Današnja prodaja",
   "ch_more": "{n}. Više",
@@ -130,6 +131,9 @@
   "ch_s_start": "{n}. Počni",
   "ch_s_yes": "{n}. Da",
   "ch_sale_saved": "Prodaja sačuvana. Račun {receipt}.",
+  "ch_sos": "Poslati sada poziv u pomoć?",
+  "ch_sos_sent": "Poslato. Odgovorne osobe su obaveštene. Ako možete, pozovite lokalni broj za hitne slučajeve.",
+  "ch_sos_yes": "{n}. Da, pošalji",
   "ch_stock_line": "{name}: {level}",
   "ch_title": "Kasa (LynkPOS)",
   "ch_today": "Danas: prodaja {count}, {total}",
@@ -522,10 +526,6 @@
   "why_sync_retry": "Veza se vratila; prodaje i plaćanja poslati su prvi, slike poslednje.",
   "wrong_code": "Pogrešan kod",
   "wrong_pin": "Pogrešan PIN",
-  "your_total": "Vaš ukupni iznos",
-  "ch_menu_sos": "{n}. Zatraži pomoć sada",
-  "ch_sos": "Poslati sada poziv u pomoć?",
-  "ch_sos_sent": "Poslato. Odgovorne osobe su obaveštene. Ako možete, pozovite lokalni broj za hitne slučajeve.",
-  "ch_sos_yes": "{n}. Da, pošalji"
+  "your_total": "Vaš ukupni iznos"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "2572aa53bcff210bb5e78a81dac288019836e499c000d489b37e20a75c35aade",
+ "source_sha256": "24dc26e60eb9ef92ced33f57242f6d1a9757730bc5e2ff6e25187397b6aaf76c",
  "texts": {
   "hub_act_add_keys": "Кључеви додати",
   "hub_act_add_provider": "Пружалац додат",
@@ -164,6 +164,7 @@
   "hub_slot_momo_mtn": "MTN Mobile Money новчаник",
   "hub_slot_monitoring_centre": "Центар за надзор, дању и ноћу",
   "hub_slot_mpesa": "M-Pesa новчаник",
+  "hub_slot_official_warnings": "Званична упозорења",
   "hub_slot_outside_sign_in": "Пријава спољним налозима",
   "hub_slot_payroll_engine": "Систем плата за земљу",
   "hub_slot_people_messaging": "SMS поруке за LynkAttend, LynkQueue и LynkSurvey",
@@ -215,6 +216,7 @@
   "hub_slot_vcard_physical": "Произвођач физичких картица",
   "hub_slot_vcard_wallet_tokens": "Картице у Apple Pay и Google Pay",
   "hub_slot_vehicle_data": "Подаци повезаних аутомобила",
+  "hub_slot_vehicle_register": "Регистри возила",
   "hub_slot_vote_identity_connectors": "Конектори идентитета за LynkVote",
   "hub_slot_vote_mirror_witnesses_sandbox": "Огледала сведока за LynkVote",
   "hub_slot_vote_print_post": "Штампа и пошта за LynkVote",
@@ -238,8 +240,6 @@
   "hub_widest": "Најшира покривеност",
   "role_partner_manager": "Менаџер партнера",
   "role_security_reviewer": "Безбедносни рецензент",
-  "role_support": "Подршка",
-  "hub_slot_official_warnings": "Званична упозорења",
-  "hub_slot_vehicle_register": "Регистри возила"
+  "role_support": "Подршка"
  }
 }

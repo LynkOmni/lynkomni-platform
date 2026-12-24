@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "Akaun",
   "action_add": "Tambah yang pertama",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "Kiosk tetamu",
   "emk_em_essential_agent_counter": "Kaunter ejen",
   "emk_em_guard_gate_post": "Aplikasi pos pintu",
+  "emk_em_guard_monitoring_wall": "Dinding pemantauan",
   "emk_em_guard_patrol_phone": "Aplikasi rondaan",
+  "emk_em_motion_bridge": "Aplikasi anjung bot",
+  "emk_em_motion_cockpit": "Kokpit",
+  "emk_em_motion_crew_phone": "Aplikasi anak kapal",
   "emk_em_motion_dispatch_desk": "Meja penghantaran",
   "emk_em_motion_driver_phone": "Aplikasi pemandu",
+  "emk_em_motion_drone_pilot": "Juruterbang dron",
+  "emk_em_motion_flight_ops": "Operasi penerbangan",
+  "emk_em_motion_hangar": "Hangar",
   "emk_em_motion_map": "Aplikasi peta",
+  "emk_em_motion_shore_office": "Pejabat darat",
   "emk_em_motion_tracker_phone": "Aplikasi penjejak",
   "emk_em_pay_till": "Bayaran di juruwang",
   "emk_em_pos_counter_tablet": "Tablet kaunter",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "Pengendali perniagaan anda",
   "your_handle_partner": "Pengendali rakan kongsi anda",
   "your_handle_shop": "Pengendali kedai anda",
-  "your_handle_user": "Nama pengguna anda",
-  "emk_em_motion_flight_ops": "Operasi penerbangan",
-  "emk_em_motion_cockpit": "Kokpit",
-  "emk_em_motion_shore_office": "Pejabat darat",
-  "emk_em_motion_bridge": "Aplikasi anjung bot",
-  "emk_em_guard_monitoring_wall": "Dinding pemantauan",
-  "emk_em_motion_hangar": "Hangar",
-  "emk_em_motion_drone_pilot": "Juruterbang dron",
-  "emk_em_motion_crew_phone": "Aplikasi anak kapal"
+  "your_handle_user": "Nama pengguna anda"
  }
 }

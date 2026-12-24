@@ -16761,6 +16761,115 @@
    ]
   },
   {
+   "host": "app.lynkomni.com",
+   "path": "/motion/sea/bridge",
+   "trail": [
+    "/",
+    "/motion",
+    "/motion/sea",
+    "/motion/sea/bridge"
+   ],
+   "up": "/motion/sea",
+   "siblings": [
+    "/motion/sea/crew",
+    "/motion/sea/shore"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/motion/sea/crew",
+   "trail": [
+    "/",
+    "/motion",
+    "/motion/sea",
+    "/motion/sea/crew"
+   ],
+   "up": "/motion/sea",
+   "siblings": [
+    "/motion/sea/bridge",
+    "/motion/sea/shore"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/motion/sea/shore",
+   "trail": [
+    "/",
+    "/motion",
+    "/motion/sea",
+    "/motion/sea/shore"
+   ],
+   "up": "/motion/sea",
+   "siblings": [
+    "/motion/sea/bridge",
+    "/motion/sea/crew"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/motion/air/cockpit",
+   "trail": [
+    "/",
+    "/motion",
+    "/motion/air",
+    "/motion/air/cockpit"
+   ],
+   "up": "/motion/air",
+   "siblings": [
+    "/motion/air/operations",
+    "/motion/air/drone",
+    "/motion/air/hangar"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/motion/air/operations",
+   "trail": [
+    "/",
+    "/motion",
+    "/motion/air",
+    "/motion/air/operations"
+   ],
+   "up": "/motion/air",
+   "siblings": [
+    "/motion/air/cockpit",
+    "/motion/air/drone",
+    "/motion/air/hangar"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/motion/air/drone",
+   "trail": [
+    "/",
+    "/motion",
+    "/motion/air",
+    "/motion/air/drone"
+   ],
+   "up": "/motion/air",
+   "siblings": [
+    "/motion/air/cockpit",
+    "/motion/air/operations",
+    "/motion/air/hangar"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/motion/air/hangar",
+   "trail": [
+    "/",
+    "/motion",
+    "/motion/air",
+    "/motion/air/hangar"
+   ],
+   "up": "/motion/air",
+   "siblings": [
+    "/motion/air/cockpit",
+    "/motion/air/operations",
+    "/motion/air/drone"
+   ]
+  },
+  {
    "host": "account.lynkomni.com",
    "path": "/",
    "trail": [
@@ -19237,115 +19346,6 @@
    ],
    "up": "/blog",
    "siblings": []
-  },
-  {
-   "host": "app.lynkomni.com",
-   "path": "/motion/sea/bridge",
-   "trail": [
-    "/",
-    "/motion",
-    "/motion/sea",
-    "/motion/sea/bridge"
-   ],
-   "up": "/motion/sea",
-   "siblings": [
-    "/motion/sea/crew",
-    "/motion/sea/shore"
-   ]
-  },
-  {
-   "host": "app.lynkomni.com",
-   "path": "/motion/sea/crew",
-   "trail": [
-    "/",
-    "/motion",
-    "/motion/sea",
-    "/motion/sea/crew"
-   ],
-   "up": "/motion/sea",
-   "siblings": [
-    "/motion/sea/bridge",
-    "/motion/sea/shore"
-   ]
-  },
-  {
-   "host": "app.lynkomni.com",
-   "path": "/motion/sea/shore",
-   "trail": [
-    "/",
-    "/motion",
-    "/motion/sea",
-    "/motion/sea/shore"
-   ],
-   "up": "/motion/sea",
-   "siblings": [
-    "/motion/sea/bridge",
-    "/motion/sea/crew"
-   ]
-  },
-  {
-   "host": "app.lynkomni.com",
-   "path": "/motion/air/cockpit",
-   "trail": [
-    "/",
-    "/motion",
-    "/motion/air",
-    "/motion/air/cockpit"
-   ],
-   "up": "/motion/air",
-   "siblings": [
-    "/motion/air/operations",
-    "/motion/air/drone",
-    "/motion/air/hangar"
-   ]
-  },
-  {
-   "host": "app.lynkomni.com",
-   "path": "/motion/air/operations",
-   "trail": [
-    "/",
-    "/motion",
-    "/motion/air",
-    "/motion/air/operations"
-   ],
-   "up": "/motion/air",
-   "siblings": [
-    "/motion/air/cockpit",
-    "/motion/air/drone",
-    "/motion/air/hangar"
-   ]
-  },
-  {
-   "host": "app.lynkomni.com",
-   "path": "/motion/air/drone",
-   "trail": [
-    "/",
-    "/motion",
-    "/motion/air",
-    "/motion/air/drone"
-   ],
-   "up": "/motion/air",
-   "siblings": [
-    "/motion/air/cockpit",
-    "/motion/air/operations",
-    "/motion/air/hangar"
-   ]
-  },
-  {
-   "host": "app.lynkomni.com",
-   "path": "/motion/air/hangar",
-   "trail": [
-    "/",
-    "/motion",
-    "/motion/air",
-    "/motion/air/hangar"
-   ],
-   "up": "/motion/air",
-   "siblings": [
-    "/motion/air/cockpit",
-    "/motion/air/operations",
-    "/motion/air/drone"
-   ]
   }
  ],
  "wording": [
@@ -38873,7 +38873,7 @@
     "id": "what-chat",
     "topic": "how_to",
     "q": "Qu'est-ce que LynkChat ?",
-    "a": "LynkChat (Discussion professionnelle) : Discutez avec vos clients et votre équipe dans une seule boîte.",
+    "a": "LynkChat (Discussion professionnelle) : Discutez avec vos clients et votre équipe dans une seule boîte de réception.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -38929,7 +38929,7 @@
     "id": "what-essential",
     "topic": "how_to",
     "q": "Qu'est-ce que LynkEssential ?",
-    "a": "LynkEssential (Factures et connectivité) : Payez vos factures, achetez du crédit et rechargez vos services du quotidien.",
+    "a": "LynkEssential (Factures et connectivité) : Payez vos factures, achetez du crédit téléphonique et rechargez vos services du quotidien.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -38985,7 +38985,7 @@
     "id": "what-hr",
     "topic": "how_to",
     "q": "Qu'est-ce que LynkHR ?",
-    "a": "LynkHR (Gestion du personnel) : Gérez le personnel, les congés, les horaires et la paie.",
+    "a": "LynkHR (Gestion du personnel) : Gérez le personnel, les congés, les horaires et les dossiers de paie.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -39111,7 +39111,7 @@
     "id": "what-status",
     "topic": "how_to",
     "q": "Qu'est-ce que LynkStatus ?",
-    "a": "LynkStatus (État du service) : Vérifiez que chaque service fonctionne normalement.",
+    "a": "LynkStatus (État du service) : Voyez si chaque service fonctionne normalement.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -39202,7 +39202,7 @@
     "id": "what-edge",
     "topic": "how_to",
     "q": "Qu'est-ce que LynkEdge ?",
-    "a": "LynkEdge (Bande passante et mesure) : Mesure l'utilisation des applications des développeurs.",
+    "a": "LynkEdge (Bande passante et mesure) : Mesure ce que consomment les applications des développeurs.",
     "source": "catalog/names.v1.json"
    },
    {
@@ -39279,7 +39279,7 @@
     "id": "compare-people",
     "topic": "how_to",
     "q": "Lequel me faut-il ? LynkHR, LynkAttend",
-    "a": "LynkHR (Gestion du personnel) : Gérez le personnel, les congés, les horaires et la paie. LynkAttend (Présence) : Enregistrez qui arrive et qui part : personnel, élèves et visiteurs.",
+    "a": "LynkHR (Gestion du personnel) : Gérez le personnel, les congés, les horaires et les dossiers de paie. LynkAttend (Présence) : Enregistrez qui arrive et qui part : personnel, élèves et visiteurs.",
     "source": "catalog/names.v1.json"
    },
    {

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
  "texts": {
   "account": "መለያ",
   "active": "ንቁ",
@@ -263,6 +263,7 @@
   "it_directory": "የደንበኞች ዝርዝር",
   "it_documents": "ሰነዶች እና ፊርማ",
   "it_drafts": "ረቂቆች",
+  "it_driving": "ተሽከርካሪዎች",
   "it_evidence_packs": "የማስረጃ ጥቅሎች",
   "it_expenses": "ወጪዎች",
   "it_export": "ወደ ውጭ ላክ",
@@ -273,6 +274,7 @@
   "it_financing": "ፋይናንስ",
   "it_float": "ተዘዋዋሪ ገንዘብ",
   "it_flows": "የራስ-ሰር ሥራ ሠሪ",
+  "it_flying": "በረራዎች",
   "it_follow_ups": "ክትትሎች",
   "it_groups": "ቡድኖች",
   "it_growth": "ዕድገት",
@@ -319,6 +321,7 @@
   "it_profit": "ትርፍ",
   "it_profit_loss": "ትርፍና ኪሳራ",
   "it_projects": "ፕሮጀክቶች",
+  "it_protect": "ዕቃዎቼን ጠብቅ",
   "it_protection": "ጥበቃ",
   "it_qr": "የሱቅ QR",
   "it_queue": "ሰልፍ",
@@ -333,9 +336,11 @@
   "it_revoke": "ሰርዝ",
   "it_roles": "ሚናዎች",
   "it_running_low": "እያለቀ ያለ",
+  "it_sailing": "ጉዞዎች",
   "it_sales": "ሽያጭ",
   "it_seats": "የተጠቃሚ ቦታዎች",
   "it_settings": "ቅንብሮች",
+  "it_shipments": "ጭነቶች",
   "it_shop_page": "የሱቅ ገጽ",
   "it_shop_qr": "የሱቅ QR",
   "it_spend": "ወጪ",
@@ -799,11 +804,6 @@
   "write_message": "መልእክት ይጻፉ",
   "wrong_code": "የተሳሳተ ኮድ። እንደገና ይሞክሩ።",
   "your_data_yours": "ውሂብዎ የእርስዎ ነው። በማንኛውም ጊዜ ወደ ውጭ ይላኩት።",
-  "your_phone": "የእርስዎ ስልክ ቁጥር",
-  "it_driving": "ተሽከርካሪዎች",
-  "it_protect": "ዕቃዎቼን ጠብቅ",
-  "it_shipments": "ጭነቶች",
-  "it_flying": "በረራዎች",
-  "it_sailing": "ጉዞዎች"
+  "your_phone": "የእርስዎ ስልክ ቁጥር"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "2572aa53bcff210bb5e78a81dac288019836e499c000d489b37e20a75c35aade",
+ "source_sha256": "24dc26e60eb9ef92ced33f57242f6d1a9757730bc5e2ff6e25187397b6aaf76c",
  "texts": {
   "hub_act_add_keys": "Clés ajoutées",
   "hub_act_add_provider": "Prestataire ajouté",
@@ -164,6 +164,7 @@
   "hub_slot_momo_mtn": "Portefeuille MTN Mobile Money",
   "hub_slot_monitoring_centre": "Centre de surveillance, jour et nuit",
   "hub_slot_mpesa": "Portefeuille M-Pesa",
+  "hub_slot_official_warnings": "Alertes officielles",
   "hub_slot_outside_sign_in": "Connexion avec des comptes externes",
   "hub_slot_payroll_engine": "Moteur de paie du pays",
   "hub_slot_people_messaging": "SMS pour LynkAttend, LynkQueue et LynkSurvey",
@@ -215,6 +216,7 @@
   "hub_slot_vcard_physical": "Fabricant de cartes physiques",
   "hub_slot_vcard_wallet_tokens": "Cartes dans Apple Pay et Google Pay",
   "hub_slot_vehicle_data": "Données de véhicules connectés",
+  "hub_slot_vehicle_register": "Registres des véhicules",
   "hub_slot_vote_identity_connectors": "Connecteurs d'identité pour LynkVote",
   "hub_slot_vote_mirror_witnesses_sandbox": "Miroirs témoins pour LynkVote",
   "hub_slot_vote_print_post": "Impression et courrier pour LynkVote",
@@ -238,8 +240,6 @@
   "hub_widest": "Couverture la plus large",
   "role_partner_manager": "Responsable partenaires",
   "role_security_reviewer": "Contrôleur de sécurité",
-  "role_support": "Assistance",
-  "hub_slot_official_warnings": "Alertes officielles",
-  "hub_slot_vehicle_register": "Registres des véhicules"
+  "role_support": "Assistance"
  }
 }

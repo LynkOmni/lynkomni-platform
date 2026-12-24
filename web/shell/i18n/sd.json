@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "اڪائونٽ",
   "action_add": "پهريون شامل ڪريو",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "مهمانن جو ڪيوسڪ",
   "emk_em_essential_agent_counter": "ايجنٽ ڪائونٽر",
   "emk_em_guard_gate_post": "گيٽ پوسٽ ايپ",
+  "emk_em_guard_monitoring_wall": "نگراني ڀت",
   "emk_em_guard_patrol_phone": "گشت ايپ",
+  "emk_em_motion_bridge": "ٻيڙي جي برج جي ايپ",
+  "emk_em_motion_cockpit": "ڪاڪ پٽ",
+  "emk_em_motion_crew_phone": "عملي جي ايپ",
   "emk_em_motion_dispatch_desk": "موڪلڻ واري ميز",
   "emk_em_motion_driver_phone": "ڊرائيور ايپ",
+  "emk_em_motion_drone_pilot": "ڊرون پائلٽ",
+  "emk_em_motion_flight_ops": "اڏام آپريشن",
+  "emk_em_motion_hangar": "هينگر",
   "emk_em_motion_map": "نقشو ايپ",
+  "emk_em_motion_shore_office": "ساحلي آفيس",
   "emk_em_motion_tracker_phone": "ٽريڪر ايپ",
   "emk_em_pay_till": "ڪائونٽر تي ادائگيون",
   "emk_em_pos_counter_tablet": "ڪائونٽر ٽيبليٽ",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "توهان جي ڪاروبار جو هينڊل",
   "your_handle_partner": "توهان جو ڀائيوار هينڊل",
   "your_handle_shop": "توهان جي دڪان جو هينڊل",
-  "your_handle_user": "توهان جو يوزر نالو",
-  "emk_em_motion_flight_ops": "اڏام آپريشن",
-  "emk_em_motion_cockpit": "ڪاڪ پٽ",
-  "emk_em_motion_shore_office": "ساحلي آفيس",
-  "emk_em_motion_bridge": "ٻيڙي جي برج جي ايپ",
-  "emk_em_guard_monitoring_wall": "نگراني ڀت",
-  "emk_em_motion_hangar": "هينگر",
-  "emk_em_motion_drone_pilot": "ڊرون پائلٽ",
-  "emk_em_motion_crew_phone": "عملي جي ايپ"
+  "your_handle_user": "توهان جو يوزر نالو"
  }
 }

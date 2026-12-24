@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "2572aa53bcff210bb5e78a81dac288019836e499c000d489b37e20a75c35aade",
+ "source_sha256": "24dc26e60eb9ef92ced33f57242f6d1a9757730bc5e2ff6e25187397b6aaf76c",
  "texts": {
   "hub_act_add_keys": "சாவிகள் சேர்க்கப்பட்டன",
   "hub_act_add_provider": "வழங்குநர் சேர்க்கப்பட்டார்",
@@ -164,6 +164,7 @@
   "hub_slot_momo_mtn": "MTN Mobile Money பணப்பை",
   "hub_slot_monitoring_centre": "கண்காணிப்பு மையம், இரவும் பகலும்",
   "hub_slot_mpesa": "M-Pesa பணப்பை",
+  "hub_slot_official_warnings": "அதிகாரப்பூர்வ எச்சரிக்கைகள்",
   "hub_slot_outside_sign_in": "வெளிக் கணக்குகள் மூலம் உள்நுழைவு",
   "hub_slot_payroll_engine": "நாட்டின் சம்பள இயந்திரம்",
   "hub_slot_people_messaging": "LynkAttend, LynkQueue, LynkSurvey க்கான SMS",
@@ -215,6 +216,7 @@
   "hub_slot_vcard_physical": "நேரடி அட்டை தயாரிப்பாளர்",
   "hub_slot_vcard_wallet_tokens": "Apple Pay மற்றும் Google Pay இல் அட்டைகள்",
   "hub_slot_vehicle_data": "இணைந்த கார்களின் தரவு",
+  "hub_slot_vehicle_register": "வாகனப் பதிவேடுகள்",
   "hub_slot_vote_identity_connectors": "LynkVote க்கான அடையாள இணைப்பிகள்",
   "hub_slot_vote_mirror_witnesses_sandbox": "LynkVote க்கான சாட்சி நகல்கள்",
   "hub_slot_vote_print_post": "LynkVote க்கான அச்சும் அஞ்சலும்",
@@ -238,8 +240,6 @@
   "hub_widest": "மிகப் பெரிய பரப்பு",
   "role_partner_manager": "கூட்டாளர் மேலாளர்",
   "role_security_reviewer": "பாதுகாப்பு மதிப்பாய்வாளர்",
-  "role_support": "உதவி",
-  "hub_slot_official_warnings": "அதிகாரப்பூர்வ எச்சரிக்கைகள்",
-  "hub_slot_vehicle_register": "வாகனப் பதிவேடுகள்"
+  "role_support": "உதவி"
  }
 }

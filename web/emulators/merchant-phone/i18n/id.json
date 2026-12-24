@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
  "texts": {
   "account": "Akun",
   "active": "Aktif",
@@ -263,6 +263,7 @@
   "it_directory": "Daftar pelanggan",
   "it_documents": "Dokumen & tanda tangan",
   "it_drafts": "Draf",
+  "it_driving": "Kendaraan",
   "it_evidence_packs": "Paket bukti",
   "it_expenses": "Pengeluaran",
   "it_export": "Ekspor",
@@ -273,6 +274,7 @@
   "it_financing": "Pembiayaan",
   "it_float": "Saldo kerja",
   "it_flows": "Pembuat otomasi",
+  "it_flying": "Penerbangan",
   "it_follow_ups": "Tindak lanjut",
   "it_groups": "Grup",
   "it_growth": "Pertumbuhan",
@@ -319,6 +321,7 @@
   "it_profit": "Laba",
   "it_profit_loss": "Laba rugi",
   "it_projects": "Proyek",
+  "it_protect": "Lindungi barang saya",
   "it_protection": "Perlindungan",
   "it_qr": "QR toko",
   "it_queue": "Antrean",
@@ -333,9 +336,11 @@
   "it_revoke": "Cabut",
   "it_roles": "Peran",
   "it_running_low": "Hampir habis",
+  "it_sailing": "Pelayaran",
   "it_sales": "Penjualan",
   "it_seats": "Kursi",
   "it_settings": "Pengaturan",
+  "it_shipments": "Kiriman",
   "it_shop_page": "Halaman toko",
   "it_shop_qr": "QR toko",
   "it_spend": "Pengeluaran kartu",
@@ -799,11 +804,6 @@
   "write_message": "Tulis pesan",
   "wrong_code": "Kode salah. Coba lagi.",
   "your_data_yours": "Data Anda milik Anda. Ekspor kapan saja.",
-  "your_phone": "Nomor telepon Anda",
-  "it_driving": "Kendaraan",
-  "it_protect": "Lindungi barang saya",
-  "it_shipments": "Kiriman",
-  "it_flying": "Penerbangan",
-  "it_sailing": "Pelayaran"
+  "your_phone": "Nomor telepon Anda"
  }
 }

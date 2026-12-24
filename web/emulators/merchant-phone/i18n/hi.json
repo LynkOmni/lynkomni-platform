@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
  "texts": {
   "account": "खाता",
   "active": "सक्रिय",
@@ -263,6 +263,7 @@
   "it_directory": "ग्राहक सूची",
   "it_documents": "दस्तावेज़ और हस्ताक्षर",
   "it_drafts": "ड्राफ़्ट",
+  "it_driving": "वाहन",
   "it_evidence_packs": "सबूत पैकेट",
   "it_expenses": "ख़र्च",
   "it_export": "निर्यात करें",
@@ -273,6 +274,7 @@
   "it_financing": "वित्तपोषण",
   "it_float": "कार्य शेष",
   "it_flows": "ऑटोमेशन बिल्डर",
+  "it_flying": "उड़ानें",
   "it_follow_ups": "फ़ॉलो-अप",
   "it_groups": "समूह",
   "it_growth": "विकास",
@@ -319,6 +321,7 @@
   "it_profit": "मुनाफ़ा",
   "it_profit_loss": "लाभ और हानि",
   "it_projects": "परियोजनाएँ",
+  "it_protect": "मेरी चीज़ें सुरक्षित रखें",
   "it_protection": "सुरक्षा",
   "it_qr": "दुकान का QR",
   "it_queue": "कतार",
@@ -333,9 +336,11 @@
   "it_revoke": "रद्द करें",
   "it_roles": "भूमिकाएँ",
   "it_running_low": "ख़त्म होने वाले",
+  "it_sailing": "यात्राएँ",
   "it_sales": "बिक्री",
   "it_seats": "सीटें",
   "it_settings": "सेटिंग",
+  "it_shipments": "शिपमेंट",
   "it_shop_page": "दुकान का पेज",
   "it_shop_qr": "दुकान का QR",
   "it_spend": "ख़र्च",
@@ -799,11 +804,6 @@
   "write_message": "संदेश लिखें",
   "wrong_code": "गलत कोड। फिर से कोशिश करें।",
   "your_data_yours": "आपका डेटा आपका है। इसे कभी भी निर्यात करें।",
-  "your_phone": "आपका फ़ोन नंबर",
-  "it_driving": "वाहन",
-  "it_protect": "मेरी चीज़ें सुरक्षित रखें",
-  "it_shipments": "शिपमेंट",
-  "it_flying": "उड़ानें",
-  "it_sailing": "यात्राएँ"
+  "your_phone": "आपका फ़ोन नंबर"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "Cont",
   "action_add": "Adăugați primul",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "Chioșc pentru vizitatori",
   "emk_em_essential_agent_counter": "Ghișeu de agent",
   "emk_em_guard_gate_post": "Aplicația postului de poartă",
+  "emk_em_guard_monitoring_wall": "Perete de supraveghere",
   "emk_em_guard_patrol_phone": "Aplicația de rond",
+  "emk_em_motion_bridge": "Aplicația punții bărcii",
+  "emk_em_motion_cockpit": "Cabina de pilotaj",
+  "emk_em_motion_crew_phone": "Aplicația echipajului",
   "emk_em_motion_dispatch_desk": "Pupitru de dispecerat",
   "emk_em_motion_driver_phone": "Aplicația șoferului",
+  "emk_em_motion_drone_pilot": "Pilot de dronă",
+  "emk_em_motion_flight_ops": "Operațiuni de zbor",
+  "emk_em_motion_hangar": "Hangar",
   "emk_em_motion_map": "Aplicația hărții",
+  "emk_em_motion_shore_office": "Biroul de la țărm",
   "emk_em_motion_tracker_phone": "Aplicație localizator",
   "emk_em_pay_till": "Plăți la casă",
   "emk_em_pos_counter_tablet": "Tabletă de tejghea",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "Identificatorul firmei",
   "your_handle_partner": "Identificatorul partenerului",
   "your_handle_shop": "Identificatorul magazinului",
-  "your_handle_user": "Numele tău de utilizator",
-  "emk_em_motion_flight_ops": "Operațiuni de zbor",
-  "emk_em_motion_cockpit": "Cabina de pilotaj",
-  "emk_em_motion_shore_office": "Biroul de la țărm",
-  "emk_em_motion_bridge": "Aplicația punții bărcii",
-  "emk_em_guard_monitoring_wall": "Perete de supraveghere",
-  "emk_em_motion_hangar": "Hangar",
-  "emk_em_motion_drone_pilot": "Pilot de dronă",
-  "emk_em_motion_crew_phone": "Aplicația echipajului"
+  "your_handle_user": "Numele tău de utilizator"
  }
 }

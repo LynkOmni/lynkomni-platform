@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "Fiók",
   "action_add": "Az első hozzáadása",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "Látogatói kioszk",
   "emk_em_essential_agent_counter": "Ügynöki pult",
   "emk_em_guard_gate_post": "Kapuőr alkalmazás",
+  "emk_em_guard_monitoring_wall": "Megfigyelőfal",
   "emk_em_guard_patrol_phone": "Járőr alkalmazás",
+  "emk_em_motion_bridge": "Hajóhíd alkalmazás",
+  "emk_em_motion_cockpit": "Pilótafülke",
+  "emk_em_motion_crew_phone": "Legénységi alkalmazás",
   "emk_em_motion_dispatch_desk": "Diszpécserpult",
   "emk_em_motion_driver_phone": "Sofőralkalmazás",
+  "emk_em_motion_drone_pilot": "Drónpilóta",
+  "emk_em_motion_flight_ops": "Repülési ügyelet",
+  "emk_em_motion_hangar": "Hangár",
   "emk_em_motion_map": "Térképalkalmazás",
+  "emk_em_motion_shore_office": "Parti iroda",
   "emk_em_motion_tracker_phone": "Nyomkövető alkalmazás",
   "emk_em_pay_till": "Fizetés a pénztárnál",
   "emk_em_pos_counter_tablet": "Pulttablet",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "A vállalkozásod azonosítója",
   "your_handle_partner": "A partnerazonosítód",
   "your_handle_shop": "Az üzleted azonosítója",
-  "your_handle_user": "Felhasználóneved",
-  "emk_em_motion_flight_ops": "Repülési ügyelet",
-  "emk_em_motion_cockpit": "Pilótafülke",
-  "emk_em_motion_shore_office": "Parti iroda",
-  "emk_em_motion_bridge": "Hajóhíd alkalmazás",
-  "emk_em_guard_monitoring_wall": "Megfigyelőfal",
-  "emk_em_motion_hangar": "Hangár",
-  "emk_em_motion_drone_pilot": "Drónpilóta",
-  "emk_em_motion_crew_phone": "Legénységi alkalmazás"
+  "your_handle_user": "Felhasználóneved"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
  "texts": {
   "account": "Compte",
   "active": "Actif",
@@ -263,6 +263,7 @@
   "it_directory": "Liste des clients",
   "it_documents": "Documents et signature",
   "it_drafts": "Brouillons",
+  "it_driving": "Véhicules",
   "it_evidence_packs": "Dossiers de preuves",
   "it_expenses": "Dépenses",
   "it_export": "Exporter",
@@ -273,6 +274,7 @@
   "it_financing": "Financement",
   "it_float": "Float",
   "it_flows": "Créateur d'automatisations",
+  "it_flying": "Vols",
   "it_follow_ups": "Relances",
   "it_groups": "Groupes",
   "it_growth": "Croissance",
@@ -319,6 +321,7 @@
   "it_profit": "Bénéfice",
   "it_profit_loss": "Compte de résultat",
   "it_projects": "Projets",
+  "it_protect": "Protéger mes biens",
   "it_protection": "Protection",
   "it_qr": "QR de la boutique",
   "it_queue": "File d'attente",
@@ -333,9 +336,11 @@
   "it_revoke": "Révoquer",
   "it_roles": "Rôles",
   "it_running_low": "Bientôt épuisé",
+  "it_sailing": "Voyages",
   "it_sales": "Ventes",
   "it_seats": "Postes",
   "it_settings": "Réglages",
+  "it_shipments": "Expéditions",
   "it_shop_page": "Page de la boutique",
   "it_shop_qr": "QR de la boutique",
   "it_spend": "Dépenses",
@@ -799,11 +804,6 @@
   "write_message": "Écrire un message",
   "wrong_code": "Code incorrect. Réessayez.",
   "your_data_yours": "Vos données vous appartiennent. Exportez-les à tout moment.",
-  "your_phone": "Votre numéro de téléphone",
-  "it_driving": "Véhicules",
-  "it_protect": "Protéger mes biens",
-  "it_shipments": "Expéditions",
-  "it_flying": "Vols",
-  "it_sailing": "Voyages"
+  "your_phone": "Votre numéro de téléphone"
  }
 }

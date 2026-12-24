@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "帳戶",
   "action_add": "新增第一個",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "訪客自助機",
   "emk_em_essential_agent_counter": "代理櫃台",
   "emk_em_guard_gate_post": "門崗應用程式",
+  "emk_em_guard_monitoring_wall": "監控牆",
   "emk_em_guard_patrol_phone": "巡邏應用程式",
+  "emk_em_motion_bridge": "船舶駕駛台應用程式",
+  "emk_em_motion_cockpit": "駕駛艙",
+  "emk_em_motion_crew_phone": "船員應用程式",
   "emk_em_motion_dispatch_desk": "調度台",
   "emk_em_motion_driver_phone": "司機應用程式",
+  "emk_em_motion_drone_pilot": "無人機飛手",
+  "emk_em_motion_flight_ops": "飛航作業",
+  "emk_em_motion_hangar": "機庫",
   "emk_em_motion_map": "地圖應用程式",
+  "emk_em_motion_shore_office": "岸上辦公室",
   "emk_em_motion_tracker_phone": "定位應用程式",
   "emk_em_pay_till": "收銀台收款",
   "emk_em_pos_counter_tablet": "櫃檯平板",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "你的企業帳號名稱",
   "your_handle_partner": "你的合作夥伴帳號名稱",
   "your_handle_shop": "你的商店帳號名稱",
-  "your_handle_user": "你的使用者名稱",
-  "emk_em_motion_flight_ops": "飛航作業",
-  "emk_em_motion_cockpit": "駕駛艙",
-  "emk_em_motion_shore_office": "岸上辦公室",
-  "emk_em_motion_bridge": "船舶駕駛台應用程式",
-  "emk_em_guard_monitoring_wall": "監控牆",
-  "emk_em_motion_hangar": "機庫",
-  "emk_em_motion_drone_pilot": "無人機飛手",
-  "emk_em_motion_crew_phone": "船員應用程式"
+  "your_handle_user": "你的使用者名稱"
  }
 }

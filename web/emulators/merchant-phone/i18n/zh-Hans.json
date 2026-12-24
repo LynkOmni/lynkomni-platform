@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
  "texts": {
   "account": "账户",
   "active": "使用中",
@@ -263,6 +263,7 @@
   "it_directory": "顾客名单",
   "it_documents": "文件与签署",
   "it_drafts": "草稿",
+  "it_driving": "车辆",
   "it_evidence_packs": "证据包",
   "it_expenses": "支出",
   "it_export": "导出",
@@ -273,6 +274,7 @@
   "it_financing": "融资",
   "it_float": "营运余额",
   "it_flows": "自动化构建器",
+  "it_flying": "所有航班",
   "it_follow_ups": "跟进",
   "it_groups": "分组",
   "it_growth": "增长",
@@ -319,6 +321,7 @@
   "it_profit": "利润",
   "it_profit_loss": "损益",
   "it_projects": "项目",
+  "it_protect": "保护我的物品",
   "it_protection": "保障",
   "it_qr": "店铺QR 码",
   "it_queue": "排队",
@@ -333,9 +336,11 @@
   "it_revoke": "撤销",
   "it_roles": "角色",
   "it_running_low": "即将售罄",
+  "it_sailing": "航次列表",
   "it_sales": "销售",
   "it_seats": "席位",
   "it_settings": "设置",
+  "it_shipments": "货件",
   "it_shop_page": "店铺页面",
   "it_shop_qr": "店铺QR 码",
   "it_spend": "消费",
@@ -799,11 +804,6 @@
   "write_message": "写消息",
   "wrong_code": "验证码错误，请重试。",
   "your_data_yours": "你的数据属于你，随时可以导出。",
-  "your_phone": "您的手机号码",
-  "it_driving": "车辆",
-  "it_protect": "保护我的物品",
-  "it_shipments": "货件",
-  "it_flying": "所有航班",
-  "it_sailing": "航次列表"
+  "your_phone": "您的手机号码"
  }
 }

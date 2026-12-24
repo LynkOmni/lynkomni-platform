@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "2572aa53bcff210bb5e78a81dac288019836e499c000d489b37e20a75c35aade",
+ "source_sha256": "24dc26e60eb9ef92ced33f57242f6d1a9757730bc5e2ff6e25187397b6aaf76c",
  "texts": {
   "hub_act_add_keys": "أُضيفت المفاتيح",
   "hub_act_add_provider": "أُضيف المزوّد",
@@ -164,6 +164,7 @@
   "hub_slot_momo_mtn": "محفظة MTN Mobile Money",
   "hub_slot_monitoring_centre": "مركز المراقبة، ليلاً ونهاراً",
   "hub_slot_mpesa": "محفظة M-Pesa",
+  "hub_slot_official_warnings": "تحذيرات رسمية",
   "hub_slot_outside_sign_in": "تسجيل الدخول بحسابات خارجية",
   "hub_slot_payroll_engine": "محرك رواتب البلد",
   "hub_slot_people_messaging": "رسائل نصية لـ LynkAttend وLynkQueue وLynkSurvey",
@@ -215,6 +216,7 @@
   "hub_slot_vcard_physical": "صانع البطاقات الفعلية",
   "hub_slot_vcard_wallet_tokens": "البطاقات في Apple Pay وGoogle Pay",
   "hub_slot_vehicle_data": "بيانات السيارات المتصلة",
+  "hub_slot_vehicle_register": "سجلات المركبات",
   "hub_slot_vote_identity_connectors": "موصلات الهوية لـ LynkVote",
   "hub_slot_vote_mirror_witnesses_sandbox": "نسخ الشهود لـ LynkVote",
   "hub_slot_vote_print_post": "الطباعة والبريد لـ LynkVote",
@@ -238,8 +240,6 @@
   "hub_widest": "أوسع تغطية",
   "role_partner_manager": "مدير الشركاء",
   "role_security_reviewer": "مراجع الأمن",
-  "role_support": "الدعم",
-  "hub_slot_official_warnings": "تحذيرات رسمية",
-  "hub_slot_vehicle_register": "سجلات المركبات"
+  "role_support": "الدعم"
  }
 }

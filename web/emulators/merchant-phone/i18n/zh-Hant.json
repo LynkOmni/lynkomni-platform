@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
  "texts": {
   "account": "帳戶",
   "active": "使用中",
@@ -263,6 +263,7 @@
   "it_directory": "顧客名單",
   "it_documents": "文件與簽署",
   "it_drafts": "草稿",
+  "it_driving": "車輛",
   "it_evidence_packs": "證據包",
   "it_expenses": "支出",
   "it_export": "匯出",
@@ -273,6 +274,7 @@
   "it_financing": "融資",
   "it_float": "營運餘額",
   "it_flows": "自動化建構器",
+  "it_flying": "所有航班",
   "it_follow_ups": "後續追蹤",
   "it_groups": "群組",
   "it_growth": "成長",
@@ -319,6 +321,7 @@
   "it_profit": "利潤",
   "it_profit_loss": "損益",
   "it_projects": "專案",
+  "it_protect": "保護我的物品",
   "it_protection": "保障",
   "it_qr": "店家 QR 碼",
   "it_queue": "排隊",
@@ -333,9 +336,11 @@
   "it_revoke": "撤銷",
   "it_roles": "角色",
   "it_running_low": "即將售完",
+  "it_sailing": "航次列表",
   "it_sales": "銷售",
   "it_seats": "席位",
   "it_settings": "設定",
+  "it_shipments": "貨件",
   "it_shop_page": "店家頁面",
   "it_shop_qr": "店家 QR 碼",
   "it_spend": "消費",
@@ -799,11 +804,6 @@
   "write_message": "撰寫訊息",
   "wrong_code": "驗證碼錯誤，請再試一次。",
   "your_data_yours": "你的資料屬於你，隨時可以匯出。",
-  "your_phone": "您的手機號碼",
-  "it_driving": "車輛",
-  "it_protect": "保護我的物品",
-  "it_shipments": "貨件",
-  "it_flying": "所有航班",
-  "it_sailing": "航次列表"
+  "your_phone": "您的手機號碼"
  }
 }

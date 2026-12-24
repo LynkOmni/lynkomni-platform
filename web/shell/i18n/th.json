@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "บัญชี",
   "action_add": "เพิ่มรายการแรก",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "ตู้คีออสก์ผู้มาเยือน",
   "emk_em_essential_agent_counter": "เคาน์เตอร์ตัวแทน",
   "emk_em_guard_gate_post": "แอปจุดตรวจประตู",
+  "emk_em_guard_monitoring_wall": "ผนังเฝ้าระวัง",
   "emk_em_guard_patrol_phone": "แอปตรวจตรา",
+  "emk_em_motion_bridge": "แอปสะพานเดินเรือ",
+  "emk_em_motion_cockpit": "ห้องนักบิน",
+  "emk_em_motion_crew_phone": "แอปลูกเรือ",
   "emk_em_motion_dispatch_desk": "โต๊ะจ่ายงาน",
   "emk_em_motion_driver_phone": "แอปคนขับ",
+  "emk_em_motion_drone_pilot": "นักบินโดรน",
+  "emk_em_motion_flight_ops": "ฝ่ายปฏิบัติการบิน",
+  "emk_em_motion_hangar": "โรงเก็บเครื่องบิน",
   "emk_em_motion_map": "แอปแผนที่",
+  "emk_em_motion_shore_office": "สำนักงานบนฝั่ง",
   "emk_em_motion_tracker_phone": "แอปติดตาม",
   "emk_em_pay_till": "การชำระเงินที่จุดชำระเงิน",
   "emk_em_pos_counter_tablet": "แท็บเล็ตหน้าเคาน์เตอร์",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "แฮนเดิลธุรกิจของคุณ",
   "your_handle_partner": "แฮนเดิลพาร์ทเนอร์ของคุณ",
   "your_handle_shop": "แฮนเดิลร้านของคุณ",
-  "your_handle_user": "ชื่อผู้ใช้ของคุณ",
-  "emk_em_motion_flight_ops": "ฝ่ายปฏิบัติการบิน",
-  "emk_em_motion_cockpit": "ห้องนักบิน",
-  "emk_em_motion_shore_office": "สำนักงานบนฝั่ง",
-  "emk_em_motion_bridge": "แอปสะพานเดินเรือ",
-  "emk_em_guard_monitoring_wall": "ผนังเฝ้าระวัง",
-  "emk_em_motion_hangar": "โรงเก็บเครื่องบิน",
-  "emk_em_motion_drone_pilot": "นักบินโดรน",
-  "emk_em_motion_crew_phone": "แอปลูกเรือ"
+  "your_handle_user": "ชื่อผู้ใช้ของคุณ"
  }
 }

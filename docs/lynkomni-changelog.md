@@ -2,6 +2,114 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.370.0 (2026-12-24)
+Trackers of the location services, and the watch over late flights and voyages (lane M4).
+- LynkOmni's servers watch every deadline and tell the desk, then the contacts, even when the aircraft or vessel is silent. LynkOmni never calls a rescue service by itself.
+
+## v0.369.0 (2026-12-24)
+The carrier's own tracking page (lane M4).
+- A business opens it from LynkTrace after the leaving notice; the phone shows the address and its QR. The receiver never sees it.
+
+## v0.368.0 (2026-12-24)
+Who may deliver (lane M4).
+- A delivery company or rider is checked in full before its first order, a checked rider is needed at pick-up, and a delivery counts only on the customer's own code.
+
+## v0.367.0 (2026-12-24)
+LynkTrace takes care of the goods (lane M4).
+- Packing checked against the order, labels, seals, two people where needed, a border paper list, claims and recalls.
+
+## v0.366.0 (2026-12-24)
+LynkMotion's maps on LynkMap (lane M4).
+- A route uses only roads that let in a vehicle of that height, width, length and weight, with its tolls. Where there is none, the stop is left out and says why.
+
+## v0.365.0 (2026-12-24)
+Section 7B's automations (lane M4).
+- Twenty automations run, each with its reason and its switch. A receiver is told only by the way they chose.
+
+## v0.364.0 (2026-12-24)
+LynkAssist and the APIs of the location services (lane M4).
+- Five skills, the alert card in LynkChat, and the rules and engine of six APIs.
+
+## v0.363.0 (2026-12-24)
+Calls for help from any device, and official warnings (lane M4).
+- From the app, a tracker phone or a basic phone. Texts, satellite and the official warnings wait for their partners or terms.
+
+## v0.362.0 (2026-12-24)
+LynkMotion Sea and Air for the owner (lane M4).
+- Every voyage and flight in the owner's view and the Business app.
+
+## v0.361.0 (2026-12-24)
+LynkMotion: safe driving, fuel and costs (lane M4).
+- Driving hours, fuel and costs into LynkAcc, questions about the fleet, any tracker, and live ships and aircraft nearby.
+
+## v0.360.0 (2026-12-24)
+LynkTrace beyond the business (lane M4).
+- Carriers that report themselves, delivery times, the receiver's code, corrections, offers and sharing.
+
+## v0.359.0 (2026-12-24)
+LynkGuard: things to protect (lane M4).
+- Lending a vehicle, the second tracker, the evidence pack, animals in an area, and vehicle health read from LynkMotion.
+
+## v0.358.0 (2026-12-24)
+LynkSentry's response plans, safe checks and reviews (lane M4).
+- Who does what in an emergency, who has said they are safe, and what was learned afterwards.
+
+## v0.357.0 (2026-12-24)
+LynkCheck in the location services (lane M4).
+- Vehicle papers, the look round a vehicle, hand-overs and ownership. The ownership check waits for its partner.
+
+## v0.356.0 (2026-12-24)
+LynkCRM's customers and territories on a map (lane M4).
+- Drawn to scale, for the business only.
+
+## v0.355.0 (2026-12-24)
+The location services joined with their neighbours (lane M4).
+- Mileage claims, customer visits, delivery cards, shipment legs, watches and alarms.
+
+## v0.354.0 (2026-12-24)
+Cold goods (lane M4).
+- A sensor reading outside its range tells the owner.
+
+## v0.353.0 (2026-12-24)
+Sending records without a network (lane M4).
+- Kept on the device, passed by a phone nearby, by text, by broadcast or by satellite, in that order. The last three wait for their partners.
+
+## v0.352.0 (2026-12-24)
+LynkMotion Air's hangar (lane M4).
+- Inspections and faults. A repair is released by someone other than the person who made it.
+
+## v0.351.0 (2026-12-24)
+LynkMotion Air's drone pilot phone (lane M4).
+- Where, how far and how high; zones with their rules, and who gave permission.
+
+## v0.350.0 (2026-12-24)
+LynkMotion Air's flight operations desk (lane M4).
+- Every flight on one desk; a late one is raised in time.
+
+## v0.349.0 (2026-12-24)
+LynkMotion Air's cockpit tablet (lane M4).
+- The pilot's plan, checks and log, with or without internet.
+
+## v0.348.0 (2026-12-24)
+LynkMotion Sea's shore office (lane M4).
+- The computer on land that watches every boat.
+
+## v0.347.0 (2026-12-24)
+LynkMotion Sea's crew phone (lane M4).
+- Own watches and rest, the anchor alarm, passengers, catch and the logbook.
+
+## v0.346.0 (2026-12-24)
+LynkMotion Sea's bridge screen (lane M4).
+- The voyage, the anchor watch, the logbook, the daily report and man overboard.
+
+## v0.345.0 (2026-12-24)
+LynkSentry's monitoring wall (lane M4, #463).
+- Open alarms on a big screen, the loudest first, with a sound that has its switch and no names or places.
+
+## v0.344.0 (2026-12-24)
+French names, descriptions and plan texts checked twice (Lynk Build E, #464).
+- 886 French texts were checked in two separate passes and 19 changed. The same mistakes were then looked for everywhere: 81 texts in 31 languages now say the right thing, for example an offline bet slip is no longer called a ticket.
+
 ## v0.343.0 (2026-12-24)
 Practice places and the record page (lane M1, section 11).
 - Up to five made-up businesses for each app, each with its own clock. A real card number is refused.

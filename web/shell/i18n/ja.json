@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "アカウント",
   "action_add": "最初の 1 件を追加",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "来訪者キオスク",
   "emk_em_essential_agent_counter": "代理店カウンター",
   "emk_em_guard_gate_post": "ゲート詰所アプリ",
+  "emk_em_guard_monitoring_wall": "監視ウォール",
   "emk_em_guard_patrol_phone": "巡回アプリ",
+  "emk_em_motion_bridge": "船のブリッジアプリ",
+  "emk_em_motion_cockpit": "操縦室",
+  "emk_em_motion_crew_phone": "乗組員アプリ",
   "emk_em_motion_dispatch_desk": "配車デスク",
   "emk_em_motion_driver_phone": "ドライバーアプリ",
+  "emk_em_motion_drone_pilot": "ドローン操縦者",
+  "emk_em_motion_flight_ops": "運航管理",
+  "emk_em_motion_hangar": "格納庫",
   "emk_em_motion_map": "地図アプリ",
+  "emk_em_motion_shore_office": "陸の事務所",
   "emk_em_motion_tracker_phone": "トラッカーアプリ",
   "emk_em_pay_till": "レジでの支払い",
   "emk_em_pos_counter_tablet": "カウンタータブレット",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "あなたのビジネスのハンドル",
   "your_handle_partner": "あなたのパートナーハンドル",
   "your_handle_shop": "あなたのショップのハンドル",
-  "your_handle_user": "あなたのユーザー名",
-  "emk_em_motion_flight_ops": "運航管理",
-  "emk_em_motion_cockpit": "操縦室",
-  "emk_em_motion_shore_office": "陸の事務所",
-  "emk_em_motion_bridge": "船のブリッジアプリ",
-  "emk_em_guard_monitoring_wall": "監視ウォール",
-  "emk_em_motion_hangar": "格納庫",
-  "emk_em_motion_drone_pilot": "ドローン操縦者",
-  "emk_em_motion_crew_phone": "乗組員アプリ"
+  "your_handle_user": "あなたのユーザー名"
  }
 }

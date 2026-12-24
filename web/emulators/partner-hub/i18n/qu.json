@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "2572aa53bcff210bb5e78a81dac288019836e499c000d489b37e20a75c35aade",
+ "source_sha256": "24dc26e60eb9ef92ced33f57242f6d1a9757730bc5e2ff6e25187397b6aaf76c",
  "texts": {
   "hub_act_add_keys": "Llavekuna yapasqa",
   "hub_act_add_provider": "Quq empresa yapasqa",
@@ -164,6 +164,7 @@
   "hub_slot_momo_mtn": "MTN Mobile Money qullqi wayaqa",
   "hub_slot_monitoring_centre": "Qhawana wasi, p'unchaw tutapas",
   "hub_slot_mpesa": "M-Pesa qullqi wayaqa",
+  "hub_slot_official_warnings": "Kamachikuq willakuykuna",
   "hub_slot_outside_sign_in": "Hawa cuentakunawan yaykuy",
   "hub_slot_payroll_engine": "Suyupa pagankunata yupana",
   "hub_slot_people_messaging": "LynkAttend, LynkQueue, LynkSurveypaqpas willakuy qillqakuna",
@@ -215,6 +216,7 @@
   "hub_slot_vcard_physical": "Chiqaq tarjetakunata ruwaq",
   "hub_slot_vcard_wallet_tokens": "Apple Paypi Google Paypipas tarjetakuna",
   "hub_slot_vehicle_data": "Tinkisqa carrokunamanta willakuykuna",
+  "hub_slot_vehicle_register": "Carrokunap qillqasqan",
   "hub_slot_vote_identity_connectors": "LynkVotepaq pi kasqanta tinkichiqkuna",
   "hub_slot_vote_mirror_witnesses_sandbox": "LynkVotepaq testigokunapa rirpunkuna",
   "hub_slot_vote_print_post": "LynkVotepaq imprimiy correopas",
@@ -238,8 +240,6 @@
   "hub_widest": "Aswan hatun chaskiy",
   "role_partner_manager": "Yanapaqkunata kamachiq",
   "role_security_reviewer": "Amachay qhawaq",
-  "role_support": "Yanapay",
-  "hub_slot_official_warnings": "Kamachikuq willakuykuna",
-  "hub_slot_vehicle_register": "Carrokunap qillqasqan"
+  "role_support": "Yanapay"
  }
 }

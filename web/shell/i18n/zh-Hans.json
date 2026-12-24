@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "账户",
   "action_add": "添加第一个",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "访客自助机",
   "emk_em_essential_agent_counter": "代理柜台",
   "emk_em_guard_gate_post": "门岗应用",
+  "emk_em_guard_monitoring_wall": "监控墙",
   "emk_em_guard_patrol_phone": "巡逻应用",
+  "emk_em_motion_bridge": "船舶驾驶台应用程序",
+  "emk_em_motion_cockpit": "驾驶舱",
+  "emk_em_motion_crew_phone": "船员应用程序",
   "emk_em_motion_dispatch_desk": "调度台",
   "emk_em_motion_driver_phone": "司机应用",
+  "emk_em_motion_drone_pilot": "无人机飞手",
+  "emk_em_motion_flight_ops": "飞行调度",
+  "emk_em_motion_hangar": "机库",
   "emk_em_motion_map": "地图应用",
+  "emk_em_motion_shore_office": "岸上办公室",
   "emk_em_motion_tracker_phone": "定位应用",
   "emk_em_pay_till": "收银台收款",
   "emk_em_pos_counter_tablet": "柜台平板",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "你的企业账号名",
   "your_handle_partner": "你的合作伙伴账号名",
   "your_handle_shop": "你的店铺账号名",
-  "your_handle_user": "你的用户名",
-  "emk_em_motion_flight_ops": "飞行调度",
-  "emk_em_motion_cockpit": "驾驶舱",
-  "emk_em_motion_shore_office": "岸上办公室",
-  "emk_em_motion_bridge": "船舶驾驶台应用程序",
-  "emk_em_guard_monitoring_wall": "监控墙",
-  "emk_em_motion_hangar": "机库",
-  "emk_em_motion_drone_pilot": "无人机飞手",
-  "emk_em_motion_crew_phone": "船员应用程序"
+  "your_handle_user": "你的用户名"
  }
 }

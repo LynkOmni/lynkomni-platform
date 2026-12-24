@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "2572aa53bcff210bb5e78a81dac288019836e499c000d489b37e20a75c35aade",
+ "source_sha256": "24dc26e60eb9ef92ced33f57242f6d1a9757730bc5e2ff6e25187397b6aaf76c",
  "texts": {
   "hub_act_add_keys": "เพิ่มกุญแจแล้ว",
   "hub_act_add_provider": "เพิ่มผู้ให้บริการแล้ว",
@@ -164,6 +164,7 @@
   "hub_slot_momo_mtn": "กระเป๋าเงิน MTN Mobile Money",
   "hub_slot_monitoring_centre": "ศูนย์เฝ้าระวัง ทั้งกลางวันและกลางคืน",
   "hub_slot_mpesa": "กระเป๋าเงิน M-Pesa",
+  "hub_slot_official_warnings": "คำเตือนจากทางการ",
   "hub_slot_outside_sign_in": "เข้าสู่ระบบด้วยบัญชีภายนอก",
   "hub_slot_payroll_engine": "ระบบคำนวณเงินเดือนของประเทศ",
   "hub_slot_people_messaging": "ข้อความสำหรับ LynkAttend LynkQueue และ LynkSurvey",
@@ -215,6 +216,7 @@
   "hub_slot_vcard_physical": "ผู้ผลิตบัตรจริง",
   "hub_slot_vcard_wallet_tokens": "บัตรใน Apple Pay และ Google Pay",
   "hub_slot_vehicle_data": "ข้อมูลรถยนต์ที่เชื่อมต่อ",
+  "hub_slot_vehicle_register": "ทะเบียนยานพาหนะ",
   "hub_slot_vote_identity_connectors": "ตัวเชื่อมข้อมูลตัวตนสำหรับ LynkVote",
   "hub_slot_vote_mirror_witnesses_sandbox": "สำเนาพยานสำหรับ LynkVote",
   "hub_slot_vote_print_post": "การพิมพ์และไปรษณีย์สำหรับ LynkVote",
@@ -238,8 +240,6 @@
   "hub_widest": "ครอบคลุมกว้างที่สุด",
   "role_partner_manager": "ผู้จัดการพันธมิตร",
   "role_security_reviewer": "ผู้ตรวจสอบความปลอดภัย",
-  "role_support": "ฝ่ายช่วยเหลือ",
-  "hub_slot_official_warnings": "คำเตือนจากทางการ",
-  "hub_slot_vehicle_register": "ทะเบียนยานพาหนะ"
+  "role_support": "ฝ่ายช่วยเหลือ"
  }
 }

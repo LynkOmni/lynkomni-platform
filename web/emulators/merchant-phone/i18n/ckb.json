@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
  "texts": {
   "account": "هەژمار",
   "active": "چالاک",
@@ -263,6 +263,7 @@
   "it_directory": "لیستی کڕیاران",
   "it_documents": "بەڵگەنامە و واژۆ",
   "it_drafts": "ڕەشنووسەکان",
+  "it_driving": "ئۆتۆمبێلەکان",
   "it_evidence_packs": "پاکێجەکانی بەڵگە",
   "it_expenses": "خەرجییەکان",
   "it_export": "هەناردە",
@@ -273,6 +274,7 @@
   "it_financing": "دارایی",
   "it_float": "باڵانسی کار",
   "it_flows": "دروستکەری خۆکارکردن",
+  "it_flying": "گەشتەکانی فڕین",
   "it_follow_ups": "بەدواداچوونەکان",
   "it_groups": "گروپەکان",
   "it_growth": "گەشە",
@@ -319,6 +321,7 @@
   "it_profit": "قازانج",
   "it_profit_loss": "قازانج و زیان",
   "it_projects": "پڕۆژەکان",
+  "it_protect": "شتەکانم بپارێزە",
   "it_protection": "پاراستن",
   "it_qr": "QR ـی دوکان",
   "it_queue": "ڕیز",
@@ -333,9 +336,11 @@
   "it_revoke": "هەڵوەشاندنەوە",
   "it_roles": "ڕۆڵەکان",
   "it_running_low": "خەریکە تەواو دەبێت",
+  "it_sailing": "گەشتەکان",
   "it_sales": "فرۆشتن",
   "it_seats": "کورسییەکان",
   "it_settings": "ڕێکخستنەکان",
+  "it_shipments": "بارەکان",
   "it_shop_page": "پەڕەی دوکان",
   "it_shop_qr": "QR ـی دوکان",
   "it_spend": "خەرجکردن",
@@ -799,11 +804,6 @@
   "write_message": "نامەیەک بنووسە",
   "wrong_code": "کۆدەکە هەڵەیە. دووبارە هەوڵ بدەوە.",
   "your_data_yours": "داتاکانت هی خۆتن. هەر کاتێک هەناردەیان بکە.",
-  "your_phone": "ژمارەی مۆبایلەکەت",
-  "it_driving": "ئۆتۆمبێلەکان",
-  "it_protect": "شتەکانم بپارێزە",
-  "it_shipments": "بارەکان",
-  "it_flying": "گەشتەکانی فڕین",
-  "it_sailing": "گەشتەکان"
+  "your_phone": "ژمارەی مۆبایلەکەت"
  }
 }

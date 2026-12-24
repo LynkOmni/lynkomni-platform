@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "حساب",
   "action_add": "لومړی زیات کړئ",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "د میلمنو کیوسک",
   "emk_em_essential_agent_counter": "د استازي کاونټر",
   "emk_em_guard_gate_post": "د دروازې اپلیکېشن",
+  "emk_em_guard_monitoring_wall": "د څارنې دیوال",
   "emk_em_guard_patrol_phone": "د ګزمې اپلیکېشن",
+  "emk_em_motion_bridge": "د کښتۍ د پل اپلېکېشن",
+  "emk_em_motion_cockpit": "کاکپیټ",
+  "emk_em_motion_crew_phone": "د عملې اپلېکېشن",
   "emk_em_motion_dispatch_desk": "د لېږد مېز",
   "emk_em_motion_driver_phone": "د چلوونکي اپ",
+  "emk_em_motion_drone_pilot": "د ډرون پیلوټ",
+  "emk_em_motion_flight_ops": "د الوتنو عملیات",
+  "emk_em_motion_hangar": "هنګر",
   "emk_em_motion_map": "د نقشې اپلیکېشن",
+  "emk_em_motion_shore_office": "د وچې دفتر",
   "emk_em_motion_tracker_phone": "د څارنې اپلیکېشن",
   "emk_em_pay_till": "په کاونټر کې تادیات",
   "emk_em_pos_counter_tablet": "د کاونټر ټابلېټ",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "ستاسو د سوداګرۍ پېژند",
   "your_handle_partner": "ستاسو د شریک پېژند",
   "your_handle_shop": "ستاسو د هټۍ پېژند",
-  "your_handle_user": "ستاسو کارن نوم",
-  "emk_em_motion_flight_ops": "د الوتنو عملیات",
-  "emk_em_motion_cockpit": "کاکپیټ",
-  "emk_em_motion_shore_office": "د وچې دفتر",
-  "emk_em_motion_bridge": "د کښتۍ د پل اپلېکېشن",
-  "emk_em_guard_monitoring_wall": "د څارنې دیوال",
-  "emk_em_motion_hangar": "هنګر",
-  "emk_em_motion_drone_pilot": "د ډرون پیلوټ",
-  "emk_em_motion_crew_phone": "د عملې اپلېکېشن"
+  "your_handle_user": "ستاسو کارن نوم"
  }
 }

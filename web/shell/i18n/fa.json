@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "حساب",
   "action_add": "اولین را اضافه کنید",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "کیوسک مهمانان",
   "emk_em_essential_agent_counter": "پیشخوان نماینده",
   "emk_em_guard_gate_post": "برنامهٔ دروازه",
+  "emk_em_guard_monitoring_wall": "دیوار پایش",
   "emk_em_guard_patrol_phone": "برنامهٔ گشت",
+  "emk_em_motion_bridge": "برنامهٔ پل قایق",
+  "emk_em_motion_cockpit": "کابین خلبان",
+  "emk_em_motion_crew_phone": "برنامهٔ خدمه",
   "emk_em_motion_dispatch_desk": "میز توزیع",
   "emk_em_motion_driver_phone": "برنامه راننده",
+  "emk_em_motion_drone_pilot": "خلبان پهپاد",
+  "emk_em_motion_flight_ops": "عملیات پرواز",
+  "emk_em_motion_hangar": "آشیانه",
   "emk_em_motion_map": "برنامهٔ نقشه",
+  "emk_em_motion_shore_office": "دفتر ساحلی",
   "emk_em_motion_tracker_phone": "برنامهٔ ردیاب",
   "emk_em_pay_till": "پرداخت‌ها در صندوق",
   "emk_em_pos_counter_tablet": "تبلت پیشخوان",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "شناسه کسب‌وکار شما",
   "your_handle_partner": "شناسه همکاری شما",
   "your_handle_shop": "شناسه فروشگاه شما",
-  "your_handle_user": "نام کاربری شما",
-  "emk_em_motion_flight_ops": "عملیات پرواز",
-  "emk_em_motion_cockpit": "کابین خلبان",
-  "emk_em_motion_shore_office": "دفتر ساحلی",
-  "emk_em_motion_bridge": "برنامهٔ پل قایق",
-  "emk_em_guard_monitoring_wall": "دیوار پایش",
-  "emk_em_motion_hangar": "آشیانه",
-  "emk_em_motion_drone_pilot": "خلبان پهپاد",
-  "emk_em_motion_crew_phone": "برنامهٔ خدمه"
+  "your_handle_user": "نام کاربری شما"
  }
 }

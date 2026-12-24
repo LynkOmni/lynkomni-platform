@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
  "texts": {
   "account": "Teugatupe",
   "active": "Ola",
@@ -263,6 +263,7 @@
   "it_directory": "Lisi o tagata faatau",
   "it_documents": "Pepa ma sainia",
   "it_drafts": "Ata faataitai",
+  "it_driving": "Taʻavale",
   "it_evidence_packs": "Afifi o faamaoniga",
   "it_expenses": "Tupe alu",
   "it_export": "Auina atu i fafo",
@@ -273,6 +274,7 @@
   "it_financing": "Faatupeina",
   "it_float": "Tupe suiga",
   "it_flows": "Fausia o galuega otometi",
+  "it_flying": "Malaga vaalele",
   "it_follow_ups": "Mulimuli atu",
   "it_groups": "Vaega",
   "it_growth": "Tuputupu aʻe",
@@ -319,6 +321,7 @@
   "it_profit": "Tupe mama",
   "it_profit_loss": "Tupe mama ma tupe leiloa",
   "it_projects": "Poloketi",
+  "it_protect": "Puipui aʻu mea",
   "it_protection": "Puipuiga",
   "it_qr": "QR a le faleoloa",
   "it_queue": "Laina",
@@ -333,9 +336,11 @@
   "it_revoke": "Toe aveese",
   "it_roles": "Matafaioi",
   "it_running_low": "Ua toe itiiti",
+  "it_sailing": "Malaga uma",
   "it_sales": "Faʻatauga",
   "it_seats": "Nofoa",
   "it_settings": "Faʻatulagaga",
+  "it_shipments": "Uta auina atu",
   "it_shop_page": "Itulau o le faleoloa",
   "it_shop_qr": "QR a le faleoloa",
   "it_spend": "Tupe faaalu",
@@ -799,11 +804,6 @@
   "write_message": "Tusi se savali",
   "wrong_code": "Sese le numera. Toe taumafai.",
   "your_data_yours": "O au faamatalaga e ou lava. Auina atu i soo se taimi.",
-  "your_phone": "Lou numera telefoni",
-  "it_driving": "Taʻavale",
-  "it_protect": "Puipui aʻu mea",
-  "it_shipments": "Uta auina atu",
-  "it_flying": "Malaga vaalele",
-  "it_sailing": "Malaga uma"
+  "your_phone": "Lou numera telefoni"
  }
 }

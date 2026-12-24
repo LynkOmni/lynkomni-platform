@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
  "texts": {
   "account": "ھېسابات",
   "active": "ئاكتىپ",
@@ -263,6 +263,7 @@
   "it_directory": "خېرىدارلار تىزىملىكى",
   "it_documents": "ھۆججەت ۋە ئىمزا",
   "it_drafts": "لايىھەلەر",
+  "it_driving": "ماشىنىلار",
   "it_evidence_packs": "ئىسپات بوغچىلىرى",
   "it_expenses": "چىقىملار",
   "it_export": "چىقىرىش",
@@ -273,6 +274,7 @@
   "it_financing": "مەبلەغ",
   "it_float": "ئىش قالدۇقى",
   "it_flows": "ئاپتوماتلاشتۇرۇش قۇرغۇچ",
+  "it_flying": "ئۇچۇشلار",
   "it_follow_ups": "ئەگىشىش",
   "it_groups": "گۇرۇپپىلار",
   "it_growth": "ئۆسۈش",
@@ -319,6 +321,7 @@
   "it_profit": "پايدا",
   "it_profit_loss": "پايدا ۋە زىيان",
   "it_projects": "تۈرلەر",
+  "it_protect": "نەرسىلىرىمنى قوغداش",
   "it_protection": "قوغداش",
   "it_qr": "دۇكان QR كودى",
   "it_queue": "ئۆچىرەت",
@@ -333,9 +336,11 @@
   "it_revoke": "ئەمەلدىن قالدۇرۇش",
   "it_roles": "روللار",
   "it_running_low": "تۈگەي دەپ قالدى",
+  "it_sailing": "سەپەرلەر",
   "it_sales": "سېتىش",
   "it_seats": "ئورۇنلار",
   "it_settings": "تەڭشەكلەر",
+  "it_shipments": "يوللانمىلار",
   "it_shop_page": "دۇكان بېتى",
   "it_shop_qr": "دۇكان QR كودى",
   "it_spend": "خىراجەت",
@@ -799,11 +804,6 @@
   "write_message": "ئۇچۇر يېزىڭ",
   "wrong_code": "كود خاتا. قايتا سىناڭ.",
   "your_data_yours": "سانلىق مەلۇماتىڭىز ئۆزىڭىزنىڭ. خالىغان ۋاقىتتا چىقىرىڭ.",
-  "your_phone": "تېلېفون نومۇرىڭىز",
-  "it_driving": "ماشىنىلار",
-  "it_protect": "نەرسىلىرىمنى قوغداش",
-  "it_shipments": "يوللانمىلار",
-  "it_flying": "ئۇچۇشلار",
-  "it_sailing": "سەپەرلەر"
+  "your_phone": "تېلېفون نومۇرىڭىز"
  }
 }

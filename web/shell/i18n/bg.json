@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "Профил",
   "action_add": "Добавете първия",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "Киоск за посетители",
   "emk_em_essential_agent_counter": "Гише на агент",
   "emk_em_guard_gate_post": "Приложение за портала",
+  "emk_em_guard_monitoring_wall": "Стена за наблюдение",
   "emk_em_guard_patrol_phone": "Приложение за обход",
+  "emk_em_motion_bridge": "Приложение за мостика",
+  "emk_em_motion_cockpit": "Пилотска кабина",
+  "emk_em_motion_crew_phone": "Приложение за екипажа",
   "emk_em_motion_dispatch_desk": "Диспечерски пулт",
   "emk_em_motion_driver_phone": "Приложение за шофьори",
+  "emk_em_motion_drone_pilot": "Пилот на дрон",
+  "emk_em_motion_flight_ops": "Летателни операции",
+  "emk_em_motion_hangar": "Хангар",
   "emk_em_motion_map": "Приложение с карта",
+  "emk_em_motion_shore_office": "Офис на брега",
   "emk_em_motion_tracker_phone": "Приложение тракер",
   "emk_em_pay_till": "Плащания на касата",
   "emk_em_pos_counter_tablet": "Таблет за щанд",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "Идентификатор на бизнеса ви",
   "your_handle_partner": "Вашият партньорски идентификатор",
   "your_handle_shop": "Идентификатор на магазина ви",
-  "your_handle_user": "Потребителското ви име",
-  "emk_em_motion_flight_ops": "Летателни операции",
-  "emk_em_motion_cockpit": "Пилотска кабина",
-  "emk_em_motion_shore_office": "Офис на брега",
-  "emk_em_motion_bridge": "Приложение за мостика",
-  "emk_em_guard_monitoring_wall": "Стена за наблюдение",
-  "emk_em_motion_hangar": "Хангар",
-  "emk_em_motion_drone_pilot": "Пилот на дрон",
-  "emk_em_motion_crew_phone": "Приложение за екипажа"
+  "your_handle_user": "Потребителското ви име"
  }
 }

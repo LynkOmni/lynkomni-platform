@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "2572aa53bcff210bb5e78a81dac288019836e499c000d489b37e20a75c35aade",
+ "source_sha256": "24dc26e60eb9ef92ced33f57242f6d1a9757730bc5e2ff6e25187397b6aaf76c",
  "texts": {
   "hub_act_add_keys": "Ключовете са добавени",
   "hub_act_add_provider": "Доставчикът е добавен",
@@ -164,6 +164,7 @@
   "hub_slot_momo_mtn": "Портфейл MTN Mobile Money",
   "hub_slot_monitoring_centre": "Център за наблюдение, денем и нощем",
   "hub_slot_mpesa": "Портфейл M-Pesa",
+  "hub_slot_official_warnings": "Официални предупреждения",
   "hub_slot_outside_sign_in": "Вход с външни профили",
   "hub_slot_payroll_engine": "Двигател за заплати на държавата",
   "hub_slot_people_messaging": "SMS съобщения за LynkAttend, LynkQueue и LynkSurvey",
@@ -215,6 +216,7 @@
   "hub_slot_vcard_physical": "Производител на физически карти",
   "hub_slot_vcard_wallet_tokens": "Карти в Apple Pay и Google Pay",
   "hub_slot_vehicle_data": "Данни от свързани коли",
+  "hub_slot_vehicle_register": "Регистри на превозните средства",
   "hub_slot_vote_identity_connectors": "Конектори за самоличност за LynkVote",
   "hub_slot_vote_mirror_witnesses_sandbox": "Огледала на свидетели за LynkVote",
   "hub_slot_vote_print_post": "Печат и поща за LynkVote",
@@ -238,8 +240,6 @@
   "hub_widest": "Най-широко покритие",
   "role_partner_manager": "Мениджър партньори",
   "role_security_reviewer": "Проверител по сигурността",
-  "role_support": "Поддръжка",
-  "hub_slot_official_warnings": "Официални предупреждения",
-  "hub_slot_vehicle_register": "Регистри на превозните средства"
+  "role_support": "Поддръжка"
  }
 }

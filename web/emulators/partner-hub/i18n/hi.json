@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "2572aa53bcff210bb5e78a81dac288019836e499c000d489b37e20a75c35aade",
+ "source_sha256": "24dc26e60eb9ef92ced33f57242f6d1a9757730bc5e2ff6e25187397b6aaf76c",
  "texts": {
   "hub_act_add_keys": "चाबियाँ जोड़ी गईं",
   "hub_act_add_provider": "प्रदाता जोड़ा गया",
@@ -164,6 +164,7 @@
   "hub_slot_momo_mtn": "MTN Mobile Money वॉलेट",
   "hub_slot_monitoring_centre": "निगरानी केंद्र, दिन और रात",
   "hub_slot_mpesa": "M-Pesa वॉलेट",
+  "hub_slot_official_warnings": "आधिकारिक चेतावनियाँ",
   "hub_slot_outside_sign_in": "बाहरी खातों से साइन इन",
   "hub_slot_payroll_engine": "देश का वेतन इंजन",
   "hub_slot_people_messaging": "LynkAttend, LynkQueue और LynkSurvey के लिए SMS",
@@ -215,6 +216,7 @@
   "hub_slot_vcard_physical": "भौतिक कार्ड निर्माता",
   "hub_slot_vcard_wallet_tokens": "Apple Pay और Google Pay में कार्ड",
   "hub_slot_vehicle_data": "जुड़ी हुई कारों का डेटा",
+  "hub_slot_vehicle_register": "वाहन पंजीकरण रजिस्टर",
   "hub_slot_vote_identity_connectors": "LynkVote के लिए पहचान कनेक्टर",
   "hub_slot_vote_mirror_witnesses_sandbox": "LynkVote के लिए गवाह प्रतियाँ",
   "hub_slot_vote_print_post": "LynkVote के लिए छपाई और डाक",
@@ -238,8 +240,6 @@
   "hub_widest": "सबसे बड़ा दायरा",
   "role_partner_manager": "साझेदार प्रबंधक",
   "role_security_reviewer": "सुरक्षा समीक्षक",
-  "role_support": "सहायता",
-  "hub_slot_official_warnings": "आधिकारिक चेतावनियाँ",
-  "hub_slot_vehicle_register": "वाहन पंजीकरण रजिस्टर"
+  "role_support": "सहायता"
  }
 }

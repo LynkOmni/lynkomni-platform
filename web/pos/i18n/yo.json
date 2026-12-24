@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "f3024b4b37025eea4a9c236028cf7a662b73a47ec3bfad685757b00066d6d30c",
+ "source_sha256": "c1cbeaff64a50bca5fa7bd556431db1dc8374caa1bffbc8e360322aaee0a1600",
  "texts": {
   "academy": "Ilé-ẹ̀kọ́",
   "academy_hint": "Ẹ̀kọ́ kúkúrú kan ṣí lẹ́gbẹ̀ẹ́ ojú-ìwé tí ó ń kọ́ni.",
@@ -94,6 +94,7 @@
   "ch_main_menu": "{n}. Àkójọ àkọ́kọ́",
   "ch_menu_help": "{n}. Ìrànlọ́wọ́",
   "ch_menu_sell": "{n}. Tà",
+  "ch_menu_sos": "{n}. Béèrè ìrànlọ́wọ́ báyìí",
   "ch_menu_stock": "{n}. Ọjà ní ìpamọ́",
   "ch_menu_today": "{n}. Títà òní",
   "ch_more": "{n}. Síi",
@@ -130,6 +131,9 @@
   "ch_s_start": "{n}. Bẹ̀rẹ̀",
   "ch_s_yes": "{n}. Bẹ́ẹ̀ ni",
   "ch_sale_saved": "A ti fi títà pamọ́. Ìwé ẹ̀rí {receipt}.",
+  "ch_sos": "Ṣé kí a fi ìpè ìrànlọ́wọ́ ránṣẹ́ báyìí?",
+  "ch_sos_sent": "A ti fi ránṣẹ́. A ti sọ fún àwọn tó ń bójú tó o. Tí o bá lè ṣe é, pe nọ́mbà pàjáwìrì àdúgbò rẹ.",
+  "ch_sos_yes": "{n}. Bẹ́ẹ̀ ni, fi ránṣẹ́",
   "ch_stock_line": "{name}: {level}",
   "ch_title": "Ibi títa ọjà (LynkPOS)",
   "ch_today": "Òní: títà {count}, {total}",
@@ -522,10 +526,6 @@
   "why_sync_retry": "Ìsopọ̀ padà; a kọ́kọ́ fi títà àti ìsanwó ránṣẹ́, àwòrán ló kẹ́yìn.",
   "wrong_code": "Kóòdù kò tọ̀nà",
   "wrong_pin": "PIN kò tọ̀nà",
-  "your_total": "Àpapọ̀ rẹ",
-  "ch_menu_sos": "{n}. Béèrè ìrànlọ́wọ́ báyìí",
-  "ch_sos": "Ṣé kí a fi ìpè ìrànlọ́wọ́ ránṣẹ́ báyìí?",
-  "ch_sos_sent": "A ti fi ránṣẹ́. A ti sọ fún àwọn tó ń bójú tó o. Tí o bá lè ṣe é, pe nọ́mbà pàjáwìrì àdúgbò rẹ.",
-  "ch_sos_yes": "{n}. Bẹ́ẹ̀ ni, fi ránṣẹ́"
+  "your_total": "Àpapọ̀ rẹ"
  }
 }

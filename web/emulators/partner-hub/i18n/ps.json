@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "2572aa53bcff210bb5e78a81dac288019836e499c000d489b37e20a75c35aade",
+ "source_sha256": "24dc26e60eb9ef92ced33f57242f6d1a9757730bc5e2ff6e25187397b6aaf76c",
  "texts": {
   "hub_act_add_keys": "کیلي ورزیاتې شوې",
   "hub_act_add_provider": "چمتو کوونکی ورزیات شو",
@@ -164,6 +164,7 @@
   "hub_slot_momo_mtn": "د MTN Mobile Money بټوه",
   "hub_slot_monitoring_centre": "د څارنې مرکز، ورځ او شپه",
   "hub_slot_mpesa": "د M-Pesa بټوه",
+  "hub_slot_official_warnings": "رسمي خبرداري",
   "hub_slot_outside_sign_in": "د بهرنیو حسابونو سره ننوتل",
   "hub_slot_payroll_engine": "د هېواد د معاش انجن",
   "hub_slot_people_messaging": "د LynkAttend، LynkQueue او LynkSurvey لپاره SMS",
@@ -215,6 +216,7 @@
   "hub_slot_vcard_physical": "د فزیکي کارتونو جوړوونکی",
   "hub_slot_vcard_wallet_tokens": "کارتونه په Apple Pay او Google Pay کې",
   "hub_slot_vehicle_data": "د وصل شویو موټرو معلومات",
+  "hub_slot_vehicle_register": "د موټرو د ثبت دفترونه",
   "hub_slot_vote_identity_connectors": "د LynkVote لپاره د پېژندنې نښلوونکي",
   "hub_slot_vote_mirror_witnesses_sandbox": "د LynkVote لپاره د شاهدانو نقلونه",
   "hub_slot_vote_print_post": "د LynkVote لپاره چاپ او پوسټ",
@@ -238,8 +240,6 @@
   "hub_widest": "تر ټولو پراخ پوښښ",
   "role_partner_manager": "د ملګرو مدیر",
   "role_security_reviewer": "د امنیت کتونکی",
-  "role_support": "ملاتړ",
-  "hub_slot_official_warnings": "رسمي خبرداري",
-  "hub_slot_vehicle_register": "د موټرو د ثبت دفترونه"
+  "role_support": "ملاتړ"
  }
 }

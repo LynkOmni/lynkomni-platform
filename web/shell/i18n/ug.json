@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "ھېسابات",
   "action_add": "تۇنجىسىنى قوشۇڭ",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "مېھمان كىيوسكى",
   "emk_em_essential_agent_counter": "ۋاكالەتچى پەشتاختىسى",
   "emk_em_guard_gate_post": "دەرۋازا ئەپى",
+  "emk_em_guard_monitoring_wall": "كۆزىتىش تېمى",
   "emk_em_guard_patrol_phone": "چارلاش ئەپى",
+  "emk_em_motion_bridge": "كېمە كۆۋرۈكى ئەپى",
+  "emk_em_motion_cockpit": "ئۇچقۇچى بۆلۈمى",
+  "emk_em_motion_crew_phone": "خادىملار ئەپى",
   "emk_em_motion_dispatch_desk": "ئەۋەتىش ئۈستىلى",
   "emk_em_motion_driver_phone": "شوپۇر ئەپى",
+  "emk_em_motion_drone_pilot": "دىرون ئۇچقۇچىسى",
+  "emk_em_motion_flight_ops": "ئۇچۇش مەشغۇلاتى",
+  "emk_em_motion_hangar": "ئايروپىلان ئامبىرى",
   "emk_em_motion_map": "خەرىتە ئەپى",
+  "emk_em_motion_shore_office": "قىرغاقتىكى ئىشخانا",
   "emk_em_motion_tracker_phone": "ئىزلاش ئەپى",
   "emk_em_pay_till": "پۇل تاپشۇرۇش ئورنىدىكى چىقىملار",
   "emk_em_pos_counter_tablet": "پېشتاختا تاختا كومپيۇتېرى",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "سودىڭىزنىڭ بەلگىسى",
   "your_handle_partner": "ھەمكارلىق بەلگىڭىز",
   "your_handle_shop": "دۇكىنىڭىزنىڭ بەلگىسى",
-  "your_handle_user": "ئىشلەتكۈچى نامىڭىز",
-  "emk_em_motion_flight_ops": "ئۇچۇش مەشغۇلاتى",
-  "emk_em_motion_cockpit": "ئۇچقۇچى بۆلۈمى",
-  "emk_em_motion_shore_office": "قىرغاقتىكى ئىشخانا",
-  "emk_em_motion_bridge": "كېمە كۆۋرۈكى ئەپى",
-  "emk_em_guard_monitoring_wall": "كۆزىتىش تېمى",
-  "emk_em_motion_hangar": "ئايروپىلان ئامبىرى",
-  "emk_em_motion_drone_pilot": "دىرون ئۇچقۇچىسى",
-  "emk_em_motion_crew_phone": "خادىملار ئەپى"
+  "your_handle_user": "ئىشلەتكۈچى نامىڭىز"
  }
 }

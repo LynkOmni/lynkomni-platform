@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "هەژمار",
   "action_add": "یەکەم زیاد بکە",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "کیۆسکی میوانان",
   "emk_em_essential_agent_counter": "مێزی بریکار",
   "emk_em_guard_gate_post": "ئەپی دەروازە",
+  "emk_em_guard_monitoring_wall": "دیواری چاودێری",
   "emk_em_guard_patrol_phone": "ئەپی پاسەوانی",
+  "emk_em_motion_bridge": "ئەپی پردی بەلەم",
+  "emk_em_motion_cockpit": "ژووری فڕۆکەوان",
+  "emk_em_motion_crew_phone": "ئەپی کارمەندانی بەلەم",
   "emk_em_motion_dispatch_desk": "مێزی ناردن",
   "emk_em_motion_driver_phone": "ئەپی شۆفێر",
+  "emk_em_motion_drone_pilot": "فڕۆکەوانی درۆن",
+  "emk_em_motion_flight_ops": "کارەکانی فڕین",
+  "emk_em_motion_hangar": "هەنگار",
   "emk_em_motion_map": "ئەپی نەخشە",
+  "emk_em_motion_shore_office": "نووسینگەی کەناراو",
   "emk_em_motion_tracker_phone": "ئەپی بەدواداچوون",
   "emk_em_pay_till": "پارەدان لە شوێنی پارەدان",
   "emk_em_pos_counter_tablet": "تابلێتی پێشخان",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "ناسێنەری بازرگانییەکەت",
   "your_handle_partner": "ناسێنەری هاوبەشییەکەت",
   "your_handle_shop": "ناسێنەری دوکانەکەت",
-  "your_handle_user": "ناوی بەکارهێنەری تۆ",
-  "emk_em_motion_flight_ops": "کارەکانی فڕین",
-  "emk_em_motion_cockpit": "ژووری فڕۆکەوان",
-  "emk_em_motion_shore_office": "نووسینگەی کەناراو",
-  "emk_em_motion_bridge": "ئەپی پردی بەلەم",
-  "emk_em_guard_monitoring_wall": "دیواری چاودێری",
-  "emk_em_motion_hangar": "هەنگار",
-  "emk_em_motion_drone_pilot": "فڕۆکەوانی درۆن",
-  "emk_em_motion_crew_phone": "ئەپی کارمەندانی بەلەم"
+  "your_handle_user": "ناوی بەکارهێنەری تۆ"
  }
 }

@@ -21,17 +21,6 @@
    "device.fit",
    "message.origin"
   ],
-  "lynkqueue": [
-   "queue.ticket",
-   "queue.staff_pattern"
-  ],
-  "lynksurvey": [
-   "survey.answer",
-   "survey.results"
-  ],
-  "support": [
-   "support.caller"
-  ],
   "lynkmarket": [
    "delivery.rider",
    "delivery.company"
@@ -42,9 +31,20 @@
    "motion.start_work",
    "motion.vehicle_register"
   ],
+  "lynkqueue": [
+   "queue.ticket",
+   "queue.staff_pattern"
+  ],
+  "lynksurvey": [
+   "survey.answer",
+   "survey.results"
+  ],
   "lynktrace": [
    "trace.hand_over",
    "trace.custody"
+  ],
+  "support": [
+   "support.caller"
   ]
  },
  "cases": [

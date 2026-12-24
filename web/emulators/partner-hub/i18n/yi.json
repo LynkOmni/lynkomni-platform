@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "2572aa53bcff210bb5e78a81dac288019836e499c000d489b37e20a75c35aade",
+ "source_sha256": "24dc26e60eb9ef92ced33f57242f6d1a9757730bc5e2ff6e25187397b6aaf76c",
  "texts": {
   "hub_act_add_keys": "שליסלען צוגעגעבן",
   "hub_act_add_provider": "צושטעלער צוגעגעבן",
@@ -164,6 +164,7 @@
   "hub_slot_momo_mtn": "MTN Mobile Money בייטל",
   "hub_slot_monitoring_centre": "אָבזערוואַציע צענטער, טאָג און נאַכט",
   "hub_slot_mpesa": "M-Pesa בייטל",
+  "hub_slot_official_warnings": "אָפֿיציעלע וואָרענונגען",
   "hub_slot_outside_sign_in": "אַרײַנגיין מיט דרויסנדיקע חשבונות",
   "hub_slot_payroll_engine": "לאַנד־געהאַלט־מאָטאָר",
   "hub_slot_people_messaging": "SMS פֿאַר LynkAttend, LynkQueue און LynkSurvey",
@@ -215,6 +216,7 @@
   "hub_slot_vcard_physical": "מאַכער פֿון פֿיזישע קאַרטלעך",
   "hub_slot_vcard_wallet_tokens": "קאַרטלעך אין Apple Pay און Google Pay",
   "hub_slot_vehicle_data": "דאַטן פֿון פֿאַרבונדענע אויטאָס",
+  "hub_slot_vehicle_register": "רעגיסטערס פֿון פֿאָרמיטלען",
   "hub_slot_vote_identity_connectors": "אידענטיטעט פֿאַרבינדערס פֿאַר LynkVote",
   "hub_slot_vote_mirror_witnesses_sandbox": "עדות שפּיגלען פֿאַר LynkVote",
   "hub_slot_vote_print_post": "דרוקן און פּאָסט פֿאַר LynkVote",
@@ -238,8 +240,6 @@
   "hub_widest": "די ברייטסטע דעקונג",
   "role_partner_manager": "שותפֿים־פֿאַרוואַלטער",
   "role_security_reviewer": "זיכערהייט־קאָנטראָלירער",
-  "role_support": "הילף",
-  "hub_slot_official_warnings": "אָפֿיציעלע וואָרענונגען",
-  "hub_slot_vehicle_register": "רעגיסטערס פֿון פֿאָרמיטלען"
+  "role_support": "הילף"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "계정",
   "action_add": "첫 항목 추가",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "방문객 키오스크",
   "emk_em_essential_agent_counter": "대리점 창구",
   "emk_em_guard_gate_post": "출입문 초소 앱",
+  "emk_em_guard_monitoring_wall": "감시 월",
   "emk_em_guard_patrol_phone": "순찰 앱",
+  "emk_em_motion_bridge": "배 선교 앱",
+  "emk_em_motion_cockpit": "조종실",
+  "emk_em_motion_crew_phone": "선원 앱",
   "emk_em_motion_dispatch_desk": "배차 데스크",
   "emk_em_motion_driver_phone": "운전자 앱",
+  "emk_em_motion_drone_pilot": "드론 조종사",
+  "emk_em_motion_flight_ops": "운항 관리",
+  "emk_em_motion_hangar": "격납고",
   "emk_em_motion_map": "지도 앱",
+  "emk_em_motion_shore_office": "육상 사무실",
   "emk_em_motion_tracker_phone": "추적 앱",
   "emk_em_pay_till": "계산대 결제",
   "emk_em_pos_counter_tablet": "카운터 태블릿",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "내 비즈니스 핸들",
   "your_handle_partner": "내 파트너 핸들",
   "your_handle_shop": "내 가게 핸들",
-  "your_handle_user": "내 사용자 이름",
-  "emk_em_motion_flight_ops": "운항 관리",
-  "emk_em_motion_cockpit": "조종실",
-  "emk_em_motion_shore_office": "육상 사무실",
-  "emk_em_motion_bridge": "배 선교 앱",
-  "emk_em_guard_monitoring_wall": "감시 월",
-  "emk_em_motion_hangar": "격납고",
-  "emk_em_motion_drone_pilot": "드론 조종사",
-  "emk_em_motion_crew_phone": "선원 앱"
+  "your_handle_user": "내 사용자 이름"
  }
 }

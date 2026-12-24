@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "1c5aad10fda86916aeccb142b74b4c984fcba609949d5fb8bf4c076329a62d17",
+ "source_sha256": "4bab23979ad54752bdc40c4f82f869e43107cc5bb2f036484e612ea460af0d9c",
  "texts": {
   "account_menu": "Compte",
   "action_add": "Ajouter le premier",
@@ -179,10 +179,18 @@
   "emk_em_attend_visitor_kiosk": "Borne visiteurs",
   "emk_em_essential_agent_counter": "Comptoir d'agent",
   "emk_em_guard_gate_post": "Appli poste d'entrée",
+  "emk_em_guard_monitoring_wall": "Mur de surveillance",
   "emk_em_guard_patrol_phone": "Appli de ronde",
+  "emk_em_motion_bridge": "Application de la passerelle du bateau",
+  "emk_em_motion_cockpit": "Cockpit",
+  "emk_em_motion_crew_phone": "Application de l'équipage",
   "emk_em_motion_dispatch_desk": "Poste de répartition",
   "emk_em_motion_driver_phone": "Appli chauffeur",
+  "emk_em_motion_drone_pilot": "Pilote de drone",
+  "emk_em_motion_flight_ops": "Opérations de vol",
+  "emk_em_motion_hangar": "Hangar",
   "emk_em_motion_map": "Appli carte",
+  "emk_em_motion_shore_office": "Application du bureau à terre",
   "emk_em_motion_tracker_phone": "Appli traceur",
   "emk_em_pay_till": "Paiements en caisse",
   "emk_em_pos_counter_tablet": "Tablette de comptoir",
@@ -1540,14 +1548,6 @@
   "your_handle_business": "L'identifiant de votre entreprise",
   "your_handle_partner": "Votre identifiant de partenaire",
   "your_handle_shop": "L'identifiant de votre boutique",
-  "your_handle_user": "Votre nom d'utilisateur",
-  "emk_em_motion_flight_ops": "Opérations de vol",
-  "emk_em_motion_cockpit": "Cockpit",
-  "emk_em_motion_shore_office": "Bureau à terre",
-  "emk_em_motion_bridge": "Application passerelle du bateau",
-  "emk_em_guard_monitoring_wall": "Mur de surveillance",
-  "emk_em_motion_hangar": "Hangar",
-  "emk_em_motion_drone_pilot": "Pilote de drone",
-  "emk_em_motion_crew_phone": "Application de l'équipage"
+  "your_handle_user": "Votre nom d'utilisateur"
  }
 }

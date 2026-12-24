@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "529176a4b8d27105ad924863930e1f4112fb12606c11462a03be0e3c977d7835",
+ "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
  "texts": {
   "account": "חשבון",
   "active": "אַקטיוו",
@@ -263,6 +263,7 @@
   "it_directory": "רשימה פֿון קונים",
   "it_documents": "דאָקומענטן און אונטערשריפֿט",
   "it_drafts": "פּראָיעקטן",
+  "it_driving": "פֿאָרמיטלען",
   "it_evidence_packs": "באַווײַז־פּעקלעך",
   "it_expenses": "הוצאות",
   "it_export": "עקספּאָרטירן",
@@ -273,6 +274,7 @@
   "it_financing": "פֿינאַנצירונג",
   "it_float": "אַרבעט באַלאַנס",
   "it_flows": "אויטאָמאַציע־בויער",
+  "it_flying": "פֿליען",
   "it_follow_ups": "נאָכגיין",
   "it_groups": "גרופּעס",
   "it_growth": "וווּקס",
@@ -319,6 +321,7 @@
   "it_profit": "פּראָפֿיט",
   "it_profit_loss": "פּראָפֿיט און פֿאַרלוסט",
   "it_projects": "פּראָיעקטן",
+  "it_protect": "באַשיצט מײַנע זאַכן",
   "it_protection": "שוץ",
   "it_qr": "QR פֿונעם געשעפֿט",
   "it_queue": "ריי",
@@ -333,9 +336,11 @@
   "it_revoke": "אָפּרופֿן",
   "it_roles": "ראָלעס",
   "it_running_low": "גייט אויס",
+  "it_sailing": "נסיעות",
   "it_sales": "פֿאַרקויפֿן",
   "it_seats": "זיצערטער",
   "it_settings": "אײַנשטעלונגען",
+  "it_shipments": "שיקונגען",
   "it_shop_page": "זײַט פֿונעם געשעפֿט",
   "it_shop_qr": "QR פֿונעם געשעפֿט",
   "it_spend": "אויסגאַבן",
@@ -799,11 +804,6 @@
   "write_message": "שרײַבט אַ מעלדונג",
   "wrong_code": "פֿאַלשער קאָד. פּרובירט נאָכאַמאָל.",
   "your_data_yours": "אײַערע דאַטן געהערן צו אײַך. עקספּאָרטירט זיי ווען איר ווילט.",
-  "your_phone": "אײַער טעלעפֿאָן־נומער",
-  "it_driving": "פֿאָרמיטלען",
-  "it_protect": "באַשיצט מײַנע זאַכן",
-  "it_shipments": "שיקונגען",
-  "it_flying": "פֿליען",
-  "it_sailing": "נסיעות"
+  "your_phone": "אײַער טעלעפֿאָן־נומער"
  }
 }

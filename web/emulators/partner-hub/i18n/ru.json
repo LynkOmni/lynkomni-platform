@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "2572aa53bcff210bb5e78a81dac288019836e499c000d489b37e20a75c35aade",
+ "source_sha256": "24dc26e60eb9ef92ced33f57242f6d1a9757730bc5e2ff6e25187397b6aaf76c",
  "texts": {
   "hub_act_add_keys": "Ключи добавлены",
   "hub_act_add_provider": "Поставщик добавлен",
@@ -164,6 +164,7 @@
   "hub_slot_momo_mtn": "Кошелёк MTN Mobile Money",
   "hub_slot_monitoring_centre": "Центр мониторинга, днём и ночью",
   "hub_slot_mpesa": "Кошелёк M-Pesa",
+  "hub_slot_official_warnings": "Официальные предупреждения",
   "hub_slot_outside_sign_in": "Вход через внешние аккаунты",
   "hub_slot_payroll_engine": "Модуль расчёта зарплаты страны",
   "hub_slot_people_messaging": "SMS для LynkAttend, LynkQueue и LynkSurvey",
@@ -215,6 +216,7 @@
   "hub_slot_vcard_physical": "Производитель пластиковых карт",
   "hub_slot_vcard_wallet_tokens": "Карты в Apple Pay и Google Pay",
   "hub_slot_vehicle_data": "Данные подключённых автомобилей",
+  "hub_slot_vehicle_register": "Реестры транспортных средств",
   "hub_slot_vote_identity_connectors": "Подключения к удостоверению личности для LynkVote",
   "hub_slot_vote_mirror_witnesses_sandbox": "Зеркала наблюдателей для LynkVote",
   "hub_slot_vote_print_post": "Печать и почта для LynkVote",
@@ -238,8 +240,6 @@
   "hub_widest": "Самый широкий охват",
   "role_partner_manager": "Менеджер партнёров",
   "role_security_reviewer": "Специалист по безопасности",
-  "role_support": "Поддержка",
-  "hub_slot_official_warnings": "Официальные предупреждения",
-  "hub_slot_vehicle_register": "Реестры транспортных средств"
+  "role_support": "Поддержка"
  }
 }

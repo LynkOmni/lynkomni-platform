@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "2572aa53bcff210bb5e78a81dac288019836e499c000d489b37e20a75c35aade",
+ "source_sha256": "24dc26e60eb9ef92ced33f57242f6d1a9757730bc5e2ff6e25187397b6aaf76c",
  "texts": {
   "hub_act_add_keys": "Imfunguzo zongeweho",
   "hub_act_add_provider": "Utanga serivisi yongewemo",
@@ -164,6 +164,7 @@
   "hub_slot_momo_mtn": "Ikofi rya MTN Mobile Money",
   "hub_slot_monitoring_centre": "Ikigo cyo kugenzura, ku manywa na nijoro",
   "hub_slot_mpesa": "Ikofi rya M-Pesa",
+  "hub_slot_official_warnings": "Imiburo yemewe",
   "hub_slot_outside_sign_in": "Kwinjira ukoresheje konti zo hanze",
   "hub_slot_payroll_engine": "Moteri y'imishahara y'igihugu",
   "hub_slot_people_messaging": "SMS za LynkAttend, LynkQueue na LynkSurvey",
@@ -215,6 +216,7 @@
   "hub_slot_vcard_physical": "Ukora amakarita afatika",
   "hub_slot_vcard_wallet_tokens": "Amakarita muri Apple Pay na Google Pay",
   "hub_slot_vehicle_data": "Amakuru y'imodoka zihujwe",
+  "hub_slot_vehicle_register": "Ibitabo by'ibinyabiziga",
   "hub_slot_vote_identity_connectors": "Abahuza ibiranga umuntu kuri LynkVote",
   "hub_slot_vote_mirror_witnesses_sandbox": "Kopi z'abatangabuhamya kuri LynkVote",
   "hub_slot_vote_print_post": "Gucapa no kohereza mu iposita kuri LynkVote",
@@ -238,8 +240,6 @@
   "hub_widest": "Bigera kure kurusha",
   "role_partner_manager": "Umuyobozi w'abafatanyabikorwa",
   "role_security_reviewer": "Umugenzuzi w'umutekano",
-  "role_support": "Ubufasha",
-  "hub_slot_official_warnings": "Imiburo yemewe",
-  "hub_slot_vehicle_register": "Ibitabo by'ibinyabiziga"
+  "role_support": "Ubufasha"
  }
 }

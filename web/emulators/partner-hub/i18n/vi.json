@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "2572aa53bcff210bb5e78a81dac288019836e499c000d489b37e20a75c35aade",
+ "source_sha256": "24dc26e60eb9ef92ced33f57242f6d1a9757730bc5e2ff6e25187397b6aaf76c",
  "texts": {
   "hub_act_add_keys": "Đã thêm khóa",
   "hub_act_add_provider": "Đã thêm nhà cung cấp",
@@ -164,6 +164,7 @@
   "hub_slot_momo_mtn": "Ví MTN Mobile Money",
   "hub_slot_monitoring_centre": "Trung tâm giám sát, ngày và đêm",
   "hub_slot_mpesa": "Ví M-Pesa",
+  "hub_slot_official_warnings": "Cảnh báo chính thức",
   "hub_slot_outside_sign_in": "Đăng nhập bằng tài khoản bên ngoài",
   "hub_slot_payroll_engine": "Bộ tính lương quốc gia",
   "hub_slot_people_messaging": "Tin nhắn cho LynkAttend, LynkQueue và LynkSurvey",
@@ -215,6 +216,7 @@
   "hub_slot_vcard_physical": "Nhà sản xuất thẻ vật lý",
   "hub_slot_vcard_wallet_tokens": "Thẻ trong Apple Pay và Google Pay",
   "hub_slot_vehicle_data": "Dữ liệu ô tô kết nối",
+  "hub_slot_vehicle_register": "Sổ đăng ký phương tiện",
   "hub_slot_vote_identity_connectors": "Kết nối định danh cho LynkVote",
   "hub_slot_vote_mirror_witnesses_sandbox": "Bản sao nhân chứng cho LynkVote",
   "hub_slot_vote_print_post": "In ấn và bưu chính cho LynkVote",
@@ -238,8 +240,6 @@
   "hub_widest": "Phạm vi rộng nhất",
   "role_partner_manager": "Quản lý đối tác",
   "role_security_reviewer": "Người rà soát bảo mật",
-  "role_support": "Hỗ trợ",
-  "hub_slot_official_warnings": "Cảnh báo chính thức",
-  "hub_slot_vehicle_register": "Sổ đăng ký phương tiện"
+  "role_support": "Hỗ trợ"
  }
 }
