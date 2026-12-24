@@ -3,6 +3,7 @@
  *  (prefix kd_, with My checks' own mc_). The host binds data-act (of:kd:...) and data-in (of:kd:...). */
 import { KD_FLOWS, kdLevel, KD_REASONS, LiveChecks } from "./checklive.js";
 import type { KdCase, KdSaid, KdSeat } from "./checklive.js";
+import { khExplain, khToldHtml } from "./checkhelper.js";
 import { CheckFlows, kfStepsFor } from "./checkflows.js";
 import { KfDesk } from "./checkflowview.js";
 import { KwDesk, kwState } from "./checkinsightview.js";
@@ -25,7 +26,7 @@ const kdEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").rep
 const KD_ICON: Record<string, string> = { passed: "ui-check", not_passed: "ui-close", please_check: "ui-user", review: "ui-user", waiting: "ui-doc", running: "ui-sync" };
 
 export class KdView {
-  who = "rita"; open = ""; sampleOn = false; note: KdSaid | null = null; private f: Record<string, string> = {}; private E: LiveChecks | null = null; private ago = 0;   // the sample's finished checks lie in the past
+  who = "rita"; open = ""; told = false; sampleOn = false; note: KdSaid | null = null; private f: Record<string, string> = {}; private E: LiveChecks | null = null; private ago = 0;   // the sample's finished checks lie in the past
  
   readonly scan: CkScan; readonly ins: CkInspect; trust: KtDesk; readonly flows: KfDesk; readonly insight: KwDesk; readonly yn: YesDesk;
   constructor(private readonly c: KdCtx) { let cam: ScanCam | null = null; this.scan = new CkScan({ ...c, ...(c.gate ? { camera: () => (cam ??= new ScanCam(c.gate!(), (text) => void this.scan.read(text), c.redraw)).view() } : {}) }); this.ins = new CkInspect(c, KD_SEATS); this.trust = this.trustOf(false); this.flows = new KfDesk(c, new CheckFlows(() => c.tier?.() ?? "free")); this.insight = new KwDesk(c, (person, business) => this.X.ask(this.who, person, `p-${person}`, business, "customer")); this.yn = new YesDesk(c, () => { const abc = YES_NO.alphabet; const w = (): string => Array.from({ length: YES_NO.shape.length }, () => abc[randomBelow(abc.length)]).join(""); return Array.from({ length: YES_NO.shape.groups }, w).join("-"); }); }
@@ -59,6 +60,7 @@ export class KdView {
       ${c.signs.length ? `<p><strong>${kdEsc(this.t(`kd_lv_${c.level}`))}</strong>: ${c.signs.map((s) => kdEsc(this.t(`kd_sg_${s}`))).join(" · ")}</p>` : ""}
       ${last ? `<p><strong>${kdEsc(this.t("kd_dispute"))}</strong>: ${kdEsc(/^mc_/.test(last.words) ? this.t(last.words) : last.words)}</p>` : ""}
       ${have.map((d) => `<p class="note"><bdi>${kdEsc(this.name(d.by))}</bdi>: ${kdEsc(this.t(d.yes ? "kd_yes" : "kd_no"))} · ${kdEsc(this.t(`kd_r_${d.reason}`))}</p>`).join("")}
+      ${this.told ? khToldHtml(this.t, this.c.icon, khExplain(c.steps.map((s) => [s.step, s.result] as const), c.signs, !!last && !last.answer, Math.max(have.filter((d) => d.yes).length, have.filter((d) => !d.yes).length))) : `<div class="acl-acts">${this.btn(`explain:${c.id}`, "kh_btn")}</div>`}
       ${no ? `<p class="note">${kdEsc(this.t(no))}</p>` : `<div class="acl-form">${this.select("kdWhy", "why", "acl_f_reason", KD_REASONS.map((r) => [r, this.t(`kd_r_${r}`)] as [string, string]))}</div><div class="acl-acts">${this.btn(`yes:${c.id}`, "kd_yes", "primary")}${this.btn(`no:${c.id}`, "kd_no")}</div>`}`;
     return `<section class="of-form" data-item="check_case">${this.head(c)}${last && !open ? `<p><strong>${kdEsc(this.t("kd_dispute"))}</strong></p>` : ""}<p class="note">${facts.map(kdEsc).join(" · ")}</p>${body}</section>`;
   }
@@ -100,7 +102,8 @@ export class KdView {
     if (k === "scan") { this.scan.act(v); return true; } if (k === "ins") { this.ins.act(this.who, v); return true; } if (k === "yn") { const code = this.yn.act(this.role(), v); if (code && this.sampleOn) setTimeout(() => { this.yn.yes(code); this.c.redraw(); }, 4000); return true; }   // the sample person answers yes after a moment
     if (k === "in") { if (v === "sample" || v === "samplebad") this.sampleOn = true; this.insight.act(v); return true; } if (k === "flow") { this.flows.act(this.role(), v); return true; } if (k === "trust") { this.trust.act(this.role(), v); return true; }
     if (k === "sample") { if (!X.cases.length) this.loadSample(); this.trust = this.trustOf(true); this.flows.loadSample(this.c.country?.() ?? ""); }
-    else if (k === "open") { if (X.see(this.who, v)) this.open = v; else this.note = { ok: false, why: "kd_err_role" }; }
+    else if (k === "open") { if (X.see(this.who, v)) { this.open = v; this.told = false; } else this.note = { ok: false, why: "kd_err_role" }; }
+    else if (k === "explain") this.told = this.open === v;
     else if (k === "yes" || k === "no") { this.note = X.decide(this.who, v, k === "yes", this.f["why"] ?? KD_REASONS[0]!); if (this.note.ok) delete this.f["why"]; }
     else if (k === "ask") {
       const flow = this.f["flow"] ?? this.flows.F.list.map((f) => `own:${f.id}`)[0] ?? KD_FLOWS[0]!, own = flow.startsWith("own:") ? this.flows.F.get(flow.slice(4)) : undefined;

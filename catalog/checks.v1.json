@@ -1098,5 +1098,72 @@
    "lives",
    "work"
   ]
+ },
+ "helper": {
+  "rule": "LynkAssist explains a check to the person who decides it and drafts a flow, and never decides about a person: no advice to say yes or no, no score, no likeliness. It says what is clear, what is open and why, where to look for that kind of paper, that a sign often has an ordinary reason, and how many people must agree. It reads only results and signs, never a name, a paper or a picture. A drafted flow comes only from the fixed templates and what the person ticked, says why each step is there and is kept only when an owner or manager saves it.",
+  "why": [
+   "waiting",
+   "said_no",
+   "sensitive",
+   "unclear"
+  ],
+  "look": {
+   "email_code": "code",
+   "phone_code": "code",
+   "identity": "paper",
+   "over_age": "paper",
+   "address": "paper",
+   "right_to_work": "law",
+   "qualification": "paper",
+   "reference": "ask",
+   "background": "law",
+   "child_clearance": "law",
+   "vouched": "ask",
+   "registry": "list",
+   "owners": "list",
+   "licence": "paper",
+   "insurance": "paper",
+   "tax_number": "list",
+   "bank_account": "list",
+   "screening": "list"
+  },
+  "needs": {
+   "money": {
+    "steps": [
+     "reference"
+    ],
+    "high": [
+     "background"
+    ]
+   },
+   "children": {
+    "steps": [
+     "qualification",
+     "child_clearance"
+    ],
+    "high": []
+   },
+   "drives": {
+    "steps": [
+     "licence",
+     "insurance"
+    ],
+    "high": []
+   },
+   "homes": {
+    "steps": [
+     "address",
+     "reference"
+    ],
+    "high": [
+     "background"
+    ]
+   }
+  },
+  "needs_for": [
+   "new_staff",
+   "new_rider",
+   "school_staff"
+  ]
  }
 }

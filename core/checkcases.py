@@ -123,3 +123,32 @@ def figures(rows, least=FIGURES_LEAST):
     for f, xs in flows.items():
         done, got = part(xs); by.append({"flow": f, "cases": len(xs), **(got if done >= least else {"passed_bp": None, "minutes": None}), "shown": done >= least})
     return {"cases": len(rows), "states": states, **part(rows)[1], "before_yes": before, "stops": dict(sorted(steps.items(), key=lambda x: (-x[1], x[0]))), "fee_cents": sum(x["fee"] for x in rows), "flows": sorted(by, key=lambda x: (-x["cases"], x["flow"]))}
+
+
+HELPER = CK.REGISTER["helper"]
+
+
+def explain(steps, signs, disputed=False, have=0):
+    """What a reviewer may be told about a check: what is clear, what is open and why, where to look, and how many people must agree.
+    steps is [(step, result)]. Never a yes or a no, a score or a guess about the person."""
+    if any(x not in STEPS or r not in CK.RESULTS + (CK.WAITING,) for x, r in steps): raise ValueError("unknown step or result")
+    lvl = level(signs); sensitive = lambda x: bool(STEPS[x].get("sensitive"))
+    why = lambda x, r: "waiting" if r == CK.WAITING else "said_no" if r == "not_passed" else "sensitive" if sensitive(x) else "unclear"
+    two = any(sensitive(x) and (r == "please_check" or disputed) for x, r in steps)
+    need = CASES["review"]["sensitive_people"] if two else 1
+    return {"clear": [x for x, r in steps if r == "passed"], "open": [{"step": x, "why": why(x, r), "look": HELPER["look"][x]} for x, r in steps if r != "passed"],
+            "signs": [x for x in CASES["signs"] if x in signs], "level": lvl, "disputed": bool(disputed), "people": need, "left": max(need - have, 0)}
+
+
+def draft_flow(template, needs=(), levels=False):
+    """A flow for a person to look at: the template's steps, then what each ticked need adds, each with its reason. Kept nowhere until saved."""
+    if template not in CASES["templates"] or set(needs) - set(HELPER["needs"]) or (needs and template not in HELPER["needs_for"]): raise ValueError("unknown choice")
+    steps, high, why = list(CASES["templates"][template]), [], {}
+    for n in HELPER["needs"]:
+        if n not in needs: continue
+        for x in HELPER["needs"][n]["steps"]:
+            if x not in steps: steps.append(x); why[x] = n
+        if levels:
+            for x in HELPER["needs"][n]["high"]:
+                if x not in steps + high: high.append(x); why[x] = n
+    return {"steps": steps, **({"more": {"high": high}} if high else {}), "why": why, "law": [x for x in steps + high if STEPS[x].get("law")]}

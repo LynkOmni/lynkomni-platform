@@ -1926,7 +1926,8 @@
    "roles": [
     "person",
     "owner",
-    "manager"
+    "manager",
+    "staff"
    ],
    "limits": {
     "per_day": 200
@@ -1934,8 +1935,8 @@
    "verify": "none",
    "undo": null,
    "build_section": 7,
-   "status": "planned",
-   "note": "LynkAssist's LynkCheck skill (CHECK UPDATE 117.10): explains a result, lists what is missing, guides a person through a check and drafts a flow; it never decides about a person, never opens an ID picture, and its own actions carry a helper proof",
+   "status": "built",
+   "note": "LynkAssist's LynkCheck skill (CHECK UPDATE 117.10; services/assist_checks.py): explains an open check to the person who decides it, with what is open, where to look and how many must agree, and tells the checked person what is missing and how to fix it; it never decides about a person, never says yes or no and never opens an ID picture",
    "offline": "device"
   },
   {
@@ -1991,6 +1992,25 @@
    "status": "built",
    "note": "Fills in Report a problem from the person's own words, on their page; nothing is sent until the person sends it",
    "offline": "never"
+  },
+  {
+   "id": "check_draft_flow",
+   "area": "checks",
+   "class": "B",
+   "touches": [],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 7,
+   "status": "built",
+   "roles": [
+    "owner",
+    "manager"
+   ],
+   "note": "Drafts a check flow from the fixed templates and what the person ticked, with the reason for each step; nothing is kept until the person saves it",
+   "offline": "device"
   }
  ],
  "offline_rule": "Offline layer 2 (MASTER UPDATE 1.11; build section 3): every action says what it does without a network. device: changes only this device, done at once and recorded, synced later. queue: the person confirms now, it is sealed on the device and shown as queued, carried out when the network returns, then verified and told; never shown as done before that, and it expires if the device stays offline too long. cloud_check: needs the cloud's fresh identity check, so it waits. never: needs a provider, a partner or a person, so it is not offered offline (LynkAssist prepares the case to send later; the one exception, a card freeze, is queued and shown frozen only when the issuer confirms).",

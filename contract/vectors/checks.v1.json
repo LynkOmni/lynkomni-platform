@@ -1779,6 +1779,785 @@
    }
   ]
  },
+ "helper": {
+  "drafts": [
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity",
+      "right_to_work",
+      "reference"
+     ],
+     "why": {}
+    },
+    "levels": false,
+    "needs": [],
+    "template": "new_staff"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity",
+      "right_to_work",
+      "reference"
+     ],
+     "why": {}
+    },
+    "levels": true,
+    "needs": [],
+    "template": "new_staff"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity",
+      "right_to_work",
+      "reference"
+     ],
+     "why": {}
+    },
+    "levels": false,
+    "needs": [
+     "money"
+    ],
+    "template": "new_staff"
+   },
+   {
+    "expect": {
+     "law": [
+      "background"
+     ],
+     "more": {
+      "high": [
+       "background"
+      ]
+     },
+     "steps": [
+      "identity",
+      "right_to_work",
+      "reference"
+     ],
+     "why": {
+      "background": "money"
+     }
+    },
+    "levels": true,
+    "needs": [
+     "money"
+    ],
+    "template": "new_staff"
+   },
+   {
+    "expect": {
+     "law": [
+      "child_clearance"
+     ],
+     "steps": [
+      "identity",
+      "right_to_work",
+      "reference",
+      "qualification",
+      "child_clearance",
+      "licence",
+      "insurance",
+      "address"
+     ],
+     "why": {
+      "address": "homes",
+      "child_clearance": "children",
+      "insurance": "drives",
+      "licence": "drives",
+      "qualification": "children"
+     }
+    },
+    "levels": false,
+    "needs": [
+     "homes",
+     "children",
+     "drives",
+     "money"
+    ],
+    "template": "new_staff"
+   },
+   {
+    "expect": {
+     "law": [
+      "child_clearance",
+      "background"
+     ],
+     "more": {
+      "high": [
+       "background"
+      ]
+     },
+     "steps": [
+      "identity",
+      "right_to_work",
+      "reference",
+      "qualification",
+      "child_clearance",
+      "licence",
+      "insurance",
+      "address"
+     ],
+     "why": {
+      "address": "homes",
+      "background": "money",
+      "child_clearance": "children",
+      "insurance": "drives",
+      "licence": "drives",
+      "qualification": "children"
+     }
+    },
+    "levels": true,
+    "needs": [
+     "homes",
+     "children",
+     "drives",
+     "money"
+    ],
+    "template": "new_staff"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity",
+      "licence",
+      "insurance"
+     ],
+     "why": {}
+    },
+    "levels": false,
+    "needs": [],
+    "template": "new_rider"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity",
+      "licence",
+      "insurance"
+     ],
+     "why": {}
+    },
+    "levels": true,
+    "needs": [],
+    "template": "new_rider"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity",
+      "licence",
+      "insurance",
+      "reference"
+     ],
+     "why": {
+      "reference": "money"
+     }
+    },
+    "levels": false,
+    "needs": [
+     "money"
+    ],
+    "template": "new_rider"
+   },
+   {
+    "expect": {
+     "law": [
+      "background"
+     ],
+     "more": {
+      "high": [
+       "background"
+      ]
+     },
+     "steps": [
+      "identity",
+      "licence",
+      "insurance",
+      "reference"
+     ],
+     "why": {
+      "background": "money",
+      "reference": "money"
+     }
+    },
+    "levels": true,
+    "needs": [
+     "money"
+    ],
+    "template": "new_rider"
+   },
+   {
+    "expect": {
+     "law": [
+      "child_clearance"
+     ],
+     "steps": [
+      "identity",
+      "licence",
+      "insurance",
+      "reference",
+      "qualification",
+      "child_clearance",
+      "address"
+     ],
+     "why": {
+      "address": "homes",
+      "child_clearance": "children",
+      "qualification": "children",
+      "reference": "money"
+     }
+    },
+    "levels": false,
+    "needs": [
+     "homes",
+     "children",
+     "drives",
+     "money"
+    ],
+    "template": "new_rider"
+   },
+   {
+    "expect": {
+     "law": [
+      "child_clearance",
+      "background"
+     ],
+     "more": {
+      "high": [
+       "background"
+      ]
+     },
+     "steps": [
+      "identity",
+      "licence",
+      "insurance",
+      "reference",
+      "qualification",
+      "child_clearance",
+      "address"
+     ],
+     "why": {
+      "address": "homes",
+      "background": "money",
+      "child_clearance": "children",
+      "qualification": "children",
+      "reference": "money"
+     }
+    },
+    "levels": true,
+    "needs": [
+     "homes",
+     "children",
+     "drives",
+     "money"
+    ],
+    "template": "new_rider"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity",
+      "address",
+      "reference"
+     ],
+     "why": {}
+    },
+    "levels": false,
+    "needs": [],
+    "template": "new_tenant"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity",
+      "address",
+      "reference"
+     ],
+     "why": {}
+    },
+    "levels": true,
+    "needs": [],
+    "template": "new_tenant"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "registry",
+      "owners",
+      "tax_number",
+      "bank_account",
+      "screening"
+     ],
+     "why": {}
+    },
+    "levels": false,
+    "needs": [],
+    "template": "new_supplier"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "registry",
+      "owners",
+      "tax_number",
+      "bank_account",
+      "screening"
+     ],
+     "why": {}
+    },
+    "levels": true,
+    "needs": [],
+    "template": "new_supplier"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity",
+      "registry"
+     ],
+     "why": {}
+    },
+    "levels": false,
+    "needs": [],
+    "template": "new_seller"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity",
+      "registry"
+     ],
+     "why": {}
+    },
+    "levels": true,
+    "needs": [],
+    "template": "new_seller"
+   },
+   {
+    "expect": {
+     "law": [
+      "child_clearance"
+     ],
+     "steps": [
+      "identity",
+      "qualification",
+      "child_clearance"
+     ],
+     "why": {}
+    },
+    "levels": false,
+    "needs": [],
+    "template": "school_staff"
+   },
+   {
+    "expect": {
+     "law": [
+      "child_clearance"
+     ],
+     "steps": [
+      "identity",
+      "qualification",
+      "child_clearance"
+     ],
+     "why": {}
+    },
+    "levels": true,
+    "needs": [],
+    "template": "school_staff"
+   },
+   {
+    "expect": {
+     "law": [
+      "child_clearance"
+     ],
+     "steps": [
+      "identity",
+      "qualification",
+      "child_clearance",
+      "reference"
+     ],
+     "why": {
+      "reference": "money"
+     }
+    },
+    "levels": false,
+    "needs": [
+     "money"
+    ],
+    "template": "school_staff"
+   },
+   {
+    "expect": {
+     "law": [
+      "child_clearance",
+      "background"
+     ],
+     "more": {
+      "high": [
+       "background"
+      ]
+     },
+     "steps": [
+      "identity",
+      "qualification",
+      "child_clearance",
+      "reference"
+     ],
+     "why": {
+      "background": "money",
+      "reference": "money"
+     }
+    },
+    "levels": true,
+    "needs": [
+     "money"
+    ],
+    "template": "school_staff"
+   },
+   {
+    "expect": {
+     "law": [
+      "child_clearance"
+     ],
+     "steps": [
+      "identity",
+      "qualification",
+      "child_clearance",
+      "reference",
+      "licence",
+      "insurance",
+      "address"
+     ],
+     "why": {
+      "address": "homes",
+      "insurance": "drives",
+      "licence": "drives",
+      "reference": "money"
+     }
+    },
+    "levels": false,
+    "needs": [
+     "homes",
+     "children",
+     "drives",
+     "money"
+    ],
+    "template": "school_staff"
+   },
+   {
+    "expect": {
+     "law": [
+      "child_clearance",
+      "background"
+     ],
+     "more": {
+      "high": [
+       "background"
+      ]
+     },
+     "steps": [
+      "identity",
+      "qualification",
+      "child_clearance",
+      "reference",
+      "licence",
+      "insurance",
+      "address"
+     ],
+     "why": {
+      "address": "homes",
+      "background": "money",
+      "insurance": "drives",
+      "licence": "drives",
+      "reference": "money"
+     }
+    },
+    "levels": true,
+    "needs": [
+     "homes",
+     "children",
+     "drives",
+     "money"
+    ],
+    "template": "school_staff"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity"
+     ],
+     "why": {}
+    },
+    "levels": false,
+    "needs": [],
+    "template": "event_entry"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity"
+     ],
+     "why": {}
+    },
+    "levels": true,
+    "needs": [],
+    "template": "event_entry"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity",
+      "address"
+     ],
+     "why": {}
+    },
+    "levels": false,
+    "needs": [],
+    "template": "customer"
+   },
+   {
+    "expect": {
+     "law": [],
+     "steps": [
+      "identity",
+      "address"
+     ],
+     "why": {}
+    },
+    "levels": true,
+    "needs": [],
+    "template": "customer"
+   }
+  ],
+  "explain": [
+   {
+    "disputed": false,
+    "expect": {
+     "clear": [
+      "licence"
+     ],
+     "disputed": false,
+     "left": 1,
+     "level": "medium",
+     "open": [
+      {
+       "look": "paper",
+       "step": "identity",
+       "why": "unclear"
+      }
+     ],
+     "people": 1,
+     "signs": [
+      "shared_number"
+     ]
+    },
+    "have": 0,
+    "signs": [
+     "shared_number"
+    ],
+    "steps": [
+     [
+      "identity",
+      "please_check"
+     ],
+     [
+      "licence",
+      "passed"
+     ]
+    ]
+   },
+   {
+    "disputed": false,
+    "expect": {
+     "clear": [
+      "identity"
+     ],
+     "disputed": false,
+     "left": 1,
+     "level": "high",
+     "open": [
+      {
+       "look": "law",
+       "step": "child_clearance",
+       "why": "sensitive"
+      }
+     ],
+     "people": 2,
+     "signs": [
+      "shared_device",
+      "many_tries"
+     ]
+    },
+    "have": 1,
+    "signs": [
+     "many_tries",
+     "shared_device"
+    ],
+    "steps": [
+     [
+      "identity",
+      "passed"
+     ],
+     [
+      "child_clearance",
+      "please_check"
+     ]
+    ]
+   },
+   {
+    "disputed": true,
+    "expect": {
+     "clear": [
+      "identity"
+     ],
+     "disputed": true,
+     "left": 1,
+     "level": "low",
+     "open": [
+      {
+       "look": "paper",
+       "step": "address",
+       "why": "said_no"
+      }
+     ],
+     "people": 1,
+     "signs": []
+    },
+    "have": 0,
+    "signs": [],
+    "steps": [
+     [
+      "identity",
+      "passed"
+     ],
+     [
+      "address",
+      "not_passed"
+     ]
+    ]
+   },
+   {
+    "disputed": true,
+    "expect": {
+     "clear": [
+      "identity"
+     ],
+     "disputed": true,
+     "left": 1,
+     "level": "low",
+     "open": [
+      {
+       "look": "law",
+       "step": "right_to_work",
+       "why": "said_no"
+      }
+     ],
+     "people": 2,
+     "signs": []
+    },
+    "have": 1,
+    "signs": [],
+    "steps": [
+     [
+      "right_to_work",
+      "not_passed"
+     ],
+     [
+      "identity",
+      "passed"
+     ]
+    ]
+   },
+   {
+    "disputed": false,
+    "expect": {
+     "clear": [],
+     "disputed": false,
+     "left": 0,
+     "level": "medium",
+     "open": [
+      {
+       "look": "ask",
+       "step": "reference",
+       "why": "waiting"
+      },
+      {
+       "look": "list",
+       "step": "screening",
+       "why": "sensitive"
+      },
+      {
+       "look": "code",
+       "step": "email_code",
+       "why": "said_no"
+      }
+     ],
+     "people": 2,
+     "signs": [
+      "recent_sim_change"
+     ]
+    },
+    "have": 2,
+    "signs": [
+     "recent_sim_change"
+    ],
+    "steps": [
+     [
+      "reference",
+      "waiting"
+     ],
+     [
+      "screening",
+      "please_check"
+     ],
+     [
+      "email_code",
+      "not_passed"
+     ]
+    ]
+   },
+   {
+    "disputed": false,
+    "expect": {
+     "clear": [
+      "identity"
+     ],
+     "disputed": false,
+     "left": 1,
+     "level": "low",
+     "open": [],
+     "people": 1,
+     "signs": []
+    },
+    "have": 0,
+    "signs": [],
+    "steps": [
+     [
+      "identity",
+      "passed"
+     ]
+    ]
+   }
+  ]
+ },
  "insight": {
   "figures": [
    {

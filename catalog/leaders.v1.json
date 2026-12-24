@@ -2715,9 +2715,9 @@
     {
      "id": "assistant",
      "leader": "An assistant that helps reviewers",
-     "lynkomni": "Not yet: LynkAssist explains a result and drafts a flow; it never decides about a person",
-     "built": false,
-     "build_in": "7"
+     "lynkomni": "LynkAssist explains an open check (what is clear, what is open, where to look, the ordinary reasons behind a sign and how many must agree) and drafts a flow from what the person will do; it never says yes or no and never decides about a person",
+     "built": true,
+     "where": "core/checkcases.py explain and draft_flow, services/assist_checks.py, ts/src/checkhelper.ts"
     },
     {
      "id": "developer",
