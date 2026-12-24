@@ -9,6 +9,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | motion-air:places.read | Reads only |
 | motion-air:maps.read | Reads only |
 | motion-air:zones.events | Reads only |
+| motion-air:tracking.read | Reads only |
+| motion-air:tracking.events | Reads only |
 
 ## What you can ask
 

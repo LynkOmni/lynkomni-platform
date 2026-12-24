@@ -10,6 +10,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | motion-land:routes.read | Reads only |
 | motion-land:maps.read | Reads only |
 | motion-land:zones.events | Reads only |
+| motion-land:tracking.read | Reads only |
+| motion-land:tracking.events | Reads only |
 
 ## What you can ask
 

@@ -44,11 +44,11 @@
    "trace.custody",
    "trace.pass"
   ],
-  "support": [
-   "support.caller"
-  ],
   "partner_hub": [
    "partner.paper"
+  ],
+  "support": [
+   "support.caller"
   ]
  },
  "cases": [

@@ -2,6 +2,129 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.404.0 (2026-12-24)
+Contract version 25: what more services write down.
+- 42 new events: patrol rounds, vehicle passes, loans, "are you safe?", calls for help, a sensor's limit, a job's steps, vehicle checks, voyages and calls in port, shared flights, the hangar, LynkGate, files in conversations, and a business's own hardware.
+- Ten tracker kinds, three chat cards and the LynkTrace rider's phone join it. No event says who, where, or what anyone wrote.
+- Opening a gate from afar is never queued. A call for help and an emergency opening always work without internet.
+
+## v0.403.0 (2026-12-24)
+LynkGate's engine and its 20 tasks (lane M5, #472).
+- Gates that open by plate, tag, QR, card or a person; passes checked without the internet; parking and tolls priced to the last cent. Screens come next.
+
+## v0.402.0 (2026-12-24)
+LynkMedix: the laboratory tablet (the MED session).
+- Tubes are known only by their number, a quality check comes before any result, and a correction keeps the old value.
+- PIN keys keep 1 2 3 from left to right in right-to-left languages on every page.
+
+## v0.401.0 (2026-12-24)
+LynkMedix: the pharmacy tablet (the MED session).
+- Every pack is scanned, controlled medicines need two people and a book that adds up, and a recall stops even a packed bag.
+
+## v0.400.0 (2026-12-24)
+LynkMedix: the clinic tablet and My Health (the MED session, #470).
+- Danger comes first at arrival, an allergy stops a prescription, and an emergency card works without internet. No page shows the product's name before the lawyer clears it.
+
+## v0.399.0 (2026-12-24)
+Legal requests, and a legal name with the person's yes (lane M2).
+- Two people decide, only the approved fields are given, and the person is told at once or on the day a legal ban ends.
+
+## v0.398.0 (2026-12-24)
+Staff review of display names and pictures (lane M2).
+- A person decides, the owner is told why and may ask once for another look by someone else. Danger goes to LynkSafety at once.
+
+## v0.397.0 (2026-12-24)
+LynkCheck shown to be fair (lane M2).
+- A fairness file every quarter, a read-only view for a regulator without names, and a yearly public report.
+
+## v0.396.0 (2026-12-24)
+Partner papers, order and scorecards (lane M2).
+- A connection goes live only when its licence, contract and data terms are filed and checked by a second person. An approved backup takes over when a partner is down.
+
+## v0.395.0 (2026-12-24)
+Calendar files both ways for LynkProj (lane M1).
+- The one calendar now also shows tasks and who is away, never why.
+
+## v0.394.0 (2026-12-24)
+The open tracking pass (lane M1).
+- One signed record of goods as they go from company to company, in an open standard, with a tool in one file.
+
+## v0.393.0 (2026-12-24)
+LynkOmni in its own window over a business's website (lane M1).
+- The customer always sees the real address, because it is never shown inside another page.
+
+## v0.392.0 (2026-12-24)
+Check a vote yourself (lane M1, LynkVote).
+- A counted vote's whole record and a tool in one file, so nobody has to trust LynkOmni.
+
+## v0.391.0 (2026-12-24)
+Check codes (lane M1, LynkCheck).
+- Seal a document that stays with its owner, check any code, and withdraw one.
+
+## v0.390.0 (2026-12-24)
+The map API (lane M1).
+- A business's own places and areas, the price at a door, and every changed name.
+
+## v0.389.0 (2026-12-24)
+A product shows as working only when it is built (lane M1).
+- The availability page no longer says "works today" for products still being built.
+
+## v0.388.0 (2026-12-24)
+What the map covers (lane M1).
+- A public page that says country by country what LynkMap has.
+
+## v0.387.0 (2026-12-24)
+The website's chat (lane M1).
+- LynkAssist answers, marked "Assistant, not a person". Nothing typed is sent or kept.
+
+## v0.386.0 (2026-12-24)
+LynkSDK (lane M1).
+- One kit for seven programming languages, with its 20 tasks passed in all seven. Package stores wait for accounts in the company's name.
+
+## v0.385.0 (2026-12-24)
+LynkAPI (lane M1).
+- Permissions answer from the service that owns the records; the rest say coming soon. Its 20 tasks passed.
+
+## v0.384.0 (2026-12-24)
+LynkDoc (lane M1).
+- The documentation on the website and in the Business app, with its 20 tasks passed.
+
+## v0.383.0 (2026-12-24)
+LynkHub's 20 tasks passed (lane M1).
+- HUB-01 to HUB-20, each with its report.
+
+## v0.382.0 (2026-12-24)
+LynkHub's pages (lane M1).
+- Find an app, see what it may do, join and leave.
+
+## v0.381.0 (2026-12-24)
+LynkHub's engine (lane M1).
+- Apps are looked at before anyone joins, and leaving an app deletes the data it kept.
+
+## v0.380.0 (2026-12-24)
+App automations (lane M1).
+- An app may do one thing by itself after the business's own yes for that thing; never money, cards, votes, identity, signatures, staff or gates.
+
+## v0.379.0 (2026-12-24)
+LynkDev's 20 tasks passed (lane M1).
+- DEV-01 to DEV-20, each with its report.
+
+## v0.378.0 (2026-12-24)
+Settings as a file, batches and cloud queues (lane M1).
+- For developers who keep their settings beside their code.
+
+## v0.377.0 (2026-12-24)
+The agents' door (lane M1).
+- An outside AI agent works for one person, reads what it was allowed to, and changes nothing without that person's yes.
+
+## v0.376.0 (2026-12-24)
+Try a request in full (lane M1).
+- Reads, makes and changes records with their own fields; the code follows the typing.
+
+## v0.375.0 (2026-12-24)
+LynkDev's command line tool (lane M1).
+- Practice shops, keys, records and signed notices from the developer's own computer, without internet. It never keeps a live key.
+
 ## v0.374.0 (2026-12-24)
 Who builds what: one list for all sessions (owner, 22:04; #467).
 - Every piece still to build has its build session, and a check fails when a piece, a section or a service has none.

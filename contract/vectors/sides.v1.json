@@ -1263,6 +1263,74 @@
    "side": "internal"
   },
   {
+   "address": "/health/waiting",
+   "side": "internal"
+  },
+  {
+   "address": "/health/visit",
+   "side": "internal"
+  },
+  {
+   "address": "/health/tests",
+   "side": "internal"
+  },
+  {
+   "address": "/health/tests/sample",
+   "side": "internal"
+  },
+  {
+   "address": "/health/tests/quality",
+   "side": "internal"
+  },
+  {
+   "address": "/health/tests/machine",
+   "side": "internal"
+  },
+  {
+   "address": "/health/tests/released",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/pack",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/packed",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/stock",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/batch",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/controlled",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/orders",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/recalls",
+   "side": "internal"
+  },
+  {
+   "address": "/health/medicines/questions",
+   "side": "internal"
+  },
+  {
+   "address": "/health/open",
+   "side": "internal"
+  },
+  {
    "address": "/",
    "side": "internal"
   },
@@ -1340,74 +1408,6 @@
   },
   {
    "address": "app.lynkomni.com/business",
-   "side": "internal"
-  },
-  {
-   "address": "/health/waiting",
-   "side": "internal"
-  },
-  {
-   "address": "/health/visit",
-   "side": "internal"
-  },
-  {
-   "address": "/health/tests",
-   "side": "internal"
-  },
-  {
-   "address": "/health/tests/sample",
-   "side": "internal"
-  },
-  {
-   "address": "/health/tests/quality",
-   "side": "internal"
-  },
-  {
-   "address": "/health/tests/machine",
-   "side": "internal"
-  },
-  {
-   "address": "/health/tests/released",
-   "side": "internal"
-  },
-  {
-   "address": "/health/medicines",
-   "side": "internal"
-  },
-  {
-   "address": "/health/medicines/pack",
-   "side": "internal"
-  },
-  {
-   "address": "/health/medicines/packed",
-   "side": "internal"
-  },
-  {
-   "address": "/health/medicines/stock",
-   "side": "internal"
-  },
-  {
-   "address": "/health/medicines/batch",
-   "side": "internal"
-  },
-  {
-   "address": "/health/medicines/controlled",
-   "side": "internal"
-  },
-  {
-   "address": "/health/medicines/orders",
-   "side": "internal"
-  },
-  {
-   "address": "/health/medicines/recalls",
-   "side": "internal"
-  },
-  {
-   "address": "/health/medicines/questions",
-   "side": "internal"
-  },
-  {
-   "address": "/health/open",
    "side": "internal"
   }
  ],

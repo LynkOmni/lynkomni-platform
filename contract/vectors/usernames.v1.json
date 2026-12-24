@@ -150,6 +150,7 @@
   "information",
   "institution",
   "insurer",
+  "into",
   "inv",
   "invoice",
   "invoices",
@@ -271,6 +272,8 @@
   "networks",
   "news",
   "notary",
+  "notices",
+  "noticesintoadevelopersowncloudqueuebusstreamortopic",
   "null",
   "official",
   "officialdronezones",
@@ -383,6 +386,7 @@
   "stock",
   "storefront",
   "storefrontfilestoragescanninganddelivery",
+  "stream",
   "suite",
   "supplier",
   "suppliers",
@@ -409,6 +413,7 @@
   "textmessage",
   "textpartnerforlynkgrowcampaigns",
   "toll",
+  "topic",
   "tra",
   "trace",
   "track",
@@ -452,12 +457,7 @@
   "witness",
   "witnessmirrorsoflynkvotespubliclist",
   "www",
-  "zones",
-  "into",
-  "notices",
-  "noticesintoadevelopersowncloudqueuebusstreamortopic",
-  "stream",
-  "topic"
+  "zones"
  ],
  "cases": [
   {

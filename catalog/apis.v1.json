@@ -694,7 +694,10 @@
     "ShipmentHandedOver": "proof.read",
     "ShipmentExceptionRaised": "shipments.read"
    },
-   "waits": {},
+   "waits": {
+    "passes.read": "the open tracking pass (services/track_passes.py), through LynkDev's one door",
+    "passes.write": "the open tracking pass (services/track_passes.py), through LynkDev's one door"
+   },
    "tracks": [
     "shipment"
    ]

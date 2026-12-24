@@ -7,6 +7,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | sentry:alerts.read | Reads only |
 | sentry:alerts.events | Reads only |
 | sentry:incidents.read | Reads only |
+| sentry:tracking.read | Reads only |
+| sentry:tracking.events | Reads only |
 
 ## What you can ask
 

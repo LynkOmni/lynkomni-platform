@@ -1242,6 +1242,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | motion-land:routes.read | Reads only |
 | motion-land:maps.read | Reads only |
 | motion-land:zones.events | Reads only |
+| motion-land:tracking.read | Reads only |
+| motion-land:tracking.events | Reads only |
 
 ## What you can ask
 
@@ -1280,6 +1282,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | motion-sea:places.read | Reads only |
 | motion-sea:maps.read | Reads only |
 | motion-sea:zones.events | Reads only |
+| motion-sea:tracking.read | Reads only |
+| motion-sea:tracking.events | Reads only |
 
 ## What you can ask
 
@@ -1316,6 +1320,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | motion-air:places.read | Reads only |
 | motion-air:maps.read | Reads only |
 | motion-air:zones.events | Reads only |
+| motion-air:tracking.read | Reads only |
+| motion-air:tracking.events | Reads only |
 
 ## What you can ask
 
@@ -1452,6 +1458,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | trace:shipments.read | Reads only |
 | trace:shipments.write | Makes changes |
 | trace:proof.read | Reads only |
+| trace:tracking.read | Reads only |
+| trace:tracking.events | Reads only |
 | trace:passes.read | Reads only |
 | trace:passes.write | Makes changes |
 
@@ -1529,6 +1537,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | guard:assets.read | Reads only |
 | guard:rules.read | Reads only |
 | guard:zones.events | Reads only |
+| guard:tracking.read | Reads only |
+| guard:tracking.events | Reads only |
 
 ## What you can ask
 
@@ -1559,6 +1569,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | sentry:alerts.read | Reads only |
 | sentry:alerts.events | Reads only |
 | sentry:incidents.read | Reads only |
+| sentry:tracking.read | Reads only |
+| sentry:tracking.events | Reads only |
 
 ## What you can ask
 

@@ -9,6 +9,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | motion-sea:places.read | Reads only |
 | motion-sea:maps.read | Reads only |
 | motion-sea:zones.events | Reads only |
+| motion-sea:tracking.read | Reads only |
+| motion-sea:tracking.events | Reads only |
 
 ## What you can ask
 

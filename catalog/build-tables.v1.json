@@ -3680,10 +3680,13 @@
       "5"
      ],
      "part": "CHAT IDENTITY groundwork and the shared chat part: the LynkAssist picture (Neural Link) with its small-size version and the LynkSupport pictures in the icons library and vendored; the brand places assistant-profile-picture and support-profile-picture; the identity rules in the chat register with their vectors; the message colour tokens; both pictures at one size per place, the 'Name · LynkSupport' labels, the chat header, and the join, transfer, waiting, shift-end and exit lines on the shared chat part, in every interface language and both themes; the Business app, the account site's Messages and the support page moved onto them. The website's chat button and its first screen open with the LynkAssist picture and 'Assistant, not a person'.",
-     "done": {},
+     "done": {
+      "5": "v0.387.0"
+     },
      "progress": {
       "5": [
-       "v0.286.0: the pictures in the icons library and vendored, the brand places, the identity rules, the colour tokens, and the shared chat part with the Business app, the account site's Messages and the support page; the website's chat button is still to do"
+       "v0.286.0: the pictures in the icons library and vendored, the brand places, the identity rules, the colour tokens, and the shared chat part with the Business app, the account site's Messages and the support page; the website's chat button is still to do",
+       "v0.387.0: the website's chat opens with the LynkAssist picture and 'Assistant, not a person'"
       ]
      }
     },
@@ -3731,8 +3734,14 @@
       "5"
      ],
      "part": "MAP: LynkMap's product page, pricing place and the coverage page on the website.",
-     "done": {},
-     "progress": {}
+     "done": {
+      "5": "v0.388.0"
+     },
+     "progress": {
+      "5": [
+       "v0.388.0: the coverage page /map/coverage, with LynkMap's product and pricing places"
+      ]
+     }
     },
     {
      "sections": [

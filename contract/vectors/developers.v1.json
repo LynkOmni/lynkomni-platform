@@ -238,6 +238,8 @@
   "trace:proof.read": false,
   "trace:tracking.read": false,
   "trace:tracking.events": false,
+  "trace:passes.read": false,
+  "trace:passes.write": true,
   "guard:assets.read": false,
   "guard:rules.read": false,
   "guard:zones.events": false,
@@ -365,9 +367,7 @@
   "jobs:jobs.write": true,
   "jobs:applications.read": false,
   "jobs:offers.write": true,
-  "jobs:webhooks": false,
-  "trace:passes.read": false,
-  "trace:passes.write": true
+  "jobs:webhooks": false
  },
  "signature": {
   "secrets": [
@@ -641,6 +641,8 @@
    "trace:proof.read": "trace.proof",
    "trace:tracking.read": null,
    "trace:tracking.events": null,
+   "trace:passes.read": "trace.passes",
+   "trace:passes.write": "trace.passes",
    "guard:assets.read": "guard.assets",
    "guard:rules.read": "guard.rules",
    "guard:zones.events": "guard.zones",
@@ -768,10 +770,131 @@
    "jobs:jobs.write": "jobs.jobs",
    "jobs:applications.read": "jobs.applications",
    "jobs:offers.write": "jobs.offers",
-   "jobs:webhooks": null,
-   "trace:passes.read": "trace.passes",
-   "trace:passes.write": "trace.passes"
+   "jobs:webhooks": null
   },
+  "asked": [
+   [
+    [
+     "pos:catalog.read",
+     "GET",
+     "/v1/pos/catalog"
+    ],
+    [
+     "list",
+     null
+    ]
+   ],
+   [
+    [
+     "pos:catalog.read",
+     "GET",
+     "/v1/catalog/none?x=1"
+    ],
+    [
+     "one",
+     "none"
+    ]
+   ],
+   [
+    [
+     "pos:catalog.read",
+     "POST",
+     "/v1/pos/catalog"
+    ],
+    [
+     null,
+     null
+    ]
+   ],
+   [
+    [
+     "pos:catalog.write",
+     "POST",
+     "/v1/pos/catalog"
+    ],
+    [
+     "make",
+     null
+    ]
+   ],
+   [
+    [
+     "pos:catalog.write",
+     "POST",
+     "/v1/pos/catalog/sample-1"
+    ],
+    [
+     null,
+     null
+    ]
+   ],
+   [
+    [
+     "pos:catalog.write",
+     "PATCH",
+     "/v1/pos/catalog/sample-1"
+    ],
+    [
+     "change",
+     "sample-1"
+    ]
+   ],
+   [
+    [
+     "pos:catalog.write",
+     "PATCH",
+     "/v1/pos/catalog"
+    ],
+    [
+     null,
+     null
+    ]
+   ],
+   [
+    [
+     "pos:catalog.write",
+     "DELETE",
+     "/v1/pos/catalog/sample-1"
+    ],
+    [
+     null,
+     null
+    ]
+   ],
+   [
+    [
+     "stock:stock.read",
+     "GET",
+     "/v1/stock/stock"
+    ],
+    [
+     "list",
+     null
+    ]
+   ],
+   [
+    [
+     "stock:stock.read",
+     "GET",
+     "/v1/stock/stock/sample-3"
+    ],
+    [
+     "one",
+     "sample-3"
+    ]
+   ],
+   [
+    [
+     "pos:catalog.write",
+     "POST",
+     ""
+    ],
+    [
+     "make",
+     null
+    ]
+   ]
+  ],
   "cards": {
    "4111 1111 1111 1111": true,
    "4111-1111-1111-1112": false,
@@ -3259,170 +3382,8 @@
     }
    ],
    "currency": "KES"
-  },
-  "asked": [
-   [
-    [
-     "pos:catalog.read",
-     "GET",
-     "/v1/pos/catalog"
-    ],
-    [
-     "list",
-     null
-    ]
-   ],
-   [
-    [
-     "pos:catalog.read",
-     "GET",
-     "/v1/catalog/none?x=1"
-    ],
-    [
-     "one",
-     "none"
-    ]
-   ],
-   [
-    [
-     "pos:catalog.read",
-     "POST",
-     "/v1/pos/catalog"
-    ],
-    [
-     null,
-     null
-    ]
-   ],
-   [
-    [
-     "pos:catalog.write",
-     "POST",
-     "/v1/pos/catalog"
-    ],
-    [
-     "make",
-     null
-    ]
-   ],
-   [
-    [
-     "pos:catalog.write",
-     "POST",
-     "/v1/pos/catalog/sample-1"
-    ],
-    [
-     null,
-     null
-    ]
-   ],
-   [
-    [
-     "pos:catalog.write",
-     "PATCH",
-     "/v1/pos/catalog/sample-1"
-    ],
-    [
-     "change",
-     "sample-1"
-    ]
-   ],
-   [
-    [
-     "pos:catalog.write",
-     "PATCH",
-     "/v1/pos/catalog"
-    ],
-    [
-     null,
-     null
-    ]
-   ],
-   [
-    [
-     "pos:catalog.write",
-     "DELETE",
-     "/v1/pos/catalog/sample-1"
-    ],
-    [
-     null,
-     null
-    ]
-   ],
-   [
-    [
-     "stock:stock.read",
-     "GET",
-     "/v1/stock/stock"
-    ],
-    [
-     "list",
-     null
-    ]
-   ],
-   [
-    [
-     "stock:stock.read",
-     "GET",
-     "/v1/stock/stock/sample-3"
-    ],
-    [
-     "one",
-     "sample-3"
-    ]
-   ],
-   [
-    [
-     "pos:catalog.write",
-     "POST",
-     ""
-    ],
-    [
-     "make",
-     null
-    ]
-   ]
-  ]
- },
- "crossed": [
-  {
-   "args": [
-    799,
-    800,
-    1000
-   ],
-   "expect": [
-    80
-   ]
-  },
-  {
-   "args": [
-    800,
-    999,
-    1000
-   ],
-   "expect": []
-  },
-  {
-   "args": [
-    0,
-    1000,
-    1000
-   ],
-   "expect": [
-    80,
-    100
-   ]
-  },
-  {
-   "args": [
-    0,
-    5,
-    null
-   ],
-   "expect": []
   }
- ],
+ },
  "fields": {
   "wrong": [
    {
@@ -9056,5 +9017,44 @@
     ]
    ]
   ]
- }
+ },
+ "crossed": [
+  {
+   "args": [
+    799,
+    800,
+    1000
+   ],
+   "expect": [
+    80
+   ]
+  },
+  {
+   "args": [
+    800,
+    999,
+    1000
+   ],
+   "expect": []
+  },
+  {
+   "args": [
+    0,
+    1000,
+    1000
+   ],
+   "expect": [
+    80,
+    100
+   ]
+  },
+  {
+   "args": [
+    0,
+    5,
+    null
+   ],
+   "expect": []
+  }
+ ]
 }
