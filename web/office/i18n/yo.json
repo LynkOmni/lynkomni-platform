@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "ba9aa67308eb78528bfd6e69f801743efd939a8c168cc812719a672a3130b38b",
+ "source_sha256": "a09edca0e3d08e75fe8aaa9cb55dcdef049454b1937e69992ba2b082db392452",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -9151,6 +9151,10 @@
   "tc_why_seal": "Tẹ èdìdì gbogbo àpò tí a fi èdìdì dì. A kì í lo èdìdì lẹ́ẹ̀mejì.",
   "tc_why_second": "Yan ẹnì kejì, kì í ṣe ẹni tó ń fi lé e lọ́wọ́.",
   "tc_why_short": "Nǹkan kan kò sí. Alákòóso ló máa sọ ìdí.",
-  "tc_why_tariff": "Nọ́ńbà owó ibodè ní nọ́ńbà 6 sí 10, orílẹ̀-èdè sì ní lẹ́tà méjì."
+  "tc_why_tariff": "Nọ́ńbà owó ibodè ní nọ́ńbà 6 sí 10, orílẹ̀-èdè sì ní lẹ́tà méjì.",
+  "tc_page": "Àdírẹ́sì ojú ìwé ìtọpinpin wọn",
+  "tc_see_theirs": "Wò ó ní {carrier}",
+  "tc_their_number": "Nọ́ńbà wọn",
+  "tc_why_page": "Kọ àdírẹ́sì https tó ní {mark} níbi tí nọ́ńbà wọn yóò wà."
  }
 }

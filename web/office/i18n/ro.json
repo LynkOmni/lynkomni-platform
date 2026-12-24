@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "ba9aa67308eb78528bfd6e69f801743efd939a8c168cc812719a672a3130b38b",
+ "source_sha256": "a09edca0e3d08e75fe8aaa9cb55dcdef049454b1937e69992ba2b082db392452",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -9151,6 +9151,10 @@
   "tc_why_seal": "Scrieți sigiliul fiecărui colet sigilat. Niciun sigiliu nu se folosește de două ori.",
   "tc_why_second": "Alegeți o a doua persoană, nu pe cea care predă.",
   "tc_why_short": "Lipsește ceva. Un responsabil dă motivul.",
-  "tc_why_tariff": "Un cod tarifar are 6 până la 10 cifre, iar o țară două litere."
+  "tc_why_tariff": "Un cod tarifar are 6 până la 10 cifre, iar o țară două litere.",
+  "tc_page": "Adresa paginii lor de urmărire",
+  "tc_see_theirs": "Vezi la {carrier}",
+  "tc_their_number": "Numărul lor",
+  "tc_why_page": "Scrieți o adresă https cu {mark} în locul numărului lor."
  }
 }

@@ -90,6 +90,8 @@ export interface OfficeCtx {
   nav: NavRegister; role: string; user: string; today: string; taxBp: () => number; online?: () => boolean;
   /** The page's own country code (examples in country fields). */
   country?: () => string;
+  /** Draws an address outside LynkOmni: outLinkHtml in the person's own browser, outAddressHtml on a device (EXTERNAL LINKS). */
+  out?: (href: string, label: string) => string;
   /** Is the page in the dark theme? (a business's own look picks its dark palette; presentation only) */
   dark?: () => boolean;
   /** ADS UPDATE 79: the host's labelled ad slot for LynkStat Free (ts/src/ads.ts), or "" (no gap); drawn last on the overview. */
@@ -249,7 +251,7 @@ export class OfficeView {
     this.gd = new GuardView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), health: (name) => { const M = this.dv.motion, q = M.units.filter((u) => u.name.trim().toLowerCase() === name.trim().toLowerCase()), h = q.length === 1 ? M.statusFor(q[0]!.id) : null; return h ? { service: h.service, unsafe: h.unsafe } : null; } });
     this.sea = new SeaView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today) }); this.air = new AirView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today) });
     this.dv = new DriveView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), books: () => this.acc.books, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0) });
-    this.tc = new TraceView({ t: c.t, icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), currency: () => this.acc.books.gl.entity.currency, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => Number(x) * 10 ** (apMajorText(0, cur).split(".")[1]?.length ?? 0) });
+    this.tc = new TraceView({ t: c.t, out: (h, l) => c.out?.(h, l) ?? "", icon: c.icon, today: c.today, offset: () => ofOffset(c.country?.() ?? "", c.today), currency: () => this.acc.books.gl.entity.currency, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => Number(x) * 10 ** (apMajorText(0, cur).split(".")[1]?.length ?? 0) });
     this.gw = new GwView({ t: c.t, icon: c.icon, today: c.today, grow: () => this.gr.X });
     this.cd = new CdView({ t: c.t, icon: c.icon, today: c.today, crm: () => this.crm.crm, crmSample: () => { this.crm.act("of:crm:sample"); this.crm.takeJump(); }, grow: () => this.gr.X, forms: () => this.gw.X,
       mustKeep: (id) => ((this.crm.crm.contact(id)?.accounts ?? []).some((a) => this.sales.sales.statusFor(this.crm.crm.account(a.account)?.name ?? "").invoices.length) ? ["invoices"] : []) });

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "ba9aa67308eb78528bfd6e69f801743efd939a8c168cc812719a672a3130b38b",
+ "source_sha256": "a09edca0e3d08e75fe8aaa9cb55dcdef049454b1937e69992ba2b082db392452",
  "texts": {
   "acl_accounts_added": "Konti {n} zongewemo.",
   "acl_accounts_how": "Ongeramo konti zose ukeneye: andika imwe kuri buri murongo, ongeramo imirongo, cyangwa uzishyiremo uzikuye ku mbonerahamwe.",
@@ -9151,6 +9151,10 @@
   "tc_why_seal": "Andika ikimenyetso cya buri muzigo ufunze. Nta kimenyetso gikoreshwa kabiri.",
   "tc_why_second": "Hitamo umuntu wa kabiri, atari utanga.",
   "tc_why_short": "Hari ikibura. Umuyobozi atanga impamvu.",
-  "tc_why_tariff": "Nomero y'amahoro igira imibare 6 kugeza kuri 10, igihugu kikagira inyuguti ebyiri."
+  "tc_why_tariff": "Nomero y'amahoro igira imibare 6 kugeza kuri 10, igihugu kikagira inyuguti ebyiri.",
+  "tc_page": "Aderesi y'urupapuro rwabo rwo gukurikirana",
+  "tc_see_theirs": "Birebe kuri {carrier}",
+  "tc_their_number": "Nomero yabo",
+  "tc_why_page": "Andika aderesi ya https irimo {mark} ahajya nomero yabo."
  }
 }

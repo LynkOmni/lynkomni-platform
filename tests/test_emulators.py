@@ -115,6 +115,7 @@ class Emulators(unittest.TestCase):
             urls -= {"https://schema.org"}   # the name of the page-data vocabulary search engines read (website, section 5); never loaded
             urls -= {"http://www.w3.org/2005/Atom", "https://jsonfeed.org/version/1.1"}   # names inside the Atom and JSON feeds LynkBlog writes (ts/src/bloglive.ts feeds, v0.205.0); never loaded
             urls -= {"http://www.opengis.net/kml/2.2", "http://www.topografix.com/GPX/1/1"}   # names inside the KML and GPX map files LynkMap writes (ts/src/mapwork.ts, MAP); never loaded
+            urls -= {"https://roadco.example/track/{ref}"}   # the example and the sample carrier's page address in LynkTrace (ts/src/traceview.ts, 7B); opened only by a person through the leaving notice, never loaded
             urls = {u for u in urls if not u.startswith("http://schemas.openxmlformats.org/")}   # names inside the Word and Excel files a page makes (ts/src/outputs.ts, v0.151.0); never loaded
             self.assertEqual(urls, set(), f"{f}: must not load anything from the web")
             self.assertNotRegex(txt, r"""(src|href)=["']https?://|url\(["']?https?://|fetch\(|XMLHttpRequest|navigator\.sendBeacon""", f"{f}: must not load anything from the web")

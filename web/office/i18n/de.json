@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "ba9aa67308eb78528bfd6e69f801743efd939a8c168cc812719a672a3130b38b",
+ "source_sha256": "a09edca0e3d08e75fe8aaa9cb55dcdef049454b1937e69992ba2b082db392452",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -9151,6 +9151,10 @@
   "tc_why_seal": "Geben Sie das Siegel jedes versiegelten Pakets ein. Kein Siegel wird zweimal verwendet.",
   "tc_why_second": "Wählen Sie eine zweite Person, nicht die übergebende.",
   "tc_why_short": "Es fehlt etwas. Eine Führungskraft nennt den Grund.",
-  "tc_why_tariff": "Eine Tarifnummer hat 6 bis 10 Ziffern und ein Land zwei Buchstaben."
+  "tc_why_tariff": "Eine Tarifnummer hat 6 bis 10 Ziffern und ein Land zwei Buchstaben.",
+  "tc_page": "Adresse ihrer Sendungsseite",
+  "tc_see_theirs": "Bei {carrier} ansehen",
+  "tc_their_number": "Ihre Nummer dafür",
+  "tc_why_page": "Geben Sie eine https-Adresse mit {mark} an der Stelle ihrer Nummer ein."
  }
 }

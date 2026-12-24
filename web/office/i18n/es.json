@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "ba9aa67308eb78528bfd6e69f801743efd939a8c168cc812719a672a3130b38b",
+ "source_sha256": "a09edca0e3d08e75fe8aaa9cb55dcdef049454b1937e69992ba2b082db392452",
  "texts": {
   "acl_accounts_added": "{n} cuentas añadidas.",
   "acl_accounts_how": "Añade todas las cuentas que necesites: escribe una por fila, añade filas o pégalas desde una hoja de cálculo.",
@@ -9151,6 +9151,10 @@
   "tc_why_seal": "Escriba el sello de cada paquete sellado. Ningún sello se usa dos veces.",
   "tc_why_second": "Elija a una segunda persona, no a quien entrega.",
   "tc_why_short": "Falta algo. Un responsable da el motivo.",
-  "tc_why_tariff": "Un número de arancel tiene de 6 a 10 cifras y un país, dos letras."
+  "tc_why_tariff": "Un número de arancel tiene de 6 a 10 cifras y un país, dos letras.",
+  "tc_page": "Dirección de su página de seguimiento",
+  "tc_see_theirs": "Verlo en {carrier}",
+  "tc_their_number": "Su número",
+  "tc_why_page": "Escriba una dirección https con {mark} donde va su número."
  }
 }

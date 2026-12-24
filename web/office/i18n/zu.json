@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "ba9aa67308eb78528bfd6e69f801743efd939a8c168cc812719a672a3130b38b",
+ "source_sha256": "a09edca0e3d08e75fe8aaa9cb55dcdef049454b1937e69992ba2b082db392452",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -9151,6 +9151,10 @@
   "tc_why_seal": "Bhala uphawu lwephakheji ngalinye elivaliwe. Alukho uphawu olusetshenziswa kabili.",
   "tc_why_second": "Khetha umuntu wesibili, hhayi onikezelayo.",
   "tc_why_short": "Kukhona okushodayo. Umphathi unikeza isizathu.",
-  "tc_why_tariff": "Inombolo yentela inezinombolo ezingu-6 kuya ku-10, izwe lona linezinhlamvu ezimbili."
+  "tc_why_tariff": "Inombolo yentela inezinombolo ezingu-6 kuya ku-10, izwe lona linezinhlamvu ezimbili.",
+  "tc_page": "Ikheli lekhasi labo lokulandelela",
+  "tc_see_theirs": "Kubone ku-{carrier}",
+  "tc_their_number": "Inombolo yabo",
+  "tc_why_page": "Bhala ikheli le-https elino-{mark} endaweni yenombolo yabo."
  }
 }

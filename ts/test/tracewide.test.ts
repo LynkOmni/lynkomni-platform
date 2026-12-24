@@ -117,3 +117,15 @@ test("carriers are asked for a price, a person books, and only the carrier's yes
   assert.equal(w.book(id, "SkyCo", "johnny").why, "said_no"); w.book(id, "RoadCo", "johnny"); assert.ok(w.answered(id, "RoadCo", true).ok); assert.ok(w.answered(id, "RoadCo", true).ok); assert.equal(w.answered(id, "RoadCo", false).why, "already_said");
   const L = l.get(s)!.legs[0]!; assert.deepEqual([L.carrier, L.cost, L.arrive], ["RoadCo", 48_000, T + 21 * H]); assert.equal(w.book(id, "SkyCo", "johnny").why, "already_booked");
 });
+
+test("a carrier's own tracking page: a secure address, their number, and never for the receiver", () => {
+  let t = 1_800_000_000; const L = new LiveTrace([{ id: "o", role: "owner" }, { id: "d", role: "driver" }, { id: "RoadCo", role: "carrier" }], () => t), W = new LiveTraceWide(L);
+  const id = L.send({ ref: "A 1", weights: [1000], by: "o", legs: [{ mode: "road", carrier: "RoadCo", from: "a", to: "b", leave: t, arrive: t + 60, cost: 0, currency: "USD" }] }).id!;
+  assert.equal(W.setPage("RoadCo", "https://roadco.example/t/{ref}", "o").why, "not_joined"); W.join("RoadCo", { GO: "picked_up" }, "o");
+  for (const bad of ["http://roadco.example/{ref}", "https://roadco.example/track", "javascript:alert(1)//{ref}", "https://roadco.example/{ref}/{ref}", "https://roadco/{ref}", "https://x@roadco.example/{ref}", "https://roadco.example/\"{ref}"]) assert.equal(W.setPage("RoadCo", bad, "o").why, "page", bad);
+  assert.equal(W.setPage("RoadCo", "https://roadco.example/t/{ref}", "d").why, "not_allowed"); assert.equal(W.theirPage(id, 0), null);
+  assert.ok(W.setPage("RoadCo", "https://roadco.example/t/{ref}?a=1", "o").ok); assert.equal(W.theirPage(id, 0), "https://roadco.example/t/A%201?a=1");
+  assert.equal(W.setNumber(id, 0, "RC<1>", "o").why, "number"); assert.ok(W.setNumber(id, 0, "RC/47", "o").ok); assert.equal(W.theirPage(id, 0), "https://roadco.example/t/RC%2F47?a=1");
+  W.join("RoadCo", { GONE: "picked_up" }, "o"); assert.ok(W.theirPage(id, 0), "new words keep the page"); assert.ok(!JSON.stringify(L.receiverView(id)).includes("roadco"));
+  W.unplug("RoadCo", "o"); assert.equal(W.theirPage(id, 0), null); t++;
+});

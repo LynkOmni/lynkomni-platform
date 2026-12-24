@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "ba9aa67308eb78528bfd6e69f801743efd939a8c168cc812719a672a3130b38b",
+ "source_sha256": "a09edca0e3d08e75fe8aaa9cb55dcdef049454b1937e69992ba2b082db392452",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -9151,6 +9151,10 @@
   "tc_why_seal": "I-type ang selyo ng bawat selyadong pakete. Walang selyong ginagamit nang dalawang beses.",
   "tc_why_second": "Pumili ng ikalawang tao, hindi ang nag-aabot.",
   "tc_why_short": "May kulang. Ibibigay ng manager ang dahilan.",
-  "tc_why_tariff": "May 6 hanggang 10 digit ang numero ng taripa at dalawang letra ang bansa."
+  "tc_why_tariff": "May 6 hanggang 10 digit ang numero ng taripa at dalawang letra ang bansa.",
+  "tc_page": "Address ng kanilang tracking page",
+  "tc_see_theirs": "Tingnan sa {carrier}",
+  "tc_their_number": "Ang numero nila",
+  "tc_why_page": "Mag-type ng https address na may {mark} sa lugar ng numero nila."
  }
 }

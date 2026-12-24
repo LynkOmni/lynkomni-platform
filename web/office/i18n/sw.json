@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "ba9aa67308eb78528bfd6e69f801743efd939a8c168cc812719a672a3130b38b",
+ "source_sha256": "a09edca0e3d08e75fe8aaa9cb55dcdef049454b1937e69992ba2b082db392452",
  "texts": {
   "acl_accounts_added": "Akaunti {n} zimeongezwa.",
   "acl_accounts_how": "Ongeza akaunti nyingi kadiri unavyohitaji: andika moja kwa kila mstari, ongeza mistari, au ubandike kutoka lahajedwali.",
@@ -9151,6 +9151,10 @@
   "tc_why_seal": "Andika alama ya kufungia ya kila kifurushi kilichofungwa. Hakuna inayotumika mara mbili.",
   "tc_why_second": "Chagua mtu wa pili, si yule anayekabidhi.",
   "tc_why_short": "Kuna kitu kinakosekana. Meneja hutoa sababu.",
-  "tc_why_tariff": "Nambari ya ushuru ina tarakimu 6 hadi 10 na nchi herufi mbili."
+  "tc_why_tariff": "Nambari ya ushuru ina tarakimu 6 hadi 10 na nchi herufi mbili.",
+  "tc_page": "Anwani ya ukurasa wao wa ufuatiliaji",
+  "tc_see_theirs": "Ione kwa {carrier}",
+  "tc_their_number": "Nambari yao",
+  "tc_why_page": "Andika anwani ya https yenye {mark} mahali pa nambari yao."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "ba9aa67308eb78528bfd6e69f801743efd939a8c168cc812719a672a3130b38b",
+ "source_sha256": "a09edca0e3d08e75fe8aaa9cb55dcdef049454b1937e69992ba2b082db392452",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -9151,6 +9151,10 @@
   "tc_why_seal": "Nhập niêm phong của mọi kiện đã niêm phong. Không niêm phong nào dùng hai lần.",
   "tc_why_second": "Chọn người thứ hai, không phải người bàn giao.",
   "tc_why_short": "Còn thiếu gì đó. Quản lý nêu lý do.",
-  "tc_why_tariff": "Mã thuế quan có 6 đến 10 chữ số và quốc gia có hai chữ cái."
+  "tc_why_tariff": "Mã thuế quan có 6 đến 10 chữ số và quốc gia có hai chữ cái.",
+  "tc_page": "Địa chỉ trang theo dõi của họ",
+  "tc_see_theirs": "Xem tại {carrier}",
+  "tc_their_number": "Số của họ",
+  "tc_why_page": "Nhập một địa chỉ https có {mark} ở chỗ số của họ."
  }
 }

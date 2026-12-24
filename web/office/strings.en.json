@@ -9144,5 +9144,9 @@
  "tc_why_late": "The last day to claim has passed.",
  "tc_why_answer": "The amount does not fit the answer.",
  "tc_why_list": "Save what the order says first.",
- "tc_why_empty": "Every piece needs something in it."
+ "tc_why_empty": "Every piece needs something in it.",
+ "tc_page": "Address of their tracking page",
+ "tc_their_number": "Their number for it",
+ "tc_see_theirs": "See it at {carrier}",
+ "tc_why_page": "Type an https address with {mark} where their number goes."
 }

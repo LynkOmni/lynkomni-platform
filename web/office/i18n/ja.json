@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "ba9aa67308eb78528bfd6e69f801743efd939a8c168cc812719a672a3130b38b",
+ "source_sha256": "a09edca0e3d08e75fe8aaa9cb55dcdef049454b1937e69992ba2b082db392452",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -9151,6 +9151,10 @@
   "tc_why_seal": "封印した荷物すべての封印を入力してください。同じ封印は2回使えません。",
   "tc_why_second": "引き渡す人とは別の人を選んでください。",
   "tc_why_short": "足りない物があります。責任者が理由を書きます。",
-  "tc_why_tariff": "関税番号は6～10桁、国は2文字です。"
+  "tc_why_tariff": "関税番号は6～10桁、国は2文字です。",
+  "tc_page": "運送会社の追跡ページのアドレス",
+  "tc_see_theirs": "{carrier}で見る",
+  "tc_their_number": "運送会社の番号",
+  "tc_why_page": "番号が入る場所に{mark}を入れたhttpsのアドレスを入力してください。"
  }
 }

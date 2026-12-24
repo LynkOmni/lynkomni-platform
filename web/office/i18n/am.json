@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "ba9aa67308eb78528bfd6e69f801743efd939a8c168cc812719a672a3130b38b",
+ "source_sha256": "a09edca0e3d08e75fe8aaa9cb55dcdef049454b1937e69992ba2b082db392452",
  "texts": {
   "acl_accounts_added": "{n} ሂሳቦች ታክለዋል።",
   "acl_accounts_how": "የሚፈልጉትን ያህል ሂሳቦች ያክሉ፦ በእያንዳንዱ ረድፍ አንድ ይጻፉ፣ ረድፎችን ያክሉ ወይም ከተመን ሉህ ይለጥፏቸው።",
@@ -9151,6 +9151,10 @@
   "tc_why_seal": "የእያንዳንዱን የታተመ ጥቅል ማኅተም ይጻፉ። ማንኛውም ማኅተም ሁለት ጊዜ አይሠራም።",
   "tc_why_second": "ሁለተኛ ሰው ይምረጡ፣ የሚያስረክበውን አይደለም።",
   "tc_why_short": "የጎደለ ነገር አለ። ሥራ አስኪያጅ ምክንያቱን ይሰጣል።",
-  "tc_why_tariff": "የታሪፍ ቁጥር ከ6 እስከ 10 አሃዝ፣ አገርም ሁለት ፊደል አለው።"
+  "tc_why_tariff": "የታሪፍ ቁጥር ከ6 እስከ 10 አሃዝ፣ አገርም ሁለት ፊደል አለው።",
+  "tc_page": "የክትትል ገጻቸው አድራሻ",
+  "tc_see_theirs": "በ{carrier} ይመልከቱት",
+  "tc_their_number": "የእነሱ ቁጥር",
+  "tc_why_page": "በቁጥራቸው ቦታ {mark} ያለበት የhttps አድራሻ ይጻፉ።"
  }
 }

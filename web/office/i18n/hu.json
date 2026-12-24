@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "ba9aa67308eb78528bfd6e69f801743efd939a8c168cc812719a672a3130b38b",
+ "source_sha256": "a09edca0e3d08e75fe8aaa9cb55dcdef049454b1937e69992ba2b082db392452",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -9151,6 +9151,10 @@
   "tc_why_seal": "Írja be minden lezárt csomag zárját. Egy zár sem használható kétszer.",
   "tc_why_second": "Válasszon egy második embert, ne az átadót.",
   "tc_why_short": "Valami hiányzik. Egy vezető megadja az okot.",
-  "tc_why_tariff": "A tarifaszám 6–10 számjegyű, az ország két betű."
+  "tc_why_tariff": "A tarifaszám 6–10 számjegyű, az ország két betű.",
+  "tc_page": "A nyomkövető oldaluk címe",
+  "tc_see_theirs": "Megnézés itt: {carrier}",
+  "tc_their_number": "Az ő számuk",
+  "tc_why_page": "Írjon be egy https címet, amelyben {mark} áll a számuk helyén."
  }
 }

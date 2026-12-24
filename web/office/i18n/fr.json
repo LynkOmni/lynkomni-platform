@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "ba9aa67308eb78528bfd6e69f801743efd939a8c168cc812719a672a3130b38b",
+ "source_sha256": "a09edca0e3d08e75fe8aaa9cb55dcdef049454b1937e69992ba2b082db392452",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -9151,6 +9151,10 @@
   "tc_why_seal": "Saisissez le scellé de chaque colis scellé. Aucun scellé ne sert deux fois.",
   "tc_why_second": "Choisissez une deuxième personne, pas celle qui remet.",
   "tc_why_short": "Il manque quelque chose. Un responsable donne la raison.",
-  "tc_why_tariff": "Un numéro de tarif a 6 à 10 chiffres et un pays deux lettres."
+  "tc_why_tariff": "Un numéro de tarif a 6 à 10 chiffres et un pays deux lettres.",
+  "tc_page": "Adresse de leur page de suivi",
+  "tc_see_theirs": "Le voir chez {carrier}",
+  "tc_their_number": "Leur numéro",
+  "tc_why_page": "Saisissez une adresse https avec {mark} à la place de leur numéro."
  }
 }

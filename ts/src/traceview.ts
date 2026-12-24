@@ -15,12 +15,12 @@ import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 import { maTrace } from "./moveassist.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface TvCtx { t: Tf; icon: (id: string) => string; today: string; /** Minutes between UTC and the business's own time. */ offset?: () => number; currency: () => string; money?: (minor: number, currency: string) => string; minor?: (typed: string, currency: string) => number | null }
+export interface TvCtx { t: Tf; icon: (id: string) => string; today: string; /** Minutes between UTC and the business's own time. */ offset?: () => number; currency: () => string; /** Draws an outside address the way this page may: a link behind the leaving notice, or the address with its QR. */ out?: (href: string, label: string) => string; money?: (minor: number, currency: string) => string; minor?: (typed: string, currency: string) => number | null }
 export const TC_PAGES = ["tc_shipments", "tc_windows", "tc_checks", "tc_packing", "tc_claims", "tc_offers", "tc_shared"] as const;
 const tvEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const TV_STAFF = [{ id: "grace", role: "owner", word: "of_sample_staff_1", role_word: "of_role_owner" }, { id: "eric", role: "manager", word: "of_sample_staff_2", role_word: "of_role_manager" }] as const;
 const TV_DAY = 86_400, TV_CODE = "K7M4P2";                          // the sample receiver's code; real codes are kept in the cloud, never here
-const TV_WHY: Record<string, string> = { ref_missing: "tc_why_ref", ref: "tc_why_ref", already_there: "tc_why_ref", pieces: "tc_why_pieces", times: "tc_why_times", time: "tc_why_times", not_offered: "tc_why_not_offered", moved_enough: "tc_why_not_offered", too_late: "tc_why_not_offered", no_more_visits: "tc_why_visits", code_locked: "tc_why_locked", words: "tc_why_words", not_joined: "tc_why_join_first", who: "crl_why_name", days: "tc_why_days", room: "gd_why_number", misses_next_leg: "tc_why_next_leg", said_no: "tc_b_no", places: "tc_why_places" };
+const TV_WHY: Record<string, string> = { ref_missing: "tc_why_ref", ref: "tc_why_ref", already_there: "tc_why_ref", pieces: "tc_why_pieces", times: "tc_why_times", time: "tc_why_times", not_offered: "tc_why_not_offered", moved_enough: "tc_why_not_offered", too_late: "tc_why_not_offered", no_more_visits: "tc_why_visits", code_locked: "tc_why_locked", page: "tc_why_page", number: "tc_why_ref", words: "tc_why_words", not_joined: "tc_why_join_first", who: "crl_why_name", days: "tc_why_days", room: "gd_why_number", misses_next_leg: "tc_why_next_leg", said_no: "tc_b_no", places: "tc_why_places" };
 const tvDay = (d: string): number | null => { const t = Date.parse(`${d}T00:00:00Z`); return /^\d{4}-\d\d-\d\d$/.test(d) && !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === d ? t / 1000 : null; };
 const tvInt = (s: string): number => (/^\d{1,9}$/.test(s.trim()) ? Number(s.trim()) : NaN);
 
@@ -69,7 +69,7 @@ export class TraceView {
     return `<h1>${tvEsc(this.t(`of_page_${page}`))}</h1>${this.sampleOn ? `<p class="of-sample">${this.c.icon("ui-info")}<span>${tvEsc(this.t("tc_sample_on"))}</span></p>` : ""}<div class="acl-form">${who}</div>${clock}${n}<p class="note">${tvEsc(this.t(`tc_rule_${page.slice(3)}`))}</p>`;
   }
   private said(r: TrRes, word = "acl_ok_kept"): boolean {
-    this.note = r.ok ? { ok: true, text: this.t(word) } : r.why === "not_allowed" ? { ok: false, text: this.t("sd_why_state"), how: this.t("fd_ask_manager") } : { ok: false, text: this.t(TV_WHY[r.why ?? ""] ?? TP_WHY[r.why ?? ""] ?? "sd_why_state") };
+    this.note = r.ok ? { ok: true, text: this.t(word) } : r.why === "not_allowed" ? { ok: false, text: this.t("sd_why_state"), how: this.t("fd_ask_manager") } : { ok: false, text: this.t(TV_WHY[r.why ?? ""] ?? TP_WHY[r.why ?? ""] ?? "sd_why_state", { mark: "{ref}" }) };
     return r.ok;
   }
   private ref(id: string): string { return this.L.get(id)?.ref ?? ""; }
@@ -132,7 +132,9 @@ export class TraceView {
     const scan = done ? "" : `<div class="acl-form">${this.select("tcPiece", "piece", "tc_piece", [["all", this.t("tc_all_pieces")] as [string, string], ...s.weights.map((_, i) => [String(i + 1), this.t("tc_piece_n", { n: i + 1 })] as [string, string])])}${this.select("tcStep", "step", "pl_f_step", SHIPPING.steps.map((x) => [x, this.stepWord(x)]))}${this.field("tcPlace", "place", "tc_place", this.t("tc_eg_place"))}</div><div class="acl-acts">${this.btn("scan", "tc_note_step", "primary")}</div>`;
     const prob = done ? "" : p ? `<p><strong>${tvEsc(this.t(`tc_p_${p.problem}`))}</strong></p><div class="acl-acts">${this.btn(`solved:${p.id}`, "sd_state_solved")}</div>`
       : `<div class="acl-form">${this.select("tcProb", "prob", "of_col_problem", (Object.keys(SHIPPING.exceptions) as TrProblem[]).map((x) => [x, this.t(`tc_p_${x}`)]))}</div><div class="acl-acts">${this.btn("problem", "tc_tell_problem")}</div>`;
-    return this.section(`${s.ref} · ${this.way(s)}`, `<p>${this.stateCell(s)}</p>${last ? `<ul class="rows acl-trail">${last}</ul>` : ""}${this.help(id)}${scan}${prob}<div class="acl-acts">${this.btn("close", "gr_close", "link")}</div>`);
+    const leg = Math.max(0, s.legs.findIndex((l) => l.came === null)), l = s.legs[leg]!, page = this.W.theirPage(id, leg), joined = this.W.joined.some((c) => c.carrier === l.carrier && !c.stopped);
+    const theirs = !joined ? "" : `<div class="acl-form">${this.field("tcNo", "no", "tc_their_number", "RC 4711")}</div><div class="acl-acts">${this.btn(`number_of:${leg}`, "acl_save")}</div>${page && this.c.out ? this.c.out(page, this.t("tc_see_theirs", { carrier: l.carrier })) : ""}`;
+    return this.section(`${s.ref} · ${this.way(s)}`, `<p>${this.stateCell(s)}</p>${last ? `<ul class="rows acl-trail">${last}</ul>` : ""}${this.help(id)}${theirs}${scan}${prob}<div class="acl-acts">${this.btn("close", "gr_close", "link")}</div>`);
   }
 
   private windowsPage(): string {
@@ -167,10 +169,11 @@ export class TraceView {
   }
   private offersPage(): string {
     const W = this.W, joined = W.joined.filter((c) => !c.stopped), free = this.L.shipments.filter((s) => s.legs[0]!.left === null && s.legs[0]!.leave > this.now && this.L.receiverView(s.id)!.step === "waiting");
-    const cs = joined.length ? this.table(["tc_carrier", "tc_their_words", "of_col_action"], joined.map((c) => [`<strong>${tvEsc(c.carrier)}</strong>`, tvEsc(Object.entries(c.words).map(([w, s]) => `${w}: ${this.stepWord(s)}`).join(" · ")), this.btn(`unplug:${W.joined.indexOf(c)}`, "tc_unplug", "link")])) : this.none();
+    const cs = joined.length ? this.table(["tc_carrier", "tc_their_words", "of_col_action"], joined.map((c) => [`<strong>${tvEsc(c.carrier)}</strong>`, tvEsc(Object.entries(c.words).map(([w, s]) => `${w}: ${this.stepWord(s)}`).join(" · ")), `${this.btn(`page:${W.joined.indexOf(c)}`, "tc_page", "link")} ${this.btn(`unplug:${W.joined.indexOf(c)}`, "tc_unplug", "link")}`])) : this.none();
+    const pg = joined.length ? `<div class="acl-form">${this.field("tcPg", "pg", "tc_page", "https://roadco.example/track/{ref}")}</div>` : "";
     const join = `<div class="acl-form">${this.field("tcCn", "cn", "tc_carrier", "RoadCo")}${SHIPPING.steps.map((x) => this.field(`tcW_${x}`, `w:${x}`, `tc_s_${x}`, x === "picked_up" ? "COLLECTED" : x === "at_hub" ? "DEPOT IN" : x === "on_the_way" ? "LINEHAUL" : x === "out_for_delivery" ? "ON VAN" : "PARCEL SHOP")).join("")}</div><div class="acl-acts">${this.btn("join", "tc_join")}</div>`;
     const ask = free.length && joined.length ? this.section(this.t("tc_ask_offers"), `<div class="acl-form">${this.select("tcAs", "as", "tc_shipment", free.map((s) => [s.id, `${s.ref} · ${this.way(s)}`]))}${this.field("tcAh", "ah", "tc_answer_hours", "6", ' inputmode="numeric"')}</div><div class="acl-acts">${this.btn("ask", "tc_ask_offers", "primary")}</div>`) : "";
-    return `${this.top("tc_offers")}${W.tenders.map((x) => this.tender(x)).reverse().join("")}${ask}${this.section(this.t("tc_carriers"), cs + join, "tc_rule_carriers")}`;
+    return `${this.top("tc_offers")}${W.tenders.map((x) => this.tender(x)).reverse().join("")}${ask}${this.section(this.t("tc_carriers"), cs + pg + join, "tc_rule_carriers")}`;
   }
 
   private sharedPage(): string {
@@ -189,7 +192,7 @@ export class TraceView {
     this.people = [...TV_STAFF.map((p) => ({ id: p.id as string, role: p.role as string })), { id: "RoadCo", role: "carrier" }, { id: "SkyCo", role: "carrier" }];
     this.sampleOn = true; this.L = new LiveTrace(this.people, () => this.now); this.W = this.wide();
     const L = this.L, W = this.W, one = (ref: string, pieces: number, kg: number, from: string, to: string, carrier: string, leave: number, arrive: number, cost = 0): string => L.send({ ref, weights: Array.from({ length: pieces }, () => kg * 1000), by: "grace", legs: [{ mode: "road", carrier, from, to, leave: t0 + leave * H, arrive: t0 + arrive * H, cost, currency: cur }] }).id!;
-    W.join("RoadCo", { COLLECTED: "picked_up", "DEPOT IN": "at_hub", "ON VAN": "out_for_delivery" }, "grace"); W.join("SkyCo", { UPLIFTED: "picked_up", LANDED: "at_hub" }, "grace");
+    W.join("RoadCo", { COLLECTED: "picked_up", "DEPOT IN": "at_hub", "ON VAN": "out_for_delivery" }, "grace"); W.setPage("RoadCo", "https://roadco.example/track/{ref}", "grace"); W.join("SkyCo", { UPLIFTED: "picked_up", LANDED: "at_hub" }, "grace");
     for (let i = 0; i < 5; i++) { const id = one(`CM-09${i + 1}0`, 1, 5, city(1), city(2), "RoadCo", -150 + i * 24, -144 + i * 24 - (i === 2 ? 2 : 0), 1_500); const l = L.get(id)!.legs[0]!; L.leg(id, 0, "left", l.leave, "RoadCo"); L.leg(id, 0, "came", l.leave + 5 * H, "RoadCo"); L.handOver(id, { pieces: [1], from: "sender", to: "receiver", method: "code", proof_ok: true, t: l.leave + 5 * H, by: "grace" }); }
     const a = one("CM-1001", 2, 12, city(1), city(2), "RoadCo", -3, 4), b = one("CM-1010", 1, 4, city(1), city(2), "RoadCo", -30, -26); one("CM-1022", 4, 250, city(1), city(3), this.t("tc_own"), 30, 54);
     L.leg(a, 0, "left", t0 - 3 * H, "RoadCo"); L.leg(b, 0, "left", t0 - 30 * H, "RoadCo");
@@ -251,6 +254,8 @@ export class TraceView {
       if (!this.people.some((x) => x.id === name)) this.people.push({ id: name, role: "carrier" });
       if (this.said(W.join(name, words, this.who))) clear("cn", ...SHIPPING.steps.map((x) => `w:${x}`));
     }
+    else if (k === "page") { const c = W.joined[Number(v)]; if (c && this.said(W.setPage(c.carrier, f["pg"] ?? "", this.who))) clear("pg"); }
+    else if (k === "number_of") { if (this.said(W.setNumber(this.open, Number(v), f["no"] ?? "", this.who))) clear("no"); }
     else if (k === "unplug") { const c = W.joined[Number(v)]; if (c) this.said(W.unplug(c.carrier, this.who)); }
     else if (k === "ask") { const free = L.shipments.filter((s) => s.legs[0]!.left === null && s.legs[0]!.leave > this.now), id = this.pickOne("as", free), h = tvInt(f["ah"] ?? ""); if (this.said(W.ask({ shipment: id, leg: 0, carriers: W.joined.filter((c) => !c.stopped).map((c) => c.carrier), until: h >= 1 ? this.now + h * 3600 : NaN, by: this.who })) && this.sampleOn) this.sampleOffers(W.tenders.at(-1)!); }
     else if (k === "book") this.said(W.book(v, p.slice(4).join(":"), this.who), "tc_b_waiting");

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "ba9aa67308eb78528bfd6e69f801743efd939a8c168cc812719a672a3130b38b",
+ "source_sha256": "a09edca0e3d08e75fe8aaa9cb55dcdef049454b1937e69992ba2b082db392452",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -9151,6 +9151,10 @@
   "tc_why_seal": "Skriv förseglingen för varje förseglat kolli. Ingen försegling används två gånger.",
   "tc_why_second": "Välj en andra person, inte den som lämnar över.",
   "tc_why_short": "Något saknas. En chef anger skälet.",
-  "tc_why_tariff": "Ett tulltaxenummer har 6 till 10 siffror och ett land två bokstäver."
+  "tc_why_tariff": "Ett tulltaxenummer har 6 till 10 siffror och ett land två bokstäver.",
+  "tc_page": "Adress till deras spårningssida",
+  "tc_see_theirs": "Se det hos {carrier}",
+  "tc_their_number": "Deras nummer",
+  "tc_why_page": "Skriv en https-adress med {mark} där deras nummer ska stå."
  }
 }

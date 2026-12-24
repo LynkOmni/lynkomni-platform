@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "ba9aa67308eb78528bfd6e69f801743efd939a8c168cc812719a672a3130b38b",
+ "source_sha256": "a09edca0e3d08e75fe8aaa9cb55dcdef049454b1937e69992ba2b082db392452",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -9151,6 +9151,10 @@
   "tc_why_seal": "Type the seal of every sealed piece. No seal is used twice.",
   "tc_why_second": "Choose a second person, not the one handing over.",
   "tc_why_short": "Something is missing. A manager gives the reason.",
-  "tc_why_tariff": "A tariff number has 6 to 10 digits and a country two letters."
+  "tc_why_tariff": "A tariff number has 6 to 10 digits and a country two letters.",
+  "tc_page": "Address of their tracking page",
+  "tc_see_theirs": "See it at {carrier}",
+  "tc_their_number": "Their number for it",
+  "tc_why_page": "Type an https address with {mark} where their number goes."
  }
 }

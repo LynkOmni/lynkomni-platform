@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "ba9aa67308eb78528bfd6e69f801743efd939a8c168cc812719a672a3130b38b",
+ "source_sha256": "a09edca0e3d08e75fe8aaa9cb55dcdef049454b1937e69992ba2b082db392452",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -9151,6 +9151,10 @@
   "tc_why_seal": "Rubuta hatimin kowane ƙunshin da aka hatimce. Ba a amfani da hatimi sau biyu.",
   "tc_why_second": "Zaɓi mutum na biyu, ba mai miƙawa ba.",
   "tc_why_short": "Akwai abin da ya rage. Manaja ne zai ba da dalili.",
-  "tc_why_tariff": "Lambar haraji tana da lambobi 6 zuwa 10, ƙasa kuma harufa biyu."
+  "tc_why_tariff": "Lambar haraji tana da lambobi 6 zuwa 10, ƙasa kuma harufa biyu.",
+  "tc_page": "Adireshin shafin bin sawunsu",
+  "tc_see_theirs": "Duba shi a {carrier}",
+  "tc_their_number": "Lambarsu",
+  "tc_why_page": "Rubuta adireshin https mai {mark} a wurin lambarsu."
  }
 }

@@ -6,7 +6,7 @@ import { SHIPPING } from "./shipping.generated.js";
 import type { LiveTrace, TrLeg, TrRes, TrShipment, TrStep } from "./tracelive.js";
 
 const NET = SHIPPING.network, SHARE = SHIPPING.share, MILE = SHIPPING.last_mile, FIX = SHIPPING.fixes, TENDER = SHIPPING.tender;
-export interface TwCarrier { carrier: string; words: Record<string, TrStep>; by: string; stopped: boolean }
+export interface TwCarrier { carrier: string; words: Record<string, TrStep>; by: string; stopped: boolean; /** Their own tracking page, with {ref} where their number goes. */ page?: string }
 export interface TwHeld { id: string; shipment: string; carrier: string; word: string; piece: number; t: number; done: { by: string; step: TrStep | null } | null }
 export type TwWhat = { shipment: string } | { from: string; to: string };
 export interface TwShare { id: string; digest: string; what: TwWhat; to: string; made: number; ends: number; by: string; stopped: number | null; opened: number[] }
@@ -53,8 +53,33 @@ export class LiveTraceWide {
     if (!this.may(by, NET.join)) return twNo("not_allowed");
     if (this.trace.people.find((p) => p.id === carrier)?.role !== "carrier") return twNo("not_a_carrier");
     if (!Object.keys(words).length || !Object.values(words).every((w) => (SHIPPING.steps as readonly string[]).includes(w))) return twNo("words");
-    this.joined = [...this.joined.filter((c) => c.carrier !== carrier), { carrier, words: { ...words }, by, stopped: false }];
+    const page = this.joined.find((c) => c.carrier === carrier)?.page;
+    this.joined = [...this.joined.filter((c) => c.carrier !== carrier), { carrier, words: { ...words }, by, stopped: false, ...(page ? { page } : {}) }];
     return { ok: true };
+  }
+  /** The numbers carriers gave our shipments, by shipment and leg; without one, our own reference is used. */
+  numbers = new Map<string, string>();
+  /** Where a carrier shows its own tracking: a secure web address with {ref} in it. Empty takes it away. It is only for the business's
+   *  own people, behind the leaving notice; the receiver keeps following on LynkOmni alone. */
+  setPage(carrier: string, page: string, by: string): TrRes {
+    const c = this.joined.find((x) => x.carrier === carrier && !x.stopped), p = page.trim();
+    if (!c) return twNo("not_joined");
+    if (!this.may(by, NET.join)) return twNo("not_allowed");
+    if (!p) { delete c.page; return { ok: true }; }
+    if (p.length > 300 || !/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)+\/[^\s"'<>]*$/i.test(p) || p.split("{ref}").length !== 2) return twNo("page");
+    c.page = p; return { ok: true };
+  }
+  setNumber(shipment: string, leg: number, number: string, by: string): TrRes {
+    const s = this.trace.get(shipment), n = number.trim();
+    if (!s?.legs[leg]) return twNo("no_shipment");
+    if (!this.may(by, SHIPPING.roles.manage)) return twNo("not_allowed");
+    if (!/^[\p{L}\p{N} ./_-]{1,40}$/u.test(n)) return twNo("number");
+    this.numbers.set(`${shipment}/${leg}`, n); return { ok: true };
+  }
+  /** The carrier's own page for this part of the trip, or null when it has none. */
+  theirPage(shipment: string, leg: number): string | null {
+    const s = this.trace.get(shipment), l = s?.legs[leg], c = l && this.joined.find((x) => x.carrier === l.carrier && !x.stopped);
+    return s && c?.page ? c.page.replace("{ref}", encodeURIComponent(this.numbers.get(`${shipment}/${leg}`) ?? s.ref)) : null;
   }
   unplug(carrier: string, by: string): TrRes {
     const c = this.joined.find((x) => x.carrier === carrier);

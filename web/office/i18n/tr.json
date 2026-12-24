@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "ba9aa67308eb78528bfd6e69f801743efd939a8c168cc812719a672a3130b38b",
+ "source_sha256": "a09edca0e3d08e75fe8aaa9cb55dcdef049454b1937e69992ba2b082db392452",
  "texts": {
   "acl_accounts_added": "{n} hesap eklendi.",
   "acl_accounts_how": "İhtiyacınız kadar hesap ekleyin: her birini bir satıra yazın, satır ekleyin veya bir elektronik tablodan yapıştırın.",
@@ -9151,6 +9151,10 @@
   "tc_why_seal": "Her mühürlü paketin mührünü yazın. Hiçbir mühür iki kez kullanılmaz.",
   "tc_why_second": "Teslim eden değil, ikinci bir kişi seçin.",
   "tc_why_short": "Bir şey eksik. Nedenini bir yönetici belirtir.",
-  "tc_why_tariff": "Tarife numarası 6 ile 10 rakam, ülke iki harftir."
+  "tc_why_tariff": "Tarife numarası 6 ile 10 rakam, ülke iki harftir.",
+  "tc_page": "Takip sayfalarının adresi",
+  "tc_see_theirs": "{carrier} sayfasında gör",
+  "tc_their_number": "Onların numarası",
+  "tc_why_page": "Numaralarının yerinde {mark} olan bir https adresi yazın."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "ba9aa67308eb78528bfd6e69f801743efd939a8c168cc812719a672a3130b38b",
+ "source_sha256": "a09edca0e3d08e75fe8aaa9cb55dcdef049454b1937e69992ba2b082db392452",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -9151,6 +9151,10 @@
   "tc_why_seal": "Taip meterai setiap bungkusan bermeterai. Meterai tidak digunakan dua kali.",
   "tc_why_second": "Pilih orang kedua, bukan yang menyerahkan.",
   "tc_why_short": "Ada yang kurang. Pengurus memberi sebabnya.",
-  "tc_why_tariff": "Nombor tarif ada 6 hingga 10 digit dan negara dua huruf."
+  "tc_why_tariff": "Nombor tarif ada 6 hingga 10 digit dan negara dua huruf.",
+  "tc_page": "Alamat halaman penjejakan mereka",
+  "tc_see_theirs": "Lihat di {carrier}",
+  "tc_their_number": "Nombor mereka",
+  "tc_why_page": "Taip alamat https dengan {mark} di tempat nombor mereka."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "ba9aa67308eb78528bfd6e69f801743efd939a8c168cc812719a672a3130b38b",
+ "source_sha256": "a09edca0e3d08e75fe8aaa9cb55dcdef049454b1937e69992ba2b082db392452",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als je nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -9151,6 +9151,10 @@
   "tc_why_seal": "Typ het zegel van elk verzegeld pakket. Geen zegel wordt twee keer gebruikt.",
   "tc_why_second": "Kies een tweede persoon, niet degene die overdraagt.",
   "tc_why_short": "Er ontbreekt iets. Een manager geeft de reden.",
-  "tc_why_tariff": "Een tariefnummer heeft 6 tot 10 cijfers en een land twee letters."
+  "tc_why_tariff": "Een tariefnummer heeft 6 tot 10 cijfers en een land twee letters.",
+  "tc_page": "Adres van hun volgpagina",
+  "tc_see_theirs": "Bekijk het bij {carrier}",
+  "tc_their_number": "Hun nummer",
+  "tc_why_page": "Typ een https-adres met {mark} op de plaats van hun nummer."
  }
 }

@@ -886,6 +886,9 @@ test("LynkTrace: shipments, delivery times with the receiver's code, details to 
   // offers: 480 and 440 in the books' currency, the cheaper first; one late of five trips is 80%... all from the sample's own legs
   const o = clean("tc_offers"); assert.ok(o.indexOf("$440.00") > 0 && o.indexOf("$440.00") < o.indexOf("$480.00")); assert.ok(o.includes("80% (5)"));
   v.act(`of:tc:book:${W.tenders[0]!.id}:SkyCo`); assert.ok(clean("tc_offers").includes(EN["tc_b_waiting"]!)); v.act(`of:tc:says:yes:${W.tenders[0]!.id}`); assert.equal(L.shipments.at(-1)!.legs[0]!.carrier, "SkyCo");
+  // RoadCo's own tracking page, with its own number, only for the business
+  const a1 = L.shipments.find((x) => x.ref === "CM-1001")!; v.act(`of:tc:open:${a1.id}`); assert.ok(clean("tc_shipments").includes(EN["tc_their_number"]!)); assert.equal(W.theirPage(a1.id, 0), "https://roadco.example/track/CM-1001");
+  v.input("of:tc:f:no", "RC 4711"); v.act("of:tc:number_of:0"); assert.equal(W.theirPage(a1.id, 0), "https://roadco.example/track/RC%204711"); v.input("of:tc:f:pg", "http://roadco.example"); v.act("of:tc:page:0"); assert.ok(v.tc.note!.text.includes("{ref}") && !v.tc.note!.ok); v.act("of:tc:close");
   // the receiver's code
   v.input("of:tc:f:code", "WRONG1"); v.act("of:tc:deliver"); assert.ok(clean("tc_windows").includes(t("tc_why_code", { n: 4 }))); v.input("of:tc:f:code", "k7m4p2"); v.act("of:tc:deliver"); assert.ok(clean("tc_windows").includes(EN["so_o_delivered"]!));
   assert.equal(L.receiverView(L.shipments.find((s) => s.ref === "CM-1001")!.id)!.step, "delivered");

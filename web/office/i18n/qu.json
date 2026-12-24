@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "ba9aa67308eb78528bfd6e69f801743efd939a8c168cc812719a672a3130b38b",
+ "source_sha256": "a09edca0e3d08e75fe8aaa9cb55dcdef049454b1937e69992ba2b082db392452",
  "texts": {
   "acl_accounts_added": "{n} cuentakuna yapasqa.",
   "acl_accounts_how": "Munasqayki hayk'a cuentakunatapas yapay: sapakamata huk siqipi qillqay, siqikunata yapay, utaq yupana tablamanta k'askachiy.",
@@ -9151,6 +9151,10 @@
   "tc_why_seal": "Sapa silluyuq qipipa sillunta qillqay. Manam mayqin sillupas iskay kutichu.",
   "tc_why_second": "Iskay ñiqin runata akllay, manam quqtachu.",
   "tc_why_short": "Imapas faltanmi. Kamachiqmi imanasqa kasqanta qun.",
-  "tc_why_tariff": "Aduana yupanaqa 6manta 10kama yupayniyuqmi, suyuqa iskay qillqayuq."
+  "tc_why_tariff": "Aduana yupanaqa 6manta 10kama yupayniyuqmi, suyuqa iskay qillqayuq.",
+  "tc_page": "Paykunapa qatipay p'anqan",
+  "tc_see_theirs": "{carrier}pi qaway",
+  "tc_their_number": "Paykunapa yupaynin",
+  "tc_why_page": "https direccionta qillqay, yupaynin kananpi {mark} churaspa."
  }
 }

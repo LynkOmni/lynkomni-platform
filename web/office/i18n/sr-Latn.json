@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "ba9aa67308eb78528bfd6e69f801743efd939a8c168cc812719a672a3130b38b",
+ "source_sha256": "a09edca0e3d08e75fe8aaa9cb55dcdef049454b1937e69992ba2b082db392452",
  "texts": {
   "acl_accounts_added": "Dodato konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta vam treba: unesite svako u red, dodajte redove ili ih nalepite iz tabele.",
@@ -9151,6 +9151,10 @@
   "tc_why_seal": "Upišite pečat svakog zapečaćenog paketa. Nijedan pečat se ne koristi dvaput.",
   "tc_why_second": "Izaberite drugu osobu, ne onu koja predaje.",
   "tc_why_short": "Nešto nedostaje. Rukovodilac navodi razlog.",
-  "tc_why_tariff": "Broj tarife ima 6 do 10 cifara, a zemlja dva slova."
+  "tc_why_tariff": "Broj tarife ima 6 do 10 cifara, a zemlja dva slova.",
+  "tc_page": "Adresa njihove stranice za praćenje",
+  "tc_see_theirs": "Pogledaj kod {carrier}",
+  "tc_their_number": "Njihov broj",
+  "tc_why_page": "Upišite https adresu sa {mark} na mestu njihovog broja."
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "ba9aa67308eb78528bfd6e69f801743efd939a8c168cc812719a672a3130b38b",
+ "source_sha256": "a09edca0e3d08e75fe8aaa9cb55dcdef049454b1937e69992ba2b082db392452",
  "texts": {
   "acl_accounts_added": "{n} akun ditambahkan.",
   "acl_accounts_how": "Tambahkan akun sebanyak yang Anda perlukan: ketik satu per baris, tambah baris, atau tempel dari spreadsheet.",
@@ -9151,6 +9151,10 @@
   "tc_why_seal": "Ketik segel setiap paket bersegel. Segel tidak dipakai dua kali.",
   "tc_why_second": "Pilih orang kedua, bukan yang menyerahkan.",
   "tc_why_short": "Ada yang kurang. Manajer memberi alasannya.",
-  "tc_why_tariff": "Nomor tarif terdiri dari 6 sampai 10 angka dan negara dua huruf."
+  "tc_why_tariff": "Nomor tarif terdiri dari 6 sampai 10 angka dan negara dua huruf.",
+  "tc_page": "Alamat halaman pelacakan mereka",
+  "tc_see_theirs": "Lihat di {carrier}",
+  "tc_their_number": "Nomor mereka",
+  "tc_why_page": "Ketik alamat https dengan {mark} di tempat nomor mereka."
  }
 }

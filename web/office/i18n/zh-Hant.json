@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "ba9aa67308eb78528bfd6e69f801743efd939a8c168cc812719a672a3130b38b",
+ "source_sha256": "a09edca0e3d08e75fe8aaa9cb55dcdef049454b1937e69992ba2b082db392452",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -9151,6 +9151,10 @@
   "tc_why_seal": "請輸入每個封好的包裹的封條。封條不能重複使用。",
   "tc_why_second": "請選擇第二個人，不能是交接人。",
   "tc_why_short": "有東西缺少。由經理說明原因。",
-  "tc_why_tariff": "稅則號為 6 到 10 位數字，國家為兩個字母。"
+  "tc_why_tariff": "稅則號為 6 到 10 位數字，國家為兩個字母。",
+  "tc_page": "他們的查詢頁面地址",
+  "tc_see_theirs": "在 {carrier} 查看",
+  "tc_their_number": "他們的單號",
+  "tc_why_page": "請輸入 https 地址，並在單號的位置寫 {mark}。"
  }
 }

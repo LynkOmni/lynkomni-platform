@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "ba9aa67308eb78528bfd6e69f801743efd939a8c168cc812719a672a3130b38b",
+ "source_sha256": "a09edca0e3d08e75fe8aaa9cb55dcdef049454b1937e69992ba2b082db392452",
  "texts": {
   "acl_accounts_added": "{n} conti aggiunti.",
   "acl_accounts_how": "Aggiungi tutti i conti che ti servono: scrivine uno per riga, aggiungi righe o incollali da un foglio di calcolo.",
@@ -9151,6 +9151,10 @@
   "tc_why_seal": "Scrivi il sigillo di ogni collo sigillato. Nessun sigillo si usa due volte.",
   "tc_why_second": "Scegli una seconda persona, non chi consegna.",
   "tc_why_short": "Manca qualcosa. Un responsabile indica il motivo.",
-  "tc_why_tariff": "Un codice tariffario ha da 6 a 10 cifre e un paese due lettere."
+  "tc_why_tariff": "Un codice tariffario ha da 6 a 10 cifre e un paese due lettere.",
+  "tc_page": "Indirizzo della loro pagina di tracciamento",
+  "tc_see_theirs": "Vedilo su {carrier}",
+  "tc_their_number": "Il loro numero",
+  "tc_why_page": "Scrivi un indirizzo https con {mark} al posto del loro numero."
  }
 }

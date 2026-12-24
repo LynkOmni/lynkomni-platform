@@ -127,7 +127,7 @@ for (const e of EMULATORS) {
   if (appSrc.includes("ts/src/outlink.js")) {
     const top = e.modules.includes("ts/src/usernames.js") ? [] : ["ts/src/usernames.generated.js", "ts/src/usernames.js"];
     const foot = e.modules.findIndex((m) => m === "ts/src/footer.js" || m.startsWith("SH="));
-    e.modules.splice(foot < 0 ? e.modules.length - 1 : foot, 0, ...top, "ts/src/qr.js", "ts/src/outlink.generated.js", "ts/src/outlink.js");
+    e.modules.splice(foot < 0 ? e.modules.length - 1 : foot, 0, ...top, ...(e.modules.includes("ts/src/qr.js") ? [] : ["ts/src/qr.js"]), "ts/src/outlink.generated.js", "ts/src/outlink.js");
   }
   // PERMISSIONS UPDATE (owner 2026-12-08): a page that asks for device access or shows team roles carries the one permissions part
   if (appSrc.includes("ts/src/permissions.js") && !e.modules.includes("ts/src/permissions.js")) e.modules.splice(e.modules.length - 1, 0, "ts/src/permissions.generated.js", "ts/src/permissions.js");

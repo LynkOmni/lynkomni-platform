@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "ba9aa67308eb78528bfd6e69f801743efd939a8c168cc812719a672a3130b38b",
+ "source_sha256": "a09edca0e3d08e75fe8aaa9cb55dcdef049454b1937e69992ba2b082db392452",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -9151,6 +9151,10 @@
   "tc_why_seal": "Skriv forseglingen på hver forseglet pakke. Ingen forsegling brukes to ganger.",
   "tc_why_second": "Velg en annen person enn den som leverer over.",
   "tc_why_short": "Noe mangler. En leder oppgir grunnen.",
-  "tc_why_tariff": "Et tariffnummer har 6 til 10 sifre og et land to bokstaver."
+  "tc_why_tariff": "Et tariffnummer har 6 til 10 sifre og et land to bokstaver.",
+  "tc_page": "Adressen til sporingssiden deres",
+  "tc_see_theirs": "Se det hos {carrier}",
+  "tc_their_number": "Nummeret deres",
+  "tc_why_page": "Skriv en https-adresse med {mark} der nummeret deres skal stå."
  }
 }
