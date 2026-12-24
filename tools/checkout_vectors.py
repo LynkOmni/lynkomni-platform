@@ -35,7 +35,7 @@ def main():
     promos = [None, {"off_bp": 1000}, {"off_bp": 3333}, {"off": 100}, {"off": 999999}]
     rate = {"num": 9137, "den": 10000, "at": T0}
     row = lambda key, *n: dict(zip(("key", *K.CART["figures"]["steps"]), (key, *n)))
-    carts = {**cart("summary", K.summary, [(ls, inc, p, d) for ls in (l3, l3[:1], [{"price": 1, "qty": 333, "tax_bp": 2000}] * 7, [{"price": 987654321, "qty": 123456, "tax_bp": 1750}], [], [{"price": 5, "qty": 0}], [{"price": 5, "qty": 1000, "tax_bp": 10001}]) for inc in (False, True) for p in promos for d in (0, 350)]),
+    carts = {**cart("summary", K.summary, [(ls, inc, p, d) for ls in (l3, l3[:1], [{"price": 1, "qty": 333, "tax_bp": 2000}] * 7, [{"price": 987654321, "qty": 123456, "tax_bp": 1750}], [], [{"price": 5, "qty": 0}], [{"price": 5, "qty": 1000, "tax_bp": 10001}]) for inc in (False, True) for p in promos for d in (0, 350)] + [(l3, False, None, 350, 200)]),
              **cart("spread", K.spread, [(100, [1, 1, 1]), (0, [5]), (7, [3, 0, 4]), (10, [0, 0]), (99999999999, [1, 2, 3])]),
              **cart("code", K.code_text, [(x,) for x in ("save-10", " a b c d ", "abc", "SAVE 10%", None, "A" * 25, "éé12")]),
              **cart("code_problem", K.code_problem, [(p, g, u, m, T0) for p in (None, {"off": 100}, {"off": 1, "least": 500, "each_once": True}, {"off": 1, "ends_at": T0}, {"off": 1, "ends_at": T0 + 1, "most_uses": 2}) for g in (499, 500) for u in (1, 2) for m in (False, True)]),

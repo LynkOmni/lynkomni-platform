@@ -15,6 +15,7 @@ import time
 
 from contract.tools.validate_contract import uuid7
 from core import cart as K, checkout as C, regions
+from core.reservations import Reservations
 from core.secrethash import lookup_digest
 
 
@@ -28,6 +29,7 @@ class Cart:
         s.promos, s.uses, s.shops = {}, {}, {}      # (merchant, code digest) -> rule; digest -> {buyer: times}; merchant -> its settings
         s.saved, s.plans, s.rates, s.sold = {}, {}, {}, {}
         s.counts, s.today, s.tests, s.tries = {}, {}, {}, {}
+        s.holds, s.on_hand, s._at = {}, {}, None      # stock held while the provider decides; (merchant, ref) -> what is there
         s.co.on_answer.append(s._answered)
 
     def _country_ways(s, country):
@@ -39,13 +41,15 @@ class Cart:
     # ---- the seller's side
     def _emit(s, m, type_, payload, now=None): return s.p.cloud.signal(m, type_, payload, now=now)
 
-    def make(s, m, by, lines, included=False, delivery=0, offers=(), ref=None, days=None, now=None):
-        """A basket link. lines and offers: [{ref, price, qty, tax_bp}]; offers are shown beside the order and never ticked."""
+    def make(s, m, by, lines, included=False, delivery=0, offers=(), ref=None, ways=None, days=None, now=None):
+        """A basket link. lines and offers: [{ref, price, qty, tax_bp}]; offers are shown beside the order and never ticked. `ways`: the
+        ways to receive it, {id: fee}, the buyer's choice (else `delivery` is the one fee)."""
+        if ways is not None and (not ways or any(C.whole(f, 0) != f for f in ways.values())): raise ValueError("each way to receive has its fee")
         rows = [{"ref": str(l["ref"]), "price": l["price"], "qty": l["qty"], "tax_bp": l.get("tax_bp", 0)} for l in lines]
-        total = K.summary(rows, included, None, delivery)["total"]
+        delivery = min(ways.values()) if ways else delivery; total = K.summary(rows, included, None, delivery)["total"]
         got = s.co.make(m, "basket", by, items=[{"ref": r["ref"], "price": r["price"], "qty": r["qty"]} for r in rows], ref=ref, days=days, side="external", now=now)
         link = s.co.links[got["link"]]; link["total"] = C.whole(total)
-        link["cart"] = {"lines": rows, "included": bool(included), "delivery": delivery, "offers": {str(o["ref"]): {"ref": str(o["ref"]), "price": o["price"], "qty": o["qty"], "tax_bp": o.get("tax_bp", 0)} for o in offers}, "code": None, "stored": [], "buyer": None}
+        link["cart"] = {"lines": rows, "included": bool(included), "delivery": delivery, "offers": {str(o["ref"]): {"ref": str(o["ref"]), "price": o["price"], "qty": o["qty"], "tax_bp": o.get("tax_bp", 0)} for o in offers}, "code": None, "stored": [], "buyer": None, "tip": 0, "ways": dict(ways) if ways else None, "way": min(ways, key=ways.get) if ways else None}
         return got
 
     def set_code(s, m, text, now=None, **rule):
@@ -76,7 +80,7 @@ class Cart:
         """Everything worked out again: the summary, what the cards pay and what another way pays."""
         c = link["cart"]; promo = s.promos.get(c["code"]) if c["code"] else None
         if promo and s._why(link, c["code"], c["buyer"], now): c["code"], promo = None, None      # it stopped fitting: taken off, never silently kept
-        m = K.summary(c["lines"], c["included"], promo, c["delivery"]); link["total"] = m["total"]
+        m = K.summary(c["lines"], c["included"], promo, c["delivery"], c["tip"]); link["total"] = m["total"]
         held = [{"id": v, "held": s.p.office_money.balance(link["merchant"], v) - s._waiting(v)} for v in c["stored"]]
         return m, K.split(m["total"], held)
 
@@ -91,7 +95,7 @@ class Cart:
 
     def view(s, code, now=None):
         t = _now(now); link, c = s._cart(code, t); m, sp = s._work(link, t)
-        return {**m, "currency": link["currency"], "parts": sp["parts"], "rest": sp["rest"], "code_on": bool(c["code"]), "offers": [c["offers"][r] for r in K.offers(list(c["offers"]), [l["ref"] for l in c["lines"]], "basket")]}
+        return {**m, "currency": link["currency"], "parts": sp["parts"], "rest": sp["rest"], "code_on": bool(c["code"]), "ways": c["ways"], "way": c["way"], "offers": [c["offers"][r] for r in K.offers(list(c["offers"]), [l["ref"] for l in c["lines"]], "basket")]}
 
     def add_offer(s, code, ref, on=True, now=None):
         """The buyer adds an item offered beside the order, or takes it off again; nothing else can be added here."""
@@ -100,6 +104,45 @@ class Cart:
         c["lines"] = [l for l in c["lines"] if l["ref"] != ref] + ([o] if on else [])
         if not c["lines"]: raise ValueError("a basket needs an item")
         return s.view(code, t)
+
+    def receive(s, code, way, now=None):
+        """The buyer's choice of how to receive it; the fee follows."""
+        t = _now(now); link, c = s._cart(code, t)
+        if not c["ways"] or way not in c["ways"]: raise ValueError("this way is not offered here")
+        c["way"], c["delivery"] = way, c["ways"][way]; return s.view(code, t)
+
+    def tip(s, code, amount, now=None):
+        """The buyer's own tip, or 0 to take it off."""
+        t = _now(now); link, c = s._cart(code, t); c["tip"] = C.whole(amount, 0); return s.view(code, t)
+
+    def set_stock(s, m, ref, on_hand_milli):
+        """What is on hand of one item; an item without it is never held (a service, or goods not counted)."""
+        s.on_hand[(m, ref)] = C.whole(on_hand_milli, 0)
+
+    def _hold(s, link, pid_lines, t):
+        """Holds every counted item for this order, or none: returns the item that is short, or None."""
+        m, got, s._at = link["merchant"], [], t
+        for n, l in enumerate(pid_lines):
+            if (m, l["ref"]) not in s.on_hand: continue
+            rid = f"{uuid7()}:{n}"; r = s._holds(m).reserve(rid, l["ref"], l["qty"], link["id"], s.on_hand[(m, l["ref"])], t)
+            if not r["ok"]:
+                for x in got: s._holds(m).on_payment(x, "failed", t)
+                return l["ref"]
+            got.append(rid)
+        link["holds"] = got; return None
+
+    def _settle(s, link, paid, t):
+        """The provider's answer for what was held: sold, or free again. A late yes is still served; what is then missing is flagged for the owner."""
+        m, s._at = link["merchant"], t; H = s._holds(m)
+        for rid in link.pop("holds", ()):
+            h = H.holds[rid]; H.on_payment(rid, "confirmed" if paid else "failed", t)
+            if not paid: continue
+            k = (m, h["product"]); s.on_hand[k] -= h["qty_milli"]
+            if s.on_hand[k] < 0: s._emit(m, "StockConflictFlagged", {"product_id": h["product"], "short_milli": -s.on_hand[k], "side": "external"}, t)
+
+    def _holds(s, m):
+        if m not in s.holds: s.holds[m] = Reservations(lambda type_, payload: s._emit(m, type_, payload, s._at))
+        return s.holds[m]
 
     def use_code(s, code, text, buyer=None, now=None):
         """The summary with the code, or {refused}. Ten wrong tries on one basket end the trying."""
@@ -162,6 +205,8 @@ class Cart:
         t = _now(now); link, c = s._cart(code, t); c["buyer"] = buyer or c["buyer"]; m, sp = s._work(link, t)
         if m["total"] != seen_total: return {"refused": "price_changed", "total": m["total"]}
         if not sp["rest"]:
+            short = s._hold(link, c["lines"], t)
+            if short: return {"refused": "not_enough_stock", "ref": short}
             s._step(link, "asked", "stored_value", t); s._use(link, sp["parts"], c["buyer"], t); s._step(link, "paid", "stored_value", t); return {"paid": True}
         if saved:
             x = s.saved.get(saved)
@@ -171,14 +216,17 @@ class Cart:
         if way not in s.ways(code, buyer, t)["ways"]: return {"refused": "way"}
         q = c.get("quote") if quoted else None
         if quoted and not (q and q["currency"] == quoted and q["of"] == sp["rest"] and K.quote_open(q, t)): return {"refused": "rate_ended"}
+        short = s._hold(link, c["lines"], t)
+        if short: return {"refused": "not_enough_stock", "ref": short}
         link["held"] = sum(p["amount"] for p in sp["parts"])
         try: pid = s.co._ask(link, sp["rest"], None, None, None, lang, False, False, t)
-        except Exception: link["held"] = 0; raise
+        except Exception: link["held"] = 0; s._settle(link, False, t); raise
         s.co.pays[pid].update(way=way, buyer=buyer or c["buyer"], stored=sp["parts"], saved=saved, code=c["code"], charged={"amount": q["amount"], "currency": q["currency"]} if q else None)
         s._step(link, "asked", way, t); return {"payment": pid, "rest": sp["rest"], **({"charged": s.co.pays[pid]["charged"]} if q else {})}
 
     def _use(s, link, parts, buyer, t):
-        """The cards are used now, each once; a code counts as used by this buyer."""
+        """The cards are used now, each once; a code counts as used by this buyer; what was held is sold."""
+        s._settle(link, True, t)
         for x in parts:
             s.p.c.store.append(link["merchant"], "server", "VoucherRedeemed", {"redemption_id": uuid7(), "voucher_id": x["id"], "amount": x["amount"], "currency": link["currency"], "side": "external"})
             link["paid"] += x["amount"]
@@ -190,7 +238,7 @@ class Cart:
         link = s.co.links[p["link"]]
         if "cart" not in link or "way" not in p: return
         link["held"] = 0
-        if p["state"] != "confirmed": return
+        if p["state"] != "confirmed": s._settle(link, False, t); return
         s._use(link, p["stored"], p["buyer"], t); s._step(link, "paid", p["way"], t); x = s.saved.get(p["saved"]) if p.get("saved") else None
         if x: x["most_paid"], x["last_used"] = max(x["most_paid"], p["amount"]), t
 

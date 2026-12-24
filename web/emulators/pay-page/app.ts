@@ -31,7 +31,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build & { taxBp: Record<string, number> };
-const SAMPLES = ["pay_link", "part_paid", "basket", "basket_code", "basket_refused", "basket_cards", "basket_you", "plan", "plan_waiting", "plan_on", "plan_stopped", "collect", "donation", "digital", "paid", "ended", "stopped", "fix", "fix_no_retry", "fix_ended", "download", "download_used", "pay_review", "pay_waiting", "pay_done", "pay_failed"] as const;
+const SAMPLES = ["pay_link", "part_paid", "basket", "basket_code", "basket_refused", "basket_cards", "basket_total_first", "basket_you", "plan", "plan_waiting", "plan_on", "plan_stopped", "collect", "donation", "digital", "paid", "ended", "stopped", "fix", "fix_no_retry", "fix_ended", "download", "download_used", "pay_review", "pay_waiting", "pay_done", "pay_failed"] as const;
 type Sample = (typeof SAMPLES)[number];
 const S: PanelState & { sample: Sample; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", sample: "pay_link", ticks: 0 };
 /** One sample link, as the cloud would hold it; the page only ever shows what open() gives (never who made it or who paid). */
@@ -60,10 +60,10 @@ const address = (): string => `pay.lynkomni.com${S.sample.startsWith("fix") ? CH
 /** The basket as the cloud would hold it: what is in it, what the seller offers beside it, the code, the gift cards and the ways. */
 const SHOP_COLOUR = "#B45309", CARD = "7F3A-90C2-41DE", OFFERED = [{ ref: "bread", name: "p_bread", price: 2 }, { ref: "rice", name: "p_rice", price: 3 }];
 const B = { added: [] as string[], code: "", typed: "", refused: "", tries: 0, cards: [] as string[], cardTyped: "", cardBad: false, own: false, quote: null as { amount: number; until: number } | null, ended: false, proved: false, asked: false, keep: false,
-  saved: { most_paid: 0, last_used: 0 }, used: [] as string[], agreed: false, tried: false, paid: false, plan: "offer" as "offer" | "waiting" | "on" | "stopped" };
+  saved: { most_paid: 0, last_used: 0 }, used: [] as string[], agreed: false, tried: false, way: "delivery", layout: "a" as "a" | "b", tip: 0, tipTyped: "", tipBad: false, paid: false, plan: "offer" as "offer" | "waiting" | "on" | "stopped" };
 const code10: CaPromo = { off_bp: 1000 };
 const basketLines = () => [...ITEMS.map((i) => ({ ref: i.name, name: i.name, price: unit(i.price), qty: i.qty })), ...OFFERED.filter((o) => B.added.includes(o.ref)).map((o) => ({ ref: o.ref, name: o.name, price: unit(o.price), qty: 1000 }))];
-const basketSum = (): CaSummary => caSummary(basketLines().map((l) => ({ price: l.price, qty: l.qty, tax_bp: DATA.taxBp[C.pack().code] ?? 0 })), true, B.code ? code10 : null, unit(2))!;
+const basketSum = (): CaSummary => caSummary(basketLines().map((l) => ({ price: l.price, qty: l.qty, tax_bp: DATA.taxBp[C.pack().code] ?? 0 })), true, B.code ? code10 : null, B.way === "pickup" ? 0 : unit(2), B.tip)!;
 const basketSplit = (): { parts: { id: string; amount: number }[]; rest: number } => caSplit(basketSum().total, B.cards.map((id) => ({ id, held: unit(8) })))!;
 const otherMoney = (): string => sampleOther(C.pack().currency);
 const digits = (cur: string): number => new Intl.NumberFormat("en", { style: "currency", currency: cur }).resolvedOptions().maximumFractionDigits ?? 2;
@@ -78,7 +78,7 @@ function basketBody(): string {
   return `${B.ended ? noticeHtml(t, { level: "warning", text: t("ck_c_rate_ended"), how: t("ck_c_rate_how") }) : ""}${caBasketHtml({ shop: t("sample_shop"), sum: s, rest: sp.rest, items: names.map((l, i) => ({ ref: l.ref, name: t(l.name), qty: new Intl.NumberFormat(W.htmlLang(), { maximumFractionDigits: 3 }).format(l.qty / 1000), amount: s.lines[i]!.goods, added: B.added.includes(l.ref) })),
     offers: offers.map((r) => { const o = OFFERED.find((x) => x.ref === r)!; return { ref: r, name: t(o.name), amount: unit(o.price) }; }), cards: sp.parts.map((p) => ({ id: p.id, last: p.id.slice(-4), amount: p.amount })),
     code: { typed: B.typed, on: B.code || null, refused: B.refused || null }, card: { typed: B.cardTyped, refused: B.cardBad }, own: B.quote && ready() ? { currency: otherMoney(), amount: C.money(B.quote.amount, otherMoney()), source: t("ad_sample"), time: C.clock(B.quote.until * 1000), on: B.own } : null,
-    online: S.online, colour: SHOP_COLOUR, dark: S.dark, hint: "SAVE10" }, look())}`;
+    online: S.online, colour: SHOP_COLOUR, dark: S.dark, hint: "SAVE10", layout: B.layout, ways: [{ id: "pickup", fee: 0 }, { id: "delivery", fee: unit(2) }], way: B.way, tip: { typed: B.tipTyped, bad: B.tipBad, hint: hintFor("amount", t, W.htmlLang()) } }, look())}`;
 }
 function planBody(): string {
   const first = Date.now() + 14 * CK_DAY * 1000; return caPlanHtml({ shop: t("sample_shop"), what: t("pn_sample", { what: t("pp_box") }), amount: unit(15), most: unit(18), every: "month", trial: 14, first: C.date(first), agreed: B.agreed, tried: B.tried, state: B.plan, online: S.online, colour: SHOP_COLOUR, dark: S.dark,
@@ -94,20 +94,22 @@ function basketAct(v: string, x: string): void {
   if (v === "add") B.added = [...B.added, x]; if (v === "drop") B.added = B.added.filter((r) => r !== x);
   if (v === "code") { const c = caCode(B.typed), why = B.tries >= CHECKOUT.cart.codes.wrong_tries ? "too_many_tries" : c === "OLD10" ? caCodeProblem({ off_bp: 1000, ends_at: 1 }, 1, 0, false, 2) : caCodeProblem(c === "SAVE10" ? code10 : null, basketSum().goods, 0, false, 0); B.refused = why ?? ""; if (why) B.tries += 1; else { B.code = c!; B.typed = ""; } }
   if (v === "nocode") B.code = "";
+  if (v === "tip") { const n = B.tipTyped.trim() ? ckParseAmount(B.tipTyped, decimals()) : null; B.tipBad = !n; if (n) { B.tip = n; B.tipTyped = ""; } } if (v === "notip") B.tip = 0;
   if (v === "card") { const ok = B.cardTyped.replace(/[^0-9a-z]/gi, "").toUpperCase() === CARD.replace(/-/g, "") && !B.cards.length; B.cardBad = !ok; if (ok) { B.cards = [CARD]; B.cardTyped = ""; } }
   if (v === "nocard") B.cards = B.cards.filter((c) => c !== x);
   if (v === "you") { B.proved = true; L.view = "pay"; L.step = "review"; send(); }
   if (v === "start") { B.tried = true; if (B.agreed && caPlanOk("month", 14, unit(15), unit(18)) === null) { B.plan = "waiting"; LOG.emit("CartPlanMoved", { plan: LINK, state: "waiting" }, "server"); window.setTimeout(() => { if (B.plan !== "waiting") return; B.plan = S.fail ? "offer" : "on"; LOG.emit("CartPlanMoved", { plan: LINK, state: S.fail ? "stopped" : "on" }, "server"); draw(); }, 1200); } }
   if (v === "stop") { B.plan = "stopped"; LOG.emit("CartPlanMoved", { plan: LINK, state: "stopped" }, "server"); }
-  if (["add", "drop", "code", "nocode", "card", "nocard"].includes(v)) { B.quote = null; B.ended = false; }
+  if (["add", "drop", "code", "nocode", "card", "nocard", "tip", "notip"].includes(v)) { B.quote = null; B.ended = false; }
 }
 
 function load(sample: Sample): void {
   S.sample = sample;
   Object.assign(L, { kind: "pay_link", total: unit(120), paid: 0, stopped: false, endsIn: 30, minePaid: false, membersPaid: 1, amount: null, typed: "", tried: false, receipt: false, view: "link", step: "review", way: "", payId: "", tries: 1, fixUsed: false, used: 0, delivered: false, at: 0 });
   if (sample === "part_paid") L.paid = unit(45);
-Object.assign(B, { added: [], code: "", typed: "", refused: "", tries: 0, cards: [], cardTyped: "", cardBad: false, own: false, quote: null, ended: false, proved: false, asked: false, keep: false, saved: { most_paid: 0, last_used: 0 }, used: [], agreed: false, tried: false, paid: false, plan: "offer" }); if (sample.startsWith("basket")) L.total = basketSum().total;
+Object.assign(B, { added: [], code: "", typed: "", refused: "", tries: 0, cards: [], cardTyped: "", cardBad: false, own: false, quote: null, ended: false, proved: false, asked: false, keep: false, saved: { most_paid: 0, last_used: 0 }, used: [], agreed: false, tried: false, way: "delivery", layout: "a" as "a" | "b", tip: 0, tipTyped: "", tipBad: false, paid: false, plan: "offer" }); if (sample.startsWith("basket")) L.total = basketSum().total;
   if (sample.startsWith("basket")) L.kind = "basket";
+  if (sample === "basket_total_first") { B.layout = "b"; B.tip = unit(1); B.way = "pickup"; }
   if (sample === "basket_code") { B.code = "SAVE10"; B.added = ["bread"]; }
   if (sample === "basket_refused") { B.typed = "OLD10"; B.refused = "ended"; B.cardTyped = "0000"; B.cardBad = true; }
   if (sample === "basket_cards") B.cards = [CARD];
@@ -206,7 +208,7 @@ function act(a: string): void {
     if (v === "close") { L.view = "link"; L.step = "review"; L.amount = null; L.typed = ""; L.tried = false; }
   }
   if (k === "toggle" && v === "payway") L.way = x;
-  if (k === "toggle" && v === "ck") { if (x === "receipt") L.receipt = !L.receipt; if (x === "own") B.own = !B.own; if (x === "agree") { B.agreed = !B.agreed; B.tried = false; } if (x === "keep") B.keep = !B.keep; }
+  if (k === "toggle" && v === "ck") { if (x === "receipt") L.receipt = !L.receipt; if (x === "own") B.own = !B.own; if (x === "way") { B.way = a.split(":")[3] === "pickup" ? "pickup" : "delivery"; B.quote = null; } if (x === "agree") { B.agreed = !B.agreed; B.tried = false; } if (x === "keep") B.keep = !B.keep; }
   draw();
 }
 function panel(): void {
@@ -221,7 +223,7 @@ function main(): void {
   $("#screen").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["act"]?.startsWith("toggle:")) act(el.dataset["act"]); });
   $("#screen").addEventListener("input", (e) => {
     const el = e.target as HTMLInputElement;
-    if (el.dataset["in"] === "ck:c:code") B.typed = el.value; if (el.dataset["in"] === "ck:c:card") B.cardTyped = el.value;
+    if (el.dataset["in"] === "ck:c:code") B.typed = el.value; if (el.dataset["in"] === "ck:c:card") B.cardTyped = el.value; if (el.dataset["in"] === "ck:c:tip") B.tipTyped = el.value;
     if (el.dataset["in"] === "ck:amount") { L.typed = el.value; L.amount = el.value.trim() ? ckParseAmount(el.value, decimals()) ?? 0 : null; }   // typing never redraws: nothing typed is lost
   });
   $("#panel").addEventListener("change", (e) => { if (panelChange(e.target as HTMLSelectElement, S, DATA)) { panel(); load(S.sample); } draw(); fitToWidth($("#rig"), S.turn === "sideways" ? 800 : Number($("#rig").dataset["width"]) || 400); });

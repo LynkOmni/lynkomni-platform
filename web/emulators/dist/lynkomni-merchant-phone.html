@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-axQZimNj+N2aaiC7i5wqQkVgy20R8F6gXcwsM4YuvMI=' 'sha256-PFFWMoXhbnR+8yQQu85G7qCx5ARV3Oqmyy2J/4AuG38='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-axQZimNj+N2aaiC7i5wqQkVgy20R8F6gXcwsM4YuvMI=' 'sha256-xSqaoTiqMOB3KUuFHi1uER7xvWdu4XrACFpb7ThwUE0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -74568,12 +74568,12 @@ function caSpread(amount, over) {
     return out;
 }
 const caOff = (goods, p) => (!p ? 0 : Math.min(goods, p.off_bp !== undefined ? caHalf(goods, p.off_bp, 10000) : p.off ?? 0));
-function caSummary(lines, included, promo = null, delivery = 0) {
-    if (!lines.length || lines.length > CART.most_lines || !caInt(delivery, 0) || !lines.every((l) => caInt(l.price, 0) && caInt(l.qty) && caInt(l.tax_bp ?? 0, 0) && (l.tax_bp ?? 0) <= 10000))
+function caSummary(lines, included, promo = null, delivery = 0, tip = 0) {
+    if (!lines.length || lines.length > CART.most_lines || !caInt(delivery, 0) || !caInt(tip, 0) || !lines.every((l) => caInt(l.price, 0) && caInt(l.qty) && caInt(l.tax_bp ?? 0, 0) && (l.tax_bp ?? 0) <= 10000))
         return null;
     const goods = lines.map((l) => caHalf(l.price, l.qty, 1000)), sum = (x) => x.reduce((a, b) => a + b, 0), cut = caSpread(caOff(sum(goods), promo), goods);
     const out = lines.map((l, i) => { const net = goods[i] - cut[i], bp = l.tax_bp ?? 0, tax = included ? net - caHalf(net, 10000, 10000 + bp) : caHalf(net, bp, 10000); return { goods: goods[i], discount: cut[i], tax, total: included ? net : net + tax }; });
-    return { lines: out, goods: sum(goods), discount: sum(cut), tax: sum(out.map((x) => x.tax)), included, delivery, total: sum(out.map((x) => x.total)) + delivery };
+    return { lines: out, goods: sum(goods), discount: sum(cut), tax: sum(out.map((x) => x.tax)), included, delivery, tip, total: sum(out.map((x) => x.total)) + delivery + tip };
 }
 function caCode(text) { const x = (text ?? "").replace(/[\s-]/g, "").toUpperCase(); return x.length >= CART.codes.shortest && x.length <= CART.codes.longest && /^[A-Z0-9]+$/.test(x) ? x : null; }
 function caCodeProblem(p, goods, uses, mine, now) {

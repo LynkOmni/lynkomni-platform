@@ -158,5 +158,7 @@
  "ckd_e_most_how": "Write the same or a higher amount.",
  "ckd_e_host": "That is not a web address you can use here.",
  "ckd_e_host_how": "Write one of your own, such as pay.yourshop.example.",
- "ckd_higher": "This comes with a higher plan."
+ "ckd_higher": "This comes with a higher plan.",
+ "ck_c_way": "How you receive it",
+ "ck_c_pickup": "Pickup"
 }
