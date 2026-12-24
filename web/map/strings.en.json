@@ -384,5 +384,12 @@
  "mp_c_yes": "Accept",
  "mp_c_no": "Refuse",
  "mp_k_many": "Try {n} vehicles",
- "mp_k_seen": "{n} vehicles in view"
+ "mp_k_seen": "Vehicles in view: {n}",
+ "mp_v_price": "Fuel price for one litre ({currency})",
+ "mp_v_use": "Fuel for 100 km, in litres",
+ "mp_v_cost": "Fuel for this trip: {fuel}, about {cost}.",
+ "mp_v_toll": "Tolls are not known on this map and are not counted.",
+ "mp_by": "Be there at",
+ "mp_by_go": "When must I leave?",
+ "mp_dark": "You arrive in the dark."
 }

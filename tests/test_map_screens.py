@@ -36,6 +36,10 @@ class TwentyTasksOnTheScreen(unittest.TestCase):
             def find(q): pg.fill('#mp-q',q); pg.wait_for_timeout(250); return txt('.mp-res')
             def ask(q): op('#mpAsk'); pg.fill('#mp-ask',q); act('map:asked',900); return txt('.mp-said')
             km=lambda s:float(re.search(r'([\d.,]+) km',s)[1].replace(',',''))
+            # Trip cost by hand: 5.1 km at 8 litres for 100 km is 0.408 L; at KES 180 a litre that is KES 73.44.
+            st('route'); act('map:mode:car'); op('#mpVehicle'); pg.fill('#mp-veh-price', '180'); act('map:vehicle')
+            with self.subTest("trip cost"):
+                self.assertIn("0.4 L, about KES 73.44", txt('#mpVehicle .mp-said').replace("\u00a0", " "))
             # 1
             st('explore'); a=txt(); st('guide',2500); g=txt('.mp-turn'); act('map:wrong',400); w=txt('.mp-says'); pg.wait_for_timeout(9000); w2=txt('.mp-says')+txt('.mp-turn'); ok('MAP-01','Map from' in a and g and 'Wrong turn' in w and 'New way found' in w2,(re.search('Map from[^/|]*',a)[0],g,w,w2))
             act('map:stop')
