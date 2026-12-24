@@ -8,7 +8,8 @@ import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
 import type { UserState } from "../../../ts/src/pos.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
-import { Country, EventLog, Words, applyRoot, esc, fitRig, panelChange, panelHtml, plain, stateButtons } from "../../../ts/src/emulator.js";
+import { Country, EventLog, Words, applyRoot, esc, fitRig, panelChange, panelHtml, plain, stateButtons, pageWaiting } from "../../../ts/src/emulator.js";
+import { PageWait } from "../../../ts/src/placeholder.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { panelShell, sampleAccount } from "../../../ts/src/deviceshell.js";
 import type { Entry } from "../../../ts/src/shell.js";
@@ -98,56 +99,57 @@ const list = (rows: string[], none: string): string => (rows.length ? `<ul data-
 const notice = (): string => (S.msg ? noticeHtml(t, { level: S.msg.level, text: S.msg.text, ...(S.msg.how ? { how: S.msg.how } : {}), ...(S.msg.field ? { field: S.msg.field } : {}) } as Parameters<typeof noticeHtml>[1]) : "");
 const allergyBar = (p: string): string => { const a = M.allergies(p); return a.length ? noticeHtml(t, { level: "warning", text: t("hc_allergic", { list: a.join(", ") }), how: t("hc_allergic_how") }) : `<p class="sub">${esc(t("hc_no_allergy"))}</p>`; };
 /** A critical result calls the clinicians, on whatever page they are, until one of them has seen it. */
-const calls = (): string => (["doctor", "nurse"].includes(role()) && !hidden() ? M.chase(["ama", "nia"]).map((x) => { const o = M.orders().find((y) => y.id === x.order)!; return `<div class="call" role="alert"><div><strong>${esc(t("hc_critical", { name: name(x.p), test: testWord(o.test), n: num(o.result ?? 0) }))}</strong><span>${esc(t("hc_critical_wait", { n: num(x.waited), name: who(x.call) }))}</span></div><button class="primary" data-act="seen:${esc(x.order)}">${esc(t("hc_seen_it"))}</button></div>`; }).join("") : "");
+const calls = (): string => (["doctor", "nurse"].includes(role()) && !hidden() ? M.chase(["ama", "nia"]).map((x) => { const o = M.orders().find((y) => y.id === x.order)!; return noticeHtml(t, { level: "error", text: t("hc_critical", { name: name(x.p), test: testWord(o.test), n: num(o.result ?? 0) }), how: t("hc_critical_wait", { n: num(x.waited), name: who(x.call) }), fix: { label: t("hc_seen_it"), act: `seen:${x.order}` } }); }).join("") : "");
 
 function waiting(): string {
   const l = hidden() ? [] : M.line();
-  const rows = l.map((x) => { const signed = M.of(x.p, "signs").length > 0; return `<li><button class="jb" data-act="open:${esc(x.p)}">${signed ? colourTag(x.colour) : `<span class="tri">${esc(t("hc_not_checked"))}</span>`}<strong>${esc(name(x.p))}</strong><span>${esc(t("hc_minutes", { n: num(Math.max(0, now() - x.at)) }))}${M.allergies(x.p).length && role() !== "reception" ? ` · ${esc(t("hc_has_allergy"))}` : ""}</span></button></li>`; });
+  const rows = l.map((x) => { const signed = M.of(x.p, "signs").length > 0; return `<li><button class="jb" data-act="open:${esc(x.p)}">${signed ? colourTag(x.colour) : `<span class="tri">${esc(t("hc_not_checked"))}</span>`}<strong>${esc(name(x.p))}</strong><span>${esc(t("hc_minutes", { n: num(Math.max(0, now() - x.at)) }))}${M.allergies(x.p).length && role() !== "reception" ? ` · ${esc(t("hc_allergies"))}` : ""}</span></button></li>`; });
   const others = hidden() ? [] : M.patients().filter((p) => !l.some((x) => x.p === p));
   const un = l.filter((x) => !M.of(x.p, "signs").length).length;
-  return `<h2>${esc(t("hc_waiting"))} <span class="count">${esc(num(l.length))}</span></h2><p class="sub">${esc(t("hc_waiting_note"))}</p>${un ? noticeHtml(t, { level: "warning", text: t("hc_unchecked", { n: num(un) }), how: t("hc_unchecked_how") }) : ""}
+  return `<h2>${esc(t("hc_waiting"))} <span class="count">${esc(num(l.length))}</span></h2><p class="sub">${esc(t("hc_waiting_note"))}</p>${un ? noticeHtml(t, { level: "warning", text: `${t("hc_not_checked")}: ${num(un)}`, how: t("hc_unchecked_how") }) : ""}
     ${rows.length ? `<ul class="line" data-order="fixed" data-why="safety">${rows.join("")}</ul>` : `<p class="sub">${esc(t("hc_nobody"))}</p>`}
-    ${M.can(me(), "register") && !hidden() ? card("new", t("hc_new"), `${field("name", t("hc_name"), t("hc_name_hint"), { max: 60 })}<div class="acts">${btn("register", t("hc_register"), true)}</div>`) : ""}
+    ${M.can(me(), "register") && !hidden() ? card("new", t("hc_new"), `${field("name", t("hc_name"), t("hc_name_hint"), { max: 60 })}<div class="acts">${btn("register", t("hc_add"), true)}</div>`) : ""}
     ${others.length ? card("seen", t("hc_seen_today"), list(others.map((p) => line(name(p), "", `<button class="secondary" data-act="open:${esc(p)}">${esc(t("hc_open_visit"))}</button>`)), "")) : ""}`;
 }
-const orderLine = (o: MedOrder): string => line(testWord(o.test), o.result === null ? t("hc_no_result") : t("hc_result_is", { n: num(o.result) }),
+const orderLine = (o: MedOrder): string => line(testWord(o.test), o.result === null ? t("hc_no_result") : `${t("hc_result")}: ${num(o.result)}`,
   o.released === null ? "" : o.confirmed ? `<span class="tag">${esc(t("hc_seen_by", { name: who(o.confirmed.by) }))}</span>` : M.can(me(), "confirm") ? `<button class="${o.critical ? "primary" : "secondary"}" data-act="seen:${esc(o.id)}">${esc(t("hc_seen_it"))}</button>` : "");
 function patient(): string {
   const p = S.p, r = role(), can = (a: Parameters<LiveMed["can"]>[1]) => M.can(me(), a), v = SHOWN;
   const last = M.of(p, "signs").at(-1), signs = (last?.d.s ?? {}) as Record<string, number>, colour = last?.d.colour as MedColour | undefined;
   const parts: string[] = [];
-  if (r !== "reception") parts.push(allergyBar(p) + (can("allergy") ? `<div class="inline">${field("allergy", t("hc_allergy"), "penicillin", { max: 60 })}${btn("allergy", t("hc_add"))}</div>` : ""));
-  if (can("signs")) parts.push(card("signs", t("hc_signs"), `${last ? `<p>${colour ? colourTag(colour) : ""} <span class="sub">${signs.pulse ? esc(t("hc_pulse_is", { n: num(signs.pulse) })) : ""}${signs.breaths ? ` · ${esc(t("hc_breaths_is", { n: num(signs.breaths) }))}` : ""}</span></p>` : ""}
+  if (r !== "reception") parts.push(allergyBar(p) + (can("allergy") ? `<div class="inline">${field("allergy", t("hc_allergies"), "penicillin", { max: 60 })}${btn("allergy", t("hc_add"))}</div>` : ""));
+  if (can("signs")) parts.push(card("signs", t("hc_signs"), `${last ? `<p>${colour ? colourTag(colour) : ""} <span class="sub">${signs.pulse ? esc(`${t("hc_pulse")}: ${num(signs.pulse)}`) : ""}${signs.breaths ? ` · ${esc(`${t("hc_breaths")}: ${num(signs.breaths)}`)}` : ""}</span></p>` : ""}
     <div class="two">${field("pulse", t("hc_pulse"), num(80), { whole: true, max: 3 })}${field("breaths", t("hc_breaths"), num(16), { whole: true, max: 3 })}</div><p class="sub">${esc(t("hc_choose_colour"))}</p><div class="acts">${(["red", "orange", "yellow", "green"] as const).map((c) => `<button class="tri tri-${c} trib" data-act="colour:${c}" data-saves>${esc(colourWord(c))}</button>`).join("")}</div>`));
-  if (can("note")) parts.push(card("notes", t("hc_notes"), `${list(((v.notes as string[] | undefined) ?? []).map((x) => line(x, "")), t("hc_no_notes"))}${field("note", t("hc_note"), t("hc_note_hint"))}<div class="acts">${btn("note", t("hc_sign"))}</div>`));
-  if (v.tests) parts.push(card("tests", t("hc_tests"), `${list(M.orders(p).map(orderLine), t("hc_no_tests"))}${can("order") ? `<div class="inline">${choice("test", t("hc_test"), TESTS, testWord)}${btn("order", t("hc_order"))}</div>` : ""}`));
-  if (v.medicines) parts.push(card("meds", t("hc_medicines"), `${list(M.rx(p).map((x) => line(`${x.item} · ${num(x.qty)}`, [x.how ?? "", x.reason ? t("hc_reason_is", { why: x.reason }) : ""].filter(Boolean).join(" · "), `<span class="tag">${esc(t(x.given.length ? "hc_given" : "hc_to_give"))}</span>`)), t("hc_no_medicines"))}
-    ${can("prescribe") ? `${WARN ? `${noticeHtml(t, { level: "warning", text: warnWords(WARN), how: t("hc_warn_how") })}${field("reason", t("hc_reason"), t("hc_reason_hint"))}` : ""}<div class="inline">${choice("item", t("hc_medicine"), ITEMS, (x) => x)}${field("qty", t("hc_how_many"), num(20), { whole: true, max: 4 })}</div><div class="inline">${field("take", t("hc_take"), t("hc_take_hint"), { max: 120 })}${btn("prescribe", t(WARN ? "hc_prescribe_anyway" : "hc_prescribe"), !WARN)}</div>` : ""}`));
+  if (can("note")) parts.push(card("notes", t("hc_notes"), `${list(((v.notes as string[] | undefined) ?? []).map((x) => line(x, "")), t("hc_none"))}${field("note", t("hc_notes"), t("hc_note_hint"))}<div class="acts">${btn("note", t("hc_sign"))}</div>`));
+  if (v.tests) parts.push(card("tests", t("hc_tests"), `${list(M.orders(p).map(orderLine), t("hc_none"))}${can("order") ? `<div class="inline">${choice("test", t("hc_tests"), TESTS, testWord)}${btn("order", t("hc_order"))}</div>` : ""}`));
+  if (v.medicines) parts.push(card("meds", t("hc_medicines"), `${list(M.rx(p).map((x) => line(`${x.item} · ${num(x.qty)}`, [x.how ?? "", x.reason ? `${t("hc_reason")}: ${x.reason}` : ""].filter(Boolean).join(" · "), `<span class="tag">${esc(t(x.given.length ? "hc_given" : "hc_to_do"))}</span>`)), t("hc_none"))}
+    ${can("prescribe") ? `${WARN ? `${noticeHtml(t, { level: "warning", text: warnWords(WARN), how: t("hc_warn_how") })}${field("reason", t("hc_reason"), t("hc_reason_hint"))}` : ""}<div class="inline">${choice("item", t("hc_medicines"), ITEMS, (x) => x)}${field("qty", t("hc_how_many"), num(20), { whole: true, max: 4 })}</div><div class="inline">${field("take", t("hc_take"), t("hc_take_hint"), { max: 120 })}${btn("prescribe", t("hc_prescribe"), !WARN)}</div>` : ""}`));
   if (can("refer")) parts.push(card("refer", t("hc_refer"), `<div class="inline">${field("to", t("hc_refer_to"), t("hc_refer_hint"), { max: 80 })}${btn("refer", t("hc_send"))}</div>`));
   if (can("bill")) { const bills = M.of(p, "bill"), owed = bills.reduce((n, b) => n + M.owed(b.id), 0);
-    parts.push(card("bill", t("hc_bill"), `<p><strong>${esc(owed ? t("hc_owed", { amount: C.money(owed) }) : t("hc_nothing_owed"))}</strong></p><div class="acts">${owed ? btn("cash", t("hc_cash_all"), true) : ""}${btn("bill", t("hc_add_visit", { amount: C.money(VISIT) }))}</div><p class="sub">${esc(t("hc_bill_note"))}</p>`)); }
+    parts.push(card("bill", t("hc_bill"), `<p><strong>${esc(t("hc_owed", { amount: C.money(owed) }))}</strong></p><div class="acts">${owed ? btn("cash", t("hc_cash_all"), true) : ""}${btn("bill", t("hc_add_visit", { amount: C.money(VISIT) }))}</div>`)); }
   return `<button class="link" data-act="back">${icon("ui-arrow-left")}${esc(t("back"))}</button><h2>${esc(name(p))}</h2>${notice()}${parts.join("")}${can("note") && M.line().some((x) => x.p === p) ? `<div class="acts">${btn("finish", t("hc_finish"), true)}</div>` : ""}`;
 }
 const VISIT = 5_000;
 let WARN: string[] | null = null, SHOWN: Record<string, unknown> = {};
-const warnWords = (w: string[]): string => w.map((x) => (x.startsWith("allergy:") ? t("hc_w_allergy", { what: x.slice(8) }) : x.startsWith("clash:") ? t("hc_w_clash", { what: x.slice(6) }) : t("hc_w_list"))).join(" ");
+const warnWords = (w: string[]): string => w.map((x) => (x.startsWith("allergy:") ? `${t("hc_allergic", { list: x.slice(8) })}.` : x.startsWith("clash:") ? t("hc_w_clash", { what: x.slice(6) }) : t("hc_w_list"))).join(" ");
 function medicines(): string {
   const all: MedRx[] = hidden() ? [] : M.rx(), todo = all.filter((x) => !x.given.length);
-  return `<h2>${esc(t("hc_medicines"))}</h2>${notice()}${card("give", t("hc_to_give"), list(todo.map((x) => line(`${name(x.p)} · ${x.item} · ${num(x.qty)}`, [x.how ?? "", M.allergies(x.p).length ? t("hc_allergic", { list: M.allergies(x.p).join(", ") }) : "", x.reason ? t("hc_reason_is", { why: x.reason }) : ""].filter(Boolean).join(" · "), `<button class="primary" data-act="dispense:${esc(x.id)}">${esc(t("hc_give"))}</button>`)), t("hc_nothing_to_give")))}
+  return `<h2>${esc(t("hc_medicines"))}</h2>${notice()}${card("give", t("hc_to_do"), list(todo.map((x) => line(`${name(x.p)} · ${x.item} · ${num(x.qty)}`, [x.how ?? "", M.allergies(x.p).length ? t("hc_allergic", { list: M.allergies(x.p).join(", ") }) : "", x.reason ? `${t("hc_reason")}: ${x.reason}` : ""].filter(Boolean).join(" · "), `<button class="primary" data-act="dispense:${esc(x.id)}">${esc(t("hc_give"))}</button>`)), t("hc_nobody")))}
     ${card("stock", t("hc_stock"), hidden() ? "" : list([...M.stock()].sort((a, b) => a.expiry - b.expiry).map((b) => line(`${b.item} · ${b.batch}`, `${t("hc_left", { n: num(b.left) })} · ${t("hc_until", { day: C.date(b.expiry * 60_000) })}`, b.hold ? `<span class="tag">${esc(t("hc_held"))}</span>` : `<button class="secondary" data-act="hold:${esc(b.batch)}">${esc(t("hc_hold"))}</button>`)), ""))}`;
 }
 function tests(): string {
   const all = hidden() ? [] : M.orders(), todo = all.filter((o) => o.result === null);
-  return `<h2>${esc(t("hc_tests"))}</h2>${notice()}${card("todo", t("hc_to_do"), todo.length ? `<ul data-order="fixed" data-why="time_size">${todo.map((o) => `<li class="row"><div><strong>${esc(name(o.p))} · ${esc(testWord(o.test))}</strong><span class="sub">${esc(t("hc_asked_by", { name: who(o.by) }))}</span></div><div class="inline">${field(`r_${o.id}`, t("hc_result"), num(50), { whole: true, max: 6 })}${btn(`result:${o.id}`, t("hc_release"), true)}</div></li>`).join("")}</ul>` : `<p class="sub">${esc(t("hc_no_tests"))}</p>`)}
-    ${card("done", t("hc_released"), list(all.filter((o) => o.result !== null).map((o) => line(`${name(o.p)} · ${testWord(o.test)}`, t("hc_result_is", { n: num(o.result ?? 0) }), `<span class="tag">${esc(o.confirmed ? t("hc_seen_by", { name: who(o.confirmed.by) }) : t(o.critical ? "hc_calling" : "hc_not_seen"))}</span>`)), t("hc_no_tests")))}`;
+  return `<h2>${esc(t("hc_tests"))}</h2>${notice()}${card("todo", t("hc_to_do"), todo.length ? `<ul data-order="fixed" data-why="time_size">${todo.map((o) => `<li class="row"><div><strong>${esc(name(o.p))} · ${esc(testWord(o.test))}</strong><span class="sub">${esc(t("hc_asked_by", { name: who(o.by) }))}</span></div><div class="inline">${field(`r_${o.id}`, t("hc_result"), num(50), { whole: true, max: 6 })}${btn(`result:${o.id}`, t("hc_release"), true)}</div></li>`).join("")}</ul>` : `<p class="sub">${esc(t("hc_none"))}</p>`)}
+    ${card("done", t("hc_done"), list(all.filter((o) => o.result !== null).map((o) => line(`${name(o.p)} · ${testWord(o.test)}`, `${t("hc_result")}: ${num(o.result ?? 0)}`, `<span class="tag">${esc(o.confirmed ? t("hc_seen_by", { name: who(o.confirmed.by) }) : t(o.critical ? "hc_calling" : "hc_not_seen"))}</span>`)), t("hc_none")))}`;
 }
 function open(): string {
   const all = hidden() ? [] : M.open();
-  return `<h2>${esc(t("hc_open"))}</h2><p class="sub">${esc(t("hc_open_note"))}</p>${notice()}${card("open", t("hc_open"), list(all.map((x) => line(`${name(x.p)} · ${x.kind === "test" ? testWord(M.orders().find((o) => o.id === x.id)?.test ?? "") : t("hc_refer")}`, t("hc_with", { name: who(x.owner) }), x.kind === "referral" ? `<button class="secondary" data-act="closeref:${esc(x.id)}">${esc(t("hc_patient_back"))}</button>` : `<button class="secondary" data-act="open:${esc(x.p)}">${esc(t("hc_open_visit"))}</button>`)), t("hc_all_done")))}`;
+  return `<h2>${esc(t("hc_open"))}</h2><p class="sub">${esc(t("hc_open_note"))}</p>${notice()}${card("open", t("hc_open"), list(all.map((x) => line(`${name(x.p)} · ${x.kind === "test" ? testWord(M.orders().find((o) => o.id === x.id)?.test ?? "") : t("hc_refer")}`, who(x.owner), x.kind === "referral" ? `<button class="secondary" data-act="closeref:${esc(x.id)}">${esc(t("hc_patient_back"))}</button>` : `<button class="secondary" data-act="open:${esc(x.p)}">${esc(t("hc_open_visit"))}</button>`)), t("hc_done")))}`;
 }
 
 const DM = new DeviceMode(DEVICES, "tablet");
 const DEV = wireDevice(DM, { t, icon, screen: () => document.getElementById("screen"), pad: () => document.getElementById("pad"), back: () => back(), redraw: () => draw(), rtl: () => document.getElementById("screen")?.getAttribute("dir") === "rtl" });
+const WAIT = new PageWait();
 let REFIT: () => void = () => undefined;
 const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document.querySelector(".tab"), screens: [$("#screen")], turn: S.turn, width: 760, sidewaysWidth: 540, shape: { width: 1280, height: 800, device: "tablet" } }, REFIT);
 let TRAIL: ScreenTrail<Partial<typeof S>> | null = null;
@@ -164,7 +166,8 @@ function draw(): void {
   else { const T = tabs(), body = S.view === "patient" ? patient() : S.view === "medicines" ? medicines() : S.view === "tests" ? tests() : S.view === "open" ? open() : waiting();
     el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${T.length > 1 ? `<nav class="acts" aria-label="${esc(t("hc_place"))}" data-order="fixed" data-why="most_used">${T.map((v) => `<button class="secondary" data-act="view:${v}" aria-pressed="${S.view === v}">${esc(tabWord(v))}</button>`).join("")}</nav>` : ""}${calls()}${body}<p class="sub">${esc(t("hc_sample"))}</p></div>${DSH.overlay()}`; }
   $("#mark").innerHTML = DATA.brand.body; const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
-  wireNotices(el); if (!GATE.open) TRAIL?.clear("staff_lock"); else TRAIL?.seen();
+  wireNotices(el); if (GATE.open) pageWaiting(WAIT, S, el, t, draw);
+  if (!GATE.open) TRAIL?.clear("staff_lock"); else TRAIL?.seen();
 }
 /** Opening a visit is one look, written down with who looked; the parts are the ones this person's role may see. */
 function look(): void { SHOWN = {}; if (S.view !== "patient" || !GATE.open || hidden()) return; const v = M.view(me(), S.p); if (v.ok) SHOWN = v.parts; tell(); }
@@ -187,19 +190,19 @@ function act(a: string): void {
   else if (k === "note") { if (!f("note")) need("note"); else if (M.note(u, p, f("note")).ok) done("note"); }
   else if (k === "order") { if (M.order(u, p, f("test") || TESTS[0]).ok) done(); }
   else if (k === "seen") { if (M.confirm(u, v).ok) done(); }
-  else if (k === "prescribe") { const q = whole("qty"); if (!q) need("qty", t("hc_need_whole")); else if (!f("take")) need("take"); else { const r = M.prescribe(u, p, f("item") || ITEMS[0]!, q, f("reason") || undefined, f("take")); if (r.ok) { WARN = null; done("qty", "reason", "take"); } else if (r.why === "warning" && "warnings" in r) { if (WARN) need("reason", t("hc_need_reason")); else S.msg = null; WARN = r.warnings; } } }
+  else if (k === "prescribe") { const q = whole("qty"); if (!q) need("qty", t("hc_need_whole")); else if (!f("take")) need("take"); else { const r = M.prescribe(u, p, f("item") || ITEMS[0]!, q, f("reason") || undefined, f("take")); if (r.ok) { WARN = null; done("qty", "reason", "take"); } else if (r.why === "warning" && "warnings" in r) { if (WARN) need("reason", t("hc_need")); else S.msg = null; WARN = r.warnings; } } }
   else if (k === "refer") { if (!f("to")) need("to"); else if (M.refer(u, p, f("to")).ok) done("to"); }
   else if (k === "closeref") { if (M.closeReferral(u, v, "came_back").ok) done(); }
   else if (k === "finish") { M.seen(u, p); S.view = "waiting"; S.p = ""; S.f = {}; done(); }
   else if (k === "bill") { if (M.bill(u, p, [{ code: "C1", cents: VISIT }]).ok) done(); }
   else if (k === "cash") { for (const b of M.of(p, "bill")) { const o = M.owed(b.id); if (o > 0) M.cash(u, b.id, o); } done(); }
-  else if (k === "dispense") { const r = M.dispense(u, v); if (r.ok) S.msg = { level: "success", text: t("hc_take_from", { list: r.from.map((x) => `${x.batch} · ${num(x.qty)}`).join(", ") }) }; else S.msg = { level: "error", text: t("hc_not_enough"), how: t("hc_not_enough_how") }; }
+  else if (k === "dispense") { const r = M.dispense(u, v); if (r.ok) S.msg = { level: "success", text: `${t("hc_given")}: ${r.from.map((x) => `${x.batch} · ${num(x.qty)}`).join(", ")}` }; else S.msg = { level: "error", text: t("hc_not_enough"), how: t("hc_not_enough_how") }; }
   else if (k === "hold") { if (M.hold(u, v, "checked_by_hand").ok) done(); }
-  else if (k === "result") { const n = whole(`r_${v}`); if (n === null) need(`r_${v}`, t("hc_need_whole")); else { const r = M.result(u, v, n); if (r.ok) { delete S.f[`r_${v}`]; S.msg = r.critical ? { level: "warning", text: t("hc_now_calling") } : { level: "success", text: t("hc_saved") }; } } }
+  else if (k === "result") { const n = whole(`r_${v}`); if (n === null) need(`r_${v}`, t("hc_need_whole")); else { const r = M.result(u, v, n); if (r.ok) { delete S.f[`r_${v}`]; S.msg = r.critical ? { level: "warning", text: t("hc_calling") } : { level: "success", text: t("hc_saved") }; } } }
   refresh(); tell(); draw();
 }
 function panel(): void {
-  $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwareNoneHtml(t);
+  $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwareNoneHtml(t);
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   stateButtons($("#stateButtons"), ["lock_screen", "duress", "waiting", "visit", "allergy_warning", "critical", "medicines", "tests", "open"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); S.view = "waiting"; S.p = ""; draw(); return; }

@@ -7,7 +7,8 @@ import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
-import { Country, Words, applyRoot, esc, fitRig, panelChange, panelHtml, stateButtons } from "../../../ts/src/emulator.js";
+import { Country, Words, applyRoot, esc, fitRig, panelChange, panelHtml, stateButtons, pageWaiting } from "../../../ts/src/emulator.js";
+import { PageWait } from "../../../ts/src/placeholder.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { hardwareNoneHtml } from "../../../ts/src/devicenote.js";
@@ -57,7 +58,7 @@ function records(): string {
   const al = M.allergies(P);
   return `${al.length ? noticeHtml(t, { level: "warning", text: t("mh_allergic", { list: al.join(", ") }), how: t("mh_allergic_how") }) : ""}
     ${card("meds", t("mh_medicines"), ul(M.rx(P).map((x) => row(`${x.item} · ${num(x.qty)}`, x.how ?? "")), t("mh_none")))}
-    ${card("tests", t("mh_tests"), ul(M.orders(P).map((o) => row(testWord(o.test), o.result === null ? t("mh_waiting") : o.critical && !o.confirmed ? t("mh_talk_first") : t("mh_result", { n: num(o.result) }))), t("mh_none")))}
+    ${card("tests", t("mh_tests"), ul(M.orders(P).map((o) => row(testWord(o.test), o.result === null ? t("mh_waiting") : o.critical && !o.confirmed ? t("mh_talk_first") : `${t("mh_result")}: ${num(o.result)}`)), t("mh_none")))}
     ${card("vaccines", t("mh_vaccines"), ul(M.vaccineDates(P, BORN, DATES).map((v) => row(vaccineWord(v.vaccine), v.done ? "" : t("mh_due", { day: day(v.due) }), v.done ? `<span class="tag">${esc(t("mh_done"))}</span>` : "")), t("mh_none")))}`;
 }
 function emergency(): string {
@@ -71,11 +72,11 @@ function emergency(): string {
 function sharing(): string {
   const on = PLACES.filter((p) => M.shared(P, p)), off = PLACES.filter((p) => !M.shared(P, p));
   return `<p class="note">${esc(t("mh_share_note"))}</p>${card("on", t("mh_can_see"), ul(on.map((p) => row(placeWord(p), t("mh_until", { day: day(until(p)) }), `<button class="secondary" data-act="stop:${p}">${esc(t("mh_stop"))}</button>`)), t("mh_nobody")))}
-    ${off.length ? card("off", t("mh_let"), `<div class="days" role="group" aria-label="${esc(t("mh_how_long"))}">${KEEP.map((d) => `<button class="secondary" data-act="days:${d}" aria-pressed="${S.days === d}">${esc(t(d === 1 ? "mh_day" : d === 7 ? "mh_week" : "mh_month"))}</button>`).join("")}</div>${ul(off.map((p) => row(placeWord(p), "", `<button class="primary" data-act="share:${p}">${esc(t("mh_share"))}</button>`)), "")}`) : ""}`;
+    ${off.length ? card("off", t("mh_let"), `<div class="days" role="group" aria-label="${esc(t("mh_let"))}">${KEEP.map((d) => `<button class="secondary" data-act="days:${d}" aria-pressed="${S.days === d}">${esc(t(d === 1 ? "mh_day" : d === 7 ? "mh_week" : "mh_month"))}</button>`).join("")}</div>${ul(off.map((p) => row(placeWord(p), "", `<button class="primary" data-act="share:${p}">${esc(t("mh_share"))}</button>`)), "")}`) : ""}`;
 }
 function looks(): string {
   const l = [...M.looks(P)].reverse();
-  return `<p class="note">${esc(t("mh_looks_note"))}</p>${ul(l.map((x) => { const w = CARERS.find((c) => c.id === x.by); return row(`${w?.name ?? ""} · ${w ? roleWord(w.role) : ""}`, `${day(x.at)}, ${C.clock(x.at * 60_000)}`, x.odd ? `<span class="tag odd">${esc(t("mh_odd"))}</span>` : ""); }), t("mh_none"))}${l.some((x) => x.odd) ? `${noticeHtml(t, { level: "info", text: t("mh_odd_note") })}<button class="secondary" data-act="ask">${esc(t("mh_ask"))}</button>` : ""}`;
+  return `${ul(l.map((x) => { const w = CARERS.find((c) => c.id === x.by); return row(`${w?.name ?? ""} · ${w ? roleWord(w.role) : ""}`, `${day(x.at)}, ${C.clock(x.at * 60_000)}`, x.odd ? `<span class="tag odd">${esc(t("mh_odd"))}</span>` : ""); }), t("mh_none"))}${l.some((x) => x.odd) ? `<button class="secondary" data-act="ask">${esc(t("mh_ask"))}</button>` : ""}`;
 }
 const MY_TABS: readonly [View, string][] = [["records", "mh_records"], ["card", "mh_card"], ["sharing", "mh_sharing"], ["looks", "mh_looks"]];
 const PATH: Record<View, string> = { records: "/health", card: "/health/card", sharing: "/health/sharing", looks: "/health/looks" };
@@ -83,6 +84,7 @@ const tabWord = (v: View): string => t(v === "records" ? "mh_records" : v === "c
 
 const DM = new DeviceMode(DEVICES, "rider-phone");
 const DEV = wireDevice(DM, { t, icon, screen: () => document.getElementById("screen"), pad: () => document.getElementById("pad"), back: () => { if (TRAIL?.canBack()) TRAIL.back(); }, redraw: () => draw(), rtl: () => document.getElementById("screen")?.getAttribute("dir") === "rtl" });
+const WAIT = new PageWait();
 let TRAIL: ScreenTrail<Partial<typeof S>> | null = null, REFIT: () => void = () => undefined;
 const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document.querySelector(".phone"), screens: [$("#screen")], turn: S.turn, width: 400, sidewaysWidth: 800, shape: { width: 390, height: 844, device: "phone" } }, REFIT);
 function draw(): void {
@@ -93,7 +95,7 @@ function draw(): void {
     <nav class="mtabs" aria-label="${esc(t("mh_title"))}" data-order="fixed" data-why="most_used">${MY_TABS.map(([v]) => `<button data-act="view:${v}" aria-current="${S.view === v ? "page" : "false"}">${icon(v === "records" ? "ui-doc" : v === "card" ? "ui-qr" : v === "sharing" ? "ui-lock" : "ui-user")}<span>${esc(tabWord(v))}</span></button>`).join("")}</nav>`;
   const b = el.querySelector<HTMLElement>(".rbody"); if (b) b.scrollTop = keep;
   const ad = document.getElementById("address"); if (ad) ad.textContent = `https://account.lynkomni.com${PATH[S.view]}`;
-  wireNotices(el); TRAIL?.seen();
+  wireNotices(el); pageWaiting(WAIT, S, el, t, draw); TRAIL?.seen();
 }
 function act(a: string): void {
   const [k = "", v = ""] = a.split(":"), who = `person:${P}`; S.said = "";
@@ -105,7 +107,7 @@ function act(a: string): void {
   draw();
 }
 function panel(): void {
-  $("#panel").innerHTML = panelHtml(["online", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwareNoneHtml(t);
+  $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwareNoneHtml(t);
   stateButtons($("#stateButtons"), ["records", "card", "sharing", "looks"], (k) => { seed(); S.said = ""; S.view = k as View; draw(); });
 }
 function main(): void {

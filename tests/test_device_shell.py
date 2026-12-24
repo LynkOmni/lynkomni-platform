@@ -18,8 +18,9 @@ except ImportError:          # pragma: no cover
     sync_playwright = None
 
 # Devices with the full shell bar (search, help, account, chip), and the state that shows a signed-in screen.
-NAVIGATED = {"pos-terminal": "pin", "counter-tablet": "sell", "kitchen-screen": None, "bet-counter": "home", "rider-phone": "list", "motion-driver-phone": "home", "guard-patrol-phone": "round", "motion-map": "map", "motion-tracker-phone": "sharing", "sentry-control-room": "board", "motion-dispatch-desk": "board", "stock-scanner": "list", "owner-web": None}
-NOT_NAVIGATED = ("customer-display", "vcard-card", "mesh-relay", "track-page", "lynk-kiosk", "lynk-dscreen", "lynk-cdisplay", "queue-page", "survey-page", "files-signing", "status-page", "help-center", "map-app", "support-page", "safety-page", "pay-page", "shop-page")
+NAVIGATED = {"pos-terminal": "pin", "counter-tablet": "sell", "kitchen-screen": None, "bet-counter": "home", "rider-phone": "list", "motion-driver-phone": "home", "guard-patrol-phone": "round", "health-clinic": "waiting", "motion-map": "map", "motion-tracker-phone": "sharing", "sentry-control-room": "board", "motion-dispatch-desk": "board", "stock-scanner": "list", "owner-web": None}
+NOT_NAVIGATED = ("customer-display", "vcard-card", "mesh-relay", "track-page", "lynk-kiosk", "lynk-dscreen", "lynk-cdisplay", "queue-page", "survey-page", "files-signing", "status-page", "help-center", "map-app", "support-page", "safety-page", "pay-page", "shop-page", "health-my")
+ACCOUNT_PAGES = {"health-my"}                    # a person's own pages, on account.lynkomni.com
 PROMO = re.compile(r"powered by|sponsored|promot", re.I)
 
 
@@ -156,7 +157,7 @@ class ShellParts(unittest.TestCase):
             for line in open(app, encoding="utf-8"):
                 if "PATH" in line or "path:" in line:
                     for path in re.findall(r'"(/[a-z0-9/_-]*)"', line):
-                        if not path_ok("app.lynkomni.com" + path):
+                        if not path_ok(("account" if emu in ACCOUNT_PAGES else "app") + ".lynkomni.com" + path):
                             bad.append(f"{emu}: {path}")
         self.assertEqual(bad, [])
 

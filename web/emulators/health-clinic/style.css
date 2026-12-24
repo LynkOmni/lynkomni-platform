@@ -46,10 +46,9 @@
 .tri { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: var(--radius-pill); border: 1px solid var(--border-strong); background: var(--bg-base); color: var(--text-primary); font: 600 13px var(--font-body); }
 .tscreen .jb .tri { color: var(--text-primary); }
 .tri-red, .tscreen .jb .tri-red { background: var(--status-danger-bg); color: var(--status-danger-text); border-color: var(--status-danger-border); }
-.tri-orange, .tri-yellow, .tscreen .jb .tri-orange, .tscreen .jb .tri-yellow { background: var(--status-warning-bg); color: var(--status-warning-text); border-color: var(--status-warning-border); }
-.tri-orange { border-width: 2px; }
+.tri-yellow, .tscreen .jb .tri-yellow { background: var(--status-warning-bg); color: var(--status-warning-text); border-color: var(--status-warning-border); }
+.tri-orange, .tscreen .jb .tri-orange { background: var(--status-warning-text); color: var(--status-warning-bg); border-color: var(--status-warning-text); }   /* filled, so orange is never taken for yellow */
 .tri-green, .tscreen .jb .tri-green { background: var(--status-success-bg); color: var(--status-success-text); border-color: var(--status-success-border); }
 .tscreen .trib { min-block-size: var(--touch-target); padding: 8px 16px; border-radius: var(--radius-control); cursor: pointer; }
-.tscreen .call { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 12px; border: 2px solid var(--status-danger-border); border-radius: var(--radius-card); background: var(--status-danger-bg); color: var(--status-danger-text); }
-.tscreen .call > div { display: flex; flex-direction: column; gap: 2px; flex: 1 1 220px; }
 .tscreen .row > .inline { flex-direction: row; align-items: flex-end; flex: 1 1 260px; }
+.tscreen .inline .ph-count { display: none; }   /* a box and the button beside it stand on one line */

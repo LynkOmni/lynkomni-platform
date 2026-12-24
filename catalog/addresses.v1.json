@@ -521,6 +521,11 @@
   "/map",
   "/external/map",
   "/guard/rounds",
+  "/health/waiting",
+  "/health/visit",
+  "/health/tests",
+  "/health/medicines",
+  "/health/open",
   "/external/business/orders"
  ],
  "redirects": {
@@ -588,7 +593,11 @@
   "/me",
   "/pay",
   "/scan",
-  "/checks"
+  "/checks",
+  "/health",
+  "/health/card",
+  "/health/sharing",
+  "/health/looks"
  ],
  "pay_paths": [
   "/r/{LORCP}",
@@ -834,6 +843,11 @@
    "/guard/assets/new",
    "/guard/assets/{LOAST}",
    "/guard/rounds",
+   "/health/waiting",
+   "/health/visit",
+   "/health/tests",
+   "/health/medicines",
+   "/health/open",
    "/protection/alerts",
    "/protection/incidents",
    "/protection/incidents/{LOSNT}",
@@ -917,7 +931,8 @@
    "pay-page",
    "support-page",
    "safety-page",
-   "shop-page"
+   "shop-page",
+   "health-my"
   ],
   "no_browser": "Every device in catalog/emulators.v1.json (shared staff devices, kiosks, customer displays, stands and boards), the button phone, the mesh relay and the virtual card never open an outside site: they show the address as text and its QR for the person's own phone (outAddressHtml), with the same words.",
   "chat": "Links typed in a chat are never opened by themselves and always go through the notice.",
