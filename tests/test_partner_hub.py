@@ -52,6 +52,81 @@ class PartnerHubConnect(unittest.TestCase):
             self.assertIn(f'"{action}"', PART)
         self.assertIn("same_person", PART)
 
+    # ---- every way to connect, and the portal in sections (owner, 2026-12-24)
+    def test_every_provider_of_every_service_can_be_connected(self):
+        from providers import directory, ways
+        self.assertEqual(ways.problems(), [])
+        for p in directory.directory()["providers"]:
+            for w in ways.ways_of(p["how"]):
+                self.assertTrue(ways.fields(w, p["auth"]), (p["id"], w))
+        words = json.load(open(os.path.join(ROOT, "web", "emulators", "partner-hub", "strings.en.json"), encoding="utf-8"))
+        for w in ways.register()["ways"]:
+            self.assertTrue(w["label"] or f"hub_way_{w['id']}" in words, w["id"])
+
+    def test_every_need_and_every_product_has_its_section(self):
+        import providers
+        secs = json.load(open(os.path.join(ROOT, "providers", "sections.v1.json"), encoding="utf-8"))
+        products = [p["family"] for p in json.load(open(os.path.join(ROOT, "catalog", "products.v1.json"), encoding="utf-8"))["products"]]
+        ids = [s["id"] for s in secs["sections"]]
+        self.assertEqual(ids[0], "general")
+        self.assertEqual(sorted(ids[1:] + list(secs["bundles"])), sorted(products))
+        placed = [x for s in secs["sections"] for x in s["slots"]]
+        self.assertEqual(set(placed), {i["id"] for i in providers.items()})
+        for s in secs["sections"]:
+            self.assertEqual(len(s["slots"]), len(set(s["slots"])), s["id"])
+
+    def test_the_address_a_person_types_never_leads_inside(self):
+        import socket
+        from providers import ways
+        for inside in ("10.0.0.1", "127.0.0.1", "169.254.169.254", "::1", "fd00::1", "192.168.1.4", "100.64.0.1"):
+            fake = lambda h, p, type=None, a=inside: [(0, 0, 0, "", ("8.8.8.8", p)), (0, 0, 0, "", (a, p))]
+            with self.assertRaises(PermissionError, msg=inside):
+                ways.public_address("inside.example.com", 443, fake)
+        self.assertEqual(ways.public_address("ok.example.com", 443, lambda h, p, type=None: [(0, 0, 0, "", ("8.8.8.8", p))]), "8.8.8.8")
+        self.assertNotIn("urlopen", open(os.path.join(ROOT, "providers", "ways.py"), encoding="utf-8").read(), "a redirect is never followed")
+        self.assertTrue(socket.getaddrinfo)
+
+    def test_a_test_says_only_what_it_proved(self):
+        from providers import ways
+        api = {"base_url": "https://a.example.com/", "test_path": "/ping", "secret_key": "k"}
+        seen = []
+        def answer(status):
+            return lambda url, h: (seen.append((url, h)), status)[1]
+        self.assertEqual(ways.check("api", "bearer_secret", api, answer(200))["detail"], "keys_accepted")
+        self.assertEqual((seen[0][0], seen[0][1]["Authorization"]), ("https://a.example.com/ping", "Bearer k"))
+        for status in (301, 401, 403, 404, 500):
+            self.assertFalse(ways.check("api", "bearer_secret", api, answer(status))["ok"], status)
+        self.assertEqual(ways.check("api", "signed_jwt", api, answer(401)), {"ok": True, "detail": "partly"})   # it answered; the keys were not sent
+        self.assertFalse(ways.check("api", "signed_jwt", api, answer(500))["ok"])
+        self.assertEqual(ways.check("sftp", "sftp_key", {"host": "a.example.com", "port": "22"}, reach=lambda h, p: True)["detail"], "partly")
+        def down(*a):
+            raise OSError("no answer")
+        self.assertFalse(ways.check("sftp", "sftp_key", {"host": "a.example.com", "port": "22"}, reach=down)["ok"])
+        self.assertFalse(ways.check("feed", "none", {"feed_url": "https://a.example.com/f.xml"}, down)["ok"])
+        self.assertEqual(ways.check("person", "none", {})["detail"], "partly")
+
+    def test_a_working_address_alone_never_switches_a_service_on(self):
+        hub = P.PartnerConnections(clock=lambda: 1_800_000_000, call=lambda u, h: 200)
+        a, b = ("ana", "partner_manager"), ("ben", "security_reviewer")
+        cid = hub.start(*a, "wave", "momo_mtn", "SN")["connection"]
+        for env in ("test", "live"):
+            hub.add_keys(*a, cid, env, {"base_url": "https://a.example.com", "test_path": "/ping", "secret_key": "very-secret"})
+            self.assertTrue(hub.test(*a, cid, env)["ok"])
+        hub.contract(*a, cid, "LODOC-SAMPLE")
+        with self.assertRaisesRegex(ValueError, "steps must be built"):
+            hub.approve(*b, cid)
+        self.assertFalse(hub.is_live("momo_mtn", "SN"))
+        self.assertNotIn("very-secret", json.dumps([hub.view(cid), hub.audit(cid)]) + "".join(hub.db.iterdump()))
+        hub.choose_way(*a, cid, "webhooks")
+        self.assertEqual((hub.secrets._v, hub.view(cid)["test_ok"], hub.view(cid)["contract"]), ({}, False, False), "another way starts again and the old keys are gone")
+
+    def test_unplugging_removes_the_keys(self):
+        hub = P.PartnerConnections(clock=lambda: 1_800_000_000)
+        cid = hub.start("ana", "partner_manager", "wave", "momo_mtn", "SN")["connection"]
+        hub.add_keys("ana", "partner_manager", cid, "test", {"secret_key": "s"})
+        hub.unplug("ana", "partner_manager", cid, "ended")
+        self.assertEqual(hub.secrets._v, {})
+
 
 if __name__ == "__main__":
     unittest.main()

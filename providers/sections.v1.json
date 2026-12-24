@@ -1,0 +1,376 @@
+{
+ "version": 1,
+ "description": "Which services each provider need belongs to on the Partner Hub (owner, 2026-12-24: a section for each service, so it is easy to know its providers, and one for general use). 'general' holds what the whole platform or many services share; a need may be in several sections. A new ledger item or a new product fails tests/test_partner_hub.py until it is placed here. Bundles hold no providers of their own.",
+ "bundles": {
+  "lynkops": "its four services have their own sections",
+  "lynksuite": "its services have their own sections"
+ },
+ "sections": [
+  {
+   "id": "general",
+   "slots": [
+    "catalog_merchant_payments",
+    "momo_mtn",
+    "airtel_money",
+    "mpesa",
+    "upi",
+    "bank_transfer",
+    "card_acquirer",
+    "qr",
+    "sms_otp",
+    "fx_rates",
+    "geo_lookup",
+    "ads_network",
+    "registration_gateway",
+    "logo_storage",
+    "edge_cdn",
+    "mesh_relay",
+    "ussd_gateway",
+    "outside_sign_in",
+    "age_id_check",
+    "phone_owner_networks",
+    "dispute_provider",
+    "split_provider",
+    "marketplace_partners",
+    "merchant_of_record",
+    "live_video",
+    "content_store",
+    "delivery_partners",
+    "tap_to_pay",
+    "svc_listing_connectors",
+    "svc_pay_in_parts"
+   ]
+  },
+  {
+   "id": "lynkpos",
+   "slots": [
+    "fiscal_rra_ebm",
+    "fiscal_kra_etims",
+    "fiscal_tra_vfd",
+    "fiscal_ura_efris",
+    "tap_to_pay",
+    "pos_terminal_drivers",
+    "bank_terminal_link",
+    "agent_partner_gateways",
+    "collection_partners",
+    "financing_partner",
+    "protection_partner",
+    "svc_pay_in_parts"
+   ]
+  },
+  {
+   "id": "lynkvcard",
+   "slots": [
+    "vcard_issuer",
+    "vcard_wallet_tokens",
+    "vcard_perks",
+    "vcard_physical",
+    "card_account_partner",
+    "card_lender"
+   ]
+  },
+  {
+   "id": "lynkacc",
+   "slots": [
+    "bank_feeds",
+    "tax_filing",
+    "document_reading",
+    "e_invoice_network",
+    "payroll_engine",
+    "financing_partner"
+   ]
+  },
+  {
+   "id": "lynkinv",
+   "slots": [
+    "e_invoice_network",
+    "svc_pay_in_parts"
+   ]
+  },
+  {
+   "id": "lynkcrm",
+   "slots": [
+    "mail_calendar",
+    "svc_call_partner"
+   ]
+  },
+  {
+   "id": "lynkstock",
+   "slots": [
+    "supplier_screening",
+    "svc_outside_warehouses",
+    "svc_shop_plugins",
+    "marketplace_partners",
+    "delivery_partners"
+   ]
+  },
+  {
+   "id": "lynkstat",
+   "slots": []
+  },
+  {
+   "id": "lynkrewards",
+   "slots": [
+    "catalog_vouchers",
+    "vcard_perks"
+   ]
+  },
+  {
+   "id": "lynkchat",
+   "slots": [
+    "svc_chat_channels",
+    "svc_call_partner",
+    "live_video",
+    "content_safety"
+   ]
+  },
+  {
+   "id": "lynkgrow",
+   "slots": [
+    "svc_listing_connectors",
+    "svc_chat_channels",
+    "ads_network"
+   ]
+  },
+  {
+   "id": "lynkassist",
+   "slots": [
+    "assist_model",
+    "content_safety",
+    "document_reading"
+   ]
+  },
+  {
+   "id": "lynkmotion_land",
+   "slots": [
+    "vehicle_data",
+    "iot_sim"
+   ]
+  },
+  {
+   "id": "lynkmotion_sea",
+   "slots": [
+    "transport_data",
+    "satellite_messaging",
+    "weather_data"
+   ]
+  },
+  {
+   "id": "lynkmotion_air",
+   "slots": [
+    "transport_data",
+    "weather_data",
+    "drone_zones",
+    "satellite_messaging"
+   ]
+  },
+  {
+   "id": "lynkmap",
+   "slots": [
+    "geo_lookup"
+   ]
+  },
+  {
+   "id": "lynktrace",
+   "slots": [
+    "delivery_partners",
+    "transport_data",
+    "iot_sim"
+   ]
+  },
+  {
+   "id": "lynkguard",
+   "slots": [
+    "monitoring_centre",
+    "iot_sim",
+    "protection_partner"
+   ]
+  },
+  {
+   "id": "lynksentry",
+   "slots": [
+    "monitoring_centre",
+    "satellite_messaging",
+    "svc_call_partner"
+   ]
+  },
+  {
+   "id": "lynkcctv",
+   "slots": [
+    "monitoring_centre"
+   ]
+  },
+  {
+   "id": "lynkgate",
+   "slots": [
+    "svc_transport_billers"
+   ]
+  },
+  {
+   "id": "lynkdev",
+   "slots": [
+    "edge_cdn"
+   ]
+  },
+  {
+   "id": "lynkbooking",
+   "slots": [
+    "catalog_flights",
+    "catalog_hotel",
+    "catalog_alt_accommodation",
+    "catalog_train",
+    "catalog_bus",
+    "catalog_ferry",
+    "catalog_car_rental",
+    "catalog_cinema",
+    "catalog_local_transport",
+    "catalog_events",
+    "catalog_appointments",
+    "travel_flight_stay_car_supplier",
+    "travel_activities_supplier",
+    "travel_rail_supplier",
+    "travel_esim_supplier",
+    "travel_cover_partner",
+    "travel_fraud_partner",
+    "travel_money_partner",
+    "mail_calendar",
+    "live_video"
+   ]
+  },
+  {
+   "id": "lynkessential",
+   "slots": [
+    "catalog_airtime",
+    "catalog_data_bundles",
+    "catalog_internet",
+    "catalog_esim",
+    "catalog_intl_esim",
+    "catalog_vouchers",
+    "catalog_school_fees",
+    "catalog_utility_bills",
+    "catalog_tv_streaming",
+    "catalog_credit_services",
+    "catalog_insurance_payments",
+    "collection_partners",
+    "svc_transport_billers",
+    "svc_government_fees",
+    "protection_partner",
+    "financing_partner",
+    "travel_esim_supplier"
+   ]
+  },
+  {
+   "id": "lynkattend",
+   "slots": [
+    "people_messaging"
+   ]
+  },
+  {
+   "id": "lynkqueue",
+   "slots": [
+    "people_messaging"
+   ]
+  },
+  {
+   "id": "lynksurvey",
+   "slots": [
+    "people_messaging",
+    "survey_voice_calls",
+    "survey_reward_payouts"
+   ]
+  },
+  {
+   "id": "lynkexchange",
+   "slots": [
+    "catalog_currency_exchange",
+    "catalog_crypto_exchange",
+    "exchange_currency_partner",
+    "fx_rates"
+   ]
+  },
+  {
+   "id": "lynkbet",
+   "slots": [
+    "betting_operators"
+   ]
+  },
+  {
+   "id": "lynkvote",
+   "slots": [
+    "vote_identity_connectors",
+    "vote_trust_seal",
+    "vote_print_post",
+    "vote_mirror_witnesses_sandbox"
+   ]
+  },
+  {
+   "id": "lynkcheck",
+   "slots": [
+    "age_id_check",
+    "phone_owner_networks",
+    "six_background_checks",
+    "supplier_screening"
+   ]
+  },
+  {
+   "id": "lynkhr",
+   "slots": [
+    "payroll_engine",
+    "six_background_checks",
+    "six_pensions",
+    "six_employer_of_record",
+    "staff_directory"
+   ]
+  },
+  {
+   "id": "lynkproject",
+   "slots": [
+    "mail_calendar"
+   ]
+  },
+  {
+   "id": "lynkschool",
+   "slots": [
+    "catalog_school_fees",
+    "six_exam_boards",
+    "six_background_checks"
+   ]
+  },
+  {
+   "id": "lynkacademy",
+   "slots": [
+    "six_exam_boards",
+    "live_video"
+   ]
+  },
+  {
+   "id": "lynkproperty",
+   "slots": [
+    "six_tenant_screening",
+    "six_deposit_protection",
+    "six_rent_insurance",
+    "six_property_sites",
+    "six_notary"
+   ]
+  },
+  {
+   "id": "lynkfiles",
+   "slots": [
+    "files_signer_identity",
+    "files_qualified_signature",
+    "files_scanning",
+    "six_notary",
+    "document_reading"
+   ]
+  },
+  {
+   "id": "lynkjobs",
+   "slots": [
+    "six_job_sites",
+    "six_employment_services",
+    "six_background_checks",
+    "six_employer_of_record"
+   ]
+  }
+ ]
+}
