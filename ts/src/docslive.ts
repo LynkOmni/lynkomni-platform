@@ -69,6 +69,11 @@ export function docKit(lang: string, part: "kit" | "box", host = ""): string {
     default: { const top = `import { LynkOmni } from "./lynkomni.mjs";\n\nconst kit = new LynkOmni(${host ? `{ base: "${host}" }` : ""});\n`; return box ? `${top}const box = kit.outbox("changes.json");\nbox.put("POST", "/v1/pos/catalog", { ${soap} });\nconst sent = await box.send();\nconsole.log(sent.accepted.length, sent.waiting, sent.refused);` : `${top}for await (const product of kit.pos.catalog.each()) console.log(product.name, product.price_minor);\nconsole.log((await kit.pos.catalog.make({ ${soap} })).id);`; }
   }
 }
+/** What a business puts on its own page; the address with its fingerprint stands in the guide beside each file. */
+const DOC_ON_SITE: Record<string, string> = {
+  window: `<a href="https://pay.lynkomni.com/link#..." data-lynk>Pay</a>\n<script src="https://lynkomni.com/developers/window/lynk-window.js" integrity="..." crossorigin="anonymous" defer></${"script"}>\n\nhttps://lynkomni.com/developers/window/README.md`,
+  tracker: `<lynk-tracker src="/my-orders/1042/tracker"></lynk-tracker>\n<script src="https://lynkomni.com/developers/tracker/lynk-tracker.en.js" integrity="..." crossorigin="anonymous" defer></${"script"}>\n\nhttps://lynkomni.com/developers/tracker/README.md`,
+};
 const DOC_AGENT = `{\n  "mcpServers": {\n    "lynkomni": { "command": "lynkdev", "args": ["door"] },\n    "lynkomni-docs": { "url": "https://api.lynkomni.com/docs" }\n  }\n}`;
 export const docCodeOf = (id: string, lang: string): string => (id === "check" ? docCheck(lang) : id === "kit" || id === "box" ? docKit(lang, id) : id === "agent" ? DOC_AGENT : docCode(lang, DOC_ASKS[id]!));
 
@@ -92,7 +97,7 @@ export function docChanges(day = (x: string): string => x): { day: string; facts
 export function docPage(id: string, t: DocT, lang = "curl"): DocPage {
   const B: DocBlock[] = [], v = docVars(), page = (title: string, group: DocPage["group"], see: string[]): DocPage => ({ id, path: docPath(id), title, group, blocks: B, see });
   const g = DEVDOCS.guides.find((x) => x.id === id);
-  if (g) { for (const l of g.lines) B.push(l.id === "devices" ? { kind: "table", head: ["dc_c_mk_kind", "dc_c_mk_standard", "dc_c_mk_ways"], rows: DEVDOCS.makers.map((k) => [...k]) } : l.kind === "json" ? { kind: "json", code: JSON.stringify(DEVDOCS.maker_sample, null, 2) } : l.kind === "table" ? { kind: "table", head: ["dc_c_code_language", "dc_col_needs", "dc_col_file"], rows: DEVDOCS.kits.map((k) => [...k]) } : l.kind === "code" ? { kind: "code", code: docCodeOf(l.id, lang) } : { kind: l.kind, text: t(l.id, v) }); return page(t(`dc_g_${id}`), "guides", [...g.see]); }
+  if (g) { for (const l of g.lines) B.push(l.id === "devices" ? { kind: "table", head: ["dc_c_mk_kind", "dc_c_mk_standard", "dc_c_mk_ways"], rows: DEVDOCS.makers.map((k) => [...k]) } : l.kind === "json" ? { kind: "json", code: DOC_ON_SITE[l.id] ?? JSON.stringify(DEVDOCS.maker_sample, null, 2) } : l.kind === "table" ? { kind: "table", head: ["dc_c_code_language", "dc_col_needs", "dc_col_file"], rows: DEVDOCS.kits.map((k) => [...k]) } : l.kind === "code" ? { kind: "code", code: docCodeOf(l.id, lang) } : { kind: l.kind, text: t(l.id, v) }); return page(t(`dc_g_${id}`), "guides", [...g.see]); }
   if (id === "errors") { B.push({ kind: "table", head: ["dc_col_error", "dc_col_status", "dc_col_fix"], rows: Object.entries(DEVELOPERS.errors).map(([c, s]) => [c, String(s), docError(c, t)]).sort((a, b) => (a[0]! < b[0]! ? -1 : 1)) }); return page(t("dc_errors"), "lists", ["repeat", "limits"]); }
   if (id === "events") { B.push({ kind: "line", text: t("dc_c_rule_dev_notices") }, { kind: "table", head: ["dc_col_notice", "dc_col_permission", "dc_col_record"], rows: DEVELOPERS.events.map((e) => [e.type, `${e.api}:${e.scope}`, e.record]).sort((a, b) => (a[0]! < b[0]! ? -1 : 1)) }); return page(t("dc_events"), "lists", ["notices"]); }
   if (id === "changes") {

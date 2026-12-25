@@ -55,7 +55,7 @@ class ThePublishedWebsite(unittest.TestCase):
         with open(os.path.join(self.site, name), encoding="utf-8") as f: return f.read()
 
     def test_the_developers_files_are_online_exactly_as_checked(self):
-        for name, sums in (("sdks", "developers/sdks/sha256.txt"), ("vote-check", "developers/vote-check/sha256.txt"), ("window", "developers/window/sha256.txt"), ("tracking-pass", "developers/tracking-pass/sha256.txt")):
+        for name, sums in (("sdks", "developers/sdks/sha256.txt"), ("vote-check", "developers/vote-check/sha256.txt"), ("window", "developers/window/sha256.txt"), ("tracker", "developers/tracker/sha256.txt"), ("tracking-pass", "developers/tracking-pass/sha256.txt")):
             for line in self.read(sums).split("\n"):
                 if not line.strip(): continue
                 sha, f = line.split(None, 1)

@@ -215,6 +215,20 @@
    ]
   },
   {
+   "id": "website",
+   "lines": [
+    {"kind": "line", "id": "dc_own_1"},
+    {"kind": "json", "id": "window"},
+    {"kind": "line", "id": "dc_own_2"},
+    {"kind": "json", "id": "tracker"},
+    {"kind": "line", "id": "dc_own_3"}
+   ],
+   "see": [
+    "keys",
+    "notices"
+   ]
+  },
+  {
    "id": "show",
    "lines": [
     {"kind": "line", "id": "dc_c_rule_hub_show"},

@@ -156,5 +156,9 @@
  "dc_c_mk_c_standard": "The standard fits the device",
  "dc_c_mk_c_samples": "Every sample gives the right weight",
  "dc_c_mk_c_safe": "Nothing in it opens, pays or is a program",
- "dc_c_mk_c_free": "No other profile has this model"
+ "dc_c_mk_c_free": "No other profile has this model",
+ "dc_g_website": "On your own website",
+ "dc_own_1": "Paying or checking a code opens in LynkOmni's own window over your page.",
+ "dc_own_2": "A tracker shows on your page itself, in your own look. Your server asks the API and passes the answer on.",
+ "dc_own_3": "Neither one sets a cookie or keeps anything."
 }
