@@ -2777,6 +2777,23 @@
    "default": "on",
    "standing_instruction": false,
    "implemented_by": "services/query.py rising"
+  },
+  {
+   "id": "query-place-moves",
+   "area": "Growth",
+   "build_section": "12",
+   "family": "lynkquery",
+   "min_tier": "free",
+   "trigger": "schedule:daily",
+   "action": "Tell the owner when a followed word moves by at least the number of places the business chose, once for each move",
+   "level": "inform",
+   "assist": null,
+   "touches": [],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/query.py place_moves"
   }
  ],
  "connections": [
@@ -3001,5 +3018,9 @@
   "most_pct": 3,
   "tags_most": 50,
   "tag_letters": 40
+ },
+ "news": {
+  "limit": 3,
+  "limit_most": 50
  }
 }

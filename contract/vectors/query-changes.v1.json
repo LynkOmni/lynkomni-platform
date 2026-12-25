@@ -434,6 +434,15 @@
      ]
     ]
    }
+  },
+  {
+   "seq": 39,
+   "at": 1798156800,
+   "kind": "limit",
+   "data": {
+    "site": "ama-cafe.example",
+    "places": 5
+   }
   }
  ]
 }

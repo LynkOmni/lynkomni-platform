@@ -97,6 +97,12 @@ class Start(unittest.TestCase):
         self.assertEqual(self.b.history("m", S), [{"tool": "", "kind": "place", "rows": [{"word": "rye", "country": "", "day": "2026-12-23", "value": 30}, {"word": "rye", "country": "", "day": "2026-12-24", "value": 25}]}])
         self.q.end_google("m", S, "owner"); self.assertEqual(self.b.history("m", S), [], "it goes with the connection")
 
+    def test_a_move_is_told_once(self):
+        self.go("follow", words=["rye"]); self.q.db.execute("update qy_site set google_ref='secret://x'"); a = Q.QueryAutomations(self.q.p, self.q); day = 0
+        def seen(x10): nonlocal day; day += 1; self.q.keep.places("m", S, [("rye", "phone", f"2026-12-{day:02d}", x10, 100, 1)]); return a.place_moves("m", {}, T)
+        self.assertEqual([seen(x) for x in (50, 79, 80, 80, 60, 50)], [None, None, {"words": ["rye"]}, None, None, {"words": ["rye"]}], "small steps add up until the limit is reached")
+        self.assertEqual([self.go("limit", places=n) for n in (10, 0, 51)], ["accepted", "not_complete", "not_complete"]); self.assertIsNone(seen(149)); self.assertEqual(seen(150), {"words": ["rye"]}); self.q.end_google("m", S, "owner"); self.assertEqual(self.q.db.execute("select count(*) from qy_seat").fetchone()[0], 0)
+
     def test_labels_and_countries(self):
         self.go("follow", words=["rye"]); self.assertEqual([self.go("tag", word=w, tag=t, on=o) for w, t, o in (("Rye", "Loaves", True), ("rye", " ", True), ("cake", "x", True), ("rye", "y" * 41, True))], ["accepted", "not_complete", "not_found", "not_complete"]); self.assertEqual(self.q.keep.tags("m", S), {"rye": ["Loaves"]})
         self.assertEqual([self.go("figures", source="planner_file", country=c, rows=[["rye", n, "2026-12-01"]]) for c, n in (("RW", 90), ("KE", 40), ("rwanda", 1))], ["accepted", "accepted", "not_complete"]); self.go("figures", source="planner_file", rows=[["rye", 500, "2026-12-01"]])

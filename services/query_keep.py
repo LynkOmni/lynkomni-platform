@@ -17,7 +17,7 @@ REG = Q.REG
 WORDS = REG["keywords"]
 OWN = tuple(k for k, v in REG["sources"].items() if not v["pool"])      # these figures never leave their owner
 MOST_ROWS, MOST_CHANGES, MOST_VALUE = 50_000, 500, 10 ** 12
-KINDS = {"site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "no_letter": "draft", "tag": "research"}
+KINDS = {"site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "no_letter": "draft", "tag": "research", "limit": "research"}
 
 
 def norm(raw):
@@ -75,7 +75,7 @@ class Refused(ValueError): pass
 
 
 class QueryKeep:
-    TABLES = ("qy_word", "qy_tag", "qy_fig", "qy_place", "qy_client", "qy_goal", "qy_change", "qy_log")
+    TABLES = ("qy_word", "qy_tag", "qy_limit", "qy_seat", "qy_fig", "qy_place", "qy_client", "qy_goal", "qy_change", "qy_log")
 
     def __init__(s, cloud):
         s.q, s.db = cloud, cloud.db
@@ -84,6 +84,8 @@ class QueryKeep:
         create table if not exists qy_fig(owner text, word text, source text, day text, value integer, country text, primary key(owner, word, source, day, country));
         create table if not exists qy_place(owner text, site text, word text, device text, day text, place_x10 integer, shows integer, clicks integer, primary key(owner, site, word, device, day));
         create table if not exists qy_tag(owner text, site text, word text, tag text, primary key(owner, site, word, tag));
+        create table if not exists qy_limit(owner text, site text, places integer, primary key(owner, site));
+        create table if not exists qy_seat(owner text, site text, word text, place_x10 integer, primary key(owner, site, word));
         create table if not exists qy_client(owner text, id text, name text, send integer, primary key(owner, id));
         create table if not exists qy_goal(owner text, site text, kind text, word text, target integer, by_day text, at integer, state text, gone integer default 0, primary key(owner, site, kind, word));
         create table if not exists qy_change(owner text, device text, seq integer, state text, why text, primary key(owner, device, seq));
@@ -148,6 +150,25 @@ class QueryKeep:
         s.db.execute("insert or ignore into qy_tag values(?,?,?,?)", (owner, site, w, tag))
         return site
 
+    def _limit(s, owner, d, at, now):
+        site = s._own(owner, d["site"])
+        if not _whole(d["places"], 1, REG["news"]["limit_most"]): raise Refused("not_complete")
+        s.db.execute("insert or replace into qy_limit values(?,?,?)", (owner, site, d["places"]))
+        return site
+
+    def moves(s, owner):
+        """Words that moved by the business's limit since the last time it was told. The first place seen is where counting begins, and is no news."""
+        out, limit = [], dict(s.db.execute("select site, places from qy_limit where owner=?", (owner,)))
+        for site, w in s.db.execute("select site, word from qy_word where owner=? order by site, word", (owner,)).fetchall():
+            now = s._place(owner, site, w)
+            if now is None: continue
+            was = s.db.execute("select place_x10 from qy_seat where owner=? and site=? and word=?", (owner, site, w)).fetchone()
+            if was and abs(now - was[0]) < limit.get(site, REG["news"]["limit"]) * 10: continue
+            s.db.execute("insert or replace into qy_seat values(?,?,?,?)", (owner, site, w, now))
+            if was: out.append({"website": site, "word": w, "from_x10": was[0], "to_x10": now})
+        s.db.commit()
+        return out
+
     def tags(s, owner, site):
         out = {}
         for w, t in s.db.execute("select word, tag from qy_tag where owner=? and site=? order by word, tag", (owner, site)): out.setdefault(w, []).append(t)
@@ -156,7 +177,7 @@ class QueryKeep:
     def _unfollow(s, owner, d, at, now):
         site, w = s._own(owner, d["site"]), norm(d["word"])
         if not s.db.execute("delete from qy_word where owner=? and site=? and word=?", (owner, site, w)).rowcount: raise Refused("not_found")
-        s.db.execute("delete from qy_tag where owner=? and site=? and word=?", (owner, site, w))
+        for t in ("qy_tag", "qy_seat"): s.db.execute(f"delete from {t} where owner=? and site=? and word=?", (owner, site, w))
         s.db.execute("update qy_goal set gone=1, at=? where owner=? and site=? and kind='place' and word=?", (at, owner, site, w))
         return site
 
@@ -206,7 +227,7 @@ class QueryKeep:
 
     def end_google(s, owner, site):
         """What came through the connection goes with it."""
-        n = s.db.execute("delete from qy_place where owner=? and site=?", (owner, site)).rowcount; s.db.commit()
+        n = s.db.execute("delete from qy_place where owner=? and site=?", (owner, site)).rowcount; s.db.execute("delete from qy_seat where owner=? and site=?", (owner, site)); s.db.commit()
         return n
 
     # ---- reading

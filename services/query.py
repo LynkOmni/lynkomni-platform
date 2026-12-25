@@ -499,7 +499,12 @@ class QueryAutomations:
     def rising(s, subject, payload, now=None):
         l = s.q.begin.week(subject, now); return {"words": l} if l else None
 
-    def handlers(s): return {"query-rising": s.rising, "query-open-copy": s.open_copy, "query-rivals": s.rivals_week, "query-popularity": s.popularity, "query-ask-answers": s.ask_answers, "query-wrong-answer": s.wrong_answer, "query-goals": s.goals, "query-season": s.season, "query-client-reports": s.client_reports, "query-watch": s.watch, "query-crawl": s.crawl, "query-weekly-check": s.weekly_check, "query-page-moved": s.page_moved}
+    def place_moves(s, subject, payload, now=None):
+        l = s.q.keep.moves(subject)
+        for x in l: s._tell(subject, "query_place_moved", f"{x['website']} {x['word']}", "query-place-moves")
+        return {"words": [x["word"] for x in l]} if l else None
+
+    def handlers(s): return {"query-place-moves": s.place_moves, "query-rising": s.rising, "query-open-copy": s.open_copy, "query-rivals": s.rivals_week, "query-popularity": s.popularity, "query-ask-answers": s.ask_answers, "query-wrong-answer": s.wrong_answer, "query-goals": s.goals, "query-season": s.season, "query-client-reports": s.client_reports, "query-watch": s.watch, "query-crawl": s.crawl, "query-weekly-check": s.weekly_check, "query-page-moved": s.page_moved}
 
 
 def register(flow, platform, cloud):

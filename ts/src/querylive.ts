@@ -52,7 +52,7 @@ export interface QyDoors {
 }
 export type QyNews = "query_site_down" | "query_site_hidden" | "query_fall" | "query_links_attack" | "query_report_ready" | "query_wrong_answer" | "query_fix_waiting" | "query_source_stopped";
 /** A change made on this device, in its own order. The device writes queued and sent; accepted and failed come from the cloud alone (services/query_keep.py). */
-export interface QyChange { seq: number; at: number; kind: "site" | "follow" | "figures" | "goal" | "goal_out" | "client" | "fact" | "fact_out" | "answer" | "corrected" | "law" | "links" | "links_out" | "question" | "question_out" | "name" | "name_out" | "rival" | "rival_out" | "watch" | "club" | "hand" | "rival_words" | "history" | "history_out" | "no_letter" | "tag"; data: Record<string, unknown>; state: "queued" | "sent" | "accepted" | "failed"; why: string | null }
+export interface QyChange { seq: number; at: number; kind: "site" | "follow" | "figures" | "goal" | "goal_out" | "client" | "fact" | "fact_out" | "answer" | "corrected" | "law" | "links" | "links_out" | "question" | "question_out" | "name" | "name_out" | "rival" | "rival_out" | "watch" | "club" | "hand" | "rival_words" | "history" | "history_out" | "no_letter" | "tag" | "limit"; data: Record<string, unknown>; state: "queued" | "sent" | "accepted" | "failed"; why: string | null }
 /** The same name gives the same number on every device. */
 const qyClientId = (name: string): string => { let h = 0x811c9dc5, k = 0x9e3779b9; for (const c of name.toLowerCase().replace(/\s+/g, " ")) { h = Math.imul(h ^ c.codePointAt(0)!, 0x01000193); k = Math.imul(k ^ h, 0x5bd1e995); } return `c${(h >>> 0).toString(36)}${(k >>> 0).toString(36)}`; };
 export interface QyLogLine { at: number; who: string; what: string; about: string }
@@ -164,6 +164,10 @@ export class LiveQuery {
   /** Websites that asked not to be written to, kept for good. */
   readonly saidNo = new Set<string>();
   noLetter(by: string, host: string): QyDo { const w = this.may(by, "draft"); if (w) return qyNo(w); if (!/^[^\s/@:]+\.[^\s/@:.]+$/.test(host)) return qyNo("bad_address"); if (this.saidNo.has(host)) return qyNo("already_done"); this.saidNo.add(host); this.note(by, "no_letter", host); this.change("no_letter", { host }); return { ok: true }; }
+  // ---- from how many places a move is news
+  private limitList = new Map<string, number>();
+  limit(site: string): number { return this.limitList.get(site) ?? QUERY_REG.news.limit; }
+  setLimit(by: string, site: string, places: number): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); if (!Number.isSafeInteger(places) || places < 1 || places > QUERY_REG.news.limit_most) return qyNo("fields"); this.limitList.set(site, places); this.note(by, "limit", site); this.change("limit", { site, places }); return { ok: true }; }
   // ---- a person's own labels on followed words
   private tagList = new Map<string, Map<string, Set<string>>>();
   tags(site: string, word: string): string[] { return [...(this.tagList.get(site)?.get(qyNorm(word)) ?? [])].sort(); }
