@@ -18,7 +18,7 @@ export const MT_PAGES = ["team", "areas", "day", "sales", "files", "shop", "chec
 type Page = (typeof MT_PAGES)[number]; type Tx = (k: string, v?: Record<string, string | number>) => string;
 export interface MtHost {
   more?: () => string;
-  t: Tx; esc: (s: string) => string; locale: () => string; now: () => number; money: (at: LocPlace) => string; live: LiveMap; city: () => MlRoads; km: (m: number) => string; long: (s: number) => string; clock: (p: LocPlace, t: number) => string;
+  t: Tx; esc: (s: string) => string; locale: () => string; now: () => number; money: (at: LocPlace) => string; /** The same amount in the reader's own money, with its rate; empty without a rate of today. */ also?: (minor: number, currency: string) => string; live: LiveMap; city: () => MlRoads; km: (m: number) => string; long: (s: number) => string; clock: (p: LocPlace, t: number) => string;
   btn: (act: string, text: string, o?: { main?: boolean; on?: boolean; id?: string }) => string; field: (id: string, label: string, hint: string) => string; select: (id: string, label: string, list: readonly (readonly [string, string])[], value: string) => string; typed: Record<string, string>; warn: () => string; show: (pts: readonly LocPlace[]) => void; offset: (p: LocPlace) => number; view: () => { south: number; west: number; north: number; east: number; w: number; h: number }; read: (text: string) => { m: number | null; s: number | null; numbers: number[]; at: LocPlace | null; name: string };
 }
 const MT_ROLES: readonly MpRole[] = ["manager", "accountant", "staff", "driver", "viewer"], MT_KINDS: readonly MpArea["kind"][] = ["delivery", "sales", "field", "site", "no_go"], MT_MINUTES = [5, 10, 15] as const, MT_CELL = 4_000, SHOP = "Safi Shop";
@@ -58,7 +58,7 @@ export class MapTeam {
   }
   private shopHtml(): string { return `<p class="mp-sub">${this.X("mp_k_shop_s")}</p>${this.h.live.places.map((p) => `<div class="mp-line"><span><b>${this.h.esc(p.name)}</b><small>${this.X(p.public ? "mp_v_shown" : "mp_v_hidden")}</small></span>${this.h.btn(`w-public:${p.id}`, this.h.t(p.public ? "mp_v_hide" : "mp_v_show"))}</div>`).join("")}<div class="mp-row">${this.h.btn("w-page:visit", this.h.t("mp_k_visit"), { main: true })}</div>`; }
   /** The answer at a customer's door. */
-  door_at(p: LocPlace): void { const d = this.h.live.deliverTo(p, this.h.money(p)); this.asked_at = p; this.said = d.ok ? this.h.t("mp_k_costs", { name: d.name, price: this.cash(d.minor, d.currency) }) : this.h.t(d.why === "no_go" || this.page === "visit" ? "mp_k_kind_no_go" : "mp_k_outside"); }
+  door_at(p: LocPlace): void { const d = this.h.live.deliverTo(p, this.h.money(p)); this.asked_at = p; this.said = d.ok ? this.h.t("mp_k_costs", { name: d.name, price: this.cash(d.minor, d.currency) }) + (this.h.also?.(d.minor, d.currency) ?? "") : this.h.t(d.why === "no_go" || this.page === "visit" ? "mp_k_kind_no_go" : "mp_k_outside"); }
   private asked_at: LocPlace | null = null;
   html(): string {
     if (this.page === "visit") return this.visitHtml();

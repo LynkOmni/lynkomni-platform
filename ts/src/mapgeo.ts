@@ -64,7 +64,7 @@ export function mpPlusNear(short: string, near: LocPlace): string | null {
 export const mpSpoken = (p: LocPlace): string => mpPlus(p).slice(4);
 
 // The survey grid (UTM and MGRS on WGS 84), by the usual series; good to well under a millimetre inside a zone.
-const MN = 0.0033528106647474805 / (2 - 0.0033528106647474805), MA = (6378137 / (1 + MN)) * (1 + MN ** 2 / 4 + MN ** 4 / 64), ME = Math.sqrt(0.0033528106647474805 * (2 - 0.0033528106647474805));
+const MN = 0.0033528106647474805 / (2 - 0.0033528106647474805), MA = (6378137 / (1 + MN)) * (1 + MN ** 2 / 4 + MN ** 4 / 64), MP_ME = Math.sqrt(0.0033528106647474805 * (2 - 0.0033528106647474805));
 const MAL = [MN / 2 - (2 * MN ** 2) / 3 + (5 * MN ** 3) / 16, (13 * MN ** 2) / 48 - (3 * MN ** 3) / 5, (61 * MN ** 3) / 240];
 const MBE = [MN / 2 - (2 * MN ** 2) / 3 + (37 * MN ** 3) / 96, MN ** 2 / 48 + MN ** 3 / 15, (17 * MN ** 3) / 480];
 const DEG = Math.PI / 180;
@@ -78,7 +78,7 @@ export function mpUtm(p: LocPlace): MpUtm | null {
   if (band === "V" && zone === 31 && lon >= 3) zone = 32;                          // south-west Norway
   if (band === "X" && lon >= 0 && lon < 42) zone = lon < 9 ? 31 : lon < 21 ? 33 : lon < 33 ? 35 : 37;   // Svalbard
   const s = Math.sin(lat * DEG), l = (lon - (zone * 6 - 183)) * DEG;
-  const t = Math.sinh(Math.atanh(s) - ME * Math.atanh(ME * s)), xi = Math.atan2(t, Math.cos(l)), eta = Math.asinh(Math.sin(l) / Math.hypot(t, Math.cos(l)));
+  const t = Math.sinh(Math.atanh(s) - MP_ME * Math.atanh(MP_ME * s)), xi = Math.atan2(t, Math.cos(l)), eta = Math.asinh(Math.sin(l) / Math.hypot(t, Math.cos(l)));
   let x = eta, y = xi;
   MAL.forEach((a, i) => { const j = 2 * (i + 1); x += a * Math.cos(j * xi) * Math.sinh(j * eta); y += a * Math.sin(j * xi) * Math.cosh(j * eta); });
   return { zone, band, east: 500_000 + 0.9996 * MA * x, north: 0.9996 * MA * y + (lat < 0 ? 10_000_000 : 0) };
@@ -89,7 +89,7 @@ function mpFromUtm(zone: number, south: boolean, east: number, north: number): L
   MBE.forEach((b, i) => { const j = 2 * (i + 1); x -= b * Math.cos(j * xi) * Math.sinh(j * eta); y -= b * Math.sin(j * xi) * Math.cosh(j * eta); });
   const chi = Math.asin(Math.sin(y) / Math.cosh(x));
   let f = chi;
-  for (let i = 0; i < 6; i++) f = Math.asin(Math.tanh(Math.atanh(Math.sin(chi)) + ME * Math.atanh(ME * Math.sin(f))));
+  for (let i = 0; i < 6; i++) f = Math.asin(Math.tanh(Math.atanh(Math.sin(chi)) + MP_ME * Math.atanh(MP_ME * Math.sin(f))));
   return [Math.round((f / DEG) * 1e6), mpWrap(Math.round((Math.atan2(Math.sinh(x), Math.cos(y)) / DEG + zone * 6 - 183) * 1e6))];
 }
 
@@ -199,3 +199,11 @@ export function mpMoney(minor: number, currency: string, mine: string | null, ra
   const ok = mine && mine !== currency && rate && rate.den > 0 && now - rate.t <= fresh_s && now >= rate.t;
   return { minor, currency, mine: ok ? { minor: Number((BigInt(minor) * BigInt(rate.num) * 2n + BigInt(rate.den)) / (2n * BigInt(rate.den))), currency: mine, source: rate.source, t: rate.t } : null };
 }
+/** How many digits a currency writes behind the comma. */
+const mpDigits = (c: string): number => new Intl.NumberFormat("en", { style: "currency", currency: c }).resolvedOptions().maximumFractionDigits ?? 2;
+/** A rate as people read it (1,000 there is so many here) as a rate between the smallest units of both currencies. */
+export function mpMinorRate(rate: { num: number; den: number; t: number; source: string }, from: string, to: string): { num: number; den: number; t: number; source: string } {
+  const a = mpDigits(from), b = mpDigits(to); return { ...rate, num: rate.num * 10 ** Math.max(0, b - a), den: rate.den * 10 ** Math.max(0, a - b) };
+}
+/** Letters only as they sound alike in a quick search: no marks, no case, no spaces doubled. */
+export const mpFold = (s: string): string => s.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();

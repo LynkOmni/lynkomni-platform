@@ -284,7 +284,7 @@
   "su_grid_paste_hint": "DOCK-1, Stație de andocare, bucată, 120.00, 5, 1",
   "su_grid_paste_how": "Copiați rândurile din foaia de calcul și lipiți-le aici, un rând pe linie, în ordinea coloanelor.",
   "su_grid_remove": "Eliminați rândul {n}",
-  "su_grid_remove_short": "Elimină",
+  "su_grid_remove_short": "Eliminați",
   "su_grid_row": "Rândul {n}",
   "su_hint_bid_note": "Livrare în 5 zile",
   "su_hint_item": "DOCK-1",

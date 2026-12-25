@@ -15,7 +15,7 @@ def read(*p):
 REG, MAP = json.loads(read("catalog", "map-places.v1.json")), json.loads(read("catalog", "map.v1.json"))
 LINKS = {x["id"]: x for x in json.loads(read("catalog", "connections.v1.json"))["links"] if x["to"] == "lynkmap"}
 CODE = [os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, "ts", "src", "*.ts")) + glob.glob(os.path.join(ROOT, "web", "emulators", "*", "app.ts"))]
-OWN = {"ts/src/mapview.ts", "ts/src/fleetmap.ts", REG["part"]["file"]}          # LynkMap's own screen, the first shared part, and the full frame
+OWN = {"ts/src/mapview.ts", "ts/src/fleetmap.ts", "ts/src/pagemap.ts", "ts/src/placemap.ts", REG["part"]["file"]}          # LynkMap's own screen, the first shared part, and the full frame
 
 
 class MapPlaces(unittest.TestCase):
@@ -30,7 +30,7 @@ class MapPlaces(unittest.TestCase):
 
     def test_every_map_has_all_the_colours_and_ways_to_see_it(self):
         self.assertEqual(REG["every_map"]["colours"], MAP["styles"])
-        view = read("ts", "src", "mapview.ts")
+        view = read("ts", "src", "mapview.ts") + read("ts", "src", "mapframe.ts")
         for k in REG["every_map"]["easier_to_see"]:
             self.assertIn(f'"{k}"', view, k)
 
@@ -44,7 +44,7 @@ class MapPlaces(unittest.TestCase):
     def test_every_screen_with_a_map_is_in_the_register(self):
         listed = {s for p in REG["places"].values() for s in p.get("screens", ())}
         for f in CODE:
-            if f not in OWN and re.search(r"new (?:FleetMap|MapFrame)\(", read(f)):
+            if f not in OWN and re.search(r"new (?:FleetMap|MapFrame|PageMap|PlaceMap)\(", read(f)):
                 self.assertIn(f, listed, f"{f} shows a map: add it to its service's place in catalog/map-places.v1.json")
         for s in listed:
             self.assertTrue(os.path.isfile(os.path.join(ROOT, s)), s)

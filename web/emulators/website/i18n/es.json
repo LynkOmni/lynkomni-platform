@@ -1034,7 +1034,7 @@
   "ws_vf_lead": "Pegue un enlace, un correo, un mensaje o un código de LynkOmni. Es gratis y sin cuenta.",
   "ws_vf_link_look_alike": "Esta dirección imita a LynkOmni. No la abra ni escriba nada allí.",
   "ws_vf_link_ours": "Esta dirección es de LynkOmni.",
-  "ws_vf_link_outside": "Esta dirección no es de LynkOmni. Ábrela solo si confía en quien la envió.",
+  "ws_vf_link_outside": "Esta dirección no es de LynkOmni. Ábrala solo si confía en quien la envió.",
   "ws_vf_link_unsafe": "No es una dirección web segura. No la abra.",
   "ws_vf_nav": "¿Es real?",
   "ws_vf_nothing": "En este texto no hay enlace, correo ni código. Pegue el mensaje entero.",

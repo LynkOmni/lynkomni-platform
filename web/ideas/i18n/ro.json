@@ -82,7 +82,7 @@
   "fk_text_hint": "La ce v-ar ajuta?",
   "fk_title": "În câteva cuvinte",
   "fk_title_hint": "O masă să poată împărți nota",
-  "fk_too_many": "E mult deodată. Încearcă din nou peste o oră.",
+  "fk_too_many": "E mult deodată. Încercați din nou peste o oră.",
   "fk_vote": "Votați",
   "fk_voted": "Votat",
   "fk_votes": "Voturi: {n}",

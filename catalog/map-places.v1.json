@@ -7,7 +7,7 @@
   "names": [
    "MapFrame"
   ],
-  "built": false,
+  "built": true,
   "session": "E",
   "what": "One frame round ts/src/mapui.ts, taken out of LynkMap's own screen (ts/src/mapview.ts), with every setting of every_map in it; a service hands in only its marks, ways, areas and its own settings. LynkMap's own screen uses the same frame, so the two can never differ."
  },
@@ -135,7 +135,10 @@
     "units",
     "offline"
    ],
-   "state": "due"
+   "state": "due",
+   "screens": [
+    "ts/src/traceview.ts"
+   ]
   },
   "guard-map": {
    "service": "lynkguard",
@@ -174,7 +177,8 @@
    ],
    "state": "due",
    "screens": [
-    "ts/src/forecastview.ts"
+    "ts/src/forecastview.ts",
+    "ts/src/serviceview.ts"
    ]
   },
   "stock-map": {
@@ -185,7 +189,10 @@
     "groups",
     "route"
    ],
-   "state": "due"
+   "state": "due",
+   "screens": [
+    "ts/src/stockview.ts"
+   ]
   },
   "stat-map": {
    "service": "lynkstat",
@@ -225,7 +232,10 @@
     "groups",
     "heat"
    ],
-   "state": "due"
+   "state": "due",
+   "screens": [
+    "ts/src/feedview.ts"
+   ]
   },
   "attend-map": {
    "service": "lynkattend",
