@@ -10575,6 +10575,396 @@
    "report": "ts/test/johnny_hom.test.ts; project doc claude/lynkomni-lynkbooking-hom-tasks.md"
   },
   {
+   "id": "BUS-01",
+   "title": "A seat sold in three parts of a 14-stop road: no overlap and no gap that could have been sold",
+   "does": "A seat sold in three parts of a 14-stop road: no overlap and no gap that could have been sold",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-02",
+   "title": "Eighteen sellers and four seats, two of them without a network: four tickets stand, the rest are helped",
+   "does": "Eighteen sellers and four seats, two of them without a network: four tickets stand, the rest are helped",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-03",
+   "title": "A holiday rush: a fair order anyone can work out again, and nothing for machines",
+   "does": "A holiday rush: a fair order anyone can work out again, and nothing for machines",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-04",
+   "title": "A bus breaks down with 47 on board and 9 waiting, and the new one has 45 seats: a rule anyone can read",
+   "does": "A bus breaks down with 47 on board and 9 waiting, and the new one has 45 seats: a rule anyone can read",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-05",
+   "title": "53 seats become 49: the last four who booked move, and get what the rule says",
+   "does": "53 seats become 49: the last four who booked move, and get what the rule says",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-06",
+   "title": "A border bus with 12 nations: papers named before paying, the same list on both sides",
+   "does": "A border bus with 12 nations: papers named before paying, the same list on both sides",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-07",
+   "title": "Fares rise by 8% at midnight: sold tickets and running holds keep their price",
+   "does": "Fares rise by 8% at midnight: sold tickets and running holds keep their price",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-08",
+   "title": "A mother, a baby on her lap, two children, and a father abroad who pays",
+   "does": "A mother, a baby on her lap, two children, and a father abroad who pays",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-09",
+   "title": "Nine hours without a network: every ticket checked once, copies refused",
+   "does": "Nine hours without a network: every ticket checked once, copies refused",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-10",
+   "title": "A stop closed by a flood: all 63 are told and choose",
+   "does": "A stop closed by a flood: all 63 are told and choose",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-11",
+   "title": "120 buses of 8 owners settled the same night",
+   "does": "120 buses of 8 owners settled the same night",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-12",
+   "title": "Six people without a ticket: the gap is shown and nobody is accused",
+   "does": "Six people without a ticket: the gap is shown and nobody is accused",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-13",
+   "title": "The first bus is late: with one ticket the next seat is free, with two it is not owed",
+   "does": "The first bus is late: with one ticket the next seat is free, with two it is not owed",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-14",
+   "title": "A night bus over midnight and a clock change: the right date and hour everywhere",
+   "does": "A night bus over midnight and a clock change: the right date and hour everywhere",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-15",
+   "title": "A school contract: 1,200 pupils, one bill, passes for their own lines and days",
+   "does": "A school contract: 1,200 pupils, one bill, passes for their own lines and days",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-16",
+   "title": "Two bags free, seven more, a motorbike and a fridge: the bus is never overloaded",
+   "does": "Two bags free, seven more, a motorbike and a fridge: the bus is never overloaded",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-17",
+   "title": "A bag lost between three buses: who had it last, and a claim with a second person",
+   "does": "A bag lost between three buses: who had it last, and a claim with a second person",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-18",
+   "title": "A wheelchair user keeps the lift: a bus without one is refused before the change",
+   "does": "A wheelchair user keeps the lift: a bus without one is refused before the change",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-19",
+   "title": "Seats for women: by law never open to men, by choice only half an hour before",
+   "does": "Seats for women: by law never open to men, by choice only half an hour before",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-20",
+   "title": "A strike stops 210 trips: other companies' seats go first to those who must travel today",
+   "does": "A strike stops 210 trips: other companies' seats go first to those who must travel today",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-21",
+   "title": "One pass, two brothers, two buses, one without a network: one trip each and never below nothing",
+   "does": "One pass, two brothers, two buses, one without a network: one trip each and never below nothing",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-22",
+   "title": "A pilgrimage: 85 buses from 19 towns, every group whole",
+   "does": "A pilgrimage: 85 buses from 19 towns, every group whole",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-23",
+   "title": "Two companies take each other's tickets: the month settled to the cent",
+   "does": "Two companies take each other's tickets: the month settled to the cent",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-24",
+   "title": "A traveller dies on the way: care, no message ever, the rest of the fare to whoever paid",
+   "does": "A traveller dies on the way: care, no message ever, the rest of the fare to whoever paid",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-25",
+   "title": "The police ask for one record: only that one, with a paper and a second person",
+   "does": "The police ask for one record: only that one, with a paper and a second person",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-26",
+   "title": "A bus leaves 20 minutes early: 14 people left behind are named and made whole",
+   "does": "A bus leaves 20 minutes early: 14 people left behind are named and made whole",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-27",
+   "title": "A basic phone loses the network and tries twice more: one seat, one payment",
+   "does": "A basic phone loses the network and tries twice more: one seat, one payment",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-28",
+   "title": "Season, day, seat, age, early booking and a code on one ticket: rounded once",
+   "does": "Season, day, seat, age, early booking and a code on one ticket: rounded once",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-29",
+   "title": "Two half-empty buses made one, or refused with the reason",
+   "does": "Two half-empty buses made one, or refused with the reason",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
+   "id": "BUS-30",
+   "title": "A year of tickets agrees with the partner's statement, and one wrong line is named",
+   "does": "A year of tickets agrees with the partner's statement, and one wrong line is named",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
+  },
+  {
    "id": "STK-03",
    "title": "Supplier account",
    "does": "A supplier uploads its catalogue for an agreement, ships an order in parts and turns it into invoices, and two suppliers bid in a live reverse auction that ends in an award; first on LynkStock alone, then joined with LynkAcc's incoming bills",

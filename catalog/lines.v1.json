@@ -1,0 +1,20 @@
+{
+ "version": 1,
+ "agreed": "2026-12-25",
+ "blueprint": "64.12.12",
+ "rule": "Buses, coaches, trains and boats that run a line with stops, on LynkBooking. A seat is sold for a stretch between two stops, never twice on any part of it. The operator sets its own fares and rules, and each is shown before paying. Nothing is called booked before it is paid or agreed, a ticket opens a door once, and a person decides about people.",
+ "roles": {"set_up": ["owner", "manager"], "desk": ["owner", "manager", "desk"], "crew": ["owner", "manager", "desk", "staff"], "decide": ["owner", "manager"]},
+ "seat_kinds": ["normal", "women", "wheelchair"],
+ "states": {"order": ["held", "confirmed", "released"], "ticket": ["live", "boarded", "cancelled", "moved"]},
+ "ages": {"lap_under": 2, "child_under": 12, "senior_from": 65, "rule": "The operator may set other ages. A baby on a lap needs an adult of the same booking and takes no seat."},
+ "seat": {"rule": "Of the seats that are free for the whole stretch, the one with the least empty time around it is given, so long stretches stay free for long trips. Someone who asks for a place for a wheelchair gets one or a clear no."},
+ "women": {"kinds": ["law", "choice"], "release_min": 30, "rule": "A seat for women is never sold to a man. Where it is the operator's own choice, the ones still free open to everyone 30 minutes before leaving; where it is the law, never."},
+ "swap": {"order": ["needs", "with_children", "on_board", "booked_first"], "rule": "When a smaller bus comes, places are given in this order: people with a special need and those with them, people with children, people already on board, then whoever booked first. People of one booking stay together. Everyone else gets the next free trip at no cost, or all their money back, and what the operator's rule promises on top."},
+ "rush": {"accounts_per_device": 4, "human_ms": 800, "rule": "Everyone who came before the sale opened is put in an order drawn by lot that anyone can work out again; after that, first come, first served. Many accounts on one device, or answers faster than a person can give, wait for a person to look."},
+ "bags": {"kinds": ["bag", "big", "bicycle", "motorbike", "goods"], "steps": ["taken", "loaded", "moved", "unloaded", "given"], "rule": "What is free and what costs is the operator's own list. The weight on board is checked on every part of the way."},
+ "care": {"rule": "When a traveller dies, every message to them stops at once and for good, the part not travelled is paid back to whoever paid, and the luggage waits for the family."},
+ "ask": {"rule": "An office that asks about a passenger gets one record, only with its paper, only after a second person said yes, and the access is written down."},
+ "door": {"answers": ["ok", "used", "other_trip", "wrong_stop", "stopped", "not_valid"], "early_min": 60},
+ "crew": {"rule": "Hours at the wheel follow the operator's own limit, and a change that breaks it is refused."},
+ "gap": {"rule": "Seats counted, tickets checked and cash handed in are put side by side. A difference is shown for a person to look at and never called theft."}
+}

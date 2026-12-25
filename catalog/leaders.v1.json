@@ -1768,6 +1768,34 @@
      "lynkomni": "Night limits by year or any 365 days, and a ban sorted home by home with every coming guest moved or named",
      "built": true,
      "where": "ts/src/homelive.ts (ts/test/johnny_hom.test.ts)"
+    },
+    {
+     "id": "line_segments",
+     "leader": "Seats sold per stretch on some lines, managed by each operator's own system",
+     "lynkomni": "One seat sold for many stretches with the best fit, a longer trip never lost to a short one that fits elsewhere, and two sellers never on the same part",
+     "built": true,
+     "where": "ts/src/linelive.ts (ts/test/johnny_bus.test.ts)"
+    },
+    {
+     "id": "line_change",
+     "leader": "Rebooking after a cancelled trip",
+     "lynkomni": "A smaller bus filled by a rule anyone can read, a lift never taken away, a closed stop, a strike and a missed connection each with a free next seat or the money back",
+     "built": true,
+     "where": "ts/src/linelive.ts (ts/test/johnny_bus.test.ts)"
+    },
+    {
+     "id": "line_rush",
+     "leader": "Waiting rooms on busy days",
+     "lynkomni": "A fair order drawn by lot that anyone can work out again, with machines set aside for a person to look at",
+     "built": true,
+     "where": "ts/src/linelive.ts (ts/test/johnny_bus.test.ts)"
+    },
+    {
+     "id": "line_office",
+     "leader": "Reports for the operator",
+     "lynkomni": "The night's settlement for every owner of a bus, counted people beside tickets and cash without accusing, companies that take each other's tickets settled to the cent, luggage hand by hand, school contracts and big groups",
+     "built": true,
+     "where": "ts/src/lineops.ts (ts/test/johnny_bus.test.ts)"
     }
    ],
    "tasks_target": 20,
@@ -1870,7 +1898,37 @@
     "HOM-26",
     "HOM-27",
     "HOM-29",
-    "HOM-30"
+    "HOM-30",
+    "BUS-01",
+    "BUS-02",
+    "BUS-03",
+    "BUS-04",
+    "BUS-05",
+    "BUS-06",
+    "BUS-07",
+    "BUS-08",
+    "BUS-09",
+    "BUS-10",
+    "BUS-11",
+    "BUS-12",
+    "BUS-13",
+    "BUS-14",
+    "BUS-15",
+    "BUS-16",
+    "BUS-17",
+    "BUS-18",
+    "BUS-19",
+    "BUS-20",
+    "BUS-21",
+    "BUS-22",
+    "BUS-23",
+    "BUS-24",
+    "BUS-25",
+    "BUS-26",
+    "BUS-27",
+    "BUS-28",
+    "BUS-29",
+    "BUS-30"
    ],
    "status": "building",
    "compared": "2026-12-24"
