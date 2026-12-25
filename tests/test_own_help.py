@@ -94,7 +94,7 @@ class OwnHelpTest(unittest.TestCase):
         own = {"name": "By team", "split": "team", "figures": ["tickets"], "every": "week", "to": ["ama"]}; self.assertEqual(self.do("ama", "set_report", "", own, ok=False)["why"], "plan")
         self.k.tier = lambda business: "max"; self.do("ama", "set_report", "", own); told = []; self.p.notifier.notify = lambda kid, person, event, now, **x: told.append((kid, person, event, x)); self.ask(text="Secret words")
         mon = MON + 6 * 86400; self.assertEqual(self.k.send_reports("kivu", mon - 60), []); self.k.desks.clear(); self.assertEqual(len(self.k.send_reports("kivu", mon)), 1); self.k.desks.clear(); self.assertEqual(self.k.send_reports("kivu", mon + 60), [])
-        self.assertEqual([x[:2] for x in told], [("own_help_report", "ama")]); self.assertNotIn("Secret", json.dumps(told)); self.assertNotIn("By team", self.log()); self.assertEqual(self.k.send_reports("kivu", mon + 7 * 86400), [])        # nobody asked anything the week after
+        self.assertEqual([x[:2] for x in told], [("own_help_received", "jean"), ("own_help_report", "ama")]); self.assertNotIn("Secret", json.dumps(told)); self.assertNotIn("By team", self.log()); self.assertEqual(self.k.send_reports("kivu", mon + 7 * 86400), [])        # nobody asked anything the week after
         self.assertEqual(self.k.rows("kivu", "ama", "team", MON - 1, MON + 86400)[0]["tickets"], 1); self.assertIsNone(self.k.rows("kivu", "kofi", "team", MON - 1, MON + 86400)); self.assertIsNone(self.k.forecast("kivu", "ama", mon)); self.assertEqual(self.k.advice("kivu", "ama", mon), [])
 
     def test_only_people_who_come_in_through_the_company_work_at_the_desk_and_who_leaves_is_out_at_once(self):

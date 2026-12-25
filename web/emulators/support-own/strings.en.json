@@ -443,5 +443,7 @@
  "sow_trial": "Try Pro for {n} days",
  "sow_trial_rule": "Free, once for each business. After that you are back on your own plan and nothing is deleted.",
  "ohw_lead": "What your team lead wrote",
- "olv_p_layout": "Layout"
+ "olv_p_layout": "Layout",
+ "olv_mail": "Email",
+ "olv_mail_title": "We have your request"
 }

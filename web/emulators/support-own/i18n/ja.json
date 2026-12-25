@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
+ "source_sha256": "f038a07f54ea63fe494d053bc2cfa3fd482c1514ab495c95579d8726afa49080",
  "texts": {
   "gw_slug": "ウェブアドレス",
   "ohl_read": "読みました",
@@ -240,6 +240,8 @@
   "olv_legal_hint": "会社番号 123456",
   "olv_links": "リンク（1行に1つ）",
   "olv_listen": "聞く",
+  "olv_mail": "メール",
+  "olv_mail_title": "お問い合わせを受け付けました",
   "olv_medium": "中",
   "olv_message": "メッセージの色",
   "olv_must": "回答必須",

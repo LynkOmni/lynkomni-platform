@@ -17,6 +17,28 @@ class OwnLookTest(unittest.TestCase):
     def save(self, at=MON, brand="main", **x):
         w = self.now(brand); w["look"].update(x.pop("look", {})); w["more"].update(x); return self.k.save("kivu", "ama", w, at)
     def page(self, page="/", at=MON, **x): return self.k.page("kivu", page=page, now=at, **x)
+    def test_a_ticket_email_is_in_the_business_own_name_and_look_by_plan(self):
+        from core import emails as E
+        from services import emails as S
+        door = S.SandboxEmailDoor(); desk = S.EmailDesk(door, lambda person: {"to": f"{person}@example.com"}, about=self.h.letter); self.p.notifier.sender = desk
+        def mail(kind, tier, **x):
+            self.plan(tier); self.save(**x) if x else None; self.h.about[("jean", kind)] = ("kivu", r["id"]); self.assertEqual(desk.send("jean", kind, "en"), "sent"); m = door.sent[-1][1]
+            return m, next(p for p in m.walk() if p.get_content_type() == "text/html").get_content()
+        r = self.h.ask("kivu", "jean", "Jean", "My secret parcel is lost", "en", brand="main", now=MON); self.assertTrue(r["ok"], r)
+        self.assertEqual([m["Subject"] for _, m in door.sent], ["We have your request"]); first = door.sent[0][1]; name = self.now()["look"]["name"]
+        self.assertIn(f"{name} via LynkOmni", str(first["From"])); self.assertNotIn("secret parcel", first.as_string()); self.assertIn("never", first.get_body(("plain",)).get_content().lower())
+        self.assertNotIn('class="own"', mail("own_help_received", "free")[1])
+        w = mail("own_help_answered", "plus", look={"colour": "#ffee00", "powered": False}, words={**self.now()["more"]["words"], "solved": {"en": "Karibu again soon"}})
+        self.assertEqual(w[0]["Subject"], f"{name} answered your request"); self.assertIn('class="own"', w[1]); self.assertNotIn("All rights reserved", w[1]); self.assertNotIn("cid:mark", w[1])
+        self.assertIn("Karibu again soon", mail("own_help_solved", "plus")[1]); self.assertEqual(desk.send("jean", "own_help_solved", "en"), "sent")
+        self.assertEqual(E.compose("own_help_answered", "en", 2026, business="N" * 50)["Subject"], "N" * 29 + "… answered your request")
+        self.assertEqual(self.h.letter("eve", "own_help_answered", "en"), {})
+    def test_a_customer_hears_once_until_they_write_again(self):
+        told = lambda: [k for _, _, k, _ in self.p.notifier.sender.sent if k.startswith("own_help_")]
+        r = self.h.ask("kivu", "jean", "Jean", "Hello", "en", brand="main", now=MON)
+        for n in range(3): self.assertTrue(self.h.say("kivu", "ama", r["id"], f"line {n}", 99, now=MON + n)["ok"])
+        self.assertEqual(told(), ["own_help_received", "own_help_answered"])
+        self.assertNotIn("line 1", str(self.p.notifier.lines))
 
     def test_the_shared_examples_are_fresh(self):
         with open(V.OUT, encoding="utf-8") as f: self.assertEqual(f.read(), V.text(), "run python3 tools/own_look_vectors.py")

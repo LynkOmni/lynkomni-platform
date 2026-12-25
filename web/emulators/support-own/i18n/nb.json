@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
+ "source_sha256": "f038a07f54ea63fe494d053bc2cfa3fd482c1514ab495c95579d8726afa49080",
  "texts": {
   "gw_slug": "Nettadresse",
   "ohl_read": "Jeg har lest den",
@@ -240,6 +240,8 @@
   "olv_legal_hint": "Organisasjonsnummer 123456",
   "olv_links": "Lenker, én per linje",
   "olv_listen": "Lytt",
+  "olv_mail": "E-post",
+  "olv_mail_title": "Vi har fått forespørselen din",
   "olv_medium": "Middels",
   "olv_message": "Farge på meldinger",
   "olv_must": "Må besvares",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
+ "source_sha256": "f038a07f54ea63fe494d053bc2cfa3fd482c1514ab495c95579d8726afa49080",
  "texts": {
   "gw_slug": "Web adresi",
   "ohl_read": "Okudum",
@@ -240,6 +240,8 @@
   "olv_legal_hint": "Şirket numarası 123456",
   "olv_links": "Bağlantılar, her satıra bir tane",
   "olv_listen": "Dinle",
+  "olv_mail": "E-posta",
+  "olv_mail_title": "Talebiniz bize ulaştı",
   "olv_medium": "Orta",
   "olv_message": "Mesaj rengi",
   "olv_must": "Yanıt zorunlu",

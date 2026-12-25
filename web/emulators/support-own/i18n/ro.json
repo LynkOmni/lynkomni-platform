@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
+ "source_sha256": "f038a07f54ea63fe494d053bc2cfa3fd482c1514ab495c95579d8726afa49080",
  "texts": {
   "gw_slug": "Adresa web",
   "ohl_read": "L-am citit",
@@ -240,6 +240,8 @@
   "olv_legal_hint": "Număr de firmă 123456",
   "olv_links": "Linkuri, câte unul pe rând",
   "olv_listen": "Ascultați",
+  "olv_mail": "E-mail",
+  "olv_mail_title": "Am primit cererea dumneavoastră",
   "olv_medium": "Mediu",
   "olv_message": "Culoarea mesajelor",
   "olv_must": "Răspuns obligatoriu",

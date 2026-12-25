@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
+ "source_sha256": "f038a07f54ea63fe494d053bc2cfa3fd482c1514ab495c95579d8726afa49080",
  "texts": {
   "gw_slug": "نشانی وب",
   "ohl_read": "خواندم",
@@ -240,6 +240,8 @@
   "olv_legal_hint": "شمارهٔ شرکت 123456",
   "olv_links": "پیوندها، هر سطر یکی",
   "olv_listen": "گوش دهید",
+  "olv_mail": "ایمیل",
+  "olv_mail_title": "درخواستتان به ما رسید",
   "olv_medium": "متوسط",
   "olv_message": "رنگ پیام‌ها",
   "olv_must": "پاسخ لازم است",

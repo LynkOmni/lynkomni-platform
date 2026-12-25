@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
+ "source_sha256": "f038a07f54ea63fe494d053bc2cfa3fd482c1514ab495c95579d8726afa49080",
  "texts": {
   "gw_slug": "የድር አድራሻ",
   "ohl_read": "አንብቤዋለሁ",
@@ -240,6 +240,8 @@
   "olv_legal_hint": "የድርጅት ቁጥር 123456",
   "olv_links": "አገናኞች፣ በእያንዳንዱ መስመር አንድ",
   "olv_listen": "አዳምጥ",
+  "olv_mail": "ኢሜይል",
+  "olv_mail_title": "ጥያቄዎ ደርሶናል",
   "olv_medium": "መካከለኛ",
   "olv_message": "የመልእክት ቀለም",
   "olv_must": "መመለስ አለበት",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
+ "source_sha256": "f038a07f54ea63fe494d053bc2cfa3fd482c1514ab495c95579d8726afa49080",
  "texts": {
   "gw_slug": "웹 주소",
   "ohl_read": "읽었습니다",
@@ -240,6 +240,8 @@
   "olv_legal_hint": "사업자 번호 123456",
   "olv_links": "링크, 한 줄에 하나씩",
   "olv_listen": "듣기",
+  "olv_mail": "이메일",
+  "olv_mail_title": "요청을 접수했습니다",
   "olv_medium": "중간",
   "olv_message": "메시지 색상",
   "olv_must": "필수 답변",

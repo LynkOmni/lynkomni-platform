@@ -7,7 +7,7 @@ refused because of a plan; a business that leaves takes everything with it, and 
 import json
 import time
 
-from core import support_plan as SP
+from core import own_look as OL, support_plan as SP
 from core.chat import mask
 from core.own_help import R, OwnHelp, no, way
 from services.contact_centre import cleared
@@ -24,7 +24,7 @@ MOVES = ("remove_person", "set_person", "set_role", "set_own_role", "pass_on", "
 
 class OwnHelpDesks:
     def __init__(s, p, code_words=()):
-        s.p, s.db, s.words, s.signed, s.desks, s.last = p, p.c.store.db, tuple(code_words), (), {}, {}
+        s.p, s.db, s.words, s.signed, s.desks, s.last, s.about = p, p.c.store.db, tuple(code_words), (), {}, {}, {}
         s.clock = time.time
         s.db.execute("create table if not exists own_help(business text primary key, ref text)"); s.db.execute("create table if not exists own_help_trial(business text primary key, until real)")
         s.db.execute("create table if not exists own_help_tickets(business text, ticket text, n int, ref text, primary key(business, ticket))"); s.db.execute("create table if not exists own_help_in(business text, person text, until real, primary key(business, person))"); s.db.execute("create table if not exists own_help_refs(ref text primary key, business text)"); s.db.commit()
@@ -90,13 +90,17 @@ class OwnHelpDesks:
         r = getattr(d, step)(by, *args, at)
         if r["ok"]:
             if step in MOVES: d.assign(at)
+            for t in ([d.find(args[0])] if step == "solve" else [d.find(args[0]), *(t for t in d.tickets if t["main"] == args[0])] if step == "answer_all" else []):
+                if t["step"] == "solved" and t["solved"] == at: s._tell(business, t, "solved", now)
             s._keep(business, step, s._number(d, args[0]) if args else s._number(d, r.get("id")), now, step in ("remove_kind", "go_live", "take_back"))
         return r
 
     def say(s, business, by, ticket, text, read, origin=None, now=None):
         s._inside(business, by, now)
         d, at = s._desk(business), minute(time.time() if now is None else now); had = origin in d.seen; r = d.say(by, ticket, text, at, read, origin)
-        if r["ok"] and not had: s._keep(business, "answered", s._number(d, ticket), now)
+        if r["ok"] and not had:
+            s._keep(business, "answered", s._number(d, ticket), now); t = d.find(ticket)
+            if t["messages"][-1]["from"] == "helper": s._tell(business, t, "answered", now)
         return r
     def review(s, business, by, ticket, good, text="", now=None):
         s._inside(business, by, now)
@@ -163,6 +167,20 @@ class OwnHelpDesks:
         if x is None: raise PermissionError("only an owner takes the desk's data, and with the stricter rule only after a second person said yes")
         s._keep(business, "data_taken", "", now); L = s.p.own_look.of(business, now); return {**x, "look": L.state()["now"] if L else []}
 
+    # ---- telling the customer, in the business's own name (message kinds own_help_received, own_help_answered, own_help_solved)
+    def _tell(s, business, t, what, now):
+        """Once for each step, by the person's own ways; an answer only until they write again, so ten lines from a helper are one message. Never with a word of the ticket."""
+        if t["way"] == "api" or not t["customer"] or ":" in t["customer"]: return None                        # an app tells its own customers; a forgotten person hears nothing
+        kind, n = f"own_help_{what}", sum(m["from"] == "customer" for m in t["messages"]); s.about[(t["customer"], kind)] = (business, t["id"])
+        return s.p.notifier.notify(kind, t["customer"], f"{kind}:{t['ref']}:{n}", time.time() if now is None else now, record=t["ref"], lang=t["lang"], country=t.get("country"), business=business)
+    def letter(s, person, kind, lang):
+        """What the email about a ticket adds to the one template: the business's look, its own words for the moment, the number and the way to its page. Read for the one email and never kept."""
+        at = s.about.get((person, kind)); d = s.of(at[0]) if at else None; t = d.find(at[1]) if d else None
+        if not t or t["customer"] != person: return {}
+        look, L = s.p.own_look.letter(at[0], t["brand"]), s.p.own_look.of(at[0]); words = L.now[t["brand"]]["more"]["words"] if look else {}
+        says = OL.say(words.get({"own_help_received": "waiting", "own_help_solved": "solved"}.get(kind)), lang); link = s.p.own_look._ours(at[0], t["brand"]) if look else None
+        return {"record": t["ref"], "lines": [says] if says else [], **({"business": look["name"], "look": look} if look else {}), **({"link": link} if link else {})}
+
     # ---- files on a ticket, sent and checked by the one attachment engine (services/attachments.py); the conversation is the ticket's number
     def of_ticket(s, ref):
         """(business, ticket) of a ticket's public number, or None."""
@@ -181,7 +199,9 @@ class OwnHelpDesks:
         """Said only by the check, or by a lead's decision on a held file. A question to the sender leaves it waiting."""
         t = s.of_ticket(ref)
         if not t or state not in ("safe", "warned", "held", "refused"): return
-        if s.of(t[0]).checked(t[1]["id"], file, state, minute(time.time() if now is None else now))["ok"]: s._keep(t[0], f"file_{state}", ref, now)
+        if s.of(t[0]).checked(t[1]["id"], file, state, minute(time.time() if now is None else now))["ok"]:
+            s._keep(t[0], f"file_{state}", ref, now)
+            if state in ("safe", "warned") and any(m.get("file", {}).get("id") == file and m["from"] == "helper" for m in t[1]["messages"]): s._tell(t[0], t[1], "answered", now)
 
     # ---- its customers
     def ask(s, business, customer, name, text, lang, how="chat", brand=None, kind=None, origin=None, now=None, country=None):
@@ -189,7 +209,7 @@ class OwnHelpDesks:
         bad = way(s.tier(business), how, s.signed)
         if bad: return no(bad)
         d, at = s._desk(business), minute(time.time() if now is None else now); had = len(d.tickets); r = d.open(customer, name, how, text, lang, at, brand, kind, origin, country=country or s._country(customer))
-        if r["ok"] and len(d.tickets) > had: d.assign(at); s._keep(business, "opened", s._number(d, r["id"]), now)
+        if r["ok"] and len(d.tickets) > had: d.assign(at); s._keep(business, "opened", s._number(d, r["id"]), now); s._tell(business, d.find(r["id"]), "received", now)
         return {**r, "promise": d.find(r["id"])["promise"] * 60} if r["ok"] else r
     def _country(s, person): r = s.p.account.db.execute("select country from acct_signup where person=?", (person,)).fetchone() if isinstance(person, str) else None; return r[0] if r and r[0] else None
     def first_note(s, business, ticket, text, now=None):

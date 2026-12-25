@@ -4,12 +4,14 @@ business saved and never from what a browser says.
 
 Rules kept here: only a person who may set the desk up changes the look; what an app sends is built again by core/own_look.py `whole`; the
 words, contacts and links live in the vault, and the log hears only which step was taken; a visitor is only a short mark, counted once."""
+import io
 import json
 import secrets
 import time
 import uuid
 
 from core import bizcal, cart, own_look as O
+from services import images
 
 minute = lambda t: int(t // 60)
 HOST = "shop.lynkomni.com"
@@ -93,6 +95,22 @@ class OwnLooks:
         for x in own: s.p.images.remove(business, x)
         if own: s._keep(business, "logo_removed", now)
         return bool(own)
+
+    # ---- the emails a customer gets about a ticket, in the business's own look (core/emails.py compose look)
+    def letter(s, business, brand="main", now=None):
+        """Free: the name. Plus: the logo and the readable colours too. Pro: the head of the page's own layout. Who is behind a brand is always said."""
+        L = s.of(business, now)
+        if not L or brand not in L.now: return None
+        w, tier = L.now[brand], L.tier; look, more = w["look"], w["more"]; own = tier != "free"; pic = s.logo(business, brand) if own else None
+        c = {m: {k: O.colours(look, more, m)["main"][k] for k in ("fill", "on")} for m in ("light", "dark")} if own else None; main = L.now["main"]["look"]["name"] if "main" in L.now else look["name"]
+        return {"name": look["name"], "logo": s._png(pic) if pic else None, "colours": c, "head": O.P["layouts"][more.get("layout", 0)]["head"] if tier in ("pro", "max") else "bar",
+                "foot": [x for r in O.foot(look["name"], more, "") if r["part"] != "name" for x in r["text"]] + ([main] if main != look["name"] else []), "powered": look["powered"]}
+    def _png(s, picture):
+        """The logo as a PNG: many mail programs draw nothing else."""
+        from PIL import Image
+        sizes = images.BR.KINDS["logo"]["sizes"]; data = s.p.images.store.get(f"{picture}/{sizes[-1]}")
+        if not data: return None
+        im = Image.open(io.BytesIO(data)).convert("RGBA"); im.thumbnail((320, 80)); out = io.BytesIO(); im.save(out, "PNG"); return out.getvalue()
 
     # ---- the public address (catalog/addresses.v1.json): shop.lynkomni.com/{username}/help, and /help/{brand} for each other brand
     def _handle(s, business): r = s.p.business.db.execute("select username from biz where lynkoid=?", (business,)).fetchone(); return r[0] if r and r[0] else None

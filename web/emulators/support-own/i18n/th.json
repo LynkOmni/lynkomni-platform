@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
+ "source_sha256": "f038a07f54ea63fe494d053bc2cfa3fd482c1514ab495c95579d8726afa49080",
  "texts": {
   "gw_slug": "ที่อยู่เว็บ",
   "ohl_read": "ฉันอ่านแล้ว",
@@ -240,6 +240,8 @@
   "olv_legal_hint": "เลขบริษัท 123456",
   "olv_links": "ลิงก์ บรรทัดละหนึ่งรายการ",
   "olv_listen": "ฟังเสียง",
+  "olv_mail": "อีเมล",
+  "olv_mail_title": "เราได้รับคำขอของคุณแล้ว",
   "olv_medium": "กลาง",
   "olv_message": "สีของข้อความ",
   "olv_must": "ต้องตอบ",

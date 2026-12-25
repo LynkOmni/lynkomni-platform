@@ -81,5 +81,8 @@
  "em_app_unused": "An app you no longer use ends soon",
  "em_elsewhere_asked_too_often": "Another app keeps asking you to sign in",
  "em_app_leaving": "An app you sign in to will stop using LynkOmni",
- "em_own_help_report": "A help desk report you planned is ready"
+ "em_own_help_report": "A help desk report you planned is ready",
+ "em_own_help_received": "We have your request",
+ "em_own_help_answered": "{name} answered your request",
+ "em_own_help_solved": "Your request is solved"
 }

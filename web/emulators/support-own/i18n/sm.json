@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
+ "source_sha256": "f038a07f54ea63fe494d053bc2cfa3fd482c1514ab495c95579d8726afa49080",
  "texts": {
   "gw_slug": "Tuatusi o le upega",
   "ohl_read": "Ua ou faitauina",
@@ -240,6 +240,8 @@
   "olv_legal_hint": "Numera o le kamupani 123456",
   "olv_links": "Sootaga, taʻitasi i le laina",
   "olv_listen": "Faʻalogo",
+  "olv_mail": "Imeli",
+  "olv_mail_title": "Ua matou maua lau talosaga",
   "olv_medium": "Feololo",
   "olv_message": "Lanu o feʻau",
   "olv_must": "E tatau ona tali",

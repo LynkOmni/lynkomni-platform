@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
+ "source_sha256": "f038a07f54ea63fe494d053bc2cfa3fd482c1514ab495c95579d8726afa49080",
  "texts": {
   "gw_slug": "ویب پتا",
   "ohl_read": "میں نے پڑھ لیا",
@@ -240,6 +240,8 @@
   "olv_legal_hint": "کمپنی نمبر 123456",
   "olv_links": "لنکس، ہر سطر میں ایک",
   "olv_listen": "سنیں",
+  "olv_mail": "ای میل",
+  "olv_mail_title": "ہمیں آپ کی درخواست مل گئی",
   "olv_medium": "درمیانہ",
   "olv_message": "پیغامات کا رنگ",
   "olv_must": "جواب ضروری ہے",

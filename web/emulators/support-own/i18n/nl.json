@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
+ "source_sha256": "f038a07f54ea63fe494d053bc2cfa3fd482c1514ab495c95579d8726afa49080",
  "texts": {
   "gw_slug": "Webadres",
   "ohl_read": "Ik heb het gelezen",
@@ -240,6 +240,8 @@
   "olv_legal_hint": "Bedrijfsnummer 123456",
   "olv_links": "Links, één per regel",
   "olv_listen": "Beluisteren",
+  "olv_mail": "E-mail",
+  "olv_mail_title": "We hebben uw verzoek",
   "olv_medium": "Middel",
   "olv_message": "Kleur van berichten",
   "olv_must": "Antwoord verplicht",

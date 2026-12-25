@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
+ "source_sha256": "f038a07f54ea63fe494d053bc2cfa3fd482c1514ab495c95579d8726afa49080",
  "texts": {
   "gw_slug": "Ikheli lewebhu",
   "ohl_read": "Ngiyifundile",
@@ -240,6 +240,8 @@
   "olv_legal_hint": "Inombolo yenkampani 123456",
   "olv_links": "Izixhumanisi, esisodwa emgqeni ngamunye",
   "olv_listen": "Lalela",
+  "olv_mail": "I-imeyili",
+  "olv_mail_title": "Sisitholile isicelo sakho",
   "olv_medium": "Okuphakathi",
   "olv_message": "Umbala wemilayezo",
   "olv_must": "Kumele kuphendulwe",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
+ "source_sha256": "f038a07f54ea63fe494d053bc2cfa3fd482c1514ab495c95579d8726afa49080",
  "texts": {
   "gw_slug": "Alamat web",
   "ohl_read": "Saya sudah membacanya",
@@ -240,6 +240,8 @@
   "olv_legal_hint": "Nomor perusahaan 123456",
   "olv_links": "Tautan, satu per baris",
   "olv_listen": "Dengarkan",
+  "olv_mail": "Email",
+  "olv_mail_title": "Permintaan Anda kami terima",
   "olv_medium": "Sedang",
   "olv_message": "Warna pesan",
   "olv_must": "Wajib dijawab",

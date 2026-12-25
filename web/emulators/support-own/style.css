@@ -161,3 +161,5 @@
 .owp-rate { display: flex; flex-wrap: wrap; gap: 6px; } .owp-rate button { inline-size: 44px; block-size: 44px; display: grid; place-items: center; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--olv-line); cursor: pointer; } .owp-rate svg { inline-size: 30px; block-size: 30px; }
 .owp button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
 .owp .ch-msgs { min-height: 260px; }
+/* the email a customer gets, as it will look */
+.olv-mail .sow-bar { border-block-end: 0; border-radius: var(--radius-card); margin: 12px 12px 0; } .olv-mail-t, .olv-mail-x { padding-inline: 24px; } .olv-mail-t { font: 700 18px/1.35 var(--font-heading); } .olv-plain .sow-bar { background: none; color: var(--text-primary); }

@@ -39,7 +39,8 @@ class EmailDesk:
     """profile(person) gives what the vault and the account hold for one email: to, word, year and any lines; it is read for the
     one email and never kept. other is the sender of the other channels."""
 
-    def __init__(self, door, profile, other=None, on_tell=None, today=None, stopped=None):
+    def __init__(self, door, profile, other=None, on_tell=None, today=None, stopped=None, about=None):
+        self.about = about or (lambda person, kind, lang: {})      # what one message adds of its own, such as a business's look (services/own_help.py letter)
         self.stopped = stopped or (lambda address: False)          # services/message_care.py: addresses whose emails came back
         self.door, self.profile, self.other, self.on_tell = door, profile, other, on_tell
         self.today = today or (lambda: dt.datetime.now(dt.timezone.utc).date())
@@ -68,7 +69,7 @@ class EmailDesk:
         if self.stopped(who["to"]):
             return self._held(kind, "came_back")
         try:
-            message = E.compose(kind, lang, self.today().year, **who)
+            message = E.compose(kind, lang, self.today().year, **{**who, **(self.about(person, kind, lang) or {})})
         except ValueError:
             return self._held(kind, "not_ready")
         if not self.door.deliver(message, stream):

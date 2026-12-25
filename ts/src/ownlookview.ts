@@ -106,6 +106,12 @@ export function olvPreviewHtml(L: OlvLook, look: SpLook, m: OlMore, mode: Mode, 
     ${m.questions.filter((q) => !q.after).map((q) => `<p class="olv-ask" dir="auto">${L.esc(olvLang(q.ask, L.lang))}</p>`).join("")}<p class="sow-who">${look.assistant ? `<strong dir="auto">${L.esc(look.assistant)}</strong> · ` : ""}${L.esc(L.t("sow_np"))}</p>
     <div class="olv-feet">${f.map((x) => x.text.map((y) => `<p class="sow-foot"><bdi>${L.esc(y.replace(/^https:\/\//, ""))}</bdi></p>`).join("")).join("")}<p class="sow-foot">${L.esc(L.t("sow_behind", { name: business }))}</p>${look.powered ? `<p class="sow-foot">${L.esc(L.t("sow_powered_by"))}</p>` : ""}</div><div class="olv-place olv-${m.chat.side}">${olvButtonHtml(L, m)}</div></div>`;
 }
+/** The email a customer gets about a ticket, as it will look: the name on every plan, the logo and colours from Plus, the page's own head from Pro (services/own_look.py letter). */
+export function olvMailHtml(L: OlvLook, st: OlvState, look: SpLook, mode: Mode, business: string, logo = ""): string {
+  const m = st.more, c = olColours(look, m, mode); if (!c) return ""; const name = look.name || business, own = st.tier !== "free", head = st.tier === "pro" || st.tier === "max" ? olvLay(m).head : "bar", waits = olWord(m, "waiting", L.lang);
+  return `<div class="olv-pv olv-mail ${mode} olv-head-${head}${own ? "" : " olv-plain"}" data-names="off" style="--sow-fill:${c.main.fill};--sow-on:${c.main.on};--olv-second:${c.main.fill}"><div class="sow-bar">${own ? olvLogo(name, logo) : ""}<strong dir="auto">${L.esc(name)}</strong></div>
+    <p class="olv-mail-t">${L.esc(L.t("olv_mail_title"))}</p>${waits ? `<p class="olv-mail-x" dir="auto">${L.esc(waits)}</p>` : ""}<div class="olv-feet">${olFooter(name, m, "").filter((x) => x.part !== "name").map((x) => x.text.map((y) => `<p class="sow-foot"><bdi>${L.esc(y.replace(/^https:\/\//, ""))}</bdi></p>`).join("")).join("")}${name !== business ? `<p class="sow-foot" dir="auto">${L.esc(business)}</p>` : ""}${look.powered ? `<p class="sow-foot">${L.esc(L.t("sow_powered_by"))}</p>` : ""}</div></div>`;
+}
 /** One press; the look and the rest change together when a ready look is taken. Null: not this part's. */
 export function olvAct(L: OlvLook, st: OlvState, look: SpLook, act: string): { look?: SpLook; listen?: number; /** A version that is kept; the host tells the looks. */ keep?: { id: string; version: "a" | "b" } } | null {
   const [area, what = "", a = ""] = act.split(":"), m = st.more, n = Number(a); if (area !== "olv") return null;

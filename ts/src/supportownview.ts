@@ -14,7 +14,7 @@ import type { OlMore, OlNow } from "./ownlook.js";
 import { uploadHtml } from "./placeholder.js";
 import { avatarHtml, markedPictureHtml, pictureProblemsHtml, pictureRulesHtml } from "./brandview.js";
 import type { PicProblem } from "./brandview.js";
-import { OLV_PARTS, olvAct, olvBadHtml, olvCodeHtml, olvInput, olvPartHtml, olvPreviewHtml } from "./ownlookview.js";
+import { OLV_PARTS, olvAct, olvBadHtml, olvCodeHtml, olvInput, olvMailHtml, olvPartHtml, olvPreviewHtml } from "./ownlookview.js";
 import type { OlvState } from "./ownlookview.js";
 import { sortedOptions } from "./menuorder.js";
 import { noticeHtml } from "./errorbox.js";
@@ -90,7 +90,7 @@ function sowLookHtml(L: SowView, st: SowState): string {
   return `${st.done && same ? noticeHtml(L.t, { level: "success", text: L.t("sow_saved") }) : ""}${bad}${sowBrandHtml(L, st)}<label class="sup-field" for="olvPart"><span>${L.esc(L.t("olv_part"))}</span><select id="olvPart" data-in="olv:part">${sortedOptions(part, L.lang).rest.map((o) => `<option value="${o.value}"${o.value === V.part ? " selected" : ""}>${L.esc(o.label)}</option>`).join("")}</select></label>
     <section class="sup-card"><h2>${L.esc(L.t(`olv_p_${V.part}`))}</h2>${V.part === "main" ? main : olvPartHtml(L, V, n)}${V.part === "code" ? olvCodeHtml(L, n, V.more, st.page) : ""}<div class="sup-btns">${sowBtn(L, "sow:save", "sow_save", "sup-primary")}${st.looks.canUndo(n.brand) ? sowBtn(L, "sow:undo", "sow_undo") : ""}</div></section>${V.part === "main" ? sowLogoHtml(L, st) + sowSiteHtml(L, st) : ""}
     <section class="sup-card"><label class="sup-field" for="olvDay"><span>${L.esc(L.t("olv_plan"))}</span><input type="text" dir="ltr" autocomplete="off" id="olvDay" data-in="olv:day" value="${L.esc(V.day)}" placeholder="2027-12-25"></label>${V.planned === "bad" ? noticeHtml(L.t, { level: "error", text: L.t("olv_e_time"), fix: { label: L.t("olv_plan"), focus: "olvDay" } }) : V.planned ? noticeHtml(L.t, { level: "success", text: L.t("olv_planned", { date: L.day ? L.day(V.planned) : V.planned }) }) : ""}<div class="sup-btns">${sowBtn(L, "sow:plan", "olv_plan_b")}</div></section>
-    <section class="sup-card"><h2>${L.esc(L.t("sow_preview"))}</h2><div class="sup-btns" role="group" aria-label="${L.esc(L.t("sow_preview"))}">${(["light", "dark"] as const).map((m) => sowBtn(L, `sow:mode:${m}`, `sow_${m}`, "", ` aria-pressed="${st.mode === m}"`)).join("")}</div>${olvPreviewHtml(L, n, V.more, st.mode, st.business, st.hours, sowMoment(V), st.logos.get(n.brand)?.src)}</section>`;
+    <section class="sup-card"><h2>${L.esc(L.t("sow_preview"))}</h2><div class="sup-btns" role="group" aria-label="${L.esc(L.t("sow_preview"))}">${(["light", "dark"] as const).map((m) => sowBtn(L, `sow:mode:${m}`, `sow_${m}`, "", ` aria-pressed="${st.mode === m}"`)).join("")}</div>${olvPreviewHtml(L, n, V.more, st.mode, st.business, st.hours, sowMoment(V), st.logos.get(n.brand)?.src)}<h3>${L.esc(L.t("olv_mail"))}</h3>${olvMailHtml(L, V, n, st.mode, st.business, st.logos.get(n.brand)?.src)}</section>`;
 }
 function sowPlanHtml(L: SowView, st: SowState): string {
   const { t, esc, num } = L, M = spMonth(st.tier, st.used.tickets_a_month ?? 0), mx = (tier: SpTier, id: SpLimit): string => { const v = spLimit(tier, id); return v === null ? t("sow_nolimit") : num(v); };

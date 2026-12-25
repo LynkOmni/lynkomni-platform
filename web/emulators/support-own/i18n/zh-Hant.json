@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
+ "source_sha256": "f038a07f54ea63fe494d053bc2cfa3fd482c1514ab495c95579d8726afa49080",
  "texts": {
   "gw_slug": "網址",
   "ohl_read": "我已閱讀",
@@ -240,6 +240,8 @@
   "olv_legal_hint": "公司編號 123456",
   "olv_links": "連結，每行一個",
   "olv_listen": "試聽",
+  "olv_mail": "電子郵件",
+  "olv_mail_title": "我們已收到您的請求",
   "olv_medium": "中",
   "olv_message": "訊息顏色",
   "olv_must": "必須回答",

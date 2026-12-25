@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
+ "source_sha256": "f038a07f54ea63fe494d053bc2cfa3fd482c1514ab495c95579d8726afa49080",
  "texts": {
   "gw_slug": "Endereço web",
   "ohl_read": "Já li",
@@ -240,6 +240,8 @@
   "olv_legal_hint": "Número de empresa 123456",
   "olv_links": "Ligações, uma em cada linha",
   "olv_listen": "Ouvir",
+  "olv_mail": "E-mail",
+  "olv_mail_title": "Recebemos o seu pedido",
   "olv_medium": "Médio",
   "olv_message": "Cor das mensagens",
   "olv_must": "Resposta obrigatória",

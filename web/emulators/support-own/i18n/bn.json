@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
+ "source_sha256": "f038a07f54ea63fe494d053bc2cfa3fd482c1514ab495c95579d8726afa49080",
  "texts": {
   "gw_slug": "ওয়েব ঠিকানা",
   "ohl_read": "আমি পড়েছি",
@@ -240,6 +240,8 @@
   "olv_legal_hint": "কোম্পানি নম্বর 123456",
   "olv_links": "লিংক, প্রতি লাইনে একটি",
   "olv_listen": "শুনুন",
+  "olv_mail": "ইমেইল",
+  "olv_mail_title": "আমরা আপনার অনুরোধ পেয়েছি",
   "olv_medium": "মাঝারি",
   "olv_message": "বার্তার রং",
   "olv_must": "উত্তর দিতেই হবে",

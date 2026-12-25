@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
+ "source_sha256": "f038a07f54ea63fe494d053bc2cfa3fd482c1514ab495c95579d8726afa49080",
  "texts": {
   "gw_slug": "عنوان الويب",
   "ohl_read": "قرأتها",
@@ -240,6 +240,8 @@
   "olv_legal_hint": "رقم الشركة 123456",
   "olv_links": "الروابط، رابط في كل سطر",
   "olv_listen": "استمع",
+  "olv_mail": "البريد الإلكتروني",
+  "olv_mail_title": "وصلنا طلبك",
   "olv_medium": "متوسط",
   "olv_message": "لون الرسائل",
   "olv_must": "الإجابة مطلوبة",

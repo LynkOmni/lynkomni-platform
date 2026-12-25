@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "8b0be95f3cb4653363b67ce983ae0994547502970aa9c0de6f3e9a39031a1789",
+ "source_sha256": "f038a07f54ea63fe494d053bc2cfa3fd482c1514ab495c95579d8726afa49080",
  "texts": {
   "gw_slug": "Webbadress",
   "ohl_read": "Jag har läst den",
@@ -240,6 +240,8 @@
   "olv_legal_hint": "Företagsnummer 123456",
   "olv_links": "Länkar, en per rad",
   "olv_listen": "Lyssna",
+  "olv_mail": "E-post",
+  "olv_mail_title": "Vi har fått ditt ärende",
   "olv_medium": "Mellan",
   "olv_message": "Meddelandefärg",
   "olv_must": "Måste besvaras",
