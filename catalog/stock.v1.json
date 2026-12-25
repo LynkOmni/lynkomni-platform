@@ -37,6 +37,14 @@
   "kinds": ["warehouse", "store", "van", "consignment"],
   "rule": "A warehouse has a code, a name and its zones and bins. A bin is optional; where a warehouse has bins, putaway and moves between bins change no value."
  },
+ "outside": {
+  "rule": "A warehouse run by another company holds the business's goods (SERVICES UPDATE 67.3). Only the partner's own answer, written by the cloud, connects it, says what arrived, what left and what is there. Its report never changes stock by itself: a difference opens a count that an owner or manager approves. A report is taken once and an older one never replaces a newer one; what is old is shown as old, never as today's. More than was sent or ordered is never booked: it waits for a person. The operator's bill is checked against what truly came in, went out and was stored. The business pays the operator; LynkOmni never does.",
+  "states": ["asked", "live", "refused", "ended"],
+  "orders": ["asked", "sent", "part_sent", "refused"],
+  "old_after_s": 129600,
+  "bill_tolerance_bp": 100,
+  "partner": "svc_outside_warehouses"
+ },
  "transfers": {
   "states": ["shipped", "part_received", "received", "closed"],
   "account": "1210",
