@@ -39,10 +39,11 @@ JOBS = [
     *(("How many, and what do they cost?", DOCS, "business_computer", None, ['{"asks":[{"ask":"how many","kind":"number"},{"ask":"the cost","kind":"number"}]}', READ] + [json.dumps({"sum": s}) for s in ss])
       for ss in (("F1 - F2", "F1 - F2", "F1 - F2", "F1-F2", "F1 - F2", "-F2 + F1"), ("F1 - F2", "F1 - F2", "F1 - F2", "F1", "F1", "F1"), ("F1", "F1", "F1", "F1 * F2 / F2", "F1 * F2 / F2", "F1 * F2 / F2"))),
     *(("How many RWF for 300 dollars?", [{"name": "Board", "text": "US dollar: we buy at 1,395 RWF and sell at 1,450 RWF. A fee of 2,000 RWF."}], "business_computer", None,
-       [PLAN1, '{"facts":[{"name":"buying","value":"1,395","passage":1},{"name":"selling","value":"1,450","passage":1},{"name":"fee","value":"2,000","passage":1}]}'] + [json.dumps({"sum": s, "unit": "RWF"})] * 3 + sides)
-      for s, sides in (("F1 * 300 - F3", ['{"list_side":"buys","price":"1,395 RWF"}', 'Notes.\n{"price":1395}']), ("F2 * 300 - F3", ['{"price":"1,450"}', '{"price":"1,395"}']), ("1395 * 300 - F3", ['{"price":""}', '{"price":"1,395"}']),
-                       ("F1 * 300 - F3", ['{"price":"1,395"}', "nonsense"]), ("F1 * 300 - F3", ['{"price":"9,999"}', '{"price":"1,395"}']))),
-    ("Combien ?", [{"name": "Tableau", "text": "Nous ACHETONS à 605 et vendons à 625."}], "business_computer", None, [PLAN1, '{"facts":[]}'] + ['{"sum":"F1 * 2"}'] * 3 + ['{"price":"605"}'] * 2),
+       [PLAN1, '{"facts":[{"name":"buying","value":"1,395","passage":1},{"name":"selling","value":"1,450","passage":1},{"name":"fee","value":"2,000","passage":1}]}'] + sides + [json.dumps({"sum": s, "unit": "RWF"})] * 3)
+      for s, sides in (("F1 * 300 - F3", ['{"gives":"300 dollars","gets":"RWF"}', 'Notes.\n{"gives":"US dollar","gets":"money"}']), ("F2 * 300 - F3", ['{"gives":"dollars","gets":"RWF"}'] * 2), ("1395 * 300 - F3", ['{"gives":"","gets":""}', '{"gives":"dollar","gets":"francs"}']),
+                       ("F1 * 300 - F3", ['{"gives":"dollar","gets":""}', "nonsense"]), ("F1 * 300 - F3", ['{"gives":"RWF","gets":"dollars"}', '{"gives":"dollars","gets":"RWF"}']), ("F2 * 300", ['{"gives":"RWF","gets":"dollars"}'] * 2), ("F2 * 300", ['{"gives":"gloves","gets":"masks"}'] * 2))),
+    ("Combien ?", [{"name": "Tableau", "text": "Nous ACHETONS le dollar à 605 et le vendons à 625.\nPound: we buy at 0.92 EUR for 1 USD; sell at 7."}], "business_computer", None, [PLAN1, '{"facts":[]}'] + ['{"gives":"dollars","gets":"FCFA"}'] * 2 + ['{"sum":"F1 * 2"}'] * 3),
+    ("How much more?", DOCS, "business_computer", None, [PLAN1, READ] + ['{"sum":"F2 - F1"}'] * 2),
     ("How many?", [{"name": "a", "text": "Busy buyers: 5. Sellers: 5."}, {"name": "b", "text": "Resell 6, overbuy 7."}], "business_computer", None, [PLAN1, '{"facts":[]}'] + ['{"sum":"F1"}'] * 3),
     ("STOP", DOCS, "lynkomni_server", "crux_100", [PLAN, READ, M]),
 ]

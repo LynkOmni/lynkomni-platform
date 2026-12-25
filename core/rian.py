@@ -326,12 +326,17 @@ def ask_model(job):
     if job["state"] == "reading":
         return _say("read", 0, job, passages=_show(_open(job)[job["read_to"]:job["read_to"] + D["chunk_passages"]]))
     a = next(a for a in job["asks"] if a["outcome"] is None)
-    if a.get("sides") is not None:
-        return dict(_say("side", len(a["sides"]), job, ask=a["ask"], passages=_show(_near(job, a))), careful=len(a["sides"]) > 0)
+    two = a["kind"] == "number" and bool(_two_prices(job, a))
+    if two and len(a.get("sides", [])) < D["sides"]:
+        n = len(a.get("sides", []))
+        return dict(_say("side", n, job, ask=a["ask"], passages=_show(_near(job, a))), careful=n > 0)
     if a["kind"] == "number":
         facts = "\n".join(f"F{i + 1} = {f['value']} ({f['name']}, passage {f['passage']})" for i, f in enumerate(job["facts"])) or "(none)"
         p = _say("sum", len(a["tries"]), job, ask=a["ask"], facts=facts, passages=_show(_near(job, a)))
-        return dict(p, user=p["user"] + RIAN["prompts"]["two_prices"]) if _two_prices(job, a) else p
+        if two:
+            known = _agreed_prices(a)
+            p["user"] += RIAN["prompts"]["counts"].replace("{{prices}}", " and ".join(known)) if known else RIAN["prompts"]["two_prices"]
+        return p
     return _say("words", len(a["tries"]), job, ask=a["ask"], passages=_show(_near(job, a)))
 
 
@@ -373,13 +378,12 @@ def take(job, reply, ms=0):
         else:
             a["tries"].append(_try_sum(job, r) if a["kind"] == "number" else _try_words(job, r))
             _settle(a)
-            if a["outcome"] == "answered" and a["kind"] == "number" and _two_prices(job, a):
-                a.update(outcome=None, sides=[])                             # the sum agreed; now ask by itself which of the two prices counts
+            if a["outcome"] == "answered" and a.get("sides") and not _right_prices(job, a):
+                a.update(outcome="unsure", why="rate_side")
         _twice(job, a)
         if job["kept"] and a["kind"] == "number" and a["outcome"] in ("unsure", "not_in_documents"):
             job.update(kept=False, state="reading", read_to=0)              # the kept figures were not enough: read again for this question
             a.update(outcome=None, why=None, tries=[])
-            a.pop("sides", None)
     if job["calls"] >= D["calls_max"] or job["place"] == "lynkomni_server" and job["ms"] >= RIAN["selling"]["server_seconds_max"] * 1000:
         job["asks"] = job["asks"] or [{"ask": job["question"], "kind": "words", "tries": [], "outcome": None}]
         for a in job["asks"]:
@@ -463,7 +467,7 @@ def _try_sum(job, r):
     if not s.strip():
         return {"key": "missing" if str(r.get("missing", "")).strip() else "bad"}
     v = None if _bare_percent(job, s) else work_out(s, known, _standing(job))
-    return {"key": f"{v.numerator}/{v.denominator}", "sum": s.strip(), "unit": _unit(job, r)} if v is not None else {"key": "bad"}
+    return {"key": f"{v.numerator}/{v.denominator}", "sum": s.strip(), "unit": _unit(job, r)} if v is not None and v >= 0 else {"key": "bad"}
 
 
 def _try_words(job, r):
@@ -513,26 +517,62 @@ def _settle(a):
         a.update(outcome="unsure", why="tries_differ")
 
 
+def _things(text):
+    """The words that name a thing, without endings: "240 euros" and "Euro:" share euro."""
+    return {w.lower() for w in re.findall(r"[^\W\d_]{3,}", text) if len(w) > 3 or w.isupper()}   # a short word counts only as a code (USD)
+
+
+def _shares(one, other):
+    return any(a == b or len(min(a, b, key=len)) >= 4 and abs(len(a) - len(b)) <= 2 and (a.startswith(b) or b.startswith(a)) for a in one for b in other)
+
+
+def _price_lines(job, a):
+    """Each line that holds a buying and a selling price: (its words without the prices' units, buying price, selling price). A price is the
+    first number after its word."""
+    out = []
+    for p in _two_prices(job, a):
+        for line in re.split(r"\n|(?<=[.;])\s", p["text"]):
+            t, found, units = line.lower(), [], set()
+            for words in (D["buy_words"], D["sell_words"]):
+                at = min((m.end() for w in words for m in re.finditer(r"(?<!\w)" + re.escape(w), t)), default=None)
+                m = _NUM.search(digits(line), at) if at is not None else None
+                v = number(m.group().rstrip(".,'’"), job["decimal"]) if m else None
+                found.append(v)
+                if m:
+                    units |= _things(" ".join(line[m.end():].split()[:1]))
+            if None not in found and found[0] != found[1]:
+                out.append(({w for w in _things(line) if w not in units and not any(w.startswith(x) for x in D["buy_words"] + D["sell_words"])}, *found))
+    return out
+
+
 def _side(job, a, r):
-    """One reply on which of two prices counts. The answer stays only when every reply names a price the sum uses, or says the question is
-    not about handing over or taking the priced thing; a price that is not in the documents counts as an objection."""
-    t = r.get("price")
-    if t is None or not isinstance(t, (str, int, float)):
+    """One reply on what the customer gives and gets. Whoever wrote the list buys what the customer gives and sells what the customer gets,
+    so LynkOmni itself knows which prices belong in the sum: [] when nothing changes hands, None when the reply names nothing of the list."""
+    a.setdefault("sides", [])
+    gives, gets = (_things(r[k]) if isinstance(r.get(k), str) else None for k in ("gives", "gets"))
+    if gives is None or gets is None:
         a["sides"].append(None)
-    elif not str(t).strip():
-        a["sides"].append("")
+    elif not gives and not gets:
+        a["sides"].append([])
     else:
-        v = _one_number(str(t), job["decimal"])
-        a["sides"].append(_plain(v) if v is not None and any(v in numbers_in(p["text"], job["decimal"]) for p in _two_prices(job, a)) else None)
-    if len(a["sides"]) < D["sides"]:
-        return
+        lines = _price_lines(job, a)
+        a["sides"].append([_plain(v) for v in dict.fromkeys([b for w, b, _ in lines if _shares(gives, w)] + [s for w, _, s in lines if _shares(gets, w)])] or None)
+
+
+def _agreed_prices(a):
+    """The prices every reply leads to, or [] while they differ or none does."""
+    s = a.get("sides", [])
+    return s[0] if len(s) >= D["sides"] and s[0] and all(x == s[0] for x in s) else []
+
+
+def _right_prices(job, a):
+    """Whether the agreed sum uses every price that each reply leads to."""
     count = _score(a)[0]
     best = max(count, key=lambda k: count[k])
     used = set()
     for s in (t["sum"] for t in a["tries"] if t["key"] == best):
         used |= {job["facts"][int(x) - 1]["value"] for x in re.findall(r"F([0-9]+)", s)} | {_plain(Fraction(x)) for x in re.findall(r"(?<![A-Z0-9.])[0-9]+(?:\.[0-9]+)?", s)}
-    ok = all(s is not None and (not s or s in used) for s in a["sides"])
-    a.update(outcome="answered" if ok else "unsure", why=None if ok else "rate_side")
+    return all(s is not None and set(s) <= used for s in a["sides"])
 
 
 def _twice(job, a):
