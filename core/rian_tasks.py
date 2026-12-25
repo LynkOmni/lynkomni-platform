@@ -69,12 +69,12 @@ def tomorrow_stock(items, sales, today):
 
 
 def week_summary(sales, costs, today):
-    """sales and costs: [{"day", "amount", "currency"}]. The last seven full days beside the seven before."""
+    """sales and costs: [{"day", "amount", "currency"}], an amount below nothing where money went back. The last seven full days beside the seven before."""
     now, out, skipped = _day(today), {}, 0
     for kind, rows in (("sales", sales), ("costs", costs)):
         for s in rows:
             d = _day(s.get("day"))
-            if d is None or not _whole(s.get("amount")) or not s.get("currency"):
+            if d is None or not isinstance(s.get("amount"), int) or isinstance(s["amount"], bool) or not s.get("currency"):
                 skipped += 1
                 continue
             back = now - d
@@ -90,8 +90,8 @@ def week_summary(sales, costs, today):
     for r in out.values():
         days = r.pop("days")
         r["left"] = r["sales"] - r["costs"]
-        r["change_bp"] = _half_away(10000 * (r["sales"] - r["before"]), r["before"]) if r["before"] else None
-        r["best"] = max(sorted(days), key=lambda k: days[k]) if any(days.values()) else None
+        r["change_bp"] = _half_away(10000 * (r["sales"] - r["before"]), r["before"]) if r["before"] > 0 else None
+        r["best"] = max(sorted(days), key=lambda k: days[k]) if any(v > 0 for v in days.values()) else None
     return {"weeks": [out[k] for k in sorted(out)], "left_out": skipped}
 
 

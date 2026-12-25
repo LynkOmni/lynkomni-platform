@@ -49,12 +49,12 @@ export interface RtWeek { currency: string; sales: number; costs: number; before
 export function rtWeekSummary(sales: readonly RtAmount[], costs: readonly RtAmount[], today: string): { weeks: RtWeek[]; left_out: number } {
   const now = rtDay(today)!, out = new Map<string, RtWeek>(), best = new Map<string, Map<string, number>>(); let left_out = 0;
   for (const [sold, rows] of [[true, sales], [false, costs]] as const) for (const s of rows) {
-    const d = rtDay(s.day); if (d === null || !rtWhole(s.amount) || !s.currency) { left_out++; continue; } const back = now - d; if (back < 1 || back > 14) continue;
+    const d = rtDay(s.day); if (d === null || !Number.isSafeInteger(s.amount) || !s.currency) { left_out++; continue; } const back = now - d; if (back < 1 || back > 14) continue;
     const r = out.get(s.currency) ?? { currency: s.currency, sales: 0, costs: 0, before: 0, costs_before: 0, left: 0, change_bp: null, best: null }, m = best.get(s.currency) ?? new Map<string, number>(); out.set(s.currency, r); best.set(s.currency, m);
     if (back > 7) { if (sold) r.before += s.amount; else r.costs_before += s.amount; } else if (sold) { r.sales += s.amount; m.set(s.day, (m.get(s.day) ?? 0) + s.amount); } else r.costs += s.amount;
   }
   for (const r of out.values()) {
-    r.left = r.sales - r.costs; r.change_bp = r.before ? rtHalfAway(10000 * (r.sales - r.before), r.before) : null;
+    r.left = r.sales - r.costs; r.change_bp = r.before > 0 ? rtHalfAway(10000 * (r.sales - r.before), r.before) : null;
     let top = 0; for (const [day, n] of [...best.get(r.currency)!].sort((a, b) => rtText(a[0], b[0]))) if (n > top) { top = n; r.best = day; }
   }
   return { weeks: [...out.values()].sort((a, b) => rtText(a.currency, b.currency)), left_out };

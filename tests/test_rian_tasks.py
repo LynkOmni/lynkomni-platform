@@ -37,6 +37,10 @@ class Tasks(unittest.TestCase):
         self.assertEqual(w["USD"]["left"], -50)
         self.assertIsNone(w["USD"]["change_bp"])
 
+    def test_money_that_went_back(self):
+        w = T.week_summary([{"day": "2026-12-24", "amount": 900, "currency": "RWF"}, {"day": "2026-12-23", "amount": -50, "currency": "RWF"}, {"day": "2026-12-17", "amount": -7, "currency": "RWF"}], [], "2026-12-25")["weeks"][0]
+        self.assertEqual((w["sales"], w["before"], w["change_bp"], w["best"]), (850, -7, None, "2026-12-24"))   # no percent from a week below nothing
+
     def test_bookings_rent_and_price(self):
         b = T.tomorrow_bookings(*V.CASES["tomorrow_bookings"][0])
         self.assertEqual([x["id"] for x in b["rows"] if x["clash"]], ["a", "b"])

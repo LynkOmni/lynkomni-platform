@@ -23,6 +23,9 @@ test("the tasks read the business's own invoices, stock and prices once it has a
   const { OfficeView } = await import("../src/officeview.js"), { NAV } = await import("../src/navigation.generated.js");
   const v = new OfficeView({ t: (k: string) => k, money: String, icon: () => "", chip: (x: string) => x, nav: NAV, role: "owner", user: "u-owner", today: "2026-12-25", taxBp: () => 0 } as never), read = (): RkRecords => (v as unknown as { chatRecords: () => RkRecords }).chatRecords();
   assert.deepEqual(read(), {});
+  const post = (date: string, lines: [string, number, number][], kind = "manual"): void => void v.acc.books.entries.push({ id: `${date}${lines[0]![1]}`, no: 1, date, kind, ref: "", lines, by: "u-owner", approvedBy: null, reverses: null, reversedBy: null, party: "", due: "" });
+  post("2026-12-24", [["1000", 118000, 0], ["4000", 0, 100000], ["2100", 0, 18000]]); post("2026-12-23", [["4050", 10000, 0], ["1000", 0, 10000]]); post("2026-12-22", [["6000", 30000, 0], ["1000", 0, 30000]]); post("2026-12-15", [["1000", 60000, 0], ["4000", 0, 60000]]); post("2026-12-20", [["1000", 5000, 0], ["4510", 0, 5000]]); post("2026-12-24", [["4000", 7, 0], ["3050", 0, 7]], "adj_year_end");
+  const w = new RkTask(host(read()), "week_summary"); assert.match(text(w.html()), /Sales 90000 (\w+) The week before: 60000 \1 · \+50% · Best day: 2026-12-24 Costs 30000 .* What is left 60000/);   // 100,000 less 10,000 given back; tax and interest are not sales
   const S = v.sales.stock; assert.ok(S.addItem("RICE", "Rice").ok); if (!S.warehouses.length) assert.ok(S.addWarehouse("W1", "Shop").ok); const wh = S.warehouses[0]!.code;
   assert.ok(S.receive({ sku: "RICE", wh, qty: 40000, unitCost: 24000, ref: "r", day: "2026-12-01" }).ok);
   for (const [day, qty] of [["2026-12-05", 9000], ["2026-12-12", 12000], ["2026-12-19", 10000]] as const) assert.ok(S.sell({ sku: "RICE", wh, qty, ref: day, day }).ok);

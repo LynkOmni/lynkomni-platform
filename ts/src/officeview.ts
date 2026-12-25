@@ -63,6 +63,7 @@ import { AG_PAGES, AgView } from "./agentview.js";
 import { RianDemo } from "./riandemo.js";
 import type { RoCtx } from "./riandemo.js";
 import type { RkRecords } from "./riantaskview.js";
+import { RIAN_TASKS } from "./riantasks.generated.js";
 import { ivAddDays } from "./invlive.js";
 import { RD_PAGES, RdView } from "./readview.js";
 import type { LivePay } from "./paylive.js";
@@ -291,11 +292,19 @@ export class OfficeView {
   /** A page the office asks the host to open next (read once). */
   /** A page a LynkAcc dashboard figure or saved view asks to open. */
   private glJump: string | null = null;
-  /** What LynkAssist's one-tap tasks read from this page's own records, once the business has any: invoices past their day (LynkInv), stock
+  /** What LynkAssist's one-tap tasks read from this page's own records, once the business has any: invoices past their day (LynkInv), sales and costs by day (LynkAcc), stock
    *  with what each weekday sold (LynkStock), and prices beside what the stock cost. The rest stays a sample, and the page says so. */
   private chatRecords(): RkRecords {
     const L = this.inv.L, S = this.sales.stock, today = this.c.today, out: RkRecords = {};
     if (L.invoices.some((i) => i.issued)) out.invoices = L.queue(today).map((q) => ({ id: q.no, customer: L.customers.find((c) => c.id === q.customer)?.name ?? "", due: ivAddDays(today, -q.days), left: q.open, currency: q.currency, held: q.disputed ? "dispute" as const : null }));
+    const B = this.acc.books;
+    if (B.entries.length) {
+      const chart = B.chart(), parent = new Map(B.own.map((o) => [o.code, o.parent])), sales = new Map<string, number>(), costs = new Map<string, number>(), sold = new Set<string>(RIAN_TASKS.week_summary.sales_accounts), from = ivAddDays(today, -14), cur = B.gl.entity.currency;
+      for (const e of B.entries) if (e.date >= from && e.date < today && e.kind !== "adj_year_end" && B.inLedger(e)) for (const [code, debit, credit] of e.lines) {
+        if (sold.has(parent.get(code) ?? code)) sales.set(e.date, (sales.get(e.date) ?? 0) + credit - debit); else if (chart[code]?.type === "expense") costs.set(e.date, (costs.get(e.date) ?? 0) + debit - credit);
+      }
+      const rows = (m: Map<string, number>): { day: string; amount: number; currency: string }[] => [...m].map(([day, amount]) => ({ day, amount, currency: cur })); out.sales = rows(sales); out.costs = rows(costs);
+    }
     if (S.items.length) {
       const there = new Map<string, { qty: number; value: number }>(); for (const l of S.stockList()) { const h = there.get(l.sku) ?? { qty: 0, value: 0 }; there.set(l.sku, { qty: h.qty + l.onHand, value: h.value + l.value }); }
       out.items = S.items.map((i) => ({ id: i.sku, name: i.name, on_hand: there.get(i.sku)?.qty ?? 0 }));
