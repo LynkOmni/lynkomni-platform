@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-08HiA9AxRgOxfmL019BuoyAVanjosAdMNqzp9C9nRDw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-xMx+0BOOhKcB7Y1UZ1YHV/jpGmYLTgdSz3RGu2cEpvE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMap</title>
 <meta name="description" content="Interactive emulator of LynkMap on a person's own phone, tablet or computer: look anywhere in the world, find a way, be guided with no internet, follow what moves and see the plans.">
@@ -10310,6 +10310,11 @@ function mpDraw(g, city, c, style, o = {}, font = "Inter, sans-serif", world = n
         if (q)
             taken.push([q.x - 14, q.y - 36, q.x + 14, q.y + 4]);
     }
+    const over = (o.marks ?? []).flatMap((m) => { const q = e.at(m); return q ? [q] : []; });
+    for (const q of over)
+        taken.push([q.x - 20, q.y - 20, q.x + 20, q.y + 20]);
+    if (o.credit === "edge")
+        taken.push([c.w - 250, c.h - 22, c.w, c.h]);
     g.textAlign = "center";
     g.textAlign = "center";
     for (const s of scenes)
@@ -10343,11 +10348,11 @@ function mpDraw(g, city, c, style, o = {}, font = "Inter, sans-serif", world = n
                 g.stroke();
             }
             ink(13);
-            const w = g.measureText(l.name).width;
-            if (!free([q.x + 6, q.y - 9, q.x + 10 + w, q.y + 9]))
+            const w = g.measureText(l.name).width, spots = over.some((m) => Math.hypot(m.x - q.x, m.y - q.y) < 28) ? [[24, 0], [-w - 24, 0], [-w / 2, 32], [-w / 2, -32]] : [[7.8, 0]], at = spots.find(([x, y]) => free([q.x + x - 1.8, q.y + y - 9, q.x + x + 2.2 + w, q.y + y + 9]));
+            if (!at)
                 continue;
-            g.strokeText(l.name, q.x + 7.8, q.y);
-            g.fillText(l.name, q.x + 7.8, q.y);
+            g.strokeText(l.name, q.x + at[0], q.y + at[1]);
+            g.fillText(l.name, q.x + at[0], q.y + at[1]);
             names.push(l.name);
         }
     g.textAlign = "center";
@@ -10580,7 +10585,7 @@ function mpDraw(g, city, c, style, o = {}, font = "Inter, sans-serif", world = n
         g.lineWidth = 3;
         g.strokeStyle = P.halo;
         g.fillStyle = P.txt;
-        const cx = c.w - 6, cy = c.h - Math.max(4, pad.bottom + (pad.bottom ? -14 : 4));
+        const cx = c.w - 6, cy = c.h - (o.credit === "edge" ? 6 : Math.max(4, pad.bottom + (pad.bottom ? -14 : 4)));
         g.strokeText(MAP_REG.credit, cx, cy);
         g.fillText(MAP_REG.credit, cx, cy);
     }
@@ -12504,7 +12509,7 @@ class MapMore {
         if (!c)
             return "";
         const lines = [["1", 0, 2, 5000, 240], ["2", 2, 3, 3000, 180], ["3", 1, 2, 4000, 300]], d = new Intl.NumberFormat(this.h.locale(), { style: "currency", currency: c }), digits = d.resolvedOptions().maximumFractionDigits ?? 2;
-        return `<p class="mp-sub">${this.X("mp_b_s")}</p>${lines.map(([id, a, b, fare, wait]) => { const rides = [-2, -1, 0, 0, 1, 2].map((k, i) => ({ line: id, from: S[a].name, to: S[b].name, fare: fare + k * 500, currency: c, wait_s: wait + k * 30, ride_s: 900, by: `r${i}` })), u = mpUsual(rides, id, S[a].name, S[b].name, c); return this.row(this.h.t("mp_ab", { a: S[a].name, b: S[b].name }), this.h.t("mp_b_fare", { price: d.format(u.fare / 10 ** digits), time: this.h.long(u.wait_s) })); }).join("")}`;
+        return `<p class="mp-sub">${this.X("mp_b_s")}</p>${lines.map(([id, a, b, fare, wait]) => { const rides = [-2, -1, 0, 0, 1, 2].map((k, i) => ({ line: id, from: S[a].name, to: S[b].name, fare: fare + k * 500, currency: c, wait_s: wait + k * 30, ride_s: 900, by: `r${i}` })), u = mpUsual(rides, id, S[a].name, S[b].name, c); return this.row(this.h.t("mp_ab", { a: S[a].name, b: S[b].name }), this.h.t("mp_b_fare", { price: d.format(u.fare / 10 ** digits), time: this.h.long(u.wait_s) }) + ((m) => (m ? ` ${m.text}` : ""))(this.h.about?.(u.fare, c) ?? null)); }).join("")}${((m) => (m ? `<p class="mp-sub">${this.h.esc(m.rate)}</p>` : ""))(this.h.about?.(1_000, c) ?? null)}`;
     }
     mesh() { return `<p class="mp-sub">${this.X("mp_d_s")}</p><div class="mp-row">${this.h.btn("x-hear", this.h.t("mp_d_try"))}</div>${this.heard.map((w) => `<p class="mp-said">${this.X("mp_d_got", { what: this.h.t(`mp_r_${w.kind}`), road: this.h.roadName(w.road), time: this.h.long(this.h.now() - w.t), n: this.num(w.hops) })}</p>`).join("")}`; }
     hear() {
@@ -13311,7 +13316,7 @@ class MapTeam {
         return `${out.map((o) => `<div class="mp-line"><span>${this.h.esc(o)}</span></div>`).join("")}${fixes.join("")}${out.length || fixes.length ? "" : `<p>${this.X("mp_c_none")}</p>`}`;
     }
     shopHtml() { return `<p class="mp-sub">${this.X("mp_k_shop_s")}</p>${this.h.live.places.map((p) => `<div class="mp-line"><span><b>${this.h.esc(p.name)}</b><small>${this.X(p.public ? "mp_v_shown" : "mp_v_hidden")}</small></span>${this.h.btn(`w-public:${p.id}`, this.h.t(p.public ? "mp_v_hide" : "mp_v_show"))}</div>`).join("")}<div class="mp-row">${this.h.btn("w-page:visit", this.h.t("mp_k_visit"), { main: true })}</div>`; }
-    door_at(p) { const d = this.h.live.deliverTo(p, this.h.money(p)); this.asked_at = p; this.said = d.ok ? this.h.t("mp_k_costs", { name: d.name, price: this.cash(d.minor, d.currency) }) : this.h.t(d.why === "no_go" || this.page === "visit" ? "mp_k_kind_no_go" : "mp_k_outside"); }
+    door_at(p) { const d = this.h.live.deliverTo(p, this.h.money(p)); this.asked_at = p; this.said = d.ok ? this.h.t("mp_k_costs", { name: d.name, price: this.cash(d.minor, d.currency) }) + (this.h.also?.(d.minor, d.currency) ?? "") : this.h.t(d.why === "no_go" || this.page === "visit" ? "mp_k_kind_no_go" : "mp_k_outside"); }
     asked_at = null;
     html() {
         if (this.page === "visit")
@@ -13707,10 +13712,10 @@ class MapView {
         this.live = new LiveMap([{ id: "me", role: "owner" }], "pro", h.now, { digest: (s) => mvMark(s), code: () => [...crypto.getRandomValues(new Uint8Array(16))].map((x) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x % 32]).join("") });
         this.names = new LiveNames(h.now, (x) => { let k = 2166136261; for (const c of x)
             k = Math.imul(k ^ c.codePointAt(0), 16777619) >>> 0; return k.toString(36); });
-        this.team = new MapTeam({ t: h.t, esc: h.esc, locale: h.locale, now: h.now, money: (p) => h.facts(this.land.country(p) ?? h.home().country)?.currency ?? "", live: this.live, city: () => this.land.city(), km: this.km, long: this.long, clock: (p, t) => this.clock(p, t), more: () => this.mx.learn(this.live.places.find((p) => p.kind === "shop")), btn: (a, x, o) => this.btn(a, x, o), field: (i, l, e) => this.field(i, l, e), select: (i, l, o, x) => this.select(i, l, o, x), typed: this.typed, warn: () => MAP_STYLES[this.look()].trail, show: (pts) => this.around(pts), offset: (p) => mpOffsetMin(this.land.zones(p, h.now())[0], h.now()), view: () => { const c = this.ui.cam, half = (px) => ((px / 2) * mpMppOf(c)) / 0.111195, wide = Math.max(0.05, Math.cos((c.at[0] * Math.PI) / 180e6)); return { south: Math.round(c.at[0] - half(c.h)), north: Math.round(c.at[0] + half(c.h)), west: Math.round(c.at[1] - half(c.w) / wide), east: Math.round(c.at[1] + half(c.w) / wide), w: c.w, h: c.h }; }, read: (x) => { const { r, ends } = this.read(x); return { m: r.m, s: r.s, numbers: r.numbers, at: ends[0]?.at ?? null, name: ends[0]?.name ?? "" }; } }, INNER);
+        this.team = new MapTeam({ t: h.t, esc: h.esc, locale: h.locale, now: h.now, money: (p) => h.facts(this.land.country(p) ?? h.home().country)?.currency ?? "", also: (n, c) => this.also(n, c), live: this.live, city: () => this.land.city(), km: this.km, long: this.long, clock: (p, t) => this.clock(p, t), more: () => this.mx.learn(this.live.places.find((p) => p.kind === "shop")), btn: (a, x, o) => this.btn(a, x, o), field: (i, l, e) => this.field(i, l, e), select: (i, l, o, x) => this.select(i, l, o, x), typed: this.typed, warn: () => MAP_STYLES[this.look()].trail, show: (pts) => this.around(pts), offset: (p) => mpOffsetMin(this.land.zones(p, h.now())[0], h.now()), view: () => { const c = this.ui.cam, half = (px) => ((px / 2) * mpMppOf(c)) / 0.111195, wide = Math.max(0.05, Math.cos((c.at[0] * Math.PI) / 180e6)); return { south: Math.round(c.at[0] - half(c.h)), north: Math.round(c.at[0] + half(c.h)), west: Math.round(c.at[1] - half(c.w) / wide), east: Math.round(c.at[1] + half(c.w) / wide), w: c.w, h: c.h }; }, read: (x) => { const { r, ends } = this.read(x); return { m: r.m, s: r.s, numbers: r.numbers, at: ends[0]?.at ?? null, name: ends[0]?.name ?? "" }; } }, INNER);
         this.whereI = new MapWhere(() => this.sample ?? h.door?.() ?? mwDevice(() => this.el, () => this.T), (was) => this.placed(was));
         this.aids = new Set((h.kept("aids") ?? "").split(",").filter(Boolean));
-        this.mx = new MapMore({ t: h.t, esc: h.esc, locale: h.locale, now: h.now, live: this.live, km: this.km, long: this.long, pace: this.pace, money: (p) => h.facts(this.land.country(p) ?? h.home().country)?.currency ?? "", clock: (t) => new Intl.DateTimeFormat(h.locale(), { timeZone: h.home().zone, hour: "2-digit", minute: "2-digit" }).format(new Date(t * 1000)), btn: (a, x, o) => this.btn(a, x, o), field: (i, l, e) => this.field(i, l, e), select: (i, l, o, x) => this.select(i, l, o, x), typed: this.typed,
+        this.mx = new MapMore({ t: h.t, esc: h.esc, locale: h.locale, now: h.now, live: this.live, km: this.km, long: this.long, pace: this.pace, money: (p) => h.facts(this.land.country(p) ?? h.home().country)?.currency ?? "", about: (n, c) => this.mine(n, c), clock: (t) => new Intl.DateTimeFormat(h.locale(), { timeZone: h.home().zone, hour: "2-digit", minute: "2-digit" }).format(new Date(t * 1000)), btn: (a, x, o) => this.btn(a, x, o), field: (i, l, e) => this.field(i, l, e), select: (i, l, o, x) => this.select(i, l, o, x), typed: this.typed,
             me: () => (this.whereI.near && this.whereI.fix ? this.myPlace().at : null), find: () => { this.act("map:me"); }, seconds: (a, b) => this.wayTo({ name: "", at: a }, { name: "", at: b }, "car")?.s ?? null, net: () => this.land.city().net, road: (p) => this.roadAt(p), roadName: (id) => this.land.city().net.roads.get(id)?.name ?? "", box: () => { const c = this.ui.cam, v = (px) => ((px / 2) * mpMppOf(c)) / 0.111195, w = Math.max(0.05, Math.cos((c.at[0] * Math.PI) / 180e6)); return { south: Math.round(c.at[0] - v(c.h)), north: Math.round(c.at[0] + v(c.h)), west: Math.round(c.at[1] - v(c.w) / w), east: Math.round(c.at[1] + v(c.w) / w) }; },
             look: (at, zoom) => { this.ui.go({ at, zoom, tilt: 0, turn: 0, fly: true, pad: this.room() }); }, mark: mvMark, keep: (k, v) => h.store?.(k, v), kept: (k) => h.stored?.(k) ?? null, places: INNER });
         this.src_day = src.made;
@@ -14235,6 +14240,7 @@ class MapView {
         const to = this.money(), r = to && currency && to !== currency ? this.h.rate(currency, to) : null, m = r ? mpMoney(minor, currency, to, mpMinorRate(r, currency, to), this.h.now()).mine : null;
         return m ? { text: this.T("mp_x_about", { price: this.amount(m.minor, m.currency) }), rate: this.T("mp_x_rate", { date: new Intl.DateTimeFormat(this.h.locale(), { dateStyle: "medium", timeStyle: "short", timeZone: this.h.home().zone }).format(new Date(m.t * 1000)), source: m.source }) } : null;
     }
+    also(minor, currency) { const m = this.mine(minor, currency); return m ? ` ${m.text} (${m.rate})` : ""; }
     moneyHtml(p) {
         const cc = this.land.country(p), there = (cc && this.h.facts(cc)?.currency) || "", to = this.money();
         if (!there || !to || there === to)

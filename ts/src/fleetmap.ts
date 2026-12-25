@@ -47,7 +47,7 @@ export class FleetMap {
     return (this.box = b);
   }
   private closer(): void { const u = this.ui, to = this.on?.toward; if (!u) return; if (!to?.length) { u.zoomBy(1); return; } const c = mpFit(to, u.cam.w, u.cam.h, 56), all = u.cam.zoom < c.zoom - 0.05; u.go({ at: all ? c.at : to[0]!, zoom: Math.min(16, u.cam.zoom + 1, all ? c.zoom : 16), ms: 250 }); }
-  private over(): MpOver { const s = this.on; return s ? { areas: (s.zones ?? []).map((z) => ({ pts: fmEdge(z) })), ...(s.paths ? { paths: s.paths } : {}), ...(s.route ? { route: s.route } : {}) } : {}; }
+  private over(): MpOver { const s = this.on; return s ? { credit: "edge", marks: s.marks.map((m) => m.at), areas: (s.zones ?? []).map((z) => ({ pts: fmEdge(z) })), ...(s.paths ? { paths: s.paths } : {}), ...(s.route ? { route: s.route } : {}) } : { credit: "edge" }; }
   private fit(ms: number): void { const s = this.on, c = this.ui?.cam; if (!s || !c || !s.fit.length || c.w < 2) return; const p = Math.min(56, Math.round(Math.min(c.w, c.h) / 6)); this.ui!.fit(s.fit, { top: p, right: p, bottom: p, left: p }, ms); }
   private scale(): void { const s = this.box?.querySelector<HTMLElement>(".fm-scale"); if (!s || !this.ui) return; const x = mpScale(this.ui.cam, false, 110); s.querySelector<HTMLElement>("i")!.style.inlineSize = `${x.px}px`; s.querySelector("b")!.textContent = new Intl.NumberFormat(this.h.locale(), { style: "unit", unit: x.unit === "km" ? "kilometer" : "meter" }).format(x.value); }
   /** Where places are on the screen now; null when not in the picture. */

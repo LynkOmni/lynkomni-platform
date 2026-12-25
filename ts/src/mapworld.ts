@@ -22,3 +22,10 @@ export function mwScene(name: (cc: string) => string): MpScene {
   for (const [n, lon, lat, size] of w.t) labels.push({ at: [lat * 1000, lon * 1000], name: n, kind: "city", size });
   return new MpScene({ areas, borders, labels });
 }
+
+let mwTowns: Map<string, LocPlace | null> | null = null;
+/** A larger town written exactly like this; null when there is none, or more than one with the same name. */
+export function mwTown(name: string): LocPlace | null {
+  if (!mwTowns) { mwTowns = new Map(); for (const [n, lon, lat] of (JSON.parse(MW_WORLD) as { t: [string, number, number, number][] }).t) { const k = n.toLowerCase(); mwTowns.set(k, mwTowns.has(k) ? null : [lat * 1000, lon * 1000]); } }
+  return mwTowns.get(name.normalize("NFKC").trim().toLowerCase()) ?? null;
+}

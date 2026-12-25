@@ -10160,5 +10160,11 @@
  "mk_record_made": "Record what was made",
  "wh_f_place_from": "From",
  "wh_f_place_to": "To",
- "sc_col_rank": "Rank"
+ "sc_col_rank": "Rank",
+ "tcm_title": "Shipments on the map",
+ "tcm_rule": "The number is how many shipments were last seen at that place, never where a driver is now. Solid lines are done, dashed lines are still to come.",
+ "tcm_places": "Where the places are",
+ "tcm_town": "A larger town is found by its name.",
+ "sdm_title": "Visits on the map",
+ "sdm_rule": "The numbers follow the arrival times. The map shows customers' addresses, never where a person is now."
 }

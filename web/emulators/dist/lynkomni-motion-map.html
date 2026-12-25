@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-NxCVhNhG39A+uKIoKv47NI3Q9SmIF74vHuDDyiRcLvs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-oWnVV6HcSXfyEpfYIbDwXjUlxo2BVwWLmlBmEBP8kE0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkMotion Map on LynkTab</title>
 <meta name="description" content="Interactive emulator of the LynkMotion map on a tablet: sign in with your own PIN and see where your vehicles and your workers on shift are, replay a trip, and see who came into or left a zone. Each person sees only what their role allows, and every look at a position is written down.">
@@ -10858,6 +10858,11 @@ function mpDraw(g, city, c, style, o = {}, font = "Inter, sans-serif", world = n
         if (q)
             taken.push([q.x - 14, q.y - 36, q.x + 14, q.y + 4]);
     }
+    const over = (o.marks ?? []).flatMap((m) => { const q = e.at(m); return q ? [q] : []; });
+    for (const q of over)
+        taken.push([q.x - 20, q.y - 20, q.x + 20, q.y + 20]);
+    if (o.credit === "edge")
+        taken.push([c.w - 250, c.h - 22, c.w, c.h]);
     g.textAlign = "center";
     g.textAlign = "center";
     for (const s of scenes)
@@ -10891,11 +10896,11 @@ function mpDraw(g, city, c, style, o = {}, font = "Inter, sans-serif", world = n
                 g.stroke();
             }
             ink(13);
-            const w = g.measureText(l.name).width;
-            if (!free([q.x + 6, q.y - 9, q.x + 10 + w, q.y + 9]))
+            const w = g.measureText(l.name).width, spots = over.some((m) => Math.hypot(m.x - q.x, m.y - q.y) < 28) ? [[24, 0], [-w - 24, 0], [-w / 2, 32], [-w / 2, -32]] : [[7.8, 0]], at = spots.find(([x, y]) => free([q.x + x - 1.8, q.y + y - 9, q.x + x + 2.2 + w, q.y + y + 9]));
+            if (!at)
                 continue;
-            g.strokeText(l.name, q.x + 7.8, q.y);
-            g.fillText(l.name, q.x + 7.8, q.y);
+            g.strokeText(l.name, q.x + at[0], q.y + at[1]);
+            g.fillText(l.name, q.x + at[0], q.y + at[1]);
             names.push(l.name);
         }
     g.textAlign = "center";
@@ -11128,7 +11133,7 @@ function mpDraw(g, city, c, style, o = {}, font = "Inter, sans-serif", world = n
         g.lineWidth = 3;
         g.strokeStyle = P.halo;
         g.fillStyle = P.txt;
-        const cx = c.w - 6, cy = c.h - Math.max(4, pad.bottom + (pad.bottom ? -14 : 4));
+        const cx = c.w - 6, cy = c.h - (o.credit === "edge" ? 6 : Math.max(4, pad.bottom + (pad.bottom ? -14 : 4)));
         g.strokeText(MAP_REG.credit, cx, cy);
         g.fillText(MAP_REG.credit, cx, cy);
     }
@@ -12129,7 +12134,7 @@ class FleetMap {
         u.zoomBy(1);
         return;
     } const c = mpFit(to, u.cam.w, u.cam.h, 56), all = u.cam.zoom < c.zoom - 0.05; u.go({ at: all ? c.at : to[0], zoom: Math.min(16, u.cam.zoom + 1, all ? c.zoom : 16), ms: 250 }); }
-    over() { const s = this.on; return s ? { areas: (s.zones ?? []).map((z) => ({ pts: fmEdge(z) })), ...(s.paths ? { paths: s.paths } : {}), ...(s.route ? { route: s.route } : {}) } : {}; }
+    over() { const s = this.on; return s ? { credit: "edge", marks: s.marks.map((m) => m.at), areas: (s.zones ?? []).map((z) => ({ pts: fmEdge(z) })), ...(s.paths ? { paths: s.paths } : {}), ...(s.route ? { route: s.route } : {}) } : { credit: "edge" }; }
     fit(ms) { const s = this.on, c = this.ui?.cam; if (!s || !c || !s.fit.length || c.w < 2)
         return; const p = Math.min(56, Math.round(Math.min(c.w, c.h) / 6)); this.ui.fit(s.fit, { top: p, right: p, bottom: p, left: p }, ms); }
     scale() { const s = this.box?.querySelector(".fm-scale"); if (!s || !this.ui)

@@ -1,10 +1,10 @@
 /** LynkTrace in the browser and the Business app (section 7B; catalog/shipping.v1.json): shipments, delivery times with the receiver's
  *  hand-over code, details to check, carriers and their offers, and what is shown to people outside. Pages are drawn only here, from
  *  LynkTrace's engines (ts/src/tracelive.ts and ts/src/tracewide.ts), which work on their own with no other LynkOmni product. No
- *  position is shown. Words live in web/office (prefix tc_). The host binds data-act (of:tc:...) and data-in (of:tc:...). */
+ *  position is shown: the map has the business's own places and where a parcel was last scanned, never where a driver is. Words live in web/office (prefix tc_). The host binds data-act (of:tc:...) and data-in (of:tc:...). */
 import { SHIPPING } from "./shipping.generated.js";
 import { LiveTrace } from "./tracelive.js";
-import type { TrProblem, TrRes, TrShipment, TrStep } from "./tracelive.js";
+import type { TrProblem, TrRes, TrScan, TrShipment, TrStep } from "./tracelive.js";
 import { TP_WHY, TracePack } from "./tracepack.js";
 import { LiveTraceWide } from "./tracewide.js";
 import type { TwFix, TwHeld, TwTender } from "./tracewide.js";
@@ -13,9 +13,15 @@ import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 import { maTrace } from "./moveassist.js";
+import { PlaceBook, pbKey } from "./placebook.js";
+import { PageMap } from "./pagemap.js";
+import type { PmShow } from "./pagemap.js";
+import { mwTown } from "./mapworld.js";
+import { tmPlace } from "./terrmap.js";
+import type { LocPlace } from "./location.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface TvCtx { t: Tf; icon: (id: string) => string; today: string; /** Minutes between UTC and the business's own time. */ offset?: () => number; currency: () => string; /** Draws an outside address the way this page may: a link behind the leaving notice, or the address with its QR. */ out?: (href: string, label: string) => string; money?: (minor: number, currency: string) => string; minor?: (typed: string, currency: string) => number | null }
+export interface TvCtx { t: Tf; icon: (id: string) => string; today: string; /** Minutes between UTC and the business's own time. */ offset?: () => number; currency: () => string; /** Draws an outside address the way this page may: a link behind the leaving notice, or the address with its QR. */ out?: (href: string, label: string) => string; money?: (minor: number, currency: string) => string; minor?: (typed: string, currency: string) => number | null; /** Where a customer of LynkCRM with this name is, when LynkCRM is there. */ placeOf?: (name: string) => LocPlace | null }
 export const TC_PAGES = ["tc_shipments", "tc_windows", "tc_checks", "tc_packing", "tc_claims", "tc_offers", "tc_shared"] as const;
 const tvEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const TV_STAFF = [{ id: "grace", role: "owner", word: "of_sample_staff_1", role_word: "of_role_owner" }, { id: "eric", role: "manager", word: "of_sample_staff_2", role_word: "of_role_manager" }] as const;
@@ -30,6 +36,8 @@ export class TraceView {
   now: number;
   private people: { id: string; role: string }[] = TV_STAFF.map((p) => ({ id: p.id, role: p.role }));
   private L: LiveTrace; private W: LiveTraceWide; private P!: TracePack;
+  /** Where the business's places are, and the map they stand on (MAP). */
+  book = new PlaceBook((n) => this.c.placeOf?.(n) ?? null, mwTown); private spot = ""; private map = new PageMap((k, v) => this.t(k, v), "tcMap", () => this.mapWhat());
   private fresh: { id: string; code: string } | null = null; private seenId = "";
   constructor(private c: TvCtx) { this.now = (tvDay(c.today) ?? 0) + 8 * 3600; this.L = new LiveTrace(this.people, () => this.now); this.W = this.wide(); }
   private wide(): LiveTraceWide {
@@ -114,7 +122,7 @@ export class TraceView {
   private shipmentsPage(): string {
     const rows = this.L.shipments.map((s) => { const a = this.L.arrival(s.id)!; return [`<strong>${tvEsc(s.ref)}</strong><br><span class="note">${tvEsc(this.way(s))}</span>`, tvEsc(s.legs[0]!.carrier), this.stateCell(s), `${tvEsc(this.when(a.arrive))}<br><span class="note">${tvEsc(this.t(a.from === "arrived" ? "tc_arrived" : a.from === "history" ? "tc_from_past" : "tc_from_plan"))}</span>`, this.btn(`open:${s.id}`, "sd_open", "link")]; });
     const add = this.section(this.t("tc_add"), `${this.grid().html(this.c.t, tvEsc, "of:tc:grid", this.tgWhy)}<div class="acl-acts">${this.btn("saveships", "acl_save", "primary")}${this.L.shipments.length ? "" : this.btn("sample", "so_load_sample")}</div>`);
-    return `${this.top("tc_shipments")}${this.open ? this.onePart(this.open) : ""}${rows.length ? this.table(["tc_shipment", "tc_carrier", "of_col_state", "tc_arrives", "of_col_action"], rows) : `<div class="of-empty"><p>${tvEsc(this.t("sd_none"))}</p><p class="note">${tvEsc(this.t("tc_first"))}</p></div>`}${add}`;
+    return `${this.top("tc_shipments")}${this.open ? this.onePart(this.open) : ""}${rows.length ? this.table(["tc_shipment", "tc_carrier", "of_col_state", "tc_arrives", "of_col_action"], rows) : `<div class="of-empty"><p>${tvEsc(this.t("sd_none"))}</p><p class="note">${tvEsc(this.t("tc_first"))}</p></div>`}${this.mapPart()}${add}`;
   }
   /** LynkAssist's skill in LynkTrace: why it is late or stuck, and what fits. */
   private help(id: string): string {
@@ -186,11 +194,33 @@ export class TraceView {
     return `${this.top("tc_shared")}${code}${seen}${rows.length ? this.table(["tc_who", "tc_what", "of_col_state", "of_col_action"], rows) : this.none()}${add}`;
   }
 
+  // ---- on the map ---------------------------------------------------------------------------------------------------------------
+  /** The way of a shipment in the places' own words, and how far along it was last seen: a scan, or the last leg that ended. */
+  private seen(s: TrShipment): { way: string[]; at: number } {
+    const way = [s.legs[0]!.from, ...s.legs.map((l) => l.to)], last = s.scans.filter((x) => x.place).reduce<TrScan | null>((a, x) => (a && a.t > x.t ? a : x), null); let at = 0, t = 0;
+    s.legs.forEach((l, i) => { if (l.left !== null) t = l.left; if (l.came !== null) { at = i + 1; t = l.came; } });
+    if (!last || last.t < t) return { way, at }; const k = way.findIndex((p) => pbKey(p) === pbKey(last.place!)); if (k >= 0) return { way, at: k };
+    way.splice(at + 1, 0, last.place!); return { way, at: at + 1 };          // a place on the way that the plan did not name
+  }
+  private stands(): Map<string, { name: string; list: TrShipment[] }> { const m = new Map<string, { name: string; list: TrShipment[] }>(); for (const s of this.onWay()) { const w = this.seen(s), n = w.way[w.at]!, k = pbKey(n); (m.get(k) ?? m.set(k, { name: n, list: [] }).get(k)!).list.push(s); } return m; }
+  private names(): string[] { return this.onWay().flatMap((s) => this.seen(s).way); }
+  private mapWhat(): PmShow {
+    const at = (n: string): LocPlace | null => this.book.get(n)?.at ?? null, keys = [...this.stands()], paths: { pts: LocPlace[]; gap?: boolean }[] = [], drawn = new Set<string>();
+    for (const s of this.onWay()) { const w = this.seen(s); w.way.forEach((b, i) => { const a = i ? at(w.way[i - 1]!) : null, c = at(b), gap = i > w.at, k = `${a}|${c}|${gap}`; if (a && c && !drawn.has(k)) { drawn.add(k); paths.push({ pts: [a, c], ...(gap ? { gap } : {}) }); } }); }
+    const ends = new Map(this.names().map((n) => [pbKey(n), n] as const)), all = [...ends].map(([k, name], i) => ({ k, name, i, list: keys.find(([x]) => x === k)?.[1].list ?? [] }));
+    return { label: this.t("tcm_title"), act: "of:tc:place", paths, many: (x) => `×${x.length}`, items: all.flatMap((p) => { const q = at(p.name); return q ? [{ id: `p${p.i}`, at: q, text: String(p.list.length), name: `${p.name}: ${this.t("of_page_tc_shipments")} ${p.list.length}`, on: this.spot === p.k }] : []; }) };
+  }
+  private mapPart(): string {
+    if (!this.onWay().length) return ""; const names = this.names(), missing = this.book.missing(names), placed = names.some((n) => this.book.get(n)), here = this.stands().get(this.spot);
+    const list = !this.spot || !placed ? "" : `<p aria-live="polite"><strong>${tvEsc(this.names().find((n) => pbKey(n) === this.spot) ?? "")}</strong></p>${here ? `<ul class="rows">${here.list.map((s) => `<li><span><strong>${tvEsc(s.ref)}</strong><br><span class="note">${tvEsc(this.way(s))}</span></span>${this.btn(`open:${s.id}`, "sd_open", "link")}</li>`).join("")}</ul>` : `<p class="note">${tvEsc(this.t("sd_none"))}</p>`}`;
+    const put = missing.length ? `<h3>${tvEsc(this.t("tcm_places"))}</h3><p class="note">${tvEsc(this.t("fcm_places_rule"))} ${tvEsc(this.t("tcm_town"))}</p><div class="acl-form">${this.select("tcPn", "pn", "fcm_col_missing", missing.map((n) => [n, n]))}${this.field("tcPp", "pp", "fcm_col_place", "-1.9441, 30.0619")}</div><div class="acl-acts">${this.btn("placed", "acl_save")}</div>` : "";
+    return this.section(this.t("tcm_title"), `${placed ? this.map.html() : ""}${list}${put}`, "tcm_rule");
+  }
   // ---- the sample --------------------------------------------------------------------------------------------------------------
   private loadSample(): void {
     const t0 = this.now = (tvDay(this.c.today) ?? 0) + 8 * 3600 - this.off(), H = 3600, cur = this.cur(), city = (n: 1 | 2 | 3): string => this.t(n === 1 ? "tc_eg_shop" : n === 2 ? "tc_eg_who" : "tc_eg_place");
     this.people = [...TV_STAFF.map((p) => ({ id: p.id as string, role: p.role as string })), { id: "RoadCo", role: "carrier" }, { id: "SkyCo", role: "carrier" }];
-    this.sampleOn = true; this.L = new LiveTrace(this.people, () => this.now); this.W = this.wide();
+    this.sampleOn = true; this.book = new PlaceBook((n) => this.c.placeOf?.(n) ?? null, mwTown); for (const [n, at] of [[1, [-1_286_400, 36_817_200]], [2, [-91_700, 34_768_000]], [3, [-303_100, 36_080_000]]] as const) this.book.set(city(n), [...at], "grace"); this.L = new LiveTrace(this.people, () => this.now); this.W = this.wide();
     const L = this.L, W = this.W, one = (ref: string, pieces: number, kg: number, from: string, to: string, carrier: string, leave: number, arrive: number, cost = 0): string => L.send({ ref, weights: Array.from({ length: pieces }, () => kg * 1000), by: "grace", legs: [{ mode: "road", carrier, from, to, leave: t0 + leave * H, arrive: t0 + arrive * H, cost, currency: cur }] }).id!;
     W.join("RoadCo", { COLLECTED: "picked_up", "DEPOT IN": "at_hub", "ON VAN": "out_for_delivery" }, "grace"); W.setPage("RoadCo", "https://roadco.example/track/{ref}", "grace"); W.join("SkyCo", { UPLIFTED: "picked_up", LANDED: "at_hub" }, "grace");
     for (let i = 0; i < 5; i++) { const id = one(`CM-09${i + 1}0`, 1, 5, city(1), city(2), "RoadCo", -150 + i * 24, -144 + i * 24 - (i === 2 ? 2 : 0), 1_500); const l = L.get(id)!.legs[0]!; L.leg(id, 0, "left", l.leave, "RoadCo"); L.leg(id, 0, "came", l.leave + 5 * H, "RoadCo"); L.handOver(id, { pieces: [1], from: "sender", to: "receiver", method: "code", proof_ok: true, t: l.leave + 5 * H, by: "grace" }); }
@@ -219,6 +249,8 @@ export class TraceView {
     if (k === "sample") this.loadSample();
     else if (k === "tick") this.now += Number(v);
     else if (k === "grid") { const n = this.grid().act(p.slice(3).join(":")); if (n > 0) this.note = { ok: true, text: this.t("of_grid_added", { n }) }; }
+    else if (k === "place") { const ids = v.split("+"), names = [...new Map(this.names().map((n) => [pbKey(n), n] as const)).keys()], i = Number(ids[0]!.slice(1)); this.map.pressed(ids); this.spot = this.spot === names[i] ? "" : names[i] ?? ""; }
+    else if (k === "placed") { const list = this.book.missing(this.names()), n = list.includes(f["pn"] ?? "") ? f["pn"]! : list[0] ?? "", r = this.book.set(n, tmPlace(f["pp"] ?? ""), this.who); this.note = r.ok ? { ok: true, text: this.t("fcm_ok_places", { n: 1 }) } : { ok: false, text: this.t(r.why!) }; if (r.ok) clear("pn", "pp"); }
     else if (k === "saveships") this.saveShipments();
     else if (k === "open") { this.open = v; clear("piece", "place"); }
     else if (k === "close") this.open = "";

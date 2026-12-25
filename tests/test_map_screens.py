@@ -216,6 +216,10 @@ class WhenLocationIsOff(unittest.TestCase):
             txt = lambda q: pg.evaluate("q=>[...document.querySelectorAll('#screen '+q)].map(e=>e.innerText).join(' | ')", q).replace("\u00a0", " ")
             home = pg.evaluate("()=>{const s=[...document.querySelectorAll('select')].find(x=>[...x.options].some(o=>o.value==='RW'));s.value='RW';s.dispatchEvent(new Event('change',{bubbles:true}));return s.value}")
             self.assertEqual(home, "RW")
+            pg.wait_for_timeout(600)
+            fares = pg.evaluate("()=>document.querySelector('#mpTaxi')?.textContent??''").replace("\u00a0", " ")
+            self.assertRegex(fares, r"KES [\d.,]+.*RWF|KES [\d.,]+.*RF", "shared taxi fares show the reader's own money too")
+            self.assertEqual(fares.count("Sample rate"), 1, "the rate is said once")
 
             def find(q):
                 pg.fill("#mp-q", q)
@@ -295,6 +299,36 @@ class WhenLocationIsOff(unittest.TestCase):
             pg.evaluate("()=>document.querySelector('[data-act=\"of:fc:none\"]').click()")
             pg.wait_for_timeout(300)
             self.assertTrue(all(m[2] == "false" for m in marks()), "none is chosen")
+            b.close()
+        self.assertEqual(errs, [])
+
+    def test_visits_and_shipments_stand_on_the_same_map(self):
+        """LynkCRM's visits in the order of arrival and LynkTrace's shipments at the place each was last seen; never where a person is."""
+        errs = []
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page(viewport={"width": 1400, "height": 1000})
+            pg.on("pageerror", lambda e: errs.append(str(e)[:300]))
+            pg.goto("file://" + PAGE.replace("map-app", "owner-web"))
+            pg.wait_for_function("()=>globalThis.__lynkLate")
+            pg.wait_for_timeout(500)
+            pg.context.set_offline(True)
+            for page, slot, act, sample in (("crm_visits", "sdMap", "of:sd:spot", "of:sd:sample"), ("tc_shipments", "tcMap", "of:tc:place", "of:tc:sample")):
+                with self.subTest(page):
+                    pg.evaluate("s=>document.querySelector(`#stateButtons [data-state='${s}']`).click()", page)
+                    pg.wait_for_timeout(700)
+                    if not pg.query_selector(f"#{slot}"):
+                        pg.evaluate("a=>document.querySelector(`[data-act='${a}']`).click()", sample)
+                    pg.wait_for_timeout(1500)
+                    marks = lambda: pg.evaluate("s=>[...document.querySelectorAll(`#${s} button.fm-mark`)].filter(e=>e.style.visibility!=='hidden').map(e=>[e.textContent,e.getAttribute('aria-label'),e.getAttribute('aria-pressed'),e.dataset.act])", slot)
+                    seen = marks()
+                    self.assertGreaterEqual(len(seen), 1, page)
+                    self.assertTrue(all(m[3].startswith(act + ":") for m in seen), seen)
+                    self.assertTrue(pg.evaluate("s=>[...document.querySelectorAll(`#${s} button.fm-mark`)].every(b=>{const r=b.getBoundingClientRect(),f=document.getElementById(s).getBoundingClientRect();return r.width===0||(r.left>=f.left-1&&r.right<=f.right+1&&r.top>=f.top-1&&r.bottom<=f.bottom+1)})", slot), "every mark is inside the map")
+                    pg.evaluate("a=>[...document.querySelectorAll('button.fm-mark')].find(e=>e.dataset.act===a).click()", seen[0][3])
+                    pg.wait_for_timeout(600)
+                    self.assertTrue(any(m[2] in ("true", "mixed") for m in marks()), marks())
+                    self.assertTrue(pg.evaluate("()=>document.querySelector('#screen [aria-live=polite] strong')?.textContent"), "the pressed place is named")
             b.close()
         self.assertEqual(errs, [])
 

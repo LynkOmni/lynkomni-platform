@@ -7,18 +7,24 @@
  *  sd_). The host binds data-act (of:sd:...) and data-in (of:sd:...). */
 import { LiveInbox } from "./inboxlive.js";
 import { LiveService, sampleCalendar } from "./servicelive.js";
-import type { SvCase, SvCause, SvPriority, SvSeverity, SvTargetState } from "./servicelive.js";
+import type { SvCase, SvCause, SvPriority, SvSeverity, SvTargetState, SvVisit } from "./servicelive.js";
 import { SERVICE } from "./service.generated.js";
 import { GOLIVE } from "./golive.generated.js";
 import { noticeHtml } from "./errorbox.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface SdCtx { t: Tf; icon: (id: string) => string; today: string }
+export interface SdCtx { t: Tf; icon: (id: string) => string; placeOf?: (name: string) => LocPlace | null; today: string }
 /** LynkCRM's service pages and LynkChat's inbox as LynkCRM's door. */
 /** The sample's customer organisations: key and name (sample names, never translated). */
 const SD_ORGS: [string, string][] = [["contoso", "Contoso"], ["fabrikam", "Fabrikam"]];
 /** The word for a kind of case: the desk's own, one an industry pack brought, or a case moved in from an earlier system. */
 const sdCatWord = (c: string): string => (c === "billing" || c === "technical" ? `sd_cat_${c}` : c === "moved_in" ? "of_page_ent_movein" : Object.values(GOLIVE.industry).some((p) => (p.cases as readonly string[]).includes(c)) ? `gvc_${c}` : "of_col_case");
+import { PlaceBook } from "./placebook.js";
+import { PageMap } from "./pagemap.js";
+import type { PmShow } from "./pagemap.js";
+import { mwTown } from "./mapworld.js";
+import { tmPlace } from "./terrmap.js";
+import type { LocPlace } from "./location.js";
 export const SD_PAGES = ["crm_cases", "crm_inbox", "crm_service", "crm_knowledge", "crm_portal", "crm_quality", "crm_visits"] as const;
 const sdEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** Who you can work as (the sample is labelled Sample). */
@@ -35,6 +41,8 @@ export class SdView {
   who = "ana"; note: { ok: boolean; text: string } | null = null; sampleOn = false; open = ""; held = false; org = "contoso"; article = ""; visit = "";
   f: Record<string, string> = {};
   now = 0;
+  /** Where the customers of the visits are (LynkCRM's own places first come from its customer map), and the map they stand on. */
+  book = new PlaceBook((n) => this.c.placeOf?.(n) ?? null, mwTown); private map = new PageMap((k, v) => this.t(k, v), "sdMap", () => this.mapWhat());
   private E: LiveService | null = null;
   private jump: string | null = null;
   constructor(private c: SdCtx) { this.now = sdMin(c.today, 10); }
@@ -182,11 +190,27 @@ export class SdView {
     const sla = [[sdEsc(this.t("sd_col_first")), sdEsc(String(r.first.met)), sdEsc(String(r.first.missed)), sdEsc(String(r.first.running))], [sdEsc(this.t("sd_col_resolve")), sdEsc(String(r.resolve.met)), sdEsc(String(r.resolve.missed)), sdEsc(String(r.resolve.running))]];
     return `${this.top("crm_quality")}${this.section("sd_sla_report", this.table(["sd_col_target", "sd_sla_met", "sd_sla_missed", "sd_col_running"], sla, [1, 2, 3]))}${this.section("sd_satisfaction", sat.length ? this.table(["sd_col_agent", "sd_col_answers", "sd_col_result"], sat, [1]) : this.none(), "sd_satisfaction_rule")}${this.section("sd_reviews", (qa.length ? this.table(["of_col_case", "sd_col_agent", "sd_col_reviewer", "sd_col_score"], qa, [3]) : this.none()) + form, "sd_reviews_rule")}${this.section("sd_causes", causes.length ? this.table(["sd_col_cause", "sd_col_count"], causes, [1]) : this.none())}`;
   }
+  /** Each person's visits in the order they arrive; a visit without a time comes last. */
+  private round(): { v: SvVisit; place: string; n: number }[] {
+    const hour = (v: SvVisit): string => { const m = /^(\d{1,2}):(\d\d)$/.exec((v.fields["arrival"] ?? "").trim()); return m ? `${m[1]!.padStart(2, "0")}:${m[2]}` : "99"; }, n: Record<string, number> = {};
+    return [...this.X.visits].sort((a, b) => (a.agent + hour(a) < b.agent + hour(b) ? -1 : 1)).map((v) => ({ v, place: this.orgName(this.X.case(v.case)?.org ?? ""), n: (n[v.agent] = (n[v.agent] ?? 0) + 1) }));
+  }
+  private mapWhat(): PmShow {
+    const all = this.round().flatMap((x, i) => { const at = this.book.get(x.place)?.at; return at ? [{ ...x, at, i }] : []; }), paths: { pts: LocPlace[]; gap?: boolean }[] = [];
+    all.forEach((x, i) => { const y = all[i + 1]; if (y && y.v.agent === x.v.agent) paths.push({ pts: [x.at, y.at], ...(y.v.state === "done" ? {} : { gap: true }) }); });
+    return { label: this.t("sdm_title"), act: "of:sd:spot", paths, items: all.map((x) => ({ id: `v${x.i}`, at: x.at, text: String(x.n), name: `${x.place} · ${this.who2(x.v.agent)}`, on: this.visit === x.v.id })) };
+  }
+  private mapPart(): string {
+    const list = this.round(), names = list.map((x) => x.place), missing = this.book.missing(names), placed = names.some((n) => this.book.get(n)), one = list.find((x) => x.v.id === this.visit); if (!list.length) return "";
+    const card = one && placed ? `<p aria-live="polite"><strong>${sdEsc(one.place)}</strong> · ${sdEsc(this.who2(one.v.agent))} · ${sdEsc(this.t(`sd_visit_${one.v.state}`))}${one.v.fields["arrival"] ? ` · <bdi>${sdEsc(one.v.fields["arrival"])}</bdi>` : ""}</p>` : "";
+    const put = missing.length ? `<h3>${sdEsc(this.t("fcm_places"))}</h3><p class="note">${sdEsc(this.t("fcm_places_rule"))}</p><div class="acl-form">${this.select("sdPn", "pn", "fcm_col_missing", missing.map((n) => [n, n]))}<label class="of-field" for="sdPp"><span>${sdEsc(this.t("fcm_col_place"))}</span><input id="sdPp" data-in="of:sd:f:pp" autocomplete="off" value="${sdEsc(this.f["pp"] ?? "")}" placeholder="${sdEsc(this.t("of_grid_eg", { x: "-1.9441, 30.0619" }))}"></label></div><div class="acl-acts">${this.btn("placed", "acl_save")}</div>` : "";
+    return this.section("sdm_title", `${placed ? this.map.html() : ""}${card}${put}`, "sdm_rule");
+  }
   private visitsPage(): string {
     const X = this.X;
     const rows = X.visits.map((v) => [sdEsc(X.refOf(v.case)), sdEsc(this.who2(v.agent)), sdEsc(this.t(`sd_visit_${v.state}`)), sdEsc(Object.entries(v.fields).map(([k, x]) => `${this.t(`sd_vf_${k}`)}: ${x}`).join(" · "))]);
     const clashes = X.clashes.filter((c) => !c.settled).map((c) => [sdEsc(this.t(`sd_vf_${c.field}`)), sdEsc(`${c.device} (${this.who2(c.deviceBy)})`), sdEsc(`${c.cloud} (${this.who2(c.cloudBy)})`), `<span class="acl-acts">${this.btn(`settle:${c.id}:device`, "sd_keep_device")}${this.btn(`settle:${c.id}:cloud`, "sd_keep_office")}</span>`]);
-    return `${this.top("crm_visits")}${this.section("sd_visits", rows.length ? this.table(["of_col_case", "sd_col_agent", "of_col_state", "sd_col_fields"], rows) : this.none(), "sd_visits_rule")}${this.section("sd_clashes", clashes.length ? this.table(["sd_col_field", "sd_col_device", "sd_col_office", "of_col_action"], clashes) : this.none(), "sd_clashes_rule")}`;
+    return `${this.top("crm_visits")}${this.section("sd_visits", rows.length ? this.table(["of_col_case", "sd_col_agent", "of_col_state", "sd_col_fields"], rows) : this.none(), "sd_visits_rule")}${this.mapPart()}${this.section("sd_clashes", clashes.length ? this.table(["sd_col_field", "sd_col_device", "sd_col_office", "of_col_action"], clashes) : this.none(), "sd_clashes_rule")}`;
   }
 
   // ---- the sample: Contoso and Fabrikam with cases on every channel, a field visit with a clash, knowledge and answers -------------
@@ -209,6 +233,8 @@ export class SdView {
     I.addSaved("Refund on its way (sample)", "Hello {name}, your refund is on its way (sample).");
     const kb = X.draftArticle("ana", "Change your billing address (sample)", "customers", "Open Billing, then Address, then Save (sample).", sdMin(d, 8)).id!; X.submit(kb, "ana"); X.approve(kb, "kim", sdMin(d, 8, 30));
     X.translate(kb, "fr", "Open Billing, then Address, then Save (sample).", "kim");
+    this.book = new PlaceBook((n) => this.c.placeOf?.(n) ?? null, mwTown); this.visit = ""; this.book.set(this.orgName("contoso"), [-1_286_400, 36_817_200], "max"); this.book.set(this.orgName("fabrikam"), [-303_100, 36_080_000], "max");
+    X.planVisit(a, "ben", { arrival: "14:30", parts: "none", notes: "" });
     const v = X.planVisit(b, "ben", { arrival: "11:00", parts: "none", notes: "" }).id!;
     X.cloudEdit(v, "max", { parts: "filter" });
     X.sync(v, { device: "ben-phone", seq: 1, by: "ben", base: 0, changes: { parts: "pump", notes: "Pump replaced (sample)." }, state: "done" });
@@ -222,6 +248,8 @@ export class SdView {
     this.note = null;
     if (k === "sample") this.loadSample();
     else if (k === "go") this.jump = v;
+    else if (k === "spot") { const ids = v.split("+"), x = this.round()[Number(ids[0]!.slice(1))]?.v.id ?? ""; this.map.pressed(ids); this.visit = this.visit === x ? "" : x; }
+    else if (k === "placed") { const list = this.book.missing(this.round().map((x) => x.place)), n = list.includes(f["pn"] ?? "") ? f["pn"]! : list[0] ?? "", r = this.book.set(n, tmPlace(f["pp"] ?? ""), this.who); this.note = r.ok ? { ok: true, text: this.t("fcm_ok_places", { n: 1 }) } : { ok: false, text: this.t(r.why!) }; if (r.ok) { f["pn"] = ""; f["pp"] = ""; } }
     else if (k === "tick") { this.now += Number(v); const r = X.tick(this.now); X.routeQueue(this.now); this.note = { ok: true, text: this.t("sd_ok_tick", { up: r.escalated, closed: r.closed }) }; }
     else if (k === "open") { this.open = v; this.held = false; }
     else if (k === "close") this.open = "";
