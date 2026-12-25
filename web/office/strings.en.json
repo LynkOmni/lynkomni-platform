@@ -10458,7 +10458,7 @@
  "prp_when_moving_out": "When moving out",
  "prp_door_broken": "Door broken",
  "prp_ask_keep_this_back": "Ask to keep this back",
- "prp_was_given_back": "{amount} was given back",
+ "prp_was_given_back": "Record {amount} as given back",
  "prp_give_back": "To give back",
  "prp_approve_send": "Approve and send",
  "prp_paid_out": "Paid out",
@@ -10628,5 +10628,6 @@
  "prp_number_of_parts": "Number of parts",
  "prp_property_tax": "Property tax",
  "prp_date_time": "Date and time",
- "prp_say_where_number": "Say where this number comes from."
+ "prp_say_where_number": "Say where this number comes from.",
+ "prp_say_no_this_time": "Say no this time"
 }
