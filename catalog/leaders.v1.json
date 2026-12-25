@@ -1933,7 +1933,7 @@
     {
      "id": "cinema_plan",
      "leader": "Cinema scheduling",
-     "lynkomni": "1,900 shows a week over 74 screens with lengths, adverts, cleaning, staff and contracts, and what does not fit is said",
+     "lynkomni": "1,900 shows a week over 74 screens with lengths, ads, cleaning, staff and contracts, and what does not fit is said",
      "built": true,
      "where": "ts/src/cinemalive.ts (ts/test/johnny_cin.test.ts)"
     },
