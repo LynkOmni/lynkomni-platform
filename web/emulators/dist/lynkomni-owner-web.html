@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-4ibUILMTO/G3AY9iz6w5zZA1X8cCc8pPiFQKHmPZb8w=' 'sha256-KNZB8mEcihooumIO/xtwfS0oURXxEEHfE7+egQAJ54w='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-nW2PkWjgMTd76dA31hhBREgirnHeoe/4n+Vrfa6KAKg=' 'sha256-KNZB8mEcihooumIO/xtwfS0oURXxEEHfE7+egQAJ54w='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -16311,7 +16311,7 @@ function adPictureHtml(esc, f, shape) {
     if (!f.src)
         return "";
     const [x, y, w, h] = adCut(shape, f.w, f.h, f.crop[shape]).box;
-    return `<svg class="ad-pic" data-shape="${shape}" viewBox="${x} ${y} ${w} ${h}" ${f.alt.trim() ? `role="img" aria-label="${esc(f.alt.trim())}"` : `aria-hidden="true"`}><image href="${esc(f.src)}" x="0" y="0" width="${f.w}" height="${f.h}" preserveAspectRatio="none"/></svg>`;
+    return `<svg class="ad-pic" data-shape="${esc(shape)}" viewBox="${x} ${y} ${w} ${h}" ${f.alt.trim() ? `role="img" aria-label="${esc(f.alt.trim())}"` : `aria-hidden="true"`}><image href="${esc(f.src)}" x="0" y="0" width="${f.w}" height="${f.h}" preserveAspectRatio="none"/></svg>`;
 }
 function adMediaHtml(L, m, shape, goods = []) {
     if (!m || !m.files.length)
@@ -16416,6 +16416,8 @@ class AdStudio {
     }
     act(w, v) {
         if (w === "stu_kind") {
+            if (!Object.hasOwn(STU_KIND, v))
+                return true;
             const old = this.kind;
             this.kind = v;
             if ((old === "video") !== (v === "video") && v !== "words" && this.m.files.length && Boolean(this.m.files[0].ms) !== (v === "video"))
@@ -16429,9 +16431,9 @@ class AdStudio {
             return true;
         }
         if (w === "stu_shape") {
-            this.shape = v;
+            this.shape = this.shapes().find((x) => x === v) ?? this.shape;
             return true;
-        }
+        } // only a shape this place has
         if (w === "stu_at") {
             this.at = Number(v);
             return true;

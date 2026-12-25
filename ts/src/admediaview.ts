@@ -12,7 +12,7 @@ export interface AdGood { id: string; name: string; price: string; left: number 
 export function adPictureHtml(esc: (s: string) => string, f: AdFile, shape: AdShape): string {
   if (!f.src) return "";
   const [x, y, w, h] = adCut(shape, f.w, f.h, f.crop[shape]).box;
-  return `<svg class="ad-pic" data-shape="${shape}" viewBox="${x} ${y} ${w} ${h}" ${f.alt.trim() ? `role="img" aria-label="${esc(f.alt.trim())}"` : `aria-hidden="true"`}><image href="${esc(f.src)}" x="0" y="0" width="${f.w}" height="${f.h}" preserveAspectRatio="none"/></svg>`;
+  return `<svg class="ad-pic" data-shape="${esc(shape)}" viewBox="${x} ${y} ${w} ${h}" ${f.alt.trim() ? `role="img" aria-label="${esc(f.alt.trim())}"` : `aria-hidden="true"`}><image href="${esc(f.src)}" x="0" y="0" width="${f.w}" height="${f.h}" preserveAspectRatio="none"/></svg>`;
 }
 /** An advert as a screen shows it, with its photo, cover or cards. */
 export function adMediaHtml(L: { esc: (s: string) => string }, m: AdMedia | null, shape: AdShape, goods: readonly AdGood[] = []): string {

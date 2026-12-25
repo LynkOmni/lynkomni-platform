@@ -156,3 +156,6 @@ test("one reason why it does not show, and a result dearer than the business wan
   const { p, act } = make(); act("adp:tab:out"); const o = p.outside!, c = o.camps[0]!; c.c = { ...c.c!, groups: [{ ...c.c!.groups[0]!, hours: [] }], end: c.c!.start }; act("adp:o_open:out0"); assert.match(p.html(L), /adp_s_ended/); c.c.end += 99; c.c.start += 90; assert.match(p.html(L), /adp_n_later/); c.c.start -= 90; assert.match(p.html(L), /adp_s_approved/);
   assert.doesNotMatch(p.html(L), /adp_g_over/); c.most = 178; assert.match(p.html(L), /adp_g_over\(\$1\.78\)/); c.most = 179; assert.doesNotMatch(p.html(L), /adp_g_over/);              // $185.50 for 104 results is a little over $1.78
 });
+test("a shape or a kind that is not one of ours never reaches the page", () => {
+  const s = new AdStudio("places"); s.act("stu_kind", '"><i>'); assert.equal(s.kind, "words"); s.act("stu_kind", "photo"); s.act("stu_shape", '"><i>'); assert.equal(s.shape, "square");
+});
