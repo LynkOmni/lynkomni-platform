@@ -19,6 +19,8 @@ import { loadPrefs } from "../../../ts/src/soundprefs.js";
 import { OwnHelpDesk, ohStrict } from "../../../ts/src/ownhelp.js";
 import { newOhvState, ownDeskAct, ownDeskFile, ownDeskHtml, ownDeskInput, ownDeskSay, ownDeskTabs } from "../../../ts/src/ownhelpview.js";
 import type { OhvLook } from "../../../ts/src/ownhelpview.js";
+import { newOwpState, ownPageAct, ownPageHtml, ownPageInput, ownPageSay } from "../../../ts/src/ownpageview.js";
+import type { OwpLook, OwpState } from "../../../ts/src/ownpageview.js";
 import { CHAT } from "../../../ts/src/chat.generated.js";
 import { mask } from "../../../ts/src/chat.js";
 import { ATTACHMENTS } from "../../../ts/src/attachments.generated.js";
@@ -33,7 +35,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["desk", "ticket_open", "ticket_late", "someone_wrote", "passing_on", "linking", "answer_them_all", "asked_by_a_team", "reading_a_solved_one", "files_on_a_ticket", "a_file_on_its_way", "a_held_file", "a_program_refused", "helpers_view", "people", "opening_hours", "ready_answers", "help_articles", "automatic_work", "over_the_limit", "change_a_person", "still_used", "about_to_remove", "waits_for_a_yes", "report", "own_report", "own_report_form", "days_and_advice", "plan_without_reports", "trying_changes", "a_copy_tried", "a_copy_went_live", "own_roles", "company_sign_in", "stricter_rules", "second_person", "why_you_open_it", "look_free", "look_plus", "look_ready", "look_colours", "look_words", "look_welcomes", "look_two_versions", "look_footer", "look_button", "look_letters", "look_sounds", "look_questions", "look_rating", "look_code", "look_mistakes", "look_planned", "two_brands", "name_taken", "unreadable_colour", "plan_free", "plan_near_limit", "plan_over", "plan_moving_down", "customer_page", "visitor_answered", "visitor_account"] as const;
+const STAGES = ["desk", "ticket_open", "ticket_late", "someone_wrote", "passing_on", "linking", "answer_them_all", "asked_by_a_team", "reading_a_solved_one", "files_on_a_ticket", "a_file_on_its_way", "a_held_file", "a_program_refused", "helpers_view", "people", "opening_hours", "ready_answers", "help_articles", "automatic_work", "over_the_limit", "change_a_person", "still_used", "about_to_remove", "waits_for_a_yes", "report", "own_report", "own_report_form", "days_and_advice", "plan_without_reports", "trying_changes", "a_copy_tried", "a_copy_went_live", "own_roles", "company_sign_in", "stricter_rules", "second_person", "why_you_open_it", "look_free", "look_plus", "look_ready", "look_colours", "look_words", "look_welcomes", "look_two_versions", "look_footer", "look_button", "look_letters", "look_sounds", "look_questions", "look_rating", "look_code", "look_mistakes", "look_planned", "two_brands", "name_taken", "unreadable_colour", "plan_free", "plan_near_limit", "plan_over", "plan_moving_down", "customer_page", "help_page_search", "help_page_questions", "help_page_ticket", "help_page_rating", "visitor_answered", "visitor_account"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "desk", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -73,14 +75,24 @@ function busy(tier: SpTier): ReturnType<typeof newOhvState> {
 const DESK_WORDS: Readonly<Record<string, string>> = { work: "ohv_work", setup: "ohv_setup", report: "ohv_report" };
 const deskTabs = (): { id: SowTab; label: string }[] => ownDeskTabs(O).map((id) => ({ id, label: DESK_WORDS[id]! }));
 
+/** The help page as its customers use it, on the very desk above; a sample customer or somebody without an account. */
+let P: OwpState | null = null;
+const plook = (): OwpLook => ({ ...sview(), ...olook() });
+function helpPage(): OwpState { if (!P || P.D !== O.D || P.looks !== V.looks) { P = newOwpState(O.D, V.looks, O.now); P.me = { id: "jean", name: "Jean" }; } if (!V.looks.now.has(P.brand)) P.brand = "main"; Object.assign(P, { now: O.now, mode: V.mode, online: S.online, hours: V.hours, ask: V.ask }); return P; }
+const pageAddress = (brand = P?.brand ?? "main"): string => `shop.lynkomni.com/kivufreshmarket/help${brand === "main" ? "" : `/${brand}`}`;
+function pageTab(): string {
+  const p = helpPage(), way = (act: string, label: string, on: boolean): string => `<button type="button" class="ohv-day" data-act="${act}" aria-pressed="${on}" dir="auto">${esc(label)}</button>`, brands = [...V.looks.now.values()];
+  return `<section class="sup-card"><p><strong>${esc(t("owp_as"))}</strong></p><div class="ohv-days ohr-wide" role="group" aria-label="${esc(t("owp_as"))}">${way("pg:me:1", "Jean", p.me !== null)}${way("pg:me:0", t("owp_visitor"), p.me === null)}</div>${brands.length > 1 ? `<div class="ohv-days ohr-wide" role="group" aria-label="${esc(t("ohv_brand"))}">${brands.map((b) => way(`pg:brand:${b.look.brand}`, b.look.name, b.look.brand === p.brand)).join("")}</div>` : ""}<div class="ohv-days ohr-wide" role="group">${way("sow:mode:light", t("sow_light"), V.mode === "light")}${way("sow:mode:dark", t("sow_dark"), V.mode === "dark")}</div></section>${ownPageHtml(plook(), p)}`;
+}
+
 /** What the page's parts are drawn with. */
 const sview = (): SowView => { const num = new Intl.NumberFormat(C.locale()); return { t, esc, lang: W.htmlLang(), num: (n) => num.format(n), rtl: W.dir() === "rtl", day: (x) => fmt(Date.parse(`${x}T00:00:00Z`) / 60_000, { day: "numeric", month: "long", year: "numeric" }) }; };
 function page(): string {
-  const cal = O.D.hours[0]!.cal; V.clock = O.now; V.warn = O.D.strict.warn; V.looks.tick(O.now); V.hours = `${fmt(DAY + cal.open, { hour: "numeric", minute: "2-digit" })} – ${fmt(DAY + cal.close, { hour: "numeric", minute: "2-digit" })}`; V.page = "https://shop.lynkomni.com/kivufreshmarket/chat";
+  const cal = O.D.hours[0]!.cal; V.clock = O.now; V.warn = O.D.strict.warn; V.looks.tick(O.now); V.hours = `${fmt(DAY + cal.open, { hour: "numeric", minute: "2-digit" })} – ${fmt(DAY + cal.close, { hour: "numeric", minute: "2-digit" })}`; V.page = `https://${pageAddress(V.now.brand)}`;
   V.online = S.online; O.online = S.online; O.brands = [...V.looks.now.values()].map((w) => ({ id: w.look.brand, name: w.look.name })); const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96);
-  return `<div class="urlbar">${icon("ui-lock")}<span class="u">app.lynkomni.com/support-desk</span></div><div class="tbody">
+  return `<div class="urlbar">${icon("ui-lock")}<span class="u">${V.tab === "page" ? pageAddress() : "app.lynkomni.com/support-desk"}</span></div><div class="tbody">
     <div class="thead">${logo}</div><h1>${esc(t("sow_heading"))}</h1>
-    <div class="twait" data-wait-area data-shape="form">${supportOwnHtml(sview(), V, { tabs: deskTabs(), html: (id) => ownDeskHtml(olook(), O, id as "work" | "setup" | "report") })}</div>${appShortFooter(C)}</div>`;
+    <div class="twait" data-wait-area data-shape="form">${supportOwnHtml(sview(), V, { tabs: deskTabs(), html: (id) => ownDeskHtml(olook(), O, id as "work" | "setup" | "report"), page: pageTab })}</div>${appShortFooter(C)}</div>`;
 }
 /** The page, ticket and message shown last: another one, or a new message, starts at its top. */
 let SHOWN = "";
@@ -89,8 +101,8 @@ function draw(): void {
   el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = page();
   const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);   // TURN UPDATE 76.8
   applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
-  const a = document.getElementById("address"); if (a) a.textContent = "app.lynkomni.com/support-desk";
-  const again = el.querySelector(".tbody"); const now = `${V.tab}:${O.open}:${O.msg ? "said" : ""}`; if (again) again.scrollTop = now === SHOWN || !O.msg && now === SHOWN.replace("said", "") ? top : 0; SHOWN = now; chatToEnd(el);
+  const a = document.getElementById("address"); if (a) a.textContent = V.tab === "page" ? pageAddress() : "app.lynkomni.com/support-desk";
+  const again = el.querySelector(".tbody"); const now = `${V.tab}:${V.tab === "page" ? P?.open : O.open}:${O.msg ? "said" : ""}`; if (again) again.scrollTop = now === SHOWN || !O.msg && now === SHOWN.replace("said", "") ? top : 0; SHOWN = now; chatToEnd(el);
   wireNotices(el); wireEmails(el, { t, onEmail: (_id, v) => { V.ask.email = v; } });
   pageWaiting(WAIT, S, el, t, draw);                                               // PLACEHOLDER UPDATE 83
 }
@@ -105,11 +117,20 @@ function stage(k: Stage): void {
     if (k !== "look_free" && k !== "look_plus") lookStage(k);
   } else if (k === "two_brands") { V.tier = "pro"; O = working("pro"); supportOwnAct(V, "sow:addbrand"); supportOwnInput(V, W.htmlLang(), "sow:brandname", "Kivu Bakery"); supportOwnAct(V, "sow:addbrand:yes"); }
   else if (deskStage(k)) { /* one of the desk's own pages */ } else V.tab = k.startsWith("plan") ? "plan" : "page";
+  if (k.startsWith("help_page")) helpStage(k); else if (k.startsWith("visitor")) helpPage().me = null;
   if (k === "plan_near_limit") Object.assign(V.used, { helpers: 5, tickets_a_month: 1720 });
   if (k === "plan_over") Object.assign(V.used, { helpers: 5, tickets_a_month: 2140 });
   if (k === "plan_moving_down") { Object.assign(V.used, { helpers: 80, tickets_a_month: 2500, teams: 12, brands: 3 }); V.open = 900; V.other = "plus"; }
   if (k === "visitor_answered" || k === "visitor_account") { V.ask.text = k === "visitor_account" ? "LOCASE-2101-7710-0042" : t("sup_text_hint"); V.ask.email = { text: "name@example.com", valid: true }; visitorAct(V.ask, "sv:send"); }
   draw();
+}
+/** The help page's own pages, each reached by what a customer does. */
+function helpStage(k: Stage): void {
+  const p = helpPage(), L = plook(), lang = W.htmlLang(); V.tab = "page";
+  if (k === "help_page_search") { p.find = t("sup_is_order_wrong"); ownPageAct(L, p, "owp:search"); }
+  else if (k === "help_page_questions") { V.tier = O.D.tier = "pro"; V.looks.tier = "pro"; const w = structuredClone(V.looks.now.get("main")!); w.more.questions = [{ id: "q1", ask: { [lang]: t("sud_t_orders") }, kind: "choice", choices: [t("sup_is_delivery_late"), t("sup_is_order_wrong")], must: true }, { id: "q2", ask: { [lang]: t("olv_q_hint") }, kind: "number", choices: [], must: false, after: { id: "q1", is: t("sup_is_delivery_late") } }]; V.looks.save(w); V.more.more = structuredClone(w.more); p.text = t("sup_is_delivery_late"); ownPageAct(L, p, "owp:send"); }
+  else if (k === "help_page_ticket") { const id = O.D.tickets.find((x) => x.customer === "jean")!.id; ownDeskAct(olook(), O, `ohv:open:${id}`); ownDeskSay(olook(), O, t("ohv_ready_hint", { name: "Jean", number: "2101" })); O.open = ""; ownPageAct(L, p, `owp:open:${id}`); }
+  else if (k === "help_page_rating") { const g = O.D.tickets.find((x) => x.customer === "grace")!; g.stars = null; p.me = { id: "grace", name: "Grace" }; ownPageAct(L, p, `owp:open:${g.id}`); }
 }
 /** Every part of Your look, filled in the way a person fills it. */
 function lookStage(k: Stage): void {
@@ -174,7 +195,9 @@ function deskStage(k: Stage): boolean {
   return true;
 }
 /** An answer: what masking found is shown first, then the engine keeps it, or holds it when someone else wrote meanwhile. */
-function send(sure: boolean): void { const r = prepareSend(CHAT, t, O.draft); if (r.text === "") return; if (r.found.length && !sure) O.warn = r.found; else if (ownDeskSay(olook(), O, r.text)) LOG.emit("ConversationReplied", { conversation: O.open }, "server"); draw(); }
+function send(sure: boolean): void {
+  if (V.tab === "page" && P) { const r = prepareSend(CHAT, t, P.draft); if (r.text === "") return; if (r.found.length && !sure) P.warn = r.found; else if (ownPageSay(P, r.text).ok) LOG.emit("CustomerWrote", { conversation: P.open }, "server"); draw(); return; }
+  const r = prepareSend(CHAT, t, O.draft); if (r.text === "") return; if (r.found.length && !sure) O.warn = r.found; else if (ownDeskSay(olook(), O, r.text)) LOG.emit("ConversationReplied", { conversation: O.open }, "server"); draw(); }
 /** Plays one set of tones, only because the person asked to hear it, at their own volume. */
 function listen(i: number): void { alertRing((SUPPORT_PLANS.look.parts.sounds[i] ?? []) as [number, number][], (SOUNDS.volume_gain as Readonly<Record<string, number>>)[loadPrefs().volume] ?? 0.06); }
 /** A change made by leaving a box is drawn once the press that left it is over, so that press is never lost, and the place typed in stays. */
@@ -183,6 +206,12 @@ function drawSoon(): void {
   if (DOWN) { WAITS = true; return; }
   window.setTimeout(() => { WAITS = false; const a = document.activeElement as HTMLElement | null, id = a?.id ?? "", go = a?.dataset?.["act"]; draw(); const again = id ? document.getElementById(id) : go ? $("#screen").querySelector<HTMLElement>(`[data-act="${CSS.escape(go)}"]`) : null; again?.focus({ preventScroll: true }); }, 0);
 }
+/** A customer's own file on their ticket: judged by its bytes here, seen by the helper only after the check. */
+async function customerFile(f: File): Promise<void> {
+  const p = P; if (!p?.me || !p.open) return; const head = new Uint8Array(await f.slice(0, 64).arrayBuffer()), id = crypto.randomUUID(), h = newOhvState(p.D, p.me.id, p.now), ticket = p.open, R = ATTACHMENTS as unknown as AttachmentRegister; h.open = ticket;
+  if (ownDeskFile(olook(), h, id, { name: f.name, size: f.size, head, blob: f })) { O.files.set(id, f); const go = (): void => { if (!S.online) { window.setTimeout(go, 1000); return; } p.D.checked(ticket, id, judgeFile(R, f.name, head, f.size, attachLimitMb(R, "staff", p.D.tier)).result, p.now); draw(); }; window.setTimeout(go, 1200); }
+  p.msg = h.msg; draw();
+}
 /** A chosen file goes on its way; the cloud's answer comes a moment later (a sample of it here), and never while there is no internet. */
 async function sendFile(f: File): Promise<void> {
   const head = new Uint8Array(await f.slice(0, 64).arrayBuffer()), id = crypto.randomUUID(), at0 = O, t0 = O.open, R = ATTACHMENTS as unknown as AttachmentRegister;
@@ -190,6 +219,13 @@ async function sendFile(f: File): Promise<void> {
   draw();
 }
 function act(a: string): void {
+  if (V.tab === "page" && P) {
+    if (a.startsWith("pg:me:")) { P.me = a.endsWith("1") ? { id: "jean", name: "Jean" } : null; P.open = ""; P.msg = null; draw(); return; } if (a.startsWith("pg:brand:")) { P.brand = a.slice(9); P.open = ""; P.msg = null; draw(); return; }
+    if (a === "owp:signin") { act("pg:me:1"); return; } if (a === "ch:edit") { P.warn = []; draw(); document.getElementById("chIn")?.focus(); return; }
+    if (a.startsWith("ch:details:")) { const id = a.slice(11); P.details = P.details === id ? "" : id; draw(); return; } if (a === "ch:closedetails") { P.details = ""; draw(); return; }
+    if (ownPageAct(plook(), P, a)) { draw(); return; }
+  }
+  if (a === "ch:attach" && V.tab === "page") { document.getElementById("owpFile")?.click(); return; }
   if (a === "ch:attach") { document.getElementById("ohvFile")?.click(); return; }
   if (a === "ch:send" || a === "ch:sendmasked") { send(a === "ch:sendmasked"); return; }
   if (a === "ch:edit") { O.warn = []; draw(); document.getElementById("chIn")?.focus(); return; }
@@ -207,8 +243,8 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? ""; panel(); stage("desk");
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
-  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement; if (i.dataset["in"] === "sv:text") V.ask.text = i.value; else if (i.dataset["in"] === "chat") O.draft = i.value; else if ((i.dataset["in"] ?? "").startsWith("ohv:") && i.matches("input, textarea")) ownDeskInput(olook(), O, i.dataset["in"]!, i.value); else if ((i.dataset["in"] ?? "").startsWith("olv:") && i.matches("input:not([type=checkbox]), textarea")) supportLookInput(sview(), V, i.dataset["in"]!, i.value); else if (i.matches("input:not([type=checkbox]), textarea")) supportOwnInput(V, W.htmlLang(), i.dataset["in"] ?? "", i.value); });
-  document.addEventListener("change", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"] ?? ""; if (k === "ohv:file") { const f = i.files?.[0]; if (f) void sendFile(f); return; } if (k.startsWith("ohv:")) { if (i.matches("select") ? ownDeskInput(olook(), O, k, i.value) === "chosen" : k === "ohv:words") drawSoon(); return; }
+  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement; if (i.dataset["in"] === "sv:text") V.ask.text = i.value; else if (i.dataset["in"] === "chat") { if (V.tab === "page" && P) P.draft = i.value; else O.draft = i.value; } else if ((i.dataset["in"] ?? "").startsWith("owp:") && i.matches("input, textarea") && P) ownPageInput(P, i.dataset["in"]!, i.value); else if ((i.dataset["in"] ?? "").startsWith("ohv:") && i.matches("input, textarea")) ownDeskInput(olook(), O, i.dataset["in"]!, i.value); else if ((i.dataset["in"] ?? "").startsWith("olv:") && i.matches("input:not([type=checkbox]), textarea")) supportLookInput(sview(), V, i.dataset["in"]!, i.value); else if (i.matches("input:not([type=checkbox]), textarea")) supportOwnInput(V, W.htmlLang(), i.dataset["in"] ?? "", i.value); });
+  document.addEventListener("change", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"] ?? ""; if (k === "owp:file") { const f = i.files?.[0]; if (f) void customerFile(f); return; } if (k === "ohv:file") { const f = i.files?.[0]; if (f) void sendFile(f); return; } if (k.startsWith("owp:")) { if (P && ownPageInput(P, k, i.value) === "chosen") drawSoon(); return; } if (k.startsWith("ohv:")) { if (i.matches("select") ? ownDeskInput(olook(), O, k, i.value) === "chosen" : k === "ohv:words") drawSoon(); return; }
     if (k.startsWith("olv:")) { supportLookInput(sview(), V, k, i.value, i.checked); if (i.matches("select, input[type=checkbox]")) draw(); else if (k !== "olv:day") drawSoon(); return; } if (i.matches("select, input[type=checkbox]") ? supportOwnInput(V, W.htmlLang(), k, i.value, i.checked) === "chosen" : /^sow:(name|code|welcome|assist)$/.test(k)) drawSoon(); });
   document.addEventListener("pointerdown", () => { DOWN = true; }, true); for (const e of ["pointerup", "pointercancel"]) document.addEventListener(e, () => { DOWN = false; if (WAITS) drawSoon(); }, true);
   $("#panel").addEventListener("change", (e) => {

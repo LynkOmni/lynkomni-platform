@@ -80,10 +80,13 @@ export function olvButtonHtml(L: OlvLook, m: OlMore, shape = m.chat.shape, small
 const OLV_FACE = (mouth: string): string => `<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9.5v.5M15 9.5v.5"/><path d="${mouth}"/></g></svg>`;
 const OLV_THUMB = (down: boolean): string => `<svg viewBox="0 0 24 24" aria-hidden="true"><path ${down ? 'transform="rotate(180 12 12)" ' : ""}d="M7 11v9H4v-9zM7 11l4-7c1.500 0 2.500 1 2.200 2.600L12.600 10H19c1.200 0 2 1 1.700 2.200l-1.500 6.300c-.2.900-1 1.500-1.900 1.500H7" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></svg>`;
 const OLV_STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900-4.300-4.100 5.900-.8z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></svg>';
+/** The marks a customer can choose, and how many stars each one counts for. */
+export function olvRates(m: OlMore): { svg: string; stars: number }[] {
+  return m.rating.style === "faces" ? [OLV_FACE("M8.500 16.500c1.500-2 5.500-2 7 0"), OLV_FACE("M8.500 15.500h7"), OLV_FACE("M8.500 14.500c1.500 2.500 5.500 2.500 7 0")].map((svg, i) => ({ svg, stars: 1 + i * 2 })) : m.rating.style === "thumbs" ? [{ svg: OLV_THUMB(true), stars: 1 }, { svg: OLV_THUMB(false), stars: 5 }] : [1, 2, 3, 4, 5].map((stars) => ({ svg: OLV_STAR, stars }));
+}
 /** The rating as the customer will meet it; a picture of it here, so it cannot be pressed. */
 export function olvRatingHtml(L: OlvLook, m: OlMore): string {
-  const set = m.rating.style === "faces" ? [OLV_FACE("M8.500 16.500c1.500-2 5.500-2 7 0"), OLV_FACE("M8.500 15.500h7"), OLV_FACE("M8.500 14.500c1.500 2.500 5.500 2.500 7 0")] : m.rating.style === "thumbs" ? [OLV_THUMB(true), OLV_THUMB(false)] : Array.from({ length: 5 }, () => OLV_STAR);
-  return `<div class="olv-rate" role="img" aria-label="${L.esc(L.t(`olv_r_${m.rating.style}`))}"><p dir="auto">${L.esc(olvLang(m.rating.ask, L.lang) || L.t("olv_r_hint"))}</p><span>${set.join("")}</span></div>`;
+  return `<div class="olv-rate" role="img" aria-label="${L.esc(L.t(`olv_r_${m.rating.style}`))}"><p dir="auto">${L.esc(olvLang(m.rating.ask, L.lang) || L.t("olv_r_hint"))}</p><span>${olvRates(m).map((x) => x.svg).join("")}</span></div>`;
 }
 /** The printed code: black on white for reading, or the business's own readable colour, as long as a phone can read it. */
 export function olvCodeHtml(L: OlvLook, look: SpLook, m: OlMore, address: string): string {

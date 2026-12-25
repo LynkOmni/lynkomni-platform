@@ -147,3 +147,12 @@
 .ohx-rules { display: flex; flex-direction: column; gap: 8px; } .ohx-switch { display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: start; padding: 8px 12px; } .ohx-switch > :last-child { flex: none; font-weight: 400; }
 .olw-trial { display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: var(--radius-control); background: var(--bg-subtle); } .olw-trial p { margin: 0; color: var(--text-primary); }
 .ohp-table li { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr) minmax(0, 1fr); }
+/* the help page its customers use (ts/src/ownpageview.ts), in the business's colours */
+.owp .owp-body { display: flex; flex-direction: column; gap: 12px; padding: 12px; } .owp .sup-card { margin: 0; } .owp .sup-btns .sup-primary { background: var(--olv-main); border-color: var(--olv-main); color: var(--olv-on-main); }
+.owp-find { display: flex; flex-direction: column; gap: 10px; align-items: stretch; } .owp-find button { align-self: flex-start; min-height: 44px; padding: 8px 14px; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; }
+.owp-art { border-block-start: 1px solid var(--border-subtle); padding-block-start: 12px; display: flex; flex-direction: column; gap: 8px; } .owp-art h3 { margin: 0; font-size: 16px; }
+.owp-send { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0; border: 0; background: none; color: var(--text-primary); font: 600 15px var(--font-body); cursor: pointer; }
+.owp .sup-card h2, .owp .sup-card h3 { color: var(--olv-line); } .owp .sup-ref bdi { white-space: nowrap; }
+.owp-rate { display: flex; flex-wrap: wrap; gap: 6px; } .owp-rate button { inline-size: 44px; block-size: 44px; display: grid; place-items: center; border-radius: var(--radius-control); border: 1px solid var(--border-input); background: var(--bg-surface); color: var(--olv-line); cursor: pointer; } .owp-rate svg { inline-size: 30px; block-size: 30px; }
+.owp button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.owp .ch-msgs { min-height: 260px; }

@@ -749,6 +749,8 @@
   "/track/shared",
   "/{username}/check",
   "/{username}/chat",
+  "/{username}/help",
+  "/{username}/help/{brand}",
   "/{username}/map",
   "/{username}/booking"
  ],
@@ -1070,6 +1072,8 @@
     "shop.lynkomni.com/{username}/certificates/{LODOC}",
     "shop.lynkomni.com/{username}/check",
     "shop.lynkomni.com/{username}/chat",
+    "shop.lynkomni.com/{username}/help",
+    "shop.lynkomni.com/{username}/help/{brand}",
     "shop.lynkomni.com/{username}/booking"
    ]
   }

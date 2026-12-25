@@ -53,6 +53,13 @@ class OwnLookTest(unittest.TestCase):
         self.save(look={"name": "Sea", "welcome": {"en": "Sea hello"}}); b = self.k.change("kivu", "ama", "add_brand", "main", "Hill", now=MON)["id"]; self.assertEqual(self.save(brand=b, look={"welcome": {"en": "Hill hello"}}), []); self.assertNotIn("Sea hello", json.dumps(self.page(brand=b))); self.assertIsNone(self.page(brand="b9"))
         self.assertEqual({w["look"]["name"] for w in self.h.take_data("kivu", "ama", MON)["look"]}, {"Sea", "Hill"}); self.assertIsNone(self.k.page("nobody"))
 
+    def test_each_brand_has_its_own_public_address_and_nothing_else_answers(self):
+        self.assertIsNone(self.k.address("kivu")); self.p.business.db.execute("insert into biz(lynkoid, name, username) values('kivu','Kivu','kivu.fresh'),('shut','Shut','shut')"); b = self.k.change("kivu", "ama", "add_brand", "main", "Hill", now=MON)["id"]; home = "https://shop.lynkomni.com/kivu.fresh/help"
+        self.assertEqual((self.k.address("kivu"), self.k.address("kivu", b), self.k.address("kivu", "b9")), (home, f"{home}/{b}", None)); self.assertEqual(self.k.answer("/kivu.fresh/help"), {"status": 200, "business": "kivu", "brand": "main"}); self.assertEqual(self.k.answer(f"/kivu.fresh/help/{b}?from=code")["brand"], b)
+        for other in ("/Kivu.Fresh/help", "/kivu.fresh/help/", "/@kivu.fresh/HELP", "/kivu.fresh/help/main"): self.assertEqual(self.k.answer(other), {"status": 301, "to": home})
+        for no in ("/shut/help", "/nobody/help", "/kivu.fresh/help/b9", "/kivu.fresh/help/x/y", "/help", "/", "", "/kivu.fresh/chat"): self.assertEqual(self.k.answer(no), {"status": 404}, no)
+        self.k.change("kivu", "ama", "remove_brand", b, now=MON); self.assertEqual(self.k.answer(f"/kivu.fresh/help/{b}"), {"status": 404}); self.assertEqual(self.page()["address"], home)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -10,6 +10,7 @@ import time
 from core import bizcal, own_look as O
 
 minute = lambda t: int(t // 60)
+HOST = "shop.lynkomni.com"
 CHANGES = ("undo", "unplan", "add_brand", "remove_brand", "copy", "keep_version")
 
 
@@ -71,6 +72,20 @@ class OwnLooks:
         if r is None or r is True or (isinstance(r, dict) and r["ok"]): s._keep(business, step, now)
         return r
 
+    # ---- the public address (catalog/addresses.v1.json): shop.lynkomni.com/{username}/help, and /help/{brand} for each other brand
+    def _handle(s, business): r = s.p.business.db.execute("select username from biz where lynkoid=?", (business,)).fetchone(); return r[0] if r and r[0] else None
+    def address(s, business, brand="main"):
+        """The address customers get, also in the printed code; None until the business has its handle and its desk is open."""
+        h, L = s._handle(business), s.of(business); return f"https://{HOST}/{h}/help" + ("" if brand == "main" else f"/{brand}") if h and L and brand in L.now else None
+    def answer(s, path):
+        """What an address answers: {status 200, business, brand}, {status 301, to} for another way of writing it, or {status 404}. A desk that is not open, a brand that
+        left and a handle nobody has get the same answer."""
+        bare = str(path).split("?")[0].split("#")[0]; parts = [x for x in bare.split("/") if x]
+        if len(parts) not in (2, 3) or parts[1].lower() != "help": return {"status": 404}
+        r = s.p.business.db.execute("select lynkoid from biz where username=?", (parts[0].lower().lstrip("@"),)).fetchone(); L = s.of(r[0]) if r else None; brand = parts[2].lower() if len(parts) == 3 else "main"
+        if not L or brand not in L.now: return {"status": 404}
+        main = s.address(r[0], brand); return {"status": 200, "business": r[0], "brand": brand} if main == f"https://{HOST}{bare}" else {"status": 301, "to": main}
+
     # ---- the customer's page
     def _moment(s, d, page, back, visitor, at):
         cal = d.hours[0]["cal"]; day = (at + cal["offset"]) // 1440
@@ -84,7 +99,7 @@ class OwnLooks:
         if g and visitor and O.said(next(x for x in more["greets"] if x["id"] == g["id"])["second"]): L.saw(brand, g, visitor); s._keep(business, "", now)
         return {"brand": brand, "title": look["name"], "behind": L.now["main"]["look"]["name"] if "main" in L.now else look["name"], "powered": look["powered"], "assistant": look["assistant"], "not_a_person": True, "open": when["open"], "welcome": O.welcome(look, more, lang, when), "greet": g and {"id": g["id"], "version": g["version"]},
                 "words": {k: O.say(more["words"].get(k), lang) for k in O.P["words"]}, "colours": {m: O.colours(look, more, m) for m in ("light", "dark")}, "letters": more["letters"], "sounds": more["sounds"], "chat": {**more["chat"], "words": O.say(more["chat"]["words"], lang)}, "foot": O.foot(look["name"], more, hours),
-                "questions": [{**{k: v for k, v in q.items() if k != "ask"}, "ask": O.say(q["ask"], lang)} for q in more["questions"]], "rating": {"style": more["rating"]["style"], "ask": O.say(more["rating"]["ask"], lang)}, "warn": d.strict["warn"], "address": look["address"]}
+                "questions": [{**{k: v for k, v in q.items() if k != "ask"}, "ask": O.say(q["ask"], lang)} for q in more["questions"]], "rating": {"style": more["rating"]["style"], "ask": O.say(more["rating"]["ask"], lang)}, "warn": d.strict["warn"], "address": s.address(business, brand), "own_address": look["address"]}
     def ask(s, business, customer, name, text, lang, brand="main", said=None, page="", visitor=None, greet=None, now=None, **more):
         """A customer asks on that page: the answers to the questions before the chat are checked here, and join the ticket as its first note."""
         L = s.of(business, now)

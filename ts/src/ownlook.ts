@@ -78,7 +78,7 @@ export function olReady(i: number, look: SpLook, m: OlMore): { look: SpLook; mor
   const r = OP.ready[i]; if (!r) return null; const colour = SUPPORT_PLANS.look.ready_colours[r.colour]!;
   return { look: { ...look, colour }, more: { ...structuredClone(m), ready: i, letters: r.letters, chat: { ...structuredClone(m.chat), shape: r.shape }, footer: { ...structuredClone(m.footer), preset: (OP.footers[r.footer] as readonly string[]).every((p) => p === "name" || p === "hours" || String(m.footer[p as "contact"]).trim() !== "") ? r.footer : m.footer.preset } } };
 }
-const olSay = (w: OlWords | undefined, lang: string): string => { if (!olAny(w)) return ""; return w![lang]?.trim() || w!["en"]?.trim() || Object.values(w!).find((x) => x.trim())!.trim(); };
+export const olSay = (w: OlWords | undefined, lang: string): string => { if (!olAny(w)) return ""; return w![lang]?.trim() || w!["en"]?.trim() || Object.values(w!).find((x) => x.trim())!.trim(); };
 /** A page as it is compared: its path only, in small letters, without a slash at its end. */
 const olPath = (x: string): string => { const p = x.trim().replace(/^https?:\/\/[^/]*/i, "").replace(/[?#].*$/, "").toLowerCase(); return p.length > 1 ? p.replace(/\/+$/, "") || "/" : p || "/"; };
 /** A page a welcome may name: it starts with one slash, with at most one star, at its end. */
