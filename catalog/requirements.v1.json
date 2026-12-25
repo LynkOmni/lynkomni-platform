@@ -9502,6 +9502,214 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
+  },
+  {
+   "id": "FLY-01",
+   "title": "A family of five with an infant and bags: the first price is the price paid",
+   "does": "A family of five with an infant and bags: the first price is the price paid",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-02",
+   "title": "Paid and no ticket comes: owed back in full, never confirmed",
+   "does": "Paid and no ticket comes: owed back in full, never confirmed",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-03",
+   "title": "Every answer comes twice: one payment, one ticket",
+   "does": "Every answer comes twice: one payment, one ticket",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-04",
+   "title": "The price rises during checkout: nothing is charged without a new yes",
+   "does": "The price rises during checkout: nothing is charged without a new yes",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-05",
+   "title": "A hold keeps the seat, and the price only where the airline says so",
+   "does": "A hold keeps the seat, and the price only where the airline says so",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-06",
+   "title": "A trip across the date line and a clock change: every local time is right",
+   "does": "A trip across the date line and a clock change: every local time is right",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-08",
+   "title": "Separate tickets with a short connection: the risk is shown, then the missed flight handled",
+   "does": "Separate tickets with a short connection: the risk is shown, then the missed flight handled",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-09",
+   "title": "A transit visa is needed: the traveller learns it before paying",
+   "does": "A transit visa is needed: the traveller learns it before paying",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-10",
+   "title": "The passport name does not match: stopped before the ticket",
+   "does": "The passport name does not match: stopped before the ticket",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-11",
+   "title": "Six friends split the cost and one does not pay: no ticket, all money goes back",
+   "does": "Six friends split the cost and one does not pay: no ticket, all money goes back",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-12",
+   "title": "A partly used return ticket is cancelled: the refund is right to the last cent",
+   "does": "A partly used return ticket is cancelled: the refund is right to the last cent",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-22",
+   "title": "An airline moves a flight, moves it back, then cancels it: one clear story and the right to a refund stays",
+   "does": "An airline moves a flight, moves it back, then cancels it: one clear story and the right to a refund stays",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-23",
+   "title": "The same flight from two suppliers with different bags and refund rules: the truly cheaper one, with the reason",
+   "does": "The same flight from two suppliers with different bags and refund rules: the truly cheaper one, with the reason",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-24",
+   "title": "A child of 11 flies alone: only where the airline accepts it, with both adults named",
+   "does": "A child of 11 flies alone: only where the airline accepts it, with both adults named",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-25",
+   "title": "A child turns 2 during the trip: the right fare for each flight",
+   "does": "A child turns 2 during the trip: the right fare for each flight",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
+  },
+  {
+   "id": "FLY-26",
+   "title": "An airline credit and a card pay one ticket, which is cancelled: each gets back what the rule says",
+   "does": "An airline credit and a card pay one ticket, which is cancelled: each gets back what the rule says",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on a sample supplier",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fly.test.ts; project doc claude/lynkomni-lynkbooking-fly-tasks.md"
   }
  ]
 }
