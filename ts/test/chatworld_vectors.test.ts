@@ -10,7 +10,7 @@ import type { TrFacts, TrMessage, TrMsg } from "../src/chattrust.js";
 import { LiveInbox } from "../src/inboxlive.js";
 import { OfflineDesk } from "../src/chatreach.js";
 
-const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/chat-world.v1.json", import.meta.url), "utf8")) as Record<string, never[]>;
+const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/chat-world.v1.json", import.meta.url).pathname, "utf8")) as Record<string, never[]>;
 interface Case<I, O> { in: I; out: O }
 
 test("the owner is told at the same conversations", () => { for (const c of V["use"] as unknown as { limit: number; tells: [number, string][] }[]) { const U = new ChatUse("free"); U.limit = () => c.limit; const got: [number, string][] = []; for (let n = 1; n < c.limit + 3; n++) { const t = U.conversation().tell; if (t) got.push([n, t]); } assert.deepEqual(got, c.tells); } });
