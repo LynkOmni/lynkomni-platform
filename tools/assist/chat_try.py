@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Tries LynkRian's open chat on a real open model running on this computer, with the questions of tools/assist/chat_tasks.v1.json and the
+real rules of core/rian_chat.py: every figure is checked before it shows. Writes a report a person reads.
+  python3 tools/assist/chat_try.py PORT MODEL REPORT.json"""
+import json, os, re, sys, time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, ROOT)
+from core import rian_chat as C  # noqa: E402
+from services.rian_chat_runner import ChatModel, answer  # noqa: E402
+
+
+def main(port, name, path):
+    with open(os.path.join(ROOT, "tools", "assist", "chat_tasks.v1.json"), encoding="utf-8") as f:
+        questions = json.load(f)["questions"]
+    model, rows = ChatModel(int(port), timeout=600), []
+    for q in questions:
+        chat = C.new_chat(q["id"], "tester", "2026-12-25")
+        if q.get("file"):
+            C.add_file(chat, "File", q["file"])
+        records = [{"name": "Records", "text": q["records"]}] if q.get("records") else []
+        first, t0 = None, time.time()
+        for said in q["says"]:
+            C.say(chat, said, "2026-12-25", True)
+            t0, first = time.time(), None
+
+            def shown(c):
+                nonlocal first
+                first = first or time.time() - t0
+            r = answer(chat, model, "records" if records or q.get("file") else "ideas", q.get("lang", "English"), name, "business_computer", records, shown=shown)
+        t = chat["turns"][-1]
+        ok = r["why"] is None and all(re.search(n, t["text"]) for n in q["need"]) and not any(re.search(n, t["text"]) for n in q["never"])
+        rows.append({"id": q["id"], "ok": bool(ok), "state": t["state"], "check": t["check"], "why": r["why"], "first": round(first or 0, 1), "seconds": round(time.time() - t0, 1), "text": t["text"], "raw": t["raw"]})
+        print("OK " if ok else "LOOK", q["id"], t["state"], t["check"], r["why"] or "", f"first words {rows[-1]['first']} s, all {rows[-1]['seconds']} s\n     ", t["text"].replace("\n", " / ")[:600], flush=True)
+        if t["state"] == "held":
+            print("      raw:", t["raw"].replace("\n", " / ")[:600], flush=True)
+    print("TOTAL", sum(r["ok"] for r in rows), "of", len(rows), "held back", sum(r["state"] == "held" for r in rows))
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"model": name, "rows": rows}, f, ensure_ascii=False, indent=1)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 4:
+        sys.exit(__doc__)
+    main(*sys.argv[1:])

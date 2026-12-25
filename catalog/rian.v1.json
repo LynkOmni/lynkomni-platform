@@ -81,6 +81,16 @@
    "disk_gb": 6,
    "state": "to_test",
    "note": "Makes the careful tries beside qwen3.5-9b: another maker, so it does not share its misreadings."
+  },
+  {
+   "id": "gemma-4-e2b",
+   "for": "flex",
+   "licence": "apache-2.0",
+   "repo": "google/gemma-4-E2B-it",
+   "memory_gb": 4,
+   "disk_gb": 4,
+   "state": "to_test",
+   "note": "For the person's own phone, tablet or computer. Sizes are placeholders until it is measured on real phones."
   }
  ],
  "prompts": {
