@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "e43da23e77ab65818d85adf05733c812548d5d9b05f83e3c4ff9e48af023764a",
+ "source_sha256": "358ca913954f667330fbaca0879647b42a08cb8370851f0d4f0bee69e3db362e",
  "texts": {
   "lb_add": "Adăugați o parte",
   "lb_all": "Toate subiectele",
@@ -316,6 +316,9 @@
   "lb_use": "Folosiți asta",
   "lb_waiting_for": "Așteaptă {part}",
   "lb_when": "Publicați pe",
-  "lb_yes": "Da"
+  "lb_yes": "Da",
+  "lb_sv_away": "Pune deoparte",
+  "lb_sv_home": "Arată articolele noi pe pagina mea de Acasă",
+  "lb_sv_new": "Nou pe LynkBlog"
  }
 }

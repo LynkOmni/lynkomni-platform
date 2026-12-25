@@ -87,7 +87,7 @@ LOCKED_API = {"prices": {"tracking_shipment_cents": 1, "geocoding_per_1000_cents
 LOCKED_EMULATORS = {"ladder": (1, 2, 5, None), "lynkpos": (1, 2, 5, None), "own_units": ("lynkbooking", "lynksentry", "lynkattend", "lynkqueue", "lynksurvey", "lynkbet", "lynkhr", "lynkproject", "lynkfiles", "lynkschool", "lynkproperty", "lynkgate", "lynkcctv"),   # build section 4B (2026-11-25): their devices follow their own locked units, no new limit
                     # owner 2026-11-19: extra devices priced so the next tier stays the better deal, and a day pass for events
                     "extra_cents": {"lynkpos": 1000, "lynkstock": 300, "lynkrewards": 300, "lynkessential": 200,
-                                    "lynkmotion_land": 1400, "lynkmotion_sea": 1900, "lynkmotion_air": 2700, "lynktrace": 800, "lynkguard": 1400},
+                                    "lynkmotion_land": 1400, "lynkmotion_sea": 1900, "lynkmotion_air": 2700, "lynktrace": 800, "lynkguard": 1400, "lynkcheck": 800},
                     "day_pass": (100, 7)}
 
 
@@ -236,7 +236,7 @@ class TestPriceLock(unittest.TestCase):
         from core import emulators as E
         for f in billing.EMULATOR_FAMILIES:
             if f not in LOCKED_EMULATORS["own_units"]:
-                for t in ("plus", "pro"):                                    # stacking extras never beats the next tier
+                for t in ("plus", "pro"):      # stacking extras never beats the next tier
                     nxt = billing.MT[billing.MT.index(t) + 1]
                     i = billing.MT.index(t)
                     plus3 = round(billing.FAMILIES[f][3][i] * 100) + 3 * LOCKED_EMULATORS["extra_cents"][f]
@@ -341,6 +341,11 @@ class CheckLock(unittest.TestCase):
                                    "extra_500_cases_cents", "extra_5000_codes_cents", "support")}
         got.update({"partner_share_bps": billing.SERVICE_FEES["check_partner_share_bps"], "yearly_months": billing.YEARLY_MONTHS})
         self.assertEqual(got, LOCKED_CHECK)
+
+    def test_one_more_lynkcheck_device_is_eight_dollars_and_moving_up_stays_the_better_deal(self):
+        plus, pro, top = billing.FAMILIES["lynkcheck"][3][1:]; one = billing.EMULATOR_EXTRA_CENTS["lynkcheck"]
+        self.assertEqual((one, [t["emulator_slots"] for t in billing.FEATURES["lynkcheck"]]), (800, [1, 2, 5, None]))   # owner 2026-12-25
+        self.assertGreater(plus * 100 + 3 * one, pro * 100)          # 9 + 3 x 8 = 33 for five devices on Plus; Pro has five for 29
 
     def test_lynkcheck_is_its_own_family_outside_lynksuite_and_never_an_engine(self):
         self.assertIn("lynkcheck", billing.FAMILIES); self.assertNotIn("lynkcheck", billing.SUITE_MEMBERS); self.assertNotIn("lynkcheck", billing.ENGINES)

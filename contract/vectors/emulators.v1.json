@@ -58,6 +58,11 @@
   "gate.operator_desk": "lynkgate",
   "school.staff_phone": "lynkschool",
   "property.care_phone": "lynkproperty",
+  "check.desk": "lynkcheck",
+  "check.scanner": "lynkcheck",
+  "check.inspector": "lynkcheck",
+  "check.kiosk": null,
+  "check.board": null,
   "gate.control_room": "lynkgate",
   "cctv.control_room": "lynkcctv",
   "cctv.monitoring_desk": "lynkcctv",
@@ -72,6 +77,7 @@
   "lynkbet": 0,
   "lynkbooking": 0,
   "lynkcctv": 0,
+  "lynkcheck": 0,
   "lynkfiles": 0,
   "lynkgate": 0,
   "lynkguard": 0,
@@ -4870,6 +4876,371 @@
     "ok": true,
     "refused": null,
     "missing": []
+   }
+  },
+  {
+   "emulator": "check.desk",
+   "caps": {
+    "short_side": 390,
+    "touch": true,
+    "camera": true,
+    "speaker": true,
+    "os": "android"
+   },
+   "result": {
+    "ok": true,
+    "refused": null,
+    "missing": []
+   }
+  },
+  {
+   "emulator": "check.desk",
+   "caps": {
+    "short_side": 1080,
+    "touch": false,
+    "keys": true,
+    "speaker": true,
+    "os": "tv"
+   },
+   "result": {
+    "ok": true,
+    "refused": null,
+    "missing": []
+   }
+  },
+  {
+   "emulator": "check.desk",
+   "caps": {
+    "short_side": 200,
+    "touch": true,
+    "os": "android"
+   },
+   "result": {
+    "ok": false,
+    "refused": "screen_too_small",
+    "missing": []
+   }
+  },
+  {
+   "emulator": "check.desk",
+   "caps": {
+    "short_side": 800,
+    "os": "windows"
+   },
+   "result": {
+    "ok": false,
+    "refused": "no_way_to_use",
+    "missing": []
+   }
+  },
+  {
+   "emulator": "check.desk",
+   "caps": {
+    "short_side": 800,
+    "touch": true,
+    "keys": false,
+    "os": "ios",
+    "hardware": [
+     "scanner"
+    ]
+   },
+   "result": {
+    "ok": true,
+    "refused": null,
+    "missing": []
+   }
+  },
+  {
+   "emulator": "check.scanner",
+   "caps": {
+    "short_side": 390,
+    "touch": true,
+    "camera": true,
+    "speaker": true,
+    "os": "android"
+   },
+   "result": {
+    "ok": true,
+    "refused": null,
+    "missing": []
+   }
+  },
+  {
+   "emulator": "check.scanner",
+   "caps": {
+    "short_side": 1080,
+    "touch": false,
+    "keys": true,
+    "speaker": true,
+    "os": "tv"
+   },
+   "result": {
+    "ok": true,
+    "refused": null,
+    "missing": []
+   }
+  },
+  {
+   "emulator": "check.scanner",
+   "caps": {
+    "short_side": 200,
+    "touch": true,
+    "os": "android"
+   },
+   "result": {
+    "ok": false,
+    "refused": "screen_too_small",
+    "missing": []
+   }
+  },
+  {
+   "emulator": "check.scanner",
+   "caps": {
+    "short_side": 800,
+    "os": "windows"
+   },
+   "result": {
+    "ok": false,
+    "refused": "no_way_to_use",
+    "missing": []
+   }
+  },
+  {
+   "emulator": "check.scanner",
+   "caps": {
+    "short_side": 800,
+    "touch": true,
+    "keys": false,
+    "os": "ios",
+    "hardware": [
+     "scanner"
+    ]
+   },
+   "result": {
+    "ok": true,
+    "refused": null,
+    "missing": []
+   }
+  },
+  {
+   "emulator": "check.inspector",
+   "caps": {
+    "short_side": 390,
+    "touch": true,
+    "camera": true,
+    "speaker": true,
+    "os": "android"
+   },
+   "result": {
+    "ok": true,
+    "refused": null,
+    "missing": []
+   }
+  },
+  {
+   "emulator": "check.inspector",
+   "caps": {
+    "short_side": 1080,
+    "touch": false,
+    "keys": true,
+    "speaker": true,
+    "os": "tv"
+   },
+   "result": {
+    "ok": true,
+    "refused": null,
+    "missing": []
+   }
+  },
+  {
+   "emulator": "check.inspector",
+   "caps": {
+    "short_side": 200,
+    "touch": true,
+    "os": "android"
+   },
+   "result": {
+    "ok": false,
+    "refused": "screen_too_small",
+    "missing": []
+   }
+  },
+  {
+   "emulator": "check.inspector",
+   "caps": {
+    "short_side": 800,
+    "os": "windows"
+   },
+   "result": {
+    "ok": false,
+    "refused": "no_way_to_use",
+    "missing": []
+   }
+  },
+  {
+   "emulator": "check.inspector",
+   "caps": {
+    "short_side": 800,
+    "touch": true,
+    "keys": false,
+    "os": "ios",
+    "hardware": [
+     "scanner"
+    ]
+   },
+   "result": {
+    "ok": true,
+    "refused": null,
+    "missing": []
+   }
+  },
+  {
+   "emulator": "check.kiosk",
+   "caps": {
+    "short_side": 390,
+    "touch": true,
+    "camera": true,
+    "speaker": true,
+    "os": "android"
+   },
+   "result": {
+    "ok": true,
+    "refused": null,
+    "missing": []
+   }
+  },
+  {
+   "emulator": "check.kiosk",
+   "caps": {
+    "short_side": 1080,
+    "touch": false,
+    "keys": true,
+    "speaker": true,
+    "os": "tv"
+   },
+   "result": {
+    "ok": true,
+    "refused": null,
+    "missing": []
+   }
+  },
+  {
+   "emulator": "check.kiosk",
+   "caps": {
+    "short_side": 200,
+    "touch": true,
+    "os": "android"
+   },
+   "result": {
+    "ok": false,
+    "refused": "screen_too_small",
+    "missing": []
+   }
+  },
+  {
+   "emulator": "check.kiosk",
+   "caps": {
+    "short_side": 800,
+    "os": "windows"
+   },
+   "result": {
+    "ok": false,
+    "refused": "no_way_to_use",
+    "missing": []
+   }
+  },
+  {
+   "emulator": "check.kiosk",
+   "caps": {
+    "short_side": 800,
+    "touch": true,
+    "keys": false,
+    "os": "ios",
+    "hardware": [
+     "scanner"
+    ]
+   },
+   "result": {
+    "ok": true,
+    "refused": null,
+    "missing": []
+   }
+  },
+  {
+   "emulator": "check.board",
+   "caps": {
+    "short_side": 390,
+    "touch": true,
+    "camera": true,
+    "speaker": true,
+    "os": "android"
+   },
+   "result": {
+    "ok": false,
+    "refused": "screen_too_small",
+    "missing": []
+   }
+  },
+  {
+   "emulator": "check.board",
+   "caps": {
+    "short_side": 1080,
+    "touch": false,
+    "keys": true,
+    "speaker": true,
+    "os": "tv"
+   },
+   "result": {
+    "ok": true,
+    "refused": null,
+    "missing": []
+   }
+  },
+  {
+   "emulator": "check.board",
+   "caps": {
+    "short_side": 200,
+    "touch": true,
+    "os": "android"
+   },
+   "result": {
+    "ok": false,
+    "refused": "screen_too_small",
+    "missing": []
+   }
+  },
+  {
+   "emulator": "check.board",
+   "caps": {
+    "short_side": 800,
+    "os": "windows"
+   },
+   "result": {
+    "ok": false,
+    "refused": "no_way_to_use",
+    "missing": []
+   }
+  },
+  {
+   "emulator": "check.board",
+   "caps": {
+    "short_side": 800,
+    "touch": true,
+    "keys": false,
+    "os": "ios",
+    "hardware": [
+     "scanner"
+    ]
+   },
+   "result": {
+    "ok": true,
+    "refused": null,
+    "missing": [
+     {
+      "need": "remote_or_keys",
+      "way": "use_remote_or_keyboard"
+     }
+    ]
    }
   },
   {
@@ -11220,6 +11591,150 @@
   },
   {
    "family": "lynkcctv",
+   "tier": "max",
+   "extras": 12,
+   "next": null
+  },
+  {
+   "family": "lynkcheck",
+   "tier": "free",
+   "extras": 0,
+   "next": null
+  },
+  {
+   "family": "lynkcheck",
+   "tier": "free",
+   "extras": 1,
+   "next": null
+  },
+  {
+   "family": "lynkcheck",
+   "tier": "free",
+   "extras": 2,
+   "next": null
+  },
+  {
+   "family": "lynkcheck",
+   "tier": "free",
+   "extras": 3,
+   "next": null
+  },
+  {
+   "family": "lynkcheck",
+   "tier": "free",
+   "extras": 6,
+   "next": null
+  },
+  {
+   "family": "lynkcheck",
+   "tier": "free",
+   "extras": 12,
+   "next": null
+  },
+  {
+   "family": "lynkcheck",
+   "tier": "plus",
+   "extras": 0,
+   "next": null
+  },
+  {
+   "family": "lynkcheck",
+   "tier": "plus",
+   "extras": 1,
+   "next": null
+  },
+  {
+   "family": "lynkcheck",
+   "tier": "plus",
+   "extras": 2,
+   "next": null
+  },
+  {
+   "family": "lynkcheck",
+   "tier": "plus",
+   "extras": 3,
+   "next": "pro"
+  },
+  {
+   "family": "lynkcheck",
+   "tier": "plus",
+   "extras": 6,
+   "next": null
+  },
+  {
+   "family": "lynkcheck",
+   "tier": "plus",
+   "extras": 12,
+   "next": null
+  },
+  {
+   "family": "lynkcheck",
+   "tier": "pro",
+   "extras": 0,
+   "next": null
+  },
+  {
+   "family": "lynkcheck",
+   "tier": "pro",
+   "extras": 1,
+   "next": null
+  },
+  {
+   "family": "lynkcheck",
+   "tier": "pro",
+   "extras": 2,
+   "next": null
+  },
+  {
+   "family": "lynkcheck",
+   "tier": "pro",
+   "extras": 3,
+   "next": null
+  },
+  {
+   "family": "lynkcheck",
+   "tier": "pro",
+   "extras": 6,
+   "next": null
+  },
+  {
+   "family": "lynkcheck",
+   "tier": "pro",
+   "extras": 12,
+   "next": "max"
+  },
+  {
+   "family": "lynkcheck",
+   "tier": "max",
+   "extras": 0,
+   "next": null
+  },
+  {
+   "family": "lynkcheck",
+   "tier": "max",
+   "extras": 1,
+   "next": null
+  },
+  {
+   "family": "lynkcheck",
+   "tier": "max",
+   "extras": 2,
+   "next": null
+  },
+  {
+   "family": "lynkcheck",
+   "tier": "max",
+   "extras": 3,
+   "next": null
+  },
+  {
+   "family": "lynkcheck",
+   "tier": "max",
+   "extras": 6,
+   "next": null
+  },
+  {
+   "family": "lynkcheck",
    "tier": "max",
    "extras": 12,
    "next": null

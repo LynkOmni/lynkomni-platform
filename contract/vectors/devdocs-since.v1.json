@@ -662,6 +662,8 @@
   "permission:cards:cards.freeze_request": "2026-12-24",
   "permission:cards:limits.write": "2026-12-24",
   "permission:cards:statements.read": "2026-12-24",
+  "permission:cards:tracking.events": "2026-12-25",
+  "permission:cards:tracking.read": "2026-12-25",
   "permission:cctv:alarms.events": "2026-12-24",
   "permission:cctv:alarms.read": "2026-12-24",
   "permission:cctv:cameras.read": "2026-12-24",

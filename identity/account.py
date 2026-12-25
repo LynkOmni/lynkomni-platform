@@ -25,7 +25,7 @@ CONSENT_SCOPES = {"health-pack": "business health pack (LynkStat Score and trend
                   "location-share": "people you choose see your trip or live location until the share ends (Arrive Safe)"}
 MAX_CONSENT_DAYS = {"health-pack": 90, "accountant": 365, "lender": 30, "developer-app": 365, "support": 1, "supplier-sell-through": 365, "location-share": 30}
 REGISTRATION_STEPS = ("profile", "registration", "tax_number", "bank_account")
-PAGES = ("overview", "profile", "security", "businesses", "orders", "transactions", "wallet", "billing", "memberships", "privacy", "permissions", "notifications", "messages", "support", "assist", "payslips", "invoices", "buyers", "payments", "start", "storefront", "trips", "collect",
+PAGES = ("overview", "profile", "security", "businesses", "orders", "transactions", "wallet", "addresses", "billing", "memberships", "privacy", "permissions", "notifications", "messages", "support", "assist", "payslips", "invoices", "buyers", "payments", "start", "storefront", "trips", "collect",
          "attendance", "tickets", "answers", "panel", "scan", "me", "saved", "passes", "checks", "votes", "learning", "shopping", "cards", "names", "ideas", "expenses", "device", "work", "documents")   # NEW UPDATE 4 (section 2): My details, My tickets, My answers, the LynkSurvey Panel
 def _now(n): return time.time() if n is None else n
 
@@ -659,7 +659,7 @@ class Account:
     def close_if_due(s, person, now=None):
         r = s.db.execute("select status,closes_at,lynkid from acct_people where person=?", (person,)).fetchone()
         if r[0] != "closing" or _now(now) < r[1]: return False
-        s.sign_out_everywhere(person, now); s.outside.account_deleted(person, now); s.elsewhere.end_all(person, now, stop=True); s.idp.close_person(person); s.p.vault.delete_subject(person); s.my_data.gone(person); s.p.person_side.gone(person); s.p.rewards.gone(person); s.p.wallet.gone(person); s.follow.gone(person); s.take.gone(person)
+        s.sign_out_everywhere(person, now); s.outside.account_deleted(person, now); s.elsewhere.end_all(person, now, stop=True); s.idp.close_person(person); s.p.vault.delete_subject(person); s.my_data.gone(person); s.p.person_side.gone(person); s.p.rewards.gone(person); s.p.wallet.gone(person); s.p.my_addresses.gone(person); s.follow.gone(person); s.take.gone(person)
         s.db.execute("update acct_people set status='closed' where person=?", (person,)); s.db.commit()
         s.emit(person, "AccountClosed", {"lynkid": r[2]}, now); return True                      # the LynkID and the username stay reserved for ever
     # ---- businesses and the accountant's client switcher

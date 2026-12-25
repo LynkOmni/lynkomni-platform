@@ -297,9 +297,14 @@
    "scopes": [
     "cards.freeze_request",
     "limits.write",
-    "statements.read"
+    "statements.read",
+    "tracking.read",
+    "tracking.events"
    ],
-   "own_account": true
+   "own_account": true,
+   "tracks": [
+    "card_request"
+   ]
   },
   {
    "id": "developer",
@@ -944,7 +949,8 @@
     "market_order",
     "refund",
     "market_return",
-    "market_problem"
+    "market_problem",
+    "pre_order"
    ]
   },
   {

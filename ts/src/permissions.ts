@@ -63,7 +63,10 @@ const pEsc = (s: string): string => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;"
 
 // ---- The only place that touches the device's access questions -----------------------------------------------------------------
 type Nav = Navigator & { permissions?: { query(d: { name: string }): Promise<{ state: string }> }; bluetooth?: { requestDevice(o: object): Promise<unknown> };
-  contacts?: { select(p: string[], o?: object): Promise<unknown> } };
+  contacts?: { select(p: string[], o?: object): Promise<{ email?: string[] }[]> } };
+/** The one contact the person picked in the device's own list, until the feature that asked takes it; never kept or sent from here. */
+let pickedEmail = "";
+export const takeContactEmail = (): string => { const e = pickedEmail; pickedEmail = ""; return e; };
 const hasApi = (kind: Access): boolean => {
   if (typeof navigator === "undefined") return false;
   const n = navigator as Nav, w = globalThis as unknown as Record<string, unknown>;
@@ -102,7 +105,7 @@ export async function askDevice(kind: Access): Promise<boolean> {
       case "location": return await new Promise<boolean>((done) => n.geolocation.getCurrentPosition(() => done(true), () => done(false), { maximumAge: 600000, timeout: 15000 }));
       case "notifications": return (await (w["Notification"] as { requestPermission(): Promise<string> }).requestPermission()) === "granted";
       case "bluetooth": await n.bluetooth!.requestDevice({ acceptAllDevices: true }); return true;
-      case "contacts": await n.contacts!.select(["name"], { multiple: false }); return true;
+      case "contacts": { const got = await n.contacts!.select(["name", "email"], { multiple: false }); pickedEmail = got?.[0]?.email?.[0] ?? ""; return got.length > 0; }
       case "nfc": { const R = w["NDEFReader"] as new () => { scan(): Promise<void> }; await new R().scan(); return true; }
       case "motion": return (await (w["DeviceMotionEvent"] as { requestPermission(): Promise<string> }).requestPermission()) === "granted";
       case "clipboard": await n.clipboard.readText(); return true;
@@ -146,15 +149,16 @@ export function accessCardHtml(t: PmT, kind: Access, icon?: (id: string) => stri
 export const otherWayHtml = (t: PmT, kind: Access): string =>
   `<p class="pm-instead" role="status"><strong>${pEsc(t("pm_instead_title"))}</strong> ${pEsc(t(`pm_in_${PERMISSIONS.kinds[kind].instead}`))}</p>`;
 
+/** One access: what it is for, its state now, how to change it, and Ask now. The page that needs it may show its own row too. */
+export function accessRowHtml(t: PmT, k: Access, s: AccessState): string {
+  const how = s === "blocked" ? "pm_change_blocked" : s === "allowed" ? "pm_change_allowed" : s === "not_on_device" ? "pm_st_not_on_device" : "pm_change_ask";
+  const act = s === "ask" ? `<button type="button" class="secondary" data-pm="ask:${k}">${pEsc(t("pm_ask_now"))}</button>` : "";
+  return `<li class="pm-item" data-access="${k}" data-state="${s}"><div class="pm-what"><strong>${pEsc(t(`pm_k_${k}`))}</strong><span class="pm-for">${pEsc(t(`pm_why_${k}`))}</span></div>
+      <div class="pm-now"><span class="pm-state">${pEsc(t(`pm_st_${s}`))}</span><span class="pm-how">${pEsc(t(how))}</span>${act}</div></li>`;
+}
 /** Every access with what it is for, its state now and how to change it (a person's own device: account site, apps). */
 export function permissionsPageHtml(t: PmT, states: Partial<Record<Access, AccessState>>): string {
-  const how = (s: AccessState): string => (s === "blocked" ? t("pm_change_blocked") : s === "allowed" ? t("pm_change_allowed") : s === "not_on_device" ? t(`pm_st_not_on_device`) : t("pm_change_ask"));
-  const rows = ACCESS_KINDS.map((k) => {
-    const s = states[k] ?? "ask";
-    const act = s === "ask" ? `<button type="button" class="secondary" data-pm="ask:${k}">${pEsc(t("pm_ask_now"))}</button>` : "";
-    return `<li class="pm-item" data-access="${k}" data-state="${s}"><div class="pm-what"><strong>${pEsc(t(`pm_k_${k}`))}</strong><span class="pm-for">${pEsc(t(`pm_why_${k}`))}</span></div>
-      <div class="pm-now"><span class="pm-state">${pEsc(t(`pm_st_${s}`))}</span><span class="pm-how">${pEsc(how(s))}</span>${act}</div></li>`;
-  }).join("");
+  const rows = ACCESS_KINDS.map((k) => accessRowHtml(t, k, states[k] ?? "ask")).join("");
   return `<section class="pm-page" aria-labelledby="pmPageT"><h2 id="pmPageT">${pEsc(t("pm_page"))}</h2><p class="pm-intro">${pEsc(t("pm_page_intro"))}</p>
     <ul class="pm-list">${rows}</ul><p class="pm-note">${pEsc(t("pm_never_asked"))}</p></section>`;
 }

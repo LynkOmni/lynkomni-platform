@@ -3714,8 +3714,8 @@
      "id": "cloud",
      "leader": "Cloud archives and encryption",
      "lynkomni": "Video encrypted before it leaves the site, with cloud copies by plan, in the cloud part",
-     "built": false,
-     "build_in": "9"
+     "built": true,
+     "where": "core/camera_keys.py, services/camera_cloud.py, services/cctv_cloud.py (tests/test_cctv_cloud.py); the storage itself is a sandbox until video_storage is ready"
     },
     {
      "id": "camera_care",

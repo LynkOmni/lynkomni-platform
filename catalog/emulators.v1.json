@@ -1789,6 +1789,161 @@
    "contract_since": 28
   },
   {
+   "id": "check.desk",
+   "service": "lynkcheck",
+   "devices": [
+    "LynkTab",
+    "LynkPC",
+    "LynkMobile"
+   ],
+   "built_in": "merchant-phone",
+   "build_section": 7,
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal",
+     "external"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 28
+  },
+  {
+   "id": "check.scanner",
+   "service": "lynkcheck",
+   "devices": [
+    "LynkMobile",
+    "LynkPOS"
+   ],
+   "built_in": "check-phone",
+   "build_section": 7,
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal",
+     "external"
+    ]
+   },
+   "hardware": [
+    "scanner"
+   ],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 28
+  },
+  {
+   "id": "check.inspector",
+   "service": "lynkcheck",
+   "devices": [
+    "LynkMobile",
+    "LynkTab"
+   ],
+   "built_in": "check-phone",
+   "build_section": 7,
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal",
+     "external"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 28
+  },
+  {
+   "id": "check.kiosk",
+   "service": "lynkcheck",
+   "devices": [
+    "LynkKiosk",
+    "LynkTab"
+   ],
+   "built_in": "lynk-kiosk",
+   "build_section": 7,
+   "planned": false,
+   "counted": false,
+   "customer_facing": true,
+   "user": "none",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal",
+     "external"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 28
+  },
+  {
+   "id": "check.board",
+   "service": "lynkcheck",
+   "devices": [
+    "LynkDScreen"
+   ],
+   "built_in": "lynk-dscreen",
+   "build_section": 7,
+   "planned": false,
+   "counted": false,
+   "customer_facing": true,
+   "user": "none",
+   "shared_with": null,
+   "checks": {
+    "touch": {
+     "touch": false,
+     "why": "board"
+    },
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal",
+     "external"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 540,
+    "outputs": []
+   },
+   "contract_since": 28
+  },
+  {
    "id": "gate.control_room",
    "service": "lynkgate",
    "devices": [
@@ -2028,8 +2183,7 @@
   "lynkvote": "13",
   "lynkexchange": "10",
   "lynkproperty": "9B",
-  "lynkjobs": "8B",
-  "lynkcheck": "7"
+  "lynkjobs": "8B"
  },
  "sides_rule": "The side follows the address map (catalog/addresses.v1.json storefront): the in-person till, the door, reception, the counter and the kiosks are workspace-only, so their emulators are internal; the Business app on a phone and the stock handheld serve both sides; a customer-facing screen shows the side it was assigned from.",
  "staff_lock": "Owner rule 2026-11-24: every emulator whose user is \"needed\" or \"optional\" (a shared staff device) signs each person in with their own PIN through ts/src/devicekit.ts (StaffLock, StaffGate; rules in identity/device_access.py): waits and a locked PIN after wrong tries, never a wipe; a duress PIN that opens the device's quiet limited view while DuressSignalled leaves silently; a lock after two minutes without use; big or sensitive acts approved with a manager's or the owner's own PIN, never the person serving. Basic phones take a duress PIN at sign-in and at a sale (core/channels.py, identity/basic_phone.py). A planned emulator gets it in the build section that builds it; tests/test_staff_lock.py checks every built one."

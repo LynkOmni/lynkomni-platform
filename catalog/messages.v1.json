@@ -4420,6 +4420,246 @@
    "actions": [],
    "build_section": 9,
    "note": "LynkGate, for the site's own desk: a site has not been heard from; its gates keep working"
+  },
+  {
+   "id": "cctv_alarm_urgent",
+   "area": "devices",
+   "trigger": "CameraAlarmRaised",
+   "audience": "staff",
+   "basis": "safety",
+   "priority": "critical",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 9,
+   "note": "LynkCCTV, one person at a time: the panic button, or smoke in the picture. Please look; LynkOmni never calls the police by itself"
+  },
+  {
+   "id": "cctv_alarm_silent",
+   "area": "devices",
+   "trigger": "CameraAlarmRaised",
+   "audience": "staff",
+   "basis": "safety",
+   "priority": "critical",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 9,
+   "note": "LynkCCTV, only to the people the owner named for it: somebody typed the PIN that asks for help quietly. Do not call the site"
+  },
+  {
+   "id": "cctv_alarm_check",
+   "area": "devices",
+   "trigger": "CameraAlarmRaised",
+   "audience": "staff",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 9,
+   "note": "LynkCCTV, one person at a time: a camera saw something to look at. Never an accusation"
+  },
+  {
+   "id": "cctv_alarm_care",
+   "area": "devices",
+   "trigger": "CameraAlarmRaised",
+   "audience": "staff",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 9,
+   "note": "LynkCCTV: a camera gives no picture, or a place was not opened or closed on time"
+  },
+  {
+   "id": "cctv_camera_down",
+   "area": "devices",
+   "trigger": "CameraHealthChanged",
+   "audience": "staff",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 9,
+   "note": "LynkCCTV: how many cameras of a site have given no usable picture for ten minutes"
+  },
+  {
+   "id": "cctv_site_quiet",
+   "area": "devices",
+   "trigger": "CameraHealthChanged",
+   "audience": "staff",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 9,
+   "note": "LynkCCTV: a site has not been heard from; its cameras keep recording"
+  },
+  {
+   "id": "cctv_video_lost",
+   "area": "devices",
+   "trigger": "VideoCopyLost",
+   "audience": "staff",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 9,
+   "note": "LynkCCTV: a safe copy of some video was lost and is made again"
+  },
+  {
+   "id": "cctv_request_due",
+   "area": "devices",
+   "trigger": "VideoRequestStepped",
+   "audience": "staff",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 9,
+   "note": "LynkCCTV: the time to answer somebody about video of themselves is running out"
+  },
+  {
+   "id": "cctv_request_answered",
+   "area": "devices",
+   "trigger": "VideoRequestStepped",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 9,
+   "note": "LynkCCTV: the business answered what you asked about video of you"
+  },
+  {
+   "id": "cctv_share_opened",
+   "area": "devices",
+   "trigger": "VideoShareChanged",
+   "audience": "staff",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 9,
+   "note": "LynkCCTV: video you shared was opened for the first time; never by whom"
+  },
+  {
+   "id": "cctv_monitoring_ending",
+   "area": "devices",
+   "trigger": "MonitoringShareChanged",
+   "audience": "staff",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 9,
+   "note": "LynkCCTV: a monitoring company stops watching a site soon"
+  },
+  {
+   "id": "cctv_software_back",
+   "area": "devices",
+   "trigger": "RecorderSoftwareChanged",
+   "audience": "staff",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 9,
+   "note": "LynkCCTV: new software did not work, so the earlier one was put back"
   }
  ],
  "system": {

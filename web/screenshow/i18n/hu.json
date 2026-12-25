@@ -7,7 +7,7 @@
  "source_sha256": "87a9f75010d8227382e51ccb23993f926d75304cf8772fb23a0bfe4970c79131",
  "texts": {
   "ss_approve": "Jóváhagyás",
-  "ss_dates": "Írj be egy valós dátumot, ahol az utolsó nap nem korábbi az elsőnél.",
+  "ss_dates": "Írjon be egy valós dátumot, ahol az utolsó nap nem korábbi az elsőnél.",
   "ss_e_end": "Válassza ki az ajánlat utolsó napját.",
   "ss_e_full": "A képernyőkön {n} üzenet fér el. Előbb töröljön egyet.",
   "ss_e_text": "Rövidítse a szöveget {n} karakterre.",

@@ -62,6 +62,7 @@ import { KD_PAGES, KdView } from "./checkview.js";
 import type { AccessGate } from "./permissions.js";
 import { CC_PAGES, CcView } from "./ccview.js";
 import { CW_PAGES } from "./cwview.js";
+import { HF_PAGES, HfView } from "./foundview.js";
 import { CwOwn } from "./cwown.js";
 import { FB_PAGES, FbView } from "./feedview.js";
 import { AG_PAGES, AgView } from "./agentview.js";
@@ -215,6 +216,8 @@ export class OfficeView {
   rw: RewardsView;
   /** LynkChat's contact centre (ts/src/ccview.ts on LynkChat's engine): the live board, the team inbox, people, queues and service levels. */
   cc: CcView;
+  /** LynkGrow's How people find you (ts/src/foundview.ts): totals only. */
+  readonly hf: HfView;
   /** LynkChat's CHAT pages (ts/src/cwview.ts): links and codes, what was agreed, shared chats, safe chats and the look. */
   cw: CwOwn;
   /** LynkSurvey's global feedback programme (ts/src/feedview.ts on LynkSurvey's engine): results by place and language, surveys in many languages and closing the loop. */
@@ -302,6 +305,7 @@ export class OfficeView {
     this.ag = new AgView({ t: c.t, icon: c.icon, today: c.today });
     this.rd = new RdView({ t: c.t, icon: c.icon, today: c.today, agents: () => this.ag.X, books: () => this.acc.books, billsIn: () => this.bn.X, inv: () => this.inv.L, contracts: () => this.ct.k, deals: () => this.pipe.deals, stock: () => this.sales.stock, ...(c.payroll ? { pay: () => { const p = c.payroll?.(); return p && "sheets" in p ? (p as unknown as LivePay) : null; } } : {}), ...(c.portfolio ? { projects: c.portfolio } : {}) });
     this.fw = new FwView({ t: c.t, icon: c.icon, today: c.today, money: c.money });
+    this.hf = new HfView({ t: c.t, icon: c.icon, today: c.today, lang: () => c.lang?.() ?? "en", ...(c.tier ? { tier: c.tier } : {}) });
     this.gr = new GrView({ t: c.t, icon: c.icon, today: c.today, money: c.money });
     this.sch = new SchoolView({ t: c.t, icon: c.icon, today: c.today, share: (bp) => `${(bp / 100).toFixed(2).replace(/\.?0+$/, "")}%`, money: c.money, minor: (x) => flMinor(x, apMajorText(0, this.acc.books.gl.entity.currency).split(".")[1]?.length ?? 0), currency: () => this.acc.books.gl.entity.currency, offset: () => ofOffset(c.country?.() ?? "", c.today) });
     this.prp = new PropertyView({ invoicer: () => lkInvoicerFor(this.inv.L), t: c.t, icon: c.icon, today: c.today, share: (bp) => `${(bp / 100).toFixed(2).replace(/\.?0+$/, "")}%`, money: (n, cur) => (cur === this.acc.books.gl.entity.currency ? c.money(n) : `${apMajorText(n, cur)} ${cur}`), minor: (x, cur) => flMinor(x, apMajorText(0, cur).split(".")[1]?.length ?? 0), currency: () => this.acc.books.gl.entity.currency, country: () => c.country?.() ?? "", time: (t) => new Date((t + ofOffset(c.country?.() ?? "", c.today)) * 1000).toISOString().slice(0, 16).replace("T", " "), offset: () => ofOffset(c.country?.() ?? "", c.today) });
@@ -358,6 +362,7 @@ export class OfficeView {
     if ((AC_PAGES as readonly string[]).includes(page)) return page === "ac_learn" ? this.ac.draw(page) : this.outRow(page, this.ac.draw(page));
     if ((KD_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.kd.draw(page));
     if ((CU_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.cu.draw(page));
+    if ((HF_PAGES as readonly string[]).includes(page)) return this.hf.draw(page);
     if ((CW_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.cw.draw(page));
     if ((CC_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.cc.draw(page));
     if ((FB_PAGES as readonly string[]).includes(page)) return this.outRow(page, this.fb.draw(page));
@@ -600,7 +605,7 @@ export class OfficeView {
       if (d && (OUTPUT_KINDS as readonly string[]).includes(kind)) deliverOutput(d, kind as OutputKind);
       return true;
     }
-    if (this.fr.act(a) || this.ow.act(a) || this.outv.act(a) || this.gd.act(a) || this.prp.act(a) || this.sch.act(a) || this.tc.act(a) || this.bo.act(a) || this.dv.act(a) || (a.startsWith("of:vf:se:") && this.sea.act(a.slice(9).split(":"))) || (a.startsWith("of:vf:ai:") && this.air.act(a.slice(9).split(":"))) || this.rd.act(a) || this.acc.act(a) || this.crm.act(a) || this.pipe.act(a) || this.ct.act(a) || this.inv.act(a) || this.sales.act(a) || this.gl.act(a) || this.buy.act(a) || this.gp.act(a) || this.mk.act(a) || this.sn.act(a) || this.gc.act(a) || this.bf.act(a) || this.cd.act(a) || this.cu.act(a) || this.gv.act(a) || this.kd.act(a) || this.ac.act(a) || this.rw.act(a) || this.vr.act(a) || this.dr.act(a) || this.ei.act(a) || this.bn.act(a) || this.wh.act(a) || this.sc.act(a) || this.sa.act(a) || this.sk.act(a) || this.exp.act(a) || this.com.act(a) || this.rev.act(a) || this.cs.act(a) || this.sd.act(a) || this.cc.act(a) || this.cw.act(a) || this.fb.act(a) || this.ag.act(a) || this.fw.act(a) || this.gr.act(a) || this.gw.act(a) || this.dp.act(a) || this.xd.act(a) || this.pa.act(a) || this.fa.act(a) || this.co.act(a) || this.fc.act(a) || this.pt.act(a) || this.bd.act(a) || this.cf.act(a) || this.ts.act(a)) return true;
+    if (this.hf.act(a) || this.fr.act(a) || this.ow.act(a) || this.outv.act(a) || this.gd.act(a) || this.prp.act(a) || this.sch.act(a) || this.tc.act(a) || this.bo.act(a) || this.dv.act(a) || (a.startsWith("of:vf:se:") && this.sea.act(a.slice(9).split(":"))) || (a.startsWith("of:vf:ai:") && this.air.act(a.slice(9).split(":"))) || this.rd.act(a) || this.acc.act(a) || this.crm.act(a) || this.pipe.act(a) || this.ct.act(a) || this.inv.act(a) || this.sales.act(a) || this.gl.act(a) || this.buy.act(a) || this.gp.act(a) || this.mk.act(a) || this.sn.act(a) || this.gc.act(a) || this.bf.act(a) || this.cd.act(a) || this.cu.act(a) || this.gv.act(a) || this.kd.act(a) || this.ac.act(a) || this.rw.act(a) || this.vr.act(a) || this.dr.act(a) || this.ei.act(a) || this.bn.act(a) || this.wh.act(a) || this.sc.act(a) || this.sa.act(a) || this.sk.act(a) || this.exp.act(a) || this.com.act(a) || this.rev.act(a) || this.cs.act(a) || this.sd.act(a) || this.cc.act(a) || this.cw.act(a) || this.fb.act(a) || this.ag.act(a) || this.fw.act(a) || this.gr.act(a) || this.gw.act(a) || this.dp.act(a) || this.xd.act(a) || this.pa.act(a) || this.fa.act(a) || this.co.act(a) || this.fc.act(a) || this.pt.act(a) || this.bd.act(a) || this.cf.act(a) || this.ts.act(a)) return true;
     const [, k = "", v = "", w = ""] = a.split(":");
     if (k === "tab") this.tab = v === "more" ? "details" : v;
     else if (k === "addfig" && (STATS.measures.figures as readonly string[]).includes(v)) this.measure = `${this.measure.trimEnd()} ${v}`.trim();   // a figure's code goes into the formula

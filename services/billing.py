@@ -152,7 +152,7 @@ FEATURES = {
                    reports=("daily_summary", "daily_alert", "weekly", "monthly", "assist_weekly_insight"), forecasts=True),
               dict(businesses=None, viewers=None, imported_records_per_month=1000000, outside_sources=None, history_months=None, predictions=True,
                    custom_ai_reports=True, consolidation=True, white_label=True, api=True, webhooks=True, custom_reports=True, scheduled_reports=True)],   # LynkStat (took over LynkDash); LynkOmni's own data is never counted
- "lynkgrow": [dict(daily_insight=True), dict(weekly_insights=True), dict(full_intelligence=True, marketplace_tools=True, financing_access=True), dict(business_protection=True, priority_financing=True)],
+ "lynkgrow": [dict(found_report="month_total", daily_insight=True), dict(found_report="monthly", weekly_insights=True), dict(found_report="weekly", full_intelligence=True, marketplace_tools=True, financing_access=True), dict(found_report="daily", business_protection=True, priority_financing=True)],
  # LynkChat's month and history are CHAT_LIMITS above, shown on the plan cards from here (owner locked 2026-12-25; prices unchanged).
  "lynkchat": [dict(seats=1, customer_messaging=True, conversations_per_month=CHAT_LIMITS["free"]["conversations"], extra_1000_conversations_cents=None,
                    assistant_solved_per_month=CHAT_LIMITS["free"]["assistant_solved"], chat_history_months=CHAT_LIMITS["free"]["history_months"]),
@@ -460,7 +460,8 @@ FEATURES["lynkbet"] = [
 # never counts (core/emulators.py). Extra devices on Plus and Pro: EMULATOR_EXTRA_CENTS; a day pass for events: SERVICE_FEES.
 EMULATOR_LADDER = (1, 2, 5, None)
 EMULATOR_FAMILIES = ("lynkpos", "lynkstock", "lynkrewards", "lynkessential", "lynkbooking", "lynkmotion_land", "lynkmotion_sea", "lynkmotion_air", "lynktrace", "lynkguard", "lynksentry",
-                     "lynkattend", "lynkqueue", "lynksurvey", "lynkbet", "lynkhr", "lynkproject", "lynkfiles", "lynkschool", "lynkproperty", "lynkgate", "lynkcctv")   # build sections 4B and 9B (LynkSchool: its learners; LynkProperty: its units) LynkGate and LynkCCTV: no new limit, their own locked units
+                     "lynkattend", "lynkqueue", "lynksurvey", "lynkbet", "lynkhr", "lynkproject", "lynkfiles", "lynkschool", "lynkproperty", "lynkgate", "lynkcctv",   # build sections 4B and 9B (LynkSchool: its learners; LynkProperty: its units) LynkGate and LynkCCTV: no new limit, their own locked units
+                     "lynkcheck")   # CHECK UPDATE 117: no device number of its own, so the LynkPOS ladder; one more device $8 a month on Plus and Pro (owner 2026-12-25)
 for _f in EMULATOR_FAMILIES:
     for _i in range(len(MT)):
         if _f == "lynkpos":
@@ -496,7 +497,7 @@ SERVICE_FEES = {
 # each is the Pro price per device times 1.35, rounded up to whole dollars (at least $2), so stacking extras never beats the next
 # tier and the panel says so when the next tier costs less. LOCKED with the prices (tests/test_price_lock.py).
 EMULATOR_EXTRA_CENTS = {"lynkpos": 1000, "lynkstock": 300, "lynkrewards": 300, "lynkessential": 200,
-                        "lynkmotion_land": 1400, "lynkmotion_sea": 1900, "lynkmotion_air": 2700, "lynktrace": 800, "lynkguard": 1400}
+                        "lynkmotion_land": 1400, "lynkmotion_sea": 1900, "lynkmotion_air": 2700, "lynktrace": 800, "lynkguard": 1400, "lynkcheck": 800}   # LynkCheck: owner 2026-12-25, the same rule (29 / 5 x 1.35, rounded up)
 # LynkBooking: its devices follow its own places (BOOKING_PLACES_INCLUDED). LOCATION UPDATE (2026-11-26): LynkMotion's three ladders and
 # LynkTrace follow the same locked rule (Pro price / 5 devices x 1.35, rounded up); LynkTrace keeps LynkMotion's earlier 800.
 # LynkA, LynkQ and LynkS: any two or all three paid plans held together take 20% off each of them (a bundle discount, not a link;

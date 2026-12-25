@@ -128,6 +128,7 @@
   "crowd",
   "motion"
  ],
+ "alarm_kinds_since": {"own": 29, "not_opened": 29, "not_closed": 29},
  "alarm_kinds": [
   "intrusion",
   "line",
@@ -429,6 +430,7 @@
    "gone"
   ]
  },
+ "cloud_side": {"rule": "The site watches and decides by itself. The cloud tells people, waits, reminds and counts. An alarm goes to one person at a time in the owner's order; somebody who is going stops the calling, and somebody who passes it on or does not answer brings the next one. A silent alarm is told only to the people the owner named for it, never on the site it came from, and is in no list anybody there can read. LynkOmni never calls the police by itself. Who asked about video of themselves is forgotten 30 days after the answer. Working values.", "rounds": 2, "camera_quiet_s": 600, "site_quiet_s": 900, "request_remind_days": [7, 2, 0], "monitoring_remind_days": [7, 1], "forget_people_days": 30},
  "quality": {
   "rule": "What a camera writes, in kilobits a second. The person sees before saving how many days then fit on the disk.",
   "kbps": {

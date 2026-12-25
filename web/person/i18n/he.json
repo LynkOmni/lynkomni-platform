@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "29b844142c28fe11e993038303c45bc79e18bc49665faf4f59ba8248ba74c719",
+ "source_sha256": "ac51f642d6a863a2d893e105e2e9781ddfe202ead2cf6184c44fe6c00c0572b4",
  "texts": {
   "pn_address": "הכתובת שמתחת לקוד",
   "pn_camera_on": "מחפש קוד.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "חיבור המכשיר הזה לעסק",
   "pn_k_gift": "פתיחת כרטיס מתנה",
   "pn_k_join_queue": "הצטרפות לתור",
+  "pn_k_keep_paper": "שמירת קבלה או כרטיס",
   "pn_k_open": "פתיחת דף של LynkOmni",
   "pn_k_open_ballot": "פתיחת פתק הצבעה",
   "pn_k_pay": "תשלום",

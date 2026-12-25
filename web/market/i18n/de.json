@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "08b0397e745b5299be35730e0db8d26ee431e240c3e4a25d4b7f7a5b0b25d082",
+ "source_sha256": "8938696b3be75e4d27279c7c6e41e690d80bb6cdd7d47620e5e0db255880b7fd",
  "texts": {
   "mk_accept": "Annehmen",
   "mk_add": "In den Warenkorb",
@@ -353,6 +353,15 @@
   "mkd_wants": "Der Käufer möchte: {what}",
   "mkd_words_few": "Ein Wort erscheint erst nach {n} Besuchen.",
   "mk_v_named": "Meinen Namen dazu zeigen",
-  "mk_v_unnamed": "Niemand sieht, wer es geschrieben hat."
+  "mk_v_unnamed": "Niemand sieht, wer es geschrieben hat.",
+  "mk_away": "{distance} vom Geschäft",
+  "mk_directions": "So kommen Sie hin",
+  "mk_to_home": "Zuhause",
+  "mk_to_other": "Andere",
+  "mk_to_work": "Arbeit",
+  "mk_where": "Wohin",
+  "mk_where_add": "Adresse hinzufügen",
+  "mk_where_need": "Fügen Sie eine Adresse hinzu, damit das Geschäft liefern kann.",
+  "mk_where_pin": "Diese Adresse hat keinen Ort auf der Karte, daher ist eine Gebühr nach Entfernung nicht bekannt."
  }
 }

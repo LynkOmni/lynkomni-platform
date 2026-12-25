@@ -54,6 +54,23 @@ class Orders(unittest.TestCase):
         with self.assertRaises(ValueError): self.k.shop_moves(self.m, o, "on_the_way", now=T0)  # a check that ended since the order holds it
         self.assertEqual(ask()["why"], "no_delivery")
 
+    def test_the_distance_comes_from_the_two_places_and_only_the_one_carrying_sees_the_address(self):
+        buyer = "ann"; f = self.p.account.follow; f.a._lynkid = lambda person: "LOID-1"; f.a.emit = lambda *a, **k: None
+        self.k.set_shop(self.m, own={"rule": "distance", "base": 1000, "per_km": 500, "most_metres": 5000, "by": "own_rider"}, place=[1_950_000, 30_060_000])
+        home = f.save_address(buyer, "home", "", T0, {"pin": [1_968_000, 30_060_000], "look_for": "blue gate", "wishes": ["call"]}); street = f.save_address(buyer, "work", "12 Market Street", T0)
+        self.assertEqual(self.k.metres(buyer, self.m, home), 1990)                               # 0.018 degrees x 110,574 m (a degree north at the equator) = 1,990.3 m
+        items = [{"listing": self.rice, "qty_milli": 1000}]; go = lambda total, a, **k: self.buy(total, pay="cash", way="delivery", items=items, buyer=buyer, address=a, **k)
+        self.assertEqual(go(31500, home, metres=1), {"refused": "price_changed", "total": 32000, "currency": "USD"})      # 300.00 + 10.00 + 2 started km x 5.00: the page's own distance is not believed
+        self.assertEqual(go(30000, street)["refused"], "no_delivery")                           # no pin, so no distance to price by
+        with self.assertRaises(ValueError): self.buy(32000, pay="cash", way="delivery", items=items, buyer="eve", address=home)
+        o = go(32000, home)["order"]; self.assertNotIn("gate", json.dumps([e["payload"] for e in self.p.c.store.since(self.m, 0)]))
+        self.assertEqual((self.k.where(o, "deliverer"), self.k.where(o, "shop"), self.k.where(o, "buyer")["label"]), ({}, {}, "home"))
+        for x in ("accepted", "ready", "on_the_way"): self.k.shop_moves(self.m, o, x, now=T0)
+        f.save_address(buyer, "home", "", T0, {"pin": [0, 0], "note": "moved"}, change=home)      # the order on its way keeps its own copy
+        self.assertEqual(self.k.where(o, "deliverer"), {"look_for": "blue gate", "pin": [1_968_000, 30_060_000], "wishes": ["call"]}); self.assertEqual(self.k.where(o, "shop"), {})
+        self.k.hand_over(self.m, o, self.k.hand_code(buyer, o), now=T0 + 60); self.assertEqual(self.k.where(o, "deliverer"), {})
+        self.k.tick(T0 + 60 + 14 * 86_400 - 1); self.assertTrue(self.k.where(o, "buyer")); self.k.tick(T0 + 60 + 14 * 86_400); self.assertEqual(self.k.where(o, "buyer"), {})
+
     def steps(self, kind, rec): return [x["step"] for x in self.p.c.store.of(self.m, "TrackingStepReached") for x in [x["payload"]] if (x["kind"], x["record"]) == (kind, rec)]
 
     def test_every_order_and_refund_is_followed_on_the_one_tracker(self):
