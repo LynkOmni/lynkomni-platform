@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "50c8dde465c215829014dc7d44bffea6e58aec239727a04319283d3ae33fa5a8",
+ "source_sha256": "83e0830d5baf61d81dcc61192234d758dd7e43cc62a0bc0c7acb79d9473dbf90",
  "texts": {
   "ah_a": "自行处理：只限无害的小事。",
   "ah_b": "在您按下“{confirm}”之后：对您工作内容的更改。",
@@ -262,6 +262,13 @@
   "hp_thanks": "谢谢。您的回答已计入一次。",
   "hp_why": "哪里不对？",
   "hp_yes": "有",
-  "title": "帮助页面"
+  "title": "帮助页面",
+  "ah_h_rian": "背后的 AI",
+  "ah_rian": "{name} 是 LynkOmni 自己的 AI，建立在开放模型之上。它可能出错：重要的内容请核对。",
+  "ah_rian_few": "{lang}：测试题还不够",
+  "ah_rian_private": "除非您明确同意，您的聊天绝不会用来训练它。",
+  "ah_rian_score": "{lang}：{n} 道测试题中答对 {right}，不确定 {unsure}，答错 {wrong}",
+  "ah_rian_sums": "它从不自己算出数字。它写出算式，由 LynkOmni 计算。",
+  "ah_rian_version": "版本 {v}，测试于 {day}"
  }
 }

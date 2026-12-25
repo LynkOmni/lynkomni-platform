@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "50c8dde465c215829014dc7d44bffea6e58aec239727a04319283d3ae33fa5a8",
+ "source_sha256": "83e0830d5baf61d81dcc61192234d758dd7e43cc62a0bc0c7acb79d9473dbf90",
  "texts": {
   "ah_a": "Von sich aus: nur Kleinigkeiten, die nichts schaden.",
   "ah_b": "Nachdem Sie {confirm} gedrückt haben: Änderungen an Ihrer Arbeit.",
@@ -262,6 +262,13 @@
   "hp_thanks": "Danke. Ihre Antwort wurde einmal gezählt.",
   "hp_why": "Was war nicht in Ordnung?",
   "hp_yes": "Ja",
-  "title": "Hilfeseite"
+  "title": "Hilfeseite",
+  "ah_h_rian": "Die KI dahinter",
+  "ah_rian": "{name} ist LynkOmnis eigene KI, gebaut auf offenen Modellen. Sie kann sich irren: Prüfen Sie, was wichtig ist.",
+  "ah_rian_few": "{lang}: noch nicht genug Testfragen",
+  "ah_rian_private": "Ihre Chats trainieren sie nie, außer Sie sagen klar Ja.",
+  "ah_rian_score": "{lang}: {right} von {n} Testfragen richtig, {unsure} unsicher, {wrong} falsch",
+  "ah_rian_sums": "Sie rechnet nie selbst. Sie schreibt die Rechnung auf, und LynkOmni rechnet sie aus.",
+  "ah_rian_version": "Version {v}, getestet am {day}"
  }
 }

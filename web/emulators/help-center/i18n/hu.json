@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "50c8dde465c215829014dc7d44bffea6e58aec239727a04319283d3ae33fa5a8",
+ "source_sha256": "83e0830d5baf61d81dcc61192234d758dd7e43cc62a0bc0c7acb79d9473dbf90",
  "texts": {
   "ah_a": "Magától: csak apróságokat, amelyek semminek sem ártanak.",
   "ah_b": "A(z) {confirm} gomb megnyomása után: változások a munkájában.",
@@ -262,6 +262,13 @@
   "hp_thanks": "Köszönjük. A válaszát egyszer számoltuk.",
   "hp_why": "Mi volt a gond?",
   "hp_yes": "Igen",
-  "title": "Súgóoldal"
+  "title": "Súgóoldal",
+  "ah_h_rian": "A mögötte álló MI",
+  "ah_rian": "A {name} a LynkOmni saját MI-je, nyílt modellekre építve. Tévedhet: ellenőrizze, ami fontos.",
+  "ah_rian_few": "{lang}: még nincs elég tesztkérdés",
+  "ah_rian_private": "Az Ön csevegései soha nem tanítják, hacsak egyértelműen igent nem mond.",
+  "ah_rian_score": "{lang}: {n} tesztkérdésből {right} helyes, {unsure} bizonytalan, {wrong} hibás",
+  "ah_rian_sums": "Soha nem számol ki önállóan egy számot. Leírja a műveletet, és a LynkOmni kiszámolja.",
+  "ah_rian_version": "{v} verzió, tesztelve: {day}"
  }
 }

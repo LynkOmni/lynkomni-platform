@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "50c8dde465c215829014dc7d44bffea6e58aec239727a04319283d3ae33fa5a8",
+ "source_sha256": "83e0830d5baf61d81dcc61192234d758dd7e43cc62a0bc0c7acb79d9473dbf90",
  "texts": {
   "ah_a": "Fúnra rẹ̀: àwọn ohun kékeré nìkan tí kò lè pa ohunkóhun lára.",
   "ah_b": "Lẹ́yìn tí o bá tẹ {confirm}: àwọn àyípadà nínú iṣẹ́ rẹ.",
@@ -262,6 +262,13 @@
   "hp_thanks": "A dúpẹ́. A ka ìdáhùn rẹ lẹ́ẹ̀kan.",
   "hp_why": "Kí ni kò tọ́?",
   "hp_yes": "Bẹ́ẹ̀ ni",
-  "title": "Ojú-ìwé ìrànlọ́wọ́"
+  "title": "Ojú-ìwé ìrànlọ́wọ́",
+  "ah_h_rian": "AI tó wà lẹ́yìn rẹ̀",
+  "ah_rian": "{name} ni AI ti LynkOmni fúnra rẹ̀, tí a kọ́ lórí àwọn àwòṣe tó ṣí sílẹ̀. Ó lè ṣàṣìṣe: yẹ ohun tó ṣe pàtàkì wò.",
+  "ah_rian_few": "{lang}: ìbéèrè ìdánwò kò tíì tó",
+  "ah_rian_private": "Àwọn ìjíròrò rẹ kì í kọ́ ọ láé, àyàfi tí o bá sọ bẹ́ẹ̀ ni kedere.",
+  "ah_rian_score": "{lang}: {right} nínú {n} ìbéèrè ìdánwò tọ̀nà, {unsure} kò dájú, {wrong} kò tọ̀nà",
+  "ah_rian_sums": "Kì í ṣe ìṣirò iye fúnra rẹ̀ láé. Ó ń kọ ìṣirò náà, LynkOmni sì ń ṣe é.",
+  "ah_rian_version": "Ẹ̀dà {v}, a dán an wò ní {day}"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "50c8dde465c215829014dc7d44bffea6e58aec239727a04319283d3ae33fa5a8",
+ "source_sha256": "83e0830d5baf61d81dcc61192234d758dd7e43cc62a0bc0c7acb79d9473dbf90",
  "texts": {
   "ah_a": "Tự làm: chỉ những việc nhỏ không gây hại gì.",
   "ah_b": "Sau khi bạn nhấn {confirm}: các thay đổi trong công việc của bạn.",
@@ -262,6 +262,13 @@
   "hp_thanks": "Cảm ơn bạn. Câu trả lời của bạn đã được tính một lần.",
   "hp_why": "Điều gì chưa ổn?",
   "hp_yes": "Có",
-  "title": "Trang trợ giúp"
+  "title": "Trang trợ giúp",
+  "ah_h_rian": "AI đứng phía sau",
+  "ah_rian": "{name} là AI riêng của LynkOmni, xây trên các mô hình mở. AI có thể sai: hãy kiểm tra điều quan trọng.",
+  "ah_rian_few": "{lang}: chưa đủ câu hỏi thử",
+  "ah_rian_private": "Các cuộc trò chuyện của bạn không bao giờ huấn luyện AI, trừ khi bạn nói đồng ý rõ ràng.",
+  "ah_rian_score": "{lang}: đúng {right} trên {n} câu hỏi thử, không chắc {unsure}, sai {wrong}",
+  "ah_rian_sums": "AI không bao giờ tự tính ra con số. AI viết phép tính và LynkOmni tính.",
+  "ah_rian_version": "Phiên bản {v}, thử ngày {day}"
  }
 }

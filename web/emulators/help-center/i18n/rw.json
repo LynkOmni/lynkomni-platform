@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "50c8dde465c215829014dc7d44bffea6e58aec239727a04319283d3ae33fa5a8",
+ "source_sha256": "83e0830d5baf61d81dcc61192234d758dd7e43cc62a0bc0c7acb79d9473dbf90",
  "texts": {
   "ah_a": "Ubwayo: utuntu duto gusa tutagira icyo twangiza.",
   "ah_b": "Nyuma yo gukanda {confirm}: impinduka mu kazi kawe.",
@@ -262,6 +262,13 @@
   "hp_thanks": "Murakoze. Igisubizo cyawe cyabazwe rimwe.",
   "hp_why": "Ni iki kitari kimeze neza?",
   "hp_yes": "Yego",
-  "title": "Urupapuro rw'ubufasha"
+  "title": "Urupapuro rw'ubufasha",
+  "ah_h_rian": "AI iri inyuma yayo",
+  "ah_rian": "{name} ni AI ya LynkOmni ubwayo, yubatswe kuri moderi zifunguye. Ishobora kwibeshya: genzura iby'ingenzi.",
+  "ah_rian_few": "{lang}: nta bibazo by'igerageza bihagije biraboneka",
+  "ah_rian_private": "Ibiganiro byawe ntibijya biyitoza, keretse uvuze yego ku buryo bugaragara.",
+  "ah_rian_score": "{lang}: ibibazo {right} kuri {n} by'igerageza ni byo, {unsure} ntibizwi neza, {wrong} si byo",
+  "ah_rian_sums": "Ntijya ibara umubare ubwayo. Yandika imibare, LynkOmni ikayibara.",
+  "ah_rian_version": "Verisiyo {v}, yageragejwe {day}"
  }
 }

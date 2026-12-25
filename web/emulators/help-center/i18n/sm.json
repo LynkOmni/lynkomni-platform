@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "50c8dde465c215829014dc7d44bffea6e58aec239727a04319283d3ae33fa5a8",
+ "source_sha256": "83e0830d5baf61d81dcc61192234d758dd7e43cc62a0bc0c7acb79d9473dbf90",
  "texts": {
   "ah_a": "Na o ia: na o mea laiti e lē afaina ai se mea.",
   "ah_b": "A uma ona e oomi le {confirm}: suiga i lau galuega.",
@@ -262,6 +262,13 @@
   "hp_thanks": "Faʻafetai. Ua faitauina faʻatasi lau tali.",
   "hp_why": "O le ā le mea na sesē?",
   "hp_yes": "Ioe",
-  "title": "Itulau fesoasoani"
+  "title": "Itulau fesoasoani",
+  "ah_h_rian": "O le AI i tua atu",
+  "ah_rian": "O {name} o le AI lava a LynkOmni, na fausia i luga o faʻataʻitaʻiga tatala. E mafai ona sese: siaki mea e tāua.",
+  "ah_rian_few": "{lang}: e leʻi lava fesili faʻataʻitaʻi",
+  "ah_rian_private": "E lē aʻoaʻoina lava o ia e au talanoaga, seʻi vagana ua e faʻamalamalama mai ioe.",
+  "ah_rian_score": "{lang}: {right} o le {n} fesili faʻataʻitaʻi ua saʻo, {unsure} e lē mautinoa, {wrong} ua sese",
+  "ah_rian_sums": "E lē faitauina lava e ia se numera. E tusi e ia le faitauga, ae faitau e LynkOmni.",
+  "ah_rian_version": "Lomiga {v}, na faʻataʻitaʻia i le {day}"
  }
 }

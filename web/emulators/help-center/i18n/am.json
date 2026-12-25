@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "50c8dde465c215829014dc7d44bffea6e58aec239727a04319283d3ae33fa5a8",
+ "source_sha256": "83e0830d5baf61d81dcc61192234d758dd7e43cc62a0bc0c7acb79d9473dbf90",
  "texts": {
   "ah_a": "በራሱ፦ ምንም የማይጎዱ ትናንሽ ነገሮችን ብቻ።",
   "ah_b": "{confirm} ከተጫኑ በኋላ፦ በሥራዎ ላይ ለውጦች።",
@@ -262,6 +262,13 @@
   "hp_thanks": "እናመሰግናለን። መልስዎ አንድ ጊዜ ተቆጥሯል።",
   "hp_why": "ምን ችግር ነበር?",
   "hp_yes": "አዎ",
-  "title": "የእገዛ ገጽ"
+  "title": "የእገዛ ገጽ",
+  "ah_h_rian": "ከኋላው ያለው AI",
+  "ah_rian": "{name} በክፍት ሞዴሎች ላይ የተገነባ የLynkOmni የራሱ AI ነው። ሊሳሳት ይችላል፦ አስፈላጊውን ያረጋግጡ።",
+  "ah_rian_few": "{lang}፦ ገና በቂ የሙከራ ጥያቄዎች የሉም",
+  "ah_rian_private": "በግልጽ አዎ ካላሉ በስተቀር ውይይቶችዎ ፈጽሞ አያሠለጥኑትም።",
+  "ah_rian_score": "{lang}፦ ከ{n} የሙከራ ጥያቄዎች {right} ትክክል፣ {unsure} እርግጠኛ ያልሆኑ፣ {wrong} ስህተት",
+  "ah_rian_sums": "ቁጥርን በራሱ ፈጽሞ አያሰላም። ሒሳቡን ይጽፋል፣ LynkOmni ያሰላዋል።",
+  "ah_rian_version": "ስሪት {v}፣ የተሞከረው {day}"
  }
 }

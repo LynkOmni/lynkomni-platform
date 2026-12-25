@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "50c8dde465c215829014dc7d44bffea6e58aec239727a04319283d3ae33fa5a8",
+ "source_sha256": "83e0830d5baf61d81dcc61192234d758dd7e43cc62a0bc0c7acb79d9473dbf90",
  "texts": {
   "ah_a": "Sam: tylko drobne rzeczy, które niczemu nie szkodzą.",
   "ah_b": "Po naciśnięciu {confirm}: zmiany w Twojej pracy.",
@@ -262,6 +262,13 @@
   "hp_thanks": "Dziękujemy. Twoja odpowiedź została policzona raz.",
   "hp_why": "Co było nie tak?",
   "hp_yes": "Tak",
-  "title": "Strona pomocy"
+  "title": "Strona pomocy",
+  "ah_h_rian": "AI, która za nim stoi",
+  "ah_rian": "{name} to własna AI LynkOmni, zbudowana na otwartych modelach. Może się mylić: sprawdź to, co ważne.",
+  "ah_rian_few": "{lang}: jeszcze za mało pytań testowych",
+  "ah_rian_private": "Twoje czaty nigdy jej nie uczą, chyba że wyraźnie się zgodzisz.",
+  "ah_rian_score": "{lang}: {right} z {n} pytań testowych dobrze, {unsure} niepewnie, {wrong} źle",
+  "ah_rian_sums": "Nigdy sama nie oblicza kwoty. Zapisuje działanie, a LynkOmni je liczy.",
+  "ah_rian_version": "Wersja {v}, sprawdzona {day}"
  }
 }

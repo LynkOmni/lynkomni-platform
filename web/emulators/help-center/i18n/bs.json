@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "50c8dde465c215829014dc7d44bffea6e58aec239727a04319283d3ae33fa5a8",
+ "source_sha256": "83e0830d5baf61d81dcc61192234d758dd7e43cc62a0bc0c7acb79d9473dbf90",
  "texts": {
   "ah_a": "Sam: samo sitnice koje ništa ne oštete.",
   "ah_b": "Nakon što pritisnete {confirm}: promjene u vašem radu.",
@@ -262,6 +262,13 @@
   "hp_thanks": "Hvala. Vaš je odgovor ubrojan jednom.",
   "hp_why": "Šta nije bilo u redu?",
   "hp_yes": "Da",
-  "title": "Stranica pomoći"
+  "title": "Stranica pomoći",
+  "ah_h_rian": "Vještačka inteligencija iza njega",
+  "ah_rian": "{name} je vlastita vještačka inteligencija LynkOmnija, izgrađena na otvorenim modelima. Može pogriješiti: provjerite ono što je važno.",
+  "ah_rian_few": "{lang}: još nema dovoljno probnih pitanja",
+  "ah_rian_private": "Vaši razgovori je nikad ne uče, osim ako jasno kažete da.",
+  "ah_rian_score": "{lang}: {right} od {n} probnih pitanja tačno, {unsure} nesigurno, {wrong} netačno",
+  "ah_rian_sums": "Nikad sama ne izračunava iznos. Napiše račun, a LynkOmni ga izračuna.",
+  "ah_rian_version": "Verzija {v}, ispitana {day}"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "50c8dde465c215829014dc7d44bffea6e58aec239727a04319283d3ae33fa5a8",
+ "source_sha256": "83e0830d5baf61d81dcc61192234d758dd7e43cc62a0bc0c7acb79d9473dbf90",
  "texts": {
   "ah_a": "Kendi başına: yalnızca hiçbir şeye zarar vermeyen küçük işler.",
   "ah_b": "{confirm} düğmesine bastıktan sonra: işinizdeki değişiklikler.",
@@ -262,6 +262,13 @@
   "hp_thanks": "Teşekkürler. Yanıtınız bir kez sayıldı.",
   "hp_why": "Sorun neydi?",
   "hp_yes": "Evet",
-  "title": "Yardım sayfası"
+  "title": "Yardım sayfası",
+  "ah_h_rian": "Arkasındaki yapay zekâ",
+  "ah_rian": "{name}, açık modeller üzerine kurulmuş LynkOmni'nin kendi yapay zekâsıdır. Yanılabilir: önemli olanı kontrol edin.",
+  "ah_rian_few": "{lang}: henüz yeterli deneme sorusu yok",
+  "ah_rian_private": "Açıkça evet demedikçe sohbetleriniz onu asla eğitmez.",
+  "ah_rian_score": "{lang}: {n} deneme sorusundan {right} doğru, {unsure} emin değil, {wrong} yanlış",
+  "ah_rian_sums": "Bir rakamı asla kendisi hesaplamaz. İşlemi yazar, LynkOmni hesaplar.",
+  "ah_rian_version": "Sürüm {v}, deneme tarihi {day}"
  }
 }

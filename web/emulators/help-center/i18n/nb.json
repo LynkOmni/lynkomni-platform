@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "50c8dde465c215829014dc7d44bffea6e58aec239727a04319283d3ae33fa5a8",
+ "source_sha256": "83e0830d5baf61d81dcc61192234d758dd7e43cc62a0bc0c7acb79d9473dbf90",
  "texts": {
   "ah_a": "På egen hånd: bare små ting som ikke skader noe.",
   "ah_b": "Etter at du trykker på {confirm}: endringer i arbeidet ditt.",
@@ -262,6 +262,13 @@
   "hp_thanks": "Takk. Svaret ditt ble talt én gang.",
   "hp_why": "Hva var galt?",
   "hp_yes": "Ja",
-  "title": "Hjelpeside"
+  "title": "Hjelpeside",
+  "ah_h_rian": "KI-en bak",
+  "ah_rian": "{name} er LynkOmnis egen KI, bygd på åpne modeller. Den kan ta feil: sjekk det som er viktig.",
+  "ah_rian_few": "{lang}: ikke nok testspørsmål ennå",
+  "ah_rian_private": "Samtalene dine trener den aldri med mindre du tydelig sier ja.",
+  "ah_rian_score": "{lang}: {right} av {n} testspørsmål riktige, {unsure} usikre, {wrong} feil",
+  "ah_rian_sums": "Den regner aldri ut et tall selv. Den skriver regnestykket, og LynkOmni regner det ut.",
+  "ah_rian_version": "Versjon {v}, testet {day}"
  }
 }

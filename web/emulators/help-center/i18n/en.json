@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "50c8dde465c215829014dc7d44bffea6e58aec239727a04319283d3ae33fa5a8",
+ "source_sha256": "83e0830d5baf61d81dcc61192234d758dd7e43cc62a0bc0c7acb79d9473dbf90",
  "texts": {
   "ah_a": "By itself: only small things that harm nothing.",
   "ah_b": "After you press {confirm}: changes to your work.",
@@ -262,6 +262,13 @@
   "hp_thanks": "Thank you. Your answer was counted once.",
   "hp_why": "What was wrong?",
   "hp_yes": "Yes",
-  "title": "Help page"
+  "title": "Help page",
+  "ah_h_rian": "The AI behind it",
+  "ah_rian": "{name} is LynkOmni's own AI, built on open models. It can make mistakes, so check what matters.",
+  "ah_rian_few": "{lang}: not enough test questions yet",
+  "ah_rian_private": "Your chats never train it unless you clearly say yes.",
+  "ah_rian_score": "{lang}: {right} of {n} test questions right, {unsure} not sure, {wrong} wrong",
+  "ah_rian_sums": "It never works out a figure by itself. It writes the sum, and LynkOmni works it out.",
+  "ah_rian_version": "Version {v}, tested {day}"
  }
 }

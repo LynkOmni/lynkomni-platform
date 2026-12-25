@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "50c8dde465c215829014dc7d44bffea6e58aec239727a04319283d3ae33fa5a8",
+ "source_sha256": "83e0830d5baf61d81dcc61192234d758dd7e43cc62a0bc0c7acb79d9473dbf90",
  "texts": {
   "ah_a": "Uit zichzelf: alleen kleine dingen die niets schaden.",
   "ah_b": "Nadat u op {confirm} drukt: wijzigingen in uw werk.",
@@ -262,6 +262,13 @@
   "hp_thanks": "Bedankt. Uw antwoord is één keer geteld.",
   "hp_why": "Wat was er mis?",
   "hp_yes": "Ja",
-  "title": "Hulppagina"
+  "title": "Hulppagina",
+  "ah_h_rian": "De AI erachter",
+  "ah_rian": "{name} is de eigen AI van LynkOmni, gebouwd op open modellen. Ze kan zich vergissen: controleer wat belangrijk is.",
+  "ah_rian_few": "{lang}: nog niet genoeg testvragen",
+  "ah_rian_private": "Uw chats trainen haar nooit, tenzij u duidelijk ja zegt.",
+  "ah_rian_score": "{lang}: {right} van {n} testvragen goed, {unsure} onzeker, {wrong} fout",
+  "ah_rian_sums": "Ze rekent nooit zelf een bedrag uit. Ze schrijft de som en LynkOmni rekent die uit.",
+  "ah_rian_version": "Versie {v}, getest op {day}"
  }
 }

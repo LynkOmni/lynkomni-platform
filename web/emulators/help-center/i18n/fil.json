@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "50c8dde465c215829014dc7d44bffea6e58aec239727a04319283d3ae33fa5a8",
+ "source_sha256": "83e0830d5baf61d81dcc61192234d758dd7e43cc62a0bc0c7acb79d9473dbf90",
  "texts": {
   "ah_a": "Nang mag-isa: maliliit na bagay lang na walang napipinsala.",
   "ah_b": "Pagkatapos mong pindutin ang {confirm}: mga pagbabago sa trabaho mo.",
@@ -262,6 +262,13 @@
   "hp_thanks": "Salamat. Isang beses binilang ang sagot mo.",
   "hp_why": "Ano ang mali?",
   "hp_yes": "Oo",
-  "title": "Pahina ng tulong"
+  "title": "Pahina ng tulong",
+  "ah_h_rian": "Ang AI sa likod nito",
+  "ah_rian": "Ang {name} ang sariling AI ng LynkOmni, na binuo sa mga bukas na modelo. Maaari itong magkamali: suriin ang mahalaga.",
+  "ah_rian_few": "{lang}: kulang pa ang mga tanong sa pagsusulit",
+  "ah_rian_private": "Hindi kailanman ginagamit ang mga chat mo para sanayin ito maliban kung malinaw kang pumayag.",
+  "ah_rian_score": "{lang}: {right} sa {n} tanong sa pagsusulit ang tama, {unsure} hindi sigurado, {wrong} mali",
+  "ah_rian_sums": "Hindi ito kailanman nagkukuwenta ng halaga nang mag-isa. Isinusulat nito ang kuwenta at si LynkOmni ang nagkukuwenta.",
+  "ah_rian_version": "Bersyon {v}, sinubok noong {day}"
  }
 }

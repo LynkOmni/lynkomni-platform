@@ -255,5 +255,12 @@
  "hp_a_bet_paid_w": "I won a bet / get my winnings / pay out my ticket",
  "hp_a_identity_stolen_w": "my account was hacked / my identity was stolen / someone opened an account in my name",
  "hp_a_ad_report_w": "bad advert / this ad is a scam / this advert is offensive",
- "hp_a_ad_stopped_w": "my ad was rejected / my ad is paused / put my advert back"
+ "hp_a_ad_stopped_w": "my ad was rejected / my ad is paused / put my advert back",
+ "ah_h_rian": "The AI behind it",
+ "ah_rian": "{name} is LynkOmni's own AI, built on open models. It can make mistakes, so check what matters.",
+ "ah_rian_sums": "It never works out a figure by itself. It writes the sum, and LynkOmni works it out.",
+ "ah_rian_private": "Your chats never train it unless you clearly say yes.",
+ "ah_rian_score": "{lang}: {right} of {n} test questions right, {unsure} not sure, {wrong} wrong",
+ "ah_rian_few": "{lang}: not enough test questions yet",
+ "ah_rian_version": "Version {v}, tested {day}"
 }

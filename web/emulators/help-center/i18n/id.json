@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "50c8dde465c215829014dc7d44bffea6e58aec239727a04319283d3ae33fa5a8",
+ "source_sha256": "83e0830d5baf61d81dcc61192234d758dd7e43cc62a0bc0c7acb79d9473dbf90",
  "texts": {
   "ah_a": "Dengan sendirinya: hanya hal kecil yang tidak merugikan apa pun.",
   "ah_b": "Setelah Anda menekan {confirm}: perubahan pada pekerjaan Anda.",
@@ -262,6 +262,13 @@
   "hp_thanks": "Terima kasih. Jawaban Anda dihitung satu kali.",
   "hp_why": "Apa yang salah?",
   "hp_yes": "Ya",
-  "title": "Halaman bantuan"
+  "title": "Halaman bantuan",
+  "ah_h_rian": "AI di baliknya",
+  "ah_rian": "{name} adalah AI milik LynkOmni sendiri, dibangun di atas model terbuka. AI ini bisa salah: periksa hal yang penting.",
+  "ah_rian_few": "{lang}: pertanyaan uji belum cukup",
+  "ah_rian_private": "Obrolan Anda tidak pernah melatihnya, kecuali Anda jelas mengatakan ya.",
+  "ah_rian_score": "{lang}: {right} dari {n} pertanyaan uji benar, {unsure} ragu, {wrong} salah",
+  "ah_rian_sums": "AI ini tidak pernah menghitung angka sendiri. AI menulis hitungannya, dan LynkOmni menghitungnya.",
+  "ah_rian_version": "Versi {v}, diuji {day}"
  }
 }

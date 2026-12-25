@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "50c8dde465c215829014dc7d44bffea6e58aec239727a04319283d3ae33fa5a8",
+ "source_sha256": "83e0830d5baf61d81dcc61192234d758dd7e43cc62a0bc0c7acb79d9473dbf90",
  "texts": {
   "ah_a": "De la sine: doar lucruri mici care nu dăunează cu nimic.",
   "ah_b": "După ce apeși {confirm}: schimbări în munca ta.",
@@ -262,6 +262,13 @@
   "hp_thanks": "Mulțumim. Răspunsul a fost numărat o singură dată.",
   "hp_why": "Ce nu a fost în regulă?",
   "hp_yes": "Da",
-  "title": "Pagina de ajutor"
+  "title": "Pagina de ajutor",
+  "ah_h_rian": "IA din spatele lui",
+  "ah_rian": "{name} este IA proprie a LynkOmni, construită pe modele deschise. Poate greși: verificați ce contează.",
+  "ah_rian_few": "{lang}: încă nu sunt destule întrebări de test",
+  "ah_rian_private": "Discuțiile dumneavoastră nu o antrenează niciodată, decât dacă spuneți clar da.",
+  "ah_rian_score": "{lang}: {right} din {n} întrebări de test corecte, {unsure} nesigure, {wrong} greșite",
+  "ah_rian_sums": "Nu calculează niciodată singură o cifră. Scrie calculul, iar LynkOmni îl rezolvă.",
+  "ah_rian_version": "Versiunea {v}, testată la {day}"
  }
 }

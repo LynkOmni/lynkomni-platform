@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "50c8dde465c215829014dc7d44bffea6e58aec239727a04319283d3ae33fa5a8",
+ "source_sha256": "83e0830d5baf61d81dcc61192234d758dd7e43cc62a0bc0c7acb79d9473dbf90",
  "texts": {
   "ah_a": "自分だけで：害のない小さなことだけ。",
   "ah_b": "「{confirm}」を押した後：お仕事の内容の変更。",
@@ -262,6 +262,13 @@
   "hp_thanks": "ありがとうございます。回答は1回として数えられました。",
   "hp_why": "何が問題でしたか？",
   "hp_yes": "はい",
-  "title": "ヘルプページ"
+  "title": "ヘルプページ",
+  "ah_h_rian": "それを支えるAI",
+  "ah_rian": "{name}は、公開モデルをもとに作られたLynkOmni独自のAIです。間違えることがあります。大切なことは確認してください。",
+  "ah_rian_few": "{lang}：テスト問題がまだ足りません",
+  "ah_rian_private": "はっきり「はい」と言わないかぎり、あなたのチャットが学習に使われることはありません。",
+  "ah_rian_score": "{lang}：テスト問題{n}問中、正解{right}、不確か{unsure}、不正解{wrong}",
+  "ah_rian_sums": "自分で数字を計算することはありません。式を書き、LynkOmniが計算します。",
+  "ah_rian_version": "バージョン{v}、テスト日{day}"
  }
 }

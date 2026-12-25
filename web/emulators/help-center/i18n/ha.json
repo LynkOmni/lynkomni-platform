@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "50c8dde465c215829014dc7d44bffea6e58aec239727a04319283d3ae33fa5a8",
+ "source_sha256": "83e0830d5baf61d81dcc61192234d758dd7e43cc62a0bc0c7acb79d9473dbf90",
  "texts": {
   "ah_a": "Da kansa: ƙananan abubuwa kawai da ba sa cutar da komai.",
   "ah_b": "Bayan ka danna {confirm}: sauyi a aikinka.",
@@ -262,6 +262,13 @@
   "hp_thanks": "Mun gode. An ƙidaya amsarka sau ɗaya.",
   "hp_why": "Me ya kasance ba daidai ba?",
   "hp_yes": "Eh",
-  "title": "Shafin taimako"
+  "title": "Shafin taimako",
+  "ah_h_rian": "AI ɗin da ke bayansa",
+  "ah_rian": "{name} shi ne AI na LynkOmni, an gina shi a kan samfura na buɗe. Yana iya yin kuskure: duba abin da ke da muhimmanci.",
+  "ah_rian_few": "{lang}: babu isassun tambayoyin gwaji tukuna",
+  "ah_rian_private": "Tattaunawarku ba ta taɓa horar da shi, sai dai idan kun ce eh a fili.",
+  "ah_rian_score": "{lang}: {right} cikin {n} na tambayoyin gwaji daidai ne, {unsure} ba tabbas, {wrong} ba daidai ba",
+  "ah_rian_sums": "Ba ya taɓa lissafa adadi da kansa. Yana rubuta lissafin, LynkOmni kuma yana ƙididdige shi.",
+  "ah_rian_version": "Sigar {v}, an gwada {day}"
  }
 }

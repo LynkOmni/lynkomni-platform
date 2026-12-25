@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "50c8dde465c215829014dc7d44bffea6e58aec239727a04319283d3ae33fa5a8",
+ "source_sha256": "83e0830d5baf61d81dcc61192234d758dd7e43cc62a0bc0c7acb79d9473dbf90",
  "texts": {
   "ah_a": "스스로: 아무런 해가 없는 작은 일만.",
   "ah_b": "{confirm} 버튼을 누른 뒤: 업무 내용 변경.",
@@ -262,6 +262,13 @@
   "hp_thanks": "감사합니다. 답변이 한 번 집계되었습니다.",
   "hp_why": "무엇이 문제였나요?",
   "hp_yes": "예",
-  "title": "도움말 페이지"
+  "title": "도움말 페이지",
+  "ah_h_rian": "뒤에 있는 AI",
+  "ah_rian": "{name}은(는) 공개 모델 위에 만든 LynkOmni의 자체 AI입니다. 틀릴 수 있으니 중요한 것은 확인하세요.",
+  "ah_rian_few": "{lang}: 아직 시험 문제가 부족합니다",
+  "ah_rian_private": "분명히 동의하지 않는 한 회원님의 채팅은 학습에 쓰이지 않습니다.",
+  "ah_rian_score": "{lang}: 시험 문제 {n}개 중 정답 {right}, 불확실 {unsure}, 오답 {wrong}",
+  "ah_rian_sums": "스스로 숫자를 계산하지 않습니다. 식을 쓰면 LynkOmni가 계산합니다.",
+  "ah_rian_version": "버전 {v}, 시험일 {day}"
  }
 }

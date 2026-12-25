@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "50c8dde465c215829014dc7d44bffea6e58aec239727a04319283d3ae33fa5a8",
+ "source_sha256": "83e0830d5baf61d81dcc61192234d758dd7e43cc62a0bc0c7acb79d9473dbf90",
  "texts": {
   "ah_a": "Kikillanmanta: huch’uy ruwaykunallata, mana imatapas dañaqta.",
   "ah_b": "{confirm} ñit’isqaykimanta: llamk’ayniykipi tikraykuna.",
@@ -262,6 +262,13 @@
   "hp_thanks": "Añay. Kutichiyniyki huk kutilla yupasqa karqan.",
   "hp_why": "¿Imataq mana allinchu karqan?",
   "hp_yes": "Arí",
-  "title": "Yanapay p'anqa"
+  "title": "Yanapay p'anqa",
+  "ah_h_rian": "Qhipanpi kaq AI",
+  "ah_rian": "{name} nisqaqa LynkOmnip kikin AIninmi, kichasqa modelokunapi ruwasqa. Pantayta atin: allin kaqkunata qhaway.",
+  "ah_rian_few": "{lang}: manaraqmi askha prueba tapuykuna kanchu",
+  "ah_rian_private": "Rimanakuyniykikunaqa manam haykaqpas yachachinchu, sut'inta arí niptiykillam.",
+  "ah_rian_score": "{lang}: {n} prueba tapuykunamanta {right} allin, {unsure} mana segurochu, {wrong} pantasqa",
+  "ah_rian_sums": "Manam haykaqpas kikillanmantachu yupayta hurqun. Yupayta qillqan, LynkOmnitaqmi yupan.",
+  "ah_rian_version": "Versión {v}, pruebasqa {day}"
  }
 }

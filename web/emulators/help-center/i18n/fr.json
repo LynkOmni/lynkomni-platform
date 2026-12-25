@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "50c8dde465c215829014dc7d44bffea6e58aec239727a04319283d3ae33fa5a8",
+ "source_sha256": "83e0830d5baf61d81dcc61192234d758dd7e43cc62a0bc0c7acb79d9473dbf90",
  "texts": {
   "ah_a": "De lui-même : seulement de petites choses sans danger.",
   "ah_b": "Après votre appui sur {confirm} : des changements dans votre travail.",
@@ -262,6 +262,13 @@
   "hp_thanks": "Merci. Votre réponse a été comptée une fois.",
   "hp_why": "Qu'est-ce qui n'allait pas ?",
   "hp_yes": "Oui",
-  "title": "Page d'aide"
+  "title": "Page d'aide",
+  "ah_h_rian": "L'IA derrière lui",
+  "ah_rian": "{name} est l'IA de LynkOmni, bâtie sur des modèles ouverts. Elle peut se tromper : vérifiez ce qui compte.",
+  "ah_rian_few": "{lang} : pas encore assez de questions de test",
+  "ah_rian_private": "Vos discussions ne l'entraînent jamais, sauf si vous dites clairement oui.",
+  "ah_rian_score": "{lang} : {right} bonnes réponses sur {n} questions de test, {unsure} incertaines, {wrong} fausses",
+  "ah_rian_sums": "Elle ne calcule jamais un chiffre elle-même. Elle écrit le calcul et LynkOmni le fait.",
+  "ah_rian_version": "Version {v}, testée le {day}"
  }
 }
