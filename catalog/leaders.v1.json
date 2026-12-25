@@ -3162,12 +3162,217 @@
    "name": "LynkExchange",
    "kind": "product",
    "home_section": "10",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Binance, as the reference for how an exchange is organised and protected (Convert, limit and recurring orders, account protections), with Wise Business compared for paying abroad, and OKX. Never for holding customers' money or running a market, which LynkOmni does not do",
+   "sources": [
+    "https://www.binance.com/en/support/faq/detail/3289b5fb64634df8ab99d5f3d99b87ab",
+    "https://www.binance.com/en/support/faq/5026705ac87942069b1bdcf5a99ffc48",
+    "https://www.binance.com/en/blog/security",
+    "https://www.binance.com/square/post/384314395829022",
+    "https://wise.com/gb/business/send-payments",
+    "https://wise.com/gb/blog/send-international-payments"
+   ],
+   "gaps": [
+    {
+     "id": "one_price",
+     "leader": "Convert with one price held for a moment",
+     "lynkomni": "One full price beside the mid-market rate, with what it is made of adding up exactly, and the best of every signed partner",
+     "built": true,
+     "where": "ts/src/xclive.ts, core/exchange.py (EXC-01, EXC-02)"
+    },
+    {
+     "id": "exact_arrival",
+     "leader": "Paying an amount that must arrive",
+     "lynkomni": "The least to pay so that exactly enough arrives, fees and LynkOmni's part included",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-04)"
+    },
+    {
+     "id": "limit_orders",
+     "leader": "Limit orders and automatic conversion at a wanted rate",
+     "lynkomni": "A target rate under the customer's own instruction, held by the partner, only when the partner's own rate reaches it",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-12)"
+    },
+    {
+     "id": "recurring",
+     "leader": "Recurring orders",
+     "lynkomni": "A weekly or monthly instruction with an amount, a highest total and an end, told a day before; a missed time is never made up twice",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-11, EXC-12)"
+    },
+    {
+     "id": "withdrawal_lock",
+     "leader": "A lock on withdrawals for up to seven days",
+     "lynkomni": "Nothing goes out for up to seven days, and nobody can end it early",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-13)"
+    },
+    {
+     "id": "allow_list",
+     "leader": "Withdrawal address list",
+     "lynkomni": "New receivers and new bank details wait a day and can be stopped by anyone let in; a trusted list only the owner changes",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-05)"
+    },
+    {
+     "id": "safety_word",
+     "leader": "Anti-phishing code",
+     "lynkomni": "A word of the person's own on every real message",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-13)"
+    },
+    {
+     "id": "levels",
+     "leader": "Lower fees with volume",
+     "lynkomni": "LynkOmni's part falls by itself with 30 days of use",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-20)"
+    },
+    {
+     "id": "batch",
+     "leader": "Batch payments to 1,000 people",
+     "lynkomni": "A list paid with one yes; a wrong line is named with its reason and nothing is made; no limit on Max",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-08, EXC-09)"
+    },
+    {
+     "id": "approvals",
+     "leader": "Payment approvals",
+     "lynkomni": "A second person above the owner's amount, small payments to the same place added together, and a worse price is never approved unseen",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-06, EXC-07)"
+    },
+    {
+     "id": "forward",
+     "leader": "Fixing a rate for later (not offered by Wise)",
+     "lynkomni": "A held rate used in parts, where the partner offers it, its fee shown first",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-10)"
+    },
+    {
+     "id": "request",
+     "leader": "Asking to be paid from abroad",
+     "lynkomni": "A link whose code is kept only as a fingerprint, paid once, for exactly what was asked",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-16)"
+    },
+    {
+     "id": "ways",
+     "leader": "Several ways to arrive with a time",
+     "lynkomni": "Every way side by side with its price and time, late ones shown, and the fee given back where it was promised",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-03)"
+    },
+    {
+     "id": "tracking",
+     "leader": "Following a transfer",
+     "lynkomni": "The receiver follows it without an account and sees nothing private",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-15, EXC-16)"
+    },
+    {
+     "id": "refunds",
+     "leader": "Refunds",
+     "lynkomni": "Paid but not delivered goes back in full, LynkOmni's part too",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-15)"
+    },
+    {
+     "id": "proof",
+     "leader": "Transfer receipts",
+     "lynkomni": "A proof others can check; one changed figure fails it",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-18)"
+    },
+    {
+     "id": "sharing",
+     "leader": "Paying several people from one conversion",
+     "lynkomni": "Shared to the last unit, and nobody is a whole unit off",
+     "built": true,
+     "where": "core/exchange.py, ts/src/xclive.ts (EXC-17)"
+    },
+    {
+     "id": "limits",
+     "leader": "Limits and rules in the account",
+     "lynkomni": "The owner's own limits per payment and per day in any currency; without a fresh rate nothing is guessed",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-14)"
+    },
+    {
+     "id": "rates",
+     "leader": "Prices, history and alerts",
+     "lynkomni": "Rates with their source and time, old ones say so, and an alert rings once",
+     "built": true,
+     "where": "ts/src/xcratelive.ts (EXC-19)"
+    },
+    {
+     "id": "market",
+     "leader": "A market of other sellers",
+     "lynkomni": "Licensed sellers only, compared by what arrives, never by who pays",
+     "built": true,
+     "where": "ts/src/xcratelive.ts (EXC-19)"
+    },
+    {
+     "id": "custody",
+     "leader": "Proof of reserves and a protection fund, after a theft of about 6.3 billion dollars from its own wallets in October 2026",
+     "lynkomni": "LynkOmni never holds the money, so there is no wallet to rob; the partner's licence, regulator and protection are shown before the first exchange",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-02, EXC-16)"
+    },
+    {
+     "id": "statement",
+     "leader": "Statements",
+     "lynkomni": "The partner's monthly list is matched with our own and every difference is named",
+     "built": true,
+     "where": "ts/src/xclive.ts (EXC-20)"
+    },
+    {
+     "id": "screens",
+     "leader": "Web and mobile apps",
+     "lynkomni": "Convert, Send, Rates, Marketplace and Crypto, the business side, the partner page and the rate board, on every device and in every language",
+     "built": false,
+     "build_in": "10"
+    },
+    {
+     "id": "cloud_parts",
+     "leader": "Everything on the server",
+     "lynkomni": "The new parts in the cloud beside the orders already there: lists, instructions, held rates, asks and alerts, with their events, messages and automations",
+     "built": false,
+     "build_in": "10"
+    },
+    {
+     "id": "api",
+     "leader": "API",
+     "lynkomni": "The business API and its notices, with section 11",
+     "built": false,
+     "build_in": "10"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "EXC-01",
+    "EXC-02",
+    "EXC-03",
+    "EXC-04",
+    "EXC-05",
+    "EXC-06",
+    "EXC-07",
+    "EXC-08",
+    "EXC-09",
+    "EXC-10",
+    "EXC-11",
+    "EXC-12",
+    "EXC-13",
+    "EXC-14",
+    "EXC-15",
+    "EXC-16",
+    "EXC-17",
+    "EXC-18",
+    "EXC-19",
+    "EXC-20"
+   ],
+   "status": "building",
+   "compared": "2026-12-25"
   },
   {
    "id": "lynkvote",

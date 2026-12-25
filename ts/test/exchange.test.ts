@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { levelBps, partBps, quote, aboveMidBps, costOut, xcArrives, xcCross, xcNeed, xcReached, xcWhy } from "../src/exchange.js";
+import { levelBps, partBps, quote, aboveMidBps, costOut, xcArrives, xcCross, xcNeed, xcReached, xcShares, xcWhy } from "../src/exchange.js";
 import { LEVELS } from "../src/exchange.generated.js";
 
 const root = new URL("../../..", import.meta.url).pathname;
@@ -24,4 +24,5 @@ test("fees of the way, the least to pay, why this price and worked-out rates agr
   for (const c of R.why!) assert.deepEqual(attempt(() => xcWhy(...(c.a as Parameters<typeof xcWhy>))), c.expect, JSON.stringify(c.a));
   for (const c of R.cross!) assert.deepEqual(attempt(() => xcCross(...(c.a as Parameters<typeof xcCross>))), c.expect, JSON.stringify(c.a));
   for (const c of R.reached!) assert.deepEqual(attempt(() => xcReached(...(c.a as Parameters<typeof xcReached>))), c.expect, JSON.stringify(c.a));
+  for (const c of R.shares!) assert.deepEqual(attempt(() => xcShares(...(c.a as Parameters<typeof xcShares>))), c.expect, JSON.stringify(c.a));
 });

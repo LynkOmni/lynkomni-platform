@@ -59,3 +59,9 @@ export function xcCross(a: XcRate, b: XcRate): [number, number] {
   if (n / x > big(Number.MAX_SAFE_INTEGER) || d / x > big(Number.MAX_SAFE_INTEGER)) throw new Error("too long for a rate"); return [Number(n / x), Number(d / x)];
 }
 export const xcReached = (rate: XcRate, target: XcRate): boolean => big(rate[0]) * big(target[1]) >= big(target[0]) * big(rate[1]);
+/** An amount shared by weights: it adds up exactly, and nobody is a whole unit away from their exact share. */
+export function xcShares(total: number, weights: readonly number[]): number[] {
+  if (!whole(total, ...weights)) throw new Error("whole numbers only"); if (total < 0 || !weights.length || Math.min(...weights) <= 0) throw new Error("an amount and every share are more than nothing");
+  const w = big(weights.reduce((a, b) => a + b, 0)), out = weights.map((x) => Number((big(total) * big(x)) / w)), rest = weights.map((x) => (big(total) * big(x)) % w), order = weights.map((_, i) => i).sort((a, b) => (rest[a]! > rest[b]! ? -1 : rest[a]! < rest[b]! ? 1 : a - b));
+  for (const i of order.slice(0, total - out.reduce((a, b) => a + b, 0))) out[i]!++; return out;
+}

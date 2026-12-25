@@ -40,6 +40,34 @@ class Rules(unittest.TestCase):
             X.quote(100000, 0.92, 1, 50)                                                  # a rate is never a decimal
 
 
+class Register(unittest.TestCase):
+    def test_the_check_really_catches_a_broken_register(self):
+        import copy
+        from core import exchange as X
+        from tools import exchange_vectors as V
+        self.assertEqual(V.problems(X.REG), [])
+        for change in (lambda r: r["limits"]["people"].reverse(), lambda r: r["states"]["placed"].append("settled"), lambda r: r["states"]["paid"].append("failed"), lambda r: r["states"]["settled"].append("paid"),
+                       lambda r: r["roles"]["approve"].append("staff"), lambda r: r["crypto"].update(referral_cents=200), lambda r: r["needs"].update(hold_rate="Free"), lambda r: r.update(rule="It changes money.")):
+            r = copy.deepcopy(X.REG)
+            change(r)
+            self.assertTrue(V.problems(r))
+
+    def test_worked_by_hand(self):
+        from core import exchange as X
+        self.assertEqual(X.arrives(10_000, 50, 100, 1, 50), 990_000)                      # 10 000 - 50 - 50 = 9 900
+        self.assertEqual(X.net_need(990_000, 50, 100, 1, 50), 9_999 + 1)
+        self.assertEqual(X.shares(100, [1, 1, 1]), [34, 33, 33])
+        self.assertEqual(X.cross([1, 600], [100, 1]), [1, 6])
+
+    def test_no_country_currency_or_chance_in_the_engine(self):
+        import re
+        for f in ("exchange", "xclive", "xcratelive"):
+            with open(os.path.join(ROOT, "ts", "src", f + ".ts"), encoding="utf-8") as h:
+                src = h.read()
+            self.assertIsNone(re.search(r'"(USD|EUR|XAF|RWF|NGN|KES)"', src), f)
+            self.assertNotIn("Math.random", src)
+
+
 class Office(unittest.TestCase):
     def setUp(self):
         from services.platform import Platform

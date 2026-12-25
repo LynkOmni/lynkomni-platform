@@ -10696,6 +10696,266 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_ctv.test.ts; project doc claude/lynkomni-lynkcctv-tasks.md"
+  },
+  {
+   "id": "EXC-01",
+   "title": "A trader sees one full price and exactly what it is made of",
+   "does": "A trader sees one full price and exactly what it is made of",
+   "products": [
+    "lynkexchange"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkExchange alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_exc.test.ts; project doc claude/lynkomni-lynkexchange-tasks.md"
+  },
+  {
+   "id": "EXC-02",
+   "title": "Among three partners the one from which most arrives wins, and an ended licence is out",
+   "does": "Among three partners the one from which most arrives wins, and an ended licence is out",
+   "products": [
+    "lynkexchange"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkExchange alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_exc.test.ts; project doc claude/lynkomni-lynkexchange-tasks.md"
+  },
+  {
+   "id": "EXC-03",
+   "title": "Money for a brother in Nairobi, three ways side by side, and a fee given back when it is late",
+   "does": "Money for a brother in Nairobi, three ways side by side, and a fee given back when it is late",
+   "products": [
+    "lynkexchange"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkExchange alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_exc.test.ts; project doc claude/lynkomni-lynkexchange-tasks.md"
+  },
+  {
+   "id": "EXC-04",
+   "title": "A supplier must get exactly 10,000,000 francs, not one less",
+   "does": "A supplier must get exactly 10,000,000 francs, not one less",
+   "products": [
+    "lynkexchange"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkExchange alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_exc.test.ts; project doc claude/lynkomni-lynkexchange-tasks.md"
+  },
+  {
+   "id": "EXC-05",
+   "title": "A thief who adds a new account gets nothing",
+   "does": "A thief who adds a new account gets nothing",
+   "products": [
+    "lynkexchange"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkExchange alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_exc.test.ts; project doc claude/lynkomni-lynkexchange-tasks.md"
+  },
+  {
+   "id": "EXC-06",
+   "title": "Cutting a payment into small ones does not get past the second person",
+   "does": "Cutting a payment into small ones does not get past the second person",
+   "products": [
+    "lynkexchange"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkExchange alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_exc.test.ts; project doc claude/lynkomni-lynkexchange-tasks.md"
+  },
+  {
+   "id": "EXC-07",
+   "title": "The rate falls while the manager is at lunch, and nobody approves blind",
+   "does": "The rate falls while the manager is at lunch, and nobody approves blind",
+   "products": [
+    "lynkexchange"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkExchange alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_exc.test.ts; project doc claude/lynkomni-lynkexchange-tasks.md"
+  },
+  {
+   "id": "EXC-08",
+   "title": "1,000 salaries go out as one list, and one wrong line stops it with its reason",
+   "does": "1,000 salaries go out as one list, and one wrong line stops it with its reason",
+   "products": [
+    "lynkexchange"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkExchange alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_exc.test.ts; project doc claude/lynkomni-lynkexchange-tasks.md"
+  },
+  {
+   "id": "EXC-09",
+   "title": "The same salary line twice and the same invoice again are shown, not blocked",
+   "does": "The same salary line twice and the same invoice again are shown, not blocked",
+   "products": [
+    "lynkexchange"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkExchange alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_exc.test.ts; project doc claude/lynkomni-lynkexchange-tasks.md"
+  },
+  {
+   "id": "EXC-10",
+   "title": "An importer holds a rate for 60 days and uses it in three parts",
+   "does": "An importer holds a rate for 60 days and uses it in three parts",
+   "products": [
+    "lynkexchange"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkExchange alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_exc.test.ts; project doc claude/lynkomni-lynkexchange-tasks.md"
+  },
+  {
+   "id": "EXC-11",
+   "title": "A standing instruction on the 31st, told a day before, never above its total",
+   "does": "A standing instruction on the 31st, told a day before, never above its total",
+   "products": [
+    "lynkexchange"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkExchange alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_exc.test.ts; project doc claude/lynkomni-lynkexchange-tasks.md"
+  },
+  {
+   "id": "EXC-12",
+   "title": "A target rate is reached for a moment, and a missed month is not made up twice",
+   "does": "A target rate is reached for a moment, and a missed month is not made up twice",
+   "products": [
+    "lynkexchange"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkExchange alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_exc.test.ts; project doc claude/lynkomni-lynkexchange-tasks.md"
+  },
+  {
+   "id": "EXC-13",
+   "title": "Forced at the door, the owner cannot send, and cannot end the pause",
+   "does": "Forced at the door, the owner cannot send, and cannot end the pause",
+   "products": [
+    "lynkexchange"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkExchange alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_exc.test.ts; project doc claude/lynkomni-lynkexchange-tasks.md"
+  },
+  {
+   "id": "EXC-14",
+   "title": "Limits the owner sets hold per payment and per day, in any currency",
+   "does": "Limits the owner sets hold per payment and per day, in any currency",
+   "products": [
+    "lynkexchange"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkExchange alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_exc.test.ts; project doc claude/lynkomni-lynkexchange-tasks.md"
+  },
+  {
+   "id": "EXC-15",
+   "title": "Paid but not delivered goes back in full, and the same answer twice changes nothing",
+   "does": "Paid but not delivered goes back in full, and the same answer twice changes nothing",
+   "products": [
+    "lynkexchange"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkExchange alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_exc.test.ts; project doc claude/lynkomni-lynkexchange-tasks.md"
+  },
+  {
+   "id": "EXC-16",
+   "title": "A designer asks a client abroad to pay, and the receiver of money sees no secrets",
+   "does": "A designer asks a client abroad to pay, and the receiver of money sees no secrets",
+   "products": [
+    "lynkexchange"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkExchange alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_exc.test.ts; project doc claude/lynkomni-lynkexchange-tasks.md"
+  },
+  {
+   "id": "EXC-17",
+   "title": "One payment is shared between five heirs to the last franc",
+   "does": "One payment is shared between five heirs to the last franc",
+   "products": [
+    "lynkexchange"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkExchange alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_exc.test.ts; project doc claude/lynkomni-lynkexchange-tasks.md"
+  },
+  {
+   "id": "EXC-18",
+   "title": "A tax office checks a proof, and one changed figure fails it",
+   "does": "A tax office checks a proof, and one changed figure fails it",
+   "products": [
+    "lynkexchange"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkExchange alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_exc.test.ts; project doc claude/lynkomni-lynkexchange-tasks.md"
+  },
+  {
+   "id": "EXC-19",
+   "title": "Licensed sellers are compared by what arrives, an alert rings once, and crypto stays a referral",
+   "does": "Licensed sellers are compared by what arrives, an alert rings once, and crypto stays a referral",
+   "products": [
+    "lynkexchange"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkExchange alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_exc.test.ts; project doc claude/lynkomni-lynkexchange-tasks.md"
+  },
+  {
+   "id": "EXC-20",
+   "title": "A group's month: levels, the desk, papers, the partner's list and a report that adds up",
+   "does": "A group's month: levels, the desk, papers, the partner's list and a report that adds up",
+   "products": [
+    "lynkexchange"
+   ],
+   "passes": "Every expected outcome in the test holds, worked by hand beside it; works on LynkExchange alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_exc.test.ts; project doc claude/lynkomni-lynkexchange-tasks.md"
   }
  ]
 }

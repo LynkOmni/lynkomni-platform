@@ -12,6 +12,7 @@ This module is the Python reference; ts/src/exchange.ts must agree on every case
 - net_need: the least a person pays so that at least `want` arrives, the way's fee and LynkOmni's part included.
 - why: what the full price is made of, in the to currency: the parts add up exactly to the distance from the mid-market rate.
 - cross: a rate worked out through a common currency, as the shortest fraction. - reached: has a rate reached a target?
+- shares: an amount shared by weights so that it adds up exactly and nobody is a whole unit away from their exact share.
 - cost_out: the book value of foreign money spent, at its average cost.
 """
 import json
@@ -119,3 +120,15 @@ def cross(a, b):
 def reached(rate, target):
     _whole(*rate, *target)
     return rate[0] * target[1] >= target[0] * rate[1]
+
+
+def shares(total, weights):
+    _whole(total, *weights)
+    if total < 0 or not weights or min(weights) <= 0:
+        raise ValueError("an amount and every share are more than nothing")
+    w = sum(weights)
+    out = [total * x // w for x in weights]
+    left = sorted(range(len(weights)), key=lambda i: (-(total * weights[i] % w), i))
+    for i in left[:total - sum(out)]:
+        out[i] += 1
+    return out

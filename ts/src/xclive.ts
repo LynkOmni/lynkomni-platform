@@ -3,9 +3,9 @@
  *  asking to be paid, proof, and the protections every plan has. LynkOmni never holds the money. It works alone: partners, and
  *  every other service, are handed in. Money is whole minor units and a rate is a fraction. */
 import { EXCHANGE_RULES, LEVELS, TIER_PART_BPS } from "./exchange.generated.js";
-import { aboveMidBps, partBps, xcArrives, xcNeed, xcReached, xcWhy } from "./exchange.js";
+import { aboveMidBps, partBps, xcArrives, xcNeed, xcReached, xcShares, xcWhy } from "./exchange.js";
 import type { XcRate } from "./exchange.js";
-import { allocate, repeatDates } from "./books.js";
+import { repeatDates } from "./books.js";
 import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 import type { LiveRates } from "./xcratelive.js";
 
@@ -33,7 +33,7 @@ export interface XcHold { id: string; partner: string; from: string; to: string;
 export interface XcAsk { id: string; code: string; to: string; amount: number; note: string; until: number; state: "open" | "paid" | "ended"; by: string; ref: string }
 
 export const xcNo = (why: string): XcRes => ({ ok: false, why });
-const xcInt = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n > 0, XCP = EXCHANGE_RULES.protect, xcIso = (t: number): string => new Date(t * 1000).toISOString().slice(0, 10), xcDay = (d: string): number => Date.parse(`${d}T00:00:00Z`) / 1000;
+const xcInt = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n > 0, XCP = EXCHANGE_RULES.protect, XCU = EXCHANGE_RULES.level_currency, xcIso = (t: number): string => new Date(t * 1000).toISOString().slice(0, 10), xcDay = (d: string): number => Date.parse(`${d}T00:00:00Z`) / 1000;
 
 export class LiveExchange {
   payees: XcPayee[] = [];
@@ -149,7 +149,7 @@ export class LiveExchange {
   paid(id: string, ref: string): boolean { const o = this.at(id, "paid", "paid"); if (!o) return false; o.ref = ref; o.paid ??= this.now(); o.expects ??= this.now() + o.arrives_s; return true; }
   checking(id: string): boolean { return !!this.at(id, "checking", "checking"); }
   settled(id: string, arrived: number, ref: string): boolean {
-    const was = this.orders.find((k) => k.id === id); if (!was || !xcInt(arrived)) return false; const o = this.at(id, "settled", "settled"); if (!o) return false; o.settled = this.now(); o.arrived = arrived; o.ref = ref; o.usd = o.practice ? 0 : o.from === "USD" ? o.amount : o.to === "USD" ? arrived : this.rates.worth(o.amount, o.from, "USD") ?? 0; if (o.shares.length) o.got = allocate(arrived, o.shares.map((s) => s.bp)); if (o.promised && o.expects !== null && o.settled > o.expects && o.fee > 0) o.fee_back = "owed"; return true;
+    const was = this.orders.find((k) => k.id === id); if (!was || !xcInt(arrived)) return false; const o = this.at(id, "settled", "settled"); if (!o) return false; o.settled = this.now(); o.arrived = arrived; o.ref = ref; o.usd = o.practice ? 0 : o.from === XCU ? o.amount : o.to === XCU ? arrived : this.rates.worth(o.amount, o.from, XCU) ?? 0; if (o.shares.length) o.got = xcShares(arrived, o.shares.map((s) => s.bp)); if (o.promised && o.expects !== null && o.settled > o.expects && o.fee > 0) o.fee_back = "owed"; return true;
   }
   /** Not paid: nothing was taken. Paid but not delivered: the whole amount goes back, LynkOmni's part too. */
   notDelivered(id: string, why: string): boolean { const o = this.orders.find((k) => k.id === id); return !!o && (o.state === "placed" ? !!this.at(id, "failed", "failed", why) : !!this.at(id, "refund_due", "refund_due", why)); }

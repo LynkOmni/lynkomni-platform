@@ -8,6 +8,7 @@
   "Pro",
   "Max"
  ],
+ "level_currency": "USD",
  "kinds": [
   "convert",
   "send",
