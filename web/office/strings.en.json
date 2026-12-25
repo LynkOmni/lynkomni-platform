@@ -11160,5 +11160,16 @@
  "cw_cl_vm": "Leave a voice message (sample)",
  "cw_cl_vm_wait": "Its written words follow when the speech partner is signed.",
  "cw_cl_back": "Ask to be called back",
- "cw_cl_backs": "Call back in {n} minutes"
+ "cw_cl_backs": "Call back in {n} minutes",
+ "of_page_cht_first": "Right person, first time",
+ "cw_rule_first": "A chat goes only to someone who can solve it, stays with them, and is passed on once at most.",
+ "cw_fi_seen": "What the customer sees",
+ "cw_fi_who": "Who gets it",
+ "cw_fi_same": "{name} helped this customer before.",
+ "cw_fi_can": "{name} can solve it and speaks the language.",
+ "cw_fi_tr": "{name} can solve it, with translation.",
+ "cw_fi_lead": "Nobody here can solve it now. A lead must look.",
+ "cw_fi_pass": "Pass it on",
+ "cw_fi_to_lead": "It was passed on before, so {name} now takes it to the end.",
+ "cw_fi_passed": "Passed on with your note."
 }

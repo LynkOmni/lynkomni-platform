@@ -63,7 +63,8 @@ export class CcView {
   reset(): void { this.note = null; this.held = false; }
 
   // ---- parts -------------------------------------------------------------------------------------------------------------------
-  private who2(id: string | null): string { if (id === IN_ASSISTANT) return this.t("ca_name"); const s = CC_SEATS.find((p) => p.id === id); return s ? this.t(s.name) : id ?? ""; }
+  /** A team member's name, the assistant's included. */
+  who2(id: string | null): string { if (id === IN_ASSISTANT) return this.t("ca_name"); const s = CC_SEATS.find((p) => p.id === id); return s ? this.t(s.name) : id ?? ""; }
   private orgName(org: string): string { return CC_ORGS.find(([k]) => k === org)?.[1] ?? org; }
   private top(page: string): string {
     const n = this.note ? (this.note.ok ? noticeHtml(this.t, { level: "success", text: this.note.text }) : noticeHtml(this.t, { level: "error", text: this.note.text, how: this.t("wf_fix") })) : "";

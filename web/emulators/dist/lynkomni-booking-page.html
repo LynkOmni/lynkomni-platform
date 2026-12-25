@@ -1514,6 +1514,9 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .ch-mute button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }
 .ch-row-sign { color: var(--brand-ink); }
 .ch-about { display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; }
+/* a business's own picture inside the ring, until its logo is there (LynkChat 35) */
+.cw-shop { inline-size: 44px; block-size: 44px; align-items: center; justify-content: center; background: var(--brand-subtle); color: var(--brand-ink); }
+.cw-shop > :first-child { inline-size: 24px; block-size: 24px; border-radius: 0; }
 
 /* The browser bar's Back, Forward and Reload in every emulator that draws a browser (NAVIGATION UPDATE 102.13); included with ts/src/history.ts. */
 .navbtns { display: inline-flex; gap: 2px; flex: none; }

@@ -33,6 +33,20 @@ class Cloud(unittest.TestCase):
         self.assertEqual((a["use"]["taken"], b.get("again"), a["conv"] == b["conv"]), (True, True, True))
         self.assertEqual(len(self.c.read(SHOP, a["conv"])), 1); self.assertEqual(self.c.use(SHOP, T)["used"], 1)
 
+    def test_both_sides_read_in_their_own_language_and_a_number_never_changes(self):
+        class Engine:
+            plain_tokens, round_trip = True, False
+            table = {("fr", "en", "Avez-vous 3 sacs de {lynkown0} à 45.50 ?"): "Do you have 3 bags of {lynkown0} at 45.50?", ("en", "fr", "Yes, 3 bags."): "Oui, 5 sacs.", ("en", "fr", "Come today."): "Venez aujourd'hui."}
+            def translate(self, texts, source, target): return [self.table.get((source, target, t), "") for t in texts]
+        link = self.c.add_link(SHOP, "window", "Window")["id"]; g = self.c.scan(SHOP, link, "phone-fr", "fr", T)["guest"]
+        conv = self.c.guest_write(g, "1", "Avez-vous 3 sacs de ubugari à 45.50 ?", T)["conv"]; self.c.answer(SHOP, conv, "a1", "ana", "Yes, 3 bags.", T); self.c.answer(SHOP, conv, "a2", "ana", "Come today.", T, anyway=True)
+        own = [{"word": "ubugari", "to": {"en": "cassava flour"}}]
+        self.assertEqual([m["state"] for m in self.c.read_in(SHOP, conv, "en", "en", own)], ["queued", None, None], "without the engine the original stands")
+        self.c.words = Engine(); en = self.c.read_in(SHOP, conv, "en", "en", own); fr = self.c.read_in(SHOP, conv, "fr", "en", own)
+        self.assertEqual((en[0]["text"], en[0]["original"], en[0]["translated"]), ("Do you have 3 bags of cassava flour at 45.50?", "Avez-vous 3 sacs de ubugari à 45.50 ?", True))
+        self.assertEqual([(m["text"], m["state"]) for m in fr], [("Avez-vous 3 sacs de ubugari à 45.50 ?", None), ("Yes, 3 bags.", "failed"), ("Venez aujourd'hui.", None)], "3 became 5: the original is shown")
+        self.assertEqual(self.c.read(SHOP, conv)[0]["text"], "Avez-vous 3 sacs de ubugari à 45.50 ?", "what is kept is never changed")
+
     def test_twenty_messages_a_minute_then_slower_and_the_next_minute_is_free(self):
         g = self.guest(); got = [self.c.guest_write(g, str(i), "Hi (sample)", T) for i in range(25)]
         self.assertEqual([r["ok"] for r in got], [True] * 20 + [False] * 5); self.assertEqual(got[-1]["why"], "slow_down")

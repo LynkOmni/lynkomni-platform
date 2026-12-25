@@ -33,6 +33,7 @@ def _own(i):
 class ChatWorld:
     def __init__(s, platform):
         s.p, s.db = platform, platform.c.store.db
+        s.words = None                                        # LynkOmni's own translation engine (services/translation.py), None until it is there
         s.db.executescript("""
         create table if not exists cw_link(business text, link text, place text, name text, is_on int default 1, uses int default 0, primary key(business, link));
         create table if not exists cw_guest(guest text primary key, business text, link text, device text, lang text, conv text, contact text, last int);
@@ -159,6 +160,34 @@ class ChatWorld:
     def read(s, business, conv):
         return [{"ref": r, "customer": bool(c), "text": s.p.vault.get(w) or "", "at": t, "answered": bool(a)} for r, c, w, t, a in
                 s.db.execute("select ref, customer, words, at, answered from cw_msg where business=? and conv=? order by n", (business, conv))]
+
+    def read_in(s, business, conv, lang, team_lang, own_words=()):
+        """Both sides write in their own language (improvement 27): each message in the reader's language, with the original beside it.
+        lang is the reader's, team_lang the language the business writes in; the customer's is the one their chat was opened in. A
+        translation counts only when services/translation.run accepts it, so numbers, names and amounts come back unchanged; otherwise
+        the original stands and says so. own_words are the business's: {"word", "to": {lang: ...}}, never the engine's guess. Nothing
+        translated is kept."""
+        from services import translation
+        g = s._one("select lang from cw_guest where business=? and conv=?", business, conv)
+        rows, todo = s.read(business, conv), {}
+        for i, m in enumerate(rows):
+            m.update(source=(g[0] if g and g[0] else team_lang) if m["customer"] else team_lang, original=m["text"], translated=False, state=None)
+            if m["text"] and m["source"] != lang: todo.setdefault(m["source"], []).append(i)
+        keep = sorted((w for w in own_words if w["word"]), key=lambda w: -len(w["word"]))
+        for source, idx in todo.items():
+            texts = []
+            for i in idx:
+                text = rows[i]["text"]
+                for n, w in enumerate(keep): text = text.replace(w["word"], "{lynkown%d}" % n)
+                texts.append(text)
+            try: got = translation.run(s.words, texts, source, lang) if s.words else None
+            except Exception: got = [(None, "engine error", 0)] * len(texts)
+            for j, i in enumerate(idx):
+                if got is None or got[j][0] is None: rows[i]["state"] = "queued" if got is None else "failed"; continue
+                text = got[j][0]
+                for n, w in enumerate(keep): text = text.replace("{lynkown%d}" % n, w["to"].get(lang, w["word"]))
+                rows[i].update(text=text, translated=True)
+        return rows
 
     def forget(s, business, conv):
         """A person asked for the chat to be deleted: the words go for good, the counts stay."""

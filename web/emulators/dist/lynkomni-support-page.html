@@ -1437,6 +1437,9 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .ch-mute button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-ink); }
 .ch-row-sign { color: var(--brand-ink); }
 .ch-about { display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px; }
+/* a business's own picture inside the ring, until its logo is there (LynkChat 35) */
+.cw-shop { inline-size: 44px; block-size: 44px; align-items: center; justify-content: center; background: var(--brand-subtle); color: var(--brand-ink); }
+.cw-shop > :first-child { inline-size: 24px; block-size: 24px; border-radius: 0; }
 
 /* The support page in a phone browser: an original LynkOmni phone body. Every colour is a design token. */
 .phone { width: 380px; height: 780px; border-radius: 52px; padding: 16px; position: relative; background: linear-gradient(160deg, var(--device-shell-edge), var(--device-shell) 30%, var(--device-glass)); box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--device-glass) 60%, transparent); }

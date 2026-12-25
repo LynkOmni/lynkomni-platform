@@ -836,7 +836,7 @@
    "name": "Both sides write in their own language",
    "group": "team",
    "state": "engine",
-   "where": "services/translation.py with chatexact.ts"
+   "where": "services/chat_world.py read_in on services/translation.py, with chatexact.ts"
   },
   {
    "n": 28,
@@ -884,15 +884,15 @@
    "n": 34,
    "name": "Right person, first time",
    "group": "team",
-   "state": "later",
-   "where": "SUPPORT's routing, built in the SUPPORT session"
+   "state": "screen",
+   "where": "chatfirst.ts fiChoose, fiGive and fiPass on SUPPORT's srChoose; page cht_first"
   },
   {
    "n": 35,
    "name": "The ring and Online",
    "group": "team",
-   "state": "later",
-   "where": "SUPPORT's ring, built in the SUPPORT session"
+   "state": "screen",
+   "where": "chatfirst.ts fiState on the chat register's finding; page cht_first"
   },
   {
    "n": 36,
