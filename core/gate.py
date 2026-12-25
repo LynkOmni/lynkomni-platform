@@ -184,6 +184,11 @@ def pass_token(key, pid, start, end):
     return body + "." + code(key, "pass|" + body)[:32]
 
 
+def pass_short(key, pid, start, end):
+    """The same pass as eight digits, for a visitor or a host with a basic phone."""
+    return str(int(code(key, f"short|{pid}|{start}|{end}")[:12], 16) % 100_000_000).zfill(8)
+
+
 def pass_read(key, token):
     """The pass in a QR, or None when it was changed or belongs to another site."""
     p = token.split(".")

@@ -81,3 +81,9 @@ test("LynkMap on a basic phone gives the same pages as the Python reference, and
   const { mfStart, mfPage, mfStep } = await import("../src/mapphone.js"), M = V.map, ctx = { names: M.names, place: (t: string) => M.places[t.toLowerCase()] ?? null, find: (_p: string, n: string) => M.found[n] };
   for (const steps of M.sessions) { let s = mfStart(); assert.deepEqual(mfPage(s, ctx), steps[0].page); for (const w of steps.slice(1)) { const [n, ends] = mfStep(s, w.input, ctx); s = n; assert.deepEqual(mfPage(s, ctx), w.page, w.input); assert.equal(ends, w.ends); } }
 });
+
+test("LynkGate on a basic phone gives the same pages as the Python reference: a PIN before anything opens, a charge only asked for", async () => {
+  const { gbStart, gbPage, gbStep } = await import("../src/gatephone.js"), G = V.gate, ctx = { place: "Sample estate", names: G.names, balance: "10.00", opened: true, code: ["12345678", "18:00"] as const, owed: (p: string) => G.owed[p] ?? null, pinOk: (x: string) => x === V.pin, pinDuress: (x: string) => x === V.duress };
+  for (const steps of G.sessions) { let s = gbStart(); assert.deepEqual(gbPage(s, ctx), steps[0].page); for (const w of steps.slice(1)) { const [n, ends, action] = gbStep(s, w.input, ctx); s = n; assert.deepEqual(gbPage(s, ctx), w.page, w.input); assert.equal(ends, w.ends); assert.deepEqual(action, w.action); } }
+  (["open", "visitor", "balance"] as const).forEach((x, i) => assert.deepEqual(gbPage({ ...gbStart(), screen: x }, { ...ctx, opened: false, code: null, balance: null }), G.refused[i]));
+});

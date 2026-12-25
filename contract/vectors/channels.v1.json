@@ -5489,6 +5489,877 @@
    ]
   ]
  },
+ "gate": {
+  "names": {
+   "open": "Open my gate",
+   "balance": "Balance",
+   "visitor": "Code for a visitor",
+   "plate": "Pay by plate",
+   "pay": "Pay by mobile money"
+  },
+  "owed": {
+   "LK 440 C": "3.00"
+  },
+  "sessions": [
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ga_b_title",
+       {
+        "place": "Sample estate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Open my gate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Balance"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Code for a visitor"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Pay by plate"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ppl_door_pin",
+       {}
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1234",
+     "page": [
+      [
+       "ga_opened",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "open": true
+     }
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ga_b_title",
+       {
+        "place": "Sample estate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Open my gate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Balance"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Code for a visitor"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Pay by plate"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ppl_door_pin",
+       {}
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "9999",
+     "page": [
+      [
+       "ga_b_title",
+       {
+        "place": "Sample estate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Open my gate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Balance"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Code for a visitor"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Pay by plate"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "2",
+     "page": [
+      [
+       "ga_p_balance",
+       {
+        "amount": "10.00"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ga_b_title",
+       {
+        "place": "Sample estate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Open my gate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Balance"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Code for a visitor"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Pay by plate"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": null
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ga_b_title",
+       {
+        "place": "Sample estate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Open my gate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Balance"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Code for a visitor"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Pay by plate"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "3",
+     "page": [
+      [
+       "ppl_door_pin",
+       {}
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "8642",
+     "page": [
+      [
+       "ga_b_code",
+       {
+        "code": "12345678",
+        "time": "18:00"
+       }
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "visitor": true,
+      "duress": true
+     }
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ga_b_title",
+       {
+        "place": "Sample estate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Open my gate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Balance"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Code for a visitor"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Pay by plate"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "4",
+     "page": [
+      [
+       "ga_b_plate",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "LK 000",
+     "page": [
+      [
+       "ga_k_no_charge",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ga_k_no_charge",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ga_b_title",
+       {
+        "place": "Sample estate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Open my gate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Balance"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Code for a visitor"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Pay by plate"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "4",
+     "page": [
+      [
+       "ga_b_plate",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "LK 440 C",
+     "page": [
+      [
+       "ga_to_pay",
+       {
+        "amount": "3.00"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Pay by mobile money"
+       }
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1",
+     "page": [
+      [
+       "ga_b_approve",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "pay": "LK 440 C"
+     }
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ga_b_title",
+       {
+        "place": "Sample estate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Open my gate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Balance"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Code for a visitor"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Pay by plate"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "4",
+     "page": [
+      [
+       "ga_b_plate",
+       {}
+      ],
+      [
+       "ch_back",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ga_b_title",
+       {
+        "place": "Sample estate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Open my gate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Balance"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Code for a visitor"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Pay by plate"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "7",
+     "page": [
+      [
+       "ga_b_title",
+       {
+        "place": "Sample estate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Open my gate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Balance"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Code for a visitor"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Pay by plate"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "x",
+     "page": [
+      [
+       "ga_b_title",
+       {
+        "place": "Sample estate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Open my gate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Balance"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Code for a visitor"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Pay by plate"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "0",
+     "page": [
+      [
+       "ch_bye",
+       {}
+      ]
+     ],
+     "ends": true,
+     "action": null
+    }
+   ],
+   [
+    {
+     "input": null,
+     "page": [
+      [
+       "ga_b_title",
+       {
+        "place": "Sample estate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 1,
+        "name": "Open my gate"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 2,
+        "name": "Balance"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 3,
+        "name": "Code for a visitor"
+       }
+      ],
+      [
+       "ch_s_choice",
+       {
+        "n": 4,
+        "name": "Pay by plate"
+       }
+      ],
+      [
+       "ch_end",
+       {
+        "n": 0
+       }
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "3",
+     "page": [
+      [
+       "ppl_door_pin",
+       {}
+      ]
+     ],
+     "ends": false,
+     "action": null
+    },
+    {
+     "input": "1234",
+     "page": [
+      [
+       "ga_b_code",
+       {
+        "code": "12345678",
+        "time": "18:00"
+       }
+      ]
+     ],
+     "ends": true,
+     "action": {
+      "visitor": true
+     }
+    }
+   ]
+  ],
+  "refused": [
+   [
+    [
+     "ga_b_not_open",
+     {}
+    ]
+   ],
+   [
+    [
+     "ga_b_no_code",
+     {}
+    ]
+   ],
+   [
+    [
+     "ga_k_no_account",
+     {}
+    ],
+    [
+     "ch_back",
+     {
+      "n": 0
+     }
+    ]
+   ]
+  ]
+ },
  "main_menu": "00",
  "heard": [
   {

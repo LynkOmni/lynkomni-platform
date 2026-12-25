@@ -4,7 +4,7 @@
  *  internet. A plate, a tag or a phone number is only ever kept as a one-way code. The barrier itself stays with the site's hardware:
  *  this engine answers open, pay, check or stop, and the barrier's own safety sensor always wins. Times are UTC seconds. */
 import { GATE_RULES } from "./gate.generated.js";
-import { gtInHours, gtParkingPrice, gtParkingProblem, gtPassRead, gtPassToken, gtPlateCode, gtPlateNear, gtSplit, gtTollPrice, gtTooFast, gtZoneDue } from "./gate.js";
+import { gtInHours, gtParkingPrice, gtParkingProblem, gtPassRead, gtPassShort, gtPassToken, gtPlateCode, gtPlateNear, gtSplit, gtTollPrice, gtTooFast, gtZoneDue } from "./gate.js";
 import type { GtHours, GtParking, GtToll } from "./gate.js";
 
 export type GtType = keyof typeof GATE_RULES.types;
@@ -118,6 +118,10 @@ export class LiveGate {
     const id = this.id("gp"); this.passes.push({ id, kind: x.kind, site: x.site, name: x.name.trim(), from: x.from, until: x.until, entries: x.entries === undefined ? 1 : x.entries, plate, host, cancelled: false, used: [] });
     this.note("issued", host, id); return { ok: true, id, qr: gtPassToken(this.key, id, x.from, x.until) };
   }
+  /** A pass as eight digits, for a visitor or a host with a basic phone: typed at the gate, checked like the QR. */
+  shortCode(id: string): string | null { const p = this.passes.find((q) => q.id === id); return p ? gtPassShort(this.key, p.id, p.from, p.until) : null; }
+  /** The pass as its QR again, for the person it belongs to. */
+  passQr(id: string): string | null { const p = this.passes.find((q) => q.id === id); return p ? gtPassToken(this.key, p.id, p.from, p.until) : null; }
   cancelPass(id: string, by: string): GtRes {
     const p = this.passes.find((q) => q.id === id); if (!p) return gtNo("no_pass");
     if (p.host !== by && !this.may(by, "manage")) return gtNo("not_allowed");
@@ -168,7 +172,8 @@ export class LiveGate {
         else { const near = gtPlateNear(this.key, seen.plate!); if (this.accounts.some((a) => !a.closed && (a.site === null || a.site === s.id) && a.plates.some((c) => near.includes(c))) || this.passes.some((p) => p.site === s.id && p.plate && near.includes(p.plate) && !this.passWhy(p, t, l.dir))) flag("plate_unsure"); }
       }
       if (ty === "qr" && seen.qr) {
-        const r = gtPassRead(this.key, seen.qr), p = r && this.passes.find((q) => q.id === r.id && q.from === r.from && q.until === r.until);
+        const typed = /^\d{8}$/.test(seen.qr), same = typed ? this.passes.filter((q) => q.site === s.id && this.shortCode(q.id) === seen.qr) : [], live = same.find((q) => !this.passWhy(q, t, l.dir)) ?? same[0];
+        const r = typed ? live ?? null : gtPassRead(this.key, seen.qr), p = r && this.passes.find((q) => q.id === r.id && q.from === r.from && q.until === r.until);
         if (!r || !p || p.site !== s.id) why = "pass_unknown"; else { const w = this.passWhy(p, t, l.dir); if (w) why = w; else { pass = p; who = p.id; how = "pass"; } if (w === "pass_used" && s.passback !== false) flag("passback"); }
       }
       if ((ty === "qr" || ty === "manual") && seen.ticket && !who) { stay = this.stays.find((q) => q.id === seen.ticket && q.site === s.id); if (!stay) why = "ticket_unknown"; else if (stay.left !== null) { why = "ticket_used"; stay = undefined; } else { who = stay.id; how = "ticket"; } }
@@ -330,6 +335,15 @@ export class LiveGate {
     if (this.site(l.site)!.second && (!second || second === by || !this.may(second, "remote"))) return gtNo("needs_second");
     const h = this.here.get(lane), id = this.id("gv"); this.passed.push({ id, lane, site: l.site, dir: l.dir, t: this.now(), how: "remote", who: h?.who ?? null, flags: h?.flags ?? [], price: h?.price ?? 0, paid: h?.paid ?? 0, by, second, reason: reason.trim(), cls: h?.seen.cls ?? "car", metres: h?.metres ?? null, went: null, again: 0 });
     this.here.delete(lane); this.note("remote", by, id); return { ok: true, id };
+  }
+  /** Open my gate, from the phone of someone who may always come in: only their own site, in their hours, while the lane is open. */
+  openOwn(account: string, lane: string): GtRes {
+    const a = this.account(account), l = this.lane(lane), t = this.now(); if (!l) return gtNo("no_lane"); if (!a || a.closed || a.kind !== "allowed" || a.site !== l.site) return gtNo("not_yours");
+    if (!this.online) return gtNo("needs_internet"); if (!this.isOpen(lane)) return gtNo("lane_closed"); if (this.site(l.site)!.kind !== "private") return gtNo("not_yours");
+    if (a.until !== null && t >= a.until) return gtNo("ended"); if (a.hours && !a.hours.some((h) => gtInHours(h, t, this.offset))) return gtNo("outside_hours");
+    const h = this.here.get(lane); if (h && h.who !== account) return gtNo("someone_there");                      // never opens for somebody else who is waiting there
+    const id = this.id("gv"); this.passed.push({ id, lane, site: l.site, dir: l.dir, t, how: "account", who: account, flags: [], price: 0, paid: 0, by: null, second: null, reason: "", cls: h?.seen.cls ?? a.cls ?? "car", metres: null, went: null, again: 0 });
+    this.here.delete(lane); this.note("opened", null, id); return { ok: true, id };
   }
   /** What the sensor past the barrier counted. More than one vehicle on one opening is flagged; nothing at all is shown as not used. */
   through(id: string, vehicles: number): GtRes {

@@ -847,6 +847,7 @@
    "one_place": {
     "track-page": "One public page (shop.lynkomni.com/track/<id>) opened from a link; the phone browser's own Back leaves it.",
     "queue-page": "One public page; its two tabs replace each other (moves.tab is replace), so nothing is behind it but the browser's own Back.",
+    "gate-pass": "One page of the person's account (account.lynkomni.com/passes); its three tabs replace each other, so nothing is behind it but the browser's own Back.",
     "customer-display": "Faces the customer and follows the till's sale step by step; the customer never moves between places on it.",
     "lynk-cdisplay": "Faces the customer and follows the counter; nothing on it moves between places.",
     "lynk-dscreen": "A display screen showing called tickets; nobody taps it.",

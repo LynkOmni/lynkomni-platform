@@ -106,5 +106,7 @@ export function gtPassRead(key: string, token: string): { id: string; from: numb
   let d = 0; for (let i = 0; i < want.length; i++) d |= want.charCodeAt(i) ^ p[4]!.charCodeAt(i);
   return d ? null : { id: p[1]!, from: Number(p[2]), until: Number(p[3]) };
 }
+/** A pass as eight digits, for a visitor or a host with a basic phone. Only the site's own list of passes tells whose it is. */
+export const gtPassShort = (key: string, id: string, from: number, until: number): string => String(parseInt(gtHmac(key, `short|${id}|${from}|${until}`).slice(0, 12), 16) % 100_000_000).padStart(8, "0");
 /** Could one tag be at both gates in this time? */
 export const gtTooFast = (metres: number, seconds: number): boolean => metres > 0 && metres * 3600 > GATE_RULES.clone.max_kmh * 1000 * Math.max(seconds, 0);

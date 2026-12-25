@@ -296,6 +296,60 @@ def map_step(state, text, ctx):
     return s, True
 
 
+# ---- LynkGate for a person with a basic phone (GATE UPDATE, blueprint 90): open my gate, my balance, a code for a visitor, pay by plate.
+# Opening and making a code need the person's PIN every time (a duress PIN looks the same and the action carries duress); a charge is
+# paid only when the mobile money provider says so, so the menu only asks the person to approve it on this phone.
+GATE_MENU = ("open", "balance", "visitor", "plate")
+
+
+def gate_start():
+    return {"screen": "menu", "want": "", "plate": ""}
+
+
+def gate_page(state, ctx):
+    """ctx: place (text), balance (text or None), opened (bool), code (code, until) or None, owed(plate) -> text or None."""
+    s = state["screen"]
+    if s == "menu":
+        return [("ga_b_title", {"place": ctx["place"]})] + [("ch_s_choice", {"n": i + 1, "name": ctx["names"][k]}) for i, k in enumerate(GATE_MENU)] + [("ch_end", {"n": 0})]
+    if s == "pin": return [("ppl_door_pin", {})]
+    if s == "open": return [("ga_opened", {})] if ctx.get("opened") else [("ga_b_not_open", {})]
+    if s == "balance": return [("ga_p_balance", {"amount": ctx["balance"]}) if ctx.get("balance") is not None else ("ga_k_no_account", {}), ("ch_back", {"n": 0})]
+    if s == "visitor": return [("ga_b_code", {"code": ctx["code"][0], "time": ctx["code"][1]})] if ctx.get("code") else [("ga_b_no_code", {})]
+    if s == "plate": return [("ga_b_plate", {}), ("ch_back", {"n": 0})]
+    if s == "owed":
+        due = ctx["owed"](state["plate"])
+        return [("ga_to_pay", {"amount": due}), ("ch_s_choice", {"n": 1, "name": ctx["names"]["pay"]}), ("ch_back", {"n": 0})] if due else [("ga_k_no_charge", {}), ("ch_back", {"n": 0})]
+    if s == "asked": return [("ga_b_approve", {})]
+    return [("ch_bye", {})]
+
+
+def gate_step(state, text, ctx):
+    """One reply. Returns (new state, ends, action or None). Actions: {"open": True}, {"visitor": True}, {"pay": plate}."""
+    s, t = dict(state), (text or "").strip()
+    scr = s["screen"]
+    if scr == "menu":
+        if t == "0": s["screen"] = "bye"; return s, True, None
+        if t.isdigit() and 1 <= int(t) <= len(GATE_MENU):
+            want = GATE_MENU[int(t) - 1]
+            s.update(want=want, screen="pin" if want in ("open", "visitor") else want)
+        return s, False, None
+    if scr == "pin":
+        duress = ctx.get("pin_duress", lambda _t: False)(t)
+        if not duress and not ctx["pin_ok"](t): return gate_start(), False, None      # a wrong PIN opens nothing and goes back to the menu
+        s["screen"] = s["want"]
+        return s, True, dict({s["want"]: True}, **({"duress": True} if duress else {}))
+    if scr == "plate":
+        if t == "0": return gate_start(), False, None
+        if t: s.update(plate=t[:20], screen="owed")
+        return s, False, None
+    if scr == "owed":
+        if t == "0": return gate_start(), False, None
+        if t == "1" and ctx["owed"](s["plate"]): s["screen"] = "asked"; return s, True, {"pay": s["plate"]}
+        return s, False, None
+    if scr == "balance": return (gate_start(), False, None) if t == "0" else (s, False, None)
+    return s, True, None
+
+
 def render(lines, words):
     """English (or any language) text of a page; words maps keys to templates with {name} values."""
     out = []

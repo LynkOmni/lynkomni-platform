@@ -490,6 +490,7 @@
   "vcard-card": "device",
   "track-page": "page",
   "queue-page": "page",
+  "gate-pass": "page",
   "survey-page": "page",
   "status-page": "page",
   "help-center": "page",

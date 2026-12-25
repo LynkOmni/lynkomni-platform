@@ -566,6 +566,7 @@
    "lynk-dscreen": "LynkDScreen",
    "lynk-cdisplay": "LynkCDisplay",
    "queue-page": "LynkMobile",
+   "gate-pass": "LynkMobile",
    "survey-page": "LynkMobile",
    "partner-hub": "LynkPC",
    "blog-desk": "LynkPC",

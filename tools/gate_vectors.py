@@ -73,7 +73,7 @@ def build():
     tok = G.pass_token(KEY, "gp7", MON, MON + DAY)
     reads = [dict(key=k, token=x, out=G.pass_read(k, x)) for k in (KEY, "another-site") for x in (tok, tok.replace("gp7", "gp8"), tok[:-1] + ("0" if tok[-1] != "0" else "1"), "hello", tok + ".x")]
     fast = [dict(metres=m, seconds=s, fast=G.too_fast(m, s)) for m in (0, 1000, 200_000) for s in (-5, 0, 17, 18, 3599, 3600, 3601)]
-    return dict(plans=dict(P1=P1, P2=P2), tolls=dict(T1=T1, T2=T2), key=KEY, parking=park, parking_problems=bad, toll=tolls, hours=hours, zone=zone, splits=splits, plates=codes, token=dict(id="gp7", start=MON, end=MON + DAY, token=tok), reads=reads, fast=fast)
+    return dict(plans=dict(P1=P1, P2=P2), tolls=dict(T1=T1, T2=T2), key=KEY, parking=park, parking_problems=bad, toll=tolls, hours=hours, zone=zone, splits=splits, plates=codes, token=dict(id="gp7", start=MON, end=MON + DAY, token=tok, short=G.pass_short(KEY, "gp7", MON, MON + DAY)), reads=reads, fast=fast)
 
 
 def main(argv):

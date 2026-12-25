@@ -35,6 +35,7 @@
   "blog-desk": "LynkOmni's own LynkBlog desk in a staff member's browser (staff.lynkomni.com/blog); never assigned to a business.",
   "pay-page": "A page a person opens from a pay link on their own phone.",
   "support-desk": "LynkOmni's own support desk in a staff member's browser (staff.lynkomni.com/support); never assigned to a business.",
+  "gate-pass": "A person's own gate passes, parked car and trips on their own phone; nothing to connect or count.",
   "shop-page": "LynkMarket and a shop, opened by a person on their own phone.",
   "control-center": "LynkOmni's own Control Center in a staff member's browser (staff.lynkomni.com/control-center); never assigned to a business."
  },
