@@ -2065,7 +2065,7 @@ td > :not(br) + .acl-acts { margin-block-start: 8px; }
 .dg input { min-inline-size: 7em; }
 .dg input[data-in$=":jno"] { min-inline-size: 3.5em; inline-size: 4em; }
 .dg input[data-in^="of:vr:grid:"][data-in$=":name"], .dg input[data-in$=":party"], .dg input[data-in$=":desc"] { min-inline-size: 10em; }
-.dg input[data-in^="of:vr:grid:"][data-in$=":name"] { min-inline-size: 14em; }   /* the names of a return's totals, up to the longest language */
+.dg input[data-in^="of:vr:grid:"][data-in$=":name"] { min-inline-size: 17em; }   /* the names of a return's totals, up to the longest language */
 /* A grid with five or more columns, or four with two of them for long text, needs more room to stay one row per line: below 760 px of its own space it becomes cards too. */
 @container (max-width: 760px) {
   .dg-many > .dg, .dg-many > .dg > tbody, .dg-many > .dg > tbody > tr, .dg-many > .dg > tbody > tr > td { display: block; inline-size: 100%; }
@@ -2669,6 +2669,7 @@ button, input, select { font: inherit; color: inherit; }
 .tabbar { flex: none; display: grid; grid-template-columns: repeat(5, minmax(min-content, auto));   /* a long word takes the room that short ones leave: a menu label is never cut */ border-top: 1px solid var(--border-subtle); background: var(--bg-surface); }
 .tabbar button { position: relative; min-height: 56px; padding: 6px 0 4px; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; font-weight: 600; color: var(--text-secondary); cursor: pointer; min-width: 0; }
 .tabbar button > span:not(.ic):not(.dot) { max-width: 100%; line-height: 1.15; text-align: center; overflow-wrap: normal; word-break: normal; }   /* a long name goes on two lines, never cut and never inside a word */
+.tabbar:lang(ta) button > span:not(.ic):not(.dot) { overflow-wrap: anywhere; }   /* Tamil joins several words into one and may turn such a word at any syllable (GitHub, 25 December 2026) */
 .tabbar button[aria-current="page"] { color: var(--brand-ink); }
 .tabbar button[aria-current="page"] .ic { color: var(--brand-primary); }
 .tabbar .ic { width: 22px; height: 22px; }
