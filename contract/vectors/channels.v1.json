@@ -6327,33 +6327,6 @@
    ]
   ]
  },
- "main_menu": "00",
- "heard": [
-  {
-   "text": "back",
-   "digits": "0"
-  },
-  {
-   "text": " Back ",
-   "digits": "0"
-  },
-  {
-   "text": "BACK",
-   "digits": "0"
-  },
-  {
-   "text": "1",
-   "digits": "1"
-  },
-  {
-   "text": "00",
-   "digits": "00"
-  },
-  {
-   "text": "backs",
-   "digits": "backs"
-  }
- ],
  "gate": {
   "names": {
    "open": "Open my gate",
@@ -8679,5 +8652,32 @@
     }
    ]
   ]
- }
+ },
+ "main_menu": "00",
+ "heard": [
+  {
+   "text": "back",
+   "digits": "0"
+  },
+  {
+   "text": " Back ",
+   "digits": "0"
+  },
+  {
+   "text": "BACK",
+   "digits": "0"
+  },
+  {
+   "text": "1",
+   "digits": "1"
+  },
+  {
+   "text": "00",
+   "digits": "00"
+  },
+  {
+   "text": "backs",
+   "digits": "backs"
+  }
+ ]
 }

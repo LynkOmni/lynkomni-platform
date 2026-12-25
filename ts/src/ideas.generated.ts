@@ -229,6 +229,30 @@ export const IDEAS = {
    "counts_in_monthly_limit": true
   }
  },
+ "leaving": {
+  "rule": "One optional question when a person closes their account or stops a plan. It never delays or changes the closing, keeps only a total by reason (never who, never words) and is seen only by staff; a reason under staff.min_group people is hidden.",
+  "reasons": [
+   "cost",
+   "missing",
+   "hard_to_use",
+   "not_needed",
+   "something_else",
+   "other"
+  ],
+  "about": [
+   "account",
+   "plan"
+  ]
+ },
+ "early_access": {
+  "rule": "Off until the person switches it on, off again at any time, and it follows them to every device (catalog/my-data.v1.json follow early_access). A new feature given early is marked, asks what to fix, and never touches money, sign-in, tax or ballots.",
+  "never": [
+   "payments",
+   "sign_in",
+   "fiscal",
+   "ballots"
+  ]
+ },
  "thanks": {
   "shipped": "thank_you_note_and_plan_credit",
   "never_cash": true

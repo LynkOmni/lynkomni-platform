@@ -1403,6 +1403,74 @@
    "side": "external"
   },
   {
+   "address": "/health/homes",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/today",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/home",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/person",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/box",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/team",
+   "side": "internal"
+  },
+  {
+   "address": "/health/check-in",
+   "side": "internal"
+  },
+  {
+   "address": "/health/board",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/claim",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/approvals",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/members",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/payments",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/report",
+   "side": "internal"
+  },
+  {
+   "address": "/external/gate/desk",
+   "side": "external"
+  },
+  {
+   "address": "/gate/kiosk",
+   "side": "internal"
+  },
+  {
+   "address": "/school/staff",
+   "side": "internal"
+  },
+  {
    "address": "/",
    "side": "internal"
   },
@@ -1480,74 +1548,6 @@
   },
   {
    "address": "app.lynkomni.com/business",
-   "side": "internal"
-  },
-  {
-   "address": "/health/homes",
-   "side": "internal"
-  },
-  {
-   "address": "/health/homes/today",
-   "side": "internal"
-  },
-  {
-   "address": "/health/homes/home",
-   "side": "internal"
-  },
-  {
-   "address": "/health/homes/person",
-   "side": "internal"
-  },
-  {
-   "address": "/health/homes/box",
-   "side": "internal"
-  },
-  {
-   "address": "/health/homes/team",
-   "side": "internal"
-  },
-  {
-   "address": "/health/check-in",
-   "side": "internal"
-  },
-  {
-   "address": "/health/board",
-   "side": "internal"
-  },
-  {
-   "address": "/health/cover",
-   "side": "internal"
-  },
-  {
-   "address": "/health/cover/claim",
-   "side": "internal"
-  },
-  {
-   "address": "/health/cover/approvals",
-   "side": "internal"
-  },
-  {
-   "address": "/health/cover/members",
-   "side": "internal"
-  },
-  {
-   "address": "/health/cover/payments",
-   "side": "internal"
-  },
-  {
-   "address": "/health/cover/report",
-   "side": "internal"
-  },
-  {
-   "address": "/external/gate/desk",
-   "side": "external"
-  },
-  {
-   "address": "/gate/kiosk",
-   "side": "internal"
-  },
-  {
-   "address": "/school/staff",
    "side": "internal"
   }
  ],

@@ -17,6 +17,11 @@
    "attend.was_this_you",
    "attend.visitor"
   ],
+  "lynkbooking": [
+   "booking.business",
+   "booking.ticket",
+   "booking.message"
+  ],
   "lynkcheck": [
    "device.fit",
    "message.origin",
@@ -41,6 +46,11 @@
    "queue.ticket",
    "queue.staff_pattern"
   ],
+  "lynkschool": [
+   "school.fetch",
+   "school.roll_call",
+   "school.meal"
+  ],
   "lynksurvey": [
    "survey.answer",
    "survey.results"
@@ -55,16 +65,6 @@
   ],
   "support": [
    "support.caller"
-  ],
-  "lynkschool": [
-   "school.fetch",
-   "school.roll_call",
-   "school.meal"
-  ],
-  "lynkbooking": [
-   "booking.business",
-   "booking.ticket",
-   "booking.message"
   ]
  },
  "cases": [

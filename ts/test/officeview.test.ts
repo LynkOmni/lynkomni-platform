@@ -1208,13 +1208,13 @@ test("outside warehouses: asked, answered, compared, counted and the bill worked
   const v = view(), W = EN, page = (): string => { const h = v.draw("lynkacc", "st_outside"); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/MISSING:\w+|.{40}(undefined|NaN)/)?.[0]); return h; };
   assert.ok(page().includes(W["ou_rule"]!)); v.act("of:ou:sample"); let h = page();
   assert.ok(h.includes(W["ou_odd_sent"]!) && h.includes(W["ou_s_asked"]!), "one unit too many waits, and the second warehouse has not answered");
-  assert.deepEqual(v.ow.O.gaps("PORT"), [{ sku: "OUT-1", lot: "", ours: 40_000, theirs: 38_000 }]);
+  assert.deepEqual(v.outv.O.gaps("PORT"), [{ sku: "OUT-1", lot: "", ours: 40_000, theirs: 38_000 }]);
   const S = v.sales.stock, b = v.acc.books, bal = (c: string): number => b.balance(c); assert.equal(S.totalValue(), bal("1200"), "stock and the books agree");
   // 100 in at 0.25, 20 out at 0.40, and 6 days of 100 with 9 days of 80 = 1,320 unit days at 10.00 a thousand: 25.00 + 8.00 + 13.20
-  v.input("of:ou:f:billed", "46.20"); v.act("of:ou:bill:PORT"); assert.equal(v.ow.bill!.should, 4620); assert.ok(page().includes(W["ou_bill_ok"]!));
+  v.input("of:ou:f:billed", "46.20"); v.act("of:ou:bill:PORT"); assert.equal(v.outv.bill!.should, 4620); assert.ok(page().includes(W["ou_bill_ok"]!));
   v.input("of:ou:who", "u-amina"); v.act("of:ou:count:PORT"); h = page(); assert.ok(h.includes(W["wh_ok_submitted"]!)); assert.equal(S.onHand("OUT-1", "PORT"), 40_000);
-  v.act("of:ou:settle:0"); assert.equal(v.ow.note!.ok, false, "a staff member never settles it"); v.input("of:ou:f:code", "WEST"); v.input("of:ou:f:name", "West"); v.input("of:ou:f:op", "Fabrikam"); v.act("of:ou:ask"); assert.equal(v.ow.note!.ok, false);
-  v.input("of:ou:who", "u-owner"); v.act("of:ou:ask"); assert.ok(v.ow.note!.ok && v.ow.O.site("WEST")!.state === "asked"); assert.match(page(), /Coming to your country soon/);
+  v.act("of:ou:settle:0"); assert.equal(v.outv.note!.ok, false, "a staff member never settles it"); v.input("of:ou:f:code", "WEST"); v.input("of:ou:f:name", "West"); v.input("of:ou:f:op", "Fabrikam"); v.act("of:ou:ask"); assert.equal(v.outv.note!.ok, false);
+  v.input("of:ou:who", "u-owner"); v.act("of:ou:ask"); assert.ok(v.outv.note!.ok && v.outv.O.site("WEST")!.state === "asked"); assert.match(page(), /Coming to your country soon/);
 });
 
 test("LynkSchool: the register, marks and report cards on the page, each by the person who may", () => {

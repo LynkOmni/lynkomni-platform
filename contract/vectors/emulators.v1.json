@@ -72,11 +72,11 @@
   "lynkpos": 2,
   "lynkproject": 0,
   "lynkqueue": 0,
+  "lynkschool": 0,
   "lynksentry": 0,
   "lynkstock": 0,
   "lynksurvey": 0,
-  "lynktrace": 0,
-  "lynkschool": 0
+  "lynktrace": 0
  },
  "may_connect": [
   {
@@ -11857,6 +11857,150 @@
    "next": null
   },
   {
+   "family": "lynkschool",
+   "tier": "free",
+   "extras": 0,
+   "next": null
+  },
+  {
+   "family": "lynkschool",
+   "tier": "free",
+   "extras": 1,
+   "next": null
+  },
+  {
+   "family": "lynkschool",
+   "tier": "free",
+   "extras": 2,
+   "next": null
+  },
+  {
+   "family": "lynkschool",
+   "tier": "free",
+   "extras": 3,
+   "next": null
+  },
+  {
+   "family": "lynkschool",
+   "tier": "free",
+   "extras": 6,
+   "next": null
+  },
+  {
+   "family": "lynkschool",
+   "tier": "free",
+   "extras": 12,
+   "next": null
+  },
+  {
+   "family": "lynkschool",
+   "tier": "plus",
+   "extras": 0,
+   "next": null
+  },
+  {
+   "family": "lynkschool",
+   "tier": "plus",
+   "extras": 1,
+   "next": null
+  },
+  {
+   "family": "lynkschool",
+   "tier": "plus",
+   "extras": 2,
+   "next": null
+  },
+  {
+   "family": "lynkschool",
+   "tier": "plus",
+   "extras": 3,
+   "next": null
+  },
+  {
+   "family": "lynkschool",
+   "tier": "plus",
+   "extras": 6,
+   "next": null
+  },
+  {
+   "family": "lynkschool",
+   "tier": "plus",
+   "extras": 12,
+   "next": null
+  },
+  {
+   "family": "lynkschool",
+   "tier": "pro",
+   "extras": 0,
+   "next": null
+  },
+  {
+   "family": "lynkschool",
+   "tier": "pro",
+   "extras": 1,
+   "next": null
+  },
+  {
+   "family": "lynkschool",
+   "tier": "pro",
+   "extras": 2,
+   "next": null
+  },
+  {
+   "family": "lynkschool",
+   "tier": "pro",
+   "extras": 3,
+   "next": null
+  },
+  {
+   "family": "lynkschool",
+   "tier": "pro",
+   "extras": 6,
+   "next": null
+  },
+  {
+   "family": "lynkschool",
+   "tier": "pro",
+   "extras": 12,
+   "next": null
+  },
+  {
+   "family": "lynkschool",
+   "tier": "max",
+   "extras": 0,
+   "next": null
+  },
+  {
+   "family": "lynkschool",
+   "tier": "max",
+   "extras": 1,
+   "next": null
+  },
+  {
+   "family": "lynkschool",
+   "tier": "max",
+   "extras": 2,
+   "next": null
+  },
+  {
+   "family": "lynkschool",
+   "tier": "max",
+   "extras": 3,
+   "next": null
+  },
+  {
+   "family": "lynkschool",
+   "tier": "max",
+   "extras": 6,
+   "next": null
+  },
+  {
+   "family": "lynkschool",
+   "tier": "max",
+   "extras": 12,
+   "next": null
+  },
+  {
    "family": "lynksentry",
    "tier": "free",
    "extras": 0,
@@ -12428,150 +12572,6 @@
   },
   {
    "family": "lynktrace",
-   "tier": "max",
-   "extras": 12,
-   "next": null
-  },
-  {
-   "family": "lynkschool",
-   "tier": "free",
-   "extras": 0,
-   "next": null
-  },
-  {
-   "family": "lynkschool",
-   "tier": "free",
-   "extras": 1,
-   "next": null
-  },
-  {
-   "family": "lynkschool",
-   "tier": "free",
-   "extras": 2,
-   "next": null
-  },
-  {
-   "family": "lynkschool",
-   "tier": "free",
-   "extras": 3,
-   "next": null
-  },
-  {
-   "family": "lynkschool",
-   "tier": "free",
-   "extras": 6,
-   "next": null
-  },
-  {
-   "family": "lynkschool",
-   "tier": "free",
-   "extras": 12,
-   "next": null
-  },
-  {
-   "family": "lynkschool",
-   "tier": "plus",
-   "extras": 0,
-   "next": null
-  },
-  {
-   "family": "lynkschool",
-   "tier": "plus",
-   "extras": 1,
-   "next": null
-  },
-  {
-   "family": "lynkschool",
-   "tier": "plus",
-   "extras": 2,
-   "next": null
-  },
-  {
-   "family": "lynkschool",
-   "tier": "plus",
-   "extras": 3,
-   "next": null
-  },
-  {
-   "family": "lynkschool",
-   "tier": "plus",
-   "extras": 6,
-   "next": null
-  },
-  {
-   "family": "lynkschool",
-   "tier": "plus",
-   "extras": 12,
-   "next": null
-  },
-  {
-   "family": "lynkschool",
-   "tier": "pro",
-   "extras": 0,
-   "next": null
-  },
-  {
-   "family": "lynkschool",
-   "tier": "pro",
-   "extras": 1,
-   "next": null
-  },
-  {
-   "family": "lynkschool",
-   "tier": "pro",
-   "extras": 2,
-   "next": null
-  },
-  {
-   "family": "lynkschool",
-   "tier": "pro",
-   "extras": 3,
-   "next": null
-  },
-  {
-   "family": "lynkschool",
-   "tier": "pro",
-   "extras": 6,
-   "next": null
-  },
-  {
-   "family": "lynkschool",
-   "tier": "pro",
-   "extras": 12,
-   "next": null
-  },
-  {
-   "family": "lynkschool",
-   "tier": "max",
-   "extras": 0,
-   "next": null
-  },
-  {
-   "family": "lynkschool",
-   "tier": "max",
-   "extras": 1,
-   "next": null
-  },
-  {
-   "family": "lynkschool",
-   "tier": "max",
-   "extras": 2,
-   "next": null
-  },
-  {
-   "family": "lynkschool",
-   "tier": "max",
-   "extras": 3,
-   "next": null
-  },
-  {
-   "family": "lynkschool",
-   "tier": "max",
-   "extras": 6,
-   "next": null
-  },
-  {
-   "family": "lynkschool",
    "tier": "max",
    "extras": 12,
    "next": null
