@@ -1,20 +1,24 @@
 /** The screens of LynkGate Pass, a person's own side of the gates they use (GATE UPDATE, master blueprint section 90; ts/src/gatemine.ts
- *  LiveMyGates holds the rules): passes and accounts, my car, my trips. Words live in web/gate (ga_p_). Acts: gp:<what>. */
+ *  LiveMyGates holds the rules): passes and accounts, my car, my trips, and toll roads paid by the person's own phone (ts/src/gateroadlive.ts
+ *  LiveRoadCharge): only after a yes, only the road and the time are sent, and only the driver sees the single drives. Words live in web/gate (ga_p_, ga_o_). Acts: gp:<what>. */
 import { noticeHtml } from "./errorbox.js";
 import { GATE_RULES } from "./gate.generated.js";
 import type { LiveMyGates } from "./gatemine.js";
+import type { LiveRoadCharge } from "./gateroadlive.js";
 import { qrSvg } from "./qr.js";
 
-export const GP_TABS = ["passes", "car", "trips"] as const;
+export const GP_TABS = ["passes", "car", "road", "trips"] as const;
 export type GpTab = (typeof GP_TABS)[number];
 export interface GpState { tab: GpTab; open: string; pay: string; way: string; msg: string; how: string; good: string; name: string; day: "today" | "tomorrow"; spot: string; text: string; adding: boolean }
 export const gpFresh = (): GpState => ({ tab: "passes", open: "", pay: "", way: "", msg: "", how: "", good: "", name: "", day: "today", spot: "", text: "", adding: false });
 export interface GpLook {
   t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string; icon: (id: string) => string; money: (n: number) => string; clock: (s: number) => string; date: (s: number) => string;
   online: boolean; ways: readonly { way: string; label: string; icon: string }[]; home: { account: string; lane: string; site: string } | null; area: string | null; siteName: (id: string) => string;
+  /** Toll roads by phone: the vehicle, its names of roads, a length in words, the drives that still wait on the phone, and the phone's own start. */
+  road: { r: LiveRoadCharge; vehicle: string; name: (stretch: string) => string; km: (metres: number) => string; waiting: number; start: () => { ok: boolean; why?: string } } | null;
 }
-const TAB_WORD: Record<GpTab, string> = { passes: "ga_p_passes", car: "ga_p_car", trips: "ga_p_trips" };
-const TAB_ICON: Record<GpTab, string> = { passes: "ui-qr", car: "ui-locate", trips: "ui-receipt" };
+const TAB_WORD: Record<GpTab, string> = { passes: "ga_p_passes", car: "ga_p_car", road: "ga_o_road", trips: "ga_p_trips" };
+const TAB_ICON: Record<GpTab, string> = { passes: "ui-qr", car: "ui-locate", road: "ui-route", trips: "ui-receipt" };
 const AMOUNTS = [500, 1000, 2000, 5000];
 
 const btn = (L: GpLook, act: string, word: string, main = false, off = false): string => `<button type="button" class="${main ? "primary" : "ghost"}" data-act="gp:${act}"${off ? ` disabled data-why="${L.esc(L.t("fd_go_online"))}"` : ""}>${L.esc(L.t(word))}</button>`;
@@ -58,8 +62,21 @@ function tripsTab(M: LiveMyGates, S: GpState, L: GpLook): string {
     return `<div class="gp-row"><div><strong>${L.esc(L.siteName(p.site))}</strong><span class="sub">${L.esc(L.date(p.t))} · ${L.esc(t(p.dir === "in" ? "ga_l_in" : "ga_l_out", { time: L.clock(p.t) }))}</span>${state ? `<span class="sub" role="status">${L.esc(state)}</span>` : ""}</div><div class="gp-end">${p.price ? `<strong>${L.esc(L.money(p.price))}</strong>` : ""}${p.price && !d ? btn(L, `wrong:${p.id}`, "ga_p_wrong") : ""}</div></div>
       ${S.open === p.id && !d ? `<label class="gp-f" for="gpText"><span>${L.esc(t("ga_p_wrong_why"))}</span><input id="gpText" data-in="gp:text" value="${L.esc(S.text)}" placeholder="${L.esc(t("ga_p_wrong_hint"))}" autocomplete="off" maxlength="200"></label><div class="gp-acts">${btn(L, "send", "send", true, !L.online)}${btn(L, "stop", "cancel")}</div>` : ""}`; }).join("") || `<p>${L.esc(t("ga_none"))}</p>`}</section>`;
 }
+/** Toll roads paid by the person's own phone. Yes and No are the same size, and Stop is always there, with or without the internet. */
+function roadTab(M: LiveMyGates, S: GpState, L: GpLook): string {
+  const t = L.t, R = L.road!, on = R.r.vehicles.find((v) => v.id === R.vehicle && v.stopped === null), all = R.r.mine(R.vehicle, M.me).sort((a, b) => b.t - a.t || (a.id < b.id ? 1 : -1)), when = (s: number): string => `${L.date(s)} · ${L.clock(s)}`;
+  const m = (s: number): string => new Date((s + M.g.offset) * 1000).toISOString().slice(0, 7), month = all.filter((l) => l.state === "counted" && m(l.t) === m(M.g.now())).reduce((n, l) => n + l.price - (l.asked?.back ?? 0), 0);
+  const start = `<section class="gp-card"><h3>${L.esc(t("ga_o_head"))}</h3><p>${L.esc(t("ga_o_how"))}</p><p>${L.esc(t("ga_o_private"))}</p><p>${L.esc(t("ga_o_any"))}</p><div class="gp-acts gp-yn">${btn(L, "roadyes", "ga_o_yes", false, !L.online)}${btn(L, "roadno", "ga_o_no")}</div></section>`;
+  const mine = on ? `<section class="gp-card"><p>${L.esc(t("ga_o_on", { date: L.date(on.since) }))}</p>${R.waiting ? `<p role="status">${L.icon("status-queued")} ${L.esc(t("ga_o_wait", { n: R.waiting }))}</p>` : ""}${btn(L, "roadstop", "ga_o_stop")}</section>` : start;
+  const ask = all.filter((l) => l.state === "look").map((l) => `<section class="gp-card"><h3>${L.esc(t("ga_o_sure"))}</h3><p><strong>${L.esc(R.name(l.stretch))}</strong> · ${L.esc(when(l.t))}</p><p>${L.esc(t("ga_o_sure_how", { amount: L.money(R.r.cost(l.id)) }))}</p><div class="gp-acts gp-yn">${btn(L, `drove:${l.id}`, "ga_o_drove", false, !L.online)}${btn(L, `notdrove:${l.id}`, "ga_o_not", false, !L.online)}</div></section>`).join("");
+  const rows = all.filter((l) => l.state !== "look").slice(0, 12), list = rows.length || on ? `<section class="gp-card"><p class="gp-due">${L.esc(t("ga_p_month", { amount: L.money(month) }))}</p>${rows.map((l) => {
+    const a = l.asked, state = a ? a.state === "open" ? t("ga_p_looks") : a.state === "refused" ? t("ga_p_stays", { reason: a.reason }) : a.back && l.state === "counted" ? t("ga_p_back", { amount: L.money(a.back) }) : t("ga_o_free") : l.state === "left_out" ? t("ga_o_free") : l.bill ? t("ga_o_bill") : "";
+    return `<div class="gp-row"><div><strong>${L.esc(R.name(l.stretch))}</strong><span class="sub">${L.esc(when(l.t))} · ${L.esc(R.km(R.r.stretches.find((s) => s.id === l.stretch)!.metres))}</span>${state ? `<span class="sub" role="status">${L.esc(state)}</span>` : ""}</div><div class="gp-end">${l.state === "counted" ? `<strong>${L.esc(L.money(l.price))}</strong>${a ? "" : btn(L, `wrong:${l.id}`, "ga_p_wrong")}` : ""}</div></div>
+      ${S.open === l.id && !a ? `<label class="gp-f" for="gpText"><span>${L.esc(t("ga_p_wrong_why"))}</span><input id="gpText" data-in="gp:text" value="${L.esc(S.text)}" placeholder="${L.esc(t("ga_p_wrong_hint"))}" autocomplete="off" maxlength="200"></label><div class="gp-acts">${btn(L, "sendroad", "send", true, !L.online)}${btn(L, "stop", "cancel")}</div>` : ""}`; }).join("") || `<p>${L.esc(t("ga_o_none"))}</p>`}<p class="sub">${L.esc(t("ga_o_only", { n: GATE_RULES.road_phone.keep_days }))}</p></section>` : "";
+  return told(S, L, S.msg ? "gpText" : "") + ask + mine + list;
+}
 export function gpHtml(M: LiveMyGates, S: GpState, L: GpLook): string {
-  return `<div class="gp-tabs" role="tablist" data-order="fixed" data-why="most_used">${GP_TABS.map((k) => `<button type="button" role="tab" aria-selected="${S.tab === k}" data-act="gp:tab:${k}">${L.icon(TAB_ICON[k])}<span>${L.esc(L.t(TAB_WORD[k]))}</span></button>`).join("")}</div><div class="gp-body gp-${S.tab}" role="tabpanel" data-wait-area data-shape="list">${S.tab === "passes" ? passesTab(M, S, L) : S.tab === "car" ? carTab(M, S, L) : tripsTab(M, S, L)}</div>`;
+  return `<div class="gp-tabs" role="tablist" data-order="fixed" data-why="most_used">${GP_TABS.filter((k) => k !== "road" || L.road).map((k) => `<button type="button" role="tab" aria-selected="${S.tab === k}" data-act="gp:tab:${k}">${L.icon(TAB_ICON[k])}<span>${L.esc(L.t(TAB_WORD[k]))}</span></button>`).join("")}</div><div class="gp-body gp-${S.tab}" role="tabpanel" data-wait-area data-shape="list">${S.tab === "passes" ? passesTab(M, S, L) : S.tab === "car" ? carTab(M, S, L) : S.tab === "road" && L.road ? roadTab(M, S, L) : tripsTab(M, S, L)}</div>`;
 }
 const WHY: Record<string, readonly [string, string]> = { name_missing: ["ga_p_need_name", "ga_need_how"], needs_internet: ["ga_p_not_done", "fd_go_online"], someone_there: ["ga_p_not_done", "ga_b_not_open"], lane_closed: ["ga_p_not_done", "ga_b_not_open"], reason_missing: ["ga_need_reason", "ga_need_how"] };
 /** One press. Returns the payment that now waits for its provider, if any; the host shows it and gives the provider's answer. */
@@ -86,6 +103,14 @@ export function gpAct(a: string, M: LiveMyGates, S: GpState, L: GpLook, plate: s
   if (k === "bring") say(M.bring(), "");
   if (k === "wrong") Object.assign(S, { open: S.open === v ? "" : v, text: "" });
   if (k === "send" && say(M.wrong(S.open, S.text), "ga_p_looks")) Object.assign(S, { open: "", text: "" });
+  const R = L.road;
+  if (R) {
+    if (k === "roadyes") say(R.start(), "");
+    if (k === "roadno") S.good = "ga_o_before";
+    if (k === "roadstop") say(R.r.stop(R.vehicle, M.me), "ga_o_stopped");
+    if (k === "drove" || k === "notdrove") say(R.r.answer(v, k === "drove", M.me), "saved");
+    if (k === "sendroad" && say(R.r.wrong(S.open, S.text, M.me), "ga_p_looks")) Object.assign(S, { open: "", text: "" });
+  }
   if (k === "way" && L.online) {
     const w = GATE_RULES.pay.ways.find((x) => x === v && x !== "cash"); if (!w) return null;
     if (S.pay === "permit") { S.way = w; return "permit"; }

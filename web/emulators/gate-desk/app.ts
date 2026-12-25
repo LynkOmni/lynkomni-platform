@@ -22,6 +22,7 @@ import { GATE_RULES } from "../../../ts/src/gate.generated.js";
 import { LiveGate } from "../../../ts/src/gatelive.js";
 import type { GtRes, GtWay } from "../../../ts/src/gatelive.js";
 import { LiveGateDesk } from "../../../ts/src/gatedesklive.js";
+import { LiveRoadCharge } from "../../../ts/src/gateroadlive.js";
 import type { GkSale } from "../../../ts/src/gatedesklive.js";
 import { LiveGatePlace } from "../../../ts/src/gateplacelive.js";
 import { qrSvg } from "../../../ts/src/qr.js";
@@ -60,18 +61,23 @@ const decimals = (): number => { try { return new Intl.NumberFormat("en", { styl
 const money = (n: number): string => C.money(n), clock = (s: number): string => C.clock(s * 1000), date = (s: number): string => C.date(s * 1000);
 const drawer = (): string => P.drawers.find((d) => d.who === me() && d.closed === null)?.id ?? "";
 const PATH = "/external/gate/desk";
+/** The operator's toll roads paid by drivers' phones: here only a stretch its driver asked about is ever seen. */
+const ROADS = [{ id: "r2", name: "River Bridge", metres: 2_400 }];
+let RC: LiveRoadCharge;
 function clear(): void { for (const k of ["pick", "name", "plate", "ticket", "given", "reason", "count", "hand", "back", "msg", "how", "at"] as const) F[k] = ""; }
 /** The month that is over: from its first day to the first day of this one. */
 function lastMonth(): [number, number] { const d = new Date(Date.now()), a = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - 1, 1) / 1000, b = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1) / 1000; return [a, b]; }
-const at = (when: number): void => { SHIFT = when - Math.floor(Date.now() / 1000); };
+const goTo = (when: number): void => { SHIFT = when - Math.floor(Date.now() / 1000); };
 function seed(): void {
-  P = new LiveGate(PEOPLE, "sample", now); PL = new LiveGatePlace(P); DESK = new LiveGateDesk(P, PL); CARDS = []; BACKS = []; clear(); F.done = ""; F.show = ""; const [from] = lastMonth(); at(from + DAY_LONG);
+  P = new LiveGate(PEOPLE, "sample", now); PL = new LiveGatePlace(P); DESK = new LiveGateDesk(P, PL); CARDS = []; BACKS = []; clear(); F.done = ""; F.show = ""; const [from] = lastMonth(); goTo(from + DAY_LONG);
   SITE = P.addSite({ name: "City Car Park", kind: "parking", currency: C.pack().currency, exit_s: 900, parking: { free_s: 900, steps: [{ up_to_s: H, price: 200 }, { up_to_s: 3 * H, price: 500 }], block_s: H, block: 100, day_max: 1500 } }, "m1").id!;
   const IN = P.addLane({ site: SITE, name: "1", dir: "in", types: ["plate", "manual"] }, "m1").id!, OUT = P.addLane({ site: SITE, name: "2", dir: "out", types: ["plate", "manual"] }, "m1").id!;
   DESK.addItem({ site: SITE, kind: "pass", name: "ga_d_day", days: 1, entries: null, price: 1500 }, "m1"); const month = DESK.addItem({ site: SITE, kind: "pass", name: "ga_d_month", days: 30, entries: null, price: 12_000 }, "m1").id!; DESK.addItem({ site: SITE, kind: "valet", name: "ga_d_vp", days: 0, entries: null, price: 800 }, "m1");
-  const drive = (plate: string, came: number, hours: number): string => { at(came); P.arrive(IN, { plate }); P.through(P.open(IN, "c1").id!, 1); at(came + hours * H); const a = P.arrive(OUT, { plate }); if ("due" in a) P.payHere(OUT, "cash", "c1", a.due); const r = P.open(OUT, "c1"); P.through(r.id!, 1); return r.id!; };
+  const drive = (plate: string, came: number, hours: number): string => { goTo(came); P.arrive(IN, { plate }); P.through(P.open(IN, "c1").id!, 1); goTo(came + hours * H); const a = P.arrive(OUT, { plate }); if ("due" in a) P.payHere(OUT, "cash", "c1", a.due); const r = P.open(OUT, "c1"); P.through(r.id!, 1); return r.id!; };
   P.openDrawer(SITE, "c1", 5000); drive("LK 317 B", from + 2 * DAY_LONG, 2); drive("LK 588 C", from + 3 * DAY_LONG, 5); DESK.sell(month, { name: "Esi Owusu", plate: "LK 204 A" }, "cash", "c1", 12_000);
   const nowS = Math.floor(Date.now() / 1000), wrong = drive("LK 317 B", nowS - 30 * H, 5); P.dispute(wrong, "driver", t("ga_p_wrong_hint")); P.closeDrawer(P.drawers[0]!.id, P.expected(P.drawers[0]!.id), "c1"); SHIFT = 0;
+  RC = new LiveRoadCharge(ROADS, { classes: { car: 0 }, per_km: { car: 12 } }, PEOPLE, now); goTo(nowS - 50 * H); RC.join({ vehicle: "LK 204 A", driver: "driver", cls: "car", reader: "phone", device: "phone", yes: true }); SHIFT = 0;
+  const road = RC.driven({ device: "phone", seq: 1, stretch: "r2", t: nowS - 26 * H, sure: true }); RC.wrong(road.id!, t("ga_p_wrong_hint"), "driver");
   AREA = PL.addArea({ site: SITE, name: "A", permits: 2, days: 30, price: 9000 }, "m1").id!; const held = PL.ask(AREA, "Kofi Mensah", "LK 741 D").id!; PL.take(held, 9000, "m1"); PL.ask(AREA, "Aline Uwase", "LK 852 E"); PL.ask(AREA, "Omar Diallo", "LK 963 F");
   for (const [code, spot, state] of [["41", "B4", 1], ["42", "B5", 2], ["43", "C1", 0]] as const) { const v = PL.park({ site: SITE, code, spot, before: ["1", "2", "3", "4"] }, "m1").id!; if (state) PL.bring(code); if (state === 2) PL.brought(v, ["1", "2", "3", "4"], "m1"); }
   DESK.setShares(SITE, [{ who: "land", bp: 7000 }, { who: "oper", bp: 3000 }], "m1"); shareBoxes();
@@ -135,9 +141,10 @@ function valetView(): string {
     <section class="card" aria-labelledby="c_v"><h3 id="c_v">${esc(t("ga_d_valet"))}</h3>${L.length ? L.map((v) => `<div class="row"><div><strong>${esc(t("ga_d_spot", { spot: v.spot }))}</strong>${v.state === "parked" ? "" : `<span class="sub">${esc(t(v.state === "brought" ? "ga_d_door" : "ga_d_bring"))}</span>`}</div>${DESK.paid(v.id)?.state === "sold" ? `<span class="tag">${esc(t("ga_k_paid", { amount: money(DESK.paid(v.id)!.amount) }))}</span>` : ""}</div>`).join("") : `<p class="sub">${esc(t("ga_none"))}</p>`}</section>`;
 }
 function wrongView(): string {
-  const L = [...P.disputes].reverse();
-  return `<section class="card" aria-labelledby="c_w"><h3 id="c_w">${esc(t("ga_d_wrong"))}</h3>${L.length ? L.map((d) => { const p = P.passed.find((x) => x.id === d.passed)!, state = d.state === "open" ? "" : d.state === "upheld" ? t("ga_p_back", { amount: money(d.back) }) : t("ga_p_stays", { reason: d.reason });
-    return `<div class="row"><div><strong>${esc(d.text)}</strong><span class="sub">${facts(`${date(p.t)} ${clock(p.t)}`, money(p.price), p.by ? t("ga_by", { name: NAME[p.by] ?? "" }) : "")}</span>${state ? `<span>${esc(state)}</span>` : ""}</div>${d.state === "open" && F.back !== d.id ? (boss() ? `<button class="primary" data-act="ask:${d.id}">${esc(t("ga_check"))}</button>` : `<span class="sub">${esc(t("fd_ask_manager"))}</span>`) : ""}</div>${F.back === d.id ? whyHtml(`<button class="primary" data-act="settle:yes">${esc(t("ga_p_pl_back"))}</button><button class="secondary" data-act="settle:no">${esc(t("ga_p_pl_keep"))}</button>`, t("ga_reason_hint")) : ""}`; }).join("") : `<p class="sub">${esc(t("ga_none"))}</p>`}</section>`;
+  const L = [...P.disputes.map((d) => { const p = P.passed.find((x) => x.id === d.passed)!; return { ...d, at: p.t, price: p.price, who: p.by ? t("ga_by", { name: NAME[p.by] ?? "" }) : "" }; }),
+    ...RC.asked(me()).map((l) => ({ id: l.id, text: l.asked!.text, state: l.asked!.state, back: l.asked!.back, reason: l.asked!.reason, at: l.t, price: l.price, who: ROADS.find((x) => x.id === l.stretch)?.name ?? "" }))].sort((a, b) => b.at - a.at);
+  return `<section class="card" aria-labelledby="c_w"><h3 id="c_w">${esc(t("ga_d_wrong"))}</h3>${L.length ? L.map((d) => { const state = d.state === "open" ? "" : d.state === "upheld" ? t("ga_p_back", { amount: money(d.back) }) : t("ga_p_stays", { reason: d.reason });
+    return `<div class="row"><div><strong>${esc(d.text)}</strong><span class="sub">${facts(`${date(d.at)} ${clock(d.at)}`, money(d.price), d.who)}</span>${state ? `<span>${esc(state)}</span>` : ""}</div>${d.state === "open" && F.back !== d.id ? (boss() ? `<button class="primary" data-act="ask:${d.id}">${esc(t("ga_check"))}</button>` : `<span class="sub">${esc(t("fd_ask_manager"))}</span>`) : ""}</div>${F.back === d.id ? whyHtml(`<button class="primary" data-act="settle:yes">${esc(t("ga_p_pl_back"))}</button><button class="secondary" data-act="settle:no">${esc(t("ga_p_pl_keep"))}</button>`, t("ga_reason_hint")) : ""}`; }).join("") : `<p class="sub">${esc(t("ga_none"))}</p>`}</section>`;
 }
 function sharesView(): string {
   if (!boss()) return noticeHtml(t, { level: "info", text: t("ga_d_money") });
@@ -206,7 +213,7 @@ function act(a: string): void {
   else if (k === "show") F.show = F.show === v ? "" : v;
   else if (k === "ask") { clear(); F.back = v; }
   else if (k === "giveback") { const id = F.back, r = DESK.giveBack(id, F.reason, me()); if (!r.ok) { if (r.why === "not_enough") tell("reason", "ga_d_drawer_low", "fd_ask_manager"); else no(r); } else { const s = DESK.sales.find((q) => q.id === id)!; if (s.state === "going_back") BACKS.push({ sale: id, at: Date.now() }); clear(); F.done = s.state === "going_back" ? t("ga_d_back_way") : t("ga_p_back", { amount: money(s.amount) }); } }
-  else if (k === "settle") { const r = P.settle(F.back, v === "yes", F.reason, me()); if (r.ok) clear(); else no(r); }
+  else if (k === "settle") { const r = (P.disputes.some((d) => d.id === F.back) ? P : RC).settle(F.back, v === "yes", F.reason, me()); if (r.ok) clear(); else no(r); }
   else if (k === "end") PL.stop(v, me());
   else if (k === "hand") { const r = PL.handBack(F.hand, me()); if (r.ok) clear(); else no(r); }
   else if (k === "prepare") { const [from, until] = lastMonth(); DESK.prepare(SITE, from, until, me()); }

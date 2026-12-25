@@ -2786,8 +2786,8 @@
      "id": "screens",
      "leader": "Lane, booth, kiosk, sign, control room and customer screens",
      "lynkomni": "The eight LynkGate screens on the devices that fit them, in every language, online and offline",
-     "built": false,
-     "build_in": "9"
+     "built": true,
+     "where": "web/emulators/gate-lane-booth, gate-guard, gate-kiosk, gate-sign, gate-pass, gate-desk, gate-control; core/channels.py gate_* on a basic phone"
     },
     {
      "id": "cloud",
