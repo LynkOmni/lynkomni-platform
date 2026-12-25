@@ -4920,7 +4920,7 @@
  "sd_visit_done": "Done",
  "sd_visit_cancelled": "Cancelled",
  "sd_vf_arrival": "Arrival",
- "sd_vf_parts": "Parts",
+ "sd_vf_parts": "Spare parts",
  "sd_vf_notes": "Notes",
  "sd_clashes": "Changes to settle",
  "sd_clashes_rule": "A team lead who made neither change chooses which one stays.",
@@ -7378,7 +7378,7 @@
  "fb_f_words": "Its words, separated by commas",
  "fb_feelings": "Happy {p}, neutral {m}, unhappy {n}",
  "fb_feelings_rule": "Happy, neutral and unhappy come from each customer's own score.",
- "fb_focus_driver": "Driver",
+ "fb_focus_driver": "What moves the result",
  "fb_focus_reason": "Reason",
  "fb_focus_topic": "Topic",
  "fb_from_to": "{a} → {b}",
@@ -7406,7 +7406,7 @@
  "fb_plan_rule": "The focus is a driver, a topic or a reason. The target is the result you aim for, in percent or NPS points.",
  "fb_pstate_draft": "Draft",
  "fb_pstate_waiting": "Waiting for approval",
- "fb_pstate_active": "Under way",
+ "fb_pstate_active": "In progress",
  "fb_pstate_done": "Done",
  "fb_pstate_dropped": "Dropped",
  "fb_q_fix_first": "Fix first",
@@ -9917,5 +9917,6 @@
  "dp_why_wrong_fields": "Some fields are missing, wrong or not known here. Look at the list of fields of this permission.",
  "mk_record_made": "Record what was made",
  "wh_f_place_from": "From",
- "wh_f_place_to": "To"
+ "wh_f_place_to": "To",
+ "sc_col_rank": "Rank"
 }
