@@ -918,9 +918,14 @@
    "items": [
     "bk_calendar",
     "bk_waiting",
+    "bk_bills",
+    "bk_rooms",
+    "bk_groups",
+    "bk_close",
     "bk_passes",
     "bk_reviews",
     "bk_prices",
+    "bk_house",
     "bk_setup"
    ],
    "path": "/booking"

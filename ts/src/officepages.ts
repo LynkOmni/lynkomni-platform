@@ -29,7 +29,7 @@ export const OFFICE_PAGES: Record<OfficeService, readonly { id: string; slot: st
   lynkmotion_sea: [{ id: "vf_voyages", slot: "overview" }, { id: "vf_ships", slot: "list" }],
   lynkmotion_air: [{ id: "vf_flights", slot: "overview" }, { id: "vf_planes", slot: "list" }],
   // LynkBooking (section 8): the front desk, the calendar, what waits for an answer, prices, passes, reviews and the setup
-  lynkbooking: [{ id: "bk_day", slot: "overview" }, { id: "bk_calendar", slot: "list" }, { id: "bk_waiting", slot: "list" }, { id: "bk_passes", slot: "list" }, { id: "bk_reviews", slot: "reports" }, { id: "bk_prices", slot: "settings" }, { id: "bk_setup", slot: "settings" }],
+  lynkbooking: [{ id: "bk_day", slot: "overview" }, { id: "bk_calendar", slot: "list" }, { id: "bk_waiting", slot: "list" }, { id: "bk_bills", slot: "list" }, { id: "bk_rooms", slot: "list" }, { id: "bk_groups", slot: "list" }, { id: "bk_close", slot: "list" }, { id: "bk_passes", slot: "list" }, { id: "bk_reviews", slot: "reports" }, { id: "bk_prices", slot: "settings" }, { id: "bk_house", slot: "settings" }, { id: "bk_setup", slot: "settings" }],
 };
 export const OFFICE_PATHS: Record<OfficeService, string> = { lynkacc: "/accounting", lynkinv: "/invoicing", lynkcrm: "/crm", lynkstat: "/analytics", lynkchat: "/chat", lynksurvey: "/survey", lynkassist: "/assistant", lynkflow: "/business/automations", lynkgrow: "/marketing/campaigns", lynkguard: "/guard", lynktrace: "/tracking", lynkmotion_land: "/motion/land", lynkmotion_sea: "/motion/sea", lynkmotion_air: "/motion/air", lynkbooking: "/booking" };
 export type WorkService = "lynkhr" | "lynkproject" | "lynkfiles";
