@@ -51,7 +51,8 @@
   "exchange-phone": "A person's own exchanges on their own phone; nothing to connect or count.",
   "gate-pass": "A person's own gate passes, parked car and trips on their own phone; nothing to connect or count.",
   "school-family": "LynkSchool on a guardian's own phone, in their own account.",
-  "booking-page": "LynkBooking, opened by a person on their own phone."
+  "booking-page": "LynkBooking, opened by a person on their own phone.",
+  "health-supply": "The desk of a medicine supplier; it joins the panel together with its product, once the ledger item medix_name_clearance is done."
  },
  "no_panel_services": [
   "lynkacc",

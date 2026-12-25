@@ -887,7 +887,8 @@
     "booking-front-desk",
     "booking-ticket-checker",
     "booking-check-in-kiosk",
-    "booking-page"
+    "booking-page",
+    "health-supply"
    ],
    "one_place": {
     "track-page": "One public page (shop.lynkomni.com/track/<id>) opened from a link; the phone browser's own Back leaves it.",

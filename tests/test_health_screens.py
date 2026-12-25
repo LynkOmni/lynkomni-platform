@@ -35,7 +35,7 @@ class NameWaits(unittest.TestCase):
         with open(os.path.join(ROOT, "providers", "registry.v1.json"), encoding="utf-8") as f:
             waiting = "medix_name_clearance" in f.read()
         if waiting:
-            for emu in ("health-clinic", "health-my", "health-pharmacy", "health-laboratory", "health-ward", "health-community", "health-checkin", "health-board", "health-cover"):
+            for emu in ("health-clinic", "health-my", "health-pharmacy", "health-laboratory", "health-ward", "health-community", "health-checkin", "health-board", "health-cover", "health-supply"):
                 self.assertNotIn("medix", json.dumps(words(emu)).lower(), emu)
 
 
@@ -79,6 +79,19 @@ class HealthScreens(unittest.TestCase):
                 self.tap(pg, act)
         self.tap(pg, f"staff:pick:{who}")
         return True
+
+    def test_the_room_chooser_takes_only_the_clinics_own_rooms(self):
+        """GitHub's security scan, 25 December 2026: what a page says a choice is never goes back into the page unchecked."""
+        pg = self.page("health-clinic")
+        pg.click('#stateButtons [data-state="waiting"]')
+        self.sign(pg, "ama")
+        room = '#screen [data-field="room"]'
+        change = """(el, v) => { const o = document.createElement('option'); o.value = v; o.textContent = v; el.append(o); el.value = v; el.dispatchEvent(new Event('change', {bubbles: true})); }"""
+        pg.eval_on_selector(room, change, '3"><b id="in">x</b>')
+        self.assertEqual(pg.locator("#in").count(), 0)
+        pg.eval_on_selector(room, change, "2")
+        self.assertEqual(pg.input_value(room), "2")
+        self.assertEqual(self.errors, [])
 
     def test_the_clinic_from_the_door_to_the_medicine(self):
         w, pg = words("health-clinic"), self.page("health-clinic")
@@ -494,6 +507,63 @@ class HealthScreens(unittest.TestCase):
         self.assertEqual(pg.locator('#screen [data-act^="look:"]').count(), 0)
         self.tap(pg, "view:sharing"); self.tap(pg, "view:looks")                         # who looked is one tap inside Sharing
         self.assertIn(w["mh_looks"], pg.inner_text("#screen h2"))
+        self.assertEqual(self.errors, [])
+
+    def test_the_supplier_answers_packs_and_never_forgets_a_recall(self):
+        w, pg = words("health-supply"), self.page("health-supply")
+        text = lambda: pg.inner_text("#screen")
+        self.sign(pg, "tom", "1357")
+        self.tap(pg, "order:S-415")
+        self.assertIn(w["sy_f_licence"], text())                                         # a licence that has ended stops
+        self.assertEqual(pg.locator('#screen [data-act="accept"]').count(), 0)
+        self.tap(pg, "back"); self.tap(pg, "order:S-412"); self.tap(pg, "accept")
+        self.assertIn(w["sy_need"], text())                                              # less than was asked says why
+        pg.fill("#f_why", "The rest comes in June"); self.tap(pg, "accept")
+        self.assertIn(w["sy_saved"], text())
+        self.sign(pg, "nils", "2468")
+        self.assertEqual(pg.locator('#screen [data-act="view:todo"]').count(), 0)         # the warehouse never answers an order
+        self.tap(pg, "pack:S-406")
+        self.tap(pg, "scan:P-300")
+        self.assertIn(w["sy_wrong_pack"], text())
+        self.tap(pg, "scan:M-030"); self.tap(pg, "scan:N-091")
+        self.assertEqual(pg.locator('#screen [data-act="packit"]').count(), 0)            # a controlled medicine waits for a second person
+        self.tap(pg, "two:ada")
+        for d in "3691":
+            self.tap(pg, f"pin:{d}")
+        self.tap(pg, "packit"); self.tap(pg, "send")
+        self.assertIn(w["sy_need"], text())                                              # a cold parcel carries a recorder
+        pg.fill("#f_rec", "T-9"); self.tap(pg, "send")
+        self.assertEqual(pg.locator('#screen [data-act="pack:S-406"]').count(), 0)
+        self.sign(pg, "vera", "2580")
+        self.tap(pg, "view:arrived")
+        n = pg.locator('#screen [data-act^="again:"]').count()
+        self.tap(pg, pg.locator('#screen [data-act^="again:"]').first.get_attribute("data-act"))
+        self.assertEqual(pg.locator('#screen [data-act^="again:"]').count(), n - 1)
+        self.tap(pg, "view:recalls")
+        pg.fill("#f_rbatch", "A-205"); pg.fill("#f_rwhy", "Wrong label"); self.tap(pg, "recall")
+        self.assertIn(w["sy_waiting"], text())                                           # open until every place has answered
+        self.assertEqual(self.errors, [])
+
+    def test_the_suppliers_duress_pin_shows_nobody(self):
+        pg = self.page("health-supply")
+        self.sign(pg, "vera", "8642")
+        self.assertEqual(pg.locator("#screen .jb").count(), 0)
+        self.assertNotIn("S-4", pg.inner_text("#screen"))
+        self.assertEqual(self.errors, [])
+
+    def test_the_pharmacy_counts_what_the_supplier_sent(self):
+        w, pg = words("health-pharmacy"), self.page("health-pharmacy")
+        text = lambda: pg.inner_text("#screen")
+        self.sign(pg, "paul")
+        self.tap(pg, "view:orders"); self.tap(pg, "order")
+        pg.wait_for_selector('#screen [data-act^="unpackit:"]', timeout=20000)            # the supplier said yes, packed and sent
+        self.tap(pg, pg.locator('#screen [data-act^="unpackit:"]').first.get_attribute("data-act"))
+        self.tap(pg, "arrived")
+        self.assertIn(w["rx_need_whole"], text())                                        # nothing is on the shelf before it is counted
+        pg.locator('#screen input[id^="f_c_"]').first.fill("100"); self.tap(pg, "arrived")
+        self.assertIn(w["rx_s_short"], text())                                           # 186 were sent
+        self.tap(pg, "view:shelf")
+        self.assertIn("S-520", text())
         self.assertEqual(self.errors, [])
 
     def test_my_health_is_the_persons_own(self):

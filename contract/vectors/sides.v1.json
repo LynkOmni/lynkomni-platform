@@ -1549,6 +1549,42 @@
   {
    "address": "app.lynkomni.com/business",
    "side": "internal"
+  },
+  {
+   "address": "/health/medicines/orders/arrived",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/order",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/packing",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/pack",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/stock",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/arrived",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/recalls",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/report",
+   "side": "internal"
   }
  ],
  "kinds": [
@@ -3018,6 +3054,42 @@
   },
   {
    "path": "/school/staff",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/medicines/orders/arrived",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/order",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/packing",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/pack",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/stock",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/arrived",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/recalls",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/report",
    "kind": "workspace_only"
   }
  ],

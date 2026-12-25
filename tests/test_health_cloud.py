@@ -1,0 +1,328 @@
+"""LynkMedix in the cloud (services/health.py, core/health_cloud.py; MED, blueprint section 121). The day of
+contract/vectors/health-cloud.v1.json was written by the real TypeScript engines on five devices (tools/health_day.mjs). Every expected
+figure is worked by hand beside it (TST-001). Invented places and people only."""
+import copy
+import glob
+import json
+import os
+import re
+import unittest
+
+from core import health_cloud as H
+from services.health import DAY, HealthCloud
+from services.platform import Platform
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+with open(os.path.join(ROOT, "contract", "vectors", "health-cloud.v1.json"), encoding="utf-8") as f:
+    DAYS = json.load(f)
+T = DAYS["minutes"]["to"] * 60 + 3600           # an hour after the day's last entry
+ALMA, JEAN = DAYS["people"]["alma"], DAYS["people"]["jean"]
+
+
+class Case(unittest.TestCase):
+    def setUp(self):
+        self.p = Platform()
+        self.h = self.p.health = HealthCloud(self.p, key=b"k" * 32, now=lambda: T)
+        self.place = self.h.open_place("m-clinic", "RW")
+        self.h.add_staff(self.place, "own", "owner", "own", now=0)
+        for x in DAYS["team"]:
+            self.h.add_staff(self.place, x["id"], x["role"], "own", now=0)
+        for d in DAYS["devices"]:
+            self.assertEqual(self.h.add_device(self.place, f"dev-{d['code']}", d["kind"], "own", now=0), d["code"])
+
+    def day(self, order=(0, 1, 2, 3, 4)):
+        return [self.h.take(f"dev-d{i + 1}", DAYS["devices"][i]["entries"]) for i in order]
+
+    def all(self, device="dev-d1"):
+        out, at = [], 0
+        while True:
+            g = self.h.give(device, at)
+            out, at = out + g["entries"], g["at"]
+            if not g["more"]:
+                return out
+
+
+class OneRecord(Case):
+    def test_the_whole_day_is_taken_in_and_only_the_persons_own_step_is_refused(self):
+        r = self.day()
+        self.assertEqual([a for x in r for a in x["aside"]], [{"id": DAYS["devices"][0]["entries"][-1]["id"], "why": "not_the_person"}])
+        want = {H.text(e) for d in DAYS["devices"] for e in d["entries"] if e["kind"] != "share"}
+        self.assertEqual({H.text(e) for e in self.all()}, want)
+        self.assertEqual(len(want), DAYS["agree"]["entries"])
+        self.assertTrue(self.h.verify(self.place))
+
+    def test_devices_that_arrive_in_any_order_and_twice_give_the_same_record(self):
+        first = self.day((1, 2, 0, 4, 3))                       # the pharmacy and the ward come before anybody was registered
+        self.assertIn("person_unknown", {a["why"] for a in first[0]["aside"]})
+        again = self.day((1, 2, 0, 4, 3))
+        self.assertEqual({a["why"] for x in again for a in x["aside"]}, {"not_the_person"})
+        self.assertEqual(len(self.all()), DAYS["agree"]["entries"])
+        self.assertEqual([x["why"] for x in self.h.set_aside(self.place, "cl")], ["not_the_person"])
+
+    def test_a_long_log_comes_in_parts_and_nothing_is_missed(self):
+        self.day()
+        most, H.ENTRY["most_in_an_answer"] = H.ENTRY["most_in_an_answer"], 7
+        try:
+            self.assertEqual(len(self.all()), DAYS["agree"]["entries"])
+        finally:
+            H.ENTRY["most_in_an_answer"] = most
+
+    def test_kiosks_get_nothing_and_a_lost_device_gets_nothing_more(self):
+        self.day()
+        self.assertEqual(self.h.give("dev-d5")["entries"], [])
+        self.h.end_device(self.place, "dev-d3", "cl")
+        for f in (self.h.give, lambda d: self.h.take(d, [])):
+            with self.assertRaises(PermissionError):
+                f("dev-d3")
+        self.assertEqual(len(self.all()), DAYS["agree"]["entries"], "what it wrote before stays")
+
+    def test_the_table_shows_nobody_and_a_change_is_found(self):
+        self.day()
+        raw = "".join(str(r) for t in ("hc_rows", "hc_aside", "hc_letters") for r in self.h.db.execute(f"select * from {t}"))
+        for w in ("penicillin", "Cough", "vault-1", "para", "potassium"):
+            self.assertNotIn(w, raw)
+        self.h.db.execute("delete from hc_rows where n=5")
+        self.assertFalse(self.h.verify(self.place))
+
+    def test_no_event_says_who_or_what(self):
+        self.day()
+        said = json.dumps([e for e in self.p.c.store.since("m-clinic", 0)], default=str)
+        self.assertIn("health.entries_taken", said)
+        for w in ("penicillin", "Cough", "vault-", "para", ALMA, "pia"):
+            self.assertNotIn(w, said)
+
+
+class WhoWrites(Case):
+    def one(self, **k):
+        return dict({"id": "d1:900", "at": DAYS["minutes"]["to"], "by": "rex", "p": ALMA, "kind": "arrived", "d": {}}, **k)
+
+    def why(self, op, device="dev-d1"):
+        a = self.h.take(device, [op])["aside"]
+        return a[0]["why"] if a else None
+
+    def test_every_reason(self):
+        self.day()
+        self.assertIsNone(self.why(self.one()))
+        self.assertEqual(self.why(self.one(by="nia")), "changed")                                       # the same number with another writer
+        for w, k in {"role": {"by": "rex", "kind": "rx", "d": {"item": "para"}}, "device": {"id": "d77:1"}, "kind": {"kind": "diagnosed"}, "not_whole": {"d": {"x": 1.5}},
+                     "shape": {"id": "d1"}, "person_unknown": {"p": "d1-P99"}, "too_big": {"d": {"x": "y" * 20_000}}, "not_the_person": {"kind": "share", "by": f"person:{ALMA}"}}.items():
+            self.assertEqual(self.why(self.one(**dict({"id": "d1:901"}, **k))), w, k)
+        self.assertEqual(self.why(self.one(id="d5:900", by="kio", kind="note", d={"text": "x"}), "dev-d5"), "role", "a kiosk never writes a note")
+        self.assertEqual(self.why(self.one(id="d5:901", by="kio", kind="field", d={"field": "born", "value": "1", "on": []}), "dev-d5"), "role", "nor a fact about somebody it did not register")
+        self.assertTrue(self.h.verify(self.place))
+
+    def test_a_right_counts_on_the_day_it_was_used(self):
+        self.day()
+        self.h.end_staff(self.place, "ama", "own", now=T)
+        late = self.one(id="d1:910", by="ama", kind="note", d={"text": "Written before, sent after", "topic": None, "fixes": None, "why": None})
+        self.assertIsNone(self.why(late))
+        self.assertEqual(self.why(dict(late, id="d1:911", at=T // 60 + 5)), "role")
+
+    def test_the_owner_gives_roles_and_never_to_themself(self):
+        for a in (("ama", "owner", "nia"), ("own", "doctor", "own")):
+            with self.assertRaises(PermissionError):
+                self.h.add_staff(self.place, *a)
+        with self.assertRaises(PermissionError):
+            self.h.end_staff(self.place, "own", "own")
+
+    def test_what_was_set_aside_waits_for_a_named_clinical_lead(self):
+        self.day()
+        self.h.take("dev-d1", [self.one(by="rex", kind="note", d={"text": "x"})])
+        x = [a for a in self.h.set_aside(self.place, "cl") if a["why"] == "role"][0]
+        with self.assertRaises(PermissionError):
+            self.h.settle_aside(self.place, "ama", x["ref"], True)
+        self.h.settle_aside(self.place, "cl", x["ref"], True)
+        self.assertEqual(len(self.all()), DAYS["agree"]["entries"] + 1)
+        bad = [a for a in self.h.set_aside(self.place, "cl")][0]
+        with self.assertRaises(ValueError):
+            self.h.settle_aside(self.place, "cl", bad["ref"], True)                                     # what only the person may say
+
+    def test_a_clock_far_ahead_is_said_and_the_entry_is_kept(self):
+        self.day()
+        r = self.h.take("dev-d1", [self.one(at=T // 60 + 60)])
+        self.assertTrue(r["clock_ahead"])
+        self.assertEqual(r["got"], ["d1:900"])
+
+    def test_every_kind_the_devices_write_is_in_the_register(self):
+        kinds = set()
+        for f in glob.glob(os.path.join(ROOT, "ts", "src", "med*.ts")) + glob.glob(os.path.join(ROOT, "web", "emulators", "health-*", "app.ts")):
+            with open(f, encoding="utf-8") as x:
+                kinds |= set(re.findall(r"\bM\.put\([^,]+, [^,]+, \"([a-z_]+)\"", x.read()))
+        with open(os.path.join(ROOT, "ts", "src", "medcare.ts"), encoding="utf-8") as x:
+            kinds |= set(re.findall(r"this\.put\([^,]+(?:\([^)]*\))?, [^,]+, \"([a-z_]+)\"", x.read()))
+        self.assertGreater(len(kinds), 60)
+        self.assertEqual(kinds - set(H.KINDS), set())
+        self.assertEqual(H.problems(), [])
+
+
+class ThePerson(Case):
+    def setUp(self):
+        super().setUp()
+        self.day()
+        self.h.link("acc-alma", self.h.person_code(self.place, "rex", ALMA).lower())
+
+    def test_a_code_works_once_and_not_for_long(self):
+        c = self.h.person_code(self.place, "rex", JEAN)
+        self.h.link("acc-jean", c)
+        for bad, at in ((c, T), ("NOPE", T), (self.h.person_code(self.place, "rex", JEAN), T + 31 * 60)):
+            with self.assertRaises(PermissionError):
+                self.h.link("acc-x", bad, now=at)
+        with self.assertRaises(PermissionError):
+            self.h.person_code(self.place, "pia", ALMA)
+
+    def test_a_dangerous_result_waits_for_a_person_and_then_shows(self):
+        mine = self.h.mine("acc-alma")[0]["entries"]
+        self.assertEqual([e["d"]["value"] for e in mine if e["kind"] == "result"], [65], "a doctor called and wrote what was done")
+        self.assertFalse({"answered", "call", "look"} & {e["kind"] for e in mine})
+        self.h.take("dev-d2", [{"id": "d2:950", "at": DAYS["minutes"]["to"], "by": "lab", "p": ALMA, "kind": "result", "d": {"order": DAYS["order"], "value": 70, "critical": True}}])
+        shown = [e["d"] for e in self.h.mine("acc-alma")[0]["entries"] if e["kind"] == "result"]
+        self.assertEqual(shown, [{"order": DAYS["order"], "a_person_will_call": True}] * 2)
+
+    def test_another_place_reads_only_while_the_person_lets_it(self):
+        h = self.h
+        lake = h.open_place("m-lake", "RW")
+        h.add_staff(lake, "lown", "owner", "lown", now=0)
+        for who, role in (("eve", "doctor"), ("ron", "reception"), ("pip", "pharmacist")):
+            h.add_staff(lake, who, role, "lown", now=0)
+        code = h.add_device(lake, "dev-lake", "staff", "lown", now=0)
+        q = f"{code}-P1"
+        h.take("dev-lake", [{"id": f"{code}:1", "at": T // 60, "by": "ron", "p": q, "kind": "patient", "d": {"ref": "vault-9", "tag": None}}])
+        h.link("acc-alma", h.person_code(lake, "ron", q))
+        with self.assertRaises(PermissionError):
+            h.from_elsewhere(lake, "eve", q)
+        with self.assertRaises(ValueError):
+            h.share("acc-alma", lake, T + 400 * DAY)
+        h.share("acc-alma", lake, T + 10 * DAY)
+        got = h.from_elsewhere(lake, "eve", q)[0]["entries"]
+        self.assertEqual([e["d"]["text"] for e in got if e["kind"] == "note"], ["Cough for three days"])       # the extra-locked note stays
+        self.assertFalse({"bill", "cash", "look"} & {e["kind"] for e in got})
+        self.assertEqual({H.KINDS[e["kind"]]["part"] for e in h.from_elsewhere(lake, "pip", q)[0]["entries"]}, {"identity", "allergies", "medicines"})
+        self.assertEqual(h.give("dev-lake")["entries"][-1]["kind"], "patient", "nothing of another place goes onto its devices")
+        h.share("acc-alma", lake, T + 10 * DAY, topics=["hiv"])
+        self.assertEqual(len([e for e in h.from_elsewhere(lake, "eve", q)[0]["entries"] if e["kind"] == "note"]), 2)
+        self.assertEqual([x["by"] for x in h.looks("acc-alma")], ["eve", "pip", "eve"])
+        self.assertIn("share", [e["kind"] for e in self.all()], "the clinic's own devices know that it is shared")
+        h.stop("acc-alma", lake)
+        for w in ("eve", "ron"):
+            with self.assertRaises(PermissionError):
+                h.from_elsewhere(lake, w, q)
+        h.share("acc-alma", lake, T + DAY)
+        with self.assertRaises(PermissionError):
+            h.from_elsewhere(lake, "eve", q, now=T + 2 * DAY)
+
+    def test_in_an_emergency_only_what_saves_a_life_with_a_reason_and_the_person_sees_it(self):
+        code = self.h.emergency_code("acc-alma")
+        for bad, e in ((("rex", code, "x"), PermissionError), (("nia", code, " "), ValueError), (("nia", "ZZZ", "x"), KeyError)):
+            with self.assertRaises(e):
+                self.h.emergency(self.place, *bad)
+        self.assertEqual(self.h.emergency(self.place, "nia", code, "Unconscious after a fall"), {"allergies": ["penicillin"], "medicines": ["para"], "blood_group": ["O+"]})
+        x = self.h.looks("acc-alma")[0]
+        self.assertEqual((x["by"], x["what"], x["why"]), ("nia", "emergency", "Unconscious after a fall"))
+        self.h.emergency_code("acc-alma")
+        with self.assertRaises(KeyError):
+            self.h.emergency(self.place, "nia", code, "the old card")
+
+    def test_two_records_of_one_person_become_one_only_by_a_named_person(self):
+        self.h.take("dev-d1", [{"id": "d1:960", "at": T // 60, "by": "cl", "p": ALMA, "kind": "joined", "d": {"gone": JEAN, "why": "One person"}}])
+        self.assertIn("ward_flag", {e["kind"] for e in self.h.mine("acc-alma")[0]["entries"]})
+
+    def test_erasing_needs_two_and_a_real_record_is_kept_by_law(self):
+        with self.assertRaises(PermissionError):
+            self.h.erase(self.place, ALMA, "cl", "cl")
+        self.assertEqual(self.h.erase(self.place, ALMA, "cl", "own"), 1)
+        self.assertNotIn(ALMA, {e["p"] for e in self.all()})
+        self.assertEqual(self.h.mine("acc-alma"), [])
+        self.assertTrue(self.h.verify(self.place))
+        self.assertEqual(self.h.take("dev-d1", DAYS["devices"][0]["entries"][:1])["aside"], [], "an old device does not bring it back")
+        with self.assertRaisesRegex(PermissionError, "Coming to your country soon."):
+            self.h.open_place("m", "RW", practice=False)
+        h = HealthCloud(self.p, key=b"k" * 32, now=lambda: T, countries={"RW": {"keep_years": 10}}, first_patient=True)
+        self.h.db.execute("update hc_places set practice=0")
+        with self.assertRaisesRegex(PermissionError, "kept_by_law"):
+            h.erase(self.place, JEAN, "cl", "own")
+        self.assertEqual(h.erase(self.place, JEAN, "cl", "own", now=T + 11 * 366 * DAY), 1)
+
+
+class Letters(Case):
+    def setUp(self):
+        super().setUp()
+        for org, kind in (("ins", "insurer"), ("sup", "supplier")):
+            self.h.org_asks(org, kind, "RW", T + 100 * DAY)
+            self.assertFalse(self.h.org_yes(org, "ann"))
+            self.assertFalse(self.h.org_yes(org, "ann"))                                                # one person twice is one
+            self.assertTrue(self.h.org_yes(org, "ben"))
+
+    def claim(self, i, cents=5000, **k):
+        return self.h.send(self.place, "claim", "ins", dict({"id": i, "member": "M-1", "code": "C1", "day": 20000, "cents": cents}, **k))
+
+    def test_nothing_goes_to_an_organisation_nobody_checked_or_whose_licence_ended(self):
+        with self.assertRaises(PermissionError):
+            self.h.send(self.place, "claim", "someone", {"id": "1", "member": "M", "code": "C", "day": 1, "cents": 1})
+        with self.assertRaisesRegex(PermissionError, "licence"):
+            self.h.send(self.place, "supply", "sup", {"id": "O1", "lines": [{"item": "para", "qty": 1}]}, now=T + 101 * DAY)
+        for bad in ({"name": "x"}, {"lines": [{"item": "a", "qty": 1, "patient": "x"}]}):
+            with self.assertRaisesRegex(ValueError, "private"):
+                self.h.send(self.place, "supply", "sup", dict({"id": "O1", "lines": [{"item": "a", "qty": 1}]}, **bad))
+
+    def test_a_claim_is_decided_by_the_insurer_appealed_to_another_and_paid_only_by_the_partner(self):
+        h = self.h
+        self.assertFalse(self.claim("K1")["again"])
+        self.assertTrue(self.claim("K1")["again"])
+        with self.assertRaisesRegex(ValueError, "changed"):
+            self.claim("K1", 9000)
+        self.claim("K2", 8000)
+        for args, w in ((("sup", "refused", {"why": "x", "by": "a"}), None), (("ins", "refused", {"by": "ines"}), "reason"), (("ins", "refused", {"why": "No"}), "person"), (("ins", "approved", {"pays": 5001}), "amount"),
+                        (("ins", "paid", {}), "state"), ((self.place, "approved", {"pays": 1}), "not_theirs")):
+            org, to, d = args
+            other = self.place if org != self.place else "ins"
+            with self.assertRaises(KeyError if w is None else ValueError, msg=str(args)) as e:
+                h.answer(org, "claim", "K1", other, to, d)
+            if w:
+                self.assertEqual(str(e.exception), w)
+        h.answer("ins", "claim", "K1", self.place, "refused", {"why": "Not in this plan", "by": "ines"})
+        h.answer(self.place, "claim", "K1", "ins", "appealed", {"why": "It is in the plan"})
+        with self.assertRaisesRegex(ValueError, "another_person"):
+            h.answer("ins", "claim", "K1", self.place, "approved", {"pays": 4000, "by": "ines"})
+        h.answer("ins", "claim", "K1", self.place, "approved", {"pays": 4000, "by": "kofi"})
+        self.assertTrue(h.answer("ins", "claim", "K1", self.place, "approved", {"pays": 4000, "by": "kofi"})["again"])
+        h.answer("ins", "claim", "K2", self.place, "part_approved", {"pays": 6000, "by": "ines", "why": "Above the plan"})
+        run = h.prepare_pay("ins", self.place, "paul")
+        self.assertEqual((run["claims"], run["cents"]), (["K1", "K2"], 10_000))                           # 4 000 + 6 000
+        with self.assertRaisesRegex(ValueError, "nothing"):
+            h.prepare_pay("ins", self.place, "paul")                                                     # never in two payments
+        with self.assertRaises(PermissionError):
+            h.release_pay("ins", run["ref"], "paul")
+        with self.assertRaises(KeyError):
+            h.partner_paid(run["ref"], True)                                                              # not released yet
+        h.release_pay("ins", run["ref"], "kofi")
+        self.assertEqual({x["state"] for x in h.inbox(self.place)["letters"]}, {"approved", "part_approved"})
+        self.assertEqual(h.partner_paid(run["ref"], False), "failed")
+        run = h.prepare_pay("ins", self.place, "paul")
+        h.release_pay("ins", run["ref"], "kofi")
+        self.assertEqual(h.partner_paid(run["ref"], True), "paid")
+        self.assertEqual(h.partner_paid(run["ref"], False), "paid", "the first answer stays")
+        self.assertEqual({x["state"] for x in h.inbox(self.place)["letters"]}, {"paid"})
+
+    def test_an_order_moves_step_by_step_and_a_recall_finds_every_place(self):
+        h, order = self.h, {"id": "O1", "lines": [{"item": "para", "qty": 100}]}
+        h.send(self.place, "supply", "sup", order)
+        for to, d, w in (("accepted", {"lines": [{"item": "para", "qty": 60}], "promised": 20001, "by": "tom"}, "reason"), ("accepted", {"lines": [{"item": "para", "qty": 101}], "by": "tom"}, "lines"), ("sent", {}, "state")):
+            with self.assertRaisesRegex(ValueError, w):
+                h.answer("sup", "supply", "O1", self.place, to, d)
+        h.answer("sup", "supply", "O1", self.place, "accepted", {"lines": [{"item": "para", "qty": 60}], "promised": 20001, "by": "tom", "why": "The rest in June"})
+        self.assertEqual(h.recall("sup", "B7", "para", "Wrong label"), [], "nothing was sent yet")
+        h.answer("sup", "supply", "O1", self.place, "sent", {"parcel": "P-O1", "batches": [{"batch": "B7", "item": "para", "qty": 60, "expiry": 20500}]})
+        self.assertEqual(h.recall("sup", "B7", "para", "Wrong label"), [self.place])
+        self.assertEqual(h.recall("sup", "B7", "para", "Wrong label"), [self.place])
+        self.assertEqual(h.recall_open("sup", "B7"), [self.place])
+        h.answer(self.place, "recall", "B7", "sup", "kept", {"qty": 55, "by": "pia"})
+        self.assertEqual(h.recall_open("sup", "B7"), [])
+        h.answer(self.place, "supply", "O1", "sup", "short", {"counts": {"B7": 58}})
+        x = h.inbox("sup")
+        self.assertEqual(sorted((y["kind"], y["state"]) for y in x["letters"]), [("recall", "kept"), ("supply", "short")])
+        self.assertEqual(h.inbox("sup", x["at"])["letters"], [])
+        self.assertNotIn("penicillin", json.dumps(copy.deepcopy(x)))
+
+
+if __name__ == "__main__":
+    unittest.main()

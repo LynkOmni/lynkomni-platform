@@ -23,6 +23,8 @@ import { StaffGate, StaffLock } from "../../../ts/src/devicekit.js";
 import { LiveMed } from "../../../ts/src/medcare.js";
 import type { MedList, MedOp, MedRole, MedRx } from "../../../ts/src/medcare.js";
 import { LivePharmacy } from "../../../ts/src/medpharm.js";
+import { LiveSupplyDesk, LiveSupplyPlace } from "../../../ts/src/medsupply.js";
+import type { MedArrivalCount } from "../../../ts/src/medsupply.js";
 import { maCount, medAskAct, medAskHtml } from "../../../ts/src/medask.js";
 import { HwSim, hardwareLineHtml, hardwarePanelHtml, intakeSheetHtml } from "../../../ts/src/hardware.js";
 import { pinPad } from "../../../ts/src/signin.js";
@@ -31,7 +33,7 @@ import { medDayOk, medEvent } from "../../../ts/src/medreach.js";
 
 
 declare const DATA: Build & { brand: { body: string } };
-type View = "todo" | "pack" | "packed" | "shelf" | "batch" | "book" | "orders" | "recalls" | "questions";
+type View = "todo" | "pack" | "packed" | "shelf" | "batch" | "book" | "orders" | "arrive" | "recalls" | "questions";
 type Msg = { level: "error" | "warning" | "success" | "info"; text: string; how?: string; field?: string } | null;
 const S: PanelState & { view: View; id: string; f: Record<string, string>; read: string[]; ask: boolean; signed: string; two: { who: string; pin: string; wrong: boolean } | null; tick: Record<string, boolean>; printed: string; msg: Msg; ticks: number } =
   { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", view: "todo", id: "", f: {}, read: [], ask: false, signed: "", two: null, tick: {}, printed: "", msg: null, ticks: 0 };
@@ -56,11 +58,20 @@ const HW = new HwSim(["scanner", "label_printer"]);
 const RXDAY = 1440, now = (): number => Math.floor(Date.now() / 60_000);
 const ITEMS = ["Amoxicillin", "Ibuprofen", "Insulin", "Morphine", "Paracetamol", "Warfarin"];
 const LIST = (): MedList => ({ day: now() - 3 * RXDAY, of: { Amoxicillin: ["penicillin"], Ibuprofen: ["anti-inflammatory"], Insulin: ["insulin"], Morphine: ["opioid"], Paracetamol: ["paracetamol"], Warfarin: ["thinner"] }, clash: [["thinner", "anti-inflammatory"]], two_people: ["Morphine"] });
+/** The supplier's own desk, played here: it says yes, packs and sends, exactly as on its own screen (web/emulators/health-supply). */
+const PHDAY = 86_400_000, sday = (): number => Math.floor(Date.now() / PHDAY);
+let SUP: LiveSupplyDesk, SPL: LiveSupplyPlace;
+function supplier(): void {
+  const n = sday(); SUP = new LiveSupplyDesk("sample", [{ id: "vera", supplier: "sample", role: "senior" }, { id: "nils", supplier: "sample", role: "warehouse" }], new Map(ITEMS.map((item) => [item, { item, cents: 100, cold: item === "Insulin", controlled: item === "Morphine" }])), new Map([["north", { place: "north", licence_to: n + 400, controlled_to: n + 200, min_days: 90 }]]), sday);
+  for (const [i, item] of ITEMS.entries()) { SUP.receive("nils", { item, batch: `S-${510 + i * 10}`, qty: 400, expiry: n + 200 + i * 20 }); SUP.receive("nils", { item, batch: `S-${511 + i * 10}`, qty: 5000, expiry: n + 420 + i * 20 }); }
+  SPL = new LiveSupplyPlace(SUP, "north", () => S.online);
+}
+function supplierSays(): boolean { let d = false; for (const { order: o } of SUP.todo()) if (SUP.accept("vera", o.id, sday()).ok) d = true; if (d) return true; for (const o of SUP.toPack()) if (SUP.pack("nils", o.id, SUP.take(o.id).from.map((x) => x.batch), "vera").ok && SUP.send("nils", o.id, { recorder: "T-14" }).ok) d = true; return d; }
 let M: LiveMed, P: LivePharmacy, NAMES: Record<string, string> = {}, sent = 0, TRACK: Record<string, string> = {}, DOOR: string[] = [];
 function seed(): void {
-  let at = now() - 40 * RXDAY; NAMES = {}; TRACK = {}; DOOR = [];
+  let at = now() - 40 * RXDAY; NAMES = {}; TRACK = {}; DOOR = []; supplier();
   M = new LiveMed("rx", [...TEAM.map((x) => ({ id: x.id, role: x.role })), { id: "rosa", role: "reception" }], () => (at || now()), { list: LIST() });
-  P = new LivePharmacy(M, (x) => { DOOR.push(x.ref); LOG.emit("parcel_asked", { ref: x.ref }); return true; }, (o) => { LOG.emit("supply_ordered", { ref: o.ref, lines: o.lines.length }); return S.online; });
+  P = new LivePharmacy(M, (x) => { DOOR.push(x.ref); LOG.emit("parcel_asked", { ref: x.ref }); return true; }, (o) => { LOG.emit("supply_ordered", { ref: o.ref, lines: o.lines.length }); return SPL.order(o.ref, o.lines) === "sent"; });
   const add = (name: string): string => { const r = M.register("rosa", { ref: `vault-${name}` }); if (r.ok) NAMES[r.p] = name; return r.ok ? r.p : ""; }, hint = t("rx_take_hint");
   const rx = (p: string, item: string, qty: number, days?: number): string => { at += 2; const r = M.prescribe("ama", p, item, qty, undefined, hint, days); return r.ok ? r.id : ""; };
   const pack = (id: string, second?: string): void => { P.pack("paul", id, P.take(id).from.map((x) => x.batch), second); at += 1; };
@@ -82,9 +93,9 @@ const role = (): MedRole => M.roleOf(me()) ?? "nurse";
 const hidden = (): boolean => GATE.limited;               // the quiet duress view shows nobody
 const RX_TABS: Partial<Record<MedRole, View[]>> = { pharmacist: ["todo", "packed", "shelf", "orders", "recalls"], nurse: ["todo", "packed"], doctor: ["questions"] };
 const tabs = (): View[] => RX_TABS[role()] ?? ["todo"];
-const HOME: Partial<Record<View, View>> = { pack: "todo", batch: "shelf", book: "shelf" };   // a page inside another keeps that tab lit
+const HOME: Partial<Record<View, View>> = { pack: "todo", batch: "shelf", book: "shelf", arrive: "orders" };   // a page inside another keeps that tab lit
 const tabOf = (v: View): View => HOME[v] ?? v;
-const PATH: Record<View, string> = { todo: "/health/medicines", pack: "/health/medicines/pack", packed: "/health/medicines/packed", shelf: "/health/medicines/stock", batch: "/health/medicines/batch", book: "/health/medicines/controlled", orders: "/health/medicines/orders", recalls: "/health/medicines/recalls", questions: "/health/medicines/questions" };
+const PATH: Record<View, string> = { todo: "/health/medicines", pack: "/health/medicines/pack", packed: "/health/medicines/packed", shelf: "/health/medicines/stock", batch: "/health/medicines/batch", book: "/health/medicines/controlled", orders: "/health/medicines/orders", arrive: "/health/medicines/orders/arrived", recalls: "/health/medicines/recalls", questions: "/health/medicines/questions" };
 const tabWord = (v: View): string => t(v === "todo" ? "rx_todo" : v === "packed" ? "rx_packed" : v === "shelf" ? "rx_stock" : v === "orders" ? "rx_orders" : v === "recalls" ? "rx_recalls" : "rx_questions");
 const name = (p: string): string => NAMES[p] ?? NAMES[M.id(p)] ?? "";
 const num = (n: number): string => new Intl.NumberFormat(C.locale()).format(n);
@@ -176,12 +187,22 @@ function orders(): string {
   const low = hidden() ? [] : P.low(); for (const l of low) if (l.order) S.f[`o_${l.item}`] ??= String(l.order);
   const draft = low.filter((l) => l.order > 0), all = hidden() ? [] : P.orders();
   return `<h2>${esc(t("rx_orders"))}</h2>${notice()}${card("low", t("rx_low"), `${low.length ? `<ul data-order="fixed" data-why="time_size">${low.map((l) => `<li class="row"><div><strong>${esc(l.item)}</strong><span class="sub">${esc([t("rx_left", { n: num(l.usable) }), l.coming ? t("rx_coming", { n: num(l.coming) }) : ""].filter(Boolean).join(" · "))}</span></div>${l.order ? `<div class="inline">${field(`o_${l.item}`, t("rx_how_many"), num(l.order), { whole: true, max: 6 })}</div>` : ""}</li>`).join("")}</ul>` : `<p class="sub">${esc(t("rx_none"))}</p>`}${draft.length ? `<div class="acts">${btn("order", t("rx_send"), true)}</div>` : ""}`)}
-    ${all.length ? card("sent", t("rx_on_the_way"), list(all.map((o) => line(o.lines.map((l) => `${l.item} · ${num(l.qty)}`).join(", "), o.ref, o.here ? tag(t("rx_received")) : `<button class="secondary" data-act="here:${esc(o.ref)}">${esc(t("rx_received"))}</button>`)), "")) : ""}
+    ${all.length ? card("sent", t("rx_orders"), list(all.map((o) => { const x = o.here ? null : SPL.state(o.ref), w = SUP.work.get(o.ref), wait = SPL.waiting(`o:${o.ref}`) || (!x && !o.here);
+      const word = o.here ? (SPL.waiting(`a:${o.ref}`) ? t("rx_s_waits") : SUP.problemsOf(o.ref).some((q) => q.kind === "short") ? t("rx_s_short") : t("rx_received")) : wait ? t("rx_s_waits") : x!.state === "refused" ? t("rx_s_refused") : x!.state === "accepted" ? t("rx_s_promised", { day: C.date((w?.promised ?? 0) * PHDAY + PHDAY / 2) }) : x!.state === "sent" ? t("rx_on_the_way") : t("rx_s_ordered");
+      return line(o.lines.map((l) => `${l.item} · ${num(l.qty)}`).join(", "), [o.ref, w?.why ?? ""].filter(Boolean).join(" · "), `${tag(word)}${!o.here && x?.state === "sent" ? `<button class="secondary" data-act="unpackit:${esc(o.ref)}">${esc(t("rx_unpack"))}</button>` : ""}`); }), "")) : ""}
     ${hidden() ? "" : card("level", t("rx_below"), `<div class="two">${choice("litem", t("rx_item"), ITEMS, (x) => x)}${field("lmin", t("rx_below"), num(50), { whole: true, max: 6 })}${field("lmax", t("rx_fill"), num(200), { whole: true, max: 6 })}</div><div class="acts">${btn("level", t("rx_save"))}</div>`)}`;
 }
+/** The delivery is counted, batch by batch. What is good goes on the shelf with its batch and last day already written. */
+function arrive(): string {
+  const o = SUP.L.orders.get(S.id); if (!o || hidden() || o.state !== "sent" || P.orders().find((x) => x.ref === S.id)?.here) return orders();
+  return `<button class="link" data-act="back">${icon("ui-arrow-left")}${esc(t("back"))}</button><h2>${esc(`${t("rx_unpack")} · ${o.id}`)}</h2>${notice()}<p class="sub">${esc(t("rx_unpack_how"))}</p>
+    ${o.sent.map((b) => card(`a_${b.batch}`, `${b.item} · ${b.batch}`, `<p class="sub">${esc([t("rx_n_sent", { n: num(b.qty) }), t("rx_until", { day: C.date(b.expiry * PHDAY + PHDAY / 2) })].join(" · "))}</p><div class="two">${field(`c_${b.batch}`, t("rx_counted"), num(b.qty), { whole: true, max: 6 })}${field(`d_${b.batch}`, t("rx_broken"), num(0), { whole: true, max: 6 })}</div>${tickBox(`w_${b.batch}`, t("rx_too_warm"))}`)).join("")}<div class="acts">${btn("arrived", t("rx_save"), true)}</div>`;
+}
+/** What the supplier calls back and this place has not answered yet. */
+const called = (): typeof SUP.notices => (hidden() || !S.online ? [] : SUP.noticesFor("north"));
 function recalls(): string {
   const all = hidden() ? [] : P.recalls();
-  return `<h2>${esc(t("rx_recalls"))}</h2>${notice()}${all.map((b) => { const l = P.toTell(b), left = l.filter((x) => !x.told).length, it = M.stock().find((x) => x.batch === b); return card(`r${b}`, `${it?.item ?? ""} · ${b}`, `<p>${esc(t("rx_tell", { n: num(left) }))}</p>${list(l.map((x) => line(name(x.p), x.here ? t("rx_in_a_bag") : "", x.told ? tag(t("rx_told")) : `<button class="secondary" data-act="told:${esc(b)}:${esc(x.p)}">${esc(t("rx_told"))}</button>`)), t("rx_none"))}`); }).join("") || `<p class="sub">${esc(t("rx_none"))}</p>`}
+  return `<h2>${esc(t("rx_recalls"))}</h2>${notice()}${called().map((n) => card(`s_${n.batch}`, `${n.item} · ${n.batch}`, `${alertNoteHtml(t, { word: "please_check", text: t("rx_from_supplier"), how: n.why })}<div class="acts">${btn(`callback:${n.batch}`, t("rx_stop_batch"), true)}</div>`)).join("")}${all.map((b) => { const l = P.toTell(b), left = l.filter((x) => !x.told).length, it = M.stock().find((x) => x.batch === b); return card(`r${b}`, `${it?.item ?? ""} · ${b}`, `<p>${esc(t("rx_tell", { n: num(left) }))}</p>${list(l.map((x) => line(name(x.p), x.here ? t("rx_in_a_bag") : "", x.told ? tag(t("rx_told")) : `<button class="secondary" data-act="told:${esc(b)}:${esc(x.p)}">${esc(t("rx_told"))}</button>`)), t("rx_none"))}`); }).join("") || `<p class="sub">${esc(t("rx_none"))}</p>`}
     ${hidden() ? "" : card("newr", t("rx_new_recall"), `<div class="two">${field("rbatch", t("rx_batch"), "P-198", { max: 40 })}${field("rnote", t("rx_notice"), t("rx_notice_hint"), { max: 200 })}</div><div class="acts">${btn("recall", t("rx_stop_batch"), true)}</div>`)}`;
 }
 const asks = (): string => `<h2>${esc(t("rx_questions"))} <span class="count">${esc(num(hidden() ? 0 : maCount(P)))}</span></h2>${notice()}${(hidden() ? "" : medAskHtml(P, { t, esc, name, who, num, warn: warnWords, typed: (k) => S.f[k] ?? "" })) || `<p class="sub">${esc(t("rx_none"))}</p>`}`;
@@ -194,7 +215,7 @@ const turnNow = (): void => turnDevice(DEVICES, { rig: $("#rig"), body: document
 let TRAIL: ScreenTrail<Partial<typeof S>> | null = null;
 const fresh = (): void => { S.msg = null; S.f = {}; S.read = []; S.ask = false; S.signed = ""; S.two = null; S.tick = {}; S.printed = ""; };
 function startTrail(): void {
-  TRAIL = deviceTrail(HISTORY_RULES, { where: () => (GATE.open ? { id: S.view, path: PATH[S.view], step: S.view === "pack" || S.view === "batch" ? "one" : undefined } : null), state: S, keys: ["view", "id"], draw: () => { fresh(); draw(); }, scroll: () => $("#screen").querySelector<HTMLElement>(".rbody"), device: "tablet" });
+  TRAIL = deviceTrail(HISTORY_RULES, { where: () => (GATE.open ? { id: S.view, path: PATH[S.view], step: S.view === "pack" || S.view === "batch" || S.view === "arrive" ? "one" : undefined } : null), state: S, keys: ["view", "id"], draw: () => { fresh(); draw(); }, scroll: () => $("#screen").querySelector<HTMLElement>(".rbody"), device: "tablet" });
 }
 function draw(): void {
   const el = $("#screen"); if (!el) return;
@@ -203,7 +224,7 @@ function draw(): void {
   DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W);
   const top = (bar: string): string => `<header class="rtop"><strong>${esc(t("rx_title"))}</strong>${bar}</header>`;
   if (!GATE.open) el.innerHTML = `${top("")}<div class="rbody">${GATE.view()}</div>${DSH.overlay()}`;
-  else { const T = tabs(), body = { todo, pack, packed, shelf, batch, book, orders, recalls, questions: asks }[S.view]();
+  else { const T = tabs(), body = { todo, pack, packed, shelf, batch, book, orders, arrive, recalls, questions: asks }[S.view]();
     el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${T.length > 1 ? `<nav class="acts" aria-label="${esc(t("rx_title"))}" data-order="fixed" data-why="most_used">${T.map((v) => `<button class="secondary" data-act="view:${v}" aria-pressed="${tabOf(S.view) === v}">${esc(tabWord(v))}</button>`).join("")}</nav>` : ""}${hardwareLineHtml(t, HW)}${intakeSheetHtml(t, HW)}${body}<p class="sub">${esc(t("rx_sample"))}</p></div>${DSH.overlay()}`; }
   $("#mark").innerHTML = DATA.brand.body; const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
   wireNotices(el); if (GATE.open) pageWaiting(WAIT, S, el, t, draw);
@@ -258,7 +279,15 @@ function act(a: string): void {
   else if (k === "throw") { const gone = (M.stock().find((b) => b.batch === S.id)?.expiry ?? 0) <= now(); go(P.throwAway(u, S.id, f("twhy") || (gone ? "out_of_date" : "broken"), two)); }
   else if (k === "receive") { const n = whole("qty"), d = plain(f("until")); if (!f("batch")) need("batch"); else if (!n) need("qty", t("rx_need_whole")); else if (!medDayOk(d)) need("until", t("rx_need_day")); else { const r = M.receive(u, f("item") || ITEMS[0]!, plain(f("batch")).toUpperCase(), n, Date.parse(d) / 60_000 + RXDAY); if (!r.ok && r.why === "out_of_date") need("until", t("rx_expired")); else go(r, "batch", "qty", "until"); } }
   else if (k === "order") { const l = P.low().filter((x) => x.order > 0).map((x) => ({ item: x.item, qty: S.f[`o_${x.item}`] ? whole(`o_${x.item}`) ?? 0 : x.order })); const bad = l.find((x) => x.qty < 1); if (bad) need(`o_${bad.item}`, t("rx_need_whole")); else go(P.order(u, l), ...l.map((x) => `o_${x.item}`)); }
-  else if (k === "here") { if (go(P.here(u, v))) S.view = "shelf"; }
+  else if (k === "unpackit") { fresh(); S.view = "arrive"; S.id = v; }
+  else if (k === "arrived") {
+    const o = SUP.L.orders.get(S.id), count: Record<string, MedArrivalCount> = {}; if (!o) { draw(); return; }
+    for (const b of o.sent) { const c = whole(`c_${b.batch}`), d = f(`d_${b.batch}`) ? whole(`d_${b.batch}`) : 0; if (c === null) { need(`c_${b.batch}`, t("rx_need_whole")); draw(); return; } if (d === null || d > c) { need(`d_${b.batch}`, t("rx_need_whole")); draw(); return; } count[b.batch] = { counted: c, damaged: d, too_warm: S.tick[`w_${b.batch}`] === true }; }
+    const odd = o.sent.find((b) => { const h = M.stock().find((x) => x.batch === b.batch); return !!h && h.item !== b.item; }); if (odd) { fail(t("rx_other_pack"), odd.batch); draw(); return; }
+    const l = [...o.sent]; SPL.arrive(S.id, count); for (const b of l) { const c = count[b.batch]!, good = c.counted - (c.damaged ?? 0); if (good > 0 && M.receive(u, b.item, b.batch, good, (b.expiry + 1) * RXDAY).ok && c.too_warm) M.hold(u, b.batch, "too_warm"); }
+    if (go(P.here(u, S.id))) { S.view = "orders"; S.id = ""; S.tick = {}; S.f = {}; }
+  }
+  else if (k === "callback") { const n = called().find((x) => x.batch === v), left = M.stock().filter((x) => x.batch === v).reduce((a1, x) => a1 + Math.max(0, x.left), 0); if (n) { if (M.stock().some((x) => x.batch === v)) P.recall(u, v, n.why); SPL.answerRecall(v, left); done(); } }
   else if (k === "level") { const lo = whole("lmin"), hi = whole("lmax"); if (lo === null) need("lmin", t("rx_need_whole")); else if (hi === null || hi <= lo) need("lmax", t("rx_need_whole")); else go(P.level(u, f("litem") || ITEMS[0]!, lo, hi), "lmin", "lmax"); }
   else if (k === "recall") { const b = plain(f("rbatch")).toUpperCase(); if (!b || !M.stock().some((x) => x.batch === b)) need("rbatch"); else if (!f("rnote")) need("rnote"); else go(P.recall(u, b, f("rnote")), "rbatch", "rnote"); }
   else if (k === "told") { const j = v.indexOf(":"); go(P.told(u, v.slice(0, j), v.slice(j + 1))); }
@@ -268,14 +297,16 @@ function act(a: string): void {
 function panel(): void {
   $("#panel").innerHTML = panelHtml(["online", "firstopen", "country", "dark", "lang", "turn"], S, W, C) + DEV.control() + hardwarePanelHtml(t, HW);
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["lock_screen", "duress", "todo", "pack", "new_warning", "controlled_medicine", "part", "packed", "stock", "batch", "book", "orders", "recall", "fridge"], (k) => {
+  stateButtons($("#stateButtons"), ["lock_screen", "duress", "todo", "pack", "new_warning", "controlled_medicine", "part", "packed", "stock", "batch", "book", "orders", "delivery", "recall", "supplier_recall", "fridge"], (k) => {
     if (k === "lock_screen" || k === "duress") { GATE.lockNow(); fresh(); S.view = "todo"; S.id = ""; draw(); return; }
     GATE.goAfterPin(() => { seed(); fresh(); S.id = ""; const id = (item: string, p?: string): string => P.waiting().find((r) => r.item === item && (!p || name(r.p) === p))?.id ?? "";
-      S.view = k === "packed" ? "packed" : k === "stock" || k === "fridge" ? "shelf" : k === "book" ? "book" : k === "orders" ? "orders" : k === "recall" ? "recalls" : "todo";
+      S.view = k === "packed" ? "packed" : k === "stock" || k === "fridge" ? "shelf" : k === "book" ? "book" : k === "orders" ? "orders" : k === "delivery" ? "arrive" : k === "recall" || k === "supplier_recall" ? "recalls" : "todo";
       const open = (item: string): void => { S.view = "pack"; S.id = id(item); };
       if (k === "pack") open("Paracetamol"); if (k === "new_warning") open("Amoxicillin"); if (k === "controlled_medicine") { open("Morphine"); S.read = P.take(S.id).from.map((x) => x.batch); } if (k === "part") open("Ibuprofen");
       if (k === "book") { P.pack("paul", id("Morphine"), ["M-009"], "nia"); P.count("paul", "M-009", 34, "sara"); }
       if (k === "batch") { S.view = "batch"; S.id = "M-009"; }
+      if (k === "delivery" || k === "supplier_recall") { const o = P.order("paul", [{ item: "Ibuprofen", qty: 60 }, { item: "Insulin", qty: 10 }]); if (o.ok) { SPL.flush(); supplierSays(); supplierSays(); S.id = o.ref; } }
+      if (k === "supplier_recall") { const b = SUP.L.orders.get(S.id)?.sent[0]; if (b) { SPL.arrive(S.id, Object.fromEntries(SUP.L.orders.get(S.id)!.sent.map((x) => [x.batch, { counted: x.qty }]))); for (const x of SUP.L.orders.get(S.id)!.sent) M.receive("paul", x.item, x.batch, x.qty, (x.expiry + 1) * RXDAY); P.here("paul", S.id); SUP.recall("vera", b.batch, t("rx_notice_hint")); } S.id = ""; }
       if (k === "recall") P.recall("paul", "P-198", t("rx_notice_hint"));
       if (k === "fridge") { const r = M.fridge("paul", ["N-052"], [{ at: now() - 60, centi: 400 }, { at: now() - 50, centi: 1200 }, { at: now() - 5, centi: 1300 }], { low: 200, high: 800, minutes: 30 }); S.msg = { level: "error", text: t("rx_fridge_warm", { n: num(r.outside) }), how: t("rx_fridge_how") }; }
       tell(); draw(); }); draw(); });   // never skips the PIN (owner, 2026-11-26)
@@ -288,7 +319,8 @@ function main(): void {
   const typed = (e: Event): void => { const el = e.target as HTMLInputElement; if (e.type === "input" && DSH.input(el)) return; const q = el.dataset?.["tick"]; if (q) { S.tick[q] = el.checked; return; } const k = el.dataset?.["field"]; if (k) S.f[k] = e.type === "input" && el.tagName === "INPUT" ? el.value.slice(0, 300) : el.value; };
   document.addEventListener("input", typed); document.addEventListener("change", typed);
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (c.dataset["kit"]?.startsWith("hw:")) { HW.set(c.dataset["kit"].slice(3), c.value); draw(); return; } if (DEV.change(c)) { panel(); draw(); return; } if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
-  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) draw(); }, 400);
+  window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); const el = document.getElementById("log"); if (el && S.ticks % 3 === 0) el.innerHTML = LOG.html(esc, chip, t("no_events")); if (GATE.tick()) draw();
+    if (S.online && S.ticks % 10 === 0) { const w = SPL.flush() > 0; if (supplierSays() || w) { const a = document.activeElement; if (S.view === "orders" && !(a && $("#screen").contains(a) && a.tagName === "INPUT")) draw(); } } }, 400);   // the supplier's answers, played here
   new DeviceKeyboard(() => document.getElementById("screen"), (k) => t(k), () => DM.touch());
   REFIT = fitRig($("#rig"), 760); turnNow();
 }

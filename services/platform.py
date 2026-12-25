@@ -236,6 +236,8 @@ class Platform(_Base):
         from services.message_care import MessageCare, register as register_messages_13
         s.message_care = MessageCare(s)                       # what keeps messages arriving: one door, emails that come back, leaving the news, the providers' reports (71.7; section 13)
         register_messages_13(s.flow, s)
+        from services.health import HealthCloud
+        s.health = HealthCloud(s)                             # LynkMedix in the cloud: one safe record per place, and letters to insurers and suppliers (MED, section 9C)
         from services.site_automations import register as register_site_5
         register_site_5(s.flow, s)                            # the website's plan finder and sales questions (build section 5)
         from services.public_check import FakeReports, register as register_check_5

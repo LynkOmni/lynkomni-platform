@@ -634,7 +634,16 @@
   "/health/cover/report",
   "/external/gate/desk",
   "/gate/kiosk",
-  "/school/staff"
+  "/school/staff",
+  "/health/medicines/orders/arrived",
+  "/health/supply",
+  "/health/supply/order",
+  "/health/supply/packing",
+  "/health/supply/pack",
+  "/health/supply/stock",
+  "/health/supply/arrived",
+  "/health/supply/recalls",
+  "/health/supply/report"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -1046,7 +1055,16 @@
    "/health/cover/payments",
    "/health/cover/report",
    "/gate/kiosk",
-   "/school/staff"
+   "/school/staff",
+   "/health/medicines/orders/arrived",
+   "/health/supply",
+   "/health/supply/order",
+   "/health/supply/packing",
+   "/health/supply/pack",
+   "/health/supply/stock",
+   "/health/supply/arrived",
+   "/health/supply/recalls",
+   "/health/supply/report"
   ],
   "public": {
    "lists": [

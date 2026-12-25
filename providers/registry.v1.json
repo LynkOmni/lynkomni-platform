@@ -207,6 +207,10 @@
     {
      "file": "ts/src/explive.ts",
      "token": "SandboxPayoutRail"
+    },
+    {
+     "file": "services/health.py",
+     "token": "SandboxRail"
     }
    ],
    "when_off": {
@@ -4806,6 +4810,20 @@
    "why_not_now": "Each store (npm, PyPI, RubyGems, Packagist, Maven Central, NuGet) needs an account in CruxOmni Group's name (owner action). The kits work today as files with their marks.",
    "placeholders": [],
    "done_when": "Each kit is published from the build by the store's own signed way, without a key kept in the repository, and the documentation shows the one command for each language."
+  },
+  {
+   "id": "health_store_keys",
+   "name": "LynkMedix's record store: the master key in a key service",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "There is no cloud account yet (owner action, Google Cloud account); until then the key comes from the environment or is new for each run, and no real patient's record is kept (medix_first_patient).",
+   "placeholders": [
+    {
+     "file": "services/health.py",
+     "token": "PLACEHOLDER"
+    }
+   ],
+   "done_when": "The master key is made, held and turned over inside the cloud's key service, never leaves it, every use is logged, and tests prove that an old day still opens after a turn-over and that no day opens with a wrong key."
   }
  ],
  "user_actions": [

@@ -1165,5 +1165,55 @@
   "paid_only_by_the_partner": true,
   "never_holds_money": true,
   "terms_and_money_before_a_card": true
+ },
+ "supply_desk": {
+  "note": "The medicine supplier's own desk (section 121.12, LynkMedix Supply). LynkOmni never sells, stores or moves a medicine: it carries the order, the supplier's answer and what the place counted. Items, prices, licences and days are handed in; the numbers here are samples until a pharmacist and each supplier set their own.",
+  "roles": {
+   "orders": [
+    "accept",
+    "answer"
+   ],
+   "warehouse": [
+    "pack",
+    "stock"
+   ],
+   "senior": [
+    "accept",
+    "answer",
+    "pack",
+    "stock",
+    "recall"
+   ]
+  },
+  "flags": [
+   "place_licence",
+   "controlled_licence",
+   "likely_double",
+   "more_than_usual",
+   "not_enough"
+  ],
+  "problems": [
+   "short",
+   "damaged",
+   "too_warm",
+   "too_many"
+  ],
+  "answers": [
+   "send_again",
+   "money_back",
+   "no"
+  ],
+  "double_days": 2,
+  "usual_after": 3,
+  "usual_times": 3,
+  "soon_days": 120,
+  "licence_stops": true,
+  "a_flag_is_a_question": true,
+  "ends_first_leaves_first": true,
+  "every_batch_read": true,
+  "two_people_for_controlled": true,
+  "courier_never_told_what": true,
+  "less_says_why": true,
+  "recall_open_until_all_answer": true
  }
 }
