@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
+ "source_sha256": "e64b15a845ce97e227132ca1bf27af0145115ed32580744f7a8f53e5ec606575",
  "texts": {
   "cv_a_covered": "Kameran är övertäckt.",
   "cv_a_crowd": "Det är för många människor.",
@@ -80,6 +80,9 @@
   "cv_genuine": "Inget har ändrats",
   "cv_go_live": "Tillbaka till direkt",
   "cv_handed": "Lämnat till {name}",
+  "cv_i_how": "För varje version, så som människor stängde larmen de senaste 30 dagarna.",
+  "cv_i_line": "Rätt: {n}. Fel: {m}. Inte kontrollerat än: {k}.",
+  "cv_i_title": "Vad igenkänningen sa",
   "cv_in_use": "{name} rör den här kameran nu.",
   "cv_j_add": "Lägg till",
   "cv_j_close": "Stäng ärendet",

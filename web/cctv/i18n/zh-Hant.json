@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
+ "source_sha256": "e64b15a845ce97e227132ca1bf27af0145115ed32580744f7a8f53e5ec606575",
  "texts": {
   "cv_a_covered": "攝影機被遮擋。",
   "cv_a_crowd": "人太多了。",
@@ -80,6 +80,9 @@
   "cv_genuine": "沒有任何改動",
   "cv_go_live": "回到即時",
   "cv_handed": "已交給 {name}",
+  "cv_i_how": "按每個版本統計，依據人們關閉過去 30 天警報的方式。",
+  "cv_i_line": "正確：{n}。錯誤：{m}。尚未核對：{k}。",
+  "cv_i_title": "辨識的結果",
   "cv_in_use": "{name} 正在操作這個攝影機。",
   "cv_j_add": "新增",
   "cv_j_close": "結束案件",

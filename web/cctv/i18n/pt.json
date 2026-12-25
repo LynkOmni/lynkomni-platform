@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
+ "source_sha256": "e64b15a845ce97e227132ca1bf27af0145115ed32580744f7a8f53e5ec606575",
  "texts": {
   "cv_a_covered": "A câmera está coberta.",
   "cv_a_crowd": "Há pessoas demais.",
@@ -80,6 +80,9 @@
   "cv_genuine": "Nada foi mudado",
   "cv_go_live": "Voltar ao vivo",
   "cv_handed": "Entregue a {name}",
+  "cv_i_how": "Para cada versão, conforme as pessoas fecharam os alarmes dos últimos 30 dias.",
+  "cv_i_line": "Certo: {n}. Errado: {m}. Ainda não conferido: {k}.",
+  "cv_i_title": "O que o reconhecimento disse",
   "cv_in_use": "{name} está movendo esta câmera agora.",
   "cv_j_add": "Adicionar",
   "cv_j_close": "Fechar o caso",

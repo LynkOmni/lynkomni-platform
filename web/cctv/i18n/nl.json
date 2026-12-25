@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
+ "source_sha256": "e64b15a845ce97e227132ca1bf27af0145115ed32580744f7a8f53e5ec606575",
  "texts": {
   "cv_a_covered": "De camera is bedekt.",
   "cv_a_crowd": "Er zijn te veel mensen.",
@@ -80,6 +80,9 @@
   "cv_genuine": "Er is niets veranderd",
   "cv_go_live": "Terug naar live",
   "cv_handed": "Gegeven aan {name}",
+  "cv_i_how": "Voor elke versie, zoals mensen de alarmen van de laatste 30 dagen afsloten.",
+  "cv_i_line": "Goed: {n}. Fout: {m}. Nog niet gecontroleerd: {k}.",
+  "cv_i_title": "Wat de herkenning zei",
   "cv_in_use": "{name} beweegt deze camera nu.",
   "cv_j_add": "Toevoegen",
   "cv_j_close": "Zaak sluiten",

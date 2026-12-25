@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
+ "source_sha256": "e64b15a845ce97e227132ca1bf27af0145115ed32580744f7a8f53e5ec606575",
  "texts": {
   "cv_a_covered": "Ikhamera imboziwe.",
   "cv_a_crowd": "Baningi kakhulu abantu.",
@@ -80,6 +80,9 @@
   "cv_genuine": "Akukho okushintshiwe",
   "cv_go_live": "Buyela kokubukhoma",
   "cv_handed": "Kunikezwe u-{name}",
+  "cv_i_how": "Ngenguqulo ngayinye, njengoba abantu bevale ama-alamu ezinsuku ezingu-30 ezedlule.",
+  "cv_i_line": "Kulungile: {n}. Akulungile: {m}. Akukahlolwa: {k}.",
+  "cv_i_title": "Lokho ukubona okukushilo",
   "cv_in_use": "U-{name} uhambisa le khamera manje.",
   "cv_j_add": "Engeza",
   "cv_j_close": "Vala icala",

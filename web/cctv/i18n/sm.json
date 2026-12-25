@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
+ "source_sha256": "e64b15a845ce97e227132ca1bf27af0145115ed32580744f7a8f53e5ec606575",
  "texts": {
   "cv_a_covered": "Ua ufitia le meapueata.",
   "cv_a_crowd": "Ua toʻatele naʻuā tagata.",
@@ -80,6 +80,9 @@
   "cv_genuine": "E leai se mea ua suia",
   "cv_go_live": "Toe foʻi i le tuʻusaʻo",
   "cv_handed": "Ua tuʻuina atu iā {name}",
+  "cv_i_how": "Mo faʻaliliuga taʻitasi, e tusa ma le tapunia e tagata o faʻailo i aso e 30 ua tuanaʻi.",
+  "cv_i_line": "Saʻo: {n}. Sese: {m}. E leʻi siakiina: {k}.",
+  "cv_i_title": "O le a le mea na fai mai ai le iloagofie",
   "cv_in_use": "O loʻo faʻaminoi nei e {name} lenei meapueata.",
   "cv_j_add": "Faʻaopoopo",
   "cv_j_close": "Tapuni le mataupu",

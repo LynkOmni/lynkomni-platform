@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
+ "source_sha256": "e64b15a845ce97e227132ca1bf27af0145115ed32580744f7a8f53e5ec606575",
  "texts": {
   "cv_a_covered": "The camera is covered.",
   "cv_a_crowd": "There are too many people.",
@@ -80,6 +80,9 @@
   "cv_genuine": "Nothing was changed",
   "cv_go_live": "Back to live",
   "cv_handed": "Given to {name}",
+  "cv_i_how": "For each version, as people closed the alarms of the last 30 days.",
+  "cv_i_line": "Right: {n}. Wrong: {m}. Not checked yet: {k}.",
+  "cv_i_title": "What the recognition said",
   "cv_in_use": "{name} is moving this camera now.",
   "cv_j_add": "Add",
   "cv_j_close": "Close the case",

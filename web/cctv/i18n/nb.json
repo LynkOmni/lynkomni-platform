@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
+ "source_sha256": "e64b15a845ce97e227132ca1bf27af0145115ed32580744f7a8f53e5ec606575",
  "texts": {
   "cv_a_covered": "Kameraet er tildekket.",
   "cv_a_crowd": "Det er for mange mennesker.",
@@ -80,6 +80,9 @@
   "cv_genuine": "Ingenting er endret",
   "cv_go_live": "Tilbake til direkte",
   "cv_handed": "Gitt til {name}",
+  "cv_i_how": "For hver versjon, slik folk lukket alarmene de siste 30 dagene.",
+  "cv_i_line": "Riktig: {n}. Feil: {m}. Ikke sjekket ennå: {k}.",
+  "cv_i_title": "Hva gjenkjenningen sa",
   "cv_in_use": "{name} beveger dette kameraet nå.",
   "cv_j_add": "Legg til",
   "cv_j_close": "Lukk saken",

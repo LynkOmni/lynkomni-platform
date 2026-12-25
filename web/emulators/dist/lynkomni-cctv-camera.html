@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-wpfoW/TEE7k90Fe5FfiP5nLeDi9tZXKui/8cOu51vjM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-lIbC0IxRf3wXL6EHWe/RY1/1Vom/3+EM32m6Z745q3M='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkCCTV Camera on LynkMobile</title>
 <meta name="description" content="Interactive emulator of an old phone used as a LynkCCTV camera: sign in with your own PIN, put it where it sees the door, say yes to its camera and start. It tells everybody in front of it that the place is filmed, tells you when something moves, sends still pictures on slow internet, rests when it is too hot, and needs a PIN to stop. This emulator never uses the camera of your device.">
@@ -10166,6 +10166,7 @@ class LiveCameras {
         return cmNo("reason_missing"); c.masks.splice(at, 1); this.note("mask_removed", by, camera); return { ok: true }; }
     hidden(camera, p) { return !!this.camera(camera)?.masks.some((m) => cvInside(m, p)); }
     clear = [];
+    lifted = [];
     setBlur(camera, on, reason, by) { const c = this.camera(camera); if (!c)
         return cmNo("no_camera"); if (!this.may(by, on ? "set_up" : "decide"))
         return cmNo("not_allowed"); if (!on && !reason.trim())
@@ -10175,7 +10176,7 @@ class LiveCameras {
         this.note("refused", by, `${camera}:blur`);
         return cmNo("not_allowed");
     } if (!reason.trim())
-        return cmNo("reason_missing"); this.clear = [...this.clear.filter((x) => !(x.who === by && x.camera === camera)), { who: by, camera, until: this.now() + CCTV_RULES.blur.clear_s }]; this.note("blur_lifted", by, camera); return { ok: true, id: camera }; }
+        return cmNo("reason_missing"); this.clear = [...this.clear.filter((x) => !(x.who === by && x.camera === camera)), { who: by, camera, until: this.now() + CCTV_RULES.blur.clear_s }]; this.lifted.push({ who: by, camera, t: this.now(), why: reason.trim() }); this.note("blur_lifted", by, camera); return { ok: true, id: camera }; }
     clearUntil(who, camera) { if (!this.camera(camera)?.blur)
         return null; const x = this.clear.find((q) => q.who === who && q.camera === camera); return x && x.until > this.now() ? x.until : 0; }
     mode(site) { const s = this.site(site); return s.mode ?? (s.closed.some((h) => gtInHours(h, this.now(), this.offset)) ? "closed" : "open"); }
@@ -10587,6 +10588,12 @@ class LiveCameraAlarms {
         return out;
     }
     wrong(zone) { const L = this.alarms.filter((a) => a.zone === zone && a.done && a.done.what !== "test"); return L.length < 5 ? null : Math.floor((L.filter((a) => a.done.what === "false").length * 10_000) / L.length); }
+    aiRecord(site, from, until, by) {
+        if (!this.c.may(by, "check"))
+            return null;
+        const L = this.alarms.filter((a) => a.site === site && a.why?.by && a.t >= from && a.t < until), names = [...new Set(L.map((a) => a.why.by))].sort(), n = (v, f) => L.filter((a) => a.why.by === v && f(a)).length;
+        return { totals: names.map((v) => ({ by: v, right: n(v, (a) => a.done?.what === "real"), wrong: n(v, (a) => a.done?.what === "false"), open: n(v, (a) => !a.done) })), rows: L.map((a) => ({ t: a.t, camera: a.camera, by: a.why.by, kind: a.why.kind, sure: a.why.sure, outcome: a.done?.what ?? null, who: a.done?.by ?? null })) };
+    }
     count(zone, from, until, kind = "person") { const L = this.counted.filter((x) => x.zone === zone && x.kind === kind && x.t >= from && x.t < until); return { in: L.filter((x) => x.way === "in").length, out: L.filter((x) => x.way === "out").length }; }
     opens = null;
     evacuate(site, by) { if (!this.c.site(site))

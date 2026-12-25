@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
+ "source_sha256": "e64b15a845ce97e227132ca1bf27af0145115ed32580744f7a8f53e5ec606575",
  "texts": {
   "cv_a_covered": "Die Kamera ist verdeckt.",
   "cv_a_crowd": "Es sind zu viele Personen da.",
@@ -80,6 +80,9 @@
   "cv_genuine": "Nichts wurde geändert",
   "cv_go_live": "Zurück zu Live",
   "cv_handed": "Übergeben an {name}",
+  "cv_i_how": "Für jede Version, so wie Menschen die Alarme der letzten 30 Tage abgeschlossen haben.",
+  "cv_i_line": "Richtig: {n}. Falsch: {m}. Noch nicht geprüft: {k}.",
+  "cv_i_title": "Was die Erkennung sagte",
   "cv_in_use": "{name} bewegt diese Kamera gerade.",
   "cv_j_add": "Hinzufügen",
   "cv_j_close": "Fall abschließen",

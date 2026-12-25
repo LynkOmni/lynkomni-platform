@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
+ "source_sha256": "e64b15a845ce97e227132ca1bf27af0145115ed32580744f7a8f53e5ec606575",
  "texts": {
   "cv_a_covered": "Camaraqa pakasqam.",
   "cv_a_crowd": "Ancha achka runakunam kachkan.",
@@ -80,6 +80,9 @@
   "cv_genuine": "Manam imapas tikrasqachu",
   "cv_go_live": "Kunallan rikuyman kutiy",
   "cv_handed": "{name} nisqaman qusqa",
+  "cv_i_how": "Sapa versionpaq, imayna runakuna qhipa 30 p'unchawpa alarmankunata wisq'asqankuman hina.",
+  "cv_i_line": "Chiqan: {n}. Pantasqa: {m}. Manaraq qhawasqa: {k}.",
+  "cv_i_title": "Riqsiy imatam nirqan",
   "cv_in_use": "{name} kunan kay camarata kuyuchichkan.",
   "cv_j_add": "Yapay",
   "cv_j_close": "Hucha qillqata wisq'ay",

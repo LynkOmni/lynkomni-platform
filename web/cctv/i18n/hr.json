@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
+ "source_sha256": "e64b15a845ce97e227132ca1bf27af0145115ed32580744f7a8f53e5ec606575",
  "texts": {
   "cv_a_covered": "Kamera je prekrivena.",
   "cv_a_crowd": "Ima previše ljudi.",
@@ -80,6 +80,9 @@
   "cv_genuine": "Ništa nije promijenjeno",
   "cv_go_live": "Natrag uživo",
   "cv_handed": "Predano: {name}",
+  "cv_i_how": "Za svaku verziju, kako su ljudi zatvorili alarme zadnjih 30 dana.",
+  "cv_i_line": "Točno: {n}. Netočno: {m}. Još neprovjereno: {k}.",
+  "cv_i_title": "Što je prepoznavanje reklo",
   "cv_in_use": "{name} sada pomiče ovu kameru.",
   "cv_j_add": "Dodaj",
   "cv_j_close": "Zatvori slučaj",

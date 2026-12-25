@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
+ "source_sha256": "e64b15a845ce97e227132ca1bf27af0145115ed32580744f7a8f53e5ec606575",
  "texts": {
   "cv_a_covered": "Kamera imefunikwa.",
   "cv_a_crowd": "Kuna watu wengi mno.",
@@ -80,6 +80,9 @@
   "cv_genuine": "Hakuna kilichobadilishwa",
   "cv_go_live": "Rudi moja kwa moja",
   "cv_handed": "Imekabidhiwa kwa {name}",
+  "cv_i_how": "Kwa kila toleo, jinsi watu walivyofunga kengele za siku 30 zilizopita.",
+  "cv_i_line": "Sahihi: {n}. Kosa: {m}. Bado hazijakaguliwa: {k}.",
+  "cv_i_title": "Utambuzi ulisema nini",
   "cv_in_use": "{name} anasogeza kamera hii sasa.",
   "cv_j_add": "Ongeza",
   "cv_j_close": "Funga kesi",

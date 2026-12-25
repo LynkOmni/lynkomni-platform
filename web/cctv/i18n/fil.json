@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
+ "source_sha256": "e64b15a845ce97e227132ca1bf27af0145115ed32580744f7a8f53e5ec606575",
  "texts": {
   "cv_a_covered": "Natatakpan ang kamera.",
   "cv_a_crowd": "Sobrang dami ng tao.",
@@ -80,6 +80,9 @@
   "cv_genuine": "Walang nabago",
   "cv_go_live": "Bumalik sa live",
   "cv_handed": "Ibinigay kay {name}",
+  "cv_i_how": "Para sa bawat bersyon, ayon sa pagsara ng mga tao sa mga alarma sa nakaraang 30 araw.",
+  "cv_i_line": "Tama: {n}. Mali: {m}. Hindi pa nasusuri: {k}.",
+  "cv_i_title": "Ano ang sinabi ng pagkilala",
   "cv_in_use": "Ginagalaw ni {name} ang kamerang ito ngayon.",
   "cv_j_add": "Idagdag",
   "cv_j_close": "Isara ang kaso",

@@ -416,5 +416,8 @@
  "cv_v_person": "This person is not on your staff list.",
  "cv_v_camera": "A camera in this line was not found.",
  "cv_v_date": "The date is not clear.",
- "cv_l_alike": "Show what looks the same"
+ "cv_l_alike": "Show what looks the same",
+ "cv_i_title": "What the recognition said",
+ "cv_i_line": "Right: {n}. Wrong: {m}. Not checked yet: {k}.",
+ "cv_i_how": "For each version, as people closed the alarms of the last 30 days."
 }

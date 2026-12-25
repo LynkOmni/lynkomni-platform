@@ -97,6 +97,12 @@ export class LiveCameraAlarms {
   }
   /** How often a zone was wrong, so it can be drawn better. Shown only from five closed alarms up; tests do not count. */
   wrong(zone: string): number | null { const L = this.alarms.filter((a) => a.zone === zone && a.done && a.done.what !== "test"); return L.length < 5 ? null : Math.floor((L.filter((a) => a.done!.what === "false").length * 10_000) / L.length); }
+  /** For an inspector and the owner: which version of the recognition said what, how sure it was, and what a person decided. Tests do not count
+   *  in the totals. Null for who may not check. */
+  aiRecord(site: string, from: number, until: number, by: string): { totals: { by: string; right: number; wrong: number; open: number }[]; rows: { t: number; camera: string; by: string; kind: CaSeen; sure: number; outcome: string | null; who: string | null }[] } | null {
+    if (!this.c.may(by, "check")) return null; const L = this.alarms.filter((a) => a.site === site && a.why?.by && a.t >= from && a.t < until), names = [...new Set(L.map((a) => a.why!.by))].sort(), n = (v: string, f: (a: CaAlarm) => boolean): number => L.filter((a) => a.why!.by === v && f(a)).length;
+    return { totals: names.map((v) => ({ by: v, right: n(v, (a) => a.done?.what === "real"), wrong: n(v, (a) => a.done?.what === "false"), open: n(v, (a) => !a.done) })), rows: L.map((a) => ({ t: a.t, camera: a.camera!, by: a.why!.by, kind: a.why!.kind, sure: a.why!.sure, outcome: a.done?.what ?? null, who: a.done?.by ?? null })) };
+  }
   /** People and vehicles over a line: counts only. */
   count(zone: string, from: number, until: number, kind: CaSeen = "person"): { in: number; out: number } { const L = this.counted.filter((x) => x.zone === zone && x.kind === kind && x.t >= from && x.t < until); return { in: L.filter((x) => x.way === "in").length, out: L.filter((x) => x.way === "out").length }; }
 

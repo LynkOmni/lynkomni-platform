@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
+ "source_sha256": "e64b15a845ce97e227132ca1bf27af0145115ed32580744f7a8f53e5ec606575",
  "texts": {
   "cv_a_covered": "카메라가 가려져 있습니다.",
   "cv_a_crowd": "사람이 너무 많습니다.",
@@ -80,6 +80,9 @@
   "cv_genuine": "바뀐 것이 없습니다",
   "cv_go_live": "실시간으로 돌아가기",
   "cv_handed": "{name}에게 전달함",
+  "cv_i_how": "지난 30일 동안 사람들이 경보를 닫은 결과를 버전별로 보여 줍니다.",
+  "cv_i_line": "맞음: {n}. 틀림: {m}. 아직 확인 안 됨: {k}.",
+  "cv_i_title": "인식 결과",
   "cv_in_use": "{name} 님이 지금 이 카메라를 움직이고 있습니다.",
   "cv_j_add": "추가",
   "cv_j_close": "사건 닫기",

@@ -147,3 +147,9 @@ test("CTV-37: a blur is taken off with a poor reason, and the owner reads it", (
   const { C, cam } = world(["yard"]), id = cam["yard"]!; C.setBlur(id, true, "", "o"); assert.equal(C.clearly(id, "x", "g").why, "not_allowed"); assert.ok(C.clearly(id, "bored", "m").ok); assert.deepEqual(C.lifted, [{ who: "m", camera: id, t: T0, why: "bored" }]);
   const L = C.audit("o", T0, T0 + 1)!; assert.ok(L.some((l) => l.what === "blur_lifted" && l.by === "m")); assert.ok(L.some((l) => l.what === "refused" && l.by === "g")); assert.equal(C.clearUntil("g", id), 0);
 });
+
+test("an inspector reads which version of the recognition said what, and what people decided", () => {
+  let t = T0; const C = new LiveCameras([{ id: "o", role: "owner" }, { id: "g", role: "guard" }], "k", () => t, "Max"), site = C.addSite({ name: "Yard" }, "o").id!, cam = C.addCamera({ site, name: "y", place: "public", kbps: 1000 }, "o").id!, A = new LiveCameraAlarms(C); C.setMode(site, "closed", "o"); A.addZone({ camera: cam, kind: "intrusion", points: [[0, 0], [10_000, 0], [10_000, 10_000], [0, 10_000]] }, "o");
+  ["real", "false", "real", "test", null].forEach((w, i) => { t += 1000; A.sight({ id: `x${i}`, camera: cam, t, track: `x${i}`, kind: "person", at: [i * 2000 + 500, 5000], sure: 80 + i, by: i < 2 ? "one 1.0" : "one 1.1" }); const a = A.alarms.at(-1)!; if (w) { A.see(a.id, "o"); A.close(a.id, w as "real", "looked", "o"); } });
+  const r = A.aiRecord(site, T0, t + 1, "o")!; assert.deepEqual(r.totals, [{ by: "one 1.0", right: 1, wrong: 1, open: 0 }, { by: "one 1.1", right: 1, wrong: 0, open: 1 }]); assert.equal(r.rows.length, 5); assert.deepEqual([r.rows[1]!.sure, r.rows[1]!.outcome, r.rows[1]!.who], [81, "false", "o"]); assert.equal(A.aiRecord(site, T0, t, "g"), null);
+});

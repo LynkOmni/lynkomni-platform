@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
+ "source_sha256": "e64b15a845ce97e227132ca1bf27af0145115ed32580744f7a8f53e5ec606575",
  "texts": {
   "cv_a_covered": "Camera este acoperită.",
   "cv_a_crowd": "Sunt prea mulți oameni.",
@@ -80,6 +80,9 @@
   "cv_genuine": "Nimic nu a fost schimbat",
   "cv_go_live": "Înapoi în direct",
   "cv_handed": "Dat lui {name}",
+  "cv_i_how": "Pentru fiecare versiune, după cum au fost închise alarmele din ultimele 30 de zile.",
+  "cv_i_line": "Corect: {n}. Greșit: {m}. Încă neverificat: {k}.",
+  "cv_i_title": "Ce a spus recunoașterea",
   "cv_in_use": "{name} mișcă această cameră acum.",
   "cv_j_add": "Adăugați",
   "cv_j_close": "Închide cazul",

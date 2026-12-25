@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
+ "source_sha256": "e64b15a845ce97e227132ca1bf27af0145115ed32580744f7a8f53e5ec606575",
  "texts": {
   "cv_a_covered": "An rufe kyamarar.",
   "cv_a_crowd": "Mutane sun yi yawa.",
@@ -80,6 +80,9 @@
   "cv_genuine": "Ba a canza komai ba",
   "cv_go_live": "Koma kai tsaye",
   "cv_handed": "An ba {name}",
+  "cv_i_how": "Ga kowace siga, yadda mutane suka rufe ƙararrawar kwanaki 30 da suka wuce.",
+  "cv_i_line": "Daidai: {n}. Kuskure: {m}. Ba a duba ba tukuna: {k}.",
+  "cv_i_title": "Abin da ganewa ta ce",
   "cv_in_use": "{name} yana motsa wannan kyamara yanzu.",
   "cv_j_add": "Ƙara",
   "cv_j_close": "Rufe shari'ar",

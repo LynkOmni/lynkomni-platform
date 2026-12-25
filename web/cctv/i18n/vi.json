@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
+ "source_sha256": "e64b15a845ce97e227132ca1bf27af0145115ed32580744f7a8f53e5ec606575",
  "texts": {
   "cv_a_covered": "Camera bị che.",
   "cv_a_crowd": "Có quá nhiều người.",
@@ -80,6 +80,9 @@
   "cv_genuine": "Không có gì bị thay đổi",
   "cv_go_live": "Quay lại trực tiếp",
   "cv_handed": "Đã giao cho {name}",
+  "cv_i_how": "Cho từng phiên bản, theo cách mọi người đóng báo động trong 30 ngày qua.",
+  "cv_i_line": "Đúng: {n}. Sai: {m}. Chưa kiểm tra: {k}.",
+  "cv_i_title": "Hệ thống nhận dạng đã nói gì",
   "cv_in_use": "{name} đang điều khiển camera này.",
   "cv_j_add": "Thêm",
   "cv_j_close": "Đóng vụ việc",

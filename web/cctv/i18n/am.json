@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
+ "source_sha256": "e64b15a845ce97e227132ca1bf27af0145115ed32580744f7a8f53e5ec606575",
  "texts": {
   "cv_a_covered": "ካሜራው ተሸፍኗል።",
   "cv_a_crowd": "በጣም ብዙ ሰዎች አሉ።",
@@ -80,6 +80,9 @@
   "cv_genuine": "ምንም አልተቀየረም",
   "cv_go_live": "ወደ ቀጥታ ተመለስ",
   "cv_handed": "ለ{name} ተሰጥቷል",
+  "cv_i_how": "ለእያንዳንዱ ስሪት፣ ሰዎች ያለፉትን 30 ቀናት ማንቂያዎች እንደዘጉት።",
+  "cv_i_line": "ትክክል፦ {n}። ስህተት፦ {m}። ገና ያልተረጋገጠ፦ {k}።",
+  "cv_i_title": "መለየቱ ምን አለ",
   "cv_in_use": "{name} አሁን ይህን ካሜራ እያንቀሳቀሰ ነው።",
   "cv_j_add": "ያክሉ",
   "cv_j_close": "ጉዳዩን ዝጋ",

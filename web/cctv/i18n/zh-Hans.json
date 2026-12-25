@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
+ "source_sha256": "e64b15a845ce97e227132ca1bf27af0145115ed32580744f7a8f53e5ec606575",
  "texts": {
   "cv_a_covered": "摄像头被遮挡。",
   "cv_a_crowd": "人太多了。",
@@ -80,6 +80,9 @@
   "cv_genuine": "没有任何改动",
   "cv_go_live": "回到实时",
   "cv_handed": "已交给 {name}",
+  "cv_i_how": "按每个版本统计，依据人们关闭过去 30 天警报的方式。",
+  "cv_i_line": "正确：{n}。错误：{m}。尚未核对：{k}。",
+  "cv_i_title": "识别的结果",
   "cv_in_use": "{name} 正在操作这个摄像头。",
   "cv_j_add": "添加",
   "cv_j_close": "结束案件",

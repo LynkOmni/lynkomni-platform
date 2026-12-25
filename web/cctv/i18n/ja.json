@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "79ea94803c2948c3c1a66c06f0a74d57e51713d6779aa49ace14462ef45d0ca8",
+ "source_sha256": "e64b15a845ce97e227132ca1bf27af0145115ed32580744f7a8f53e5ec606575",
  "texts": {
   "cv_a_covered": "カメラが覆われています。",
   "cv_a_crowd": "人が多すぎます。",
@@ -80,6 +80,9 @@
   "cv_genuine": "変更はありません",
   "cv_go_live": "ライブに戻る",
   "cv_handed": "{name}さんに渡しました",
+  "cv_i_how": "過去30日間のアラームを人がどう閉じたかを、バージョンごとに示します。",
+  "cv_i_line": "正しい：{n}。誤り：{m}。未確認：{k}。",
+  "cv_i_title": "認識の結果",
   "cv_in_use": "{name}さんが今このカメラを動かしています。",
   "cv_j_add": "追加",
   "cv_j_close": "案件を閉じる",
