@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "536e2bcf47ad0275e535e9641c986aefd56d3ce3666155188de5fbcbb098634c",
+ "source_sha256": "d3617964b6f1f66621ae5170c0edd0e9288cbfddf4e76912d2a55c680e0ab9b0",
  "texts": {
   "qy_ad_do": "Fai se ata faataitai o le faʻasalalauga",
   "qy_ad_need": "E leʻi i ai ni faamaumauga. I le itulau seti, aumai se lisi o upu ma tau o kiliki, ma taina pe fia mai suʻega e 100 e maua ai se kiliki.",
@@ -565,6 +565,7 @@
   "qy_sh_sub": "Ua uma: {a} mai le {b}. O laasaga taʻitasi e tatala ai nisi vaega o LynkQuery.",
   "qy_sh_wait": "Ua vaai LynkQuery i lau itulau. Atonu e alu ai ni nai minute.",
   "qy_sh_words": "Filifili upu e te manaʻo e maua ai oe",
+  "qy_shown_of": "Faaalia: {a} mai le {b}.",
   "qy_site_add": "Faʻaopoopo le upega tafailagi",
   "qy_site_label": "Tuatusi o lau upega tafailagi",
   "qy_site_new": "E leʻi faitauina",

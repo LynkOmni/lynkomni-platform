@@ -19,7 +19,7 @@ export class QyRankBook {
 /** Share of voice: your visits from the words you follow, out of all of them. 10,000 parts are the whole. */
 export function qyVoice(rows: { word: string; mine: number; all: number }[]): { bp: number; mine: number; all: number; working: string } | null {
   const mine = rows.reduce((s, r) => s + r.mine, 0), all = rows.reduce((s, r) => s + r.all, 0); if (!all) return null;
-  return { bp: qyRound(mine * 10_000, all), mine, all, working: `(${rows.map((r) => r.mine).join(" + ")}) / (${rows.map((r) => r.all).join(" + ")}) = ${mine} / ${all}` };
+  return { bp: qyRound(mine * 10_000, all), mine, all, working: rows.length > 20 ? `${mine} / ${all}` : `(${rows.map((r) => r.mine).join(" + ")}) / (${rows.map((r) => r.all).join(" + ")}) = ${mine} / ${all}` };
 }
 
 // ---- why visits fell

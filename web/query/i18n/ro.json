@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "536e2bcf47ad0275e535e9641c986aefd56d3ce3666155188de5fbcbb098634c",
+ "source_sha256": "d3617964b6f1f66621ae5170c0edd0e9288cbfddf4e76912d2a55c680e0ab9b0",
  "texts": {
   "qy_ad_do": "Faceți o ciornă de anunț",
   "qy_ad_need": "Încă nu există date. Pe pagina de configurare aduceți o listă de cuvinte cu prețurile clicurilor și scrieți câte din 100 de căutări aduc un clic.",
@@ -565,6 +565,7 @@
   "qy_sh_sub": "Gata: {a} din {b}. Fiecare pas deschide mai mult din LynkQuery.",
   "qy_sh_wait": "LynkQuery se uită la pagina dumneavoastră. Poate dura câteva minute.",
   "qy_sh_words": "Alegeți cuvintele după care vreți să fiți găsit",
+  "qy_shown_of": "Afișate: {a} din {b}.",
   "qy_site_add": "Adăugați site-ul",
   "qy_site_label": "Adresa site-ului dumneavoastră",
   "qy_site_new": "Încă necitit",

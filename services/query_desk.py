@@ -9,6 +9,7 @@ import unicodedata
 import urllib.parse
 
 from services import query as Q
+from services.query_see import OPEN
 from services.query_keep import Refused, _day, _today, _whole, norm
 
 R, L = Q.REG["answers"], Q.REG["links"]
@@ -222,15 +223,16 @@ class QueryDesk:
         if not s.q._site(owner, site)["google_ref"]: raise PermissionError("no_consent")
         s.db.executemany("insert or replace into qy_shown values(?,?,?,?,?,?,?)", [(owner, site, p, norm(w), day, a, b) for p, w, day, a, b in rows if s.q.host_of(p) == site and _day(day) and _whole(a) and _whole(b)]); s.db.commit()
 
-    def old_pages(s, owner, site, now=None):
-        """Every page that answers, in the shape of QyOldPage. Sales are not known here, and links only from the business's own list; what is not known is null."""
+    def old_pages(s, owner, site, now=None, most=None):
+        """Every page that answers, in the shape of QyOldPage. Sales are not known here, and links only from the business's own list; what is not known is null.
+        With `most`: those that matter first, a page kept by law, then the ones left alone longest."""
         t = Q._now(now); since = _today(t - 365 * Q.DAY); s.q._site(owner, site)
         seen = dict(s.db.execute("select page, sum(visits) from qy_visit where owner=? and site=? and day>=? group by page", (owner, site, since)))
         changed, law, out = dict(s.db.execute("select page, day from qy_changed where owner=? and site=?", (owner, site))), {p for p, in s.db.execute("select page from qy_law where owner=? and site=?", (owner, site))}, []
         mine = s.links(owner, site).get(""); to = {}
         for x in (mine or {"links": []})["links"]: to.setdefault(x["to"], set()).add(s.q.host_of(x["from"]))
         whole = bool(mine) and all(x["to"] for x in mine["links"])          # a list without target pages says nothing about one page
-        for a, ans in s.db.execute("select address, answer from qy_page where owner=? and site=? order by address", (owner, site)).fetchall():
+        for a, ans in s.db.execute("select address, answer from qy_page p where owner=? and site=? order by address" if most is None else f"select address, answer from qy_page p left join qy_changed c on c.owner=p.owner and c.site=p.site and c.page=p.address left join qy_law w on w.owner=p.owner and w.site=p.site and w.page=p.address where p.owner=? and p.site=? and {OPEN} order by w.page is null, c.day is null, c.day, address limit {int(most)}", (owner, site)).fetchall():
             x = json.loads(ans)
             if x.get("status") != 200 or x.get("hops") or x.get("file"): continue
             w = s.db.execute("select word, sum(shows), sum(clicks) from qy_shown where owner=? and site=? and page=? and day>=? group by word order by 3 desc, 2 desc, 1", (owner, site, a, since)).fetchall()

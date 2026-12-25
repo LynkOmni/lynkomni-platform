@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "536e2bcf47ad0275e535e9641c986aefd56d3ce3666155188de5fbcbb098634c",
+ "source_sha256": "d3617964b6f1f66621ae5170c0edd0e9288cbfddf4e76912d2a55c680e0ab9b0",
  "texts": {
   "qy_ad_do": "広告の下書きを作る",
   "qy_ad_need": "まだデータがありません。設定ページでクリック料金入りの単語リストを読み込み、検索100回のうち何回クリックされるかを入力してください。",
@@ -565,6 +565,7 @@
   "qy_sh_sub": "完了: {b} 件中 {a} 件。進むごとに LynkQuery でできることが増えます。",
   "qy_sh_wait": "LynkQuery がページを見ています。数分かかることがあります。",
   "qy_sh_words": "見つけてもらいたい言葉を選ぶ",
+  "qy_shown_of": "表示中: {b} 件中 {a} 件。",
   "qy_site_add": "サイトを追加",
   "qy_site_label": "サイトのアドレス",
   "qy_site_new": "まだ読み取っていません",

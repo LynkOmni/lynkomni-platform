@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "536e2bcf47ad0275e535e9641c986aefd56d3ce3666155188de5fbcbb098634c",
+ "source_sha256": "d3617964b6f1f66621ae5170c0edd0e9288cbfddf4e76912d2a55c680e0ab9b0",
  "texts": {
   "qy_ad_do": "Lag et annonseutkast",
   "qy_ad_need": "Ingen data ennå. Hent inn en ordliste med klikkpriser på oppsettsiden, og skriv hvor mange av 100 søk som gir et klikk.",
@@ -565,6 +565,7 @@
   "qy_sh_sub": "Ferdig: {a} av {b}. Hvert steg åpner mer av LynkQuery.",
   "qy_sh_wait": "LynkQuery ser på siden din. Det kan ta noen minutter.",
   "qy_sh_words": "Velg ordene du vil bli funnet på",
+  "qy_shown_of": "Vist: {a} av {b}.",
   "qy_site_add": "Legg til nettsted",
   "qy_site_label": "Adressen til nettstedet ditt",
   "qy_site_new": "Ikke lest ennå",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "536e2bcf47ad0275e535e9641c986aefd56d3ce3666155188de5fbcbb098634c",
+ "source_sha256": "d3617964b6f1f66621ae5170c0edd0e9288cbfddf4e76912d2a55c680e0ab9b0",
  "texts": {
   "qy_ad_do": "製作廣告草稿",
   "qy_ad_need": "還沒有資料。請在設定頁面匯入帶有點擊價格的字詞清單，並輸入每 100 次搜尋帶來多少次點擊。",
@@ -565,6 +565,7 @@
   "qy_sh_sub": "已完成：{b} 步中的 {a} 步。每一步都會為您開啟更多 LynkQuery 功能。",
   "qy_sh_wait": "LynkQuery 正在查看您的頁面。這可能需要幾分鐘。",
   "qy_sh_words": "選擇您希望別人用來找到您的字詞",
+  "qy_shown_of": "已顯示：{b} 個中的 {a} 個。",
   "qy_site_add": "新增網站",
   "qy_site_label": "您的網站地址",
   "qy_site_new": "尚未讀取",

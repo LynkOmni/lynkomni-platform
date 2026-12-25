@@ -3322,6 +3322,13 @@
   "log": 100,
   "words": 1000,
   "words_more": 500,
-  "drafts": 5
+  "drafts": 5,
+  "pages_shown": 2000,
+  "findings": 1000,
+  "old": 1000,
+  "voice": 1000,
+  "gone": 1000,
+  "history_words": 500,
+  "history_rows": 50000
  }
 }

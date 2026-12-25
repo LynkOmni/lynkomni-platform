@@ -10,7 +10,20 @@ export type QyHistKind = "place" | "searches";
 export type QyDayOrder = "dmy" | "mdy";
 /** A place is kept in tenths: 12.4 is 124. */
 export interface QyHistRow { word: string; country: string; day: string; value: number }
-export interface QyHist { tool: string; kind: QyHistKind; rows: QyHistRow[] }
+export interface QyHist { tool: string; kind: QyHistKind; rows: QyHistRow[]; /** The whole list in the cloud, when only its most used words are here. */ all?: QyHistAll }
+export interface QyHistAll { rows: number; words: number; first: string; last: string }
+/** A list as it travels and is kept: each word once with its first day, then days since and value in turn (services/query_start.py trail). */
+export interface QyHistSmall { tool: string; kind: QyHistKind; rows: number; words: number; first: string; last: string; list: [word: string, country: string, day: string, points: number[]][] }
+const qhDay = (d: string): number => Date.parse(`${d}T00:00:00Z`) / 86_400_000;
+export const qyHistAll = (h: QyHist): QyHistAll => { if (h.all) return h.all; let first = h.rows[0]!.day, last = first; const w = new Set<string>(); for (const r of h.rows) { if (r.day < first) first = r.day; if (r.day > last) last = r.day; w.add(r.word); } return { rows: h.rows.length, words: w.size, first, last }; };
+export function qyOpenHist(h: QyHistSmall): QyHist {
+  const rows: QyHistRow[] = []; let words = 0, was = ""; for (const [word, country, day, p] of h.list) { if (word !== was) { words++; was = word; } const d = qhDay(day); for (let i = 0; i < p.length; i += 2) rows.push({ word, country, day: new Date((d + p[i]!) * 86_400_000).toISOString().slice(0, 10), value: p[i + 1]! }); }
+  return { tool: h.tool, kind: h.kind, rows, ...(words < h.words ? { all: { rows: h.rows, words: h.words, first: h.first, last: h.last } } : {}) };
+}
+export function qyPackHist(h: QyHist): QyHistSmall {
+  const by = new Map<string, QyHistRow[]>(); for (const r of h.rows) { const k = `${r.word}\n${r.country}`; (by.get(k) ?? by.set(k, []).get(k)!).push(r); }
+  return { tool: h.tool, kind: h.kind, ...qyHistAll(h), list: [...by.values()].map((l) => { l.sort((a, b) => (a.day < b.day ? -1 : 1)); const d = qhDay(l[0]!.day); return [l[0]!.word, l[0]!.country, l[0]!.day, l.flatMap((r) => [qhDay(r.day) - d, r.value])]; }) };
+}
 export interface QyHistRead { ask: boolean; rows: QyHistRow[]; repeats: number; empty: number; out: { at: number; why: string }[]; first: string | null; last: string | null }
 const QH_MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 const qhReal = (y: number, m: number, d: number): string | null => { const t = new Date(Date.UTC(y, m - 1, d)); return y > 1990 && y < 2200 && t.getUTCMonth() === m - 1 && t.getUTCDate() === d ? t.toISOString().slice(0, 10) : null; };

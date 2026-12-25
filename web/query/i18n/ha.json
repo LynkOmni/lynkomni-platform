@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "536e2bcf47ad0275e535e9641c986aefd56d3ce3666155188de5fbcbb098634c",
+ "source_sha256": "d3617964b6f1f66621ae5170c0edd0e9288cbfddf4e76912d2a55c680e0ab9b0",
  "texts": {
   "qy_ad_do": "Yi daftarin talla",
   "qy_ad_need": "Babu bayanai tukuna. A shafin saitawa, shigo da jerin kalmomi masu farashin dannawa, ka rubuta nawa cikin bincike 100 suke kawo dannawa.",
@@ -565,6 +565,7 @@
   "qy_sh_sub": "An gama: {a} cikin {b}. Kowane mataki yana buɗe ƙarin abu a LynkQuery.",
   "qy_sh_wait": "LynkQuery yana duba shafinka. Wannan na iya ɗaukar 'yan mintuna.",
   "qy_sh_words": "Zaɓi kalmomin da kake so a same ka da su",
+  "qy_shown_of": "An nuna: {a} cikin {b}.",
   "qy_site_add": "Ƙara shafin yanar gizo",
   "qy_site_label": "Adireshin shafinka na yanar gizo",
   "qy_site_new": "Ba a karanta ba tukuna",

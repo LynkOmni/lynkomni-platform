@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "536e2bcf47ad0275e535e9641c986aefd56d3ce3666155188de5fbcbb098634c",
+ "source_sha256": "d3617964b6f1f66621ae5170c0edd0e9288cbfddf4e76912d2a55c680e0ab9b0",
  "texts": {
   "qy_ad_do": "制作广告草稿",
   "qy_ad_need": "还没有数据。请在设置页面导入带有点击价格的词表，并输入每 100 次搜索带来多少次点击。",
@@ -565,6 +565,7 @@
   "qy_sh_sub": "已完成：{b} 步中的 {a} 步。每一步都会为您打开更多 LynkQuery 功能。",
   "qy_sh_wait": "LynkQuery 正在查看您的页面。这可能需要几分钟。",
   "qy_sh_words": "选择您希望别人用来找到您的词",
+  "qy_shown_of": "已显示：{b} 个中的 {a} 个。",
   "qy_site_add": "添加网站",
   "qy_site_label": "您的网站地址",
   "qy_site_new": "尚未读取",

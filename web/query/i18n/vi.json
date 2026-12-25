@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "536e2bcf47ad0275e535e9641c986aefd56d3ce3666155188de5fbcbb098634c",
+ "source_sha256": "d3617964b6f1f66621ae5170c0edd0e9288cbfddf4e76912d2a55c680e0ab9b0",
  "texts": {
   "qy_ad_do": "Tạo bản nháp quảng cáo",
   "qy_ad_need": "Chưa có dữ liệu. Ở trang thiết lập, hãy đưa vào danh sách từ có giá mỗi lượt nhấp, và nhập bao nhiêu trong 100 lượt tìm mang lại lượt nhấp.",
@@ -565,6 +565,7 @@
   "qy_sh_sub": "Đã xong: {a} trên {b}. Mỗi bước mở thêm phần của LynkQuery.",
   "qy_sh_wait": "LynkQuery đang xem trang của bạn. Việc này có thể mất vài phút.",
   "qy_sh_words": "Chọn những từ mà bạn muốn được tìm thấy",
+  "qy_shown_of": "Đang hiển thị: {a} trên {b}.",
   "qy_site_add": "Thêm trang web",
   "qy_site_label": "Địa chỉ trang web của bạn",
   "qy_site_new": "Chưa đọc",

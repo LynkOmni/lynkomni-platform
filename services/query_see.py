@@ -2,6 +2,7 @@
 days, the words by which a business judges how assistants speak of it, the robots' own published addresses, and telling search engines that
 a page changed. Every figure is a total; no data is None, never 0."""
 import datetime as dt
+import html
 import hashlib
 import ipaddress
 import json
@@ -10,6 +11,9 @@ import secrets
 from services import query as Q
 from services.query_keep import Refused, _day, _today
 
+# a page that answers by itself, as query.py keeps its answer
+PAGE = "coalesce(json_extract(answer,'$.closed_by_robots'),0)=0 and coalesce(json_extract(answer,'$.file'),0)=0"
+OPEN = PAGE + " and json_extract(answer,'$.status')=200 and coalesce(json_extract(answer,'$.hops'),0)=0"
 SEE, LISTS = Q.REG["see"], Q.REG["logs"]["lists"]
 
 
@@ -93,13 +97,16 @@ class QuerySee:
         for site in sorted(s.q.sites(owner)):
             r = s.db.execute("select health from qy_run where owner=? and site=? and ended is not null and pages>0 order by id desc limit 1", (owner, site)).fetchone()
             seen = lambda a, b: s.db.execute("select sum(visits) from qy_visit where owner=? and site=? and day between ? and ?", (owner, site, a, b)).fetchone()[0]
-            up = down = 0
-            for w, in s.db.execute("select word from qy_word where owner=? and site=?", (owner, site)).fetchall():
-                a, b = s.q.keep._place(owner, site, w), s.q.keep._place(owner, site, w, day(28))
-                if a is None or b is None or abs(a - b) < limits.get(site, Q.REG["news"]["limit"]) * 10: continue
-                up += a < b; down += a > b
+            up, down = s.q.keep.known(owner, site, "updown", today.isoformat(), lambda: s._updown(owner, site, limits.get(site, Q.REG["news"]["limit"]) * 10, day(28)))
             out.append({"site": site, "health": r[0] if r else None, "visits": seen(day(28), day(1)), "before": seen(day(56), day(29)), "up": up, "down": down})
         return out
+
+    def _updown(s, owner, site, limit, before):
+        up = down = 0
+        for w, in s.db.execute("select word from qy_word where owner=? and site=?", (owner, site)).fetchall():
+            a = s.q.keep._place(owner, site, w); b = None if a is None else s.q.keep._place(owner, site, w, before)
+            if b is not None and abs(a - b) >= limit: up += a < b; down += a > b
+        return up, down
 
     # ---- the robots' own addresses, as their owners publish them
     def robot_lists(s, now=None):
@@ -127,6 +134,12 @@ class QuerySee:
         """The public word that proves to search engines that a message comes from this website. It is no secret: it stands on the website."""
         s.db.execute("insert or ignore into qy_tell values(?,?,?,0,'',null)", (owner, site, secrets.token_hex(16)))
         return s.db.execute("select key from qy_tell where owner=? and site=?", (owner, site)).fetchone()[0]
+
+    def page_list(s, owner, site):
+        """The page list search engines read (sitemap), when a website has more pages than its screen shows. The same as qySiteList in ts/src/querysee.ts."""
+        s.q._site(owner, site); shut = {p for p, in s.db.execute("select page from qy_found where owner=? and site=? and id='hidden_from_search' and state='open'", (owner, site))}
+        l = [a for a, in s.db.execute(f"select address from qy_page where owner=? and site=? and {OPEN} order by address limit ?", (owner, site, Q.REG["see"]["list_most"] + len(shut))) if a not in shut][:Q.REG["see"]["list_most"]]
+        return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{html.escape(a)}</loc></url>\n" for a in l) + "</urlset>\n"
 
     def tell_state(s, owner, site):
         k = s.key(owner, site); s.db.commit()

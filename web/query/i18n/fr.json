@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "536e2bcf47ad0275e535e9641c986aefd56d3ce3666155188de5fbcbb098634c",
+ "source_sha256": "d3617964b6f1f66621ae5170c0edd0e9288cbfddf4e76912d2a55c680e0ab9b0",
  "texts": {
   "qy_ad_do": "Créer un brouillon d’annonce",
   "qy_ad_need": "Pas encore de données. Sur la page Configuration, importez une liste de mots avec les prix des clics, et indiquez combien de recherches sur 100 donnent un clic.",
@@ -565,6 +565,7 @@
   "qy_sh_sub": "Fait : {a} sur {b}. Chaque étape vous ouvre davantage de LynkQuery.",
   "qy_sh_wait": "LynkQuery regarde votre page. Cela peut prendre quelques minutes.",
   "qy_sh_words": "Choisissez les mots avec lesquels on doit vous trouver",
+  "qy_shown_of": "Affichés : {a} sur {b}.",
   "qy_site_add": "Ajouter le site",
   "qy_site_label": "Adresse de votre site",
   "qy_site_new": "Pas encore lu",

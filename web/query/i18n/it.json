@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "536e2bcf47ad0275e535e9641c986aefd56d3ce3666155188de5fbcbb098634c",
+ "source_sha256": "d3617964b6f1f66621ae5170c0edd0e9288cbfddf4e76912d2a55c680e0ab9b0",
  "texts": {
   "qy_ad_do": "Crea una bozza di annuncio",
   "qy_ad_need": "Ancora nessun dato. Nella pagina di configurazione porti un elenco di parole con i prezzi dei clic e scriva quante ricerche su 100 portano un clic.",
@@ -565,6 +565,7 @@
   "qy_sh_sub": "Fatto: {a} di {b}. Ogni passo apre qualcosa in più di LynkQuery.",
   "qy_sh_wait": "LynkQuery guarda la Sua pagina. Possono volerci alcuni minuti.",
   "qy_sh_words": "Scelga le parole con cui vuole farsi trovare",
+  "qy_shown_of": "Mostrati: {a} di {b}.",
   "qy_site_add": "Aggiunga il sito",
   "qy_site_label": "Indirizzo del Suo sito",
   "qy_site_new": "Non ancora letto",

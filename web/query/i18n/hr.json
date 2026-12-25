@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "536e2bcf47ad0275e535e9641c986aefd56d3ce3666155188de5fbcbb098634c",
+ "source_sha256": "d3617964b6f1f66621ae5170c0edd0e9288cbfddf4e76912d2a55c680e0ab9b0",
  "texts": {
   "qy_ad_do": "Izradite nacrt oglasa",
   "qy_ad_need": "Još nema podataka. Na stranici za postavljanje unesite popis riječi s cijenama klikova i upišite koliko od 100 pretraga donosi klik.",
@@ -565,6 +565,7 @@
   "qy_sh_sub": "Gotovo: {a} od {b}. Svaki korak otvara više od LynkQuery.",
   "qy_sh_wait": "LynkQuery gleda vašu stranicu. To može potrajati nekoliko minuta.",
   "qy_sh_words": "Odaberite riječi po kojima želite da vas pronađu",
+  "qy_shown_of": "Prikazano: {a} od {b}.",
   "qy_site_add": "Dodajte web-mjesto",
   "qy_site_label": "Adresa vašeg web-mjesta",
   "qy_site_new": "Još nije pročitano",

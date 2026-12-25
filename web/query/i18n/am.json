@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "536e2bcf47ad0275e535e9641c986aefd56d3ce3666155188de5fbcbb098634c",
+ "source_sha256": "d3617964b6f1f66621ae5170c0edd0e9288cbfddf4e76912d2a55c680e0ab9b0",
  "texts": {
   "qy_ad_do": "የማስታወቂያ ረቂቅ ይሥሩ",
   "qy_ad_need": "ገና ውሂብ የለም። በማዋቀሪያ ገጹ ላይ የጠቅታ ዋጋ ያለው የቃላት ዝርዝር ያስገቡ፣ እና ከ100 ፍለጋዎች ስንቱ ጠቅታ እንደሚያመጡ ይጻፉ።",
@@ -565,6 +565,7 @@
   "qy_sh_sub": "የተጠናቀቀ፦ {a} ከ{b}። እያንዳንዱ ደረጃ LynkQueryን ይበልጥ ይከፍታል።",
   "qy_sh_wait": "LynkQuery ገጽዎን እየተመለከተ ነው። ይህ ጥቂት ደቂቃዎች ሊወስድ ይችላል።",
   "qy_sh_words": "ሊገኙባቸው የሚፈልጓቸውን ቃላት ይምረጡ",
+  "qy_shown_of": "የታዩ፦ {a} ከ{b}።",
   "qy_site_add": "ድር ጣቢያ ያክሉ",
   "qy_site_label": "የድር ጣቢያዎ አድራሻ",
   "qy_site_new": "ገና አልተነበበም",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "536e2bcf47ad0275e535e9641c986aefd56d3ce3666155188de5fbcbb098634c",
+ "source_sha256": "d3617964b6f1f66621ae5170c0edd0e9288cbfddf4e76912d2a55c680e0ab9b0",
  "texts": {
   "qy_ad_do": "Ẹ ṣe àkọ́kọ́ ìpolówó",
   "qy_ad_need": "Kò tíì sí dátà. Lórí ojú ìwé ìṣètò, ẹ mú àtòkọ ọ̀rọ̀ tó ní iye owó ìtẹ̀ wọlé, kí ẹ sì kọ iye ìwádìí nínú 100 tó ń mú ìtẹ̀ wá.",
@@ -565,6 +565,7 @@
   "qy_sh_sub": "Ó ti parí: {a} nínú {b}. Ìgbésẹ̀ kọ̀ọ̀kan ń ṣí púpọ̀ sí i nínú LynkQuery.",
   "qy_sh_wait": "LynkQuery ń wo ojú ìwé yín. Èyí lè gba ìṣẹ́jú díẹ̀.",
   "qy_sh_words": "Ẹ yan àwọn ọ̀rọ̀ tí ẹ fẹ́ kí wọ́n fi rí yín",
+  "qy_shown_of": "Àwọn tó hàn: {a} nínú {b}.",
   "qy_site_add": "Ẹ fi ojúlé kún un",
   "qy_site_label": "Àdírẹ́sì ojúlé yín",
   "qy_site_new": "A kò tíì kà á",

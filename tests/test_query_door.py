@@ -51,5 +51,26 @@ class Door(unittest.TestCase):
         self.q.forget("m"); self.assertEqual(self.q.db.execute("select count(*) from qy_asked").fetchone()[0], 0)
 
 
+class Big(unittest.TestCase):
+    """A website too big for one screen: what is shown is limited, what is counted is not. The real limits are far higher; here they are small."""
+    def test_a_big_website_is_counted_whole(self):
+        from tests.test_query_tasks import A, Service
+        from services import query_screen as X
+        s = Service().start(); S, db, was = X.S, s.db, dict(X.S); self.addCleanup(lambda: S.update(was)); S.update(pages_shown=3, findings=2, old=2, voice=2, history_words=2, words=2)
+        s.go(("site", {"address": "https://other.example", "client": None}), site="other.example"); s.go(("follow", {"words": ["one", "two"]}), site="other.example"); s.go(("follow", {"words": ["a", "b", "c", "d"]}))
+        ok, gone = json.dumps({"status": 200, "hops": 0}), json.dumps({"status": 404, "hops": 0})
+        db.executemany("insert into qy_page(owner, site, address, answer) values('m',?,?,?)", [(A, f"https://{A}/{'shop' if i < 6 else 'news'}/{i}", gone if i == 9 else ok) for i in range(10)])
+        db.executemany("insert into qy_found values('m',?,?,'title_missing',?,'low',1,1,'open',0,?)", [(A, f"https://{A}/shop/{i}", json.dumps({"id": "title_missing", "group": "words", "level": "low", "page": f"https://{A}/shop/{i}", "count": 1}), i) for i in range(5)])
+        s.q.keep.places("m", A, [(w, "phone", "2026-12-20", 10, n, c) for w, n, c in (("a", 40, 4), ("b", 30, 3), ("c", 20, 2), ("d", 10, 1))]); db.executemany("insert into qy_fig values('m',?,'planner_file','2026-12-01',?,'')", [("a", 100), ("b", 50), ("c", 30), ("d", 20)]); s.go(("tag", {"word": "d", "tag": "new", "on": True}))
+        r = s.go(asks=[("page_list", {})]); w, k = r["world"], r["kept"]
+        self.assertEqual({x: w["many"][x] for x in ("pages", "findings", "words", "old", "list")}, {"pages": 10, "findings": 5, "words": 4, "old": 9, "list": 9}); self.assertEqual((len(w["pages"]), len(w["findings"]), len(w["old"])), (3, 2, 2))
+        self.assertEqual([(x["part"], x["pages"], x["faults"]) for x in w["many"]["parts"]], [("/shop", 6, 5), ("/news", 4, 0)]); self.assertEqual(w["gone"], [f"https://{A}/news/9"])
+        self.assertEqual((sum(v["mine"] for v in w["voice"]), sum(v["all"] for v in w["voice"]), len(w["voice"])), (10, 200, 2), "4 + 3 + 2 + 1 of 100 + 50 + 30 + 20, in two lines")
+        h = k["history"][0]; self.assertEqual((h["rows"], h["words"], [x[0] for x in h["list"]]), (4, 4, ["d", "a"]), "a word with a label is never left out")
+        self.assertEqual((set(k["words"]), k["elsewhere"]), ({A}, 2)); x = s.q.see.page_list("m", A); self.assertEqual(x.count("<url>"), 9); self.assertNotIn("/news/9<", x)
+        self.assertEqual(s.q.keep.apply("m", "Johnny", "owner", "phone", [{"seq": 1, "at": T, "kind": "limit", "data": {"site": A, "places": 5}}], T)[0]["state"], "accepted"); self.assertEqual(s.q.keep.known("m", A, "month", "2026-12-25", lambda: "again"), "again", "a change is worked out anew")
+        s.q.keep.anew("m", A); S.update(was); self.assertIsNone(s.go()["world"]["many"]["parts"], "a website that fits is worked out from its own pages")
+
+
 if __name__ == "__main__":
     unittest.main()

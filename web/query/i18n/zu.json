@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "536e2bcf47ad0275e535e9641c986aefd56d3ce3666155188de5fbcbb098634c",
+ "source_sha256": "d3617964b6f1f66621ae5170c0edd0e9288cbfddf4e76912d2a55c680e0ab9b0",
  "texts": {
   "qy_ad_do": "Yenza uhlaka lwesikhangiso",
   "qy_ad_need": "Akukabi khona idatha. Ekhasini lokusetha, letha uhlu lwamagama olunezintengo zokuchofoza, bese uthayipha ukuthi kungaki ekusesheni okungu-100 okuletha ukuchofoza.",
@@ -565,6 +565,7 @@
   "qy_sh_sub": "Kwenziwe: {a} kokungu-{b}. Isinyathelo ngasinye sivula okwengeziwe kwe-LynkQuery.",
   "qy_sh_wait": "I-LynkQuery ibuka ikhasi lakho. Lokhu kungathatha imizuzu embalwa.",
   "qy_sh_words": "Khetha amagama ofuna ukutholakala ngawo",
+  "qy_shown_of": "Okuboniswayo: {a} kwangu-{b}.",
   "qy_site_add": "Engeza iwebhusayithi",
   "qy_site_label": "Ikheli lewebhusayithi yakho",
   "qy_site_new": "Ayikafundwa",

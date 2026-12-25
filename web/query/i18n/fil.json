@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "536e2bcf47ad0275e535e9641c986aefd56d3ce3666155188de5fbcbb098634c",
+ "source_sha256": "d3617964b6f1f66621ae5170c0edd0e9288cbfddf4e76912d2a55c680e0ab9b0",
  "texts": {
   "qy_ad_do": "Gumawa ng draft ng patalastas",
   "qy_ad_need": "Wala pang data. Sa pahina ng pag-set up, magpasok ng listahan ng salita na may presyo ng click, at i-type kung ilan sa 100 paghahanap ang may click.",
@@ -565,6 +565,7 @@
   "qy_sh_sub": "Tapos na: {a} sa {b}. Bawat hakbang ay nagbubukas ng higit pa sa LynkQuery.",
   "qy_sh_wait": "Tinitingnan ng LynkQuery ang iyong pahina. Maaaring abutin ito ng ilang minuto.",
   "qy_sh_words": "Piliin ang mga salitang gusto mong paghanapan sa iyo",
+  "qy_shown_of": "Ipinapakita: {a} sa {b}.",
   "qy_site_add": "Magdagdag ng website",
   "qy_site_label": "Address ng website mo",
   "qy_site_new": "Hindi pa nababasa",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "536e2bcf47ad0275e535e9641c986aefd56d3ce3666155188de5fbcbb098634c",
+ "source_sha256": "d3617964b6f1f66621ae5170c0edd0e9288cbfddf4e76912d2a55c680e0ab9b0",
  "texts": {
   "qy_ad_do": "Een advertentieconcept maken",
   "qy_ad_need": "Nog geen gegevens. Breng op de instelpagina een woordenlijst met klikprijzen in en typ hoeveel van de 100 zoekopdrachten een klik opleveren.",
@@ -565,6 +565,7 @@
   "qy_sh_sub": "Klaar: {a} van {b}. Elke stap opent meer van LynkQuery.",
   "qy_sh_wait": "LynkQuery bekijkt uw pagina. Dit kan een paar minuten duren.",
   "qy_sh_words": "Kies de woorden waarop u gevonden wilt worden",
+  "qy_shown_of": "Getoond: {a} van {b}.",
   "qy_site_add": "Website toevoegen",
   "qy_site_label": "Adres van uw website",
   "qy_site_new": "Nog niet gelezen",

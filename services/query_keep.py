@@ -75,7 +75,7 @@ class Refused(ValueError): pass
 
 
 class QueryKeep:
-    TABLES = ("qy_word", "qy_tag", "qy_limit", "qy_seat", "qy_fig", "qy_price", "qy_place", "qy_client", "qy_goal", "qy_change", "qy_log")
+    TABLES = ("qy_word", "qy_tag", "qy_limit", "qy_seat", "qy_fig", "qy_price", "qy_place", "qy_client", "qy_goal", "qy_change", "qy_log", "qy_known")
 
     def __init__(s, cloud):
         s.q, s.db = cloud, cloud.db
@@ -84,6 +84,7 @@ class QueryKeep:
         create table if not exists qy_fig(owner text, word text, source text, day text, value integer, country text, primary key(owner, word, source, day, country));
         create table if not exists qy_price(owner text, word text, country text, day text, cents integer, primary key(owner, word, country));
         create table if not exists qy_place(owner text, site text, word text, device text, day text, place_x10 integer, shows integer, clicks integer, primary key(owner, site, word, device, day));
+        create table if not exists qy_known(owner text, site text, what text, day text, value text, primary key(owner, site, what));
         create table if not exists qy_tag(owner text, site text, word text, tag text, primary key(owner, site, word, tag));
         create table if not exists qy_limit(owner text, site text, places integer, primary key(owner, site));
         create table if not exists qy_seat(owner text, site text, word text, place_x10 integer, primary key(owner, site, word));
@@ -117,6 +118,15 @@ class QueryKeep:
         return out
 
     def next_seq(s, owner, device): return (s.db.execute("select max(seq) from qy_change where owner=? and device=?", (owner, device)).fetchone()[0] or 0) + 1
+
+    # ---- what is worked out from every word of a website is worked out once a day, and again when its places, words or limit change
+    def known(s, owner, site, what, day, work):
+        r = s.db.execute("select value from qy_known where owner=? and site=? and what=? and day=?", (owner, site, what, day)).fetchone()
+        if r: return json.loads(r[0])
+        v = json.dumps(work(), ensure_ascii=False); s.db.execute("insert or replace into qy_known values(?,?,?,?,?)", (owner, site, what, day, v)); s.db.commit()
+        return json.loads(v)
+
+    def anew(s, owner, site): s.db.execute("delete from qy_known where owner=? and site=?", (owner, site))
 
     def _own(s, owner, site):
         if site not in s.q.sites(owner): raise Refused("not_found")
@@ -152,7 +162,7 @@ class QueryKeep:
         new = [w for w in words if not s.db.execute("select 1 from qy_word where owner=? and site=? and word=?", (owner, site, w)).fetchone()]
         if not words: raise Refused("empty")
         if new and room <= 0: raise Refused("plan_limit")
-        s.db.executemany("insert into qy_word values(?,?,?,?)", [(owner, site, w, at) for w in new[:room]])
+        s.db.executemany("insert into qy_word values(?,?,?,?)", [(owner, site, w, at) for w in new[:room]]); s.anew(owner, site)
         return site
 
     def _tag(s, owner, d, at, now):
@@ -169,7 +179,7 @@ class QueryKeep:
     def _limit(s, owner, d, at, now):
         site = s._own(owner, d["site"])
         if not _whole(d["places"], 1, REG["news"]["limit_most"]): raise Refused("not_complete")
-        s.db.execute("insert or replace into qy_limit values(?,?,?)", (owner, site, d["places"]))
+        s.db.execute("insert or replace into qy_limit values(?,?,?)", (owner, site, d["places"])); s.anew(owner, site)
         return site
 
     def moves(s, owner):
@@ -194,7 +204,7 @@ class QueryKeep:
         site, w = s._own(owner, d["site"]), norm(d["word"])
         if not s.db.execute("delete from qy_word where owner=? and site=? and word=?", (owner, site, w)).rowcount: raise Refused("not_found")
         for t in ("qy_tag", "qy_seat"): s.db.execute(f"delete from {t} where owner=? and site=? and word=?", (owner, site, w))
-        s.db.execute("update qy_goal set gone=1, at=? where owner=? and site=? and kind='place' and word=?", (at, owner, site, w))
+        s.db.execute("update qy_goal set gone=1, at=? where owner=? and site=? and kind='place' and word=?", (at, owner, site, w)); s.anew(owner, site)
         return site
 
     def _figures(s, owner, d, at, now):
@@ -240,11 +250,11 @@ class QueryKeep:
         """Places from the business's own connected account; a second reading of the same day replaces the first, never adds."""
         s._own(owner, site)
         if not s.q._site(owner, site)["google_ref"]: raise PermissionError("no_consent")
-        s.db.executemany("insert or replace into qy_place values(?,?,?,?,?,?,?,?)", [(owner, site, norm(w), dev, day, x10, shows, clicks) for w, dev, day, x10, shows, clicks in rows if fault(w) is None]); s.db.commit()
+        s.db.executemany("insert or replace into qy_place values(?,?,?,?,?,?,?,?)", [(owner, site, norm(w), dev, day, x10, shows, clicks) for w, dev, day, x10, shows, clicks in rows if fault(w) is None]); s.anew(owner, site); s.db.commit()
 
     def end_google(s, owner, site):
         """What came through the connection goes with it."""
-        n = s.db.execute("delete from qy_place where owner=? and site=?", (owner, site)).rowcount; s.db.execute("delete from qy_seat where owner=? and site=?", (owner, site)); s.db.commit()
+        n = s.db.execute("delete from qy_place where owner=? and site=?", (owner, site)).rowcount; s.db.execute("delete from qy_seat where owner=? and site=?", (owner, site)); s.anew(owner, site); s.db.commit()
         return n
 
     # ---- reading

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "536e2bcf47ad0275e535e9641c986aefd56d3ce3666155188de5fbcbb098634c",
+ "source_sha256": "d3617964b6f1f66621ae5170c0edd0e9288cbfddf4e76912d2a55c680e0ab9b0",
  "texts": {
   "qy_ad_do": "광고 초안 만들기",
   "qy_ad_need": "아직 데이터가 없습니다. 설정 페이지에서 클릭 가격이 있는 단어 목록을 가져오고, 검색 100회 중 몇 회가 클릭으로 이어지는지 입력하세요.",
@@ -565,6 +565,7 @@
   "qy_sh_sub": "완료: {b}개 중 {a}개. 단계마다 LynkQuery의 기능이 더 열립니다.",
   "qy_sh_wait": "LynkQuery가 페이지를 살펴보고 있습니다. 몇 분 걸릴 수 있습니다.",
   "qy_sh_words": "사람들이 나를 찾을 때 쓸 단어 고르기",
+  "qy_shown_of": "표시됨: {b}개 중 {a}개.",
   "qy_site_add": "웹사이트 추가",
   "qy_site_label": "내 웹사이트 주소",
   "qy_site_new": "아직 읽지 않음",

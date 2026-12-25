@@ -3,7 +3,8 @@
  *  and search box that keep nobody, LynkOmni's own searches and the Fair Compare club as totals only, outside sources that may stop, work
  *  that waits while offline, and the doors to other services. It works alone; every other service is only a door handed in. */
 import type { QyLink, QyLinkList } from "./queryown.js";
-import type { QyHist, QyHistKind, QyHistRow } from "./queryhist.js";
+import { qyOpenHist, qyPackHist } from "./queryhist.js";
+import type { QyHist, QyHistKind, QyHistRow, QyHistSmall } from "./queryhist.js";
 import { qyWrongDesk } from "./querydesk.js";
 import type { QyFact, QyNoted } from "./querydesk.js";
 import type { QyWay } from "./querysee.js";
@@ -45,7 +46,7 @@ export interface QyDoors {
   /** The cloud checks the whole website (services/query_check.py); false when it cannot begin, because the month's pages are used. */
   check?: (site: string) => boolean;
   /** The cloud reads the pages a person listed for a page plan, by their robots files and at their pace; false when the month's pages are used. */
-  outline?: (site: string, word: string, addresses: string[], country?: string) => boolean;
+  /** Asks the cloud for the whole page list of a big website. */ pageList?: (site: string) => boolean; outline?: (site: string, word: string, addresses: string[], country?: string) => boolean;
   /** AI assistants asked through the business's own account: false when it cannot be connected or ended now. The key is typed only on the provider's own page. */
   /** LynkAssist writes a first draft from the page plan and the own facts (services/query_write.py); false when it cannot begin now. */
   draftText?: (site: string, plan: QyTextTask) => boolean;
@@ -78,7 +79,7 @@ export interface QyKept {
   who: string; role: QyRole; plan: QyPlan; used: { reports: number; pages: number }; team: { who: string; role: QyRole }[]; clients: { id: string; name: string; send: boolean }[];
   sites: { id: string; address: string; proven: boolean; client: string | null; google: boolean; proof: NonNullable<QyWebsite["proof"]>; mark: string | null; counter: boolean; key: string | null }[]; words: Record<string, string[]>; goals: Omit<QyGoal, "id">[]; facts: QyFact[]; meanings: QyMeaningOf[]; noted: QyNoted[]; law: string[]; links: Record<string, QyLinkList>;
   questions: { question: string; fact: string | null }[]; names: { name: string; mine: boolean }[]; rivals: string[]; club: boolean; hand: { word: string; who: string; place: number; day: string }[]; rival_words: { rival: string; word: string; value: number }[]; said_no: string[]; limit: number | null;
-  ad_results: QyAdResult[]; sheets: QySheet[]; marks: { day: string; text: string }[]; tones: { word: string; good: boolean }[]; announcing: boolean; history: QyHist[]; tags: Record<string, string[]>; listings: string[]; fixes: Omit<QyFix, "id">[]; log: QyLogLine[];
+  ad_results: QyAdResult[]; sheets: QySheet[]; marks: { day: string; text: string }[]; tones: { word: string; good: boolean }[]; announcing: boolean; history: QyHistSmall[]; /** How many words the other websites follow. */ elsewhere: number; tags: Record<string, string[]>; listings: string[]; fixes: Omit<QyFix, "id">[]; log: QyLogLine[];
   visits: [day: string, page: string, source: string, device: string, n: number][]; finds: [word: string, found: boolean, n: number][]; ways: QyWay[];
 }
 export class LiveQuery {
@@ -94,7 +95,7 @@ export class LiveQuery {
     for (const [s, w] of Object.entries(k.words)) q.words.set(s, new Set(w)); for (const g of k.goals) { const id = [g.site, g.kind, g.word ?? ""].join(" "); q.goals.set(id, { id, ...g }); } q.used.set(new Date(now() * 1000).toISOString().slice(0, 7), { ...k.used });
     q.factList = l(k.facts); q.meaningList = l(k.meanings); q.notes = l(k.noted); q.lawful = l(new Set(k.law)); q.linkLists = l(new Map(Object.entries(k.links))); q.questionList = l(k.questions); q.nameList = l(k.names); q.rivalList = l(k.rivals); if (k.club) q.clubs.add(site); q.handList = l(k.hand);
     const rw = new Map<string, [string, number][]>(); for (const r of k.rival_words) (rw.get(r.rival) ?? rw.set(r.rival, []).get(r.rival)!).push([r.word, r.value]); q.rivalWordList = l(rw); for (const h of k.said_no) q.saidNo.add(h); if (k.limit !== null) q.limitList.set(site, k.limit);
-    q.resultList = l(k.ad_results); q.sheetList = l(k.sheets); q.markList = l(k.marks); q.toneList = l(k.tones); if (k.announcing) q.announces.add(site); q.oldList = l(k.history); q.tagList = l(new Map(Object.entries(k.tags).map(([w, t]) => [w, new Set(t)]))); q.listed.set(site, new Set(k.listings));
+    q.resultList = l(k.ad_results); q.sheetList = l(k.sheets); q.markList = l(k.marks); q.toneList = l(k.tones); if (k.announcing) q.announces.add(site); q.oldList = l(k.history.map(qyOpenHist)); q.elsewhere = k.elsewhere; q.tagList = l(new Map(Object.entries(k.tags).map(([w, t]) => [w, new Set(t)]))); q.listed.set(site, new Set(k.listings));
     q.takeFixes(k.fixes); q.log.push(...k.log); for (const [day, page, source, device, n] of k.visits) q.visits.set([site, day, page, source, device].join("\n"), n); for (const [w, found, n] of k.finds) q.finds.set(`${site}\n${found ? "found" : "nothing"}\n${w}`, n); for (const w of k.ways) q.wayList.set([site, w.from, w.to].join("\n"), w.n); return q;
   }
 
@@ -105,7 +106,7 @@ export class LiveQuery {
       sites: [...this.sites.values()].map((s) => ({ id: s.id, address: s.address, proven: s.proven, client: s.client, google: !!s.google, proof: s.proof ?? (s.proven ? "proven" : "not_asked"), mark: s.mark ?? null, counter: !!s.counter, key: s.key ?? null })), words: Object.fromEntries([...this.words].filter(([, w]) => w.size).map(([s, w]) => [s, [...w]])),
       goals: [...this.goals.values()].map(({ site: s, kind, word, target, by_day }) => ({ site: s, kind, word, target, by_day })), facts: l(this.factList, []), meanings: l(this.meaningList, []), noted: l(this.notes, []), law: [...l(this.lawful, new Set<string>())], links: Object.fromEntries(l(this.linkLists, new Map<string, QyLinkList>())),
       questions: l(this.questionList, []), names: l(this.nameList, []), rivals: l(this.rivalList, []), club: this.clubs.has(site), hand: l(this.handList, []), rival_words: [...l(this.rivalWordList, new Map<string, [string, number][]>())].flatMap(([rival, x]) => x.map(([word, value]) => ({ rival, word, value }))), said_no: [...this.saidNo], limit: this.limitList.get(site) ?? null,
-      ad_results: l(this.resultList, []), sheets: l(this.sheetList, []), marks: l(this.markList, []), tones: l(this.toneList, []), announcing: this.announces.has(site), history: l(this.oldList, []), tags: Object.fromEntries([...l(this.tagList, new Map<string, Set<string>>())].filter(([, x]) => x.size).map(([w, x]) => [w, [...x]])), listings: this.listings(site),
+      ad_results: l(this.resultList, []), sheets: l(this.sheetList, []), marks: l(this.markList, []), tones: l(this.toneList, []), announcing: this.announces.has(site), history: l(this.oldList, []).map(qyPackHist), elsewhere: this.elsewhere, tags: Object.fromEntries([...l(this.tagList, new Map<string, Set<string>>())].filter(([, x]) => x.size).map(([w, x]) => [w, [...x]])), listings: this.listings(site),
       fixes: [...this.fixes.values()].filter((f) => f.site === site).map(({ id: _id, ...f }) => f), log: this.log.slice(-QUERY_REG.screen.log),
       visits: cut(this.visits).map(([k, n]) => [k[1]!, k[2]!, k[3]!, k[4]!, n]), finds: cut(this.finds).map(([k, n]) => [k.slice(2).join("\n"), k[1] === "found", n]), ways: this.ways(site) };
   }
@@ -130,7 +131,7 @@ export class LiveQuery {
   setPlan(p: QyPlan): void { this.plan = p; }
   get limits(): (typeof QUERY_REG.plans)[QyPlan] { return QUERY_REG.plans[this.plan]; }
   private month(): { reports: number; pages: number } { const m = new Date(this.now() * 1000).toISOString().slice(0, 7); return this.used.get(m) ?? this.used.set(m, { reports: 0, pages: 0 }).get(m)!; }
-  left(): { reports: number; pages: number; keywords: number; sites: number } { const u = this.month(), l = this.limits, k = [...this.words.values()].reduce((s, x) => s + x.size, 0); return { reports: Math.max(0, l.reports - u.reports), pages: Math.max(0, l.pages - u.pages), keywords: Math.max(0, l.keywords - k), sites: Math.max(0, l.sites - this.sites.size) }; }
+  left(): { reports: number; pages: number; keywords: number; sites: number } { const u = this.month(), l = this.limits, k = [...this.words.values()].reduce((s, x) => s + x.size, this.elsewhere); return { reports: Math.max(0, l.reports - u.reports), pages: Math.max(0, l.pages - u.pages), keywords: Math.max(0, l.keywords - k), sites: Math.max(0, l.sites - this.sites.size) }; }
   useReport(who: string): QyDo { const w = this.may(who, "research"); if (w) return qyNo(w); if (!this.left().reports) return qyNo("plan_limit"); this.month().reports++; return { ok: true }; }
   /** Pages are taken from the plan as they are visited; a check stops at the limit and says where. */
   usePages(n: number): number { const take = Math.min(n, this.left().pages); this.month().pages += take; return take; }
@@ -244,7 +245,7 @@ export class LiveQuery {
   allTags(site: string): string[] { return [...new Set([...(this.tagList.get(site)?.values() ?? [])].flatMap((s) => [...s]))].sort(); }
   tag(by: string, site: string, word: string, typed: string, on: boolean): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); const k = qyNorm(word), tag = qlLine(typed).slice(0, QUERY_REG.hard.tag_letters).trim(); if (!tag) return qyNo("fields"); if (!this.followed(site).includes(k)) return qyNo("not_found"); if (on && !this.allTags(site).includes(tag) && this.allTags(site).length >= QUERY_REG.hard.tags_most) return qyNo("plan_limit"); const m = this.tagList.get(site) ?? this.tagList.set(site, new Map()).get(site)!, s = m.get(k) ?? m.set(k, new Set()).get(k)!; if (on) s.add(tag); else s.delete(tag); this.change("tag", { site, word: k, tag, on }); return { ok: true }; }
   // ---- old figures from the tools used before (rules: queryhist.ts)
-  private oldList = new Map<string, QyHist[]>();
+  private oldList = new Map<string, QyHist[]>(); private elsewhere = 0;
   history(site: string): readonly QyHist[] { return this.oldList.get(site) ?? []; }
   /** Joins what the same tool gave before; for the same word and day the newer file counts. */
   bringHistory(by: string, site: string, typed: string, kind: QyHistKind, rows: readonly QyHistRow[]): QyDo<{ joined: number }> { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); const tool = qlLine(typed).slice(0, 60); if (!tool || !rows.length) return qyNo("fields"); const l = this.history(site), R = QUERY_REG.history, old = l.find((h) => h.tool === tool && h.kind === kind), key = (r: QyHistRow): string => `${r.word}\n${r.country}\n${r.day}`; if (!old && new Set([...l.map((h) => h.tool), tool]).size > R.tools_max) return qyNo("plan_limit"); const m = new Map([...(old?.rows ?? []), ...rows].map((r) => [key(r), r])); if (l.reduce((n, h) => n + (h === old ? 0 : h.rows.length), m.size) > R.rows_max) return qyNo("plan_limit"); this.oldList.set(site, [...l.filter((h) => h !== old), { tool, kind, rows: [...m.values()] }]); for (let i = 0; i < rows.length; i += R.send_rows) this.change("history", { site, tool, kind, rows: rows.slice(i, i + R.send_rows).map((r) => [r.word, r.country, r.day, r.value]) }); this.note(by, "history", tool); return { ok: true, joined: rows.length }; }
@@ -257,6 +258,7 @@ export class LiveQuery {
   private day(): string { return new Date(this.now() * 1000).toISOString().slice(0, 10); }
   /** Asks the cloud to read the listed pages for a page plan; offline it waits. */
   outline(by: string, site: string, word: string, typed: readonly string[], country = ""): QyDo<{ waits: boolean }> { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); const l = [...new Set(typed.map((x) => x.trim()).filter(Boolean).map((x) => qyAddress(/^https?:/i.test(x) ? x : ["https", x].join("://"))))]; if (!qyNorm(word) || !l.length) return qyNo("fields"); if (l.includes(null)) return qyNo("bad_address"); if (l.length < 3 || l.length > QUERY_REG.answers.outline_max) return qyNo("too_few"); if (!this.doors.outline) return qyNo("no_door"); const go = (): boolean => this.doors.outline!(site, qyNorm(word), l as string[], country); if (!this.online && !this.doors.keeps) { this.later("research", `${site} ${qyNorm(word)} ${country}`.trim(), go); return { ok: true, waits: true }; } return go() ? { ok: true, waits: !this.online } : qyNo("plan_limit"); }
+  pageList(site: string): QyDo { return this.doors.pageList?.(site) ? { ok: true } : qyNo("no_door"); }
   /** The meanings one word can have, each with words that show it: "car: engine, dealer". */
   private meaningList = new Map<string, QyMeaningOf[]>();
   meanings(site: string): readonly QyMeaningOf[] { return this.meaningList.get(site) ?? []; }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "536e2bcf47ad0275e535e9641c986aefd56d3ce3666155188de5fbcbb098634c",
+ "source_sha256": "d3617964b6f1f66621ae5170c0edd0e9288cbfddf4e76912d2a55c680e0ab9b0",
  "texts": {
   "qy_ad_do": "Utwórz szkic reklamy",
   "qy_ad_need": "Nie ma jeszcze danych. Na stronie konfiguracji dodaj listę słów z cenami kliknięć i wpisz, ile ze 100 wyszukiwań daje kliknięcie.",
@@ -565,6 +565,7 @@
   "qy_sh_sub": "Gotowe: {a} z {b}. Każdy krok otwiera więcej w LynkQuery.",
   "qy_sh_wait": "LynkQuery ogląda Twoją stronę. Może to potrwać kilka minut.",
   "qy_sh_words": "Wybierz słowa, po których mają Cię znajdować",
+  "qy_shown_of": "Pokazano: {a} z {b}.",
   "qy_site_add": "Dodaj witrynę",
   "qy_site_label": "Adres Twojej witryny",
   "qy_site_new": "Jeszcze nieprzeczytana",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "536e2bcf47ad0275e535e9641c986aefd56d3ce3666155188de5fbcbb098634c",
+ "source_sha256": "d3617964b6f1f66621ae5170c0edd0e9288cbfddf4e76912d2a55c680e0ab9b0",
  "texts": {
   "qy_ad_do": "Reklam taslağı hazırla",
   "qy_ad_need": "Henüz veri yok. Kurulum sayfasında tıklama fiyatları olan bir sözcük listesi getirin ve 100 aramadan kaçının tıklama getirdiğini yazın.",
@@ -565,6 +565,7 @@
   "qy_sh_sub": "Tamamlanan: {a} / {b}. Her adım LynkQuery'nin daha fazlasını açar.",
   "qy_sh_wait": "LynkQuery sayfanıza bakıyor. Bu birkaç dakika sürebilir.",
   "qy_sh_words": "Bulunmak istediğiniz sözcükleri seçin",
+  "qy_shown_of": "Gösterilen: {a} / {b}.",
   "qy_site_add": "Site ekleyin",
   "qy_site_label": "Sitenizin adresi",
   "qy_site_new": "Henüz okunmadı",

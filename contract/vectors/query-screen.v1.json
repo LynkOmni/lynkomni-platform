@@ -75,6 +75,7 @@
       "birthday cake"
      ]
     },
+    "elsewhere": 0,
     "goals": [
      {
       "site": "ama-cafe.example",
@@ -229,43 +230,59 @@
      {
       "tool": "",
       "kind": "place",
-      "rows": [
-       {
-        "word": "fresh bread",
-        "country": "",
-        "day": "2026-12-20",
-        "value": 120
-       },
-       {
-        "word": "rye bread",
-        "country": "",
-        "day": "2026-11-20",
-        "value": 90
-       },
-       {
-        "word": "rye bread",
-        "country": "",
-        "day": "2026-12-20",
-        "value": 31
-       }
+      "rows": 3,
+      "words": 2,
+      "first": "2026-11-20",
+      "last": "2026-12-20",
+      "list": [
+       [
+        "rye bread",
+        "",
+        "2026-11-20",
+        [
+         0,
+         90,
+         30,
+         31
+        ]
+       ],
+       [
+        "fresh bread",
+        "",
+        "2026-12-20",
+        [
+         0,
+         120
+        ]
+       ]
       ]
      },
      {
       "tool": "Rank Book",
       "kind": "place",
-      "rows": [
-       {
-        "word": "mandazi",
-        "country": "",
-        "day": "2025-03-31",
-        "value": 124
-       },
-       {
-        "word": "mandazi",
-        "country": "RW",
-        "day": "2025-04-30",
-        "value": 90
-       }
+      "rows": 2,
+      "words": 1,
+      "first": "2025-03-31",
+      "last": "2025-04-30",
+      "list": [
+       [
+        "mandazi",
+        "",
+        "2025-03-31",
+        [
+         0,
+         124
+        ]
+       ],
+       [
+        "mandazi",
+        "RW",
+        "2025-04-30",
+        [
+         0,
+         90
+        ]
+       ]
       ]
      }
     ],
@@ -825,6 +842,14 @@
       "lang": "en"
      }
     ],
+    "many": {
+     "pages": 5,
+     "findings": 75,
+     "words": 4,
+     "list": 2,
+     "parts": null,
+     "old": 3
+    },
     "health": 81,
     "findings": [
      {
@@ -1776,6 +1801,7 @@
       "birthday cake"
      ]
     },
+    "elsewhere": 0,
     "goals": [
      {
       "site": "ama-cafe.example",
@@ -1920,43 +1946,59 @@
      {
       "tool": "",
       "kind": "place",
-      "rows": [
-       {
-        "word": "fresh bread",
-        "country": "",
-        "day": "2026-12-20",
-        "value": 120
-       },
-       {
-        "word": "rye bread",
-        "country": "",
-        "day": "2026-11-20",
-        "value": 90
-       },
-       {
-        "word": "rye bread",
-        "country": "",
-        "day": "2026-12-20",
-        "value": 31
-       }
+      "rows": 3,
+      "words": 2,
+      "first": "2026-11-20",
+      "last": "2026-12-20",
+      "list": [
+       [
+        "rye bread",
+        "",
+        "2026-11-20",
+        [
+         0,
+         90,
+         30,
+         31
+        ]
+       ],
+       [
+        "fresh bread",
+        "",
+        "2026-12-20",
+        [
+         0,
+         120
+        ]
+       ]
       ]
      },
      {
       "tool": "Rank Book",
       "kind": "place",
-      "rows": [
-       {
-        "word": "mandazi",
-        "country": "",
-        "day": "2025-03-31",
-        "value": 124
-       },
-       {
-        "word": "mandazi",
-        "country": "RW",
-        "day": "2025-04-30",
-        "value": 90
-       }
+      "rows": 2,
+      "words": 1,
+      "first": "2025-03-31",
+      "last": "2025-04-30",
+      "list": [
+       [
+        "mandazi",
+        "",
+        "2025-03-31",
+        [
+         0,
+         124
+        ]
+       ],
+       [
+        "mandazi",
+        "RW",
+        "2025-04-30",
+        [
+         0,
+         90
+        ]
+       ]
       ]
      }
     ],
@@ -2112,6 +2154,14 @@
       "lang": "en"
      }
     ],
+    "many": {
+     "pages": 5,
+     "findings": 75,
+     "words": 4,
+     "list": 2,
+     "parts": null,
+     "old": 3
+    },
     "health": 81,
     "findings": [
      {
@@ -2998,6 +3048,7 @@
      }
     ],
     "words": {},
+    "elsewhere": 0,
     "goals": [],
     "facts": [],
     "meanings": [],
@@ -3030,6 +3081,14 @@
     "site": "new.example",
     "today": "2026-12-25",
     "pages": [],
+    "many": {
+     "pages": 0,
+     "findings": 0,
+     "words": 0,
+     "list": 0,
+     "parts": null,
+     "old": 0
+    },
     "health": null,
     "findings": [],
     "asked": 0,

@@ -4,6 +4,7 @@ before, and links found in a free public copy of the web, so a new business does
 The public copy is read file by file as a stream. Kept are only links to websites that somebody follows here, and titles that hold a followed
 word. A link is called gone only when the very page that held it was read again without it; a page that is not in the newer copy says
 nothing. A website that joined after a copy was begun waits for the next one and is told so. No copy holds the whole web, and the screens say it."""
+import datetime as dt
 import gzip
 import json
 import re
@@ -102,6 +103,26 @@ class QueryStart:
         site = s.q.keep._own(owner, d["site"])
         if not s.db.execute("delete from qy_history where owner=? and site=? and tool=? and kind=?", (owner, site, d["tool"], d["kind"])).rowcount: raise Refused("not_found")
         return site
+
+    def trail(s, owner, site, order, words, rows, today):
+        """The same for the screens, kept small: for each list its whole size, and the days of the words that matter most (order puts the
+        most used first; words with a label come before them, so a label is never worked out from a part of its words)."""
+        tagged = {w for w, in s.db.execute("select distinct word from qy_tag where owner=? and site=?", (owner, site))}
+        def one(tool, kind, table, land, value, where, args):
+            whole = lambda: (*s.db.execute(f"select count(*), count(distinct word), min(day), max(day) from (select distinct word, day{land and ', country'} from {table} where {where})", args).fetchone(), [w for w, in s.db.execute(f"select distinct word from {table} where {where}", args)])
+            n, m, a, b, have = s.q.keep.known(owner, site, "places", today, whole) if table == "qy_place" else whole()
+            if not n: return None
+            l, room = [], rows
+            for w in sorted(have, key=lambda w: (w not in tagged, order.get(w, len(order)), w))[:words]:
+                by = {}
+                for c, day, v in s.db.execute(f"select {land or 'null'}, day, {value} from {table} where {where} and word=? {'' if land else 'group by day'} order by 1, day", (*args, w)): by.setdefault(c or "", []).append((dt.date.fromisoformat(day).toordinal(), v))
+                size = sum(map(len, by.values()))
+                if l and size > room: break
+                room -= size; l += [[w, c, dt.date.fromordinal(p[0][0]).isoformat(), [x for d, v in p for x in (d - p[0][0], v)]] for c, p in by.items()]
+            return {"tool": tool, "kind": kind, "rows": n, "words": m, "first": a, "last": b, "list": l}
+        s.q._site(owner, site); lists = s.db.execute("select distinct tool, kind from qy_history where owner=? and site=? order by tool, kind", (owner, site)).fetchall()
+        out = [one("", "place", "qy_place", "", "(2*sum(place_x10*shows)+sum(shows))/(2*sum(shows))", "owner=? and site=? and place_x10 is not null and shows>0", (owner, site))]
+        return [x for x in out + [one(t, k, "qy_history", "country", "value", "owner=? and site=? and tool=? and kind=?", (owner, site, t, k)) for t, k in lists] if x]
 
     def history(s, owner, site):
         """What was brought in, and first, under no tool name, each day's place from the business's own connected account."""

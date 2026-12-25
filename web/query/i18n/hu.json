@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "536e2bcf47ad0275e535e9641c986aefd56d3ce3666155188de5fbcbb098634c",
+ "source_sha256": "d3617964b6f1f66621ae5170c0edd0e9288cbfddf4e76912d2a55c680e0ab9b0",
  "texts": {
   "qy_ad_do": "Hirdetéstervezet készítése",
   "qy_ad_need": "Még nincs adat. A beállítási oldalon hozzon be egy szólistát kattintási árakkal, és írja be, 100 keresésből hány hoz kattintást.",
@@ -565,6 +565,7 @@
   "qy_sh_sub": "Kész: {a} / {b}. Minden lépés többet nyit meg a LynkQuery szolgáltatásból.",
   "qy_sh_wait": "A LynkQuery megnézi az oldalát. Ez néhány percig tarthat.",
   "qy_sh_words": "Válassza ki a szavakat, amelyekkel meg szeretné találtatni magát",
+  "qy_shown_of": "Megjelenítve: {a} / {b}.",
   "qy_site_add": "Webhely hozzáadása",
   "qy_site_label": "Webhelyének címe",
   "qy_site_new": "Még nincs beolvasva",

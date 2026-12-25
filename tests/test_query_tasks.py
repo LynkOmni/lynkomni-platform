@@ -69,7 +69,7 @@ class Tasks(unittest.TestCase):
     def test_07_two_sources_that_disagree(self):
         """12,000 by one tool and 8,000 by another on the same day: both are there with their names, and 10,000 is nowhere."""
         s = Service().start(); x = s.go(*[("history", {"tool": n, "kind": "searches", "rows": [["bread", "", "2025-11-01", v]]}) for n, v in (("Tool A", 12_000), ("Tool B", 8_000))])
-        self.assertEqual({(h["tool"], h["rows"][0]["value"]) for h in x["kept"]["history"]}, {("Tool A", 12_000), ("Tool B", 8_000)}); self.assertNotIn("10000", json.dumps(x))
+        self.assertEqual({(h["tool"], h["list"][0][3][1]) for h in x["kept"]["history"]}, {("Tool A", 12_000), ("Tool B", 8_000)}); self.assertNotIn("10000", json.dumps(x))
 
     def test_08_a_trend_in_two_sources(self):
         """Ten a week in the own search box, then 25 and 30, and the topic list rises too: early. A word that rises in one source only is not told."""
@@ -162,7 +162,7 @@ class Tasks(unittest.TestCase):
     def test_38_five_years_move_in(self):
         """60 months, 50 words, two tools: 6,000 rows, all there; one word differs every month (60 clashes) and both values stay."""
         s = Service().start(); R = lambda tool: [[f"w{w}", "RW", f"{y}-{m:02d}-01", 900 if tool == "B" and w == 0 else 1000] for y in range(2021, 2026) for m in range(1, 13) for w in range(50)]
-        x = s.go(*[("history", {"tool": t, "kind": "searches", "rows": R(t)}) for t in "AB"]); h = {y["tool"]: {(r["word"], r["day"]): r["value"] for r in y["rows"]} for y in x["kept"]["history"]}; self.assertEqual((len(h["A"]), len(h["B"])), (3_000, 3_000)); self.assertEqual(sum(h["A"][k] != h["B"][k] for k in h["A"]), 60)
+        x = s.go(*[("history", {"tool": t, "kind": "searches", "rows": R(t)}) for t in "AB"]); h = {y["tool"]: {(w, d, p[i]): p[i + 1] for w, _, d, p in y["list"] for i in range(0, len(p), 2)} for y in x["kept"]["history"]}; self.assertEqual((len(h["A"]), len(h["B"])), (3_000, 3_000)); self.assertEqual(sum(h["A"][k] != h["B"][k] for k in h["A"]), 60)
 
     def test_39_a_free_source_stops(self):
         """The popularity list and the assistants stop. The own figures go on, the last known step keeps standing, and nothing is made up or bought."""

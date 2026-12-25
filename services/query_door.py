@@ -53,6 +53,7 @@ class QueryDoor:
             elif kind == "outline": s.q.desk.outline(me.owner, me.role, site, d["word"], d["addresses"], t, d.get("country", ""))
             elif kind == "draft": s.q.write.draft(me.owner, me.role, site, d["plan"], t)
             elif kind == "log_key": more = {"key": s.q.logs.make_key(me.owner, me.role, me.name, site, t)}
+            elif kind == "page_list": more = {"list": s.q.see.page_list(me.owner, site)}
             else: raise ValueError("not_known")
         except (PermissionError, LookupError, ValueError, TypeError, AttributeError) as e:
             s.db.rollback(); say = str(e.args[0]) if e.args else ""; state, why = "failed", say if say in SAID else "not_complete"

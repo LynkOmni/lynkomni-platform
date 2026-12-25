@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "536e2bcf47ad0275e535e9641c986aefd56d3ce3666155188de5fbcbb098634c",
+ "source_sha256": "d3617964b6f1f66621ae5170c0edd0e9288cbfddf4e76912d2a55c680e0ab9b0",
  "texts": {
   "qy_ad_do": "Willakuypa ñawpaq qillqanta ruway",
   "qy_ad_need": "Manaraq willaykuna kanchu. Kamachina p'anqapi simikunata ñit'iypa chaninniyuqta apamuy, hinaspa qillqay hayk'a maskay 100-manta ñit'iyta apamun.",
@@ -565,6 +565,7 @@
   "qy_sh_sub": "Tukusqa: {b}-manta {a}. Sapa puriy LynkQuery-pi astawan kichan.",
   "qy_sh_wait": "LynkQuery p'anqaykita qhawachkan. Kayqa huk chhikan minutukunata unanman.",
   "qy_sh_words": "Ima simikunawan tarisqa kayta munasqaykita akllay",
+  "qy_shown_of": "Rikuchisqa: {b}-manta {a}.",
   "qy_site_add": "Web p'anqata yapay",
   "qy_site_label": "Web p'anqaykipa maypi kasqan",
   "qy_site_new": "Manaraq ñawinchasqachu",

@@ -31,6 +31,12 @@ test("without a connection everything opens, waits, and arrives once even when t
   v.fresh(two.link.world!); v.f["follow"] = "scones"; v.act("follow"); assert.ok(two.link.world!.live.changes.at(-1)!.seq > 1, "numbers go on, never from the start"); await two.link.sync(); assert.ok(two.link.world!.live.followed(w.site).includes("scones"));
   assert.equal(device("Joel", "manager", keep).link.open(), null, "another person on this device never sees it"); assert.equal(keep.v, null);
 });
+test("a business too big to keep whole on a device: the work that waits is kept all the same, and the page list comes when asked", async () => {
+  const keep = store(), a = device("Keza", "staff", keep); await a.link.sync(); const w = a.link.world!; w.voice = Array.from({ length: 200_000 }, (_, i) => ({ word: `word number ${i}`, mine: 1, all: 2 })); a.net.on = false;
+  const v = view(w, a.link); v.f["follow"] = "crumpets"; v.act("follow"); assert.equal(await a.link.sync(), "offline"); assert.ok(keep.v!.length < 4_194_304); const b = device("Keza", "staff", keep), x = b.link.open()!; assert.equal(b.link.waits, 1); assert.deepEqual(x.voice, []);
+  assert.equal(await b.link.sync(), "fresh", "the lists come back by themselves"); assert.ok(b.link.world!.live.followed(x.site).includes("crumpets"));
+  const u = view(b.link.world!, b.link); u.act("wholelist"); assert.equal(u.note!.text, W["qy_moment"]); await b.link.sync(); assert.ok(b.link.world!.list!.includes("<urlset"));
+});
 test("work done while a round is on its way is never lost, and what the cloud refuses is said with its reason", async () => {
   const { link } = device("Joel", "manager"); await link.sync(); const v = view(link.world!, link), live = link.world!.live; v.f["follow"] = "bagels"; v.act("follow"); const going = link.sync(); v.f["follow"] = "pretzels"; v.act("follow"); assert.equal(await link.sync(), "waits"); assert.equal(await going, "fresh"); assert.ok(["bagels", "pretzels"].every((x) => link.world!.live.followed(link.world!.site).includes(x)));
   assert.notEqual(link.world!.live, live); link.world!.live.changes.push({ seq: ++link.world!.live.lastSeq, at: T(), kind: "counter", data: { site: link.world!.site, on: false }, state: "queued", why: null }); await link.sync(); v.fresh(link.world!); const h = v.draw(); assert.ok(h.includes(W["qy_not_taken"]!)); assert.ok(h.includes(W["qy_why_not_allowed"]!)); v.act("seen"); assert.ok(!v.draw().includes(W["qy_not_taken"]!));
