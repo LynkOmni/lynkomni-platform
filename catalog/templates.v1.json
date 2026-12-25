@@ -486,6 +486,9 @@
   },
   "flying": {
    "template": "list"
+  },
+  "property": {
+   "template": "list"
   }
  },
  "places": {

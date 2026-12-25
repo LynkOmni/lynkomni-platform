@@ -31,11 +31,11 @@ export interface LetCost { id: string; place: string; unit: string | null; kind:
 export interface LetPayout { id: string; place: string; owner: string; amount: number; by: string; ok: string | null; state: "prepared" | "sent" | "confirmed" | "failed"; day: string | null }
 export interface LetApply { id: string; unit: string; person: string; day: string; gave: Record<string, string>; screening: { state: "asked" | "answered"; answer: string; why: string } | null; state: "open" | "taken" | "refused" | "withdrawn"; reason: string; by: string | null; second: { asked: string; by: string | null } | null }
 
-const no = (why: string): LetRes => ({ ok: false, why }), DAY = 86_400_000;
+const letNo = (why: string): LetRes => ({ ok: false, why }), LET_DAY = 86_400_000;
 export const letMs = (d: string): number => Date.parse(`${d}T00:00:00Z`);
 export const letDayOk = (d: string): boolean => /^\d{4}-\d\d-\d\d$/.test(d) && !Number.isNaN(letMs(d)) && new Date(letMs(d)).toISOString().slice(0, 10) === d;
-export const letAdd = (d: string, n: number): string => new Date(letMs(d) + n * DAY).toISOString().slice(0, 10);
-export const letDays = (a: string, b: string): number => Math.round((letMs(b) - letMs(a)) / DAY);
+export const letAdd = (d: string, n: number): string => new Date(letMs(d) + n * LET_DAY).toISOString().slice(0, 10);
+export const letDays = (a: string, b: string): number => Math.round((letMs(b) - letMs(a)) / LET_DAY);
 /** The same day some months on; the last day of a shorter month when it has no such day. */
 export function letMonths(d: string, n: number): string {
   const [y, m, day] = d.split("-").map(Number) as [number, number, number], at = y * 12 + (m - 1) + n, ny = Math.floor(at / 12), nm = at - ny * 12;
@@ -50,8 +50,8 @@ export function letShare(amount: number, list: readonly LetShare[]): { owner: st
   for (const r of [...rows].sort((x, y) => y.left - x.left || x.i - y.i)) { if (more-- <= 0) break; r.amount++; }
   return rows.map((r) => ({ owner: r.owner, amount: r.amount === 0 ? 0 : sign * r.amount }));
 }
-const whole = (n: number, min = 1): boolean => Number.isSafeInteger(n) && n >= min;
-const has = (l: readonly string[], x: string): boolean => l.includes(x);
+const letWhole = (n: number, min = 1): boolean => Number.isSafeInteger(n) && n >= min;
+const letHas = (l: readonly string[], x: string): boolean => l.includes(x);
 
 /** The country's own rule for late fees, confirmed by its lawyer; unknown means none is charged. */
 export type LetLateRule = (country: string) => { max_bp: number } | null;
@@ -72,41 +72,41 @@ export class LiveProperty {
 
   // ---- places, units and owners ----
   addPlace(by: string, d: { name: string; kind: LetPlace["kind"]; currency: string; country: string; owners: LetShare[]; from: string; fee_bp?: number; keep?: number; cost_limit?: number }): LetRes {
-    if (!this.can(by, LR.places.set)) return no("not_allowed");
-    if (!d.name.trim() || !has(LR.places.kinds, d.kind)) return no("name");
-    if (!/^[A-Z]{3}$/.test(d.currency) || !/^[A-Z]{2}$/.test(d.country)) return no("currency");
-    if (!letDayOk(d.from)) return no("days");
-    const bad = this.sharesBad(d.owners); if (bad) return no(bad);
+    if (!this.can(by, LR.places.set)) return letNo("not_allowed");
+    if (!d.name.trim() || !letHas(LR.places.kinds, d.kind)) return letNo("name");
+    if (!/^[A-Z]{3}$/.test(d.currency) || !/^[A-Z]{2}$/.test(d.country)) return letNo("currency");
+    if (!letDayOk(d.from)) return letNo("days");
+    const bad = this.sharesBad(d.owners); if (bad) return letNo(bad);
     const fee = d.fee_bp ?? 0, keep = d.keep ?? 0, limit = d.cost_limit ?? 0;
-    if (!whole(fee, 0) || fee > 10_000 || !whole(keep, 0) || !whole(limit, 0)) return no("amount");
+    if (!letWhole(fee, 0) || fee > 10_000 || !letWhole(keep, 0) || !letWhole(limit, 0)) return letNo("amount");
     const id = this.next("p"); this.places.push({ id, name: d.name.trim(), kind: d.kind, currency: d.currency, country: d.country, shares: [{ from: d.from, list: structuredClone(d.owners) }], fee_bp: fee, keep, cost_limit: limit }); return { ok: true, id };
   }
   private sharesBad(l: readonly LetShare[]): string | null {
-    if (!l.length || l.some((s) => !s.owner.trim() || !whole(s.bp)) || new Set(l.map((s) => s.owner)).size !== l.length) return "owners";
+    if (!l.length || l.some((s) => !s.owner.trim() || !letWhole(s.bp)) || new Set(l.map((s) => s.owner)).size !== l.length) return "owners";
     return l.reduce((n, s) => n + s.bp, 0) === 10_000 ? null : "not_100";
   }
   /** New shares from a day on. An earlier share stays as it was, and money of days before keeps its own shares. */
   setShares(by: string, place: string, from: string, list: LetShare[]): LetRes {
-    const p = this.place(place); if (!this.can(by, LR.places.holders)) return no("not_allowed"); if (!p) return no("place"); if (!letDayOk(from) || from <= p.shares.at(-1)!.from) return no("days");
-    if (this.payouts.some((x) => x.place === place && x.day !== null && x.day >= from)) return no("already_paid_out");
-    const bad = this.sharesBad(list); if (bad) return no(bad); p.shares.push({ from, list: structuredClone(list) }); return { ok: true };
+    const p = this.place(place); if (!this.can(by, LR.places.holders)) return letNo("not_allowed"); if (!p) return letNo("place"); if (!letDayOk(from) || from <= p.shares.at(-1)!.from) return letNo("days");
+    if (this.payouts.some((x) => x.place === place && x.day !== null && x.day >= from)) return letNo("already_paid_out");
+    const bad = this.sharesBad(list); if (bad) return letNo(bad); p.shares.push({ from, list: structuredClone(list) }); return { ok: true };
   }
   sharesOn(p: LetPlace, day: string): readonly LetShare[] { return ([...p.shares].reverse().find((s) => s.from <= day) ?? p.shares[0]!).list; }
   addUnit(by: string, d: { place: string; name: string; kind: LetUnit["kind"]; area?: number; inside?: string }): LetRes {
-    if (!this.can(by, LR.places.set)) return no("not_allowed");
+    if (!this.can(by, LR.places.set)) return letNo("not_allowed");
     const p = this.place(d.place), up = d.inside ? this.unit(d.inside) : undefined;
-    if (!p) return no("place"); if (!d.name.trim() || !has(LR.places.unit_kinds, d.kind)) return no("name");
-    if (this.units.some((u) => u.place === d.place && u.name === d.name.trim())) return no("same_name");
-    if (d.inside && (!up || up.place !== d.place || up.inside || !has(LR.places.shared, d.kind))) return no("inside");
-    if (d.area !== undefined && !whole(d.area, 0)) return no("amount");
+    if (!p) return letNo("place"); if (!d.name.trim() || !letHas(LR.places.unit_kinds, d.kind)) return letNo("name");
+    if (this.units.some((u) => u.place === d.place && u.name === d.name.trim())) return letNo("same_name");
+    if (d.inside && (!up || up.place !== d.place || up.inside || !letHas(LR.places.shared, d.kind))) return letNo("inside");
+    if (d.area !== undefined && !letWhole(d.area, 0)) return letNo("amount");
     const id = this.next("u"); this.units.push({ id, place: d.place, name: d.name.trim(), kind: d.kind, area: d.area ?? 0, inside: d.inside ?? null, off: [] }); return { ok: true, id };
   }
   offUse(by: string, unit: string, reason: LetUnit["off"][number]["reason"], from: string, to: string | null = null): LetRes {
-    const u = this.unit(unit); if (!this.can(by, LR.places.off)) return no("not_allowed"); if (!u) return no("unit"); if (!has(LR.places.off_reasons, reason)) return no("reason");
-    if (!letDayOk(from) || (to !== null && (!letDayOk(to) || to < from))) return no("days");
-    if (this.holding(unit, from, to).length) return no("let"); u.off.push({ from, to, reason }); return { ok: true };
+    const u = this.unit(unit); if (!this.can(by, LR.places.off)) return letNo("not_allowed"); if (!u) return letNo("unit"); if (!letHas(LR.places.off_reasons, reason)) return letNo("reason");
+    if (!letDayOk(from) || (to !== null && (!letDayOk(to) || to < from))) return letNo("days");
+    if (this.holding(unit, from, to).length) return letNo("let"); u.off.push({ from, to, reason }); return { ok: true };
   }
-  backInUse(by: string, unit: string, day: string): LetRes { const o = this.unit(unit)?.off.find((x) => x.from <= day && (x.to === null || x.to >= day)); if (!this.can(by, LR.places.off)) return no("not_allowed"); if (!o || !letDayOk(day)) return no("in_use"); o.to = letAdd(day, -1); return { ok: true }; }
+  backInUse(by: string, unit: string, day: string): LetRes { const o = this.unit(unit)?.off.find((x) => x.from <= day && (x.to === null || x.to >= day)); if (!this.can(by, LR.places.off)) return letNo("not_allowed"); if (!o || !letDayOk(day)) return letNo("in_use"); o.to = letAdd(day, -1); return { ok: true }; }
 
   // ---- agreements ----
   /** The last day an agreement holds the unit; null when it goes on. */
@@ -121,64 +121,64 @@ export class LiveProperty {
   }
   private termsBad(d: LetTerms): string | null {
     if (!this.unit(d.unit)) return "unit"; if (!d.tenants.length || new Set(d.tenants).size !== d.tenants.length || d.tenants.some((t) => !t.trim())) return "tenants";
-    if (!has(LR.lease.kinds, d.kind) || !(d.every in LR.lease.every)) return "kind"; if (!letDayOk(d.from) || (d.to !== null && (!letDayOk(d.to) || d.to < d.from))) return "days";
-    if (!whole(d.rent, 0) || !whole(d.deposit, 0) || d.extras.some((x) => !whole(x.amount) || !x.name.trim() || !has(LR.rent.kinds, x.kind) || x.kind === "rent" || x.kind === "late")) return "amount";
-    if (!whole(d.due_in, 0) || d.due_in > LR.lease.due_days[1] || !whole(d.notice_days, 0)) return "due";
-    if (d.steps.some((s, i) => !letDayOk(s.from) || s.from <= d.from || !whole(s.rent, 0) || (i > 0 && s.from <= d.steps[i - 1]!.from))) return "steps";
-    if (d.free.some((f) => !letDayOk(f.from) || !letDayOk(f.to) || f.to < f.from || !whole(f.bp) || f.bp > 10_000)) return "free";
-    if (d.late && ((d.late.amount === null) === (d.late.bp === null) || !whole(d.late.after_days, 0) || !whole(d.late.amount ?? d.late.bp ?? 0))) return "late";
+    if (!letHas(LR.lease.kinds, d.kind) || !(d.every in LR.lease.every)) return "kind"; if (!letDayOk(d.from) || (d.to !== null && (!letDayOk(d.to) || d.to < d.from))) return "days";
+    if (!letWhole(d.rent, 0) || !letWhole(d.deposit, 0) || d.extras.some((x) => !letWhole(x.amount) || !x.name.trim() || !letHas(LR.rent.kinds, x.kind) || x.kind === "rent" || x.kind === "late")) return "amount";
+    if (!letWhole(d.due_in, 0) || d.due_in > LR.lease.due_days[1] || !letWhole(d.notice_days, 0)) return "due";
+    if (d.steps.some((s, i) => !letDayOk(s.from) || s.from <= d.from || !letWhole(s.rent, 0) || (i > 0 && s.from <= d.steps[i - 1]!.from))) return "steps";
+    if (d.free.some((f) => !letDayOk(f.from) || !letDayOk(f.to) || f.to < f.from || !letWhole(f.bp) || f.bp > 10_000)) return "free";
+    if (d.late && ((d.late.amount === null) === (d.late.bp === null) || !letWhole(d.late.after_days, 0) || !letWhole(d.late.amount ?? d.late.bp ?? 0))) return "late";
     return null;
   }
   write(by: string, d: LetTerms): LetRes {
-    if (!this.can(by, LR.lease.set)) return no("not_allowed"); const bad = this.termsBad(d); if (bad) return no(bad); if (this.clash(d.unit, d.from, d.to)) return no("taken");
+    if (!this.can(by, LR.lease.set)) return letNo("not_allowed"); const bad = this.termsBad(d); if (bad) return letNo(bad); if (this.clash(d.unit, d.from, d.to)) return letNo("taken");
     const id = this.next("l"); this.leases.push({ ...structuredClone(d), id, by, ok: null, signed: {}, rises: [], pages: [], notice: null }); return { ok: true, id };
   }
   private clash(unit: string, from: string, to: string | null, not = ""): boolean { return this.holding(unit, from, to, not).length > 0 || this.unit(unit)!.off.some((o) => (to === null || o.from <= to) && (o.to === null || o.to >= from)); }
   /** What a tenant signs: a fingerprint of every word and figure of the agreement. */
   hash(l: LetLease): string { const { unit, tenants, kind, from, to, rent, every, align, due_in, extras, steps, free, deposit, notice_days, rise, late, words } = l; return shaHex(sha256(shaUtf8(JSON.stringify([unit, tenants, kind, from, to, rent, every, align, due_in, extras, steps, free, deposit, notice_days, rise, late, words])))); }
-  agree(id: string, by: string): LetRes { const l = this.lease(id); if (!this.can(by, LR.lease.approve)) return no("not_allowed"); if (!l || l.ok) return no("nothing_waiting"); if (l.by === by) return no("own_work"); if (this.clash(l.unit, l.from, l.to, l.id)) return no("taken"); l.ok = by; return { ok: true }; }
-  sign(id: string, tenant: string, seen: string): LetRes { const l = this.lease(id); if (!l || !l.ok) return no("nothing_waiting"); if (!l.tenants.includes(tenant)) return no("not_allowed"); if (seen !== this.hash(l)) return no("changed"); l.signed[tenant] = this.today(); return { ok: true }; }
+  agree(id: string, by: string): LetRes { const l = this.lease(id); if (!this.can(by, LR.lease.approve)) return letNo("not_allowed"); if (!l || l.ok) return letNo("nothing_waiting"); if (l.by === by) return letNo("own_work"); if (this.clash(l.unit, l.from, l.to, l.id)) return letNo("taken"); l.ok = by; return { ok: true }; }
+  sign(id: string, tenant: string, seen: string): LetRes { const l = this.lease(id); if (!l || !l.ok) return letNo("nothing_waiting"); if (!l.tenants.includes(tenant)) return letNo("not_allowed"); if (seen !== this.hash(l)) return letNo("changed"); l.signed[tenant] = this.today(); return { ok: true }; }
   /** Taken back before everybody signed; the unit is free again. */
-  drop(id: string, by: string): LetRes { const l = this.lease(id); if (!this.can(by, LR.lease.approve)) return no("not_allowed"); if (!l || this.signedAll(l)) return no("signed"); this.leases = this.leases.filter((x) => x !== l); return { ok: true }; }
+  drop(id: string, by: string): LetRes { const l = this.lease(id); if (!this.can(by, LR.lease.approve)) return letNo("not_allowed"); if (!l || this.signedAll(l)) return letNo("signed"); this.leases = this.leases.filter((x) => x !== l); return { ok: true }; }
   /** A change to a signed agreement: a new page with a new last day, a new rent, or both, signed like the first one. */
   addPage(by: string, id: string, d: { from: string; rent?: number; to?: string; words: string }): LetRes {
-    const l = this.lease(id); if (!this.can(by, LR.lease.set)) return no("not_allowed"); if (!l || !this.signedAll(l)) return no("not_signed");
-    if (!d.words.trim() || (d.rent === undefined && d.to === undefined)) return no("words"); if (d.rent !== undefined && !whole(d.rent, 0)) return no("amount");
-    if (!letDayOk(d.from) || d.from < l.from || (d.to !== undefined && (!letDayOk(d.to) || d.to < d.from))) return no("days"); if (l.pages.some((p) => !this.pageDone(l, p))) return no("one_at_a_time");
-    if (d.rent !== undefined && this.bills.some((b) => b.lease === id && b.kind === "rent" && b.to >= d.from)) return no("already_billed");
-    if (d.to !== undefined && this.clash(l.unit, d.from, d.to, id)) return no("taken");
+    const l = this.lease(id); if (!this.can(by, LR.lease.set)) return letNo("not_allowed"); if (!l || !this.signedAll(l)) return letNo("not_signed");
+    if (!d.words.trim() || (d.rent === undefined && d.to === undefined)) return letNo("words"); if (d.rent !== undefined && !letWhole(d.rent, 0)) return letNo("amount");
+    if (!letDayOk(d.from) || d.from < l.from || (d.to !== undefined && (!letDayOk(d.to) || d.to < d.from))) return letNo("days"); if (l.pages.some((p) => !this.pageDone(l, p))) return letNo("one_at_a_time");
+    if (d.rent !== undefined && this.bills.some((b) => b.lease === id && b.kind === "rent" && b.to >= d.from)) return letNo("already_billed");
+    if (d.to !== undefined && this.clash(l.unit, d.from, d.to, id)) return letNo("taken");
     l.pages.push({ from: d.from, rent: d.rent ?? null, to: d.to ?? null, words: d.words.trim(), by, ok: null, signed: {} }); return { ok: true, id: String(l.pages.length - 1) };
   }
   pageHash(l: LetLease, at: number): string { const p = l.pages[at]!; return shaHex(sha256(shaUtf8(JSON.stringify([this.hash(l), at, p.from, p.rent, p.to, p.words])))); }
-  agreePage(id: string, at: number, by: string): LetRes { const p = this.lease(id)?.pages[at]; if (!this.can(by, LR.lease.approve)) return no("not_allowed"); if (!p || p.ok) return no("nothing_waiting"); if (p.by === by) return no("own_work"); p.ok = by; return { ok: true }; }
-  signPage(id: string, at: number, tenant: string, seen: string): LetRes { const l = this.lease(id), p = l?.pages[at]; if (!l || !p?.ok) return no("nothing_waiting"); if (!l.tenants.includes(tenant)) return no("not_allowed"); if (seen !== this.pageHash(l, at)) return no("changed"); p.signed[tenant] = this.today(); return { ok: true }; }
+  agreePage(id: string, at: number, by: string): LetRes { const p = this.lease(id)?.pages[at]; if (!this.can(by, LR.lease.approve)) return letNo("not_allowed"); if (!p || p.ok) return letNo("nothing_waiting"); if (p.by === by) return letNo("own_work"); p.ok = by; return { ok: true }; }
+  signPage(id: string, at: number, tenant: string, seen: string): LetRes { const l = this.lease(id), p = l?.pages[at]; if (!l || !p?.ok) return letNo("nothing_waiting"); if (!l.tenants.includes(tenant)) return letNo("not_allowed"); if (seen !== this.pageHash(l, at)) return letNo("changed"); p.signed[tenant] = this.today(); return { ok: true }; }
 
   /** A rent rise by the agreement's own words. An index rise is worked from two typed figures and their source. */
   prepareRise(by: string, id: string, d: { from: string; kind: LetRise["kind"]; amount?: number; bp?: number; index?: { was: number; is: number; source: string } }): LetRes {
-    const l = this.lease(id); if (!this.can(by, LR.lease.set)) return no("not_allowed"); if (!l || !this.signedAll(l)) return no("not_signed");
-    if (!l.rise || !l.rise.kinds.includes(d.kind)) return no("not_in_agreement"); if (!letDayOk(d.from) || d.from <= l.from) return no("days");
-    const before = [l.from, ...l.rises.filter((r) => r.ok).map((r) => r.from)].sort().at(-1)!; if (d.from < letMonths(before, l.rise.months_between)) return no("too_soon");
-    if (l.rises.some((r) => !r.ok || r.from >= d.from)) return no("one_at_a_time");
-    if (this.bills.some((b) => b.lease === id && b.kind === "rent" && b.to >= d.from)) return no("already_billed");
+    const l = this.lease(id); if (!this.can(by, LR.lease.set)) return letNo("not_allowed"); if (!l || !this.signedAll(l)) return letNo("not_signed");
+    if (!l.rise || !l.rise.kinds.includes(d.kind)) return letNo("not_in_agreement"); if (!letDayOk(d.from) || d.from <= l.from) return letNo("days");
+    const before = [l.from, ...l.rises.filter((r) => r.ok).map((r) => r.from)].sort().at(-1)!; if (d.from < letMonths(before, l.rise.months_between)) return letNo("too_soon");
+    if (l.rises.some((r) => !r.ok || r.from >= d.from)) return letNo("one_at_a_time");
+    if (this.bills.some((b) => b.lease === id && b.kind === "rent" && b.to >= d.from)) return letNo("already_billed");
     const now = this.rentOn(l, d.from); let rent: number, source = "";
-    if (d.kind === "amount") { if (!whole(d.amount ?? 0)) return no("amount"); rent = now + d.amount!; }
-    else if (d.kind === "percent") { if (!whole(d.bp ?? 0)) return no("amount"); rent = letRound(BigInt(now) * BigInt(10_000 + d.bp!), 10_000n); }
-    else { const x = d.index; if (!x || !whole(x.was) || !whole(x.is) || !x.source.trim()) return no("source"); if (x.is <= x.was) return no("no_rise"); rent = letRound(BigInt(now) * BigInt(x.is), BigInt(x.was)); source = x.source.trim(); }
+    if (d.kind === "amount") { if (!letWhole(d.amount ?? 0)) return letNo("amount"); rent = now + d.amount!; }
+    else if (d.kind === "percent") { if (!letWhole(d.bp ?? 0)) return letNo("amount"); rent = letRound(BigInt(now) * BigInt(10_000 + d.bp!), 10_000n); }
+    else { const x = d.index; if (!x || !letWhole(x.was) || !letWhole(x.is) || !x.source.trim()) return letNo("source"); if (x.is <= x.was) return letNo("no_rise"); rent = letRound(BigInt(now) * BigInt(x.is), BigInt(x.was)); source = x.source.trim(); }
     if (l.rise.cap_bp !== null) rent = Math.min(rent, letRound(BigInt(now) * BigInt(10_000 + l.rise.cap_bp), 10_000n));
     const rid = this.next("r"); l.rises.push({ id: rid, from: d.from, rent, kind: d.kind, source, by, ok: null, told: null }); return { ok: true, id: rid };
   }
   /** Approved by someone else and told on that day; it counts only when that is early enough. */
   approveRise(id: string, rise: string, by: string): LetRes {
-    const l = this.lease(id), r = l?.rises.find((x) => x.id === rise); if (!this.can(by, LR.lease.approve)) return no("not_allowed"); if (!l || !r || r.ok) return no("nothing_waiting"); if (r.by === by) return no("own_work");
-    if (letDays(this.today(), r.from) < l.rise!.told_days) return no("told_too_late"); r.ok = by; r.told = this.today(); return { ok: true };
+    const l = this.lease(id), r = l?.rises.find((x) => x.id === rise); if (!this.can(by, LR.lease.approve)) return letNo("not_allowed"); if (!l || !r || r.ok) return letNo("nothing_waiting"); if (r.by === by) return letNo("own_work");
+    if (letDays(this.today(), r.from) < l.rise!.told_days) return letNo("told_too_late"); r.ok = by; r.told = this.today(); return { ok: true };
   }
-  dropRise(id: string, rise: string, by: string): LetRes { const l = this.lease(id), r = l?.rises.find((x) => x.id === rise); if (!this.can(by, LR.lease.set)) return no("not_allowed"); if (!l || !r || r.ok) return no("nothing_waiting"); l.rises = l.rises.filter((x) => x !== r); return { ok: true }; }
+  dropRise(id: string, rise: string, by: string): LetRes { const l = this.lease(id), r = l?.rises.find((x) => x.id === rise); if (!this.can(by, LR.lease.set)) return letNo("not_allowed"); if (!l || !r || r.ok) return letNo("nothing_waiting"); l.rises = l.rises.filter((x) => x !== r); return { ok: true }; }
   /** Written down only: whoever gives notice does it under their own law. What was billed after the last day is taken off. */
   notice(id: string, side: "tenant" | "landlord", by: string, day: string, last: string): LetRes {
-    const l = this.lease(id); if (!l || this.state(l, day) === "ended" || !this.signedAll(l)) return no("not_signed"); if (side === "tenant" ? !l.tenants.includes(by) && !this.can(by, LR.lease.set) : !this.can(by, LR.lease.approve)) return no("not_allowed");
-    if (l.notice) return no("already"); if (!letDayOk(day) || !letDayOk(last) || letDays(day, last) < l.notice_days) return no("notice_days"); const e = this.ends(l); if (e !== null && last > e) return no("days");
+    const l = this.lease(id); if (!l || this.state(l, day) === "ended" || !this.signedAll(l)) return letNo("not_signed"); if (side === "tenant" ? !l.tenants.includes(by) && !this.can(by, LR.lease.set) : !this.can(by, LR.lease.approve)) return letNo("not_allowed");
+    if (l.notice) return letNo("already"); if (!letDayOk(day) || !letDayOk(last) || letDays(day, last) < l.notice_days) return letNo("notice_days"); const e = this.ends(l); if (e !== null && last > e) return letNo("days");
     l.notice = { by: side, day, last };
-    for (const b of this.bills.filter((x) => x.lease === id && x.to > last && has(["rent", ...l.extras.map((e2) => e2.kind)], x.kind))) b.off = b.amount - (b.from > last ? 0 : b.kind === "rent" ? this.rentFor(l, b.from, last) : this.extraFor(l, l.extras.find((x) => x.kind === b.kind && x.name === b.name)!, b.from, last));
+    for (const b of this.bills.filter((x) => x.lease === id && x.to > last && letHas(["rent", ...l.extras.map((e2) => e2.kind)], x.kind))) b.off = b.amount - (b.from > last ? 0 : b.kind === "rent" ? this.rentFor(l, b.from, last) : this.extraFor(l, l.extras.find((x) => x.kind === b.kind && x.name === b.name)!, b.from, last));
     this.replace(l); return { ok: true };
   }
 
@@ -202,7 +202,7 @@ export class LiveProperty {
   extraFor(l: LetLease, x: LetExtra, from: string, to: string): number { const p = this.period(l, from); return letRound(BigInt(x.amount) * BigInt(letDays(from, to) + 1), BigInt(letDays(p.from, p.to) + 1)); }
   /** Bills every period that has begun by a day, once each, for every running agreement. */
   billAll(by: string, upTo = this.today()): LetRes & { made: string[] } {
-    const made: string[] = []; if (!this.can(by, LR.rent.set)) return { ...no("not_allowed"), made }; if (!letDayOk(upTo)) return { ...no("days"), made };
+    const made: string[] = []; if (!this.can(by, LR.rent.set)) return { ...letNo("not_allowed"), made }; if (!letDayOk(upTo)) return { ...letNo("days"), made };
     for (const l of this.leases) {
       if (!this.signedAll(l)) continue; const end = this.ends(l);
       for (let d = l.from; d <= upTo && (end === null || d <= end); ) {
@@ -217,8 +217,8 @@ export class LiveProperty {
   private put(lease: string, kind: LetKind, name: string, from: string, to: string, due: string, amount: number, key: string): string { const id = this.next("b"); this.bills.push({ id, key, lease, kind, name, from, to, due, amount, off: 0 }); return id; }
   /** One more thing to pay, such as water read from a meter. The reference keeps the same thing from being charged twice. */
   charge(by: string, lease: string, d: { kind: LetKind; name: string; amount: number; due: string; ref: string }): LetRes {
-    const l = this.lease(lease); if (!this.can(by, LR.rent.set)) return no("not_allowed"); if (!l || !this.signedAll(l)) return no("not_signed"); if (!has(LR.rent.kinds, d.kind) || d.kind === "rent" || d.kind === "late" || !d.name.trim() || !d.ref.trim()) return no("name");
-    if (!whole(d.amount)) return no("amount"); if (!letDayOk(d.due)) return no("days"); const key = `${lease}|${d.kind}|${d.ref.trim()}`; if (this.bills.some((b) => b.key === key)) return no("already_billed");
+    const l = this.lease(lease); if (!this.can(by, LR.rent.set)) return letNo("not_allowed"); if (!l || !this.signedAll(l)) return letNo("not_signed"); if (!letHas(LR.rent.kinds, d.kind) || d.kind === "rent" || d.kind === "late" || !d.name.trim() || !d.ref.trim()) return letNo("name");
+    if (!letWhole(d.amount)) return letNo("amount"); if (!letDayOk(d.due)) return letNo("days"); const key = `${lease}|${d.kind}|${d.ref.trim()}`; if (this.bills.some((b) => b.key === key)) return letNo("already_billed");
     const id = this.put(lease, d.kind, d.name.trim(), this.today(), this.today(), d.due, d.amount, key); this.settle(lease); return { ok: true, id };
   }
   paidOn(bill: string): number { return this.pays.filter((p) => p.state === "confirmed").reduce((n, p) => n + p.put.filter((x) => x.bill === bill).reduce((m, x) => m + x.amount, 0), 0); }
@@ -227,12 +227,12 @@ export class LiveProperty {
   /** What was paid and is not yet used: the tenant's own money. */
   credit(lease: string): number { return this.pays.filter((p) => p.lease === lease && p.state === "confirmed").reduce((n, p) => n + p.amount - p.put.reduce((m, x) => m + x.amount, 0), 0); }
   pay(by: string, lease: string, amount: number, way: LetWay, bill: string | null = null): LetRes {
-    const l = this.lease(lease); if (!l) return no("not_signed"); if (!has(LR.rent.ways, way) || !whole(amount)) return no("amount"); if (way === "cash" ? !this.can(by, LR.rent.take) : !l.tenants.includes(by) && !this.can(by, LR.rent.set)) return no("not_allowed");
-    if (bill !== null && !this.bills.some((b) => b.id === bill && b.lease === lease && this.open(b) > 0)) return no("bill");
+    const l = this.lease(lease); if (!l) return letNo("not_signed"); if (!letHas(LR.rent.ways, way) || !letWhole(amount)) return letNo("amount"); if (way === "cash" ? !this.can(by, LR.rent.take) : !l.tenants.includes(by) && !this.can(by, LR.rent.set)) return letNo("not_allowed");
+    if (bill !== null && !this.bills.some((b) => b.id === bill && b.lease === lease && this.open(b) > 0)) return letNo("bill");
     const id = this.next("y"); this.pays.push({ id, lease, amount, way, state: way === "cash" ? "confirmed" : "sent", day: this.today(), by, bill, put: [] }); if (way === "cash") this.settle(lease); return { ok: true, id };
   }
   /** The provider's answer, written by the cloud alone. The same answer again changes nothing. */
-  answer(id: string, paid: boolean, day = this.today()): LetRes { const p = this.pays.find((x) => x.id === id); if (!p || p.way === "cash") return no("bill"); if (p.state !== "sent") return { ok: true }; p.state = paid ? "confirmed" : "failed"; p.day = day; if (paid) this.settle(p.lease); return { ok: true }; }
+  answer(id: string, paid: boolean, day = this.today()): LetRes { const p = this.pays.find((x) => x.id === id); if (!p || p.way === "cash") return letNo("bill"); if (p.state !== "sent") return { ok: true }; p.state = paid ? "confirmed" : "failed"; p.day = day; if (paid) this.settle(p.lease); return { ok: true }; }
   private settle(lease: string): void {
     for (const p of this.pays.filter((x) => x.lease === lease && x.state === "confirmed")) {
       let left = p.amount - p.put.reduce((n, x) => n + x.amount, 0); if (left <= 0) continue;
@@ -258,7 +258,7 @@ export class LiveProperty {
     return out;
   }
   lateFees(by: string, day = this.today()): LetRes & { made: string[]; skipped: { lease: string; why: string }[] } {
-    const made: string[] = [], skipped: { lease: string; why: string }[] = []; if (!this.can(by, LR.rent.set)) return { ...no("not_allowed"), made, skipped };
+    const made: string[] = [], skipped: { lease: string; why: string }[] = []; if (!this.can(by, LR.rent.set)) return { ...letNo("not_allowed"), made, skipped };
     for (const l of this.leases) {
       if (!l.late) continue; const late = this.bills.filter((b) => b.lease === l.id && b.kind !== "late" && this.open(b) > 0 && letDays(b.due, day) > l.late!.after_days && !this.bills.some((x) => x.key === `${l.id}|late|${b.id}`)); if (!late.length) continue;
       const rule = this.late(this.placeOf(l).country); if (!rule) { skipped.push({ lease: l.id, why: "country_not_confirmed" }); continue; } if (this.planOk(l.id, day)) { skipped.push({ lease: l.id, why: "plan_kept" }); continue; }
@@ -267,12 +267,12 @@ export class LiveProperty {
     }
     return { ok: true, made, skipped };
   }
-  askLetGo(by: string, bill: string, reason: string): LetRes { const b = this.bills.find((x) => x.id === bill); if (!this.can(by, LR.rent.set)) return no("not_allowed"); if (!b || b.kind !== "late" || this.open(b) <= 0 || this.letGo.some((x) => x.bill === bill)) return no("bill"); if (!reason.trim()) return no("reason"); this.letGo.push({ bill, reason: reason.trim(), by, ok: null }); return { ok: true }; }
-  letItGo(bill: string, by: string): LetRes { const g = this.letGo.find((x) => x.bill === bill && !x.ok), b = this.bills.find((x) => x.id === bill); if (!this.can(by, LR.rent.approve)) return no("not_allowed"); if (!g || !b) return no("nothing_waiting"); if (g.by === by) return no("own_work"); g.ok = by; b.off += this.open(b); return { ok: true }; }
+  askLetGo(by: string, bill: string, reason: string): LetRes { const b = this.bills.find((x) => x.id === bill); if (!this.can(by, LR.rent.set)) return letNo("not_allowed"); if (!b || b.kind !== "late" || this.open(b) <= 0 || this.letGo.some((x) => x.bill === bill)) return letNo("bill"); if (!reason.trim()) return letNo("reason"); this.letGo.push({ bill, reason: reason.trim(), by, ok: null }); return { ok: true }; }
+  letItGo(bill: string, by: string): LetRes { const g = this.letGo.find((x) => x.bill === bill && !x.ok), b = this.bills.find((x) => x.id === bill); if (!this.can(by, LR.rent.approve)) return letNo("not_allowed"); if (!g || !b) return letNo("nothing_waiting"); if (g.by === by) return letNo("own_work"); g.ok = by; b.off += this.open(b); return { ok: true }; }
   /** What is owed today paid in parts that add up exactly. While the parts are kept, no late fee is added. */
   plan(by: string, lease: string, n: number, first: string): LetRes {
-    const o = this.owed(lease); if (!this.can(by, LR.rent.set)) return no("not_allowed"); if (!Number.isSafeInteger(n) || n < LR.rent.plan_parts[0] || n > LR.rent.plan_parts[1]) return no("parts"); if (o < n) return no("nothing_owed"); if (!letDayOk(first) || first < this.today()) return no("days");
-    if (this.planOk(lease, this.today())) return no("already"); const base = Math.floor(o / n), more = o - base * n;
+    const o = this.owed(lease); if (!this.can(by, LR.rent.set)) return letNo("not_allowed"); if (!Number.isSafeInteger(n) || n < LR.rent.plan_parts[0] || n > LR.rent.plan_parts[1]) return letNo("parts"); if (o < n) return letNo("nothing_owed"); if (!letDayOk(first) || first < this.today()) return letNo("days");
+    if (this.planOk(lease, this.today())) return letNo("already"); const base = Math.floor(o / n), more = o - base * n;
     const id = this.next("n"); this.plans.push({ id, lease, from: this.today(), by, parts: Array.from({ length: n }, (_, i) => ({ due: letMonths(first, i), amount: base + (i < more ? 1 : 0) })) }); return { ok: true, id };
   }
   /** Is there a plan, and was every part due by a day paid. */
@@ -282,29 +282,29 @@ export class LiveProperty {
   }
 
   // ---- deposits ----
-  takeDeposit(by: string, lease: string, amount: number, held: LetDeposit["held"], ref: string): LetRes { const l = this.lease(lease); if (!this.can(by, LR.deposit.take)) return no("not_allowed"); if (!l || !this.signedAll(l)) return no("not_signed"); if (!has(LR.deposit.held, held) || !ref.trim()) return no("where"); if (amount !== l.deposit || !whole(amount)) return no("amount"); if (this.deposits.some((d) => d.lease === lease)) return no("already"); this.deposits.push({ lease, amount, held, ref: ref.trim(), day: this.today(), less: [], back: [] }); return { ok: true }; }
+  takeDeposit(by: string, lease: string, amount: number, held: LetDeposit["held"], ref: string): LetRes { const l = this.lease(lease); if (!this.can(by, LR.deposit.take)) return letNo("not_allowed"); if (!l || !this.signedAll(l)) return letNo("not_signed"); if (!letHas(LR.deposit.held, held) || !ref.trim()) return letNo("where"); if (amount !== l.deposit || !letWhole(amount)) return letNo("amount"); if (this.deposits.some((d) => d.lease === lease)) return letNo("already"); this.deposits.push({ lease, amount, held, ref: ref.trim(), day: this.today(), less: [], back: [] }); return { ok: true }; }
   keepBack(by: string, lease: string, d: { reason: LetLess["reason"]; amount: number; was: string; is: string }): LetRes {
-    const x = this.deposits.find((y) => y.lease === lease), l = this.lease(lease); if (!this.can(by, LR.deposit.take)) return no("not_allowed"); if (!x || !l) return no("no_deposit"); if (this.state(l) !== "ended") return no("not_ended");
-    if (!has(LR.deposit.reasons, d.reason) || !d.was.trim() || !d.is.trim()) return no("reason"); if (!whole(d.amount)) return no("amount"); if (x.less.reduce((n, y) => n + y.amount, 0) + d.amount > x.amount - x.back.reduce((n, y) => n + y.amount, 0)) return no("more_than_deposit");
+    const x = this.deposits.find((y) => y.lease === lease), l = this.lease(lease); if (!this.can(by, LR.deposit.take)) return letNo("not_allowed"); if (!x || !l) return letNo("no_deposit"); if (this.state(l) !== "ended") return letNo("not_ended");
+    if (!letHas(LR.deposit.reasons, d.reason) || !d.was.trim() || !d.is.trim()) return letNo("reason"); if (!letWhole(d.amount)) return letNo("amount"); if (x.less.reduce((n, y) => n + y.amount, 0) + d.amount > x.amount - x.back.reduce((n, y) => n + y.amount, 0)) return letNo("more_than_deposit");
     x.less.push({ reason: d.reason, amount: d.amount, was: d.was.trim(), is: d.is.trim(), by, ok: null, says: null, settled: false }); return { ok: true, id: String(x.less.length - 1) };
   }
-  okKeep(lease: string, at: number, by: string): LetRes { const x = this.deposits.find((y) => y.lease === lease)?.less[at]; if (!this.can(by, LR.deposit.approve)) return no("not_allowed"); if (!x || x.ok) return no("nothing_waiting"); if (x.by === by) return no("own_work"); x.ok = by; return { ok: true }; }
-  noKeep(lease: string, at: number, by: string): LetRes { const d = this.deposits.find((y) => y.lease === lease), x = d?.less[at]; if (!this.can(by, LR.deposit.approve)) return no("not_allowed"); if (!d || !x || x.settled || x.says === "agree") return no("nothing_waiting"); x.amount = 0; x.settled = true; return { ok: true }; }
-  says(lease: string, at: number, tenant: string, agree: boolean): LetRes { const x = this.deposits.find((y) => y.lease === lease)?.less[at]; if (!this.lease(lease)?.tenants.includes(tenant)) return no("not_allowed"); if (!x?.ok || x.says) return no("nothing_waiting"); x.says = agree ? "agree" : "disagree"; x.settled = agree; return { ok: true }; }
+  okKeep(lease: string, at: number, by: string): LetRes { const x = this.deposits.find((y) => y.lease === lease)?.less[at]; if (!this.can(by, LR.deposit.approve)) return letNo("not_allowed"); if (!x || x.ok) return letNo("nothing_waiting"); if (x.by === by) return letNo("own_work"); x.ok = by; return { ok: true }; }
+  noKeep(lease: string, at: number, by: string): LetRes { const d = this.deposits.find((y) => y.lease === lease), x = d?.less[at]; if (!this.can(by, LR.deposit.approve)) return letNo("not_allowed"); if (!d || !x || x.settled || x.says === "agree") return letNo("nothing_waiting"); x.amount = 0; x.settled = true; return { ok: true }; }
+  says(lease: string, at: number, tenant: string, agree: boolean): LetRes { const x = this.deposits.find((y) => y.lease === lease)?.less[at]; if (!this.lease(lease)?.tenants.includes(tenant)) return letNo("not_allowed"); if (!x?.ok || x.says) return letNo("nothing_waiting"); x.says = agree ? "agree" : "disagree"; x.settled = agree; return { ok: true }; }
   /** The scheme or the two sides settled a line nobody agreed on, with what was decided. */
-  decided(lease: string, at: number, by: string, amount: number): LetRes { const x = this.deposits.find((y) => y.lease === lease)?.less[at]; if (!this.can(by, LR.deposit.approve)) return no("not_allowed"); if (!x || x.says !== "disagree" || x.settled) return no("nothing_waiting"); if (!whole(amount, 0) || amount > x.amount) return no("amount"); x.amount = amount; x.settled = true; return { ok: true }; }
+  decided(lease: string, at: number, by: string, amount: number): LetRes { const x = this.deposits.find((y) => y.lease === lease)?.less[at]; if (!this.can(by, LR.deposit.approve)) return letNo("not_allowed"); if (!x || x.says !== "disagree" || x.settled) return letNo("nothing_waiting"); if (!letWhole(amount, 0) || amount > x.amount) return letNo("amount"); x.amount = amount; x.settled = true; return { ok: true }; }
   /** What goes back now: everything no line stands against. */
   toGiveBack(lease: string): number { const x = this.deposits.find((y) => y.lease === lease), l = this.lease(lease); return !x || !l || this.state(l) !== "ended" ? 0 : x.amount - x.less.reduce((n, y) => n + y.amount, 0) - x.back.reduce((n, y) => n + y.amount, 0); }
-  giveBack(by: string, lease: string): LetRes { const a = this.toGiveBack(lease); if (!this.can(by, LR.deposit.approve)) return no("not_allowed"); if (a <= 0) return no("nothing_waiting"); this.deposits.find((y) => y.lease === lease)!.back.push({ amount: a, day: this.today() }); return { ok: true }; }
+  giveBack(by: string, lease: string): LetRes { const a = this.toGiveBack(lease); if (!this.can(by, LR.deposit.approve)) return letNo("not_allowed"); if (a <= 0) return letNo("nothing_waiting"); this.deposits.find((y) => y.lease === lease)!.back.push({ amount: a, day: this.today() }); return { ok: true }; }
 
   // ---- costs and owners ----
   cost(by: string, d: { place: string; unit?: string; kind: LetCost["kind"]; what: string; amount: number; day: string }): LetRes {
-    const p = this.place(d.place); if (!this.can(by, LR.owners.set)) return no("not_allowed"); if (!p || (d.unit && this.unit(d.unit)?.place !== d.place)) return no("place"); if (!has(LR.owners.costs, d.kind) || !d.what.trim()) return no("what"); if (!whole(d.amount)) return no("amount"); if (!letDayOk(d.day)) return no("days");
+    const p = this.place(d.place); if (!this.can(by, LR.owners.set)) return letNo("not_allowed"); if (!p || (d.unit && this.unit(d.unit)?.place !== d.place)) return letNo("place"); if (!letHas(LR.owners.costs, d.kind) || !d.what.trim()) return letNo("what"); if (!letWhole(d.amount)) return letNo("amount"); if (!letDayOk(d.day)) return letNo("days");
     const id = this.next("c"); this.costs.push({ id, place: d.place, unit: d.unit ?? null, kind: d.kind, what: d.what.trim(), amount: d.amount, day: d.day, by, ok: d.amount <= p.cost_limit ? by : null, rebill: null }); return { ok: true, id };
   }
-  okCost(id: string, by: string): LetRes { const c = this.costs.find((x) => x.id === id); if (!this.can(by, LR.owners.approve)) return no("not_allowed"); if (!c || c.ok) return no("nothing_waiting"); if (c.by === by) return no("own_work"); c.ok = by; return { ok: true }; }
+  okCost(id: string, by: string): LetRes { const c = this.costs.find((x) => x.id === id); if (!this.can(by, LR.owners.approve)) return letNo("not_allowed"); if (!c || c.ok) return letNo("nothing_waiting"); if (c.by === by) return letNo("own_work"); c.ok = by; return { ok: true }; }
   /** A cost the tenant pays by the agreement, charged on once. */
-  rebill(by: string, id: string, lease: string, due: string): LetRes { const c = this.costs.find((x) => x.id === id), l = this.lease(lease); if (!c?.ok || !l || this.unit(l.unit)!.place !== c.place) return no("place"); if (c.rebill) return no("already_billed"); const r = this.charge(by, lease, { kind: "rebill", name: c.what, amount: c.amount, due, ref: id }); if (r.ok) c.rebill = r.id!; return r; }
+  rebill(by: string, id: string, lease: string, due: string): LetRes { const c = this.costs.find((x) => x.id === id), l = this.lease(lease); if (!c?.ok || !l || this.unit(l.unit)!.place !== c.place) return letNo("place"); if (c.rebill) return letNo("already_billed"); const r = this.charge(by, lease, { kind: "rebill", name: c.what, amount: c.amount, due, ref: id }); if (r.ok) c.rebill = r.id!; return r; }
   /** Every movement of a place's money that is the owners': rent as it was received, the fee on it, and approved costs. */
   private moves(p: LetPlace, to: string): { day: string; what: "income" | "cost"; feeOn: number; amount: number }[] {
     const mine = new Set(this.leases.filter((l) => this.unit(l.unit)!.place === p.id).map((l) => l.id)), kind = new Map(this.bills.map((b) => [b.id, b.kind]));
@@ -327,9 +327,9 @@ export class LiveProperty {
     const p = this.place(place); if (!p) return 0; const has2 = this.statement(place, "0001-01-01", this.today()).find((r) => r.owner === owner)?.closing ?? 0, keep = letShare(p.keep, this.sharesOn(p, this.today())).find((s) => s.owner === owner)?.amount ?? 0;
     return Math.max(0, has2 - keep - this.payouts.filter((x) => x.place === place && x.owner === owner && (x.state === "prepared" || x.state === "sent")).reduce((n, x) => n + x.amount, 0));
   }
-  preparePayout(by: string, place: string, owner: string, amount: number): LetRes { if (!this.can(by, LR.owners.set)) return no("not_allowed"); if (!whole(amount)) return no("amount"); if (amount > this.free(place, owner)) return no("not_there"); const id = this.next("o"); this.payouts.push({ id, place, owner, amount, by, ok: null, state: "prepared", day: null }); return { ok: true, id }; }
-  approvePayout(id: string, by: string): LetRes { const x = this.payouts.find((y) => y.id === id); if (!this.can(by, LR.owners.approve)) return no("not_allowed"); if (!x || x.state !== "prepared") return no("nothing_waiting"); if (x.by === by) return no("own_work"); x.ok = by; x.state = "sent"; return { ok: true }; }
-  payoutAnswer(id: string, paid: boolean, day = this.today()): LetRes { const x = this.payouts.find((y) => y.id === id); if (!x || x.state === "prepared") return no("nothing_waiting"); if (x.state !== "sent") return { ok: true }; x.state = paid ? "confirmed" : "failed"; x.day = paid ? day : null; return { ok: true }; }
+  preparePayout(by: string, place: string, owner: string, amount: number): LetRes { if (!this.can(by, LR.owners.set)) return letNo("not_allowed"); if (!letWhole(amount)) return letNo("amount"); if (amount > this.free(place, owner)) return letNo("not_there"); const id = this.next("o"); this.payouts.push({ id, place, owner, amount, by, ok: null, state: "prepared", day: null }); return { ok: true, id }; }
+  approvePayout(id: string, by: string): LetRes { const x = this.payouts.find((y) => y.id === id); if (!this.can(by, LR.owners.approve)) return letNo("not_allowed"); if (!x || x.state !== "prepared") return letNo("nothing_waiting"); if (x.by === by) return letNo("own_work"); x.ok = by; x.state = "sent"; return { ok: true }; }
+  payoutAnswer(id: string, paid: boolean, day = this.today()): LetRes { const x = this.payouts.find((y) => y.id === id); if (!x || x.state === "prepared") return letNo("nothing_waiting"); if (x.state !== "sent") return { ok: true }; x.state = paid ? "confirmed" : "failed"; x.day = paid ? day : null; return { ok: true }; }
   /** The proof that nothing is lost: all that came in is the owners', was a fee, a cost or a payout, or is still a tenant's credit. */
   proof(place: string, day = this.today()): { came_in: number; owners: number; fees: number; costs: number; paid_out: number; credit: number; whole: boolean } {
     const p = this.place(place)!, mine = this.leases.filter((l) => this.unit(l.unit)!.place === p.id).map((l) => l.id), st = this.statement(place, "0001-01-01", day), sum = (k: "fee" | "costs" | "paid" | "closing"): number => st.reduce((n, r) => n + r[k], 0);
@@ -339,19 +339,19 @@ export class LiveProperty {
 
   // ---- applying ----
   /** What everybody who applies for a unit is asked for. It is fixed once the first person has applied. */
-  setAsks(by: string, unit: string, asks: string[]): LetRes { if (!this.can(by, LR.applying.set)) return no("not_allowed"); if (!this.unit(unit)) return no("unit"); if (asks.some((a) => !has(LR.applying.asks, a))) return no("may_not_ask"); if (this.applied.some((a) => a.unit === unit && a.state === "open")) return no("already_open"); this.asks[unit] = [...new Set(asks)]; return { ok: true }; }
-  apply(person: string, unit: string, gave: Record<string, string>): LetRes { if (!this.asks[unit]) return no("not_open"); if (Object.keys(gave).some((k) => !this.asks[unit]!.includes(k))) return no("may_not_ask"); if (this.applied.some((a) => a.unit === unit && a.person === person && a.state === "open")) return no("already"); const id = this.next("a"); this.applied.push({ id, unit, person, day: this.today(), gave: { ...gave }, screening: null, state: "open", reason: "", by: null, second: null }); return { ok: true, id }; }
+  setAsks(by: string, unit: string, asks: string[]): LetRes { if (!this.can(by, LR.applying.set)) return letNo("not_allowed"); if (!this.unit(unit)) return letNo("unit"); if (asks.some((a) => !letHas(LR.applying.asks, a))) return letNo("may_not_ask"); if (this.applied.some((a) => a.unit === unit && a.state === "open")) return letNo("already_open"); this.asks[unit] = [...new Set(asks)]; return { ok: true }; }
+  apply(person: string, unit: string, gave: Record<string, string>): LetRes { if (!this.asks[unit]) return letNo("not_open"); if (Object.keys(gave).some((k) => !this.asks[unit]!.includes(k))) return letNo("may_not_ask"); if (this.applied.some((a) => a.unit === unit && a.person === person && a.state === "open")) return letNo("already"); const id = this.next("a"); this.applied.push({ id, unit, person, day: this.today(), gave: { ...gave }, screening: null, state: "open", reason: "", by: null, second: null }); return { ok: true, id }; }
   missing(id: string): string[] { const a = this.applied.find((x) => x.id === id); return a ? this.asks[a.unit]!.filter((k) => !a.gave[k]?.trim()) : []; }
   /** A tenant check starts only with the person's own yes; only the licensed partner's answer, written by the cloud, fills it in. */
-  screen(id: string, person: string): LetRes { const a = this.applied.find((x) => x.id === id && x.state === "open"); if (!a || a.person !== person) return no("not_allowed"); if (a.screening) return no("already"); a.screening = { state: "asked", answer: "", why: "" }; return { ok: true }; }
-  screened(id: string, answer: string, why: string): LetRes { const s = this.applied.find((x) => x.id === id)?.screening; if (!s || s.state !== "asked") return no("nothing_waiting"); if (!why.trim()) return no("reason"); Object.assign(s, { state: "answered", answer, why: why.trim() }); return { ok: true }; }
+  screen(id: string, person: string): LetRes { const a = this.applied.find((x) => x.id === id && x.state === "open"); if (!a || a.person !== person) return letNo("not_allowed"); if (a.screening) return letNo("already"); a.screening = { state: "asked", answer: "", why: "" }; return { ok: true }; }
+  screened(id: string, answer: string, why: string): LetRes { const s = this.applied.find((x) => x.id === id)?.screening; if (!s || s.state !== "asked") return letNo("nothing_waiting"); if (!why.trim()) return letNo("reason"); Object.assign(s, { state: "answered", answer, why: why.trim() }); return { ok: true }; }
   decide(id: string, by: string, take: boolean, reason: (typeof LR.applying.refused)[number] | "" = ""): LetRes {
-    const a = this.applied.find((x) => x.id === id); if (!this.can(by, LR.applying.decide)) return no("not_allowed"); if (!a || (a.state !== "open" && !(a.second && !a.second.by))) return no("nothing_waiting"); if (a.second && a.by === by) return no("own_work");
-    if (a.screening?.state === "asked") return no("partner_waiting"); if (!take && !has(LR.applying.refused, reason)) return no("reason"); if (take && this.missing(id).length) return no("asks_not_met"); if (take && this.applied.some((x) => x.unit === a.unit && x.state === "taken")) return no("let_to_another");
-    if (reason === "partner_answer" && a.screening?.state !== "answered") return no("reason"); if (reason === "asks_not_met" && !this.missing(id).length) return no("reason");
+    const a = this.applied.find((x) => x.id === id); if (!this.can(by, LR.applying.decide)) return letNo("not_allowed"); if (!a || (a.state !== "open" && !(a.second && !a.second.by))) return letNo("nothing_waiting"); if (a.second && a.by === by) return letNo("own_work");
+    if (a.screening?.state === "asked") return letNo("partner_waiting"); if (!take && !letHas(LR.applying.refused, reason)) return letNo("reason"); if (take && this.missing(id).length) return letNo("asks_not_met"); if (take && this.applied.some((x) => x.unit === a.unit && x.state === "taken")) return letNo("let_to_another");
+    if (reason === "partner_answer" && a.screening?.state !== "answered") return letNo("reason"); if (reason === "asks_not_met" && !this.missing(id).length) return letNo("reason");
     if (a.second) a.second.by = by; else a.by = by; a.state = take ? "taken" : "refused"; a.reason = take ? "" : reason; return { ok: true };
   }
-  askAgain(id: string, person: string): LetRes { const a = this.applied.find((x) => x.id === id); if (!a || a.person !== person) return no("not_allowed"); if (a.state !== "refused" || a.second) return no("already"); a.second = { asked: this.today(), by: null }; return { ok: true }; }
+  askAgain(id: string, person: string): LetRes { const a = this.applied.find((x) => x.id === id); if (!a || a.person !== person) return letNo("not_allowed"); if (a.state !== "refused" || a.second) return letNo("already"); a.second = { asked: this.today(), by: null }; return { ok: true }; }
   /** Takes away what those who did not get a unit gave, once the days kept have passed. */
   tidy(day = this.today()): number { let n = 0; for (const a of this.applied) if ((a.state === "refused" || a.state === "withdrawn") && !(a.second && !a.second.by) && letDays(a.day, day) > LR.applying.keep_days && (Object.keys(a.gave).length || a.screening)) { a.gave = {}; a.screening = null; n++; } return n; }
 

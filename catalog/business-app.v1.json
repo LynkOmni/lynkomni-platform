@@ -1444,6 +1444,25 @@
    "path": "/school"
   },
   {
+   "id": "property",
+   "blueprint": "69.6 (SIX SERVICES UPDATE)",
+   "service_section": "9B",
+   "items": [
+    "prp_places",
+    "prp_leases",
+    "prp_rent",
+    "prp_deposits",
+    "prp_owners",
+    "prp_repairs",
+    "prp_upkeep",
+    "prp_apply",
+    "prp_costs",
+    "prp_group",
+    "prp_ahead"
+   ],
+   "path": "/property"
+  },
+  {
    "id": "protect",
    "blueprint": "91 (LOCATION UPDATE)",
    "service_section": "7B",
