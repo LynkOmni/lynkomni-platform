@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sm",
+ "native": "Gagana Sāmoa",
+ "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
+ "texts": {
+  "rh_another": "Siaki se isi mea",
+  "rh_box": "O le a le mea e te manaʻo e siaki?",
+  "rh_code_mistyped": "E iai se sese i lenei numera. Toe lolomi e pei ona lomia.",
+  "rh_code_written_right": "Ua saʻo le tusiga o le numera. O le a lata ona tatala le suʻega.",
+  "rh_email_look_alike": "O loʻo faʻataʻitaʻi e lenei tuatusi le LynkOmni. Aua le tali i ai.",
+  "rh_email_ours": "E faʻaaoga e le LynkOmni lenei tuatusi, ae mafai ona faʻapepeloina se na lafoina. Suʻe lau upu faalilolilo i le imeli.",
+  "rh_email_outside": "E le tusi mai le LynkOmni i lenei tuatusi.",
+  "rh_go": "Siaki",
+  "rh_how": "Tuʻu le code i luma o le faitau, pe lolomi le mea e te fia siaki.",
+  "rh_link_look_alike": "O loʻo faʻataʻitaʻi e lenei tuatusi le LynkOmni. Aua le tatalaina pe lolomi se mea i ai.",
+  "rh_link_ours": "O lenei tuatusi a le LynkOmni.",
+  "rh_link_outside": "E le o lenei tuatusi a le LynkOmni. Tatala naʻo pe afai e te talitonu i le na lafoina.",
+  "rh_link_unsafe": "E le o se tuatusi saogalemu lenei. Aua le tatalaina.",
+  "rh_none": "E leai se soʻotaga, tuatusi imeli poʻo se numera i lenei tusiga.",
+  "rh_none_how": "Siaki ma toe tusi, pe fesili i se tagata faigaluega.",
+  "rh_private": "E leai se mea e te siakiina iinei e teuina.",
+  "rh_r_not_passed": "E leʻi pasi",
+  "rh_r_passed": "Ua pasi",
+  "rh_r_please_check": "E tatau ona vaʻai",
+  "rh_r_waiting": "O loʻo faʻatali",
+  "rh_sub": "Soʻotaga, imeli poʻo le code LynkOmni",
+  "rh_title": "E Moni Ea?"
+ }
+}

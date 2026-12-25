@@ -34,7 +34,7 @@ const spE = (s: string): string => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeA
 export interface SpLook { t: SpT; /** a minute of the day as the reader writes it */ time: (minute: number) => string; may: boolean }
 export interface SpForm { view: SpView; from: string; until: string; why: string[] }
 export const spNewForm = (): SpForm => ({ view: "board", from: "08:00", until: "12:00", why: [] });
-const spWord: Record<SpView, string> = { calls: "sp_v_calls", in: "sp_in", out: "sp_out", board: "sp_board", map: "sp_map", vehicles: "sp_vehicles" }, spDir: Record<SpDirection, string> = { free: "sp_free", upright: "sp_upright", sideways: "sp_sideways" };
+const spWord: Record<SpView, string> = { calls: "sp_v_calls", in: "sp_in", out: "sp_out", board: "sp_board", map: "sp_map", vehicles: "sp_vehicles", check: "sp_check" }, spDir: Record<SpDirection, string> = { free: "sp_free", upright: "sp_upright", sideways: "sp_sideways" };
 const spRead = (s: string): number => { const m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(s); return m ? +m[1]! * 60 + +m[2]! : -1; };
 const spWrite = (m: number): string => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 /** The owner's or manager's card. Acts and typed fields start with sp:. */

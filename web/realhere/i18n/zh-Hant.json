@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "zh-Hant",
+ "native": "繁體中文",
+ "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
+ "texts": {
+  "rh_another": "核對其他內容",
+  "rh_box": "您想核驗什麼？",
+  "rh_code_mistyped": "此程式碼有誤。請按印刷內容重新輸入。",
+  "rh_code_written_right": "程式碼書寫正確。查詢功能即將開放。",
+  "rh_email_look_alike": "此地址冒充 LynkOmni。請勿回覆。",
+  "rh_email_ours": "LynkOmni 使用此地址，但發件人可能被冒充。請在郵件中查詢您的暗語。",
+  "rh_email_outside": "LynkOmni 不會用此地址發信。",
+  "rh_go": "核驗",
+  "rh_how": "將代碼對準讀取器，或輸入您想核對的內容。",
+  "rh_link_look_alike": "此地址冒充 LynkOmni。請勿開啟，也不要在那裡輸入任何內容。",
+  "rh_link_ours": "此地址屬於 LynkOmni。",
+  "rh_link_outside": "此地址不屬於 LynkOmni。只有信任傳送者時才開啟。",
+  "rh_link_unsafe": "這不是安全的網址。請勿開啟。",
+  "rh_none": "這段文字中沒有連結、郵箱地址或程式碼。",
+  "rh_none_how": "請核對後重新輸入，或詢問工作人員。",
+  "rh_private": "您在這裡核對的內容不會被保存。",
+  "rh_r_not_passed": "未透過",
+  "rh_r_passed": "透過",
+  "rh_r_please_check": "需要檢視",
+  "rh_r_waiting": "等待中",
+  "rh_sub": "連結、電子郵件或 LynkOmni 代碼",
+  "rh_title": "是真的嗎？"
+ }
+}

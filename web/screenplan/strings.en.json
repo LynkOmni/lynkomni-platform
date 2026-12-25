@@ -22,5 +22,8 @@
  "sp_vehicles": "Vehicles",
  "sp_vehicles_rule": "This shows where your vehicles are. Use it only where no customer can see the screen.",
  "sp_private": "No customer can see this screen",
- "sp_map": "Map of this place"
+ "sp_map": "Map of this place",
+ "sp_check": "Is It Real?",
+ "sp_check_how": "Scan this with your phone to check a message, a link or a code.",
+ "sp_check_kept": "Nothing you check here is kept."
 }

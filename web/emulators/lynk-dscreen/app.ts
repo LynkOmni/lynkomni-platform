@@ -32,7 +32,7 @@ import { watchNames } from "../../../ts/src/names.js";
 
 declare const DATA: Build & { people: { queue: Record<AtTier, QuPlan>; survey: Record<AtTier, SvPlan> } };
 const TIERS = ["free", "plus", "pro", "max"] as const;
-const S: PanelState & { ticks: number; sound: boolean; said: string; second: string; poll?: boolean; many?: boolean; board: "" | AbWay | "notices" | "map" | "vehicles"; calls: string } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: true, lang: "en", ticks: 0, sound: false, said: "", second: "", board: "", calls: "" };
+const S: PanelState & { ticks: number; sound: boolean; said: string; second: string; poll?: boolean; many?: boolean; board: "" | AbWay | "notices" | "map" | "vehicles" | "check"; calls: string } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: true, lang: "en", ticks: 0, sound: false, said: "", second: "", board: "", calls: "" };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
 const $ = <E extends HTMLElement>(sel: string): E => document.querySelector(sel) as E;
@@ -123,6 +123,12 @@ function wall(what: "map" | "vehicles"): void {
   el.innerHTML = what === "map" ? mwPlaceHtml(WALL, L) : mwUnitsHtml(WALL, L); WCAN.draw(el, scene(), S.dark ? "dark" : "standard", WALL, what === "map" ? "place" : "vehicles", now, L.digits);
   const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = what === "map" ? `<p>${esc(t("mw_map"))}</p>` : mwPrivateHtml(WALL.private, true, t);
 }
+/** Is it real? on a wall: the code people scan to check something on their own phone. Nobody's result ever shows here. */
+function checkWall(): void {
+  const el = $("#screen"), a = "https://lynkomni.com/verify";
+  el.innerHTML = `<header class="ab-head"><h2>${esc(t("sp_check"))}</h2><span>${esc(t("ds_place"))}</span><span class="ab-clock">${esc(clock(Date.now()))}</span></header><div class="ck-wall">${qrSvg(a, a.slice(8), esc)}<div><p>${esc(t("sp_check_how"))}</p><p><strong translate="no"><bdi dir="ltr">${a.slice(8)}</bdi></strong></p></div></div><footer class="ab-foot">${look().powered}</footer>`;
+  const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = `<p>${esc(t("sp_check_kept"))}</p>`;
+}
 /** What the owner decided for this screen (ts/src/screenplan.ts): kept on the device, followed without internet. */
 let PLAN = spNew();
 const minuteNow = (): number => spMinuteAt(Date.now(), C.pack().tz);
@@ -142,6 +148,7 @@ function drawScreen(): void {
   SV.tier = S.tier as AtTier;
   if (planLeads()) { el.innerHTML = spRestHtml(clock(Date.now()), minuteNow()); return; }
   if (S.board === "notices") { notices(); return; }
+  if (S.board === "check") { checkWall(); return; }
   if (S.board === "map" || S.board === "vehicles") { wall(S.board); return; }
   if (S.board) { arrivals(S.board); return; }
   if (S.poll) { el.innerHTML = svScreenView(SV, look()); const tl = $("#till"); applyRoot(tl, W); tl.innerHTML = `<div class="tbtns"><button type="button" data-act="ds:vote:5">5</button><button type="button" data-act="ds:vote:2">2</button></div>`; return; }
@@ -168,8 +175,9 @@ function panel(): void {
     + `<div class="ctl-extra"><label class="center"><span>${esc(t("ds_second_language"))}</span> <select data-kctl="second"><option value="">–</option>${langs.map((l) => `<option value="${esc(l)}" ${S.second === l ? "selected" : ""}>${esc(DATA.i18n[l]?.native ?? l)}</option>`).join("")}</select></label>
       <label><input type="checkbox" data-kctl="only" ${Q.joinFrom === "only_at_the_place" ? "checked" : ""}> <span>${esc(t("ppl_qu_join_only_at_the_place"))}</span></label><label><input type="checkbox" data-kctl="ads" ${ADV.on ? "checked" : ""}> <span>${esc(t("ad_sponsored"))}</span></label></div>` + (PLAN.direction === "free" ? "" : `<p class="help">${esc(t("sp_locked"))}</p>`) + DEV.control();
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-  stateButtons($("#stateButtons"), ["waiting", "called", "two-called", "back-soon", "live-poll", "arrivals", "departures", "arrivals-many", "arrivals-none", "arrivals-silent", "notices", "notices-many", "notices-none", "advert", "arrivals-advert", "resting", "locked-upright", "by-the-clock", "map", "vehicles", "vehicles-many", "vehicles-help", "vehicles-none", "vehicles-locked"], (k) => {
+  stateButtons($("#stateButtons"), ["waiting", "called", "two-called", "back-soon", "live-poll", "arrivals", "departures", "arrivals-many", "arrivals-none", "arrivals-silent", "notices", "notices-many", "notices-none", "advert", "arrivals-advert", "resting", "locked-upright", "by-the-clock", "map", "vehicles", "vehicles-many", "vehicles-help", "vehicles-none", "vehicles-locked", "check"], (k) => {
     PLAN = spNew(); if (["resting", "locked-upright", "by-the-clock"].includes(k)) { const m = minuteNow(); S.poll = false; S.board = ""; for (const c of Q.counters) if (c.serving) Q.finish(c.id, "served"); if (k === "resting") PLAN.rest = [m, (m + 60) % 1440]; if (k === "locked-upright") PLAN.direction = "upright"; if (k === "by-the-clock") { PLAN.slots = [{ view: "board", from: 0, until: 1440 }]; NOTES.items = []; } panel(); draw(); return; }
+    if (k === "check") { ADV.on = false; S.poll = false; S.board = "check"; draw(); return; }
     if (k === "map" || k.startsWith("vehicles")) { ADV.on = false; SIGN.stop(); STOP.stop(); S.poll = false; S.board = k === "map" ? "map" : "vehicles"; wallSample(k); draw(); return; }
     ADV.on = k.endsWith("advert"); SIGN.stop(); STOP.stop(); if (ADV.on) { S.tier = "free"; SIGN.show(); STOP.show(); panel(); }
     if (k === "advert") k = "waiting"; if (k === "arrivals-advert") { S.poll = false; S.board = "in"; arrivalsSample("arrivals-few"); draw(); return; }

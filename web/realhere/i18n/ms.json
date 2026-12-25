@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ms",
+ "native": "Bahasa Melayu",
+ "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
+ "texts": {
+  "rh_another": "Semak yang lain",
+  "rh_box": "Apa yang mahu anda semak?",
+  "rh_code_mistyped": "Ada kesilapan pada kod ini. Taip semula seperti yang dicetak.",
+  "rh_code_written_right": "Kod ditulis dengan betul. Cariannya dibuka tidak lama lagi.",
+  "rh_email_look_alike": "Alamat ini meniru LynkOmni. Jangan balas.",
+  "rh_email_ours": "LynkOmni menggunakan alamat ini, tetapi penghantar boleh dipalsukan. Cari kata rahsia anda dalam e-mel.",
+  "rh_email_outside": "LynkOmni tidak menulis dari alamat ini.",
+  "rh_go": "Semak",
+  "rh_how": "Dekatkan kod pada pembaca, atau taip perkara yang mahu disemak.",
+  "rh_link_look_alike": "Alamat ini meniru LynkOmni. Jangan buka atau masukkan maklumat di sana.",
+  "rh_link_ours": "Alamat ini milik LynkOmni.",
+  "rh_link_outside": "Alamat ini bukan milik LynkOmni. Buka hanya jika anda percaya penghantarnya.",
+  "rh_link_unsafe": "Ini bukan alamat web yang selamat. Jangan buka.",
+  "rh_none": "Tiada pautan, alamat e-mel atau kod dalam teks ini.",
+  "rh_none_how": "Semak dan taip semula, atau tanya kakitangan.",
+  "rh_private": "Apa yang anda semak di sini tidak disimpan.",
+  "rh_r_not_passed": "Tidak lulus",
+  "rh_r_passed": "Lulus",
+  "rh_r_please_check": "Perlu dilihat",
+  "rh_r_waiting": "Menunggu",
+  "rh_sub": "Pautan, e-mel atau kod LynkOmni",
+  "rh_title": "Adakah Ini Benar?"
+ }
+}

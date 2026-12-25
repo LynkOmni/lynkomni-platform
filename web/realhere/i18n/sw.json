@@ -1,0 +1,32 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sw",
+ "native": "Kiswahili",
+ "source_sha256": "c06df804cdb6a4348794356f534ac3ad80984af7fa3a82ca7d8bfeaf335b5360",
+ "texts": {
+  "rh_another": "Kagua kitu kingine",
+  "rh_box": "Unataka kukagua nini?",
+  "rh_code_mistyped": "Msimbo huu una kosa. Uandike tena kama ulivyochapishwa.",
+  "rh_code_written_right": "Msimbo umeandikwa sawa. Utafutaji wake unafunguliwa hivi karibuni.",
+  "rh_email_look_alike": "Anwani hii inaiga LynkOmni. Usiijibu.",
+  "rh_email_ours": "LynkOmni hutumia anwani hii, lakini mtumaji anaweza kughushiwa. Tafuta neno lako la siri kwenye barua pepe.",
+  "rh_email_outside": "LynkOmni haiandiki kutoka anwani hii.",
+  "rh_go": "Kagua",
+  "rh_how": "Weka msimbo mbele ya kisomaji, au andika unachotaka kukagua.",
+  "rh_link_look_alike": "Anwani hii inaiga LynkOmni. Usiifungue wala kuandika chochote humo.",
+  "rh_link_ours": "Anwani hii ni ya LynkOmni.",
+  "rh_link_outside": "Anwani hii si ya LynkOmni. Ifungue tu ikiwa unamwamini aliyeituma.",
+  "rh_link_unsafe": "Hii si anwani salama ya wavuti. Usiifungue.",
+  "rh_none": "Hakuna kiungo, barua pepe wala msimbo kwenye maandishi haya.",
+  "rh_none_how": "Ikague na uiandike tena, au muulize mfanyakazi.",
+  "rh_private": "Hakuna unachokagua hapa kinachohifadhiwa.",
+  "rh_r_not_passed": "Haijapita",
+  "rh_r_passed": "Imepita",
+  "rh_r_please_check": "Inahitaji kuangaliwa",
+  "rh_r_waiting": "Inasubiri",
+  "rh_sub": "Kiungo, barua pepe au msimbo wa LynkOmni",
+  "rh_title": "Je, ni ya Kweli?"
+ }
+}
