@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
  "texts": {
   "em_account_close_requested": "계정이 닫힐 예정입니다",
   "em_account_created": "LynkOmni 계정이 준비되었습니다",
@@ -59,7 +59,7 @@
   "em_owner_summary": "숫자로 보는 하루",
   "em_passkey_added": "계정에 패스키가 추가되었습니다",
   "em_passkey_removed": "계정에서 패스키가 삭제되었습니다",
-  "em_payout_change_requested": "돈을 받는 곳의 변경이 대기 중입니다",
+  "em_payout_change_requested": "돈을 받는 계좌의 변경이 대기 중입니다",
   "em_please_sign": "서명을 기다리는 문서가 있습니다",
   "em_receipt": "영수증",
   "em_recovery_attempts_blocked": "계정에 들어오려는 시도를 차단했습니다",

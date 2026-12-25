@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
  "texts": {
   "em_account_close_requested": "Tài khoản của bạn sẽ bị đóng",
   "em_account_created": "Tài khoản LynkOmni của bạn đã sẵn sàng",
@@ -59,7 +59,7 @@
   "em_owner_summary": "Một ngày của bạn qua con số",
   "em_passkey_added": "Đã thêm một khóa truy cập vào tài khoản",
   "em_passkey_removed": "Đã gỡ một khóa truy cập khỏi tài khoản",
-  "em_payout_change_requested": "Thay đổi nơi nhận tiền của bạn đang chờ",
+  "em_payout_change_requested": "Thay đổi tài khoản nhận tiền của bạn đang chờ",
   "em_please_sign": "Một tài liệu đang chờ chữ ký của bạn",
   "em_receipt": "Biên nhận của bạn",
   "em_recovery_attempts_blocked": "Chúng tôi đã chặn các lần thử vào tài khoản của bạn",

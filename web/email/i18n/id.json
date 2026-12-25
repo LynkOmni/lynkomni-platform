@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
  "texts": {
   "em_account_close_requested": "Akun Anda akan ditutup",
   "em_account_created": "Akun LynkOmni Anda siap",
@@ -59,7 +59,7 @@
   "em_owner_summary": "Hari Anda dalam angka",
   "em_passkey_added": "Kunci sandi ditambahkan ke akun Anda",
   "em_passkey_removed": "Kunci sandi dihapus dari akun Anda",
-  "em_payout_change_requested": "Perubahan tujuan pembayaran Anda sedang menunggu",
+  "em_payout_change_requested": "Perubahan rekening tujuan uang Anda sedang menunggu",
   "em_please_sign": "Dokumen menunggu tanda tangan Anda",
   "em_receipt": "Struk Anda",
   "em_recovery_attempts_blocked": "Kami memblokir upaya masuk ke akun Anda",

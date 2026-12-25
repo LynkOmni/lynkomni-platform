@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "71f5c87e4948320e422a5482824223c8f3f53b30c37550a4ef326c18e55671bd",
+ "source_sha256": "69a336a34876dee0b9fca25a1ff6ae397fb50c1eb4ab176f235dea610d26e88e",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -3993,7 +3993,7 @@
   "fa_page_fa_register": "Components and transfers",
   "fa_page_pj_capital": "Assets being built",
   "fa_page_st_assets": "Assets at each place",
-  "fa_record": "Record",
+  "fa_record": "Save",
   "fa_record_change": "Record the change",
   "fa_remeasure_rule": "From the first day of a month after the last run: the payments left are discounted at the revised rate and the right-of-use asset moves by the same amount.",
   "fa_res_damaged": "Damaged",

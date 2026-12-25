@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
  "texts": {
   "em_account_close_requested": "هەژمارەکەت دادەخرێت",
   "em_account_created": "هەژماری LynkOmniت ئامادەیە",
@@ -59,7 +59,7 @@
   "em_owner_summary": "ڕۆژەکەت بە ژمارە",
   "em_passkey_added": "کلیلی چوونەژوورەوە بۆ هەژمارەکەت زیاد کرا",
   "em_passkey_removed": "کلیلی چوونەژوورەوە لە هەژمارەکەت لابرا",
-  "em_payout_change_requested": "گۆڕینی شوێنی وەرگرتنی پارەت چاوەڕێیە",
+  "em_payout_change_requested": "گۆڕینی ئەو هەژمارەی پارەکەت بۆی دەچێت چاوەڕێیە",
   "em_please_sign": "بەڵگەنامەیەک چاوەڕێی واژۆتە",
   "em_receipt": "پسوڵەکەت",
   "em_recovery_attempts_blocked": "هەوڵەکانی چوونە ناو هەژمارەکەتمان ڕاگرت",

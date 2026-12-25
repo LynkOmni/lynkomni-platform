@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
  "texts": {
   "em_account_close_requested": "O le a tapunia lau teugatupe",
   "em_account_created": "Ua sauni lau teugatupe LynkOmni",
@@ -59,7 +59,7 @@
   "em_owner_summary": "Lou aso i fainumera",
   "em_passkey_added": "Ua faʻaopoopo se ki ulufale i lau teugatupe",
   "em_passkey_removed": "Ua aveese se ki ulufale mai lau teugatupe",
-  "em_payout_change_requested": "O loʻo faʻatali se suiga o le mea e totogi ai oe",
+  "em_payout_change_requested": "O loʻo faʻatali se suiga o le teugatupe e alu i ai lau tupe",
   "em_please_sign": "O loʻo faʻatali se pepa i lau saini",
   "em_receipt": "Lau lisiti",
   "em_recovery_attempts_blocked": "Ua matou poloka taumafaiga e ulufale i lau teugatupe",

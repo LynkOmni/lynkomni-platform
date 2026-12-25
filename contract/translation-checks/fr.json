@@ -140,6 +140,20 @@
    "retranslated": 124,
    "texts": 106
   },
+  "checkout": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-25",
+   "fingerprint": "3af027123c3358fc825d30f8acb8fe96402fd9a91db5915778b23c20caf29f09",
+   "retranslated": 15,
+   "texts": 162
+  },
   "counter-tablet": {
    "checks": [
     "counts",
@@ -219,8 +233,8 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-22",
-   "fingerprint": "d65e4940bfa3669ade5d548d8ae08d221e2032305c77c9073dd674aefb25543d",
+   "date": "2026-12-25",
+   "fingerprint": "dd70fdb16a6858bc67fe0e94aaebcefcfb7539d94ee09fefdc0f439d9051eea9",
    "retranslated": 1,
    "texts": 83
   },
@@ -279,6 +293,20 @@
    "fingerprint": "97061ad2053ac61b3caff2d4f61b8afae5bc43fecb39464c685b021454de3347",
    "retranslated": 0,
    "texts": 13
+  },
+  "map": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-24",
+   "fingerprint": "4193f92d0bd6233441b61b8f6ead611eb5ccd28d6f1d4b62702027eff15a9f07",
+   "retranslated": 3,
+   "texts": 456
   },
   "menuorder": {
    "checks": [
@@ -532,6 +560,20 @@
    "retranslated": 1,
    "texts": 23
   },
+  "safety-page": {
+   "checks": [
+    "counts",
+    "crucial",
+    "glossary",
+    "meaning",
+    "two_passes",
+    "voice"
+   ],
+   "date": "2026-12-25",
+   "fingerprint": "f327c9e20e4306aecff5700f428af785681c454e36279b7a38a2e6fffd72d26e",
+   "retranslated": 2,
+   "texts": 94
+  },
   "shared": {
    "checks": [
     "counts",
@@ -555,9 +597,9 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-24",
-   "fingerprint": "be274087c87ea173f3bc7020abf3dfadaeeabb3226b84b4fd19386f26fc91cef",
-   "retranslated": 28,
+   "date": "2026-12-25",
+   "fingerprint": "086deecf5718024128845cb895dd721d119cdbf80332d1fcc4af33a8631cc09e",
+   "retranslated": 2,
    "texts": 1571
   },
   "status-page": {
@@ -695,9 +737,9 @@
     "two_passes",
     "voice"
    ],
-   "date": "2026-12-24",
-   "fingerprint": "947ae3310d145e524a3e75bdf8b87069ff5c5f9fca1e8165d54882b71f147274",
-   "retranslated": 0,
+   "date": "2026-12-25",
+   "fingerprint": "fec6dc0c85e90fb13111843ea00a7c4c5ca4d6e4c136f78caebea1946140a667",
+   "retranslated": 2,
    "texts": 1485
   }
  },

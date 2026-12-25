@@ -16,6 +16,8 @@
   "sfr_appeal_why": "ለምን መቀየር አለብን?",
   "sfr_ask_online": "እንደገና መስመር ላይ ሲሆኑ መላክ ይችላሉ።",
   "sfr_attached": "ሪፖርት የሚያደርጉት: {what}",
+  "sfr_call": "ወደ {number} ይደውሉ",
+  "sfr_call_in": "የአደጋ ጊዜ ቁጥር በ{country}፦",
   "sfr_check": "ሪፖርት ይከታተሉ",
   "sfr_check_go": "አሳይ",
   "sfr_check_hint": "የሰጠንዎት ቁጥር",
@@ -88,6 +90,7 @@
   "sfr_send": "ሪፖርት ላክ",
   "sfr_sent": "እናመሰግናለን። የሪፖርትዎ ቁጥር {id} ነው።",
   "sfr_sent_next": "ስለ ሪፖርትዎ ለመጠየቅ ይህን ቁጥር ያስቀምጡ።",
+  "sfr_stay": "ደህንነትን መጠበቅ",
   "sfr_text": "ከፈለጉ ተጨማሪ ይንገሩን",
   "sfr_text_hint": "በስጦታ ካርድ እንድከፍል ጠየቁኝ",
   "sfr_thing": "ምን ሪፖርት ማድረግ ይፈልጋሉ?",
@@ -96,9 +99,6 @@
   "sfr_x_facts": "አምራቹ ይህ ቦርሳ የተመሳሰለ መሆኑን ነግሮናል።",
   "sfr_x_item": "የቆዳ ቦርሳ",
   "sfr_x_restored": "ደረሰኙ ቦርሳው እውነተኛ መሆኑን ያሳያል።",
-  "title": "የደህንነት ገጽ",
-  "sfr_call": "ወደ {number} ይደውሉ",
-  "sfr_call_in": "የአደጋ ጊዜ ቁጥር በ{country}፦",
-  "sfr_stay": "ደህንነትን መጠበቅ"
+  "title": "የደህንነት ገጽ"
  }
 }

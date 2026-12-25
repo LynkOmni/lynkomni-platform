@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
  "texts": {
   "em_account_close_requested": "Профилът ви ще бъде закрит",
   "em_account_created": "Профилът ви в LynkOmni е готов",
@@ -59,7 +59,7 @@
   "em_owner_summary": "Вашият ден в цифри",
   "em_passkey_added": "Към профила ви е добавен ключ за достъп",
   "em_passkey_removed": "От профила ви е премахнат ключ за достъп",
-  "em_payout_change_requested": "Промяна на мястото за плащания чака",
+  "em_payout_change_requested": "Чака промяна на сметката, по която получавате парите си",
   "em_please_sign": "Документ чака подписа ви",
   "em_receipt": "Вашата бележка",
   "em_recovery_attempts_blocked": "Блокирахме опити за влизане в профила ви",

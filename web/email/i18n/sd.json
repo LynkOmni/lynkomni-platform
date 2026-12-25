@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
  "texts": {
   "em_account_close_requested": "توهان جو کاتو بند ڪيو ويندو",
   "em_account_created": "توهان جو LynkOmni کاتو تيار آهي",
@@ -59,7 +59,7 @@
   "em_owner_summary": "انگن ۾ توهان جو ڏينهن",
   "em_passkey_added": "توهان جي کاتي ۾ داخلا جي چاٻي شامل ٿي",
   "em_passkey_removed": "توهان جي کاتي مان داخلا جي چاٻي هٽائي وئي",
-  "em_payout_change_requested": "توهان جي ادائيگي جي جاءِ جي تبديلي انتظار ۾ آهي",
+  "em_payout_change_requested": "جنهن کاتي ۾ توهان جا پئسا اچن ٿا ان جي تبديلي انتظار ۾ آهي",
   "em_please_sign": "هڪ دستاويز توهان جي صحيح جي انتظار ۾ آهي",
   "em_receipt": "توهان جي رسيد",
   "em_recovery_attempts_blocked": "اسان توهان جي کاتي ۾ داخل ٿيڻ جون ڪوششون روڪيون",

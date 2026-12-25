@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
  "texts": {
   "em_account_close_requested": "Contul dvs. va fi închis",
   "em_account_created": "Contul dvs. LynkOmni este gata",
@@ -59,7 +59,7 @@
   "em_owner_summary": "Ziua dvs. în cifre",
   "em_passkey_added": "O cheie de acces a fost adăugată la cont",
   "em_passkey_removed": "O cheie de acces a fost scoasă din cont",
-  "em_payout_change_requested": "O schimbare a locului unde sunteți plătit așteaptă",
+  "em_payout_change_requested": "O schimbare a contului în care vă primiți banii așteaptă",
   "em_please_sign": "Un document așteaptă semnătura dvs.",
   "em_receipt": "Bonul dvs.",
   "em_recovery_attempts_blocked": "Am blocat încercări de intrare în contul dvs.",

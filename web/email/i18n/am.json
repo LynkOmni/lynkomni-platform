@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
  "texts": {
   "em_account_close_requested": "መለያዎ ይዘጋል",
   "em_account_created": "የ LynkOmni መለያዎ ዝግጁ ነው",
@@ -59,7 +59,7 @@
   "em_owner_summary": "ቀንዎ በቁጥር",
   "em_passkey_added": "የይለፍ ቁልፍ ወደ መለያዎ ተጨምሯል",
   "em_passkey_removed": "የይለፍ ቁልፍ ከመለያዎ ተወግዷል",
-  "em_payout_change_requested": "ክፍያ የሚቀበሉበት ቦታ ለውጥ እየጠበቀ ነው",
+  "em_payout_change_requested": "ገንዘብዎ የሚገባበትን መለያ ለመቀየር የቀረበ ጥያቄ እየጠበቀ ነው",
   "em_please_sign": "ሰነድ ፊርማዎን እየጠበቀ ነው",
   "em_receipt": "ደረሰኝዎ",
   "em_recovery_attempts_blocked": "ወደ መለያዎ የመግባት ሙከራዎችን አግደናል",

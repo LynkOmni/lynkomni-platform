@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
  "texts": {
   "em_account_close_requested": "Vaš račun će biti zatvoren",
   "em_account_created": "Vaš LynkOmni račun je spreman",
@@ -59,7 +59,7 @@
   "em_owner_summary": "Vaš dan u brojkama",
   "em_passkey_added": "Vašem računu je dodan pristupni ključ",
   "em_passkey_removed": "S vašeg računa je uklonjen pristupni ključ",
-  "em_payout_change_requested": "Promjena mjesta isplate čeka",
+  "em_payout_change_requested": "Čeka promjena računa na koji stiže vaš novac",
   "em_please_sign": "Dokument čeka vaš potpis",
   "em_receipt": "Vaša potvrda o kupovini",
   "em_recovery_attempts_blocked": "Blokirali smo pokušaje ulaska u vaš račun",

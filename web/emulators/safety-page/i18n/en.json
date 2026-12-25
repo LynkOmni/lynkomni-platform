@@ -16,6 +16,8 @@
   "sfr_appeal_why": "Why should we change it?",
   "sfr_ask_online": "You can send this when you are back online.",
   "sfr_attached": "You are reporting: {what}",
+  "sfr_call": "Call {number}",
+  "sfr_call_in": "Emergency number in {country}:",
   "sfr_check": "Follow a report",
   "sfr_check_go": "Show",
   "sfr_check_hint": "The number we gave you",
@@ -88,6 +90,7 @@
   "sfr_send": "Send report",
   "sfr_sent": "Thank you. Your report number is {id}.",
   "sfr_sent_next": "Keep this number to ask about your report.",
+  "sfr_stay": "Staying safe",
   "sfr_text": "Tell us more, if you wish",
   "sfr_text_hint": "They asked me to pay with a gift card",
   "sfr_thing": "What do you want to report?",
@@ -96,9 +99,6 @@
   "sfr_x_facts": "The maker told us that this bag is a copy.",
   "sfr_x_item": "Leather bag",
   "sfr_x_restored": "The receipt shows that the bag is real.",
-  "title": "Safety page",
-  "sfr_call": "Call {number}",
-  "sfr_call_in": "Emergency number in {country}:",
-  "sfr_stay": "Staying safe"
+  "title": "Safety page"
  }
 }

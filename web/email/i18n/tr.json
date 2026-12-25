@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
  "texts": {
   "em_account_close_requested": "Hesabınız kapatılacak",
   "em_account_created": "LynkOmni hesabınız hazır",
@@ -59,7 +59,7 @@
   "em_owner_summary": "Rakamlarla gününüz",
   "em_passkey_added": "Hesabınıza bir geçiş anahtarı eklendi",
   "em_passkey_removed": "Hesabınızdan bir geçiş anahtarı kaldırıldı",
-  "em_payout_change_requested": "Ödemenizin gideceği yer için bir değişiklik bekliyor",
+  "em_payout_change_requested": "Paranızın yattığı hesap için bir değişiklik bekliyor",
   "em_please_sign": "Bir belge imzanızı bekliyor",
   "em_receipt": "Fişiniz",
   "em_recovery_attempts_blocked": "Hesabınıza girme denemelerini engelledik",

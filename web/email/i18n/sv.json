@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "44fde3e19a21a4b31cfdd2a5885d60985a2fbcac2bbca59abfb06d02149b9119",
  "texts": {
   "em_account_close_requested": "Ditt konto kommer att stängas",
   "em_account_created": "Ditt LynkOmni-konto är klart",
@@ -59,7 +59,7 @@
   "em_owner_summary": "Din dag i siffror",
   "em_passkey_added": "En nyckel för inloggning lades till i ditt konto",
   "em_passkey_removed": "En nyckel för inloggning togs bort från ditt konto",
-  "em_payout_change_requested": "En ändring av vart du får betalt väntar",
+  "em_payout_change_requested": "En ändring av kontot dina pengar går till väntar",
   "em_please_sign": "Ett dokument väntar på din underskrift",
   "em_receipt": "Ditt kvitto",
   "em_recovery_attempts_blocked": "Vi stoppade försök att komma in på ditt konto",
