@@ -110,6 +110,8 @@
   "join_s": 1800,
   "step_s": 120,
   "warning_step_s": 600,
+  "quiet_s": 600,
+  "warning_quiet_s": 3600,
   "manage": [
    "owner",
    "manager",
@@ -121,7 +123,7 @@
    "false_alarm",
    "handed_to_police"
   ],
-  "rule": "Alarms about one thing within half an hour are one incident. People are told in turn until someone says I have it; after the last the round starts again. An SOS tells everyone at once. An incident never closes by itself; an SOS closes only when the person says they are safe, or an owner or manager writes how they know."
+  "rule": "Alarms about one thing within half an hour are one incident. People are told in turn until someone says I have it; after the last the round starts again. When whoever has it stays quiet for ten minutes (an hour for a warning) they are called again; after twice that time everyone is called again as if nobody had it. Passing it on keeps it with the first person until the other accepts. An SOS tells everyone at once. An incident never closes by itself; an SOS closes only when the person says they are safe, or an owner or manager writes how they know."
  },
  "theft": {
   "on": [

@@ -598,7 +598,15 @@
   "/health/medicines/orders",
   "/health/medicines/recalls",
   "/health/medicines/questions",
-  "/health/open"
+  "/health/open",
+  "/external/business/public-page",
+  "/gate/booth",
+  "/gate/guard",
+  "/health/ward",
+  "/health/ward/patient",
+  "/health/ward/round",
+  "/health/ward/dose",
+  "/health/ward/shift"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -669,7 +677,8 @@
   "/health",
   "/health/card",
   "/health/sharing",
-  "/health/looks"
+  "/health/looks",
+  "/learning"
  ],
  "pay_paths": [
   "/r/{LORCP}",
@@ -860,6 +869,7 @@
    "/external/stock/listings/{LOLST}",
    "/external/business/money/payouts",
    "/external/business/orders",
+   "/external/business/public-page",
    "/external/support",
    "/external/survey/panel",
    "/external/queue/public-page"
@@ -965,7 +975,14 @@
    "/health/medicines/orders",
    "/health/medicines/recalls",
    "/health/medicines/questions",
-   "/health/open"
+   "/health/open",
+   "/gate/booth",
+   "/gate/guard",
+   "/health/ward",
+   "/health/ward/patient",
+   "/health/ward/round",
+   "/health/ward/dose",
+   "/health/ward/shift"
   ],
   "public": {
    "lists": [
@@ -1026,7 +1043,8 @@
    "support-page",
    "safety-page",
    "shop-page",
-   "health-my"
+   "health-my",
+   "vote-page"
   ],
   "no_browser": "Every device in catalog/emulators.v1.json (shared staff devices, kiosks, customer displays, stands and boards), the button phone, the mesh relay and the virtual card never open an outside site: they show the address as text and its QR for the person's own phone (outAddressHtml), with the same words.",
   "chat": "Links typed in a chat are never opened by themselves and always go through the notice.",
@@ -1188,6 +1206,19 @@
    "paths": [
     "/gps"
    ]
+  },
+  "well_known": {
+   "rule": "Addresses that password managers and passkey managers look for on their own (the web standards A Well-Known URL for Changing Passwords and Passkey Endpoints). Each goes in one step, for now only (302), to the page that does the work; nothing private is in them, and they are never in search.",
+   "account.lynkomni.com": {
+    "/.well-known/change-password": "/security",
+    "/.well-known/passkey-endpoints": {
+     "enroll": "https://account.lynkomni.com/security",
+     "manage": "https://account.lynkomni.com/security"
+    }
+   },
+   "lynkomni.com": {
+    "/.well-known/change-password": "https://account.lynkomni.com/security"
+   }
   }
  }
 }

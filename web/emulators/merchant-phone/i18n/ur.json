@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
+ "source_sha256": "42c0f7160ad58a67df40e9a26cb03303870b036c02c6a2b57a301d045df4f231",
  "texts": {
   "account": "اکاؤنٹ",
   "active": "فعال",
@@ -246,6 +246,7 @@
   "it_cards": "کارڈز",
   "it_cash_book": "کیش بک",
   "it_cash_expected": "آپ کے پاس ہونے والی نقدی",
+  "it_checks": "جانچیں",
   "it_collect_code": "پارسل کوڈ یا وصولی کوڈ",
   "it_commissions": "کمیشن",
   "it_confirmed": "تصدیق شدہ",

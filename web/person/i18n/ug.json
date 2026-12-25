@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "5914bc9e3f3ff0d4a1db85ee8a75dae6f9aa3367946a777f08928970340720ea",
+ "source_sha256": "94313a1199d8ac1ceccc5e27370e39be5fcc20535fb6489f305ca8ba25b37fba",
  "texts": {
   "pn_address": "كود ئاستىدىكى ئادرېس",
   "pn_camera_on": "كود ئىزدەۋاتىدۇ.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "بۇ ئۈسكۈنىنى بىر تىجارەتكە ئۇلاش",
   "pn_k_join_queue": "ئۆچىرەتكە قوشۇلۇش",
   "pn_k_open": "LynkOmni بېتىنى ئېچىش",
+  "pn_k_open_ballot": "ئاۋاز بېلىتىنى ئېچىش",
   "pn_k_pay": "تۆلەش",
   "pn_needs_net": "داۋاملاشتۇرۇش ئۈچۈن تورغا ئۇلىنىڭ. كود بۇ يەردە قالىدۇ.",
   "pn_no_camera": "كامېرا بۇ يەردە كودنى ئوقۇيالمايدۇ. كود ئاستىغا يېزىلغان ئادرېسنى كىرگۈزۈڭ.",

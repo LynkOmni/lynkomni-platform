@@ -4,9 +4,8 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "676798b18ea9634fc759dce2bf89d284f250ee53c8bc1dcb192097e4e0dee69f",
+ "source_sha256": "2fb0e939df8c15d690f0388e84679fcf7eb8cdd18496cb09ac935f3fab384479",
  "texts": {
-  "mh_allergic": "ஒவ்வாமை: {list}",
   "mh_allergic_how": "ஒவ்வொரு மருத்துவரிடமும் மருந்தாளரிடமும் சொல்லுங்கள்.",
   "mh_allergies": "ஒவ்வாமைகள்",
   "mh_ask": "மருத்துவகத்திடம் காரணம் கேள்",

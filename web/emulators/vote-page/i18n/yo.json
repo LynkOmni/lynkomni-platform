@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "yo",
+ "native": "Yorùbá",
+ "source_sha256": "7abfee904a4377921a59cda6029ced756f0bf528f43270069ae071057db023f5",
+ "texts": {
+  "title": "Ojú ìwé ìdìbò",
+  "vp_chair": "Yan alága tuntun",
+  "vp_con": "Ìsọ̀ ọjà tó dára jù lọ",
+  "vp_motion": "Ṣíṣí ní ọjọ́ Àìkú",
+  "vp_no": "Rárá",
+  "vp_order": "Iṣẹ́ wo ló kọ́kọ́?",
+  "vp_pet": "Ibi ìkọjá aláàbò nítòsí ilé ẹ̀kọ́",
+  "vp_pet_text": "Àwọn ọmọdé ń kọjá ọ̀nà tí ọkọ̀ pọ̀ sí ní gbogbo àárọ̀.",
+  "vp_r_against": "Àwọn òṣìṣẹ́ nílò ọjọ́ ìsinmi.",
+  "vp_r_for": "Àwọn ìdílé máa ń ráyè ní ọjọ́ náà.",
+  "vp_s1": "Ẹ̀kọ́ ìrọ̀lẹ́ púpọ̀ sí i",
+  "vp_s2": "Owó ọdọọdún tó dínkù",
+  "vp_s3": "Pápá ìṣeré tuntun",
+  "vp_yes": "Bẹ́ẹ̀ ni"
+ }
+}

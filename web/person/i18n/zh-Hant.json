@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "5914bc9e3f3ff0d4a1db85ee8a75dae6f9aa3367946a777f08928970340720ea",
+ "source_sha256": "94313a1199d8ac1ceccc5e27370e39be5fcc20535fb6489f305ca8ba25b37fba",
  "texts": {
   "pn_address": "條碼下方的網址",
   "pn_camera_on": "正在尋找條碼。",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "將此裝置連接到商家",
   "pn_k_join_queue": "加入排隊",
   "pn_k_open": "開啟 LynkOmni 頁面",
+  "pn_k_open_ballot": "開啟選票",
   "pn_k_pay": "付款",
   "pn_needs_net": "請連接網際網路以繼續。此條碼會保留在這裡。",
   "pn_no_camera": "相機在此無法讀取條碼。請輸入條碼下方的網址。",

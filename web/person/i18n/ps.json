@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "5914bc9e3f3ff0d4a1db85ee8a75dae6f9aa3367946a777f08928970340720ea",
+ "source_sha256": "94313a1199d8ac1ceccc5e27370e39be5fcc20535fb6489f305ca8ba25b37fba",
  "texts": {
   "pn_address": "د کوډ لاندې پته",
   "pn_camera_on": "د کوډ لټون روان دی.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "دا وسیله له سوداګرۍ سره ونښلوئ",
   "pn_k_join_queue": "په کتار کې ودرېږئ",
   "pn_k_open": "د LynkOmni پاڼه پرانیزئ",
+  "pn_k_open_ballot": "د رایې پاڼه پرانیزئ",
   "pn_k_pay": "تادیه وکړئ",
   "pn_needs_net": "د دوام لپاره انټرنېټ سره ونښلئ. کوډ همدلته پاتې کېږي.",
   "pn_no_camera": "کامره دلته کوډونه نه شي لوستلی. د کوډ لاندې لیکل شوې پته ولیکئ.",

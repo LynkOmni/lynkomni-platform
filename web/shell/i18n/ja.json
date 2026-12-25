@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
  "texts": {
   "account_menu": "アカウント",
   "action_add": "最初の 1 件を追加",
@@ -206,6 +206,8 @@
   "emk_em_attend_reception": "来訪者受付",
   "emk_em_attend_visitor_kiosk": "来訪者キオスク",
   "emk_em_essential_agent_counter": "代理店カウンター",
+  "emk_em_gate_guard": "ゲート警備アプリ",
+  "emk_em_gate_lane_booth": "レーンブースアプリ",
   "emk_em_guard_gate_post": "ゲート詰所アプリ",
   "emk_em_guard_monitoring_wall": "監視ウォール",
   "emk_em_guard_patrol_phone": "巡回アプリ",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "d77a0c04d959b143dda582e631eb44d0e28bd1077881d6436cec84aa5be7a914",
+ "source_sha256": "e18b81b05a62de236770779e4f06cdcf66d7f20b72c3bd20478d0d00cb1a3ab7",
  "texts": {
   "hc_add": "הוספה",
   "hc_add_visit": "הוספת ביקור: {amount}",
@@ -22,7 +22,6 @@
   "hc_cash_all": "מזומן התקבל",
   "hc_choose_colour": "הצבע נבחר על ידך.",
   "hc_critical": "תוצאה מסוכנת: {name}, {test} {n}",
-  "hc_critical_wait": "שוחררה לפני {n} דק'. קוראים ל{name}.",
   "hc_days": "לכמה ימים",
   "hc_done": "בוצע",
   "hc_finish": "הביקור הסתיים",

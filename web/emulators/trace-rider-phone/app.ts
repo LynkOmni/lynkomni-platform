@@ -4,6 +4,7 @@
  *  (ts/src/tracelive.ts LiveTrace, tracewide.ts LiveTraceWide, tracecare.ts LiveTraceCare): a recalled parcel is never loaded, five wrong
  *  codes stop until a person at the shop helps, and cash is recorded as the shop's. Works offline; sent when a link exists. No
  *  position, name or address is ever in an event. Sample data only. */
+import { alertNoteHtml } from "../../../ts/src/alertcard.js";
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
@@ -117,7 +118,7 @@ function detail(s: TrShipment): string {
   const x = STOPS[s.id]!, sealed = BOXES.boxes.get(s.id)?.seals.get(1), open = s.issues.find((i) => i.id === S.issue), locked = (WIDE.visits.find((v) => v.shipment === s.id)?.wrong ?? 0) >= SHIPPING.last_mile.code_tries;
   const head = `${backLink()}<h2>${esc(s.ref)}</h2><p>${esc(t(x.area))}${done(s) || x.back || held(s) ? "" : ` · ${esc(t("trr_round", { n: s.weights.length }))}`}</p><p class="state">${esc(stateWord(s))}</p>${note()}`;
   if (done(s) || x.back) return `${head}${S.msg ? noticeHtml(t, { level: "warning", text: S.msg, how: t("fd_ask_manager") }) : ""}<button class="primary" data-act="view:stops">${esc(t("trr_stops"))}</button>`;
-  if (held(s)) return `${head}${noticeHtml(t, { level: "error", text: t("trr_held"), how: t("fd_ask_manager") })}`;
+  if (held(s)) return `${head}${alertNoteHtml(t, { word: "please_check", text: t("trr_held"), how: t("fd_ask_manager") })}`;
   if (!all(s)) return `${head}${noticeHtml(t, { level: "warning", text: t("trr_not_loaded"), fix: { act: "view:load", label: t("trr_load") } })}`;
   if (open) return `${head}<h3>${esc(t("trr_next"))}</h3><div class="mreasons" role="group" aria-label="${esc(t("trr_next"))}">${SHIPPING.exceptions[open.problem].map((n) => `<button class="secondary" data-act="next:${n}">${esc(nextWord(n))}</button>`).join("")}</div>`;
   if (S.failing) return `${head}<div class="mreasons" role="group" aria-label="${esc(t("trr_fail"))}">${AT_DOOR.map((p) => `<button class="secondary" data-act="fail:${p}">${esc(problemWord(p))}</button>`).join("")}</div>`;

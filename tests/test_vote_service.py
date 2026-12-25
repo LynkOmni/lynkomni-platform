@@ -131,8 +131,11 @@ class Safety(Base):
         first = self.v.cast("m1", self.vid, self.codes["M1"], self.ballot([1, 0]))
         self.v.cast("m1", self.vid, self.codes["M1"], self.ballot([0, 1]))
         lst = self.v.public_list(self.vid)
-        self.assertEqual(lst["replaced"], [first])
+        self.assertEqual((lst["not_counted"], "replaced" in lst), (None, False), "while voting is open nobody can see that a ballot was replaced")
         self.assertEqual(self.v.close("m1", self.vid), 1, "only the newer ballot counts")
+        self.assertEqual((self.v.public_list(self.vid)["not_counted"], self.v.not_counted_for("m1", self.vid, "observer")), (1, [first]))
+        with self.assertRaises(PermissionError):
+            self.v.not_counted_for("m1", self.vid, "organiser")
         self.assertEqual([k for k, _ in self.v.links.items() if k.startswith(self.vid)], [])
 
     def test_one_trustee_or_a_false_opening_never_opens_the_count(self):

@@ -31,7 +31,7 @@ class Market:
         s.p = platform
         s.shops, s.listings, s.orders, s.asked = {}, {}, {}, {}        # merchant -> settings; listing id -> listing; order id -> order; (buyer, key) -> order id
         s.pays, s.holds, s.lists, s.alerts = {}, {}, {}, {}
-        s.regular = {}
+        s.regular, s.closed = {}, set()                                   # closed: shops whose Storefront was deleted for good
         s.backs, s.problems, s.returns, s.reviews = {}, {}, {}, {}
         s.visits, s.words, s.today = {}, {}, {}                          # the shop's figures: (merchant, day, listing) -> visits; (merchant, day, digest) -> {n, word}; (day, digest) marks, deleted when their day ends
         s.p.c.store.observers.append(s._follow)
@@ -62,9 +62,18 @@ class Market:
         if regular_off_bps is not None and (not M.whole(regular_off_bps) or regular_off_bps > M.REGULAR["most_off_bps"]): raise ValueError("a discount is between nothing and half the price")
         s.shops[m] = {"regular_off_bps": regular_off_bps, "returns": returns, "own": own, "show_offers": bool(show_offers), "pays_up_to": pays_up_to}
 
+    def close(s, m, now=None):
+        """A deleted Storefront: nothing is on offer any more, and every regular order ends with its instruction."""
+        t = _now(now); s.closed.add(m)
+        for x in s.listings.values():
+            if x["merchant"] == m: x["live"] = False
+        for rid, r in s.regular.items():
+            if r["merchant"] == m and r["state"] != "stopped": s.stop_regular(r["buyer"], rid, t)
+
     def put(s, m, name, category, price, text="", ways=None, unit=None, on_hand_milli=None, listing=None, product=None, code=None, now=None):
         """Lists an item, or changes one of the shop's own. `on_hand_milli` None: the shop does not count this item's stock; `code` is the
         number under the product's barcode."""
+        if m in s.closed: raise ValueError("this Storefront was deleted")
         if code and not M.product_code(code): raise ValueError("this is not a product's barcode number: check each digit")
         cur = s._biz(m)["currency"]
         if category not in M.open_categories(): raise ValueError("this category is not open yet")

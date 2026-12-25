@@ -1,4 +1,6 @@
 import { CD_PAGES } from "../src/cdpview.js";
+import { AC_PAGES } from "../src/academyview.js";
+import { KD_PAGES } from "../src/checkview.js";
 import { CU_PAGES } from "../src/communityview.js";
 import { GV_PAGES } from "../src/goliveview.js";
 import { EI_PAGES } from "../src/einvview.js";
@@ -50,7 +52,9 @@ const FD: Record<string, string> = JSON.parse(readFileSync(`${root}/web/fields/s
 const WK: Record<string, string> = JSON.parse(readFileSync(`${root}/web/work/strings.en.json`, "utf8"));     // the expenses pages share LynkHR's people and sample words
 const SH: Record<string, string> = JSON.parse(readFileSync(`${root}/web/shell/strings.en.json`, "utf8"));    // the five states' words
 const PL: Record<string, string> = JSON.parse(readFileSync(`${root}/web/portal/strings.en.json`, "utf8"));   // the supplier's own words
-const t = (k: string, v: Record<string, string | number> = {}): string => (EN[k] ?? NV[k] ?? FD[k] ?? WK[k] ?? SH[k] ?? PL[k] ?? `MISSING:${k}`).replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m));
+const CK: Record<string, string> = JSON.parse(readFileSync(`${root}/web/check/strings.en.json`, "utf8"));     // LynkCheck's own words
+const AK: Record<string, string> = JSON.parse(readFileSync(`${root}/web/academy/strings.en.json`, "utf8"));   // LynkAcademy's own words
+const t = (k: string, v: Record<string, string | number> = {}): string => (EN[k] ?? NV[k] ?? FD[k] ?? WK[k] ?? SH[k] ?? PL[k] ?? CK[k] ?? AK[k] ?? `MISSING:${k}`).replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m));
 const view = (role = "owner", user = "u-owner") => { keepValue(ACC_KEEP, null); keepValue(`${ACC_KEEP}.sample`, null); keepValue(`${ACC_KEEP}.group`, null); return fresh(role, user); };   // each test starts with empty books
 const fresh = (role: string, user: string) => new OfficeView({ t, money: (n) => `$${(n / 100).toFixed(2)}`, icon: () => "", chip: (s) => `[${s}]`, nav: NAV, role, user, today: "2026-11-20", taxBp: () => 1800 });
 
@@ -60,7 +64,7 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(DEV_PAGES as readonly string[]).includes(p.id) && !(GV_PAGES as readonly string[]).includes(p.id) && !(TC_PAGES as readonly string[]).includes(p.id) && !([...DV_PAGES, ...SEA_PAGES, ...AIR_PAGES] as readonly string[]).includes(p.id) && !(GD_PAGES as readonly string[]).includes(p.id) && !(RD_PAGES as readonly string[]).includes(p.id) && !(CU_PAGES as readonly string[]).includes(p.id) && !(DR_PAGES as readonly string[]).includes(p.id) && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EI_PAGES as readonly string[]).includes(p.id) && !(CD_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && !(DEV_PAGES as readonly string[]).includes(p.id) && !(GV_PAGES as readonly string[]).includes(p.id) && !(TC_PAGES as readonly string[]).includes(p.id) && !([...DV_PAGES, ...SEA_PAGES, ...AIR_PAGES] as readonly string[]).includes(p.id) && !(GD_PAGES as readonly string[]).includes(p.id) && !(RD_PAGES as readonly string[]).includes(p.id) && !(CU_PAGES as readonly string[]).includes(p.id) && !(KD_PAGES as readonly string[]).includes(p.id) && !(AC_PAGES as readonly string[]).includes(p.id) && !(DR_PAGES as readonly string[]).includes(p.id) && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EI_PAGES as readonly string[]).includes(p.id) && !(CD_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
 });
 test("LynkDev's pages say they are practice, start with a first step, and draw the sample in full", () => {
@@ -1101,4 +1105,30 @@ test("LynkHub's page for a developer names every problem, and the sample app can
 test("LynkHub: a price for one business, one yes for all of them, and quality only from real figures", () => {
   const v = view(); v.act("of:dp:sample"); v.draw("lynkdev", "hub_show"); v.input("of:dp:f:hs_offer_to", "blue-hill-cafe"); v.input("of:dp:f:hs_offer", "4,50"); v.act("of:dp:hub:offer"); v.input("of:dp:f:shop", "blue-hill-cafe"); let h = v.draw("lynkdev", "hub_mine"); assert.ok(h.includes(EN["hb_offers"]!)); v.act(/data-act="(of:dp:hub:take:[^"]+)"/.exec(h)![1]!);
   const L = v.dp.hb.hub, id = v.dp.app!.id; assert.deepEqual(L.priceFor(id, "blue-hill-cafe"), { cents: 450, period: "month" }); h = v.draw("lynkdev", "hub_find"); const busy = L.rows.find((r) => r.live?.name === "Busy Hours")!.app; v.act(`of:dp:hub:show:${busy}`); v.act("of:dp:hub:joinall"); assert.equal(L.figures(busy).inside, 2); assert.deepEqual(L.missing(busy), ["calls"]); assert.ok(!v.draw("lynkdev", "hub_find").includes(EN["hb_quality"]!));
+});
+test("LynkCheck's review desk starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
+  const v = view();
+  for (const p of KD_PAGES) assert.ok(!v.draw("lynkcheck", p).includes(CK["kd_sample_on"]!), `${p} shows no sample before it is loaded`);
+  v.act("of:kd:sample");
+  v.act("of:kd:ins:sample");
+  for (const p of KD_PAGES) { const h = v.draw("lynkcheck", p); assert.ok(h.includes(CK[p === "ck_scan" ? "kc_sample" : "kd_sample_on"]!), `${p} is labelled Sample`); assert.ok(!/MISSING:/.test(h), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); }
+});
+
+test("LynkAcademy's pages start empty with a first step, a loaded sample is labelled on every page, and learning goes from a lesson to a certificate", () => {
+  const v = view();
+  for (const p of AC_PAGES) { const h = v.draw("lynkacademy", p); assert.ok(!h.includes(AK["ac_sample_on"]!), p); assert.ok(!/MISSING:/.test(h), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); }
+  v.act("of:ac:sample");
+  for (const p of AC_PAGES) { const h = v.draw("lynkacademy", p); assert.ok(h.includes(AK["ac_sample_on"]!), p); assert.ok(!/MISSING:|undefined|NaN/.test(h), `${p}: ${h.match(/MISSING:\w+|undefined|NaN/)?.[0]}`); }
+  const L = v.ac.learn, A = v.ac.X, c = A.courses[0]!.id; v.input("of:ac:who", "amina"); v.draw("lynkacademy", "ac_learn");
+  for (const a of [`open:${c}`, `lesson:${c}.l2`, "finish", `lesson:${c}.l3`, "sit"]) v.act(`of:ac:l:${a}`);
+  v.act(`of:ac:l:pick:${c}.q1:1`); v.act(`of:ac:l:pick:${c}.q2:1`); v.input(`of:ac:l:f:q:${c}.q3`, "3"); v.act("of:ac:l:hand"); assert.ok(L.html().includes("Passed with 100%")); assert.equal(A.certsOf("amina").length, 1);
+  v.act("of:ac:l:course"); v.input("of:ac:l:f:ask", "What must I never put on burning oil?"); v.act("of:ac:l:help"); assert.ok(L.html().includes("Never put water on burning oil."));
+});
+test("LynkAcademy's builder: rows typed at once, drafts from the lessons, what is missing, and publishing only by somebody else", () => {
+  const v = view(), D = (p: string) => v.draw("lynkacademy", p), who = (x: string) => v.input("of:ac:who", x); D("ac_courses"); v.input("of:ac:f:title", "Bread (sample)"); v.act("of:ac:new"); D("ac_build");
+  v.input("of:ac:grid:les:0:title", "Dough"); v.input("of:ac:grid:les:0:text", "Knead for 10 minutes. Rest it."); v.input("of:ac:grid:les:1:text", "No title"); v.act("of:ac:lessons"); assert.ok(D("ac_build").includes("Fill in every box")); const c = v.ac.X.courses[0]!; assert.equal(c.lessons.length, 1);
+  v.act("of:ac:draft"); D("ac_build"); v.act("of:ac:questions"); assert.deepEqual(c.bank.map((q) => [q.text, q.number!.is]), [["Knead for … minutes.", "10"]]);
+  v.input("of:ac:grid:qs:0:text", "Rest it?"); v.input("of:ac:grid:qs:0:options", "yes; later"); v.input("of:ac:grid:qs:0:right", "never"); v.act("of:ac:questions"); assert.equal(c.bank.length, 1); v.input("of:ac:grid:qs:0:right", "Later"); v.act("of:ac:questions"); assert.deepEqual(c.bank[1]!.right, [1]);
+  v.input("of:ac:f:qn", "3"); v.input("of:ac:f:qpass", "80"); v.input("of:ac:f:qtries", "2"); v.act("of:ac:quiz"); assert.ok(D("ac_build").includes(AK["ac_p_bank_small"]!)); v.act(`of:ac:drop:${c.lessons[1]!.id}`); v.input("of:ac:f:qn", "2"); v.act("of:ac:quiz"); v.act(`of:ac:send:${c.id}`); assert.equal(c.state, "review");
+  v.act(`of:ac:publish:${c.id}`); assert.ok(D("ac_courses").includes(AK["ac_why_own"]!)); who("jean"); v.act(`of:ac:publish:${c.id}`); assert.equal(c.state, "published");
 });

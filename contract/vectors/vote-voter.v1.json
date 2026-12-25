@@ -1,0 +1,712 @@
+{
+ "looks": [
+  {
+   "ballot": "choose",
+   "marks": [
+    1
+   ],
+   "rules": {},
+   "expect": {
+    "values": [
+     0,
+     1,
+     0
+    ],
+    "stop": null,
+    "warn": null
+   }
+  },
+  {
+   "ballot": "choose",
+   "marks": [],
+   "rules": {},
+   "expect": {
+    "values": null,
+    "stop": "too_few",
+    "warn": null
+   }
+  },
+  {
+   "ballot": "choose",
+   "marks": [],
+   "rules": {
+    "blank": true
+   },
+   "expect": {
+    "values": [
+     0,
+     0,
+     0
+    ],
+    "stop": null,
+    "warn": "blank"
+   }
+  },
+  {
+   "ballot": "choose",
+   "marks": [
+    0,
+    1
+   ],
+   "rules": {},
+   "expect": {
+    "values": null,
+    "stop": "too_many",
+    "warn": null
+   }
+  },
+  {
+   "ballot": "choose",
+   "marks": [
+    3
+   ],
+   "rules": {},
+   "expect": {
+    "values": null,
+    "stop": "not_allowed",
+    "warn": null
+   }
+  },
+  {
+   "ballot": "choose",
+   "marks": [
+    1,
+    1
+   ],
+   "rules": {},
+   "expect": {
+    "values": null,
+    "stop": "not_allowed",
+    "warn": null
+   }
+  },
+  {
+   "ballot": "approve",
+   "marks": [
+    0,
+    2
+   ],
+   "rules": {},
+   "expect": {
+    "values": [
+     1,
+     0,
+     1
+    ],
+    "stop": null,
+    "warn": null
+   }
+  },
+  {
+   "ballot": "approve",
+   "marks": [],
+   "rules": {},
+   "expect": {
+    "values": [
+     0,
+     0,
+     0
+    ],
+    "stop": null,
+    "warn": "blank"
+   }
+  },
+  {
+   "ballot": "rank",
+   "marks": [
+    2,
+    0,
+    1
+   ],
+   "rules": {},
+   "expect": {
+    "values": [
+     2,
+     3,
+     1
+    ],
+    "stop": null,
+    "warn": null
+   }
+  },
+  {
+   "ballot": "rank",
+   "marks": [
+    1
+   ],
+   "rules": {},
+   "expect": {
+    "values": [
+     0,
+     1,
+     0
+    ],
+    "stop": null,
+    "warn": "only_some"
+   }
+  },
+  {
+   "ballot": "rank",
+   "marks": [
+    1,
+    1
+   ],
+   "rules": {},
+   "expect": {
+    "values": null,
+    "stop": "rank_twice",
+    "warn": null
+   }
+  },
+  {
+   "ballot": "rank",
+   "marks": [],
+   "rules": {},
+   "expect": {
+    "values": [
+     0,
+     0,
+     0
+    ],
+    "stop": null,
+    "warn": "blank"
+   }
+  },
+  {
+   "ballot": "points",
+   "marks": {
+    "0": 2,
+    "2": 1
+   },
+   "rules": {},
+   "expect": {
+    "values": [
+     2,
+     0,
+     1
+    ],
+    "stop": null,
+    "warn": null
+   }
+  },
+  {
+   "ballot": "points",
+   "marks": {
+    "0": 2
+   },
+   "rules": {},
+   "expect": {
+    "values": null,
+    "stop": "points_left",
+    "warn": null
+   }
+  },
+  {
+   "ballot": "points",
+   "marks": {
+    "0": 4
+   },
+   "rules": {},
+   "expect": {
+    "values": null,
+    "stop": "points_over",
+    "warn": null
+   }
+  },
+  {
+   "ballot": "points",
+   "marks": {
+    "0": 60,
+    "1": 40
+   },
+   "rules": {
+    "points": 100
+   },
+   "expect": {
+    "values": [
+     60,
+     40,
+     0
+    ],
+    "stop": null,
+    "warn": null
+   }
+  },
+  {
+   "ballot": "scores",
+   "marks": {
+    "0": 5,
+    "1": 0,
+    "2": 3
+   },
+   "rules": {},
+   "expect": {
+    "values": [
+     5,
+     0,
+     3
+    ],
+    "stop": null,
+    "warn": null
+   }
+  },
+  {
+   "ballot": "scores",
+   "marks": {
+    "0": 5
+   },
+   "rules": {},
+   "expect": {
+    "values": [
+     5,
+     0,
+     0
+    ],
+    "stop": null,
+    "warn": "only_some"
+   }
+  },
+  {
+   "ballot": "scores",
+   "marks": {},
+   "rules": {},
+   "expect": {
+    "values": [
+     0,
+     0,
+     0
+    ],
+    "stop": null,
+    "warn": "blank"
+   }
+  },
+  {
+   "ballot": "scores",
+   "marks": {
+    "0": 6
+   },
+   "rules": {},
+   "expect": {
+    "values": null,
+    "stop": "not_allowed",
+    "warn": null
+   }
+  },
+  {
+   "ballot": "grades",
+   "marks": {
+    "0": 6,
+    "1": 1,
+    "2": 1
+   },
+   "rules": {
+    "top": 6
+   },
+   "expect": {
+    "values": [
+     6,
+     1,
+     1
+    ],
+    "stop": null,
+    "warn": null
+   }
+  },
+  {
+   "ballot": "credits",
+   "marks": {
+    "0": 3
+   },
+   "rules": {},
+   "expect": {
+    "values": [
+     3,
+     0,
+     0
+    ],
+    "stop": null,
+    "warn": null
+   }
+  },
+  {
+   "ballot": "credits",
+   "marks": {
+    "0": 4
+   },
+   "rules": {},
+   "expect": {
+    "values": null,
+    "stop": "not_allowed",
+    "warn": null
+   }
+  },
+  {
+   "ballot": "scores",
+   "marks": {
+    "0": -1
+   },
+   "rules": {},
+   "expect": {
+    "values": null,
+    "stop": "not_allowed",
+    "warn": null
+   }
+  }
+ ],
+ "names": [
+  "Amina",
+  "Bruno",
+  "Chloé",
+  "Dina"
+ ],
+ "orders": [
+  {
+   "seed": "a",
+   "expect": [
+    0,
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "seed": "b",
+   "expect": [
+    3,
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "seed": "c",
+   "expect": [
+    2,
+    0,
+    1,
+    3
+   ]
+  }
+ ],
+ "windows": [
+  {
+   "a": [
+    10,
+    20,
+    9,
+    null,
+    [],
+    null
+   ],
+   "expect": "soon"
+  },
+  {
+   "a": [
+    10,
+    20,
+    10,
+    null,
+    [],
+    null
+   ],
+   "expect": "open"
+  },
+  {
+   "a": [
+    10,
+    20,
+    20,
+    null,
+    [],
+    null
+   ],
+   "expect": "closed"
+  },
+  {
+   "a": [
+    10,
+    20,
+    5,
+    4,
+    [],
+    null
+   ],
+   "expect": "early"
+  },
+  {
+   "a": [
+    10,
+    20,
+    5,
+    4,
+    [
+     "north"
+    ],
+    "south"
+   ],
+   "expect": "soon"
+  },
+  {
+   "a": [
+    10,
+    20,
+    5,
+    4,
+    [
+     "north"
+    ],
+    "north"
+   ],
+   "expect": "early"
+  },
+  {
+   "a": [
+    null,
+    null,
+    1,
+    null,
+    [],
+    null
+   ],
+   "expect": "open"
+  }
+ ],
+ "key": "485f407fc43988e01e15471e19df36f66baa6623546857990438dd0a20064b300ffbcec3942b6dcbd9c11f48bf6ca621d1d5d331a7f5e444b374bb493ee18960c9afbfe5d685f782b1480a46aa6a705e971b7c74c7423a2b49a51071452813aed24cd419abe190fd63747ca27754d8d41eaffdd483aaede9d81d12ac88559dcaf65497aa1af338a735821b01a51ffe6f6ff9d16da1708ad66293449b95a1a55c2d343ab50d769e2835ccb643238b7574ce2abaa36d15b0f8645ec29eebfbbfffd378fb4976c790db2be124840538b5da76f0147929ac2c185ea056f183e34ab22c47061af5b2f82945e7a19346ff954d416a22b9f17401f11efca63dec333351",
+ "vote_id": "vote-1",
+ "contests": [
+  {
+   "id": "main",
+   "options": 3,
+   "values": [
+    0,
+    1
+   ],
+   "totals": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "two",
+   "options": 3,
+   "values": [
+    0,
+    1
+   ],
+   "totals": [
+    0,
+    1
+   ]
+  }
+ ],
+ "seed": "seed-1",
+ "print": "e9b35830ac1a0c4d31eba41ff770329b585febde18c1965692150d3b7b3be40e",
+ "first": [
+  [
+   "ddd71bb9ec09ada9d7d7adf8c811eb78c78506758bfbc6e9e4fb5a60d4ae7c3d7d9699b2acb0d65d37d652d08c7f10b1b5c4cd37093d012b41db80fc3313b1bc1a6c125a53e16d423f84dbc92884483307516548a4fd6f59c62dd9fdc734ac9351dc914fb947e0e04f14fdb681fa4e4a8cd8e5079935fab4adb832ce9438732afe0ad22134add9256c7fe828a0309e66b4127d225c19d188e270bde9c52ec1c99326554e9741b195f572d68e5d4ed8f7806c7db9f2daa8d2743eb3cc72753cff8c9a05ea7b2ff08bc9b52130cfc25ad13d853b98e0fd6c85dabbbc597baa632861f48425f2ae5a7dd0bbd81418bf049d370d85d07e3408c4130d3ee234cfe342",
+   "deed0c4a68e7a28e851168edff1d90c1c154c8a24e9e8cfacd2384fbc64279a74084c79a92b10fed8487accfc7a23e06df8174eed1985d7bb66e2ed89ddb50e0c39d09fc137b62c58e85d5b22c488c9f6bc33d0139b6df2df668f0869a8be1b982eb028adbbbfad7d46ac145699e088c31f4efa14ae378be9e1c5df624a4f7461c052b9f0077db6af85f5938d5fd46c6940a71d9abb159112625ea656be0375e8ed6cd136f3cfd2668be5d8f21629e7ee81cbb4d7bd48a213ce7e5c0ce40480203bb74131f0ffaebbaa2371b1008cedd1d1dc6960181ce3b0356b1a19080056dc29600f9aaa2b00d1e202f88dc5ae2685b9e71a5efa6c190e28551407f165d41"
+  ],
+  [
+   "b9eb0c870bbdcfaf115b56e2ea4720332f35833be18600f63e3b5950cf3a730131919a3ac2a24047c6a93c66e19269d0c56fdc5c85c757b4494321de4d3ad10363e124c45ae75aaf532044a8db142d97db887b8ea01acb674d827f26b34ab47e02ca300c67b13938d36b97130544c4380cfed40fdb9c4b0f2dad22c5d6925bab1ce2f5bb11ea80cd155a3b0d01b6226d5fbde898653b417ac29831eb8cb1c2e9b94676b9f7c5211e20c2411a52dcd7f7f907b0138dc6578d0d85f2d8b552216cd910e94b7ead1aeecd782e3b10afc8d812ac64540bad4890b203e812d380bd2ec38942e4fa33e144030f1de9d90bfd63f954f70a16648c27518156b56f87708a",
+   "97adf31e4f071ee426ff7b46b7c1d08277415dd677b04c86d84880789ca229d1428f144c770dc5298eb18670df6922128b5360bde33ecf44d4d760b6abd8ecf373741372686b05b1ef9b62e140331ca4e1ae7fced3596c26c7e16fb06bb1977e63b12c0a55c5ab8c3701bad34d57f509c60a8d6334c601d2bf32f8b595cebfe1f205fc3d48964c81d0cb35c3980db94a3f601d71f886aacc7f8b7bb085d6db796f6da7e0a3e03ad961dfd27ee15ff987ecb3e0c50055789fb3b760ae8bcee51858959a0589ff25b513564d05aed13f492f814570e84d935d8a755fee46beb1f8ad81539395f357acd907214947aa3bbd79f65588cccaff0a18b141f52578bad0"
+  ],
+  [
+   "da51bac792ee7ad90cf12d564062c3a5ef4d1cd91de9fc715a90fceeea3b34c7c358b94ea68b318607886571192f27d842d75ba31df59ddff506539ff3720d9a2fe3593ee39b12d14f470a54fd3ca15629b4969bf0bc0ebbef7afde237181321d4187473cba0e4ef0ae41123a9d2d9237ffa9fca34c11f61b2e2f2ccb29e4ec945f48693cda2465a9e97fb0a142a9f699f059ac2a7cf95e6426cdcc928eee7044956225214bb3dd33eb65fb9b4d351f3d12e1d8812c1b7a7a693ebfe93b72f1ec65c9515ccbae71675dbb0d9e653c8e5518b3cbfa95c749318488a95df0c584d30c61a37dab322ebea4d292dc3f8ea5b4061ca952e7cd1636c3019c15533c2c2",
+   "7593ec5504023b5b3f83e344a32217ed651601135edb010a437ff2d989b1e15c1b71592aca3a415862b19e84894aba26d9390286a1688f83ed1b07b3a9633c2704402d2af138268d0ad492046a188b9adb2710fdabe7ed458801d8c9a1ed9c9c25d0e506ef6442e4477aca5b9c2f28456b7bf27868f1b0a32593892eb52c94e192924ae6cf39a538cfb8e05d03e06f38ee260c0abb3b31eae6ac5f207416e9c09540dbf06b177507c690970ca059e831c5ccdb567b3ccf97a7d7559cb16c388217fd0747bfbe59557db6027ff0affb4cb15846f945f8b9a63b2e25b4ccc1f18a7b87a37832f24f586e2660c64a4bd2001622e6bb9c67c4db478471da5b7eb159"
+  ]
+ ],
+ "ballot": [
+  {
+   "contest": "main",
+   "cts": [
+    [
+     "ddd71bb9ec09ada9d7d7adf8c811eb78c78506758bfbc6e9e4fb5a60d4ae7c3d7d9699b2acb0d65d37d652d08c7f10b1b5c4cd37093d012b41db80fc3313b1bc1a6c125a53e16d423f84dbc92884483307516548a4fd6f59c62dd9fdc734ac9351dc914fb947e0e04f14fdb681fa4e4a8cd8e5079935fab4adb832ce9438732afe0ad22134add9256c7fe828a0309e66b4127d225c19d188e270bde9c52ec1c99326554e9741b195f572d68e5d4ed8f7806c7db9f2daa8d2743eb3cc72753cff8c9a05ea7b2ff08bc9b52130cfc25ad13d853b98e0fd6c85dabbbc597baa632861f48425f2ae5a7dd0bbd81418bf049d370d85d07e3408c4130d3ee234cfe342",
+     "deed0c4a68e7a28e851168edff1d90c1c154c8a24e9e8cfacd2384fbc64279a74084c79a92b10fed8487accfc7a23e06df8174eed1985d7bb66e2ed89ddb50e0c39d09fc137b62c58e85d5b22c488c9f6bc33d0139b6df2df668f0869a8be1b982eb028adbbbfad7d46ac145699e088c31f4efa14ae378be9e1c5df624a4f7461c052b9f0077db6af85f5938d5fd46c6940a71d9abb159112625ea656be0375e8ed6cd136f3cfd2668be5d8f21629e7ee81cbb4d7bd48a213ce7e5c0ce40480203bb74131f0ffaebbaa2371b1008cedd1d1dc6960181ce3b0356b1a19080056dc29600f9aaa2b00d1e202f88dc5ae2685b9e71a5efa6c190e28551407f165d41"
+    ],
+    [
+     "b9eb0c870bbdcfaf115b56e2ea4720332f35833be18600f63e3b5950cf3a730131919a3ac2a24047c6a93c66e19269d0c56fdc5c85c757b4494321de4d3ad10363e124c45ae75aaf532044a8db142d97db887b8ea01acb674d827f26b34ab47e02ca300c67b13938d36b97130544c4380cfed40fdb9c4b0f2dad22c5d6925bab1ce2f5bb11ea80cd155a3b0d01b6226d5fbde898653b417ac29831eb8cb1c2e9b94676b9f7c5211e20c2411a52dcd7f7f907b0138dc6578d0d85f2d8b552216cd910e94b7ead1aeecd782e3b10afc8d812ac64540bad4890b203e812d380bd2ec38942e4fa33e144030f1de9d90bfd63f954f70a16648c27518156b56f87708a",
+     "97adf31e4f071ee426ff7b46b7c1d08277415dd677b04c86d84880789ca229d1428f144c770dc5298eb18670df6922128b5360bde33ecf44d4d760b6abd8ecf373741372686b05b1ef9b62e140331ca4e1ae7fced3596c26c7e16fb06bb1977e63b12c0a55c5ab8c3701bad34d57f509c60a8d6334c601d2bf32f8b595cebfe1f205fc3d48964c81d0cb35c3980db94a3f601d71f886aacc7f8b7bb085d6db796f6da7e0a3e03ad961dfd27ee15ff987ecb3e0c50055789fb3b760ae8bcee51858959a0589ff25b513564d05aed13f492f814570e84d935d8a755fee46beb1f8ad81539395f357acd907214947aa3bbd79f65588cccaff0a18b141f52578bad0"
+    ],
+    [
+     "da51bac792ee7ad90cf12d564062c3a5ef4d1cd91de9fc715a90fceeea3b34c7c358b94ea68b318607886571192f27d842d75ba31df59ddff506539ff3720d9a2fe3593ee39b12d14f470a54fd3ca15629b4969bf0bc0ebbef7afde237181321d4187473cba0e4ef0ae41123a9d2d9237ffa9fca34c11f61b2e2f2ccb29e4ec945f48693cda2465a9e97fb0a142a9f699f059ac2a7cf95e6426cdcc928eee7044956225214bb3dd33eb65fb9b4d351f3d12e1d8812c1b7a7a693ebfe93b72f1ec65c9515ccbae71675dbb0d9e653c8e5518b3cbfa95c749318488a95df0c584d30c61a37dab322ebea4d292dc3f8ea5b4061ca952e7cd1636c3019c15533c2c2",
+     "7593ec5504023b5b3f83e344a32217ed651601135edb010a437ff2d989b1e15c1b71592aca3a415862b19e84894aba26d9390286a1688f83ed1b07b3a9633c2704402d2af138268d0ad492046a188b9adb2710fdabe7ed458801d8c9a1ed9c9c25d0e506ef6442e4477aca5b9c2f28456b7bf27868f1b0a32593892eb52c94e192924ae6cf39a538cfb8e05d03e06f38ee260c0abb3b31eae6ac5f207416e9c09540dbf06b177507c690970ca059e831c5ccdb567b3ccf97a7d7559cb16c388217fd0747bfbe59557db6027ff0affb4cb15846f945f8b9a63b2e25b4ccc1f18a7b87a37832f24f586e2660c64a4bd2001622e6bb9c67c4db478471da5b7eb159"
+    ]
+   ]
+  },
+  {
+   "contest": "two",
+   "cts": [
+    [
+     "d1ad91bf575ecb377693c977916df3a761254274508f5373f434bb2dca9a674a1160fe6ebdf6ca06874e4592ab983bdd731ab826bca0ca9f728f314861e7cd2e516ecb11f17bf5d017d2baa214d68cc4ac34be1d3a759dc93c21c8ecaec1a383b20a3b1020f5fff7df57e5b4b78cca10a57056ce2bb7e895b35f52919ab3b6c2d7abe7a6a3dc51297999a215a1357423c36942034d3801064ce7d78cdb18b0237b8311ca00d91617d61ff3bcc401cc1e283ae9d044b84addf30963b34b55d173b37f73d44f64f1c30fc522634c4aadcb556e1b81a822c7347f0f24acad431d32d998fdb67597b96d0e26cb6eea160d74cea1de22f4286cc730a528c4fd6de5de",
+     "5a55e9c1705c9bd313f19dd9e9abbdcb011b0d166831ffe629d3ac07889bece45e9f25d8d1a5c2528dfc2fdbceff81c13de6ac00ee185bc85936a36972935694664ab12536104fd6c31f104a420949eaacae9712b487687a474552b738681c3ea9e08c1b776a39405f8107a745c6f994dfac79a50b0b5711acd7d15a6abbe9ba52052ff7e23ffb189857438ff48e1524a9d7553d4e6e4a42bbd10de4ce314fe10d730c88d98d20b5e9e7d1ca262d99a00d6821764da5958d3523064089c712d7af3927c1a22c7640b596a4fc8cbb20ba53d353c6dbd67fc3684081e980af76f85ea31842c6dea274804072c971df1ec6ddd6d01015e5516af16a015595ad0238"
+    ],
+    [
+     "45e65b0cec0346eff325e7489cb736576791bd1fdb327e0e09448d5633e1471e68fd4cd94a4a55d0d3465a5bd5842d6163388d69a56091aed1fe82529e8a23a88529871b0e1625a2976580ec9b244bbceda1a89f59be17b4c310c27f013b0e16b0922ac4cfbb651ae6d9a6c4b0e8b69ba906f777692c64e49f785c0e610f5bcbc585dfcbbc539b6a795fe0b787db3dfab7ddfe36ba0d11e22911f171a5aa5fdcfd49069a628ec824771ee0a4333aa0dd7419c3a075b21eb5523be1d37b590779889eafd696a973ecc53422700d4a63dcc700d14d8808d939f7310a98fb1c04c340dfdf489cd5663397d698f47589404bb66208e065075d1a4240d0d40c9224bf",
+     "cbb7846f6c37ef676dea50deb4b571dbf35335d3dae16a1f097d8fd0f0a390d4cb8cc2afddbc652064a9a1410467d25d5e0c100f4889dcbf7617d92b780e36adb9c956a95b12e8644ca701a5e14036b1960b570000f8a886aa99517428dd219fd8149d1810ed2bf8ef90657c244a57b2978b21c6e6ad94149a934161124788881ef1eebb28271997691940e2e03f41cf3344af35deb20a1cc82c10c843fda6eb6b54f63da23f98cb0f3c704125db7e06caab445399327983dcb4b3246e93f0933d76e591a782d5ac53febc25b92b216ba22d6ec21431d83bad496b8f0da4f84a0c84f9d82f2edb3f91c1aac9f48a478867775d81190fa33536c17339ff46358d"
+    ],
+    [
+     "483eedaaf5a266d287a1b41ecc8ee33854bafa0fba0dd8b9d63c40f715228b13ab842aa38891aebf17320eeef4f25e601ebe0d5148fd6363e3028697afa5a3b6ad9947200b3e88d2c97dc10a6bdcddb9b35c565cadc83e7794cbb9d06b3335a931e07475d5d65d3649fa7ecc6dd7056afacae1ed6e83f0d61f5d836bae97623a741dc3294b7c1fb13d9fd774f389f021c36c7122c0fd70e94fbb6994b7434405dfb3dbd5f077e7a7e50cdcedca1e78b95a67446d0e9732dc9ee6ab76200d9f778213a0323100d0965342463dfb95616169bba30ef4cd229fde0f45cefaa9f5317272692a900a4abc6373a19464492869d077acc8a2b7199fa8d73098068fe9c1",
+     "9ef97f5e57028e18385057a709f57f032ce6d3baa4287f9ce0ccb160bb6661463feec489926d2027d99622c9357f61423e1a50066c757fd14a9329e9092b50b6e5a054837c7c627caf63a6c1ee869fa8b09258c3696ed486787be7d28a2b71bb30a4a595169aff00661b711c0b9dbef3d8114c1cd2d91f9464e5a544ef09c567c343e523a8e3b042d5550e13ea2287de7e60f5acccdcadc3cc9fe5235412a51ca904888e20bf686f90e48d168e435f808f4f2f18c8162fe71a6e307b976e7f4ee9138cf498682127b130d29a893e2ee560fa0a2965357f8326656cb53c76e7e0ab73835ea628c6838cc401e103724c483a66dc9c2240573cf13c8eed269f27f7"
+    ]
+   ]
+  }
+ ],
+ "read": [
+  [
+   0,
+   1,
+   0
+  ],
+  [
+   0,
+   0,
+   0
+  ]
+ ],
+ "sheet": {
+  "seed": "sheet",
+  "id": "S-1",
+  "paper": [
+   {
+    "option": 0,
+    "code": "PDLM-683E",
+    "check": "7350"
+   },
+   {
+    "option": 1,
+    "code": "9KEC-WJXP",
+    "check": "0002"
+   },
+   {
+    "option": 2,
+    "code": "AARG-M6A8",
+    "check": "5783"
+   }
+  ],
+  "prints": [
+   "20e0a950d1fba90df51351128a13a18db760b1293f1400c78efa3ccb08c87f7c",
+   "82e615cce3f698a7ea01c966cfe360dff41a1e8acb78ba0b38af5d0be71acf7e",
+   "d6fe110a845344df56fbc9028b6f153760f362f747c2fe24db6574fdb83d3188"
+  ],
+  "sealed": [
+   "8267",
+   "3632",
+   "5946"
+  ]
+ },
+ "groups": [
+  {
+   "counts": {
+    "a": 9,
+    "b": 5
+   },
+   "expect": [
+    {
+     "a": 9,
+     "b": 5
+    },
+    0
+   ]
+  },
+  {
+   "counts": {
+    "a": 9,
+    "b": 4
+   },
+   "expect": [
+    {},
+    2
+   ]
+  },
+  {
+   "counts": {
+    "a": 9,
+    "b": 4,
+    "c": 6
+   },
+   "expect": [
+    {
+     "a": 9
+    },
+    2
+   ]
+  },
+  {
+   "counts": {
+    "a": 9,
+    "b": 4,
+    "c": 3
+   },
+   "expect": [
+    {
+     "a": 9
+    },
+    2
+   ]
+  },
+  {
+   "counts": {
+    "a": 4
+   },
+   "expect": [
+    {},
+    1
+   ]
+  },
+  {
+   "counts": {
+    "a": 9,
+    "b": 0
+   },
+   "expect": [
+    {
+     "a": 9,
+     "b": 0
+    },
+    0
+   ]
+  }
+ ],
+ "talk": {
+  "for": [
+   "4",
+   "1"
+  ],
+  "against": [
+   "5",
+   "6"
+  ]
+ },
+ "shares": [
+  [
+   1,
+   3,
+   3333
+  ],
+  [
+   2,
+   3,
+   6667
+  ],
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   2,
+   5000
+  ],
+  [
+   5,
+   5,
+   10000
+  ],
+  [
+   1,
+   8,
+   1250
+  ]
+ ]
+}

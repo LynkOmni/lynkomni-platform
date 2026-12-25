@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
  "texts": {
   "account_menu": "חשבון",
   "action_add": "לייגט צו דעם ערשטן",
@@ -206,6 +206,8 @@
   "emk_em_attend_reception": "אויפֿנעמען גאַסט",
   "emk_em_attend_visitor_kiosk": "קיאָסק פֿאַר גאַסט",
   "emk_em_essential_agent_counter": "טישל פֿון אַגענט",
+  "emk_em_gate_guard": "אַפּ פֿאַרן טויער־וועכטער",
+  "emk_em_gate_lane_booth": "אַפּ פֿאַר דער ליניע־בודקע",
   "emk_em_guard_gate_post": "טויער־אַפּ",
   "emk_em_guard_monitoring_wall": "אויפֿזיכט־וואַנט",
   "emk_em_guard_patrol_phone": "פּאַטראָל־אַפּ",

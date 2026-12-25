@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "5914bc9e3f3ff0d4a1db85ee8a75dae6f9aa3367946a777f08928970340720ea",
+ "source_sha256": "94313a1199d8ac1ceccc5e27370e39be5fcc20535fb6489f305ca8ba25b37fba",
  "texts": {
   "pn_address": "العنوان أسفل الرمز",
   "pn_camera_on": "جارٍ البحث عن رمز.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "ربط هذا الجهاز بنشاط تجاري",
   "pn_k_join_queue": "الانضمام إلى طابور",
   "pn_k_open": "فتح صفحة LynkOmni",
+  "pn_k_open_ballot": "فتح ورقة اقتراع",
   "pn_k_pay": "ادفع",
   "pn_needs_net": "اتصل بالإنترنت للمتابعة. يبقى الرمز هنا.",
   "pn_no_camera": "لا يمكن للكاميرا قراءة الرموز هنا. اكتب العنوان الموجود أسفل الرمز.",

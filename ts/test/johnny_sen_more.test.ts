@@ -64,25 +64,36 @@ test("SEN-07: when the people named are not there, the owner is told", () => {
   assert.deepEqual(empty.told, ["omar"]);
 });
 
-test("SEN-08: once someone has it, nobody else is woken", () => {
+test("SEN-08: once someone has it, nobody else is woken; if they go quiet they are called again, then everyone is", () => {
   const { s, told, at } = room(["dee", "op1"]), i = s.raise(al("bike", "tamper", "urgent", 0)).id!;
   at(60); assert.ok(s.hasIt(i, "dee").ok, "a driver named in the round may take it");
   assert.ok(s.hasIt(i, "dee").ok, "saying it twice changes nothing");
   assert.equal(s.hasIt(i, "op1").why, "someone_has_it");
-  at(5_000); assert.equal(s.tick(), 0);
+  at(659); assert.equal(s.tick(), 0, "taken at 60 s; ten quiet minutes end at 660 s");
   assert.deepEqual(told, ["dee"]);
+  at(660); assert.equal(s.tick(), 1); assert.ok(s.incident(i)!.again); assert.equal(s.incident(i)!.has, "dee", "still hers");
+  at(779); assert.equal(s.tick(), 0); at(780); assert.equal(s.tick(), 1, "again two minutes later");
+  at(800); assert.ok(s.hasIt(i, "dee").ok, "she is still on it"); assert.equal(s.incident(i)!.again, false);
+  at(1_399); assert.equal(s.tick(), 0); s.note(i, "dee", "Cover refitted, waiting for the owner"); at(1_998); assert.equal(s.tick(), 0, "a note is a sign too: quiet from 1,399 s");
+  at(1_999); assert.equal(s.tick(), 1); at(2_598); s.tick(); assert.equal(s.incident(i)!.has, "dee");
+  at(2_599); assert.equal(s.tick(), 1, "twenty quiet minutes: nobody has it, the first person is called"); assert.equal(s.incident(i)!.has, null);
+  at(2_719); s.tick(); assert.equal(told.at(-1), "op1", "and two minutes later the next"); assert.ok(s.hasIt(i, "op1").ok);
   assert.equal(s.hasIt("nothing", "op1").why, "no_incident");
 });
 
-test("SEN-09: at the end of a shift an incident goes to a named person with a note, never to nobody", () => {
-  const { s, told } = room(), i = s.raise(al("bike", "tamper", "urgent", 0)).id!;
+test("SEN-09: at the end of a shift a named person is asked with a note, and it stays with the first until they accept", () => {
+  const { s, told, at } = room(), i = s.raise(al("bike", "tamper", "urgent", 0)).id!;
   s.hasIt(i, "op1");
   assert.equal(s.handOver(i, "johnny", "op1", "Yours").why, "not_yours");
   assert.equal(s.handOver(i, "op1", "op1", "Mine").why, "no_person");
   assert.equal(s.handOver(i, "op1", "lee", "Yours").why, "no_person", "not someone who handles incidents");
   assert.ok(s.handOver(i, "op1", "johnny", "Owner rang, he is on his way").ok);
-  assert.deepEqual([s.incident(i)!.has, told], ["johnny", ["op1", "johnny"]]);
+  assert.deepEqual([s.incident(i)!.has, s.incident(i)!.to, told], ["op1", "johnny", ["op1", "johnny"]]);
   assert.equal(s.incident(i)!.steps.at(-1)!.text, "johnny: Owner rang, he is on his way");
+  assert.equal(s.accept(i, "omar").why, "not_yours"); assert.equal(s.hasIt(i, "johnny").why, "someone_has_it", "he accepts, he does not take");
+  at(119); assert.equal(s.tick(), 0); at(120); assert.equal(s.tick(), 1, "asked again after two minutes"); assert.equal(told.at(-1), "johnny");
+  assert.ok(s.accept(i, "johnny").ok); assert.deepEqual([s.incident(i)!.has, s.incident(i)!.to], ["johnny", null]);
+  assert.equal(s.handOver(i, "op1", "omar", "Again").why, "not_yours", "no longer op1's"); assert.equal(s.accept(i, "johnny").why, "not_yours");
 });
 
 test("SEN-10: notes are written by who has it or who manages, and never after it is closed", () => {

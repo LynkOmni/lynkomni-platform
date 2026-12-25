@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "d77a0c04d959b143dda582e631eb44d0e28bd1077881d6436cec84aa5be7a914",
+ "source_sha256": "e18b81b05a62de236770779e4f06cdcf66d7f20b72c3bd20478d0d00cb1a3ab7",
  "texts": {
   "hc_add": "Додај",
   "hc_add_visit": "Додај посету: {amount}",
@@ -22,7 +22,6 @@
   "hc_cash_all": "Готовина примљена",
   "hc_choose_colour": "Ви бирате боју.",
   "hc_critical": "Опасан резултат: {name}, {test} {n}",
-  "hc_critical_wait": "Објављено пре {n} мин. Позива се {name}.",
   "hc_days": "За колико дана",
   "hc_done": "Готово",
   "hc_finish": "Посета завршена",

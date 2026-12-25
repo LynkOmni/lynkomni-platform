@@ -6,6 +6,7 @@
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
+import { alertNoteHtml } from "../../../ts/src/alertcard.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { Country, Words, applyRoot, esc, fitRig, panelChange, panelHtml, stateButtons, pageWaiting } from "../../../ts/src/emulator.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
@@ -61,7 +62,7 @@ const ul = (rows: string[], none: string): string => (rows.length ? `<ul data-or
 
 function records(): string {
   const al = M.allergies(P);
-  return `${al.length ? noticeHtml(t, { level: "warning", text: t("mh_allergic", { list: al.join(", ") }), how: t("mh_allergic_how") }) : ""}
+  return `${al.length ? alertNoteHtml(t, { word: "allergy", text: al.join(", "), how: t("mh_allergic_how") }) : ""}
     ${card("meds", t("mh_medicines"), ul(M.rx(P).map((x) => row(`${x.item} · ${num(x.qty)}`, x.how ?? "")), t("mh_none")))}
     ${card("tests", t("mh_tests"), ul(M.orders(P).map((o) => row(testWord(o.test), o.result === null ? t("mh_waiting") : o.critical && !o.confirmed ? t("mh_talk_first") : `${t("mh_result")}: ${val(o.test, o.result)}`)), t("mh_none")))}
     ${card("vaccines", t("mh_vaccines"), ul(M.vaccineDates(P, BORN, DATES).map((v) => row(vaccineWord(v.vaccine), v.done ? "" : t("mh_due", { day: day(v.due) }), v.done ? `<span class="tag">${esc(t("mh_done"))}</span>` : "")), t("mh_none")))}`;

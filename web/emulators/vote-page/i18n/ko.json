@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ko",
+ "native": "한국어",
+ "source_sha256": "7abfee904a4377921a59cda6029ced756f0bf528f43270069ae071057db023f5",
+ "texts": {
+  "title": "투표 페이지",
+  "vp_chair": "새 의장 선출",
+  "vp_con": "최고의 시장 가게",
+  "vp_motion": "일요일 개방",
+  "vp_no": "아니요",
+  "vp_order": "어떤 사업을 먼저 할까요?",
+  "vp_pet": "학교 옆 안전한 건널목",
+  "vp_pet_text": "아이들이 매일 아침 붐비는 길을 건넙니다.",
+  "vp_r_against": "직원에게 쉬는 날이 필요합니다.",
+  "vp_r_for": "그날은 가족들이 시간이 있습니다.",
+  "vp_s1": "저녁 강좌 늘리기",
+  "vp_s2": "연회비 낮추기",
+  "vp_s3": "새 놀이터",
+  "vp_yes": "예"
+ }
+}

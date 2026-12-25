@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "729f90776c07d95fd6a22756b3c7c409b78b3aa78c41dbfa0483bb5950f3b610",
+ "source_sha256": "42c0f7160ad58a67df40e9a26cb03303870b036c02c6a2b57a301d045df4f231",
  "texts": {
   "account": "Àkọọ́lẹ̀",
   "active": "Ó ń ṣiṣẹ́",
@@ -246,6 +246,7 @@
   "it_cards": "Àwọn káàdì",
   "it_cash_book": "Ìwé owó ọwọ́",
   "it_cash_expected": "Owó tí ó yẹ kí ẹ ní",
+  "it_checks": "Àwọn àyẹ̀wò",
   "it_collect_code": "Kóòdù ẹru tàbí Collect Pass",
   "it_commissions": "Owó ìpín",
   "it_confirmed": "A ti fìdí rẹ̀ múlẹ̀",

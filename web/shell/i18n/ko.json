@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
  "texts": {
   "account_menu": "계정",
   "action_add": "첫 항목 추가",
@@ -206,6 +206,8 @@
   "emk_em_attend_reception": "방문객 안내",
   "emk_em_attend_visitor_kiosk": "방문객 키오스크",
   "emk_em_essential_agent_counter": "대리점 창구",
+  "emk_em_gate_guard": "출입문 경비 앱",
+  "emk_em_gate_lane_booth": "차로 부스 앱",
   "emk_em_guard_gate_post": "출입문 초소 앱",
   "emk_em_guard_monitoring_wall": "감시 월",
   "emk_em_guard_patrol_phone": "순찰 앱",

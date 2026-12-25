@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
  "texts": {
   "account_menu": "கணக்கு",
   "action_add": "முதலாவதைச் சேர்க்கவும்",
@@ -206,6 +206,8 @@
   "emk_em_attend_reception": "வருகையாளர் வரவேற்பு",
   "emk_em_attend_visitor_kiosk": "வருகையாளர் கியோஸ்க்",
   "emk_em_essential_agent_counter": "முகவர் கவுண்டர்",
+  "emk_em_gate_guard": "வாயில் காவலர் செயலி",
+  "emk_em_gate_lane_booth": "பாதைக் கூட செயலி",
   "emk_em_guard_gate_post": "வாயில் காவல் செயலி",
   "emk_em_guard_monitoring_wall": "கண்காணிப்புச் சுவர்",
   "emk_em_guard_patrol_phone": "ரோந்துச் செயலி",

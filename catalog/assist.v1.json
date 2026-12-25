@@ -1926,7 +1926,8 @@
    "roles": [
     "person",
     "owner",
-    "manager"
+    "manager",
+    "staff"
    ],
    "limits": {
     "per_day": 200
@@ -1934,8 +1935,8 @@
    "verify": "none",
    "undo": null,
    "build_section": 7,
-   "status": "planned",
-   "note": "LynkAssist's LynkCheck skill (CHECK UPDATE 117.10): explains a result, lists what is missing, guides a person through a check and drafts a flow; it never decides about a person, never opens an ID picture, and its own actions carry a helper proof",
+   "status": "built",
+   "note": "LynkAssist's LynkCheck skill (CHECK UPDATE 117.10; services/assist_checks.py): explains an open check to the person who decides it, with what is open, where to look and how many must agree, and tells the checked person what is missing and how to fix it; it never decides about a person, never says yes or no and never opens an ID picture",
    "offline": "device"
   },
   {
@@ -2124,6 +2125,157 @@
    "build_section": "7B",
    "status": "built",
    "note": "LynkSentry: drafts the review after an incident from its figures; never names who is to blame; another person approves it",
+   "offline": "device"
+  },
+  {
+   "id": "academy_study_help",
+   "area": "learning",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 7,
+   "status": "built",
+   "note": "The study helper (blueprint 78.19; ts/src/academy.ts acHelp): answers only with the course's own words, names the lesson, says when the course does not cover it and never gives a quiz answer",
+   "offline": "device"
+  },
+  {
+   "id": "academy_revision_plan",
+   "area": "learning",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 7,
+   "status": "built",
+   "note": "A revision plan from what the learner missed and has not done yet (ts/src/academyassist.ts aaRevision); it names lessons and days, never an answer",
+   "offline": "device"
+  },
+  {
+   "id": "academy_draft_lessons",
+   "area": "learning",
+   "class": "B",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager",
+    "staff"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 7,
+   "status": "built",
+   "note": "Draft lessons from the teacher's own notes and draft questions from a lesson (ts/src/academyassist.ts aaLessons, ts/src/academyview.ts acDraftQuestions); nothing is kept until the person saves it, and somebody else publishes",
+   "offline": "device"
+  },
+  {
+   "id": "academy_suggest_training",
+   "area": "learning",
+   "class": "B",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 7,
+   "status": "built",
+   "note": "Training for somebody whose colleagues in the same job already have it (ts/src/academyassist.ts aaTraining); nothing is given until the person agrees",
+   "offline": "device"
+  },
+  {
+   "id": "academy_who_is_late",
+   "area": "learning",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 7,
+   "status": "built",
+   "note": "Who has not finished a course yet, only for the people the asker sees (ts/src/academylive.ts duties)",
+   "offline": "device"
+  },
+  {
+   "id": "academy_where_they_stop",
+   "area": "learning",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager",
+    "staff"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 7,
+   "status": "built",
+   "note": "The lesson most learners stop at and what to try (ts/src/academyassist.ts aaTip); nothing below five learners",
+   "offline": "device"
+  },
+  {
+   "id": "vote_help",
+   "area": "voting",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "person"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 7,
+   "status": "built",
+   "note": "LynkAssist's LynkVote skill for voters (row 75.9; services/assist_account.py on catalog/vote.v1.json voter.helper): explains voting and lists the person's own votes with their times; it never suggests a choice, asks how somebody voted, gives or takes a code, or casts a ballot",
+   "offline": "device"
+  },
+  {
+   "id": "check_draft_flow",
+   "area": "checks",
+   "class": "B",
+   "touches": [],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": 7,
+   "status": "built",
+   "roles": [
+    "owner",
+    "manager"
+   ],
+   "note": "Drafts a check flow from the fixed templates and what the person ticked, with the reason for each step; nothing is kept until the person saves it",
    "offline": "device"
   }
  ],

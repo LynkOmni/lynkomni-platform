@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "5914bc9e3f3ff0d4a1db85ee8a75dae6f9aa3367946a777f08928970340720ea",
+ "source_sha256": "94313a1199d8ac1ceccc5e27370e39be5fcc20535fb6489f305ca8ba25b37fba",
  "texts": {
   "pn_address": "Indirizzo sotto il codice",
   "pn_camera_on": "Ricerca di un codice.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "Collegare questo dispositivo a un'attività",
   "pn_k_join_queue": "Mettersi in coda",
   "pn_k_open": "Aprire una pagina LynkOmni",
+  "pn_k_open_ballot": "Apri una scheda di voto",
   "pn_k_pay": "Pagare",
   "pn_needs_net": "Si connetta a internet per continuare. Il codice resta qui.",
   "pn_no_camera": "Qui la fotocamera non può leggere i codici. Scriva l'indirizzo sotto il codice.",

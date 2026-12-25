@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "5914bc9e3f3ff0d4a1db85ee8a75dae6f9aa3367946a777f08928970340720ea",
+ "source_sha256": "94313a1199d8ac1ceccc5e27370e39be5fcc20535fb6489f305ca8ba25b37fba",
  "texts": {
   "pn_address": "Адрес под кода",
   "pn_camera_on": "Търси се код.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "Свържи това устройство с фирма",
   "pn_k_join_queue": "Нареди се на опашка",
   "pn_k_open": "Отвори страница на LynkOmni",
+  "pn_k_open_ballot": "Отвори бюлетина",
   "pn_k_pay": "Плати",
   "pn_needs_net": "Свържете се с интернет, за да продължите. Кодът остава тук.",
   "pn_no_camera": "Камерата не може да чете кодове тук. Въведете адреса, написан под кода.",

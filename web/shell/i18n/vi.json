@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
  "texts": {
   "account_menu": "Tài khoản",
   "action_add": "Thêm mục đầu tiên",
@@ -206,6 +206,8 @@
   "emk_em_attend_reception": "Lễ tân khách",
   "emk_em_attend_visitor_kiosk": "Ki-ốt khách",
   "emk_em_essential_agent_counter": "Quầy đại lý",
+  "emk_em_gate_guard": "Ứng dụng bảo vệ cổng",
+  "emk_em_gate_lane_booth": "Ứng dụng chốt làn xe",
   "emk_em_guard_gate_post": "Ứng dụng chốt cổng",
   "emk_em_guard_monitoring_wall": "Màn hình giám sát",
   "emk_em_guard_patrol_phone": "Ứng dụng tuần tra",

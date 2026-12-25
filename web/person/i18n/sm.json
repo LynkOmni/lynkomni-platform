@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "5914bc9e3f3ff0d4a1db85ee8a75dae6f9aa3367946a777f08928970340720ea",
+ "source_sha256": "94313a1199d8ac1ceccc5e27370e39be5fcc20535fb6489f305ca8ba25b37fba",
  "texts": {
   "pn_address": "Tuatusi i lalo o le koti",
   "pn_camera_on": "O loʻo suʻe se koti.",
@@ -15,6 +15,7 @@
   "pn_k_connect_emulator": "Faʻafesoʻotaʻi lenei masini i se pisinisi",
   "pn_k_join_queue": "Auai i se laina",
   "pn_k_open": "Tatala se itulau a le LynkOmni",
+  "pn_k_open_ballot": "Tatala se pepa palota",
   "pn_k_pay": "Totogi",
   "pn_needs_net": "Faʻafesoʻotaʻi i le initaneti e faʻaauau ai. E tumau le koti iinei.",
   "pn_no_camera": "E lē mafai e le meapueata ona faitau koti iinei. Tusi le tuatusi o loʻo i lalo o le koti.",

@@ -88,6 +88,8 @@ class Platform(_Base):
         from identity.automations import register as register_section_2
         s.flow = Flow(s.c)                                   # LynkFlow: every automation in catalog/automations.v1.json runs here
         s.account = Account(s, s.flow)                        # LynkOmni Account (build section 2)
+        from services.vote_voter import VoterSide
+        s.vote_voter = VoterSide(s)                           # the voter's side of LynkVote (VOTE UPDATE 68.14, build section 7)
         register_section_2(s.flow, s.account, s)
         from merchant.cloud import Cloud
         from merchant.agent import AgentPoint
@@ -127,6 +129,21 @@ class Platform(_Base):
         from services.track_passes import TrackPasses
         s.track_passes = TrackPasses(s)                       # one record of goods from company to company, signed line by line
         s.sealed_codes = SealedCodes(s)                         # the codes a business seals its own documents with
+        from services.check_codes import CheckCodes
+        s.check_codes = CheckCodes(s)                         # LynkCheck's signed check codes for documents, tickets and labels (117.3 C to E and H)
+        from services.check_cases import CheckCases
+        s.check_cases = CheckCases(s)                         # LynkCheck's flows, cases, partners, fees and review desk (117.4 to 117.6)
+        from services.check_papers import CheckPapers
+        from services.check_sealed import CheckSealed
+        s.check_papers, s.check_sealed = CheckPapers(s), CheckSealed(s)      # LynkCheck's papers, badges, access reviews and inspections; sealed bids and fair draws
+        from services.check_trust_page import CheckTrustPage
+        from services.check_yes import CheckYes
+        from services.check_watch import CheckWatch
+        s.check_trust_page = CheckTrustPage(s)                # LynkCheck's trust page and the list of checked issuers (117.8, 117.10)
+        s.check_yes = CheckYes(s)                             # LynkCheck's yes or no questions
+        from services.check_automations import register as register_check_7
+        s.check_watch = CheckWatch(s)                         # LynkCheck's re-checks, registry changes, updates told once and software helpers
+        register_check_7(s.flow, s)                           # LynkCheck's automations (blueprint 117.11)
         s.checks = Checks(s)                                  # LynkCheck's one check engine in the cloud (CHECK UPDATE, blueprint 117; the catch-up of v0.275.0)
         s.panel = EmulatorPanel(s.cloud, s, s.notifier)                                 # the Emulator Panel (build section 3A)
         register_section_3b(s.flow, s)
@@ -161,10 +178,17 @@ class Platform(_Base):
         s.cart = Cart(s)                                      # LynkCart's basket before paying (section 7)
         from services.market import Market
         s.market = Market(s)                                  # LynkMarket's orders, saved lists and buying again (blueprint 104; section 7)
+        s.account.take.join("orders", lambda person: [{"order_id": o["id"], "shop": s.market.shop_name(o["merchant"]), "total": o["total"], "paid": o["paid"], "currency": o["currency"], "step": o["step"]} for o in s.market.orders.values() if o["buyer"] == person] + s.person_side.wallet(person) + s.rewards.mine(person))      # the file a person takes away (LynkID)
         from services.market_pages import MarketPages
         s.market_pages = MarketPages(s)                       # a Storefront's public side: addresses, search, the feed and AI readers (110.9)
         from services.market_automations import register as register_market_7
         register_market_7(s.flow, s)
+        from services.person_side import PersonSide
+        from services.person_automations import register as register_person_7
+        s.person_side = PersonSide(s)                         # a person's side of dealing with a business: hours, wallet, pre-orders, payslips told, payouts, cards (section 7)
+        from services.rewards import Rewards
+        s.rewards = Rewards(s)                                # LynkRewards for its members (SERVICES UPDATE 67.4; section 7)
+        register_person_7(s.flow, s)
         from services.location import PositionStore
         s.location = PositionStore(s)                         # the one encrypted, time-limited place a position is kept (LOCATION UPDATE, section 7B)
         from services.safe_checks import SafeChecks

@@ -8302,7 +8302,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -8384,7 +8385,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -8466,7 +8468,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -8522,7 +8525,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -8578,7 +8582,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -8696,7 +8701,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -8795,7 +8801,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -8913,7 +8920,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -8995,7 +9003,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -9328,7 +9337,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -9395,7 +9405,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -9451,7 +9462,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -9633,7 +9645,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -9700,7 +9713,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -9756,7 +9770,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -9838,7 +9853,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -9894,7 +9910,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -10139,7 +10156,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -10195,7 +10213,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -11356,7 +11375,8 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page"
    ]
   },
   {
@@ -11383,7 +11403,8 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page"
    ]
   },
   {
@@ -11410,7 +11431,8 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page"
    ]
   },
   {
@@ -11671,7 +11693,8 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page"
    ]
   },
   {
@@ -11710,7 +11733,8 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page"
    ]
   },
   {
@@ -11737,7 +11761,8 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page"
    ]
   },
   {
@@ -11764,7 +11789,8 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page"
    ]
   },
   {
@@ -12084,7 +12110,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -12244,7 +12271,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -12510,7 +12538,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -12566,7 +12595,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -13262,7 +13292,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -13598,7 +13629,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -13931,7 +13963,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -14613,7 +14646,8 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page"
    ]
   },
   {
@@ -14683,7 +14717,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -14843,7 +14878,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -14951,7 +14987,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -15059,7 +15096,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -15167,7 +15205,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -15275,7 +15314,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -15383,7 +15423,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -15491,7 +15532,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -15599,7 +15641,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -15709,7 +15752,8 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page"
    ]
   },
   {
@@ -15767,7 +15811,8 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page"
    ]
   },
   {
@@ -15825,7 +15870,8 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page"
    ]
   },
   {
@@ -15883,7 +15929,8 @@
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page"
    ]
   },
   {
@@ -16055,7 +16102,8 @@
     "/external/business/audit",
     "/external/business/urgent-messages",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page"
    ]
   },
   {
@@ -16113,7 +16161,8 @@
     "/external/business/audit",
     "/external/business/team-inbox",
     "/external/business/message-results",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page"
    ]
   },
   {
@@ -16171,7 +16220,8 @@
     "/external/business/audit",
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
-    "/external/business/orders"
+    "/external/business/orders",
+    "/external/business/public-page"
    ]
   },
   {
@@ -16303,7 +16353,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -16359,7 +16410,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -16519,7 +16571,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -16575,7 +16628,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -16795,7 +16849,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -16903,7 +16958,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -16997,7 +17053,8 @@
     "/external/business/audit",
     "/external/business/team-inbox",
     "/external/business/urgent-messages",
-    "/external/business/message-results"
+    "/external/business/message-results",
+    "/external/business/public-page"
    ]
   },
   {
@@ -17162,7 +17219,8 @@
     "/health/visit",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -17218,7 +17276,8 @@
     "/health/waiting",
     "/health/tests",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -17274,7 +17333,8 @@
     "/health/waiting",
     "/health/visit",
     "/health/medicines",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -17390,7 +17450,8 @@
     "/health/waiting",
     "/health/visit",
     "/health/tests",
-    "/health/open"
+    "/health/open",
+    "/health/ward"
    ]
   },
   {
@@ -17598,7 +17659,179 @@
     "/health/waiting",
     "/health/visit",
     "/health/tests",
-    "/health/medicines"
+    "/health/medicines",
+    "/health/ward"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/external/business/public-page",
+   "trail": [
+    "/external",
+    "/external/business",
+    "/external/business/public-page"
+   ],
+   "up": "/external/business",
+   "siblings": [
+    "/external/business/money",
+    "/external/business/pay-links",
+    "/external/business/recovery",
+    "/external/business/automations",
+    "/external/business/plans",
+    "/external/business/team",
+    "/external/business/settings",
+    "/external/business/emulators",
+    "/external/business/calendar",
+    "/external/business/contacts",
+    "/external/business/recycle-bin",
+    "/external/business/audit",
+    "/external/business/team-inbox",
+    "/external/business/urgent-messages",
+    "/external/business/message-results",
+    "/external/business/orders"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/gate/booth",
+   "trail": [
+    "/",
+    "/gate",
+    "/gate/booth"
+   ],
+   "up": "/gate",
+   "siblings": [
+    "/gate/guard"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/gate/guard",
+   "trail": [
+    "/",
+    "/gate",
+    "/gate/guard"
+   ],
+   "up": "/gate",
+   "siblings": [
+    "/gate/booth"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/ward",
+   "trail": [
+    "/",
+    "/health/ward"
+   ],
+   "up": "/",
+   "siblings": [
+    "/accounting",
+    "/analytics",
+    "/betting",
+    "/business",
+    "/academy",
+    "/assistant",
+    "/cards",
+    "/marketing",
+    "/loyalty",
+    "/chat",
+    "/clients",
+    "/crm",
+    "/deliveries",
+    "/float",
+    "/invoicing",
+    "/notifications",
+    "/pos",
+    "/services",
+    "/stock",
+    "/tracking",
+    "/motion",
+    "/protection",
+    "/guard",
+    "/attendance",
+    "/queue",
+    "/survey",
+    "/exchange",
+    "/voting",
+    "/hr",
+    "/project",
+    "/school",
+    "/property",
+    "/files",
+    "/jobs",
+    "/booking",
+    "/cctv",
+    "/gate",
+    "/essential",
+    "/developers",
+    "/check",
+    "/map",
+    "/health/waiting",
+    "/health/visit",
+    "/health/tests",
+    "/health/medicines",
+    "/health/open"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/ward/patient",
+   "trail": [
+    "/",
+    "/health/ward",
+    "/health/ward/patient"
+   ],
+   "up": "/health/ward",
+   "siblings": [
+    "/health/ward/round",
+    "/health/ward/dose",
+    "/health/ward/shift"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/ward/round",
+   "trail": [
+    "/",
+    "/health/ward",
+    "/health/ward/round"
+   ],
+   "up": "/health/ward",
+   "siblings": [
+    "/health/ward/patient",
+    "/health/ward/dose",
+    "/health/ward/shift"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/ward/dose",
+   "trail": [
+    "/",
+    "/health/ward",
+    "/health/ward/dose"
+   ],
+   "up": "/health/ward",
+   "siblings": [
+    "/health/ward/patient",
+    "/health/ward/round",
+    "/health/ward/shift"
+   ]
+  },
+  {
+   "host": "app.lynkomni.com",
+   "path": "/health/ward/shift",
+   "trail": [
+    "/",
+    "/health/ward",
+    "/health/ward/shift"
+   ],
+   "up": "/health/ward",
+   "siblings": [
+    "/health/ward/patient",
+    "/health/ward/round",
+    "/health/ward/dose"
    ]
   },
   {
@@ -17658,7 +17891,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -17709,7 +17943,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -17760,7 +17995,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -17811,7 +18047,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -17862,7 +18099,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -17913,7 +18151,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -17964,7 +18203,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -18026,7 +18266,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -18077,7 +18318,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -18128,7 +18370,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -18179,7 +18422,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -18230,7 +18474,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -18281,7 +18526,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -18332,7 +18578,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -18383,7 +18630,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -18434,7 +18682,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -18496,7 +18745,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -18547,7 +18797,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -18598,7 +18849,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -18649,7 +18901,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -18700,7 +18953,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -18751,7 +19005,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -18802,7 +19057,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -18853,7 +19109,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -18904,7 +19161,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -18955,7 +19213,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -19006,7 +19265,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -19057,7 +19317,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -19108,7 +19369,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -19159,7 +19421,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -19210,7 +19473,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -19261,7 +19525,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -19312,7 +19577,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -19363,7 +19629,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -19414,7 +19681,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -19465,7 +19733,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -19516,7 +19785,8 @@
     "/pay",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -19567,7 +19837,8 @@
     "/me",
     "/scan",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -19618,7 +19889,8 @@
     "/me",
     "/pay",
     "/checks",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -19669,7 +19941,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/health"
+    "/health",
+    "/learning"
    ]
   },
   {
@@ -19720,7 +19993,8 @@
     "/me",
     "/pay",
     "/scan",
-    "/checks"
+    "/checks",
+    "/learning"
    ]
   },
   {
@@ -19763,6 +20037,58 @@
    "siblings": [
     "/health/card",
     "/health/sharing"
+   ]
+  },
+  {
+   "host": "account.lynkomni.com",
+   "path": "/learning",
+   "trail": [
+    "/",
+    "/learning"
+   ],
+   "up": "/",
+   "siblings": [
+    "/billing",
+    "/businesses",
+    "/buyers",
+    "/invoices",
+    "/memberships",
+    "/notifications",
+    "/orders",
+    "/payments",
+    "/payslips",
+    "/privacy",
+    "/profile",
+    "/recover",
+    "/security",
+    "/sign-in",
+    "/sign-up",
+    "/start",
+    "/storefront",
+    "/support",
+    "/transactions",
+    "/wallet",
+    "/trips",
+    "/collect",
+    "/messages",
+    "/assist",
+    "/attendance",
+    "/tickets",
+    "/answers",
+    "/panel",
+    "/permissions",
+    "/votes",
+    "/documents",
+    "/work",
+    "/saved",
+    "/school",
+    "/home",
+    "/bets",
+    "/me",
+    "/pay",
+    "/scan",
+    "/checks",
+    "/health"
    ]
   },
   {
@@ -33194,6 +33520,1070 @@
     "role": "owner",
     "standing": [
      "sentry_review_draft"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "person"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "person",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "person",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "person",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "person",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "academy_study_help"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "learning"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "person",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "person",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "person",
+    "ask_owner_first": [
+     "academy_study_help"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "person",
+    "standing": [
+     "academy_study_help"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "person"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "person",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "person",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "person",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "person",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "academy_revision_plan"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "learning"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "person",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "person",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "person",
+    "ask_owner_first": [
+     "academy_revision_plan"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "person",
+    "standing": [
+     "academy_revision_plan"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "owner"
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "owner",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "fresh_check",
+   "class": "C"
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "academy_draft_lessons"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "learning"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "academy_draft_lessons"
+    ]
+   },
+   "run": false,
+   "needs": "ask_owner",
+   "class": "B"
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "academy_draft_lessons"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "owner"
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "owner",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "fresh_check",
+   "class": "C"
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "academy_suggest_training"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "learning"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "academy_suggest_training"
+    ]
+   },
+   "run": false,
+   "needs": "ask_owner",
+   "class": "B"
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "academy_suggest_training"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "owner",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "academy_who_is_late"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "learning"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "academy_who_is_late"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "academy_who_is_late"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "owner",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "academy_where_they_stop"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "learning"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "academy_where_they_stop"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "academy_where_they_stop"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "vote_help",
+   "ask": {
+    "role": "person"
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "vote_help",
+   "ask": {
+    "role": "person",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "vote_help",
+   "ask": {
+    "role": "person",
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "vote_help",
+   "ask": {
+    "role": "person",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "vote_help",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "vote_help",
+   "ask": {
+    "role": "person",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "vote_help",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "vote_help"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "vote_help",
+   "ask": {
+    "role": "person",
+    "switched_off": [
+     "voting"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "vote_help",
+   "ask": {
+    "role": "person",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "vote_help",
+   "ask": {
+    "role": "person",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "vote_help",
+   "ask": {
+    "role": "person",
+    "ask_owner_first": [
+     "vote_help"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "vote_help",
+   "ask": {
+    "role": "person",
+    "standing": [
+     "vote_help"
+    ]
+   },
+   "run": true,
+   "needs": "none",
+   "class": "A"
+  },
+  {
+   "action": "check_draft_flow",
+   "ask": {
+    "role": "owner"
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "check_draft_flow",
+   "ask": {
+    "role": "owner",
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "check_draft_flow",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "check_draft_flow",
+   "ask": {
+    "role": "owner",
+    "fresh_check": true,
+    "confirmed": true
+   },
+   "run": true,
+   "needs": "none",
+   "class": "B"
+  },
+  {
+   "action": "check_draft_flow",
+   "ask": {
+    "role": "nobody"
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "check_draft_flow",
+   "ask": {
+    "role": "owner",
+    "done_today": 200
+   },
+   "run": false,
+   "needs": "fresh_check",
+   "class": "C"
+  },
+  {
+   "action": "check_draft_flow",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "check_draft_flow"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "check_draft_flow",
+   "ask": {
+    "role": "owner",
+    "switched_off": [
+     "checks"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "check_draft_flow",
+   "ask": {
+    "role": "owner",
+    "country": "CM",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "refused",
+   "class": null
+  },
+  {
+   "action": "check_draft_flow",
+   "ask": {
+    "role": "owner",
+    "country": "KE",
+    "switched_off": [
+     "country:CM"
+    ]
+   },
+   "run": false,
+   "needs": "confirm",
+   "class": "B"
+  },
+  {
+   "action": "check_draft_flow",
+   "ask": {
+    "role": "manager",
+    "ask_owner_first": [
+     "check_draft_flow"
+    ]
+   },
+   "run": false,
+   "needs": "ask_owner",
+   "class": "B"
+  },
+  {
+   "action": "check_draft_flow",
+   "ask": {
+    "role": "owner",
+    "standing": [
+     "check_draft_flow"
     ]
    },
    "run": true,
@@ -47046,6 +48436,166 @@
   },
   {
    "action": "sentry_review_draft",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "person"
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "academy_study_help",
+   "ask": {
+    "role": "person",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "person"
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "academy_revision_plan",
+   "ask": {
+    "role": "person",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "owner"
+   },
+   "run": false,
+   "needs": "confirm",
+   "offline": "device"
+  },
+  {
+   "action": "academy_draft_lessons",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "owner"
+   },
+   "run": false,
+   "needs": "confirm",
+   "offline": "device"
+  },
+  {
+   "action": "academy_suggest_training",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "academy_who_is_late",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "owner"
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "academy_where_they_stop",
+   "ask": {
+    "role": "owner",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "vote_help",
+   "ask": {
+    "role": "person"
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "vote_help",
+   "ask": {
+    "role": "person",
+    "confirmed": true,
+    "fresh_check": true
+   },
+   "run": true,
+   "needs": "none",
+   "offline": "device"
+  },
+  {
+   "action": "check_draft_flow",
+   "ask": {
+    "role": "owner"
+   },
+   "run": false,
+   "needs": "confirm",
+   "offline": "device"
+  },
+  {
+   "action": "check_draft_flow",
    "ask": {
     "role": "owner",
     "confirmed": true,

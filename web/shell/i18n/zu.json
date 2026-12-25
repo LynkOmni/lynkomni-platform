@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "1b9ead4478af7faf8f3315abb0e133a443991102a22c6ef351b5341101099fe8",
+ "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
  "texts": {
   "account_menu": "I-akhawunti",
   "action_add": "Engeza eyokuqala",
@@ -206,6 +206,8 @@
   "emk_em_attend_reception": "Ukwamukelwa kwezivakashi",
   "emk_em_attend_visitor_kiosk": "Ikhiyoski yezivakashi",
   "emk_em_essential_agent_counter": "Ikhawunta yommeleli",
+  "emk_em_gate_guard": "Uhlelo lokusebenza likanogada wesango",
+  "emk_em_gate_lane_booth": "Uhlelo lokusebenza lwedokodo lomzila",
   "emk_em_guard_gate_post": "Uhlelo lwasesangweni",
   "emk_em_guard_monitoring_wall": "Udonga lokuqapha",
   "emk_em_guard_patrol_phone": "Uhlelo lokugada",

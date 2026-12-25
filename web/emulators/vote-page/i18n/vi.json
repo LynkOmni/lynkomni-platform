@@ -1,0 +1,24 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "vi",
+ "native": "Tiếng Việt",
+ "source_sha256": "7abfee904a4377921a59cda6029ced756f0bf528f43270069ae071057db023f5",
+ "texts": {
+  "title": "Trang bỏ phiếu",
+  "vp_chair": "Chọn chủ tịch mới",
+  "vp_con": "Quầy chợ đẹp nhất",
+  "vp_motion": "Mở cửa Chủ nhật",
+  "vp_no": "Không",
+  "vp_order": "Dự án nào trước?",
+  "vp_pet": "Lối qua đường an toàn gần trường",
+  "vp_pet_text": "Mỗi sáng trẻ em băng qua con đường đông xe.",
+  "vp_r_against": "Nhân viên cần một ngày nghỉ.",
+  "vp_r_for": "Ngày đó các gia đình rảnh.",
+  "vp_s1": "Thêm lớp buổi tối",
+  "vp_s2": "Giảm phí hằng năm",
+  "vp_s3": "Sân chơi mới",
+  "vp_yes": "Có"
+ }
+}
