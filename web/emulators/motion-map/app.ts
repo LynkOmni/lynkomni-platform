@@ -3,10 +3,14 @@
  *  vehicle they have and their own phone (the real rule, ts/src/location.ts locMaySee). A worker off shift or without consent has
  *  no position at all (locMayStore). Every look at one unit's position is written down. A trip can be replayed; a time without
  *  positions is shown as a gap, never filled in, and a rough position is marked and never moves a trip or a zone (locJoin,
- *  locTrips, locZoneMoves). There is no street map: the map is drawn to scale from the positions. No position is ever in an event.
+ *  locTrips, locZoneMoves). The map is LynkMap's (ts/src/fleetmap.ts) with sample streets. No position is ever in an event.
  *  Sample data only. */
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
+import { FleetMap, fmEdge } from "../../../ts/src/fleetmap.js";
+import type { FmMark, FmShow, FmZone } from "../../../ts/src/fleetmap.js";
+import { MotionRoads, mrStreets } from "../../../ts/src/motionroads.js";
+import { MOTION_STREETS } from "../../../ts/src/motionstreets.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
 import type { UserState } from "../../../ts/src/pos.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
@@ -53,37 +57,42 @@ const UNITS: Unit[] = [
   { id: "p3", n: 5, what: "phone", name: "Paul", of: "d3", consent: true, on_shift: false, every: 30 },
 ];
 const KEEP_S = 30 * 86_400;
-const DEPOT: LocPlace = [20_000, 20_000];
-const ZONES: { id: "depot" | "area"; sign: string; zone: LocZone; stay: number | null }[] = [
-  { id: "depot", sign: "A", zone: { shape: "circle", lat: DEPOT[0], lon: DEPOT[1], radius_m: 700 }, stay: null },
-  { id: "area", sign: "B", zone: { shape: "polygon", points: [[48_000, 70_000], [82_000, 78_000], [78_000, 122_000], [44_000, 112_000]] }, stay: 900 },
+/** Sample streets of a city centre (ts/src/motionstreets.generated.ts), opened once. Every sample trip is driven along them. */
+const AREA = mrStreets(MOTION_STREETS, "2026-12-24"), ROADS = new MotionRoads(AREA.net, "car");
+const DEPOT: LocPlace = [-1_293_000, 36_812_000];
+const ZONES: { id: "depot" | "area"; sign: string; zone: FmZone; stay: number | null }[] = [
+  { id: "depot", sign: "A", zone: { shape: "circle", lat: DEPOT[0], lon: DEPOT[1], radius_m: 280 }, stay: null },
+  { id: "area", sign: "B", zone: { shape: "polygon", points: [[-1_284_000, 36_822_000], [-1_273_000, 36_823_000], [-1_272_000, 36_836_000], [-1_283_000, 36_835_000]] }, stay: 900 },
 ];
 const now = (): number => Math.floor(Date.now() / 1000);
 let KEPT: Record<string, LocKept[]> = {};
-/** Positions along straight legs, one every `every` seconds; a leg may hold still, and the times in `gap` were never received. */
-function along(device: string, t0: number, legs: readonly { to: LocPlace; s: number }[], from: LocPlace, every: number, gap: readonly [number, number] | null = null, rough = -1): LocFix[] {
-  const out: LocFix[] = []; let a = from, t = t0, seq = 0;
+/** A piece of a sample trip: drive to a place, or stand for some seconds. quiet: it drove, but no position ever came in. */
+interface Leg { to?: LocPlace; s?: number; quiet?: boolean }
+/** Positions along the streets, one every thirty seconds, the last of them `ago` seconds back. rough: this one was not exact. */
+function along(device: string, from: LocPlace, legs: readonly Leg[], ago = 0, rough = -1): LocFix[] {
+  const every = 30, out: LocFix[] = []; let a = from, t = 0, seq = 0;
   for (const leg of legs) {
-    const n = Math.max(1, Math.floor(leg.s / every)), speed = Math.floor((locDistanceM(a, leg.to) * 1000) / leg.s);
+    const line = leg.to ? ROADS.line(a, leg.to) ?? [a, leg.to] : [a], far = [0]; for (let i = 1; i < line.length; i++) far.push(far[i - 1]! + locDistanceM(line[i - 1]!, line[i]!));
+    const all = far[far.length - 1]!, n = Math.max(1, Math.ceil((leg.s ?? all / 7) / every)), speed = Math.floor((all * 1000) / (n * every));
     for (let i = 0; i < n; i++, t += every) {
-      seq++;
-      if (gap && t - t0 >= gap[0] && t - t0 < gap[1]) continue;
-      out.push({ device, seq, t, lat: a[0] + Math.round(((leg.to[0] - a[0]) * i) / n), lon: a[1] + Math.round(((leg.to[1] - a[1]) * i) / n), acc_m: seq === rough ? 450 : 10, speed_mms: speed });
+      seq++; if (leg.quiet) continue;
+      const m = (all * i) / n, k = Math.max(1, far.findIndex((x) => x > m)), p = line[k - 1]!, q = line[k] ?? p, part = q === p ? 0 : (m - far[k - 1]!) / Math.max(1, far[k]! - far[k - 1]!);
+      out.push({ device, seq, t, lat: p[0] + Math.round((q[0] - p[0]) * part), lon: p[1] + Math.round((q[1] - p[1]) * part), acc_m: seq === rough ? 450 : 10, speed_mms: speed });
     }
-    a = leg.to;
+    a = leg.to ?? a;
   }
-  return out;
+  const start = now() - ago - t; return out.map((x) => ({ ...x, t: x.t + start }));
 }
 function seed(): void {
-  const t0 = now(), join = (f: LocFix[]): LocKept[] => locJoin(f, "vehicle", t0, KEEP_S).kept;
-  const E: LocPlace = [60_000, 60_000], F: LocPlace = [62_000, 96_000], G: LocPlace = [28_000, 104_000];
+  const join = (f: LocFix[]): LocKept[] => locJoin(f, "vehicle", now(), KEEP_S).kept;
+  const E: LocPlace = [-1_281_000, 36_825_000], F: LocPlace = [-1_276_000, 36_831_000], G: LocPlace = [-1_296_000, 36_829_000];
   KEPT = {
     // out to the delivery area, a stop there, back to the depot, an hour's rest, and out again now
-    u1: join(along("u1", t0 - 9000, [{ to: E, s: 600 }, { to: F, s: 360 }, { to: F, s: 1200 }, { to: G, s: 480 }, { to: DEPOT, s: 960 }, { to: DEPOT, s: 4500 }, { to: [30_000, 62_000], s: 480 }, { to: [56_000, 84_000], s: 420 }], DEPOT, 30, null, 14)),
-    // no positions for twelve minutes on the way: shown as a gap
-    u2: join(along("u2", t0 - 7200, [{ to: [18_000, 90_000], s: 900 }, { to: [66_000, 40_000], s: 1500 }, { to: [66_000, 40_000], s: 4800 }], DEPOT, 30, [960, 1740])),
-    u3: join(along("u3", t0 - 6000, [{ to: [88_000, 46_000], s: 1200 }, { to: [88_000, 46_000], s: 1980 }], DEPOT, 30)),
-    p2: join(along("p2", t0 - 2400, [{ to: [70_000, 104_000], s: 2400 }], [58_000, 100_000], 30)),
+    u1: join(along("u1", DEPOT, [{ to: E }, { to: F }, { s: 1200 }, { to: G }, { to: DEPOT }, { s: 4500 }, { to: [-1_288_000, 36_822_000] }, { to: [-1_283_000, 36_827_000] }], 0, 7)),
+    // no positions for thirteen minutes on the way: shown as a gap
+    u2: join(along("u2", DEPOT, [{ to: [-1_299_000, 36_822_000] }, { to: [-1_291_000, 36_834_000], s: 780, quiet: true }, { to: [-1_277_000, 36_812_000] }, { s: 4800 }])),
+    u3: join(along("u3", DEPOT, [{ to: [-1_272_000, 36_808_000] }, { s: 1980 }], 2820)),
+    p2: join(along("p2", [-1_298_000, 36_836_000], [{ to: [-1_286_000, 36_838_000] }])),
     p3: [],                                             // off shift: nothing is kept, so there is nothing to show
   };
 }
@@ -123,27 +132,22 @@ function doing(u: Unit): { is: Doing; says: string } {
   return { is: "still", says: t("mmp_parked", { time: clock(went) }) };
 }
 
-// ---- the map: positions and zones to scale, on a plain grid
-const MW = 640, MH = 380, FOOT = 36;                          // the scale has its own strip under the map, so no route covers it
+// ---- the map: LynkMap's one map part, with the units, the zones and the way they went
 interface Mark { u: Unit; at: LocKept; is: Doing }
-/** `path`: the positions of one trip. Two of them further apart in time than a gap are joined by a dashed line only. */
-function mapSvg(marks: readonly Mark[], path: readonly LocKept[], label: string): string {
-  const pts: LocPlace[] = [...marks.map((m): LocPlace => [m.at.lat, m.at.lon]), ...path.map((x): LocPlace => [x.lat, x.lon])];
-  if (!path.length) for (const z of ZONES) if (z.zone.shape === "circle") pts.push([z.zone.lat - 7000, z.zone.lon - 7000], [z.zone.lat + 7000, z.zone.lon + 7000]); else pts.push(...z.zone.points);
-  const la = pts.map((p) => p[0]), lo = pts.map((p) => p[1]);
-  const midLa = (Math.min(...la) + Math.max(...la)) / 2, midLo = (Math.min(...lo) + Math.max(...lo)) / 2;
-  const per = Math.max((Math.max(...la) - Math.min(...la)) / (MH - 110), (Math.max(...lo) - Math.min(...lo)) / (MW - 110), 20);    // micro-degrees for one unit of the drawing
-  const x = (lon: number): number => Math.round((MW / 2 + (lon - midLo) / per) * 10) / 10, y = (lat: number): number => Math.round((MH / 2 - (lat - midLa) / per) * 10) / 10;
-  const unitM = locDistanceM([0, 0], [0, Math.round(per * 1000)]) / 1000;                                                           // metres for one unit of the drawing
-  const step = [100, 200, 500, 1000, 2000, 5000, 10_000, 20_000, 50_000].find((m) => m / unitM >= 70) ?? 100_000, px = step / unitM;
-  let grid = ""; for (let gx = px; gx < MW; gx += px) grid += `M${gx.toFixed(1)} 0V${MH}`; for (let gy = px; gy < MH; gy += px) grid += `M0 ${gy.toFixed(1)}H${MW}`;
-  const zones = ZONES.map((z) => (z.zone.shape === "circle" ? `<circle class="zone" cx="${x(z.zone.lon)}" cy="${y(z.zone.lat)}" r="${(z.zone.radius_m / unitM).toFixed(1)}"/>` : `<path class="zone" d="M${z.zone.points.map((p) => `${x(p[1])} ${y(p[0])}`).join("L")}Z"/>`)).join("");
-  const letters = ZONES.map((z) => { const at: LocPlace = z.zone.shape === "circle" ? [z.zone.lat, z.zone.lon] : z.zone.points[0]!; return `<text class="word" x="${x(at[1]) + 8}" y="${y(at[0]) - 8}">${z.sign}</text>`; }).join("");
-  let line = "", gaps = ""; const ok = path.filter((p) => p.state === "ok");
-  ok.forEach((p, i) => { const b = ok[i - 1]; if (!b) line += `M${x(p.lon)} ${y(p.lat)}`; else if (isGap(b, p)) { gaps += `M${x(b.lon)} ${y(b.lat)}L${x(p.lon)} ${y(p.lat)}`; line += `M${x(p.lon)} ${y(p.lat)}`; } else line += `L${x(p.lon)} ${y(p.lat)}`; });
-  const rough = path.filter((p) => p.state !== "ok").map((p) => `<circle class="rough" cx="${x(p.lon)}" cy="${y(p.lat)}" r="8"/>`).join("");
-  const units = marks.map((m) => `<g class="unit ${m.is}" transform="translate(${x(m.at.lon)} ${y(m.at.lat)})">${m.is === "still" ? `<rect x="-16" y="-16" width="32" height="32" rx="5"/>` : `<circle r="17"/>`}<text y="6">${esc(num(m.u.n))}</text></g>`).join("");
-  return `<div class="map"><svg viewBox="0 0 ${MW} ${MH + FOOT}" role="img" aria-label="${esc(label)}"><path class="grid" d="${grid}"/>${zones}${gaps ? `<path class="gap" d="${gaps}"/>` : ""}${line ? `<path class="path" d="${line}"/>` : ""}${letters}${rough}${units}<rect class="foot" y="${MH}" width="${MW}" height="${FOOT}"/><path class="scale" d="M14 ${MH + 14}v8h${px.toFixed(1)}v-8"/><text class="word" x="${(px + 26).toFixed(1)}" y="${MH + 24}">${esc(km(step))}</text></svg></div>`;
+const MAP = new FleetMap({ t: { in: () => t("mmp_in"), out: () => t("mmp_out"), all: () => t("mmp_all") }, dark: () => S.dark, locale: () => C.locale(), font: "Inter, sans-serif", still: () => matchMedia("(prefers-reduced-motion: reduce)").matches }, AREA);
+const SLOT = `<div data-map></div>`;
+/** What the map shows now. A trip is a solid line only where positions came in one after another; a gap is dashed. */
+function onMap(): FmShow {
+  const u = S.view === "unit" ? unit() : undefined, trip = u ? [...trips(u)].reverse()[S.trip] : undefined, path = u && trip ? tripPath(u, trip) : [];
+  const ok = path.filter((p) => p.state === "ok"), pt = (x: LocKept): LocPlace => [x.lat, x.lon], paths: { pts: LocPlace[]; gap?: boolean }[] = [];
+  ok.forEach((p, i) => { const b = ok[i - 1]; if (b && !isGap(b, p)) paths[paths.length - 1]!.pts.push(pt(p)); else { if (b) paths.push({ pts: [pt(b), pt(p)], gap: true }); paths.push({ pts: [pt(p)] }); } });
+  const p = path[Math.min(S.at, path.length - 1)], list: Mark[] = u && p ? [{ u, at: p, is: (p.speed_mms ?? 0) > 0 ? "moving" : "still" }] : marksOf(u ? [u] : shown());
+  const label = u && p ? `${nameOf(u)}. ${clock(p.t)} · ${pace(p.speed_mms ?? 0)}` : S.view === "zones" ? `${t("mmp_z_depot")}. ${t("mmp_z_area")}` : list.map((m) => `${nameOf(m.u)}: ${doing(m.u).says}`).join(". ") || t("mmp_none");
+  const letter = (z: FmZone): LocPlace => (z.shape === "circle" ? [z.lat, z.lon] : z.points[1]!);
+  return { key: `${S.view}/${S.open}/${S.trip}/${GATE.limited}`, label, paths, zones: ZONES.map((z) => z.zone),
+    marks: [...ZONES.map((z): FmMark => ({ id: `z${z.id}`, at: letter(z.zone), text: z.sign, look: "word" })), ...path.filter((x) => x.state !== "ok").map((x): FmMark => ({ id: `r${x.seq}`, at: pt(x), text: "", look: "rough" })),
+      ...list.map((m): FmMark => ({ id: m.u.id, at: pt(m.at), text: num(m.u.n), look: m.is === "off_shift" ? "silent" : m.is }))],
+    fit: path.length ? path.map(pt) : [...list.map((m) => pt(m.at)), ...ZONES.flatMap((z) => fmEdge(z.zone))] };
 }
 const GAP_S = LOCATION.trips.gap_s;
 const isGap = (a: LocKept, b: LocKept): boolean => b.t - a.t > GAP_S;
@@ -167,8 +171,8 @@ const offline = (): string => (S.online ? "" : noticeHtml(t, { level: "info", te
 const streets = (): string => `<p class="sub">${esc(t("mmp_streets"))}</p>`;
 const marksOf = (list: readonly Unit[]): Mark[] => list.flatMap((u): Mark[] => { const last = good(u).slice(-1)[0]; return last ? [{ u, at: last, is: doing(u).is }] : []; });
 function map(): string {
-  const list = shown(), says = list.map((u) => `${nameOf(u)}: ${doing(u).says}`).join(". ");
-  return `<h2>${esc(t("mmp_map"))}</h2>${offline()}${mapSvg(marksOf(list), [], says || t("mmp_none"))}${streets()}
+  const list = shown();
+  return `<h2>${esc(t("mmp_map"))}</h2>${offline()}${SLOT}${streets()}
     <section class="card" aria-labelledby="c_u"><h3 id="c_u">${esc(t("mmp_units"))}</h3>${list.length ? `<ul data-order="fixed" data-why="numbered">${list.map((u) => `<li><button class="jb ub" data-act="open:${u.id}"><span class="num" aria-hidden="true">${esc(num(u.n))}</span><div><strong>${esc(nameOf(u))}</strong><span>${esc(doing(u).says)}</span></div></button></li>`).join("")}</ul>` : `<p class="sub">${esc(t("mmp_none"))}</p>`}</section>
     <div class="acts"><button class="secondary" data-act="view:zones">${esc(t("mmp_zones"))}</button></div>`;
 }
@@ -178,15 +182,15 @@ function replayPart(u: Unit, trip: LocTrip): string {
   const path = tripPath(u, trip), i = Math.min(S.at, path.length - 1), p = path[i]!;
   const before = path.slice(0, i).filter((q) => q.state === "ok").slice(-1)[0], gap = before && isGap(before, p) ? Math.round((p.t - before.t) / 60) : 0;
   const line = `${clock(p.t)} · ${pace(p.speed_mms ?? 0)}`;
-  return `${mapSvg([{ u, at: p, is: (p.speed_mms ?? 0) > 0 ? "moving" : "still" }], path, `${nameOf(u)}. ${line}`)}<p aria-live="polite"><strong>${esc(line)}</strong>${p.state === "ok" ? "" : ` <span class="tag">${esc(t("mmp_rough"))}</span>`}</p>${gap ? noticeHtml(t, { level: "info", text: t("mmp_gap", { n: num(gap) }) }) : ""}`;
+  return `<p aria-live="polite"><strong>${esc(line)}</strong>${p.state === "ok" ? "" : ` <span class="tag">${esc(t("mmp_rough"))}</span>`}</p>${gap ? noticeHtml(t, { level: "info", text: t("mmp_gap", { n: num(gap) }) }) : ""}`;
 }
 function detail(u: Unit): string {
   const d = doing(u), all = [...trips(u)].reverse(), trip = all[S.trip];
   const title = `${backLink()}<h2>${esc(nameOf(u))}</h2><p>${esc(d.says)}</p>`;
   if (d.is === "off_shift") return title;
-  const top = trip ? `<section class="card" aria-label="${esc(t("mmp_replay"))}"><div id="replay">${replayPart(u, trip)}</div>
+  const top = trip ? `<section class="card" aria-label="${esc(t("mmp_replay"))}">${SLOT}<div id="replay">${replayPart(u, trip)}</div>
       <input type="range" data-field="at" min="0" max="${tripPath(u, trip).length - 1}" value="${S.at}" aria-label="${esc(t("mmp_replay"))}">
-      <div class="acts"><button class="secondary" data-act="step:-1">${esc(t("mmp_earlier"))}</button><button class="secondary" data-act="step:1">${esc(t("mmp_later"))}</button></div></section>` : mapSvg(marksOf([u]), [], `${nameOf(u)}: ${d.says}`);
+      <div class="acts"><button class="secondary" data-act="step:-1">${esc(t("mmp_earlier"))}</button><button class="secondary" data-act="step:1">${esc(t("mmp_later"))}</button></div></section>` : SLOT;
   const list = `<section class="card" aria-labelledby="c_t"><h3 id="c_t">${esc(t("mmp_trips"))}</h3>${all.length ? all.map((x, i) => `<div class="row"><div><strong>${esc(x.open ? `${clock(x.start)} · ${t("mmp_now")}` : t("mmp_trip", { a: clock(x.start), b: clock(x.end) }))}</strong><span class="sub">${esc(km(x.distance_m))} · ${esc(t("mmp_stops", { n: num(x.stops) }))}</span></div><button class="secondary" data-act="trip:${i}" aria-pressed="${S.trip === i}">${esc(t("mmp_replay"))}</button></div>`).join("") : `<p class="sub">${esc(t("mmp_none"))}</p>`}</section>`;
   const looks = LOOKS.filter((l) => l.unit === u.id).slice(-5).reverse();
   const who = `<section class="card" aria-labelledby="c_l"><h3 id="c_l">${esc(t("mmp_looked"))}</h3><p class="sub">${esc(t("mmp_looked_rule"))}</p>${looks.map((l) => `<div class="row"><div><strong>${esc(l.who)}</strong><span class="sub">${esc(clock(l.t))}</span></div></div>`).join("")}</section>`;
@@ -197,7 +201,7 @@ function zones(): string {
     const moves = shown().flatMap((u) => locZoneMoves(fixes(u), z.zone, z.stay).map((m) => ({ u, m }))).sort((a, b) => b.m.t - a.m.t).slice(0, 6);
     return `<section class="card" aria-labelledby="c_${z.id}"><h3 id="c_${z.id}">${z.sign} · ${esc(t(z.id === "depot" ? "mmp_z_depot" : "mmp_z_area"))}</h3>${moves.length ? moves.map(({ u, m }) => `<div class="row"><span>${esc(t(m.what === "entered" ? "mmp_entered" : m.what === "left" ? "mmp_left" : "mmp_stayed", { name: nameOf(u), time: clock(m.t) }))}</span></div>`).join("") : `<p class="sub">${esc(t("mmp_none"))}</p>`}</section>`;
   }).join("");
-  return `${backLink()}<h2>${esc(t("mmp_zones"))}</h2>${offline()}${mapSvg(marksOf(shown()), [], `${t("mmp_z_depot")}. ${t("mmp_z_area")}`)}<div class="cards">${cards}</div>`;
+  return `${backLink()}<h2>${esc(t("mmp_zones"))}</h2>${offline()}${SLOT}<div class="cards">${cards}</div>`;
 }
 
 /** The device side of the Emulator Panel (ts/src/emkit.ts, build section 3A). */
@@ -224,7 +228,7 @@ function drawScreen(): void {
   const top = (bar: string): string => `<header class="rtop"><span class="rmark">${icon("product-motion")}</span><strong>${esc(t("title"))}</strong>${bar}</header>`;
   if (!GATE.open) el.innerHTML = `${top("")}<div class="rbody">${GATE.view()}</div>${DSH.overlay()}`;
   else { el.classList.toggle("lowlit", DSH.pictures); const u = unit(); look(S.view === "unit" && u ? [u] : shown());
-    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${S.view === "zones" ? zones() : S.view === "unit" && u ? detail(u) : map()}</div>${DSH.overlay()}`; }
+    el.innerHTML = `${top(DSH.bar())}<div class="rbody" data-wait-area data-shape="list">${GATE.whoRow()}${S.view === "zones" ? zones() : S.view === "unit" && u ? detail(u) : map()}</div>${DSH.overlay()}`; MAP.show(el.querySelector<HTMLElement>("[data-map]"), onMap()); }
   $("#mark").innerHTML = DATA.brand.body;
   const ad = document.getElementById("address"); if (ad) ad.textContent = DSH.address();
 }
@@ -258,7 +262,7 @@ function main(): void {
   document.addEventListener("keydown", (e) => { if (GATE.key(e)) return; if (DSH.key(e)) return; DEV.key(e); });
   (window as unknown as { __settle: () => void }).__settle = () => { DSH.settle(); draw(); };
   document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement; if (DSH.input(el)) return; const u = unit(), trip = u ? [...trips(u)].reverse()[S.trip] : undefined, part = document.getElementById("replay");
-    if (el.dataset["field"] === "at" && u && trip && part) { S.at = Number(el.value); part.innerHTML = replayPart(u, trip); wireNotices(part); } });
+    if (el.dataset["field"] === "at" && u && trip && part) { S.at = Number(el.value); part.innerHTML = replayPart(u, trip); wireNotices(part); MAP.show(document.querySelector("#screen [data-map]"), onMap()); } });
   $("#panel").addEventListener("change", (e) => { const c = e.target as HTMLSelectElement & HTMLInputElement; if (DEV.change(c)) { panel(); draw(); return; }
     if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel(); if (c.dataset["ctl"] === "turn") turnNow(); draw(); });
   window.setInterval(() => { S.ticks += 1; LOG.tick(S.online, false, S.ticks, () => undefined); if (GATE.tick()) draw(); }, 400);

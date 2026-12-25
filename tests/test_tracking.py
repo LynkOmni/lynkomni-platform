@@ -10,6 +10,7 @@ from services import tracking as T
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REG = T.register()
+from tests.deliverer_ok import ready
 from contract.tools.validate_contract import REGISTRY
 CONTRACT = REGISTRY["events"]          # the latest contract version: every event of every earlier version with those added since
 IDENTITY = json.load(open(os.path.join(ROOT, "identity", "events.v1.json"), encoding="utf-8"))["events"]
@@ -204,14 +205,14 @@ class OnThePlatform(unittest.TestCase):
 
     def deliver(self):
         from merchant.delivery import SandboxDeliveryPartner
-        a = str(uuid.uuid4()); self.p.deliveries.add_partner(a, SandboxDeliveryPartner(a, eta_s=600))
+        a = str(uuid.uuid4()); self.p.deliveries.add_partner(a, SandboxDeliveryPartner(a, eta_s=600)); ready(self.p, a, T0)
         d, o = uuid7(), uuid7()
         evt = {"event_id": uuid7(), "type": "DeliveryRequested", "payload": {"delivery_id": d, "order_id": o, "partner_id": a, "own_rider": False, "price": 1500, "currency": "USD"}}
         return d, o, evt
 
     def test_the_log_feeds_tracking_and_every_step_is_a_signal(self):
         d, o, evt = self.deliver()
-        self.p.deliveries.handle_request(self.m, evt, now=T0)
+        self.code = self.p.deliveries.handle_request(self.m, evt, now=T0)["code"]
         steps = [e["payload"]["step"] for e in self.p.c.store.of(self.m, "TrackingStepReached")]
         self.assertEqual(steps, ["requested", "assigned"])
         self.p.deliveries.partner_step(self.m, d, "picked_up", T0 + 60)
@@ -220,12 +221,12 @@ class OnThePlatform(unittest.TestCase):
 
     def test_customer_messages_go_only_to_a_customer_who_chose_a_way_and_wait_for_quiet_hours(self):
         d, o, evt = self.deliver()
-        self.p.deliveries.handle_request(self.m, evt, now=T0)
+        self.code = self.p.deliveries.handle_request(self.m, evt, now=T0)["code"]
         self.assertEqual(self.p.c.store.of(self.m, "TrackingUpdateSent"), [])          # nobody asked yet
         self.p.tracking.subscribe(self.m, "delivery", d, "sms", "fr", now=T0)
         night = T.epoch("2026-11-09T23:30:00Z")                                          # the sample country keeps UTC
         self.p.deliveries.partner_step(self.m, d, "picked_up", night)                    # on the way: the customer must act now
-        self.p.deliveries.partner_step(self.m, d, "delivered", night + 60)
+        self.p.deliveries.partner_step(self.m, d, "delivered", night + 60, code=self.code)
         sent = [e["payload"] for e in self.p.c.store.of(self.m, "TrackingUpdateSent")]
         self.assertEqual([(s["step"], s["lang"], s["channel"]) for s in sent], [("on_the_way", "fr", "sms"), ("delivered", "fr", "sms")])
         self.assertIsNone(sent[0]["held_until"]); self.assertEqual(sent[1]["held_until"], T.epoch("2026-11-10T07:00:00Z"))
@@ -235,7 +236,7 @@ class OnThePlatform(unittest.TestCase):
 
     def test_the_owner_is_told_once_when_a_promise_is_missed(self):
         d, o, evt = self.deliver()
-        self.p.deliveries.handle_request(self.m, evt, now=T0)
+        self.code = self.p.deliveries.handle_request(self.m, evt, now=T0)["code"]
         self.p.flow.tick("minutely", [self.m], now=T0 + 300)
         self.assertEqual([e for e in self.p.c.store.of(self.m, "AlertSent") if e["payload"]["kind"] == "tracking_late"], [])
         self.p.flow.tick("minutely", [self.m], now=T0 + 700); self.p.flow.tick("minutely", [self.m], now=T0 + 800)
@@ -244,7 +245,7 @@ class OnThePlatform(unittest.TestCase):
 
     def test_the_public_tracking_page_finds_the_record_by_its_public_id_only(self):
         d, o, evt = self.deliver()
-        self.p.deliveries.handle_request(self.m, evt, now=T0)
+        self.code = self.p.deliveries.handle_request(self.m, evt, now=T0)["code"]
         pid = self.p.tracking.view("delivery", d, "customer")["public_id"]
         self.assertRegex(pid, r"^LODLV-\d{4}-\d{4}-\d{4}$")
         page = self.p.tracking.by_public_id(pid)

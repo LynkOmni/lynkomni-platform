@@ -215,8 +215,10 @@ def zone_problems(z):
 
 
 def _in_polygon(p, pts):
-    # Every corner is taken relative to the place itself, the short way round, so a zone across the date line works.
-    rel = [(q[0] - p[0], lon_diff(p[1], q[1])) for q in pts]
+    # Every corner and the place are taken from the first corner, the short way round, so a zone across the date line works and a place on the
+    # other side of the world is never inside.
+    here = lon_diff(pts[0][1], p[1])
+    rel = [(q[0] - p[0], lon_diff(pts[0][1], q[1]) - here) for q in pts]
     inside = False
     for (y1, x1), (y2, x2) in zip(rel, rel[1:] + rel[:1]):
         cross = x1 * y2 - x2 * y1

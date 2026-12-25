@@ -6,24 +6,32 @@ import { MOTION } from "./motion.generated.js";
 import { locDistanceMm } from "./location.js";
 import type { LocPlace } from "./location.js";
 
-const DJ = MOTION.jobs, DR = MOTION.routes;
+const DJ = MOTION.jobs, DROUTE = MOTION.routes;
 export type DsState = (typeof DJ.states)[number];
 export type DsProof = (typeof DJ.proofs)[number];
 export type DsFail = (typeof DJ.fail_reasons)[number];
-export type DsSpeed = keyof typeof DR.speed_mms;
+export type DsSpeed = keyof typeof DROUTE.speed_mms;
 export interface DsRes { ok: boolean; why?: string; id?: string }
-export interface DsStop { place: LocPlace; from: number | null; to: number | null; stay_s: number; load: number }
+/** A vehicle's outside measures with its load, or the most a place or a road lets in: centimetres and kilograms. */
+export interface DsSize { h_cm?: number; w_cm?: number; l_cm?: number; kg?: number }
+/** The way a vehicle of this size may go between two places at this time, from a road map that knows the roads' own limits (LynkMap,
+ *  handed in): its metres, its seconds and its tolls, or null where there is none it may use. */
+export type DsRoad = (from: LocPlace, to: LocPlace, size: DsSize, at: number) => { metres: number; s: number; tolls?: readonly { minor: number; currency: string }[] } | null;
+export interface DsStop { place: LocPlace; from: number | null; to: number | null; stay_s: number; load: number; limit?: DsSize }
 export interface DsJob extends DsStop { id: string; ref: string; skills: string[]; proof: DsProof | null; state: DsState; driver: string | null; offered_at: number | null; tried: string[]; log: { t: number; by: string; state: DsState; note: string }[]; clash: { t: number; by: string; state: DsState } | null }
 /** A driver as a dispatcher sees them now: on duty with a unit, where they are, what they can carry and do. */
 export interface DsDriver { id: string; on_duty: boolean; place: LocPlace | null; room: number; skills: readonly string[] }
 export interface DsPlanStop { job: string; arrive: number; start: number; leave: number; late_s: number; metres: number }
-export interface DsPlan { stops: DsPlanStop[]; metres: number; late_s: number; ends: number; left_out: { job: string; why: "load" | "hours" | "too_many" }[]; estimate: true }
+export interface DsPlan { stops: DsPlanStop[]; metres: number; late_s: number; ends: number; left_out: { job: string; why: "load" | "hours" | "too_many" | "size" | "no_road" }[]; tolls: { minor: number; currency: string }[]; estimate: boolean }
 
 const dsWhole = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
 const dsNo = (why: string): DsRes => ({ ok: false, why });
 /** Metres by road, an estimate until there is a road map: the straight line and the register's part more. */
-export const dsWay = (a: LocPlace, b: LocPlace): number => Math.round((locDistanceMm(a, b) * DR.road_bp) / 10_000 / 1000);
-const dsTime = (metres: number, speed: DsSpeed): number => Math.ceil((metres * 1000) / DR.speed_mms[speed]);
+export const dsWay = (a: LocPlace, b: LocPlace): number => Math.round((locDistanceMm(a, b) * DROUTE.road_bp) / 10_000 / 1000);
+const dsTime = (metres: number, speed: DsSpeed): number => Math.ceil((metres * 1000) / DROUTE.speed_mms[speed]);
+
+/** Which measure is too much for a place, or null. A measure nobody wrote down is never guessed: it does not keep a vehicle out. */
+export function dsTooBig(size: DsSize | undefined, limit: DsSize | undefined): keyof DsSize | null { return (["h_cm", "w_cm", "l_cm", "kg"] as const).find((k) => size?.[k] !== undefined && limit?.[k] !== undefined && size[k]! > limit[k]!) ?? null; }
 
 export class LiveDispatch {
   jobs: DsJob[] = [];
@@ -35,14 +43,15 @@ export class LiveDispatch {
   open(driver: string): DsJob[] { return this.jobs.filter((j) => j.driver === driver && ["accepted", "on_the_way", "arrived"].includes(j.state)); }
   private to(j: DsJob, state: DsState, by: string, note = "", t = this.now()): void { j.state = state; j.log.push({ t, by, state, note }); }
 
-  add(x: { ref: string; place: LocPlace; from?: number; to?: number; stay_s?: number; load?: number; skills?: readonly string[]; proof?: DsProof; by: string }): DsRes {
+  add(x: { ref: string; place: LocPlace; from?: number; to?: number; stay_s?: number; load?: number; skills?: readonly string[]; proof?: DsProof; limit?: DsSize; by: string }): DsRes {
     if (!this.boss(x.by)) return dsNo("not_allowed");
     if (!x.ref.trim()) return dsNo("ref_missing");
     if (this.jobs.some((j) => j.ref === x.ref.trim() && j.state !== "cancelled")) return dsNo("already_there");
     if (!dsWhole(x.stay_s ?? 0) || !dsWhole(x.load ?? 0) || !x.place.every(Number.isSafeInteger)) return dsNo("not_whole");
+    if (Object.values(x.limit ?? {}).some((n) => !dsWhole(n) || n === 0)) return dsNo("not_whole");
     if (x.from !== undefined && x.to !== undefined && x.to < x.from) return dsNo("window");
     const id = `j${++this.n}`;
-    const j: DsJob = { id, ref: x.ref.trim(), place: x.place, from: x.from ?? null, to: x.to ?? null, stay_s: x.stay_s ?? 0, load: x.load ?? 0, skills: [...(x.skills ?? [])], proof: x.proof ?? null, state: "waiting", driver: null, offered_at: null, tried: [], log: [], clash: null };
+    const j: DsJob = { id, ref: x.ref.trim(), place: x.place, from: x.from ?? null, to: x.to ?? null, stay_s: x.stay_s ?? 0, load: x.load ?? 0, ...(x.limit ? { limit: { ...x.limit } } : {}), skills: [...(x.skills ?? [])], proof: x.proof ?? null, state: "waiting", driver: null, offered_at: null, tried: [], log: [], clash: null };
     this.jobs.push(j);
     j.log.push({ t: this.now(), by: x.by, state: "waiting", note: "" });
     return { ok: true, id };
@@ -139,41 +148,52 @@ export class LiveDispatch {
 }
 
 // ---- routes
-export interface DsRouteAsk { start: LocPlace; leave: number; speed: DsSpeed; room: number; hours_s: number; back?: LocPlace; stops: readonly (DsStop & { id: string })[] }
+export interface DsRouteAsk { start: LocPlace; leave: number; speed: DsSpeed; room: number; hours_s: number; back?: LocPlace; size?: DsSize; road?: DsRoad; stops: readonly (DsStop & { id: string })[] }
 
+type DsLeg = { metres: number; s: number; tolls: readonly { minor: number; currency: string }[] };
 /** The times of one order of stops. */
-function dsTimes(a: DsRouteAsk, way_of: (a: LocPlace, b: LocPlace) => number, order: readonly (DsStop & { id: string })[]): { stops: DsPlanStop[]; metres: number; late_s: number; ends: number } {
+function dsTimes(a: DsRouteAsk, way_of: (a: LocPlace, b: LocPlace) => DsLeg, order: readonly (DsStop & { id: string })[]): { stops: DsPlanStop[]; metres: number; late_s: number; ends: number; tolls: DsPlan["tolls"] } {
   let at = a.start, t = a.leave, metres = 0, late = 0;
-  const stops: DsPlanStop[] = [];
+  const stops: DsPlanStop[] = [], tolls = new Map<string, number>(), pay = (w: DsLeg): void => { for (const x of w.tolls) tolls.set(x.currency, (tolls.get(x.currency) ?? 0) + x.minor); };
   for (const s of order) {
-    const way = way_of(at, s.place), arrive = t + dsTime(way, a.speed), start = Math.max(arrive, s.from ?? arrive), late_s = s.to === null ? 0 : Math.max(0, start - s.to);
-    t = start + s.stay_s; metres += way; late += late_s; at = s.place;
-    stops.push({ job: s.id, arrive, start, leave: t, late_s, metres: way });
+    const way = way_of(at, s.place), arrive = t + way.s, start = Math.max(arrive, s.from ?? arrive), late_s = s.to === null ? 0 : Math.max(0, start - s.to);
+    t = start + s.stay_s; metres += way.metres; late += late_s; at = s.place; pay(way);
+    stops.push({ job: s.id, arrive, start, leave: t, late_s, metres: way.metres });
   }
-  if (a.back && order.length) { const way = way_of(at, a.back); metres += way; t += dsTime(way, a.speed); }
-  return { stops, metres, late_s: late, ends: t };
+  if (a.back && order.length) { const way = way_of(at, a.back); metres += way.metres; t += way.s; pay(way); }
+  return { stops, metres, late_s: late, ends: t, tolls: [...tolls].map(([currency, minor]) => ({ minor, currency })).sort((x, y) => (x.currency < y.currency ? -1 : 1)) };
 }
 
 /** Puts many stops in a good order: fewest late seconds first, then fewest metres, within the load and the hours. The same
- *  question always gets the same answer, and the answer is never worse than the order given when that order fits. */
+ *  question always gets the same answer, and the answer is never worse than the order given when that order fits.
+ *  A place that lets nothing so high, wide, long or heavy in is left out and said so. With a road map every way is one the vehicle
+ *  may use, with its tolls; a stop with no such way there or back is left out too. Without one, every time is an estimate. */
 export function dsRoute(a: DsRouteAsk): DsPlan {
   type Stop = DsStop & { id: string };
   const left_out: DsPlan["left_out"] = [];
-  const ways = new Map<LocPlace, Map<LocPlace, number>>();                                    // each way is measured once
-  const way_of = (x: LocPlace, y: LocPlace): number => {
-    const row = ways.get(x) ?? new Map<LocPlace, number>();
+  const ways = new Map<LocPlace, Map<LocPlace, DsLeg | null>>();                                    // each way is measured once
+  const leg = (x: LocPlace, y: LocPlace): DsLeg | null => {
+    const row = ways.get(x) ?? new Map<LocPlace, DsLeg | null>();
     if (!row.size) ways.set(x, row);
     let w = row.get(y);
-    if (w === undefined) { w = dsWay(x, y); row.set(y, w); }
+    if (w === undefined) {
+      if (a.road) { const g = a.road(x, y, a.size ?? {}, a.leave); w = g && { metres: g.metres, s: g.s, tolls: g.tolls ?? [] }; }
+      else { const metres = dsWay(x, y); w = { metres, s: dsTime(metres, a.speed), tolls: [] }; }
+      row.set(y, w);
+    }
     return w;
   };
+  // A way a road map does not have is worked with a day's delay, so an order that needs it is never chosen while another one exists.
+  const way_of = (x: LocPlace, y: LocPlace): DsLeg => leg(x, y) ?? { metres: 1_000_000, s: 86_400, tolls: [] };
   const dsWalk = (order: readonly Stop[]): ReturnType<typeof dsTimes> => dsTimes(a, way_of, order);
   const better = (x: { late_s: number; metres: number }, y: { late_s: number; metres: number }): boolean => x.late_s < y.late_s || (x.late_s === y.late_s && x.metres < y.metres);
   const fits = (w: { ends: number }): boolean => w.ends - a.leave <= a.hours_s;
   let load = 0;
   const take: Stop[] = [];
   for (const s of a.stops) {
-    if (take.length >= DR.max_stops) left_out.push({ job: s.id, why: "too_many" });
+    if (dsTooBig(a.size, s.limit)) left_out.push({ job: s.id, why: "size" });
+    else if (leg(a.start, s.place) === null || (a.back && leg(s.place, a.back) === null)) left_out.push({ job: s.id, why: "no_road" });
+    else if (take.length >= DROUTE.max_stops) left_out.push({ job: s.id, why: "too_many" });
     else if (load + s.load > a.room) left_out.push({ job: s.id, why: "load" });
     else { load += s.load; take.push(s); }
   }
@@ -207,5 +227,7 @@ export function dsRoute(a: DsRouteAsk): DsPlan {
     left_out.push({ job: order[drop]!.id, why: "hours" });
     order = improve(order.filter((_, n) => n !== drop));
   }
-  return { ...dsWalk(order), left_out, estimate: true };
+  // Two stops may have no way between them: whichever needs one stays behind.
+  for (let k = 1; k < order.length; k++) if (leg(order[k - 1]!.place, order[k]!.place) === null) { left_out.push({ job: order[k]!.id, why: "no_road" }); order = order.filter((_, n) => n !== k); k--; }
+  return { ...dsWalk(order), left_out, estimate: !a.road };
 }

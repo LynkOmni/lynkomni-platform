@@ -1,0 +1,24 @@
+# LynkEssential
+
+This API answers in practice today. Real businesses follow when the APIs open.
+
+| Permission | What it does |
+|---|---|
+| essentials:purchases.request | Makes changes |
+| essentials:purchases.read | Reads only |
+
+## What you can ask
+
+| Request | Permission |
+|---|---|
+| POST /v1/essentials/purchases | essentials:purchases.request |
+| PATCH /v1/essentials/purchases/{record} | essentials:purchases.request |
+| GET /v1/essentials/purchases | essentials:purchases.read |
+| GET /v1/essentials/purchases/{record} | essentials:purchases.read |
+
+```
+curl "https://api.lynkomni.com/v1/essentials/purchases" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY"
+```
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md

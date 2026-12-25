@@ -81,7 +81,7 @@ def cases():
     dateline = [[-10_000, 179_990_000], [10_000, 179_990_000], [10_000, -179_990_000], [-10_000, -179_990_000]]
     zones = [{"shape": "circle", "lat": base[0], "lon": base[1], "radius_m": 500}, {"shape": "polygon", "points": square}, {"shape": "polygon", "points": notch},
              {"shape": "polygon", "points": dateline}, {"shape": "corridor", "points": [square[0], base, square[2]], "width_m": 400}]
-    spots = [base, square[0], [4_040_000, 9_700_000], [4_030_000, 9_700_000], [30_000, 15_000], [20_000, 30_000], [20_000, 20_000], [0, 180_000_000], [0, -180_000_000], [0, 179_980_000]]
+    spots = [base, square[0], [4_040_000, 9_700_000], [4_030_000, 9_700_000], [30_000, 15_000], [20_000, 30_000], [20_000, 20_000], [0, 180_000_000], [0, -180_000_000], [0, 179_980_000], [0, 0], [4_050_000, -170_300_000], [20_000, -179_990_000]]
     spots += [[base[0] + g.randrange(-15_000, 15_000), base[1] + g.randrange(-15_000, 15_000)] for _ in range(20)]
     bad = [{"shape": "star"}, {"shape": "circle", "lat": 91_000_000, "lon": 0, "radius_m": 5}, {"shape": "polygon", "points": square[:2]},
            {"shape": "corridor", "points": [[0, 0], [0, 2_000_000]], "width_m": 5}, {"shape": "corridor", "points": [[0, 200_000_000], [0, 0]], "width_m": 100}] + zones
@@ -104,7 +104,7 @@ def cases():
         "distances": [{"a": a, "b": b, "mm": L.distance_mm(a, b)} for a, b in pairs],
         "zones": [{"zone": z, "problems": L.zone_problems(z)} for z in bad],
         "inside": [{"p": p, "zone": i, "in": L.in_zone(p, z)} for i, z in enumerate(zones) for p in spots], "zone_list": zones,
-        "off_line": [{"p": p, "mm": L.off_line_mm(p, square)} for p in spots[:4] + spots[10:]], "line": square,
+        "off_line": [{"p": p, "mm": L.off_line_mm(p, square)} for p in spots[:4] + spots[13:]], "line": square,
         "refusals": [{"fix": x, "why": L.refuse(x, NOW, 86_400)} for x in refusals], "runs": runs,
         "store": [{"subject": s, "f": f, "out": L.may_store(s, **f)} for s in subjects for f in flags],
         "see": [{"viewer": v, "subject": s, "f": f, "out": L.may_see(v, s, **f)} for v in viewers for s in subjects for f in ({}, {"serving": True}, {"share_on": True})],

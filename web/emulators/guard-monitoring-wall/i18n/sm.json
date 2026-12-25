@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sm",
+ "native": "Gagana Sāmoa",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Faʻailo",
+  "gwl_k_crash": "Faʻalavelave",
+  "gwl_k_custody": "Faʻamaufaʻailoga ua gau",
+  "gwl_k_other": "Faʻailo",
+  "gwl_k_tamper": "Ua tagofia",
+  "gwl_k_theft": "Atonu o se gaoi",
+  "gwl_k_urgent": "Faʻanatinati: manaʻomia le potu pulega",
+  "gwl_more": "Nisi faʻailo: {n}",
+  "gwl_n_taken": "O loʻo taulimaina: {n}",
+  "gwl_n_waiting": "O loʻo faʻatali: {n}",
+  "gwl_nobody": "E leʻi iai se tasi ua tauaveina",
+  "gwl_old": "E lē o faʻafouina. Tala mulimuli i le {time}.",
+  "gwl_quiet": "E leai ni faʻailo o matala",
+  "gwl_rule": "O le faʻailo e lē o se tuuaʻiga lava.",
+  "gwl_since": "Talu mai {time}",
+  "gwl_taken": "O loʻo taulimaina",
+  "gwl_truck": "Loli {n}",
+  "gwl_van": "Veni {n}",
+  "title": "Puipui mataʻituina a le LynkSentry"
+ }
+}
