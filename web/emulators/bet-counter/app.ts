@@ -228,7 +228,7 @@ function shiftView(): string {
 function saferView(): string {
   return bar(t("bt_safer")) + `<p>${esc(t("bt_safer_age", { age: age() }))}</p><p>${esc(t("bt_safer_limits"))}</p><p>${esc(t("bt_safer_exclude"))}</p><p>${esc(t("bt_never_credit"))}</p>
     <p class="bnote">${esc(t("bt_safer_help"))} ${esc(t("bt_help_line"))}</p>
-    <h3>${esc(t("bt_kiosk"))}</h3><p>${esc(t("bt_kiosk_how"))}</p><label class="bfield"><span>${esc(t("bt_kiosk_number"))}</span><input id="btKiosk" inputmode="numeric" maxlength="3" autocomplete="off" dir="ltr" placeholder="418" value="${esc(S.kiosk)}"></label>
+    <h3>${esc(t("bt_kiosk"))}</h3><p>${esc(t("bt_kiosk_how"))}</p><label class="bfield" for="btKiosk"><span>${esc(t("bt_kiosk_number"))}</span><input id="btKiosk" inputmode="numeric" maxlength="3" autocomplete="off" dir="ltr" placeholder="418" value="${esc(S.kiosk)}"></label>
     ${S.kioskSaid === "ok" ? noticeHtml(t, { level: "success", text: t("bt_kiosk_done", { number: S.kioskWas }) }) : S.kioskSaid ? noticeHtml(t, { level: "error", text: t("bt_kiosk_type"), field: "btKiosk", how: t("fd_type_again") }) : ""}
     <div class="bactions"><button type="button" class="primary" data-act="kiosk"${S.online ? "" : ` disabled data-why="${esc(t("bt_payout_offline"))}"`}>${esc(t("bt_kiosk_open"))}</button></div>`;
 }
