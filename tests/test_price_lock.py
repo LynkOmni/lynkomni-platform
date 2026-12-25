@@ -105,6 +105,28 @@ LOCKED_BOOKING = {"tiers": ("free", "plus", "pro", "max"), "prices": (0, 19, 49,
                                  "rental_and_space_bps": 600, "table_guest_cents": 25, "class_bps": 500, "own_customers_bps": 0}}
 
 
+class ApprovedNotShown(unittest.TestCase):
+    """LynkAds and LynkQuery (owner approved 2026-12-25): the prices are locked, and nothing shows or sells them before the lawyer clears the name."""
+
+    def test_prices_and_limits_are_locked(self):
+        a = billing.APPROVED_PLANS
+        self.assertEqual({k: v["prices"] for k, v in a.items()}, {"lynkads": (0, 19, 59, 199), "lynkquery": (0, 29, 89, 249)})
+        self.assertEqual({v["spend_share_bps"] for v in a.values()}, {0}, "no share of what a business spends elsewhere")
+        self.assertEqual(a["lynkads"]["limits"], {"outside_platforms": (3, 5, 15, None), "running_campaigns": (3, 20, 200, None), "clients": (1, 1, 10, None), "team": (1, 3, 15, None),
+                                                  "languages_in_one_advert": (2, 5, 20, None), "catalogue_products": (50, 1000, 50000, None), "assist_ideas_per_month": (20, 200, 1000, 5000)})
+        self.assertEqual(a["lynkquery"]["limits"], {"keywords_followed": (100, 1000, 10000, 50000), "reports_per_month": (10, 500, 2500, 10000),
+                                                    "pages_checked_per_month": (500, 50000, 250000, 1000000), "websites": (1, 3, 15, 40)})
+
+    def test_not_shown_or_sold_until_the_lawyer_clears_the_name(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(root, "providers", "registry.v1.json"), encoding="utf-8") as f: later = {x["id"]: x for x in json.load(f)["later"]}
+        with open(os.path.join(root, "catalog", "products.v1.json"), encoding="utf-8") as f: shown = {p["family"] for p in json.load(f)["products"]}
+        for k, v in billing.APPROVED_PLANS.items():
+            waiting = later[v["waits_for"]]["status"] != "done"
+            self.assertEqual(waiting, k not in billing.FAMILIES, f"{k}: registered only once its name is cleared, and at once then")
+            if waiting: self.assertNotIn(k, shown)
+
+
 class SupportPlanLock(unittest.TestCase):
     """SUPPORT (owner locked 2026-12-25, claude/lynkomni-support-chat-plans.md): LynkSupport's plans; the screens' register holds the same limits."""
     LOCKED = {"helpers_included": (2, 5, 20, 75), "extra_helper_cents": (None, 400, 300, 200), "tickets_per_month": (100, 2000, 20000, None), "assistant_solved_per_month": (25, 100, 500, 2500),
@@ -131,7 +153,6 @@ class SupportPlanLock(unittest.TestCase):
             self.assertEqual(self.tiers("lynksupport", key), want, key)
 
     def test_the_screens_read_the_same_limits_and_features(self):
-        import json
         with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "support-plans.v1.json"), encoding="utf-8") as f:
             plans = json.load(f)
         order = ("free", "plus", "pro", "max")

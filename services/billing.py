@@ -580,6 +580,17 @@ API_FREE_MONTHLY = {"tracked_shipments": 100, "geocoding": 100000, "routing": 10
 API_BUSINESS_DISCOUNT_BPS = 2000                  # LynkDev Business; Enterprise is by contract
 API_OWN_ACCOUNT = {"pro": ("read", "webhooks"), "max": ("read", "write", "webhooks")}   # a business's own apps on its own data
 
+# Prices the owner approved for services that may not be shown yet (LynkAds 2026-12-25 02:04, LynkQuery 2026-12-25 02:30): no name,
+# mark, page or advert before the lawyer clears each name (ledger item in "waits_for"). They are LOCKED here by tests/test_price_lock.py
+# and nothing sells or shows them; when the ledger item is done they move into FAMILIES with their features. None = no limit.
+APPROVED_PLANS = {
+ "lynkads":   dict(name="LynkAds", prices=(0, 19, 59, 199), home_section="12", waits_for="lynkads_name_clearance", spend_share_bps=0,
+                   limits=dict(outside_platforms=(3, 5, 15, None), running_campaigns=(3, 20, 200, None), clients=(1, 1, 10, None), team=(1, 3, 15, None),
+                               languages_in_one_advert=(2, 5, 20, None), catalogue_products=(50, 1000, 50000, None), assist_ideas_per_month=(20, 200, 1000, 5000))),
+ "lynkquery": dict(name="LynkQuery", prices=(0, 29, 89, 249), home_section="12", waits_for="lynkquery_name_clearance", spend_share_bps=0,
+                   limits=dict(keywords_followed=(100, 1000, 10000, 50000), reports_per_month=(10, 500, 2500, 10000), pages_checked_per_month=(500, 50000, 250000, 1000000), websites=(1, 3, 15, 40))),
+}
+
 # Support level per tier (review P3, 2026-11-07): every family's Free is help center and chat, Plus priority, Pro higher
 # priority and Max a dedicated manager. A business with several plans gets its highest level; LynkSuite and LynkOps
 # give their members' levels through the bundle.

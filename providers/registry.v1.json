@@ -4638,6 +4638,36 @@
    "blocks_note": "storing real people's and vehicles' positions"
   },
   {
+   "id": "lynkads_name_clearance",
+   "name": "The lawyer clears the LynkAds names",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "The owner's rule (25 December 2026): no logo, domain or advert until the lawyer clears LynkAds and its parts Manager, Campaign, Spot, Studio, Earn, Social, Search, Video, Direct, Network and Insights.",
+   "placeholders": [],
+   "done_when": "The lawyer's written yes is kept; then the product mark and picture are made, the plan of services/billing.py APPROVED_PLANS moves into FAMILIES, and the product page may be built.",
+   "blocks_note": "LynkAds' product mark, picture, billing family, product page, domain and adverts"
+  },
+  {
+   "id": "lynkquery_name_clearance",
+   "name": "The lawyer clears the name LynkQuery",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "The owner's rule (25 December 2026): no logo, domain or advert until the lawyer clears LynkQuery.",
+   "placeholders": [],
+   "done_when": "The lawyer's written yes is kept; then the product mark and picture are made, the plan of services/billing.py APPROVED_PLANS moves into FAMILIES, and the product page may be built.",
+   "blocks_note": "LynkQuery's product mark, picture, billing family, product page, domain and adverts"
+  },
+  {
+   "id": "lynkrian_name_clearance",
+   "name": "The lawyer clears the LynkRian names",
+   "blocks": [],
+   "status": "pending",
+   "why_not_now": "The owner's rule (25 December 2026): no logo, domain or advert until the lawyer clears LynkRian, LynkRian Zap, Flex, Volt and Crux, and every model licence.",
+   "placeholders": [],
+   "done_when": "The lawyer's written yes is kept; then the name joins catalog/names.v1.json, its page /assistant/lynkrian is built and LynkAssist may say Powered by LynkRian.",
+   "blocks_note": "LynkRian's name on any screen, its page and its mark"
+  },
+  {
    "id": "medix_name_clearance",
    "name": "The lawyer clears the LynkMedix names",
    "blocks": [],

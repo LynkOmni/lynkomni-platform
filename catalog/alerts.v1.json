@@ -859,7 +859,7 @@
   },
   {
    "id": "nobody_on_request",
-   "service": "support",
+   "service": "lynksupport",
    "what": "Requests wait with nobody on them",
    "word": "overdue",
    "private": true,
