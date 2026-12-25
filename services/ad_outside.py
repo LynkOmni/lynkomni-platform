@@ -20,7 +20,7 @@ class AdOutside:
     def __init__(self, platform, platforms=None):
         self.p = platform
         self.world = platforms or {k: SandboxAdPlatform(k) for k in F.PLATFORM if k != "lynkomni"}
-        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
+        self.orgs, self.camps, self.orders, self.leads, self.waits, self.tests = {}, {}, {}, {}, {}, {}; self.leaving = {}; self.inbox, self.lists, self.control = AdInbox(self), AdLists(self), AdControl(self); self.button = AdButton(self); self.waves, self.shares, self.lifts = AdWorld(self), AdShare(self), AdLift(self)
 
     def _log(self, what, /, **more): self.p.c.store.append(COMPANY, "server", what, more)
     def _org(self, who):
@@ -81,6 +81,7 @@ class AdOutside:
         pace: the money goes day by day, more of it on busy days (core/ad_plan.py); without it, and without a ceiling, all of it is usable at once."""
         org = self._org(who); o = self._row(org); ready = self.plan(who, brief, refused)["ready"]
         left = {f: ready.get(f, [["format", "closed", 0]]) for f in formats if ready.get(f, 1)}
+        now_ = int(time.time()) // 86400 if today is None else today; left.update({f: [["format", "ended", 0]] for f in formats if self.leaving.get(f, now_ + 1) <= now_})
         if inside:
             self.world.setdefault("lynkomni", LynkOmniPlaces(self.p.ad_sales)); inside = {"name": name, **inside}
         good = [f for f in formats if f not in left and (F.FORMAT[f]["platform"] != "lynkomni" or (inside and f in LynkOmniPlaces.STREAM))]
@@ -363,6 +364,7 @@ class AdOutside:
         c["by_day"][int(time.time()) // 86400 if day is None else day] = {k: [x["spent"], c["seen"].get(k, {}).get("results", 0)] for k, x in c["reach"].p.items() if k in c["refs"]}
         self.button.day(i)
         m = None if c.get("test") and not self.tests[c["test"]]["chosen"] and not c["over"] else c["reach"].move({k: v.get("results", 0) for k, v in c["seen"].items() if not v.get("late")}, {k: Q.lately(c["by_day"], k) for k in c["refs"] if any(k in v for v in c["by_day"].values())})
+        self._ended(i, int(time.time()) // 86400 if day is None else day)
         self.advance(c["org"], day, i)
         if m: self._log("adreach.moved", campaign=i, source=m[0], to=m[1], cents=m[2])
         self.turn(i); return m
@@ -388,6 +390,47 @@ class AdOutside:
         return self.not_stopped(i)
 
     def not_stopped(self, i): return [k for k, x in self.camps[i]["reach"].p.items() if x["state"] not in ("stopped",) and not (x["state"] == "failed" and k not in self.camps[i]["refs"])]
+
+    # ---- a platform ends a kind of ad
+    def format_ends(self, f, day):
+        """A platform said that it takes this kind of ad away: from this day it shows nowhere. None: it stays after all."""
+        if f not in F.FORMAT: raise ValueError("format")
+        self.leaving.pop(f, None) if day is None else self.leaving.__setitem__(f, day); self._log("adformat.ends", format=f, day=day)
+
+    def _instead(self, c, k, f, day=None):
+        """The kinds this campaign could use there instead: ready as it is and not ending themselves, the same family first."""
+        o = self._row(c["org"]); ready = F.spread(c["brief"], o["plan"], self.live(o["country"]), list(o["accounts"])); p = K.platform_of(k)
+        return sorted((g for g, miss in ready.items() if not miss and F.FORMAT[g]["platform"] == p and g not in self.leaving and g not in c["by"][k]), key=lambda g: (F.FORMAT[g]["family"] != F.FORMAT[f]["family"], g))
+
+    def ending(self, org):
+        """Every running ad that uses a kind which ends: [{campaign, platform, format, day, instead}], the soonest first."""
+        out = [{"campaign": i, "platform": k, "format": f, "day": self.leaving[f], "instead": self._instead(c, k, f)} for i, c in self.camps.items() if c["org"] == org and not c["over"] and not c["reach"].stopping
+               for k, fs in c["by"].items() if c["reach"].p[k]["state"] != "failed" and k not in c["reach"].off for f in fs if f in self.leaving]
+        return sorted(out, key=lambda x: (x["day"], x["campaign"], x["platform"], x["format"]))
+
+    def swap(self, who, i, f, g):
+        """Another kind in place of one that ends, in the running ad: same money, same days, nothing stops."""
+        c = self._mine(who, i); self.control._may(who, "start"); k = next((k for k, fs in c["by"].items() if f in fs), None)
+        if k is None: return "nothing"
+        if g not in self._instead(c, k, f): return "format"
+        self._swap(i, k, f, g); self.control._keep(c["org"], who, "format", i, f, g); return ""
+
+    def _swap(self, i, k, f, g):
+        c = self.camps[i]; c["by"][k] = [x for x in c["by"][k] if x != f] + ([g] if g else [])
+        if k in c["refs"]: c["n"] += 1; c["due"][k] = f"{i}:{c['n']}"
+        self._log("adformat.changed", campaign=i, was=f, now=g or ""); self.turn(i)
+
+    def _ended(self, i, today):
+        """Nobody changed it in time: the kind goes; what the campaign has beside it runs on, else the nearest kind takes its place, else this
+        platform is left and its unused money goes to the others."""
+        c = self.camps[i]
+        if c["over"] or c["reach"].stopping: return
+        for k in list(c["by"]):
+            if k in c["reach"].off or c["reach"].p[k]["state"] == "failed": continue
+            for f in [f for f in c["by"][k] if self.leaving.get(f, today + 1) <= today]:
+                g = None if len(c["by"][k]) > 1 else next(iter(self._instead(c, k, f)), None)
+                if g or len(c["by"][k]) > 1: self._swap(i, k, f, g); continue
+                c["reach"].drop(k); c["notes"].append({"what": "format_ended", "platform": k, "format": f}); [self.turn(i) for _ in range(2)]
 
     def fix(self, who, i, brief):
         """The corrected ad to every platform that refused it, all in one go, each with the part of the budget it began with; the total never grows.

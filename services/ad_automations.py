@@ -293,7 +293,9 @@ class AdAutomations:
 
         def ends_soon(f, shop, pl, now):
             out = [{"platform": k, "in_days": a["until"] - _day(now)} for o in self.orgs(shop) for k, a in x._row(o)["accounts"].items() if a.get("until") is not None and a["until"] - _day(now) <= ENDS_IN and self._once("ends", o, k, a["until"])]
-            return {"connections": out, "why": "this connection ends soon: renew it so that no ad stops"} if out else None
+            kinds = [e for o in self.orgs(shop) for e in x.ending(o) if e["day"] - _day(now) <= ENDS_IN and self._once("format", e["campaign"], e["platform"], e["format"], e["day"])]
+            if not out and not kinds: return None
+            return {"connections": out, "formats": kinds, "why": "this connection ends soon: renew it so that no ad stops" if out else "the platform ends this kind of ad soon: choose what takes its place, or the nearest kind does on that day"}
 
         def down(f, shop, pl, now):
             out = [{"campaign": i, "platform": k} for i, c in self.running(shop) for k, v in c["seen"].items() if v.get("late") and self._once("down", i, k, _day(now))]

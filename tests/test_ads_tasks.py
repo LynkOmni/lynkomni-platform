@@ -112,6 +112,20 @@ class World(unittest.TestCase):
         self.world(["google"]); i = self.start(["google"], 100_000); g = self.w["google"]; g.spend(20_000, 100); self.x.day(i, 100); _, secret, _ = self.x.report_link("una", 100, 100); f = self.p.files; was = f.open_link(secret)["data"]; self.assertIn(b'"100"', was)
         g.camps["google-1"].update(results=88, claimed=88); self.x.day(i, 103); self.assertEqual(f.open_link(secret)["data"], was); self.assertEqual(self.x.camps[i]["notes"], [{"what": "corrected", "platform": "google", "from": [100, 100], "to": [88, 88]}])
 
+    def test_ads_23_a_platform_takes_a_kind_of_ad_away(self):
+        # told on day 30,000 that three kinds end on day 30,014. 300 ads of $90: 100 have another kind beside it, 100 have only it but a near kind is ready, 100 have only it at a platform with nothing else.
+        # The owner changes 10 of the second kind by hand; on the day the other 90 change by themselves, and the last hundred give their $45 to Google
+        self.world(["google", "meta", "reddit", "nextdoor"]); d = 30_000; go = lambda fs, n: self.x.start("una", f"C{n}", BRIEF, fs, 9_000, days=[d, d + 60], today=d)[0]                                        # noqa: E731
+        a, b, c = ([go(fs, n) for n in range(100)] for fs in (["google_search", "meta_threads", "meta_feed"], ["google_search", "reddit_video"], ["google_search", "nextdoor_photo"])); x = self.x
+        self.assertEqual(x.ending("m1"), []); [x.format_ends(f, d + 14) for f in ("meta_threads", "reddit_video", "nextdoor_photo")]; told = x.ending("m1"); self.assertEqual({e["campaign"] for e in told}, {*a, *b, *c}); self.assertEqual({len(e["instead"]) > 0 for e in told if e["format"] == "nextdoor_photo"}, {False})
+        self.assertEqual({e["instead"][0] for e in told if e["format"] == "reddit_video"}, {"reddit_cards"}); r = lambda now: next((q for q in self.p.flow.tick("daily", ["m1"], now=now * 86_400 + 1) if q["automation"] == "ads-connection-ends"), None)      # noqa: E731
+        self.assertIsNone(r(d - 1)); self.assertEqual(len(r(d)["formats"]), 300); self.assertIsNone(r(d + 1))                                                                                                 # told once, 14 days before
+        for i in b[:10]: self.assertEqual(x.swap("una", i, "reddit_video", "reddit_photo"), "")
+        self.assertEqual(x.swap("una", b[11], "reddit_video", "meta_feed"), "format"); [x.day(i, d + 13) for i in (*a, *b, *c)]; self.assertEqual(sum("reddit_video" in x.camps[i]["by"]["reddit"] for i in b), 90)      # the day before, nothing is taken away early
+        [x.day(i, d + 14) for i in (*a, *b, *c)]; self.assertEqual(x.ending("m1"), []); sent = lambda k: [[y["format"] for y in q["sent"]] for q in self.w[k].camps.values() if q["state"] == "running"]                  # noqa: E731
+        self.assertEqual((sent("meta"), sent("reddit"), sent("nextdoor")), ([["meta_feed"]] * 100, [["reddit_photo"]] * 10 + [["reddit_cards"]] * 90, [])); self.assertEqual({self.there(i) for i in (*a, *b, *c)}, {9_000}); self.assertEqual({self.w["google"].camps[x.camps[i]["refs"]["google"]]["limit"] for i in c}, {9_000})
+        self.assertEqual(x.start("una", "Late", BRIEF, ["reddit_video"], 9_000, today=d + 14)[0], None)
+
     def test_ads_24_one_product_out_of_sixty_countries(self):
         # 60 campaigns on two platforms, 40 of them show product L7; Meta does not answer. 40 stop at Google at once, and for each of them Meta is named as not stopped yet
         self.world(["google", "meta"]); ids = [self.start(["google", "meta"], 2_000, name=f"C{n}", brief={**BRIEF, "products": ["L7"] if n % 3 else ["L8"]}) for n in range(60)]; hit = {i for n, i in enumerate(ids) if n % 3}; self.w["meta"].down = True
