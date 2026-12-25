@@ -47,3 +47,7 @@ test("CTV-26: a white van, not a taxi, after 20:00, over 64 cameras and 30 days"
   assert.ok(r.found.every((s) => s.sub === "van" && s.colour === "white")); assert.ok(r.found[0]!.from > r.found.at(-1)!.from); assert.deepEqual(r.q.cannot, ["taxi"]);
   assert.ok(ms < 3000, `${ms} ms`); assert.equal(C.log.length, looks + 1); assert.deepEqual(W.ask("hello there", "en", "o")!.found, []);
 });
+test("the example under the search box is itself understood, in every language", async () => {
+  const { readFileSync, readdirSync } = await import("node:fs") as unknown as { readFileSync: (p: string, e: string) => string; readdirSync: (p: string) => string[] }, dir = new URL("../../../web/cctv/i18n", import.meta.url).pathname;
+  for (const f of readdirSync(dir)) { const l = f.slice(0, -5), s = JSON.parse(readFileSync(`${dir}/${f}`, "utf8")).texts.cv_q_hint as string, q = ckRead(s, l); assert.deepEqual([q.any, q.after, q.not], [[van], 1200, []], `${l}: ${s} ${JSON.stringify(q)}`); }
+});
