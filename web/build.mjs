@@ -14,14 +14,14 @@ const WEB = dirname(fileURLToPath(import.meta.url));
 delete process.env.LYNK_MODE;   // practice mode switches every partner on: a page is always built as real users see it
 const ROOT = dirname(WEB);
 const OUT = join(WEB, "emulators", "dist");
-const DEVICE_MODULES = ["ts/src/brand.js", "ts/src/identitymark.js", "ts/src/payments.js", "ts/src/footer.js", "ts/src/pos.js", "ts/src/merchant.js", "ts/src/business.js", "ts/src/agent.js", "ts/src/restaurant.js", "ts/src/emulator.js", "SH=ts/src/usernames.generated.js+ts/src/usernames.js+ts/src/shell.js", "ts/src/parts.generated.js", "ts/src/signin.js", "ts/src/notify.js", "ts/src/assist.js", "ts/src/breadcrumbs.js", "ts/src/devicekit.js", "ts/src/explain.js", "ts/src/learn.js", "ts/src/deviceshell.js", "ts/src/interfaces.generated.js", "ts/src/interfaces.js", "ts/src/devicemode.js"];
+const DEVICE_MODULES = ["ts/src/brand.js", "ts/src/identitymark.js", "ts/src/payments.js", "ts/src/footer.js", "ts/src/pos.js", "ts/src/merchant.js", "ts/src/business.js", "ts/src/agent.js", "ts/src/restaurant.js", "ts/src/emulator.js", "SH=ts/src/usernames.generated.js+ts/src/usernames.js+ts/src/shell.js", "ts/src/parts.generated.js", "ts/src/signin.js", "ts/src/notify.js", "ts/src/rianfind.generated.js", "ts/src/rianfind.js", "ts/src/assist.js", "ts/src/breadcrumbs.js", "ts/src/devicekit.js", "ts/src/explain.js", "ts/src/learn.js", "ts/src/deviceshell.js", "ts/src/interfaces.generated.js", "ts/src/interfaces.js", "ts/src/devicemode.js"];
 // every tracked thing is drawn the same way everywhere (owner, 9 November 2026): the engine, its register and the shared look
 const TRACK_MODULES = ["ts/src/tracking.js", "ts/src/tracking.generated.js", "ts/src/trackview.js"];
 const SHARED_PAGE_MODULES = ["ts/src/shared.generated.js", "ts/src/shared.js", "ts/src/sharedview.js"];   // the shared parts' pages (CONNECT UPDATE 71.3)
 // every interface picks its view from the device register (DEVICE, 48.17) and supports touch gestures and arrow navigation
 const INTERFACE_MODULES = ["ts/src/interfaces.generated.js", "ts/src/interfaces.js", "ts/src/gestures.js"];
 // MASTER UPDATE, section 1: the shared sign-in parts (section 3 puts them on every device too, with ts/src/devicekit.js), the bell and message parts, LynkAssist and breadcrumbs, on their registers
-const PARTS_MODULES = ["ts/src/parts.generated.js", "ts/src/signin.js", "ts/src/notify.js", "ts/src/assist.js", "ts/src/breadcrumbs.js"];
+const PARTS_MODULES = ["ts/src/parts.generated.js", "ts/src/signin.js", "ts/src/notify.js", "ts/src/rianfind.generated.js", "ts/src/rianfind.js", "ts/src/assist.js", "ts/src/breadcrumbs.js"];
 // NEW UPDATE 4 (section 1): the shared parts of LynkAttend, LynkQueue and LynkSurvey with the rules they draw from
 const PEOPLE_MODULES = ["ts/src/attendance.js", "ts/src/queue.js", "ts/src/peopleparts.js"];
 // NEW UPDATE 4 (section 3): the Business app devices also run the people engine (setup, Add a device, door, reception, counter, rating)

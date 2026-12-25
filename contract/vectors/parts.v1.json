@@ -44605,81 +44605,65 @@
    "lang": "en",
    "query": "How much is LynkStat?",
    "ids": [
-    "price-lynkstat",
-    "price-lynkstock",
-    "price-lynksentry"
+    "price-lynkstat"
    ]
   },
   {
    "lang": "en",
    "query": "what does sent mean",
    "ids": [
-    "state-sent",
-    "state-queued",
-    "state-accepted"
+    "state-sent"
    ]
   },
   {
    "lang": "en",
    "query": "where is LynkPOS",
    "ids": [
-    "where-lynkpos",
-    "where-lynkproject",
-    "where-lynkproperty"
+    "where-lynkpos"
    ]
   },
   {
    "lang": "fr",
    "query": "Combien coûte LynkStat ?",
    "ids": [
-    "price-lynkstat",
-    "price-lynkstock",
-    "price-lynksentry"
+    "price-lynkstat"
    ]
   },
   {
    "lang": "ja",
    "query": "LynkStatの料金",
    "ids": [
-    "price-lynkstat",
-    "where-lynkstat",
-    "what-stat"
+    "price-lynkstat"
    ]
   },
   {
    "lang": "ar",
    "query": "كم سعر LynkStat",
    "ids": [
-    "price-lynkstat",
-    "price-lynkstock",
-    "price-lynksentry"
+    "price-lynkstat"
    ]
   },
   {
    "lang": "sw",
    "query": "LynkPOS iko wapi",
    "ids": [
-    "where-lynkpos",
-    "where-lynkrewards",
-    "where-lynkproject"
+    "where-lynkpos"
    ]
   },
   {
    "lang": "zh-Hans",
    "query": "LynkStat 多少钱",
    "ids": [
-    "price-lynkstat",
-    "compare-office",
-    "where-lynkstat"
+    "price-lynkstat"
    ]
   },
   {
    "lang": "hi",
    "query": "LynkStat की कीमत",
    "ids": [
-    "price-lynkstat",
+    "what-stat",
     "where-lynkstat",
-    "what-stat"
+    "price-lynkstat"
    ]
   },
   {

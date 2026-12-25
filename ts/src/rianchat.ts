@@ -8,7 +8,8 @@ import type { RiFrac } from "./rian.js";
 import { RIAN_CHOICE } from "./rianchoice.generated.js";
 import { rcCheck } from "./rianchoice.js";
 import type { RcPlan } from "./rianchoice.js";
-import { rzForm, rzWords } from "./rianzap.js";
+import { rzForm } from "./rianzap.js";
+import { rzWords } from "./rianfind.js";
 import type { RzFormKind } from "./rianzap.js";
 
 export type RhState = "writing" | "done" | "stopped" | "held" | "help";

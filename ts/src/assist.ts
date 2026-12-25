@@ -4,6 +4,8 @@
  *  Confirm, D is prepared for a person or the licensed partner; answers go by class (open, personal, verified, by role, never).
  *  Offline layer 1 is the signed knowledge pack (tools/assist/knowledge_pack.py), rebuilt here from the same words and checked
  *  entry by entry against the Python pack. The parts: "Fix this", the Ask box, the Confirm or Deny card and the receipt with Undo. */
+import { rzIndex, rzMatch } from "./rianfind.js";
+import type { RzIndex } from "./rianfind.js";
 import { ASSIST, FAMILIES, KP_HELP, KP_STATES, LANGS, PRODUCT_PAGES } from "./parts.generated.js";
 import { allNames, plainOf, entryOf, nameById, similarGroups, renamedNames } from "./names.js";
 import { esc } from "./shell.js";
@@ -90,18 +92,11 @@ export function helpArticles(w: Record<string, string>): { id: string; q: string
     return { id, q: said[0]!, short: said[1]!, a: said.slice(1).filter(Boolean).join(" ") };
   });
 }
-/** Words, plus three-letter pieces, so the search also works in languages written without spaces (same as the Python pack). */
-export function queryTokens(text: string): Set<string> {
-  const t = Array.from(text).map((c) => (/[\p{L}\p{N}]/u.test(c) ? c.toLowerCase() : " ")).join("");
-  const out = new Set(t.split(/\s+/).filter((w) => Array.from(w).length > 1));
-  const flat = Array.from(t.replace(/ /g, ""));
-  for (let i = 0; i + 2 < flat.length; i++) out.add(flat.slice(i, i + 3).join(""));
-  return out;
-}
+let kpMade: { pack: Entry[]; index: RzIndex } | null = null;
+/** The answers for a question, found by LynkRian Zap: the one that surely fits, a few to choose from, or none rather than a wrong one. */
 export function lookup(pack: Entry[], query: string): Entry[] {
-  const q = queryTokens(query);
-  const scored = pack.map((e) => { const et = queryTokens(e.q); let s = 0; for (const x of q) if (et.has(x)) s++; return [s, e] as const; });
-  return scored.sort((a, b) => b[0] - a[0]).filter(([s]) => s > 0).slice(0, 3).map(([, e]) => e);
+  if (kpMade?.pack !== pack) kpMade = { pack, index: rzIndex(pack.map((e) => ({ id: e.id, qs: [e.q], a: e.a, source: e.source }))) };
+  return rzMatch(kpMade.index, query).ids.map((id) => pack.find((e) => e.id === id)!);
 }
 
 // ---------------------------------------------------------------- the parts on screen

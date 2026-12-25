@@ -16,18 +16,18 @@ _UNSPACED = ((0x0E00, 0x0EFF), (0x1000, 0x109F), (0x1780, 0x17FF), (0x3040, 0x30
 
 # ---- finding the answer ----
 def words(text):
-    """The words of a text in any script, in small letters; a run written without spaces gives its pairs of letters."""
-    out, held = [], ""
+    """The words of a text in any script, in small letters; a run written without spaces gives its pairs of letters. A name or a number
+    glued to such a run (LynkStat多少钱) is a word of its own."""
+    out, held, glued = [], "", False
     for c in list(text) + [" "]:
-        if unicodedata.category(c)[0] in "LMN":
+        kind = unicodedata.category(c)[0]
+        here = any(a <= ord(c) <= b for a, b in _UNSPACED)
+        if held and (kind not in "LMN" or kind != "M" and here != glued):
+            out += ([held[i:i + 2] for i in range(len(held) - 1)] or [held]) if glued else [held]
+            held = ""
+        if kind in "LMN":
+            glued = glued if held and kind == "M" else here
             held += c.lower()
-            continue
-        if held:
-            if any(a <= ord(x) <= b for x in held for a, b in _UNSPACED):
-                out += [held[i:i + 2] for i in range(len(held) - 1)] or [held]
-            else:
-                out.append(held)
-        held = ""
     return out
 
 

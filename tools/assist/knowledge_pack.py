@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 from services import billing  # noqa: E402
 from identity.offline import signature_ok  # noqa: E402
-from core import names  # noqa: E402
+from core import names, rian_zap as Z  # noqa: E402
 
 STATES = ("queued", "sent", "accepted", "confirmed", "failed")
 LANGS = sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, "web", "shell", "i18n")) if f.endswith(".json"))
@@ -117,19 +117,12 @@ def verify(pack, public_hex):
     return signature_ok(public_hex, {k: v for k, v in pack.items() if k != "sig"}, pack.get("sig", ""))
 
 
-def _tokens(text):
-    """Words, plus three-letter pieces so the search also works in languages written without spaces (Chinese, Japanese, Thai)."""
-    t = "".join(c.lower() if c.isalnum() else " " for c in text)
-    words_ = {w for w in t.split() if len(w) > 1}
-    flat = t.replace(" ", "")
-    return words_ | {flat[i:i + 3] for i in range(max(0, len(flat) - 2))}
-
-
 def lookup(pack, query):
-    """Offline search: the entries whose question shares the most with the query, in any script."""
-    q = _tokens(query)
-    scored = sorted(((len(q & _tokens(e["q"])), e) for e in pack["entries"]), key=lambda x: -x[0])
-    return [e for s, e in scored if s > 0][:3]
+    """The answers for a question, found by LynkRian Zap (core/rian_zap.py): the one that surely fits, a few to choose from, or none
+    rather than a wrong one."""
+    by = {e["id"]: e for e in pack["entries"]}
+    found = Z.match(Z.index([{"id": e["id"], "qs": [e["q"]], "a": e["a"], "source": e["source"]} for e in pack["entries"]]), query)
+    return [by[i] for i in found["ids"]]
 
 
 if __name__ == "__main__":
