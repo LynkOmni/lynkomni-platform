@@ -15,6 +15,12 @@ LynkCheck on its own devices, and the price of one more device (owner, 25 Decemb
 - The price is pinned by the price test, which now checks LynkCheck like every other product. The revenue model was run again: extra LynkCheck devices are not in its assumed figures, so no figure moved.
 - LynkCheck has its staff phone (Scan and check, and Inspections), and works on LynkKiosk, LynkDScreen and the basic phone (lane M3).
 - Lane M3 also: how people find you in LynkGrow, saved addresses, receipts in the customer's own account, Back that names where it goes, a business's own look on its pages, and links that leave only through the notice.
+## v0.448.2 (2026-12-25)
+Small faults GitHub's screen checks found.
+- LynkExchange on a phone: the box for a new receiver shows Name, not the word's code, and a money changer's name no longer touches the line under it.
+- Tamil: the Business app's bottom bar and LynkBooking's times fit; no word is cut.
+- The screen checks run in 28 parts instead of 20, because two parts ran out of time; the time limit is unchanged.
+- For the build: one page can be built by itself in seconds (LYNK_ONLY), and a stopped check run no longer holds the next one up.
 
 ## v0.448.1 (2026-12-25)
 LynkSchool's pages open in the Business app.
