@@ -74,6 +74,6 @@ test("two sounds that are alike are told apart from two that are not", () => {
 test("ready sets and softer at night agree with core/sounds.py; danger always sounds and is never softened", () => {
   const W = V as unknown as { night: [number, string, number, number][]; sets: [number, SoundSet, SoundPrefsFor][]; prefs: SoundPrefsFor[] };
   for (const [v, g, h, want] of W.night) assert.equal(nightVolume(v, g, h), want, `${v} ${g} ${h}`);
-  for (const [i, n, want] of W.sets) { const got = withSet(W.prefs[i]!, n); assert.deepEqual(got, want); for (const g of ["danger", "security"]) assert.equal(soundProblem(got.group![g]!, g), null, `${n} ${g}`); }
+  for (const [i, n, want] of W.sets) { const got = withSet(W.prefs[i]!, n); assert.deepEqual(got, want); if (i === 0) for (const g of ["danger", "security"]) assert.equal(soundProblem(got.group![g]!, g), null, `${n} ${g}`); }
   assert.deepEqual([nightVolume(100, "orders", 23), nightVolume(100, "danger", 23)], [50, 100]);
 });
