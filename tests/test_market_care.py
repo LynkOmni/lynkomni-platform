@@ -113,6 +113,15 @@ class Care(unittest.TestCase):
         self.assertEqual({x["result"] for x in self.of("MarketReviewPictureAdded")}, {"shown"}); self.assertTrue(all("b1" not in x.values() for x in self.of("MarketReviewPictureAdded")))
         self.k.remove_review("staff1", rid, "insult"); self.assertEqual([k for k, x in im.pics.items() if x["kind"] == "review_photo" and not x.get("removed")], [])   # and its pictures go with it
 
+    def test_a_review_shows_who_wrote_it_only_by_their_own_choice(self):
+        a = self.p.account; who = a.begin_sign_up("grace.k", "en", T0, adult_confirmed=True)["person"]; a.set_legal_name(who, "Grace Uwase", self.p.vault.put(who, "legal_name", "Grace Uwase")); a.set_display_name(who, "Grace", now=T0)
+        o = self.bought(buyer=who); rid = self.k.review(who, o, self.rice, 4, "Good rice.", T0 + 1); by = lambda: self.k.reviews_of(self.rice)[0].get("by")
+        self.assertIsNone(by()); self.k.name_review(who, rid, True); self.assertEqual((by()["name"], by()["username"], by()["checked"]), ("Grace", "grace.k", False))
+        a.set_display_name(who, "Gigi", now=T0 + D); self.assertEqual(by()["name"], "Gigi")                                                  # a changed name shows here too
+        with self.assertRaises(ValueError): self.k.name_review("b2", rid, False)
+        self.k.name_review(who, rid, False); self.assertIsNone(by()); self.assertNotIn("Uwase", json.dumps(self.k.reviews_of(self.rice)))
+        for e in ("Grace", "Gigi", "Uwase"): self.assertNotIn(e, json.dumps(self.p.c.store.since(self.m)))
+
     def test_only_a_person_who_received_it_reviews_it_once(self):
         o = self.bought(upto="on_the_way")
         with self.assertRaises(ValueError): self.k.review("b1", o, self.rice, 5, now=T0 + 1)

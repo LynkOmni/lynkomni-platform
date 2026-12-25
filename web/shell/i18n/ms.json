@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "bea027952eb306a177ef07d9e5f471b4a919a90faa5e74626c25f2679900bc0f",
+ "source_sha256": "5db9cd8880b5996db0ec0a4dfab1a560b1c8c552d7805b739b91c1b3057a1f69",
  "texts": {
   "account_menu": "Akaun",
   "action_add": "Tambah yang pertama",
@@ -1573,6 +1573,9 @@
   "waiting_send_label": "Menunggu untuk dihantar",
   "weak_link": "Sambungan lemah",
   "weak_note": "Sambungan lemah: peranti menghantar apabila boleh. Jualan didahulukan.",
+  "who_checked": "Identiti telah disemak",
+  "who_from": "Daripada",
+  "who_was": "Dahulu bernama {name}",
   "why_override": "Anda memilih paparan ini untuk peranti ini. Pilih Automatik untuk kembali.",
   "why_registered": "Beginilah peranti ini didaftarkan kepada perniagaan.",
   "why_reported": "Dipilih berdasarkan maklumat peranti: skrinnya dan cara anda menggunakannya.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "bea027952eb306a177ef07d9e5f471b4a919a90faa5e74626c25f2679900bc0f",
+ "source_sha256": "5db9cd8880b5996db0ec0a4dfab1a560b1c8c552d7805b739b91c1b3057a1f69",
  "texts": {
   "account_menu": "Compte",
   "action_add": "Ajouter le premier",
@@ -1573,6 +1573,9 @@
   "waiting_send_label": "En attente d'envoi",
   "weak_link": "Connexion faible",
   "weak_note": "Connexion faible : l'appareil envoie quand il peut. Les ventes passent en premier.",
+  "who_checked": "Identité vérifiée",
+  "who_from": "De la part de",
+  "who_was": "Ancien nom : {name}",
   "why_override": "Vous avez choisi cet affichage pour cet appareil. Choisissez Automatique pour revenir.",
   "why_registered": "C'est ainsi que cet appareil a été enregistré pour l'entreprise.",
   "why_reported": "Choisi d'après ce que l'appareil indique : son écran et votre façon de l'utiliser.",

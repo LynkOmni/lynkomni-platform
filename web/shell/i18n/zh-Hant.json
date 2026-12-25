@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "bea027952eb306a177ef07d9e5f471b4a919a90faa5e74626c25f2679900bc0f",
+ "source_sha256": "5db9cd8880b5996db0ec0a4dfab1a560b1c8c552d7805b739b91c1b3057a1f69",
  "texts": {
   "account_menu": "帳戶",
   "action_add": "新增第一個",
@@ -1573,6 +1573,9 @@
   "waiting_send_label": "等待傳送",
   "weak_link": "網路較弱",
   "weak_note": "網路較弱：裝置會在可行時傳送，銷售優先。",
+  "who_checked": "身分已核驗",
+  "who_from": "來自",
+  "who_was": "曾用名：{name}",
   "why_override": "您為此裝置選擇了這個檢視。選擇「自動」即可恢復。",
   "why_registered": "此裝置就是這樣登記到商家的。",
   "why_reported": "依據裝置回報的資訊選擇：螢幕以及您的使用方式。",

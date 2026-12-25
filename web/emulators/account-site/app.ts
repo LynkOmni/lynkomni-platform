@@ -460,7 +460,7 @@ const wlDigits = (): string => Array.from({ length: WALLET.show.digits }, () => 
 const wlGo = (to: "shopping" | "pay" | boolean): void => { if (to === "shopping" || to === "pay") S.screen = to; draw(); };
 let WL_CAM: ScanCam | null = null;
 const MW: MyWallet = madeLater((): MyWallet => new (late<typeof MyWallet>("MyWallet"))({ t, icon: (id) => icon(id), today: lvDay, lang: () => (isTest() ? "en" : S.lang), prefix: "wl:", online: () => S.link !== "offline", money: mrMoney }, {
-  code: wlDigits, gift: () => Array.from({ length: 24 }, () => "abcdefghjkmnpqrstuvwxyz23456789"[wlDraw(31)]).join(""), look: () => wlDraw(WALLET.scan_pay.check_one_in_default) === 0,
+  me: () => ({ name: MNS.display(), username: "grace.k", checked: MNS.d.mark && MNS.d.checked }), code: wlDigits, gift: () => Array.from({ length: 24 }, () => "abcdefghjkmnpqrstuvwxyz23456789"[wlDraw(31)]).join(""), look: () => wlDraw(WALLET.scan_pay.check_one_in_default) === 0,
   later: (fn) => { window.setTimeout(() => { fn(); if (S.screen === "shopping") draw(); }, 1500); }, copy: (text) => { try { void navigator.clipboard?.writeText(text).catch(() => undefined); } catch { /* the link stays on screen to be copied by hand */ } },
   camera: () => (WL_CAM ??= new ScanCam(PM_GATE, (text) => { MW.read(text); draw(); }, () => draw(), "wlVideo", readBar)).view(), pay: (total, shop) => { S.pay = { step: "review", way: "", ref: `trip-${Date.now()}`, at: 0, trip: shop, amount: total }; } }, late<typeof wlSample>("wlSample")(mrDec() ? 10 ** mrDec() : 100)));
 // Your names (REAL NAME UPDATE 103): a sample; in use the cloud answers (identity/account.py) and the legal name comes from the vault for this person alone

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "bea027952eb306a177ef07d9e5f471b4a919a90faa5e74626c25f2679900bc0f",
+ "source_sha256": "5db9cd8880b5996db0ec0a4dfab1a560b1c8c552d7805b739b91c1b3057a1f69",
  "texts": {
   "account_menu": "Àkáǹtì",
   "action_add": "Ṣàfikún àkọ́kọ́",
@@ -1573,6 +1573,9 @@
   "waiting_send_label": "Ó ń dúró de fífiránṣẹ́",
   "weak_link": "Ìsopọ̀ aláìlágbára",
   "weak_note": "Ìsopọ̀ aláìlágbára: ẹ̀rọ náà ń fi ránṣẹ́ nígbà tó bá lè ṣe. Títà ló ń lọ ṣáájú.",
+  "who_checked": "A ti yẹ ìdánimọ̀ wò",
+  "who_from": "Láti ọ̀dọ̀",
+  "who_was": "Orúkọ àtijọ́: {name}",
   "why_override": "Ẹ̀yin lẹ yan ìrísí yìí fún ẹ̀rọ yìí. Ẹ yan Aládàáṣe láti padà.",
   "why_registered": "Báyìí ni a ṣe forúkọ ẹ̀rọ yìí sílẹ̀ fún iṣòwò náà.",
   "why_reported": "A yàn án láti inú ohun tí ẹ̀rọ náà sọ: ojú iboju rẹ̀ àti bí ẹ ṣe ń lò ó.",

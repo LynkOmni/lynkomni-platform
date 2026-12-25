@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "bea027952eb306a177ef07d9e5f471b4a919a90faa5e74626c25f2679900bc0f",
+ "source_sha256": "5db9cd8880b5996db0ec0a4dfab1a560b1c8c552d7805b739b91c1b3057a1f69",
  "texts": {
   "account_menu": "Akaunti",
   "action_add": "Ongeza ya kwanza",
@@ -1573,6 +1573,9 @@
   "waiting_send_label": "Inasubiri kutumwa",
   "weak_link": "Muunganisho dhaifu",
   "weak_note": "Muunganisho dhaifu: kifaa hutuma kinapoweza. Mauzo huenda kwanza.",
+  "who_checked": "Utambulisho umekaguliwa",
+  "who_from": "Kutoka kwa",
+  "who_was": "Awali aliitwa {name}",
   "why_override": "Ulichagua mwonekano huu kwa kifaa hiki. Chagua Kiotomatiki kurudi.",
   "why_registered": "Hivi ndivyo kifaa hiki kilivyosajiliwa kwa biashara.",
   "why_reported": "Umechaguliwa kutokana na taarifa za kifaa: skrini yake na jinsi unavyokitumia.",

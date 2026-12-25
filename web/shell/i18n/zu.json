@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "bea027952eb306a177ef07d9e5f471b4a919a90faa5e74626c25f2679900bc0f",
+ "source_sha256": "5db9cd8880b5996db0ec0a4dfab1a560b1c8c552d7805b739b91c1b3057a1f69",
  "texts": {
   "account_menu": "I-akhawunti",
   "action_add": "Engeza eyokuqala",
@@ -1573,6 +1573,9 @@
   "waiting_send_label": "Kulinde ukuthunyelwa",
   "weak_link": "Ukuxhumana okubuthakathaka",
   "weak_note": "Ukuxhumana okubuthakathaka: idivayisi ithumela uma ikwazi. Ukuthengisa kuza kuqala.",
+  "who_checked": "Ubunikazi buhloliwe",
+  "who_from": "Umthumeli",
+  "who_was": "Igama langaphambilini: {name}",
   "why_override": "Ukhethe lokhu kubukeka kule divayisi. Khetha Okuzenzakalelayo ukuze ubuyele emuva.",
   "why_registered": "Yile ndlela le divayisi ebhaliswe ngayo ebhizinisini.",
   "why_reported": "Kukhethwe ngokwalokho okushiwo yidivayisi: isikrini sayo nendlela oyisebenzisa ngayo.",

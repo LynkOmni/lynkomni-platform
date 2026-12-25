@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "bea027952eb306a177ef07d9e5f471b4a919a90faa5e74626c25f2679900bc0f",
+ "source_sha256": "5db9cd8880b5996db0ec0a4dfab1a560b1c8c552d7805b739b91c1b3057a1f69",
  "texts": {
   "account_menu": "Conta",
   "action_add": "Adicionar o primeiro",
@@ -1573,6 +1573,9 @@
   "waiting_send_label": "À espera de envio",
   "weak_link": "Ligação fraca",
   "weak_note": "Ligação fraca: o dispositivo envia quando puder. As vendas vão primeiro.",
+  "who_checked": "Identidade verificada",
+  "who_from": "Da parte de",
+  "who_was": "Antes chamava-se {name}",
   "why_override": "Você escolheu esta visualização para este dispositivo. Escolha Automática para voltar.",
   "why_registered": "Foi assim que este dispositivo foi registrado na empresa.",
   "why_reported": "Escolhida pelo que o dispositivo informa: a tela e o modo como você o usa.",

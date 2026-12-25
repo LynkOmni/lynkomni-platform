@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "bea027952eb306a177ef07d9e5f471b4a919a90faa5e74626c25f2679900bc0f",
+ "source_sha256": "5db9cd8880b5996db0ec0a4dfab1a560b1c8c552d7805b739b91c1b3057a1f69",
  "texts": {
   "account_menu": "Tài khoản",
   "action_add": "Thêm mục đầu tiên",
@@ -1573,6 +1573,9 @@
   "waiting_send_label": "Đang chờ gửi",
   "weak_link": "Kết nối yếu",
   "weak_note": "Kết nối yếu: thiết bị sẽ gửi khi có thể. Bán hàng đi trước.",
+  "who_checked": "Đã kiểm tra danh tính",
+  "who_from": "Từ",
+  "who_was": "Tên cũ: {name}",
   "why_override": "Bạn đã chọn giao diện này cho thiết bị này. Chọn Tự động để quay lại.",
   "why_registered": "Đây là cách thiết bị này được đăng ký cho doanh nghiệp.",
   "why_reported": "Được chọn theo thông tin thiết bị cung cấp: màn hình và cách bạn sử dụng.",

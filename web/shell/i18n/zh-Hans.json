@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "bea027952eb306a177ef07d9e5f471b4a919a90faa5e74626c25f2679900bc0f",
+ "source_sha256": "5db9cd8880b5996db0ec0a4dfab1a560b1c8c552d7805b739b91c1b3057a1f69",
  "texts": {
   "account_menu": "账户",
   "action_add": "添加第一个",
@@ -1573,6 +1573,9 @@
   "waiting_send_label": "等待发送",
   "weak_link": "网络较弱",
   "weak_note": "网络较弱：设备会在可能时发送，销售优先。",
+  "who_checked": "身份已核验",
+  "who_from": "来自",
+  "who_was": "曾用名：{name}",
   "why_override": "您为此设备选择了这个视图。选择“自动”即可恢复。",
   "why_registered": "此设备就是这样登记到商家的。",
   "why_reported": "根据设备报告的信息选择：屏幕以及您的使用方式。",

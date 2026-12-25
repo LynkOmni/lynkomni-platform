@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "bea027952eb306a177ef07d9e5f471b4a919a90faa5e74626c25f2679900bc0f",
+ "source_sha256": "5db9cd8880b5996db0ec0a4dfab1a560b1c8c552d7805b739b91c1b3057a1f69",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Ñawpaq kaqta yapay",
@@ -1573,6 +1573,9 @@
   "waiting_send_label": "Kachanapaq suyachkan",
   "weak_link": "Pisi tinkiy",
   "weak_note": "Pisi tinkiy: antachaqa atispa kachan. Rantikuykunam ñawpaqta rinku.",
+  "who_checked": "Pi kaynin qhawasqaña",
+  "who_from": "Apachiq",
+  "who_was": "Ñawpaq sutin: {name}",
   "why_override": "Kay antachapaq kay rikuchiytam akllarqanki. Kutinaykipaq Kikillanmanta nisqata akllay.",
   "why_registered": "Kay hinatam kay antacha ruranaman qillqasqa karqan.",
   "why_reported": "Kay antacha willasqanmanta akllasqa: pantallan, imayna llamk'achisqaykipas.",

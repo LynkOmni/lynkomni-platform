@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "bea027952eb306a177ef07d9e5f471b4a919a90faa5e74626c25f2679900bc0f",
+ "source_sha256": "5db9cd8880b5996db0ec0a4dfab1a560b1c8c552d7805b739b91c1b3057a1f69",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Añadir el primero",
@@ -1573,6 +1573,9 @@
   "waiting_send_label": "Esperando para enviar",
   "weak_link": "Conexión débil",
   "weak_note": "Conexión débil: el dispositivo envía cuando puede. Las ventas van primero.",
+  "who_checked": "Identidad verificada",
+  "who_from": "De parte de",
+  "who_was": "Antes se llamaba {name}",
   "why_override": "Eligió esta vista para este dispositivo. Elija Automática para volver.",
   "why_registered": "Así se registró este dispositivo en el negocio.",
   "why_reported": "Elegida según lo que informa el dispositivo: su pantalla y cómo lo usa.",

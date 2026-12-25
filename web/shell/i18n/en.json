@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "bea027952eb306a177ef07d9e5f471b4a919a90faa5e74626c25f2679900bc0f",
+ "source_sha256": "5db9cd8880b5996db0ec0a4dfab1a560b1c8c552d7805b739b91c1b3057a1f69",
  "texts": {
   "account_menu": "Account",
   "action_add": "Add the first one",
@@ -1573,6 +1573,9 @@
   "waiting_send_label": "Waiting to send",
   "weak_link": "Weak connection",
   "weak_note": "Weak connection: the device sends when it can. Sales go first.",
+  "who_checked": "Identity checked",
+  "who_from": "From",
+  "who_was": "Was called {name}",
   "why_override": "You chose this view for this device. Choose Automatic to go back.",
   "why_registered": "This is how this device was registered to the business.",
   "why_reported": "Chosen from what this device reports: its screen and how you use it.",

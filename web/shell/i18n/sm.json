@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "bea027952eb306a177ef07d9e5f471b4a919a90faa5e74626c25f2679900bc0f",
+ "source_sha256": "5db9cd8880b5996db0ec0a4dfab1a560b1c8c552d7805b739b91c1b3057a1f69",
  "texts": {
   "account_menu": "Teugatupe",
   "action_add": "Faaopoopo le muamua",
@@ -1573,6 +1573,9 @@
   "waiting_send_label": "O loʻo faʻatali e lafo",
   "weak_link": "Vaivai le fesootaiga",
   "weak_note": "Vaivai le fesootaiga: e lafo e le masini pe a mafai. E muamua faatauga.",
+  "who_checked": "Ua siakiina le faʻasinomaga",
+  "who_from": "Mai ia",
+  "who_was": "Igoa muamua: {name}",
   "why_override": "Na e filifilia lenei vaaiga mo lenei masini. Filifili Otometi e toe foi ai.",
   "why_registered": "O le auala lea na resitala ai lenei masini i le pisinisi.",
   "why_reported": "Filifilia mai mea e lipoti mai e lenei masini: lona lau ma le auala e te faaaogaina ai.",
