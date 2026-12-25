@@ -101,3 +101,5 @@
 .fv-help { display: grid; gap: 6px; } .fv-help ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; } .fv-help li { display: flex; justify-content: space-between; align-items: center; gap: 10px; } .fv-asks { display: grid; gap: 8px; }
 .bc-file { position: relative; } .bc-file input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; cursor: pointer; } .bc-file label { min-block-size: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border: 1px dashed var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); font-weight: 600; font-size: 14px; text-align: center; }
 .bc-file input:focus-visible + label { outline: 3px solid var(--focus-ring, currentColor); outline-offset: 2px; }
+.bc-a-part { display: grid; gap: 10px; }
+.bc-a-part > * { margin: 0; }

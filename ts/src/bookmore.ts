@@ -1,14 +1,16 @@
 /** What the later parts of LynkBooking's customer page share (section 8; blueprint 64.12.12): small pieces of screen, one way to pay, to get money back and to go back.
  *  Each service (ts/src/bookshow.ts and those after it) adds its own steps on its own rules. Words bc_ (web/bookcust), ln_ and bo_ (web/office). */
 import type { BcLook } from "./bookcust.js";
+import type { LiveFind } from "./bookfind.js";
 import { bkAt, bkDate, bkDay } from "./booklive.js";
 import { noticeHtml } from "./errorbox.js";
 import { menuOrder } from "./navigation.js";
 
-export interface MpHost { look: () => BcLook; me: string; by: string; online: () => boolean; now: () => number; zone: () => string; currency: () => string; unit: () => number; code: () => string }
-export type MpAsked = { do: "pay"; order: string; amount: number } | { do: "back"; order: string; amount: number } | { do: "mine" } | { do: "home" } | null;
+export interface MpHost { look: () => BcLook; me: string; by: string; online: () => boolean; now: () => number; zone: () => string; currency: () => string; unit: () => number; code: () => string;
+  /** LynkBooking's own search and bookings, for an order of several services. */ find?: () => LiveFind; open?: (svc: string) => boolean; keep?: (id: string, code: string) => void }
+export type MpAsked = { do: "pay"; order: string; amount: number } | { do: "back"; order: string; amount: number } | { do: "mine" } | { do: "ticket"; id: string } | { do: "home" } | null;
 /** What was asked for and paid; the ticket itself is in the service's own engine. */
-export interface MpOrder { id: string; svc: string; /** Who sells it, as the payment step names them. */ by: { name: string; handle: string }; title: string; what: string; at: number; total: number; paid: number; back: number; back_done: boolean; until: number; codes: { name: string; code: string }[]; state: "held" | "booked" | "cancelled" }
+export interface MpOrder { id: string; svc: string; /** Who sells it, as the payment step names them. */ by: { name: string; handle: string }; title: string; what: string; at: number; total: number; paid: number; back: number; back_done: boolean; until: number; codes: { name: string; code: string }[]; state: "held" | "booked" | "cancelled"; /** The bookings inside one order of several services. */ parts?: { id: string; svc: string; at: number; guests: number; total: number }[] }
 export abstract class MpPart<S extends { at: string; id: string; why: string; did: string; open: string }> {
   abstract S: S; orders = new Map<string, MpOrder>(); protected n = 0;
   constructor(protected h: MpHost, readonly svcs: readonly string[]) {}
@@ -50,6 +52,8 @@ export abstract class MpPart<S extends { at: string; id: string; why: string; di
   paid(id: string, amount: number, ref: string): boolean { const o = this.orders.get(id); if (!o || o.paid || !this.booked(o, amount, ref)) return false; o.paid = amount; o.state = "booked"; return true; }
   protected abstract booked(o: MpOrder, amount: number, ref: string): boolean;
   refunded(id: string): void { const o = this.orders.get(id); if (o) o.back_done = true; }
+  /** What goes back at once after a payment. */
+  owing(_id: string): number { return 0; }
   /** Steps that wait for somebody else, whom the sandbox plays a little later. */
   waits: readonly string[] = []; later(_act: string, _id: string): MpAsked { return null; }
   /** Booked without paying online now; the page writes these down. */
@@ -72,6 +76,10 @@ export class MoreHub {
   order(id: string): MpOrder | null { return this.of(id)?.orders.get(id) ?? null; }
   act(a: string): MpAsked { if (a.startsWith("order:")) { const id = a.slice(6), o = this.order(id); if (!o) return { do: "home" }; this.now = o.svc; const S = this.part().S; S.at = "order"; S.id = id; S.open = ""; S.why = ""; S.did = ""; return null; } return this.part().act(a); }
   input(f: string, v: string, on = false): void { this.part().input(f, v, on); }
+  /** A typed sentence with several services in it opens as one order. */
+  read(text: string): boolean { const p = this.part("mix"); if (!("read" in p) || !(p as { read(t: string): boolean }).read(text)) return false; this.now = "mix"; return true; }
+  /** A suggested trip that was kept is paid as one order. */
+  adopt(ids: readonly string[]): boolean { const p = this.part("mix"); if (!("adopt" in p) || !(p as { adopt(l: readonly string[]): boolean }).adopt(ids)) return false; this.now = "mix"; return true; }
   html(): string { const L = this.h.look(); return `<div class="bc">${this.h.online() ? "" : noticeHtml(L.t, { level: "info", text: L.t("bc_offline") })}${this.part().html()}</div>`; }
   address(): string { const S = this.part().S; return `/booking/${this.now}${S.at === "list" ? "" : `?step=${S.at === "order" ? "order" : "offer"}`}`; }
   /** Bookings made since the last look that needed no payment. */
