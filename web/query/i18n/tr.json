@@ -10,7 +10,7 @@
   "qy_add_code": "Yapıştırılacak kod",
   "qy_add_sub": "Bunu bir kez yapıştırın. Sitenizin görünümünde bir ziyaretçi sayacı ve arama kutusu alırsınız.",
   "qy_ai_f": "Bir nedeniniz yoksa içeri alın",
-  "qy_ai_s": "{part} siteyi okuyamıyor",
+  "qy_ai_s": "{part} için siteyi okuma izni yok",
   "qy_alone": "Kendi sayfası gerekir",
   "qy_ask_you": "Net bir eşleşme yok. Sayfayı seçin.",
   "qy_budget": "Dolar olarak bütçe",
