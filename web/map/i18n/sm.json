@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "645050cb49cfe7dbcfc880f66b53609ce68d3cd967a578c2806883daad454c2c",
+ "source_sha256": "2978820fd382057d89cb674c77da87c54e4badb6aa0c3c27773a5915308f15fc",
  "texts": {
   "mp_a_booking": "Tusi o le nofoaga",
   "mp_a_collection": "Aoina o oloa",
@@ -141,6 +141,7 @@
   "mp_free_h": "Mo tagata: e leai se totogi, i taimi uma",
   "mp_free_s": "Faafanua, suʻega, taʻitaʻiga, vaega e aunoa ma le initaneti ma le fefaasoaai.",
   "mp_from": "Mai",
+  "mp_full": "Lau atoa",
   "mp_g_claim": "O laʻu pisinisi lenei",
   "mp_g_false": "Taumafai se tulaga sese",
   "mp_g_hidden": "Ua nana. E leai se isi e mafai ona vaai, maua pe tatala.",

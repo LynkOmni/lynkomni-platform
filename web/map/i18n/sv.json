@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "645050cb49cfe7dbcfc880f66b53609ce68d3cd967a578c2806883daad454c2c",
+ "source_sha256": "2978820fd382057d89cb674c77da87c54e4badb6aa0c3c27773a5915308f15fc",
  "texts": {
   "mp_a_booking": "Bokning",
   "mp_a_collection": "Hämta varor",
@@ -141,6 +141,7 @@
   "mp_free_h": "För människor: gratis, alltid",
   "mp_free_s": "Kartor, sökning, navigering, områden offline och delning.",
   "mp_from": "Från",
+  "mp_full": "Helskärm",
   "mp_g_claim": "Det här är mitt företag",
   "mp_g_false": "Prova en falsk position",
   "mp_g_hidden": "Dolt. Ingen annan kan se, hitta eller öppna det.",

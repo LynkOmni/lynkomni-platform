@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "645050cb49cfe7dbcfc880f66b53609ce68d3cd967a578c2806883daad454c2c",
+ "source_sha256": "2978820fd382057d89cb674c77da87c54e4badb6aa0c3c27773a5915308f15fc",
  "texts": {
   "mp_a_booking": "預約",
   "mp_a_collection": "取貨",
@@ -141,6 +141,7 @@
   "mp_free_h": "個人：永久免費",
   "mp_free_s": "地圖、搜尋、導航、離線區域和分享。",
   "mp_from": "出發地",
+  "mp_full": "全螢幕",
   "mp_g_claim": "這是我的商家",
   "mp_g_false": "試一個假位置",
   "mp_g_hidden": "已隱藏。其他人無法看到、找到或開啟。",

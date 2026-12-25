@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "645050cb49cfe7dbcfc880f66b53609ce68d3cd967a578c2806883daad454c2c",
+ "source_sha256": "2978820fd382057d89cb674c77da87c54e4badb6aa0c3c27773a5915308f15fc",
  "texts": {
   "mp_a_booking": "Rezerwacja",
   "mp_a_collection": "Odbiór towaru",
@@ -141,6 +141,7 @@
   "mp_free_h": "Dla ludzi: za darmo, zawsze",
   "mp_free_s": "Mapy, wyszukiwanie, nawigacja, obszary offline i udostępnianie.",
   "mp_from": "Skąd",
+  "mp_full": "Pełny ekran",
   "mp_g_claim": "To moja firma",
   "mp_g_false": "Wypróbuj fałszywe położenie",
   "mp_g_hidden": "Ukryto. Nikt inny nie może go zobaczyć, znaleźć ani otworzyć.",

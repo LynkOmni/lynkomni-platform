@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "645050cb49cfe7dbcfc880f66b53609ce68d3cd967a578c2806883daad454c2c",
+ "source_sha256": "2978820fd382057d89cb674c77da87c54e4badb6aa0c3c27773a5915308f15fc",
  "texts": {
   "mp_a_booking": "Réservation",
   "mp_a_collection": "Retrait de marchandises",
@@ -141,6 +141,7 @@
   "mp_free_h": "Pour les particuliers : gratuit, toujours",
   "mp_free_s": "Cartes, recherche, navigation, zones hors ligne et partage.",
   "mp_from": "Départ",
+  "mp_full": "Plein écran",
   "mp_g_claim": "C'est mon entreprise",
   "mp_g_false": "Essayer une fausse position",
   "mp_g_hidden": "Masqué. Personne d'autre ne peut le voir, le trouver ou l'ouvrir.",

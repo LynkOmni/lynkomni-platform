@@ -72,7 +72,7 @@ import { glCountryDefaults } from "./glcore.js";
 import { GD_PAGES, GuardView } from "./guardview.js";
 import { apMajorText } from "./aplive.js";
 import { PlaceBook } from "./placebook.js";
-import { mwTown } from "./mapworld.js";
+import { mwCountry, mwTown } from "./mapworld.js";
 import { TC_PAGES, TraceView } from "./traceview.js";
 import { DriveView, DV_PAGES } from "./coachview.js";
 import { AIR_PAGES, AirView, SEA_PAGES, SeaView } from "./seaairview.js";
@@ -267,6 +267,7 @@ export class OfficeView {
     this.ei = new EiView({ t: c.t, icon: c.icon, chip: c.chip, today: c.today, inv: () => this.inv.L, sampleInvoices: () => this.inv.loadSample(), ...(c.country ? { country: c.country } : {}) });
     this.bn = new BnView({ t: c.t, icon: c.icon, today: c.today, books: () => this.acc.books, ap: () => this.buy.ap, sups: () => this.buy.sups, sampleBuying: () => { this.buy.act("of:bu:sample"); }, supplierBills: () => this.sa.A.receive() });
     this.acc.otherFiles = (key, name, bytes) => (key.startsWith("of:sa:") ? this.sa.fileIn(key, bytes, name) : this.bn.fileIn(key, bytes, name) || this.gv.fileIn(key, bytes, name) || this.rd.fileIn(key, bytes, name));
+    mwCountry(() => c.country?.() ?? "");
     this.wh = new StockView({ places: this.places, t: c.t, money: c.money, icon: c.icon, today: c.today, books: () => this.acc.books, stock: () => this.sales.stock });
     this.sc = new SourceView({ t: c.t, money: c.money, icon: c.icon, today: c.today, sups: () => this.buy.sups });   // sourcing joins the supplier list
     this.exp = new ExpView({ t: c.t, money: c.money, icon: c.icon, chip: c.chip, today: c.today, books: () => this.acc.books });

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "645050cb49cfe7dbcfc880f66b53609ce68d3cd967a578c2806883daad454c2c",
+ "source_sha256": "2978820fd382057d89cb674c77da87c54e4badb6aa0c3c27773a5915308f15fc",
  "texts": {
   "mp_a_booking": "Ìfipamọ́ àyè",
   "mp_a_collection": "Gbígba ẹrù",
@@ -141,6 +141,7 @@
   "mp_free_h": "Fún ènìyàn: ọ̀fẹ́, nígbà gbogbo",
   "mp_free_s": "Máàpù, ìwárí, atọ́nà, agbègbè láìsí íńtánẹ́ẹ̀tì àti pínpín.",
   "mp_from": "Láti",
+  "mp_full": "Ojú ìbòjú kíkún",
   "mp_g_claim": "Òwò mi nìyí",
   "mp_g_false": "Gbìyànjú ipò èké",
   "mp_g_hidden": "A ti fi pamọ́. Kò sí ẹlòmíràn tó lè rí i, wá a tàbí ṣí i.",

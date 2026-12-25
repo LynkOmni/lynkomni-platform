@@ -134,7 +134,7 @@ function doing(u: Unit): { is: Doing; says: string } {
 
 // ---- the map: LynkMap's one map part, with the units, the zones and the way they went
 interface Mark { u: Unit; at: LocKept; is: Doing }
-const MAP = new FleetMap({ t: { in: () => t("mmp_in"), out: () => t("mmp_out"), all: () => t("mmp_all") }, dark: () => S.dark, locale: () => C.locale(), font: "Inter, sans-serif", still: () => matchMedia("(prefers-reduced-motion: reduce)").matches }, AREA);
+const MAP = new FleetMap({ t: (k, v) => t(k, v), all: () => t("mmp_all"), dark: () => S.dark, locale: () => C.locale(), home: () => ({ country: C.pack().sample ? "" : C.pack().code, zone: C.pack().tz }) });
 const SLOT = `<div data-map></div>`;
 /** What the map shows now. A trip is a solid line only where positions came in one after another; a gap is dashed. */
 function onMap(): FmShow {

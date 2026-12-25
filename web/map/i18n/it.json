@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "645050cb49cfe7dbcfc880f66b53609ce68d3cd967a578c2806883daad454c2c",
+ "source_sha256": "2978820fd382057d89cb674c77da87c54e4badb6aa0c3c27773a5915308f15fc",
  "texts": {
   "mp_a_booking": "Prenotazione",
   "mp_a_collection": "Ritiro merci",
@@ -141,6 +141,7 @@
   "mp_free_h": "Per le persone: gratis, sempre",
   "mp_free_s": "Mappe, ricerca, navigazione, zone offline e condivisione.",
   "mp_from": "Da",
+  "mp_full": "Schermo intero",
   "mp_g_claim": "Questa è la mia attività",
   "mp_g_false": "Prova una posizione falsa",
   "mp_g_hidden": "Nascosta. Nessun altro può vederla, trovarla o aprirla.",

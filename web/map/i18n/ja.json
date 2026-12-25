@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "645050cb49cfe7dbcfc880f66b53609ce68d3cd967a578c2806883daad454c2c",
+ "source_sha256": "2978820fd382057d89cb674c77da87c54e4badb6aa0c3c27773a5915308f15fc",
  "texts": {
   "mp_a_booking": "予約",
   "mp_a_collection": "荷物の受け取り",
@@ -141,6 +141,7 @@
   "mp_free_h": "個人：ずっと無料",
   "mp_free_s": "地図、検索、ナビ、オフラインの地域、共有。",
   "mp_from": "出発",
+  "mp_full": "全画面",
   "mp_g_claim": "これは私のお店です",
   "mp_g_false": "偽の位置を試す",
   "mp_g_hidden": "非表示です。他の人は見ることも、探すことも、開くこともできません。",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "645050cb49cfe7dbcfc880f66b53609ce68d3cd967a578c2806883daad454c2c",
+ "source_sha256": "2978820fd382057d89cb674c77da87c54e4badb6aa0c3c27773a5915308f15fc",
  "texts": {
   "mp_a_booking": "Foglalás",
   "mp_a_collection": "Áru átvétele",
@@ -141,6 +141,7 @@
   "mp_free_h": "Embereknek: ingyen, mindig",
   "mp_free_s": "Térképek, keresés, navigáció, internet nélküli területek és megosztás.",
   "mp_from": "Honnan",
+  "mp_full": "Teljes képernyő",
   "mp_g_claim": "Ez az én vállalkozásom",
   "mp_g_false": "Hamis helyzet kipróbálása",
   "mp_g_hidden": "Elrejtve. Senki más nem láthatja, találhatja vagy nyithatja meg.",

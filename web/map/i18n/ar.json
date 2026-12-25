@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "645050cb49cfe7dbcfc880f66b53609ce68d3cd967a578c2806883daad454c2c",
+ "source_sha256": "2978820fd382057d89cb674c77da87c54e4badb6aa0c3c27773a5915308f15fc",
  "texts": {
   "mp_a_booking": "حجز",
   "mp_a_collection": "استلام بضائع",
@@ -141,6 +141,7 @@
   "mp_free_h": "للأفراد: مجاني دائمًا",
   "mp_free_s": "خرائط وبحث وملاحة ومناطق دون اتصال ومشاركة.",
   "mp_from": "من",
+  "mp_full": "ملء الشاشة",
   "mp_g_claim": "هذا نشاطي التجاري",
   "mp_g_false": "جرّب موقعًا زائفًا",
   "mp_g_hidden": "مخفي. لا يستطيع أحد غيرك رؤيته أو العثور عليه أو فتحه.",

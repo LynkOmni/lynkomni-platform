@@ -3,7 +3,6 @@
  *  drawing, keeps the person's own zoom, and keeps the keyboard on the mark pressed last. Used by LynkCRM and LynkTrace. */
 import { FleetMap, fmGroups } from "./fleetmap.js";
 import type { FmMark, FmShow } from "./fleetmap.js";
-import { mwScene } from "./mapworld.js";
 import type { LocPlace } from "./location.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
@@ -23,10 +22,7 @@ export class PageMap {
   private show(): void {
     const slot = document.getElementById(this.slot), s = slot && this.what(); if (!slot || !s) return;
     const lang = slot.closest<HTMLElement>("[lang]")?.lang || "en";
-    if (!this.fm || this.lang !== lang) {
-      this.lang = lang; let names: Intl.DisplayNames | null = null; try { names = new Intl.DisplayNames([lang, "en"], { type: "region" }); } catch { /* the country's code stays */ }
-      this.fm = new FleetMap({ t: { in: () => this.t("fcm_in"), out: () => this.t("fcm_out"), all: () => this.t("of_show_all") }, dark: () => !!document.getElementById(this.slot)?.closest(".dark"), locale: () => lang, font: "Inter, sans-serif", still: () => matchMedia("(prefers-reduced-motion: reduce)").matches, world: () => mwScene((cc) => names?.of(cc) ?? cc), moved: () => this.show() }, null);
-    }
+    this.lang = lang; this.fm ??= new FleetMap({ t: this.t, all: () => this.t("of_show_all"), dark: () => !!document.getElementById(this.slot)?.closest(".dark"), locale: () => this.lang, moved: () => this.show() });
     const at = s.items.map((d) => d.at), key = s.items.map((d) => d.id + d.at.join()).join(";");
     if (!this.fm.ready(slot, key, at)) return;
     const marks = fmGroups(this.fm.spots(at)).map((g): FmMark => {

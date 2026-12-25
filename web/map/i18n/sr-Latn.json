@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "645050cb49cfe7dbcfc880f66b53609ce68d3cd967a578c2806883daad454c2c",
+ "source_sha256": "2978820fd382057d89cb674c77da87c54e4badb6aa0c3c27773a5915308f15fc",
  "texts": {
   "mp_a_booking": "Rezervacija",
   "mp_a_collection": "Preuzimanje robe",
@@ -141,6 +141,7 @@
   "mp_free_h": "Za ljude: besplatno, uvek",
   "mp_free_s": "Mape, pretraga, navigacija, područja bez interneta i deljenje.",
   "mp_from": "Od",
+  "mp_full": "Ceo ekran",
   "mp_g_claim": "Ovo je moja firma",
   "mp_g_false": "Isprobaj lažan položaj",
   "mp_g_hidden": "Skriveno. Niko drugi ne može da ga vidi, nađe ni otvori.",

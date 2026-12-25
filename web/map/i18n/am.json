@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "645050cb49cfe7dbcfc880f66b53609ce68d3cd967a578c2806883daad454c2c",
+ "source_sha256": "2978820fd382057d89cb674c77da87c54e4badb6aa0c3c27773a5915308f15fc",
  "texts": {
   "mp_a_booking": "ቦታ ማስያዝ",
   "mp_a_collection": "ዕቃ መረከብ",
@@ -141,6 +141,7 @@
   "mp_free_h": "ለሰዎች፦ ነፃ፣ ሁልጊዜ",
   "mp_free_s": "ካርታ፣ ፍለጋ፣ አቅጣጫ፣ ያለ በይነመረብ አካባቢዎችና ማጋራት።",
   "mp_from": "ከ",
+  "mp_full": "ሙሉ ማያ ገጽ",
   "mp_g_claim": "ይህ የእኔ ንግድ ነው",
   "mp_g_false": "ሐሰተኛ ቦታ ይሞክሩ",
   "mp_g_hidden": "ተደብቋል። ሌላ ማንም ሊያየው፣ ሊያገኘው ወይም ሊከፍተው አይችልም።",

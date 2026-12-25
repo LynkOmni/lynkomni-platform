@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "645050cb49cfe7dbcfc880f66b53609ce68d3cd967a578c2806883daad454c2c",
+ "source_sha256": "2978820fd382057d89cb674c77da87c54e4badb6aa0c3c27773a5915308f15fc",
  "texts": {
   "mp_a_booking": "Rezervasyon",
   "mp_a_collection": "Mal teslim alma",
@@ -141,6 +141,7 @@
   "mp_free_h": "Kişiler için: ücretsiz, her zaman",
   "mp_free_s": "Haritalar, arama, yol tarifi, çevrimdışı alanlar ve paylaşım.",
   "mp_from": "Nereden",
+  "mp_full": "Tam ekran",
   "mp_g_claim": "Bu benim işletmem",
   "mp_g_false": "Sahte bir konum dene",
   "mp_g_hidden": "Gizli. Başka kimse göremez, bulamaz veya açamaz.",

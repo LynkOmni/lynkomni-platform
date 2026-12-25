@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "645050cb49cfe7dbcfc880f66b53609ce68d3cd967a578c2806883daad454c2c",
+ "source_sha256": "2978820fd382057d89cb674c77da87c54e4badb6aa0c3c27773a5915308f15fc",
  "texts": {
   "mp_a_booking": "Kuhifadhi nafasi",
   "mp_a_collection": "Kuchukua bidhaa",
@@ -141,6 +141,7 @@
   "mp_free_h": "Kwa watu: bure, daima",
   "mp_free_s": "Ramani, utafutaji, uelekezaji, maeneo bila intaneti na kushiriki.",
   "mp_from": "Kutoka",
+  "mp_full": "Skrini nzima",
   "mp_g_claim": "Hii ni biashara yangu",
   "mp_g_false": "Jaribu mahali pa uongo",
   "mp_g_hidden": "Imefichwa. Hakuna mwingine anayeweza kuiona, kuipata au kuifungua.",

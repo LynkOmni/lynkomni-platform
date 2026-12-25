@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "645050cb49cfe7dbcfc880f66b53609ce68d3cd967a578c2806883daad454c2c",
+ "source_sha256": "2978820fd382057d89cb674c77da87c54e4badb6aa0c3c27773a5915308f15fc",
  "texts": {
   "mp_a_booking": "예약",
   "mp_a_collection": "물건 받기",
@@ -141,6 +141,7 @@
   "mp_free_h": "개인: 언제나 무료",
   "mp_free_s": "지도, 검색, 길 안내, 오프라인 지역, 공유.",
   "mp_from": "출발지",
+  "mp_full": "전체 화면",
   "mp_g_claim": "내 사업장입니다",
   "mp_g_false": "가짜 위치 시험하기",
   "mp_g_hidden": "숨겼습니다. 다른 사람은 보거나 찾거나 열 수 없습니다.",

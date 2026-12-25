@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "645050cb49cfe7dbcfc880f66b53609ce68d3cd967a578c2806883daad454c2c",
+ "source_sha256": "2978820fd382057d89cb674c77da87c54e4badb6aa0c3c27773a5915308f15fc",
  "texts": {
   "mp_a_booking": "Reserva",
   "mp_a_collection": "Recolher mercadoria",
@@ -141,6 +141,7 @@
   "mp_free_h": "Para pessoas: grátis, sempre",
   "mp_free_s": "Mapas, pesquisa, navegação, zonas offline e partilha.",
   "mp_from": "De",
+  "mp_full": "Ecrã inteiro",
   "mp_g_claim": "Este é o meu negócio",
   "mp_g_false": "Experimentar uma posição falsa",
   "mp_g_hidden": "Escondida. Ninguém mais pode vê-la, encontrá-la ou abri-la.",

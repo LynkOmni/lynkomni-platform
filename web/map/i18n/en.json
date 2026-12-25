@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "645050cb49cfe7dbcfc880f66b53609ce68d3cd967a578c2806883daad454c2c",
+ "source_sha256": "2978820fd382057d89cb674c77da87c54e4badb6aa0c3c27773a5915308f15fc",
  "texts": {
   "mp_a_booking": "Booking",
   "mp_a_collection": "Collecting goods",
@@ -141,6 +141,7 @@
   "mp_free_h": "For people: free, always",
   "mp_free_s": "Maps, search, navigation, offline areas and sharing.",
   "mp_from": "From",
+  "mp_full": "Full screen",
   "mp_g_claim": "This is my business",
   "mp_g_false": "Try a false position",
   "mp_g_hidden": "Hidden. Nobody else can see it, find it or open it.",

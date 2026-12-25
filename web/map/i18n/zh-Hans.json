@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "645050cb49cfe7dbcfc880f66b53609ce68d3cd967a578c2806883daad454c2c",
+ "source_sha256": "2978820fd382057d89cb674c77da87c54e4badb6aa0c3c27773a5915308f15fc",
  "texts": {
   "mp_a_booking": "预订",
   "mp_a_collection": "取货",
@@ -141,6 +141,7 @@
   "mp_free_h": "个人：永久免费",
   "mp_free_s": "地图、搜索、导航、离线区域和分享。",
   "mp_from": "出发地",
+  "mp_full": "全屏",
   "mp_g_claim": "这是我的商家",
   "mp_g_false": "试一个假位置",
   "mp_g_hidden": "已隐藏。其他人无法看到、找到或打开。",

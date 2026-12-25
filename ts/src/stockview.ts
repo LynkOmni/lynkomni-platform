@@ -224,7 +224,7 @@ export class StockView {
   // ---- the sample ------------------------------------------------------------------------------------------------------------
   private loadSample(): void {
     const S = this.S, B = this.c.books(), d = this.c.today, back = (n: number): string => fromDayNumber(dayNumber(d) - n), by = "u-amina";
-    S.addWarehouse("SEA", this.t("wh_sample_wh1")); S.addWarehouse("RED", this.t("wh_sample_wh2"), "store"); this.book.set(this.t("wh_sample_wh1"), [47_606_200, -122_332_100], by); this.book.set(this.t("wh_sample_wh2"), [47_674_000, -122_121_500], by); S.addBin("SEA", "A", "A-01"); S.addBin("SEA", "A", "A-02");
+    S.addWarehouse("SEA", this.t("wh_sample_wh1")); S.addWarehouse("RED", this.t("wh_sample_wh2"), "store"); this.book.set(this.t("wh_sample_wh1"), [-1_303_200, 36_848_600], by); this.book.set(this.t("wh_sample_wh2"), [-1_283_600, 36_823_000], by); S.addBin("SEA", "A", "A-01"); S.addBin("SEA", "A", "A-02");
     S.addItem("DOCK-1", this.t("bu_sample_item"), { costing: "fifo" }); S.addUnit("DOCK-1", "box", 10);
     S.addItem("MED-1", this.t("wh_sample_wipes"), { tracking: "lot", expiry: true });
     S.addItem("LAP-15", this.t("wh_sample_laptop"), { tracking: "serial", costing: "specific" });

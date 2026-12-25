@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "645050cb49cfe7dbcfc880f66b53609ce68d3cd967a578c2806883daad454c2c",
+ "source_sha256": "2978820fd382057d89cb674c77da87c54e4badb6aa0c3c27773a5915308f15fc",
  "texts": {
   "mp_a_booking": "Rezervare",
   "mp_a_collection": "Ridicare de marfă",
@@ -141,6 +141,7 @@
   "mp_free_h": "Pentru oameni: gratuit, mereu",
   "mp_free_s": "Hărți, căutare, navigare, zone fără internet și partajare.",
   "mp_from": "De la",
+  "mp_full": "Ecran complet",
   "mp_g_claim": "Aceasta este afacerea mea",
   "mp_g_false": "Încercați o poziție falsă",
   "mp_g_hidden": "Ascunsă. Nimeni altcineva nu o poate vedea, găsi sau deschide.",

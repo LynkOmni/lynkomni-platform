@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "645050cb49cfe7dbcfc880f66b53609ce68d3cd967a578c2806883daad454c2c",
+ "source_sha256": "2978820fd382057d89cb674c77da87c54e4badb6aa0c3c27773a5915308f15fc",
  "texts": {
   "mp_a_booking": "Buchung",
   "mp_a_collection": "Waren abholen",
@@ -141,6 +141,7 @@
   "mp_free_h": "Für Menschen: kostenlos, immer",
   "mp_free_s": "Karten, Suche, Navigation, Offline-Gebiete und Teilen.",
   "mp_from": "Von",
+  "mp_full": "Vollbild",
   "mp_g_claim": "Das ist mein Unternehmen",
   "mp_g_false": "Falsche Position ausprobieren",
   "mp_g_hidden": "Verborgen. Niemand sonst kann es sehen, finden oder öffnen.",

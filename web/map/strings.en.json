@@ -471,5 +471,6 @@
  "mp_x_amount": "Amount",
  "mp_x_go": "Work it out",
  "mp_x_bad": "Type an amount above zero.",
- "mp_x_sample": "Sample rate"
+ "mp_x_sample": "Sample rate",
+ "mp_full": "Full screen"
 }

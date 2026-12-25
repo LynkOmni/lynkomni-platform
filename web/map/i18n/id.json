@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "645050cb49cfe7dbcfc880f66b53609ce68d3cd967a578c2806883daad454c2c",
+ "source_sha256": "2978820fd382057d89cb674c77da87c54e4badb6aa0c3c27773a5915308f15fc",
  "texts": {
   "mp_a_booking": "Reservasi",
   "mp_a_collection": "Mengambil barang",
@@ -141,6 +141,7 @@
   "mp_free_h": "Untuk perorangan: gratis, selalu",
   "mp_free_s": "Peta, pencarian, navigasi, area offline, dan berbagi.",
   "mp_from": "Dari",
+  "mp_full": "Layar penuh",
   "mp_g_claim": "Ini bisnis saya",
   "mp_g_false": "Coba posisi palsu",
   "mp_g_hidden": "Tersembunyi. Tidak ada orang lain yang dapat melihat, menemukan, atau membukanya.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "645050cb49cfe7dbcfc880f66b53609ce68d3cd967a578c2806883daad454c2c",
+ "source_sha256": "2978820fd382057d89cb674c77da87c54e4badb6aa0c3c27773a5915308f15fc",
  "texts": {
   "mp_a_booking": "Bestilling",
   "mp_a_collection": "Hente varer",
@@ -141,6 +141,7 @@
   "mp_free_h": "For folk: gratis, alltid",
   "mp_free_s": "Kart, søk, navigasjon, områder uten nett og deling.",
   "mp_from": "Fra",
+  "mp_full": "Fullskjerm",
   "mp_g_claim": "Dette er bedriften min",
   "mp_g_false": "Prøv en falsk posisjon",
   "mp_g_hidden": "Skjult. Ingen andre kan se, finne eller åpne det.",
