@@ -233,6 +233,18 @@
    "light": 900
   }
  },
+ "connect": {
+   "rule": "A camera is found, tried and connected in one go, or the person is told the one thing to fix. The newest standard the camera speaks is used first; older cameras stay welcome. LynkCCTV speaks only to cameras on the site's own network, and a camera can never send it to another address. A password is typed by the owner, kept only as a reference to the site's own locked store, and is never in a log, an event or a message. A wrong password is tried once, never again by itself, because a camera may lock itself.",
+   "profiles": ["T", "S"],
+   "find_s": 4,
+   "answer_s": 5,
+   "picture_s": 10,
+   "most_bytes": 1048576,
+   "clock_s": 300,
+   "steps": ["reach", "sign_in", "clock", "stream", "picture"],
+   "fixes": ["not_home", "no_answer", "wrong_password", "locked", "no_password", "no_standard", "no_stream", "no_picture", "bad_answer"],
+   "warnings": ["clock_wrong", "old_standard", "not_private"]
+ },
  "quality": {
   "rule": "What a camera writes, in kilobits a second. The person sees before saving how many days then fit on the disk.",
   "kbps": {
