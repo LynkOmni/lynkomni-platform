@@ -1,0 +1,170 @@
+"""Which LynkRian model answers (owner, 25 December 2026; catalog/rian-choice.v1.json): the smallest that can, on the customer's own machines
+first; what counts, the meter, the owner's controls, the ceiling and the off switches; and the check of every figure before it is shown.
+
+The Python reference; ts/src/rianchoice.ts must agree on every case of contract/vectors/rian-choice.v1.json (python3 tools/rian_choice_vectors.py)."""
+import json, os, re
+
+from core import rian
+
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+with open(os.path.join(_ROOT, "catalog", "rian-choice.v1.json"), encoding="utf-8") as _f:
+    CHOICE = json.load(_f)
+P = CHOICE["plans"]
+
+
+# ---- off switches and the owner's controls ----
+def switched_off(off, model, ask):
+    """off: ["all", "model:volt", "lang:sw", "country:RW", "skill:document"]. Zap is never off."""
+    if model == "zap":
+        return False
+    return any(x in off for x in ("all", f"model:{model}", f"lang:{ask['lang']}", f"country:{ask['country']}", f"skill:{ask['kind']}"))
+
+
+def control_set(rules, plan, role, name, value):
+    """The owner sets one control, only where the plan holds it. value: on is yes or no, person_day a whole number or None, the rest lists."""
+    if role != "owner":
+        return {"ok": False, "why": "role"}
+    if name not in P["max"]["controls"]:
+        return {"ok": False, "why": "unknown"}
+    if name not in P[plan]["controls"]:
+        return {"ok": False, "why": "plan"}
+    fits = type(value) is bool if name == "on" else value is None or type(value) is int and value >= 0 if name == "person_day" else isinstance(value, list) and all(isinstance(v, str) for v in value)
+    if not fits:
+        return {"ok": False, "why": "value"}
+    rules[name] = value
+    return {"ok": True}
+
+
+def controlled(rules, plan, person, kind):
+    """Why the owner's controls refuse this person this subject, or None. A control the plan no longer holds does not apply."""
+    r = {k: v for k, v in rules.items() if k in P[plan]["controls"]}
+    if r.get("on") is False:
+        return "off_by_owner"
+    if person["role"] != "owner":
+        if person["role"] in r.get("roles_off", []) or person["branch"] in r.get("branches_off", []):
+            return "not_for_you"
+        if kind in r.get("subjects_off", []):
+            return "not_this_subject"
+        if r.get("person_day") is not None and person["today"] >= r["person_day"]:
+            return "your_day_is_used"
+    return None
+
+
+# ---- who answers ----
+def choose(ask, now):
+    """ask: {"zap": what Zap said, "kind", "pages", "lang", "country", "clear", "asked_back", "unsure": the models that were unsure already, "crux": asked for}
+    now: {"plan", "off", "rules", "person", "only_here", "online", "flex": languages Flex is open in on this device, "volt": languages, "own":
+    {place: [models]} of the customer's machines that answer now, "server": [models], "used": {"volt_day", "crux_month"}, "pack": extra Crux
+    questions left, "ceiling": {"limit", "used"}}
+    -> {"model", "place", "counts", "why", "do"}; do is "answer", "ask_back" or "stop"; on "stop" Zap's next steps are shown with why."""
+    def out(do, model=None, place=None, counts=False, why=None):
+        return {"do": do, "model": model, "place": place, "counts": counts, "why": why}
+    if ask["zap"] == "sure" and not ask["crux"]:
+        return out("answer", "zap", "device")
+    plan, why = P[now["plan"]], controlled(now["rules"], now["plan"], now["person"], ask["kind"])
+    if why:
+        return out("stop", why=why)
+    if ask["pages"] > plan["pages"]:
+        return out("stop", why="too_long")
+    if not ask["crux"] and CHOICE["kinds"][ask["kind"]] == "flex" and "flex" not in ask["unsure"] and ask["pages"] <= CHOICE["flex_pages_max"] and ask["lang"] in now["flex"] and not switched_off(now["off"], "flex", ask):
+        return out("answer", "flex", "device")
+    model = "crux" if ask["crux"] else "volt"
+    if now["only_here"]:
+        return out("stop", why="only_here")
+    if switched_off(now["off"], model, ask):
+        return out("stop", why="paused")
+    if ask["lang"] not in now["volt"]:
+        return out("stop", why="language")
+    if model in ask["unsure"]:
+        return out("stop", why="unsure")
+    place = next((p for p in CHOICE["own_places"] if model in now["own"].get(p, []) and plan["own_computers"] != 0), None)
+    if place:
+        return out("answer", model, place)
+    if not now["online"]:
+        return out("stop", why="offline")
+    if model not in now["server"]:
+        return out("stop", why="busy")
+    if model == "volt" and now["used"]["volt_day"] >= plan["volt_day"]:
+        return out("stop", why="day_used")
+    if model == "crux" and now["used"]["crux_month"] >= plan["crux_month"] and now["pack"] < 1:
+        return out("stop", why="month_used" if plan["crux_month"] else "plan")
+    if now["plan"] == "free" and (now["ceiling"]["limit"] is None or now["ceiling"]["used"] >= now["ceiling"]["limit"]):
+        return out("stop", why="free_paused")
+    if not ask["clear"] and not ask["asked_back"]:
+        return out("ask_back", model, "lynkomni_server")
+    return out("answer", model, "lynkomni_server", True)
+
+
+# ---- the meter ----
+def new_meter():
+    return {"day": None, "volt_day": 0, "month": None, "crux_month": 0, "pack": 0, "seen": []}
+
+
+def _roll(m, day):
+    if m["day"] is None or day > m["day"]:
+        m.update(day=day, volt_day=0)
+    if m["month"] is None or day[:7] > m["month"]:
+        m.update(month=day[:7], crux_month=0)
+
+
+def count(m, plan, question_id, model, answered, day):
+    """Counts one answered question on LynkOmni's server, once. Crux takes the plan's own first, then the extra ones. day: YYYY-MM-DD where the
+    business is; a clock set back never gives a day again."""
+    _roll(m, day)
+    if not answered or question_id in m["seen"] or model not in ("volt", "crux"):
+        return False
+    m["seen"] = (m["seen"] + [question_id])[-CHOICE["meter"]["seen_max"]:]
+    if model == "volt":
+        m["volt_day"] += 1
+    elif m["crux_month"] < P[plan]["crux_month"]:
+        m["crux_month"] += 1
+    else:
+        m["pack"] = max(0, m["pack"] - 1)
+    return True
+
+
+def meter(m, plan, day):
+    """What the screen shows: [{"what", "used", "limit", "left", "renews": "day" | "month" | None, "notice"}]."""
+    _roll(m, day)
+    rows = [("volt", m["volt_day"], P[plan]["volt_day"], "day")]
+    if P[plan]["crux_month"]:
+        rows.append(("crux", m["crux_month"], P[plan]["crux_month"], "month"))
+    out = [{"what": w, "used": u, "limit": n, "left": max(0, n - u), "renews": r, "notice": u * 10000 >= n * CHOICE["meter"]["notice_bp"]} for w, u, n, r in rows]
+    if m["pack"]:
+        out.append({"what": "crux_extra", "used": None, "limit": None, "left": m["pack"], "renews": None, "notice": False})
+    return out
+
+
+# ---- every figure, before it is shown ----
+_SUM = re.compile(r"\{\{([^{}]*)\}\}")
+_QUOTE = re.compile(r'"([^"]{3,})"|“([^”]{3,})”|«([^»]{3,})»')
+
+
+def check(text, sources, subject, known=None, decimal="."):
+    """Works out the sums a model wrote between double braces and looks up every other figure and quote. sources: [{"name", "text"}] the answer
+    stands on; known: {"F1": Fraction} checked figures its sums may name. {"show": the text or None, "state": "checked" | "not_checked" |
+    "held", "figures": [{"value", "from": names or []}], "quotes": [...]}."""
+    stands = [(s["name"], rian.numbers_in(s["text"], decimal)) for s in sources]
+    allowed = [v for _, vs in stands for v in vs]
+    bad, worked = [False], []
+
+    def work(m):
+        v = rian.work_out(m.group(1), known or {}, allowed)
+        if v is None:
+            bad[0] = True
+            return ""
+        worked.append(v)
+        return rian.shown(v)[0]
+    left = _SUM.sub(" ", text)
+    show = _SUM.sub(work, text)
+    left = re.sub(r"(?m)^\s*[0-9]{1,2}[.)]\s+", "", left)                     # the numbers of a list are not figures
+    figures = [{"value": rian.shown(v)[0], "from": [n for n, vs in stands if v in vs]} for v in rian.numbers_in(left, decimal)]
+    flat = [(s["name"], rian._plain_marks(rian._SPACES.sub(" ", s["text"]))) for s in sources]
+    quotes = []
+    for m in _QUOTE.finditer(left):
+        q = rian._plain_marks(rian._SPACES.sub(" ", next(g for g in m.groups() if g))).strip(" .,;:")
+        quotes.append({"value": q, "from": [n for n, t in flat if q in t]})
+    loose = [x for x in figures + quotes if not x["from"]]
+    if bad[0] or loose and subject in CHOICE["check"]["strict"]:
+        return {"show": None, "state": "held", "figures": figures, "quotes": quotes}
+    return {"show": show, "state": "not_checked" if loose else "checked", "figures": figures, "quotes": quotes}

@@ -20,8 +20,8 @@ export interface RiRow { ask: string; outcome: string; why: string | null; agree
 const riAbs = (a: bigint): bigint => (a < 0n ? -a : a);
 const riGcd = (a: bigint, b: bigint): bigint => { a = riAbs(a); b = riAbs(b); while (b) [a, b] = [b, a % b]; return a || 1n; };
 export const riFrac = (n: bigint, d = 1n): RiFrac => { const g = riGcd(n, d) * (d < 0n ? -1n : 1n); return { n: n / g, d: d / g }; };
-const riSame = (a: RiFrac, b: RiFrac): boolean => a.n === b.n && a.d === b.d;
-const riSpaces = (s: string): string => s.replace(/\s+/g, " ").trim();
+export const riSame = (a: RiFrac, b: RiFrac): boolean => a.n === b.n && a.d === b.d;
+export const riSpaces = (s: string): string => s.replace(/\s+/g, " ").trim();
 export const riParse = (s: string): RiFrac => { if (s.includes("/")) { const [a, b] = s.split("/"); return riFrac(BigInt(a!), BigInt(b!)); } const neg = s[0] === "-", [w, p = ""] = s.replace("-", "").split("."); const v = riFrac(BigInt(w! + p), 10n ** BigInt(p.length)); return neg ? riFrac(-v.n, v.d) : v; };
 
 export function riMayRun(member: string, place: string, testing = false, pack: RiPack | null = null): { ok: boolean; why: string | null } {
@@ -150,7 +150,7 @@ function riNamed(ps: readonly RiPassage[], n: unknown, holds: (p: RiPassage) => 
   const want = typeof n === "string" && /^[0-9]{1,6}$/.test(n) ? Number(n) : n, p = ps.find((x) => x.n === want); if (p && holds(p)) return p;
   const found = ps.filter(holds); return found.length === 1 ? found[0]! : null;
 }
-const riMarks = (t: string): string => t.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"');
+export const riMarks = (t: string): string => t.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"');
 export function riAskModel(job: RiJob): RiPrompt | null {
   if (job.state === "done" || job.state === "stopped") return null;
   const T = RIAN.prompts, say = (kind: "plan" | "read" | "sum" | "words", n: number, v: Record<string, string | number>): RiPrompt => { const slow = (kind === "sum" || kind === "words") && n >= RD.quick; return { kind, try: n, careful: slow, system: T.system, user: riFill(T[kind], { question: job.question, ...v }) + (slow ? T.careful : "") }; };

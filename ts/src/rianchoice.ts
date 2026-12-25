@@ -1,0 +1,78 @@
+/** Which LynkRian model answers: the port of core/rian_choice.py. The smallest that can, on the customer's own machines first; what
+ *  counts, the meter, the owner's controls, the ceiling and the off switches; and the check of every figure before it is shown. Rules:
+ *  catalog/rian-choice.v1.json; cases: contract/vectors/rian-choice.v1.json (python3 tools/rian_choice_vectors.py). */
+import { RIAN_CHOICE } from "./rianchoice.generated.js";
+import { riMarks, riNumbersIn, riSame, riShown, riSpaces, riWorkOut } from "./rian.js";
+import type { RiFrac } from "./rian.js";
+
+export type RcPlan = keyof typeof RIAN_CHOICE.plans;
+export type RcModel = (typeof RIAN_CHOICE.models)[number];
+export type RcKind = keyof typeof RIAN_CHOICE.kinds;
+export interface RcAsk { zap: string; kind: RcKind; pages: number; lang: string; country: string; clear: boolean; asked_back: boolean; unsure: readonly string[]; crux: boolean }
+export interface RcRules { on?: boolean; person_day?: number | null; roles_off?: string[]; subjects_off?: string[]; branches_off?: string[] }
+export interface RcPerson { role: string; branch: string; today: number }
+export interface RcNow { plan: RcPlan; off: readonly string[]; rules: RcRules; person: RcPerson; only_here: boolean; online: boolean; flex: readonly string[]; volt: readonly string[]; own: Readonly<Record<string, readonly string[]>>; server: readonly string[]; used: { volt_day: number; crux_month: number }; pack: number; ceiling: { limit: number | null; used: number } }
+export interface RcChoice { do: "answer" | "ask_back" | "stop"; model: RcModel | null; place: string | null; counts: boolean; why: string | null }
+export interface RcMeter { day: string | null; volt_day: number; month: string | null; crux_month: number; pack: number; seen: string[] }
+export interface RcRow { what: "volt" | "crux" | "crux_extra"; used: number | null; limit: number | null; left: number; renews: "day" | "month" | null; notice: boolean }
+export interface RcFound { value: string; from: string[] }
+export interface RcCheck { show: string | null; state: "checked" | "not_checked" | "held"; figures: RcFound[]; quotes: RcFound[] }
+const RCP = RIAN_CHOICE.plans, rcHolds = (plan: RcPlan, name: string): boolean => (RCP[plan].controls as readonly string[]).includes(name);
+
+/** off: ["all", "model:volt", "lang:sw", "country:RW", "skill:document"]. Zap is never off. */
+export const rcOff = (off: readonly string[], model: string, a: { lang: string; country: string; kind: string }): boolean => model !== "zap" && ["all", `model:${model}`, `lang:${a.lang}`, `country:${a.country}`, `skill:${a.kind}`].some((x) => off.includes(x));
+/** The owner sets one control, only where the plan holds it. */
+export function rcControl(rules: RcRules, plan: RcPlan, role: string, name: string, value: unknown): { ok: true } | { ok: false; why: string } {
+  if (role !== "owner") return { ok: false, why: "role" }; if (!rcHolds("max", name)) return { ok: false, why: "unknown" }; if (!rcHolds(plan, name)) return { ok: false, why: "plan" };
+  const fits = name === "on" ? typeof value === "boolean" : name === "person_day" ? value === null || Number.isInteger(value) && (value as number) >= 0 : Array.isArray(value) && value.every((v) => typeof v === "string");
+  if (!fits) return { ok: false, why: "value" }; (rules as Record<string, unknown>)[name] = value; return { ok: true };
+}
+/** Why the owner's controls refuse this person this subject, or null. */
+export function rcControlled(rules: RcRules, plan: RcPlan, p: RcPerson, kind: string): string | null {
+  const has = (n: string): boolean => rcHolds(plan, n);
+  if (has("on") && rules.on === false) return "off_by_owner"; if (p.role === "owner") return null;
+  if (has("roles_off") && rules.roles_off?.includes(p.role) || has("branches_off") && rules.branches_off?.includes(p.branch)) return "not_for_you";
+  if (has("subjects_off") && rules.subjects_off?.includes(kind)) return "not_this_subject";
+  return has("person_day") && rules.person_day != null && p.today >= rules.person_day ? "your_day_is_used" : null;
+}
+/** Who answers, where, and whether it counts; on "stop" Zap's next steps are shown with why. */
+export function rcChoose(a: RcAsk, n: RcNow): RcChoice {
+  const out = (d: RcChoice["do"], model: RcModel | null = null, place: string | null = null, counts = false, why: string | null = null): RcChoice => ({ do: d, model, place, counts, why }), stop = (why: string): RcChoice => out("stop", null, null, false, why);
+  if (a.zap === "sure" && !a.crux) return out("answer", "zap", "device");
+  const plan = RCP[n.plan], why = rcControlled(n.rules, n.plan, n.person, a.kind); if (why) return stop(why); if (a.pages > plan.pages) return stop("too_long");
+  if (!a.crux && RIAN_CHOICE.kinds[a.kind] === "flex" && !a.unsure.includes("flex") && a.pages <= RIAN_CHOICE.flex_pages_max && n.flex.includes(a.lang) && !rcOff(n.off, "flex", a)) return out("answer", "flex", "device");
+  const model: RcModel = a.crux ? "crux" : "volt";
+  if (n.only_here) return stop("only_here"); if (rcOff(n.off, model, a)) return stop("paused"); if (!n.volt.includes(a.lang)) return stop("language"); if (a.unsure.includes(model)) return stop("unsure");
+  const place = RIAN_CHOICE.own_places.find((p) => n.own[p]?.includes(model) && plan.own_computers !== 0); if (place) return out("answer", model, place);
+  if (!n.online) return stop("offline"); if (!n.server.includes(model)) return stop("busy");
+  if (model === "volt" && n.used.volt_day >= plan.volt_day) return stop("day_used");
+  if (model === "crux" && n.used.crux_month >= plan.crux_month && n.pack < 1) return stop(plan.crux_month ? "month_used" : "plan");
+  if (n.plan === "free" && (n.ceiling.limit === null || n.ceiling.used >= n.ceiling.limit)) return stop("free_paused");
+  return !a.clear && !a.asked_back ? out("ask_back", model, "lynkomni_server") : out("answer", model, "lynkomni_server", true);
+}
+// ---- the meter ----
+export const rcNewMeter = (): RcMeter => ({ day: null, volt_day: 0, month: null, crux_month: 0, pack: 0, seen: [] });
+function rcRoll(m: RcMeter, day: string): void { if (m.day === null || day > m.day) { m.day = day; m.volt_day = 0; } if (m.month === null || day.slice(0, 7) > m.month) { m.month = day.slice(0, 7); m.crux_month = 0; } }
+/** Counts one answered question on LynkOmni's server, once; Crux takes the plan's own first, then the extra ones. */
+export function rcCount(m: RcMeter, plan: RcPlan, id: string, model: string, answered: boolean, day: string): boolean {
+  rcRoll(m, day); if (!answered || m.seen.includes(id) || model !== "volt" && model !== "crux") return false;
+  m.seen = [...m.seen, id].slice(-RIAN_CHOICE.meter.seen_max);
+  if (model === "volt") m.volt_day++; else if (m.crux_month < RCP[plan].crux_month) m.crux_month++; else m.pack = Math.max(0, m.pack - 1);
+  return true;
+}
+export function rcMeter(m: RcMeter, plan: RcPlan, day: string): RcRow[] {
+  rcRoll(m, day); const row = (what: "volt" | "crux", used: number, limit: number, renews: "day" | "month"): RcRow => ({ what, used, limit, left: Math.max(0, limit - used), renews, notice: used * 10000 >= limit * RIAN_CHOICE.meter.notice_bp });
+  return [row("volt", m.volt_day, RCP[plan].volt_day, "day"), ...(RCP[plan].crux_month ? [row("crux", m.crux_month, RCP[plan].crux_month, "month")] : []), ...(m.pack ? [{ what: "crux_extra" as const, used: null, limit: null, left: m.pack, renews: null, notice: false }] : [])];
+}
+// ---- every figure, before it is shown ----
+/** Works out the sums a model wrote between double braces and looks up every other figure and quote in the sources the answer stands on. */
+export function rcCheck(text: string, sources: readonly { name: string; text: string }[], subject: string, known: Readonly<Record<string, RiFrac>> = {}, decimal = "."): RcCheck {
+  const stands = sources.map((s) => ({ name: s.name, has: riNumbersIn(s.text, decimal), flat: riMarks(riSpaces(s.text)) })), allowed = stands.flatMap((s) => s.has), SUM = /\{\{([^{}]*)\}\}/g; let bad = false;
+  const show = text.replace(SUM, (_, s: string) => { const v = riWorkOut(s, known, allowed); if (!v) { bad = true; return ""; } return riShown(v).text; });
+  const left = text.replace(SUM, " ").replace(/^\s*[0-9]{1,2}[.)]\s+/gm, "");
+  const figures = riNumbersIn(left, decimal).map((v) => ({ value: riShown(v).text, from: stands.filter((s) => s.has.some((x) => riSame(x, v))).map((s) => s.name) }));
+  const quotes = [...left.matchAll(/"([^"]{3,})"|“([^”]{3,})”|«([^»]{3,})»/g)].map((m) => { const q = riMarks(riSpaces((m[1] ?? m[2] ?? m[3])!)).replace(/^[ .,;:]+|[ .,;:]+$/g, ""); return { value: q, from: stands.filter((s) => s.flat.includes(q)).map((s) => s.name) }; });
+  const loose = [...figures, ...quotes].some((x) => !x.from.length);
+  if (bad || loose && (RIAN_CHOICE.check.strict as readonly string[]).includes(subject)) return { show: null, state: "held", figures, quotes };
+  return { show, state: loose ? "not_checked" : "checked", figures, quotes };
+}
