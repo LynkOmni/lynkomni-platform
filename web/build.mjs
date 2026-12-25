@@ -6,6 +6,7 @@
 import { execFileSync } from "node:child_process";
 import { deflateRawSync } from "node:zlib";
 import { createHash } from "node:crypto";
+import { Script } from "node:vm";
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -383,6 +384,8 @@ for (const e of EMULATORS) {
     .replace("<script>/*@SCRIPT@*/</script>", () => { const { L, ...P } = packData(D); const all = ["ts/src/inpage.js", ...e.modules], split = splitLater(all); return `<script>const DATA = ${JSON.stringify(P).replace(/</g, "\\u003c")};\n(async () => {\n${INFLATE_RAW}\n${UNPACK}\n${INFLATE}\n${split ? laterFirst(split, all) : bundle(all)}\ndocument.documentElement.dataset.shown = "1"; window.__readyAt = performance.now();\nconst R = () => { document.documentElement.dataset.ready = "1"; }; if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", R, { once: true }); else R();\n})();</script>\n${langBlock(L)}${split ? laterSecond(split) : ""}`; });
   html = withScriptCover(html);
   html = withPolicy(html);
+  // Every finished script is read once by the real JavaScript reader (never run): a name declared twice or a broken join stops the build here, not in a person's hand.
+  for (const m of html.matchAll(/<script(?![^>]*\btype=)[^>]*>([\s\S]*?)<\/script>/g)) try { new Script(m[1]); } catch (err) { console.error(`${e.out}: a finished script cannot be read: ${err.message}`); process.exit(1); }
   const target = join(OUT, e.out);
   if (process.argv.includes("--check")) {
     if (!existsSync(target) || read(target) !== html) stale.push(e.out);

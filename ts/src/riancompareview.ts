@@ -7,7 +7,8 @@ import { esc } from "./shell.js";
 import type { Icon, T } from "./shell.js";
 
 export interface RvHost { t: T; icon: Icon; number: (plain: string) => string; pickFile: (got: (name: string, file: RfResult) => void) => void; change: () => void }
-const RV_STEP = 50, RV_PAGES = 500;
+const RV_STEP = 50;
+const RQ_PAGES_MAX = 500;
 
 export class RvCompare {
   a = ""; b = ""; got: RqResult | null = null; private only = false; private shown = RV_STEP; private why = "";
@@ -30,7 +31,7 @@ export class RvCompare {
   }
   html(): string {
     const t = this.h.t, n = (v: number): string => this.h.number(String(v)), g = this.got;
-    if (!g?.ok) return `<p class="rn-dim">${esc(t("rn_cmp_lead"))}</p><section class="rn-card">${this.box("a", "rn_cmp_a", this.a)}${this.box("b", "rn_cmp_b", this.b)}${this.why ? this.note(t(this.why, { n: RV_PAGES }), "warn", "ui-warning") : ""}<div class="rn-row">${this.btn("go", t("rn_cmp_go"), "rn-go")}</div></section>`;
+    if (!g?.ok) return `<p class="rn-dim">${esc(t("rn_cmp_lead"))}</p><section class="rn-card">${this.box("a", "rn_cmp_a", this.a)}${this.box("b", "rn_cmp_b", this.b)}${this.why ? this.note(t(this.why, { n: RQ_PAGES_MAX }), "warn", "ui-warning") : ""}<div class="rn-row">${this.btn("go", t("rn_cmp_go"), "rn-go")}</div></section>`;
     const figures = g.rows.filter((r) => r.figure), rows = this.only ? figures : g.rows;
     return `<section class="rn-card"><h3>${esc(t("rn_cmp_count", { n: n(g.rows.length) }))}</h3>${g.same ? this.note(t("rn_cmp_same"), "good", "ui-check") : `${figures.length && figures.length < g.rows.length ? `<div class="rn-chips">${this.btn("only", t("rn_cmp_figures", { n: n(figures.length) }), "rn-chip", "", ` aria-pressed="${this.only}"`)}</div>` : ""}<ul class="rn-diff">${rows.slice(0, this.shown).map((r) => this.rowHtml(r)).join("")}</ul>${rows.length > this.shown ? this.btn("more", t("rn_cmp_more"), "rn-plain") : ""}`}<div class="rn-row">${this.btn("again", t("rn_back"), "rn-plain")}</div></section>`;
   }
