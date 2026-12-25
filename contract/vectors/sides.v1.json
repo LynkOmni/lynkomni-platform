@@ -1231,38 +1231,6 @@
    "side": "internal"
   },
   {
-   "address": "/external/business/orders",
-   "side": "external"
-  },
-  {
-   "address": "/motion/sea/bridge",
-   "side": "internal"
-  },
-  {
-   "address": "/motion/sea/crew",
-   "side": "internal"
-  },
-  {
-   "address": "/motion/sea/shore",
-   "side": "internal"
-  },
-  {
-   "address": "/motion/air/cockpit",
-   "side": "internal"
-  },
-  {
-   "address": "/motion/air/operations",
-   "side": "internal"
-  },
-  {
-   "address": "/motion/air/drone",
-   "side": "internal"
-  },
-  {
-   "address": "/motion/air/hangar",
-   "side": "internal"
-  },
-  {
    "address": "/health/waiting",
    "side": "internal"
   },
@@ -1319,6 +1287,10 @@
    "side": "internal"
   },
   {
+   "address": "/health/medicines/orders/arrived",
+   "side": "internal"
+  },
+  {
    "address": "/health/medicines/recalls",
    "side": "internal"
   },
@@ -1328,6 +1300,146 @@
   },
   {
    "address": "/health/open",
+   "side": "internal"
+  },
+  {
+   "address": "/health/ward",
+   "side": "internal"
+  },
+  {
+   "address": "/health/ward/patient",
+   "side": "internal"
+  },
+  {
+   "address": "/health/ward/round",
+   "side": "internal"
+  },
+  {
+   "address": "/health/ward/dose",
+   "side": "internal"
+  },
+  {
+   "address": "/health/ward/shift",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/today",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/home",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/person",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/box",
+   "side": "internal"
+  },
+  {
+   "address": "/health/homes/team",
+   "side": "internal"
+  },
+  {
+   "address": "/health/check-in",
+   "side": "internal"
+  },
+  {
+   "address": "/health/board",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/claim",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/approvals",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/members",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/payments",
+   "side": "internal"
+  },
+  {
+   "address": "/health/cover/report",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/order",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/packing",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/pack",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/stock",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/arrived",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/recalls",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/report",
+   "side": "internal"
+  },
+  {
+   "address": "/external/business/orders",
+   "side": "external"
+  },
+  {
+   "address": "/motion/sea/bridge",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/sea/crew",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/sea/shore",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/air/cockpit",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/air/operations",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/air/drone",
+   "side": "internal"
+  },
+  {
+   "address": "/motion/air/hangar",
    "side": "internal"
   },
   {
@@ -2641,38 +2753,6 @@
    "kind": "workspace_only"
   },
   {
-   "path": "/external/business/orders",
-   "kind": "storefront_only"
-  },
-  {
-   "path": "/motion/sea/bridge",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/motion/sea/crew",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/motion/sea/shore",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/motion/air/cockpit",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/motion/air/operations",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/motion/air/drone",
-   "kind": "workspace_only"
-  },
-  {
-   "path": "/motion/air/hangar",
-   "kind": "workspace_only"
-  },
-  {
    "path": "/health/waiting",
    "kind": "workspace_only"
   },
@@ -2729,6 +2809,10 @@
    "kind": "workspace_only"
   },
   {
+   "path": "/health/medicines/orders/arrived",
+   "kind": "workspace_only"
+  },
+  {
    "path": "/health/medicines/recalls",
    "kind": "workspace_only"
   },
@@ -2738,6 +2822,146 @@
   },
   {
    "path": "/health/open",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/ward",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/ward/patient",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/ward/round",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/ward/dose",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/ward/shift",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes/today",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes/home",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes/person",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes/box",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/homes/team",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/check-in",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/board",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover/claim",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover/approvals",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover/members",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover/payments",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/cover/report",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/order",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/packing",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/pack",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/stock",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/arrived",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/recalls",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/health/supply/report",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/external/business/orders",
+   "kind": "storefront_only"
+  },
+  {
+   "path": "/motion/sea/bridge",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/motion/sea/crew",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/motion/sea/shore",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/motion/air/cockpit",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/motion/air/operations",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/motion/air/drone",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/motion/air/hangar",
    "kind": "workspace_only"
   }
  ],

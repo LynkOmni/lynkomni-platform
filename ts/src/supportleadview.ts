@@ -2,6 +2,7 @@
  *  here from ts/src/supportlive.ts: what a colleague offers you, passing a request on with a reason and a note, a shift that ends with a
  *  note for each request, and, for a lead, who waits, what is at risk, each person's load and limit, training, what was passed on and an
  *  estimate of the people needed. Words: prefix sul_ and sud_d_ (the teams). Acts are sud:<what>:<id>. */
+import { alertNoteHtml } from "./alertcard.js";
 import { SUPPORT_RULES } from "./support.generated.js";
 import type { LiveSupport, SuCase, SuDeskId } from "./supportlive.js";
 import { supTeam } from "./supporttalk.js";
@@ -47,7 +48,7 @@ export function supportBoardHtml(H: LiveSupport, L: SudLook, st: SudState): stri
   const { t, esc } = L, B = H.board(st.me, st.now); if (!B) return "";
   const risky = [...new Set([...B.missed, ...B.atRisk, ...B.noOwner])].map((id) => H.find(id)!), max = SUPPORT_RULES.assignment.max_open, F = H.forecast(st.me, Math.floor(st.now / 1440) * 1440), top = Math.max(1, ...(F ?? []).map((x) => x.people));
   const talks = H.cases.filter((c) => c.desk === H.helpers.find((h) => h.id === st.me)!.desk && c.helper && c.helper !== st.me && (c.step === "assigned" || c.step === "waiting_for_person"));
-  return `${B.noOwner.length ? noticeHtml(t, { level: "warning", text: t("sul_alarm", { n: B.noOwner.length }), how: t("sul_alarm_how") }) : ""}<div class="sul-cards">
+  return `${B.noOwner.length ? alertNoteHtml(t, { word: "overdue", text: t("sul_alarm", { n: B.noOwner.length }), how: t("sul_alarm_how") }) : ""}<div class="sul-cards">
     <section class="sud-block"><h3>${esc(t("sud_waiting"))}</h3><p class="sul-big">${B.waiting}</p><p>${esc(t("sul_longest", { n: B.longest }))}</p><p><span class="sud-chip sud-at_risk">${esc(t("sud_c_at_risk"))}: ${B.atRisk.length}</span> <span class="sud-chip sud-missed">${esc(t("sud_c_missed"))}: ${B.missed.length}</span></p>
       ${risky.length ? `<ul class="sud-log sul-rows">${risky.map((c) => `<li><span>${esc(L.name(c.account))}</span><span>${esc(c.text)}</span></li>`).join("")}</ul>` : ""}</section>
     <section class="sud-block"><h3>${esc(t("sul_people"))}</h3>${B.helpers.map((h) => `<div class="sud-other"><p><strong>${esc(L.name(h.id))}</strong> · ${esc(t(h.online ? "sul_on" : "sul_off"))}</p><p>${esc(t("sul_open", { open: h.open, limit: h.limit }))} · ${esc(t("sul_hard", { n: h.hard }))}</p>

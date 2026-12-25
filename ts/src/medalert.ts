@@ -1,0 +1,30 @@
+/** A dangerous result on any health screen (LIVE ALERTS; ts/src/alertcard.ts): one card on whatever page the person is, answered by the
+ *  clinicians and only told to the others. The rules are LiveMed.dangerous and LiveMed.answer (ts/src/medcare.ts). */
+import { alertListHtml, alertRead } from "./alertcard.js";
+import type { AlertCard } from "./alertcard.js";
+import type { LiveCheckIn, MedArrival } from "./medcheckin.js";
+import type { LiveMed, MedOrder, MedR } from "./medcare.js";
+import type { AlertDo } from "./alerts.js";
+
+/** What the person is doing on a card now: writing what was done, or choosing who takes over. */
+export interface MedAlertBox { id: string; what: "done" | "pass"; missing: boolean }
+export interface MedAlertHost { t: (k: string, v?: Record<string, string | number>) => string; me: string; line: readonly string[]; people: readonly { id: string; name: string }[]; name: (id: string) => string; num: (n: number) => string; when: (minute: number) => string; text: (o: MedOrder) => string; typed: string; box: MedAlertBox | null }
+export function medAlertCards(m: LiveMed, h: MedAlertHost): AlertCard[] {
+  const orders = new Map(m.orders().map((o) => [o.id, o])), answer = m.can(h.me, "confirm");
+  return m.dangerous(h.line).sort((a, b) => b.st.waited - a.st.waited).map((x) => ({ id: x.order, word: "urgent", text: h.text(orders.get(x.order)!), st: x.st, minutes: x.st.waited, me: h.me, name: h.name, num: h.num, when: h.when, answer, people: h.people.filter((p) => m.can(p.id, "confirm")), open: h.box?.id === x.order ? { what: h.box.what, text: h.typed, missing: h.box.missing } : null }));
+}
+/** Somebody who asked for help or has a sign of danger at the check-in screen: a number, never a name, until a person has been there. */
+export function medArrivalCards(c: LiveCheckIn, h: Omit<MedAlertHost, "text">, may: (id: string) => boolean, text: (a: MedArrival) => string, more: (a: MedArrival) => string[]): AlertCard[] {
+  return c.calls(h.line).map((a) => ({ id: a.number, word: a.ask === "help" ? "sos" : "urgent", text: text(a), st: a.st!, minutes: a.st!.waited, me: h.me, name: h.name, num: h.num, when: h.when, answer: may(h.me), people: h.people.filter((p) => may(p.id)), more: more(a), open: h.box?.id === a.number ? { what: h.box.what, text: h.typed, missing: h.box.missing } : null }));
+}
+export const medAlertsHtml = (m: LiveMed, h: MedAlertHost): string => alertListHtml(h.t, medAlertCards(m, h), h.num);
+/** Handles a card's button. null: it was not an alert's. Otherwise the box to show next, and whether something was written down. */
+/** Whatever keeps the alert: a result (LiveMed) or a patient on the ward (LiveWard). */
+export interface MedAnswers { answer(by: string, id: string, what: AlertDo, o?: { to?: string; text?: string }): MedR }
+export function medAlertAct(m: MedAnswers, me: string, act: string, typed: string): { box: MedAlertBox | null; wrote: boolean } | null {
+  const a = alertRead(act); if (!a) return null;
+  if (a.what === "done" || a.what === "pass") { if (a.what === "done") m.answer(me, a.id, "seen"); return { box: { id: a.id, what: a.what, missing: false }, wrote: false }; }
+  if (a.what === "shut") return { box: null, wrote: false };
+  const r = a.what === "to" ? m.answer(me, a.id, "pass", { to: a.to }) : a.what === "save" ? m.answer(me, a.id, "done", { text: typed }) : m.answer(me, a.id, a.what as AlertDo);
+  return r.ok ? { box: null, wrote: true } : { box: r.why === "note_missing" ? { id: a.id, what: "done", missing: true } : null, wrote: false };
+}

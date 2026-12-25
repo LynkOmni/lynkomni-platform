@@ -4,6 +4,7 @@
  *  screen included: never refused, never behind a PIN, and only who commands says how it ended. It is advisory, and LynkOmni never
  *  calls a rescue service by itself. A position is shown only where a rescue needs it and is never in an event. Too little rest is
  *  shown against the organisation's own rule and never blamed on the person. Sample data only. */
+import { alertNoteHtml, alertRing, alertTagHtml } from "../../../ts/src/alertcard.js";
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
@@ -103,15 +104,7 @@ function press(): void {
   if (r.ok && !r.again) { const m = mob()!; LOG.emit("ManOverboard", { incident_id: m.id, vessel_id: BOAT, spot_marked: !m.old }); }
 }
 /** The alarm tone of the shared critical alert (ts/src/notify.ts). A browser with no sound still shows everything in words. */
-function ring(): void {
-  try {
-    const AC = (window as unknown as { AudioContext?: typeof AudioContext }).AudioContext; if (!AC) return;
-    const ac = new AC(), out = ac.createGain(); out.gain.value = EMULATOR_REGISTER.sounds.volume_gain[KIT.now().volume] ?? 0.06; out.connect(ac.destination);
-    let at = ac.currentTime;
-    for (const [f, ms] of feelFor("critical", { quiet: false, silent: false, lowData: false }).tones) { if (f) { const o = ac.createOscillator(); o.frequency.value = f; o.connect(out); o.start(at); o.stop(at + ms / 1000); } at += ms / 1000; }
-    window.setTimeout(() => { void ac.close(); }, (at - ac.currentTime) * 1000 + 200);
-  } catch { /* no sound on this device */ }
-}
+function ring(): void { alertRing(feelFor("critical", { quiet: false, silent: false, lowData: false }).tones, EMULATOR_REGISTER.sounds.volume_gain[KIT.now().volume] ?? 0.06); }
 /** Reads the boat's positions: a new anchor alarm and a boat off its way are written once, and an open alarm sounds again. */
 function look(): void {
   const w = watch(), v = E.voyage(TRIP)!, open = w ? E.readWatch(w.id, kept()) : [];
@@ -139,7 +132,7 @@ const ending = (o: string): string => t(o === "recovered" ? "crw_mob_recovered" 
 function mobView(): string {
   const m = mob(); if (!m) return "";
   const p = here(), back = p ? E.wayBack(m.id, p) : null, may = GATE.open && !GATE.limited && ["sky", "m1", "o1"].includes(me());
-  return `<section class="mcard mob" aria-live="assertive" aria-labelledby="mTitle"><h2 id="mTitle">${esc(t("crw_mob"))}</h2><p>${esc(t("crw_mob_at", { time: clock(m.t) }))} ${chip(cloud("ManOverboard"))}</p>
+  return `<section class="mcard mob" aria-live="assertive" aria-labelledby="mTitle"><h2 id="mTitle">${alertTagHtml(t, "sos")} ${esc(t("crw_mob"))}</h2><p>${esc(t("crw_mob_at", { time: clock(m.t) }))} ${chip(cloud("ManOverboard"))}</p>
     ${back && m.place ? `<p class="big">${esc(t("crw_mob_go", { n: num(back.distance_m), deg: `${String(back.bearing).padStart(3, "0")}°` }))}</p>` : ""}
     ${m.place ? `<p>${esc(t("crw_mob_spot"))}: <strong>${spot(m.place)}</strong></p>${m.old ? `<p><strong>${esc(t("crw_mob_old"))}</strong></p>` : ""}` : `<p><strong>${esc(t("crw_mob_none"))}</strong></p>`}
     <p><strong>${esc(t("crw_mob_call"))}</strong></p><p>${esc(t("crw_mob_told"))}</p>
@@ -152,13 +145,13 @@ function watchCard(): string {
   const short = E.restShort(who), day = short?.find((x) => x.window_s === SEA.crew.windows_s[0]), cert = E.certificates.filter((c) => c.person === who).map((c) => c.ends).sort().at(-1);
   const date = (d: string): string => C.date(Date.parse(`${d}T12:00:00Z`)), today = new Date(n * 1000).toISOString().slice(0, 10);
   return `<section class="mcard" aria-labelledby="wT"><h3 id="wT">${esc(t("crw_watch"))}</h3>${on ? `<p class="big">${esc(t("crw_on", { time: clock(on.to) }))}</p>` : ""}${next ? `<p>${esc(t("crw_next", { day: C.date(next.from * 1000), a: clock(next.from), b: clock(next.to) }))}</p>` : on ? "" : `<p>${esc(t("crw_no_watch"))}</p>`}
-    ${short === null ? `<p class="sub">${esc(t("crw_rest_none"))}</p>` : day ? noticeHtml(t, { level: "warning", text: t("crw_rest_short", { n: num(Math.floor(day.rest_s / H)), m: num(day.needs_s / H) }) }) : `<p class="sub">${esc(t("crw_rest_ok"))}</p>`}
-    ${!cert ? "" : cert < today ? noticeHtml(t, { level: "warning", text: t("crw_cert_ended") }) : `<p class="sub">${esc(t("crw_cert", { day: date(cert) }).replace(/\.\.$/, "."))}</p>`}</section>`;
+    ${short === null ? `<p class="sub">${esc(t("crw_rest_none"))}</p>` : day ? alertNoteHtml(t, { word: "please_check", text: t("crw_rest_short", { n: num(Math.floor(day.rest_s / H)), m: num(day.needs_s / H) }) }) : `<p class="sub">${esc(t("crw_rest_ok"))}</p>`}
+    ${!cert ? "" : cert < today ? alertNoteHtml(t, { word: "please_check", text: t("crw_cert_ended") }) : `<p class="sub">${esc(t("crw_cert", { day: date(cert) }).replace(/\.\.$/, "."))}</p>`}</section>`;
 }
 function homeView(): string {
   const v = E.voyage(TRIP)!, k = kept(), a = E.arrival(TRIP, k), off = v.state === "under_way" ? E.offLine(TRIP, k).at(-1) : undefined, b = E.vessel(BOAT)!;
-  return `${watchCard()}<section class="mcard" aria-labelledby="vT"><h3 id="vT">${esc(t("crw_voyage", { ref: v.ref }))}</h3><p>${esc(t("crw_boat", { n: 1 }))} · <strong>${esc(t(v.state === "under_way" ? "crw_under_way" : v.state === "in_port" ? "crw_in_port" : v.state === "planned" ? "crw_planned" : "crw_ended"))}</strong></p>${a ? `<p>${esc(t("crw_eta", { time: clock(a.at) }))}</p>` : ""}${off?.what === "left" ? noticeHtml(t, { level: "warning", text: t("crw_off_line", { time: clock(off.t) }) }) : `<p>${esc(t("crw_on_line"))}</p>`}</section>
-    <section class="mcard" aria-labelledby="pT"><h3 id="pT">${esc(t("crw_people", { n: num(v.passengers), max: num(b.capacity ?? 0) }))}</h3>${v.over ? noticeHtml(t, { level: "warning", text: t("crw_b_over") }) : ""}<div class="acts"><button class="secondary" data-act="count:on">${esc(t("crw_one_on"))}</button><button class="secondary" data-act="count:off"${v.passengers ? "" : " disabled"}>${esc(t("crw_one_off"))}</button></div></section>
+  return `${watchCard()}<section class="mcard" aria-labelledby="vT"><h3 id="vT">${esc(t("crw_voyage", { ref: v.ref }))}</h3><p>${esc(t("crw_boat", { n: 1 }))} · <strong>${esc(t(v.state === "under_way" ? "crw_under_way" : v.state === "in_port" ? "crw_in_port" : v.state === "planned" ? "crw_planned" : "crw_ended"))}</strong></p>${a ? `<p>${esc(t("crw_eta", { time: clock(a.at) }))}</p>` : ""}${off?.what === "left" ? alertNoteHtml(t, { word: "please_check", text: t("crw_off_line", { time: clock(off.t) }) }) : `<p>${esc(t("crw_on_line"))}</p>`}</section>
+    <section class="mcard" aria-labelledby="pT"><h3 id="pT">${esc(t("crw_people", { n: num(v.passengers), max: num(b.capacity ?? 0) }))}</h3>${v.over ? alertNoteHtml(t, { word: "please_check", text: t("crw_b_over") }) : ""}<div class="acts"><button class="secondary" data-act="count:on">${esc(t("crw_one_on"))}</button><button class="secondary" data-act="count:off"${v.passengers ? "" : " disabled"}>${esc(t("crw_one_off"))}</button></div></section>
     <div class="stack"><button class="secondary" data-act="view:catch">${esc(t("crw_catch"))}</button><button class="secondary" data-act="view:log">${esc(t("crw_log"))}</button></div>`;
 }
 /** Kilograms as typed, to the gram, with a comma or a point; null when it is not a weight. Never a decimal number in between. */
@@ -166,7 +159,7 @@ const grams = (x: string): number | null => { const m = /^(\d{1,6})(?:[.,](\d{1,
 const kg = (g: number): string => num(g / 1000, 3);
 function catchView(): string {
   const all = E.catches.filter((c) => c.voyage === TRIP).slice(-6).reverse();
-  return `${backLink()}<h2>${esc(t("crw_catch"))}</h2>${F.area ? noticeHtml(t, { level: "warning", text: t("crw_area") }) : ""}${F.msg ? noticeHtml(t, { level: "error", text: F.msg, field: "species", how: t("fd_type_again") }) : ""}
+  return `${backLink()}<h2>${esc(t("crw_catch"))}</h2>${F.area ? alertNoteHtml(t, { word: "please_check", text: t("crw_area") }) : ""}${F.msg ? noticeHtml(t, { level: "error", text: F.msg, field: "species", how: t("fd_type_again") }) : ""}
     ${field("species", t("crw_species"), F.species, t("crw_species_hint"))}${field("kept", t("crw_kept"), F.kept, "12.5", ' inputmode="decimal"')}${field("back", t("crw_back"), F.back, "2", ' inputmode="decimal"')}
     <button class="primary" data-act="add">${esc(t("crw_add"))}</button><section class="mcard">${all.length ? all.map((c) => `<div class="row"><strong>${esc(c.name)}</strong><span>${esc(t("crw_line", { a: kg(c.kept_g), b: kg(c.returned_g) }))}</span><span class="sub">${esc(NAME[c.by] ?? "")} · ${esc(clock(c.t))}</span></div>`).join("") : `<p class="sub">${esc(t("crw_none"))}</p>`}</section>`;
 }
@@ -190,7 +183,7 @@ function writeView(): string {
 }
 function anchorCard(): string {
   const w = watch(); if (!w) return "";
-  return E.readWatch(w.id, kept()).map(({ alarm: a }) => `<section class="mcard">${noticeHtml(t, { level: "warning", text: t(a.what === "outside" ? "crw_outside" : "crw_blind", { time: clock(a.what === "outside" ? a.t : a.t - SEA.watch.blind_s) }), how: t("crw_ladder") })}${GATE.open ? `<div class="stack"><button class="secondary" data-act="answer:${a.id}:checked_holding">${esc(t("crw_holding"))}</button><button class="secondary" data-act="answer:${a.id}:moving_on_purpose">${esc(t("crw_moving"))}</button><button class="secondary" data-act="answer:${a.id}:dragging_acted">${esc(t("crw_dragging"))}</button></div>` : ""}</section>`).join("");
+  return E.readWatch(w.id, kept()).map(({ alarm: a }) => `<section class="mcard">${alertNoteHtml(t, { word: "urgent", text: t(a.what === "outside" ? "crw_outside" : "crw_blind", { time: clock(a.what === "outside" ? a.t : a.t - SEA.watch.blind_s) }), how: t("crw_ladder") })}${GATE.open ? `<div class="stack"><button class="secondary" data-act="answer:${a.id}:checked_holding">${esc(t("crw_holding"))}</button><button class="secondary" data-act="answer:${a.id}:moving_on_purpose">${esc(t("crw_moving"))}</button><button class="secondary" data-act="answer:${a.id}:dragging_acted">${esc(t("crw_dragging"))}</button></div>` : ""}</section>`).join("");
 }
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "motion.crew_phone", "Crew phone", { short_side: 390, touch: true, speaker: true }, "android"), (type, payload, origin) => { LOG.emit(type, payload, origin); });
 KIT.role = () => GATE.role() || null;   // PERMISSIONS UPDATE: only the owner or a manager changes this device's access

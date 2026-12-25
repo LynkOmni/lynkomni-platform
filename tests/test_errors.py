@@ -12,7 +12,7 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # the message parts, and the designed full-page states of ts/src/shell.ts state(), which always carry a next step
-PARTS = {"ts/src/errorbox.ts", "ts/src/fields.ts", "ts/src/emailfield.ts", "ts/src/codefield.ts", "ts/src/shell.ts"}
+PARTS = {"ts/src/errorbox.ts", "ts/src/fields.ts", "ts/src/emailfield.ts", "ts/src/codefield.ts", "ts/src/shell.ts", "ts/src/alertcard.ts"}
 # Every screen was moved onto the part in section 4C step 2b (v0.116.0); nothing may be added here.
 DUE: set = set()
 OWN_BOX = re.compile(r'role=\\?"alert\\?"|class=\\?"(?:warn|bwarn|sv-warn|ch-warn|error|err|alert [a-z]+|pmsg danger|pmsg success)[ "\\]')

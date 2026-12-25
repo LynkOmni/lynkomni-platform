@@ -103,7 +103,8 @@ test("MED-07: a critical potassium at 2 a.m.: calls go on, one step up, until a 
   const call = () => m.chase(["ama", "ben", "lead"]).map((x) => [x.call, x.calls, x.waited]);
   assert.deepEqual(call(), [["ama", 1, 0]]); c.t += 5; assert.deepEqual(call(), [["ama", 2, 5]]); c.t += 5; assert.deepEqual(call(), [["ben", 3, 10]]); c.t += 12; assert.deepEqual(call(), [["lead", 5, 22]]);
   assert.equal(m.chase(["ama"], 60)[0]!.calls, 5, "nobody can make the wait longer than five minutes"); assert.equal(why(m.confirm("rex", o)), "role");
-  c.t += 1; ok(m.confirm("lead", o)); assert.deepEqual(call(), []); const x = m.orders().find((y) => y.id === o)!; assert.equal(x.confirmed!.at - x.released!, 23);   // 5 + 5 + 12 + 1
+  c.t += 1; ok(m.confirm("lead", o)); assert.deepEqual(call(), [["lead", 5, 23]], "looking at it stops nothing (LIVE ALERTS, owner 24 December 2026)");
+  ok(m.answer("lead", o, "going")); assert.deepEqual(call(), []); assert.equal(why(m.answer("lead", o, "done", { text: " " })), "note_missing"); assert.equal(m.open().some((y) => y.id === o), true); ok(m.answer("lead", o, "done", { text: "Treated and measured again" })); assert.equal(m.dangerous(["ama"]).length, 0); const x = m.orders().find((y) => y.id === o)!; assert.equal(x.confirmed!.at - x.released!, 23);   // 5 + 5 + 12 + 1
 });
 
 test("MED-08: a recall blocks 1,260 packs in 18 places and finds all 412 patients", () => {

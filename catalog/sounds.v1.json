@@ -56,6 +56,10 @@
         "motion-hangar",
         "health-clinic",
         "health-pharmacy",
+        "health-cover",
+        "health-supply",
+        "health-ward",
+        "health-community",
         "health-laboratory"
       ],
       "switch": "Device settings: Key tones on or off, Vibration on or off, Volume low, medium or high",
@@ -90,6 +94,10 @@
         "motion-hangar",
         "health-clinic",
         "health-pharmacy",
+        "health-cover",
+        "health-supply",
+        "health-ward",
+        "health-community",
         "health-laboratory"
       ],
       "switch": "Device settings: Key tones; the manager chooses per-key or same tone",
@@ -140,7 +148,8 @@
       "id": "queue_calling",
       "what": "The chime and spoken call on the LynkQueue calling screen",
       "emulators": [
-        "lynk-dscreen"
+        "lynk-dscreen",
+        "health-board"
       ],
       "switch": "The screen's sound switch (off until switched on) and Device settings",
       "controls": "manager",
@@ -242,6 +251,21 @@
       "area": "safety",
       "status": "built",
       "build_section": "7B"
+    },
+    {
+      "id": "live_alerts",
+      "what": "LIVE ALERTS on the health tablets: a patient who needs someone now, when it comes and again at each call until somebody is on the way; never in the quiet duress view",
+      "emulators": [
+        "health-clinic",
+        "health-laboratory",
+        "health-ward"
+      ],
+      "switch": "Volume only (Sounds and vibration: low, medium or high); a safety alert always sounds",
+      "controls": "manager",
+      "can_turn_off": false,
+      "area": "safety",
+      "status": "built",
+      "build_section": "9C"
     }
   ]
 }

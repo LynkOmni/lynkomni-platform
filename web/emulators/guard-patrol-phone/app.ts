@@ -4,6 +4,7 @@
  *  no connection (ts/src/roundlive.ts LiveRounds); alarms and calls for help are the real incidents (ts/src/sentrylive.ts
  *  LiveSentry). A call for help made with no connection says plainly that it is not sent yet. No position is kept: a scan shows
  *  only that the code was read. LynkOmni never contacts the police by itself. Sample data only. */
+import { alertNoteHtml, alertTagHtml } from "../../../ts/src/alertcard.js";
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
@@ -95,15 +96,15 @@ const bad = (field = "patText"): string => (S.msg ? noticeHtml(t, { level: "erro
 const box = (label: string, hint: string): string => `<label class="field" for="patText"><span>${esc(t(label))}</span><input id="patText" data-field="typed" value="${esc(S.typed)}" placeholder="${esc(t(hint))}" autocomplete="off"></label>`;
 function helpHtml(): string {
   if (HELP === "ask") return `<div class="sos" role="alertdialog" aria-labelledby="sosQ"><p id="sosQ"><strong>${esc(t("pat_ask"))}</strong></p><button class="primary" data-act="help:yes">${esc(t("pat_help"))}</button><button class="secondary" data-act="help:no">${esc(t("ppl_sv_no"))}</button></div>`;
-  if (HELP === "waiting") return `${noticeHtml(t, { level: "warning", text: t("pat_wait") })}<div class="stack"><button class="secondary" data-act="help:safe">${esc(t("pat_safe"))}</button></div>`;
+  if (HELP === "waiting") return `${alertNoteHtml(t, { word: "sos", text: t("pat_wait") })}<div class="stack"><button class="secondary" data-act="help:safe">${esc(t("pat_safe"))}</button></div>`;
   const call = helpCall();
-  if (call) return `${noticeHtml(t, { level: "warning", text: t("pat_sent") })}${call.person_safe ? `<p>${esc(t("pat_safe_said"))}</p>` : `<div class="stack"><button class="secondary" data-act="help:safe">${esc(t("pat_safe"))}</button></div>`}`;
+  if (call) return `${alertNoteHtml(t, { word: "sos", text: t("pat_sent") })}${call.person_safe ? `<p>${esc(t("pat_safe_said"))}</p>` : `<div class="stack"><button class="secondary" data-act="help:safe">${esc(t("pat_safe"))}</button></div>`}`;
   return `<div class="stack"><button class="secondary sosbtn" data-act="help:ask">${icon("ui-warning")}${esc(t("pat_help"))}</button></div>`;
 }
 function alarmsHtml(): string {
   const list = alarms();
   return list.length ? `<section class="mcard" aria-labelledby="c_al"><h3 id="c_al">${esc(t("pat_alarms"))}</h3><ul class="points" data-order="fixed" data-why="time_size">${list.map((i) => { const p = points().find((x) => x.id === i.about);
-    return `<li><div><strong>${esc(t(i.alarms.some((a) => a.alarm === "seal_broken") ? "pat_k_seal" : "pat_k_door"))}</strong><span class="sub">${p ? `${esc(name(p))} · ` : ""}${esc(clock(i.opened))}</span></div>${i.has === me() ? `<span class="tag">${esc(t("pat_mine"))}</span>` : i.has ? `<span class="tag">${esc(STAFF.staff.find((x) => x.person === i.has)?.name ?? "")}</span>` : `<button class="secondary" data-act="have:${i.id}">${esc(t("pat_have"))}</button>`}</li>`; }).join("")}</ul></section>` : "";
+    return `<li><div>${alertTagHtml(t, i.level === "urgent" ? "urgent" : "please_check")}<strong>${esc(t(i.alarms.some((a) => a.alarm === "seal_broken") ? "pat_k_seal" : "pat_k_door"))}</strong><span class="sub">${p ? `${esc(name(p))} · ` : ""}${esc(clock(i.opened))}</span></div>${i.has === me() ? `<span class="tag">${esc(t("pat_mine"))}</span>` : i.has ? `<span class="tag">${esc(STAFF.staff.find((x) => x.person === i.has)?.name ?? "")}</span>` : `<button class="secondary" data-act="have:${i.id}">${esc(t("pat_have"))}</button>`}</li>`; }).join("")}</ul></section>` : "";
 }
 function home(): string {
   if (GATE.limited) return `<h2>${esc(t("pat_round"))}</h2><p class="hint">${esc(t("pat_rule"))}</p>${appShortFooter(C)}`;      // the quiet duress view shows no points and no alarms
@@ -136,7 +137,7 @@ function problemView(): string {
     <div class="mopts" role="group" aria-label="${esc(t("pat_round"))}">${all.map((p) => `<button data-act="point:${p.id}" aria-pressed="${S.point === p.id}">${esc(name(p))}</button>`).join("")}</div>${box("pat_note", "pat_note_hint")}<div class="stack"><button class="primary" data-act="report" data-saves>${esc(t("ppl_sv_send"))}</button></div>`;
 }
 function finishView(): string {
-  return `${patHead("pat_finish")}${noticeHtml(t, { level: "warning", text: t("pat_missed", { names: R.left(round()).map(name).join(", ") }) })}${bad()}${box("pat_why", "pat_why_hint")}<div class="stack"><button class="primary" data-act="finish" data-saves>${esc(t("pat_finish"))}</button></div>`;
+  return `${patHead("pat_finish")}${alertNoteHtml(t, { word: "please_check", text: t("pat_missed", { names: R.left(round()).map(name).join(", ") }) })}${bad()}${box("pat_why", "pat_why_hint")}<div class="stack"><button class="primary" data-act="finish" data-saves>${esc(t("pat_finish"))}</button></div>`;
 }
 
 /** The device side of the Emulator Panel (ts/src/emkit.ts, build section 3A). */
