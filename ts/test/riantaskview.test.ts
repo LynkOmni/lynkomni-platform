@@ -19,3 +19,14 @@ test("a task without its records is asked like any question; the sample pages sh
   for (const [k, want] of [["chase_late", /Hillside \$170\.00 Days late: 26/], ["tomorrow_stock", /B-2 To order: 0\.5 Needed tomorrow: 7\.5\. There: 7\./], ["week_summary", /Sales \$590\.00 The week before: \$400\.00 · \+47\.5%/], ["tomorrow_bookings", /09:00 – 10:10 Amina Uwase Same person, same time · Not confirmed yet/], ["rent_due", /Hillside \$90\.00 Days left: 6/]] as const) { d.view.act(`rn:task:${k}`); assert.match(text(d.html()), want, k); }
   d.view.act("rn:task:price_change"); d.view.act("rn:tk:item:a"); d.view.input("rn:tkprice", "٢٩٫٥"); assert.match(text(d.html()), /\$29\.50 \+5\.4%/); d.view.act("rn:tk:close"); assert.match(d.html(), /Quick starts/); d.view.act("rn:task:new_booking"); assert.match(d.html(), /Still missing|rn-grid/);
 });
+test("the tasks read the business's own invoices, stock and prices once it has any", async () => {
+  const { OfficeView } = await import("../src/officeview.js"), { NAV } = await import("../src/navigation.generated.js");
+  const v = new OfficeView({ t: (k: string) => k, money: String, icon: () => "", chip: (x: string) => x, nav: NAV, role: "owner", user: "u-owner", today: "2026-12-25", taxBp: () => 0 } as never), read = (): RkRecords => (v as unknown as { chatRecords: () => RkRecords }).chatRecords();
+  assert.deepEqual(read(), {});
+  const S = v.sales.stock; assert.ok(S.addItem("RICE", "Rice").ok); if (!S.warehouses.length) assert.ok(S.addWarehouse("W1", "Shop").ok); const wh = S.warehouses[0]!.code;
+  assert.ok(S.receive({ sku: "RICE", wh, qty: 40000, unitCost: 24000, ref: "r", day: "2026-12-01" }).ok);
+  for (const [day, qty] of [["2026-12-05", 9000], ["2026-12-12", 12000], ["2026-12-19", 10000]] as const) assert.ok(S.sell({ sku: "RICE", wh, qty, ref: day, day }).ok);
+  v.sales.sales.prices.push({ sku: "RICE", price: 28000, taxCode: "", goods: true, wh });
+  const r = read(); assert.deepEqual(r.items, [{ id: "RICE", name: "Rice", on_hand: 9000 }]); assert.equal(r.prices![0]!.cost, 24000);
+  const k = new RkTask({ ...host(r), number: (x) => x }, "tomorrow_stock"); assert.match(text(k.html()), /Rice To order: 1\.334 Needed tomorrow: 10\.334\. There: 9\./);
+});

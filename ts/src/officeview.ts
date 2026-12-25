@@ -291,10 +291,19 @@ export class OfficeView {
   /** A page the office asks the host to open next (read once). */
   /** A page a LynkAcc dashboard figure or saved view asks to open. */
   private glJump: string | null = null;
-  /** What LynkAssist's one-tap tasks read from this page's own books: the invoices past their day, once the business has any. */
+  /** What LynkAssist's one-tap tasks read from this page's own records, once the business has any: invoices past their day (LynkInv), stock
+   *  with what each weekday sold (LynkStock), and prices beside what the stock cost. The rest stays a sample, and the page says so. */
   private chatRecords(): RkRecords {
-    const L = this.inv.L; if (!L.invoices.some((i) => i.issued)) return {};
-    const today = this.c.today; return { invoices: L.queue(today).map((q) => ({ id: q.no, customer: L.customers.find((c) => c.id === q.customer)?.name ?? "", due: ivAddDays(today, -q.days), left: q.open, currency: q.currency, held: q.disputed ? "dispute" as const : null })) };
+    const L = this.inv.L, S = this.sales.stock, today = this.c.today, out: RkRecords = {};
+    if (L.invoices.some((i) => i.issued)) out.invoices = L.queue(today).map((q) => ({ id: q.no, customer: L.customers.find((c) => c.id === q.customer)?.name ?? "", due: ivAddDays(today, -q.days), left: q.open, currency: q.currency, held: q.disputed ? "dispute" as const : null }));
+    if (S.items.length) {
+      const there = new Map<string, { qty: number; value: number }>(); for (const l of S.stockList()) { const h = there.get(l.sku) ?? { qty: 0, value: 0 }; there.set(l.sku, { qty: h.qty + l.onHand, value: h.value + l.value }); }
+      out.items = S.items.map((i) => ({ id: i.sku, name: i.name, on_hand: there.get(i.sku)?.qty ?? 0 }));
+      out.sold = S.moves.filter((m) => m.kind === "sale" || m.kind === "deliver").map((m) => ({ item: m.sku, day: m.day, quantity: Math.abs(m.qty) }));
+      const prices = this.sales.sales.prices.filter((p) => p.price > 0), cur = this.acc.books.gl.entity.currency;
+      if (prices.length) out.prices = prices.map((p) => { const h = there.get(p.sku); return { id: p.sku, name: S.items.find((i) => i.sku === p.sku)?.name ?? p.sku, currency: cur, price: p.price, cost: h && h.qty > 0 && h.value >= 0 ? Number((2000n * BigInt(h.value) + BigInt(h.qty)) / (2n * BigInt(h.qty))) : null }; });
+    }
+    return out;
   }
   takeJump(): string | null { const g = this.glJump; this.glJump = null; const d = this.dp.jump; this.dp.jump = ""; return g ?? (d || null) ?? this.acc.takeJump() ?? this.crm.takeJump() ?? this.pipe.takeJump() ?? this.dr.takeJump() ?? this.inv.takeJump() ?? this.sales.takeJump() ?? this.buy.takeJump() ?? this.sk.takeJump() ?? this.sn.takeJump() ?? this.cu.takeJump() ?? this.gv.takeJump() ?? this.vr.takeJump() ?? this.gp.takeJump() ?? this.mk.takeJump() ?? this.gc.takeJump() ?? this.bf.takeJump() ?? this.cd.takeJump() ?? this.ei.takeJump() ?? this.bn.takeJump() ?? this.wh.takeJump() ?? this.sc.takeJump() ?? this.exp.takeJump() ?? this.com.takeJump() ?? this.rev.takeJump() ?? this.cs.takeJump() ?? this.sd.takeJump() ?? this.fa.takeJump() ?? this.co.takeJump() ?? this.fc.takeJump() ?? this.pt.takeJump() ?? this.bd.takeJump() ?? this.cf.takeJump() ?? this.ts.takeJump(); }
 
