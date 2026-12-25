@@ -261,7 +261,7 @@ def language_packs(emulator):
         helpreg = json.load(f)
     level = helpreg["offline"]["pages"].get(emulator)
     if level:                                                        # LynkFAQ's public articles, built into the pages the register names
-        want = {f"hp_a_{a['id']}_{x}" for a in helpreg["articles"] if a["audience"] == "everyone" and (level != "safety" or a["topic"] == "safety") for x in ["t", "s"] + ([f"b{i + 1}" for i in range(a["body"])] if level != "short" else [])}
+        want = {f"hp_a_{a['id']}_{x}" for a in helpreg["articles"] if a["audience"] == "everyone" and (level != "safety" or a["topic"] == "safety") for x in ["t", "s"] + (["w"] if level == "full" else []) + ([f"b{i + 1}" for i in range(a["body"])] if level != "short" else [])}
         arts = _packs(os.path.join(ROOT, helpreg["articles_from"]))
         own = {lang: {**own[lang], "texts": {**{k: x for k, x in arts[lang]["texts"].items() if k in want}, **own[lang]["texts"]}} for lang in own}
     if imports_part(emulator, "explain.ts"):                          # the device's help opens "Working without internet" in place (build section 6)

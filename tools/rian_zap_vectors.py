@@ -16,10 +16,10 @@ ASKED = {"en": ["how much does LynkPOS cost", "LynkPOS price", "does lynkomni ke
 
 def pack(lang):
     """The signed pack's answers, and the questions whose answers need signing in, ready for Zap."""
-    e = [{"id": x["id"], "qs": [x["q"]], "a": x["a"], "source": x["source"]} for x in K.build("vectors", lang)["entries"]]
+    e = [{"id": x["id"], "qs": [x["q"]] + x.get("also", []), "a": x["a"], "source": x["source"]} for x in K.build("vectors", lang)["entries"]]
     reg = K._words_json("catalog", "help.v1.json")
     w = K._words(reg["articles_from"][len("web/"):], lang)
-    return e + [{"id": f"help-{a['id']}", "qs": [w[f"hp_a_{a['id']}_t"]], "a": None, "source": "catalog/help.v1.json"} for a in reg["articles"] if a["audience"] != "everyone"]
+    return e + [{"id": f"help-{a['id']}", "qs": [w[f"hp_a_{a['id']}_t"]] + K.also(w, f"hp_a_{a['id']}_"), "a": None, "source": "catalog/help.v1.json"} for a in reg["articles"] if a["audience"] != "everyone"]
 
 
 def files():

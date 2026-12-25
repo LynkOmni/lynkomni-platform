@@ -49,7 +49,7 @@ export function answer(topic: string, a: { signed_in?: boolean; fresh_check?: bo
 }
 
 // ---------------------------------------------------------------- offline layer 1: the knowledge pack
-export interface Entry { id: string; topic: string; q: string; a: string; source: string }
+export interface Entry { id: string; topic: string; q: string; also?: string[]; a: string; source: string }
 const fillIn = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? `{${k}}`);
 const title = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 /** The pack's entries in one language, from that language's shell words (and the names words when the page carries them): the same entries, in the same order, as the Python pack. */
@@ -82,20 +82,20 @@ export function buildPack(w: Record<string, string>): Entry[] {
   }
   for (const s of KP_STATES) out.push({ id: `state-${s}`, topic: "status_word", q: fillIn(w["kp_state_q"] ?? "", { state: w[`st_${s}`] ?? s }), a: w[`kp_state_${s}`] ?? "", source: "the five user states" });
   // every help article anyone may read (LynkFAQ), when the page carries their words (catalog/help.v1.json offline.pages)
-  for (const a of helpArticles(w)) out.push({ id: `help-${a.id}`, topic: "how_to", q: a.q, a: a.a, source: "catalog/help.v1.json" });
+  for (const a of helpArticles(w)) out.push({ id: `help-${a.id}`, topic: "how_to", q: a.q, ...(a.also.length ? { also: a.also } : {}), a: a.a, source: "catalog/help.v1.json" });
   return out;
 }
 /** The public help articles these words carry, facts filled: the title, the short answer, and the whole answer. */
-export function helpArticles(w: Record<string, string>): { id: string; q: string; short: string; a: string }[] {
+export function helpArticles(w: Record<string, string>): { id: string; q: string; also: string[]; short: string; a: string }[] {
   return KP_HELP.filter(([id]) => w[`hp_a_${id}_t`]).map(([id, body]) => {
     const said = ["t", "s", ...Array.from({ length: body }, (_, i) => `b${i + 1}`)].map((x) => (w[`hp_a_${id}_${x}`] ?? "").replaceAll("{fact:languages}", String(LANGS.length)));
-    return { id, q: said[0]!, short: said[1]!, a: said.slice(1).filter(Boolean).join(" ") };
+    return { id, q: said[0]!, also: (w[`hp_a_${id}_w`] ?? "").split(" / ").filter(Boolean), short: said[1]!, a: said.slice(1).filter(Boolean).join(" ") };
   });
 }
 let kpMade: { pack: Entry[]; index: RzIndex } | null = null;
 /** The answers for a question, found by LynkRian Zap: the one that surely fits, a few to choose from, or none rather than a wrong one. */
 export function lookup(pack: Entry[], query: string): Entry[] {
-  if (kpMade?.pack !== pack) kpMade = { pack, index: rzIndex(pack.map((e) => ({ id: e.id, qs: [e.q], a: e.a, source: e.source }))) };
+  if (kpMade?.pack !== pack) kpMade = { pack, index: rzIndex(pack.map((e) => ({ id: e.id, qs: [e.q, ...(e.also ?? [])], a: e.a, source: e.source }))) };
   return rzMatch(kpMade.index, query).ids.map((id) => pack.find((e) => e.id === id)!);
 }
 

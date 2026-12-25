@@ -51,8 +51,13 @@ def articles(lang):
         said = [w[k + x].replace("{fact:languages}", str(len(LANGS))) for x in ["t", "s"] + [f"b{i + 1}" for i in range(a["body"])]]
         if any("{fact:" in x for x in said):
             raise ValueError(f"{a['id']}: a fact the pack does not know")
-        out.append({"id": a["id"], "q": said[0], "short": said[1], "a": " ".join(said[1:])})
+        out.append({"id": a["id"], "q": said[0], "also": also(w, k), "short": said[1], "a": " ".join(said[1:])})
     return out
+
+
+def also(w, k):
+    """Other ways people ask for the same article (hp_a_<id>_w, between slashes); none while a language has no words for them yet."""
+    return [x.strip() for x in w.get(k + "w", "").split(" / ") if x.strip()]
 
 
 def _words_json(*p):
@@ -100,7 +105,7 @@ def build(built_on, lang="en"):
         entries.append({"id": f"state-{state}", "topic": "status_word", "q": w["kp_state_q"].format(state=w[f"st_{state}"]),
                         "a": w[f"kp_state_{state}"], "source": "the five user states"})
     for a in articles(lang):
-        entries.append({"id": f"help-{a['id']}", "topic": "how_to", "q": a["q"], "a": a["a"], "source": "catalog/help.v1.json"})
+        entries.append({"id": f"help-{a['id']}", "topic": "how_to", "q": a["q"], **({"also": a["also"]} if a["also"] else {}), "a": a["a"], "source": "catalog/help.v1.json"})
     body = {"version": 1, "lang": lang, "built_on": built_on, "entries": entries}
     return {**body, "digest": hashlib.sha256(_canon(body)).hexdigest()}
 
@@ -121,7 +126,7 @@ def lookup(pack, query):
     """The answers for a question, found by LynkRian Zap (core/rian_zap.py): the one that surely fits, a few to choose from, or none
     rather than a wrong one."""
     by = {e["id"]: e for e in pack["entries"]}
-    found = Z.match(Z.index([{"id": e["id"], "qs": [e["q"]], "a": e["a"], "source": e["source"]} for e in pack["entries"]]), query)
+    found = Z.match(Z.index([{"id": e["id"], "qs": [e["q"]] + e.get("also", []), "a": e["a"], "source": e["source"]} for e in pack["entries"]]), query)
     return [by[i] for i in found["ids"]]
 
 
