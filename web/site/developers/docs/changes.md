@@ -1,5 +1,12 @@
 # What changed
 
+## 2026-12-25
+
+| New |
+|---|
+| property:tracking.events |
+| property:tracking.read |
+
 ## 2026-12-24
 
 The first version of these pages.
