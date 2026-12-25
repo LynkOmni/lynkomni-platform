@@ -25,7 +25,7 @@ curl -X POST "https://api.lynkomni.com/v1/translation/texts" \
 | Field | Type | Optional |
 |---|---|---|
 | to | text | No |
-| from | text | Yes |
+| source | text | Yes |
 | texts | list | No |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md

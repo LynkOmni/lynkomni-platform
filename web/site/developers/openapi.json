@@ -7455,7 +7455,7 @@
     "security": [
      {
       "key": [
-       "assistant:assist.draft"
+       "assistant:assist.ask"
       ]
      }
     ],
@@ -7493,17 +7493,20 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "question": {
+          "type": "string",
+          "enum": [
+           "week",
+           "owed",
+           "due_soon"
+          ]
+         }
+        },
+        "required": [
+         "question"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -7525,33 +7528,34 @@
     }
    }
   },
-  "/v1/assistant/assist/{record}": {
-   "patch": {
-    "operationId": "assistant_assist_change",
+  "/v1/assistant/drafts": {
+   "post": {
+    "operationId": "assistant_drafts_make",
     "tags": [
      "LynkAssist"
     ],
     "security": [
      {
       "key": [
-       "assistant:assist.draft"
+       "assistant:drafts.write"
       ]
      }
     ],
     "parameters": [
      {
-      "name": "record",
-      "in": "path",
-      "required": true,
+      "name": "business",
+      "in": "query",
       "schema": {
        "type": "string"
       }
      },
      {
-      "name": "business",
-      "in": "query",
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": true,
       "schema": {
-       "type": "string"
+       "type": "string",
+       "maxLength": 200
       }
      },
      {
@@ -7571,17 +7575,18 @@
       "application/json": {
        "schema": {
         "type": "object",
-        "minProperties": 1,
-        "maxProperties": 40,
-        "additionalProperties": {
-         "type": [
-          "string",
-          "integer",
-          "boolean",
-          "null"
-         ],
-         "description": "Money is a whole number in the smallest unit of its currency."
-        }
+        "properties": {
+         "invoice": {
+          "type": "string"
+         },
+         "instalments": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "invoice"
+        ],
+        "additionalProperties": false
        }
       }
      }
@@ -17430,7 +17435,7 @@
          "to": {
           "type": "string"
          },
-         "from": {
+         "source": {
           "type": "string"
          },
          "texts": {

@@ -134,7 +134,12 @@ def product_says(f):
     return "a product has a name of 1 to 120 characters" if not str(f["name"]).strip() or len(f["name"]) > 120 else "a price is nothing or more" if not 0 <= f["price"] <= 10**15 else "a barcode has 4 to 32 letters, digits and dashes" if not code("barcode", 32, 4) else "a sku has 1 to 32 letters, digits, dashes, dots and underscores" if not code("sku", 32, 1, "._") else None
 def _held(place, product, now): return sum(x["fields"]["quantity_thousandths"] for x in place["records"] if x["kind"] == "stock.holds" and x["fields"]["product"] == product and _hold(place, x, now)["state"] == "held")
 ORDER_WAYS = CHOICES["pos:orders.write way"]
+KIT_WORDS = {"from", "class", "def", "import", "global", "return", "lambda", "pass", "raise", "yield", "with", "is", "in", "not", "and", "or", "if", "else", "for", "while", "try", "except", "del", "as", "async", "await", "break", "continue", "None", "True", "False"}          # Python's own words: a field of the kits' typed records never has one
 ASKED_PARTS = {"week": [["sales", "lynkpos", True], ["payments", "lynkinv", False], ["owed", "lynkinv", True], ["bills", "lynkacc", False]], "owed": [["owed", "lynkinv", True], ["overdue", "lynkinv", True]], "due_soon": [["due_today", "lynkinv", False], ["bills", "lynkacc", False], ["drafts", "lynkflow", False]]}      # the parts of services/assist_connect.py KINDS
+def instalments_say(n): return None if n is None or 2 <= n <= 12 else "a plan has 2 to 12 instalments"
+def in_parts(owed, n):
+    """An even split that adds up exactly: the first ones take what is left over."""
+    a, b = divmod(owed, n); return [{"number": i + 1, "amount_minor": a + (i < b)} for i in range(n)]
 def reachable(c): return "@" in c or sum(x.isdigit() for x in c) >= 6
 def order_says(channel, ref, lines):
     """Why an order from another channel cannot be taken, or None. For real and practice alike."""
@@ -142,11 +147,16 @@ def order_says(channel, ref, lines):
 LANGUAGES = sorted(json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "design", "fonts", "scripts.v1.json"), encoding="utf-8"))["languages"])
 def texts_say(b):
     """Why these texts cannot be translated, or None: LynkOmni's own languages, at most 100 texts and 20,000 characters at once."""
-    return "from and to are LynkOmni's languages, such as en or fr" if b["to"] not in LANGUAGES or (b.get("from") or "en") not in LANGUAGES else "from and to are two different languages" if b["to"] == (b.get("from") or "en") else "1 to 100 texts, 20,000 characters together" if not 0 < len(b["texts"]) <= 100 or not all(isinstance(x, str) and x.strip() for x in b["texts"]) or sum(map(len, b["texts"])) > 20_000 else None
+    return "source and to are LynkOmni's languages, such as en or fr" if b["to"] not in LANGUAGES or (b.get("source") or "en") not in LANGUAGES else "source and to are two different languages" if b["to"] == (b.get("source") or "en") else "1 to 100 texts, 20,000 characters together" if not 0 < len(b["texts"]) <= 100 or not all(isinstance(x, str) and x.strip() for x in b["texts"]) or sum(map(len, b["texts"])) > 20_000 else None
 def choices_say(l): return None if all(isinstance(x, str) and x.strip() for x in l) and len(set(l)) == len(l) and len(l) >= 2 else "at least two different choices"
 def refused(place, scope, body, id_=None):
     """What a real service would refuse although every field is right, in its own words, or None: (404 or 422, why)."""
     r = lambda kind, i: next((x for x in place["records"] if x["kind"] == kind and x["id"] == i), None)
+    if scope == "assistant:drafts.write":
+        v = next((x for x in place["records"] if x["kind"] == "invoicing.invoices" and x["id"] == body["invoice"]), None)
+        if v is None: return 404, "there is no such invoice"
+        if instalments_say(body.get("instalments")): return 422, instalments_say(body["instalments"])
+        if shown(place, v, v["at"])["owed_minor"] <= 0: return 422, "nothing is owed on this invoice"
     if scope == "invoicing:credit_notes.write":
         v = r("invoicing.invoices", body["invoice"])
         if not v: return 404, "there is no such invoice"
@@ -249,8 +259,9 @@ def answer(place, scope, r, now):
     if scope == "checkout:paylinks.write": x = shown(place, r, now); return {**x, "url": f"https://pay.lynkomni.com/link#practice-{r['id']}"} if len(r["history"]) == 1 else x
     if scope == "projects:projects.write":
         one = len(r["history"]) == 1; return {**shown(place, r, now), "added": None if one else len(re.findall(r"BEGIN:V(?:TODO|EVENT)", r["fields"]["calendar"])), "already": None if one else 0, "unused": None if one else 0}
-    if scope == "translation:texts.write": f = r["fields"]; return {"from": f.get("from") or "en", "to": f["to"], "texts": [{"text": f"[{f['to']}] {x}", "translated": True, "why": None} for x in f["texts"]], "characters": sum(map(len, f["texts"]))}
+    if scope == "translation:texts.write": f = r["fields"]; return {"source": f.get("source") or "en", "to": f["to"], "texts": [{"text": f"[{f['to']}] {x}", "translated": True, "why": None} for x in f["texts"]], "characters": sum(map(len, f["texts"]))}
     if scope == "assistant:assist.ask": return {"question": r["fields"]["question"], "parts": [{"part": k, "count": 0, **({"total_minor": 0} if money else {}), "source": src} for k, src, money in ASKED_PARTS[r["fields"]["question"]]], "left_out": [], "label": "from the records"}
+    if scope == "assistant:drafts.write": o = shown(place, next(x for x in place["records"] if x["id"] == r["fields"]["invoice"]), r["at"])["owed_minor"]; return {"invoice": r["fields"]["invoice"], "owed_minor": o, "instalments": in_parts(o, r["fields"].get("instalments") or 3), "state": "suggestion"}
     if scope == "survey:surveys.write": return {"survey": "practice", "code": f"PRACTICE-{r['id']}"}
     if scope == "check:codes.write": return {**shown(place, r, now), "code": f"PRACTICE-{r['id']}" if len(r["history"]) == 1 else None}
     if scope == "chat:messages.write":
@@ -263,4 +274,8 @@ def answer(place, scope, r, now):
 def problems():
     out = [f"sample {k}: {w}" for k, x in F["samples"].items() for w in wrong(k.split(" ")[0], x, k.endswith(" change")) or ()] + [f"{k}: no sample" for p, more in (("takes", ""), ("changes", " change")) for k in F[p] if k + more not in F["samples"]] + [f"{k}: no such permission" for part in ("gives", "takes", "changes", "answers") for k in F[part] if not D.known_scope(k)]
     out += [f"{k}: {t} is no type" for part in ("gives", "takes", "changes", "answers", "inside") for k, f in F[part].items() for t in f.values() if t.rstrip("?") not in {**IS, "time": 1}]
+    out += [f"{k}: {n} is a word of a kit's language" for part in ("gives", "takes", "changes", "answers", "inside") for k, f in F[part].items() for n in f if n in KIT_WORDS]
+    seen = {}
+    for k in [x for x in F["takes"]]: seen.setdefault(k.rsplit(".", 1)[0], []).append(k)
+    out += [f"{' and '.join(v)} share one address" for v in seen.values() if len(v) > 1]
     return out + [f"{k}: nothing to choose from" for k, v in CHOICES.items() if not v or not any(k.rsplit(" ", 1)[1] in F[p].get(k.rsplit(" ", 1)[0], {}) for p in ("takes", "changes", "inside"))]

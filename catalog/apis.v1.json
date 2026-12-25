@@ -268,7 +268,7 @@
    "build_section": 11,
    "scopes": [
     "assist.ask",
-    "assist.draft"
+    "drafts.write"
    ],
    "own_account": true
   },

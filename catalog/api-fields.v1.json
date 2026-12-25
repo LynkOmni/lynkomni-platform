@@ -75,8 +75,9 @@
   "documents:documents.write": {"wanted": "text", "due_day": "day", "record_kind": "text?", "record": "text?"},
   "pos:catalog.write": {"name": "text", "price_minor": "money", "unit": "text?", "barcode": "text?", "sku": "text?", "tracks_stock": "yesno?"},
   "pos:orders.write": {"channel": "text", "number": "text", "way": "text", "paid": "text", "lines": "list"},
-  "translation:texts.write": {"to": "text", "from": "text?", "texts": "list"},
+  "translation:texts.write": {"to": "text", "source": "text?", "texts": "list"},
   "assistant:assist.ask": {"question": "text"},
+  "assistant:drafts.write": {"invoice": "text", "instalments": "whole?"},
   "survey:surveys.write": {"contact": "text"},
   "stock:holds.write": {"product": "text", "quantity_thousandths": "whole", "order": "text"},
   "queue:tickets.write": {"place": "text", "section": "text", "contact": "text", "language": "text?"},
@@ -100,7 +101,8 @@
   "documents:documents.write": {"state": "text"}
  },
  "answers": {
-  "translation:texts.write": {"from": "text", "to": "text", "texts": "list", "characters": "whole"},
+  "translation:texts.write": {"source": "text", "to": "text", "texts": "list", "characters": "whole"},
+  "assistant:drafts.write": {"invoice": "text", "owed_minor": "money", "instalments": "list", "state": "text"},
   "assistant:assist.ask": {"question": "text", "parts": "list", "left_out": "list", "label": "text"},
   "survey:surveys.write": {"survey": "text", "code": "text"},
   "invoicing:credit_notes.write": {"id": "text", "invoice": "text", "owed_minor": "money"},
@@ -184,6 +186,7 @@
   "pos:orders.write change": {"state": "cancelled"},
   "translation:texts.write": {"to": "fr", "texts": ["Your order is ready."]},
   "assistant:assist.ask": {"question": "week"},
+  "assistant:drafts.write": {"invoice": "sample-7", "instalments": 3},
   "survey:surveys.write": {"contact": "person@example.com"},
   "stock:holds.write": {"product": "sample-1", "quantity_thousandths": 2000, "order": "web-1001"},
   "stock:holds.write change": {"state": "released"},

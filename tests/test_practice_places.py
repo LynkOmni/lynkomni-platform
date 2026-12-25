@@ -126,7 +126,7 @@ class Places(unittest.TestCase):
                 self.assertEqual(a["status"], p["status"], (scope, b, a["body"], p["body"]))
                 if a["status"] == 200: self.assertEqual(kind(a["body"]), kind(p["body"]), scope)
                 else: self.assertEqual((a["body"]["error"]["code"], a["body"]["error"].get("fields")), (p["body"]["error"]["code"], p["body"]["error"].get("fields")), (scope, b))
-        self.assertEqual(compared, 280)
+        self.assertEqual(compared, 290)
         for at, scope in enumerate(F.F["gives"]):
             r = d.call(key, scope, "", "GET", f"/v1/{scope.replace(':', '/').rsplit('.', 1)[0]}", now=T + 500 + at)["body"]["records"] if scope.split(":")[1] in real.d._app(real.app)["scopes"] or scope in real.scopes else []
             for x in r: self.assertEqual(set(x), set(F.F["gives"][scope]), scope)

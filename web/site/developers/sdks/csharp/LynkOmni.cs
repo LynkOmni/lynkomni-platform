@@ -45,7 +45,7 @@ public sealed class ChatApi { public Records Conversations { get; } public Recor
 public sealed class PaymentsApi { public Records Payments { get; } public Records Refunds { get; } internal PaymentsApi(LynkOmniClient k) { Payments = new(k, "payments", "payments", "lgmc"); Refunds = new(k, "payments", "refunds", "mc"); } }
 public sealed class RecoveryApi { public Records Retries { get; } internal RecoveryApi(LynkOmniClient k) { Retries = new(k, "recovery", "retries", "lgmc"); } }
 public sealed class CheckoutApi { public Records Paylinks { get; } internal CheckoutApi(LynkOmniClient k) { Paylinks = new(k, "checkout", "paylinks", "lgmc"); } }
-public sealed class AssistantApi { public Records Assist { get; } internal AssistantApi(LynkOmniClient k) { Assist = new(k, "assistant", "assist", "mc"); } }
+public sealed class AssistantApi { public Records Assist { get; } public Records Drafts { get; } internal AssistantApi(LynkOmniClient k) { Assist = new(k, "assistant", "assist", "m"); Drafts = new(k, "assistant", "drafts", "m"); } }
 public sealed class CardsApi { public Records Cards { get; } public Records Limits { get; } public Records Statements { get; } internal CardsApi(LynkOmniClient k) { Cards = new(k, "cards", "cards", "mc"); Limits = new(k, "cards", "limits", "mc"); Statements = new(k, "cards", "statements", "lg"); } }
 public sealed class DeveloperApi { public Records Apps { get; } internal DeveloperApi(LynkOmniClient k) { Apps = new(k, "developer", "apps", "lgmc"); } }
 public sealed class BookingsApi { public Records Availability { get; } public Records Bookings { get; } internal BookingsApi(LynkOmniClient k) { Availability = new(k, "bookings", "availability", "lg"); Bookings = new(k, "bookings", "bookings", "mc"); } }

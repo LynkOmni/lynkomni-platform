@@ -104,6 +104,8 @@ class Platform(_Base):
         s.notifier = Notifier()                               # the one message engine (catalog/messages.v1.json)
         s.notifier.on_state = lambda line, state, channel: s.c.store.append(line["business"] or line["person"], "server", "notification.state",
                                                                             {"nid": line["nid"], "kind": line["kind"], "state": state, "channel": channel})
+        from services.notify_settings import Settings as NotifySettings
+        s.notify_settings = NotifySettings(s.notifier)        # each person's own choices, asked by every message
         s.attendance = Attendance(s.cloud, s, s.notifier, SandboxPeopleMessages())   # LynkAttend in full (build section 3B)
         from people.queue import Queue
         s.queue = Queue(s.cloud, s, s.notifier, SandboxPeopleMessages())             # LynkQueue in full (build section 3B)
@@ -167,6 +169,9 @@ class Platform(_Base):
         from services.map_cloud import MapCloud, register as register_map_7b
         s.map_cloud = MapCloud(s)                             # LynkMap in the cloud and its automations (MAP, section 7B)
         register_map_7b(s.flow, s)
+        from services.message_care import MessageCare, register as register_messages_13
+        s.message_care = MessageCare(s)                       # what keeps messages arriving: one door, emails that come back, leaving the news, the providers' reports (71.7; section 13)
+        register_messages_13(s.flow, s)
         from services.site_automations import register as register_site_5
         register_site_5(s.flow, s)                            # the website's plan finder and sales questions (build section 5)
         from services.public_check import FakeReports, register as register_check_5

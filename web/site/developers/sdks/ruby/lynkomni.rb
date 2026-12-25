@@ -34,7 +34,7 @@ module LynkOmni
     "payments" => { "payments" => "lgmc", "refunds" => "mc" }.freeze,
     "recovery" => { "retries" => "lgmc" }.freeze,
     "checkout" => { "paylinks" => "lgmc" }.freeze,
-    "assistant" => { "assist" => "mc" }.freeze,
+    "assistant" => { "assist" => "m", "drafts" => "m" }.freeze,
     "cards" => { "cards" => "mc", "limits" => "mc", "statements" => "lg" }.freeze,
     "developer" => { "apps" => "lgmc" }.freeze,
     "bookings" => { "availability" => "lg", "bookings" => "mc" }.freeze,

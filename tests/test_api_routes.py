@@ -131,6 +131,10 @@ class Answers(Base):
 
 class Full(Base):
     biz = "0190a000-0000-7000-8000-0000000000a1"
+    def test_a_payment_plan_is_only_a_suggestion_and_adds_up(self):
+        i = self.ok("invoicing:invoices.write", "POST", body={"customer": "c1", "lines": [{"quantity_thousandths": 1000, "unit_minor": 1000}]})["id"]; r = self.ok("assistant:drafts.write", "POST", body={"invoice": i})
+        self.assertEqual(([x["amount_minor"] for x in r["instalments"]], r["owed_minor"], r["state"]), ([394, 393, 393], 1180, "suggestion")); self.assertEqual(self.ok("invoicing:invoices.read", tail=f"/{i}")["owed_minor"], 1180)      # 1,000 and 18%, in three
+        self.p.invoicing.record_payment("m1", i, "cash", 1180); self.assertEqual(self.ask("assistant:drafts.write", "POST", body={"invoice": i})[0], 422); self.assertEqual(self.ask("assistant:drafts.write", "POST", body={"invoice": "x"})[0], 404)
     def test_payments_and_a_survey_from_outside(self):
         a = lambda t, x: self.p.c.store.append(self.biz, "till", t, x); a("PaymentRecorded", {"payment_id": "y1", "sale_id": "s1", "method": "card", "amount": 900, "status": "pending_confirmation", "currency": "RWF"}); self.assertEqual(self.ok("payments:payments.read")["records"][0]["state"], "pending_confirmation")
         a("PaymentStatusChanged", {"payment_id": "y1", "from_status": "pending_confirmation", "to_status": "confirmed", "source": "provider_callback"}); self.assertEqual(self.ok("payments:payments.read", tail="/y1")["state"], "confirmed"); self.assertEqual(self.ok("payments:payments.read", tail="?state=failed")["records"], [])

@@ -549,10 +549,13 @@ class PosOrdersNew(TypedDict):
     lines: list[PosOrdersLinesNew]
 class TranslationTextsNew(TypedDict):
     to: str
-    from: NotRequired[str | None]
+    source: NotRequired[str | None]
     texts: list[Any]
 class AssistantAssistNew(TypedDict):
     question: Literal["week", "owed", "due_soon"]
+class AssistantDraftsNew(TypedDict):
+    invoice: str
+    instalments: NotRequired[int | None]
 class SurveySurveysNew(TypedDict):
     contact: str
 class StockHoldsNew(TypedDict):
@@ -807,9 +810,11 @@ class _Checkout:
     paylinks: _CheckoutPaylinks
 class _AssistantAssist:
     def make(self, fields: AssistantAssistNew, repeat_key: str | None = None) -> dict[str, Any]: ...
-    def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
+class _AssistantDrafts:
+    def make(self, fields: AssistantDraftsNew, repeat_key: str | None = None) -> dict[str, Any]: ...
 class _Assistant:
     assist: _AssistantAssist
+    drafts: _AssistantDrafts
 class _CardsCards:
     def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
     def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...

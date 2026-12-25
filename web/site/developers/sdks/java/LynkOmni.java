@@ -59,7 +59,7 @@ public final class LynkOmni {
   public final RecoveryApi recovery = new RecoveryApi();
   public final class CheckoutApi { public final Records paylinks = new Records("checkout", "paylinks", "lgmc"); }
   public final CheckoutApi checkout = new CheckoutApi();
-  public final class AssistantApi { public final Records assist = new Records("assistant", "assist", "mc"); }
+  public final class AssistantApi { public final Records assist = new Records("assistant", "assist", "m"); public final Records drafts = new Records("assistant", "drafts", "m"); }
   public final AssistantApi assistant = new AssistantApi();
   public final class CardsApi { public final Records cards = new Records("cards", "cards", "mc"); public final Records limits = new Records("cards", "limits", "mc"); public final Records statements = new Records("cards", "statements", "lg"); }
   public final CardsApi cards = new CardsApi();

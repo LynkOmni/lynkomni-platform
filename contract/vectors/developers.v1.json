@@ -201,7 +201,7 @@
   "checkout:tracking.read": false,
   "checkout:tracking.events": false,
   "assistant:assist.ask": true,
-  "assistant:assist.draft": true,
+  "assistant:drafts.write": true,
   "cards:cards.freeze_request": true,
   "cards:limits.write": true,
   "cards:statements.read": false,
@@ -601,7 +601,7 @@
    "checkout:tracking.read": null,
    "checkout:tracking.events": null,
    "assistant:assist.ask": "assistant.assist",
-   "assistant:assist.draft": "assistant.assist",
+   "assistant:drafts.write": "assistant.drafts",
    "cards:cards.freeze_request": "cards.cards",
    "cards:limits.write": "cards.limits",
    "cards:statements.read": "cards.statements",
@@ -4012,6 +4012,17 @@
    },
    {
     "args": [
+     "assistant:drafts.write",
+     {
+      "invoice": "sample-7",
+      "instalments": 3
+     },
+     false
+    ],
+    "expect": []
+   },
+   {
+    "args": [
      "survey:surveys.write",
      {
       "contact": "person@example.com"
@@ -4824,7 +4835,7 @@
      ]
     },
     "answer": {
-     "from": "en",
+     "source": "en",
      "to": "fr",
      "texts": [
       {
@@ -4872,13 +4883,39 @@
     }
    },
    {
+    "scope": "assistant:drafts.write",
+    "body": {
+     "invoice": "sample-7",
+     "instalments": 3
+    },
+    "answer": {
+     "invoice": "sample-7",
+     "owed_minor": 8500,
+     "instalments": [
+      {
+       "number": 1,
+       "amount_minor": 2834
+      },
+      {
+       "number": 2,
+       "amount_minor": 2833
+      },
+      {
+       "number": 3,
+       "amount_minor": 2833
+      }
+     ],
+     "state": "suggestion"
+    }
+   },
+   {
     "scope": "survey:surveys.write",
     "body": {
      "contact": "person@example.com"
     },
     "answer": {
      "survey": "practice",
-     "code": "PRACTICE-sample-37"
+     "code": "PRACTICE-sample-38"
     }
    },
    {
@@ -4889,7 +4926,7 @@
      "order": "web-1001"
     },
     "answer": {
-     "id": "sample-38",
+     "id": "sample-39",
      "product": "sample-1",
      "quantity_thousandths": 2000,
      "order": "web-1001",
@@ -4905,7 +4942,7 @@
      "contact": "person@example.com"
     },
     "answer": {
-     "id": "sample-39",
+     "id": "sample-40",
      "number": "",
      "section": "GEN",
      "state": "asked",
@@ -4925,7 +4962,7 @@
      ]
     },
     "answer": {
-     "id": "sample-40",
+     "id": "sample-41",
      "kind": "resolution",
      "state": "set_up"
     }
@@ -4958,7 +4995,7 @@
      "due_days": 7
     },
     "answer": {
-     "id": "sample-41",
+     "id": "sample-42",
      "number": "P3",
      "customer": "sample-4",
      "state": "issued",
@@ -5059,7 +5096,7 @@
      "kind": "donation"
     },
     "answer": {
-     "id": "sample-42",
+     "id": "sample-43",
      "kind": "donation",
      "currency": "KES",
      "total_minor": null,
@@ -5068,7 +5105,7 @@
      "made_at": 1800000060,
      "ends_at": 1802592060,
      "ref": null,
-     "url": "https://pay.lynkomni.com/link#practice-sample-42"
+     "url": "https://pay.lynkomni.com/link#practice-sample-43"
     }
    },
    {
@@ -5119,7 +5156,7 @@
      "currency": "KES"
     },
     "answer": {
-     "id": "sample-43",
+     "id": "sample-44",
      "kind": "delivery",
      "name": "Town centre",
      "points": [
@@ -5281,7 +5318,7 @@
      "currency": "KES"
     },
     "answer": {
-     "id": "sample-44",
+     "id": "sample-45",
      "kind": "delivery",
      "name": "Town centre",
      "points": [
@@ -5459,7 +5496,7 @@
      "currency": null
     },
     "answer": {
-     "id": "sample-45",
+     "id": "sample-46",
      "kind": "no_go",
      "name": "Town centre",
      "points": [
@@ -5575,7 +5612,7 @@
      "currency": "KES"
     },
     "answer": {
-     "id": "sample-46",
+     "id": "sample-47",
      "kind": "delivery",
      "name": "Town centre",
      "points": [
@@ -5628,7 +5665,7 @@
      "public": true
     },
     "answer": {
-     "id": "sample-47",
+     "id": "sample-48",
      "kind": "shop",
      "name": "Corner shop",
      "latitude_udeg": -1286389,
@@ -5664,7 +5701,7 @@
      "public": true
     },
     "answer": {
-     "id": "sample-48",
+     "id": "sample-49",
      "kind": "shop",
      "name": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
      "latitude_udeg": -1286389,
@@ -5680,12 +5717,12 @@
      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
     },
     "answer": {
-     "id": "sample-49",
+     "id": "sample-50",
      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
      "issuer": "@practice",
      "state": "valid",
      "made_at": 1800000060,
-     "code": "PRACTICE-sample-49"
+     "code": "PRACTICE-sample-50"
     }
    },
    {
@@ -5724,8 +5761,8 @@
      "weight_g": 5
     },
     "answer": {
-     "id": "sample-50",
-     "goods": "https://shop.lynkomni.com/track/practice-sample-50",
+     "id": "sample-51",
+     "goods": "https://shop.lynkomni.com/track/practice-sample-51",
      "state": "created",
      "check": "passed",
      "why": [],
@@ -5764,8 +5801,8 @@
      "cold_high_tenths": 80
     },
     "answer": {
-     "id": "sample-51",
-     "goods": "https://shop.lynkomni.com/track/practice-sample-51",
+     "id": "sample-52",
+     "goods": "https://shop.lynkomni.com/track/practice-sample-52",
      "state": "created",
      "check": "passed",
      "why": [],
@@ -5810,7 +5847,7 @@
      "barcode": "5901234123457"
     },
     "answer": {
-     "id": "sample-52",
+     "id": "sample-53",
      "name": "Sample coffee 250 g",
      "text": null,
      "category": "pantry",
@@ -5900,7 +5937,7 @@
      ]
     },
     "answer": {
-     "id": "sample-53",
+     "id": "sample-54",
      "name": "Sample coffee 250 g",
      "text": null,
      "category": "pantry",
@@ -6032,7 +6069,7 @@
      ]
     },
     "answer": {
-     "id": "sample-54",
+     "id": "sample-55",
      "kind": "resolution",
      "state": "set_up"
     }
@@ -6082,7 +6119,7 @@
      "language": "fr"
     },
     "answer": {
-     "id": "sample-55",
+     "id": "sample-56",
      "number": "",
      "section": "GEN",
      "state": "asked",
@@ -6162,7 +6199,7 @@
      "barcode": "5000-A"
     },
     "answer": {
-     "id": "sample-56",
+     "id": "sample-57",
      "name": "Sample rice 1 kg",
      "unit": "pack",
      "price_minor": 1800,
@@ -6210,7 +6247,7 @@
      "sku": "A.1_b"
     },
     "answer": {
-     "id": "sample-57",
+     "id": "sample-58",
      "name": "Sample rice 1 kg",
      "unit": "pack",
      "price_minor": 1800,
@@ -6231,7 +6268,7 @@
      "unit": "barrel"
     },
     "answer": {
-     "id": "sample-58",
+     "id": "sample-59",
      "name": "Sample rice 1 kg",
      "unit": "barrel",
      "price_minor": 1800,
@@ -6288,7 +6325,7 @@
      "order": "web-1001"
     },
     "answer": {
-     "id": "sample-59",
+     "id": "sample-60",
      "product": "sample-1",
      "quantity_thousandths": 38000,
      "order": "web-1001",
@@ -6349,7 +6386,7 @@
      ]
     },
     "answer": {
-     "id": "sample-60",
+     "id": "sample-61",
      "channel": "Sample Eats",
      "number": "A-2",
      "state": "placed",
@@ -7016,7 +7053,7 @@
      ]
     },
     "answer": {
-     "id": "sample-61",
+     "id": "sample-62",
      "channel": "Sample Eats",
      "number": "A-7",
      "state": "placed",
@@ -7056,7 +7093,7 @@
      ]
     },
     "answer": {
-     "id": "sample-62",
+     "id": "sample-63",
      "channel": "Other",
      "number": "A-1001",
      "state": "placed",
@@ -7090,7 +7127,7 @@
     },
     "refused": [
      422,
-     "from and to are LynkOmni's languages, such as en or fr"
+     "source and to are LynkOmni's languages, such as en or fr"
     ]
    },
    {
@@ -7103,7 +7140,7 @@
     },
     "refused": [
      422,
-     "from and to are two different languages"
+     "source and to are two different languages"
     ]
    },
    {
@@ -7113,11 +7150,11 @@
      "texts": [
       "Your order is ready."
      ],
-     "from": "fr"
+     "source": "fr"
     },
     "refused": [
      422,
-     "from and to are two different languages"
+     "source and to are two different languages"
     ]
    },
    {
@@ -7128,10 +7165,10 @@
       "Habari",
       "Asante 😀"
      ],
-     "from": "sw"
+     "source": "sw"
     },
     "answer": {
-     "from": "sw",
+     "source": "sw",
      "to": "en",
      "texts": [
       {
@@ -7386,6 +7423,105 @@
     }
    },
    {
+    "scope": "assistant:drafts.write",
+    "body": {
+     "invoice": "sample-7"
+    },
+    "answer": {
+     "invoice": "sample-7",
+     "owed_minor": 8500,
+     "instalments": [
+      {
+       "number": 1,
+       "amount_minor": 2834
+      },
+      {
+       "number": 2,
+       "amount_minor": 2833
+      },
+      {
+       "number": 3,
+       "amount_minor": 2833
+      }
+     ],
+     "state": "suggestion"
+    }
+   },
+   {
+    "scope": "assistant:drafts.write",
+    "body": {
+     "invoice": "sample-7",
+     "instalments": 7
+    },
+    "answer": {
+     "invoice": "sample-7",
+     "owed_minor": 8500,
+     "instalments": [
+      {
+       "number": 1,
+       "amount_minor": 1215
+      },
+      {
+       "number": 2,
+       "amount_minor": 1215
+      },
+      {
+       "number": 3,
+       "amount_minor": 1214
+      },
+      {
+       "number": 4,
+       "amount_minor": 1214
+      },
+      {
+       "number": 5,
+       "amount_minor": 1214
+      },
+      {
+       "number": 6,
+       "amount_minor": 1214
+      },
+      {
+       "number": 7,
+       "amount_minor": 1214
+      }
+     ],
+     "state": "suggestion"
+    }
+   },
+   {
+    "scope": "assistant:drafts.write",
+    "body": {
+     "invoice": "sample-7",
+     "instalments": 1
+    },
+    "refused": [
+     422,
+     "a plan has 2 to 12 instalments"
+    ]
+   },
+   {
+    "scope": "assistant:drafts.write",
+    "body": {
+     "invoice": "sample-7",
+     "instalments": 13
+    },
+    "refused": [
+     422,
+     "a plan has 2 to 12 instalments"
+    ]
+   },
+   {
+    "scope": "assistant:drafts.write",
+    "body": {
+     "invoice": "none"
+    },
+    "refused": [
+     404,
+     "there is no such invoice"
+    ]
+   },
+   {
     "scope": "ops:records.write",
     "body": {
      "app": "sample-11",
@@ -7396,7 +7532,7 @@
      }
     },
     "answer": {
-     "id": "sample-65",
+     "id": "sample-68",
      "app": "sample-11",
      "table": "jobs",
      "number": 2,
@@ -7907,13 +8043,14 @@
    },
    null,
    null,
+   null,
    {
-    "id": "sample-37",
+    "id": "sample-38",
     "kind": "",
     "state": ""
    },
    {
-    "id": "sample-38",
+    "id": "sample-39",
     "product": "sample-1",
     "quantity_thousandths": 2000,
     "order": "web-1001",
@@ -7921,7 +8058,7 @@
     "ends_at": 1800000960
    },
    {
-    "id": "sample-39",
+    "id": "sample-40",
     "number": "",
     "section": "GEN",
     "state": "asked",
@@ -7930,12 +8067,12 @@
     "counter": null
    },
    {
-    "id": "sample-40",
+    "id": "sample-41",
     "kind": "resolution",
     "state": "set_up"
    },
    {
-    "id": "sample-41",
+    "id": "sample-42",
     "number": "P3",
     "customer": "sample-4",
     "state": "overdue",
@@ -7950,7 +8087,7 @@
     "due_at": 1800604860
    },
    {
-    "id": "sample-42",
+    "id": "sample-43",
     "kind": "donation",
     "currency": "KES",
     "total_minor": null,
@@ -7961,52 +8098,25 @@
     "ref": null
    },
    {
-    "id": "sample-43",
-    "kind": "delivery",
-    "name": "Town centre",
-    "points": [
-     {
-      "latitude_udeg": 0,
-      "longitude_udeg": 0
-     },
-     {
-      "latitude_udeg": 0,
-      "longitude_udeg": 10
-     },
-     {
-      "latitude_udeg": 10,
-      "longitude_udeg": 10
-     },
-     {
-      "latitude_udeg": 10,
-      "longitude_udeg": 0
-     }
-    ],
-    "price_minor": 20000,
-    "currency": "KES",
-    "state": "on",
-    "version": 1
-   },
-   {
     "id": "sample-44",
     "kind": "delivery",
     "name": "Town centre",
     "points": [
      {
       "latitude_udeg": 0,
-      "longitude_udeg": 179999990
+      "longitude_udeg": 0
      },
      {
       "latitude_udeg": 0,
-      "longitude_udeg": -179999990
+      "longitude_udeg": 10
      },
      {
       "latitude_udeg": 10,
-      "longitude_udeg": -179999990
+      "longitude_udeg": 10
      },
      {
       "latitude_udeg": 10,
-      "longitude_udeg": 179999990
+      "longitude_udeg": 0
      }
     ],
     "price_minor": 20000,
@@ -8016,6 +8126,33 @@
    },
    {
     "id": "sample-45",
+    "kind": "delivery",
+    "name": "Town centre",
+    "points": [
+     {
+      "latitude_udeg": 0,
+      "longitude_udeg": 179999990
+     },
+     {
+      "latitude_udeg": 0,
+      "longitude_udeg": -179999990
+     },
+     {
+      "latitude_udeg": 10,
+      "longitude_udeg": -179999990
+     },
+     {
+      "latitude_udeg": 10,
+      "longitude_udeg": 179999990
+     }
+    ],
+    "price_minor": 20000,
+    "currency": "KES",
+    "state": "on",
+    "version": 1
+   },
+   {
+    "id": "sample-46",
     "kind": "no_go",
     "name": "Town centre",
     "points": [
@@ -8042,7 +8179,7 @@
     "version": 1
    },
    {
-    "id": "sample-46",
+    "id": "sample-47",
     "kind": "delivery",
     "name": "Town centre",
     "points": [
@@ -8069,7 +8206,7 @@
     "version": 1
    },
    {
-    "id": "sample-47",
+    "id": "sample-48",
     "kind": "shop",
     "name": "Corner shop",
     "latitude_udeg": -1286389,
@@ -8079,7 +8216,7 @@
     "version": 1
    },
    {
-    "id": "sample-48",
+    "id": "sample-49",
     "kind": "shop",
     "name": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
     "latitude_udeg": -1286389,
@@ -8089,23 +8226,11 @@
     "version": 1
    },
    {
-    "id": "sample-49",
+    "id": "sample-50",
     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
     "issuer": "@practice",
     "state": "valid",
     "made_at": 1800000060
-   },
-   {
-    "id": "sample-50",
-    "goods": "https://shop.lynkomni.com/track/practice-sample-50",
-    "state": "created",
-    "check": "passed",
-    "why": [],
-    "lines": 1,
-    "holder": "@practice",
-    "known": [],
-    "record": {},
-    "changed_at": 1800000060
    },
    {
     "id": "sample-51",
@@ -8121,6 +8246,18 @@
    },
    {
     "id": "sample-52",
+    "goods": "https://shop.lynkomni.com/track/practice-sample-52",
+    "state": "created",
+    "check": "passed",
+    "why": [],
+    "lines": 1,
+    "holder": "@practice",
+    "known": [],
+    "record": {},
+    "changed_at": 1800000060
+   },
+   {
+    "id": "sample-53",
     "name": "Sample coffee 250 g",
     "text": null,
     "category": "pantry",
@@ -8137,7 +8274,7 @@
     "on_hand_thousandths": 40000
    },
    {
-    "id": "sample-53",
+    "id": "sample-54",
     "name": "Sample coffee 250 g",
     "text": null,
     "category": "pantry",
@@ -8153,12 +8290,12 @@
     "on_hand_thousandths": 40000
    },
    {
-    "id": "sample-54",
+    "id": "sample-55",
     "kind": "resolution",
     "state": "set_up"
    },
    {
-    "id": "sample-55",
+    "id": "sample-56",
     "number": "",
     "section": "GEN",
     "state": "asked",
@@ -8167,7 +8304,7 @@
     "counter": null
    },
    {
-    "id": "sample-56",
+    "id": "sample-57",
     "name": "Sample rice 1 kg",
     "unit": "pack",
     "price_minor": 1800,
@@ -8180,7 +8317,7 @@
     "changed_at": 1800000060
    },
    {
-    "id": "sample-57",
+    "id": "sample-58",
     "name": "Sample rice 1 kg",
     "unit": "pack",
     "price_minor": 1800,
@@ -8193,7 +8330,7 @@
     "changed_at": 1800000060
    },
    {
-    "id": "sample-58",
+    "id": "sample-59",
     "name": "Sample rice 1 kg",
     "unit": "barrel",
     "price_minor": 1800,
@@ -8206,7 +8343,7 @@
     "changed_at": 1800000060
    },
    {
-    "id": "sample-59",
+    "id": "sample-60",
     "product": "sample-1",
     "quantity_thousandths": 38000,
     "order": "web-1001",
@@ -8214,7 +8351,7 @@
     "ends_at": 1800000960
    },
    {
-    "id": "sample-60",
+    "id": "sample-61",
     "channel": "Sample Eats",
     "number": "A-2",
     "state": "lapsed",
@@ -8245,7 +8382,7 @@
     ]
    },
    {
-    "id": "sample-61",
+    "id": "sample-62",
     "channel": "Sample Eats",
     "number": "A-7",
     "state": "lapsed",
@@ -8269,7 +8406,7 @@
     ]
    },
    {
-    "id": "sample-62",
+    "id": "sample-63",
     "channel": "Other",
     "number": "A-1001",
     "state": "lapsed",
@@ -8294,8 +8431,10 @@
    },
    null,
    null,
+   null,
+   null,
    {
-    "id": "sample-65",
+    "id": "sample-68",
     "app": "sample-11",
     "table": "jobs",
     "number": 2,

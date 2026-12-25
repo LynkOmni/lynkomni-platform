@@ -146,7 +146,10 @@ type PaymentsAPI struct {
 }
 type RecoveryAPI struct{ Retries Records }
 type CheckoutAPI struct{ Paylinks Records }
-type AssistantAPI struct{ Assist Records }
+type AssistantAPI struct {
+	Assist Records
+	Drafts Records
+}
 type CardsAPI struct {
 	Cards      Records
 	Limits     Records
@@ -312,7 +315,7 @@ func apis(c *Client) Apis {
 		Payments:    PaymentsAPI{Payments: r("payments", "payments", "lgmc"), Refunds: r("payments", "refunds", "mc")},
 		Recovery:    RecoveryAPI{Retries: r("recovery", "retries", "lgmc")},
 		Checkout:    CheckoutAPI{Paylinks: r("checkout", "paylinks", "lgmc")},
-		Assistant:   AssistantAPI{Assist: r("assistant", "assist", "mc")},
+		Assistant:   AssistantAPI{Assist: r("assistant", "assist", "m"), Drafts: r("assistant", "drafts", "m")},
 		Cards:       CardsAPI{Cards: r("cards", "cards", "mc"), Limits: r("cards", "limits", "mc"), Statements: r("cards", "statements", "lg")},
 		Developer:   DeveloperAPI{Apps: r("developer", "apps", "lgmc")},
 		Bookings:    BookingsAPI{Availability: r("bookings", "availability", "lg"), Bookings: r("bookings", "bookings", "mc")},
@@ -978,12 +981,16 @@ type PosOrdersNew struct {
 	Lines   []PosOrdersLinesNew `json:"lines"`
 }
 type TranslationTextsNew struct {
-	To    string  `json:"to"`
-	From  *string `json:"from,omitempty"`
-	Texts []any   `json:"texts"`
+	To     string  `json:"to"`
+	Source *string `json:"source,omitempty"`
+	Texts  []any   `json:"texts"`
 }
 type AssistantAssistNew struct {
 	Question string `json:"question"`
+}
+type AssistantDraftsNew struct {
+	Invoice     string `json:"invoice"`
+	Instalments *int64 `json:"instalments,omitempty"`
 }
 type SurveySurveysNew struct {
 	Contact string `json:"contact"`

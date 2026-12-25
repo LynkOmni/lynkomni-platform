@@ -33,7 +33,7 @@ const APIS = [
   "payments" => ["payments" => "lgmc", "refunds" => "mc"],
   "recovery" => ["retries" => "lgmc"],
   "checkout" => ["paylinks" => "lgmc"],
-  "assistant" => ["assist" => "mc"],
+  "assistant" => ["assist" => "m", "drafts" => "m"],
   "cards" => ["cards" => "mc", "limits" => "mc", "statements" => "lg"],
   "developer" => ["apps" => "lgmc"],
   "bookings" => ["availability" => "lg", "bookings" => "mc"],

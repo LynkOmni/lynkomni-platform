@@ -9,6 +9,8 @@
 | analytics:exports.read:id |
 | analytics:exports.read:next_days |
 | assistant:assist.ask:question |
+| assistant:drafts.write:instalments |
+| assistant:drafts.write:invoice |
 | attendance:checkins.read:id |
 | attendance:checkins.read:in_at |
 | attendance:checkins.read:minutes |
@@ -225,7 +227,7 @@
 | survey:surveys.read:kind |
 | survey:surveys.read:state |
 | survey:surveys.write:contact |
-| translation:texts.write:from |
+| translation:texts.write:source |
 | translation:texts.write:texts |
 | translation:texts.write:to |
 | voting:votes.read:id |

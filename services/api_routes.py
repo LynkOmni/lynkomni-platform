@@ -385,12 +385,12 @@ def register(p):
     # ---- LynkOmni's own translation engine: every text passes services/translation.run or comes back as it was, and only translated ones are charged
     def translate(m, b):
         if F.texts_say(b): raise ValueError(F.texts_say(b))
-        src, l, eng = b.get("from") or "en", b["texts"], p.translator
+        src, l, eng = b.get("source") or "en", b["texts"], p.translator
         if eng is None: raise D.ApiError("coming_soon")                                    # it opens with the engine's own server (ledger later item translation_server)
         d.spend(m, "translated_characters", sum(map(len, l)), only_ask=True)
         got = TR.run(eng, l, src, b["to"]); done = [x is not None for x, _, _ in got]; n = sum(len(t) for t, ok in zip(l, done) if ok)
         if n: d.spend(m, "translated_characters", n)
-        return {"from": src, "to": b["to"], "texts": [{"text": x if ok else t, "translated": ok, "why": None if ok else "the engine was not sure enough, so your own words came back"} for t, (x, _, _), ok in zip(l, got, done)], "characters": n}
+        return {"source": src, "to": b["to"], "texts": [{"text": x if ok else t, "translated": ok, "why": None if ok else "the engine was not sure enough, so your own words came back"} for t, (x, _, _), ok in zip(l, got, done)], "characters": n}
     writes("translation:texts.write", translate)
 
     # ---- LynkAssist's questions across services: figures from the records with their source; what a manager may not see is left out and said so
@@ -399,6 +399,15 @@ def register(p):
         r = ConnectAssist(p, m, "api", "api").do("api", "api", "manager", "ask_across", kind=b["question"])["result"]
         return {"question": b["question"], "parts": [{"part": k, **v} for k, v in r["parts"].items()], "left_out": r["hidden"], "label": r["label"]}
     writes("assistant:assist.ask", ask)
+    def draft_plan(m, b):
+        """A plan for an invoice that is late: only a suggestion. Nobody is told and nothing is kept until a person agrees it with the customer."""
+        v = p.invoicing.inv.get(b["invoice"])
+        if v is None or v["merchant"] != m: raise KeyError("there is no such invoice")
+        if F.instalments_say(b.get("instalments")): raise ValueError(F.instalments_say(b["instalments"]))
+        o = p.invoicing.outstanding(b["invoice"])
+        if o <= 0: raise ValueError("nothing is owed on this invoice")
+        return {"invoice": b["invoice"], "owed_minor": o, "instalments": F.in_parts(o, b.get("instalments") or 3), "state": "suggestion"}
+    writes("assistant:drafts.write", draft_plan)
     def send_survey(m, b):
         """The business's open survey for this moment, for one customer of another system: a code that works once. Its address and sending stay with LynkSurvey."""
         if not F.reachable(b["contact"]): raise ValueError("a survey goes to an email address or a phone number")
