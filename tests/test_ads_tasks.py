@@ -2,10 +2,8 @@
 practice platforms. The expected figures are worked by hand first and stand beside each check. What is not here has not been run."""
 import os, random, unittest
 from fractions import Fraction as Fr
-from unittest import mock
 
 from core import ad_learn as L, ad_lift as H, ad_reach as Q, ad_share as S
-from services.ad_outside import AdOutside
 from services.ad_platforms import SandboxAdPlatform
 from services.control import COMPANY
 from services.platform import Platform
@@ -18,7 +16,7 @@ BRIEF = {"files": [{"w": 2160, "h": 2160}, {"w": 1080, "h": 1920}, {"w": 1080, "
 class World(unittest.TestCase):
     def world(self, names, money=None):
         os.environ["LYNK_MODE"] = "sandbox"; self.addCleanup(os.environ.pop, "LYNK_MODE", None); self.p = Platform(); self.p.register("m1", "RW")
-        self.w = {k: SandboxAdPlatform(k, *(money or {}).get(k, ())) for k in names}; self.x = self.p.ad_outside = AdOutside(self.p, self.w); self.p.ad_sales.team("una", "m1"); self.x.business("m1", "max")
+        self.w = {k: SandboxAdPlatform(k, *(money or {}).get(k, ())) for k in names}; self.x = self.p.ad_outside; self.x.world = dict(self.w); self.p.ad_sales.team("una", "m1"); self.x.business("m1", "max")
         for k in names: self.assertEqual(self.x.connect("una", k, f"a-{k}"), "")
     def start(self, names, total, **kw):
         i, left = self.x.start("una", kw.pop("name", "Bread"), kw.pop("brief", BRIEF), [FORMAT[k] for k in names], total, **kw); self.assertEqual(left, {}); return i
@@ -120,6 +118,41 @@ class World(unittest.TestCase):
         out = self.x.crisis("una", product="L7"); self.assertEqual(out, {i: ["meta"] for i in hit}); self.assertEqual(sum(c["state"] == "stopped" for c in self.w["google"].camps.values()), 40); self.assertEqual(sum(c["state"] == "running" for c in self.w["google"].camps.values()), 20)
         self.w["meta"].down = False; [self.x.turn(i) for i in hit]; self.assertEqual({tuple(self.x.not_stopped(i)) for i in hit}, {()}); self.assertEqual(sum(c["state"] == "running" for c in self.w["meta"].camps.values()), 20)
 
+    def test_ads_21_a_takeover_at_night(self):
+        # at 02:00 somebody signs in on a new device, adds a card and asks for $50,000 instead of $900. Everything rests at once: what the platforms may still spend is what they have spent
+        self.world(["google", "meta"]); i = self.start(["google", "meta"], 90_000); [w.spend(4_000) for w in self.w.values()]; self.x.look(i)
+        self.p.flow.metric("ads_sign_in_risk", "m1", {"new_device": True, "new_payment_way": True, "big_budget": True}, "night", now=1_800_000_000); [self.x.turn(i) for _ in range(2)]
+        self.assertEqual(self.there(i), 8_000); [w.spend(1_000_000) for w in self.w.values()]; self.x.look(i); self.assertEqual(self.x.report("una", i)["spent"], 8_000)
+        with self.assertRaises(PermissionError): self.start(["google"], 5_000_000)
+        self.assertEqual((self.x.run_anyway("una", i, "security"), self.x.thaw("una", "a guess"), self.x.camps[i]["why"]), ("security", "step_up", ["security"]))
+
+    def test_ads_25_lynkomni_itself_away_for_two_hours(self):
+        # nothing is asked and nothing is answered; the platforms go on and stop at the limit they were given: $450 each, never more, and afterwards everything is counted
+        self.world(["google", "meta"]); i = self.start(["google", "meta"], 90_000)
+        for _ in range(24): [w.spend(3_000, 2) for w in self.w.values()]
+        self.assertEqual([w.camps[r]["spent"] for w, r in ((self.w["google"], "google-1"), (self.w["meta"], "meta-1"))], [45_000, 45_000]); self.x.look(i); r = self.x.report("una", i); self.assertEqual((r["spent"], sum(p["results"] for p in r["platforms"].values())), (90_000, 96))
+
+    def test_ads_26_an_agency_with_500_clients_and_60_people(self):
+        # each of 60 people has their own clients, 8 or 9 of the 500; 499 have said yes. Another agency has none of them
+        self.world(["google"]); c, t = self.x.control, self.p.ad_sales.team; t("boss", "ag"); self.x.business("ag", "max"); t("spy", "other"); self.x.business("other", "max"); who = [f"p{n}" for n in range(60)]
+        for p in who: t(p, "ag"); c.roles[p] = "maker"
+        for n in range(500):
+            t(f"o{n}", f"c{n}"); self.x.business(f"c{n}", "max"); self.assertEqual(c.client("boss", f"c{n}"), ""); c.assign("boss", f"c{n}", [who[n % 60]])
+            if n: c.client_says(f"o{n}", "ag", "maker"); self.x.connect(f"o{n}", "google", f"a{n}"); self.assertNotEqual(self.x.start(f"o{n}", f"Secret {n}", BRIEF, ["google_search"], 2_000)[0], None)
+        for k, p in enumerate(who):
+            own = {f"c{n}" for n in range(k, 500, 60)}; self.assertEqual({r["client"] for r in c.overview(p)}, own)
+            for n in range(500):
+                if n % 60 == k and n: c.work_for(p, f"c{n}"); self.assertEqual({r[0] for r in self.x.results(p, 0, 99_999)["campaign"]} | {h["campaign"] for h in c.history(p)}, set()); self.assertEqual(self.x._org(p), f"c{n}")
+                else:
+                    with self.assertRaises(PermissionError): c.work_for(p, f"c{n}")
+            c.work_for(p, "")
+        camp = {v["org"]: i for i, v in self.x.camps.items()}; c.work_for("p1", "c1"); self.x._mine("p1", camp["c1"])
+        with self.assertRaises(PermissionError): self.x._mine("p1", camp["c2"])                                                                  # a client of the person at the next desk
+        c.assign("boss", "c1", ["p2"]); self.assertEqual(self.x._org("p1"), "ag")                                                                  # taken away: closed at once
+        with self.assertRaises(PermissionError): self.x._mine("p1", camp["c1"])
+        self.assertEqual((len(c.overview("boss")), c.overview("spy")), (500, []))
+        with self.assertRaises(PermissionError): c.assign("spy", "c1", [])
+
     def test_ads_28_twelve_hundred_shops_share_60_to_40(self):
         # three months of $100,000.01, $77,777.77 and $1.99 = $177,779.77. The head office has 800 of 2,000 parts. Every month's drafts and what was sent before must add up, to the cent
         parts = {"head": 800, **{f"s{n:04}": 1 for n in range(1_200)}}; billed, cuts, spent = {}, [], 0
@@ -128,6 +161,26 @@ class World(unittest.TestCase):
             for k, x in S.bills(due, billed, "head", False).items(): self.assertGreater(x, 0); billed[k] = billed.get(k, 0) + x
         for k, x in S.bills(due, billed, "head", True).items(): billed[k] = billed.get(k, 0) + x                                             # the last month also gives back
         self.assertEqual(spent, 17_777_977); self.assertEqual(sum(billed.values()) + due["head"], spent); self.assertEqual(len(billed), 1_200); self.assertLessEqual(max(billed.values()) - min(billed.values()), 1); self.assertLess(abs(due["head"] - Fr(spent * 2, 5)), 1)
+
+
+    def test_ads_31_a_years_audit(self):
+        # 365 days, one change of the budget each, by two people in turn. Every one can be read with who, what, when, from and to; the sum of the steps is the budget; the log shows any change made to it afterwards
+        self.world(["google"]); self.p.ad_sales.team("max", "m1"); c = self.x.control; c.give("una", "max", "manager"); i = self.start(["google"], 100_000); now = 100_000
+        for d in range(365): now += 700 if d % 2 else 1_100; self.assertEqual(c.budget(("una", "max")[d % 2], i, now), "")
+        h = [x for x in c.history("una", i) if x["what"] == "budget"]; self.assertEqual(len(h), 365); self.assertEqual({x["who"] for x in h}, {"una", "max"}); self.assertTrue(all(x["at"] and x["now"] == y["was"] for x, y in zip(h[1:], h))); self.assertEqual(sum(x["now"] - x["was"] for x in h), 183 * 1_100 + 182 * 700)
+        h[0]["now"] = 1; self.assertEqual(c.history("una", i)[0]["now"], now); st = self.p.c.store; self.assertTrue(st.verify()["ok"]); told = self.log("adcontrol.changed"); self.assertEqual(sum(t["what"] == "budget" for t in told), 365)
+        seq = st.db.execute("select max(seq) from events where type='adcontrol.changed'").fetchone()[0]; st.db.execute("update events set payload=replace(payload, 'una', 'max') where seq=?", (seq,)); self.assertEqual(st.verify(), {"ok": False, "broken_at": seq})
+
+    def test_ads_33_25000_people_take_back_their_yes(self):
+        # 25,000 of 30,000 said yes to two platforms and stand on one list at each; one platform is away for an hour. Gone from both the same day: 5,000 stay, and every removal has its time
+        self.world(["google", "meta"]); crm, li, t0 = self.p.crm, self.x.lists, 1_800_000_000; ids = [f"r{n:05}" for n in range(30_000)]
+        for n, r in enumerate(ids): crm.recs.put(r, {"merchant": "m1", "email_ref": self.p.vault.put(r, "email", f"p{n}@mail.example")}); li.yes[("m1", r)] = {k: {"at": t0, "words": "v1"} for k in ("google", "meta")}
+        for k in ("google", "meta"): self.assertEqual(li.make("una", "Buyers", k, "show", ids, now=t0)[1], {"on": 30_000, "no_yes": 0})
+        self.w["meta"].down = True; asked = self.w["google"].asked
+        for r in ids[:25_000]: self.p.c.store.append("m1", "server", "crm.consent", {"record": r, "channel": "email", "given": False})
+        self.assertEqual(li.follow("m1", t0 + 60), 25_000); self.assertEqual([len(w.lists["people-1"]) for w in self.w.values()], [5_000, 30_000]); self.assertEqual(self.w["google"].asked - asked, 1); self.assertEqual(sum(o["done"] is None for o in li.off), 25_000)
+        self.w["meta"].down = False; li.follow("m1", t0 + 3_660); self.assertEqual(len(self.w["meta"].lists["people-1"]), 5_000); self.assertEqual(len(li.off), 50_000); self.assertLess(max(o["done"] - o["asked"] for o in li.off), 86_400); self.assertFalse(any("rid" in o for o in li.off))
+        self.assertEqual(sorted((p["platform"], p["people"], p["minutes"]) for p in self.log("adlist.off")), [("google", 25_000, 0), ("meta", 25_000, 60)]); self.assertEqual(li.make("una", "Again", "meta", "show", ids[:9], now=t0)[1], {"on": 0, "no_yes": 9})
 
 
 if __name__ == "__main__": unittest.main()

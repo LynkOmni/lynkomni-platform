@@ -48,7 +48,7 @@ class AdControl:
         if self._own(who) not in ("owner", "manager"): raise PermissionError("role")
         if org == me or org not in self.x.p.ad_sales.desk.teams.values(): return "gone"
         if 0 <= n <= sum(a == me for a, _ in self.clients): return "plan"
-        self.clients.setdefault((me, org), {"role": "", "asked": time.time()}); self.x._log("adclient.asked", agency=me, client=org); return ""
+        self.clients.setdefault((me, org), {"role": "", "asked": time.time(), "people": {who}}); self.x._log("adclient.asked", agency=me, client=org); return ""
 
     def client_says(self, who, agency, role):
         """The client's owner says what the agency may do (manager, maker or reader), or takes it back with ""."""
@@ -59,15 +59,24 @@ class AdControl:
         else: del self.clients[k]; self.x._row(agency)["clients"].pop(org, None)
         self.x._log("adclient.said", agency=agency, client=org, role=role)
 
+    def assign(self, who, org, people):
+        """Which of the agency's people work for this client. Its owners see every client; anybody else only those they are given, everywhere."""
+        teams = self.x.p.ad_sales.desk.teams; me = teams.get(who); c = self.clients.get((me, org))
+        if self._own(who) not in ("owner", "manager") or not c or not self._mine_client(who, me, org): raise PermissionError("not_yours")
+        if any(teams.get(p) != me for p in people): raise ValueError("people")
+        c["people"] = set(people); self.x._log("adclient.assigned", agency=me, client=org, people=len(c["people"]))
+
+    def _mine_client(self, who, me, org): c = self.clients.get((me, org)); return bool(c) and (self._own(who) == "owner" or who in c["people"])
+
     def work_for(self, who, org):
-        """From now on this person works in the client's adverts ("" : back in their own business)."""
+        """From now on this person works in the client's ads ("" : back in their own business)."""
         me = self.x.p.ad_sales.desk.teams.get(who)
-        if org and not (self.clients.get((me, org)) or {}).get("role"): raise PermissionError("not_yours")
+        if org and not (self._mine_client(who, me, org) and self.clients[(me, org)]["role"]): raise PermissionError("not_yours")
         self.at[who] = org
 
     def acting(self, who):
         org = self.at.get(who); me = self.x.p.ad_sales.desk.teams.get(who)
-        return org if org and (self.clients.get((me, org)) or {}).get("role") else ""
+        return org if org and self._mine_client(who, me, org) and self.clients[(me, org)]["role"] else ""
 
     def hand(self, who):
         """Who LynkOmni's own places see: the person, or for a client a stand-in of the agency inside the client's business, so the client's own money and rules count."""
@@ -76,10 +85,10 @@ class AdControl:
         k = f"agency:{self.x.p.ad_sales.desk.teams[who]}:{org}"; self.x.p.ad_sales.desk.teams[k] = org; self.roles[k] = "reader"; return k
 
     def overview(self, who):
-        """All clients of an agency in one table: {client, role, campaigns, spent, results}; one that has not said yes shows nothing of its own."""
+        """This person's clients of an agency in one table: {client, role, campaigns, spent, results}; one that has not said yes shows nothing of its own."""
         me = self.x.p.ad_sales.desk.teams.get(who); out = []
         for (a, org), v in self.clients.items():
-            if a != me: continue
+            if a != me or not self._mine_client(who, me, org): continue
             mine = [c for c in self.x.camps.values() if c["org"] == org] if v["role"] else []
             out.append({"client": org, "role": v["role"], "campaigns": len(mine), "spent": sum(x["spent"] for c in mine for x in c["reach"].p.values()), "results": sum(s.get("results", 0) for c in mine for s in c["seen"].values())})
         return out
