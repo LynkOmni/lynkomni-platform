@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { adFormatFind, adFormatMisses, adFormatStatus, adSpread } from "../src/adformats.js";
+import { adCampaignProblems, adOnNow, adShares, adSpot } from "../src/adcampaign.js";
 import { AdReach, adAbroad, adSplit, adTruth } from "../src/adreach.js";
 const load = (n: string): any => JSON.parse(readFileSync(new URL(`../../../contract/vectors/${n}.v1.json`, import.meta.url), "utf8"));
 
@@ -23,4 +24,12 @@ test("one budget over many platforms agrees with the Python reference", () => {
   }
   for (const c of v.truth) assert.deepEqual(adTruth(c.o, c.c), c.out);
   for (const [c, x, out] of v.abroad) assert.equal(adAbroad(c, x), out);
+});
+
+test("campaigns, groups and LynkAds Spot agree with the Python reference", () => {
+  const v = load("ad-campaign");
+  for (const [h, m, out] of v.hours) assert.equal(adOnNow(h, m), out, JSON.stringify([h, m]));
+  for (const [c, day, out] of v.problems) assert.deepEqual(adCampaignProblems(c, day), out);
+  for (const [t, g, out] of v.shares) assert.deepEqual(adShares(t, g), out);
+  for (const [a, out] of v.spot) assert.deepEqual((adSpot as any)(...a), out, JSON.stringify(a));
 });

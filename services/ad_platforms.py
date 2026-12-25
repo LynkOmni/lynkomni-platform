@@ -30,6 +30,71 @@ class AdPlatform:
         raise NotImplementedError
 
 
+class LynkOmniPlaces(AdPlatform):
+    """LynkOmni's own places in the same campaign: the shared budget covers search results, screens, receipts and the rest beside the outside
+    platforms. It asks services/ad_sales.py, which keeps every rule of its own: a person looks first, only seen adverts cost, never one cent
+    over. extra: what LynkOmni's places need beside the words: {category, countries, start, end, lang, media, licensed}."""
+    STREAM = {"lynk_listing": "listings", "lynk_words": "listings", "lynk_photo": "places", "lynk_video": "places", "lynk_cards": "places", "lynk_screen": "screens", "lynk_receipt": "receipts"}
+
+    def __init__(self, sales): self.sales, self.camps, self.done, self.per_cent = sales, {}, {}, [1, 1]
+    def join(self, org, account_ref): return {"ok": True, "currency": "USD", "per_cent": [1, 1]}
+
+    def _days(self, x): return max(1, x["end"] - x["start"] + 1)
+
+    def put(self, account_ref, key, adverts, limit):
+        if key in self.done: return self.done[key]
+        from core import ad_media as AM, ad_sales as A
+        from core.ad_reach import split
+        extra, who = adverts[0]["extra"], account_ref
+        streams = sorted({self.STREAM[a["format"]] for a in adverts if a["format"] in self.STREAM})
+        streams = streams[:max(1, limit // A.P["day_min"])]
+        ids, c = [], self.sales.countries(extra["countries"])
+        for st, share in split(limit, {s: 1 for s in streams}).items():
+            m = extra.get("media") if extra.get("media") and extra["media"]["format"] in AM.M["streams"][st]["formats"] else None
+            how = A.S[st]["how"][0]; ad = {"name": extra["name"], "stream": st, "how": how, "places": list(A.S[st]["places"]), "countries": extra["countries"], "category": extra["category"], "licensed": extra.get("licensed", []),
+                                           "price": A.floor(st, how, [x["index"] for x in c.values()] or [100]), "day": min(share, max(A.P["day_min"], -(-share // self._days(extra)))), "total": share, "start": extra["start"], "end": extra["end"], "words": extra["words"], "managed": False, "media": m}
+            i = self.sales.draft(who, ad); r = self.sales.send(who, i, extra.get("now"))
+            if r:
+                bad = self.sales.check(i, extra.get("now"))
+                for k in [*ids, i]: self.sales.end(who, k)
+                self.done[key] = {"refused": bad[0][1] if bad else r}; return self.done[key]
+            ids.append(i)
+        if extra.get("hours"):
+            for i in ids: self.sales.hours[i] = extra["hours"]
+        ref = f"lynkomni-{len(self.camps) + 1}"; self.camps[ref] = {"ads": ids, "who": who, "limit": limit}; self.sales.shared |= set(ids)
+        self.done[key] = {"ref": ref}; return self.done[key]
+
+    def _spent(self, i): return -(-self.sales.milli(i)[1] // 1000)
+
+    def set_limit(self, ref, key, limit):
+        """The new limit is shared over the adverts here. One with nothing left to spend waits (AdSales.held), so a rest can end again; the
+        advert itself is ended only when the whole campaign is over (close)."""
+        if key in self.done: return self.done[key]
+        from core.ad_reach import split
+        c, x = self.camps[ref], self.sales
+        spent = {i: self._spent(i) for i in c["ads"]}; left = limit - sum(spent.values())
+        if limit and left < 0: return {"refused": "spent"}                             # not kept under the key: asked again with the newer figure
+        live = [i for i in c["ads"] if x.desk.ads[i]["state"] in ("approved", "paused", "checking")]
+        more = split(max(0, left), {i: 1 for i in live}) if live else {}
+        for i in live:
+            if not more[i]: x.held.add(i); continue
+            x.held.discard(i); a = x.desk.ads[i]; a["total"] = spent[i] + more[i]
+            a["day"] = min(a["total"], max(1, -(-a["total"] // self._days(a)))); a["told"] = [k for k in a["told"] if k != "low"]
+            if i in x.camp: x._sync(i)
+        c["limit"] = limit; self.done[key] = {"ok": True}; return self.done[key]
+
+    def close(self, ref):
+        for i in self.camps[ref]["ads"]: self.sales.end(self.camps[ref]["who"], i); self.sales.held.discard(i)
+
+    def look(self, ref):
+        c = self.camps[ref]; ads = [self.sales.desk.ads[i] for i in c["ads"]]; seen = {"clicks": 0}
+        for i in c["ads"]:
+            if i in self.sales.camp: seen["clicks"] += sum(e["type"] == "ad.click" for e in self.sales._events(i))
+        no = [a for a in ads if a["state"] in ("refused", "change")]
+        state = "refused" if len(no) == len(ads) else "checking" if any(a["state"] == "checking" for a in ads) else "stopped" if all(a["state"] == "ended" for a in ads) else "resting" if all(i in self.sales.held for i in c["ads"]) else "running"
+        return {"limit": c["limit"], "spent": sum(self._spent(i) for i in c["ads"]), "results": seen["clicks"], "claimed": 0, "state": state, "why": no[0]["rule"] if state == "refused" else "", "adverts": {}}
+
+
 class SandboxAdPlatform(AdPlatform):
     """SANDBOX: no platform is connected yet. A small world of its own that takes campaigns, spends no money and can be told to be down, late,
     refuse or block, so every hard day can be practised."""

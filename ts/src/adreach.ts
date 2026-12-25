@@ -23,7 +23,7 @@ export const adAbroad = (cents: number, rate: readonly [number, number]): number
 
 /** Limits asked of and confirmed by each platform; an unanswered question counts at its highest. */
 export class AdReach {
-  readonly p: Record<string, AdReachRow> = {}; stopping = false;
+  readonly p: Record<string, AdReachRow> = {}; stopping = false; kept: Record<string, number> | null = null;
   constructor(readonly total: number, wanted: Record<string, number>) {
     let sum = 0; for (const [k, n] of Object.entries(wanted)) { this.p[k] = { want: n, has: 0, asked: null, spent: 0, state: "queued", why: "" }; sum += n; }
     if (sum > total) throw new Error("over the budget");
@@ -57,12 +57,13 @@ export class AdReach {
   lose(k: string, why: string): void { const x = this.p[k]!; x.has = Math.max(x.has, x.asked ?? 0); x.state = "failed"; x.why = why; x.asked = null; this.share(k); }
   back(k: string): void { const x = this.p[k]!; if (x.state === "failed") { x.state = x.has ? "confirmed" : "queued"; x.why = ""; x.want = x.has; } }
   private share(k: string): void {
-    const x = this.p[k]!, gone = x.want - this.held(k); x.want = this.held(k);
+    const x = this.p[k]!, gone = (this.kept ? this.kept[k]! : x.want) - this.held(k); x.want = this.held(k);
     const rest: Record<string, number> = {}; for (const [q, y] of Object.entries(this.p)) if (q !== k && y.state !== "failed" && y.state !== "stopped") rest[q] = Math.max(1, y.want);
-    if (gone > 0) for (const [q, n] of Object.entries(adSplit(gone, rest))) this.p[q]!.want += n;
+    if (gone > 0) for (const [q, n] of Object.entries(adSplit(gone, rest))) { if (this.kept) this.kept[q]! += n; else this.p[q]!.want += n; }
+    if (this.kept) this.kept[k] = this.held(k);
   }
   move(results: Record<string, number>): [string, string, number] | null {
-    const judged: [string, bigint, number][] = [];
+    const judged: [string, bigint, number][] = []; if (this.kept) return null;
     for (const [k, x] of Object.entries(this.p)) {
       const n = results[k] ?? 0; if (x.state !== "confirmed" || x.asked !== null || !x.spent) continue;
       if (n >= AR.judge_results || x.spent * 100 >= x.has * AR.judge_spent_pct) judged.push([k, BigInt(x.spent), n]);
@@ -75,6 +76,11 @@ export class AdReach {
     const w = this.p[worst[0]]!, left = w.want - w.spent; if (left <= 0) return null;
     const n = arDiv(left * AR.step_pct, 100); if (n <= 0) return null;
     w.want -= n; this.p[best[0]]!.want += n; return [worst[0], best[0], n];
+  }
+  /** Rest (sold out, too busy) and wake: every limit goes down to what is spent, and later back to what it was. */
+  rest(on = true): void {
+    if (on && !this.kept && !this.stopping) { this.kept = {}; for (const [k, x] of Object.entries(this.p)) { this.kept[k] = x.want; x.want = x.spent; } }
+    else if (!on && this.kept) { for (const [k, n] of Object.entries(this.kept)) this.p[k]!.want = Math.max(n, this.p[k]!.spent); this.kept = null; }
   }
   stop(): void { this.stopping = true; }
   waiting(): string[] { return Object.keys(this.p).filter((k) => this.p[k]!.asked !== null); }

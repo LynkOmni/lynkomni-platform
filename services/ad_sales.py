@@ -3,8 +3,10 @@ portal, the look before an advert shows, the odd-clicks desk and the month's inv
 from services/ads.py; this service never counts by itself, and it never takes a payment: the payment partner's answer calls paid().
 The log holds codes and whole numbers, never an advert's words."""
 import time
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
-from core import ad_media, ad_sales as A
+from core import ad_campaign, ad_media, ad_sales as A
 from core.regions import COUNTRIES, country, enabled
 from services.ad_files import AdFiles, FileRefused
 from services.ads import REPORT_MIN
@@ -14,11 +16,18 @@ from services.control import COMPANY
 def _min(now): return int(time.time() if now is None else now) // 60
 
 
+def _week(code, minute):
+    """The minute of the week in that country's own time, summer time included."""
+    t = datetime.fromtimestamp(minute * 60, ZoneInfo(country(code)["tz"]))
+    return t.weekday() * 1440 + t.hour * 60 + t.minute
+
+
 class AdSales:
     def __init__(self, platform):
         self.p, self.c, self.ads = platform, platform.c, platform.ads
         self.desk, self.camp, self.shops, self.files, self.n = A.Sales({}), {}, {}, {}, 0
         self.ads.sales, self.studio = self, AdFiles(platform)
+        self.hours, self.shared, self.held = {}, set(), set()                                         # adverts of one campaign over many platforms: its budget is the campaign's; held: nothing left for it now
 
     def _log(self, what, **more): self.c.store.append(COMPANY, "server", what, more)
 
@@ -70,6 +79,7 @@ class AdSales:
     def pause(self, who, i, on=True): return self._do("adsale.paused" if on else "adsale.resumed", i, self.desk.pause(who, i, on))
     def end(self, who, i): return self._do("adsale.ended", i, self.desk.end(who, i))
     def budget(self, who, i, day, total):
+        if i in self.shared: return "campaign"                                        # one shared budget is changed in one place, or it could be passed
         r = self.desk.budget(who, i, day, total, self.milli(i)[1])
         if not r and i in self.camp: self._sync(i)
         return self._do("adsale.budget", i, r)
@@ -163,7 +173,9 @@ class AdSales:
     def serves(self, cid, now=None):
         i = next((k for k, v in self.camp.items() if v == cid), None)
         if i is None: return True                                                     # not sold here (LynkOmni's own managed set-up)
+        if i in self.held: return False
         at = _min(now)
+        if i in self.hours and not ad_campaign.on_now(self.hours[i], _week(self.desk.ads[i]["countries"][0], at)): return False
         return self.desk.running(i, at, *self.milli(i, at // A.DAY))
 
     def alerts(self, now=None):
@@ -179,7 +191,6 @@ class AdSales:
         ev, seen = self._events(i), {}
         for e in ev:
             if e["type"] == "ad.impression": seen[e["merchant"]] = seen.get(e["merchant"], 0) + 1
-        from datetime import datetime
         done = {x for e in self.c.store.of(COMPANY, "adsale.kept") if e["payload"]["ad"] == i for x in e["payload"]["events"]}
         rows = [[e["id"], e["merchant"], e.get("device") or "", int(datetime.fromisoformat(e["ts"].replace("Z", "+00:00")).timestamp()) // 60] for e in ev if e["type"] == "ad.click" and e["id"] not in done]
         return A.odd(rows, seen)

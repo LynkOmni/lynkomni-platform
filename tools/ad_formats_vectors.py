@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Writes ts/src/adformats.generated.ts from catalog/ad-formats.v1.json, and the shared cases contract/vectors/ad-formats.v1.json
-(core/ad_formats.py) and contract/vectors/ad-reach.v1.json (core/ad_reach.py).   python3 tools/ad_formats_vectors.py [--check]"""
+(core/ad_formats.py), contract/vectors/ad-reach.v1.json (core/ad_reach.py) and contract/vectors/ad-campaign.v1.json (core/ad_campaign.py).   python3 tools/ad_formats_vectors.py [--check]"""
 import copy, json, os, random, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from core import ad_formats as F, ad_reach as Q  # noqa: E402
+from core import ad_campaign as K, ad_formats as F, ad_reach as Q  # noqa: E402
 
 PL = [p for p in F.PLATFORM if p != "lynkomni"]
 
@@ -37,7 +37,7 @@ def reach(seed):
     r = random.Random(seed); ks = r.sample(["meta", "google", "tiktok", "lynkomni", "x"], r.randrange(2, 6)); total = r.choice([1, 999, 100_000, 10_000_000_01])
     w = {k: r.randrange(1, 9) for k in ks}; q, steps = Q.Reach(total, Q.split(total, w)), []
     for n in range(60):
-        do, k = r.choice(["ask", "ask", "ask", "answer", "answer", "answer", "spent", "spent", "move", "move", "lose", "back"] + (["stop"] if n > 40 else [])), r.choice(ks); a, res = [], None
+        do, k = r.choice(["ask", "ask", "ask", "answer", "answer", "answer", "spent", "spent", "move", "move", "lose", "back", "rest"] + (["stop"] if n > 40 else [])), r.choice(ks); a, res = [], None
         if do == "ask": res = q.ask()
         elif do == "answer": a = [k, r.random() < 0.85, "" if r.random() < 0.5 else "words"]; res = q.answer(*a)
         elif do == "spent": a = [k, min(q.p[k]["has"], q.p[k]["spent"] + r.randrange(max(1, q.p[k]["has"] // 6 + 1)))]; q.spent(*a)
@@ -46,6 +46,7 @@ def reach(seed):
             if r.random() < 0.7: continue
             a = [k, "down"]; q.lose(*a)
         elif do == "back": a = [k]; q.back(*a)
+        elif do == "rest": a = [r.random() < 0.5]; q.rest(*a)
         else: q.stop()
         steps.append({"do": do, "a": a, "res": res, "p": copy.deepcopy(q.p)})
     return {"total": total, "weights": w, "steps": steps}
@@ -59,12 +60,34 @@ def truths():
     return out
 
 
+def campaigns():
+    r, out, ids, own = random.Random(3), {"hours": [], "problems": [], "shares": [], "spot": []}, list(F.FORMAT), ["lynk_photo", "lynk_listing", "lynk_words", "lynk_screen"]
+    def hours(bad=0.2): return [[r.sample(range(7), r.randrange(0 if r.random() < bad else 1, 8)), r.choice([0, 480, 1320, 1439]), r.choice([0, 60, 480, 1020, 1440])] for _ in range(r.randrange(3))]  # noqa: E704
+    for _ in range(300): h, m = hours(0), r.randrange(K.WEEK); out["hours"].append([h, m, K.on_now(h, m)])
+    def who():  # noqa: E306
+        w = {"countries": r.choice([[], ["RW"], ["RW"], ["RW", "KE"]])}
+        if r.random() < 0.4: w["near"] = {"place": r.choice(["", "Huye"]), "km": r.choice([0, 1, 12, 81])}
+        if r.random() < 0.2: w["age"] = "18-24"
+        return w
+    group = lambda: {"formats": r.sample(ids, r.randrange(5)), "weight": r.choice([0, 1, 1, 3]), "hours": hours(), "who": who()}  # noqa: E731
+    for _ in range(120):
+        s = r.choice([99, 100, 120]); c = {"name": r.choice(["", "Bread"]), "goal": r.choice(["visits", "sales", "fame"]), "total": r.choice([0, 99, 100, 5000]), "start": s, "end": s + r.choice([-1, 0, 365, 366]), "groups": [group() for _ in range(r.choice([0, 1, 2, 11]))]}
+        out["problems"].append([c, 100, K.problems(c, 100)])
+    for _ in range(150):
+        g = [{**group(), "weight": r.randrange(1, 9), "formats": r.sample(ids, r.randrange(1, 6))} for _ in range(r.randrange(1, 5))]; t = r.choice([1, 99, 100, 250, 999, 100_001]); out["shares"].append([t, g, K.shares(t, g)])
+    for g in F.R["goals"]:
+        for _ in range(10):
+            a = [g, r.sample(["words", "photo", "video", "products"], r.randrange(1, 5)), r.choice(F.R["tiers"]), ["meta", "google", "tiktok"], r.sample(["meta", "google", "tiktok"], r.randrange(4)), r.choice([100, 500, 1500, 9000]), r.sample(own, r.randrange(5))]
+            out["spot"].append([a, K.spot(*a)])
+    return out
+
+
 def files():
     d = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")) + "\n"  # noqa: E731
     keep = {k: v for k, v in F.R.items() if k not in ("agreed", "rule", "offline", "alone", "never")}
-    keep["plans"] = {k: v for k, v in keep["plans"].items() if k != "note"}; keep["reach"] = {k: v for k, v in keep["reach"].items() if k != "rule"}
+    keep["plans"] = {k: v for k, v in keep["plans"].items() if k != "note"}; keep["reach"] = {k: v for k, v in keep["reach"].items() if k != "rule"}; keep["campaign"] = {k: v for k, v in keep["campaign"].items() if k != "rule"}
     return {"ts/src/adformats.generated.ts": "/** Made by tools/ad_formats_vectors.py from catalog/ad-formats.v1.json; never edit by hand. */\nexport const AD_FORMATS = " + d(keep)[:-1] + " as const;\n",
-            "contract/vectors/ad-formats.v1.json": d(formats()), "contract/vectors/ad-reach.v1.json": d({"runs": [reach(s) for s in range(14)], "truth": truths(), "abroad": [[c, x, Q.abroad(c, x)] for c in (1, 999, 1_000_000_01) for x in ([1, 1], [1451, 100], [92, 100], [7, 3])]})}
+            "contract/vectors/ad-formats.v1.json": d(formats()), "contract/vectors/ad-campaign.v1.json": d(campaigns()), "contract/vectors/ad-reach.v1.json": d({"runs": [reach(s) for s in range(14)], "truth": truths(), "abroad": [[c, x, Q.abroad(c, x)] for c in (1, 999, 1_000_000_01) for x in ([1, 1], [1451, 100], [92, 100], [7, 3])]})}
 
 
 if __name__ == "__main__":

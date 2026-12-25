@@ -24,7 +24,7 @@ def abroad(cents, rate):
 class Reach:
     """Limits asked of and confirmed by each platform. An unanswered question counts at its highest: that is what keeps the promise."""
     def __init__(s, total, wanted):
-        s.total, s.p, s.stopping = total, {}, False
+        s.total, s.p, s.stopping, s.kept = total, {}, False, None
         for k, n in wanted.items(): s.p[k] = {"want": n, "has": 0, "asked": None, "spent": 0, "state": "queued", "why": ""}
         if sum(wanted.values()) > total: raise ValueError("over the budget")
 
@@ -75,14 +75,18 @@ class Reach:
         if x["state"] == "failed": x.update(state="confirmed" if x["has"] else "queued", why="", want=x["has"])
 
     def _share(s, k):
-        x = s.p[k]; gone = x["want"] - s.held(k); x["want"] = s.held(k)
+        x = s.p[k]; was = x["want"] if s.kept is None else s.kept[k]; gone = was - s.held(k); x["want"] = s.held(k)
         rest = {p: max(1, y["want"]) for p, y in s.p.items() if p != k and y["state"] not in ("failed", "stopped")}
         if gone > 0:
-            for p, n in split(gone, rest).items(): s.p[p]["want"] += n
+            for p, n in split(gone, rest).items():
+                if s.kept is None: s.p[p]["want"] += n
+                else: s.kept[p] += n
+        if s.kept is not None: s.kept[k] = s.held(k)
 
     def move(s, results):
         """A day's move from the dearest to the cheapest result, or None: [from, to, cents]. It changes only what is wanted; ask() makes it safe."""
         judged = []
+        if s.kept is not None: return None
         for k, x in s.p.items():
             n = results.get(k, 0)
             if x["state"] != "confirmed" or x["asked"] is not None or not x["spent"]: continue
@@ -97,6 +101,15 @@ class Reach:
         if n <= 0: return None
         s.p[worst[0]]["want"] -= n; s.p[best[0]]["want"] += n
         return [worst[0], best[0], n]
+
+    def rest(s, on=True):
+        """Rest (sold out, too busy) and wake: every limit goes down to what is spent, and later back to what it was."""
+        if on and s.kept is None and not s.stopping:
+            s.kept = {k: x["want"] for k, x in s.p.items()}
+            for x in s.p.values(): x["want"] = x["spent"]
+        elif not on and s.kept is not None:
+            for k, n in s.kept.items(): s.p[k]["want"] = max(n, s.p[k]["spent"])
+            s.kept = None
 
     def stop(s):
         s.stopping = True
