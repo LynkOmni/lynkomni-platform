@@ -268,6 +268,27 @@
   "still_min_s": 2,
   "still_max_s": 60
  },
+ "camera_care": {
+  "rule": "LynkCCTV changes a camera's password and software only when the owner asks, one camera at a time, and tries the camera again at once. A new password is made on the site, long and by chance; when the camera does not take it the old one stays and LynkCCTV says so. Where the camera cannot lock the line to it, the new password would cross the site's own network readable, so the owner says yes to that first. Software comes only from the maker's own file whose fingerprint the owner or the maker gave, and the camera must show its picture again afterwards.",
+  "password": 20,
+  "back_s": 300,
+  "look_s": 5,
+  "most_bytes": 536870912,
+  "fixes": [
+   "not_private",
+   "not_taken",
+   "unsure",
+   "wrong_file",
+   "too_big",
+   "no_way",
+   "not_back",
+   "same_as_before"
+  ]
+ },
+ "blur": {
+  "rule": "The owner may let people be blurred first, on any camera, live and earlier. A manager or the owner lifts it for themself only, with a reason, for a few minutes, and that is written down; nobody else sees more because of it. What LynkCCTV looks for is not weakened by the blur.",
+  "clear_s": 600
+ },
  "care": {
   "rule": "The recorder looks after itself. New software is taken only when it is signed by LynkOmni, whole and newer. It is put in on one recorder or a few cameras at a time, never while an alarm is open, the spare first, and it must record every camera again within its trial or the one before comes back by itself and nothing else is touched. The health page says the one thing to do, never a code.",
   "trial_s": 180,
@@ -392,6 +413,8 @@
   "camera_changed",
   "mask_set",
   "mask_removed",
+  "blur_set",
+  "blur_lifted",
   "access_given",
   "access_ended",
   "looked",

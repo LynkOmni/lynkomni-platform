@@ -15,8 +15,9 @@ TT = "http://www.onvif.org/ver10/schema"
 
 class Sim:
     """new: speaks media version 2. way: "digest", "digest256", "token" (only the older sign-in) or "" (no password). clock: seconds its clock is off."""
-    def __init__(self, user="admin", password="right one", way="digest", new=True, clock=0, stream=True, picture=True, elsewhere="", locked=False, broken="", film=None, cut_after=0):
-        self.__dict__.update(user=user, password=password, way=way, new=new, clock=clock, stream=stream, picture=picture, elsewhere=elsewhere, locked=locked, broken=broken, film=film, cut_after=cut_after)
+    def __init__(self, user="admin", password="right one", way="digest", new=True, clock=0, stream=True, picture=True, elsewhere="", locked=False, broken="", film=None, cut_after=0, takes=True, after="2.2", back=True):
+        self.__dict__.update(user=user, password=password, way=way, new=new, clock=clock, stream=stream, picture=picture, elsewhere=elsewhere, locked=locked, broken=broken, film=film, cut_after=cut_after, takes=takes, after=after, back=back)
+        self.software, self.got, self.away = "2.1", b"", False
         self.plays = 0
         self.tries, self.wrong, self.seen, self.closed = 0, 0, [], False
         sim = self
@@ -26,7 +27,17 @@ class Sim:
                 pass
 
             def do_POST(self):
-                text = self.rfile.read(int(self.headers["Content-Length"])).decode()
+                body = self.rfile.read(int(self.headers["Content-Length"]))
+                if self.path == "/new-software":
+                    sim.got, sim.software, sim.away = body, sim.after, not sim.back
+                    self.send_response(200)
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return
+                if sim.away:
+                    self.close_connection = True
+                    return
+                text = body.decode()
                 code, body, head = sim.answer(text, self.headers.get("Authorization", ""), self.path)
                 self.send_response(code)
                 for k, v in head:
@@ -86,12 +97,19 @@ class Sim:
             if not ok:
                 return (401, "", self._offer()) if self.way.startswith("digest") else (400, no("ter:NotAuthorized"), [])
         at = f"http://{self.elsewhere or '127.0.0.1'}:{self.web.server_port}/onvif"
-        for name in ("GetDeviceInformation", "GetServices", "GetCapabilities", "GetProfiles", "GetStreamUri"):
+        for name in ("GetDeviceInformation", "GetServices", "GetCapabilities", "GetProfiles", "SetUser", "StartFirmwareUpgrade", "GetStreamUri"):
             if f"<{name}" in text:
                 self.seen.append(name)
                 break
         if name == "GetDeviceInformation":
-            return 200, env("<R><Manufacturer>Sample Maker</Manufacturer><Model>Dome 4</Model><FirmwareVersion>2.1</FirmwareVersion></R>"), []
+            return 200, env(f"<R><Manufacturer>Sample Maker</Manufacturer><Model>Dome 4</Model><FirmwareVersion>{self.software}</FirmwareVersion></R>"), []
+        if name == "SetUser":
+            if not self.takes:
+                return 400, no("ter:PasswordTooWeak"), []
+            self.password = re.search(r"<Password[^>]*>([^<]*)<", text)[1]
+            return 200, env("<R/>"), []
+        if name == "StartFirmwareUpgrade":
+            return (200, env(f"<R><UploadUri>http://127.0.0.1:{self.web.server_port}/new-software</UploadUri><UploadDelay>PT0S</UploadDelay><ExpectedDownTime>PT1S</ExpectedDownTime></R>"), []) if self.after else (400, no("ter:ActionNotSupported"), [])
         if name == "GetServices":
             if not self.new:
                 return 400, no("ter:ActionNotSupported"), []

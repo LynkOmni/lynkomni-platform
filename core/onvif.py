@@ -92,6 +92,19 @@ def stream_ask(new, profile):
             f"<ProfileToken>{escape(profile)}</ProfileToken></GetStreamUri>")
 
 
+def user_ask(user, password):
+    """A new password for the person LynkCCTV signs in as. The role stays what it was."""
+    return f'<SetUser xmlns="{DEVICE}"><User><Username xmlns="{TT}">{escape(user)}</Username><Password xmlns="{TT}">{escape(password)}</Password><UserLevel xmlns="{TT}">Administrator</UserLevel></User></SetUser>'
+
+
+UPGRADE = f'<StartFirmwareUpgrade xmlns="{DEVICE}"/>'
+
+
+def upgrade(tree, host):
+    """Where the camera wants its new software."""
+    return own(_text(tree, "UploadUri"), host, ("http", "https"))
+
+
 def probe(message_id):
     """The call to every camera of the site's own network (WS-Discovery)."""
     return (f'<?xml version="1.0" encoding="UTF-8"?><s:Envelope xmlns:s="{SOAP}" xmlns:a="http://schemas.xmlsoap.org/ws/2004/08/addressing"><s:Header><a:MessageID>uuid:{message_id}</a:MessageID>'
