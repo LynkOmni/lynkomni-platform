@@ -7,17 +7,21 @@ for the business's own phones, tablets and tills over its own Wi-Fi, also with n
   refused. The counter needs no clock, because an offline till's clock may be wrong.
 - The device never says which role somebody has: the computer knows its people, and each device may speak only for the people it was accepted
   for. Records are read here, by that role, so a person sees only what their role allows.
+- A second computer of the business can share Crux's line (improvement 25): the owner accepts it with a code of its own, within the plan's number of
+  computers. It gets one question at a time and never learns who asked; it may do nothing else, and a phone or till may never do its work.
 - When it is off, removed or too busy the device simply uses its other ways (core/rian_choice.py): never a dead end.
 
 Needs a security review before real use (ledger: the attack testers also test this link)."""
-import base64, http.server, ipaddress, json, secrets, sqlite3, struct, threading, urllib.request, zlib
+import base64, http.server, ipaddress, json, secrets, sqlite3, struct, threading, time, urllib.request, zlib
 
-from core import rian_choice
+from core import rian, rian_choice
 from core.emulators import new_code
 from identity.offline import DeviceKey, signature_ok
 from services import rian_reader, rian_speech, sealing
 
 CODE_S, CODE_TRIES, MAX_BYTES, AT_ONCE, PHOTO_WIDTH, VOICE_S = 600, 5, 2_000_000, 4, 1600, 40
+WORK = ("work_ready", "work_take", "work_save", "work_leave")                 # the only things a second computer may ask, and nobody else
+MOST_JOB = 20_000_000                                                       # letters of one question with its documents, unpacked
 NEEDS = {"flex": {"memory_gb": 8, "disk_gb": 6}, "volt": {"memory_gb": 16, "disk_gb": 12}, "crux": {"memory_gb": 24, "disk_gb": 36}}       # placeholders until each model is tested on real computers
 
 
@@ -31,16 +35,35 @@ def _pack(o):
     return json.dumps(o, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
 
 
+def _small(o):
+    return base64.b64encode(zlib.compress(_pack(o), 9)).decode()
+
+
+def _large(text):
+    d = zlib.decompressobj()
+    raw = d.decompress(base64.b64decode(text, validate=True), MOST_JOB + 1)
+    if len(raw) > MOST_JOB or not d.eof:
+        raise ValueError("not a question")
+    return json.loads(raw)
+
+
+def _minute():
+    t = time.localtime()
+    return t.tm_hour * 60 + t.tm_min
+
+
 class Host:
     """people: {person: {"role", "branch"}}; models: {name: a chat model}; records(role, branch, person, question) -> [{"name", "text"}] reads only what
     that role may see; line: services/rian_line.py Line, for Crux; speech: {speech model: its file}; shelves: the models kept here that the
     shop's other devices may copy (services/rian_package.py Shelf)."""
-    def __init__(self, db, business, plan, people, models, records, clock, line=None, speech=None, shelves=()):
+    def __init__(self, db, business, plan, people, models, records, clock, line=None, speech=None, shelves=(), minute=_minute):
         self.db, self.business, self.plan, self.people, self.models, self.records, self.clock, self.line = db, business, plan, people, models, records, clock, line
-        self.speech, self.shelves = speech, tuple(shelves)
-        self.key, self.on, self.code, self.lock, self.room = DeviceKey(), False, None, threading.RLock(), threading.BoundedSemaphore(AT_ONCE)
+        self.speech, self.shelves, self.minute = speech, tuple(shelves), minute
+        self.beside, self.key, self.on, self.code, self.lock, self.room = 0, DeviceKey(), False, None, threading.RLock(), threading.BoundedSemaphore(AT_ONCE)
+        if line is not None:
+            line.lock = self.lock
         self.priv, self.pub = sealing.generate_keypair()                      # in production both keys live in the computer's own key store
-        db.execute("create table if not exists rian_devices(key text primary key, seal text not null, name text not null, people text not null, last integer not null, gone integer not null)")
+        db.execute("create table if not exists rian_devices(key text primary key, seal text not null, name text not null, people text not null, last integer not null, gone integer not null, computer integer not null)")
         db.commit()
 
     # ---- the owner ----
@@ -49,9 +72,9 @@ class Host:
         if role != "owner":
             return {"ok": False, "why": "role"}
         most = rian_choice.P[self.plan]["own_computers"]
-        if on and most is not None and computers_on >= most:
+        if on and most is not None and computers_on + len(self.computers()) >= most:
             return {"ok": False, "why": "plan"}
-        self.on = on is True
+        self.on, self.beside = on is True, computers_on
         return {"ok": True}
 
     def invite(self, role, name, people):
@@ -63,11 +86,31 @@ class Host:
         if not people or any(p not in self.people for p in people):
             return {"ok": False, "why": "people"}
         with self.lock:
-            self.code = {"code": new_code(secrets.randbelow(2 ** 29)), "until": self.clock() + CODE_S, "tries": 0, "name": name, "people": sorted(set(people))}
+            self.code = {"code": new_code(secrets.randbelow(2 ** 29)), "until": self.clock() + CODE_S, "tries": 0, "name": name, "people": sorted(set(people)), "computer": False}
         return {"ok": True, "code": self.code["code"], "seal": self.pub.hex(), "sign": self.key.public, "business": self.business}
 
+    def invite_computer(self, role, name):
+        """The owner lets another computer of the business share Crux's line; it counts as one of the plan's own computers."""
+        if role != "owner":
+            return {"ok": False, "why": "role"}
+        if not self.on or self.line is None:
+            return {"ok": False, "why": "off"}
+        with self.lock:
+            if not self._fits():
+                return {"ok": False, "why": "plan"}
+            self.code = {"code": new_code(secrets.randbelow(2 ** 29)), "until": self.clock() + CODE_S, "tries": 0, "name": name, "people": [], "computer": True}
+        return {"ok": True, "code": self.code["code"], "seal": self.pub.hex(), "sign": self.key.public, "business": self.business}
+
+    def _fits(self):
+        """Whether one more computer is within the plan: this one, those the owner said are on beside it, and those that share its line."""
+        most = rian_choice.P[self.plan]["own_computers"]
+        return most is None or 1 + self.beside + len(self.computers()) < most
+
+    def computers(self):
+        return [{"key": k, "name": n} for k, n in self.db.execute("select key, name from rian_devices where gone=0 and computer=1 order by name, key")]
+
     def devices(self):
-        return [{"key": k, "name": n, "people": json.loads(p)} for k, n, p in self.db.execute("select key, name, people from rian_devices where gone=0 order by name, key")]
+        return [{"key": k, "name": n, "people": json.loads(p)} for k, n, p in self.db.execute("select key, name, people from rian_devices where gone=0 and computer=0 order by name, key")]
 
     def remove(self, role, key):
         if role != "owner":
@@ -75,6 +118,8 @@ class Host:
         with self.lock:
             n = self.db.execute("update rian_devices set gone=1 where key=? and gone=0", (key,)).rowcount
             self.db.commit()
+            if n and self.line is not None:
+                self.line.remove("owner", key)                                # what it was working on goes back in line at once
         return {"ok": n == 1}
 
     # ---- a message from the Wi-Fi ----
@@ -91,14 +136,20 @@ class Host:
             if body["do"] == "join":
                 return self._join(key, body, send)
             with self.lock:
-                row = self.db.execute("select seal, people, last from rian_devices where key=? and gone=0", (key,)).fetchone()
-                if row is None or type(body["n"]) is not int or body["n"] <= row[2] or body["person"] not in json.loads(row[1]) or body["person"] not in self.people:
+                row = self.db.execute("select seal, people, last, computer from rian_devices where key=? and gone=0", (key,)).fetchone()
+                if row is None or type(body["n"]) is not int or body["n"] <= row[2] or bool(row[3]) != (body["do"] in WORK):
+                    return False
+                if not row[3] and (body["person"] not in json.loads(row[1]) or body["person"] not in self.people):
                     return False
                 self.db.execute("update rian_devices set last=? where key=?", (body["n"], key))
                 self.db.commit()
         except Exception:                                                     # broken, changed or not ours
             return False
-        self._do(body, self._replier(row[0], body["n"], send))
+        reply = self._replier(row[0], body["n"], send)
+        if row[3]:
+            self._work(key, body, reply)
+        else:
+            self._do(body, reply)
         return True
 
     def _replier(self, seal_hex, n, send):
@@ -123,11 +174,33 @@ class Host:
             seal_key = bytes.fromhex(body["seal"])
             if len(seal_key) != 32:
                 return False
+            if c["computer"] and not self._fits():
+                return False
             self.code = None
-            self.db.execute("insert or replace into rian_devices values(?,?,?,?,?,0)", (key, body["seal"], c["name"], json.dumps(c["people"]), body["n"]))
+            self.db.execute("insert or replace into rian_devices values(?,?,?,?,?,0,?)", (key, body["seal"], c["name"], json.dumps(c["people"]), body["n"], int(c["computer"])))
             self.db.commit()
+            if c["computer"]:
+                self.line.accept("owner", key)
         self._replier(body["seal"], body["n"], send)(last=True, ok=True, people=c["people"], models=sorted(self.models))
         return True
+
+    def _work(self, key, body, reply):
+        """A second computer's part of the line. It gets the question and its documents, never the name of the person."""
+        do, a = body["do"], body["args"]
+        try:
+            if do == "work_ready":
+                return reply(last=True, ok=True)
+            if do == "work_take":
+                got = self.line.take(key, self.clock(), self.minute())
+                return reply(last=True, ok=True, id=got[0] if got else None, job=_small(got[1]) if got else None)
+            if do == "work_leave":
+                self.line.let_go(key, str(a.get("id")))
+                return reply(last=True, ok=True)
+            job, i = _large(a["job"]), str(a["id"])
+            kept = self.line.same_question(i, job) and self.line.save(key, i, job, self.clock())
+            reply(last=True, ok=kept, more=kept and self.line.may_go_on(i, self.minute()))
+        except (KeyError, TypeError, ValueError, zlib.error):
+            reply(last=True, ok=False, more=False)
 
     def _do(self, body, reply):
         who, do, a = body["person"], body["do"], body["args"]
@@ -273,6 +346,41 @@ class Device:
                     elif b["last"] and not b["ok"]:
                         raise ConnectionError(b["why"])
         return Far()
+
+
+class Helper(Device):
+    """A second computer of the business: works through the line of the first, one question at a time, and keeps none of it."""
+    def _do(self, do, **args):
+        return next(self._ask(do, person="", args=args))
+
+    def ready(self):
+        """Whether the first computer is on and still accepts this one."""
+        try:
+            return self._do("work_ready")["ok"]
+        except (OSError, ValueError, StopIteration):
+            return False
+
+    def work(self, model):
+        """Works until nothing may run now or the first computer cannot be reached; a question left halfway goes on elsewhere from its last kept
+        step. Returns how many questions it finished."""
+        finished = 0
+        try:
+            while (got := self._do("work_take"))["id"] is not None:
+                job, more = _large(got["job"]), True
+                while more and job["state"] != "done":
+                    try:
+                        rian.take(job, model(rian.ask_model(job)))
+                    except (OSError, ValueError):                             # this computer's own AI stopped: another takes the question now
+                        self._do("work_leave", id=got["id"])
+                        return finished
+                    r = self._do("work_save", id=got["id"], job=_small(job))
+                    more = r["more"]
+                    finished += r["ok"] and job["state"] == "done"
+                if not more and job["state"] != "done" and r["ok"]:
+                    self._do("work_leave", id=got["id"])                      # the shop opens: the rest waits for tonight
+        except (OSError, ValueError, StopIteration):                          # the first computer is off or out of reach
+            pass
+        return finished
 
 
 # ---- the shop's own Wi-Fi ----

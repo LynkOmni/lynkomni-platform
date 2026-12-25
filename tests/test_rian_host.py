@@ -51,6 +51,68 @@ class Own(unittest.TestCase):
         finally:
             s.shutdown(); s.server_close()
 
+    def crux(self, stop_after=None):
+        """A model for one question; stop_after: it stops answering after so many replies."""
+        said = {"plan": '{"asks":[{"ask":"profit","kind":"number"}]}', "read": '{"facts":[{"name":"sales","value":"4,850,000","passage":1},{"name":"cost","value":"3,152,500","passage":1}]}', "sum": '{"sum":"F1 - F2"}'}
+        n = [0]
+
+        def model(p):
+            n[0] += 1
+            if stop_after is not None and n[0] > stop_after:
+                raise ConnectionError("stopped")
+            return said[p["kind"]]
+        return model
+
+    def helper(self, send=None, h=None):
+        h = h or self.h
+        inv = h.invite_computer("owner", "Office PC"); self.assertTrue(inv["ok"], inv)
+        c = H.Helper(inv, send or self.straight(h)); self.assertTrue(c.join(inv["code"])["ok"]); return c
+
+    def test_two_more_computers_share_the_line_and_one_switched_off_loses_no_question(self):
+        self.h.plan, self.h.minute = "pro", lambda: 23 * 60
+        s = H.serve(self.h, "127.0.0.1")
+        try:
+            wifi = H.over_wifi("127.0.0.1", s.server_port)
+            one, two = self.helper(wifi), self.helper(wifi)
+            self.assertEqual("plan", self.h.invite_computer("owner", "Third")["why"])                 # Pro has three, this one counted
+            docs = [{"name": "Report", "text": "Sales came to 4,850,000 RWF.\nThe goods sold had cost 3,152,500 RWF."}]
+            till = self.device("ama", send=wifi)
+            for _ in range(3): self.assertTrue(till.call("ama", "crux_add", question="What is the gross profit?", docs=docs)["ok"])
+            i = one._do("work_take")                                                                   # it takes a question, keeps one step and loses its power
+            job = H._large(i["job"]); self.assertNotIn("ama", json.dumps(job))
+            H.rian.take(job, self.crux()(H.rian.ask_model(job))); self.assertTrue(one._do("work_save", id=i["id"], job=H._small(job))["ok"])
+            self.assertEqual(2, two.work(self.crux()))                                                 # the held one is left alone for now
+            self.now += 1801
+            self.assertEqual(1, two.work(self.crux()))
+            self.assertFalse(one._do("work_save", id=i["id"], job=H._small(job))["ok"])                # back too late: nothing is overwritten
+            self.assertEqual(["1697500"] * 3, [q["answer"]["asks"][0]["value"] for q in till.call("ama", "crux_mine")["mine"]])
+        finally:
+            s.shutdown(); s.server_close()
+        self.assertEqual((0, False), (two.work(self.crux()), two.ready()))                             # the first computer is off: it stops quietly
+
+    def test_a_second_computer_may_do_only_its_work_and_only_in_the_owners_hours(self):
+        self.h.plan, minute = "pro", [22 * 60]
+        self.h.minute = lambda: minute[0]; self.h.line.set_hours("owner", "19:00", "07:00")
+        docs = [{"name": "Report", "text": "Sales came to 4,850,000 RWF.\nThe goods sold had cost 3,152,500 RWF."}]
+        till, pc = self.device("ama"), self.helper()
+        till.call("ama", "crux_add", question="What is the gross profit?", docs=docs)
+        for who, do in ((pc, "crux_mine"), (pc, "chat"), (pc, "ready"), (till, "work_take"), (till, "work_save")):
+            with self.assertRaises((StopIteration, ConnectionError, RuntimeError)): who.call("ama", do)
+        self.assertEqual(0, pc.work(self.crux(stop_after=1)))                                          # its AI stops: the question is free again at once
+        self.assertIsNone(self.h.db.execute("select holder from rian_line").fetchone()[0])
+        got = pc._do("work_take"); job = H._large(got["job"]); other = dict(job, question="Something else")
+        self.assertEqual((False, False), tuple(pc._do("work_save", id=got["id"], job=H._small(other))[k] for k in ("ok", "more")))
+        minute[0] = 8 * 60
+        self.assertEqual({"ok": True, "more": False}, {k: pc._do("work_save", id=got["id"], job=H._small(job))[k] for k in ("ok", "more")})
+        self.assertEqual(0, pc.work(self.crux())); minute[0] = 22 * 60
+        self.assertEqual("role", self.h.invite_computer("cashier", "X")["why"])
+        self.assertTrue(self.h.remove("owner", self.h.computers()[0]["key"])["ok"])                    # removed: nothing more, and its question goes on
+        self.assertEqual((0, False, []), (pc.work(self.crux()), pc.ready(), self.h.computers()))
+        self.assertEqual(1, self.helper().work(self.crux()))
+
+    def test_the_plan_with_one_computer_has_no_second_one(self):
+        self.assertEqual("plan", self.h.invite_computer("owner", "Office PC")["why"])
+
     def test_a_phone_has_its_photo_read_by_the_shops_computer(self):
         from unittest import mock
         from services import rian_reader

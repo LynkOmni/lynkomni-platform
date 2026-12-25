@@ -3,11 +3,20 @@ line, run in the hours the owner chose (for example while the shop is closed) or
 last finished step after a power cut. Several accepted computers of one business share the line: a computer holds a job only while it keeps
 working on it, so one switched off loses nothing. Each person sees only their own questions and answers. The line lives in the encrypted
 device database (core/devicedb.py); nothing leaves the business."""
-import json, uuid
+import functools, json, threading, uuid
 
 from core import rian as R
 
 HOLD_S = 1800            # a computer that has saved no step for this long has lost its hold
+
+
+def _alone(f):
+    """One thing at a time on the line's database: the computer works through the line while its devices ask for theirs."""
+    @functools.wraps(f)
+    def g(self, *a, **k):
+        with self.lock:
+            return f(self, *a, **k)
+    return g
 
 
 def minutes(text):
@@ -28,7 +37,7 @@ def open_now(hours, minute):
 
 class Line:
     def __init__(self, db):
-        self.db = db
+        self.db, self.lock = db, threading.RLock()                            # services/rian_host.py gives its own lock, as both use one database
         db.execute("create table if not exists rian_line(id text primary key, person text not null, added integer not null, urgent integer not null, state text not null, holder text, held integer, job text not null)")
         db.execute("create table if not exists rian_set(k text primary key, v text not null)")
         db.commit()
@@ -41,11 +50,13 @@ class Line:
             minutes(start), minutes(end)
         self._put("hours", None if start is None else [start, end])
 
+    @_alone
     def accept(self, role, computer):
         if role != "owner":
             raise PermissionError("the owner accepts a computer")
         self._put("computers", sorted(set(self._get("computers", [])) | {computer}))
 
+    @_alone
     def remove(self, role, computer):
         if role != "owner":
             raise PermissionError("the owner removes a computer")
@@ -53,15 +64,18 @@ class Line:
         self.db.execute("update rian_line set holder=null, held=null where holder=?", (computer,))
         self.db.commit()
 
+    @_alone
     def _get(self, k, default=None):
         r = self.db.execute("select v from rian_set where k=?", (k,)).fetchone()
         return json.loads(r[0]) if r else default
 
+    @_alone
     def _put(self, k, v):
         self.db.execute("insert or replace into rian_set values(?,?)", (k, json.dumps(v)))
         self.db.commit()
 
     # ---- the person ----
+    @_alone
     def add(self, person, question, docs, now, urgent=False, **more):
         """Puts a question in line: {"ok", "id"} or {"ok": False, "why"}. urgent: run it now, not in the owner's hours."""
         job = R.start(question, docs, "business_computer", **more)
@@ -72,12 +86,14 @@ class Line:
         self.db.commit()
         return {"ok": True, "id": i}
 
+    @_alone
     def mine(self, person):
         """The person's own questions, oldest first, with the place in line of those still waiting."""
         order = [r[0] for r in self.db.execute("select id from rian_line where state='waiting' order by urgent desc, added, rowid")]
         return [{"id": i, "state": s, "place": order.index(i) + 1 if s == "waiting" else None, "question": json.loads(j)["question"], "answer": R.answer(json.loads(j)) if s in ("done", "stopped") else None}
                 for i, s, j in self.db.execute("select id, state, job from rian_line where person=? order by added, rowid", (person,))]
 
+    @_alone
     def stop(self, person, i):
         with self.db:
             r = self.db.execute("select job from rian_line where id=? and person=? and state='waiting'", (i, person)).fetchone()
@@ -86,6 +102,7 @@ class Line:
             self.db.execute("update rian_line set state='stopped', holder=null, held=null, job=? where id=?", (json.dumps(R.stop(json.loads(r[0]))), i))
         return True
 
+    @_alone
     def forget(self, person, i):
         """Deletes the person's own question, its documents and its answer."""
         n = self.db.execute("delete from rian_line where id=? and person=?", (i, person)).rowcount
@@ -93,6 +110,7 @@ class Line:
         return n == 1
 
     # ---- a computer ----
+    @_alone
     def take(self, computer, now, minute):
         """The next job for an accepted computer, or None: its own unfinished one first, then the urgent, then the oldest."""
         if computer not in self._get("computers", []):
@@ -110,6 +128,7 @@ class Line:
             raise
         return (r[0], json.loads(r[1])) if r else None
 
+    @_alone
     def save(self, computer, i, job, now):
         """Keeps a finished step. False when the job was stopped, deleted or taken over: the computer then leaves it."""
         done = job["state"] == "done"
@@ -118,14 +137,32 @@ class Line:
         self.db.commit()
         return n == 1
 
+    @_alone
+    def may_go_on(self, i, minute):
+        """Whether a job may keep running at this minute: in the owner's hours, or when the person asked for it now."""
+        r = self.db.execute("select urgent from rian_line where id=?", (i,)).fetchone()
+        return bool(r and r[0]) or open_now(self._get("hours"), minute)
+
+    @_alone
+    def let_go(self, computer, i):
+        """The computer gives an unfinished job back at once, so another need not wait for its hold to end."""
+        self.db.execute("update rian_line set holder=null, held=null where id=? and holder=? and state='waiting'", (i, computer))
+        self.db.commit()
+
+    @_alone
+    def same_question(self, i, job):
+        """What another computer sends back is still this very question about these very documents."""
+        r = self.db.execute("select job from rian_line where id=?", (i,)).fetchone()
+        old = json.loads(r[0]) if r else {}
+        return bool(old) and isinstance(job, dict) and job.get("state") in ("reading", "working", "done") and all(job.get(k) == old[k] for k in ("question", "passages", "left_out", "decimal", "place"))
+
     def work(self, computer, model, clock, minute):
         """Works through the line until nothing may run now. clock() gives seconds, minute() the minute of the day. Returns how many jobs it finished."""
         finished = 0
         while (got := self.take(computer, clock(), minute())) is not None:
             i, job = got
-            urgent = self.db.execute("select urgent from rian_line where id=?", (i,)).fetchone()
             while job["state"] != "done":
-                if not (urgent and urgent[0]) and not open_now(self._get("hours"), minute()):
+                if not self.may_go_on(i, minute()):
                     return finished                                          # the shop opens: the rest waits for tonight
                 R.take(job, model(R.ask_model(job)))
                 if not self.save(computer, i, job, clock()):
