@@ -106,7 +106,7 @@ function onAccepted(e: { type: string; payload: unknown; n: number }): void {
 }
 /** Counter mode (CHAT UPDATE 74.9): chats from the shop's own LynkKiosk come to this counter, and it rings until somebody opens them. */
 setChatPictures(DATA.brand.identity);
-const CC = new CounterChats({ now: Date.now, id: newId, online: () => S.online, reg: CHAT as unknown as ChatRegister, emit: (type, payload, origin) => { LOG.emit(type, payload, origin, origin === "server" ? "accepted" : undefined); } });
+const CC = new CounterChats({ now: Date.now, id: newId, online: () => S.online, reg: CHAT as unknown as ChatRegister, emit: (type, payload, origin) => { LOG.emit(type, payload, origin, origin === "server" ? "accepted" : undefined); }, print: () => { S.flash = t("pl_f_printed"); } });
 const mayRing = (): boolean => { const role = STAFF.find(WHO)?.role; return role === "owner" || role === "manager"; };
 const chatClock = (ms: number): string => new Intl.DateTimeFormat(`${W.htmlLang()}-${C.pack().code}`, { timeZone: C.pack().tz, hour: "2-digit", minute: "2-digit" }).format(ms);
 const chatsScreen = (): string => CC.html({ t, icon, chip, clock: chatClock, reducedMotion: reducedMotion(), ring: { on: loadPrefs().counter !== false, may: mayRing() } });
@@ -119,6 +119,8 @@ function ringTick(): void {
 }
 /** The demo's kiosk: somebody writes there. */
 function kioskWrites(): void { CC.arrive(newId(), "LynkKiosk", newId(), t("pl_sample")); }
+/** The demo's phone sends two papers: one is safe, one is still being checked. */
+function phoneFiles(): void { const id = newId(); CC.file(id, "LynkKiosk", { id: newId(), type: "pdf", kb: 240, check: "safe" }); CC.file(id, "LynkKiosk", { id: newId(), type: "jpg", kb: 1830, check: "looking" }); CC.file(id, "LynkKiosk", { id: newId(), type: "docm", kb: 96, check: "held" }); }
 const asking = new Set<string>();
 function askProvider(s: Sale, p: PaymentPayload): void {
   asking.add(p.payment_id);
@@ -488,10 +490,10 @@ function main(): void {
   $("#scanKey").addEventListener("click", () => { if (S.unlocked) scan(); });
   $("#tapzone").addEventListener("click", () => { if (S.unlocked && S.view === "pay") act("method:card"); });
   $("#tearBtn").addEventListener("click", () => { $("#paperWrap").classList.add("torn"); window.setTimeout(() => { $("#paperWrap").hidden = true; }, 500); });
-  $("#stateButtons").innerHTML = ["locked", "sell", "pay", "cash", "done", "tables", "kitchen", "shift", "dayclose", "stock", "business", "staff", "deliver", "group", "setup", "credit", "voice", "chats", "chat-new", "chat-open"].map((k) => `<button type="button" data-state="${k}">${esc(k)}</button>`).join("");
+  $("#stateButtons").innerHTML = ["locked", "sell", "pay", "cash", "done", "tables", "kitchen", "shift", "dayclose", "stock", "business", "staff", "deliver", "group", "setup", "credit", "voice", "chats", "chat-new", "chat-open", "chat-files"].map((k) => `<button type="button" data-state="${k}">${esc(k)}</button>`).join("");
   $("#stateButtons").addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-state]"); if (!b) return; const k = b.dataset["state"] ?? ""; S.lastInput = Date.now(); DSH.settle();
     if (k === "locked") { S.unlocked = false; S.pin = ""; THEN = null; draw(); return; }
-    const go = (): void => { if (k.startsWith("chat")) { CC.threads = []; CC.open = ""; kioskWrites(); S.view = "main"; S.tab = k === "chat-new" ? "sell" : "chats"; if (k === "chat-open") CC.act(`cc:open:${CC.threads[0]!.id}`, t); draw(); return; } if (["sell", "stock", "tables", "kitchen", "business"].includes(k)) { if (k === "tables" || k === "kitchen") S.type = "restaurant"; S.tab = k as Tab; S.view = "main"; } else { if (!S.cart.lines().length && CATALOG[0]) S.cart.add(CATALOG[0]); if (k === "done") { S.view = "cash"; S.tendered = total(); pay("cash", S.tendered); return; } S.view = pick(["pay", "cash", "shift", "dayclose", "staff", "deliver", "group", "setup", "credit", "voice"] as View[], k, "main"); if (k === "cash") S.tendered = total(); } draw(); };
+    const go = (): void => { if (k.startsWith("chat")) { CC.threads = []; CC.open = ""; if (k === "chat-files") phoneFiles(); else kioskWrites(); S.view = "main"; S.tab = k === "chat-new" ? "sell" : "chats"; if (k === "chat-open" || k === "chat-files") CC.act(`cc:open:${CC.threads[0]!.id}`, t); draw(); return; } if (["sell", "stock", "tables", "kitchen", "business"].includes(k)) { if (k === "tables" || k === "kitchen") S.type = "restaurant"; S.tab = k as Tab; S.view = "main"; } else { if (!S.cart.lines().length && CATALOG[0]) S.cart.add(CATALOG[0]); if (k === "done") { S.view = "cash"; S.tendered = total(); pay("cash", S.tendered); return; } S.view = pick(["pay", "cash", "shift", "dayclose", "staff", "deliver", "group", "setup", "credit", "voice"] as View[], k, "main"); if (k === "cash") S.tendered = total(); } draw(); };
     if (S.unlocked && !LIMITED) { go(); return; }
     if (S.unlocked) lockNow();   // never out of the quiet duress view: lock, then a normal PIN
     S.view = "locked"; PICKING = false; THEN = go; draw(); });

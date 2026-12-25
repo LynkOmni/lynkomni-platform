@@ -95,7 +95,10 @@ const trackHtml = (): string => TH.html({ t, esc, icon: (id) => icon(id), chip, 
 /** Write to the staff (ts/src/placechat.ts): no account, no files; the counter answers here, or on the person's own phone. */
 setChatPictures(DATA.brand.identity);
 const PL = new PlaceChat({ now: Date.now, id: newId, online: () => S.online, reg: CHAT as unknown as ChatRegister, emit: (type, payload, origin) => { LOG.emit(type, payload, origin, origin === "server" ? "accepted" : undefined); },
+  files: () => (S.online ? `https://account.lynkomni.com/documents#${Array.from({ length: 16 }, () => "23456789ABCDEFGHJKMNPQRSTVWXYZ"[randomBelow(30)]).join("")}` : null),
   phone: () => (S.online ? `https://shop.lynkomni.com/sample.shop/chat#${Array.from({ length: 10 }, () => "23456789ABCDEFGHJKMNPQRSTVWXYZ"[randomBelow(30)]).join("")}` : null) });
+/** The demo's phone sends one paper a moment after its code shows. */
+function phoneSends(): void { const id = PL.id; window.setTimeout(() => { if (PL.fileCame(id)) draw(); }, 2400); }
 let ANSWERS = 0;
 /** The demo's cloud and counter: the message arrives, someone writes, and the answer comes back. */
 function staffDemo(): void {
@@ -172,7 +175,7 @@ function drawScreen(): void {
 function act(a: string): void {
   if (VE.act(a)) return;
   if (a.startsWith("ra:")) { ALOUD.press(a.slice(3), ASK.spoken(), W.htmlLang()); return; } ALOUD.stop(); if (ASK.act(a) || TH.act(a)) { draw(); return; }
-  if (PL.act(a, t)) { staffDemo(); draw(); return; }
+  if (PL.act(a, t)) { staffDemo(); if (a === "pl:file" && PL.sendTo) phoneSends(); draw(); return; }
   if (vpAct(a, VISIT, { id: "", boss: false })) { draw(); return; }
   if (a.startsWith("at:")) PH.att.act(a, { online: S.online, partner: !S.realUser });
   else if (a.startsWith("qu:")) PH.q.act(a, { online: S.online, partner: !S.realUser, pairCode, redraw: draw });
@@ -194,7 +197,7 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   const eric = PH.members.find((m) => m.set === "idcn"), aline = PH.members.find((m) => m.set === "finger_idcn");
   const typePin = (pin: string): void => { S.mode = "door"; PH.att.doorReset(); PH.att.doorDir("in"); for (const d of pin) PH.att.doorDigit(d); };
-  stateButtons($("#stateButtons"), ["home", "visitor", "visitor-paper", "visitor-id", "visitor-welcome", "visitor-waits", "visitor-ask", "door", "door-finger", "door-idcn", "door-done", "door-initials", "tickets", "ticket-taken", "answer", "answer-done", "near", "ask", "ask-answer", "ask-which", "ask-person", "track", "track-found", "chat", "chat-answer", "chat-phone", "track-none", "track-phone", "welcome-screen", "still-there"], (k) => {
+  stateButtons($("#stateButtons"), ["home", "visitor", "visitor-paper", "visitor-id", "visitor-welcome", "visitor-waits", "visitor-ask", "door", "door-finger", "door-idcn", "door-done", "door-initials", "tickets", "ticket-taken", "answer", "answer-done", "near", "ask", "ask-answer", "ask-which", "ask-person", "track", "track-found", "chat", "chat-answer", "chat-phone", "chat-file", "track-none", "track-phone", "welcome-screen", "still-there"], (k) => {
     VE.state = "live"; if (k === "welcome-screen" || k === "still-there") { S.mode = k === "still-there" ? "tickets" : "home"; VE.show(k === "still-there" ? "ask" : "welcome"); draw(); return; }
     for (const m of PH.members) if (m.state === "in") m.state = "out";            // each state starts from an empty building
     PH.q.kioskDone = null;
@@ -207,7 +210,7 @@ function panel(): void {
     else if (k.startsWith("track")) { S.mode = "track"; TH.clear(); if (k === "track-found") TH.look(SAMPLE.order); else if (k === "track-none") TH.look(publicId("ORD")); else if (k === "track-phone") TH.look(SAMPLE.pay); }
     else if (k.startsWith("ask")) { S.mode = "ask"; ASK.clear(); if (k === "ask-answer") ASK.act("ah:card:s2"); else if (k === "ask-person") ASK.act("ah:no"); else if (k === "ask-which") ASK.state = { on: "which", cards: ["s1", "s4"] }; }
     else if (k.startsWith("chat")) {
-      S.mode = "chat"; PL.clear(); if (k === "chat") { draw(); return; } PL.draft = t("pl_sample"); PL.send(t); const m = PL.msgs[0]; if (m && PL.tick() || m?.state === "sent") PL.told(m!.id, "confirmed");
+      S.mode = "chat"; PL.clear(); if (k === "chat-file") { PL.act("pl:file", t); PL.fileCame(PL.id); draw(); return; } if (k === "chat") { draw(); return; } PL.draft = t("pl_sample"); PL.send(t); const m = PL.msgs[0]; if (m && PL.tick() || m?.state === "sent") PL.told(m!.id, "confirmed");
       PL.answer(PL.id, t("pl_r1"), { name: screenName(PH.att.people[1] ?? { name: "" }, PH.att.names), business: t("k_place") }); if (k === "chat-phone") PL.act("pl:phone", t);
     }
     else if (k === "tickets") S.mode = "tickets";

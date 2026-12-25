@@ -47,3 +47,15 @@ test("the same message twice is one, opening marks it seen, and a person who lef
   cc.act("cc:open:c1", t); assert.deepEqual(log.filter((x) => x[0] === "MessageStateChanged").map((x) => x[1]["state"]), ["accepted", "confirmed"]); cc.act("cc:say:2", t); assert.equal(cc.threads[0]!.msgs[1]!.text, "pl_r2");
   cc.leave("c1"); assert.ok(!cc.send(t, "Hello?")); assert.equal(cc.waiting.length, 0);
 });
+test("a file goes from the person's phone to the counter; the screen shows only how many came, and nothing after the visit", () => {
+  const { w } = set(); let n = 0; const p = { now: () => w.now, id: () => `f${++n}`, online: () => w.online, reg, emit: (() => undefined) as PlEmit, phone: () => null, files: () => "https://account.lynkomni.com/documents#CODE" };
+  const pl = new PlaceChat(p); assert.ok(pl.act("pl:file", t)); const id = pl.id; assert.match(pl.sendTo, /#CODE$/); assert.ok(pl.fileCame(id)); assert.equal(pl.got, 1);
+  pl.clear(); assert.deepEqual([pl.sendTo, pl.got], ["", 0]); assert.ok(!pl.fileCame(id)); w.online = false; pl.act("pl:file", t); assert.equal(pl.sendTo, "");
+});
+test("the counter opens and prints a file only once its check says it is safe", () => {
+  const { w } = set(), did: string[] = []; const cc = new CounterChats({ now: () => w.now, id: () => "x", online: () => true, reg, emit: (() => undefined) as PlEmit, print: (f) => { did.push(`print ${f}`); }, view: (f) => { did.push(`view ${f}`); } });
+  cc.file("c1", "LynkKiosk", { id: "a", type: "pdf", kb: 10, check: "looking" }); cc.file("c1", "LynkKiosk", { id: "b", type: "docm", kb: 9, check: "held" }); assert.equal(cc.waiting.length, 1);
+  cc.act("cc:open:c1", t); cc.act("cc:print:a", t); cc.act("cc:print:b", t); cc.act("cc:view:b", t); assert.deepEqual(did, []);
+  cc.file("c1", "LynkKiosk", { id: "a", type: "pdf", kb: 10, check: "safe" }); cc.file("c1", "LynkKiosk", { id: "b", type: "docm", kb: 9, check: "looking" }); assert.equal(cc.threads[0]!.files.length, 2);
+  cc.act("cc:print:a", t); cc.act("cc:print:b", t); assert.deepEqual(did, ["print a"]);
+});

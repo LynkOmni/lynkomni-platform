@@ -14,3 +14,6 @@
 .pl-line .ic { flex: none; inline-size: 22px; block-size: 22px; color: var(--brand-ink); } .pl-line span:not(.ic) { flex: 1; min-inline-size: 0; } .lock .pl-line { max-inline-size: 420px; }
 .pl-qr .qr-code { color: black; background: white; } .pl-qr .qr-bg { fill: white; }
 .pl .ch-thread { overflow: visible; } .pl .ch-msgs { flex: 0 1 auto; min-block-size: 0; padding-block: 8px; } .pl .ch-msgs:empty { display: none; } .pl .ch-msg .chip { justify-self: start; align-self: flex-start; inline-size: fit-content; margin-block-start: 6px; }
+.pl-files { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .pl-files li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); }
+.pl-files li > span:first-child { display: flex; align-items: center; gap: 10px; flex: 1 1 140px; min-inline-size: 0; font-weight: 600; } .pl-files .ic { flex: none; inline-size: 24px; block-size: 24px; color: var(--brand-ink); } .pl-files .pl-say { align-items: center; }
+.cc .ch-compose { position: static; }

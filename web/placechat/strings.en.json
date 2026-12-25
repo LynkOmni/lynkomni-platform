@@ -14,5 +14,13 @@
  "pl_r2": "Please come to the counter.",
  "pl_r3": "One moment, please.",
  "pl_private": "Do not type a card number or private details here.",
- "pl_sample": "Can I return something?"
+ "pl_sample": "Can I return something?",
+ "pl_f_send": "Send a file from my phone",
+ "pl_f_scan": "Scan this with your phone, choose the file there and send it. Nothing of it stays on this screen.",
+ "pl_f_got": "Files at the counter: {n}",
+ "pl_f_wait": "Being checked",
+ "pl_f_held": "Held back: it may be unsafe",
+ "pl_f_printed": "Sent to the printer",
+ "pl_f_print": "Print",
+ "pl_f_open": "Open"
 }
