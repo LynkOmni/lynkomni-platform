@@ -10629,5 +10629,6 @@
  "prp_property_tax": "Property tax",
  "prp_date_time": "Date and time",
  "prp_say_where_number": "Say where this number comes from.",
- "prp_say_no_this_time": "Say no this time"
+ "prp_say_no_this_time": "Say no this time",
+ "prp_payment_confirmed": "Payment confirmed"
 }

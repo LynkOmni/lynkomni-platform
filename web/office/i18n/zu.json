@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "1e2a621e89a122082ee8c7881901d6a3eb70b59fd55770220a7047350ebed8ee",
+ "source_sha256": "25de8807986e9c3dc4436433b403bc74e99ce64971bf9ff3b68eb2c56398d590",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -7837,6 +7837,7 @@
   "prp_partners_check": "Ukuhlola kozakwethu",
   "prp_party_room": "Igumbi lemicimbi",
   "prp_pay_old_rent_in": "Khokha irenti endala ngezingxenye",
+  "prp_payment_confirmed": "Inkokhelo iqinisekisiwe",
   "prp_percent_sales": "Iphesenti lokuthengisiwe",
   "prp_pests": "Izinambuzane",
   "prp_plan_being_kept": "Uhlelo luyalandelwa.",

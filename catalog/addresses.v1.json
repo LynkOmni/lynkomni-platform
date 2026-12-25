@@ -678,7 +678,10 @@
   "/health/looks",
   "/school/cards",
   "/school/plan",
-  "/school/fees"
+  "/school/fees",
+  "/home/rent",
+  "/home/repairs",
+  "/home/property"
  ],
  "pay_paths": [
   "/r/{LORCP}",
@@ -1042,7 +1045,8 @@
    "safety-page",
    "shop-page",
    "health-my",
-   "school-family"
+   "school-family",
+   "property-home"
   ],
   "no_browser": "Every device in catalog/emulators.v1.json (shared staff devices, kiosks, customer displays, stands and boards), the button phone, the mesh relay and the virtual card never open an outside site: they show the address as text and its QR for the person's own phone (outAddressHtml), with the same words.",
   "chat": "Links typed in a chat are never opened by themselves and always go through the notice.",

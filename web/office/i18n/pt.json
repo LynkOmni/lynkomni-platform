@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "1e2a621e89a122082ee8c7881901d6a3eb70b59fd55770220a7047350ebed8ee",
+ "source_sha256": "25de8807986e9c3dc4436433b403bc74e99ce64971bf9ff3b68eb2c56398d590",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -7837,6 +7837,7 @@
   "prp_partners_check": "A verificação do parceiro",
   "prp_party_room": "Sala de festas",
   "prp_pay_old_rent_in": "Pagar renda antiga em partes",
+  "prp_payment_confirmed": "Pagamento confirmado",
   "prp_percent_sales": "Por cento das vendas",
   "prp_pests": "Pragas",
   "prp_plan_being_kept": "Um plano está a ser cumprido.",

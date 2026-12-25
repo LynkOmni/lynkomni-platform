@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "1e2a621e89a122082ee8c7881901d6a3eb70b59fd55770220a7047350ebed8ee",
+ "source_sha256": "25de8807986e9c3dc4436433b403bc74e99ce64971bf9ff3b68eb2c56398d590",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -7837,6 +7837,7 @@
   "prp_partners_check": "A partner ellenőrzése",
   "prp_party_room": "Rendezvényterem",
   "prp_pay_old_rent_in": "Régi tartozás fizetése részletekben",
+  "prp_payment_confirmed": "Fizetés megerősítve",
   "prp_percent_sales": "A forgalom százaléka",
   "prp_pests": "Kártevők",
   "prp_plan_being_kept": "A tervet betartják.",

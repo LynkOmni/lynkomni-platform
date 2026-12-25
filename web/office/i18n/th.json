@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "1e2a621e89a122082ee8c7881901d6a3eb70b59fd55770220a7047350ebed8ee",
+ "source_sha256": "25de8807986e9c3dc4436433b403bc74e99ce64971bf9ff3b68eb2c56398d590",
  "texts": {
   "acl_accounts_added": "เพิ่ม {n} บัญชีแล้ว",
   "acl_accounts_how": "เพิ่มบัญชีได้มากเท่าที่ต้องการ: พิมพ์บรรทัดละหนึ่งบัญชี เพิ่มแถว หรือวางจากสเปรดชีต",
@@ -7837,6 +7837,7 @@
   "prp_partners_check": "การตรวจของพันธมิตร",
   "prp_party_room": "ห้องจัดเลี้ยง",
   "prp_pay_old_rent_in": "แบ่งจ่ายค่าเช่าเก่า",
+  "prp_payment_confirmed": "ยืนยันการชำระเงินแล้ว",
   "prp_percent_sales": "ร้อยละของยอดขาย",
   "prp_pests": "สัตว์รบกวน",
   "prp_plan_being_kept": "กำลังทำตามแผนอยู่",

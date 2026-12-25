@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "1e2a621e89a122082ee8c7881901d6a3eb70b59fd55770220a7047350ebed8ee",
+ "source_sha256": "25de8807986e9c3dc4436433b403bc74e99ce64971bf9ff3b68eb2c56398d590",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -7837,6 +7837,7 @@
   "prp_partners_check": "Semakan rakan kongsi",
   "prp_party_room": "Bilik majlis",
   "prp_pay_old_rent_in": "Bayar sewa lama secara ansuran",
+  "prp_payment_confirmed": "Bayaran disahkan",
   "prp_percent_sales": "Peratus jualan",
   "prp_pests": "Serangga perosak",
   "prp_plan_being_kept": "Pelan sedang dipatuhi.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "1e2a621e89a122082ee8c7881901d6a3eb70b59fd55770220a7047350ebed8ee",
+ "source_sha256": "25de8807986e9c3dc4436433b403bc74e99ce64971bf9ff3b68eb2c56398d590",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -7837,6 +7837,7 @@
   "prp_partners_check": "The partner's check",
   "prp_party_room": "Party room",
   "prp_pay_old_rent_in": "Pay old rent in parts",
+  "prp_payment_confirmed": "Payment confirmed",
   "prp_percent_sales": "Percent of sales",
   "prp_pests": "Pests",
   "prp_plan_being_kept": "A plan is being kept.",

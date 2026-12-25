@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "1e2a621e89a122082ee8c7881901d6a3eb70b59fd55770220a7047350ebed8ee",
+ "source_sha256": "25de8807986e9c3dc4436433b403bc74e99ce64971bf9ff3b68eb2c56398d590",
  "texts": {
   "acl_accounts_added": "{n}টি অ্যাকাউন্ট যোগ হয়েছে।",
   "acl_accounts_how": "যত অ্যাকাউন্ট দরকার যোগ করুন: প্রতিটি এক সারিতে লিখুন, সারি যোগ করুন, বা স্প্রেডশিট থেকে পেস্ট করুন।",
@@ -7837,6 +7837,7 @@
   "prp_partners_check": "অংশীদারের যাচাই",
   "prp_party_room": "অনুষ্ঠানের ঘর",
   "prp_pay_old_rent_in": "পুরোনো ভাড়া কিস্তিতে দিন",
+  "prp_payment_confirmed": "পেমেন্ট নিশ্চিত হয়েছে",
   "prp_percent_sales": "বিক্রির শতাংশ",
   "prp_pests": "পোকামাকড়",
   "prp_plan_being_kept": "পরিকল্পনা মেনে চলা হচ্ছে।",

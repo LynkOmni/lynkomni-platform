@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "1e2a621e89a122082ee8c7881901d6a3eb70b59fd55770220a7047350ebed8ee",
+ "source_sha256": "25de8807986e9c3dc4436433b403bc74e99ce64971bf9ff3b68eb2c56398d590",
  "texts": {
   "acl_accounts_added": "{n} kontoer lagt til.",
   "acl_accounts_how": "Legg til så mange kontoer du trenger: skriv hver på en rad, legg til rader eller lim dem inn fra et regneark.",
@@ -7837,6 +7837,7 @@
   "prp_partners_check": "Partnerens kontroll",
   "prp_party_room": "Selskapslokale",
   "prp_pay_old_rent_in": "Betal gammel leie i deler",
+  "prp_payment_confirmed": "Betaling bekreftet",
   "prp_percent_sales": "Prosent av salget",
   "prp_pests": "Skadedyr",
   "prp_plan_being_kept": "En plan blir fulgt.",

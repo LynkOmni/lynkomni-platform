@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "1e2a621e89a122082ee8c7881901d6a3eb70b59fd55770220a7047350ebed8ee",
+ "source_sha256": "25de8807986e9c3dc4436433b403bc74e99ce64971bf9ff3b68eb2c56398d590",
  "texts": {
   "acl_accounts_added": "{n} حساب اضافه شد.",
   "acl_accounts_how": "هر تعداد حساب که لازم دارید اضافه کنید: هر کدام را در یک ردیف بنویسید، ردیف اضافه کنید یا از صفحه‌گسترده بچسبانید.",
@@ -7837,6 +7837,7 @@
   "prp_partners_check": "بررسی شریک",
   "prp_party_room": "سالن مهمانی",
   "prp_pay_old_rent_in": "پرداخت اجارهٔ قدیمی در چند بخش",
+  "prp_payment_confirmed": "پرداخت تأیید شد",
   "prp_percent_sales": "درصد فروش",
   "prp_pests": "آفت و حشره",
   "prp_plan_being_kept": "برنامهٔ پرداخت رعایت می‌شود.",

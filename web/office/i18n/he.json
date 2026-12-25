@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "1e2a621e89a122082ee8c7881901d6a3eb70b59fd55770220a7047350ebed8ee",
+ "source_sha256": "25de8807986e9c3dc4436433b403bc74e99ce64971bf9ff3b68eb2c56398d590",
  "texts": {
   "acl_accounts_added": "נוספו {n} חשבונות.",
   "acl_accounts_how": "הוסיפו כמה חשבונות שצריך: הקלידו אחד בכל שורה, הוסיפו שורות או הדביקו אותם מגיליון אלקטרוני.",
@@ -7837,6 +7837,7 @@
   "prp_partners_check": "הבדיקה של השותף",
   "prp_party_room": "חדר מסיבות",
   "prp_pay_old_rent_in": "תשלום שכירות ישנה בחלקים",
+  "prp_payment_confirmed": "התשלום אושר",
   "prp_percent_sales": "אחוז מהמכירות",
   "prp_pests": "מזיקים",
   "prp_plan_being_kept": "תוכנית התשלומים מתקיימת.",

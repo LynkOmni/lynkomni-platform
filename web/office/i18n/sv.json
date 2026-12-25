@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "1e2a621e89a122082ee8c7881901d6a3eb70b59fd55770220a7047350ebed8ee",
+ "source_sha256": "25de8807986e9c3dc4436433b403bc74e99ce64971bf9ff3b68eb2c56398d590",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -7837,6 +7837,7 @@
   "prp_partners_check": "Partnerns kontroll",
   "prp_party_room": "Festlokal",
   "prp_pay_old_rent_in": "Betala gammal hyra i delar",
+  "prp_payment_confirmed": "Betalning bekräftad",
   "prp_percent_sales": "Procent av försäljningen",
   "prp_pests": "Skadedjur",
   "prp_plan_being_kept": "En plan följs.",

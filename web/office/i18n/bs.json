@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "1e2a621e89a122082ee8c7881901d6a3eb70b59fd55770220a7047350ebed8ee",
+ "source_sha256": "25de8807986e9c3dc4436433b403bc74e99ce64971bf9ff3b68eb2c56398d590",
  "texts": {
   "acl_accounts_added": "Dodano konta: {n}.",
   "acl_accounts_how": "Dodajte koliko god konta trebate: upišite svaki u red, dodajte redove ili ih zalijepite iz tabele.",
@@ -7837,6 +7837,7 @@
   "prp_partners_check": "Provjera partnera",
   "prp_party_room": "Sala za proslave",
   "prp_pay_old_rent_in": "Plati staru kiriju u dijelovima",
+  "prp_payment_confirmed": "Plaćanje potvrđeno",
   "prp_percent_sales": "Procenat prodaje",
   "prp_pests": "Štetočine",
   "prp_plan_being_kept": "Plan se poštuje.",

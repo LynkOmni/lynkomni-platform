@@ -38,6 +38,7 @@
   "shop-page": "LynkMarket and a shop, opened by a person on their own phone.",
   "health-my": "A person's own health records in their own account.",
   "school-family": "LynkSchool on a guardian's own phone, in their own account.",
+  "property-home": "LynkProperty on a tenant's or an owner's own phone, in their own account.",
   "health-laboratory": "The laboratory's staff tablet; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
   "health-pharmacy": "The pharmacy's staff tablet; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
   "health-ward": "The ward's staff tablet; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",

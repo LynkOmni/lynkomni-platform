@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "1e2a621e89a122082ee8c7881901d6a3eb70b59fd55770220a7047350ebed8ee",
+ "source_sha256": "25de8807986e9c3dc4436433b403bc74e99ce64971bf9ff3b68eb2c56398d590",
  "texts": {
   "acl_accounts_added": "Đã thêm {n} tài khoản.",
   "acl_accounts_how": "Thêm bao nhiêu tài khoản tùy cần: nhập mỗi tài khoản một dòng, thêm dòng, hoặc dán từ bảng tính.",
@@ -7837,6 +7837,7 @@
   "prp_partners_check": "Kiểm tra của đối tác",
   "prp_party_room": "Phòng tiệc",
   "prp_pay_old_rent_in": "Trả tiền thuê cũ từng phần",
+  "prp_payment_confirmed": "Đã xác nhận thanh toán",
   "prp_percent_sales": "Phần trăm doanh số",
   "prp_pests": "Côn trùng gây hại",
   "prp_plan_being_kept": "Một kế hoạch đang được thực hiện đúng.",

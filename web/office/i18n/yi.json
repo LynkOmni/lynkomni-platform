@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "1e2a621e89a122082ee8c7881901d6a3eb70b59fd55770220a7047350ebed8ee",
+ "source_sha256": "25de8807986e9c3dc4436433b403bc74e99ce64971bf9ff3b68eb2c56398d590",
  "texts": {
   "acl_accounts_added": "{n} חשבונות צוגעלייגט.",
   "acl_accounts_how": "לייגט צו אַזוי פֿיל חשבונות ווי איר דאַרפֿט: שרײַבט איינעם אין יעדער שורה, לייגט צו שורות, אָדער קלעפּט זיי אַרײַן פֿון אַ טאַבעלע.",
@@ -7837,6 +7837,7 @@
   "prp_partners_check": "דעם שותּפֿס קאָנטראָל",
   "prp_party_room": "שׂימחה־זאַל",
   "prp_pay_old_rent_in": "צאָלן אַלט דירה־געלט אין טיילן",
+  "prp_payment_confirmed": "צאָלונג באַשטעטיקט",
   "prp_percent_sales": "פּראָצענט פֿון פֿאַרקויפֿן",
   "prp_pests": "שעדיקערס",
   "prp_plan_being_kept": "אַ פּלאַן ווערט געהאַלטן.",

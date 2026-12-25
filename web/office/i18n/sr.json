@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "1e2a621e89a122082ee8c7881901d6a3eb70b59fd55770220a7047350ebed8ee",
+ "source_sha256": "25de8807986e9c3dc4436433b403bc74e99ce64971bf9ff3b68eb2c56398d590",
  "texts": {
   "acl_accounts_added": "Додато конта: {n}.",
   "acl_accounts_how": "Додајте колико год конта вам треба: унесите свако у ред, додајте редове или их налепите из табеле.",
@@ -7837,6 +7837,7 @@
   "prp_partners_check": "Провера партнера",
   "prp_party_room": "Сала за прославе",
   "prp_pay_old_rent_in": "Плати стару кирију у деловима",
+  "prp_payment_confirmed": "Плаћање потврђено",
   "prp_percent_sales": "Проценат продаје",
   "prp_pests": "Штеточине",
   "prp_plan_being_kept": "План се поштује.",

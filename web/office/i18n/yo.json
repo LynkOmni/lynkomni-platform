@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "1e2a621e89a122082ee8c7881901d6a3eb70b59fd55770220a7047350ebed8ee",
+ "source_sha256": "25de8807986e9c3dc4436433b403bc74e99ce64971bf9ff3b68eb2c56398d590",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -7837,6 +7837,7 @@
   "prp_partners_check": "Àyẹ̀wò alábàáṣepọ̀",
   "prp_party_room": "Yàrá ayẹyẹ",
   "prp_pay_old_rent_in": "San owó ilé àtijọ́ díẹ̀díẹ̀",
+  "prp_payment_confirmed": "A ti fìdí ìsanwó múlẹ̀",
   "prp_percent_sales": "Ìdá ọjà títà",
   "prp_pests": "Kòkòrò",
   "prp_plan_being_kept": "A ń tẹ̀ lé ètò kan.",

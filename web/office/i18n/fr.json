@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "1e2a621e89a122082ee8c7881901d6a3eb70b59fd55770220a7047350ebed8ee",
+ "source_sha256": "25de8807986e9c3dc4436433b403bc74e99ce64971bf9ff3b68eb2c56398d590",
  "texts": {
   "acl_accounts_added": "{n} comptes ajoutés.",
   "acl_accounts_how": "Ajoutez autant de comptes que nécessaire : saisissez-en un par ligne, ajoutez des lignes ou collez-les depuis un tableur.",
@@ -7837,6 +7837,7 @@
   "prp_partners_check": "La vérification du partenaire",
   "prp_party_room": "Salle des fêtes",
   "prp_pay_old_rent_in": "Payer un ancien loyer en plusieurs fois",
+  "prp_payment_confirmed": "Paiement confirmé",
   "prp_percent_sales": "Pour cent des ventes",
   "prp_pests": "Nuisibles",
   "prp_plan_being_kept": "Un plan est respecté.",

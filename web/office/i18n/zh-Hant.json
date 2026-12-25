@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "1e2a621e89a122082ee8c7881901d6a3eb70b59fd55770220a7047350ebed8ee",
+ "source_sha256": "25de8807986e9c3dc4436433b403bc74e99ce64971bf9ff3b68eb2c56398d590",
  "texts": {
   "acl_accounts_added": "已新增 {n} 個帳戶。",
   "acl_accounts_how": "依需要新增任意數量的帳戶：每列輸入一個、新增列，或從試算表貼上。",
@@ -7837,6 +7837,7 @@
   "prp_partners_check": "合作方的檢查",
   "prp_party_room": "聚會廳",
   "prp_pay_old_rent_in": "分期支付舊租金",
+  "prp_payment_confirmed": "付款已確認",
   "prp_percent_sales": "營業額百分比",
   "prp_pests": "蟲害",
   "prp_plan_being_kept": "分期計畫正在履行。",

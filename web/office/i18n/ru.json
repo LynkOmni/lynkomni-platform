@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "1e2a621e89a122082ee8c7881901d6a3eb70b59fd55770220a7047350ebed8ee",
+ "source_sha256": "25de8807986e9c3dc4436433b403bc74e99ce64971bf9ff3b68eb2c56398d590",
  "texts": {
   "acl_accounts_added": "Добавлено счетов: {n}.",
   "acl_accounts_how": "Добавьте столько счетов, сколько нужно: вводите по одному в строку, добавляйте строки или вставляйте их из таблицы.",
@@ -7837,6 +7837,7 @@
   "prp_partners_check": "Проверка партнёра",
   "prp_party_room": "Зал для праздников",
   "prp_pay_old_rent_in": "Оплатить старую аренду частями",
+  "prp_payment_confirmed": "Платёж подтверждён",
   "prp_percent_sales": "Процент от продаж",
   "prp_pests": "Вредители",
   "prp_plan_being_kept": "План соблюдается.",

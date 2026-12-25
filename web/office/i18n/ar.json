@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "1e2a621e89a122082ee8c7881901d6a3eb70b59fd55770220a7047350ebed8ee",
+ "source_sha256": "25de8807986e9c3dc4436433b403bc74e99ce64971bf9ff3b68eb2c56398d590",
  "texts": {
   "acl_accounts_added": "أُضيف {n} من الحسابات.",
   "acl_accounts_how": "أضف ما تحتاجه من حسابات: اكتب كل حساب في صف، أو أضف صفوفًا، أو الصقها من جدول بيانات.",
@@ -7837,6 +7837,7 @@
   "prp_partners_check": "فحص الشريك",
   "prp_party_room": "قاعة مناسبات",
   "prp_pay_old_rent_in": "دفع الإيجار القديم على أجزاء",
+  "prp_payment_confirmed": "تم تأكيد الدفع",
   "prp_percent_sales": "نسبة من المبيعات",
   "prp_pests": "حشرات أو قوارض",
   "prp_plan_being_kept": "يجري الالتزام بخطة سداد.",

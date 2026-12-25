@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "1e2a621e89a122082ee8c7881901d6a3eb70b59fd55770220a7047350ebed8ee",
+ "source_sha256": "25de8807986e9c3dc4436433b403bc74e99ce64971bf9ff3b68eb2c56398d590",
  "texts": {
   "acl_accounts_added": "{n} حسابونه ورزیات شول.",
   "acl_accounts_how": "څومره حسابونه چې اړتیا لرئ ورزیات کړئ: هر یو په یوه کرښه کې ولیکئ، کرښې ورزیاتې کړئ، یا یې له سپریډشیټ څخه پېست کړئ.",
@@ -7837,6 +7837,7 @@
   "prp_partners_check": "د شریک کتنه",
   "prp_party_room": "د مېلمستیا کوټه",
   "prp_pay_old_rent_in": "زړه کرایه په برخو کې ورکړئ",
+  "prp_payment_confirmed": "تادیه تایید شوه",
   "prp_percent_sales": "د پلور سلنه",
   "prp_pests": "حشرې",
   "prp_plan_being_kept": "د ورکړې پلان عملي کېږي.",

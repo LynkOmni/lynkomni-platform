@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "1e2a621e89a122082ee8c7881901d6a3eb70b59fd55770220a7047350ebed8ee",
+ "source_sha256": "25de8807986e9c3dc4436433b403bc74e99ce64971bf9ff3b68eb2c56398d590",
  "texts": {
   "acl_accounts_added": "{n} खाते जोड़े गए।",
   "acl_accounts_how": "जितने खाते चाहिए जोड़ें: हर एक को एक पंक्ति में लिखें, पंक्तियाँ जोड़ें, या स्प्रेडशीट से चिपकाएँ।",
@@ -7837,6 +7837,7 @@
   "prp_partners_check": "साझेदार की जाँच",
   "prp_party_room": "समारोह कक्ष",
   "prp_pay_old_rent_in": "पुराना किराया किस्तों में चुकाएँ",
+  "prp_payment_confirmed": "भुगतान की पुष्टि हुई",
   "prp_percent_sales": "बिक्री का प्रतिशत",
   "prp_pests": "कीट",
   "prp_plan_being_kept": "योजना का पालन हो रहा है।",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "1e2a621e89a122082ee8c7881901d6a3eb70b59fd55770220a7047350ebed8ee",
+ "source_sha256": "25de8807986e9c3dc4436433b403bc74e99ce64971bf9ff3b68eb2c56398d590",
  "texts": {
   "acl_accounts_added": "{n} ھېسابات قوشۇلدى.",
   "acl_accounts_how": "قانچە ھېسابات كېرەك بولسا قوشۇڭ: ھەر بىرىنى بىر قۇرغا يېزىڭ، قۇر قوشۇڭ ياكى ئېلېكترونلۇق جەدۋەلدىن چاپلاڭ.",
@@ -7837,6 +7837,7 @@
   "prp_partners_check": "ھەمكارنىڭ تەكشۈرۈشى",
   "prp_party_room": "زىياپەت ئۆيى",
   "prp_pay_old_rent_in": "كونا ئىجارىنى بۆلۈپ تۆلەش",
+  "prp_payment_confirmed": "تۆلەم جەزملەشتۈرۈلدى",
   "prp_percent_sales": "سېتىشنىڭ پىرسەنتى",
   "prp_pests": "زىيانداش ھاشارات",
   "prp_plan_being_kept": "پىلان ئىجرا قىلىنىۋاتىدۇ.",
