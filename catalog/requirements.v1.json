@@ -9548,6 +9548,136 @@
    "report": "ts/test/johnny_bkg.test.ts; project doc claude/lynkomni-lynkbooking-tasks.md"
   },
   {
+   "id": "BKG-21",
+   "title": "A flight, ferry, hotel, car, tour and dinner in five currencies: paid once, each with its own ticket",
+   "does": "A flight, ferry, hotel, car, tour and dinner in five currencies: paid once, each with its own ticket",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg2.test.ts; project doc claude/lynkomni-lynkbooking-bkg-21-30-tasks.md"
+  },
+  {
+   "id": "BKG-22",
+   "title": "The middle part fails after payment: only that is owed back, and the repair waits for a yes",
+   "does": "The middle part fails after payment: only that is owed back, and the repair waits for a yes",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg2.test.ts; project doc claude/lynkomni-lynkbooking-bkg-21-30-tasks.md"
+  },
+  {
+   "id": "BKG-23",
+   "title": "'cheap room near the clinic Friday and a taxi': two services, and what was understood first",
+   "does": "'cheap room near the clinic Friday and a taxi': two services, and what was understood first",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg2.test.ts; project doc claude/lynkomni-lynkbooking-bkg-21-30-tasks.md"
+  },
+  {
+   "id": "BKG-24",
+   "title": "100,000 searches in one minute: worked out once each, and nothing shown as free is sold",
+   "does": "100,000 searches in one minute: worked out once each, and nothing shown as free is sold",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg2.test.ts; project doc claude/lynkomni-lynkbooking-bkg-21-30-tasks.md"
+  },
+  {
+   "id": "BKG-25",
+   "title": "240 places in 9 countries: plan, places, bookings and commission agree to the cent",
+   "does": "240 places in 9 countries: plan, places, bookings and commission agree to the cent",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg2.test.ts; project doc claude/lynkomni-lynkbooking-bkg-21-30-tasks.md"
+  },
+  {
+   "id": "BKG-26",
+   "title": "By search, then QR, then the desk: commission once, and nothing after",
+   "does": "By search, then QR, then the desk: commission once, and nothing after",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg2.test.ts; project doc claude/lynkomni-lynkbooking-bkg-21-30-tasks.md"
+  },
+  {
+   "id": "BKG-27",
+   "title": "80,000 customers and 12,000 bookings with 300 wrong rows: named, and nothing live unchecked",
+   "does": "80,000 customers and 12,000 bookings with 300 wrong rows: named, and nothing live unchecked",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg2.test.ts; project doc claude/lynkomni-lynkbooking-bkg-21-30-tasks.md"
+  },
+  {
+   "id": "BKG-28",
+   "title": "A stolen staff account at 03:00: stopped, shown as please check, and all can be undone",
+   "does": "A stolen staff account at 03:00: stopped, shown as please check, and all can be undone",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg2.test.ts; project doc claude/lynkomni-lynkbooking-bkg-21-30-tasks.md"
+  },
+  {
+   "id": "BKG-29",
+   "title": "The payment partner, the text partner and servers fail together: nothing twice, and true words",
+   "does": "The payment partner, the text partner and servers fail together: nothing twice, and true words",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg2.test.ts; project doc claude/lynkomni-lynkbooking-bkg-21-30-tasks.md"
+  },
+  {
+   "id": "BKG-30",
+   "title": "One who cannot read, one who cannot see and one with a basic phone: each books, changes, pays in cash and gets in",
+   "does": "One who cannot read, one who cannot see and one with a basic phone: each books, changes, pays in cash and gets in",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_bkg2.test.ts; project doc claude/lynkomni-lynkbooking-bkg-21-30-tasks.md"
+  },
+  {
    "id": "FLY-01",
    "title": "A family of five with an infant and bags: the first price is the price paid",
    "does": "A family of five with an infant and bags: the first price is the price paid",
@@ -13693,6 +13823,1956 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_cin.test.ts; project doc claude/lynkomni-lynkbooking-cin-tasks.md"
+  },
+  {
+   "id": "TOR-01",
+   "title": "A safari for 26 guests over 9 days: guides, cars, lodges and permits together, or nothing is sold",
+   "does": "A safari for 26 guests over 9 days: guides, cars, lodges and permits together, or nothing is sold",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-02",
+   "title": "Eight permits a day and two companies want the last three: none is promised before it is held",
+   "does": "Eight permits a day and two companies want the last three: none is promised before it is held",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-03",
+   "title": "The balloon stays down on 4 mornings: who leaves first flies first",
+   "does": "The balloon stays down on 4 mornings: who leaves first flies first",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-04",
+   "title": "A guide falls ill at 05:00: the next one speaks both languages and has the licence",
+   "does": "A guide falls ill at 05:00: the next one speaks both languages and has the licence",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-05",
+   "title": "Six are needed and there are five: they decide with the price in front of them",
+   "does": "Six are needed and there are five: they decide with the price in front of them",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-06",
+   "title": "A dive at 16:00 and a flight at 07:00: the danger is said and the dive moved",
+   "does": "A dive at 16:00 and a flight at 07:00: the danger is said and the dive moved",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-07",
+   "title": "Height, weight, age and health for a jump: asked, kept private, and an unsafe booking stopped",
+   "does": "Height, weight, age and health for a jump: asked, kept private, and an unsafe booking stopped",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-08",
+   "title": "1,800 cruise guests, 6 hours and 34 tours: everyone is back 45 minutes before the ship leaves",
+   "does": "1,800 cruise guests, 6 hours and 34 tours: everyone is back 45 minutes before the ship leaves",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-09",
+   "title": "A museum with 200 every 15 minutes: never more than 1,100 inside",
+   "does": "A museum with 200 every 15 minutes: never more than 1,100 inside",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-10",
+   "title": "Twelve places on four sites: the last one is sold once",
+   "does": "Twelve places on four sites: the last one is sold once",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-11",
+   "title": "18 guests, 5 languages, 2 wheelchairs and 3 foods: guide, bus, path and lunch fit all",
+   "does": "18 guests, 5 languages, 2 wheelchairs and 3 foods: guide, bus, path and lunch fit all",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-12",
+   "title": "Adults, children, pick-up and a park fee in another currency: the first price is the last",
+   "does": "Adults, children, pick-up and a park fee in another currency: the first price is the last",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-13",
+   "title": "A guest is missing after a hike: the search starts at the right minute",
+   "does": "A guest is missing after a hike: the search starts at the right minute",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-14",
+   "title": "The old town is closed: another way, and what is lost is repaid",
+   "does": "The old town is closed: another way, and what is lost is repaid",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-15",
+   "title": "Cancelled guests are seen on the tour: a person asks before anybody judges",
+   "does": "Cancelled guests are seen on the tour: a person asks before anybody judges",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-16",
+   "title": "Insurance ends on the 14th: tours from the 15th stop selling by themselves",
+   "does": "Insurance ends on the 14th: tours from the 15th stop selling by themselves",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-17",
+   "title": "Four countries and their visas: late bookers are told what is no longer possible",
+   "does": "Four countries and their visas: late bookers are told what is no longer possible",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-18",
+   "title": "A family is 25 minutes late and the boat has left: the rule and the next free boat decide",
+   "does": "A family is 25 minutes late and the boat has left: the rule and the next free boat decide",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-19",
+   "title": "Six families and one leaves: the price of the other five follows the rule they saw",
+   "does": "Six families and one leaves: the price of the other five follows the rule they saw",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-20",
+   "title": "14 places, 7 stoves and a nut allergy: a safe plan",
+   "does": "14 places, 7 stoves and a nut allergy: a safe plan",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-21",
+   "title": "No whales came: only what was promised decides",
+   "does": "No whales came: only what was promised decides",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-22",
+   "title": "Tips and pay of 23 guides over 400 tours: each guide can check every line",
+   "does": "Tips and pay of 23 guides over 400 tours: each guide can check every line",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-23",
+   "title": "A voice tour in a cave in 9 languages without a network, each at their own speed",
+   "does": "A voice tour in a cave in 9 languages without a network, each at their own speed",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-24",
+   "title": "Fifty good reviews from cousins: the pattern is seen and a person looks",
+   "does": "Fifty good reviews from cousins: the pattern is seen and a person looks",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-25",
+   "title": "Two tours and a bridge for 30: their times are kept apart",
+   "does": "Two tours and a bridge for 30: their times are kept apart",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-26",
+   "title": "96 children: no child goes without a parent's yes to this trip",
+   "does": "96 children: no child goes without a parent's yes to this trip",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-27",
+   "title": "Five sights in 3 days, a closed Monday and a full day: five, or the fair part back",
+   "does": "Five sights in 3 days, a closed Monday and a full day: five, or the fair part back",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-28",
+   "title": "A village guide with a basic phone: sold at an agent point and paid the same day, once",
+   "does": "A village guide with a basic phone: sold at an agent point and paid the same day, once",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-29",
+   "title": "An earthquake during 61 tours: all are counted, and families hear only what is known",
+   "does": "An earthquake during 61 tours: all are counted, and families hear only what is known",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TOR-30",
+   "title": "A year of 90,000 tours: guides, permits, 10% commission, taxes and refunds agree",
+   "does": "A year of 90,000 tours: guides, permits, 10% commission, taxes and refunds agree",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tor.test.ts; project doc claude/lynkomni-lynkbooking-tor-tasks.md"
+  },
+  {
+   "id": "TBL-01",
+   "title": "140 seats, 3 sittings and 61 requests: the most guests, and nobody rushed",
+   "does": "140 seats, 3 sittings and 61 requests: the most guests, and nobody rushed",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-02",
+   "title": "A party of 14 becomes 19: tables are joined and nobody seated is moved",
+   "does": "A party of 14 becomes 19: tables are joined and nobody seated is moved",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-03",
+   "title": "No-shows from the same number: a deposit for them only, and an honest one can explain",
+   "does": "No-shows from the same number: a deposit for them only, and an honest one can explain",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-04",
+   "title": "A nut allergy reaches the kitchen, the waiter and the bill, and is asked again at the table",
+   "does": "A nut allergy reaches the kitchen, the waiter and the bill, and is asked again at the table",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-05",
+   "title": "The chef's table at 120.00 and one leaves: the refund and the chair follow the rule",
+   "does": "The chef's table at 120.00 and one leaves: the refund and the chair follow the rule",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-06",
+   "title": "210 people without a booking: the time told is true within ten minutes",
+   "does": "210 people without a booking: the time told is true within ten minutes",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-07",
+   "title": "45 meals in half an hour: 80 never come at once",
+   "does": "45 meals in half an hour: 80 never come at once",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-08",
+   "title": "A full house and one 600 m away: guests move only after a yes",
+   "does": "A full house and one 600 m away: guests move only after a yes",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-09",
+   "title": "No power at 20:15 with 96 guests: orders and bills go on, and later tables are told",
+   "does": "No power at 20:15 with 96 guests: orders and bills go on, and later tables are told",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-10",
+   "title": "The same table as our wedding day: found, and kept if it can be",
+   "does": "The same table as our wedding day: found, and kept if it can be",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-11",
+   "title": "A wheelchair, a baby chair and a quiet corner at one table: only when it is true",
+   "does": "A wheelchair, a baby chair and a quiet corner at one table: only when it is true",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-12",
+   "title": "418.37 with a shared starter, a gift card and a tip: it adds up",
+   "does": "418.37 with a shared starter, a gift card and a tip: it adds up",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-13",
+   "title": "Rain at 18:40 on a terrace of 60: fifteen bookings are solved in order",
+   "does": "Rain at 18:40 on a terrace of 60: fifteen bookings are solved in order",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-14",
+   "title": "Ramadan: the sittings move with the sunset",
+   "does": "Ramadan: the sittings move with the sunset",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-15",
+   "title": "Five restaurants for one evening: four are free again in time",
+   "does": "Five restaurants for one evening: four are free again in time",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-16",
+   "title": "A critic under another name: nothing is shown, and notes stay lawful",
+   "does": "A critic under another name: nothing is shown, and notes stay lawful",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-17",
+   "title": "A company takes half the room for 70: six changes, one bill, and the other half works",
+   "does": "A company takes half the room for 70: six changes, one bill, and the other half works",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-18",
+   "title": "Running late: the kitchen, the next guests and the rule agree",
+   "does": "Running late: the kitchen, the next guests and the rule agree",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-19",
+   "title": "Nine dishes are gone: only guests who chose one are told, with what is like it",
+   "does": "Nine dishes are gone: only guests who chose one are told, with what is like it",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-20",
+   "title": "0.25 for a seated guest: booked 6, 4 came and 2 more joined",
+   "does": "0.25 for a seated guest: booked 6, 4 came and 2 more joined",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-21",
+   "title": "A rival books 30 tables under false names: seen before the evening",
+   "does": "A rival books 30 tables under false names: seen before the evening",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-22",
+   "title": "Bar, kitchen and hall with their own hours, holidays and last order",
+   "does": "Bar, kitchen and hall with their own hours, holidays and last order",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-23",
+   "title": "A regular in 12 restaurants in 4 countries: each sees what its law allows",
+   "does": "A regular in 12 restaurants in 4 countries: each sees what its law allows",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-24",
+   "title": "An old guest book of 9,000 names in 3 alphabets: joined only when sure",
+   "does": "An old guest book of 9,000 names in 3 alphabets: joined only when sure",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-25",
+   "title": "Closed by the health office for 3 days: each guest is told once, with another place",
+   "does": "Closed by the health office for 3 days: each guest is told once, with another place",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-26",
+   "title": "Four stools by basic phone: three keys",
+   "does": "Four stools by basic phone: three keys",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-27",
+   "title": "21:00 on the night the clocks change: the sitting is still as long",
+   "does": "21:00 on the night the clocks change: the sitting is still as long",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-28",
+   "title": "2 become 5 while another guest books the next table: one of them has it",
+   "does": "2 become 5 while another guest books the next table: one of them has it",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-29",
+   "title": "A buffet on a boat: if the boat waits, the food does too",
+   "does": "A buffet on a boat: if the boat waits, the food does too",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "TBL-30",
+   "title": "A year of 1.2 million guests: seats, no-shows, deposits, commission and tips agree",
+   "does": "A year of 1.2 million guests: seats, no-shows, deposits, commission and tips agree",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_tbl.test.ts; project doc claude/lynkomni-lynkbooking-tbl-tasks.md"
+  },
+  {
+   "id": "APT-01",
+   "title": "340 doctors, 90 rooms and 28 machines: an operation has everything or nothing",
+   "does": "340 doctors, 90 rooms and 28 machines: an operation has everything or nothing",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-02",
+   "title": "2,000 places a day and touts: the limit by person ends it, and people without a phone get in",
+   "does": "2,000 places a day and touts: the limit by person ends it, and people without a phone get in",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-03",
+   "title": "A doctor is away for 3 hours: 11 patients by the need staff set",
+   "does": "A doctor is away for 3 hours: 11 patients by the need staff set",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-04",
+   "title": "A colour, a cut and a massage with gaps between: a day of 14 staff without overlap",
+   "does": "A colour, a cut and a massage with gaps between: a day of 14 staff without overlap",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-05",
+   "title": "Nine visits and one takes 90 minutes more: the route changes, and who will be late is known",
+   "does": "Nine visits and one takes 90 minutes more: the route changes, and who will be late is known",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-06",
+   "title": "12 treatments exactly 7 days apart, never on 3 holidays, with the same nurse",
+   "does": "12 treatments exactly 7 days apart, never on 3 holidays, with the same nurse",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-07",
+   "title": "A video visit over a border: where the law says so, and day for both",
+   "does": "A video visit over a border: where the law says so, and day for both",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-08",
+   "title": "A reminder on a shared phone does not say what the visit is for",
+   "does": "A reminder on a shared phone does not say what the visit is for",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-09",
+   "title": "A teenager, a parent and a guardian from a court: each does only what they may",
+   "does": "A teenager, a parent and a guardian from a court: each does only what they may",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-10",
+   "title": "The interpreter cancels: the customer knows before leaving home",
+   "does": "The interpreter cancels: the customer knows before leaving home",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-11",
+   "title": "60 people at 08:00 and 40 with a time: queue and booking agree on who is next",
+   "does": "60 people at 08:00 and 40 with a time: queue and booking agree on who is next",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-12",
+   "title": "Vaccines: a second dose is kept for each first, and no dose is wasted",
+   "does": "Vaccines: a second dose is kept for each first, and no dose is wasted",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-13",
+   "title": "A visa interview needs five papers: a missing one is found when booking",
+   "does": "A visa interview needs five papers: a missing one is found when booking",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-14",
+   "title": "A first visit at 180.00: 5% but at most 5.00, and nothing after",
+   "does": "A first visit at 180.00: 5% but at most 5.00, and nothing after",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-15",
+   "title": "A stylist leaves with 200 customers: the bookings are safe and customers choose",
+   "does": "A stylist leaves with 200 customers: the bookings are safe and customers choose",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-16",
+   "title": "Six cancelled and four visits: the rule that was shown, and no reason written down",
+   "does": "Six cancelled and four visits: the rule that was shown, and no reason written down",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-17",
+   "title": "A day of mourning declared last night: 3,800 people are moved in their own order",
+   "does": "A day of mourning declared last night: 3,800 people are moved in their own order",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-18",
+   "title": "A second fault: price, time and the next customer are agreed before the work goes on",
+   "does": "A second fault: price, time and the next customer are agreed before the work goes on",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-19",
+   "title": "Prices by person, time and length: the first price is the one paid, or a change is agreed first",
+   "does": "Prices by person, time and length: the first price is the one paid, or a change is agreed first",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-20",
+   "title": "Three days without a network and 260 people: all in order, nobody twice",
+   "does": "Three days without a network and 260 people: all in order, nobody twice",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-21",
+   "title": "A deaf person, a blind person and one with a rare language: each can book the same office",
+   "does": "A deaf person, a blind person and one with a rare language: each can book the same office",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-22",
+   "title": "A judge, a prison visit and a lawyer: names stay hidden from who has no right",
+   "does": "A judge, a prison visit and a lawyer: names stay hidden from who has no right",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-23",
+   "title": "A home with a history of danger: the staff member knows, lawfully, and does not go alone",
+   "does": "A home with a history of danger: the staff member knows, lawfully, and does not go alone",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-24",
+   "title": "A machine cleaned 35 minutes after each use, shared by two dentists",
+   "does": "A machine cleaned 35 minutes after each use, shared by two dentists",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-25",
+   "title": "Donors: the right ones, with their yes, never too soon",
+   "does": "Donors: the right ones, with their yes, never too soon",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-26",
+   "title": "Two relatives far apart and a notary: the first hour good for all three",
+   "does": "Two relatives far apart and a notary: the first hour good for all three",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-27",
+   "title": "False 'faster visa places': the code of the office shows it",
+   "does": "False 'faster visa places': the code of the office shows it",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-28",
+   "title": "A no-show fee at the wrong branch: the old address is found and the money goes back",
+   "does": "A no-show fee at the wrong branch: the old address is found and the money goes back",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-29",
+   "title": "410 offices and 96,000 visits in one weekend: an office that does not agree is not opened",
+   "does": "410 offices and 96,000 visits in one weekend: an office that does not agree is not opened",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "APT-30",
+   "title": "A year's fairness by office and area, no names, and the three left behind",
+   "does": "A year's fairness by office and area, no names, and the three left behind",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_apt.test.ts; project doc claude/lynkomni-lynkbooking-apt-tasks.md"
+  },
+  {
+   "id": "CLS-01",
+   "title": "90 places and 14 teachers ill on Monday: the right classes are kept and the rest is named",
+   "does": "90 places and 14 teachers ill on Monday: the right classes are kept and the rest is named",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-02",
+   "title": "A course of 24 joined at lesson 5: price, missed parts and certificate",
+   "does": "A course of 24 joined at lesson 5: price, missed parts and certificate",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-03",
+   "title": "A 10-class pass frozen for 21 days, shared and partly paid back: the number left is right",
+   "does": "A 10-class pass frozen for 21 days, shared and partly paid back: the number left is right",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-04",
+   "title": "41 on the waiting list and 5 cancel in the last hour: each bike is offered in order",
+   "does": "41 on the waiting list and 5 cancel in the last hour: each bike is offered in order",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-05",
+   "title": "One teacher for 6 children: the seventh waits for a second teacher",
+   "does": "One teacher for 6 children: the seventh waits for a second teacher",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-06",
+   "title": "A driving school: the law's hours, the test and what is still short",
+   "does": "A driving school: the law's hours, the test and what is still short",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-07",
+   "title": "A plan paid, paused, made larger on the 17th and ended: right by days",
+   "does": "A plan paid, paused, made larger on the 17th and ended: right by days",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-08",
+   "title": "A class moves to video: everyone has the right link, and nobody else comes in",
+   "does": "A class moves to video: everyone has the right link, and nobody else comes in",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-09",
+   "title": "600 people in 8 halls with more time for 23: seats, papers and times",
+   "does": "600 people in 8 halls with more time for 23: seats, papers and times",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-10",
+   "title": "A teacher of 5 schools: the way between them counts, and no school sees the others",
+   "does": "A teacher of 5 schools: the way between them counts, and no school sees the others",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-11",
+   "title": "The wrong adult comes for a child: the list stops it",
+   "does": "The wrong adult comes for a child: the list stops it",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-12",
+   "title": "Three children in seven classes: the week with the fewest trips",
+   "does": "Three children in seven classes: the week with the fewest trips",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-13",
+   "title": "A dance course: places in pairs, and singles wait fairly",
+   "does": "A dance course: places in pairs, and singles wait fairly",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-14",
+   "title": "26,000 places at 09:00, residents first and all from 12:00",
+   "does": "26,000 places at 09:00, residents first and all from 12:00",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-15",
+   "title": "The teacher does not come: an answer in ten minutes, and the class goes back on the pass",
+   "does": "The teacher does not come: an answer in ten minutes, and the class goes back on the pass",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-16",
+   "title": "500 places of safety training to be repeated each 12 months: who is late is known before the inspector",
+   "does": "500 places of safety training to be repeated each 12 months: who is late is known before the inspector",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-17",
+   "title": "Somebody is hurt in class: a complete, private record, and a look before the next one",
+   "does": "Somebody is hurt in class: a complete, private record, and a look before the next one",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-18",
+   "title": "Eight are needed and seven are there: they choose with the price in front of them",
+   "does": "Eight are needed and seven are there: they choose with the price in front of them",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-19",
+   "title": "Early, student, member and family prices: only what the school allows is joined",
+   "does": "Early, student, member and family prices: only what the school allows is joined",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-20",
+   "title": "A certificate is copied and sold: its code shows the truth and no other marks",
+   "does": "A certificate is copied and sold: its code shows the truth and no other marks",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-21",
+   "title": "340 teachers paid by pupils present, with a minimum and a bonus",
+   "does": "340 teachers paid by pupils present, with a minimum and a bonus",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-22",
+   "title": "The hall is offline for 4 evenings: who came is known and passes are right",
+   "does": "The hall is offline for 4 evenings: who came is known and passes are right",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-23",
+   "title": "Two language groups join: nobody is in the wrong level",
+   "does": "Two language groups join: nobody is in the wrong level",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-24",
+   "title": "A blind pupil, a wheelchair and one who cannot hear in one pottery class",
+   "does": "A blind pupil, a wheelchair and one who cannot hear in one pottery class",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-25",
+   "title": "A recording without the people who said no",
+   "does": "A recording without the people who said no",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-26",
+   "title": "A school closes for good: what is owed, by whom, and other schools",
+   "does": "A school closes for good: what is owed, by whom, and other schools",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-27",
+   "title": "A pool under 40 people with 3 classes, a club and the public: right each minute",
+   "does": "A pool under 40 people with 3 classes, a club and the public: right each minute",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-28",
+   "title": "Lessons under a tree with a basic phone: passes and presence still work",
+   "does": "Lessons under a tree with a basic phone: passes and presence still work",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-29",
+   "title": "5,000 people for 1,000 places: a fair draw, and empty places filled in the first minutes",
+   "does": "5,000 people for 1,000 places: a fair draw, and empty places filled in the first minutes",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "CLS-30",
+   "title": "A year of 640 schools: money paid ahead, 5% commission, refunds and pay agree",
+   "does": "A year of 640 schools: money paid ahead, 5% commission, refunds and pay agree",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_cls.test.ts; project doc claude/lynkomni-lynkbooking-cls-tasks.md"
+  },
+  {
+   "id": "SPC-01",
+   "title": "220 rooms, 1,400 desks and 60 companies: each sees and books its own and the shared ones",
+   "does": "220 rooms, 1,400 desks and 60 companies: each sees and books its own and the shared ones",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-02",
+   "title": "A year of Mondays with holidays and rooms taken: each date has a named answer",
+   "does": "A year of Mondays with holidays and rooms taken: each date has a named answer",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-03",
+   "title": "14:00 to 23:00 with 5 hours to build and 3 to clear: the hours around it are truly free",
+   "does": "14:00 to 23:00 with 5 hours to build and 3 to clear: the hours around it are truly free",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-04",
+   "title": "35 rooms are booked and empty: free after 15 minutes, never while somebody is inside",
+   "does": "35 rooms are booked and empty: free after 15 minutes, never while somebody is inside",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-05",
+   "title": "A court from basketball to tennis in 25 minutes: net, light and the next group",
+   "does": "A court from basketball to tennis in 25 minutes: net, light and the next group",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-06",
+   "title": "Hours, weekend, night, member, light, cleaning and a deposit: the first price holds all",
+   "does": "Hours, weekend, night, member, light, cleaning and a deposit: the first price holds all",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-07",
+   "title": "Two halls that open into one for 900: selling one closes the big one, and the other way round",
+   "does": "Two halls that open into one for 900: selling one closes the big one, and the other way round",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-08",
+   "title": "The fire rule is 180 and the list has 240: found before the day",
+   "does": "The fire rule is 180 and the list has 240: found before the day",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-09",
+   "title": "Four parts over ten months and one is late: reminders and the date's safety",
+   "does": "Four parts over ten months and one is late: reminders and the date's safety",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-10",
+   "title": "700 people share 420 desks: teams together, and nobody arrives to no place",
+   "does": "700 people share 420 desks: teams together, and nobody arrives to no place",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-11",
+   "title": "A film crew in a street, a house and a square: owner and city both said yes",
+   "does": "A film crew in a street, a house and a square: owner and city both said yes",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-12",
+   "title": "Caterer, sound and florist: each code opens only its door in its time",
+   "does": "Caterer, sound and florist: each code opens only its door in its time",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-13",
+   "title": "34 teams, 6 fields and 11 weeks: good hours go round, for girls and boys alike",
+   "does": "34 teams, 6 fields and 11 weeks: good hours go round, for girls and boys alike",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-14",
+   "title": "A camera in a room for a private medical talk: it is off, and the paper proves it",
+   "does": "A camera in a room for a private medical talk: it is off, and the paper proves it",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-15",
+   "title": "12 rooms too hot: meetings move by need, size and floor",
+   "does": "12 rooms too hot: meetings move by need, size and floor",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-16",
+   "title": "A projector of 1,150.00: age, insurance, deposit and proof make the sum",
+   "does": "A projector of 1,150.00: age, insurance, deposit and proof make the sum",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-17",
+   "title": "A band is 22 minutes over: the next band's yes decides",
+   "does": "A band is 22 minutes over: the next band's yes decides",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-18",
+   "title": "Two groups want the city hall on one day: the published rule, and no opinion",
+   "does": "Two groups want the city hall on one day: the published rule, and no opinion",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-19",
+   "title": "Parking, locker, kitchen and room in one booking: the room moves and the rest follows",
+   "does": "Parking, locker, kitchen and room in one booking: the room moves and the rest follows",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-20",
+   "title": "240 stalls, regular sellers and 90 asking each day: a draw everyone can see",
+   "does": "240 stalls, regular sellers and 90 asking each day: a draw everyone can see",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-21",
+   "title": "A hall in the name of a real company: checked before the key is given",
+   "does": "A hall in the name of a real company: checked before the key is given",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-22",
+   "title": "Noise after 22:00: the host is told, and the record is fair to both",
+   "does": "Noise after 22:00: the host is told, and the record is fair to both",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-23",
+   "title": "One pass for 45 cities: days, taxes and each owner's share",
+   "does": "One pass for 45 cities: days, taxes and each owner's share",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-24",
+   "title": "Doors without network and power: out always, in with a code that was given",
+   "does": "Doors without network and power: out always, in with a code that was given",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-25",
+   "title": "Prayer, nursing and quiet rooms: free of charge and never for a meeting",
+   "does": "Prayer, nursing and quiet rooms: free of charge and never for a meeting",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-26",
+   "title": "14 school halls become shelters for 3,000: by need, and families together",
+   "does": "14 school halls become shelters for 3,000: by need, and families together",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-27",
+   "title": "A hall on the third floor and the lift is out that week: said at once",
+   "does": "A hall on the third floor and the lift is out that week: said at once",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-28",
+   "title": "The building is sold with 1,700 bookings: every contract, deposit and promise goes along",
+   "does": "The building is sold with 1,700 bookings: every contract, deposit and promise goes along",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-29",
+   "title": "A paper book and one phone: they always agree",
+   "does": "A paper book and one phone: they always agree",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
+  },
+  {
+   "id": "SPC-30",
+   "title": "A year of 2,600 spaces: hours, energy, 6% commission, deposits and taxes agree",
+   "does": "A year of 2,600 spaces: hours, energy, 6% commission, deposits and taxes agree",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and places",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_spc.test.ts; project doc claude/lynkomni-lynkbooking-spc-tasks.md"
   },
   {
    "id": "STK-03",
