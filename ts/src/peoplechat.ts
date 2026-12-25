@@ -150,11 +150,11 @@ export class PhDevice {
   /** Somebody is out: a new key for everything from now on, and a group never stays without an admin. */
   private gone(c: PhChat, who: string, kind: "left" | "removed"): void { if (!c.members.some((m) => m.who === who)) return; c.members = c.members.filter((m) => m.who !== who); if (who === this.user) c.state = "left"; else if (c.members.length && !c.members.some((m) => m.admin)) c.members[0]!.admin = true; this.line(c, who, kind, ""); this.mine.delete(c.id); for (const k of [...this.theirs.keys()]) if (k.startsWith(`${c.id}|${who}|`)) this.theirs.delete(k); }
   private async key(group: string): Promise<PzSender> { return this.mine.get(group) ?? this.mine.set(group, await pzSender()).get(group)!; }
-  private shared = new Map<string, Set<string>>();
+  private given = new Map<string, Set<string>>();
   /** Who is in, said by an admin to everyone in, sealed: people invited on the same day learn of each other, and the post office has no say. */
   private async list(c: PhChat): Promise<void> { for (const m of c.members) if (m.who !== this.user) await this.say(m.who, { k: "members", group: c.id, members: c.members, invited: [...c.invited] }, c.id, false); }
   private async toGroup(c: PhChat, w: PhWord): Promise<PhRes> {
-    const k = await this.key(c.id), had = this.shared.get(k.id) ?? this.shared.set(k.id, new Set()).get(k.id)!;
+    const k = await this.key(c.id), had = this.given.get(k.id) ?? this.given.set(k.id, new Set()).get(k.id)!;
     for (const m of c.members) { const devs = (await this.trusted(m.who)).map((d) => `${m.who}/${d.id}`).filter((x) => x !== `${this.user}/${this.id}`); if (devs.every((d) => had.has(d))) continue; const s = await this.seals(m.who, { k: "share", group: c.id, share: pzShare(k) }); if (s.length) this.post.put(this.user, this.id, m.who, s, this.now(), c.id); for (const d of devs) had.add(d); }
     return this.post.putGroup(this.user, this.id, c.id, c.members.map((m) => m.who), await pzSealGroup(k, c.id, JSON.stringify(w)), this.now());
   }

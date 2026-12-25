@@ -86,6 +86,7 @@ import type { SpAnswer, SpLook } from "../../../ts/src/savedposts.js";
 import type { acSample, LearnView } from "../../../ts/src/academylearn.js";
 import type { MyWallet, wlSample } from "../../../ts/src/mywallet.js";
 import type { MyNames } from "../../../ts/src/mynames.js";
+import type { PeopleView } from "../../../ts/src/peopleview.js";
 import type { MyCards, kdSample } from "../../../ts/src/mycards.js";
 import type { rwAddDays } from "../../../ts/src/rewardslive.js";
 import { WALLET } from "../../../ts/src/wallet.generated.js";
@@ -176,7 +177,7 @@ const S = {
   coolOffUntil: 0, locked: false, advanced: false, secondWay: true, held: "" as "" | "locked" | "cool_off",
   contactChange: null as null | { until: number }, signupWay: "phone" as "phone" | "email",
   nset: { off: [] as string[], muted: [] as string[], paused: false, dnd: false, summary: false, lock: "neutral" as "neutral" | "full" | "none", deputy: null as null | number, tested: false, health: false, reminders: [] as { id: string; at: number }[] },
-  learn: "", pcThread: "", pcDraft: "", pcWarn: [] as string[], pcDetails: "", pcReport: false,
+  learn: "", pcThread: "", ppThread: "", pcDraft: "", pcWarn: [] as string[], pcDetails: "", pcReport: false,
   lines: [] as Line[], sent: [] as Sent[], bellFilter: "all", lastOpened: 0, whyNid: "",
   history: [] as { id: string; action: string; ran: boolean; why: string; at: number; undone: boolean; was?: string }[], pendingAssist: null as null | string, assistFresh: false, ask: "",
 };
@@ -370,7 +371,7 @@ function arrived(page: Page): void {
 }
 function crumbs(): string {
   if (!signedIn()) return "";
-  if (S.screen === "messages" && S.pcThread) return "";   // an open chat has its own way back to all chats
+  if (S.screen === "messages" && (S.pcThread || S.ppThread)) return "";   // an open chat has its own way back to all chats
   if (S.size === "phone") { const back = wayBackHtml(wayLook(), wayBackTo(TRAIL)); if (back) return back; }   // no browser bar here: the arrow says where it goes
   let steps: string[] = []; try { steps = trail("account.lynkomni.com", screenPath()); } catch { return ""; }
   const label = (p: string) => (p === "/" ? t("page_overview") : t(`page_${PAGES.find((x) => pagePath(x) === p) ?? "overview"}`));
@@ -525,6 +526,9 @@ const OWN_LOOK: OwnLook = { t, icon: (id) => icon(id), lang: () => (isTest() ? "
 const MPIC: MyPicture = madeLater((): MyPicture => { late<typeof setBrandPlaceholders>("setBrandPlaceholders")({ person: DATA.icons["ui-user"] ?? "", business: "", cover: "", edit: DATA.icons["ui-edit"] ?? "" }); return new (late<typeof MyPicture>("MyPicture"))(OWN_LOOK, () => MNS.display()); });
 const IDH: IdeasHost = madeLater((): IdeasHost => late<typeof ownSample>("ownSample")(new (late<typeof IdeasHost>("IdeasHost"))("me", () => ({ service: "lynkomni", language: isTest() ? "en" : S.lang, country: S.country }), (k) => EN[k] ?? k, T_NOW() * 1000), (k) => EN[k] ?? "", T_NOW()));
 const MIDEAS: MyIdeas = madeLater((): MyIdeas => new (late<typeof MyIdeas>("MyIdeas"))(OWN_LOOK, IDH, late<typeof ownServices>("ownServices"))), LEAVE: Leaving = madeLater((): Leaving => new (late<typeof Leaving>("Leaving"))(OWN_LOOK, IDH));
+// LynkChat for people (CHAT step 2): friends, family and groups on Messages; a practice version until its gates are done
+const PP_NAMES: Readonly<Record<string, string>> = { "aline.m": "Aline", "ben.k": "Ben", "mum.w": "Marie", "sam.o": "Sam" };
+const PPL: PeopleView = madeLater((): PeopleView => new (late<typeof PeopleView>("PeopleView"))({ ...pcLook(), t: (k, v) => t(k, v), prefix: "pp:", me: () => S.signUp.username || "grace.k", online: pcOnline, now: () => Math.floor(Date.now() / 60_000), again: () => { S.ppThread = PPL.open; draw(); }, name: (u) => PP_NAMES[u] ?? (u === (S.signUp.username || "grace.k") ? t("person_name") : `@${u}`) }));
 const MNS: MyNames = madeLater((): MyNames => new (late<typeof MyNames>("MyNames"))({ t, icon: (id) => icon(id), lang: () => (isTest() ? "en" : S.lang), prefix: "mn:", online: () => S.link !== "offline", now: () => T_NOW(), chip: (s) => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`,
   later: (fn) => { window.setTimeout(() => { fn(); if (S.screen === "names") draw(); }, 1500); } },
   { history: [["Grace U.", T_NOW() - 200 * DAY], ["Grace K.", T_NOW() - 5 * DAY]], latin: "", username: "grace.k", legal: "Grace Uwase Kamana", signedUp: T_NOW() - 200 * DAY, checked: true, mark: false, asked: null, partner: true,
@@ -868,7 +872,8 @@ function page(): string {
       <div class="card"><h2>${esc(t("close_account"))}</h2><p class="muted">${esc(t("close_hint"))}</p>${elClosingHtml(wyLook(), elApps())}${S.closing ? `${wait(t("close_requested", { when: dateOf(S.closing) }))}<div class="actions"><button class="primary" data-act="close:cancel">${esc(t("keep_account"))}</button></div>${LEAVE.html()}` : `<div class="actions"><button class="secondary" data-act="stepup:close">${esc(t("close_account"))}</button></div>`}</div></div>`;
     case "permissions": pmLoad(); return `<div class="card wide">${permissionsPageHtml(t, PM_STATES)}</div>`;   // PERMISSIONS UPDATE: what this browser lets LynkOmni use
     case "notifications": return notificationSettings();
-    case "messages": return `${pageTitle("messages")}${pcPage()}${S.pcThread ? "" : `<div class="card">${messagesList([...S.sent].sort((x, y) => y.at - x.at).map((m) => ({ ...m, title: t(m.title) })), t, icon, (ms) => whenOf(ms / 1000))}</div>${sentMe()}`}`;
+    case "messages": if (S.ppThread && lateReady()) { PPL.open = S.ppThread; return `${pageTitle("messages")}${PPL.html()}`; } if (lateReady()) PPL.open = "";
+      return `${pageTitle("messages")}${pcPage()}${S.pcThread || !lateReady() ? "" : PPL.html()}${S.pcThread ? "" : `<div class="card">${messagesList([...S.sent].sort((x, y) => y.at - x.at).map((m) => ({ ...m, title: t(m.title) })), t, icon, (ms) => whenOf(ms / 1000))}</div>${sentMe()}`}`;
     case "assist": return assistPage();
     case "support": {
       const desk = (side: "internal" | "external") => t(side === "external" ? "support_seller" : "support_workspace");
@@ -1025,7 +1030,8 @@ function draw(): void { if (S.screen === "showpass" && !PASSES.ask) S.screen = "
   const toasts = S.undo.openToasts(Date.now()).map((u) => undoToast(u, Date.now(), t, icon)).join("");
   const shellHtml = `<div class="shell">${head}<div class="shell-body">${beside ? nav : "<i hidden></i>"}${column || "<i hidden></i>"}<main class="shell-main" id="main"><div data-wait-area data-wrap>${paying ? "" : crumbs()}${row}${page()}</div>${paying ? "" : `<div class="footer-line">${esc(S.realUser ? "" : t("sandbox"))} <span class="deeplink">account.lynkomni.com${esc(screenPath())}</span></div><div id="footSlot"></div>`}</main></div>${beside ? "" : nav}${overlay()}<div class="toasts">${toasts}</div></div>`;
   if (!patchShell(d, shellHtml)) { d.innerHTML = shellHtml; placeFooter(d); }
-  if (drawnAt !== screenPath()) { if (scrolled) { const m = document.getElementById("main"); if (m) m.scrollTop = 0; scrolled = false; } drawnAt = screenPath(); }   // another page starts at its top; Back puts the kept scroll back after this
+  const drawnNow = `${screenPath()}|${S.pcThread}|${S.ppThread}`;
+  if (drawnAt !== drawnNow) { if (scrolled) { const m = document.getElementById("main"); if (m) m.scrollTop = 0; scrolled = false; } drawnAt = drawnNow; }   // another page or chat starts at its top; Back puts the kept scroll back after this
   const dc = `device ${S.size}${turned() ? " side" : ""}`; if ($("#device").className !== dc) $("#device").className = dc;
   if (S.testSize !== "auto") applyLayout(d, layout);
   if ($("#tab").className !== `tab ${S.theme}`) $("#tab").className = `tab ${S.theme}`;                       // the tab and its icon follow the page theme (brand surface "favicon")
@@ -1125,7 +1131,7 @@ function act(a: string): void {
     }
     case "way": {   // the Back arrow that names where it goes, and Recent (NAVIGATION UPDATE 102.10)
       if (v === "back") { TRAIL?.back(); return; }
-      const to = PAGES.find((x) => pagePath(x) === v.slice(3)); if (to) { S.screen = to; S.pcThread = ""; S.overlay = null; draw(); } return;
+      const to = PAGES.find((x) => pagePath(x) === v.slice(3)); if (to) { S.screen = to; S.pcThread = ""; S.ppThread = ""; S.overlay = null; draw(); } return;
     }
     case "nav": { if (v === "more") { S.overlay = S.overlay === "pages" ? null : "pages"; draw(); return; } S.screen = pick(SCREENS, v, S.screen); S.overlay = null; draw(); return; }
     case "ptab": { const to = PLACE_START[v]; if (to) S.screen = pick(SCREENS, to, S.screen); S.overlay = null; draw(); return; }
@@ -1153,6 +1159,7 @@ function act(a: string): void {
     case "oi": MIDEAS.act(`oi:${v}`); draw(); return;
     case "ol": LEAVE.act(`ol:${v}`); draw(); return;
     case "fk": IDH.act(`fk:${v}`, T_NOW() * 1000); draw(); return;
+    case "pp": PPL.act(`pp:${v}`); S.ppThread = PPL.open; draw(); return;   // friends and family
     case "mn": MNS.act(`mn:${v}`); draw(); return;   // your names
     case "kd": MCD.act(`kd:${v}`); if (S.overlay !== "stepup") draw(); return;   // my cards
     case "mrp": MRP.act(`mrp:${v}`); draw(); return;   // the wallet's own copies
@@ -1184,7 +1191,7 @@ function act(a: string): void {
       draw(); return;
     }
     case "pc": pcAct(v); return;
-    case "go": S.screen = pick(SCREENS, v, S.screen); S.overlay = null; S.pcThread = ""; if (v === "recover") S.recover = { otherDevice: null, hasCode: null, started: null }; draw(); return;
+    case "go": S.screen = pick(SCREENS, v, S.screen); S.overlay = null; S.pcThread = ""; S.ppThread = ""; if (v === "recover") S.recover = { otherDevice: null, hasCode: null, started: null }; draw(); return;
     case "place": { const p = v.replace(/^page-/, ""); if (v.startsWith("page-")) S.screen = pick(SCREENS, p, S.screen); S.overlay = null; draw(); return; }
     case "lang": S.lang = pick(Object.keys(PACKS), v, S.lang); $<HTMLSelectElement>("#cLang").value = S.lang; S.overlay = null; draw(); return;
     case "view": S.override = v === "auto" ? null : (VIEWS as readonly string[]).includes(v) ? v : null; S.overlay = null; draw(); record("InterfaceChosen", "device", { interface: S.choice?.interface, rule: S.choice?.rule }); return;
@@ -1421,7 +1428,8 @@ function init(): void {
     if (el.id === "cmdIn") { S.query = plain(el.value); const list = $("#cmdList"); const index = overlay(); const m = /<ul id="cmdList"[^>]*>([\s\S]*?)<\/ul>/.exec(index); if (list && m) list.innerHTML = m[1]!; }
     if (el.dataset["in"]?.startsWith("wy:")) { waysInput(WY, el.dataset["in"], el.value, el.checked); if (el.type === "checkbox") draw(); else waysTyped(document, WY, el.dataset["in"], t); return; }
     if (el.dataset["in"] === "el:code") { EL.typed = el.value; return; }
-    if (el.dataset["in"] === "chat") { S.pcDraft = el.value; return; }
+    if (el.dataset["in"] === "chat") { if (S.ppThread) PPL.input("chat", el.value); else S.pcDraft = el.value; return; }
+    if (el.dataset["in"]?.startsWith("pp:")) { if (PPL.input(el.dataset["in"], el.value)) draw(); return; }
     if (el.dataset["in"]?.startsWith("pt:f:")) { S.ptF[el.dataset["in"].slice(5)] = el.value; return; }
     if (el.dataset["file"]?.startsWith("su:")) { S.suNote = "su_ok_sample"; draw(); return; }
     if (el.dataset["in"]?.startsWith("su:sk:f:")) { S.suAcct.f[el.dataset["in"].slice(8)] = el.value; return; }
@@ -1448,7 +1456,7 @@ function init(): void {
   $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["in"] === "el:as") { EL.as = el.value; draw(); return; } if (el.dataset["in"]?.startsWith("mw:")) { MWK.input(el.dataset["in"], el.value); draw(); return; } if (el.dataset["in"] === "dv:limit") { MDV.input("dv:limit", el.value); draw(); return; } if (el.dataset["in"] === "oi:service") { MIDEAS.input("oi:service", el.value); draw(); return; } if (/^(toggle|mc|md|td|kd|mn|op|oi|mw|ds|sp):/.test(el.dataset["act"] ?? "") || el.dataset["act"]?.startsWith("ps:") || el.dataset["act"]?.startsWith("el:pick:") || el.dataset["act"] === "el:hide") act(el.dataset["act"]!); else if (LV.redraws(el.dataset["in"] ?? "")) { LV.input(el.dataset["in"]!, el.value); draw(); } else if (el.dataset["in"]?.startsWith("md:time:")) { MDP.keepFor(el.dataset["in"].slice(8), el.value, S.link !== "offline"); draw(); } else if (el.dataset["in"] === "ad:label") MAD.input("ad:label", el.value); else if (el.dataset["file"] === "td:back" && el.files?.[0]) void el.files[0].arrayBuffer().then((b) => takeBack(new Uint8Array(b))); });   // a tick acts once, on change
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && !(e.target as HTMLElement).matches("input,select,textarea")) { e.preventDefault(); act("shell:search"); }
-    if (e.key === "Enter" && (e.target as HTMLElement).dataset?.["in"] === "chat") { e.preventDefault(); S.pcDraft = (e.target as HTMLInputElement).value; pcSend(); return; }
+    if (e.key === "Enter" && (e.target as HTMLElement).dataset?.["in"] === "chat") { e.preventDefault(); if (S.ppThread) { PPL.input("chat", (e.target as HTMLInputElement).value); PPL.act("pp:send"); draw(); return; } S.pcDraft = (e.target as HTMLInputElement).value; pcSend(); return; }
     if (e.key === "Escape" && S.overlay) { S.overlay = null; draw(); return; }
     const group = (document.activeElement as HTMLElement | null)?.closest<HTMLElement>(".ash-bottom, .ash-rail, .pn-menu, .lgrid, .choices");
     if (group) arrowNav(e, group, $("#display").dir === "rtl");                   // keyboard, remote and switch access move inside a group
@@ -1470,7 +1478,7 @@ function init(): void {
 /** Back and Forward (NAVIGATION UPDATE 102): every page has its address (screenPath), the shared history part watches after
  *  each draw, and the browser bar's Back, Forward and Reload, Alt with the arrows and the mouse's buttons work. An open panel
  *  closes on Back first on a phone; a finished sign-in or sign-up leaves history, and signing out clears it. */
-const PLACE_KEYS = ["screen", "pcThread", "learn"] as const;
+const PLACE_KEYS = ["screen", "pcThread", "ppThread", "learn"] as const;
 type Place = { [K in (typeof PLACE_KEYS)[number]]: (typeof S)[K] };
 let drawnAt = "", scrolled = false;
 document.addEventListener("scroll", (e) => { if ((e.target as HTMLElement).id === "main") scrolled = true; }, { capture: true, passive: true });
@@ -1480,7 +1488,7 @@ const FLOWS: Record<string, string> = { "/sign-in": "sign_in", "/sign-up": "sign
 const GUARD = new LeaveGuard(HISTORY_RULES, () => document.getElementById("display"), (k) => t(k));
 function startTrail(): void {
   TRAIL = new ScreenTrail<Place>(HISTORY_RULES, {
-    address: () => (S.screen === "messages" && S.pcThread ? `${screenPath()}?step=chat` : S.screen === "learning" && lateReady() && LV.place() ? `${screenPath()}?step=${LV.place().replace(".", "-")}` : screenPath()),
+    address: () => (S.screen === "messages" && (S.pcThread || S.ppThread) ? `${screenPath()}?step=chat` : S.screen === "learning" && lateReady() && LV.place() ? `${screenPath()}?step=${LV.place().replace(".", "-")}` : screenPath()),
     snapshot: () => Object.fromEntries(PLACE_KEYS.map((k) => [k, S[k]])) as Place,
     restore: (c) => { Object.assign(S, c); if (S.screen === "learning") whenLate(() => { LV.goto(S.learn); draw(); }); S.overlay = null; draw(); },
     view: () => ({ scroll: document.getElementById("main")?.scrollTop ?? 0 }),

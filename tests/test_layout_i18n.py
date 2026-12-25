@@ -337,6 +337,14 @@ class AccountLayout(DarkPass, unittest.TestCase):
         pg.click('[data-act="pc:sendmasked"]'); pg.click('[data-act="pc:stop"]'); pg.click('[data-act="pc:mute:hour"]'); check("chat sent hidden")
         pg.click('.ch-more >> nth=0'); check("chat message details"); pg.click('[data-act="pc:closedetails"]')
         pg.click('[data-act="pc:back"]'); pg.click('[data-act="pc:open:support"]'); check("chat with LynkSupport")
+        # LynkChat for people (ts/src/peopleview.ts): a friend, a stranger who asks, a group, the numbers, reporting and blocking
+        pg.click('#stateButtons button[data-state="messages"]'); pg.wait_for_selector('[data-act="pp:open:mum.w"]'); check("friends and family")
+        pg.click('[data-act^="pp:yes:"] >> nth=0'); pg.wait_for_selector('[data-act="pp:all"]'); check("friend said yes")
+        pg.click('[data-act="pp:all"]'); pg.click('[data-act="pp:open:aline.m"]'); pg.fill("#chIn", "See you there"); pg.click('[data-act="pp:send"]'); pg.wait_for_selector('[data-act^="pp:back:"] >> nth=1'); check("friend sent")
+        pg.click('[data-act="pp:safety"]'); pg.wait_for_selector(".pp-digits"); check("friend numbers"); pg.click('[data-act="pp:report"]'); check("friend report why")
+        pg.click('[data-act="pp:send_report"]'); check("friend reported and blocked")
+        pg.fill("#pp-to", "nobody.here"); pg.fill("#pp-first", "Hello"); pg.click('[data-act="pp:write"]'); pg.wait_for_selector(".pp .notice, .pp [role=alert]"); check("friend nobody")
+        pg.fill("#pp-group", "Sunday lunch"); pg.click('[data-act="pp:group"]'); pg.wait_for_selector('[data-act="pp:leave"]'); check("friend group"); pg.click('[data-act="pp:all"]')
         # section 7: Saved posts (ts/src/savedposts.ts): save two, read a corrected and a moved copy, then the list offline
         pg.click('#stateButtons button[data-state="saved"]'); pg.click('[data-act^="sp:save:"] >> nth=0'); pg.click('[data-act^="sp:save:"] >> nth=0'); check("saved posts two")
         pg.click('[data-act^="sp:open:"] >> nth=0'); check("saved post corrected"); pg.click('[data-act="sp:back"]')
