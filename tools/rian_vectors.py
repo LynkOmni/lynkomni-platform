@@ -95,10 +95,13 @@ JOBS = [
      [PLAN1, '{"facts":[{"name":"buying","value":"98","passage":1},{"name":"selling","value":"106","passage":1},{"name":"pula","value":"2,000","passage":2},{"name":"card, percent","value":"1","passage":2}]}'] + ['{"gives":"RWF","gets":"pula"}'] * 2 + ['{"sum":"2,000 * F2 * 1.01"}', '{"sum":"F3 * 106 * (1 + F4 / 100)"}', '{"sum":"F3 * F2 + F3 * F2 * 0.01"}', '{"sum":"F3 * F1 * 1.01"}']),
     *(("What did the stall gain?", [{"name": "Note", "text": "The stall bought 50 umbrellas at 2,600 RWF each. 6 were broken. The other 44 were sold at 4,000 RWF each."}], "business_computer", None,
        [PLAN1, '{"facts":[{"name":"bought","value":"50","passage":1},{"name":"cost of one","value":"2,600","passage":1},{"name":"broken","value":"6","passage":1},{"name":"sold","value":"44","passage":1},{"name":"price of one","value":"4,000","passage":1}]}', '{"sum":"(F5 - F2) * (F1 - F3)"}', '{"sum":"F4 * (F5 - F2)"}', '{"sum":"(F5 - F2) * F4"}'] + rest)
-      for rest in (['@{"why":"50 were paid for","sum":"F4 * F5 - F1 * F2"}'], ['@{"sum":"F4 * (F5 - F2)"}'], ["@nonsense", '@{"sum":"44 * (4000 - 2600)"}'], ["@nonsense", "@nonsense"], ['@{"sum":"","missing":"the rent"}'])),
+      for rest in (['@{"why":"50 were paid for","sum":"F4 * F5 - F1 * F2"}'], ['@{"sum":"F4 * (F5 - F2)"}'], ["@nonsense", '@{"sum":"44 * (4000 - 2600)"}'], ["@nonsense", "@nonsense"], ['@{"sum":"","missing":"the rent"}'], ['@{"sum":{"missing":"F4 * F5 - F1 * F2","complete":"(F4 * F5) - (F1 * F2)"}}'], ['@{"sum":{"missing":"F4 * F5","complete":"F4 * (F5 - F2)"}}'])),
     *(("How many RWF for 30,000 yen?", [{"name": "Rates", "text": "Yen: buying 8 RWF, selling 9.5 RWF."}], "business_computer", None,
        [PLAN1, '{"facts":[{"name":"buying","value":"8","passage":1},{"name":"selling","value":"9.5","passage":1}]}', '{"gives":"30,000 yen","gets":"RWF"}', '{"gives":"money","gets":"yen"}', third] + [json.dumps({"sum": s}) for s in ss])
       for third, ss in (('@{"gives":"money","gets":"yen"}', ("30000 * F2",) * 3), ('@{"gives":"yen","gets":"money"}', ("30000 * F2",) * 3), ('@{"gives":"money","gets":"yen"}', ("30000 * F2", "30000 * F1", "30000 * F2", "30000 * F2")), ("@{}", ("30000 * F2",) * 3))),
+    *(("What did the stand gain?", [{"name": "Note", "text": "The stand bought 200 roses at 300 RWF each. 25 withered. The other 175 were sold at 550 RWF each. The bus cost 1,200 RWF."[:n]}], "business_computer", None,
+       [PLAN1, '{"facts":[{"name":"bought","value":"200","passage":1},{"name":"cost of one","value":"300","passage":1},{"name":"sold","value":"175","passage":1},{"name":"price of one","value":"550","passage":1}]}'] + ['{"sum":"F3 * F4 - F1 * F2"}'] * 3 + ['@{"sum":"F3 * F4 - (F1 - 25) * F2"}'])
+      for n in (97, 200)),
     ("STOP", DOCS, "lynkomni_server", "crux_100", [PLAN, READ, M]),
 ]
 

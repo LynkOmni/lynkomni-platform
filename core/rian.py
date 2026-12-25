@@ -398,6 +398,7 @@ def take(job, reply, ms=0):
         if want["kind"] in ("side", "side_shop"):
             _side(job, a, r)
         elif want["kind"] == "rest":
+            r = r["sum"] if isinstance(r.get("sum"), dict) else r
             keys = {_try_sum(job, x)["key"] for x in ([r] if isinstance(r.get("sum"), str) else [{"sum": v} for v in r.values() if isinstance(v, str) and _is_sum(v)])}
             key = keys.pop() if len(keys) == 1 else "bad"                    # a reply may give its sum under a name of its own; two different ones say nothing
             a["rest"].append(key)
@@ -714,17 +715,25 @@ def _best_tries(a):
     return [t for t in a["tries"] if t["key"] == best]
 
 
+def _told_twice(v, held):
+    """200 bought, 25 withered, 175 sold: a sum that uses 200 and 175 has the 25 in it already. held: the numbers of the passage every sum uses."""
+    whole = [int(x) for x in held if x.isdigit()]
+    return v.isdigit() and int(v) > 1 and any(a > b and a >= D["told_twice_from"] and int(v) in (a - b, a + b) for a in whole for b in whole)
+
+
 def _rest(job, a):
-    """The numbers of the passages that an agreed sum leaves out, each with its line: [(number, line)]. A price known not to count is not one of them."""
+    """The numbers of the passages that an agreed sum leaves out, each with its line: [(number, line)]. A price known not to count is not one of them,
+    nor a count the used ones tell already."""
     tries = _best_tries(a)
     if tries[0]["key"] == "missing":
         return []
     used = set.intersection(*(_used(job, [t]) for t in tries))
     out, seen = [], set()
     for p in _near(job, a):
+        held = used & set(map(_plain, numbers_in(p["text"], job["decimal"])))
         for line in p["text"].split("\n"):
             for v in map(_plain, numbers_in(line, job["decimal"])):
-                if v not in used and v not in seen and not _other_price(job, a, {"value": v, "passage": p["n"]}):
+                if v not in used and v not in seen and not _told_twice(v, held) and not _other_price(job, a, {"value": v, "passage": p["n"]}):
                     seen.add(v)
                     out.append((v, line.strip()[:120]))
     return out[:D["rest_max"]]

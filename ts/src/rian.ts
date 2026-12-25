@@ -309,10 +309,17 @@ function riGain(job: RiJob, a: RiAsk, tries: readonly RiTry[]): boolean {
   return tries.every((t) => [...t.sum!.replace(/\s/g, "").matchAll(/(F[0-9]+|[0-9]+(?:\.[0-9]+)?)-\(?(F[0-9]+|[0-9]+(?:\.[0-9]+)?)/g)].some((m) => lines.some((l) => riPlain(l.sell) === value(m[1]!) && riPlain(l.buy) === value(m[2]!))));
 }
 const riBestTries = (a: RiAsk): RiTry[] => { const b = riBest(riCount(a)); return a.tries.filter((t) => t.key === b); };
-/** The numbers of the passages that an agreed sum leaves out, each with its line. A price known not to count is not one of them. */
+/** 200 bought, 25 withered, 175 sold: a sum that uses 200 and 175 has the 25 in it already. held: the numbers of the passage every sum uses. */
+function riToldTwice(v: string, held: readonly string[]): boolean {
+  const whole = held.filter((x) => /^[0-9]+$/.test(x)).map(BigInt), n = /^[0-9]+$/.test(v) ? BigInt(v) : 0n;
+  return n > 1n && whole.some((a) => a >= BigInt(RIR.told_twice_from) && whole.some((b) => a > b && (n === a - b || n === a + b)));
+}
+/** The numbers of the passages that an agreed sum leaves out, each with its line. A price known not to count is not one of them, nor a count the
+ *  used ones tell already. */
 function riRest(job: RiJob, a: RiAsk): [string, string][] {
   const tries = riBestTries(a); if (tries[0]!.key === "missing") return []; const sets = tries.map((t) => riUsed(job, [t])), out: [string, string][] = [], seen = new Set<string>();
-  for (const p of riNear(job, a)) for (const line of p.text.split("\n")) for (const v of riNumbersIn(line, job.decimal).map(riPlain)) if (!sets.every((s) => s.has(v)) && !seen.has(v) && !riOtherPrice(job, a, { name: "", value: v, passage: p.n })) { seen.add(v); out.push([v, Array.from(line.trim()).slice(0, 120).join("")]); }
+  for (const p of riNear(job, a)) { const held = riNumbersIn(p.text, job.decimal).map(riPlain).filter((v) => sets.every((s) => s.has(v)));
+    for (const line of p.text.split("\n")) for (const v of riNumbersIn(line, job.decimal).map(riPlain)) if (!sets.every((s) => s.has(v)) && !seen.has(v) && !riToldTwice(v, held) && !riOtherPrice(job, a, { name: "", value: v, passage: p.n })) { seen.add(v); out.push([v, Array.from(line.trim()).slice(0, 120).join("")]); } }
   return out.slice(0, RIR.rest_max);
 }
 function riRightPrices(job: RiJob, a: RiAsk): boolean {
@@ -359,7 +366,7 @@ export function riTake(job: RiJob, reply: string, ms = 0): RiJob {
     job.read_to += RIR.chunk_passages; if (job.read_to >= riOpen(job).length) { job.state = "working"; if (!job.facts.length) job.facts = riOwnReading(job); }
   } else { const a = job.asks!.find((x) => x.outcome === null)!; 
     if (want.kind === "side" || want.kind === "side_shop") riSide(job, a, r);
-    else if (want.kind === "rest") { const keys = new Set((typeof r.sum === "string" ? [r] : Object.values(r).filter((v): v is string => typeof v === "string" && riIsSum(v)).map((sum) => ({ sum }))).map((x) => riTrySum(job, x).key)), key = keys.size === 1 ? [...keys][0]! : "bad";   // a reply may give its sum under a name of its own; two different ones say nothing
+    else if (want.kind === "rest") { const said = r.sum && typeof r.sum === "object" && !Array.isArray(r.sum) ? r.sum as Record<string, unknown> : r, keys = new Set((typeof said.sum === "string" ? [said] : Object.values(said).filter((v): v is string => typeof v === "string" && riIsSum(v)).map((sum) => ({ sum }))).map((x) => riTrySum(job, x).key)), key = keys.size === 1 ? [...keys][0]! : "bad";   // a reply may give its sum under a name of its own; two different ones say nothing
       a.rest!.push(key); if (key === riBestTries(a)[0]!.key) { a.outcome = "answered"; a.why = null; } else if (key !== "bad" || a.rest!.length > 1) { a.outcome = "unsure"; a.why = "left_out"; } }
     else { const t = a.kind === "number" ? riTrySum(job, r) : riTryWords(job, r); if (t.sum !== undefined) { const used = riUsed(job, [t]); if (!riAgreedPrices(a).every((x) => used.has(x))) { t.key = "side"; t.unit = ""; } } a.tries.push(t); riSameButRounded(a); riSettle(a); if ((a.outcome as string | null) === "answered" && a.sides?.length && !riRightPrices(job, a)) { a.outcome = "unsure"; a.why = "rate_side"; } else if ((a.outcome as string | null) === "answered" && a.kind === "number" && riRest(job, a).length) { a.outcome = null; a.why = null; a.rest = []; } }
     riRuleFirst(job, a); riWordsBack(job, a); riTwice(job, a);

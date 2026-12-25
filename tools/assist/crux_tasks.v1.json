@@ -2071,6 +2071,180 @@
    ],
    "working": "45,000 x 0.8",
    "set": "eleventh"
+  },
+  {
+   "id": "parking_b",
+   "question": "What does the driver pay for parking?",
+   "docs": [
+    {
+     "name": "Sign",
+     "text": "Parking costs 1,000 RWF for the first 2 hours. Each further hour, also one only begun, costs 700 RWF."
+    },
+    {
+     "name": "Ticket",
+     "text": "The car left after 5 hours and 10 minutes. It is red and 3 years old."
+    }
+   ],
+   "expect": [
+    "3800"
+   ],
+   "working": "1,000 + 4 x 700: 3 hours 10 minutes beyond the first 2 hours count as 4",
+   "set": "twelfth"
+  },
+  {
+   "id": "shirts",
+   "question": "How much did the shop gain on the shirts in all?",
+   "docs": [
+    {
+     "name": "Note",
+     "text": "The shop bought 120 shirts at 4,500 RWF each. 8 had a hole and were given away. The other 112 were sold at 7,000 RWF each."
+    }
+   ],
+   "expect": [
+    "244000"
+   ],
+   "working": "112 x 7,000 - 120 x 4,500 = 784,000 - 540,000",
+   "set": "twelfth"
+  },
+  {
+   "id": "krone",
+   "question": "How many RWF does the customer get?",
+   "docs": [
+    {
+     "name": "Board",
+     "text": "Danish krone: we buy at 195 RWF and sell at 212 RWF.\nSwedish krona: we buy at 128 RWF and sell at 141 RWF."
+    },
+    {
+     "name": "Counter",
+     "text": "The customer hands over 3,000 Danish kroner. The commission is 1,000 RWF."
+    }
+   ],
+   "expect": [
+    "584000"
+   ],
+   "working": "3,000 x 195 - 1,000",
+   "set": "twelfth"
+  },
+  {
+   "id": "miete_b",
+   "question": "Wie viel Miete wird von März bis Oktober insgesamt bezahlt, beide Monate eingeschlossen?",
+   "docs": [
+    {
+     "name": "Vertrag",
+     "text": "Die Miete beträgt 240.000 RWF im Monat. Ab August steigt sie um 5 Prozent."
+    }
+   ],
+   "expect": [
+    "1956000"
+   ],
+   "working": "5 x 240,000 + 3 x 252,000",
+   "set": "twelfth"
+  },
+  {
+   "id": "autobus",
+   "question": "¿Cuántos autobuses hacen falta?",
+   "docs": [
+    {
+     "name": "Viaje",
+     "text": "Van 164 alumnos y 11 profesores. 7 alumnos están enfermos y se quedan en casa."
+    },
+    {
+     "name": "Autobús",
+     "text": "Cada autobús tiene 48 plazas para pasajeros."
+    }
+   ],
+   "expect": [
+    "4"
+   ],
+   "working": "(164 + 11 - 7) / 48 = 3.5",
+   "set": "twelfth"
+  },
+  {
+   "id": "nuit",
+   "question": "Combien gagne Claire pour la semaine ?",
+   "docs": [
+    {
+     "name": "Contrat",
+     "text": "Claire gagne 2 400 FCFA l'heure. Les heures de nuit sont payées 25 pour cent de plus."
+    },
+    {
+     "name": "Semaine",
+     "text": "Elle a travaillé 30 heures le jour et 8 heures la nuit. Son collègue a travaillé 41 heures."
+    }
+   ],
+   "expect": [
+    "96000"
+   ],
+   "working": "30 x 2,400 + 8 x 3,000",
+   "set": "twelfth"
+  },
+  {
+   "id": "paint_b",
+   "question": "How many tins of paint are needed?",
+   "docs": [
+    {
+     "name": "Wall",
+     "text": "The wall is 12 m long and 3 m high. A door of 2 square metres and a window of 4 square metres are not painted. The wall gets two coats."
+    },
+    {
+     "name": "Paint",
+     "text": "One tin is enough for 14 square metres."
+    }
+   ],
+   "expect": [
+    "5"
+   ],
+   "working": "(36 - 6) x 2 / 14 = 4.3",
+   "set": "twelfth"
+  },
+  {
+   "id": "bulk_oil",
+   "question": "What does the restaurant pay for the oil?",
+   "docs": [
+    {
+     "name": "Prices",
+     "text": "Cooking oil costs 3,200 RWF a litre. From 50 litres the price is 2,900 RWF a litre."
+    },
+    {
+     "name": "Order",
+     "text": "The restaurant orders 65 litres and pays 5,000 RWF for the delivery. Last month it ordered 40 litres."
+    }
+   ],
+   "expect": [
+    "193500"
+   ],
+   "working": "65 x 2,900 + 5,000",
+   "set": "twelfth"
+  },
+  {
+   "id": "contract_end",
+   "question": "When does Grace's contract end?",
+   "docs": [
+    {
+     "name": "Staff",
+     "text": "Paul's contract ends on 30 June 2027. Grace started on 1 February 2026 as a cashier. Her sister's contract ends in August 2027."
+    }
+   ],
+   "expect": [
+    null
+   ],
+   "working": "the end of Grace's contract is not named",
+   "set": "twelfth"
+  },
+  {
+   "id": "bags_left",
+   "question": "How many bags are left on Friday evening?",
+   "docs": [
+    {
+     "name": "Store",
+     "text": "On Monday morning there were 260 bags. Every day from Monday to Friday 35 bags were sold. On Wednesday 80 bags came in."
+    }
+   ],
+   "expect": [
+    "165"
+   ],
+   "working": "260 - 5 x 35 + 80",
+   "set": "twelfth"
   }
  ]
 }

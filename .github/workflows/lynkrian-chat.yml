@@ -35,6 +35,9 @@ jobs:
           curl -sf http://127.0.0.1:8080/health || (tail -50 /tmp/llama.log; exit 1)
       - name: the open chat questions
         run: python tools/assist/chat_try.py 8080 ${{ matrix.model }} chat-report.json
+      - name: twelve people at once through the server rules
+        if: ${{ always() && matrix.model == 'gemma-4-e2b' }}
+        run: python tools/assist/load_try.py 8080 12 2 250
       - name: a long document summed up, and the words of a trade
         if: always()
         run: python tools/assist/chat_digest_try.py 8080
