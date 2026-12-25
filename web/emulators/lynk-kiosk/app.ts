@@ -6,7 +6,7 @@ import { MF_NEEDS } from "../../../ts/src/mapphone.js";
 import type { MfNeed } from "../../../ts/src/mapphone.js";
 import { deviceTrail, type ScreenTrail } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
-import { Country, EventLog, Words, applyRoot, esc, fitRig, panelChange, panelHtml, stateButtons } from "../../../ts/src/emulator.js";
+import { Country, EventLog, Words, applyRoot, esc, fitRig, newId, panelChange, panelHtml, randomBelow, stateButtons } from "../../../ts/src/emulator.js";
 import { turnDevice } from "../../../ts/src/turn.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import type { UserState } from "../../../ts/src/pos.js";
@@ -23,11 +23,12 @@ import { svKioskView } from "../../../ts/src/surveydesk.js";
 import type { SvLook, SvPlan } from "../../../ts/src/surveydesk.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { EMULATOR_REGISTER } from "../../../ts/src/emulators.generated.js";
+import { LiveVisits, vpAct, vpInput, vpKioskHtml } from "../../../ts/src/visitlive.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
 
 declare const DATA: Build & { people: { attend: Record<AtTier, AtPlan>; queue: Record<AtTier, QuPlan>; survey: Record<AtTier, SvPlan> } };
-type Mode = "home" | "door" | "tickets" | "answer" | "near";
+type Mode = "home" | "visitor" | "door" | "tickets" | "answer" | "near";
 const S: PanelState & { mode: Mode; ticks: number } = { online: true, fail: false, type: "shop", tier: "plus", country: "", realUser: false, practice: false, dark: false, lang: "en", mode: "home", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
 const C = new Country(DATA, () => S.country, () => S.lang);
@@ -38,6 +39,13 @@ const LOG = new EventLog(() => { const el = document.getElementById("log"); if (
 const PH = new PeopleHub((type, payload, origin) => { LOG.emit(type, payload, origin); }, Date.now, DATA.people.attend, DATA.people.queue, DATA.people.survey);
 PH.currency = () => C.pack().currency;
 PH.q.ownPrinter = true;                                                 // the kiosk prints tickets from its own slot
+/** Visitors invited before the day: one sample visit, with the business's paper to read and sign. */
+const VISIT = new LiveVisits({ now: Date.now, tz: () => C.pack().tz, id: newId, digits: (n) => Array.from({ length: n }, () => randomBelow(10)).join(""), people: () => PH.att.people,
+  signIn: (v, doc, waits) => { PH.att.vdraft = { name: v.name, host: v.host, doc, guardian: false }; PH.att.visitorIn(waits); return PH.att.visitors[0]!.id; }, emit: (type, payload) => { LOG.emit(type, payload, "server"); } });
+function visitSample(): void {
+  if (VISIT.visits.length) return; const d = VISIT.today(), h = PH.att.people[1]; if (!h) return;
+  VISIT.setPaper(t("vp_paper"), t("ppl_at_fire_note")); VISIT.invite({ names: ["Ama Mensah", "Kofi Boateng"], host: h.id, from: d, until: d, start: 0, end: 1439, paper: true }, { id: h.id, boss: true }); if (VISIT.visits[1]) VISIT.checkName(VISIT.visits[1].name, "Sample");
+}
 const clock = (ms: number): string => new Intl.DateTimeFormat(`${W.htmlLang()}-${C.pack().code}`, { timeZone: C.pack().tz, hour: "2-digit", minute: "2-digit" }).format(ms);
 const look = (): AtLook => ({ t, icon, clock, money: (c) => C.money(c, "USD"), online: S.online, partner: !S.realUser, mayManage: false });
 /** LynkQueue on the kiosk: the ticket comes out of the slot under the screen, so it is not drawn on the screen too. */
@@ -58,6 +66,7 @@ function nearHtml(): string {
 function home(): string {
   return `<div class="khome" data-wait-area data-shape="tiles">${brandMark(DATA.brand.places, "customer-welcome", S.dark, "kmark")}<h2>${esc(t("k_welcome"))}</h2><p class="sub">${esc(t("k_choose"))}</p>
     <button type="button" class="kchoice" data-act="go:door">${icon("product-attend")}<span><strong>${esc(t("k_attend"))}</strong><span>${esc(t("k_attend_sub"))}</span></span></button>
+    <button type="button" class="kchoice" data-act="go:visitor">${icon("ui-user")}<span><strong>${esc(t("vp_k_visitor"))}</strong><span>${esc(t("vp_k_type"))}</span></span></button>
     <button type="button" class="kchoice" data-act="go:tickets">${icon("product-queue")}<span><strong>${esc(t("k_ticket"))}</strong><span>${esc(t("k_ticket_sub"))}</span></span></button>
     <button type="button" class="kchoice" data-act="go:answer">${icon("product-survey")}<span><strong>${esc(t("k_answer"))}</strong><span>${esc(t("k_answer_sub"))}</span></span></button>
     <button type="button" class="kchoice" data-act="go:near">${icon("product-map")}<span><strong>${esc(t("mp_h_near"))}</strong><span>${esc(MF_NEEDS.map((k) => needWord(k)).join(" · "))}</span></span></button></div>`;
@@ -68,6 +77,7 @@ function screen(): string {
     const m = PH.att.door.ownLang ? null : PH.att.door.member, tt = m ? SPEAK.t(m.lang) : t, attrs = m ? ` lang="${esc(SPEAK.code(m.lang))}" dir="${SPEAK.dir(m.lang)}"` : "";
     return bar(tt("k_attend"), tt, attrs) + atDoor(PH.att, look(), SPEAK, true);
   }
+  if (S.mode === "visitor") return bar(t("vp_k_visitor")) + vpKioskHtml(VISIT, PH.att.people, { t, icon: (id) => icon(id), boss: false, day: (x) => new Intl.DateTimeFormat(C.locale(), { timeZone: "UTC", day: "numeric", month: "short" }).format(Date.parse(x)), time: (m) => new Intl.DateTimeFormat(C.locale(), { timeZone: "UTC", hour: "2-digit", minute: "2-digit" }).format(m * 60_000) });
   if (S.mode === "tickets") return bar(t("k_ticket")) + quKioskView(PH.q, quLook());
   if (S.mode === "answer") return bar(t("k_answer")) + svKioskView(PH.s, svLook());
   if (S.mode === "near") return bar(t("mp_h_near")) + nearHtml();
@@ -93,20 +103,22 @@ function startTrail(): void {
 function draw(): void { drawScreen(); turnNow(); KW.after($("#screen")); if (S.mode === "home") TRAIL?.clear("visit_end"); else TRAIL?.seen(); }
 function drawScreen(): void {
   const el = $("#screen"); DEV.draw(el); el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = screen();
-  $("#hint").innerHTML = S.mode === "door" ? doorSamples(PH.att, t).map((x) => esc(x)).join("<br>") : "";
+  $("#hint").innerHTML = S.mode === "door" ? doorSamples(PH.att, t).map((x) => esc(x)).join("<br>") : S.mode === "visitor" ? VISIT.visits.map((v) => esc(`${v.name}: ${v.code}`)).join("<br>") : "";
   $("#cam").setAttribute("aria-label", t("k_camera")); $("#reader").setAttribute("aria-label", t("k_reader"));
   const paper = $("#paper"), tk = S.mode === "tickets" ? PH.q.tk(PH.q.kioskDone) : undefined;
   paper.hidden = !tk; paper.innerHTML = tk ? quPaper(PH.q, tk, { ...quLook(), paper: true }) : "";
 }
 function act(a: string): void {
+  if (vpAct(a, VISIT, { id: "", boss: false })) { draw(); return; }
   if (a.startsWith("at:")) PH.att.act(a, { online: S.online, partner: !S.realUser });
   else if (a.startsWith("qu:")) PH.q.act(a, { online: S.online, partner: !S.realUser, pairCode, redraw: draw });
   else if (a.startsWith("sv:")) PH.s.act(a, { online: S.online, partner: !S.realUser, redraw: draw });
   else if (a === "go:answer") { S.mode = "answer"; PH.s.restartKiosk(); }
   else if (a === "go:tickets") { S.mode = "tickets"; PH.q.kioskDone = null; PH.q.refused = ""; }
+  else if (a === "go:visitor") { S.mode = "visitor"; visitSample(); VISIT.kiosk = LiveVisits.fresh(); }
   else if (a === "go:door") { S.mode = "door"; PH.att.doorReset(); }
   else if (a === "go:near") { S.mode = "near"; need = "clinic"; } else if (a.startsWith("near:")) need = a.slice(5) as MfNeed;
-  else if (a === "go:home") { S.mode = "home"; PH.att.doorReset(); }
+  else if (a === "go:home") { S.mode = "home"; PH.att.doorReset(); VISIT.kiosk = LiveVisits.fresh(); }
   draw();
 }
 function panel(): void {
@@ -115,9 +127,13 @@ function panel(): void {
   $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
   const eric = PH.members.find((m) => m.set === "idcn"), aline = PH.members.find((m) => m.set === "finger_idcn");
   const typePin = (pin: string): void => { S.mode = "door"; PH.att.doorReset(); PH.att.doorDir("in"); for (const d of pin) PH.att.doorDigit(d); };
-  stateButtons($("#stateButtons"), ["home", "door", "door-finger", "door-idcn", "door-done", "tickets", "ticket-taken", "answer", "answer-done", "near"], (k) => {
+  stateButtons($("#stateButtons"), ["home", "visitor", "visitor-paper", "visitor-id", "visitor-welcome", "visitor-waits", "visitor-ask", "door", "door-finger", "door-idcn", "door-done", "tickets", "ticket-taken", "answer", "answer-done", "near"], (k) => {
     for (const m of PH.members) if (m.state === "in") m.state = "out";            // each state starts from an empty building
     PH.q.kioskDone = null;
+    if (k.startsWith("visitor")) {
+      VISIT.visits = []; VISIT.list = []; act("go:visitor"); const v = VISIT.visits[k === "visitor-waits" ? 1 : 0]; if (k === "visitor" || !v) return;
+      VISIT.enter(k === "visitor-ask" ? "" : v.code); if (k !== "visitor-paper" && k !== "visitor-ask") { VISIT.kiosk.agree = true; VISIT.kiosk.sign = v.name; VISIT.sign(); } if (k === "visitor-welcome" || k === "visitor-waits") VISIT.arrive("official"); draw(); return;
+    }
     if (k === "home") S.mode = "home";
     else if (k === "near") S.mode = "near";
     else if (k === "tickets") S.mode = "tickets";
@@ -134,7 +150,7 @@ function main(): void {
   S.country = DATA.packOrder[0] ?? "";
   panel(); draw();
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && DEV.act(b.dataset["act"] ?? "")) return; if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
-  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLTextAreaElement; if ((el.dataset["in"] ?? "").startsWith("sv:")) PH.s.input(el.dataset["in"]!, el.value); });
+  $("#screen").addEventListener("input", (e) => { const el = e.target as HTMLTextAreaElement; if ((el.dataset["in"] ?? "").startsWith("sv:")) PH.s.input(el.dataset["in"]!, el.value); else vpInput(el.dataset["in"] ?? "", el.value, VISIT); });
   $("#screen").addEventListener("change", (e) => { const el = e.target as HTMLSelectElement; if (el.dataset["act"] === "ppl:checker") { PH.pickChecker(el.value); draw(); } });
   $("#cam").addEventListener("click", () => { if (PH.door.out?.means === "face") act(PH.att.readers.face ? "at:readerok" : "at:readerbroken"); });
   $("#reader").addEventListener("click", () => { if (PH.door.out?.means === "finger") act(PH.att.readers.finger ? "at:readerok" : "at:readerbroken"); });
@@ -147,6 +163,7 @@ function main(): void {
   document.addEventListener("keydown", (e) => {
     if (DEV.key(e)) return;
     if ((e.target as HTMLElement).closest("input,select,textarea")) return;
+    if (S.mode === "visitor" && VISIT.kiosk.step === "code" && (/^\d$/.test(e.key) || e.key === "Backspace")) { act(e.key === "Backspace" ? "vp:back" : `vp:d:${e.key}`); e.preventDefault(); return; }
     if (S.mode !== "door") return;
     if (/^\d$/.test(e.key)) { act(`at:digit:${e.key}`); e.preventDefault(); }
     else if (e.key === "Backspace") { act("at:doorback"); e.preventDefault(); }

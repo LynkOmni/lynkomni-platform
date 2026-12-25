@@ -242,9 +242,10 @@ export class AttendDesk {
   clockChecked(): number { let n = 0; if (this.clockWrong) for (const r of this.recs) if (r.outAt === null && !r.flags.includes("device_clock_wrong")) { this.flag(r, "device_clock_wrong"); n++; } return n; }
 
   // ---- visitors and the fire list
-  visitorIn(): boolean {
+  /** hold: the visitor waits for a manager although they carry an ID document (ts/src/visitlive.ts). */
+  visitorIn(hold = false): boolean {
     const v = this.vdraft; if (!v.name.trim() || !this.person(v.host)) { this.note = "ppl_at_visitor_needed"; return false; }
-    const waiting = v.doc === "none", vis: Visitor = { id: newId(), name: v.name.trim(), host: v.host, doc: v.doc, state: waiting ? "waiting_for_manager" : "inside", allowedBy: null, guardian: v.guardian };
+    const waiting = v.doc === "none" || hold, vis: Visitor = { id: newId(), name: v.name.trim(), host: v.host, doc: v.doc, state: waiting ? "waiting_for_manager" : "inside", allowedBy: null, guardian: v.guardian };
     this.visitors.unshift(vis); this.note = "";
     this.emit("VisitorSignedIn", { visitor_id: vis.id, place_id: this.placeId, host_id: v.host, id_document: v.doc, ...(v.guardian ? { with_guardian: true } : {}) });
     this.vdraft = { name: "", host: "", doc: "official", guardian: false }; return true;

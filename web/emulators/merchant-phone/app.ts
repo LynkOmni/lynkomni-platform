@@ -102,6 +102,7 @@ import type { OtOrder, OutsideDesk, otSample } from "../../../ts/src/outsideview
 import { paymentOptions } from "../../../ts/src/payments.js";
 import type { CartDemo, CpLook } from "../../../ts/src/cartdemo.js";
 import { ScreenShow, ssAct, ssInput, ssManageHtml, ssNewForm, ssToday } from "../../../ts/src/screenshow.js";
+import { LiveVisits, vpAct, vpInput, vpManageHtml } from "../../../ts/src/visitlive.js";
 import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
 
 interface BuildData {
@@ -339,7 +340,7 @@ const SPEAK = { t: (lang: string) => (k: string, vars: Record<string, string | n
   dir: (lang: string): "ltr" | "rtl" => (S.lang === "xx-rtl" ? "rtl" : isTest() ? "ltr" : PACKS[lang]?.dir ?? "ltr"), code: (lang: string): string => (isTest() ? "en" : lang), own: (): string => S.lang, native: (lang: string): string => PACKS[lang]?.native ?? lang };
 const AT_PAGES: Record<string, { title: string; draw: () => string }> = {
   attendance_people: { title: "ppl_people", draw: () => peopleView(PH.att, atLook()) }, attendance_new: { title: "ppl_at_register", draw: () => registerView(PH.att, atLook()) },
-  attendance_check_ins: { title: "ppl_at_check_ins", draw: () => checkInsView(PH.att, atLook()) + wasThisYou(PH.att, atLook()) }, attendance_visitors: { title: "ppl_at_visitors", draw: () => visitorsView(PH.att, atLook()) },
+  attendance_check_ins: { title: "ppl_at_check_ins", draw: () => checkInsView(PH.att, atLook()) + wasThisYou(PH.att, atLook()) }, attendance_visitors: { title: "ppl_at_visitors", draw: () => visitCards() + visitorsView(PH.att, atLook()) },
   attendance_checkers: { title: "ppl_checkers", draw: () => checkersView(PH.att, atLook()) }, attendance_shifts: { title: "ppl_at_shifts", draw: () => shiftsView(PH.att, atLook()) },
   attendance_leave: { title: "ppl_at_leave", draw: () => leaveView(PH.att, atLook()) }, attendance_events: { title: "ppl_at_events", draw: () => eventsView(PH.att, atLook()) },
   attendance_devices: { title: "ppl_at_door_devices", draw: () => devicesView(PH.att, atLook()) + `<div data-item="att_add_device">${devicesCard(PH, "attendance", DEVICES, t, icon, mayAddDevice())}</div>` },
@@ -349,6 +350,15 @@ const AT_PAGES: Record<string, { title: string; draw: () => string }> = {
 /** LynkQueue in full (ts/src/queuedesk.ts): each sub-page of app.lynkomni.com/queue. The kiosk and the calling screen also run here,
  *  on a tablet on a stand or any screen with a browser; LynkKiosk, LynkDScreen and LynkCDisplay have their own emulators. */
 const quLook = (): QuLook => ({ ...atLook(), place: shop(), powered: `<small class="pb">${esc(t("ppl_qu_powered", { brand: "LynkOmni" }))}</small>`, journeys: (d) => quJourneysHtml(d, quLook()) });
+/** Visitors invited before the day (ts/src/visitlive.ts): expected visitors, the paper they sign and, for managers, the names to check. */
+const VISIT = new LiveVisits({ now: Date.now, tz: () => pack().tz, id: newId, digits: (n) => Array.from({ length: n }, () => randomBelow(10)).join(""), people: () => PH.att.people,
+  signIn: (v, doc, waits) => { PH.att.vdraft = { name: v.name, host: v.host, doc, guardian: false }; PH.att.visitorIn(waits); return PH.att.visitors[0]!.id; }, emit: (type, payload) => { emit(type, payload, "server"); } });
+const visitWho = (): { id: string; boss: boolean } => ({ id: PH.att.me, boss: S.role === "owner" || S.role === "manager" });
+function visitCards(): string {
+  if (!VISIT.visits.length && !VISIT.paper) { VISIT.setPaper(t("vp_paper"), t("ss_h_text")); const p = PH.att.people, d = VISIT.today(); if (p[1] && p[2]) { VISIT.invite({ names: ["Ama Mensah"], host: p[1].id, from: d, until: d, start: 0, end: 1439, paper: true }, { id: p[2].id, boss: false }); VISIT.shown = []; } VISIT.pform = { title: t("vp_paper"), text: t("ss_h_text") }; }
+  for (const x of PH.att.visitors) if (x.state === "left" || x.state === "refused") VISIT.left(x.id);
+  return vpManageHtml(VISIT, PH.att.people, { t, icon: (id) => icon(id), boss: visitWho().boss, day: (x) => new Intl.DateTimeFormat(locale(), { timeZone: "UTC", day: "numeric", month: "short" }).format(Date.parse(x)), time: (m) => new Intl.DateTimeFormat(locale(), { timeZone: "UTC", hour: "2-digit", minute: "2-digit" }).format(m * 60_000) });
+}
 /** The business's own news and offers on its calling screen and order board (ts/src/screenshow.ts). */
 const SHOW = new ScreenShow(), showToday = (): string => ssToday(Date.now(), pack().tz), showWho = (): { id: string; role: string } => ({ id: "me", role: S.role }); let SHOW_FORM = ssNewForm(new Date().toISOString().slice(0, 10));
 function showCard(): string {
@@ -2253,6 +2263,7 @@ function act(a: string): void {
     if (a === "at:new") S.hub = "attendance_new"; else if (a === "at:donenew") S.hub = "attendance_people";
     draw(); return;
   }
+  if (vpAct(a, VISIT, visitWho())) { draw(); return; }
   if (ssAct(a, SHOW, SHOW_FORM, showWho(), Date.now(), showToday())) { draw(); return; }
   if (a.startsWith("qu:")) { PH.q.act(a, { online: online(), partner: !S.realUser, pairCode, redraw: draw }); draw(); return; }
   if (a.startsWith("sv:")) { PH.s.act(a, { online: online(), partner: !S.realUser, redraw: draw }); if (a === "sv:new" || a.startsWith("sv:edit:")) S.hub = "survey_new"; draw(); return; }
@@ -2438,7 +2449,7 @@ function onInput(el: HTMLInputElement): void {
   if (k.startsWith("ms:")) { if (lateReady()) mdDesk().input(k.slice(3), el.value); return; }   // typed and kept, never redrawn
   if (k.startsWith("shv:")) { if (el.tagName !== "SELECT" && sharedInput(SHV, k, el.value)) draw(); return; }   // the message pages (CONNECT UPDATE 71.7)
   if (k.startsWith("at:")) { if (el.tagName !== "SELECT" && PH.att.input(k, el.value)) draw(); return; }
-  if (ssInput(k, el.value, SHOW_FORM)) return;
+  if (ssInput(k, el.value, SHOW_FORM) || vpInput(k, el.value, VISIT)) return;
   if (k.startsWith("qu:")) { if (el.tagName !== "SELECT" && PH.q.input(k, el.value)) draw(); return; }
   if (k.startsWith("sv:")) { if (el.tagName !== "SELECT" && PH.s.input(k, el.value)) draw(); return; }
   if (k === "emp_filter") { EMP.filter = el.value.slice(0, 40); draw(); return; }

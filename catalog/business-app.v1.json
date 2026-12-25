@@ -600,7 +600,10 @@
     "visitor_list",
     "sign_in_visitor",
     "ask_manager",
-    "fire_list"
+    "fire_list",
+    "visits_expected",
+    "visits_paper",
+    "visits_check"
    ],
    "path": "/attendance/visitors"
   },

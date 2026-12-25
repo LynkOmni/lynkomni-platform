@@ -2525,8 +2525,8 @@
     {
      "id": "visitor_preregistration",
      "leader": "Pre-registration with approvals, watchlists and NDAs signed at the kiosk",
-     "lynkomni": "Visitors sign in at the door; pre-registration with approval and an NDA signed through LynkFiles is not built yet",
-     "built": false,
+     "lynkomni": "Visitors are invited before the day with a manager's approval, sign in with their own code at the kiosk, sign the business's paper there, and names to check wait for a manager without a word why",
+     "built": true,
      "build_in": "13"
     },
     {
