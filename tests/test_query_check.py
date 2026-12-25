@@ -101,6 +101,20 @@ class Check(unittest.TestCase):
         for i in range(1, 40): a.crawl("m", {}, T + 60 * i)
         self.assertTrue(self.c.report("m", SITE)["last"])
 
+    def test_the_line_on_the_front_page_proves_the_website(self):
+        k, n = self.q.keep, [0]
+
+        def go(kind, role="owner", **d):
+            n[0] += 1; r = k.apply("m", "Ama", role, "phone", [{"seq": n[0], "at": T, "kind": kind, "data": {"site": SITE, **d}}], T)[0]; return r["state"] if r["state"] == "accepted" else r["why"]
+        def look(s): [self.c.step(T + s + i * 5) for i in range(6)]
+        self.q.db.execute("delete from qy_wait"); self.assertEqual(self.q.proof("m", SITE), "not_asked"); self.assertEqual(go("counter", on=True), "prove_first"); self.assertNotEqual(go("prove", role="manager"), "accepted")
+        self.assertEqual(go("prove"), "accepted"); self.assertEqual(self.q.proof("m", SITE), "waiting"); look(10); self.assertEqual(self.q.proof("m", SITE), "not_found")
+        front = self.w.pages["/"]; self.w.pages["/"] = front.replace(b"<main>", self.q.mark("other", SITE).encode()); go("prove"); look(60); self.assertEqual(self.q.proof("m", SITE), "not_found", "another business's line proves nothing")
+        self.w.pages["/"] = front.replace(b"<main>", self.q.mark("m", SITE).encode()); go("prove"); self.c.start("m", "owner", SITE, T + 100); look(110); self.assertEqual(self.q.proof("m", SITE), "proven", "read by the check that began at the same moment")
+        for i in range(80): self.c.step(T + 200 + i * 20)
+        self.assertEqual(self.c.report("m", SITE)["last"]["pages"], 4, "and the check still read every page"); self.assertEqual(go("prove"), "already_done")
+        self.assertEqual(go("counter", on=True), "accepted"); self.assertEqual(self.q.db.execute("select count(*) from qy_key").fetchone()[0], 1); self.assertEqual(go("counter", on=False), "accepted"); self.assertEqual(self.q.db.execute("select count(*) from qy_key").fetchone()[0], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -629,6 +629,14 @@
     "page": "https://ama-cafe.example/rye",
     "check": "title"
    }
+  },
+  {
+   "seq": 57,
+   "at": 1798156800,
+   "kind": "prove",
+   "data": {
+    "site": "ama-cafe.example"
+   }
   }
  ]
 }

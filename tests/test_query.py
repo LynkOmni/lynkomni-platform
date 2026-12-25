@@ -113,9 +113,9 @@ class Cloud(unittest.TestCase):
         q.db.execute("insert into qy_used values('m','1970-01',499)"); q.ask("m", ["https://a.example/1", "https://a.example/2"], now=0); q.step(now=0); self.assertEqual(len(q.step(now=1)), 1); self.assertEqual(q.step(now=5), []); self.assertEqual((q.left("m", 5), q.waiting("m")), (0, 1))
 
     def test_consent_and_keys(self):
-        mark = "lynkquery-abc123xyz"; page = [b""]; q = Q.QueryCloud(platform(), visit=lambda a: answer(body=page[0])); q.add_site("m", "https://a.example/")
+        mark = Q.QueryCloud.mark("m", "a.example"); page = [b""]; q = Q.QueryCloud(platform(), visit=lambda a: answer(body=page[0])); q.add_site("m", "https://a.example/")
         with self.assertRaises(PermissionError): q.connect_google("m", "a.example", "owner", True, "secret://x")
-        self.assertFalse(q.prove("m", "a.example", mark)); page[0] = f"<meta content='{mark}'>".encode(); self.assertTrue(q.prove("m", "a.example", mark))
+        self.assertFalse(q.prove("m", "a.example")); page[0] = f"<meta content='{mark}'>".encode(); self.assertTrue(q.prove("m", "a.example"))
         for role, yes, ref, e in (("manager", True, "secret://x", PermissionError), ("owner", False, "secret://x", PermissionError), ("owner", True, "ya29.key", ValueError)):
             with self.assertRaises(e): q.connect_google("m", "a.example", role, yes, ref)
         q.connect_google("m", "a.example", "owner", True, "secret://x"); q.end_google("m", "a.example", "owner"); self.assertIsNone(q._site("m", "a.example")["google_ref"])
@@ -125,9 +125,9 @@ class Cloud(unittest.TestCase):
         v = json.loads(Path(ROOT, "contract", "vectors", "query.v1.json").read_text(encoding="utf-8"))
         for a, b in v["pages"]: self.assertEqual(Q.clean_page(a), b)
         for a, b in v["typed"]: self.assertEqual(Q.clean_word(a), b, a)
-        q = Q.QueryCloud(platform(), visit=lambda a: answer(body=b"lynkquery-abc123xyz")); q.add_site("m", "https://a.example/")
+        q = Q.QueryCloud(platform(), visit=lambda a: answer(body=Q.QueryCloud.mark("m", "a.example").encode())); q.add_site("m", "https://a.example/")
         with self.assertRaises(PermissionError): q.switch_on("m", "a.example", "owner")
-        q.prove("m", "a.example", "lynkquery-abc123xyz")
+        q.prove("m", "a.example")
         with self.assertRaises(PermissionError): q.switch_on("m", "a.example", "manager")
         k = q.switch_on("m", "a.example", "owner"); self.assertEqual(k, q.switch_on("m", "a.example", "owner"))
         ok = {"page": "/rye?x=1", "kind_of_source": "search", "kind_of_device": "phone", "first": True}; T = 1798156800

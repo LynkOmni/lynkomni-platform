@@ -1,0 +1,15 @@
+/** LynkQuery's screens on a real business: what the cloud sends for one person and one website (services/query_screen.py) becomes the world
+ *  every page is drawn from (queryview.ts). What the cloud does not know stays empty, and the pages say "No data". */
+import { LiveQuery } from "./querylive.js";
+import type { QyDoors, QyKept } from "./querylive.js";
+import type { QsWorld } from "./querysample.js";
+import type { QyPage } from "./querycheck.js";
+
+type QlPage = Pick<QyPage, "address" | "title" | "desc" | "h1" | "hidden" | "status" | "hops" | "lang">;
+type QlSame = "site" | "today" | "health" | "findings" | "asked" | "report" | "words" | "drop" | "voice" | "texts" | "old" | "gone" | "outlines" | "rivals" | "band" | "rising" | "inside" | "open" | "ai" | "all" | "robots" | "tell" | "drafted" | "speeds" | "moves" | "listed" | "checked";
+/** The answer of services/query_screen.py. */
+export interface QyScreen { kept: QyKept; world: Pick<QsWorld, QlSame> & { pages: QlPage[]; link_facts: QsWorld["linkFacts"]; server_log: QsWorld["serverLog"] } }
+export function qyWorld(d: QyScreen, now: () => number, doors: QyDoors = {}): QsWorld {
+  const { pages, link_facts, server_log, ...same } = d.world;
+  return { ...same, live: LiveQuery.load(d.kept, same.site, now, doors), linkFacts: link_facts, serverLog: server_log, things: [], told: [], pages: pages.map((p) => ({ ...p, facts: {}, words: [], mark: "", main: null, own: [], hl: [], data: [] })) };
+}

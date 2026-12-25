@@ -3293,5 +3293,11 @@
   "a_day": 200,
   "shown": 5,
   "ticket_s": 3600
+ },
+ "screen": {
+  "days": 62,
+  "pages": 500,
+  "log": 100,
+  "drafts": 5
  }
 }

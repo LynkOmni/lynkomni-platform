@@ -17,7 +17,7 @@ REG = Q.REG
 WORDS = REG["keywords"]
 OWN = tuple(k for k, v in REG["sources"].items() if not v["pool"])      # these figures never leave their owner
 MOST_ROWS, MOST_CHANGES, MOST_VALUE = 50_000, 500, 10 ** 12
-KINDS = {"site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "no_letter": "draft", "tag": "research", "limit": "research", "mark": "research", "mark_out": "research", "tone": "research", "tone_out": "research", "announce": "approve", "sheet": "research", "sheet_out": "research", "ad_result": "research", "moved": "draft", "listing": "research", "listing_out": "research", "fix": "draft", "fix_move": "approve", "fix_ask": "draft"}
+KINDS = {"site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "no_letter": "draft", "tag": "research", "limit": "research", "mark": "research", "mark_out": "research", "tone": "research", "tone_out": "research", "announce": "approve", "sheet": "research", "sheet_out": "research", "ad_result": "research", "moved": "draft", "listing": "research", "listing_out": "research", "fix": "draft", "fix_move": "approve", "fix_ask": "draft", "prove": "connect", "counter": "connect"}
 
 
 def norm(raw):
@@ -128,6 +128,21 @@ class QueryKeep:
         if s.q.host_of(a) in s.q.sites(owner): raise Refused("already_done")
         try: return s.q.add_site(owner, a, client, commit=False)
         except ValueError as e: raise Refused(str(e) if str(e) in ("bad_address", "plan_limit") else "bad_address") from None
+
+    def _prove(s, owner, d, at, now):
+        """Asks for a look at the front page; the answer comes with the crawler, never from the device."""
+        site = s._own(owner, d["site"]); x = s.q._site(owner, site)
+        if x["proven"]: raise Refused("already_done")
+        s.db.execute("insert or replace into qy_prove values(?,?,?,'waiting')", (owner, site, now))
+        s.db.execute("insert into qy_wait(owner, site, address, why, tries, due) values(?,?,?,'prove',0,?) on conflict(owner, address) do update set due=excluded.due", (owner, site, x["front"], now))
+        return site
+
+    def _counter(s, owner, d, at, now):
+        site = s._own(owner, d["site"])
+        if type(d["on"]) is not bool: raise Refused("not_complete")
+        if d["on"] and not s.q._site(owner, site)["proven"]: raise Refused("prove_first")
+        (s.q.switch_on(owner, site, "owner", now, False) if d["on"] else s.q.switch_off(owner, site, "owner", False))
+        return site
 
     def _follow(s, owner, d, at, now):
         """As many as the plan still holds, in the order given; nothing of the rest is kept."""

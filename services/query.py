@@ -5,6 +5,7 @@ One pace for each website, however many customers ask about it. A visit goes onl
 of a redirect is checked again, a page is read up to the register's size, and the crawler always says who it is. A search engine's own
 pages are never read. A customer's Google connection is only a reference in the secret store, given by the owner for a website proven to be
 theirs. No record here carries a visitor, a contact or a key."""
+import hashlib
 import http.client
 import json
 import os
@@ -169,6 +170,7 @@ class QueryCloud:
         s.p, s.db, s.visit = platform, platform.c.store.db, visit
         s.db.executescript("""
         create table if not exists qy_site(owner text, site text, front text, client text, proven integer, google_ref text, ill text, primary key(owner, site));
+        create table if not exists qy_prove(owner text, site text, at integer, state text, primary key(owner, site));
         create table if not exists qy_pace(site text primary key, next_at integer, pace_ms integer);
         create table if not exists qy_robots(origin text primary key, rules text, read_at integer, open integer);
         create table if not exists qy_wait(id integer primary key, owner text, site text, address text, why text, tries integer, due integer, unique(owner, address));
@@ -226,13 +228,26 @@ class QueryCloud:
 
     def sites(s, owner): return [r[0] for r in s.db.execute("select site from qy_site where owner=? order by site", (owner,))]
 
-    def prove(s, owner, site, mark):
-        """The owner's mark must be on the front page now; nobody proves a website by saying so."""
-        front = s._site(owner, site)["front"]
-        if len(mark) < 12: raise ValueError("mark")
-        if mark.encode() not in s.visit(front)["body"]: return False
-        s.db.execute("update qy_site set proven=1 where owner=? and site=?", (owner, site)); s.db.commit()
-        return True
+    def prove(s, owner, site):
+        """The business's own line must be on the front page now; nobody proves a website by saying so."""
+        front = s._site(owner, site)["front"]; ok = s.mark(owner, site).encode() in s.visit(front)["body"]
+        if ok: s.db.execute("update qy_site set proven=1 where owner=? and site=?", (owner, site)); s.db.commit()
+        return ok
+
+    @staticmethod
+    def mark(owner, site):
+        """The line that proves a website: a word of its own for each business and website. It is no secret, it stands on the page."""
+        return "lynkquery-" + hashlib.sha256(f"{owner}\n{site}".encode()).hexdigest()[:24]
+
+    def proof(s, owner, site):
+        r = s.db.execute("select state from qy_prove where owner=? and site=?", (owner, site)).fetchone(); return "proven" if s._site(owner, site)["proven"] else r[0] if r else "not_asked"
+
+    def looked(s, owner, site, address, body):
+        """The front page was read, for whatever reason, while the business waits to hear whether its line is there."""
+        if not s.db.execute("select 1 from qy_prove where owner=? and site=? and state='waiting'", (owner, site)).fetchone() or address != s._site(owner, site)["front"]: return
+        ok = s.mark(owner, site).encode() in body
+        s.db.execute("update qy_prove set state=? where owner=? and site=?", ("found" if ok else "not_found", owner, site))
+        if ok: s.db.execute("update qy_site set proven=1 where owner=? and site=?", (owner, site))
 
     def connect_google(s, owner, site, role, consent, secret_ref):
         if role != "owner": raise PermissionError("only the owner connects")
@@ -301,13 +316,13 @@ class QueryCloud:
                     s.db.execute("update qy_wait set due=? where owner=? and site=?", (t + 3600, owner, site)); continue
                 if why != "probe:robots" and not allowed(rob, address):
                     s.db.execute("delete from qy_wait where id=?", (i,))
-                    s.desk.closed(owner, address); s.site.closed(owner, address, why, t)
+                    s.desk.closed(owner, address); s.site.closed(owner, address, why, t); s.looked(owner, site, address, b"")
                     if mine and not probe: s.db.execute("insert or replace into qy_page values(?,?,?,?,?)", (owner, site, address, t, json.dumps({"closed_by_robots": True})))
                     continue
                 least = max(ROBOT["pace_ms"], min(ROBOT["pace_max_ms"], rob["delay_s"] * 1000))
                 a = s.visit(address)
             except PermissionError:
-                s.db.execute("delete from qy_wait where id=?", (i,)); s.desk.closed(owner, address); s.site.closed(owner, address, why, t); continue
+                s.db.execute("delete from qy_wait where id=?", (i,)); s.desk.closed(owner, address); s.site.closed(owner, address, why, t); s.looked(owner, site, address, b""); continue
             busy = a["status"] in (0, 429, 503)
             try: asked = int(a["headers"].get("retry-after", 0)) * 1000
             except ValueError: asked = 0
@@ -335,20 +350,22 @@ class QueryCloud:
         return ill
 
     # ---- the counter and search box on a customer's own website
-    def switch_on(s, owner, site, role, now=None):
+    def switch_on(s, owner, site, role, now=None, commit=True):
         """The owner switches the counter on for a website proven to be theirs. Returns the code its script carries; it is no secret and opens nothing."""
         if role != "owner": raise PermissionError("only the owner switches it on")
         if not s._site(owner, site)["proven"]: raise PermissionError("not_yours")
         r = s.db.execute("select site_key from qy_key where owner=? and site=?", (owner, site)).fetchone()
         if r: return r[0]
         k = secrets.token_urlsafe(12)
-        s.db.execute("insert into qy_key values(?,?,?,?)", (k, owner, site, _now(now))); s.db.commit()
+        s.db.execute("insert into qy_key values(?,?,?,?)", (k, owner, site, _now(now)))
+        if commit: s.db.commit()
         return k
 
-    def switch_off(s, owner, site, role):
+    def switch_off(s, owner, site, role, commit=True):
         if role != "owner": raise PermissionError("only the owner switches it off")
         s.db.execute("delete from qy_minute where site_key in (select site_key from qy_key where owner=? and site=?)", (owner, site))
-        s.db.execute("delete from qy_key where owner=? and site=?", (owner, site)); s.db.commit()
+        s.db.execute("delete from qy_key where owner=? and site=?", (owner, site))
+        if commit: s.db.commit()
 
     def _from(s, key, origin, agent, now):
         """Whose website this came from; None when it is not that website, a robot, or far too many at once."""
@@ -445,7 +462,7 @@ class QueryCloud:
     def forget(s, owner):
         """Everything of a business that leaves."""
         s.db.execute("delete from qy_minute where site_key in (select site_key from qy_key where owner=?)", (owner,))
-        for t in ("qy_site", "qy_wait", "qy_page", "qy_used", "qy_draft", "qy_visit", "qy_find", "qy_key", "qy_list"): s.db.execute(f"delete from {t} where owner=?", (owner,))
+        for t in ("qy_site", "qy_prove", "qy_wait", "qy_page", "qy_used", "qy_draft", "qy_visit", "qy_find", "qy_key", "qy_list"): s.db.execute(f"delete from {t} where owner=?", (owner,))
         s.keep.forget(owner); s.check.forget(owner); s.desk.forget(owner); s.asks.forget(owner); s.rivals.forget(owner); s.begin.forget(owner); s.see.forget(owner); s.write.forget(owner); s.logs.forget(owner); s.site.forget(owner); s.db.commit()
 
 

@@ -20,11 +20,11 @@ import type { QyAdDraft } from "./querycontent.js";
 export type QyPlan = keyof typeof QUERY_REG.plans;
 export type QyRole = "owner" | "manager" | "staff" | "viewer" | "client";
 export type QyRight = keyof typeof QUERY_REG.roles;
-export type QyWhy = "not_a_member" | "not_allowed" | "plan_limit" | "not_found" | "already_done" | "no_consent" | "bad_address" | "not_yours" | "wrong_state" | "needs_reason" | "offline" | "same_person" | "stopped" | "too_few" | "no_door" | "private" | "fields" | "only_owner" | "too_long" | "not_clear" | "engine" | "too_many";
+export type QyWhy = "not_a_member" | "not_allowed" | "plan_limit" | "not_found" | "already_done" | "no_consent" | "bad_address" | "not_yours" | "wrong_state" | "needs_reason" | "offline" | "same_person" | "stopped" | "too_few" | "no_door" | "private" | "fields" | "only_owner" | "too_long" | "prove_first" | "not_clear" | "engine" | "too_many";
 export type QyDo<T = object> = ({ ok: true } & T) | { ok: false; why: QyWhy };
 const qyNo = (why: QyWhy): { ok: false; why: QyWhy } => ({ ok: false, why });
 
-export interface QyWebsite { id: string; address: string; proven: boolean; client: string | null; google: { by: string; at: number } | null }
+export interface QyWebsite { id: string; address: string; proven: boolean; client: string | null; google: { by: string; at: number } | null; /** Looking for the business's line on the front page (services/query.py proof). */ proof?: "not_asked" | "waiting" | "not_found" | "found" | "proven"; /** The line itself, made by the cloud. */ mark?: string | null; /** The visitor counter: on, and the code its script carries. */ counter?: boolean; key?: string | null }
 export interface QyFix { id: string; site: string; page: string; check: string; before: string; after: string; state: typeof QUERY_REG.fixes.states[number]; by: string; approved_by: string | null; live_at: number | null; reason: string | null }
 /** A figure to reach by a day. A place in search is better when it is smaller. */
 export interface QyGoal { id: string; site: string; kind: "visits" | "place"; word: string | null; target: number; by_day: string }
@@ -63,18 +63,37 @@ export interface QyTextTask { word: string; lang: string; parts: string[]; words
 export interface QySheet { name: string; note: string; parts: string[]; monthly: boolean }
 export type QyNews = "query_site_down" | "query_site_hidden" | "query_fall" | "query_links_attack" | "query_report_ready" | "query_wrong_answer" | "query_fix_waiting" | "query_source_stopped";
 /** A change made on this device, in its own order. The device writes queued and sent; accepted and failed come from the cloud alone (services/query_keep.py). */
-export interface QyChange { seq: number; at: number; kind: "site" | "follow" | "figures" | "goal" | "goal_out" | "client" | "fact" | "fact_out" | "answer" | "corrected" | "law" | "links" | "links_out" | "question" | "question_out" | "name" | "name_out" | "rival" | "rival_out" | "watch" | "club" | "hand" | "rival_words" | "history" | "history_out" | "no_letter" | "tag" | "limit" | "mark" | "mark_out" | "tone" | "tone_out" | "announce" | "sheet" | "sheet_out" | "ad_result" | "moved" | "listing" | "listing_out" | "fix" | "fix_move" | "fix_ask"; data: Record<string, unknown>; state: "queued" | "sent" | "accepted" | "failed"; why: string | null }
+export interface QyChange { seq: number; at: number; kind: "site" | "follow" | "figures" | "goal" | "goal_out" | "client" | "fact" | "fact_out" | "answer" | "corrected" | "law" | "links" | "links_out" | "question" | "question_out" | "name" | "name_out" | "rival" | "rival_out" | "watch" | "club" | "hand" | "rival_words" | "history" | "history_out" | "no_letter" | "tag" | "limit" | "mark" | "mark_out" | "tone" | "tone_out" | "announce" | "sheet" | "sheet_out" | "ad_result" | "moved" | "listing" | "listing_out" | "fix" | "fix_move" | "fix_ask" | "prove" | "counter"; data: Record<string, unknown>; state: "queued" | "sent" | "accepted" | "failed"; why: string | null }
 /** The same name gives the same number on every device. */
 const qyClientId = (name: string): string => { let h = 0x811c9dc5, k = 0x9e3779b9; for (const c of name.toLowerCase().replace(/\s+/g, " ")) { h = Math.imul(h ^ c.codePointAt(0)!, 0x01000193); k = Math.imul(k ^ h, 0x5bd1e995); } return `c${(h >>> 0).toString(36)}${(k >>> 0).toString(36)}`; };
 export interface QyLogLine { at: number; who: string; what: string; about: string }
 
 /** One line of typing, trimmed and short. */
 const qlLine = (s: string): string => s.replace(/\s+/g, " ").trim().slice(0, 200);
+/** What the cloud keeps of a business, for one person and one website (services/query_screen.py kept). */
+export interface QyKept {
+  who: string; role: QyRole; plan: QyPlan; used: { reports: number; pages: number }; team: { who: string; role: QyRole }[]; clients: { id: string; name: string; send: boolean }[];
+  sites: { id: string; address: string; proven: boolean; client: string | null; google: boolean; proof: NonNullable<QyWebsite["proof"]>; mark: string | null; counter: boolean; key: string | null }[]; words: Record<string, string[]>; goals: Omit<QyGoal, "id">[]; facts: QyFact[]; noted: QyNoted[]; law: string[]; links: Record<string, QyLinkList>;
+  questions: { question: string; fact: string | null }[]; names: { name: string; mine: boolean }[]; rivals: string[]; club: boolean; hand: { word: string; who: string; place: number; day: string }[]; rival_words: { rival: string; word: string; value: number }[]; said_no: string[]; limit: number | null;
+  ad_results: QyAdResult[]; sheets: QySheet[]; marks: { day: string; text: string }[]; tones: { word: string; good: boolean }[]; announcing: boolean; history: QyHist[]; tags: Record<string, string[]>; listings: string[]; fixes: Omit<QyFix, "id">[]; log: QyLogLine[];
+  visits: [day: string, page: string, source: string, device: string, n: number][]; finds: [word: string, found: boolean, n: number][]; ways: QyWay[];
+}
 export class LiveQuery {
   readonly sites = new Map<string, QyWebsite>(); readonly clients = new Map<string, QyClient>(); readonly fixes = new Map<string, QyFix>(); readonly log: QyLogLine[] = []; readonly ranks = new QyRankBook();
   private people = new Map<string, QyRole>(); private words = new Map<string, Set<string>>(); private used = new Map<string, { reports: number; pages: number }>(); private waiting: { id: number; what: string; about: string; run: () => void }[] = []; private stopped = new Map<QySource, string>(); private n = 0;
   private visits = new Map<string, number>(); private finds = new Map<string, number>(); online = true; undone = 0;
   constructor(owner: string, private plan: QyPlan, private now: () => number, private doors: QyDoors = {}) { this.people.set(owner, "owner"); }
+
+  /** The business as the cloud keeps it for one person and one website (services/query_screen.py). Nothing of it is sent again. */
+  static load(k: QyKept, site: string, now: () => number, doors: QyDoors = {}): LiveQuery {
+    const q = new LiveQuery("", k.plan, now, doors), l = <V>(v: V): Map<string, V> => new Map([[site, v]]); q.people.clear(); for (const p of k.team) q.people.set(p.who, p.role); q.people.set(k.who, k.role);
+    for (const c of k.clients) q.clients.set(c.id, { id: c.id, name: c.name, logo: "", people: new Set(k.role === "client" ? [k.who] : []), send: c.send }); for (const s of k.sites) q.sites.set(s.id, { ...s, google: s.google ? { by: "", at: 0 } : null });
+    for (const [s, w] of Object.entries(k.words)) q.words.set(s, new Set(w)); for (const g of k.goals) { const id = [g.site, g.kind, g.word ?? ""].join(" "); q.goals.set(id, { id, ...g }); } q.used.set(new Date(now() * 1000).toISOString().slice(0, 7), { ...k.used });
+    q.factList = l(k.facts); q.notes = l(k.noted); q.lawful = l(new Set(k.law)); q.linkLists = l(new Map(Object.entries(k.links))); q.questionList = l(k.questions); q.nameList = l(k.names); q.rivalList = l(k.rivals); if (k.club) q.clubs.add(site); q.handList = l(k.hand);
+    const rw = new Map<string, [string, number][]>(); for (const r of k.rival_words) (rw.get(r.rival) ?? rw.set(r.rival, []).get(r.rival)!).push([r.word, r.value]); q.rivalWordList = l(rw); for (const h of k.said_no) q.saidNo.add(h); if (k.limit !== null) q.limitList.set(site, k.limit);
+    q.resultList = l(k.ad_results); q.sheetList = l(k.sheets); q.markList = l(k.marks); q.toneList = l(k.tones); if (k.announcing) q.announces.add(site); q.oldList = l(k.history); q.tagList = l(new Map(Object.entries(k.tags).map(([w, t]) => [w, new Set(t)]))); q.listed.set(site, new Set(k.listings));
+    q.takeFixes(k.fixes); q.log.push(...k.log); for (const [day, page, source, device, n] of k.visits) q.visits.set([site, day, page, source, device].join("\n"), n); for (const [w, found, n] of k.finds) q.finds.set(`${site}\n${found ? "found" : "nothing"}\n${w}`, n); for (const w of k.ways) q.wayList.set([site, w.from, w.to].join("\n"), w.n); return q;
+  }
 
   // ---- what goes to the cloud
   readonly changes: QyChange[] = [];
@@ -107,9 +126,9 @@ export class LiveQuery {
     if (this.sites.has(id)) return qyNo("already_done"); if (client !== null && !this.clients.has(client)) return qyNo("not_found"); if (!this.left().sites) return qyNo("plan_limit");
     this.sites.set(id, { id, address: new URL(a).origin + "/", proven: false, client, google: null }); this.note(by, "website_added", id); this.change("site", { address, client }); return { ok: true, id };
   }
-  /** The mark the owner puts on the website or in its name settings, to prove it is theirs. */
-  static mark(business: string, site: string): string { let h = 0x811c9dc5, k = 0x9e3779b9; for (const c of `${business}\n${site}`) { h = Math.imul(h ^ c.codePointAt(0)!, 0x01000193); k = Math.imul(k ^ h, 0x5bd1e995); } return `lynkquery-${(h >>> 0).toString(36)}${(k >>> 0).toString(36)}`; }
-  prove(by: string, site: string, found: string[], business: string): QyDo { const w = this.may(by, "connect"); if (w) return qyNo(w); const s = this.sites.get(site); if (!s) return qyNo("not_found"); if (!found.includes(LiveQuery.mark(business, site))) return qyNo("not_yours"); s.proven = true; this.note(by, "website_proven", site); return { ok: true }; }
+  /** The cloud looks for the line on the front page; the answer comes back with the next figures. */
+  askProof(by: string, site: string): QyDo { const w = this.may(by, "connect"); if (w) return qyNo(w); const s = this.sites.get(site); if (!s) return qyNo("not_found"); if (s.proven) return qyNo("already_done"); s.proof = "waiting"; this.change("prove", { site }); this.note(by, "website_asked", site); return { ok: true }; }
+  setCounter(by: string, site: string, on: boolean): QyDo { const w = this.may(by, "connect"); if (w) return qyNo(w); const s = this.sites.get(site); if (!s) return qyNo("not_found"); if (on && !s.proven) return qyNo("prove_first"); if (!!s.counter === on) return qyNo("already_done"); s.counter = on; if (!on) s.key = null; this.change("counter", { site, on }); this.note(by, on ? "counter_on" : "counter_off", site); return { ok: true }; }
   /** Google's figures come only with the owner's own yes, for a website proven to be theirs. */
   connectGoogle(by: string, site: string, consent: boolean): QyDo { const w = this.may(by, "connect"); if (w) return qyNo(w); const s = this.sites.get(site); if (!s) return qyNo("not_found"); if (!s.proven) return qyNo("not_yours"); if (!consent) return qyNo("no_consent"); s.google = { by, at: this.now() }; this.note(by, "google_connected", site); return { ok: true }; }
   /** Ending it deletes what came through it. */

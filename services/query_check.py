@@ -82,7 +82,7 @@ class QueryCheck:
             p, _, extra = a.partition("?")
             if extra and s.db.execute("select count(*) from qy_part where run=? and address>=? and address<?", (run, p + "?", p + "@")).fetchone()[0] >= SAME_PATH: continue
             if s.db.execute("insert or ignore into qy_part values(?,?,?,null)", (run, owner, a)).rowcount:
-                n += 1; s.db.execute("insert or ignore into qy_wait(owner, site, address, why, tries, due) values(?,?,?,'run',0,?)", (owner, site, a, t))
+                n += 1; s.db.execute("insert into qy_wait(owner, site, address, why, tries, due) values(?,?,?,'run',0,?) on conflict(owner, address) do update set why='run' where why='prove'", (owner, site, a, t))
 
     def step(s, now=None, most=50):
         """The visits whose turn has come, each read and boiled down, and the checks that are done with them."""
@@ -96,6 +96,8 @@ class QueryCheck:
         a = x["answer"]
         if not x["why"].startswith("probe:"): s.q.desk.take(x, text_of(a["body"], a["headers"]))
         if x["why"] == "rival": s.q.rivals.take(x, text_of(a["body"], a["headers"]), t)
+        if not x["why"].startswith("probe:"): s.q.looked(x["owner"], x["site"], x["address"], a["body"] if a["status"] == 200 and s.q.host_of(a["address"]) == x["site"] else b"")
+        if x["why"] == "prove": return
         if x["why"] in ("moved", "listing") or x["why"].startswith("door:"): s.q.site.take(x, text_of(a["body"], a["headers"]), t); return
         if x["why"] in ("outline", "rival"): return
         r = s.running(x["owner"], x["site"])
