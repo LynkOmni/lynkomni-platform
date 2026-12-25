@@ -49,6 +49,7 @@ def random_whole(r, loud):
     if some(): m["letters"] = r.randrange(8)
     if some(): m["sounds"] = r.randrange(22)
     if some(): m["layout"] = r.randrange(19)
+    if some(): m["order"] = pick([[], ["tickets", "search", "ask"], ["ask", "tickets", "search"]])
     if some(): m["rating"] = {"style": pick(list(O.P["ratings"])), "ask": words(), **pick([{}, {"marks": {"en": pick(["Bad\nGood", "🙁\n🙂\n😀", "One", "a\nb\nc\nd\ne\nf", " "])}}])}
     if some(): m["code"] = pick(list(O.P["codes"]))
     if some():

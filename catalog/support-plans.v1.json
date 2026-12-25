@@ -60,6 +60,7 @@
    "question_after_from": "pro",
    "ratings": {"stars": "free", "faces": "plus", "thumbs": "plus", "own": "max"},
    "own_marks": [2, 5],
+   "order": {"rule": "The business's own order of the parts of its help page; empty follows the layout.", "from": "pro"},
    "foot_pictures": {"from": "pro", "max": 3},
    "rating_question_from": "pro",
    "codes": {"standard": "free", "colour": "plus", "framed": "pro"},

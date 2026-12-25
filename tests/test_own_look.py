@@ -139,6 +139,11 @@ class OwnLookTest(unittest.TestCase):
         self.assertRaises(ValueError, self.k.set_logo, "kivu", "ama", "main", b"x", False, MON, "foot4")
         self.plan("plus"); self.assertEqual(self.page()["foot_pictures"], []); self.assertEqual(self.page()["marks"], []); self.assertRaises(PermissionError, self.k.set_logo, "kivu", "ama", "main", b"x", False, MON, "foot1")
 
+    def test_the_parts_come_in_the_business_own_order_from_pro_and_never_twice(self):
+        self.assertEqual(self.save(order=["tickets", "search", "ask"]), []); self.assertEqual(self.page()["layout"]["order"], ["tickets", "search", "ask"])
+        self.save(order=["tickets", "tickets", "ask"]); self.assertEqual(self.page()["layout"]["order"], O.P["layouts"][0]["order"])
+        self.save(order=["ask", "tickets", "search"]); self.plan("plus"); self.assertEqual(self.page()["layout"]["order"], O.P["layouts"][0]["order"])
+
 
 if __name__ == "__main__":
     unittest.main()

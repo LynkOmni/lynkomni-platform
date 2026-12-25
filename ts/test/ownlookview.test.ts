@@ -49,3 +49,11 @@ test("a picture in the foot says what it shows, and own signs are drawn safely",
   h = supportOwnHtml(V, st); assert.equal(h.includes("olv_e_shows"), false); assert.ok(h.includes('"Fair trade"')); st.tier = "plus"; assert.equal(supportOwnHtml(V, st).includes("olv-shows"), false);
   const m = newSowState("max", look); supportLookInput(V, m, "olv:part", "rating"); supportLookAct(V, m, "olv:style:own"); supportLookInput(V, m, "olv:marks", "<b>\nGood"); h = supportOwnHtml(V, m); assert.ok(h.includes('<b class="olv-mark" dir="auto">&lt;b></b>')); assert.equal(olCheck("max", m.more.more).length, 0);
 });
+test("the parts of the page in the business's own order from Pro, and the look of another brand with its own words kept", () => {
+  const st = newSowState("pro", look); supportLookInput(V, st, "olv:part", "layout"); supportLookAct(V, st, "olv:move:tickets-0"); assert.deepEqual(st.more.more.order, ["tickets", "search", "ask"]); assert.ok(supportOwnHtml(V, st).includes("1. owp_cases"));
+  supportLookAct(V, st, "olv:move:tickets--1"); assert.equal(st.more.more.order![0], "tickets"); assert.equal(olCheck("plus", st.more.more).map((b) => b.box).join(), "order"); supportLookAct(V, st, "olv:layout:1"); assert.deepEqual(st.more.more.order, []);
+  const low = newSowState("plus", look); supportLookAct(V, low, "olv:move:tickets-0"); assert.deepEqual(low.more.more.order, []);
+  supportOwnAct(st, "sow:save"); assert.ok(st.looks.addBrand("main", "Hill").ok); const b = st.looks.now.get("b2")!; b.look.colour = "#B45309"; b.look.welcome = { en: "Hill says hello" }; supportLookInput(V, st, "olv:part", "looks"); assert.ok(supportOwnHtml(V, st).includes("sow:likebrand:b2"));
+  supportOwnAct(st, "sow:likebrand:b2"); assert.deepEqual([st.now.colour, st.now.name, st.now.welcome["en"]], ["#B45309", "Kivu", "Hello"]); supportOwnAct(st, "sow:undo"); assert.equal(st.now.colour, look.colour);
+  supportOwnAct(st, "sow:wide:tablet"); assert.ok(supportOwnHtml(V, st).includes("olv-on-tablet"));
+});
