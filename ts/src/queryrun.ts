@@ -2,6 +2,7 @@
  *  page is boiled down as soon as it arrives and the whole website is judged from what was kept. The same checks as on every screen
  *  (querycheck.ts); a page's text is not kept, only a mark that tells whether two pages say the same. */
 import { qyCheck, qyFacts, qyFirst, qyHealth, qyWhole } from "./querycheck.js";
+import { qyFrontCheck } from "./querysite.js";
 import type { QyFacts, QyFinding, QyPage, QyRead, QySiteFacts } from "./querycheck.js";
 import { qyChanges } from "./queryrivals.js";
 import { qyNorm } from "./querywords.js";
@@ -37,10 +38,11 @@ export function qySeenNow(j: { address: string; status: number; hops: number; ht
   const p = qyFacts({ address: j.address, status: j.status, hops: j.hops, html: j.html, headers: {}, ms: 0 }), page = { address: j.address, status: j.status, hops: j.hops, hidden: p.hidden, title: p.title.slice(0, 300), words: p.words.length, linking: 0, main: p.main, heads: j.html ? qyOutline(j.html).headings : [] };
   return { page, changes: qyChanges(j.old, page) };
 }
-export type QyJob = ({ do: "seen" } & Parameters<typeof qySeenNow>[0]) | { do: "outline"; html: string } | { do: "pages"; reads: QyRead[]; robots_text: string | null; names?: { to: string; words: string }[] } | { do: "list"; xml: string } | { do: "robots"; text: string } | { do: "finish"; pages: QyPage[]; site: QySiteFacts; front: string; visits: Record<string, number> };
+export type QyJob = { do: "front"; read: QyRead; most: number } | ({ do: "seen" } & Parameters<typeof qySeenNow>[0]) | { do: "outline"; html: string } | { do: "pages"; reads: QyRead[]; robots_text: string | null; names?: { to: string; words: string }[] } | { do: "list"; xml: string } | { do: "robots"; text: string } | { do: "finish"; pages: QyPage[]; site: QySiteFacts; front: string; visits: Record<string, number> };
 /** One job in, one answer out. A page that breaks the reader gives null and never stops the others. */
 export function qyJob(j: QyJob): unknown {
   if (j.do === "pages") return j.reads.map((r) => { try { return j.names ? { ...qyKeep(r, j.robots_text), inside: qyInsidePage(r, j.names) } : qyKeep(r, j.robots_text); } catch { return null; } });
+  if (j.do === "front") return qyFrontCheck(j.read, j.most);
   if (j.do === "seen") return qySeenNow(j);
   if (j.do === "outline") return qyOutline(j.html);
   if (j.do === "list") return qyPageList(j.xml);

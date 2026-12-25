@@ -57,6 +57,12 @@ class See(unittest.TestCase):
         for i in range(5): self.go("question", question=f"Q{i}", fact=None)
         self.q.asks.connect("m", "owner", "Ama", "sample-a", "secret://k", 100, True, T); self.q.asks.step("m", T, 4); self.assertIsNone(self.q.asks.result("m", S, T)["tone"], "four are too few"); self.q.asks.step("m", T); self.assertEqual(self.q.asks.result("m", S, T)["tone"], {"good": 5, "bad": 0, "both": 0, "none": 0})
 
+    def test_ad_results_and_what_is_known_of_a_link(self):
+        ok = dict(day="2026-12-24", clicks=210, cost=25_400, orders=7, expected=240); self.assertEqual([self.go("ad_result", **{**ok, **x}) for x in ({}, {"expected": None}, {"orders": 211}, {"clicks": 0}, {"cost": 1.5}, {"day": "2099-01-01"}, {"clicks": True})], ["accepted"] * 2 + ["not_complete"] * 5); self.assertEqual(self.s.ad_results("m", S)[0], ok)
+        self.go("follow", words=["rye"]); db = self.q.db; db.executemany("insert into qy_open_link values(?,?,?,?,?,1,1,?)", [(S, a, f"https://{a}/", F, c, g) for a, c, g in (("news.example", 1, None), ("map.example", 0, None), ("old.example", 1, 5), ("dull.example", 1, None))])
+        db.execute("insert into qy_open_title values('rye','map.example','Rye','x')"); db.execute("insert into qy_band(host, month, band) values('news.example','2026-11',1000)")
+        self.assertEqual(self.s.link_facts("m", S), [{"site": "dull.example", "popular": False, "topic": False, "counts": True}, {"site": "map.example", "popular": False, "topic": True, "counts": False}, {"site": "news.example", "popular": True, "topic": False, "counts": True}])
+
     def test_robots_published_addresses(self):
         L = Q.REG["logs"]["lists"]; ok = lambda x: {"status": 200, "body": json.dumps(x).encode()}
         self.web[L["Googlebot"]] = ok({"prefixes": [{"ipv4Prefix": "192.0.2.0/27"}, {"ipv6Prefix": "2001:db8::/64"}, {"ipv4Prefix": "rubbish"}]}); self.web[L["bingbot"]] = ok({"prefixes": [{"ipv4Prefix": "0.0.0.0/0"}]}); self.web[L["GPTBot"]] = ok([1]); self.web[L["CCBot"]] = {"status": 200, "body": b"<html>"}

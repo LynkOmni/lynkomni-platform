@@ -5,7 +5,7 @@ import { qyNorm, qyRound } from "./querywords.js";
 
 /** One page read for a word. A step of null: not in the popularity list. Undefined: not looked up yet. */
 export interface QyFoundPage { address: string; headings: readonly string[]; kinds?: readonly string[]; band?: number | null }
-const qhPlain = (s: string): string => ` ${qyNorm(s).replace(/[^\p{L}\p{N}\p{M}]+/gu, " ")} `;
+export const qhPlain = (s: string): string => ` ${qyNorm(s).replace(/[^\p{L}\p{N}\p{M}]+/gu, " ")} `;
 const qhThick = /[\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff]/;
 /** How many of the words stand in a text. Scripts that write no spaces are looked for inside it. */
 const qhHas = (words: readonly string[], text: string): number => words.filter((w) => text.includes(qhThick.test(w) ? w : ` ${w} `)).length;

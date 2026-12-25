@@ -7,10 +7,11 @@ import type { QyHist, QyHistKind, QyHistRow } from "./queryhist.js";
 import { qyWrongDesk } from "./querydesk.js";
 import type { QyFact, QyNoted } from "./querydesk.js";
 import type { QyWay } from "./querysee.js";
+import type { QyAdResult } from "./querymore.js";
 import { QUERY_REG } from "./query.generated.js";
 import { qyCheck, qyFirst, qyHealth } from "./querycheck.js";
 import type { QyFinding, QyPage } from "./querycheck.js";
-import { qyAddress, qyHost, qySite } from "./queryweb.js";
+import { qyAddress, qyHost, qyEngineHost, qySite } from "./queryweb.js";
 import { qyNorm } from "./querywords.js";
 import type { QySource } from "./querywords.js";
 import { QyRankBook } from "./queryrank.js";
@@ -19,7 +20,7 @@ import type { QyAdDraft } from "./querycontent.js";
 export type QyPlan = keyof typeof QUERY_REG.plans;
 export type QyRole = "owner" | "manager" | "staff" | "viewer" | "client";
 export type QyRight = keyof typeof QUERY_REG.roles;
-export type QyWhy = "not_a_member" | "not_allowed" | "plan_limit" | "not_found" | "already_done" | "no_consent" | "bad_address" | "not_yours" | "wrong_state" | "needs_reason" | "offline" | "same_person" | "stopped" | "too_few" | "no_door" | "private" | "fields" | "only_owner";
+export type QyWhy = "not_a_member" | "not_allowed" | "plan_limit" | "not_found" | "already_done" | "no_consent" | "bad_address" | "not_yours" | "wrong_state" | "needs_reason" | "offline" | "same_person" | "stopped" | "too_few" | "no_door" | "private" | "fields" | "only_owner" | "too_long" | "engine" | "too_many";
 export type QyDo<T = object> = ({ ok: true } & T) | { ok: false; why: QyWhy };
 const qyNo = (why: QyWhy): { ok: false; why: QyWhy } => ({ ok: false, why });
 
@@ -60,7 +61,7 @@ export interface QyTextTask { word: string; lang: string; parts: string[]; words
 export interface QySheet { name: string; note: string; parts: string[]; monthly: boolean }
 export type QyNews = "query_site_down" | "query_site_hidden" | "query_fall" | "query_links_attack" | "query_report_ready" | "query_wrong_answer" | "query_fix_waiting" | "query_source_stopped";
 /** A change made on this device, in its own order. The device writes queued and sent; accepted and failed come from the cloud alone (services/query_keep.py). */
-export interface QyChange { seq: number; at: number; kind: "site" | "follow" | "figures" | "goal" | "goal_out" | "client" | "fact" | "fact_out" | "answer" | "corrected" | "law" | "links" | "links_out" | "question" | "question_out" | "name" | "name_out" | "rival" | "rival_out" | "watch" | "club" | "hand" | "rival_words" | "history" | "history_out" | "no_letter" | "tag" | "limit" | "mark" | "mark_out" | "tone" | "tone_out" | "announce" | "sheet" | "sheet_out"; data: Record<string, unknown>; state: "queued" | "sent" | "accepted" | "failed"; why: string | null }
+export interface QyChange { seq: number; at: number; kind: "site" | "follow" | "figures" | "goal" | "goal_out" | "client" | "fact" | "fact_out" | "answer" | "corrected" | "law" | "links" | "links_out" | "question" | "question_out" | "name" | "name_out" | "rival" | "rival_out" | "watch" | "club" | "hand" | "rival_words" | "history" | "history_out" | "no_letter" | "tag" | "limit" | "mark" | "mark_out" | "tone" | "tone_out" | "announce" | "sheet" | "sheet_out" | "ad_result" | "moved" | "listing" | "listing_out" | "fix" | "fix_move"; data: Record<string, unknown>; state: "queued" | "sent" | "accepted" | "failed"; why: string | null }
 /** The same name gives the same number on every device. */
 const qyClientId = (name: string): string => { let h = 0x811c9dc5, k = 0x9e3779b9; for (const c of name.toLowerCase().replace(/\s+/g, " ")) { h = Math.imul(h ^ c.codePointAt(0)!, 0x01000193); k = Math.imul(k ^ h, 0x5bd1e995); } return `c${(h >>> 0).toString(36)}${(k >>> 0).toString(36)}`; };
 export interface QyLogLine { at: number; who: string; what: string; about: string }
@@ -176,6 +177,10 @@ export class LiveQuery {
   private limitList = new Map<string, number>();
   limit(site: string): number { return this.limitList.get(site) ?? QUERY_REG.news.limit; }
   setLimit(by: string, site: string, places: number): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); if (!Number.isSafeInteger(places) || places < 1 || places > QUERY_REG.news.limit_most) return qyNo("fields"); this.limitList.set(site, places); this.note(by, "limit", site); this.change("limit", { site, places }); return { ok: true }; }
+  // ---- what finished ads really did
+  private resultList = new Map<string, QyAdResult[]>();
+  adResults(site: string): readonly QyAdResult[] { return this.resultList.get(site) ?? []; }
+  adResult(by: string, site: string, x: Omit<QyAdResult, "day">): QyDo { const w = this.may(by, "research"), ok = (n: number): boolean => Number.isSafeInteger(n) && n >= 0; if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); const l = this.adResults(site); if (!ok(x.clicks) || !x.clicks || !ok(x.cost) || !ok(x.orders) || x.orders > x.clicks || (x.expected !== null && !ok(x.expected))) return qyNo("fields"); if (l.length >= QUERY_REG.more.results_most) return qyNo("plan_limit"); const r = { ...x, day: this.day() }; this.resultList.set(site, [...l, r]); this.note(by, "ad_result", site); this.change("ad_result", { site, ...r }); return { ok: true }; }
   // ---- reports the business composes itself, a first draft of a text, and the key for the server's log
   private sheetList = new Map<string, QySheet[]>();
   sheets(site: string): readonly QySheet[] { return this.sheetList.get(site) ?? []; }
@@ -226,14 +231,22 @@ export class LiveQuery {
   watch(site: string, seen: { status: number; hidden: boolean }): QyNews | null { const x: QyNews | null = seen.status === 0 || seen.status >= 500 ? "query_site_down" : seen.hidden ? "query_site_hidden" : null; if (!x) { this.ill.delete(site); return null; } if (this.ill.get(site) === x) return null; this.ill.set(site, x); for (const [p, r] of this.people) if (r === "owner" || r === "manager") this.doors.tell?.(p, x, site); return x; }
 
   // ---- fixes
-  draftFix(by: string, f: { site: string; page: string; check: string; before: string; after: string }): QyDo<{ id: string }> { if (by !== "LynkAssist") { const w = this.may(by, "draft"); if (w) return qyNo(w); } if (!this.sites.has(f.site)) return qyNo("not_found"); if (qySite(f.page) !== f.site) return qyNo("not_yours"); if (f.before === f.after) return qyNo("already_done"); const id = `f${++this.n}`; this.fixes.set(id, { id, ...f, state: "draft", by, approved_by: null, live_at: null, reason: null }); return { ok: true, id }; }
+  draftFix(by: string, f: { site: string; page: string; check: string; before: string; after: string }): QyDo<{ id: string }> { if (by !== "LynkAssist") { const w = this.may(by, "draft"); if (w) return qyNo(w); } if (!this.sites.has(f.site)) return qyNo("not_found"); if (qySite(f.page) !== f.site) return qyNo("not_yours"); if (f.before === f.after) return qyNo("already_done"); if (f.after.length > ((QUERY_REG.fixes.text_max as Record<string, number>)[f.check] ?? 0)) return qyNo("too_long"); if ([...this.fixes.values()].some((x) => x.page === f.page && x.check === f.check && (x.state === "draft" || x.state === "approved"))) return qyNo("already_done"); const id = `f${++this.n}`; this.fixes.set(id, { id, ...f, state: "draft", by, approved_by: null, live_at: null, reason: null }); this.change("fix", { site: f.site, page: f.page, check: f.check, before: f.before, after: f.after, assist: by === "LynkAssist" }); return { ok: true, id }; }
+  private told(f: QyFix, to: QyFix["state"]): void { this.change("fix_move", { site: f.site, page: f.page, check: f.check, to, reason: f.reason }); }
+  // ---- after a move, and what others write about the business (querysite.ts)
+  private readonly listed = new Map<string, Set<string>>();
+  /** Old addresses of this website are looked at once a week for 90 days. */
+  watchMoved(by: string, site: string, pairs: readonly (readonly [string, string])[]): QyDo { const w = this.may(by, "draft"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); if (!pairs.length || pairs.length > QUERY_REG.moved.most) return qyNo("too_many"); if (pairs.some(([a, b]) => a === b || qySite(a) !== site || qySite(b) !== site)) return qyNo("not_yours"); this.change("moved", { site, pairs: pairs.map((x) => [...x]) }); this.note(by, "moved", site); return { ok: true }; }
+  listings(site: string): string[] { return [...(this.listed.get(site) ?? [])]; }
+  addListing(by: string, site: string, typed: string): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.sites.has(site)) return qyNo("not_found"); const a = qyAddress(/^[a-z]+:/i.test(typed.trim()) ? typed.trim() : ["https", typed.trim()].join("://")); if (!a || !qySite(a)?.includes(".") || qySite(a) === site) return qyNo("bad_address"); if (qyEngineHost(a)) return qyNo("engine"); const l = this.listed.get(site) ?? this.listed.set(site, new Set()).get(site)!; if (l.has(a)) return qyNo("already_done"); if (l.size >= QUERY_REG.listings.most) return qyNo("plan_limit"); l.add(a); this.change("listing", { site, address: a }); this.note(by, "listing", qySite(a)!); return { ok: true }; }
+  dropListing(by: string, site: string, address: string): QyDo { const w = this.may(by, "research"); if (w) return qyNo(w); if (!this.listed.get(site)?.delete(address)) return qyNo("not_found"); this.change("listing_out", { site, address }); this.note(by, "listing_removed", qySite(address)!); return { ok: true }; }
   private move(f: QyFix, to: QyFix["state"]): boolean { return (QUERY_REG.fixes.moves[f.state] as readonly string[]).includes(to); }
   /** Never LynkAssist, and never the person who wrote it unless they are the only owner or manager. */
-  approve(by: string, id: string): QyDo { const w = this.may(by, "approve"); if (w) return qyNo(w); const f = this.fixes.get(id); if (!f) return qyNo("not_found"); if (!this.move(f, "approved")) return qyNo("wrong_state"); if (f.by === by && [...this.people].some(([p, r]) => p !== by && (r === "owner" || r === "manager"))) return qyNo("same_person"); f.state = "approved"; f.approved_by = by; this.note(by, "fix_approved", id); return { ok: true }; }
-  refuse(by: string, id: string, reason: string): QyDo { const w = this.may(by, "approve"); if (w) return qyNo(w); const f = this.fixes.get(id); if (!f) return qyNo("not_found"); if (!reason.trim()) return qyNo("needs_reason"); if (!this.move(f, "refused")) return qyNo("wrong_state"); f.state = "refused"; f.reason = reason.trim(); this.note(by, "fix_refused", id); return { ok: true }; }
+  approve(by: string, id: string): QyDo { const w = this.may(by, "approve"); if (w) return qyNo(w); const f = this.fixes.get(id); if (!f) return qyNo("not_found"); if (!this.move(f, "approved")) return qyNo("wrong_state"); if (f.by === by && [...this.people].some(([p, r]) => p !== by && (r === "owner" || r === "manager"))) return qyNo("same_person"); f.state = "approved"; f.approved_by = by; this.told(f, "approved"); this.note(by, "fix_approved", id); return { ok: true }; }
+  refuse(by: string, id: string, reason: string): QyDo { const w = this.may(by, "approve"); if (w) return qyNo(w); const f = this.fixes.get(id); if (!f) return qyNo("not_found"); if (!reason.trim()) return qyNo("needs_reason"); if (!this.move(f, "refused")) return qyNo("wrong_state"); f.state = "refused"; f.reason = reason.trim(); this.told(f, "refused"); this.note(by, "fix_refused", id); return { ok: true }; }
   /** Puts it on the page through that page's own service, or says it must be done by hand. */
-  goLive(by: string, id: string, by_hand = false): QyDo { const w = this.may(by, "approve"); if (w) return qyNo(w); const f = this.fixes.get(id); if (!f) return qyNo("not_found"); if (!this.move(f, "live")) return qyNo("wrong_state"); if (!this.online) return qyNo("offline"); if (!by_hand && !this.doors.page?.(f.page, f.check, f.after)) return qyNo("no_door"); f.state = "live"; f.live_at = this.now(); this.note(by, "fix_live", id); return { ok: true }; }
-  undo(by: string, id: string, by_hand = false): QyDo { const w = this.may(by, "approve"); if (w) return qyNo(w); const f = this.fixes.get(id); if (!f) return qyNo("not_found"); if (!this.move(f, "undone") || this.now() - f.live_at! > QUERY_REG.fixes.undo_days * 86_400) return qyNo("wrong_state"); if (!this.online) return qyNo("offline"); if (!by_hand && !this.doors.page?.(f.page, f.check, f.before)) return qyNo("no_door"); f.state = "undone"; this.undone++; this.note(by, "fix_undone", id); return { ok: true }; }
+  goLive(by: string, id: string, by_hand = false): QyDo { const w = this.may(by, "approve"); if (w) return qyNo(w); const f = this.fixes.get(id); if (!f) return qyNo("not_found"); if (!this.move(f, "live")) return qyNo("wrong_state"); if (!this.online) return qyNo("offline"); if (!by_hand && !this.doors.page?.(f.page, f.check, f.after)) return qyNo("no_door"); f.state = "live"; f.live_at = this.now(); this.told(f, "live"); this.note(by, "fix_live", id); return { ok: true }; }
+  undo(by: string, id: string, by_hand = false): QyDo { const w = this.may(by, "approve"); if (w) return qyNo(w); const f = this.fixes.get(id); if (!f) return qyNo("not_found"); if (!this.move(f, "undone") || this.now() - f.live_at! > QUERY_REG.fixes.undo_days * 86_400) return qyNo("wrong_state"); if (!this.online) return qyNo("offline"); if (!by_hand && !this.doors.page?.(f.page, f.check, f.before)) return qyNo("no_door"); f.state = "undone"; this.undone++; this.told(f, "undone"); this.note(by, "fix_undone", id); return { ok: true }; }
 
   // ---- offline
   /** Saved reports, drafts and lists open without a connection. What needs the web waits, in order, and runs once when it is back. */

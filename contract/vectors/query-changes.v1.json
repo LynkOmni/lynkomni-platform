@@ -549,6 +549,76 @@
     "site": "ama-cafe.example",
     "name": "Old"
    }
+  },
+  {
+   "seq": 50,
+   "at": 1798156800,
+   "kind": "ad_result",
+   "data": {
+    "site": "ama-cafe.example",
+    "clicks": 210,
+    "cost": 25400,
+    "orders": 7,
+    "expected": 240,
+    "day": "2026-12-25"
+   }
+  },
+  {
+   "seq": 51,
+   "at": 1798156800,
+   "kind": "moved",
+   "data": {
+    "site": "ama-cafe.example",
+    "pairs": [
+     [
+      "https://ama-cafe.example/a",
+      "https://ama-cafe.example/b"
+     ]
+    ]
+   }
+  },
+  {
+   "seq": 52,
+   "at": 1798156800,
+   "kind": "listing",
+   "data": {
+    "site": "ama-cafe.example",
+    "address": "https://map.example/x"
+   }
+  },
+  {
+   "seq": 53,
+   "at": 1798156800,
+   "kind": "listing_out",
+   "data": {
+    "site": "ama-cafe.example",
+    "address": "https://map.example/x"
+   }
+  },
+  {
+   "seq": 54,
+   "at": 1798156800,
+   "kind": "fix",
+   "data": {
+    "site": "ama-cafe.example",
+    "page": "https://ama-cafe.example/",
+    "check": "title",
+    "before": "a",
+    "after": "b",
+    "assist": false
+   }
+  },
+  {
+   "seq": 55,
+   "at": 1798156800,
+   "kind": "fix_move",
+   "data": {
+    "site": "ama-cafe.example",
+    "page": "https://ama-cafe.example/",
+    "check": "title",
+    "to": "approved",
+    "reason": null
+   }
   }
  ]
 }

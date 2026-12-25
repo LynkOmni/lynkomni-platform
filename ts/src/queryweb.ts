@@ -22,6 +22,8 @@ export function qyAddress(raw: string, base?: string): string | null {
 export const qyHost = (a: string): string => { try { return new URL(a).hostname; } catch { return ""; } };
 /** The website an address belongs to: www counts as the same one. */
 export const qySite = (a: string): string => { const h = qyHost(a); return h.startsWith("www.") ? h.slice(4) : h; };
+/** Any page on a search engine's own website, its maps included. */
+export const qyEngineHost = (a: string): boolean => qyHost(a).split(".").slice(0, -1).some((p) => (QY_ROBOT.never_labels as readonly string[]).includes(p));
 /** A search engine's own pages are never read (the terms of search engines forbid it, and LynkQuery follows them). */
 export function qySearchEngine(a: string): boolean {
   let u: URL; try { u = new URL(a); } catch { return false; }

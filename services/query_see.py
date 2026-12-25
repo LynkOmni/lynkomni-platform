@@ -14,13 +14,14 @@ SEE, LISTS = Q.REG["see"], Q.REG["logs"]["lists"]
 
 
 class QuerySee:
-    TABLES = ("qy_mark", "qy_tone", "qy_way", "qy_tell", "qy_told_page", "qy_tell_wait")
+    TABLES = ("qy_mark", "qy_tone", "qy_way", "qy_tell", "qy_told_page", "qy_tell_wait", "qy_ad_result")
 
     def __init__(s, cloud, engines=None):
         s.q, s.db, s.engines = cloud, cloud.db, engines
         s.db.executescript("""
         create table if not exists qy_mark(owner text, site text, day text, text text, primary key(owner, site, day, text));
         create table if not exists qy_tone(owner text, site text, word text, good integer, primary key(owner, site, word));
+        create table if not exists qy_ad_result(id integer primary key, owner text, site text, day text, clicks integer, cost integer, orders integer, expected integer);
         create table if not exists qy_way(owner text, site text, day text, came text, page text, n integer, primary key(owner, site, day, came, page));
         create table if not exists qy_robot(name text, read_at integer, ranges text, primary key(name));
         create table if not exists qy_tell(owner text, site text, key text, on_now integer, state text, told_at integer, primary key(owner, site));
@@ -60,7 +61,24 @@ class QuerySee:
         if not d["on"]: s.db.execute("delete from qy_tell_wait where owner=? and site=?", (owner, site))
         return site
 
+    def _ad_result(s, owner, d, at, now):
+        """What a finished ad really did: whole numbers, money in minor units, for this business's own next forecast only."""
+        site, c, m, o, e = s.q.keep._own(owner, d["site"]), d["clicks"], d["cost"], d["orders"], d["expected"]
+        if any(type(x) is not int or x < 0 for x in (c, m, o)) or not c or o > c or not (e is None or type(e) is int and e >= 0) or not _day(d["day"]) or d["day"] > _today(now): raise Refused("not_complete")
+        if s.db.execute("select count(*) from qy_ad_result where owner=? and site=?", (owner, site)).fetchone()[0] >= Q.REG["more"]["results_most"]: raise Refused("plan_limit")
+        s.db.execute("insert into qy_ad_result(owner, site, day, clicks, cost, orders, expected) values(?,?,?,?,?,?,?)", (owner, site, d["day"], c, m, o, e))
+        return site
+
     # ---- reading
+    def ad_results(s, owner, site): return [dict(zip(("day", "clicks", "cost", "orders", "expected"), r)) for r in s.db.execute("select day, clicks, cost, orders, expected from qy_ad_result where owner=? and site=? order by day, id", (owner, site))]
+
+    def link_facts(s, owner, site):
+        """Of each website that links here, as far as the public copy shows it: whether it is a popular one, whether a page title of it holds a
+        word the business follows, and whether at least one of its links counts for search engines."""
+        s.q._site(owner, site); words = [w for w, in s.db.execute("select word from qy_word where owner=? and site=?", (owner, site))]
+        topic = {a for w in words for a, in s.db.execute("select site from qy_open_title where word=?", (w,))}
+        return [{"site": a, "popular": bool((b := s.q.rivals.band(a)) and b["band"]), "topic": a in topic, "counts": bool(c)} for a, c in s.db.execute("select from_site, max(counts) from qy_open_link where to_site=? and gone is null group by from_site order by from_site limit 1000", (site,))]
+
     def marks(s, owner, site): return [{"day": a, "text": b} for a, b in s.db.execute("select day, text from qy_mark where owner=? and site=? order by day desc, text", (owner, site))]
     def tones(s, owner, site): return [{"word": a, "good": bool(b)} for a, b in s.db.execute("select word, good from qy_tone where owner=? and site=? order by good desc, word", (owner, site))]
 

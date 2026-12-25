@@ -137,8 +137,43 @@ d.addEventListener("prerenderingchange", start, { once: true });
 else
 start();
 }
+if ("count" in me.dataset && w.PerformanceObserver && d.visibilityState !== "hidden") {
+const x = {}, page = qePage(w.location.pathname), from = () => w.performance.getEntriesByType("navigation")[0]?.activationStart ?? 0;
+let sent = false, sum = 0, first = 0, before = 0;
+const see = (type, f) => { try {
+new w.PerformanceObserver((l) => { for (const e of l.getEntries())
+f(e); }).observe({ type, buffered: true, durationThreshold: 40 });
+}
+catch { /* this browser does not tell */ } };
+see("largest-contentful-paint", (e) => { x["shown"] = Math.max(0, Math.round(e.startTime - from())); x["jumped"] ??= 0; });
+see("layout-shift", (e) => { if (e.hadRecentInput)
+return; const t = e.startTime; if (t - before > 1_000 || t - first > 5_000) {
+sum = 0;
+first = t;
+} before = t; sum += e.value; x["jumped"] = Math.max(x["jumped"] ?? 0, Math.round(sum * 1_000)); });
+see("event", (e) => { if (e.interactionId)
+x["answered"] = Math.max(x["answered"] ?? 0, Math.round(e.duration)); });
+d.addEventListener("visibilitychange", () => { if (d.visibilityState === "hidden" && !sent && Object.keys(x).length) {
+sent = true;
+send("speed", { page, kind_of_device: qeDevice(w.innerWidth, n.maxTouchPoints > 0), ...x });
+} });
+}
+if ("fix" in me.dataset)
+w.fetch(`${to}/fixes.json`, { credentials: "omit", referrerPolicy: "origin" }).then((r) => r.json()).then((l) => { const x = l[w.location.pathname]; if (!x)
+return; if (x.title)
+d.title = x.title; if (x.description) {
+let m = d.querySelector('meta[name="description" i]');
+if (!m) {
+m = d.createElement("meta");
+m.name = "description";
+d.head.append(m);
+}
+m.content = x.description;
+} }).catch(() => undefined);
 if (!w.customElements || w.customElements.get("lynk-search"))
 return;
+const el = (t, text = "") => { const x = d.createElement(t); x.textContent = text; return x; };
+const CSS = `:host{display:block;font:inherit;color:inherit}form{display:flex;flex-wrap:wrap;gap:8px}label{flex-basis:100%;font-weight:600}input,button{box-sizing:border-box;min-height:48px;padding:8px 14px;border:1px solid currentColor;border-radius:var(--lynk-round,8px);background:transparent;color:inherit;font:inherit;font-size:max(16px,1em)}input{flex:1 1 180px;min-width:0}button{cursor:pointer;font-weight:600}:focus-visible{outline:3px solid currentColor;outline-offset:2px}ol{list-style:none;margin:12px 0 0;padding:0}li{padding:12px 0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);overflow-wrap:anywhere}a{display:inline-block;color:inherit;font-weight:600;padding:12px 0}p{margin:8px 0 0}small{display:block;margin-top:8px}`;
 const list = `${to}/pages.json`;
 let index = null;
 const load = () => (index ??= w.fetch(list, { credentials: "omit", referrerPolicy: "origin" }).then((r) => { if (!r.ok)
@@ -147,8 +182,8 @@ w.customElements.define("lynk-search", class extends w.HTMLElement {
 connectedCallback() {
 if (this.shadowRoot)
 return;
-const word = (k, or) => this.getAttribute(k) ?? or, root = this.attachShadow({ mode: "open" }), el = (t, text = "") => { const x = d.createElement(t); x.textContent = text; return x; };
-const css = el("style", `:host{display:block;font:inherit;color:inherit}form{display:flex;flex-wrap:wrap;gap:8px}label{flex-basis:100%;font-weight:600}input,button{box-sizing:border-box;min-height:48px;padding:8px 14px;border:1px solid currentColor;border-radius:var(--lynk-round,8px);background:transparent;color:inherit;font:inherit;font-size:max(16px,1em)}input{flex:1 1 180px;min-width:0}button{cursor:pointer;font-weight:600}:focus-visible{outline:3px solid currentColor;outline-offset:2px}ol{list-style:none;margin:12px 0 0;padding:0}li{padding:12px 0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);overflow-wrap:anywhere}a{display:inline-block;color:inherit;font-weight:600;padding:4px 0}p{margin:8px 0 0}small{display:block;margin-top:8px}`);
+const word = (k, or) => this.getAttribute(k) ?? or, root = this.attachShadow({ mode: "open" });
+const css = el("style", CSS);
 const form = el("form"), label = el("label", word("label", "Search this website")), box = el("input"), go = el("button", word("button", "Search")), say = el("p"), out = el("ol");
 box.type = "search";
 box.id = "q";
@@ -192,6 +227,72 @@ out.append(li);
 }
 }).catch(() => { if (my === turn)
 say.textContent = word("fault", "Search is not working just now. Please try again."); });
+});
+}
+});
+// The free check an agency offers: one address in, its health and the first things to fix out. The address goes with the answer.
+w.customElements.define("lynk-check", class extends w.HTMLElement {
+connectedCallback() {
+if (this.shadowRoot)
+return;
+const word = (k, or) => this.getAttribute(k) ?? or, root = this.attachShadow({ mode: "open" });
+const form = el("form"), label = el("label", word("label", "Check your website")), box = el("input"), go = el("button", word("button", "Check it")), say = el("p"), out = el("ol"), talk = el("a", word("ask", "")), num = (x) => x.toLocaleString(d.documentElement.lang || undefined);
+box.id = "q";
+box.inputMode = "url";
+box.autocapitalize = "none";
+box.spellcheck = false;
+box.placeholder = word("hint", "your-website.example");
+box.maxLength = 500;
+label.htmlFor = "q";
+go.type = "submit";
+say.role = "status";
+form.append(label, box, go);
+root.append(el("style", CSS), form, say, out);
+const link = this.getAttribute("contact");
+if (link && /^(https:|mailto:|tel:|\/)/.test(link) && talk.textContent) {
+talk.href = link;
+talk.hidden = true;
+talk.style.display = "none";
+root.append(talk);
+}
+if (!this.hasAttribute("plain"))
+root.append(el("small", word("by", "Powered by LynkOmni")));
+let turn = 0;
+const soon = (ms) => new Promise((r) => { w.setTimeout(r, ms); });
+form.addEventListener("submit", (e) => {
+e.preventDefault();
+const typed = box.value.trim(), my = ++turn;
+out.replaceChildren();
+if (!typed) {
+say.textContent = "";
+box.focus();
+return;
+}
+say.textContent = word("wait", "Reading the page…");
+(async () => {
+let a = await w.fetch(`${to}/check`, { method: "POST", credentials: "omit", referrerPolicy: "origin", body: JSON.stringify({ address: typed, lang: d.documentElement.lang || "en" }) }).then((r) => r.json());
+const k = a.ticket;
+for (let i = 0; a.state === "wait" && i < 45 && my === turn; i++) {
+await soon(2_000);
+a = await w.fetch(`${to}/check/${k}`, { credentials: "omit", referrerPolicy: "origin" }).then((r) => r.json());
+}
+if (my !== turn)
+return;
+const said = { bad_address: word("bad", "That is not a public website's address."), later: word("later", "Too many checks just now. Please try again later."), closed: word("closed", "That website does not let robots read it.") };
+if (a.state !== "done") {
+say.textContent = said[a.state] ?? word("fault", "The page could not be read. Please try again.");
+return;
+}
+say.textContent = word("done", "Health: {a} of {c}. Things to fix: {b}.").replace("{a}", num(a.health ?? 0)).replace("{b}", num(a.found ?? 0)).replace("{c}", num(100));
+for (const x of a.first ?? []) {
+const li = el("li"), b = el("b", x.says);
+li.append(b, el("p", x.fix));
+out.append(li);
+}
+if (talk.href)
+talk.style.display = "";
+})().catch(() => { if (my === turn)
+say.textContent = word("fault", "The page could not be read. Please try again."); });
 });
 }
 });

@@ -17,7 +17,7 @@ REG = Q.REG
 WORDS = REG["keywords"]
 OWN = tuple(k for k, v in REG["sources"].items() if not v["pool"])      # these figures never leave their owner
 MOST_ROWS, MOST_CHANGES, MOST_VALUE = 50_000, 500, 10 ** 12
-KINDS = {"site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "no_letter": "draft", "tag": "research", "limit": "research", "mark": "research", "mark_out": "research", "tone": "research", "tone_out": "research", "announce": "approve", "sheet": "research", "sheet_out": "research"}
+KINDS = {"site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "no_letter": "draft", "tag": "research", "limit": "research", "mark": "research", "mark_out": "research", "tone": "research", "tone_out": "research", "announce": "approve", "sheet": "research", "sheet_out": "research", "ad_result": "research", "moved": "draft", "listing": "research", "listing_out": "research", "fix": "draft", "fix_move": "approve"}
 
 
 def norm(raw):
@@ -95,7 +95,7 @@ class QueryKeep:
     # ---- changes from a device
     def apply(s, owner, who, role, device, changes, now=None):
         """Each change once, in the device's own order. Answers what happened to each: accepted, or failed with its reason."""
-        t, out = Q._now(now), []
+        t, out, s.who = Q._now(now), [], who
         if not isinstance(changes, list) or len(changes) > MOST_CHANGES: raise ValueError(f"at most {MOST_CHANGES} changes at once")
         for c in sorted(changes, key=lambda c: c["seq"]):
             old = s.db.execute("select state, why from qy_change where owner=? and device=? and seq=?", (owner, device, c["seq"])).fetchone()
@@ -105,7 +105,7 @@ class QueryKeep:
             try:
                 if c["kind"] not in KINDS: raise Refused("not_known")
                 if who == "LynkAssist" or role not in REG["roles"][KINDS[c["kind"]]]: raise Refused("not_allowed")
-                about = getattr(next(x for x in (s, s.q.desk, s.q.asks, s.q.rivals, s.q.begin, s.q.see, s.q.write) if hasattr(x, "_" + c["kind"])), "_" + c["kind"])(owner, c["data"], min(t, c["at"]) if _whole(c.get("at")) else t, t)
+                about = getattr(next(x for x in (s, s.q.desk, s.q.asks, s.q.rivals, s.q.begin, s.q.see, s.q.write, s.q.site) if hasattr(x, "_" + c["kind"])), "_" + c["kind"])(owner, c["data"], min(t, c["at"]) if _whole(c.get("at")) else t, t)
                 s.db.execute("insert into qy_log(owner, at, who, what, about) values(?,?,?,?,?)", (owner, t, who, c["kind"], about))
             except (Refused, KeyError, TypeError, AttributeError) as e:
                 s.db.execute("rollback to one")

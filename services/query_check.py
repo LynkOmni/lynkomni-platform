@@ -96,6 +96,7 @@ class QueryCheck:
         a = x["answer"]
         if not x["why"].startswith("probe:"): s.q.desk.take(x, text_of(a["body"], a["headers"]))
         if x["why"] == "rival": s.q.rivals.take(x, text_of(a["body"], a["headers"]), t)
+        if x["why"] in ("moved", "listing") or x["why"].startswith("door:"): s.q.site.take(x, text_of(a["body"], a["headers"]), t); return
         if x["why"] in ("outline", "rival"): return
         r = s.running(x["owner"], x["site"])
         if not r: return
