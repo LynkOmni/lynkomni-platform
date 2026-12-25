@@ -96,7 +96,7 @@
   "qc_hidden_but_reached_s": "छिपे हिस्से तक अब भी कुंजियों से पहुँचा जा सकता है",
   "qc_hidden_by_script_f": "इसे हटाएँ",
   "qc_hidden_by_script_s": "एक स्क्रिप्ट पेज को खोज से छिपा देती है",
-  "qc_hidden_from_search_f": "अगर लोगों को यह मिलना चाहिए तो इसे हटाएँ",
+  "qc_hidden_from_search_f": "अगर लोगों को यह मिलना चाहिए तो यह अनुरोध हटाएँ",
   "qc_hidden_from_search_s": "पेज कहता है कि उसे खोज में न दिखाया जाए",
   "qc_hidden_words_f": "उन्हें दिखाएँ या हटाएँ",
   "qc_hidden_words_s": "कुछ शब्द आगंतुकों से छिपे हैं",

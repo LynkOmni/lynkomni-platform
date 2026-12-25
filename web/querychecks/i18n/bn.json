@@ -96,7 +96,7 @@
   "qc_hidden_but_reached_s": "লুকানো অংশে এখনও কী দিয়ে পৌঁছানো যায়",
   "qc_hidden_by_script_f": "এটি সরান",
   "qc_hidden_by_script_s": "একটি স্ক্রিপ্ট পাতাকে অনুসন্ধান থেকে লুকায়",
-  "qc_hidden_from_search_f": "মানুষের এটি পাওয়া উচিত হলে এটি সরান",
+  "qc_hidden_from_search_f": "মানুষের এটি পাওয়া উচিত হলে এই অনুরোধ সরান",
   "qc_hidden_from_search_s": "পাতাটি অনুসন্ধানে না দেখাতে বলে",
   "qc_hidden_words_f": "সেগুলো দেখান বা সরান",
   "qc_hidden_words_s": "কিছু শব্দ দর্শকদের থেকে লুকানো",
