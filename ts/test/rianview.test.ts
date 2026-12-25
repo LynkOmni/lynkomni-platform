@@ -17,6 +17,9 @@ test("a made-up figure is not shown, and a larger model answers beside the first
   v.act("rn:bigger"); await new Promise((r) => setTimeout(r, 20)); assert.deepEqual(asked, ["flex", "volt"]); assert.ok(/Answer 2 of 2/.test(v.html()));
   v.act(`rn:version:${v.chat.turns.length - 1}.0`); assert.ok(!/From LynkOmni's server/.test(v.html()));
 });
+test("a person outside any business sees no team choices, business drafts or corrections", async () => {
+  const { v } = make("Fine."); v.h.me.role = "person"; assert.ok(!/Quick starts/.test(v.html())); await v.send("tell me a story"); assert.ok(!/Turn this into|That is wrong/.test(v.html())); v.act("rn:go:use"); assert.ok(!/rn:go:controls/.test(v.html()));
+});
 test("typed words never become page code, only the owner changes choices, and a chat that is not kept is not stored", async () => {
   const { v } = make("Fine."); v.act("rn:private"); await v.send("<img src=x onerror=alert(1)>"); assert.ok(!/<img/.test(v.html())); assert.deepEqual(Object.keys(v.h.stores.chats), []);
   v.h.me.role = "cashier"; v.act("rn:on"); assert.deepEqual(v.h.rules, {}); v.h.me.role = "owner"; v.act("rn:on"); assert.equal(v.h.rules.on, false); v.act("rn:new"); await v.send("tell me a story"); assert.ok(/switched open chat off/.test(v.html()));

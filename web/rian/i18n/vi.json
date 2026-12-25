@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
+ "source_sha256": "9b1d3bb6599e45ee785018c11783c28e0dd5130e4d3d8b30b82ee1ba821f6091",
  "texts": {
   "rn_add_file": "Thêm tệp",
   "rn_agreed": "{n} lần thử riêng cho cùng kết quả, trong đó có một lần thử kỹ.",
@@ -106,7 +106,7 @@
   "rn_sample_say": "Đây là câu trả lời mẫu. LynkRian sẽ viết câu trả lời thật ở đây khi được bật.",
   "rn_save_title": "Lưu tên",
   "rn_search": "Tìm trong các cuộc trò chuyện",
-  "rn_search_hint": "tiền thuê",
+  "rn_search_hint": "Tiền thuê",
   "rn_send": "Gửi",
   "rn_sign_in": "Câu trả lời cho câu hỏi này hiện sau khi bạn đăng nhập.",
   "rn_start": "Bắt đầu",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
+ "source_sha256": "9b1d3bb6599e45ee785018c11783c28e0dd5130e4d3d8b30b82ee1ba821f6091",
  "texts": {
   "rn_add_file": "Faʻaopoopo se faila",
   "rn_agreed": "Ua tutusa taumafaiga eseese e {n}, o se tasi o ia taumafaiga na matuā faaeteete.",
@@ -106,7 +106,7 @@
   "rn_sample_say": "O se tali faataʻitaʻi lenei. O le a tusia e LynkRian le tali moni i inei pe a faaolaina.",
   "rn_save_title": "Teu le igoa",
   "rn_search": "Suʻe i au talanoaga",
-  "rn_search_hint": "totogi fale",
+  "rn_search_hint": "Totogi fale",
   "rn_send": "Lafo",
   "rn_sign_in": "E faaalia le tali o lenei fesili pe a uma ona e saini mai.",
   "rn_start": "Amata",

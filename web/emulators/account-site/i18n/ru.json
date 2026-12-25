@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
+ "source_sha256": "689a21ba9e7ad44de44b5471c3684584479423b133d8beb72dc7d5756afbe008",
  "texts": {
   "active_sessions": "Активные сеансы",
   "add_passkey": "Добавить ключ доступа",
@@ -184,7 +184,7 @@
   "overview_security_todo": "Добавьте второе устройство",
   "overview_welcome": "Здравствуйте, {name}",
   "page_answers": "Мои ответы",
-  "page_assist": "История LynkAssist",
+  "page_assist": "Чат с LynkAssist",
   "page_attendance": "Мои данные (посещаемость)",
   "page_billing": "Подписки и оплата",
   "page_businesses": "Бизнесы и организации",

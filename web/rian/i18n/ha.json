@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
+ "source_sha256": "9b1d3bb6599e45ee785018c11783c28e0dd5130e4d3d8b30b82ee1ba821f6091",
  "texts": {
   "rn_add_file": "Ƙara fayil",
   "rn_agreed": "Gwaji {n} da aka yi a ware sun yarda, ɗaya daga cikinsu na tsanaki.",
@@ -106,7 +106,7 @@
   "rn_sample_say": "Wannan amsar misali ce. LynkRian zai rubuta ta gaskiya a nan bayan an kunna shi.",
   "rn_save_title": "Adana suna",
   "rn_search": "Nemo a hirarrakinka",
-  "rn_search_hint": "kuɗin haya",
+  "rn_search_hint": "Kuɗin haya",
   "rn_send": "Aika",
   "rn_sign_in": "Amsar wannan tambayar tana bayyana bayan ka shiga.",
   "rn_start": "Fara",

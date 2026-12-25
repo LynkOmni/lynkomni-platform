@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
+ "source_sha256": "9b1d3bb6599e45ee785018c11783c28e0dd5130e4d3d8b30b82ee1ba821f6091",
  "texts": {
   "rn_add_file": "Tambah fail",
   "rn_agreed": "{n} percubaan berasingan bersetuju, satu daripadanya percubaan teliti.",
@@ -106,7 +106,7 @@
   "rn_sample_say": "Ini jawapan contoh. LynkRian akan menulis jawapan sebenar di sini selepas dihidupkan.",
   "rn_save_title": "Simpan nama",
   "rn_search": "Cari dalam sembang anda",
-  "rn_search_hint": "sewa",
+  "rn_search_hint": "Sewa",
   "rn_send": "Hantar",
   "rn_sign_in": "Jawapan kepada soalan ini dipaparkan selepas anda log masuk.",
   "rn_start": "Mula",

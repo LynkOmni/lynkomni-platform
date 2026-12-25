@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
+ "source_sha256": "9b1d3bb6599e45ee785018c11783c28e0dd5130e4d3d8b30b82ee1ba821f6091",
  "texts": {
   "rn_add_file": "Bestand toevoegen",
   "rn_agreed": "{n} aparte pogingen kwamen overeen, waarvan één zorgvuldige.",
@@ -106,7 +106,7 @@
   "rn_sample_say": "Dit is een voorbeeldantwoord. LynkRian schrijft hier het echte zodra het is ingeschakeld.",
   "rn_save_title": "Naam bewaren",
   "rn_search": "Zoek in uw chats",
-  "rn_search_hint": "huur",
+  "rn_search_hint": "Huur",
   "rn_send": "Versturen",
   "rn_sign_in": "Het antwoord op deze vraag verschijnt nadat u inlogt.",
   "rn_start": "Beginnen",

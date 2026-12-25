@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
+ "source_sha256": "9b1d3bb6599e45ee785018c11783c28e0dd5130e4d3d8b30b82ee1ba821f6091",
  "texts": {
   "rn_add_file": "Adaugă un fișier",
   "rn_agreed": "{n} încercări separate au dat același rezultat, una dintre ele atentă.",
@@ -106,7 +106,7 @@
   "rn_sample_say": "Acesta este un răspuns de exemplu. LynkRian îl va scrie aici pe cel real după ce va fi pornit.",
   "rn_save_title": "Salvează numele",
   "rn_search": "Caută în conversațiile tale",
-  "rn_search_hint": "chirie",
+  "rn_search_hint": "Chirie",
   "rn_send": "Trimite",
   "rn_sign_in": "Răspunsul la această întrebare apare după ce te conectezi.",
   "rn_start": "Începe",

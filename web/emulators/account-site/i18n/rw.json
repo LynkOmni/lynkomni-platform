@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "365a00f8d6b1482b08a3e9c6edbc156a3814624757ce2f65728908121b88d848",
+ "source_sha256": "689a21ba9e7ad44de44b5471c3684584479423b133d8beb72dc7d5756afbe008",
  "texts": {
   "active_sessions": "Ibihe byo kwinjira birimo",
   "add_passkey": "Ongeraho urufunguzo rwo kwinjira",
@@ -184,7 +184,7 @@
   "overview_security_todo": "Ongeraho igikoresho cya kabiri",
   "overview_welcome": "Muraho {name}",
   "page_answers": "Ibisubizo byanjye",
-  "page_assist": "Amateka ya LynkAssist",
+  "page_assist": "Ganira na LynkAssist",
   "page_attendance": "Amakuru yanjye (kwitabira)",
   "page_billing": "Ubufatabuguzi no kwishyurwa",
   "page_businesses": "Ubucuruzi n'imiryango",

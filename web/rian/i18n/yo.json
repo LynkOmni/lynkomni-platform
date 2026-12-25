@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
+ "source_sha256": "9b1d3bb6599e45ee785018c11783c28e0dd5130e4d3d8b30b82ee1ba821f6091",
  "texts": {
   "rn_add_file": "Fi fáìlì kún un",
   "rn_agreed": "Ìgbìyànjú ọ̀tọ̀ọ̀tọ̀ {n} gbà, ọ̀kan nínú wọn jẹ́ ti ìṣọ́ra.",
@@ -106,7 +106,7 @@
   "rn_sample_say": "Ìdáhùn àpẹẹrẹ ni èyí. LynkRian yóò kọ èyí tó jẹ́ òtítọ́ síbí nígbà tí a bá tàn án.",
   "rn_save_title": "Fi orúkọ pamọ́",
   "rn_search": "Wá nínú àwọn ìjíròrò rẹ",
-  "rn_search_hint": "owó ilé",
+  "rn_search_hint": "Owó ilé",
   "rn_send": "Fi ránṣẹ́",
   "rn_sign_in": "Ìdáhùn ìbéèrè yìí yóò hàn lẹ́yìn tí o bá wọlé.",
   "rn_start": "Bẹ̀rẹ̀",

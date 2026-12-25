@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
+ "source_sha256": "9b1d3bb6599e45ee785018c11783c28e0dd5130e4d3d8b30b82ee1ba821f6091",
  "texts": {
   "rn_add_file": "Magdagdag ng file",
   "rn_agreed": "Nagkasundo ang {n} magkakahiwalay na pagsubok, isa rito ang masusi.",
@@ -106,7 +106,7 @@
   "rn_sample_say": "Halimbawang sagot ito. Isusulat ng LynkRian ang totoong sagot dito kapag nabuksan na.",
   "rn_save_title": "I-save ang pangalan",
   "rn_search": "Maghanap sa iyong mga chat",
-  "rn_search_hint": "upa",
+  "rn_search_hint": "Upa",
   "rn_send": "Ipadala",
   "rn_sign_in": "Lalabas ang sagot sa tanong na ito pagkatapos mong mag-sign in.",
   "rn_start": "Simulan",

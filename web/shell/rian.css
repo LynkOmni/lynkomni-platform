@@ -16,7 +16,7 @@
 .rn input:not([type="checkbox"]), .rn textarea { font: 400 16px/1.45 var(--font-body); color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-input); border-radius: var(--radius-control); padding: 11px 14px; inline-size: 100%; min-block-size: 48px; }
 .rn textarea { resize: none; display: block; }
 .rn ::placeholder { color: var(--text-muted); opacity: 1; }
-.rn-head { display: flex; align-items: center; gap: 2px; padding-block: 8px; padding-inline: 16px 8px; border-block-end: 1px solid var(--border-subtle); background: var(--bg-surface); }
+.rn-head { display: flex; align-items: center; gap: 4px; padding-block: 8px; padding-inline: 16px 8px; border-block-end: 1px solid var(--border-subtle); background: var(--bg-surface); }
 .rn-name { flex: 1; padding-inline-start: 10px; display: flex; flex-direction: column; }
 .rn-name strong { font: 700 16px/1.25 var(--font-heading); }
 .rn-name span, .rn-dim { color: var(--text-secondary); font-size: 14px; line-height: 1.4; }
@@ -28,7 +28,7 @@
 .rn-hello { display: flex; flex-direction: column; gap: 8px; }
 .rn-hello h2 { font-size: 26px; line-height: 1.2; }
 .rn-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.rn-me { align-self: flex-end; max-inline-size: 94%; display: flex; align-items: center; gap: 2px; color: var(--text-secondary); }
+.rn-me { align-self: flex-end; max-inline-size: 94%; display: flex; align-items: center; gap: 4px; color: var(--text-secondary); }
 .rn-me > p { background: var(--chat-own-bg); color: var(--chat-own-text); border-radius: var(--radius-card); padding: 10px 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .rn-it { display: flex; gap: 12px; align-items: flex-start; }
 .rn-it > .rn-col { flex: 1; display: flex; flex-direction: column; gap: 10px; }
@@ -37,7 +37,7 @@
 .rn-src > span { display: inline-flex; align-items: center; gap: 6px; }
 .rn-src .ic, .rn-note .ic { inline-size: 16px; block-size: 16px; }
 .rn-src .rn-ok { color: var(--status-success-text); }
-.rn-acts { display: flex; flex-wrap: wrap; gap: 2px; margin-inline-start: -10px; }
+.rn-acts { display: flex; flex-wrap: wrap; gap: 4px; margin-inline-start: -10px; }
 .rn-note { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: var(--radius-control); border: 1px solid var(--border-subtle); background: var(--bg-subtle); font-size: 15px; line-height: 1.45; }
 .rn-note .ic { margin-block-start: 3px; }
 .rn-note.warn { border-color: var(--status-warning-border); background: var(--status-warning-bg); color: var(--status-warning-text); }
@@ -104,12 +104,12 @@
 /* With a whole phone screen to itself: the talk scrolls inside, the box to write in stays above the keyboard. */
 .rn-body { padding: 0 !important; gap: 0 !important; overflow: hidden !important; }
 .rn-body > .of-sample { margin: 8px 10px; }
-.rn-body > .rn-room { flex: 1; min-block-size: 0; display: flex; flex-direction: column; border: 0; border-block-start: 1px solid var(--border-subtle); border-radius: 0; }
+.rn-body > .rn-room { margin: 0; flex: 1; min-block-size: 0; display: flex; flex-direction: column; border: 0; border-block-start: 1px solid var(--border-subtle); border-radius: 0; }
 .rn-body > .rn-room > .rn { flex: 1; min-block-size: 0; }
 .rn-room > .rn { block-size: auto; }
 .rn-body .rn-foot:focus-within .rn-tiny { display: none; }
 /* Inside a page of an app: the page itself scrolls, and the box to write in stays at the bottom of what is on screen. */
-.rn-room { border: 1px solid var(--border-subtle); border-radius: var(--radius-card); overflow: clip; }
+.rn-room { margin-block: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); overflow: clip; }
 .rn-room:not(.rn-body *) .rn-main { min-block-size: 420px; }
 .rn-room:not(.rn-body *) :is(.rn-log, .rn-page, .rn-side) { overflow: visible; }
 .rn-room:not(.rn-body *) .rn-foot { position: sticky; inset-block-end: 0; z-index: 1; box-shadow: 0 32px 0 0 var(--bg-surface); }

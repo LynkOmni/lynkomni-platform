@@ -92,7 +92,7 @@ def with_late(src, path):
     """A page's code with its later part's documentation read as an import: the page reaches it through ts/src/later.ts, so app.ts
     names only its types, yet every word it shows travels with the page (web/build.mjs LATER_ROOTS)."""
     import re
-    return re.sub(r'^import type (?=[^;]*/docs(?:live|view)\.js";)', "import ", src, flags=re.M) if path.endswith("app.ts") else src
+    return re.sub(r'^import type (?=[^;]*/(?:docs(?:live|view)|riandemo)\.js";)', "import ", src, flags=re.M) if path.endswith("app.ts") else src
 
 
 def part_words_left_out(emulator):

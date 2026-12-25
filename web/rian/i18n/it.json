@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "b8343f16b8aaa837db6aaa3169d86f23852c8bd2873b1a3f4c7768adb99720c0",
+ "source_sha256": "9b1d3bb6599e45ee785018c11783c28e0dd5130e4d3d8b30b82ee1ba821f6091",
  "texts": {
   "rn_add_file": "Aggiungi un file",
   "rn_agreed": "{n} tentativi separati concordano, uno dei quali accurato.",
@@ -106,7 +106,7 @@
   "rn_sample_say": "Questa è una risposta di esempio. LynkRian scriverà qui quella vera quando sarà attivo.",
   "rn_save_title": "Salva il nome",
   "rn_search": "Cerca nelle tue chat",
-  "rn_search_hint": "affitto",
+  "rn_search_hint": "Affitto",
   "rn_send": "Invia",
   "rn_sign_in": "La risposta a questa domanda appare dopo l'accesso.",
   "rn_start": "Inizia",
