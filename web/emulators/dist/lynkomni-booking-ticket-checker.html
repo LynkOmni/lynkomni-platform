@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-9YrfwvSCYhl8olbciDBh5E/DdJVIPgskAuY+mGkpapA='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-1N3uziNTvbhLLf8JayHvUtKjyVon9HXsEsgQaW1L1Dg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking Ticket Checker</title>
 <meta name="description" content="Interactive emulator of the phone at the door with LynkBooking: sign in with your own PIN, scan a ticket or type its code, and see at once whether to let the guests in. A ticket lets in once, and it works with no internet.">
@@ -10786,6 +10786,26 @@ class LiveLine {
         return lnNo("not_allowed"); if (!v.seats.length || new Set(v.seats.map((s) => s.no)).size !== v.seats.length)
         return lnNo("seats"); if (!v.lift && v.seats.some((s) => s.kind === "wheelchair"))
         return lnNo("no_lift"); const id = this.id("ve"); this.vehicles.set(id, { ...v, id }); return { ok: true, id }; }
+    refit(id, seats, lift, why, by) {
+        const v = this.vehicles.get(id);
+        if (!this.may(by, "set_up"))
+            return lnNo("not_allowed");
+        if (!v)
+            return lnNo("no_route");
+        if (!why.trim())
+            return lnNo("reason");
+        if (!seats.length || new Set(seats.map((s) => s.no)).size !== seats.length)
+            return lnNo("seats");
+        if (!lift && seats.some((s) => s.kind === "wheelchair"))
+            return lnNo("no_lift");
+        const by_no = new Map(seats.map((s) => [s.no, s])), who = [...this.trips.values()].filter((t) => t.vehicle === id && t.state === "planned" && this.end(t) > this.now()).flatMap((t) => (this.by_trip.get(t.id) ?? []).filter((x) => x.seat && x.state !== "cancelled" && x.state !== "moved" && (this.live(x) || this.orders.get(x.order).state === "held")).filter((x) => { const s = by_no.get(x.seat); return !s || this.seatNo(t, s, x) !== null; }).map((x) => x.id));
+        if (who.length)
+            return lnNo("lose", { who: who.join(",") });
+        v.seats = [...seats];
+        v.lift = lift;
+        this.note("refit", id, by);
+        return { ok: true, id };
+    }
     addTrip(x, by) {
         const r = this.routes.get(x.route);
         if (!this.may(by, "set_up"))
