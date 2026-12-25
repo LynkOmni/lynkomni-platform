@@ -2,30 +2,30 @@
  *  LynkOmni uses here, the services downloaded, light LynkOmni and the month's mobile data with the person's own limit. The rules are
  *  catalog/lite.v1.json (core/lite.py is the reference; `python3 tools/lite_vectors.py` after a change) and what is kept is
  *  catalog/storage.v1.json. Clear my settings never touches what waits to be sent. Words dv_; acts and typing carry the host's prefix. */
-import { LITE } from "./lite.generated.js";
+import { LITE_DEVICE } from "./litedevice.generated.js";
 import { noticeHtml } from "./errorbox.js";
 
 const DV_MB = 1_000_000;
-export type DvKind = (typeof LITE.meter.kinds)[number];
-export type DvState = (typeof LITE.modules.states)[number];
+export type DvKind = (typeof LITE_DEVICE.meter.kinds)[number];
+export type DvState = (typeof LITE_DEVICE.modules.states)[number];
 export interface DvMeter { month: string; by: Partial<Record<DvKind, number>>; wifi: number }
 export type DvLevel = "fine" | "near" | "reached";
 export interface DvService { id: string; name: string; plain: string; bytes: number; state: DvState; unsent: number }
 
 export function dvMove(state: DvState, action: string, unsent = 0): [DvState, string | null] {
   if (action === "remove" && unsent > 0) return [state, "unsent"];
-  const to = (LITE.modules.moves as Record<string, Record<string, DvState>>)[state]?.[action]; return to ? [to, null] : [state, "state"];
+  const to = (LITE_DEVICE.modules.moves as Record<string, Record<string, DvState>>)[state]?.[action]; return to ? [to, null] : [state, "state"];
 }
 export function dvAdd(kept: DvMeter | null, month: string, kind: string, size: number, wifi = false): DvMeter {
   const same = kept?.month === month, by: Partial<Record<DvKind, number>> = same ? { ...kept!.by } : {}; let far = same ? kept!.wifi : 0;
-  if ((LITE.meter.kinds as readonly string[]).includes(kind) && Number.isInteger(size) && size > 0) { if (wifi) far += size; else by[kind as DvKind] = (by[kind as DvKind] ?? 0) + size; }
+  if ((LITE_DEVICE.meter.kinds as readonly string[]).includes(kind) && Number.isInteger(size) && size > 0) { if (wifi) far += size; else by[kind as DvKind] = (by[kind as DvKind] ?? 0) + size; }
   return { month, by, wifi: far };
 }
 export function dvState(kept: DvMeter | null, month: string, limitMb = 0): { used: number; limit: number; level: DvLevel } {
   const used = kept?.month === month ? Object.values(kept.by).reduce((s, n) => s + n, 0) : 0, limit = limitMb * DV_MB;
-  return { used, limit, level: !limit ? "fine" : used >= limit ? "reached" : used * 10_000 >= limit * LITE.meter.near_bp ? "near" : "fine" };
+  return { used, limit, level: !limit ? "fine" : used >= limit ? "reached" : used * 10_000 >= limit * LITE_DEVICE.meter.near_bp ? "near" : "fine" };
 }
-export const dvMayUse = (what: string, level: DvLevel, wifi = false): boolean => wifi || level !== "reached" || (LITE.meter.past_limit as readonly string[]).includes(what);
+export const dvMayUse = (what: string, level: DvLevel, wifi = false): boolean => wifi || level !== "reached" || (LITE_DEVICE.meter.past_limit as readonly string[]).includes(what);
 
 export interface DvLook {
   t: (k: string, v?: Record<string, string | number>) => string; icon: (id: string) => string; lang: () => string; today: () => string; prefix: string; online: () => boolean; light: () => string; setLight: (v: string) => void;
@@ -38,7 +38,7 @@ export class MyDevice {
   meter: DvMeter | null = null; limit = 0; private note: { level: "success" | "warning"; text: string } | null = null;
   constructor(private readonly c: DvLook, readonly services: DvService[], sample: DvMeter | null) {
     this.meter = sample;
-    try { const k = JSON.parse(c.read() ?? "null") as { meter?: DvMeter; limit?: number } | null; if (k && typeof k.limit === "number" && (LITE.meter.limits_mb as readonly number[]).includes(k.limit)) this.limit = k.limit; if (k?.meter?.month && k.meter.by) this.meter = k.meter; } catch { /* a damaged value counts as none */ }
+    try { const k = JSON.parse(c.read() ?? "null") as { meter?: DvMeter; limit?: number } | null; if (k && typeof k.limit === "number" && (LITE_DEVICE.meter.limits_mb as readonly number[]).includes(k.limit)) this.limit = k.limit; if (k?.meter?.month && k.meter.by) this.meter = k.meter; } catch { /* a damaged value counts as none */ }
   }
   private save(): void { this.c.keep(JSON.stringify({ meter: this.meter, limit: this.limit })); }
   size(n: number): string {
@@ -56,15 +56,15 @@ export class MyDevice {
     const row = (word: string, right: string): string => `<li><span>${dvEsc(t(word))}</span><strong>${dvEsc(right)}</strong></li>`;
     const list = (rows: string, why: string): string => `<ul class="rw-list dv-list" role="list" data-order="fixed" data-why="${why}">${rows}</ul>`;
     const next = ((d) => { d.setUTCMonth(d.getUTCMonth() + 1); return new Intl.DateTimeFormat(this.c.lang(), { day: "numeric", month: "long", timeZone: "UTC" }).format(d); })(new Date(`${this.month()}-01T00:00:00Z`));
-    const by = LITE.meter.kinds.map((x) => row(`dv_d_${x}`, this.size(this.meter?.month === this.month() ? this.meter.by[x] ?? 0 : 0))).join("");
+    const by = LITE_DEVICE.meter.kinds.map((x) => row(`dv_d_${x}`, this.size(this.meter?.month === this.month() ? this.meter.by[x] ?? 0 : 0))).join("");
     const told = this.note ? noticeHtml(t, this.note) : "", bar = m.limit ? `<progress max="100" value="${Math.min(100, Math.floor((m.used * 100) / m.limit))}" aria-label="${dvEsc(t("dv_data"))}"></progress>` : "";
     return `<div class="rw dv">${told}<div class="rw-cards"><section class="card rw-card"><h2>${dvEsc(t("dv_space"))}</h2><p class="dv-big">${dvEsc(this.size(k.essential + k.your_choice + k.files + got))}</p>
         ${list(row("dv_k_files", this.size(k.files)) + row("dv_services", this.size(got)) + row("dv_k_choice", this.size(k.your_choice)) + row("dv_k_essential", this.size(k.essential)), "anchors")}
         <p class="note">${dvEsc(n ? t("dv_unsent", { n }) : t("dv_nothing_waits"))}</p><div class="actions">${btn("clear", "dv_clear")}</div></section>
       <section class="card rw-card"><h2>${dvEsc(t("dv_data"))}</h2><p class="dv-big">${dvEsc(this.size(m.used))}</p>${bar}${m.level === "fine" ? "" : noticeHtml(t, { level: "warning", text: t(m.level === "near" ? "dv_near" : "dv_reached", { used: this.size(m.used), limit: this.size(m.limit), day: next }) })}${list(by, "anchors")}
-        <label class="field" for="dv-limit"><span>${dvEsc(t("dv_limit"))}</span><select id="dv-limit" data-in="${dvEsc(p)}limit"><option value="0"${this.limit ? "" : " selected"}>${dvEsc(t("dv_no_limit"))}</option>${LITE.meter.limits_mb.map((x) => `<option value="${x}"${x === this.limit ? " selected" : ""}>${dvEsc(this.size(x * DV_MB))}</option>`).join("")}</select></label><p class="note">${dvEsc(t("dv_data_rule"))}</p></section>
+        <label class="field" for="dv-limit"><span>${dvEsc(t("dv_limit"))}</span><select id="dv-limit" data-in="${dvEsc(p)}limit"><option value="0"${this.limit ? "" : " selected"}>${dvEsc(t("dv_no_limit"))}</option>${LITE_DEVICE.meter.limits_mb.map((x) => `<option value="${x}"${x === this.limit ? " selected" : ""}>${dvEsc(this.size(x * DV_MB))}</option>`).join("")}</select></label><p class="note">${dvEsc(t("dv_data_rule"))}</p></section>
       <section class="card rw-card"><h2>${dvEsc(t("dv_services"))}</h2><p class="note">${dvEsc(t("dv_services_rule"))}</p><ul class="rw-list dv-list" role="list" data-order="alpha">${this.services.map((s) => `<li data-label="${dvEsc(s.name)}"><span><strong>${dvEsc(s.name)}</strong><span class="note">${dvEsc(s.plain)} · ${dvEsc(this.size(s.bytes))}</span></span>${s.state === "here" ? btn(`remove:${s.id}`, "remove", "link", undefined, s.unsent ? t("dv_unsent", { n: s.unsent }) : "") : s.state === "coming" ? `<span class="note" role="status">${dvEsc(t("loading"))}</span>` : btn(`open:${s.id}`, "dv_download")}</li>`).join("")}</ul></section>
-      <section class="card rw-card"><h2>${dvEsc(t("dv_light"))}</h2><p class="note">${dvEsc(t("dv_light_rule"))}</p><div class="kd-pick" role="group" aria-label="${dvEsc(t("dv_light"))}">${LITE.choices.map((x) => `<button type="button" class="secondary${x === this.c.light() ? " on" : ""}" data-act="${dvEsc(p)}light:${x}" aria-pressed="${x === this.c.light()}">${dvEsc(t(`dv_l_${x}`))}</button>`).join("")}</div></section></div></div>`;
+      <section class="card rw-card"><h2>${dvEsc(t("dv_light"))}</h2><p class="note">${dvEsc(t("dv_light_rule"))}</p><div class="kd-pick" role="group" aria-label="${dvEsc(t("dv_light"))}">${LITE_DEVICE.choices.map((x) => `<button type="button" class="secondary${x === this.c.light() ? " on" : ""}" data-act="${dvEsc(p)}light:${x}" aria-pressed="${x === this.c.light()}">${dvEsc(t(`dv_l_${x}`))}</button>`).join("")}</div></section></div></div>`;
   }
   act(a: string): boolean {
     if (!a.startsWith(this.c.prefix)) return false; const [k = "", v = ""] = a.slice(this.c.prefix.length).split(":"), s = this.services.find((x) => x.id === v), t = this.c.t; this.note = null;
