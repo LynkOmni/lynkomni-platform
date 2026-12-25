@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
+ "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
  "texts": {
   "active_sessions": "فعال سیشن",
   "ad_add": "پتا شامل کریں",
@@ -306,6 +306,7 @@
   "page_collect": "وصولی کوڈ",
   "page_device": "یہ آلہ",
   "page_documents": "دستاویزات",
+  "page_essential": "فراہم کنندہ کو ادائیگی",
   "page_expenses": "میرے اخراجات",
   "page_ideas": "خیالات اور درجہ بندیاں",
   "page_invoices": "آپ کے سپلائرز سے",

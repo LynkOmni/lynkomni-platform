@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "d04024ac06010f1240e88383ba0c0944022ecc5a2d8f6c4a1dca9bff600a0d2b",
  "texts": {
   "account": "账户",
   "active": "使用中",
@@ -242,6 +242,7 @@
   "it_brand_offers": "品牌优惠",
   "it_business_passport": "商户护照",
   "it_business_profile": "商户资料",
+  "it_buy_many": "为多人购买",
   "it_campaigns": "营销活动",
   "it_cards": "卡片",
   "it_cash_book": "现金日记账",

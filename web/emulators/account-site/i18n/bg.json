@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
+ "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
  "texts": {
   "active_sessions": "Активни сесии",
   "ad_add": "Добавяне на адрес",
@@ -306,6 +306,7 @@
   "page_collect": "Код за получаване",
   "page_device": "Това устройство",
   "page_documents": "Документи",
+  "page_essential": "Плащане към доставчик",
   "page_expenses": "Моите разходи",
   "page_ideas": "Идеи и оценки",
   "page_invoices": "От вашите доставчици",

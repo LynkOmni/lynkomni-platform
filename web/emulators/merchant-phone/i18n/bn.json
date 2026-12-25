@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "d04024ac06010f1240e88383ba0c0944022ecc5a2d8f6c4a1dca9bff600a0d2b",
  "texts": {
   "account": "অ্যাকাউন্ট",
   "active": "সক্রিয়",
@@ -242,6 +242,7 @@
   "it_brand_offers": "ব্র্যান্ডের অফার",
   "it_business_passport": "ব্যবসার পাসপোর্ট",
   "it_business_profile": "ব্যবসার প্রোফাইল",
+  "it_buy_many": "অনেকের জন্য কিনুন",
   "it_campaigns": "ক্যাম্পেইন",
   "it_cards": "কার্ড",
   "it_cash_book": "নগদ খাতা",

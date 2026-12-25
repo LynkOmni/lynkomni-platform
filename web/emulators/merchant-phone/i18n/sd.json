@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "d04024ac06010f1240e88383ba0c0944022ecc5a2d8f6c4a1dca9bff600a0d2b",
  "texts": {
   "account": "اڪائونٽ",
   "active": "فعال",
@@ -242,6 +242,7 @@
   "it_brand_offers": "برانڊ آڇون",
   "it_business_passport": "ڪاروباري پاسپورٽ",
   "it_business_profile": "ڪاروباري پروفائل",
+  "it_buy_many": "ڪيترن ماڻهن لاءِ خريد ڪريو",
   "it_campaigns": "مهمون",
   "it_cards": "ڪارڊ",
   "it_cash_book": "نقدي ڪتاب",

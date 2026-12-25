@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "d04024ac06010f1240e88383ba0c0944022ecc5a2d8f6c4a1dca9bff600a0d2b",
  "texts": {
   "account": "חשבון",
   "active": "אַקטיוו",
@@ -242,6 +242,7 @@
   "it_brand_offers": "מאַרקע־אָנבאָטן",
   "it_business_passport": "געשעפֿט־פּאַס",
   "it_business_profile": "געשעפֿט־פּראָפֿיל",
+  "it_buy_many": "קויפֿט פֿאַר אַ סך מענטשן",
   "it_campaigns": "קאַמפּיינען",
   "it_cards": "קאַרטלעך",
   "it_cash_book": "קאַסע־בוך",

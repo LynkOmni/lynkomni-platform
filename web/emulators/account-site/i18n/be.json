@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
+ "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
  "texts": {
   "active_sessions": "Актыўныя сеансы",
   "ad_add": "Дадаць адрас",
@@ -306,6 +306,7 @@
   "page_collect": "Код атрымання",
   "page_device": "Гэтая прылада",
   "page_documents": "Дакументы",
+  "page_essential": "Аплаціць пастаўшчыку",
   "page_expenses": "Мае выдаткі",
   "page_ideas": "Ідэі і ацэнкі",
   "page_invoices": "Ад вашых пастаўшчыкоў",

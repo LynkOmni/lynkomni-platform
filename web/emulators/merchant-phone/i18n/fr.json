@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "d04024ac06010f1240e88383ba0c0944022ecc5a2d8f6c4a1dca9bff600a0d2b",
  "texts": {
   "account": "Compte",
   "active": "Actif",
@@ -242,6 +242,7 @@
   "it_brand_offers": "Offres de marques",
   "it_business_passport": "Passeport d'entreprise",
   "it_business_profile": "Profil de l'entreprise",
+  "it_buy_many": "Acheter pour plusieurs personnes",
   "it_campaigns": "Campagnes",
   "it_cards": "Cartes",
   "it_cash_book": "Livre de caisse",

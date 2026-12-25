@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
+ "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
  "texts": {
   "active_sessions": "Etkin oturumlar",
   "ad_add": "Adres ekle",
@@ -306,6 +306,7 @@
   "page_collect": "Collect Pass",
   "page_device": "Bu cihaz",
   "page_documents": "Belgeler",
+  "page_essential": "Sağlayıcıya öde",
   "page_expenses": "Masraflarım",
   "page_ideas": "Fikirler ve puanlar",
   "page_invoices": "Tedarikçilerinizden",

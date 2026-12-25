@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
+ "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
  "texts": {
   "active_sessions": "ئاكتىپ سۆھبەتلەر",
   "ad_add": "ئادرېس قوشۇڭ",
@@ -306,6 +306,7 @@
   "page_collect": "ئېلىش كودى",
   "page_device": "بۇ ئۈسكۈنە",
   "page_documents": "ھۆججەتلەر",
+  "page_essential": "تەمىنلىگۈچىگە تۆلەش",
   "page_expenses": "مېنىڭ چىقىملىرىم",
   "page_ideas": "پىكىرلەر ۋە باھالار",
   "page_invoices": "تەمىنلىگۈچىلىرىڭىزدىن",

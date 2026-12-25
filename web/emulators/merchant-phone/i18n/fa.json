@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "d04024ac06010f1240e88383ba0c0944022ecc5a2d8f6c4a1dca9bff600a0d2b",
  "texts": {
   "account": "حساب",
   "active": "فعال",
@@ -242,6 +242,7 @@
   "it_brand_offers": "پیشنهادهای برندها",
   "it_business_passport": "گذرنامه کسب‌وکار",
   "it_business_profile": "نمایه کسب‌وکار",
+  "it_buy_many": "خرید برای چند نفر",
   "it_campaigns": "کمپین‌ها",
   "it_cards": "کارت‌ها",
   "it_cash_book": "دفتر صندوق",

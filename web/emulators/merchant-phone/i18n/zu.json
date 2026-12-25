@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "d04024ac06010f1240e88383ba0c0944022ecc5a2d8f6c4a1dca9bff600a0d2b",
  "texts": {
   "account": "I-akhawunti",
   "active": "Kuyasebenza",
@@ -242,6 +242,7 @@
   "it_brand_offers": "Iminikelo yemikhiqizo",
   "it_business_passport": "Iphasiphothi yebhizinisi",
   "it_business_profile": "Iphrofayela yebhizinisi",
+  "it_buy_many": "Thengela abantu abaningi",
   "it_campaigns": "Imikhankaso",
   "it_cards": "Amakhadi",
   "it_cash_book": "Incwadi kakheshi",

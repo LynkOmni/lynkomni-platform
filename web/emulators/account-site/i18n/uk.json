@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
+ "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
  "texts": {
   "active_sessions": "Активні сеанси",
   "ad_add": "Додати адресу",
@@ -306,6 +306,7 @@
   "page_collect": "Код отримання",
   "page_device": "Цей пристрій",
   "page_documents": "Документи",
+  "page_essential": "Сплатити постачальнику",
   "page_expenses": "Мої витрати",
   "page_ideas": "Ідеї та оцінки",
   "page_invoices": "Від ваших постачальників",

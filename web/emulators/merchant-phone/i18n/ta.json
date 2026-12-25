@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "ef78f9ca01b3b33465a3134f382fe1333a55a0c7689de90ab8e95194cd5bca17",
+ "source_sha256": "d04024ac06010f1240e88383ba0c0944022ecc5a2d8f6c4a1dca9bff600a0d2b",
  "texts": {
   "account": "கணக்கு",
   "active": "செயலில்",
@@ -242,6 +242,7 @@
   "it_brand_offers": "பிராண்ட் சலுகைகள்",
   "it_business_passport": "வணிகக் கடவுச்சீட்டு",
   "it_business_profile": "வணிகச் சுயவிவரம்",
+  "it_buy_many": "பலருக்காக வாங்கு",
   "it_campaigns": "பிரச்சாரங்கள்",
   "it_cards": "அட்டைகள்",
   "it_cash_book": "ரொக்கப் புத்தகம்",

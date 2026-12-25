@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
+ "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
  "texts": {
   "active_sessions": "Sessioni attive",
   "ad_add": "Aggiungi un indirizzo",
@@ -306,6 +306,7 @@
   "page_collect": "Collect Pass",
   "page_device": "Questo dispositivo",
   "page_documents": "Documenti",
+  "page_essential": "Paga un fornitore",
   "page_expenses": "Le mie spese",
   "page_ideas": "Idee e valutazioni",
   "page_invoices": "Dai suoi fornitori",

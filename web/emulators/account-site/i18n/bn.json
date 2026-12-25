@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
+ "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
  "texts": {
   "active_sessions": "সক্রিয় সেশন",
   "ad_add": "ঠিকানা যোগ করুন",
@@ -306,6 +306,7 @@
   "page_collect": "সংগ্রহ কোড",
   "page_device": "এই ডিভাইস",
   "page_documents": "নথি",
+  "page_essential": "প্রদানকারীকে টাকা দিন",
   "page_expenses": "আমার খরচ",
   "page_ideas": "ধারণা ও রেটিং",
   "page_invoices": "আপনার সরবরাহকারীদের থেকে",

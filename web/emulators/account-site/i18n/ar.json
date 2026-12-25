@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
+ "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
  "texts": {
   "active_sessions": "الجلسات النشطة",
   "ad_add": "إضافة عنوان",
@@ -306,6 +306,7 @@
   "page_collect": "رمز الاستلام",
   "page_device": "هذا الجهاز",
   "page_documents": "المستندات",
+  "page_essential": "الدفع إلى مزود",
   "page_expenses": "مصروفاتي",
   "page_ideas": "الأفكار والتقييمات",
   "page_invoices": "من مورّديك",

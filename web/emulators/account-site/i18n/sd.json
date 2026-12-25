@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
+ "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
  "texts": {
   "active_sessions": "فعال سيشن",
   "ad_add": "پتو شامل ڪريو",
@@ -306,6 +306,7 @@
   "page_collect": "وٺڻ جو ڪوڊ",
   "page_device": "هي ڊوائيس",
   "page_documents": "دستاويز",
+  "page_essential": "فراهم ڪندڙ کي ادائيگي",
   "page_expenses": "منهنجا خرچ",
   "page_ideas": "خيال ۽ درجه بنديون",
   "page_invoices": "توهان جي سپلائرن کان",

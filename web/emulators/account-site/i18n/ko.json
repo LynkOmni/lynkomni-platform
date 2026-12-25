@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
+ "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
  "texts": {
   "active_sessions": "활성 세션",
   "ad_add": "주소 추가",
@@ -306,6 +306,7 @@
   "page_collect": "수령 코드",
   "page_device": "이 기기",
   "page_documents": "문서",
+  "page_essential": "공급업체에 결제",
   "page_expenses": "내 경비",
   "page_ideas": "아이디어와 평가",
   "page_invoices": "공급업체에서",

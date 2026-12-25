@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "bbfbe11eb5db301621416b82ac1a443c1545a099d7b3a715d3a65f89363dfff9",
+ "source_sha256": "785e0633e7442069c142a330f3e9a6ae8508404bc2077fd4ec8feb04e7e7a57f",
  "texts": {
   "active_sessions": "فعال ناستې",
   "ad_add": "پته ورزیاته کړئ",
@@ -306,6 +306,7 @@
   "page_collect": "د اخیستلو کوډ",
   "page_device": "دا وسیله",
   "page_documents": "اسناد",
+  "page_essential": "چمتو کوونکي ته ورکړه",
   "page_expenses": "زما لګښتونه",
   "page_ideas": "نظرونه او ارزونې",
   "page_invoices": "ستاسو له عرضه کوونکو",
