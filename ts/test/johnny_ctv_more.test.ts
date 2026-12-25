@@ -125,3 +125,25 @@ test("search by a picture: what looks the same comes nearest first, and never on
   C.end(C.grants[0]!.id, "o"); C.give({ who: "g", cameras: [cam["b"]!], recorded: true }, "o"); assert.equal(W.alike("s1", "g"), null); assert.deepEqual(W.alike("s2", "g")!.map((x) => x.id), []);
   assert.equal(W.alike("s5", "m"), null);
 });
+
+test("CTV-34: a farm is offline for seven days, and everything joins in order afterwards", () => {
+  const C = new LiveCameras([{ id: "o", role: "owner" }], "k", () => T0, "Max"), site = C.addSite({ name: "Farm", keep_days: 30 }, "o").id!, rec = C.addRecorder({ site, disk: 10 ** 13, room: 4 }, "o").id!, cam = C.addCamera({ site, name: "Barn", place: "public", kbps: 1000, recorder: rec }, "o").id!;
+  const from = T0 - 7 * D, H = 3600, fp = (h: number): string => shaHex(sha256(shaUtf8(`barn${h}`))), put = (h: number) => C.piece({ camera: cam, start: from + h * H, end: from + (h + 1) * H, bytes: 450_000_000, digest: fp(h), from: h >= 60 && h < 62 ? "camera" : "recorder" });
+  // 168 hours without a line. The recorder stood still for hours 60 and 61, which the camera's own card kept. They arrive as the line lets them: evens first, then odds, and one of them twice
+  for (let h = 0; h < 168; h += 2) assert.ok(put(h).ok); for (let h = 1; h < 168; h += 2) assert.ok(put(h).ok); put(100); assert.deepEqual(C.missing(cam, from, T0), []); assert.equal(C.pieces.filter((p) => p.camera === cam && !p.gone).length, 168);
+  assert.equal(C.pieces.filter((p) => p.from === "camera").length, 2); assert.ok(!C.broken(cam)); const p = C.pack({ cameras: [cam], start: from, end: T0, reason: "The week without a line" }, "o"); assert.ok(p.ok); const k = C.packs[0]!; assert.deepEqual([k.pieces.length, k.missing.length, C.genuine(k)], [168, 0, true]); assert.deepEqual(k.pieces.map((x) => x.digest), Array.from({ length: 168 }, (_, h) => fp(h)));
+});
+
+test("CTV-35: the recorder dies during an alarm, and the alarm goes on", () => {
+  let t = T0; const C = new LiveCameras([{ id: "o", role: "owner" }, { id: "g", role: "guard" }], "k", () => t, "Max"), site = C.addSite({ name: "Depot" }, "o").id!, r1 = C.addRecorder({ site, disk: 10 ** 12, room: 8 }, "o").id!, r2 = C.addRecorder({ site, disk: 10 ** 12, room: 8, spare: true }, "o").id!, cam = C.addCamera({ site, name: "Yard", place: "public", kbps: 1000, recorder: r1 }, "o").id!, A = new LiveCameraAlarms(C); A.answers[site] = ["g", "o"]; C.setMode(site, "closed", "o"); C.beat(r1); C.beat(r2);
+  A.addZone({ camera: cam, kind: "intrusion", points: [[0, 0], [10_000, 0], [10_000, 10_000], [0, 10_000]] }, "o"); A.sight({ id: "1", camera: cam, t, track: "a", kind: "person", at: [5000, 5000], sure: 92 }); const a = A.alarms[0]!;
+  for (let i = 0; i < 31; i += 1) { t += 1; C.beat(r2); } C.watchRecorders(); assert.equal(C.camera(cam)!.recorder, r2);                    // 31 seconds of silence: the spare records
+  A.sight({ id: "2", camera: cam, t, track: "a", kind: "person", at: [6000, 5000], sure: 90 }); assert.deepEqual([A.alarms.length, a.times, a.last], [1, 2, T0 + 31]);      // the same alarm, seen again
+  t = T0 + 181; assert.deepEqual(A.tick(), [{ alarm: a.id, who: "o" }]); assert.ok(A.see(a.id, "o").ok); assert.ok(A.close(a.id, "real", "Two men at the fence", "o").ok);                    // the guard did not answer within 180 seconds: the owner is called
+  assert.ok(C.log.some((l) => l.what === "recorder_moved"));
+});
+
+test("CTV-37: a blur is taken off with a poor reason, and the owner reads it", () => {
+  const { C, cam } = world(["yard"]), id = cam["yard"]!; C.setBlur(id, true, "", "o"); assert.equal(C.clearly(id, "x", "g").why, "not_allowed"); assert.ok(C.clearly(id, "bored", "m").ok); assert.deepEqual(C.lifted, [{ who: "m", camera: id, t: T0, why: "bored" }]);
+  const L = C.audit("o", T0, T0 + 1)!; assert.ok(L.some((l) => l.what === "blur_lifted" && l.by === "m")); assert.ok(L.some((l) => l.what === "refused" && l.by === "g")); assert.equal(C.clearUntil("g", id), 0);
+});

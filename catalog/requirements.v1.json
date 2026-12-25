@@ -14599,6 +14599,71 @@
    "report": "ts/test/johnny_ctv_more.test.ts"
   },
   {
+   "id": "CTV-32",
+   "title": "A software update fails on the third recorder",
+   "does": "New software goes onto recorders and cameras a few at a time, and the third one does not come back in time",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "The one before returns by itself and nothing else is touched",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_keeper.py"
+  },
+  {
+   "id": "CTV-34",
+   "title": "A farm offline for seven days",
+   "does": "A farm has no line for seven days, and its recorder stood still for two hours that the camera's own card kept",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "168 hours join in order, once each, with nothing missing and nothing changed",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ctv_more.test.ts"
+  },
+  {
+   "id": "CTV-35",
+   "title": "The recorder dies during an alarm",
+   "does": "The main recorder goes silent while somebody is in the yard",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "The spare records after half a minute, it stays one alarm, and the owner is called when the guard does not answer",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ctv_more.test.ts"
+  },
+  {
+   "id": "CTV-36",
+   "title": "A stolen password opens nothing",
+   "does": "Somebody has the business's cloud password and every file kept there",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "No picture opens without the site's key or the recovery code on paper",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "tests/test_camera_cloud.py"
+  },
+  {
+   "id": "CTV-37",
+   "title": "A blur taken off for a poor reason",
+   "does": "A manager lifts the blur because he is bored, and a guard tries too",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "The guard is refused, only the manager sees clearly, and the owner reads who, when and why",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ctv_more.test.ts"
+  },
+  {
    "id": "EXC-01",
    "title": "A trader sees one full price and exactly what it is made of",
    "does": "A trader sees one full price and exactly what it is made of",

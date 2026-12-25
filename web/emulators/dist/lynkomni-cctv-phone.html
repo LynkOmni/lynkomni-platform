@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-RfulLF34+g07kWwfUBjvVYS8V+o/I5MbyqMHQr5EM6I='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-MSXkKUKjwSjV+hoXFnBKmd0m6b6hq3ldC5d2uDq22fY='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkCCTV Phone on LynkMobile</title>
 <meta name="description" content="Interactive emulator of LynkCCTV on a phone: sign in with your own PIN, see what needs somebody now, press the panic button, open a camera live or earlier, speak through it, sound its siren or switch on its lights, find a moment and keep it. The owner sees every site; a guard sees the cameras they may see.">
@@ -10438,6 +10438,7 @@ class LiveCameras {
         return cmNo("reason_missing"); c.masks.splice(at, 1); this.note("mask_removed", by, camera); return { ok: true }; }
     hidden(camera, p) { return !!this.camera(camera)?.masks.some((m) => cvInside(m, p)); }
     clear = [];
+    lifted = [];
     setBlur(camera, on, reason, by) { const c = this.camera(camera); if (!c)
         return cmNo("no_camera"); if (!this.may(by, on ? "set_up" : "decide"))
         return cmNo("not_allowed"); if (!on && !reason.trim())
@@ -10447,7 +10448,7 @@ class LiveCameras {
         this.note("refused", by, `${camera}:blur`);
         return cmNo("not_allowed");
     } if (!reason.trim())
-        return cmNo("reason_missing"); this.clear = [...this.clear.filter((x) => !(x.who === by && x.camera === camera)), { who: by, camera, until: this.now() + CCTV_RULES.blur.clear_s }]; this.note("blur_lifted", by, camera); return { ok: true, id: camera }; }
+        return cmNo("reason_missing"); this.clear = [...this.clear.filter((x) => !(x.who === by && x.camera === camera)), { who: by, camera, until: this.now() + CCTV_RULES.blur.clear_s }]; this.lifted.push({ who: by, camera, t: this.now(), why: reason.trim() }); this.note("blur_lifted", by, camera); return { ok: true, id: camera }; }
     clearUntil(who, camera) { if (!this.camera(camera)?.blur)
         return null; const x = this.clear.find((q) => q.who === who && q.camera === camera); return x && x.until > this.now() ? x.until : 0; }
     mode(site) { const s = this.site(site); return s.mode ?? (s.closed.some((h) => gtInHours(h, this.now(), this.offset)) ? "closed" : "open"); }
@@ -11886,8 +11887,9 @@ function camDesk(h, w0) {
             return `<p role="status">${esc(t("cv_y_clear", { time: clock(until) }))}</p>`;
         return `<section class="card" aria-labelledby="c_y"><h3 id="c_y">${esc(t("cv_y_on"))}</h3>${!boss() ? `<p class="sub">${esc(t("fd_ask_manager"))}</p>` : F.ask === "clearly" ? `${error("clearly", "cClear")}${field("cClear", "clear_why", "cv_y_why", t("cv_j_title_hint"), F.clear_why)}<div class="acts">${btn("clearly", "cv_y_show", true)}${btn("ask:", "cancel")}</div>` : `<div class="acts">${btn("ask:clearly", "cv_y_show")}</div>`}</section>`;
     }
+    const liftedHtml = (site) => CAMS.lifted.filter((x) => CAMS.camera(x.camera)?.site === site && x.t > now() - 24 * H).slice(-6).reverse().map((x) => `<div class="row"><div><strong>${esc(NAME[x.who] ?? "")}</strong><span class="sub">${facts(clock(x.t), camName(x.camera), t("cv_y_show"))}</span><span><bdi>${esc(x.why)}</bdi></span></div></div>`).join("");
     function blursHtml(site) {
-        return boss() ? `<section class="card" aria-labelledby="c_yb"><h3 id="c_yb">${esc(t("cv_y_title"))}</h3>${CAMS.cameras.filter((c) => c.site === site).map((c) => `<div class="row"><div><strong>${esc(camName(c.id))}</strong><span class="sub">${esc(t(c.blur ? "cv_x_is_on" : "cv_x_is_off"))}</span></div>${F.ask === `blur:${c.id}` ? "" : btn(c.blur ? `ask:blur:${c.id}` : `blur:${c.id}`, c.blur ? "cv_x_off" : "cv_x_on")}</div>${F.ask === `blur:${c.id}` ? `${error("blur", "cBlur")}${field("cBlur", "clear_why", "cv_plate_why", t("cv_j_title_hint"), F.clear_why)}<div class="acts">${btn(`blur:${c.id}`, "cv_x_off", true)}${btn("ask:", "cancel")}</div>` : ""}`).join("")}</section>` : "";
+        return boss() ? `<section class="card" aria-labelledby="c_yb"><h3 id="c_yb">${esc(t("cv_y_title"))}</h3>${CAMS.cameras.filter((c) => c.site === site).map((c) => `<div class="row"><div><strong>${esc(camName(c.id))}</strong><span class="sub">${esc(t(c.blur ? "cv_x_is_on" : "cv_x_is_off"))}</span></div>${F.ask === `blur:${c.id}` ? "" : btn(c.blur ? `ask:blur:${c.id}` : `blur:${c.id}`, c.blur ? "cv_x_off" : "cv_x_on")}</div>${F.ask === `blur:${c.id}` ? `${error("blur", "cBlur")}${field("cBlur", "clear_why", "cv_plate_why", t("cv_j_title_hint"), F.clear_why)}<div class="acts">${btn(`blur:${c.id}`, "cv_x_off", true)}${btn("ask:", "cancel")}</div>` : ""}`).join("")}${liftedHtml(site)}</section>` : "";
     }
     function toolsHtml(c) {
         const cam = CAMS.camera(c);
@@ -13133,7 +13135,7 @@ let QUIET = "";
 function panel() {
     $("#panel").innerHTML = panelHtml(DM.touch() ? ["online", "country", "dark", "lang", "turn"] : ["online", "country", "dark", "lang"], S, W, C) + DEV.control();
     $("#log").innerHTML = LOG.html(esc, chip, t("no_events"));
-    stateButtons($("#stateButtons"), ["lock_screen", "duress", ...CAM_DESK_VIEWS, "calm", "going", "what_was_it", "done_note", "pass_on", "panic", "silent", "one_camera", "slow_line", "very_slow_line", "no_picture", "covered", "moving", "in_use", "earlier", "gap", "keep_reason", "kept", "found", "in_words", "no_word", "nothing", "next", "alike", "plate_empty", "packed", "share_name", "shared", "answer_empty", "answered", "quiet_recorder", "out_ask", "out", "guard_view", ...CAM_CASE_STATES, "blurred", "clear_ask", "clear_empty", "clear_now", "blur_off", "speaking", "siren", "lights", "nothing_sounds", "pressed"], (k) => {
+    stateButtons($("#stateButtons"), ["lock_screen", "duress", ...CAM_DESK_VIEWS, "calm", "going", "what_was_it", "done_note", "pass_on", "panic", "silent", "one_camera", "slow_line", "very_slow_line", "no_picture", "covered", "moving", "in_use", "earlier", "gap", "keep_reason", "kept", "found", "in_words", "no_word", "nothing", "next", "alike", "plate_empty", "packed", "share_name", "shared", "answer_empty", "answered", "quiet_recorder", "out_ask", "out", "guard_view", ...CAM_CASE_STATES, "blurred", "clear_ask", "clear_empty", "clear_now", "clear_read", "blur_off", "speaking", "siren", "lights", "nothing_sounds", "pressed"], (k) => {
         if (k === "lock_screen" || k === "duress") {
             GATE.lockNow();
             D.clear();
@@ -13250,9 +13252,13 @@ function panel() {
             }
             if (k === "pressed")
                 act("panic");
-            if (["blurred", "clear_ask", "clear_empty", "clear_now", "blur_off"].includes(k)) {
+            if (["blurred", "clear_ask", "clear_empty", "clear_now", "clear_read", "blur_off"].includes(k)) {
                 CAMS.setBlur(yard, true, "", "o1");
-                if (k === "blur_off") {
+                if (k === "clear_read") {
+                    CAMS.clearly(yard, t("cv_j_title_hint"), me() === "o1" ? "m1" : "o1");
+                    act("view:site");
+                }
+                else if (k === "blur_off") {
                     act("view:site");
                     act(`ask:blur:${yard}`);
                     act(`blur:${yard}`);

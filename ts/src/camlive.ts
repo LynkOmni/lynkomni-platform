@@ -87,10 +87,12 @@ export class LiveCameras {
 
   // ---- people blurred first
   private clear: { who: string; camera: string; until: number }[] = [];
+  /** Who lifted a blur, when, and why: for the owner to read. */
+  lifted: { who: string; camera: string; t: number; why: string }[] = [];
   /** On by who sets cameras up; off again only by a manager or the owner, with a reason. */
   setBlur(camera: string, on: boolean, reason: string, by: string): CmRes { const c = this.camera(camera); if (!c) return cmNo("no_camera"); if (!this.may(by, on ? "set_up" : "decide")) return cmNo("not_allowed"); if (!on && !reason.trim()) return cmNo("reason_missing"); c.blur = on; this.note("blur_set", by, `${camera}:${on ? "on" : "off"}`); return { ok: true }; }
   /** One person sees people clearly here for a few minutes, with a reason. For nobody else does anything change. */
-  clearly(camera: string, reason: string, by: string): CmRes { const c = this.camera(camera); if (!c) return cmNo("no_camera"); if (!this.may(by, "decide")) { this.note("refused", by, `${camera}:blur`); return cmNo("not_allowed"); } if (!reason.trim()) return cmNo("reason_missing"); this.clear = [...this.clear.filter((x) => !(x.who === by && x.camera === camera)), { who: by, camera, until: this.now() + CCTV_RULES.blur.clear_s }]; this.note("blur_lifted", by, camera); return { ok: true, id: camera }; }
+  clearly(camera: string, reason: string, by: string): CmRes { const c = this.camera(camera); if (!c) return cmNo("no_camera"); if (!this.may(by, "decide")) { this.note("refused", by, `${camera}:blur`); return cmNo("not_allowed"); } if (!reason.trim()) return cmNo("reason_missing"); this.clear = [...this.clear.filter((x) => !(x.who === by && x.camera === camera)), { who: by, camera, until: this.now() + CCTV_RULES.blur.clear_s }]; this.lifted.push({ who: by, camera, t: this.now(), why: reason.trim() }); this.note("blur_lifted", by, camera); return { ok: true, id: camera }; }
   /** Until when this person sees people clearly; 0: blurred; null: nothing is blurred here. */
   clearUntil(who: string, camera: string): number | null { if (!this.camera(camera)?.blur) return null; const x = this.clear.find((q) => q.who === who && q.camera === camera); return x && x.until > this.now() ? x.until : 0; }
 
