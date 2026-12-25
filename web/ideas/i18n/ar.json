@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "126a34be9ceca9fda293e88f201616db5aa6372c4ed8b3e58487d5806ef088c3",
+ "source_sha256": "5a348b81903f8ec7bbace8c129b8662b66d821fc2f5103e6fa7c027bd78c81ac",
  "texts": {
   "fk_anon": "من دون اسمي",
   "fk_back": "العودة إلى فكرتي",
@@ -41,6 +41,7 @@
   "fk_open_case": "افتح حالة دعم",
   "fk_private_note": "لا يرى التقييمات إلا موظفو LynkOmni. ولا تُعرض على أي أحد آخر.",
   "fk_public": "اعرضها على لوحة الأفكار",
+  "fk_qr": "لديك فكرة لتحسين هذا؟ امسح الرمز بهاتفك.",
   "fk_rate": "قيّم هذه الخدمة",
   "fk_rate_q": "ما مدى جودة {service} بالنسبة إليك؟",
   "fk_rated": "شكرًا على تقييمك.",

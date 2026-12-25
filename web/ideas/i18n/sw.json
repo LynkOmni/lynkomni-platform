@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "126a34be9ceca9fda293e88f201616db5aa6372c4ed8b3e58487d5806ef088c3",
+ "source_sha256": "5a348b81903f8ec7bbace8c129b8662b66d821fc2f5103e6fa7c027bd78c81ac",
  "texts": {
   "fk_anon": "Bila jina langu",
   "fk_back": "Rudi kwenye wazo langu",
@@ -41,6 +41,7 @@
   "fk_open_case": "Fungua kesi ya usaidizi",
   "fk_private_note": "Ni wafanyakazi wa LynkOmni pekee wanaoona makadirio. Hayaonyeshwi kwa mtu mwingine yeyote.",
   "fk_public": "Ionyeshe kwenye ubao wa mawazo",
+  "fk_qr": "Una wazo la kuboresha hili? Skani kwa simu yako.",
   "fk_rate": "Kadiria huduma hii",
   "fk_rate_q": "{service} ni nzuri kiasi gani kwako?",
   "fk_rated": "Asante kwa kukadiria.",

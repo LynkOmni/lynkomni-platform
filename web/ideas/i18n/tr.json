@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "126a34be9ceca9fda293e88f201616db5aa6372c4ed8b3e58487d5806ef088c3",
+ "source_sha256": "5a348b81903f8ec7bbace8c129b8662b66d821fc2f5103e6fa7c027bd78c81ac",
  "texts": {
   "fk_anon": "Adım olmadan",
   "fk_back": "Fikrime dön",
@@ -41,6 +41,7 @@
   "fk_open_case": "Destek kaydı aç",
   "fk_private_note": "Puanları yalnızca LynkOmni çalışanları görür. Başka kimseye gösterilmez.",
   "fk_public": "Fikir panosunda göster",
+  "fk_qr": "Bunu geliştirecek bir fikriniz mi var? Telefonunuzla tarayın.",
   "fk_rate": "Bu hizmeti puanla",
   "fk_rate_q": "{service} sizin için ne kadar iyi?",
   "fk_rated": "Puanınız için teşekkürler.",

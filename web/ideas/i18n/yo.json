@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "126a34be9ceca9fda293e88f201616db5aa6372c4ed8b3e58487d5806ef088c3",
+ "source_sha256": "5a348b81903f8ec7bbace8c129b8662b66d821fc2f5103e6fa7c027bd78c81ac",
  "texts": {
   "fk_anon": "Láìsí orúkọ mi",
   "fk_back": "Padà sí èrò mi",
@@ -41,6 +41,7 @@
   "fk_open_case": "Ṣí ẹjọ́ ìrànlọ́wọ́",
   "fk_private_note": "Àwọn òṣìṣẹ́ LynkOmni nìkan ló ń rí máàkì. A kì í fi hàn ẹlòmíràn.",
   "fk_public": "Fi hàn lórí pátákó èrò",
+  "fk_qr": "Ṣé ẹ ní èrò láti mú èyí dára sí i? Ẹ fi fóònù yín yà á.",
   "fk_rate": "Fún iṣẹ́ yìí ní máàkì",
   "fk_rate_q": "Báwo ni {service} ṣe dára sí fún ọ?",
   "fk_rated": "A dúpẹ́ fún máàkì rẹ.",

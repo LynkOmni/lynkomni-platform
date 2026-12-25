@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "126a34be9ceca9fda293e88f201616db5aa6372c4ed8b3e58487d5806ef088c3",
+ "source_sha256": "5a348b81903f8ec7bbace8c129b8662b66d821fc2f5103e6fa7c027bd78c81ac",
  "texts": {
   "fk_anon": "이름 없이",
   "fk_back": "내 아이디어로 돌아가기",
@@ -41,6 +41,7 @@
   "fk_open_case": "지원 케이스 열기",
   "fk_private_note": "평가는 LynkOmni 직원만 볼 수 있습니다. 다른 누구에게도 표시되지 않습니다.",
   "fk_public": "아이디어 보드에 표시",
+  "fk_qr": "더 좋게 만들 아이디어가 있나요? 휴대전화로 스캔하세요.",
   "fk_rate": "이 서비스 평가하기",
   "fk_rate_q": "{service}은(는) 얼마나 만족스러운가요?",
   "fk_rated": "평가해 주셔서 감사합니다.",

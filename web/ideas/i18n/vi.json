@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "126a34be9ceca9fda293e88f201616db5aa6372c4ed8b3e58487d5806ef088c3",
+ "source_sha256": "5a348b81903f8ec7bbace8c129b8662b66d821fc2f5103e6fa7c027bd78c81ac",
  "texts": {
   "fk_anon": "Không kèm tên tôi",
   "fk_back": "Quay lại ý tưởng của tôi",
@@ -41,6 +41,7 @@
   "fk_open_case": "Mở yêu cầu hỗ trợ",
   "fk_private_note": "Chỉ nhân viên LynkOmni thấy các đánh giá. Chúng không bao giờ được hiện cho người khác.",
   "fk_public": "Hiện trên bảng ý tưởng",
+  "fk_qr": "Có ý tưởng cải thiện? Quét bằng điện thoại của bạn.",
   "fk_rate": "Đánh giá dịch vụ này",
   "fk_rate_q": "{service} tốt với bạn đến mức nào?",
   "fk_rated": "Cảm ơn bạn đã đánh giá.",

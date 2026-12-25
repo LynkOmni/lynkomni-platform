@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "126a34be9ceca9fda293e88f201616db5aa6372c4ed8b3e58487d5806ef088c3",
+ "source_sha256": "5a348b81903f8ec7bbace8c129b8662b66d821fc2f5103e6fa7c027bd78c81ac",
  "texts": {
   "fk_anon": "Walang pangalan ko",
   "fk_back": "Bumalik sa ideya ko",
@@ -41,6 +41,7 @@
   "fk_open_case": "Magbukas ng support case",
   "fk_private_note": "Ang staff lang ng LynkOmni ang nakakakita ng mga rating. Hindi ito ipinapakita sa iba.",
   "fk_public": "Ipakita sa board ng mga ideya",
+  "fk_qr": "May ideya para mapahusay ito? I-scan gamit ang inyong telepono.",
   "fk_rate": "I-rate ang serbisyong ito",
   "fk_rate_q": "Gaano kahusay para sa iyo ang {service}?",
   "fk_rated": "Salamat sa pag-rate.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "126a34be9ceca9fda293e88f201616db5aa6372c4ed8b3e58487d5806ef088c3",
+ "source_sha256": "5a348b81903f8ec7bbace8c129b8662b66d821fc2f5103e6fa7c027bd78c81ac",
  "texts": {
   "fk_anon": "Tanpa nama saya",
   "fk_back": "Kembali ke idea saya",
@@ -41,6 +41,7 @@
   "fk_open_case": "Buka kes sokongan",
   "fk_private_note": "Hanya kakitangan LynkOmni melihat penilaian. Ia tidak ditunjukkan kepada orang lain.",
   "fk_public": "Tunjukkan di papan idea",
+  "fk_qr": "Ada idea untuk memperbaiki ini? Imbas dengan telefon anda.",
   "fk_rate": "Nilai perkhidmatan ini",
   "fk_rate_q": "Sebaik manakah {service} untuk anda?",
   "fk_rated": "Terima kasih kerana menilai.",

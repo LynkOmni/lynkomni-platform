@@ -267,6 +267,9 @@ def language_packs(emulator):
     if imports_part(emulator, "explain.ts"):                          # the device's help opens "Working without internet" in place (build section 6)
         arts = _packs(os.path.join(ROOT, helpreg["articles_from"]))
         own = {lang: {**own[lang], "texts": {**{k: x for k, x in arts[lang]["texts"].items() if k in ("hp_a_offline_s", "hp_a_offline_b1")}, **own[lang]["texts"]}} for lang in own}
+    if imports_part(emulator, "ideasqr.ts") and os.path.join("web", "ideas") not in shared_folders(emulator):          # the code to the suggestion form brings its one line (FEEDBACK UPDATE 115.2)
+        ideas = _packs(os.path.join(ROOT, "web", "ideas"))
+        own = {lang: {**own[lang], "texts": {"fk_qr": ideas[lang]["texts"]["fk_qr"], **own[lang]["texts"]}} for lang in own}
     if imports_part(emulator, "readaloud.ts"):                        # Read this aloud travels with every page that has it (build section 6)
         shell = _packs(os.path.join(ROOT, "web", "shell"))
         own = {lang: {**own[lang], "texts": {**{k: x for k, x in shell[lang]["texts"].items() if k.startswith("ra_")}, **own[lang]["texts"]}} for lang in own}

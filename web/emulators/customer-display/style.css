@@ -41,3 +41,4 @@
 .ph-rate .rate .face { inline-size: 1.4rem; block-size: 1.4rem; font-size: 12px; } .ph-rate .ok { margin: 2px 0 0; font-size: 12px; }
 /* Turned sideways from the panel (owner, 2026-11-26): the same device held the other way; ts/src/turn.ts turnDevice sets data-turn. */
 .cdbody[data-turn="sideways"] { width: 280px; } .cdbody[data-turn="sideways"] .cdscreen { height: 440px; overflow-y: auto; }
+.cwel.withqr { display: grid; grid-template-columns: minmax(0, 1fr) 116px; align-items: center; justify-content: stretch; gap: 12px; } .cw-main { display: grid; justify-items: center; gap: 4px; min-inline-size: 0; } .cwel .fk-qr { flex-direction: column; gap: 6px; padding: 8px; text-align: center; } .cwel .fk-qr p { font-size: 12px; line-height: 1.25; color: var(--text-primary); flex: none; inline-size: 100%; }

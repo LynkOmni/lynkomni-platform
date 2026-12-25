@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "126a34be9ceca9fda293e88f201616db5aa6372c4ed8b3e58487d5806ef088c3",
+ "source_sha256": "5a348b81903f8ec7bbace8c129b8662b66d821fc2f5103e6fa7c027bd78c81ac",
  "texts": {
   "fk_anon": "Bez mog imena",
   "fk_back": "Nazad na moju ideju",
@@ -41,6 +41,7 @@
   "fk_open_case": "Otvori predmet podrške",
   "fk_private_note": "Ocjene vidi samo osoblje LynkOmnija. Nikad se ne prikazuju nikome drugom.",
   "fk_public": "Prikaži na tabli ideja",
+  "fk_qr": "Imate ideju kako ovo poboljšati? Skenirajte telefonom.",
   "fk_rate": "Ocijeni ovu uslugu",
   "fk_rate_q": "Koliko vam je dobar {service}?",
   "fk_rated": "Hvala na ocjeni.",

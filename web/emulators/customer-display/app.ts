@@ -9,6 +9,7 @@ import { Country, EventLog, Words, applyRoot, esc, fitRig, newId, panelChange, p
 import { turnDevice } from "../../../ts/src/turn.js";
 import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { brandMark } from "../../../ts/src/brand.js";
+import { ideasQrHtml } from "../../../ts/src/ideasqr.js";
 import { DeviceMode, wireDevice } from "../../../ts/src/devicemode.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
 import { AfterPay, afterPaymentRating } from "../../../ts/src/afterpay.js";
@@ -38,7 +39,7 @@ const tt = (k: string, v?: Record<string, string | number>): string => t(k, v ??
 function display(): string {
   const cur = C.pack().currency, total = cart.total();
   const pb = S.tier === "free" && S.step !== "pay" ? `<small class="pb">${esc(t("powered_by"))} LynkOmni</small>` : "";
-  if (S.step === "welcome") return `<div class="cwel" data-wait-area data-shape="text">${brandMark(DATA.brand.places, "customer-welcome", S.dark, "cmark")}<h2>${esc(t("welcome"))}</h2><p>${esc(t("sample_shop"))}</p>${pb}</div>`;
+  if (S.step === "welcome") return `<div class="cwel withqr" data-wait-area data-shape="text"><div class="cw-main">${brandMark(DATA.brand.places, "customer-welcome", S.dark, "cmark")}<h2>${esc(t("welcome"))}</h2><p>${esc(t("sample_shop"))}</p>${pb}</div>${ideasQrHtml(t)}</div>`;
   if (S.step === "thanks") return `<div class="cwel" data-wait-area data-shape="text"><span class="bigcheck">${icon("ui-check")}</span><h2>${esc(t("thank_you_visit"))}</h2><p>${esc(C.money(total))}</p>${afterPaymentRating(PH, DM.touch(), S.rated, tt, (id) => icon(id))}${pb}</div>`;
   const second = total ? secondCurrency(total, cur, cur === "USD" ? "EUR" : "USD", fxEstimate(DATA.fx, DATA.fxDecimals)) : null;
   return `<div class="cbas"><ul>${cart.lines().map((l) => `<li><span>${esc(t(l.product.name))}</span><span>${qtyText(l.qtyMilli)} × ${esc(C.money(l.product.price))}</span><strong>${esc(C.money(l.product.price * l.qtyMilli / 1000))}</strong></li>`).join("")}</ul>

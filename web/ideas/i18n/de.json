@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "126a34be9ceca9fda293e88f201616db5aa6372c4ed8b3e58487d5806ef088c3",
+ "source_sha256": "5a348b81903f8ec7bbace8c129b8662b66d821fc2f5103e6fa7c027bd78c81ac",
  "texts": {
   "fk_anon": "Ohne meinen Namen",
   "fk_back": "Zurück zu meiner Idee",
@@ -41,6 +41,7 @@
   "fk_open_case": "Supportfall eröffnen",
   "fk_private_note": "Nur das Personal von LynkOmni sieht Bewertungen. Sie werden niemand anderem gezeigt.",
   "fk_public": "Auf der Ideentafel zeigen",
+  "fk_qr": "Eine Idee, wie das besser geht? Scannen Sie mit Ihrem Telefon.",
   "fk_rate": "Diesen Dienst bewerten",
   "fk_rate_q": "Wie gut ist {service} für Sie?",
   "fk_rated": "Danke für Ihre Bewertung.",

@@ -10,6 +10,7 @@ import type { Build, PanelState } from "../../../ts/src/emulator.js";
 import { APP_HOST } from "../../../ts/src/deviceshell.js";
 import { chooseInterface } from "../../../ts/src/interfaces.js";
 import { DEVICES } from "../../../ts/src/interfaces.generated.js";
+import { LiveIdeas } from "../../../ts/src/ideaslive.js";
 import { chPage, chQPage, chQStart, chQStep, chRender, chSPage, chSStart, chSStep, chStart, chStep, chHeard, chShownNames, parseSms } from "../../../ts/src/channels.js";
 import { mfPage, mfStart, mfStep } from "../../../ts/src/mapphone.js";
 import type { MfCtx, MfState } from "../../../ts/src/mapphone.js";
@@ -140,6 +141,9 @@ function sellFromChannel(prod: number, qtyMilli: number): void {
   LOG.emit("SaleRecorded", sale, "server"); LOG.emit("PaymentRecorded", { payment_id: newId(), sale_id: sale.sale_id, method: "cash", amount: sale.total, status: "cash_received", currency: C.pack().currency }, "server");
   p.level -= qtyMilli; S.total += sale.total; S.count += 1; cart.clear();
 }
+/** An idea for LynkOmni (FEEDBACK UPDATE 115.2): the event carries a fingerprint, never the words. */
+const MY_IDEAS = new LiveIdeas();
+function ideaSent(text: string): void { const r = MY_IDEAS.suggest("you", { kind: "idea", service: "", title: text, text: "", lang: W.isTest() ? "en" : S.lang, country: C.pack().code, public: false }, Date.now()), e = MY_IDEAS.events[MY_IDEAS.events.length - 1]; if (r.ok && e) LOG.emit(e.type, { suggestion_id: e.ref, fingerprint: e.fingerprint }, "server"); }
 function channelAct(a: string): void {
   const n = /^d(\d)$/.exec(a), long = PH.mode !== "idle" && a.startsWith("nav:") ? document.querySelector<HTMLElement>("#screen .bussd") : null;
   if (long) { long.scrollTop += a === "nav:down" ? 40 : -40; return; }      // the up and down keys read a page longer than the box
@@ -157,6 +161,7 @@ function channelAct(a: string): void {
       const c = parseSms(PH.sms);
       if (!c) PH.reply = t("ch_no_command");
       else if (c.command === "sell") { if (c.pin === PIN && PRODUCTS[c.product]) { sellFromChannel(c.product, c.qty_milli); PH.reply = chRender([["ch_sale_saved", { receipt: S.last }]], (k) => t(k)); } else PH.reply = t("ch_no_command"); }
+      else if (c.command === "suggest" && c.text) { ideaSent(c.text); PH.reply = t("ch_sg_saved"); }
       else PH.reply = chRender(chPage({ screen: c.command, prod: null, qty: null, off: 0 }, chCtx()), (k) => t(k));
       PH.sms = "";
     }
@@ -207,9 +212,10 @@ function channelAct(a: string): void {
     draw(); return;
   }
   if (n) PH.input = (PH.input + n[1]).slice(0, 4);
+  else if (a === "star" && PH.st.screen === "suggest") PH.input = t("ch_sg_sample");   // SANDBOX: a sample idea stands in for typed or spoken words
   else if (a === "call" || a === "soft:left") {
     const [st, ends, action] = chStep(PH.st, PH.mode === "voice" ? chHeard(PH.input, chShownNames(PH.st, chCtx())) : PH.input, chCtx());   // a voice call: the spoken word back is 0 PH.input = "";
-    if (action) { sellFromChannel(action.sale, action.qty_milli); if (action.duress) LOG.emit("DuressSignalled", { device_id: "basic-phone", person: "seller", path: "text", at: Date.now() }, "server"); }
+    if (action && "suggest" in action) ideaSent(action.suggest); else if (action) { sellFromChannel(action.sale, action.qty_milli); if (action.duress) LOG.emit("DuressSignalled", { device_id: "basic-phone", person: "seller", path: "text", at: Date.now() }, "server"); }
     PH.st = st; PH.ended = ends;
   }
   draw();

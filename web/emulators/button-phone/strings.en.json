@@ -80,5 +80,9 @@
  "ch_text": "Send a text message",
  "ch_voice": "Call the voice menu",
  "ch_working": "One moment, working on it.",
- "title": "LynkPOS on a button phone"
+ "title": "LynkPOS on a button phone",
+ "ch_menu_suggest": "{n}. Suggest",
+ "ch_sg_write": "Write your idea in a few words. LynkOmni reads it.",
+ "ch_sg_saved": "Thank you. Your idea is saved.",
+ "ch_sg_sample": "Make the text bigger"
 }

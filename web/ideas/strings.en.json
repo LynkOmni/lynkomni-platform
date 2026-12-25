@@ -81,5 +81,6 @@
  "fk_s1": "Split one bill between two cards",
  "fk_s2": "Repeat an invoice every month by itself",
  "fk_s3": "Find old chats faster",
- "fk_s4": "Show cash flow for the next 13 weeks"
+ "fk_s4": "Show cash flow for the next 13 weeks",
+ "fk_qr": "An idea to make this better? Scan with your phone."
 }

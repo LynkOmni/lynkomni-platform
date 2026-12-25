@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "126a34be9ceca9fda293e88f201616db5aa6372c4ed8b3e58487d5806ef088c3",
+ "source_sha256": "5a348b81903f8ec7bbace8c129b8662b66d821fc2f5103e6fa7c027bd78c81ac",
  "texts": {
   "fk_anon": "ያለ ስሜ",
   "fk_back": "ወደ ሐሳቤ ተመለስ",
@@ -41,6 +41,7 @@
   "fk_open_case": "የድጋፍ ጉዳይ ይክፈቱ",
   "fk_private_note": "ደረጃዎችን የሚያዩት የLynkOmni ሠራተኞች ብቻ ናቸው። ለማንም ሌላ አይታዩም።",
   "fk_public": "በሐሳቦች ሰሌዳ ላይ አሳይ",
+  "fk_qr": "ይህን ለማሻሻል ሐሳብ አለዎት? በስልክዎ ይቃኙ።",
   "fk_rate": "ይህን አገልግሎት ደረጃ ይስጡ",
   "fk_rate_q": "{service} ለእርስዎ ምን ያህል ጥሩ ነው?",
   "fk_rated": "ደረጃ ስለሰጡ እናመሰግናለን።",

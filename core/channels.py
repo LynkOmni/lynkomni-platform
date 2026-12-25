@@ -12,10 +12,11 @@ action carries duress so the cloud raises the silent alert; owner rule 2026-11-2
 import re
 
 USSD_MAX = 182
-MENU = ("sell", "today", "stock", "help")
-SCREENS = ("menu", "product", "qty", "pin", "done", "today", "stock", "help", "bye")
+MENU = ("sell", "today", "stock", "help", "suggest")   # suggest: an idea for LynkOmni in a few words (FEEDBACK UPDATE 115.2)
+IDEA_MIN, IDEA_MAX = 3, 160
+SCREENS = ("menu", "product", "qty", "pin", "done", "today", "stock", "help", "suggest", "suggested", "bye")
 MAIN_MENU = "00"                                    # NAVIGATION UPDATE 102.3: 00 goes to the Main menu from every menu, 0 stays Back
-SUB_MENUS = ("product", "today", "stock", "help")   # the menus that have a Back line; typing screens (quantity, PIN) never take 00
+SUB_MENUS = ("product", "today", "stock", "help", "suggest")   # the menus that have a Back line; typing screens (quantity, PIN) never take 00
 VOICE_BACK = "back"                                  # the voice gateway's word for back (its recogniser gives the meaning, not the language)
 # MENU ORDER (owner 2026-12-18, catalog/navigation.v1.json menu_order basic_phone): a numbered menu keeps its numbers in every
 # language; a long list shows PER_PAGE lines and "9 More" for the next page (0 goes back a page, then to the menu).
@@ -78,6 +79,10 @@ def page(state, ctx):
         return [("ch_stock_line", {"name": p[0], "level": p[2]}) for p in shown] + ([("ch_more", {"n": MORE})] if more else []) + [("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
     if s == "help":
         return [("ch_help", {}), ("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
+    if s == "suggest":
+        return [("ch_sg_write", {}), ("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
+    if s == "suggested":
+        return [("ch_sg_saved", {})]
     return [("ch_bye", {})]
 
 
@@ -90,7 +95,7 @@ def step(state, text, ctx):
     if scr == "menu":
         if t == "0": s["screen"] = "bye"; return s, True, None
         if t.isdigit() and 1 <= int(t) <= len(MENU):
-            s["screen"] = {"sell": "product", "today": "today", "stock": "stock", "help": "help"}[MENU[int(t) - 1]]
+            s["screen"] = {"sell": "product", "today": "today", "stock": "stock", "help": "help", "suggest": "suggest"}[MENU[int(t) - 1]]
         return s, False, None
     if scr in ("product", "stock") and t == MORE and _window(s, ctx["products"])[1]:
         s["off"] = s.get("off", 0) + PER_PAGE
@@ -114,14 +119,25 @@ def step(state, text, ctx):
             s["screen"] = "done"
             return s, True, {"sale": s["prod"], "qty_milli": s["qty"] * 1000, "duress": True}
         return start(), False, None                               # a wrong PIN records nothing and goes back to the menu
+    if scr == "suggest":
+        if t == "0": return start(), False, None
+        i = idea(t)
+        if i: s["screen"] = "suggested"; return s, True, {"suggest": i}
+        return s, False, None                                    # a digit or an empty line is not an idea: the page asks again
     if scr in ("today", "stock", "help"):
         return (start(), False, None) if t == "0" else (s, False, None)
     return s, True, None
 
 
+def idea(text):
+    """The words of an idea as sent, at most IDEA_MAX characters, or None: it needs at least IDEA_MIN letters."""
+    t = re.sub(r"\s+", " ", (text or "").strip())[:IDEA_MAX].strip()
+    return t if sum(c.isalpha() for c in t) >= IDEA_MIN else None
+
+
 def parse_sms(text):
     """A text-message command, the same numbers as the menu so it works in every language: "1 <product> <quantity> <PIN>" sells,
-    "2" today's sales, "3" stock, "4" help. None when the message is not a command."""
+    "2" today's sales, "3" stock, "4" help, "5 <words>" an idea. None when the message is not a command."""
     parts = re.split(r"\s+", (text or "").strip())
     if not parts or not parts[0].isdigit() or not 1 <= int(parts[0]) <= len(MENU):
         return None
@@ -130,6 +146,9 @@ def parse_sms(text):
         if len(parts) != 4 or not all(x.isdigit() for x in parts[1:]) or int(parts[1]) < 1 or not 1 <= int(parts[2]) <= 999:
             return {"command": "help"}
         return {"command": "sell", "product": int(parts[1]) - 1, "qty_milli": int(parts[2]) * 1000, "pin": parts[3]}
+    if what == "suggest":
+        i = idea(" ".join(parts[1:]))
+        return {"command": "suggest", "text": i} if i else {"command": "suggest"}
     return {"command": what}
 
 

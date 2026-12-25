@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "126a34be9ceca9fda293e88f201616db5aa6372c4ed8b3e58487d5806ef088c3",
+ "source_sha256": "5a348b81903f8ec7bbace8c129b8662b66d821fc2f5103e6fa7c027bd78c81ac",
  "texts": {
   "fk_anon": "Fără numele meu",
   "fk_back": "Înapoi la ideea mea",
@@ -41,6 +41,7 @@
   "fk_open_case": "Deschide un caz de asistență",
   "fk_private_note": "Doar personalul LynkOmni vede evaluările. Nu sunt arătate nimănui altcuiva.",
   "fk_public": "Arat-o pe panoul de idei",
+  "fk_qr": "Aveți o idee de îmbunătățire? Scanați cu telefonul.",
   "fk_rate": "Evaluează acest serviciu",
   "fk_rate_q": "Cât de bun este {service} pentru tine?",
   "fk_rated": "Mulțumim pentru evaluare.",

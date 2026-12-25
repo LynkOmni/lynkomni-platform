@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "126a34be9ceca9fda293e88f201616db5aa6372c4ed8b3e58487d5806ef088c3",
+ "source_sha256": "5a348b81903f8ec7bbace8c129b8662b66d821fc2f5103e6fa7c027bd78c81ac",
  "texts": {
   "fk_anon": "名前を出さない",
   "fk_back": "自分のアイデアに戻る",
@@ -41,6 +41,7 @@
   "fk_open_case": "サポートケースを開く",
   "fk_private_note": "評価を見られるのは LynkOmni のスタッフだけです。ほかの誰にも表示されません。",
   "fk_public": "アイデアボードに表示する",
+  "fk_qr": "改善のアイデアはありますか？スマートフォンで読み取ってください。",
   "fk_rate": "このサービスを評価する",
   "fk_rate_q": "{service}の使い心地はいかがですか？",
   "fk_rated": "評価ありがとうございます。",

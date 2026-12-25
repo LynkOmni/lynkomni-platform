@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "126a34be9ceca9fda293e88f201616db5aa6372c4ed8b3e58487d5806ef088c3",
+ "source_sha256": "5a348b81903f8ec7bbace8c129b8662b66d821fc2f5103e6fa7c027bd78c81ac",
  "texts": {
   "fk_anon": "Zonder mijn naam",
   "fk_back": "Terug naar mijn idee",
@@ -41,6 +41,7 @@
   "fk_open_case": "Supportzaak openen",
   "fk_private_note": "Alleen medewerkers van LynkOmni zien beoordelingen. Ze worden aan niemand anders getoond.",
   "fk_public": "Tonen op het ideeënbord",
+  "fk_qr": "Een idee om dit beter te maken? Scan met uw telefoon.",
   "fk_rate": "Deze dienst beoordelen",
   "fk_rate_q": "Hoe goed is {service} voor u?",
   "fk_rated": "Dank u voor uw beoordeling.",
