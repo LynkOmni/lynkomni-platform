@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
+ "source_sha256": "0bdf4a0cb9a253e76cdf4a27186298850261e9e15e3e6f45dd6bcb48044905d1",
  "texts": {
   "account_menu": "Compte",
   "action_add": "Ajouter le premier",
@@ -602,6 +602,8 @@
   "ntf_act_open": "Ouvrir",
   "ntf_act_snooze": "Me le rappeler plus tard",
   "ntf_act_this_was_not_me": "Ce n'était pas moi",
+  "ntf_al_please_check": "À vérifier",
+  "ntf_al_sos": "SOS",
   "ntf_all": "Tout",
   "ntf_area_account": "Compte",
   "ntf_area_devices": "Appareils",

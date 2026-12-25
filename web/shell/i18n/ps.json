@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
+ "source_sha256": "0bdf4a0cb9a253e76cdf4a27186298850261e9e15e3e6f45dd6bcb48044905d1",
  "texts": {
   "account_menu": "حساب",
   "action_add": "لومړی زیات کړئ",
@@ -602,6 +602,8 @@
   "ntf_act_open": "خلاص کړئ",
   "ntf_act_snooze": "وروسته مې یاد کړئ",
   "ntf_act_this_was_not_me": "دا زه نه وم",
+  "ntf_al_please_check": "مهرباني وکړئ وګورئ",
+  "ntf_al_sos": "بیړنۍ مرسته",
   "ntf_all": "ټول",
   "ntf_area_account": "حساب",
   "ntf_area_devices": "وسیلې",

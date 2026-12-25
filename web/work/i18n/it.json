@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
+ "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
  "texts": {
   "agr_batches": "Invii multipli",
   "agr_bulk": "Invia a molti",
@@ -1280,7 +1280,6 @@
   "wk_hint_person": "Per esempio: Grace",
   "wk_hours": "{n} h",
   "wk_joining": "Ingresso: {done} su {total} fatti",
-  "wk_late": "In ritardo",
   "wk_leave_annual": "Ferie annuali",
   "wk_leave_approved_note": "Assenza approvata. La persona viene avvisata nella sua lingua.",
   "wk_leave_compassionate": "Congedo per motivi familiari",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
+ "source_sha256": "0bdf4a0cb9a253e76cdf4a27186298850261e9e15e3e6f45dd6bcb48044905d1",
  "texts": {
   "account_menu": "บัญชี",
   "action_add": "เพิ่มรายการแรก",
@@ -602,6 +602,8 @@
   "ntf_act_open": "เปิด",
   "ntf_act_snooze": "เตือนภายหลัง",
   "ntf_act_this_was_not_me": "ไม่ใช่ฉัน",
+  "ntf_al_please_check": "โปรดตรวจสอบ",
+  "ntf_al_sos": "ขอความช่วยเหลือฉุกเฉิน",
   "ntf_all": "ทั้งหมด",
   "ntf_area_account": "บัญชี",
   "ntf_area_devices": "อุปกรณ์",

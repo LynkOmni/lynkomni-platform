@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
+ "source_sha256": "0bdf4a0cb9a253e76cdf4a27186298850261e9e15e3e6f45dd6bcb48044905d1",
  "texts": {
   "account_menu": "帳戶",
   "action_add": "新增第一個",
@@ -602,6 +602,8 @@
   "ntf_act_open": "開啟",
   "ntf_act_snooze": "稍後提醒",
   "ntf_act_this_was_not_me": "不是我",
+  "ntf_al_please_check": "請核查",
+  "ntf_al_sos": "緊急求助",
   "ntf_all": "全部",
   "ntf_area_account": "帳戶",
   "ntf_area_devices": "裝置",

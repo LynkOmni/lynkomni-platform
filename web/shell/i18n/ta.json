@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "b8ca8da34cb3239d953227d6fe0b3108d36dbeaf369ccc9d3bcb3aa456d1e996",
+ "source_sha256": "0bdf4a0cb9a253e76cdf4a27186298850261e9e15e3e6f45dd6bcb48044905d1",
  "texts": {
   "account_menu": "கணக்கு",
   "action_add": "முதலாவதைச் சேர்க்கவும்",
@@ -602,6 +602,8 @@
   "ntf_act_open": "திற",
   "ntf_act_snooze": "பின்னர் நினைவூட்டு",
   "ntf_act_this_was_not_me": "இது நான் இல்லை",
+  "ntf_al_please_check": "தயவுசெய்து சரிபார்க்கவும்",
+  "ntf_al_sos": "அவசர உதவி",
   "ntf_all": "அனைத்தும்",
   "ntf_area_account": "கணக்கு",
   "ntf_area_devices": "சாதனங்கள்",
