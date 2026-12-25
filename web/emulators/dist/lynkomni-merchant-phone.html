@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-7O/ZAqUCBGWCoXHSBt0Tt7jhmlzyZR66x3a0HtE4xaU=' 'sha256-Ay9ZcWELjSVHhVl9wolk7PCbaYTsaVFdslQjximSkvs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-7O/ZAqUCBGWCoXHSBt0Tt7jhmlzyZR66x3a0HtE4xaU=' 'sha256-S4E6Ii2o5AWSgf0h29WadkVSUiaRvSHg11ywTMt8Ed8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Business App on LynkMobile</title>
 <meta name="description" content="Interactive emulator of the LynkOmni Business app on a phone or tablet: getting in, selling with every payment method, stock, chats, every Business section and setting, agent point, restaurant and invoice-only businesses, online and offline on sandbox providers.">
@@ -1865,11 +1865,11 @@ button.fcm-c:focus-visible { outline: 3px solid var(--focus-ring); outline-offse
 .pp .of-form { display: grid; gap: 12px; align-content: start; min-inline-size: 0; margin: 0; } .pp .of-form > * { min-inline-size: 0; margin-block: 0; } .pp h2 { margin: 0; overflow-wrap: anywhere; } .pp p { margin: 0; }
 .pp-head, .pp-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; } .pp-head > .note { flex: 1 1 220px; }
 .pp-bar, .pp-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.pp button { min-block-size: 44px; } .pp-tabs button, .pp-kinds button, .pp-menu button, .pp-chip, .pp-arrow, .pp-step button { padding: 8px 14px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 600; cursor: pointer; }
+.pp button { min-block-size: 44px; justify-content: center; text-align: center; } .pp .pp-chip, .pp .pp-grip { justify-content: flex-start; } .pp .pp-grip { justify-content: space-between; } .pp-tabs button, .pp-kinds button, .pp-menu button, .pp-chip, .pp-arrow, .pp-step button { padding: 8px 14px; border: 1px solid var(--border-input); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 600; cursor: pointer; }
 .pp-tabs button[aria-selected="true"], .pp button[aria-pressed="true"] { background: var(--brand-subtle); border-color: var(--brand-primary); color: var(--brand-ink); }
 .pp-path { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--text-secondary); } .pp-path li + li::before { content: "›"; margin-inline-end: 6px; } .pp-path [aria-current] { color: var(--brand-ink); font-weight: 700; }
 .pp-kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; } .pp-kinds button { display: grid; justify-items: center; align-content: center; gap: 4px; padding: 12px 6px; font-size: 14px; overflow-wrap: anywhere; }
-.pp-say { display: flex; flex-wrap: wrap; align-items: start; gap: 8px; } .pp-say .of-field { flex: 1 1 220px; margin: 0; }
+.pp-say { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; } .pp-say .of-field { flex: 1 1 220px; margin: 0; }
 .pp-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; } .pp-cards > div { display: grid; gap: 8px; align-content: start; padding: 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); } .pp-cards .pp-bar button { flex: 1 1 auto; }
 .pp-pic { block-size: 150px; padding: 8px; border-radius: var(--radius-control); background: var(--bg-base); overflow: hidden; } .pp-mini { inline-size: 100%; block-size: 100%; display: block; pointer-events: none; }
 .pp-asks, .pp-two { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 12px; align-items: end; } .pp-two { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pp-asks .of-field, .pp-two .of-field, .pp .of-form > .of-field { margin: 0; } .pp input:not([type="checkbox"], .pp-ren), .pp select, .pp textarea { inline-size: 100%; box-sizing: border-box; min-inline-size: 0; }
@@ -1895,7 +1895,7 @@ button.fcm-c:focus-visible { outline: 3px solid var(--focus-ring); outline-offse
 .pp-h { cursor: pointer; touch-action: none; } .pp-h circle { fill: var(--brand-primary); stroke: var(--bg-surface); } .pp-h .pp-h-tap { fill: transparent; stroke: none; } .pp-h path { fill: none; stroke: var(--on-brand); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .pp-menu { position: absolute; visibility: hidden; z-index: 3; inline-size: 300px; max-inline-size: calc(100% - 12px); box-sizing: border-box; display: grid; gap: 8px; padding: 8px; border: 2px solid var(--brand-primary); border-radius: var(--radius-card); background: var(--bg-surface); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18); } .pp-pulling .pp-menu { opacity: 0; pointer-events: none; }
 .pp-grip { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-inline-start: 8px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; } .pp-grip strong { min-inline-size: 0; overflow-wrap: anywhere; } .pp-grip small { color: var(--text-secondary); font-size: 14px; } .pp-menu .pp-close { flex: none; inline-size: 44px; padding: 0; font-size: 20px; }
-.pp-three { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 8px; } .pp-three > button { padding: 6px 2px; font-size: 14px; overflow-wrap: anywhere; } .pp-menu button.pp-del { color: var(--status-danger-text); }
+.pp-three { display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 8px; } .pp-three > button { padding: 6px 2px; min-inline-size: 0; font-size: 14px; overflow-wrap: anywhere; } .pp-menu button.pp-del { color: var(--status-danger-text); }
 .pp-sw { display: grid; grid-template-columns: repeat(7, minmax(0, 44px)); gap: 6px; } .pp .pp-sw button { min-inline-size: 0 !important; inline-size: 100%; padding: 0; border: 1px solid transparent; border-radius: var(--radius-control); cursor: pointer; } .pp .pp-sw button[aria-pressed="true"] { border: 4px solid var(--text-primary); }
 .pp-step { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 600; } .pp-step button { flex: none; inline-size: 48px; padding: 0; font-size: 20px; } .pp-step span { text-align: center; }
 .pp-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-block-size: 44px; } .pp-quick .note { flex: 1 1 220px; } .pp-quick .pp-step { flex: 0 1 auto; font-size: 14px; } .pp-quick .of-field { flex: 1 1 180px; margin: 0; }
@@ -1906,12 +1906,12 @@ button.fcm-c:focus-visible { outline: 3px solid var(--focus-ring); outline-offse
 .pp-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; font-size: 14px; } .pp-key li { display: flex; align-items: center; gap: 6px; }
 .pp-dot { display: inline-block; flex: none; inline-size: 18px; block-size: 18px; box-sizing: border-box; border: 2px solid var(--border-strong); border-radius: var(--radius-small); } .pp .pp-dot-off { background: var(--border-subtle); } .pp .pp-dot-mine { background: var(--brand-ink); border-color: var(--brand-ink); }
 .pp-totals { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 0; } .pp-totals div { display: flex; flex-direction: column-reverse; } .pp-totals dt { color: var(--text-secondary); font-size: 14px; } .pp-totals dd { margin: 0; font: 800 var(--text-24) var(--font-heading, inherit); }
-.pp-cap { font-size: 14px; font-weight: 600; margin-block-end: 6px !important; } .pp .pp-rows li { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px; } .pp-rows li > :first-child { min-inline-size: 0; overflow-wrap: anywhere; } .pp-rows li > button, .pp-rows li > .pp-bar { flex: none; } .pp-rows .pp-bar { flex-wrap: nowrap; }
+.pp-cap { font-size: 14px; font-weight: 600; margin-block-end: 6px !important; } .pp .pp-rows li { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px; } .pp .pp-rows li > :first-child { flex: 1 1 auto; margin: 0; padding: 0; min-inline-size: 0; text-align: start; overflow-wrap: anywhere; } .pp-rows li > button, .pp-rows li > .pp-bar { flex: none; } .pp-rows .pp-bar { flex-wrap: nowrap; }
 .pp-guests { max-block-size: 460px; overflow: auto; } .pp-guests li > select { flex: 0 1 130px; } .pp-sum { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; } .pp-sum strong { font: 800 var(--text-24) var(--font-heading, inherit); }
 .pp-toast { position: sticky; inset-block-end: 8px; z-index: 6; justify-self: center; max-inline-size: min(100%, 460px); border-radius: var(--radius-control); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18); background: var(--bg-surface); } .pp-toast > * { margin: 0; }
 .pp-pick { gap: 12px; } .pp-pick h2 { font-size: var(--text-18, 18px); } .pp-pick .pp-box { max-block-size: 480px; }
-.pp-say > button { margin-block-start: 26px; }
 .pp .of-field { max-inline-size: none; } .pp input[type="range"] { accent-color: var(--brand-primary); padding: 0; }
+@container pp (max-width: 600px) { .pp-tools, .pp-quick { flex-wrap: nowrap; overflow-x: auto; padding: 3px 3px 8px; } .pp-tools > *, .pp-quick > * { flex: none !important; } .pp-quick > .note { flex: 1 1 100% !important; } .pp-quick > .of-field { inline-size: 200px; } }
 
 /* The shared parts' pages (ts/src/sharedview.ts, CONNECT UPDATE 71.3): calendar, contacts, recycle bin, audit, consents, test copy,
    plans and limits. Design tokens only; logical properties so right-to-left mirrors; text wraps in every language. */
@@ -81631,7 +81631,7 @@ class PlanView {
     wizard() {
         const S = this.step, k = this.ask.kind, K = plKind(k), path = `<ol class="pp-path">${["pp_kind", "pp_template", "pp_details", "pp_your"].map((w, i) => `<li${i + 1 === S ? ' aria-current="step"' : ""}>${this.e(this.t(w))}</li>`).join("")}</ol>`, h2 = (w, v) => `<h2>${this.e(this.t(w, v))}</h2>`, card = (x) => `<section class="of-form pp-make">${x}</section>`, kind = this.t(`pp_r_${k}`);
         if (S === 1)
-            return card(`${path}${h2("pp_what_for")}<div class="pp-kinds" data-order="fixed" data-why="most_used">${this.kinds().map((q) => `<button type="button" data-act="${this.h.act}:kind:${q}">${pdIcon(plKind(q).icon)}<span>${this.e(this.t(`pp_r_${q}`))}</span></button>`).join("")}</div><div class="pp-say"><label class="of-field" for="pv_say"><span>${this.e(this.t("pp_say"))}</span><input id="pv_say" data-in="${this.h.act}:say" autocomplete="off" maxlength="120" value="${this.e(this.words)}" placeholder="${this.e(this.t("of_grid_eg", { x: this.t("pp_say_eg") }))}"></label>${this.btn("say", "pp_make_it")}</div>${this.had ? `<div class="acl-acts">${this.btn("back", "pp_back_to")}</div>` : ""}`);
+            return card(`${path}${h2("pp_what_for")}<div class="pp-kinds" data-order="fixed" data-why="most_used">${this.kinds().map((q) => `<button type="button" data-act="${this.h.act}:kind:${q}">${pdIcon(plKind(q).icon)}<span>${this.e(this.t(`pp_r_${q}`))}</span></button>`).join("")}</div><div class="pp-say"><label class="of-field" for="pv_say"><span>${this.e(this.t("pp_say"))}</span><input id="pv_say" data-in="${this.h.act}:say" autocomplete="off" value="${this.e(this.words)}" placeholder="${this.e(this.t("of_grid_eg", { x: this.t("pp_say_eg") }))}"></label>${this.btn("say", "pp_make_it")}</div>${this.had ? `<div class="acl-acts">${this.btn("back", "pp_back_to")}</div>` : ""}`);
         if (S === 2)
             return card(`${path}${h2("pp_choose_t", { kind })}<p>${this.e(this.t(K.fixed ? "pp_t_fixed" : "pp_t_how"))}</p><div class="pp-cards">${this.mine.map((m, i) => (m.kind === k ? `<div><div class="pp-pic">${pdMini(PlacePlan.from(m.book), { t: this.t, esc: this.h.esc, num: this.h.num })}</div><div><strong data-names="off">${this.e(m.name)}</strong><p class="note">${this.e(`${this.t("pp_mine")} · ${this.count(PlacePlan.from(m.book))}`)}</p></div>${this.btn(`open:${i}`, "pp_use", "primary")}</div>` : "")).join("")}${K.templates.map((x) => `<div>${this.mini(k, x.id)}<div class="pp-bar">${this.btn(`as:${x.id}`, "pp_as_it_is", "primary")}${K.ask.length ? this.btn(`ask:${x.id}`, "pp_change_d") : ""}</div></div>`).join("")}</div><div class="acl-acts">${this.btn("go:1", "pp_back")}${K.ask.length ? this.btn("ask:", "pp_ask_me") : ""}</div>`);
         if (S === 3)
@@ -82143,7 +82143,7 @@ class PlanView {
             this.on.delete(i); }
     input(k, value) { if (k.startsWith("see:"))
         return this.see().input(k.slice(4), value); if (k === "say")
-        this.words = value; return false; }
+        this.words = value.slice(0, 200); return false; }
     sampleOf(names, groups) { this.had = false; this.mine = []; this.begin("birthday", plKind("birthday").templates[1].answers, "family", this.t("pp_t_birthday_family")); this.make(); this.P.confirm(this.h.by()); this.keep(); this.had = false; this.begin("wedding", { ...plKind("wedding").templates[3].answers, n: 48 }, "small", this.t("pp_my", { kind: this.t("pp_r_wedding") })); this.make(); this.P.invite(names.map((name, i) => ({ name, group: groups[i % 5 < 3 ? 0 : 1], need: "" }))); this.P.place_all(); this.note = null; this.step = 5; this.P.save(this.h.by()); }
     redraw() { if (this.h.draw)
         this.h.draw();
@@ -82219,7 +82219,7 @@ class PlanView {
         const under = (r.bottom - h.top) / k + 34, low = (box.bottom - h.top) / k;
         let x = ((r.left + r.right) / 2 - h.left) / k - w / 2;
         if (y < 4) {
-            if (under + tall <= low + 60)
+            if (under + tall <= low + (room < w + 260 ? tall : 60))
                 y = under;
             else {
                 const right = (r.right - h.left) / k + 40, left = (r.left - h.left) / k - 40 - w;
@@ -82228,7 +82228,7 @@ class PlanView {
             }
         }
         m.style.left = `${clamp(x, 6, Math.max(6, room - w - 6))}px`;
-        m.style.top = `${clamp(y, 4, Math.max(4, low - 60))}px`;
+        m.style.top = `${clamp(y, 4, Math.max(4, low + 40))}px`;
         m.style.visibility = "visible";
     }
     paint() { const d = this.pull; if (!d || this.due)
