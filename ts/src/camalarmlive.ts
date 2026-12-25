@@ -1,0 +1,88 @@
+/** LynkCCTV's alarms (CCTV UPDATE, master blueprint section 89; catalog/cctv.v1.json alarm): what a camera or the on-site box saw
+ *  becomes one alarm with its clip, somebody answers it, somebody closes it, and nobody is called for a cat. Works on the site with
+ *  no connection. It stands on LiveCameras. A detection says what kind of thing moved where, never who it was. */
+import { CCTV_RULES } from "./cctv.generated.js";
+import { cvCrossed, cvInside, cvShapeProblem } from "./cctv.js";
+import type { CvPoint } from "./cctv.js";
+import { cmNo, cmOk } from "./camlive.js";
+import type { CmHealth, CmMode, CmRes, LiveCameras } from "./camlive.js";
+
+export type CaKind = (typeof CCTV_RULES.alarm_kinds)[number];
+export type CaZoneKind = (typeof CCTV_RULES.zones)[number];
+export type CaSeen = (typeof CCTV_RULES.seen_kinds)[number];
+export type CaLevel = keyof typeof CCTV_RULES.levels;
+/** An area or a line drawn on one camera. min_s: how long before it counts. most: how many people are too many. */
+export interface CaZone { id: string; camera: string; kind: CaZoneKind; points: CvPoint[]; looks_for: CaSeen[]; modes: CmMode[]; min_s: number; most: number; way: "in" | "out" | null; on: boolean }
+export interface CaSight { id: string; camera: string; t: number; track: string; kind: CaSeen; at: CvPoint; sure: number }
+export interface CaAlarm { id: string; site: string; camera: string | null; zone: string | null; kind: CaKind; level: CaLevel; t: number; last: number; clip: [from: number, to: number] | null; times: number; asked: { who: string; t: number }[]; seen: { by: string; t: number } | null; going: { who: string; t: number; there: number | null } | null; done: { by: string; t: number; what: (typeof CCTV_RULES.alarm.outcomes)[number]; note: string } | null; quiet: boolean; from: string | null }
+
+export class LiveCameraAlarms {
+  zones: CaZone[] = [];
+  alarms: CaAlarm[] = [];
+  /** Who is asked first, second and so on, for each site. */
+  answers: Record<string, string[]> = {};
+  counted: { camera: string; zone: string; t: number; way: "in" | "out"; kind: CaSeen }[] = [];
+  evacuating: Record<string, { t: number; by: string } | undefined> = {};
+  private known = new Set<string>();
+  private last = new Map<string, CaSight>();
+  private since = new Map<string, number>();
+  constructor(public c: LiveCameras) {}
+
+  addZone(x: { camera: string; kind: CaZoneKind; points: CvPoint[]; looks_for?: CaSeen[]; modes?: CmMode[]; min_s?: number; most?: number; way?: "in" | "out" }, by: string): CmRes {
+    const cam = this.c.camera(x.camera); if (!cam) return cmNo("no_camera"); if (!this.c.may(by, "set_up")) return cmNo("not_allowed"); if (x.kind !== "motion" && x.kind !== "line" && !this.c.has(x.kind === "crowd" ? "crowd" : "perimeter")) return cmNo("higher_plan");
+    if (x.kind === "line" ? x.points.length !== 2 || !x.points.flat().every((n) => cmOk(n) && n <= CCTV_RULES.frame) : cvShapeProblem(x.points)) return cmNo("shape"); if (!cmOk(x.min_s ?? 0) || !cmOk(x.most ?? 0) || (x.kind === "crowd" && !x.most)) return cmNo("not_whole");
+    const id = this.c.id("cz"); this.zones.push({ id, camera: x.camera, kind: x.kind, points: x.points, looks_for: x.looks_for ?? ["person", "vehicle"], modes: x.modes ?? (x.kind === "intrusion" || x.kind === "motion" ? ["closed", "away"] : ["open", "closed", "away"]), min_s: x.min_s ?? 0, most: x.most ?? 0, way: x.way ?? null, on: true }); return { ok: true, id };
+  }
+  /** Something seen on a camera. The same one again changes nothing. A thing under a mask was never seen; an unsure sight raises
+   *  nothing. Returns the alarms it raised. */
+  sight(s: CaSight): string[] {
+    const cam = this.c.camera(s.camera); if (!cam || cam.off || this.known.has(s.id) || !cmOk(s.t) || s.t > this.c.now()) return []; this.known.add(s.id); if (s.sure < CCTV_RULES.sure || this.c.hidden(s.camera, s.at)) return [];
+    const key = `${s.camera}|${s.track}`, before = this.last.get(key), mode = this.c.mode(cam.site), out: string[] = []; if (before && s.t < before.t) return []; this.last.set(key, s);
+    for (const z of this.zones) {
+      if (!z.on || z.camera !== s.camera || !z.looks_for.includes(s.kind)) continue; const armed = z.modes.includes(mode), k = `${z.id}|${s.track}`;
+      if (z.kind === "line") { const way = before && s.t - before.t <= 10 ? cvCrossed(z.points[0]!, z.points[1]!, before.at, s.at) : null; if (way) { this.counted.push({ camera: s.camera, zone: z.id, t: s.t, way, kind: s.kind }); if (z.way === way && armed) out.push(this.raise("line", cam.site, s.camera, z.id, s.t)); } continue; }
+      if (!cvInside(z.points, s.at)) { this.since.delete(k); continue; } if (!this.since.has(k)) this.since.set(k, s.t); if (!armed) continue;
+      if (z.kind === "crowd") { const n = [...this.last.values()].filter((l) => l.camera === s.camera && l.kind === "person" && s.t - l.t <= 5 && cvInside(z.points, l.at)).length; if (n > z.most) out.push(this.raise("crowd", cam.site, s.camera, z.id, s.t)); }
+      else if (s.t - this.since.get(k)! >= z.min_s) out.push(this.raise(z.kind, cam.site, s.camera, z.id, s.t));
+    }
+    return [...new Set(out)];
+  }
+  /** One thing going on is one alarm: more of the same within the quiet time joins it. */
+  private raise(kind: CaKind, site: string, camera: string | null, zone: string | null, t: number, quiet = false, who: string | null = null): string {
+    const was = this.alarms.find((a) => a.kind === kind && a.site === site && a.camera === camera && a.zone === zone && !a.done && t - a.last <= CCTV_RULES.alarm.quiet_s), R = CCTV_RULES.record; if (was && kind !== "panic" && kind !== "duress") { was.last = Math.max(was.last, t); was.times++; if (was.clip) was.clip = [was.clip[0], was.last + R.post_s]; return was.id; }
+    const level = (Object.keys(CCTV_RULES.levels) as CaLevel[]).find((l) => (CCTV_RULES.levels[l] as readonly string[]).includes(kind))!, id = this.c.id("ca"), first = this.answers[site]?.find((p) => p !== who);
+    this.alarms.push({ id, site, camera, zone, kind, level, t, last: t, clip: camera ? [Math.max(0, t - R.pre_s), t + R.post_s] : null, times: 1, asked: first ? [{ who: first, t }] : [], seen: null, going: null, done: null, quiet, from: quiet ? who : null }); this.c.note("alarm", null, id); return id;
+  }
+  /** A camera that is covered, moved or gone. While the site is closed or away, or when several go at once, it is an alarm at once. */
+  camera(camera: string, state: CmHealth): string | null { const cam = this.c.camera(camera), was = cam?.at.state; if (!cam) return null; this.c.health(camera, state); return state !== was && (state === "covered" || state === "moved" || state === "offline") ? this.raise(state, cam.site, camera, null, this.c.now()) : null; }
+  /** Smoke or a fall in the picture, or an outside sensor: Please check. LynkCCTV is never a fire alarm. */
+  told(kind: "smoke" | "fall" | "sensor", site: string, camera: string | null, t: number): string { return this.raise(kind, site, camera, null, t); }
+  /** The panic button, for anybody who works there. It is never refused, never joined to another, and works with no connection. */
+  panic(site: string, by: string, camera: string | null = null): string { return this.raise("panic", site, camera, null, this.c.now(), false, by); }
+  /** The duress PIN: everybody else is told, and the device where it was typed shows nothing. */
+  duress(site: string, by: string): string { return this.raise("duress", site, null, null, this.c.now(), true, by); }
+
+  /** What this person's screen shows. A silent alarm is never on the screen of the site it came from. */
+  list(site: string | null, here = false): CaAlarm[] { const L = Object.keys(CCTV_RULES.levels); return this.alarms.filter((a) => !a.done && (site === null || a.site === site) && !(here && a.quiet)).sort((a, b) => L.indexOf(a.level) - L.indexOf(b.level) || a.t - b.t); }
+  /** Seen: somebody looks at it. It is not done by that. */
+  see(id: string, by: string): CmRes { const a = this.alarms.find((q) => q.id === id); if (!a || a.done) return cmNo("no_alarm"); if (!this.c.may(by, "operate")) return cmNo("not_allowed"); if (!a.seen) { a.seen = { by, t: this.c.now() }; this.c.note("alarm_seen", by, id); } return { ok: true, id }; }
+  send(id: string, guard: string, by: string): CmRes { const a = this.alarms.find((q) => q.id === id); if (!a || a.done) return cmNo("no_alarm"); if (!this.c.may(by, "operate") || !this.c.may(guard, "operate")) return cmNo("not_allowed"); this.see(id, by); a.going = { who: guard, t: this.c.now(), there: null }; this.c.note("alarm_passed", by, id); return { ok: true, id }; }
+  there(id: string, by: string): CmRes { const a = this.alarms.find((q) => q.id === id); if (!a?.going || a.going.who !== by) return cmNo("not_yours"); a.going.there ??= this.c.now(); return { ok: true, id }; }
+  /** Closed with what it was and a note. An urgent one is closed only after it was seen, and a duress alarm never by who raised it. */
+  close(id: string, what: (typeof CCTV_RULES.alarm.outcomes)[number], note: string, by: string): CmRes { const a = this.alarms.find((q) => q.id === id); if (!a || a.done) return cmNo("no_alarm"); if (!this.c.may(by, "operate")) return cmNo("not_allowed"); if (!note.trim()) return cmNo("reason_missing"); if (!a.seen) return cmNo("look_first"); if (a.kind === "duress" && !this.c.may(by, "decide")) return cmNo("needs_manager"); a.done = { by, t: this.c.now(), what, note: note.trim() }; this.c.note("alarm_done", by, id); return { ok: true, id }; }
+  /** Nobody looked in time: the next person is asked, and after the last one everybody again from the first. */
+  tick(): { alarm: string; who: string }[] {
+    const t = this.c.now(), out: { alarm: string; who: string }[] = [];
+    for (const a of this.alarms) { const P = (this.answers[a.site] ?? []).filter((p) => p !== a.from), last = a.asked.at(-1); if (a.done || a.seen || !P.length || (last && t - last.t < CCTV_RULES.alarm.answer_s[a.level])) continue; const who = P[(last ? P.indexOf(last.who) + 1 : 0) % P.length]!; a.asked.push({ who, t }); this.c.note("alarm_passed", null, a.id); out.push({ alarm: a.id, who }); }
+    return out;
+  }
+  /** How often a zone was wrong, so it can be drawn better. Shown only from five closed alarms up; tests do not count. */
+  wrong(zone: string): number | null { const L = this.alarms.filter((a) => a.zone === zone && a.done && a.done.what !== "test"); return L.length < 5 ? null : Math.floor((L.filter((a) => a.done!.what === "false").length * 10_000) / L.length); }
+  /** People and vehicles over a line: counts only. */
+  count(zone: string, from: number, until: number, kind: CaSeen = "person"): { in: number; out: number } { const L = this.counted.filter((x) => x.zone === zone && x.kind === kind && x.t >= from && x.t < until); return { in: L.filter((x) => x.way === "in").length, out: L.filter((x) => x.way === "out").length }; }
+
+  /** Everybody out: the walls show the ways out and LynkGate may open every gate (handed in). Ended by a manager. */
+  opens: ((site: string) => void) | null = null;
+  evacuate(site: string, by: string): CmRes { if (!this.c.site(site)) return cmNo("no_site"); if (!this.c.may(by, "operate")) return cmNo("not_allowed"); if (!this.evacuating[site]) { this.evacuating[site] = { t: this.c.now(), by }; this.c.note("evacuation", by, site); this.opens?.(site); } return { ok: true }; }
+  allClear(site: string, by: string): CmRes { if (!this.evacuating[site]) return cmNo("nothing"); if (!this.c.may(by, "decide")) return cmNo("needs_manager"); delete this.evacuating[site]; this.c.note("evacuation_ended", by, site); return { ok: true }; }
+}

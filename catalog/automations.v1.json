@@ -1320,14 +1320,15 @@
    "family": "lynkbooking",
    "min_tier": "plus",
    "trigger": "schedule:hourly",
-   "action": "Alert when a watched fare or stay drops",
+   "action": "Tell a person once when a stay or a trip they follow reaches the price they set; another currency is never converted and nothing is booked",
    "level": "inform",
    "assist": null,
    "touches": [],
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/booking_automations.py _price"
   },
   {
    "id": "disruption-rebook",
@@ -1336,7 +1337,7 @@
    "family": "customer",
    "min_tier": "free",
    "trigger": "event:BookingDisrupted",
-   "action": "Draft the rebooking or refund; the customer chooses; paid but undelivered becomes refund_due",
+   "action": "A late or cancelled part finds the person's own bookings it breaks and drafts other times; the person chooses each one; what was paid and will not be given is refund_due",
    "level": "draft",
    "assist": "draft",
    "touches": [
@@ -1345,7 +1346,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/booking_automations.py _disrupted"
   },
   {
    "id": "bill-due-reminder",
@@ -2185,6 +2187,7 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
+   "never_pause": "An alarm about a theft is never held back because there are many. The owner is told that it is a lot.",
    "implemented_by": "services/move_automations.py theft"
   },
   {
@@ -2237,6 +2240,7 @@
    "offline": true,
    "default": "on",
    "standing_instruction": false,
+   "never_pause": "A person who may be followed is always told. The owner is told that it is a lot.",
    "implemented_by": "services/move_automations.py tag",
    "consent": "transactional"
   },
@@ -2415,6 +2419,7 @@
    "offline": false,
    "default": "off",
    "standing_instruction": false,
+   "never_pause": "Who is still inside is never held back. The owner is told that it is a lot.",
    "implemented_by": "services/move_automations.py fire_list"
   },
   {
@@ -2586,7 +2591,7 @@
    "offline": false,
    "default": "off",
    "standing_instruction": false,
-   "implemented_by": "planned: section 8 (NEW UPDATE 4, blueprint 63.4) on LynkFlow"
+   "implemented_by": "services/booking_automations.py _queue"
   },
   {
    "id": "queue-visits-to-crm",
@@ -2712,7 +2717,7 @@
    "offline": false,
    "default": "off",
    "standing_instruction": false,
-   "implemented_by": "planned: section 8 (NEW UPDATE 4, blueprint 63.4) on LynkFlow",
+   "implemented_by": "services/booking_automations.py _survey",
    "consent": "transactional"
   },
   {
@@ -3298,7 +3303,9 @@
    "offline": false,
    "default": "on",
    "standing_instruction": false,
-   "consent": "transactional"
+   "consent": "transactional",
+   "never_pause": "A child who is away is told to the guardians however many are away: a storm or a first day never holds a word back. The owner is told that it is a lot.",
+   "implemented_by": "services/school.py absence"
   },
   {
    "id": "school-report-comment-drafts",
@@ -3314,7 +3321,8 @@
    "customer_message": false,
    "offline": false,
    "default": "off",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/school.py comments"
   },
   {
    "id": "property-rent-due-reminder",
@@ -3778,7 +3786,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/booking_automations.py _capture_draft"
   },
   {
    "id": "risk-signal",
@@ -5730,6 +5739,24 @@
    "default": "on",
    "standing_instruction": false,
    "implemented_by": "ts/src/supportcare.ts fixOut",
+   "consent": "transactional"
+  },
+  {
+   "id": "booking-reminder",
+   "area": "Bookings",
+   "build_section": 8,
+   "family": "lynkbooking",
+   "min_tier": "free",
+   "trigger": "schedule:hourly",
+   "action": "Remind a guest once, the day before a booking; a reply of YES tells the business they are coming",
+   "level": "auto",
+   "assist": null,
+   "touches": [],
+   "customer_message": true,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/booking_automations.py _remind",
    "consent": "transactional"
   }
  ],

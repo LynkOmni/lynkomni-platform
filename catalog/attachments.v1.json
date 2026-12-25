@@ -21,7 +21,7 @@
   {"id": "contact", "group": "media", "icon": "ui-contact", "sends": "contact", "places": ["business", "storefront", "support"], "roles": ["person", "staff"], "build_section": "7", "offline": "queued"},
   {"id": "place", "group": "media", "icon": "ui-place", "sends": "place", "places": ["business", "storefront"], "roles": ["person", "staff"], "build_section": "7", "offline": "queued"},
   {"id": "place_live", "group": "media", "icon": "ui-place-live", "sends": "place", "places": ["business", "storefront"], "roles": ["person"], "build_section": "7", "offline": "waits"},
-  {"id": "product", "group": "records", "icon": "product-pos", "sends": "product", "note": "Becomes a card of the chat register with the next contract version (ConversationCardSent names its cards)", "places": ["business", "storefront"], "roles": ["staff"], "build_section": "6", "offline": "queued"},
+  {"id": "product", "group": "records", "icon": "product-pos", "sends": "card:product", "places": ["business", "storefront"], "roles": ["staff"], "build_section": "6", "offline": "queued"},
   {"id": "quote", "group": "records", "icon": "product-inv", "sends": "card:quote", "places": ["business"], "roles": ["staff"], "build_section": "6", "offline": "queued"},
   {"id": "invoice", "group": "records", "icon": "product-inv", "sends": "card:invoice", "places": ["business"], "roles": ["staff"], "build_section": "6", "offline": "queued"},
   {"id": "pay_link", "group": "records", "icon": "product-checkout", "sends": "card:pay_link", "places": ["business", "storefront"], "roles": ["staff"], "build_section": "6", "offline": "not_offered"},
@@ -77,6 +77,6 @@
  "secrets": {"refuse": ["txt", "md", "rtf"], "ask": ["csv", "tsv", "json", "xml", "sql", "yaml", "yml", "html", "htm", "ics", "vcf"], "read_mb": 5, "rule": "A card number in a plain text is refused with the reason. In a list or a data file a long number can be a product code, so the sender is asked first and nothing is delivered until they answer. Pictures and scanned papers are read when text recognition is there (section 14)."},
  "identity_papers": ["passport", "id_card", "driving_licence", "residence_permit"],
  "review": {"business": ["owner", "manager"], "support": ["support_lead", "safety", "security"], "rule": "A held file is seen by its sender and by a person who may decide, never by the other side. Whoever sent it never releases it."},
- "events": {"device": ["AttachmentSent"], "cloud": ["AttachmentScanned", "AttachmentHeld", "AttachmentReleased", "AttachmentRefused", "FileRequested", "FileRequestAnswered", "AttachmentVersioned", "AttachmentSealed"], "status": "waits for the next contract version (M gives the number)", "never": ["the file's name", "its content", "a card number", "a PIN", "a position", "a vote"]},
+ "events": {"device": ["AttachmentSent"], "cloud": ["AttachmentScanned", "AttachmentHeld", "AttachmentReleased", "AttachmentRefused", "FileRequested", "FileRequestAnswered", "AttachmentVersioned", "AttachmentSealed"], "status": "in the contract", "never": ["the file's name", "its content", "a card number", "a PIN", "a position", "a vote"]},
  "never": ["games", "made-up pictures of real people", "card numbers, PINs, passwords, codes or ID numbers in a message or a picture", "advertising in a chat"]
 }

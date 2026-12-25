@@ -406,6 +406,7 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 
 | New |
 |---|
+| support |
 | analytics:exports.read:every |
 | analytics:exports.read:format |
 | analytics:exports.read:id |
@@ -650,6 +651,10 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | ops:records.write |
 | pos:orders.read |
 | stock:holds.read |
+| support:articles.read |
+| support:articles.write |
+| support:tickets.read |
+| support:tickets.write |
 
 ## 2026-12-24
 
@@ -1489,6 +1494,39 @@ curl -X POST "https://api.lynkomni.com/v1/chat/conversations" \
 | ConversationClosed | conversation_id |
 
 Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md https://lynkomni.com/developers/docs/notices.md
+
+---
+
+# LynkSupport
+
+This API answers in practice today. Real businesses follow when the APIs open.
+
+| Permission | What it does |
+|---|---|
+| support:tickets.read | Reads only |
+| support:tickets.write | Makes changes |
+| support:articles.read | Reads only |
+| support:articles.write | Makes changes |
+
+## What you can ask
+
+| Request | Permission |
+|---|---|
+| GET /v1/support/tickets | support:tickets.read |
+| GET /v1/support/tickets/{record} | support:tickets.read |
+| POST /v1/support/tickets | support:tickets.write |
+| PATCH /v1/support/tickets/{record} | support:tickets.write |
+| GET /v1/support/articles | support:articles.read |
+| GET /v1/support/articles/{record} | support:articles.read |
+| POST /v1/support/articles | support:articles.write |
+| PATCH /v1/support/articles/{record} | support:articles.write |
+
+```
+curl "https://api.lynkomni.com/v1/support/tickets" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY"
+```
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
 
 ---
 

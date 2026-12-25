@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "2fb0e939df8c15d690f0388e84679fcf7eb8cdd18496cb09ac935f3fab384479",
+ "source_sha256": "cd30f71e95b6745f2a7848957cdfa5ea221ca55f7633a8d8f62f9410e78a62df",
  "texts": {
   "mh_allergic_how": "Lo dica a ogni medico e farmacista.",
   "mh_allergies": "Allergie",
@@ -54,6 +54,21 @@
   "role_nurse": "Infermiere",
   "role_pharmacist": "Farmacista",
   "role_reception": "Accoglienza",
-  "title": "La mia salute"
+  "title": "La mia salute",
+  "mh_cover": "Copertura sanitaria",
+  "mh_cv_again": "Riesame richiesto",
+  "mh_cv_claims": "Richieste",
+  "mh_cv_insurer": "Assicuratore di esempio",
+  "mh_cv_left": "Resta quest’anno",
+  "mh_cv_look": "Chiedi un riesame",
+  "mh_cv_no": "Rifiutato",
+  "mh_cv_note": "Solo l’assicuratore decide e paga.",
+  "mh_cv_number": "Numero di membro",
+  "mh_cv_pays": "Il piano paga",
+  "mh_cv_until": "Fino al {day}",
+  "mh_cv_visit": "Visita",
+  "mh_cv_wait": "In attesa di risposta",
+  "mh_cv_why": "Non in questo piano",
+  "mh_cv_yes": "Approvato"
  }
 }

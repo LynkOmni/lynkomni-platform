@@ -335,7 +335,7 @@
  "ws_sf_r1": "A scam or fraud",
  "ws_sf_r2": "A harmful or illegal shop, listing or message",
  "ws_sf_r3": "An account pretending to be someone else",
- "ws_sf_r4": "An advert that breaks the rules",
+ "ws_sf_r4": "An ad that breaks the rules",
  "ws_sf_report": "Report a problem",
  "ws_sf_checked": "Every report gets a case number and is checked by a person.",
  "ws_sf_emergency": "In an emergency, contact your local emergency services first.",
@@ -344,7 +344,7 @@
  "seo_title_www-support": "LynkSupport: help with LynkOmni",
  "seo_desc_www-support": "Get help with LynkOmni in your own language: answers, the assistant, and a team that replies with a case number.",
  "seo_title_www-safety": "LynkSafety: report a problem on LynkOmni",
- "seo_desc_www-safety": "Report a scam, a harmful shop or message, a fake account or an advert. Every report is checked by a person.",
+ "seo_desc_www-safety": "Report a scam, a harmful shop or message, a fake account or an ad. Every report is checked by a person.",
  "ws_tr_nav": "Security & Trust",
  "ws_tr_sec": "Security",
  "ws_tr_how": "How your account is protected",
@@ -1223,5 +1223,6 @@
  "ws_mv_roads": "Main roads and large towns",
  "ws_mv_traffic": "Live traffic",
  "seo_title_www-map-coverage": "What the map covers",
- "seo_desc_www-map-coverage": "See what is ready in your country."
+ "seo_desc_www-map-coverage": "See what is ready in your country.",
+ "ws_ck_menu_recent": "Whether menus show what you opened recently"
 }

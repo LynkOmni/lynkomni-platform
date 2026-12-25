@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "662e01fcacd438a7e9fc1fb1828ee174916d4ff2fb6dbb520b0efa1b5a442b7f",
+ "source_sha256": "85b961726058f7114f3215baa7da0cb309fdbcd6daecaf078ec6fbe1d14aef04",
  "texts": {
   "mtp_agree": "Mo gbà",
   "mtp_agree_1": "Nígbà tí ẹ bá wà lẹ́nu iṣẹ́ nìkan.",
@@ -46,6 +46,23 @@
   "mtp_still": "Ó dúró",
   "mtp_stop": "Dáwọ́ pínpín dúró",
   "mtp_why_shift": "Ẹ kò sí lẹ́nu iṣẹ́. A kò tọ́jú nǹkan kan.",
-  "title": "Fóònù ìtọpinpin LynkMotion"
+  "title": "Fóònù ìtọpinpin LynkMotion",
+  "mtp_dev_off": "A ti pa ibi tí o wà lórí fóònù yìí. Oní nǹkan tàbí alábòójútó lè tan án.",
+  "mtp_open_only": "Fóònù ń pín ibi tí o wà nígbà tí ojú ìwé yìí bá ṣí nìkan. Láti pín in jálẹ̀ iṣẹ́ rẹ, gba ibi láàyè nígbà gbogbo nínú ètò fóònù.",
+  "mtp_refused": "Fóònù kò gba ibi láàyè fún ojú ìwé yìí. Gbà á láàyè nínú ètò fóònù.",
+  "mtp_te_ask": "{shop} ní kí ẹ lọ sí {place} pẹ̀lú {name}.",
+  "mtp_te_back": "Mo ti padà",
+  "mtp_te_by": "Ẹ sọ pé ara yín dá ṣáájú {time}",
+  "mtp_te_done": "Ẹ ti padà. Àwọn alábòójútó lè rí i.",
+  "mtp_te_due": "Àkókò tó láti sọ pé ara yín dá.",
+  "mtp_te_eg": "Ibùdó ìdìbò 12",
+  "mtp_te_fine": "Ara mi dá",
+  "mtp_te_late": "Kò sẹ́ni tó gbọ́ ìròyìn yín láti {time}. A ti sọ fún àwọn alábòójútó.",
+  "mtp_te_longer": "Iṣẹ́ ṣì wà níbí: wákàtí kan sí i",
+  "mtp_te_out": "Ẹ wà níta: {place}",
+  "mtp_te_rule": "Ẹ máa ń sọ ní àkókò tí a dá pé ara yín dá. Àkókò nìkan ni a ń pa mọ́, kì í ṣe ibi tí ẹ wà láé.",
+  "mtp_te_said": "Ẹ sọ pé ara yín dá ní {time}.",
+  "mtp_te_wait": "Kò sí íńtánẹ́ẹ̀tì: èsì yín á lọ ní kété tí ìsopọ̀ bá wà, pẹ̀lú àkókò tí ẹ tẹ̀ ẹ́.",
+  "mtp_te_yes": "Bẹ́ẹ̀ ni, màá lọ"
  }
 }

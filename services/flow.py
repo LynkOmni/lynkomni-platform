@@ -194,6 +194,8 @@ class Flow:
         past = sum(s.runs_on_day(subject, automation_id, t - k * DAY) for k in range(1, u["history_days"] + 1))
         usual = past / u["history_days"]
         if today > u["factor"] * max(usual, 1):
+            if REGISTER[automation_id].get("never_pause"):            # a person's safety rests on it: the owner is told, and it goes on
+                s._tell_once(subject, f"unusual|{automation_id}|{int(t // DAY)}", "automation_unusual", automation_id, {"today": today, "usual_per_day": int(usual)}); return
             s.db.execute("insert or ignore into flow_paused values(?,?,?,?)", (subject, automation_id, "unusual", t)); s.db.commit()
             s._tell_once(subject, f"unusual|{automation_id}|{int(t // DAY)}", "automation_unusual", automation_id, {"today": today, "usual_per_day": int(usual)})
     def paused(s, subject):

@@ -16,6 +16,15 @@ export function gvAnswerHtml(a: GtAnswer, t: GvT, money: (n: number) => string):
   const say = t(a.answer === "stop" ? "ga_no" : "ga_look");
   return alertNoteHtml(t, a.answer === "stop" || !why ? { word: "please_check", text: say, ...(why ? { how: why } : {}) } : { word: "please_check", text: why, how: say });
 }
+/** What a lane's sign says: the word, its shape and its tone. The sign over the lane and the control room say it alike. */
+export function gvSign(sign: "closed" | "go" | "full" | "pay" | "welcome" | "wait", x: { due: number; urgent: boolean; dir: "in" | "out" }, t: GvT, money: (n: number) => string): { word: string; icon: string; tone: "calm" | "go" | "stop" | "wait" } {
+  if (x.urgent) return { word: t("ga_s_clear"), icon: "ui-warning", tone: "stop" };
+  if (sign === "go") return { word: t("ga_s_go"), icon: "ui-go-straight", tone: "go" };
+  if (sign === "pay") return { word: t("ga_s_pay", { amount: money(x.due) }), icon: "ui-float", tone: "calm" };
+  if (sign === "wait") return { word: t("ga_s_wait"), icon: "ui-clock", tone: "wait" };
+  if (sign === "full" || sign === "closed") return { word: t(sign === "full" ? "ga_s_full" : "ppl_counter_closed"), icon: "ui-close", tone: "stop" };
+  return { word: t(x.dir === "in" ? "welcome" : "thanks"), icon: "ui-go-straight", tone: "calm" };
+}
 /** The same amount as it is typed back into the box. */
 export function gvTyped(minor: number, decimals: number): string { const s = String(minor).padStart(decimals + 1, "0"); return decimals ? `${s.slice(0, -decimals)}.${s.slice(-decimals)}` : s; }
 /** The notes a driver is likely to hand over: the exact amount, then the next round amounts above it. */

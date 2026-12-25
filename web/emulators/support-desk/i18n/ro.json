@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "3f93d2e85becd44f4dd1506acefa4726fa1115abcb08fa24ca236b6a9a66559f",
+ "source_sha256": "971b0db05a574f13bbf5d892d42d744b21664e09ec7cd4a75883051a512586d2",
  "texts": {
   "adk_asks": "Agentul de publicitate cere o nouă verificare",
   "adk_back": "Afișeaz-o din nou",
@@ -67,6 +67,10 @@
   "sud_first": "Primul răspuns",
   "sud_first_person": "Rezolvate de prima persoană",
   "sud_first_team": "Rezolvate de prima echipă",
+  "sud_fr": "Probleme noi sau schimbate",
+  "sud_fr_give": "Dă-l echipei",
+  "sud_fr_rule": "Un răspuns bun de exercițiu și primiți aceste tichete.",
+  "sud_fr_write": "scrieți un tichet de exemplu",
   "sud_goal": "Obiectiv: {n}",
   "sud_good": "Bine",
   "sud_h_back": "Înapoi la rând",
@@ -297,10 +301,6 @@
   "sup_st_part": "O parte nu funcționează",
   "sup_st_question": "Doar o întrebare",
   "sup_st_trouble": "Funcționează cu probleme",
-  "title": "Asistență",
-  "sud_fr": "Probleme noi sau schimbate",
-  "sud_fr_give": "Dă-l echipei",
-  "sud_fr_rule": "Un răspuns bun de exercițiu și primiți aceste tichete.",
-  "sud_fr_write": "scrieți un tichet de exemplu"
+  "title": "Asistență"
  }
 }

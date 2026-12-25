@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "4988c80eccd7e91cf1f4fe630283f1a1adfa16edd9fd89ca640b83b448e2f12c",
+ "source_sha256": "fb57c7c84e8ba4f68168c5d99bd20824cdd69862f17e88a74f0fe2b580d67006",
  "texts": {
   "ah_a": "Dengan sendirinya: hanya perkara kecil yang tidak memudaratkan.",
   "ah_b": "Selepas anda menekan {confirm}: perubahan pada kerja anda.",
@@ -96,9 +96,6 @@
   "hp_a_names_b1": "Carian berfungsi dengan nama dan perkataan mudah. Anda boleh memilih dalam akaun untuk melihat perkataan mudah dahulu.",
   "hp_a_names_s": "Setiap nama Lynk dipaparkan dengan perkataan mudah yang menyatakan fungsinya.",
   "hp_a_names_t": "Apakah maksud nama Lynk?",
-  "hp_a_notify_none_b1": "Pelayar ini tidak boleh menunjukkan pemberitahuan. LynkOmni menggunakan loceng, e-mel, nombor pada tab dan bunyi selagi halaman terbuka.",
-  "hp_a_notify_none_s": "Tiada apa yang sampai? Lihat pemberitahuan, mod fokus dan penjimatan bateri dalam tetapan peranti.",
-  "hp_a_notify_none_t": "Adakah pemberitahuan sampai ke peranti ini?",
   "hp_a_offline_b1": "Jualan tidak pernah disekat, dan wang tunai sentiasa diterima di tempat bayaran dibuat secara bersemuka. Pembayaran elektronik hanya dikira apabila pembekal mengesahkannya.",
   "hp_a_offline_s": "Ya. Jualan disimpan dengan selamat pada peranti dan dihantar sebaik sahaja sambungan kembali.",
   "hp_a_offline_t": "Bolehkah saya terus menjual tanpa internet?",
@@ -117,9 +114,6 @@
   "hp_a_safer_betting_b1": "Pertaruhan bukan cara untuk mencari wang atau membayar hutang. Jangan bertaruh untuk mendapatkan semula apa yang hilang. Pertaruhan hanya untuk orang dewasa. Minta kedai pertaruhan menetapkan had atau menghentikan anda buat sementara.",
   "hp_a_safer_betting_s": "Tetapkan sebelum bermula berapa banyak wang dan masa yang anda sanggup hilang, dan berhenti apabila mencapainya.",
   "hp_a_safer_betting_t": "Bagaimana mengawal pertaruhan?",
-  "hp_a_sounds_choose_b1": "Apabila LynkOmni ditutup, pelayar memainkan bunyi standard peranti. Bunyi anda sendiri dimainkan selagi LynkOmni terbuka.",
-  "hp_a_sounds_choose_s": "LynkOmni menggunakan bunyi peranti ini sendiri. Pilih bunyi untuk setiap kumpulan dan ubah mengikut kehendak anda. Bunyi anda kekal pada peranti ini.",
-  "hp_a_sounds_choose_t": "Pilih bunyi anda",
   "hp_a_staff_pin_b1": "Pemilik atau seorang pengurus menetapkannya semula pada peranti. Tiada sesiapa menetapkan semula PIN sendiri.",
   "hp_a_staff_pin_s": "Selepas beberapa cubaan salah, PIN kakitangan menunggu dan kemudian dikunci. Tiada data dipadam daripada peranti.",
   "hp_a_staff_pin_t": "PIN kakitangan dikunci. Apa seterusnya?",
@@ -235,6 +229,12 @@
   "hp_thanks": "Terima kasih. Jawapan anda dikira sekali.",
   "hp_why": "Apa yang tidak kena?",
   "hp_yes": "Ya",
-  "title": "Halaman bantuan"
+  "title": "Halaman bantuan",
+  "hp_a_notify_none_b1": "Pelayar ini tidak boleh menunjukkan pemberitahuan. LynkOmni menggunakan loceng, e-mel, nombor pada tab dan bunyi selagi halaman terbuka.",
+  "hp_a_notify_none_s": "Tiada apa yang sampai? Lihat pemberitahuan, mod fokus dan penjimatan bateri dalam tetapan peranti.",
+  "hp_a_notify_none_t": "Adakah pemberitahuan sampai ke peranti ini?",
+  "hp_a_sounds_choose_b1": "Apabila LynkOmni ditutup, pelayar memainkan bunyi standard peranti. Bunyi anda sendiri dimainkan selagi LynkOmni terbuka.",
+  "hp_a_sounds_choose_s": "LynkOmni menggunakan bunyi peranti ini sendiri. Pilih bunyi untuk setiap kumpulan dan ubah mengikut kehendak anda. Bunyi anda kekal pada peranti ini.",
+  "hp_a_sounds_choose_t": "Pilih bunyi anda"
  }
 }

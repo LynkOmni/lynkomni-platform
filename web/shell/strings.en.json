@@ -399,8 +399,6 @@
  "ntf_act_open": "Open",
  "ntf_act_snooze": "Remind me later",
  "ntf_act_this_was_not_me": "This was not me",
- "ntf_al_please_check": "Please check",
- "ntf_al_sos": "SOS",
  "ntf_all": "All",
  "ntf_area_account": "Account",
  "ntf_area_devices": "Devices",
@@ -1573,5 +1571,17 @@
  "ctr_g_devices": "Devices",
  "ctr_g_things": "Products",
  "emk_em_gate_lane_booth": "Lane booth app",
- "emk_em_gate_guard": "Gate guard app"
+ "emk_em_gate_guard": "Gate guard app",
+ "bd_me": "Profile picture",
+ "bd_me_x": "Move it left or right",
+ "bd_me_y": "Move it up or down",
+ "bd_me_see": "Who can see it",
+ "bd_me_nobody": "Nobody",
+ "bd_me_note": "Everyone else sees a plain picture instead.",
+ "bd_me_wait": "Nobody else sees it until the safety check is done.",
+ "ntf_al_please_check": "Please check",
+ "ntf_al_sos": "SOS",
+ "emk_em_gate_kiosk": "Parking pay kiosk",
+ "emk_em_gate_sign": "Lane sign",
+ "emk_em_school_staff_phone": "School staff app"
 }

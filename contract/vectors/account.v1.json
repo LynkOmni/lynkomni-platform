@@ -79,7 +79,11 @@
    "passes",
    "checks",
    "votes",
-   "learning"
+   "learning",
+   "shopping",
+   "cards",
+   "names",
+   "ideas"
   ]
  },
  "recovery": [

@@ -61,6 +61,7 @@ type Apis struct {
 	Analytics   AnalyticsAPI
 	Growth      GrowthAPI
 	Chat        ChatAPI
+	Support     SupportAPI
 	Payments    PaymentsAPI
 	Recovery    RecoveryAPI
 	Checkout    CheckoutAPI
@@ -140,6 +141,10 @@ type ChatAPI struct {
 	Queues        Records
 	Statuses      Records
 	Notices       Records
+}
+type SupportAPI struct {
+	Tickets  Records
+	Articles Records
 }
 type PaymentsAPI struct {
 	Payments Records
@@ -313,6 +318,7 @@ func apis(c *Client) Apis {
 		Analytics:   AnalyticsAPI{Reports: r("analytics", "reports", "r"), Exports: r("analytics", "exports", "lg")},
 		Growth:      GrowthAPI{Campaigns: r("growth", "campaigns", "lg"), Audiences: r("growth", "audiences", "lg")},
 		Chat:        ChatAPI{Conversations: r("chat", "conversations", "lgmc"), Messages: r("chat", "messages", "m"), Queues: r("chat", "queues", "lg"), Statuses: r("chat", "statuses", "lgm"), Notices: r("chat", "notices", "m")},
+		Support:     SupportAPI{Tickets: r("support", "tickets", "lgmc"), Articles: r("support", "articles", "lgmc")},
 		Payments:    PaymentsAPI{Payments: r("payments", "payments", "lgmc"), Refunds: r("payments", "refunds", "mc")},
 		Recovery:    RecoveryAPI{Retries: r("recovery", "retries", "lgmc")},
 		Checkout:    CheckoutAPI{Paylinks: r("checkout", "paylinks", "lgmc")},

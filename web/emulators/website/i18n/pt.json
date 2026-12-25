@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "c1603f1275a506a8dc398764974abf85508a44efb9d1591c143556f81ce2f125",
+ "source_sha256": "052480e3402141f2973edf2b4abfb448508d9b73879cf17c1653131edda7bae2",
  "texts": {
   "seo_desc_www-about": "A LynkOmni ajuda-o a gerir o seu negócio, o seu dinheiro e a sua vida, tudo numa só aplicação, com ou sem ligação. Criada pelo CruxOmni Group.",
   "seo_desc_www-about-facts": "Cada número desta página vem dos nossos próprios registos. Pode citar esta página.",
@@ -316,7 +316,6 @@
   "ws_ck_clear": "Limpar minhas configurações",
   "ws_ck_clear_keeps": "Sua entrada, o que você digitou sem enviar e os registros à espera de envio continuam.",
   "ws_ck_cleared": "Configurações limpas neste dispositivo: {n}.",
-  "ws_ck_coming": "O que vem a seguir, para tocar sem internet",
   "ws_ck_device_only": "Só neste dispositivo",
   "ws_ck_draft": "Guarda o que você digitou e ainda não enviou",
   "ws_ck_easy_reading": "Se a ajuda aparece uma frase de cada vez",
@@ -340,6 +339,7 @@
   "ws_ck_map_areas": "As áreas do mapa que você salvou para quando não houver internet",
   "ws_ck_map_mine": "Seus próprios lugares e listas no mapa",
   "ws_ck_menu_pins": "Os itens que fixou nos menus longos",
+  "ws_ck_menu_recent": "Se os menus mostram o que abriu recentemente",
   "ws_ck_menu_seen": "Se fechou o aviso dos menus em ordem alfabética e os seus pontos",
   "ws_ck_names_brackets": "Se as palavras simples ficam ao lado dos nomes de produto",
   "ws_ck_names_device": "A mesma escolha, definida pelo dono para um dispositivo da empresa",
@@ -356,7 +356,6 @@
   "ws_ck_never_third_party_cookies": "Nenhum cookie de outras empresas",
   "ws_ck_never_tracking_pixels": "Nenhum pixel de rastreamento",
   "ws_ck_none_optional": "A LynkOmni não guarda nada opcional hoje.",
-  "ws_ck_notice_choices": "Quanto pode chegar até si, as suas horas de silêncio e o que respondeu com Agora não",
   "ws_ck_place_cache": "Arquivos do app",
   "ws_ck_place_cookie": "Um cookie pequeno",
   "ws_ck_place_indexed_db": "Base de dados sem internet",
@@ -366,8 +365,6 @@
   "ws_ck_saved_posts": "Artigos do LynkBlog que guardou para ler offline",
   "ws_ck_signin": "Mantém você conectado neste dispositivo",
   "ws_ck_site_choices": "O seu país, idioma e modo leve",
-  "ws_ck_sound_files": "Os sons que escolheu ou gravou para as suas notificações",
-  "ws_ck_sound_picks": "Que som toca cada grupo de notificações",
   "ws_ck_sounds": "Suas escolhas de som e vibração",
   "ws_ck_synced": "Também na sua conta, em cada dispositivo onde você entrar",
   "ws_ck_title": "Os cookies e o que guardamos no seu dispositivo",
@@ -1230,6 +1227,10 @@
   "ws_wo_title": "Equipamento que funciona com LynkOmni",
   "ws_wo_used": "Usado por",
   "ws_year": "{price} por ano",
-  "ws_yearly": "Anual"
+  "ws_yearly": "Anual",
+  "ws_ck_coming": "O que vem a seguir, para tocar sem internet",
+  "ws_ck_notice_choices": "Quanto pode chegar até si, as suas horas de silêncio e o que respondeu com Agora não",
+  "ws_ck_sound_files": "Os sons que escolheu ou gravou para as suas notificações",
+  "ws_ck_sound_picks": "Que som toca cada grupo de notificações"
  }
 }

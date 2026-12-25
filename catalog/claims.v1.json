@@ -1039,6 +1039,9 @@
    ],
    "pf_map_many_stops": [
     "map_stop_order"
+   ],
+   "pf_extra_1000_conversations_cents": [
+    "price_list"
    ]
   },
   "web/nameinfo": {

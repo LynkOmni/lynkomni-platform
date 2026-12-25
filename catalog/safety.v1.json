@@ -219,13 +219,13 @@
  "places": [
   {"thing": "email", "where": "the safety page", "section": "6", "file": "web/emulators/safety-page/app.ts", "built": true},
   {"thing": "page", "where": "the safety page", "section": "6", "file": "web/emulators/safety-page/app.ts", "built": true},
-  {"thing": "advert", "where": "every advert (the shared slot's Report this ad)", "section": "7", "file": "", "built": false},
+  {"thing": "advert", "where": "every ad (the shared slot's Report this ad)", "section": "7", "file": "", "built": false},
   {"thing": "message", "where": "a conversation with a business", "section": "7", "file": "", "built": false},
   {"thing": "offer", "where": "a shop's offer and LynkMarket", "section": "7", "file": "", "built": false},
   {"thing": "shop", "where": "a shop's page", "section": "7", "file": "", "built": false},
   {"thing": "review", "where": "reviews on a shop, offer or booking page", "section": "7", "file": "", "built": false},
   {"thing": "profile", "where": "a person's or business's public profile", "section": "7", "file": "", "built": false},
-  {"thing": "job", "where": "a job advert", "section": "8B", "file": "", "built": false},
-  {"thing": "property", "where": "a property advert", "section": "9B", "file": "", "built": false}
+  {"thing": "job", "where": "a job ad", "section": "8B", "file": "", "built": false},
+  {"thing": "property", "where": "a property ad", "section": "9B", "file": "", "built": false}
  ]
 }

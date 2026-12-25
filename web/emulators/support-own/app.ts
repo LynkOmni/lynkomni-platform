@@ -1,4 +1,4 @@
-/** LynkSupport as a business's own help desk (SUPPORT, 2026-12-25): app.lynkomni.com/support on the owner's phone. Your look, the plan and
+/** LynkSupport as a business's own help desk (SUPPORT, 2026-12-25): app.lynkomni.com/support-desk on the owner's phone. Your look, the plan and
  *  the page customers see come from the working engine (ts/src/supportplan.ts) and are drawn only by ts/src/supportownview.ts. */
 import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
 import type { UserState } from "../../../ts/src/pos.js";
@@ -33,7 +33,7 @@ let V = newSowState("free", { brand: "main", name: "Kivu Fresh Market", colour: 
 
 function page(): string {
   V.online = S.online; const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96), num = new Intl.NumberFormat(C.locale());
-  return `<div class="urlbar">${icon("ui-lock")}<span class="u">app.lynkomni.com/support</span></div><div class="tbody">
+  return `<div class="urlbar">${icon("ui-lock")}<span class="u">app.lynkomni.com/support-desk</span></div><div class="tbody">
     <div class="thead">${logo}</div><h1>${esc(t("sow_heading"))}</h1>
     <div class="twait" data-wait-area data-shape="form">${supportOwnHtml({ t, esc, lang: W.htmlLang(), num: (n) => num.format(n) }, V)}</div>${appShortFooter(C)}</div>`;
 }
@@ -42,7 +42,7 @@ function draw(): void {
   el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = page();
   const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);   // TURN UPDATE 76.8
   applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
-  const a = document.getElementById("address"); if (a) a.textContent = "app.lynkomni.com/support";
+  const a = document.getElementById("address"); if (a) a.textContent = "app.lynkomni.com/support-desk";
   const again = el.querySelector(".tbody"); if (again) again.scrollTop = top;
   wireNotices(el); wireEmails(el, { t, onEmail: (_id, v) => { V.ask.email = v; } });
   pageWaiting(WAIT, S, el, t, draw);                                               // PLACEHOLDER UPDATE 83

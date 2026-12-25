@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "5ff0c3bff5af7bfe00c1d1a17c2e02b7bb7c545e39adbaf9e27c358c432c86e2",
+ "source_sha256": "ac086b2677fed909a2af5657b5bad189b10043ab89a49f418093d23a03732748",
  "texts": {
   "nma_academy": "Creați și urmați cursuri, cu lecții și certificate.",
   "nma_acc": "Țineți în ordine contabilitatea, cheltuielile și rapoartele.",
@@ -64,7 +64,7 @@
   "nma_status": "Vedeți dacă fiecare serviciu funcționează normal.",
   "nma_stock": "Știți ce aveți, ce se vinde și ce să recomandați.",
   "nma_suite": "Fiecare serviciu de bază într-un singur plan, la un singur preț.",
-  "nma_support": "Primiți ajutor de la echipa de asistență LynkOmni.",
+  "nma_support": "Primiți ajutor de la LynkOmni sau conduceți un serviciu de asistență pentru clienții dumneavoastră.",
   "nma_survey": "Puneți întrebări și strângeți răspunsuri sincere, online sau offline.",
   "nma_trace": "Urmăriți fiecare comandă, livrare și cerere pas cu pas.",
   "nma_vcard": "Carduri pentru cheltuieli, emise de un partener autorizat.",

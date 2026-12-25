@@ -18,7 +18,7 @@ import { outLinkHtml, wireOutLinks } from "../../../ts/src/outlink.js";
 import { markFor } from "../../../ts/src/brand.js";
 import { LANGUAGE_FOLDERS, SITE_ORIGIN, addressIn, deviceHere, docsFrameHtml, link, pageFacts, productDemoHtml, shapeOf, siteHeaderHtml, sitePageHtml, titleOf } from "../../../ts/src/site.js";
 import type { SiteReal, DemoDevice, SiteData, SiteDevice, SiteLook } from "../../../ts/src/site.js";
-import { DemoVote } from "../../../ts/src/votedemo.js";
+import type { DemoVote } from "../../../ts/src/votedemo.js";
 import { LiveBlog } from "../../../ts/src/bloglive.js";
 import type { InstallHost, installCardHtml as installCardT, installedHtml as installedT, switchCardHtml as switchCardT } from "../../../ts/src/noticeinstall.js";
 import { qrSvg } from "../../../ts/src/qr.js";
@@ -59,7 +59,7 @@ const installCard = (): string => {
   if (APP.installed) return late<typeof installedT>("installedHtml")(t);
   const o = NOTE.installNow(why, APP.canInstall, { opened: true }); return o ? late<typeof installCardT>("installCardHtml")(NOTE, o, t, { qr: o.way === "qr" ? qrSvg("https://lynkomni.com/download", t("nx_i_qr"), esc) : "" }) : "";
 };
-const PRACTICE = new DemoVote();                                            // the demo vote: worked out on this device, never kept or sent
+const PRACTICE: DemoVote = madeLater((): DemoVote => new (late<typeof DemoVote>("DemoVote"))());                           // the demo vote: worked out on this device, never kept or sent
 const DEVICES_ORDER: DemoDevice[] = ["phone", "tablet", "computer"];
 /** The full-screen copy of this page (web/emulators/dist/full/lynkomni-website.html, written by web/build.mjs): the website fills the browser it is opened in,
  *  phone or computer, with no frame or panel, and follows that browser's light or dark setting. */
@@ -96,7 +96,7 @@ const chatLook = (): ChatLook => ({ t, icon: (id, cls) => icon(id, cls), chip: (
 const look = (): SiteLook => { const L = lookNow(); L.chat = { button: siteChatButton(CB, L, CHAT), panel: siteChatPanel(CB, L, chatLook(), CHAT, S.online) }; return L; };
 const lookNow = (): SiteLook => ({ t, set: { open: SET.open, langs: SET.open ? W.options("", "").replace(/<option value="xx(-rtl)?">[^<]*<\/option>/g, "") : "", countries: SET.open ? C.options(t("sample_country")) : "", choice: SET.choice, state: light(), install: APP.canInstall, card: S.path === "/download" ? installCard() : "", installed: APP.installed, ready: APP.ready, missing: SET.missing }, lang: S.lang, dark: S.dark, country: C.pack().code, locale: C.locale(), icon, menu: S.menu, notified: S.notified,
   logo: brandMark(DATA.brand.places, "web-header", S.dark, "ws-brand", 120), emblem: markFor(DATA.brand.places, "web-showcase", S.dark, 96).svg,
-  demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group, need: S.need, ask: S.ask, ad: AD, real: REAL, track: S.track, dev: S.dev, vote: PRACTICE.view, tool: TOOL, tpl: TPLS, currency: C.pack().currency, countryName: C.pack().name, compare: S.compare, yearly: S.yearly, yearlyMonths: DATA.site.yearlyMonths, cleared: S.cleared });
+  demo: { device: S.device, offline: S.offline, trying: S.trying }, calcTier: S.calc, group: S.group, need: S.need, ask: S.ask, ad: AD, real: REAL, track: S.track, dev: S.dev, ...(lateReady() ? { vote: PRACTICE.view } : {}), tool: TOOL, tpl: TPLS, currency: C.pack().currency, countryName: C.pack().name, compare: S.compare, yearly: S.yearly, yearlyMonths: DATA.site.yearlyMonths, cleared: S.cleared });
 /** LynkBlog (catalog/blog.v1.json): the blog with its two sample posts, published through the engine from the English words, and the
  *  reader's own choices on its pages. */
 const EN = (k: string): string => W.english(k);
@@ -131,7 +131,8 @@ function footer(): string {
 /** LynkDoc (/developers/docs, its pages and /developers/api/(api)): drawn by ts/src/docsview.ts from the same registers as the APIs. */
 // LynkDoc is this page's later part: nobody waits for it, or downloads it, before opening one of its pages.
 const DOCS = madeLater(() => new (late<typeof DocsView>("DocsView"))()), docsAt = (p: string): string | null => (lateReady() ? late<typeof docAtT>("docAt")(p) : null);
-const docsDue = (p: string): boolean => p.startsWith("/developers/") && !lateReady(); let docsSince = 0;
+// So is the practice vote with its security code: two pages use it, and nobody else downloads it.
+const docsDue = (p: string): boolean => (p.startsWith("/developers/") || p === "/voting/demo" || p === "/voting/verify") && !lateReady(); let docsSince = 0;
 /** One of its pages opened before the part is here: a page published ahead stays as it is, otherwise its outline shows and the page follows by itself. */
 function docsWait(el: HTMLElement): string | null {
   if (!docsSince) { docsSince = Date.now(); whenLate(draw); }

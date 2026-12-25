@@ -52,3 +52,4 @@
 .tscreen .trib { min-block-size: var(--touch-target); padding: 8px 16px; border-radius: var(--radius-control); cursor: pointer; }
 .tscreen .row > .inline { flex-direction: row; align-items: flex-end; flex: 1 1 260px; }
 .tscreen .inline .ph-count { display: none; }   /* a box and the button beside it stand on one line */
+.tscreen .tri .ic { inline-size: 16px; block-size: 16px; margin-inline-end: 4px; }

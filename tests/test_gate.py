@@ -57,7 +57,7 @@ class Gate(unittest.TestCase):
         self.assertIsNone(G.plate_code("k", " - "))
 
     def test_no_country_or_currency_in_the_engines(self):
-        for f in ("gate", "gatelive", "gateflowlive", "gateplacelive"):
+        for f in ("gate", "gatelive", "gateflowlive", "gateplacelive", "gatedesklive", "gateroadlive", "gatespotslive"):
             with open(os.path.join(ROOT, "ts", "src", f + ".ts"), encoding="utf-8") as h:
                 src = h.read()
             self.assertIsNone(re.search(r'"(USD|EUR|XAF|RWF|NGN|KES)"', src), f)

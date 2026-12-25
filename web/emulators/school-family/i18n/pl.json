@@ -1,0 +1,31 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "pl",
+ "native": "Polski",
+ "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "texts": {
+  "fam_absent": "Dziś wpisano nieobecność: {name}.",
+  "fam_absent_how": "Zadzwoń do szkoły, jeśli to pomyłka.",
+  "fam_agree": "Na co wyrażono zgodę",
+  "fam_best": "Najlepszy przedmiot: {subject}",
+  "fam_down": "{subject}: w dół o {share}",
+  "fam_eve": "Dzień przed egzaminem",
+  "fam_fetch": "Kto może odebrać: {name}",
+  "fam_grow": "Najwięcej miejsca na rozwój: {subject}",
+  "fam_no_card": "Nie ma jeszcze świadectwa do obejrzenia.",
+  "fam_no_exams": "Nie zaplanowano egzaminów.",
+  "fam_no_place": "Szkoła nigdy nie pokazuje, gdzie jest dziecko.",
+  "fam_nothing": "Nie ma tu nic do pokazania.",
+  "fam_pay_wait": "Czekamy na dostawcę płatności. Wpłata liczy się po jego potwierdzeniu.",
+  "fam_plan": "Plan nauki",
+  "fam_plan_note": "Propozycja na podstawie dni egzaminów i dotychczasowych ocen. Przesuwaj dni, jak chcesz.",
+  "fam_rest": "Dni bez nauki",
+  "fam_sample": "Przykładowa rodzina. Nic tu nie jest prawdziwe.",
+  "fam_stop": "Wycofaj",
+  "fam_title": "Moje dzieci w szkole",
+  "fam_up": "{subject}: w górę o {share}",
+  "fam_yes": "Zgadzam się"
+ }
+}

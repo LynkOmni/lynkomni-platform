@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "126a34be9ceca9fda293e88f201616db5aa6372c4ed8b3e58487d5806ef088c3",
+ "source_sha256": "621c95484b3754e194accb921e3ef8242a343e00d2a2a0a26053493480baa0d8",
  "texts": {
   "fk_anon": "Fără numele meu",
   "fk_back": "Înapoi la ideea mea",
@@ -88,6 +88,24 @@
   "fk_votes": "Voturi: {n}",
   "fk_what": "Despre ce este vorba?",
   "fk_wrong": "Ceva nu merge?",
-  "fk_wrong_note": "O defecțiune deschide un caz de asistență, ca să nu se piardă niciodată printre idei. O problemă de siguranță merge într-un raport de siguranță."
+  "fk_wrong_note": "O defecțiune deschide un caz de asistență, ca să nu se piardă niciodată printre idei. O problemă de siguranță merge într-un raport de siguranță.",
+  "fk_early": "Noutăți mai devreme",
+  "fk_early_note": "Unele noutăți ajung la dumneavoastră înaintea celorlalți și ne spuneți ce să corectăm. Vă puteți opri oricând.",
+  "fk_early_on": "Vreau să încerc primul noutățile",
+  "fk_leave_cost": "Costă prea mult",
+  "fk_leave_missing": "Lipsește ceva de care am nevoie",
+  "fk_leave_not_needed": "Nu mai am nevoie",
+  "fk_leave_note": "Răspunsul nu întârzie niciodată închiderea.",
+  "fk_leave_other": "Alt motiv",
+  "fk_leave_q": "De ce plecați? (opțional)",
+  "fk_leave_something_else": "Folosesc altceva",
+  "fk_leave_thanks": "Mulțumim. Personalul LynkOmni vede doar un total, niciodată cine a răspuns.",
+  "fk_menus": "Meniuri",
+  "fk_menus_note": "Elementele fixate și această alegere vă urmează pe fiecare dispozitiv.",
+  "fk_menus_recent": "Arată ce am deschis recent",
+  "fk_my_none": "Nu ați trimis încă nicio idee.",
+  "fk_my_ratings": "Evaluările mele",
+  "fk_my_sure": "Ștergeți ideea definitiv",
+  "fk_my_unrated": "Nu ați evaluat încă niciun serviciu."
  }
 }

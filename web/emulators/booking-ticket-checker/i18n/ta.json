@@ -1,0 +1,12 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ta",
+ "native": "தமிழ்",
+ "source_sha256": "738a11746aaa456645652bfbae0b671b99163aa0264656de161c5dd793494ae0",
+ "texts": {
+  "role_staff": "பணியாளர்",
+  "title": "LynkBooking டிக்கெட் சரிபார்ப்பு"
+ }
+}

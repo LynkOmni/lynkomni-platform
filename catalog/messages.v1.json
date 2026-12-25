@@ -4182,6 +4182,46 @@
    "lock_screen": "neutral",
    "actions": [],
    "build_section": 11
+  },
+  {
+   "id": "booking_price_fell",
+   "area": "bookings",
+   "trigger": "BookingPriceFell",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "low",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 8,
+   "note": "A followed price reached the amount the person set: told once, with the full price; nothing is booked (price-alert)"
+  },
+  {
+   "id": "booking_trip_changed",
+   "area": "bookings",
+   "trigger": "BookingDisrupted",
+   "audience": "customer",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "update",
+   "can_turn_off": true,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 8,
+   "note": "A part of the person's journey is late or cancelled: which bookings it breaks and the other times that are free; the person chooses (disruption-rebook)"
   }
  ],
  "system": {

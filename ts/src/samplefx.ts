@@ -19,3 +19,6 @@ export function sampleQuote(fx: string, base: string, den = 10000): number | nul
   const top = b[0] * f[1] * BigInt(den), bottom = f[0] * b[1];
   return Number((top * 2n + bottom) / (bottom * 2n));
 }
+
+/** The same table as a rate between minor units ([to, from], exact up to one millionth), for LynkExchange's sample sellers and rates. */
+export function sampleRate(from: string, to: string, decimals: (cur: string) => number): [number, number] | null { const q = sampleQuote(from, to, 1_000_000); return q ? [q * 10 ** decimals(to), 1_000_000 * 10 ** decimals(from)] : null; }

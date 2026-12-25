@@ -29,6 +29,7 @@ APIS = {
     "analytics": {"reports": "r", "exports": "lg"},
     "growth": {"campaigns": "lg", "audiences": "lg"},
     "chat": {"conversations": "lgmc", "messages": "m", "queues": "lg", "statuses": "lgm", "notices": "m"},
+    "support": {"tickets": "lgmc", "articles": "lgmc"},
     "payments": {"payments": "lgmc", "refunds": "mc"},
     "recovery": {"retries": "lgmc"},
     "checkout": {"paylinks": "lgmc"},

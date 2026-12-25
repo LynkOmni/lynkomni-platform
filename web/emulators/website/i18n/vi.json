@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "c1603f1275a506a8dc398764974abf85508a44efb9d1591c143556f81ce2f125",
+ "source_sha256": "052480e3402141f2973edf2b4abfb448508d9b73879cf17c1653131edda7bae2",
  "texts": {
   "seo_desc_www-about": "LynkOmni giúp bạn điều hành công việc kinh doanh, tiền bạc và cuộc sống, tất cả trong một ứng dụng, trực tuyến hay ngoại tuyến. Do CruxOmni Group phát triển.",
   "seo_desc_www-about-facts": "Mỗi con số trên trang này đều lấy từ hồ sơ của chính chúng tôi. Bạn có thể trích dẫn trang này.",
@@ -316,7 +316,6 @@
   "ws_ck_clear": "Xóa cài đặt của tôi",
   "ws_ck_clear_keeps": "Phiên đăng nhập, nội dung gõ chưa gửi và bản ghi đang chờ gửi vẫn được giữ.",
   "ws_ck_cleared": "Số cài đặt đã xóa trên thiết bị này: {n}.",
-  "ws_ck_coming": "Những gì sắp tới, để reo cả khi không có internet",
   "ws_ck_device_only": "Chỉ trên thiết bị này",
   "ws_ck_draft": "Giữ những gì bạn đã gõ mà chưa gửi",
   "ws_ck_easy_reading": "Trợ giúp có hiện từng câu một hay không",
@@ -340,6 +339,7 @@
   "ws_ck_map_areas": "Các khu vực bản đồ bạn lưu để dùng khi không có internet",
   "ws_ck_map_mine": "Các nơi và danh sách của riêng bạn trên bản đồ",
   "ws_ck_menu_pins": "Những mục bạn đã ghim trong menu dài",
+  "ws_ck_menu_recent": "Trình đơn có hiện những gì bạn vừa mở gần đây hay không",
   "ws_ck_menu_seen": "Bạn đã đóng thông báo menu A đến Z và các dấu chấm của nó chưa",
   "ws_ck_names_brackets": "Từ ngữ đơn giản có ở cạnh tên sản phẩm hay không",
   "ws_ck_names_device": "Cùng lựa chọn đó, do chủ cửa hàng đặt cho thiết bị kinh doanh",
@@ -356,7 +356,6 @@
   "ws_ck_never_third_party_cookies": "Không có cookie của công ty khác",
   "ws_ck_never_tracking_pixels": "Không có điểm ảnh theo dõi",
   "ws_ck_none_optional": "Hôm nay LynkOmni không lưu gì tùy chọn.",
-  "ws_ck_notice_choices": "Bao nhiêu thông báo có thể đến với bạn, giờ yên tĩnh và các câu trả lời Để sau",
   "ws_ck_place_cache": "Tệp của ứng dụng",
   "ws_ck_place_cookie": "Một cookie nhỏ",
   "ws_ck_place_indexed_db": "Cơ sở dữ liệu ngoại tuyến",
@@ -366,8 +365,6 @@
   "ws_ck_saved_posts": "Bài viết LynkBlog bạn đã lưu để đọc ngoại tuyến",
   "ws_ck_signin": "Giữ bạn đăng nhập trên thiết bị này",
   "ws_ck_site_choices": "Quốc gia, ngôn ngữ và chế độ nhẹ của bạn",
-  "ws_ck_sound_files": "Âm thanh bạn đã chọn hoặc ghi cho thông báo của mình",
-  "ws_ck_sound_picks": "Mỗi nhóm thông báo phát âm thanh nào",
   "ws_ck_sounds": "Lựa chọn âm thanh và rung của bạn",
   "ws_ck_synced": "Cũng trong tài khoản, trên mọi thiết bị bạn đăng nhập",
   "ws_ck_title": "Cookie và những gì chúng tôi lưu trên thiết bị của bạn",
@@ -1230,6 +1227,10 @@
   "ws_wo_title": "Thiết bị dùng được với LynkOmni",
   "ws_wo_used": "Được dùng bởi",
   "ws_year": "{price} mỗi năm",
-  "ws_yearly": "Hằng năm"
+  "ws_yearly": "Hằng năm",
+  "ws_ck_coming": "Những gì sắp tới, để reo cả khi không có internet",
+  "ws_ck_notice_choices": "Bao nhiêu thông báo có thể đến với bạn, giờ yên tĩnh và các câu trả lời Để sau",
+  "ws_ck_sound_files": "Âm thanh bạn đã chọn hoặc ghi cho thông báo của mình",
+  "ws_ck_sound_picks": "Mỗi nhóm thông báo phát âm thanh nào"
  }
 }

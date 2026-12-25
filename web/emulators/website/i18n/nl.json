@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "c1603f1275a506a8dc398764974abf85508a44efb9d1591c143556f81ce2f125",
+ "source_sha256": "052480e3402141f2973edf2b4abfb448508d9b73879cf17c1653131edda7bae2",
  "texts": {
   "seo_desc_www-about": "LynkOmni helpt u uw bedrijf, uw geld en uw leven te regelen, allemaal vanuit één app, online of offline. Gemaakt door CruxOmni Group.",
   "seo_desc_www-about-facts": "Elk cijfer op deze pagina komt uit onze eigen gegevens. U mag deze pagina citeren.",
@@ -316,7 +316,6 @@
   "ws_ck_clear": "Mijn instellingen wissen",
   "ws_ck_clear_keeps": "Uw inlog, niet verstuurd typwerk en gegevens die nog verstuurd moeten worden blijven.",
   "ws_ck_cleared": "Instellingen gewist op dit apparaat: {n}.",
-  "ws_ck_coming": "Wat eraan komt, zodat het afgaat zonder internet",
   "ws_ck_device_only": "Alleen op dit apparaat",
   "ws_ck_draft": "Bewaart wat u typte en nog niet verstuurde",
   "ws_ck_easy_reading": "Of de hulp zin voor zin wordt getoond",
@@ -340,6 +339,7 @@
   "ws_ck_map_areas": "De kaartgebieden die u bewaarde voor als er geen internet is",
   "ws_ck_map_mine": "Uw eigen plaatsen en lijsten op de kaart",
   "ws_ck_menu_pins": "Welke items u in lange menu’s hebt vastgezet",
+  "ws_ck_menu_recent": "Of menu's tonen wat u onlangs hebt geopend",
   "ws_ck_menu_seen": "Of u de melding over menu’s van A tot Z en de stippen hebt gesloten",
   "ws_ck_names_brackets": "Of gewone woorden naast productnamen blijven",
   "ws_ck_names_device": "Dezelfde keuze, door de eigenaar ingesteld voor een apparaat van de zaak",
@@ -356,7 +356,6 @@
   "ws_ck_never_third_party_cookies": "Geen cookies van andere bedrijven",
   "ws_ck_never_tracking_pixels": "Geen trackingpixels",
   "ws_ck_none_optional": "LynkOmni bewaart vandaag niets optioneels.",
-  "ws_ck_notice_choices": "Hoeveel u mag bereiken, uw stille tijden en uw antwoorden Niet nu",
   "ws_ck_place_cache": "Bestanden van de app",
   "ws_ck_place_cookie": "Eén kleine cookie",
   "ws_ck_place_indexed_db": "Offline database",
@@ -366,8 +365,6 @@
   "ws_ck_saved_posts": "LynkBlog-berichten die u hebt opgeslagen om offline te lezen",
   "ws_ck_signin": "Houdt u ingelogd op dit apparaat",
   "ws_ck_site_choices": "Uw land, taal en lichte modus",
-  "ws_ck_sound_files": "Geluiden die u voor uw meldingen hebt gekozen of opgenomen",
-  "ws_ck_sound_picks": "Welk geluid elke groep meldingen speelt",
   "ws_ck_sounds": "Uw keuzes voor geluid en trillen",
   "ws_ck_synced": "Ook in uw account, op elk apparaat waarop u inlogt",
   "ws_ck_title": "Cookies en wat we op uw apparaat bewaren",
@@ -1230,6 +1227,10 @@
   "ws_wo_title": "Apparaten die met LynkOmni werken",
   "ws_wo_used": "Gebruikt door",
   "ws_year": "{price} per jaar",
-  "ws_yearly": "Jaarlijks"
+  "ws_yearly": "Jaarlijks",
+  "ws_ck_coming": "Wat eraan komt, zodat het afgaat zonder internet",
+  "ws_ck_notice_choices": "Hoeveel u mag bereiken, uw stille tijden en uw antwoorden Niet nu",
+  "ws_ck_sound_files": "Geluiden die u voor uw meldingen hebt gekozen of opgenomen",
+  "ws_ck_sound_picks": "Welk geluid elke groep meldingen speelt"
  }
 }

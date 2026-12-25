@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "4988c80eccd7e91cf1f4fe630283f1a1adfa16edd9fd89ca640b83b448e2f12c",
+ "source_sha256": "fb57c7c84e8ba4f68168c5d99bd20824cdd69862f17e88a74f0fe2b580d67006",
  "texts": {
   "ah_a": "Magától: csak apróságokat, amelyek semminek sem ártanak.",
   "ah_b": "A(z) {confirm} gomb megnyomása után: változások a munkájában.",
@@ -96,9 +96,6 @@
   "hp_a_names_b1": "A keresés mindkettővel működik. A fiókjában kiválaszthatja, hogy az egyszerű szavakat lássa először.",
   "hp_a_names_s": "Minden Lynk név mellett egy egyszerű szó áll, amely megmondja, mire való.",
   "hp_a_names_t": "Mit jelentenek a Lynk nevek?",
-  "hp_a_notify_none_b1": "Ez a böngésző nem tud értesítést mutatni. A LynkOmni a csengőt, az e-mailt, a lapfülön egy számot és nyitott oldalnál hangot használ.",
-  "hp_a_notify_none_s": "Nem jött semmi? Nézze meg az eszköz beállításaiban az értesítéseket, a fókusz módot és az akkumulátorkímélést.",
-  "hp_a_notify_none_t": "Megérkeznek az értesítések erre az eszközre?",
   "hp_a_offline_b1": "Egy eladás soha nincs letiltva, és a készpénzt mindig elfogadják ott, ahol személyesen fizetnek. Egy elektronikus fizetés csak akkor számít, amikor a szolgáltató megerősíti.",
   "hp_a_offline_s": "Igen. Az eladások biztonságosan az eszközre mentődnek, és elküldésre kerülnek, amint a kapcsolat visszatér.",
   "hp_a_offline_t": "Tudok tovább árulni internet nélkül?",
@@ -117,9 +114,6 @@
   "hp_a_safer_betting_b1": "A fogadás nem pénzkereset és nem adósságtörlesztés. Soha ne fogadjon azért, hogy visszanyerje, amit elveszített. Fogadni csak felnőttek számára szabad. Kérje a fogadóirodát, hogy állítson be Önnek korlátot, vagy egy időre tiltsa ki a fogadásból.",
   "hp_a_safer_betting_s": "Kezdés előtt döntse el, mennyi pénzt és időt engedhet meg magának elveszíteni, és álljon meg, ha eléri.",
   "hp_a_safer_betting_t": "Hogyan tartsam kézben a fogadást?",
-  "hp_a_sounds_choose_b1": "Amikor a LynkOmni be van zárva, a böngésző az eszköz alaphangját játssza le. A saját hangja addig szól, amíg a LynkOmni nyitva van.",
-  "hp_a_sounds_choose_s": "A LynkOmni ennek az eszköznek a saját hangjait használja. Válasszon hangot minden csoporthoz, és alakítsa tetszése szerint. A hangjai ezen az eszközön maradnak.",
-  "hp_a_sounds_choose_t": "Válassza ki a hangjait",
   "hp_a_staff_pin_b1": "A tulajdonos vagy egy vezető állítja vissza az eszközön. Senki sem állítja vissza a sajátját.",
   "hp_a_staff_pin_s": "Több hibás próbálkozás után a személyzeti PIN várakozik, majd zárolódik. Az eszközről soha semmi nem törlődik.",
   "hp_a_staff_pin_t": "Egy személyzeti PIN zárolva van. Mi a teendő?",
@@ -235,6 +229,12 @@
   "hp_thanks": "Köszönjük. A válaszát egyszer számoltuk.",
   "hp_why": "Mi volt a gond?",
   "hp_yes": "Igen",
-  "title": "Súgóoldal"
+  "title": "Súgóoldal",
+  "hp_a_notify_none_b1": "Ez a böngésző nem tud értesítést mutatni. A LynkOmni a csengőt, az e-mailt, a lapfülön egy számot és nyitott oldalnál hangot használ.",
+  "hp_a_notify_none_s": "Nem jött semmi? Nézze meg az eszköz beállításaiban az értesítéseket, a fókusz módot és az akkumulátorkímélést.",
+  "hp_a_notify_none_t": "Megérkeznek az értesítések erre az eszközre?",
+  "hp_a_sounds_choose_b1": "Amikor a LynkOmni be van zárva, a böngésző az eszköz alaphangját játssza le. A saját hangja addig szól, amíg a LynkOmni nyitva van.",
+  "hp_a_sounds_choose_s": "A LynkOmni ennek az eszköznek a saját hangjait használja. Válasszon hangot minden csoporthoz, és alakítsa tetszése szerint. A hangjai ezen az eszközön maradnak.",
+  "hp_a_sounds_choose_t": "Válassza ki a hangjait"
  }
 }

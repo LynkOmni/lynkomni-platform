@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "3f93d2e85becd44f4dd1506acefa4726fa1115abcb08fa24ca236b6a9a66559f",
+ "source_sha256": "971b0db05a574f13bbf5d892d42d744b21664e09ec7cd4a75883051a512586d2",
  "texts": {
   "adk_asks": "De adverteerder vraagt om een nieuwe beoordeling",
   "adk_back": "Weer tonen",
@@ -67,6 +67,10 @@
   "sud_first": "Eerste antwoord",
   "sud_first_person": "Opgelost door de eerste persoon",
   "sud_first_team": "Opgelost door het eerste team",
+  "sud_fr": "Nieuwe of gewijzigde problemen",
+  "sud_fr_give": "Geef het aan het team",
+  "sud_fr_rule": "Eén goed oefenantwoord en u krijgt deze tickets.",
+  "sud_fr_write": "schrijf een voorbeeldticket",
   "sud_goal": "Doel: {n}",
   "sud_good": "Goed",
   "sud_h_back": "Terug in de rij",
@@ -297,10 +301,6 @@
   "sup_st_part": "Een deel werkt niet",
   "sup_st_question": "Alleen een vraag",
   "sup_st_trouble": "Het werkt met moeite",
-  "title": "Ondersteuning",
-  "sud_fr": "Nieuwe of gewijzigde problemen",
-  "sud_fr_give": "Geef het aan het team",
-  "sud_fr_rule": "Eén goed oefenantwoord en u krijgt deze tickets.",
-  "sud_fr_write": "schrijf een voorbeeldticket"
+  "title": "Ondersteuning"
  }
 }

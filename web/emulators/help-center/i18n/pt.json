@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "4988c80eccd7e91cf1f4fe630283f1a1adfa16edd9fd89ca640b83b448e2f12c",
+ "source_sha256": "fb57c7c84e8ba4f68168c5d99bd20824cdd69862f17e88a74f0fe2b580d67006",
  "texts": {
   "ah_a": "Por si só: apenas pequenas coisas que não prejudicam nada.",
   "ah_b": "Depois de carregar em {confirm}: alterações no seu trabalho.",
@@ -96,9 +96,6 @@
   "hp_a_names_b1": "A pesquisa funciona com qualquer um dos dois. Pode escolher ver primeiro as palavras simples na sua conta.",
   "hp_a_names_s": "Cada nome Lynk é mostrado com uma palavra simples que diz o que faz.",
   "hp_a_names_t": "O que significam os nomes Lynk?",
-  "hp_a_notify_none_b1": "Este navegador não pode mostrar notificações. O LynkOmni usa o sino, o e-mail, um número no separador e um som enquanto a página está aberta.",
-  "hp_a_notify_none_s": "Não chegou nada? Veja nas definições do dispositivo as notificações, o modo de concentração e a poupança de bateria.",
-  "hp_a_notify_none_t": "As notificações chegam a este dispositivo?",
   "hp_a_offline_b1": "Uma venda nunca é bloqueada, e o dinheiro é sempre aceite onde se recebe em pessoa. Um pagamento eletrónico só conta quando o prestador o confirma.",
   "hp_a_offline_s": "Sim. As vendas são guardadas em segurança no dispositivo e enviadas assim que a ligação volta.",
   "hp_a_offline_t": "Posso continuar a vender sem internet?",
@@ -117,9 +114,6 @@
   "hp_a_safer_betting_b1": "Apostar não é uma forma de ganhar dinheiro nem de pagar uma dívida. Nunca aposte para recuperar o que perdeu. As apostas são só para adultos. Peça à loja de apostas que lhe defina um limite ou o impeça de apostar durante algum tempo.",
   "hp_a_safer_betting_s": "Decida antes de começar quanto dinheiro e tempo pode perder, e pare quando lá chegar.",
   "hp_a_safer_betting_t": "Como mantenho as apostas sob controlo?",
-  "hp_a_sounds_choose_b1": "Quando o LynkOmni está fechado, o navegador toca o som padrão do dispositivo. O seu próprio som toca enquanto o LynkOmni está aberto.",
-  "hp_a_sounds_choose_s": "O LynkOmni usa os sons deste dispositivo. Escolha um som para cada grupo e altere-o como quiser. Os seus sons ficam neste dispositivo.",
-  "hp_a_sounds_choose_t": "Escolher os seus sons",
   "hp_a_staff_pin_b1": "O proprietário ou um gerente faz a reposição no dispositivo. Ninguém repõe o seu.",
   "hp_a_staff_pin_s": "Após várias tentativas erradas, um PIN do pessoal espera e depois bloqueia. Nada é apagado do dispositivo.",
   "hp_a_staff_pin_t": "Um PIN do pessoal está bloqueado. E agora?",
@@ -235,6 +229,12 @@
   "hp_thanks": "Obrigado. A sua resposta foi contada uma vez.",
   "hp_why": "O que estava errado?",
   "hp_yes": "Sim",
-  "title": "Página de ajuda"
+  "title": "Página de ajuda",
+  "hp_a_notify_none_b1": "Este navegador não pode mostrar notificações. O LynkOmni usa o sino, o e-mail, um número no separador e um som enquanto a página está aberta.",
+  "hp_a_notify_none_s": "Não chegou nada? Veja nas definições do dispositivo as notificações, o modo de concentração e a poupança de bateria.",
+  "hp_a_notify_none_t": "As notificações chegam a este dispositivo?",
+  "hp_a_sounds_choose_b1": "Quando o LynkOmni está fechado, o navegador toca o som padrão do dispositivo. O seu próprio som toca enquanto o LynkOmni está aberto.",
+  "hp_a_sounds_choose_s": "O LynkOmni usa os sons deste dispositivo. Escolha um som para cada grupo e altere-o como quiser. Os seus sons ficam neste dispositivo.",
+  "hp_a_sounds_choose_t": "Escolher os seus sons"
  }
 }

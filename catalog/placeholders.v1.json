@@ -164,7 +164,9 @@
    "site:real:text": "The Is It Real? page says of a pasted message only what it finds in it: the message can be private, so nothing of it is kept on the device; it stays on the page while it is open.",
    "site:tpl:v:": "The free templates of the website say that nothing typed is kept (names and addresses of other people), so no draft is stored on the device; what is typed stays on the page while it is open.",
    "of:vf:${this.hand}:f:heard": "What a receiver heard about other people's ships and aircraft: it is shown live and never kept, so no draft is kept either.",
-   "class=\"dg-long\"": "A cell of an editable table: rows move and are filled by a paste or by LynkAssist, so a draft kept for a cell could come back in the wrong row. Like every other cell, its typing stays while the table is open and Leave without saving? asks before it is lost."
+   "class=\"dg-long\"": "A cell of an editable table: rows move and are filled by a paste or by LynkAssist, so a draft kept for a cell could come back in the wrong row. Like every other cell, its typing stays while the table is open and Leave without saving? asks before it is lost.",
+   "id=\"fvline${i}\"": "The line at the foot of a passport is checked against the ticket name on the device and kept nowhere, not even as a draft (catalog/travel.v1.json).",
+   "data-in=\"bc:msg\"": "A message a person pastes to check is read on their device and kept nowhere, not even as a draft (catalog/booking-find.v1.json message)."
   }
  }
 }

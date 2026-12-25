@@ -209,6 +209,21 @@
    "own_account": true
   },
   {
+   "id": "support",
+   "family": "lynksupport",
+   "name": "LynkSupport API",
+   "can": "Tickets, their steps, help articles, teams, answer times and ratings of the account's own help desk, with webhooks; never a customer's words, name or contact in any event",
+   "usage": "plan_limits",
+   "build_section": 11,
+   "scopes": [
+    "tickets.read",
+    "tickets.write",
+    "articles.read",
+    "articles.write"
+   ],
+   "own_account": true
+  },
+  {
    "id": "payments",
    "family": "lynkmpay",
    "name": "LynkMPay API",

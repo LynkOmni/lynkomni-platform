@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "c1603f1275a506a8dc398764974abf85508a44efb9d1591c143556f81ce2f125",
+ "source_sha256": "052480e3402141f2973edf2b4abfb448508d9b73879cf17c1653131edda7bae2",
  "texts": {
   "seo_desc_www-about": "LynkOmni hjelper deg å drive bedriften din, styre pengene dine og livet ditt, alt i én app, på nett eller uten nett. Fra CruxOmni Group.",
   "seo_desc_www-about-facts": "Hvert tall på denne siden kommer fra våre egne registre. Du kan gjerne sitere siden.",
@@ -316,7 +316,6 @@
   "ws_ck_clear": "Fjern innstillingene mine",
   "ws_ck_clear_keeps": "Innloggingen, usendt tekst og poster som venter på å bli sendt, blir værende.",
   "ws_ck_cleared": "Innstillinger fjernet på denne enheten: {n}.",
-  "ws_ck_coming": "Det som kommer snart, så det ringer uten internett",
   "ws_ck_device_only": "Bare på denne enheten",
   "ws_ck_draft": "Tar vare på det du skrev og ikke har sendt ennå",
   "ws_ck_easy_reading": "Om hjelpen vises én setning om gangen",
@@ -340,6 +339,7 @@
   "ws_ck_map_areas": "Kartområdene du lagret for når det ikke er internett",
   "ws_ck_map_mine": "Dine egne steder og lister på kartet",
   "ws_ck_menu_pins": "Hvilke elementer du har festet i lange menyer",
+  "ws_ck_menu_recent": "Om menyer viser det du nylig har åpnet",
   "ws_ck_menu_seen": "Om du har lukket varselet om menyer fra A til Å og prikkene",
   "ws_ck_names_brackets": "Om vanlige ord blir stående ved siden av produktnavn",
   "ws_ck_names_device": "Det samme valget, satt av eieren for en bedriftsenhet",
@@ -356,7 +356,6 @@
   "ws_ck_never_third_party_cookies": "Ingen informasjonskapsler fra andre selskaper",
   "ws_ck_never_tracking_pixels": "Ingen sporingspiksler",
   "ws_ck_none_optional": "LynkOmni lagrer ingenting valgfritt i dag.",
-  "ws_ck_notice_choices": "Hvor mye som kan nå deg, stille tider og svarene dine Ikke nå",
   "ws_ck_place_cache": "Appfiler",
   "ws_ck_place_cookie": "Én liten informasjonskapsel",
   "ws_ck_place_indexed_db": "Database uten nett",
@@ -366,8 +365,6 @@
   "ws_ck_saved_posts": "LynkBlog-innlegg du har lagret for å lese uten nett",
   "ws_ck_signin": "Holder deg innlogget på denne enheten",
   "ws_ck_site_choices": "Landet ditt, språket og lett modus",
-  "ws_ck_sound_files": "Lyder du har valgt eller tatt opp for varslene dine",
-  "ws_ck_sound_picks": "Hvilken lyd hver gruppe varsler spiller",
   "ws_ck_sounds": "Dine valg for lyd og vibrasjon",
   "ws_ck_synced": "Også i kontoen din, på hver enhet du logger inn på",
   "ws_ck_title": "Informasjonskapsler og hva vi lagrer på enheten din",
@@ -1230,6 +1227,10 @@
   "ws_wo_title": "Utstyr som fungerer med LynkOmni",
   "ws_wo_used": "Brukes av",
   "ws_year": "{price} i året",
-  "ws_yearly": "Årlig"
+  "ws_yearly": "Årlig",
+  "ws_ck_coming": "Det som kommer snart, så det ringer uten internett",
+  "ws_ck_notice_choices": "Hvor mye som kan nå deg, stille tider og svarene dine Ikke nå",
+  "ws_ck_sound_files": "Lyder du har valgt eller tatt opp for varslene dine",
+  "ws_ck_sound_picks": "Hvilken lyd hver gruppe varsler spiller"
  }
 }

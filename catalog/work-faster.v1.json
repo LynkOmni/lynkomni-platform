@@ -153,8 +153,24 @@
    }
   },
   "lynkbooking": {
-   "built": [],
-   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+   "built": [
+    {
+     "way": "several_at_once",
+     "file": "ts/src/bookview.ts",
+     "marker": "new DataGrid(\"bo\""
+    },
+    {
+     "way": "paste",
+     "file": "ts/src/bookview.ts",
+     "marker": "new DataGrid(\"bo\""
+    },
+    {
+     "way": "send_and_export",
+     "file": "ts/src/officeview.ts",
+     "marker": "this.outRow(page, this.bo.draw(page))"
+    }
+   ],
+   "rest_with": "its remaining ways (file import with column matching, remembered choices, copy, templates, many at once, quick create, keys, scanning, LynkAssist drafts) arrive in its home build section's real-use change"
   },
   "lynkcctv": {
    "built": [],
@@ -223,11 +239,34 @@
    "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
   },
   "lynkexchange": {
-   "built": [],
-   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section",
-   "not_applicable": {
-    "templates_repeat": "An exchange is never repeated on a schedule; each one is confirmed by the licensed partner"
-   }
+   "built": [
+    {
+     "way": "several_at_once",
+     "file": "ts/src/xcdesk.ts",
+     "marker": "new DataGrid(id, cols, start)"
+    },
+    {
+     "way": "paste",
+     "file": "ts/src/datagrid.ts",
+     "marker": "paste(text: string): number"
+    },
+    {
+     "way": "templates_repeat",
+     "file": "ts/src/xcdesk.ts",
+     "marker": "X.addTemplate("
+    },
+    {
+     "way": "bulk_actions",
+     "file": "ts/src/xcdesk.ts",
+     "marker": "X.approveBatch("
+    },
+    {
+     "way": "send_and_export",
+     "file": "ts/src/officeview.ts",
+     "marker": "this.outRow(page, this.xd.draw(page))"
+    }
+   ],
+   "rest_with": "LynkExchange's cloud part in build section 10: payments from LynkAcc's bills and LynkHR's wages by themselves, file import with column matching, copy, keys and LynkAssist drafts"
   },
   "lynkfiles": {
    "built": [
@@ -584,6 +623,10 @@
    "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
   },
   "lynkmap": {
+   "built": [],
+   "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
+  },
+  "lynksupport": {
    "built": [],
    "rest_with": "its real-use change (catalog/universal.v1.json everywhere real_use), in its home build section"
   }

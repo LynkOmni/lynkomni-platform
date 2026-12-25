@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "3f93d2e85becd44f4dd1506acefa4726fa1115abcb08fa24ca236b6a9a66559f",
+ "source_sha256": "971b0db05a574f13bbf5d892d42d744b21664e09ec7cd4a75883051a512586d2",
  "texts": {
   "adk_asks": "Olùpolówó ń béèrè àyẹ̀wò mìíràn",
   "adk_back": "Fi hàn lẹ́ẹ̀kan sí i",
@@ -67,6 +67,10 @@
   "sud_first": "Ìdáhùn àkọ́kọ́",
   "sud_first_person": "Ẹni àkọ́kọ́ ló yanjú wọn",
   "sud_first_team": "Ẹgbẹ́ àkọ́kọ́ ló yanjú wọn",
+  "sud_fr": "Ìṣòro tuntun tàbí èyí tó yí padà",
+  "sud_fr_give": "Fún ẹgbẹ́ náà",
+  "sud_fr_rule": "Ìdáhùn ìdánrawò dáadáa kan, wàá sì gba àwọn tíkẹ́ẹ̀tì yìí.",
+  "sud_fr_write": "kọ tíkẹ́ẹ̀tì àpẹẹrẹ kan",
   "sud_goal": "Ibi-àfojúsùn: {n}",
   "sud_good": "Ó dára",
   "sud_h_back": "Ó ti padà sórí ìlà",
@@ -297,10 +301,6 @@
   "sup_st_part": "Apá kan kò ṣiṣẹ́",
   "sup_st_question": "Ìbéèrè lásán",
   "sup_st_trouble": "Ó ń ṣiṣẹ́ pẹ̀lú ìṣòro",
-  "title": "Ìrànlọ́wọ́",
-  "sud_fr": "Ìṣòro tuntun tàbí èyí tó yí padà",
-  "sud_fr_give": "Fún ẹgbẹ́ náà",
-  "sud_fr_rule": "Ìdáhùn ìdánrawò dáadáa kan, wàá sì gba àwọn tíkẹ́ẹ̀tì yìí.",
-  "sud_fr_write": "kọ tíkẹ́ẹ̀tì àpẹẹrẹ kan"
+  "title": "Ìrànlọ́wọ́"
  }
 }

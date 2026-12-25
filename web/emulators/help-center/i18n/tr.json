@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "4988c80eccd7e91cf1f4fe630283f1a1adfa16edd9fd89ca640b83b448e2f12c",
+ "source_sha256": "fb57c7c84e8ba4f68168c5d99bd20824cdd69862f17e88a74f0fe2b580d67006",
  "texts": {
   "ah_a": "Kendi başına: yalnızca hiçbir şeye zarar vermeyen küçük işler.",
   "ah_b": "{confirm} düğmesine bastıktan sonra: işinizdeki değişiklikler.",
@@ -96,9 +96,6 @@
   "hp_a_names_b1": "Arama ikisiyle de çalışır. Hesabınızda önce sade sözcükleri görmeyi seçebilirsiniz.",
   "hp_a_names_s": "Her Lynk adı, ne yaptığını söyleyen sade bir sözcükle gösterilir.",
   "hp_a_names_t": "Lynk adları ne anlama geliyor?",
-  "hp_a_notify_none_b1": "Bu tarayıcı bildirim gösteremiyor. LynkOmni zili, e-postayı, sekmedeki bir sayıyı ve sayfa açıkken bir sesi kullanır.",
-  "hp_a_notify_none_s": "Hiçbir şey gelmedi mi? Cihaz ayarlarında bildirimlere, odaklanma moduna ve pil tasarrufuna bakın.",
-  "hp_a_notify_none_t": "Bildirimler bu cihaza ulaşıyor mu?",
   "hp_a_offline_b1": "Bir satış asla engellenmez ve yüz yüze ödeme alınan yerde nakit her zaman kabul edilir. Elektronik ödeme ancak sağlayıcı onayladığında sayılır.",
   "hp_a_offline_s": "Evet. Satışlar cihaza güvenle kaydedilir ve bağlantı geri gelir gelmez gönderilir.",
   "hp_a_offline_t": "İnternet olmadan satışa devam edebilir miyim?",
@@ -117,9 +114,6 @@
   "hp_a_safer_betting_b1": "Bahis, para kazanmanın veya borç ödemenin bir yolu değildir. Kaybettiğinizi geri kazanmak için asla bahis oynamayın. Bahis yalnızca yetişkinler içindir. Bahis bayisinden size bir sınır koymasını veya bir süre bahis oynamanızı engellemesini isteyin.",
   "hp_a_safer_betting_s": "Başlamadan önce ne kadar para ve zaman kaybetmeyi göze alabileceğinize karar verin ve oraya ulaşınca durun.",
   "hp_a_safer_betting_t": "Bahsi nasıl kontrol altında tutarım?",
-  "hp_a_sounds_choose_b1": "LynkOmni kapalıyken tarayıcı cihazın standart sesini çalar. Kendi sesiniz LynkOmni açık olduğu sürece çalar.",
-  "hp_a_sounds_choose_s": "LynkOmni bu cihazın kendi seslerini kullanır. Her grup için bir ses seçin ve istediğiniz gibi değiştirin. Sesleriniz bu cihazda kalır.",
-  "hp_a_sounds_choose_t": "Seslerinizi seçin",
   "hp_a_staff_pin_b1": "Sahip veya bir yönetici onu cihazda sıfırlar. Kimse kendi PIN'ini sıfırlamaz.",
   "hp_a_staff_pin_s": "Birkaç yanlış denemeden sonra personel PIN'i bekler, ardından kilitlenir. Cihazdan asla hiçbir şey silinmez.",
   "hp_a_staff_pin_t": "Bir personel PIN'i kilitlendi. Şimdi ne olacak?",
@@ -235,6 +229,12 @@
   "hp_thanks": "Teşekkürler. Yanıtınız bir kez sayıldı.",
   "hp_why": "Sorun neydi?",
   "hp_yes": "Evet",
-  "title": "Yardım sayfası"
+  "title": "Yardım sayfası",
+  "hp_a_notify_none_b1": "Bu tarayıcı bildirim gösteremiyor. LynkOmni zili, e-postayı, sekmedeki bir sayıyı ve sayfa açıkken bir sesi kullanır.",
+  "hp_a_notify_none_s": "Hiçbir şey gelmedi mi? Cihaz ayarlarında bildirimlere, odaklanma moduna ve pil tasarrufuna bakın.",
+  "hp_a_notify_none_t": "Bildirimler bu cihaza ulaşıyor mu?",
+  "hp_a_sounds_choose_b1": "LynkOmni kapalıyken tarayıcı cihazın standart sesini çalar. Kendi sesiniz LynkOmni açık olduğu sürece çalar.",
+  "hp_a_sounds_choose_s": "LynkOmni bu cihazın kendi seslerini kullanır. Her grup için bir ses seçin ve istediğiniz gibi değiştirin. Sesleriniz bu cihazda kalır.",
+  "hp_a_sounds_choose_t": "Seslerinizi seçin"
  }
 }

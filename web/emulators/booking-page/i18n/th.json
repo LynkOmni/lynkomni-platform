@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "th",
+ "native": "ไทย",
+ "source_sha256": "8224b46b0c366a89307b5dfbcfb11b2f33705392ae0ddbf6fc2502d1499fb440",
+ "texts": {
+  "bc_m_bad": "ตั๋วของคุณยังไม่ได้จ่าย จ่ายอีกครั้งที่ {address}",
+  "bc_m_hello": "ยินดีต้อนรับ ประตูเปิดเวลา 14:00",
+  "bc_m_thanks": "ขอบคุณ แล้วพบกัน",
+  "title": "LynkBooking"
+ }
+}

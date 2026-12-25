@@ -179,7 +179,8 @@
     "health-ward",
     "health-clinic",
     "health-pharmacy",
-    "health-my"
+    "health-my",
+    "health-community"
    ],
    "section": "9C",
    "session": "MED"
@@ -862,7 +863,7 @@
   },
   {
    "id": "nobody_on_request",
-   "service": "support",
+   "service": "lynksupport",
    "what": "Requests wait with nobody on them",
    "word": "overdue",
    "private": true,
@@ -878,7 +879,9 @@
    "what": "A report says a person is in danger",
    "word": "urgent",
    "private": true,
-   "shown_in": [],
+   "shown_in": [
+    "support-desk"
+   ],
    "section": "6",
    "session": "M2"
   },
@@ -944,6 +947,191 @@
    "shown_in": [],
    "section": "7",
    "session": "M3"
+  },
+  {
+   "id": "ticket_late",
+   "service": "lynksupport",
+   "what": "An answer or a solution on an open ticket is late",
+   "word": "overdue",
+   "private": true,
+   "shown_in": [
+    "support-desk"
+   ],
+   "section": "6",
+   "session": "SUPPORT"
+  },
+  {
+   "id": "ticket_near_time",
+   "service": "lynksupport",
+   "what": "An open ticket is close to its promised time",
+   "word": "check_due",
+   "private": true,
+   "shown_in": [
+    "support-desk"
+   ],
+   "section": "6",
+   "session": "SUPPORT"
+  },
+  {
+   "id": "ticket_to_a_person",
+   "service": "lynksupport",
+   "what": "A ticket on a topic that goes straight to a person",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "support-desk"
+   ],
+   "section": "6",
+   "session": "SUPPORT"
+  },
+  {
+   "id": "danger_first",
+   "service": "lynksupport",
+   "what": "Before someone writes: call the emergency services first when a person is in danger",
+   "word": "take_care",
+   "private": false,
+   "shown_in": [
+    "support-page",
+    "support-own"
+   ],
+   "section": "6",
+   "session": "SUPPORT"
+  },
+  {
+   "id": "arrival_help",
+   "service": "lynkmedix",
+   "what": "Somebody at the check-in screen asked for help",
+   "word": "sos",
+   "private": true,
+   "shown_in": [
+    "health-clinic"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "arrival_sign",
+   "service": "lynkmedix",
+   "what": "Somebody at the check-in screen has a sign of danger",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "health-clinic"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "arrival_not_there",
+   "service": "lynkmedix",
+   "what": "Somebody who waits did not come when called",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-clinic"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "next_in_danger",
+   "service": "lynkmedix",
+   "what": "The next person is in danger: staff go to them, a screen never calls them",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "health-clinic"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "visit_danger",
+   "service": "lynkmedix",
+   "what": "A person at home has a sign of danger",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "health-community"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "visit_not_arrived",
+   "service": "lynkmedix",
+   "what": "A person sent to the clinic did not arrive",
+   "word": "overdue",
+   "private": true,
+   "shown_in": [
+    "health-community"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "claim_to_look_at",
+   "service": "lynkmedix",
+   "what": "A claim has something a person at the insurer should look at",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "health-cover"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "contribution_late",
+   "service": "lynkmedix",
+   "what": "A member's payment to the insurer is late",
+   "word": "overdue",
+   "private": true,
+   "shown_in": [
+    "health-cover"
+   ],
+   "section": "9C",
+   "session": "MED"
+  },
+  {
+   "id": "school_not_found",
+   "service": "lynkschool",
+   "what": "Someone was not found in the emergency roll call",
+   "word": "urgent",
+   "private": true,
+   "shown_in": [
+    "owner-web",
+    "merchant-phone",
+    "school-staff-phone"
+   ],
+   "section": "9B",
+   "session": "M4"
+  },
+  {
+   "id": "school_may_not_fetch",
+   "service": "lynkschool",
+   "what": "Someone who may not fetch a learner asked for them at the gate",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "owner-web",
+    "merchant-phone",
+    "school-staff-phone"
+   ],
+   "section": "9B",
+   "session": "M4"
+  },
+  {
+   "id": "school_child_absent",
+   "service": "lynkschool",
+   "what": "A child was marked absent and the guardian is told",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "school-family"
+   ],
+   "section": "9B",
+   "session": "M4"
   },
   {
    "id": "gate_look",

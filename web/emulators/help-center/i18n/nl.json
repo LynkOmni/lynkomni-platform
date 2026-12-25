@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "4988c80eccd7e91cf1f4fe630283f1a1adfa16edd9fd89ca640b83b448e2f12c",
+ "source_sha256": "fb57c7c84e8ba4f68168c5d99bd20824cdd69862f17e88a74f0fe2b580d67006",
  "texts": {
   "ah_a": "Uit zichzelf: alleen kleine dingen die niets schaden.",
   "ah_b": "Nadat u op {confirm} drukt: wijzigingen in uw werk.",
@@ -96,9 +96,6 @@
   "hp_a_names_b1": "Zoeken werkt met beide. In uw account kunt u kiezen om de gewone woorden eerst te zien.",
   "hp_a_names_s": "Elke Lynk-naam wordt getoond met een gewoon woord dat zegt wat hij doet.",
   "hp_a_names_t": "Wat betekenen de Lynk-namen?",
-  "hp_a_notify_none_b1": "Deze browser kan geen meldingen tonen. LynkOmni gebruikt de bel, e-mail, een getal op het tabblad en een geluid zolang de pagina open is.",
-  "hp_a_notify_none_s": "Niets gekomen? Kijk in de instellingen van het apparaat bij meldingen, focusstand en batterijbesparing.",
-  "hp_a_notify_none_t": "Komen meldingen aan op dit apparaat?",
   "hp_a_offline_b1": "Een verkoop wordt nooit geblokkeerd, en contant geld wordt altijd aangenomen waar persoonlijk wordt afgerekend. Een elektronische betaling telt pas als de aanbieder die bevestigt.",
   "hp_a_offline_s": "Ja. Verkopen worden veilig op het apparaat opgeslagen en verzonden zodra de verbinding terug is.",
   "hp_a_offline_t": "Kan ik blijven verkopen zonder internet?",
@@ -117,9 +114,6 @@
   "hp_a_safer_betting_b1": "Gokken is geen manier om geld te verdienen of een schuld te betalen. Gok nooit om verlies terug te winnen. Gokken is alleen voor volwassenen. Vraag de gokwinkel om u een limiet te geven of u een tijd te weigeren.",
   "hp_a_safer_betting_s": "Bepaal vooraf hoeveel geld en tijd u kunt missen en stop wanneer u dat bereikt.",
   "hp_a_safer_betting_t": "Hoe houd ik gokken onder controle?",
-  "hp_a_sounds_choose_b1": "Als LynkOmni gesloten is, speelt de browser het standaardgeluid van het apparaat. Uw eigen geluid speelt zolang LynkOmni open is.",
-  "hp_a_sounds_choose_s": "LynkOmni gebruikt de geluiden van dit apparaat. Kies voor elke groep een geluid en pas het aan zoals u wilt. Uw geluiden blijven op dit apparaat.",
-  "hp_a_sounds_choose_t": "Kies uw geluiden",
   "hp_a_staff_pin_b1": "De eigenaar of een manager stelt hem opnieuw in op het apparaat. Niemand stelt zijn eigen PIN opnieuw in.",
   "hp_a_staff_pin_s": "Na meerdere foute pogingen wacht een personeels-PIN en wordt dan vergrendeld. Er wordt nooit iets van het apparaat gewist.",
   "hp_a_staff_pin_t": "Een personeels-PIN is vergrendeld. Wat nu?",
@@ -235,6 +229,12 @@
   "hp_thanks": "Bedankt. Uw antwoord is één keer geteld.",
   "hp_why": "Wat was er mis?",
   "hp_yes": "Ja",
-  "title": "Hulppagina"
+  "title": "Hulppagina",
+  "hp_a_notify_none_b1": "Deze browser kan geen meldingen tonen. LynkOmni gebruikt de bel, e-mail, een getal op het tabblad en een geluid zolang de pagina open is.",
+  "hp_a_notify_none_s": "Niets gekomen? Kijk in de instellingen van het apparaat bij meldingen, focusstand en batterijbesparing.",
+  "hp_a_notify_none_t": "Komen meldingen aan op dit apparaat?",
+  "hp_a_sounds_choose_b1": "Als LynkOmni gesloten is, speelt de browser het standaardgeluid van het apparaat. Uw eigen geluid speelt zolang LynkOmni open is.",
+  "hp_a_sounds_choose_s": "LynkOmni gebruikt de geluiden van dit apparaat. Kies voor elke groep een geluid en pas het aan zoals u wilt. Uw geluiden blijven op dit apparaat.",
+  "hp_a_sounds_choose_t": "Kies uw geluiden"
  }
 }
