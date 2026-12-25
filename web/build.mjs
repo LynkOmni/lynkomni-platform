@@ -164,7 +164,7 @@ for (const e of EMULATORS) {
 for (const e of EMULATORS) {
   const kit = e.modules.includes("ts/src/emkit.js") || e.modules.includes("ts/src/soundview.js"), src = readFileSync(join(ROOT, "web", "emulators", e.id, "app.ts"), "utf8");
   if (!kit && !e.modules.some((m) => m === "ts/src/chatview.js" || m === "ts/src/alertcard.js") && !src.includes("ts/src/soundplay.js")) continue;
-  const part = ["ts/src/sounds.generated.js", "ts/src/soundchoice.generated.js", "ts/src/parts.generated.js", "ts/src/notice.generated.js", "ts/src/notice.js", "ts/src/sounds.js", "ts/src/keytones.js", "ts/src/soundprefs.js", "ts/src/soundplay.js", ...(kit ? ["ts/src/soundedit.js", "ts/src/soundview.js"] : [])];
+  const part = ["ts/src/sounds.generated.js", "ts/src/soundchoice.generated.js", "ts/src/parts.generated.js", "ts/src/notice.generated.js", "ts/src/notice.js", "ts/src/sounds.js", "ts/src/keytones.js", "ts/src/soundprefs.js", "ts/src/soundplay.js", ...(kit ? ["ts/src/soundedit.js", "ts/src/soundmove.js", "ts/src/soundview.js"] : [])];
 
   e.modules = e.modules.filter((m) => !part.includes(m)); e.modules.splice(e.modules.indexOf("ts/src/storage.js") + 1, 0, ...part);
 }

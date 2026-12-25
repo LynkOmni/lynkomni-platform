@@ -93,5 +93,9 @@
  "sy_game_q": "Listen. Which group was that?",
  "sy_game_yes": "Yes, that was {group}.",
  "sy_game_no": "No, that was {group}.",
- "sy_game_next": "Next sound"
+ "sy_game_next": "Next sound",
+ "sy_take_out": "Save your sounds to a file",
+ "sy_take_in": "Open a file with your sounds",
+ "sy_take_done": "Your sounds are on this device now.",
+ "sy_take_bad": "This file holds no LynkOmni sounds."
 }

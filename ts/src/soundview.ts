@@ -6,6 +6,7 @@ import { SOUND_CHOICE, SOUND_EDIT } from "./soundchoice.generated.js";
 import { alike, applyRecipe, joinSounds, loudnessDb, mixDown, soundMs, soundPicture, toRate, vibrationFrom, wavFile } from "./soundedit.js";
 import { pickSound, recipeProblems, soundProblem, withSet } from "./sounds.js";
 import type { SoundPick, SoundPlan, SoundPrefsFor, SoundRecipe, SoundRepeat, SoundSet, SoundSource } from "./sounds.js";
+import { readSoundsFile, soundsFile } from "./soundmove.js";
 import { dropFile, keepFile, keepValue, keptFile, keptFileNames } from "./storage.js";
 import { SY_FILES, SY_KEY, loadPicks, playPlan, stopSound, syContext, sySamples } from "./soundplay.js";
 import type { KeptSound } from "./soundplay.js";
@@ -35,6 +36,17 @@ export class SoundHost {
     if (row === "all") { if (c) this.prefs.all = c; else delete this.prefs.all; }
     else { const g = { ...this.prefs.group }; if (c) g[row] = c; else delete g[row]; this.prefs.group = g; }
     this.keep();
+  }
+  /** Your sounds on another device: a file the person carries, never through LynkOmni. */
+  moved: "" | "in" | "bad" = "";
+  private async takeOut(): Promise<void> {
+    const files: Record<string, KeptSound> = {}; for (const n of await keptFileNames(SY_FILES)) { const f = await keptFile<KeptSound>(SY_FILES, n); if (f) files[n] = f; }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([soundsFile(this.prefs, files)], { type: "application/json" })); a.download = "lynkomni-sounds.json"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+  async bringIn(f: { size: number; text(): Promise<string> }): Promise<void> {
+    const got = readSoundsFile(await f.text()); this.shut(); this.moved = got ? "in" : "bad";
+    if (got) { for (const [k, x] of Object.entries(got.files)) await keepFile(SY_FILES, k, x, x.original.byteLength + x.ready.byteLength); this.have = await keptFileNames(SY_FILES); this.prefs = got.prefs; this.keep(); }
+    this.o.redraw();
   }
   /** Learn your sounds (point 135): one group sounds, the person says which; three to choose from, never timed and never scored. */
   game: { want: SoundRow; from: SoundRow[]; said: SoundRow | null } | null = null;
@@ -141,6 +153,8 @@ export class SoundHost {
     if (!a.startsWith("sy:")) return false;
     if (!this.may) return true;
     const [, what = "", v = ""] = a.split(":"), d = this.draft;
+    this.moved = "";
+    if (what === "out") { void this.takeOut(); return true; }
     if (what === "set" && v in SOUND_CHOICE.sets) { this.shut(); this.prefs = withSet(this.prefs, v as SoundSet); this.keep(); this.saved = "device"; }
     else if (what === "night") { this.prefs.night = !this.prefs.night; this.keep(); }
     else if (what === "game") { if (v === "off") this.game = null; else if (v === "again" && this.game) this.sound(this.game.want); else this.play(); }
@@ -161,6 +175,7 @@ export class SoundHost {
   /** A slider, a switch or the file box; true when it was one. final: the finger left the slider (then the picture is drawn again). */
   input(el: HTMLInputElement, final: boolean): boolean {
     const k = el.dataset["sy"]; if (!k) return false;
+    if (k === "move") { const f = el.files?.[0]; if (f && final && this.may) void this.bringIn(f); return true; }
     const d = this.draft; if (!d || !this.may) return true;
     if (k === "file") { const f = el.files?.[0]; if (f && final) void this.file(f); return true; }
     if (k === "add") { const f = el.files?.[0]; if (f && final) void this.add(f); return true; }
@@ -216,5 +231,6 @@ export function soundChoiceHtml(h: SoundHost, t: T, icon: Icon, lang = "en"): st
   return `<section class="sy" aria-labelledby="syT"><h2 id="syT">${E("sy_title")}</h2><p class="sy-note">${E("sy_intro")}</p>${h.saved ? noticeHtml(t, { level: h.saved === "device" ? "success" : "warning", text: t(h.saved === "device" ? "sy_saved" : "sy_this_visit") }) : ""}${near}
     <div class="sy-row" role="group" aria-label="${E("sy_sets")}"><span class="sy-lead">${E("sy_sets")}</span>${([["calm", E("sy_s_calm")], ["shop", E("sy_s_shop")], ["kitchen", E("sy_s_kitchen")], ["night_shift", E("sy_s_night_shift")], ["hearing", E("sy_s_hearing")]] as const).map(([k, w]) => `<button type="button" class="sy-btn" data-act="sy:set:${k}"${h.may ? "" : " disabled"}>${w}</button>`).join("")}</div><p class="sy-note">${E("sy_sets_note")}</p>
     <div class="sy-row"><button type="button" class="sy-btn" data-act="sy:night:" aria-pressed="${h.prefs.night === true}"${h.may ? "" : " disabled"}>${E("sy_night")}</button></div><p class="sy-note">${E("sy_night_note")}</p>
-    <ul class="sy-list">${rows}</ul>${game}<p class="sy-note">${E("sy_browser")}</p></section>`;
+    <ul class="sy-list">${rows}</ul>${game}
+    ${h.may ? `<div class="sy-row"><button type="button" class="sy-btn" data-act="sy:out:">${E("sy_take_out")}</button><label class="sy-btn sy-file">${icon("ui-plus")}<span>${E("sy_take_in")}</span><input type="file" accept="application/json,.json" data-sy="move"></label></div>` : ""}${h.moved ? noticeHtml(t, h.moved === "in" ? { level: "success", text: t("sy_take_done") } : { level: "error", text: t("sy_take_bad"), how: t("sy_take_in") }) : ""}<p class="sy-note">${E("sy_browser")}</p></section>`;
 }
