@@ -19,40 +19,42 @@ import { noticeHtml } from "./errorbox.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
 export interface CwCtx { t: Tf; icon: (id: string) => string; money: (minor: number) => string; today: string; lang: () => string; inbox: () => LiveInbox; now: () => number; business: () => string; /** the business's own currency */ currency: () => string }
-export const CW_PAGES = ["cht_reach", "cht_deals", "cht_shared", "cht_safe", "cht_look"] as const;
-const cwEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export const CW_PAGES = ["cht_reach", "cht_deals", "cht_shared", "cht_safe", "cht_look", "cht_side", "cht_paths", "cht_news", "cht_day"] as const;
+export const cwEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const CW_PLACE: Record<RePlace, string> = { window: "cw_at_window", receipt: "of_doc_receipt", parcel: "cw_at_parcel", menu: "cw_at_menu", vehicle: "ex_f_vehicle", website: "cw_at_website", stand: "cw_at_stand" };
 const CW_ABOUT: Record<ShAbout, string> = { order: "bu_k_order", booking: "cw_ab_booking", trip: "cw_ab_trip", repair: "fa_mk_repair", school_trip: "cw_ab_school_trip", bill: "bu_f_bill" };
 /** Why something was not done, in its own words; everything else cannot be done now. */
-const CW_WHY: Record<string, string> = { plan: "cw_why_plan", empty: "sd_why_empty", money: "cw_why_money", full: "cw_why_full", reserved: "cw_why_reserved", copies: "cw_why_copies", colour: "cw_why_colour", ended: "cw_why_ended", your_turn_done: "cw_why_turn", number: "cw_why_number", terms: "cw_why_number" };
+const CW_WHY: Record<string, string> = { plan: "cw_why_plan", empty: "sd_why_empty", money: "cw_why_money", full: "cw_why_full", reserved: "cw_why_reserved", copies: "cw_why_copies", colour: "cw_why_colour", ended: "cw_why_ended", your_turn_done: "cw_why_turn", number: "cw_why_number", terms: "cw_why_number", own: "so_why_own", unreached: "cw_why_next", missing: "cw_why_next", no_person: "cw_why_person", try_first: "cw_why_try", choice: "cw_why_choice", person: "cw_first_rule", };
 /** The sample customer beside the business in the deals and shared chats (sample names, never translated). */
 const CW_CUSTOMER = "Aline";
 
 export class CwView {
   note: { ok: boolean; text: string } | null = null; f: Record<string, string> = {}; plan: CwPlan = "plus"; verdict: TrVerdict | null = null;
   A = new Agreements(); S = new LiveShared("plus", () => `join-${++this.codes}`); use = new ChatUse("plus"); private codes = 0; private R: LiveReach | null = null; private paid = 0;
-  constructor(private c: CwCtx) {}
-  private t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
+  constructor(protected c: CwCtx) {}
+  protected t = (k: string, v?: Record<string, string | number>): string => this.c.t(k, v);
   get reach(): LiveReach { return (this.R ??= new LiveReach(this.c.inbox(), "kivu.market", this.plan)); }
   reset(): void { this.note = null; }
   /** The contact centre started again with a new inbox: guests write into that one. */
   private fresh(): LiveReach { const old = this.reach, links = old.links, r = new LiveReach(this.c.inbox(), "kivu.market", this.plan); for (const l of links) r.addLink(l); this.R = r; return r; }
 
   // ---- parts ---------------------------------------------------------------------------------------------------------------------
-  private btn(act: string, word: string, cls = "secondary"): string { return `<button class="${cls}" data-act="of:cw:${cwEsc(act)}">${cwEsc(this.t(word))}</button>`; }
-  private field(key: string, label: string, hint: string, mode = ""): string { return `<label class="of-field" for="cw_${key}"><span>${cwEsc(this.t(label))}</span><input id="cw_${key}" data-in="of:cw:f:${key}" autocomplete="off"${mode ? ` inputmode="${mode}"` : ""} value="${cwEsc(this.f[key] ?? "")}" placeholder="${cwEsc(this.t("of_grid_eg", { x: hint }))}"></label>`; }
-  private select(key: string, label: string, opts: readonly [string, string][]): string { const v = this.f[key] ?? opts[0]![0]; return `<label class="of-field" for="cw_${key}"><span>${cwEsc(this.t(label))}</span><select id="cw_${key}" data-in="of:cw:f:${key}">${opts.map(([a, b]) => `<option value="${cwEsc(a)}"${a === v ? " selected" : ""}>${cwEsc(b)}</option>`).join("")}</select></label>`; }
-  private table(head: string[], rows: string[][], num: number[] = []): string { const h = head.map((x) => this.t(x)); return `<div class="dg-wrap acl-wrap acl-wide"><table class="of-table of-stack cw-table"><thead><tr>${h.map((x, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${cwEsc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${cwEsc(h[i])}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
-  private section(title: string, body: string, rule = ""): string { return `<section class="of-form"><h2>${cwEsc(this.t(title))}</h2>${rule ? `<p class="note">${cwEsc(this.t(rule))}</p>` : ""}${body}</section>`; }
-  private none(): string { return `<p class="note">${cwEsc(this.t("sd_none"))}</p>`; }
-  private top(page: string): string { const n = this.note; return `<h1>${cwEsc(this.t(`of_page_${page}`))}</h1>${n ? noticeHtml(this.t, n.ok ? { level: "success", text: n.text } : { level: "error", text: n.text, how: this.t("dp_fix") }) : ""}<p class="note">${cwEsc(this.t(`cw_rule_${page.slice(4)}`))}</p>`; }
-  private said(r: { ok: boolean; why?: string; like?: string }, word: string): boolean { this.note = r.ok ? { ok: true, text: this.t(word) } : { ok: false, text: this.t(CW_WHY[r.why ?? ""] ?? "sd_why_state", { name: r.like ?? "" }) }; return r.ok; }
+  protected btn(act: string, word: string, cls = "secondary"): string { return `<button class="${cls}" data-act="of:cw:${cwEsc(act)}">${cwEsc(this.t(word))}</button>`; }
+  protected field(key: string, label: string, hint: string, mode = ""): string { return `<label class="of-field" for="cw_${key}"><span>${cwEsc(this.t(label))}</span><input id="cw_${key}" data-in="of:cw:f:${key}" autocomplete="off"${mode ? ` inputmode="${mode}"` : ""} value="${cwEsc(this.f[key] ?? "")}" placeholder="${cwEsc(this.t("of_grid_eg", { x: hint }))}"></label>`; }
+  protected select(key: string, label: string, opts: readonly [string, string][]): string { const v = this.f[key] ?? opts[0]![0]; return `<label class="of-field" for="cw_${key}"><span>${cwEsc(this.t(label))}</span><select id="cw_${key}" data-in="of:cw:f:${key}">${opts.map(([a, b]) => `<option value="${cwEsc(a)}"${a === v ? " selected" : ""}>${cwEsc(b)}</option>`).join("")}</select></label>`; }
+  protected table(head: string[], rows: string[][], num: number[] = []): string { const h = head.map((x) => this.t(x)); return `<div class="dg-wrap acl-wrap acl-wide"><table class="of-table of-stack cw-table"><thead><tr>${h.map((x, i) => `<th${num.includes(i) ? ' class="of-num"' : ""}>${cwEsc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x, i) => `<td${num.includes(i) ? ' class="of-num"' : ""} data-label="${cwEsc(h[i])}">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
+  protected section(title: string, body: string, rule = ""): string { return `<section class="of-form"><h2>${cwEsc(this.t(title))}</h2>${rule ? `<p class="note">${cwEsc(this.t(rule))}</p>` : ""}${body}</section>`; }
+  protected none(): string { return `<p class="note">${cwEsc(this.t("sd_none"))}</p>`; }
+  protected top(page: string): string { const n = this.note; return `<h1>${cwEsc(this.t(`of_page_${page}`))}</h1>${n ? noticeHtml(this.t, n.ok ? { level: "success", text: n.text } : { level: "error", text: n.text, how: this.t("dp_fix") }) : ""}<p class="note">${cwEsc(this.t(`cw_rule_${page.slice(4)}`))}</p>`; }
+  protected said(r: { ok: boolean; why?: string; like?: string }, word: string): boolean { this.note = r.ok ? { ok: true, text: this.t(word) } : { ok: false, text: this.t(CW_WHY[r.why ?? ""] ?? "sd_why_state", { name: r.like ?? "" }) }; return r.ok; }
   private amount(key: string): number { const v = (this.f[key] ?? "").trim().replace(",", "."); return /^\d{1,9}(\.\d{1,2})?$/.test(v) ? Number(v.replace(/^(\d+)(?:\.(\d*))?$/, (_m, w: string, d = "") => `${w}${String(d).padEnd(2, "0")}`)) : -1; }
 
   // ---- pages ---------------------------------------------------------------------------------------------------------------------
   draw(page: string): string {
-    switch (page) { case "cht_reach": return this.reachPage(); case "cht_deals": return this.dealsPage(); case "cht_shared": return this.sharedPage(); case "cht_safe": return this.safePage(); case "cht_look": return this.lookPage(); default: return ""; }
+    switch (page) { case "cht_reach": return this.reachPage(); case "cht_deals": return this.dealsPage(); case "cht_shared": return this.sharedPage(); case "cht_safe": return this.safePage(); case "cht_look": return this.lookPage(); default: return this.more(page); }
   }
+  /** The pages of ts/src/cwmore.ts. */
+  protected more(_page: string): string { return ""; }
   private reachPage(): string {
     const R = this.reach, rows = R.links.map((l) => [`<span class="cw-qr">${qrSvg(R.link(l.id)!, this.t("cw_code_alt", { name: l.name }), cwEsc)}</span>`, `<strong>${cwEsc(l.name)}</strong><br><span class="note">${cwEsc(this.t(CW_PLACE[l.place]))}</span>`, cwEsc(this.t("cw_opened", { n: l.uses })), this.btn(`guest:${l.id}`, "cw_try_guest", "link")]), places = Object.entries(CW_PLACE).map(([k, w]) => [k, this.t(w)] as [string, string]);
     const add = `<div class="acl-form">${this.select("place", "sc_col_place", places)}${this.field("name", "crl_f_name", this.t("cw_hint_place"))}</div><div class="acl-acts">${this.btn("addlink", "cw_add_code", "primary")}</div>`;

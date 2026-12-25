@@ -876,7 +876,7 @@
    "n": 36,
    "name": "Side threads",
    "group": "team",
-   "state": "engine",
+   "state": "screen",
    "where": "chatteam.ts side"
   },
   {
@@ -911,7 +911,7 @@
    "n": 41,
    "name": "Build a chat path without code",
    "group": "team",
-   "state": "engine",
+   "state": "screen",
    "where": "chatteam.ts path"
   },
   {
@@ -932,14 +932,14 @@
    "n": 44,
    "name": "News from a business",
    "group": "trust",
-   "state": "engine",
-   "where": "chattrust.ts follow"
+   "state": "screen",
+   "where": "chattrust.ts follow, post, newsFor"
   },
   {
    "n": 45,
    "name": "Offers people want",
    "group": "trust",
-   "state": "engine",
+   "state": "screen",
    "where": "chattrust.ts offer"
   },
   {
@@ -1016,21 +1016,21 @@
    "n": 56,
    "name": "Every chat ends well",
    "group": "team",
-   "state": "engine",
+   "state": "screen",
    "where": "chatteam.ts openAtClose"
   },
   {
    "n": 57,
    "name": "The right hour",
    "group": "trust",
-   "state": "engine",
+   "state": "screen",
    "where": "chattrust.ts fairHour"
   },
   {
    "n": 58,
    "name": "Holidays and busy days",
    "group": "team",
-   "state": "engine",
+   "state": "screen",
    "where": "chatteam.ts answerBy"
   },
   {
@@ -1135,7 +1135,7 @@
    "n": 73,
    "name": "What customers ask",
    "group": "team",
-   "state": "engine",
+   "state": "screen",
    "where": "chatteam.ts week"
   },
   {

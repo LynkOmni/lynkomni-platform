@@ -86,6 +86,11 @@ export class Senders {
     }
     return { send, why };
   }
+  /** News goes to its own place, never as a message: only the people who follow see it, and nobody is counted by name. */
+  posts: { id: string; by: string; text: string; at: number }[] = [];
+  post(id: string, text: string, at: number): CwRes & { readers?: number } { if (!text.trim()) return { ok: false, why: "empty" }; if (this.all.get(id)?.state !== "ok") return { ok: false, why: "held" }; const n = `nw-${this.posts.length + 1}`; this.posts.push({ id: n, by: id, text: text.trim(), at }); return { ok: true, id: n, readers: [...this.people.values()].filter((p) => p.news.has(id)).length }; }
+  /** What a person sees in the news place: only of the businesses they follow, newest first. */
+  newsFor(person: string): { by: string; text: string; at: number }[] { const p = this.people.get(person); return p ? this.posts.filter((x) => p.news.has(x.by)).map((x) => ({ by: x.by, text: x.text, at: x.at })).reverse() : []; }
   private offered = new Set<string>();
   /** Counted in real sales: paid orders the payment partner confirmed, within a week of the offer, each order once. */
   results(sent: readonly { person: string; at: number; version?: string }[], sales: readonly { order: string; person: string; paidAt: number | null; amount: number }[]): Record<string, { sent: number; buyers: number; amount: number }> {
