@@ -117,7 +117,7 @@
  "hp_a_free_space_b1": "A service downloads again when you open it. Records waiting to be sent and your drafts are never removed.",
  "hp_a_fake_email_t": "Is this email really from LynkOmni?",
  "hp_a_fake_email_s": "LynkOmni never asks for your password, PIN or codes in a message.",
- "hp_a_fake_email_b1": "If you set a safety word, real emails show it. If something looks wrong, do not open the links, and report it on the safety page.",
+ "hp_a_fake_email_b1": "If you set a secret word, real emails show it. If something looks wrong, do not open the links, and report it on the safety page.",
  "hp_a_assist_how_t": "How does LynkAssist work?",
  "hp_a_assist_how_s": "It answers from LynkOmni's own help and your own records, and says how sure it is.",
  "hp_a_assist_how_b1": "It asks you before any important change and never decides about a person. If an answer is wrong, choose That is wrong and a person checks it.",
