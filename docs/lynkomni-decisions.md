@@ -4,6 +4,15 @@ Every decision the owner made, newest first. Lines are never deleted: a changed 
 
 | Date | Decision | Applied in |
 |---|---|---|
+| 2026-12-25 | Owner, LynkSupport's plan locked: $0, $15, $49 and $149 a month per organisation, extra helpers $4, $3 and $2, the same LynkChat plan inside, outside LynkSuite; LynkOmni's own help stays free. Its page is /support-desk, because /support is LynkOmni's own help page. (v0.434.0) | "Good now lock each of them accordingly" (25 December 2026, 03:10); the address by Lynk Build M |
+| 2026-12-25 | Owner, LynkAds approved: $0, $19, $59 and $199 a month, no share of what a business spends elsewhere; outside platforms 3, 5, 15 and all; 40 tasks. Its prices and LynkQuery's are locked in the code and shown nowhere before the lawyer clears the names. (v0.434.0) | "Approve your proposal" (25 December 2026, 02:04) and the rule that no logo, domain or advert comes before the lawyer |
+| 2026-12-25 | Owner, LynkRian is the AI model behind LynkAssist, never a product with a plan; its names wait for the lawyer and its prices for the load test. (v0.434.0) | "I approve all" (25 December 2026, 05:26) |
+| 2026-12-25 | Lane M3: a scanned bag is paid only on the provider's answer; the Identity checked mark is off until the person switches it on; a leaving answer is kept only as a total. (v0.435.0) | pull request #489 |
+| 2026-12-25 | LynkMedix Cover: a flag never refuses a claim by itself, every no has a reason and a name, an appeal goes to somebody else, and one person prepares a payment while another releases it. (v0.439.0) | the MED session |
+| 2026-12-25 | LynkExchange: a price more than 15% from the market is asked about first (a working value). (v0.442.0) | lane M5 |
+| 2026-12-25 | Nobody sent out to work carries ballots or cash alone; someone alone is asked at least every hour; saying I am fine never ends a call for help. (v0.443.0) | lane M4 |
+| 2026-12-25 | LynkBooking: what may be charged later is fixed on the booking as it was shown. Two offline bookings for one place are both kept: the first made stands, the other waits for a manager. (v0.445.0) | lane M4 and the LynkBooking session |
+| 2026-12-25 | LynkSchool's devices follow its own units, its learners, so there is no new price. (v0.444.0) | Lynk Build M, as for LynkHR and LynkFiles |
 | 2026-12-25 | Owner, CHAT locked: shared chats about one thing (an order, trip, bill; at most 20 people) are allowed, later personal and group chats for people; staff-to-staff chat stays out; prices unchanged. This changes the rule "never add personal or group chat". (v0.432.0) | "Apply all", "lock as CHAT" (25 December 2026, 02:58) |
 | 2026-12-25 | Owner, SUPPORT locked: LynkSupport's ring, support tickets and the right person the first time; nobody else is added to a personal, safety or security ticket; $0, $15, $49 and $149 a month. (v0.430.0, v0.431.0) | the owner's messages of 25 December 2026, 02:55 and 03:10 |
 | 2026-12-25 | Owner, LynkQuery approved: own data only, no paid data supplier; $0, $29, $89 and $249; 40 tasks. (v0.433.0) | "Apply all" (25 December 2026, 02:19) |

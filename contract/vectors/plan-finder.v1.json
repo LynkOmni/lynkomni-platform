@@ -10683,6 +10683,21 @@
      "max"
     ]
    },
+   "lynksupport": {
+    "cents": [
+     0,
+     1500,
+     4900,
+     14900
+    ],
+    "kind": "merchant",
+    "tiers": [
+     "free",
+     "plus",
+     "pro",
+     "max"
+    ]
+   },
    "lynksurvey": {
     "cents": [
      0,
@@ -10778,6 +10793,27 @@
      "lynkacademy": "pro"
     },
     "src": "lynkschool",
+    "tier": "pro"
+   },
+   {
+    "gives": {
+     "lynkchat": "max"
+    },
+    "src": "lynksupport",
+    "tier": "max"
+   },
+   {
+    "gives": {
+     "lynkchat": "plus"
+    },
+    "src": "lynksupport",
+    "tier": "plus"
+   },
+   {
+    "gives": {
+     "lynkchat": "pro"
+    },
+    "src": "lynksupport",
     "tier": "pro"
    }
   ],

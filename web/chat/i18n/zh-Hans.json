@@ -84,7 +84,7 @@
   "ch_reason_least_busy": "此人当前打开的对话最少。",
   "ch_reason_only_one_on_shift": "当班的只有你一人。",
   "ch_reason_out_of_hours": "它在营业时间之后到达，因此变成了有答复时限的工单。",
-  "ch_reason_rule": "店主为此门店、商品或客户设定的规则。",
+  "ch_reason_rule": "所有者为此门店、商品或客户设定的规则。",
   "ch_reason_same_helper": "上次也是同一个人帮你的。",
   "ch_reason_take_turns": "团队轮流接待。",
   "ch_reason_topic": "此人负责这个主题。",

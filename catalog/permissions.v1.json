@@ -5,7 +5,7 @@
  "kinds": {
   "camera": {"query": "camera", "used_by": ["scan_codes", "take_photos", "pictures", "receipts_by_photo"], "instead": "type_code_or_choose_file", "where": ["browser", "android", "ios", "desktop"]},
   "microphone": {"query": "microphone", "used_by": ["voice_messages", "calls", "voice_search"], "instead": "type_instead", "where": ["browser", "android", "ios", "desktop"]},
-  "location": {"query": "geolocation", "used_by": ["nearby", "deliveries", "arrive_safe", "attendance_at_place"], "instead": "choose_place", "where": ["browser", "android", "ios", "desktop"]},
+  "location": {"query": "geolocation", "used_by": ["nearby", "deliveries", "arrive_safe", "attendance_at_place", "work_shift"], "instead": "choose_place", "where": ["browser", "android", "ios", "desktop"]},
   "notifications": {"query": "notifications", "used_by": ["alerts", "orders", "messages"], "instead": "bell_inside", "where": ["browser", "android", "ios", "desktop"]},
   "bluetooth": {"query": null, "used_by": ["printers", "card_readers", "scales", "scanners"], "instead": "cable_or_network", "where": ["browser", "android", "ios", "desktop"]},
   "contacts": {"query": null, "used_by": ["pick_a_contact"], "instead": "type_contact", "where": ["browser", "android", "ios"]},
@@ -23,6 +23,11 @@
   "guides": ["here", "only_while_open"],
   "finds_near": ["here", "only_while_open", "rough", "approximate_only"],
   "settings_button": ["android", "ios"]
+ },
+ "at_work": {
+  "rule": "A position kept while someone works (LynkMotion, LynkGuard, LynkTrace). Four things must all be true: the owner or a manager switched location on for this phone, the worker agreed, the shift is running, and the phone allows it. Whatever is missing is said plainly on the worker's own phone. A phone that allows location only while the app is open keeps nothing once it is closed, and the owner sees a gap, never a suspicion. The end of the shift, one tap on Stop, or the owner switching it off ends it at once. A child is never tracked.",
+  "says": ["yes", "only_while_open", "phone_refused", "off_shift", "no_consent", "device_off"],
+  "keeps": ["yes", "only_while_open"]
  },
  "never_on": ["payment", "pin", "cash_count", "void", "refund", "signature", "fiscal", "ballot"],
  "devices": {

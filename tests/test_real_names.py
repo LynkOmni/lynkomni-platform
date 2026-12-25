@@ -136,6 +136,17 @@ class Services(unittest.TestCase):
         self.a.set_legal_name(self.person, "Grace Uwase", self.p.vault.put(self.person, "legal_name", "Grace Uwase"))
         self.a.set_display_name(self.person, "Grace", now=T0)
 
+    def test_after_a_week_only_the_partner_changes_it_and_the_mark_is_off_until_asked_for(self):
+        a, person = self.a, self.person; ref = lambda: a.db.execute("select legal_ref from acct_signup where person=?", (person,)).fetchone()[0]; old = ref()
+        with self.assertRaises(PermissionError): a.set_checked_mark(person, True)
+        with self.assertRaises(ValueError): a.ask_legal_name_change(person, "G1", "ref-2", now=T0 + 30 * DAY)
+        lover = a.ask_legal_name_change(person, "Grace Uwase Keza", "ref-2", now=T0 + 30 * DAY)
+        with self.assertRaises(PermissionError): a.ask_legal_name_change(person, "Grace Uwase", "ref-3", now=T0 + 30 * DAY)
+        self.assertEqual([a.partner_name_answer(lover, False), a.partner_name_answer(lover, True), ref()], ["failed", "failed", old])
+        again = a.ask_legal_name_change(person, "Grace Uwase Keza", "ref-2", now=T0 + 31 * DAY); self.assertEqual([a.partner_name_answer(again, True), ref()], ["confirmed", "ref-2"])
+        self.assertFalse(a.checked_mark(person)); a.partner_identity_answer(a.request_identity_check(person)["lover"], True, "P"); self.assertFalse(a.checked_mark(person))
+        a.set_checked_mark(person, True); self.assertTrue(a.checked_mark(person)); a.set_checked_mark(person, False); self.assertFalse(a.checked_mark(person))
+
     def test_lynkhr_staff_record(self):
         sid = self.p.hr.add("m1", "owner", "casual", "2026-11-01", {"person": self.person})
         self.assertEqual(self.p.vault.get(self.p.hr.staff.get(sid)["name_ref"]), "Grace Uwase")

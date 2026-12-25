@@ -126,6 +126,14 @@
    ]
   },
   {
+   "id": "lynksupport",
+   "slots": [
+    "svc_chat_channels",
+    "svc_call_partner",
+    "content_safety"
+   ]
+  },
+  {
    "id": "lynkgrow",
    "slots": [
     "svc_listing_connectors",

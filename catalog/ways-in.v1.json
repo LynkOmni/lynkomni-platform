@@ -381,7 +381,9 @@
       "card_details",
       "storefront_delete",
       "elsewhere_sign_in",
-      "work_apps"
+      "work_apps",
+      "card_rules_loosen",
+      "exchange_money"
     ]
   },
   "offline_sign_in": {

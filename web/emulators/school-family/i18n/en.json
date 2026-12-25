@@ -1,0 +1,31 @@
+{
+ "dir": "ltr",
+ "engine": "source",
+ "kept_in_english": [],
+ "lang": "en",
+ "native": "English",
+ "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "texts": {
+  "fam_absent": "{name} was marked absent today.",
+  "fam_absent_how": "Call the school if this is not right.",
+  "fam_agree": "What you agreed to",
+  "fam_best": "Best subject: {subject}",
+  "fam_down": "{subject} went down by {share}",
+  "fam_eve": "The day before the exam",
+  "fam_fetch": "Who may fetch {name}",
+  "fam_grow": "Most room to grow: {subject}",
+  "fam_no_card": "There is no report card to see yet.",
+  "fam_no_exams": "No exams are planned.",
+  "fam_no_place": "The school never shows where a child is.",
+  "fam_nothing": "There is nothing to see here.",
+  "fam_pay_wait": "Waiting for the payment provider. It counts once they confirm.",
+  "fam_plan": "Study plan",
+  "fam_plan_note": "A suggestion from the exam days and the marks so far. Move the days as you like.",
+  "fam_rest": "Days without study",
+  "fam_sample": "Sample family. Nothing here is real.",
+  "fam_stop": "Take it back",
+  "fam_title": "My children at school",
+  "fam_up": "{subject} went up by {share}",
+  "fam_yes": "I agree"
+ }
+}

@@ -711,6 +711,17 @@
     "offline": "opens",
     "contract_since": 26,
     "note": "What is being voted on and until when, never a private code, a choice or a result; Open goes to the person's own ballot at vote.lynkomni.com, never inside the chat"
+   },
+   "product": {
+    "service": "lynkpos",
+    "actions": [
+     "open_product"
+    ],
+    "link": "pos-chat",
+    "build_section": "4",
+    "offline": "opens",
+    "contract_since": 27,
+    "note": "A listed product of the business's own Storefront: its name, today's price and whether it can be ordered; Open goes to the product's page, never a price typed in the chat"
    }
   },
   "panels": {

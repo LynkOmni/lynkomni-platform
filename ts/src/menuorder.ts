@@ -25,8 +25,8 @@ import { NAV } from "./navigation.generated.js";
 
 type Say = (k: string, v?: Record<string, string | number>) => string;
 const MO = NAV.menu_order;
-/** Kept on the device only as listed in catalog/storage.v1.json (menu_pins, menu_seen). */
-const MO_PINS_KEY = "lynkomni.menu.pins.v1", MO_SEEN_KEY = "lynkomni.menu.seen.v1";
+/** Kept on the device only as listed in catalog/storage.v1.json (menu_pins, menu_seen, menu_recent). */
+const MO_PINS_KEY = "lynkomni.menu.pins.v1", MO_SEEN_KEY = "lynkomni.menu.seen.v1", MO_RECENT_KEY = "lynkomni.menu.recent.v1";
 const moEsc = (s: string): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** Who is looking: pins follow the person (or the staff member on a shared device); recent is only for a signed-in person. */
@@ -35,6 +35,10 @@ let moViewer: MenuViewer | null = null;
 export const setMenuViewer = (v: MenuViewer | null): void => { moViewer = v; if (!v) moRecent.clear(); };
 /** Sign-out and Lock: what was used recently is forgotten at once. */
 export const clearMenuRecent = (): void => { moRecent.clear(); };
+
+/** The person's own switch for Recent (it follows them, like their pins): off forgets what was opened at once and keeps nothing. */
+export const menuRecentOn = (): boolean => keptValue(MO_RECENT_KEY) !== "0";
+export const setMenuRecentOn = (on: boolean): void => { keepValue(MO_RECENT_KEY, on ? "1" : "0"); if (!on) moRecent.clear(); };
 
 const moRecent = new Map<string, string[]>();
 const moMissed = new Map<string, number>();
@@ -108,6 +112,7 @@ function moHeadings(box: HTMLElement, items: HTMLElement[], lang: string): strin
   return letters;
 }
 function moLong(box: HTMLElement, items: HTMLElement[], lang: string, say: Say): void {
+  if (box.tagName === "SELECT") return;   // a drop-down has its own Find inside its list (ts/src/chooser.ts); a second one beside it would also uncover the select
   const id = box.dataset["menu"] ?? "";
   const doc = box.ownerDocument;
   const outer = box.parentElement;
@@ -160,7 +165,7 @@ function moLong(box: HTMLElement, items: HTMLElement[], lang: string, say: Say):
   parent.insertBefore(groups, box);
   const drawGroups = (): void => {
     const pins = moPins(id);
-    const rec = moViewer?.recent ? (moRecent.get(id) ?? []) : [];
+    const rec = moViewer?.recent && menuRecentOn() ? (moRecent.get(id) ?? []) : [];
     const byKey = new Map(items.map((el) => [moKeyOf(el), el] as const));
     const part = (word: string, keys: string[], cls: string, extra: string): string => {
       const els = keys.map((k) => byKey.get(k)).filter((e): e is HTMLElement => !!e);
@@ -198,7 +203,7 @@ function moLong(box: HTMLElement, items: HTMLElement[], lang: string, say: Say):
       return;
     }
     const item = (e.target as HTMLElement).closest<HTMLElement>("[data-mo-key]");
-    if (item && moViewer?.recent) {
+    if (item && moViewer?.recent && menuRecentOn()) {
       const k = moKeyOf(item), cur = (moRecent.get(id) ?? []).filter((x) => x !== k);
       moRecent.set(id, [k, ...cur].slice(0, MO.recent_max));
     }

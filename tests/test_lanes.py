@@ -41,7 +41,7 @@ class Lanes(unittest.TestCase):
 
     def test_a_session_of_its_own_comes_before_the_section(self):
         for n in ("7", "8", "9", "14"):
-            self.assertEqual([lanes.session_for(n, x) for x in ("lynkbooking", "support", "lynkchat")], ["BOOK", "SUP", "CHAT"], n)
+            self.assertEqual([lanes.session_for(n, x) for x in ("lynkbooking", "lynksupport", "lynkchat")], ["BOOK", "SUP", "CHAT"], n)
             self.assertEqual([lanes.session_for_table(n, t) for t in ("64.11", "64.12")], ["BOOK", "BOOK"], n)
         self.assertEqual({x: lanes.SERVICES[x] for x in lanes.OWN["services"]}, lanes.OWN["services"])
 

@@ -1,4 +1,4 @@
-/** LynkSupport as a business's own help desk (SUPPORT, 2026-12-25): app.lynkomni.com/support on a person's own phone. Its tickets, set-up
+/** LynkSupport as a business's own help desk (SUPPORT, 2026-12-25): app.lynkomni.com/support-desk on a person's own phone. Its tickets, set-up
  *  and report come from the working engine ts/src/ownhelp.ts and are drawn only by ts/src/ownhelpview.ts; Your look, the plan and the page
  *  customers see come from ts/src/supportplan.ts and are drawn only by ts/src/supportownview.ts. */
 import { anyDeviceHtml } from "../../../ts/src/devicenote.js";
@@ -69,7 +69,7 @@ const sview = (): SowView => { const num = new Intl.NumberFormat(C.locale()); re
 function page(): string {
   const cal = O.D.hours[0]!.cal; V.clock = O.now; V.looks.tick(O.now); V.hours = `${fmt(DAY + cal.open, { hour: "numeric", minute: "2-digit" })} – ${fmt(DAY + cal.close, { hour: "numeric", minute: "2-digit" })}`; V.page = "https://shop.lynkomni.com/kivufreshmarket/chat";
   V.online = S.online; O.online = S.online; O.brands = [...V.looks.now.values()].map((w) => ({ id: w.look.brand, name: w.look.name })); const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96);
-  return `<div class="urlbar">${icon("ui-lock")}<span class="u">app.lynkomni.com/support</span></div><div class="tbody">
+  return `<div class="urlbar">${icon("ui-lock")}<span class="u">app.lynkomni.com/support-desk</span></div><div class="tbody">
     <div class="thead">${logo}</div><h1>${esc(t("sow_heading"))}</h1>
     <div class="twait" data-wait-area data-shape="form">${supportOwnHtml(sview(), V, { tabs: deskTabs(), html: (id) => ownDeskHtml(olook(), O, id as "work" | "setup" | "report") })}</div>${appShortFooter(C)}</div>`;
 }
@@ -80,7 +80,7 @@ function draw(): void {
   el.classList.toggle("dark", S.dark); el.classList.toggle("light", !S.dark); applyRoot(el, W); el.innerHTML = page();
   const turned = S.turn ?? "upright"; document.querySelector(".phone")?.setAttribute("data-turn", turned);   // TURN UPDATE 76.8
   applyLayout(el, layoutFor(DEVICES, turnedShape(turned, { interface: "phone.touch", width: 390, height: 844 })));
-  const a = document.getElementById("address"); if (a) a.textContent = "app.lynkomni.com/support";
+  const a = document.getElementById("address"); if (a) a.textContent = "app.lynkomni.com/support-desk";
   const again = el.querySelector(".tbody"); const now = `${V.tab}:${O.open}:${O.msg ? "said" : ""}`; if (again) again.scrollTop = now === SHOWN || !O.msg && now === SHOWN.replace("said", "") ? top : 0; SHOWN = now; chatToEnd(el);
   wireNotices(el); wireEmails(el, { t, onEmail: (_id, v) => { V.ask.email = v; } });
   pageWaiting(WAIT, S, el, t, draw);                                               // PLACEHOLDER UPDATE 83

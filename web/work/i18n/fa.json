@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
+ "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
  "texts": {
   "agr_batches": "ارسال‌های گروهی",
   "agr_bulk": "ارسال به افراد زیاد",
@@ -1280,7 +1280,6 @@
   "wk_hint_person": "برای نمونه: Grace",
   "wk_hours": "{n} ساعت",
   "wk_joining": "ورود: {done} از {total} انجام شد",
-  "wk_late": "دیرکرد",
   "wk_leave_annual": "مرخصی سالانه",
   "wk_leave_approved_note": "مرخصی تأیید شد. به فرد به زبان خودش اطلاع داده می‌شود.",
   "wk_leave_compassionate": "مرخصی اضطراری خانوادگی",

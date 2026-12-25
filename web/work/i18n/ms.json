@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
+ "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
  "texts": {
   "agr_batches": "Hantaran pukal",
   "agr_bulk": "Hantar kepada ramai",
@@ -1280,7 +1280,6 @@
   "wk_hint_person": "Contohnya: Grace",
   "wk_hours": "{n} jam",
   "wk_joining": "Kemasukan: {done} daripada {total} selesai",
-  "wk_late": "Lewat",
   "wk_leave_annual": "Cuti tahunan",
   "wk_leave_approved_note": "Cuti diluluskan. Orang itu dimaklumkan dalam bahasanya sendiri.",
   "wk_leave_compassionate": "Cuti ihsan",

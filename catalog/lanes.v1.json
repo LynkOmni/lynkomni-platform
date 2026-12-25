@@ -150,7 +150,6 @@
   "blog": "M1",
   "feedback": "M1",
   "faq": "M2",
-  "support": "SUP",
   "status": "M2",
   "safety": "M2",
   "lynkattend": "M2",
@@ -195,7 +194,8 @@
   "lynkexchange": "M5",
   "lynkpos": "M5",
   "lynkvcard": "M5",
-  "lynkmap": "E"
+  "lynkmap": "E",
+  "lynksupport": "SUP"
  },
  "across": {
   "language_waves": "E",
@@ -211,7 +211,7 @@
    "section": "9",
    "tasks": "STN-01 to STN-20",
    "leader_recorded_in": "claude/lynkomni-lynkstation-tasks.md",
-   "waits_for": "Lynk Build M registers its family, prices and name (build table 88.6)"
+   "waits_for": "its product mark in the icons release (lynkomni-icons pull request 19); its family, prices and name are ready on branch lynkomni-m-station"
   },
   {
    "name": "LynkAds",
@@ -219,7 +219,7 @@
    "section": "12",
    "tasks": "ADS-01 to ADS-40",
    "leader_recorded_in": "claude/lynkomni-ads-manager.md",
-   "waits_for": "Lynk Build M registers its family, prices and name; no logo, domain or advert before the lawyer clears it"
+   "waits_for": "the lawyer clears the names (ledger item lynkads_name_clearance); its prices are locked in services/billing.py APPROVED_PLANS"
   },
   {
    "name": "LynkQuery",
@@ -227,7 +227,15 @@
    "section": "12",
    "tasks": "QRY-01 to QRY-40",
    "leader_recorded_in": "claude/lynkomni-lynkquery.md",
-   "waits_for": "Lynk Build M registers its family, prices and name"
+   "waits_for": "the lawyer clears the name (ledger item lynkquery_name_clearance); its prices are locked in services/billing.py APPROVED_PLANS"
+  },
+  {
+   "name": "LynkRian",
+   "session": "M5",
+   "section": "14",
+   "tasks": "AST-21 to AST-40",
+   "leader_recorded_in": "claude/lynkomni-assist-own-ai.md",
+   "waits_for": "the lawyer clears the names (ledger item lynkrian_name_clearance); it is the model behind LynkAssist, never a product with a plan"
   },
   {
    "name": "LynkMedix",
@@ -242,12 +250,17 @@
   "rule": "Owner, 2026-12-25: these are built in a session of their own, in whichever section they stand, and Lynk Build M merges them. This comes before the section's lead.",
   "services": {
    "lynkbooking": "BOOK",
-   "support": "SUP",
-   "lynkchat": "CHAT"
+   "lynkchat": "CHAT",
+   "lynksupport": "SUP"
   },
   "tables": {
    "64.11": "BOOK",
-   "64.12": "BOOK"
+   "64.12": "BOOK",
+   "122.4": "ALERTS",
+   "123.4": "CWL",
+   "124.4": "SUP",
+   "125.4": "CHAT",
+   "127.4": "QUERY"
   },
   "features": {
    "sign_in_elsewhere": "CWL",

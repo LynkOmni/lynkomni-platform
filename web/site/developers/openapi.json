@@ -38,6 +38,9 @@
    "name": "LynkChat"
   },
   {
+   "name": "LynkSupport"
+  },
+  {
    "name": "LynkMPay"
   },
   {
@@ -6176,6 +6179,596 @@
           "load",
           "capacity"
          ]
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/support/tickets": {
+   "get": {
+    "operationId": "support_tickets_list",
+    "tags": [
+     "LynkSupport"
+    ],
+    "security": [
+     {
+      "key": [
+       "support:tickets.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "A list shows 50 records at a time. To get the next ones, send the last record's number as after."
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "operationId": "support_tickets_make",
+    "tags": [
+     "LynkSupport"
+    ],
+    "security": [
+     {
+      "key": [
+       "support:tickets.write"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "maxLength": 200
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "minProperties": 1,
+        "maxProperties": 40,
+        "additionalProperties": {
+         "type": [
+          "string",
+          "integer",
+          "boolean",
+          "null"
+         ],
+         "description": "Money is a whole number in the smallest unit of its currency."
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/support/tickets/{record}": {
+   "get": {
+    "operationId": "support_tickets_get",
+    "tags": [
+     "LynkSupport"
+    ],
+    "security": [
+     {
+      "key": [
+       "support:tickets.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "patch": {
+    "operationId": "support_tickets_change",
+    "tags": [
+     "LynkSupport"
+    ],
+    "security": [
+     {
+      "key": [
+       "support:tickets.write"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "minProperties": 1,
+        "maxProperties": 40,
+        "additionalProperties": {
+         "type": [
+          "string",
+          "integer",
+          "boolean",
+          "null"
+         ],
+         "description": "Money is a whole number in the smallest unit of its currency."
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/support/articles": {
+   "get": {
+    "operationId": "support_articles_list",
+    "tags": [
+     "LynkSupport"
+    ],
+    "security": [
+     {
+      "key": [
+       "support:articles.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "after",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      },
+      "description": "A list shows 50 records at a time. To get the next ones, send the last record's number as after."
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "post": {
+    "operationId": "support_articles_make",
+    "tags": [
+     "LynkSupport"
+    ],
+    "security": [
+     {
+      "key": [
+       "support:articles.write"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "maxLength": 200
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "minProperties": 1,
+        "maxProperties": 40,
+        "additionalProperties": {
+         "type": [
+          "string",
+          "integer",
+          "boolean",
+          "null"
+         ],
+         "description": "Money is a whole number in the smallest unit of its currency."
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   }
+  },
+  "/v1/support/articles/{record}": {
+   "get": {
+    "operationId": "support_articles_get",
+    "tags": [
+     "LynkSupport"
+    ],
+    "security": [
+     {
+      "key": [
+       "support:articles.read"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "only",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "If-None-Match",
+      "in": "header",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "default": {
+      "$ref": "#/components/responses/Problem"
+     }
+    }
+   },
+   "patch": {
+    "operationId": "support_articles_change",
+    "tags": [
+     "LynkSupport"
+    ],
+    "security": [
+     {
+      "key": [
+       "support:articles.write"
+      ]
+     }
+    ],
+    "parameters": [
+     {
+      "name": "record",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "business",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "LynkOmni-Version",
+      "in": "header",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "2026-12-23"
+       ]
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "minProperties": 1,
+        "maxProperties": 40,
+        "additionalProperties": {
+         "type": [
+          "string",
+          "integer",
+          "boolean",
+          "null"
+         ],
+         "description": "Money is a whole number in the smallest unit of its currency."
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
         }
        }
       }

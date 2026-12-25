@@ -202,6 +202,7 @@
   "/suite",
   "/suppliers",
   "/support",
+  "/support-desk",
   "/survey",
   "/tracking",
   "/trust",
@@ -570,7 +571,11 @@
   "/external/motion/checks",
   "/external/motion/checks/new",
   "/check",
+  "/search-research",
+  "/support-desk",
   "/external/check",
+  "/external/search-research",
+  "/external/support-desk",
   "/map",
   "/external/map",
   "/guard/rounds",
@@ -612,7 +617,24 @@
   "/business/settings/work-apps",
   "/external/business/settings/work-apps",
   "/business/settings/passes",
-  "/external/business/settings/passes"
+  "/external/business/settings/passes",
+  "/health/homes",
+  "/health/homes/today",
+  "/health/homes/home",
+  "/health/homes/person",
+  "/health/homes/box",
+  "/health/homes/team",
+  "/health/check-in",
+  "/health/board",
+  "/health/cover",
+  "/health/cover/claim",
+  "/health/cover/approvals",
+  "/health/cover/members",
+  "/health/cover/payments",
+  "/health/cover/report",
+  "/external/gate/desk",
+  "/gate/kiosk",
+  "/school/staff"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -688,7 +710,15 @@
   "/authorize",
   "/code",
   "/passes",
-  "/passes/show"
+  "/passes/show",
+  "/shopping",
+  "/cards",
+  "/names",
+  "/ideas",
+  "/health/cover",
+  "/school/cards",
+  "/school/plan",
+  "/school/fees"
  ],
  "pay_paths": [
   "/r/{LORCP}",
@@ -710,6 +740,7 @@
   "/track/{LOSHP}",
   "/track/{LOSHP}/custody",
   "/{username}/queue",
+  "/{username}/scan-and-pay",
   "/track/{LOTKT}",
   "/{username}/surveys/{LOSRV}",
   "/{username}/surveys/{LOSRV}/verified",
@@ -718,7 +749,8 @@
   "/track/shared",
   "/{username}/check",
   "/{username}/chat",
-  "/{username}/map"
+  "/{username}/map",
+  "/{username}/booking"
  ],
  "username_rule": {
   "format": "instagram",
@@ -863,9 +895,11 @@
    "/motion/checks",
    "/motion/checks/new",
    "/check",
+   "/support-desk",
    "/map",
    "/business/settings/work-apps",
-   "/business/settings/passes"
+   "/business/settings/passes",
+   "/search-research"
   ],
   "storefront_only": [
    "/external/academy/listings",
@@ -885,7 +919,8 @@
    "/external/business/public-page",
    "/external/support",
    "/external/survey/panel",
-   "/external/queue/public-page"
+   "/external/queue/public-page",
+   "/external/gate/desk"
   ],
   "shared": [
    "/stock",
@@ -995,7 +1030,23 @@
    "/health/ward/patient",
    "/health/ward/round",
    "/health/ward/dose",
-   "/health/ward/shift"
+   "/health/ward/shift",
+   "/health/homes",
+   "/health/homes/today",
+   "/health/homes/home",
+   "/health/homes/person",
+   "/health/homes/box",
+   "/health/homes/team",
+   "/health/check-in",
+   "/health/board",
+   "/health/cover",
+   "/health/cover/claim",
+   "/health/cover/approvals",
+   "/health/cover/members",
+   "/health/cover/payments",
+   "/health/cover/report",
+   "/gate/kiosk",
+   "/school/staff"
   ],
   "public": {
    "lists": [
@@ -1018,7 +1069,8 @@
     "shop.lynkomni.com/{username}/surveys/{LOSRV}",
     "shop.lynkomni.com/{username}/certificates/{LODOC}",
     "shop.lynkomni.com/{username}/check",
-    "shop.lynkomni.com/{username}/chat"
+    "shop.lynkomni.com/{username}/chat",
+    "shop.lynkomni.com/{username}/booking"
    ]
   }
  },
@@ -1058,7 +1110,10 @@
    "shop-page",
    "health-my",
    "vote-page",
-   "support-own"
+   "support-own",
+   "exchange-phone",
+   "school-family",
+   "booking-page"
   ],
   "no_browser": "Every device in catalog/emulators.v1.json (shared staff devices, kiosks, customer displays, stands and boards), the button phone, the mesh relay and the virtual card never open an outside site: they show the address as text and its QR for the person's own phone (outAddressHtml), with the same words.",
   "chat": "Links typed in a chat are never opened by themselves and always go through the notice.",

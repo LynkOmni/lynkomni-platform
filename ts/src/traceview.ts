@@ -86,7 +86,7 @@ export class TraceView {
 
   private tg = new DataGrid("tc", [], 0); private tgWhy: (string | null)[] = [];
   private grid(): DataGrid {
-    const cols: GridCol[] = [{ key: "ref", label: "acl_col_reference", kind: "text", example: "CM-1001" }, { key: "from", label: "wh_f_from", kind: "text" }, { key: "to", label: "wh_f_to", kind: "text" }, { key: "carrier", label: "tc_carrier", kind: "text" }, { key: "pieces", label: "tc_pieces", kind: "text" }, { key: "kg", label: "tc_kg_each", kind: "text" }, { key: "leave", label: "tc_leaves", kind: "date" }, { key: "arrive", label: "tc_arrives", kind: "date" }];
+    const cols: GridCol[] = [{ key: "ref", label: "acl_col_reference", kind: "text", example: "CM-1001" }, { key: "from", label: "wh_f_place_from", kind: "text" }, { key: "to", label: "wh_f_place_to", kind: "text" }, { key: "carrier", label: "tc_carrier", kind: "text" }, { key: "pieces", label: "tc_pieces", kind: "text" }, { key: "kg", label: "tc_kg_each", kind: "text" }, { key: "leave", label: "tc_leaves", kind: "date" }, { key: "arrive", label: "tc_arrives", kind: "date" }];
     const g = new DataGrid("tc", cols, 0), blank = Object.fromEntries(cols.map((c) => [c.key, ""]));
     g.rows = this.tg.rows.length ? this.tg.rows : [{ ...blank }, { ...blank }];
     (g as unknown as { pasted: string }).pasted = (this.tg as unknown as { pasted: string }).pasted ?? "";

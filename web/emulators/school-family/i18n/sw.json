@@ -1,0 +1,31 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sw",
+ "native": "Kiswahili",
+ "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "texts": {
+  "fam_absent": "{name} amewekwa kuwa hayupo leo.",
+  "fam_absent_how": "Piga simu shuleni ikiwa si sahihi.",
+  "fam_agree": "Ulichokubali",
+  "fam_best": "Somo bora: {subject}",
+  "fam_down": "{subject} limeshuka kwa {share}",
+  "fam_eve": "Siku kabla ya mtihani",
+  "fam_fetch": "Nani anaweza kumchukua {name}",
+  "fam_grow": "Nafasi kubwa ya kukua: {subject}",
+  "fam_no_card": "Bado hakuna kadi ya ripoti ya kuona.",
+  "fam_no_exams": "Hakuna mitihani iliyopangwa.",
+  "fam_no_place": "Shule haionyeshi kamwe mahali mtoto alipo.",
+  "fam_nothing": "Hakuna cha kuona hapa.",
+  "fam_pay_wait": "Tunamsubiri mtoa huduma wa malipo. Yanahesabiwa akithibitisha.",
+  "fam_plan": "Mpango wa kusoma",
+  "fam_plan_note": "Pendekezo kutokana na siku za mitihani na alama hadi sasa. Hamisha siku upendavyo.",
+  "fam_rest": "Siku bila kusoma",
+  "fam_sample": "Familia ya mfano. Hakuna kitu halisi hapa.",
+  "fam_stop": "Ondoa kibali",
+  "fam_title": "Watoto wangu shuleni",
+  "fam_up": "{subject} limepanda kwa {share}",
+  "fam_yes": "Nakubali"
+ }
+}

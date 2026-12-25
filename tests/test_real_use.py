@@ -11,7 +11,8 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # service -> (engine, view, the pages the view draws)
 # service -> (engine, view, the pages the view draws, the engine's class)
-WORKING = {"lynkacc": ("ts/src/acclive.ts", "ts/src/accview.ts", "ACC_PAGES", "LiveBooks"),
+WORKING = {"lynkexchange": ("ts/src/xclive.ts", "ts/src/xcdesk.ts", "XD_PAGES", "LiveExchange"),
+           "lynkacc": ("ts/src/acclive.ts", "ts/src/accview.ts", "ACC_PAGES", "LiveBooks"),
            "lynkcrm": ("ts/src/crmlive.ts", "ts/src/crmview.ts", "CRM_PAGES", "LiveCRM"),
            "lynkinv": ("ts/src/invlive.ts", "ts/src/invview.ts", "INV_PAGES", "LiveInvoices"),
            "lynkhr": ("ts/src/workforcelive.ts", "ts/src/workforceview.ts", "WORKFORCE_PAGES", "LiveWorkforce"),
@@ -28,6 +29,7 @@ WORKING = {"lynkacc": ("ts/src/acclive.ts", "ts/src/accview.ts", "ACC_PAGES", "L
            "lynktrace": ("ts/src/tracewide.ts", "ts/src/traceview.ts", "TC_PAGES", "LiveTraceWide"),
            "lynkmotion_land": ("ts/src/coachlive.ts", "ts/src/coachview.ts", "DV_PAGES", "LiveCoach"),
            "lynkmotion_sea": ("ts/src/sealive.ts", "ts/src/seaairview.ts", "SEA_PAGES", "LiveSea"),
+           "lynkbooking": ("ts/src/booklive.ts", "ts/src/bookview.ts", "BO_PAGES", "LiveBooking"),
            "lynkmotion_air": ("ts/src/airlive.ts", "ts/src/seaairview.ts", "AIR_PAGES", "LiveAir")}
 
 

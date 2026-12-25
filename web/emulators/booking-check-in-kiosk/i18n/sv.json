@@ -1,0 +1,11 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sv",
+ "native": "Svenska",
+ "source_sha256": "539bc6712e65589726e0013018684ffc786c39729aeba50035675659910857f0",
+ "texts": {
+  "title": "LynkBooking incheckningskiosk"
+ }
+}

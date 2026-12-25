@@ -1325,6 +1325,39 @@
     "version"
    ],
    "note": "A version of a business's own app went live, after it was tried and approved by someone who did not make it."
+  },
+  "CardSideChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "card",
+    "what",
+    "state"
+   ],
+   "note": "A cardholder changed their own spending rules, stopped a shop from taking money or told the issuer of a trip (services/card_side.py). Never the shop, the countries or an amount."
+  },
+  "LearnerAbsent": {
+   "written_by": "cloud",
+   "payload": [
+    "class",
+    "day",
+    "part",
+    "learners"
+   ],
+   "note": "LynkSchool: one class's register for one session says who is away without a reason (learners as references, never a name or a reason). Triggers school-absence-to-guardian."
+  },
+  "GuardianTold": {
+   "written_by": "automation",
+   "payload": [
+    "what",
+    "learner",
+    "day",
+    "part",
+    "channel",
+    "lang",
+    "held_until",
+    "by_automation"
+   ],
+   "note": "LynkSchool: a guardian the school and a court allow was told that a learner was marked absent, or that the mark was put right. Never a name, a contact, a reason or that a limit exists."
   }
  }
 }

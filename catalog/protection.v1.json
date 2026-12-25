@@ -420,5 +420,51 @@
    "other": null
   },
   "rule": "A round is a list of points that a person walks and scans. A scan shows that the code was read at that time, never where the person was: no position is kept. A point whose code cannot be read is marked by hand with a reason and stays marked by hand. A point seen sooner than its walk takes is something to look at, never an accusation. A round is never blocked: points not seen are finished with a reason, and the owner and managers are told once. Codes are kept only as fingerprints. LynkCCTV and LynkGate use these same rounds."
+ },
+ "teams": {
+  "plan": [
+   "owner",
+   "manager",
+   "operator"
+  ],
+  "kinds": [
+   "vote",
+   "visit",
+   "delivery",
+   "guard",
+   "other"
+  ],
+  "carry": [
+   "nothing",
+   "ballots",
+   "cash"
+  ],
+  "two_people": [
+   "ballots",
+   "cash"
+  ],
+  "people": [
+   1,
+   50
+  ],
+  "every_s": [
+   900,
+   14400
+  ],
+  "alone_every_s": 3600,
+  "remind_s": 300,
+  "late_s": 600,
+  "urgent_s": 1800,
+  "longer_s": 7200,
+  "span_s": 172800,
+  "future_s": 300,
+  "ways": [
+   "app",
+   "text",
+   "call",
+   "button"
+  ],
+  "keep_days": 30,
+  "rule": "People sent out to work say they are fine at set times, and when they are back. Who goes is asked and agrees first. Nobody carries ballots or cash alone, and someone alone is asked at least every hour. A missed time is first a reminder to the person, then an incident in LynkSentry, then an urgent one; it is never an accusation. Only the time and the way someone answered are kept, never where they are. A message that arrives late counts from the time it was sent. Saying \"I am fine\" never ends a call for help. Someone at the desk who spoke to a person writes how they know. Nobody is forgotten: a team ends only when everyone is back, or an owner or manager writes why. The names are deleted after 30 days. It is free on every plan."
  }
 }

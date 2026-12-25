@@ -17,6 +17,11 @@
    "attend.was_this_you",
    "attend.visitor"
   ],
+  "lynkbooking": [
+   "booking.business",
+   "booking.ticket",
+   "booking.message"
+  ],
   "lynkcheck": [
    "device.fit",
    "message.origin",
@@ -40,6 +45,11 @@
   "lynkqueue": [
    "queue.ticket",
    "queue.staff_pattern"
+  ],
+  "lynkschool": [
+   "school.fetch",
+   "school.roll_call",
+   "school.meal"
   ],
   "lynksurvey": [
    "survey.answer",
@@ -1961,6 +1971,272 @@
    },
    "kind": "helper.permission",
    "native": "over_limit"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "school.fetch",
+    "native": "named",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkschool"
+   },
+   "kind": "school.fetch",
+   "native": "named"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "school.fetch",
+    "native": "not_named",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkschool"
+   },
+   "kind": "school.fetch",
+   "native": "not_named"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "school.roll_call",
+    "native": "all_found",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkschool"
+   },
+   "kind": "school.roll_call",
+   "native": "all_found"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "school.roll_call",
+    "native": "looking",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "lynkschool"
+   },
+   "kind": "school.roll_call",
+   "native": "looking"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "school.roll_call",
+    "native": "ended_missing",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynkschool"
+   },
+   "kind": "school.roll_call",
+   "native": "ended_missing"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "school.meal",
+    "native": "fine",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkschool"
+   },
+   "kind": "school.meal",
+   "native": "fine"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "school.meal",
+    "native": "must_not_eat",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkschool"
+   },
+   "kind": "school.meal",
+   "native": "must_not_eat"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "booking.business",
+    "native": "verified",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkbooking"
+   },
+   "kind": "booking.business",
+   "native": "verified"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "booking.business",
+    "native": "refused",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkbooking"
+   },
+   "kind": "booking.business",
+   "native": "refused"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "booking.business",
+    "native": "look",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynkbooking"
+   },
+   "kind": "booking.business",
+   "native": "look"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "booking.business",
+    "native": "waiting",
+    "person_decides": false,
+    "record": "own",
+    "result": "waiting",
+    "service": "lynkbooking"
+   },
+   "kind": "booking.business",
+   "native": "waiting"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "booking.ticket",
+    "native": "ok",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkbooking"
+   },
+   "kind": "booking.ticket",
+   "native": "ok"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "booking.ticket",
+    "native": "used",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkbooking"
+   },
+   "kind": "booking.ticket",
+   "native": "used"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "booking.ticket",
+    "native": "early",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkbooking"
+   },
+   "kind": "booking.ticket",
+   "native": "early"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "booking.ticket",
+    "native": "over",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkbooking"
+   },
+   "kind": "booking.ticket",
+   "native": "over"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "booking.ticket",
+    "native": "elsewhere",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkbooking"
+   },
+   "kind": "booking.ticket",
+   "native": "elsewhere"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "booking.ticket",
+    "native": "not_valid",
+    "person_decides": false,
+    "record": "own",
+    "result": "not_passed",
+    "service": "lynkbooking"
+   },
+   "kind": "booking.ticket",
+   "native": "not_valid"
+  },
+  {
+   "expect": {
+    "acts_alone": true,
+    "billed": false,
+    "kind": "booking.message",
+    "native": "no_sign",
+    "person_decides": false,
+    "record": "own",
+    "result": "passed",
+    "service": "lynkbooking"
+   },
+   "kind": "booking.message",
+   "native": "no_sign"
+  },
+  {
+   "expect": {
+    "acts_alone": false,
+    "billed": false,
+    "kind": "booking.message",
+    "native": "signs",
+    "person_decides": true,
+    "record": "own",
+    "result": "please_check",
+    "service": "lynkbooking"
+   },
+   "kind": "booking.message",
+   "native": "signs"
   }
  ],
  "description": "Shared cases for LynkCheck's one check engine (catalog/checks.v1.json): every built kind with each of its own outcomes and the result the Python reference gives. Generated by tools/checks_vectors.py.",

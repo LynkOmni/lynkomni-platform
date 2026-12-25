@@ -8,6 +8,7 @@ import type { LiveBooks } from "./acclive.js";
 import { STOCK } from "./stock.generated.js";
 import { ACC_PEOPLE } from "./accview.js";
 import { noticeHtml } from "./errorbox.js";
+import { alertNoteHtml } from "./alertcard.js";
 import { DataGrid } from "./datagrid.js";
 import type { GridCol } from "./datagrid.js";
 import { parseAmount } from "./enterprise.js";
@@ -145,7 +146,7 @@ export class StockView {
     const recv = rt ? `<section class="of-form"><h2>${whEsc(this.t("bu_receive_title", { no: rno }))}</h2><div class="acl-form">${this.select("whRcLine", "rcline", "so_f_item", rt.lines.map((l, i) => [String(i), l.sku] as [string, string]))}${this.field("whRcQty", "rcqty", "so_f_qty", "of_hint_qty", "decimal")}</div><div class="acl-acts">${this.btn(`receivetr:${rno}`, "bu_receive", "primary")}${this.btn("close", "crl_cancel")}</div></section>` : "";
     const whs = this.whOpts();
     return `${this.top("st_transfers")}<p class="note">${whEsc(this.t("wh_transfer_rule"))}</p>${recv}
-      <section class="of-form"><h2>${whEsc(this.t("wh_new_transfer"))}</h2><div class="acl-form">${this.select("whTrFrom", "trfrom", "wh_f_from", whs)}${this.select("whTrTo", "trto", "wh_f_to", whs.length > 1 ? [whs[1]!, whs[0]!, ...whs.slice(2)] : whs)}</div>${this.grid("tr", this.trCols()).html(this.c.t, whEsc, "of:wh:grid")}<div class="acl-acts">${this.btn("ship", "wh_ship", "primary")}</div></section>
+      <section class="of-form"><h2>${whEsc(this.t("wh_new_transfer"))}</h2><div class="acl-form">${this.select("whTrFrom", "trfrom", "wh_f_place_from", whs)}${this.select("whTrTo", "trto", "wh_f_place_to", whs.length > 1 ? [whs[1]!, whs[0]!, ...whs.slice(2)] : whs)}</div>${this.grid("tr", this.trCols()).html(this.c.t, whEsc, "of:wh:grid")}<div class="acl-acts">${this.btn("ship", "wh_ship", "primary")}</div></section>
       <h2>${whEsc(this.t("wh_transfers"))}</h2>${list.length ? this.table(["so_col_no", "wh_col_route", "bu_col_lines", "of_col_amount", "wh_col_in_transit", "of_col_state", "of_col_action"], list, [3, 4]) : `<p class="note">${whEsc(this.t("so_none"))}</p>`}`;
   }
 
@@ -178,7 +179,7 @@ export class StockView {
     return `${this.top("st_counts")}<p class="note">${whEsc(this.t("wh_counts_rule"))}</p>${countBox}${reject}
       <section class="of-form"><h2>${whEsc(this.t("wh_start_count"))}</h2><div class="acl-form">${this.select("whCnWh", "cnwh", "wh_f_warehouse", this.whOpts())}${this.select("whCnBlind", "cnblind", "wh_f_blind", [["yes", this.t("wh_blind")], ["no", this.t("wh_open")]])}</div><div class="acl-acts">${this.btn("startcount", "wh_start_count", "primary")}</div></section>
       <h2>${whEsc(this.t("wh_counts"))}</h2>${counts.length ? this.table(["so_col_no", "wh_f_warehouse", "wh_f_kind", "wh_col_counter", "of_col_state", "of_col_amount", "of_col_action"], counts, [5]) : `<p class="note">${whEsc(this.t("so_none"))}</p>`}
-      <h2>${whEsc(this.t("wh_write_offs"))}</h2><p class="note">${whEsc(this.t("wh_write_off_rule"))}</p>${expired.length ? `<p class="note">${whEsc(this.t("wh_expired_waiting", { n: expired.length }))}</p>` : ""}${wos.length ? this.table(["so_col_no", "so_f_item", "wh_col_where", "so_f_qty", "acl_f_reason", "of_col_state", "of_col_amount", "of_col_action"], wos, [3, 6]) : ""}
+      <h2>${whEsc(this.t("wh_write_offs"))}</h2><p class="note">${whEsc(this.t("wh_write_off_rule"))}</p>${expired.length ? alertNoteHtml(this.t, { word: "please_check", text: this.t("wh_expired_waiting", { n: expired.length }) }) : ""}${wos.length ? this.table(["so_col_no", "so_f_item", "wh_col_where", "so_f_qty", "acl_f_reason", "of_col_state", "of_col_amount", "of_col_action"], wos, [3, 6]) : ""}
       <div class="acl-form">${this.select("whWoItem", "wosku", "so_f_item", this.itemOpts())}${this.select("whWoWh", "wowh", "wh_f_warehouse", this.whOpts())}${this.field("whWoLot", "wolot", "wh_f_lot", "wh_hint_lot")}${this.field("whWoSer", "woserial", "wh_f_serial", "wh_hint_serial")}${this.field("whWoQty", "woqty", "so_f_qty", "of_hint_qty", "decimal")}${this.select("whWoWhy", "woreason", "acl_f_reason", STOCK.write_offs.reasons.map((r) => [r, this.t(`wh_r_${r}`)] as [string, string]))}</div><div class="acl-acts">${this.btn("askwo", "wh_ask_write_off")}</div>
       <h2>${whEsc(this.t("wh_below_nothing"))}</h2><p class="note">${whEsc(this.t("wh_negative_rule"))}</p>${flags.length ? this.table(["so_f_item", "wh_f_warehouse", "wh_col_short", "acl_f_ref", "of_col_date"], flags, [2]) : `<p class="note">${whEsc(this.t("so_none"))}</p>`}
       ${this.select("whNeg", "negative", "wh_f_negative", STOCK.negative.policies.map((p) => [p, this.t(`wh_n_${p}`)] as [string, string]))}<div class="acl-acts">${this.btn("setneg", "acl_save")}</div>

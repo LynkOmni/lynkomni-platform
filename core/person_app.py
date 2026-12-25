@@ -58,8 +58,9 @@ def read_code(text):
     whole, sep, private = text.partition("#")                 # a ballot's private code stands only after the #, and is never given back
     if sep:
         m = _ADDRESS.match(whole)
-        if m and not m.group(3) and _PRIVATE.match(private) and any(c.get("private") and c["host"] == m.group(1).lower() and c["path"] == m.group(2) for c in SCAN["codes"]):
-            return {**no, "kind": "open_ballot", "host": m.group(1).lower(), "path": m.group(2)}
+        c = next((c for c in SCAN["codes"] if c.get("private") and m and not m.group(3) and c["host"] == m.group(1).lower() and c["path"] == m.group(2)), None)
+        if c and _PRIVATE.match(private):
+            return {**no, "kind": c["kind"], "host": m.group(1).lower(), "path": m.group(2)}
         return no if m and m.group(1).lower() in SCAN["open_hosts"] else _outside(text, no)
     m = _ADDRESS.match(text)
     host = m.group(1).lower() if m else ""
@@ -102,7 +103,7 @@ def problems():
     out += [f"{p} is in two places" for p in set(pages) if pages.count(p) > 1]
     with open(os.path.join(ROOT, "catalog", "addresses.v1.json"), encoding="utf-8") as f:
         a = json.load(f)
-    paths = {"pay.lynkomni.com": a["pay_paths"], "shop.lynkomni.com": a["shop_paths"], "app.lynkomni.com": [p if isinstance(p, str) else p["path"] for p in a["app_paths"]]}
+    paths = {"pay.lynkomni.com": a["pay_paths"], "shop.lynkomni.com": a["shop_paths"], "account.lynkomni.com": a["account_paths"], "app.lynkomni.com": [p if isinstance(p, str) else p["path"] for p in a["app_paths"]]}
     with open(os.path.join(ROOT, "catalog", "vote.v1.json"), encoding="utf-8") as f:
         paths["vote.lynkomni.com"] = [v for k, v in json.load(f)["voter"]["address"].items() if k not in ("host", "rule")]
     for c in SCAN["codes"]:

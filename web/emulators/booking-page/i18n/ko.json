@@ -1,0 +1,14 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ko",
+ "native": "한국어",
+ "source_sha256": "8224b46b0c366a89307b5dfbcfb11b2f33705392ae0ddbf6fc2502d1499fb440",
+ "texts": {
+  "bc_m_bad": "티켓이 결제되지 않았습니다. {address}에서 다시 결제하세요",
+  "bc_m_hello": "환영합니다! 문은 14:00에 엽니다.",
+  "bc_m_thanks": "감사합니다, 그때 봬요.",
+  "title": "LynkBooking"
+ }
+}

@@ -39,5 +39,22 @@
  "mtp_so_has": "Someone is dealing with it.",
  "mtp_so_call": "If you are in danger, call your local emergency number.",
  "mtp_so_pin": "To say you are safe, you type your PIN again.",
- "mtp_so_wait": "No internet: your call for help goes as soon as there is a link. If you can, call someone."
+ "mtp_so_wait": "No internet: your call for help goes as soon as there is a link. If you can, call someone.",
+ "mtp_dev_off": "Location is switched off for this phone. The owner or a manager can switch it on.",
+ "mtp_open_only": "Your phone shares your position only while this page is open. To share it for the whole shift, always allow location in the phone's settings.",
+ "mtp_refused": "Your phone does not allow location for this page. Allow it in the phone's settings.",
+ "mtp_te_ask": "{shop} asks you to go to {place} with {name}.",
+ "mtp_te_rule": "You say you are fine at set times. Only the time is kept, never where you are.",
+ "mtp_te_yes": "Yes, I will go",
+ "mtp_te_out": "You are out: {place}",
+ "mtp_te_by": "Say you are fine by {time}",
+ "mtp_te_due": "It is time to say you are fine.",
+ "mtp_te_late": "Nobody has heard from you since {time}. The people in charge were told.",
+ "mtp_te_fine": "I am fine",
+ "mtp_te_back": "I am back",
+ "mtp_te_longer": "Still busy here: one more hour",
+ "mtp_te_said": "You said you are fine at {time}.",
+ "mtp_te_wait": "No internet: your answer goes as soon as there is a link, with the time you pressed.",
+ "mtp_te_done": "You are back. Everyone in charge can see it.",
+ "mtp_te_eg": "Polling place 12"
 }

@@ -38,3 +38,14 @@ def features(tier):
 def assist_may(action):
     """False for anything LynkAssist never does in LynkSchool (80.16): a named person decides."""
     return action not in SCHOOL["assist"]["never"]
+
+
+def comment_parts(subjects, sessions, here_bp):
+    """What LynkAssist may say in a draft report comment (record.report_card.comment): the strongest subjects, those to grow in, how
+    often the learner came and work without a mark. `subjects` is a list of {"subject", "bp", "missing"}; it decides nothing."""
+    r = SCHOOL["record"]["report_card"]["comment"]
+    marked = [x for x in subjects if x["bp"] is not None]
+    strong = sorted((x for x in marked if x["bp"] >= r["strong_bp"]), key=lambda x: -x["bp"])[:r["most"]]
+    grow = sorted((x for x in marked if x["bp"] < r["grow_bp"]), key=lambda x: x["bp"])[:r["most"]]
+    return {"strong": [x["subject"] for x in strong], "grow": [x["subject"] for x in grow],
+            "here_bp": here_bp if sessions else None, "missing": sum(len(x["missing"]) for x in subjects)}
