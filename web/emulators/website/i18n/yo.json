@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "6ef99d54f9503de83dbdd96fa4fd415c54711fb20b1af4b7efb5dc60722f7d64",
+ "source_sha256": "ccc8c7ad379cd5e0f81162462e509037fd5bd5646383b9f8d2b3ced7695b3787",
  "texts": {
   "seo_desc_www-about": "LynkOmni ń ràn yín lọ́wọ́ láti ṣàkóso iṣẹ́ òwò yín, owó yín àti ìgbésí ayé yín, gbogbo rẹ̀ láti inú áàpù kan, lórí ayélujára tàbí láìsí. CruxOmni Group ló ṣe é.",
   "seo_desc_www-about-facts": "Gbogbo nọ́ńbà ojú ìwé yìí wá láti inú àkọsílẹ̀ wa. Ẹ lè fa ọ̀rọ̀ yọ láti ojú ìwé yìí.",
@@ -316,6 +316,7 @@
   "ws_ck_clear": "Pa àwọn ètò mi rẹ́",
   "ws_ck_clear_keeps": "Ìwọlé yín, ọ̀rọ̀ tí ẹ tẹ̀ tí ẹ kò rán, àti àkọsílẹ̀ tí ń dúró de ìfiránṣẹ́ máa dúró.",
   "ws_ck_cleared": "Àwọn ètò tí a pa rẹ́ lórí ẹ̀rọ yìí: {n}.",
+  "ws_ck_data_meter": "Dátà fóònù yín ní oṣù yìí àti òpin yín",
   "ws_ck_device_only": "Lórí ẹ̀rọ yìí nìkan",
   "ws_ck_draft": "Ń tọ́jú ohun tí ẹ tẹ̀ tí ẹ kò tíì fi ránṣẹ́",
   "ws_ck_easy_reading": "Bóyá ìrànlọ́wọ́ ń fi gbólóhùn kan hàn lẹ́ẹ̀kan",

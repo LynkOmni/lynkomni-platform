@@ -665,6 +665,7 @@
   "/names",
   "/ideas",
   "/expenses",
+  "/device",
   "/trips",
   "/collect",
   "/messages",

@@ -7,7 +7,7 @@
   "track": ["orders", "transactions", "trips", "collect", "tickets"],
   "scan": ["scan", "shopping"],
   "chats": ["messages", "support", "assist"],
-  "me": ["me", "answers", "attendance", "billing", "businesses", "buyers", "invoices", "memberships", "notifications", "panel", "payments", "payslips", "permissions", "privacy", "profile", "security", "start", "storefront", "wallet", "saved", "passes", "checks", "votes", "learning", "cards", "names", "ideas", "expenses"]
+  "me": ["me", "answers", "attendance", "billing", "businesses", "buyers", "invoices", "memberships", "notifications", "panel", "payments", "payslips", "permissions", "privacy", "profile", "security", "start", "storefront", "wallet", "saved", "passes", "checks", "votes", "learning", "cards", "names", "ideas", "expenses", "device"]
  },
  "scan": {
   "rule": "One Scan reads every LynkOmni code. A code only ever opens a step the person then goes on with themselves: scanning never pays, joins, collects or connects by itself. A private ballot code stands after the # of its address: the reader says it is a ballot and never repeats, keeps or logs the code. An address counts as LynkOmni's only by its whole host name over https; anything else on the web is outside and goes through the leaving notice; anything that is not an address is not opened at all. A code whose id fails its check digit is a damaged or changed code and is refused.",

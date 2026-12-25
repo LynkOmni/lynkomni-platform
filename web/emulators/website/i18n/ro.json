@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "6ef99d54f9503de83dbdd96fa4fd415c54711fb20b1af4b7efb5dc60722f7d64",
+ "source_sha256": "ccc8c7ad379cd5e0f81162462e509037fd5bd5646383b9f8d2b3ced7695b3787",
  "texts": {
   "seo_desc_www-about": "LynkOmni vă ajută să vă conduceți afacerea, banii și viața, totul dintr-o singură aplicație, online sau offline. Creat de CruxOmni Group.",
   "seo_desc_www-about-facts": "Fiecare cifră de pe această pagină provine din propriile noastre registre. Puteți cita această pagină.",
@@ -316,6 +316,7 @@
   "ws_ck_clear": "Ștergeți setările mele",
   "ws_ck_clear_keeps": "Conectarea, textul netrimis și înregistrările care așteaptă să fie trimise rămân.",
   "ws_ck_cleared": "Setări șterse pe acest dispozitiv: {n}.",
+  "ws_ck_data_meter": "Datele dumneavoastră mobile de luna aceasta și limita",
   "ws_ck_device_only": "Doar pe acest dispozitiv",
   "ws_ck_draft": "Păstrează ce ați scris și nu ați trimis încă",
   "ws_ck_easy_reading": "Dacă ajutorul apare câte o propoziție pe rând",

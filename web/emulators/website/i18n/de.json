@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "6ef99d54f9503de83dbdd96fa4fd415c54711fb20b1af4b7efb5dc60722f7d64",
+ "source_sha256": "ccc8c7ad379cd5e0f81162462e509037fd5bd5646383b9f8d2b3ced7695b3787",
  "texts": {
   "seo_desc_www-about": "LynkOmni hilft Ihnen, Ihr Geschäft, Ihr Geld und Ihr Leben zu führen, alles in einer App, online oder offline. Von CruxOmni Group.",
   "seo_desc_www-about-facts": "Jede Zahl auf dieser Seite stammt aus unseren eigenen Aufzeichnungen. Sie dürfen diese Seite zitieren.",
@@ -316,6 +316,7 @@
   "ws_ck_clear": "Meine Einstellungen löschen",
   "ws_ck_clear_keeps": "Ihre Anmeldung, nicht gesendete Eingaben und Einträge, die auf das Senden warten, bleiben.",
   "ws_ck_cleared": "Auf diesem Gerät gelöschte Einstellungen: {n}.",
+  "ws_ck_data_meter": "Ihre mobilen Daten in diesem Monat und Ihre Grenze",
   "ws_ck_device_only": "Nur auf diesem Gerät",
   "ws_ck_draft": "Bewahrt Getipptes, das noch nicht gesendet ist",
   "ws_ck_easy_reading": "Ob die Hilfe Satz für Satz angezeigt wird",

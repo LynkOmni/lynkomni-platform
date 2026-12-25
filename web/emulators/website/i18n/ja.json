@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "6ef99d54f9503de83dbdd96fa4fd415c54711fb20b1af4b7efb5dc60722f7d64",
+ "source_sha256": "ccc8c7ad379cd5e0f81162462e509037fd5bd5646383b9f8d2b3ced7695b3787",
  "texts": {
   "seo_desc_www-about": "LynkOmni は、ビジネス、お金、暮らしを 1 つのアプリで管理できるよう支えます。オンラインでもオフラインでも使えます。CruxOmni Group が開発。",
   "seo_desc_www-about-facts": "このページの数字はすべて当社の記録に基づいています。このページは引用できます。",
@@ -316,6 +316,7 @@
   "ws_ck_clear": "設定を消去",
   "ws_ck_clear_keeps": "ログイン、未送信の入力、送信待ちの記録はそのまま残ります。",
   "ws_ck_cleared": "この端末で消去した設定：{n}。",
+  "ws_ck_data_meter": "今月のモバイルデータと上限",
   "ws_ck_device_only": "この端末だけ",
   "ws_ck_draft": "入力してまだ送っていない内容を保存します",
   "ws_ck_easy_reading": "ヘルプを一文ずつ表示するかどうか",

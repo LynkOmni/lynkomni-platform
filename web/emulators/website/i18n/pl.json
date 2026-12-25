@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "6ef99d54f9503de83dbdd96fa4fd415c54711fb20b1af4b7efb5dc60722f7d64",
+ "source_sha256": "ccc8c7ad379cd5e0f81162462e509037fd5bd5646383b9f8d2b3ced7695b3787",
  "texts": {
   "seo_desc_www-about": "LynkOmni pomaga prowadzić firmę, finanse i życie, wszystko w jednej aplikacji, online lub offline. Tworzone przez CruxOmni Group.",
   "seo_desc_www-about-facts": "Każda liczba na tej stronie pochodzi z naszych własnych zapisów. Możesz cytować tę stronę.",
@@ -316,6 +316,7 @@
   "ws_ck_clear": "Wyczyść moje ustawienia",
   "ws_ck_clear_keeps": "Zalogowanie, niewysłany tekst i wpisy czekające na wysłanie zostają.",
   "ws_ck_cleared": "Ustawienia wyczyszczone na tym urządzeniu: {n}.",
+  "ws_ck_data_meter": "Twoje dane komórkowe w tym miesiącu i Twój limit",
   "ws_ck_device_only": "Tylko na tym urządzeniu",
   "ws_ck_draft": "Przechowuje to, co wpisano i jeszcze nie wysłano",
   "ws_ck_easy_reading": "Czy pomoc jest pokazywana zdanie po zdaniu",
