@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "4123ac0a9762290adf9174fe06fa9dc26dcad9641660d26fd6cc1491e170b538",
+ "source_sha256": "04953fe0f43657b5be048e2de053d0e97fdc1f043374cbce22672743970f96e1",
  "texts": {
   "acl_accounts_added": "{n} rekeningen toegevoegd.",
   "acl_accounts_how": "Voeg zoveel rekeningen toe als je nodig hebt: typ er één per rij, voeg rijen toe of plak ze uit een spreadsheet.",
@@ -3233,6 +3233,7 @@
   "dp_si_name": "Weergavenaam",
   "dp_si_out": "Adres dat we inlichten als iemand uitlogt (optioneel)",
   "dp_si_server": "Mijn app heeft een eigen server die een geheim kan bewaren",
+  "dp_si_stay": "Houd mensen ingelogd tot ze het stoppen",
   "dp_si_wait": "Tot LynkOmni dit heeft gecontroleerd, kan alleen je eigen team inloggen.",
   "dp_si_why": "Waarom je het vraagt, in woorden die mensen lezen",
   "dp_si_work": "Werkaccount",

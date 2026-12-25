@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "4123ac0a9762290adf9174fe06fa9dc26dcad9641660d26fd6cc1491e170b538",
+ "source_sha256": "04953fe0f43657b5be048e2de053d0e97fdc1f043374cbce22672743970f96e1",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -3233,6 +3233,7 @@
   "dp_si_name": "Megjelenített név",
   "dp_si_out": "Cím, amelyet értesítünk, ha valaki kijelentkezik (nem kötelező)",
   "dp_si_server": "Az alkalmazásomnak saját szervere van, amely titkot tud őrizni",
+  "dp_si_stay": "Az emberek bejelentkezve maradnak, amíg le nem állítják",
   "dp_si_wait": "Amíg a LynkOmni ezt nem ellenőrizte, csak az Ön csapata jelentkezhet be.",
   "dp_si_why": "Miért kéri, olyan szavakkal, amelyeket az emberek olvasnak",
   "dp_si_work": "Munkahelyi fiók",

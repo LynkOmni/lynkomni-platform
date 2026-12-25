@@ -8,6 +8,8 @@
   "username": {"claims": ["preferred_username"], "note": "The @username."},
   "email": {"claims": ["email", "email_verified"], "note": "The confirmed email address."},
   "language": {"claims": ["locale"], "note": "The language of the account."},
+  "picture": {"claims": ["picture"], "note": "The picture the person shows, at an address of its own that stops working when the yes ends and never carries their number."},
+  "country": {"claims": ["country"], "note": "The country of the account, never a place or an address."},
   "adult": {"claims": ["adult"], "note": "Only that the person is an adult where they live. Never a birth date or an age."},
   "work": {"claims": ["org", "org_name", "org_role"], "note": "Only when the person chooses to sign in for work: a number for the organisation to this company, its trading name, and the role when the organisation allows it. Its owner allows each app first."}
  },

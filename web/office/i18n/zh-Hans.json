@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "4123ac0a9762290adf9174fe06fa9dc26dcad9641660d26fd6cc1491e170b538",
+ "source_sha256": "04953fe0f43657b5be048e2de053d0e97fdc1f043374cbce22672743970f96e1",
  "texts": {
   "acl_accounts_added": "已添加 {n} 个账户。",
   "acl_accounts_how": "按需添加任意数量的账户：每行输入一个、添加行，或从电子表格粘贴。",
@@ -3233,6 +3233,7 @@
   "dp_si_name": "显示名称",
   "dp_si_out": "有人退出登录时我们通知的地址（可选）",
   "dp_si_server": "我的应用有自己的服务器，能够保管密钥",
+  "dp_si_stay": "让用户保持登录，直到他们自己停止",
   "dp_si_wait": "在 LynkOmni 检查之前，只有你自己的团队可以登录。",
   "dp_si_why": "你为何索取，用人们会读到的话来写",
   "dp_si_work": "工作账户",

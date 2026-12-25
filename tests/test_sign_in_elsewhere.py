@@ -131,6 +131,29 @@ class Looked(Base):
         app, sec = self.make("dev", "Phone app", kind="device"); self.assertIsNone(sec)
 
 
+class FromM1(Base):
+    """A picture and a country, signing out without stopping, who runs the app, and only in the person's own browser."""
+    WHY = "So your books are there on every device"
+    def app2(self, needs=("name",), wants=(), **k):
+        app = self.e.make_app("dev", "Second", T); sec = self.e.register(app, "dev", [CB], self.WHY, needs, wants, "server", OUT, "fresh", T, **k)["client_secret"]; self.prove(app)
+        for x in ("staff1", "staff2"): self.e.look(app, x, True, now=T)
+        return app, sec
+    def claims(self, r): return E.read(r["id_token"], self.e.keys(T)["keys"])
+    def test_the_picture_shows_only_while_the_yes_stands_and_never_carries_the_number(self):
+        app, sec = self.app2(wants=("picture", "country")); show = ["pic1"]; self.p.images.shown = lambda owner, kind, for_id=None, viewer="anyone": list(show) if (owner, kind) == (self.jo, "avatar") else []
+        c = self.claims(self.swap(self.yes(("picture",), app=app, scope="openid name picture country")["code"][0], T + 1, app, sec)); ref = c["picture"].rsplit("/", 1)[1]; self.assertNotIn("country", c); self.assertNotIn(c["sub"], c["picture"])
+        self.assertEqual(self.e.picture(ref, T + 2), "pic1"); self.assertIsNone(self.e.picture("x", T)); show.clear(); self.assertIsNone(self.e.picture(ref, T + 3)); show.append("pic2"); self.assertEqual(self.e.picture(ref, T + 4), "pic2")
+        self.e.stop(self.jo, app, now=T + 5); self.assertIsNone(self.e.picture(ref, T + 6))
+        again = self.claims(self.swap(self.yes(("picture",), app=app, scope="openid name picture", now=T + 7)["code"][0], T + 8, app, sec))["picture"]; self.assertNotEqual(again, c["picture"])
+    def test_the_page_opens_only_in_the_persons_own_browser(self):
+        own = ("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1", "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36", "")
+        inside = ("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148", "Mozilla/5.0 (Linux; Android 15; Pixel 9; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/130.0 Mobile Safari/537.36")
+        self.assertEqual([E.inside_app(x) for x in own + inside], [False] * 3 + [True] * 2); self.assertTrue(E.inside_app(own[0], "iframe")); q = self.ask(); self.refused("access_denied", self.e.shown, self.jo, q, T, agent=inside[0]); self.assertTrue(self.e.shown(self.jo, q, T, agent=own[0]))
+    def test_signed_out_there_keeps_the_yes_and_the_list_says_who_runs_it_and_when_it_ends(self):
+        app, sec = self.app2(company="Second Ltd"); r = self.swap(self.yes((), app=app, scope="openid name")["code"][0], T + 1, app, sec); self.assertEqual(self.e.shown(self.jo, self.ask(app, "openid name", T + 2), T + 2)["company"], "Second Ltd")
+        self.e.sign_out_there(self.jo, app, T + 5); self.refused("invalid_token", self.e.userinfo, r["access_token"], T + 6); self.assertTrue(self.e.shown(self.jo, self.ask(app, "openid name", T + 7), T + 7)["agreed_before"]); a = self.e.apps(self.jo, T + 7)[0]; self.assertEqual((a["company"], a["ends"]), ("Second Ltd", T + 365 * DAY))
+
+
 class Stopping(Base):
     def test_stop_ends_it_at_once_and_the_app_is_told_until_it_answers(self):
         r = self.swap(self.yes()["code"][0]); sent = []; answers = [500, 200]; web = self.p.developers.web; web.post = lambda url, h, body, s: (sent.append((url, body)), answers.pop(0))[1]

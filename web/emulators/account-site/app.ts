@@ -18,8 +18,8 @@ import type { Access, AccessState } from "../../../ts/src/permissions.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { signUpHtml, signInHtml, recoverHtml, lostPhoneHtml, securityHtml, waysStart, waysAct, waysInput, waysTyped, stepUpHtml, stepUpOpen } from "../../../ts/src/waysview.js";
 import type { WaysLook } from "../../../ts/src/waysview.js";
-import { elAppsHtml, elCodeHtml, elYesHtml } from "../../../ts/src/elsewhereview.js";
-import type { ElApp, ElShown } from "../../../ts/src/elsewhereview.js";
+import { elAppsHtml, elClosingHtml, elCodeHtml, elYesHtml } from "../../../ts/src/elsewhereview.js";
+import type { ElApp, ElShown, ElStopped } from "../../../ts/src/elsewhereview.js";
 import { outsideShown } from "../../../ts/src/waysin.js";
 import { codeFieldHtml, wireCodes } from "../../../ts/src/codefield.js";
 import { phoneFieldHtml, wireFields, countryNamer, type FieldCtx } from "../../../ts/src/fields.js";
@@ -511,11 +511,11 @@ const authMark = (): string => `<div class="auth-mark">${brandMark(DATA.brand.pl
 function authSignIn(): string { wySync(); return authMark() + signInHtml(wyLook(), WY); }
 function authSignUp(): string { wySync(); return authMark() + signUpHtml(wyLook(), WY); }
 /** Continue with LynkOmni (build section 11): a made-up app asks, the person says yes to each fact, and the app joins their list. */
-const EL = { pick: new Set<string>(), apps: [] as ElApp[], told: "", hide: false, typed: "", found: false, bad: "" };
+const EL = { pick: new Set<string>(), apps: [] as ElApp[], stopped: [] as ElStopped[], told: "", hide: false, typed: "", found: false, bad: "" };
 const EL_TV = { app: "film-night", name: "Film Night", screen: "Living Room TV", code: "K7M2-QX9D", number: "47", numbers: ["27", "47", "83"] };
-const EL_APP = { app: "book-club", name: "Book Club", site: "bookclub.example.com" };
-const elAsk = (): ElShown => ({ app: EL_APP.name, purpose: "So your books are there on every device.", goesTo: EL_APP.site, teamOnly: false, me: { name: t("person_name"), username: S.signUp.username || "grace.k" },
-  facts: [{ fact: "name", needed: true, value: t("person_name") }, { fact: "email", needed: false, value: "grace@example.com" }, { fact: "adult", needed: false, value: "" }], hide: EL.hide });
+const EL_APP = { app: "book-club", name: "Book Club", company: "Book Club Ltd", site: "bookclub.example.com" };
+const elAsk = (): ElShown => ({ app: EL_APP.name, company: EL_APP.company, stays: true, again: EL.apps.some((a) => a.app === EL_APP.app), purpose: "So your books are there on every device.", goesTo: EL_APP.site, teamOnly: false, me: { name: t("person_name"), username: S.signUp.username || "grace.k" },
+  facts: [{ fact: "name", needed: true, value: t("person_name") }, { fact: "email", needed: false, value: "grace@example.com" }, { fact: "country", needed: false, value: regionName(S.country, locale(), S.country) }, { fact: "adult", needed: false, value: "" }].filter((f) => { const had = EL.apps.find((a) => a.app === EL_APP.app); return !had || had.facts.includes(f.fact); }), ...(EL.apps.some((a) => a.app === EL_APP.app) ? {} : { hide: EL.hide }) });
 function elAct(k: string, v: string): void {
   if (k === "pick") { if (EL.pick.has(v)) EL.pick.delete(v); else EL.pick.add(v); return; }   // the tick already shows it: nothing is drawn again
   else if (k === "hide") { EL.hide = !EL.hide; return; }
@@ -529,8 +529,9 @@ function elAct(k: string, v: string): void {
   else if (k === "keep") { EL.apps = EL.apps.map((a) => (a.app === v ? { ...a, idle: false } : a)); }
   else if (k === "report") { EL.apps = EL.apps.map((a) => (a.app === v ? { ...a, reported: true } : a)); EL.told = t("wy_el_reported"); }
   else if (k === "show") { EL.pick.clear(); EL.hide = false; EL.told = ""; S.screen = "authorize"; }
-  else if (k === "stop") { EL.apps = EL.apps.filter((a) => a.app !== v); EL.told = t("wy_el_stopped", { app: v === EL_TV.app ? EL_TV.name : EL_APP.name }); record("ConsentWithdrawn", "server", { scope: "developer-app" }); }
-  else { if (k === "yes") { EL.apps = [...EL.apps.filter((a) => a.app !== EL_APP.app), { app: EL_APP.app, name: EL_APP.name, facts: ["name", ...EL.pick], since: dateOf(T_NOW()), ...(EL.hide && EL.pick.has("email") ? { mail: "on" as const } : {}) }]; EL.told = t("wy_el_signed", { app: EL_APP.name }); record("ConsentGranted", "server", { scope: "developer-app" }); record("SignedInElsewhere", "server", { app: EL_APP.app }); } S.screen = "security"; }
+  else if (k === "out") { const a = EL.apps.find((x) => x.app === v); EL.told = `${a?.name ?? ""}: ${t("ev_session_revoked")}`; record("SessionRevoked", "server", { by: "self" }); }
+  else if (k === "stop") { EL.stopped = [{ name: v === EL_TV.app ? EL_TV.name : EL_APP.name, state: "asked" }, ...EL.stopped]; EL.apps = EL.apps.filter((a) => a.app !== v); EL.told = t("wy_el_stopped", { app: v === EL_TV.app ? EL_TV.name : EL_APP.name }); record("ConsentWithdrawn", "server", { scope: "developer-app" }); }
+  else { if (k === "yes" && elAsk().again) { EL.apps = EL.apps.map((a) => (a.app === EL_APP.app ? { ...a, last: dateOf(T_NOW()) } : a)); EL.told = t("wy_el_signed", { app: EL_APP.name }); record("SignedInElsewhere", "server", { app: EL_APP.app }); } else if (k === "yes") { EL.apps = [...EL.apps.filter((a) => a.app !== EL_APP.app), { app: EL_APP.app, name: EL_APP.name, company: EL_APP.company, facts: ["name", ...EL.pick], since: dateOf(T_NOW()), last: dateOf(T_NOW()), ...(EL.hide && EL.pick.has("email") ? { mail: "on" as const } : {}) }]; EL.told = t("wy_el_signed", { app: EL_APP.name }); record("ConsentGranted", "server", { scope: "developer-app" }); record("SignedInElsewhere", "server", { app: EL_APP.app }); } S.screen = "security"; }
   draw();
 }
 function authRecover(): string { wySync(); return `${authMark()}<div class="wy-stack">${recoverHtml(wyLook(), WY)}${WY.rc.problem === "lost_phone" ? lostPhoneHtml(wyLook(), WY) : ""}</div>`; }
@@ -616,7 +617,7 @@ function page(): string {
       <div class="card"><h2>${esc(t("active_sessions"))}</h2>${rows(S.sessions.map((s) => kv(esc(t("session_line", { site: t(`site_${s.site}`), device: t(s.device), place: t(s.place) })), esc(whenOf(s.at)), `<button class="secondary" data-act="session:revoke:${s.tail}">${esc(t("remove"))}</button>`)))}<div class="actions"><button class="secondary" data-act="session:all">${icon("ui-signout")}<span>${esc(t("sign_out_everywhere"))}</span></button></div></div>
       <div class="card"><h2>${esc(t("recent_events"))}</h2><ul class="evlist">${S.secEvents.slice(0, 8).map((e) => `<li><span class="t">${esc(whenOf(e.at))}</span><span class="w">${esc(t(SECURITY_EVENT_KEY[e.type] ?? e.type))}</span></li>`).join("")}</ul></div>
       <div class="card"><h2>${esc(t("recovery_settings"))}</h2>${rows([ok(t("recovery_code_set")) + `<button class="secondary" data-act="recovery:newcode">${esc(t("new_recovery_code"))}</button>`, kv(esc(t("backup_contact")), "•••• 2210"), kv(esc(t("second_device")), S.passkeys.length > 1 ? ok(t("verified")) : wait(t("not_yet")))])}</div>
-      <div class="card wide">${EL.told ? noticeHtml(t, { level: "success", text: EL.told }) : ""}${elAppsHtml(wyLook(), EL.apps, t("revoke"))}</div>
+      <div class="card wide">${EL.told ? noticeHtml(t, { level: "success", text: EL.told }) : ""}${elAppsHtml(wyLook(), EL.apps, t("revoke"), EL.stopped)}</div>
       <div class="card wide"><h2>${esc(t("connected_apps"))}</h2>${S.consents.length ? rows(S.consents.map((c, i) => { const st = consentState(c, now); return kv(esc(`${c.scope}: ${c.purpose}`), st === "ending_soon" ? wait(t("consent_ending", { n: Math.ceil((c.expires - now) / DAY) })) : st === "active" ? ok(t("consent_active", { when: dateOf(c.expires) })) : off(t("ev_consent_withdrawn")), st === "active" || st === "ending_soon" ? `<button class="secondary" data-act="consent:withdraw:${i}">${esc(t("revoke"))}</button>` : ""); })) : `<p class="muted">${esc(t("no_connected_apps"))}</p>`}</div>
     </div>`;
     case "businesses": return `${pageTitle("businesses")}<div class="cards">
@@ -642,7 +643,7 @@ function page(): string {
       <div class="card"><h2>${esc(t("consent_log"))}</h2>${rows(S.consents.map((c) => kv(esc(`${c.scope}: ${c.purpose}`), esc(dateOf(c.expires)))))}</div>
       <div class="card"><h2>${esc(t("download_records"))}</h2><p class="muted">${esc(t("download_hint"))}</p>${heldNote(S.held)}${S.dataRequest ? wait(t("download_requested", { when: dateOf(S.dataRequest.due) })) + tracker("data_request", "data-1") : `<div class="actions"><button class="primary" data-act="data:request" data-wait>${icon("ui-doc")}<span>${esc(t("download_records"))}</span></button></div>`}</div>
       <div class="card"><h2>${esc(t("marketing_choices"))}</h2>${rows([`<label class="switch"><input type="checkbox" data-act="toggle:mkemail" ${S.marketing.email ? "checked" : ""}><span>${esc(t("marketing_email"))}</span></label>`, `<label class="switch"><input type="checkbox" data-act="toggle:mkpush" ${S.marketing.push ? "checked" : ""}><span>${esc(t("marketing_push"))}</span></label>`])}</div>
-      <div class="card"><h2>${esc(t("close_account"))}</h2><p class="muted">${esc(t("close_hint"))}</p>${S.closing ? `${wait(t("close_requested", { when: dateOf(S.closing) }))}<div class="actions"><button class="primary" data-act="close:cancel">${esc(t("keep_account"))}</button></div>` : `<div class="actions"><button class="secondary" data-act="stepup:close">${esc(t("close_account"))}</button></div>`}</div></div>`;
+      <div class="card"><h2>${esc(t("close_account"))}</h2><p class="muted">${esc(t("close_hint"))}</p>${elClosingHtml(wyLook(), EL.apps)}${S.closing ? `${wait(t("close_requested", { when: dateOf(S.closing) }))}<div class="actions"><button class="primary" data-act="close:cancel">${esc(t("keep_account"))}</button></div>` : `<div class="actions"><button class="secondary" data-act="stepup:close">${esc(t("close_account"))}</button></div>`}</div></div>`;
     case "permissions": pmLoad(); return `<div class="card wide">${permissionsPageHtml(t, PM_STATES)}</div>`;   // PERMISSIONS UPDATE: what this browser lets LynkOmni use
     case "notifications": return notificationSettings();
     case "messages": return `${pageTitle("messages")}${pcPage()}${S.pcThread ? "" : `<div class="card">${messagesList([...S.sent].sort((x, y) => y.at - x.at).map((m) => ({ ...m, title: t(m.title) })), t, icon, (ms) => whenOf(ms / 1000))}</div>${sentMe()}`}`;

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "4123ac0a9762290adf9174fe06fa9dc26dcad9641660d26fd6cc1491e170b538",
+ "source_sha256": "04953fe0f43657b5be048e2de053d0e97fdc1f043374cbce22672743970f96e1",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -3233,6 +3233,7 @@
   "dp_si_name": "Display name",
   "dp_si_out": "Address we tell when someone signs out (optional)",
   "dp_si_server": "My app has its own server that can keep a secret",
+  "dp_si_stay": "Keep people signed in until they stop it",
   "dp_si_wait": "Until LynkOmni has checked this, only your own team can sign in.",
   "dp_si_why": "Why you ask, in words people will read",
   "dp_si_work": "Work account",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "4123ac0a9762290adf9174fe06fa9dc26dcad9641660d26fd6cc1491e170b538",
+ "source_sha256": "04953fe0f43657b5be048e2de053d0e97fdc1f043374cbce22672743970f96e1",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -3233,6 +3233,7 @@
   "dp_si_name": "Orúkọ ìfihàn",
   "dp_si_out": "Àdírẹ́sì tí a máa ń sọ fún nígbà tí ẹnìkan bá jáde (kò pọndandan)",
   "dp_si_server": "Áàpù mi ní sáfà tirẹ̀ tó lè pa àṣírí mọ́",
+  "dp_si_stay": "Jẹ́ kí àwọn ènìyàn wà ní wíwọlé títí wọn yóò fi dá a dúró",
   "dp_si_wait": "Títí LynkOmni yóò fi yẹ èyí wò, ẹgbẹ́ rẹ nìkan ló lè wọlé.",
   "dp_si_why": "Ìdí tí o fi béèrè, ní ọ̀rọ̀ tí àwọn ènìyàn yóò kà",
   "dp_si_work": "Àkáǹtì iṣẹ́",

@@ -199,7 +199,7 @@ class More:
         s.a.withdraw_consent(person, r[0], "replaced", now); locns = s.a.grant_consent(person, "developer-app", f"app:{app}", "sign_in", E.LIM["consent_days"], now)
         s.db.execute("update el_yes set locns=?, last=? where app=? and person=?", (locns, _now(now), app, person)); s.db.execute("delete from el_idle where app=? and person=?", (app, person)); s.db.commit()
     def gone(s, app, person):
-        s.db.execute("delete from el_idle where app=? and person=?", (app, person)); s.db.execute("delete from el_work where app=? and person=?", (app, person)); s.db.commit()
+        s.db.execute("delete from el_pictures where app=? and person=?", (app, person)); s.db.execute("delete from el_idle where app=? and person=?", (app, person)); s.db.execute("delete from el_work where app=? and person=?", (app, person)); s.db.commit()
     def report(s, person, app, reason, now=None):
         """This app is not right. A person at LynkOmni looks; nothing stops by itself, and the app never learns who said it."""
         if reason not in E.REG["report_reasons"]: raise ValueError("reason")

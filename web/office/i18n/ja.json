@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "4123ac0a9762290adf9174fe06fa9dc26dcad9641660d26fd6cc1491e170b538",
+ "source_sha256": "04953fe0f43657b5be048e2de053d0e97fdc1f043374cbce22672743970f96e1",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -3233,6 +3233,7 @@
   "dp_si_name": "表示名",
   "dp_si_out": "サインアウトを知らせるアドレス（任意）",
   "dp_si_server": "アプリに秘密を保管できる専用サーバーがある",
+  "dp_si_stay": "本人が止めるまでサインインしたままにする",
   "dp_si_wait": "LynkOmniが確認するまで、サインインできるのは自分のチームだけです。",
   "dp_si_why": "求める理由（人々が読む言葉で）",
   "dp_si_work": "仕事用アカウント",

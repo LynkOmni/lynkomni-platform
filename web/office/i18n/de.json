@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "4123ac0a9762290adf9174fe06fa9dc26dcad9641660d26fd6cc1491e170b538",
+ "source_sha256": "04953fe0f43657b5be048e2de053d0e97fdc1f043374cbce22672743970f96e1",
  "texts": {
   "acl_accounts_added": "{n} Konten hinzugefügt.",
   "acl_accounts_how": "Fügen Sie so viele Konten hinzu, wie Sie brauchen: eines pro Zeile eingeben, Zeilen hinzufügen oder aus einer Tabelle einfügen.",
@@ -3233,6 +3233,7 @@
   "dp_si_name": "Anzeigename",
   "dp_si_out": "Adresse, die wir bei einer Abmeldung informieren (optional)",
   "dp_si_server": "Meine App hat einen eigenen Server, der ein Geheimnis bewahren kann",
+  "dp_si_stay": "Personen angemeldet lassen, bis sie es beenden",
   "dp_si_wait": "Bis LynkOmni das geprüft hat, kann sich nur Ihr eigenes Team anmelden.",
   "dp_si_why": "Warum Sie fragen, in Worten, die man dort liest",
   "dp_si_work": "Arbeitskonto",

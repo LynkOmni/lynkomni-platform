@@ -7,7 +7,7 @@ export type ElFact = keyof typeof ELSEWHERE.facts;
 export type ElWant = "needs" | "wants" | "off";
 /** The facts an app may ask for beside its own number for the person. */
 export const EL_FACTS = (Object.keys(ELSEWHERE.facts) as ElFact[]).filter((f) => f !== "openid");
-export interface ElSetup { redirects: string[]; purpose: string; facts: Record<string, ElWant>; server: boolean; signOut: string }
+export interface ElSetup { redirects: string[]; purpose: string; facts: Record<string, ElWant>; server: boolean; signOut: string; company: string; stay: boolean }
 
 /** May an app be answered at this address? A developer's own computer only for the app's own team. */
 export function elRedirectOk(url: string, team: boolean): boolean {
@@ -22,6 +22,6 @@ export function elProblem(s: ElSetup): "back" | "why" | "out" | null {
 }
 /** The address the app sends the browser to. State and code_challenge are made new for each sign-in by the app's own library. */
 export function elLink(app: string, s: ElSetup): string {
-  const q = new URLSearchParams({ client_id: app, response_type: "code", redirect_uri: s.redirects[0] ?? "", scope: ["openid", ...EL_FACTS.filter((f) => s.facts[f] === "needs" || s.facts[f] === "wants")].join(" "), code_challenge_method: "S256" });
+  const q = new URLSearchParams({ client_id: app, response_type: "code", redirect_uri: s.redirects[0] ?? "", scope: ["openid", ...EL_FACTS.filter((f) => s.facts[f] === "needs" || s.facts[f] === "wants"), ...(s.stay ? ["offline_access"] : [])].join(" "), code_challenge_method: "S256" });
   return `${ELSEWHERE.issuer}/authorize?${q.toString()}&state=NEW_EACH_TIME&code_challenge=NEW_EACH_TIME`;
 }

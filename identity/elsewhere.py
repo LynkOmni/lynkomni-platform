@@ -21,7 +21,8 @@ class Refused(Exception):
 class SignInElsewhere:
     def __init__(s, account):
         s.a, s.db, s.p = account, account.db, account.p
-        s.db.executescript("""create table if not exists el_apps(app text primary key, redirects text, needs text, wants text, purpose text, kind text, secret text, sign_out text, stay int, pushed int);
+        s.db.executescript("""create table if not exists el_apps(app text primary key, redirects text, needs text, wants text, purpose text, kind text, secret text, sign_out text, stay int, pushed int, company text);
+        create table if not exists el_pictures(ref text primary key, app text, person text);
         create table if not exists el_asks(ask text primary key, app text, redirect text, facts text, state text, nonce text, challenge text, person text, at real, used int, stay int);
         create table if not exists el_pushed(uri text primary key, app text, asked text, at real);
         create table if not exists el_proofs(jti text primary key, at real);
@@ -43,7 +44,7 @@ class SignInElsewhere:
     # ---- the app's side
     @property
     def dev(s): return s.p.developers
-    def register(s, app, by, redirects, purpose, needs=("openid",), wants=(), kind="server", sign_out=None, token=None, now=None, stay=False, pushed_only=False):
+    def register(s, app, by, redirects, purpose, needs=("openid",), wants=(), kind="server", sign_out=None, token=None, now=None, stay=False, pushed_only=False, company=None):
         """What the app's owner sets: the exact addresses, why it asks, the facts it cannot work without and those it would like. A server app gets a secret, shown once."""
         s.dev._need(app, by, "team"); s.dev._fresh(by, token, _now(now)); redirects = list(dict.fromkeys(redirects))
         if not 1 <= len(redirects) <= E.LIM["redirects"]: raise ValueError("redirects")
@@ -53,18 +54,20 @@ class SignInElsewhere:
         if sign_out and (why := D.endpoint_problem(sign_out)): raise ValueError(why)
         if not 10 <= len((purpose or "").strip()) <= 200: raise ValueError("purpose")
         if kind not in ("server", "device"): raise ValueError("kind")
+        company = (company or s.dev._app(app)["name"]).strip()
+        if not 1 <= len(company) <= 80: raise ValueError("company")
         needs = E.facts(" ".join({"openid", *needs})); wants = [f for f in E.facts(" ".join({"openid", *wants})) if f not in needs]
         secret = "lks_" + secrets.token_urlsafe(32) if kind == "server" else None
-        s.db.execute("insert or replace into el_apps values(?,?,?,?,?,?,?,?,?,?)", (app, json.dumps(redirects), json.dumps(needs), json.dumps(wants), purpose.strip(), kind, secret and lookup_digest(secret), sign_out, int(bool(stay)), int(bool(pushed_only)))); s.db.commit()
+        s.db.execute("insert or replace into el_apps values(?,?,?,?,?,?,?,?,?,?,?)", (app, json.dumps(redirects), json.dumps(needs), json.dumps(wants), purpose.strip(), kind, secret and lookup_digest(secret), sign_out, int(bool(stay)), int(bool(pushed_only)), company)); s.db.commit()
         s.dev._fact("dev.sign_in.set", now, app_id=app, facts=needs + wants); return {"client_id": app, "client_secret": secret}
     def _reg(s, app):
-        r = s.db.execute("select redirects,needs,wants,purpose,kind,secret,sign_out,stay,pushed from el_apps where app=?", (app,)).fetchone()
-        return dict(redirects=json.loads(r[0]), needs=json.loads(r[1]), wants=json.loads(r[2]), purpose=r[3], kind=r[4], secret=r[5], sign_out=r[6], stay=bool(r[7]), pushed=bool(r[8])) if r else None
+        r = s.db.execute("select redirects,needs,wants,purpose,kind,secret,sign_out,stay,pushed,company from el_apps where app=?", (app,)).fetchone()
+        return dict(redirects=json.loads(r[0]), needs=json.loads(r[1]), wants=json.loads(r[2]), purpose=r[3], kind=r[4], secret=r[5], sign_out=r[6], stay=bool(r[7]), pushed=bool(r[8]), company=r[9]) if r else None
     def make_app(s, person, name, now=None):
         """An app that only signs people in: it reads nothing of any business."""
         return s.dev.create_app(person, name, [], now=now, sign_in_only=True)
     def _mark(s, app):
-        r = s._reg(app); return hashlib.sha256(json.dumps([s.dev._app(app)["name"], *(r[k] for k in ("redirects", "needs", "wants", "purpose", "kind", "sign_out", "stay"))]).encode()).hexdigest()
+        r = s._reg(app); return hashlib.sha256(json.dumps([s.dev._app(app)["name"], *(r[k] for k in ("redirects", "needs", "wants", "purpose", "kind", "sign_out", "stay", "company"))]).encode()).hexdigest()
     def look(s, app, person, yes, note="", now=None):
         """A person at LynkOmni looks at exactly what is registered: who owns it, the addresses, the reason and the facts. An email address takes two different people."""
         if not s.dev.hub.staff(person) or s.dev.role(app, person): raise PermissionError("only a reviewer at LynkOmni who is not on the app's team")
@@ -126,14 +129,15 @@ class SignInElsewhere:
         if r and s.plus.paused(r[0]): raise Refused("temporarily_unavailable", "LynkOmni has paused sign-in with this app")
         if not r or r[7] or _now(now) >= r[6] + E.LIM["ask_s"]: raise Refused("access_denied", "this request is over: start again in the app")
         return dict(app=r[0], redirect=r[1], facts=json.loads(r[2]), state=r[3], nonce=r[4], challenge=r[5], stay=bool(r[8]))
-    def shown(s, person, ask, now=None):
+    def shown(s, person, ask, now=None, agent="", dest=""):
         """The page the person sees: who asks, why, each fact with what would be given, which ones are needed, and what they said before."""
+        if E.inside_app(agent, dest): raise Refused("access_denied", "open this page in the person's own browser: another app's window could read what is typed")
         q = s._asked(ask, now); r = s._reg(q["app"])
         if not s._open(q["app"], person): raise Refused("access_denied", "LynkOmni has not looked at this app yet, so only its own team can use it")
         if q["redirect"].startswith("http://") and not s.dev.role(q["app"], person): raise Refused("access_denied", "this address is only for the app's own team")
         s._tired(person, q["app"], ask, now)
         had = s._yes(q["app"], person, now); v = s._values(person, q["facts"], now, q["app"])
-        return {"app": s.dev._app(q["app"])["name"], "purpose": r["purpose"], "team_only": not s.looked(q["app"]), "goes_to": E.urlsplit(q["redirect"]).hostname,
+        return {"app": s.dev._app(q["app"])["name"], "company": r["company"], "purpose": r["purpose"], "team_only": not s.looked(q["app"]), "goes_to": E.urlsplit(q["redirect"]).hostname,
                 "facts": [{"fact": f, "needed": f in r["needs"], "value": v.get(E.FACTS[f]["claims"][0]), "agreed": f in had} for f in q["facts"] if f != "openid"], "stays": q["stay"], "check_again": s.db.execute("select 1 from el_fresh where ask=?", (ask,)).fetchone() is not None, "hide_email": s.plus.hides(q["app"], person), "work": s.plus.places(q["app"], person) if "work" in q["facts"] else [], "agreed_before": bool(had) and set(q["facts"]) <= set(had)}
     def _tired(s, person, app, ask, now):
         """Nobody is worn down into a yes: after ten requests in an hour that were not finished, asking stops for the rest of the hour, whoever sends them."""
@@ -246,9 +250,21 @@ class SignInElsewhere:
         if "username" in facts: out["preferred_username"] = username
         if "email" in facts: ref = s.a.auth.db.execute("select email from identities where person=?", (person,)).fetchone()[0]; out.update(email=s.plus.shown_email(app, person) or s.p.vault.get(ref), email_verified=True)
         if "language" in facts: out["locale"] = lang
+        if "country" in facts: r = s.db.execute("select country from acct_signup where person=?", (person,)).fetchone(); out["country"] = r[0] if r and r[0] else None
+        if "picture" in facts and s.p.images.shown(person, "avatar", viewer="contacts"): out["picture"] = f"{E.ISSUER}/picture/{s._picture_ref(app, person)}"
         if "work" in facts: out.update(s.plus.work_claims(app, person))
         if "adult" in facts: out["adult"] = bool(s.db.execute("select 1 from acct_signup where person=? and age_checked is not null", (person,)).fetchone())
         return out
+    def _picture_ref(s, app, person):
+        """An address of its own for the picture, made new for each yes: it never carries the app's number for the person."""
+        r = s.db.execute("select ref from el_pictures where app=? and person=?", (app, person)).fetchone()
+        if not r: r = (secrets.token_urlsafe(24),); s.db.execute("insert into el_pictures values(?,?,?)", (r[0], app, person)); s.db.commit()
+        return r[0]
+    def picture(s, ref, now=None):
+        """The picture's id behind an address, only while the person's yes still includes it and they still show it."""
+        r = s.db.execute("select app,person from el_pictures where ref=?", (ref or "",)).fetchone()
+        if not r or "picture" not in s._yes(r[0], r[1], now): return None
+        return next(iter(s.p.images.shown(r[1], "avatar", viewer="contacts")), None)
     def _sub(s, app, person):
         """The app's own number for this person: one for each company (the apps of one owner share it), and never the same for two."""
         r = s.db.execute("select sealed from el_salt where k='sub'").fetchone()
@@ -268,11 +284,15 @@ class SignInElsewhere:
     # ---- stopping
     def apps(s, person, now=None):
         """The person's own list: each app, what it gets, since when and when it was last used."""
-        return [{"app": a, "name": s.dev._app(a)["name"], "facts": [f for f in json.loads(f_) if f != "openid"], "since": at, "last": last} for a, f_, at, last in s.db.execute("select app,facts,at,last from el_yes where person=? order by last desc", (person,)).fetchall() if s._yes(a, person, now)]
+        return [{"app": a, "name": s.dev._app(a)["name"], "company": (s._reg(a) or {}).get("company"), "ends": last + E.LIM["consent_days"] * DAY, "facts": [f for f in json.loads(f_) if f != "openid"], "since": at, "last": last} for a, f_, at, last in s.db.execute("select app,facts,at,last from el_yes where person=? order by last desc", (person,)).fetchall() if s._yes(a, person, now)]
     def stop(s, person, app, by="self", now=None):
         r = s.db.execute("select locns from el_yes where app=? and person=?", (app, person)).fetchone()
         if not r: raise KeyError("there is no such app")
         s.a.withdraw_consent(person, r[0], by, now); s.db.execute("delete from el_yes where app=? and person=?", (app, person)); s._end(person, app, now, "account-purged" if by == "account_closed" else "sharing-stopped"); s.plus.gone(app, person)
+    def sign_out_there(s, person, app, now=None):
+        """Only signed out: the yes stays, so the next sign-in asks nothing new."""
+        if not s.db.execute("select 1 from el_yes where app=? and person=?", (app, person)).fetchone(): raise KeyError("there is no such app")
+        s._end(person, app, now)
     def end_all(s, person, now=None, stop=False):
         """Sign out everywhere, Lock everything and closing the account: every token ends and every app is told. Closing also takes back each yes."""
         for (a,) in s.db.execute("select app from el_yes where person=?", (person,)).fetchall(): s.stop(person, a, "account_closed", now) if stop else s._end(person, a, now)
