@@ -2067,6 +2067,186 @@
    "note": "LynkExchange: the partner sent the money back"
   },
   {
+   "id": "exchange_rate_reached",
+   "area": "money",
+   "trigger": "ExchangeOrderPlaced",
+   "audience": "person",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 10,
+   "note": "LynkExchange: a rate you asked about was reached; nothing was exchanged"
+  },
+  {
+   "id": "exchange_payee_changed",
+   "area": "money",
+   "trigger": "ExchangePayeeStepped",
+   "audience": "owner",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "burst",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 10,
+   "note": "LynkExchange: a receiver was added or its bank details changed; money can go there only after a day"
+  },
+  {
+   "id": "exchange_instruction_soon",
+   "area": "money",
+   "trigger": "ExchangeInstructionStepped",
+   "audience": "owner",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 10,
+   "note": "LynkExchange: your standing instruction runs tomorrow; you can still stop it"
+  },
+  {
+   "id": "exchange_instruction_done",
+   "area": "money",
+   "trigger": "ExchangeInstructionStepped",
+   "audience": "owner",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 10,
+   "note": "LynkExchange: the licensed partner carried out your standing instruction, and what is left of its total"
+  },
+  {
+   "id": "exchange_refund_due",
+   "area": "money",
+   "trigger": "ExchangeRefundDue",
+   "audience": "owner",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 10,
+   "note": "LynkExchange: the money could not be delivered; all of it is owed back to you"
+  },
+  {
+   "id": "exchange_checking",
+   "area": "money",
+   "trigger": "ExchangeOrderHeld",
+   "audience": "owner",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 10,
+   "note": "LynkExchange: the licensed partner is checking this order"
+  },
+  {
+   "id": "exchange_late",
+   "area": "money",
+   "trigger": "ExchangeOrderPaid",
+   "audience": "owner",
+   "basis": "transaction",
+   "priority": "high",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 10,
+   "note": "LynkExchange: an order was paid a day ago and has not arrived yet"
+  },
+  {
+   "id": "exchange_hold_ending",
+   "area": "money",
+   "trigger": "ExchangeRateHeld",
+   "audience": "owner",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 10,
+   "note": "LynkExchange: a rate held for you ends within a day"
+  },
+  {
+   "id": "exchange_ask_paid",
+   "area": "money",
+   "trigger": "ExchangeAskStepped",
+   "audience": "owner",
+   "basis": "transaction",
+   "priority": "normal",
+   "channels": [
+    "bell",
+    "push",
+    "email"
+   ],
+   "sender": "notifications@mail.lynkomni.com",
+   "group": "none",
+   "can_turn_off": false,
+   "lock_screen": "neutral",
+   "actions": [],
+   "build_section": 10,
+   "note": "LynkExchange: somebody abroad paid what you asked for, in full"
+  },
+  {
    "id": "leave_request_answered",
    "area": "work",
    "trigger": "LeaveAnswered",

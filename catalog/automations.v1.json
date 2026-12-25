@@ -1401,7 +1401,8 @@
    "customer_message": false,
    "offline": false,
    "default": "on",
-   "standing_instruction": false
+   "standing_instruction": false,
+   "implemented_by": "services/exchange_cloud.py rate_alert"
   },
   {
    "id": "webhooks",
@@ -3254,6 +3255,120 @@
    "default": "off",
    "standing_instruction": false,
    "implemented_by": "services/office_automations.py exchange_proof_on_settle"
+  },
+  {
+   "id": "exchange-payee-changed",
+   "area": "Exchange",
+   "build_section": 10,
+   "family": "lynkexchange",
+   "min_tier": "free",
+   "trigger": "event:ExchangePayeeStepped",
+   "action": "Tell the owner when a receiver was added or its bank details changed, a day before money can go there",
+   "level": "inform",
+   "assist": null,
+   "touches": [
+    "exchange"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/exchange_cloud.py payee_changed"
+  },
+  {
+   "id": "exchange-instruction-soon",
+   "area": "Exchange",
+   "build_section": 10,
+   "family": "lynkexchange",
+   "min_tier": "free",
+   "trigger": "schedule:minutely",
+   "action": "Tell the owner a day before a standing instruction runs, in time to stop it",
+   "level": "inform",
+   "assist": null,
+   "touches": [
+    "exchange"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/exchange_cloud.py instruction_soon"
+  },
+  {
+   "id": "exchange-refund-due",
+   "area": "Exchange",
+   "build_section": 10,
+   "family": "lynkexchange",
+   "min_tier": "free",
+   "trigger": "event:ExchangeRefundDue",
+   "action": "Tell the owner that money could not be delivered and all of it is owed back",
+   "level": "inform",
+   "assist": null,
+   "touches": [
+    "exchange"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/exchange_cloud.py refund_due"
+  },
+  {
+   "id": "exchange-order-checking",
+   "area": "Exchange",
+   "build_section": 10,
+   "family": "lynkexchange",
+   "min_tier": "free",
+   "trigger": "event:ExchangeOrderHeld",
+   "action": "Tell the owner that the licensed partner is checking an order",
+   "level": "inform",
+   "assist": null,
+   "touches": [
+    "exchange"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/exchange_cloud.py order_checking"
+  },
+  {
+   "id": "exchange-order-late",
+   "area": "Exchange",
+   "build_section": 10,
+   "family": "lynkexchange",
+   "min_tier": "free",
+   "trigger": "schedule:minutely",
+   "action": "Tell the owner when an order was paid a day ago and has not arrived",
+   "level": "inform",
+   "assist": null,
+   "touches": [
+    "exchange"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/exchange_cloud.py order_late"
+  },
+  {
+   "id": "exchange-hold-ending",
+   "area": "Exchange",
+   "build_section": 10,
+   "family": "lynkexchange",
+   "min_tier": "pro",
+   "trigger": "schedule:minutely",
+   "action": "Tell the owner that a held rate ends within a day",
+   "level": "inform",
+   "assist": null,
+   "touches": [
+    "exchange"
+   ],
+   "customer_message": false,
+   "offline": false,
+   "default": "on",
+   "standing_instruction": false,
+   "implemented_by": "services/exchange_cloud.py hold_ending"
   },
   {
    "id": "ads-earnings-to-books",

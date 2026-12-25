@@ -4582,8 +4582,8 @@
      "id": "cloud_parts",
      "leader": "Everything on the server",
      "lynkomni": "The new parts in the cloud beside the orders already there: lists, instructions, held rates, asks and alerts, with their events, messages and automations",
-     "built": false,
-     "build_in": "10"
+     "built": true,
+     "where": "services/exchange_cloud.py, services/exchange_office.py (tests/test_exchange_cloud.py)"
     },
     {
      "id": "api",
