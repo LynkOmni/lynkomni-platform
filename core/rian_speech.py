@@ -40,6 +40,23 @@ def may_hear(lang):
     return lang in SPEECH["open"]
 
 
+def reader(lang):
+    """(which model hears a language, its mark there), or None: the one trained for African languages where it knows the language, else the main one."""
+    for m in SPEECH["others"]:
+        if lang in m["code"]:
+            return m["id"], m["code"][lang]
+    return (SPEECH["model"]["id"], SPEECH["code"][lang]) if lang in SPEECH["code"] else None
+
+
+def louder(samples):
+    """A quiet recording made louder, or None when it holds no speech at all."""
+    q = SPEECH["quiet"]
+    top = max(map(abs, samples), default=0)
+    if top < q["silence"]:
+        return None
+    return samples if top >= q["peak"] else [x * q["peak"] // top for x in samples]
+
+
 def look_at(heard):
     """The places of a heard text a person looks at before using it: every figure, as (start, end). Never sent by itself."""
     return [m.span() for m in re.finditer(r"\d(?:[\d.,'\u2019\u00a0\u202f:/-]*\d)?", heard)]

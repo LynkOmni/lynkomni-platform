@@ -33,7 +33,7 @@ def _pack(o):
 
 class Host:
     """people: {person: {"role", "branch"}}; models: {name: a chat model}; records(role, branch, person, question) -> [{"name", "text"}] reads only what
-    that role may see; line: services/rian_line.py Line, for Crux; speech: the file of the speech model; shelves: the models kept here that the
+    that role may see; line: services/rian_line.py Line, for Crux; speech: {speech model: its file}; shelves: the models kept here that the
     shop's other devices may copy (services/rian_package.py Shelf)."""
     def __init__(self, db, business, plan, people, models, records, clock, line=None, speech=None, shelves=()):
         self.db, self.business, self.plan, self.people, self.models, self.records, self.clock, self.line = db, business, plan, people, models, records, clock, line
