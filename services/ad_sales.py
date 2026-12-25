@@ -74,6 +74,18 @@ class AdSales:
         if not r: self._log("adsale.money_answered", advertiser=org, key=key, ok=ok)
         return r
 
+    def money_disputed(self, org, key):
+        """The payment partner says that the bank took this payment back. Its ads rest at once; what they had used already is owed, and the next
+        payment covers it first. A shop that showed them keeps its share."""
+        r = self.purse(org).disputed(key, self.used(org))
+        if not r: self._log("adsale.money_disputed", advertiser=org, key=key)
+        return r
+
+    def dispute_won(self, org, key):
+        r = self.purse(org).won(key)
+        if not r: self._log("adsale.dispute_won", advertiser=org, key=key)
+        return r
+
     def money_back(self, who, key, cents):
         """A person of the advertiser asks for money nobody uses; it is returned only when the partner says so."""
         org = self.desk.teams.get(who)
@@ -90,7 +102,7 @@ class AdSales:
     def used(self, org): return {i: ad_prepaid.gross(self.cents(i), self.desk.ads[i]["managed"]) for i in self.camp if self.desk.ads[i]["advertiser"] == org}
     def balance(self, org):
         p, u = self.purse(org), self.used(org)
-        return {"left": p.left(u), "free": p.free(), "low": p.low(u), "waiting": sum(c for c, st in p.asked.values() if st == "asked")}
+        return {"left": p.left(u), "free": p.free(), "low": p.low(u), "owed": p.owed(u), "waiting": sum(c for c, st in p.asked.values() if st == "asked")}
 
     def _owes(self, org):
         """What a customer with an agreement has not paid yet: open invoices, and what no invoice holds so far."""

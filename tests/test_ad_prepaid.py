@@ -53,7 +53,7 @@ class Cloud(unittest.TestCase):
 
     def test_the_invoice_is_paid_already_and_the_rest_goes_back(self):
         i = self.live(); self.pay("k", 2_000); self.clicks(i, 30); self.x.end("una", i); d = self.x.close_month("acme", "2026-12", T0 + 86400); self.assertEqual((d["total"], d["paid"] is not None), (300, True))
-        self.assertEqual(self.x.balance("acme"), {"left": 1_700, "free": 1_700, "low": False, "waiting": 0})
+        self.assertEqual(self.x.balance("acme"), {"left": 1_700, "free": 1_700, "low": False, "owed": 0, "waiting": 0})
         self.assertEqual(self.x.money_back("una", "b", 1_701), "free"); self.assertEqual(self.x.money_back("una", "b", 1_700), ""); self.x.back_answer("acme", "b", True); self.assertEqual(self.x.balance("acme")["left"], 0)
 
     def test_a_managed_advert_pays_its_fee_ahead_too(self):

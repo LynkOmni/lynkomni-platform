@@ -299,4 +299,31 @@ class World(unittest.TestCase):
         self.assertEqual(sorted((p["platform"], p["people"], p["minutes"]) for p in self.log("adlist.off")), [("google", 25_000, 0), ("meta", 25_000, 60)]); self.assertEqual(li.make("una", "Again", "meta", "show", ids[:9], now=t0)[1], {"on": 0, "no_yes": 9})
 
 
+    def test_ads_39_a_month_of_money_over_ten_thousand_accounts(self):
+        # every account pays 1 to 4 times in 30 days: 1 in 8 payments fails, 1 in 10 is answered days later, 1 in 15 is taken back by the bank, 1 in 4 of those is won again, partners tell many answers twice, and unused money is asked back.
+        # A second book, kept beside it line by line, must agree for each account; what was used is always paid or named as owed, and no ad uses anything on money that is not there
+        from core.ad_prepaid import Purse
+        r = random.Random(39); paid = used_ = owed = back = left = late = disputes = 0
+        for _ in range(10_000):
+            p, book, used, wait, given, bank = Purse(), 0, {}, [], 0, []
+            for d in range(30):
+                if d == 0 or r.random() < 0.07: k = f"p{d}"; c = r.randrange(500, 20_001); self.assertEqual(p.ask(k, c), ""); slow = r.random() < 0.1; late += slow; wait.append((d + (r.randrange(1, 9) if slow else 0), k, c, r.random() >= 0.125))
+                for w in [w for w in wait if w[0] <= d]:
+                    wait.remove(w); self.assertEqual(p.answer(w[1], w[3]), ""); self.assertEqual(p.answer(w[1], not w[3]), "nothing")                             # told twice, and the second time the other way round
+                    if w[3]: book += w[2]; bank += [(d + r.randrange(1, 20), w[1], w[2])] if r.random() < 1 / 15 else []
+                for ad in "ab":
+                    h = p.step(ad, 9_000, used.get(ad, 0)); n = min(r.randrange(400), h - used.get(ad, 0)); self.assertGreaterEqual(n, 0); used[ad] = used.get(ad, 0) + n
+                for b in [b for b in bank if b[0] == d]:
+                    self.assertEqual(p.disputed(b[1], used), ""); self.assertEqual(p.disputed(b[1], used), "nothing"); book -= b[2]; disputes += 1; self.assertEqual(p.held, used)
+                    if r.random() < 0.25: self.assertEqual(p.won(b[1]), ""); book += b[2]
+                if r.random() < 0.02 and (f := p.free()) > 0: self.assertEqual(p.back(f"b{d}", f), ""); ok = r.random() < 0.8; p.back_answer(f"b{d}", ok); given += f if ok else 0
+                self.assertEqual(p.left(used), book - given - sum(used.values()))
+            u = sum(used.values()); self.assertEqual(book - given + p.owed(used), u + max(0, p.left(used))); paid += book; used_ += u; owed += p.owed(used); back += given; left += max(0, p.left(used))
+        self.assertEqual(paid + owed, used_ + back + left); self.assertGreater(disputes, 1_000); self.assertGreater(late, 1_000); self.assertGreater(owed, 0)
+        # and in the service: $50 paid, an ad that used $3, the bank takes the $50 back. The ad stops, $3 are owed, the next $20 leave $17
+        self.world(["google"]); s = self.p.ad_sales; s.add_money("una", "k1", 5_000); s.money_answer("m1", "k1", True); s.purse("m1").held["x"] = 500
+        with mock.patch.object(s, "used", lambda org: {"x": 300}):
+            self.assertEqual(s.money_disputed("m1", "k1"), ""); self.assertEqual((s.balance("m1")["owed"], s.balance("m1")["free"]), (300, -300)); s.add_money("una", "k2", 2_000); s.money_answer("m1", "k2", True); self.assertEqual((s.balance("m1")["owed"], s.balance("m1")["left"]), (0, 1_700))
+
+
 if __name__ == "__main__": unittest.main()

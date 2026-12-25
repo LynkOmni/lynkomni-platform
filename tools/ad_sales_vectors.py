@@ -96,12 +96,12 @@ def cases():
 def purses(seed):
     r = random.Random(seed); p, steps, used = AP.Purse(), [], {}
     for n in range(70):
-        do, i, k = r.choice(["ask", "answer", "step", "step", "step", "done", "back", "back_answer"]), r.choice("abc"), f"k{r.randrange(12)}"; most = {"a": 900, "b": 4000, "c": 100_000}[i]
+        do, i, k = r.choice(["ask", "answer", "step", "step", "step", "done", "back", "back_answer", "disputed", "won"]), r.choice("abc"), f"k{r.randrange(12)}"; most = {"a": 900, "b": 4000, "c": 100_000}[i]
         if do == "step": used[i] = min(p.held.get(i, 0) + r.choice([0, 0, 700]), used.get(i, 0) + r.randrange(400), most); a = [i, most, used[i]]
         elif do == "done": a = [i, min(used.get(i, 0), p.held.get(i, 0))]
-        else: a = {"ask": [k, r.choice([499, 500, 5_000, 20_000])], "answer": [k, r.random() < 0.8], "back": [k, r.choice([0, 100, 3_000, 99_999])], "back_answer": [k, r.random() < 0.7]}[do]
+        else: a = {"ask": [k, r.choice([499, 500, 5_000, 20_000])], "answer": [k, r.random() < 0.8], "back": [k, r.choice([0, 100, 3_000, 99_999])], "back_answer": [k, r.random() < 0.7], "disputed": [k, {x: min(v, p.held.get(x, 0)) for x, v in used.items()}], "won": [k]}[do]
         out = getattr(p, do)(*a); u = {x: min(v, p.held.get(x, 0)) for x, v in used.items()}
-        steps.append({"do": do, "a": a, "out": out, "held": dict(p.held), "free": p.free(), "used": u, "left": p.left(u), "low": p.low(u)})
+        steps.append({"do": do, "a": a, "out": out, "held": dict(p.held), "free": p.free(), "used": u, "left": p.left(u), "low": p.low(u), "owed": p.owed(u)})
     return steps
 
 

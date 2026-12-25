@@ -33,6 +33,23 @@ class Purse:
         if ok: s.added += x[0]; s.last = x[0]
         return ""
 
+    def disputed(s, key, used):
+        """The bank took a confirmed payment back. It counts no more, and every ad keeps only what it has used, so nothing goes on without money.
+        What was used and is no longer covered is owed(); the next payment covers that first, because free() counts it."""
+        x = s.asked.get(key)
+        if not x or x[1] != "confirmed": return "nothing"
+        x[1] = "disputed"; s.added -= x[0]
+        for i in s.held: s.held[i] = min(s.held[i], used.get(i, 0))
+        return ""
+
+    def won(s, key):
+        """The dispute was decided for the seller: the money is there again."""
+        x = s.asked.get(key)
+        if not x or x[1] != "disputed": return "nothing"
+        x[1] = "confirmed"; s.added += x[0]; return ""
+
+    def owed(s, used): return max(0, -s.left(used))
+
     def free(s): return s.added - sum(s.held.values()) - sum(c for c, st in s.backs.values() if st != "failed")
 
     def step(s, i, most, used):
