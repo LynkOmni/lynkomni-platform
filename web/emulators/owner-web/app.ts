@@ -6,6 +6,7 @@
 import { countryNamer } from "../../../ts/src/fields.js";
 import type { FieldPack } from "../../../ts/src/fields.js";
 import { sampleAdverts } from "../../../ts/src/adpagesview.js";
+import { studioFile } from "../../../ts/src/adstudio.js";
 import type { AdPages, AdpHost, AdpLook } from "../../../ts/src/adpagesview.js";
 import { PageWait } from "../../../ts/src/placeholder.js";
 import type { UserState } from "../../../ts/src/pos.js";
@@ -114,7 +115,7 @@ function sgRoom(svc: string, inner: string): string {
   return `${sgFirstHtml(SG, svc, sgLook(), sgCounts())}${after}${inner}${sgPanelHtml(SG, svc, sgLook(), sgCounts())}`;
 }
 /** The business's own adverts (build section 12, blueprint 93.6): samples here, services/ad_sales.py in real use. */
-const adpHost: AdpHost = { me: "u-owner", org: "sample-shop", at: () => Math.floor(Date.now() / 60_000), online: () => S.online, home: () => S.country, sample: true, countries: () => Object.fromEntries(DATA.packOrder.map((c) => [c, { index: 100, blocked: [], allowed: [], on: true }])), log: (type, payload) => { LOG.emit(type, payload, "server"); } };
+const adpHost: AdpHost = { me: "u-owner", org: "sample-shop", at: () => Math.floor(Date.now() / 60_000), online: () => S.online, later: (fn) => { window.setTimeout(() => { fn(); draw(); }, 700); }, home: () => S.country, sample: true, countries: () => Object.fromEntries(DATA.packOrder.map((c) => [c, { index: 100, blocked: [], allowed: [], on: true }])), log: (type, payload) => { LOG.emit(type, payload, "server"); } };
 let ADP: AdPages | null = null;
 const adp = (): AdPages => (ADP ??= sampleAdverts(adpHost, S.lang, { bread: t("adp_x_bread"), beds: t("adp_x_beds"), why: t("adp_x_why") }));
 const adpLook = (): AdpLook => ({ t, esc, icon, lang: S.lang, locale: C.locale(), btn: { primary: "primary", secondary: "secondary" }, money: (c) => usd(c), day: (d) => new Intl.DateTimeFormat(C.locale(), { day: "numeric", month: "short", timeZone: "UTC" }).format(d * 86_400_000),
@@ -476,9 +477,10 @@ function main(): void {
   document.addEventListener("input", (e) => { const el = e.target as HTMLInputElement;
     if ((el.dataset["in"] ?? "").startsWith("wy:")) { WY_TYPED[el.id] = el.value; waysInput(WY, el.dataset["in"] ?? "", el.value, el.checked); waysTyped(document, WY, el.dataset["in"] ?? "", t); return; }
     if (el.id === "ofSearch" && lateReady()) { OV.search(el.value); keepFocus(el.id); return; }
-    const k = el.dataset["in"] ?? ""; if (k.startsWith("adp:")) { if (el.tagName !== "SELECT" && adp().input(k, el.value) === "redraw") draw(); else adp().left(document, { t }); return; } if (k.startsWith("shv:")) { if (sharedInput(SHV, k, el.value)) draw(); return; } if (trkInput(k, el.value)) { keepFocus(el.id); return; } if (lateReady() && WV.input(k, el.value)) { keepFocus(el.id); return; } if (OV.input(k, el.value)) { keepFocus(el.id); return; } DSH.input(el); });
+    const k = el.dataset["in"] ?? ""; if (k.startsWith("adp:")) { if (el.tagName !== "SELECT" && adp().input(k, el.value) === "redraw") draw(); else { adp().left(document, { t }); if (/^adp:stu_(x|y|zoom)$/.test(k)) adp().desk.moved(document, esc); } return; } if (k.startsWith("shv:")) { if (sharedInput(SHV, k, el.value)) draw(); return; } if (trkInput(k, el.value)) { keepFocus(el.id); return; } if (lateReady() && WV.input(k, el.value)) { keepFocus(el.id); return; } if (OV.input(k, el.value)) { keepFocus(el.id); return; } DSH.input(el); });
   document.addEventListener("change", (e) => { const el = e.target as HTMLSelectElement;
     if (el.dataset["pmIn"]) { pmChange(el.dataset["pmIn"], el.value); return; }
+    if ((el.dataset["file"] ?? "").startsWith("adp:")) { studioFile(el as unknown as HTMLInputElement, adp().desk, () => draw()); return; }
     if ((el.dataset["file"] ?? "").startsWith("of:")) { const inp = el as unknown as HTMLInputElement, f = inp.files?.[0]; if (f) void f.arrayBuffer().then((b) => OV.acc.fileIn(inp.dataset["file"] ?? "", f.name, new Uint8Array(b))).then(() => draw()); return; }   // a statement or cashbook file for LynkAcc
     if (el.tagName === "SELECT" && (el.dataset["in"] ?? "").startsWith("adp:")) { if (adp().input(el.dataset["in"] ?? "", el.value) === "redraw") draw(); return; }
     if (el.tagName === "SELECT" && (el.dataset["in"] ?? "").startsWith("shv:")) { if (sharedInput(SHV, el.dataset["in"] ?? "", el.value)) draw(); return; } if (el.closest("#screen") && el.tagName === "SELECT" && (trkInput(el.dataset["in"] ?? "", el.value) || (lateReady() && (WV.input(el.dataset["in"] ?? "", el.value) || OV.input(el.dataset["in"] ?? "", el.value))))) draw(); });

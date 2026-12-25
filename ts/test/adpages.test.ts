@@ -9,7 +9,7 @@ const money = (c: number): string => `$${(c / 100).toFixed(2)}`;
 const L: AdpLook = { t: T, esc: E, icon: () => "", lang: "en", locale: "en", btn: { primary: "p", secondary: "s" }, money, day: (d) => `d${d}`, country: (c) => c, language: "English" };
 const make = (): { p: ReturnType<typeof sampleAdverts>; log: string[]; act: (a: string) => boolean; net: { on: boolean } } => {
   const log: string[] = [], net = { on: true }, c = { index: 100, blocked: [], allowed: [], on: true };
-  const h: AdpHost = { me: "una", org: "acme", at: () => AT, online: () => net.on, home: () => "RW", sample: true, countries: () => ({ RW: c, KE: { ...c, index: 50 }, FR: { ...c, on: false } }), log: (t) => { log.push(t); } };
+  const h: AdpHost = { me: "una", org: "acme", at: () => AT, online: () => net.on, home: () => "RW", sample: true, countries: () => ({ RW: c, KE: { ...c, index: 50 }, FR: { ...c, on: false } }), later: (fn: () => void) => fn(), log: (t) => { log.push(t); } };
   const p = sampleAdverts(h, "en", { bread: "Bread", beds: "Beds", why: "Wrong price" }); return { p, log, net, act: (a) => p.act(a, T, money, "en") };
 };
 test("an amount is read as typed, in any script's digits, and nothing else is", () => {
@@ -34,4 +34,29 @@ test("following: what it cost, a change asked with its reason, a budget never un
   act("adp:words"); p.input("adp:new_words", "x".repeat(91)); act("adp:words_save"); assert.equal(p.msg?.text, "adp_e_long(90)"); p.input("adp:new_words", "New bread"); act("adp:words_save"); assert.deepEqual([p.D.ads.get("ad1")!.words["en"], p.D.ads.get("ad1")!.new], ["Bread", { en: "New bread" }]);
   act("adp:pause"); assert.equal(p.D.ads.get("ad1")!.state, "paused"); act("adp:resume"); act("adp:end"); assert.equal(p.D.ads.get("ad1")!.state, "ended");
   act("adp:back"); act("adp:open:ad2"); assert.match(p.html(L), /adp_r_untrue\. Wrong price/); act("adp:edit"); p.input("adp:words", "Beds, half price"); act("adp:send"); assert.equal(p.D.ads.get("ad2")!.state, "checking");
+});
+
+test("every platform: what fits, what is missing, one budget, stopped everywhere", () => {
+  const { p, act } = make(); act("adp:tab:out"); const o = p.outside!; let h = p.html(L);
+  assert.match(h, /adp_o_count\(3,15\)/);                                                    // three accounts on the Pro plan's fifteen
+  act("adp:o_open:out0"); h = p.html(L); assert.match(h, /adp_o_truth\(56,104\)/);              // 58 orders, 2 returned; the platforms say 47 + 33 + 24
+  assert.match(h, /\$185\.50 \/ \$300\.00/);                                                  // 84.50 + 51.20 + 49.80
+  act("adp:o_stop"); assert.ok(Object.values(o.camps[0]!.reach.p).every((x) => x.state === "stopped")); act("adp:o_back");
+  p.input("adp:o_join", "x"); assert.deepEqual(o.accounts, ["meta", "google", "tiktok", "x"]);
+  act("adp:o_new"); act("adp:o_send"); assert.deepEqual(o.wrong.map((x) => x.field), ["adoName", "adoText", "ado_meta"]);
+  p.input("adp:o_name", "Bread"); p.input("adp:o_text", "Fresh bread every morning");
+  assert.deepEqual(o.fit("google").ready.includes("google_search"), true); assert.deepEqual(o.fit("tiktok").ready, []);
+ 
+  p.desk.act("stu_kind", "photo"); p.desk.m.files = [{ type: "jpeg", w: 1600, h: 1600, bytes: 9, alt: "Bread", crop: {}, src: "data:," }];
+  assert.ok(o.fit("meta").ready.includes("meta_feed")); assert.deepEqual(o.fit("tiktok").more, ["adp_video", "adp_cards", "adp_products"]);
+  p.input("adp:o_total", "0.99"); act("adp:o_send"); assert.deepEqual(o.wrong.map((x) => x.field), ["adoTotal"]);
+  p.input("adp:o_total", "100"); act("adp:o_send"); const c = o.camps[0]!;
+  assert.deepEqual(Object.fromEntries(Object.entries(c.reach.p).map(([k, x]) => [k, x.has])), { meta: 3333, google: 3334, x: 3333 });   // the odd cent goes to the first by name
+});
+test("the studio: a photo is cut for each place, and only what is wrong is said", () => {
+  const { p, act } = make(); act("adp:new"); p.input("adp:stream", "screens"); act("adp:stu_kind:photo"); assert.deepEqual(p.studio.problems(), [["files", "file"]]);
+  p.studio.m.files = [{ type: "jpeg", w: 1920, h: 1080, bytes: 9, alt: "", crop: {}, src: "data:," }]; assert.deepEqual(p.studio.problems(), [["file0", "description"]]);
+  p.input("adp:stu_alt", "Bread"); assert.deepEqual(p.studio.problems(), []);
+  p.input("adp:stu_zoom", "200"); assert.match(p.html(L), /viewBox="480 270 960 540"/); assert.match(p.html(L), /adp_e_small\(adp_sh_wide\)/);   // 960 x 540 is under 1280 x 720
+  p.input("adp:stream", "receipts"); assert.equal(p.studio.media(), null); assert.doesNotMatch(p.html(L), /ad-studio/);                          // receipts show words only
 });
