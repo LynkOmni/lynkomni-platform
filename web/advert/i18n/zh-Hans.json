@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "b4bd3c6abb0176cabd48e955078f570475f23bdb9122287de1b4bd9ee04cd49f",
+ "source_sha256": "ce54fbbfc4b5c78851e0dab1179334bc41e471847eaacbba21c742c31b9e06aa",
  "texts": {
   "adp_title": "你的广告",
   "adp_new": "新广告",
@@ -473,6 +473,9 @@
   "adp_a_lane": "停车场屏幕",
   "adp_a_stops": "车站看板",
   "adp_a_trips": "两次行程之间",
-  "adp_a_route": "路线沿途的服务"
+  "adp_a_route": "路线沿途的服务",
+  "adp_b_go_in": "在 LynkOmni 内展示",
+  "adp_b_go_out": "在 LynkOmni 外展示",
+  "adp_b_go_all": "在所有地方展示"
  }
 }

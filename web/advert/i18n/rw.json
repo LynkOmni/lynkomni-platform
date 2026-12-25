@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "b4bd3c6abb0176cabd48e955078f570475f23bdb9122287de1b4bd9ee04cd49f",
+ "source_sha256": "ce54fbbfc4b5c78851e0dab1179334bc41e471847eaacbba21c742c31b9e06aa",
  "texts": {
   "adp_title": "Amatangazo yawe",
   "adp_new": "Itangazo rishya",
@@ -473,6 +473,9 @@
   "adp_a_lane": "Ecran za parikingi",
   "adp_a_stops": "Ibyapa byo ku byapa by’imodoka",
   "adp_a_trips": "Hagati y’ingendo ebyiri",
-  "adp_a_route": "Serivisi ziri ku nzira"
+  "adp_a_route": "Serivisi ziri ku nzira",
+  "adp_b_go_in": "Yerekane kuri LynkOmni",
+  "adp_b_go_out": "Yerekane hanze ya LynkOmni",
+  "adp_b_go_all": "Yerekane ahantu hose"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "b4bd3c6abb0176cabd48e955078f570475f23bdb9122287de1b4bd9ee04cd49f",
+ "source_sha256": "ce54fbbfc4b5c78851e0dab1179334bc41e471847eaacbba21c742c31b9e06aa",
  "texts": {
   "adp_title": "ئېلانلىرىڭىز",
   "adp_new": "يېڭى ئېلان",
@@ -473,6 +473,9 @@
   "adp_a_lane": "توختىتىش مەيدانى ئېكرانلىرى",
   "adp_a_stops": "بېكەتلەردىكى تاختىلار",
   "adp_a_trips": "ئىككى سەپەر ئارىلىقى",
-  "adp_a_route": "يول بويىدىكى مۇلازىمەتلەر"
+  "adp_a_route": "يول بويىدىكى مۇلازىمەتلەر",
+  "adp_b_go_in": "LynkOmni ئىچىدە كۆرسەت",
+  "adp_b_go_out": "LynkOmni سىرتىدا كۆرسەت",
+  "adp_b_go_all": "ھەممە يەردە كۆرسەت"
  }
 }

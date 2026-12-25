@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "b4bd3c6abb0176cabd48e955078f570475f23bdb9122287de1b4bd9ee04cd49f",
+ "source_sha256": "ce54fbbfc4b5c78851e0dab1179334bc41e471847eaacbba21c742c31b9e06aa",
  "texts": {
   "adp_title": "Ваши огласи",
   "adp_new": "Нови оглас",
@@ -473,6 +473,9 @@
   "adp_a_lane": "Екрани на паркингу",
   "adp_a_stops": "Табле на стајалиштима",
   "adp_a_trips": "Између две вожње",
-  "adp_a_route": "Услуге дуж руте"
+  "adp_a_route": "Услуге дуж руте",
+  "adp_b_go_in": "Прикажи на LynkOmni",
+  "adp_b_go_out": "Прикажи изван LynkOmni",
+  "adp_b_go_all": "Прикажи свуда"
  }
 }

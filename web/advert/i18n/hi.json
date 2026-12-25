@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "b4bd3c6abb0176cabd48e955078f570475f23bdb9122287de1b4bd9ee04cd49f",
+ "source_sha256": "ce54fbbfc4b5c78851e0dab1179334bc41e471847eaacbba21c742c31b9e06aa",
  "texts": {
   "adp_title": "आपके विज्ञापन",
   "adp_new": "नया विज्ञापन",
@@ -473,6 +473,9 @@
   "adp_a_lane": "पार्किंग की स्क्रीन",
   "adp_a_stops": "स्टॉप के बोर्ड",
   "adp_a_trips": "दो यात्राओं के बीच",
-  "adp_a_route": "रास्ते की सेवाएँ"
+  "adp_a_route": "रास्ते की सेवाएँ",
+  "adp_b_go_in": "LynkOmni पर दिखाएँ",
+  "adp_b_go_out": "LynkOmni के बाहर दिखाएँ",
+  "adp_b_go_all": "हर जगह दिखाएँ"
  }
 }

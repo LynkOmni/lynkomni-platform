@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "b4bd3c6abb0176cabd48e955078f570475f23bdb9122287de1b4bd9ee04cd49f",
+ "source_sha256": "ce54fbbfc4b5c78851e0dab1179334bc41e471847eaacbba21c742c31b9e06aa",
  "texts": {
   "adp_title": "Anunțurile tale",
   "adp_new": "Anunț nou",
@@ -473,6 +473,9 @@
   "adp_a_lane": "Ecrane în parcare",
   "adp_a_stops": "Panouri în stații",
   "adp_a_trips": "Între două călătorii",
-  "adp_a_route": "Servicii de-a lungul unui traseu"
+  "adp_a_route": "Servicii de-a lungul unui traseu",
+  "adp_b_go_in": "Afișați pe LynkOmni",
+  "adp_b_go_out": "Afișați în afara LynkOmni",
+  "adp_b_go_all": "Afișați peste tot"
  }
 }

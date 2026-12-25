@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "b4bd3c6abb0176cabd48e955078f570475f23bdb9122287de1b4bd9ee04cd49f",
+ "source_sha256": "ce54fbbfc4b5c78851e0dab1179334bc41e471847eaacbba21c742c31b9e06aa",
  "texts": {
   "adp_title": "Quảng cáo của bạn",
   "adp_new": "Quảng cáo mới",
@@ -473,6 +473,9 @@
   "adp_a_lane": "Màn hình bãi đỗ xe",
   "adp_a_stops": "Bảng tại điểm dừng",
   "adp_a_trips": "Giữa hai chuyến đi",
-  "adp_a_route": "Dịch vụ dọc tuyến đường"
+  "adp_a_route": "Dịch vụ dọc tuyến đường",
+  "adp_b_go_in": "Hiển thị trên LynkOmni",
+  "adp_b_go_out": "Hiển thị ngoài LynkOmni",
+  "adp_b_go_all": "Hiển thị mọi nơi"
  }
 }

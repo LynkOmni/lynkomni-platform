@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "b4bd3c6abb0176cabd48e955078f570475f23bdb9122287de1b4bd9ee04cd49f",
+ "source_sha256": "ce54fbbfc4b5c78851e0dab1179334bc41e471847eaacbba21c742c31b9e06aa",
  "texts": {
   "adp_title": "Àwọn ìpolówó rẹ",
   "adp_new": "Ìpolówó tuntun",
@@ -473,6 +473,9 @@
   "adp_a_lane": "Ojú ìbòjú ibi ìgbọ́kọ̀sí",
   "adp_a_stops": "Pátákó ní ibùdókọ̀",
   "adp_a_trips": "Láàárín ìrìn àjò méjì",
-  "adp_a_route": "Iṣẹ́ lójú ọ̀nà"
+  "adp_a_route": "Iṣẹ́ lójú ọ̀nà",
+  "adp_b_go_in": "Ẹ fi hàn lórí LynkOmni",
+  "adp_b_go_out": "Ẹ fi hàn lóde LynkOmni",
+  "adp_b_go_all": "Ẹ fi hàn níbi gbogbo"
  }
 }

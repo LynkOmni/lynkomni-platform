@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "b4bd3c6abb0176cabd48e955078f570475f23bdb9122287de1b4bd9ee04cd49f",
+ "source_sha256": "ce54fbbfc4b5c78851e0dab1179334bc41e471847eaacbba21c742c31b9e06aa",
  "texts": {
   "adp_title": "내 광고",
   "adp_new": "새 광고",
@@ -473,6 +473,9 @@
   "adp_a_lane": "주차장 화면",
   "adp_a_stops": "정류장 안내판",
   "adp_a_trips": "두 이동 사이",
-  "adp_a_route": "경로를 따라 있는 서비스"
+  "adp_a_route": "경로를 따라 있는 서비스",
+  "adp_b_go_in": "LynkOmni 안에 표시",
+  "adp_b_go_out": "LynkOmni 밖에 표시",
+  "adp_b_go_all": "모든 곳에 표시"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "b4bd3c6abb0176cabd48e955078f570475f23bdb9122287de1b4bd9ee04cd49f",
+ "source_sha256": "ce54fbbfc4b5c78851e0dab1179334bc41e471847eaacbba21c742c31b9e06aa",
  "texts": {
   "adp_title": "Tus anuncios",
   "adp_new": "Nuevo anuncio",
@@ -473,6 +473,9 @@
   "adp_a_lane": "Pantallas de aparcamiento",
   "adp_a_stops": "Paneles en paradas",
   "adp_a_trips": "Entre dos viajes",
-  "adp_a_route": "Servicios a lo largo de una ruta"
+  "adp_a_route": "Servicios a lo largo de una ruta",
+  "adp_b_go_in": "Mostrar en LynkOmni",
+  "adp_b_go_out": "Mostrar fuera de LynkOmni",
+  "adp_b_go_all": "Mostrar en todas partes"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "b4bd3c6abb0176cabd48e955078f570475f23bdb9122287de1b4bd9ee04cd49f",
+ "source_sha256": "ce54fbbfc4b5c78851e0dab1179334bc41e471847eaacbba21c742c31b9e06aa",
  "texts": {
   "adp_title": "آگهی‌های شما",
   "adp_new": "آگهی تازه",
@@ -473,6 +473,9 @@
   "adp_a_lane": "نمایشگرهای پارکینگ",
   "adp_a_stops": "تابلوهای ایستگاه",
   "adp_a_trips": "میان دو سفر",
-  "adp_a_route": "خدمات در طول مسیر"
+  "adp_a_route": "خدمات در طول مسیر",
+  "adp_b_go_in": "در LynkOmni نشان بده",
+  "adp_b_go_out": "بیرون از LynkOmni نشان بده",
+  "adp_b_go_all": "همه‌جا نشان بده"
  }
 }

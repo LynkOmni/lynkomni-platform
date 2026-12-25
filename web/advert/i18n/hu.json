@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "b4bd3c6abb0176cabd48e955078f570475f23bdb9122287de1b4bd9ee04cd49f",
+ "source_sha256": "ce54fbbfc4b5c78851e0dab1179334bc41e471847eaacbba21c742c31b9e06aa",
  "texts": {
   "adp_title": "Az ön hirdetései",
   "adp_new": "Új hirdetés",
@@ -473,6 +473,9 @@
   "adp_a_lane": "Parkoló képernyői",
   "adp_a_stops": "Táblák a megállókban",
   "adp_a_trips": "Két utazás között",
-  "adp_a_route": "Szolgáltatások egy útvonal mentén"
+  "adp_a_route": "Szolgáltatások egy útvonal mentén",
+  "adp_b_go_in": "Megjelenítés a LynkOmni felületein",
+  "adp_b_go_out": "Megjelenítés a LynkOmni felületein kívül",
+  "adp_b_go_all": "Megjelenítés mindenhol"
  }
 }

@@ -63,3 +63,4 @@
 .ad-areas > li.ad-area { display: block; padding-block: 6px; } .ad-area-top { display: flex; align-items: center; gap: 8px 12px; } .ad-area-top > .ad-tick { flex: 1 1 0; min-width: 0; }
 .ad-area > .sv-rows { margin-inline-start: 32px; } .ad-area > .sv-rows > li { padding-block: 4px; } .ad-area > .sv-rows > li:last-child { border: 0; }
 .ad-notick { padding-inline-start: 32px; align-items: center; }
+#adoAreas .sv-btns { margin-block: 8px 12px; }

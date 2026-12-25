@@ -202,6 +202,8 @@ export class AdOut {
   private sidesHtml(L: AdoLook): string {
     const n = this.quick ? (/^\d+$/.test(this.long.trim()) ? Number(this.long) : 1) : adoDay(this.last) - adoDay(this.first) + 1; return this.button.sidesHtml(L, Math.max(0, this.cents(this.total)), Math.max(1, n), AD_LEAST);
   }
+  /** The one button. An advert with several groups has several choices, so there it only sends. */
+  private sendBtn(L: AdoLook): string { return `<button type="button" id="adoSend" class="${L.btn.primary}" data-act="adp:o_send">${L.esc(!this.quick && this.groups.length > 1 ? L.t("adp_send") : this.button.goWord(L))}</button>`; }
   private whereHtml(L: AdoLook): string { return `<h3>${L.esc(L.t("adp_where"))}</h3><div id="adoSides" aria-live="polite">${this.sidesHtml(L)}</div><div id="adoAreas">${this.button.html(L)}</div>`; }
   // ---- areas of a running advert (services/ad_button.py tick)
   /** The person's change of ticks, or its Undo: what an area lets go moves to the others once its platform has said so. */
@@ -321,7 +323,7 @@ export class AdOut {
     return `<p class="sv-btns">${this.btn(L, "o_back", "adp_back")}</p><h2>${esc(t("adp_q_new"))}</h2><p class="sv-note">${esc(t("adp_q_hint"))}</p>
       <label class="sv-field" for="adoText"><span>${esc(t("adp_words"))} (${esc(L.language)})</span><textarea id="adoText" rows="2" data-in="adp:o_text" data-draft="adp:o_text" placeholder="${esc(t("adp_x_bread"))}">${esc(this.text)}</textarea></label>${this.studio.html(L)}
       ${box("adoTotal", "adp_all", "total", this.total, "20.00", "decimal")}${box("adoLong", "adp_days_n", "long", this.long, "7", "numeric")}
-      ${this.whereHtml(L)}<p class="sv-btns">${this.btn(L, "o_send", "adp_send", true)}${this.btn(L, "o_more", "adp_edit")}${this.btn(L, "o_keep", "adp_keep")}</p>`;
+      ${this.whereHtml(L)}<p class="sv-btns">${this.sendBtn(L)}${this.btn(L, "o_more", "adp_edit")}${this.btn(L, "o_keep", "adp_keep")}</p>`;
   }
   private groupsHtml(L: AdoLook): string {
     const { t, esc } = L, num = (n: number): string => new Intl.NumberFormat(L.locale).format(n), many = this.groups.length > 1;
@@ -346,7 +348,7 @@ export class AdOut {
       ${this.studio.html(L)}${this.studio.media()?.files.length || this.text.trim() ? `<h3>${esc(t("adp_looks"))}</h3><aside class="ad-slot"><span class="ad-label">${esc(t("adp_sponsored"))}</span>${adMediaHtml(L, this.studio.media(), "square", this.h.products?.() ?? [])}<p class="ad-text" dir="auto" data-names="off">${esc(this.text)}</p></aside>` : ""}
       ${this.groupsHtml(L)}${input("adoTotal", "adp_all", "total", this.total, "50.00", true)}${this.whereHtml(L)}
       ${this.whoHtml(L)}${adBusyHtml(L, this.pace, this.busy, this)}${this.test ? "" : adWavesHtml(L, this.wave, this.waves, this.waves.length + 1 < AD_WAVES ? this.freeLand() : [], this)}<div id="adoGuess" aria-live="polite">${this.guessHtml(L)}</div>${this.test ? "" : `<p class="sv-note">${esc(t("adp_o_move"))}</p>`}
-      <label class="ad-tick" for="adoTest"><input type="checkbox" id="adoTest" data-act="adp:o_test"${this.test ? " checked" : ""}><span class="sv-main"><span class="sv-nm">${esc(t("adp_t_two"))}</span><span class="sv-sub">${esc(t("adp_t_hint"))}</span></span></label>${this.test ? `<label class="sv-field" for="adoOther"><span>${esc(t("adp_words"))}: B (${esc(L.language)})</span><textarea id="adoOther" rows="2" data-in="adp:o_other" data-draft="adp:o_other" placeholder="${esc(t("adp_x_beds"))}">${esc(this.other)}</textarea></label><label class="sv-field" for="adoTdays"><span>${esc(t("adp_days_n"))}</span><input class="text" id="adoTdays" data-in="adp:o_tdays" inputmode="numeric" placeholder="14" value="${esc(this.tdays)}" autocomplete="off"></label>` : ""}<p class="sv-btns">${this.btn(L, "o_send", "adp_send", true)}${this.btn(L, "o_keep", "adp_keep")}</p>`;
+      <label class="ad-tick" for="adoTest"><input type="checkbox" id="adoTest" data-act="adp:o_test"${this.test ? " checked" : ""}><span class="sv-main"><span class="sv-nm">${esc(t("adp_t_two"))}</span><span class="sv-sub">${esc(t("adp_t_hint"))}</span></span></label>${this.test ? `<label class="sv-field" for="adoOther"><span>${esc(t("adp_words"))}: B (${esc(L.language)})</span><textarea id="adoOther" rows="2" data-in="adp:o_other" data-draft="adp:o_other" placeholder="${esc(t("adp_x_beds"))}">${esc(this.other)}</textarea></label><label class="sv-field" for="adoTdays"><span>${esc(t("adp_days_n"))}</span><input class="text" id="adoTdays" data-in="adp:o_tdays" inputmode="numeric" placeholder="14" value="${esc(this.tdays)}" autocomplete="off"></label>` : ""}<p class="sv-btns">${this.sendBtn(L)}${this.btn(L, "o_keep", "adp_keep")}</p>`;
   }
 
   // ---- pressing and typing
@@ -361,7 +363,7 @@ export class AdOut {
     if (w === "o_name") this.name = v; else if (w === "o_text") this.text = v; else if (w === "o_head") this.head = v; else if (w === "o_total") this.total = v; else if (w === "o_other") this.other = v; else if (w === "o_tdays") this.tdays = v; else if (w === "o_goal") this.goal = v; else if (w === "o_share") this.share = v; else if (w === "o_find") { this.find = v; return "redraw"; } else if (w === "o_near") this.near = v; else if (w === "o_km") this.km = v;
     else if (w === "o_from") this.from = v; else if (w === "o_to") this.to = v; else if (w === "o_first") this.first = v; else if (w === "o_last") this.last = v; else if (w === "o_long") this.long = v; else if (w === "o_loss") this.loss = v; else if (w === "o_most") this.most = v; else if (w === "o_label") this.label = v; else if (w === "o_heads") this.heads = v; else if (w === "o_texts") this.texts = v; else if (w === "o_b1") this.b1 = v; else if (w === "o_b2") this.b2 = v; else if (w === "o_bx") this.bx = v; else if (w === "o_wc") this.wc = v; else if (w === "o_wa") this.wa = v; else if (w === "o_bring") this.bring = v; else if (w === "o_where") this.where = v;
     if (typeof document !== "undefined" && this.form && this.look) {                                 // the three estimates and the ticks follow the typing
-      const a = document.getElementById("adoSides"), b = w === "o_text" ? document.getElementById("adoAreas") : null; if (a) a.innerHTML = this.sidesHtml(this.look); if (b) b.innerHTML = this.button.html(this.look);
+      const a = document.getElementById("adoSides"), b = w === "o_text" ? document.getElementById("adoAreas") : null; if (a) a.innerHTML = this.sidesHtml(this.look); if (b) b.innerHTML = this.button.html(this.look); const g = document.getElementById("adoSend"); if (g && (this.quick || this.groups.length < 2)) g.textContent = this.button.goWord(this.look);
     }
     const box = typeof document === "undefined" || !this.form || this.quick ? null : document.getElementById("adoGuess"); if (box && this.look) box.innerHTML = this.guessHtml(this.look);   // the guess follows the typing, and no box is drawn again
     return "typed";

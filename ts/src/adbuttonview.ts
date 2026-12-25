@@ -14,6 +14,7 @@ export interface AdButtonSet { name: string; side: AdSide; off: string[] }
 
 const AB_SIDES: readonly AdSide[] = ["all", "in", "out"];
 const AB_SIDE: Readonly<Record<AdSide, string>> = { in: "adp_b_in", out: "adp_b_out", all: "adp_b_all" };
+const AB_GO: Readonly<Record<AdSide, string>> = { in: "adp_b_go_in", out: "adp_b_go_out", all: "adp_b_go_all" };
 const AB_GROUP: Readonly<Record<string, string>> = { apps: "adp_st_places", tills: "adp_st_till", receipts: "adp_st_receipts", screens: "adp_st_screens", offers: "adp_st_offers", suppliers: "adp_st_suppliers", social: "adp_b_social", search: "adp_fam_search", video: "adp_video", direct: "adp_b_direct", more: "adp_b_more" };
 /** The name of each place of LynkOmni; a platform's own names are never translated. */
 export const AB_PLACE: Readonly<Record<string, string>> = {
@@ -78,6 +79,8 @@ export class AdButtonPage {
     const known = this.h.known(), [best, reason] = adAdvice(known, this.h.ctx().mine), s = this.share(total, this.side, least), [good, all] = this.h.right();
     return `<div class="ad-sides" role="group" aria-label="${esc(t("adp_where"))}">${AB_SIDES.map(one).join("")}</div><p class="sv-note">${esc(reason === "cheaper" ? t("adp_b_cheaper", { name: t(AB_SIDE[best]) }) : t(reason === "begin" ? "adp_b_begin" : "adp_b_learn"))}</p>${s.later.length ? `<p class="sv-note">${esc(t("adp_b_small"))}</p>` : ""}${Object.keys(s.cents).length > 2 ? `<p class="sv-note">${esc(t("adp_b_twice"))}</p>` : ""}${all ? `<p class="sv-note">${esc(t("adp_b_right", { n: num(good), m: num(all) }))}</p>` : ""}`;
   }
+  /** The words of the one button (owner, 25 December 2026, 16:19): it follows the choice and says how many places it means. */
+  goWord(L: AdButtonLook): string { return `${L.t(AB_GO[this.side])} (${L.t("adp_b_places", { n: new Intl.NumberFormat(L.locale).format(adAreasOn(this.rows(), this.side).length) })})`; }
   private short(ks: string[]): string { return ks.map((k) => this.areas.filter((a) => a.platform === k).map((a) => a.name)[0]!).join(", "); }
   /** The list under the choice: groups that open, every area with its tick or the reason why it cannot be used. */
   listHtml(L: AdButtonLook, state?: (id: string) => string): string {

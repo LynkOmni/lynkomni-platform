@@ -466,5 +466,8 @@
  "adp_a_lane": "Car park screens",
  "adp_a_stops": "Boards at stops",
  "adp_a_trips": "Between two trips",
- "adp_a_route": "Services along a route"
+ "adp_a_route": "Services along a route",
+ "adp_b_go_in": "Show on LynkOmni",
+ "adp_b_go_out": "Show outside LynkOmni",
+ "adp_b_go_all": "Show everywhere"
 }

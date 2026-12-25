@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "b4bd3c6abb0176cabd48e955078f570475f23bdb9122287de1b4bd9ee04cd49f",
+ "source_sha256": "ce54fbbfc4b5c78851e0dab1179334bc41e471847eaacbba21c742c31b9e06aa",
  "texts": {
   "adp_title": "あなたの広告",
   "adp_new": "新しい広告",
@@ -473,6 +473,9 @@
   "adp_a_lane": "駐車場のスクリーン",
   "adp_a_stops": "停留所の掲示板",
   "adp_a_trips": "移動と移動の間",
-  "adp_a_route": "ルート沿いのサービス"
+  "adp_a_route": "ルート沿いのサービス",
+  "adp_b_go_in": "LynkOmni内に表示",
+  "adp_b_go_out": "LynkOmni以外に表示",
+  "adp_b_go_all": "すべての場所に表示"
  }
 }

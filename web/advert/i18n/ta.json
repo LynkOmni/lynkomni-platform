@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "b4bd3c6abb0176cabd48e955078f570475f23bdb9122287de1b4bd9ee04cd49f",
+ "source_sha256": "ce54fbbfc4b5c78851e0dab1179334bc41e471847eaacbba21c742c31b9e06aa",
  "texts": {
   "adp_title": "உங்கள் விளம்பரங்கள்",
   "adp_new": "புதிய விளம்பரம்",
@@ -473,6 +473,9 @@
   "adp_a_lane": "வாகன நிறுத்தத் திரைகள்",
   "adp_a_stops": "நிறுத்தங்களில் பலகைகள்",
   "adp_a_trips": "இரண்டு பயணங்களுக்கு இடையே",
-  "adp_a_route": "வழியோரச் சேவைகள்"
+  "adp_a_route": "வழியோரச் சேவைகள்",
+  "adp_b_go_in": "LynkOmni-இல் காட்டு",
+  "adp_b_go_out": "LynkOmni-க்கு வெளியே காட்டு",
+  "adp_b_go_all": "எல்லா இடங்களிலும் காட்டு"
  }
 }

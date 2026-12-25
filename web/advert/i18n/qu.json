@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "b4bd3c6abb0176cabd48e955078f570475f23bdb9122287de1b4bd9ee04cd49f",
+ "source_sha256": "ce54fbbfc4b5c78851e0dab1179334bc41e471847eaacbba21c742c31b9e06aa",
  "texts": {
   "adp_title": "Willayniykikuna",
   "adp_new": "Musuq willay",
@@ -473,6 +473,9 @@
   "adp_a_lane": "Autokuna sayana pantallakuna",
   "adp_a_stops": "Paraderokunapi pizarrakuna",
   "adp_a_trips": "Iskay puriy chawpipi",
-  "adp_a_route": "Ñanpi yanapakuykuna"
+  "adp_a_route": "Ñanpi yanapakuykuna",
+  "adp_b_go_in": "LynkOmni ukupi rikuchiy",
+  "adp_b_go_out": "LynkOmni hawapi rikuchiy",
+  "adp_b_go_all": "Tukuy hinantinpi rikuchiy"
  }
 }

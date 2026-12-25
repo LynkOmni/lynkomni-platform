@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "b4bd3c6abb0176cabd48e955078f570475f23bdb9122287de1b4bd9ee04cd49f",
+ "source_sha256": "ce54fbbfc4b5c78851e0dab1179334bc41e471847eaacbba21c742c31b9e06aa",
  "texts": {
   "adp_title": "Οι διαφημίσεις σας",
   "adp_new": "Νέα διαφήμιση",
@@ -473,6 +473,9 @@
   "adp_a_lane": "Οθόνες πάρκινγκ",
   "adp_a_stops": "Πίνακες σε στάσεις",
   "adp_a_trips": "Ανάμεσα σε δύο διαδρομές",
-  "adp_a_route": "Υπηρεσίες κατά μήκος διαδρομής"
+  "adp_a_route": "Υπηρεσίες κατά μήκος διαδρομής",
+  "adp_b_go_in": "Εμφάνιση στο LynkOmni",
+  "adp_b_go_out": "Εμφάνιση εκτός LynkOmni",
+  "adp_b_go_all": "Εμφάνιση παντού"
  }
 }

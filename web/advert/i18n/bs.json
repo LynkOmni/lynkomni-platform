@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "b4bd3c6abb0176cabd48e955078f570475f23bdb9122287de1b4bd9ee04cd49f",
+ "source_sha256": "ce54fbbfc4b5c78851e0dab1179334bc41e471847eaacbba21c742c31b9e06aa",
  "texts": {
   "adp_title": "Vaši oglasi",
   "adp_new": "Novi oglas",
@@ -473,6 +473,9 @@
   "adp_a_lane": "Ekrani na parkingu",
   "adp_a_stops": "Table na stajalištima",
   "adp_a_trips": "Između dvije vožnje",
-  "adp_a_route": "Usluge duž rute"
+  "adp_a_route": "Usluge duž rute",
+  "adp_b_go_in": "Prikaži na LynkOmni",
+  "adp_b_go_out": "Prikaži izvan LynkOmni",
+  "adp_b_go_all": "Prikaži svugdje"
  }
 }
