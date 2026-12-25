@@ -4,7 +4,7 @@
 import type { ChatMsg } from "./chatview.js";
 import type { LiveSupport, SuCase, SuDeskId } from "./supportlive.js";
 
-const ST_DESK: Readonly<Record<string, string>> = { general: "sud_d_general", account: "sud_d_account", billing: "sud_d_billing", payments: "sud_d_payments", technical: "sud_d_technical", storefront: "sud_d_storefront", ads_report: "sud_d_ads_report", advertisers: "sud_d_advertisers", organisations: "sud_d_organisations", safety: "sud_d_safety", security: "sud_d_security" };
+const ST_DESK: Readonly<Record<string, string>> = { general: "sud_d_general", account: "sud_d_account", billing: "sud_d_billing", payments: "sud_d_payments", technical: "sud_d_technical", storefront: "sud_d_storefront", ads_report: "sud_d_ads_report", advertisers: "sud_d_advertisers", organisations: "sud_d_organisations", health: "sud_d_health", developers: "sud_d_developers", complaints: "sud_d_complaints", safety: "sud_d_safety", security: "sud_d_security" };
 const ST_PRODUCT: Readonly<Record<string, string>> = { motion: "LynkMotion", trace: "LynkTrace", guard: "LynkGuard", sentry: "LynkSentry" };
 /** A team's name: its own word, or its product's name. */
 export const supTeam = (t: (k: string) => string, d: SuDeskId): string => ST_PRODUCT[d] ?? t(ST_DESK[d]!);
@@ -23,6 +23,8 @@ export function supportTalk(H: LiveSupport, c: SuCase, o: { /** Display name, ne
     for (; k < c.lines.length && c.lines[k]!.at <= at; k++) {
       const l = c.lines[k]!;
       if (l.kind === "supervisor_joined") { join(l.who, l.at, `s${k}`, true); continue; }
+      if (l.kind === "supervisor_left") { leads.delete(l.who); line(`l-${k}`, l.at, l.kind, { name: o.name(l.who), next: o.name(l.to) }); continue; }
+      if (l.kind === "solved" || l.kind === "reopened") { line(`l-${k}`, l.at, l.kind, {}); continue; }
       if (!here(l.who)) join(l.who, l.at, `b${k}`);
       line(`l-${k}`, l.at, l.kind, l.kind === "passed" ? { from: o.name(l.who), to: o.name(l.to), team: o.team?.(l.desk) ?? "" } : { name: o.name(l.who), next: o.name(l.to) }); helper = l.to; leads.clear();
     }
@@ -34,7 +36,7 @@ export function supportTalk(H: LiveSupport, c: SuCase, o: { /** Display name, ne
       state: i < said.length - waits ? "accepted" : "queued", times: { written: m.at }, ...(m.from === "helper" ? { from: { name: o.name(m.who), supervisor: lead(m.who) } } : {}) });
   });
   upTo(Number.MAX_SAFE_INTEGER);
-  const live = (c.step === "assigned" || c.step === "waiting_for_person") && c.helper ? c.helper : "";
+  const live = (c.step === "assigned" || c.step === "waiting_for_person") && c.helper && (c.on !== null || c.answered !== null) ? c.helper : "";      // still reading: not in the chat yet
   if (live && !here(live)) join(live, o.now, "now");
   return { msgs, live, lead };
 }

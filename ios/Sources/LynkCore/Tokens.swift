@@ -93,7 +93,8 @@ public enum Tokens {
         "chat-other-bg": 0xFFFFFFFF,
         "chat-other-border": 0xFFE4E4E7,
         "chat-line": 0xFF5B33D6,
-        "chat-line-rule": 0xFFB9A6FF
+        "chat-line-rule": 0xFFB9A6FF,
+        "chat-ring": 0xFF7C4DFF
     ]
     public static let dark: [String: UInt32] = [
         "vcard-hub-bg": 0xFF0C2470,
@@ -187,7 +188,8 @@ public enum Tokens {
         "chat-other-bg": 0xFF27272A,
         "chat-other-border": 0xFF3F3F46,
         "chat-line": 0xFFC4B5FD,
-        "chat-line-rule": 0xFF6A5CA8
+        "chat-line-rule": 0xFF6A5CA8,
+        "chat-ring": 0xFFC4B5FD
     ]
     public static let contrastLight: [String: UInt32] = [
         "vcard-hub-bg": 0xFF0C2470,
@@ -281,7 +283,8 @@ public enum Tokens {
         "chat-other-bg": 0xFFFFFFFF,
         "chat-other-border": 0xFF000000,
         "chat-line": 0xFF4C1D95,
-        "chat-line-rule": 0xFF4C1D95
+        "chat-line-rule": 0xFF4C1D95,
+        "chat-ring": 0xFF4C1D95
     ]
     public static let contrastDark: [String: UInt32] = [
         "vcard-hub-bg": 0xFF0C2470,
@@ -375,7 +378,8 @@ public enum Tokens {
         "chat-other-bg": 0xFF000000,
         "chat-other-border": 0xFFFFFFFF,
         "chat-line": 0xFFC4B5FD,
-        "chat-line-rule": 0xFFC4B5FD
+        "chat-line-rule": 0xFFC4B5FD,
+        "chat-ring": 0xFFC4B5FD
     ]
     public static let states: [String: (label: String, icon: String, tone: String)] = [
         "queued": ("Queued", "clock", "neutral"),

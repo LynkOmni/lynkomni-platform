@@ -24,7 +24,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["start", "assistant", "in_line", "closed", "danger", "with_person", "allow_facts", "allow_screen", "viewing", "known_problem", "solved", "help_offered", "is_this_you", "caller_confirmed", "your_checks", "result_wrong", "result_checked", "identity_used"] as const;
+const STAGES = ["start", "assistant", "in_line", "next", "reading", "back", "lost", "closed", "danger", "with_person", "allow_facts", "allow_screen", "viewing", "known_problem", "passed", "refund", "solved", "tickets", "help_offered", "is_this_you", "caller_confirmed", "your_checks", "result_wrong", "result_checked", "identity_used"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "start", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -37,14 +37,14 @@ const WAIT = new PageWait();
 /** The sample day: today, or Monday when today is Sunday and the desks are closed. Morning is 10:00 UTC, night is 21:00 UTC. */
 const DAY = (() => { const d = Math.floor(Date.now() / 86_400_000); return (d + 4) % 7 === 0 ? d + 1 : d; })() * 1440;
 const MORNING = DAY + 600, NIGHT = DAY + 1260;
-const NAMES: Record<string, string> = { ana: "Ana", sam: "Sam" };
+const NAMES: Record<string, string> = { ana: "Ana", ben: "Ben", sam: "Sam" };
 const fmt = (at: number, o: Intl.DateTimeFormatOptions): string => new Intl.DateTimeFormat(C.locale(), o).format(at * 60_000);
 const look = (): SupLook => ({ t, esc, lang: W.htmlLang(), reg: CHAT, first: (id) => NAMES[id] ?? id, when: (at) => fmt(at, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }),
   chat: { t, icon: (id, cls) => icon(id, cls), chip: (s) => chip(s as UserState), clock: (at) => fmt(at, { hour: "numeric", minute: "2-digit" }), reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches } });
 
 setChatPictures(DATA.brand.identity);   // LynkAssist's and LynkSupport's profile pictures (CHAT IDENTITY 119)
 let H = new LiveSupport([]);
-const V: SupState = { who: { account: "ama", side: "internal", asks: "person", service: "lynkpos", level: "help", lang: "en", country: "" }, now: MORNING, topic: "general", text: "", open: "", draft: "", warn: [], details: "", online: true, queued: 0, offer: null, why: false, missing: false, facts: {} };
+const V: SupState = { who: { account: "ama", side: "internal", asks: "person", service: "lynkpos", level: "help", lang: "en", country: "" }, now: MORNING, topic: "general", text: "", open: "", draft: "", warn: [], details: "", online: true, queued: 0, stops: "", same: "", words: "", show: "all", typing: false, offer: null, why: false, missing: false, facts: {} };
 /** LynkCheck's help: the caller check, results a person says are wrong, and someone using their identity (ts/src/checkhelp.ts). */
 const two = (): number => { let v = 100; while (v >= 90) v = crypto.getRandomValues(new Uint8Array(1))[0]! & 127; return 10 + v; };
 let CKH = new LiveCheckHelp(H, [], two);
@@ -73,7 +73,8 @@ function draw(): void {
   pageWaiting(WAIT, S, el, t, draw);                                               // PLACEHOLDER UPDATE 83
 }
 const assistAnswers = (id: string): void => { const c = H.find(id); if (c && c.step === "assistant") H.assistSays(id, t(c.topic === "technical" ? "sup_x_assist" : "sup_x_assist_none"), c.topic === "technical" ? "printer" : "", V.now); };
-const helperJoins = (id: string): void => { for (const g of H.assign(V.now)) if (g.case === id) H.say(g.helper, id, t("sup_x_helper", { who: NAMES[g.helper] ?? "" }), V.now); };
+/** A helper is found and reads first, then is online, then writes: each is its own moment, and "typing" shows only while they write. */
+const helperJoins = (id: string): void => { for (const g of H.assign(V.now)) if (g.case === id) { V.typing = false; later(() => { H.opened(g.helper, id, V.now); V.typing = true; later(() => { V.typing = false; H.say(g.helper, id, t("sup_x_helper", { who: NAMES[g.helper] ?? "" }), V.now); }); }); } };
 function later(run: () => void): void { NEXT = { run, ticks: 5 }; }
 /** The next thing on the other side of the request that is open. */
 function follow(id: string): void { const c = H.find(id); if (!c || !S.online) return; if (c.step === "assistant") later(() => assistAnswers(id)); else if (c.step === "waiting") later(() => helperJoins(id)); }
@@ -109,7 +110,7 @@ function act(a: string): void {
 function stage(k: Stage): void {
   S.stage = k; NEXT = null;
   H = new LiveSupport([{ id: "ana", desk: "technical", langs: ["en", S.lang], lead: false, online: true, last: 0 }, { id: "sam", desk: "safety", langs: ["en"], lead: true, online: true, last: 0 }]);
-  Object.assign(V, { now: MORNING, topic: "general", text: "", open: "", draft: "", warn: [], details: "", queued: 0, offer: null, why: false, missing: false }); V.who = { ...V.who, lang: S.lang, country: S.country };
+  Object.assign(V, { now: MORNING, topic: "general", text: "", open: "", draft: "", warn: [], details: "", queued: 0, offer: null, why: false, missing: false, stops: "", same: "", words: "", show: "all", typing: false }); V.who = { ...V.who, lang: S.lang, country: S.country };
   CKH = new LiveCheckHelp(H, ["sam", "ana"], two); Object.assign(Q, newSckState("ama", V.now)); GO = "";
   const at = V.now - 30, ask = (topic: SuTopic, when: number, account = "ama"): string => { const text = t("sup_text_hint"), id = H.open({ ...V.who, account, topic, text, at: when }).id!; return id; };
   if (k === "closed") V.now = NIGHT;
@@ -129,12 +130,21 @@ function stage(k: Stage): void {
     }
   }
   if (!checks && k !== "start" && k !== "closed" && k !== "danger" && k !== "help_offered") {
+    if (k === "tickets") {
+      for (const [topic, when, end] of [["billing", at - 4000, true], ["payments", at - 3000, true], ["account", at - 60, false], ["technical", at - 20, false]] as const) { H.helpers[0]!.desk = topic; const x = ask(topic, when); H.person(x, when); H.assign(when); if (end) { H.say("ana", x, t("sup_x_done"), when + 5); H.resolve("ana", x, when + 6); } else H.opened("ana", x, when + 1); }
+      H.helpers[0]!.desk = "technical"; draw(); return;
+    }
+    if (k === "refund") { H.helpers[0]!.desk = "payments"; const x = ask("payments", at); H.person(x, at); H.assign(at); H.say("ana", x, t("sup_x_helper", { who: "Ana" }), at + 1); H.askRefund("ana", x, at + 2); H.partnerSays(x, "sent_to_partner", at + 3); V.open = x; draw(); return; }
     if (k === "in_line") {                                                          // six people were answered in the last hour, two wait before this person
       [3, 4, 6, 9, 12].forEach((w, i) => { const x = ask("technical", at - w, `q${i}`); H.person(x, at - w); H.assign(at); const h = H.find(x)!.helper; if (h) { H.say(h, x, ".", at); H.resolve(h, x, at); } });
       H.offline("ana", at); for (let i = 0; i < 2; i += 1) H.person(ask("technical", at + i, `w${i}`), at + i);
     }
     const id = ask("technical", at + 5); V.open = id; H.assistSays(id, t("sup_x_assist"), "printer", at + 5);
     if (k !== "assistant") H.person(id, at + 8);
+    if (k === "next") H.helpers[0]!.online = false;
+    if (k === "reading" || k === "back" || k === "lost") H.assign(at + 10);
+    if (k === "back" || k === "lost") { H.opened("ana", id, at + 10); H.say("ana", id, t("sup_x_helper", { who: "Ana" }), at + 11); H.dropped("ana", V.now); if (k === "lost") H.lostNow(V.now + 2); }
+    if (k === "passed") { H.assign(at + 10); H.say("ana", id, t("sup_x_helper", { who: "Ana" }), at + 11); H.helpers.push({ id: "ben", desk: "technical", langs: ["en"], lead: false, online: true, last: 0 }); H.pass("ana", id, { helper: "ben" }, "needs_skill", "-", at + 12); H.accept("ben", id, at + 13); H.say("ben", id, t("sup_x_helper", { who: "Ben" }), at + 14); }
     if (k === "with_person" || k === "allow_facts" || k === "allow_screen" || k === "viewing" || k === "solved") { H.assign(at + 10); H.say("ana", id, t("sup_x_helper", { who: "Ana" }), at + 11); }
     if (k === "allow_facts") H.askConsent("ana", id, "diagnostics", 30, t("sup_x_why"));
     if (k === "allow_screen" || k === "viewing") { const y = H.askConsent("ana", id, "screen", 15, t("sup_x_why")).id!; if (k === "viewing") { H.answerConsent("ama", y, true, V.now); H.startView("ana", id, V.now); } }
@@ -154,9 +164,9 @@ function main(): void {
   panel(); stage("start");
   document.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-act]"); if (b && !b.hasAttribute("disabled")) act(b.dataset["act"] ?? ""); });
   // typing is kept where the box is drawn from, and the page is never drawn again while a box is being typed in
-  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k === "sup:text") V.text = i.value; else if (k === "chat") V.draft = i.value; else if (k === "sck:why") Q.why = i.value; });
-  document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement; if (i.dataset?.["in"] === "sup:topic") { V.topic = i.value as SuTopic; draw(); } });
-  document.addEventListener("keydown", (e) => { const i = e.target as HTMLInputElement; if (e.key === "Enter" && i.dataset?.["in"] === "chat") { e.preventDefault(); V.draft = i.value; send(V.draft); } });
+  document.addEventListener("input", (e) => { const i = e.target as HTMLInputElement, k = i.dataset?.["in"]; if (k === "sup:text") V.text = i.value; else if (k === "sup:find") V.words = i.value; else if (k === "chat") V.draft = i.value; else if (k === "sck:why") Q.why = i.value; });
+  document.addEventListener("change", (e) => { const i = e.target as HTMLSelectElement; if (i.dataset?.["in"] === "sup:topic") { V.topic = i.value as SuTopic; V.same = ""; draw(); } else if (i.dataset?.["in"] === "sup:stops") V.stops = i.value as SupState["stops"]; else if (i.dataset?.["in"] === "sup:show") { V.show = i.value as SupState["show"]; draw(); } else if (i.dataset?.["in"] === "sup:find") { V.words = i.value; draw(); } });
+  document.addEventListener("keydown", (e) => { const i = e.target as HTMLInputElement; if (e.key === "Enter" && i.dataset?.["in"] === "sup:find") { V.words = i.value; draw(); } if (e.key === "Enter" && i.dataset?.["in"] === "chat") { e.preventDefault(); V.draft = i.value; send(V.draft); } });
   $("#panel").addEventListener("change", (e) => {
     const lang = S.lang, was = S.online; if (panelChange(e.target as HTMLSelectElement, S, DATA)) panel();
     if (!was && S.online) { V.queued = 0; follow(V.open); }                        // back online: what waited is sent, and the other side goes on

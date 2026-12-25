@@ -52,6 +52,8 @@ def can_solve(t, h):
     """Skill and right, and none of the people a ticket is closed to. A helper without a skill list knows their own desk's issues."""
     if h["id"] in t.get("about", ()) or t["account"] == h["id"] or t["account"] in h.get("knows", ()):
         return False
+    if t.get("fresh") and t["fresh"] not in h.get("refreshed", ()):
+        return False                                                    # a new or changed issue goes only to someone who practised it
     skills = h.get("skills")
     if (h["desk"] != t["desk"]) if skills is None else (t["skill"] not in skills):
         return False

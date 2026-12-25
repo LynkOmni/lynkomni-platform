@@ -9,8 +9,8 @@ export type SrStops = (typeof SRR.stops)[number];
 export type SrIssueId = (typeof SRR.issues)[number]["id"];
 export interface SrIssue { id: string; topic: string; skill: string; service?: string; right?: string; needs?: readonly string[] }
 export interface SrHelper { id: string; desk: string; langs: readonly string[]; load: number; last: number; hard?: number; wins_bp?: number; country?: string; region?: string | null;
-  /** Absent: they know the issues of their own desk. */ skills?: readonly string[]; /** Absent: every right of their desk. */ rights?: readonly string[]; /** Accounts of people they know. */ knows?: readonly string[] }
-export interface SrTicket { account: string; desk: string; skill: string; right: string | null; country: string; region: string | null; lang: string; hard?: boolean; before?: string; about?: readonly string[] }
+  /** Absent: they know the issues of their own desk. */ skills?: readonly string[]; /** Absent: every right of their desk. */ rights?: readonly string[]; /** Accounts of people they know. */ knows?: readonly string[]; /** New or changed issues they practised. */ refreshed?: readonly string[] }
+export interface SrTicket { account: string; desk: string; skill: string; right: string | null; country: string; region: string | null; lang: string; hard?: boolean; before?: string; about?: readonly string[]; /** Its issue is new or changed: only someone who practised it. */ fresh?: string }
 
 export const srIssue = (id: string | undefined): SrIssue | undefined => (id ? (SRR.issues as readonly SrIssue[]).find((i) => i.id === id) : undefined);
 export const srFamily = (service: string): string | undefined => Object.entries(SRR.families).find(([, s]) => (s as readonly string[]).includes(service))?.[0];
@@ -20,8 +20,9 @@ export function srNeeds(topic: string, service = "", issue?: string): { skill: s
   const i = srIssue(issue); return { skill: i?.skill || (SRR.topic_skill as Readonly<Record<string, string>>)[topic] || srFamily(service) || topic, right: i?.right ?? null };
 }
 /** Skill and right, and none of the people a ticket is closed to. */
-export function srCanSolve(t: SrTicket, h: Pick<SrHelper, "id" | "desk" | "skills" | "rights" | "knows">): boolean {
+export function srCanSolve(t: SrTicket, h: Pick<SrHelper, "id" | "desk" | "skills" | "rights" | "knows" | "refreshed">): boolean {
   if (t.about?.includes(h.id) || t.account === h.id || h.knows?.includes(t.account)) return false;
+  if (t.fresh && !h.refreshed?.includes(t.fresh)) return false;
   if (h.skills === undefined ? h.desk !== t.desk : !h.skills.includes(t.skill)) return false;
   return !t.right || h.rights === undefined || h.rights.includes(t.right);
 }

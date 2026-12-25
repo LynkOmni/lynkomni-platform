@@ -983,6 +983,27 @@
     ]
    }
   },
-  "word_risk_minutes": 60
+  "word_risk_minutes": 60,
+  "best": {
+   "min_solved": 20,
+   "share_bp": 12000,
+   "rule": "Among people equally free with the skill, the one who solves this skill's tickets alone most often is preferred, only from 20 solved tickets on and only until they had 1.2 times the average of their desk that day. Never shown to the person and never used to judge a helper."
+  },
+  "watch": {
+   "min_solved": 20,
+   "fall_bp": 500,
+   "rule": "When the first-time figure of a country, language or service falls more than 5 in 100 under its goal on a day with 20 solved tickets or more, the lead is told the same day, with the issue behind most of it."
+  },
+  "automations": [
+   "ticket-fill-in",
+   "ticket-similar",
+   "ticket-new-problem",
+   "ticket-silence",
+   "ticket-widen",
+   "ticket-day-end",
+   "ticket-article-draft",
+   "ticket-fix-out"
+  ],
+  "refs": "LOCASE-"
  }
 }

@@ -26,13 +26,15 @@ test("SUP-22: the app and the server choose the same helper for 5,000 tickets, f
     const c = pick(C), h: SrHelper = { id: two(k), desk: pick(desks), langs: [pick(L), pick(L)], load: next() % 5, last: next() % 1000, hard: next() % 4, wins_bp: next() % 10000, country: c, region: srRegion(c), knows: [`a${next() % 300}`] };
     if (next() % 3) h.skills = [...new Set(Array.from({ length: 12 }, () => pick(skills)))].sort(cmp);
     if (next() % 4 === 0) h.rights = ["payment_view", "billing_view"];
+    if (next() % 3 === 0) h.refreshed = [...new Set(Array.from({ length: 6 }, () => pick(issues).id as string))].sort(cmp);
     helpers.push(h);
   }
   const out: string[] = [];
   for (let k = 0; k < V.many.n; k++) {
     const i = next() % 3 ? pick(issues) : null, topic = (i ? i.topic : pick(SUPPORT_RULES.topics)) as SuTopic, service = pick(services), side = next() % 5 === 0 ? "external" as const : "internal" as const, asks = pick(SUPPORT_RULES.asks), country = pick(C);
     const t = { account: `a${next() % 300}`, country, lang: pick(L), hard: next() % 2 === 0, before: next() % 4 === 0 ? two(next() % 60) : null, about: topic === "complaint" ? [two(next() % 60)] : [] };
-    out.push(answer({ topic, service, side, asks, issue: i ? i.id : null }, t, helpers));
+    const fresh = i && next() % 6 === 0 ? { fresh: i.id as string } : {};
+    out.push(answer({ topic, service, side, asks, issue: i ? i.id : null }, { ...t, ...fresh }, helpers));
   }
   assert.equal(createHash("sha256").update(out.join("\n")).digest("hex"), V.many.sha256);
 });

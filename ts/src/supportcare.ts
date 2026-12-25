@@ -1,0 +1,134 @@
+/** LynkSupport's care around the ticket (SUPPORT, owner locked 2026-12-25; rules in catalog/support.v1.json "routing"): the eight
+ *  automations added to the ten of ts/src/supportauto.ts, a change to the routing tried on past tickets before it goes live, the watch
+ *  on LynkOmni's own promise "right person, first time", LynkAssist's procedures that stop for each yes, help for a visitor without an
+ *  account, and one timeline. Each automation runs once for the same event, says why, and can be switched off; none ever closes a
+ *  complaint, refuses a refund or decides a safety or money matter. Names here start with sc. */
+import { SUPPORT_RULES } from "./support.generated.js";
+import type { LiveSupport, SuCase, SuTopic } from "./supportlive.js";
+import { srNeeds } from "./supportroute.js";
+
+const SCR = SUPPORT_RULES.routing;
+export type ScAuto = (typeof SCR.automations)[number];
+export interface ScRun { automation: ScAuto; key: string; at: number; why: string }
+const scOpen = (c: SuCase): boolean => c.step === "waiting" || c.step === "assigned" || c.step === "waiting_for_person" || c.step === "assistant";
+const scFast = (t: string): boolean => (SUPPORT_RULES.fast_topics as readonly string[]).includes(t);
+/** Email addresses, phone, card and account numbers, handles and LynkOmni numbers never leave a ticket. */
+export const scBlank = (text: string): string => text.replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, "…").replace(/@[a-z0-9._]{3,30}/gi, "…").replace(/\bLO[A-Z]{3,5}-[\d-]+/g, "…").replace(/\+?\d[\d\s().-]{5,}\d/g, "…");
+
+export class SupportCare {
+  readonly runs: ScRun[] = [];
+  private readonly off = new Set<ScAuto>();
+  private readonly fixes = new Map<string, Set<string>>();
+  constructor(private readonly S: LiveSupport) {}
+  switch(id: ScAuto, on: boolean): void { if (on) this.off.delete(id); else this.off.add(id); }
+  private once(automation: ScAuto, key: string, at: number, why: string): boolean { if (this.off.has(automation) || this.runs.some((r) => r.automation === automation && r.key === key)) return false; this.runs.push({ automation, key, at, why }); return true; }
+
+  /** Fills in the issue and the service LynkAssist understood, before a helper has the ticket. Never into or out of the fast lane; an
+   *  issue that is not in the list changes nothing. The person and staff can still correct it. */
+  fillIn(id: string, guess: { issue: string; topic: SuTopic; service?: string }, at: number): boolean {
+    const c = this.S.find(id); if (!c || c.fast || c.helper || scFast(guess.topic) || !this.S.known(guess.issue) || !this.once("ticket-fill-in", id, at, guess.issue)) return false;
+    c.issue = guess.issue; if (guess.service) c.service = guess.service; this.S.sort(id, { topic: guess.topic }, at); return true;
+  }
+  /** An open ticket of the same person about the same thing, shown before a new one is opened. */
+  similar(account: string, x: { topic: SuTopic; service: string; issue?: string }): SuCase | null {
+    if (this.off.has("ticket-similar") || scFast(x.topic)) return null;
+    return [...this.S.cases].reverse().find((c) => c.account === account && scOpen(c) && !c.task && c.service === x.service && (x.issue && c.issue ? x.issue === c.issue : x.topic === c.topic && x.topic !== "general")) ?? null;
+  }
+  /** Tickets that look like one new problem: five or more people with one issue in one service inside an hour. A person confirms it. */
+  newProblem(at: number): { issue: string; service: string; cases: string[] }[] {
+    const g = new Map<string, SuCase[]>(); for (const c of this.S.cases) if (c.issue && !c.fast && c.incident === null && scOpen(c) && at - c.at < 60) { const k = `${c.issue}|${c.service}`; g.set(k, [...(g.get(k) ?? []), c]); }
+    return [...g].filter(([k, list]) => new Set(list.map((c) => c.account)).size >= 5 && this.once("ticket-new-problem", `${k}|${Math.floor(at / 60)}`, at, `${list.length} tickets`)).map(([k, list]) => { const [issue = "", service = ""] = k.split("|"); return { issue, service, cases: list.map((c) => c.id) }; });
+  }
+  /** Reminds the person who has not answered; what is money, a complaint or urgent goes to a person instead of being closed. */
+  silence(at: number): ReturnType<LiveSupport["silent"]> { if (this.off.has("ticket-silence")) return []; const out = this.S.silent(at); for (const x of out) this.runs.push({ automation: "ticket-silence", key: `${x.case}|${x.what}|${at}`, at, why: x.what }); return out; }
+  /** Gives out what waits; when nobody of the country was free the step that found someone is kept as the reason. */
+  widen(at: number): { case: string; helper: string; step: string }[] {
+    return this.S.assign(at).map((g) => { const step = this.S.find(g.case)!.found!; if (step !== "country" && step !== "same_helper") this.once("ticket-widen", `${g.case}|${at}`, at, step); return { ...g, step }; });
+  }
+  /** The end of a helper's day: only an urgent ticket, or a chat both sides wrote in during the last ten minutes, goes on to someone who
+   *  is on; the rest waits for its own helper. */
+  dayEnd(who: string, at: number): { goes: string[]; stays: string[] } {
+    const mine = this.S.cases.filter((c) => c.helper === who && c.step === "assigned"), live = (c: SuCase): boolean => c.fast || c.messages.some((m) => m.from === "person" && at - m.at <= 10) && c.answered !== null;
+    const goes = this.off.has("ticket-day-end") ? [] : mine.filter(live), stays = mine.filter((c) => !goes.includes(c)); if (goes.length) this.runs.push({ automation: "ticket-day-end", key: `${who}|${at}`, at, why: `${goes.length} of ${mine.length}` });
+    for (const c of goes) { c.step = "waiting"; c.helper = null; c.on = null; c.audit.push({ who: "system", what: "back_in_line", at, why: who }); }
+    return { goes: goes.map((c) => c.id), stays: stays.map((c) => c.id) };
+  }
+  /** A well-solved ticket as a draft help article: the question and the helper's answers with nothing personal in them. A person writes on. */
+  articleDraft(id: string, at: number): { topic: SuTopic; question: string; answers: string[] } | null {
+    const c = this.S.find(id); if (!c || c.fast || c.topic === "complaint" || !c.review?.good || !this.once("ticket-article-draft", id, at, "read by a lead and good")) return null;
+    return { topic: c.topic, question: scBlank(c.text), answers: c.messages.filter((m) => m.from === "helper").map((m) => scBlank(m.text)) };
+  }
+  /** This ticket waits for a fix; when the fix is out each person is told once. */
+  waitsFor(id: string, fix: string): void { if (this.S.find(id)) this.fixes.set(fix, (this.fixes.get(fix) ?? new Set()).add(id)); }
+  fixOut(fix: string, at: number): { account: string; case: string; lang: string }[] {
+    if (this.off.has("ticket-fix-out")) return []; const told = new Set<string>(), out: { account: string; case: string; lang: string }[] = [];
+    for (const id of this.fixes.get(fix) ?? []) { const c = this.S.find(id)!; if (told.has(c.account) || !this.once("ticket-fix-out", `${fix}|${c.account}`, at, fix)) continue; told.add(c.account); out.push({ account: c.account, case: id, lang: c.lang }); }
+    return out;
+  }
+}
+
+/** A solved ticket without any person in it: what it was about and which skill solved it. */
+export interface ScPast { topic: SuTopic; service: string; issue?: string; solved_by: string }
+export const scPast = (S: LiveSupport): ScPast[] => S.cases.filter((c) => c.resolved !== null && c.helper).map((c) => ({ topic: c.topic, service: c.service, ...(c.issue ? { issue: c.issue } : {}), solved_by: srNeeds(c.topic, c.service, c.issue).skill }));
+export interface ScTrial { tickets: number; before: number; after: number; better: number; worse: number; may_go_live: boolean }
+/** A routing change tried on past tickets: how many reach the skill that solved them, before and after. A change that is worse never goes live. */
+export function scTry(past: readonly ScPast[], change: (x: ScPast) => string): ScTrial {
+  let before = 0, after = 0, better = 0, worse = 0;
+  for (const x of past) { const a = srNeeds(x.topic, x.service, x.issue).skill === x.solved_by, b = change(x) === x.solved_by; if (a) before++; if (b) after++; if (b && !a) better++; if (a && !b) worse++; }
+  return { tickets: past.length, before, after, better, worse, may_go_live: past.length > 0 && after >= before };
+}
+
+export interface ScFall { by: "country" | "lang" | "service"; key: string; bp: number; solved: number; issue: string }
+/** The day's own promise: where "solved by the first person" fell under its goal, and the issue behind most of it. */
+export function scWatch(S: LiveSupport, from: number, to: number): ScFall[] {
+  const out: ScFall[] = [], W = SCR.watch, goal = SCR.goals_bp.first_person;
+  for (const by of ["country", "lang", "service"] as const) for (const r of S.firstTime(from, to, by)) {
+    if (r.solved < W.min_solved || goal - r.first_person_bp <= W.fall_bp) continue;
+    const n = new Map<string, number>(); for (const c of S.cases) if (c[by] === r.key && c.resolved !== null && c.resolved >= from && c.resolved < to && (S.passes(c) > 0 || c.kept || c.audit.some((a) => a.what === "reopened" || a.what === "back_in_line"))) { const k = c.issue ?? c.topic; n.set(k, (n.get(k) ?? 0) + 1); }
+    out.push({ by, key: r.key, bp: r.first_person_bp, solved: r.solved, issue: [...n].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0]?.[0] ?? "" });
+  }
+  return out;
+}
+/** Skills somebody waits for and nobody who is on has: what the lead should train or hire. */
+export function scMissing(S: LiveSupport, at: number): { skill: string; topic: SuTopic; waiting: number }[] {
+  const n = new Map<string, number>(), of = new Map<string, SuTopic>(); for (const c of S.cases) if (c.step === "waiting" && c.asked !== null && c.asked <= at && !S.helpers.some((h) => h.online && S.canSolve(h.id, c.id))) { const k = srNeeds(c.topic, c.service, c.issue).skill; if (!of.has(k)) of.set(k, c.topic); n.set(k, (n.get(k) ?? 0) + 1); }
+  return [...n].map(([skill, waiting]) => ({ skill, topic: of.get(skill)!, waiting })).sort((a, b) => b.waiting - a.waiting || (a.skill < b.skill ? -1 : 1));
+}
+
+export interface ScStep { id: string; /** It changes something: the person sees the effect and says yes first. */ yes: boolean }
+/** LynkAssist carries out a whole procedure: one step after the other, the effect shown and a yes before each change, done only when it is
+ *  proven, and handed over with the step it reached, so nothing is done or asked twice. */
+export class SupportSteps {
+  readonly done: string[] = []; readonly asked: string[] = []; state: "running" | "asks" | "handed" | "finished" = "running";
+  constructor(private readonly S: LiveSupport, readonly ticket: string, readonly steps: readonly ScStep[]) { this.look(); }
+  get step(): ScStep | null { return this.steps[this.done.length] ?? null; }
+  private look(): void { const s = this.step; if (!s) { this.state = "finished"; return; } this.state = s.yes ? "asks" : "running"; if (s.yes) this.asked.push(s.id); }
+  /** The person's answer to the step shown now; an answer to any other step counts for nothing. */
+  answer(step: string, yes: boolean, at: number): boolean { if (this.state !== "asks" || this.step?.id !== step) return false; if (yes) this.state = "running"; else this.handOver("person_said_no", at); return true; }
+  /** The step was carried out and its proof is there. */
+  did(step: string, proof: string): boolean { if (this.state !== "running" || this.step?.id !== step || proof.trim() === "") return false; this.done.push(step); const c = this.S.find(this.ticket); if (c && !c.tried.includes(step)) c.tried.push(step); this.look(); return true; }
+  /** To a person, with the step it reached and the reason. */
+  handOver(why: string, at: number): boolean { if (this.state === "handed" || this.state === "finished") return false; this.state = "handed"; const c = this.S.find(this.ticket); if (!c) return false; c.audit.push({ who: "assist", what: "assist_passed", at, why: `${this.step?.id ?? ""}|${why}` }); if (c.step === "assistant") this.S.person(this.ticket, at); return true; }
+}
+/** Why LynkAssist handed over, most often first: what to teach it next. */
+export function scWhyPassed(S: LiveSupport, from: number): { why: string; n: number }[] {
+  const m = new Map<string, number>(); for (const c of S.cases) for (const a of c.audit) if (a.what === "assist_passed" && a.at >= from) { const k = a.why.split("|")[1]!; m.set(k, (m.get(k) ?? 0) + 1); }
+  return [...m].map(([why, n]) => ({ why, n })).sort((a, b) => b.n - a.n || (a.why < b.why ? -1 : 1));
+}
+
+/** A visitor without an account asks by email. General help only. Anything about an account, theirs or anyone's, gets the same words every
+ *  time, whether or not such an account exists: this function is never told, so it cannot say. */
+export function scVisitor(own: string, text: string, topic: SuTopic): "general" | "sign_in" | "urgent" {
+  if (scFast(topic) && topic !== "access") return "urgent";
+  const other = scBlank(text.split(own).join("")) !== text.split(own).join("");
+  return other || ["account", "billing", "payments", "orders", "privacy", "access"].includes(topic) ? "sign_in" : "general";
+}
+
+export interface ScMoment { at: number; what: string; who: string }
+const SC_PERSON = ["opened", "asked_for_a_person", "case_out_of_hours", "given", "passed", "lead_keeps", "resolved", "solved_by_assist", "reopened", "closed", "refund_asked", "refund"];
+/** Everything that happened, in order. The person's copy holds no private note, no staff step and no side task. */
+export function scTimeline(c: SuCase, staff: boolean): ScMoment[] {
+  const rows = c.audit.filter((a) => staff || SC_PERSON.includes(a.what)).map((a) => ({ at: a.at, what: a.what, who: staff ? a.who : "" }));
+  const said = c.messages.filter((m) => staff || m.from !== "note").map((m) => ({ at: m.at, what: `said_${m.from}`, who: staff || m.from !== "helper" ? m.who : "" }));
+  return [...rows, ...said].map((x, i) => ({ x, i })).sort((a, b) => a.x.at - b.x.at || a.i - b.i).map(({ x }) => x);
+}

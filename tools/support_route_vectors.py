@@ -42,6 +42,8 @@ def world(seed, n):
             h["skills"] = sorted({pick(skills) for _ in range(12)})
         if next(d) % 4 == 0:
             h["rights"] = ["payment_view", "billing_view"]
+        if next(d) % 3 == 0:
+            h["refreshed"] = sorted({pick(issues)["id"] for _ in range(6)})
         helpers.append(h)
     out = []
     for k in range(n):
@@ -51,6 +53,8 @@ def world(seed, n):
         need = S.needs(topic, service, i and i["id"])
         t = {"account": f"a{next(d) % 300}", "desk": S.desk(topic, side, asks, service), "skill": need["skill"], "right": need["right"], "country": c, "region": S.region(c),
              "lang": pick(LANGS), "hard": next(d) % 2 == 0, "before": f"h{next(d) % 60:02d}" if next(d) % 4 == 0 else None, "about": [f"h{next(d) % 60:02d}"] if topic == "complaint" else []}
+        if i and next(d) % 6 == 0:
+            t["fresh"] = i["id"]
         out.append((dict(topic=topic, service=service, side=side, asks=asks, issue=i and i["id"]), t))
     return helpers, out
 
