@@ -11123,5 +11123,8 @@
   "cw_w_wrong_item": "It is the wrong item",
   "cw_ok_wrong": "The right people have your report.",
   "cw_seen_title": "What you see of a customer",
- "cw_side_only_this": "Only what you write here goes out. The answer comes back here."
+ "cw_side_only_this": "Only what you write here goes out. The answer comes back here.",
+ "of_page_cht_sale": "From chat to sale",
+ "cw_rule_sale": "What a customer asks for becomes a quote, then an order. You type it once.",
+ "cw_sale_ready": "The quote is ready. The customer can say yes in the chat."
 }

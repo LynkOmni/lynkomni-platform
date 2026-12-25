@@ -36,6 +36,8 @@ export class ChatSale {
     const s = this.of(conv); if (!s) return { ok: false, why: "missing" }; if (s.quote) return { ok: true, id: s.quote };
     const r = this.road.quote(s.lead, s.ask, by, at); if (r.ok) s.quote = r.id!; return r;
   }
+  /** One sale's quote as it is now, for the business. */
+  look(s: ChatSaleRow, at: number): SaQuote | null { return s.quote ? this.road.see(s.quote, at) : null; }
   /** What the customer sees in the chat: nothing until the quote may be shown. */
   shown(conv: string, at: number): (SaQuote & { quote: string; items: SaItem[]; currency: string }) | null {
     const s = this.of(conv), q = s?.quote ? this.road.see(s.quote, at) : null; return s && q && q.state !== "in_review" ? { ...q, quote: s.quote, items: s.ask.items.map((i) => ({ ...i })), currency: s.ask.currency } : null;

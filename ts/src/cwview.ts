@@ -4,6 +4,7 @@
  *  guest's message lands in the same team inbox (ts/src/inboxlive.ts). Words live in web/office (prefix cw_). The host binds data-act and
  *  data-in (of:cw:...). */
 import { CHAT_WORLD } from "./chatworld.generated.js";
+import type { SaRoad } from "./chatsale.js";
 import { LiveReach } from "./chatreach.js";
 import type { CwPlan, RePlace } from "./chatreach.js";
 import { Agreements, localTime } from "./chatdeal.js";
@@ -19,8 +20,8 @@ import { qrSvg } from "./qr.js";
 import { noticeHtml } from "./errorbox.js";
 
 type Tf = (k: string, v?: Record<string, string | number>) => string;
-export interface CwCtx { t: Tf; icon: (id: string) => string; money: (minor: number) => string; today: string; lang: () => string; inbox: () => LiveInbox; now: () => number; business: () => string; /** the business's own currency */ currency: () => string; /** the business's own assistant, and who works on it now */ assistant?: () => { A: LiveChatAssist; who: string } }
-export const CW_PAGES = ["cht_reach", "cht_deals", "cht_shared", "cht_safe", "cht_look", "cht_side", "cht_paths", "cht_news", "cht_day", "cht_ask", "cht_basket", "cht_offline", "cht_branches", "cht_about", "cht_devices", "cht_closing", "cht_movein", "cht_find", "cht_gift", "cht_mine", "cht_practice", "cht_coach", "cht_words", "cht_doing", "cht_strict", "cht_tools", "cht_card", "cht_own", "cht_simple"] as const;
+export interface CwCtx { t: Tf; icon: (id: string) => string; money: (minor: number) => string; today: string; lang: () => string; inbox: () => LiveInbox; now: () => number; business: () => string; /** the business's own currency */ currency: () => string; /** the business's own assistant, and who works on it now */ assistant?: () => { A: LiveChatAssist; who: string }; /** LynkInv's price list and the way into LynkCRM and LynkInv, when the business has them */ sell?: () => { road: SaRoad; items: { sku: string; what: string; price: number }[]; country: string; by: string } | null }
+export const CW_PAGES = ["cht_reach", "cht_deals", "cht_shared", "cht_safe", "cht_look", "cht_side", "cht_paths", "cht_news", "cht_day", "cht_ask", "cht_basket", "cht_offline", "cht_branches", "cht_about", "cht_devices", "cht_closing", "cht_movein", "cht_find", "cht_gift", "cht_mine", "cht_practice", "cht_coach", "cht_words", "cht_doing", "cht_strict", "cht_tools", "cht_card", "cht_own", "cht_simple", "cht_sale"] as const;
 export const cwEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 /** A real day of the calendar, written as 2026-12-31. */
 const cwDay = (d: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
