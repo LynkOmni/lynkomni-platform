@@ -3480,7 +3480,28 @@
     }
    ],
    "tasks_target": 20,
-   "johnny_tasks": [],
+   "johnny_tasks": [
+    "SCH-01",
+    "SCH-02",
+    "SCH-03",
+    "SCH-04",
+    "SCH-05",
+    "SCH-06",
+    "SCH-07",
+    "SCH-08",
+    "SCH-09",
+    "SCH-10",
+    "SCH-11",
+    "SCH-12",
+    "SCH-13",
+    "SCH-14",
+    "SCH-15",
+    "SCH-16",
+    "SCH-17",
+    "SCH-18",
+    "SCH-19",
+    "SCH-20"
+   ],
    "status": "building"
   },
   {

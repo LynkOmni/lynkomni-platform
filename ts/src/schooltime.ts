@@ -43,32 +43,40 @@ export class LiveTimetable {
   propose(by: string, needs: readonly StNeed[]): ScRes & { left?: { cls: string; subject: string; missing: number }[] } {
     if (!this.school.can(by, STT.make)) return stNo("not_allowed");
     if (needs.some((n) => !this.teacherOf(n.cls, n.subject) || !Number.isSafeInteger(n.per_week) || n.per_week < 1)) return stNo("needs");
-    const slots = this.days * this.periods, key = (n: StNeed): number => { const t = this.teacherOf(n.cls, n.subject)!, free = slots - [...this.away].filter((a) => a.startsWith(`${t}:`)).length, load = needs.filter((x) => this.teacherOf(x.cls, x.subject) === t).reduce((a, x) => a + x.per_week, 0); return load * 1000 - free * 1000 - this.rooms.filter((r) => r.kind === n.kind).length; };
-    const work = [...needs].sort((a, b) => key(b) - key(a) || b.per_week - a.per_week || (a.cls + a.subject < b.cls + b.subject ? -1 : 1)).flatMap((n) => Array.from({ length: n.per_week }, () => n));
-    const out: StLesson[] = [], used = new Set<string>(), dayLoad = new Map<string, number>(), dayOf = new Map<string, number>(); let tries = 0, best: StLesson[] = [];
-    const add = (l: StLesson, d: 1 | -1): void => {
-      for (const k of [`t${l.teacher}`, `c${l.cls}`, `r${l.room}`]) { const s = `${k}:${l.day}:${l.period}`; if (d === 1) used.add(s); else used.delete(s); }
-      for (const [m, k] of [[dayLoad, `${l.teacher}:${l.day}`], [dayOf, `${l.cls}:${l.subject}:${l.day}`]] as const) m.set(k, (m.get(k) ?? 0) + d);
-      if (d === 1) out.push(l); else out.pop();
-    };
-    const place = (i: number): boolean => {
-      if (out.length > best.length) best = [...out];
-      if (i === work.length) return true;
-      const n = work[i]!, teacher = this.teacherOf(n.cls, n.subject)!, size = this.school.roll(n.cls).length;
-      const rooms = this.rooms.filter((r) => r.kind === n.kind && r.seats >= size).sort((a, b) => a.seats - b.seats || (a.id < b.id ? -1 : 1));
-      const at = Array.from({ length: slots }, (_, x) => ({ day: Math.floor(x / this.periods), period: x % this.periods }))
-        .sort((a, b) => (dayOf.get(`${n.cls}:${n.subject}:${a.day}`) ?? 0) - (dayOf.get(`${n.cls}:${n.subject}:${b.day}`) ?? 0) || a.period - b.period || a.day - b.day);
-      for (const { day, period } of at) {
-        if (++tries > STT.tries) return false;
-        if (used.has(`t${teacher}:${day}:${period}`) || used.has(`c${n.cls}:${day}:${period}`) || this.away.has(`${teacher}:${day}:${period}`) || (dayLoad.get(`${teacher}:${day}`) ?? 0) >= STT.teacher_day_max) continue;
-        const room = rooms.find((r) => !used.has(`r${r.id}:${day}:${period}`)); if (!room) continue;
-        const l = { cls: n.cls, subject: n.subject, teacher, room: room.id, day, period }; add(l, 1);
-        if (place(i + 1)) return true;
-        add(l, -1);
+    const slots = this.days * this.periods, work = [...needs].sort((a, b) => (a.cls + a.subject < b.cls + b.subject ? -1 : 1)).flatMap((n) => {
+      const teacher = this.teacherOf(n.cls, n.subject)!, size = this.school.roll(n.cls).length, comes = Array.from({ length: this.days }, (_, d) => d).filter((d) => Array.from({ length: this.periods }, (_, p) => p).some((p) => !this.away.has(`${teacher}:${d}:${p}`))).length;
+      const rooms = this.rooms.filter((r) => r.kind === n.kind && r.seats >= size).sort((a, b) => a.seats - b.seats || (a.id < b.id ? -1 : 1)).map((r) => r.id);
+      return Array.from({ length: n.per_week }, () => ({ cls: n.cls, subject: n.subject, teacher, rooms, cap: Math.max(1, Math.ceil(n.per_week / Math.max(1, comes))) }));
+    });
+    // Each lesson takes the slot that disturbs least; whoever was there looks for another one. Counting how often a lesson sat in a slot keeps
+    // it from going round in circles. The same numbers every time, so the same needs give the same week.
+    const at = new Map<string, number>(), put: ({ slot: number; room: string } | null)[] = work.map(() => null), sat = new Map<number, number>(), onDay = new Map<string, number[]>(), load = new Map<string, number>();
+    let seed = 7, waiting = work.map((_, i) => i), best: StLesson[] = [];
+    const dice = (n: number): number => { seed = (seed * 48_271) % 2_147_483_647; return seed % n; };
+    const keys = (i: number, slot: number, room: string): string[] => [`t${work[i]!.teacher}:${slot}`, `c${work[i]!.cls}:${slot}`, `r${room}:${slot}`];
+    const dayKey = (i: number, slot: number): string => `${work[i]!.cls}|${work[i]!.subject}|${Math.floor(slot / this.periods)}`, loadKey = (i: number, slot: number): string => `${work[i]!.teacher}|${Math.floor(slot / this.periods)}`;
+    const seat = (i: number, slot: number, room: string): void => { for (const k of keys(i, slot, room)) at.set(k, i); put[i] = { slot, room }; onDay.set(dayKey(i, slot), [...(onDay.get(dayKey(i, slot)) ?? []), i]); load.set(loadKey(i, slot), (load.get(loadKey(i, slot)) ?? 0) + 1); };
+    const lift = (i: number): void => { const { slot, room } = put[i]!; for (const k of keys(i, slot, room)) at.delete(k); put[i] = null; onDay.set(dayKey(i, slot), onDay.get(dayKey(i, slot))!.filter((x) => x !== i)); load.set(loadKey(i, slot), load.get(loadKey(i, slot))! - 1); };
+    const lessons = (): StLesson[] => put.flatMap((x, i) => (x ? [{ cls: work[i]!.cls, subject: work[i]!.subject, teacher: work[i]!.teacher, room: x.room, day: Math.floor(x.slot / this.periods), period: x.slot % this.periods }] : []));
+    for (let step = 0; step < STT.tries && waiting.length; step++) {
+      const i = waiting.shift()!, w = work[i]!; let pick: { slot: number; room: string; out: number[] } | null = null, low = Infinity, same = 0;
+      for (let slot = 0; slot < slots; slot++) {
+        if (this.away.has(`${w.teacher}:${Math.floor(slot / this.periods)}:${slot % this.periods}`) || !w.rooms.length) continue;
+        const out = new Set<number>(); for (const k of [`t${w.teacher}:${slot}`, `c${w.cls}:${slot}`]) { const x = at.get(k); if (x !== undefined) out.add(x); }
+        const today = (onDay.get(dayKey(i, slot)) ?? []).filter((x) => !out.has(x)); if (today.length >= w.cap) out.add(today[0]!);
+        if ((load.get(loadKey(i, slot)) ?? 0) - [...out].filter((x) => work[x]!.teacher === w.teacher && loadKey(x, put[x]!.slot) === loadKey(i, slot)).length >= STT.teacher_day_max) continue;
+        const room = w.rooms.find((r) => { const x = at.get(`r${r}:${slot}`); return x === undefined || out.has(x); }) ?? w.rooms[dice(w.rooms.length)]!;
+        const inRoom = at.get(`r${room}:${slot}`); if (inRoom !== undefined) out.add(inRoom);
+        const cost = out.size * 60 + today.length * 8 + (sat.get(i * slots + slot) ?? 0) * 20 + (slot % this.periods);
+        if (cost < low) { low = cost; same = 1; pick = { slot, room, out: [...out] }; } else if (cost === low && dice(++same) === 0) pick = { slot, room, out: [...out] };
       }
-      return false;
-    };
-    if (!place(0)) return { ok: false, why: "does_not_fit", left: needs.map((n) => ({ cls: n.cls, subject: n.subject, missing: n.per_week - best.filter((l) => l.cls === n.cls && l.subject === n.subject).length })).filter((x) => x.missing > 0) };
+      if (!pick) { waiting.push(i); if (waiting.every((x) => !work[x]!.rooms.length)) break; continue; }
+      for (const x of pick.out) { lift(x); waiting.push(x); }
+      sat.set(i * slots + pick.slot, (sat.get(i * slots + pick.slot) ?? 0) + 1); seat(i, pick.slot, pick.room);
+      if (work.length - waiting.length > best.length) best = lessons();
+    }
+    if (waiting.length) return { ok: false, why: "does_not_fit", left: needs.map((n) => ({ cls: n.cls, subject: n.subject, missing: n.per_week - best.filter((l) => l.cls === n.cls && l.subject === n.subject).length })).filter((x) => x.missing > 0) };
+    const out = lessons();
     return this.save(by, out);
   }
   /** A timetable made or changed by hand, held to the same rules. */
@@ -104,6 +112,8 @@ export class LiveTimetable {
     if (d === null || !this.now()) return stNo("no_school");
     const gone = new Set([teacher, ...this.covers.filter((c) => c.date === date).map((c) => c.away)]);
     const made: StCover[] = [];
+    // who was to cover someone today and is now away themself: that lesson needs somebody else, confirmed again
+    for (const c of this.covers) if (c.date === date && c.cover === teacher) { c.cover = null; c.by = null; c.cover = this.freeFor(c, gone)[0] ?? null; }
     for (const l of this.now()!.lessons.filter((x) => x.day === d && x.teacher === teacher).sort((a, b) => a.period - b.period)) {
       if (this.covers.some((c) => c.date === date && c.lesson.cls === l.cls && c.lesson.period === l.period)) continue;
       const c: StCover = { id: `q${++this.n}`, date, lesson: l, away: teacher, cover: null, by: null };
@@ -163,6 +173,13 @@ export class LiveTimetable {
       const row = Math.floor(i / wide) + 1, seat = (i % wide) + 1, near = [at(row, seat - 1)?.paper, at(row - 1, seat)?.paper];
       const p = piles.filter((x) => x.l.length).sort((a, b) => Number(near.includes(a.e.paper)) - Number(near.includes(b.e.paper)) || b.l.length - a.l.length || (a.e.id < b.e.id ? -1 : 1))[0]!;
       const learner = p.l.shift()!; seats.push({ room, row, seat, learner, paper: p.e.paper, minutes: this.minutesFor(p.e, learner) });
+    }
+    // the last few seats can be left with one paper only: change places with someone while that parts neighbours
+    const alike = (s: StSeat): number => [at(s.row, s.seat - 1), at(s.row, s.seat + 1), at(s.row - 1, s.seat), at(s.row + 1, s.seat)].filter((x) => x?.paper === s.paper).length;
+    const change = (a: StSeat, b: StSeat): void => { const { learner, paper, minutes } = a; a.learner = b.learner; a.paper = b.paper; a.minutes = b.minutes; b.learner = learner; b.paper = paper; b.minutes = minutes; };
+    for (const s of seats) while (alike(s)) {
+      const o = seats.find((x) => { if (x.paper === s.paper) return false; const was = alike(s) + alike(x); change(s, x); const now = alike(s) + alike(x); change(s, x); return now < was; });
+      if (!o) break; change(s, o);
     }
     const beside = seats.reduce((a, s) => a + Number(at(s.row, s.seat - 1)?.paper === s.paper) + Number(at(s.row - 1, s.seat)?.paper === s.paper), 0);
     return { seats, apart: ex.flatMap((e) => e.takers.filter((l) => this.extra.get(l)?.apart)), beside };

@@ -392,7 +392,7 @@
    16
   ],
   "teacher_day_max": 8,
-  "tries": 200000,
+  "tries": 60000,
   "rule": "A timetable is proposed from what each class needs and never uses a teacher, a class or a room twice at the same time, nor a teacher when they cannot come. When no timetable is possible it says which lesson did not fit, and never drops one in silence. A head approves it; the approved one never changes, a change is a new version. Cover for an absent teacher goes to someone free, first one who teaches the subject, then whoever covered least; a head confirms each one."
  },
  "exams": {

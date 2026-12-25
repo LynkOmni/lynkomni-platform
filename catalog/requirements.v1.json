@@ -11736,6 +11736,266 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_gte.test.ts; project doc claude/lynkomni-lynkgate-tasks.md"
+  },
+  {
+   "id": "SCH-01",
+   "title": "One child's whole year, from the form to the next class",
+   "does": "One child's whole year, from the form to the next class",
+   "products": [
+    "lynkschool"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSchool alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sch.test.ts; project doc claude/lynkomni-lynkschool-tasks.md"
+  },
+  {
+   "id": "SCH-02",
+   "title": "2,500 learners, ten days, 25,000 ticks that add up",
+   "does": "2,500 learners, ten days, 25,000 ticks that add up",
+   "products": [
+    "lynkschool"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSchool alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sch.test.ts; project doc claude/lynkomni-lynkschool-tasks.md"
+  },
+  {
+   "id": "SCH-03",
+   "title": "Five pieces of work with odd maximums, against the exact fraction",
+   "does": "Five pieces of work with odd maximums, against the exact fraction",
+   "products": [
+    "lynkschool"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSchool alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sch.test.ts; project doc claude/lynkomni-lynkschool-tasks.md"
+  },
+  {
+   "id": "SCH-04",
+   "title": "A court order in the middle of the term holds everywhere at once",
+   "does": "A court order in the middle of the term holds everywhere at once",
+   "products": [
+    "lynkschool"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSchool alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sch.test.ts; project doc claude/lynkomni-lynkschool-tasks.md"
+  },
+  {
+   "id": "SCH-05",
+   "title": "800 children for 120 places, in the published order to the last one",
+   "does": "800 children for 120 places, in the published order to the last one",
+   "products": [
+    "lynkschool"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSchool alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sch.test.ts; project doc claude/lynkomni-lynkschool-tasks.md"
+  },
+  {
+   "id": "SCH-06",
+   "title": "2,500 bills, help and part payments add up to the franc",
+   "does": "2,500 bills, help and part payments add up to the franc",
+   "products": [
+    "lynkschool"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSchool alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sch.test.ts; project doc claude/lynkomni-lynkschool-tasks.md"
+  },
+  {
+   "id": "SCH-07",
+   "title": "The provider answers twice, late and out of order, and nothing is counted twice",
+   "does": "The provider answers twice, late and out of order, and nothing is counted twice",
+   "products": [
+    "lynkschool"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSchool alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sch.test.ts; project doc claude/lynkomni-lynkschool-tasks.md"
+  },
+  {
+   "id": "SCH-08",
+   "title": "125 lessons for five classes and five teachers in one week, with nothing twice at once",
+   "does": "125 lessons for five classes and five teachers in one week, with nothing twice at once",
+   "products": [
+    "lynkschool"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSchool alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sch.test.ts; project doc claude/lynkomni-lynkschool-tasks.md"
+  },
+  {
+   "id": "SCH-09",
+   "title": "A week that cannot work says exactly how many lessons are too many",
+   "does": "A week that cannot work says exactly how many lessons are too many",
+   "products": [
+    "lynkschool"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSchool alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sch.test.ts; project doc claude/lynkomni-lynkschool-tasks.md"
+  },
+  {
+   "id": "SCH-10",
+   "title": "Two teachers away on one day are covered without anyone being in two rooms",
+   "does": "Two teachers away on one day are covered without anyone being in two rooms",
+   "products": [
+    "lynkschool"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSchool alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sch.test.ts; project doc claude/lynkomni-lynkschool-tasks.md"
+  },
+  {
+   "id": "SCH-11",
+   "title": "180 learners, three papers, and no two neighbours with the same one",
+   "does": "180 learners, three papers, and no two neighbours with the same one",
+   "products": [
+    "lynkschool"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSchool alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sch.test.ts; project doc claude/lynkomni-lynkschool-tasks.md"
+  },
+  {
+   "id": "SCH-12",
+   "title": "A fire drill with 600 inside, on three devices with no internet",
+   "does": "A fire drill with 600 inside, on three devices with no internet",
+   "products": [
+    "lynkschool"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSchool alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sch.test.ts; project doc claude/lynkomni-lynkschool-tasks.md"
+  },
+  {
+   "id": "SCH-13",
+   "title": "Forty children on a bus and one asleep on the back seat",
+   "does": "Forty children on a bus and one asleep on the back seat",
+   "products": [
+    "lynkschool"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSchool alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sch.test.ts; project doc claude/lynkomni-lynkschool-tasks.md"
+  },
+  {
+   "id": "SCH-14",
+   "title": "Lunch for 300 with twelve allergies and free meals nobody can see",
+   "does": "Lunch for 300 with twelve allergies and free meals nobody can see",
+   "products": [
+    "lynkschool"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSchool alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sch.test.ts; project doc claude/lynkomni-lynkschool-tasks.md"
+  },
+  {
+   "id": "SCH-15",
+   "title": "A wrong answer key found after thirty report cards went out",
+   "does": "A wrong answer key found after thirty report cards went out",
+   "products": [
+    "lynkschool"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSchool alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sch.test.ts; project doc claude/lynkomni-lynkschool-tasks.md"
+  },
+  {
+   "id": "SCH-16",
+   "title": "A learner changes school twice and the record arrives whole",
+   "does": "A learner changes school twice and the record arrives whole",
+   "products": [
+    "lynkschool"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSchool alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sch.test.ts; project doc claude/lynkomni-lynkschool-tasks.md"
+  },
+  {
+   "id": "SCH-17",
+   "title": "The census of 2,500 learners, wrong first and corrected after it was sent",
+   "does": "The census of 2,500 learners, wrong first and corrected after it was sent",
+   "products": [
+    "lynkschool"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSchool alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sch.test.ts; project doc claude/lynkomni-lynkschool-tasks.md"
+  },
+  {
+   "id": "SCH-18",
+   "title": "300 learners watched, and only those past the line are named",
+   "does": "300 learners watched, and only those past the line are named",
+   "products": [
+    "lynkschool"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSchool alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sch.test.ts; project doc claude/lynkomni-lynkschool-tasks.md"
+  },
+  {
+   "id": "SCH-19",
+   "title": "Three days without internet, four devices, every tick sent twice",
+   "does": "Three days without internet, four devices, every tick sent twice",
+   "products": [
+    "lynkschool"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSchool alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sch.test.ts; project doc claude/lynkomni-lynkschool-tasks.md"
+  },
+  {
+   "id": "SCH-20",
+   "title": "1,000 learners and three years of marks move in, and one wrong line stops them all",
+   "does": "1,000 learners and three years of marks move in, and one wrong line stops them all",
+   "products": [
+    "lynkschool"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkSchool alone",
+   "step": 11,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_sch.test.ts; project doc claude/lynkomni-lynkschool-tasks.md"
   }
  ]
 }
