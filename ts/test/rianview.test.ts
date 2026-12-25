@@ -9,16 +9,16 @@ const make = (reply: string, over: Partial<RnHost> = {}): { v: RianView; asked: 
   const v = new RianView(h); return { v, asked };
 };
 test("a ready answer never reaches a model; an open question does", async () => {
-  const { v, asked } = make("Sales were 500 RWF."); await v.send("What is LynkPOS?"); assert.match(v.html(), /The till\./); assert.deepEqual(asked, []);
-  await v.send("how did we do"); assert.deepEqual(asked, ["flex"]); assert.match(v.html(), /Every figure checked/);
+  const { v, asked } = make("Sales were 500 RWF."); await v.send("What is LynkPOS?"); assert.ok(/The till\./.test(v.html())); assert.deepEqual(asked, []);
+  await v.send("how did we do"); assert.deepEqual(asked, ["flex"]); assert.ok(/Every figure checked/.test(v.html()));
 });
 test("a made-up figure is not shown, and a larger model answers beside the first answer", async () => {
-  const { v, asked } = make("All is well. Sales will be 900 RWF."); await v.send("guess our sales"); assert.doesNotMatch(v.html(), /900/); assert.match(v.html(), /stands nowhere/);
-  v.act("rn:bigger"); await new Promise((r) => setTimeout(r, 20)); assert.deepEqual(asked, ["flex", "volt"]); assert.match(v.html(), /Answer 2 of 2/);
-  v.act(`rn:version:${v.chat.turns.length - 1}.0`); assert.doesNotMatch(v.html(), /From LynkOmni's server/);
+  const { v, asked } = make("All is well. Sales will be 900 RWF."); await v.send("guess our sales"); assert.ok(!/900/.test(v.html())); assert.ok(/stands nowhere/.test(v.html()));
+  v.act("rn:bigger"); await new Promise((r) => setTimeout(r, 20)); assert.deepEqual(asked, ["flex", "volt"]); assert.ok(/Answer 2 of 2/.test(v.html()));
+  v.act(`rn:version:${v.chat.turns.length - 1}.0`); assert.ok(!/From LynkOmni's server/.test(v.html()));
 });
 test("typed words never become page code, only the owner changes choices, and a chat that is not kept is not stored", async () => {
-  const { v } = make("Fine."); v.act("rn:private"); await v.send("<img src=x onerror=alert(1)>"); assert.doesNotMatch(v.html(), /<img/); assert.deepEqual(Object.keys(v.h.stores.chats), []);
-  v.h.me.role = "cashier"; v.act("rn:on"); assert.deepEqual(v.h.rules, {}); v.h.me.role = "owner"; v.act("rn:on"); assert.equal(v.h.rules.on, false); v.act("rn:new"); await v.send("tell me a story"); assert.match(v.html(), /switched open chat off/);
+  const { v } = make("Fine."); v.act("rn:private"); await v.send("<img src=x onerror=alert(1)>"); assert.ok(!/<img/.test(v.html())); assert.deepEqual(Object.keys(v.h.stores.chats), []);
+  v.h.me.role = "cashier"; v.act("rn:on"); assert.deepEqual(v.h.rules, {}); v.h.me.role = "owner"; v.act("rn:on"); assert.equal(v.h.rules.on, false); v.act("rn:new"); await v.send("tell me a story"); assert.ok(/switched open chat off/.test(v.html()));
 });
-test("a hard question on LynkOmni's server is not started without questions left", () => { const { v } = make("", { plan: "free" }); v.crux.q = "How much?"; v.crux.docs = "It costs 5 RWF."; v.act("rn:see"); assert.equal(v.crux.step, "ask"); v.screen = "crux"; assert.match(v.html(), /Max plan/); });
+test("a hard question on LynkOmni's server is not started without questions left", () => { const { v } = make("", { plan: "free" }); v.crux.q = "How much?"; v.crux.docs = "It costs 5 RWF."; v.act("rn:see"); assert.equal(v.crux.step, "ask"); v.screen = "crux"; assert.ok(/Max plan/.test(v.html())); });

@@ -52,5 +52,5 @@ $("panel").addEventListener("click", (e) => {
   if (b.dataset.q) { ($("panel") as HTMLDetailsElement).open = false; view.screen = "chat"; void view.send(TRY[Number(b.dataset.q)]!); } else if ("crux" in b.dataset) { ($("panel") as HTMLDetailsElement).open = false; view.act("rn:cruxnew"); view.crux.q = ASK; view.crux.docs = DOCS; view.act("rn:go:crux"); }
   if (w === "net") online = !online; if (w === "box") ownBox = !ownBox; if (w === "plan") { const p: RcPlan[] = ["free", "plus", "pro", "max"]; plan = p[(p.indexOf(plan) + 1) % 4]!; } if (w === "role") host.me.role = host.me.role === "owner" ? "cashier" : "owner"; if (w === "dark") document.documentElement.classList.toggle("dark"); panel(); draw();
 });
-if (matchMedia("(prefers-color-scheme:dark)").matches) document.documentElement.classList.add("dark"); panel(); draw();
+if ((document.documentElement.dataset.theme ?? (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light")) === "dark") document.documentElement.classList.add("dark"); panel(); draw();
 (globalThis as unknown as { view: RianView }).view = view;
