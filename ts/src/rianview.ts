@@ -1,0 +1,205 @@
+/** Open chat and LynkRian's screens (owner, 25 December 2026): the talk, a person's chats, what was used, the owner's choices, drafts and the
+ *  hard questions, for every host. All rules come from the engines (rianzap, rianchoice, rianchat, rian); this file only draws and passes on
+ *  taps. No DOM: html() returns a string, the host binds data-act (prefix rn:) and data-in (rn:) and redraws on change(). Words: web/rian (rn_).
+ *  A model is a function that gives pieces of text; the host hands in the ones that answer now. */
+import { RIAN_CHAT } from "./rianchat.generated.js";
+import { RIAN_CHOICE } from "./rianchoice.generated.js";
+import { RIAN_ZAP } from "./rianzap.generated.js";
+import { rcChoose, rcControl, rcCount, rcMeter } from "./rianchoice.js";
+import type { RcKind, RcMeter, RcNow, RcPerson, RcPlan, RcRules } from "./rianchoice.js";
+import { rhAgain, rhChange, rhDelete, rhFile, rhFinish, rhHistory, rhNew, rhPrompt, rhRename, rhSay, rhStop, rhTurnInto, rhWrite, rhWriting } from "./rianchat.js";
+import type { RhAnswer, RhChat, RhSource, RhStores } from "./rianchat.js";
+import { rzAsk, rzIndex, rzOwnDecide, rzOwnEntries, rzOwnPropose, rzTasksFor, rzWords } from "./rianzap.js";
+import type { RzAnswer, RzEntry, RzFormKind, RzIndex, RzOwn } from "./rianzap.js";
+import { riAnswer, riAskModel, riNewPack, riPreview, riStart, riStop, riTake } from "./rian.js";
+import type { RiJob, RiPack, RiPrompt } from "./rian.js";
+import { esc } from "./shell.js";
+import type { Icon, T } from "./shell.js";
+
+export type RnModel = (prompt: ReturnType<typeof rhPrompt>, stop: () => boolean) => AsyncIterable<string>;
+export interface RnHost {
+  t: T; icon: Icon; picture: (place: "header" | "message") => string; number: (plain: string) => string; day: () => string; dayText: (day: string) => string; change: () => void;
+  me: { id: string; adult: boolean } & RcPerson; plan: RcPlan; lang: string; langName: string; country: string; trade: string; canRead: readonly string[];
+  pack: readonly RzEntry[]; business: () => readonly RzEntry[]; own: RzOwn[]; stores: RhStores; meter: RcMeter; rules: RcRules;
+  now: () => { online: boolean; off: readonly string[]; flex: readonly string[]; volt: readonly string[]; own: Readonly<Record<string, readonly string[]>>; server: readonly string[]; ceiling: { limit: number | null; used: number } };
+  models: { flex?: RnModel; volt?: RnModel; crux?: (p: RiPrompt) => Promise<string> };
+  records: (question: string) => readonly RhSource[]; offer: (kind: RzFormKind, said: string) => Readonly<Record<string, unknown>>; onDraft: (d: { kind: RzFormKind; fields: Record<string, string> }) => void;
+  flags: (text: string) => readonly string[]; copy: (text: string) => void; pickFile: (got: (name: string, text: string) => void) => void; person: () => void; help: () => void; cruxPlace: () => string;
+}
+type RnScreen = "chat" | "history" | "use" | "controls" | "crux";
+interface RnBeside { zap: RzAnswer | null; why: string | null; next: string[]; back: boolean; tried: string[] }
+const RN_ROLES = ["manager", "cashier", "stock_staff", "accountant"] as const, RN_SUBJECTS = ["chat", "write", "ideas", "translate", "study", "document"] as const;
+
+export class RianView {
+  screen: RnScreen = "chat"; chat: RhChat; text = ""; search = ""; onlyHere = false; note = ""; ask: "" | "delete" | "title" | "wrong" | "into" = ""; typed = ""; changing: number | null = null; showing: Record<number, number> = {};
+  draft: { kind: RzFormKind; fields: Record<string, string>; saved: boolean } | null = null; later: string[] = [];
+  crux: { q: string; docs: string; job: RiJob | null; step: "ask" | "see" | "work" | "done"; why: string | null } = { q: "", docs: "", job: null, step: "ask", why: null };
+  private beside = new Map<string, RnBeside>(); private pack: RzIndex; private n = 0; private halt = false; private cruxPack: RiPack = riNewPack("crux_30");
+  constructor(readonly h: RnHost) { this.pack = rzIndex(h.pack); this.chat = this.fresh(true); }
+
+  // ---- the talk ----
+  private fresh(kept: boolean): RhChat { let id: string; do { id = `chat-${++this.n}`; } while (Object.hasOwn(this.h.stores.chats, id)); return rhNew(id, this.h.me.id, this.h.day(), kept); }
+  private side(n = this.chat.turns.length - 1): RnBeside { const k = `${this.chat.id}|${n}`, held = this.beside.get(k) ?? { zap: null, why: null, next: [], back: false, tried: [] }; this.beside.set(k, held); return held; }
+  private nowOf(): RcNow { const n = this.h.now(); return { ...n, plan: this.h.plan, rules: this.h.rules, person: this.h.me, only_here: this.onlyHere, used: { volt_day: this.h.meter.volt_day, crux_month: this.h.meter.crux_month }, pack: this.h.meter.pack }; }
+  private kind(): RcKind { return this.chat.files.length ? "document" : "chat"; }
+  private last(): RhAnswer { return this.chat.turns[this.chat.turns.length - 1] as RhAnswer; }
+  private question(): string { for (let i = this.chat.turns.length - 1; i >= 0; i--) { const t = this.chat.turns[i]!; if (t.who === "person") return t.text; } return ""; }
+  async send(text: string): Promise<void> {
+    const said = this.changing === null ? rhSay(this.chat, text, this.h.day(), this.h.me.adult, this.h.flags(text)) : rhChange(this.chat, this.changing, text, this.h.day(), this.h.me.adult, this.h.flags(text));
+    this.note = said.ok ? "" : this.h.t(`rn_why_${said.why}`); if (!said.ok) { this.h.change(); return; }
+    this.text = ""; this.ask = ""; this.draft = null; this.changing = null; this.showing = {}; if (this.chat.kept) this.h.stores.chats[this.chat.id] = this.chat; this.h.me.today++;
+    if (said.help) { this.h.change(); return; }
+    await this.reply([], false, false);
+  }
+  /** skipZap: the person saw Zap's choices and wants the model. */
+  private async reply(unsure: string[], skipZap: boolean, askedBack: boolean): Promise<void> {
+    const h = this.h, q = this.question(), at = this.chat.turns.length - 1, b = this.side(at), n = h.now(), zap = rzAsk(q, rzIndex(rzOwnEntries(h.own)), rzIndex(h.business()), this.pack, { ai: true, online: n.online, tasks: true });
+    Object.assign(b, { zap: null, why: null, next: zap.next, back: false, tried: unsure }); const subject = this.kind() === "document" || h.records(q).length || /\p{N}/u.test(q) ? "records" : "ideas";
+    if (!skipZap && !unsure.length && zap.kind !== "none") {
+      b.zap = zap; const t = this.last(); t.state = "done"; t.model = "zap"; t.place = "device"; t.check = "checked"; if (zap.kind === "sure") t.text = zap.a!; h.change(); return;
+    }
+    const pick = rcChoose({ zap: "none", kind: this.kind(), pages: this.chat.files.reduce((s, f) => s + Math.ceil(f.passages.join("").length / 3000), 0), lang: h.lang, country: h.country, clear: rzWords(q).length > 1, asked_back: askedBack || this.chat.turns.length > 2, unsure, crux: false }, this.nowOf());
+    const model = pick.model === "flex" || pick.model === "volt" ? h.models[pick.model] : undefined;
+    if (pick.do !== "answer" || !model) { const t = this.last(); t.state = "done"; t.check = "checked"; b.back = pick.do === "ask_back"; b.why = pick.do === "stop" ? pick.why : pick.do === "answer" ? "busy" : null; h.change(); return; }
+    this.halt = false; const records = h.records(q), chat = this.chat, turn = this.last(), mine = (): boolean => !this.halt && chat.turns[chat.turns.length - 1] === turn; h.change();
+    try { for await (const piece of model(rhPrompt(chat, h.langName, records), () => !mine())) { if (!mine() || !rhWrite(chat, piece, subject, records)) break; h.change(); } }
+    catch { b.why = "machine"; rhStop(chat); }
+    if (chat.turns[chat.turns.length - 1] !== turn) return;
+    const r = rhFinish(chat, subject, pick.model!, pick.place!, records); if (pick.counts) rcCount(h.meter, h.plan, `${chat.id}|${at}|${turn.before.length}`, pick.model!, r.answered, h.day()); h.change();
+  }
+  open(id: string): void { const c = this.h.stores.chats[id]; if (c && c.by === this.h.me.id) { this.leave(); this.chat = c; this.screen = "chat"; } }
+  private leave(): void { this.halt = true; if (rhWriting(this.chat)) rhStop(this.chat); this.note = ""; this.ask = ""; this.draft = null; this.changing = null; this.showing = {}; }
+
+  // ---- hard questions ----
+  private docs(): { name: string; text: string }[] { return this.crux.docs.trim() ? [{ name: this.h.t("rn_crux_docs"), text: this.crux.docs }] : []; }
+  private onServer(): boolean { return this.h.cruxPlace() === "lynkomni_server"; }
+  private cruxLeft(): number { return Math.max(0, RIAN_CHOICE.plans[this.h.plan].crux_month - this.h.meter.crux_month) + this.h.meter.pack; }
+  private async work(): Promise<void> {
+    const h = this.h, x = this.crux, ask = h.models.crux, job = riStart(x.q, this.docs(), h.cruxPlace(), { pack: this.cruxPack }); if (!job.ok || !ask) { x.why = job.ok ? "busy" : job.why; h.change(); return; }
+    x.job = job; x.step = "work"; h.change();
+    try { for (let p = riAskModel(job); p && x.job === job; p = riAskModel(job)) { riTake(job, await ask(p)); h.change(); } } catch { riStop(job); x.why = "machine"; }
+    if (x.job !== job) return; x.step = "done";
+    const got = riAnswer(job).asks.some((a) => a.outcome === "answered" || a.outcome === "not_in_documents") || job.state === "stopped" && x.why === null; if (this.onServer()) rcCount(h.meter, h.plan, `crux-${++this.n}`, "crux", got, h.day()); h.change();
+  }
+
+  // ---- taps ----
+  act(a: string): boolean {
+    if (!a.startsWith("rn:")) return false; const h = this.h, [, k, x = ""] = /^rn:(\w+)(?::(.*))?$/s.exec(a) ?? [], t = h.t;
+    if (k === "send") void this.send(this.text); else if (k === "say") void this.send(x);
+    else if (k === "stop") { this.halt = true; rhStop(this.chat); if (this.crux.job && this.crux.step === "work") riStop(this.crux.job); }
+    else if (k === "again") { const tried = this.side().tried; if (rhAgain(this.chat)) { this.showing = {}; void this.reply(tried, true, true); } }
+    else if (k === "bigger") { const p = this.last().model; if (rhAgain(this.chat)) void this.reply(p ? [p] : ["flex"], true, true); }
+    else if (k === "ai") { if (rhAgain(this.chat)) void this.reply([], true, true); }
+    else if (k === "pick") { const o = this.side().zap?.options.find((o) => o.id === x), all = [...rzOwnEntries(h.own), ...h.business(), ...h.pack], e = o && all.find((e) => e.id === x); if (o && e) { const l = this.last(); l.text = e.a ?? ""; this.side().zap = { kind: e.a === null ? "sign_in" : "sure", from: o.from, id: e.id, q: o.q, a: e.a, source: e.source, options: [], next: this.side().next }; } }
+    else if (k === "keep") { const q = this.question(); if (q && !this.later.includes(q)) this.later.push(q); this.note = t("rn_kept_later"); }
+    else if (k === "person") h.person(); else if (k === "help") h.help();
+    else if (k === "copy") { const l = this.chat.turns[Number(x)]; if (l) { h.copy(l.text); this.note = t("rn_copied"); } }
+    else if (k === "change") { const l = this.chat.turns[Number(x)]; if (l?.who === "person" && !rhWriting(this.chat)) { this.changing = Number(x); this.text = l.text; } }
+    else if (k === "nochange") { this.changing = null; this.text = ""; }
+    else if (k === "version") { const [n, v] = x.split(".").map(Number); this.showing[n!] = v!; }
+    else if (k === "new" || k === "private") { this.leave(); this.chat = this.fresh(k === "new"); this.text = ""; this.screen = "chat"; }
+    else if (k === "go") { this.screen = x as RnScreen; this.note = ""; this.ask = ""; }
+    else if (k === "open") this.open(x);
+    else if (k === "ask") { this.ask = this.ask === x ? "" : x as typeof this.ask; this.typed = x === "title" ? this.chat.title : ""; }
+    else if (k === "rename") { if (rhRename(this.chat, h.me.id, this.typed)) this.ask = ""; }
+    else if (k === "delete") { this.leave(); rhDelete(h.stores, this.chat.id, h.me.id); this.chat = this.fresh(true); this.screen = "chat"; }
+    else if (k === "wrong") { const l = this.side(), r = rzOwnPropose(h.own, h.me.id, l.zap?.q ?? this.question(), this.typed, h.day(), l.zap?.id ?? null); if (r.ok) { if (h.me.role === "owner") rzOwnDecide(h.own, h.me.id, "owner", r.id!, true); this.ask = ""; this.note = t("rn_wrong_sent"); } else this.note = t("rn_why_empty"); }
+    else if (k === "file") h.pickFile((name, text) => { const r = rhFile(this.chat, name, text); this.note = r.ok ? t(r.left_out ? "rn_file_part" : "rn_file_added", { name }) : t(r.why === "orders" ? "rn_file_bad" : r.why === "too_many" ? "rn_file_many" : "rn_file_empty", { n: RIAN_CHAT.files.max }); h.change(); });
+    else if (k === "into") { const kind = x as RzFormKind, said = this.chat.turns.filter((l) => l.who === "person").map((l) => l.text).join("\n"), d = rhTurnInto(this.chat, kind, h.offer(kind, said), {}); this.draft = { kind, saved: false, fields: Object.fromEntries(RIAN_ZAP.forms.kinds[kind].map(([f]) => [f, d.fields[f]?.value ?? ""])) }; this.ask = ""; }
+    else if (k === "nodraft") this.draft = null;
+    else if (k === "confirm") { const d = this.draft; if (d && Object.values(d.fields).every((v) => v.trim())) { d.saved = true; h.onDraft({ kind: d.kind, fields: { ...d.fields } }); } }
+    else if (k === "here") this.onlyHere = !this.onlyHere;
+    else if (k === "on") rcControl(h.rules, h.plan, h.me.role, "on", h.rules.on === false);
+    else if (k === "role" || k === "subject") { const name = k === "role" ? "roles_off" : "subjects_off", had = h.rules[name] ?? []; rcControl(h.rules, h.plan, h.me.role, name, had.includes(x) ? had.filter((v) => v !== x) : [...had, x]); }
+    else if (k === "see") { this.crux.why = null; const p = riPreview(this.crux.q, this.docs(), "business_computer"); if (!p.ok) this.crux.why = p.why; else if (this.onServer() && !this.cruxLeft()) this.crux.why = RIAN_CHOICE.plans[h.plan].crux_month ? "month_used" : "plan"; else this.crux.step = "see"; }
+    else if (k === "start") { this.cruxPack = riNewPack("crux_30"); void this.work(); }
+    else if (k === "cruxnew") { this.crux = { ...this.crux, q: "", job: null, step: "ask", why: null }; }
+    h.change(); return true;
+  }
+  /** Typing never redraws the box being typed in; true when the host should draw again. */
+  input(name: string, value: string): boolean {
+    if (name === "rn:text") { this.text = value; return false; } if (name === "rn:typed") { this.typed = value; return false; } if (name === "rn:cruxq") { this.crux.q = value; return false; } if (name === "rn:cruxdocs") { this.crux.docs = value; return false; }
+    if (name === "rn:search") { this.search = value; return true; }
+    if (name === "rn:limit") { const v = value.trim(); rcControl(this.h.rules, this.h.plan, this.h.me.role, "person_day", v === "" ? null : /^[0-9]{1,5}$/.test(v) ? Number(v) : NaN); return false; }
+    if (name.startsWith("rn:f:") && this.draft) { this.draft.fields[name.slice(5)] = value; return false; }
+    return false;
+  }
+
+  // ---- drawing ----
+  private b(act: string, word: string, o: { cls?: string; icon?: string; off?: boolean; pressed?: boolean; vars?: Record<string, string | number> } = {}): string { return `<button type="button" class="${o.cls ?? ""}" data-act="rn:${esc(act)}"${o.off ? " disabled" : ""}${o.pressed === undefined ? "" : ` aria-pressed="${o.pressed}"`}>${o.icon ? this.ic(o.icon) : ""}<span>${esc(this.h.t(word, o.vars))}</span></button>`; }
+  private ic(id: string): string { return `<span class="ic" aria-hidden="true">${this.h.icon(id)}</span>`; }
+  private iconB(act: string, icon: string, word: string, cls = ""): string { return `<button type="button" class="rn-icon ${cls}" data-act="rn:${act}" aria-label="${esc(this.h.t(word))}" title="${esc(this.h.t(word))}">${this.ic(icon)}</button>`; }
+  private say(text: string, cls = "", icon = "ui-info"): string { return `<p class="rn-note ${cls}" role="status">${this.ic(icon)}<span>${esc(text)}</span></p>`; }
+  private field(name: string, word: string, hint: string, value: string, o: { area?: number; need?: boolean; mode?: string; id?: string; off?: boolean } = {}): string {
+    const id = o.id ?? "rn-" + name.replace(/\W/g, "-"), at = `id="${id}" data-in="rn:${name}" placeholder="${esc(hint)}" autocomplete="off"${o.off ? " disabled" : ""}`; return `<div class="rn-field${o.need ? " need" : ""}"><label for="${id}">${esc(word)}</label>${o.area ? `<textarea ${at} rows="${o.area}" data-draft="rn-${name}">${esc(value)}</textarea>` : `<input ${at} value="${esc(value)}"${o.mode ? ` inputmode="${o.mode}"` : ""}>`}</div>`;
+  }
+  html(): string {
+    const t = this.h.t, s = this.screen, wide = this.sideHtml();
+    return `<div class="rn"><header class="rn-head">${s === "chat" ? this.h.picture("header") : this.iconB("go:chat", "ui-arrow-left", "rn_back")}<div class="rn-name"><strong>${esc(s === "chat" ? "LynkAssist" : t(s === "history" ? "rn_all_chats" : s === "use" ? "rn_open_use" : s === "controls" ? "rn_controls" : "rn_crux"))}</strong>${s === "chat" ? `<span>${esc(t("ch_id_not_person"))}</span>` : ""}</div>
+      ${s === "chat" ? this.iconB("go:history", "ui-clock", "rn_open_history", "rn-only-small") + this.iconB("new", "ui-plus", "rn_new", "rn-only-small") + this.iconB("go:use", "ui-settings", "rn_open_use") : ""}</header>
+      <div class="rn-main"><aside class="rn-side" aria-label="${esc(t("rn_all_chats"))}">${wide}</aside>${s === "chat" ? this.talkHtml() : `<div class="rn-page"><div class="rn-in">${s === "history" ? wide : s === "use" ? this.useHtml() : s === "controls" ? this.controlsHtml() : this.cruxHtml()}</div></div>`}</div></div>`;
+  }
+  private sideHtml(): string {
+    const t = this.h.t, all = rhHistory(this.h.stores.chats, this.h.me.id, this.h.plan, this.h.day()), found = rhHistory(this.h.stores.chats, this.h.me.id, this.h.plan, this.h.day(), this.search), id = this.screen === "history" ? "rn-search" : "rn-search-side";
+    return `<div class="rn-row">${this.b("new", "rn_new", { icon: "ui-plus", cls: "rn-go" })}${this.b("private", "rn_private", { cls: "rn-plain" })}</div>${all.length ? this.field("search", t("rn_search"), t("rn_search_hint"), this.search, { id }) : ""}
+      ${found.length ? `<ul class="rn-list" data-order="fixed" data-why="time_size">${found.map((c) => `<li><button type="button" data-act="rn:open:${esc(c.id)}"${c.id === this.chat.id ? ' aria-current="true"' : ""}><span>${esc(c.title)}</span><time datetime="${c.day}">${esc(this.h.dayText(c.day))}</time></button></li>`).join("")}</ul>` : `<p class="rn-dim">${esc(t(all.length ? "rn_none_found" : "rn_no_chats"))}</p>`}`;
+  }
+  private talkHtml(): string {
+    const t = this.h.t, c = this.chat, empty = !c.turns.length, busy = rhWriting(c), tasks = rzTasksFor(this.h.trade, this.h.me.role, this.h.canRead).slice(0, 5);
+    const hello = `<div class="rn-hello"><h2>${esc(t("rn_welcome"))}</h2><p class="rn-dim">${esc(t("rn_welcome_note"))}</p></div><div class="rn-field"><span class="rn-lab">${esc(t("rn_tasks"))}</span><div class="rn-chips" data-order="fixed" data-why="most_used">${tasks.map((k) => `<button type="button" class="rn-chip" data-act="rn:say:${esc(t(`rn_task_${k}`))}">${esc(t(`rn_task_${k}`))}</button>`).join("")}${this.b("go:crux", "rn_crux", { cls: "rn-chip", icon: "ui-doc" })}</div></div>`;
+    const top = `${c.kept ? "" : this.say(`${t("rn_not_kept")}. ${t("rn_not_kept_note")}`, "", "ui-lock")}${this.onlyHere ? this.say(t("rn_only_here_note"), "", "ui-lock") : ""}`;
+    return `<section class="rn-talk"><div class="rn-log" id="rn-log" role="log" aria-live="polite"><div class="rn-in">${top}${empty ? hello : `${this.titleHtml()}${c.turns.map((x, i) => (x.who === "person" ? this.meHtml(x.text, i, busy) : this.itHtml(x, i))).join("")}`}${this.draft ? this.draftHtml() : ""}${this.note ? this.say(this.note) : ""}</div></div>
+      <form class="rn-foot" data-form="rn:send">${this.changing !== null ? `<div class="rn-row"><span class="rn-dim">${esc(t("rn_change_note"))}</span>${this.b("nochange", "rn_back", { cls: "rn-plain" })}</div>` : ""}${c.files.length ? `<div class="rn-files">${c.files.map((f) => `<span>${this.ic("ui-doc")}${esc(f.name)}</span>`).join("")}</div>` : ""}
+      <div class="rn-write">${this.iconB("file", "ui-plus", "rn_add_file")}<textarea id="rn-text" data-in="rn:text" rows="1" aria-label="${esc(t("rn_text_hint"))}" placeholder="${esc(t("rn_hint"))}" data-draft="rn-text">${esc(this.text)}</textarea>${busy ? this.b("stop", "rn_stop") : `<button type="button" class="rn-go rn-send" data-act="rn:send" aria-label="${esc(t("rn_send"))}">${this.ic("ui-arrow-left")}</button>`}</div><p class="rn-tiny">${esc(t("rn_can_be_wrong"))}</p></form></section>`;
+  }
+  private titleHtml(): string {
+    const t = this.h.t; if (!this.chat.kept) return "";
+    if (this.ask === "title") return `<div class="rn-card">${this.field("typed", t("rn_title"), t("rn_title_hint"), this.typed)}<div class="rn-row">${this.b("rename", "rn_save_title", { cls: "rn-go" })}${this.b("ask:title", "rn_back", { cls: "rn-plain" })}</div></div>`;
+    if (this.ask === "delete") return `<div class="rn-card"><p>${esc(t("rn_delete_note"))}</p><div class="rn-row">${this.b("delete", "rn_delete", { icon: "ui-trash" })}${this.b("ask:delete", "rn_back", { cls: "rn-plain" })}</div></div>`;
+    return `<div class="rn-row"><strong style="flex:1">${esc(this.chat.title)}</strong>${this.iconB("ask:title", "ui-edit", "rn_title")}${this.iconB("ask:delete", "ui-trash", "rn_delete")}</div>`;
+  }
+  private meHtml(text: string, i: number, busy: boolean): string { return `<div class="rn-me">${busy ? "" : this.iconB(`change:${i}`, "ui-edit", "rn_change")}<p dir="auto">${esc(text)}</p></div>`; }
+  private itHtml(x: RhAnswer, i: number): string {
+    const t = this.h.t, b = this.side(i), last = i === this.chat.turns.length - 1, z = b.zap, versions = [...x.before, x.text], v = this.showing[i] ?? versions.length - 1, old = v < versions.length - 1, out: string[] = [];
+    if (x.state === "help") return `<div class="rn-it">${this.h.picture("message")}<div class="rn-col"><p class="rn-text">${esc(t("rn_help"))}</p><div class="rn-row">${this.b("help", "rn_help_go", { cls: "rn-go" })}${this.b("person", "rn_person")}</div></div></div>`;
+    if (z?.q && (z.kind === "sure" || z.kind === "sign_in")) out.push(`<strong>${esc(z.q)}</strong>`);
+    if (versions[v]) out.push(`<p class="rn-text" dir="auto">${esc(versions[v]!)}</p>`);
+    if (x.state === "writing") out.push(`<span class="rn-dots" role="img" aria-label="${esc(t("rn_writing"))}"><i></i><i></i><i></i></span>`);
+    if (z?.kind === "sign_in") out.push(this.say(t("rn_sign_in"), "", "ui-lock"));
+    if (z?.kind === "close") out.push(`<p>${esc(t("rn_mean"))}</p><div class="rn-chips" data-order="fixed" data-why="most_used">${z.options.map((o) => `<button type="button" data-act="rn:pick:${esc(o.id)}">${esc(o.q)}</button>`).join("")}${last ? this.b("ai", "rn_ask_ai", { cls: "rn-plain" }) : ""}</div>`);
+    if (b.back) out.push(`<p>${esc(t("rn_back_q"))}</p>`);
+    if (x.state === "held") out.push(this.say(t("rn_held"), "warn", "ui-warning")); if (x.state === "stopped" && !b.why) out.push(this.say(t("rn_stopped"))); if (b.why) out.push(this.say(t(`rn_why_${b.why}`), "", "ui-info"));
+    if (b.why && last) out.push(`<div class="rn-chips">${b.next.includes("keep") ? this.b("keep", "rn_keep") : ""}${b.next.includes("person") ? this.b("person", "rn_person") : ""}</div>`);
+    if (x.state !== "writing" && versions[v] && !b.why) {
+      const from = z ? (z.from === "own" ? "rn_from_own" : z.from === "business" ? "rn_from_records" : "rn_from_pack") : `rn_from_${x.place ?? "device"}`, fig = !z && /\p{N}/u.test(x.text);
+      out.push(`<div class="rn-src">${old ? "" : `<span>${esc(t(from))}</span>`}${!old && fig && x.check === "checked" ? `<span class="rn-ok">${this.ic("ui-check")}${esc(t("rn_checked"))}</span>` : !old && fig && x.check === "not_checked" ? `<span>${this.ic("ui-warning")}${esc(t("rn_not_checked"))}</span>` : ""}${versions.length > 1 ? `<span>${esc(t("rn_version", { n: v + 1, all: versions.length }))}</span>` : ""}</div>`);
+    }
+    if (x.state !== "writing" && last && (versions[v] || x.state === "held" || x.state === "stopped")) out.push(`<div class="rn-acts">${versions.length > 1 && v > 0 ? this.iconB(`version:${i}.${v - 1}`, "ui-arrow-left", "rn_back") : ""}${old ? this.iconB(`version:${i}.${v + 1}`, "ui-chevron-right", "rn_try_again") : ""}${this.iconB(`copy:${i}`, "ui-copy", "rn_copy")}${z ? "" : this.iconB("again", "ui-sync", "rn_try_again")}${x.model === "flex" ? this.b("bigger", "rn_try_bigger", { icon: "ui-bolt", cls: "rn-plain" }) : ""}${this.b("ask:into", "rn_turn_into", { icon: "ui-doc", cls: "rn-plain" })}${this.b("ask:wrong", "rn_wrong", { icon: "ui-edit", cls: "rn-plain" })}</div>`);
+    if (last && this.ask === "into") out.push(`<div class="rn-chips" data-order="alpha">${["booking", "invoice", "order", "task"].map((k) => this.b(`into:${k}`, `rn_into_${k}`)).join("")}</div>`);
+    if (last && this.ask === "wrong") out.push(`<div class="rn-card">${this.field("typed", t("rn_wrong_what"), t("rn_wrong_hint"), this.typed, { area: 2 })}<div class="rn-row">${this.b("wrong", "rn_wrong_send", { cls: "rn-go" })}${this.b("ask:wrong", "rn_back", { cls: "rn-plain" })}</div></div>`);
+    return `<div class="rn-it">${this.h.picture("message")}<div class="rn-col">${out.join("")}</div></div>`;
+  }
+  private draftHtml(): string {
+    const t = this.h.t, d = this.draft!, need = Object.keys(d.fields).filter((f) => !d.fields[f]!.trim());
+    return `<section class="rn-card"><h3>${esc(t("rn_draft"))}: ${esc(t(`rn_into_${d.kind}`))}</h3>${d.saved ? this.say(t("rn_confirmed"), "good", "ui-check") : `<p class="rn-dim">${esc(t("rn_draft_note"))}</p><div class="rn-grid">${RIAN_ZAP.forms.kinds[d.kind].map(([f, of]) => this.field(`f:${f}`, t(`rn_f_${f}`), of === "day" ? "2027-01-31" : of === "time" ? "09:30" : of === "number" ? "20" : "", d.fields[f]!, { need: need.includes(f), mode: of === "number" ? "decimal" : "text" })).join("")}</div>${need.length ? `<p class="rn-dim">${esc(t("rn_missing", { what: need.map((f) => t(`rn_f_${f}`)).join(", ") }))}</p>` : ""}<div class="rn-row">${this.b("confirm", "rn_confirm", { cls: "rn-go" })}${this.b("nodraft", "rn_back", { cls: "rn-plain" })}</div>`}</section>`;
+  }
+  private useHtml(): string {
+    const t = this.h.t, n = this.h.number, word = { volt: "rn_model_volt", crux: "rn_model_crux", crux_extra: "rn_model_extra" } as const;
+    return `<section class="rn-card"><h3>${esc(t("rn_use"))}</h3>${rcMeter(this.h.meter, this.h.plan, this.h.day()).map((r) => `<div class="rn-use"><div><span>${esc(t(word[r.what]))}</span><span>${esc(t("rn_left", { n: n(String(r.left)) }))}</span></div>${r.limit ? `<div class="rn-bar" aria-hidden="true"><i style="inline-size:${Math.min(100, Math.round(100 * r.used! / r.limit))}%"></i></div><p class="rn-dim">${esc(t("rn_used_of", { used: n(String(r.used)), limit: n(String(r.limit)) }))} · ${esc(t(r.renews === "day" ? "rn_renews_day" : "rn_renews_month"))}</p>` : ""}</div>`).join("")}</section>
+      <section class="rn-card"><label class="rn-tick" for="rn-here"><input type="checkbox" id="rn-here" data-act="rn:here"${this.onlyHere ? " checked" : ""}><span><strong>${esc(t("rn_only_here"))}</strong><span class="rn-dim">${esc(t("rn_only_here_note"))}</span></span></label></section>${this.b("go:controls", "rn_controls", { icon: "ui-settings" })}`;
+  }
+  private controlsHtml(): string {
+    const t = this.h.t, r = this.h.rules, holds = RIAN_CHOICE.plans[this.h.plan].controls as readonly string[], own = this.h.me.role === "owner", tick = (act: string, on: boolean, word: string, id: string): string => `<label class="rn-tick" for="rn-${id}"><input type="checkbox" id="rn-${id}" data-act="rn:${act}"${on ? " checked" : ""}${own ? "" : " disabled"}><span>${esc(t(word))}</span></label>`;
+    return `<p class="rn-dim">${esc(t("rn_controls_note"))}</p>${own ? "" : this.say(t("rn_team_only_owner"), "", "ui-lock")}<section class="rn-card">${tick("on", r.on !== false, "rn_everyone", "on")}${holds.includes("person_day") ? this.field("limit", t("rn_limit"), t("rn_limit_hint"), r.person_day == null ? "" : String(r.person_day), { mode: "numeric", off: !own }) + `<p class="rn-dim">${esc(t("rn_limit_none"))}</p>` : ""}</section>
+      ${holds.includes("roles_off") ? `<section class="rn-card"><h3>${esc(t("rn_roles"))}</h3><div class="rn-ticks">${RN_ROLES.map((x) => tick(`role:${x}`, !r.roles_off?.includes(x), `rn_role_${x}`, `role-${x}`)).join("")}</div></section>` : ""}${holds.includes("subjects_off") ? `<section class="rn-card"><h3>${esc(t("rn_subjects"))}</h3><div class="rn-ticks">${RN_SUBJECTS.map((x) => tick(`subject:${x}`, !r.subjects_off?.includes(x), `rn_subject_${x}`, `subject-${x}`)).join("")}</div></section>` : ""}`;
+  }
+  private cruxHtml(): string {
+    const t = this.h.t, n = this.h.number, x = this.crux, why = x.why ? this.say(t(x.why === "question_needed" || x.why === "documents_needed" ? "rn_why_empty" : `rn_why_${x.why}`), "warn", "ui-warning") : "";
+    if (x.step === "ask") return `<p class="rn-dim">${esc(t("rn_crux_lead"))}</p><section class="rn-card">${this.field("cruxq", t("rn_crux_q"), t("rn_crux_hint"), x.q, { area: 2 })}${this.field("cruxdocs", t("rn_crux_docs"), t("rn_crux_docs_hint"), x.docs, { area: 7 })}${why}<div class="rn-row">${this.b("see", "rn_crux_see", { cls: "rn-go" })}</div></section>`;
+    if (x.step === "see") return `<section class="rn-card"><h3>${esc(x.q)}</h3><p>${esc(this.onServer() ? t("rn_crux_left", { n: n(String(this.cruxLeft() - 1)) }) : t("rn_crux_free"))}</p>${why}<div class="rn-row">${this.b("start", "rn_start", { cls: "rn-go" })}${this.b("cruxnew", "rn_back", { cls: "rn-plain" })}</div></section>`;
+    if (x.step === "work") { const j = x.job!, at = !j.asks ? 0 : j.state === "reading" ? 1 : j.asks.some((a) => a.outcome === null && a.tries.length < 2) ? 2 : 3; return `<section class="rn-card"><h3>${esc(x.q)}</h3><ol class="rn-steps">${["plan", "read", "sum", "check"].map((s, i) => `<li class="${i < at ? "done" : i === at ? "now" : ""}"><i>${i < at ? this.ic("ui-check") : ""}</i><span>${esc(t(`rn_step_${s}`))}</span></li>`).join("")}</ol><div class="rn-row">${this.b("stop", "rn_stop")}</div></section>`; }
+    const a = riAnswer(x.job!), got = a.asks.some((r) => r.outcome === "answered" || r.outcome === "not_in_documents");
+    return `${a.asks.map((r) => `<section class="rn-card"><p class="rn-dim">${esc(r.ask)}</p>${r.outcome === "answered" && r.value !== undefined ? `<p class="rn-big">${esc(n(r.value))}${r.unit ? ` <small>${esc(r.unit)}</small>` : ""}</p>${r.facts!.length > 1 ? `<div class="rn-field"><span class="rn-lab">${esc(t("rn_how_worked"))}</span><span class="rn-sum" dir="ltr">${esc(r.sum!.replace(/F(\d+)/g, (m) => n(r.facts!.find((f) => f.id === m)!.value)).replace(/\*/g, "×").replace(/ - /g, " − ").replace(/\//g, "÷"))} = ${esc(n(r.value))}</span></div>` : ""}<div class="rn-field"><span class="rn-lab">${esc(t("rn_figures_from"))}</span><ul class="rn-figs">${r.facts!.map((f) => `<li><strong>${esc(f.name)}</strong><strong>${esc(n(f.value))}</strong><span>${esc(x.job!.passages[f.passage - 1]!.text.split("\n")[0]!)}</span></li>`).join("")}</ul></div>${this.say(t("rn_agreed", { n: n(String(r.agreed)) }), "good", "ui-check")}`
+      : r.outcome === "answered" ? `<p>${esc(r.say || r.quote!)}</p><span class="rn-sum">“${esc(r.quote!)}”</span>${this.say(t("rn_agreed", { n: n(String(r.agreed)) }), "good", "ui-check")}` : `<h3>${esc(t(r.outcome === "not_in_documents" ? "rn_not_in" : "rn_unsure"))}</h3><p>${esc(t(r.outcome === "not_in_documents" ? "rn_not_in_note" : r.why === "stopped" ? "rn_stopped" : r.why === "same_answer" ? "rn_twice" : "rn_unsure_note"))}</p>`}</section>`).join("")}${a.left_out.length ? this.say(t("rn_file_bad"), "warn", "ui-warning") : ""}${why}${got || !this.onServer() ? "" : this.say(t("rn_crux_none"))}<div class="rn-row">${this.b("cruxnew", "rn_ask_again", { cls: "rn-go" })}</div><p class="rn-dim">${esc(t("rn_can_be_wrong"))}</p>`;
+  }
+}

@@ -131,6 +131,7 @@ export const rzOwnEntries = (book: readonly RzOwn[]): RzEntry[] => book.filter((
 // ---- fixed forms ----
 function rzStands(kind: string, value: string, text: string): boolean {
   const v = value.trim(); if (!v) return false;
+  if (kind === "number") text += [...text.matchAll(/(?<![0-9.,])[1-9][0-9]{0,2}([,.'\u2019\u00a0\u202f])[0-9]{3}(?:\1[0-9]{3})*(?![0-9]|[.,][0-9])/g)].map((m) => ` ${m[0].replace(/[^0-9]/g, "")} `).join("");   // "28,000", "28.000" and "28 000" all say 28000
   if (kind === "number") return /^[0-9]+(?:\.[0-9]+)?$/.test(v) && new RegExp("(?<![0-9.,])" + v.replace(".", "\\.") + "(?![0-9]|[.,][0-9])").test(text);
   if (kind === "day") return /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(v) && text.includes(v);
   if (kind === "time") return /^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(v) && text.includes(v);

@@ -236,7 +236,9 @@ def _stands(kind, value, text):
     if not v:
         return False
     if kind == "number":
-        return re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", v) is not None and re.search(r"(?<![0-9.,])" + re.escape(v) + r"(?![0-9]|[.,][0-9])", text) is not None
+        # "28,000", "28.000" and "28 000" all say 28000
+        said = text + "".join(" " + re.sub(r"[^0-9]", "", m[0]) + " " for m in re.finditer(r"(?<![0-9.,])[1-9][0-9]{0,2}([,.'\u2019\u00a0\u202f])[0-9]{3}(?:\1[0-9]{3})*(?![0-9]|[.,][0-9])", text))
+        return re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", v) is not None and re.search(r"(?<![0-9.,])" + re.escape(v) + r"(?![0-9]|[.,][0-9])", said) is not None
     if kind == "day":
         return re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", v) is not None and v in text
     if kind == "time":
