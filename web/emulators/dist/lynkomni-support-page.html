@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-nnQQOvYErfMdOhvzieGjBwCi0f2nPpXFa7NJ3H4bKb0='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-zd/c9qD1c6q9aLoMYyz8wAziY87L+KUd8Pf4pVzXIEM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Support Page</title>
 <meta name="description" content="Interactive emulator of the support page: LynkAssist first and a person one tap away, promises shown before writing, and a yes before a helper sees anything.">
@@ -1307,15 +1307,15 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .ch-verified .ic, .ch-verified svg { inline-size: 12px; block-size: 12px; stroke-width: 3; }
 /* Finding a person (SUPPORT, 2026-12-25): the ring stands outside the 44 px picture, which never moves. It turns only while someone is
    really being looked for; the words under the name always say the same. */
-.ch-ring { position: relative; display: inline-flex; flex: none; margin: 5px; }
-.ch-ring::before, .ch-ring::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 3px solid transparent; pointer-events: none; }
+.ch-ring { position: relative; display: inline-flex; flex: none; padding: 5px; overflow: clip; }
+.ch-ring::before, .ch-ring::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid transparent; pointer-events: none; }
 .ring-turning::before, .ring-closing::before, .ring-still::before { border-color: var(--chat-own-bg); }
 .ring-turning::after { border-block-start-color: var(--chat-ring); border-inline-end-color: var(--chat-ring); animation: ch-turn 1.5s linear infinite; }
 .ring-still::after { border-block-start-color: var(--chat-ring); border-inline-end-color: var(--chat-ring); }
 .ring-closing::after { border-color: var(--chat-ring); animation: ch-close 1.6s ease-out 1 forwards; }
 .ring-closing::before { animation: ch-close 1.6s ease-out 1 forwards; }
 .ring-broken::before { border-color: var(--border-strong); border-style: dashed; }
-.ch-dot { position: absolute; inset-inline-end: -1px; inset-block-end: -1px; inline-size: 13px; block-size: 13px; border-radius: 50%; border: 2px solid var(--bg-base); background: var(--border-strong); }
+.ch-dot { position: absolute; inset-inline-end: 4px; inset-block-end: 4px; inline-size: 13px; block-size: 13px; border-radius: 50%; border: 2px solid var(--bg-base); background: var(--border-strong); }
 .dot-green { background: var(--status-success-text); }
 .dot-amber { background: var(--status-warning-text); }
 @keyframes ch-turn { to { transform: rotate(360deg); } }
@@ -8823,10 +8823,24 @@ function chatDigest(text) {
 const MIN_DAY = 1440;
 const isoDay = (d) => new Date(d * 86_400_000).toISOString().slice(0, 10);
 const weekday = (d) => ((d + 3) % 7) + 1; // 1970-01-01 was a Thursday; 1 is Monday
+const offsetOn = (cal, d) => { let o = cal.offset; for (const c of cal.changes ?? [])
+    if (d * MIN_DAY + 720 - c.offset >= c.from)
+        o = c.offset; return o; };
 const ALWAYS = { id: "always", offset: 0, days: [1, 2, 3, 4, 5, 6, 7], open: 0, close: MIN_DAY, holidays: [] };
 function bizMinutes(cal, a, b) {
     if (b <= a)
         return 0;
+    if (cal.changes?.length) {
+        let sum = 0;
+        for (let d = Math.floor(a / MIN_DAY) - 1; d <= Math.floor(b / MIN_DAY) + 1; d++) {
+            if (!cal.days.includes(weekday(d)) || cal.holidays.includes(isoDay(d)))
+                continue;
+            const o = offsetOn(cal, d), s = Math.max(a, d * MIN_DAY + cal.open - o), e = Math.min(b, d * MIN_DAY + cal.close - o);
+            if (e > s)
+                sum += e - s;
+        }
+        return sum;
+    }
     const la = a + cal.offset, lb = b + cal.offset;
     let sum = 0;
     for (let d = Math.floor(la / MIN_DAY); d <= Math.floor((lb - 1) / MIN_DAY); d++) {
@@ -8842,6 +8856,19 @@ function bizAdd(cal, from, minutes) {
     let left = minutes, l = from + cal.offset;
     if (left <= 0)
         return from;
+    if (cal.changes?.length) {
+        for (let d = Math.floor(from / MIN_DAY) - 1, guard = 0; guard < 4000; d++, guard++) {
+            if (!cal.days.includes(weekday(d)) || cal.holidays.includes(isoDay(d)))
+                continue;
+            const o = offsetOn(cal, d), s = Math.max(from, d * MIN_DAY + cal.open - o), e = d * MIN_DAY + cal.close - o;
+            if (e <= s)
+                continue;
+            if (e - s >= left)
+                return s + left;
+            left -= e - s;
+        }
+        throw new Error("calendar has no open hours");
+    }
     for (let d = Math.floor(l / MIN_DAY), guard = 0; guard < 4000; d++, guard++) {
         if (!cal.days.includes(weekday(d)) || cal.holidays.includes(isoDay(d)))
             continue;

@@ -37,15 +37,15 @@
 .ch-verified .ic, .ch-verified svg { inline-size: 12px; block-size: 12px; stroke-width: 3; }
 /* Finding a person (SUPPORT, 2026-12-25): the ring stands outside the 44 px picture, which never moves. It turns only while someone is
    really being looked for; the words under the name always say the same. */
-.ch-ring { position: relative; display: inline-flex; flex: none; margin: 5px; }
-.ch-ring::before, .ch-ring::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 3px solid transparent; pointer-events: none; }
+.ch-ring { position: relative; display: inline-flex; flex: none; padding: 5px; overflow: clip; }
+.ch-ring::before, .ch-ring::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid transparent; pointer-events: none; }
 .ring-turning::before, .ring-closing::before, .ring-still::before { border-color: var(--chat-own-bg); }
 .ring-turning::after { border-block-start-color: var(--chat-ring); border-inline-end-color: var(--chat-ring); animation: ch-turn 1.5s linear infinite; }
 .ring-still::after { border-block-start-color: var(--chat-ring); border-inline-end-color: var(--chat-ring); }
 .ring-closing::after { border-color: var(--chat-ring); animation: ch-close 1.6s ease-out 1 forwards; }
 .ring-closing::before { animation: ch-close 1.6s ease-out 1 forwards; }
 .ring-broken::before { border-color: var(--border-strong); border-style: dashed; }
-.ch-dot { position: absolute; inset-inline-end: -1px; inset-block-end: -1px; inline-size: 13px; block-size: 13px; border-radius: 50%; border: 2px solid var(--bg-base); background: var(--border-strong); }
+.ch-dot { position: absolute; inset-inline-end: 4px; inset-block-end: 4px; inline-size: 13px; block-size: 13px; border-radius: 50%; border: 2px solid var(--bg-base); background: var(--border-strong); }
 .dot-green { background: var(--status-success-text); }
 .dot-amber { background: var(--status-warning-text); }
 @keyframes ch-turn { to { transform: rotate(360deg); } }
