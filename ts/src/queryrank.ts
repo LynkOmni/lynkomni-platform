@@ -107,7 +107,7 @@ export class QyLogReader {
     const who = s.slice(ua + 1, last), r = this.robots.find((x) => who.includes(x.name)); if (!r) { this.sum.people++; return; }
     const ip = s.slice(0, a), o = this.sum.robots[r.name]!, k = `${r.name} ${ip}`; let real = this.known.get(k); if (real === undefined) { real = r.ranges.has(ip); if (this.known.size > 100_000) this.known.clear(); this.known.set(k, real); }
     if (!real) { o.fake++; return; } o.real++;
-    const p1 = s.indexOf(" ", q), p2 = s.indexOf(" ", p1 + 1), path = s.slice(p1 + 1, p2 < 0 || p2 > q2 ? q2 : p2), status = Number(s.slice(q2 + 2, q2 + 5)), why = this.waste.has(status) ? `status_${status}` : path.includes("?") ? "address_with_extras" : null;
+    const p1 = s.indexOf(" ", q), p2 = s.indexOf(" ", p1 + 1), path = s.slice(p1 + 1, p2 < 0 || p2 > q2 ? q2 : p2), status = Number(s.slice(q2 + 2, q2 + 5)), why = this.waste.has(status) ? ["status_", status].join("") : path.includes("?") ? "address_with_extras" : null;
     if (why) o.wasted[why] = (o.wasted[why] ?? 0) + 1; const top = path.split("?")[0]!.split("/")[1] ?? "", part = `/${top}`; if (part in o.pages || Object.keys(o.pages).length < 200) o.pages[part] = (o.pages[part] ?? 0) + 1;
   }
 }

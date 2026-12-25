@@ -73,7 +73,7 @@ export function qyFacts(r: QyRead, robots: QyRobots | null = null): QyPage {
   const hs = p.tags.filter((t) => /^h[1-6]$/.test(t.name)), h1 = all("h1"); let skip = 0; for (let i = 1; i < hs.length; i++) if (+hs[i]!.name[1]! - +hs[i - 1]!.name[1]! > 1) skip++;
   page.h1 = h1[0]?.text ?? "";
   const W = p.words.length, top = Math.max(0, ...count(p.words).values());
-  Object.assign(f, { h1_n: h1.length, h1_len: [...page.h1].length, h_empty: hs.filter((t) => !t.text).length, h_skip: skip, no_sections: qyYes(W > 600 && hs.filter((t) => t.name !== "h1").length === 0), words: W, filler: qyYes(/lorem ipsum|dolor sit amet/i.test(p.text)), text_pct: p.bytes ? Math.floor((new TextEncoder().encode(p.text).length * 100) / p.bytes) : 0,
+  Object.assign(f, { h1_n: h1.length, h1_len: [...page.h1].length, h_empty: hs.filter((t) => !t.text).length, h_skip: skip, no_sections: qyYes(W > 600 && hs.filter((t) => t.name !== "h1").length === 0), words: W, filler: qyYes(/lorem\s+ipsum|dolor\s+sit\s+amet/i.test(p.text)), text_pct: p.bytes ? Math.floor((new TextEncoder().encode(p.text).length * 100) / p.bytes) : 0,
     stuffing: qyYes(W >= 100 && top * 100 > W * 8), hidden_text: p.tags.filter((t) => /text-indent:\s*-\d{4,}|font-size:\s*0(px)?\s*(;|$)/i.test(t.attrs["style"] ?? "")).length, plugins: all("object").length + all("embed").length + all("applet").length,
     soft_404: qyYes(W < 200 && /\b(404|not found|page (does not|doesn't) exist)\b/i.test(`${title} ${page.h1}`)) });
   page.mark = W >= 30 ? qyMark(p.words) : "";
@@ -108,7 +108,7 @@ export function qyFacts(r: QyRead, robots: QyRobots | null = null): QyPage {
   Object.assign(f, { links_out: outN, links_own: own.size, link_broken: ownBroken, link_out_broken: outBroken, link_moved: moved, link_http: unsafe, link_nofollow_own: nf, link_empty: as.filter((t) => !named(t)).length, link_vague: as.filter((t) => QY_VAGUE.has(named(t).toLowerCase())).length, link_same_words: [...to].filter(([w, s]) => s.size > 1 && !QY_VAGUE.has(w)).length,
     link_script: as.filter((t) => /^javascript:/i.test(t.attrs["href"]!.trim())).length, link_local: as.filter((t) => /^https?:\/\/(localhost|127\.|10\.|192\.168\.)/i.test(t.attrs["href"]!)).length, link_part_missing: as.filter((t) => { const h = t.attrs["href"]!; return h.length > 1 && h.startsWith("#") && h !== "#top" && !ids.has(decodeURIComponent(h.slice(1))); }).length,
     link_space: as.filter((t) => /\S\s+\S/.test(t.attrs["href"]!) && !/^(tel|mailto|javascript):/i.test(t.attrs["href"]!)).length, link_tel_bad: as.filter((t) => /^tel:/i.test(t.attrs["href"]!) && !/^tel:\+?[0-9().\s-]{5,20}(;ext=\d+)?$/i.test(t.attrs["href"]!)).length, link_mail_bad: as.filter((t) => /^mailto:/i.test(t.attrs["href"]!) && !/^mailto:[^\s@?]+@[^\s@?]+\.[^\s@?]+(\?.*)?$/i.test(t.attrs["href"]!)).length,
-    link_blank: as.filter((t) => t.attrs["target"] === "_blank" && !/noopener|noreferrer/i.test(t.attrs["rel"] ?? "")).length, phone_plain: qyYes(/\+\d[\d ()-]{8,16}\d/.test(p.text) && !as.some((t) => /^tel:/i.test(t.attrs["href"]!))) });
+    link_blank: as.filter((t) => /^_blank$/i.test(t.attrs["target"] ?? "") && !/noopener|noreferrer/i.test(t.attrs["rel"] ?? "")).length, phone_plain: qyYes(/\+\d[\d ()-]{8,16}\d/.test(p.text) && !as.some((t) => /^tel:/i.test(t.attrs["href"]!))) });
   // pages in other languages
   const hl = rel("alternate").filter((t) => t.attrs["hreflang"]), seenL = new Set<string>(); let dup = 0;
   for (const t of hl) { const l = t.attrs["hreflang"]!.toLowerCase(), a = full(t.attrs["href"] ?? ""); if (seenL.has(l)) dup++; seenL.add(l); if (a) page.hl.push({ lang: l, address: a }); }
@@ -116,7 +116,7 @@ export function qyFacts(r: QyRead, robots: QyRobots | null = null): QyPage {
     hl_lang_differs: qyYes(!!lang && page.hl.some((x) => x.address === qyAddress(r.address) && x.lang !== "x-default" && x.lang.split("-")[0] !== page.lang.split("-")[0])) });
   // sharing
   const og = (n: string): string => (meta(`og:${n}`)[0]?.attrs["content"] ?? "").trim();
-  for (const n of ["title", "description", "image", "url", "type"]) f[`og_${n}`] = qyYes(!!og(n));
+  for (const n of ["title", "description", "image", "url", "type"]) f[["og_", n].join("")] = qyYes(!!og(n));
   Object.assign(f, { og_image_rel: qyYes(!!og("image") && !/^https?:\/\//i.test(og("image"))), og_url_differs: qyYes(!!og("url") && !!main && full(og("url")) !== main), tw_card: meta("twitter:card").length });
   // speed
   const js = all("script").filter((t) => t.attrs["src"]), css = rel("stylesheet"), size = (h: string | undefined): number => file(h)?.bytes ?? 0, jsB = js.reduce((s, t) => s + size(t.attrs["src"]), 0), cssB = css.reduce((s, t) => s + size(t.attrs["href"]), 0), outside = js.filter((t) => { const a = full(t.attrs["src"]!); return !!a && qySite(a) !== qySite(r.address); });
@@ -189,7 +189,7 @@ export function qyWhole(pages: QyPage[], s: QySiteFacts, front: string): QyFacts
   if (s.list) Object.assign(f, { site_sitemap_big: s.list.length, site_sitemap_future: s.list.filter((x) => (x.changed ?? "").slice(0, 10) > today).length, site_sitemap_undated: qyYes(s.list.length > 0 && s.list.every((x) => !x.changed)) });
   if (s.two_hosts !== undefined) f["site_two_hosts"] = qyYes(s.two_hosts); if (s.http_open !== undefined) f["site_http_open"] = qyYes(s.http_open); if (s.unknown_status !== undefined) f["site_soft_404"] = qyYes(s.unknown_status === 200);
   if (s.llms_status !== undefined) f["site_no_llms"] = qyYes(s.llms_status !== 200); if (s.cert_days !== undefined) f["site_cert_days"] = s.cert_days; if (s.old_tls !== undefined) f["site_old_tls"] = qyYes(s.old_tls);
-  if (s.robots_status < 300) for (const b of QUERY_REG.answers_robots) f[`ai_${b}`] = qyYes(!qyAllowed(qyRobots(s.robots_text, b), front));
+  if (s.robots_status < 300) for (const b of QUERY_REG.answers_robots) f[["ai_", b].join("")] = qyYes(!qyAllowed(qyRobots(s.robots_text, b), front));
   return f;
 }
 
@@ -201,8 +201,8 @@ export function qyCheck(facts: QyFacts, page: string, data: QyPage["data"] = [])
     const v = facts[c.fact]; if (v === undefined) { not++; continue; } asked++;
     if (qyHit(c.op, v, c.value as number | readonly number[])) out.push({ id: c.id, group: c.group, level: c.level, say: c.say, fix: c.fix, page, count: c.op === "gt" && c.value === 0 ? v : 1 });
   }
-  for (const d of data) { const need = (QUERY_REG.page_data as Record<string, Record<string, QyLevel>>)[d.type]!; asked += Object.keys(need).length; for (const m of d.missing) out.push({ id: `data_${d.type}_${m}`, group: "page_data", level: need[m]!, say: `The page data for ${d.type} has no ${m}`, fix: `Add ${m}`, page, count: 1 }); }
-  for (const b of QUERY_REG.answers_robots) { const v = facts[`ai_${b}`]; if (v === undefined) continue; asked++; if (v) out.push({ id: `reader_${b}`, group: "assistants", level: b === "Googlebot" || b === "Bingbot" ? "high" : "low", say: `${b} may not read the website`, fix: "Let it in, unless you have a reason", page, count: 1 }); }
+  for (const d of data) { const need = (QUERY_REG.page_data as Record<string, Record<string, QyLevel>>)[d.type]!; asked += Object.keys(need).length; for (const m of d.missing) out.push({ id: ["data_", d.type, "_", m].join(""), group: "page_data", level: need[m]!, say: `The page data for ${d.type} has no ${m}`, fix: `Add ${m}`, page, count: 1 }); }
+  for (const b of QUERY_REG.answers_robots) { const v = facts[["ai_", b].join("")]; if (v === undefined) continue; asked++; if (v) out.push({ id: ["reader_", b].join(""), group: "assistants", level: b === "Googlebot" || b === "Bingbot" ? "high" : "low", say: `${b} may not read the website`, fix: "Let it in, unless you have a reason", page, count: 1 }); }
   return { findings: out, asked, not_asked: not };
 }
 export const qyChecksTotal = (): number => QUERY_REG.checks.length + Object.values(QUERY_REG.page_data).reduce((s, v) => s + Object.keys(v).length, 0) + QUERY_REG.answers_robots.length;
