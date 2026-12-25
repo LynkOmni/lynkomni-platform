@@ -221,8 +221,8 @@ function riSettle(a: RiAsk): void {
   if (both && 2 * top - every >= RD.lead) { a.outcome = b === "missing" ? "not_in_documents" : "answered"; a.why = b === "missing" ? "missing" : null; }
   else if (hopeless || !left || (2 * top - every + left < RD.lead && 2 * left - (every + left) < RD.lead)) { a.outcome = "unsure"; a.why = "tries_differ"; }
 }
-/** The words that name a thing; a short word counts only as a code (USD). */
-const riThings = (text: string): Set<string> => new Set((text.match(/\p{L}{3,}/gu) ?? []).filter((w) => Array.from(w).length > 3 || w === w.toUpperCase() && w !== w.toLowerCase()).map((w) => w.toLowerCase()));
+/** The words that name a thing. */
+const riThings = (text: string): Set<string> => new Set((text.match(/\p{L}{3,}/gu) ?? []).map((w) => w.toLowerCase()).filter((w) => !(RD.plain_words as readonly string[]).includes(w)));
 function riShares(one: Set<string>, other: Set<string>): boolean {
   return [...one].some((a) => [...other].some((b) => { const [x, y] = [Array.from(a).length, Array.from(b).length]; return a === b || Math.min(x, y) >= 4 && Math.abs(x - y) <= 2 && (a.startsWith(b) || b.startsWith(a)); }));
 }

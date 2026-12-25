@@ -33,6 +33,7 @@
   "percent_words": ["%", "percent", "per cent", "pour cent", "por ciento", "por cento", "per cento", "prozent"],
   "buy_words": ["buy", "achat", "achet", "achèt", "compra", "ankauf", "kaufen", "acquist", "inkoop", "kununua", "tunanunua", "kugura", "tugura"],
   "sell_words": ["sell", "vente", "vend", "venta", "verkauf", "verkoop", "kuuza", "tunauza", "kugurisha", "tugurisha"],
+  "plain_words": ["the", "and", "for", "with", "each", "one", "per", "des", "les", "une", "par", "con", "por", "una", "los", "las", "del", "der", "die", "das", "und", "het", "een", "their", "them", "they", "nous", "from"],
   "sides": 2,
   "constants": [0, 1, 2, 3, 4, 7, 12, 30, 52, 60, 100, 360, 365, 1000],
   "places_shown": 2,

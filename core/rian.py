@@ -519,7 +519,7 @@ def _settle(a):
 
 def _things(text):
     """The words that name a thing, without endings: "240 euros" and "Euro:" share euro."""
-    return {w.lower() for w in re.findall(r"[^\W\d_]{3,}", text) if len(w) > 3 or w.isupper()}   # a short word counts only as a code (USD)
+    return {w.lower() for w in re.findall(r"[^\W\d_]{3,}", text)} - set(D["plain_words"])
 
 
 def _shares(one, other):
