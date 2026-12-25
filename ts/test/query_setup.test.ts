@@ -7,7 +7,7 @@ import { QueryView } from "../src/queryview.js";
 import { qyGoalState } from "../src/querylive.js";
 import { qsWorld } from "../src/querysample.js";
 
-const W = Object.assign({}, ...["query", "querychecks"].map((n) => JSON.parse(readFileSync(new URL(`../../../web/${n}/strings.en.json`, import.meta.url), "utf8")))) as Record<string, string>;
+const W = Object.assign({}, ...["query", "querychecks", "emulators/query-app"].map((n) => JSON.parse(readFileSync(new URL(`../../../web/${n}/strings.en.json`, import.meta.url), "utf8")))) as Record<string, string>;
 const make = (): { v: QueryView; w: ReturnType<typeof qsWorld> } => { const w = qsWorld(Date.UTC(2026, 11, 25) / 1000); return { w, v: new QueryView({ t: (k, x = {}) => { assert.ok(k in W, k); return W[k]!.replace(/\{(\w+)\}/g, (_, n: string) => String(x[n])); }, num: String, money: (n) => `$${n}`, day: (d) => d }, w) }; };
 const PLANNER = "Keyword Stats 2026-12-25 at 10_00_00\nDecember 1, 2025 - November 30, 2026\nKeyword\tCurrency\tAvg. monthly searches\tCompetition\nmandazi kigali\tRWF\t1,300\tLow\nRye Bread\tRWF\t1100\tLow\n\nrye bread\tRWF\t1100\tLow\nrye bread\tRWF\t900\tLow\nama@shop.example\tRWF\t50\tLow\nsamosa\tRWF\t10 – 100\tLow\n";
 
@@ -55,4 +55,17 @@ test("goals: this month's 1,260 visits against 1,500, place 2.1 against 3, and f
   v.f["goal"] = "place:birthday cake kigali"; v.f["target"] = "101"; assert.equal(say("goal"), W["qy_why_goal"]);
   v.act("who:Lina"); v.f["target"] = "5"; assert.equal(say("goal"), W["qy_why_not_allowed"]); assert.ok(!v.draw().includes('data-qy="goal"')); v.act("who:Ama"); assert.equal(say(`goalout:${[...w.live.goals.keys()][0]}`), W["qy_said_goal_out"]); assert.equal(w.live.goals.size, 1);
   const g = { id: "g", site: "s", kind: "place" as const, word: "x", target: 3, by_day: "2026-12-31" }; assert.deepEqual([[3, "2027-01-01"], [3.1, "2026-12-31"], [3.1, "2027-01-01"], [null, "2026-12-01"]].map(([n, d]) => qyGoalState(g, n as number | null, d as string)), ["reached", "going", "missed", "no_data"]);
+});
+test("tools: a move in one step, a change proven or not, and the best months, worked by hand", () => {
+  const { v } = make(), say = (act: string): string => { v.act(act); return v.note?.text ?? ""; }; v.act("go:tools"); for (const a of ["mv", "pv", "ss"]) assert.equal(say(a), W["qy_why_tool"]); assert.equal(v.doc("en", "ltr"), null);
+  v.f["mvold"] = "shop.example/old/birthday-cakes\nhttps://shop.example/xyz\nnot an address"; v.f["mvnew"] = "shop.example/birthday-cakes\nshop.example/bread"; v.act("mv"); let h = v.draw();
+  assert.ok(h.includes("Matched: 1. You choose: 1.")); assert.ok(h.includes("https://shop.example/old/birthday-cakes → https://shop.example/birthday-cakes")); assert.ok(h.includes(W["qy_ask_you"]!));
+  const rows = (a: (i: number) => string, n = 12): string => Array.from({ length: n }, (_, i) => a(i)).join("\n"); v.f["pva"] = rows((i) => `100; ${128 + (i % 5)}`); v.f["pvb"] = rows((i) => `1,000; ${998 + (i % 5)}`); v.act("pv"); h = v.draw(); assert.ok(h.includes(W["qy_pv_worked"]!), "about 30% more against no change");
+  v.f["pva"] = rows(() => "100; 130", 3); v.act("pv"); h = v.draw(); assert.ok(h.includes(W["qy_pv_not_sure"]!) && h.includes("At least 10 pages"));
+  v.f["ssin"] = rows((i) => `${2025 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, "0")}; ${i % 12 === 11 ? 900 : 100}`, 24); v.act("ss"); h = v.draw(); assert.ok(h.includes("Highest in: 12. Prepare your page in: 10."));
+  v.f["ssin"] = "2026-12; 500"; v.act("ss"); assert.ok(v.draw().includes(W["qy_ss_no_data"]!)); assert.equal(v.doc("en", "ltr")!.sections.length, 3);
+});
+test("a result goes in a chat only to one of the business's clients", () => {
+  const { v, w } = make(); v.f["sendway"] = "chat"; v.act("sendopen"); v.f["sendto"] = "a@b.example"; v.act("send"); assert.equal(v.sends.items[0]!.way, "email");   // no client yet, so only email
+  v.f["client"] = "Hill Bread"; v.act("client"); v.act("send"); assert.deepEqual([v.sends.items[0]!.way, v.sends.items[0]!.to, v.sends.items[0]!.card, v.sends.items[0]!.state], ["chat", "Hill Bread", "report", "sent"]); assert.equal(w.live.clients.size, 1);
 });

@@ -15,5 +15,10 @@
  "of_send_queued": "Saved to send. It goes as soon as you are online.",
  "of_send_line_email": "{file} to {to}",
  "of_send_why_file": "Choose a file type.",
- "of_send_why_email": "Type the whole email address, like name@example.com."
+ "of_send_why_email": "Type the whole email address, like name@example.com.",
+ "of_send_how": "How to send",
+ "of_send_way_email": "By email",
+ "of_send_way_chat": "In a chat with a customer",
+ "of_send_line_chat": "{file} in the chat with {to}",
+ "of_send_why_chat": "Choose the customer."
 }
