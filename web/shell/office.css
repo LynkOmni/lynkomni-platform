@@ -249,3 +249,8 @@
 .cw-table .acl-acts { flex-wrap: wrap; min-inline-size: 0; }
 .cw-list { inline-size: 100%; padding: 12px 14px; font: inherit; font-weight: 400; line-height: 1.5; resize: vertical; }   /* a list typed or pasted line by line, in the same letters as every other box */
 .cw-listbox { max-inline-size: none; }
+.cw-key { overflow-wrap: anywhere; }
+.cw-phone { max-inline-size: 420px; } .cw-presses { display: flex; flex-direction: column; gap: 8px; margin-block: 12px; }
+.cw-press { display: flex; align-items: center; gap: 12px; min-block-size: 52px; padding: 8px 14px; border: 2px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 600; text-align: start; overflow-wrap: anywhere; }
+.cw-press .cw-digit { flex: none; min-inline-size: 28px; font-size: 1.25em; font-weight: 700; text-align: center; }   /* each number keeps its own colour, beside the number and the word, never alone */
+.cw-c1 { border-color: var(--status-success-border); background: var(--status-success-bg); color: var(--status-success-text); } .cw-c2 { border-color: var(--status-warning-border); background: var(--status-warning-bg); color: var(--status-warning-text); } .cw-c3 { border-color: var(--status-info-border); background: var(--status-info-bg); color: var(--status-info-text); }

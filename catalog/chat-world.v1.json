@@ -652,8 +652,8 @@
    "n": 4,
    "name": "Very little data",
    "group": "reach",
-   "state": "engine",
-   "where": "chatreach.ts light"
+   "state": "screen",
+   "where": "chatreach.ts light; page cht_own"
   },
   {
    "n": 5,
@@ -708,8 +708,8 @@
    "n": 12,
    "name": "Living cards",
    "group": "deal",
-   "state": "engine",
-   "where": "chatdeal.ts card"
+   "state": "screen",
+   "where": "chatdeal.ts card; page cht_card"
   },
   {
    "n": 13,
@@ -799,8 +799,8 @@
    "n": 25,
    "name": "For people who do not read",
    "group": "reach",
-   "state": "engine",
-   "where": "chatreach.ts phone picture steps, every step has a picture, a colour and a number"
+   "state": "screen",
+   "where": "chatreach.ts phone picture steps, every step has a picture, a colour and a number; page cht_simple"
   },
   {
    "n": 26,
@@ -820,22 +820,22 @@
    "n": 28,
    "name": "The business's own words",
    "group": "team",
-   "state": "engine",
-   "where": "chatexact.ts keepWords"
+   "state": "screen",
+   "where": "chatexact.ts keepWords; page cht_words"
   },
   {
    "n": 29,
    "name": "Checked meaning",
    "group": "team",
-   "state": "engine",
-   "where": "chatexact.ts checkMeaning"
+   "state": "screen",
+   "where": "chatexact.ts checkMeaning; page cht_words"
   },
   {
    "n": 30,
    "name": "Money, dates and units",
    "group": "team",
-   "state": "engine",
-   "where": "chatexact.ts moneyFor"
+   "state": "screen",
+   "where": "chatexact.ts moneyFor; page cht_words"
   },
   {
    "n": 31,
@@ -918,15 +918,15 @@
    "n": 42,
    "name": "The assistant finishes work",
    "group": "deal",
-   "state": "engine",
-   "where": "chatdeal.ts Plan with the owner's limits"
+   "state": "screen",
+   "where": "chatdeal.ts Plan with the owner's limits; page cht_doing"
   },
   {
    "n": 43,
    "name": "Practice conversations",
    "group": "team",
-   "state": "engine",
-   "where": "chatteam.ts practise"
+   "state": "screen",
+   "where": "chatteam.ts practise; page cht_practice"
   },
   {
    "n": 44,
@@ -946,8 +946,8 @@
    "n": 46,
    "name": "Coaching",
    "group": "team",
-   "state": "engine",
-   "where": "chatteam.ts week"
+   "state": "screen",
+   "where": "chatteam.ts week; page cht_coach"
   },
   {
    "n": 47,
@@ -960,8 +960,8 @@
    "n": 48,
    "name": "Open to other tools",
    "group": "trust",
-   "state": "engine",
-   "where": "chattrust.ts OutsideDoor; its public API pages are M1's (11)"
+   "state": "screen",
+   "where": "chattrust.ts OutsideDoor; its public API pages are M1's (11); page cht_tools"
   },
   {
    "n": 49,
@@ -974,8 +974,8 @@
    "n": 50,
    "name": "Your number stays yours",
    "group": "reach",
-   "state": "engine",
-   "where": "chatreach.ts seenBy"
+   "state": "screen",
+   "where": "chatreach.ts seenBy; page cht_simple"
   },
   {
    "n": 51,
@@ -995,8 +995,8 @@
    "n": 53,
    "name": "Children",
    "group": "trust",
-   "state": "engine",
-   "where": "chattrust.ts childMay"
+   "state": "screen",
+   "where": "chattrust.ts childMay; page cht_strict"
   },
   {
    "n": 54,
@@ -1044,8 +1044,8 @@
    "n": 60,
    "name": "Business to business",
    "group": "deal",
-   "state": "engine",
-   "where": "chatdeal.ts with a business as the customer"
+   "state": "screen",
+   "where": "chatdeal.ts with a business as the customer; page cht_card"
   },
   {
    "n": 61,
@@ -1058,15 +1058,15 @@
    "n": 62,
    "name": "Your own assistant may write for you",
    "group": "trust",
-   "state": "engine",
-   "where": "chattrust.ts Helpers"
+   "state": "screen",
+   "where": "chattrust.ts Helpers; page cht_tools"
   },
   {
    "n": 63,
    "name": "Share where you are, for a set time",
    "group": "trust",
-   "state": "engine",
-   "where": "chattrust.ts place"
+   "state": "screen",
+   "where": "chattrust.ts place; page cht_own"
   },
   {
    "n": 64,
@@ -1086,8 +1086,8 @@
    "n": 66,
    "name": "Stricter rules where they are needed",
    "group": "trust",
-   "state": "engine",
-   "where": "chattrust.ts strict"
+   "state": "screen",
+   "where": "chattrust.ts strict; page cht_strict"
   },
   {
    "n": 67,
@@ -1114,15 +1114,15 @@
    "n": 70,
    "name": "Help with a disagreement",
    "group": "deal",
-   "state": "engine",
-   "where": "chatdeal.ts history"
+   "state": "screen",
+   "where": "chatdeal.ts history; page cht_card"
   },
   {
    "n": 71,
    "name": "Safe pictures",
    "group": "trust",
-   "state": "engine",
-   "where": "chattrust.ts picture"
+   "state": "screen",
+   "where": "chattrust.ts picture; page cht_own"
   },
   {
    "n": 72,
@@ -1142,8 +1142,8 @@
    "n": 74,
    "name": "Keep it tidy",
    "group": "trust",
-   "state": "engine",
-   "where": "chattrust.ts tidy"
+   "state": "screen",
+   "where": "chattrust.ts tidy; page cht_own"
   },
   {
    "n": 75,

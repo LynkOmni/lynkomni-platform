@@ -2,14 +2,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { CwReach } from "../src/cwreach.js";
+import { CwOwn } from "../src/cwown.js";
 import { LiveInbox } from "../src/inboxlive.js";
 
 const words = (place: string): Record<string, string> => JSON.parse(readFileSync(new URL(`../../../web/${place}/strings.en.json`, import.meta.url).pathname, "utf8")) as Record<string, string>;
 const EN = { ...words("fields"), ...words("office") }, T0 = Date.UTC(2026, 11, 22, 10, 0) / 60_000;
 let later = 0;
 const make = () => {
-  const I = new LiveInbox(), v = new CwReach({ t: (k, o) => { const s = EN[k]; if (s === undefined) throw new Error(`no word ${k}`); return s.replace(/\{(\w+)\}/g, (_m, n: string) => String(o?.[n] ?? "")); }, icon: () => "", money: (n) => `$${(n / 100).toFixed(2)}`, today: "2026-12-22", lang: () => "en", inbox: () => I, now: () => T0 + later, business: () => "Kivu Fresh Market", currency: () => "USD" });
+  const I = new LiveInbox(), v = new CwOwn({ t: (k, o) => { const s = EN[k]; if (s === undefined) throw new Error(`no word ${k}`); return s.replace(/\{(\w+)\}/g, (_m, n: string) => String(o?.[n] ?? "")); }, icon: () => "", money: (n) => `$${(n / 100).toFixed(2)}`, today: "2026-12-22", lang: () => "en", inbox: () => I, now: () => T0 + later, business: () => "Kivu Fresh Market", currency: () => "USD" });
   const put = (k: string, x: string): void => { v.input(`of:cw:f:${k}`, x); }, tap = (a: string): boolean | null => { v.act(`of:cw:${a}`); return v.note ? v.note.ok : null; }; return { I, v, put, tap };
 };
 

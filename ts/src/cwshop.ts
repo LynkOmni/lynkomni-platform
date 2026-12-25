@@ -16,7 +16,7 @@ interface CwOrder { id: string; lines: { sku: string; quantity: number; price: n
 export class CwShop extends CwMore {
   requests = new ShopRequests(); wish: { sku: string; quantity: number }[] = []; private asked = "";
   goods = new Map<string, { price: number; stock: number }>(); private taken = new Map<string, readonly { sku: string; quantity: number }[]>();
-  private shelf: DeStock = {
+  protected shelf: DeStock = {
     price: (s) => this.goods.get(s)?.price ?? null, free: (s) => this.goods.get(s)?.stock ?? 0,
     take: (key, lines) => { if (this.taken.has(key)) return true; if (lines.some((l) => (this.goods.get(l.sku)?.stock ?? 0) < l.quantity)) return false; for (const l of lines) this.goods.get(l.sku)!.stock -= l.quantity; this.taken.set(key, lines.map((l) => ({ ...l }))); return true; },
     give: (key) => { for (const l of this.taken.get(key) ?? []) { const g = this.goods.get(l.sku); if (g) g.stock += l.quantity; } this.taken.delete(key); },
@@ -25,7 +25,7 @@ export class CwShop extends CwMore {
   desk = new OfflineDesk(); branches = new Branches(); private writes = 0;
 
   protected override more(page: string): string { switch (page) { case "cht_ask": return this.askPage(); case "cht_basket": return this.basketPage(); case "cht_offline": return this.offlinePage(); case "cht_branches": return this.branchPage(); default: return super.more(page); } }
-  private count(key: string): number { const v = (this.f[key] ?? "").trim(); return /^\d{1,6}$/.test(v) ? Number(v) : -1; }
+  protected count(key: string): number { const v = (this.f[key] ?? "").trim(); return /^\d{1,6}$/.test(v) ? Number(v) : -1; }
   private things(x: readonly { sku: string; quantity: number }[]): string { return x.map((i) => `${i.quantity} × ${i.sku}`).join(", "); }
 
   // ---- 15. ask several shops -----------------------------------------------------------------------------------------------------
