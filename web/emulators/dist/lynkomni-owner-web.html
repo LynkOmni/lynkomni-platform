@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-flG1r0C5eU9H7gXCS2pFuXmQpYqbjtGFWTyPIg4DOhU=' 'sha256-blQRPt6wtbWd1s1GXtD1Almgua+t75jR1oNbGt+29TM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-flG1r0C5eU9H7gXCS2pFuXmQpYqbjtGFWTyPIg4DOhU=' 'sha256-lYpgyBrlqcbQlqCt0EIBeTZvODVkt6IFfp2ufVMVGko='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Owner View on LynkPC</title>
 <meta name="description" content="Interactive emulator of the owner's Business app in a browser on a laptop: today at a glance, sales, devices, staff and shifts, agent commissions, the automation control panel with its history at /business/automations, and data sharing. Selling and cash run only on a registered device, so the till is not here.">
@@ -1466,6 +1466,9 @@ input::placeholder, textarea::placeholder { font-style: italic; }
 .al-tag.al-tag.al-tag.al-note { background: var(--status-neutral-bg); color: var(--status-neutral-text); border-color: var(--status-neutral-border); }
 .al-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 10px; }
 .al-acts .al-act { min-block-size: 44px; white-space: normal; overflow-wrap: anywhere; max-inline-size: 100%; }
+/* a page with no button style of its own still gets a proper button (no weight, so a page's own style wins) */
+:where(.al-act) { padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 600; cursor: pointer; }
+:where(.al-act.primary) { background: var(--brand-primary); border-color: var(--brand-primary); color: var(--on-brand); }
 .al-field { margin-block-start: 10px; }
 .al-list { display: flex; flex-direction: column; gap: 10px; }
 .al-list .al-count { margin: 0; font-weight: 700; }
@@ -46467,6 +46470,7 @@ class LivePay {
 
 
 
+
 function moneyIn(own, n, cur, ownCur) {
     if (!cur || cur === ownCur)
         return own(n);
@@ -46648,7 +46652,7 @@ class PayView {
     suggestHtml() {
         const sg = this.suggestion;
         const list = sg ? (sg.list.length ? this.table(["wf_f_name", "wf_f_day", "py_col_times", "py_col_why"], sg.list.map((x) => [pyEsc(this.name(x.person)), pyEsc(x.day), this.times(x), pyEsc(this.t(x.why))])) : this.none()) : "";
-        const unmet = sg?.unmet.length ? noticeHtml(this.t, { level: "warning", text: this.t("py_unmet", { hours: sg.unmet.map((h) => `${String(h).padStart(2, "0")}:00`).join(", ") }), how: this.t("py_unmet_fix") }) : "";
+        const unmet = sg?.unmet.length ? alertNoteHtml(this.t, { word: "please_check", text: this.t("py_unmet", { hours: sg.unmet.map((h) => `${String(h).padStart(2, "0")}:00`).join(", ") }), how: this.t("py_unmet_fix") }) : "";
         const out = sg ? `<h3>${pyEsc(this.t("py_suggestions"))}</h3>${noticeHtml(this.t, { level: "info", text: this.t("py_suggestion_label") })}${list}${unmet}${sg.list.length ? `<div class="acl-acts">${this.btn("plansg", "py_plan_these", "primary")}${this.btn("dropsg", "crl_cancel")}</div>` : ""}` : "";
         return this.section("py_suggest", `<div class="acl-form">${this.field("pySgD", "sgd", "wf_f_day", "of_hint_date")}${this.field("pySgN", "sgn", "py_f_needs", "py_hint_needs")}</div><div class="acl-acts">${this.btn("suggest", "py_do_suggest")}</div>${out}`, "py_suggest_rule");
     }

@@ -853,7 +853,10 @@
    "what": "Goods are past their date",
    "word": "please_check",
    "private": false,
-   "shown_in": ["merchant-phone", "owner-web"],
+   "shown_in": [
+    "merchant-phone",
+    "owner-web"
+   ],
    "section": "14",
    "session": "M5"
   },
@@ -915,7 +918,10 @@
    "what": "A task is past its day",
    "word": "overdue",
    "private": false,
-   "shown_in": ["merchant-phone", "owner-web"],
+   "shown_in": [
+    "merchant-phone",
+    "owner-web"
+   ],
    "section": "4B",
    "session": "M2"
   },
@@ -938,6 +944,106 @@
    "shown_in": [],
    "section": "7",
    "session": "M3"
+  },
+  {
+   "id": "gate_look",
+   "service": "lynkgate",
+   "what": "A vehicle or a person at the gate needs a look before it opens",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "gate-guard",
+    "gate-lane-booth"
+   ],
+   "section": "9",
+   "session": "LIVE ALERTS"
+  },
+  {
+   "id": "gate_held_open",
+   "service": "lynkgate",
+   "what": "A lane is open for an emergency",
+   "word": "urgent",
+   "private": false,
+   "shown_in": [
+    "gate-lane-booth"
+   ],
+   "section": "9",
+   "session": "LIVE ALERTS"
+  },
+  {
+   "id": "child_not_on_list",
+   "service": "lynkgate",
+   "what": "An adult who came for a child is not on the list for today",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "gate-guard"
+   ],
+   "section": "9",
+   "session": "LIVE ALERTS"
+  },
+  {
+   "id": "rider_sos",
+   "service": "lynkguard",
+   "what": "A rider asks for help",
+   "word": "sos",
+   "private": true,
+   "shown_in": [
+    "rider-phone"
+   ],
+   "section": "7B",
+   "session": "LIVE ALERTS"
+  },
+  {
+   "id": "shift_uncovered",
+   "service": "lynkattend",
+   "what": "Hours that nobody can cover",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "merchant-phone",
+    "owner-web"
+   ],
+   "section": "6",
+   "session": "LIVE ALERTS"
+  },
+  {
+   "id": "ticket_check",
+   "service": "lynkbet",
+   "what": "A ticket or a payout needs a look",
+   "word": "please_check",
+   "private": true,
+   "shown_in": [
+    "bet-counter"
+   ],
+   "section": "9",
+   "session": "LIVE ALERTS"
+  },
+  {
+   "id": "service_reported",
+   "service": "status",
+   "what": "Many people report a service, or a figure falls",
+   "word": "please_check",
+   "private": false,
+   "shown_in": [
+    "control-center"
+   ],
+   "section": "12",
+   "session": "LIVE ALERTS"
+  },
+  {
+   "id": "danger_advice",
+   "service": "safety",
+   "what": "Who to call when a person is in danger now",
+   "word": "take_care",
+   "private": false,
+   "shown_in": [
+    "safety-page",
+    "support-own",
+    "support-page"
+   ],
+   "section": "6",
+   "session": "LIVE ALERTS"
   }
  ]
 }

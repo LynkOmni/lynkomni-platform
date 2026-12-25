@@ -99,7 +99,8 @@ class Screens(unittest.TestCase):
 
     def test_no_real_life_alert_is_drawn_as_an_app_message(self):
         """The words of these alerts are never handed to the app's own message box."""
-        words = ("_critical", "_allergic", "_unsafe_note", "_grounded", "_off_line", "_b_over", "_outside", "_distress", "_fridge_warm", "_rest_short", "_clash", "_missed")
+        words = ("_critical", "_allergic", "_unsafe_note", "_grounded", "_off_line", "_b_over", "_outside", "_distress", "_fridge_warm", "_rest_short", "_clash", "_missed",
+                 "_not_listed", "_urgent_on", "sos_sent", "_unmet", "_danger", "_v_urgent")
         planning = {"wk_clash"}          # two plans that touch each other in a calendar
         bad = []
         for p in glob.glob(os.path.join(ROOT, "web", "emulators", "*", "app.ts")) + glob.glob(os.path.join(ROOT, "ts", "src", "*view.ts")):
