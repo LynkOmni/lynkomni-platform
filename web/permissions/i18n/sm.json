@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "c7fc6cb6bb0ed966529032f5bf970836ae778870e2a3d19497339fbd40f595d2",
+ "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
  "texts": {
   "pm_ask_now": "Fesili nei",
   "pm_card_next": "E fesili mai lau telefoni pe browser. E mafai ona e suia i soʻo se taimi i Faʻatagaga.",
@@ -91,6 +91,7 @@
   "pm_wa_lasts": "Umi o le saini e tasi",
   "pm_wa_min": "{n} min",
   "pm_wa_no_limit": "Leai se tapulaʻa",
+  "pm_wa_none": "E leai lava se mea.",
   "pm_wa_owner": "Naʻo le pule e suia lenei itulau.",
   "pm_wa_rules": "Tulafono mo polokalama uma o galuega",
   "pm_wa_save": "Teu tulafono",

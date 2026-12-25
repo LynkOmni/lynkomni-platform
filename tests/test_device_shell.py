@@ -188,7 +188,7 @@ class ShellParts(unittest.TestCase):
             for line in open(app, encoding="utf-8"):
                 if "PATH" in line or "path:" in line:
                     for path in re.findall(r'"(/[a-z0-9/_-]*)"', line):
-                        host = "lynkomni.com" if emu == "website" or "`lynkomni.com$" in line else "account.lynkomni.com" if emu in ACCOUNT_PAGES else "app.lynkomni.com"   # the help centre stands on the website itself
+                        host = "lynkomni.com" if emu == "website" or "`lynkomni.com$" in line else "account.lynkomni.com" if emu in ACCOUNT_PAGES or emu == "website" else "app.lynkomni.com"   # the website, and the help centre that stands on it
                         if not path_ok(host + path):
                             bad.append(f"{emu}: {path}")
         self.assertEqual(bad, [])

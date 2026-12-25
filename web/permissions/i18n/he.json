@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "c7fc6cb6bb0ed966529032f5bf970836ae778870e2a3d19497339fbd40f595d2",
+ "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
  "texts": {
   "pm_ask_now": "לשאול עכשיו",
   "pm_card_next": "אחר כך הטלפון או הדפדפן ישאלו. אפשר לשנות זאת בכל עת בהרשאות.",
@@ -91,6 +91,7 @@
   "pm_wa_lasts": "כניסה אחת נמשכת",
   "pm_wa_min": "{n} דק'",
   "pm_wa_no_limit": "ללא הגבלה",
+  "pm_wa_none": "עדיין כלום.",
   "pm_wa_owner": "רק הבעלים משנה את הדף הזה.",
   "pm_wa_rules": "כללים לכל אפליקציות העבודה",
   "pm_wa_save": "שמירת הכללים",

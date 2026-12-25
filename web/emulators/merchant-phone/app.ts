@@ -70,6 +70,8 @@ import type { AtLook, AtPlan, AtTier } from "../../../ts/src/attenddesk.js";
 import { EmKit, kitFor, wireKit } from "../../../ts/src/emkit.js";
 import { LeaveGuard, ScreenTrail, wireSystemBack } from "../../../ts/src/history.js";
 import { HISTORY_RULES } from "../../../ts/src/history.generated.js";
+import { passDeskHtml, psDesk } from "../../../ts/src/passview.js";
+import type { PsLook } from "../../../ts/src/passview.js";
 import { WorkApps, waSample, workAppsHtml } from "../../../ts/src/workapps.js";
 import { SuggestHost, sgCardHtml, sgCentreHtml } from "../../../ts/src/suggestview.js";
 import { sgLinksFor } from "../../../ts/src/suggest.js";
@@ -1717,6 +1719,7 @@ function hubBody(id: string): string {
   const reg = DATA.screens.find((s) => s.id === id); if (!reg) return "";
   if ((SHARED_PAGES as readonly string[]).includes(id)) { SHV.role = S.role === "owner" ? "owner" : S.role === "manager" ? "manager" : "staff";
     return `${topBar(t(sharedTitle(id as SharedPage)), SHV_BACK[id as SharedPage])}<div class="body">${webNote()}${sharedPage(id as SharedPage, SHV, shvLook(), { links: DATA.consentLinks, built: shvBuilt })}${flash()}</div>`; }
+  if (id === "passes") return `${topBar(t("ps_b_title"), "hub:settings")}<div class="body">${webNote()}${passDeskHtml(PD, psLook(), psLeads())}${flash()}</div>`;
   if (id === "work_apps") return `${topBar(t("pm_wa_title"), "hub:settings")}<div class="body">${webNote()}${waPage()}${flash()}</div>`;
   if (id === "suggestions") return `${topBar(t("cx_title"), "hub:settings")}<div class="body">${webNote()}${sgCentreHtml(SGP, [...SGP.on], sgpLook())}${flash()}</div>`;   // the owner's control centre (suggested connections)
   const page = AT_PAGES[id];
@@ -1757,7 +1760,7 @@ function hubBody(id: string): string {
     case "growth": extra = `<label class="switch"><span>${esc(t("passport_share"))}</span><input type="checkbox" data-in="passport" ${S.passport ? "checked" : ""}></label><p class="sub">${esc(t("passport_help"))}</p>`; break;
   }
   if (id === "settings") extra += m3Settings();
-  if (id === "settings") extra += [["work_apps", "pm_wa_title", "ui-lock"], ["suggestions", "cx_title", "ui-grid"]].map(([i, w, ic]) => `<button class="rowbtn card" data-item="${i}_link" data-act="hub:${i}">${icon(ic!, "prod")}<span class="main"><span class="nm">${esc(t(w!))}</span></span></button>`).join("");
+  if (id === "settings") extra += [["work_apps", "pm_wa_title", "ui-lock"], ["passes", "ps_b_title", "ui-qr"], ["suggestions", "cx_title", "ui-grid"]].map(([i, w, ic]) => `<button class="rowbtn card" data-item="${i}_link" data-act="hub:${i}">${icon(ic!, "prod")}<span class="main"><span class="nm">${esc(t(w!))}</span></span></button>`).join("");
   if (id === "settings") extra += `<button class="rowbtn card" data-item="brand_link" data-act="view:brand">${avatarHtml({ name: shop(), src: BS.logo?.src ?? null, size: "s", shape: "square", label: t("bd_title") })}<span class="main"><span class="nm">${esc(t("bd_title"))}</span><span class="sub">${esc(t("bd_link_sub"))}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`;
   if (id === "settings") extra += `<button class="rowbtn card" data-item="driver_link" data-act="view:driver">${icon("ui-settings", "prod")}<span class="main"><span class="nm">LynkDriver</span><span class="sub">${esc(driverLine())}</span></span>${icon("ui-chevron-right", "ic fwd")}</button><button class="rowbtn card" data-item="storefront_plans_link" data-act="hub:plans_billing">${icon("ui-cart", "prod")}<span class="main"><span class="nm">${esc(t("sf_plan"))}</span><span class="sub">${esc(sfPlanLine())}</span></span>${icon("ui-chevron-right", "ic fwd")}</button>`;
   const act = (i: string): string => AT_HOME[i] ? `hub:${AT_HOME[i]}` : QU_HOME[i] ? `hub:${QU_HOME[i]}` : SV_HOME[i] ? `hub:${SV_HOME[i]}` : id === "settings" ? `setting:${i}` : WK_IDS.has(i) || OF_IDS.has(i) ? `page:${i}` : i === "statement_match" ? "matchstatement" : i === "wipe" ? "" : "";
@@ -1977,6 +1980,14 @@ async function pmAsk(kind: Access): Promise<void> {
   draw();
 }
 const WA = new WorkApps(waSample(), 3);
+/** Passes for customers (ts/src/passview.ts), the same page as on a computer: anyone on the team checks one, only the owner or a manager gives and cancels. */
+const PD = psDesk();
+const psLeads = (): boolean => S.role === "owner" || S.role === "manager";
+const psLook = (): PsLook => ({ t, esc, num: (n) => new Intl.NumberFormat(locale()).format(n), date: (iso) => { try { return new Intl.DateTimeFormat(locale(), { dateStyle: "medium", ...(iso.length > 10 ? { timeStyle: "short" as const } : {}) }).format(new Date(iso.replace(" ", "T"))); } catch { return iso; } }, btn: { primary: "primary", secondary: "secondary" } });
+function psAct(k: string): void {
+  const me = S.staff.find((x) => x.role === S.role), e = PD.act(k, t, { name: me?.name ?? "", leads: psLeads() }, new Intl.DateTimeFormat(locale(), { dateStyle: "medium" }).format(Date.now()), online());
+  if (e === null) return; if (e) emit(e, { by: me?.id ?? "" }, "server"); draw();
+}
 /** Work apps (ts/src/workapps.ts), the same page as on a computer: every change waits for the step-up card, then the cloud writes it down. */
 function waPage(): string {
   const f = fieldCtx();
@@ -2450,6 +2461,7 @@ function act(a: string): void {
 function keepOf(id: string): void { if (!id) return; const el = document.getElementById(id) as HTMLInputElement | null; if (el) { const n = el.value.length; el.focus(); try { el.setSelectionRange(n, n); } catch { /* not a text field */ } } }
 function onInput(el: HTMLInputElement): void {
   const k = el.dataset["in"] ?? "", digits = (n: number): string => asciiDigits(el.value).replace(/[^0-9]/g, "").slice(0, n);
+  if (k.startsWith("ps:")) { if (el.tagName !== "SELECT") PD.input(k.slice(3), el.value); return; }
   if (el.dataset["waIn"]) { if (el.type !== "checkbox" && el.tagName !== "SELECT") WA.input(el.dataset["waIn"], el.value, el.checked); return; }
   if (el.id.startsWith("wy") && !k && !el.closest("[data-phone]")) WY_TYPED[el.id] = el.value;   // sign-up email and code boxes keep their text
   if (k === "la:remember") { LA.draft = el.value.slice(0, 200); return; }
@@ -2495,6 +2507,8 @@ function m3Change(k: string, el: HTMLInputElement & HTMLSelectElement): void {
 }
 function onChange(el: HTMLInputElement & HTMLSelectElement): void {
   const k = el.dataset["in"] ?? "";
+  if ((el.dataset["act"] ?? "").startsWith("ps:")) { psAct((el.dataset["act"] ?? "").slice(3)); return; }
+  if (k.startsWith("ps:")) { if (PD.input(k.slice(3), el.value)) draw(); return; }
   if (el.dataset["waIn"]) { if (WA.input(el.dataset["waIn"], el.value, (el as HTMLInputElement).checked)) draw(); return; }
   if (el.dataset["pmIn"]) { pmChange(el.dataset["pmIn"], el); return; }   // PERMISSIONS UPDATE: this device's access, a team member's role
   if ((el.dataset["act"] ?? "") === "ppl:checker") { PH.pickChecker(el.value); draw(); return; }
@@ -2574,6 +2588,7 @@ function wire(): void {
     const pmAskB = target.closest<HTMLElement>('[data-pm^="ask:"]');
     const pmK = ACCESS_KINDS.find((x) => `ask:${x}` === pmAskB?.dataset["pm"]);
     if (pmK) { void pmAsk(pmK); return; }
+    const psB = target.closest<HTMLElement>('[data-act^="ps:"]'); if (psB) { if (psB.tagName !== "INPUT") psAct((psB.dataset["act"] ?? "").slice(3)); return; }
     const waK = target.closest<HTMLElement>("[data-wa]")?.dataset["wa"]; if (waK) { waAct(waK); return; }
     const pmB = target.closest<HTMLElement>('[data-pm^="rights:"]');
     if (pmB) { const id = (pmB.dataset["pm"] ?? "").slice(7); PM.open = PM.open === id ? null : id; draw(); return; }

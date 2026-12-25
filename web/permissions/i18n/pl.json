@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "c7fc6cb6bb0ed966529032f5bf970836ae778870e2a3d19497339fbd40f595d2",
+ "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
  "texts": {
   "pm_ask_now": "Zapytaj teraz",
   "pm_card_next": "Następnie zapyta telefon lub przeglądarka. Możesz to zmienić w dowolnej chwili w Uprawnieniach.",
@@ -91,6 +91,7 @@
   "pm_wa_lasts": "Jedno logowanie trwa",
   "pm_wa_min": "{n} min",
   "pm_wa_no_limit": "Bez limitu",
+  "pm_wa_none": "Na razie nic.",
   "pm_wa_owner": "Tę stronę zmienia tylko właściciel.",
   "pm_wa_rules": "Zasady dla wszystkich aplikacji do pracy",
   "pm_wa_save": "Zapisz zasady",

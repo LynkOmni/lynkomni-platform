@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "c7fc6cb6bb0ed966529032f5bf970836ae778870e2a3d19497339fbd40f595d2",
+ "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
  "texts": {
   "pm_ask_now": "Pitaj sada",
   "pm_card_next": "Zatim vas pita telefon ili preglednik. To možete promijeniti bilo kad u Dozvolama.",
@@ -91,6 +91,7 @@
   "pm_wa_lasts": "Jedna prijava traje",
   "pm_wa_min": "{n} min",
   "pm_wa_no_limit": "Bez ograničenja",
+  "pm_wa_none": "Još ništa.",
   "pm_wa_owner": "Ovu stranicu mijenja samo vlasnik.",
   "pm_wa_rules": "Pravila za sve poslovne aplikacije",
   "pm_wa_save": "Sačuvajte pravila",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "es",
  "native": "Español",
- "source_sha256": "c7fc6cb6bb0ed966529032f5bf970836ae778870e2a3d19497339fbd40f595d2",
+ "source_sha256": "17588588b1a7077b97b9fbeae5dfabb77a1abebe2935827418bbfb5dfd1088fa",
  "texts": {
   "pm_ask_now": "Preguntar ahora",
   "pm_card_next": "Después le preguntará su teléfono o navegador. Puede cambiarlo cuando quiera en Permisos.",
@@ -117,6 +117,7 @@
   "pm_wa_title": "Apps de trabajo",
   "pm_wa_told": "Personas tuyas que esta app conoce: {n}",
   "pm_wa_using": "Personas que la usan ahora: {n}",
-  "pm_wa_who": "Quién puede usarla"
+  "pm_wa_who": "Quién puede usarla",
+  "pm_wa_none": "Nada todavía."
  }
 }
