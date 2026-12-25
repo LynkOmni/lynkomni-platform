@@ -10965,6 +10965,786 @@
    "report": "ts/test/johnny_bus.test.ts; project doc claude/lynkomni-lynkbooking-bus-tasks.md"
   },
   {
+   "id": "TRN-01",
+   "title": "A train that divides: everyone sits in the part that goes to their town",
+   "does": "A train that divides: everyone sits in the part that goes to their town",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-02",
+   "title": "Three companies with three rules: one clear list of who owes what",
+   "does": "Three companies with three rules: one clear list of who owes what",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-03",
+   "title": "A late train and a short connection: moved before arriving, with a seat",
+   "does": "A late train and a short connection: moved before arriving, with a seat",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-04",
+   "title": "A sleeper with nine cabins of four beds: no wrong mix and the fewest empty beds",
+   "does": "A sleeper with nine cabins of four beds: no wrong mix and the fewest empty beds",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-05",
+   "title": "Six hundred seats over 21 stations with 74 groups: no seat is held twice at any moment",
+   "does": "Six hundred seats over 21 stations with 74 groups: no seat is held twice at any moment",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-06",
+   "title": "A price by how full the train is, inside the operator's limits, the same for two people in the same second",
+   "does": "A price by how full the train is, inside the operator's limits, the same for two people in the same second",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-07",
+   "title": "Paid, and the ticket comes 40 minutes later: the true state all the time",
+   "does": "Paid, and the ticket comes 40 minutes later: the true state all the time",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-08",
+   "title": "Three tickets on one booking and the return is changed: each by its own rule",
+   "does": "Three tickets on one booking and the return is changed: each by its own rule",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-09",
+   "title": "A heatwave drops 11% of trains: 46,000 people get a new plan, those with the fewest ways first",
+   "does": "A heatwave drops 11% of trains: 46,000 people get a new plan, those with the fewest ways first",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-10",
+   "title": "A pass of seven days: a night train uses the day it starts, a late evening train past midnight two",
+   "does": "A pass of seven days: a night train uses the day it starts, a late evening train past midnight two",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-11",
+   "title": "A platform changes three minutes before: phone, board and voice agree, and a blind passenger gets a person",
+   "does": "A platform changes three minutes before: phone, board and voice agree, and a blind passenger gets a person",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-12",
+   "title": "Nine hundred tickets checked in a tunnel, six of them copied: all six are found",
+   "does": "Nine hundred tickets checked in a tunnel, six of them copied: all six are found",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-13",
+   "title": "A student card ends between the way out and the way back",
+   "does": "A student card ends between the way out and the way back",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-14",
+   "title": "Four thousand commuters, half paid by the employer, some for a part of the month",
+   "does": "Four thousand commuters, half paid by the employer, some for a part of the month",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-15",
+   "title": "Money for a delay: 25% at 61 minutes, 50% at 121, by itself and never twice",
+   "does": "Money for a delay: 25% at 61 minutes, 50% at 121, by itself and never twice",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-16",
+   "title": "A wheelchair place, a ramp and help at both ends, or nothing is confirmed",
+   "does": "A wheelchair place, a ramp and help at both ends, or nothing is confirmed",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-17",
+   "title": "Eight places for bicycles: a family of five gets all five or a clear no",
+   "does": "Eight places for bicycles: a family of five gets all five or a clear no",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-18",
+   "title": "A new timetable with 3,100 changes: every ticket is checked and only those affected are told",
+   "does": "A new timetable with 3,100 changes: every ticket is checked and only those affected are told",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-19",
+   "title": "Two tickets that are 22% cheaper: only where the train stops, and with the risk named",
+   "does": "Two tickets that are 22% cheaper: only where the train stops, and with the risk named",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-20",
+   "title": "Someone gets on one station later: the seat is kept as long as the rule says",
+   "does": "Someone gets on one station later: the seat is kept as long as the rule says",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-21",
+   "title": "Buses with fewer places: people are asked, never guessed",
+   "does": "Buses with fewer places: people are asked, never guessed",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-22",
+   "title": "Two trains with one number on one day after a delay across midnight",
+   "does": "Two trains with one number on one day after a delay across midnight",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-23",
+   "title": "First class is withdrawn: the exact difference is owed back, and dinner that is not served",
+   "does": "First class is withdrawn: the exact difference is owed back, and dinner that is not served",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-24",
+   "title": "220 pupils and 18 teachers: names come late, nine change, and the free places are right",
+   "does": "220 pupils and 18 teachers: names come late, nine change, and the free places are right",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-25",
+   "title": "The border closes while the train moves: a safe stop, money for the rest and a way home",
+   "does": "The border closes while the train moves: a safe stop, money for the rest and a way home",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-26",
+   "title": "A machine without a network sells 140 tickets and meets the online sales: no clash is hidden",
+   "does": "A machine without a network sells 140 tickets and meets the online sales: no clash is hidden",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-27",
+   "title": "Yesterday's prices for 20 minutes: seen, stopped, and honest buyers are treated well",
+   "does": "Yesterday's prices for 20 minutes: seen, stopped, and honest buyers are treated well",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-28",
+   "title": "A reservation fee taken twice by two companies: the right one gives it back",
+   "does": "A reservation fee taken twice by two companies: the right one gives it back",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-29",
+   "title": "The cheapest, fastest, greenest and the one with the fewest changes",
+   "does": "The cheapest, fastest, greenest and the one with the fewest changes",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "TRN-30",
+   "title": "A railway with 90 stations moves in with 1.1 million journeys, and every total is equal",
+   "does": "A railway with 90 stations moves in with 1.1 million journeys, and every total is equal",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_trn.test.ts; project doc claude/lynkomni-lynkbooking-trn-tasks.md"
+  },
+  {
+   "id": "FRY-01",
+   "title": "420 people, 62 cars and 9 trucks: inside every limit at once, and nothing above any",
+   "does": "420 people, 62 cars and 9 trucks: inside every limit at once, and nothing above any",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-02",
+   "title": "Two days of storm: 5,300 people and 700 vehicles on later sailings, medicine and food first",
+   "does": "Two days of storm: 5,300 people and 700 vehicles on later sailings, medicine and food first",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-03",
+   "title": "Two people more and one missing are found before the ramp closes",
+   "does": "Two people more and one missing are found before the ramp closes",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-04",
+   "title": "The tide moves the arrival by 70 minutes: only what really breaks is asked",
+   "does": "The tide moves the arrival by 70 minutes: only what really breaks is asked",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-05",
+   "title": "A car booked as 4.2 m measures 7.9 m at the gate",
+   "does": "A car booked as 4.2 m measures 7.9 m at the gate",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-06",
+   "title": "The spare boat has no lift: wheelchair users are named first, with a real other sailing",
+   "does": "The spare boat has no lift: wheelchair users are named first, with a real other sailing",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-07",
+   "title": "Dangerous goods, animals and people: a forbidden mix is refused at booking",
+   "does": "Dangerous goods, animals and people: a forbidden mix is refused at booking",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-08",
+   "title": "Three thousand residents prove it once, and visitors never take their places",
+   "does": "Three thousand residents prove it once, and visitors never take their places",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-09",
+   "title": "A fishing village's boat for 12: a right list, a limit and life jackets counted",
+   "does": "A fishing village's boat for 12: a right list, a limit and life jackets counted",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-10",
+   "title": "Another ship at night: 180 cabins and 90 chairs, everyone the same or better",
+   "does": "Another ship at night: 180 cabins and 90 chairs, everyone the same or better",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-11",
+   "title": "A crossing over the date line: ticket, board and captain read the same",
+   "does": "A crossing over the date line: ticket, board and captain read the same",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-12",
+   "title": "Two berths and three operators: a delay never lets another sell a sailing that cannot leave",
+   "does": "Two berths and three operators: a delay never lets another sell a sailing that cannot leave",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-13",
+   "title": "The ship turns back for a sick passenger: every plan is repaired and nobody reads who was ill",
+   "does": "The ship turns back for a sick passenger: every plan is repaired and nobody reads who was ill",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-14",
+   "title": "A child is still in the waiting hall: the ramp stays open, and crew, hall and family know at once",
+   "does": "A child is still in the waiting hall: the ramp stays open, and crew, hall and family know at once",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-15",
+   "title": "A day without a network: tickets, weights and lists agree afterwards",
+   "does": "A day without a network: tickets, weights and lists agree afterwards",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-16",
+   "title": "A truck company's week: 40 places, 31 used, number plates swapped",
+   "does": "A truck company's week: 40 places, 31 used, number plates swapped",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-17",
+   "title": "Tourist tax, harbour fee and fuel charge: the first price holds them all",
+   "does": "Tourist tax, harbour fee and fuel charge: the first price holds them all",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-18",
+   "title": "Bought for the wrong direction: turned round, and the freed place goes on sale",
+   "does": "Bought for the wrong direction: turned round, and the freed place goes on sale",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-19",
+   "title": "Low water cuts a river route: the part still possible, and a bus for the rest",
+   "does": "Low water cuts a river route: the part still possible, and a bus for the rest",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-20",
+   "title": "A wedding wants the whole boat, and 80 places are sold already",
+   "does": "A wedding wants the whole boat, and 80 places are sold already",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-21",
+   "title": "A light knock between two boats: the records are sealed and no word blames anyone",
+   "does": "A light knock between two boats: the records are sealed and no word blames anyone",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-22",
+   "title": "Six whale trips by weather: people move only to days that truly have places",
+   "does": "Six whale trips by weather: people move only to days that truly have places",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-23",
+   "title": "A water taxi with 23 stops and nine people: every promised time is kept",
+   "does": "A water taxi with 23 stops and nine people: every promised time is kept",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-24",
+   "title": "The tenth crossing in a month costs half: crossings given back leave the count",
+   "does": "The tenth crossing in a month costs half: crossings given back leave the count",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-25",
+   "title": "Someone books 60 car places to sell them on: seen, and families keep theirs",
+   "does": "Someone books 60 car places to sell them on: seen, and families keep theirs",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-26",
+   "title": "A medical journey on a full ferry: the kept place, the operator's yes and a record",
+   "does": "A medical journey on a full ferry: the kept place, the operator's yes and a record",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-27",
+   "title": "Fewer life jackets for infants than infants: sales stop at that number",
+   "does": "Fewer life jackets for infants than infants: sales stop at that number",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-28",
+   "title": "A route closes for good: 8,700 tickets back from whoever holds the money",
+   "does": "A route closes for good: 8,700 tickets back from whoever holds the money",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-29",
+   "title": "One ticket at three ramps at once, two of them without a network: one gets on",
+   "does": "One ticket at three ramps at once, two of them without a network: one gets on",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
+   "id": "FRY-30",
+   "title": "A season of nine ships and fourteen routes: every total agrees",
+   "does": "A season of nine ships and fourteen routes: every total agrees",
+   "products": [
+    "lynkbooking"
+   ],
+   "passes": "Every expected outcome in the test holds, each figure worked by hand beside it; works on LynkBooking alone, on invented companies and roads",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_fry.test.ts; project doc claude/lynkomni-lynkbooking-fry-tasks.md"
+  },
+  {
    "id": "STK-03",
    "title": "Supplier account",
    "does": "A supplier uploads its catalogue for an agreement, ships an order in parts and turns it into invoices, and two suppliers bid in a live reverse auction that ends in an award; first on LynkStock alone, then joined with LynkAcc's incoming bills",
