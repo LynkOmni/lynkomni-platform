@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "283182929822b33d34a5d9893bebf72ad1ee1b428cfb928be5c0b4e698509914",
+ "source_sha256": "093f8d8d4bfdd554209fd22bb88e593b2e702916ca6c4111217c9742f0144250",
  "texts": {
   "pf_accountant_access": "Akses akuntan",
   "pf_active_cards": "Kartu aktif",
@@ -231,6 +231,7 @@
   "pf_forecasting": "Perkiraan",
   "pf_forecasts": "Perkiraan",
   "pf_forms": "Formulir",
+  "pf_found_report": "Bagaimana orang menemukan Anda",
   "pf_founders_edition": "Kartu edisi pendiri",
   "pf_fraud_checks": "Pemeriksaan penipuan",
   "pf_free_flow_and_zones": "Arus bebas dan zona berbayar",
@@ -691,6 +692,7 @@
   "pv_csv": "Berkas CSV",
   "pv_custom": "Khusus",
   "pv_customers": "Pelanggan",
+  "pv_daily": "Harian",
   "pv_daily_alert": "Peringatan harian",
   "pv_daily_summary": "Ringkasan harian",
   "pv_debit": "Debit",
@@ -718,6 +720,7 @@
   "pv_max": "Max",
   "pv_message": "Pesan",
   "pv_money": "Uang",
+  "pv_month_total": "Jumlah bulanan",
   "pv_monthly": "Bulanan",
   "pv_monthly_summary": "Ringkasan bulanan",
   "pv_nightly_summary": "Ringkasan malam",
@@ -763,9 +766,6 @@
   "pv_view": "Hanya lihat",
   "pv_viewer": "Penonton",
   "pv_weekly": "Mingguan",
-  "pv_what_matters_most": "Yang paling penting",
-  "pf_found_report": "Bagaimana orang menemukan Anda",
-  "pv_daily": "Harian",
-  "pv_month_total": "Jumlah bulanan"
+  "pv_what_matters_most": "Yang paling penting"
  }
 }

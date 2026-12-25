@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "283182929822b33d34a5d9893bebf72ad1ee1b428cfb928be5c0b4e698509914",
+ "source_sha256": "093f8d8d4bfdd554209fd22bb88e593b2e702916ca6c4111217c9742f0144250",
  "texts": {
   "pf_accountant_access": "גישה לרואה החשבון",
   "pf_active_cards": "כרטיסים פעילים",
@@ -231,6 +231,7 @@
   "pf_forecasting": "תחזיות",
   "pf_forecasts": "תחזיות",
   "pf_forms": "טפסים",
+  "pf_found_report": "איך אנשים מוצאים אתכם",
   "pf_founders_edition": "כרטיס מהדורת המייסדים",
   "pf_fraud_checks": "בדיקות הונאה",
   "pf_free_flow_and_zones": "מעבר חופשי ואזורי אגרה",
@@ -691,6 +692,7 @@
   "pv_csv": "קובץ CSV",
   "pv_custom": "מותאם אישית",
   "pv_customers": "לקוחות",
+  "pv_daily": "יומי",
   "pv_daily_alert": "התראה יומית",
   "pv_daily_summary": "סיכום יומי",
   "pv_debit": "חיוב מיידי",
@@ -718,6 +720,7 @@
   "pv_max": "מקס",
   "pv_message": "הודעה",
   "pv_money": "כסף",
+  "pv_month_total": "סך חודשי",
   "pv_monthly": "חודשי",
   "pv_monthly_summary": "סיכום חודשי",
   "pv_nightly_summary": "סיכום לילי",
@@ -763,9 +766,6 @@
   "pv_view": "צפייה בלבד",
   "pv_viewer": "צופה",
   "pv_weekly": "שבועי",
-  "pv_what_matters_most": "מה שהכי חשוב",
-  "pf_found_report": "איך אנשים מוצאים אתכם",
-  "pv_daily": "יומי",
-  "pv_month_total": "סך חודשי"
+  "pv_what_matters_most": "מה שהכי חשוב"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "283182929822b33d34a5d9893bebf72ad1ee1b428cfb928be5c0b4e698509914",
+ "source_sha256": "093f8d8d4bfdd554209fd22bb88e593b2e702916ca6c4111217c9742f0144250",
  "texts": {
   "pf_accountant_access": "Accountant access",
   "pf_active_cards": "Active cards",
@@ -231,6 +231,7 @@
   "pf_forecasting": "Forecasting",
   "pf_forecasts": "Forecasts",
   "pf_forms": "Forms",
+  "pf_found_report": "How people find you",
   "pf_founders_edition": "Founders edition card",
   "pf_fraud_checks": "Fraud checks",
   "pf_free_flow_and_zones": "Free flow and charging zones",
@@ -691,6 +692,7 @@
   "pv_csv": "CSV file",
   "pv_custom": "Custom",
   "pv_customers": "Customers",
+  "pv_daily": "Daily",
   "pv_daily_alert": "Daily alert",
   "pv_daily_summary": "Daily summary",
   "pv_debit": "Debit",
@@ -718,6 +720,7 @@
   "pv_max": "Max",
   "pv_message": "Message",
   "pv_money": "Money",
+  "pv_month_total": "Monthly total",
   "pv_monthly": "Monthly",
   "pv_monthly_summary": "Monthly summary",
   "pv_nightly_summary": "Nightly summary",
@@ -763,9 +766,6 @@
   "pv_view": "View only",
   "pv_viewer": "Viewer",
   "pv_weekly": "Weekly",
-  "pv_what_matters_most": "What matters most",
-  "pf_found_report": "How people find you",
-  "pv_daily": "Daily",
-  "pv_month_total": "Monthly total"
+  "pv_what_matters_most": "What matters most"
  }
 }

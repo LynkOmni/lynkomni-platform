@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "283182929822b33d34a5d9893bebf72ad1ee1b428cfb928be5c0b4e698509914",
+ "source_sha256": "093f8d8d4bfdd554209fd22bb88e593b2e702916ca6c4111217c9742f0144250",
  "texts": {
   "pf_accountant_access": "會計存取權限",
   "pf_active_cards": "有效卡片",
@@ -231,6 +231,7 @@
   "pf_forecasting": "預測",
   "pf_forecasts": "預測",
   "pf_forms": "表單",
+  "pf_found_report": "人們如何找到您",
   "pf_founders_edition": "創辦人紀念版卡",
   "pf_fraud_checks": "詐欺檢查",
   "pf_free_flow_and_zones": "自由通行和收費區域",
@@ -691,6 +692,7 @@
   "pv_csv": "CSV 檔案",
   "pv_custom": "客製",
   "pv_customers": "客戶",
+  "pv_daily": "每日",
   "pv_daily_alert": "每日提醒",
   "pv_daily_summary": "每日摘要",
   "pv_debit": "簽帳",
@@ -718,6 +720,7 @@
   "pv_max": "旗艦版",
   "pv_message": "訊息",
   "pv_money": "資金",
+  "pv_month_total": "每月總數",
   "pv_monthly": "每月",
   "pv_monthly_summary": "每月摘要",
   "pv_nightly_summary": "夜間摘要",
@@ -763,9 +766,6 @@
   "pv_view": "僅檢視",
   "pv_viewer": "檢視者",
   "pv_weekly": "每週",
-  "pv_what_matters_most": "最重要的因素",
-  "pf_found_report": "人們如何找到您",
-  "pv_daily": "每日",
-  "pv_month_total": "每月總數"
+  "pv_what_matters_most": "最重要的因素"
  }
 }

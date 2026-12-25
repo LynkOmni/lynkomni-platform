@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "283182929822b33d34a5d9893bebf72ad1ee1b428cfb928be5c0b4e698509914",
+ "source_sha256": "093f8d8d4bfdd554209fd22bb88e593b2e702916ca6c4111217c9742f0144250",
  "texts": {
   "pf_accountant_access": "สิทธิ์เข้าถึงของนักบัญชี",
   "pf_active_cards": "บัตรที่ใช้งานอยู่",
@@ -231,6 +231,7 @@
   "pf_forecasting": "การคาดการณ์",
   "pf_forecasts": "การพยากรณ์",
   "pf_forms": "แบบฟอร์ม",
+  "pf_found_report": "ผู้คนพบคุณอย่างไร",
   "pf_founders_edition": "บัตรรุ่นผู้ก่อตั้ง",
   "pf_fraud_checks": "การตรวจการฉ้อโกง",
   "pf_free_flow_and_zones": "ผ่านฉลุยและเขตเก็บค่าผ่านทาง",
@@ -691,6 +692,7 @@
   "pv_csv": "ไฟล์ CSV",
   "pv_custom": "กำหนดเอง",
   "pv_customers": "ลูกค้า",
+  "pv_daily": "รายวัน",
   "pv_daily_alert": "การแจ้งเตือนรายวัน",
   "pv_daily_summary": "สรุปรายวัน",
   "pv_debit": "เดบิต",
@@ -718,6 +720,7 @@
   "pv_max": "แม็กซ์",
   "pv_message": "ข้อความ",
   "pv_money": "การเงิน",
+  "pv_month_total": "ยอดรวมรายเดือน",
   "pv_monthly": "รายเดือน",
   "pv_monthly_summary": "สรุปรายเดือน",
   "pv_nightly_summary": "สรุปยามค่ำ",
@@ -763,9 +766,6 @@
   "pv_view": "ดูอย่างเดียว",
   "pv_viewer": "ผู้ดู",
   "pv_weekly": "รายสัปดาห์",
-  "pv_what_matters_most": "สิ่งที่สำคัญที่สุด",
-  "pf_found_report": "ผู้คนพบคุณอย่างไร",
-  "pv_daily": "รายวัน",
-  "pv_month_total": "ยอดรวมรายเดือน"
+  "pv_what_matters_most": "สิ่งที่สำคัญที่สุด"
  }
 }

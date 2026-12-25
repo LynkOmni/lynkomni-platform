@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "283182929822b33d34a5d9893bebf72ad1ee1b428cfb928be5c0b4e698509914",
+ "source_sha256": "093f8d8d4bfdd554209fd22bb88e593b2e702916ca6c4111217c9742f0144250",
  "texts": {
   "pf_accountant_access": "Muhasebeci erişimi",
   "pf_active_cards": "Etkin kartlar",
@@ -231,6 +231,7 @@
   "pf_forecasting": "Tahminler",
   "pf_forecasts": "Tahminler",
   "pf_forms": "Formlar",
+  "pf_found_report": "İnsanlar sizi nasıl buluyor",
   "pf_founders_edition": "Kurucular sürümü kart",
   "pf_fraud_checks": "Dolandırıcılık kontrolleri",
   "pf_free_flow_and_zones": "Serbest geçiş ve ücretli bölgeler",
@@ -691,6 +692,7 @@
   "pv_csv": "CSV dosyası",
   "pv_custom": "Özel",
   "pv_customers": "Müşteriler",
+  "pv_daily": "Günlük",
   "pv_daily_alert": "Günlük uyarı",
   "pv_daily_summary": "Günlük özet",
   "pv_debit": "Banka kartı",
@@ -718,6 +720,7 @@
   "pv_max": "Max",
   "pv_message": "Mesaj",
   "pv_money": "Para",
+  "pv_month_total": "Aylık toplam",
   "pv_monthly": "Aylık",
   "pv_monthly_summary": "Aylık özet",
   "pv_nightly_summary": "Gece özeti",
@@ -763,9 +766,6 @@
   "pv_view": "Yalnızca görüntüleme",
   "pv_viewer": "Görüntüleyen",
   "pv_weekly": "Haftalık",
-  "pv_what_matters_most": "En çok önemli olan",
-  "pf_found_report": "İnsanlar sizi nasıl buluyor",
-  "pv_daily": "Günlük",
-  "pv_month_total": "Aylık toplam"
+  "pv_what_matters_most": "En çok önemli olan"
  }
 }

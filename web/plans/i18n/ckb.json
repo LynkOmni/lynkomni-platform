@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "283182929822b33d34a5d9893bebf72ad1ee1b428cfb928be5c0b4e698509914",
+ "source_sha256": "093f8d8d4bfdd554209fd22bb88e593b2e702916ca6c4111217c9742f0144250",
  "texts": {
   "pf_accountant_access": "دەستگەیشتنی ژمێریار",
   "pf_active_cards": "کارتە چالاکەکان",
@@ -231,6 +231,7 @@
   "pf_forecasting": "پێشبینی",
   "pf_forecasts": "پێشبینییەکان",
   "pf_forms": "فۆرمەکان",
+  "pf_found_report": "خەڵک چۆن دەتدۆزنەوە",
   "pf_founders_edition": "کارتی وەشانی دامەزرێنەران",
   "pf_fraud_checks": "پشکنینی فێڵ",
   "pf_free_flow_and_zones": "تێپەڕینی ئازاد و ناوچەکانی باج",
@@ -691,6 +692,7 @@
   "pv_csv": "فایلی CSV",
   "pv_custom": "تایبەت",
   "pv_customers": "کڕیاران",
+  "pv_daily": "ڕۆژانە",
   "pv_daily_alert": "ئاگادارکردنەوەی ڕۆژانە",
   "pv_daily_summary": "پوختەی ڕۆژانە",
   "pv_debit": "دێبیت",
@@ -718,6 +720,7 @@
   "pv_max": "ماکس",
   "pv_message": "نامە",
   "pv_money": "پارە",
+  "pv_month_total": "کۆی مانگانە",
   "pv_monthly": "مانگانە",
   "pv_monthly_summary": "پوختەی مانگانە",
   "pv_nightly_summary": "پوختەی شەو",
@@ -763,9 +766,6 @@
   "pv_view": "تەنها بینین",
   "pv_viewer": "بینەر",
   "pv_weekly": "هەفتانە",
-  "pv_what_matters_most": "گرنگترین شت",
-  "pf_found_report": "خەڵک چۆن دەتدۆزنەوە",
-  "pv_daily": "ڕۆژانە",
-  "pv_month_total": "کۆی مانگانە"
+  "pv_what_matters_most": "گرنگترین شت"
  }
 }

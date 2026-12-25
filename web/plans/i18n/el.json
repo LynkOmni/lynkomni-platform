@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "283182929822b33d34a5d9893bebf72ad1ee1b428cfb928be5c0b4e698509914",
+ "source_sha256": "093f8d8d4bfdd554209fd22bb88e593b2e702916ca6c4111217c9742f0144250",
  "texts": {
   "pf_accountant_access": "Πρόσβαση λογιστή",
   "pf_active_cards": "Ενεργές κάρτες",
@@ -231,6 +231,7 @@
   "pf_forecasting": "Προβλέψεις",
   "pf_forecasts": "Προβλέψεις",
   "pf_forms": "Φόρμες",
+  "pf_found_report": "Πώς σας βρίσκουν",
   "pf_founders_edition": "Κάρτα έκδοσης ιδρυτών",
   "pf_fraud_checks": "Έλεγχοι απάτης",
   "pf_free_flow_and_zones": "Ελεύθερη ροή και ζώνες χρέωσης",
@@ -691,6 +692,7 @@
   "pv_csv": "Αρχείο CSV",
   "pv_custom": "Προσαρμοσμένο",
   "pv_customers": "Πελάτες",
+  "pv_daily": "Καθημερινά",
   "pv_daily_alert": "Ημερήσια ειδοποίηση",
   "pv_daily_summary": "Ημερήσια σύνοψη",
   "pv_debit": "Χρεωστική",
@@ -718,6 +720,7 @@
   "pv_max": "Max",
   "pv_message": "Μήνυμα",
   "pv_money": "Χρήματα",
+  "pv_month_total": "Μηνιαίο σύνολο",
   "pv_monthly": "Μηνιαία",
   "pv_monthly_summary": "Μηνιαία σύνοψη",
   "pv_nightly_summary": "Νυχτερινή σύνοψη",
@@ -763,9 +766,6 @@
   "pv_view": "Μόνο προβολή",
   "pv_viewer": "Θεατής",
   "pv_weekly": "Εβδομαδιαία",
-  "pv_what_matters_most": "Τι μετράει περισσότερο",
-  "pf_found_report": "Πώς σας βρίσκουν",
-  "pv_daily": "Καθημερινά",
-  "pv_month_total": "Μηνιαίο σύνολο"
+  "pv_what_matters_most": "Τι μετράει περισσότερο"
  }
 }

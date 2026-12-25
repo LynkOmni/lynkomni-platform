@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "283182929822b33d34a5d9893bebf72ad1ee1b428cfb928be5c0b4e698509914",
+ "source_sha256": "093f8d8d4bfdd554209fd22bb88e593b2e702916ca6c4111217c9742f0144250",
  "texts": {
   "pf_accountant_access": "Acesso para o contabilista",
   "pf_active_cards": "Cartões ativos",
@@ -231,6 +231,7 @@
   "pf_forecasting": "Previsões",
   "pf_forecasts": "Previsões",
   "pf_forms": "Formulários",
+  "pf_found_report": "Como as pessoas o encontram",
   "pf_founders_edition": "Cartão edição fundadores",
   "pf_fraud_checks": "Verificações contra fraude",
   "pf_free_flow_and_zones": "Fluxo livre e zonas de cobrança",
@@ -691,6 +692,7 @@
   "pv_csv": "Arquivo CSV",
   "pv_custom": "Personalizado",
   "pv_customers": "Clientes",
+  "pv_daily": "Diário",
   "pv_daily_alert": "Alerta diário",
   "pv_daily_summary": "Resumo diário",
   "pv_debit": "Débito",
@@ -718,6 +720,7 @@
   "pv_max": "Max",
   "pv_message": "Mensagem",
   "pv_money": "Dinheiro",
+  "pv_month_total": "Total mensal",
   "pv_monthly": "Mensal",
   "pv_monthly_summary": "Resumo mensal",
   "pv_nightly_summary": "Resumo noturno",
@@ -763,9 +766,6 @@
   "pv_view": "Só visualização",
   "pv_viewer": "Leitor",
   "pv_weekly": "Semanal",
-  "pv_what_matters_most": "O que mais importa",
-  "pf_found_report": "Como as pessoas o encontram",
-  "pv_daily": "Diário",
-  "pv_month_total": "Total mensal"
+  "pv_what_matters_most": "O que mais importa"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "283182929822b33d34a5d9893bebf72ad1ee1b428cfb928be5c0b4e698509914",
+ "source_sha256": "093f8d8d4bfdd554209fd22bb88e593b2e702916ca6c4111217c9742f0144250",
  "texts": {
   "pf_accountant_access": "Ìwọlé fún onímọ̀ ìṣirò",
   "pf_active_cards": "Káàdì tó ń ṣiṣẹ́",
@@ -231,6 +231,7 @@
   "pf_forecasting": "Àsọtẹ́lẹ̀",
   "pf_forecasts": "Àsọtẹ́lẹ̀",
   "pf_forms": "Fọ́ọ̀mù",
+  "pf_found_report": "Bí àwọn ènìyàn ṣe ń rí ọ",
   "pf_founders_edition": "Káàdì àtẹ̀jáde àwọn olùdásílẹ̀",
   "pf_fraud_checks": "Àyẹ̀wò jìbìtì",
   "pf_free_flow_and_zones": "Ìrìn láìdúró àti agbègbè ìsanwó",
@@ -691,6 +692,7 @@
   "pv_csv": "Fáìlì CSV",
   "pv_custom": "Àdáni",
   "pv_customers": "Àwọn oníbàárà",
+  "pv_daily": "Ojoojúmọ́",
   "pv_daily_alert": "Ìkìlọ̀ ojoojúmọ́",
   "pv_daily_summary": "Àkópọ̀ ojoojúmọ́",
   "pv_debit": "Débìtì",
@@ -718,6 +720,7 @@
   "pv_max": "Max",
   "pv_message": "Ìfiránṣẹ́",
   "pv_money": "Owó",
+  "pv_month_total": "Àpapọ̀ oṣù",
   "pv_monthly": "Oṣooṣù",
   "pv_monthly_summary": "Àkópọ̀ oṣooṣù",
   "pv_nightly_summary": "Àkópọ̀ alẹ́",
@@ -763,9 +766,6 @@
   "pv_view": "Wíwò nìkan",
   "pv_viewer": "Olùwò",
   "pv_weekly": "Ọ̀sọ̀ọ̀sẹ̀",
-  "pv_what_matters_most": "Ohun tó ṣe pàtàkì jù",
-  "pf_found_report": "Bí àwọn ènìyàn ṣe ń rí ọ",
-  "pv_daily": "Ojoojúmọ́",
-  "pv_month_total": "Àpapọ̀ oṣù"
+  "pv_what_matters_most": "Ohun tó ṣe pàtàkì jù"
  }
 }

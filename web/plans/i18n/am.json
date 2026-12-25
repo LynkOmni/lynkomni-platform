@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "283182929822b33d34a5d9893bebf72ad1ee1b428cfb928be5c0b4e698509914",
+ "source_sha256": "093f8d8d4bfdd554209fd22bb88e593b2e702916ca6c4111217c9742f0144250",
  "texts": {
   "pf_accountant_access": "የሂሳብ ባለሙያ መዳረሻ",
   "pf_active_cards": "ንቁ ካርዶች",
@@ -231,6 +231,7 @@
   "pf_forecasting": "ትንበያ",
   "pf_forecasts": "ትንበያዎች",
   "pf_forms": "ቅጾች",
+  "pf_found_report": "ሰዎች እንዴት ያገኙዎታል",
   "pf_founders_edition": "የመሥራቾች እትም ካርድ",
   "pf_fraud_checks": "የማጭበርበር ፍተሻዎች",
   "pf_free_flow_and_zones": "ነፃ ፍሰት እና የክፍያ ዞኖች",
@@ -691,6 +692,7 @@
   "pv_csv": "የCSV ፋይል",
   "pv_custom": "ብጁ",
   "pv_customers": "ደንበኞች",
+  "pv_daily": "በየቀኑ",
   "pv_daily_alert": "የቀን ማንቂያ",
   "pv_daily_summary": "ዕለታዊ ማጠቃለያ",
   "pv_debit": "ዴቢት",
@@ -718,6 +720,7 @@
   "pv_max": "ማክስ",
   "pv_message": "መልዕክት",
   "pv_money": "ገንዘብ",
+  "pv_month_total": "ወርሃዊ ድምር",
   "pv_monthly": "ወርሃዊ",
   "pv_monthly_summary": "ወርሃዊ ማጠቃለያ",
   "pv_nightly_summary": "የማታ ማጠቃለያ",
@@ -763,9 +766,6 @@
   "pv_view": "ማየት ብቻ",
   "pv_viewer": "ተመልካች",
   "pv_weekly": "ሳምንታዊ",
-  "pv_what_matters_most": "በጣም አስፈላጊው",
-  "pf_found_report": "ሰዎች እንዴት ያገኙዎታል",
-  "pv_daily": "በየቀኑ",
-  "pv_month_total": "ወርሃዊ ድምር"
+  "pv_what_matters_most": "በጣም አስፈላጊው"
  }
 }

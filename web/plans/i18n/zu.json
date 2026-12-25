@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "283182929822b33d34a5d9893bebf72ad1ee1b428cfb928be5c0b4e698509914",
+ "source_sha256": "093f8d8d4bfdd554209fd22bb88e593b2e702916ca6c4111217c9742f0144250",
  "texts": {
   "pf_accountant_access": "Ukufinyelela komgcinimabhuku",
   "pf_active_cards": "Amakhadi asebenzayo",
@@ -231,6 +231,7 @@
   "pf_forecasting": "Ukubikezela",
   "pf_forecasts": "Izibikezelo",
   "pf_forms": "Amafomu",
+  "pf_found_report": "Abantu bakuthola kanjani",
   "pf_founders_edition": "Ikhadi lohlelo labasunguli",
   "pf_fraud_checks": "Ukuhlolwa kokukhwabanisa",
   "pf_free_flow_and_zones": "Ukuhamba ngokukhululeka nezindawo zokukhokha",
@@ -691,6 +692,7 @@
   "pv_csv": "Ifayela le-CSV",
   "pv_custom": "Okwenziwe ngendlela yakho",
   "pv_customers": "Amakhasimende",
+  "pv_daily": "Nsuku zonke",
   "pv_daily_alert": "Isexwayiso sansuku zonke",
   "pv_daily_summary": "Isifinyezo sansuku zonke",
   "pv_debit": "Idebhithi",
@@ -718,6 +720,7 @@
   "pv_max": "Max",
   "pv_message": "Umlayezo",
   "pv_money": "Imali",
+  "pv_month_total": "Isamba senyanga",
   "pv_monthly": "Ngenyanga",
   "pv_monthly_summary": "Isifinyezo senyanga",
   "pv_nightly_summary": "Isifinyezo sasebusuku",
@@ -763,9 +766,6 @@
   "pv_view": "Ukubuka kuphela",
   "pv_viewer": "Umbukeli",
   "pv_weekly": "Masonto onke",
-  "pv_what_matters_most": "Okubaluleke kakhulu",
-  "pf_found_report": "Abantu bakuthola kanjani",
-  "pv_daily": "Nsuku zonke",
-  "pv_month_total": "Isamba senyanga"
+  "pv_what_matters_most": "Okubaluleke kakhulu"
  }
 }

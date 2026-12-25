@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "283182929822b33d34a5d9893bebf72ad1ee1b428cfb928be5c0b4e698509914",
+ "source_sha256": "093f8d8d4bfdd554209fd22bb88e593b2e702916ca6c4111217c9742f0144250",
  "texts": {
   "pf_accountant_access": "Accesso per il commercialista",
   "pf_active_cards": "Carte attive",
@@ -231,6 +231,7 @@
   "pf_forecasting": "Previsioni",
   "pf_forecasts": "Previsioni",
   "pf_forms": "Moduli",
+  "pf_found_report": "Come ti trovano",
   "pf_founders_edition": "Carta edizione fondatori",
   "pf_fraud_checks": "Controlli antifrode",
   "pf_free_flow_and_zones": "Flusso libero e zone a pagamento",
@@ -691,6 +692,7 @@
   "pv_csv": "File CSV",
   "pv_custom": "Personalizzato",
   "pv_customers": "Clienti",
+  "pv_daily": "Giornaliero",
   "pv_daily_alert": "Avviso giornaliero",
   "pv_daily_summary": "Riepilogo giornaliero",
   "pv_debit": "Debito",
@@ -718,6 +720,7 @@
   "pv_max": "Max",
   "pv_message": "Messaggio",
   "pv_money": "Denaro",
+  "pv_month_total": "Totale mensile",
   "pv_monthly": "Mensile",
   "pv_monthly_summary": "Riepilogo mensile",
   "pv_nightly_summary": "Riepilogo notturno",
@@ -763,9 +766,6 @@
   "pv_view": "Solo visione",
   "pv_viewer": "Lettore",
   "pv_weekly": "Settimanale",
-  "pv_what_matters_most": "Ciò che conta di più",
-  "pf_found_report": "Come ti trovano",
-  "pv_daily": "Giornaliero",
-  "pv_month_total": "Totale mensile"
+  "pv_what_matters_most": "Ciò che conta di più"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "283182929822b33d34a5d9893bebf72ad1ee1b428cfb928be5c0b4e698509914",
+ "source_sha256": "093f8d8d4bfdd554209fd22bb88e593b2e702916ca6c4111217c9742f0144250",
  "texts": {
   "pf_accountant_access": "Quyền truy cập cho kế toán",
   "pf_active_cards": "Thẻ đang hoạt động",
@@ -231,6 +231,7 @@
   "pf_forecasting": "Dự báo",
   "pf_forecasts": "Dự báo",
   "pf_forms": "Biểu mẫu",
+  "pf_found_report": "Mọi người tìm thấy bạn như thế nào",
   "pf_founders_edition": "Thẻ phiên bản nhà sáng lập",
   "pf_fraud_checks": "Kiểm tra gian lận",
   "pf_free_flow_and_zones": "Lưu thông tự do và vùng thu phí",
@@ -691,6 +692,7 @@
   "pv_csv": "Tệp CSV",
   "pv_custom": "Tùy chỉnh",
   "pv_customers": "Khách hàng",
+  "pv_daily": "Hằng ngày",
   "pv_daily_alert": "Cảnh báo hằng ngày",
   "pv_daily_summary": "Tóm tắt hằng ngày",
   "pv_debit": "Ghi nợ",
@@ -718,6 +720,7 @@
   "pv_max": "Max",
   "pv_message": "Tin nhắn",
   "pv_money": "Tiền",
+  "pv_month_total": "Tổng theo tháng",
   "pv_monthly": "Hằng tháng",
   "pv_monthly_summary": "Tóm tắt hằng tháng",
   "pv_nightly_summary": "Tóm tắt ban đêm",
@@ -763,9 +766,6 @@
   "pv_view": "Chỉ xem",
   "pv_viewer": "Người xem",
   "pv_weekly": "Hằng tuần",
-  "pv_what_matters_most": "Điều quan trọng nhất",
-  "pf_found_report": "Mọi người tìm thấy bạn như thế nào",
-  "pv_daily": "Hằng ngày",
-  "pv_month_total": "Tổng theo tháng"
+  "pv_what_matters_most": "Điều quan trọng nhất"
  }
 }

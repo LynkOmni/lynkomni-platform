@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "283182929822b33d34a5d9893bebf72ad1ee1b428cfb928be5c0b4e698509914",
+ "source_sha256": "093f8d8d4bfdd554209fd22bb88e593b2e702916ca6c4111217c9742f0144250",
  "texts": {
   "pf_accountant_access": "Tilgang for regnskapsfører",
   "pf_active_cards": "Aktive kort",
@@ -231,6 +231,7 @@
   "pf_forecasting": "Prognoser",
   "pf_forecasts": "Prognoser",
   "pf_forms": "Skjemaer",
+  "pf_found_report": "Slik finner folk deg",
   "pf_founders_edition": "Kort i grunnleggerutgave",
   "pf_fraud_checks": "Svindelkontroller",
   "pf_free_flow_and_zones": "Fri flyt og avgiftssoner",
@@ -691,6 +692,7 @@
   "pv_csv": "CSV-fil",
   "pv_custom": "Tilpasset",
   "pv_customers": "Kunder",
+  "pv_daily": "Daglig",
   "pv_daily_alert": "Daglig varsel",
   "pv_daily_summary": "Daglig sammendrag",
   "pv_debit": "Debet",
@@ -718,6 +720,7 @@
   "pv_max": "Max",
   "pv_message": "Melding",
   "pv_money": "Penger",
+  "pv_month_total": "Totalt per måned",
   "pv_monthly": "Månedlig",
   "pv_monthly_summary": "Månedlig sammendrag",
   "pv_nightly_summary": "Nattlig sammendrag",
@@ -763,9 +766,6 @@
   "pv_view": "Bare visning",
   "pv_viewer": "Leser",
   "pv_weekly": "Ukentlig",
-  "pv_what_matters_most": "Det som betyr mest",
-  "pf_found_report": "Slik finner folk deg",
-  "pv_daily": "Daglig",
-  "pv_month_total": "Totalt per måned"
+  "pv_what_matters_most": "Det som betyr mest"
  }
 }

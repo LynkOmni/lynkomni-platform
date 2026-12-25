@@ -2,6 +2,59 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.460.0 (2026-12-25)
+LynkChat in the cloud, second half (CHAT).
+- Shared chats for up to 20 people, one basket with two hands, a request to several shops, refunds as the payment partner tells them, and chat paths.
+- Links and guests, answers written offline, agreements, and who may write first.
+
+## v0.459.0 (2026-12-25)
+LynkRian Crux: the careful helper for hard questions about your own documents.
+- Every figure must stand in the document, and LynkOmni works the sum out itself. Three tries must agree, or the answer is Not sure.
+- Jobs wait in line on the business's own computers, run at night, and go on after a power cut. It is not ready for customers yet.
+
+## v0.458.0 (2026-12-25)
+LynkMedix: one safe record in the cloud, and the medicine supplier's desk (MED).
+- Reception, doctors, nurses, pharmacy, laboratory, ward and home visits share one record, encrypted under each person's own key. Nothing is dropped silently.
+- Insurers and suppliers get letters with listed fields only, never the record. Practice only until the health lawyer and the clinical safety officer say yes.
+
+## v0.457.0 (2026-12-25)
+LynkMap: places that parted or joined, and amounts in the reader's own money (Lynk Build E).
+- A place with a new name, or one that became two, is found and leads to what it became. An amount shows in the reader's money only with a rate of today.
+- LynkCRM's customer map is LynkMap.
+- Polite you everywhere in Dutch, German, Spanish, Italian, Romanian and Yoruba: 380 more texts, and a test that keeps it so.
+
+## v0.456.0 (2026-12-25)
+LynkProperty on every screen (lane M4).
+- Twelve office pages, the tenant's and the owner's own phone, and the caretaker's phone: agreements, rent, deposits, repairs, keys and meters.
+- LynkAssist reads an agreement and shows where each answer stands. Rent is announced before it is due.
+
+## v0.455.0 (2026-12-25)
+News on the big screens and the order board (lane M1).
+- A business shows its own news and offers between calls; a call always comes first. Staff words wait for the owner's yes and every offer has a last day.
+- Customers see by number which orders are being prepared and which are ready.
+
+## v0.454.0 (2026-12-25)
+LynkGate in the cloud (lane M5).
+- Messages to drivers and visitors, reminders and trackers for passes, permits, wrong charges, bills, top-ups and tags. The gate itself still decides on its own site, without internet.
+
+## v0.453.0 (2026-12-25)
+A person's own pages (lane M3): work, expenses, documents, saved addresses and this device.
+- Time off, shifts, swaps and first steps at a new job; an expense sent to the manager; papers to read and sign, on any phone.
+- This device: its space, downloaded services, light LynkOmni and a mobile data limit. The meter stays on the device.
+- A business's own look on its tracking, queue, survey and shop pages. How people find you, in LynkGrow: totals only, by plan.
+
+## v0.452.0 (2026-12-25)
+LynkBooking: buses, trains, boats, vehicles, rides, events, cinema, tours, tables, appointments, classes, spaces, homes and long stays.
+- A seat is sold for a stretch between two stops and never twice. A car is promised to one person at a time. A ride's price is shown before the yes.
+- Screens for customers, drivers, the desk and the ticket checker, in every language.
+- 499 of the 510 tasks pass on samples; nine still need their place and two belong to section 12.
+
+## v0.451.0 (2026-12-25)
+LynkAds, second part (lane M2, pull request #492).
+- Photo and video ads made on the device, two ads tried against each other with an honest winner, and a guess of the results compared with what came.
+- One inbox for comments and messages, lists of people who said yes, team roles, and a second person for big money. Every change can be undone.
+- The honest list of all 160 improvements shows what is built, partly built, open or waiting. No name, mark or page is public before the lawyer clears them.
+
 ## v0.450.0 (2026-12-25)
 Contract version 28: what travel, trips, cameras, exchange and chat write down.
 - LynkBooking: an order at an airline or hotel, the ticket once it really arrives, changes, stays and their bill, a trip that changed or was settled, and luggage.

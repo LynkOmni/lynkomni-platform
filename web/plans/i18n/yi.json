@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "283182929822b33d34a5d9893bebf72ad1ee1b428cfb928be5c0b4e698509914",
+ "source_sha256": "093f8d8d4bfdd554209fd22bb88e593b2e702916ca6c4111217c9742f0144250",
  "texts": {
   "pf_accountant_access": "צוטריט פֿאַר דעם חשבון־פֿירער",
   "pf_active_cards": "אַקטיווע קאַרטלעך",
@@ -231,6 +231,7 @@
   "pf_forecasting": "פֿאָרויסזאָגן",
   "pf_forecasts": "פֿאָרויסזאָגונגען",
   "pf_forms": "פֿאָרמולאַרן",
+  "pf_found_report": "ווי מענטשן געפֿינען אײַך",
   "pf_founders_edition": "גרינדער־אויסגאַבע קאַרטל",
   "pf_fraud_checks": "שווינדל־קאָנטראָלן",
   "pf_free_flow_and_zones": "פֿרײַער דורכפֿאָר און אָפּצאָל־זאָנעס",
@@ -691,6 +692,7 @@
   "pv_csv": "CSV טעקע",
   "pv_custom": "אייגנס",
   "pv_customers": "קונים",
+  "pv_daily": "טעגלעך",
   "pv_daily_alert": "טעגלעכע וואָרענונג",
   "pv_daily_summary": "טעגלעכער סך־הכּל",
   "pv_debit": "דעביט",
@@ -718,6 +720,7 @@
   "pv_max": "מאַקס",
   "pv_message": "מעלדונג",
   "pv_money": "געלט",
+  "pv_month_total": "חודשלעכער סך־הכּל",
   "pv_monthly": "חודשלעך",
   "pv_monthly_summary": "חודשלעכער סך־הכּל",
   "pv_nightly_summary": "נאַכט־סך־הכּל",
@@ -763,9 +766,6 @@
   "pv_view": "נאָר קוקן",
   "pv_viewer": "צוקוקער",
   "pv_weekly": "וועכנטלעך",
-  "pv_what_matters_most": "וואָס איז דאָס וויכטיקסטע",
-  "pf_found_report": "ווי מענטשן געפֿינען אײַך",
-  "pv_daily": "טעגלעך",
-  "pv_month_total": "חודשלעכער סך־הכּל"
+  "pv_what_matters_most": "וואָס איז דאָס וויכטיקסטע"
  }
 }

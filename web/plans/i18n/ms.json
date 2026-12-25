@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "283182929822b33d34a5d9893bebf72ad1ee1b428cfb928be5c0b4e698509914",
+ "source_sha256": "093f8d8d4bfdd554209fd22bb88e593b2e702916ca6c4111217c9742f0144250",
  "texts": {
   "pf_accountant_access": "Akses akauntan",
   "pf_active_cards": "Kad aktif",
@@ -231,6 +231,7 @@
   "pf_forecasting": "Ramalan",
   "pf_forecasts": "Ramalan",
   "pf_forms": "Borang",
+  "pf_found_report": "Cara orang menemui anda",
   "pf_founders_edition": "Kad edisi pengasas",
   "pf_fraud_checks": "Semakan penipuan",
   "pf_free_flow_and_zones": "Aliran bebas dan zon caj",
@@ -691,6 +692,7 @@
   "pv_csv": "Fail CSV",
   "pv_custom": "Tersuai",
   "pv_customers": "Pelanggan",
+  "pv_daily": "Harian",
   "pv_daily_alert": "Amaran harian",
   "pv_daily_summary": "Ringkasan harian",
   "pv_debit": "Debit",
@@ -718,6 +720,7 @@
   "pv_max": "Max",
   "pv_message": "Mesej",
   "pv_money": "Wang",
+  "pv_month_total": "Jumlah bulanan",
   "pv_monthly": "Bulanan",
   "pv_monthly_summary": "Ringkasan bulanan",
   "pv_nightly_summary": "Ringkasan malam",
@@ -763,9 +766,6 @@
   "pv_view": "Lihat sahaja",
   "pv_viewer": "Penonton",
   "pv_weekly": "Mingguan",
-  "pv_what_matters_most": "Perkara paling penting",
-  "pf_found_report": "Cara orang menemui anda",
-  "pv_daily": "Harian",
-  "pv_month_total": "Jumlah bulanan"
+  "pv_what_matters_most": "Perkara paling penting"
  }
 }

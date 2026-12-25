@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "283182929822b33d34a5d9893bebf72ad1ee1b428cfb928be5c0b4e698509914",
+ "source_sha256": "093f8d8d4bfdd554209fd22bb88e593b2e702916ca6c4111217c9742f0144250",
  "texts": {
   "pf_accountant_access": "Доступ для бухгалтера",
   "pf_active_cards": "Активні картки",
@@ -231,6 +231,7 @@
   "pf_forecasting": "Прогнози",
   "pf_forecasts": "Прогнози",
   "pf_forms": "Форми",
+  "pf_found_report": "Як вас знаходять",
   "pf_founders_edition": "Картка видання засновників",
   "pf_fraud_checks": "Перевірки на шахрайство",
   "pf_free_flow_and_zones": "Вільний проїзд і платні зони",
@@ -691,6 +692,7 @@
   "pv_csv": "Файл CSV",
   "pv_custom": "Індивідуально",
   "pv_customers": "Клієнти",
+  "pv_daily": "Щодня",
   "pv_daily_alert": "Щоденне сповіщення",
   "pv_daily_summary": "Щоденний підсумок",
   "pv_debit": "Дебет",
@@ -718,6 +720,7 @@
   "pv_max": "Макс",
   "pv_message": "Повідомлення",
   "pv_money": "Гроші",
+  "pv_month_total": "Підсумок за місяць",
   "pv_monthly": "Щомісяця",
   "pv_monthly_summary": "Щомісячний підсумок",
   "pv_nightly_summary": "Нічний підсумок",
@@ -763,9 +766,6 @@
   "pv_view": "Лише перегляд",
   "pv_viewer": "Глядач",
   "pv_weekly": "Щотижня",
-  "pv_what_matters_most": "Що найважливіше",
-  "pf_found_report": "Як вас знаходять",
-  "pv_daily": "Щодня",
-  "pv_month_total": "Підсумок за місяць"
+  "pv_what_matters_most": "Що найважливіше"
  }
 }

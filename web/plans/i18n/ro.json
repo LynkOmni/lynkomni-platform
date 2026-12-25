@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "283182929822b33d34a5d9893bebf72ad1ee1b428cfb928be5c0b4e698509914",
+ "source_sha256": "093f8d8d4bfdd554209fd22bb88e593b2e702916ca6c4111217c9742f0144250",
  "texts": {
   "pf_accountant_access": "Acces pentru contabil",
   "pf_active_cards": "Carduri active",
@@ -231,6 +231,7 @@
   "pf_forecasting": "Prognoze",
   "pf_forecasts": "Prognoze",
   "pf_forms": "Formulare",
+  "pf_found_report": "Cum vă găsesc oamenii",
   "pf_founders_edition": "Card ediția fondatorilor",
   "pf_fraud_checks": "Verificări antifraudă",
   "pf_free_flow_and_zones": "Flux liber și zone cu taxă",
@@ -691,6 +692,7 @@
   "pv_csv": "Fișier CSV",
   "pv_custom": "Personalizat",
   "pv_customers": "Clienți",
+  "pv_daily": "Zilnic",
   "pv_daily_alert": "Alertă zilnică",
   "pv_daily_summary": "Rezumat zilnic",
   "pv_debit": "Debit",
@@ -718,6 +720,7 @@
   "pv_max": "Max",
   "pv_message": "Mesaj",
   "pv_money": "Bani",
+  "pv_month_total": "Total lunar",
   "pv_monthly": "Lunar",
   "pv_monthly_summary": "Rezumat lunar",
   "pv_nightly_summary": "Rezumat de noapte",
@@ -763,9 +766,6 @@
   "pv_view": "Doar vizualizare",
   "pv_viewer": "Cititor",
   "pv_weekly": "Săptămânal",
-  "pv_what_matters_most": "Ce contează cel mai mult",
-  "pf_found_report": "Cum vă găsesc oamenii",
-  "pv_daily": "Zilnic",
-  "pv_month_total": "Total lunar"
+  "pv_what_matters_most": "Ce contează cel mai mult"
  }
 }

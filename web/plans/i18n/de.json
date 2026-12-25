@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "283182929822b33d34a5d9893bebf72ad1ee1b428cfb928be5c0b4e698509914",
+ "source_sha256": "093f8d8d4bfdd554209fd22bb88e593b2e702916ca6c4111217c9742f0144250",
  "texts": {
   "pf_accountant_access": "Zugang für Buchhalter",
   "pf_active_cards": "Aktive Karten",
@@ -231,6 +231,7 @@
   "pf_forecasting": "Prognosen",
   "pf_forecasts": "Prognosen",
   "pf_forms": "Formulare",
+  "pf_found_report": "Wie man Sie findet",
   "pf_founders_edition": "Gründer-Edition-Karte",
   "pf_fraud_checks": "Betrugsprüfungen",
   "pf_free_flow_and_zones": "Freier Verkehrsfluss und Gebührenzonen",
@@ -691,6 +692,7 @@
   "pv_csv": "CSV-Datei",
   "pv_custom": "Individuell",
   "pv_customers": "Kunden",
+  "pv_daily": "Täglich",
   "pv_daily_alert": "Täglicher Hinweis",
   "pv_daily_summary": "Tägliche Zusammenfassung",
   "pv_debit": "Debit",
@@ -718,6 +720,7 @@
   "pv_max": "Max",
   "pv_message": "Nachricht",
   "pv_money": "Geld",
+  "pv_month_total": "Monatssumme",
   "pv_monthly": "Monatlich",
   "pv_monthly_summary": "Monatliche Zusammenfassung",
   "pv_nightly_summary": "Nächtliche Zusammenfassung",
@@ -763,9 +766,6 @@
   "pv_view": "Nur ansehen",
   "pv_viewer": "Betrachter",
   "pv_weekly": "Wöchentlich",
-  "pv_what_matters_most": "Was am meisten zählt",
-  "pf_found_report": "Wie man Sie findet",
-  "pv_daily": "Täglich",
-  "pv_month_total": "Monatssumme"
+  "pv_what_matters_most": "Was am meisten zählt"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "283182929822b33d34a5d9893bebf72ad1ee1b428cfb928be5c0b4e698509914",
+ "source_sha256": "093f8d8d4bfdd554209fd22bb88e593b2e702916ca6c4111217c9742f0144250",
  "texts": {
   "pf_accountant_access": "Toegang voor de boekhouder",
   "pf_active_cards": "Actieve kaarten",
@@ -231,6 +231,7 @@
   "pf_forecasting": "Voorspellingen",
   "pf_forecasts": "Prognoses",
   "pf_forms": "Formulieren",
+  "pf_found_report": "Hoe mensen u vinden",
   "pf_founders_edition": "Kaart oprichterseditie",
   "pf_fraud_checks": "Fraudecontroles",
   "pf_free_flow_and_zones": "Vrije doorstroming en tolzones",
@@ -691,6 +692,7 @@
   "pv_csv": "CSV-bestand",
   "pv_custom": "Op maat",
   "pv_customers": "Klanten",
+  "pv_daily": "Dagelijks",
   "pv_daily_alert": "Dagelijkse melding",
   "pv_daily_summary": "Dagelijkse samenvatting",
   "pv_debit": "Debet",
@@ -718,6 +720,7 @@
   "pv_max": "Max",
   "pv_message": "Bericht",
   "pv_money": "Geld",
+  "pv_month_total": "Maandtotaal",
   "pv_monthly": "Maandelijks",
   "pv_monthly_summary": "Maandelijkse samenvatting",
   "pv_nightly_summary": "Nachtelijke samenvatting",
@@ -763,9 +766,6 @@
   "pv_view": "Alleen bekijken",
   "pv_viewer": "Kijker",
   "pv_weekly": "Wekelijks",
-  "pv_what_matters_most": "Wat het meest telt",
-  "pf_found_report": "Hoe mensen u vinden",
-  "pv_daily": "Dagelijks",
-  "pv_month_total": "Maandtotaal"
+  "pv_what_matters_most": "Wat het meest telt"
  }
 }
