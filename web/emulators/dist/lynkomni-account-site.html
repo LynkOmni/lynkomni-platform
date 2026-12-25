@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-i6FFFzB3ckqUGBVDnJ35XGrn2iyaHBbi7HMpo3Kqvsw=' 'sha256-iq/8eDB212ubl1gWVzSXkQu2ABl8mUYfw2CCm8P8h8Q='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-i6FFFzB3ckqUGBVDnJ35XGrn2iyaHBbi7HMpo3Kqvsw=' 'sha256-P3Y3MOAa4VHE2ezpAm+54cr0DE3enNiHDg9yurkYJk8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkOmni Account</title>
 <meta name="description" content="Interactive emulator of LynkOmni Account (account.lynkomni.com) on a phone and in the browser: sign-up, sign-in, recovery, the Security Center and every account page, built on the shared shell.">
@@ -24675,6 +24675,7 @@ function mpMinorRate(rate, from, to) {
     const a = mpDigits(from), b = mpDigits(to);
     return { ...rate, num: rate.num * 10 ** Math.max(0, b - a), den: rate.den * 10 ** Math.max(0, a - b) };
 }
+const mpFold = (s) => s.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
 // ---- ts/src/myaddresses.js
 
