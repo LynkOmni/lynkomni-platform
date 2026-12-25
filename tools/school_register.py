@@ -58,6 +58,12 @@ def problems(r):
         out += [f"the {part} rule says: {w}" for w in words if w not in h[part]["rule"]]
     if "teacher" in h["plans"]["approve"] + h["curriculum"]["write"] + h["head_report"]["read"] or not set(h["homework"]["night_set"]) <= set(c["lead"]):
         out.append("a head approves a learning plan, keeps the curriculum and sets how much homework an evening holds")
+    y = r["families"]
+    for part, words in (("notices", ("did not write it", "gets nothing", "never shown as safe")), ("forms", ("No answer is never a yes", "answer is no until", "do not count for it")), ("card", ("never a name", "only as fingerprints")),
+                        ("merit", ("never taken as a punishment", "never listed or ranked")), ("portfolio", ("said yes to photos",)), ("group", ("none about a class or a learner", "is hidden"))):
+        out += [f"the {part} rule says: {w}" for w in words if w not in y[part]["rule"]]
+    if not set(y["notices"]["urgent"]) <= set(c["lead"]) or "office" in y["notices"]["approve"] or y["group"]["least"] < 5:
+        out.append("a head sends urgent words and approves the others, and a group never sees fewer than five learners")
     if r["children"]["no_learner_account_under"] != 18:
         out.append("a learner under 18 has no account of their own")
     return out

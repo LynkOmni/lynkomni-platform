@@ -598,5 +598,65 @@
    ],
    "rule": "The head's report is counted from the records and says what is missing: registers not finished, the curriculum taught, evenings with too much homework, catch-up still open and plans past their day. It names no learner and compares no teacher, and it keeps a fingerprint that shows any later change."
   }
+ },
+ "families": {
+  "notices": {
+   "kinds": [
+    "newsletter",
+    "notice",
+    "urgent"
+   ],
+   "write": [
+    "owner",
+    "head",
+    "office"
+   ],
+   "approve": [
+    "owner",
+    "head"
+   ],
+   "urgent": [
+    "owner",
+    "head"
+   ],
+   "rule": "A newsletter or a notice goes out once somebody who did not write it approves it. An urgent message goes at once from one head or owner, to everyone who may be told, by every way they have. Each person is told once, however many children they have. Somebody a court or the school keeps from contact gets nothing. Who has not read an urgent message is listed until they have, so the school can call them; silence is never shown as safe."
+  },
+  "forms": {
+   "write": [
+    "owner",
+    "head",
+    "office"
+   ],
+   "days_max": 120,
+   "rule": "A form asks one thing in plain words, with the day the answer is needed. Only a guardian who may see the learner's record, or the grown learner, answers. No answer is never a yes. When two guardians answer differently the answer is no until a person has spoken with them. A yes can be taken back until the day itself. Changed words are a new form, and the old answers do not count for it."
+  },
+  "card": {
+   "issue": [
+    "owner",
+    "head",
+    "office"
+   ],
+   "days_max": 400,
+   "rule": "A student card shows the learner's name, class and school to whoever holds it. Its check code answers only whether it is real and still valid: never a name, a class or a place. A lost card is stopped at once and a new one has a new code. A card ends by itself when the learner leaves. Codes are kept only as fingerprints."
+  },
+  "merit": {
+   "points": [
+    1,
+    10
+   ],
+   "rule": "Points are only ever given, for something good, with the reason in words. They are never taken as a punishment, only taken back when given by mistake, with a reason. A learner's points are for them, their guardians and their teachers. Learners are never listed or ranked against each other."
+  },
+  "portfolio": {
+   "kinds": [
+    "work",
+    "award",
+    "activity"
+   ],
+   "rule": "A portfolio holds work a learner is proud of. A teacher of the class, a guardian who may see the record or the grown learner adds to it, and whoever added something may take it out. A picture that shows other learners is kept only when a guardian of each of them said yes to photos."
+  },
+  "group": {
+   "least": 5,
+   "rule": "Schools of one group join when their own head says yes and can leave at any time. The group sees totals for each school and none about a class or a learner. A figure about fewer than five learners is hidden."
+  }
  }
 }
