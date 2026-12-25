@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "c4f87e53f862374b687cf8b42642b0f01a7f826108f164e6a0a91fb9c857b999",
+ "source_sha256": "0aba1b554a9ce2f1c9412f34693008d32caab05e27d95d49e31ac010fc7daf42",
  "texts": {
   "acl_accounts_added": "เพิ่ม {n} บัญชีแล้ว",
   "acl_accounts_how": "เพิ่มบัญชีได้มากเท่าที่ต้องการ: พิมพ์บรรทัดละหนึ่งบัญชี เพิ่มแถว หรือวางจากสเปรดชีต",
@@ -6274,6 +6274,7 @@
   "mk_made": "ดี {good} และทิ้ง {scrap} จาก {of}",
   "mk_maker": "ผู้ผลิต",
   "mk_missing": "ยังไม่มีราคามาตรฐาน: {items}",
+  "mk_model": "รุ่น",
   "mk_new": "โปรไฟล์ใหม่",
   "mk_new_bom": "รายการวัสดุใหม่",
   "mk_new_order": "ใบสั่งผลิตใหม่",

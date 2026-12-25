@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "LynkOmni helpt u uw bedrijf, uw geld en uw leven te regelen, allemaal vanuit één app, online of offline. Gemaakt door CruxOmni Group.",
   "seo_desc_www-about-facts": "Elk cijfer op deze pagina komt uit onze eigen gegevens. Je mag deze pagina citeren.",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "Videorecorder",
   "ws_wo_k_weighbridge": "Weegbrug",
   "ws_wo_lead": "Zoek een van deze standaarden op de doos of in de handleiding.",
+  "ws_wo_model": "Model",
   "ws_wo_models": "Deze lijst toont soorten apparaten. Een model komt erbij na een echte test.",
   "ws_wo_nav": "Werkt met LynkOmni",
   "ws_wo_partner": "Via een erkende partner in je land",

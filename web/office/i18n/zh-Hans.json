@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "c4f87e53f862374b687cf8b42642b0f01a7f826108f164e6a0a91fb9c857b999",
+ "source_sha256": "0aba1b554a9ce2f1c9412f34693008d32caab05e27d95d49e31ac010fc7daf42",
  "texts": {
   "acl_accounts_added": "已添加 {n} 个账户。",
   "acl_accounts_how": "按需添加任意数量的账户：每行输入一个、添加行，或从电子表格粘贴。",
@@ -6274,6 +6274,7 @@
   "mk_made": "{of} 件中合格 {good} 件，报废 {scrap} 件",
   "mk_maker": "制造商",
   "mk_missing": "尚无标准价格：{items}。",
+  "mk_model": "型号",
   "mk_new": "新配置",
   "mk_new_bom": "新建物料清单",
   "mk_new_order": "新建生产订单",

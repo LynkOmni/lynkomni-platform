@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "E fesoasoani LynkOmni iā te oe e pulea lau pisinisi, au tupe ma lou olaga, mai le polokalame e tasi, i luga o le initaneti pe leai. Na faia e CruxOmni Group.",
   "seo_desc_www-about-facts": "O fuainumera uma i lenei itulau e sau mai a matou lava faʻamaumauga. E mafai ona e sii mai upu o lenei itulau.",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "Masini pueata vitio",
   "ws_wo_k_weighbridge": "Fua loli",
   "ws_wo_lead": "Suʻe se tasi o nei tulaga i luga o le pusa poʻo le tusi taʻiala.",
+  "ws_wo_model": "Ituaiga",
   "ws_wo_models": "O loʻo faʻaalia i lenei lisi ituaiga o meafaigaluega. E faʻaopoopo se faʻataʻitaʻiga pe a uma se suʻega moni.",
   "ws_wo_nav": "E galue ma LynkOmni",
   "ws_wo_partner": "E ala i se paʻaga laiseneina i lou atunuʻu",

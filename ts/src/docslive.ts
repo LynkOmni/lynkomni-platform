@@ -92,7 +92,7 @@ export function docChanges(day = (x: string): string => x): { day: string; facts
 export function docPage(id: string, t: DocT, lang = "curl"): DocPage {
   const B: DocBlock[] = [], v = docVars(), page = (title: string, group: DocPage["group"], see: string[]): DocPage => ({ id, path: docPath(id), title, group, blocks: B, see });
   const g = DEVDOCS.guides.find((x) => x.id === id);
-  if (g) { for (const l of g.lines) B.push(l.kind === "table" ? { kind: "table", head: ["dc_c_code_language", "dc_col_needs", "dc_col_file"], rows: DEVDOCS.kits.map((k) => [...k]) } : l.kind === "code" ? { kind: "code", code: docCodeOf(l.id, lang) } : { kind: l.kind, text: t(l.id, v) }); return page(t(`dc_g_${id}`), "guides", [...g.see]); }
+  if (g) { for (const l of g.lines) B.push(l.id === "devices" ? { kind: "table", head: ["dc_c_mk_kind", "dc_c_mk_standard", "dc_c_mk_ways"], rows: DEVDOCS.makers.map((k) => [...k]) } : l.kind === "json" ? { kind: "json", code: JSON.stringify(DEVDOCS.maker_sample, null, 2) } : l.kind === "table" ? { kind: "table", head: ["dc_c_code_language", "dc_col_needs", "dc_col_file"], rows: DEVDOCS.kits.map((k) => [...k]) } : l.kind === "code" ? { kind: "code", code: docCodeOf(l.id, lang) } : { kind: l.kind, text: t(l.id, v) }); return page(t(`dc_g_${id}`), "guides", [...g.see]); }
   if (id === "errors") { B.push({ kind: "table", head: ["dc_col_error", "dc_col_status", "dc_col_fix"], rows: Object.entries(DEVELOPERS.errors).map(([c, s]) => [c, String(s), docError(c, t)]).sort((a, b) => (a[0]! < b[0]! ? -1 : 1)) }); return page(t("dc_errors"), "lists", ["repeat", "limits"]); }
   if (id === "events") { B.push({ kind: "line", text: t("dc_c_rule_dev_notices") }, { kind: "table", head: ["dc_col_notice", "dc_col_permission", "dc_col_record"], rows: DEVELOPERS.events.map((e) => [e.type, `${e.api}:${e.scope}`, e.record]).sort((a, b) => (a[0]! < b[0]! ? -1 : 1)) }); return page(t("dc_events"), "lists", ["notices"]); }
   if (id === "changes") {
@@ -168,7 +168,7 @@ function docFit(X: DocIndex, q: string): { asked: number; found: { w: string; ne
 }
 export function docFind(X: DocIndex, q: string): DocHit[] {
   const { found } = docFit(X, q), best = new Map<string, DocHit>(); if (!found.length) return [];
-  for (const l of X.lines) { let fit = 0; for (const f of found) if (f.near.some((x) => l.words.has(x))) fit += f.worth * (l.words.has(f.w) ? 1.2 : 1); if (!fit) continue; if (l.title) fit *= 1.5; const old = best.get(l.page.id); if (!old || fit > old.fit) best.set(l.page.id, { page: l.page, line: l.title ? "" : l.text, fit }); }
+  for (const l of X.lines) { let fit = 0; for (const f of found) if (f.near.some((x) => l.words.has(x))) fit += f.worth * (l.words.has(f.w) ? 1.2 : f.near.some((x) => x.startsWith(f.w) && l.words.has(x)) ? 1.1 : 1); if (!fit) continue; if (l.title) fit *= 1.5; const old = best.get(l.page.id); if (!old || fit > old.fit) best.set(l.page.id, { page: l.page, line: l.title ? "" : l.text, fit }); }
   return [...best.values()].sort((a, b) => b.fit - a.fit || (a.page.id < b.page.id ? -1 : 1)).slice(0, DEVDOCS.limits.results);
 }
 /** The answer: lines of the pages, word for word, each with its page; or nothing at all when they do not answer. */

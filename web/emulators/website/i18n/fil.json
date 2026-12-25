@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "Tinutulungan ka ng LynkOmni na patakbuhin ang iyong negosyo, pera at buhay, lahat sa iisang app, online man o offline. Gawa ng CruxOmni Group.",
   "seo_desc_www-about-facts": "Galing sa sarili naming mga tala ang bawat bilang sa pahinang ito. Maaari mong sipiin ang pahinang ito.",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "Recorder ng video",
   "ws_wo_k_weighbridge": "Timbangan ng trak",
   "ws_wo_lead": "Hanapin ang isa sa mga pamantayang ito sa kahon o sa manwal.",
+  "ws_wo_model": "Modelo",
   "ws_wo_models": "Ipinapakita ng listahan ang mga uri ng kagamitan. Idinaragdag ang isang modelo matapos ang totoong pagsubok.",
   "ws_wo_nav": "Gumagana sa LynkOmni",
   "ws_wo_partner": "Sa pamamagitan ng lisensyadong kasosyo sa iyong bansa",

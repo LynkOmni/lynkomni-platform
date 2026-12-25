@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "c4f87e53f862374b687cf8b42642b0f01a7f826108f164e6a0a91fb9c857b999",
+ "source_sha256": "0aba1b554a9ce2f1c9412f34693008d32caab05e27d95d49e31ac010fc7daf42",
  "texts": {
   "acl_accounts_added": "{n} contas adicionadas.",
   "acl_accounts_how": "Adicione as contas de que precisar: escreva uma por linha, acrescente linhas ou cole-as de uma folha de cálculo.",
@@ -6274,6 +6274,7 @@
   "mk_made": "{good} boas e {scrap} rejeitadas de {of}",
   "mk_maker": "Fabricante",
   "mk_missing": "Ainda sem preço padrão: {items}.",
+  "mk_model": "Modelo",
   "mk_new": "Novo perfil",
   "mk_new_bom": "Nova lista de materiais",
   "mk_new_order": "Nova ordem de produção",

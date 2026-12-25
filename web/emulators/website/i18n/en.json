@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "LynkOmni helps you run your business, your money and your life, all from one app, online or offline. Made by CruxOmni Group.",
   "seo_desc_www-about-facts": "Every figure here comes from our own records. You may quote this page.",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "Video recorder",
   "ws_wo_k_weighbridge": "Weighbridge",
   "ws_wo_lead": "Look for one of these standards on the box or in the manual.",
+  "ws_wo_model": "Model",
   "ws_wo_models": "This list shows kinds of hardware. A model is added after a real test.",
   "ws_wo_nav": "Works with LynkOmni",
   "ws_wo_partner": "Through a licensed partner in your country",

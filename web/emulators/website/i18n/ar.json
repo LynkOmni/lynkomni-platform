@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "يساعدك LynkOmni على إدارة عملك وأموالك وحياتك، كلها من تطبيق واحد، متصلًا بالإنترنت أو بدونه. من صنع CruxOmni Group.",
   "seo_desc_www-about-facts": "كل رقم في هذه الصفحة مأخوذ من سجلاتنا. يمكنك الاقتباس من هذه الصفحة.",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "مسجل فيديو",
   "ws_wo_k_weighbridge": "ميزان الشاحنات",
   "ws_wo_lead": "ابحث عن أحد هذه المعايير على العلبة أو في الدليل.",
+  "ws_wo_model": "الطراز",
   "ws_wo_models": "تعرض هذه القائمة أنواع الأجهزة. يُضاف الطراز بعد اختبار حقيقي.",
   "ws_wo_nav": "يعمل مع LynkOmni",
   "ws_wo_partner": "عبر شريك مرخّص في بلدك",

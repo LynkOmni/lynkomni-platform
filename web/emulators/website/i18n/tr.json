@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "LynkOmni, işinizi, paranızı ve hayatınızı tek bir uygulamadan, çevrimiçi ya da çevrimdışı yönetmenize yardım eder. CruxOmni Group tarafından geliştirilir.",
   "seo_desc_www-about-facts": "Bu sayfadaki her rakam kendi kayıtlarımızdan gelir. Bu sayfayı alıntılayabilirsiniz.",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "Video kaydedici",
   "ws_wo_k_weighbridge": "Araç kantarı",
   "ws_wo_lead": "Kutuda veya kılavuzda bu standartlardan birini arayın.",
+  "ws_wo_model": "Model",
   "ws_wo_models": "Bu liste donanım türlerini gösterir. Bir model gerçek bir denemeden sonra eklenir.",
   "ws_wo_nav": "LynkOmni ile çalışır",
   "ws_wo_partner": "Ülkenizdeki lisanslı bir ortak ile",

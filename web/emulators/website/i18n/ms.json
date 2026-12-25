@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "LynkOmni membantu anda mengurus perniagaan, wang dan kehidupan anda dari satu aplikasi, dalam talian atau luar talian. Dibina oleh CruxOmni Group.",
   "seo_desc_www-about-facts": "Setiap angka di halaman ini datang daripada rekod kami sendiri. Anda boleh memetik halaman ini.",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "Perakam video",
   "ws_wo_k_weighbridge": "Jambatan timbang",
   "ws_wo_lead": "Cari salah satu piawaian ini pada kotak atau dalam manual.",
+  "ws_wo_model": "Model",
   "ws_wo_models": "Senarai ini menunjukkan jenis perkakasan. Sesuatu model ditambah selepas ujian sebenar.",
   "ws_wo_nav": "Berfungsi dengan LynkOmni",
   "ws_wo_partner": "Melalui rakan berlesen di negara anda",

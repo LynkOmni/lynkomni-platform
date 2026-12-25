@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "LynkOmni hjälper dig att sköta ditt företag, dina pengar och ditt liv, allt i en app, online eller offline. Från CruxOmni Group.",
   "seo_desc_www-about-facts": "Varje siffra på den här sidan kommer från våra egna register. Du får citera sidan.",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "Videoinspelare",
   "ws_wo_k_weighbridge": "Fordonsvåg",
   "ws_wo_lead": "Leta efter en av dessa standarder på kartongen eller i manualen.",
+  "ws_wo_model": "Modell",
   "ws_wo_models": "Listan visar typer av utrustning. En modell läggs till efter ett riktigt test.",
   "ws_wo_nav": "Fungerar med LynkOmni",
   "ws_wo_partner": "Genom en licensierad partner i ditt land",

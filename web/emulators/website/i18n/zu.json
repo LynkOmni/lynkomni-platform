@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "I-LynkOmni ikusiza ukuphatha ibhizinisi lakho, imali yakho nempilo yakho, konke ku-app eyodwa, uxhunyiwe noma ungaxhunyiwe. Yenziwe yi-CruxOmni Group.",
   "seo_desc_www-about-facts": "Sonke isibalo kuleli khasi sivela emarekhodini ethu. Ungalicaphuna leli khasi.",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "Isirekhoda sevidiyo",
   "ws_wo_k_weighbridge": "Isikali samaloli",
   "ws_wo_lead": "Bheka elinye lalawa mazinga ebhokisini noma encwadini yemiyalelo.",
+  "ws_wo_model": "Imodeli",
   "ws_wo_models": "Lolu hlu lukhombisa izinhlobo zezinto. Imodeli ingezwa ngemva kokuhlolwa kwangempela.",
   "ws_wo_nav": "Kusebenza ne-LynkOmni",
   "ws_wo_partner": "Ngozakwethu onelayisensi ezweni lakho",

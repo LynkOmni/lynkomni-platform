@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "c4f87e53f862374b687cf8b42642b0f01a7f826108f164e6a0a91fb9c857b999",
+ "source_sha256": "0aba1b554a9ce2f1c9412f34693008d32caab05e27d95d49e31ac010fc7daf42",
  "texts": {
   "acl_accounts_added": "{n} conturi adăugate.",
   "acl_accounts_how": "Adăugați câte conturi aveți nevoie: scrieți fiecare pe un rând, adăugați rânduri sau lipiți-le dintr-o foaie de calcul.",
@@ -6274,6 +6274,7 @@
   "mk_made": "{good} bune și {scrap} rebutate din {of}",
   "mk_maker": "Producător",
   "mk_missing": "Încă fără preț standard: {items}.",
+  "mk_model": "Model",
   "mk_new": "Profil nou",
   "mk_new_bom": "Listă de materiale nouă",
   "mk_new_order": "Ordin de producție nou",

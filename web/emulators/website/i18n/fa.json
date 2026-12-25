@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "LynkOmni به شما کمک می‌کند کسب‌وکار، پول و زندگی‌تان را از یک برنامه اداره کنید، آنلاین یا آفلاین. ساخت CruxOmni Group.",
   "seo_desc_www-about-facts": "هر عدد این صفحه از سوابق خود ما آمده است. می‌توانید از این صفحه نقل کنید.",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "ضبط‌کننده ویدئو",
   "ws_wo_k_weighbridge": "باسکول",
   "ws_wo_lead": "یکی از این استانداردها را روی جعبه یا در دفترچه پیدا کنید.",
+  "ws_wo_model": "مدل",
   "ws_wo_models": "این فهرست نوع دستگاه‌ها را نشان می‌دهد. یک مدل پس از آزمایش واقعی افزوده می‌شود.",
   "ws_wo_nav": "با LynkOmni کار می‌کند",
   "ws_wo_partner": "از راه یک همکار دارای مجوز در کشور شما",

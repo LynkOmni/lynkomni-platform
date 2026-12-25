@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "c4f87e53f862374b687cf8b42642b0f01a7f826108f164e6a0a91fb9c857b999",
+ "source_sha256": "0aba1b554a9ce2f1c9412f34693008d32caab05e27d95d49e31ac010fc7daf42",
  "texts": {
   "acl_accounts_added": "{n} konton tillagda.",
   "acl_accounts_how": "Lägg till så många konton du behöver: skriv vart och ett på en rad, lägg till rader eller klistra in dem från ett kalkylark.",
@@ -6274,6 +6274,7 @@
   "mk_made": "{good} godkända och {scrap} kasserade av {of}",
   "mk_maker": "Tillverkare",
   "mk_missing": "Standardpris saknas ännu: {items}.",
+  "mk_model": "Modell",
   "mk_new": "Ny profil",
   "mk_new_bom": "Ny materiallista",
   "mk_new_order": "Ny tillverkningsorder",

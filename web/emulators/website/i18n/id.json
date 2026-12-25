@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "LynkOmni membantu Anda mengelola bisnis, uang, dan hidup Anda dari satu aplikasi, daring maupun luring. Dibuat oleh CruxOmni Group.",
   "seo_desc_www-about-facts": "Setiap angka di halaman ini berasal dari catatan kami sendiri. Anda boleh mengutip halaman ini.",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "Perekam video",
   "ws_wo_k_weighbridge": "Jembatan timbang",
   "ws_wo_lead": "Cari salah satu standar ini di kotak atau buku petunjuk.",
+  "ws_wo_model": "Model",
   "ws_wo_models": "Daftar ini menunjukkan jenis perangkat. Sebuah model ditambahkan setelah uji nyata.",
   "ws_wo_nav": "Cocok dengan LynkOmni",
   "ws_wo_partner": "Melalui mitra berizin di negara Anda",

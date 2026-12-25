@@ -68,3 +68,9 @@ test("the speed targets are met on practice hardware, with a crowded site (D41)"
   assert.ok(ms(() => h.find()) < T["find_first_device"]!); assert.ok(ms(() => h.add("S-300", "stock", "owner")) < T["pair"]!);
   assert.ok(ms(() => h.reading("S-3", { battery_percent: 40 })) < T["scan_to_screen"]!); assert.ok(ms(() => h.test("S-0", "owner")) < T["print_after_confirmed"]!); assert.ok(ms(() => { h.get("S-1")!.restarts = [vec.now, vec.now, vec.now]; h.hung("S-1"); }) < T["stand_in_switch"]!); assert.ok(ms(() => h.morning()) < T["app_ready"]!);
 });
+test("a checked model shows on Works with LynkOmni beside its kind, and nowhere else", async () => {
+  const { worksWithHtml } = await import("../src/site.js"); type P = Parameters<typeof worksWithHtml>;
+  const d = { products: [], hardware: [{ id: "scale", by: ["usb"], std: [], used: [] }, { id: "speaker", by: ["usb"], std: [], used: [] }] }, L = { t: (k: string) => k, lang: "en", icon: () => "", go: "" } as unknown as P[1];
+  const none = worksWithHtml(d as unknown as P[0], L); assert.ok(!none.includes("ws_wo_model<"));
+  const one = worksWithHtml({ ...d, models: [{ kind: "scale", name: "Acme S-2" }] } as unknown as P[0], L); assert.equal(one.split("ws_wo_model<").length, 2); assert.equal(one.split("Acme S-2").length, 2);
+});

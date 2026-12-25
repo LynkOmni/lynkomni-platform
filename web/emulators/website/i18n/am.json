@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "LynkOmni ንግድዎን፣ ገንዘብዎንና ሕይወትዎን ከአንድ መተግበሪያ፣ በመስመር ላይም ሆነ ከመስመር ውጭ እንዲያስተዳድሩ ይረዳዎታል። በCruxOmni Group የተሠራ።",
   "seo_desc_www-about-facts": "በዚህ ገጽ ላይ ያለ እያንዳንዱ ቁጥር ከራሳችን መዝገቦች የመጣ ነው። ይህን ገጽ መጥቀስ ይችላሉ።",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "ቪዲዮ መቅጃ",
   "ws_wo_k_weighbridge": "የጭነት መኪና ሚዛን",
   "ws_wo_lead": "ከእነዚህ ደረጃዎች አንዱን በሣጥኑ ወይም በመመሪያው ላይ ይፈልጉ።",
+  "ws_wo_model": "ሞዴል",
   "ws_wo_models": "ይህ ዝርዝር የመሣሪያ ዓይነቶችን ያሳያል። አንድ ሞዴል ከእውነተኛ ሙከራ በኋላ ይጨመራል።",
   "ws_wo_nav": "ከ LynkOmni ጋር ይሠራል",
   "ws_wo_partner": "በአገርዎ ባለ ፈቃድ ባለው አጋር በኩል",

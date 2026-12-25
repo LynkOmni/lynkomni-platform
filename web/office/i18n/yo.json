@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "c4f87e53f862374b687cf8b42642b0f01a7f826108f164e6a0a91fb9c857b999",
+ "source_sha256": "0aba1b554a9ce2f1c9412f34693008d32caab05e27d95d49e31ac010fc7daf42",
  "texts": {
   "acl_accounts_added": "A ti ṣàfikún àkáǹtì {n}.",
   "acl_accounts_how": "Ṣàfikún iye àkáǹtì tí o nílò: tẹ ọ̀kan sí ìlà kọ̀ọ̀kan, ṣàfikún ìlà, tàbí lẹ̀ wọ́n láti inú àtẹ ìwé ìṣirò.",
@@ -6274,6 +6274,7 @@
   "mk_made": "{good} dára, {scrap} sọnù nínú {of}",
   "mk_maker": "Olùṣe",
   "mk_missing": "Kò tíì ní iye owó àwòṣe: {items}.",
+  "mk_model": "Irú ẹ̀rọ",
   "mk_new": "Àpèjúwe tuntun",
   "mk_new_bom": "Àkójọ ohun èlò tuntun",
   "mk_new_order": "Àṣẹ ìṣelọ́pọ̀ tuntun",

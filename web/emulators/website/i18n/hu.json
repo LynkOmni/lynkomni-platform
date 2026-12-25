@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "A LynkOmni segít vállalkozása, pénze és élete intézésében, mindezt egyetlen alkalmazásban, online vagy offline. A CruxOmni Group terméke.",
   "seo_desc_www-about-facts": "Az oldal minden számadata a saját nyilvántartásainkból származik. Az oldal szabadon idézhető.",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "Videórögzítő",
   "ws_wo_k_weighbridge": "Hídmérleg",
   "ws_wo_lead": "Keresse ezen szabványok egyikét a dobozon vagy a kézikönyvben.",
+  "ws_wo_model": "Modell",
   "ws_wo_models": "A lista eszközfajtákat mutat. Egy modell valódi teszt után kerül be.",
   "ws_wo_nav": "Működik a LynkOmni rendszerrel",
   "ws_wo_partner": "Engedéllyel rendelkező helyi partneren át",

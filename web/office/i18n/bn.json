@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "c4f87e53f862374b687cf8b42642b0f01a7f826108f164e6a0a91fb9c857b999",
+ "source_sha256": "0aba1b554a9ce2f1c9412f34693008d32caab05e27d95d49e31ac010fc7daf42",
  "texts": {
   "acl_accounts_added": "{n}টি অ্যাকাউন্ট যোগ হয়েছে।",
   "acl_accounts_how": "যত অ্যাকাউন্ট দরকার যোগ করুন: প্রতিটি এক সারিতে লিখুন, সারি যোগ করুন, বা স্প্রেডশিট থেকে পেস্ট করুন।",
@@ -6274,6 +6274,7 @@
   "mk_made": "{of}টির মধ্যে {good}টি ভালো ও {scrap}টি বাতিল",
   "mk_maker": "নির্মাতা",
   "mk_missing": "এখনও মানক দাম নেই: {items}।",
+  "mk_model": "মডেল",
   "mk_new": "নতুন প্রোফাইল",
   "mk_new_bom": "নতুন উপকরণ তালিকা",
   "mk_new_order": "নতুন উৎপাদন আদেশ",

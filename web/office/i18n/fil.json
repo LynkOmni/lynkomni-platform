@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "c4f87e53f862374b687cf8b42642b0f01a7f826108f164e6a0a91fb9c857b999",
+ "source_sha256": "0aba1b554a9ce2f1c9412f34693008d32caab05e27d95d49e31ac010fc7daf42",
  "texts": {
   "acl_accounts_added": "{n} account ang naidagdag.",
   "acl_accounts_how": "Magdagdag ng kahit ilang account na kailangan mo: i-type ang isa bawat hilera, magdagdag ng hilera, o i-paste mula sa spreadsheet.",
@@ -6274,6 +6274,7 @@
   "mk_made": "{good} mabuti at {scrap} itinapon sa {of}",
   "mk_maker": "Gumawa",
   "mk_missing": "Wala pang standard na presyo: {items}.",
+  "mk_model": "Modelo",
   "mk_new": "Bagong profile",
   "mk_new_bom": "Bagong listahan ng materyales",
   "mk_new_order": "Bagong order sa produksyon",

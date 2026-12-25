@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "c4f87e53f862374b687cf8b42642b0f01a7f826108f164e6a0a91fb9c857b999",
+ "source_sha256": "0aba1b554a9ce2f1c9412f34693008d32caab05e27d95d49e31ac010fc7daf42",
  "texts": {
   "acl_accounts_added": "{n} 件の勘定科目を追加しました。",
   "acl_accounts_how": "必要なだけ勘定科目を追加できます。1行に1つ入力するか、行を追加するか、表計算ソフトから貼り付けてください。",
@@ -6274,6 +6274,7 @@
   "mk_made": "{of}個のうち良品{good}個、廃棄{scrap}個",
   "mk_maker": "メーカー",
   "mk_missing": "標準価格がまだありません: {items}。",
+  "mk_model": "機種",
   "mk_new": "新しいプロファイル",
   "mk_new_bom": "新しい部品表",
   "mk_new_order": "新しい製造指図",

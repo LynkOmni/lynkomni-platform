@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "LynkOmni yana taimaka maka gudanar da kasuwancinka, kuɗinka da rayuwarka, duka daga manhaja ɗaya, a intanet ko babu. CruxOmni Group ne ke ƙera shi.",
   "seo_desc_www-about-facts": "Kowace lamba a wannan shafi ta fito ne daga bayananmu. Za ku iya kawo maganar wannan shafi.",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "Na'urar ɗaukar bidiyo",
   "ws_wo_k_weighbridge": "Ma'aunin manyan motoci",
   "ws_wo_lead": "Nemi ɗaya daga cikin waɗannan ƙa'idoji a kwali ko littafin jagora.",
+  "ws_wo_model": "Samfuri",
   "ws_wo_models": "Wannan jerin yana nuna nau'ikan kayan aiki. Ana ƙara samfuri bayan gwaji na gaske.",
   "ws_wo_nav": "Yana aiki da LynkOmni",
   "ws_wo_partner": "Ta abokin hulɗa mai lasisi a ƙasarka",

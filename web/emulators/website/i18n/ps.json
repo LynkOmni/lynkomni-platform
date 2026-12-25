@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "LynkOmni له تاسو سره مرسته کوي چې خپله سوداګري، پیسې او ژوند له یوه اپلیکیشن څخه اداره کړئ، آنلاین وي که آفلاین. د CruxOmni Group جوړ کړی.",
   "seo_desc_www-about-facts": "د دې پاڼې هر شمېر زموږ له خپلو ثبتونو راځي. تاسو د دې پاڼې حواله ورکولی شئ.",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "ویډیو ثبتوونکی",
   "ws_wo_k_weighbridge": "د لاریو تله",
   "ws_wo_lead": "په بکس یا لارښود کې له دې معیارونو یو ولټوئ.",
+  "ws_wo_model": "ماډل",
   "ws_wo_models": "دا لړلیک د وسایلو ډولونه ښيي. یو ماډل له رښتینې ازموینې وروسته زیاتېږي.",
   "ws_wo_nav": "له LynkOmni سره کار کوي",
   "ws_wo_partner": "ستاسو په هېواد کې د جواز لرونکي ملګري له لارې",

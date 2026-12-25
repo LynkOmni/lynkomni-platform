@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "LynkOmni 幫您用一個應用管理生意、資金和生活，無論線上還是離線。由 CruxOmni Group 打造。",
   "seo_desc_www-about-facts": "本頁的每個數字都來自我們自己的記錄。您可以引用本頁。",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "錄影機",
   "ws_wo_k_weighbridge": "地磅",
   "ws_wo_lead": "請在包裝盒或說明書上查詢以下任一標準。",
+  "ws_wo_model": "型號",
   "ws_wo_models": "此列表顯示硬體種類。型號經過真實測試後才會加入。",
   "ws_wo_nav": "適用於 LynkOmni",
   "ws_wo_partner": "透過您所在國家的持牌合作伙伴",

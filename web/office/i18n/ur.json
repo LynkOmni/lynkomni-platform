@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "c4f87e53f862374b687cf8b42642b0f01a7f826108f164e6a0a91fb9c857b999",
+ "source_sha256": "0aba1b554a9ce2f1c9412f34693008d32caab05e27d95d49e31ac010fc7daf42",
  "texts": {
   "acl_accounts_added": "{n} اکاؤنٹ شامل ہو گئے۔",
   "acl_accounts_how": "جتنے اکاؤنٹ چاہییں شامل کریں: ہر ایک کو ایک قطار میں لکھیں، قطاریں شامل کریں، یا اسپریڈشیٹ سے چسپاں کریں۔",
@@ -6274,6 +6274,7 @@
   "mk_made": "{of} میں سے {good} درست اور {scrap} ضائع",
   "mk_maker": "بنانے والا",
   "mk_missing": "ابھی معیاری قیمت نہیں: {items}۔",
+  "mk_model": "ماڈل",
   "mk_new": "نیا پروفائل",
   "mk_new_bom": "مواد کی نئی فہرست",
   "mk_new_order": "نیا پیداواری آرڈر",

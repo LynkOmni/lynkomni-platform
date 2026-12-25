@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "LynkOmni는 하나의 앱으로 사업, 돈, 생활을 온라인이든 오프라인이든 관리하도록 돕습니다. CruxOmni Group이 만듭니다.",
   "seo_desc_www-about-facts": "이 페이지의 모든 숫자는 저희 기록에서 나옵니다. 이 페이지를 인용하셔도 됩니다.",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "영상 녹화기",
   "ws_wo_k_weighbridge": "트럭 저울",
   "ws_wo_lead": "상자나 설명서에서 다음 표준 중 하나를 찾으세요.",
+  "ws_wo_model": "모델",
   "ws_wo_models": "이 목록은 기기의 종류를 보여 줍니다. 모델은 실제로 시험한 뒤에 추가됩니다.",
   "ws_wo_nav": "LynkOmni와 함께 작동",
   "ws_wo_partner": "해당 국가의 허가받은 파트너를 통해",

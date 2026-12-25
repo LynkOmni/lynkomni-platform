@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "c4f87e53f862374b687cf8b42642b0f01a7f826108f164e6a0a91fb9c857b999",
+ "source_sha256": "0aba1b554a9ce2f1c9412f34693008d32caab05e27d95d49e31ac010fc7daf42",
  "texts": {
   "acl_accounts_added": "An ƙara asusu {n}.",
   "acl_accounts_how": "Ƙara asusu gwargwadon yadda kake buƙata: rubuta ɗaya a kowane layi, ƙara layuka, ko liƙa su daga maƙunsar bayanai.",
@@ -6274,6 +6274,7 @@
   "mk_made": "{good} masu kyau da {scrap} da aka zubar cikin {of}",
   "mk_maker": "Mai ƙera",
   "mk_missing": "Babu daidaitaccen farashi tukuna: {items}.",
+  "mk_model": "Samfuri",
   "mk_new": "Sabon bayani",
   "mk_new_bom": "Sabon jerin kayan aiki",
   "mk_new_order": "Sabon umarnin samarwa",

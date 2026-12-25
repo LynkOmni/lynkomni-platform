@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "c4f87e53f862374b687cf8b42642b0f01a7f826108f164e6a0a91fb9c857b999",
+ "source_sha256": "0aba1b554a9ce2f1c9412f34693008d32caab05e27d95d49e31ac010fc7daf42",
  "texts": {
   "acl_accounts_added": "{n} számla hozzáadva.",
   "acl_accounts_how": "Adjon hozzá annyi számlát, amennyi kell: mindegyiket írja külön sorba, adjon hozzá sorokat, vagy illessze be őket táblázatkezelőből.",
@@ -6274,6 +6274,7 @@
   "mk_made": "{good} jó és {scrap} selejt, összesen {of}",
   "mk_maker": "Gyártó",
   "mk_missing": "Még nincs normál ár: {items}.",
+  "mk_model": "Modell",
   "mk_new": "Új profil",
   "mk_new_bom": "Új anyagjegyzék",
   "mk_new_order": "Új gyártási megrendelés",

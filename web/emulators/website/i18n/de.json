@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "LynkOmni hilft Ihnen, Ihr Geschäft, Ihr Geld und Ihr Leben zu führen, alles in einer App, online oder offline. Von CruxOmni Group.",
   "seo_desc_www-about-facts": "Jede Zahl auf dieser Seite stammt aus unseren eigenen Aufzeichnungen. Sie dürfen diese Seite zitieren.",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "Videorekorder",
   "ws_wo_k_weighbridge": "Fahrzeugwaage",
   "ws_wo_lead": "Suchen Sie einen dieser Standards auf der Packung oder im Handbuch.",
+  "ws_wo_model": "Modell",
   "ws_wo_models": "Diese Liste zeigt Arten von Geräten. Ein Modell kommt nach einem echten Test dazu.",
   "ws_wo_nav": "Funktioniert mit LynkOmni",
   "ws_wo_partner": "Über einen zugelassenen Partner in Ihrem Land",

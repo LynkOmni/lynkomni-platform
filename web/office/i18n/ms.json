@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "c4f87e53f862374b687cf8b42642b0f01a7f826108f164e6a0a91fb9c857b999",
+ "source_sha256": "0aba1b554a9ce2f1c9412f34693008d32caab05e27d95d49e31ac010fc7daf42",
  "texts": {
   "acl_accounts_added": "{n} akaun ditambah.",
   "acl_accounts_how": "Tambah seberapa banyak akaun yang anda perlukan: taip satu bagi setiap baris, tambah baris, atau tampal dari hamparan.",
@@ -6274,6 +6274,7 @@
   "mk_made": "{good} baik dan {scrap} dibuang daripada {of}",
   "mk_maker": "Pengeluar",
   "mk_missing": "Belum ada harga standard: {items}.",
+  "mk_model": "Model",
   "mk_new": "Profil baharu",
   "mk_new_bom": "Senarai bahan baharu",
   "mk_new_order": "Pesanan pengeluaran baharu",

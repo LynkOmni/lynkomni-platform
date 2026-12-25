@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "LynkOmni te ajută să îți conduci afacerea, banii și viața, totul dintr-o singură aplicație, online sau offline. Creat de CruxOmni Group.",
   "seo_desc_www-about-facts": "Fiecare cifră de pe această pagină provine din propriile noastre registre. Puteți cita această pagină.",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "Recorder video",
   "ws_wo_k_weighbridge": "Cântar de camioane",
   "ws_wo_lead": "Căutați unul dintre aceste standarde pe cutie sau în manual.",
+  "ws_wo_model": "Model",
   "ws_wo_models": "Lista arată tipuri de echipamente. Un model este adăugat după un test real.",
   "ws_wo_nav": "Funcționează cu LynkOmni",
   "ws_wo_partner": "Printr-un partener autorizat din țara dvs.",

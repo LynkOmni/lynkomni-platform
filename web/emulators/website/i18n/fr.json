@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "LynkOmni vous aide à gérer votre entreprise, votre argent et votre vie, depuis une seule application, en ligne ou hors ligne. Créé par CruxOmni Group.",
   "seo_desc_www-about-facts": "Chaque chiffre de cette page vient de nos propres registres. Vous pouvez citer cette page.",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "Enregistreur vidéo",
   "ws_wo_k_weighbridge": "Pont-bascule",
   "ws_wo_lead": "Cherchez l'une de ces normes sur la boîte ou dans le manuel.",
+  "ws_wo_model": "Modèle",
   "ws_wo_models": "Cette liste montre des types de matériel. Un modèle est ajouté après un vrai test.",
   "ws_wo_nav": "Compatible avec LynkOmni",
   "ws_wo_partner": "Par un partenaire agréé dans votre pays",

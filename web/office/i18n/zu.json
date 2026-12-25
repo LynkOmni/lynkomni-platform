@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "c4f87e53f862374b687cf8b42642b0f01a7f826108f164e6a0a91fb9c857b999",
+ "source_sha256": "0aba1b554a9ce2f1c9412f34693008d32caab05e27d95d49e31ac010fc7daf42",
  "texts": {
   "acl_accounts_added": "Kungezwe ama-akhawunti angu-{n}.",
   "acl_accounts_how": "Engeza ama-akhawunti amaningi ngendlela odinga ngayo: thayipha eyodwa emgqeni ngamunye, engeza imigqa, noma uwanamathisele kusuka kusipredishithi.",
@@ -6274,6 +6274,7 @@
   "mk_made": "{good} amahle no-{scrap} alahliwe kwangu-{of}",
   "mk_maker": "Umenzi",
   "mk_missing": "Alikho inani elimisiwe okwamanje: {items}.",
+  "mk_model": "Imodeli",
   "mk_new": "Iphrofayela entsha",
   "mk_new_bom": "Uhlu olusha lwezinto zokwakha",
   "mk_new_order": "I-oda elisha lokukhiqiza",

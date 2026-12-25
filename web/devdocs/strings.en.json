@@ -144,5 +144,17 @@
  "dc_kit_3": "Without internet, put a change in the outbox. It is sent later, in order and only once.",
  "dc_kit_4": "Use a kit on a server or a till, never in a page or app your customers have in their hands. The key is a secret.",
  "dc_col_file": "File",
- "dc_col_needs": "Needs"
+ "dc_col_needs": "Needs",
+ "dc_dev_1": "A device that takes payments, opens doors or controls power cannot have a profile.",
+ "dc_dev_2": "LynkOmni checks and signs every profile. After any change, it is tested and checked again.",
+ "dc_g_devices": "Device profiles",
+ "dc_c_rule_dev_devices": "Describe a device you make or sell, test it here, then send it to be checked. After that, every business uses it with no setup.",
+ "dc_c_mk_kind": "Kind of device",
+ "dc_c_mk_standard": "The open standard it uses",
+ "dc_c_mk_ways": "How it connects",
+ "dc_c_mk_c_form": "Everything is filled in",
+ "dc_c_mk_c_standard": "The standard fits the device",
+ "dc_c_mk_c_samples": "Every sample gives the right weight",
+ "dc_c_mk_c_safe": "Nothing in it opens, pays or is a program",
+ "dc_c_mk_c_free": "No other profile has this model"
 }

@@ -197,6 +197,24 @@
    ]
   },
   {
+   "id": "devices",
+   "lines": [
+    {"kind": "line", "id": "dc_c_rule_dev_devices"},
+    {"kind": "table", "id": "devices"},
+    {"kind": "json", "id": "device"},
+    {"kind": "step", "id": "dc_c_mk_c_form"},
+    {"kind": "step", "id": "dc_c_mk_c_standard"},
+    {"kind": "step", "id": "dc_c_mk_c_samples"},
+    {"kind": "step", "id": "dc_c_mk_c_safe"},
+    {"kind": "step", "id": "dc_c_mk_c_free"},
+    {"kind": "line", "id": "dc_dev_1"},
+    {"kind": "line", "id": "dc_dev_2"}
+   ],
+   "see": [
+    "practice"
+   ]
+  },
+  {
    "id": "show",
    "lines": [
     {"kind": "line", "id": "dc_c_rule_hub_show"},

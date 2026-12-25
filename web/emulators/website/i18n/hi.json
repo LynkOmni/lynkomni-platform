@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "LynkOmni आपको अपना व्यवसाय, पैसा और ज़िंदगी एक ही ऐप से चलाने में मदद करता है, ऑनलाइन हो या ऑफ़लाइन। CruxOmni Group का बनाया।",
   "seo_desc_www-about-facts": "इस पेज का हर आँकड़ा हमारे अपने रिकॉर्ड से आता है। आप इस पेज का हवाला दे सकते हैं।",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "वीडियो रिकॉर्डर",
   "ws_wo_k_weighbridge": "ट्रक का काँटा",
   "ws_wo_lead": "डिब्बे या पुस्तिका पर इनमें से कोई मानक देखें।",
+  "ws_wo_model": "मॉडल",
   "ws_wo_models": "यह सूची उपकरणों के प्रकार दिखाती है। कोई मॉडल असली जाँच के बाद जुड़ता है।",
   "ws_wo_nav": "LynkOmni के साथ काम करता है",
   "ws_wo_partner": "आपके देश के लाइसेंस वाले साझेदार के ज़रिए",

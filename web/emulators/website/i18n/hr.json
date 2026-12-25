@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "LynkOmni vam pomaže voditi posao, novac i život, sve iz jedne aplikacije, na mreži ili izvan nje. Izrađuje ga CruxOmni Group.",
   "seo_desc_www-about-facts": "Svaka brojka na ovoj stranici dolazi iz naših vlastitih evidencija. Ovu stranicu smijete citirati.",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "Videosnimač",
   "ws_wo_k_weighbridge": "Kolna vaga",
   "ws_wo_lead": "Potražite jedan od ovih standarda na kutiji ili u priručniku.",
+  "ws_wo_model": "Model",
   "ws_wo_models": "Popis prikazuje vrste opreme. Model se dodaje nakon stvarnog testa.",
   "ws_wo_nav": "Radi s LynkOmni",
   "ws_wo_partner": "Putem ovlaštenog partnera u vašoj zemlji",

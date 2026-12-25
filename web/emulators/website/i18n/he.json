@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "LynkOmni עוזר לכם לנהל את העסק, את הכסף ואת החיים, הכול מאפליקציה אחת, עם חיבור או בלעדיו. מבית CruxOmni Group.",
   "seo_desc_www-about-facts": "כל מספר בדף הזה מגיע מהרשומות שלנו. מותר לצטט את הדף הזה.",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "מקליט וידאו",
   "ws_wo_k_weighbridge": "מאזני משאיות",
   "ws_wo_lead": "חפשו אחד מהתקנים האלה על הקופסה או במדריך.",
+  "ws_wo_model": "דגם",
   "ws_wo_models": "הרשימה מציגה סוגי ציוד. דגם נוסף לאחר בדיקה אמיתית.",
   "ws_wo_nav": "עובד עם LynkOmni",
   "ws_wo_partner": "דרך שותף מורשה במדינה שלך",

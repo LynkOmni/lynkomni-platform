@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "LynkOmniqa yanapasunki qhatuyniykita, qullqiykita, kawsayniykitapas kamachinaykipaq, llapanta huk aplicaciónllamanta, internetwan mana kaptinpas. CruxOmni Groupmi ruwan.",
   "seo_desc_www-about-facts": "Kay p'anqapi llapan yupayqa kikiykup qillqasqaykumantam hamun. Kay p'anqata willakuyta atinki.",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "Video waqaychaq",
   "ws_wo_k_weighbridge": "Camión pesana",
   "ws_wo_lead": "Kay kamachiykunamanta hukninta cajapi icha qillqapi maskhay.",
+  "ws_wo_model": "Modelo",
   "ws_wo_models": "Kay listaqa imaymana herramientakunata rikuchin. Huk modelo chiqap pruebamanta qhipa yapakun.",
   "ws_wo_nav": "LynkOmni nisqawan llamk'an",
   "ws_wo_partner": "Suyuykipi permisoyuq masiwan",

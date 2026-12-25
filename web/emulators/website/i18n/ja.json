@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "LynkOmni は、ビジネス、お金、暮らしを 1 つのアプリで管理できるよう支えます。オンラインでもオフラインでも使えます。CruxOmni Group が開発。",
   "seo_desc_www-about-facts": "このページの数字はすべて当社の記録に基づいています。このページは引用できます。",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "録画機",
   "ws_wo_k_weighbridge": "トラック用はかり",
   "ws_wo_lead": "箱や説明書で、次の規格のどれかを探してください。",
+  "ws_wo_model": "機種",
   "ws_wo_models": "この一覧は機器の種類を示します。機種は実際に試したあとで追加します。",
   "ws_wo_nav": "LynkOmniで使える",
   "ws_wo_partner": "お住まいの国の認可パートナーを通じて",

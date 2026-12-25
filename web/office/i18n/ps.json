@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "c4f87e53f862374b687cf8b42642b0f01a7f826108f164e6a0a91fb9c857b999",
+ "source_sha256": "0aba1b554a9ce2f1c9412f34693008d32caab05e27d95d49e31ac010fc7daf42",
  "texts": {
   "acl_accounts_added": "{n} حسابونه ورزیات شول.",
   "acl_accounts_how": "څومره حسابونه چې اړتیا لرئ ورزیات کړئ: هر یو په یوه کرښه کې ولیکئ، کرښې ورزیاتې کړئ، یا یې له سپریډشیټ څخه پېست کړئ.",
@@ -6274,6 +6274,7 @@
   "mk_made": "له {of} څخه {good} سم او {scrap} ضایع",
   "mk_maker": "جوړونکی",
   "mk_missing": "لا معیاري بیه نه لري: {items}.",
+  "mk_model": "ماډل",
   "mk_new": "نوې پېژندپاڼه",
   "mk_new_bom": "د موادو نوی لېست",
   "mk_new_order": "د تولید نوی امر",

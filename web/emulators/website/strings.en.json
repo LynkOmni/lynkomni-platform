@@ -1219,5 +1219,6 @@
  "ws_mv_roads": "Main roads and large towns",
  "ws_mv_traffic": "Live traffic",
  "seo_title_www-map-coverage": "What the map covers",
- "seo_desc_www-map-coverage": "See what is ready in your country."
+ "seo_desc_www-map-coverage": "See what is ready in your country.",
+ "ws_wo_model": "Model"
 }

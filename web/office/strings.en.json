@@ -9451,5 +9451,6 @@
  "mk_way_device_print": "This device's own printing",
  "mk_way_network": "Wi-Fi or wired network",
  "mk_way_serial": "Serial cable with a USB adapter",
- "mk_way_usb": "USB cable"
+ "mk_way_usb": "USB cable",
+ "mk_model": "Model"
 }

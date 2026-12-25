@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "LynkOmni hjelper deg å drive bedriften din, styre pengene dine og livet ditt, alt i én app, på nett eller uten nett. Fra CruxOmni Group.",
   "seo_desc_www-about-facts": "Hvert tall på denne siden kommer fra våre egne registre. Du kan gjerne sitere siden.",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "Videoopptaker",
   "ws_wo_k_weighbridge": "Kjøretøyvekt",
   "ws_wo_lead": "Se etter en av disse standardene på esken eller i manualen.",
+  "ws_wo_model": "Modell",
   "ws_wo_models": "Listen viser typer utstyr. En modell legges til etter en ekte test.",
   "ws_wo_nav": "Fungerer med LynkOmni",
   "ws_wo_partner": "Gjennom en lisensiert partner i landet ditt",

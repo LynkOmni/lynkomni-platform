@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "c4f87e53f862374b687cf8b42642b0f01a7f826108f164e6a0a91fb9c857b999",
+ "source_sha256": "0aba1b554a9ce2f1c9412f34693008d32caab05e27d95d49e31ac010fc7daf42",
  "texts": {
   "acl_accounts_added": "Додато конта: {n}.",
   "acl_accounts_how": "Додајте колико год конта вам треба: унесите свако у ред, додајте редове или их налепите из табеле.",
@@ -6274,6 +6274,7 @@
   "mk_made": "{good} добрих и {scrap} отписаних од {of}",
   "mk_maker": "Произвођач",
   "mk_missing": "Још нема стандардне цене: {items}.",
+  "mk_model": "Модел",
   "mk_new": "Нови профил",
   "mk_new_bom": "Нова саставница",
   "mk_new_order": "Нови производни налог",

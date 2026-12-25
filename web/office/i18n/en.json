@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "c4f87e53f862374b687cf8b42642b0f01a7f826108f164e6a0a91fb9c857b999",
+ "source_sha256": "0aba1b554a9ce2f1c9412f34693008d32caab05e27d95d49e31ac010fc7daf42",
  "texts": {
   "acl_accounts_added": "{n} accounts added.",
   "acl_accounts_how": "Add as many accounts as you need: type each one in a row, add rows, or paste them from a spreadsheet.",
@@ -6274,6 +6274,7 @@
   "mk_made": "{good} good and {scrap} scrapped of {of}",
   "mk_maker": "Maker",
   "mk_missing": "No standard price yet: {items}.",
+  "mk_model": "Model",
   "mk_new": "New profile",
   "mk_new_bom": "New bill of materials",
   "mk_new_order": "New production order",

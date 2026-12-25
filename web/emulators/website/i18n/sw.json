@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "LynkOmni inakusaidia kuendesha biashara yako, pesa zako na maisha yako, yote kutoka programu moja, mtandaoni au nje ya mtandao. Imetengenezwa na CruxOmni Group.",
   "seo_desc_www-about-facts": "Kila takwimu kwenye ukurasa huu inatoka katika kumbukumbu zetu wenyewe. Unaweza kunukuu ukurasa huu.",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "Kinasa video",
   "ws_wo_k_weighbridge": "Mizani ya malori",
   "ws_wo_lead": "Tafuta mojawapo ya viwango hivi kwenye boksi au kitabu cha maelekezo.",
+  "ws_wo_model": "Modeli",
   "ws_wo_models": "Orodha hii inaonyesha aina za vifaa. Modeli huongezwa baada ya jaribio la kweli.",
   "ws_wo_nav": "Inafanya kazi na LynkOmni",
   "ws_wo_partner": "Kupitia mshirika mwenye leseni nchini mwako",

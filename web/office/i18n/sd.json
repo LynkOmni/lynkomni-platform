@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "c4f87e53f862374b687cf8b42642b0f01a7f826108f164e6a0a91fb9c857b999",
+ "source_sha256": "0aba1b554a9ce2f1c9412f34693008d32caab05e27d95d49e31ac010fc7daf42",
  "texts": {
   "acl_accounts_added": "{n} کاتا شامل ٿيا.",
   "acl_accounts_how": "جيترا کاتا گهرجن شامل ڪريو: هر هڪ کي هڪ قطار ۾ لکو، قطارون شامل ڪريو، يا اسپريڊشيٽ مان پيسٽ ڪريو.",
@@ -6274,6 +6274,7 @@
   "mk_made": "{of} مان {good} صحيح ۽ {scrap} ضايع",
   "mk_maker": "ٺاهيندڙ",
   "mk_missing": "اڃا معياري قيمت ناهي: {items}.",
+  "mk_model": "ماڊل",
   "mk_new": "نئون پروفائل",
   "mk_new_bom": "سامان جي نئين فهرست",
   "mk_new_order": "پيداوار جو نئون آرڊر",

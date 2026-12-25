@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "LynkOmni توهان کي پنهنجو ڪاروبار، پئسا ۽ زندگي هڪ ئي ايپ مان هلائڻ ۾ مدد ڪري ٿو، آن لائن هجو يا آف لائن. CruxOmni Group جو ٺاهيل.",
   "seo_desc_www-about-facts": "هن صفحي جو هر انگ اسان جي پنهنجي رڪارڊ مان اچي ٿو. توهان هن صفحي جو حوالو ڏئي سگهو ٿا.",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "وڊيو رڪارڊر",
   "ws_wo_k_weighbridge": "ٽرڪن جو ڪانٽو",
   "ws_wo_lead": "دٻي تي يا ڪتابڙي ۾ انهن مان هڪ معيار ڳوليو.",
+  "ws_wo_model": "ماڊل",
   "ws_wo_models": "هيءَ لسٽ اوزارن جا قسم ڏيکاري ٿي. ڪو ماڊل حقيقي جانچ کان پوءِ شامل ٿئي ٿو.",
   "ws_wo_nav": "LynkOmni سان ڪم ڪري ٿو",
   "ws_wo_partner": "توهان جي ملڪ ۾ لائسنس يافته ڀائيوار ذريعي",

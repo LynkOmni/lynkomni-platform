@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "LynkOmni pomaga prowadzić firmę, finanse i życie, wszystko w jednej aplikacji, online lub offline. Tworzone przez CruxOmni Group.",
   "seo_desc_www-about-facts": "Każda liczba na tej stronie pochodzi z naszych własnych zapisów. Możesz cytować tę stronę.",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "Rejestrator wideo",
   "ws_wo_k_weighbridge": "Waga samochodowa",
   "ws_wo_lead": "Szukaj jednego z tych standardów na pudełku lub w instrukcji.",
+  "ws_wo_model": "Model",
   "ws_wo_models": "Ta lista pokazuje rodzaje sprzętu. Model dodajemy po prawdziwym teście.",
   "ws_wo_nav": "Działa z LynkOmni",
   "ws_wo_partner": "Przez licencjonowanego partnera w Twoim kraju",

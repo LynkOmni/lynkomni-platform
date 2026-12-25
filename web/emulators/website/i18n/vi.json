@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "8b7c9e923f73d026bd27b77c3b6224efc7390d4c57ca46cbfdb350256212c2b3",
  "texts": {
   "seo_desc_www-about": "LynkOmni giúp bạn điều hành công việc kinh doanh, tiền bạc và cuộc sống, tất cả trong một ứng dụng, trực tuyến hay ngoại tuyến. Do CruxOmni Group phát triển.",
   "seo_desc_www-about-facts": "Mỗi con số trên trang này đều lấy từ hồ sơ của chính chúng tôi. Bạn có thể trích dẫn trang này.",
@@ -1219,6 +1219,7 @@
   "ws_wo_k_video_recorder": "Đầu ghi hình",
   "ws_wo_k_weighbridge": "Trạm cân xe",
   "ws_wo_lead": "Hãy tìm một trong các chuẩn này trên hộp hoặc trong sách hướng dẫn.",
+  "ws_wo_model": "Mẫu máy",
   "ws_wo_models": "Danh sách này cho thấy các loại thiết bị. Một mẫu máy được thêm sau khi thử thật.",
   "ws_wo_nav": "Dùng được với LynkOmni",
   "ws_wo_partner": "Qua đối tác được cấp phép tại nước bạn",
