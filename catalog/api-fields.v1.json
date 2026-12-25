@@ -4,7 +4,8 @@
  "rule": "What each built permission gives and takes, so the documentation, the API description and the software kits say exactly what the service does. A test compares every real answer with this list: a field that is not here fails, and so does one that is missing. Types: text, whole (a whole number), money (whole, in the smallest unit), yesno, time (seconds, UTC), day (YYYY-MM-DD), list, object. A question mark means it can be empty. Nothing here is ever a name of a person, a contact, a PIN, pay, health or anyone's position; the places and corners of LynkMap are the business's own shop, gate or area, put there by it.",
  "gives": {
   "pos:sales.read": {"id": "text", "made_at": "time", "currency": "text", "total_minor": "money", "tax_minor": "money", "discount_minor": "money", "returned_minor": "money", "voided": "yesno", "lines": "list"},
-  "pos:catalog.read": {"id": "text", "name": "text", "unit": "text", "price_minor": "money", "currency": "text", "barcode": "text?", "sku": "text?", "tracks_stock": "yesno", "archived": "yesno", "changed_at": "time"},
+  "pos:catalog.read": {"id": "text", "name": "text", "unit": "text", "price_minor": "money", "currency": "text", "barcode": "text?", "sku": "text?", "tracks_stock": "yesno", "archived": "yesno", "waiting": "yesno", "changed_at": "time"},
+  "stock:holds.read": {"id": "text", "product": "text", "quantity_thousandths": "whole", "order": "text", "state": "text", "ends_at": "time"},
   "pos:shifts.read": {"id": "text", "currency": "text", "opened_at": "time?", "closed_at": "time?", "float_minor": "money?", "counted_minor": "money?", "expected_minor": "money?"},
   "stock:stock.read": {"id": "text", "quantity_thousandths": "whole", "below_nothing": "yesno", "changed_at": "time"},
   "invoicing:invoices.read": {"id": "text", "number": "text", "customer": "text", "state": "text", "currency": "text", "net_minor": "money", "tax_minor": "money", "total_minor": "money", "paid_minor": "money", "credited_minor": "money", "owed_minor": "money", "issued_at": "time", "due_at": "time"},
@@ -70,6 +71,8 @@
   "storefront:listings.write": {"name": "text", "category": "text", "price_minor": "money", "text": "text?", "ways": "list?", "unit": "text?", "product": "text?", "barcode": "text?", "on_hand_thousandths": "whole?"},
   "hr:staff.write": {"kind": "text", "start_day": "day", "name": "text", "role": "text?", "branch": "text?", "department": "text?"},
   "documents:documents.write": {"wanted": "text", "due_day": "day", "record_kind": "text?", "record": "text?"},
+  "pos:catalog.write": {"name": "text", "price_minor": "money", "unit": "text?", "barcode": "text?", "sku": "text?", "tracks_stock": "yesno?"},
+  "stock:holds.write": {"product": "text", "quantity_thousandths": "whole", "order": "text"},
   "queue:tickets.write": {"place": "text", "section": "text", "contact": "text", "language": "text?"},
   "voting:votes.write": {"kind": "text", "method": "text", "choices": "list"}
  },
@@ -85,6 +88,8 @@
   "chat:conversations.write": {"state": "text?", "tags": "list?", "group": "text?", "note": "text?"},
   "ops:records.write": {"version": "whole", "fields": "object?", "step": "text?"},
   "storefront:listings.write": {"name": "text?", "category": "text?", "price_minor": "money?", "text": "text?", "ways": "list?", "unit": "text?", "product": "text?", "barcode": "text?", "on_hand_thousandths": "whole?", "live": "yesno?"},
+  "pos:catalog.write": {"name": "text?", "price_minor": "money?", "unit": "text?", "barcode": "text?", "sku": "text?", "tracks_stock": "yesno?"},
+  "stock:holds.write": {"state": "text"},
   "documents:documents.write": {"state": "text"}
  },
  "answers": {
@@ -117,6 +122,8 @@
   "chat:messages.write kind": "service.v1.json inbox message_kinds",
   "chat:statuses.write status": "service.v1.json contact_centre statuses",
   "storefront:listings.write category": "market.v1.json categories",
+  "pos:catalog.write unit": ["piece", "kg", "g", "litre", "ml", "pack", "box", "other"],
+  "stock:holds.write state": ["released"],
   "hr:staff.write kind": "hr.v1.json workers",
   "documents:documents.write wanted": "files.v1.json kinds",
   "documents:documents.write record_kind": "files.v1.json record_kinds",
@@ -157,6 +164,10 @@
   "hr:staff.write": {"kind": "part_time", "start_day": "2027-02-01", "name": "Sample person", "role": "cashier"},
   "documents:documents.write": {"wanted": "contract", "due_day": "2027-02-01"},
   "documents:documents.write change": {"state": "closed"},
+  "pos:catalog.write": {"name": "Sample rice 1 kg", "price_minor": 1800, "unit": "pack"},
+  "pos:catalog.write change": {"price_minor": 1900},
+  "stock:holds.write": {"product": "sample-1", "quantity_thousandths": 2000, "order": "web-1001"},
+  "stock:holds.write change": {"state": "released"},
   "queue:tickets.write": {"place": "sample-12", "section": "GEN", "contact": "person@example.com"},
   "voting:votes.write": {"kind": "resolution", "method": "yes_no", "choices": ["Yes", "No"]}
  },

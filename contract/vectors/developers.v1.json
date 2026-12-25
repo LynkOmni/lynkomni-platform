@@ -170,7 +170,8 @@
   "crm:tracking.read": false,
   "crm:tracking.events": false,
   "stock:stock.read": false,
-  "stock:stock.hold": true,
+  "stock:holds.read": false,
+  "stock:holds.write": true,
   "stock:transfers.write": true,
   "stock:reorders.draft": true,
   "stock:tracking.read": false,
@@ -568,7 +569,8 @@
    "crm:tracking.read": null,
    "crm:tracking.events": null,
    "stock:stock.read": "stock.stock",
-   "stock:stock.hold": "stock.stock",
+   "stock:holds.read": "stock.holds",
+   "stock:holds.write": "stock.holds",
    "stock:transfers.write": "stock.transfers",
    "stock:reorders.draft": "stock.reorders",
    "stock:tracking.read": null,
@@ -3933,6 +3935,50 @@
    },
    {
     "args": [
+     "pos:catalog.write",
+     {
+      "name": "Sample rice 1 kg",
+      "price_minor": 1800,
+      "unit": "pack"
+     },
+     false
+    ],
+    "expect": []
+   },
+   {
+    "args": [
+     "pos:catalog.write",
+     {
+      "price_minor": 1900
+     },
+     true
+    ],
+    "expect": []
+   },
+   {
+    "args": [
+     "stock:holds.write",
+     {
+      "product": "sample-1",
+      "quantity_thousandths": 2000,
+      "order": "web-1001"
+     },
+     false
+    ],
+    "expect": []
+   },
+   {
+    "args": [
+     "stock:holds.write",
+     {
+      "state": "released"
+     },
+     true
+    ],
+    "expect": []
+   },
+   {
+    "args": [
      "queue:tickets.write",
      {
       "place": "sample-12",
@@ -4199,7 +4245,11 @@
      },
      false
     ],
-    "expect": null
+    "expect": [
+     "name is needed",
+     "price_minor is needed",
+     "a is not known here"
+    ]
    },
    {
     "args": [
@@ -4640,6 +4690,43 @@
     }
    },
    {
+    "scope": "pos:catalog.write",
+    "body": {
+     "name": "Sample rice 1 kg",
+     "price_minor": 1800,
+     "unit": "pack"
+    },
+    "answer": {
+     "id": "sample-33",
+     "name": "Sample rice 1 kg",
+     "unit": "pack",
+     "price_minor": 1800,
+     "currency": "KES",
+     "barcode": null,
+     "sku": null,
+     "tracks_stock": true,
+     "archived": false,
+     "waiting": false,
+     "changed_at": 1800000060
+    }
+   },
+   {
+    "scope": "stock:holds.write",
+    "body": {
+     "product": "sample-1",
+     "quantity_thousandths": 2000,
+     "order": "web-1001"
+    },
+    "answer": {
+     "id": "sample-34",
+     "product": "sample-1",
+     "quantity_thousandths": 2000,
+     "order": "web-1001",
+     "state": "held",
+     "ends_at": 1800000960
+    }
+   },
+   {
     "scope": "queue:tickets.write",
     "body": {
      "place": "sample-12",
@@ -4647,7 +4734,7 @@
      "contact": "person@example.com"
     },
     "answer": {
-     "id": "sample-33",
+     "id": "sample-35",
      "number": "",
      "section": "GEN",
      "state": "asked",
@@ -4667,7 +4754,7 @@
      ]
     },
     "answer": {
-     "id": "sample-34",
+     "id": "sample-36",
      "kind": "resolution",
      "state": "set_up"
     }
@@ -4700,7 +4787,7 @@
      "due_days": 7
     },
     "answer": {
-     "id": "sample-35",
+     "id": "sample-37",
      "number": "P3",
      "customer": "sample-4",
      "state": "issued",
@@ -4801,7 +4888,7 @@
      "kind": "donation"
     },
     "answer": {
-     "id": "sample-36",
+     "id": "sample-38",
      "kind": "donation",
      "currency": "KES",
      "total_minor": null,
@@ -4810,7 +4897,7 @@
      "made_at": 1800000060,
      "ends_at": 1802592060,
      "ref": null,
-     "url": "https://pay.lynkomni.com/link#practice-sample-36"
+     "url": "https://pay.lynkomni.com/link#practice-sample-38"
     }
    },
    {
@@ -4861,7 +4948,7 @@
      "currency": "KES"
     },
     "answer": {
-     "id": "sample-37",
+     "id": "sample-39",
      "kind": "delivery",
      "name": "Town centre",
      "points": [
@@ -5023,7 +5110,7 @@
      "currency": "KES"
     },
     "answer": {
-     "id": "sample-38",
+     "id": "sample-40",
      "kind": "delivery",
      "name": "Town centre",
      "points": [
@@ -5201,7 +5288,7 @@
      "currency": null
     },
     "answer": {
-     "id": "sample-39",
+     "id": "sample-41",
      "kind": "no_go",
      "name": "Town centre",
      "points": [
@@ -5317,7 +5404,7 @@
      "currency": "KES"
     },
     "answer": {
-     "id": "sample-40",
+     "id": "sample-42",
      "kind": "delivery",
      "name": "Town centre",
      "points": [
@@ -5370,7 +5457,7 @@
      "public": true
     },
     "answer": {
-     "id": "sample-41",
+     "id": "sample-43",
      "kind": "shop",
      "name": "Corner shop",
      "latitude_udeg": -1286389,
@@ -5406,7 +5493,7 @@
      "public": true
     },
     "answer": {
-     "id": "sample-42",
+     "id": "sample-44",
      "kind": "shop",
      "name": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
      "latitude_udeg": -1286389,
@@ -5422,12 +5509,12 @@
      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
     },
     "answer": {
-     "id": "sample-43",
+     "id": "sample-45",
      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
      "issuer": "@practice",
      "state": "valid",
      "made_at": 1800000060,
-     "code": "PRACTICE-sample-43"
+     "code": "PRACTICE-sample-45"
     }
    },
    {
@@ -5466,8 +5553,8 @@
      "weight_g": 5
     },
     "answer": {
-     "id": "sample-44",
-     "goods": "https://shop.lynkomni.com/track/practice-sample-44",
+     "id": "sample-46",
+     "goods": "https://shop.lynkomni.com/track/practice-sample-46",
      "state": "created",
      "check": "passed",
      "why": [],
@@ -5506,8 +5593,8 @@
      "cold_high_tenths": 80
     },
     "answer": {
-     "id": "sample-45",
-     "goods": "https://shop.lynkomni.com/track/practice-sample-45",
+     "id": "sample-47",
+     "goods": "https://shop.lynkomni.com/track/practice-sample-47",
      "state": "created",
      "check": "passed",
      "why": [],
@@ -5552,7 +5639,7 @@
      "barcode": "5901234123457"
     },
     "answer": {
-     "id": "sample-46",
+     "id": "sample-48",
      "name": "Sample coffee 250 g",
      "text": null,
      "category": "pantry",
@@ -5642,7 +5729,7 @@
      ]
     },
     "answer": {
-     "id": "sample-47",
+     "id": "sample-49",
      "name": "Sample coffee 250 g",
      "text": null,
      "category": "pantry",
@@ -5774,7 +5861,7 @@
      ]
     },
     "answer": {
-     "id": "sample-48",
+     "id": "sample-50",
      "kind": "resolution",
      "state": "set_up"
     }
@@ -5824,7 +5911,7 @@
      "language": "fr"
     },
     "answer": {
-     "id": "sample-49",
+     "id": "sample-51",
      "number": "",
      "section": "GEN",
      "state": "asked",
@@ -5832,6 +5919,223 @@
      "about_minutes": null,
      "counter": null
     }
+   },
+   {
+    "scope": "pos:catalog.write",
+    "body": {
+     "name": " ",
+     "price_minor": 1800,
+     "unit": "pack"
+    },
+    "refused": [
+     422,
+     "a product has a name of 1 to 120 characters"
+    ]
+   },
+   {
+    "scope": "pos:catalog.write",
+    "body": {
+     "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "price_minor": 1800,
+     "unit": "pack"
+    },
+    "refused": [
+     422,
+     "a product has a name of 1 to 120 characters"
+    ]
+   },
+   {
+    "scope": "pos:catalog.write",
+    "body": {
+     "name": "Sample rice 1 kg",
+     "price_minor": -1,
+     "unit": "pack"
+    },
+    "refused": [
+     422,
+     "a price is nothing or more"
+    ]
+   },
+   {
+    "scope": "pos:catalog.write",
+    "body": {
+     "name": "Sample rice 1 kg",
+     "price_minor": 1800,
+     "unit": "pack",
+     "barcode": "12"
+    },
+    "refused": [
+     422,
+     "a barcode has 4 to 32 letters, digits and dashes"
+    ]
+   },
+   {
+    "scope": "pos:catalog.write",
+    "body": {
+     "name": "Sample rice 1 kg",
+     "price_minor": 1800,
+     "unit": "pack",
+     "barcode": "é123"
+    },
+    "refused": [
+     422,
+     "a barcode has 4 to 32 letters, digits and dashes"
+    ]
+   },
+   {
+    "scope": "pos:catalog.write",
+    "body": {
+     "name": "Sample rice 1 kg",
+     "price_minor": 1800,
+     "unit": "pack",
+     "barcode": "5000-A"
+    },
+    "answer": {
+     "id": "sample-52",
+     "name": "Sample rice 1 kg",
+     "unit": "pack",
+     "price_minor": 1800,
+     "currency": "KES",
+     "barcode": "5000-A",
+     "sku": null,
+     "tracks_stock": true,
+     "archived": false,
+     "waiting": false,
+     "changed_at": 1800000060
+    }
+   },
+   {
+    "scope": "pos:catalog.write",
+    "body": {
+     "name": "Other",
+     "price_minor": 1800,
+     "unit": "pack",
+     "barcode": "5000-A"
+    },
+    "refused": [
+     422,
+     "another product has this barcode"
+    ]
+   },
+   {
+    "scope": "pos:catalog.write",
+    "body": {
+     "name": "Sample rice 1 kg",
+     "price_minor": 1800,
+     "unit": "pack",
+     "sku": "a b"
+    },
+    "refused": [
+     422,
+     "a sku has 1 to 32 letters, digits, dashes, dots and underscores"
+    ]
+   },
+   {
+    "scope": "pos:catalog.write",
+    "body": {
+     "name": "Sample rice 1 kg",
+     "price_minor": 1800,
+     "unit": "pack",
+     "sku": "A.1_b"
+    },
+    "answer": {
+     "id": "sample-53",
+     "name": "Sample rice 1 kg",
+     "unit": "pack",
+     "price_minor": 1800,
+     "currency": "KES",
+     "barcode": null,
+     "sku": "A.1_b",
+     "tracks_stock": true,
+     "archived": false,
+     "waiting": false,
+     "changed_at": 1800000060
+    }
+   },
+   {
+    "scope": "pos:catalog.write",
+    "body": {
+     "name": "Sample rice 1 kg",
+     "price_minor": 1800,
+     "unit": "barrel"
+    },
+    "answer": {
+     "id": "sample-54",
+     "name": "Sample rice 1 kg",
+     "unit": "barrel",
+     "price_minor": 1800,
+     "currency": "KES",
+     "barcode": null,
+     "sku": null,
+     "tracks_stock": true,
+     "archived": false,
+     "waiting": false,
+     "changed_at": 1800000060
+    }
+   },
+   {
+    "scope": "stock:holds.write",
+    "body": {
+     "product": "none",
+     "quantity_thousandths": 2000,
+     "order": "web-1001"
+    },
+    "refused": [
+     404,
+     "there is no such product"
+    ]
+   },
+   {
+    "scope": "stock:holds.write",
+    "body": {
+     "product": "sample-1",
+     "quantity_thousandths": 0,
+     "order": "web-1001"
+    },
+    "refused": [
+     422,
+     "a quantity is a positive whole number of thousandths"
+    ]
+   },
+   {
+    "scope": "stock:holds.write",
+    "body": {
+     "product": "sample-1",
+     "quantity_thousandths": 38001,
+     "order": "web-1001"
+    },
+    "refused": [
+     422,
+     "not enough is free: 38000 thousandths"
+    ]
+   },
+   {
+    "scope": "stock:holds.write",
+    "body": {
+     "product": "sample-1",
+     "quantity_thousandths": 38000,
+     "order": "web-1001"
+    },
+    "answer": {
+     "id": "sample-55",
+     "product": "sample-1",
+     "quantity_thousandths": 38000,
+     "order": "web-1001",
+     "state": "held",
+     "ends_at": 1800000960
+    }
+   },
+   {
+    "scope": "stock:holds.write",
+    "body": {
+     "product": "sample-1",
+     "quantity_thousandths": 1,
+     "order": "web-1001"
+    },
+    "refused": [
+     422,
+     "not enough is free: 0 thousandths"
+    ]
    },
    {
     "scope": "ops:records.write",
@@ -5844,7 +6148,7 @@
      }
     },
     "answer": {
-     "id": "sample-50",
+     "id": "sample-56",
      "app": "sample-11",
      "table": "jobs",
      "number": 2,
@@ -5926,6 +6230,7 @@
     "sku": null,
     "tracks_stock": true,
     "archived": false,
+    "waiting": false,
     "changed_at": 1800000000
    },
    {
@@ -5938,6 +6243,7 @@
     "sku": null,
     "tracks_stock": true,
     "archived": false,
+    "waiting": false,
     "changed_at": 1800000000
    },
    {
@@ -6316,6 +6622,27 @@
    },
    {
     "id": "sample-33",
+    "name": "Sample rice 1 kg",
+    "unit": "pack",
+    "price_minor": 1800,
+    "currency": "KES",
+    "barcode": null,
+    "sku": null,
+    "tracks_stock": true,
+    "archived": false,
+    "waiting": false,
+    "changed_at": 1800000060
+   },
+   {
+    "id": "sample-34",
+    "product": "sample-1",
+    "quantity_thousandths": 2000,
+    "order": "web-1001",
+    "state": "released",
+    "ends_at": 1800000960
+   },
+   {
+    "id": "sample-35",
     "number": "",
     "section": "GEN",
     "state": "asked",
@@ -6324,12 +6651,12 @@
     "counter": null
    },
    {
-    "id": "sample-34",
+    "id": "sample-36",
     "kind": "resolution",
     "state": "set_up"
    },
    {
-    "id": "sample-35",
+    "id": "sample-37",
     "number": "P3",
     "customer": "sample-4",
     "state": "overdue",
@@ -6344,7 +6671,7 @@
     "due_at": 1800604860
    },
    {
-    "id": "sample-36",
+    "id": "sample-38",
     "kind": "donation",
     "currency": "KES",
     "total_minor": null,
@@ -6355,61 +6682,61 @@
     "ref": null
    },
    {
-    "id": "sample-37",
-    "kind": "delivery",
-    "name": "Town centre",
-    "points": [
-     {
-      "latitude_udeg": 0,
-      "longitude_udeg": 0
-     },
-     {
-      "latitude_udeg": 0,
-      "longitude_udeg": 10
-     },
-     {
-      "latitude_udeg": 10,
-      "longitude_udeg": 10
-     },
-     {
-      "latitude_udeg": 10,
-      "longitude_udeg": 0
-     }
-    ],
-    "price_minor": 20000,
-    "currency": "KES",
-    "state": "on",
-    "version": 1
-   },
-   {
-    "id": "sample-38",
-    "kind": "delivery",
-    "name": "Town centre",
-    "points": [
-     {
-      "latitude_udeg": 0,
-      "longitude_udeg": 179999990
-     },
-     {
-      "latitude_udeg": 0,
-      "longitude_udeg": -179999990
-     },
-     {
-      "latitude_udeg": 10,
-      "longitude_udeg": -179999990
-     },
-     {
-      "latitude_udeg": 10,
-      "longitude_udeg": 179999990
-     }
-    ],
-    "price_minor": 20000,
-    "currency": "KES",
-    "state": "on",
-    "version": 1
-   },
-   {
     "id": "sample-39",
+    "kind": "delivery",
+    "name": "Town centre",
+    "points": [
+     {
+      "latitude_udeg": 0,
+      "longitude_udeg": 0
+     },
+     {
+      "latitude_udeg": 0,
+      "longitude_udeg": 10
+     },
+     {
+      "latitude_udeg": 10,
+      "longitude_udeg": 10
+     },
+     {
+      "latitude_udeg": 10,
+      "longitude_udeg": 0
+     }
+    ],
+    "price_minor": 20000,
+    "currency": "KES",
+    "state": "on",
+    "version": 1
+   },
+   {
+    "id": "sample-40",
+    "kind": "delivery",
+    "name": "Town centre",
+    "points": [
+     {
+      "latitude_udeg": 0,
+      "longitude_udeg": 179999990
+     },
+     {
+      "latitude_udeg": 0,
+      "longitude_udeg": -179999990
+     },
+     {
+      "latitude_udeg": 10,
+      "longitude_udeg": -179999990
+     },
+     {
+      "latitude_udeg": 10,
+      "longitude_udeg": 179999990
+     }
+    ],
+    "price_minor": 20000,
+    "currency": "KES",
+    "state": "on",
+    "version": 1
+   },
+   {
+    "id": "sample-41",
     "kind": "no_go",
     "name": "Town centre",
     "points": [
@@ -6436,7 +6763,7 @@
     "version": 1
    },
    {
-    "id": "sample-40",
+    "id": "sample-42",
     "kind": "delivery",
     "name": "Town centre",
     "points": [
@@ -6463,7 +6790,7 @@
     "version": 1
    },
    {
-    "id": "sample-41",
+    "id": "sample-43",
     "kind": "shop",
     "name": "Corner shop",
     "latitude_udeg": -1286389,
@@ -6473,7 +6800,7 @@
     "version": 1
    },
    {
-    "id": "sample-42",
+    "id": "sample-44",
     "kind": "shop",
     "name": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
     "latitude_udeg": -1286389,
@@ -6483,38 +6810,38 @@
     "version": 1
    },
    {
-    "id": "sample-43",
+    "id": "sample-45",
     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
     "issuer": "@practice",
     "state": "valid",
     "made_at": 1800000060
    },
    {
-    "id": "sample-44",
-    "goods": "https://shop.lynkomni.com/track/practice-sample-44",
-    "state": "created",
-    "check": "passed",
-    "why": [],
-    "lines": 1,
-    "holder": "@practice",
-    "known": [],
-    "record": {},
-    "changed_at": 1800000060
-   },
-   {
-    "id": "sample-45",
-    "goods": "https://shop.lynkomni.com/track/practice-sample-45",
-    "state": "created",
-    "check": "passed",
-    "why": [],
-    "lines": 1,
-    "holder": "@practice",
-    "known": [],
-    "record": {},
-    "changed_at": 1800000060
-   },
-   {
     "id": "sample-46",
+    "goods": "https://shop.lynkomni.com/track/practice-sample-46",
+    "state": "created",
+    "check": "passed",
+    "why": [],
+    "lines": 1,
+    "holder": "@practice",
+    "known": [],
+    "record": {},
+    "changed_at": 1800000060
+   },
+   {
+    "id": "sample-47",
+    "goods": "https://shop.lynkomni.com/track/practice-sample-47",
+    "state": "created",
+    "check": "passed",
+    "why": [],
+    "lines": 1,
+    "holder": "@practice",
+    "known": [],
+    "record": {},
+    "changed_at": 1800000060
+   },
+   {
+    "id": "sample-48",
     "name": "Sample coffee 250 g",
     "text": null,
     "category": "pantry",
@@ -6531,7 +6858,7 @@
     "on_hand_thousandths": 40000
    },
    {
-    "id": "sample-47",
+    "id": "sample-49",
     "name": "Sample coffee 250 g",
     "text": null,
     "category": "pantry",
@@ -6547,12 +6874,12 @@
     "on_hand_thousandths": 40000
    },
    {
-    "id": "sample-48",
+    "id": "sample-50",
     "kind": "resolution",
     "state": "set_up"
    },
    {
-    "id": "sample-49",
+    "id": "sample-51",
     "number": "",
     "section": "GEN",
     "state": "asked",
@@ -6561,7 +6888,54 @@
     "counter": null
    },
    {
-    "id": "sample-50",
+    "id": "sample-52",
+    "name": "Sample rice 1 kg",
+    "unit": "pack",
+    "price_minor": 1800,
+    "currency": "KES",
+    "barcode": "5000-A",
+    "sku": null,
+    "tracks_stock": true,
+    "archived": false,
+    "waiting": false,
+    "changed_at": 1800000060
+   },
+   {
+    "id": "sample-53",
+    "name": "Sample rice 1 kg",
+    "unit": "pack",
+    "price_minor": 1800,
+    "currency": "KES",
+    "barcode": null,
+    "sku": "A.1_b",
+    "tracks_stock": true,
+    "archived": false,
+    "waiting": false,
+    "changed_at": 1800000060
+   },
+   {
+    "id": "sample-54",
+    "name": "Sample rice 1 kg",
+    "unit": "barrel",
+    "price_minor": 1800,
+    "currency": "KES",
+    "barcode": null,
+    "sku": null,
+    "tracks_stock": true,
+    "archived": false,
+    "waiting": false,
+    "changed_at": 1800000060
+   },
+   {
+    "id": "sample-55",
+    "product": "sample-1",
+    "quantity_thousandths": 38000,
+    "order": "web-1001",
+    "state": "released",
+    "ends_at": 1800000960
+   },
+   {
+    "id": "sample-56",
     "app": "sample-11",
     "table": "jobs",
     "number": 2,
@@ -6693,20 +7067,40 @@
            "description": "The record's number."
           },
           "fields": {
-           "type": "object",
            "description": "Fields of the record. Whole numbers only: money in its smallest unit.",
-           "additionalProperties": {
-            "type": [
-             "string",
-             "integer",
-             "boolean",
-             "null",
-             "array",
-             "object"
-            ]
+           "type": "object",
+           "properties": {
+            "name": {
+             "type": "string"
+            },
+            "price_minor": {
+             "type": "integer"
+            },
+            "unit": {
+             "type": "string",
+             "enum": [
+              "piece",
+              "kg",
+              "g",
+              "litre",
+              "ml",
+              "pack",
+              "box",
+              "other"
+             ]
+            },
+            "barcode": {
+             "type": "string"
+            },
+            "sku": {
+             "type": "string"
+            },
+            "tracks_stock": {
+             "type": "boolean"
+            }
            },
-           "minProperties": 1,
-           "maxProperties": 40
+           "required": [],
+           "additionalProperties": false
           }
          },
          "required": [
@@ -6797,20 +7191,43 @@
          "type": "object",
          "properties": {
           "fields": {
-           "type": "object",
            "description": "Fields of the record. Whole numbers only: money in its smallest unit.",
-           "additionalProperties": {
-            "type": [
-             "string",
-             "integer",
-             "boolean",
-             "null",
-             "array",
-             "object"
-            ]
+           "type": "object",
+           "properties": {
+            "name": {
+             "type": "string"
+            },
+            "price_minor": {
+             "type": "integer"
+            },
+            "unit": {
+             "type": "string",
+             "enum": [
+              "piece",
+              "kg",
+              "g",
+              "litre",
+              "ml",
+              "pack",
+              "box",
+              "other"
+             ]
+            },
+            "barcode": {
+             "type": "string"
+            },
+            "sku": {
+             "type": "string"
+            },
+            "tracks_stock": {
+             "type": "boolean"
+            }
            },
-           "minProperties": 1,
-           "maxProperties": 40
+           "required": [
+            "name",
+            "price_minor"
+           ],
+           "additionalProperties": false
           }
          },
          "required": [
@@ -7310,20 +7727,40 @@
             "description": "The record's number."
            },
            "fields": {
-            "type": "object",
             "description": "Fields of the record. Whole numbers only: money in its smallest unit.",
-            "additionalProperties": {
-             "type": [
-              "string",
-              "integer",
-              "boolean",
-              "null",
-              "array",
-              "object"
-             ]
+            "type": "object",
+            "properties": {
+             "name": {
+              "type": "string"
+             },
+             "price_minor": {
+              "type": "integer"
+             },
+             "unit": {
+              "type": "string",
+              "enum": [
+               "piece",
+               "kg",
+               "g",
+               "litre",
+               "ml",
+               "pack",
+               "box",
+               "other"
+              ]
+             },
+             "barcode": {
+              "type": "string"
+             },
+             "sku": {
+              "type": "string"
+             },
+             "tracks_stock": {
+              "type": "boolean"
+             }
             },
-            "minProperties": 1,
-            "maxProperties": 40
+            "required": [],
+            "additionalProperties": false
            }
           },
           "required": [
@@ -7393,20 +7830,43 @@
           "type": "object",
           "properties": {
            "fields": {
-            "type": "object",
             "description": "Fields of the record. Whole numbers only: money in its smallest unit.",
-            "additionalProperties": {
-             "type": [
-              "string",
-              "integer",
-              "boolean",
-              "null",
-              "array",
-              "object"
-             ]
+            "type": "object",
+            "properties": {
+             "name": {
+              "type": "string"
+             },
+             "price_minor": {
+              "type": "integer"
+             },
+             "unit": {
+              "type": "string",
+              "enum": [
+               "piece",
+               "kg",
+               "g",
+               "litre",
+               "ml",
+               "pack",
+               "box",
+               "other"
+              ]
+             },
+             "barcode": {
+              "type": "string"
+             },
+             "sku": {
+              "type": "string"
+             },
+             "tracks_stock": {
+              "type": "boolean"
+             }
             },
-            "minProperties": 1,
-            "maxProperties": 40
+            "required": [
+             "name",
+             "price_minor"
+            ],
+            "additionalProperties": false
            }
           },
           "required": [
@@ -7604,20 +8064,40 @@
             "description": "The record's number."
            },
            "fields": {
-            "type": "object",
             "description": "Fields of the record. Whole numbers only: money in its smallest unit.",
-            "additionalProperties": {
-             "type": [
-              "string",
-              "integer",
-              "boolean",
-              "null",
-              "array",
-              "object"
-             ]
+            "type": "object",
+            "properties": {
+             "name": {
+              "type": "string"
+             },
+             "price_minor": {
+              "type": "integer"
+             },
+             "unit": {
+              "type": "string",
+              "enum": [
+               "piece",
+               "kg",
+               "g",
+               "litre",
+               "ml",
+               "pack",
+               "box",
+               "other"
+              ]
+             },
+             "barcode": {
+              "type": "string"
+             },
+             "sku": {
+              "type": "string"
+             },
+             "tracks_stock": {
+              "type": "boolean"
+             }
             },
-            "minProperties": 1,
-            "maxProperties": 40
+            "required": [],
+            "additionalProperties": false
            }
           },
           "required": [
@@ -7687,20 +8167,43 @@
           "type": "object",
           "properties": {
            "fields": {
-            "type": "object",
             "description": "Fields of the record. Whole numbers only: money in its smallest unit.",
-            "additionalProperties": {
-             "type": [
-              "string",
-              "integer",
-              "boolean",
-              "null",
-              "array",
-              "object"
-             ]
+            "type": "object",
+            "properties": {
+             "name": {
+              "type": "string"
+             },
+             "price_minor": {
+              "type": "integer"
+             },
+             "unit": {
+              "type": "string",
+              "enum": [
+               "piece",
+               "kg",
+               "g",
+               "litre",
+               "ml",
+               "pack",
+               "box",
+               "other"
+              ]
+             },
+             "barcode": {
+              "type": "string"
+             },
+             "sku": {
+              "type": "string"
+             },
+             "tracks_stock": {
+              "type": "boolean"
+             }
             },
-            "minProperties": 1,
-            "maxProperties": 40
+            "required": [
+             "name",
+             "price_minor"
+            ],
+            "additionalProperties": false
            }
           },
           "required": [
@@ -8866,38 +9369,26 @@
     "expect": [
      [
       {
-       "line": 1,
-       "ref": "a",
-       "scope": "pos:catalog.write",
-       "method": "POST",
-       "path": "/v1/pos/catalog",
-       "fields": {
-        "name": "Rice"
-       }
-      },
-      {
        "line": 4,
        "ref": "b",
        "scope": "pos:catalog.read",
        "method": "GET",
        "path": "/v1/pos/catalog/sample-1",
        "fields": null
-      },
-      {
-       "line": 5,
-       "ref": "c",
-       "scope": "pos:catalog.write",
-       "method": "PATCH",
-       "path": "/v1/pos/catalog/sample-1",
-       "fields": {
-        "n": 1
-       }
       }
      ],
      [
       [
+       1,
+       "wrong_fields"
+      ],
+      [
        3,
        "twice"
+      ],
+      [
+       5,
+       "wrong_fields"
       ],
       [
        6,
@@ -9221,7 +9712,7 @@
      }
     },
     "others": [],
-    "expect": null
+    "expect": "rule_fields"
    },
    {
     "rule": {
@@ -9237,7 +9728,7 @@
      }
     },
     "others": [],
-    "expect": "rule_loop"
+    "expect": "rule_fields"
    },
    {
     "rule": {

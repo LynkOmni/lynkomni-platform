@@ -47,11 +47,20 @@ curl "https://api.lynkomni.com/v1/pos/catalog" \
       "sku": null,
       "tracks_stock": true,
       "archived": false,
+      "waiting": false,
       "changed_at": 1800000000
     }
   ],
   "next": null
 }
+```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/pos/catalog" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"name":"Sample rice 1 kg","price_minor":1800,"unit":"pack"}'
 ```
 
 ## pos:catalog.read
@@ -67,7 +76,19 @@ curl "https://api.lynkomni.com/v1/pos/catalog" \
 | sku | text | Yes |
 | tracks_stock | yesno | No |
 | archived | yesno | No |
+| waiting | yesno | No |
 | changed_at | time | No |
+
+## pos:catalog.write
+
+| Field | Type | Optional |
+|---|---|---|
+| name | text | No |
+| price_minor | money | No |
+| unit | text | Yes |
+| barcode | text | Yes |
+| sku | text | Yes |
+| tracks_stock | yesno | Yes |
 
 ## pos:sales.read
 

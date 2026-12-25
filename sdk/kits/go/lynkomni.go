@@ -120,6 +120,7 @@ type CrmAPI struct {
 }
 type StockAPI struct {
 	Stock     Records
+	Holds     Records
 	Transfers Records
 	Reorders  Records
 }
@@ -301,7 +302,7 @@ func apis(c *Client) Apis {
 		Accounting: AccountingAPI{Books: r("accounting", "books", "lg"), Journal: r("accounting", "journal", "m"), Reports: r("accounting", "reports", "r")},
 		Invoicing:  InvoicingAPI{Invoices: r("invoicing", "invoices", "lgm"), CreditNotes: r("invoicing", "credit_notes", "m")},
 		Crm:        CrmAPI{Contacts: r("crm", "contacts", "lgmc"), PartnersRegistrations: r("crm", "partners.registrations", "mc"), PartnersUpdates: r("crm", "partners.updates", "lg"), Tasks: r("crm", "tasks", "mc")},
-		Stock:      StockAPI{Stock: r("stock", "stock", "lgm"), Transfers: r("stock", "transfers", "mc"), Reorders: r("stock", "reorders", "mc")},
+		Stock:      StockAPI{Stock: r("stock", "stock", "lg"), Holds: r("stock", "holds", "lgmc"), Transfers: r("stock", "transfers", "mc"), Reorders: r("stock", "reorders", "mc")},
 		Rewards:    RewardsAPI{Points: r("rewards", "points", "lgmc")},
 		Analytics:  AnalyticsAPI{Reports: r("analytics", "reports", "r"), Exports: r("analytics", "exports", "lg")},
 		Growth:     GrowthAPI{Campaigns: r("growth", "campaigns", "lg"), Audiences: r("growth", "audiences", "lg")},
@@ -429,7 +430,16 @@ type PosCatalog struct {
 	Sku         *string `json:"sku,omitempty"`
 	TracksStock bool    `json:"tracks_stock"`
 	Archived    bool    `json:"archived"`
+	Waiting     bool    `json:"waiting"`
 	ChangedAt   int64   `json:"changed_at"`
+}
+type StockHolds struct {
+	Id                  string `json:"id"`
+	Product             string `json:"product"`
+	QuantityThousandths int64  `json:"quantity_thousandths"`
+	Order               string `json:"order"`
+	State               string `json:"state"`
+	EndsAt              int64  `json:"ends_at"`
 }
 type PosShifts struct {
 	Id            string `json:"id"`
@@ -911,6 +921,19 @@ type DocumentsDocumentsNew struct {
 	RecordKind *string `json:"record_kind,omitempty"`
 	Record     *string `json:"record,omitempty"`
 }
+type PosCatalogNew struct {
+	Name        string  `json:"name"`
+	PriceMinor  int64   `json:"price_minor"`
+	Unit        *string `json:"unit,omitempty"`
+	Barcode     *string `json:"barcode,omitempty"`
+	Sku         *string `json:"sku,omitempty"`
+	TracksStock *bool   `json:"tracks_stock,omitempty"`
+}
+type StockHoldsNew struct {
+	Product             string `json:"product"`
+	QuantityThousandths int64  `json:"quantity_thousandths"`
+	Order               string `json:"order"`
+}
 type QueueTicketsNew struct {
 	Place    string  `json:"place"`
 	Section  string  `json:"section"`
@@ -983,6 +1006,17 @@ type StorefrontListingsChange struct {
 	Barcode           *string `json:"barcode,omitempty"`
 	OnHandThousandths *int64  `json:"on_hand_thousandths,omitempty"`
 	Live              *bool   `json:"live,omitempty"`
+}
+type PosCatalogChange struct {
+	Name        *string `json:"name,omitempty"`
+	PriceMinor  *int64  `json:"price_minor,omitempty"`
+	Unit        *string `json:"unit,omitempty"`
+	Barcode     *string `json:"barcode,omitempty"`
+	Sku         *string `json:"sku,omitempty"`
+	TracksStock *bool   `json:"tracks_stock,omitempty"`
+}
+type StockHoldsChange struct {
+	State string `json:"state"`
 }
 type DocumentsDocumentsChange struct {
 	State string `json:"state"`

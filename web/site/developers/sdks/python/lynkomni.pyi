@@ -74,7 +74,15 @@ class PosCatalog(TypedDict):
     sku: str | None
     tracks_stock: bool
     archived: bool
+    waiting: bool
     changed_at: int
+class StockHolds(TypedDict):
+    id: str
+    product: str
+    quantity_thousandths: int
+    order: str
+    state: str
+    ends_at: int
 class PosShifts(TypedDict):
     id: str
     currency: str
@@ -492,6 +500,17 @@ class DocumentsDocumentsNew(TypedDict):
     due_day: str
     record_kind: NotRequired[Literal["customer", "invoice", "bill", "expense", "staff", "project", "property", "school", "deal", "other"] | None]
     record: NotRequired[str | None]
+class PosCatalogNew(TypedDict):
+    name: str
+    price_minor: int
+    unit: NotRequired[Literal["piece", "kg", "g", "litre", "ml", "pack", "box", "other"] | None]
+    barcode: NotRequired[str | None]
+    sku: NotRequired[str | None]
+    tracks_stock: NotRequired[bool | None]
+class StockHoldsNew(TypedDict):
+    product: str
+    quantity_thousandths: int
+    order: str
 class QueueTicketsNew(TypedDict):
     place: str
     section: str
@@ -552,6 +571,15 @@ class StorefrontListingsChange(TypedDict):
     barcode: NotRequired[str | None]
     on_hand_thousandths: NotRequired[int | None]
     live: NotRequired[bool | None]
+class PosCatalogChange(TypedDict):
+    name: NotRequired[str | None]
+    price_minor: NotRequired[int | None]
+    unit: NotRequired[str | None]
+    barcode: NotRequired[str | None]
+    sku: NotRequired[str | None]
+    tracks_stock: NotRequired[bool | None]
+class StockHoldsChange(TypedDict):
+    state: str
 class DocumentsDocumentsChange(TypedDict):
     state: str
 
@@ -564,8 +592,8 @@ class _PosCatalog:
     def list(self, **query: Any) -> Page[PosCatalog]: ...
     def each(self, **query: Any) -> Iterator[PosCatalog]: ...
     def get(self, id: str, **query: Any) -> PosCatalog: ...
-    def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> PosCatalog: ...
-    def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> PosCatalog: ...
+    def make(self, fields: PosCatalogNew, repeat_key: str | None = None) -> PosCatalog: ...
+    def change(self, id: str, fields: PosCatalogChange, repeat_key: str | None = None) -> PosCatalog: ...
 class _PosOrders:
     def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
     def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
@@ -629,7 +657,12 @@ class _StockStock:
     def list(self, **query: Any) -> Page[StockStock]: ...
     def each(self, **query: Any) -> Iterator[StockStock]: ...
     def get(self, id: str, **query: Any) -> StockStock: ...
-    def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> StockStock: ...
+class _StockHolds:
+    def list(self, **query: Any) -> Page[StockHolds]: ...
+    def each(self, **query: Any) -> Iterator[StockHolds]: ...
+    def get(self, id: str, **query: Any) -> StockHolds: ...
+    def make(self, fields: StockHoldsNew, repeat_key: str | None = None) -> StockHolds: ...
+    def change(self, id: str, fields: StockHoldsChange, repeat_key: str | None = None) -> StockHolds: ...
 class _StockTransfers:
     def make(self, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
     def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
@@ -638,6 +671,7 @@ class _StockReorders:
     def change(self, id: str, fields: dict[str, Any], repeat_key: str | None = None) -> dict[str, Any]: ...
 class _Stock:
     stock: _StockStock
+    holds: _StockHolds
     transfers: _StockTransfers
     reorders: _StockReorders
 class _RewardsPoints:

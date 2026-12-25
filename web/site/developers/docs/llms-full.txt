@@ -455,6 +455,13 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | ops:records.write:app |
 | ops:records.write:fields |
 | ops:records.write:table |
+| pos:catalog.read:waiting |
+| pos:catalog.write:barcode |
+| pos:catalog.write:name |
+| pos:catalog.write:price_minor |
+| pos:catalog.write:sku |
+| pos:catalog.write:tracks_stock |
+| pos:catalog.write:unit |
 | projects:time.read:approved |
 | projects:time.read:billable |
 | projects:time.read:billed |
@@ -480,6 +487,15 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | queue:waits.read sections:waiting |
 | queue:waits.read:id |
 | queue:waits.read:sections |
+| stock:holds.read:ends_at |
+| stock:holds.read:id |
+| stock:holds.read:order |
+| stock:holds.read:product |
+| stock:holds.read:quantity_thousandths |
+| stock:holds.read:state |
+| stock:holds.write:order |
+| stock:holds.write:product |
+| stock:holds.write:quantity_thousandths |
 | storefront:listings.read:barcode |
 | storefront:listings.read:category |
 | storefront:listings.read:currency |
@@ -554,6 +570,7 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | ops:apps.read |
 | ops:records.read |
 | ops:records.write |
+| stock:holds.read |
 
 ## 2026-12-24
 
@@ -614,11 +631,20 @@ curl "https://api.lynkomni.com/v1/pos/catalog" \
       "sku": null,
       "tracks_stock": true,
       "archived": false,
+      "waiting": false,
       "changed_at": 1800000000
     }
   ],
   "next": null
 }
+```
+
+```
+curl -X POST "https://api.lynkomni.com/v1/pos/catalog" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"name":"Sample rice 1 kg","price_minor":1800,"unit":"pack"}'
 ```
 
 ## pos:catalog.read
@@ -634,7 +660,19 @@ curl "https://api.lynkomni.com/v1/pos/catalog" \
 | sku | text | Yes |
 | tracks_stock | yesno | No |
 | archived | yesno | No |
+| waiting | yesno | No |
 | changed_at | time | No |
+
+## pos:catalog.write
+
+| Field | Type | Optional |
+|---|---|---|
+| name | text | No |
+| price_minor | money | No |
+| unit | text | Yes |
+| barcode | text | Yes |
+| sku | text | Yes |
+| tracks_stock | yesno | Yes |
 
 ## pos:sales.read
 
@@ -983,7 +1021,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | Permission | What it does |
 |---|---|
 | stock:stock.read | Reads only |
-| stock:stock.hold | Makes changes |
+| stock:holds.read | Reads only |
+| stock:holds.write | Makes changes |
 | stock:transfers.write | Makes changes |
 | stock:reorders.draft | Makes changes |
 | stock:tracking.read | Reads only |
@@ -995,7 +1034,10 @@ This API answers in practice today. Real businesses follow when the APIs open.
 |---|---|
 | GET /v1/stock/stock | stock:stock.read |
 | GET /v1/stock/stock/{record} | stock:stock.read |
-| POST /v1/stock/stock | stock:stock.hold |
+| GET /v1/stock/holds | stock:holds.read |
+| GET /v1/stock/holds/{record} | stock:holds.read |
+| POST /v1/stock/holds | stock:holds.write |
+| PATCH /v1/stock/holds/{record} | stock:holds.write |
 | POST /v1/stock/transfers | stock:transfers.write |
 | PATCH /v1/stock/transfers/{record} | stock:transfers.write |
 | POST /v1/stock/reorders | stock:reorders.draft |
@@ -1022,6 +1064,14 @@ curl "https://api.lynkomni.com/v1/stock/stock" \
 }
 ```
 
+```
+curl -X POST "https://api.lynkomni.com/v1/stock/holds" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(openssl rand -hex 16)" \
+  -d '{"product":"sample-1","quantity_thousandths":2000,"order":"web-1001"}'
+```
+
 ## stock:stock.read
 
 | Field | Type | Optional |
@@ -1030,6 +1080,25 @@ curl "https://api.lynkomni.com/v1/stock/stock" \
 | quantity_thousandths | whole | No |
 | below_nothing | yesno | No |
 | changed_at | time | No |
+
+## stock:holds.read
+
+| Field | Type | Optional |
+|---|---|---|
+| id | text | No |
+| product | text | No |
+| quantity_thousandths | whole | No |
+| order | text | No |
+| state | text | No |
+| ends_at | time | No |
+
+## stock:holds.write
+
+| Field | Type | Optional |
+|---|---|---|
+| product | text | No |
+| quantity_thousandths | whole | No |
+| order | text | No |
 
 ## What your server can hear about
 

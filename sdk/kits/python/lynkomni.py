@@ -24,7 +24,7 @@ APIS = {
     "accounting": {"books": "lg", "journal": "m", "reports": "r"},
     "invoicing": {"invoices": "lgm", "credit_notes": "m"},
     "crm": {"contacts": "lgmc", "partners.registrations": "mc", "partners.updates": "lg", "tasks": "mc"},
-    "stock": {"stock": "lgm", "transfers": "mc", "reorders": "mc"},
+    "stock": {"stock": "lg", "holds": "lgmc", "transfers": "mc", "reorders": "mc"},
     "rewards": {"points": "lgmc"},
     "analytics": {"reports": "r", "exports": "lg"},
     "growth": {"campaigns": "lg", "audiences": "lg"},

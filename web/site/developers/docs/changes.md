@@ -83,6 +83,13 @@
 | ops:records.write:app |
 | ops:records.write:fields |
 | ops:records.write:table |
+| pos:catalog.read:waiting |
+| pos:catalog.write:barcode |
+| pos:catalog.write:name |
+| pos:catalog.write:price_minor |
+| pos:catalog.write:sku |
+| pos:catalog.write:tracks_stock |
+| pos:catalog.write:unit |
 | projects:time.read:approved |
 | projects:time.read:billable |
 | projects:time.read:billed |
@@ -108,6 +115,15 @@
 | queue:waits.read sections:waiting |
 | queue:waits.read:id |
 | queue:waits.read:sections |
+| stock:holds.read:ends_at |
+| stock:holds.read:id |
+| stock:holds.read:order |
+| stock:holds.read:product |
+| stock:holds.read:quantity_thousandths |
+| stock:holds.read:state |
+| stock:holds.write:order |
+| stock:holds.write:product |
+| stock:holds.write:quantity_thousandths |
 | storefront:listings.read:barcode |
 | storefront:listings.read:category |
 | storefront:listings.read:currency |
@@ -182,6 +198,7 @@
 | ops:apps.read |
 | ops:records.read |
 | ops:records.write |
+| stock:holds.read |
 
 ## 2026-12-24
 

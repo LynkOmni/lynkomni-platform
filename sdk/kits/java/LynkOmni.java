@@ -43,7 +43,7 @@ public final class LynkOmni {
   public final InvoicingApi invoicing = new InvoicingApi();
   public final class CrmApi { public final Records contacts = new Records("crm", "contacts", "lgmc"); public final Records partnersRegistrations = new Records("crm", "partners.registrations", "mc"); public final Records partnersUpdates = new Records("crm", "partners.updates", "lg"); public final Records tasks = new Records("crm", "tasks", "mc"); }
   public final CrmApi crm = new CrmApi();
-  public final class StockApi { public final Records stock = new Records("stock", "stock", "lgm"); public final Records transfers = new Records("stock", "transfers", "mc"); public final Records reorders = new Records("stock", "reorders", "mc"); }
+  public final class StockApi { public final Records stock = new Records("stock", "stock", "lg"); public final Records holds = new Records("stock", "holds", "lgmc"); public final Records transfers = new Records("stock", "transfers", "mc"); public final Records reorders = new Records("stock", "reorders", "mc"); }
   public final StockApi stock = new StockApi();
   public final class RewardsApi { public final Records points = new Records("rewards", "points", "lgmc"); }
   public final RewardsApi rewards = new RewardsApi();

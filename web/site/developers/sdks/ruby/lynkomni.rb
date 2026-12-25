@@ -26,7 +26,7 @@ module LynkOmni
     "accounting" => { "books" => "lg", "journal" => "m", "reports" => "r" }.freeze,
     "invoicing" => { "invoices" => "lgm", "credit_notes" => "m" }.freeze,
     "crm" => { "contacts" => "lgmc", "partners.registrations" => "mc", "partners.updates" => "lg", "tasks" => "mc" }.freeze,
-    "stock" => { "stock" => "lgm", "transfers" => "mc", "reorders" => "mc" }.freeze,
+    "stock" => { "stock" => "lg", "holds" => "lgmc", "transfers" => "mc", "reorders" => "mc" }.freeze,
     "rewards" => { "points" => "lgmc" }.freeze,
     "analytics" => { "reports" => "r", "exports" => "lg" }.freeze,
     "growth" => { "campaigns" => "lg", "audiences" => "lg" }.freeze,

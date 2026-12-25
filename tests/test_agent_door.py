@@ -50,7 +50,7 @@ class Door(unittest.TestCase):
         self.assertEqual([h["by"] for h in self.d.places.record(self.place, "ana", "sample-13")["history"]], [self.a["agent"]], "the record says which agent made it")
 
     def test_a_yes_too_late_does_nothing(self):
-        self.use("pos_catalog_make", {"fields": {"name": "Rice"}})
+        self.use("pos_catalog_make", {"fields": {"name": "Rice", "price_minor": 900}})
         with self.assertRaises(KeyError): self.g.decide(self.a["agent"], 1, "ana", True, T + 24 * 3600)
         self.assertEqual(self.use("waiting", {"number": 1}, T + 24 * 3600)[0]["state"], "too_late")
 
@@ -72,8 +72,8 @@ class Door(unittest.TestCase):
     def test_limits_stop_and_remove(self):
         few = self.g.make(self.app, "ana", "Few", [CAT, CATW], place=self.place, per_day=2, now=T); k = few["key"]
         self.assertEqual([self.use("pos_catalog_list", key=k)[1] for _ in range(3)], [False, False, True]); self.assertFalse(self.use("pos_catalog_list", key=k, now=T + 16 * 3600)[1])   # 08:00 + 16 hours is the next day
-        for i in range(20): self.assertFalse(self.use("pos_catalog_make", {"fields": {"n": i}}, T + i)[1])
-        self.assertEqual(self.use("pos_catalog_make", {"fields": {"n": 21}}, T + 30)[0]["error"]["code"], "agent_waits")
+        for i in range(20): self.assertFalse(self.use("pos_catalog_make", {"fields": {"name": f"Item {i}", "price_minor": 900}}, T + i)[1])
+        self.assertEqual(self.use("pos_catalog_make", {"fields": {"name": "Item 21", "price_minor": 900}}, T + 30)[0]["error"]["code"], "agent_waits")
         self.g.stop(self.a["agent"], "ben", T + 40); self.assertEqual(self.g.of(self.app, "ana", T + 41)[0]["waiting"], []); self.assertEqual(self.rpc("tools/list", now=T + 41)[1]["result"]["tools"], [])
         with self.assertRaises(PermissionError): self.g.start(self.a["agent"], "ben", T + 42)
         self.g.start(self.a["agent"], "ana", T + 43); self.assertEqual(len(self.rpc("tools/list", now=T + 44)[1]["result"]["tools"]), 7); self.g.remove(self.a["agent"], "ana", T + 45); self.assertEqual(self.rpc("tools/list", now=T + 46)[0], 401)
@@ -86,9 +86,9 @@ class Door(unittest.TestCase):
         live = self.g.make(self.app, "ana", "Live", [CAT, CATW], business="shop-1", token="fresh", now=T); k = live["key"]
         self.assertEqual(self.rpc("tools/list", key=k)[1]["result"]["tools"], [])                 # the business has allowed nothing yet
         self.d.allow("shop-1", self.app, [CAT, CATW], "owner-1", now=T); self.assertEqual(self.use("pos_catalog_list", key=k)[0]["data"]["name"], "Rice")
-        self.use("pos_catalog_make", {"fields": {"name": "Tea"}}, key=k); self.assertEqual(done, []); self.d.take_back("shop-1", self.app, [CATW], now=T)
+        self.use("pos_catalog_make", {"fields": {"name": "Tea", "price_minor": 900}}, key=k); self.assertEqual(done, []); self.d.take_back("shop-1", self.app, [CATW], now=T)
         self.assertEqual(self.g.decide(live["agent"], 1, "ana", True, T + 5)["state"], "failed"); self.assertEqual(done, [], "a yes never goes past what the business allows now")
-        self.d.allow("shop-1", self.app, [CATW], "owner-1", now=T); self.use("pos_catalog_make", {"fields": {"name": "Tea"}}, T + 6, k); self.g.decide(live["agent"], 2, "ana", True, T + 7); self.assertEqual(done, [("shop-1", "POST", {"name": "Tea"})])
+        self.d.allow("shop-1", self.app, [CATW], "owner-1", now=T); self.use("pos_catalog_make", {"fields": {"name": "Tea", "price_minor": 900}}, T + 6, k); self.g.decide(live["agent"], 2, "ana", True, T + 7); self.assertEqual(done, [("shop-1", "POST", {"name": "Tea", "price_minor": 900})])
 
 
 if __name__ == "__main__": unittest.main()

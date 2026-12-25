@@ -106,7 +106,9 @@ def _own_row(place, r, now): x = own_apps(place); y = ST.find(x.rows, r["id"]); 
 _SV = D._read("service.v1.json")
 CHAT = {"targets": {k: v["first_reply"] for k, v in _SV["contact_centre"]["targets"].items()}, "at_risk_bp": _SV["sla"]["at_risk_bp"],
         "says": {"empty": "write something first", "placeholder": "a word in brackets is still open", "closed": "the conversation is closed: a new message from the customer opens a new one", "solve_first": "a conversation is solved before it is closed", "note": "say in a note why it moves to another group", "group": "nobody is in that group", "custom": "that status is not one of the business's own, or it does not go with away"}}
-WORKS = {"queue.tickets": _ticket, "storefront.listings": _listing, "voting.votes": _vote, "documents.documents": _paper, "ops.apps": _own_app, "ops.records": _own_row, "chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
+HOLD_S = 15 * 60
+def _hold(place, r, now): e = r["at"] + HOLD_S; return {"state": r["fields"].get("state") or ("released" if now >= e else "held"), "ends_at": e}
+WORKS = {"stock.holds": _hold, "queue.tickets": _ticket, "storefront.listings": _listing, "voting.votes": _vote, "documents.documents": _paper, "ops.apps": _own_app, "ops.records": _own_row, "chat.conversations": _talk, "trace.passes": _pass, "check.codes": _seal, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
 EMPTY = {"text": "", "money": 0, "whole": 0, "yesno": False, "list": [], "object": {}}
 
 
@@ -122,6 +124,11 @@ def listed_ways(f): return [w for w in WAYS_OF.get(f.get("category"), []) if not
 def listing_says(f):
     """Why an item cannot be listed, in the shop's own order of checks, or None. For real and practice alike."""
     return "this is not a product's barcode number: check each digit" if f.get("barcode") and not MK.product_code(f["barcode"]) else "a listing has a name and a whole price" if not str(f["name"]).strip() or f["price_minor"] < 0 else "a count is nothing or more" if (f.get("on_hand_thousandths") or 0) < 0 else "say how this item is received" if not listed_ways(f) else None
+def product_says(f):
+    """Why a product cannot be sold like this, or None: the same limits as the tills' own product events (contract ProductCreated)."""
+    code = lambda k, most, least=1, more="": f.get(k) is None or least <= len(f[k]) <= most and all(c.isascii() and (c.isalnum() or c in "-" + more) for c in f[k])
+    return "a product has a name of 1 to 120 characters" if not str(f["name"]).strip() or len(f["name"]) > 120 else "a price is nothing or more" if not 0 <= f["price"] <= 10**15 else "a barcode has 4 to 32 letters, digits and dashes" if not code("barcode", 32, 4) else "a sku has 1 to 32 letters, digits, dashes, dots and underscores" if not code("sku", 32, 1, "._") else None
+def _held(place, product, now): return sum(x["fields"]["quantity_thousandths"] for x in place["records"] if x["kind"] == "stock.holds" and x["fields"]["product"] == product and _hold(place, x, now)["state"] == "held")
 def choices_say(l): return None if all(isinstance(x, str) and x.strip() for x in l) and len(set(l)) == len(l) and len(l) >= 2 else "at least two different choices"
 def refused(place, scope, body, id_=None):
     """What a real service would refuse although every field is right, in its own words, or None: (404 or 422, why)."""
@@ -136,6 +143,15 @@ def refused(place, scope, body, id_=None):
     if scope == "storefront:listings.write":
         why = listing_says({**(r("storefront.listings", id_)["fields"] if id_ else {}), **{k: v for k, v in body.items() if v is not None}})
         if why: return 422, why
+    if scope == "pos:catalog.write":
+        was = r("pos.catalog", id_)["fields"] if id_ else {}; f = {**was, **{k: v for k, v in body.items() if v is not None}}; why = product_says({**f, "price": f.get("price_minor") or 0})
+        if not why and f.get("barcode") and any(x["kind"] == "pos.catalog" and x["id"] != id_ and x["fields"].get("barcode") == f["barcode"] for x in place["records"]): why = "another product has this barcode"
+        if why: return 422, why
+    if scope == "stock:holds.write" and id_ is None:
+        if not r("pos.catalog", body["product"]): return 404, "there is no such product"
+        if body["quantity_thousandths"] <= 0: return 422, "a quantity is a positive whole number of thousandths"
+        now = max(x["at"] for x in place["records"]); free = sum(x["fields"].get("quantity_thousandths") or 0 for x in place["records"] if x["kind"] == "stock.stock" and x["fields"].get("product") == body["product"]) - _held(place, body["product"], now)
+        if free < body["quantity_thousandths"]: return 422, f"not enough is free: {max(0, free)} thousandths"
     if scope == "queue:tickets.write":
         at = r("queue.places", body["place"]); same = lambda f: all(f.get(k) == body[k] for k in ("place", "section", "contact"))
         if not at: return 404, "there is no such place"

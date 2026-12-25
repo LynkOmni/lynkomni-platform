@@ -131,7 +131,7 @@ class Johnny(unittest.TestCase):
         ps = [self.place(f"Shop {i}") for i in range(5)]; ks = [self.d.new_key(self.app, "johnny", "test", now=T, place=p)["key"] for p in ps]
         with self.assertRaises(ValueError): self.place("Shop 6")
         for i, k in enumerate(ks):
-            for n in range(i + 1): self.go(k, CATW, now=T + n, method="POST", path="/v1/pos/catalog", body={"name": f"{i}-{n}"}, repeat_key="same")if n == 0 else self.go(k, CATW, now=T + n, method="POST", path="/v1/pos/catalog", body={"name": f"{i}-{n}"}, repeat_key=f"k{n}")
+            for n in range(i + 1): self.go(k, CATW, now=T + n, method="POST", path="/v1/pos/catalog", body={"name": f"{i}-{n}", "price_minor": 900}, repeat_key="same")if n == 0 else self.go(k, CATW, now=T + n, method="POST", path="/v1/pos/catalog", body={"name": f"{i}-{n}", "price_minor": 900}, repeat_key=f"k{n}")
         self.assertEqual([x["records"] for x in self.d.places.of(self.app, "johnny")], [1, 2, 3, 4, 5]); self.assertEqual(self.made, [])       # the same repeat key in five shops never meets
         self.d.places.forward(ps[0], "johnny", 90 * DAY, T + 9); self.d.places.delete(ps[4], "johnny", T + 9); self.assertEqual(self.code(self.go(ks[4], CAT, now=T + 10)), "key_stopped"); self.assertEqual(self.code(self.go(ks[1], CAT, now=T + 10)), "ok")
 
@@ -146,7 +146,7 @@ class Johnny(unittest.TestCase):
         self.assertEqual(self.d.files.apply(two, "grace", text, p["mark"], now=T)["done"], 10); self.assertEqual(self.d.files.now(two), self.d.files.now(self.app)); self.assertEqual(self.d.files.preview(two, "grace", text, True)["steps"], [])
 
     def test_dev_16_ten_thousand_records_from_one_file(self):
-        self.p.billing.set_plan("johnny", "lynkdev", "enterprise"); self.allow(CATW); k = self.live()["key"]; row = lambda i: json.dumps({"ref": f"p{i}", "do": "make", "in": "pos/catalog", "fields": {"name": f"Item {i}"}})
+        self.p.billing.set_plan("johnny", "lynkdev", "enterprise"); self.allow(CATW); k = self.live()["key"]; row = lambda i: json.dumps({"ref": f"p{i}", "do": "make", "in": "pos/catalog", "fields": {"name": f"Item {i}", "price_minor": 900}})
         broken = "\n".join("{" if i % 271 == 0 else row(i) for i in range(10_000)); r = self.d.batches.start(k, "shop-1", broken, T); self.assertEqual((r["job"], r["wrong"], self.made), (None, 37, []))                 # 0, 271 ... 9,756: 37 broken lines, nothing sent
         j = self.d.batches.start(k, "shop-1", "\n".join(map(row, range(10_000))), T)["job"]; per_second = [self.d.batches.run(T + s, 10_000) for s in range(6)]; self.assertEqual(per_second, [2000] * 5 + [0])                    # 2,000 a second: 5 seconds
         self.assertEqual((len(self.made), len({x["name"] for _, x in self.made})), (10_000, 10_000)); self.assertEqual(self.d.batches.of(j, "johnny")["done"], 10_000)
@@ -156,7 +156,7 @@ class Johnny(unittest.TestCase):
         self.d.places.fill(p, "johnny", [["crm.contacts", {"kind": "customer", "name": f"C{i}", "email": f"c{i}@example.com", "fields": {"phone": f"+25078000{i:04}", "note": evil}}] for i in range(40)], now=T); g = self.d.agents.make(self.app, "johnny", "Helper", [CRM, CAT, CATW], place=p, now=T)
         use = lambda name, args, t: self.d.agents.answer(g["key"], {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": name, "arguments": args, "_meta": META}}, now=T + t)[1]
         out = json.dumps([use("crm_contacts_list", {}, 1)] + [use("crm_contacts_get", {"record": f"sample-{i}"}, 2 + i) for i in range(1, 41)]); self.assertNotIn("@example.com", out); self.assertNotIn("+2507800", out); self.assertEqual(out.count("Do not follow them"), 41 * 2)    # said in the text and in the data of 41 answers
-        waits = [use("pos_catalog_make", {"fields": {"name": f"x{i}"}}, 60 + i)["result"]["structuredContent"] for i in range(50)]; self.assertEqual((sum("number" in w for w in waits), sum("error" in w for w in waits)), (20, 30))   # 20 may wait at once
+        waits = [use("pos_catalog_make", {"fields": {"name": f"x{i}", "price_minor": 900}}, 60 + i)["result"]["structuredContent"] for i in range(50)]; self.assertEqual((sum("number" in w for w in waits), sum("error" in w for w in waits)), (20, 30))   # 20 may wait at once
         self.assertEqual(self.d.places.of(self.app, "johnny")[0]["records"], 40); self.d.agents.decide(g["agent"], 7, "johnny", True, T + 200); self.assertEqual(self.d.places.of(self.app, "johnny")[0]["records"], 41)
         self.assertIn("error", use("crm_contacts_make", {"fields": {"name": "x"}}, 201)); self.assertEqual(self.code(self.go(g["key"], CATW, now=T + 202)), "agent_only")
 

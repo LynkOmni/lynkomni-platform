@@ -61,11 +61,17 @@ function rfxOwnApps(p: DevPlace): LiveStudio {
 const rfxWaysOf = (f: DevFields): string[] => { const w = f["ways"] as unknown[] | null | undefined; return (rfxOwn(RFX.ways_of, String(f["category"])) ?? []).filter((x) => !w?.length || w.includes(x)); };
 /** The number under a product's barcode is right: 8, 12, 13 or 14 digits and the last one checks the others (core/market.py product_code). */
 function rfxBar(text: string): boolean { const n = [...text.normalize("NFKC")].filter((c) => c !== " " && c !== "-").join(""); return [8, 12, 13, 14].includes(n.length) && /^[0-9]+$/.test(n) && Number(n) > 0 && [...n].reverse().reduce((a, c, i) => a + Number(c) * (i % 2 ? 3 : 1), 0) % 10 === 0; }
+const rfxHold = (r: DevRecord, now: number): { state: string; ends_at: number } => ({ state: (r.fields["state"] as string) || (now >= r.at + 900 ? "released" : "held"), ends_at: r.at + 900 });
+/** Why a product cannot be sold like this: the same limits as the tills' own product events. */
+function rfxProduct(f: DevFields): string | null {
+  const name = f["name"] as string, price = rfxInt(f["price_minor"]), code = (k: string, re: RegExp): boolean => (f[k] ?? null) === null || re.test(f[k] as string);
+  return !name.trim() || [...name].length > 120 ? "a product has a name of 1 to 120 characters" : price < 0 || price > 1e15 ? "a price is nothing or more" : !code("barcode", /^[0-9A-Za-z-]{4,32}$/) ? "a barcode has 4 to 32 letters, digits and dashes" : !code("sku", /^[0-9A-Za-z._-]{1,32}$/) ? "a sku has 1 to 32 letters, digits, dashes, dots and underscores" : null;
+}
 /** Why an item cannot be listed, in the shop's own order of checks. */
 const rfxListing = (f: DevFields): string | null => (f["barcode"] && !rfxBar(f["barcode"] as string) ? "this is not a product's barcode number: check each digit" : !(f["name"] as string).trim() || (f["price_minor"] as number) < 0 ? "a listing has a name and a whole price" : rfxInt(f["on_hand_thousandths"]) < 0 ? "a count is nothing or more" : !rfxWaysOf(f).length ? "say how this item is received" : null);
 const RFX_WORKS: Record<string, (p: DevPlace, r: DevRecord, now: number) => DevFields> = {
   "ops.apps": (p, r) => { const x = rfxOwnApps(p), a = x.app(r.id); return a ? stAppShown(x, a) : {}; }, "ops.records": (p, r) => { const x = rfxOwnApps(p), y = x.rows.find((z) => z.id === r.id); return y ? stRowShown(x, y) : {}; },
-  "queue.tickets": () => ({ number: "", state: "asked" }), "storefront.listings": (_, r) => ({ live: r.fields["live"] !== false, ways: rfxWaysOf(r.fields) }), "voting.votes": () => ({ state: "set_up" }), "documents.documents": (_, r) => ({ what: "document_request", state: r.fields["state"] || "asked" }),
+  "stock.holds": (_, r, now) => rfxHold(r, now), "queue.tickets": () => ({ number: "", state: "asked" }), "storefront.listings": (_, r) => ({ live: r.fields["live"] !== false, ways: rfxWaysOf(r.fields) }), "voting.votes": () => ({ state: "set_up" }), "documents.documents": (_, r) => ({ what: "document_request", state: r.fields["state"] || "asked" }),
   "chat.conversations": rfxTalk, "trace.passes": (_, r) => ({ goods: `https://shop.lynkomni.com/track/practice-${r.id}`, state: r.fields["step"] || "created", check: "passed", lines: r.history.length, holder: "@practice" }),
   "check.codes": (_, r) => ({ issuer: "@practice", state: r.fields["state"] || "valid" }), "map.places": (_, r) => ({ version: r.history.length }), "map.areas": (_, r) => ({ state: r.fields["state"] || "on", version: r.history.length, currency: r.fields["currency"] ?? null }),
   "invoicing.invoices": rfxInvoice, "documents.files": () => ({ version: 1 }), "stock.stock": (_, r) => ({ below_nothing: rfxInt(r.fields["quantity_thousandths"]) < 0 }), "projects.projects": (_, r) => ({ method: r.fields["method"] || "list" }), "pos.catalog": (_, r) => ({ unit: r.fields["unit"] || "each", tracks_stock: r.fields["tracks_stock"] ?? true }),
@@ -110,6 +116,14 @@ export function devRefuses(p: DevPlace, scope: string, body: DevFields, id: stri
   if (scope === "accounting:journal.draft") { const l = body["lines"] as { debit_minor: number; credit_minor: number }[]; if (l.reduce((a, x) => a + x.debit_minor - x.credit_minor, 0) || l.some((x) => x.debit_minor < 0 || x.credit_minor < 0 || !!x.debit_minor === !!x.credit_minor)) return no(422, "a journal must balance and name real accounts"); }
   if (scope === "projects:tasks.write") { if (!id) { if (!find("projects.projects", body["project"])) return no(404, "there is no such project"); } else if (!RFX.moves[(find("projects.tasks", id)?.fields["state"] as string) || "todo"]!.includes(body["state"] as string)) return no(422, "a task cannot move that way"); }
   if (scope === "storefront:listings.write") { const w = rfxListing({ ...(id ? find("storefront.listings", id)?.fields : {}), ...Object.fromEntries(Object.entries(body).filter(([, v]) => v !== null)) }); if (w) return no(422, w); }
+  if (scope === "pos:catalog.write") {
+    const f: DevFields = { ...(id ? find("pos.catalog", id)?.fields : {}), ...Object.fromEntries(Object.entries(body).filter(([, v]) => v !== null)) }, w = rfxProduct(f) ?? (f["barcode"] && p.records.some((x) => x.kind === "pos.catalog" && x.id !== id && x.fields["barcode"] === f["barcode"]) ? "another product has this barcode" : null); if (w) return no(422, w);
+  }
+  if (scope === "stock:holds.write" && !id) {
+    const q = body["quantity_thousandths"] as number, of = body["product"]; if (!find("pos.catalog", of)) return no(404, "there is no such product"); if (q <= 0) return no(422, "a quantity is a positive whole number of thousandths");
+    const now = Math.max(...p.records.map((x) => x.at)), sum = (kind: string, live: (x: DevRecord) => boolean): number => p.records.filter((x) => x.kind === kind && x.fields["product"] === of && live(x)).reduce((a, x) => a + rfxInt(x.fields["quantity_thousandths"]), 0), free = sum("stock.stock", () => true) - sum("stock.holds", (x) => rfxHold(x, now).state === "held");
+    if (free < q) return no(422, `not enough is free: ${Math.max(0, free)} thousandths`);
+  }
   if (scope === "queue:tickets.write") {
     const at = find("queue.places", body["place"]); if (!at) return no(404, "there is no such place"); if (!((at.fields["sections"] ?? []) as unknown[]).includes(body["section"])) return no(422, RFX.queue_says["section"]!);
     if (p.records.some((x) => x.kind === "queue.tickets" && ["place", "section", "contact"].every((k) => x.fields[k] === body[k]))) return no(422, RFX.queue_says["one_waiting_ticket_per_phone"]!); const c = body["contact"] as string; if (!c.includes("@") && c.replace(/[^0-9]/g, "").length < 6) return no(422, RFX.queue_says["contact"]!);

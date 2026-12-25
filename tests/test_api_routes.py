@@ -1,5 +1,5 @@
 """LynkAPI: what each permission answers for a real business, from the services that own the records. Every figure is worked by hand beside it."""
-import base64, json, os, sys, unittest
+import base64, json, os, sys, time, unittest
 from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
@@ -87,6 +87,20 @@ class Answers(Base):
         q = self.p.queue; q.add_manager("m1", "boss"); at = q.add_place("m1", "boss", country="RW", tz="UTC", now=T); q.set_hours("m1", at, "GEN", "boss", 0, 1440, 0, now=T); b = {"place": at, "section": "GEN", "contact": NAMES[1]}
         r = self.ok("queue:tickets.write", "POST", body=b); self.assertEqual((r["state"], r["number"]), ("asked", "")); self.assertEqual(self.ok("queue:tickets.read")["records"], [r]); self.assertNotIn(NAMES[1], json.dumps(r))
         for x, s in ((b, 422), ({**b, "section": "LAB"}, 422), ({**b, "place": "none"}, 404), ({**b, "contact": "me"}, 422)): self.assertEqual(self.ask("queue:tickets.write", "POST", body=x)[0], s, x)
+    def test_products_from_another_channel_wait_for_a_till(self):
+        P = {"name": "Honey", "price_minor": 2500, "barcode": "4006381333931"}; r = self.ok("pos:catalog.write", "POST", body=P); i = r["id"]; self.assertEqual((r["waiting"], r["unit"], r["tracks_stock"], r["currency"]), (True, "piece", True, "RWF")); self.assertEqual(self.ask("pos:catalog.write", "POST", body=P)[0], 422, "one barcode, one product")
+        self.assertEqual(self.ok("pos:catalog.write", "PATCH", f"/{i}", {"price_minor": 2600})["price_minor"], 2600); e = self.p.outside_goods.for_till("m1"); self.assertEqual([(t, x.get("price"), x.get("base_version"), x.get("changes")) for t, x in e], [("ProductCreated", 2500, None, None), ("ProductUpdated", None, 1, {"price": 2600})])
+        from contract.tools.validate_contract import REGISTRY; from jsonschema import Draft202012Validator as V
+        for t, x in e: self.assertEqual([y.message for y in V({**REGISTRY["events"][t]["payload"], "$defs": REGISTRY["$defs"]}).iter_errors(x)], [], t)
+        now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() + 5)); [self.p.c.store.append("m1", "till", t, x, ts=now) for t, x in e]; self.assertEqual(self.p.outside_goods.for_till("m1"), []); x = self.ok("pos:catalog.read", tail=f"/{i}"); self.assertEqual((x["waiting"], x["price_minor"]), (False, 2600))
+        self.ok("pos:catalog.write", "PATCH", f"/{i}", {"price_minor": 2000, "sku": "H-1"}); later = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() + 9)); self.p.c.store.append("m1", "till", "ProductUpdated", {"product_id": i, "base_version": 2, "changes": {"price": 3000}}, ts=later)
+        self.assertEqual([x["changes"] for _, x in self.p.outside_goods.for_till("m1")], [{"sku": "H-1"}], "what a person at the till said later stays"); self.assertEqual(self.ok("pos:catalog.read", tail=f"/{i}")["price_minor"], 3000)
+        self.p.c.store.append("m1", "till", "ProductArchived", {"product_id": i, "base_version": 3}, ts=later); self.assertEqual(self.p.outside_goods.for_till("m1"), []); self.assertEqual(self.ask("pos:catalog.write", "PATCH", f"/{i}", {"price_minor": 1})[0], 404)
+    def test_stock_is_held_for_a_customer_who_pays_elsewhere(self):
+        a = lambda t, x: self.p.c.store.append("m1", "till", t, x); g = self.p.outside_goods; a("ProductCreated", {"product_id": "p1", "name": "Rice", "unit": "kg", "price": 1800, "track_stock": True, "currency": "RWF"}); a("StockReceived", {"stock_receipt_id": "r1", "lines": [{"product_id": "p1", "quantity_milli": 10_000}]}); b = {"product": "p1", "quantity_thousandths": 6_000, "order": "web-1"}
+        h = self.ok("stock:holds.write", "POST", body=b); self.assertEqual(self.ok("stock:holds.write", "POST", body=b)["id"], h["id"], "the same order again is the same hold"); self.assertEqual(self.ask("stock:holds.write", "POST", body={**b, "quantity_thousandths": 1})[0], 422); s, x = self.ask("stock:holds.write", "POST", body={**b, "order": "web-2"}); self.assertIn("4000 thousandths", x["error"]["message"])               # 10 less 6
+        self.ok("stock:holds.write", "POST", body={**b, "order": "web-3", "quantity_thousandths": 4_000}); self.assertEqual(self.ok("stock:holds.write", "PATCH", f"/{h['id']}", {"state": "released"})["state"], "released"); self.assertEqual(g.held("m1", "p1"), 4_000); self.assertEqual(self.ask("stock:holds.write", "POST", body={**b, "product": "p9"})[0], 404)
+        from services.outside_goods import OutsideGoods; again = OutsideGoods(self.p); self.assertEqual(again.held("m1", "p1"), 4_000, "kept after a restart"); self.assertEqual(again.held("m1", "p1", time.time() + 901), 0, "let go by itself after 15 minutes"); self.assertEqual([e["payload"].get("reason") for e in self.p.c.store.of("m1", "StockReservationReleased")], ["let_go", "timed_out"])
     def test_what_the_businesss_own_apps_used(self):
         own = self.d.create_app("m1", "Own", ["pos:sales.read"], own_business="m1", now=T); k = self.d.new_key(own, "m1", "live", token="y", now=T)["key"]; self.d.allow("m1", own, ["pos:sales.read"], "m1", now=T); self.ok("pos:sales.read")
         for n in range(3): self.assertEqual(self.d.call(k, "pos:sales.read", "m1", "GET", "/v1/pos/sales", now=T + n)["status"], 200)
@@ -125,11 +139,12 @@ class Shape(Base):
         return whole if k in ("whole", "money", "time") else isinstance(v, {"text": str, "yesno": bool, "list": list, "object": dict, "day": str}[k])
     def test_every_answer_has_exactly_its_fields(self):
         t = Full(); t.setUp(); self = t; F = Shape.F; a = lambda ty, x: t.p.c.store.append(t.biz, "till", ty, x)
-        a("ProductCreated", {"product_id": "p1", "name": "Rice", "unit": "kg", "price": 1800, "track_stock": True, "currency": "RWF"}); a("StockReceived", {"stock_receipt_id": "r1", "lines": [{"product_id": "p1", "quantity_milli": 1000}]}); a("ShiftOpened", {"shift_id": "h1", "float_amount": 100, "currency": "RWF"}); t.sale("s1", "p1", 1000, 10)
+        a("ProductCreated", {"product_id": "p1", "name": "Rice", "unit": "kg", "price": 1800, "track_stock": True, "currency": "RWF"}); a("StockReceived", {"stock_receipt_id": "r1", "lines": [{"product_id": "p1", "quantity_milli": 5000}]}); a("ShiftOpened", {"shift_id": "h1", "float_amount": 100, "currency": "RWF"}); t.sale("s1", "p1", 1000, 10)
         i = t.ok("invoicing:invoices.write", "POST", body={"customer": "c", "lines": t.lines()}); t.ok("crm:contacts.write", "POST", body={"kind": "customer"}); pr = t.ok("projects:projects.write", "POST", body={"name": "x"}); t.ok("projects:tasks.write", "POST", body={"project": pr["id"], "title": "y"})
         R = json.load(open(os.path.join(ROOT, "catalog", "files.v1.json"), encoding="utf-8")); t.ok("documents:files.write", "POST", body={"record_kind": sorted(R["record_kinds"])[0], "record": "r", "kind": sorted(R["kinds"])[0], "data": base64.b64encode(b"%PDF-1.4\n%%EOF\n").decode()})
         sid = t.p.hr.add(t.biz, "boss", "permanent", "2026-01-01", "x"); t.p.hr.set_entitlement(t.biz, sid, "annual", 40); t.ok("hr:leave.write", "POST", body={"staff": sid, "kind": "annual", "half_days": 2, "first_day": "2027-02-01", "last_day": "2027-02-01"}); t.p.business.db.execute("insert or ignore into biz(lynkoid,country,currency) values(?,'RW','RWF')", (t.biz,)); t.ok("checkout:paylinks.write", "POST", body={"kind": "pay_link", "amount_minor": 500})
         t.p.business.db.execute("insert or ignore into biz(lynkoid,country,currency) values(?,'RW','RWF')", (t.biz,)); t.p.business.take_username(t.biz, "cornershop", now=1_800_000_000)
+        t.ok("stock:holds.write", "POST", body={"product": "p1", "quantity_thousandths": 1, "order": "w1"})
         for scope in ("map:places.write", "map:areas.write", "check:codes.write", "trace:passes.write"): t.ok(scope, "POST", body=F["samples"][scope])
         t.p.contact.of(t.biz).add_agent("ama", "Ama"); t.ok("chat:conversations.write", "POST", body=F["samples"]["chat:conversations.write"]); t.ok("ops:records.write", "POST", body={**F["samples"]["ops:records.write"], "app": t.own_app()})
         t.p.map_cloud.know("st1", "street", now=1_800_000_000); t.p.map_cloud.say_name("st1", "en", "Old Road", "official", "council", now=1_800_000_000)

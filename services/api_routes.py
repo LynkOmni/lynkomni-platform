@@ -65,16 +65,11 @@ def register(p):
             out.append({"id": x["sale_id"], "made_at": _epoch(e["ts"]), "currency": x["currency"], "total_minor": x["total"], "tax_minor": x["tax_total"], "discount_minor": x["discount_total"], "returned_minor": back.get(x["sale_id"], 0), "voided": x["sale_id"] in gone,
                         "lines": [{"product": l["product_id"], "quantity_thousandths": l["quantity_milli"], "unit_minor": l["unit_price"], "total_minor": l["line_total"]} for l in x["lines"]]})
         return out
-    def products(m, q):
-        out = {}
-        for e in store.of(m, "ProductCreated", "ProductUpdated", "ProductArchived"):
-            x = e["payload"]; r = out.get(x["product_id"])
-            if e["type"] == "ProductCreated": out[x["product_id"]] = {"id": x["product_id"], "name": x["name"], "unit": x["unit"], "price_minor": x["price"], "currency": x["currency"], "barcode": x.get("barcode"), "sku": x.get("sku"), "tracks_stock": x["track_stock"], "archived": False, "changed_at": _epoch(e["ts"])}
-            elif r and e["type"] == "ProductArchived": r.update(archived=True, changed_at=_epoch(e["ts"]))
-            elif r:
-                for a, b in x["changes"].items(): r.update({{"price": "price_minor", "track_stock": "tracks_stock"}.get(a, a): b} if a != "tax_code" else {})
-                r["changed_at"] = _epoch(e["ts"])
-        return list(out.values())
+    goods = p.outside_goods
+    def product(i, r): return {"id": i, "name": r["name"], "unit": r["unit"], "price_minor": r["price"], "currency": r["currency"], "barcode": r["barcode"], "sku": r["sku"], "tracks_stock": bool(r["track_stock"]), "archived": r["archived"], "waiting": r["waiting"], "changed_at": _epoch(r["at"])}
+    def products(m, q): return [product(i, r) for i, r in goods.known(m).items()]
+    def send_product(m, b, i=None): i = goods.send(m, {{"price_minor": "price", "tracks_stock": "track_stock"}.get(k, k): v for k, v in b.items()}, i); return product(i, goods.known(m)[i])
+    writes("pos:catalog.write", send_product, lambda m, i, b: send_product(m, b, i))
     def shifts(m, q):
         out = {}
         for e in store.of(m, "ShiftOpened", "ShiftClosed"):
@@ -96,6 +91,10 @@ def register(p):
             elif t == "ReturnRecorded": [move(e, l["product_id"], l["quantity_milli"]) for l in x["lines"] if l["restock"]]
         return [{"id": k, "quantity_thousandths": v, "below_nothing": v < 0, "changed_at": at[k]} for k, v in level.items()]
     reads("pos:sales.read", sales); reads("pos:catalog.read", products); reads("pos:shifts.read", shifts); reads("stock:stock.read", stock)
+    def hold(m, b):
+        if b["product"] not in goods.known(m): raise KeyError("there is no such product")
+        return goods.hold(m, b["product"], b["quantity_thousandths"], b["order"], next((x["quantity_thousandths"] for x in stock(m, {}) if x["id"] == b["product"]), 0))
+    reads("stock:holds.read", lambda m, q: goods.holds(m)); writes("stock:holds.write", hold, lambda m, i, b: goods.let_go(m, i))
 
     # ---- LynkInv
     def invoice(i, v): return {"id": i, "number": f"{v['series']}{v['number']}", "customer": v["customer"], "state": p.invoicing.state(i), "currency": v["currency"], "net_minor": v["net_minor"], "tax_minor": v["tax_minor"], "total_minor": v["total_minor"], "paid_minor": v["paid_minor"], "credited_minor": v["credited_minor"], "owed_minor": p.invoicing.outstanding(i), "issued_at": int(v["issued_at"]), "due_at": int(v["due_at"])}
