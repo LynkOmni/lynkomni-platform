@@ -1,0 +1,33 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ms",
+ "native": "Bahasa Melayu",
+ "source_sha256": "9dce20d401f1d37d104e626c994a5baef250a9d62bc14ef33fb47687111012af",
+ "texts": {
+  "oc_busiest": "Masa paling sibuk",
+  "oc_e_how": "Taip nombor bulat, atau biarkan kotak kosong.",
+  "oc_e_room": "Ini bukan nombor bulat dari 1 hingga {n}.",
+  "oc_enough": "Bilangan tertinggi pada 9 daripada 10 hari",
+  "oc_few": "Belum cukup hari. Halaman ini terisi sendiri daripada daftar masuk dan pelawat yang direkodkan.",
+  "oc_hour": "Jam",
+  "oc_l_busy": "Sibuk",
+  "oc_l_full": "Penuh",
+  "oc_l_nearly": "Hampir penuh",
+  "oc_l_over": "Melebihi had",
+  "oc_l_quiet": "Lengang",
+  "oc_now": "Di dalam sekarang",
+  "oc_of": "{n} daripada {most}",
+  "oc_open": "Orang yang tidak mendaftar keluar dikira paling lama {h} jam.",
+  "oc_over_hours": "Jam yang melebihi had",
+  "oc_room": "Bilangan orang paling ramai pada satu masa",
+  "oc_room_help": "Biarkan kosong jika tiada had. Pintu tidak pernah menghalang sesiapa; anda hanya melihat amaran di sini.",
+  "oc_sample": "Angka contoh untuk mencuba halaman ini. Rekod anda sendiri muncul di sini sebaik sahaja anda menggunakan perkhidmatan ini.",
+  "oc_title": "Sejauh mana tempat ini penuh",
+  "oc_top": "Bilangan tertinggi setakat ini",
+  "oc_total": "Hanya jumlah keseluruhan disimpan di sini, tidak sekali-kali siapa yang berada di dalam.",
+  "oc_week": "Minggu yang biasa",
+  "oc_week_help": "Bilangan orang yang biasa pada saat paling sibuk bagi setiap jam, sepanjang {n} minggu lalu. Sesuatu jam kekal kosong sehingga ada {d} hari seperti itu."
+ }
+}

@@ -664,6 +664,9 @@
    "id": "attendance_reports",
    "blueprint": "63 (NEW UPDATE 4, LynkAttend in full; build section 3B)",
    "items": [
+    "occupancy_now",
+    "occupancy_week",
+    "occupancy_room",
     "hours_report",
     "manager_history",
     "billing_count"

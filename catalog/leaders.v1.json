@@ -2532,8 +2532,8 @@
     {
      "id": "occupancy_analytics",
      "leader": "Occupancy analytics from badges, Wi-Fi and sensors",
-     "lynkomni": "Not yet",
-     "built": false,
+     "lynkomni": "How full the place is now, a usual week hour by hour, the busiest time and hours over the business's own limit, counted from check-ins and visitors as totals only, never who was inside",
+     "built": true,
      "build_in": "13"
     }
    ],

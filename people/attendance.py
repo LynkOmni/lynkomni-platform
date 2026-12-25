@@ -479,6 +479,7 @@ class Attendance:
         """Removes every personal detail (name, contacts, ID number, IDCN, PIN, face or finger pattern on the devices). The PIN's
         hash stays in the group so it is never given again. Hours the law requires stay, locked, with nothing personal on them."""
         m = s._m(member); n = _now(now)
+        for (x,) in s.db.execute("select distinct place from at_records where member=?", (member,)).fetchall(): s.p.occupancy.before_deletion(x, n)   # totals without names stay
         pl = s._place(m["place"]); years = s._hours_years(pl["country"])
         for (in_at, minutes) in s.db.execute("select in_at, minutes from at_records where member=? and minutes is not null", (member,)).fetchall():
             if years: s.db.execute("insert into at_hours values(?,?,?,?,?)", (merchant, m["place"], s._local(pl["tz"], in_at)[0], minutes, n + years * 365 * DAY))

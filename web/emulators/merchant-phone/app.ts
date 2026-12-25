@@ -102,6 +102,7 @@ import type { OtOrder, OutsideDesk, otSample } from "../../../ts/src/outsideview
 import { paymentOptions } from "../../../ts/src/payments.js";
 import type { CartDemo, CpLook } from "../../../ts/src/cartdemo.js";
 import { ScreenShow, ssAct, ssInput, ssManageHtml, ssNewForm, ssToday } from "../../../ts/src/screenshow.js";
+import type { OcFull, OcLook, OcStay } from "../../../ts/src/occupancylive.js";
 import { LiveVisits, vpAct, vpInput, vpManageHtml } from "../../../ts/src/visitlive.js";
 import { quJourneysHtml } from "../../../ts/src/queuejourneys.js";
 
@@ -345,7 +346,7 @@ const AT_PAGES: Record<string, { title: string; draw: () => string }> = {
   attendance_leave: { title: "ppl_at_leave", draw: () => leaveView(PH.att, atLook()) }, attendance_events: { title: "ppl_at_events", draw: () => eventsView(PH.att, atLook()) },
   attendance_devices: { title: "ppl_at_door_devices", draw: () => devicesView(PH.att, atLook()) + `<div data-item="att_add_device">${devicesCard(PH, "attendance", DEVICES, t, icon, mayAddDevice())}</div>` },
   attendance_door: { title: "ppl_door_title", draw: () => atDoor(PH.att, atLook(), SPEAK, true) + wasThisYou(PH.att, atLook()) + `<p class="sub">${doorSamples(PH.att, t).map((x) => esc(x)).join("<br>")}</p>` },
-  attendance_reports: { title: "ppl_reports", draw: () => reportsView(PH.att, atLook()) },
+  attendance_reports: { title: "ppl_reports", draw: () => fullCards() + reportsView(PH.att, atLook()) },
 };
 /** LynkQueue in full (ts/src/queuedesk.ts): each sub-page of app.lynkomni.com/queue. The kiosk and the calling screen also run here,
  *  on a tablet on a stand or any screen with a browser; LynkKiosk, LynkDScreen and LynkCDisplay have their own emulators. */
@@ -353,6 +354,21 @@ const quLook = (): QuLook => ({ ...atLook(), place: shop(), powered: `<small cla
 /** Visitors invited before the day (ts/src/visitlive.ts): expected visitors, the paper they sign and, for managers, the names to check. */
 const VISIT = new LiveVisits({ now: Date.now, tz: () => pack().tz, id: newId, digits: (n) => Array.from({ length: n }, () => randomBelow(10)).join(""), people: () => PH.att.people,
   signIn: (v, doc, waits) => { PH.att.vdraft = { name: v.name, host: v.host, doc, guardian: false }; PH.att.visitorIn(waits); return PH.att.visitors[0]!.id; }, emit: (type, payload) => { emit(type, payload, "server"); } });
+/** How full the place is (ts/src/occupancylive.ts, a later part). The past weeks are sample stays without a person; today is this device's own check-ins and visitors. */
+let ocPast: { key: string; stays: OcStay[] } | null = null;
+function ocStays(): OcStay[] {
+  const today = Math.floor(Date.now() / 86_400_000), key = `${today} ${pack().tz}`;
+  if (ocPast?.key !== key) {
+    const stays: OcStay[] = [], off = Math.round((Date.parse(new Date().toLocaleString("en-US", { timeZone: pack().tz })) - Date.parse(new Date().toLocaleString("en-US", { timeZone: "UTC" }))) / 1000);
+    for (let d = today - 57; d < today; d++) { const w = (d + 3) % 7; if (w === 6) continue; for (let i = 0; i < 9 + ((w * 5 + d) % 6); i++) { const a = (d * 86_400) - off + (7 + ((i * 3 + d) % 5)) * 3600 + ((i * 17 + d * 7) % 60) * 60; stays.push([a, a + (3 + ((i + w) % 6)) * 3600 + ((i * 11) % 60) * 60]); } }
+    ocPast = { key, stays };
+  }
+  const s = (x: number): number => Math.floor(x / 1000);
+  return [...ocPast.stays, ...PH.att.recs.map((r): OcStay => [s(r.inAt), r.outAt === null ? null : s(r.outAt)]), ...PH.att.visitors.filter((v) => v.state === "inside").map((): OcStay => [s(Date.now()) - 60, null])];
+}
+const FULL: OcFull = madeLater<OcFull>((): OcFull => new (late<typeof OcFull>("OcFull"))({ now: Date.now, tz: () => pack().tz, stays: ocStays }));
+const ocLook = (): OcLook => ({ t, locale: locale(), dir: SPEAK.dir(S.lang), place: shop(), sample: true });
+function fullCards(): string { if (!lateReady()) { whenLate(() => draw()); return skeletonHtml("cards", t("loading")); } return FULL.html(ocLook()); }
 const visitWho = (): { id: string; boss: boolean } => ({ id: PH.att.me, boss: S.role === "owner" || S.role === "manager" });
 function visitCards(): string {
   if (!VISIT.visits.length && !VISIT.paper) { VISIT.setPaper(t("vp_paper"), t("ppl_at_fire_note")); const p = PH.att.people, d = VISIT.today(); if (p[1] && p[2]) { VISIT.invite({ names: ["Ama Mensah"], host: p[1].id, from: d, until: d, start: 0, end: 1439, paper: true }, { id: p[2].id, boss: false }); VISIT.shown = []; } VISIT.pform = { title: t("vp_paper"), text: t("ppl_at_fire_note") }; }
@@ -2263,6 +2279,7 @@ function act(a: string): void {
     if (a === "at:new") S.hub = "attendance_new"; else if (a === "at:donenew") S.hub = "attendance_people";
     draw(); return;
   }
+  if (a.startsWith("oc:") && FULL.act(a, ocLook)) { draw(); return; }
   if (vpAct(a, VISIT, visitWho())) { draw(); return; }
   if (ssAct(a, SHOW, SHOW_FORM, showWho(), Date.now(), showToday())) { draw(); return; }
   if (a.startsWith("qu:")) { PH.q.act(a, { online: online(), partner: !S.realUser, pairCode, redraw: draw }); draw(); return; }
@@ -2449,7 +2466,7 @@ function onInput(el: HTMLInputElement): void {
   if (k.startsWith("ms:")) { if (lateReady()) mdDesk().input(k.slice(3), el.value); return; }   // typed and kept, never redrawn
   if (k.startsWith("shv:")) { if (el.tagName !== "SELECT" && sharedInput(SHV, k, el.value)) draw(); return; }   // the message pages (CONNECT UPDATE 71.7)
   if (k.startsWith("at:")) { if (el.tagName !== "SELECT" && PH.att.input(k, el.value)) draw(); return; }
-  if (ssInput(k, el.value, SHOW_FORM) || vpInput(k, el.value, VISIT)) return;
+  if (ssInput(k, el.value, SHOW_FORM) || vpInput(k, el.value, VISIT) || (k === "oc:room" && FULL.input(k, el.value))) return;
   if (k.startsWith("qu:")) { if (el.tagName !== "SELECT" && PH.q.input(k, el.value)) draw(); return; }
   if (k.startsWith("sv:")) { if (el.tagName !== "SELECT" && PH.s.input(k, el.value)) draw(); return; }
   if (k === "emp_filter") { EMP.filter = el.value.slice(0, 40); draw(); return; }

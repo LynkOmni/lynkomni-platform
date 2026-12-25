@@ -110,6 +110,9 @@ class Platform(_Base):
         from people.visits import Visits, register as register_visits_13
         s.visits = Visits(s)                                  # visitors invited before the day (build section 13)
         register_visits_13(s.flow, s)
+        from people.occupancy import Occupancy, register as register_occupancy_13
+        s.occupancy = Occupancy(s)                            # how full a place is, as totals only (build section 13)
+        register_occupancy_13(s.flow, s)
         from people.queue import Queue
         s.queue = Queue(s.cloud, s, s.notifier, SandboxPeopleMessages())             # LynkQueue in full (build section 3B)
         from people.survey import Survey
