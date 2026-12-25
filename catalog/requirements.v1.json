@@ -14987,6 +14987,266 @@
    "proves": [],
    "status": "passed",
    "report": "ts/test/johnny_exc.test.ts; project doc claude/lynkomni-lynkexchange-tasks.md"
+  },
+  {
+   "id": "POS-01",
+   "title": "One price list for a chain",
+   "does": "Prices by shop, customer and area, each from its own minute",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "The nearest price wins, and a new one starts on its minute",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-02",
+   "title": "Labels of the scale",
+   "does": "Reads price and weight labels, a weighed item and ordinary codes",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "A wrong check digit is never sold and the weight is rounded once",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-03",
+   "title": "Offers that overlap",
+   "does": "Three for a price, buy three pay two, a part off, and two together on the same goods",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "The mix that saves most is found and no piece is used twice",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-04",
+   "title": "Everything on one receipt",
+   "does": "Spend and save, a hand discount, bottle deposits, tax inside and on top, and coins",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "Every part adds up to the total exactly",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-05",
+   "title": "Who may do what",
+   "does": "A cashier asks for more discount than allowed, and a sale is dropped",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "Another person says yes with their own PIN, and nobody approves themselves",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-06",
+   "title": "One sale paid three ways",
+   "does": "A gift card, a card that is refused, mobile money and cash",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "Only a confirmed payment closes the sale, and only the cash part is rounded",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-07",
+   "title": "Things come back",
+   "does": "Pieces of an offer come back one by one, after a month too",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "Never more than was paid, the way it was paid, with a manager above the limit",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-08",
+   "title": "No receipt",
+   "does": "A gift comes back with no receipt",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "Store credit at the lowest price of the last weeks, with a manager",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-09",
+   "title": "Held here, paid there",
+   "does": "A basket is held at one till and paid at another after a price change",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "It is paid once, at the price of the moment",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-10",
+   "title": "Lay-by",
+   "does": "A lamp is paid in parts",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "It is handed over only when all of it is confirmed",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-11",
+   "title": "The drawer",
+   "does": "Cash in, cash out, the safe, and a count that is short",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "The count is blind, never changes, and a large difference has a reason",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-12",
+   "title": "An item with an age",
+   "does": "Wine is bought, and once refused",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "How it was checked is kept, never a birth date",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-13",
+   "title": "A recall in the middle of the day",
+   "does": "Milk is stopped while it sits in an open basket",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "No till sells it and the receipts that hold it are found",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-14",
+   "title": "A day with no network",
+   "does": "Two tills sell all day and join later, in any order and twice",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "The day's figures are the same every time",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-15",
+   "title": "Practice",
+   "does": "A new cashier learns on the real till",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "Nothing reaches a figure, a receipt number or the drawer",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-16",
+   "title": "Signs for a manager",
+   "does": "Four cashiers, one with many voids and one who is new",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "Only a clear sign on enough sales is shown, and it accuses nobody",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-17",
+   "title": "Self-scanning",
+   "does": "Shoppers scan their own goods",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "Weight, goods taken off and age are looked at, the rest by a fair draw",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-18",
+   "title": "A table of three",
+   "does": "Choices inside choices, courses, stations, an allergy and a dish that ran out",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "Each dish goes to its station once, with its warning",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-19",
+   "title": "Two tables, one bill",
+   "does": "Tables join and the bill is split four ways, with a service charge and tips",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "Every way adds up to the last coin, and the team gets all the tips",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
+  },
+  {
+   "id": "POS-20",
+   "title": "The busiest day",
+   "does": "300 large baskets with up to eight offers each",
+   "products": [
+    "lynkpos"
+   ],
+   "passes": "Every total is exact and no basket is slower than a person",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_pos.test.ts"
   }
  ]
 }

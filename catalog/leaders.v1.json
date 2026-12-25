@@ -26,12 +26,169 @@
    "name": "LynkPOS",
    "kind": "product",
    "home_section": "14",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "GK Software CLOUD4RETAIL with OmniPOS (the most new till installations worldwide in the Datos Insights Global POS Software study 2026), with Square compared for small shops and Toast for restaurants",
+   "sources": [
+    "https://www.morningstar.com/news/business-wire/20261110966146/gk-software-remains-the-global-leader-in-new-pos-system-installations",
+    "https://itbrief.com.au/story/gk-tops-ihl-retail-pos-study-on-ai-resilience",
+    "https://gk-software.com/us/industries/fashion-department-stores",
+    "https://www.gk-software.com/solutions/gk-cloud4retail",
+    "https://squareup.com/us/en/retail/capabilities",
+    "https://squareup.com/us/en/feature-log?audience=RETAIL",
+    "https://pos.toasttab.com/restaurants",
+    "https://pos.toasttab.com/ca"
+   ],
+   "gaps": [
+    {
+     "id": "chain_prices",
+     "leader": "Central prices for every shop and format",
+     "lynkomni": "Prices by shop, customer group and area, each from its minute",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/tillprice.ts (POS-01); its screens are still to build"
+    },
+    {
+     "id": "scales",
+     "leader": "Scales and labels at the till and in self-service",
+     "lynkomni": "Labels with a price or grams, check digits, weighed goods",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/tillprice.ts (POS-02); its screens are still to build"
+    },
+    {
+     "id": "promotions",
+     "leader": "A promotion engine across all touchpoints",
+     "lynkomni": "Six kinds of offer, codes, days and hours; the mix that saves most of all tried",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/tillprice.ts (POS-03, POS-04, POS-20); its screens are still to build"
+    },
+    {
+     "id": "roles_and_reasons",
+     "leader": "Permissions and manager approval",
+     "lynkomni": "Limits by role that a business may only make stricter; another person's yes, never the asker's",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/tilllive.ts (POS-05); its screens are still to build"
+    },
+    {
+     "id": "split_ways",
+     "leader": "Several ways to pay in one sale, also with no connection",
+     "lynkomni": "Cash counts at once, everything else on the provider's word; coins rounded on the cash part only",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/tilllive.ts (POS-06); its screens are still to build"
+    },
+    {
+     "id": "returns",
+     "leader": "Full and part refunds and exchanges",
+     "lynkomni": "What each piece really cost, back the way it was paid; store credit without a receipt",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/tilllive.ts (POS-07, POS-08); its screens are still to build"
+    },
+    {
+     "id": "hold_and_layby",
+     "leader": "Baskets fetched at another till, payment in parts",
+     "lynkomni": "A held basket moves once; lay-by is handed over only when all is confirmed",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/tilllive.ts (POS-09, POS-10); its screens are still to build"
+    },
+    {
+     "id": "cash_control",
+     "leader": "Drawer sessions and cash management",
+     "lynkomni": "A blind count, safe drops, a second person for cash out, a reason for a large difference",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/tilllive.ts (POS-11); its screens are still to build"
+    },
+    {
+     "id": "age_and_recall",
+     "leader": "Age checks and stopped items",
+     "lynkomni": "How it was checked and never a birth date; an item stopped at every till, its receipts found",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/tilllive.ts (POS-12, POS-13); its screens are still to build"
+    },
+    {
+     "id": "resilience",
+     "leader": "Selling through an outage",
+     "lynkomni": "A whole day with no network joins in any order and counts once",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/tilllive.ts (POS-14); its screens are still to build"
+    },
+    {
+     "id": "training",
+     "leader": "A practice mode",
+     "lynkomni": "The same till, with nothing reaching a figure",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/tilllive.ts (POS-15); its screens are still to build"
+    },
+    {
+     "id": "loss_prevention",
+     "leader": "Loss prevention at the till and in self-checkout",
+     "lynkomni": "Signs beside the others, on enough sales, never an accusation; checks by weight, goods taken off, age and a fair draw",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/tilllive.ts (POS-16, POS-17); its screens are still to build"
+    },
+    {
+     "id": "tables_and_courses",
+     "leader": "Tables, coursing, nested choices, allergens and kitchen screens",
+     "lynkomni": "The same, with a warning that travels with the dish and asks the kitchen when nothing is written",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/tablelive.ts (POS-18); its screens are still to build"
+    },
+    {
+     "id": "split_checks",
+     "leader": "Split checks, service charges and tip sharing",
+     "lynkomni": "Four ways to split, service and tips to the last coin; the house takes none of the tips",
+     "built": false,
+     "build_in": "14",
+     "where": "The rules and engine are in ts/src/tablelive.ts (POS-19); its screens are still to build"
+    },
+    {
+     "id": "picture_recognition",
+     "leader": "Produce and goods recognised by a camera at self-checkout",
+     "lynkomni": "A suggestion the shopper confirms, on the device, with no picture kept and no face looked at",
+     "built": false,
+     "build_in": "14"
+    },
+    {
+     "id": "fuel",
+     "leader": "Pumps and shop in one till for petrol stations",
+     "lynkomni": "Through LynkStation once its mark is there",
+     "built": false,
+     "build_in": "14"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "POS-01",
+    "POS-02",
+    "POS-03",
+    "POS-04",
+    "POS-05",
+    "POS-06",
+    "POS-07",
+    "POS-08",
+    "POS-09",
+    "POS-10",
+    "POS-11",
+    "POS-12",
+    "POS-13",
+    "POS-14",
+    "POS-15",
+    "POS-16",
+    "POS-17",
+    "POS-18",
+    "POS-19",
+    "POS-20"
+   ],
+   "status": "building"
   },
   {
    "id": "lynkacc",
