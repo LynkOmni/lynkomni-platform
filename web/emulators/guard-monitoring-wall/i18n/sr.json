@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "sr",
+ "native": "Српски",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Аларми",
+  "gwl_k_crash": "Судар",
+  "gwl_k_custody": "Покидан печат",
+  "gwl_k_other": "Аларм",
+  "gwl_k_tamper": "Неовлашћено дирање",
+  "gwl_k_theft": "Могућа крађа",
+  "gwl_k_urgent": "Хитно: потребна контролна соба",
+  "gwl_more": "Још аларма: {n}",
+  "gwl_n_taken": "У обради: {n}",
+  "gwl_n_waiting": "На чекању: {n}",
+  "gwl_nobody": "Још нико није преузео",
+  "gwl_old": "Није ажурно. Последње вести у {time}.",
+  "gwl_quiet": "Нема отворених аларма",
+  "gwl_rule": "Аларм никада није оптужба.",
+  "gwl_since": "Од {time}",
+  "gwl_taken": "У обради",
+  "gwl_truck": "Камион {n}",
+  "gwl_van": "Комби {n}",
+  "title": "Зид за надзор LynkSentry"
+ }
+}

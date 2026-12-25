@@ -12,10 +12,11 @@ action carries duress so the cloud raises the silent alert; owner rule 2026-11-2
 import re
 
 USSD_MAX = 182
-MENU = ("sell", "today", "stock", "help")
-SCREENS = ("menu", "product", "qty", "pin", "done", "today", "stock", "help", "bye")
+MENU = ("sell", "today", "stock", "help", "sos")      # a new line goes at the end: a number never changes its meaning
+SCREENS = ("menu", "product", "qty", "pin", "done", "today", "stock", "help", "sos", "sos_sent", "bye")
 MAIN_MENU = "00"                                    # NAVIGATION UPDATE 102.3: 00 goes to the Main menu from every menu, 0 stays Back
-SUB_MENUS = ("product", "today", "stock", "help")   # the menus that have a Back line; typing screens (quantity, PIN) never take 00
+SUB_MENUS = ("product", "today", "stock", "help", "sos") # the menus that have a Back line; typing screens (quantity, PIN) never take 00
+SOS_WORD = "sos"                                      # LynkSentry (catalog/protection.v1.json sos): the same word everywhere, typed or said, from any page
 VOICE_BACK = "back"                                  # the voice gateway's word for back (its recogniser gives the meaning, not the language)
 # MENU ORDER (owner 2026-12-18, catalog/navigation.v1.json menu_order basic_phone): a numbered menu keeps its numbers in every
 # language; a long list shows PER_PAGE lines and "9 More" for the next page (0 goes back a page, then to the menu).
@@ -39,6 +40,12 @@ def heard(text, names=()):
             if _fold(n) == _fold(t):
                 return str(i + 1)
     return t
+
+
+def asks_sos(text):
+    """The word SOS, in any case, with or without full stops, spaces or wide letters; never a longer word."""
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFKC", str(text or "")).lower() if unicodedata.category(c).startswith("L")) == SOS_WORD and not any(c.isdigit() for c in str(text))
 
 
 def start():
@@ -78,6 +85,10 @@ def page(state, ctx):
         return [("ch_stock_line", {"name": p[0], "level": p[2]}) for p in shown] + ([("ch_more", {"n": MORE})] if more else []) + [("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
     if s == "help":
         return [("ch_help", {}), ("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
+    if s == "sos":
+        return [("ch_sos", {}), ("ch_sos_yes", {"n": 1}), ("ch_back", {"n": 0}), ("ch_main_menu", {"n": MAIN_MENU})]
+    if s == "sos_sent":
+        return [("ch_sos_sent", {})]
     return [("ch_bye", {})]
 
 
@@ -86,11 +97,14 @@ def step(state, text, ctx):
     returned only after a correct PIN (ctx["pin_ok"](text))."""
     s, t = dict(state), (text or "").strip()
     scr = s["screen"]
+    if asks_sos(t) and scr not in ("bye", "done"):               # help is never behind a menu or a PIN
+        s["screen"] = "sos_sent"
+        return s, True, {"sos": True}
     if t == MAIN_MENU and scr in SUB_MENUS: return start(), False, None
     if scr == "menu":
         if t == "0": s["screen"] = "bye"; return s, True, None
         if t.isdigit() and 1 <= int(t) <= len(MENU):
-            s["screen"] = {"sell": "product", "today": "today", "stock": "stock", "help": "help"}[MENU[int(t) - 1]]
+            s["screen"] = {"sell": "product", "today": "today", "stock": "stock", "help": "help", "sos": "sos"}[MENU[int(t) - 1]]
         return s, False, None
     if scr in ("product", "stock") and t == MORE and _window(s, ctx["products"])[1]:
         s["off"] = s.get("off", 0) + PER_PAGE
@@ -114,6 +128,11 @@ def step(state, text, ctx):
             s["screen"] = "done"
             return s, True, {"sale": s["prod"], "qty_milli": s["qty"] * 1000, "duress": True}
         return start(), False, None                               # a wrong PIN records nothing and goes back to the menu
+    if scr == "sos":
+        if t == "1":
+            s["screen"] = "sos_sent"
+            return s, True, {"sos": True}
+        return (start(), False, None) if t == "0" else (s, False, None)
     if scr in ("today", "stock", "help"):
         return (start(), False, None) if t == "0" else (s, False, None)
     return s, True, None
@@ -121,7 +140,9 @@ def step(state, text, ctx):
 
 def parse_sms(text):
     """A text-message command, the same numbers as the menu so it works in every language: "1 <product> <quantity> <PIN>" sells,
-    "2" today's sales, "3" stock, "4" help. None when the message is not a command."""
+    "2" today's sales, "3" stock, "4" help, "5" asks whether to send an SOS and "5 1" sends it, like the word SOS. None when the message is not a command."""
+    if asks_sos(text):
+        return {"command": "sos_sent"}
     parts = re.split(r"\s+", (text or "").strip())
     if not parts or not parts[0].isdigit() or not 1 <= int(parts[0]) <= len(MENU):
         return None
@@ -130,6 +151,8 @@ def parse_sms(text):
         if len(parts) != 4 or not all(x.isdigit() for x in parts[1:]) or int(parts[1]) < 1 or not 1 <= int(parts[2]) <= 999:
             return {"command": "help"}
         return {"command": "sell", "product": int(parts[1]) - 1, "qty_milli": int(parts[2]) * 1000, "pin": parts[3]}
+    if what == "sos" and parts[1:] == ["1"]:
+        return {"command": "sos_sent"}
     return {"command": what}
 
 

@@ -69,6 +69,12 @@ class Shared:
                     out.append({"source": "bill_due", "date": b["due"], "ref": k})
         if "lock_date" in ids and s.p.books.lock_date(m):
             out.append({"source": "lock_date", "date": s.p.books.lock_date(m), "ref": "lock_date"})
+        if "task" in ids:
+            for k, t in s.p.projects.tasks.items():
+                if t["merchant"] == m and t["due"] is not None and t["state"] not in ("done", "cancelled"): out.append({"source": "task", "date": day(t["due"] * 86400), "ref": k})
+        if "leave" in ids:                                              # that someone is away and until when; never what kind of leave it is
+            for k, q in s.p.hr.leave.items():
+                if q["merchant"] == m and q["state"] == "approved": out.append({"source": "leave", "date": q["first"], "ref": k, "until": q["last"]})
         return sorted([x for x in out if start <= x["date"] <= end], key=lambda x: (x["date"], x["source"], x["ref"]))
 
     # ---- one address book ----------------------------------------------------------------------------------------------------------

@@ -33,7 +33,7 @@ export interface VoForecast { voyage: string; source: string; made: number; hour
 export interface VoNoon { id: string; voyage: string; from: number; to: number; distance_m: number; speed_mms: number; gaps: number; fuel_ml: number | null; fuel_check: boolean; left_m: number | null; arrives: number | null; confirmed: string | null }
 export interface VoArrival { at: number; left_m: number; speed_mms: number; source: "speed_made_good" | "usual_speed"; late_s: number }
 interface VoFuel { vessel: string; t: number; ml: number; taken: boolean; by: string }
-interface VoCatch { id: string; voyage: string; species: string; kept_g: number; returned_g: number; t: number; check: boolean; by: string }
+interface VoCatch { id: string; voyage: string; species: string; name: string; kept_g: number; returned_g: number; t: number; check: boolean; by: string }
 interface VoDuty { person: string; from: number; to: number }
 
 const voWhole = (n: unknown): n is number => typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
@@ -484,7 +484,7 @@ export class LiveSea {
     if (!c.species.trim() || !voWhole(c.kept_g) || !voWhole(c.returned_g) || c.kept_g + c.returned_g === 0) return voNo("not_whole");
     if (v.state !== "under_way" && v.state !== "in_port") return voNo("state");
     const id = this.id("c"), check = !!c.place && this.areas.some((a) => a.kind === "protected" && locInZone(c.place!, a.zone));
-    this.catches.push({ id, voyage: c.voyage, species: c.species.trim().toLowerCase(), kept_g: c.kept_g, returned_g: c.returned_g, t: this.now(), check, by: c.by });
+    this.catches.push({ id, voyage: c.voyage, species: c.species.trim().toLowerCase(), name: c.species.trim(), kept_g: c.kept_g, returned_g: c.returned_g, t: this.now(), check, by: c.by });
     return { ok: true, id, check };
   }
   land(voyage: string, species: string, g: number, by: string): VoRes {

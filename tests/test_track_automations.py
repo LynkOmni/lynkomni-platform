@@ -7,6 +7,7 @@ import uuid
 
 from core import track_automations as R
 from contract.tools.validate_contract import uuid7
+from tests.deliverer_ok import ready
 from services import tracking as T
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -74,9 +75,9 @@ class OnThePlatform(unittest.TestCase):
 
     def deliver(self, eta_s=600):
         from merchant.delivery import SandboxDeliveryPartner
-        a = str(uuid.uuid4()); self.p.deliveries.add_partner(a, SandboxDeliveryPartner(a, eta_s=eta_s))
+        a = str(uuid.uuid4()); self.p.deliveries.add_partner(a, SandboxDeliveryPartner(a, eta_s=eta_s)); ready(self.p, a, T0)
         d, o = uuid7(), uuid7()
-        self.p.deliveries.handle_request(self.m, {"event_id": uuid7(), "type": "DeliveryRequested", "payload": {"delivery_id": d, "order_id": o, "partner_id": a, "own_rider": False, "price": 1500, "currency": "USD"}}, now=T0)
+        self.code = self.p.deliveries.handle_request(self.m, {"event_id": uuid7(), "type": "DeliveryRequested", "payload": {"delivery_id": d, "order_id": o, "partner_id": a, "own_rider": False, "price": 1500, "currency": "USD"}}, now=T0)["code"]
         return d, o
 
     def of(self, type_): return [e["payload"] for e in self.p.c.store.of(self.m, type_)]
@@ -125,13 +126,13 @@ class OnThePlatform(unittest.TestCase):
         self.p.tracking.subscribe(self.m, "delivery", d, "sms", "en", now=T0)
         for r in self.p.tracking.t.recs.values(): r["practice"] = True
         self.assertEqual(self.p.track_automations.watch(self.m, T0 + 3700), [])
-        self.p.deliveries.partner_step(self.m, d, "picked_up", T0 + 3800); self.p.deliveries.partner_step(self.m, d, "delivered", T0 + 3900)
+        self.p.deliveries.partner_step(self.m, d, "picked_up", T0 + 3800); self.p.deliveries.partner_step(self.m, d, "delivered", T0 + 3900, code=self.code)
         self.assertEqual(self.of("TrackingDelayTold"), []); self.assertEqual(self.of("TrackingLoopClosed"), [])
         self.assertEqual([x for x in self.p.flow.drafts(self.m) if x["automation"] == "tracking-step-starts-next"], [])
 
     def test_delivered_drafts_the_rating_and_nothing_starts_until_a_person_confirms(self):
         d, _ = self.deliver()
-        self.p.deliveries.partner_step(self.m, d, "picked_up", T0 + 60); self.p.deliveries.partner_step(self.m, d, "delivered", T0 + 900)
+        self.p.deliveries.partner_step(self.m, d, "picked_up", T0 + 60); self.p.deliveries.partner_step(self.m, d, "delivered", T0 + 900, code=self.code)
         drafts = [x for x in self.p.flow.drafts(self.m) if x["automation"] == "tracking-step-starts-next"]
         self.assertEqual([(x["did"]["next"], x["did"]["kind"], x["did"]["record"]) for x in drafts], [("ask_rating", "delivery", d)])
         self.assertEqual(drafts[0]["state"], "waiting")
@@ -139,7 +140,7 @@ class OnThePlatform(unittest.TestCase):
     def test_an_ended_item_closes_its_loop_once_with_its_evidence_and_figures(self):
         d, o = self.deliver()
         self.p.tracking.subscribe(self.m, "delivery", d, "sms", "en", now=T0)
-        self.p.deliveries.partner_step(self.m, d, "picked_up", T0 + 600); self.p.deliveries.partner_step(self.m, d, "delivered", T0 + 1500)
+        self.p.deliveries.partner_step(self.m, d, "picked_up", T0 + 600); self.p.deliveries.partner_step(self.m, d, "delivered", T0 + 1500, code=self.code)
         closed = {x["kind"]: x for x in self.of("TrackingLoopClosed")}
         c = closed["delivery"]
         # requested and assigned at 10:00, on the way at 10:10, delivered at 10:25: 25 minutes, 4 steps, each inside its promise

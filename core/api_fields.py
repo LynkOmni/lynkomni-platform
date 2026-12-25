@@ -1,0 +1,158 @@
+"""What each permission takes and gives (catalog/api-fields.v1.json; LynkAPI, build section 11): one check for every request, real or practice, and
+the same answer from a practice place as from a real business. Pure rules, the same as ts/src/devfields.ts (shared cases:
+contract/vectors/developers.v1.json fields). Whole numbers only. A field or value is refused by name, and every wrong one is named at once."""
+import base64, datetime as dt, hashlib, re
+from core import developers as D, files as FL, map_rules as MR, tracking_pass as TP
+from core.books import ADDED_TAXES, round_div
+from core.money import FALLBACK_CURRENCY
+
+F = D._read("api-fields.v1.json"); DAY = 86400
+def _choices():
+    """The values a service knows, read from that service's own register, never written twice."""
+    out = {}
+    for k, where in F["choices"].items():
+        if isinstance(where, list): out[k] = where; continue
+        file, *path = where.split(" "); x = D._read(file)
+        for p in path: x = x[p]
+        out[k] = sorted({v for l in x.values() for v in l}) if isinstance(x, dict) and all(isinstance(l, list) for l in x.values()) else list(x)
+    return out
+OPEN_LEAVE = ("annual", "public_holiday", "unpaid")                      # every other kind of leave shows as other: it could tell something about a person
+CHOICES, MOVES = _choices(), D._read("project.v1.json")["moves"]
+
+
+def _day(v):
+    try: return isinstance(v, str) and len(v) == 10 and dt.date.fromisoformat(v).isoformat() == v
+    except ValueError: return False
+_whole = lambda v: isinstance(v, int) and not isinstance(v, bool) and abs(v) <= 2**53 - 1
+IS = {"text": lambda v: isinstance(v, str), "day": _day, "whole": _whole, "money": _whole, "yesno": lambda v: isinstance(v, bool), "list": lambda v: isinstance(v, list), "object": lambda v: isinstance(v, dict)}
+A = {"text": "text", "day": "a day such as 2027-01-31", "whole": "a whole number", "money": "a whole number", "yesno": "true or false", "list": "a list", "object": "an object"}
+
+
+def wrong(scope, body, changing=False):
+    """Every wrong field of a request, each in a few words; an empty list when it fits, None when this permission has no list yet."""
+    want = F["changes" if changing else "takes"].get(scope)
+    if want is None: return None
+    if not isinstance(body, dict) or not body: return ["send an object with fields"]
+    out = _of(want, body, scope)
+    for k in want:
+        inside = F["inside"].get(f"{scope} {k}"); v = body.get(k)
+        if inside and isinstance(v, list):
+            if not v and not want[k].endswith("?"): out.append(f"{k} is empty")
+            for i, x in enumerate(v, 1): out += [f"{k} {i}: {w}" for w in (_of(inside, x, f"{scope} {k}") if isinstance(x, dict) else ["is not an object"])]
+    return out[:20]
+def _of(want, body, name):
+    out = []
+    for k, kind in want.items():
+        v = body.get(k); t = kind.rstrip("?")
+        if v is None or v == "": out += [] if kind.endswith("?") else [f"{k} is needed"]
+        elif not IS[t](v): out.append(f"{k} is not {A[t]}")
+        elif f"{name} {k}" in CHOICES and v not in CHOICES[f"{name} {k}"]: out.append(f"{k} is one of " + ", ".join(CHOICES[f"{name} {k}"]))
+    return out + [f"{k} is not known here" for k in sorted(set(body) - set(want))]
+
+
+# ---- practice places: the same answer as a real business gives
+def reads(kind): return kind.replace(".", ":", 1) + ".read"
+def _utc(t): return dt.datetime.fromtimestamp(t, dt.timezone.utc)
+def _net(l): return round_div(l["quantity_thousandths"] * l["unit_minor"], 1000) - (l.get("discount_minor") or 0)
+def _invoice(place, r, now):
+    f = r["fields"]; nets = [_net(l) for l in f.get("lines") or []]; taxes = f.get("taxes") or []
+    net = sum(nets) if nets else (f.get("total_minor") or 0); each = lambda kinds: sum(round_div(n * x["rate_bp"], 10000) for n in (nets or [net]) for x in taxes if x["kind"] in kinds)
+    tax, held = each(ADDED_TAXES), each(("withholding",)); credited = sum(x["fields"]["amount_minor"] for x in place["records"] if x["kind"] == "invoicing.credit_notes" and x["fields"].get("invoice") == r["id"] and _whole(x["fields"].get("amount_minor")))
+    owed, due = net + tax - held - credited, r["at"] + (f.get("due_days") or 14) * DAY
+    return {"number": f"P{1 + sum(x['kind'] == r['kind'] and x['n'] < r['n'] for x in _numbered(place))}", "state": "credited" if owed == 0 and credited else "overdue" if now > due else "issued", "net_minor": net, "tax_minor": tax, "total_minor": net + tax, "paid_minor": 0, "credited_minor": credited, "owed_minor": owed, "issued_at": r["at"], "due_at": due}
+def _numbered(place): return [{**x, "n": int(x["id"].split("-")[1])} for x in place["records"]]
+def _file(place, r, now): return {"version": 1}
+def _link(place, r, now):
+    f = r["fields"]; ends = r["at"] + (f.get("days") or 30) * DAY
+    return {"total_minor": f.get("amount_minor"), "made_at": r["at"], "ends_at": ends, "state": f.get("state") or ("ended" if now >= ends else "open")}
+def _sale(place, r, now):
+    f = r["fields"]; q = f.get("quantity_thousandths"); total = f.get("total_minor") or 0
+    return {} if f.get("lines") else {"lines": [{"product": f["product"], "quantity_thousandths": q, "unit_minor": round_div(total * 1000, q), "total_minor": total}] if f.get("product") and _whole(q) and q > 0 else []}
+def _stock(place, r, now): return {"below_nothing": (r["fields"].get("quantity_thousandths") or 0) < 0}
+def _leave(place, r, now): k = r["fields"].get("kind"); return {"kind": k if k in OPEN_LEAVE else "other", "state": r["fields"].get("state") or "asked"}
+def _task(place, r, now): f = r["fields"]; return {"state": f.get("state") or "todo", "priority": f.get("priority") or "normal", "days": 1 if f.get("days") is None else f["days"]}
+def _project(place, r, now): return {"method": r["fields"].get("method") or "list"}
+def _product(place, r, now): return {"unit": r["fields"].get("unit") or "each", "tracks_stock": r["fields"].get("tracks_stock", True)}
+def _spot(place, r, now): return {"version": len(r["history"])}
+def _area(place, r, now): f = r["fields"]; return {"state": f.get("state") or "on", "version": len(r["history"]), "currency": f.get("currency")}
+def _seal(place, r, now): return {"issuer": "@practice", "state": r["fields"].get("state") or "valid"}
+def _pass(place, r, now): return {"goods": f"https://shop.lynkomni.com/track/practice-{r['id']}", "state": r["fields"].get("step") or "created", "check": "passed", "lines": len(r["history"]), "holder": "@practice"}
+WORKS = {"trace.passes": _pass, "check.codes": _seal, "map.places": _spot, "map.areas": _area, "invoicing.invoices": _invoice, "documents.files": _file, "checkout.paylinks": _link, "pos.sales": _sale, "stock.stock": _stock, "hr.leave": _leave, "projects.tasks": _task, "projects.projects": _project, "pos.catalog": _product}
+EMPTY = {"text": "", "money": 0, "whole": 0, "yesno": False, "list": [], "object": {}}
+
+
+def shown(place, r, now):
+    """A practice record as a real business's API gives it: exactly the published fields. None when this kind has no list yet."""
+    gives = F["gives"].get(reads(r["kind"]))
+    if gives is None: return None
+    n = {**r, "n": int(r["id"].split("-")[1])}; have = {"currency": place.get("currency") or FALLBACK_CURRENCY, **{k: v for k, v in r["fields"].items() if v is not None}, "made_at": r["at"], "changed_at": r["history"][-1]["at"], "id": r["id"], **WORKS.get(r["kind"], lambda *a: {})(place, n, now)}
+    return {k: have[k] if have.get(k) is not None else None if t.endswith("?") else r["at"] if t == "time" else _utc(r["at"]).date().isoformat() if t == "day" else EMPTY[t] for k, t in gives.items()}
+
+
+def refused(place, scope, body, id_=None):
+    """What a real service would refuse although every field is right, in its own words, or None: (404 or 422, why)."""
+    r = lambda kind, i: next((x for x in place["records"] if x["kind"] == kind and x["id"] == i), None)
+    if scope == "invoicing:credit_notes.write":
+        v = r("invoicing.invoices", body["invoice"])
+        if not v: return 404, "there is no such invoice"
+        if not 0 < body["amount_minor"] <= shown(place, v, v["at"])["owed_minor"]: return 422, "a credit note cannot exceed what is still owed"
+    if scope == "accounting:journal.draft" and (sum(l["debit_minor"] for l in body["lines"]) != sum(l["credit_minor"] for l in body["lines"]) or any(l["debit_minor"] < 0 or l["credit_minor"] < 0 or bool(l["debit_minor"]) == bool(l["credit_minor"]) for l in body["lines"])): return 422, "a journal must balance and name real accounts"
+    if scope == "projects:tasks.write" and id_ is None and not r("projects.projects", body["project"]): return 404, "there is no such project"
+    if scope == "projects:tasks.write" and id_ and body["state"] not in MOVES[_task(place, r("projects.tasks", id_), 0)["state"]]: return 422, "a task cannot move that way"
+    if scope == "hr:leave.write" and not r("hr.staff", body["staff"]): return 404, "there is no such person"
+    if scope == "documents:files.write":
+        try: raw = base64.b64decode(body["data"], validate=True)
+        except Exception: return 422, "data is the file in base64"
+        if FL.sniff(raw) in (None, "blocked"): return 422, "this type of file is not kept"
+    if scope == "checkout:paylinks.write" and id_ is None and ((body["kind"] == "pay_link" and not (body.get("amount_minor") or 0) > 0) or not 1 <= (30 if body.get("days") is None else body["days"]) <= 90): return 422, "a link needs an amount above nothing and lasts 1 to 90 days"
+    if scope == "projects:projects.write" and id_ and not CALENDAR.match(body["calendar"]): return 422, "this is not a calendar file"
+    if scope == "trace:passes.write":
+        if body.get("record") is not None or body.get("epcis") is not None: return 422, PASS_PRACTICE
+        if id_ is None: return None if TP.goods_ok({k: v for k, v in body.items() if v is not None}) else (422, TP.REG["says"]["shape"])
+        was = r("trace.passes", id_)["fields"].get("step")
+        if not body.get("step"): return 422, "step is needed"
+        if was and TP.STEPS[was]["ends"]: return 422, TP.REG["says"]["after_end"]
+        if (body.get("to") is not None) != (body["step"] == "handed_over"): return 422, TP.REG["says"]["line"]
+    if scope == "check:codes.write" and id_ is None and (len(body["sha256"]) != 64 or set(body["sha256"]) - set("0123456789abcdef")): return 422, SEAL_SAYS["sha256"]
+    if scope in ("map:places.write", "map:areas.write"):
+        was = r(scope.split(":")[1].replace("places.write", "map.places").replace("areas.write", "map.areas"), id_) if id_ else None; f = {**(was["fields"] if was else {}), **{k: v for k, v in body.items() if v is not None}}
+        if scope == "map:places.write":
+            why = "place" if not MR.place_ok([f["latitude_udeg"], f["longitude_udeg"]]) else "name" if not 0 < len(f["name"].strip()) <= MR.MAP["places"]["name_max"] else "changed" if was and body["version"] != len(was["history"]) else None
+        else: why = next(iter(MR.area_problems({**f, "points": [[x["latitude_udeg"], x["longitude_udeg"]] for x in f["points"]]})), None)
+        if why: return 422, MAP_SAYS[why]
+    return None
+
+
+CALENDAR = re.compile(r"\ufeff?BEGIN:VCALENDAR\r?\n")
+PASS_PRACTICE = "a practice place makes its own passes: send the goods, then one step after another"
+SEAL_SAYS = {"sha256": "sha256 is the file's fingerprint: 64 characters, 0 to 9 and a to f"}
+
+
+# What LynkMap says when a place or an area cannot be kept, for real and practice alike.
+MAP_SAYS = {"name": "a name has 1 to 80 characters", "points": "an area has 3 to 200 corners and its edge never crosses itself", "price": "a delivery area has a price and its currency, and no other area has one", "plan_areas": "the plan holds no more areas",
+            "plan_places": "the plan holds no more places", "place": "a latitude goes to 90 degrees and a longitude to 180, in millionths of a degree", "changed": "it changed since you last read it"}
+
+
+def kept(scope, body):
+    """What a practice place keeps of a request: a file's mark, size and type, never the file; everything else as it was sent."""
+    if scope != "documents:files.write": return body
+    raw = base64.b64decode(body["data"]); return {**{k: v for k, v in body.items() if k != "data"}, "type": FL.sniff(raw), "size": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+
+def answer(place, scope, r, now):
+    """What a request that made or changed something gets back: the record, or the few fields some permissions give instead."""
+    want = F["answers"].get(scope)
+    if want is None: return shown(place, r, now)
+    if scope == "checkout:paylinks.write": x = shown(place, r, now); return {**x, "url": f"https://pay.lynkomni.com/link#practice-{r['id']}"} if len(r["history"]) == 1 else x
+    if scope == "projects:projects.write":
+        one = len(r["history"]) == 1; return {**shown(place, r, now), "added": None if one else len(re.findall(r"BEGIN:V(?:TODO|EVENT)", r["fields"]["calendar"])), "already": None if one else 0, "unused": None if one else 0}
+    if scope == "check:codes.write": return {**shown(place, r, now), "code": f"PRACTICE-{r['id']}" if len(r["history"]) == 1 else None}
+    have = {**r["fields"], "id": r["id"], "state": "awaiting_approval"}
+    if scope == "invoicing:credit_notes.write": have["owed_minor"] = shown(place, next(x for x in place["records"] if x["id"] == r["fields"]["invoice"]), r["at"])["owed_minor"]
+    return {k: have[k] for k in want}
+
+
+def problems():
+    out = [f"sample {k}: {w}" for k, x in F["samples"].items() for w in wrong(k.split(" ")[0], x, k.endswith(" change")) or ()] + [f"{k}: no sample" for p, more in (("takes", ""), ("changes", " change")) for k in F[p] if k + more not in F["samples"]] + [f"{k}: no such permission" for part in ("gives", "takes", "changes", "answers") for k in F[part] if not D.known_scope(k)]
+    out += [f"{k}: {t} is no type" for part in ("gives", "takes", "changes", "answers", "inside") for k, f in F[part].items() for t in f.values() if t.rstrip("?") not in {**IS, "time": 1}]
+    return out + [f"{k}: nothing to choose from" for k, v in CHOICES.items() if not v or not any(k.rsplit(" ", 1)[1] in F[p].get(k.rsplit(" ", 1)[0], {}) for p in ("takes", "changes", "inside"))]

@@ -648,6 +648,15 @@
     "offline": "opens",
     "note": "Never the rider's identity or position"
    },
+   "alert": {
+    "service": "lynksentry",
+    "actions": [],
+    "link": "sentry-chat",
+    "build_section": "7B",
+    "offline": "opens",
+    "note": "Only for a customer's own thing: what kind of incident it is and whether it is over. Never a place, a person, who has it, or a call for help",
+     "contract_since": 25
+   },
    "exchange": {
     "service": "lynkexchange",
     "actions": [

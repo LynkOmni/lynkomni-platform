@@ -2030,6 +2030,101 @@
    "status": "built",
    "note": "Fills in Report a problem from the person's own words, on their page; nothing is sent until the person sends it",
    "offline": "never"
+  },
+  {
+   "id": "motion_today",
+   "area": "motion",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": "7B",
+   "status": "built",
+   "note": "LynkMotion: what needs somebody today, vehicles, voyages and flights, from their own records with each fact's source; never says where a person is, never judges a driver and never calls anything safe",
+   "offline": "device"
+  },
+  {
+   "id": "trace_why_late",
+   "area": "tracking",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": "7B",
+   "status": "built",
+   "note": "LynkTrace: why a shipment is late or stuck and what may be done next, from its own scans and plan; an arrival is always an estimate; never says who carries it or where they are",
+   "offline": "device"
+  },
+  {
+   "id": "guard_what_now",
+   "area": "protection",
+   "class": "A",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": "7B",
+   "status": "built",
+   "note": "LynkGuard: what an alarm means and the steps the owner can take; an alarm is never an accusation; never starts theft mode and never asks for or agrees a safe stop",
+   "offline": "device"
+  },
+  {
+   "id": "sentry_hand_over",
+   "area": "protection",
+   "class": "B",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": "7B",
+   "status": "built",
+   "note": "LynkSentry: drafts the hand-over note of an incident from its record for the person to check; never takes, closes or hands over an incident, never contacts the police or a rescue service",
+   "offline": "device"
+  },
+  {
+   "id": "sentry_review_draft",
+   "area": "protection",
+   "class": "B",
+   "touches": [],
+   "roles": [
+    "owner",
+    "manager"
+   ],
+   "limits": {
+    "per_day": 200
+   },
+   "verify": "none",
+   "undo": null,
+   "build_section": "7B",
+   "status": "built",
+   "note": "LynkSentry: drafts the review after an incident from its figures; never names who is to blame; another person approves it",
+   "offline": "device"
   }
  ],
  "offline_rule": "Offline layer 2 (MASTER UPDATE 1.11; build section 3): every action says what it does without a network. device: changes only this device, done at once and recorded, synced later. queue: the person confirms now, it is sealed on the device and shown as queued, carried out when the network returns, then verified and told; never shown as done before that, and it expires if the device stays offline too long. cloud_check: needs the cloud's fresh identity check, so it waits. never: needs a provider, a partner or a person, so it is not offered offline (LynkAssist prepares the case to send later; the one exception, a card freeze, is queued and shown frozen only when the issuer confirms).",

@@ -1065,6 +1065,69 @@
     "state"
    ],
    "note": "A subscription waits for the buyer's instruction, is on or is stopped."
+  },
+  "MoveTold": {
+   "written_by": "automation",
+   "payload": [
+    "what",
+    "record",
+    "channel",
+    "lang",
+    "held_until",
+    "next_steps",
+    "early",
+    "late",
+    "sure",
+    "by_automation"
+   ],
+   "note": "A receiver, renter or person was told something about their own parcel, rental, share or an unknown tag, by the way they chose, in their language; held until quiet hours end. Never a name, a contact, a code, a position or who carries it."
+  },
+  "ArrivalWindowChanged": {
+   "written_by": "cloud",
+   "payload": [
+    "shipment_id",
+    "early",
+    "late",
+    "sure"
+   ],
+   "note": "LynkTrace's estimate for a shipment moved (times only). Triggers arrival-window-update."
+  },
+  "StockInTransit": {
+   "written_by": "automation",
+   "payload": [
+    "shipment_id",
+    "on",
+    "by_automation"
+   ],
+   "note": "A shipment left its depot, so its stock is on the way; on false: the step was undone."
+  },
+  "UnknownTrackerSeen": {
+   "written_by": "cloud",
+   "payload": [
+    "tag",
+    "places",
+    "minutes"
+   ],
+   "note": "A person's own phone saw a tag that is not theirs travelling with them: a scrambled number, how many places and how long. Never a place."
+  },
+  "FireListFiled": {
+   "written_by": "automation",
+   "payload": [
+    "incident",
+    "place_id",
+    "inside",
+    "by_automation"
+   ],
+   "note": "The fire list of a place joined a LynkSentry incident: how many people were inside, never who or where."
+  },
+  "VoyageLate": {
+   "written_by": "cloud",
+   "payload": [
+    "voyage_id",
+    "step",
+    "late_s"
+   ],
+   "note": "The deadline of a voyage's plan passed with no arrival (services/move_watch.py): each step once, to the shore office, then the contacts in the plan, then the line that a person must call the rescue service. Never a position or a name."
   }
  }
 }

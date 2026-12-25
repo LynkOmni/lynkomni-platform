@@ -34,6 +34,15 @@ def problems(r):
         out.append("a problem always offers a next step")
     if r["arrival"]["min_history"] < 5 or r["carriers"]["min_shipments"] < 5:
         out.append("nothing is learned or compared from fewer than five")
+    if not 0 < r["share"]["days_max"] <= 30:
+        out.append("a share ends within 30 days")
+    if not set(r["care"]["decide"]) <= {"owner", "manager"} or not 0 < r["care"]["weight"]["off_bp"] <= 1000:
+        out.append("only an owner or a manager decides on claims and holds, and a weight is off from a tenth at most")
+    if not set(r["tender"]["book"]) <= {"owner", "manager"} or not set(r["network"]["join"]) <= {"owner", "manager"}:
+        out.append("only an owner or a manager books a carrier or joins one")
+    for part, w in (("share", "never a price, a carrier, a place"), ("last_mile", "own hand-over code"), ("fixes", "never made up"), ("tender", "never compared or converted"), ("care", "accuses nobody"), ("care", "never says that customs"), ("care", "the numbers add up")):
+        if w not in r[part]["rule"]:
+            out.append(f"{part} says: {w}")
     for w in ("never a position", "never who carries it or where", "never made up"):
         if w not in r["rule"]:
             out.append(f"the rule says: {w}")

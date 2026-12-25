@@ -1,0 +1,29 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "bs",
+ "native": "Bosanski",
+ "source_sha256": "f0dbb65431d899fd1c11d6578a4243a5e5567b9d6a1c808c810f7e79d65b2544",
+ "texts": {
+  "gwl_alarms": "Alarmi",
+  "gwl_k_crash": "Sudar",
+  "gwl_k_custody": "Slomljena plomba",
+  "gwl_k_other": "Alarm",
+  "gwl_k_tamper": "Neovlašteno diranje",
+  "gwl_k_theft": "Moguća krađa",
+  "gwl_k_urgent": "Hitno: potrebna kontrolna soba",
+  "gwl_more": "Još alarma: {n}",
+  "gwl_n_taken": "U obradi: {n}",
+  "gwl_n_waiting": "Na čekanju: {n}",
+  "gwl_nobody": "Još niko nije preuzeo",
+  "gwl_old": "Nije ažurno. Posljednje vijesti u {time}.",
+  "gwl_quiet": "Nema otvorenih alarma",
+  "gwl_rule": "Alarm nikada nije optužba.",
+  "gwl_since": "Od {time}",
+  "gwl_taken": "U obradi",
+  "gwl_truck": "Kamion {n}",
+  "gwl_van": "Kombi {n}",
+  "title": "Nadzorni zid LynkSentry"
+ }
+}

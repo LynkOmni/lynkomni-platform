@@ -9,6 +9,7 @@ from merchant.business import Business, HANDHELD_TILES, SETUP_STEPS, TABS
 from merchant.delivery import SandboxDeliveryPartner
 from merchant.devices import SandboxDrivers, web_rule
 from services.flow import REGISTER
+from tests.deliverer_ok import ready
 from services.platform import Platform
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -119,15 +120,15 @@ class DeliveriesTablesGroups(unittest.TestCase):
         os.environ.pop("LYNK_MODE", None); self.p = Platform(); self.m = U()
         self.x = LynkDVBox(self.m, U(), U(), U(), "owner", online=True)
     def test_partner_delivery_quotes_booking_steps_and_tracking(self):
-        a, b = U(), U(); self.p.deliveries.add_partner(a, SandboxDeliveryPartner(a, price=2000, eta_s=1800)); self.p.deliveries.add_partner(b, SandboxDeliveryPartner(b, price=1500, eta_s=3600))
-        self.assertEqual(len(self.p.deliveries.quotes(self.m, {})), 1)                  # Free: one partner, no routing
+        a, b = U(), U(); self.p.deliveries.add_partner(a, SandboxDeliveryPartner(a, price=2000, eta_s=1800)); self.p.deliveries.add_partner(b, SandboxDeliveryPartner(b, price=1500, eta_s=3600)); ready(self.p, a, T0); ready(self.p, b, T0)
+        self.assertEqual(len(self.p.deliveries.quotes(self.m, {}, now=T0)), 1)                  # Free: one partner, no routing
         self.p.billing.set_plan(self.m, "lynkpos", "pro")
-        self.assertEqual(self.p.deliveries.quotes(self.m, {})[0]["partner_id"], b)     # cheapest
-        self.assertEqual(self.p.deliveries.quotes(self.m, {}, "fastest")[0]["partner_id"], a)
+        self.assertEqual(self.p.deliveries.quotes(self.m, {}, now=T0)[0]["partner_id"], b)     # cheapest
+        self.assertEqual(self.p.deliveries.quotes(self.m, {}, "fastest", now=T0)[0]["partner_id"], a)
         did = self.x.request_delivery(U(), 1500, partner_id=b)
         r = self.p.deliveries.handle_request(self.m, self.x.log[-1], now=T0)
         self.assertEqual(r["state"], "accepted"); self.assertTrue(self.p.deliveries.code_matches(did, r["code"])); self.assertFalse(self.p.deliveries.code_matches(did, "000000"))
-        self.p.deliveries.partner_step(self.m, did, "picked_up", T0); self.p.deliveries.partner_step(self.m, did, "delivered", T0)
+        self.p.deliveries.partner_step(self.m, did, "picked_up", T0); self.p.deliveries.partner_step(self.m, did, "delivered", T0, code=r["code"])
         tr = self.p.deliveries.track(did)
         self.assertEqual((tr["state"], tr["step"], tr["ended"]), ("confirmed", "delivered", True))
         self.assertEqual([s["id"] for s in tr["steps"]], ["requested", "assigned", "on_the_way", "delivered"])
@@ -141,7 +142,7 @@ class DeliveriesTablesGroups(unittest.TestCase):
         for e in rider.log[-2:]: self.assertEqual(validate_event(e), []); self.p.deliveries.note_device_step(self.m, e)
         self.assertEqual(self.p.deliveries.track(did)["step"], "delivered")
     def test_partner_delivery_monthly_limit_on_free(self):
-        a = U(); self.p.deliveries.add_partner(a, SandboxDeliveryPartner(a))
+        a = U(); self.p.deliveries.add_partner(a, SandboxDeliveryPartner(a)); ready(self.p, a, T0)
         for i in range(21):
             self.x.request_delivery(U(), 1500, partner_id=a); r = self.p.deliveries.handle_request(self.m, self.x.log[-1], now=T0)
         self.assertEqual(r["state"], "failed"); self.assertEqual(r["reason"], "limit_exceeded")
@@ -269,7 +270,7 @@ class Automations(unittest.TestCase):
         self.assertEqual(self.ran("low-float-warning")[0]["did"]["alert"], "low_float")
         self.p.cloud.signal(self.m, "PartnerStatementReceived", {"partner_id": partner, "period": "2027-01", "rows": gw.statement("2027-01")}, now=T0)
         self.assertEqual(self.ran("commission-match")[0]["did"]["mismatches"], 0)
-        a = U(); self.p.deliveries.add_partner(a, SandboxDeliveryPartner(a))
+        a = U(); self.p.deliveries.add_partner(a, SandboxDeliveryPartner(a)); ready(self.p, a, T0)
         self.p.cloud.signal(self.m, "OrderReadyForDelivery", {"order_id": U(), "lynkoid": self.m}, now=T0)
         self.assertEqual(self.ran("delivery-auto-request")[0]["level"], "auto_undo")
     def test_off_switch_and_history_why(self):

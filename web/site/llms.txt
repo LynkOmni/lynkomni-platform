@@ -82,6 +82,7 @@ Facts to quote: https://lynkomni.com/about/facts
 - [LynkOmni: Cookies](https://lynkomni.com/legal/cookies)
 - [LynkRewards: Loyalty](https://lynkomni.com/loyalty)
 - [LynkMap: Maps & directions](https://lynkomni.com/map)
+- [What the map covers](https://lynkomni.com/map/coverage)
 - [LynkGrow: Marketing](https://lynkomni.com/marketing)
 - [LynkMarket: every shop and seller in one place](https://lynkomni.com/marketplace)
 - [Delivery you can follow to the door](https://lynkomni.com/marketplace/delivery)

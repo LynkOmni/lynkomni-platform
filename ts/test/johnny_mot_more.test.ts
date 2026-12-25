@@ -208,7 +208,7 @@ test("MOT-17: a round that ends back at the depot counts the way home", () => {
   const p = dsRoute(ask([stop("b", 2), stop("a", 1)], { back: east(0) }));
   assert.deepEqual([p.stops.map((s) => s.job), p.metres, p.ends - MON], [["b", "a"], 5_788, 699]);
   assert.deepEqual(dsRoute(ask([stop("a", 1), stop("b", 2)], { back: east(0) })).stops.map((s) => s.job), ["a", "b"]);
-  assert.deepEqual(dsRoute(ask([], { back: east(0) })), { stops: [], metres: 0, late_s: 0, ends: MON, left_out: [], estimate: true });
+  assert.deepEqual(dsRoute(ask([], { back: east(0) })), { stops: [], metres: 0, late_s: 0, ends: MON, left_out: [], tolls: [], estimate: true });
 });
 
 test("MOT-18: the same round on foot takes a walker's time", () => {

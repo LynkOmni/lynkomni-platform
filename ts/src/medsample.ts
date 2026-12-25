@@ -1,0 +1,12 @@
+/** Sample tests for the practice screens only (MED): never medical advice. In a real laboratory every range, limit and time is handed in by
+ *  its own laboratory lead (catalog/health.v1.json handed_in), and nothing here is used. */
+import type { MedLimits } from "./medcare.js";
+import type { MedTest } from "./medlab.js";
+
+export const MED_SAMPLE_TESTS: readonly MedTest[] = [
+  { id: "glucose", unit: "mg/dL", places: 0, usual: { low: 70, high: 100 }, possible: { low: 10, high: 900 }, control: { low: 90, high: 110 }, control_minutes: 1440, minutes: 60, jump: 150 },
+  { id: "haemoglobin", unit: "g/dL", places: 1, usual: { low: 120, high: 160 }, possible: { low: 20, high: 250 }, control: { low: 135, high: 145 }, control_minutes: 1440, minutes: 90, jump: 30 },
+  { id: "potassium", unit: "mmol/L", places: 1, usual: { low: 35, high: 50 }, possible: { low: 10, high: 120 }, control: { low: 40, high: 44 }, control_minutes: 1440, minutes: 60, jump: 15 },
+];
+export const MED_SAMPLE_LIMITS: MedLimits = { potassium: { low: 30, high: 60 }, haemoglobin: { low: 70 } };
+export const medSampleTest = (id: string): MedTest => MED_SAMPLE_TESTS.find((x) => x.id === id) ?? MED_SAMPLE_TESTS[0]!;
