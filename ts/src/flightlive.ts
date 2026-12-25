@@ -56,7 +56,7 @@ export const tvLine = (s: string): string => s.normalize("NFKD").replace(/\p{M}/
 /** Whether the name on a ticket is the passport's name: the family name whole, and every given name typed must be there in order. The line is
  *  read on the device and never kept. `cut` names a passport that shortened a long name, which a person has to look at. */
 export function tvNameFits(given: string, family: string, line: string): "fits" | "family" | "given" | "cut" | "unreadable" {
-  const m = /^P[A-Z<][A-Z]{3}([A-Z<]{39})$/.exec(line.trim().toUpperCase()); if (!m) return "unreadable";
+  const m = /^P[A-Z<][A-Z]{3}([A-Z<]{39})$/.exec(line.replace(/\s/g, "").toUpperCase()); if (!m) return "unreadable";
   const [fam = "", giv = ""] = m[1]!.split("<<"), f = tvLine(family), g = tvLine(given), clean = (s: string): string => s.replace(/<+$/, "");
   if (clean(fam) !== f) return f.startsWith(clean(fam)) && clean(fam).length > 30 ? "cut" : "family";
   const have = clean(giv).split("<").filter(Boolean), want = g.split("<").filter(Boolean); if (!want.length) return "given";

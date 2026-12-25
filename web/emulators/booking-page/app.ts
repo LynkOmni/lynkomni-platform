@@ -195,8 +195,10 @@ function send(): void {
   }, 1200);
 }
 function body(): string {
-  if (P.step && P.flight) {
-    const o = FV!.F.get(P.flight)!, pl = { t, icon, lang: W.htmlLang() }, list = ways(), a = o.offer.slices[0]!.legs[0]!;
+  const paying = P.step && P.flight ? flights()?.F.get(P.flight) : undefined;                 // a payment whose order is no longer here shows the person's flights
+  if (P.step && P.flight && !paying) return flights()?.html() ?? "";
+  if (P.step && paying) {
+    const o = paying, pl = { t, icon, lang: W.htmlLang() }, list = ways(), a = o.offer.slices[0]!.legs[0]!;
     return (P.step === "review" ? focusHeadHtml(pl, { chip: "", act: "pay:close", cancel: true }) : "") + payHtml(pl, { step: P.step, name: a.airline, handle: "lynkbooking", what: `${t("bc_s_flight")}, ${C.date(a.dep * 1000)}`, amount: C.money(P.due, o.price.currency), ways: list, way: P.way || list[0]?.id || "", online: S.online, ...(P.at ? { when: C.clock(P.at) } : {}) });
   }
   if (FLYING) return flyOpen() ? flights()?.html() ?? "" : bcHtml({ ...B, place: { at: "results" }, ask: { ...B.ask, svc: "flight" } }, view(), look());
@@ -310,7 +312,7 @@ function main(): void {
   setBrandPlaceholders({ person: DATA.icons["ui-user"] ?? "", business: markFor(DATA.brand.places, "placeholder-picture", false).svg, cover: markFor(DATA.brand.places, "placeholder-cover", false).svg, edit: DATA.icons["ui-edit"] ?? "" });
   S.country = DATA.packOrder[0] ?? ""; load("home_next"); panel(); draw();
   TRAIL = new ScreenTrail<Copy>(HISTORY_RULES, {
-    address: () => `${address()}${"id" in B.place && !P.step ? `${address().includes("?") ? "&" : "?"}of=${B.place.id}` : ""}`, snapshot: () => structuredClone({ B, P, fly: FLYING && FV ? { ...FV.S, who: [], tried: false } : null }), restore: (c) => { const { chats, notified, shares } = B; B = { ...c.B, chats, notified, shares, told: null }; Object.assign(P, c.P); FLYING = !!c.fly; if (c.fly && FV) FV.S = { ...structuredClone(c.fly), who: FV.S.who }; draw(); },   // Back changes the place, never a booking
+    address: () => `${address()}${"id" in B.place && !P.step ? `${address().includes("?") ? "&" : "?"}of=${B.place.id}` : ""}`, snapshot: () => structuredClone({ B, P, fly: FLYING && FV ? { ...FV.S, who: [], tried: false } : null }), restore: (c) => { const { chats, notified, shares } = B; B = { ...c.B, chats, notified, shares, told: null }; Object.assign(P, c.P); FLYING = !!c.fly; const V = c.fly ? flights() : null; if (c.fly && V) V.S = { ...structuredClone(c.fly), who: V.S.who }; draw(); },   // Back changes the place, never a booking
     view: () => ({ scroll: document.querySelector("#screen .pbody")?.scrollTop ?? 0 }), putView: (v) => { const b = document.querySelector("#screen .pbody"); if (b) b.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; },
     flowOf: (a) => (/step=pay$/.test(a) ? "payment" : null),
   }, { device: "phone", keys: true });

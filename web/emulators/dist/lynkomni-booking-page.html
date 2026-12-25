@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-s1c++nhOfxkctooZCtDivPyi2YuwUG5pf88aQvz1jI4=' 'sha256-5Bo18zVL1WIg3Qw/sfP6VwSCnezhRKophqlk64qfDeM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-CASEK4v9MBfffK3qldiTDSN4H7lVqtjwNaakbI2p8i0=' 'sha256-Uu575qy0cyVhKm1R3DOD6aZjbIqU0gAcpFVQlye9rMk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkBooking for Customers</title>
 <meta name="description" content="Interactive emulator of LynkBooking as a customer sees it on their own phone (lynkomni.com/booking): one search for 16 services, only what is really free with the full price first, seats and times, paying or paying at the place, the ticket that opens without internet, My bookings and what is owed back, a late part, price alerts, a whole trip suggested by LynkAssist and the check of a message. Sample data, sandbox partners, test money only.">
@@ -14956,8 +14956,11 @@ function send() {
     }, 1200);
 }
 function body() {
-    if (P.step && P.flight) {
-        const o = FV.F.get(P.flight), pl = { t, icon, lang: W.htmlLang() }, list = ways(), a = o.offer.slices[0].legs[0];
+    const paying = P.step && P.flight ? flights()?.F.get(P.flight) : undefined; // a payment whose order is no longer here shows the person's flights
+    if (P.step && P.flight && !paying)
+        return flights()?.html() ?? "";
+    if (P.step && paying) {
+        const o = paying, pl = { t, icon, lang: W.htmlLang() }, list = ways(), a = o.offer.slices[0].legs[0];
         return (P.step === "review" ? focusHeadHtml(pl, { chip: "", act: "pay:close", cancel: true }) : "") + payHtml(pl, { step: P.step, name: a.airline, handle: "lynkbooking", what: `${t("bc_s_flight")}, ${C.date(a.dep * 1000)}`, amount: C.money(P.due, o.price.currency), ways: list, way: P.way || list[0]?.id || "", online: S.online, ...(P.at ? { when: C.clock(P.at) } : {}) });
     }
     if (FLYING)
@@ -15381,8 +15384,8 @@ function main() {
     panel();
     draw();
     TRAIL = new ScreenTrail(HISTORY_RULES, {
-        address: () => `${address()}${"id" in B.place && !P.step ? `${address().includes("?") ? "&" : "?"}of=${B.place.id}` : ""}`, snapshot: () => structuredClone({ B, P, fly: FLYING && FV ? { ...FV.S, who: [], tried: false } : null }), restore: (c) => { const { chats, notified, shares } = B; B = { ...c.B, chats, notified, shares, told: null }; Object.assign(P, c.P); FLYING = !!c.fly; if (c.fly && FV)
-            FV.S = { ...structuredClone(c.fly), who: FV.S.who }; draw(); }, // Back changes the place, never a booking
+        address: () => `${address()}${"id" in B.place && !P.step ? `${address().includes("?") ? "&" : "?"}of=${B.place.id}` : ""}`, snapshot: () => structuredClone({ B, P, fly: FLYING && FV ? { ...FV.S, who: [], tried: false } : null }), restore: (c) => { const { chats, notified, shares } = B; B = { ...c.B, chats, notified, shares, told: null }; Object.assign(P, c.P); FLYING = !!c.fly; const V = c.fly ? flights() : null; if (c.fly && V)
+            V.S = { ...structuredClone(c.fly), who: V.S.who }; draw(); }, // Back changes the place, never a booking
         view: () => ({ scroll: document.querySelector("#screen .pbody")?.scrollTop ?? 0 }), putView: (v) => { const b = document.querySelector("#screen .pbody"); if (b)
             b.scrollTop = typeof v["scroll"] === "number" ? v["scroll"] : 0; },
         flowOf: (a) => (/step=pay$/.test(a) ? "payment" : null),
@@ -17503,7 +17506,7 @@ const tvAge = (born, day) => { const n = tvYears(born, day); return n < TV.ages.
 const tvAges = (o, people) => people.map((p) => o.slices.map((s) => tvAge(p.born, bkDate(s.legs[0].dep, s.legs[0].from.zone))));
 const tvLine = (s) => s.normalize("NFKD").replace(/\p{M}/gu, "").toUpperCase().replace(/Æ/g, "AE").replace(/Œ/g, "OE").replace(/Ø/g, "OE").replace(/Ð/g, "D").replace(/Þ/g, "TH").replace(/Ł/g, "L").replace(/ẞ|ß/g, "SS").replace(/['’ʼ`-]/g, " ").replace(/[^A-Z ]/g, "").trim().replace(/ +/g, "<");
 function tvNameFits(given, family, line) {
-    const m = /^P[A-Z<][A-Z]{3}([A-Z<]{39})$/.exec(line.trim().toUpperCase());
+    const m = /^P[A-Z<][A-Z]{3}([A-Z<]{39})$/.exec(line.replace(/\s/g, "").toUpperCase());
     if (!m)
         return "unreadable";
     const [fam = "", giv = ""] = m[1].split("<<"), f = tvLine(family), g = tvLine(given), clean = (s) => s.replace(/<+$/, "");
@@ -18050,7 +18053,7 @@ class FlightView {
         if (!o)
             return this.list();
         const { esc, num } = this.L, S = this.S, y0 = Number(this.h.today().slice(0, 4)), months = Array.from({ length: 12 }, (_, i) => ({ v: String(i + 1), w: new Intl.DateTimeFormat(this.L.locale, { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2024, i, 15))) })), size = 'data-order="fixed" data-why="time_size"';
-        const text = (i, k, bad) => `<label class="bc-f" for="fv${k}${i}"><span>${esc(this.t(`bc_f_${k === "line" ? "line" : k}`))}</span>${k === "line" ? `<textarea id="fvline${i}" rows="2" dir="ltr" maxlength="44" autocomplete="off" autocapitalize="characters" spellcheck="false" data-sensitive="1" data-unsaved="off" data-in="fv:p.${i}.line" data-names="off"${bad ? ' aria-invalid="true"' : ""}>${esc(S.who[i].line)}</textarea>` : `<input id="fv${k}${i}" type="text" autocomplete="off" autocapitalize="words" placeholder="${FV_NAME[k]}" data-in="fv:p.${i}.${k}" data-names="off" value="${esc(S.who[i][k])}"${bad ? ' aria-invalid="true"' : ""}>`}</label>`;
+        const text = (i, k, bad) => `<label class="bc-f" for="fv${k}${i}"><span>${esc(this.t(`bc_f_${k === "line" ? "line" : k}`))}</span>${k === "line" ? `<textarea id="fvline${i}" rows="2" dir="ltr" maxlength="60" autocomplete="off" autocapitalize="characters" spellcheck="false" data-sensitive="1" data-unsaved="off" data-in="fv:p.${i}.line" data-names="off"${bad ? ' aria-invalid="true"' : ""}>${esc(S.who[i].line)}</textarea>` : `<input id="fv${k}${i}" type="text" autocomplete="off" autocapitalize="words" placeholder="${FV_NAME[k]}" data-in="fv:p.${i}.${k}" data-names="off" value="${esc(S.who[i][k])}"${bad ? ' aria-invalid="true"' : ""}>`}</label>`;
         return `${this.head(this.t("bc_f_who"))}${S.who.map((p, i) => {
             const e = S.tried ? this.wrong(p, o) : "", field = e === "bc_f_name_family" ? "family" : e === "bc_f_name_given" ? "given" : "line";
             return `<fieldset class="bc-card fv-p"><legend class="bc-g">${esc(this.t("bc_person", { n: num(i + 1) }))}</legend>${text(i, "given", e && field === "given" ? e : "")}${text(i, "family", e && field === "family" ? e : "")}<p class="fv-lab" id="fvb${i}">${esc(this.t("bc_f_born"))}</p><div class="fv-born" role="group" aria-labelledby="fvb${i}">${this.pick(`p.${i}.d`, "", p.d, [{ v: "", w: "–" }, ...this.counts(1, 31)], size)}${this.pick(`p.${i}.m`, "", p.m, [{ v: "", w: "–" }, ...months], size)}${this.pick(`p.${i}.y`, "", p.y, [{ v: "", w: "–" }, ...Array.from({ length: 111 }, (_, k) => ({ v: String(y0 - k), w: String(y0 - k) }))], size)}</div>${o.needs_passport ? `${text(i, "line", e && field === "line" ? e : "")}<p class="bc-sub">${esc(this.t("bc_f_line_how"))}</p>` : ""}${e ? noticeHtml(this.t, { level: "error", text: this.t(e, { n: num(44) }), how: e === "bc_f_name_cut" || e === "bc_f_name_unreadable" ? "" : this.t("fd_type_again"), field: `fv${field}${i}` }) : ""}</fieldset>`;
