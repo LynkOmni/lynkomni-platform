@@ -20,7 +20,7 @@ export type OhStep = "waiting" | "with_helper" | "for_customer" | "solved" | "cl
 export type OhWhen = "opened" | "late" | "solved";
 export type OhThen = "team" | "urgent" | "ready_answer" | "tell_lead";
 export type OhWhy = "not_found" | "rights" | "limit" | "empty" | "same" | "plan" | "partner" | "hours" | "step" | "not_yours" | "answered_since" | "no_reason" | "own_ticket" | "not_approved" | "last_owner" | "in_use" | "stars";
-export interface OhRes { ok: boolean; why?: OhWhy; id?: string; /** For a limit: how many the plan holds. */ limit?: number }
+export interface OhRes { ok: boolean; why?: OhWhy; id?: string; /** For a limit: how many the plan holds. */ limit?: number; /** For something still used: the name of what uses it. */ by?: string }
 
 export interface OhHours { id: string; name: string; cal: BizCalendar }
 export interface OhTeam { id: string; name: string; hours: string; answer: number; solve: number }
@@ -49,6 +49,8 @@ export class OwnHelpDesk {
   readonly log: { at: number; by: string; what: string; id: string }[] = [];
   /** Tickets the owner or a lead was told about by a rule. */
   readonly told: { id: string; why: string }[] = [];
+  /** Names of people who left, so what they answered still says who. */
+  readonly left = new Map<string, string>();
   private n = 0; private readonly refs = new Set<string>(); private readonly seen = new Set<string>();
   /** `clean` hides card numbers and codes before a text is kept (ts/src/chat.ts mask); `offset`: the business's own clock, in minutes from UTC. */
   constructor(public tier: SpTier, owner: { id: string; name: string; langs: string[] }, first: { team: string; hours: string; offset: number }, private readonly clean: (s: string) => string = (s) => s) {
@@ -72,9 +74,9 @@ export class OwnHelpDesk {
     const id = this.id("h"); this.hours.push({ id, name: name.trim(), cal: { ...cal, id } }); this.did(by, "hours_added", id, at); return { ok: true, id };
   }
   /** New hours never move a promise already given later. */
-  setHours(by: string, id: string, cal: Omit<BizCalendar, "id">, at: number): OhRes {
+  setHours(by: string, id: string, cal: Omit<BizCalendar, "id">, at: number, name = ""): OhRes {
     const h = this.hours.find((x) => x.id === id); if (!h) return { ok: false, why: "not_found" }; if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; if (!ohOpens(cal)) return { ok: false, why: "hours" };
-    h.cal = { ...cal, id }; this.did(by, "hours_changed", id, at); return { ok: true, id };
+    h.cal = { ...cal, id }; if (name.trim()) h.name = name.trim(); this.did(by, "hours_changed", id, at); return { ok: true, id };
   }
   addTeam(by: string, x: { name: string; hours?: string; answer?: number; solve?: number }, at: number): OhRes {
     if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; if (!x.name.trim()) return { ok: false, why: "empty" }; if (this.teams.some((t) => ohPlain(t.name) === ohPlain(x.name))) return { ok: false, why: "same" };
@@ -82,6 +84,52 @@ export class OwnHelpDesk {
     const id = this.id("t"), one = this.teams[0]!; this.teams.push({ id, name: x.name.trim(), hours, answer: one.answer, solve: one.solve }); this.did(by, "team_added", id, at);
     return x.answer !== undefined || x.solve !== undefined ? this.setTimes(by, id, x.answer ?? one.answer, x.solve ?? one.solve, at) : { ok: true, id };
   }
+  // Changing and removing. What is still used is never removed: the name of what uses it is given back, so it can be changed first.
+  removeHours(by: string, id: string, at: number): OhRes {
+    if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; const h = this.hours.find((x) => x.id === id); if (!h) return { ok: false, why: "not_found" };
+    const t = this.teams.find((x) => x.hours === id); if (t) return { ok: false, why: "in_use", by: t.name }; return this.drop(this.hours, h, by, "hours_removed", at);
+  }
+  /** A new name or other opening hours; a promise already given never moves later. */
+  setTeam(by: string, id: string, x: { name: string; hours: string }, at: number): OhRes {
+    if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; const t = this.teams.find((y) => y.id === id); if (!t || !this.hours.some((h) => h.id === x.hours)) return { ok: false, why: "not_found" }; if (!x.name.trim()) return { ok: false, why: "empty" };
+    if (this.teams.some((y) => y !== t && ohPlain(y.name) === ohPlain(x.name))) return { ok: false, why: "same" }; t.name = x.name.trim(); t.hours = x.hours; this.did(by, "team_changed", id, at); return { ok: true, id };
+  }
+  removeTeam(by: string, id: string, at: number): OhRes {
+    if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; const t = this.teams.find((y) => y.id === id); if (!t) return { ok: false, why: "not_found" };
+    const used = this.kinds.find((k) => k.team === id)?.name ?? this.people.find((p) => p.teams.length === 1 && p.teams[0] === id)?.name ?? this.tickets.find((x) => this.isOpen(x) && (x.team === id || x.asks.some((a) => a.team === id && !a.answer)))?.ref;
+    if (used !== undefined || this.rules.some((r) => r.then === "team" && r.value === id)) return { ok: false, why: "in_use", ...(used !== undefined ? { by: used } : {}) };
+    for (const p of this.people) p.teams = p.teams.filter((x) => x !== id); return this.drop(this.teams, t, by, "team_removed", at);
+  }
+  /** Another name, other teams, languages, kinds or brands. Open tickets of a team they leave go back to their old place in the line. */
+  setPerson(by: string, id: string, x: { name: string; teams: string[]; langs: string[]; brands?: string[] }, at: number): OhRes {
+    if (!this.may(by, "people")) return { ok: false, why: "rights" }; const p = this.person(id); if (!p || x.teams.some((t) => !this.teams.some((y) => y.id === t))) return { ok: false, why: "not_found" }; if (!x.name.trim() || !x.teams.length) return { ok: false, why: "empty" };
+    p.name = x.name.trim(); p.teams = [...x.teams]; p.langs = [...x.langs]; if (x.brands) p.brands = [...x.brands]; else delete p.brands;
+    for (const t of this.tickets) if (t.helper === id && this.isOpen(t) && !t.kept && (!p.teams.includes(t.team) || (p.brands && !p.brands.includes(t.brand)))) this.free(t, at, "helper_left"); this.did(by, "person_changed", id, at); return { ok: true, id };
+  }
+  setKind(by: string, id: string, x: { name: string; team: string; words: string[] }, at: number): OhRes {
+    if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; const k = this.kinds.find((y) => y.id === id); if (!k || !this.teams.some((t) => t.id === x.team)) return { ok: false, why: "not_found" }; if (!x.name.trim()) return { ok: false, why: "empty" }; if (this.kinds.some((y) => y !== k && ohPlain(y.name) === ohPlain(x.name))) return { ok: false, why: "same" };
+    k.name = x.name.trim(); k.team = x.team; k.words = x.words.map((w) => w.trim()).filter(Boolean); this.did(by, "kind_changed", id, at); return { ok: true, id };
+  }
+  /** Tickets of a removed kind stay with their team and helper. */
+  removeKind(by: string, id: string, at: number): OhRes {
+    if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; const k = this.kinds.find((y) => y.id === id); if (!k) return { ok: false, why: "not_found" };
+    for (const p of this.people) if (p.knows) { p.knows = p.knows.filter((x) => x !== id); if (!p.knows.length) delete p.knows; } for (const t of this.tickets) if (t.kind === id) t.kind = ""; return this.drop(this.kinds, k, by, "kind_removed", at);
+  }
+  /** Changed words wait for a yes again on the plan that asks for one; the other languages stay as they were. */
+  setReady(by: string, id: string, x: { title: string; text: Record<string, string> }, at: number): OhRes {
+    if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; const a = this.ready.find((y) => y.id === id); if (!a) return { ok: false, why: "not_found" }; const text = { ...a.text, ...x.text }; if (!x.title.trim() || !Object.values(x.text).every((v) => v.trim())) return { ok: false, why: "empty" };
+    a.title = x.title.trim(); a.text = text; a.by = by; a.approved = !spHas(this.tier, "answer_approval"); this.did(by, "ready_changed", id, at); return { ok: true, id };
+  }
+  removeReady(by: string, id: string, at: number): OhRes {
+    if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; const a = this.ready.find((y) => y.id === id); if (!a) return { ok: false, why: "not_found" }; if (this.rules.some((r) => r.then === "ready_answer" && r.value === id)) return { ok: false, why: "in_use" }; return this.drop(this.ready, a, by, "ready_removed", at);
+  }
+  setArticle(by: string, id: string, x: { title: Record<string, string>; text: Record<string, string> }, at: number): OhRes {
+    if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; const a = this.articles.find((y) => y.id === id); if (!a) return { ok: false, why: "not_found" }; if (![...Object.values(x.title), ...Object.values(x.text)].every((v) => v.trim())) return { ok: false, why: "empty" };
+    a.title = { ...a.title, ...x.title }; a.text = { ...a.text, ...x.text }; this.did(by, "article_changed", id, at); return { ok: true, id };
+  }
+  removeArticle(by: string, id: string, at: number): OhRes { if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; const a = this.articles.find((y) => y.id === id); return a ? this.drop(this.articles, a, by, "article_removed", at) : { ok: false, why: "not_found" }; }
+  removeRule(by: string, id: string, at: number): OhRes { if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; const r = this.rules.find((y) => y.id === id); return r ? this.drop(this.rules, r, by, "rule_removed", at) : { ok: false, why: "not_found" }; }
+  private drop<T extends { id: string }>(list: T[], x: T, by: string, what: string, at: number): OhRes { list.splice(list.indexOf(x), 1); this.did(by, what, x.id, at); return { ok: true, id: x.id }; }
   /** The answer time and the solving time in open minutes. One pair for everyone on Free; each team its own from Plus. */
   setTimes(by: string, team: string, answer: number, solve: number, at: number): OhRes {
     const t = this.teams.find((x) => x.id === team); if (!t) return { ok: false, why: "not_found" }; if (!this.may(by, "set_up")) return { ok: false, why: "rights" };
@@ -103,7 +151,7 @@ export class OwnHelpDesk {
   removePerson(by: string, id: string, at: number): OhRes {
     const p = this.person(id); if (!p) return { ok: false, why: "not_found" }; if (!this.may(by, "people")) return { ok: false, why: "rights" }; if (p.role === "owner" && this.people.filter((x) => x.role === "owner").length === 1) return { ok: false, why: "last_owner" };
     for (const t of this.tickets) if (t.helper === id && t.step !== "solved" && t.step !== "closed") this.free(t, at, "helper_left");
-    this.people.splice(this.people.indexOf(p), 1); this.did(by, "person_removed", id, at); return { ok: true, id };
+    this.left.set(id, p.name); this.people.splice(this.people.indexOf(p), 1); this.did(by, "person_removed", id, at); return { ok: true, id };
   }
   setOnline(id: string, on: boolean, at: number): OhRes { const p = this.person(id); if (!p) return { ok: false, why: "not_found" }; p.online = on; if (on) p.last = at; return { ok: true, id }; }
   addKind(by: string, x: { name: string; team: string; words: string[] }, at: number): OhRes {
@@ -133,10 +181,17 @@ export class OwnHelpDesk {
     const w = [...new Set(ohPlain(text).trim().split(" ").filter((x) => x.length > 2))], own = (r: Record<string, string>): string => r[lang] ?? Object.values(r)[0] ?? "";
     return this.articles.filter((a) => a.live).map((a) => ({ a, n: ohHas(own(a.title), w) * 3 + ohHas(own(a.text), w) })).filter((x) => x.n > 0).sort((x, y) => y.n - x.n || y.a.yes - x.a.yes || (x.a.id < y.a.id ? -1 : 1)).slice(0, 3).map((x) => x.a);
   }
+  private ruleBad(x: { when: OhWhen; words: string[]; then: OhThen; value: string }): OhRes | null {
+    if (x.words.filter((w) => w.trim()).length > OH.rules.words_max) return { ok: false, why: "limit", limit: OH.rules.words_max }; if (x.then === "team" ? !this.teams.some((t) => t.id === x.value) : x.then === "ready_answer" ? !this.ready.some((a) => a.id === x.value) : false) return { ok: false, why: "not_found" };
+    return x.when !== "opened" && (x.then === "team" || x.then === "urgent") ? { ok: false, why: "step" } : null;
+  }
   addRule(by: string, x: { when: OhWhen; words: string[]; then: OhThen; value: string }, at: number): OhRes {
-    if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; const words = x.words.map((w) => w.trim()).filter(Boolean); if (words.length > OH.rules.words_max) return { ok: false, why: "limit", limit: OH.rules.words_max };
-    if (x.then === "team" ? !this.teams.some((t) => t.id === x.value) : x.then === "ready_answer" ? !this.ready.some((a) => a.id === x.value) : false) return { ok: false, why: "not_found" }; if (x.when !== "opened" && (x.then === "team" || x.then === "urgent")) return { ok: false, why: "step" };
-    const f = this.full("rules", this.rules.length); if (f) return f; const id = this.id("r"); this.rules.push({ id, when: x.when, words, then: x.then, value: x.value, on: true, runs: 0 }); this.did(by, "rule_added", id, at); return { ok: true, id };
+    if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; const f = this.ruleBad(x) ?? this.full("rules", this.rules.length); if (f) return f;
+    const id = this.id("r"); this.rules.push({ id, when: x.when, words: x.words.map((w) => w.trim()).filter(Boolean), then: x.then, value: x.value, on: true, runs: 0 }); this.did(by, "rule_added", id, at); return { ok: true, id };
+  }
+  setRule(by: string, id: string, x: { when: OhWhen; words: string[]; then: OhThen; value: string }, at: number): OhRes {
+    if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; const r = this.rules.find((y) => y.id === id); if (!r) return { ok: false, why: "not_found" }; const f = this.ruleBad(x); if (f) return f;
+    Object.assign(r, { when: x.when, words: x.words.map((w) => w.trim()).filter(Boolean), then: x.then, value: x.value }); this.did(by, "rule_changed", id, at); return { ok: true, id };
   }
   switchRule(by: string, id: string, on: boolean, at: number): OhRes { const r = this.rules.find((x) => x.id === id); if (!r) return { ok: false, why: "not_found" }; if (!this.may(by, "set_up")) return { ok: false, why: "rights" }; r.on = on; this.did(by, on ? "rule_on" : "rule_off", id, at); return { ok: true, id }; }
   /** Which past tickets a rule would have met; it writes and sends nothing. */
@@ -210,7 +265,7 @@ export class OwnHelpDesk {
     if (t.step === "closed" || (t.solved !== null && at - t.solved > OH.reopen_minutes)) return this.open({ customer, name: t.name, way: t.way, text, lang: t.lang, at, brand: t.brand, kind: t.kind, origin, after: t.id });
     this.seen.add(origin); t.messages.push({ from: "customer", who: customer, text: this.clean(text.trim()), at, origin });
     if (t.step === "for_customer") { this.resume(t, at); t.step = "with_helper"; }
-    if (t.step === "solved") { t.pausedFor += bizMinutes(this.cal(t), t.solved!, at); t.solved = null; t.byAssistant = false; t.steps.push({ at, by: customer, what: "opened_again" }); const h = t.helper ? this.person(t.helper) : undefined; if (h?.online) t.step = "with_helper"; else { t.helper = null; t.step = "waiting"; } }
+    if (t.step === "solved") { t.pausedFor += bizMinutes(this.cal(t), t.solved!, at); t.solved = null; t.byAssistant = false; if (!this.teams.some((m) => m.id === t.team)) t.team = this.teams[0]!.id; t.steps.push({ at, by: customer, what: "opened_again" }); const h = t.helper ? this.person(t.helper) : undefined; if (h?.online) t.step = "with_helper"; else { t.helper = null; t.step = "waiting"; } }
     return { ok: true, id };
   }
   solve(by: string, id: string, at: number): OhRes {
@@ -228,14 +283,18 @@ export class OwnHelpDesk {
     t.steps.push({ at, by, what: lead ? "to_lead" : "passed", to: lead ? "" : team, why: why.trim() }); return { ok: true, id, lead };
   }
   /** One thing asked of another team while the helper keeps the ticket and the customer. */
-  ask(by: string, id: string, team: string, text: string, at: number): OhRes { const t = this.sees(by, id); if (!t) return { ok: false, why: "not_found" }; if (!spHas(this.tier, "side_tasks")) return { ok: false, why: "plan" }; if (t.helper !== by) return { ok: false, why: "not_yours" }; if (!text.trim()) return { ok: false, why: "empty" }; if (!this.teams.some((m) => m.id === team) || team === t.team) return { ok: false, why: "not_found" }; const a = this.id("s"); t.asks.push({ id: a, team, by, text: text.trim(), answer: "" }); t.steps.push({ at, by, what: "asked_team", to: team }); return { ok: true, id: a }; }
-  answerAsk(by: string, ticket: string, ask: string, text: string, at: number): OhRes { const t = this.find(ticket), a = t?.asks.find((x) => x.id === ask), p = this.person(by); if (!t || !a || !p || t.customer === by) return { ok: false, why: "not_found" }; if (!p.teams.includes(a.team) && !this.may(by, "review")) return { ok: false, why: "rights" }; if (!text.trim()) return { ok: false, why: "empty" }; a.answer = text.trim(); t.steps.push({ at, by, what: "team_answered", to: a.team }); return { ok: true, id: ask }; }
+  ask(by: string, id: string, team: string, text: string, at: number): OhRes { const t = this.sees(by, id); if (!t) return { ok: false, why: "not_found" }; if (!spHas(this.tier, "side_tasks")) return { ok: false, why: "plan" }; if (t.helper !== by) return { ok: false, why: "not_yours" }; if (!text.trim()) return { ok: false, why: "empty" }; if (!this.teams.some((m) => m.id === team) || team === t.team) return { ok: false, why: "not_found" }; const a = this.id("s"); t.asks.push({ id: a, team, by, text: this.clean(text.trim()), answer: "" }); t.steps.push({ at, by, what: "asked_team", to: team }); return { ok: true, id: a }; }
+  answerAsk(by: string, ticket: string, ask: string, text: string, at: number): OhRes { const t = this.find(ticket), a = t?.asks.find((x) => x.id === ask), p = this.person(by); if (!t || !a || !p || t.customer === by) return { ok: false, why: "not_found" }; if (!p.teams.includes(a.team) && !this.may(by, "review")) return { ok: false, why: "rights" }; if (!text.trim()) return { ok: false, why: "empty" }; if (a.answer) return { ok: false, why: "step" }; a.answer = this.clean(text.trim()); t.steps.push({ at, by, what: "team_answered", to: a.team }); return { ok: true, id: ask }; }
   /** One problem behind many tickets: they are tied to the main one by a person, and one answer reaches each customer once. */
   tie(by: string, main: string, ids: readonly string[], at: number): OhRes { const m = this.sees(by, main); if (!spHas(this.tier, "linked_tickets")) return { ok: false, why: "plan" }; if (!m || m.main) return { ok: false, why: "not_found" }; for (const id of ids) { const t = this.sees(by, id); if (t && t.id !== main && this.isOpen(t) && !this.tickets.some((x) => x.main === t.id)) { t.main = main; t.steps.push({ at, by, what: "tied", to: main }); } } return { ok: true, id: main }; }
+  /** Two tickets that turned out not to be the same problem. */
+  untie(by: string, id: string, at: number): OhRes { const t = this.sees(by, id); if (!t || !t.main) return { ok: false, why: "not_found" }; const main = t.main; t.main = null; t.steps.push({ at, by, what: "untied", to: main }); return { ok: true, id }; }
+  /** What other teams asked of this person's teams and nobody answered yet, oldest first; what a person asked themself is for a colleague. */
+  askedOf(by: string): { ticket: OhTicket; ask: OhTicket["asks"][number] }[] { const p = this.person(by); return p ? this.tickets.filter((t) => t.customer !== by && this.isOpen(t)).flatMap((t) => t.asks.filter((a) => !a.answer && a.by !== by && p.teams.includes(a.team)).map((ask) => ({ ticket: t, ask }))) : []; }
   /** The answer to all of them, in each customer's language where the business wrote it; `yes`: a person read it and agreed. */
   answerAll(by: string, main: string, text: Record<string, string>, yes: boolean, at: number): OhRes & { told?: number } {
     const m = this.sees(by, main); if (!m) return { ok: false, why: "not_found" }; if (m.helper !== by && !this.may(by, "review")) return { ok: false, why: "not_yours" }; if (!yes) return { ok: false, why: "not_approved" }; const first = Object.values(text).find((v) => v.trim()); if (!first) return { ok: false, why: "empty" };
-    const all = [m, ...this.tickets.filter((t) => t.main === main)].filter((t) => this.isOpen(t)); for (const t of all) { t.messages.push({ from: "helper", who: by, text: (text[t.lang] ?? first).trim(), at, origin: `all:${main}:${t.id}` }); t.answered ??= at; this.end(t, by, at); } return { ok: true, id: main, told: all.length };
+    const all = [m, ...this.tickets.filter((t) => t.main === main)].filter((t) => this.isOpen(t)); for (const t of all) { t.messages.push({ from: "helper", who: by, text: this.clean((text[t.lang]?.trim() || first).trim()), at, origin: `all:${main}:${t.id}` }); t.answered ??= at; this.end(t, by, at); } return { ok: true, id: main, told: all.length };
   }
   close(at: number): number { let n = 0; for (const t of this.tickets) if (t.step === "solved" && at - t.solved! > OH.reopen_minutes) { t.step = "closed"; n++; } return n; }
   /** First the answer, then the solution; only open minutes count, and none while the customer's word is awaited. */
@@ -252,7 +311,7 @@ export class OwnHelpDesk {
   rate(customer: string, id: string, stars: number, said = ""): OhRes { const t = this.find(id); if (!t || t.customer !== customer) return { ok: false, why: "not_found" }; if (t.solved === null || t.stars !== null) return { ok: false, why: "step" }; if (!Number.isInteger(stars) || stars < OH.stars[0]! || stars > OH.stars[1]!) return { ok: false, why: "stars" }; t.stars = stars; t.said = this.clean(said.trim()); return { ok: true, id }; }
   /** Solved tickets for a lead to read: every low rating and one in twenty of the rest, never the lead's own. */
   toReview(by: string): OhTicket[] { if (!this.may(by, "review") || !spHas(this.tier, "reviews")) return []; const s = this.tickets.filter((t) => t.solved !== null && !t.byAssistant && t.review === null && t.helper !== by && this.sees(by, t.id)); return s.filter((t, i) => (t.stars !== null && t.stars <= 2) || i % OH.review_one_in === 0); }
-  review(by: string, id: string, good: boolean, text: string): OhRes { const t = this.find(id); if (!t || !this.toReview(by).includes(t)) return { ok: false, why: "not_found" }; if (!good && !text.trim()) return { ok: false, why: "no_reason" }; t.review = { by, good, text: text.trim() }; return { ok: true, id }; }
+  review(by: string, id: string, good: boolean, text: string): OhRes { const t = this.find(id); if (!t || !this.toReview(by).includes(t)) return { ok: false, why: "not_found" }; if (!good && !text.trim()) return { ok: false, why: "no_reason" }; t.review = { by, good, text: this.clean(text.trim()) }; return { ok: true, id }; }
   /** The figures of a time. Free looks back seven days, Plus a year; nobody else's tickets are ever in them. */
   report(by: string, from: number, to: number): OhReport | OhRes {
     if (!this.may(by, "reports")) return { ok: false, why: "rights" }; const days = OH.report_days[this.tier]; if (days !== null && to - from > days * 1440) return { ok: false, why: "plan", limit: days };

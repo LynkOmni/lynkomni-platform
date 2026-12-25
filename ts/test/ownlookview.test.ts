@@ -1,7 +1,7 @@
 /** The rest of Your look on screen (SUPPORT): what is chosen is saved as one, undone as one, and planned for a day. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { newSowState, supportLookAct, supportLookInput, supportOwnAct, supportOwnHtml } from "../src/supportownview.js";
+import { newSowState, supportLookAct, supportLookInput, supportOwnAct, supportOwnHtml, supportOwnInput } from "../src/supportownview.js";
 import { OLV_PARTS, olvCodeHtml } from "../src/ownlookview.js";
 import type { SpLook } from "../src/supportplan.js";
 const look: SpLook = { brand: "main", name: "Kivu", colour: "#0F766E", welcome: { en: "Hello" }, footer: [], address: "", powered: true, assistant: "" };
@@ -30,4 +30,9 @@ test("a change waits for its day and only a day to come is taken", () => {
 test("the printed code: the business's colour only when a phone can still read it", () => {
   const st = newSowState("pro", look); st.more.more.code = "colour"; assert.ok(olvCodeHtml(V, look, st.more.more, "https://shop.lynkomni.com/kivu/chat").includes("--olv-code"));
   assert.equal(olvCodeHtml(V, { ...look, colour: "#FFF59D" }, st.more.more, "https://shop.lynkomni.com/kivu/chat").includes("--olv-code:#FFF59D"), false);
+});
+test("brands: each keeps its own page, unsaved changes wait, and the plan says how many", () => {
+  const st = newSowState("pro", look); st.now.name = "Kivu Two"; supportOwnAct(st, "sow:addbrand"); supportOwnAct(st, "sow:addbrand:yes"); assert.equal(st.brandMsg, "empty"); supportOwnInput(st, "en", "sow:brandname", "Kivu"); supportOwnAct(st, "sow:addbrand:yes"); assert.equal(st.brandMsg, "same");
+  supportOwnInput(st, "en", "sow:brandname", "Bakery"); supportOwnAct(st, "sow:addbrand:yes"); assert.equal(st.now.name, "Bakery"); supportOwnInput(st, "en", "sow:brand", "main"); assert.equal(st.now.name, "Kivu Two"); assert.equal(st.saved.name, "Kivu"); supportOwnInput(st, "en", "sow:brand", "b2"); supportOwnAct(st, "sow:dropbrand"); assert.equal(st.looks.now.size, 2); supportOwnAct(st, "sow:dropbrand:yes"); assert.equal(st.looks.now.size, 1); assert.equal(st.now.name, "Kivu Two");
+  const free = newSowState("free", look); assert.match(supportOwnHtml(V, free), /data-act="sow:addbrand" disabled/); free.brandName = "Two"; supportOwnAct(free, "sow:addbrand:yes"); assert.equal(free.looks.now.size, 1);
 });

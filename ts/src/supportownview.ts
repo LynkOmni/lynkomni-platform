@@ -22,8 +22,8 @@ export interface SowView { t: SowT; esc: (s: string) => string; lang: string; /*
 export interface SowDesk { tabs: readonly { id: SowTab; label: string }[]; html: (id: SowTab) => string }
 export type SowTab = "work" | "setup" | "report" | "look" | "plan" | "page";
 export interface SowState { tab: SowTab; tier: SpTier; other: SpTier | ""; used: Partial<Record<SpLimit, number>>; open: number; proven: string[];
-  now: SpLook; saved: SpLook; /** The rest of the look being changed, what customers see now, what is planned and what can be undone. */ more: OlvState; looks: OwnLooks; /** Now, in minutes since 1970, and the opening hours in the reader's words. */ clock: number; hours: string; page: string; mode: Mode; tried: boolean; done: boolean; online: boolean; ask: SvState }
-export const newSowState = (tier: SpTier, look: SpLook, more: OlMore = newOlMore()): SowState => ({ tab: "look", tier, other: "", used: {}, open: 0, proven: [], now: structuredClone(look), saved: structuredClone(look), more: { tier, part: "main", more: structuredClone(more), tried: false, day: "", planned: "" }, looks: new OwnLooks(tier, [{ look, more }]), clock: 0, hours: "", page: "https://shop.lynkomni.com/", mode: "light", tried: false, done: false, online: true, ask: newSvState() });
+  now: SpLook; saved: SpLook; /** The rest of the look being changed, what customers see now, what is planned and what can be undone. */ more: OlvState; looks: OwnLooks; /** Now, in minutes since 1970, and the opening hours in the reader's words. */ clock: number; hours: string; /** The business itself, whose name is always said under every brand. */ business: string; page: string; /** Changes of the other brands that are not saved yet, the name of a new brand, and whether this one is about to leave. */ drafts: Map<string, { now: SpLook; more: OlMore }>; brandName: string | null; brandGone: boolean; brandMsg: "" | "empty" | "limit" | "same"; mode: Mode; tried: boolean; done: boolean; online: boolean; ask: SvState }
+export const newSowState = (tier: SpTier, look: SpLook, more: OlMore = newOlMore()): SowState => ({ tab: "look", tier, other: "", used: {}, open: 0, proven: [], now: structuredClone(look), saved: structuredClone(look), more: { tier, part: "main", more: structuredClone(more), tried: false, day: "", planned: "" }, looks: new OwnLooks(tier, [{ look, more }]), clock: 0, hours: "", business: look.name, page: "https://shop.lynkomni.com/", drafts: new Map(), brandName: null, brandGone: false, brandMsg: "", mode: "light", tried: false, done: false, online: true, ask: newSvState() });
 /** What customers see of this brand now. */
 const sowSeen = (st: SowState): { look: SpLook; more: OlMore } => st.looks.now.get(st.now.brand)!;
 const sowBack = (st: SowState): void => { const x = sowSeen(st); st.now = structuredClone(x.look); st.saved = structuredClone(x.look); st.more.more = structuredClone(x.more); };
@@ -39,6 +39,18 @@ function sowBox(L: SowView, id: string, box: string, label: string, value: strin
   if (box2) return `<label class="sup-field" for="${id}"><span>${L.esc(L.t(label))} ${o.from ?? ""}</span>${box2}</label>`;
   return `<label class="sup-field" for="${id}"><span>${L.esc(L.t(label))} ${o.from ?? ""}</span><input id="${id}" data-in="sow:${box}" value="${L.esc(value)}" placeholder="${L.esc(hint)}" autocomplete="off"${o.ltr ? ' dir="ltr"' : ""}${off}></label>`;
 }
+/** The business's brands: each has its own name, page, words and look. Another one comes with the plan that holds more than one. */
+function sowBrandHtml(L: SowView, st: SowState): string {
+  const all = [...st.looks.now.values()], max = spLimit(st.tier, "brands"), from = (["plus", "pro", "max"] as const).find((x) => (spLimit(x, "brands") ?? 99) > 1)!, off = max === 1;
+  return `<section class="sup-card">${all.length > 1 ? `<label class="sup-field" for="sowBrand"><span>${L.esc(L.t("ohv_brand"))}</span><select id="sowBrand" data-in="sow:brand">${sortedOptions(all.map((w) => ({ value: w.look.brand, label: w.look.name })), L.lang).rest.map((o) => `<option value="${L.esc(o.value)}"${o.value === st.now.brand ? " selected" : ""}>${L.esc(o.label)}</option>`).join("")}</select></label>` : ""}
+    ${st.brandMsg ? noticeHtml(L.t, st.brandMsg === "limit" ? { level: "info", text: L.t("ohv_full", { n: L.num(max ?? 0) }), fix: { label: L.t("ohv_see_plan"), act: "sow:tab:plan" } } : { level: "error", text: L.t(st.brandMsg === "same" ? "ohv_same" : "sow_e_name"), fix: { label: L.t("sow_name"), focus: "sowBrandName" } }) : ""}
+    ${st.brandName !== null ? `<label class="sup-field" for="sowBrandName"><span>${L.esc(L.t("sow_name"))}</span><input id="sowBrandName" data-in="sow:brandname" value="${L.esc(st.brandName)}" placeholder="Kivu Bakery" autocomplete="off"></label><div class="sup-btns">${sowBtn(L, "sow:addbrand:yes", "ohv_brand_add", "sup-primary")}${sowBtn(L, "sow:addbrand:no", "sul_stay")}</div>`
+      : st.brandGone ? `${noticeHtml(L.t, { level: "warning", text: L.t("ohv_sure", { name: sowSeen(st).look.name }), fix: { label: L.t("olv_remove"), act: "sow:dropbrand:yes" } })}<div class="sup-btns">${sowBtn(L, "sow:dropbrand:no", "sul_stay")}</div>`
+      : `<div class="sup-btns">${sowBtn(L, "sow:addbrand", "ohv_brand_add", "", off ? ` disabled data-why="${L.esc(L.t("sow_e_plan"))}"` : "")}${all.length > 1 ? sowBtn(L, "sow:dropbrand", "olv_remove") : ""}</div>${off ? `<p><span class="sow-from">${L.esc(L.t("sow_from", { plan: L.t(`pv_${from}`) }))}</span></p>` : ""}`}</section>`;
+}
+function sowBrandGo(st: SowState, to: string): void {
+  if (!st.looks.now.has(to)) return; if (st.looks.now.has(st.now.brand)) st.drafts.set(st.now.brand, { now: st.now, more: st.more.more }); const d = st.drafts.get(to); st.now = { ...st.now, brand: to }; sowBack(st); if (d) { st.now = d.now; st.more.more = d.more; } st.tried = false; st.done = false; st.more.planned = "";
+}
 function sowLookHtml(L: SowView, st: SowState): string {
   const n = st.now, V = st.more; V.tier = st.tier; const r = spLook(st.tier, n, st.proven), code = spHas(st.tier, "any_colour"), W = n.welcome[L.lang] ?? n.welcome["en"] ?? "", seen = sowSeen(st);
   const bad = st.tried ? r.bad.map((b) => noticeHtml(L.t, { level: "error", text: L.t(sowBad[b]), field: sowPlace[b], fix: V.part === "main" ? { label: L.t(sowLabel[sowPlace[b]]!), focus: sowPlace[b] } : { label: L.t("olv_p_main"), act: "olv:part:main" } })).join("") + olvBadHtml(L, V) : "";
@@ -50,10 +62,10 @@ function sowLookHtml(L: SowView, st: SowState): string {
     ${sowBox(L, "sowAssist", "assist", "sow_assist", n.assistant, "Kivu Guide", { off: !spHas(st.tier, "assistant_name"), from: sowFrom(L, st, "assistant_name") })}
     ${sowBox(L, "sowAddress", "address", "sow_addr", n.address, "help.example.com", { off: !spHas(st.tier, "own_address"), from: sowFrom(L, st, "own_address"), ltr: true })}
     <label class="sow-tick" for="sowPowered"><input type="checkbox" id="sowPowered" data-in="sow:powered"${n.powered ? " checked" : ""}${spHas(st.tier, "remove_powered_by") ? "" : ` disabled data-why="${L.esc(L.t("sow_e_plan"))}"`}><span>${L.esc(L.t("sow_powered"))} ${sowFrom(L, st, "remove_powered_by")}</span></label>`;
-  return `${st.done && same ? noticeHtml(L.t, { level: "success", text: L.t("sow_saved") }) : ""}${bad}<label class="sup-field" for="olvPart"><span>${L.esc(L.t("olv_part"))}</span><select id="olvPart" data-in="olv:part">${sortedOptions(part, L.lang).rest.map((o) => `<option value="${o.value}"${o.value === V.part ? " selected" : ""}>${L.esc(o.label)}</option>`).join("")}</select></label>
+  return `${st.done && same ? noticeHtml(L.t, { level: "success", text: L.t("sow_saved") }) : ""}${bad}${sowBrandHtml(L, st)}<label class="sup-field" for="olvPart"><span>${L.esc(L.t("olv_part"))}</span><select id="olvPart" data-in="olv:part">${sortedOptions(part, L.lang).rest.map((o) => `<option value="${o.value}"${o.value === V.part ? " selected" : ""}>${L.esc(o.label)}</option>`).join("")}</select></label>
     <section class="sup-card"><h2>${L.esc(L.t(`olv_p_${V.part}`))}</h2>${V.part === "main" ? main : olvPartHtml(L, V, n)}${V.part === "code" ? olvCodeHtml(L, n, V.more, st.page) : ""}<div class="sup-btns">${sowBtn(L, "sow:save", "sow_save", "sup-primary")}${st.looks.canUndo(n.brand) ? sowBtn(L, "sow:undo", "sow_undo") : ""}</div></section>
     <section class="sup-card"><label class="sup-field" for="olvDay"><span>${L.esc(L.t("olv_plan"))}</span><input type="text" dir="ltr" autocomplete="off" id="olvDay" data-in="olv:day" value="${L.esc(V.day)}" placeholder="2027-12-25"></label>${V.planned === "bad" ? noticeHtml(L.t, { level: "error", text: L.t("olv_e_time"), fix: { label: L.t("olv_plan"), focus: "olvDay" } }) : V.planned ? noticeHtml(L.t, { level: "success", text: L.t("olv_planned", { date: L.day ? L.day(V.planned) : V.planned }) }) : ""}<div class="sup-btns">${sowBtn(L, "sow:plan", "olv_plan_b")}</div></section>
-    <section class="sup-card"><h2>${L.esc(L.t("sow_preview"))}</h2><div class="sup-btns" role="group" aria-label="${L.esc(L.t("sow_preview"))}">${(["light", "dark"] as const).map((m) => sowBtn(L, `sow:mode:${m}`, `sow_${m}`, "", ` aria-pressed="${st.mode === m}"`)).join("")}</div>${olvPreviewHtml(L, n, V.more, st.mode, st.saved.name, st.hours)}</section>`;
+    <section class="sup-card"><h2>${L.esc(L.t("sow_preview"))}</h2><div class="sup-btns" role="group" aria-label="${L.esc(L.t("sow_preview"))}">${(["light", "dark"] as const).map((m) => sowBtn(L, `sow:mode:${m}`, `sow_${m}`, "", ` aria-pressed="${st.mode === m}"`)).join("")}</div>${olvPreviewHtml(L, n, V.more, st.mode, st.business, st.hours)}</section>`;
 }
 function sowPlanHtml(L: SowView, st: SowState): string {
   const { t, esc, num } = L, M = spMonth(st.tier, st.used.tickets_a_month ?? 0), mx = (tier: SpTier, id: SpLimit): string => { const v = spLimit(tier, id); return v === null ? t("sow_nolimit") : num(v); };
@@ -66,7 +78,7 @@ function sowPlanHtml(L: SowView, st: SowState): string {
 }
 /** The business's own help page as a customer meets it, with or without an account. */
 function sowPageHtml(L: SowView, st: SowState): string {
-  const x = sowSeen(st); return `${olvPreviewHtml(L, x.look, x.more, st.mode, x.look.name, st.hours)}${visitorHtml(L, st.ask)}`;
+  const x = sowSeen(st); return `${olvPreviewHtml(L, x.look, x.more, st.mode, st.business, st.hours)}${visitorHtml(L, st.ask)}`;
 }
 export function supportOwnHtml(L: SowView, st: SowState, desk?: SowDesk): string {
   const tab = (id: SowTab, label: string): string => `<button type="button" class="sow-tab" data-act="sow:tab:${id}" aria-current="${st.tab === id}">${L.esc(L.t(label))}</button>`, own = desk?.tabs.some((x) => x.id === st.tab), set = !desk || desk.tabs.some((x) => x.id === "setup");
@@ -82,6 +94,11 @@ export function supportOwnAct(st: SowState, act: string): boolean {
   if (what === "tab") { st.tab = a as SowTab; return true; }
   if (what === "mode") { st.mode = a as Mode; return true; }
   if (what === "colour") { st.now.colour = a; st.done = false; return true; }
+  if (what === "addbrand") {
+    st.brandMsg = ""; if (a !== "yes") { st.brandName = a === "no" ? null : ""; return true; } st.looks.tier = st.tier;
+    const r = st.looks.addBrand(st.now.brand, st.brandName ?? ""); if (r.ok) { st.brandName = null; sowBrandGo(st, r.id!); } else st.brandMsg = r.why!; return true;
+  }
+  if (what === "dropbrand") { st.brandGone = a === ""; if (a === "yes") { const b = st.now.brand; if (st.looks.removeBrand(b)) { st.drafts.delete(b); sowBrandGo(st, [...st.looks.now.keys()][0]!); } } return true; }
   if (what === "undo") { if (st.looks.undo(st.now.brand)) { sowBack(st); st.tried = false; st.done = true; } return true; }
   if (what === "save" || what === "plan") {
     st.tried = true; st.more.tier = st.looks.tier = st.tier; st.more.planned = ""; if (spLook(st.tier, st.now, st.proven).bad.length || olCheck(st.tier, st.more.more).length) return true;
@@ -95,6 +112,7 @@ export function supportOwnAct(st: SowState, act: string): boolean {
 export function supportOwnInput(st: SowState, lang: string, box: string, value: string, on = false): "typed" | "chosen" | "" {
   const [area, k] = box.split(":"), n = st.now; if (area !== "sow") return "";
   if (k === "other") { st.other = value as SpTier | ""; return "chosen"; }
+  if (k === "brand") { sowBrandGo(st, value); return "chosen"; } if (k === "brandname") { st.brandName = value; return "typed"; }
   if (k === "powered") { n.powered = on; st.done = false; return "chosen"; }
   st.done = false;
   if (k === "name") n.name = value; else if (k === "code") n.colour = value.trim(); else if (k === "welcome") n.welcome[lang] = value; else if (k === "footer") n.footer = value.trim() ? [value] : []; else if (k === "assist") n.assistant = value; else if (k === "address") n.address = value.trim(); else return "";

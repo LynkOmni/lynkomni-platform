@@ -131,3 +131,10 @@
 .olv-pv .olv-msg { margin-inline: 12px; padding: 10px 12px; border-radius: var(--radius-card); background: var(--olv-msg); color: var(--olv-on-msg); }
 .olv-ask { font-weight: 600; } .olv-feet { padding: 10px 12px 0; border-block-start: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 4px; }
 .olv-pv .olv-btn { --olv-ink-line: var(--olv-line); --olv-ink-line: var(--brand-ink); --olv-btn: var(--olv-main); --olv-on-btn: var(--olv-on-main); }
+/* linking tickets (ts/src/ownhelpview.ts) */
+.ohv-tie { display: flex; flex-direction: column; gap: 8px; } .ohv-tie .ohv-day { text-align: start; font-weight: 400; padding: 8px 12px; }
+.sup-k > .sup-card { margin-block-start: 6px; }
+/* somebody else's ticket, or a solved one, is read and not written in */
+.ohv-read .ch-compose { display: none; }
+/* a name in another script keeps its own direction and stands where the page begins */
+.pscreen [dir="auto"]:not(button) { text-align: -webkit-match-parent; text-align: match-parent; }

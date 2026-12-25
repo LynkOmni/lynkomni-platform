@@ -30,7 +30,7 @@ import { watchNames } from "../../../ts/src/names.js";
 import { DeviceKeyboard } from "../../../ts/src/keyboard.js";
 
 declare const DATA: Build;
-const STAGES = ["desk", "ticket_open", "ticket_late", "someone_wrote", "passing_on", "helpers_view", "people", "opening_hours", "ready_answers", "help_articles", "automatic_work", "over_the_limit", "report", "look_free", "look_plus", "look_ready", "look_colours", "look_words", "look_footer", "look_button", "look_letters", "look_sounds", "look_questions", "look_rating", "look_code", "look_mistakes", "look_planned", "name_taken", "unreadable_colour", "plan_free", "plan_near_limit", "plan_over", "plan_moving_down", "customer_page", "visitor_answered", "visitor_account"] as const;
+const STAGES = ["desk", "ticket_open", "ticket_late", "someone_wrote", "passing_on", "linking", "answer_them_all", "asked_by_a_team", "reading_a_solved_one", "helpers_view", "people", "opening_hours", "ready_answers", "help_articles", "automatic_work", "over_the_limit", "change_a_person", "still_used", "about_to_remove", "waits_for_a_yes", "report", "look_free", "look_plus", "look_ready", "look_colours", "look_words", "look_footer", "look_button", "look_letters", "look_sounds", "look_questions", "look_rating", "look_code", "look_mistakes", "look_planned", "two_brands", "name_taken", "unreadable_colour", "plan_free", "plan_near_limit", "plan_over", "plan_moving_down", "customer_page", "visitor_answered", "visitor_account"] as const;
 type Stage = (typeof STAGES)[number];
 const S: PanelState & { stage: Stage; ticks: number } = { online: true, fail: false, type: "shop", tier: "free", country: "", realUser: false, practice: false, dark: false, lang: "en", stage: "desk", ticks: 0 };
 const W = new Words(DATA.i18n, () => S.lang); const t = W.t;
@@ -68,7 +68,7 @@ const deskTabs = (): { id: SowTab; label: string }[] => ownDeskTabs(O).map((id) 
 const sview = (): SowView => { const num = new Intl.NumberFormat(C.locale()); return { t, esc, lang: W.htmlLang(), num: (n) => num.format(n), rtl: W.dir() === "rtl", day: (x) => fmt(Date.parse(`${x}T00:00:00Z`) / 60_000, { day: "numeric", month: "long", year: "numeric" }) }; };
 function page(): string {
   const cal = O.D.hours[0]!.cal; V.clock = O.now; V.looks.tick(O.now); V.hours = `${fmt(DAY + cal.open, { hour: "numeric", minute: "2-digit" })} – ${fmt(DAY + cal.close, { hour: "numeric", minute: "2-digit" })}`; V.page = "https://shop.lynkomni.com/kivufreshmarket/chat";
-  V.online = S.online; O.online = S.online; const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96);
+  V.online = S.online; O.online = S.online; O.brands = [...V.looks.now.values()].map((w) => ({ id: w.look.brand, name: w.look.name })); const logo = brandMark(DATA.brand.places, "web-header", S.dark, "tlogo", 96);
   return `<div class="urlbar">${icon("ui-lock")}<span class="u">app.lynkomni.com/support</span></div><div class="tbody">
     <div class="thead">${logo}</div><h1>${esc(t("sow_heading"))}</h1>
     <div class="twait" data-wait-area data-shape="form">${supportOwnHtml(sview(), V, { tabs: deskTabs(), html: (id) => ownDeskHtml(olook(), O, id as "work" | "setup" | "report") })}</div>${appShortFooter(C)}</div>`;
@@ -94,7 +94,8 @@ function stage(k: Stage): void {
     if (k === "unreadable_colour") V.now.colour = "#FFF59D";
     if (k === "look_plus") { V.now.powered = false; V.now.assistant = "Kivu Guide"; supportOwnAct(V, "sow:save"); }
     if (k !== "look_free" && k !== "look_plus") lookStage(k);
-  } else if (deskStage(k)) { /* one of the desk's own pages */ } else V.tab = k.startsWith("plan") ? "plan" : "page";
+  } else if (k === "two_brands") { V.tier = "pro"; O = working("pro"); supportOwnAct(V, "sow:addbrand"); supportOwnInput(V, W.htmlLang(), "sow:brandname", "Kivu Bakery"); supportOwnAct(V, "sow:addbrand:yes"); }
+  else if (deskStage(k)) { /* one of the desk's own pages */ } else V.tab = k.startsWith("plan") ? "plan" : "page";
   if (k === "plan_near_limit") Object.assign(V.used, { helpers: 5, tickets_a_month: 1720 });
   if (k === "plan_over") Object.assign(V.used, { helpers: 5, tickets_a_month: 2140 });
   if (k === "plan_moving_down") { Object.assign(V.used, { helpers: 80, tickets_a_month: 2500, teams: 12, brands: 3 }); V.open = 900; V.other = "plus"; }
@@ -124,6 +125,13 @@ function deskStage(k: Stage): boolean {
   else if (k === "ticket_late") { V.tab = "work"; O.now = at(13, 45); O.D.tick(O.now); press(`ohv:open:${jean}`); }
   else if (k === "someone_wrote") { V.tab = "work"; press(`ohv:open:${jean}`); O.D.write("jean", jean, t("sup_is_order_wrong"), at(10)); O.draft = t("sup_s_resolved"); ownDeskSay(L, O, O.draft); }
   else if (k === "passing_on") { V.tab = "work"; press(`ohv:open:${jean}`, "ohv:tool:pass"); }
+  else if (k === "linking" || k === "answer_them_all") { O = working("pro"); V.tier = "pro"; V.tab = "work"; const j = O.D.tickets.find((x) => x.customer === "jean")!.id, kofi = O.D.tickets.find((x) => x.customer === "kofi")!.id; press(`ohv:open:${j}`, "ohv:tool:tie", `ohv:choose:${kofi}`); if (k === "answer_them_all") { press("ohv:tie"); ownDeskInput(L, O, "ohv:all", t("sup_i_resolved")); press("ohv:all"); } }
+  else if (k === "asked_by_a_team") { O = working("max"); V.tier = "max"; V.tab = "work"; const j = O.D.tickets.find((x) => x.customer === "jean")!.id, pay = O.D.teams[1]!.id; O.D.ask("ama", j, pay, t("sud_side_hint"), at(10)); O.me = "ben"; O.D.setOnline("ben", true, at(10)); press(`ohv:open:${j}`); }
+  else if (k === "reading_a_solved_one") { O = working("max"); V.tier = "max"; V.tab = "work"; const g = O.D.tickets.find((x) => x.customer === "grace")!.id; O.D.addPerson("ama", { id: "lea", name: "Lea", role: "lead", teams: ["t1"], langs: [W.htmlLang()] }, at(10)); O.me = "lea"; press(`ohv:open:${g}`); }
+  else if (k === "about_to_remove") { part("people"); press("ohv:gone:ama"); }
+  else if (k === "waits_for_a_yes") { O = working("max"); V.tier = "max"; O.D.addPerson("ama", { id: "lea", name: "Lea", role: "lead", teams: ["t1"], langs: [W.htmlLang()] }, at(10)); O.me = "lea"; part("ready"); }
+  else if (k === "change_a_person") { part("people"); press("ohv:edit:ben"); }
+  else if (k === "still_used") { part("teams"); press("ohv:gone:t1", "ohv:remove:t1"); }
   else if (k === "people") part("people");
   else if (k === "opening_hours") { part("hours"); press("ohv:add"); }
   else if (k === "ready_answers") { part("ready"); press("ohv:add"); }

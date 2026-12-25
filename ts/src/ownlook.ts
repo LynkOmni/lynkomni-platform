@@ -108,10 +108,17 @@ export function olDown(tier: SpTier, m: OlMore): OlMore {
 export interface OlWhole { look: SpLook; more: OlMore }
 /** The looks of a business's brands: what customers see now, what is planned for a day, and what can be undone or taken back. */
 export class OwnLooks {
-  readonly now = new Map<string, OlWhole>(); readonly planned: { id: string; brand: string; at: number; whole: OlWhole }[] = []; private readonly past = new Map<string, OlWhole[]>(); private readonly kept = new Map<string, { whole: OlWhole; until: number }>(); private n = 0;
+  readonly now = new Map<string, OlWhole>(); readonly planned: { id: string; brand: string; at: number; whole: OlWhole }[] = []; private readonly past = new Map<string, OlWhole[]>(); private readonly kept = new Map<string, { whole: OlWhole; until: number }>(); private n = 0; private readonly gone = new Set<string>();
   constructor(public tier: SpTier, first: readonly OlWhole[]) { for (const x of first) this.now.set(x.look.brand, structuredClone(x)); }
   private put(brand: string, w: OlWhole): void { const was = this.now.get(brand); if (was) this.past.set(brand, [...(this.past.get(brand) ?? []), was]); this.now.set(brand, structuredClone(w)); }
   save(w: OlWhole): OlBad[] { const bad = olCheck(this.tier, w.more); if (!bad.length) this.put(w.look.brand, w); return bad; }
+  /** Another brand with its own name, page and words, starting from the look of one that is there; the plan says how many there may be. */
+  addBrand(from: string, name: string): { ok: boolean; why?: "empty" | "limit" | "same"; id?: string; limit?: number } {
+    const a = this.now.get(from) ?? [...this.now.values()][0]!, max = spLimit(this.tier, "brands"), same = (x: string): string => x.normalize("NFKC").trim().toLowerCase(); if (!name.trim()) return { ok: false, why: "empty" }; if (max !== null && this.now.size >= max) return { ok: false, why: "limit", limit: max }; if ([...this.now.values()].some((w) => same(w.look.name) === same(name))) return { ok: false, why: "same" };
+    let i = 2; while (this.now.has(`b${i}`) || this.gone.has(`b${i}`)) i++; const w = structuredClone(a); w.look = { ...w.look, brand: `b${i}`, name: name.trim(), address: "" }; this.now.set(`b${i}`, w); return { ok: true, id: `b${i}` };
+  }
+  /** A brand leaves with what was planned for it; the last one stays, and its tickets stay readable. A number is never given out again. */
+  removeBrand(brand: string): boolean { if (this.now.size < 2 || !this.now.delete(brand)) return false; this.gone.add(brand); this.past.delete(brand); for (const p of this.planned.filter((x) => x.brand === brand)) this.unplan(p.id); return true; }
   undo(brand: string): boolean { const p = this.past.get(brand)?.pop(); if (!p) return false; this.now.set(brand, p); return true; }
   canUndo(brand: string): boolean { return (this.past.get(brand)?.length ?? 0) > 0; }
   /** The look changes by itself at that moment; it is checked now, so nothing broken waits. */
