@@ -557,6 +557,7 @@
  "dv_unsent": "Not sent yet: {n}. These are never removed.",
  "dv_waits_wifi": "Your data limit is reached. This waits for Wi-Fi.",
  "page_device": "This device",
+ "page_essential": "Pay a provider",
  "page_work": "My work",
  "mw_sample": "Sample work. Yours shows here once your work adds you.",
  "mw_time_off": "Time off",

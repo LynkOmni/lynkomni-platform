@@ -96,6 +96,8 @@ import type { MyWork, mwAhead } from "../../../ts/src/mywork.js";
 import type { MW_SAMPLE } from "../../../ts/src/worksample.generated.js";
 import type { MwView } from "../../../ts/src/workdoor.js";
 import type { MyDevice } from "../../../ts/src/mydevice.js";
+import type { LiveEssential, esSample } from "../../../ts/src/essentiallive.js";
+import type { EssentialView } from "../../../ts/src/essentialview.js";
 import type { MyReceipts, rpDoc, rpSample, RpRow } from "../../../ts/src/myreceipts.js";
 import type { MyExpenses, xpSample } from "../../../ts/src/myexpenses.js";
 import type { MyPapers, MyRewards, rwPapers, rwSample } from "../../../ts/src/myrewards.js";
@@ -503,6 +505,18 @@ const MDV: MyDevice = madeLater((): MyDevice => new (late<typeof MyDevice>("MyDe
   kept: () => ({ essential: keptBytes("essential"), your_choice: keptBytes("your_choice"), files: new Blob([document.documentElement.outerHTML]).size }), waiting: () => S.pending, clear: () => { clearMySettings(); }, keep: (v) => keepValue("lynkomni.data.v1", v), read: () => keptValue("lynkomni.data.v1") },
   ([["LynkBooking", 1_900_000, "here", 0], ["LynkChat", 1_100_000, "here", 0], ["LynkSurvey", 800_000, "away", 0], ["LynkVote", 1_400_000, "away", 0], ["LynkAcademy", 2_300_000, "away", 0]] as const).map(([name, bytes, state, unsent]) => ({ id: name.toLowerCase(), name, plain: namePair(name, t).sub, bytes, state, unsent })).sort((a, b) => a.name.localeCompare(b.name)),
   { month: lvDay().slice(0, 7), by: { pages: 31_400_000, pictures: 46_200_000, messages: 3_100_000, updates: 6_800_000 }, wifi: 210_000_000 }));
+// Pay a provider (PAY A PROVIDER UPDATE 85): sample providers whose names say so; in use the offers are the providers' own and the cloud writes every answer
+let ES_MADE: { country: string; view: EssentialView } | null = null;
+function esView(): EssentialView {
+  if (ES_MADE?.country === S.country) return ES_MADE.view;
+  const cur = pack().currency, places = (c: string): number => new Intl.NumberFormat("en", { style: "currency", currency: c }).resolvedOptions().maximumFractionDigits ?? 2, unit = 10 ** places(cur) * (places(cur) ? 1 : 100);
+  const k = new (late<typeof LiveEssential>("LiveEssential"))(late<typeof esSample>("esSample")(S.country, cur, unit, Math.floor(T_NOW() / DAY)), "me", T_NOW, () => null, { ready: () => !S.realUser });
+  k.save("Home", { service: "power_token", provider: "sp", country: S.country, detail: "79927398713" }); k.save("Home bill", { service: "power_bill", provider: "sp", country: S.country, detail: "20260101" }, true);
+  const view = new (late<typeof EssentialView>("EssentialView"))(k, { ...OWN_LOOK, prefix: "es:", country: () => S.country, now: T_NOW, money: (n, c) => new Intl.NumberFormat(locale(), { style: "currency", currency: c }).format(n / 10 ** places(c)), decimals: places,
+    phone: (id, label) => phoneFieldHtml(wyFieldCtx(), { id, label, country: S.country, digits: WY_FIELDS[id] ?? "" }), number: (id) => WY_FIELDS[id] || null, chip: (s) => `<span class="chip st-${s}">${icon(`status-${s}`)}<span>${esc(t(`st_${s}`))}</span></span>`, copy: (x) => { void navigator.clipboard?.writeText(x).catch(() => { /* the code stays on screen */ }); },
+    pay: (_b, answer) => { setTimeout(() => answer(!S.payRefused), 1200); }, stepUp: (then) => then() });
+  ES_MADE = { country: S.country, view }; return view;
+}
 // My receipts (EMULATOR UPDATE 70.16): a sample; in use the cloud answers a scanned code (services/person_side.py keep) and sends the person's own
 let RP_ASKED = 0;
 /** Where the person is now, once, through the one gate; the position goes nowhere but into the address they are writing. */
@@ -580,7 +594,7 @@ const turned = (): boolean => S.testSize === "phone_side" && S.size === "phone";
 const pageLayout = () => layoutFor(DEVICES, { interface: S.choice?.interface ?? "universal", ...(turned() ? { width: 844, height: 390 } : { width: { computer: 1280, tablet: 800, phone: 390 }[S.size] ?? 1280, height: { computer: 800, tablet: 1280, phone: 844 }[S.size] ?? 800 }) });
 const placeMenu = (look: "row" | "column" | "list"): string => placeMenuHtml(personLook(), { page: S.screen, look, of: (p) => ({ label: t(`page_${p}`), icon: PAGE_ICON[p as Page] ?? "ui-grid" }) });
 const PAGE_ICON: Record<Page, string> = { addresses: "ui-home", learning: "ui-doc", overview: "ui-home", profile: "ui-user", security: "ui-lock", businesses: "ui-grid", orders: "ui-cart", transactions: "ui-receipt", wallet: "ui-pay-wallet", billing: "ui-pay-card", memberships: "ui-check", privacy: "ui-doc", permissions: "ui-lock", notifications: "ui-bell", support: "ui-info", payslips: "ui-doc", payments: "ui-pay-instant", start: "ui-bolt", storefront: "ui-cart", trips: "ui-globe", collect: "ui-qr", messages: "product-chat", assist: "product-assist",
-  attendance: "product-attend", tickets: "product-queue", answers: "product-survey", panel: "product-survey", invoices: "product-inv", buyers: "product-stock", scan: "ui-qr", me: "ui-user", saved: "ui-doc", passes: "ui-qr", checks: "ui-check", votes: "product-vote", shopping: "ui-cart", cards: "ui-pay-card", names: "ui-user", ideas: "ui-bolt", expenses: "ui-receipt", device: "ui-grid", work: "ui-user", documents: "ui-doc" };
+  attendance: "product-attend", tickets: "product-queue", answers: "product-survey", panel: "product-survey", invoices: "product-inv", buyers: "product-stock", scan: "ui-qr", me: "ui-user", saved: "ui-doc", passes: "ui-qr", checks: "ui-check", votes: "product-vote", shopping: "ui-cart", cards: "ui-pay-card", names: "ui-user", ideas: "ui-bolt", expenses: "ui-receipt", device: "ui-grid", work: "ui-user", documents: "ui-doc", essential: "ui-pay-instant" };
 const screenPath = (): string => (S.screen === "signin" ? "/sign-in" : S.screen === "signup" ? "/sign-up" : S.screen === "recover" ? "/recover" : S.screen === "authorize" ? "/authorize" : S.screen === "code" ? "/code" : S.screen === "showpass" ? "/passes/show" : S.screen === "pay" ? "/pay" : pagePath(S.screen));
 const sync = (): SyncInfo => ({ link: S.link, pending: S.pending, lastSync: S.lastSync, dataSaver: false, forcedOffline: false });
 const statePic = (kind: StateKind): Pic | null => {
@@ -783,7 +797,7 @@ function paySend(): void {
 
 // ---------------------------------------------------------------- pages
 /** Pages whose parts load right after the first screen (LITE UPDATE 96): until then they wait in their own shape. */
-const LATE_PAGES = new Set<string>(["addresses", "learning", "shopping", "cards", "names", "ideas", "profile", "wallet", "memberships", "privacy", "invoices", "buyers", "expenses", "device", "work", "documents", "transactions"]);
+const LATE_PAGES = new Set<string>(["addresses", "learning", "shopping", "cards", "names", "ideas", "profile", "wallet", "memberships", "privacy", "invoices", "buyers", "expenses", "device", "work", "documents", "transactions", "essential"]);
 function page(): string {
   if (!lateReady() && LATE_PAGES.has(S.screen)) { whenLate(() => draw()); return `${pageTitle(S.screen as Page)}<div class="card">${skeletonHtml("list", t("loading"))}</div>`; }
   const now = T_NOW();
@@ -800,6 +814,7 @@ function page(): string {
     case "names": MNS.d.partner = !S.realUser; return `${pageTitle("names")}${MNS.html()}`;
     case "documents": return `${pageTitle("documents")}<p class="muted xp-sample">${esc(t("ds_sample"))}</p>${MDS.html()}`;
     case "work": return `${pageTitle("work")}<p class="muted xp-sample">${esc(t("mw_sample"))}</p>${MWK.html()}<div class="actions"><button class="secondary" data-act="go:payslips">${esc(t("page_payslips"))}</button><button class="secondary" data-act="go:expenses">${esc(t("page_expenses"))}</button><button class="secondary" data-act="go:learning">${esc(t("page_learning"))}</button></div>`;
+    case "essential": return `${pageTitle("essential")}<p class="muted xp-sample">${esc(t("es_sample"))}</p>${esView().html()}`;
     case "device": return `${pageTitle("device")}<p class="muted xp-sample">${esc(t("dv_sample"))}</p>${MDV.html()}`;
     case "expenses": return `${pageTitle("expenses")}<p class="muted xp-sample">${esc(t("xp_sample_on"))}</p>${XP.html()}`;   // sent to the person's manager; the answers come from their business
     case "ideas": return `${pageTitle("ideas")}${MIDEAS.html()}`;
@@ -1156,6 +1171,7 @@ function act(a: string): void {
     case "mrp": MRP.act(`mrp:${v}`); draw(); return;   // the wallet's own copies
     case "ds": MDS.act(`ds:${v}`); draw(); return;   // Documents: signing needs the internet and the version they opened
     case "mw": MWK.act(`mw:${v}`); draw(); return;   // My work: each ask is a request the manager answers
+    case "es": esView().doAct(`es:${v}`); draw(); return;   // Pay a provider
     case "dv": MDV.act(`dv:${v}`); draw(); return;   // This device
     case "ad": MAD.act(`ad:${v}`); draw(); return;   // saved addresses and delivery wishes
     case "rp": RPV.act(`rp:${v}`); draw(); return;   // My receipts: a scanned paper joins only on the person's yes
@@ -1440,10 +1456,11 @@ function init(): void {
     if (el.dataset["in"] === "mc:yncode") { MCK.yes.typed = el.value; return; }
     if (el.dataset["in"] === "mc:words") { MCK.words = el.value; return; }
     if (el.dataset["in"]?.startsWith("su:f:")) { S.suF[el.dataset["in"].slice(5)] = el.value; return; }
+    if (el.dataset["in"]?.startsWith("es:")) { if (esView().input(el.dataset["in"], el.value)) { const at = (el as HTMLInputElement).selectionStart; draw(); const n = document.getElementById(el.id) as HTMLInputElement | null; n?.focus(); if (at !== null) n?.setSelectionRange(at, at); } return; }
     if (el.dataset["in"] === "pn:code") { S.scan.text = el.value; return; }
     if (el.id === "usernameIn") { act(`username:${el.value}`); const inp = $<HTMLInputElement>("#usernameIn"); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
   });
-  $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["in"] === "el:as") { EL.as = el.value; draw(); return; } if (el.dataset["in"]?.startsWith("mw:")) { MWK.input(el.dataset["in"], el.value); draw(); return; } if (el.dataset["in"] === "dv:limit") { MDV.input("dv:limit", el.value); draw(); return; } if (el.dataset["in"] === "oi:service") { MIDEAS.input("oi:service", el.value); draw(); return; } if (/^(toggle|mc|md|td|kd|mn|op|oi|mw|ds|sp):/.test(el.dataset["act"] ?? "") || el.dataset["act"]?.startsWith("ps:") || el.dataset["act"]?.startsWith("el:pick:") || el.dataset["act"] === "el:hide") act(el.dataset["act"]!); else if (LV.redraws(el.dataset["in"] ?? "")) { LV.input(el.dataset["in"]!, el.value); draw(); } else if (el.dataset["in"]?.startsWith("md:time:")) { MDP.keepFor(el.dataset["in"].slice(8), el.value, S.link !== "offline"); draw(); } else if (el.dataset["in"] === "ad:label") MAD.input("ad:label", el.value); else if (el.dataset["file"] === "td:back" && el.files?.[0]) void el.files[0].arrayBuffer().then((b) => takeBack(new Uint8Array(b))); });   // a tick acts once, on change
+  $("#display").addEventListener("change", (e) => { const el = e.target as HTMLInputElement; if (el.dataset["in"] === "el:as") { EL.as = el.value; draw(); return; } if (el.dataset["in"]?.startsWith("mw:")) { MWK.input(el.dataset["in"], el.value); draw(); return; } if (el.dataset["in"] === "dv:limit") { MDV.input("dv:limit", el.value); draw(); return; } if (el.dataset["in"] === "oi:service") { MIDEAS.input("oi:service", el.value); draw(); return; } if (/^(toggle|mc|md|td|kd|mn|op|oi|mw|ds|sp|es):/.test(el.dataset["act"] ?? "") || el.dataset["act"]?.startsWith("ps:") || el.dataset["act"]?.startsWith("el:pick:") || el.dataset["act"] === "el:hide") act(el.dataset["act"]!); else if (LV.redraws(el.dataset["in"] ?? "")) { LV.input(el.dataset["in"]!, el.value); draw(); } else if (el.dataset["in"]?.startsWith("md:time:")) { MDP.keepFor(el.dataset["in"].slice(8), el.value, S.link !== "offline"); draw(); } else if (el.dataset["in"] === "ad:label") MAD.input("ad:label", el.value); else if (el.dataset["file"] === "td:back" && el.files?.[0]) void el.files[0].arrayBuffer().then((b) => takeBack(new Uint8Array(b))); });   // a tick acts once, on change
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && !(e.target as HTMLElement).matches("input,select,textarea")) { e.preventDefault(); act("shell:search"); }
     if (e.key === "Enter" && (e.target as HTMLElement).dataset?.["in"] === "chat") { e.preventDefault(); S.pcDraft = (e.target as HTMLInputElement).value; pcSend(); return; }
