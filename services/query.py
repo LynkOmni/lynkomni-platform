@@ -13,6 +13,7 @@ import re
 import secrets
 import socket
 import ssl
+import threading
 import time
 import unicodedata
 import urllib.parse
@@ -124,20 +125,30 @@ def _unpack(body, how, most):
     return body[:most]
 
 
-def fetch(url, most=None, resolve=socket.getaddrinfo, connect=socket.create_connection, timeout=20, clock=time.monotonic):
+def _cut(wire):
+    try: wire.shutdown(socket.SHUT_RDWR)
+    except OSError: pass
+
+
+def fetch(url, most=None, resolve=socket.getaddrinfo, connect=socket.create_connection, timeout=20, clock=time.monotonic, whole=60):
     """One polite visit. Returns the last answer with every step it took; status 0 is no answer. Raises PermissionError for an address we never visit."""
     most, hops, start = most or ROBOT["page_max_bytes"], [], clock()
     for _ in range(HOPS + 1):
-        u = urllib.parse.urlsplit(url)
-        port = u.port or (443 if u.scheme == "https" else 80)
+        try:
+            u = urllib.parse.urlsplit(url)
+            port = u.port or (443 if u.scheme == "https" else 80)
+        except ValueError:
+            raise PermissionError("not an address we visit") from None
         if u.scheme not in ("http", "https") or not u.hostname or u.username or u.password or port not in (80, 443) or len(url) > ROBOT["address_max"] or (search_engine(url) and url not in LISTS):
             raise PermissionError("not an address we visit")
         try:
             sock = connect((public_address(u.hostname, port, resolve), port), timeout)
         except PermissionError:
             raise
-        except OSError:
+        except (OSError, ValueError):
             return {"address": url, "status": 0, "hops": hops, "headers": {}, "body": b"", "ms": int((clock() - start) * 1000), "loop": False}
+        # one hand on the wire: a website that sends a letter now and then, or never finishes its greeting, is let go when its time is over
+        late, wire = threading.Event(), sock.dup(); over = threading.Timer(max(0.01, start + whole - clock()), lambda: (late.set(), _cut(wire))); over.daemon = True; over.start()
         try:
             if u.scheme == "https":
                 tls = ssl.create_default_context()
@@ -149,12 +160,14 @@ def fetch(url, most=None, resolve=socket.getaddrinfo, connect=socket.create_conn
             r = c.getresponse()
             head = {k.lower(): v for k, v in r.getheaders()}
             body = b"" if r.status in (301, 302, 303, 307, 308) else _unpack(r.read(most), head.get("content-encoding", "").lower(), most)
-        except (OSError, http.client.HTTPException):
+            if late.is_set(): raise TimeoutError("took too long")
+        except (OSError, http.client.HTTPException, ValueError):
             return {"address": url, "status": 0, "hops": hops, "headers": {}, "body": b"", "ms": int((clock() - start) * 1000), "loop": False}
         finally:
-            sock.close()
+            over.cancel(); wire.close(); sock.close()
         if r.status in (301, 302, 303, 307, 308) and head.get("location"):
-            to = urllib.parse.urldefrag(urllib.parse.urljoin(url, head["location"]))[0]
+            try: to = urllib.parse.urldefrag(urllib.parse.urljoin(url, head["location"]))[0]
+            except ValueError: return {"address": url, "status": 0, "hops": [*hops, {"from": url, "status": r.status}], "headers": {}, "body": b"", "ms": int((clock() - start) * 1000), "loop": False}   # sent on to nowhere
             hops.append({"from": url, "status": r.status})
             if any(h["from"] == to for h in hops) or len(hops) > HOPS:
                 return {"address": url, "status": r.status, "hops": hops, "headers": head, "body": b"", "ms": int((clock() - start) * 1000), "loop": True}
@@ -350,7 +363,8 @@ class QueryCloud:
     def watch(s, owner, site, now=None):
         """Down or hidden is told once, and again only after it was well in between."""
         x = s._site(owner, site)
-        a = s.visit(x["front"])
+        try: a = s.visit(x["front"])
+        except PermissionError: a = {"status": 0, "headers": {}, "body": b""}                  # its name leads nowhere we may go: nobody can open it
         head = a["body"][:200_000].decode("utf-8", "replace").lower()
         hidden = "noindex" in a["headers"].get("x-robots-tag", "").lower() or any("noindex" in part.split(">")[0] for part in head.split("<meta") if "robots" in part.split(">")[0])
         ill = "query_site_down" if a["status"] == 0 or a["status"] >= 500 else "query_site_hidden" if hidden else None

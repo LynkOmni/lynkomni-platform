@@ -25,6 +25,19 @@ class Keep(unittest.TestCase):
         r = self.k.apply(owner, who, role, device, [{"seq": self.n[device], "at": at, "kind": kind, "data": data}], now)[0]
         return r["why"] or r["state"]
 
+    def test_the_later_change_stays_whatever_arrives_last(self):
+        """Ama changes something at 200; what Keza did offline at 100 arrives after it. For every kind that sets or takes away one thing."""
+        from services.query_keep import ONE
+        F, n = f"https://{SITE}/", [0]
+        def go(kind, at, who="Ama", **d): n[0] += 1; r = self.k.apply("m", who, "owner", who, [{"seq": n[0], "at": at, "kind": kind, "data": {"site": SITE, **d}}], T)[0]; return r["why"] or r["state"]
+        go("follow", T - 900, words=["rye"]); self.q.db.execute("update qy_site set proven=1"); pairs = {
+            "meaning": dict(word="rye", lines=[["bread", ["flour"]]]), "sheet": dict(name="Hill", note="", parts=["visits"], monthly=False), "tone": dict(word="fresh", good=True), "announce": dict(on=True), "limit": dict(places=4), "tag": dict(word="rye", tag="new", on=True), "club": dict(on=True), "name": dict(name="Ama's", mine=True),
+            "question": dict(question="Who bakes rye?", fact=None), "law": dict(page=F + "a", on=True), "mark": dict(day="2026-12-01", text="New oven"), "listing": dict(address="https://map.example/a"), "site_out": dict(on=True), "counter": dict(on=True)}
+        for kind, d in pairs.items():
+            self.assertEqual(go(kind, T - 100, **d), "accepted", kind); self.assertEqual(go(kind if kind + "_out" not in ONE else kind + "_out", T - 200, "Keza", **{**d, **({"on": False} if "on" in d else {})}), "newer_kept", kind)
+        self.assertEqual(self.q.db.execute("select places from qy_limit").fetchone(), (4,)); self.assertEqual(go("limit", T - 50, "Keza", places=9), "accepted"); self.assertEqual(self.q.db.execute("select places from qy_limit").fetchone(), (9,))
+        self.assertEqual(go("unfollow", T - 100, word="rye"), "accepted"); go("follow", T - 200, "Keza", words=["rye", "oats"]); self.assertEqual({w["word"] for w in self.k.words("m")} & {"rye", "oats"}, {"oats"}, "a word let go since does not come back"); go("follow", T - 50, "Keza", words=["rye"]); self.assertIn("rye", {w["word"] for w in self.k.words("m")})
+
     def test_one_form_of_a_word(self):
         for raw, form, why in json.load(open(os.path.join(ROOT, "contract", "vectors", "query-words.v1.json"), encoding="utf-8"))["words"]:
             self.assertEqual(K.fault(raw), why, raw)

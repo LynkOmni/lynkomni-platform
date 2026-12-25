@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "d17cbbf76ee185f5d28e8639d7caa6552dcb883d6b81594a028843dd93a6b8f3",
+ "source_sha256": "cb550b04e98ec2516bcc4f22441824a9b6fc8426fdf5816901779e2f1165762e",
  "texts": {
   "qy_ad_do": "Tengeneza rasimu ya tangazo",
   "qy_ad_need": "Bado hakuna data. Kwenye ukurasa wa kuweka mipangilio, leta orodha ya maneno yenye bei za mibofyo, na uandike ni utafutaji mangapi kati ya 100 huleta mbofyo.",
@@ -697,6 +697,7 @@
   "qy_why_links": "Hakuna anwani za tovuti zilizopatikana kwenye orodha hii.",
   "qy_why_log": "Hii si kumbukumbu ya seva.",
   "qy_why_needs_reason": "Andika sababu kwanza, ili mwandishi ajue abadilishe nini.",
+  "qy_why_newer_kept": "Mtu mwingine alibadilisha hili baadaye. Badiliko la baadaye linabaki.",
   "qy_why_no": "Sababu, ikiwa unakataa",
   "qy_why_no_consent": "Kubali kwanza, kisha akaunti inaweza kuunganishwa.",
   "qy_why_no_door": "Ukurasa huu hauko kwenye LynkOmni. Ubadilishe huko mwenyewe.",

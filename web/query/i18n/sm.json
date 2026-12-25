@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "d17cbbf76ee185f5d28e8639d7caa6552dcb883d6b81594a028843dd93a6b8f3",
+ "source_sha256": "cb550b04e98ec2516bcc4f22441824a9b6fc8426fdf5816901779e2f1165762e",
  "texts": {
   "qy_ad_do": "Fai se ata faataitai o le faʻasalalauga",
   "qy_ad_need": "E leʻi i ai ni faamaumauga. I le itulau seti, aumai se lisi o upu ma tau o kiliki, ma taina pe fia mai suʻega e 100 e maua ai se kiliki.",
@@ -697,6 +697,7 @@
   "qy_why_links": "E leai ni tuatusi i luga o le upega na maua i lenei lisi.",
   "qy_why_log": "E lē o se faʻamaumauga a se server lenei.",
   "qy_why_needs_reason": "Tusi muamua se mafuaʻaga, ina ia iloa e le tusitala le mea e sui.",
+  "qy_why_newer_kept": "Ua suia lenei mea e se isi mulimuli ane. E tumau le suiga mulimuli.",
   "qy_why_no": "Mafuaʻaga, pe a e teʻena",
   "qy_why_no_consent": "Malie muamua, ona mafai lea ona faʻafesoʻotaʻi le teugatupe.",
   "qy_why_no_door": "E lē o teuina lenei itulau i LynkOmni. Sui i le mea lea i lou lima.",

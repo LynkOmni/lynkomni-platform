@@ -173,7 +173,7 @@ const qySpace = (c) => c === 32 || (c >= 9 && c <= 13);
 /** Reads a page once, letter by letter: every part with its attributes, and the words a visitor sees. */
 function qyParts(html) {
     const out = { tags: [], words: [], text: "", css: 0, js: 0, data: [], deep: 0, doctype: false, headBroken: false, bytes: new TextEncoder().encode(html).length };
-    const stack = [], kept = [], seen = [], n = html.length;
+    const open = new Map(), stack = [], kept = [], seen = [], n = html.length;
     let i = 0, head = false, headDone = false, hidden = 0;
     const say = (s) => { const t = qyText(s).replace(/\s+/g, " "); if (!t.trim())
         return; for (const k of kept)
@@ -259,17 +259,22 @@ function qyParts(html) {
                 head = false;
                 headDone = true;
             }
-            const at = stack.map((x) => x.name).lastIndexOf(name);
-            if (at >= 0)
-                for (const x of stack.splice(at)) {
-                    if ("hidden" in x.attrs)
-                        hidden--;
-                    const k = kept.findIndex((y) => y.tag === x);
-                    if (k >= 0) {
-                        x.text = kept[k].words.join(" ").replace(/\s+/g, " ").trim();
-                        kept.splice(k, 1);
-                    }
+            // only a tag that is open is looked for, so a page of closing tags that close nothing costs nothing
+            if (!open.get(name))
+                continue;
+            let at = stack.length - 1;
+            while (stack[at].name !== name)
+                at--;
+            for (const x of stack.splice(at)) {
+                open.set(x.name, open.get(x.name) - 1);
+                if ("hidden" in x.attrs)
+                    hidden--;
+                const k = kept.findIndex((y) => y.tag === x);
+                if (k >= 0) {
+                    x.text = kept[k].words.join(" ").replace(/\s+/g, " ").trim();
+                    kept.splice(k, 1);
                 }
+            }
             continue;
         }
         if (name === "head")
@@ -284,6 +289,18 @@ function qyParts(html) {
             headDone = true;
         }
         const tag = { name, attrs, text: "", at: lt, head: head || (!headDone && QY_HEAD.has(name)), deep: stack.length };
+        if (open.get("svg"))
+            tag.svg = true;
+        if (open.get("label"))
+            tag.labelled = true;
+        if (name === "th" || name === "track")
+            for (let k = stack.length - 1; k >= 0; k--) {
+                const b = stack[k];
+                if (b.holds?.has(name))
+                    break;
+                if (b.name === "table" || b.name === "video")
+                    (b.holds ??= new Set()).add(name);
+            }
         out.tags.push(tag);
         if (stack.length > out.deep)
             out.deep = stack.length;
@@ -310,9 +327,10 @@ function qyParts(html) {
             say(" ");
         if (!QY_VOID.has(name) && !html.startsWith("/>", p - 1)) {
             stack.push(tag);
+            open.set(name, (open.get(name) ?? 0) + 1);
             if ("hidden" in attrs)
                 hidden++;
-            if (QY_KEEP.has(name))
+            if (QY_KEEP.has(name) && kept.length < 50)
                 kept.push({ tag, words: [] });
         }
         if (name === "img" && attrs["alt"])
@@ -469,6 +487,13 @@ const QY_LANG = /^[a-z]{2,3}(-[a-z]{4})?(-([a-z]{2}|[0-9]{3}))?$/i;
 const QY_ROLES = new Set("alert alertdialog application article banner button cell checkbox columnheader combobox complementary contentinfo definition dialog directory document feed figure form grid gridcell group heading img link list listbox listitem log main marquee math menu menubar menuitem menuitemcheckbox menuitemradio meter navigation none note option presentation progressbar radio radiogroup region row rowgroup rowheader scrollbar search searchbox separator slider spinbutton status switch tab table tablist tabpanel term textbox timer toolbar tooltip tree treegrid treeitem".split(" "));
 const QY_VAGUE = new Set(["click here", "here", "read more", "more", "link", "this", "learn more", "details"]);
 const QY_STOCK = new Set(["InStock", "OutOfStock", "PreOrder", "BackOrder", "Discontinued", "InStoreOnly", "OnlineOnly", "LimitedAvailability", "SoldOut", "PreSale", "MadeToOrder", "Reserved"]);
+/** A part of an address in letters; as it stands when its signs are broken ("#100%"). */
+const qyPlain = (s) => { try {
+    return decodeURIComponent(s);
+}
+catch {
+    return s;
+} };
 const qyYes = (b) => (b ? 1 : 0);
 const qyReal = (s, f) => { try {
     return f(s).of(s) !== undefined;
@@ -537,14 +562,17 @@ function qyFacts(r, robots = null) {
     if (r.status === 0 || r.status >= 400)
         return page;
     // the title and description
-    const titles = all("title").filter((t) => !p.tags.some((s) => s.name === "svg" && s.at < t.at && t.deep > s.deep)), title = titles[0]?.text ?? "", desc = (meta("description")[0]?.attrs["content"] ?? "").trim();
+    const titles = all("title").filter((t) => !t.svg), title = titles[0]?.text ?? "", desc = (meta("description")[0]?.attrs["content"] ?? "").trim();
+    const most = (m) => { let n = 0; for (const x of m.values())
+        if (x > n)
+            n = x; return n; };
     const count = (w) => { const m = new Map(); for (const x of w) {
         const l = x.toLowerCase();
         if (l.length > 3)
             m.set(l, (m.get(l) ?? 0) + 1);
     } return m; };
     const titleWords = title.match(/[\p{L}\p{N}]+/gu) ?? [];
-    Object.assign(f, { title_n: titles.length, title_empty: qyYes(titles.length > 0 && !title), title_len: [...title].length, title_caps: qyYes(title.length > 8 && title === title.toUpperCase() && title !== title.toLowerCase()), title_repeat: Math.max(0, ...count(titleWords).values()), title_in_body: titles.filter((t) => !t.head).length,
+    Object.assign(f, { title_n: titles.length, title_empty: qyYes(titles.length > 0 && !title), title_len: [...title].length, title_caps: qyYes(title.length > 8 && title === title.toUpperCase() && title !== title.toLowerCase()), title_repeat: most(count(titleWords)), title_in_body: titles.filter((t) => !t.head).length,
         title_is_desc: qyYes(!!title && title === desc), desc_n: meta("description").length, desc_len: [...desc].length });
     page.title = title;
     page.desc = desc;
@@ -555,7 +583,7 @@ function qyFacts(r, robots = null) {
         if (+hs[i].name[1] - +hs[i - 1].name[1] > 1)
             skip++;
     page.h1 = h1[0]?.text ?? "";
-    const W = p.words.length, top = Math.max(0, ...count(p.words).values());
+    const W = p.words.length, top = most(count(p.words));
     Object.assign(f, { h1_n: h1.length, h1_len: [...page.h1].length, h_empty: hs.filter((t) => !t.text).length, h_skip: skip, no_sections: qyYes(W > 600 && hs.filter((t) => t.name !== "h1").length === 0), words: W, filler: qyYes(/lorem\s+ipsum|dolor\s+sit\s+amet/i.test(p.text)), text_pct: p.bytes ? Math.floor((new TextEncoder().encode(p.text).length * 100) / p.bytes) : 0,
         stuffing: qyYes(W >= 100 && top * 100 > W * 8), hidden_text: p.tags.filter((t) => /text-indent:\s*-\d{4,}|font-size:\s*0(px)?\s*(;|$)/i.test(t.attrs["style"] ?? "")).length, plugins: all("object").length + all("embed").length + all("applet").length,
         soft_404: qyYes(W < 200 && /\b(404|not found|page (does not|doesn't) exist)\b/i.test(`${title} ${page.h1}`)) });
@@ -619,7 +647,7 @@ function qyFacts(r, robots = null) {
     }
     page.own = [...own];
     Object.assign(f, { links_out: outN, links_own: own.size, link_broken: ownBroken, link_out_broken: outBroken, link_moved: moved, link_http: unsafe, link_nofollow_own: nf, link_empty: as.filter((t) => !named(t)).length, link_vague: as.filter((t) => QY_VAGUE.has(named(t).toLowerCase())).length, link_same_words: [...to].filter(([w, s]) => s.size > 1 && !QY_VAGUE.has(w)).length,
-        link_script: as.filter((t) => /^javascript:/i.test(t.attrs["href"].trim())).length, link_local: as.filter((t) => /^https?:\/\/(localhost|127\.|10\.|192\.168\.)/i.test(t.attrs["href"])).length, link_part_missing: as.filter((t) => { const h = t.attrs["href"]; return h.length > 1 && h.startsWith("#") && h !== "#top" && !ids.has(decodeURIComponent(h.slice(1))); }).length,
+        link_script: as.filter((t) => /^javascript:/i.test(t.attrs["href"].trim())).length, link_local: as.filter((t) => /^https?:\/\/(localhost|127\.|10\.|192\.168\.)/i.test(t.attrs["href"])).length, link_part_missing: as.filter((t) => { const h = t.attrs["href"]; return h.length > 1 && h.startsWith("#") && h !== "#top" && !ids.has(h.slice(1)) && !ids.has(qyPlain(h.slice(1))); }).length,
         link_space: as.filter((t) => /\S\s+\S/.test(t.attrs["href"]) && !/^(tel|mailto|javascript):/i.test(t.attrs["href"])).length, link_tel_bad: as.filter((t) => /^tel:/i.test(t.attrs["href"]) && !/^tel:\+?[0-9().\s-]{5,20}(;ext=\d+)?$/i.test(t.attrs["href"])).length, link_mail_bad: as.filter((t) => /^mailto:/i.test(t.attrs["href"]) && !/^mailto:[^\s@?]+@[^\s@?]+\.[^\s@?]+(\?.*)?$/i.test(t.attrs["href"])).length,
         link_blank: as.filter((t) => /^_blank$/i.test(t.attrs["target"] ?? "") && !/noopener|noreferrer/i.test(t.attrs["rel"] ?? "")).length, phone_plain: qyYes(/\+\d[\d ()-]{8,16}\d/.test(p.text) && !as.some((t) => /^tel:/i.test(t.attrs["href"]))) });
     // pages in other languages
@@ -650,14 +678,13 @@ function qyFacts(r, robots = null) {
     Object.assign(f, { no_hsts: qyYes(secure && !H["strict-transport-security"]), no_csp: qyYes(!H["content-security-policy"]), no_nosniff: qyYes((H["x-content-type-options"] ?? "").toLowerCase() !== "nosniff"), no_frame_rule: qyYes(!H["x-frame-options"] && !/frame-ancestors/i.test(H["content-security-policy"] ?? "")), no_referrer: qyYes(!H["referrer-policy"] && !meta("referrer").length), no_permissions: qyYes(!H["permissions-policy"]),
         mixed: secure ? [...js.map((t) => t.attrs["src"]), ...css.map((t) => t.attrs["href"]), ...all("iframe").map((t) => t.attrs["src"])].filter((x) => x?.startsWith("http:")).length : 0, form_http: forms.filter(unsafeAct).length, password_http: qyYes(!secure && all("input").some((t) => t.attrs["type"] === "password")), server_version: qyYes(/\/\d/.test(`${H["server"] ?? ""} ${H["x-powered-by"] ?? ""}`)), cookie_unsafe: qyYes(!!H["set-cookie"] && !/;\s*secure/i.test(H["set-cookie"])), js_no_sri: outside.filter((t) => !t.attrs["integrity"]).length });
     // for everyone
-    const fors = new Set(all("label").map((t) => t.attrs["for"]).filter(Boolean)), typed = p.tags.filter((t) => ["input", "select", "textarea"].includes(t.name) && !["hidden", "submit", "button", "reset", "image"].includes(t.attrs["type"] ?? "")), wrapped = (t) => p.tags.some((l) => l.name === "label" && l.at < t.at && t.deep > l.deep && !p.tags.some((z) => z.at > l.at && z.at < t.at && z.deep <= l.deep)), idN = new Map();
+    const fors = new Set(all("label").map((t) => t.attrs["for"]).filter(Boolean)), typed = p.tags.filter((t) => ["input", "select", "textarea"].includes(t.name) && !["hidden", "submit", "button", "reset", "image"].includes(t.attrs["type"] ?? "")), idN = new Map();
     for (const t of p.tags)
         if (t.attrs["id"])
             idN.set(t.attrs["id"], (idN.get(t.attrs["id"]) ?? 0) + 1);
-    const next = (t) => p.tags.find((z) => z.at > t.at && z.deep <= t.deep)?.at ?? Infinity, holds = (t, n) => { const e = next(t); return p.tags.some((z) => z.name === n && z.at > t.at && z.at < e); };
     const vids = all("video");
-    Object.assign(f, { input_no_label: typed.filter((t) => !(t.attrs["id"] && fors.has(t.attrs["id"])) && !t.attrs["aria-label"] && !t.attrs["aria-labelledby"] && !t.attrs["title"] && !wrapped(t)).length, button_empty: all("button").filter((t) => !named(t)).length, iframe_no_title: all("iframe").filter((t) => !t.attrs["title"]).length, table_no_head: all("table").filter((t) => !holds(t, "th") && t.attrs["role"] !== "presentation").length, dup_id: [...idN.values()].filter((n) => n > 1).length,
-        tabindex_pos: p.tags.filter((t) => Number(t.attrs["tabindex"] ?? 0) > 0).length, video_no_track: vids.filter((t) => !holds(t, "track") && !("muted" in t.attrs)).length, autoplay: [...vids, ...all("audio")].filter((t) => "autoplay" in t.attrs && !("muted" in t.attrs)).length, main_n: all("main").length + p.tags.filter((t) => t.attrs["role"] === "main").length, nav_n: all("nav").length + p.tags.filter((t) => t.attrs["role"] === "navigation").length, moving_text: all("marquee").length + all("blink").length,
+    Object.assign(f, { input_no_label: typed.filter((t) => !(t.attrs["id"] && fors.has(t.attrs["id"])) && !t.attrs["aria-label"] && !t.attrs["aria-labelledby"] && !t.attrs["title"] && !t.labelled).length, button_empty: all("button").filter((t) => !named(t)).length, iframe_no_title: all("iframe").filter((t) => !t.attrs["title"]).length, table_no_head: all("table").filter((t) => !t.holds?.has("th") && t.attrs["role"] !== "presentation").length, dup_id: [...idN.values()].filter((n) => n > 1).length,
+        tabindex_pos: p.tags.filter((t) => Number(t.attrs["tabindex"] ?? 0) > 0).length, video_no_track: vids.filter((t) => !t.holds?.has("track") && !("muted" in t.attrs)).length, autoplay: [...vids, ...all("audio")].filter((t) => "autoplay" in t.attrs && !("muted" in t.attrs)).length, main_n: all("main").length + p.tags.filter((t) => t.attrs["role"] === "main").length, nav_n: all("nav").length + p.tags.filter((t) => t.attrs["role"] === "navigation").length, moving_text: all("marquee").length + all("blink").length,
         role_bad: p.tags.filter((t) => t.attrs["role"] && !t.attrs["role"].split(/\s+/).some((x) => QY_ROLES.has(x))).length, hidden_focus: p.tags.filter((t) => t.attrs["aria-hidden"] === "true" && (["a", "button", "input", "select", "textarea"].includes(t.name)) && t.attrs["tabindex"] !== "-1" && !("disabled" in t.attrs)).length, input_no_autofill: typed.filter((t) => ["email", "tel"].includes(t.attrs["type"] ?? "") && !t.attrs["autocomplete"]).length });
     // page data
     const things = [];
@@ -678,8 +705,8 @@ function qyFacts(r, robots = null) {
                 page.data.push({ type: k, missing: Object.keys(need).filter((x) => o[x] === undefined || o[x] === null || o[x] === "") });
         }
     const prices = vals("price").map(String), shown = p.text.replace(/[^\d.,]+/g, " ").split(" ").map((x) => x.replace(/[.,]+$/, "").replace(/,(?=\d{3}(\D|$))/g, "")), article = things.some((o) => kinds(o).some((k) => /Article$|^BlogPosting$/.test(k))) || all("article").length > 0;
-    const same = (a, b) => a.replace(/\.0+$/, "") === b.replace(/\.0+$/, "");
-    Object.assign(f, { ld_n: p.data.length + p.tags.filter((t) => "itemscope" in t.attrs).length, ld_broken: ldBroken, ld_no_type: p.data.length - ldBroken > 0 && !things.some((o) => kinds(o).length) ? 1 : 0, ld_price_bad: prices.filter((x) => !/^\d+(\.\d+)?$/.test(x)).length, ld_price_differs: qyYes(prices.some((x) => /^\d+(\.\d+)?$/.test(x)) && !prices.some((x) => shown.some((s) => same(s, x)))),
+    const whole = (a) => a.replace(/\.0+$/, ""), seen = new Set(shown.map(whole));
+    Object.assign(f, { ld_n: p.data.length + p.tags.filter((t) => "itemscope" in t.attrs).length, ld_broken: ldBroken, ld_no_type: p.data.length - ldBroken > 0 && !things.some((o) => kinds(o).length) ? 1 : 0, ld_price_bad: prices.filter((x) => !/^\d+(\.\d+)?$/.test(x)).length, ld_price_differs: qyYes(prices.some((x) => /^\d+(\.\d+)?$/.test(x)) && !prices.some((x) => seen.has(whole(x)))),
         ld_date_bad: ["datePublished", "dateModified", "uploadDate", "startDate", "endDate", "datePosted", "validThrough"].flatMap(vals).filter((x) => !qyDay(String(x))).length, ld_rating_bad: things.filter((o) => o["ratingValue"] !== undefined && !(Number(o["ratingValue"]) >= Number(o["worstRating"] ?? 1) && Number(o["ratingValue"]) <= Number(o["bestRating"] ?? 5))).length, ld_url_rel: [...vals("url"), ...vals("logo"), ...vals("thumbnailUrl")].filter((x) => typeof x === "string" && !/^https?:\/\//i.test(x)).length,
         ld_currency_bad: vals("priceCurrency").filter((x) => !qyMoney(String(x))).length, ld_avail_bad: vals("availability").filter((x) => !QY_STOCK.has(String(x).split("/").pop())).length, ld_twice: qyYes(things.filter((o) => kinds(o).includes("Product") && o["offers"]).length > 1 && !things.some((o) => kinds(o).includes("ItemList"))), video_no_data: qyYes(vids.length > 0 && !things.some((o) => kinds(o).includes("VideoObject"))) });
     if (article)

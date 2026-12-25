@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "d17cbbf76ee185f5d28e8639d7caa6552dcb883d6b81594a028843dd93a6b8f3",
+ "source_sha256": "cb550b04e98ec2516bcc4f22441824a9b6fc8426fdf5816901779e2f1165762e",
  "texts": {
   "qy_ad_do": "Gumawa ng draft ng patalastas",
   "qy_ad_need": "Wala pang data. Sa pahina ng pag-set up, magpasok ng listahan ng salita na may presyo ng click, at i-type kung ilan sa 100 paghahanap ang may click.",
@@ -697,6 +697,7 @@
   "qy_why_links": "Walang nakitang web address sa listahang ito.",
   "qy_why_log": "Hindi ito log ng server.",
   "qy_why_needs_reason": "Isulat muna ang dahilan, para malaman ng sumulat kung ano ang babaguhin.",
+  "qy_why_newer_kept": "May nagbago nito pagkatapos mo. Mananatili ang mas bagong pagbabago.",
   "qy_why_no": "Dahilan, kung tatanggi ka",
   "qy_why_no_consent": "Sumang-ayon muna, saka maikokonekta ang account.",
   "qy_why_no_door": "Wala sa LynkOmni ang pahinang ito. Ikaw mismo ang magbago nito roon.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "d17cbbf76ee185f5d28e8639d7caa6552dcb883d6b81594a028843dd93a6b8f3",
+ "source_sha256": "cb550b04e98ec2516bcc4f22441824a9b6fc8426fdf5816901779e2f1165762e",
  "texts": {
   "qy_ad_do": "광고 초안 만들기",
   "qy_ad_need": "아직 데이터가 없습니다. 설정 페이지에서 클릭 가격이 있는 단어 목록을 가져오고, 검색 100회 중 몇 회가 클릭으로 이어지는지 입력하세요.",
@@ -697,6 +697,7 @@
   "qy_why_links": "이 목록에서 웹 주소를 찾지 못했습니다.",
   "qy_why_log": "서버 로그가 아닙니다.",
   "qy_why_needs_reason": "글쓴이가 무엇을 바꿀지 알 수 있도록 먼저 이유를 쓰세요.",
+  "qy_why_newer_kept": "다른 사람이 나중에 바꿨습니다. 나중에 바꾼 내용이 남습니다.",
   "qy_why_no": "거절한다면 그 이유",
   "qy_why_no_consent": "먼저 동의하면 계정을 연결할 수 있습니다.",
   "qy_why_no_door": "이 페이지는 LynkOmni에 보관되어 있지 않습니다. 그곳에서 직접 바꾸세요.",

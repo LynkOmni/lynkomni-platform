@@ -9,6 +9,7 @@ import subprocess
 import sys
 import threading
 import types
+import time
 import unittest
 import zlib
 from pathlib import Path
@@ -82,6 +83,48 @@ class Visits(unittest.TestCase):
         finally:
             srv.shutdown(); srv.server_close()
         self.assertEqual(Q.fetch("https://x.example/", resolve=PUBLIC, connect=lambda a, t: (_ for _ in ()).throw(ConnectionRefusedError()))["status"], 0)
+
+
+class Hostile(unittest.TestCase):
+    """Websites that send nonsense, or never stop. Every one ends in a plain answer, in time."""
+    def ask(self, *sends, whole=1.0, slow=None):
+        """A raw website: each connection gets the next text, then, when slow, one letter now and then for as long as somebody listens."""
+        srv, sends = socket.create_server(("127.0.0.1", 0)), list(sends)
+        def serve():
+            while sends:
+                try: c, _ = srv.accept()
+                except OSError: return
+                try:
+                    c.recv(4096); c.sendall(sends.pop(0))
+                    while slow: c.sendall(slow); time.sleep(0.05)
+                except OSError: pass
+                finally: c.close()
+        threading.Thread(target=serve, daemon=True).start(); t = time.monotonic()
+        try: return Q.fetch("http://x.example/", resolve=PUBLIC, connect=lambda a, n: socket.create_connection(srv.getsockname(), n), whole=whole), time.monotonic() - t
+        finally: srv.close()
+
+    def test_a_website_that_never_finishes_is_let_go(self):
+        for start, drop in ((b"HTTP/1.1 200 OK\r\nContent-Length: 1000000\r\n\r\n", b"a"), (b"HTTP/1.1 200 OK\r\n\r\n", b"a"), (b"HTTP/1.1 200 OK\r\nX: ", b"a"), (b"HTTP", b"1")):
+            r, took = self.ask(start, slow=drop); self.assertEqual(r["status"], 0, start); self.assertLess(took, 3)
+
+    def test_nonsense_is_a_plain_answer(self):
+        go = lambda to: b"HTTP/1.1 302 Found\r\nLocation: " + to + b"\r\nContent-Length: 0\r\n\r\n"
+        for x in (go(b"http://["), b"\x00\x01\x02", b"HTTP/1.1 999999 X\r\n\r\n", b"HTTP/1.1 200 OK\r\nContent-Length: -5\r\n\r\nhi", b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\nzz\r\n", b"HTTP/1.1 200 OK\r\n" + b"A: b\r\n" * 500 + b"\r\n", b""):
+            r, _ = self.ask(x); self.assertIn(r["status"], (0, 200), x[:40]); self.assertLess(len(r["body"]), 10)
+        for to in (b"http://x.example:99999/", b"http://x.example:abc/", b"http://" + b"a" * 300 + b".example/", b"file:///etc/passwd", b"http://169.254.169.254/latest"):
+            try: r, _ = self.ask(go(to))
+            except PermissionError: continue
+            self.assertEqual(r["status"], 0, to)
+
+    def test_one_bad_website_never_stops_the_others(self):
+        def visit(a):
+            if "bad" in a and not a.endswith("robots.txt"): raise PermissionError("not an address we visit")
+            return answer(200, b"<h1>hi</h1>")
+        q = Q.QueryCloud(platform(), visit=visit)
+        for n in ("bad", "good"): q.add_site("m1", f"https://{n}.example/"); q.ask("m1", [f"https://{n}.example/a"], now=1)
+        real, q.desk.take = q.desk.take, lambda x, text: (_ for _ in ()).throw(RecursionError()) if "good" in x["address"] else real(x, text)
+        for t in range(2, 9): q.check.step(t)
+        self.assertEqual((q.waiting("m1"), q.check.broke), (0, 1)); q.db.execute("insert into qy_mark values('m1','good.example','2026-12-01','still works')")
 
 
 class Cloud(unittest.TestCase):

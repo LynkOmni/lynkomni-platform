@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "rw",
  "native": "Ikinyarwanda",
- "source_sha256": "d17cbbf76ee185f5d28e8639d7caa6552dcb883d6b81594a028843dd93a6b8f3",
+ "source_sha256": "cb550b04e98ec2516bcc4f22441824a9b6fc8426fdf5816901779e2f1165762e",
  "texts": {
   "qy_ad_do": "Kora umushinga w'itangazo",
   "qy_ad_need": "Nta makuru arahari. Ku rupapuro rwo gutegura, zana urutonde rw'amagambo rufite ibiciro byo gukanda, wandike uko amashakisha 100 azana gukanda kangahe.",
@@ -697,6 +697,7 @@
   "qy_why_links": "Nta aderesi z'urubuga zabonetse muri uru rutonde.",
   "qy_why_log": "Iyi si inyandiko ya seriveri.",
   "qy_why_needs_reason": "Banza wandike impamvu, kugira ngo uwabyanditse amenye icyo ahindura.",
+  "qy_why_newer_kept": "Hari undi wabihinduye nyuma. Impinduka ya nyuma ni yo igumaho.",
   "qy_why_no": "Impamvu, niba wanze",
   "qy_why_no_consent": "Banza wemere, hanyuma konti ibone guhuzwa.",
   "qy_why_no_door": "Uru rupapuro ntiruri muri LynkOmni. Ruhindurire yo ubwawe.",

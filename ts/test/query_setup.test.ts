@@ -293,3 +293,10 @@ test("a website checked in two parts gives exactly what one whole check gives", 
   const two = qyAcross(first.map(({ facts: _f, data: _d, found: _g, ...p }) => p), site, F, { asked: sum("asked"), lost: sum("lost") }), key = (l: QyFinding[]): string[] => l.map((x) => JSON.stringify(x)).sort();
   assert.ok(one.findings.length > 30); assert.deepEqual(key([...first.flatMap((p) => p.found.findings), ...two.findings]), key(one.findings)); assert.deepEqual([two.asked, two.health], [one.asked, one.health]);
 });
+test("a page made to stop the reader is read in time, and one broken sign never loses a page", () => {
+  const at = "https://a.example/", go = (html: string): Record<string, number> => qyKeep({ address: at, status: 200, hops: 0, headers: {}, ms: 1, html }).facts;
+  for (const x of ["<title>".repeat(60_000), "<table><tr><td>".repeat(30_000), `${"<div>".repeat(60_000)}${"</x>".repeat(60_000)}`, "<label for=a><input>".repeat(30_000), "<svg><title>".repeat(30_000), `<p>${Array.from({ length: 200_000 }, (_, i) => `word${i}`).join(" ")}`]) { const t = Date.now(); go(x); assert.ok(Date.now() - t < 4_000, x.slice(0, 20)); }
+  assert.equal(go('<a href="#100%">all</a><a href="#there">x</a><p id="there">y').link_part_missing, 1);
+  const f = go('<title>A</title><svg><title>drawing</title></svg><label><input name=a></label><input name=b><table><tr><td>1</table><table><tr><th>a</table><table><tr><td><table><tr><th>b</table></table><video src=v><track></video>');
+  assert.deepEqual([f.title_n, f.input_no_label, f.table_no_head, f.video_no_track], [1, 1, 1, 0], "a drawing's title is no page title; a cell of an inner table counts for the outer one");
+});

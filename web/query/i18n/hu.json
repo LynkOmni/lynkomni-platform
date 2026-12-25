@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "d17cbbf76ee185f5d28e8639d7caa6552dcb883d6b81594a028843dd93a6b8f3",
+ "source_sha256": "cb550b04e98ec2516bcc4f22441824a9b6fc8426fdf5816901779e2f1165762e",
  "texts": {
   "qy_ad_do": "Hirdetéstervezet készítése",
   "qy_ad_need": "Még nincs adat. A beállítási oldalon hozzon be egy szólistát kattintási árakkal, és írja be, 100 keresésből hány hoz kattintást.",
@@ -697,6 +697,7 @@
   "qy_why_links": "Ebben a listában nincs webcím.",
   "qy_why_log": "Ez nem kiszolgálónapló.",
   "qy_why_needs_reason": "Előbb írjon be egy okot, hogy a szerző tudja, min változtasson.",
+  "qy_why_newer_kept": "Valaki ezt később módosította. A későbbi módosítás marad.",
   "qy_why_no": "Ok, ha elutasítja",
   "qy_why_no_consent": "Előbb fogadja el, utána kapcsolható össze a fiók.",
   "qy_why_no_door": "Ezt az oldalt nem a LynkOmni tárolja. Változtassa meg ott kézzel.",

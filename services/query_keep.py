@@ -19,6 +19,11 @@ OWN = tuple(k for k, v in REG["sources"].items() if not v["pool"])      # these 
 MOST_ROWS, MOST_CHANGES, MOST_VALUE = 50_000, 500, 10 ** 12
 KINDS = {"site": "draft", "follow": "research", "unfollow": "research", "figures": "research", "goal": "research", "goal_out": "research", "client": "clients", "fact": "draft", "fact_out": "draft", "answer": "research", "corrected": "draft", "law": "approve", "links": "research", "links_out": "research", "question": "research", "question_out": "research", "name": "research", "name_out": "research", "rival": "research", "rival_out": "research", "watch": "research", "club": "approve", "hand": "research", "rival_words": "research", "history": "research", "history_out": "research", "no_letter": "draft", "tag": "research", "limit": "research", "mark": "research", "mark_out": "research", "tone": "research", "tone_out": "research", "announce": "approve", "sheet": "research", "sheet_out": "research", "ad_result": "research", "moved": "draft", "listing": "research", "listing_out": "research", "fix": "draft", "fix_move": "approve", "fix_ask": "draft", "prove": "connect", "counter": "connect", "harm": "approve", "meaning": "research", "site_out": "connect"}
 
+# One thing that two people may change while one of them is offline: the later change stays, whatever arrives last. Each kind names what makes
+# it one thing; taking away and adding are changes of the same thing. Facts, goals and fixes keep their own day or state.
+ONE = {"meaning": ("meaning", "word"), "sheet": ("sheet", "name"), "sheet_out": ("sheet", "name"), "tone": ("tone", "word"), "tone_out": ("tone", "word"), "announce": ("announce",), "limit": ("limit",), "tag": ("tag", "word", "tag"), "links": ("links", "of"), "links_out": ("links", "of"), "site_out": ("site_out",), "club": ("club",), "counter": ("counter",),
+       "name": ("name", "name"), "name_out": ("name", "name"), "question": ("question", "question"), "question_out": ("question", "question"), "law": ("law", "page"), "unfollow": ("follow", "word"), "mark": ("mark", "day", "text"), "mark_out": ("mark", "day", "text"), "listing": ("listing", "address"), "listing_out": ("listing", "address")}
+
 
 def norm(raw):
     """One form of a search word, the same as qyNorm in ts/src/querywords.ts."""
@@ -75,7 +80,7 @@ class Refused(ValueError): pass
 
 
 class QueryKeep:
-    TABLES = ("qy_word", "qy_tag", "qy_limit", "qy_seat", "qy_fig", "qy_price", "qy_place", "qy_client", "qy_goal", "qy_change", "qy_log", "qy_known")
+    TABLES = ("qy_word", "qy_tag", "qy_limit", "qy_seat", "qy_fig", "qy_price", "qy_place", "qy_client", "qy_goal", "qy_change", "qy_log", "qy_known", "qy_last")
 
     def __init__(s, cloud):
         s.q, s.db = cloud, cloud.db
@@ -84,6 +89,7 @@ class QueryKeep:
         create table if not exists qy_fig(owner text, word text, source text, day text, value integer, country text, primary key(owner, word, source, day, country));
         create table if not exists qy_price(owner text, word text, country text, day text, cents integer, primary key(owner, word, country));
         create table if not exists qy_place(owner text, site text, word text, device text, day text, place_x10 integer, shows integer, clicks integer, primary key(owner, site, word, device, day));
+        create table if not exists qy_last(owner text, site text, thing text, at integer, primary key(owner, site, thing)) without rowid;
         create table if not exists qy_known(owner text, site text, what text, day text, value text, primary key(owner, site, what));
         create table if not exists qy_tag(owner text, site text, word text, tag text, primary key(owner, site, word, tag));
         create table if not exists qy_limit(owner text, site text, places integer, primary key(owner, site));
@@ -107,7 +113,8 @@ class QueryKeep:
             try:
                 if c["kind"] not in KINDS: raise Refused("not_known")
                 if who == "LynkAssist" or role not in REG["roles"][KINDS[c["kind"]]]: raise Refused("not_allowed")
-                about = getattr(next(x for x in (s, s.q.desk, s.q.asks, s.q.rivals, s.q.begin, s.q.see, s.q.write, s.q.site, s.q.harm, s.q.leave) if hasattr(x, "_" + c["kind"])), "_" + c["kind"])(owner, c["data"], min(t, c["at"]) if _whole(c.get("at")) else t, t)
+                when = min(t, c["at"]) if _whole(c.get("at")) else t; s._one(owner, c["kind"], c["data"], when)
+                about = getattr(next(x for x in (s, s.q.desk, s.q.asks, s.q.rivals, s.q.begin, s.q.see, s.q.write, s.q.site, s.q.harm, s.q.leave) if hasattr(x, "_" + c["kind"])), "_" + c["kind"])(owner, c["data"], when, t)
                 s.db.execute("insert into qy_log(owner, at, who, what, about) values(?,?,?,?,?)", (owner, t, who, "site_kept" if c["kind"] == "site_out" and not c["data"]["on"] else c["kind"], about))
             except (Refused, KeyError, TypeError, AttributeError) as e:
                 s.db.execute("rollback to one")
@@ -127,6 +134,15 @@ class QueryKeep:
         return json.loads(v)
 
     def anew(s, owner, site): s.db.execute("delete from qy_known where owner=? and site=?", (owner, site))
+
+    def _one(s, owner, kind, d, at):
+        """Refuses a change that is older than the last one of the same thing. Nothing is lost in silence: the device says what was not taken."""
+        if kind not in ONE: return
+        thing, *by = ONE[kind]; site = d["site"]; key = json.dumps([thing, *(norm(str(d[k])) for k in by)], ensure_ascii=False); r = s._last_of(owner, site, key)
+        if r is not None and r > at: raise Refused("newer_kept")
+        s.db.execute("insert or replace into qy_last values(?,?,?,?)", (owner, site, key, at))
+
+    def _last_of(s, owner, site, key): return (s.db.execute("select at from qy_last where owner=? and site=? and thing=?", (owner, site, key)).fetchone() or (None,))[0]
 
     def _own(s, owner, site):
         if site not in s.q.sites(owner): raise Refused("not_found")
@@ -161,6 +177,7 @@ class QueryKeep:
         words = list(dict.fromkeys(norm(w) for w in d["words"] if fault(w) is None))
         new = [w for w in words if not s.db.execute("select 1 from qy_word where owner=? and site=? and word=?", (owner, site, w)).fetchone()]
         if not words: raise Refused("empty")
+        new = [w for w in new if (s._last_of(owner, site, json.dumps(["follow", w], ensure_ascii=False)) or 0) <= at]                 # let go by somebody since
         if new and room <= 0: raise Refused("plan_limit")
         s.db.executemany("insert into qy_word values(?,?,?,?)", [(owner, site, w, at) for w in new[:room]]); s.anew(owner, site)
         return site

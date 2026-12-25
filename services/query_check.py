@@ -59,7 +59,7 @@ class QueryCheck:
         create index if not exists qy_found_first on qy_found(owner, site, state, place, id, page);
         create index if not exists qy_found_page on qy_found(owner, page, id);
         create index if not exists qy_run_now on qy_run(owner, site, ended);""")
-        cloud.check = s
+        cloud.check = s; s.broke = 0                          # answers that broke the reader since the start, for whoever watches the service
 
     def running(s, owner, site): return s.db.execute("select id, most, facts from qy_run where owner=? and site=? and ended is null", (owner, site)).fetchone()
 
@@ -94,7 +94,14 @@ class QueryCheck:
     def step(s, now=None, most=50):
         """The visits whose turn has come, each read and boiled down, and the checks that are done with them."""
         t, l = Q._now(now), s.q.step(now, most)
-        for x in l: s._take(x, t)
+        for x in l:
+            s.db.execute("savepoint taken")
+            try: s._take(x, t)
+            except Exception:                                  # one answer nobody foresaw never stops the others; its page counts as not read
+                s.db.execute("rollback to taken"); r = s.running(x["owner"], x["site"])
+                if r and not x["why"].startswith("probe:"): s.db.execute("insert or replace into qy_part values(?,?,?,null)", (r[0], x["owner"], x["address"]))
+                s.broke += 1
+            s.db.execute("release taken")
         for run, owner, site in s.db.execute("select id, owner, site from qy_run r where ended is null and not exists(select 1 from qy_wait w where w.owner=r.owner and w.site=r.site and (w.why='run' or w.why like 'probe:%'))").fetchall(): s._end(run, owner, site, t)
         s.db.commit()
         return l

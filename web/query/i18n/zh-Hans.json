@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "d17cbbf76ee185f5d28e8639d7caa6552dcb883d6b81594a028843dd93a6b8f3",
+ "source_sha256": "cb550b04e98ec2516bcc4f22441824a9b6fc8426fdf5816901779e2f1165762e",
  "texts": {
   "qy_ad_do": "制作广告草稿",
   "qy_ad_need": "还没有数据。请在设置页面导入带有点击价格的词表，并输入每 100 次搜索带来多少次点击。",
@@ -697,6 +697,7 @@
   "qy_why_links": "此列表中未找到网址。",
   "qy_why_log": "这不是服务器日志。",
   "qy_why_needs_reason": "请先写原因，让作者知道要改什么。",
+  "qy_why_newer_kept": "有人后来改了这项内容。以较晚的更改为准。",
   "qy_why_no": "如果拒绝，请写原因",
   "qy_why_no_consent": "请先同意，然后才能连接账户。",
   "qy_why_no_door": "此页面不保存在 LynkOmni。请在原处手动更改。",
