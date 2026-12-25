@@ -13,7 +13,7 @@ import { afterSale, daySummary, insight } from "../../../ts/src/merchant.js";
 import type { DaySale, Levels } from "../../../ts/src/merchant.js";
 import { BUSINESS_TYPES, HANDHELD_TILES, IDLE_LOCK_S, TABS, mayShowConfirmed, practiceLabel, receiptChannels, secondCurrency, fxEstimate, webRule } from "../../../ts/src/business.js";
 import type { BusinessType, PosEntitlement } from "../../../ts/src/business.js";
-import { chargedWhen, deliveryEntitlement, groupOutcome, kitchenOutput, mayAddRider, mayOpenGroup, mayOpenTable, mayRequestPartnerDelivery, pickQuotes, restaurantLimits, splitNeedsAtLeast } from "../../../ts/src/restaurant.js";
+import { chargedWhen, deliveryEntitlement, groupOutcome, kitchenOutput, mayAddRider, mayOpenGroup, mayRequestPartnerDelivery, pickQuotes, restaurantLimits } from "../../../ts/src/restaurant.js";
 import { SETUP_STEPS, nextSetupStep, parseVoice } from "../../../ts/src/business.js";
 import { Country, EventLog, Words, applyRoot, esc, fitToWidth, newId, pick, plain, reducedMotion, appShortFooter } from "../../../ts/src/emulator.js";
 import type { Build } from "../../../ts/src/emulator.js";
@@ -41,25 +41,25 @@ import { layoutFor } from "../../../ts/src/interfaces.js";
 import { applyLayout, turnedShape } from "../../../ts/src/turn.js";
 import { watchNames } from "../../../ts/src/names.js";
 import { LiveTill } from "../../../ts/src/tilllive.js";
-import { TillCart, tcShop } from "../../../ts/src/tillcart.js";
+import { TillCart, tcItem, tcShop } from "../../../ts/src/tillcart.js";
 import type { TcItem } from "../../../ts/src/tillcart.js";
 import { TillPart } from "../../../ts/src/tillpart.js";
 import { mayShow, slotHtml, whyHtml } from "../../../ts/src/ads.js";
+import { TablePart } from "../../../ts/src/tablepart.js";
 import type { Ad, AdLook } from "../../../ts/src/ads.js";
 
 declare const DATA: Build & { entitlements: Record<string, PosEntitlement>; fx: Record<string, number>; fxDecimals: Record<string, number> };
 type Tab = "home" | "sell" | "stock" | "chats" | "business" | "tables" | "kitchen" | "invoices" | "customers" | "services" | "float";
-type View = "main" | "pay" | "cash" | "waiting" | "done" | "shift" | "table" | "dayclose" | "locked" | "staff" | "deliver" | "group" | "setup" | "credit" | "voice";
+type View = "main" | "pay" | "cash" | "waiting" | "done" | "shift" | "dayclose" | "locked" | "staff" | "deliver" | "group" | "setup" | "credit" | "voice";
 const SUBVIEWS: View[] = ["shift", "dayclose", "pay", "main", "staff", "deliver", "group", "setup", "credit", "voice"];
 const TIERS = ["free", "plus", "pro", "max"] as const;
-interface Sale extends DaySale { till?: string; at: number; tendered?: number; tableId?: string; tip?: number }
-interface Table { id: string; label: string; covers: number; open: boolean; orders: { id: string; lines: { lineNo: number; name: string; qty: number; ready: boolean }[] }[]; sales: string[] }
+interface Sale extends DaySale { till?: string; at: number; tendered?: number; tip?: number }
 interface Item extends TcItem { cost: number; barcode: string; level: number }
 
 const S = {
   lang: "en", country: "", dark: false, online: true, fail: false, realUser: false, practice: false, tier: "plus" as (typeof TIERS)[number], type: "shop" as BusinessType,
   tab: "sell" as Tab, view: "locked" as View, pin: "", unlocked: false, idleTicks: 0, cat: "all", cart: new Cart(), current: null as Sale | null, sales: [] as Sale[], levels: {} as Levels,
-  method: "cash" as PaymentMethod, tendered: 0, flash: "", shift: null as { id: string; float: number; cash: number } | null, counted: "", seen: false, tables: [] as Table[], table: "", receiptNo: 0, ticks: 0,
+  method: "cash" as PaymentMethod, tendered: 0, flash: "", shift: null as { id: string; float: number; cash: number } | null, counted: "", seen: false, receiptNo: 0, ticks: 0,
   cdisplay: "welcome" as "welcome" | "basket" | "pay" | "thanks", registered: true, lastInput: Date.now(), tipPct: 0,
   clocked: {} as Record<string, number>, deliveries: [] as { id: string; partner: string; price: number; state: UserState }[], prefer: "cheapest" as "cheapest" | "fastest", riders: 0,
   group: { total: 6_000_000, target: 10_000_000, joined: false, outcome: "" as "" | "reached" | "failed" }, setup: new Set<string>(), credit: [{ name: "Aline", owes: 4500, due: 3 }, { name: "Eric", owes: 12000, due: -2 }] as { name: string; owes: number; due: number }[], heard: "",
@@ -74,16 +74,25 @@ const LOG = new EventLog(() => { const el = document.getElementById("log"); if (
 const ent = (): PosEntitlement => DATA.entitlements[S.tier] ?? {};
 const P = (n: number): number => n * 1000;
 
+/** What the kitchen knows of each dish: its station, its course and what is in it. Only the sample menu has these here; a shop sets them in Tills and prices. */
+const WITH = [{ id: "tb_with", least: 1, most: 1, options: [{ id: "p_rice_plate", price: 0 }, { id: "p_bread", price: 0 }] }];
+const KITCHEN: Record<string, Partial<TcItem>> = { p_bread: { station: "kitchen", course: 1, allergens: ["gluten"] }, p_soup: { station: "kitchen", course: 1, allergens: ["milk"] }, p_chicken: { station: "kitchen", course: 2, allergens: [], choices: WITH }, p_juice: { station: "bar", course: 1, allergens: [] }, p_water: { station: "bar", course: 1, allergens: [] }, p_soda: { station: "bar", course: 1, allergens: [] }, p_wine: { station: "bar", course: 1 } };
 const CATALOG: Item[] = ([["p_rice", 1500, 1150, "food", 24, "6001"], ["p_sugar", 1400, 1100, "food", 6, "6002"], ["p_beans", 1200, 900, "food", 30, "6003"], ["p_oil", 3200, 2600, "food", 2, "6004"],
   ["p_bread", 1000, 700, "food", 12, "6005"], ["p_eggs", 4500, 3800, "food", 1, "6006"], ["p_milk", 600, 420, "drinks", 20, "6007"], ["p_water", 700, 450, "drinks", 36, "6008"],
   ["p_soda", 500, 330, "drinks", 40, "6009"], ["p_soup", 2500, 1200, "food", 50, "6010"], ["p_chicken", 6000, 3500, "food", 50, "6011"], ["p_juice", 1500, 600, "drinks", 50, "6012"], ["p_wine", 8000, 5200, "drinks", 12, "6013"]] as const)
-  .map(([key, price, cost, category, level, barcode]) => ({ id: newId(), name: key, price, cost, category, barcode, level: P(level), ...(key === "p_wine" ? { age: 18 } : {}) }));
+  .map(([key, price, cost, category, level, barcode]) => ({ id: newId(), name: key, price, cost, category, barcode, level: P(level), ...(key === "p_wine" ? { age: 18 } : {}), ...KITCHEN[key] }));
 S.levels = Object.fromEntries(CATALOG.map((p) => [p.id, p.level]));
 /** One till, one basket (ts/src/tillcart.ts), with the sample shop's offer and its code. The shop sets both in Tills and prices. */
 const nowSec = (): number => Math.floor(Date.now() / 1000), BREAD = CATALOG.find((p) => p.name === "p_bread")!.id;
-const TILL = new LiveTill(tcShop({ items: CATALOG, people: STAFF.staff, currency: "", offers: [{ id: "tp_s_offer", kind: "n_for", from: 0, to: 9e9, skus: [BREAD], n: 3, price: 2400 }, { id: "SAVE10", kind: "percent", from: 0, to: 9e9, bp: 1000, code: "SAVE10" }] }), "CT", nowSec);
-const CART = new TillCart(TILL, () => CATALOG, () => WHO); S.cart = CART;
+const SERVICE: TcItem = { id: newId(), name: "tb_service", price: 0, category: "service", no_offers: true };   // the service charge is a line of its own on a table's bill
+const TILL = new LiveTill(tcShop({ items: [...CATALOG, SERVICE], people: STAFF.staff, currency: "", offers: [{ id: "tp_s_offer", kind: "n_for", from: 0, to: 9e9, skus: [BREAD], n: 3, price: 2400 }, { id: "SAVE10", kind: "percent", from: 0, to: 9e9, bp: 1000, code: "SAVE10" }] }), "CT", nowSec);
+const CART = new TillCart(TILL, () => [...CATALOG, SERVICE], () => WHO); S.cart = CART;
 const PART = new TillPart(CART, { t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => (id.startsWith("tp_") ? t(id) : t(CATALOG.find((p) => p.id === id)?.name ?? "") || id), staff: STAFF, who: () => WHO, now: nowSec, clock: (ms) => C.clock(ms), decimals: () => new Intl.NumberFormat("en", { style: "currency", currency: C.pack().currency }).resolvedOptions().maximumFractionDigits ?? 0, digits: (x) => plain(x), gaveBack });
+/** Tables, shared with every LynkPOS screen (ts/src/tablepart.ts): the sample house adds 10 % from six guests on. */
+const TABLES: TablePart = new TablePart(CART, CATALOG.filter((p) => p.station).map(tcItem), (sku) => CATALOG.find((p) => p.id === sku)?.price ?? null, {
+  t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => t(CATALOG.find((p) => p.id === id)?.name ?? id), clock: (ms) => C.clock(ms), now: nowSec, who: () => WHO, id: () => newId(), service: SERVICE.id,
+  limits: () => { const l = restaurantLimits(ent()); return { tables: l.tables, split: l.splitBills }; }, emit: (type, payload) => { LOG.emit(type, payload); }, second: (run, done) => PART.second(run, done), manager: (p) => ["manager", "owner"].includes(STAFF.find(p)?.role ?? ""),
+  pay: (n) => { PART.asks(n); if (PART.ready()) S.view = "pay"; S.cdisplay = "basket"; }, resumed: (cart) => { S.current = S.sales.find((x) => x.till === cart) ?? null; } }, { bp: 1000, from_guests: 6 });
 /** Goods given back at what they really cost (ReturnRecorded); a damaged piece never goes on the shelf again. */
 function gaveBack(tillSale: string, sku: string, qty: number, amount: number, why: string): void {
   const s = S.sales.find((x) => x.till === tillSale), l = s?.sale.lines.find((x) => x.product_id === sku); if (!s || !l) return; const shelf = why !== "damaged";
@@ -93,20 +102,20 @@ function gaveBack(tillSale: string, sku: string, qty: number, amount: number, wh
 const COSTS = Object.fromEntries(CATALOG.map((p) => [p.id, p.cost]));
 /** The app address of each place (catalog/addresses.v1.json app_paths), shown in the address line and used by search and help. */
 const TAB_PATH: Record<Tab, string> = { home: "/", sell: "/pos", stock: "/stock", chats: "/chat", business: "/business", tables: "/pos/tables", kitchen: "/pos/kitchen", invoices: "/invoicing", customers: "/crm", services: "/services", float: "/float" };
-const VIEW_PATH: Partial<Record<View, string>> = { pay: "/pos/payment", cash: "/pos/payment", waiting: "/pos/payment", done: "/pos/receipt", shift: "/pos/shifts", table: "/pos/tables", dayclose: "/business/daily-close", staff: "/business/team", deliver: "/deliveries", group: "/stock/marketplace/buy-together", setup: "/business/settings", credit: "/crm", voice: "/pos" };
+const VIEW_PATH: Partial<Record<View, string>> = { pay: "/pos/payment", cash: "/pos/payment", waiting: "/pos/payment", done: "/pos/receipt", shift: "/pos/shifts", dayclose: "/business/daily-close", staff: "/business/team", deliver: "/deliveries", group: "/stock/marketplace/buy-together", setup: "/business/settings", credit: "/crm", voice: "/pos" };
 /** Back and Forward (NAVIGATION UPDATE 102): the cash and waiting steps, a table and talking to the till are steps of one address. */
-const VIEW_STEP: Partial<Record<View, true>> = { cash: true, waiting: true, table: true, voice: true, credit: true };
+const VIEW_STEP: Partial<Record<View, true>> = { cash: true, waiting: true, voice: true, credit: true };
 let TRAIL: ScreenTrail<Partial<typeof S>> | null = null;
 function startTrail(): void {
   TRAIL = deviceTrail(HISTORY_RULES, {
     where: () => (!S.unlocked ? null : S.view !== "main" ? { id: S.view, path: VIEW_PATH[S.view] ?? "/", step: VIEW_STEP[S.view] ? S.view : undefined } : { id: S.tab, path: TAB_PATH[S.tab] }),
-    state: S, keys: ["tab", "view", "table"], draw: () => draw(), flows: { "/pos/payment": "payment" }, hold: () => S.view === "waiting",
+    state: S, keys: ["tab", "view"], draw: () => draw(), flows: { "/pos/payment": "payment" }, hold: () => S.view === "waiting",
     scroll: () => $("#screen").querySelector<HTMLElement>(".body"), device: "tablet",
   });
   wireSystemBack($("#screen"), () => goBack());
 }
 /** The tablet's own Back (edge swipe, Alt with the Left arrow): never while a payment waits for the provider or the till is locked. */
-function goBack(): void { if (!S.unlocked || S.view === "waiting") return; if (PART.back()) { draw(); return; } TRAIL?.back(); }
+function goBack(): void { if (!S.unlocked || S.view === "waiting") return; if (PART.back() || (S.view === "main" && S.tab === "tables" && TABLES.back())) { draw(); return; } TRAIL?.back(); }
 const named = (p: Product): Product => ({ ...p, name: t(p.name) });
 const money = (n: number): string => C.money(n);
 const toast = (m: string): void => { S.flash = m; draw(); window.setTimeout(() => { S.flash = ""; draw(); }, 1500); };
@@ -122,7 +131,7 @@ function askProvider(s: Sale, p: PaymentPayload): void {
     asking.delete(p.payment_id); if (!S.online) return;
     const to: PaymentStatus = S.fail ? "failed" : "confirmed";
     LOG.emit("PaymentStatusChanged", { payment_id: p.payment_id, from_status: p.status, to_status: to, source: "provider_callback", provider_reference: `SBX-${p.payment_id.slice(-8).toUpperCase()}` }, "server");
-    p.status = to; CART.answered(p.payment_id, to === "confirmed"); if (S.current === s && S.view === "waiting") { const all = to === "confirmed" && CART.due() <= 0; S.view = all ? "done" : "pay"; if (all) S.cdisplay = "thanks"; }
+    p.status = to; CART.answered(p.payment_id, to === "confirmed"); const table = TABLES.answered(p.payment_id, to === "confirmed"); if (S.current === s && S.view === "waiting") { const all = to === "confirmed" && CART.due() <= 0; S.view = all ? "done" : table ? "main" : "pay"; if (table && !all) { TABLES.again(); if (to === "failed") toast(t("failed_try_again")); } if (all) S.cdisplay = "thanks"; }
     draw();
   }, reducedMotion() ? 300 : 2200);
 }
@@ -142,16 +151,16 @@ function recordSale(): Sale {
   const sale = salePayload({ lines: () => S.cart.lines().map((l) => ({ ...l, product: named(l.product) })) }, newId(), `CT-${S.receiptNo}`, C.pack().currency);
   LOG.emit("SaleRecorded", sale); LOG.emit("ReceiptIssued", { receipt_id: newId(), sale_id: sale.sale_id, receipt_number_local: sale.receipt_number_local, copy_number: 1, validity: "provisional" });
   S.levels = afterSale(S.levels, sale);
-  const s: Sale = { sale, payments: [], voided: false, at: Date.now(), till: CART.id, tableId: S.table || undefined };
+  const s: Sale = { sale, payments: [], voided: false, at: Date.now(), till: CART.id };
   S.sales.unshift(s); S.current = s; return s;
 }
 function pay(method: PaymentMethod, tendered?: number): void {
   const amount = PART.takes(); if (!amount) { draw(); return; } const whole = amount === total();
   const id = newId(); if (!CART.took({ payment_id: id, method, amount }, method === "cash" ? Math.max(amount, tendered ?? amount) : undefined)) { toast(PART.refused()); return; } PART.took();
-  const s = recordSale(); const p = paymentPayload(id, s.sale.sale_id, method, amount);
+  const s = recordSale(), table = TABLES.busy(); TABLES.began(id); const p = paymentPayload(id, s.sale.sale_id, method, amount);
   s.payments.push(p); LOG.emit("PaymentRecorded", p);
-  if (method === "cash") { if (whole) s.tendered = tendered; if (S.shift) { S.shift.cash += amount; S.seen = false; } const left = CART.due() > 0; S.view = left ? "pay" : "done"; S.cdisplay = left ? "pay" : "thanks"; openDrawer(); } else { S.view = "waiting"; S.cdisplay = "pay"; }
-  if (S.tipPct && restaurantLimits(ent()).tips) { const tip = Math.round(s.sale.total * S.tipPct / 100); s.tip = tip; LOG.emit("TipRecorded", { tip_id: newId(), sale_id: s.sale.sale_id, amount: tip, currency: C.pack().currency }); }
+  if (method === "cash") { if (whole) s.tendered = tendered; if (S.shift) { S.shift.cash += amount; S.seen = false; } TABLES.answered(id, true); const left = CART.due() > 0; S.view = left ? (table ? "main" : "pay") : "done"; S.cdisplay = left ? "pay" : "thanks"; openDrawer(); } else { S.view = "waiting"; S.cdisplay = "pay"; }
+  if (S.tipPct && restaurantLimits(ent()).tips) { const tip = Math.round(amount * S.tipPct / 100); s.tip = (s.tip ?? 0) + tip; LOG.emit("TipRecorded", { tip_id: newId(), sale_id: s.sale.sale_id, amount: tip, currency: C.pack().currency }); }
   draw();
 }
 function newSale(): void { S.cart.clear(); PART.shut(); S.current = null; S.tendered = 0; S.view = "main"; S.tab = S.type === "restaurant" ? "tables" : "sell"; S.cdisplay = "welcome"; S.tipPct = 0; draw(); }
@@ -218,7 +227,7 @@ function sellScreen(): string {
 function payScreen(): string {
   const methods: PaymentMethod[] = ["cash", "card", "mobile_money", "bank_transfer"];
   const l = last(); const failed = l && l.status === "failed";
-  return `<div class="paybox"><h2>${esc(money(CART.due() || total()))}</h2>${failed ? noticeHtml(t, { level: "error", text: t("failed_try_again"), how: t("fd_choose_other") }) : ""}<p class="note">${esc(t("not_proof"))}</p>${PART.payHtml()}
+  return `<div class="paybox"><h2>${esc(money(PART.asked() || CART.due() || total()))}</h2>${failed ? noticeHtml(t, { level: "error", text: t("failed_try_again"), how: t("fd_choose_other") }) : ""}<p class="note">${esc(t("not_proof"))}</p>${PART.payHtml()}
     <div class="methods">${methods.map((m) => { const ok = C.methodOk(m, S.realUser); return `<button class="method" data-act="method:${m}" ${ok ? "" : 'aria-disabled="true"'}>${icon(m === "cash" ? "ui-pay-wallet" : m === "card" ? "ui-pay-card" : m === "mobile_money" ? "ui-pay-mobile-money" : "ui-pay-bank")}<span>${esc(t(m))}</span>${ok ? "" : `<small>${esc(t("coming_soon"))}</small>`}</button>`; }).join("")}</div>
     ${restaurantLimits(ent()).tips ? `<div class="tips"><span>${esc(t("tip"))}</span>${[0, 5, 10, 15].map((p) => `<button class="pill${S.tipPct === p ? " on" : ""}" data-act="tip:${p}">${p}%</button>`).join("")}<small>${esc(t("tips_belong"))}</small></div>` : ""}
     <button class="link" data-act="back">${esc(t("back"))}</button></div>`;
@@ -230,7 +239,7 @@ function cashScreen(): string {
 }
 function waitingScreen(): string {
   const l = last(); const st = l ? paymentState(l.status, S.online) : "sent";
-  return `<div class="paybox center"><p class="big">${esc(money(total()))}</p><p>${esc(t("waiting_partner"))}</p>${chip(st === "cash" || st === "credit" ? "sent" : st)}<p class="note">${esc(t("not_proof"))}</p>${S.method === "card" ? `<p class="note">${esc(t("card"))}: ${esc(t("scan"))}</p>` : ""}<button class="link" data-act="back">${esc(t("cancel"))}</button></div>`;
+  return `<div class="paybox center"><p class="big">${esc(money(l?.amount ?? total()))}</p><p>${esc(t("waiting_partner"))}</p>${chip(st === "cash" || st === "credit" ? "sent" : st)}<p class="note">${esc(t("not_proof"))}</p>${S.method === "card" ? `<p class="note">${esc(t("card"))}: ${esc(t("scan"))}</p>` : ""}<button class="link" data-act="back">${esc(t("cancel"))}</button></div>`;
 }
 // ADS UPDATE 79 (section 4 row 79.10): the idle home screen and after a sale on LynkPOS Free; the receipt line once the shop hosts it
 const AD = { on: false, host: false, why: false, reported: false };
@@ -250,27 +259,15 @@ function doneScreen(): string {
     <div class="row"><button class="primary" data-act="new">${esc(t("new_sale"))}</button><button data-act="go:deliver">${icon("ui-chevron-right")}${esc(t("deliver"))}</button></div>${adBlock("pos_after_sale", "after_sale")}</div>`;
 }
 function tablesScreen(): string {
-  const lim = restaurantLimits(ent()); const open = S.tables.filter((x) => x.open).length;
-  return `<div class="tables"><div class="thead"><h2>${esc(t("tables"))}</h2><button class="primary small" data-act="opentable" ${mayOpenTable(lim, open) ? "" : "disabled"}>${esc(t("open_table"))}</button></div>
-    <div class="tgrid">${S.tables.map((x) => `<button class="tbl${x.open ? " open" : ""}" data-act="table:${x.id}"><strong>${esc(t("table", { label: x.label }))}</strong><span>${esc(t("covers"))}: ${x.covers}</span><span>${x.orders.flatMap((o) => o.lines).filter((l) => !l.ready).length} ${esc(t("kitchen"))}</span></button>`).join("") || `<p class="empty">${esc(t("open_table"))}</p>`}</div>
-    <p class="note">${esc(lim.tables === null ? "" : `${open}/${lim.tables}`)} ${esc(kitchenOutput(lim) === "screen" ? t("kitchen") : t("printed_tickets"))}${lim.tableQrOrdering ? ` · ${esc(t("order_qr"))}` : ""}</p></div>`;
-}
-function tableScreen(): string {
-  const x = S.tables.find((v) => v.id === S.table); if (!x) return tablesScreen();
-  const allReady = x.orders.every((o) => o.lines.every((l) => l.ready));
-  return `<div class="tables"><div class="thead"><button class="link" data-act="tab:tables">${esc(t("back"))}</button><h2>${esc(t("table", { label: x.label }))}</h2></div>
-    <div class="pgrid small">${CATALOG.filter((p) => p.category !== "home").map((p) => `<button class="prod" data-act="add:${p.id}"><span class="nm">${esc(t(p.name))}</span><span class="pr">${esc(money(p.price))}</span></button>`).join("")}</div>
-    <div class="row"><button data-act="kitchen" ${S.cart.lines().length ? "" : "disabled"}>${esc(t("send_to_kitchen"))}</button><button data-act="charge" ${S.cart.lines().length ? "" : "disabled"}>${esc(t("charge"))}</button>${restaurantLimits(ent()).splitBills ? `<button data-act="split" ${S.cart.lines().length >= splitNeedsAtLeast ? "" : "disabled"}>${esc(t("split_bill"))}</button>` : ""}<button data-act="closetable" ${allReady && !S.cart.lines().length ? "" : "disabled"} title="${esc(allReady ? "" : t("kitchen_items_open"))}">${esc(t("close_table"))}</button></div>
-    <ul class="orders">${x.orders.map((o) => o.lines.map((l) => `<li>${esc(l.name)} × ${l.qty} ${l.ready ? chip("confirmed") : `<button class="pill" data-act="ready:${o.id}:${l.lineNo}">${esc(t("ready"))}</button>`}</li>`).join("")).join("")}</ul>
-    <p class="note">${esc(t("basket"))}: ${S.cart.lines().map((l) => `${t(l.product.name)} × ${qtyText(l.qtyMilli)}`).join(", ") || "—"}</p></div>`;
+  const lim = restaurantLimits(ent());
+  return `<div class="tables">${TABLES.view ? "" : `<h2>${esc(t("tables"))}</h2>`}${TABLES.html()}${TABLES.view ? "" : `<p class="note">${esc(kitchenOutput(lim) === "screen" ? t("kitchen") : t("printed_tickets"))}${lim.tableQrOrdering ? ` · ${esc(t("order_qr"))}` : ""}</p>`}</div>`;
 }
 function kitchenScreen(): string {
-  const q = S.tables.flatMap((x) => x.orders.flatMap((o) => o.lines.filter((l) => !l.ready).map((l) => ({ table: x.label, o: o.id, l }))));
-  return `<div class="kitchen"><h2>${esc(t("kitchen_queue"))}</h2>${kitchenOutput(restaurantLimits(ent())) === "screen" ? "" : `<p class="note">${esc(t("printed_tickets"))}</p>`}<ul>${q.map((e) => `<li><strong>${esc(t("table", { label: e.table }))}</strong> ${esc(e.l.name)} × ${e.l.qty} <button class="pill" data-act="ready:${e.o}:${e.l.lineNo}">${esc(t("ready"))}</button></li>`).join("") || `<li class="empty">${esc(t("all_ready"))}</li>`}</ul></div>`;
+  return `<div class="kitchen"><h2>${esc(t("kitchen_queue"))}</h2>${kitchenOutput(restaurantLimits(ent())) === "screen" ? "" : `<p class="note">${esc(t("printed_tickets"))}</p>`}${TABLES.kitchenHtml()}</div>`;
 }
 function shiftScreen(): string {
   const sh = S.shift; const counted = Number(S.counted || 0);
-  return `<div class="paybox"><h2>${esc(t("shift"))}</h2>${sh ? `${S.seen ? `<p>${esc(t("expected_cash"))}: <strong>${esc(money(sh.cash))}</strong></p>` : ""}<label>${esc(t("counted_cash"))} <input inputmode="numeric" id="counted" value="${esc(S.counted)}" data-filter="counted" ${S.seen ? "disabled" : ""} aria-label="${esc(t("counted_cash"))}" placeholder="${esc(hintFor("amount", t, S.lang))}"></label>
+  return `<div class="paybox"><h2>${esc(t("shift"))}</h2>${sh ? `${S.seen ? `<p>${esc(t("expected_cash"))}: <strong>${esc(money(sh.cash))}</strong></p>` : ""}<label>${esc(t("counted_cash"))} <input inputmode="numeric" id="counted" value="${esc(S.counted)}" data-filter="counted" ${S.seen ? `disabled data-why="shown"` : ""} aria-label="${esc(t("counted_cash"))}" placeholder="${esc(hintFor("amount", t, S.lang))}"></label>
     ${S.seen ? `<p>${esc(t("difference"))}: ${esc(money(counted - sh.cash))}</p>` : ""}<div class="row"><button class="${S.seen ? "" : "primary"}" data-act="countcash" ${S.seen ? "disabled" : ""}>${esc(t("count_cash"))}</button><button class="${S.seen ? "primary" : ""}" data-act="closeshift" ${S.seen ? "" : `disabled data-why="${esc(t("tp_count_first"))}"`}>${esc(t("close_shift"))}</button></div><p class="note">${esc(t(S.seen ? "difference_flagged" : "tp_count_first"))}</p>`
     : `<p>${esc(t("float_amount"))}</p><div class="quick">${[0, 2000, 5000, 10000].map((n) => `<button class="pill" data-act="openshift:${n}">${esc(money(n))}</button>`).join("")}</div>`}<button class="link" data-act="tab:business">${esc(t("back"))}</button></div>`;
 }
@@ -340,11 +337,11 @@ function page(): string {
 /** Lock now: the same as two minutes without use, by the person's own choice. */
 /** The screen a panel button chose, opened once a correct PIN is typed (owner, 2026-11-26: the panel never skips the PIN). */
 let THEN: (() => void) | null = null;
-function lockNow(): void { S.unlocked = false; PART.shut(); S.view = "locked"; S.pin = ""; PINNOTE = ""; THEN = null; LOG.emit("DeviceLocked", { device_id: "tablet", after_s: 0 }, "device", "accepted"); }
+function lockNow(): void { S.unlocked = false; PART.shut(); TABLES.shut(); S.view = "locked"; S.pin = ""; PINNOTE = ""; THEN = null; LOG.emit("DeviceLocked", { device_id: "tablet", after_s: 0 }, "device", "accepted"); }
 function unlockedPage(): string {
   switch (S.view) {
     case "pay": return payScreen(); case "cash": return cashScreen(); case "waiting": return waitingScreen(); case "done": return doneScreen();
-    case "shift": return shiftScreen(); case "table": return tableScreen(); case "dayclose": return dayCloseScreen();
+    case "shift": return shiftScreen(); case "dayclose": return dayCloseScreen();
     case "staff": return staffScreen(); case "deliver": return deliverScreen(); case "group": return groupScreen(); case "setup": return setupScreen(); case "credit": return creditScreen(); case "voice": return voiceScreen();
     default: break;
   }
@@ -370,7 +367,9 @@ const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "pos.counter_
 KIT.keepQr = (address, label) => qrSvg(address, label, esc);   // "To their LynkOmni account" (70.16): the customer scans it
 KIT.role = () => STAFF.find(WHO)?.role ?? null;   // PERMISSIONS UPDATE: only the owner or a manager changes this device's access
 const KW = wireKit(KIT, { t, icon: (id, cls) => icon(id, cls), online: () => S.online, redraw: () => draw() });
-function draw(): void { const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = deviceChoiceHtml(DM, t);   /* how this device is used (owner, 2026-11-26) */ drawScreen(); KW.after($("#screen").querySelector(".app") as HTMLElement); if (!S.unlocked) TRAIL?.clear("staff_lock"); else TRAIL?.seen(); }
+function draw(): void {
+  if (TABLES.busy() && !PART.view && !["pay", "cash"].includes(S.view)) { TABLES.drop(); PART.took(); }   // the payment of a table's bill was left
+  const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = deviceChoiceHtml(DM, t);   /* how this device is used (owner, 2026-11-26) */ drawScreen(); KW.after($("#screen").querySelector(".app") as HTMLElement); if (!S.unlocked) TRAIL?.clear("staff_lock"); else TRAIL?.seen(); }
 function drawScreen(): void {
   const screen = $("#screen"), app = screen.querySelector(".app") as HTMLElement; DM.apply(screen);
   screen.classList.toggle("light", !S.dark); screen.classList.toggle("dark", S.dark); screen.classList.toggle("lowlit", DSH.pictures); applyRoot(screen, W);
@@ -402,9 +401,10 @@ function act(a: string): void {
   }
   if (a === "gate:lock") { lockNow(); draw(); return; }
   if (PART.act(a)) { S.cdisplay = S.cart.lines().length ? "basket" : "welcome"; if (PART.goesOn()) S.view = "pay"; const said = PART.said(); if (said) toast(said); else draw(); return; }
+  if (TABLES.act(a)) { draw(); return; }
   const prod = CATALOG.find((p) => p.id === v);
   switch (k) {
-    case "tab": S.tab = LIMITED ? "sell" : pick([...TABS[S.type]] as Tab[], v, "home"); S.view = "main";   /* the duress view only sells */ PART.shut(); if (S.tab === "sell") S.cdisplay = S.cart.lines().length ? "basket" : "welcome"; break;
+    case "tab": S.tab = LIMITED ? "sell" : pick([...TABS[S.type]] as Tab[], v, "home"); S.view = "main";   /* the duress view only sells */ PART.shut(); TABLES.shut(); if (S.tab === "sell") S.cdisplay = S.cart.lines().length ? "basket" : "welcome"; break;
     case "cat": S.cat = pick(["all", "food", "drinks", "home"], v, "all"); break;
     case "add": if (prod) { S.cart.add(prod); S.cdisplay = "basket"; if (CART.why) { toast(PART.refused()); return; } } break;
     case "minus": if (prod) { const l = S.cart.lines().find((x) => x.product.id === prod.id); if (l) S.cart.setQty(prod.id, l.qtyMilli - 1000); } break;
@@ -438,13 +438,6 @@ function act(a: string): void {
     case "countcash": if (S.shift && /\d/.test(S.counted)) { S.seen = true; const c = Math.max(0, Number(S.counted) || 0); const id = newId(); LOG.emit("CashCounted", { count_id: id, shift_id: S.shift.id, kind: "spot", counted_cash: c, expected_cash: S.shift.cash, currency: C.pack().currency }); if (c !== S.shift.cash) LOG.emit("CashDifferenceFlagged", { count_id: id, difference: c - S.shift.cash, currency: C.pack().currency }, "server"); toast(t(c === S.shift.cash ? "no_difference" : "difference_flagged")); return; } break;
     case "closeshift": if (S.shift && S.seen) { const c = Math.max(0, Number(S.counted) || 0); LOG.emit("ShiftClosed", { shift_id: S.shift.id, counted_cash: c, expected_cash: S.shift.cash, currency: C.pack().currency }); S.shift = null; S.counted = ""; S.seen = false; S.view = "main"; S.tab = "home"; } break;
     case "count": if (prod) { LOG.emit("StockCounted", { count_id: newId(), product_id: prod.id, counted_milli: Math.max(S.levels[prod.id] ?? 0, 0), device_view_milli: S.levels[prod.id] ?? 0 }); S.levels = { ...S.levels, [prod.id]: Math.max(S.levels[prod.id] ?? 0, 0) }; toast(t("saved")); return; } break;
-    case "opentable": { const id = newId(); const label = String(S.tables.length + 1); S.tables.push({ id, label, covers: 2, open: true, orders: [], sales: [] }); LOG.emit("TableOpened", { table_id: id, table_label: label, covers: 2 }); S.table = id; S.view = "table"; CART.leave(); break; }
-    case "table": S.table = S.tables.some((x) => x.id === v) ? v : ""; S.view = S.table ? "table" : "main"; CART.leave(); break;
-    case "kitchen": { const x = S.tables.find((y) => y.id === S.table); if (!x) break; const oid = newId(); const lines = S.cart.lines().map((l, i) => ({ lineNo: i + 1, name: t(l.product.name), qty: Math.ceil(l.qtyMilli / 1000), ready: false }));
-      LOG.emit("OrderSentToKitchen", { order_id: oid, table_id: x.id, lines: S.cart.lines().map((l, i) => ({ line_no: i + 1, product_id: l.product.id, quantity_milli: l.qtyMilli })) }); x.orders.push({ id: oid, lines }); CART.leave(); break; }
-    case "ready": for (const x of S.tables) for (const o of x.orders) if (o.id === v) for (const l of o.lines) if (l.lineNo === Number(v2)) { l.ready = true; LOG.emit("KitchenItemReady", { order_id: o.id, line_no: l.lineNo }); } break;
-    case "split": { const x = S.tables.find((y) => y.id === S.table); if (!x) break; const ids: string[] = []; for (const l of S.cart.lines()) { S.receiptNo += 1; const sale = salePayload({ lines: () => [{ ...l, product: named(l.product) }] }, newId(), `CT-${S.receiptNo}`, C.pack().currency); LOG.emit("SaleRecorded", sale); ids.push(sale.sale_id); S.sales.unshift({ sale, payments: [paymentPayload(newId(), sale.sale_id, "cash", sale.total)], voided: false, at: Date.now() }); } LOG.emit("TableBillSplit", { table_id: x.id, sale_ids: ids }); x.sales.push(...ids); CART.leave(); toast(t("split_bill")); return; }
-    case "closetable": { const x = S.tables.find((y) => y.id === S.table); if (x && x.orders.every((o) => o.lines.every((l) => l.ready))) { x.open = false; LOG.emit("TableClosed", { table_id: x.id }); S.view = "main"; S.tab = "tables"; } break; }
     default: break;
   }
   draw();

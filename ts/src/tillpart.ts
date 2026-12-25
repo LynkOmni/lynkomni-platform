@@ -15,7 +15,7 @@ export type TpView = "" | "more" | "check" | "held" | "cut" | "code" | "back" | 
 const tpEsc = (s: unknown): string => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export class TillPart {
-  view: TpView = ""; note: { ok: boolean; text: string } | null = null; private line = ""; private bp = 1000; private why = ""; private typed = ""; private sale = ""; private boss = ""; private pin = ""; private next: ((yes?: string) => TlRes) | null = null; private from: TpView = ""; private done = ""; private part = ""; private on = false;
+  view: TpView = ""; note: { ok: boolean; text: string } | null = null; private line = ""; private bp = 1000; private why = ""; private typed = ""; private sale = ""; private boss = ""; private pin = ""; private next: ((yes?: string) => TlRes) | null = null; private from: TpView = ""; private done = ""; private part = ""; private on = false; private fixed = 0;
   constructor(readonly cart: TillCart, private readonly h: TpHost) {}
   private t: TpT = (k, v) => this.h.t(k, v);
   private cls(): { primary: string; ghost: string; link: string } { return this.h.buttons?.() ?? { primary: "primary", ghost: "", link: "link" }; }
@@ -28,7 +28,7 @@ export class TillPart {
   /** Nothing is paid while this shows a reason. */
   blocked(): boolean { return this.cart.age() > 0 || this.cart.stopped().length > 0; }
   /** Leaves every step (Lock, a new sale, another person). */
-  shut(): void { this.view = ""; this.note = null; this.pin = ""; this.boss = ""; this.next = null; this.why = ""; this.typed = ""; this.sale = ""; this.part = ""; }
+  shut(): void { this.view = ""; this.note = null; this.pin = ""; this.boss = ""; this.next = null; this.why = ""; this.typed = ""; this.sale = ""; this.part = ""; this.fixed = 0; }
 
   /** Under the lines of the basket: what the offers gave. */
   basketHtml(): string {
@@ -50,7 +50,7 @@ export class TillPart {
     if (v === "more") { const has = !!C.sale()?.lines.length, held = C.till.held().length; return `<div class="tp-step">${head("tp_more")}<div class="tp-menu">${has ? this.btn("hold", this.t("tp_hold")) + this.btn("open:cut", this.t("tp_discount")) + (this.h.letters?.() === false ? "" : this.btn("open:code", this.t("tp_code"))) : ""}${this.btn("open:held", `${this.t("tp_held")}${held ? ` (${held})` : ""}`)}${this.btn("open:back", this.t("tp_give_back"))}</div></div>`; }
     if (v === "check") { const age = C.age(); return `<div class="tp-step">${head("tp_check")}${C.stopped().map((x) => noticeHtml(this.t, { level: "error", text: `${this.h.name(x)}: ${this.t("tp_why_stopped")}`, fix: { act: `tp:out:${x}`, label: this.t("tp_take_out") } })).join("")}${age ? `${noticeHtml(this.t, { level: "warning", text: this.t("tp_age", { n: age }), how: this.t("tp_age_how") })}<div class="tp-menu">${this.btn("age:looked_older", this.t("tp_age_looks"))}${this.btn("age:id_seen", this.t("tp_age_id"))}${this.btn("age:refused", this.t("tp_age_no"))}</div>` : ""}</div>`; }
     if (v === "held") { const L = C.till.held(); return `<div class="tp-step">${head("tp_held")}${this.say()}${L.length ? `<ul class="tp-list">${L.map((s) => `<li><span><strong>${tpEsc(this.h.money(C.till.total(s.id).total))}</strong> · ${tpEsc(this.h.clock(s.held_at! * 1000))}<br><small>${tpEsc(s.lines.map((l) => `${this.h.name(l.sku)} × ${l.qty / 1000}`).join(", "))}</small></span>${this.btn(`fetch:${s.id}`, this.t("tp_go_on"), "ghost", "", this.h.clock(s.held_at! * 1000))}</li>`).join("")}</ul>` : `<p class="tp-note">${tpEsc(this.t("tp_none_held"))}</p>`}</div>`; }
-    if (v === "code") return `<div class="tp-step">${head("tp_code")}${this.say()}<label class="tp-field"><span>${tpEsc(this.t("tp_code"))}</span><input id="tpCode" data-tp="code" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${tpEsc(this.typed)}" placeholder="SAVE10"></label><div class="tp-row">${this.btn("usecode", this.t("tp_use_code"), "primary")}</div></div>`;
+    if (v === "code") return `<div class="tp-step">${head("tp_code")}${this.say()}<label class="tp-field"><span>${tpEsc(this.t("tp_code"))}</span><input id="tpCode" data-tp="code" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${tpEsc(this.typed)}" aria-label="${tpEsc(this.t("tp_code"))}" placeholder="SAVE10"></label><div class="tp-row">${this.btn("usecode", this.t("tp_use_code"), "primary")}</div></div>`;
     if (v === "cut") {
       const s = C.sale(); if (!s?.lines.length) return ""; const on = s.lines.some((l) => l.id === this.line) ? this.line : (this.line = s.lines[0]!.id), l = s.lines.find((x) => x.id === on)!, p = this.h.staff.find(this.h.who()), most = C.till.discountLimit((["manager", "owner"].includes(p?.role ?? "") ? p!.role : "cashier") as "cashier");
       return `<div class="tp-step">${head("tp_discount")}${this.say()}${s.lines.length > 1 ? this.chips("line", s.lines.map((x) => [x.id, this.h.name(x.sku)] as const), on) : `<p><strong>${tpEsc(this.h.name(l.sku))}</strong></p>`}${this.chips("bp", TP_CUTS.map((b) => [String(b), `${b / 100}%`] as const), String(this.bp))}<p class="tp-label">${tpEsc(this.t("tp_reason"))}</p>${this.chips("why", TP_WHYS.map((w) => [w, this.t(`tp_r_${w}`)] as const), this.why)}
@@ -63,20 +63,20 @@ export class TillPart {
   /** On the payment step: what is paid already, what is left, and paying only a part of it now. */
   payHtml(): string {
     const C = this.cart, s = C.sale(), had = s?.pays.filter((p) => p.state !== "failed") ?? [], due = C.due(), d = this.h.decimals(), plain = d ? (due / 10 ** d).toFixed(d) : String(due); if (!s || due <= 0) return "";
-    return `<div class="tp-pay">${this.say()}${had.length ? `<ul class="tp-gave">${had.map((p) => `<li><span>${tpEsc(this.t(`method_${p.way}`))}</span><span>${tpEsc(this.h.money(p.amount))}</span></li>`).join("")}</ul><p class="tp-label">${tpEsc(this.t("tp_left"))}: ${tpEsc(this.h.money(due))}</p>` : ""}${this.h.keys ? `<div class="tp-field"><span>${tpEsc(this.t("tp_part"))}</span><output aria-live="polite">${tpEsc(this.h.money(this.part ? Number(this.part) : due))}</output></div></div>` : `<label class="tp-field"><span>${tpEsc(this.t("tp_part"))}</span><input id="tpPart" data-tp="part" inputmode="decimal" autocomplete="off" value="${tpEsc(this.part)}" placeholder="${tpEsc(plain)}"></label></div>`}`;
+    return `<div class="tp-pay">${this.say()}${had.length ? `<ul class="tp-gave">${had.map((p) => `<li><span>${tpEsc(this.t(`method_${p.way}`))}</span><span>${tpEsc(this.h.money(p.amount))}</span></li>`).join("")}</ul><p class="tp-label">${tpEsc(this.t("tp_left"))}: ${tpEsc(this.h.money(due))}</p>` : ""}${this.fixed ? "</div>" : this.h.keys ? `<div class="tp-field"><span>${tpEsc(this.t("tp_part"))}</span><output aria-live="polite">${tpEsc(this.h.money(this.part ? Number(this.part) : due))}</output></div></div>` : `<label class="tp-field"><span>${tpEsc(this.t("tp_part"))}</span><input id="tpPart" data-tp="part" inputmode="decimal" autocomplete="off" value="${tpEsc(this.part)}" placeholder="${tpEsc(plain)}"></label></div>`}`;
   }
   /** What the next way pays: the part typed, or all that is left; 0 when the typed amount makes no sense. */
   takes(): number {
-    const due = this.cart.due(), x = this.h.digits(this.part.trim()).replace(",", "."), d = this.h.keys ? 0 : this.h.decimals(); if (!x) return due; const m = /^(\d{1,12})(?:\.(\d+))?$/.exec(x); if (!m || (m[2]?.length ?? 0) > d) return this.no("tl_why_amount");
+    if (this.fixed) return Math.min(this.fixed, this.cart.due()); const due = this.cart.due(), x = this.h.digits(this.part.trim()).replace(",", "."), d = this.h.keys ? 0 : this.h.decimals(); if (!x) return due; const m = /^(\d{1,12})(?:\.(\d+))?$/.exec(x); if (!m || (m[2]?.length ?? 0) > d) return this.no("tl_why_amount");
     const n = Number(m[1]) * 10 ** d + Number((m[2] ?? "").padEnd(d, "0") || "0"); return n <= 0 ? this.no("tl_why_amount") : n > due ? this.no("tl_why_over") : n;
   }
   /** The device's own number keys: the second person's PIN, or the part to pay; false when neither is asked. */
-  key(k: string, paying = false): boolean { if (this.view === "yes" && this.boss) { for (const c of k === "clear" ? ["clear"] : k) if (this.view === "yes") this.pinKey(c); return true; } if (!paying || this.view) return false; this.note = null; this.part = k === "clear" ? this.part.slice(0, -1) : (this.part + k).replace(/^0+/, "").slice(0, 9); return true; }
+  key(k: string, paying = false): boolean { if (this.view === "yes" && this.boss) { for (const c of k === "clear" ? ["clear"] : k) if (this.view === "yes") this.pinKey(c); return true; } if (!paying || this.view || this.fixed) return false; this.note = null; this.part = k === "clear" ? this.part.slice(0, -1) : (this.part + k).replace(/^0+/, "").slice(0, 9); return true; }
   /** Back: one step, as the button on the step does. */
   back(): boolean { return !!this.view && this.act(this.view === "yes" ? "tp:no" : "tp:close"); }
   private no(why: string): number { this.note = { ok: false, text: this.whyText(why) }; return 0; }
   /** A part was taken: the next one starts from what is left. */
-  took(): void { this.part = ""; this.note = null; }
+  took(): void { this.part = ""; this.fixed = 0; this.note = null; }
   /** A manager or the owner, never the person who asks, with their own PIN on this device. */
   private yesHtml(head: string): string {
     const S = this.h.staff; if (!this.boss) return `<div class="tp-step">${head}<p class="tp-note">${tpEsc(this.t("tp_why_manager"))}</p>${staffPicker(S.staff.filter((x) => (x.role === "manager" || x.role === "owner") && x.person !== this.h.who()), this.t, this.h.icon)}</div>`;
@@ -84,6 +84,11 @@ export class TillPart {
     return `<div class="tp-step">${head}<div data-fit-pin>${pinPad({ entered: this.pin.length, length: S.lengthOf(this.boss), wrong: S.wrong.get(this.boss) ?? 0, waitLeft: wait, pictures: false, sound: false, title: this.t("dk_pin_for", { name: m?.name ?? "" }) }, this.t, this.h.icon)}</div></div>`;
   }
   /** Does it; when a second person must agree, their PIN is asked first and then it is done with their yes. */
+  /** Another part of the till asks for the same second person. */
+  second(run: (yes?: string) => TlRes, done: string): void { this.view = ""; this.ask(run, done); }
+  /** One guest's bill: the payment step takes exactly this and asks for no other amount. */
+  asks(amount: number): void { this.fixed = amount; this.part = ""; this.note = null; }
+  asked(): number { return this.fixed; }
   private ask(run: (yes?: string) => TlRes, done: string, v?: Record<string, string | number>): void {
     const r = run(); if (!r.ok && (r.why === "tl_why_manager")) { this.next = run; this.done = done; this.from = this.view; this.view = "yes"; this.boss = ""; this.pin = ""; this.note = null; return; } this.after(r, done, v);
   }

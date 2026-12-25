@@ -5,14 +5,15 @@ import { Cart } from "./pos.js";
 import type { CartLine, PaymentMethod, PaymentPayload, Product } from "./pos.js";
 import { LiveTill } from "./tilllive.js";
 import type { TlRole, TlSale, TlShop } from "./tilllive.js";
-import type { TpOffer, TpTotal } from "./tillprice.js";
+import type { TpChoice, TpItem, TpOffer, TpTotal } from "./tillprice.js";
 
-export interface TcItem extends Product { age?: number }
+export interface TcItem extends Product { age?: number; allergens?: readonly string[]; choices?: readonly TpChoice[]; station?: string; course?: number; no_offers?: boolean }
 const TC_ROLES: readonly string[] = ["cashier", "manager", "owner"];
+export const tcItem = (p: TcItem): TpItem => ({ sku: p.id, name: p.name, group: p.category, ...(p.barcode ? { barcode: p.barcode } : {}), ...(p.age ? { age: p.age } : {}), ...(p.allergens ? { allergens: p.allergens } : {}), ...(p.choices ? { choices: p.choices } : {}), ...(p.station ? { station: p.station } : {}), ...(p.course ? { course: p.course } : {}), ...(p.no_offers ? { no_offers: true } : {}) });
 /** The shop as this device knows it: its own list, its offers and its people. A role that never sells counts as a cashier here. */
 export function tcShop(o: { items: readonly TcItem[]; offers: readonly TpOffer[]; people: readonly { person: string; role: string }[]; currency: string; offset_min?: number }): TlShop {
   return { id: "S1", currency: o.currency, cash_step: 1, taxes: { included: true, bp: {} }, offset_min: o.offset_min ?? 0, offers: [...o.offers], people: o.people.map((p) => ({ id: p.person, role: (TC_ROLES.includes(p.role) ? p.role : "cashier") as TlRole })),
-    items: o.items.map((p) => ({ sku: p.id, name: p.name, group: p.category, ...(p.barcode ? { barcode: p.barcode } : {}), ...(p.age ? { age: p.age } : {}) })), prices: o.items.map((p) => ({ sku: p.id, price: p.price, from: 0 })) };
+    items: o.items.map(tcItem), prices: o.items.map((p) => ({ sku: p.id, price: p.price, from: 0 })) };
 }
 export class TillCart extends Cart {
   /** The basket being sold ("" when none), and why the last thing was refused. */
@@ -33,11 +34,18 @@ export class TillCart extends Cart {
   /** A new sale. A basket nobody paid is taken off and stays in the log. */
   override clear(): void { const s = this.sale(); if (s && s.state === "open") for (const l of [...s.lines]) this.till.less(s.id, l.id, l.qty, this.who()); this.id = ""; this.why = ""; }
   /** The basket went on elsewhere (to the kitchen, to another table): it leaves the till, and nobody took anything off. */
-  leave(): void { const s = this.sale(); if (s && s.state === "open") { s.lines = []; } this.id = ""; this.why = ""; }
+  leave(): void { const s = this.sale(); if (s && s.state === "open" && !s.pays.some((p) => p.state !== "failed")) s.lines = []; this.id = ""; this.why = ""; }
+  /** A table's dishes become the basket of its bill, each with its choices; false (and why) when one cannot be sold. */
+  fill(dishes: readonly { sku: string; qty: number; choices?: Record<string, readonly string[]>; price?: number }[]): boolean {
+    this.leave(); const id = this.start(); if (!id) return false;
+    for (const d of dishes) { const r = this.till.add(id, d.sku, d.qty * 1000, { ...(d.choices ? { choices: d.choices } : {}), ...(d.price === undefined ? {} : { price: d.price }) }); if (!r.ok) { this.leave(); this.why = r.why!; return false; } } return true;
+  }
+  /** Goes on with a sale that is partly paid already. */
+  resume(id: string): boolean { const s = this.till.sale(id); if (!s || (s.state !== "open" && s.state !== "paying")) return false; this.id = id; this.why = ""; return true; }
   worked(): TpTotal | null { const s = this.sale(); return s?.lines.length ? this.till.total(s.id) : null; }
   override lines(): readonly CartLine[] {
     const s = this.sale(), t = this.worked(); if (!s || !t) return (this.items = []);
-    return (this.items = s.lines.flatMap((l, i) => { const p = this.products().find((x) => x.id === l.sku); return p ? [{ product: p.price === l.unit ? p : { ...p, price: l.unit }, qtyMilli: l.qty, discount: t.lines[i]!.off + t.lines[i]!.hand }] : []; }));
+    return (this.items = s.lines.flatMap((l, i) => { const p = this.products().find((x) => x.id === l.sku); return p ? [{ product: p.price === l.unit + l.extra ? p : { ...p, price: l.unit + l.extra }, qtyMilli: l.qty, discount: t.lines[i]!.off + t.lines[i]!.hand }] : []; }));
   }
   override count(): number { this.lines(); return super.count(); }
   override total(): number { this.lines(); return super.total(); }

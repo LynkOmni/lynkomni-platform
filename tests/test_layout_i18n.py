@@ -231,7 +231,7 @@ class PhoneLayout(DarkPass, unittest.TestCase):
                 pg.click('[data-act="tab:services"]'); pg.click('[data-act="svc:cash_withdrawal"]'); check("agent service")
                 pg.click('.top [data-act="tab:services"]'); pg.click('[data-act="tab:home"]'); pg.click('[data-act="view:cashcheck"]'); check("cash check")
             if kind == "restaurant":
-                pg.click('[data-act="tab:tables"]'); pg.click('[data-act="opentable"]'); check("table open")
+                pg.click('[data-act="tab:tables"]'); pg.click('[data-act="tb:new"]'); check("new table"); pg.click('[data-act="tb:open"]'); check("table open")
         pg.select_option("#cType", "shop")
         for size in ("tablet", "web"):
             pg.select_option("#cSize", size)

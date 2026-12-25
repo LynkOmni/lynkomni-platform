@@ -74,9 +74,9 @@
      "id": "split_ways",
      "leader": "Several ways to pay in one sale, also with no connection",
      "lynkomni": "Cash counts at once, everything else on the provider's word; coins rounded on the cash part only",
-     "built": false,
+     "built": true,
      "build_in": "14",
-     "where": "The rules and engine are in ts/src/tilllive.ts (POS-06); its screens are still to build"
+     "where": "ts/src/tilllive.ts, tillcart.ts and tillpart.ts on the counter tablet, the terminal and the phone: paid in parts, cash at once, the rest on the provider's word (POS-06)"
     },
     {
      "id": "returns",
@@ -106,9 +106,9 @@
      "id": "age_and_recall",
      "leader": "Age checks and stopped items",
      "lynkomni": "How it was checked and never a birth date; an item stopped at every till, its receipts found",
-     "built": false,
+     "built": true,
      "build_in": "14",
-     "where": "The rules and engine are in ts/src/tilllive.ts (POS-12, POS-13); its screens are still to build"
+     "where": "ts/src/tillcart.ts and tillpart.ts on the three tills ask before anything is paid; Rules at the till (tillview.ts) stops an item and lists its receipts (POS-12, POS-13)"
     },
     {
      "id": "resilience",

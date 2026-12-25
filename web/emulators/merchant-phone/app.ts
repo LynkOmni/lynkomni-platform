@@ -30,7 +30,8 @@ import { palette } from "../../../ts/src/branding.js";
 import { emailFieldHtml } from "../../../ts/src/emailfield.js";
 import { noticeHtml, wireNotices } from "../../../ts/src/errorbox.js";
 import { LiveTill } from "../../../ts/src/tilllive.js";
-import { TillCart, tcShop } from "../../../ts/src/tillcart.js";
+import { TablePart } from "../../../ts/src/tablepart.js";
+import { TillCart, tcItem, tcShop } from "../../../ts/src/tillcart.js";
 import type { TcItem } from "../../../ts/src/tillcart.js";
 import { TillPart } from "../../../ts/src/tillpart.js";
 import { Cart, PosError, change, formatMoney, lineTotal, paymentPayload, paymentState, qtyText, quickCash, salePayload, uuid7 } from "../../../ts/src/pos.js";
@@ -52,7 +53,7 @@ import { ADS } from "../../../ts/src/ads.generated.js";
 import { brandMark, markFor } from "../../../ts/src/brand.js";
 import { shortFooterHtml } from "../../../ts/src/footer.js";
 import { check, handleFieldHtml, HANDLE_LABEL } from "../../../ts/src/usernames.js";
-import { kitchenOutput, mayOpenTable, restaurantLimits } from "../../../ts/src/restaurant.js";
+import { kitchenOutput, restaurantLimits } from "../../../ts/src/restaurant.js";
 import type { BrandPlaces } from "../../../ts/src/brand.js";
 import { DeviceShell, screenArticles } from "../../../ts/src/deviceshell.js";
 import type { Entry } from "../../../ts/src/shell.js";
@@ -164,7 +165,6 @@ type View = "main" | "basket" | "pay" | "cash" | "momo" | "split" | "credit" | "
  *  account at each partner and is only read from it. The device asks; the partner alone confirms. */
 interface Partner { id: string; name: string; float: number; limits: Limits; bps: number }
 interface AgentReq { id: string; partner: string; service: string; number: string; amount: number; fee: number; commission: number; state: AgentState; ref: string; reason: string; at: number; outlet: string; receipt: string }
-interface Table { id: string; label: string; open: boolean; lines: { order: string; no: number; product: string; ready: boolean; at: number }[] }
 interface Invoice { id: string; number: string; customer: string; amount: number; state: UserState }
 const PARTNERS: Partner[] = [{ id: newId(), name: "partner_a", float: 400_000, limits: { per_transaction: 200_000, per_day: 2_000_000 }, bps: 100 }, { id: newId(), name: "partner_b", float: 30_000, limits: { per_transaction: 100_000, per_day: 1_000_000 }, bps: 120 }];
 const AGENT_ALL = [...AGENT_SERVICES, ...COLLECTION_KINDS, ...FINANCE_PRODUCTS] as const;
@@ -237,7 +237,7 @@ const S = {
   product: "", qty: 1, notified: new Set<string>(), receiptNo: 0, lastSync: 0, ticks: 0, enrolled: false,
   hub: "", setting: "", notices: [] as Notice[], staff: [{ id: newId(), name: "Owner", role: "owner", pin: true }, { id: newId(), name: "Aline", role: "cashier", pin: true }] as Staff[],
   orders: [] as { id: string; supplier: string; lines: number; state: "draft" | "sent" }[], shared: new Set<string>(), passport: false, englishOnce: false,
-  invoices: [] as Invoice[], tables: [] as Table[], devices: [] as { id: string; name: string; revoked: boolean }[], runs: [] as { auto: string; at: number }[], autoOff: new Set<string>(),
+  invoices: [] as Invoice[], devices: [] as { id: string; name: string; revoked: boolean }[], runs: [] as { auto: string; at: number }[], autoOff: new Set<string>(),
   toggles: new Set<string>(["n_sales", "n_stock", "n_chats", "pin_lock", "idle_lock", "receipt_qr", "ads_never_protected"]), username: "", userDraft: "", takenNames: new Set<string>(["sampleshop"]),
   ask: "", answer: "", clockedIn: false, clockId: "", staffPhone: "", supplier: "s1", lynkTail: "7715",
   entity: "company" as Entity, kind: "business", deliveries: [] as Delivery[], delivery: "", qc: false, qcOrder: null as string[] | null, qcArr: false,
@@ -257,8 +257,17 @@ GATE.open = true;                                                   // only a sh
 const staffTill = (): boolean => S.toggles.has("staff_till");
 /** One till, one basket (ts/src/tillcart.ts), with the sample shop's offer and its code. The shop sets both in Tills and prices. */
 const nowSell = (): number => Math.floor(Date.now() / 1000), sellBy = (): string => (staffTill() ? GATE.who : TILL.staff.find((x) => x.role === S.role)?.person ?? TILL.staff[0]!.person);
-const SELL = new LiveTill(tcShop({ items: CATALOG, people: TILL.staff, currency: "", offers: [{ id: "tp_s_offer", kind: "n_for", from: 0, to: 9e9, skus: [CATALOG.find((p) => p.name === "Bread")!.id], n: 3, price: 2400 }, { id: "SAVE10", kind: "percent", from: 0, to: 9e9, bp: 1000, code: "SAVE10" }] }), "MP", nowSell);
-const BASKET = new TillCart(SELL, () => CATALOG, sellBy); S.cart = BASKET;
+/** What the kitchen knows of each thing on the menu: its station, its course and what is in it (sample values; a shop sets them in Tills and prices). */
+const MENU: Record<string, Partial<TcItem>> = { Bread: { station: "kitchen", course: 1, allergens: ["gluten"] }, "Eggs, tray of 30": { station: "kitchen", course: 2, allergens: ["eggs"] }, "Milk 500 ml": { station: "bar", course: 1, allergens: ["milk"] }, "Water 1.5 L": { station: "bar", course: 1, allergens: [] }, "Soda 300 ml": { station: "bar", course: 1, allergens: [] } };
+const SERVICE_LINE: TcItem = { id: newId(), name: "tb_service", price: 0, category: "service", no_offers: true };   // the service charge is a line of its own on a table's bill
+const SELL = new LiveTill(tcShop({ items: [...CATALOG, SERVICE_LINE], people: TILL.staff, currency: "", offers: [{ id: "tp_s_offer", kind: "n_for", from: 0, to: 9e9, skus: [CATALOG.find((p) => p.name === "Bread")!.id], n: 3, price: 2400 }, { id: "SAVE10", kind: "percent", from: 0, to: 9e9, bp: 1000, code: "SAVE10" }] }), "MP", nowSell);
+const BASKET = new TillCart(SELL, () => [...CATALOG, { ...SERVICE_LINE, name: t("tb_service") }], sellBy); S.cart = BASKET;
+/** Tables on the waiter's phone, the same part as on the counter (ts/src/tablepart.ts); the sample house adds 10 % from six guests on. */
+let AT_TABLE = false;   // the payment on screen is a table's bill
+const TABLES: TablePart = new TablePart(BASKET, CATALOG.filter((p) => MENU[p.name]).map((p) => tcItem({ ...p, ...MENU[p.name] })), (sku) => CATALOG.find((p) => p.id === sku)?.price ?? null, {
+  t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => CATALOG.find((p) => p.id === id)?.name ?? t(id), clock: (ms) => clock(ms), now: nowSell, who: sellBy, id: () => newId(), service: SERVICE_LINE.id,
+  limits: () => { const l = restaurantLimits(ent()); return { tables: l.tables, split: l.splitBills }; }, emit: (type, payload) => { emit(type, payload); }, second: (run, done) => PART.second(run, done), manager: (p) => ["manager", "owner"].includes(TILL.find(p)?.role ?? ""), buttons: () => ({ primary: "primary", ghost: "ghost", link: "ghost" }),
+  pay: (n) => { AT_TABLE = true; PART.asks(n); S.input = ""; if (PART.ready()) { S.tab = "sell"; S.view = "pay"; } }, resumed: (cart) => { S.current = cart ? S.sales.find((x) => x.till === cart) ?? null : null; } }, { bp: 1000, from_guests: 6 });
 const PART: TillPart = new TillPart(BASKET, { t: (k, v) => t(k, v), icon: (id) => icon(id), money: (n) => money(n), name: (id) => (id.startsWith("tp_") ? t(id) : CATALOG.find((p) => p.id === id)?.name ?? id), staff: TILL, who: sellBy, now: nowSell, clock: (ms) => clock(ms), decimals: () => 0, digits: (x) => x, buttons: () => ({ primary: "primary", ghost: "ghost", link: "ghost" }),
   gaveBack: (id, sku, qty, amount, why) => {
     const s = S.sales.find((x) => x.till === id), l = s?.sale.lines.find((x) => x.product_id === sku); if (!s || !l) return; const shelf = why !== "damaged";
@@ -322,7 +331,7 @@ const key = (id: string): string => id.replace(/-/g, "_");
 /** A language's name in the reader's language, from the browser (no name table in the file). */
 const langName = (code: string): string => { try { return new Intl.DisplayNames([isTest() ? "en" : S.lang], { type: "language" }).of(code) ?? code; } catch { return code; } };
 const cust = (id = S.customer): Customer | undefined => CUSTOMERS.find((c) => c.id === id);
-const total = (): number => S.cart.total();
+const total = (): number => PART.asked() || S.cart.total();   // a table's bill asks for its own amount only
 /** The address of the screen shown (41 B deep links), from the register. */
 function address(): string {
   const id = screenId(), p = DATA.screens.find((s) => s.id === id)?.path ?? "/";
@@ -443,7 +452,7 @@ function askProvider(s: Sale, p: PaymentPayload): void {
     if (!online()) return;
     const to: PaymentStatus = S.outcome === "confirm" ? "confirmed" : "failed";
     emit("PaymentStatusChanged", { payment_id: p.payment_id, from_status: p.status, to_status: to, source: "provider_callback", provider_reference: `SBX-${p.payment_id.slice(-8).toUpperCase()}` }, "server");
-    p.status = to; BASKET.answered(p.payment_id, to === "confirmed");
+    p.status = to; BASKET.answered(p.payment_id, to === "confirmed"); if (TABLES.answered(p.payment_id, to === "confirmed") && S.current === s && S.view === "waiting" && (to === "failed" || BASKET.due() > 0)) toTable();
     if (S.current === s && S.view === "waiting" && s.payments.every((x) => x.status !== "pending_confirmation")) S.view = s.payments.some((x) => x.status === "failed") ? "waiting" : "receipt";
     notice(to === "confirmed" ? "n_payment_confirmed" : "n_payment_failed", { amount: money(p.amount) });
     draw();
@@ -468,6 +477,7 @@ function payPart(wayId: string, amount: number, tendered?: number): PaymentPaylo
   const w = payWay(wayId); if (!w) return null;
   const id = newId(); if (!BASKET.took({ payment_id: id, method: w.method as PaymentMethod, amount }, wayId === "cash" ? Math.max(amount, tendered ?? amount) : undefined)) { toast(PART.refused()); return null; }
   if (wayId === "credit") BASKET.answered(id, true);   // the shop's own credit book counts at once
+  TABLES.began(id); if (["cash", "credit"].includes(wayId)) TABLES.answered(id, true); PART.took();
   const s = recordSale();
   const p = paymentPayload(id, s.sale.sale_id, w.method as PaymentMethod, amount);
   s.payments.push(p); emit("PaymentRecorded", { ...p, currency: pack().currency });
@@ -479,13 +489,15 @@ function payPart(wayId: string, amount: number, tendered?: number): PaymentPaylo
 }
 function finishPay(): void {
   const s = S.current; if (!s) return;
-  S.view = s.payments.some((p) => p.status === "pending_confirmation") ? "waiting" : "receipt";
+  S.view = s.payments.some((p) => p.status === "pending_confirmation") ? "waiting" : "receipt"; if (AT_TABLE && S.view === "receipt" && BASKET.due() > 0) toTable();
   draw();
 }
+/** Back to the bill of the table: a part is paid, or nothing was. */
+function toTable(): void { AT_TABLE = false; TABLES.drop(); PART.took(); S.tab = "tables"; S.view = "main"; TABLES.act(`tb:go:${TABLES.now()}`); }
 /** The sign-in note through the shared part (section 4C point 2): a wrong code points at the code box, anything else needs the internet. */
 const mpNote = (): string => !S.note ? `<p class="note" aria-live="polite"></p>` : S.note === t("wrong_code")
   ? noticeHtml(t, { level: "error", text: S.note, field: "codeIn", how: t("fd_type_again") }) : noticeHtml(t, { level: "error", text: S.note, how: t("fd_go_online") });
-function newSale(): void { S.cart.clear(); S.current = null; S.input = ""; S.note = ""; PART.shut(); S.saleNote = ""; S.customer = ""; S.parts = []; S.receiptWay = ""; S.tab = "sell"; S.view = "main"; draw(); }
+function newSale(): void { S.cart.clear(); S.current = null; S.input = ""; S.note = ""; PART.shut(); S.saleNote = ""; S.customer = ""; S.parts = []; S.receiptWay = ""; S.tab = AT_TABLE ? "tables" : "sell"; S.view = "main"; if (AT_TABLE && TABLES.now()) toTable(); AT_TABLE = false; draw(); }
 const lastPayment = (): PaymentPayload | undefined => S.current?.payments[S.current.payments.length - 1];
 /** Ask the owner: one tap. Approving carries out the act as the owner confirmed it; the line clears for everyone with "Done by". */
 function answerRequest(id: string, ans: "approve" | "deny"): void {
@@ -1043,7 +1055,7 @@ function sell(): string {
     case "pay":
       return `${topBar(t("charge"), "view:basket")}<div class="body">${due(tot)}<p class="info">${esc(t("how_pay"))}</p>
         ${PAY_WAYS.map((w) => { const ok = wayOk(w.id), off = w.online && !online(); return `<button class="method${ok ? "" : " off"}" data-act="way:${w.id}" data-item="${w.id}">${icon(w.id === "cash" ? "ui-receipt" : w.id === "credit" ? "ui-user" : w.id === "qr" || w.id === "pay_link" ? "ui-qr" : w.id === "bank_transfer" ? "ui-pay-bank" : w.id === "mobile_money" ? "ui-pay-mobile-money" : "ui-pay-card")}<span>${esc(t("way_" + w.id))}</span>${!ok ? `<em>${esc(t("coming_soon"))}</em>` : off ? `<em>${esc(t("st_queued"))}</em>` : w.online ? `<em>${esc(t("sandbox"))}</em>` : ""}${icon("ui-chevron-right", "ic fwd")}</button>`; }).join("")}
-        <button class="method" data-act="view:split" data-item="split">${icon("ui-grid")}<span>${esc(t("way_split"))}</span>${icon("ui-chevron-right", "ic fwd")}</button>
+        ${AT_TABLE ? "" : `<button class="method" data-act="view:split" data-item="split">${icon("ui-grid")}<span>${esc(t("way_split"))}</span>${icon("ui-chevron-right", "ic fwd")}</button>`}
         <p class="info" data-item="proof_warning">${icon("ui-warning")}<span>${esc(t("proof_warning"))}</span></p></div>`;
     case "cash": {
       const given = Number(S.input || "0"), enough = given >= tot;
@@ -1968,16 +1980,10 @@ function customersTab(): string {
 
 // ---- restaurant (41 E, 44 I N1: Home, Tables, Kitchen, Chats, Business) -------------------------------------------------
 function tablesTab(): string {
-  const lim = restaurantLimits(ent()), open = S.tables.filter((x) => x.open).length;
-  return `${topBar(t("tab_tables"))}<div class="body"><button class="big" data-act="opentable" ${mayOpenTable(lim, open) ? "" : "disabled"}>${icon("ui-plus")}<span>${esc(t("open_table"))}</span></button>
-    <div class="grid">${S.tables.map((x) => `<button class="tile${x.open ? " on" : ""}" data-act="tablesend:${x.id}" ${x.open ? "" : "disabled"}><span class="nm">${esc(t("table", { label: x.label }))}</span><span class="pr">${esc(t(x.open ? "open" : "closed"))}</span>${x.lines.filter((l) => !l.ready).length ? `<span class="qty">${x.lines.filter((l) => !l.ready).length}</span>` : ""}</button>`).join("") || `<p class="info">${esc(t("no_tables"))}</p>`}</div>
-    <p class="sub">${esc(lim.tables === null ? "" : `${open}/${lim.tables} · `)}${esc(t(kitchenOutput(lim) === "screen" ? "kitchen_screen" : "printed_tickets"))}</p>
-    ${S.tables.filter((x) => x.open && x.lines.length && x.lines.every((l) => l.ready)).map((x) => `<button class="ghost inline" data-act="closetable:${x.id}">${esc(t("close_table"))} · ${esc(t("table", { label: x.label }))}</button>`).join("")}${flash()}</div>`;
+  const lim = restaurantLimits(ent()); if (PART.view) return `${topBar(t("tab_tables"))}<div class="body">${PART.html()}</div>`;
+  return `${topBar(t("tab_tables"))}<div class="body">${TABLES.html()}${TABLES.view ? "" : `<p class="sub">${esc(t(kitchenOutput(lim) === "screen" ? "kitchen_screen" : "printed_tickets"))}</p>`}${flash()}</div>`;
 }
-function kitchenTab(): string {
-  const q = S.tables.flatMap((x) => x.lines.filter((l) => !l.ready).map((l) => ({ x, l })));
-  return `${topBar(t("tab_kitchen"))}<div class="body"><ul class="list card">${q.map(({ x, l }) => `<li><div class="rowbtn static"><span class="main"><span class="nm">${esc(t("table", { label: x.label }))} · ${esc(item(l.product)?.name ?? "")}</span><span class="sub">${esc(clock(l.at))}</span></span><button class="ghost small" data-act="ready:${x.id}:${l.no}">${esc(t("ready"))}</button></div></li>`).join("") || `<li><p class="info">${esc(t("all_ready"))}</p></li>`}</ul></div>`;
-}
+function kitchenTab(): string { return `${topBar(t("tab_kitchen"))}<div class="body">${TABLES.kitchenHtml()}</div>`; }
 
 // ---- sign-up, sign-in and Can't sign in? come from the shared part ts/src/waysview.ts (section 4C points 3 and 5) -----------
 let WY_SEED = 20261126;
@@ -2197,7 +2203,10 @@ let LAST_PLACE = "";
 /** What the page's message says; a new message is always brought into view, so nobody misses that something was saved or went wrong. */
 const pageSays = (): string => document.querySelector(".of-phone .ebx")?.textContent ?? "";
 const placeKey = (): string => JSON.stringify([PLACE_KEYS.map((k) => S[k]), OFP, WKP]);
-function draw(): void { const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = deviceChoiceHtml(DM, t);   /* how this device is used (owner, 2026-11-26) */ const at = scroller().scrollTop, here = placeKey(), said = pageSays(); drawScreen(); if (here === LAST_PLACE && at) { scroller().scrollTop = at; const n = pageSays(); if (n && n !== said) document.querySelector(".of-phone .ebx")?.scrollIntoView({ block: "center" }); } LAST_PLACE = here; chatToEnd(document); KW.after($("#app")); wireFields($("#app"), fieldCtx()); wireNotices($("#app")); TRAIL?.seen(); }
+function draw(): void {
+  if (AT_TABLE && !PART.view) { if (S.tab !== "sell") { AT_TABLE = false; if (TABLES.busy()) { TABLES.drop(); PART.took(); } } else if (!["pay", "cash", "momo", "credit", "waiting", "receipt", "done"].includes(S.view)) toTable(); }   // the payment of a table's bill was left
+  if (!AT_TABLE && S.tab !== "tables" && TABLES.view) TABLES.shut();
+  const dv = document.getElementById("cDevice"); if (dv) dv.innerHTML = deviceChoiceHtml(DM, t);   /* how this device is used (owner, 2026-11-26) */ const at = scroller().scrollTop, here = placeKey(), said = pageSays(); drawScreen(); if (here === LAST_PLACE && at) { scroller().scrollTop = at; const n = pageSays(); if (n && n !== said) document.querySelector(".of-phone .ebx")?.scrollIntoView({ block: "center" }); } LAST_PLACE = here; chatToEnd(document); KW.after($("#app")); wireFields($("#app"), fieldCtx()); wireNotices($("#app")); TRAIL?.seen(); }
 /** Back and Forward (NAVIGATION UPDATE 102): every place of the app has its address from the screen register; the shared
  *  history part watches after each draw, and Back (the phone's edge swipe, Alt with the Left arrow, the panel's Back) puts the
  *  earlier place back. Finished sales and sign-up leave no step to go back into; signing out or locking clears the trail. */
@@ -2224,8 +2233,8 @@ function startTrail(): void {
     popup: () => (S.sheet ? "sheet" : null),
     closePopup: () => { S.sheet = false; draw(); },
   }, { device: "phone", keys: true, guard: new LeaveGuard(HISTORY_RULES, () => document.getElementById("display"), (k) => t(k)) });
-  wireSystemBack($("#display"), () => { if (PART.back()) draw(); else TRAIL?.back(); });
-  document.getElementById("hBack")?.addEventListener("click", () => { if (PART.back()) draw(); else TRAIL?.back(); });
+  wireSystemBack($("#display"), () => { if (PART.back() || (S.tab === "tables" && TABLES.back())) draw(); else TRAIL?.back(); });
+  document.getElementById("hBack")?.addEventListener("click", () => { if (PART.back() || (S.tab === "tables" && TABLES.back())) draw(); else TRAIL?.back(); });
   document.getElementById("hFwd")?.addEventListener("click", () => TRAIL?.forward());
 }
 // Section 4C point 1: every phone field is the shared part (ts/src/fields.ts); its country starts on the device's country.
@@ -2303,6 +2312,7 @@ function act(a: string): void {
   if (S.screen === "app" && staffTill() && GATE.act(a)) return;
   const [k, v = ""] = a.split(/:(.*)/s);
   if (S.screen === "app" && staffTill() && GATE.limited && duressBlocks(k ?? "", v)) return;   // the quiet duress view only sells for cash
+  if (TABLES.act(a)) { if (S.tab === "tables") { const x = TABLES.said(); if (x) { toast(x); return; } } draw(); return; }
   if (PART.act(a)) { if (PART.goesOn()) S.view = "pay"; else if (["main", "basket"].includes(S.view) && !S.cart.lines().length) S.view = "main"; const x = PART.said(); if (x) toast(x); else draw(); return; }   // the shared selling part
   if (hardwareAct(HWL, HWS, a, S.role)) { draw(); return; }        // the Hardware page (DRIVER UPDATE D26)
   if (a.startsWith("adp:") && a !== "adp:support" && adp().act(a, t, adpMoney, S.lang)) { draw(); return; }
@@ -2499,11 +2509,6 @@ function act(a: string): void {
       // without a till
       case "newinvoice": { const c = CUSTOMERS[S.invoices.length % CUSTOMERS.length] as Customer; S.invoices.unshift({ id: publicId("INV"), number: `A-${String(S.invoices.length + 1).padStart(4, "0")}`, customer: c.name, amount: 25_000, state: online() ? "sent" : "queued" }); toast(t("invoice_created")); return; }
       case "paidcredit": { const c = cust(v); if (c && c.owes) { emit("CustomerCreditPaid", { payment_id: newId(), credit_id: newId(), amount: c.owes, currency: pack().currency, method: "cash" }); c.owes = 0; toast(t("saved")); } return; }
-      // restaurant
-      case "opentable": { const id = newId(), label = String(S.tables.length + 1); S.tables.push({ id, label, open: true, lines: [] }); emit("TableOpened", { table_id: id, table_label: label, covers: 2 }); draw(); return; }
-      case "tablesend": { const x = S.tables.find((y) => y.id === v); const p = CATALOG[S.tables.length % CATALOG.length]; if (x && p) { const oid = newId(), no = x.lines.length + 1; x.lines.push({ order: oid, no, product: p.id, ready: false, at: Date.now() }); emit("OrderSentToKitchen", { order_id: oid, table_id: x.id, lines: [{ line_no: no, product_id: p.id, quantity_milli: 1000 }] }); toast(t("sent_to_kitchen")); } return; }
-      case "ready": { const [tid, no] = v.split(":"); const x = S.tables.find((y) => y.id === tid); const l = x?.lines.find((y) => y.no === Number(no)); if (l) { l.ready = true; emit("KitchenItemReady", { order_id: l.order, line_no: l.no }); } draw(); return; }
-      case "closetable": { const x = S.tables.find((y) => y.id === v); if (x) { x.open = false; emit("TableClosed", { table_id: x.id }); } draw(); return; }
     }
   } catch (e) { S.note = e instanceof PosError ? e.reason : String(e); draw(); }
 }
