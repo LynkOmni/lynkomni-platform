@@ -2662,15 +2662,15 @@
      "id": "own_word_alerts",
      "leader": "Rules set up by an installer, and alerts described in words",
      "lynkomni": "Alerts in the owner's own words and alerts that join two or more things, tried on last week's video before they are switched on",
-     "built": false,
-     "build_in": "9"
+     "built": true,
+     "where": "ts/src/camownlive.ts, ts/src/camcasedesk.ts (CTV-24)"
     },
     {
      "id": "learns_site",
      "leader": "Tuning by an installer",
      "lynkomni": "One tap on Wrong alarm teaches that site only",
-     "built": false,
-     "build_in": "9"
+     "built": true,
+     "where": "ts/src/camalarmlive.ts (CTV-25)"
     },
     {
      "id": "search_words",
@@ -2683,15 +2683,15 @@
      "id": "live_journey",
      "leader": "Following a person or a vehicle across cameras",
      "lynkomni": "New sightings join one timeline by themselves with doors, gates and till sales, never by face",
-     "built": false,
-     "build_in": "9"
+     "built": true,
+     "where": "ts/src/camcaselive.ts (CTV-27)"
     },
     {
      "id": "case_desk",
      "leader": "Case management and shared evidence",
      "lynkomni": "Search, clips, notes and the evidence pack in one case, with a drafted story whose every sentence opens its clip and that a person signs",
-     "built": false,
-     "build_in": "9"
+     "built": true,
+     "where": "ts/src/camcaselive.ts, ts/src/camcasedesk.ts (CTV-28, CTV-29)"
     },
     {
      "id": "signed_video",
@@ -2711,8 +2711,8 @@
      "id": "site_keys",
      "leader": "Encryption with keys the customer may hold",
      "lynkomni": "Video locked before it leaves the site with keys only the site holds, and a recovery key for the owner",
-     "built": false,
-     "build_in": "9"
+     "built": true,
+     "where": "core/camera_keys.py, services/camera_cloud.py, ts/src/camcode.ts"
     },
     {
      "id": "blur_first",
@@ -2757,7 +2757,13 @@
     "CTV-17",
     "CTV-18",
     "CTV-19",
-    "CTV-20"
+    "CTV-20",
+    "CTV-24",
+    "CTV-25",
+    "CTV-26",
+    "CTV-27",
+    "CTV-28",
+    "CTV-29"
    ],
    "status": "building",
    "compared": "2026-12-25"

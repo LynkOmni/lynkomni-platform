@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-05nr4TrqZEIUzgYrZkPjPg4iR/Zm597HfSDRLLkcaRk='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-2myss+YDY3nmQp85ghYhJUXjHHNNqS1jIHWNvw3RiPw='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkCCTV Phone on LynkMobile</title>
 <meta name="description" content="Interactive emulator of LynkCCTV on a phone: sign in with your own PIN, see what needs somebody now, press the panic button, open a camera live or earlier, speak through it, sound its siren or switch on its lights, find a moment and keep it. The owner sees every site; a guard sees the cameras they may see.">
@@ -11565,7 +11565,7 @@ function camCaseDesk(h) {
             return f.text;
         const s = seen(f.seen), cam = f.camera ? h.cam(f.camera) : "";
         if (f.kind === "seen")
-            return t("cv_j_first", { camera: cam }) + (s ? ` · ${[h.what(s), h.colour(s)].filter(Boolean).join(", ")}` : "");
+            return t("cv_j_first", { camera: cam }) + (s ? ` · ${[h.what(s), h.colour(s)].filter(Boolean).join(" · ")}` : "");
         if (f.kind === "went")
             return t("cv_j_went", { from: h.cam(f.from), to: cam });
         if (f.kind === "alarm")
@@ -11701,7 +11701,7 @@ function camCaseDesk(h) {
         return true;
     }
     function follow(id) { const s = seen(id); if (!s)
-        return false; const C = h.W().watch.a.c, r = h.W().cases.start({ site: C.camera(s.camera).site, title: [h.what(s), h.colour(s), h.clock(s.from)].filter(Boolean).join(", "), seen: id }, me()); if (r.ok)
+        return false; const C = h.W().watch.a.c, r = h.W().cases.start({ site: C.camera(s.camera).site, title: [h.what(s), h.colour(s), h.clock(s.from)].filter(Boolean).join(" · "), seen: id }, me()); if (r.ok)
         h.open(r.id); return r.ok; }
     function stage(k, site) {
         const { cases: Q, own: O, watch: W } = h.W(), s = W.seen.find((x) => x.kind === "person"), yes = () => { for (let i = 0; i < 3; i++) {

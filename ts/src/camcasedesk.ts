@@ -29,7 +29,7 @@ export function camCaseDesk(h: CamCaseHost) {
   /** One fact as a sentence. */
   function says(f: CsFact): string {
     if (f.kind === "note") return f.text; const s = seen(f.seen), cam = f.camera ? h.cam(f.camera) : "";
-    if (f.kind === "seen") return t("cv_j_first", { camera: cam }) + (s ? ` · ${[h.what(s), h.colour(s)].filter(Boolean).join(", ")}` : ""); if (f.kind === "went") return t("cv_j_went", { from: h.cam(f.from!), to: cam });
+    if (f.kind === "seen") return t("cv_j_first", { camera: cam }) + (s ? ` · ${[h.what(s), h.colour(s)].filter(Boolean).join(" · ")}` : ""); if (f.kind === "went") return t("cv_j_went", { from: h.cam(f.from!), to: cam });
     if (f.kind === "alarm") return t("cv_b_alarm", { text: cam }); return `${t(f.kind === "sale" ? "cv_j_sale" : f.kind === "gate" ? "cv_j_gate" : "cv_j_door")} · ${cam} · ${f.ref}`;
   }
   const tile = (s: CwSeen, extra: string): string => `<div class="cv-hit"><button type="button" class="cv-tile" data-act="show:${s.id}">${h.picture(s)}</button><div><strong>${esc(h.what(s))}</strong><span class="sub">${facts(h.cam(s.camera), h.when(s.from), h.colour(s))}</span>${extra}</div></div>`;
@@ -95,7 +95,7 @@ export function camCaseDesk(h: CamCaseHost) {
     return true;
   }
   /** Follow a sighting: a case of its own begins with it. */
-  function follow(id: string): boolean { const s = seen(id); if (!s) return false; const C = h.W().watch.a.c, r = h.W().cases.start({ site: C.camera(s.camera)!.site, title: [h.what(s), h.colour(s), h.clock(s.from)].filter(Boolean).join(", "), seen: id }, me()); if (r.ok) h.open(r.id!); return r.ok; }
+  function follow(id: string): boolean { const s = seen(id); if (!s) return false; const C = h.W().watch.a.c, r = h.W().cases.start({ site: C.camera(s.camera)!.site, title: [h.what(s), h.colour(s), h.clock(s.from)].filter(Boolean).join(" · "), seen: id }, me()); if (r.ok) h.open(r.id!); return r.ok; }
   /** Puts the desk in a state to look at, on the sample (the panel beside every LynkCCTV screen). */
   function stage(k: string, site: string): void {
     const { cases: Q, own: O, watch: W } = h.W(), s = W.seen.find((x) => x.kind === "person")!, yes = (): void => { for (let i = 0; i < 3; i++) { const o = Q.offers(h.at(), me())[0]; if (o) Q.answer(h.at(), o.id, true, me()); } };

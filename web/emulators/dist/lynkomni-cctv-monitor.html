@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-NXDgeQMwmN4oxbXXVcNbKI2RwJNNxgJbgK+K+bTS58U='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Awf/JgTyDOwMqWvSkNOZZb6J6od/38tluuDTi6gK4ZA=' 'sha256-T5OiB5ZG4kFpB2er4C0weopP+ySA/+0MAtTwrnqjeR4='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LynkCCTV Monitoring Desk on LynkPC</title>
 <meta name="description" content="Interactive emulator of the LynkCCTV monitoring desk of a security company: sign in with your own PIN, see the alarms of every client that opened cameras to you, take one, look at the video first, call the client's people in their order, send your guard where the client agreed, and close it with what it was. A client can read every look.">
@@ -12579,7 +12579,7 @@ const DSH = panelShell({
     account: () => sampleAccount(t, GATE.role() || "guard", ["guard", "manager"], t("sample_shop"), S.dark ? "dark" : "light", DATA.i18n[S.lang]?.native ?? S.lang, C.pack().sample ? t("sample_country") : C.pack().name),
     run: (a) => { act(a); }, redraw: () => draw(),
 });
-const tabsHtml = () => `<div class="tabs" role="tablist" data-order="fixed" data-why="most_used">${MON_VIEWS.map((v) => `<button type="button" role="tab" aria-selected="${S.view === v}" data-act="view:${v}">${esc(t(MON_WORD[v]))}</button>`).join("")}</div>`;
+const tabsHtml = () => `<div class="tabs" role="tablist" data-order="fixed" data-why="most_used">${MON_VIEWS.map((v) => `<button type="button" role="tab" aria-selected="${S.view === v || (v === "now" && S.view === "case")}" data-act="view:${v}">${esc(t(MON_WORD[v]))}</button>`).join("")}</div>`;
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "cctv.monitoring_desk", "Monitoring desk", { short_side: 768, touch: true, speaker: true }, "android"), (type, payload, origin) => { LOG.emit(type, payload, origin); });
 KIT.role = () => GATE.role() || null; // PERMISSIONS UPDATE: only the owner or a manager changes this device's access
 const KW = wireKit(KIT, { t, icon: (id) => icon(id), online: () => S.online, redraw: () => draw() });
@@ -12631,11 +12631,8 @@ function body() {
     if (GATE.limited)
         return `${tabsHtml()}<p class="sub">${esc(t("ga_none"))}</p>`; // the quiet view under duress: no cameras and no alerts
     const done = F.done ? noticeHtml(t, { level: "success", text: F.done }) : "";
-    if (S.view === "case" && !M.cases.some((c) => c.id === S.camera && !c.done && c.by === me())) {
-        S.view = "now";
-        S.camera = "";
-    }
-    return S.view === "case" ? caseView() : `${tabsHtml()}${done}${S.view === "clients" ? clientsView() : nowView()}`;
+    const mine = M.cases.some((c) => c.id === S.camera && !c.done && c.by === me()); // Back to a case that is over, or somebody else's now: the list
+    return S.view === "case" && mine ? caseView() : `${tabsHtml()}${done}${S.view === "clients" ? clientsView() : nowView()}`;
 }
 function act(a) {
     const [k = "", v = "", x = ""] = a.split(":");

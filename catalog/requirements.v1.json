@@ -14508,6 +14508,84 @@
    "report": "ts/test/johnny_ctv.test.ts; project doc claude/lynkomni-lynkcctv-tasks.md"
   },
   {
+   "id": "CTV-24",
+   "title": "An alert in the owner's own words",
+   "does": "An owner writes an alert in Kinyarwanda, tries it on last week, sees that a car calls every day, and changes it to a van before switching it on",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "Seven calls in seven days for the first words, two for the right ones, and nothing calls before it was tried",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ctv_more.test.ts"
+  },
+  {
+   "id": "CTV-25",
+   "title": "Forty wrong alarms a week",
+   "does": "A flag in the wind looks like a person 40 times a week; the owner closes the wrong alarms and the site learns",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "Three calls in the first week, none in the next, and a real person in that corner still calls",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ctv_more.test.ts"
+  },
+  {
+   "id": "CTV-26",
+   "title": "A white van, not a taxi, after 20:00",
+   "does": "Somebody searches 64 cameras and 30 days in their own words, without internet",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "Only what fits every word is shown, and what a camera cannot tell is said",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/camask.test.ts"
+  },
+  {
+   "id": "CTV-27",
+   "title": "A lost child in a market",
+   "does": "A guard follows a child in a red coat from camera to camera while it is going on, by clothing and time",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "Another colour is never offered, each step is a person's yes, and no face is matched",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ctv_more.test.ts"
+  },
+  {
+   "id": "CTV-28",
+   "title": "A theft across tills, a gate and six cameras",
+   "does": "A manager starts in the middle of a theft and builds one case with the sale, the gate, a note and every video",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "One case in ten minutes with six cameras, and a pack that nobody changed",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ctv_more.test.ts"
+  },
+  {
+   "id": "CTV-29",
+   "title": "A story with one wrong sentence",
+   "does": "A manager checks a drafted story against its moments and finds the sentence that is wrong",
+   "products": [
+    "lynkcctv"
+   ],
+   "passes": "It cannot be signed before every sentence is checked, nor alone, and a later change shows",
+   "step": 10,
+   "proves": [],
+   "status": "passed",
+   "report": "ts/test/johnny_ctv_more.test.ts"
+  },
+  {
    "id": "EXC-01",
    "title": "A trader sees one full price and exactly what it is made of",
    "does": "A trader sees one full price and exactly what it is made of",

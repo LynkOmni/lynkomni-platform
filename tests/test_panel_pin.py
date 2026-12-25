@@ -51,7 +51,7 @@ DEVICES = {
 # Buttons that only lock, pick a person or ask for the duress PIN; a manager's approval pad is its own screen.
 NOT_A_SCREEN = {"locked", "lock_screen", "pick_staff", "duress", "approve_second", "locked_emergency"}
 # On the kitchen screen's Free plan the orders print on paper and nobody uses the screen, so there is nothing to sign in to.
-NO_SCREEN_IN_USE = {("kitchen-screen", "printed")}
+NO_SCREEN_IN_USE = {("kitchen-screen", "printed"), ("cctv-camera", "filming_locked"), ("cctv-camera", "dark_screen")}   # the phone camera locks itself, or goes dark, while it films
 PAD = '[data-act^="pin:"], [data-act="d1"]'
 
 

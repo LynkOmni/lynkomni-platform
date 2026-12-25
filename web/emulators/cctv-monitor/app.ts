@@ -120,7 +120,7 @@ const DSH = panelShell({
   run: (a) => { act(a); }, redraw: () => draw(),
 });
 
-const tabsHtml = (): string => `<div class="tabs" role="tablist" data-order="fixed" data-why="most_used">${MON_VIEWS.map((v) => `<button type="button" role="tab" aria-selected="${S.view === v}" data-act="view:${v}">${esc(t(MON_WORD[v]))}</button>`).join("")}</div>`;
+const tabsHtml = (): string => `<div class="tabs" role="tablist" data-order="fixed" data-why="most_used">${MON_VIEWS.map((v) => `<button type="button" role="tab" aria-selected="${S.view === v || (v === "now" && S.view === "case")}" data-act="view:${v}">${esc(t(MON_WORD[v]))}</button>`).join("")}</div>`;
 /** The device side of the Emulator Panel (ts/src/emkit.ts, build section 3A). */
 const KIT = new EmKit(EMULATOR_REGISTER, kitFor(EMULATOR_REGISTER, "cctv.monitoring_desk", "Monitoring desk", { short_side: 768, touch: true, speaker: true }, "android"), (type, payload, origin) => { LOG.emit(type, payload, origin); });
 KIT.role = () => GATE.role() || null;   // PERMISSIONS UPDATE: only the owner or a manager changes this device's access
@@ -153,8 +153,8 @@ function drawScreen(): void {
 function body(): string {
   if (GATE.limited) return `${tabsHtml()}<p class="sub">${esc(t("ga_none"))}</p>`;            // the quiet view under duress: no cameras and no alerts
   const done = F.done ? noticeHtml(t, { level: "success", text: F.done }) : "";
-  if (S.view === "case" && !M.cases.some((c) => c.id === S.camera && !c.done && c.by === me())) { S.view = "now"; S.camera = ""; }
-  return S.view === "case" ? caseView() : `${tabsHtml()}${done}${S.view === "clients" ? clientsView() : nowView()}`;
+  const mine = M.cases.some((c) => c.id === S.camera && !c.done && c.by === me());   // Back to a case that is over, or somebody else's now: the list
+  return S.view === "case" && mine ? caseView() : `${tabsHtml()}${done}${S.view === "clients" ? clientsView() : nowView()}`;
 }
 function act(a: string): void {
   const [k = "", v = "", x = ""] = a.split(":");
