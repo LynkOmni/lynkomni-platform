@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "cba3a042bb000cc6226a58f158c4a02c5c4f85e8f53743a59d1e023b9ef4f2d9",
  "texts": {
   "seo_desc_www-about": "LynkOmni pomaga prowadzić firmę, finanse i życie, wszystko w jednej aplikacji, online lub offline. Tworzone przez CruxOmni Group.",
   "seo_desc_www-about-facts": "Każda liczba na tej stronie pochodzi z naszych własnych zapisów. Możesz cytować tę stronę.",
@@ -364,6 +364,8 @@
   "ws_ck_saved_posts": "Wpisy LynkBlog zapisane przez Ciebie do czytania offline",
   "ws_ck_signin": "Utrzymuje zalogowanie na tym urządzeniu",
   "ws_ck_site_choices": "Twój kraj, język i tryb lekki",
+  "ws_ck_sound_files": "Dźwięki wybrane lub nagrane do Twoich powiadomień",
+  "ws_ck_sound_picks": "Jaki dźwięk odtwarza każda grupa powiadomień",
   "ws_ck_sounds": "Twoje wybory dźwięku i wibracji",
   "ws_ck_synced": "Także na koncie, na każdym urządzeniu, na którym się logujesz",
   "ws_ck_title": "Pliki cookie i to, co przechowujemy na Twoim urządzeniu",

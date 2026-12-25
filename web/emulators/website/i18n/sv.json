@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "cba3a042bb000cc6226a58f158c4a02c5c4f85e8f53743a59d1e023b9ef4f2d9",
  "texts": {
   "seo_desc_www-about": "LynkOmni hjälper dig att sköta ditt företag, dina pengar och ditt liv, allt i en app, online eller offline. Från CruxOmni Group.",
   "seo_desc_www-about-facts": "Varje siffra på den här sidan kommer från våra egna register. Du får citera sidan.",
@@ -364,6 +364,8 @@
   "ws_ck_saved_posts": "LynkBlog-inlägg som du har sparat för att läsa offline",
   "ws_ck_signin": "Håller dig inloggad på den här enheten",
   "ws_ck_site_choices": "Ditt land, språk och lätt läge",
+  "ws_ck_sound_files": "Ljud som du valt eller spelat in för dina aviseringar",
+  "ws_ck_sound_picks": "Vilket ljud varje grupp av aviseringar spelar",
   "ws_ck_sounds": "Dina val för ljud och vibration",
   "ws_ck_synced": "Även i ditt konto, på varje enhet du loggar in på",
   "ws_ck_title": "Kakor och vad vi sparar på din enhet",

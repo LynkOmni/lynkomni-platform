@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "f26247641fca147e6b9eca0b02a588d50458277aded37fd83bfbc8cf438e7da1",
+ "source_sha256": "cba3a042bb000cc6226a58f158c4a02c5c4f85e8f53743a59d1e023b9ef4f2d9",
  "texts": {
   "seo_desc_www-about": "LynkOmni 幫您用一個應用管理生意、資金和生活，無論線上還是離線。由 CruxOmni Group 打造。",
   "seo_desc_www-about-facts": "本頁的每個數字都來自我們自己的記錄。您可以引用本頁。",
@@ -364,6 +364,8 @@
   "ws_ck_saved_posts": "您為離線閱讀而儲存的 LynkBlog 文章",
   "ws_ck_signin": "讓你在這台裝置上保持登入",
   "ws_ck_site_choices": "您的國家、語言和輕量模式",
+  "ws_ck_sound_files": "您為通知選擇或錄製的聲音",
+  "ws_ck_sound_picks": "每組通知播放哪個聲音",
   "ws_ck_sounds": "你的聲音和震動選擇",
   "ws_ck_synced": "也在你的帳戶中，在你登入的每台裝置上",
   "ws_ck_title": "Cookie 以及我們在你裝置上保存的內容",
