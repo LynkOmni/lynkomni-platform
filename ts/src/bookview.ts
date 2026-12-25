@@ -14,7 +14,7 @@ import { LiveHotel } from "./hotellive.js";
 import { HM_PAGES, HomePages } from "./homeview.js";
 import { LiveHomes } from "./homelive.js";
 import { CB_PAGES, CabPages } from "./cabview.js";
-import { SV_PAGES, ShowPages } from "./showview.js";
+import { SHOWDESK_PAGES, ShowPages } from "./showview.js";
 import { CV_PAGES, CarPages } from "./carview.js";
 import { LN_PAGES, LinePages } from "./lineview.js";
 import { LiveLine } from "./linelive.js";
@@ -24,7 +24,7 @@ import { sha256, shaHex, shaUtf8 } from "./sha256.js";
 
 type Bf = (k: string, v?: Record<string, string | number>) => string;
 export interface BoCtx { t: Bf; icon: (id: string) => string; today: string; /** The time zone of the business's own country. */ zone: () => string; currency: () => string; money: (minor: number, currency: string) => string; minor: (typed: string, currency: string) => number | null; /** The smaller parts of one unit of a currency. */ unit: (currency: string) => number }
-export const BO_PAGES = ["bk_day", "bk_calendar", "bk_waiting", ...HO_PAGES, ...HM_PAGES, ...LN_PAGES, ...CV_PAGES, ...CB_PAGES, ...SV_PAGES, "bk_prices", "bk_passes", "bk_reviews", "bk_setup"] as const;
+export const BO_PAGES = ["bk_day", "bk_calendar", "bk_waiting", ...HO_PAGES, ...HM_PAGES, ...LN_PAGES, ...CV_PAGES, ...CB_PAGES, ...SHOWDESK_PAGES, "bk_prices", "bk_passes", "bk_reviews", "bk_setup"] as const;
 const boEsc = (s: unknown): string => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const BO_STAFF = [{ id: "grace", role: "owner", word: "of_sample_staff_1", role_word: "of_role_owner" }, { id: "eric", role: "manager", word: "of_sample_staff_2", role_word: "of_role_manager" }] as const;
 const BO_WHY: Record<string, string> = { too_much: "bo_why_number", parts: "bo_why_number", changed: "sd_why_state", full: "bo_why_full", past: "bo_why_past", guests: "bo_why_guests", not_whole: "bo_why_number", rules: "bo_why_number", share: "bo_why_number", times: "bo_why_number", limit: "bo_why_number", fits: "bo_why_number", name: "bo_why_name", customer: "bo_why_name", units: "bo_why_units", no_service: "bo_why_service", time: "bo_why_time", nights: "bo_why_time", hours: "bo_why_hours", season: "bo_why_time",
@@ -108,8 +108,8 @@ export class BookView {
 
   // ---- pages -------------------------------------------------------------------------------------------------------------------
   draw(page: string): string {
-    if (!this.B.services.length && page !== "bk_setup" && page !== "bk_homes" && !([...LN_PAGES, ...CV_PAGES, ...CB_PAGES, ...SV_PAGES] as readonly string[]).includes(page)) return `${this.top(page)}<div class="of-empty"><p>${boEsc(this.t("sd_none"))}</p><p class="note">${boEsc(this.t("bo_first"))}</p>${this.acts(this.btn("sample", "so_load_sample", "primary"))}</div>`;
-    return page === "bk_day" ? this.dayPage() : page === "bk_calendar" ? this.calendarPage() : page === "bk_waiting" ? this.waitingPage() : page === "bk_prices" ? this.pricesPage() : page === "bk_passes" ? this.passesPage() : page === "bk_reviews" ? this.reviewsPage() : page === "bk_setup" ? this.setupPage() : (HO_PAGES as readonly string[]).includes(page) ? this.hp.draw(page) : (HM_PAGES as readonly string[]).includes(page) ? this.mp.draw(page) : (LN_PAGES as readonly string[]).includes(page) ? this.lp.draw(page) : (CV_PAGES as readonly string[]).includes(page) ? this.cv.draw(page) : (CB_PAGES as readonly string[]).includes(page) ? this.cb.draw(page) : (SV_PAGES as readonly string[]).includes(page) ? this.sv.draw(page) : "";
+    if (!this.B.services.length && page !== "bk_setup" && page !== "bk_homes" && !([...LN_PAGES, ...CV_PAGES, ...CB_PAGES, ...SHOWDESK_PAGES] as readonly string[]).includes(page)) return `${this.top(page)}<div class="of-empty"><p>${boEsc(this.t("sd_none"))}</p><p class="note">${boEsc(this.t("bo_first"))}</p>${this.acts(this.btn("sample", "so_load_sample", "primary"))}</div>`;
+    return page === "bk_day" ? this.dayPage() : page === "bk_calendar" ? this.calendarPage() : page === "bk_waiting" ? this.waitingPage() : page === "bk_prices" ? this.pricesPage() : page === "bk_passes" ? this.passesPage() : page === "bk_reviews" ? this.reviewsPage() : page === "bk_setup" ? this.setupPage() : (HO_PAGES as readonly string[]).includes(page) ? this.hp.draw(page) : (HM_PAGES as readonly string[]).includes(page) ? this.mp.draw(page) : (LN_PAGES as readonly string[]).includes(page) ? this.lp.draw(page) : (CV_PAGES as readonly string[]).includes(page) ? this.cv.draw(page) : (CB_PAGES as readonly string[]).includes(page) ? this.cb.draw(page) : (SHOWDESK_PAGES as readonly string[]).includes(page) ? this.sv.draw(page) : "";
   }
   private dayBar(step: number): string {
     return `<div class="acl-form">${this.field("day", "of_col_date", this.day)}</div>${this.acts(this.btn("go", "bo_show", "primary"), this.btn(`move:${-step}`, "bo_before"), this.btn("move:0", "bo_today"), this.btn(`move:${step}`, "bo_after"))}`;

@@ -12,7 +12,7 @@ import { EvGates, EvHall, LiveEvents } from "./eventlive.js";
 import type { EvEvent, EvSection } from "./eventlive.js";
 import { SHOWS } from "./shows.generated.js";
 
-export const SV_PAGES = ["bk_events", "bk_gates", "bk_films", "bk_showmoney"] as const;
+export const SHOWDESK_PAGES = ["bk_events", "bk_gates", "bk_films", "bk_showmoney"] as const;
 const svEsc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!), svInt = (s: string | undefined): number => (/^\d{1,7}$/.test((s ?? "").trim()) ? Number(s) : NaN), svTime = (s: string | undefined): number => { const m = /^(\d{1,2}):(\d\d)$/.exec((s ?? "").trim()); return m && Number(m[1]) <= 24 && Number(m[2]) < 60 ? Number(m[1]) * 60 + Number(m[2]) : NaN; };
 const SV_CROWD = { calm: "sh_c_calm", busy: "sh_c_busy", danger: "sh_c_danger" } as const;
 type SvGrids = "secs" | "screens" | "films";
