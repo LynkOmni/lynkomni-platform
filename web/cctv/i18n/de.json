@@ -460,7 +460,7 @@
   "cv_x_how": "Schreiben Sie, was Sie rufen soll. Sehen Sie zuerst, wie oft es in den letzten 7 Tagen gerufen hätte.",
   "cv_x_is_off": "Aus",
   "cv_x_is_on": "An",
-  "cv_x_label": "Rufe mich, wenn du siehst",
+  "cv_x_label": "Rufen Sie mich, wenn Sie sehen",
   "cv_x_learn": "Aus Fehlalarmen gelernt",
   "cv_x_learn_how": "LynkCCTV ist an diesen Stellen vorsichtiger. Eine klar erkannte Person löst weiter Alarm aus.",
   "cv_x_many": "Das sind viele Rufe. Genauere Worte rufen seltener.",

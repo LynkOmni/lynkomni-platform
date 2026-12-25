@@ -925,7 +925,6 @@
     "health-board": "A display screen showing which number goes to which room; nobody taps it.",
     "exchange-phone": "One page of the person's own money (lynkomni.com/exchange); its four tabs replace each other, every step has its own Cancel, and nothing about money stays behind for Back.",
     "gate-pass": "One page of the person's account (account.lynkomni.com/passes); its three tabs replace each other, so nothing is behind it but the browser's own Back.",
-    "gate-sign": "A display screen over a lane; nobody taps it.",
     "booking-arrivals-board": "A display screen showing what starts today; nobody taps it.",
     "order-board": "A display screen showing order numbers; nobody taps it."
    },
