@@ -641,12 +641,17 @@
   },
   {
    "id": "lynksupport",
-   "kind": "service",
-   "what": "LynkSupport, support cases (LOCASE-)",
+   "kind": "product",
    "places": [
     "account_menu",
+    "app_nav",
+    "footer",
     "help",
+    "launcher",
+    "pricing_page",
+    "product_page",
     "search",
+    "showcase",
     "sitemap",
     "website_header"
    ],
@@ -3451,7 +3456,7 @@
   {
    "id": "ads_advertiser_portal",
    "kind": "feature",
-   "what": "The advertiser's own portal, advert review and advertiser invoices",
+   "what": "The advertiser's own portal, ad review and advertiser invoices",
    "places": [
     "help",
     "search",

@@ -349,6 +349,13 @@
    "started",
    "closed"
   ],
+  "home_repair": [
+   "received",
+   "repair_given",
+   "repair_time_agreed",
+   "repair_done",
+   "completed"
+  ],
   "gate_pass": [
    "sent",
    "arrived",
@@ -384,6 +391,17 @@
    "ready",
    "handed_over",
    "cancelled"
+  ],
+  "pre_order": [
+   "waiting",
+   "arrived",
+   "collected",
+   "cancelled"
+  ],
+  "card_request": [
+   "sent_to_partner",
+   "issued",
+   "rejected"
   ]
  }
 }

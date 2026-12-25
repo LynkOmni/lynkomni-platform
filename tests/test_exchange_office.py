@@ -11,6 +11,7 @@ from unittest import mock
 from core import exchange as X
 from services import billing as B
 
+M = "0b8f2c34-5d6e-4f70-8a91-b2c3d4e5f607"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ON = {"state": "available", "message": None, "visual": None, "notify_me": False}
 
@@ -71,33 +72,33 @@ class Register(unittest.TestCase):
 class Office(unittest.TestCase):
     def setUp(self):
         from services.platform import Platform
-        self.p = Platform(); self.p.register("m1", "US"); self.x = self.p.exchange_office
+        self.p = Platform(); self.p.register(M, "US"); self.x = self.p.exchange_office
         self.practice_partner, self.x.partner = self.x.partner, SignedPartner()
 
     def balances(self):
         tb = {}
-        for e in self.p.c.store.of("m1", "journal.posted"):
+        for e in self.p.c.store.of(M, "journal.posted"):
             for acct, dr, cr in e["payload"]["lines"]:
                 tb[acct] = tb.get(acct, 0) + dr - cr
         return {k: v for k, v in tb.items() if v}
 
     def order(self, frm, to, amount, kind="convert", **kw):
         with mock.patch("providers.availability", return_value=ON):
-            q = self.x.quote("m1", frm, to, amount, kind=kind, **kw)
-        return q, self.x.place("m1", q["quote_id"], "owner")
+            q = self.x.quote(M, frm, to, amount, kind=kind, **kw)
+        return q, self.x.place(M, q["quote_id"], "owner")
 
     def test_coming_soon_where_no_partner_and_practice_everywhere(self):
         off = {"state": "coming_soon", "message": "Coming to your country soon.", "visual": "state-coming-soon", "notify_me": True}
         with mock.patch("providers.availability", return_value=off):
-            self.assertEqual(self.x.quote("m1", "USD", "EUR", 100000)["message"], "Coming to your country soon.")
+            self.assertEqual(self.x.quote(M, "USD", "EUR", 100000)["message"], "Coming to your country soon.")
         self.x.partner = self.practice_partner
-        q = self.x.quote("m1", "USD", "EUR", 100000, practice=True)
+        q = self.x.quote(M, "USD", "EUR", 100000, practice=True)
         self.assertTrue(q["practice"]); self.assertEqual(q["above_mid_bps"], 100, "the practice partner's 0.5% and LynkOmni's 0.5% on Free")
-        o = self.x.place("m1", q["quote_id"], "owner")
+        o = self.x.place(M, q["quote_id"], "owner")
         self.x.partner_paid(o["order_id"], "p0"); self.x.partner_settled(o["order_id"], q["to_amount"], "p0")
         self.assertEqual(self.balances(), {}, "practice never touches the books")
-        self.assertEqual([e["payload"]["practice"] for e in self.p.c.store.of("m1", "ExchangeOrderPlaced")], [True])
-        self.assertEqual(self.p.c.store.of("m1", "ExchangeSettled"), [], "practice never writes a money fact")
+        self.assertEqual([e["payload"]["practice"] for e in self.p.c.store.of(M, "ExchangeOrderPlaced")], [True])
+        self.assertEqual(self.p.c.store.of(M, "ExchangeSettled"), [], "practice never writes a money fact")
 
     def test_foreign_money_is_held_at_cost_and_gains_are_booked_on_the_way_back(self):
         q1, o1 = self.order("USD", "EUR", 100000)
@@ -106,61 +107,61 @@ class Office(unittest.TestCase):
         q2, o2 = self.order("EUR", "USD", q1["to_amount"])
         self.x.partner_paid(o2["order_id"], "p2"); self.x.partner_settled(o2["order_id"], 99000, "p2")
         self.assertEqual(self.balances(), {"1020": -1000, "6700": 1000}, "the round trip's cost is a rate loss")
-        rep = self.x.report("m1")
+        rep = self.x.report(M)
         self.assertEqual((rep["losses"], rep["pairs"]["USD-EUR"]["part"]), (1000, 500))
 
     def test_a_second_person_approves_large_orders(self):
-        self.p.billing.set_plan("m1", "lynkexchange", "plus")
-        self.x.set_approval("m1", 50000)
+        self.p.billing.set_plan(M, "lynkexchange", "plus")
+        self.x.set_approval(M, 50000)
         with mock.patch("providers.availability", return_value=ON):
-            q = self.x.quote("m1", "USD", "EUR", 100000)
+            q = self.x.quote(M, "USD", "EUR", 100000)
         with self.assertRaises(PermissionError):
-            self.x.place("m1", q["quote_id"], "owner", approver="owner")
-        self.assertEqual(self.x.place("m1", q["quote_id"], "owner", approver="manager")["state"], "placed")
+            self.x.place(M, q["quote_id"], "owner", approver="owner")
+        self.assertEqual(self.x.place(M, q["quote_id"], "owner", approver="manager")["state"], "placed")
 
     def test_an_expired_price_is_never_used(self):
         with mock.patch("providers.availability", return_value=ON):
-            q = self.x.quote("m1", "USD", "EUR", 100000)
+            q = self.x.quote(M, "USD", "EUR", 100000)
         self.x.now = lambda: 10 ** 12
         with self.assertRaises(ValueError):
-            self.x.place("m1", q["quote_id"], "owner")
+            self.x.place(M, q["quote_id"], "owner")
 
     def test_an_invoice_paid_from_abroad_and_a_bill_paid_abroad(self):
-        inv = self.p.invoicing.issue("m1", "cust-abroad", [{"name": "Design work", "qty_milli": 1000, "unit_minor": 50000}], included=True)
+        inv = self.p.invoicing.issue(M, "cust-abroad", [{"name": "Design work", "qty_milli": 1000, "unit_minor": 50000}], included=True)
         with mock.patch("providers.availability", return_value=ON):
-            q = self.x.invoice_from_abroad("m1", inv["id"], "EUR")
-        o = self.x.place("m1", q["quote_id"], "owner")
+            q = self.x.invoice_from_abroad(M, inv["id"], "EUR")
+        o = self.x.place(M, q["quote_id"], "owner")
         self.x.partner_paid(o["order_id"], "p3"); self.x.partner_settled(o["order_id"], 50000, "p3")
         self.assertEqual(self.p.invoicing.state(inv["id"]), "paid")
         self.x.partner_settled(o["order_id"], 50000, "p3")                              # a repeated answer never pays twice
         self.assertEqual(self.p.invoicing.inv[inv["id"]]["paid_minor"], 50000)
-        bid = self.p.books.record_bill("m1", "clerk", 30000)["bill"]
-        self.p.books.submit_bill("m1", bid)
+        bid = self.p.books.record_bill(M, "clerk", 30000)["bill"]
+        self.p.books.submit_bill(M, bid)
         if self.p.books.bills[bid]["state"] == "awaiting_approval":
-            self.p.books.approve_bill("m1", bid, "owner", "owner")
+            self.p.books.approve_bill(M, bid, "owner", "owner")
         with mock.patch("providers.availability", return_value=ON):
-            q = self.x.bill_abroad("m1", bid, "EUR")
-        o = self.x.place("m1", q["quote_id"], "owner")
+            q = self.x.bill_abroad(M, bid, "EUR")
+        o = self.x.place(M, q["quote_id"], "owner")
         self.x.partner_paid(o["order_id"], "p4"); self.x.partner_settled(o["order_id"], q["to_amount"], "p4")
         self.assertEqual(self.p.books.bills[bid]["paid"], 30000)
 
     def test_payees_live_in_lynkcrm_with_bank_details_only_in_the_vault(self):
-        rid = self.x.add_payee("m1", "owner", "Supplier GmbH", "DE89 3704 0044 0532 0130 00")
+        rid = self.x.add_payee(M, "owner", "Supplier GmbH", "DE89 3704 0044 0532 0130 00")
         self.assertEqual(self.p.crm.recs[rid]["kind"], "payee")
         stored = json.dumps([v for _, v in self.x.payees.items()]) + json.dumps(dict(self.p.crm.recs[rid]))
         self.assertNotIn("DE89", stored)
-        events = json.dumps([e["payload"] for e in self.p.c.store.since("m1")])
+        events = json.dumps([e["payload"] for e in self.p.c.store.since(M)])
         self.assertNotIn("DE89", events); self.assertNotIn("Supplier GmbH", events)
 
     def test_a_proof_of_exchange_anyone_can_check(self):
         q, o = self.order("USD", "EUR", 100000)
         with self.assertRaises(ValueError):
-            self.x.proof("m1", o["order_id"])
+            self.x.proof(M, o["order_id"])
         self.x.partner_paid(o["order_id"], "p5"); self.x.partner_settled(o["order_id"], q["to_amount"], "p5")
-        pr = self.x.proof("m1", o["order_id"])
+        pr = self.x.proof(M, o["order_id"])
         v = self.p.files.verify(pr["code"])
         self.assertEqual((v["ok"], v["issuer"], v["signers"]), (True, "lynkexchange", 0))
-        ev = self.p.c.store.of("m1", "ExchangeProofIssued")[0]["payload"]
+        ev = self.p.c.store.of(M, "ExchangeProofIssued")[0]["payload"]
         self.assertNotIn(pr["code"], json.dumps(ev))
 
     def test_a_refund_puts_the_cost_back(self):

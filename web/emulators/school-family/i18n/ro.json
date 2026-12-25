@@ -1,0 +1,31 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ro",
+ "native": "Română",
+ "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "texts": {
+  "fam_absent": "Astăzi a fost trecută o absență: {name}.",
+  "fam_absent_how": "Sunați la școală dacă nu este corect.",
+  "fam_agree": "La ce ați fost de acord",
+  "fam_best": "Cea mai bună materie: {subject}",
+  "fam_down": "{subject} a scăzut cu {share}",
+  "fam_eve": "Ziua dinaintea examenului",
+  "fam_fetch": "Cine îl poate lua pe {name}",
+  "fam_grow": "Cel mai mult loc de progres: {subject}",
+  "fam_no_card": "Nu există încă un carnet de note de văzut.",
+  "fam_no_exams": "Nu este planificat niciun examen.",
+  "fam_no_place": "Școala nu arată niciodată unde este un copil.",
+  "fam_nothing": "Nu este nimic de văzut aici.",
+  "fam_pay_wait": "Așteptăm furnizorul de plăți. Se socotește după ce confirmă.",
+  "fam_plan": "Plan de studiu",
+  "fam_plan_note": "O propunere după zilele de examen și notele de până acum. Mutați zilele cum doriți.",
+  "fam_rest": "Zile fără studiu",
+  "fam_sample": "Familie de exemplu. Nimic de aici nu este real.",
+  "fam_stop": "Retrage",
+  "fam_title": "Copiii mei la școală",
+  "fam_up": "{subject} a crescut cu {share}",
+  "fam_yes": "Sunt de acord"
+ }
+}

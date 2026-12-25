@@ -1,7 +1,7 @@
 /** Johnny's POS-01 to POS-20: a shop, a chain and a restaurant at Microsoft, with invented goods and people. Every expected figure is worked by hand beside it. */
 import { test } from "node:test"; import assert from "node:assert/strict";
 import { tpCash, tpCodeOk, tpLabel, tpPriceAt, tpShare, tpTotal, type TpItem, type TpLine, type TpOffer } from "../src/tillprice.js";
-import { LiveTill, tlDay, tlLook, tlSigns, type TlFact, type TlShop } from "../src/tilllive.js"; import { LiveTables, tbTips } from "../src/tablelive.js";
+import { LiveTill, tlDay, tlLook, tlSigns, type TlFact, type TlShop } from "../src/tilllive.js"; import { LiveTables, tbTips } from "../src/tilltables.js";
 const T0 = 1_796_032_800, H = 3600, D = 86_400;   // Monday 30 November 2026, 10:00 UTC
 const ITEMS: TpItem[] = [{ sku: "BREAD", name: "Bread", group: "food", barcode: "4006381333931" }, { sku: "MILK", name: "Milk", group: "food" }, { sku: "COLA", name: "Cola", group: "drink", deposit: 25 }, { sku: "WINE", name: "Wine", group: "drink", age: 18, tax: "std" }, { sku: "APPLE", name: "Apples", unit: "weight", group: "fruit" }, { sku: "LAMP", name: "Lamp", group: "home", tax: "std" }];
 const P = (sku: string, price: number, from = 0, x = {}): { sku: string; price: number; from: number } => ({ sku, price, from, ...x });

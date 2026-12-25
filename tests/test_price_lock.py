@@ -33,6 +33,8 @@ LOCKED_PRICES = {
     # CHECK UPDATE, owner approved 2026-12-23 (blueprint 117.13): LynkCheck per organisation, outside LynkSuite
     "lynkcheck": (0, 9, 29, 79),
     # MAP, owner approved and locked 2026-12-24: LynkMap per organisation, free for people, outside LynkSuite
+    # SUPPORT, owner locked 2026-12-25: a business's own help desk, outside LynkSuite, the same LynkChat plan inside
+    "lynksupport": (0, 15, 49, 149),
     "lynkmap": (0, 9, 29, 79),
 }
 # Section 4 part 1b (owner approved 2026-11-18): what each tier includes, every extra, the levels, the fees and the bundles.
@@ -82,10 +84,10 @@ LOCKED_API = {"prices": {"tracking_shipment_cents": 1, "geocoding_per_1000_cents
 
 # EMULATOR UPDATE (owner accepted 2026-11-18, blueprint 70.12; pinned in build section 3A): staff emulator slots per tier and the one
 # new price, $2 a month for each extra slot on a paid tier. LynkAttend, LynkQueue and LynkSurvey keep their own locked units.
-LOCKED_EMULATORS = {"ladder": (1, 2, 5, None), "lynkpos": (1, 2, 5, None), "own_units": ("lynkbooking", "lynksentry", "lynkattend", "lynkqueue", "lynksurvey", "lynkbet", "lynkhr", "lynkproject", "lynkfiles", "lynkgate", "lynkcctv"),   # build section 4B (2026-11-25): their devices follow their own locked units, no new limit
+LOCKED_EMULATORS = {"ladder": (1, 2, 5, None), "lynkpos": (1, 2, 5, None), "own_units": ("lynkbooking", "lynksentry", "lynkattend", "lynkqueue", "lynksurvey", "lynkbet", "lynkhr", "lynkproject", "lynkfiles", "lynkschool", "lynkproperty", "lynkgate", "lynkcctv"),   # build section 4B (2026-11-25): their devices follow their own locked units, no new limit
                     # owner 2026-11-19: extra devices priced so the next tier stays the better deal, and a day pass for events
                     "extra_cents": {"lynkpos": 1000, "lynkstock": 300, "lynkrewards": 300, "lynkessential": 200,
-                                    "lynkmotion_land": 1400, "lynkmotion_sea": 1900, "lynkmotion_air": 2700, "lynktrace": 800, "lynkguard": 1400},
+                                    "lynkmotion_land": 1400, "lynkmotion_sea": 1900, "lynkmotion_air": 2700, "lynktrace": 800, "lynkguard": 1400, "lynkcheck": 800},
                     "day_pass": (100, 7)}
 
 
@@ -101,6 +103,71 @@ LOCKED_BOOKING = {"tiers": ("free", "plus", "pro", "max"), "prices": (0, 19, 49,
                   "commission": {"appointment_first_visit_bps": 500, "appointment_first_visit_cap_cents": 500, "stay_bps": 800,
                                  "tour_bps": 1000, "event_bps": 200, "event_ticket_cents": 25, "transport_bps": 300,
                                  "rental_and_space_bps": 600, "table_guest_cents": 25, "class_bps": 500, "own_customers_bps": 0}}
+
+
+class ApprovedNotShown(unittest.TestCase):
+    """LynkAds and LynkQuery (owner approved 2026-12-25): the prices are locked, and nothing shows or sells them before the lawyer clears the name."""
+
+    def test_prices_and_limits_are_locked(self):
+        a = billing.APPROVED_PLANS
+        self.assertEqual({k: v["prices"] for k, v in a.items()}, {"lynkads": (0, 19, 59, 199), "lynkquery": (0, 29, 89, 249)})
+        self.assertEqual({v["spend_share_bps"] for v in a.values()}, {0}, "no share of what a business spends elsewhere")
+        self.assertEqual(a["lynkads"]["limits"], {"outside_platforms": (3, 5, 15, None), "running_campaigns": (3, 20, 200, None), "clients": (1, 1, 10, None), "team": (1, 3, 15, None),
+                                                  "languages_in_one_advert": (2, 5, 20, None), "catalogue_products": (50, 1000, 50000, None), "assist_ideas_per_month": (20, 200, 1000, 5000)})
+        self.assertEqual(a["lynkquery"]["limits"], {"keywords_followed": (100, 1000, 10000, 50000), "reports_per_month": (10, 500, 2500, 10000),
+                                                    "pages_checked_per_month": (500, 50000, 250000, 1000000), "websites": (1, 3, 15, 40)})
+
+    def test_not_shown_or_sold_until_the_lawyer_clears_the_name(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(root, "providers", "registry.v1.json"), encoding="utf-8") as f: later = {x["id"]: x for x in json.load(f)["later"]}
+        with open(os.path.join(root, "catalog", "products.v1.json"), encoding="utf-8") as f: shown = {p["family"] for p in json.load(f)["products"]}
+        for k, v in billing.APPROVED_PLANS.items():
+            waiting = later[v["waits_for"]]["status"] != "done"
+            self.assertEqual(waiting, k not in billing.FAMILIES, f"{k}: registered only once its name is cleared, and at once then")
+            if waiting: self.assertNotIn(k, shown)
+
+
+class SupportPlanLock(unittest.TestCase):
+    """SUPPORT (owner locked 2026-12-25, claude/lynkomni-support-chat-plans.md): LynkSupport's plans; the screens' register holds the same limits."""
+    LOCKED = {"helpers_included": (2, 5, 20, 75), "extra_helper_cents": (None, 400, 300, 200), "tickets_per_month": (100, 2000, 20000, None), "assistant_solved_per_month": (25, 100, 500, 2500),
+              "ticket_history_months": (6, 24, 60, None), "help_pages": (1, 1, 5, None), "help_articles": (20, 200, None, None), "teams": (1, 5, 25, None), "opening_calendars": (1, 3, None, None),
+              "ready_answers": (20, 200, None, None), "automation_rules": (3, 20, 200, None), "brands": (1, 1, 5, None), "own_addresses": (0, 0, 1, None),
+              "powered_by": ("required", "removable", "removable", "removable"), "chat_included": ("free", "plus", "pro", "max")}
+    SAME = {"helpers_included": "helpers", "tickets_per_month": "tickets_a_month", "assistant_solved_per_month": "assistant_solves_a_month", "ticket_history_months": "history_months",
+            "help_pages": "help_pages", "help_articles": "articles", "teams": "teams", "opening_calendars": "calendars", "ready_answers": "ready_answers", "automation_rules": "rules",
+            "brands": "brands", "own_addresses": "own_addresses"}
+    FROM = {"linked_tickets": "linked_tickets", "side_tasks": "side_tasks", "ask_an_expert": "ask_an_expert", "conversation_reviews": "reviews", "custom_reports": "own_reports", "forecasting": "forecast",
+            "change_history": "action_log", "company_login": "company_sign_in", "custom_roles": "custom_roles", "approval": "answer_approval", "routing_advice": "routing_advice",
+            "try_changes": "try_changes", "stricter_rules": "stricter_rules"}
+
+    @staticmethod
+    def tiers(family, key):
+        got, cur = [], None
+        for d in billing.FEATURES[family]:
+            cur = d.get(key, cur); got.append(cur)
+        return tuple(got)
+
+    def test_the_plans_are_locked(self):
+        self.assertEqual(tuple(billing.FAMILIES["lynksupport"][3]), (0, 15, 49, 149)); self.assertNotIn("lynksupport", billing.SUITE_MEMBERS)
+        for key, want in self.LOCKED.items():
+            self.assertEqual(self.tiers("lynksupport", key), want, key)
+
+    def test_the_screens_read_the_same_limits_and_features(self):
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "support-plans.v1.json"), encoding="utf-8") as f:
+            plans = json.load(f)
+        order = ("free", "plus", "pro", "max")
+        for key, there in self.SAME.items():
+            self.assertEqual(self.tiers("lynksupport", key), tuple(plans["limits"][there][t] for t in order), key)
+        for key, there in self.FROM.items():
+            at = order.index(plans["features"][there]); self.assertEqual([bool(v) for v in self.tiers("lynksupport", key)], [i >= at for i in range(4)], key)
+
+    def test_lynkchat_is_inside_and_never_billed_twice(self):
+        self.assertEqual([billing.INCLUDES[("lynksupport", t)] for t in ("plus", "pro", "max")], [{"lynkchat": t} for t in ("plus", "pro", "max")])
+
+    def test_lynkchat_shows_its_locked_month_and_history(self):
+        for key, want in {"conversations_per_month": (500, 3000, 15000, 100000), "extra_1000_conversations_cents": (None, 300, 200, 100), "assistant_solved_per_month": (20, 100, 300, 1000),
+                          "chat_history_months": (6, 24, 60, None), "seats": (1, 2, 5, None)}.items():
+            self.assertEqual(self.tiers("lynkchat", key), want, key)
 
 
 class TestPriceLock(unittest.TestCase):
@@ -169,7 +236,7 @@ class TestPriceLock(unittest.TestCase):
         from core import emulators as E
         for f in billing.EMULATOR_FAMILIES:
             if f not in LOCKED_EMULATORS["own_units"]:
-                for t in ("plus", "pro"):                                    # stacking extras never beats the next tier
+                for t in ("plus", "pro"):      # stacking extras never beats the next tier
                     nxt = billing.MT[billing.MT.index(t) + 1]
                     i = billing.MT.index(t)
                     plus3 = round(billing.FAMILIES[f][3][i] * 100) + 3 * LOCKED_EMULATORS["extra_cents"][f]
@@ -236,6 +303,15 @@ class TestPriceLock(unittest.TestCase):
         self.assertFalse(set(billing.ENGINES) & set(billing.EMULATOR_EXTRA_CENTS))
         self.assertEqual(billing.SERVICE_FEES["payment_partner_share_bps"], 30)
 
+    def test_the_ad_price_list(self):
+        """ADS AND COVERAGE (owner 2026-11-26, blueprint 93.6): the lowest price of every ad stream, and the owner of the place's share."""
+        self.assertEqual(billing.AD_PRICES, {"places": {"cpm": 100}, "receipts": {"cpm": 80}, "till": {"cpm": 100}, "dashboard": {"cpm": 200}, "screens": {"cpm": 150}, "listings": {"cpc": 10},
+                                             "suppliers": {"cpc": 25, "share": 300}, "offers": {"share": 1000}, "sponsor": {"month": 20_000}, "bookings": {"share": 500}, "day_min": 100, "managed_bps": 1500})
+        from core.ad_sales import S
+        from services.ads import PLACES
+        for stream, share in (("receipts", 4000), ("till", 3000), ("screens", 4000), ("places", 0), ("dashboard", 0), ("offers", 0)):
+            self.assertEqual({PLACES[p]["share_bps"] for p in S[stream]["places"]}, {share}, stream)
+
     def test_delivery_share(self):
         """MARKETPLACE UPDATE (owner 2026-12-01, blueprint 104.7): 10% of the delivery fee, only on deliveries LynkOmni matched;
         it replaced the flat $0.10 a delivery."""
@@ -265,6 +341,11 @@ class CheckLock(unittest.TestCase):
                                    "extra_500_cases_cents", "extra_5000_codes_cents", "support")}
         got.update({"partner_share_bps": billing.SERVICE_FEES["check_partner_share_bps"], "yearly_months": billing.YEARLY_MONTHS})
         self.assertEqual(got, LOCKED_CHECK)
+
+    def test_one_more_lynkcheck_device_is_eight_dollars_and_moving_up_stays_the_better_deal(self):
+        plus, pro, top = billing.FAMILIES["lynkcheck"][3][1:]; one = billing.EMULATOR_EXTRA_CENTS["lynkcheck"]
+        self.assertEqual((one, [t["emulator_slots"] for t in billing.FEATURES["lynkcheck"]]), (800, [1, 2, 5, None]))   # owner 2026-12-25
+        self.assertGreater(plus * 100 + 3 * one, pro * 100)          # 9 + 3 x 8 = 33 for five devices on Plus; Pro has five for 29
 
     def test_lynkcheck_is_its_own_family_outside_lynksuite_and_never_an_engine(self):
         self.assertIn("lynkcheck", billing.FAMILIES); self.assertNotIn("lynkcheck", billing.SUITE_MEMBERS); self.assertNotIn("lynkcheck", billing.ENGINES)

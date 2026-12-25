@@ -469,9 +469,6 @@
   "developers": {
    "template": "list"
   },
-  "exchange": {
-   "template": "list"
-  },
   "protect": {
    "template": "list"
   },
@@ -501,6 +498,21 @@
   },
   "passes": {
    "template": "settings"
+  },
+  "exchange": {
+   "template": "list"
+  },
+  "school": {
+   "template": "list"
+  },
+  "bookings": {
+   "template": "list"
+  },
+  "property": {
+   "template": "list"
+  },
+  "adverts": {
+   "template": "list"
   }
  },
  "places": {
@@ -523,8 +535,6 @@
   "vcard-card": "device",
   "track-page": "page",
   "queue-page": "page",
-  "gate-pass": "page",
-  "exchange-phone": "page",
   "survey-page": "page",
   "status-page": "page",
   "help-center": "page",
@@ -569,7 +579,28 @@
   "gate-lane-booth": "device",
   "gate-guard": "device",
   "health-ward": "device",
-  "support-own": "page"
+  "support-own": "page",
+  "health-cover": "device",
+  "health-community": "device",
+  "health-checkin": "device",
+  "health-board": "device",
+  "gate-pass": "page",
+  "exchange-phone": "page",
+  "gate-kiosk": "device",
+  "gate-desk": "device",
+  "gate-sign": "device",
+  "school-staff-phone": "device",
+  "school-family": "page",
+  "booking-front-desk": "device",
+  "booking-ticket-checker": "device",
+  "booking-check-in-kiosk": "device",
+  "booking-arrivals-board": "device",
+  "booking-page": "page",
+  "health-supply": "device",
+  "property-care-phone": "device",
+  "property-home": "page",
+  "order-board": "device",
+  "check-phone": "device"
  },
  "frames": {
   "app": "header, two-level side bar on a computer, rail on a tablet, bottom bar on a phone, helper panel, footer of the app",

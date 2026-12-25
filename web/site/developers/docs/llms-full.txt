@@ -406,6 +406,7 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 
 | New |
 |---|
+| support |
 | analytics:exports.read:every |
 | analytics:exports.read:format |
 | analytics:exports.read:id |
@@ -641,13 +642,21 @@ Read next: https://lynkomni.com/developers/docs/notices.md
 | OutsideOrderMoved |
 | OutsideOrderPlaced |
 | OwnRecordChanged |
+| cards:tracking.events |
+| cards:tracking.read |
 | gate:tracking.events |
 | gate:tracking.read |
 | ops:apps.read |
 | ops:records.read |
 | ops:records.write |
 | pos:orders.read |
+| property:tracking.events |
+| property:tracking.read |
 | stock:holds.read |
+| support:articles.read |
+| support:articles.write |
+| support:tickets.read |
+| support:tickets.write |
 
 ## 2026-12-24
 
@@ -1480,6 +1489,39 @@ Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/de
 
 ---
 
+# LynkSupport
+
+This API answers in practice today. Real businesses follow when the APIs open.
+
+| Permission | What it does |
+|---|---|
+| support:tickets.read | Reads only |
+| support:tickets.write | Makes changes |
+| support:articles.read | Reads only |
+| support:articles.write | Makes changes |
+
+## What you can ask
+
+| Request | Permission |
+|---|---|
+| GET /v1/support/tickets | support:tickets.read |
+| GET /v1/support/tickets/{record} | support:tickets.read |
+| POST /v1/support/tickets | support:tickets.write |
+| PATCH /v1/support/tickets/{record} | support:tickets.write |
+| GET /v1/support/articles | support:articles.read |
+| GET /v1/support/articles/{record} | support:articles.read |
+| POST /v1/support/articles | support:articles.write |
+| PATCH /v1/support/articles/{record} | support:articles.write |
+
+```
+curl "https://api.lynkomni.com/v1/support/tickets" \
+  -H "Authorization: Bearer $LYNKOMNI_KEY"
+```
+
+Read next: https://lynkomni.com/developers/docs/start.md https://lynkomni.com/developers/docs/errors.md
+
+---
+
 # LynkMPay
 
 This API answers in practice today. Real businesses follow when the APIs open.
@@ -1670,6 +1712,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | cards:cards.freeze_request | Makes changes |
 | cards:limits.write | Makes changes |
 | cards:statements.read | Reads only |
+| cards:tracking.read | Reads only |
+| cards:tracking.events | Reads only |
 
 ## What you can ask
 
@@ -3520,6 +3564,8 @@ This API answers in practice today. Real businesses follow when the APIs open.
 | property:repairs.read | Reads only |
 | property:repairs.write | Makes changes |
 | property:webhooks | Reads only |
+| property:tracking.read | Reads only |
+| property:tracking.events | Reads only |
 
 ## What you can ask
 

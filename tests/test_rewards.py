@@ -91,6 +91,12 @@ class Members(unittest.TestCase):
         with self.assertRaises(PermissionError): self.w.share(other, self.m, True, False)
         self.w.share(other, self.m, True, True); self.assertEqual(self.w.balance("ann", other, T0), 0); self.p.rewards.gone("ann"); self.assertEqual(self.w.mine("ann"), [])
 
+    def test_the_copies_for_devices_are_current(self):
+        from tools import rewards_vectors as V
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        for path, want in V.files().items():
+            with open(os.path.join(root, path), encoding="utf-8") as f: self.assertEqual(f.read(), want, f"{path}: run python3 tools/rewards_vectors.py")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "e43da23e77ab65818d85adf05733c812548d5d9b05f83e3c4ff9e48af023764a",
+ "source_sha256": "358ca913954f667330fbaca0879647b42a08cb8370851f0d4f0bee69e3db362e",
  "texts": {
   "lb_add": "Adăugați o parte",
   "lb_all": "Toate subiectele",
@@ -120,7 +120,7 @@
   "lb_hidden": "Mai puțin de 5",
   "lb_hint_desc": "Vindeți la tejghea și online dintr-un singur loc, cu un stoc corect peste tot.",
   "lb_hint_note": "Clarificat cui îi este destinată funcția.",
-  "lb_hint_reason": "Spune cui îi este destinat articolul.",
+  "lb_hint_reason": "Spuneți cui îi este destinat articolul.",
   "lb_hint_text": "Scrieți un paragraf scurt.",
   "lb_hint_title": "Cum păstrăm stocul corect pe fiecare dispozitiv",
   "lb_in_mine": "Citiți în limba dvs.",
@@ -202,7 +202,7 @@
   "lb_question": "Întrebarea dvs.",
   "lb_reason": "Motiv",
   "lb_related": "Citiți în continuare",
-  "lb_remove": "Elimină",
+  "lb_remove": "Eliminați",
   "lb_results": "Rezultatele căutării",
   "lb_s1_desc": "Vindeți la tejghea și online dintr-un singur loc. Stocul rămâne corect pe fiecare dispozitiv, iar contabilitatea urmează de la sine.",
   "lb_s1_h1": "Ce este nou",
@@ -282,7 +282,7 @@
   "lb_sv_on_device": "Pe acest dispozitiv",
   "lb_sv_private": "Articolele salvate rămân pe acest dispozitiv. LynkOmni nu află ce salvați sau ce citiți.",
   "lb_sv_read": "Citiți",
-  "lb_sv_remove": "Elimină",
+  "lb_sv_remove": "Eliminați",
   "lb_sv_save": "Salvați pentru citire offline",
   "lb_sv_saved_on": "Salvat la {date}",
   "lb_sv_updated": "Acest articol a fost corectat. Acum aveți copia corectată.",
@@ -316,6 +316,9 @@
   "lb_use": "Folosiți asta",
   "lb_waiting_for": "Așteaptă {part}",
   "lb_when": "Publicați pe",
-  "lb_yes": "Da"
+  "lb_yes": "Da",
+  "lb_sv_away": "Pune deoparte",
+  "lb_sv_home": "Arată articolele noi pe pagina mea de Acasă",
+  "lb_sv_new": "Nou pe LynkBlog"
  }
 }

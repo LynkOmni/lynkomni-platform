@@ -263,9 +263,11 @@ def register(p):
         words = q.get("with") == "messages"; l = [c for c in chat.of(m).convs.values() if q.get("state") in (None, c["state"]) and q.get("customer") in (None, c["customer"])]
         return [chat.shown(m, c, words=words) for c in reversed(l)]
     def begin(m, b):
-        r = said(chat.receive, m, b["channel"], b["customer"], b["text"], b.get("lang") or "en", b.get("subject") or "", b.get("priority"), b.get("ref")); return chat.shown(m, chat.of(m).convs[r["conv"]])
+        mark = p.chat_world.helper_for(d.agents._agent(d.via), b["customer"]) if d.via else None
+        r = said(chat.receive, m, b["channel"], b["customer"], b["text"], b.get("lang") or "en", b.get("subject") or "", b.get("priority"), b.get("ref")); p.chat_world.marked(chat.of(m), r, mark); return chat.shown(m, chat.of(m).convs[r["conv"]])
     def tell(m, b):
-        r = said(chat.answer, m, b["conversation"], APP, b["text"], b.get("kind") or "public"); return {"id": r["id"], "conversation": b["conversation"], "answered": r["answered"], "hidden": r.get("masked", [])}
+        mark = p.chat_world.helper_for(d.agents._agent(d.via)) if d.via else None
+        r = said(chat.answer, m, b["conversation"], APP, b["text"], b.get("kind") or "public"); p.chat_world.marked(chat.of(m), {**r, "conv": b["conversation"]}, mark); return {"id": r["id"], "conversation": b["conversation"], "answered": r["answered"], "hidden": r.get("masked", [])}
     reads("chat:conversations.read", talks); reads("chat:queues.read", lambda m, q: chat.queues(m)); reads("chat:statuses.read", lambda m, q: chat.people(m)); writes("chat:messages.write", tell)
     writes("chat:conversations.write", begin, lambda m, i, b: chat.shown(m, said(chat.move, m, i, APP, b.get("state"), b.get("tags"), b.get("group"), b.get("note"))))
     writes("chat:statuses.write", lambda m, b: said(chat.status, m, b["person"], b["status"], b.get("custom")))
@@ -335,7 +337,7 @@ def register(p):
         return out
     reads("survey:answers.read", answers)
     reads("exchange:transfers.read", lambda m, q: [{"id": o["public_id"], "kind": o["kind"], "state": o["state"], "amount_minor": o["amount"], "currency": o["from"], "to_amount_minor": o.get("to_amount", o["to_amount_quoted"]), "to_currency": o["to"], "part_minor": o["part"], "practice": o["practice"]} for _, o in own(p.exchange_office.orders, m)])
-    reads("exchange:recipients.read", lambda m, q: [{"id": a.split("|", 1)[1]} for a, _ in p.exchange_office.payees.items() if a.startswith(m + "|")])
+    reads("exchange:recipients.read", lambda m, q: [{"id": a.split("|", 1)[1]} for a, x in p.exchange_office.payees.items() if a.startswith(m + "|") and not x.get("stopped")])
 
     # ---- LynkHR's new person (the name goes to the vault and never comes back) and LynkVote's new vote (set up only: people lock its roll and open it)
     def join_staff(m, b): i = p.hr.add(m, "api", b["kind"], b["start_day"], b["name"], b.get("role") or "staff", branch=b.get("branch"), department=b.get("department")); return next(x for x in staff(m, {}) if x["id"] == i)

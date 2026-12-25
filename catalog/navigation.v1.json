@@ -46,7 +46,8 @@
     "lynkattend",
     "lynkqueue",
     "lynkhr",
-    "lynkcheck"
+    "lynkcheck",
+    "lynksupport"
    ]
   },
   {
@@ -227,6 +228,9 @@
    "check_in",
    "join_queue",
    "open_ballot",
+   "gift",
+   "shop_trip",
+   "keep_paper",
    "connect_emulator"
   ]
  },
@@ -438,7 +442,9 @@
     "developers",
     "exchange",
     "protect",
+    "school",
     "shipments",
+    "bookings",
     "driving",
     "sailing",
     "flying",
@@ -457,7 +463,8 @@
     "driver",
     "brand_settings",
     "checks",
-    "own_apps"
+    "own_apps",
+    "property"
    ],
    "reports": "reports",
    "automations": "automations",
@@ -610,6 +617,10 @@
    },
    {
     "screen": "message_results",
+    "via": "tap"
+   },
+   {
+    "screen": "adverts",
     "via": "tap"
    }
   ],
@@ -872,20 +883,31 @@
     "gate-lane-booth",
     "gate-guard",
     "health-ward",
+    "health-cover",
+    "health-community",
+    "health-checkin",
     "gate-kiosk",
     "gate-desk",
+    "school-family",
+    "school-staff-phone",
+    "booking-front-desk",
+    "booking-ticket-checker",
+    "booking-check-in-kiosk",
+    "booking-page",
+    "health-supply",
+    "property-home",
+    "property-care-phone",
     "gate-control",
     "cctv-room",
     "cctv-phone",
     "cctv-monitor",
     "cctv-recorder",
-    "cctv-camera"
+    "cctv-camera",
+    "check-phone"
    ],
    "one_place": {
     "track-page": "One public page (shop.lynkomni.com/track/<id>) opened from a link; the phone browser's own Back leaves it.",
     "queue-page": "One public page; its two tabs replace each other (moves.tab is replace), so nothing is behind it but the browser's own Back.",
-    "exchange-phone": "One page of the person's own money (lynkomni.com/exchange); its four tabs replace each other, every step has its own Cancel, and nothing about money stays behind for Back.",
-    "gate-pass": "One page of the person's account (account.lynkomni.com/passes); its three tabs replace each other, so nothing is behind it but the browser's own Back.",
     "customer-display": "Faces the customer and follows the till's sale step by step; the customer never moves between places on it.",
     "lynk-cdisplay": "Faces the customer and follows the counter; nothing on it moves between places.",
     "lynk-dscreen": "A display screen showing called tickets; nobody taps it.",
@@ -899,7 +921,13 @@
     "safety-page": "One page (lynkomni.com/safety); the form, the person's reports and decisions stay on the same page, so nothing is behind it but the browser's own Back.",
     "pay-page": "One public page (pay.lynkomni.com/link, /fix, /download) opened from a link; the payment step opens in place with its own Cancel and Close and is never a place to come back to, so Back never repeats a payment; the phone browser's own Back leaves it.",
     "vote-page": "A voter's private page (vote.lynkomni.com) opened from a link; its steps replace each other in place with their own Back, so Back never casts, tests or shows a ballot again; the phone browser's own Back leaves it.",
-    "support-own": "One page (app.lynkomni.com/support) with three parts on it: Your look, Your plan and the customer page; every change can be undone on the page, so nothing is behind it but the browser's own Back."
+    "support-own": "One page (app.lynkomni.com/support-desk) with three parts on it: Your look, Your plan and the customer page; every change can be undone on the page, so nothing is behind it but the browser's own Back.",
+    "health-board": "A display screen showing which number goes to which room; nobody taps it.",
+    "exchange-phone": "One page of the person's own money (lynkomni.com/exchange); its four tabs replace each other, every step has its own Cancel, and nothing about money stays behind for Back.",
+    "gate-pass": "One page of the person's account (account.lynkomni.com/passes); its three tabs replace each other, so nothing is behind it but the browser's own Back.",
+    "gate-sign": "A display screen over a lane; nobody taps it.",
+    "booking-arrivals-board": "A display screen showing what starts today; nobody taps it.",
+    "order-board": "A display screen showing order numbers; nobody taps it."
    },
    "own_way": {
     "button-phone": "Menus by numbers: 0 is Back and 00 the Main menu on every menu with a Back line, and on a voice call the spoken word back is 0 (core/channels.py, identity/basic_phone.py and their TypeScript ports, contract vectors)."

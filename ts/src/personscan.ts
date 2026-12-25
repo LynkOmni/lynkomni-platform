@@ -7,7 +7,7 @@ import { PERSON } from "./person.generated.js";
 import { ALPHABET, CODE_LENGTH } from "./queue.js";
 import { check } from "./usernames.js";
 
-export type ScanKind = "pay" | "collect" | "join_queue" | "connect_emulator" | "open_ballot" | "open" | "outside" | "unknown";
+export type ScanKind = "pay" | "collect" | "join_queue" | "connect_emulator" | "open_ballot" | "gift" | "shop_trip" | "keep_paper" | "open" | "outside" | "unknown";
 export type PayStep = "review" | "waiting" | "done" | "failed";
 export interface ScanCode { kind: string; host: string; path: string; query?: string; private?: boolean; offline: boolean }
 export interface PersonRegister {
@@ -48,7 +48,8 @@ export function readCode(raw: string | null | undefined): CodeRead {
   const cut = text.indexOf("#");
   if (cut >= 0) {                                     // a ballot's private code stands only after the #, and is never given back
     const w = ADDRESS.exec(text.slice(0, cut)), at = w?.[1]?.toLowerCase() ?? "";
-    if (w && !w[3] && PRIVATE.test(text.slice(cut + 1)) && S.codes.some((c) => c.private && c.host === at && c.path === w[2])) return { ...NO, kind: "open_ballot", host: at, path: w[2] ?? "" };
+    const c = w && !w[3] ? S.codes.find((x) => x.private && x.host === at && x.path === w[2]) : undefined;
+    if (w && c && PRIVATE.test(text.slice(cut + 1))) return { ...NO, kind: c.kind as ScanKind, host: at, path: w[2] ?? "" };
     return w && S.open_hosts.includes(at) ? NO : outsideOf(text);
   }
   const m = ADDRESS.exec(text), host = m?.[1]?.toLowerCase() ?? "";

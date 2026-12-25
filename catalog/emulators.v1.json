@@ -43,9 +43,17 @@
   "control-center": "LynkOmni's own Control Center in a staff member's browser (staff.lynkomni.com/control-center); never assigned to a business.",
   "vote-page": "A voter's own page, opened from a private link on their own phone.",
   "health-ward": "The ward's staff tablet; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
-  "support-own": "LynkSupport for a business's own customers: it joins the panel with its slots when LynkSupport's plans are registered.",
+  "support-own": "LynkSupport as a business's own help desk, opened by its owner or a helper in their own browser; its plan counts helpers, never devices.",
+  "health-cover": "The desk of a health insurer; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
+  "health-community": "The phone of a community health worker; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
+  "health-checkin": "The check-in kiosk of a clinic; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
+  "health-board": "The waiting room screen of a clinic; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
   "exchange-phone": "A person's own exchanges on their own phone; nothing to connect or count.",
-  "gate-pass": "A person's own gate passes, parked car and trips on their own phone; nothing to connect or count."
+  "gate-pass": "A person's own gate passes, parked car and trips on their own phone; nothing to connect or count.",
+  "school-family": "LynkSchool on a guardian's own phone, in their own account.",
+  "booking-page": "LynkBooking, opened by a person on their own phone.",
+  "health-supply": "The desk of a medicine supplier; it joins the panel together with its product, once the ledger item medix_name_clearance is done.",
+  "property-home": "LynkProperty on a tenant's or an owner's own phone, in their own account."
  },
  "no_panel_services": [
   "lynkacc",
@@ -57,7 +65,8 @@
   "lynkrecover",
   "lynkassist",
   "lynkdev",
-  "lynkvcard"
+  "lynkvcard",
+  "lynksupport"
  ],
  "emulators": [
   {
@@ -287,9 +296,9 @@
    "devices": [
     "LynkDScreen"
    ],
-   "built_in": null,
+   "built_in": "order-board",
    "build_section": 13,
-   "planned": true,
+   "planned": false,
    "counted": false,
    "customer_facing": true,
    "user": "none",
@@ -871,9 +880,9 @@
     "LynkTab",
     "LynkPC"
    ],
-   "built_in": null,
+   "built_in": "booking-front-desk",
    "build_section": 8,
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",
@@ -887,7 +896,9 @@
      "external"
     ]
    },
-   "hardware": [],
+   "hardware": [
+    "scanner"
+   ],
    "needs": {
     "min_short_side_px": 320,
     "outputs": []
@@ -900,9 +911,9 @@
     "LynkKiosk",
     "LynkTab"
    ],
-   "built_in": null,
+   "built_in": "booking-check-in-kiosk",
    "build_section": 8,
-   "planned": true,
+   "planned": false,
    "counted": false,
    "customer_facing": true,
    "user": "none",
@@ -916,7 +927,9 @@
      "external"
     ]
    },
-   "hardware": [],
+   "hardware": [
+    "scanner"
+   ],
    "needs": {
     "min_short_side_px": 320,
     "outputs": []
@@ -928,9 +941,9 @@
    "devices": [
     "LynkMobile"
    ],
-   "built_in": null,
+   "built_in": "booking-ticket-checker",
    "build_section": 8,
-   "planned": true,
+   "planned": false,
    "counted": true,
    "customer_facing": false,
    "user": "needed",
@@ -944,7 +957,9 @@
      "external"
     ]
    },
-   "hardware": [],
+   "hardware": [
+    "scanner"
+   ],
    "needs": {
     "min_short_side_px": 320,
     "outputs": [
@@ -958,9 +973,9 @@
    "devices": [
     "LynkDScreen"
    ],
-   "built_in": null,
+   "built_in": "booking-arrivals-board",
    "build_section": 8,
-   "planned": true,
+   "planned": false,
    "counted": false,
    "customer_facing": true,
    "user": "none",
@@ -1718,6 +1733,217 @@
    "contract_since": 25
   },
   {
+   "id": "school.staff_phone",
+   "service": "lynkschool",
+   "devices": [
+    "LynkMobile"
+   ],
+   "built_in": "school-staff-phone",
+   "build_section": "9B",
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 27
+  },
+  {
+   "id": "property.care_phone",
+   "service": "lynkproperty",
+   "devices": [
+    "LynkMobile"
+   ],
+   "built_in": "property-care-phone",
+   "build_section": "9B",
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 28
+  },
+  {
+   "id": "check.desk",
+   "service": "lynkcheck",
+   "devices": [
+    "LynkTab",
+    "LynkPC",
+    "LynkMobile"
+   ],
+   "built_in": "merchant-phone",
+   "build_section": 7,
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal",
+     "external"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 28
+  },
+  {
+   "id": "check.scanner",
+   "service": "lynkcheck",
+   "devices": [
+    "LynkMobile",
+    "LynkPOS"
+   ],
+   "built_in": "check-phone",
+   "build_section": 7,
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal",
+     "external"
+    ]
+   },
+   "hardware": [
+    "scanner"
+   ],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 28
+  },
+  {
+   "id": "check.inspector",
+   "service": "lynkcheck",
+   "devices": [
+    "LynkMobile",
+    "LynkTab"
+   ],
+   "built_in": "check-phone",
+   "build_section": 7,
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal",
+     "external"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 28
+  },
+  {
+   "id": "check.kiosk",
+   "service": "lynkcheck",
+   "devices": [
+    "LynkKiosk",
+    "LynkTab"
+   ],
+   "built_in": "lynk-kiosk",
+   "build_section": 7,
+   "planned": false,
+   "counted": false,
+   "customer_facing": true,
+   "user": "none",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal",
+     "external"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 28
+  },
+  {
+   "id": "check.board",
+   "service": "lynkcheck",
+   "devices": [
+    "LynkDScreen"
+   ],
+   "built_in": "lynk-dscreen",
+   "build_section": 7,
+   "planned": false,
+   "counted": false,
+   "customer_facing": true,
+   "user": "none",
+   "shared_with": null,
+   "checks": {
+    "touch": {
+     "touch": false,
+     "why": "board"
+    },
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal",
+     "external"
+    ]
+   },
+   "hardware": [],
+   "needs": {
+    "min_short_side_px": 540,
+    "outputs": []
+   },
+   "contract_since": 28
+  },
+  {
    "id": "gate.control_room",
    "service": "lynkgate",
    "devices": [
@@ -1744,7 +1970,7 @@
     "min_short_side_px": 320,
     "outputs": []
    },
-   "contract_since": 28
+   "contract_since": 29
   },
   {
    "id": "cctv.control_room",
@@ -1956,10 +2182,8 @@
   "note": "These services gain their billing family in build section 4 and register their emulators in the section that builds them (blueprint 70.13 and 70.16).",
   "lynkvote": "13",
   "lynkexchange": "10",
-  "lynkschool": "9B",
   "lynkproperty": "9B",
-  "lynkjobs": "8B",
-  "lynkcheck": "7"
+  "lynkjobs": "8B"
  },
  "sides_rule": "The side follows the address map (catalog/addresses.v1.json storefront): the in-person till, the door, reception, the counter and the kiosks are workspace-only, so their emulators are internal; the Business app on a phone and the stock handheld serve both sides; a customer-facing screen shows the side it was assigned from.",
  "staff_lock": "Owner rule 2026-11-24: every emulator whose user is \"needed\" or \"optional\" (a shared staff device) signs each person in with their own PIN through ts/src/devicekit.ts (StaffLock, StaffGate; rules in identity/device_access.py): waits and a locked PIN after wrong tries, never a wipe; a duress PIN that opens the device's quiet limited view while DuressSignalled leaves silently; a lock after two minutes without use; big or sensitive acts approved with a manager's or the owner's own PIN, never the person serving. Basic phones take a duress PIN at sign-in and at a sale (core/channels.py, identity/basic_phone.py). A planned emulator gets it in the build section that builds it; tests/test_staff_lock.py checks every built one."

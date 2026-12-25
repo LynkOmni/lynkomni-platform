@@ -1,0 +1,31 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "de",
+ "native": "Deutsch",
+ "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "texts": {
+  "fam_absent": "{name} wurde heute als abwesend eingetragen.",
+  "fam_absent_how": "Rufen Sie die Schule an, wenn das nicht stimmt.",
+  "fam_agree": "Wozu Sie zugestimmt haben",
+  "fam_best": "Bestes Fach: {subject}",
+  "fam_down": "{subject}: {share} schlechter",
+  "fam_eve": "Der Tag vor der Prüfung",
+  "fam_fetch": "Wer {name} abholen darf",
+  "fam_grow": "Am meisten Luft nach oben: {subject}",
+  "fam_no_card": "Es gibt noch kein Zeugnis zu sehen.",
+  "fam_no_exams": "Es sind keine Prüfungen geplant.",
+  "fam_no_place": "Die Schule zeigt nie, wo ein Kind ist.",
+  "fam_nothing": "Hier gibt es nichts zu sehen.",
+  "fam_pay_wait": "Wir warten auf den Zahlungsanbieter. Es zählt, sobald er bestätigt.",
+  "fam_plan": "Lernplan",
+  "fam_plan_note": "Ein Vorschlag aus den Prüfungstagen und den bisherigen Noten. Verschieben Sie die Tage, wie Sie möchten.",
+  "fam_rest": "Tage ohne Lernen",
+  "fam_sample": "Beispielfamilie. Nichts hier ist echt.",
+  "fam_stop": "Zurücknehmen",
+  "fam_title": "Meine Kinder in der Schule",
+  "fam_up": "{subject}: {share} besser",
+  "fam_yes": "Ich stimme zu"
+ }
+}

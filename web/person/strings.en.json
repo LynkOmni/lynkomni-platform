@@ -6,6 +6,8 @@
  "pn_found": "This is a LynkOmni code.",
  "pn_k_collect": "Collect a parcel",
  "pn_k_connect_emulator": "Connect this device to a business",
+ "pn_k_gift": "Open a gift card",
+ "pn_k_shop_trip": "Scan and pay yourself",
  "pn_k_join_queue": "Join a queue",
  "pn_k_open": "Open a LynkOmni page",
  "pn_k_pay": "Pay",
@@ -28,5 +30,6 @@
  "pn_stop_camera": "Close the camera",
  "pn_unknown": "This is not a LynkOmni code, or it is damaged.",
  "pn_unknown_fix": "Scan it again in better light, or ask for a new code.",
- "pn_k_open_ballot": "Open a ballot"
+ "pn_k_open_ballot": "Open a ballot",
+ "pn_k_keep_paper": "Keep a receipt or ticket"
 }

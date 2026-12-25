@@ -140,7 +140,7 @@
      "lynkomni": "The same, with a warning that travels with the dish and asks the kitchen when nothing is written",
      "built": false,
      "build_in": "14",
-     "where": "The rules and engine are in ts/src/tablelive.ts (POS-18); its screens are still to build"
+     "where": "The rules and engine are in ts/src/tilltables.ts (POS-18); its screens are still to build"
     },
     {
      "id": "split_checks",
@@ -148,7 +148,7 @@
      "lynkomni": "Four ways to split, service and tips to the last coin; the house takes none of the tips",
      "built": false,
      "build_in": "14",
-     "where": "The rules and engine are in ts/src/tablelive.ts (POS-19); its screens are still to build"
+     "where": "The rules and engine are in ts/src/tilltables.ts (POS-19); its screens are still to build"
     },
     {
      "id": "picture_recognition",
@@ -1305,7 +1305,7 @@
     {
      "id": "side_conversations",
      "leader": "Side conversations and child tickets to other teams, Slack and Teams",
-     "lynkomni": "Not yet on screen: the engine keeps a side thread to a team or a supplier beside the chat, and neither the customer nor another supplier can reach a word of it (ts/src/chatteam.ts SideThreads, CHT-33)",
+     "lynkomni": "On screen since 25 December 2026 (page cht_side): a side thread to a team or an approved supplier beside the chat; neither the customer nor another supplier can reach a word of it (ts/src/chatteam.ts SideThreads, CHT-33 alone and joined). Still to come: reaching a supplier who has no account, by email",
      "built": false,
      "where": "section 14 (LynkChat's home section)",
      "build_in": "14"
@@ -1313,10 +1313,9 @@
     {
      "id": "presence",
      "leader": "End-user presence detection for messaging",
-     "lynkomni": "Closed another way (owner, 25 December 2026): a business is never shown when a customer is online. Not yet on screen: the staff member sees that the customer will be notified",
-     "built": false,
-     "where": "section 14",
-     "build_in": "14"
+     "lynkomni": "Closed another way (owner, 25 December 2026): a business is never shown when a customer is online; the conversation page tells staff that the customer is notified when they send",
+     "built": true,
+     "where": "ts/src/ccview.ts console, cw_will_tell"
     },
     {
      "id": "voice_console",
@@ -1344,10 +1343,9 @@
     {
      "id": "offline",
      "leader": "Not offered by the leader",
-     "lynkomni": "Not yet on screen: answers written without internet go in once each, in order, and a second answer is held (ts/src/chatreach.ts OfflineDesk, CHT-22)",
-     "built": false,
-     "where": "section 14",
-     "build_in": "14"
+     "lynkomni": "Answers written without internet go in once each, in order, a second answer is held for its writer, and they stay on the device through a restart, sealed with a key the device never gives out (page cht_offline, CHT-22)",
+     "built": true,
+     "where": "ts/src/chatreach.ts OfflineDesk, ts/src/storageseal.ts keepSealed"
     }
    ],
    "tasks_target": 50,
@@ -1709,12 +1707,1101 @@
    "name": "LynkBooking",
    "kind": "product",
    "home_section": "8",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Booking.com (Booking Holdings, the largest online travel agency in the world), with Expedia and Trip.com compared for travel, Fresha for appointments and SevenRooms for restaurant tables",
+   "sources": [
+    "https://www.statista.com/topics/9469/booking-holdings-inc/",
+    "https://www.pymnts.com/dashboard-post/earnings/2026/ai-can-plan-the-trip-but-booking-holdings-wants-the-transaction/",
+    "https://www.hospitalitynet.org/news/4129287.html",
+    "https://www.phocuswire.com/Booking-com",
+    "https://www.fresha.com/for-business/salon/best-salon-software",
+    "https://sevenrooms.com/blog/restaurant-reservation-system-comparison-guide/"
+   ],
+   "gaps": [
+    {
+     "id": "one_engine",
+     "leader": "Separate products for stays, flights, cars, attractions and tables",
+     "lynkomni": "One engine for times, nights, seats, tables, tickets, things and classes, with a place's own clock and clock changes",
+     "built": true,
+     "where": "ts/src/booklive.ts (ts/test/booklive.test.ts)"
+    },
+    {
+     "id": "no_double",
+     "leader": "Availability kept in a central calendar",
+     "lynkomni": "A person, a room and a thing are booked all together or not at all, never twice, also when two devices worked without a network",
+     "built": true,
+     "where": "ts/src/booklive.ts (ts/test/booklive.test.ts)"
+    },
+    {
+     "id": "honest_price",
+     "leader": "Price shown with taxes at the end in some countries",
+     "lynkomni": "The full price, the deposit, the last free day and both fees are shown before booking and never change after it",
+     "built": true,
+     "where": "ts/src/booklive.ts (ts/test/booklive.test.ts)"
+    },
+    {
+     "id": "cancel_no_show",
+     "leader": "Free cancellation, late and no-show fees",
+     "lynkomni": "The fee shown is the only fee; a no-show is disputed by the customer and settled by someone who did not mark it",
+     "built": true,
+     "where": "ts/src/booklive.ts (ts/test/booklive.test.ts)"
+    },
+    {
+     "id": "waiting_list",
+     "leader": "Waiting lists in salon and restaurant systems",
+     "lynkomni": "A freed place is offered to the next person for a short time, in order",
+     "built": true,
+     "where": "ts/src/booklive.ts (ts/test/booklive.test.ts)"
+    },
+    {
+     "id": "table_plan",
+     "leader": "Table management that joins tables and limits arrivals",
+     "lynkomni": "The smallest table that fits, tables put together, and a limit on guests arriving at one time",
+     "built": true,
+     "where": "ts/src/booklive.ts (ts/test/booklive.test.ts), ts/src/bookplus.ts (ts/test/bookplus.test.ts)"
+    },
+    {
+     "id": "stay_rules",
+     "leader": "Shortest stay, closed to arrival and seasons",
+     "lynkomni": "Shortest and longest stay, days without arrival, notice, how far ahead, seasons and last-minute prices",
+     "built": true,
+     "where": "ts/src/bookplus.ts (ts/test/bookplus.test.ts)"
+    },
+    {
+     "id": "price_calendar",
+     "leader": "Calendar of prices and flexible dates",
+     "lynkomni": "The full price for each first day with the cheapest marked, only for days that can really be booked",
+     "built": true,
+     "where": "ts/src/bookplus.ts (ts/test/bookplus.test.ts)"
+    },
+    {
+     "id": "passes_gifts",
+     "leader": "Memberships, packages and gift cards",
+     "lynkomni": "Passes that give a use back when a booking is cancelled for free, gifts, and sharing the cost to the last minor unit",
+     "built": true,
+     "where": "ts/src/bookplus.ts (ts/test/bookplus.test.ts)"
+    },
+    {
+     "id": "connected_trip",
+     "leader": "The connected trip across stays, flights, cars and attractions",
+     "lynkomni": "Several bookings made as one or none, one timeline, and warnings when two parts are too close or the part before is gone",
+     "built": true,
+     "where": "ts/src/bookplus.ts (ts/test/bookplus.test.ts)"
+    },
+    {
+     "id": "work_travel",
+     "leader": "Booking for business",
+     "lynkomni": "A company's own rules, someone else's yes above them, and one list for the month's invoice",
+     "built": true,
+     "where": "ts/src/bookplus.ts (ts/test/bookplus.test.ts)"
+    },
+    {
+     "id": "channel_calendars",
+     "leader": "Channel managers and calendar links",
+     "lynkomni": "Calendars of other sites read once and freed when gone; other sites see only that the time is taken",
+     "built": true,
+     "where": "ts/src/bookplus.ts (ts/test/bookplus.test.ts)"
+    },
+    {
+     "id": "forms_reviews",
+     "leader": "Forms, and reviews from guests who stayed",
+     "lynkomni": "Forms before the visit, reviews only from a ticket that was checked in, an answer from the business",
+     "built": true,
+     "where": "ts/src/bookplus.ts (ts/test/bookplus.test.ts)"
+    },
+    {
+     "id": "fees",
+     "leader": "About 15% commission on average for stays",
+     "lynkomni": "No commission on a business's own link, QR, front desk or returning customers",
+     "built": true,
+     "where": "services/billing.py BOOKING_*, ts/src/booking.ts"
+    },
+    {
+     "id": "business_screens",
+     "leader": "The partner extranet: calendar, rates, guests",
+     "lynkomni": "Setup, calendar, front desk, ticket check and waiting list in every language, on every device, working offline",
+     "built": true
+    },
+    {
+     "id": "customer_search",
+     "leader": "One search with filters, photos and a map",
+     "lynkomni": "One search for every kind of service with the real free places and the full price first, and a map",
+     "built": false,
+     "build_in": "8"
+    },
+    {
+     "id": "ai_help",
+     "leader": "AI trip planning, Smart Messenger and Auto-Reply",
+     "lynkomni": "LynkAssist suggests a trip or a reply from the business's own records; a person confirms before anything is booked or sent",
+     "built": false,
+     "build_in": "8"
+    },
+    {
+     "id": "disruption",
+     "leader": "Trip support when a flight is late or cancelled",
+     "lynkomni": "A late or cancelled part finds the bookings it breaks, tells the traveller and offers other times",
+     "built": true,
+     "where": "ts/src/bookfind.ts broken and move, services/booking_automations.py disruption-rebook"
+    },
+    {
+     "id": "price_alert",
+     "leader": "Price alerts",
+     "lynkomni": "A person is told when a price they follow falls, within the limits they set",
+     "built": true,
+     "where": "ts/src/bookfind.ts follow and tick, services/booking_automations.py price-alert"
+    },
+    {
+     "id": "partner_supply",
+     "leader": "Millions of places and flights",
+     "lynkomni": "Flights, stays, cars, rail and activities through licensed suppliers, shown as Coming to your country soon until signed",
+     "built": false,
+     "build_in": "8"
+    },
+    {
+     "id": "self_check_in",
+     "leader": "Online check-in and door access",
+     "lynkomni": "Check-in at a kiosk or on the person's phone, and door locks through LynkDriver",
+     "built": false,
+     "build_in": "8"
+    },
+    {
+     "id": "safe_messages",
+     "leader": "Scams through messages to guests",
+     "lynkomni": "Messages about a booking come only inside LynkChat with the business's checked name; a payment is never asked for outside the pay step",
+     "built": true,
+     "where": "ts/src/bookfind.ts bfMessage, ts/src/bookcust.ts bcChatHtml (ts/test/bookfind.test.ts)"
+    },
+    {
+     "id": "large_chain",
+     "leader": "Runs the availability of very large hotel chains",
+     "lynkomni": "500 rooms and 10,000 requests in a few seconds with no room sold twice, counted again without the engine",
+     "built": true,
+     "where": "ts/src/booklive.ts (BKG-20)"
+    },
+    {
+     "id": "hotel_bill",
+     "leader": "A separate hotel system for guest bills, groups and the night closing",
+     "lynkomni": "One bill for each guest with shares that add up exactly, groups for all or none, weekly payments, and a night closing that names every difference",
+     "built": true,
+     "where": "ts/src/hotellive.ts (ts/test/johnny_htl.test.ts)"
+    },
+    {
+     "id": "stay_taxes",
+     "leader": "Taxes and fees often added late",
+     "lynkomni": "Every tax and set fee, by night or by arrival, is in the first price and is the bill",
+     "built": true,
+     "where": "ts/src/hotellive.ts (ts/test/johnny_htl.test.ts)"
+    },
+    {
+     "id": "hotel_rooms",
+     "leader": "Housekeeping, closed rooms and allotments in a hotel system",
+     "lynkomni": "Cleaning in the order promises can be kept, closed rooms with every booking moved or named, and agents' rooms released to the minute",
+     "built": true,
+     "where": "ts/src/hotellive.ts (ts/test/johnny_htl.test.ts)"
+    },
+    {
+     "id": "listing_trust",
+     "leader": "Fake listings found after guests report them",
+     "lynkomni": "No listing opens before six checks, copied pictures wait for a person, and a new payout account waits three days and is checked again",
+     "built": true,
+     "where": "ts/src/hotelguard.ts (ts/test/johnny_htl.test.ts)"
+    },
+    {
+     "id": "move_in",
+     "leader": "Moving bookings by hand or by a partner",
+     "lynkomni": "Thousands of coming bookings join after a check, at their own price, none twice; two houses become one",
+     "built": true,
+     "where": "ts/src/hotellive.ts (ts/test/johnny_htl.test.ts)"
+    },
+    {
+     "id": "homes_equal",
+     "leader": "Rebooking help when a host cancels",
+     "lynkomni": "An equal place the same night by a rule anyone can read; the guest pays no more than booked and the extra cost is named",
+     "built": true,
+     "where": "ts/src/homelive.ts (ts/test/johnny_hom.test.ts)"
+    },
+    {
+     "id": "hostel_beds",
+     "leader": "Hostel sites sell beds; groups split by hand",
+     "lynkomni": "A bed for everyone or no one, women-only rooms kept, a group in as few rooms as possible",
+     "built": true,
+     "where": "ts/src/homelive.ts (ts/test/johnny_hom.test.ts)"
+    },
+    {
+     "id": "long_stays",
+     "leader": "Weekly and monthly discounts; power and water settled outside",
+     "lynkomni": "Weekly and monthly prices, meter readings with pictures on the bill, a sponsor's terms, and an exact refund for leaving early",
+     "built": true,
+     "where": "ts/src/homelive.ts (ts/test/johnny_hom.test.ts)"
+    },
+    {
+     "id": "host_shares",
+     "leader": "Co-host payouts and separate host tools for owners' statements",
+     "lynkomni": "Every part of a stay worked out exactly, corrected after a refund, with owners' statements and a manager's hand-over on a day",
+     "built": true,
+     "where": "ts/src/homelive.ts (ts/test/johnny_hom.test.ts)"
+    },
+    {
+     "id": "host_safety",
+     "leader": "Safety line and removal after review",
+     "lynkomni": "A camera report hides the listing at once with sealed proof, linked false listings found as one group, unfair refusals heard and judged by a person",
+     "built": true,
+     "where": "ts/src/homelive.ts (ts/test/johnny_hom.test.ts)"
+    },
+    {
+     "id": "town_rules",
+     "leader": "Night limits in some cities",
+     "lynkomni": "Night limits by year or any 365 days, and a ban sorted home by home with every coming guest moved or named",
+     "built": true,
+     "where": "ts/src/homelive.ts (ts/test/johnny_hom.test.ts)"
+    },
+    {
+     "id": "line_segments",
+     "leader": "Seats sold per stretch on some lines, managed by each operator's own system",
+     "lynkomni": "One seat sold for many stretches with the best fit, a longer trip never lost to a short one that fits elsewhere, and two sellers never on the same part",
+     "built": true,
+     "where": "ts/src/linelive.ts (ts/test/johnny_bus.test.ts)"
+    },
+    {
+     "id": "line_change",
+     "leader": "Rebooking after a cancelled trip",
+     "lynkomni": "A smaller bus filled by a rule anyone can read, a lift never taken away, a closed stop, a strike and a missed connection each with a free next seat or the money back",
+     "built": true,
+     "where": "ts/src/linelive.ts (ts/test/johnny_bus.test.ts)"
+    },
+    {
+     "id": "line_rush",
+     "leader": "Waiting rooms on busy days",
+     "lynkomni": "A fair order drawn by lot that anyone can work out again, with machines set aside for a person to look at",
+     "built": true,
+     "where": "ts/src/linelive.ts (ts/test/johnny_bus.test.ts)"
+    },
+    {
+     "id": "line_office",
+     "leader": "Reports for the operator",
+     "lynkomni": "The night's settlement for every owner of a bus, counted people beside tickets and cash without accusing, companies that take each other's tickets settled to the cent, luggage hand by hand, school contracts and big groups",
+     "built": true,
+     "where": "ts/src/lineops.ts (ts/test/johnny_bus.test.ts)"
+    },
+    {
+     "id": "rail_journeys",
+     "leader": "Train tickets with live times",
+     "lynkomni": "A train that divides seats everyone in the right part, a short connection is moved before arriving, money for a delay comes by itself and once, and a wheelchair place counts only with the ramp and help at both ends",
+     "built": true,
+     "where": "ts/src/raillive.ts (ts/test/johnny_trn.test.ts)"
+    },
+    {
+     "id": "rail_honest",
+     "leader": "Cheapest, fastest and greenest labels",
+     "lynkomni": "Each label is truly the best of its kind, the greenest only with a named source, split tickets only with their risk named, and a supplier's old prices stop the sale while honest buyers keep the price they were shown",
+     "built": true,
+     "where": "ts/src/raillive.ts (ts/test/johnny_trn.test.ts)"
+    },
+    {
+     "id": "boat_limits",
+     "leader": "Ferry booking with vehicles",
+     "lynkomni": "People, life jackets, deck length, weight and goods that may not travel together are checked at once at booking, the list is compared with who is on board before the ramp closes, and residents keep their places",
+     "built": true,
+     "where": "ts/src/boatlive.ts (ts/test/johnny_fry.test.ts)"
+    },
+    {
+     "id": "boat_days",
+     "leader": "Changes after a storm",
+     "lynkomni": "Medicine and food first, then everyone on the next sailing that truly has room, another ship with the same cabin or better, berths shared by several operators, a boat on request that keeps every promised time",
+     "built": true,
+     "where": "ts/src/boatlive.ts (ts/test/johnny_fry.test.ts)"
+    },
+    {
+     "id": "car_plan",
+     "leader": "Car rental with free upgrades",
+     "lynkomni": "The whole plan is worked out at every booking: nobody is promised a car that somebody else has, with the fewest upgrades and the proof that fewer are not possible, washing, one way over a border and the way home included",
+     "built": true,
+     "where": "ts/src/carlive.ts (ts/test/johnny_car.test.ts)"
+    },
+    {
+     "id": "car_proof",
+     "leader": "Charges after the return",
+     "lynkomni": "Every charge after the return carries its proof: photos of both ends decide about damage and cleaning, a fine goes to who drove at that minute, a toll once, and a limit that was shown before",
+     "built": true,
+     "where": "ts/src/carcare.ts (ts/test/johnny_car.test.ts)"
+    },
+    {
+     "id": "car_trouble",
+     "leader": "Help on the road",
+     "lynkomni": "After an accident help comes first and nothing asks for money; a recalled model is found, told and swapped; a stolen car is found without showing anybody a private trip",
+     "built": true,
+     "where": "ts/src/carcare.ts (ts/test/johnny_car.test.ts)"
+    },
+    {
+     "id": "car_work",
+     "leader": "Fleet planning",
+     "lynkomni": "The best moves between branches worked out exactly, company rules with visible exceptions, long rentals by the month, an owner who lends a car with real cover, and the year in LynkAcc",
+     "built": true,
+     "where": "ts/src/carcare.ts (ts/test/johnny_car.test.ts)"
+    },
+    {
+     "id": "ride_price",
+     "leader": "Ride hailing prices",
+     "lynkomni": "One price before the yes. Only the rule that was shown, or the rider's own yes, can move it; the top for a busy hour stays under the limit of the law, and a visitor pays what a local pays",
+     "built": true,
+     "where": "ts/src/cablive.ts (ts/test/johnny_loc.test.ts)"
+    },
+    {
+     "id": "ride_fair",
+     "leader": "Matching of drivers and riders",
+     "lynkomni": "Everyone in the order they asked, with a waiting time that is true; a driver who gives rides back after seeing the address is noticed by its pattern and a person decides; hours at the wheel count work in other apps too",
+     "built": true,
+     "where": "ts/src/cablive.ts (ts/test/johnny_loc.test.ts)"
+    },
+    {
+     "id": "ride_offline",
+     "leader": "Rides that need an app and a network",
+     "lynkomni": "Basic phones and the keeper of a rank match drivers and riders with no network, and all of it joins once later; a landmark in any language finds the place",
+     "built": true,
+     "where": "ts/src/cablive.ts and ts/src/cabcare.ts (ts/test/johnny_loc.test.ts)"
+    },
+    {
+     "id": "ride_care",
+     "leader": "School, hospital and staff rides",
+     "lynkomni": "A child is handed only to a named adult, a missing one is noticed before the bus leaves, a hospital keeps its promise with the fewest cars, and a company never reads a home address",
+     "built": true,
+     "where": "ts/src/cabcare.ts (ts/test/johnny_loc.test.ts)"
+    },
+    {
+     "id": "transfer_flight",
+     "leader": "Airport transfers that follow the flight",
+     "lynkomni": "The driver follows the flight to another airport after an agreed extra cost, says how old the flight data is, plans whole groups inside the promised wait and leaves in time with the reasons shown",
+     "built": true,
+     "where": "ts/src/xferlive.ts (ts/test/johnny_trf.test.ts)"
+    },
+    {
+     "id": "transfer_right",
+     "leader": "Drivers with name signs",
+     "lynkomni": "No full name on a sign: the guest's code proves the right driver before a bag goes in, also with no data, and papers over a border, care and bags are checked at booking",
+     "built": true,
+     "where": "ts/src/xferlive.ts (ts/test/johnny_trf.test.ts)"
+    },
+    {
+     "id": "transfer_money",
+     "leader": "Transfers on hotel bills",
+     "lynkomni": "Waiting costs only what was shown, a ride charged three times is paid once, a closed airport has three clear rules, and hotel, driver and commission add up to the bill to the last unit",
+     "built": true,
+     "where": "ts/src/xferlive.ts (ts/test/johnny_trf.test.ts)"
+    },
+    {
+     "id": "event_fair",
+     "leader": "Waiting rooms and purchase limits",
+     "lynkomni": "A drawn order for everybody who came before the opening, one place for each person, one limit over a whole tour also abroad, a draw anyone can work out again, and rings of accounts found without touching families",
+     "built": true,
+     "where": "ts/src/eventlive.ts and ts/src/eventcare.ts (ts/test/johnny_evt.test.ts)"
+    },
+    {
+     "id": "event_door",
+     "leader": "Entry scanning",
+     "lynkomni": "Each ticket has a home gate, so that a copy never gets in twice even when some gates have no network; a hall never goes above its number; a village does the same with one basic phone",
+     "built": true,
+     "where": "ts/src/eventlive.ts and ts/src/eventcare.ts (ts/test/johnny_evt.test.ts)"
+    },
+    {
+     "id": "event_truth",
+     "leader": "Changes, refunds and settlement",
+     "lynkomni": "What a buyer gets is fixed in the terms they saw, the money is never with LynkOmni, a resale never costs more than was paid, and one night's income is shared by contract to the last cent",
+     "built": true,
+     "where": "ts/src/eventcare.ts (ts/test/johnny_evt.test.ts)"
+    },
+    {
+     "id": "event_people",
+     "leader": "Accessible and separate seating",
+     "lynkomni": "Wheelchair places with a companion are counted apart and never taken by others, supporters sit apart, and a growing crowd is seen early with a person deciding",
+     "built": true,
+     "where": "ts/src/eventlive.ts and ts/src/eventcare.ts (ts/test/johnny_evt.test.ts)"
+    },
+    {
+     "id": "cinema_plan",
+     "leader": "Cinema scheduling",
+     "lynkomni": "1,900 shows a week over 74 screens with lengths, ads, cleaning, staff and contracts, and what does not fit is said",
+     "built": true,
+     "where": "ts/src/cinemalive.ts (ts/test/johnny_cin.test.ts)"
+    },
+    {
+     "id": "cinema_guest",
+     "leader": "Cinema tickets and passes",
+     "lynkomni": "The true start of the film, a choice on the own phone when a show stops, a pass that ends its day at six in the morning, help only where the equipment works today, and friends who choose and pay together",
+     "built": true,
+     "where": "ts/src/cinemalive.ts (ts/test/johnny_cin.test.ts)"
+    },
+    {
+     "id": "cinema_money",
+     "leader": "Distributor and tax reports",
+     "lynkomni": "The distributor's part shared over the screens to the last cent, taxes line by line in one basket, gift cards whose every line can be read, and a year that agrees in 12 countries",
+     "built": true,
+     "where": "ts/src/cinemalive.ts (ts/test/johnny_cin.test.ts)"
+    },
+    {
+     "id": "tour_whole",
+     "leader": "Tours with availability",
+     "lynkomni": "Guides, cars, lodges and permits are held together or nothing is sold, and the last place is one number for every site that sells it",
+     "built": true,
+     "where": "ts/src/visitlive.ts and ts/src/tourlive.ts (ts/test/johnny_tor.test.ts)"
+    },
+    {
+     "id": "tour_safe",
+     "leader": "Safety questions and waivers",
+     "lynkomni": "Health, weight, age and the hours between a dive and a flight are looked at before the sale, only the answer yes or no is kept, and a missing guest starts a call and a search at a fixed minute",
+     "built": true,
+     "where": "ts/src/tourlive.ts (ts/test/johnny_tor.test.ts)"
+    },
+    {
+     "id": "tour_fair",
+     "leader": "Refunds for changed tours",
+     "lynkomni": "Only what was promised in words decides, a changed route pays back the minutes that were lost, and a pass pays back the sight that could not be seen",
+     "built": true,
+     "where": "ts/src/tourlive.ts (ts/test/johnny_tor.test.ts)"
+    },
+    {
+     "id": "tour_village",
+     "leader": "Selling online for small guides",
+     "lynkomni": "A guide with a basic phone sells through an agent point and is paid by the partner on the same day",
+     "built": true,
+     "where": "ts/src/tourlive.ts (ts/test/johnny_tor.test.ts)"
+    },
+    {
+     "id": "table_most",
+     "leader": "Table plans",
+     "lynkomni": "The evening's plan seats as many guests as can be seated, joins tables without moving anyone, and never gives the kitchen more than it can make in half an hour",
+     "built": true,
+     "where": "ts/src/tablelive.ts and ts/src/visitlive.ts (ts/test/johnny_tbl.test.ts)"
+    },
+    {
+     "id": "table_care",
+     "leader": "Guest notes and allergies",
+     "lynkomni": "An allergy must be read by the kitchen and the waiter and asked again at the table before anything is served; notes on guests are only what they asked for themselves",
+     "built": true,
+     "where": "ts/src/tablelive.ts (ts/test/johnny_tbl.test.ts)"
+    },
+    {
+     "id": "table_fair",
+     "leader": "No-show fees and deposits",
+     "lynkomni": "A deposit starts only for a number that did not come three times without a reason, and commission is only for guests who sat down",
+     "built": true,
+     "where": "ts/src/tablelive.ts (ts/test/johnny_tbl.test.ts)"
+    },
+    {
+     "id": "table_stool",
+     "leader": "Bookings by phone",
+     "lynkomni": "A seller with four stools takes bookings in three keys on a basic phone",
+     "built": true,
+     "where": "ts/src/tablelive.ts (ts/test/johnny_tbl.test.ts)"
+    },
+    {
+     "id": "visit_all",
+     "leader": "Appointments with staff and rooms",
+     "lynkomni": "Every person, room, bed and machine a visit needs is there together with its cleaning time, or nothing is booked",
+     "built": true,
+     "where": "ts/src/apptlive.ts and ts/src/visitlive.ts (ts/test/johnny_apt.test.ts)"
+    },
+    {
+     "id": "visit_public",
+     "leader": "Public office booking",
+     "lynkomni": "One limit by person ends the sale of places, some places stay for people without a phone, and a report shows by office and area who waits longest, never for fewer than five people",
+     "built": true,
+     "where": "ts/src/apptlive.ts (ts/test/johnny_apt.test.ts)"
+    },
+    {
+     "id": "visit_private",
+     "leader": "Reminders and access",
+     "lynkomni": "A reminder on a shared phone says only that there is an appointment, a child's bookings follow what each adult may do and until when, and every look at a hidden list is kept",
+     "built": true,
+     "where": "ts/src/apptlive.ts (ts/test/johnny_apt.test.ts)"
+    },
+    {
+     "id": "visit_first_price",
+     "leader": "Price changes during the work",
+     "lynkomni": "More work needs a yes for its price and time, also from the next customer, before it goes on",
+     "built": true,
+     "where": "ts/src/apptlive.ts (ts/test/johnny_apt.test.ts)"
+    },
+    {
+     "id": "class_pass",
+     "leader": "Class passes",
+     "lynkomni": "Every use, freeze, share and refund of a pass is a line anyone can read, and money paid ahead is income only when the class was given",
+     "built": true,
+     "where": "ts/src/courselive.ts (ts/test/johnny_cls.test.ts)"
+    },
+    {
+     "id": "class_cover",
+     "leader": "Finding a replacement teacher",
+     "lynkomni": "The fullest classes get a teacher who may teach them and can be there in time, and those without one are named early",
+     "built": true,
+     "where": "ts/src/courselive.ts (ts/test/johnny_cls.test.ts)"
+    },
+    {
+     "id": "class_fair",
+     "leader": "Waiting lists and draws",
+     "lynkomni": "A free place goes to one person at a time with time to answer, dance places open in pairs, and a draw can be worked out again by anyone",
+     "built": true,
+     "where": "ts/src/courselive.ts (ts/test/johnny_cls.test.ts)"
+    },
+    {
+     "id": "class_child",
+     "leader": "Pick-up of children",
+     "lynkomni": "A child goes home only with somebody on the list for that day, and nobody swims or travels without a parent's yes",
+     "built": true,
+     "where": "ts/src/courselive.ts and ts/src/tourlive.ts (ts/test/johnny_cls.test.ts)"
+    },
+    {
+     "id": "space_true",
+     "leader": "Room and desk booking",
+     "lynkomni": "The hours to build and to clear are taken with the hours of the event, a room that stays empty is free again only when nobody is inside, and a team never comes to too few desks",
+     "built": true,
+     "where": "ts/src/spacelive.ts and ts/src/visitlive.ts (ts/test/johnny_spc.test.ts)"
+    },
+    {
+     "id": "space_door",
+     "leader": "Door access",
+     "lynkomni": "A code opens only its own doors in its own time, also offline, and whoever is inside can always get out",
+     "built": true,
+     "where": "ts/src/spacelive.ts (ts/test/johnny_spc.test.ts)"
+    },
+    {
+     "id": "space_fair",
+     "leader": "Shared fields and halls",
+     "lynkomni": "Good hours go round so that no team has two more than another, a published rule decides between two groups, and a market draw can be worked out again by anyone",
+     "built": true,
+     "where": "ts/src/spacelive.ts (ts/test/johnny_spc.test.ts)"
+    },
+    {
+     "id": "space_proof",
+     "leader": "Damage and privacy",
+     "lynkomni": "A broken thing costs what it was still worth and only with proof, and a room is called private only when its camera itself said it was off for the whole time",
+     "built": true,
+     "where": "ts/src/spacelive.ts (ts/test/johnny_spc.test.ts)"
+    },
+    {
+     "id": "mixed_order",
+     "leader": "Trips from one search",
+     "lynkomni": "One order can hold any of LynkBooking's services in several currencies; each part has its own ticket, rule and refund, and a part that fails never touches the others",
+     "built": true,
+     "where": "ts/src/bookmix.ts (ts/test/johnny_bkg2.test.ts)"
+    },
+    {
+     "id": "mixed_words",
+     "leader": "Searching in everyday words",
+     "lynkomni": "One sentence finds several services at once and shows what it understood before it looks",
+     "built": true,
+     "where": "ts/src/bookmix.ts (ts/test/johnny_bkg2.test.ts)"
+    },
+    {
+     "id": "mixed_safe",
+     "leader": "Security of business accounts",
+     "lynkomni": "A staff account that does what it never does is stopped for a person to look at, and all it changed can be put back",
+     "built": true,
+     "where": "ts/src/bookmix.ts (ts/test/johnny_bkg2.test.ts)"
+    }
+   ],
    "tasks_target": 510,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "BKG-01",
+    "BKG-02",
+    "BKG-03",
+    "BKG-04",
+    "BKG-05",
+    "BKG-06",
+    "BKG-07",
+    "BKG-08",
+    "BKG-09",
+    "BKG-10",
+    "BKG-11",
+    "BKG-12",
+    "BKG-13",
+    "BKG-14",
+    "BKG-15",
+    "BKG-16",
+    "BKG-17",
+    "BKG-18",
+    "BKG-19",
+    "BKG-20",
+    "FLY-01",
+    "FLY-02",
+    "FLY-03",
+    "FLY-04",
+    "FLY-05",
+    "FLY-06",
+    "FLY-08",
+    "FLY-09",
+    "FLY-10",
+    "FLY-11",
+    "FLY-12",
+    "FLY-22",
+    "FLY-23",
+    "FLY-24",
+    "FLY-25",
+    "FLY-26",
+    "FLY-07",
+    "FLY-13",
+    "FLY-14",
+    "FLY-15",
+    "FLY-17",
+    "FLY-19",
+    "FLY-20",
+    "FLY-21",
+    "FLY-27",
+    "FLY-28",
+    "FLY-29",
+    "FLY-30",
+    "HTL-01",
+    "HTL-02",
+    "HTL-03",
+    "HTL-04",
+    "HTL-05",
+    "HTL-07",
+    "HTL-08",
+    "HTL-10",
+    "HTL-11",
+    "HTL-14",
+    "HTL-15",
+    "HTL-16",
+    "HTL-17",
+    "HTL-19",
+    "HTL-20",
+    "HTL-21",
+    "HTL-22",
+    "HTL-23",
+    "HTL-24",
+    "HTL-25",
+    "HTL-26",
+    "HTL-27",
+    "HTL-28",
+    "HTL-29",
+    "HOM-01",
+    "HOM-02",
+    "HOM-03",
+    "HOM-04",
+    "HOM-05",
+    "HOM-06",
+    "HOM-07",
+    "HOM-08",
+    "HOM-09",
+    "HOM-10",
+    "HOM-12",
+    "HOM-13",
+    "HOM-14",
+    "HOM-15",
+    "HOM-16",
+    "HOM-17",
+    "HOM-18",
+    "HOM-20",
+    "HOM-21",
+    "HOM-22",
+    "HOM-23",
+    "HOM-24",
+    "HOM-25",
+    "HOM-26",
+    "HOM-27",
+    "HOM-29",
+    "HOM-30",
+    "BUS-01",
+    "BUS-02",
+    "BUS-03",
+    "BUS-04",
+    "BUS-05",
+    "BUS-06",
+    "BUS-07",
+    "BUS-08",
+    "BUS-09",
+    "BUS-10",
+    "BUS-11",
+    "BUS-12",
+    "BUS-13",
+    "BUS-14",
+    "BUS-15",
+    "BUS-16",
+    "BUS-17",
+    "BUS-18",
+    "BUS-19",
+    "BUS-20",
+    "BUS-21",
+    "BUS-22",
+    "BUS-23",
+    "BUS-24",
+    "BUS-25",
+    "BUS-26",
+    "BUS-27",
+    "BUS-28",
+    "BUS-29",
+    "BUS-30",
+    "TRN-01",
+    "TRN-02",
+    "TRN-03",
+    "TRN-04",
+    "TRN-05",
+    "TRN-06",
+    "TRN-07",
+    "TRN-08",
+    "TRN-09",
+    "TRN-10",
+    "TRN-11",
+    "TRN-12",
+    "TRN-13",
+    "TRN-14",
+    "TRN-15",
+    "TRN-16",
+    "TRN-17",
+    "TRN-18",
+    "TRN-19",
+    "TRN-20",
+    "TRN-21",
+    "TRN-22",
+    "TRN-23",
+    "TRN-24",
+    "TRN-25",
+    "TRN-26",
+    "TRN-27",
+    "TRN-28",
+    "TRN-29",
+    "TRN-30",
+    "FRY-01",
+    "FRY-02",
+    "FRY-03",
+    "FRY-04",
+    "FRY-05",
+    "FRY-06",
+    "FRY-07",
+    "FRY-08",
+    "FRY-09",
+    "FRY-10",
+    "FRY-11",
+    "FRY-12",
+    "FRY-13",
+    "FRY-14",
+    "FRY-15",
+    "FRY-16",
+    "FRY-17",
+    "FRY-18",
+    "FRY-19",
+    "FRY-20",
+    "FRY-21",
+    "FRY-22",
+    "FRY-23",
+    "FRY-24",
+    "FRY-25",
+    "FRY-26",
+    "FRY-27",
+    "FRY-28",
+    "FRY-29",
+    "FRY-30",
+    "CAR-01",
+    "CAR-02",
+    "CAR-03",
+    "CAR-04",
+    "CAR-05",
+    "CAR-06",
+    "CAR-07",
+    "CAR-08",
+    "CAR-09",
+    "CAR-10",
+    "CAR-11",
+    "CAR-12",
+    "CAR-13",
+    "CAR-14",
+    "CAR-15",
+    "CAR-16",
+    "CAR-17",
+    "CAR-18",
+    "CAR-19",
+    "CAR-20",
+    "CAR-21",
+    "CAR-22",
+    "CAR-23",
+    "CAR-24",
+    "CAR-25",
+    "CAR-26",
+    "CAR-27",
+    "CAR-28",
+    "CAR-29",
+    "CAR-30",
+    "LOC-01",
+    "LOC-02",
+    "LOC-03",
+    "LOC-04",
+    "LOC-05",
+    "LOC-06",
+    "LOC-07",
+    "LOC-08",
+    "LOC-09",
+    "LOC-10",
+    "LOC-11",
+    "LOC-12",
+    "LOC-13",
+    "LOC-14",
+    "LOC-15",
+    "LOC-16",
+    "LOC-17",
+    "LOC-18",
+    "LOC-19",
+    "LOC-20",
+    "LOC-21",
+    "LOC-22",
+    "LOC-23",
+    "LOC-24",
+    "LOC-25",
+    "LOC-26",
+    "LOC-27",
+    "LOC-28",
+    "LOC-29",
+    "LOC-30",
+    "TRF-01",
+    "TRF-02",
+    "TRF-03",
+    "TRF-04",
+    "TRF-05",
+    "TRF-06",
+    "TRF-07",
+    "TRF-08",
+    "TRF-09",
+    "TRF-10",
+    "TRF-11",
+    "TRF-12",
+    "TRF-13",
+    "TRF-14",
+    "TRF-15",
+    "TRF-16",
+    "TRF-17",
+    "TRF-18",
+    "TRF-19",
+    "TRF-20",
+    "TRF-21",
+    "TRF-22",
+    "TRF-23",
+    "TRF-24",
+    "TRF-25",
+    "TRF-26",
+    "TRF-27",
+    "TRF-28",
+    "TRF-29",
+    "TRF-30",
+    "EVT-01",
+    "EVT-02",
+    "EVT-03",
+    "EVT-04",
+    "EVT-05",
+    "EVT-06",
+    "EVT-07",
+    "EVT-08",
+    "EVT-09",
+    "EVT-10",
+    "EVT-11",
+    "EVT-12",
+    "EVT-13",
+    "EVT-14",
+    "EVT-15",
+    "EVT-16",
+    "EVT-17",
+    "EVT-18",
+    "EVT-19",
+    "EVT-20",
+    "EVT-21",
+    "EVT-22",
+    "EVT-23",
+    "EVT-24",
+    "EVT-25",
+    "EVT-26",
+    "EVT-27",
+    "EVT-28",
+    "EVT-29",
+    "EVT-30",
+    "CIN-01",
+    "CIN-02",
+    "CIN-03",
+    "CIN-04",
+    "CIN-05",
+    "CIN-06",
+    "CIN-07",
+    "CIN-08",
+    "CIN-09",
+    "CIN-10",
+    "CIN-11",
+    "CIN-12",
+    "CIN-13",
+    "CIN-14",
+    "CIN-15",
+    "CIN-16",
+    "CIN-17",
+    "CIN-18",
+    "CIN-19",
+    "CIN-20",
+    "CIN-21",
+    "CIN-22",
+    "CIN-23",
+    "CIN-24",
+    "CIN-25",
+    "CIN-26",
+    "CIN-27",
+    "CIN-28",
+    "CIN-29",
+    "CIN-30",
+    "TOR-01",
+    "TOR-02",
+    "TOR-03",
+    "TOR-04",
+    "TOR-05",
+    "TOR-06",
+    "TOR-07",
+    "TOR-08",
+    "TOR-09",
+    "TOR-10",
+    "TOR-11",
+    "TOR-12",
+    "TOR-13",
+    "TOR-14",
+    "TOR-15",
+    "TOR-16",
+    "TOR-17",
+    "TOR-18",
+    "TOR-19",
+    "TOR-20",
+    "TOR-21",
+    "TOR-22",
+    "TOR-23",
+    "TOR-24",
+    "TOR-25",
+    "TOR-26",
+    "TOR-27",
+    "TOR-28",
+    "TOR-29",
+    "TOR-30",
+    "TBL-01",
+    "TBL-02",
+    "TBL-03",
+    "TBL-04",
+    "TBL-05",
+    "TBL-06",
+    "TBL-07",
+    "TBL-08",
+    "TBL-09",
+    "TBL-10",
+    "TBL-11",
+    "TBL-12",
+    "TBL-13",
+    "TBL-14",
+    "TBL-15",
+    "TBL-16",
+    "TBL-17",
+    "TBL-18",
+    "TBL-19",
+    "TBL-20",
+    "TBL-21",
+    "TBL-22",
+    "TBL-23",
+    "TBL-24",
+    "TBL-25",
+    "TBL-26",
+    "TBL-27",
+    "TBL-28",
+    "TBL-29",
+    "TBL-30",
+    "APT-01",
+    "APT-02",
+    "APT-03",
+    "APT-04",
+    "APT-05",
+    "APT-06",
+    "APT-07",
+    "APT-08",
+    "APT-09",
+    "APT-10",
+    "APT-11",
+    "APT-12",
+    "APT-13",
+    "APT-14",
+    "APT-15",
+    "APT-16",
+    "APT-17",
+    "APT-18",
+    "APT-19",
+    "APT-20",
+    "APT-21",
+    "APT-22",
+    "APT-23",
+    "APT-24",
+    "APT-25",
+    "APT-26",
+    "APT-27",
+    "APT-28",
+    "APT-29",
+    "APT-30",
+    "CLS-01",
+    "CLS-02",
+    "CLS-03",
+    "CLS-04",
+    "CLS-05",
+    "CLS-06",
+    "CLS-07",
+    "CLS-08",
+    "CLS-09",
+    "CLS-10",
+    "CLS-11",
+    "CLS-12",
+    "CLS-13",
+    "CLS-14",
+    "CLS-15",
+    "CLS-16",
+    "CLS-17",
+    "CLS-18",
+    "CLS-19",
+    "CLS-20",
+    "CLS-21",
+    "CLS-22",
+    "CLS-23",
+    "CLS-24",
+    "CLS-25",
+    "CLS-26",
+    "CLS-27",
+    "CLS-28",
+    "CLS-29",
+    "CLS-30",
+    "SPC-01",
+    "SPC-02",
+    "SPC-03",
+    "SPC-04",
+    "SPC-05",
+    "SPC-06",
+    "SPC-07",
+    "SPC-08",
+    "SPC-09",
+    "SPC-10",
+    "SPC-11",
+    "SPC-12",
+    "SPC-13",
+    "SPC-14",
+    "SPC-15",
+    "SPC-16",
+    "SPC-17",
+    "SPC-18",
+    "SPC-19",
+    "SPC-20",
+    "SPC-21",
+    "SPC-22",
+    "SPC-23",
+    "SPC-24",
+    "SPC-25",
+    "SPC-26",
+    "SPC-27",
+    "SPC-28",
+    "SPC-29",
+    "SPC-30",
+    "BKG-21",
+    "BKG-22",
+    "BKG-23",
+    "BKG-24",
+    "BKG-25",
+    "BKG-26",
+    "BKG-27",
+    "BKG-28",
+    "BKG-29",
+    "BKG-30"
+   ],
+   "status": "building",
+   "compared": "2026-12-24"
   },
   {
    "id": "lynkessential",
@@ -2514,7 +3601,7 @@
      "leader": "Check-in, SOS and emergency call buttons",
      "lynkomni": "A trip plan the cloud watches tells trusted contacts when nobody checks in, even with a dead phone",
      "built": true,
-     "where": "identity/arrive_safe.py"
+     "where": "identity/arrive_safe.py; for people sent out to work, alone or in a team, ts/src/outteams.ts (ts/test/outteams.test.ts)"
     },
     {
      "id": "one_incident",
@@ -2784,8 +3871,8 @@
      "id": "cloud",
      "leader": "Cloud archives and encryption",
      "lynkomni": "Video encrypted before it leaves the site, with cloud copies by plan, in the cloud part",
-     "built": false,
-     "build_in": "9"
+     "built": true,
+     "where": "core/camera_keys.py, services/camera_cloud.py, services/cctv_cloud.py (tests/test_cctv_cloud.py); the storage itself is a sandbox until video_storage is ready"
     },
     {
      "id": "camera_care",
@@ -3295,8 +4382,8 @@
     {
      "id": "digital_signage",
      "leader": "Digital signage content between calls",
-     "lynkomni": "Not yet",
-     "built": false,
+     "lynkomni": "The business's own news and offers on the calling screen and the order board between calls, with approval, first and last day, and without internet",
+     "built": true,
      "build_in": "13"
     },
     {
@@ -3652,8 +4739,8 @@
      "id": "cloud_parts",
      "leader": "Everything on the server",
      "lynkomni": "The new parts in the cloud beside the orders already there: lists, instructions, held rates, asks and alerts, with their events, messages and automations",
-     "built": false,
-     "build_in": "10"
+     "built": true,
+     "where": "services/exchange_cloud.py, services/exchange_office.py (tests/test_exchange_cloud.py)"
     },
     {
      "id": "api",
@@ -4242,12 +5329,151 @@
    "name": "LynkSchool",
    "kind": "product",
    "home_section": "9B",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "PowerSchool SIS (over 60 million students and 18,000 customers in more than 90 countries by its own figures); a leading school system outside North America is compared in the next piece",
+   "sources": [
+    "https://www.businesswire.com/news/home/20240813927044",
+    "https://go.powerschool.com/rs/861-RMI-846/images/PowerSchool_SIS_Feature_Flyer.pdf",
+    "https://www.alabamaachieves.org/wp-content/uploads/2021/07/PowerSchool-SIS_Overview-Flyer.pdf",
+    "https://www.trustradius.com/products/powerschool-student-information-system"
+   ],
+   "gaps": [
+    {
+     "id": "register",
+     "leader": "Attendance by teachers with reports",
+     "lynkomni": "A register for each session that keeps every correction with its reason, tells guardians once, and shows who is not marked yet",
+     "built": true,
+     "where": "ts/src/schoollive.ts (ts/test/schoollive.test.ts)"
+    },
+    {
+     "id": "gradebook",
+     "leader": "A gradebook with standards and a comment bank",
+     "lynkomni": "Marks as whole points with weights, worked exactly and rounded once; excused is never counted as nothing; quiz marks wait for the teacher",
+     "built": true,
+     "where": "ts/src/schoollive.ts (ts/test/schoollive.test.ts)"
+    },
+    {
+     "id": "report_cards",
+     "leader": "Report cards and progress reports",
+     "lynkomni": "A card approved by someone who did not write it, never changed afterwards, never held back over money",
+     "built": true,
+     "where": "ts/src/schoollive.ts (ts/test/schoollive.test.ts)"
+    },
+    {
+     "id": "guardian_view",
+     "leader": "One portal for a family with several children",
+     "lynkomni": "Each guardian sees only their own learners, within the limits a court or the school set, and every look is written down",
+     "built": true,
+     "where": "ts/src/schoollive.ts (ts/test/schoollive.test.ts)"
+    },
+    {
+     "id": "enrolment",
+     "leader": "Online registration and enrolment",
+     "lynkomni": "Applications, waiting list, entrance tests and a named person who admits; the guardian does it once for several children",
+     "built": true,
+     "where": "ts/src/schooladmit.ts (ts/test/schoolfees.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "scheduling",
+     "leader": "A master scheduler",
+     "lynkomni": "A timetable built and checked for teachers, rooms and classes, proposed by LynkAssist and confirmed by the head, with cover lessons",
+     "built": true,
+     "where": "ts/src/schooltime.ts (ts/test/schooltime.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "fees",
+     "leader": "Fee collection and online payment",
+     "lynkomni": "Fees as LynkInv invoices paid by link or cash, family statements, payment plans, sponsors and grants; a learner is never locked out over money",
+     "built": true,
+     "where": "ts/src/schoolfees.ts (ts/test/schoolfees.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "health_safety",
+     "leader": "Health records and incidents",
+     "lynkomni": "Health notes only for those who need them, incidents, visitors, an emergency roll call that works offline, a private line about bullying",
+     "built": true,
+     "where": "ts/src/schoolcare.ts (ts/test/schoolcare.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "transport_meals",
+     "leader": "Transport in day-to-day operations",
+     "lynkomni": "Bus routes with attendance on the bus, never a child's position; meals with allergy alerts and free meals nobody else sees",
+     "built": true,
+     "where": "ts/src/schoolcare.ts (ts/test/schoolcare.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "library_assets",
+     "leader": "Library and school property through partners",
+     "lynkomni": "Textbooks, library loans and devices issued to a learner and returned",
+     "built": true,
+     "where": "ts/src/schoolcare.ts (ts/test/schoolcare.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "exams",
+     "leader": "Assessment management",
+     "lynkomni": "Exam timetable, seating with no clash, question bank and results that come back as proposed marks",
+     "built": false,
+     "build_in": "9B"
+    },
+    {
+     "id": "state_reports",
+     "leader": "State and provincial reporting with validation",
+     "lynkomni": "Returns for a ministry built from the records with every total traced, checked before sending; totals only outside the school",
+     "built": true,
+     "where": "ts/src/schoolyears.ts (ts/test/schoolyears.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "early_warning",
+     "leader": "An at-risk dashboard",
+     "lynkomni": "A flag for a named person with its reasons, never a verdict and never sent by itself",
+     "built": true,
+     "where": "ts/src/schoolyears.ts (ts/test/schoolyears.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "transcripts",
+     "leader": "Transcripts, class rank and grade point averages",
+     "lynkomni": "A learner's record over the years with a check code, in up to two languages, moved to a new school with the guardian's agreement",
+     "built": true,
+     "where": "ts/src/schoolyears.ts (ts/test/schoolyears.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "offline",
+     "leader": "Not named in the pages read",
+     "lynkomni": "The school keeper device: registers, marks, cash fees and roll call without internet for days, joined once",
+     "built": true,
+     "where": "ts/src/schoolyears.ts (ts/test/schoolyears.test.ts); its screens follow in 9B"
+    },
+    {
+     "id": "move_in",
+     "leader": "Data import",
+     "lynkomni": "Learners, guardians, classes and past marks moved in with a check report",
+     "built": true,
+     "where": "ts/src/schoolyears.ts (ts/test/schoolyears.test.ts); its screens follow in 9B"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "SCH-01",
+    "SCH-02",
+    "SCH-03",
+    "SCH-04",
+    "SCH-05",
+    "SCH-06",
+    "SCH-07",
+    "SCH-08",
+    "SCH-09",
+    "SCH-10",
+    "SCH-11",
+    "SCH-12",
+    "SCH-13",
+    "SCH-14",
+    "SCH-15",
+    "SCH-16",
+    "SCH-17",
+    "SCH-18",
+    "SCH-19",
+    "SCH-20"
+   ],
+   "status": "building"
   },
   {
    "id": "lynkacademy",
@@ -4401,12 +5627,194 @@
    "name": "LynkProperty",
    "kind": "product",
    "home_section": "9B",
-   "leader": null,
-   "sources": [],
-   "gaps": [],
+   "leader": "Yardi Voyager (homes and commercial property for the largest owners; a judgement); AppFolio and RealPage are compared too",
+   "sources": [
+    "https://www.g2.com/compare/realpage-vs-yardi-voyager-vs-appfolio",
+    "https://www.g2.com/products/yardi-voyager/features",
+    "https://www.yardi.com/market/commercial/",
+    "https://resources.yardi.com/documents/voyager-commercial-brochure",
+    "https://www.appfolio.com/blog/top-tools-for-multifamily-property-management-2026"
+   ],
+   "gaps": [
+    {
+     "id": "agreements",
+     "leader": "Leases, amendments and renewals",
+     "lynkomni": "Agreements signed on a fingerprint, agreed by someone else, changed only by a new signed page; two never hold one unit, beds included",
+     "built": true,
+     "where": "ts/src/propertylive.ts (ts/test/propertylive.test.ts)"
+    },
+    {
+     "id": "rent",
+     "leader": "Rent charging, rises and concessions",
+     "lynkomni": "Each period billed exactly once, worked day by day and rounded once; rises only as agreed, told in time, held at the ceiling",
+     "built": true,
+     "where": "ts/src/propertylive.ts (ts/test/propertylive.test.ts)"
+    },
+    {
+     "id": "receipts",
+     "leader": "Payments, arrears and late fees",
+     "lynkomni": "Oldest first or as the tenant names it, credit kept, plans that add up; late fees only where the country's rule is confirmed",
+     "built": true,
+     "where": "ts/src/propertylive.ts (ts/test/propertylive.test.ts)"
+    },
+    {
+     "id": "deposits",
+     "leader": "Deposit accounting",
+     "lynkomni": "Where it is held, line by line with what was seen, answered by the tenant; what nobody argues about goes back at once",
+     "built": true,
+     "where": "ts/src/propertylive.ts (ts/test/propertylive.test.ts)"
+    },
+    {
+     "id": "owners",
+     "leader": "Owner statements and payouts",
+     "lynkomni": "Shares by the day, a fee, costs and a reserve that always add up, and a proof that nothing is lost",
+     "built": true,
+     "where": "ts/src/propertylive.ts (ts/test/propertylive.test.ts)"
+    },
+    {
+     "id": "applying",
+     "leader": "Applications and tenant screening",
+     "lynkomni": "The same questions for everybody, questions that may never be asked, a named person decides, a second look",
+     "built": true,
+     "where": "ts/src/propertylive.ts (ts/test/propertylive.test.ts)"
+    },
+    {
+     "id": "recoveries",
+     "leader": "Service charge recoveries with gross-up, base years and caps",
+     "lynkomni": "All of them, never above what was spent, the landlord's part always shown, closed by someone else",
+     "built": true,
+     "where": "ts/src/propertyspace.ts (ts/test/propertyspace.test.ts)"
+    },
+    {
+     "id": "sales_rent",
+     "leader": "Percentage rent for shops",
+     "lynkomni": "Steps, natural step, part years, corrected reports that keep the old one",
+     "built": true,
+     "where": "ts/src/propertyspace.ts (ts/test/propertyspace.test.ts)"
+    },
+    {
+     "id": "dates",
+     "leader": "Critical dates and options",
+     "lynkomni": "Key dates in one list, choices only inside their days, first refusal never passed over",
+     "built": true,
+     "where": "ts/src/propertyspace.ts (ts/test/propertyspace.test.ts)"
+    },
+    {
+     "id": "even_rent",
+     "leader": "Straight-line rent for the books",
+     "lynkomni": "Free months and steps spread by days, ending exactly at nothing",
+     "built": true,
+     "where": "ts/src/propertyspace.ts (ts/test/propertyspace.test.ts)"
+    },
+    {
+     "id": "repairs",
+     "leader": "Maintenance requests and vendors",
+     "lynkomni": "Danger first, hours for each haste, papers of outside workers, the tenant's yes to enter, reopened with its history",
+     "built": true,
+     "where": "ts/src/propertycare.ts (ts/test/propertycare.test.ts)"
+    },
+    {
+     "id": "upkeep",
+     "leader": "Preventive maintenance and inspections",
+     "lynkomni": "Upkeep that comes round once each time, papers that end, moving out beside moving in with wear apart",
+     "built": true,
+     "where": "ts/src/propertycare.ts (ts/test/propertycare.test.ts)"
+    },
+    {
+     "id": "meters",
+     "leader": "Utility billing",
+     "lynkomni": "Meters that go round, new meters never guessed across, a shared meter that adds up exactly",
+     "built": true,
+     "where": "ts/src/propertycare.ts (ts/test/propertycare.test.ts)"
+    },
+    {
+     "id": "turns",
+     "leader": "Make-ready board",
+     "lynkomni": "Steps in order, the last check by someone else, keys followed",
+     "built": true,
+     "where": "ts/src/propertycare.ts (ts/test/propertycare.test.ts)"
+    },
+    {
+     "id": "associations",
+     "leader": "Association management",
+     "lynkomni": "Budgets by weight, votes with quorum, shared spaces never booked twice",
+     "built": true,
+     "where": "ts/src/propertycare.ts (ts/test/propertycare.test.ts)"
+    },
+    {
+     "id": "forecast",
+     "leader": "Budgeting and forecasting",
+     "lynkomni": "Months ahead from signed agreements, a budget beside what really happened",
+     "built": true,
+     "where": "ts/src/propertyahead.ts (ts/test/johnny_prp.test.ts)"
+    },
+    {
+     "id": "suggested_rent",
+     "leader": "Revenue management that sets rents",
+     "lynkomni": "A range from the business's own agreements only, never from other landlords, never decided by a computer",
+     "built": true,
+     "where": "ts/src/propertyahead.ts (ts/test/johnny_prp.test.ts)"
+    },
+    {
+     "id": "screens",
+     "leader": "Portals for tenants, owners and staff",
+     "lynkomni": "Pages for the office, the tenant and the owner on every device, in every language, online and offline",
+     "built": true,
+     "where": "ts/src/propertyview.ts, ts/src/propertymore.ts, web/emulators/property-home and web/emulators/property-care-phone"
+    },
+    {
+     "id": "lease_reading",
+     "leader": "AI that reads an agreement and fills in its terms",
+     "lynkomni": "LynkAssist drafts the terms from a file, each beside its own words, and a person confirms",
+     "built": true,
+     "where": "ts/src/propertyread.ts and ts/src/propertywide.ts"
+    },
+    {
+     "id": "group_reports",
+     "leader": "Investor and portfolio reports",
+     "lynkomni": "Rent, let, late, yield and ending agreements across all places, each currency apart",
+     "built": true,
+     "where": "ts/src/propertyacross.ts and ts/src/propertywide.ts"
+    },
+    {
+     "id": "adverts_out",
+     "leader": "Ads sent to property sites",
+     "lynkomni": "One ad for each home, sent to outside sites through partners, live only when the site says so, and taken down everywhere when the home is let",
+     "built": true,
+     "where": "ts/src/propertylinks.ts and ts/src/propertyjoin.ts"
+    },
+    {
+     "id": "cover",
+     "leader": "Renters' insurance and guarantees",
+     "lynkomni": "Through a licensed insurer: the price shown first, cover only when the insurer confirms it, a claim never above the late rent",
+     "built": true,
+     "where": "ts/src/propertylinks.ts and ts/src/propertyjoin.ts"
+    }
+   ],
    "tasks_target": 20,
-   "johnny_tasks": [],
-   "status": "to_find"
+   "johnny_tasks": [
+    "PRP-01",
+    "PRP-02",
+    "PRP-03",
+    "PRP-04",
+    "PRP-05",
+    "PRP-06",
+    "PRP-07",
+    "PRP-08",
+    "PRP-09",
+    "PRP-10",
+    "PRP-11",
+    "PRP-12",
+    "PRP-13",
+    "PRP-14",
+    "PRP-15",
+    "PRP-16",
+    "PRP-17",
+    "PRP-18",
+    "PRP-19",
+    "PRP-20"
+   ],
+   "status": "building"
   },
   {
    "id": "lynkfiles",
@@ -5625,9 +7033,9 @@
    "status": "building"
   },
   {
-   "id": "support",
+   "id": "lynksupport",
    "name": "LynkSupport",
-   "kind": "platform_service",
+   "kind": "product",
    "home_section": "6",
    "leader": "Salesforce Service Cloud (case management, Omni-Channel routing, knowledge-grounded replies, swarming with Expert Finder, Customer Service Incident Management and the self-service help centre; a Leader in the 2025 Gartner Magic Quadrant for the CRM Customer Engagement Center for the sixteenth year), with ServiceNow Customer Service Management Zendesk and Intercom compared",
    "sources": [
@@ -6492,9 +7900,8 @@
     {
      "id": "delivery_network",
      "leader": "Its own delivery network",
-     "lynkomni": "Not yet: delivery companies and riders signed and verified for each country, and the seller's own riders",
-     "built": false,
-     "build_in": "7B"
+     "lynkomni": "Delivery companies and riders checked in full by two people (services/deliverers.py); only they are offered on an order and only they leave with it (services/market.py), beside the seller's own riders and couriers; each country opens as its delivery partners sign",
+     "built": true
     },
     {
      "id": "seller_figures",
@@ -6583,14 +7990,14 @@
     {
      "id": "report_everywhere",
      "leader": "A flagging API a platform wires into its own screens",
-     "lynkomni": "Report on every listing, shop, advert, message, review, job and property advert and profile through one shared part, with the thing reported attached by its id, never retyped; a new kind joins the register first",
+     "lynkomni": "Report on every listing, shop, ad, message, review, job and property ad and profile through one shared part, with the thing reported attached by its id, never retyped; a new kind joins the register first",
      "built": false,
      "build_in": "6"
     },
     {
      "id": "report_forms",
      "leader": "Custom queues by policy",
-     "lynkomni": "The forms of 67.14, 68.14 and 69.14 (marketplaces, a fake voting page, job and property adverts, a fake email, an ad) as rows of one register, each with its questions, urgency and desk",
+     "lynkomni": "The forms of 67.14, 68.14 and 69.14 (marketplaces, a fake voting page, job and property ads, a fake email, an ad) as rows of one register, each with its questions, urgency and desk",
      "built": true,
      "where": "catalog/safety.v1.json things and reasons (each with its urgency, desk and first look); ts/src/safetyview.ts reportFormHtml"
     },

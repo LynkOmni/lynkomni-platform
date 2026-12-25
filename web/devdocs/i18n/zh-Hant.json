@@ -126,7 +126,7 @@
   "dc_x_agent_only": "此金鑰屬於 AI 代理。只能在代理入口使用。",
   "dc_x_agent_stopped": "智慧代理已停止。",
   "dc_x_agent_waits": "等待您同意的更改太多。請先答覆這些更改。",
-  "dc_x_app_stopped": "應用已停止。所有者可以開啟它。",
+  "dc_x_app_stopped": "應用已停止。擁有者可以開啟它。",
   "dc_x_bad_key": "無法識別此金鑰。請重新複製完整金鑰。",
   "dc_x_cap_reached": "已達到每月限額。請提高限額或等到下個月。",
   "dc_x_coming_soon": "即將在您的國家推出。",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
+ "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
  "texts": {
   "agr_batches": "Envois groupés",
   "agr_bulk": "Envoyer à plusieurs",
@@ -1280,7 +1280,6 @@
   "wk_hint_person": "Par exemple : Grace",
   "wk_hours": "{n} h",
   "wk_joining": "Arrivée : {done} sur {total} faits",
-  "wk_late": "En retard",
   "wk_leave_annual": "Congés annuels",
   "wk_leave_approved_note": "Congé approuvé. La personne est prévenue dans sa langue.",
   "wk_leave_compassionate": "Congé pour événement familial",

@@ -1014,6 +1014,48 @@
      "quantity": "whole",
      "received_on": "date"
     }
+   },
+   "learners": {
+    "columns": [
+     "ref",
+     "name",
+     "class",
+     "start_on",
+     "adult",
+     "guardian_ref",
+     "household"
+    ],
+    "required": [
+     "ref",
+     "name",
+     "class",
+     "start_on"
+    ],
+    "ref": "ref",
+    "types": {
+     "start_on": "date"
+    }
+   },
+   "past_marks": {
+    "columns": [
+     "learner_ref",
+     "year",
+     "subject",
+     "mark"
+    ],
+    "required": [
+     "learner_ref",
+     "year",
+     "subject",
+     "mark"
+    ],
+    "ref": null,
+    "types": {
+     "mark": "whole"
+    },
+    "known": {
+     "learner_ref": "learners"
+    }
    }
   },
   "date_formats": [
@@ -1065,6 +1107,7 @@
   "lynkops": "ops",
   "lynksuite": "suite",
   "lynkcheck": "check",
-  "lynkmap": "map"
+  "lynkmap": "map",
+  "lynksupport": "support"
  }
 }

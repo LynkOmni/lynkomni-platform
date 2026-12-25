@@ -71,7 +71,8 @@
   ],
   "privacy": [
    "looks"
-  ]
+  ],
+  "kiosk": []
  },
  "can": {
   "register": [
@@ -79,7 +80,8 @@
    "nurse",
    "doctor",
    "clinical_lead",
-   "community"
+   "community",
+   "kiosk"
   ],
   "join": [
    "clinical_lead",
@@ -97,7 +99,8 @@
    "nurse",
    "doctor",
    "clinical_lead",
-   "community"
+   "community",
+   "kiosk"
   ],
   "settle": [
    "doctor",
@@ -191,6 +194,33 @@
    "nurse",
    "clinical_lead",
    "reception"
+  ],
+  "home": [
+   "community",
+   "nurse",
+   "clinical_lead"
+  ],
+  "assign": [
+   "nurse",
+   "clinical_lead"
+  ],
+  "arrivals": [
+   "reception",
+   "nurse",
+   "doctor",
+   "clinical_lead"
+  ],
+  "call": [
+   "nurse",
+   "doctor",
+   "clinical_lead"
+  ],
+  "cover": [
+   "reception",
+   "billing",
+   "clinical_lead",
+   "nurse",
+   "doctor"
   ]
  },
  "always_together": [
@@ -1040,5 +1070,150 @@
   "fluid_most_ml": 5000,
   "shift_ends_when_taken_over": true,
   "doctor_before_leaving": true
+ },
+ "homes": {
+  "note": "Everything home visits decide (section 121.12). The danger signs, vaccine dates and waits are the ministry's or the clinical lead's own, never written here.",
+  "reasons": [
+   "danger",
+   "not_arrived",
+   "never",
+   "visit",
+   "vaccine"
+  ],
+  "ends": [
+   "seen",
+   "nobody",
+   "not_wanted",
+   "moved"
+  ],
+  "every_sign_is_asked": true,
+  "danger_needs_an_answer": true,
+  "position_is_never_kept": true
+ },
+ "check_in": {
+  "note": "Check-in by the person who arrives (section 121.12). The clinic's rooms, minutes and codes are its own and handed in.",
+  "needs": [
+   "wheelchair",
+   "sign_language",
+   "reading",
+   "quiet"
+  ],
+  "code_tries": 5,
+  "clear_after_seconds": 60,
+  "ask_seconds": 15,
+  "never_says_who_is_known": true,
+  "never_shows_a_name": true,
+  "never_gives_a_colour": true,
+  "help_again_minutes": 2,
+  "help_quiet_minutes": 10
+ },
+ "board": {
+  "note": "The waiting room screen (section 121.12). Rooms and the minutes one person takes are the clinic's own and handed in. The call numbers are LynkQueue's own (ts/src/queue.ts).",
+  "call_times": 3,
+  "put_back_after": 3,
+  "show_calls": 4,
+  "voices": 2,
+  "old_after_seconds": 90,
+  "never_shows_a_name": true,
+  "never_says_why": true,
+  "never_calls_somebody_in_danger": true,
+  "nobody_is_dropped": true
+ },
+ "cover_desk": {
+  "note": "The insurer's own desk (section 121.12, group 9). LynkMedix carries, shows and reminds; every decision is written by a named person at the insurer, or is a yes by the insurer's own rule. Plans, prices, rules and grace days are the insurer's own.",
+  "roles": {
+   "claims": [
+    "decide",
+    "approval"
+   ],
+   "members": [
+    "issue"
+   ],
+   "senior": [
+    "decide",
+    "approval",
+    "issue",
+    "appeal",
+    "rule",
+    "pay",
+    "release",
+    "plan"
+   ],
+   "payments": [
+    "pay",
+    "release"
+   ]
+  },
+  "asks": [
+   "join",
+   "family",
+   "leave",
+   "lost_card",
+   "died"
+  ],
+  "flags": [
+   "likely_double",
+   "not_in_plan",
+   "not_covered_that_day",
+   "over_the_limit"
+  ],
+  "told_before_days": 7,
+  "flagged_never_by_rule": true,
+  "a_no_needs_a_person": true,
+  "appeal_by_another": true,
+  "two_people_to_pay": true,
+  "paid_only_by_the_partner": true,
+  "never_holds_money": true,
+  "terms_and_money_before_a_card": true
+ },
+ "supply_desk": {
+  "note": "The medicine supplier's own desk (section 121.12, LynkMedix Supply). LynkOmni never sells, stores or moves a medicine: it carries the order, the supplier's answer and what the place counted. Items, prices, licences and days are handed in; the numbers here are samples until a pharmacist and each supplier set their own.",
+  "roles": {
+   "orders": [
+    "accept",
+    "answer"
+   ],
+   "warehouse": [
+    "pack",
+    "stock"
+   ],
+   "senior": [
+    "accept",
+    "answer",
+    "pack",
+    "stock",
+    "recall"
+   ]
+  },
+  "flags": [
+   "place_licence",
+   "controlled_licence",
+   "likely_double",
+   "more_than_usual",
+   "not_enough"
+  ],
+  "problems": [
+   "short",
+   "damaged",
+   "too_warm",
+   "too_many"
+  ],
+  "answers": [
+   "send_again",
+   "money_back",
+   "no"
+  ],
+  "double_days": 2,
+  "usual_after": 3,
+  "usual_times": 3,
+  "soon_days": 120,
+  "licence_stops": true,
+  "a_flag_is_a_question": true,
+  "ends_first_leaves_first": true,
+  "every_batch_read": true,
+  "two_people_for_controlled": true,
+  "courier_never_told_what": true,
+  "less_says_why": true,
+  "recall_open_until_all_answer": true
  }
 }

@@ -94,6 +94,11 @@ test("LynkExchange on a basic phone gives the same pages as the Python reference
   assert.deepEqual(xqPage(xqStep(xqStart(), "2", { ...ctx, full: true })[0], ctx), E.full); assert.deepEqual(xqPage({ ...xqStart(), screen: "alerts" }, { ...ctx, alerts: [] }), E.no_alerts);
 });
 
+test("LynkCheck on a basic phone gives the same pages as the Python reference: a code typed, its answer, never a holder's name", async () => {
+  const { cyStart, cyPage, cyStep } = await import("../src/checkphone.js"), K = V.check, ctx = { find: (x: string) => K.found[x] ?? null };
+  for (const steps of K.sessions) { let s = cyStart(); assert.deepEqual(cyPage(s, ctx), steps[0].page); for (const w of steps.slice(1)) { const [n, ends] = cyStep(s, w.input); s = n; assert.deepEqual(cyPage(s, ctx), w.page, w.input); assert.equal(ends, w.ends); } }
+});
+
 test("LynkCCTV on a basic phone gives the same pages as the Python reference: a PIN before anything protects less", async () => {
   const { cbStart, cbPage, cbStep } = await import("../src/cambasic.js"), K = V.cctv, ctx = { ...K.ctx, pinOk: (x: string) => x === V.pin, pinDuress: (x: string) => x === V.duress };
   for (const steps of K.sessions) { let s = cbStart(); assert.deepEqual(cbPage(s, ctx), steps[0].page); for (const w of steps.slice(1)) { const [n, ends, action] = cbStep(s, w.input, ctx); s = n; assert.deepEqual(cbPage(s, ctx), w.page, w.input); assert.equal(ends, w.ends); assert.deepEqual(action, w.action); } }

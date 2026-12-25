@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Visits on LynkMobile</title>
+<meta name="description" content="Interactive emulator of a community health worker's phone: the day's homes, danger signs, sending people to the clinic, vaccines from the cool box and the team, all with no internet.">
+<style>/*@TOKENS@*/
+/*@STYLE@*/</style>
+</head>
+<body>
+<header class="pagehead">
+  <h1>Home Visits <span class="draft">Draft design</span></h1>
+  <p class="address" aria-live="polite">Address: <code id="address"></code></p>
+  <p>Interactive emulator of the phone a community health worker carries from home to home. It works with no internet and sends when a link exists. Everyone signs in with their own PIN. Every danger sign is asked, danger ends only with a clinic or a written no, and no position is ever kept. Sample people, signs and dates only, not medical advice. Not reviewed by a designer or a clinician yet.</p>
+</header>
+<main class="stage">
+  <section class="rig" id="rig" aria-label="Community health worker phone" data-width="400">
+    <div class="fit"><div class="phone"><div class="notch" aria-hidden="true"></div><div class="tscreen pscreen light" id="screen"></div><div class="homebar" aria-hidden="true"></div></div><div id="pad"></div></div>
+  </section>
+  <aside class="panel" id="panel" aria-label="Emulator controls"></aside>
+</main>
+<script>/*@SCRIPT@*/</script>
+</body>
+</html>

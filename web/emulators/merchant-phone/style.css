@@ -23,8 +23,9 @@ button, input, select { font: inherit; color: inherit; }
 .btn.pwr { inset-inline-end: -4px; top: 190px; height: 52px; }
 .glass { border-radius: 38px; padding: 4px; background: var(--device-glass); }
 .display { position: relative; width: 304px; height: 640px; border-radius: 34px; overflow: hidden; display: flex; flex-direction: column; background: var(--bg-base); color: var(--text-primary); font: 14px/1.4 var(--font-body); }
-.statusbar { flex: none; height: 34px; padding: 8px 24px 0; display: flex; align-items: center; gap: 6px; font: 600 12px var(--font-body); color: var(--text-primary); background: var(--bg-surface); }
+.statusbar { flex: none; height: 34px; padding: 8px 16px 0; display: flex; align-items: center; gap: 4px; font: 600 12px var(--font-body); color: var(--text-primary); background: var(--bg-surface); }
 .statusbar .time { margin-inline-end: auto; font-feature-settings: var(--font-feature-tabular); }
+.statusbar .chip { padding: 1px 6px; font-size: 10px; }   /* the longest languages stay clear of the camera */
 .statusbar .cam { position: absolute; top: 11px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--device-glass); box-shadow: inset 0 0 0 3px var(--device-shell); }
 .bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
 .bars i { width: 3px; border-radius: 1px; background: currentColor; }
@@ -54,9 +55,10 @@ button, input, select { font: inherit; color: inherit; }
 .netchip.off { background: var(--status-neutral-bg); border-color: var(--status-neutral-border); color: var(--status-neutral-text); }
 .netchip .count { flex: none; min-width: 18px; padding: 0 4px; border-radius: var(--radius-control); background: var(--brand-primary); color: var(--on-brand); text-align: center; }
 .body { flex: 1; min-height: 0; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
-.tabbar { flex: none; display: grid; grid-template-columns: repeat(5, minmax(0, auto));   /* a long word takes the room that short ones leave: a menu label is never cut */ border-top: 1px solid var(--border-subtle); background: var(--bg-surface); }
+.tabbar { flex: none; display: grid; grid-template-columns: repeat(5, minmax(min-content, auto));   /* a long word takes the room that short ones leave: a menu label is never cut */ border-top: 1px solid var(--border-subtle); background: var(--bg-surface); }
 .tabbar button { position: relative; min-height: 56px; padding: 6px 0 4px; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; font-weight: 600; color: var(--text-secondary); cursor: pointer; min-width: 0; }
-.tabbar button > span:not(.ic):not(.dot) { max-width: 100%; line-height: 1.2; text-align: center; overflow-wrap: break-word; hyphens: auto; }
+.tabbar button > span:not(.ic):not(.dot) { max-width: 100%; line-height: 1.15; text-align: center; overflow-wrap: normal; word-break: normal; }   /* a long name goes on two lines, never cut and never inside a word */
+.tabbar:lang(ta) button > span:not(.ic):not(.dot) { overflow-wrap: anywhere; }   /* Tamil joins several words into one and may turn such a word at any syllable (GitHub, 25 December 2026) */
 .tabbar button[aria-current="page"] { color: var(--brand-ink); }
 .tabbar button[aria-current="page"] .ic { color: var(--brand-primary); }
 .tabbar .ic { width: 22px; height: 22px; }
@@ -357,3 +359,8 @@ button, input, select { font: inherit; color: inherit; }
 .ms .ck-r { flex-wrap: wrap; } .ms .ck-r .main { flex: 1 1 11rem; } .ms .ck-r button { flex: 0 1 auto; inline-size: auto; white-space: normal; }
 .ms-lines .kv { flex-wrap: wrap; } .ms-lines .kv > strong { flex: 0 1 auto; min-inline-size: 0; overflow-wrap: anywhere; }
 .ms-lines .kv > :first-child { flex: 1 1 6rem; }
+/* The office pages' lists of facts, drawn here as in the browser: a line for each, the word at one side and the value at the other. */
+.of-phone .rows { list-style: none; margin: 0; padding: 0; }
+.of-phone .rows li { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; padding: 10px 0; border-block-end: 1px solid var(--border-subtle); }
+.of-phone .rows li > span:first-child { flex: 1; min-inline-size: 8em; overflow-wrap: anywhere; }
+.of-phone .rows em { font-style: normal; color: var(--status-warning-text); inline-size: 100%; font-size: 13px; }

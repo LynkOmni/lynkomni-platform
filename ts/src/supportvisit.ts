@@ -3,6 +3,7 @@
  *  learns whether an account exists; danger shows the emergency words first. Words: prefix sow_v_ and sup_text. Acts are sv:send. */
 import { emailFieldHtml } from "./emailfield.js";
 import type { EmailValue } from "./emailfield.js";
+import { alertNoteHtml } from "./alertcard.js";
 import { noticeHtml } from "./errorbox.js";
 import { scVisitor } from "./supportcare.js";
 import type { SuTopic } from "./supportlive.js";
@@ -11,7 +12,7 @@ export interface SvState { text: string; email: EmailValue; tried: boolean; answ
 export const newSvState = (): SvState => ({ text: "", email: { text: "", valid: false }, tried: false, answer: "" });
 interface SvView { t: (k: string, v?: Record<string, string | number>) => string; esc: (s: string) => string }
 export function visitorHtml(L: SvView, A: SvState): string {
-  const { t, esc } = L, said = A.answer === "" ? "" : noticeHtml(t, A.answer === "general" ? { level: "success", text: t("sow_v_ok") } : A.answer === "urgent" ? { level: "warning", text: t("sow_v_urgent"), how: t("sow_v_ok") } : { level: "info", text: t("sow_v_sign") });
+  const { t, esc } = L, said = A.answer === "" ? "" : A.answer === "urgent" ? alertNoteHtml(t, { word: "take_care", text: t("sow_v_urgent"), how: t("sow_v_ok") }) : noticeHtml(t, A.answer === "general" ? { level: "success", text: t("sow_v_ok") } : { level: "info", text: t("sow_v_sign") });
   return `<section class="sup-card">${said}
     <label class="sup-field" for="svText"><span>${esc(t("sow_v_text"))}</span><textarea id="svText" rows="3" data-in="sv:text" data-draft="support:visitor" placeholder="${esc(t("sup_text_hint"))}">${esc(A.text)}</textarea></label>
     ${A.tried && A.text.trim() === "" ? noticeHtml(t, { level: "error", text: t("sup_text_missing"), fix: { label: t("sow_v_text"), focus: "svText" } }) : ""}

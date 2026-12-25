@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "84606ea1cdc4a9643b2aeafb06c2203fce97876e2f4050112099ae43c833f54e",
+ "source_sha256": "f5e5e869b9015f3568d63a43187c210253b8c0a0e4de74e09abf2b9eeda40ca8",
  "texts": {
   "agr_batches": "ለብዙዎች የተላኩ",
   "agr_bulk": "ለብዙዎች ላክ",
@@ -1280,7 +1280,6 @@
   "wk_hint_person": "ለምሳሌ፦ Grace",
   "wk_hours": "{n} ሰዓት",
   "wk_joining": "መቀላቀል፦ ከ{total} {done} ተጠናቋል",
-  "wk_late": "ዘግይቷል",
   "wk_leave_annual": "ዓመታዊ ፈቃድ",
   "wk_leave_approved_note": "ፈቃዱ ጸድቋል። ሰውየው በራሱ ቋንቋ ይነገረዋል።",
   "wk_leave_compassionate": "የሐዘን ፈቃድ",

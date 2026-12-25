@@ -115,7 +115,7 @@
   "lite": "text only",
   "focus": "never stolen"
  },
- "not_adverts": "Suggestions are LynkOmni's own help between its services; catalog/ads.v1.json does not apply and an advert never uses this part.",
+ "not_adverts": "Suggestions are LynkOmni's own help between its services; catalog/ads.v1.json does not apply and an ad never uses this part.",
  "parts": {
   "rules": [
    "core/suggest.py",

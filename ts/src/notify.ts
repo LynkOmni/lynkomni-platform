@@ -54,6 +54,10 @@ export const AREA_ICON: Record<string, string> = { security: "ui-lock", account:
 /** The picture of who speaks (CHAT IDENTITY 119): LynkAssist or LynkSupport where the register says so, else the area's icon. */
 const NTF_PIC = 28;
 const faceFor = (kind: string, icon: Icon): string => { const who = kindOf(kind)?.speaker; return (who && identityMark(who, NTF_PIC)) || icon(iconFor(kind)); };
+/** LIVE ALERTS (owner 2026-12-24): a message about real life carries its word from the register, drawn as the alert card draws it
+ *  (a label and an edge, never a full red box). Having seen it here never closes it: the label stays until someone says what was done. */
+const ntfAlertWord = (kind: string, t: T): string => { const w = kindOf(kind)?.alert; return !w ? "" : w === "sos" ? t("ntf_al_sos") : w === "urgent" ? t("ntf_prio_critical") : t("ntf_al_please_check"); };
+const ntfTag = (kind: string, t: T): string => { const w = ntfAlertWord(kind, t); return w ? `<span class="nalert p-${priorityOf(kind)}">${esc(w)}</span>` : ""; };
 const iconFor = (kind: string) => AREA_ICON[kindOf(kind)?.area ?? ""] ?? "ui-bell";
 
 function lineHtml(l: Line, t: T, icon: Icon, when: (ms: number) => string): string {
@@ -61,7 +65,7 @@ function lineHtml(l: Line, t: T, icon: Icon, when: (ms: number) => string): stri
   const acts = l.doneBy ? `<p class="ndone">${icon("ui-check")}<span>${esc(t("ntf_done_by", { name: l.doneBy }))}</span></p>`
     : (l.actions ?? []).length ? `<div class="nacts">${(l.actions ?? []).map((a) => `<button type="button" class="chipbtn" data-act="ntf:act:${esc(l.nid)}:${esc(a.id)}">${esc(a.label)}</button>`).join("")}</div>` : "";
   const ack = p === "critical" && !l.acknowledged ? `<button type="button" class="primary small" data-act="ntf:ack:${esc(l.nid)}">${esc(t("ntf_acknowledge"))}</button>` : "";
-  return `<li class="nline p-${p}${l.read ? "" : " unread"}"><div class="nicon">${faceFor(l.kind, icon)}</div><div class="ntext"><a href="#" data-act="ntf:open:${esc(l.nid)}"><span class="nt">${esc(l.title)}</span>${l.count && l.count > 1 ? `<span class="ncount">${esc(t("ntf_times", { n: l.count }))}</span>` : ""}${l.body ? `<span class="nb">${esc(l.body)}</span>` : ""}</a><span class="nmeta">${p === "critical" || p === "high" ? `<span class="nprio">${esc(t(`ntf_prio_${p}`))}</span>` : ""}<time>${esc(when(l.at))}</time>${l.record ? `<code class="rec">${esc(l.record)}</code>` : ""}</span>${acts}${ack}</div><div class="nmenu"><button type="button" class="hbtn" data-act="ntf:read:${esc(l.nid)}" aria-label="${esc(l.read ? t("ntf_mark_unread") : t("ntf_mark_read"))}">${icon(l.read ? "ui-bell" : "ui-check")}</button><button type="button" class="hbtn" data-act="ntf:why:${esc(l.nid)}" aria-label="${esc(t("ntf_why"))}">${icon("ui-info")}</button></div></li>`;
+  return `<li class="nline p-${p}${l.read ? "" : " unread"}"><div class="nicon">${faceFor(l.kind, icon)}</div><div class="ntext"><a href="#" data-act="ntf:open:${esc(l.nid)}"><span class="nt">${esc(l.title)}</span>${l.count && l.count > 1 ? `<span class="ncount">${esc(t("ntf_times", { n: l.count }))}</span>` : ""}${l.body ? `<span class="nb">${esc(l.body)}</span>` : ""}</a><span class="nmeta">${ntfTag(l.kind, t) || (p === "critical" || p === "high" ? `<span class="nprio">${esc(t(`ntf_prio_${p}`))}</span>` : "")}<time>${esc(when(l.at))}</time>${l.record ? `<code class="rec">${esc(l.record)}</code>` : ""}</span>${acts}${ack}</div><div class="nmenu"><button type="button" class="hbtn" data-act="ntf:read:${esc(l.nid)}" aria-label="${esc(l.read ? t("ntf_mark_unread") : t("ntf_mark_read"))}">${icon(l.read ? "ui-bell" : "ui-check")}</button><button type="button" class="hbtn" data-act="ntf:why:${esc(l.nid)}" aria-label="${esc(t("ntf_why"))}">${icon("ui-info")}</button></div></li>`;
 }
 
 /** The bell's list: filters, then New (since the bell was last opened) and Earlier; folded lines show how many times. */
@@ -86,7 +90,7 @@ export function whySheet(l: Line, t: T, icon: Icon): string {
 export function banner(l: Line, t: T, icon: Icon): string {
   const p = priorityOf(l.kind);
   if (p !== "critical" && p !== "high") return "";
-  return `<div class="nbanner p-${p}" role="${p === "critical" ? "alert" : "status"}">${faceFor(l.kind, icon)}<span class="nt">${esc(l.title)}</span>${p === "critical" ? `<button type="button" class="primary small" data-act="ntf:ack:${esc(l.nid)}">${esc(t("ntf_acknowledge"))}</button>` : `<button type="button" class="hbtn" data-act="ntf:dismiss:${esc(l.nid)}" aria-label="${esc(t("close"))}">${icon("ui-close")}</button>`}</div>`;
+  return `<div class="nbanner p-${p}${kindOf(l.kind)?.alert ? " live" : ""}" role="${p === "critical" ? "alert" : "status"}">${faceFor(l.kind, icon)}${ntfTag(l.kind, t)}<span class="nt">${esc(l.title)}</span>${p === "critical" ? `<button type="button" class="primary small" data-act="ntf:ack:${esc(l.nid)}">${esc(t("ntf_acknowledge"))}</button>` : `<button type="button" class="hbtn" data-act="ntf:dismiss:${esc(l.nid)}" aria-label="${esc(t("close"))}">${icon("ui-close")}</button>`}</div>`;
 }
 
 /** How each priority is felt: never by colour, sound or vibration alone (there is always the line and its word). In quiet hours,
@@ -104,8 +108,9 @@ export function feelFor(p: Priority, o: { quiet: boolean; silent: boolean; lowDa
   if (o.quiet || o.silent) return { tones: [], vibrate: o.silent ? [] : f.vibrate.slice(0, 1), light: f.light === "none" ? "none" : "once", repeat: false };
   return f;
 }
-/** The lock screen never shows the content unless the person chose "full" for that kind: the service and a neutral sentence. */
-export const lockScreen = (service: string, mode: "neutral" | "full" | "none", full: string, t: T): string => (mode === "none" ? "" : mode === "full" ? full : t("ntf_lock_neutral", { service }));
+/** The lock screen never shows the content unless the person chose "full" for that kind: the service and a neutral sentence.
+ *  An alert about real life shows only its level and the service, whatever was chosen: "Urgent · LynkSentry". */
+export const lockScreen = (service: string, mode: "neutral" | "full" | "none", full: string, t: T, kind = ""): string => (ntfAlertWord(kind, t) ? `${ntfAlertWord(kind, t)} · ${service}` : mode === "none" ? "" : mode === "full" ? full : t("ntf_lock_neutral", { service }));
 
 // ---------------------------------------------------------------- the message parts (section 56)
 /** A text message: GSM-7 when every character fits (160 a part, 153 when split), otherwise Unicode (70 a part, 67 when split). */

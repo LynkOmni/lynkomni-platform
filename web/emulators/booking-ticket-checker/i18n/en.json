@@ -1,0 +1,12 @@
+{
+ "dir": "ltr",
+ "engine": "source",
+ "kept_in_english": [],
+ "lang": "en",
+ "native": "English",
+ "source_sha256": "738a11746aaa456645652bfbae0b671b99163aa0264656de161c5dd793494ae0",
+ "texts": {
+  "role_staff": "Staff",
+  "title": "LynkBooking ticket checker"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "vi",
+ "native": "Tiếng Việt",
+ "source_sha256": "23c13124cebbd9cd2dba61508564eb36ab662dfa0c9b719e506ee505fdcea090",
+ "texts": {
+  "ob_call": "Gọi lại",
+  "ob_cancel": "Hủy đơn",
+  "ob_collected": "Đã nhận",
+  "ob_look": "Số của bạn có trên biên lai",
+  "ob_mark_ready": "Sẵn sàng",
+  "ob_missed": "Vui lòng hỏi tại quầy",
+  "ob_new": "Đơn mới",
+  "ob_not_ready": "Chưa sẵn sàng",
+  "ob_page": "{n} trên {total}",
+  "ob_prep_none": "Không có đơn nào đang chờ",
+  "ob_preparing": "Đang chuẩn bị",
+  "ob_ready": "Sẵn sàng để lấy",
+  "ob_ready_none": "Chưa có gì sẵn sàng",
+  "ob_say": "Đơn {n} đã sẵn sàng. Mời đến lấy.",
+  "ob_stale": "Màn hình này chưa được cập nhật. Vui lòng hỏi tại quầy.",
+  "ob_undo": "Hoàn tác",
+  "ob_wait": "Khoảng {n} phút"
+ }
+}

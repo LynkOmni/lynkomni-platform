@@ -2,6 +2,164 @@
 
 What changed in each version, in plain words, newest first. Version numbers: `0.MINOR.PATCH` until the first pilot (a new feature raises MINOR, a fix raises PATCH). Each version has a Git tag `v<number>`.
 
+## v0.460.0 (2026-12-25)
+LynkChat in the cloud, second half (CHAT).
+- Shared chats for up to 20 people, one basket with two hands, a request to several shops, refunds as the payment partner tells them, and chat paths.
+- Links and guests, answers written offline, agreements, and who may write first.
+
+## v0.459.0 (2026-12-25)
+LynkRian Crux: the careful helper for hard questions about your own documents.
+- Every figure must stand in the document, and LynkOmni works the sum out itself. Three tries must agree, or the answer is Not sure.
+- Jobs wait in line on the business's own computers, run at night, and go on after a power cut. It is not ready for customers yet.
+
+## v0.458.0 (2026-12-25)
+LynkMedix: one safe record in the cloud, and the medicine supplier's desk (MED).
+- Reception, doctors, nurses, pharmacy, laboratory, ward and home visits share one record, encrypted under each person's own key. Nothing is dropped silently.
+- Insurers and suppliers get letters with listed fields only, never the record. Practice only until the health lawyer and the clinical safety officer say yes.
+
+## v0.457.0 (2026-12-25)
+LynkMap: places that parted or joined, and amounts in the reader's own money (Lynk Build E).
+- A place with a new name, or one that became two, is found and leads to what it became. An amount shows in the reader's money only with a rate of today.
+- LynkCRM's customer map is LynkMap.
+- Polite you everywhere in Dutch, German, Spanish, Italian, Romanian and Yoruba: 380 more texts, and a test that keeps it so.
+
+## v0.456.0 (2026-12-25)
+LynkProperty on every screen (lane M4).
+- Twelve office pages, the tenant's and the owner's own phone, and the caretaker's phone: agreements, rent, deposits, repairs, keys and meters.
+- LynkAssist reads an agreement and shows where each answer stands. Rent is announced before it is due.
+
+## v0.455.0 (2026-12-25)
+News on the big screens and the order board (lane M1).
+- A business shows its own news and offers between calls; a call always comes first. Staff words wait for the owner's yes and every offer has a last day.
+- Customers see by number which orders are being prepared and which are ready.
+
+## v0.454.0 (2026-12-25)
+LynkGate in the cloud (lane M5).
+- Messages to drivers and visitors, reminders and trackers for passes, permits, wrong charges, bills, top-ups and tags. The gate itself still decides on its own site, without internet.
+
+## v0.453.0 (2026-12-25)
+A person's own pages (lane M3): work, expenses, documents, saved addresses and this device.
+- Time off, shifts, swaps and first steps at a new job; an expense sent to the manager; papers to read and sign, on any phone.
+- This device: its space, downloaded services, light LynkOmni and a mobile data limit. The meter stays on the device.
+- A business's own look on its tracking, queue, survey and shop pages. How people find you, in LynkGrow: totals only, by plan.
+
+## v0.452.0 (2026-12-25)
+LynkBooking: buses, trains, boats, vehicles, rides, events, cinema, tours, tables, appointments, classes, spaces, homes and long stays.
+- A seat is sold for a stretch between two stops and never twice. A car is promised to one person at a time. A ride's price is shown before the yes.
+- Screens for customers, drivers, the desk and the ticket checker, in every language.
+- 499 of the 510 tasks pass on samples; nine still need their place and two belong to section 12.
+
+## v0.451.0 (2026-12-25)
+LynkAds, second part (lane M2, pull request #492).
+- Photo and video ads made on the device, two ads tried against each other with an honest winner, and a guess of the results compared with what came.
+- One inbox for comments and messages, lists of people who said yes, team roles, and a second person for big money. Every change can be undone.
+- The honest list of all 160 improvements shows what is built, partly built, open or waiting. No name, mark or page is public before the lawyer clears them.
+
+## v0.450.0 (2026-12-25)
+Contract version 28: what travel, trips, cameras, exchange and chat write down.
+- LynkBooking: an order at an airline or hotel, the ticket once it really arrives, changes, stays and their bill, a trip that changed or was settled, and luggage.
+- LynkCCTV: cameras, their health, alarms and sealed video, also with no internet; what the cloud keeps, loses, deletes and shares.
+- LynkExchange: receivers, approvals, held rates, instructions and money owed back. LynkChat: links, guests, held answers, agreements, offers and senders.
+- 49 new events; none carries a name, a contact, a picture, a plate, a face, bank details or a place. An older event still reads.
+
+## v0.449.0 (2026-12-25)
+LynkCheck on its own devices, and the price of one more device (owner, 25 December 2026).
+- One more LynkCheck staff device costs $8 a month on LynkCheck Plus and Pro. Plus with three more devices is $33 for five; LynkCheck Pro has five for $29, so moving up stays the better deal.
+- The price is pinned by the price test, which now checks LynkCheck like every other product. The revenue model was run again: extra LynkCheck devices are not in its assumed figures, so no figure moved.
+- LynkCheck has its staff phone (Scan and check, and Inspections), and works on LynkKiosk, LynkDScreen and the basic phone (lane M3).
+- Lane M3 also: how people find you in LynkGrow, saved addresses, receipts in the customer's own account, Back that names where it goes, a business's own look on its pages, and links that leave only through the notice.
+## v0.448.2 (2026-12-25)
+Small faults GitHub's screen checks found.
+- LynkExchange on a phone: the box for a new receiver shows Name, not the word's code, and a money changer's name no longer touches the line under it.
+- Tamil: the Business app's bottom bar and LynkBooking's times fit; no word is cut.
+- The screen checks run in 28 parts instead of 20, because two parts ran out of time; the time limit is unchanged.
+- For the build: one page can be built by itself in seconds (LYNK_ONLY), and a stopped check run no longer holds the next one up.
+
+## v0.448.1 (2026-12-25)
+LynkSchool's pages open in the Business app.
+- A tap on a LynkSchool page in the Business app now opens it; before, nothing happened. A test finds any section whose pages do not open.
+- What a chooser on the booking page and the clinic tablet says is checked before it is used, so nothing slipped into it can reach the page (GitHub security scan).
+- My Health's row of buttons fits a small phone in every language, also when the phone uses a wider letter type.
+
+## v0.448.0 (2026-12-25)
+Ads, never adverts.
+- Every screen, message and register now says ad or ads, as in LynkAds. A test refuses the old word from now on.
+
+## v0.447.0 (2026-12-25)
+One map everywhere: the rule and its list.
+- Every map in every service must be the full LynkMap with its five colours and the settings that fit the service. The list names 26 services linked to LynkMap and 6 more to link, each with its session and section.
+- A check stops a service from drawing a map of its own, and a build section cannot close while one of its maps is still plain. The shared map frame itself is built next.
+
+## v0.446.0 (2026-12-25)
+Contract version 27.
+- The events say why a support ticket went where it went, that a booking moved, that a shared chat opened or ended and that two sides agreed, and what a school's staff phone writes without internet. No event says who, or anybody's words.
+- A business can send one of its listed products into a chat as a card with today's price.
+- The website stays inside its first download of 500 KB: the practice vote and its security code load only on the two pages that use them. A product's name on its page is never broken in two.
+
+## v0.445.0 (2026-12-25)
+LynkBooking for customers and businesses (the LynkBooking session).
+- One search over 16 services with the full price first, a ticket that works without internet, moving and cancelling, sharing the cost and the way there on LynkMap. The business has seven pages, four staff devices and hotel pages with the guest's bill, rooms and cleaning.
+- Flights run on a sample supplier: one payment and one ticket whatever the network does. 99 of its 510 tasks pass. Nothing is sold before a supplier is signed.
+
+## v0.444.0 (2026-12-25)
+LynkSchool: 15 pages, the staff phone and the family's page (lane M4).
+- Admissions, register, marks, fees, timetable, exams, health, the gate, the bus and meals, in every language. The staff phone works without internet. A guardian sees their child's day, never where a child is. Its 20 tasks pass.
+
+## v0.443.0 (2026-12-25)
+The last points of the location section (lane M4).
+- A worker's position is kept only when the manager switched it on, the worker agreed and the shift runs. LynkStock works with another company's warehouse. People sent out to work say they are fine, and somebody not heard from is looked for.
+
+## v0.442.0 (2026-12-25)
+LynkExchange on the phone, for businesses and on a wall screen (lane M5).
+- The whole price first, three partners side by side, two people to approve, lists of payments, held rates, alerts and a proof. A money changer sets its own prices and shows them on a board. All partners and rates are samples; nothing opens before one is signed.
+- Its 20 tasks pass on its engine.
+
+## v0.441.0 (2026-12-25)
+LynkCCTV's engine and its 20 tasks (lane M5).
+- Cameras, sealed recordings, keeping times, evidence, access, alarms and search. A match is only ever Please check, never an accusation. Its screens follow in section 9.
+
+## v0.440.0 (2026-12-25)
+LynkGate's kiosk, lane sign, passes and operator desk (lane M5).
+- Drivers pay at a kiosk in cash, by card or mobile money. A person opens their own gate, invites visitors and finds their car; a basic phone can too. An operator sells passes and valet and shares a month's income to the last cent.
+- Vehicle kinds by camera and sensor, tolls by the driver's own phone without ever sending a position, and free spaces.
+
+## v0.439.0 (2026-12-25)
+LynkMedix: home visits, check-in, the waiting room and health cover (the MED session).
+- Community health workers' day list and danger signs; check-in at a kiosk with a number in line; a waiting room screen without names; and the insurer's desk, which never lets LynkOmni decide or pay a claim. No product name or mark before the lawyer clears it.
+
+## v0.438.0 (2026-12-25)
+Words that say what they mean (Lynk Build E).
+- French office, email, hardware, market, support and help lists passed their second separate check. Words with two meanings got their own translation in thirteen languages, and slipped labels were put right in 37.
+
+## v0.437.0 (2026-12-25)
+LynkSupport's late tickets show as LIVE ALERTS (the SUPPORT session).
+- Overdue and At risk are orange; red is only for now. In the cloud, a new or changed problem waits for someone who has practised it.
+
+## v0.436.0 (2026-12-25)
+The bell speaks LIVE ALERTS (its own session).
+- A message about real life shows SOS, Urgent or Please check as a label. A locked phone shows only the level and the service. Expired goods and late tasks use the same labels, never Error.
+
+## v0.435.0 (2026-12-25)
+Rewards, the wallet and your own pages (lane M3, #489).
+- LynkRewards for members and the shop: points, levels, stamp cards, family sharing, birthdays and paid clubs. The wallet keeps receipts, warranties and tickets. Scan and pay yourself, gift cards and store credit.
+- Your cards, your names, your profile picture, your ideas and ratings, each on its own page. Loosening a card rule asks who you are again.
+
+## v0.434.0 (2026-12-25)
+LynkSupport is a product of its own, and seven parts of the blueprint are written.
+- A business can run its own help desk: $0, $15, $49 or $149 a month for the whole organisation, with its helpers and the same LynkChat plan inside. LynkOmni's own help stays free. LynkChat's plan cards show its messages, its answers by LynkAssist and its history.
+- LynkAds' and LynkQuery's approved prices are locked in the code and shown nowhere until the lawyer clears their names.
+- Blueprint sections 122 to 128 are written: LIVE ALERTS, Continue with LynkOmni, SUPPORT, CHAT, LynkAds, LynkQuery and LynkRian, each with its build table, so no section can close with one of them open.
+## v0.433.2 (2026-12-25)
+A faster account page, and screen checks that always finish.
+- The account page opens faster on slow phones: My learning, From your suppliers and Businesses you supply load right after the first screen, and the long footer is drawn just after it, in its own place.
+- LynkVote's two answers fit on a small phone in every language (Kinyarwanda was too wide).
+- A page always carries every word of the parts it loads later. This also brought back nine words the owner's view was missing.
+- GitHub shares the owner's view out over four of its typing checks, so none runs out of time, and downloads the code a second time when the first download is stuck. Three long checks moved to the parts that finish early.
+
+## v0.433.1 (2026-12-25)
+The checks have everything the tests need.
+- GitHub's machine now installs the small library that two tests of outside orders use. A new check names any library a test needs and the machine lacks, before anything is merged.
+
 ## v0.433.0 (2026-12-25)
 LynkQuery's engine (its own session, #480).
 - 351 checks of a website, a polite crawler, keywords, rankings and proof that a fix worked, on LynkOmni's own data. No public page or advert before the lawyer clears the name.

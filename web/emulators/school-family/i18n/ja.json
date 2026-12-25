@@ -1,0 +1,31 @@
+{
+ "dir": "ltr",
+ "engine": "claude-opus-5-5",
+ "kept_in_english": [],
+ "lang": "ja",
+ "native": "日本語",
+ "source_sha256": "d2cbef2ee53e862c58d7a60b43826cc853a291060acb648fc59750e3bf8ee95e",
+ "texts": {
+  "fam_absent": "{name}は今日、欠席と記録されました。",
+  "fam_absent_how": "違う場合は学校に電話してください。",
+  "fam_agree": "同意したこと",
+  "fam_best": "得意な教科：{subject}",
+  "fam_down": "{subject}が{share}下がりました",
+  "fam_eve": "試験の前日",
+  "fam_fetch": "{name}を迎えに行ける人",
+  "fam_grow": "いちばん伸びる教科：{subject}",
+  "fam_no_card": "まだ見られる通知表がありません。",
+  "fam_no_exams": "予定された試験はありません。",
+  "fam_no_place": "子どもの居場所を学校が見せることは決してありません。",
+  "fam_nothing": "ここには表示するものがありません。",
+  "fam_pay_wait": "支払い会社の確認を待っています。確認されると支払い済みになります。",
+  "fam_plan": "勉強の計画",
+  "fam_plan_note": "試験日と今までの点数から作った案です。日は自由に動かしてください。",
+  "fam_rest": "勉強しない日",
+  "fam_sample": "見本の家族です。ここに本物はありません。",
+  "fam_stop": "取り消す",
+  "fam_title": "学校にいるうちの子",
+  "fam_up": "{subject}が{share}上がりました",
+  "fam_yes": "同意します"
+ }
+}

@@ -23,13 +23,16 @@ export class CwMore extends CwView {
   private when(at: number, zone = "UTC"): string { const l = localTime(at, zone), m = (n: number): string => String(n).padStart(2, "0"); return `${l.day} ${m(Math.floor(l.minute / 60))}:${m(Math.floor(l.minute % 60))}`; }
 
   /** A customer by name; a guest without an account by their number, never by an internal key. The first words stand in for a missing subject. */
-  private who(c: { id: string; seq: number; customer: string; subject: string }): [string, string] { const first = this.c.inbox().of(c.id).find((m) => m.fromCustomer)?.text ?? ""; return [/^gu-\d+$/.test(c.customer) ? `${this.t("of_customer")} ${c.seq + 1}` : c.customer, c.subject || first]; }
+  protected who(c: { id: string; seq: number; customer: string; subject: string }): [string, string] { const first = this.c.inbox().of(c.id).find((m) => m.fromCustomer)?.text ?? ""; return [/^gu-\d+$/.test(c.customer) ? `${this.t("of_customer")} ${c.seq + 1}` : c.customer, c.subject || first]; }
+
+  /** The conversations that are not closed, by name. */
+  protected chats(): [string, string][] { return this.c.inbox().convs.filter((c) => c.state !== "closed").map((c) => [c.id, this.who(c).filter(Boolean).join(" · ")]); }
 
   protected override more(page: string): string { switch (page) { case "cht_side": return this.sidePage(); case "cht_paths": return this.pathsPage(); case "cht_news": return this.newsPage(); case "cht_day": return this.dayPage(); default: return ""; } }
 
   // ---- 36. side chats ------------------------------------------------------------------------------------------------------------
   private sidePage(): string {
-    const convs = this.c.inbox().convs.filter((c) => c.state !== "closed"), names = convs.map((c) => [c.id, this.who(c).filter(Boolean).join(" · ")] as [string, string]);
+    const names = this.chats();
     if (!names.length) return `${this.top("cht_side")}${this.section("cc_conversations", this.none())}`;
     const conv = names.some(([id]) => id === this.f["conv"]) ? this.f["conv"]! : names[0]![0], who = (k: string): string => this.t(k === "supplier" ? "of_kind_supplier" : "cw_colleague");
     const form = `<div class="acl-form">${this.select("conv", "cc_console", names)}${this.select("with", "cw_with", [["team", who("team")], ["supplier", who("supplier")]])}${this.field("line", "gw_fld_message", this.t("cw_hint_what"))}</div><div class="acl-acts">${this.btn(`side:${conv}`, "cw_ask_side", "primary")}</div>`;
@@ -61,7 +64,7 @@ export class CwMore extends CwView {
     const rows = [...S.people.values()].map((p) => [cwEsc(p.person), tap(p.person, "news", p.news.has("me")), tap(p.person, "offers", p.offers.has("me"))]);
     const form = `<div class="acl-form">${this.select("what_send", "crl_f_kind", [["news", this.t("pt_pkind_news")], ["offers", this.t("pt_col_offers")]])}${this.field("post", "gw_fld_message", this.t("cw_hint_welcome"))}</div><div class="acl-acts">${this.btn("post", "of_send_open", "primary")}</div>`;
     const zone = (n: string): string => S.people.get(n)!.zone, out = [...this.sent].reverse().map((x) => [cwEsc(x.person), cwEsc(this.when(x.at, zone(x.person)))]), kept = Object.entries(this.held).map(([k, n]) => [cwEsc(this.t(CW_HELD[k] ?? "sd_why_state")), cwEsc(n)]);
-    return `${this.top("cht_news")}${this.section("of_send_open", form)}${out.length ? this.section("of_state_issued", this.table(["gl_col_person", "cw_col_arrives"], out)) : ""}${kept.length ? this.section("ei_none", this.table(["of_credit_reason", "cc_people"], kept, [1])) : ""}${this.section("cw_yes_title", this.table(["gl_col_person", "pt_pkind_news", "pt_col_offers"], rows))}${S.posts.length ? this.section("pt_pkind_news", S.posts.slice().reverse().map((x) => `<p>${cwEsc(x.text)}</p>`).join("")) : ""}`;
+    return `${this.top("cht_news")}<p class="of-sample">${this.c.icon("ui-info")}<span>${cwEsc(this.t("of_sample_note"))}</span></p>${this.section("of_send_open", form)}${out.length ? this.section("of_state_issued", this.table(["gl_col_person", "cw_col_arrives"], out)) : ""}${kept.length ? this.section("ei_none", this.table(["of_credit_reason", "cc_people"], kept, [1])) : ""}${this.section("cw_yes_title", this.table(["gl_col_person", "pt_pkind_news", "pt_col_offers"], rows))}${S.posts.length ? this.section("pt_pkind_news", S.posts.slice().reverse().map((x) => `<p>${cwEsc(x.text)}</p>`).join("")) : ""}`;
   }
 
   // ---- 56, 58 and 73. today ------------------------------------------------------------------------------------------------------

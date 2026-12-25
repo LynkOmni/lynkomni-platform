@@ -1,4 +1,6 @@
 import { CD_PAGES } from "../src/cdpview.js";
+import { MyPapers, MyRewards, rwPapers, rwSample } from "../src/myrewards.js";
+import { RW_PAGES } from "../src/rewardsview.js";
 import { AC_PAGES } from "../src/academyview.js";
 import { KD_PAGES } from "../src/checkview.js";
 import { CU_PAGES } from "../src/communityview.js";
@@ -24,6 +26,10 @@ import { RV_PAGES } from "../src/revview.js";
 import { CS_PAGES } from "../src/successview.js";
 import { SD_PAGES } from "../src/serviceview.js";
 import { GD_PAGES } from "../src/guardview.js";
+import { SCH_PAGES } from "../src/schoolview.js";
+import { PRP_PAGES } from "../src/propertyview.js";
+import { scCommentParts } from "../src/schoollive.js";
+import { BO_PAGES } from "../src/bookview.js";
 import { TC_PAGES } from "../src/traceview.js";
 import { DV_PAGES } from "../src/coachview.js";
 import { AIR_PAGES, SEA_PAGES } from "../src/seaairview.js";
@@ -48,16 +54,17 @@ import { keepValue } from "../src/storage.js";
 import { ACC_KEEP } from "../src/accview.js";
 
 const root = new URL("../../..", import.meta.url).pathname;
-const EN: Record<string, string> = { ...JSON.parse(readFileSync(`${root}/web/devdocs/strings.en.json`, "utf8")), ...JSON.parse(readFileSync(`${root}/web/office/strings.en.json`, "utf8")) };
+const EN: Record<string, string> = { ...JSON.parse(readFileSync(`${root}/web/alerts/strings.en.json`, "utf8")), ...JSON.parse(readFileSync(`${root}/web/devdocs/strings.en.json`, "utf8")), ...JSON.parse(readFileSync(`${root}/web/office/strings.en.json`, "utf8")) };
 const NV: Record<string, string> = JSON.parse(readFileSync(`${root}/web/navigation/strings.en.json`, "utf8"));
 const FD: Record<string, string> = JSON.parse(readFileSync(`${root}/web/fields/strings.en.json`, "utf8"));   // the notice part's level words
 const WK: Record<string, string> = JSON.parse(readFileSync(`${root}/web/work/strings.en.json`, "utf8"));     // the expenses pages share LynkHR's people and sample words
 const SH: Record<string, string> = JSON.parse(readFileSync(`${root}/web/shell/strings.en.json`, "utf8"));    // the five states' words
 const PL: Record<string, string> = JSON.parse(readFileSync(`${root}/web/portal/strings.en.json`, "utf8"));   // the supplier's own words
-const XC: Record<string, string> = JSON.parse(readFileSync(`${root}/web/exchange/strings.en.json`, "utf8"));   // LynkExchange's words
 const CK: Record<string, string> = JSON.parse(readFileSync(`${root}/web/check/strings.en.json`, "utf8"));     // LynkCheck's own words
 const AK: Record<string, string> = JSON.parse(readFileSync(`${root}/web/academy/strings.en.json`, "utf8"));   // LynkAcademy's own words
-const t = (k: string, v: Record<string, string | number> = {}): string => (EN[k] ?? NV[k] ?? FD[k] ?? WK[k] ?? SH[k] ?? PL[k] ?? XC[k] ?? CK[k] ?? AK[k] ?? `MISSING:${k}`).replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m));
+const RK: Record<string, string> = JSON.parse(readFileSync(`${root}/web/rewards/strings.en.json`, "utf8"));   // LynkRewards' own words
+const XC: Record<string, string> = JSON.parse(readFileSync(`${root}/web/exchange/strings.en.json`, "utf8"));   // LynkExchange's words
+const t = (k: string, v: Record<string, string | number> = {}): string => (EN[k] ?? NV[k] ?? FD[k] ?? WK[k] ?? SH[k] ?? PL[k] ?? XC[k] ?? CK[k] ?? AK[k] ?? RK[k] ?? `MISSING:${k}`).replace(/\{(\w+)\}/g, (m, x: string) => (x in v ? String(v[x]) : m));
 const view = (role = "owner", user = "u-owner") => { keepValue(ACC_KEEP, null); keepValue(`${ACC_KEEP}.sample`, null); keepValue(`${ACC_KEEP}.group`, null); return fresh(role, user); };   // each test starts with empty books
 const fresh = (role: string, user: string) => new OfficeView({ t, money: (n) => `$${(n / 100).toFixed(2)}`, icon: () => "", chip: (s) => `[${s}]`, nav: NAV, role, user, today: "2026-11-20", taxBp: () => 1800 });
 
@@ -67,8 +74,12 @@ test("every office page draws with its words and no raw word name", () => {
     const html = v.draw(s, p.id);
     assert.ok(html.length > 100, p.id);
     assert.ok(!html.includes("MISSING:"), `${p.id}: ${html.match(/MISSING:\w+/)?.[0]}`);
-    if (s !== "lynkacc" && !(CW_PAGES as readonly string[]).includes(p.id) && s !== "lynkops" && !(DEV_PAGES as readonly string[]).includes(p.id) && !(GV_PAGES as readonly string[]).includes(p.id) && !(TC_PAGES as readonly string[]).includes(p.id) && !([...DV_PAGES, ...SEA_PAGES, ...AIR_PAGES] as readonly string[]).includes(p.id) && !(GD_PAGES as readonly string[]).includes(p.id) && !(RD_PAGES as readonly string[]).includes(p.id) && !(CU_PAGES as readonly string[]).includes(p.id) && !(KD_PAGES as readonly string[]).includes(p.id) && !(AC_PAGES as readonly string[]).includes(p.id) && !(DR_PAGES as readonly string[]).includes(p.id) && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EI_PAGES as readonly string[]).includes(p.id) && !(CD_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id) && !(XD_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
+    if (s !== "lynkacc" && p.id !== "gr_found" && !(PRP_PAGES as readonly string[]).includes(p.id) && !(SCH_PAGES as readonly string[]).includes(p.id) && s !== "lynkrewards" && !(CW_PAGES as readonly string[]).includes(p.id) && s !== "lynkops" && !(DEV_PAGES as readonly string[]).includes(p.id) && !(GV_PAGES as readonly string[]).includes(p.id) && !([...TC_PAGES, ...BO_PAGES] as readonly string[]).includes(p.id) && !([...DV_PAGES, ...SEA_PAGES, ...AIR_PAGES] as readonly string[]).includes(p.id) && !(GD_PAGES as readonly string[]).includes(p.id) && !(RD_PAGES as readonly string[]).includes(p.id) && !(CU_PAGES as readonly string[]).includes(p.id) && !(KD_PAGES as readonly string[]).includes(p.id) && !(AC_PAGES as readonly string[]).includes(p.id) && !(DR_PAGES as readonly string[]).includes(p.id) && !(CRM_PAGES as readonly string[]).includes(p.id) && !(PIPE_PAGES as readonly string[]).includes(p.id) && !(SALES_PAGES as readonly string[]).includes(p.id) && !(CONTRACT_PAGES as readonly string[]).includes(p.id) && !(INV_PAGES as readonly string[]).includes(p.id) && !(EI_PAGES as readonly string[]).includes(p.id) && !(CD_PAGES as readonly string[]).includes(p.id) && !(EXP_PAGES as readonly string[]).includes(p.id) && !(COM_PAGES as readonly string[]).includes(p.id) && !(RV_PAGES as readonly string[]).includes(p.id) && !(FA_PAGES as readonly string[]).includes(p.id) && !(PORT_DOORS as readonly string[]).includes(p.id) && !(CS_PAGES as readonly string[]).includes(p.id) && !(SD_PAGES as readonly string[]).includes(p.id) && !(CC_PAGES as readonly string[]).includes(p.id) && !(FB_PAGES as readonly string[]).includes(p.id) && !(AG_PAGES as readonly string[]).includes(p.id) && !(FW_PAGES as readonly string[]).includes(p.id) && !(GR_PAGES as readonly string[]).includes(p.id) && !(GW_PAGES as readonly string[]).includes(p.id) && !(CO_PAGES as readonly string[]).includes(p.id) && !(FC_PAGES as readonly string[]).includes(p.id) && !(PT_PAGES as readonly string[]).includes(p.id) && !(BD_PAGES as readonly string[]).includes(p.id) && !(CF_PAGES as readonly string[]).includes(p.id) && !(PA_PAGES as readonly string[]).includes(p.id) && !(XD_PAGES as readonly string[]).includes(p.id)) assert.ok(html.includes(EN["of_sample_note"]!), `${p.id} is labelled Sample`);
   }
+});
+test("How people find you starts empty with a first step, and a loaded sample is labelled Sample", () => {
+  const v = view(); assert.ok(v.draw("lynkgrow", "gr_found").includes('data-act="of:hf:sample"')); v.act("of:hf:sample");
+  const h = v.draw("lynkgrow", "gr_found"); assert.ok(h.includes(EN["gr_sample_on"]!)); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]);
 });
 test("LynkDev's pages say they are practice, start with a first step, and draw the sample in full", () => {
   const v = view();
@@ -76,12 +87,6 @@ test("LynkDev's pages say they are practice, start with a first step, and draw t
   v.act("of:dp:sample"); v.input("of:dp:f:record", "sample-10");
   for (const p of DEV_PAGES) { const h = v.draw("lynkdev", p); assert.ok((p === "dev_docs" || h.includes(EN["dp_practice"]!)) && !h.includes("MISSING:"), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); }
   assert.ok(v.draw("lynkdev", "dev_record").includes("sample-4"), "the record page names the customer the invoice belongs with");
-});
-test("LynkExchange's business pages start empty with a first step, and a loaded sample is labelled Sample on every page", () => {
-  const v = view();
-  for (const p of XD_PAGES) assert.ok(!v.draw("lynkexchange", p).includes(EN["of_sample_note"]!), `${p} shows no sample before it is loaded`);
-  v.act("of:xd:sample");
-  for (const p of XD_PAGES) { const h = v.draw("lynkexchange", p); assert.ok(h.includes(EN["of_sample_note"]!), `${p} is labelled Sample`); assert.ok(!/MISSING:/.test(h), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); }
 });
 test("Try a request sends the fields that were typed, reads, makes and changes one record, and its code says the same in every language", () => {
   const v = view(); v.act("of:dp:sample"); const page = (): string => v.draw("lynkdev", "dev_try"), app = v.dp.app!, place = app.places[0]!; page();
@@ -131,6 +136,12 @@ test("own apps without a connection: a job is typed and moved on, waits on the d
   const mine = v.ow.X.rows.find((r) => r.v["what"] === "Door lock")!; v.act(`of:ow:open:${mine.id}`); draw(); v.act(`of:ow:move:${mine.id}:check`); X.add(app, "jobs", "ana", { what: "Boiler" }); on = true; h = draw(); assert.deepEqual(X.rows.filter((r) => r.v["what"] === "Door lock").map((r) => r.step), ["check"]); assert.ok(!h.includes(EN["bd_ds_queued"]!)); v.act("of:ow:list");
   on = false; draw(); v.input("of:ow:grid:rows:0:what", "Radio"); v.act("of:ow:addrows"); X.add(app, "jobs", "ana", { what: "Radio" }); on = true; h = draw(); if (h.includes(EN["acl_t_refused"]!)) { v.act(`of:ow:forget:${(h.match(/of:ow:forget:([\w-]+)/) ?? [])[1]}`); assert.ok(!draw().includes(EN["acl_t_refused"]!)); }
   on = false; v.input("of:ow:who", "ana"); on = true; v.draw("lynkops", "ow_build"); on = false; const apps = X.apps.length; v.input("of:ow:f:m_name", "New one"); v.act("of:ow:make"); assert.equal(X.apps.length, apps); assert.ok(v.draw("lynkops", "ow_build").includes(EN["fd_go_online"] ?? "Connect to the internet"), "building waits for the internet");
+});
+test("LynkExchange's business pages start empty with a first step, and a loaded sample is labelled Sample on every page", () => {
+  const v = view();
+  for (const p of XD_PAGES) assert.ok(!v.draw("lynkexchange", p).includes(EN["of_sample_note"]!), `${p} shows no sample before it is loaded`);
+  v.act("of:xd:sample");
+  for (const p of XD_PAGES) { const h = v.draw("lynkexchange", p); assert.ok(h.includes(EN["of_sample_note"]!), `${p} is labelled Sample`); assert.ok(!/MISSING:/.test(h), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); }
 });
 test("the service desk starts empty with a first step, and a loaded sample is labelled Sample on every page", () => {
   const v = view();
@@ -1163,4 +1174,235 @@ test("LynkAcademy's builder: rows typed at once, drafts from the lessons, what i
   v.input("of:ac:grid:qs:0:text", "Rest it?"); v.input("of:ac:grid:qs:0:options", "yes; later"); v.input("of:ac:grid:qs:0:right", "never"); v.act("of:ac:questions"); assert.equal(c.bank.length, 1); v.input("of:ac:grid:qs:0:right", "Later"); v.act("of:ac:questions"); assert.deepEqual(c.bank[1]!.right, [1]);
   v.input("of:ac:f:qn", "3"); v.input("of:ac:f:qpass", "80"); v.input("of:ac:f:qtries", "2"); v.act("of:ac:quiz"); assert.ok(D("ac_build").includes(AK["ac_p_bank_small"]!)); v.act(`of:ac:drop:${c.lessons[1]!.id}`); v.input("of:ac:f:qn", "2"); v.act("of:ac:quiz"); v.act(`of:ac:send:${c.id}`); assert.equal(c.state, "review");
   v.act(`of:ac:publish:${c.id}`); assert.ok(D("ac_courses").includes(AK["ac_why_own"]!)); who("jean"); v.act(`of:ac:publish:${c.id}`); assert.equal(c.state, "published");
+});
+test("LynkRewards' desk: a programme typed in once, points at the till worked by hand, and a wrong row keeps its reason", () => {
+  const v = view(), D = (p: string) => v.draw("lynkrewards", p), F = (k: string, x: string) => v.input(`of:rw:f:${k}`, x), R = () => v.rw.R;
+  for (const p of RW_PAGES) { const h = D(p); assert.ok(!h.includes(RK["rw_sample_on"]!), p); assert.ok(!/MISSING:/.test(h), `${p}: ${h.match(/MISSING:\w+/)?.[0]}`); }
+  D("rw_programme"); v.act("of:rw:save"); assert.ok(D("rw_programme").includes(RK["rw_why_nothing"]!));
+  F("every", "1"); F("give", "2"); F("back", "1"); v.input("of:rw:grid:lv:0:name", "Silver"); v.input("of:rw:grid:lv:0:from", "100"); v.input("of:rw:grid:lv:0:bonus", "10");
+  v.input("of:rw:grid:st:0:reward", "Coffee"); v.input("of:rw:grid:st:0:need", "2"); v.input("of:rw:grid:st:0:least", "3"); v.input("of:rw:grid:re:0:name", "Mug"); v.input("of:rw:grid:re:0:cost", "150"); v.act("of:rw:save");
+  assert.ok(D("rw_programme").includes(RK["rw_why_need"]!)); assert.deepEqual(R().programme, {}); v.input("of:rw:grid:st:0:need", "3"); v.input("of:rw:who", "tom"); assert.ok(D("rw_programme").includes(RK["rw_why_role"]!)); v.act("of:rw:save"); assert.deepEqual(R().programme, {}); v.input("of:rw:who", "jean"); v.act("of:rw:save"); assert.ok(D("rw_programme").includes(RK["rw_saved"]!));
+  D("rw_till"); F("name", "Grace"); v.act("of:rw:join"); assert.ok(D("rw_till").includes(RK["rw_why_yes"]!)); F("yes", "yes"); v.act("of:rw:join"); D("rw_till"); const m = [...R().members.values()][0]!, sale = (x: string, ref = "") => { F("total", x); F("ref", ref); v.act("of:rw:sale"); return D("rw_till"); };
+  assert.ok(sale("49", "A1").includes("98 points given.")); assert.ok(sale("49", "A1").includes(RK["rw_why_twice"]!));      // 49 x 2; the same receipt once
+  assert.ok(sale("60").includes("120 points given.")); const h = sale("10"); assert.ok(h.includes("22 points given.") && h.includes("The stamp card is full: Coffee."));   // 98 + 120 reach Silver; 20 + 10%; the third stamp
+  assert.equal(R().balance(m.person, m.since), 240); const mug = R().programme.rewards![0]!.id; v.act(`of:rw:redeem:${mug}`); assert.equal(R().balance(m.person, m.since), 90); D("rw_till");
+  const [cup] = R().mine(m.person, m.since); v.act(`of:rw:use:${cup!.id}`); assert.ok(D("rw_till").includes(RK["rw_used"]!)); v.act(`of:rw:use:${cup!.id}`); assert.ok(D("rw_till").includes(RK["rw_why_voucher"]!));
+  F("backpart", "20"); v.act("of:rw:refund:A1"); assert.equal(R().balance(m.person, m.since), 50);                             // 20 of 49 back: 98 x 20 / 49 = 40
+  D("rw_programme"); F("give", "3"); v.act("of:rw:save"); assert.equal(R().programme.rewards![0]!.id, mug); assert.equal(R().programme.points!.give, 3);
+});
+test("LynkRewards' sample is labelled on every page, settles a please check, and hides figures below five members", () => {
+  const v = view(); v.act("of:rw:sample"); for (const p of RW_PAGES) { const h = v.draw("lynkrewards", p); assert.ok(h.includes(RK["rw_sample_on"]!), p); assert.ok(!/MISSING:|undefined|NaN/.test(h), `${p}: ${h.match(/MISSING:\w+|undefined|NaN/)?.[0]}`); }
+  assert.deepEqual(v.rw.R.checks.map((c) => c.why), ["many_sales", "own_sale"]); assert.ok(v.draw("lynkrewards", "rw_members").includes("Members: 6")); v.act("of:rw:fine:0"); v.act("of:rw:fine:1"); assert.ok(!v.draw("lynkrewards", "rw_members").includes(RK["rw_checks_rule"]!));
+  for (const p of ["ben", "daniel"]) v.rw.R.leave(p); assert.ok(v.draw("lynkrewards", "rw_members").includes(RK["rw_few_members"]!));
+});
+test("My rewards: a member's own page, offline nothing changes, leaving asks first", () => {
+  let on = true; const day = "2027-01-10", shops = rwSample(day, 100), M = new MyRewards({ t, icon: () => "", today: () => day, lang: () => "en", prefix: "mr:", online: () => on, money: (n) => `$${n / 100}` }, shops, "amina"), A = shops[0]!.R;
+  const h = M.html(); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/MISSING:\w+|undefined|NaN/)?.[0]); assert.equal(M.points().length, 2); assert.equal(M.vouchers().length, 1); const had = A.balance("amina", day);
+  assert.equal(had, 219); assert.ok(h.includes("5 of 8 stamps") && h.includes("50 points run out after January 18, 2027."));   // 100, then Silver: 20 + 2, 120 + 12, 9, 6; less the 50 of the coffee
+  on = false; M.act("mr:get:cafe:coffee"); assert.ok(M.html().includes(RK["rw_why_offline"]!)); assert.equal(A.balance("amina", day), had); on = true; M.act("mr:get:cafe:coffee"); assert.equal(A.balance("amina", day), had - 50); assert.equal(M.vouchers().length, 2);
+  M.act("mr:joinfam:cafe"); assert.ok(M.html().includes("2 of 6 people")); M.act("mr:leavefam:cafe"); M.input("mr:cafe:to", "m0002"); M.input("mr:cafe:n", "٢٠"); const ben = A.balance("ben", day); M.act("mr:give:cafe"); assert.equal(A.balance("ben", day), ben + 20);
+  M.input("mr:cafe:day", "31"); M.input("mr:cafe:month", "02"); M.act("mr:birthday:cafe"); assert.ok(M.html().includes(RK["rw_why_day"]!)); M.input("mr:cafe:day", "29"); M.act("mr:birthday:cafe"); assert.equal(A.of("amina")!.birthday!.md, "02-29");
+  M.act("mr:club:cafe:month"); assert.ok(M.html().includes(RK["rw_club_sent"]!)); assert.equal(A.inClub("amina", day), false); M.act("mr:leave:cafe"); assert.ok(A.of("amina")); M.act("mr:leave:cafe"); assert.equal(A.of("amina"), undefined); assert.equal(M.points().length, 1);
+});
+test("The wallet's papers: a warranty says whether it still runs, and deleting asks once and needs the internet", () => {
+  let on = false, day = "2027-01-10"; const P = new MyPapers({ t, icon: () => "", today: () => day, lang: () => "en", prefix: "mrp:", online: () => on }, rwPapers(day)); assert.ok(!/MISSING:|undefined/.test(P.html())); assert.ok(P.html().includes("Under warranty until June 24, 2027"));   // 165 days after 10 January
+  day = "2027-06-25"; assert.ok(P.html().includes("The warranty ended on June 24, 2027")); P.act("mrp:drop:k2"); assert.equal(P.rows.length, 3); assert.ok(P.html().includes(RK["rw_kept_sure"]!)); P.act("mrp:drop:k2"); assert.equal(P.rows.length, 3); on = true; P.act("mrp:drop:k2"); P.act("mrp:drop:k2"); assert.deepEqual(P.rows.map((r) => r.id), ["k1", "k3"]);
+});
+
+test("outside warehouses: asked, answered, compared, counted and the bill worked out, on LynkStock's own stock", () => {
+  const v = view(), W = EN, page = (): string => { const h = v.draw("lynkacc", "st_outside"); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/MISSING:\w+|.{40}(undefined|NaN)/)?.[0]); return h; };
+  assert.ok(page().includes(W["ou_rule"]!)); v.act("of:ou:sample"); let h = page();
+  assert.ok(h.includes(W["ou_odd_sent"]!) && h.includes(W["ou_s_asked"]!), "one unit too many waits, and the second warehouse has not answered");
+  assert.deepEqual(v.outv.O.gaps("PORT"), [{ sku: "OUT-1", lot: "", ours: 40_000, theirs: 38_000 }]);
+  const S = v.sales.stock, b = v.acc.books, bal = (c: string): number => b.balance(c); assert.equal(S.totalValue(), bal("1200"), "stock and the books agree");
+  // 100 in at 0.25, 20 out at 0.40, and 6 days of 100 with 9 days of 80 = 1,320 unit days at 10.00 a thousand: 25.00 + 8.00 + 13.20
+  v.input("of:ou:f:billed", "46.20"); v.act("of:ou:bill:PORT"); assert.equal(v.outv.bill!.should, 4620); assert.ok(page().includes(W["ou_bill_ok"]!));
+  v.input("of:ou:who", "u-amina"); v.act("of:ou:count:PORT"); h = page(); assert.ok(h.includes(W["wh_ok_submitted"]!)); assert.equal(S.onHand("OUT-1", "PORT"), 40_000);
+  v.act("of:ou:settle:0"); assert.equal(v.outv.note!.ok, false, "a staff member never settles it"); v.input("of:ou:f:code", "WEST"); v.input("of:ou:f:name", "West"); v.input("of:ou:f:op", "Fabrikam"); v.act("of:ou:ask"); assert.equal(v.outv.note!.ok, false);
+  v.input("of:ou:who", "u-owner"); v.act("of:ou:ask"); assert.ok(v.outv.note!.ok && v.outv.O.site("WEST")!.state === "asked"); assert.match(page(), /Coming to your country soon/);
+});
+
+test("LynkSchool: the register, marks and report cards on the page, each by the person who may", () => {
+  const v = view(), clean = (p: string): string => { const h = v.draw("lynkschool", p); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); return h; }, act = (a: string) => v.act(`of:sch:${a}`), put = (k: string, x: string) => v.input(`of:sch:f:${k}`, x), who = (x: string) => v.input("of:sch:who", x), note = () => v.sch.note!.text;
+  for (const p of SCH_PAGES) assert.ok(!clean(p).includes(EN["sch_sample_on"]!), `${p} shows no sample before it is loaded`);
+  // a school of one's own: a term, a class and two learners typed in; the row without a name stays with its reason
+  put("tname", "T1"); put("tfrom", "2026-09-07"); put("tto", "2026-12-18"); act("term"); clean("sch_learners"); put("cname", "4A"); put("csubjects", "Maths, Art"); act("class"); clean("sch_learners");
+  v.input("of:sch:grid:sch:0:name", "Zoe"); v.input("of:sch:grid:sch:0:who", "Nadia"); v.input("of:sch:grid:sch:1:who", "Peter"); act("learners"); assert.deepEqual(v.sch.S.learners.map((l) => l.name), ["Zoe"]); assert.ok(clean("sch_learners").includes(EN["crl_why_name"]!));
+  act("sample"); for (const p of SCH_PAGES) assert.ok(clean(p).includes(EN["sch_sample_on"]!), `${p} is labelled Sample`);
+  const S = v.sch.S, id = (n: string) => S.learners.find((l) => l.name === n)!.id;
+  assert.ok(clean("sch_today").includes(t("sch_in_a_row", { n: 4 })), "Kai was away three days and today");
+  clean("sch_register"); who("ben"); act(`tick:${id("Tom")}:late`); assert.equal(note(), EN["sch_why_learner"], "Tom is in the other class"); who("tia"); act(`tick:${id("Kai")}:late`); assert.equal(note(), EN["ct_why_reason"]); put("why", "Bus broke down"); act(`tick:${id("Kai")}:late`); assert.ok(clean("sch_register").includes("Bus broke down"));
+  clean("sch_learners"); who("omar"); v.input("of:sch:grid:sch:0:name", "Pia"); act("learners"); assert.equal(v.sch.note!.ok, true, "the empty second row is not a mistake"); act(`tick:${S.learners.at(-1)!.id}:present`); clean("sch_register"); who("tia");
+  act("allhere"); assert.ok(clean("sch_register").includes(t("sch_open", { n: 0 })));
+  // Zoe: 24 of 30 by 40 % and 41 of 50 by 60 %: 32 + 49.2 = 81.2
+  assert.ok(clean("sch_marks").includes("81.2%")); act(`confirm:${id("Max")}`); assert.ok(clean("sch_marks").includes("70%"));          // 35 of 50 alone, the quiz is excused
+  put(`pts-${id("Kai")}`, "51"); act("marks"); assert.equal(note(), EN["sch_why_points"]); put(`pts-${id("Zoe")}`, "44"); put(`pts-${id("Kai")}`, ""); act("marks"); assert.equal(note(), EN["ct_why_reason"]);
+  clean("sch_cards"); act(`card:${id("Lea")}`); const h = clean("sch_cards"), card = S.card(id("Lea"), S.terms[0]!.id)!; assert.ok(h.includes(EN["sd_publish"]!)); act(`publish:${card.id}`); assert.equal(note(), EN["sch_why_not_allowed"]); clean("sch_register"); put("why", "Went home at once"); act(`tick:${id("Lea")}:absent`); act(`card:${id("Kai")}`); act(`card:${id("Lea")}`);
+  who("ama"); act(`publish:${card.id}`); assert.equal(note(), EN["sch_why_changed"], "the register moved since it was written"); who("tia"); put("comment", "Well done"); act(`draft:${id("Lea")}`); who("ama"); act(`publish:${S.card(id("Lea"), S.terms[0]!.id)!.id}`); assert.equal(note(), EN["sch_sent"]);
+  clean("sch_learners"); act(`open:${id("Zoe")}`); clean("sch_learners"); put("lwho", "Marc"); put("lim", "no_contact"); put("paper", ""); act("limit"); assert.equal(note(), EN["sch_why_paper"]);
+});
+
+test("LynkSchool: a draft comment fills the class teacher's own box and nothing else", () => {
+  const v = view(), act = (a: string) => v.act(`of:sch:${a}`), box = (): string => v.sch.f["comment"] ?? ""; v.draw("lynkschool", "sch_cards"); act("sample"); const S = v.sch.S, zoe = S.learners.find((l) => l.name === "Zoe")!.id, cards = S.cards.length;
+  v.input("of:sch:who", "ama"); act(`card:${zoe}`); act(`suggest:${zoe}`); assert.equal(v.sch.note!.text, EN["sch_why_not_allowed"]); assert.equal(box(), "");
+  v.input("of:sch:who", "tia"); v.input("of:sch:f:comment", "Kind to others"); act(`suggest:${zoe}`);
+  // Zoe's maths is 81.2 % (24 of 30 by 40 %, 41 of 50 by 60 %), over the 75 % of "does well"
+  assert.ok(box().startsWith("Kind to others\nZoe does well in ") && box().includes(EN["sch_maths"]!)); const once = box(); act(`suggest:${zoe}`); assert.equal(box(), once, "asked twice, written once");
+  assert.equal(S.cards.length, cards, "nothing is kept until the teacher keeps it"); assert.ok(v.draw("lynkschool", "sch_cards").includes(EN["sch_suggest_note"]!));
+  act(`card:${zoe}`); assert.equal(box(), ""); assert.ok(!v.draw("lynkschool", "sch_cards").includes(EN["sch_suggest_note"]!));
+});
+test("LynkSchool: the parts of a draft comment agree with the reference", () => {
+  const V = JSON.parse(readFileSync(new URL("../../../contract/vectors/school-comment.v1.json", import.meta.url), "utf8")) as { cases: { in: [{ subject: string; bp: number | null; missing: string[] }[], number, number | null]; out: unknown }[] };
+  assert.equal(V.cases.length, 5); for (const c of V.cases) assert.deepEqual(scCommentParts(...c.in), c.out);
+});
+test("LynkSchool: admissions, fees, the timetable with cover and exams on the page", () => {
+  const v = view(), clean = (p: string): string => { const h = v.draw("lynkschool", p); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/MISSING:\w+|.{60}(undefined|NaN)/)?.[0]); return h; }, act = (a: string) => v.act(`of:sch:${a}`), put = (k: string, x: string) => v.input(`of:sch:f:${k}`, x), who = (x: string) => v.input("of:sch:who", x), note = () => v.sch.note!.text;
+  act("sample"); const S = v.sch.S, M = v.sch.more, kid = (n: string) => M.A.children.find((c) => c.name === n)!.id;
+  // admissions: Finn is first now (650 m, on the form before Gia); Eve holds one of the two places
+  let h = clean("sch_admit"); assert.ok(h.includes(t("sch_places_left", { n: 1, all: 2 })) && h.includes(EN["sch_asked_again"]!));
+  act(`adm:offer:${kid("Gia")}`); assert.equal(note(), EN["sch_why_order"]); who("omar"); act(`adm:offer:${kid("Finn")}`); assert.equal(note(), EN["sch_why_not_allowed"]); who("ama"); act(`adm:offer:${kid("Finn")}`); assert.equal(v.sch.note!.ok, true);
+  act(`adm:back:${kid("Hugo")}`); assert.equal(note(), EN["acl_why_own"], "Ama refused, so someone else looks again"); who("olu"); put("awhy", "Moved closer"); act(`adm:back:${kid("Hugo")}`); assert.equal(M.A.child(kid("Hugo"))!.state, "waiting");
+  act(`adm:yes:${kid("Eve")}`); assert.equal(note(), EN["sch_on_roll"]); assert.ok(S.learners.some((l) => l.name === "Eve"));
+  v.input("of:sch:m:kids:smkids:0:who", "Nadia"); v.input("of:sch:m:kids:smkids:0:name", "Ivy"); v.input("of:sch:m:kids:smkids:0:far", "x"); act("m:kids:smkids:add"); v.input("of:sch:m:kids:smkids:1:who", "Rosa"); v.input("of:sch:m:kids:smkids:1:name", "Noa"); v.input("of:sch:m:kids:smkids:1:mark", "72"); act("m:save:kids");
+  assert.ok(clean("sch_admit").includes(EN["sch_why_figure"]!), "one good row is kept, the other stays with its reason"); assert.equal(M.A.child(kid("Noa"))!.facts.entrance_mark, 7200);
+  // fees: 300 + 45 = 345.00 each; Kai half (172.50) with 100 paid; Lea's link waits; Max waits for his help; Zoe's family paid 15 too much
+  const F = M.F, fam = (n: string) => F.family(S.learners.find((l) => l.name === n)!.id)!, unit = v.sch.c.minor("1")!; who("bea"); h = clean("sch_fees");
+  assert.deepEqual([F.credit(fam("Zoe")), F.dues(fam("Kai"))[0]!.amount, F.dues(fam("Lea"))[0]!.amount].map((x) => x / unit), [15, 72.5, 345]); assert.equal(F.forecast().late / unit, 417.5);
+  act(`fee:help:${F.help.find((x) => !x.ok)!.id}`); assert.equal(note(), EN["sch_why_not_allowed"]); act("fee:bill"); assert.ok(note().includes(t("sch_help_first", { list: "Max" }))); who("ama"); act(`fee:help:${F.help.find((x) => !x.ok)!.id}`); act("fee:bill"); assert.ok(note().includes(t("sch_billed", { n: 1 })));
+  act(`open:${fam("Kai")}`); h = clean("sch_fees"); assert.ok(h.includes(EN["sch_help_sponsor"]!)); assert.ok(!JSON.stringify(F.statement("Peter")).includes("Hope Fund"), "the family never sees who helps");
+  put("pamount", "72,50"); put("pway", "cash"); act(`fee:pay:${fam("Kai")}`); assert.equal(F.dues(fam("Kai")).length, 0); put("pamount", "0"); act(`fee:pay:${fam("Kai")}`); assert.equal(note(), EN["sch_why_amount"]);
+  // the week: 2 classes, 5 + 4 lessons each, approved; Tia is away today and only someone free may cover
+  h = clean("sch_times"); assert.equal(M.T.now()!.lessons.length, 18); const c = M.T.covers.find((x) => !x.by); assert.ok(c, "Tia teaches on this day");
+  who("omar"); act(`tt:cover:${c!.id}`); assert.equal(note(), EN["sch_why_not_allowed"]); if (M.T.freeFor(c!).length) { who("ama"); act(`tt:cover:${c!.id}`); assert.equal(c!.by, "ama"); }
+  v.input("of:sch:m:needs:smneeds:0:n", "31"); v.input("of:sch:m:needs:smneeds:0:cls", S.classes[0]!.id); v.input("of:sch:m:needs:smneeds:0:subject", EN["sch_maths"]!); act("tt:make"); assert.equal(note(), EN["sch_why_fit"], "31 lessons in a week of 30"); assert.ok(clean("sch_times").includes(EN["sch_not_fit_how"]!)); assert.equal(M.T.now()!.lessons.length, 18);
+  // exams: 4A and 4B at once in one room; Max sits apart and the page does not say why; Lea has a quarter more: 90 + 23 minutes
+  act(`open:${M.T.exams[0]!.id}`); h = clean("sch_exams"); assert.ok(h.includes(t("sch_apart", { list: "Max" })) && h.includes(t("sk_minutes", { n: 113 })));
+  put("ecls", S.classes[0]!.id); put("esub", EN["sch_science"]!); put("eday", M.T.exams[0]!.date); put("efrom", "10:00"); put("emin", "60"); put("eroom", "R2"); act("ex:add"); assert.equal(note(), EN["sch_why_twice"]); assert.ok(clean("sch_exams").includes(EN["sch_twice_how"]!));
+});
+
+test("LynkSchool: health, the gate, the bus, meals, years and reports on the page, each by the person who may", () => {
+  const v = view(), clean = (p: string): string => { const h = v.draw("lynkschool", p); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/MISSING:\w+|.{60}(undefined|NaN)/)?.[0]); return h; }, act = (a: string) => v.act(`of:sch:${a}`), put = (k: string, x: string) => v.input(`of:sch:f:${k}`, x), who = (x: string) => v.input("of:sch:who", x), note = () => v.sch.note!.text;
+  act("sample"); for (const p of SCH_PAGES) for (const x of ["ama", "omar", "tia", "olu", "bea", "nia", "cleo", "dan"]) { who(x); clean(p); }
+  const S = v.sch.S, K = v.sch.care, id = (n: string) => S.learners.find((l) => l.name === n)!.id;
+  // health: the nurse reads it all, Lea's teacher only what to do, the driver nothing once she is off
+  who("nia"); clean("sch_health"); put("hl", id("Lea")); act("care:look"); assert.ok(clean("sch_health").includes(EN["sch_note_what_eg"]!)); who("tia"); let h = clean("sch_health"); assert.ok(!h.includes(EN["sch_note_what_eg"]!), "closed for the next person"); act("care:look"); h = clean("sch_health"); assert.ok(h.includes(EN["sch_note_do_eg"]!) && !h.includes(EN["sch_note_what_eg"]!));
+  assert.ok(!h.includes(EN["sch_facts_bully"]!) && h.includes(EN["sch_facts_eg"]!), "bullying is for the counsellor and the head"); who("bea"); clean("sch_health"); act("care:look"); assert.ok(clean("sch_health").includes(EN["sch_no_look"]!));
+  who("nia"); clean("sch_health"); put("hl", id("Kai")); put("nwhat", "Asthma"); put("nact", "Give the inhaler"); act("care:note"); assert.equal(note(), EN["sch_why_agreed"]); act("care:agree:health"); assert.ok(note().includes("Peter")); act("care:note"); assert.equal(v.sch.note!.ok, true);
+  who("cleo"); assert.ok(!clean("sch_health").includes(EN["sch_line_eg"]!)); act("care:line"); assert.ok(clean("sch_health").includes(EN["sch_line_eg"]!)); who("tia"); assert.ok(!clean("sch_health").includes(EN["sch_line"]!));
+  // the gate says yes or no and nothing else: Marc is kept from the records only, Marta was named, Paul was not
+  who("omar"); clean("sch_gate"); put("glearner", id("Zoe")); put("gperson", "Paul"); act("gate:home"); assert.ok(clean("sch_gate").includes(t("sch_gate_no", { name: "Zoe" })));
+  act("gate:roll"); const n = K.C.missing(K.C.rolls.at(-1)!.id).length; assert.equal(n, 7, "Zoe and Lea, four staff and Lin"); act("gate:end"); assert.equal(note(), EN["sch_why_not_allowed"]); who("ama"); act("gate:end"); assert.equal(note(), EN["sch_why_missing_people"]);
+  for (const x of K.C.missing(K.C.rolls.at(-1)!.id)) act(`gate:found:${x}`); assert.ok(clean("sch_gate").includes(t("sch_roll_all", { n: 7 }))); act("gate:end"); assert.ok(K.C.rolls.at(-1)!.ended); put("gperson", "Marta"); act("gate:home"); assert.ok(clean("sch_gate").includes(t("sch_gate_yes", { name: "Zoe" })));
+  // the bus: Zoe only to someone who may fetch her, Lea alone as agreed, and never ended with someone on board
+  who("dan"); clean("sch_bus"); act(`bus:off:${id("Zoe")}`); assert.equal(note(), EN["sch_why_collect"]); act("bus:end"); assert.equal(note(), EN["sch_why_on_board"]); put(`to_${id("Zoe")}`, "Nadia"); act(`bus:off:${id("Zoe")}`); act(`bus:off:${id("Lea")}`); act("bus:end"); assert.equal(note(), EN["sch_trip_done"]); assert.ok(!/position|km|°/.test(clean("sch_bus")));
+  // meals: nuts are in it, so Lea gets something else and the button is not there
+  who("omar"); h = clean("sch_meals"); assert.ok(h.includes(EN["sch_other_meal"]!) && h.includes(EN["sch_had_one"]!) && !h.includes(`meal:serve:${id("Lea")}`)); act(`meal:serve:${id("Kai")}`); assert.ok(clean("sch_meals").includes(t("sch_served_today", { n: 2 })) && clean("sch_meals").includes(EN["of_case_late"]!));
+  // years: 78 and 83.5 make 80.75; Zoe's card is out, so the year closes and she moves up; the code answers without a mark or a name
+  who("ama"); clean("sch_records"); put("yl", id("Zoe")); h = clean("sch_records"); assert.ok(h.includes(t("sch_average", { share: "80.75%" }))); put("yyear", "2026/27"); put("yout", "repeat"); act("rec:close"); assert.equal(note(), EN["ct_why_reason"]); put("yout", "up"); act("rec:close"); assert.equal(v.sch.note!.ok, true); assert.equal(S.learner(id("Zoe"))!.cls, S.classes[1]!.id);
+  act("rec:issue"); h = clean("sch_records"); const code = /[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}/.exec(h.replace(/K7QM-2XWP-9DRT/g, ""))![0]; put("rcode", code.toLowerCase()); act("rec:check"); h = clean("sch_records"); assert.ok(h.includes("2025/26, 2026/27") && !h.replace(/K7QM-2XWP-9DRT/g, "").includes(code), "shown once"); put("rwhy", "x"); act(`rec:cancel:${K.Y.records[0]!.id}`); act("rec:check"); assert.ok(clean("sch_records").includes(EN["sch_code_cancelled"]!));
+  put("pto", "Bay School"); act("rec:pack"); assert.ok(clean("sch_records").includes(EN["sch_pack_ready"]!)); who("cleo"); assert.ok(clean("sch_records").includes(t("sch_fl_away", { n: 4 }))); act(`rec:did:${K.Y.flags.find((f) => f.for === "cleo")!.id}`); assert.equal(note(), EN["sch_why_words"]);
+  // a report: Omar made it, so Ama approves it with words; no partner is signed; the two devices are settled by a person
+  who("omar"); clean("sch_returns"); const R = K.Y.returns[0]!; act(`ret:ok:${R.id}`); assert.equal(note(), EN["sch_why_not_allowed"]); who("ama"); act(`ret:ok:${R.id}`); assert.equal(note(), EN["sch_why_add"]); put("rwords", "Tom joined today"); act(`ret:ok:${R.id}`); act(`ret:send:${R.id}`); assert.equal(note(), EN["sch_why_partner"]); act("ret:who:enrolled"); assert.ok(clean("sch_returns").includes("Zoe, Kai"));
+  const c = K.Y.clashes[0]!; put("xwhy", "Seen at the door"); act(`ret:take:${c.id}`); assert.equal(v.sch.note!.ok, true); assert.ok(!clean("sch_returns").includes(EN["sch_differ"]!));
+  put("mkind", "learners"); put("mfile", "ref, name, class, start_on, guardian_ref\nA1, Uma, 4B, 2026-09-07, Vera\nA2, Ned, 9Z, 2026-09-07, Vera"); act("ret:movein"); assert.equal(note(), EN["sch_why_file"]); h = clean("sch_returns"); assert.ok(h.includes(EN["of_issue_unknown_ref"]!)); assert.ok(!S.learners.some((l) => l.name === "Uma")); put("mfile", "ref, name, class, start_on, guardian_ref\nA1, Uma, 4B, 2026-09-07, Vera"); act("ret:movein"); assert.equal(note(), t("acl_rows_saved", { n: 1 }));
+});
+
+test("LynkBooking's pages: set up, book at the desk, check the ticket, answer, passes, gifts and shared calendars (section 8)", () => {
+  const v = view(), B = v.bo, clean = (p: string): string => { const h = v.draw("lynkbooking", p); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/MISSING:\w+|.{30}(undefined|NaN)/)?.[0]); return h; }, act = (a: string) => v.act(`of:bo:${a}`), put = (k: string, x: string) => v.input(`of:bo:f:${k}`, x), g = (r: number, k: string, x: string) => v.input(`of:bo:grid:bo:${r}:${k}`, x);
+  const pages = ["bk_day", "bk_calendar", "bk_waiting", "bk_prices", "bk_passes", "bk_reviews", "bk_setup"], homes = ["bk_bills", "bk_rooms", "bk_groups", "bk_close", "bk_house", "bk_homes", "bk_owners", "bk_moves", "bk_helpers", "bk_trips", "bk_lines", "bk_bags", "bk_night", "bk_onway", "bk_boats", "bk_cars", "bk_fleet", "bk_carbills", "bk_rides", "bk_drive", "bk_drivers", "bk_transfers", "bk_shuttle"]; for (const p of [...pages, ...homes]) clean(p);
+  // from nothing: a chair and a room in one save, a row without a name stays with its reason
+  g(0, "name", "Chair"); g(0, "kind", "person"); g(1, "kind", "room"); g(1, "fits", "2"); act("units"); assert.deepEqual(B.booking.units.map((u) => [u.name, u.kind, u.fits]), [["Chair", "person", 1]]); assert.ok(clean("bk_setup").includes(EN["bo_why_name"]!));
+  g(0, "name", "Room 9"); act("units"); assert.equal(B.booking.units.length, 2);
+  put("sk", "appointment"); put("sn", "Haircut"); put("sp", "12.50"); put("sm", "60"); act("service"); const s = B.booking.services[0]!; assert.deepEqual([s.name, s.price, s.needs.length, s.rule], ["Haircut", 1250, 1, "flexible"]);
+  put("sk", "stay"); put("sp", "80"); put("sd", "20"); act("service"); assert.deepEqual([B.booking.services[1]!.deposit_bp, B.booking.services[1]!.way], [2000, "nights"]);
+  // a booking at the desk: only free times are offered, the ticket's code is shown once, and it works once
+  put("ns", s.id); put("nc", "Lea"); act("new"); const b = B.booking.bookings.at(-1)!; assert.equal(b.state, "confirmed"); const code = clean("bk_day").match(/<code[^>]*>([A-Z0-9]{8})</)![1]!;
+  act(`open:${b.id}`); assert.ok(clean("bk_day").includes(EN["bo_got_cash"]!)); act(`cash:${b.id}`); assert.equal(B.booking.paidIn(b), 1250);
+  put("code", "WRONG"); act("door"); assert.equal(B.note?.ok, false); B.now = b.from; put("code", code.toLowerCase()); act("door"); assert.equal(B.note?.ok, true); put("code", code); act("door"); assert.equal(B.note?.text, EN["bo_d_used"]);
+  // the sample shows every page with something on it
+  act("sample"); for (const p of [...pages, ...homes]) assert.ok(clean(p).length > 900 && !clean(p).includes("of-empty"), p); const ask = B.booking.bookings.find((x) => x.state === "asked")!; act(`no:${ask.id}`); assert.equal(ask.state, "cancelled"); assert.ok(clean("bk_waiting").includes("Hope Cooperative"));
+  const offered = B.booking.waits[0]!.offer!; act(`take:${offered.booking}`); assert.equal(B.booking.get(offered.booking)!.state, "asked");
+  put("ga", "50"); put("gd", "365"); act("gift"); assert.match(clean("bk_passes"), /<code[^>]*>[A-Z0-9]{10}</); act(`giftcash:${B.more.gifts.at(-1)!.id}`); assert.ok(B.more.gifts.at(-1)!.paid);
+  act("write"); assert.ok(clean("bk_calendar").includes("BEGIN:VCALENDAR")); act("tick:86400"); for (const p of pages) clean(p);
+});
+
+test("LynkBooking's line pages: seats sold by the stretch, a smaller bus, a closed stop, luggage and the day's money", () => {
+  const v = view(), B = v.bo, clean = (p: string): string => { const h = v.draw("lynkbooking", p); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/MISSING:\w+|.{30}(undefined|NaN)/)?.[0]); return h; }, act = (a: string) => v.act(`of:bo:${a}`), put = (k: string, x: string) => v.input(`of:bo:f:${k}`, x), note = (): string => B.note?.text ?? "", g = (r: number, k: string, x: string) => v.input(`of:bo:lgrid:ln:${r}:${k}`, x);
+  // from nothing: a line with its stops, a bus, a week of trips
+  assert.ok(clean("bk_trips").includes(EN["ln_first"]!)); clean("bk_lines"); put("rn", "Coast Road"); g(0, "stop", "North"); g(0, "min", "0"); g(1, "stop", "Middle"); g(1, "min", "60"); g(1, "upto", "4"); g(2, "stop", "South"); g(2, "min", "50"); g(2, "upto", "9"); act("addline"); assert.equal(note(), EN["ln_why_stops"]); g(2, "min", "150"); act("addline"); assert.equal(B.line.routes.size, 1);
+  put("bn", "Bus A"); put("bs", "3"); put("bw", "1"); act("addbus"); put("bn", "Bus B"); put("bs", "2"); put("bw", ""); act("addbus"); assert.equal(B.line.vehicles.size, 2); clean("bk_lines"); put("td", "Eric"); put("tt", "18:00"); put("tn", "7"); act("addtrip"); assert.equal(B.line.trips.size, 7); assert.equal(note(), EN["acl_rows_saved"]!.replace("{n}", "7")); put("tt", "18:30"); put("tn", "1"); act("addtrip"); assert.equal(note(), EN["ln_why_busy"]);
+  // seat 2 is sold to Middle, and again from Middle to South: 4.00 and 5.00
+  const h = clean("bk_trips"); assert.ok(h.includes('data-act="of:bo:seat:2"')); put("la", "0"); put("lb", "1"); put("ln", "Lea"); act("seat:2"); act("sell"); assert.equal(note(), EN["bo_ok_booked"]); assert.match(clean("bk_trips"), /<code[^>]*>[A-Z0-9]{8}</); put("la", "1"); put("lb", "2"); put("ln", "Paul"); act("seat:2"); act("sell"); assert.deepEqual([...B.line.tickets.values()].map((x) => [x.who, x.seat, x.price]), [["Lea", "2", 400], ["Paul", "2", 500]]);
+  put("la", "0"); put("lb", "2"); put("ln", "Mia"); put("lw", "chair"); act("sell"); assert.equal([...B.line.tickets.values()].at(-1)!.seat, "1");
+  // Bus B has no lift, so Mia's place is never taken away
+  const bus = (n: number): string => [...B.line.vehicles.values()][n]!.id; put("lv", bus(1)); act("swapbus"); assert.equal(note(), EN["ln_why_lift"]);
+  // Middle closes: Lea and Paul are told and choose
+  put("lx", "1"); act("closestop"); assert.equal(note(), EN["acl_ok_kept"]); assert.ok(clean("bk_trips").includes("of:bo:otherstop:")); const lea = [...B.line.tickets.values()][0]!; act(`otherstop:${lea.id}:back`); assert.equal(B.line.tickets.get(lea.id)!.state, "cancelled");
+  // a bus with only the wheelchair place: Paul is left out and gets his money back
+  put("bn", "Bus C"); put("bs", "1"); put("bw", "1"); act("addbus"); put("lv", bus(2)); act("swapbus"); assert.ok(clean("bk_trips").includes(EN["ln_left_out"]!)); const paul = [...B.line.tickets.values()][1]!; act(`leftback:${paul.id}`); assert.equal(paul.state, "cancelled"); assert.ok(!clean("bk_trips").includes(EN["ln_left_out"]!));
+  // luggage, costs, the count and a cancelled trip
+  put("gn", "bicycle"); put("gk", "15"); act("addbag"); const bag = [...B.lineOps.bags.values()][0]!; assert.equal(bag.price, 800); act(`bagstep:${bag.id}:taken`); put("cv", "50"); act("lostbag"); assert.ok(bag.claim); act(`bagyes:${bag.id}`); assert.equal(bag.claim!.yes, null); clean("bk_bags");
+  put("cf", "2"); act("tripcosts"); put("cn0", "0"); put("cn1", "2"); put("cc", "1"); act("counttrip"); clean("bk_night"); put("lm", "25"); act("runlate"); assert.ok(clean("bk_trips").includes("25 min late")); act("canceltrip"); for (const p of ["bk_trips", "bk_bags", "bk_night", "bk_lines"]) clean(p);
+});
+test("LynkBooking on the way: platforms, help, money for a delay, and every limit of a boat", () => {
+  const v = view(), B = v.bo, clean = (p: string): string => { const h = v.draw("lynkbooking", p); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/MISSING:\w+|.{30}(undefined|NaN)/)?.[0]); return h; }, act = (a: string) => v.act(`of:bo:${a}`), put = (k: string, x: string) => v.input(`of:bo:f:${k}`, x), note = () => B.note?.text; clean("bk_onway"); act("sample");
+  clean("bk_onway"); put("wp", "Platform nine"); act("platform"); assert.equal(B.note?.ok, false); put("wp", "4"); act("platform"); put("wp", "9"); act("platform"); const h = clean("bk_onway"); assert.ok(h.includes("Platform 9") && h.includes("It was 4.") && !h.includes("of:bo:delaypay"));
+  clean("bk_trips"); put("lm", "61"); act("runlate"); assert.ok(clean("bk_onway").includes("of:bo:delaypay")); act("delaypay"); assert.match(clean("bk_onway"), /Tickets: \d+\. To give back/);
+  // the gate, the ramp and the storm
+  assert.ok(clean("bk_boats").includes("<strong>16</strong> / 60")); put("yn", "Lea"); put("yk", "danger"); put("yp", "10"); put("yc", "600"); put("yw", "9000"); act("sailput"); assert.equal(note(), EN["ln_why_mix"]);
+  put("yk", "truck"); put("yc", "5000"); act("sailput"); assert.equal(note(), EN["ln_why_deck"]); put("yk", "foot"); put("yc", ""); put("yw", ""); put("yp", "200"); act("sailput"); assert.equal(note(), EN["bo_why_full"]); put("gm", "790"); act("gatecm"); assert.match(note()!, /\$14\.00/);   // 4.20 m is 9 half metres, 7.90 m is 16, at 2.00 each
+  act("rampclose"); assert.ok(clean("bk_boats").includes("Not on board yet: ")); put("zr", "Checked by hand"); act("rampclose"); assert.ok(clean("bk_boats").includes(EN["ln_ramp_closed"]!)); act("storm"); assert.equal(note(), EN["cm_why_reason"]); put("zq", "Strong wind"); act("storm"); assert.equal(note(), "Moved: 3. Still without a place: 0"); clean("bk_boats");
+  put("zn", "Bird Island"); put("zt", "25:00"); act("sailadd"); assert.equal(note(), EN["bo_why_time"]); put("zt", "16:00"); put("zp", "50"); act("sailadd"); assert.ok(clean("bk_boats").includes("Bird Island"));
+});
+test("LynkBooking's rental desk: cars and prices, handing out, taking back, a bill with proof, a fine, a recall and a theft", () => {
+  const v = view(), B = v.bo, clean = (p: string): string => { const h = v.draw("lynkbooking", p); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/MISSING:\w+|.{30}(undefined|NaN)/)?.[0]); return h; }, act = (a: string) => v.act(`of:bo:${a}`), put = (k: string, x: string) => v.input(`of:bo:f:${k}`, x), note = (): string => B.note?.text ?? "", g = (r: number, k: string, x: string) => v.input(`of:bo:crgrid:cr:${r}:${k}`, x), C = () => B.rent.C;
+  assert.ok(clean("bk_cars").includes(EN["cr_first"]!)); clean("bk_fleet"); g(0, "name", "Kite 1"); g(0, "plate", "RAC 1"); g(0, "cls", "1"); g(0, "day", "30"); g(1, "name", "Kite 2"); g(1, "cls", "1"); act("cradd"); assert.equal(C().cars.size, 1); assert.ok(clean("bk_fleet").includes(EN["bo_why_name"]!)); g(0, "plate", "RAC 2"); act("cradd"); assert.deepEqual([...C().cars.values()].map((c) => c.plate), ["RAC 1", "RAC 2"]);
+  // booked at the desk, and nothing goes out without the licence and the deposit
+  clean("bk_cars"); put("cn", "Lea"); put("ca", "34"); put("cx", "3"); act("crbook"); assert.equal(note(), EN["bo_ok_booked"]); const r = [...C().rentals.values()][0]!; assert.equal(r.quote.total, 9000); clean("bk_cars"); put("ck", "1000"); act("crout"); assert.equal(note(), EN["cr_why_licence"]); put("cl", "yes"); act("crout"); assert.equal(note(), EN["cr_why_deposit"]); put("cd", "yes"); act("crmark:o-left"); act("crout"); assert.equal(r.state, "out");
+  // back: 700 km, 6/8 of the fuel, a new mark on the right; the old one on the left costs nothing
+  B.now = r.ask.to; v.input("of:bo:f:day", "2099-01-01"); clean("bk_cars"); act("move:0"); clean("bk_cars"); put("cr2", r.id); put("cq", "900"); act("crin"); assert.equal(note(), EN["cr_why_km"]); put("cq", "1700"); put("cg", "6"); act("crmark:i-left"); act("crmark:i-right"); act("crin"); assert.equal(r.state, "back"); assert.deepEqual(r.used.map((u) => [u.what, u.amount]), [["km", 2000], ["fuel", 1875]]);   // 100 km at 0.20; 12.5 litres at 1.50
+  clean("bk_carbills"); put("cv", "left"); put("cw", "50"); act("crdamage"); assert.equal(note(), EN["cr_why_before"]); put("cv", "front"); act("crdamage"); assert.equal(note(), EN["cr_why_proof"]); put("cv", "right"); act("crdamage"); assert.equal(r.used.at(-1)!.amount, 5000); act("crclean"); assert.equal(note(), EN["bo_why_number"]); act("crcash"); assert.equal(C().bill(r.id).open, 0);
+  put("cj", new Date((r.out!.at + 3600) * 1000).toISOString().slice(0, 10)); put("co", "23:59"); act("crfine"); assert.ok(clean("bk_carbills").includes("Lea drove.")); put("cj", "2020-01-01"); act("crfine"); assert.ok(clean("bk_carbills").includes(EN["cr_nobody"]!));
+  // the sample day: a recall stops every one of the model, a theft needs the police first
+  act("sample"); clean("bk_cars"); act("crlate"); clean("bk_cars"); clean("bk_fleet"); put("cm", "Kite"); act("crrecall"); assert.ok([...C().cars.values()].filter((c) => c.model === "Kite").every((c) => c.state === "stopped")); act("crback"); act("crstolen"); assert.equal(note(), EN["cr_why_proof"]); put("cz", "P-1"); act("crstolen"); assert.equal([...C().cars.values()].filter((c) => c.state === "stolen").length, 1); for (const p of ["bk_cars", "bk_fleet", "bk_carbills"]) clean(p);
+});
+test("LynkBooking's taxi desk: drivers, ways, a ride from the call to the cash, transfers, and children handed to a named adult", () => {
+  const v = view(), B = v.bo, clean = (p: string): string => { const h = v.draw("lynkbooking", p); assert.ok(!/MISSING:|undefined|NaN/.test(h), h.match(/MISSING:\w+|.{30}(undefined|NaN)/)?.[0]); return h; }, act = (a: string) => v.act(`of:bo:${a}`), put = (k: string, x: string) => v.input(`of:bo:f:${k}`, x), note = (): string => B.note?.text ?? "", g = (k: string, r: number, c: string, x: string) => v.input(`of:bo:cbgrid:${k}:cb${k === "kids" ? "k" : k[0]}:${r}:${c}`, x), C = () => B.cabs.C, T = () => B.cabs.T;
+  assert.ok(clean("bk_rides").includes(EN["cb_first"]!)); clean("bk_drivers"); g("drivers", 0, "name", "Ama"); g("drivers", 0, "plate", "R 1"); g("drivers", 0, "seats", "4"); g("drivers", 0, "at", "A"); g("drivers", 1, "name", "Jean"); act("cbadd:drivers"); assert.equal(C().drivers.size, 1); assert.ok(clean("bk_drivers").includes(EN["bo_why_name"]!)); clean("bk_drivers");
+  g("ways", 0, "a", "A"); g("ways", 0, "b", "B"); g("ways", 0, "km", "10"); g("ways", 0, "min", "20"); g("ways", 1, "a", "B"); g("ways", 1, "b", "C"); g("ways", 1, "km", "2,5"); g("ways", 1, "min", "5"); act("cbadd:ways"); assert.deepEqual([B.cabs.way("C", "A"), B.cabs.way("A", "X")], [{ m: 12500, s: 1500 }, null]);
+  // no ride before the papers, the face and a person's look
+  clean("bk_rides"); put("rn", "Lea"); put("rf", "B"); put("rt", "A"); act("cbbook"); assert.equal(note(), EN["cb_why_nobody"]); clean("bk_drivers"); act("cblook"); assert.equal(note(), EN["cb_why_papers"]); act("cbask"); act("cbface"); act("cblook"); clean("bk_rides"); act("cbprice"); assert.ok(clean("bk_rides").includes("$9.00. A driver can come in 20 min.")); act("cbbook"); assert.ok(clean("bk_rides").includes("Lea: Ama comes in 20 min."));   // 1.00 + 10 x 0.60 + 20 x 0.10
+  const r = [...C().rides.values()][0]!; clean("bk_drive"); act("cbdoor"); act("cbstart"); clean("bk_drive"); B.now += 1200; act("cbend"); assert.equal(r.state, "done"); assert.ok(clean("bk_drive").includes("Lea pays $9.00 in cash.")); put("dg", "8"); act("cbcash"); assert.equal(note(), EN["bo_why_number"]); put("dg", "10"); act("cbcash"); assert.ok(clean("bk_drive").includes("Lea has $1.00 left for the next ride.")); put("dg", "10"); act("cbcash"); assert.equal(note(), EN["bo_why_already"]);
+  put("dt", "2"); put("dl", "1"); put("da", "5"); const day = clean("bk_drivers"); assert.ok(day.includes(EN["cb_owes"]!) && day.includes("<strong>$2.00</strong>"));   // 9 + 2 + 1 earned, 9 in the pocket and 5 in advance: 2 are handed in
+  act("cbstop"); assert.ok(clean("bk_drivers").includes(EN["cb_why_papers"]!));
+  // the sample day: everybody waiting gets the nearest driver, one is given back
+  act("sample"); clean("bk_rides"); act("cbmatch"); assert.equal([...C().rides.values()].filter((x) => x.state === "asked").length, 0); clean("bk_rides"); put("dd", "jean"); clean("bk_drive"); act("cbdrop"); assert.equal(C().drops.length, 1); const h = [...C().rides.values()].find((x) => x.state === "accepted")!; put("dd", h.driver!); C().start(h.id, h.driver!); C().quietHelp(h.id, h.customer, () => ""); assert.ok(clean("bk_rides").includes(EN["cb_help_how"]!));
+  // transfers: seats, another airport asks first, a closed airport moves the rest
+  clean("bk_transfers"); put("xn", "Noor Ali"); put("xf", "Kigo Airport"); put("xt", "Sola Hotel"); put("xb", "15:00"); put("xp", "9"); put("xg", "1"); put("xc", "20"); act("cbxfer"); assert.equal(note(), EN["cb_why_seats"]); put("xp", "2"); act("cbxfer"); assert.ok(clean("bk_transfers").includes("Sign: NA 4. Vehicle: RAC 302 T.")); put("xm", "x4"); put("xh", "19:00"); put("xa", "Mount Airport"); act("cbflight"); assert.ok(clean("bk_transfers").includes("Noor Ali has to agree to $40.00 more first.")); assert.equal(T().trips.get("x4")!.price, 2000);   // 39 km instead of 13
+  put("xo", "07:00"); put("xw", "10"); act("cbsnow"); assert.equal(note(), EN["bo_why_time"]); put("xo", "22:00"); act("cbsnow"); clean("bk_transfers"); assert.ok([...T().trips.values()].every((x) => x.state === "planned"));
+  // the school bus
+  clean("bk_shuttle"); act("cbin:Aline"); act("cbboard"); assert.equal(note(), "Not here: Kofi"); assert.ok(clean("bk_shuttle").includes(EN["cb_hand"]!)); put("sk3", "Omar"); act("cbhand"); assert.equal(note(), EN["cb_why_adult"]); put("sk3", "Rose"); act("cbhand"); assert.deepEqual(B.cabs.W.still(`run-${B.day}`), []); g("kids", 0, "name", "Mia"); g("kids", 0, "stop", "2"); g("kids", 0, "adults", "Ana, Ben"); act("cbadd:kids"); assert.deepEqual(B.cabs.kids.at(-1), { who: "Mia", stop: 2, adults: ["Ana", "Ben"] }); for (const p of ["bk_rides", "bk_drive", "bk_drivers", "bk_transfers", "bk_shuttle"]) clean(p);
+});
+test("LynkProperty's pages: a place of one's own, then a labelled sample worked through every page", () => {
+  const v = view(), clean = (p: string): string => { const h = v.draw("lynkproperty", p); assert.ok(!/MISSING:/.test(h), h.match(/MISSING:\w+/)?.[0]); assert.ok(!/@[A-Z{]/.test(h) && !/undefined|NaN/.test(h), h.match(/.{40}(undefined|NaN|@[A-Z{]).{20}/)?.[0]); return h; }, act = (a: string) => v.act(`of:prp:${a}`), put = (k: string, x: string) => v.input(`of:prp:f:${k}`, x), who = (x: string) => v.input("of:prp:who", x), ok = (x: string) => assert.ok(v.prp.note?.ok, `${x}: ${v.prp.note?.text}`), bad = (x: string) => assert.equal(v.prp.note?.text, x);
+  const S = EN[Object.keys(EN).find((k) => EN[k] === "Sample: a building with homes and a shop. Nobody here is real.")!]!; for (const p of PRP_PAGES) assert.ok(!clean(p).includes(S));
+  put("pname", "Oak House"); put("powners", "Ann 60, Ben 30"); act("place"); assert.equal(v.prp.note!.ok, false); put("powners", "Ann 60, Ben 40"); act("place"); ok("place"); clean("prp_places"); v.input("of:prp:grid:prp:0:name", "A1"); v.input("of:prp:grid:prp:0:area", "50,5"); act("units"); ok("units"); assert.equal(v.prp.H.units[0]!.area, 5050);
+  clean("prp_leases"); put("lten", "Nadia, Tom"); put("lrent", "1000"); put("lfrom", "2026-11-01"); act("lease"); ok("lease"); act("agree:l3"); bad(EN["acl_why_own"]!); who("olu"); const id = v.prp.H.leases[0]!.id; act(`agree:${id}`); ok("agree"); act(`sign:${id}:Nadia`); act(`sign:${id}:Tom`); ok("sign"); clean("prp_rent"); act("bill"); ok("bill"); assert.equal(v.prp.H.bills[0]!.amount, 100000);
+  act("sample"); for (const p of PRP_PAGES) { assert.ok(clean(p).includes(S), p); }
+  const H = v.prp.H, K = v.prp.K; assert.ok(H.proof(H.places[0]!.id).whole); assert.ok(clean("prp_today").includes('data-alert="urgent"'));
+  for (const l of H.leases) { act(`open:${l.id}`); if (v.prp.open !== l.id) act(`open:${l.id}`); clean("prp_leases"); clean("prp_rent"); clean("prp_deposits"); }
+  who("mia"); const gone = H.leases.find((l) => l.tenants[0] === "Karl")!; clean("prp_deposits"); act(`dok:${gone.id}:0`); ok("keep"); act(`back:${gone.id}`); ok("back"); act(`cok:${H.costs[0]!.id}`); ok("cost"); act("out:Ann"); ok("out"); who("olu"); act(`ook:${H.payouts[0]!.id}`); assert.equal(v.prp.note!.text, EN["iv_waiting_provider"]);
+  who("sam"); const j = K.jobs[0]!; act(`open:${j.id}`); clean("prp_repairs"); put("jwho", K.workers[1]!.id); act(`jgive:${j.id}`); assert.equal(v.prp.note!.ok, false); put("jwho", K.workers[0]!.id); act(`jgive:${j.id}`); ok("give"); clean("prp_repairs"); put("jnote", "New pipe"); put("jcost", "80"); act(`jdone:${j.id}`); ok("done"); clean("prp_repairs");
+  who("bea"); act(`open:${K.meters[0]!.id}`); clean("prp_upkeep"); put("mprice", "3.10"); act(`mbill:${K.meters[0]!.id}`); ok("meter"); who("mia"); clean("prp_apply"); act(`atake:${H.applied[1]!.id}`); assert.equal(v.prp.note!.ok, false); act(`atake:${H.applied[0]!.id}`); ok("take"); clean("prp_costs"); clean("prp_group"); const g = v.prp.more.G; put("gm", g.motions[0]!.id); put("gu", H.units[1]!.id); put("gv", "yes"); act("gvote"); ok("vote"); clean("prp_ahead"); put("eother", "Another came first"); act(`etake:${v.prp.A.offers[0]!.id}`); ok("offer"); clean("prp_ahead");
+  // an agreement read from the labelled sample: the deposit was not sure enough, so a person types it; nothing is written before that
+  who("leo"); clean("prp_leases"); act("qsample"); ok("read"); let pg = clean("prp_leases"); assert.ok(pg.includes(EN["rd_signs"]!) && pg.includes(EN["prp_check_agreement"]!) && pg.includes(EN["gv_not_in_file"]!)); const had = H.leases.length, dr = v.prp.wide.R.drafts[0]!; put("qunit", H.units.find((u) => u.place === v.prp.P.id && !u.inside && !H.holding(u.id, dr.terms.from!, null).length)?.id ?? ""); put(`q${dr.id}rent`, "abc"); act(`qkeep:${dr.id}`); assert.equal(v.prp.note!.ok, false); assert.equal(H.leases.length, had);
+  put(`q${dr.id}rent`, "975.50"); put(`q${dr.id}deposit`, "950.00"); act(`qkeep:${dr.id}`); ok("keep"); const wrote = H.leases.at(-1)!; assert.deepEqual([wrote.rent, wrote.deposit, wrote.notice_days, wrote.rise!.cap_bp, wrote.tenants, wrote.ok], [97_550, 95_000, 60, 400, ["Lucy Moor"], null]);
+  // every place together: the total of a currency is the sum of its places, and a value joins with who said so
+  who("mia"); pg = clean("prp_all"); put("xworth", "3000000.00"); put("xsaid", "Valuer, March"); act("xvalue"); ok("value"); assert.ok(clean("prp_all").includes("Valuer, March")); who("sam"); assert.ok(clean("prp_all").includes(EN["sch_why_not_allowed"]!));
+  // joined with the others: rent to LynkInv once, a signature through LynkFiles, a check code, the map, an advert that comes down, cover
+  who("bea"); clean("prp_rent"); act("jinv"); ok("inv"); const went = Object.keys(v.prp.join.L.sent).length; assert.ok(went > 20); assert.equal(v.prp.join.I!.owed(v.prp.join.I!.customers.find((x) => x.name === "Tom, Iris")!.id, v.prp.P.currency), H.bills.filter((b) => H.lease(b.lease)!.tenants[0] === "Tom").reduce((n, b) => n + H.open(b), 0), "both say the same is owed"); act("jinv"); assert.equal(Object.keys(v.prp.join.L.sent).length, went);
+  who("mia"); act(`agree:${wrote.id}`); act("open:nothing"); act(`open:${wrote.id}`); clean("prp_leases"); act(`jask:${wrote.id}`); ok("ask"); assert.ok(clean("prp_leases").includes(EN["sg_s_sent"]!)); act(`jsign:${wrote.id}:Lucy Moor`); ok("signed"); assert.ok(H.signedAll(wrote)); act(`jcode:${wrote.id}`); ok("code"); const cd = /[2-9A-Z]{4}-[2-9A-Z]{4}-[2-9A-Z]{4}/.exec(clean("prp_leases").replace(/K7QM-2XWP-9DRT/g, ""))![0]; put("jcode", cd); act("jlook"); assert.ok(clean("prp_leases").includes(EN["prp_code_over"]!), "it begins later"); put("jcode", "K7QM-2XWP-9DRT"); act("jlook"); assert.ok(clean("prp_leases").includes(EN["prp_code_none"]!));
+  clean("prp_places"); put("jspot", "here"); act("jmap"); assert.equal(v.prp.note!.ok, false); put("jspot", "3.848013, 11.502117"); act("jmap"); ok("map"); clean("prp_apply"); const free4 = H.units.find((u) => u.name === "2")!; put("place", free4.place); put("aunit", free4.id); put("jrent", "900.00"); put("jwords", "Bright and quiet"); clean("prp_apply"); put("aunit", free4.id); act("jup"); ok("up"); const ad = v.prp.join.L.adverts[0]!; act(`jsite:${ad.id}:Site A`); ok("site"); act(`jlive:${ad.id}:Site A`); assert.ok(clean("prp_apply").includes(EN["fb_state_live"]!)); act(`jdown:${ad.id}`); ok("down");
+  put("place", H.places[0]!.id); const tom = H.leases.find((x) => x.tenants[0] === "Tom")!; act("open:nothing"); act(`open:${tom.id}`); clean("prp_rent"); act(`jcov:${tom.id}`); ok("ask"); const cv = v.prp.join.L.covers[0]!; act(`jsays:${cv.id}`); act(`jtake:${cv.id}`); ok("take"); assert.ok(!v.prp.join.L.covered(cv.id)); act(`jsays:${cv.id}`); assert.ok(v.prp.join.L.covered(cv.id)); clean("prp_rent");
+  who("mia"); act("open:nothing"); for (const p of PRP_PAGES) clean(p);
 });

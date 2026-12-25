@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check In on LynkKiosk</title>
+<meta name="description" content="Interactive emulator of a clinic's check-in kiosk: a code, a name or no name, a number in the line, and one button for help, with no internet needed.">
+<style>/*@TOKENS@*/
+/*@STYLE@*/</style>
+</head>
+<body>
+<header class="pagehead">
+  <h1>Check In <span class="draft">Draft design</span></h1>
+  <p>Interactive emulator of a clinic's check-in kiosk. A person checks in alone, by a code, by name or without a name, and gets a number. One button calls for help on every page. The screen never says who is known here, never shows a name, never decides how ill somebody is, and clears by itself. It works by touch or by buttons only, with or without internet. Sample people only, not medical advice. Not reviewed by a designer or a clinician yet.</p>
+</header>
+<main class="stage">
+  <section class="rig" id="rig" aria-label="Check-in kiosk" data-width="420">
+    <div class="fit"><div class="kiosk">
+      <div class="khead"><span class="kspk" aria-hidden="true"></span></div>
+      <div class="kscreen light" id="screen"></div>
+      <div class="kshelf"><span aria-hidden="true"></span><div class="kslot" aria-hidden="true"><div class="kpaper" id="paper" hidden></div></div><div class="mark" id="mark" aria-hidden="true"></div></div>
+      <div class="kpad" id="pad"></div>
+      <div class="kneck" aria-hidden="true"></div><div class="kbase" aria-hidden="true"></div>
+    </div></div>
+  </section>
+  <aside class="panel" id="panel" aria-label="Emulator controls"></aside>
+</main>
+<script>/*@SCRIPT@*/</script>
+</body>
+</html>
