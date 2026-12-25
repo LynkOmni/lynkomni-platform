@@ -599,7 +599,9 @@
   "/health/medicines/recalls",
   "/health/medicines/questions",
   "/health/open",
-  "/external/business/public-page"
+  "/external/business/public-page",
+  "/gate/booth",
+  "/gate/guard"
  ],
  "redirects": {
   "/terms": "/legal/terms",
@@ -968,7 +970,9 @@
    "/health/medicines/orders",
    "/health/medicines/recalls",
    "/health/medicines/questions",
-   "/health/open"
+   "/health/open",
+   "/gate/booth",
+   "/gate/guard"
   ],
   "public": {
    "lists": [

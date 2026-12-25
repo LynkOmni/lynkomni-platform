@@ -1576,6 +1576,8 @@
   "your_handle_business": "A vállalkozásod azonosítója",
   "your_handle_partner": "A partnerazonosítód",
   "your_handle_shop": "Az üzleted azonosítója",
-  "your_handle_user": "Felhasználóneved"
+  "your_handle_user": "Felhasználóneved",
+  "emk_em_gate_guard": "Kapuőr alkalmazás",
+  "emk_em_gate_lane_booth": "Sávfülke alkalmazás"
  }
 }

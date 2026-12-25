@@ -1576,6 +1576,8 @@
   "your_handle_business": "İşletmenizin kullanıcı adı",
   "your_handle_partner": "Ortak kullanıcı adınız",
   "your_handle_shop": "Mağazanızın kullanıcı adı",
-  "your_handle_user": "Kullanıcı adınız"
+  "your_handle_user": "Kullanıcı adınız",
+  "emk_em_gate_guard": "Kapı görevlisi uygulaması",
+  "emk_em_gate_lane_booth": "Şerit kabini uygulaması"
  }
 }

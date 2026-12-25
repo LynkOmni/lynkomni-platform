@@ -1576,6 +1576,8 @@
   "your_handle_business": "L'identifiant de votre entreprise",
   "your_handle_partner": "Votre identifiant de partenaire",
   "your_handle_shop": "L'identifiant de votre boutique",
-  "your_handle_user": "Votre nom d'utilisateur"
+  "your_handle_user": "Votre nom d'utilisateur",
+  "emk_em_gate_guard": "Appli du gardien de l'entrée",
+  "emk_em_gate_lane_booth": "Appli de la cabine de voie"
  }
 }

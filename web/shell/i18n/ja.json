@@ -1576,6 +1576,8 @@
   "your_handle_business": "あなたのビジネスのハンドル",
   "your_handle_partner": "あなたのパートナーハンドル",
   "your_handle_shop": "あなたのショップのハンドル",
-  "your_handle_user": "あなたのユーザー名"
+  "your_handle_user": "あなたのユーザー名",
+  "emk_em_gate_guard": "ゲート警備アプリ",
+  "emk_em_gate_lane_booth": "レーンブースアプリ"
  }
 }

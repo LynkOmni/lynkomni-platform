@@ -1551,6 +1551,70 @@
     "outputs": []
    },
    "contract_since": 25
+  },
+  {
+   "id": "gate.lane_booth",
+   "service": "lynkgate",
+   "devices": [
+    "LynkTab",
+    "LynkPC"
+   ],
+   "built_in": "gate-lane-booth",
+   "build_section": 9,
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [
+    "receipt_printer",
+    "scanner",
+    "cash_drawer",
+    "card_reader"
+   ],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 25
+  },
+  {
+   "id": "gate.guard",
+   "service": "lynkgate",
+   "devices": [
+    "LynkMobile"
+   ],
+   "built_in": "gate-guard",
+   "build_section": 9,
+   "planned": false,
+   "counted": true,
+   "customer_facing": false,
+   "user": "needed",
+   "shared_with": null,
+   "checks": {
+    "touch": true,
+    "buttons_only": true,
+    "offline": "works",
+    "sides": [
+     "internal"
+    ]
+   },
+   "hardware": [
+    "scanner"
+   ],
+   "needs": {
+    "min_short_side_px": 320,
+    "outputs": []
+   },
+   "contract_since": 25
   }
  ],
  "later_services": {

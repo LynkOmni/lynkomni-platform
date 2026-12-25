@@ -541,7 +541,9 @@
   "health-pharmacy": "device",
   "health-laboratory": "device",
   "health-my": "page",
-  "vote-page": "page"
+  "vote-page": "page",
+  "gate-lane-booth": "device",
+  "gate-guard": "device"
  },
  "frames": {
   "app": "header, two-level side bar on a computer, rail on a tablet, bottom bar on a phone, helper panel, footer of the app",

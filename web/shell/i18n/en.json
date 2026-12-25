@@ -1576,6 +1576,8 @@
   "your_handle_business": "Your business handle",
   "your_handle_partner": "Your partner handle",
   "your_handle_shop": "Your shop handle",
-  "your_handle_user": "Your username"
+  "your_handle_user": "Your username",
+  "emk_em_gate_guard": "Gate guard app",
+  "emk_em_gate_lane_booth": "Lane booth app"
  }
 }

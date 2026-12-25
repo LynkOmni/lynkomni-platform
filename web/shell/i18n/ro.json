@@ -1576,6 +1576,8 @@
   "your_handle_business": "Identificatorul firmei",
   "your_handle_partner": "Identificatorul partenerului",
   "your_handle_shop": "Identificatorul magazinului",
-  "your_handle_user": "Numele tău de utilizator"
+  "your_handle_user": "Numele tău de utilizator",
+  "emk_em_gate_guard": "Aplicația paznicului de la poartă",
+  "emk_em_gate_lane_booth": "Aplicația cabinei de bandă"
  }
 }

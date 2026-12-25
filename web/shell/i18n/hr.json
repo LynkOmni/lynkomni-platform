@@ -1576,6 +1576,8 @@
   "your_handle_business": "Identifikator vaše tvrtke",
   "your_handle_partner": "Vaš partnerski identifikator",
   "your_handle_shop": "Identifikator vaše trgovine",
-  "your_handle_user": "Vaše korisničko ime"
+  "your_handle_user": "Vaše korisničko ime",
+  "emk_em_gate_guard": "Aplikacija za čuvara ulaza",
+  "emk_em_gate_lane_booth": "Aplikacija za kabinu trake"
  }
 }
