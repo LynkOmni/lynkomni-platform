@@ -1,0 +1,124 @@
+/** The rest of "Your look" of a business's own help desk (SUPPORT, owner locked 2026-12-25; claude/lynkomni-support-chat-plans.md section 4):
+ *  ready looks, more colours, its own words by moment, the foot of the page, the chat button, letters, sounds, questions before the chat,
+ *  the rating and the printed code. What each plan holds is only in catalog/support-plans.v1.json (look.parts and limits). A look can be
+ *  undone, planned for a day and copied to another brand; moving to a lower plan takes the nearest one allowed and keeps the old one.
+ *  Name and main colour stay with ts/src/supportplan.ts. Names here start with ol. */
+import { SUPPORT_PLANS } from "./supportplans.generated.js";
+import { parseColour, palette } from "./branding.js";
+import type { Mode } from "./branding.js";
+import { spHas, spLimit } from "./supportplan.js";
+import type { SpLook, SpTier } from "./supportplan.js";
+
+const OP = SUPPORT_PLANS.look.parts;
+const OL_TIERS: readonly SpTier[] = ["free", "plus", "pro", "max"];
+const olFrom = (tier: SpTier, from: string): boolean => OL_TIERS.indexOf(tier) >= OL_TIERS.indexOf(from as SpTier);
+export type OlWords = Record<string, string>;                                         // a text in each language it was written in
+export type OlMoment = "away" | "waiting" | "solved" | "thanks";
+export type OlWhen = keyof typeof OP.welcome_when;
+export type OlKind = "text" | "choice" | "number";
+export interface OlQuestion { id: string; ask: OlWords; kind: OlKind; choices: string[]; must: boolean; /** Asked only when an earlier question was answered so. */ after?: { id: string; is: string } }
+export type OlRating = keyof typeof OP.ratings;
+export type OlCode = keyof typeof OP.codes;
+export interface OlMore {
+  ready: number; second: string; message: string; button: string;
+  words: Partial<Record<OlMoment, OlWords>>; welcomes: Partial<Record<OlWhen, OlWords>>;
+  footer: { preset: number; contact: string; links: string[]; social: string[]; legal: string };
+  chat: { shape: number; side: "start" | "end"; words: OlWords; size: "small" | "medium" | "large" };
+  letters: number; sounds: number; questions: OlQuestion[]; rating: { style: OlRating; ask: OlWords }; code: OlCode;
+}
+export const newOlMore = (): OlMore => ({ ready: 0, second: "", message: "", button: "", words: {}, welcomes: {}, footer: { preset: 0, contact: "", links: [], social: [], legal: "" }, chat: { shape: 0, side: "end", words: {}, size: "medium" }, letters: 0, sounds: 0, questions: [], rating: { style: "stars", ask: {} }, code: "standard" });
+export type OlPart = "ready" | "colours" | "words" | "footer" | "chat" | "letters" | "sounds" | "questions" | "rating" | "code";
+export interface OlBad { part: OlPart; why: "plan" | "colour" | "empty" | "link" | "choices" | "after" | "limit"; box: string }
+
+const olAny = (w: OlWords | undefined): boolean => !!w && Object.values(w).some((x) => x.trim() !== "");
+const olWithin = (max: number | null, all: number, i: number): boolean => i >= 0 && i < (max === null ? all : Math.min(max, all));
+/** How many of a numbered choice this plan may pick from. */
+export function olMany(tier: SpTier, what: "ready" | "footer" | "chat" | "letters" | "sounds"): number {
+  const all = { ready: OP.ready.length, footer: OP.footers.length, chat: OP.button_shapes.length, letters: OP.letters.length, sounds: OP.sounds.length }[what];
+  const max = what === "ready" ? spLimit(tier, "ready_looks") : what === "footer" ? spLimit(tier, "footer_presets") : what === "chat" ? (OP.button_limit as Readonly<Record<SpTier, number | null>>)[tier] : what === "letters" ? spLimit(tier, "fonts") : spLimit(tier, "sound_sets");
+  return max === null ? all : Math.min(max, all);
+}
+/** A web address a customer may be sent to: https only, a real host, nothing hidden in it. */
+export function olLink(x: string): boolean { try { const u = new URL(x.trim()); return u.protocol === "https:" && u.hostname.includes(".") && !u.username && !u.password; } catch { return false; } }
+/** Every reason this look cannot be saved, each with the box to correct. */
+export function olCheck(tier: SpTier, m: OlMore): OlBad[] {
+  const bad: OlBad[] = [], no = (part: OlPart, why: OlBad["why"], box: string): void => { bad.push({ part, why, box }); };
+  if (!olWithin(olMany(tier, "ready"), OP.ready.length, m.ready)) no("ready", "plan", "ready");
+  for (const k of ["second", "message", "button"] as const) if (m[k]) { if (!olFrom(tier, OP.colours_from[k])) no("colours", "plan", k); else if (!parseColour(m[k])) no("colours", "colour", k); }
+  for (const k of OP.words as readonly OlMoment[]) if (olAny(m.words[k]) && !olFrom(tier, OP.words_from[k])) no("words", "plan", k);
+  for (const k of Object.keys(OP.welcome_when) as OlWhen[]) if (olAny(m.welcomes[k]) && !olFrom(tier, OP.welcome_when[k])) no("words", "plan", k);
+  const parts = OP.footers[m.footer.preset] as readonly string[] | undefined, links = spLimit(tier, "footer_links");
+  if (!parts || !olWithin(olMany(tier, "footer"), OP.footers.length, m.footer.preset)) no("footer", "plan", "preset"); else {
+    if (parts.includes("contact") && !m.footer.contact.trim()) no("footer", "empty", "contact"); if (parts.includes("legal") && !m.footer.legal.trim()) no("footer", "empty", "legal");
+    for (const k of ["links", "social"] as const) if (parts.includes(k)) { if (!m.footer[k].length) no("footer", "empty", k); else if (!m.footer[k].every(olLink)) no("footer", "link", k); }
+    if (links !== null && (parts.includes("links") ? m.footer.links.length : 0) + (parts.includes("social") ? m.footer.social.length : 0) > links) no("footer", "limit", "links");
+  }
+  if (!olWithin(olMany(tier, "chat"), OP.button_shapes.length, m.chat.shape)) no("chat", "plan", "shape"); if (olAny(m.chat.words) && !olFrom(tier, OP.button_words_from)) no("chat", "plan", "words"); if (m.chat.size !== "medium" && !olFrom(tier, OP.button_size_from)) no("chat", "plan", "size");
+  if (!olWithin(olMany(tier, "letters"), OP.letters.length, m.letters)) no("letters", "plan", "letters"); if (!olWithin(olMany(tier, "sounds"), OP.sounds.length, m.sounds)) no("sounds", "plan", "sounds");
+  const max = spLimit(tier, "questions_before"); if (max !== null && m.questions.length > max) no("questions", "limit", "questions");
+  m.questions.forEach((q, i) => {
+    if (!olAny(q.ask)) no("questions", "empty", `ask${i}`); if (q.kind === "choice" && new Set(q.choices.map((c) => c.trim()).filter(Boolean)).size < 2) no("questions", "choices", `choices${i}`);
+    if (q.after) { if (!olFrom(tier, OP.question_after_from)) no("questions", "plan", `after${i}`); else { const b = m.questions.findIndex((x) => x.id === q.after!.id); if (b < 0 || b >= i || m.questions[b]!.kind !== "choice" || !m.questions[b]!.choices.includes(q.after.is)) no("questions", "after", `after${i}`); } }
+  });
+  if (!olFrom(tier, OP.ratings[m.rating.style])) no("rating", "plan", "style"); if (olAny(m.rating.ask) && !olFrom(tier, OP.rating_question_from)) no("rating", "plan", "ask"); if (!olFrom(tier, OP.codes[m.code])) no("code", "plan", "code");
+  return bad;
+}
+/** A ready look: its main colour and the letters, foot and button that go with it; the business's own words stay. */
+export function olReady(i: number, look: SpLook, m: OlMore): { look: SpLook; more: OlMore } | null {
+  const r = OP.ready[i]; if (!r) return null; const colour = SUPPORT_PLANS.look.ready_colours[r.colour]!;
+  return { look: { ...look, colour }, more: { ...structuredClone(m), ready: i, letters: r.letters, chat: { ...structuredClone(m.chat), shape: r.shape }, footer: { ...structuredClone(m.footer), preset: r.footer } } };
+}
+const olSay = (w: OlWords | undefined, lang: string): string => { if (!olAny(w)) return ""; return w![lang]?.trim() || w!["en"]?.trim() || Object.values(w!).find((x) => x.trim())!.trim(); };
+/** The first words a customer reads: closed before anything else, then a customer the business knows or a new one, then open; else the usual welcome. */
+export function olWelcome(look: SpLook, m: OlMore, lang: string, now: { open: boolean; back: boolean }): string {
+  const order: OlWhen[] = now.open ? [now.back ? "back" : "new", "open"] : ["closed"]; for (const k of order) { const x = olSay(m.welcomes[k], lang); if (x) return x; }
+  return (now.open ? "" : olSay(m.words.away, lang)) || olSay(look.welcome, lang);
+}
+export const olWord = (m: OlMore, k: OlMoment, lang: string): string => olSay(m.words[k], lang);
+/** The questions to ask now, given what was answered: one that depends on another answer waits for it. */
+export const olAsk = (m: OlMore, said: Readonly<Record<string, string>>): OlQuestion[] => m.questions.filter((q) => { if (!q.after) return true; const b = m.questions.find((x) => x.id === q.after!.id); return !!b && olAsk({ ...m, questions: m.questions.slice(0, m.questions.indexOf(q)) }, said).includes(b) && said[b.id] === q.after.is; });
+/** What is still missing or wrong in the answers; an answer to a question that is no longer asked is never kept. */
+export function olAnswers(m: OlMore, said: Readonly<Record<string, string>>): { bad: string[]; kept: Record<string, string> } {
+  const bad: string[] = [], kept: Record<string, string> = {};
+  for (const q of olAsk(m, said)) { const a = (said[q.id] ?? "").trim(); if (!a) { if (q.must) bad.push(q.id); continue; } if (q.kind === "choice" ? !q.choices.includes(a) : q.kind === "number" ? !/^\d{1,12}$/.test(a) : a.length > 500) { bad.push(q.id); continue; } kept[q.id] = a; }
+  return { bad, kept };
+}
+/** The foot of the page in its order; a part with nothing in it is left out. */
+export function olFooter(name: string, m: OlMore, hours: string): { part: string; text: string[] }[] {
+  const f = m.footer, have: Record<string, string[]> = { name: [name], contact: [f.contact], hours: [hours], links: f.links, social: f.social, legal: [f.legal] };
+  return ((OP.footers[f.preset] ?? OP.footers[0]!) as readonly string[]).map((part) => ({ part, text: have[part]!.map((x) => x.trim()).filter(Boolean) })).filter((x) => x.text.length > 0);
+}
+/** The colours of the page, each moved until its text can be read; a colour not chosen follows the main one. */
+export function olColours(look: SpLook, m: OlMore, mode: Mode): { main: OlPair; second: OlPair; message: OlPair; button: OlPair } | null {
+  const main = palette(look.colour); if (!main) return null; const of = (x: string): OlPair => { const p = (x && palette(x)) || main; return { fill: p[mode].fill, on: p[mode].on_fill }; }; return { main: of(""), second: of(m.second), message: of(m.message), button: of(m.button) };
+}
+export interface OlPair { fill: string; on: string }
+/** Moving to a lower plan: the nearest look it holds. Nothing of the business's own words is deleted; the old look is kept by whoever calls. */
+export function olDown(tier: SpTier, m: OlMore): OlMore {
+  const x = structuredClone(m), near = (i: number, what: Parameters<typeof olMany>[1]): number => (i < olMany(tier, what) ? i : 0);
+  x.ready = near(x.ready, "ready"); x.letters = near(x.letters, "letters"); x.sounds = near(x.sounds, "sounds"); x.chat.shape = near(x.chat.shape, "chat"); x.footer.preset = near(x.footer.preset, "footer");
+  for (const k of ["second", "message", "button"] as const) if (!olFrom(tier, OP.colours_from[k])) x[k] = "";
+  for (const k of OP.words as readonly OlMoment[]) if (!olFrom(tier, OP.words_from[k])) delete x.words[k]; for (const k of Object.keys(OP.welcome_when) as OlWhen[]) if (!olFrom(tier, OP.welcome_when[k])) delete x.welcomes[k];
+  if (!olFrom(tier, OP.button_words_from)) x.chat.words = {}; if (!olFrom(tier, OP.button_size_from)) x.chat.size = "medium"; if (!olFrom(tier, OP.ratings[x.rating.style])) x.rating.style = "stars"; if (!olFrom(tier, OP.rating_question_from)) x.rating.ask = {}; if (!olFrom(tier, OP.codes[x.code])) x.code = "standard";
+  const max = spLimit(tier, "questions_before"), links = spLimit(tier, "footer_links"); if (!olFrom(tier, OP.question_after_from)) x.questions = x.questions.filter((q) => !q.after); if (max !== null) x.questions = x.questions.slice(0, max);
+  if (links !== null) { x.footer.links = x.footer.links.slice(0, links); x.footer.social = x.footer.social.slice(0, Math.max(0, links - x.footer.links.length)); } if (olCheck(tier, x).some((b) => b.part === "footer")) x.footer.preset = 0;
+  return x;
+}
+export interface OlWhole { look: SpLook; more: OlMore }
+/** The looks of a business's brands: what customers see now, what is planned for a day, and what can be undone or taken back. */
+export class OwnLooks {
+  readonly now = new Map<string, OlWhole>(); readonly planned: { id: string; brand: string; at: number; whole: OlWhole }[] = []; private readonly past = new Map<string, OlWhole[]>(); private readonly kept = new Map<string, { whole: OlWhole; until: number }>(); private n = 0;
+  constructor(public tier: SpTier, first: readonly OlWhole[]) { for (const x of first) this.now.set(x.look.brand, structuredClone(x)); }
+  private put(brand: string, w: OlWhole): void { const was = this.now.get(brand); if (was) this.past.set(brand, [...(this.past.get(brand) ?? []), was]); this.now.set(brand, structuredClone(w)); }
+  save(w: OlWhole): OlBad[] { const bad = olCheck(this.tier, w.more); if (!bad.length) this.put(w.look.brand, w); return bad; }
+  undo(brand: string): boolean { const p = this.past.get(brand)?.pop(); if (!p) return false; this.now.set(brand, p); return true; }
+  canUndo(brand: string): boolean { return (this.past.get(brand)?.length ?? 0) > 0; }
+  /** The look changes by itself at that moment; it is checked now, so nothing broken waits. */
+  plan(w: OlWhole, at: number, now: number): { ok: boolean; why?: "time" | "look" } { if (at <= now || at - now > OP.plan_ahead_days * 1440) return { ok: false, why: "time" }; if (olCheck(this.tier, w.more).length) return { ok: false, why: "look" }; this.planned.push({ id: `l${++this.n}`, brand: w.look.brand, at, whole: structuredClone(w) }); this.planned.sort((a, b) => a.at - b.at); return { ok: true }; }
+  unplan(id: string): void { const i = this.planned.findIndex((p) => p.id === id); if (i >= 0) this.planned.splice(i, 1); }
+  tick(now: number): string[] { const out: string[] = []; while (this.planned[0] && this.planned[0].at <= now) { const p = this.planned.shift()!; if (!olCheck(this.tier, p.whole.more).length) { this.put(p.brand, p.whole); out.push(p.brand); } } return out; }
+  /** The same look for another brand of the business; its name, words and address stay its own. */
+  copy(from: string, to: string): boolean { const a = this.now.get(from), b = this.now.get(to); if (!a || !b || from === to) return false; const m = structuredClone(a.more); m.words = b.more.words; m.welcomes = b.more.welcomes; m.footer = { ...b.more.footer, preset: a.more.footer.preset }; m.questions = b.more.questions; m.chat.words = b.more.chat.words; m.rating.ask = b.more.rating.ask; if (olCheck(this.tier, m).some((x) => x.part === "footer")) m.footer.preset = b.more.footer.preset; this.put(to, { look: { ...b.look, colour: a.look.colour }, more: m }); return true; }
+  /** Another plan: at a lower one each brand takes the nearest look, and the old one waits for the months the plan promises. */
+  move(tier: SpTier, now: number): void { const down = OL_TIERS.indexOf(tier) < OL_TIERS.indexOf(this.tier); this.tier = tier; for (const [brand, w] of this.now) { if (down) { const m = olDown(tier, w.more), look = { ...w.look, ...(spHas(tier, "any_colour") || (SUPPORT_PLANS.look.ready_colours as readonly string[]).includes(w.look.colour.toUpperCase()) ? {} : { colour: SUPPORT_PLANS.look.ready_colours[0]! }), ...(spHas(tier, "remove_powered_by") ? {} : { powered: true }), ...(spHas(tier, "own_address") ? {} : { address: "" }), ...(spHas(tier, "assistant_name") ? {} : { assistant: "" }) }; if (JSON.stringify({ look, more: m }) !== JSON.stringify(w)) { if (!this.kept.has(brand)) this.kept.set(brand, { whole: w, until: now + SUPPORT_PLANS.look.kept_months * 30 * 1440 }); this.now.set(brand, { look, more: m }); } } else { const k = this.kept.get(brand); if (k && now <= k.until && !olCheck(tier, k.whole.more).length) { this.put(brand, k.whole); this.kept.delete(brand); } } } }
+}
