@@ -219,6 +219,10 @@
    "side": "internal"
   },
   {
+   "address": "/pos/office",
+   "side": "internal"
+  },
+  {
    "address": "/pos/payment",
    "side": "internal"
   },
@@ -1834,6 +1838,10 @@
   },
   {
    "path": "/pos/kitchen",
+   "kind": "workspace_only"
+  },
+  {
+   "path": "/pos/office",
    "kind": "workspace_only"
   },
   {
