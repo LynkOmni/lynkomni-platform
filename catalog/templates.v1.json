@@ -496,6 +496,9 @@
   "buy_many": {
    "template": "list"
   },
+  "betting": {
+   "template": "list"
+  },
   "work_apps": {
    "template": "settings"
   },

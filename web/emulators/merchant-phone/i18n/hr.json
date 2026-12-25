@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hr",
  "native": "Hrvatski",
- "source_sha256": "d04024ac06010f1240e88383ba0c0944022ecc5a2d8f6c4a1dca9bff600a0d2b",
+ "source_sha256": "67bf3d4d98dfb1b922437ca398f0d80072db79ccc21bde08eecf42711a4f74f5",
  "texts": {
   "account": "Račun",
   "active": "Aktivno",
@@ -236,6 +236,7 @@
   "it_attendance": "Prisutnost",
   "it_audit_export": "Izvoz za reviziju",
   "it_automations": "Automatizacije",
+  "it_betting": "Klađenje",
   "it_books": "Knjige",
   "it_branches": "Podružnice",
   "it_branches_devices": "Poslovnice i uređaji",

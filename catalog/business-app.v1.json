@@ -1539,6 +1539,19 @@
    "path": "/essential"
   },
   {
+   "id": "betting",
+   "blueprint": "86 (section 9, LynkBet for the shop)",
+   "service_section": 9,
+   "items": [
+    "bx_day",
+    "bx_list",
+    "bx_statements",
+    "bx_shops",
+    "bx_rules"
+   ],
+   "path": "/betting"
+  },
+  {
    "id": "own_apps",
    "blueprint": "112 (build section 11, LynkOps and LynkSuite)",
    "service_section": 11,

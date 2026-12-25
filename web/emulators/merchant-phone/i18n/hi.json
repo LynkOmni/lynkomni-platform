@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "d04024ac06010f1240e88383ba0c0944022ecc5a2d8f6c4a1dca9bff600a0d2b",
+ "source_sha256": "67bf3d4d98dfb1b922437ca398f0d80072db79ccc21bde08eecf42711a4f74f5",
  "texts": {
   "account": "खाता",
   "active": "सक्रिय",
@@ -236,6 +236,7 @@
   "it_attendance": "हाज़िरी",
   "it_audit_export": "ऑडिट निर्यात",
   "it_automations": "स्वचालन",
+  "it_betting": "सट्टेबाज़ी",
   "it_books": "खाते",
   "it_branches": "शाखाएँ",
   "it_branches_devices": "शाखाएँ और डिवाइस",

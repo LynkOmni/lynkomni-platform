@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "d04024ac06010f1240e88383ba0c0944022ecc5a2d8f6c4a1dca9bff600a0d2b",
+ "source_sha256": "67bf3d4d98dfb1b922437ca398f0d80072db79ccc21bde08eecf42711a4f74f5",
  "texts": {
   "account": "계정",
   "active": "활성",
@@ -236,6 +236,7 @@
   "it_attendance": "출결",
   "it_audit_export": "감사용 내보내기",
   "it_automations": "자동화",
+  "it_betting": "베팅",
   "it_books": "장부",
   "it_branches": "지점",
   "it_branches_devices": "지점 및 기기",

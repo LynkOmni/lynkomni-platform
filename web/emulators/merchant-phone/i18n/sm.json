@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "d04024ac06010f1240e88383ba0c0944022ecc5a2d8f6c4a1dca9bff600a0d2b",
+ "source_sha256": "67bf3d4d98dfb1b922437ca398f0d80072db79ccc21bde08eecf42711a4f74f5",
  "texts": {
   "account": "Teugatupe",
   "active": "Ola",
@@ -236,6 +236,7 @@
   "it_attendance": "Auai",
   "it_audit_export": "Auina atu mo le suʻetusi",
   "it_automations": "Mea e faʻaaoga otometi",
+  "it_betting": "Taʻaloga peti",
   "it_books": "Tusi tupe",
   "it_branches": "Lala",
   "it_branches_devices": "Lala ma masini",
