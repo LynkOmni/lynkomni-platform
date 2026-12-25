@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "บัญชี",
   "action_add": "เพิ่มรายการแรก",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "รอส่ง",
   "weak_link": "การเชื่อมต่ออ่อน",
   "weak_note": "การเชื่อมต่ออ่อน: อุปกรณ์จะส่งเมื่อทำได้ การขายส่งก่อน",
+  "who_checked": "ตรวจตัวตนแล้ว",
+  "who_from": "จาก",
+  "who_was": "ชื่อเดิม {name}",
   "why_override": "คุณเลือกมุมมองนี้สำหรับอุปกรณ์นี้ เลือกอัตโนมัติเพื่อกลับไป",
   "why_registered": "อุปกรณ์นี้ลงทะเบียนกับธุรกิจไว้แบบนี้",
   "why_reported": "เลือกจากข้อมูลที่อุปกรณ์แจ้ง: หน้าจอและวิธีที่คุณใช้งาน",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "แฮนเดิลธุรกิจของคุณ",
   "your_handle_partner": "แฮนเดิลพาร์ทเนอร์ของคุณ",
   "your_handle_shop": "แฮนเดิลร้านของคุณ",
-  "your_handle_user": "ชื่อผู้ใช้ของคุณ",
-  "who_checked": "ตรวจตัวตนแล้ว",
-  "who_from": "จาก",
-  "who_was": "ชื่อเดิม {name}"
+  "your_handle_user": "ชื่อผู้ใช้ของคุณ"
  }
 }

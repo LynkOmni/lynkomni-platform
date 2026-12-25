@@ -1471,6 +1471,54 @@
    "side": "internal"
   },
   {
+   "address": "/health/medicines/orders/arrived",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/order",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/packing",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/pack",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/stock",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/arrived",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/recalls",
+   "side": "internal"
+  },
+  {
+   "address": "/health/supply/report",
+   "side": "internal"
+  },
+  {
+   "address": "/property/care",
+   "side": "internal"
+  },
+  {
+   "address": "/business/adverts",
+   "side": "internal"
+  },
+  {
+   "address": "/external/business/adverts",
+   "side": "external"
+  },
+  {
    "address": "/",
    "side": "internal"
   },
@@ -1549,54 +1597,6 @@
   {
    "address": "app.lynkomni.com/business",
    "side": "internal"
-  },
-  {
-   "address": "/health/medicines/orders/arrived",
-   "side": "internal"
-  },
-  {
-   "address": "/health/supply",
-   "side": "internal"
-  },
-  {
-   "address": "/health/supply/order",
-   "side": "internal"
-  },
-  {
-   "address": "/health/supply/packing",
-   "side": "internal"
-  },
-  {
-   "address": "/health/supply/pack",
-   "side": "internal"
-  },
-  {
-   "address": "/health/supply/stock",
-   "side": "internal"
-  },
-  {
-   "address": "/health/supply/arrived",
-   "side": "internal"
-  },
-  {
-   "address": "/health/supply/recalls",
-   "side": "internal"
-  },
-  {
-   "address": "/health/supply/report",
-   "side": "internal"
-  },
-  {
-   "address": "/property/care",
-   "side": "internal"
-  },
-  {
-   "address": "/business/adverts",
-   "side": "internal"
-  },
-  {
-   "address": "/external/business/adverts",
-   "side": "external"
   }
  ],
  "kinds": [

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
+ "source_sha256": "04435a257384d8ce5a9acba1bbd01aa4f7b58133b4eae51ea6d168edb5c7646b",
  "texts": {
   "th_all": "Alle",
   "th_answer": "Antworten",
@@ -147,6 +147,12 @@
   "trk_k_expense_claim": "Spesenabrechnung",
   "trk_k_financing": "Früher bezahlt werden",
   "trk_k_flight": "Flug",
+  "trk_k_gate_bill": "Per Kennzeichen zahlen",
+  "trk_k_gate_dispute": "Falsche Beträge",
+  "trk_k_gate_pass": "Code für einen Besucher",
+  "trk_k_gate_permit": "Dauerparkplatz",
+  "trk_k_gate_tag": "Fahrzeug-Tag",
+  "trk_k_gate_topup": "Konto aufladen",
   "trk_k_group_order": "Sammelbestellung",
   "trk_k_held_payment": "Zurückgehaltene Zahlung",
   "trk_k_home_repair": "Reparatur zu Hause",
@@ -315,12 +321,6 @@
   "trk_waiting_provider": "Wartet auf den Anbieter",
   "trk_why_clash": "Zwei Enden widersprechen sich",
   "trk_why_stuck": "Hängt fest",
-  "trk_why_waiting_on_customer": "Wartet auf den Kunden",
-  "trk_k_gate_bill": "Per Kennzeichen zahlen",
-  "trk_k_gate_dispute": "Falsche Beträge",
-  "trk_k_gate_pass": "Code für einen Besucher",
-  "trk_k_gate_permit": "Dauerparkplatz",
-  "trk_k_gate_tag": "Fahrzeug-Tag",
-  "trk_k_gate_topup": "Konto aufladen"
+  "trk_why_waiting_on_customer": "Wartet auf den Kunden"
  }
 }

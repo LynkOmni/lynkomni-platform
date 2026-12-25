@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "Cuenta",
   "action_add": "Ñawpaq kaqta yapay",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "Kachanapaq suyachkan",
   "weak_link": "Pisi tinkiy",
   "weak_note": "Pisi tinkiy: antachaqa atispa kachan. Rantikuykunam ñawpaqta rinku.",
+  "who_checked": "Pi kaynin qhawasqaña",
+  "who_from": "Apachiq",
+  "who_was": "Ñawpaq sutin: {name}",
   "why_override": "Kay antachapaq kay rikuchiytam akllarqanki. Kutinaykipaq Kikillanmanta nisqata akllay.",
   "why_registered": "Kay hinatam kay antacha ruranaman qillqasqa karqan.",
   "why_reported": "Kay antacha willasqanmanta akllasqa: pantallan, imayna llamk'achisqaykipas.",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "Ruranaykipa riqsichiq sutin",
   "your_handle_partner": "Yanapakuq riqsichiq sutiyki",
   "your_handle_shop": "Tiendaykipa riqsichiq sutin",
-  "your_handle_user": "Usuario sutiyki",
-  "who_checked": "Pi kaynin qhawasqaña",
-  "who_from": "Apachiq",
-  "who_was": "Ñawpaq sutin: {name}"
+  "your_handle_user": "Usuario sutiyki"
  }
 }

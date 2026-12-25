@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "חשבון",
   "action_add": "הוסיפו את הראשון",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "ממתין לשליחה",
   "weak_link": "חיבור חלש",
   "weak_note": "חיבור חלש: המכשיר שולח כשהוא יכול. מכירות קודם.",
+  "who_checked": "זהות שנבדקה",
+  "who_from": "מאת",
+  "who_was": "שם קודם: {name}",
   "why_override": "בחרת בתצוגה הזו למכשיר הזה. כדי לחזור יש לבחור אוטומטי.",
   "why_registered": "כך המכשיר הזה נרשם לעסק.",
   "why_reported": "נבחרה לפי מה שהמכשיר מדווח: המסך שלו ואופן השימוש בו.",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "מזהה העסק שלך",
   "your_handle_partner": "מזהה השותף שלך",
   "your_handle_shop": "מזהה החנות שלך",
-  "your_handle_user": "שם המשתמש שלך",
-  "who_checked": "זהות שנבדקה",
-  "who_from": "מאת",
-  "who_was": "שם קודם: {name}"
+  "your_handle_user": "שם המשתמש שלך"
  }
 }

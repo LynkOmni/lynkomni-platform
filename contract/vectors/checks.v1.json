@@ -42,6 +42,11 @@
    "motion.start_work",
    "motion.vehicle_register"
   ],
+  "lynkproperty": [
+   "property.agreement",
+   "property.move_out",
+   "property.applicant"
+  ],
   "lynkqueue": [
    "queue.ticket",
    "queue.staff_pattern"
@@ -65,11 +70,6 @@
   ],
   "support": [
    "support.caller"
-  ],
-  "lynkproperty": [
-   "property.agreement",
-   "property.move_out",
-   "property.applicant"
   ]
  },
  "cases": [

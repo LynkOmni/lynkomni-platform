@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "LynkRian, LynkOmni's own AI model behind LynkAssist (owner, 25 December 2026). This file holds LynkRian Crux: the way open models work slowly and carefully on hard questions about a person's own documents, paid for by the people who subscribe to it, or run on their own computer. Rules: core/rian.py and ts/src/rian.ts (python3 tools/rian_vectors.py after a change). The name is not cleared by the lawyer yet: no logo, domain or advert.",
+ "note": "LynkRian, LynkOmni's own AI model behind LynkAssist (owner, 25 December 2026). This file holds LynkRian Crux: the way open models work slowly and carefully on hard questions about a person's own documents, paid for by the people who subscribe to it, or run on their own computer. Rules: core/rian.py and ts/src/rian.ts (python3 tools/rian_vectors.py after a change). The name is not cleared by the lawyer yet: no logo, domain or ad.",
  "rule": "The model never gives a figure or a quote on its own word. It points at figures and writes the sum; LynkOmni checks that each figure stands in the document and works the sum out exactly. Two quick tries and at least one careful try, in which the model first goes through the passages sentence by sentence, must agree; quick tries alone never decide. What does not agree, or is not in the documents, is said to be unsure. Crux never acts, sends, pays or approves anything.",
  "members": {
   "zap": {"runs_on": ["device", "business_computer", "organisation_server"]},

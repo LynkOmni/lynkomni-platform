@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
+ "source_sha256": "04435a257384d8ce5a9acba1bbd01aa4f7b58133b4eae51ea6d168edb5c7646b",
  "texts": {
   "th_all": "Llapan",
   "th_answer": "Kutichiy",
@@ -147,6 +147,12 @@
   "trk_k_expense_claim": "Gastokunamanta mañakuy",
   "trk_k_financing": "Ñawpaqta qullqichasqa kay",
   "trk_k_flight": "Phaway",
+  "trk_k_gate_bill": "Karrup yupayninwan pagay",
+  "trk_k_gate_dispute": "Pantasqa cobrokuna",
+  "trk_k_gate_pass": "Watukuqpaq yupay",
+  "trk_k_gate_permit": "Sayanapaq unay qillqa",
+  "trk_k_gate_tag": "Carro etiqueta",
+  "trk_k_gate_topup": "Cuentaman qullqita churay",
   "trk_k_group_order": "Huñu mañakuy",
   "trk_k_held_payment": "Hark'asqa qullqi qay",
   "trk_k_home_repair": "Wasipi allichay",
@@ -315,12 +321,6 @@
   "trk_waiting_provider": "Quq empresata suyachkan",
   "trk_why_clash": "Iskay tukukuy mana tupanchu",
   "trk_why_stuck": "Hark'akusqa",
-  "trk_why_waiting_on_customer": "Rantiqta suyachkan",
-  "trk_k_gate_bill": "Karrup yupayninwan pagay",
-  "trk_k_gate_dispute": "Pantasqa cobrokuna",
-  "trk_k_gate_pass": "Watukuqpaq yupay",
-  "trk_k_gate_permit": "Sayanapaq unay qillqa",
-  "trk_k_gate_tag": "Carro etiqueta",
-  "trk_k_gate_topup": "Cuentaman qullqita churay"
+  "trk_why_waiting_on_customer": "Rantiqta suyachkan"
  }
 }

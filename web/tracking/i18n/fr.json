@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
+ "source_sha256": "04435a257384d8ce5a9acba1bbd01aa4f7b58133b4eae51ea6d168edb5c7646b",
  "texts": {
   "th_all": "Tout",
   "th_answer": "Répondre",
@@ -147,6 +147,12 @@
   "trk_k_expense_claim": "Note de frais",
   "trk_k_financing": "Être payé plus tôt",
   "trk_k_flight": "Vol",
+  "trk_k_gate_bill": "Payer avec la plaque",
+  "trk_k_gate_dispute": "Montants contestés",
+  "trk_k_gate_pass": "Code pour un visiteur",
+  "trk_k_gate_permit": "Abonnement de stationnement",
+  "trk_k_gate_tag": "Badge de véhicule",
+  "trk_k_gate_topup": "Recharger un compte",
   "trk_k_group_order": "Commande groupée",
   "trk_k_held_payment": "Paiement retenu",
   "trk_k_home_repair": "Réparation à domicile",
@@ -315,12 +321,6 @@
   "trk_waiting_provider": "En attente du prestataire",
   "trk_why_clash": "Deux fins se contredisent",
   "trk_why_stuck": "Bloqué",
-  "trk_why_waiting_on_customer": "En attente du client",
-  "trk_k_gate_bill": "Payer avec la plaque",
-  "trk_k_gate_dispute": "Montants contestés",
-  "trk_k_gate_pass": "Code pour un visiteur",
-  "trk_k_gate_permit": "Abonnement de stationnement",
-  "trk_k_gate_tag": "Badge de véhicule",
-  "trk_k_gate_topup": "Recharger un compte"
+  "trk_why_waiting_on_customer": "En attente du client"
  }
 }

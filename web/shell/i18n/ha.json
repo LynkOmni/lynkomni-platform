@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "Asusu",
   "action_add": "Ƙara na farko",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "Ana jiran aikawa",
   "weak_link": "Haɗi mara ƙarfi",
   "weak_note": "Haɗi mara ƙarfi: na'urar tana aikawa idan ta iya. Sayarwa ce ta farko.",
+  "who_checked": "An duba shaida",
+  "who_from": "Daga",
+  "who_was": "Tsohon suna: {name}",
   "why_override": "Kai ka zaɓi wannan yanayin nuni don wannan na'ura. Zaɓi Kai tsaye don komawa.",
   "why_registered": "Haka aka yi rajistar wannan na'ura ga kasuwancin.",
   "why_reported": "An zaɓa bisa abin da na'urar ta faɗa: allonta da yadda kake amfani da ita.",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "Sunan kasuwancinka",
   "your_handle_partner": "Sunanka na abokin hulɗa",
   "your_handle_shop": "Sunan shagonka",
-  "your_handle_user": "Sunan mai amfani naka",
-  "who_checked": "An duba shaida",
-  "who_from": "Daga",
-  "who_was": "Tsohon suna: {name}"
+  "your_handle_user": "Sunan mai amfani naka"
  }
 }

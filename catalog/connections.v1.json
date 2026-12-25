@@ -2109,7 +2109,7 @@
    "id": "ads-stock",
    "from": "lynkstock",
    "to": "ads",
-   "what": "An advert rests while its product is sold out and wakes with the stock; nothing is spent on what cannot be bought",
+   "what": "An ad rests while its product is sold out and wakes with the stock; nothing is spent on what cannot be bought",
    "events": [
     "StockReceived"
    ],
@@ -2121,7 +2121,7 @@
    "id": "ads-market",
    "from": "storefront",
    "to": "ads",
-   "what": "Products, prices and pages from the shop's own listings; an advert with a wrong price or a taken-down item rests",
+   "what": "Products, prices and pages from the shop's own listings; an ad with a wrong price or a taken-down item rests",
    "events": [],
    "planned_events": [],
    "consent": "merchant",
@@ -2131,7 +2131,7 @@
    "id": "ads-orders",
    "from": "lynkcheckout",
    "to": "ads",
-   "what": "An order that began from an advert counts only when it is paid or received, and comes off when it is returned",
+   "what": "An order that began from an ad counts only when it is paid or received, and comes off when it is returned",
    "events": [
     "PaymentStatusChanged"
    ],
@@ -2143,7 +2143,7 @@
    "id": "ads-pos",
    "from": "lynkpos",
    "to": "ads",
-   "what": "Offer codes used at the till, and the shop's own idle screens and receipts where the owner switched adverts on",
+   "what": "Offer codes used at the till, and the shop's own idle screens and receipts where the owner switched ads on",
    "events": [
     "SaleRecorded",
     "SaleVoided"
@@ -2156,7 +2156,7 @@
    "id": "ads-queue",
    "from": "lynkqueue",
    "to": "ads",
-   "what": "An advert rests while the wait is longer than the owner allows",
+   "what": "An ad rests while the wait is longer than the owner allows",
    "events": [
     "TicketIssued",
     "TicketServed"
@@ -2169,7 +2169,7 @@
    "id": "ads-crm",
    "from": "ads",
    "to": "lynkcrm",
-   "what": "A person who asks to be contacted from an advert becomes one record with the advert it came from, only with their own yes",
+   "what": "A person who asks to be contacted from an ad becomes one record with the ad it came from, only with their own yes",
    "events": [],
    "planned_events": [],
    "consent": "person",
@@ -2189,7 +2189,7 @@
    "id": "ads-inv",
    "from": "ads",
    "to": "lynkinv",
-   "what": "An agency's costs and fee for each client become a draft invoice; LynkOmni's own monthly advert document",
+   "what": "An agency's costs and fee for each client become a draft invoice; LynkOmni's own monthly ad document",
    "events": [
     "InvoiceIssued"
    ],
@@ -2201,7 +2201,7 @@
    "id": "ads-stat",
    "from": "ads",
    "to": "lynkstat",
-   "what": "Advert costs, results and orders in reports, one set of figures, totals only",
+   "what": "Ad costs, results and orders in reports, one set of figures, totals only",
    "events": [],
    "planned_events": [],
    "consent": "merchant",
@@ -2211,7 +2211,7 @@
    "id": "ads-booking",
    "from": "lynkbooking",
    "to": "ads",
-   "what": "Free places and prices for sponsored bookings; a confirmed booking counts for the advert that brought it",
+   "what": "Free places and prices for sponsored bookings; a confirmed booking counts for the ad that brought it",
    "events": [
     "BookingConfirmed",
     "BookingCancelled"
@@ -2236,7 +2236,7 @@
    "id": "ads-chat",
    "from": "ads",
    "to": "lynkchat",
-   "what": "An advert that opens a conversation, and comments on adverts in one inbox",
+   "what": "An ad that opens a conversation, and comments on ads in one inbox",
    "events": [
     "ConversationCardSent"
    ],
@@ -2248,7 +2248,7 @@
    "id": "ads-files",
    "from": "lynkfiles",
    "to": "ads",
-   "what": "Photos, videos and signed rights from the business's own files; approved adverts and reports kept there",
+   "what": "Photos, videos and signed rights from the business's own files; approved ads and reports kept there",
    "events": [
     "DocumentFiled"
    ],
@@ -2260,7 +2260,7 @@
    "id": "ads-rewards",
    "from": "lynkrewards",
    "to": "ads",
-   "what": "Offers a brand pays for, and points from an advert",
+   "what": "Offers a brand pays for, and points from an ad",
    "events": [],
    "planned_events": [],
    "consent": "merchant",
@@ -2270,7 +2270,7 @@
    "id": "ads-jobs",
    "from": "lynkjobs",
    "to": "ads",
-   "what": "An open job becomes an advert on job platforms and ends when the job is filled; applicants as totals",
+   "what": "An open job becomes an ad on job platforms and ends when the job is filled; applicants as totals",
    "events": [],
    "planned_events": [],
    "consent": "merchant",
@@ -2280,7 +2280,7 @@
    "id": "ads-property",
    "from": "lynkproperty",
    "to": "ads",
-   "what": "A home to let or sell becomes an advert and ends when it is taken",
+   "what": "A home to let or sell becomes an ad and ends when it is taken",
    "events": [],
    "planned_events": [],
    "consent": "merchant",
@@ -2290,7 +2290,7 @@
    "id": "ads-academy",
    "from": "lynkacademy",
    "to": "ads",
-   "what": "A course with free places becomes an advert and rests when it is full",
+   "what": "A course with free places becomes an ad and rests when it is full",
    "events": [],
    "planned_events": [],
    "consent": "merchant",

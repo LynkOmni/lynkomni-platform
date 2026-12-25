@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "Àkọọ́lẹ̀",
   "active": "Ó ń ṣiṣẹ́",
@@ -325,6 +325,7 @@
   "it_profit": "Èrè",
   "it_profit_loss": "Èrè àti àdánù",
   "it_projects": "Àwọn iṣẹ́ àkànṣe",
+  "it_property": "Àwọn ohun ìní",
   "it_protect": "Dáàbò bo àwọn ohun mi",
   "it_protection": "Ààbò",
   "it_qr": "QR ṣọ́ọ̀bù",
@@ -809,7 +810,6 @@
   "write_message": "Kọ ọ̀rọ̀",
   "wrong_code": "Kóòdù kò tọ̀nà. Ẹ gbìyànjú lẹ́ẹ̀kan sí i.",
   "your_data_yours": "Dátà yín jẹ́ tiyín. Ẹ gbé e jáde nígbàkigbà.",
-  "your_phone": "Nọ́mbà fóònù yín",
-  "it_property": "Àwọn ohun ìní"
+  "your_phone": "Nọ́mbà fóònù yín"
  }
 }

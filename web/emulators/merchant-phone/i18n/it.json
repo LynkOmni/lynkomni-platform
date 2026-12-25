@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "Account",
   "active": "Attivo",
@@ -325,6 +325,7 @@
   "it_profit": "Utile",
   "it_profit_loss": "Conto economico",
   "it_projects": "Progetti",
+  "it_property": "Immobili",
   "it_protect": "Proteggi i miei beni",
   "it_protection": "Protezione",
   "it_qr": "QR del negozio",
@@ -809,7 +810,6 @@
   "write_message": "Scrivi un messaggio",
   "wrong_code": "Codice errato. Riprovi.",
   "your_data_yours": "I suoi dati sono suoi. Li esporti quando vuole.",
-  "your_phone": "Il suo numero di telefono",
-  "it_property": "Immobili"
+  "your_phone": "Il suo numero di telefono"
  }
 }

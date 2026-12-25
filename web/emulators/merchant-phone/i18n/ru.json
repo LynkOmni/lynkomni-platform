@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ru",
  "native": "Русский",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "Аккаунт",
   "active": "Активно",
@@ -325,6 +325,7 @@
   "it_profit": "Прибыль",
   "it_profit_loss": "Прибыли и убытки",
   "it_projects": "Проекты",
+  "it_property": "Недвижимость",
   "it_protect": "Защитить мои вещи",
   "it_protection": "Защита",
   "it_qr": "QR-код магазина",
@@ -809,7 +810,6 @@
   "write_message": "Написать сообщение",
   "wrong_code": "Неверный код. Попробуйте ещё раз.",
   "your_data_yours": "Ваши данные принадлежат вам. Экспортируйте их в любое время.",
-  "your_phone": "Ваш номер телефона",
-  "it_property": "Недвижимость"
+  "your_phone": "Ваш номер телефона"
  }
 }

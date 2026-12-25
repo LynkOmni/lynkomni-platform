@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
+ "source_sha256": "04435a257384d8ce5a9acba1bbd01aa4f7b58133b4eae51ea6d168edb5c7646b",
  "texts": {
   "th_all": "הכול",
   "th_answer": "מענה",
@@ -147,6 +147,12 @@
   "trk_k_expense_claim": "תביעת הוצאות",
   "trk_k_financing": "לקבל כסף מוקדם",
   "trk_k_flight": "טיסה",
+  "trk_k_gate_bill": "תשלום לפי מספר רכב",
+  "trk_k_gate_dispute": "חיובים שגויים",
+  "trk_k_gate_pass": "קוד לאורח",
+  "trk_k_gate_permit": "מנוי חניה",
+  "trk_k_gate_tag": "תג רכב",
+  "trk_k_gate_topup": "טעינת חשבון",
   "trk_k_group_order": "הזמנה קבוצתית",
   "trk_k_held_payment": "תשלום מעוכב",
   "trk_k_home_repair": "תיקון בבית",
@@ -315,12 +321,6 @@
   "trk_waiting_provider": "ממתין לספק",
   "trk_why_clash": "שני סיומים סותרים",
   "trk_why_stuck": "תקוע",
-  "trk_why_waiting_on_customer": "ממתין ללקוח",
-  "trk_k_gate_bill": "תשלום לפי מספר רכב",
-  "trk_k_gate_dispute": "חיובים שגויים",
-  "trk_k_gate_pass": "קוד לאורח",
-  "trk_k_gate_permit": "מנוי חניה",
-  "trk_k_gate_tag": "תג רכב",
-  "trk_k_gate_topup": "טעינת חשבון"
+  "trk_why_waiting_on_customer": "ממתין ללקוח"
  }
 }

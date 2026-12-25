@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
+ "source_sha256": "04435a257384d8ce5a9acba1bbd01aa4f7b58133b4eae51ea6d168edb5c7646b",
  "texts": {
   "th_all": "Всички",
   "th_answer": "Отговорете",
@@ -147,6 +147,12 @@
   "trk_k_expense_claim": "Искане за разходи",
   "trk_k_financing": "По-ранно плащане",
   "trk_k_flight": "Полет",
+  "trk_k_gate_bill": "Плащане по номер на кола",
+  "trk_k_gate_dispute": "Грешни такси",
+  "trk_k_gate_pass": "Код за посетител",
+  "trk_k_gate_permit": "Абонамент за паркиране",
+  "trk_k_gate_tag": "Автомобилен етикет",
+  "trk_k_gate_topup": "Зареждане на сметка",
   "trk_k_group_order": "Групова поръчка",
   "trk_k_held_payment": "Задържано плащане",
   "trk_k_home_repair": "Ремонт у дома",
@@ -315,12 +321,6 @@
   "trk_waiting_provider": "Чака се доставчикът",
   "trk_why_clash": "Два края не съвпадат",
   "trk_why_stuck": "Блокирано",
-  "trk_why_waiting_on_customer": "Чака клиента",
-  "trk_k_gate_bill": "Плащане по номер на кола",
-  "trk_k_gate_dispute": "Грешни такси",
-  "trk_k_gate_pass": "Код за посетител",
-  "trk_k_gate_permit": "Абонамент за паркиране",
-  "trk_k_gate_tag": "Автомобилен етикет",
-  "trk_k_gate_topup": "Зареждане на сметка"
+  "trk_why_waiting_on_customer": "Чака клиента"
  }
 }

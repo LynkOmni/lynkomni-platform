@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "Hesap",
   "action_add": "İlkini ekle",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "Gönderilmeyi bekliyor",
   "weak_link": "Zayıf bağlantı",
   "weak_note": "Zayıf bağlantı: cihaz mümkün olduğunda gönderir. Önce satışlar.",
+  "who_checked": "Kimlik kontrol edildi",
+  "who_from": "Gönderen",
+  "who_was": "Önceki adı: {name}",
   "why_override": "Bu görünümü bu cihaz için siz seçtiniz. Geri dönmek için Otomatik'i seçin.",
   "why_registered": "Bu cihaz işletmeye bu şekilde kaydedildi.",
   "why_reported": "Cihazın bildirdiklerine göre seçildi: ekranı ve onu nasıl kullandığınız.",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "İşletmenizin kullanıcı adı",
   "your_handle_partner": "Ortak kullanıcı adınız",
   "your_handle_shop": "Mağazanızın kullanıcı adı",
-  "your_handle_user": "Kullanıcı adınız",
-  "who_checked": "Kimlik kontrol edildi",
-  "who_from": "Gönderen",
-  "who_was": "Önceki adı: {name}"
+  "your_handle_user": "Kullanıcı adınız"
  }
 }

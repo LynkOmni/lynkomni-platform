@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "اڪائونٽ",
   "active": "فعال",
@@ -325,6 +325,7 @@
   "it_profit": "نفعو",
   "it_profit_loss": "نفعو ۽ نقصان",
   "it_projects": "منصوبا",
+  "it_property": "ملڪيتون",
   "it_protect": "منهنجي شين جي حفاظت",
   "it_protection": "تحفظ",
   "it_qr": "دڪان جو QR",
@@ -809,7 +810,6 @@
   "write_message": "پيغام لکو",
   "wrong_code": "غلط ڪوڊ. ٻيهر ڪوشش ڪريو.",
   "your_data_yours": "توهان جو ڊيٽا توهان جو آهي. ڪنهن به وقت ايڪسپورٽ ڪريو.",
-  "your_phone": "توهان جو فون نمبر",
-  "it_property": "ملڪيتون"
+  "your_phone": "توهان جو فون نمبر"
  }
 }

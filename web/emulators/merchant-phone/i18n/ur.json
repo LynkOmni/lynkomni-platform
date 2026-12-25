@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "اکاؤنٹ",
   "active": "فعال",
@@ -325,6 +325,7 @@
   "it_profit": "منافع",
   "it_profit_loss": "نفع و نقصان",
   "it_projects": "منصوبے",
+  "it_property": "جائیداد",
   "it_protect": "میری چیزوں کی حفاظت",
   "it_protection": "تحفظ",
   "it_qr": "دکان کا QR",
@@ -809,7 +810,6 @@
   "write_message": "پیغام لکھیں",
   "wrong_code": "غلط کوڈ۔ دوبارہ کوشش کریں۔",
   "your_data_yours": "آپ کا ڈیٹا آپ کا ہے۔ اسے کبھی بھی ایکسپورٹ کریں۔",
-  "your_phone": "آپ کا فون نمبر",
-  "it_property": "جائیداد"
+  "your_phone": "آپ کا فون نمبر"
  }
 }

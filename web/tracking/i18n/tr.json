@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
+ "source_sha256": "04435a257384d8ce5a9acba1bbd01aa4f7b58133b4eae51ea6d168edb5c7646b",
  "texts": {
   "th_all": "Tümü",
   "th_answer": "Yanıtla",
@@ -147,6 +147,12 @@
   "trk_k_expense_claim": "Masraf talebi",
   "trk_k_financing": "Erken ödeme al",
   "trk_k_flight": "Uçuş",
+  "trk_k_gate_bill": "Plakayla öde",
+  "trk_k_gate_dispute": "Yanlış ücretler",
+  "trk_k_gate_pass": "Ziyaretçi için kod",
+  "trk_k_gate_permit": "Park aboneliği",
+  "trk_k_gate_tag": "Araç etiketi",
+  "trk_k_gate_topup": "Hesaba para yükle",
   "trk_k_group_order": "Grup siparişi",
   "trk_k_held_payment": "Bekletilen ödeme",
   "trk_k_home_repair": "Evde onarım",
@@ -315,12 +321,6 @@
   "trk_waiting_provider": "Sağlayıcı bekleniyor",
   "trk_why_clash": "İki sonuç çelişiyor",
   "trk_why_stuck": "Takıldı",
-  "trk_why_waiting_on_customer": "Müşteriyi bekliyor",
-  "trk_k_gate_bill": "Plakayla öde",
-  "trk_k_gate_dispute": "Yanlış ücretler",
-  "trk_k_gate_pass": "Ziyaretçi için kod",
-  "trk_k_gate_permit": "Park aboneliği",
-  "trk_k_gate_tag": "Araç etiketi",
-  "trk_k_gate_topup": "Hesaba para yükle"
+  "trk_why_waiting_on_customer": "Müşteriyi bekliyor"
  }
 }

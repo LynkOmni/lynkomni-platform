@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Den ersten Eintrag hinzufügen",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "Wartet auf Versand",
   "weak_link": "Schwache Verbindung",
   "weak_note": "Schwache Verbindung: das Gerät sendet, sobald es kann. Verkäufe zuerst.",
+  "who_checked": "Identität geprüft",
+  "who_from": "Von",
+  "who_was": "Hieß vorher {name}",
   "why_override": "Sie haben diese Ansicht für dieses Gerät gewählt. Wählen Sie Automatisch, um zurückzukehren.",
   "why_registered": "So wurde dieses Gerät für das Unternehmen registriert.",
   "why_reported": "Gewählt nach den Angaben des Geräts: sein Bildschirm und wie Sie es bedienen.",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "Das Handle Ihres Unternehmens",
   "your_handle_partner": "Ihr Partner-Handle",
   "your_handle_shop": "Das Handle Ihres Geschäfts",
-  "your_handle_user": "Ihr Benutzername",
-  "who_checked": "Identität geprüft",
-  "who_from": "Von",
-  "who_was": "Hieß vorher {name}"
+  "your_handle_user": "Ihr Benutzername"
  }
 }

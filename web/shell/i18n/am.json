@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "መለያ",
   "action_add": "የመጀመሪያውን ያክሉ",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "ለመላክ በመጠባበቅ ላይ",
   "weak_link": "ደካማ ግንኙነት",
   "weak_note": "ደካማ ግንኙነት፦ መሣሪያው ሲችል ይልካል። ሽያጮች ቅድሚያ ይላካሉ።",
+  "who_checked": "ማንነት ተረጋግጧል",
+  "who_from": "ላኪ",
+  "who_was": "የቀድሞ ስም፦ {name}",
   "why_override": "ይህን እይታ ለዚህ መሣሪያ እርስዎ መርጠዋል። ለመመለስ ራስ-ሰርን ይምረጡ።",
   "why_registered": "ይህ መሣሪያ ለንግዱ የተመዘገበው በዚህ መንገድ ነው።",
   "why_reported": "መሣሪያው በሚያሳውቀው መሠረት ተመርጧል: ማያ ገጹ እና እርስዎ የሚጠቀሙበት መንገድ።",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "የንግድዎ መለያ ስም",
   "your_handle_partner": "የአጋርነት መለያ ስምዎ",
   "your_handle_shop": "የሱቅዎ መለያ ስም",
-  "your_handle_user": "የእርስዎ የተጠቃሚ ስም",
-  "who_checked": "ማንነት ተረጋግጧል",
-  "who_from": "ላኪ",
-  "who_was": "የቀድሞ ስም፦ {name}"
+  "your_handle_user": "የእርስዎ የተጠቃሚ ስም"
  }
 }

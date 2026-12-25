@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "Налог",
   "active": "Активно",
@@ -325,6 +325,7 @@
   "it_profit": "Добит",
   "it_profit_loss": "Биланс успеха",
   "it_projects": "Пројекти",
+  "it_property": "Некретнине",
   "it_protect": "Заштити моје ствари",
   "it_protection": "Заштита",
   "it_qr": "QR код продавнице",
@@ -809,7 +810,6 @@
   "write_message": "Напишите поруку",
   "wrong_code": "Погрешан код. Покушајте поново.",
   "your_data_yours": "Ваши подаци су ваши. Извезите их било када.",
-  "your_phone": "Ваш број телефона",
-  "it_property": "Некретнине"
+  "your_phone": "Ваш број телефона"
  }
 }

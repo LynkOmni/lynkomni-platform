@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "حساب",
   "action_add": "اولین را اضافه کنید",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "در انتظار ارسال",
   "weak_link": "اتصال ضعیف",
   "weak_note": "اتصال ضعیف: دستگاه هر وقت بتواند ارسال می‌کند. فروش‌ها اول می‌روند.",
+  "who_checked": "هویت بررسی شده",
+  "who_from": "از طرف",
+  "who_was": "نام پیشین: {name}",
   "why_override": "شما این نما را برای این دستگاه انتخاب کردید. برای بازگشت، خودکار را انتخاب کنید.",
   "why_registered": "این دستگاه این‌گونه برای کسب‌وکار ثبت شده است.",
   "why_reported": "بر اساس اطلاعات دستگاه انتخاب شد: صفحه‌نمایش آن و نحوه استفاده شما.",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "شناسه کسب‌وکار شما",
   "your_handle_partner": "شناسه همکاری شما",
   "your_handle_shop": "شناسه فروشگاه شما",
-  "your_handle_user": "نام کاربری شما",
-  "who_checked": "هویت بررسی شده",
-  "who_from": "از طرف",
-  "who_was": "نام پیشین: {name}"
+  "your_handle_user": "نام کاربری شما"
  }
 }

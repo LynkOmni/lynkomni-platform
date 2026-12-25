@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Lägg till den första",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "Väntar på att skickas",
   "weak_link": "Svag anslutning",
   "weak_note": "Svag anslutning: enheten skickar när den kan. Försäljning går först.",
+  "who_checked": "Identiteten är kontrollerad",
+  "who_from": "Från",
+  "who_was": "Hette tidigare {name}",
   "why_override": "Du valde den här vyn för den här enheten. Välj Automatiskt för att gå tillbaka.",
   "why_registered": "Så här registrerades den här enheten på företaget.",
   "why_reported": "Vald utifrån vad den här enheten rapporterar: dess skärm och hur du använder den.",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "Ditt företags identifierare",
   "your_handle_partner": "Din partneridentifierare",
   "your_handle_shop": "Din butiks identifierare",
-  "your_handle_user": "Ditt användarnamn",
-  "who_checked": "Identiteten är kontrollerad",
-  "who_from": "Från",
-  "who_was": "Hette tidigare {name}"
+  "your_handle_user": "Ditt användarnamn"
  }
 }

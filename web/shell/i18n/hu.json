@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "Fiók",
   "action_add": "Az első hozzáadása",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "Küldésre vár",
   "weak_link": "Gyenge kapcsolat",
   "weak_note": "Gyenge kapcsolat: az eszköz akkor küld, amikor tud. Az eladások mennek előre.",
+  "who_checked": "Ellenőrzött személyazonosság",
+  "who_from": "Feladó",
+  "who_was": "Korábbi név: {name}",
   "why_override": "Ezt a nézetet választotta ehhez az eszközhöz. A visszatéréshez válassza az Automatikus lehetőséget.",
   "why_registered": "Így lett ez az eszköz regisztrálva a vállalkozáshoz.",
   "why_reported": "Aszerint választva, amit ez az eszköz jelez: a képernyője és ahogyan használja.",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "A vállalkozása azonosítója",
   "your_handle_partner": "A partnerazonosítója",
   "your_handle_shop": "Az üzlete azonosítója",
-  "your_handle_user": "Felhasználóneve",
-  "who_checked": "Ellenőrzött személyazonosság",
-  "who_from": "Feladó",
-  "who_was": "Korábbi név: {name}"
+  "your_handle_user": "Felhasználóneve"
  }
 }

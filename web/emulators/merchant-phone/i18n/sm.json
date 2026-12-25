@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "Teugatupe",
   "active": "Ola",
@@ -325,6 +325,7 @@
   "it_profit": "Tupe mama",
   "it_profit_loss": "Tupe mama ma tupe leiloa",
   "it_projects": "Poloketi",
+  "it_property": "Meatotino",
   "it_protect": "Puipui aʻu mea",
   "it_protection": "Puipuiga",
   "it_qr": "QR a le faleoloa",
@@ -809,7 +810,6 @@
   "write_message": "Tusi se savali",
   "wrong_code": "Sese le numera. Toe taumafai.",
   "your_data_yours": "O au faamatalaga e ou lava. Auina atu i soo se taimi.",
-  "your_phone": "Lou numera telefoni",
-  "it_property": "Meatotino"
+  "your_phone": "Lou numera telefoni"
  }
 }

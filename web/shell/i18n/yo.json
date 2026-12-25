@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yo",
  "native": "Yorùbá",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "Àkáǹtì",
   "action_add": "Ṣàfikún àkọ́kọ́",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "Ó ń dúró de fífiránṣẹ́",
   "weak_link": "Ìsopọ̀ aláìlágbára",
   "weak_note": "Ìsopọ̀ aláìlágbára: ẹ̀rọ náà ń fi ránṣẹ́ nígbà tó bá lè ṣe. Títà ló ń lọ ṣáájú.",
+  "who_checked": "A ti yẹ ìdánimọ̀ wò",
+  "who_from": "Láti ọ̀dọ̀",
+  "who_was": "Orúkọ àtijọ́: {name}",
   "why_override": "Ẹ̀yin lẹ yan ìrísí yìí fún ẹ̀rọ yìí. Ẹ yan Aládàáṣe láti padà.",
   "why_registered": "Báyìí ni a ṣe forúkọ ẹ̀rọ yìí sílẹ̀ fún iṣòwò náà.",
   "why_reported": "A yàn án láti inú ohun tí ẹ̀rọ náà sọ: ojú iboju rẹ̀ àti bí ẹ ṣe ń lò ó.",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "Orúkọ ìdánimọ̀ iṣẹ́ yín",
   "your_handle_partner": "Orúkọ ìdánimọ̀ alábàáṣiṣẹ́pọ̀ yín",
   "your_handle_shop": "Orúkọ ìdánimọ̀ ṣọ́ọ̀bù yín",
-  "your_handle_user": "Orúkọ olùmúlò yín",
-  "who_checked": "A ti yẹ ìdánimọ̀ wò",
-  "who_from": "Láti ọ̀dọ̀",
-  "who_was": "Orúkọ àtijọ́: {name}"
+  "your_handle_user": "Orúkọ olùmúlò yín"
  }
 }

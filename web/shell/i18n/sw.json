@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "Akaunti",
   "action_add": "Ongeza ya kwanza",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "Inasubiri kutumwa",
   "weak_link": "Muunganisho dhaifu",
   "weak_note": "Muunganisho dhaifu: kifaa hutuma kinapoweza. Mauzo huenda kwanza.",
+  "who_checked": "Utambulisho umekaguliwa",
+  "who_from": "Kutoka kwa",
+  "who_was": "Awali aliitwa {name}",
   "why_override": "Ulichagua mwonekano huu kwa kifaa hiki. Chagua Kiotomatiki kurudi.",
   "why_registered": "Hivi ndivyo kifaa hiki kilivyosajiliwa kwa biashara.",
   "why_reported": "Umechaguliwa kutokana na taarifa za kifaa: skrini yake na jinsi unavyokitumia.",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "Utambulisho wa biashara yako",
   "your_handle_partner": "Utambulisho wako wa mshirika",
   "your_handle_shop": "Utambulisho wa duka lako",
-  "your_handle_user": "Jina lako la mtumiaji",
-  "who_checked": "Utambulisho umekaguliwa",
-  "who_from": "Kutoka kwa",
-  "who_was": "Awali aliitwa {name}"
+  "your_handle_user": "Jina lako la mtumiaji"
  }
 }

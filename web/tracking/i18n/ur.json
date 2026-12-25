@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
+ "source_sha256": "04435a257384d8ce5a9acba1bbd01aa4f7b58133b4eae51ea6d168edb5c7646b",
  "texts": {
   "th_all": "سب",
   "th_answer": "جواب دیں",
@@ -147,6 +147,12 @@
   "trk_k_expense_claim": "اخراجات کا دعویٰ",
   "trk_k_financing": "جلدی رقم پائیں",
   "trk_k_flight": "پرواز",
+  "trk_k_gate_bill": "نمبر پلیٹ سے ادا کریں",
+  "trk_k_gate_dispute": "غلط رقمیں",
+  "trk_k_gate_pass": "مہمان کے لیے کوڈ",
+  "trk_k_gate_permit": "پارکنگ کی مستقل جگہ",
+  "trk_k_gate_tag": "گاڑی کا ٹیگ",
+  "trk_k_gate_topup": "اکاؤنٹ میں رقم ڈالیں",
   "trk_k_group_order": "گروپ آرڈر",
   "trk_k_held_payment": "روکی گئی ادائیگی",
   "trk_k_home_repair": "گھر پر مرمت",
@@ -315,12 +321,6 @@
   "trk_waiting_provider": "فراہم کنندہ کا انتظار",
   "trk_why_clash": "دو اختتام آپس میں نہیں ملتے",
   "trk_why_stuck": "رکا ہوا",
-  "trk_why_waiting_on_customer": "گاہک کا انتظار",
-  "trk_k_gate_bill": "نمبر پلیٹ سے ادا کریں",
-  "trk_k_gate_dispute": "غلط رقمیں",
-  "trk_k_gate_pass": "مہمان کے لیے کوڈ",
-  "trk_k_gate_permit": "پارکنگ کی مستقل جگہ",
-  "trk_k_gate_tag": "گاڑی کا ٹیگ",
-  "trk_k_gate_topup": "اکاؤنٹ میں رقم ڈالیں"
+  "trk_why_waiting_on_customer": "گاہک کا انتظار"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "اڪائونٽ",
   "action_add": "پهريون شامل ڪريو",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "موڪلڻ جو انتظار",
   "weak_link": "ڪمزور ڪنيڪشن",
   "weak_note": "ڪمزور ڪنيڪشن: ڊوائيس جڏهن ممڪن هجي موڪلي ٿي. وڪرو پهريان وڃي ٿو.",
+  "who_checked": "سڃاڻپ جاچيل",
+  "who_from": "موڪليندڙ",
+  "who_was": "اڳوڻو نالو: {name}",
   "why_override": "توهان هن اوزار لاءِ هي ڏيک چونڊيو. واپس وڃڻ لاءِ پاڻمرادو چونڊيو.",
   "why_registered": "هي اوزار ڪاروبار ۾ ائين رجسٽر ڪيو ويو هو.",
   "why_reported": "اوزار جي ڏنل معلومات مان چونڊيو ويو: ان جي اسڪرين ۽ توهان جي استعمال جو طريقو.",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "توهان جي ڪاروبار جو هينڊل",
   "your_handle_partner": "توهان جو ڀائيوار هينڊل",
   "your_handle_shop": "توهان جي دڪان جو هينڊل",
-  "your_handle_user": "توهان جو يوزر نالو",
-  "who_checked": "سڃاڻپ جاچيل",
-  "who_from": "موڪليندڙ",
-  "who_was": "اڳوڻو نالو: {name}"
+  "your_handle_user": "توهان جو يوزر نالو"
  }
 }

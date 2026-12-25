@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "Akun",
   "action_add": "Tambahkan yang pertama",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "Menunggu dikirim",
   "weak_link": "Koneksi lemah",
   "weak_note": "Koneksi lemah: perangkat mengirim saat memungkinkan. Penjualan lebih dulu.",
+  "who_checked": "Identitas sudah diperiksa",
+  "who_from": "Dari",
+  "who_was": "Dulu bernama {name}",
   "why_override": "Anda memilih tampilan ini untuk perangkat ini. Pilih Otomatis untuk kembali.",
   "why_registered": "Beginilah perangkat ini didaftarkan ke bisnis.",
   "why_reported": "Dipilih dari informasi perangkat: layarnya dan cara Anda memakainya.",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "Handle bisnis Anda",
   "your_handle_partner": "Handle mitra Anda",
   "your_handle_shop": "Handle toko Anda",
-  "your_handle_user": "Nama pengguna Anda",
-  "who_checked": "Identitas sudah diperiksa",
-  "who_from": "Dari",
-  "who_was": "Dulu bernama {name}"
+  "your_handle_user": "Nama pengguna Anda"
  }
 }

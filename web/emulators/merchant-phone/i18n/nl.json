@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "Account",
   "active": "Actief",
@@ -325,6 +325,7 @@
   "it_profit": "Winst",
   "it_profit_loss": "Winst en verlies",
   "it_projects": "Projecten",
+  "it_property": "Vastgoed",
   "it_protect": "Mijn spullen beschermen",
   "it_protection": "Bescherming",
   "it_qr": "Winkel-QR",
@@ -809,7 +810,6 @@
   "write_message": "Schrijf een bericht",
   "wrong_code": "Onjuiste code. Probeer opnieuw.",
   "your_data_yours": "Uw gegevens zijn van u. Exporteer ze op elk moment.",
-  "your_phone": "Uw telefoonnummer",
-  "it_property": "Vastgoed"
+  "your_phone": "Uw telefoonnummer"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "Akun",
   "active": "Aktif",
@@ -325,6 +325,7 @@
   "it_profit": "Laba",
   "it_profit_loss": "Laba rugi",
   "it_projects": "Proyek",
+  "it_property": "Properti",
   "it_protect": "Lindungi barang saya",
   "it_protection": "Perlindungan",
   "it_qr": "QR toko",
@@ -809,7 +810,6 @@
   "write_message": "Tulis pesan",
   "wrong_code": "Kode salah. Coba lagi.",
   "your_data_yours": "Data Anda milik Anda. Ekspor kapan saja.",
-  "your_phone": "Nomor telepon Anda",
-  "it_property": "Properti"
+  "your_phone": "Nomor telepon Anda"
  }
 }

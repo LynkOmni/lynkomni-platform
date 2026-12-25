@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "Account",
   "action_add": "Voeg de eerste toe",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "Wacht op verzending",
   "weak_link": "Zwakke verbinding",
   "weak_note": "Zwakke verbinding: het apparaat verzendt wanneer het kan. Verkopen gaan eerst.",
+  "who_checked": "Identiteit gecontroleerd",
+  "who_from": "Van",
+  "who_was": "Heette eerder {name}",
   "why_override": "U koos deze weergave voor dit apparaat. Kies Automatisch om terug te gaan.",
   "why_registered": "Zo is dit apparaat bij het bedrijf geregistreerd.",
   "why_reported": "Gekozen op basis van wat het apparaat meldt: het scherm en hoe u het gebruikt.",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "De handle van uw bedrijf",
   "your_handle_partner": "Uw partnerhandle",
   "your_handle_shop": "De handle van uw winkel",
-  "your_handle_user": "Uw gebruikersnaam",
-  "who_checked": "Identiteit gecontroleerd",
-  "who_from": "Van",
-  "who_was": "Heette eerder {name}"
+  "your_handle_user": "Uw gebruikersnaam"
  }
 }

@@ -4024,7 +4024,7 @@
    "sandbox": "services.ad_platforms:SandboxAdPlatform",
    "needed_from_provider": [
     "app review and company verification at each platform",
-    "permission to manage a business's own advert account",
+    "permission to manage a business's own ad account",
     "campaign, limit, result and refusal-reason API",
     "sandbox and live API keys"
    ],
@@ -4038,7 +4038,7 @@
     "visual": "state-coming-soon",
     "message": "Coming to your country soon."
    },
-   "notes": "LynkAds (owner, 2026-12-25): the business uses its own account and the platform charges it directly; LynkOmni pays and holds nothing. Each platform joins on its own through the Partner Hub. Never betting adverts.",
+   "notes": "LynkAds (owner, 2026-12-25): the business uses its own account and the platform charges it directly; LynkOmni pays and holds nothing. Each platform joins on its own through the Partner Hub. Never betting ads.",
    "integrate": [
     "Sign the agreement through the Partner Hub and get sandbox credentials",
     "Write the real adapter next to the sandbox one behind the same interface",
@@ -4948,7 +4948,7 @@
   },
   {
    "id": "video_processing",
-   "name": "Making adverts' videos smaller and taking their sound out",
+   "name": "Making ads' videos smaller and taking their sound out",
    "blocks": [],
    "status": "pending",
    "why_not_now": "Shrinking a video needs LynkOmni's own media workers in the cloud; the sandbox keeps the video as it came and the pages play it muted.",
@@ -4958,7 +4958,7 @@
      "token": "SandboxVideoWork"
     }
    ],
-   "done_when": "Every advert video is kept without sound, in the sizes each place needs, small enough for a slow network, with no location or camera data.",
+   "done_when": "Every ad video is kept without sound, in the sizes each place needs, small enough for a slow network, with no location or camera data.",
    "blocks_note": "showing real advertisers' videos"
   },
   {

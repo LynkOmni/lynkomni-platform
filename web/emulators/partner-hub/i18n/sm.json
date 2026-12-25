@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "7d1370e80954f0c03d8ac98c0637cb1dee51d95673345fc0a49ba1495dfc27a0",
+ "source_sha256": "79abcc6110775e788cd9deb4cb6ca9a9c8de9b1c76da3bb50e4806a1a87d5f85",
  "texts": {
   "hub_act_add_keys": "Ua faʻaopoopo ki",
   "hub_act_add_provider": "Ua faʻaopoopo le kamupani",
@@ -148,6 +148,7 @@
   "hub_service": "Auaunaga",
   "hub_services": "Auaunaga uma",
   "hub_signup": "Lesitala",
+  "hub_slot_ad_platforms": "Fausaga o faasalalauga",
   "hub_slot_ads_network": "Manaʻoga mo faʻasalalauga ma fuataga",
   "hub_slot_age_id_check": "Paaga siaki matua",
   "hub_slot_agent_partner_gateways": "Paaga sui",
@@ -201,6 +202,7 @@
   "hub_slot_drone_zones": "Sone aloaʻia mo drone",
   "hub_slot_e_invoice_network": "Fesoʻotaʻiga pili faʻaeletonika a le malo",
   "hub_slot_edge_cdn": "Upega pito mo LynkEdge",
+  "hub_slot_emission_register": "Resitala o asu o taʻavale",
   "hub_slot_exchange_currency_partner": "Paaga tupe e iai le laisene mo LynkExchange",
   "hub_slot_files_qualified_signature": "Saini faʻamaonia",
   "hub_slot_files_scanning": "Paaga suʻesuʻe pepa mo ofisa",
@@ -259,6 +261,7 @@
   "hub_slot_svc_transport_billers": "Tagata aoina tupe mo kata femalagaaʻi, totogi auala ma paka",
   "hub_slot_tap_to_pay": "Tago e totogi i se telefoni",
   "hub_slot_tax_filing": "Faauluina o lipoti o lafoga",
+  "hub_slot_toll_network": "Fesoʻotaʻiga o totogi o auala",
   "hub_slot_transport_data": "Faʻamatalaga o le tulaga o vaʻa ma malaga vaalele",
   "hub_slot_travel_activities_supplier": "Kamupani tuʻuina gaoioiga",
   "hub_slot_travel_cover_partner": "Paaga inisiua femalagaaʻi",
@@ -307,9 +310,6 @@
   "role_legal_reviewer": "Loia",
   "role_partner_manager": "Pule o paaga",
   "role_security_reviewer": "Siaki saogalemu",
-  "role_support": "Lagolago",
-  "hub_slot_emission_register": "Resitala o asu o taʻavale",
-  "hub_slot_toll_network": "Fesoʻotaʻiga o totogi o auala",
-  "hub_slot_ad_platforms": "Fausaga o faasalalauga"
+  "role_support": "Lagolago"
  }
 }

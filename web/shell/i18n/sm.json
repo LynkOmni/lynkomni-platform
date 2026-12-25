@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "Teugatupe",
   "action_add": "Faaopoopo le muamua",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "O loʻo faʻatali e lafo",
   "weak_link": "Vaivai le fesootaiga",
   "weak_note": "Vaivai le fesootaiga: e lafo e le masini pe a mafai. E muamua faatauga.",
+  "who_checked": "Ua siakiina le faʻasinomaga",
+  "who_from": "Mai ia",
+  "who_was": "Igoa muamua: {name}",
   "why_override": "Na e filifilia lenei vaaiga mo lenei masini. Filifili Otometi e toe foi ai.",
   "why_registered": "O le auala lea na resitala ai lenei masini i le pisinisi.",
   "why_reported": "Filifilia mai mea e lipoti mai e lenei masini: lona lau ma le auala e te faaaogaina ai.",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "Le faailoa o lau pisinisi",
   "your_handle_partner": "Lou faailoa paaga",
   "your_handle_shop": "Le faailoa o lau faleoloa",
-  "your_handle_user": "Lou igoa faʻaaoga",
-  "who_checked": "Ua siakiina le faʻasinomaga",
-  "who_from": "Mai ia",
-  "who_was": "Igoa muamua: {name}"
+  "your_handle_user": "Lou igoa faʻaaoga"
  }
 }

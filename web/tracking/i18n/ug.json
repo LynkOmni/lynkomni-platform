@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ug",
  "native": "ئۇيغۇرچە",
- "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
+ "source_sha256": "04435a257384d8ce5a9acba1bbd01aa4f7b58133b4eae51ea6d168edb5c7646b",
  "texts": {
   "th_all": "ھەممىسى",
   "th_answer": "جاۋاب بېرىش",
@@ -147,6 +147,12 @@
   "trk_k_expense_claim": "چىقىم تەلىپى",
   "trk_k_financing": "بالدۇر پۇل ئېلىڭ",
   "trk_k_flight": "ئۇچۇش",
+  "trk_k_gate_bill": "ماشىنا نومۇرى بىلەن تۆلەش",
+  "trk_k_gate_dispute": "خاتا ھەقلەر",
+  "trk_k_gate_pass": "مېھمان ئۈچۈن كود",
+  "trk_k_gate_permit": "توختىتىش مۇشتەرىلىكى",
+  "trk_k_gate_tag": "ماشىنا بەلگىسى",
+  "trk_k_gate_topup": "ھېساباتقا پۇل قاچىلاش",
   "trk_k_group_order": "گۇرۇپپا زاكازى",
   "trk_k_held_payment": "توختىتىلغان پۇل",
   "trk_k_home_repair": "ئۆيدىكى رېمونت",
@@ -315,12 +321,6 @@
   "trk_waiting_provider": "تەمىنلىگۈچىنى ساقلاۋاتىدۇ",
   "trk_why_clash": "ئىككى ئاخىرلىشىش ماس كەلمەيدۇ",
   "trk_why_stuck": "توختاپ قالغان",
-  "trk_why_waiting_on_customer": "خېرىدارنى كۈتۈۋاتىدۇ",
-  "trk_k_gate_bill": "ماشىنا نومۇرى بىلەن تۆلەش",
-  "trk_k_gate_dispute": "خاتا ھەقلەر",
-  "trk_k_gate_pass": "مېھمان ئۈچۈن كود",
-  "trk_k_gate_permit": "توختىتىش مۇشتەرىلىكى",
-  "trk_k_gate_tag": "ماشىنا بەلگىسى",
-  "trk_k_gate_topup": "ھېساباتقا پۇل قاچىلاش"
+  "trk_why_waiting_on_customer": "خېرىدارنى كۈتۈۋاتىدۇ"
  }
 }

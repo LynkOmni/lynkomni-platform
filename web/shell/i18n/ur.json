@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "اکاؤنٹ",
   "action_add": "پہلا شامل کریں",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "بھیجنے کا انتظار",
   "weak_link": "کمزور کنکشن",
   "weak_note": "کمزور کنکشن: ڈیوائس جب ممکن ہو بھیجتی ہے۔ فروخت پہلے جاتی ہے۔",
+  "who_checked": "شناخت جانچی گئی",
+  "who_from": "بھیجنے والے",
+  "who_was": "پہلے نام {name} تھا",
   "why_override": "آپ نے اس آلے کے لیے یہ منظر چنا۔ واپس جانے کے لیے خودکار چنیں۔",
   "why_registered": "یہ آلہ کاروبار میں اسی طرح رجسٹر کیا گیا تھا۔",
   "why_reported": "آلے کی بتائی گئی معلومات سے چنا گیا: اس کی اسکرین اور آپ کے استعمال کا طریقہ۔",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "آپ کے کاروبار کا ہینڈل",
   "your_handle_partner": "آپ کا پارٹنر ہینڈل",
   "your_handle_shop": "آپ کی دکان کا ہینڈل",
-  "your_handle_user": "آپ کا صارف نام",
-  "who_checked": "شناخت جانچی گئی",
-  "who_from": "بھیجنے والے",
-  "who_was": "پہلے نام {name} تھا"
+  "your_handle_user": "آپ کا صارف نام"
  }
 }

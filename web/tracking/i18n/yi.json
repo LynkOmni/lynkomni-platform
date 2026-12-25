@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
+ "source_sha256": "04435a257384d8ce5a9acba1bbd01aa4f7b58133b4eae51ea6d168edb5c7646b",
  "texts": {
   "th_all": "אַלע",
   "th_answer": "ענטפֿערן",
@@ -147,6 +147,12 @@
   "trk_k_expense_claim": "הוצאות־פֿאָדערונג",
   "trk_k_financing": "באַקומען געלט פֿריִער",
   "trk_k_flight": "פֿלי",
+  "trk_k_gate_bill": "באַצאָלן מיטן אויטאָ־נומער",
+  "trk_k_gate_dispute": "פֿאַלשע אָפּצאָלן",
+  "trk_k_gate_pass": "קאָד פֿאַר אַ גאַסט",
+  "trk_k_gate_permit": "שטענדיקער פּאַרקפּלאַץ",
+  "trk_k_gate_tag": "וועהיקל־צעטל",
+  "trk_k_gate_topup": "אַרײַנלייגן געלט אין אַ קאָנטע",
   "trk_k_group_order": "גרופּע־באַשטעלונג",
   "trk_k_held_payment": "אָפּגעהאַלטענע צאָלונג",
   "trk_k_home_repair": "רעפּאַראַטור אין דער היים",
@@ -315,12 +321,6 @@
   "trk_waiting_provider": "מע וואַרט אויפֿן צושטעלער",
   "trk_why_clash": "צוויי סופֿן שטימען נישט",
   "trk_why_stuck": "פֿאַרשטעקט",
-  "trk_why_waiting_on_customer": "וואַרט אויפֿן קונה",
-  "trk_k_gate_bill": "באַצאָלן מיטן אויטאָ־נומער",
-  "trk_k_gate_dispute": "פֿאַלשע אָפּצאָלן",
-  "trk_k_gate_pass": "קאָד פֿאַר אַ גאַסט",
-  "trk_k_gate_permit": "שטענדיקער פּאַרקפּלאַץ",
-  "trk_k_gate_tag": "וועהיקל־צעטל",
-  "trk_k_gate_topup": "אַרײַנלייגן געלט אין אַ קאָנטע"
+  "trk_why_waiting_on_customer": "וואַרט אויפֿן קונה"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Legg til den første",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "Venter på å sendes",
   "weak_link": "Svak forbindelse",
   "weak_note": "Svak forbindelse: enheten sender når den kan. Salg går først.",
+  "who_checked": "Identiteten er kontrollert",
+  "who_from": "Fra",
+  "who_was": "Het tidligere {name}",
   "why_override": "Du valgte denne visningen for denne enheten. Velg Automatisk for å gå tilbake.",
   "why_registered": "Slik ble denne enheten registrert på bedriften.",
   "why_reported": "Valgt ut fra det denne enheten rapporterer: skjermen og hvordan du bruker den.",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "Bedriftens identifikator",
   "your_handle_partner": "Partnerens identifikator",
   "your_handle_shop": "Butikkens identifikator",
-  "your_handle_user": "Brukernavnet ditt",
-  "who_checked": "Identiteten er kontrollert",
-  "who_from": "Fra",
-  "who_was": "Het tidligere {name}"
+  "your_handle_user": "Brukernavnet ditt"
  }
 }

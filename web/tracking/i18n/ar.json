@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ar",
  "native": "العربية",
- "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
+ "source_sha256": "04435a257384d8ce5a9acba1bbd01aa4f7b58133b4eae51ea6d168edb5c7646b",
  "texts": {
   "th_all": "الكل",
   "th_answer": "أجب",
@@ -147,6 +147,12 @@
   "trk_k_expense_claim": "مطالبة بالمصروفات",
   "trk_k_financing": "احصل على المال مبكرًا",
   "trk_k_flight": "الرحلة",
+  "trk_k_gate_bill": "ادفع برقم اللوحة",
+  "trk_k_gate_dispute": "مبالغ خاطئة",
+  "trk_k_gate_pass": "رمز لزائر",
+  "trk_k_gate_permit": "اشتراك وقوف",
+  "trk_k_gate_tag": "بطاقة المركبة",
+  "trk_k_gate_topup": "اشحن حسابًا",
   "trk_k_group_order": "طلب جماعي",
   "trk_k_held_payment": "دفعة محتجزة",
   "trk_k_home_repair": "إصلاح في المنزل",
@@ -315,12 +321,6 @@
   "trk_waiting_provider": "بانتظار المزوّد",
   "trk_why_clash": "نهايتان متعارضتان",
   "trk_why_stuck": "متوقف",
-  "trk_why_waiting_on_customer": "بانتظار العميل",
-  "trk_k_gate_bill": "ادفع برقم اللوحة",
-  "trk_k_gate_dispute": "مبالغ خاطئة",
-  "trk_k_gate_pass": "رمز لزائر",
-  "trk_k_gate_permit": "اشتراك وقوف",
-  "trk_k_gate_tag": "بطاقة المركبة",
-  "trk_k_gate_topup": "اشحن حسابًا"
+  "trk_why_waiting_on_customer": "بانتظار العميل"
  }
 }

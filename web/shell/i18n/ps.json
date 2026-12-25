@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ps",
  "native": "پښتو",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "حساب",
   "action_add": "لومړی زیات کړئ",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "د لېږلو په تمه",
   "weak_link": "کمزورې اړیکه",
   "weak_note": "کمزورې اړیکه: وسیله کله چې وکولای شي لېږي. پلورنې لومړی ځي.",
+  "who_checked": "هویت کتل شوی",
+  "who_from": "له خوا",
+  "who_was": "پخوانی نوم: {name}",
   "why_override": "تاسو دا بڼه د دې وسیلې لپاره ټاکلې ده. د بېرته تګ لپاره خپلکاره وټاکئ.",
   "why_registered": "دا وسیله سوداګرۍ ته همداسې ثبت شوې وه.",
   "why_reported": "د وسیلې د راپور له مخې ټاکل شوې: د هغې پرده او ستاسو د کارولو طریقه.",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "ستاسو د سوداګرۍ پېژند",
   "your_handle_partner": "ستاسو د شریک پېژند",
   "your_handle_shop": "ستاسو د هټۍ پېژند",
-  "your_handle_user": "ستاسو کارن نوم",
-  "who_checked": "هویت کتل شوی",
-  "who_from": "له خوا",
-  "who_was": "پخوانی نوم: {name}"
+  "your_handle_user": "ستاسو کارن نوم"
  }
 }

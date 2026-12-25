@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
+ "source_sha256": "04435a257384d8ce5a9acba1bbd01aa4f7b58133b4eae51ea6d168edb5c7646b",
  "texts": {
   "th_all": "Όλα",
   "th_answer": "Απαντήστε",
@@ -147,6 +147,12 @@
   "trk_k_expense_claim": "Αίτηση εξόδων",
   "trk_k_financing": "Πληρωμή νωρίτερα",
   "trk_k_flight": "Πτήση",
+  "trk_k_gate_bill": "Πληρωμή με πινακίδα",
+  "trk_k_gate_dispute": "Λάθος χρεώσεις",
+  "trk_k_gate_pass": "Κωδικός για επισκέπτη",
+  "trk_k_gate_permit": "Συνδρομή στάθμευσης",
+  "trk_k_gate_tag": "Ετικέτα οχήματος",
+  "trk_k_gate_topup": "Φόρτιση λογαριασμού",
   "trk_k_group_order": "Ομαδική παραγγελία",
   "trk_k_held_payment": "Δεσμευμένη πληρωμή",
   "trk_k_home_repair": "Επισκευή στο σπίτι",
@@ -315,12 +321,6 @@
   "trk_waiting_provider": "Αναμονή για τον πάροχο",
   "trk_why_clash": "Δύο καταλήξεις δεν συμφωνούν",
   "trk_why_stuck": "Κόλλησε",
-  "trk_why_waiting_on_customer": "Αναμονή για τον πελάτη",
-  "trk_k_gate_bill": "Πληρωμή με πινακίδα",
-  "trk_k_gate_dispute": "Λάθος χρεώσεις",
-  "trk_k_gate_pass": "Κωδικός για επισκέπτη",
-  "trk_k_gate_permit": "Συνδρομή στάθμευσης",
-  "trk_k_gate_tag": "Ετικέτα οχήματος",
-  "trk_k_gate_topup": "Φόρτιση λογαριασμού"
+  "trk_why_waiting_on_customer": "Αναμονή για τον πελάτη"
  }
 }

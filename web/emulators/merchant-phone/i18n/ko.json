@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "계정",
   "active": "활성",
@@ -325,6 +325,7 @@
   "it_profit": "이익",
   "it_profit_loss": "손익",
   "it_projects": "프로젝트",
+  "it_property": "부동산",
   "it_protect": "내 물건 보호하기",
   "it_protection": "보호",
   "it_qr": "가게 QR",
@@ -809,7 +810,6 @@
   "write_message": "메시지 쓰기",
   "wrong_code": "코드가 틀렸습니다. 다시 시도하세요.",
   "your_data_yours": "데이터는 사용자의 것입니다. 언제든 내보낼 수 있습니다.",
-  "your_phone": "전화번호",
-  "it_property": "부동산"
+  "your_phone": "전화번호"
  }
 }

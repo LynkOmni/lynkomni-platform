@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "am",
  "native": "አማርኛ",
- "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
+ "source_sha256": "04435a257384d8ce5a9acba1bbd01aa4f7b58133b4eae51ea6d168edb5c7646b",
  "texts": {
   "th_all": "ሁሉም",
   "th_answer": "መልስ ይስጡ",
@@ -147,6 +147,12 @@
   "trk_k_expense_claim": "የወጪ ጥያቄ",
   "trk_k_financing": "ቀድሞ ይከፈሉ",
   "trk_k_flight": "በረራ",
+  "trk_k_gate_bill": "በታርጋ ይክፈሉ",
+  "trk_k_gate_dispute": "የተሳሳቱ ክፍያዎች",
+  "trk_k_gate_pass": "ለእንግዳ ኮድ",
+  "trk_k_gate_permit": "የመኪና ማቆሚያ ደንበኝነት",
+  "trk_k_gate_tag": "የተሽከርካሪ መለያ",
+  "trk_k_gate_topup": "ሒሳብ ይሙሉ",
   "trk_k_group_order": "የቡድን ትዕዛዝ",
   "trk_k_held_payment": "የተያዘ ክፍያ",
   "trk_k_home_repair": "የቤት ጥገና",
@@ -315,12 +321,6 @@
   "trk_waiting_provider": "አቅራቢውን በመጠበቅ ላይ",
   "trk_why_clash": "ሁለት መጨረሻዎች አይስማሙም",
   "trk_why_stuck": "ተቀርቅሯል",
-  "trk_why_waiting_on_customer": "ደንበኛውን በመጠበቅ ላይ",
-  "trk_k_gate_bill": "በታርጋ ይክፈሉ",
-  "trk_k_gate_dispute": "የተሳሳቱ ክፍያዎች",
-  "trk_k_gate_pass": "ለእንግዳ ኮድ",
-  "trk_k_gate_permit": "የመኪና ማቆሚያ ደንበኝነት",
-  "trk_k_gate_tag": "የተሽከርካሪ መለያ",
-  "trk_k_gate_topup": "ሒሳብ ይሙሉ"
+  "trk_why_waiting_on_customer": "ደንበኛውን በመጠበቅ ላይ"
  }
 }

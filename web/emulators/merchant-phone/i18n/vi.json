@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "Tài khoản",
   "active": "Đang hoạt động",
@@ -325,6 +325,7 @@
   "it_profit": "Lợi nhuận",
   "it_profit_loss": "Lãi và lỗ",
   "it_projects": "Dự án",
+  "it_property": "Bất động sản",
   "it_protect": "Bảo vệ đồ của tôi",
   "it_protection": "Bảo vệ",
   "it_qr": "Mã QR cửa hàng",
@@ -809,7 +810,6 @@
   "write_message": "Viết tin nhắn",
   "wrong_code": "Sai mã. Thử lại.",
   "your_data_yours": "Dữ liệu là của bạn. Hãy xuất bất cứ lúc nào.",
-  "your_phone": "Số điện thoại của bạn",
-  "it_property": "Bất động sản"
+  "your_phone": "Số điện thoại của bạn"
  }
 }

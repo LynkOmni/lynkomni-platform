@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
+ "source_sha256": "04435a257384d8ce5a9acba1bbd01aa4f7b58133b4eae51ea6d168edb5c7646b",
  "texts": {
   "th_all": "すべて",
   "th_answer": "回答する",
@@ -147,6 +147,12 @@
   "trk_k_expense_claim": "経費精算",
   "trk_k_financing": "早めに入金",
   "trk_k_flight": "フライト",
+  "trk_k_gate_bill": "ナンバーで支払う",
+  "trk_k_gate_dispute": "誤った請求",
+  "trk_k_gate_pass": "来客用コード",
+  "trk_k_gate_permit": "定期駐車",
+  "trk_k_gate_tag": "車両タグ",
+  "trk_k_gate_topup": "アカウントに入金する",
   "trk_k_group_order": "共同注文",
   "trk_k_held_payment": "保留中の支払い",
   "trk_k_home_repair": "住まいの修理",
@@ -315,12 +321,6 @@
   "trk_waiting_provider": "事業者の対応待ち",
   "trk_why_clash": "2つの終わり方が食い違っています",
   "trk_why_stuck": "止まっています",
-  "trk_why_waiting_on_customer": "お客様待ち",
-  "trk_k_gate_bill": "ナンバーで支払う",
-  "trk_k_gate_dispute": "誤った請求",
-  "trk_k_gate_pass": "来客用コード",
-  "trk_k_gate_permit": "定期駐車",
-  "trk_k_gate_tag": "車両タグ",
-  "trk_k_gate_topup": "アカウントに入金する"
+  "trk_why_waiting_on_customer": "お客様待ち"
  }
 }

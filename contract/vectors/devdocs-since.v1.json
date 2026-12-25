@@ -713,6 +713,8 @@
   "permission:gate:passages.read": "2026-12-24",
   "permission:gate:passes.read": "2026-12-24",
   "permission:gate:passes.write": "2026-12-24",
+  "permission:gate:tracking.events": "2026-12-25",
+  "permission:gate:tracking.read": "2026-12-25",
   "permission:growth:audiences.read": "2026-12-24",
   "permission:growth:campaigns.read": "2026-12-24",
   "permission:guard:assets.read": "2026-12-24",
@@ -794,6 +796,8 @@
   "permission:property:properties.read": "2026-12-24",
   "permission:property:repairs.read": "2026-12-24",
   "permission:property:repairs.write": "2026-12-24",
+  "permission:property:tracking.events": "2026-12-25",
+  "permission:property:tracking.read": "2026-12-25",
   "permission:property:units.read": "2026-12-24",
   "permission:property:webhooks": "2026-12-24",
   "permission:queue:places.read": "2026-12-24",
@@ -861,11 +865,7 @@
   "permission:voting:tracking.read": "2026-12-24",
   "permission:voting:votes.read": "2026-12-24",
   "permission:voting:votes.write": "2026-12-24",
-  "permission:voting:webhooks": "2026-12-24",
-  "permission:property:tracking.events": "2026-12-25",
-  "permission:property:tracking.read": "2026-12-25",
-  "permission:gate:tracking.events": "2026-12-25",
-  "permission:gate:tracking.read": "2026-12-25"
+  "permission:voting:webhooks": "2026-12-24"
  },
  "announced": {}
 }

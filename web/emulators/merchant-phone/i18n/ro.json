@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "Cont",
   "active": "Activ",
@@ -325,6 +325,7 @@
   "it_profit": "Profit",
   "it_profit_loss": "Profit și pierdere",
   "it_projects": "Proiecte",
+  "it_property": "Imobile",
   "it_protect": "Protejați bunurile mele",
   "it_protection": "Protecție",
   "it_qr": "Codul QR al magazinului",
@@ -809,7 +810,6 @@
   "write_message": "Scrieți un mesaj",
   "wrong_code": "Cod greșit. Încercați din nou.",
   "your_data_yours": "Datele sunt ale dumneavoastră. Exportați-le oricând.",
-  "your_phone": "Numărul dvs. de telefon",
-  "it_property": "Imobile"
+  "your_phone": "Numărul dvs. de telefon"
  }
 }

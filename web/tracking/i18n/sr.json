@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr",
  "native": "Српски",
- "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
+ "source_sha256": "04435a257384d8ce5a9acba1bbd01aa4f7b58133b4eae51ea6d168edb5c7646b",
  "texts": {
   "th_all": "Све",
   "th_answer": "Одговорите",
@@ -147,6 +147,12 @@
   "trk_k_expense_claim": "Захтев за повраћај трошкова",
   "trk_k_financing": "Исплата раније",
   "trk_k_flight": "Лет",
+  "trk_k_gate_bill": "Плати помоћу таблица",
+  "trk_k_gate_dispute": "Погрешне наплате",
+  "trk_k_gate_pass": "Код за посетиоца",
+  "trk_k_gate_permit": "Паркинг претплата",
+  "trk_k_gate_tag": "Ознака возила",
+  "trk_k_gate_topup": "Допуни рачун",
   "trk_k_group_order": "Групна поруџбина",
   "trk_k_held_payment": "Задржано плаћање",
   "trk_k_home_repair": "Поправка у кући",
@@ -315,12 +321,6 @@
   "trk_waiting_provider": "Чека се пружалац",
   "trk_why_clash": "Два завршетка се не слажу",
   "trk_why_stuck": "Заглављено",
-  "trk_why_waiting_on_customer": "Чека купца",
-  "trk_k_gate_bill": "Плати помоћу таблица",
-  "trk_k_gate_dispute": "Погрешне наплате",
-  "trk_k_gate_pass": "Код за посетиоца",
-  "trk_k_gate_permit": "Паркинг претплата",
-  "trk_k_gate_tag": "Ознака возила",
-  "trk_k_gate_topup": "Допуни рачун"
+  "trk_why_waiting_on_customer": "Чека купца"
  }
 }

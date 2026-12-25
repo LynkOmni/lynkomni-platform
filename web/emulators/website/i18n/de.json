@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "de",
  "native": "Deutsch",
- "source_sha256": "052480e3402141f2973edf2b4abfb448508d9b73879cf17c1653131edda7bae2",
+ "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
  "texts": {
   "seo_desc_www-about": "LynkOmni hilft Ihnen, Ihr Geschäft, Ihr Geld und Ihr Leben zu führen, alles in einer App, online oder offline. Von CruxOmni Group.",
   "seo_desc_www-about-facts": "Jede Zahl auf dieser Seite stammt aus unseren eigenen Aufzeichnungen. Sie dürfen diese Seite zitieren.",
@@ -316,6 +316,7 @@
   "ws_ck_clear": "Meine Einstellungen löschen",
   "ws_ck_clear_keeps": "Ihre Anmeldung, nicht gesendete Eingaben und Einträge, die auf das Senden warten, bleiben.",
   "ws_ck_cleared": "Auf diesem Gerät gelöschte Einstellungen: {n}.",
+  "ws_ck_data_meter": "Ihre mobilen Daten in diesem Monat und Ihre Grenze",
   "ws_ck_device_key": "Ein Schlüssel, der Ihre wartenden Antworten verschließt, damit niemand sonst sie liest",
   "ws_ck_device_only": "Nur auf diesem Gerät",
   "ws_ck_draft": "Bewahrt Getipptes, das noch nicht gesendet ist",
@@ -1228,7 +1229,6 @@
   "ws_wo_title": "Geräte, die mit LynkOmni funktionieren",
   "ws_wo_used": "Genutzt von",
   "ws_year": "{price} pro Jahr",
-  "ws_yearly": "Jährlich",
-  "ws_ck_data_meter": "Ihre mobilen Daten in diesem Monat und Ihre Grenze"
+  "ws_yearly": "Jährlich"
  }
 }

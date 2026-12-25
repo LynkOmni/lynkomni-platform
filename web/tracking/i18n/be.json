@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
+ "source_sha256": "04435a257384d8ce5a9acba1bbd01aa4f7b58133b4eae51ea6d168edb5c7646b",
  "texts": {
   "th_all": "Усе",
   "th_answer": "Адказаць",
@@ -147,6 +147,12 @@
   "trk_k_expense_claim": "Справаздача пра выдаткі",
   "trk_k_financing": "Ранняя выплата",
   "trk_k_flight": "Палёт",
+  "trk_k_gate_bill": "Аплата па нумары машыны",
+  "trk_k_gate_dispute": "Памылковыя спісанні",
+  "trk_k_gate_pass": "Код для госця",
+  "trk_k_gate_permit": "Абанемент на паркоўку",
+  "trk_k_gate_tag": "Метка транспарту",
+  "trk_k_gate_topup": "Папоўніць рахунак",
   "trk_k_group_order": "Групавая замова",
   "trk_k_held_payment": "Затрыманы плацёж",
   "trk_k_home_repair": "Рамонт дома",
@@ -315,12 +321,6 @@
   "trk_waiting_provider": "Чакаем пастаўшчыка",
   "trk_why_clash": "Два заканчэнні не супадаюць",
   "trk_why_stuck": "Затрымалася",
-  "trk_why_waiting_on_customer": "Чакае кліента",
-  "trk_k_gate_bill": "Аплата па нумары машыны",
-  "trk_k_gate_dispute": "Памылковыя спісанні",
-  "trk_k_gate_pass": "Код для госця",
-  "trk_k_gate_permit": "Абанемент на паркоўку",
-  "trk_k_gate_tag": "Метка транспарту",
-  "trk_k_gate_topup": "Папоўніць рахунак"
+  "trk_why_waiting_on_customer": "Чакае кліента"
  }
 }

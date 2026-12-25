@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "חשבון",
   "active": "אַקטיוו",
@@ -325,6 +325,7 @@
   "it_profit": "פּראָפֿיט",
   "it_profit_loss": "פּראָפֿיט און פֿאַרלוסט",
   "it_projects": "פּראָיעקטן",
+  "it_property": "נכסים",
   "it_protect": "באַשיצט מײַנע זאַכן",
   "it_protection": "שוץ",
   "it_qr": "QR פֿונעם געשעפֿט",
@@ -809,7 +810,6 @@
   "write_message": "שרײַבט אַ מעלדונג",
   "wrong_code": "פֿאַלשער קאָד. פּרובירט נאָכאַמאָל.",
   "your_data_yours": "אײַערע דאַטן געהערן צו אײַך. עקספּאָרטירט זיי ווען איר ווילט.",
-  "your_phone": "אײַער טעלעפֿאָן־נומער",
-  "it_property": "נכסים"
+  "your_phone": "אײַער טעלעפֿאָן־נומער"
  }
 }

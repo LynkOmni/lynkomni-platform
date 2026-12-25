@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ckb",
  "native": "کوردی",
- "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
+ "source_sha256": "04435a257384d8ce5a9acba1bbd01aa4f7b58133b4eae51ea6d168edb5c7646b",
  "texts": {
   "th_all": "هەموو",
   "th_answer": "وەڵام بدەرەوە",
@@ -147,6 +147,12 @@
   "trk_k_expense_claim": "داواکاری خەرجی",
   "trk_k_financing": "زووتر پارە وەربگرە",
   "trk_k_flight": "گەشت",
+  "trk_k_gate_bill": "بە ژمارەی ئۆتۆمبێل پارە بدە",
+  "trk_k_gate_dispute": "پارەی هەڵە",
+  "trk_k_gate_pass": "کۆد بۆ میوان",
+  "trk_k_gate_permit": "ئابوونەی پارکینگ",
+  "trk_k_gate_tag": "تاگی ئۆتۆمبێل",
+  "trk_k_gate_topup": "پارە بخە سەر هەژمار",
   "trk_k_group_order": "داواکاری بەکۆمەڵ",
   "trk_k_held_payment": "پارەدانی ڕاگیراو",
   "trk_k_home_repair": "چاککردنەوە لە ماڵ",
@@ -315,12 +321,6 @@
   "trk_waiting_provider": "چاوەڕێی دابینکەر",
   "trk_why_clash": "دوو کۆتایی یەک ناگرنەوە",
   "trk_why_stuck": "گیراوە",
-  "trk_why_waiting_on_customer": "چاوەڕوانی کڕیار",
-  "trk_k_gate_bill": "بە ژمارەی ئۆتۆمبێل پارە بدە",
-  "trk_k_gate_dispute": "پارەی هەڵە",
-  "trk_k_gate_pass": "کۆد بۆ میوان",
-  "trk_k_gate_permit": "ئابوونەی پارکینگ",
-  "trk_k_gate_tag": "تاگی ئۆتۆمبێل",
-  "trk_k_gate_topup": "پارە بخە سەر هەژمار"
+  "trk_why_waiting_on_customer": "چاوەڕوانی کڕیار"
  }
 }

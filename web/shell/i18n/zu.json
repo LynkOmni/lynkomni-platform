@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zu",
  "native": "isiZulu",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "I-akhawunti",
   "action_add": "Engeza eyokuqala",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "Kulinde ukuthunyelwa",
   "weak_link": "Ukuxhumana okubuthakathaka",
   "weak_note": "Ukuxhumana okubuthakathaka: idivayisi ithumela uma ikwazi. Ukuthengisa kuza kuqala.",
+  "who_checked": "Ubunikazi buhloliwe",
+  "who_from": "Umthumeli",
+  "who_was": "Igama langaphambilini: {name}",
   "why_override": "Ukhethe lokhu kubukeka kule divayisi. Khetha Okuzenzakalelayo ukuze ubuyele emuva.",
   "why_registered": "Yile ndlela le divayisi ebhaliswe ngayo ebhizinisini.",
   "why_reported": "Kukhethwe ngokwalokho okushiwo yidivayisi: isikrini sayo nendlela oyisebenzisa ngayo.",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "Igama lebhizinisi lakho",
   "your_handle_partner": "Igama lakho lozakwethu",
   "your_handle_shop": "Igama lesitolo sakho",
-  "your_handle_user": "Igama lakho lomsebenzisi",
-  "who_checked": "Ubunikazi buhloliwe",
-  "who_from": "Umthumeli",
-  "who_was": "Igama langaphambilini: {name}"
+  "your_handle_user": "Igama lakho lomsebenzisi"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
+ "source_sha256": "04435a257384d8ce5a9acba1bbd01aa4f7b58133b4eae51ea6d168edb5c7646b",
  "texts": {
   "th_all": "Duka",
   "th_answer": "Amsa",
@@ -147,6 +147,12 @@
   "trk_k_expense_claim": "Neman maida kuɗi",
   "trk_k_financing": "Samun kuɗi da wuri",
   "trk_k_flight": "Tashi",
+  "trk_k_gate_bill": "Biya da lambar mota",
+  "trk_k_gate_dispute": "Caji marasa daidai",
+  "trk_k_gate_pass": "Lamba don baƙo",
+  "trk_k_gate_permit": "Izinin ajiye mota",
+  "trk_k_gate_tag": "Alamar mota",
+  "trk_k_gate_topup": "Ƙara kuɗi a asusu",
   "trk_k_group_order": "Odar rukuni",
   "trk_k_held_payment": "Biyan da aka riƙe",
   "trk_k_home_repair": "Gyara a gida",
@@ -315,12 +321,6 @@
   "trk_waiting_provider": "Ana jiran mai bayarwa",
   "trk_why_clash": "Ƙarewa biyu sun saɓa",
   "trk_why_stuck": "Ya makale",
-  "trk_why_waiting_on_customer": "Ana jiran abokin ciniki",
-  "trk_k_gate_bill": "Biya da lambar mota",
-  "trk_k_gate_dispute": "Caji marasa daidai",
-  "trk_k_gate_pass": "Lamba don baƙo",
-  "trk_k_gate_permit": "Izinin ajiye mota",
-  "trk_k_gate_tag": "Alamar mota",
-  "trk_k_gate_topup": "Ƙara kuɗi a asusu"
+  "trk_why_waiting_on_customer": "Ana jiran abokin ciniki"
  }
 }

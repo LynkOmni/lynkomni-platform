@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "it",
  "native": "Italiano",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "Account",
   "action_add": "Aggiungi il primo",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "In attesa di invio",
   "weak_link": "Connessione debole",
   "weak_note": "Connessione debole: il dispositivo invia quando può. Prima le vendite.",
+  "who_checked": "Identità verificata",
+  "who_from": "Da parte di",
+  "who_was": "Prima si chiamava {name}",
   "why_override": "Ha scelto questa vista per questo dispositivo. Scelga Automatica per tornare indietro.",
   "why_registered": "È così che questo dispositivo è stato registrato per l'attività.",
   "why_reported": "Scelta in base a ciò che il dispositivo comunica: il suo schermo e come lo usa.",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "L'handle della sua attività",
   "your_handle_partner": "Il suo handle da partner",
   "your_handle_shop": "L'handle del suo negozio",
-  "your_handle_user": "Il suo nome utente",
-  "who_checked": "Identità verificata",
-  "who_from": "Da parte di",
-  "who_was": "Prima si chiamava {name}"
+  "your_handle_user": "Il suo nome utente"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
+ "source_sha256": "04435a257384d8ce5a9acba1bbd01aa4f7b58133b4eae51ea6d168edb5c7646b",
  "texts": {
   "th_all": "Tất cả",
   "th_answer": "Trả lời",
@@ -147,6 +147,12 @@
   "trk_k_expense_claim": "Yêu cầu hoàn chi phí",
   "trk_k_financing": "Nhận tiền sớm",
   "trk_k_flight": "Chuyến bay",
+  "trk_k_gate_bill": "Trả theo biển số",
+  "trk_k_gate_dispute": "Khoản phí sai",
+  "trk_k_gate_pass": "Mã cho khách",
+  "trk_k_gate_permit": "Vé đỗ xe dài hạn",
+  "trk_k_gate_tag": "Thẻ xe",
+  "trk_k_gate_topup": "Nạp tiền tài khoản",
   "trk_k_group_order": "Đơn hàng nhóm",
   "trk_k_held_payment": "Khoản thanh toán bị giữ",
   "trk_k_home_repair": "Sửa chữa tại nhà",
@@ -315,12 +321,6 @@
   "trk_waiting_provider": "Đang chờ nhà cung cấp",
   "trk_why_clash": "Hai kết thúc mâu thuẫn",
   "trk_why_stuck": "Bị kẹt",
-  "trk_why_waiting_on_customer": "Đang chờ khách",
-  "trk_k_gate_bill": "Trả theo biển số",
-  "trk_k_gate_dispute": "Khoản phí sai",
-  "trk_k_gate_pass": "Mã cho khách",
-  "trk_k_gate_permit": "Vé đỗ xe dài hạn",
-  "trk_k_gate_tag": "Thẻ xe",
-  "trk_k_gate_topup": "Nạp tiền tài khoản"
+  "trk_why_waiting_on_customer": "Đang chờ khách"
  }
 }

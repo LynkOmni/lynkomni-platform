@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "账户",
   "active": "使用中",
@@ -325,6 +325,7 @@
   "it_profit": "利润",
   "it_profit_loss": "损益",
   "it_projects": "项目",
+  "it_property": "房产",
   "it_protect": "保护我的物品",
   "it_protection": "保障",
   "it_qr": "店铺QR 码",
@@ -809,7 +810,6 @@
   "write_message": "写消息",
   "wrong_code": "验证码错误，请重试。",
   "your_data_yours": "你的数据属于你，随时可以导出。",
-  "your_phone": "您的手机号码",
-  "it_property": "房产"
+  "your_phone": "您的手机号码"
  }
 }

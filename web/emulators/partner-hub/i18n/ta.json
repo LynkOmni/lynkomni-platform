@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "7d1370e80954f0c03d8ac98c0637cb1dee51d95673345fc0a49ba1495dfc27a0",
+ "source_sha256": "79abcc6110775e788cd9deb4cb6ca9a9c8de9b1c76da3bb50e4806a1a87d5f85",
  "texts": {
   "hub_act_add_keys": "சாவிகள் சேர்க்கப்பட்டன",
   "hub_act_add_provider": "வழங்குநர் சேர்க்கப்பட்டார்",
@@ -148,6 +148,7 @@
   "hub_service": "சேவை",
   "hub_services": "சேவைகள்",
   "hub_signup": "பதிவு",
+  "hub_slot_ad_platforms": "விளம்பர தளங்கள்",
   "hub_slot_ads_network": "விளம்பரத் தேவையும் அளவீடும்",
   "hub_slot_age_id_check": "வயதுச் சோதனைக் கூட்டாளர்",
   "hub_slot_agent_partner_gateways": "முகவர் கூட்டாளர்கள்",
@@ -309,7 +310,6 @@
   "role_legal_reviewer": "வழக்கறிஞர்",
   "role_partner_manager": "கூட்டாளர் மேலாளர்",
   "role_security_reviewer": "பாதுகாப்பு மதிப்பாய்வாளர்",
-  "role_support": "உதவி",
-  "hub_slot_ad_platforms": "விளம்பர தளங்கள்"
+  "role_support": "உதவி"
  }
 }

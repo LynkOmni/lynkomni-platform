@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
+ "source_sha256": "04435a257384d8ce5a9acba1bbd01aa4f7b58133b4eae51ea6d168edb5c7646b",
  "texts": {
   "th_all": "Zote",
   "th_answer": "Jibu",
@@ -147,6 +147,12 @@
   "trk_k_expense_claim": "Dai la gharama",
   "trk_k_financing": "Lipwa mapema",
   "trk_k_flight": "Safari",
+  "trk_k_gate_bill": "Lipa kwa namba ya gari",
+  "trk_k_gate_dispute": "Malipo yasiyo sahihi",
+  "trk_k_gate_pass": "Msimbo wa mgeni",
+  "trk_k_gate_permit": "Kibali cha maegesho",
+  "trk_k_gate_tag": "Lebo ya gari",
+  "trk_k_gate_topup": "Ongeza salio kwenye akaunti",
   "trk_k_group_order": "Oda ya kikundi",
   "trk_k_held_payment": "Malipo yaliyozuiliwa",
   "trk_k_home_repair": "Matengenezo nyumbani",
@@ -315,12 +321,6 @@
   "trk_waiting_provider": "Inasubiri mtoa huduma",
   "trk_why_clash": "Miisho miwili haikubaliani",
   "trk_why_stuck": "Kimekwama",
-  "trk_why_waiting_on_customer": "Kinamsubiri mteja",
-  "trk_k_gate_bill": "Lipa kwa namba ya gari",
-  "trk_k_gate_dispute": "Malipo yasiyo sahihi",
-  "trk_k_gate_pass": "Msimbo wa mgeni",
-  "trk_k_gate_permit": "Kibali cha maegesho",
-  "trk_k_gate_tag": "Lebo ya gari",
-  "trk_k_gate_topup": "Ongeza salio kwenye akaunti"
+  "trk_why_waiting_on_customer": "Kinamsubiri mteja"
  }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "계정",
   "action_add": "첫 항목 추가",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "전송 대기 중",
   "weak_link": "연결이 약함",
   "weak_note": "연결이 약함: 기기가 가능할 때 전송합니다. 판매가 먼저입니다.",
+  "who_checked": "신원 확인됨",
+  "who_from": "보낸 사람",
+  "who_was": "이전 이름: {name}",
   "why_override": "이 기기에 이 보기를 직접 선택했습니다. 되돌리려면 자동을 선택하세요.",
   "why_registered": "이 기기는 비즈니스에 이렇게 등록되었습니다.",
   "why_reported": "기기가 알려 준 정보(화면과 사용 방식)에 따라 선택되었습니다.",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "내 비즈니스 핸들",
   "your_handle_partner": "내 파트너 핸들",
   "your_handle_shop": "내 가게 핸들",
-  "your_handle_user": "내 사용자 이름",
-  "who_checked": "신원 확인됨",
-  "who_from": "보낸 사람",
-  "who_was": "이전 이름: {name}"
+  "your_handle_user": "내 사용자 이름"
  }
 }

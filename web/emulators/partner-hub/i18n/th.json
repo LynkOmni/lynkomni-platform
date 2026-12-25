@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "th",
  "native": "ไทย",
- "source_sha256": "7d1370e80954f0c03d8ac98c0637cb1dee51d95673345fc0a49ba1495dfc27a0",
+ "source_sha256": "79abcc6110775e788cd9deb4cb6ca9a9c8de9b1c76da3bb50e4806a1a87d5f85",
  "texts": {
   "hub_act_add_keys": "เพิ่มกุญแจแล้ว",
   "hub_act_add_provider": "เพิ่มผู้ให้บริการแล้ว",
@@ -148,6 +148,7 @@
   "hub_service": "บริการ",
   "hub_services": "บริการทั้งหมด",
   "hub_signup": "สมัคร",
+  "hub_slot_ad_platforms": "แพลตฟอร์มโฆษณา",
   "hub_slot_ads_network": "ความต้องการโฆษณาและการวัดผล",
   "hub_slot_age_id_check": "พันธมิตรตรวจอายุ",
   "hub_slot_agent_partner_gateways": "พันธมิตรตัวแทน",
@@ -309,7 +310,6 @@
   "role_legal_reviewer": "ทนายความ",
   "role_partner_manager": "ผู้จัดการพันธมิตร",
   "role_security_reviewer": "ผู้ตรวจสอบความปลอดภัย",
-  "role_support": "ฝ่ายช่วยเหลือ",
-  "hub_slot_ad_platforms": "แพลตฟอร์มโฆษณา"
+  "role_support": "ฝ่ายช่วยเหลือ"
  }
 }

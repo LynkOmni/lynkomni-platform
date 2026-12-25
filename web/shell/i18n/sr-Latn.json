@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "Nalog",
   "action_add": "Dodaj prvi",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "Čeka slanje",
   "weak_link": "Slaba veza",
   "weak_note": "Slaba veza: uređaj šalje kada može. Prodaja ide prva.",
+  "who_checked": "Identitet je proveren",
+  "who_from": "Od",
+  "who_was": "Ranije ime: {name}",
   "why_override": "Izabrali ste ovaj prikaz za ovaj uređaj. Izaberite Automatski za povratak.",
   "why_registered": "Ovako je ovaj uređaj registrovan na firmu.",
   "why_reported": "Izabrano prema onome što ovaj uređaj javlja: ekran i način na koji ga koristite.",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "Identifikator vaše firme",
   "your_handle_partner": "Vaš partnerski identifikator",
   "your_handle_shop": "Identifikator vaše prodavnice",
-  "your_handle_user": "Vaše korisničko ime",
-  "who_checked": "Identitet je proveren",
-  "who_from": "Od",
-  "who_was": "Ranije ime: {name}"
+  "your_handle_user": "Vaše korisničko ime"
  }
 }

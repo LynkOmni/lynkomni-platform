@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
+ "source_sha256": "04435a257384d8ce5a9acba1bbd01aa4f7b58133b4eae51ea6d168edb5c7646b",
  "texts": {
   "th_all": "Todas",
   "th_answer": "Responder",
@@ -147,6 +147,12 @@
   "trk_k_expense_claim": "Pedido de reembolso",
   "trk_k_financing": "Receber antes",
   "trk_k_flight": "Voo",
+  "trk_k_gate_bill": "Pagar com a placa",
+  "trk_k_gate_dispute": "Cobranças erradas",
+  "trk_k_gate_pass": "Código para um visitante",
+  "trk_k_gate_permit": "Permissão mensal",
+  "trk_k_gate_tag": "Etiqueta do veículo",
+  "trk_k_gate_topup": "Recarregar uma conta",
   "trk_k_group_order": "Compra em grupo",
   "trk_k_held_payment": "Pagamento retido",
   "trk_k_home_repair": "Reparação em casa",
@@ -315,12 +321,6 @@
   "trk_waiting_provider": "Aguardando o fornecedor",
   "trk_why_clash": "Dois finais não batem",
   "trk_why_stuck": "Parado",
-  "trk_why_waiting_on_customer": "Aguardando o cliente",
-  "trk_k_gate_bill": "Pagar com a placa",
-  "trk_k_gate_dispute": "Cobranças erradas",
-  "trk_k_gate_pass": "Código para um visitante",
-  "trk_k_gate_permit": "Permissão mensal",
-  "trk_k_gate_tag": "Etiqueta do veículo",
-  "trk_k_gate_topup": "Recarregar uma conta"
+  "trk_why_waiting_on_customer": "Aguardando o cliente"
  }
 }

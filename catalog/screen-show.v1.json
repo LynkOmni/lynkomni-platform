@@ -1,7 +1,7 @@
 {
  "version": 1,
  "agreed": "2026-12-25 (build section 13; LynkQueue's gap digital_signage)",
- "rule": "A business shows its own news and offers on its calling screen and its order board between calls. A call always comes first: while one is fresh, nothing else is shown. The numbers never leave the screen for a message. What staff write waits for the owner or a manager. An offer always has a last day and leaves the screens by itself. The messages stay on the screen without internet. Adverts of other businesses never come in here: they go only through catalog/ads.v1.json (place dscreen_signage).",
+ "rule": "A business shows its own news and offers on its calling screen and its order board between calls. A call always comes first: while one is fresh, nothing else is shown. The numbers never leave the screen for a message. What staff write waits for the owner or a manager. An offer always has a last day and leaves the screens by itself. The messages stay on the screen without internet. Ads of other businesses never come in here: they go only through catalog/ads.v1.json (place dscreen_signage).",
  "kinds": ["news", "offer"],
  "needs_last_day": ["offer"],
  "approvers": ["owner", "manager"],

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ro",
  "native": "Română",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "Cont",
   "action_add": "Adăugați primul",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "Așteaptă trimiterea",
   "weak_link": "Conexiune slabă",
   "weak_note": "Conexiune slabă: dispozitivul trimite când poate. Vânzările au prioritate.",
+  "who_checked": "Identitate verificată",
+  "who_from": "De la",
+  "who_was": "Numele de dinainte: {name}",
   "why_override": "Ați ales această vizualizare pentru acest dispozitiv. Alegeți Automat ca să reveniți.",
   "why_registered": "Așa a fost înregistrat acest dispozitiv la firmă.",
   "why_reported": "Ales după ce raportează acest dispozitiv: ecranul și modul în care îl folosiți.",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "Identificatorul firmei",
   "your_handle_partner": "Identificatorul partenerului",
   "your_handle_shop": "Identificatorul magazinului",
-  "your_handle_user": "Numele dvs. de utilizator",
-  "who_checked": "Identitate verificată",
-  "who_from": "De la",
-  "who_was": "Numele de dinainte: {name}"
+  "your_handle_user": "Numele dvs. de utilizator"
  }
 }

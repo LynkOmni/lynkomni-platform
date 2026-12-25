@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hi",
  "native": "हिन्दी",
- "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
+ "source_sha256": "04435a257384d8ce5a9acba1bbd01aa4f7b58133b4eae51ea6d168edb5c7646b",
  "texts": {
   "th_all": "सभी",
   "th_answer": "जवाब दें",
@@ -147,6 +147,12 @@
   "trk_k_expense_claim": "खर्च का दावा",
   "trk_k_financing": "जल्दी भुगतान पाएँ",
   "trk_k_flight": "उड़ान",
+  "trk_k_gate_bill": "नंबर प्लेट से चुकाएँ",
+  "trk_k_gate_dispute": "गलत शुल्क",
+  "trk_k_gate_pass": "मेहमान के लिए कोड",
+  "trk_k_gate_permit": "पार्किंग की स्थायी जगह",
+  "trk_k_gate_tag": "वाहन टैग",
+  "trk_k_gate_topup": "खाते में पैसे डालें",
   "trk_k_group_order": "समूह ऑर्डर",
   "trk_k_held_payment": "रोका गया भुगतान",
   "trk_k_home_repair": "घर पर मरम्मत",
@@ -315,12 +321,6 @@
   "trk_waiting_provider": "प्रदाता का इंतज़ार",
   "trk_why_clash": "दो अंत आपस में मेल नहीं खाते",
   "trk_why_stuck": "अटका हुआ",
-  "trk_why_waiting_on_customer": "ग्राहक की प्रतीक्षा",
-  "trk_k_gate_bill": "नंबर प्लेट से चुकाएँ",
-  "trk_k_gate_dispute": "गलत शुल्क",
-  "trk_k_gate_pass": "मेहमान के लिए कोड",
-  "trk_k_gate_permit": "पार्किंग की स्थायी जगह",
-  "trk_k_gate_tag": "वाहन टैग",
-  "trk_k_gate_topup": "खाते में पैसे डालें"
+  "trk_why_waiting_on_customer": "ग्राहक की प्रतीक्षा"
  }
 }

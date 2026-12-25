@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
+ "source_sha256": "04435a257384d8ce5a9acba1bbd01aa4f7b58133b4eae51ea6d168edb5c7646b",
  "texts": {
   "th_all": "Mea uma",
   "th_answer": "Tali",
@@ -147,6 +147,12 @@
   "trk_k_expense_claim": "Talosaga mo tupe faʻaalu",
   "trk_k_financing": "Totogi vave",
   "trk_k_flight": "Malaga",
+  "trk_k_gate_bill": "Totogi i le numera o le taʻavale",
+  "trk_k_gate_dispute": "Totogi sesē",
+  "trk_k_gate_pass": "Numera mo se asiasi",
+  "trk_k_gate_permit": "Pasi paka masani",
+  "trk_k_gate_tag": "Pine o le taʻavale",
+  "trk_k_gate_topup": "Faʻaopoopo tupe i se teugatupe",
   "trk_k_group_order": "Oka a se vaega",
   "trk_k_held_payment": "Totogi ua taofia",
   "trk_k_home_repair": "Toe faʻaleleia i le fale",
@@ -315,12 +321,6 @@
   "trk_waiting_provider": "O loʻo faʻatali le kamupani",
   "trk_why_clash": "E le tutusa iʻuga e lua",
   "trk_why_stuck": "Ua mau",
-  "trk_why_waiting_on_customer": "O loʻo faʻatali le tagata faʻatau",
-  "trk_k_gate_bill": "Totogi i le numera o le taʻavale",
-  "trk_k_gate_dispute": "Totogi sesē",
-  "trk_k_gate_pass": "Numera mo se asiasi",
-  "trk_k_gate_permit": "Pasi paka masani",
-  "trk_k_gate_tag": "Pine o le taʻavale",
-  "trk_k_gate_topup": "Faʻaopoopo tupe i se teugatupe"
+  "trk_why_waiting_on_customer": "O loʻo faʻatali le tagata faʻatau"
  }
 }

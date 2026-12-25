@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
+ "source_sha256": "04435a257384d8ce5a9acba1bbd01aa4f7b58133b4eae51ea6d168edb5c7646b",
  "texts": {
   "th_all": "سڀ",
   "th_answer": "جواب ڏيو",
@@ -147,6 +147,12 @@
   "trk_k_expense_claim": "خرچ جي دعويٰ",
   "trk_k_financing": "جلدي پئسا وٺو",
   "trk_k_flight": "اڏام",
+  "trk_k_gate_bill": "نمبر پليٽ سان ادا ڪريو",
+  "trk_k_gate_dispute": "غلط رقمون",
+  "trk_k_gate_pass": "مهمان لاءِ ڪوڊ",
+  "trk_k_gate_permit": "پارڪنگ جي مستقل جاءِ",
+  "trk_k_gate_tag": "گاڏي ٽيگ",
+  "trk_k_gate_topup": "اڪائونٽ ۾ پئسا وجهو",
   "trk_k_group_order": "گروپ آرڊر",
   "trk_k_held_payment": "روڪيل ادائيگي",
   "trk_k_home_repair": "گهر ۾ مرمت",
@@ -315,12 +321,6 @@
   "trk_waiting_provider": "فراهم ڪندڙ جو انتظار",
   "trk_why_clash": "ٻه پڄاڻيون پاڻ ۾ نٿيون ملن",
   "trk_why_stuck": "ڦاٿل",
-  "trk_why_waiting_on_customer": "گراهڪ جو انتظار",
-  "trk_k_gate_bill": "نمبر پليٽ سان ادا ڪريو",
-  "trk_k_gate_dispute": "غلط رقمون",
-  "trk_k_gate_pass": "مهمان لاءِ ڪوڊ",
-  "trk_k_gate_permit": "پارڪنگ جي مستقل جاءِ",
-  "trk_k_gate_tag": "گاڏي ٽيگ",
-  "trk_k_gate_topup": "اڪائونٽ ۾ پئسا وجهو"
+  "trk_why_waiting_on_customer": "گراهڪ جو انتظار"
  }
 }

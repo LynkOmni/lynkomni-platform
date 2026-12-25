@@ -1,7 +1,7 @@
 {
  "version": 1,
  "agreed": "2026-12-24 (build section 12, lane M2; blueprint 67.14, 79.10, 93.5 and 93.6)",
- "rule": "How a business buys an advert, from first draft to invoice. Prices live only in services/billing.py AD_PRICES; the places only in catalog/ads.v1.json. A person at LynkOmni approves every advert and every change of its words, never whoever made it. An advertiser pays only for adverts really seen, real clicks and confirmed sales, never more than its budget for the day or in all. Invalid traffic is taken off before the invoice, or paid back with a credit note after it. An issued invoice never changes.",
+ "rule": "How a business buys an ad, from first draft to invoice. Prices live only in services/billing.py AD_PRICES; the places only in catalog/ads.v1.json. A person at LynkOmni approves every ad and every change of its words, never whoever made it. An advertiser pays only for ads really seen, real clicks and confirmed sales, never more than its budget for the day or in all. Invalid traffic is taken off before the invoice, or paid back with a credit note after it. An issued invoice never changes.",
  "streams": {
   "places": {"how": ["cpm"], "places": ["discover_listing", "shop_search_sponsored", "rider_between_trips", "station_listing", "essential_offer"]},
   "receipts": {"how": ["cpm"], "places": ["receipt_footer", "parking_receipt_footer"]},
@@ -20,13 +20,13 @@
  "words": {"max": 90, "promises": ["guaranteed", "risk free", "risk-free", "100%", "no risk", "miracle"], "min_shout": 5, "phone_digits": 8},
  "days": {"longest": 365, "month": 30},
  "look": {"hours": 24, "outcomes": ["approved", "change", "refused"], "needs_rule": ["change", "refused"]},
- "pacing": {"ahead_minutes": 120, "low_pct": 80, "rule": "The day's budget opens evenly through the day, two hours ahead, so an advert does not spend it all in the morning."},
+ "pacing": {"ahead_minutes": 120, "low_pct": 80, "rule": "The day's budget opens evenly through the day, two hours ahead, so an ad does not spend it all in the morning."},
  "invalid": {"burst": 5, "burst_minutes": 10, "shop_clicks": 20, "shop_pct": 30, "outcomes": ["take_off", "keep"], "rule": "The signs only ask a person to look. A shop or a device is never called dishonest: the odd clicks are taken off, and nothing else happens."},
- "prepaid": {"least": 500, "step": 500, "near_pct": 20, "low_pct": 20, "idle_days": 30, "rule": "Adverts in LynkOmni's own places are paid before they show (owner, 25 December 2026). The payment partner confirms the money first; each advert then holds it in small steps, and what nobody uses goes back when a person asks. Only an advertiser with a signed agreement, up to its limit, pays by the monthly invoice. Working values, in US cents and percent."},
+ "prepaid": {"least": 500, "step": 500, "near_pct": 20, "low_pct": 20, "idle_days": 30, "rule": "Ads in LynkOmni's own places are paid before they show (owner, 25 December 2026). The payment partner confirms the money first; each ad then holds it in small steps, and what nobody uses goes back when a person asks. Only an advertiser with a signed agreement, up to its limit, pays by the monthly invoice. Working values, in US cents and percent."},
  "invoice": {"due_days": 14, "hold_days": 7, "rule": "One invoice a month for each advertiser, in US dollars. New showings wait when an invoice is hold_days past its due day, and start again once it is paid."},
  "media": {
   "agreed": "2026-12-25 (owner: photos, videos and other display files in the correct format and dimensions, where they fit; LynkAds Studio)",
-  "rule": "An advert is words, one photo, one video, cards to swipe or a collection of the shop's own products. One file is cut for each place it fits. A video plays without sound: in an app only when tapped, on an idle shop screen by itself. Lite mode and data saving show the words only. A person looks at every file before it shows. An advert without a file keeps working as words. Sizes, lengths and counts are working values.",
+  "rule": "An ad is words, one photo, one video, cards to swipe or a collection of the shop's own products. One file is cut for each place it fits. A video plays without sound: in an app only when tapped, on an idle shop screen by itself. Lite mode and data saving show the words only. A person looks at every file before it shows. An ad without a file keeps working as words. Sizes, lengths and counts are working values.",
   "shapes": {
    "square": {"ratio": [1, 1], "best": [1080, 1080], "min": [600, 600]},
    "card": {"ratio": [4, 5], "best": [1080, 1350], "min": [600, 750]},

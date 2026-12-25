@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "7d1370e80954f0c03d8ac98c0637cb1dee51d95673345fc0a49ba1495dfc27a0",
+ "source_sha256": "79abcc6110775e788cd9deb4cb6ca9a9c8de9b1c76da3bb50e4806a1a87d5f85",
  "texts": {
   "hub_act_add_keys": "키 추가됨",
   "hub_act_add_provider": "공급자 추가됨",
@@ -148,6 +148,7 @@
   "hub_service": "서비스",
   "hub_services": "서비스 목록",
   "hub_signup": "가입",
+  "hub_slot_ad_platforms": "광고 플랫폼",
   "hub_slot_ads_network": "광고 수요 및 측정",
   "hub_slot_age_id_check": "나이 확인 파트너",
   "hub_slot_agent_partner_gateways": "대리점 파트너",
@@ -309,7 +310,6 @@
   "role_legal_reviewer": "변호사",
   "role_partner_manager": "파트너 관리자",
   "role_security_reviewer": "보안 검토자",
-  "role_support": "지원",
-  "hub_slot_ad_platforms": "광고 플랫폼"
+  "role_support": "지원"
  }
 }

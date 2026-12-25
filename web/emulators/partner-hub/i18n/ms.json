@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ms",
  "native": "Bahasa Melayu",
- "source_sha256": "7d1370e80954f0c03d8ac98c0637cb1dee51d95673345fc0a49ba1495dfc27a0",
+ "source_sha256": "79abcc6110775e788cd9deb4cb6ca9a9c8de9b1c76da3bb50e4806a1a87d5f85",
  "texts": {
   "hub_act_add_keys": "Kunci ditambah",
   "hub_act_add_provider": "Pembekal ditambah",
@@ -148,6 +148,7 @@
   "hub_service": "Perkhidmatan",
   "hub_services": "Perkhidmatan",
   "hub_signup": "Pendaftaran",
+  "hub_slot_ad_platforms": "Platform pengiklanan",
   "hub_slot_ads_network": "Permintaan dan pengukuran iklan",
   "hub_slot_age_id_check": "Rakan semakan umur",
   "hub_slot_agent_partner_gateways": "Rakan ejen",
@@ -309,7 +310,6 @@
   "role_legal_reviewer": "Peguam",
   "role_partner_manager": "Pengurus rakan",
   "role_security_reviewer": "Penyemak keselamatan",
-  "role_support": "Sokongan",
-  "hub_slot_ad_platforms": "Platform pengiklanan"
+  "role_support": "Sokongan"
  }
 }

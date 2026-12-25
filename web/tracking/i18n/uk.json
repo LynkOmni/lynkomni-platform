@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "03b9debedc7dcc3c814a3d74c5aff669cbf73257d778ac311b2c32ba8cc30119",
+ "source_sha256": "04435a257384d8ce5a9acba1bbd01aa4f7b58133b4eae51ea6d168edb5c7646b",
  "texts": {
   "th_all": "Усі",
   "th_answer": "Відповісти",
@@ -147,6 +147,12 @@
   "trk_k_expense_claim": "Авансовий звіт",
   "trk_k_financing": "Отримати гроші раніше",
   "trk_k_flight": "Політ",
+  "trk_k_gate_bill": "Оплата за номером авто",
+  "trk_k_gate_dispute": "Хибні списання",
+  "trk_k_gate_pass": "Код для гостя",
+  "trk_k_gate_permit": "Абонемент на паркування",
+  "trk_k_gate_tag": "Мітка транспорту",
+  "trk_k_gate_topup": "Поповнити рахунок",
   "trk_k_group_order": "Групове замовлення",
   "trk_k_held_payment": "Утриманий платіж",
   "trk_k_home_repair": "Ремонт удома",
@@ -315,12 +321,6 @@
   "trk_waiting_provider": "Чекаємо постачальника",
   "trk_why_clash": "Два завершення суперечать одне одному",
   "trk_why_stuck": "Застрягло",
-  "trk_why_waiting_on_customer": "Чекає на клієнта",
-  "trk_k_gate_bill": "Оплата за номером авто",
-  "trk_k_gate_dispute": "Хибні списання",
-  "trk_k_gate_pass": "Код для гостя",
-  "trk_k_gate_permit": "Абонемент на паркування",
-  "trk_k_gate_tag": "Мітка транспорту",
-  "trk_k_gate_topup": "Поповнити рахунок"
+  "trk_why_waiting_on_customer": "Чекає на клієнта"
  }
 }

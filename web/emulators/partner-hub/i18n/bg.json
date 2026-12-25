@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "7d1370e80954f0c03d8ac98c0637cb1dee51d95673345fc0a49ba1495dfc27a0",
+ "source_sha256": "79abcc6110775e788cd9deb4cb6ca9a9c8de9b1c76da3bb50e4806a1a87d5f85",
  "texts": {
   "hub_act_add_keys": "Ключовете са добавени",
   "hub_act_add_provider": "Доставчикът е добавен",
@@ -148,6 +148,7 @@
   "hub_service": "Услуга",
   "hub_services": "Услуги",
   "hub_signup": "Регистрация",
+  "hub_slot_ad_platforms": "Рекламни платформи",
   "hub_slot_ads_network": "Търсене на реклами и измерване",
   "hub_slot_age_id_check": "Партньор за проверка на възрастта",
   "hub_slot_agent_partner_gateways": "Агентски партньори",
@@ -201,6 +202,7 @@
   "hub_slot_drone_zones": "Официални зони за дронове",
   "hub_slot_e_invoice_network": "Конектор за държавни е-фактури",
   "hub_slot_edge_cdn": "Периферна мрежа за LynkEdge",
+  "hub_slot_emission_register": "Регистри за емисии на автомобили",
   "hub_slot_exchange_currency_partner": "Лицензиран валутен партньор за LynkExchange",
   "hub_slot_files_qualified_signature": "Квалифицирани подписи",
   "hub_slot_files_scanning": "Партньор за офис сканиране",
@@ -259,6 +261,7 @@
   "hub_slot_svc_transport_billers": "Събирачи за транспортни карти, пътни такси и паркиране",
   "hub_slot_tap_to_pay": "Докоснете за плащане с телефон",
   "hub_slot_tax_filing": "Подаване на данъчни декларации",
+  "hub_slot_toll_network": "Мрежи за пътни такси",
   "hub_slot_transport_data": "Данни за статуса на кораби и полети",
   "hub_slot_travel_activities_supplier": "Доставчик на занимания",
   "hub_slot_travel_cover_partner": "Партньор за туристическа застраховка",
@@ -307,9 +310,6 @@
   "role_legal_reviewer": "Адвокат",
   "role_partner_manager": "Мениджър партньори",
   "role_security_reviewer": "Проверител по сигурността",
-  "role_support": "Поддръжка",
-  "hub_slot_emission_register": "Регистри за емисии на автомобили",
-  "hub_slot_toll_network": "Мрежи за пътни такси",
-  "hub_slot_ad_platforms": "Рекламни платформи"
+  "role_support": "Поддръжка"
  }
 }

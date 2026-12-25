@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "en",
  "native": "English",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "Account",
   "active": "Active",
@@ -325,6 +325,7 @@
   "it_profit": "Profit",
   "it_profit_loss": "Profit and loss",
   "it_projects": "Projects",
+  "it_property": "Property",
   "it_protect": "Protect my things",
   "it_protection": "Protection",
   "it_qr": "Shop QR",
@@ -809,7 +810,6 @@
   "write_message": "Write a message",
   "wrong_code": "Wrong code. Try again.",
   "your_data_yours": "Your data is yours. Export it at any time.",
-  "your_phone": "Your phone number",
-  "it_property": "Property"
+  "your_phone": "Your phone number"
  }
 }

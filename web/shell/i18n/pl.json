@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "Konto",
   "action_add": "Dodaj pierwszy",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "Czeka na wysłanie",
   "weak_link": "Słabe połączenie",
   "weak_note": "Słabe połączenie: urządzenie wysyła, gdy może. Sprzedaż idzie pierwsza.",
+  "who_checked": "Tożsamość sprawdzona",
+  "who_from": "Od",
+  "who_was": "Wcześniej: {name}",
   "why_override": "Ten widok wybrano ręcznie dla tego urządzenia. Wybierz Automatyczny, aby wrócić.",
   "why_registered": "Tak to urządzenie zostało zarejestrowane w firmie.",
   "why_reported": "Wybrany na podstawie informacji z urządzenia: ekranu i sposobu używania.",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "Nazwa Twojej firmy",
   "your_handle_partner": "Twoja nazwa partnera",
   "your_handle_shop": "Nazwa Twojego sklepu",
-  "your_handle_user": "Twoja nazwa użytkownika",
-  "who_checked": "Tożsamość sprawdzona",
-  "who_from": "Od",
-  "who_was": "Wcześniej: {name}"
+  "your_handle_user": "Twoja nazwa użytkownika"
  }
 }

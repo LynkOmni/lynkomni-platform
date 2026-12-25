@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "Account",
   "action_add": "Idagdag ang una",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "Naghihintay na maipadala",
   "weak_link": "Mahinang koneksyon",
   "weak_note": "Mahinang koneksyon: nagpapadala ang device kapag kaya. Benta ang inuuna.",
+  "who_checked": "Nasuri ang pagkakakilanlan",
+  "who_from": "Mula kay",
+  "who_was": "Dating {name}",
   "why_override": "Ikaw ang pumili ng view na ito para sa device na ito. Piliin ang Awtomatiko para bumalik.",
   "why_registered": "Ganito nairehistro ang device na ito sa negosyo.",
   "why_reported": "Pinili batay sa iniuulat ng device: ang screen nito at kung paano mo ito ginagamit.",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "Ang handle ng negosyo mo",
   "your_handle_partner": "Ang partner handle mo",
   "your_handle_shop": "Ang handle ng tindahan mo",
-  "your_handle_user": "Ang username mo",
-  "who_checked": "Nasuri ang pagkakakilanlan",
-  "who_from": "Mula kay",
-  "who_was": "Dating {name}"
+  "your_handle_user": "Ang username mo"
  }
 }

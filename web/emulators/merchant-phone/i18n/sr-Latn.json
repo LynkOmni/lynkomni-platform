@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sr-Latn",
  "native": "Srpski (latinica)",
- "source_sha256": "9b1554c19f1217abd74cbcb5e889f7e118cc673fc81d104b843e4a345bda6198",
+ "source_sha256": "7b784f6c39df1af7f8defb82faa96922c4e892af51c1f8021357aa5e381bc572",
  "texts": {
   "account": "Nalog",
   "active": "Aktivno",
@@ -325,6 +325,7 @@
   "it_profit": "Dobit",
   "it_profit_loss": "Bilans uspeha",
   "it_projects": "Projekti",
+  "it_property": "Nekretnine",
   "it_protect": "Zaštiti moje stvari",
   "it_protection": "Zaštita",
   "it_qr": "QR kod prodavnice",
@@ -809,7 +810,6 @@
   "write_message": "Napišite poruku",
   "wrong_code": "Pogrešan kod. Pokušajte ponovo.",
   "your_data_yours": "Vaši podaci su vaši. Izvezite ih bilo kada.",
-  "your_phone": "Vaš broj telefona",
-  "it_property": "Nekretnine"
+  "your_phone": "Vaš broj telefona"
  }
 }

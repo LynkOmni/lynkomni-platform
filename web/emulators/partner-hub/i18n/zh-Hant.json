@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "7d1370e80954f0c03d8ac98c0637cb1dee51d95673345fc0a49ba1495dfc27a0",
+ "source_sha256": "79abcc6110775e788cd9deb4cb6ca9a9c8de9b1c76da3bb50e4806a1a87d5f85",
  "texts": {
   "hub_act_add_keys": "已新增金鑰",
   "hub_act_add_provider": "已新增服務商",
@@ -148,6 +148,7 @@
   "hub_service": "服務",
   "hub_services": "全部服務",
   "hub_signup": "註冊",
+  "hub_slot_ad_platforms": "廣告平台",
   "hub_slot_ads_network": "廣告需求與衡量",
   "hub_slot_age_id_check": "年齡核驗合作夥伴",
   "hub_slot_agent_partner_gateways": "代理合作夥伴",
@@ -309,7 +310,6 @@
   "role_legal_reviewer": "律師",
   "role_partner_manager": "合作夥伴經理",
   "role_security_reviewer": "安全審查員",
-  "role_support": "支援",
-  "hub_slot_ad_platforms": "廣告平台"
+  "role_support": "支援"
  }
 }

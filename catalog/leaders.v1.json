@@ -5518,8 +5518,8 @@
     },
     {
      "id": "adverts_out",
-     "leader": "Adverts sent to property sites",
-     "lynkomni": "One advert for each home, sent to outside sites through partners, live only when the site says so, and taken down everywhere when the home is let",
+     "leader": "Ads sent to property sites",
+     "lynkomni": "One ad for each home, sent to outside sites through partners, live only when the site says so, and taken down everywhere when the home is let",
      "built": true,
      "where": "ts/src/propertylinks.ts and ts/src/propertyjoin.ts"
     },

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "アカウント",
   "action_add": "最初の 1 件を追加",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "送信待ち",
   "weak_link": "接続が弱い",
   "weak_note": "接続が弱いため、端末は可能になり次第送信します。販売が優先です。",
+  "who_checked": "本人確認済み",
+  "who_from": "贈り主",
+  "who_was": "以前の名前：{name}",
   "why_override": "このデバイス用にこの表示を選択しました。元に戻すには「自動」を選んでください。",
   "why_registered": "このデバイスはこの形でビジネスに登録されています。",
   "why_reported": "デバイスが伝える情報（画面と使い方）から選ばれました。",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "あなたのビジネスのハンドル",
   "your_handle_partner": "あなたのパートナーハンドル",
   "your_handle_shop": "あなたのショップのハンドル",
-  "your_handle_user": "あなたのユーザー名",
-  "who_checked": "本人確認済み",
-  "who_from": "贈り主",
-  "who_was": "以前の名前：{name}"
+  "your_handle_user": "あなたのユーザー名"
  }
 }

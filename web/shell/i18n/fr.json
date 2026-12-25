@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "3dc11c9391bfd538bf209ece6a38b4229d05ccf5bebf465f43ec338c7970b22f",
+ "source_sha256": "b314abf96b8f198ccba4644ce0165433d48b0281011b8ffa5ebc2290673f5818",
  "texts": {
   "account_menu": "Compte",
   "action_add": "Ajouter le premier",
@@ -1578,6 +1578,9 @@
   "waiting_send_label": "En attente d'envoi",
   "weak_link": "Connexion faible",
   "weak_note": "Connexion faible : l'appareil envoie quand il peut. Les ventes passent en premier.",
+  "who_checked": "Identité vérifiée",
+  "who_from": "De la part de",
+  "who_was": "Ancien nom : {name}",
   "why_override": "Vous avez choisi cet affichage pour cet appareil. Choisissez Automatique pour revenir.",
   "why_registered": "C'est ainsi que cet appareil a été enregistré pour l'entreprise.",
   "why_reported": "Choisi d'après ce que l'appareil indique : son écran et votre façon de l'utiliser.",
@@ -1590,9 +1593,6 @@
   "your_handle_business": "L'identifiant de votre entreprise",
   "your_handle_partner": "Votre identifiant de partenaire",
   "your_handle_shop": "L'identifiant de votre boutique",
-  "your_handle_user": "Votre nom d'utilisateur",
-  "who_checked": "Identité vérifiée",
-  "who_from": "De la part de",
-  "who_was": "Ancien nom : {name}"
+  "your_handle_user": "Votre nom d'utilisateur"
  }
 }

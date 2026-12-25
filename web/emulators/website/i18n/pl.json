@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pl",
  "native": "Polski",
- "source_sha256": "052480e3402141f2973edf2b4abfb448508d9b73879cf17c1653131edda7bae2",
+ "source_sha256": "7a839a33c7b21614678284f849b0741795c8f0ec75c347dfd462bc0cefa49f40",
  "texts": {
   "seo_desc_www-about": "LynkOmni pomaga prowadzić firmę, finanse i życie, wszystko w jednej aplikacji, online lub offline. Tworzone przez CruxOmni Group.",
   "seo_desc_www-about-facts": "Każda liczba na tej stronie pochodzi z naszych własnych zapisów. Możesz cytować tę stronę.",
@@ -316,6 +316,7 @@
   "ws_ck_clear": "Wyczyść moje ustawienia",
   "ws_ck_clear_keeps": "Zalogowanie, niewysłany tekst i wpisy czekające na wysłanie zostają.",
   "ws_ck_cleared": "Ustawienia wyczyszczone na tym urządzeniu: {n}.",
+  "ws_ck_data_meter": "Twoje dane komórkowe w tym miesiącu i Twój limit",
   "ws_ck_device_key": "Klucz, który zamyka Twoje oczekujące odpowiedzi, aby nikt inny ich nie przeczytał",
   "ws_ck_device_only": "Tylko na tym urządzeniu",
   "ws_ck_draft": "Przechowuje to, co wpisano i jeszcze nie wysłano",
@@ -1228,7 +1229,6 @@
   "ws_wo_title": "Sprzęt, który działa z LynkOmni",
   "ws_wo_used": "Używane przez",
   "ws_year": "{price} rocznie",
-  "ws_yearly": "Rocznie",
-  "ws_ck_data_meter": "Twoje dane komórkowe w tym miesiącu i Twój limit"
+  "ws_yearly": "Rocznie"
  }
 }
