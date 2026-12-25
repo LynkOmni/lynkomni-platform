@@ -314,8 +314,8 @@
   "motion-crew-phone": {
    "first_tap": "[data-act=\"pin:1\"]",
    "root": "#screen",
-   "file_kb": 1980,
-   "file_kb_reason": "Raised from 1950 to 1980 KB on 25 December 2026 (LIVE ALERTS): the one alert part, its rules and its 29 words in all 51 language packs (about 25 KB); a real app downloads one language at a time. First-screen and tap budgets are unchanged. Before: Set on 23 December 2026 (build section 7B, lane M4): the LynkMotion Sea crew phone is a staff phone like the driver phone, with the same shared parts and words in all 51 language packs, plus the sea and location engines; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
+   "file_kb": 1995,
+   "file_kb_reason": "Raised from 1980 to 1995 KB on 25 December 2026 (MED, build section 9C): the shared on-screen keyboard now keeps the device's case still while the keys are open, which put this page 0.6 KB over; first-screen and tap budgets are unchanged. Before: Raised from 1950 to 1980 KB on 25 December 2026 (LIVE ALERTS): the one alert part, its rules and its 29 words in all 51 language packs (about 25 KB); a real app downloads one language at a time. First-screen and tap budgets are unchanged. Before: Set on 23 December 2026 (build section 7B, lane M4): the LynkMotion Sea crew phone is a staff phone like the driver phone, with the same shared parts and words in all 51 language packs, plus the sea and location engines; a real app downloads one language at a time. First-screen and tap budgets are the shared ones."
   },
   "motion-bridge": {
    "first_tap": "[data-act=\"pin:1\"]",
