@@ -1342,6 +1342,15 @@
     "version"
    ],
    "note": "A version of a business's own app went live, after it was tried and approved by someone who did not make it."
+  },
+  "ProviderPurchaseMoved": {
+   "written_by": "cloud",
+   "payload": [
+    "state",
+    "purchase_id",
+    "service"
+   ],
+   "note": "Pay a provider: a purchase took a step. Never the number, meter or account, the provider's answer or an amount."
   }
  }
 }
