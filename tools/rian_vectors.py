@@ -56,19 +56,43 @@ JOBS = [
      [PLAN1, '{"facts":[{"name":"alquiler","value":"90.000","passage":1},{"name":"subida, por ciento","value":"10","passage":1}]}', '{"sum":"2 * F1 + 2 * F1 * 1.1"}', '{"sum":"2 * F1 + 2 * F1 * (1 + F2%) = 378.000"}', '{"sum":"2 × F1 + 2 × F1 × 1.10"}', '{"sum":"4 * F1"}']),
     ("How many RWF does the customer pay?", [{"name": "Rates", "text": "Botswana pula: buying 98 RWF, selling 106 RWF."}, {"name": "Counter", "text": "The customer wants 2,000 pula. A card costs 1 percent on top."}], "business_computer", None,
      [PLAN1, '{"facts":[{"name":"buying","value":"98","passage":1},{"name":"selling","value":"106","passage":1},{"name":"pula","value":"2,000","passage":2},{"name":"card, percent","value":"1","passage":2}]}'] + ['{"gives":"RWF","gets":"pula"}'] * 2 + ['{"sum":"2,000 * F2 * 1.01"}', '{"sum":"F3 * 106 * (1 + F4 / 100)"}', '{"sum":"F3 * F2 + F3 * F2 * 0.01"}', '{"sum":"F3 * F1 * 1.01"}']),
+    *(("What did the stall gain?", [{"name": "Note", "text": "The stall bought 50 umbrellas at 2,600 RWF each. 6 were broken. The other 44 were sold at 4,000 RWF each."}], "business_computer", None,
+       [PLAN1, '{"facts":[{"name":"bought","value":"50","passage":1},{"name":"cost of one","value":"2,600","passage":1},{"name":"broken","value":"6","passage":1},{"name":"sold","value":"44","passage":1},{"name":"price of one","value":"4,000","passage":1}]}', '{"sum":"(F5 - F2) * (F1 - F3)"}', '{"sum":"F4 * (F5 - F2)"}', '{"sum":"(F5 - F2) * F4"}'] + rest)
+      for rest in (['@{"why":"50 were paid for","sum":"F4 * F5 - F1 * F2"}'], ['@{"sum":"F4 * (F5 - F2)"}'], ["@nonsense", '@{"sum":"44 * (4000 - 2600)"}'], ["@nonsense", "@nonsense"], ['@{"sum":"","missing":"the rent"}'])),
+    *(("How many RWF for 30,000 yen?", [{"name": "Rates", "text": "Yen: buying 8 RWF, selling 9.5 RWF."}], "business_computer", None,
+       [PLAN1, '{"facts":[{"name":"buying","value":"8","passage":1},{"name":"selling","value":"9.5","passage":1}]}', '{"gives":"30,000 yen","gets":"RWF"}', '{"gives":"money","gets":"yen"}', third] + [json.dumps({"sum": s}) for s in ss])
+      for third, ss in (('@{"gives":"money","gets":"yen"}', ("30000 * F2",) * 3), ('@{"gives":"yen","gets":"money"}', ("30000 * F2",) * 3), ('@{"gives":"money","gets":"yen"}', ("30000 * F2", "30000 * F1", "30000 * F2", "30000 * F2")), ("@{}", ("30000 * F2",) * 3))),
     ("STOP", DOCS, "lynkomni_server", "crux_100", [PLAN, READ, M]),
 ]
+
+
+def play(j, replies, each=1):
+    """The replies in turn; a reply starting with @ answers a second look (the numbers left out, or a third view of what changes hands).
+    Where none is given, the second look finds nothing new."""
+    left = list(replies)
+    while (p := R.ask_model(j)) is not None:
+        r = left[0] if left else None
+        own = isinstance(r, str) and r.startswith("@")
+        if p["kind"] in ("rest", "side_shop") and not own:
+            r = json.dumps({"sum": p["user"].split("tried this sum: ")[1].split("\n")[0]}) if p["kind"] == "rest" else "{}"
+        elif not left:
+            return
+        else:
+            left.pop(0)
+        text, ms = r if isinstance(r, tuple) else (r.removeprefix("@"), each)
+        yield p, text, ms
+        R.take(j, text, ms)
 
 
 def kept_jobs():
     """Read once: a second question on the same documents, one the kept figures answer and one that needs a new reading."""
     j = R.start("What is the margin?", DOCS, "business_computer")
-    for r in (PLAN1, READ, M, M, M): R.take(j, r)
+    list(play(j, (PLAN1, READ, M, M, M), 0))
     k, out = R.keep(j), []
     for docs, replies in ((DOCS, (PLAN1, M, M, M)), (DOCS, (PLAN1, '{"missing":"rent"}', '{"missing":"rent"}', '{"missing":"rent"}', '{"facts":[{"name":"other","value":"60","passage":3}]}', '{"sum":"F3"}', '{"sum":"F3"}', '{"sum":"F3"}')), ([dict(DOCS[0], text=DOCS[0]["text"] + "!")] + DOCS[1:], (PLAN1,))):
         n = R.start("Another question?", docs, "business_computer", kept=k)
-        for r in replies: R.take(n, r)
-        out.append({"docs": docs, "replies": replies, "job": copy.deepcopy(n), "keep": R.keep(n, k)})
+        said = [r for _, r, _ in play(n, replies, 0)]
+        out.append({"docs": docs, "replies": said, "job": copy.deepcopy(n), "keep": R.keep(n, k)})
     return {"kept": k, "next": out}
 
 
@@ -77,12 +101,8 @@ def job(question, docs, place, pack, replies):
     j = R.start(question, docs, place, pack=held)
     out = {"question": question, "docs": docs, "place": place, "pack": pack, "started": copy.deepcopy(j), "steps": []}
     if j["ok"]:
-        for r in replies:
-            text, ms = r if isinstance(r, tuple) else (r, 1)
-            out["steps"].append({"prompt": R.ask_model(j), "reply": text, "ms": ms})
-            if out["steps"][-1]["prompt"] is None:
-                out["steps"].pop(); break
-            R.take(j, text, ms)
+        for p, text, ms in play(j, replies):
+            out["steps"].append({"prompt": copy.deepcopy(p), "reply": text, "ms": ms})
         out["stop"] = question == "STOP"
         if out["stop"]:
             R.stop(j)

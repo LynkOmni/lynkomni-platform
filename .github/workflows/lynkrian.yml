@@ -10,7 +10,7 @@ concurrency: {group: "lynkrian-${{ github.ref }}", cancel-in-progress: true}
 jobs:
   crux:
     if: ${{ !github.event.repository.private }}
-    strategy: {fail-fast: false, matrix: {set: [eighth, seventh]}}
+    strategy: {fail-fast: false, matrix: {set: [ninth-1of2, ninth-2of2, eighth-1of2, eighth-2of2]}}
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     env: {MODEL_DIR: /home/runner/lynkrian}

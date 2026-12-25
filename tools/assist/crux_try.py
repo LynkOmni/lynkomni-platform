@@ -56,7 +56,11 @@ def plain_right(task, text):
 
 def main(port, name, path, only=None, second=None):
     with open(os.path.join(ROOT, "tools", "assist", "crux_tasks.v1.json"), encoding="utf-8") as f:
-        tasks = [t for t in json.load(f)["tasks"] if only in (None, t["set"])]
+        name_of, _, share = (only or "").partition("-")                          # ninth-1of2: the first half of a set, for a machine that stops early
+        tasks = [t for t in json.load(f)["tasks"] if not only or t["set"] == name_of]
+        if share:
+            k, n = map(int, share.split("of"))
+            tasks = tasks[k - 1::n]
     rows = []
     for t in tasks:
         model = first = LocalModel(int(port))
@@ -66,9 +70,9 @@ def main(port, name, path, only=None, second=None):
         said, bare = [], model
         def model(p):  # the sums and what changes hands, for whoever reads the log
             r = bare(p)
-            if p["kind"] in ("sum", "side"):
+            if p["kind"] in ("sum", "side", "side_shop", "rest"):
                 j = R._json(r)
-                said.append(f"{p['kind']}: " + (str(j.get("sum") or j.get("missing") or r[-120:]) if p["kind"] == "sum" else f"{j.get('gives')} > {j.get('gets')}"))
+                said.append(f"{p['kind']}: " + (str(j.get("sum") or j.get("missing") or r[-120:]) if p["kind"] in ("sum", "rest") else f"{j.get('gives')} > {j.get('gets')}"))
             return r
         t0 = time.time()
         R.run(job, model)

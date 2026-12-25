@@ -338,9 +338,12 @@ def ask_model(job):
         return _say("read", 0, job, passages=_show(_open(job)[job["read_to"]:job["read_to"] + D["chunk_passages"]]))
     a = next(a for a in job["asks"] if a["outcome"] is None)
     two = a["kind"] == "number" and bool(_two_prices(job, a))
-    if two and len(a.get("sides", [])) < D["sides"]:
-        n = len(a.get("sides", []))
-        return dict(_say("side", n, job, ask=a["ask"], passages=_show(_near(job, a))), careful=n > 0)
+    n = len(a.get("sides", []))
+    if two and (n < D["sides"] or n == D["sides"] and a["sides"][0] != a["sides"][1]):   # two that differ: a third one, asked from the other side of the counter
+        return dict(_say("side" if n < D["sides"] else "side_shop", n, job, ask=a["ask"], passages=_show(_near(job, a))), careful=n > 0)
+    if "rest" in a:
+        t = _best_tries(a)[0]
+        return dict(_say("rest", len(a["rest"]), job, ask=a["ask"], passages=_show(_near(job, a)), facts="\n".join(f"F{i + 1} = {f['value']} ({f['name']})" for i, f in enumerate(job["facts"])), sum=t["sum"], rest="; ".join(f"{v} ({line})" for v, line in _rest(job, a))), careful=not a["rest"])
     if a["kind"] == "number":
         facts = "\n".join(f"F{i + 1} = {f['value']} ({f['name']}, passage {f['passage']})" for i, f in enumerate(job["facts"]) if not _other_price(job, a, f)) or "(none)"
         p = _say("sum", len(a["tries"]), job, ask=a["ask"], facts=facts, passages=_show(_near(job, a)))
@@ -384,8 +387,15 @@ def take(job, reply, ms=0):
                 job["facts"] = _own_reading(job)
     else:
         a = next(a for a in job["asks"] if a["outcome"] is None)
-        if want["kind"] == "side":
+        if want["kind"] in ("side", "side_shop"):
             _side(job, a, r)
+        elif want["kind"] == "rest":
+            key = _try_sum(job, r)["key"]
+            a["rest"].append(key)
+            if key == _best_tries(a)[0]["key"]:
+                a.update(outcome="answered", why=None)
+            elif key != "bad" or len(a["rest"]) > 1:
+                a.update(outcome="unsure", why="left_out")
         else:
             t = _try_sum(job, r) if a["kind"] == "number" else _try_words(job, r)
             if "sum" in t and not set(_agreed_prices(a)) <= _used(job, [t]):
@@ -394,10 +404,13 @@ def take(job, reply, ms=0):
             _settle(a)
             if a["outcome"] == "answered" and a.get("sides") and not _right_prices(job, a):
                 a.update(outcome="unsure", why="rate_side")
+            elif a["outcome"] == "answered" and a["kind"] == "number" and _rest(job, a):
+                a.update(outcome=None, why=None, rest=[])                    # agreed, but some numbers were left out: looked at once more before it is shown
         _twice(job, a)
         if job["kept"] and a["kind"] == "number" and a["outcome"] in ("unsure", "not_in_documents"):
             job.update(kept=False, state="reading", read_to=0)              # the kept figures were not enough: read again for this question
             a.update(outcome=None, why=None, tries=[])
+            a.pop("rest", None)
     if job["calls"] >= D["calls_max"] or job["place"] == "lynkomni_server" and job["ms"] >= RIAN["selling"]["server_seconds_max"] * 1000:
         job["asks"] = job["asks"] or [{"ask": job["question"], "kind": "words", "tries": [], "outcome": None}]
         for a in job["asks"]:
@@ -591,9 +604,10 @@ def _side(job, a, r):
 
 
 def _agreed_prices(a):
-    """The prices every reply leads to, or [] while they differ or none does."""
+    """The prices the first replies both lead to, or [] when they differ or none does. Only these are told to the sum: once a third reply had to
+    decide, the sums must find the price by themselves."""
     s = a.get("sides", [])
-    return s[0] if len(s) >= D["sides"] and s[0] and all(x == s[0] for x in s) else []
+    return s[0] if len(s) >= D["sides"] and s[0] and s[0] == s[1] else []
 
 
 def _other_price(job, a, fact):
@@ -619,13 +633,39 @@ def _gain(job, a, tries):
     return all(any((value(x), value(y)) in pairs for x, y in re.findall(r"(F[0-9]+|[0-9]+(?:\.[0-9]+)?)-\(?(F[0-9]+|[0-9]+(?:\.[0-9]+)?)", re.sub(r"\s", "", t["sum"]))) for t in tries)
 
 
+def _best_tries(a):
+    """The tries behind the result that counts most."""
+    count = _score(a)[0]
+    best = max(count, key=lambda k: count[k])
+    return [t for t in a["tries"] if t["key"] == best]
+
+
+def _rest(job, a):
+    """The numbers of the passages that an agreed sum leaves out, each with its line: [(number, line)]. A price known not to count is not one of them."""
+    tries = _best_tries(a)
+    if tries[0]["key"] == "missing":
+        return []
+    used = set.intersection(*(_used(job, [t]) for t in tries))
+    out, seen = [], set()
+    for p in _near(job, a):
+        for line in p["text"].split("\n"):
+            for v in map(_plain, numbers_in(line, job["decimal"])):
+                if v not in used and v not in seen and not _other_price(job, a, {"value": v, "passage": p["n"]}):
+                    seen.add(v)
+                    out.append((v, line.strip()[:120]))
+    return out[:D["rest_max"]]
+
+
 def _right_prices(job, a):
     """Whether the agreed sum uses every price that each reply leads to, or works out what is gained between buying and selling."""
     count = _score(a)[0]
     best = max(count, key=lambda k: count[k])
     tries = [t for t in a["tries"] if t["key"] == best]
     used, gain = _used(job, tries), _gain(job, a, tries)
-    return all(gain if s is None else set(s) <= used for s in a["sides"])
+    s = a["sides"]
+    if len(s) > D["sides"]:                                                   # two differed: what the third one says too, when it sides with one of them
+        s = [s[2]] if s[2] in s[:2] and len(a["tries"]) == sum(t["key"] == best for t in a["tries"]) else s
+    return all(gain if x is None else set(x) <= used for x in s)
 
 
 def _twice(job, a):

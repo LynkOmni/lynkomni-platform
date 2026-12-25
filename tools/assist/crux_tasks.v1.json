@@ -1553,6 +1553,172 @@
    ],
    "working": "390,000 / 26 = 15,000 a day, x (22 + 2)",
    "set": "eighth"
+  },
+  {
+   "id": "rand",
+   "question": "How many RWF does the customer get?",
+   "docs": [
+    {
+     "name": "Rates today",
+     "text": "South African rand: buying 74 RWF, selling 81 RWF."
+    },
+    {
+     "name": "Counter",
+     "text": "The customer hands in 1,500 rand and takes RWF. The fee is 2 percent of the RWF amount."
+    }
+   ],
+   "expect": [
+    "108780"
+   ],
+   "working": "1,500 x 74 = 111,000, less 2,220",
+   "set": "ninth"
+  },
+  {
+   "id": "or",
+   "question": "Combien de FCFA la cliente paie-t-elle en tout ?",
+   "docs": [
+    {
+     "name": "Tarif",
+     "text": "Or : achat 52 000 FCFA le gramme, vente 58 000 FCFA le gramme."
+    },
+    {
+     "name": "Commande",
+     "text": "La cliente repart avec 6 grammes d'or. L'étui coûte 4 000 FCFA en plus."
+    }
+   ],
+   "expect": [
+    "352000"
+   ],
+   "working": "6 x 58,000 + 4,000",
+   "set": "ninth"
+  },
+  {
+   "id": "tomatoes",
+   "question": "How much did the seller gain on the tomatoes in all?",
+   "docs": [
+    {
+     "name": "Note",
+     "text": "The seller bought 30 crates of tomatoes at 8,000 RWF a crate. 4 crates rotted. She sold the rest at 11,500 RWF a crate."
+    }
+   ],
+   "expect": [
+    "59000"
+   ],
+   "working": "26 x 11,500 = 299,000, less 240,000",
+   "set": "ninth"
+  },
+  {
+   "id": "parking",
+   "question": "What does the driver pay for parking?",
+   "docs": [
+    {
+     "name": "Sign",
+     "text": "The first 2 hours cost 1,000 RWF. Each further hour, also one that has only begun, costs 700 RWF."
+    },
+    {
+     "name": "Ticket",
+     "text": "The car stood there for 5 hours and 10 minutes."
+    }
+   ],
+   "expect": [
+    "3800"
+   ],
+   "working": "1,000 + 4 x 700",
+   "set": "ninth"
+  },
+  {
+   "id": "gehalt",
+   "question": "Wie viel verdient Paul von April bis Juli insgesamt, beide Monate eingeschlossen?",
+   "docs": [
+    {
+     "name": "Vertrag",
+     "text": "Paul verdient 300.000 RWF im Monat. Ab Juni bekommt er 8 Prozent mehr."
+    }
+   ],
+   "expect": [
+    "1248000"
+   ],
+   "working": "2 x 300,000 + 2 x 324,000",
+   "set": "ninth"
+  },
+  {
+   "id": "warranty",
+   "question": "How long is the warranty on the printer?",
+   "docs": [
+    {
+     "name": "Offer",
+     "text": "Printer: 185,000 RWF. Delivery within 3 days. Payment on delivery. The scanner has a warranty of 12 months."
+    }
+   ],
+   "expect": [
+    null
+   ],
+   "working": "only the scanner's warranty is named",
+   "set": "ninth"
+  },
+  {
+   "id": "buses",
+   "question": "How many buses are needed?",
+   "docs": [
+    {
+     "name": "Trip",
+     "text": "The school takes 212 pupils and 11 teachers on a trip."
+    },
+    {
+     "name": "Bus",
+     "text": "A bus has 45 seats."
+    }
+   ],
+   "expect": [
+    "5"
+   ],
+   "working": "223 / 45 = 4.96",
+   "set": "ninth"
+  },
+  {
+   "id": "stock_days",
+   "question": "For how many full days does the rice last?",
+   "docs": [
+    {
+     "name": "Kitchen",
+     "text": "The kitchen has 95 kg of rice. It cooks 12 kg a day."
+    }
+   ],
+   "expect": [
+    "7"
+   ],
+   "working": "95 / 12 = 7.9, full days only",
+   "set": "ninth"
+  },
+  {
+   "id": "vat_back",
+   "question": "What is the price without tax?",
+   "docs": [
+    {
+     "name": "Receipt",
+     "text": "The customer paid 59,000 RWF. This includes tax of 18 percent on the price without tax."
+    }
+   ],
+   "expect": [
+    "50000"
+   ],
+   "working": "59,000 / 1.18",
+   "set": "ninth"
+  },
+  {
+   "id": "panaderia",
+   "question": "¿Cuánto gana la panadería en un día?",
+   "docs": [
+    {
+     "name": "Panadería",
+     "text": "La panadería hace 400 panes al día. Cada pan cuesta 90 RWF hacerlo y se vende a 150 RWF. Cada día quedan 25 panes sin vender que se regalan."
+    }
+   ],
+   "expect": [
+    "20250"
+   ],
+   "working": "375 x 150 - 400 x 90",
+   "set": "ninth"
   }
  ]
 }
