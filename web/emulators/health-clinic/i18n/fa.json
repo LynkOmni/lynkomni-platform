@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "d3a31dab69b79608907fe4cef3721c22e0810517dd26d659e65b162313d39fa1",
+ "source_sha256": "35a21ddf47df146e3b97789d6b2b73f890ff76d716a6eb953cac273f0b7ac92b",
  "texts": {
   "hc_add": "افزودن",
   "hc_add_visit": "افزودن ویزیت: {amount}",
@@ -169,6 +169,7 @@
   "hc_result": "نتیجه",
   "hc_room": "اتاق شما",
   "hc_room_n": "اتاق {n}",
+  "hc_same": "همان شخص",
   "hc_sample": "دادهٔ نمونه. توصیهٔ پزشکی نیست.",
   "hc_samples": "کدهای نمونه",
   "hc_saved": "ذخیره شد.",

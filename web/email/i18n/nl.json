@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "Je account wordt gesloten",
   "em_account_created": "Je LynkOmni-account is klaar",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "Je wissel is niet gelukt",
   "em_exchange_refunded": "Je geld is teruggestuurd",
   "em_fair_use_warning": "Je berichten worden langzamer verzonden",
+  "em_health_card_opened": "Uw noodkaart is geopend",
   "em_hr_case_step": "Iets op het werk vraagt je aandacht",
   "em_idea_shipped_thanks": "Bedankt: je idee is er nu",
   "em_idea_status_changed": "Nieuws over een idee dat je volgt",

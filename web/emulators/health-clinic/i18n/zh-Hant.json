@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hant",
  "native": "繁體中文",
- "source_sha256": "d3a31dab69b79608907fe4cef3721c22e0810517dd26d659e65b162313d39fa1",
+ "source_sha256": "35a21ddf47df146e3b97789d6b2b73f890ff76d716a6eb953cac273f0b7ac92b",
  "texts": {
   "hc_add": "新增",
   "hc_add_visit": "新增就診：{amount}",
@@ -169,6 +169,7 @@
   "hc_result": "結果",
   "hc_room": "您的診間",
   "hc_room_n": "診間 {n}",
+  "hc_same": "是同一個人",
   "hc_sample": "範例資料。不是醫療建議。",
   "hc_samples": "範例編碼",
   "hc_saved": "已儲存。",

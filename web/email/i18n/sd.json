@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sd",
  "native": "سنڌي",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "توهان جو کاتو بند ڪيو ويندو",
   "em_account_created": "توهان جو LynkOmni کاتو تيار آهي",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "توهان جي مٽاسٽا نه ٿي سگهي",
   "em_exchange_refunded": "توهان جا پئسا واپس موڪليا ويا",
   "em_fair_use_warning": "توهان جا پيغام آهستي موڪليا پيا وڃن",
+  "em_health_card_opened": "توهان جو هنگامي ڪارڊ کوليو ويو",
   "em_hr_case_step": "ڪم تي ڪجهه توهان جي انتظار ۾ آهي",
   "em_idea_shipped_thanks": "مهرباني: توهان جو خيال هاڻي موجود آهي",
   "em_idea_status_changed": "جنهن خيال تي توهان جي نظر آهي ان جي خبر",

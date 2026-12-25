@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "d3a31dab69b79608907fe4cef3721c22e0810517dd26d659e65b162313d39fa1",
+ "source_sha256": "35a21ddf47df146e3b97789d6b2b73f890ff76d716a6eb953cac273f0b7ac92b",
  "texts": {
   "hc_add": "追加",
   "hc_add_visit": "診察を追加: {amount}",
@@ -169,6 +169,7 @@
   "hc_result": "結果",
   "hc_room": "あなたの部屋",
   "hc_room_n": "{n}番の部屋",
+  "hc_same": "同じ人です",
   "hc_sample": "サンプルデータです。医療上の助言ではありません。",
   "hc_samples": "サンプルコード",
   "hc_saved": "保存しました。",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sv",
  "native": "Svenska",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "Ditt konto kommer att stängas",
   "em_account_created": "Ditt LynkOmni-konto är klart",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "Din växling gick inte igenom",
   "em_exchange_refunded": "Dina pengar har skickats tillbaka",
   "em_fair_use_warning": "Dina meddelanden skickas långsammare",
+  "em_health_card_opened": "Ditt nödkort har öppnats",
   "em_hr_case_step": "Något på jobbet behöver dig",
   "em_idea_shipped_thanks": "Tack: din idé finns nu på plats",
   "em_idea_status_changed": "Nytt om en idé du följer",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "vi",
  "native": "Tiếng Việt",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "Tài khoản của bạn sẽ bị đóng",
   "em_account_created": "Tài khoản LynkOmni của bạn đã sẵn sàng",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "Giao dịch đổi tiền của bạn không thành",
   "em_exchange_refunded": "Tiền của bạn đã được gửi lại",
   "em_fair_use_warning": "Tin nhắn của bạn được gửi chậm lại",
+  "em_health_card_opened": "Thẻ khẩn cấp của bạn đã được mở",
   "em_hr_case_step": "Có việc ở nơi làm cần bạn",
   "em_idea_shipped_thanks": "Cảm ơn: ý tưởng của bạn đã có mặt",
   "em_idea_status_changed": "Tin về một ý tưởng bạn theo dõi",

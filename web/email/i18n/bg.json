@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bg",
  "native": "Български",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "Профилът ви ще бъде закрит",
   "em_account_created": "Профилът ви в LynkOmni е готов",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "Обмяната ви не успя",
   "em_exchange_refunded": "Парите ви са върнати",
   "em_fair_use_warning": "Съобщенията ви се изпращат по-бавно",
+  "em_health_card_opened": "Картата ви за спешност беше отворена",
   "em_hr_case_step": "Нещо на работа ви очаква",
   "em_idea_shipped_thanks": "Благодарим: идеята ви вече работи",
   "em_idea_status_changed": "Новини за идея, която следите",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "hu",
  "native": "Magyar",
- "source_sha256": "d3a31dab69b79608907fe4cef3721c22e0810517dd26d659e65b162313d39fa1",
+ "source_sha256": "35a21ddf47df146e3b97789d6b2b73f890ff76d716a6eb953cac273f0b7ac92b",
  "texts": {
   "hc_add": "Hozzáadás",
   "hc_add_visit": "Vizit hozzáadása: {amount}",
@@ -169,6 +169,7 @@
   "hc_result": "Eredmény",
   "hc_room": "Az Ön szobája",
   "hc_room_n": "{n}. szoba",
+  "hc_same": "Ugyanaz a személy",
   "hc_sample": "Mintaadatok. Nem orvosi tanács.",
   "hc_samples": "Mintakódok",
   "hc_saved": "Mentve.",

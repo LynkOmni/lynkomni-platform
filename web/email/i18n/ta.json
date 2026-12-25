@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "உங்கள் கணக்கு மூடப்படும்",
   "em_account_created": "உங்கள் LynkOmni கணக்கு தயார்",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "உங்கள் பணமாற்றம் நடக்கவில்லை",
   "em_exchange_refunded": "உங்கள் பணம் திருப்பி அனுப்பப்பட்டது",
   "em_fair_use_warning": "உங்கள் செய்திகள் மெதுவாக அனுப்பப்படுகின்றன",
+  "em_health_card_opened": "உங்கள் அவசர அட்டை திறக்கப்பட்டது",
   "em_hr_case_step": "பணியில் ஒன்று உங்களுக்காகக் காத்திருக்கிறது",
   "em_idea_shipped_thanks": "நன்றி: உங்கள் யோசனை இப்போது உள்ளது",
   "em_idea_status_changed": "நீங்கள் பின்தொடரும் யோசனை பற்றிய செய்தி",

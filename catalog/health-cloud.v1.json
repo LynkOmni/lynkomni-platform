@@ -571,6 +571,16 @@
     "signs"
    ],
    "part": "medicines"
+  },
+  "maybe_same": {
+   "by": "machine",
+   "part": "identity"
+  },
+  "not_same": {
+   "act": [
+    "join"
+   ],
+   "part": "identity"
   }
  },
  "kiosk_writes": [
@@ -596,7 +606,11 @@
    "stock"
   ],
   "locked_topics_need_their_own_yes": true,
-  "most_days": 365
+  "most_days": 365,
+  "kinds_never": [
+   "maybe_same",
+   "not_same"
+  ]
  },
  "person": {
   "never": [
@@ -610,7 +624,9 @@
    "answered",
    "ward_answered",
    "ward_looked",
-   "check_in_answered"
+   "check_in_answered",
+   "maybe_same",
+   "not_same"
   ],
   "dangerous_result_waits_for_a_person": true,
   "code_minutes": 30
@@ -842,5 +858,10 @@
  ],
  "kiosk_own_people": [
   "field"
- ]
+ ],
+ "names": {
+  "rule": "A name never enters the record's log. It is kept beside it, encrypted under the person's own key, and only the place's own staff devices get it. A kiosk hands a name in and always hears the same answer. A likely match is only shown to the desk, and a person says whether it is the same person.",
+  "most": 5,
+  "longest": 120
+ }
 }

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "d3a31dab69b79608907fe4cef3721c22e0810517dd26d659e65b162313d39fa1",
+ "source_sha256": "35a21ddf47df146e3b97789d6b2b73f890ff76d716a6eb953cac273f0b7ac92b",
  "texts": {
   "hc_add": "Legg til",
   "hc_add_visit": "Legg til et besøk: {amount}",
@@ -169,6 +169,7 @@
   "hc_result": "Resultat",
   "hc_room": "Rommet ditt",
   "hc_room_n": "Rom {n}",
+  "hc_same": "Samme person",
   "hc_sample": "Eksempeldata. Ikke medisinsk råd.",
   "hc_samples": "Eksempelkoder",
   "hc_saved": "Lagret.",

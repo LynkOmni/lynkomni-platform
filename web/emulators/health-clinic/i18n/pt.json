@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "pt",
  "native": "Português",
- "source_sha256": "d3a31dab69b79608907fe4cef3721c22e0810517dd26d659e65b162313d39fa1",
+ "source_sha256": "35a21ddf47df146e3b97789d6b2b73f890ff76d716a6eb953cac273f0b7ac92b",
  "texts": {
   "hc_add": "Adicionar",
   "hc_add_visit": "Adicionar uma visita: {amount}",
@@ -169,6 +169,7 @@
   "hc_result": "Resultado",
   "hc_room": "A sua sala",
   "hc_room_n": "Sala {n}",
+  "hc_same": "A mesma pessoa",
   "hc_sample": "Dados de exemplo. Não é conselho médico.",
   "hc_samples": "Códigos de exemplo",
   "hc_saved": "Guardado.",

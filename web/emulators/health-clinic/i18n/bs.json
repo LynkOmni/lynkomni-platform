@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "d3a31dab69b79608907fe4cef3721c22e0810517dd26d659e65b162313d39fa1",
+ "source_sha256": "35a21ddf47df146e3b97789d6b2b73f890ff76d716a6eb953cac273f0b7ac92b",
  "texts": {
   "hc_add": "Dodaj",
   "hc_add_visit": "Dodaj posjetu: {amount}",
@@ -169,6 +169,7 @@
   "hc_result": "Rezultat",
   "hc_room": "Vaša soba",
   "hc_room_n": "Soba {n}",
+  "hc_same": "Ista osoba",
   "hc_sample": "Primjer podataka. Nije ljekarski savjet.",
   "hc_samples": "Primjeri kodova",
   "hc_saved": "Sačuvano.",

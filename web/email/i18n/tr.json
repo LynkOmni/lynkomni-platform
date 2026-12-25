@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "tr",
  "native": "Türkçe",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "Hesabınız kapatılacak",
   "em_account_created": "LynkOmni hesabınız hazır",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "Döviz işleminiz gerçekleşmedi",
   "em_exchange_refunded": "Paranız geri gönderildi",
   "em_fair_use_warning": "Mesajlarınız yavaşlatıldı",
+  "em_health_card_opened": "Acil durum kartınız açıldı",
   "em_hr_case_step": "İşte sizi bekleyen bir şey var",
   "em_idea_shipped_thanks": "Teşekkürler: fikriniz artık yayında",
   "em_idea_status_changed": "İzlediğiniz bir fikirden haber var",

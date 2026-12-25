@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "آپ کا اکاؤنٹ بند کر دیا جائے گا",
   "em_account_created": "آپ کا LynkOmni اکاؤنٹ تیار ہے",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "آپ کا تبادلہ نہیں ہو سکا",
   "em_exchange_refunded": "آپ کی رقم واپس بھیج دی گئی",
   "em_fair_use_warning": "آپ کے پیغامات آہستہ بھیجے جا رہے ہیں",
+  "em_health_card_opened": "آپ کا ہنگامی کارڈ کھولا گیا",
   "em_hr_case_step": "کام پر کچھ آپ کا منتظر ہے",
   "em_idea_shipped_thanks": "شکریہ: آپ کا خیال اب موجود ہے",
   "em_idea_status_changed": "جس خیال پر آپ کی نظر ہے اس کی خبر",

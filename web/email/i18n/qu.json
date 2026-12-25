@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "qu",
  "native": "Runasimi",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "Cuentayki wichqasqa kanqa",
   "em_account_created": "LynkOmni cuentayki listoña",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "Qullqi tikrayniyki mana atikurqachu",
   "em_exchange_refunded": "Qullqiyki kutichisqaña",
   "em_fair_use_warning": "Willakuyniykikuna aswan allillamanta apachisqa",
+  "em_health_card_opened": "Emergencia tarjetayki kichasqa karqa",
   "em_hr_case_step": "Llamkaypi imapas qamta suyachkan",
   "em_idea_shipped_thanks": "Añay: yuyayniyki kachkanña",
   "em_idea_status_changed": "Qatisqayki yuyaymanta willakuy",

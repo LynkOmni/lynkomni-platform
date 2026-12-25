@@ -113,6 +113,7 @@
   "consent_ending": "/privacy",
   "renewal_reminder": "/billing",
   "staff_role_changed": "/work",
+  "health_card_opened": "/health/looks",
   "confirm_your_number": "/profile",
   "number_removed_reassigned": "/profile",
   "device_hard_locked": "/businesses",

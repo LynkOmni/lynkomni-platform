@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ha",
  "native": "Hausa",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "Za a rufe asusunka",
   "em_account_created": "Asusunka na LynkOmni ya shirya",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "Musayar kuɗinka ba ta yi nasara ba",
   "em_exchange_refunded": "An mayar maka da kuɗinka",
   "em_fair_use_warning": "An rage saurin aika saƙonninka",
+  "em_health_card_opened": "An buɗe katin gaggawarka",
   "em_hr_case_step": "Akwai abin da ke jiranka a wurin aiki",
   "em_idea_shipped_thanks": "Mun gode: ra'ayinka ya tabbata",
   "em_idea_status_changed": "Labarin wani ra'ayi da kake bi",

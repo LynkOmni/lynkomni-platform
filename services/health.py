@@ -70,6 +70,7 @@ class HealthCloud:
         create table if not exists hc_devices(device text primary key, place text, kind text, code text unique, starts integer, ends integer);
         create table if not exists hc_keys(owner text primary key, locked blob);
         create table if not exists hc_rows(place text, n integer, oid text, owner text, box blob, bh text, chain text, primary key(place, n), unique(place, oid));
+        create table if not exists hc_names(place text, p text, box blob, primary key(place, p));
         create table if not exists hc_joined(place text, gone text, keep text, primary key(place, gone));
         create table if not exists hc_aside(id text primary key, place text, device text, at integer, why text, box blob, settled text);
         create table if not exists hc_codes(code text primary key, place text, p text, ends integer);
@@ -385,6 +386,49 @@ class HealthCloud:
         same = {p} | {x for x in set(up) | set(up.values()) if root(x) == root(p)}
         return [op for _, op in sorted((r for x in same for r in s._rows(place, owner=s._owner(place, x))), key=lambda r: r[0])]
 
+    # ---- names, beside the record and never in it
+    def hand_name(s, device, p, name, born="", now=None):
+        """A device hands in the name of a person it registered. The answer is always the same, so a kiosk never learns who is known. When
+        somebody here may be the same person, the place's desk is asked; nothing is joined by itself."""
+        t = s._t(now)
+        dev = s._device(device, t)
+        place, name = dev["place"], " ".join(str(name or "").split())
+        if dev["kind"] == "screen" or (dev["kind"] == "kiosk" and not str(p).startswith(dev["code"] + "-")):
+            raise PermissionError("device")
+        if not name or len(name) > H.REG["names"]["longest"]:
+            raise ValueError("name")
+        ops = s._record(place, p)
+        if not ops:
+            raise KeyError("unknown")
+        first = not s.db.execute("select 1 from hc_names where place=? and p=?", (place, p)).fetchone()
+        if not first and dev["kind"] == "kiosk":
+            return {"ok": True}                            # a kiosk writes a name once and never changes one
+        s.db.execute("insert or replace into hc_names values(?,?,?)", (place, p, s._lock(s._owner(place, p), name)))
+        mine, same = (name, s._born(place, p) or born), {op["p"] for op in ops}
+        like = [] if not first else [q for q, n in s._names(place).items() if q not in same and H.may_be_same(mine, (n, s._born(place, q)))][: H.REG["names"]["most"]]
+        if like:
+            s._own(place, "machine", p, "maybe_same", {"with": sorted(like)}, t)
+        s.db.commit()
+        return {"ok": True}
+
+    def _names(s, place):
+        up = dict(s.db.execute("select gone, keep from hc_joined where place=?", (place,)).fetchall())
+        out = {}
+        for p, b in sorted(s.db.execute("select p, box from hc_names where place=? order by p", (place,)).fetchall(), key=lambda r: r[0] in up):
+            x = s._open(s._owner(place, p), b)
+            while p in up:
+                p = up[p]
+            if x is not None:
+                out.setdefault(p, x)                       # the name of the record that was kept comes first
+        return out
+
+    def names(s, device, now=None):
+        """The names of the place's own people, for its staff devices only."""
+        dev = s._device(device, s._t(now))
+        if dev["kind"] != "staff":
+            raise PermissionError("device")
+        return s._names(dev["place"])
+
     # ---- the person
     def person_code(s, place, by, p, now=None):
         """Reception hands the person a code, on paper or on their own phone. It works once and not for long."""
@@ -526,8 +570,19 @@ class HealthCloud:
                     facts.setdefault(op["d"]["field"], set()).add(op["d"]["value"])
         s._look(place, by, role, None, r[0], t, "emergency", str(why).strip())
         s.db.commit()
+        s._tell_opened(r[0], t)
         s._say(s._place(place)["merchant"], "emergency_look", place=place)
         return {"allergies": sorted(allergies), "medicines": sorted(medicines), **{k: sorted(v) for k, v in facts.items()}}
+
+    def _tell_opened(s, account, t):
+        """The person hears at once that their card was opened: not who, where or what, which only the page Who looked says. A message that
+        does not go out never stops the help."""
+        msgs = getattr(s.p, "messages", None) or getattr(s.p, "notifier", None)
+        if hasattr(msgs, "notify"):
+            try:
+                msgs.notify("health_card_opened", account, f"health_card|{_h(account)[:16]}|{t}", t)
+            except Exception:
+                s._say("lynkomni", "message_failed", kind="health_card_opened")
 
     def looks(s, account, now=None):
         """Everybody who looked: in the person's own places, from another place, and in an emergency with its reason. The newest first."""
@@ -557,6 +612,7 @@ class HealthCloud:
         for o in owners:
             s.db.execute("update hc_rows set box=null where owner=?", (o,))
             s.db.execute("delete from hc_keys where owner=?", (o,))
+            s.db.execute("delete from hc_names where place=? and p=?", (place, o.rsplit("/", 1)[1]))
         s.db.execute("delete from hc_links where place=? and p=?", (place, p))
         s.db.commit()
         s._say(pl["merchant"], "record_erased", place=place)

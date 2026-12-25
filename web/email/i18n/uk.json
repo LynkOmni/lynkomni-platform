@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "uk",
  "native": "Українська",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "Ваш обліковий запис буде закрито",
   "em_account_created": "Ваш обліковий запис LynkOmni готовий",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "Ваш обмін не відбувся",
   "em_exchange_refunded": "Ваші гроші надіслано назад",
   "em_fair_use_warning": "Ваші повідомлення надсилаються повільніше",
+  "em_health_card_opened": "Вашу екстрену картку відкрили",
   "em_hr_case_step": "На роботі на вас щось чекає",
   "em_idea_shipped_thanks": "Дякуємо: ваша ідея вже працює",
   "em_idea_status_changed": "Новини про ідею, за якою ви стежите",

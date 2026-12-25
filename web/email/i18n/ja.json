@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ja",
  "native": "日本語",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "アカウントは閉鎖されます",
   "em_account_created": "LynkOmniアカウントの準備ができました",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "両替はできませんでした",
   "em_exchange_refunded": "お金が返送されました",
   "em_fair_use_warning": "メッセージの送信を遅くしています",
+  "em_health_card_opened": "あなたの緊急カードが開かれました",
   "em_hr_case_step": "職場であなたを待っている件があります",
   "em_idea_shipped_thanks": "ありがとうございます: アイデアが実現しました",
   "em_idea_status_changed": "フォロー中のアイデアのお知らせ",

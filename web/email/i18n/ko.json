@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "계정이 닫힐 예정입니다",
   "em_account_created": "LynkOmni 계정이 준비되었습니다",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "환전이 되지 않았습니다",
   "em_exchange_refunded": "돈이 반환되었습니다",
   "em_fair_use_warning": "메시지 발송 속도를 늦췄습니다",
+  "em_health_card_opened": "회원님의 응급 카드가 열렸습니다",
   "em_hr_case_step": "직장에서 회원님을 기다리는 일이 있습니다",
   "em_idea_shipped_thanks": "감사합니다: 아이디어가 실현되었습니다",
   "em_idea_status_changed": "팔로우하는 아이디어 소식",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bn",
  "native": "বাংলা",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "আপনার অ্যাকাউন্ট বন্ধ হয়ে যাবে",
   "em_account_created": "আপনার LynkOmni অ্যাকাউন্ট তৈরি",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "আপনার মুদ্রা বিনিময় হয়নি",
   "em_exchange_refunded": "আপনার টাকা ফেরত পাঠানো হয়েছে",
   "em_fair_use_warning": "আপনার বার্তা পাঠানো ধীর করা হয়েছে",
+  "em_health_card_opened": "আপনার জরুরি কার্ড খোলা হয়েছে",
   "em_hr_case_step": "কাজে কিছু একটা আপনার অপেক্ষায় আছে",
   "em_idea_shipped_thanks": "ধন্যবাদ: আপনার ভাবনা এখন চালু",
   "em_idea_status_changed": "আপনার অনুসরণ করা ভাবনার খবর",

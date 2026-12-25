@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "d3a31dab69b79608907fe4cef3721c22e0810517dd26d659e65b162313d39fa1",
+ "source_sha256": "35a21ddf47df146e3b97789d6b2b73f890ff76d716a6eb953cac273f0b7ac92b",
  "texts": {
   "hc_add": "添加",
   "hc_add_visit": "添加就诊：{amount}",
@@ -169,6 +169,7 @@
   "hc_result": "结果",
   "hc_room": "您的诊室",
   "hc_room_n": "诊室 {n}",
+  "hc_same": "是同一个人",
   "hc_sample": "示例数据。不是医疗建议。",
   "hc_samples": "示例编码",
   "hc_saved": "已保存。",

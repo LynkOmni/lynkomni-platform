@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fa",
  "native": "فارسی",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "حساب شما بسته خواهد شد",
   "em_account_created": "حساب LynkOmni شما آماده است",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "تبدیل ارز شما انجام نشد",
   "em_exchange_refunded": "پول شما بازگردانده شد",
   "em_fair_use_warning": "ارسال پیام‌های شما کندتر شد",
+  "em_health_card_opened": "کارت اضطراری شما باز شد",
   "em_hr_case_step": "موضوعی در محل کار منتظر شماست",
   "em_idea_shipped_thanks": "سپاس: ایده شما اکنون در دسترس است",
   "em_idea_status_changed": "خبری از ایده‌ای که دنبال می‌کنید",

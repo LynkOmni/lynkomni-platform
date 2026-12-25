@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "bs",
  "native": "Bosanski",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "Vaš račun će biti zatvoren",
   "em_account_created": "Vaš LynkOmni račun je spreman",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "Vaša mjenjačka narudžba nije uspjela",
   "em_exchange_refunded": "Vaš novac je vraćen",
   "em_fair_use_warning": "Vaše poruke se šalju sporije",
+  "em_health_card_opened": "Vaša kartica za hitne slučajeve je otvorena",
   "em_hr_case_step": "Nešto na poslu treba vas",
   "em_idea_shipped_thanks": "Hvala: vaša ideja je ostvarena",
   "em_idea_status_changed": "Novosti o ideji koju pratite",

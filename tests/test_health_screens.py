@@ -179,6 +179,45 @@ class HealthScreens(unittest.TestCase):
         self.assertNotIn("Blood group: O+", text())
         self.assertEqual(self.errors, [])
 
+    def test_the_desk_says_whether_it_is_the_same_person(self):
+        pg = self.page("health-clinic")
+        text = lambda: pg.inner_text("#screen")
+        pg.click('#stateButtons [data-state="same_person"]')
+        self.sign(pg, "rosa")
+        self.assertIn("Sam may already be here.", text())
+        self.assertIn("Sam · 1984 / Sam · 1984-05-30", text())
+        pg.click('#screen [data-act^="same:"]')
+        self.assertNotIn("Sam may already be here.", text())
+        self.assertEqual(pg.locator('#screen .line strong:text-is("Sam")').count(), 1)
+        pg.click('#stateButtons [data-state="same_person"]')
+        pg.click('#screen [data-act^="other:"]')
+        self.assertNotIn("Sam may already be here.", text())
+        self.sign(pg, "ama")
+        pg.click('#stateButtons [data-state="same_person"]')
+        self.assertIn("Sam may already be here.", text())
+        self.assertEqual(pg.locator('#screen [data-act^="same:"]').count(), 0, "only the desk joins two records")
+        self.assertEqual(self.errors, [])
+
+    def test_a_passing_minute_keeps_the_keyboard_where_it_is(self):
+        """The waiting times are drawn again each minute; whoever uses the keyboard must not start at the top again (seen by SUPPORT, 25 December 2026)."""
+        for emu, state in (("health-clinic", "feels_ill"), ("health-ward", None)):
+            pg = self.page(emu)
+            pg.clock.install()
+            pg.reload()
+            pg.wait_for_selector("[data-ready]", state="attached")
+            pg.clock.run_for(3000)                                             # the first-use card comes and has its turn
+            pg.evaluate("window.__settle && window.__settle()")
+            if state:
+                pg.click(f'#stateButtons [data-state="{state}"]')
+            self.sign(pg, "nia")
+            b = pg.locator('#screen [data-act^="al:going:"]').first
+            b.focus()
+            act = b.get_attribute("data-act")
+            b.evaluate("(x) => { x.dataset.old = '1'; }")
+            pg.clock.run_for(61_000)
+            self.assertEqual(pg.locator('#screen [data-old]').count(), 0, "the page was drawn again")
+            self.assertEqual(pg.evaluate("document.activeElement.dataset.act"), act, emu)
+
     def test_the_cloud_lists_fit_in_every_language(self):
         """The clinical lead's list is not walked by the fit guard, which signs in as the doctor."""
         pg = self.page("health-clinic")

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fr",
  "native": "Français",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "Votre compte sera fermé",
   "em_account_created": "Votre compte LynkOmni est prêt",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "Votre échange n'a pas abouti",
   "em_exchange_refunded": "Votre argent vous a été renvoyé",
   "em_fair_use_warning": "L'envoi de vos messages est ralenti",
+  "em_health_card_opened": "Votre carte d'urgence a été ouverte",
   "em_hr_case_step": "Quelque chose au travail vous attend",
   "em_idea_shipped_thanks": "Merci : votre idée est en ligne",
   "em_idea_status_changed": "Des nouvelles d'une idée que vous suivez",

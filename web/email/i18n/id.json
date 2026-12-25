@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "Akun Anda akan ditutup",
   "em_account_created": "Akun LynkOmni Anda siap",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "Penukaran Anda tidak berhasil",
   "em_exchange_refunded": "Uang Anda dikirim kembali",
   "em_fair_use_warning": "Pengiriman pesan Anda diperlambat",
+  "em_health_card_opened": "Kartu darurat Anda telah dibuka",
   "em_hr_case_step": "Ada hal di tempat kerja yang menunggu Anda",
   "em_idea_shipped_thanks": "Terima kasih: ide Anda sudah tersedia",
   "em_idea_status_changed": "Kabar tentang ide yang Anda ikuti",

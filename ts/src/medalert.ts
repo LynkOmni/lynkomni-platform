@@ -33,3 +33,12 @@ export function medAlertAct(m: MedAnswers, me: string, act: string, typed: strin
   const r = a.what === "to" ? m.answer(me, a.id, "pass", { to: a.to }) : a.what === "save" ? m.answer(me, a.id, "done", { text: typed }) : m.answer(me, a.id, a.what as AlertDo);
   return r.ok ? { box: null, wrote: true } : { box: r.why === "note_missing" ? { id: a.id, what: "done", missing: true } : null, wrote: false };
 }
+/** A minute passes: the waiting times are drawn again, never while somebody types or has a list open, and whoever uses the keyboard stays on
+ *  the same button and the same place of the page. */
+export function medMinuteDraw(screen: HTMLElement, draw: () => void): boolean {
+  const f = document.activeElement as HTMLElement | null, inside = !!f && f !== screen && screen.contains(f);
+  if ((inside && /^(INPUT|SELECT|TEXTAREA)$/.test(f!.tagName)) || screen.querySelector('[aria-expanded="true"]')) return false;
+  const act = inside ? f!.dataset["act"] ?? "" : "", same = (): HTMLElement[] => [...screen.querySelectorAll<HTMLElement>("[data-act]")].filter((x) => x.dataset["act"] === act), at = act ? same().indexOf(f!) : -1, top = screen.querySelector(".rbody")?.scrollTop ?? 0;
+  draw(); const b = screen.querySelector(".rbody"); if (b && top) b.scrollTop = top;
+  if (at >= 0) (same()[at] ?? same()[0])?.focus({ preventScroll: true }); return true;
+}

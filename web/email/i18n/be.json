@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "be",
  "native": "Беларуская",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "Ваш уліковы запіс будзе закрыты",
   "em_account_created": "Ваш уліковы запіс LynkOmni гатовы",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "Ваш абмен не адбыўся",
   "em_exchange_refunded": "Вашы грошы адпраўлены назад",
   "em_fair_use_warning": "Вашы паведамленні адпраўляюцца павольней",
+  "em_health_card_opened": "Вашу экстранную картку адкрылі",
   "em_hr_case_step": "На працы вас нешта чакае",
   "em_idea_shipped_thanks": "Дзякуй: ваша ідэя ўжо працуе",
   "em_idea_status_changed": "Навіны пра ідэю, за якой вы сочыце",

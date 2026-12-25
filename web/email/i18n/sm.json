@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sm",
  "native": "Gagana Sāmoa",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "O le a tapunia lau teugatupe",
   "em_account_created": "Ua sauni lau teugatupe LynkOmni",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "E leʻi manuia lau faʻafesuiaiga",
   "em_exchange_refunded": "Ua toe lafo atu lau tupe",
   "em_fair_use_warning": "Ua faʻagesegese le lafoina o au feʻau",
+  "em_health_card_opened": "Ua tatala lau kata faalavelave",
   "em_hr_case_step": "E iai se mea i le galuega e manaʻomia ai oe",
   "em_idea_shipped_thanks": "Faʻafetai: ua iai nei lou manatu",
   "em_idea_status_changed": "O tala o se manatu o loʻo e mulimuli ai",

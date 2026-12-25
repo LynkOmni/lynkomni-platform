@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "yi",
  "native": "ייִדיש",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "אײַער קאָנטע וועט ווערן פֿאַרמאַכט",
   "em_account_created": "אײַער LynkOmni קאָנטע איז גרייט",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "אײַער אויסטויש איז נישט דורכגעגאַנגען",
   "em_exchange_refunded": "מען האָט אײַך צוריקגעשיקט דאָס געלט",
   "em_fair_use_warning": "אײַערע מעלדונגען ווערן געשיקט פּאַמעלעכער",
+  "em_health_card_opened": "אײַער נויט־קאַרטל איז געעפֿנט געוואָרן",
   "em_hr_case_step": "עפּעס בײַ דער אַרבעט וואַרט אויף אײַך",
   "em_idea_shipped_thanks": "אַ דאַנק: אײַער אידעע איז שוין דאָ",
   "em_idea_status_changed": "נײַעס וועגן אַן אידעע וואָס איר פֿאָלגט נאָך",

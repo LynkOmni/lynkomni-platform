@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "Isasara ang iyong account",
   "em_account_created": "Handa na ang iyong LynkOmni account",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "Hindi natuloy ang iyong palitan",
   "em_exchange_refunded": "Ibinalik ang iyong pera",
   "em_fair_use_warning": "Pinabagal ang pagpapadala ng iyong mga mensahe",
+  "em_health_card_opened": "Binuksan ang iyong emergency card",
   "em_hr_case_step": "May bagay sa trabaho na naghihintay sa iyo",
   "em_idea_shipped_thanks": "Salamat: naririto na ang ideya mo",
   "em_idea_status_changed": "Balita tungkol sa ideyang sinusundan mo",

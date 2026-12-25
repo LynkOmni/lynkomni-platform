@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ko",
  "native": "한국어",
- "source_sha256": "d3a31dab69b79608907fe4cef3721c22e0810517dd26d659e65b162313d39fa1",
+ "source_sha256": "35a21ddf47df146e3b97789d6b2b73f890ff76d716a6eb953cac273f0b7ac92b",
  "texts": {
   "hc_add": "추가",
   "hc_add_visit": "진료 추가: {amount}",
@@ -169,6 +169,7 @@
   "hc_result": "결과",
   "hc_room": "내 진료실",
   "hc_room_n": "{n}번 방",
+  "hc_same": "같은 사람입니다",
   "hc_sample": "예시 데이터입니다. 의학적 조언이 아닙니다.",
   "hc_samples": "예시 코드",
   "hc_saved": "저장했습니다.",

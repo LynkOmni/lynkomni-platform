@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nb",
  "native": "Norsk bokmål",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "Kontoen din blir stengt",
   "em_account_created": "LynkOmni-kontoen din er klar",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "Vekslingen din gikk ikke gjennom",
   "em_exchange_refunded": "Pengene dine er sendt tilbake",
   "em_fair_use_warning": "Meldingene dine sendes saktere",
+  "em_health_card_opened": "Nødkortet ditt er åpnet",
   "em_hr_case_step": "Noe på jobben trenger deg",
   "em_idea_shipped_thanks": "Takk: ideen din er på plass",
   "em_idea_status_changed": "Nytt om en idé du følger",

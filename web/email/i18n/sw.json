@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "sw",
  "native": "Kiswahili",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "Akaunti yako itafungwa",
   "em_account_created": "Akaunti yako ya LynkOmni iko tayari",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "Ubadilishaji wako haukufanikiwa",
   "em_exchange_refunded": "Pesa zako zimerudishwa",
   "em_fair_use_warning": "Utumaji wa ujumbe wako umepunguzwa kasi",
+  "em_health_card_opened": "Kadi yako ya dharura imefunguliwa",
   "em_hr_case_step": "Kuna jambo kazini linalokuhitaji",
   "em_idea_shipped_thanks": "Asante: wazo lako sasa lipo",
   "em_idea_status_changed": "Habari za wazo unalofuata",

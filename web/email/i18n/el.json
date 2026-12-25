@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "el",
  "native": "Ελληνικά",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "Ο λογαριασμός σας θα κλείσει",
   "em_account_created": "Ο λογαριασμός σας στο LynkOmni είναι έτοιμος",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "Η ανταλλαγή σας δεν έγινε",
   "em_exchange_refunded": "Τα χρήματά σας στάλθηκαν πίσω",
   "em_fair_use_warning": "Τα μηνύματά σας στέλνονται πιο αργά",
+  "em_health_card_opened": "Η κάρτα έκτακτης ανάγκης σας ανοίχτηκε",
   "em_hr_case_step": "Κάτι στην εργασία σας περιμένει",
   "em_idea_shipped_thanks": "Ευχαριστούμε: η ιδέα σας είναι πλέον εδώ",
   "em_idea_status_changed": "Νέα για μια ιδέα που ακολουθείτε",

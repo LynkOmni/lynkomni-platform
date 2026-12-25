@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ur",
  "native": "اردو",
- "source_sha256": "d3a31dab69b79608907fe4cef3721c22e0810517dd26d659e65b162313d39fa1",
+ "source_sha256": "35a21ddf47df146e3b97789d6b2b73f890ff76d716a6eb953cac273f0b7ac92b",
  "texts": {
   "hc_add": "شامل کریں",
   "hc_add_visit": "معائنہ شامل کریں: {amount}",
@@ -169,6 +169,7 @@
   "hc_result": "نتیجہ",
   "hc_room": "آپ کا کمرہ",
   "hc_room_n": "کمرہ {n}",
+  "hc_same": "یہی شخص",
   "hc_sample": "نمونے کا ڈیٹا۔ طبی مشورہ نہیں۔",
   "hc_samples": "نمونے کے کوڈ",
   "hc_saved": "محفوظ ہو گیا۔",

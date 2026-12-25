@@ -222,6 +222,57 @@ class ThePerson(Case):
         with self.assertRaises(KeyError):
             self.h.emergency(self.place, "nia", code, "the old card")
 
+    def test_the_person_hears_at_once_that_the_card_was_opened_and_nothing_more(self):
+        """One message for each time, on free ways only, without who, where or why. A message that fails never stops the help."""
+        code = self.h.emergency_code("acc-alma")
+        self.h.emergency(self.place, "nia", code, "Unconscious after a fall")
+        mine = [x for x in self.p.notifier.lines.values() if x["kind"] == "health_card_opened"]
+        self.assertEqual([x["person"] for x in mine], ["acc-alma"])
+        said = json.dumps(mine, default=str)
+        for secret in ("nia", "Unconscious", self.place, "penicillin"):
+            self.assertNotIn(secret, said)
+        def broken(*_a, **_k):
+            raise RuntimeError("down")
+        self.p.notifier.notify = broken
+        self.assertEqual(self.h.emergency(self.place, "nia", code, "Again")["blood_group"], ["O+"])
+
+    def test_a_name_at_the_check_in_screen_is_matched_for_the_desk_only(self):
+        """Alma has a record. The kiosk hears the same for her, for a stranger and for a second try, and nothing is joined by itself."""
+        h, n = self.h, len(self.all())
+        born = "1996-03-14"
+        self.assertEqual(h.take("dev-d1", [{"id": "d1:969", "at": T // 60, "by": "rex", "p": ALMA, "kind": "field", "d": {"field": "born", "value": born, "on": []}}])["aside"], [])
+        self.assertEqual(h.hand_name("dev-d1", ALMA, "Alma Uwase"), {"ok": True})
+        def arrive(i, name, year):
+            p = f"d5-P{i}"
+            for k, (kind, d) in enumerate((("patient", {"ref": f"v{i}", "tag": None}), ("field", {"field": "born", "value": year, "on": []}))):
+                self.assertEqual(h.take("dev-d5", [{"id": f"d5:{i}{k}", "at": T // 60, "by": "kio", "p": p, "kind": kind, "d": d}])["aside"], [])
+            return p, h.hand_name("dev-d5", p, name)
+        twin, a = arrive(970, "  UWASE álma ", born[:4])                     # the parts turned round, a mark, only the year
+        other, b = arrive(971, "Alma Uwase", "1950")
+        self.assertEqual((a, b, h.hand_name("dev-d5", twin, "Somebody Else")), ({"ok": True},) * 3)
+        maybe = [e for e in self.all() if e["kind"] == "maybe_same"]
+        self.assertEqual([(e["p"], e["d"]) for e in maybe], [(twin, {"with": [ALMA]})])
+        self.assertEqual(h.names("dev-d1"), {ALMA: "Alma Uwase", twin: "UWASE álma", other: "Alma Uwase"}, "a kiosk never changes a name it wrote")
+        with self.assertRaises(PermissionError):
+            h.names("dev-d5")
+        with self.assertRaises(PermissionError):
+            h.hand_name("dev-d5", ALMA, "Alma Uwase")
+        with self.assertRaises(KeyError):
+            h.hand_name("dev-d5", "d5-P999", "Nobody")
+        self.assertNotIn("Uwase", json.dumps(self.all()) + json.dumps(self.p.c.store.since("m-clinic", 0), default=str), "a name is in no entry and no event")
+        self.assertNotIn(b"Uwase", b"".join(r[0] for r in h.db.execute("select box from hc_names")))
+        h.take("dev-d1", [{"id": "d1:972", "at": T // 60, "by": "rex", "p": ALMA, "kind": "joined", "d": {"gone": twin, "why": "check_in"}}])
+        self.assertEqual(h.names("dev-d1"), {ALMA: "Alma Uwase", other: "Alma Uwase"})
+        self.assertFalse({"maybe_same", "not_same"} & {e["kind"] for m in h.mine("acc-alma") for e in m["entries"]}, "whom they were compared with is never shown to anybody")
+        self.assertGreater(len(self.all()), n)
+        self.assertEqual(h.erase(self.place, ALMA, "cl", "own"), 2)
+        self.assertEqual(h.names("dev-d1"), {other: "Alma Uwase"})
+
+    def test_the_same_name_is_only_ever_a_question(self):
+        for a, b, same in ((("Jean Paul", "1961-02-03"), ("PAUL, Jéan", "1961-02-03"), True), (("Ama", "1961"), ("Ama", "1961-05-05"), True), (("Ama", "1961-05-06"), ("Ama", "1961-05-05"), False),
+                           (("Ama", ""), ("Ama", "1961"), False), (("Ama", "1961"), ("Amy", "1961"), False), (("...", "1961"), ("!", "1961"), False)):
+            self.assertEqual(H.may_be_same(a, b), same, (a, b))
+
     def test_two_records_of_one_person_become_one_only_by_a_named_person(self):
         self.h.take("dev-d1", [{"id": "d1:960", "at": T // 60, "by": "cl", "p": ALMA, "kind": "joined", "d": {"gone": JEAN, "why": "One person"}}])
         self.assertIn("ward_flag", {e["kind"] for e in self.h.mine("acc-alma")[0]["entries"]})

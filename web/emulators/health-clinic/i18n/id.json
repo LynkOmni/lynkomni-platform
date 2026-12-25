@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "id",
  "native": "Bahasa Indonesia",
- "source_sha256": "d3a31dab69b79608907fe4cef3721c22e0810517dd26d659e65b162313d39fa1",
+ "source_sha256": "35a21ddf47df146e3b97789d6b2b73f890ff76d716a6eb953cac273f0b7ac92b",
  "texts": {
   "hc_add": "Tambah",
   "hc_add_visit": "Tambah kunjungan: {amount}",
@@ -169,6 +169,7 @@
   "hc_result": "Hasil",
   "hc_room": "Ruangan Anda",
   "hc_room_n": "Ruangan {n}",
+  "hc_same": "Orang yang sama",
   "hc_sample": "Data contoh. Bukan nasihat medis.",
   "hc_samples": "Kode contoh",
   "hc_saved": "Tersimpan.",

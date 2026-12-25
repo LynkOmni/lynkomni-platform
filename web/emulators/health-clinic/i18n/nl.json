@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "nl",
  "native": "Nederlands",
- "source_sha256": "d3a31dab69b79608907fe4cef3721c22e0810517dd26d659e65b162313d39fa1",
+ "source_sha256": "35a21ddf47df146e3b97789d6b2b73f890ff76d716a6eb953cac273f0b7ac92b",
  "texts": {
   "hc_add": "Toevoegen",
   "hc_add_visit": "Bezoek toevoegen: {amount}",
@@ -169,6 +169,7 @@
   "hc_result": "Resultaat",
   "hc_room": "Uw kamer",
   "hc_room_n": "Kamer {n}",
+  "hc_same": "Dezelfde persoon",
   "hc_sample": "Voorbeeldgegevens. Geen medisch advies.",
   "hc_samples": "Voorbeeldcodes",
   "hc_saved": "Opgeslagen.",

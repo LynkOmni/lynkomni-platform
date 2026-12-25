@@ -210,5 +210,6 @@
  "hc_blood": "Blood group",
  "hc_contact": "Person to call",
  "hc_ill": "Long illnesses",
- "hc_samples": "Sample codes"
+ "hc_samples": "Sample codes",
+ "hc_same": "Same person"
 }

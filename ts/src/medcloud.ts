@@ -48,6 +48,22 @@ export class LiveMedSync {
   }
 }
 
+/** Names travel beside the record, never in it (services/health.py hand_name, names). A kiosk hands a name in once the cloud has the arrival,
+ *  forgets it as soon as the cloud has it, and always hears the same answer. Only staff devices get names back. */
+export interface MedNamesDoor { handName(p: string, name: string, born: string): Promise<void>; names(): Promise<Record<string, string>> }
+export class LiveMedNames {
+  private busy = false;
+  constructor(private readonly S: LiveMedSync, private readonly M: LiveMed, private readonly door: MedNamesDoor, private wait: { p: string; name: string; born: string }[] = []) {}
+  hand(p: string, name: string, born: string): void { this.wait.push({ p, name: name.trim(), born }); }
+  /** What a restart needs; on a real device it stands in its encrypted database. */
+  waiting(): readonly { p: string; name: string; born: string }[] { return this.wait; }
+  async flush(): Promise<boolean> {
+    if (this.busy) return false; this.busy = true;
+    try { for (const x of [...this.wait]) { const o = this.M.of(x.p, "patient")[0]; if (!o || this.S.state(o.id) !== "accepted") continue; await this.door.handName(x.p, x.name, x.born); this.wait = this.wait.filter((y) => y !== x); } return true; }
+    catch { return false; } finally { this.busy = false; }
+  }
+}
+
 /** What staff ask the cloud for one moment (services/health.py: set_aside, settle_aside, person_code, from_elsewhere, emergency). */
 export interface MedAside { ref: string; why: string; entry: MedOp }
 export interface MedElsewhere { place: string; entries: MedOp[] }

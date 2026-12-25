@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "d3a31dab69b79608907fe4cef3721c22e0810517dd26d659e65b162313d39fa1",
+ "source_sha256": "35a21ddf47df146e3b97789d6b2b73f890ff76d716a6eb953cac273f0b7ac92b",
  "texts": {
   "hc_add": "הוספה",
   "hc_add_visit": "הוספת ביקור: {amount}",
@@ -169,6 +169,7 @@
   "hc_result": "תוצאה",
   "hc_room": "החדר שלך",
   "hc_room_n": "חדר {n}",
+  "hc_same": "אותו אדם",
   "hc_sample": "נתוני דוגמה. לא ייעוץ רפואי.",
   "hc_samples": "קודים לדוגמה",
   "hc_saved": "נשמר.",

@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "he",
  "native": "עברית",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "החשבון שלך ייסגר",
   "em_account_created": "חשבון LynkOmni שלך מוכן",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "ההמרה שלך לא בוצעה",
   "em_exchange_refunded": "הכסף שלך הוחזר",
   "em_fair_use_warning": "ההודעות שלך נשלחות לאט יותר",
+  "em_health_card_opened": "כרטיס החירום שלך נפתח",
   "em_hr_case_step": "משהו בעבודה מחכה לך",
   "em_idea_shipped_thanks": "תודה: הרעיון שלך כבר כאן",
   "em_idea_status_changed": "חדשות על רעיון במעקב שלך",

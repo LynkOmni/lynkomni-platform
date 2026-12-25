@@ -6,7 +6,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { LiveMed } from "../src/medcare.js";
 import type { MedOp } from "../src/medcare.js";
-import { LiveMedDesk, LiveMedSync, MedSandCloud, medNewAllergies } from "../src/medcloud.js";
+import { LiveMedDesk, LiveMedNames, LiveMedSync, MedSandCloud, medNewAllergies } from "../src/medcloud.js";
 
 const TEAM = [{ id: "rex", role: "reception" }, { id: "nia", role: "nurse" }] as const;
 const cloud = () => {
@@ -63,4 +63,10 @@ test("the emergency card needs a right and a reason, and the reason goes with th
   const { C, D } = deskDay(); C.cards.set("K7P2M9QRT4WXH3VA", { allergies: ["penicillin"], medicines: [] });
   assert.deepEqual(await D.card("rex", "K7P2M9QRT4WXH3VA", "x"), { ok: false, why: "role" }); assert.deepEqual(await D.card("nia", "K7P2M9QRT4WXH3VA", " "), { ok: false, why: "reason" }); assert.deepEqual(await D.card("nia", "ZZZZ", "x"), { ok: false, why: "unknown" });
   assert.equal(C.looks.length, 0); assert.deepEqual(await D.card("nia", "k7p2 m9qr-t4wx h3va", " Unconscious "), { ok: true }); assert.equal(D.shown("nia")?.kind, "card"); assert.deepEqual(C.looks, [{ by: "nia", why: "Unconscious" }]);
+});
+
+test("a kiosk hands a name in only once the cloud has the arrival, and then forgets it", async () => {
+  const { M, S, p } = deskDay(), got: string[] = [], net = { on: false }, N = new LiveMedNames(S, M, { async handName(x, n) { if (!net.on) throw new Error("offline"); got.push(`${x}:${n}`); }, async names() { return {}; } });
+  N.hand(p, " Alma ", "1990"); assert.equal(await N.flush(), true); assert.deepEqual([got.length, N.waiting().length], [0, 1], "the arrival has not gone up yet");
+  await S.round(); assert.equal(await N.flush(), false); assert.equal(N.waiting().length, 1, "nothing is lost with no internet"); net.on = true; await N.flush(); await N.flush(); assert.deepEqual([got, N.waiting().length], [[`${p}:Alma`], 0]);
 });

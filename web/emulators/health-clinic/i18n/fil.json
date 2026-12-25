@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "fil",
  "native": "Filipino",
- "source_sha256": "d3a31dab69b79608907fe4cef3721c22e0810517dd26d659e65b162313d39fa1",
+ "source_sha256": "35a21ddf47df146e3b97789d6b2b73f890ff76d716a6eb953cac273f0b7ac92b",
  "texts": {
   "hc_add": "Idagdag",
   "hc_add_visit": "Magdagdag ng konsulta: {amount}",
@@ -169,6 +169,7 @@
   "hc_result": "Resulta",
   "hc_room": "Ang silid mo",
   "hc_room_n": "Silid {n}",
+  "hc_same": "Iisang tao",
   "hc_sample": "Halimbawang datos. Hindi payong medikal.",
   "hc_samples": "Mga halimbawang code",
   "hc_saved": "Nai-save.",

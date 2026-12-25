@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "ta",
  "native": "தமிழ்",
- "source_sha256": "d3a31dab69b79608907fe4cef3721c22e0810517dd26d659e65b162313d39fa1",
+ "source_sha256": "35a21ddf47df146e3b97789d6b2b73f890ff76d716a6eb953cac273f0b7ac92b",
  "texts": {
   "hc_add": "சேர்",
   "hc_add_visit": "வருகையைச் சேர்: {amount}",
@@ -169,6 +169,7 @@
   "hc_result": "விளைவு",
   "hc_room": "உங்கள் அறை",
   "hc_room_n": "அறை {n}",
+  "hc_same": "அதே நபர்",
   "hc_sample": "மாதிரித் தரவு. மருத்துவ ஆலோசனை அல்ல.",
   "hc_samples": "மாதிரிக் குறியீடுகள்",
   "hc_saved": "சேமிக்கப்பட்டது.",

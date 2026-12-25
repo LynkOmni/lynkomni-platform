@@ -4,7 +4,7 @@
  "kept_in_english": [],
  "lang": "zh-Hans",
  "native": "简体中文",
- "source_sha256": "9d93ec8c522841bad05157b7a4959840f324de074d152580dc8c0fef3f1121f7",
+ "source_sha256": "5efdf0a610e1fc44b1d99714161a7b803b67886deb64a0445fd457f2ddf8dd2c",
  "texts": {
   "em_account_close_requested": "您的账户将被关闭",
   "em_account_created": "您的 LynkOmni 账户已就绪",
@@ -42,6 +42,7 @@
   "em_exchange_failed": "您的兑换未成功",
   "em_exchange_refunded": "您的钱已退回",
   "em_fair_use_warning": "您的消息发送已放慢",
+  "em_health_card_opened": "您的急救卡已被打开",
   "em_hr_case_step": "工作上有事等您处理",
   "em_idea_shipped_thanks": "谢谢：您的想法已上线",
   "em_idea_status_changed": "您关注的想法有新消息",

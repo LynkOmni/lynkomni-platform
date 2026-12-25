@@ -30,6 +30,7 @@
  "em_device_integrity": "A work device needs checking",
  "em_device_wiped": "A work device was wiped",
  "em_staff_role_changed": "Your role at work has changed",
+ "em_health_card_opened": "Your emergency card was opened",
  "em_trip_plan_overdue": "Someone you know has not arrived yet",
  "em_duress_alert": "Someone who trusts you may need help",
  "em_receipt": "Your receipt",
